@@ -1,0 +1,55 @@
+{
+ "model": "manip reduced two-finger model (NOT the C++ bench, NOT the V2 candidates)",
+ "seed": 211201216,
+ "namespace": "development",
+ "n": 128,
+ "variants": [
+  "ref",
+  "pp_tilt_gl"
+ ],
+ "candidate": "pp_tilt_gl",
+ "families": {
+  "6": {
+   "ref_successes": 123,
+   "alt_successes": 127,
+   "retained": 1.0,
+   "gains": 4,
+   "losses": 0,
+   "cases": 128,
+   "supported": true
+  },
+  "7": {
+   "ref_successes": 98,
+   "alt_successes": 109,
+   "retained": 0.9897959183673469,
+   "gains": 12,
+   "losses": 1,
+   "cases": 128,
+   "supported": true
+  },
+  "8": {
+   "ref_successes": 90,
+   "alt_successes": 128,
+   "retained": 1.0,
+   "gains": 38,
+   "losses": 0,
+   "cases": 128,
+   "supported": true
+  },
+  "9": {
+   "ref_successes": 124,
+   "alt_successes": 127,
+   "retained": 1.0,
+   "gains": 3,
+   "losses": 0,
+   "cases": 128,
+   "supported": true
+  }
+ },
+ "mean_6to9": 0.9974489795918368,
+ "ci95": [
+  0.9919354838709677,
+  1.0
+ ],
+ "note": "bootstrap resamples cases (objects), not device pairs"
+}

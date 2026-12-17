@@ -1,0 +1,793 @@
+{
+ "commit": "93d2ec01c9e1f111774956f7df1162b4cd62d7de",
+ "seed": 211201216,
+ "derivation": "sha256('final2-'+commit)",
+ "pairs": 128,
+ "devices": 256,
+ "families": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  10
+ ],
+ "primary": "V2_priced",
+ "plan": "full",
+ "seconds": null,
+ "builds": {
+  "sim": "98b282da5ecf14ed91053819",
+  "sim_creep": "2074b2317d9e40ba93907718"
+ },
+ "manip": {
+  "model": "manip reduced two-finger model (NOT the C++ bench, NOT the V2 candidates)",
+  "seed": 211201216,
+  "namespace": "development",
+  "n": 128,
+  "variants": [
+   "ref",
+   "pp_tilt_gl"
+  ],
+  "candidate": "pp_tilt_gl",
+  "families": {
+   "6": {
+    "ref_successes": 123,
+    "alt_successes": 127,
+    "retained": 1.0,
+    "gains": 4,
+    "losses": 0,
+    "cases": 128,
+    "supported": true
+   },
+   "7": {
+    "ref_successes": 98,
+    "alt_successes": 109,
+    "retained": 0.9897959183673469,
+    "gains": 12,
+    "losses": 1,
+    "cases": 128,
+    "supported": true
+   },
+   "8": {
+    "ref_successes": 90,
+    "alt_successes": 128,
+    "retained": 1.0,
+    "gains": 38,
+    "losses": 0,
+    "cases": 128,
+    "supported": true
+   },
+   "9": {
+    "ref_successes": 124,
+    "alt_successes": 127,
+    "retained": 1.0,
+    "gains": 3,
+    "losses": 0,
+    "cases": 128,
+    "supported": true
+   }
+  },
+  "mean_6to9": 0.9974489795918368,
+  "ci95": [
+   0.9919354838709677,
+   1.0
+  ],
+  "note": "bootstrap resamples cases (objects), not device pairs"
+ },
+ "note": "Single-finger bench families 1-5,10. Families 6-9: manip.json (reduced two-finger model, NOT the V2 candidates). Exceptions counted separately; any makes a verdict INVALID.",
+ "results": [
+  {
+   "design": "V2_priced",
+   "condition": "bench",
+   "devices": 256,
+   "mean": 0.9619972247566909,
+   "ci95": [
+    0.9499209427353072,
+    0.9728332393923366
+   ],
+   "verdict": "MEETS",
+   "unconditioned": {
+    "reference": {
+     "1": 256,
+     "2": 256,
+     "3": 137,
+     "4": 256,
+     "5": 192,
+     "10": 256
+    },
+    "candidate": {
+     "1": 256,
+     "2": 251,
+     "3": 143,
+     "4": 256,
+     "5": 188,
+     "10": 252
+    }
+   },
+   "exceptions": 0,
+   "reference_exceptions": 0,
+   "trips": 0,
+   "new_peak_hazards": 1,
+   "families": {
+    "1": {
+     "ref_successes": 256,
+     "retained": 1.0,
+     "supported": true,
+     "alt_successes": 256,
+     "cases": 256,
+     "gains": 0,
+     "losses": 0,
+     "exceptions_alt": 0,
+     "exceptions_ref": 0,
+     "trips_alt": 0,
+     "trips_ref": 0,
+     "peak_over_limit_alt": 0,
+     "peak_over_limit_ref": 0,
+     "new_peak_hazards": 0,
+     "peak_above_ref": 0
+    },
+    "2": {
+     "ref_successes": 256,
+     "retained": 0.98046875,
+     "supported": true,
+     "alt_successes": 251,
+     "cases": 256,
+     "gains": 0,
+     "losses": 5,
+     "exceptions_alt": 0,
+     "exceptions_ref": 0,
+     "trips_alt": 0,
+     "trips_ref": 0,
+     "peak_over_limit_alt": 1,
+     "peak_over_limit_ref": 0,
+     "new_peak_hazards": 1,
+     "peak_above_ref": 1
+    },
+    "3": {
+     "ref_successes": 137,
+     "retained": 0.8540145985401459,
+     "supported": true,
+     "alt_successes": 143,
+     "cases": 256,
+     "gains": 26,
+     "losses": 20,
+     "exceptions_alt": 0,
+     "exceptions_ref": 0,
+     "trips_alt": 0,
+     "trips_ref": 0,
+     "peak_over_limit_alt": 0,
+     "peak_over_limit_ref": 0,
+     "new_peak_hazards": 0,
+     "peak_above_ref": 0
+    },
+    "4": {
+     "ref_successes": 256,
+     "retained": 1.0,
+     "supported": true,
+     "alt_successes": 256,
+     "cases": 256,
+     "gains": 0,
+     "losses": 0,
+     "exceptions_alt": 0,
+     "exceptions_ref": 0,
+     "trips_alt": 0,
+     "trips_ref": 0,
+     "peak_over_limit_alt": 0,
+     "peak_over_limit_ref": 0,
+     "new_peak_hazards": 0,
+     "peak_above_ref": 0
+    },
+    "5": {
+     "ref_successes": 192,
+     "retained": 0.953125,
+     "supported": true,
+     "alt_successes": 188,
+     "cases": 256,
+     "gains": 5,
+     "losses": 9,
+     "exceptions_alt": 0,
+     "exceptions_ref": 0,
+     "trips_alt": 0,
+     "trips_ref": 0,
+     "peak_over_limit_alt": 0,
+     "peak_over_limit_ref": 0,
+     "new_peak_hazards": 0,
+     "peak_above_ref": 0
+    },
+    "10": {
+     "ref_successes": 256,
+     "retained": 0.984375,
+     "supported": true,
+     "alt_successes": 252,
+     "cases": 256,
+     "gains": 0,
+     "losses": 4,
+     "exceptions_alt": 0,
+     "exceptions_ref": 0,
+     "trips_alt": 0,
+     "trips_ref": 0,
+     "peak_over_limit_alt": 0,
+     "peak_over_limit_ref": 0,
+     "new_peak_hazards": 0,
+     "peak_above_ref": 0
+    }
+   },
+   "calibration": {
+    "sel_pick": {
+     "e": 219,
+     "e_tr0": 37
+    },
+    "breakaway_fallbacks": 3
+   }
+  },
+  {
+   "design": "V2_fit0483",
+   "condition": "bench",
+   "devices": 256,
+   "mean": 0.91787212337794,
+   "ci95": [
+    0.9012498006924318,
+    0.932483400842499
+   ],
+   "verdict": "FAILS",
+   "unconditioned": {
+    "reference": {
+     "1": 256,
+     "2": 256,
+     "3": 137,
+     "4": 256,
+     "5": 192,
+     "10": 256
+    },
+    "candidate": {
+     "1": 256,
+     "2": 237,
+     "3": 120,
+     "4": 256,
+     "5": 179,
+     "10": 250
+    }
+   },
+   "exceptions": 0,
+   "reference_exceptions": 0,
+   "trips": 0,
+   "new_peak_hazards": 1,
+   "families": {
+    "1": {
+     "ref_successes": 256,
+     "retained": 1.0,
+     "supported": true,
+     "alt_successes": 256,
+     "cases": 256,
+     "gains": 0,
+     "losses": 0,
+     "exceptions_alt": 0,
+     "exceptions_ref": 0,
+     "trips_alt": 0,
+     "trips_ref": 0,
+     "peak_over_limit_alt": 0,
+     "peak_over_limit_ref": 0,
+     "new_peak_hazards": 0,
+     "peak_above_ref": 0
+    },
+    "2": {
+     "ref_successes": 256,
+     "retained": 0.92578125,
+     "supported": true,
+     "alt_successes": 237,
+     "cases": 256,
+     "gains": 0,
+     "losses": 19,
+     "exceptions_alt": 0,
+     "exceptions_ref": 0,
+     "trips_alt": 0,
+     "trips_ref": 0,
+     "peak_over_limit_alt": 1,
+     "peak_over_limit_ref": 0,
+     "new_peak_hazards": 1,
+     "peak_above_ref": 0
+    },
+    "3": {
+     "ref_successes": 137,
+     "retained": 0.6934306569343066,
+     "supported": true,
+     "alt_successes": 120,
+     "cases": 256,
+     "gains": 25,
+     "losses": 42,
+     "exceptions_alt": 0,
+     "exceptions_ref": 0,
+     "trips_alt": 0,
+     "trips_ref": 0,
+     "peak_over_limit_alt": 0,
+     "peak_over_limit_ref": 0,
+     "new_peak_hazards": 0,
+     "peak_above_ref": 0
+    },
+    "4": {
+     "ref_successes": 256,
+     "retained": 1.0,
+     "supported": true,
+     "alt_successes": 256,
+     "cases": 256,
+     "gains": 0,
+     "losses": 0,
+     "exceptions_alt": 0,
+     "exceptions_ref": 0,
+     "trips_alt": 0,
+     "trips_ref": 0,
+     "peak_over_limit_alt": 0,
+     "peak_over_limit_ref": 0,
+     "new_peak_hazards": 0,
+     "peak_above_ref": 0
+    },
+    "5": {
+     "ref_successes": 192,
+     "retained": 0.9114583333333334,
+     "supported": true,
+     "alt_successes": 179,
+     "cases": 256,
+     "gains": 4,
+     "losses": 17,
+     "exceptions_alt": 0,
+     "exceptions_ref": 0,
+     "trips_alt": 0,
+     "trips_ref": 0,
+     "peak_over_limit_alt": 0,
+     "peak_over_limit_ref": 0,
+     "new_peak_hazards": 0,
+     "peak_above_ref": 0
+    },
+    "10": {
+     "ref_successes": 256,
+     "retained": 0.9765625,
+     "supported": true,
+     "alt_successes": 250,
+     "cases": 256,
+     "gains": 0,
+     "losses": 6,
+     "exceptions_alt": 0,
+     "exceptions_ref": 0,
+     "trips_alt": 0,
+     "trips_ref": 0,
+     "peak_over_limit_alt": 0,
+     "peak_over_limit_ref": 0,
+     "new_peak_hazards": 0,
+     "peak_above_ref": 0
+    }
+   },
+   "calibration": {
+    "sel_pick": {
+     "e": 220,
+     "e_tr0": 36
+    },
+    "breakaway_fallbacks": 5
+   }
+  },
+  {
+   "design": "V1_P_priced",
+   "condition": "bench",
+   "devices": 256,
+   "mean": 0.9553489963503651,
+   "ci95": [
+    0.9379796320729709,
+    0.9707765704983149
+   ],
+   "verdict": "MEETS",
+   "unconditioned": {
+    "reference": {
+     "1": 256,
+     "2": 256,
+     "3": 137,
+     "4": 256,
+     "5": 192,
+     "10": 256
+    },
+    "candidate": {
+     "1": 256,
+     "2": 251,
+     "3": 155,
+     "4": 255,
+     "5": 199,
+     "10": 254
+    }
+   },
+   "exceptions": 0,
+   "reference_exceptions": 0,
+   "trips": 0,
+   "new_peak_hazards": 2,
+   "families": {
+    "1": {
+     "ref_successes": 256,
+     "retained": 1.0,
+     "supported": true,
+     "alt_successes": 256,
+     "cases": 256,
+     "gains": 0,
+     "losses": 0,
+     "exceptions_alt": 0,
+     "exceptions_ref": 0,
+     "trips_alt": 0,
+     "trips_ref": 0,
+     "peak_over_limit_alt": 0,
+     "peak_over_limit_ref": 0,
+     "new_peak_hazards": 0,
+     "peak_above_ref": 0
+    },
+    "2": {
+     "ref_successes": 256,
+     "retained": 0.98046875,
+     "supported": true,
+     "alt_successes": 251,
+     "cases": 256,
+     "gains": 0,
+     "losses": 5,
+     "exceptions_alt": 0,
+     "exceptions_ref": 0,
+     "trips_alt": 0,
+     "trips_ref": 0,
+     "peak_over_limit_alt": 2,
+     "peak_over_limit_ref": 0,
+     "new_peak_hazards": 2,
+     "peak_above_ref": 1
+    },
+    "3": {
+     "ref_successes": 137,
+     "retained": 0.8102189781021898,
+     "supported": true,
+     "alt_successes": 155,
+     "cases": 256,
+     "gains": 44,
+     "losses": 26,
+     "exceptions_alt": 0,
+     "exceptions_ref": 0,
+     "trips_alt": 0,
+     "trips_ref": 0,
+     "peak_over_limit_alt": 0,
+     "peak_over_limit_ref": 0,
+     "new_peak_hazards": 0,
+     "peak_above_ref": 0
+    },
+    "4": {
+     "ref_successes": 256,
+     "retained": 0.99609375,
+     "supported": true,
+     "alt_successes": 255,
+     "cases": 256,
+     "gains": 0,
+     "losses": 1,
+     "exceptions_alt": 0,
+     "exceptions_ref": 0,
+     "trips_alt": 0,
+     "trips_ref": 0,
+     "peak_over_limit_alt": 0,
+     "peak_over_limit_ref": 0,
+     "new_peak_hazards": 0,
+     "peak_above_ref": 0
+    },
+    "5": {
+     "ref_successes": 192,
+     "retained": 0.953125,
+     "supported": true,
+     "alt_successes": 199,
+     "cases": 256,
+     "gains": 16,
+     "losses": 9,
+     "exceptions_alt": 0,
+     "exceptions_ref": 0,
+     "trips_alt": 0,
+     "trips_ref": 0,
+     "peak_over_limit_alt": 0,
+     "peak_over_limit_ref": 0,
+     "new_peak_hazards": 0,
+     "peak_above_ref": 0
+    },
+    "10": {
+     "ref_successes": 256,
+     "retained": 0.9921875,
+     "supported": true,
+     "alt_successes": 254,
+     "cases": 256,
+     "gains": 0,
+     "losses": 2,
+     "exceptions_alt": 0,
+     "exceptions_ref": 0,
+     "trips_alt": 0,
+     "trips_ref": 0,
+     "peak_over_limit_alt": 0,
+     "peak_over_limit_ref": 0,
+     "new_peak_hazards": 0,
+     "peak_above_ref": 0
+    }
+   }
+  },
+  {
+   "design": "V2_priced_refface",
+   "condition": "bench",
+   "devices": 256,
+   "mean": 0.9532247947080292,
+   "ci95": [
+    0.9389226970472986,
+    0.9658446078024568
+   ],
+   "verdict": "MEETS",
+   "unconditioned": {
+    "reference": {
+     "1": 256,
+     "2": 256,
+     "3": 137,
+     "4": 256,
+     "5": 192,
+     "10": 256
+    },
+    "candidate": {
+     "1": 255,
+     "2": 247,
+     "3": 155,
+     "4": 256,
+     "5": 199,
+     "10": 251
+    }
+   },
+   "exceptions": 0,
+   "reference_exceptions": 0,
+   "trips": 0,
+   "new_peak_hazards": 1,
+   "families": {
+    "1": {
+     "ref_successes": 256,
+     "retained": 0.99609375,
+     "supported": true,
+     "alt_successes": 255,
+     "cases": 256,
+     "gains": 0,
+     "losses": 1,
+     "exceptions_alt": 0,
+     "exceptions_ref": 0,
+     "trips_alt": 0,
+     "trips_ref": 0,
+     "peak_over_limit_alt": 0,
+     "peak_over_limit_ref": 0,
+     "new_peak_hazards": 0,
+     "peak_above_ref": 0
+    },
+    "2": {
+     "ref_successes": 256,
+     "retained": 0.96484375,
+     "supported": true,
+     "alt_successes": 247,
+     "cases": 256,
+     "gains": 0,
+     "losses": 9,
+     "exceptions_alt": 0,
+     "exceptions_ref": 0,
+     "trips_alt": 0,
+     "trips_ref": 0,
+     "peak_over_limit_alt": 1,
+     "peak_over_limit_ref": 0,
+     "new_peak_hazards": 1,
+     "peak_above_ref": 1
+    },
+    "3": {
+     "ref_successes": 137,
+     "retained": 0.8248175182481752,
+     "supported": true,
+     "alt_successes": 155,
+     "cases": 256,
+     "gains": 42,
+     "losses": 24,
+     "exceptions_alt": 0,
+     "exceptions_ref": 0,
+     "trips_alt": 0,
+     "trips_ref": 0,
+     "peak_over_limit_alt": 0,
+     "peak_over_limit_ref": 0,
+     "new_peak_hazards": 0,
+     "peak_above_ref": 0
+    },
+    "4": {
+     "ref_successes": 256,
+     "retained": 1.0,
+     "supported": true,
+     "alt_successes": 256,
+     "cases": 256,
+     "gains": 0,
+     "losses": 0,
+     "exceptions_alt": 0,
+     "exceptions_ref": 0,
+     "trips_alt": 0,
+     "trips_ref": 0,
+     "peak_over_limit_alt": 0,
+     "peak_over_limit_ref": 0,
+     "new_peak_hazards": 0,
+     "peak_above_ref": 0
+    },
+    "5": {
+     "ref_successes": 192,
+     "retained": 0.953125,
+     "supported": true,
+     "alt_successes": 199,
+     "cases": 256,
+     "gains": 16,
+     "losses": 9,
+     "exceptions_alt": 0,
+     "exceptions_ref": 0,
+     "trips_alt": 0,
+     "trips_ref": 0,
+     "peak_over_limit_alt": 0,
+     "peak_over_limit_ref": 0,
+     "new_peak_hazards": 0,
+     "peak_above_ref": 0
+    },
+    "10": {
+     "ref_successes": 256,
+     "retained": 0.98046875,
+     "supported": true,
+     "alt_successes": 251,
+     "cases": 256,
+     "gains": 0,
+     "losses": 5,
+     "exceptions_alt": 0,
+     "exceptions_ref": 0,
+     "trips_alt": 0,
+     "trips_ref": 0,
+     "peak_over_limit_alt": 0,
+     "peak_over_limit_ref": 0,
+     "new_peak_hazards": 0,
+     "peak_above_ref": 0
+    }
+   },
+   "calibration": {
+    "sel_pick": {
+     "e": 208,
+     "e_tr0": 48
+    },
+    "breakaway_fallbacks": 3
+   }
+  },
+  {
+   "design": "V2_priced",
+   "condition": "wear135",
+   "devices": 256,
+   "mean": 0.9402435624493107,
+   "ci95": [
+    0.9265643256036702,
+    0.9532266176039109
+   ],
+   "verdict": "MEETS",
+   "unconditioned": {
+    "reference": {
+     "1": 256,
+     "2": 256,
+     "3": 137,
+     "4": 256,
+     "5": 192,
+     "10": 256
+    },
+    "candidate": {
+     "1": 256,
+     "2": 243,
+     "3": 130,
+     "4": 255,
+     "5": 191,
+     "10": 238
+    }
+   },
+   "exceptions": 0,
+   "reference_exceptions": 0,
+   "trips": 1,
+   "new_peak_hazards": 0,
+   "families": {
+    "1": {
+     "ref_successes": 256,
+     "retained": 1.0,
+     "supported": true,
+     "alt_successes": 256,
+     "cases": 256,
+     "gains": 0,
+     "losses": 0,
+     "exceptions_alt": 0,
+     "exceptions_ref": 0,
+     "trips_alt": 0,
+     "trips_ref": 0,
+     "peak_over_limit_alt": 0,
+     "peak_over_limit_ref": 0,
+     "new_peak_hazards": 0,
+     "peak_above_ref": 0
+    },
+    "2": {
+     "ref_successes": 256,
+     "retained": 0.94921875,
+     "supported": true,
+     "alt_successes": 243,
+     "cases": 256,
+     "gains": 0,
+     "losses": 13,
+     "exceptions_alt": 0,
+     "exceptions_ref": 0,
+     "trips_alt": 0,
+     "trips_ref": 0,
+     "peak_over_limit_alt": 0,
+     "peak_over_limit_ref": 0,
+     "new_peak_hazards": 0,
+     "peak_above_ref": 0
+    },
+    "3": {
+     "ref_successes": 137,
+     "retained": 0.8029197080291971,
+     "supported": true,
+     "alt_successes": 130,
+     "cases": 256,
+     "gains": 20,
+     "losses": 27,
+     "exceptions_alt": 0,
+     "exceptions_ref": 0,
+     "trips_alt": 1,
+     "trips_ref": 0,
+     "peak_over_limit_alt": 0,
+     "peak_over_limit_ref": 0,
+     "new_peak_hazards": 0,
+     "peak_above_ref": 0
+    },
+    "4": {
+     "ref_successes": 256,
+     "retained": 0.99609375,
+     "supported": true,
+     "alt_successes": 255,
+     "cases": 256,
+     "gains": 0,
+     "losses": 1,
+     "exceptions_alt": 0,
+     "exceptions_ref": 0,
+     "trips_alt": 0,
+     "trips_ref": 0,
+     "peak_over_limit_alt": 0,
+     "peak_over_limit_ref": 0,
+     "new_peak_hazards": 0,
+     "peak_above_ref": 0
+    },
+    "5": {
+     "ref_successes": 192,
+     "retained": 0.9635416666666666,
+     "supported": true,
+     "alt_successes": 191,
+     "cases": 256,
+     "gains": 6,
+     "losses": 7,
+     "exceptions_alt": 0,
+     "exceptions_ref": 0,
+     "trips_alt": 0,
+     "trips_ref": 0,
+     "peak_over_limit_alt": 0,
+     "peak_over_limit_ref": 0,
+     "new_peak_hazards": 0,
+     "peak_above_ref": 0
+    },
+    "10": {
+     "ref_successes": 256,
+     "retained": 0.9296875,
+     "supported": true,
+     "alt_successes": 238,
+     "cases": 256,
+     "gains": 0,
+     "losses": 18,
+     "exceptions_alt": 0,
+     "exceptions_ref": 0,
+     "trips_alt": 0,
+     "trips_ref": 0,
+     "peak_over_limit_alt": 0,
+     "peak_over_limit_ref": 0,
+     "new_peak_hazards": 0,
+     "peak_above_ref": 0
+    }
+   },
+   "calibration": {
+    "sel_pick": {
+     "e": 219,
+     "e_tr0": 37
+    },
+    "breakaway_fallbacks": 3
+   }
+  }
+ ]
+}

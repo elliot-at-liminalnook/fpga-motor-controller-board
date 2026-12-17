@@ -9,12 +9,11 @@ Deadline: budget window resets 22:00 EST (03:00 UTC). Leave handover complete by
 - Spread attack (SPREAD.md), calib2 self-test (CALIB2.md): deployable One gram 77.8% pooled, 81.8% with self-test.
 - Handover sections 2–12 merged (07b9f74); exec summary corrected (894081a).
 
-## Pending at 19:25
-1. Round two (workflow wi7zlof9c): FACE, MANIP2, INDEP2, ATTACK2, TIER100, EMBED2 reports by 20:40, ROUND2-REVIEW.md by 21:10.
-   Then add a handover section "Round two: what the final comparison did not cover" and update the exec summary.
-2. v2 integrated freeze (workflow ww98246sw): team/final2, audit by 20:20. Then: add integrator decision to
-   final2/NOMINATION.md, commit, post hash to bulletin, run `revc/force/affordable/team/final2/run_final2.sh <commit>`
-   once in background, copy report into team/final2/evidence/, add results to the handover.
-3. Final checks: affordable unit tests + team tests via team/run; C docs check; link check; commit.
-   `make check` not run: AGENTS.md says use the documentation check during C (state this departure).
-4. wrap_up with recap.
+- 19:42–19:55 v2 final run (freeze 93d2ec0): V2_priced 96.2% [95.0, 97.3] MEETS; V2_fit0483 FAILS (One gram 69%). Evidence in team/final2/evidence/.
+- 19:51 round two done (FACE, MANIP2, INDEP2, ATTACK2, TIER100, EMBED2) and ROUND2-REVIEW.md written.
+- 20:15 handover §2.5 (v2) and §2.6 (round two), exec summary bottom line and item 10, §11 and §12 updated; three datasheets logged.
+- 20:20 checks: 338 affordable unit tests pass (team/run, 292 s); C documentation check passes; handover links 0 missing.
+  `make check` not run (AGENTS.md: documentation check alone during C).
+
+## Still open (for the next agent)
+See handover §12 items 1–13 and §11. Most decisive: measure the Phidgets 3132 hysteresis loop (X1).

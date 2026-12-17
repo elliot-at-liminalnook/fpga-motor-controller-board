@@ -1,0 +1,12 @@
+part reference: 256 device-runs in 151 s
+part V2_priced:bench: 256 device-runs in 120 s
+part V2_fit0483:bench: 256 device-runs in 121 s
+part V1_P_priced:bench: 256 device-runs in 93 s
+part V2_priced_refface:bench: 256 device-runs in 139 s
+part V2_priced:wear135: 256 device-runs in 119 s
+{"mean_6to9": 0.9974489795918368, "ci95": [0.9919354838709677, 1.0], "families": {"6": {"ref_successes": 123, "alt_successes": 127, "retained": 1.0, "gains": 4, "losses": 0, "cases": 128, "supported": true}, "7": {"ref_successes": 98, "alt_successes": 109, "retained": 0.9897959183673469, "gains": 12, "losses": 1, "cases": 128, "supported": true}, "8": {"ref_successes": 90, "alt_successes": 128, "retained": 1.0, "gains": 38, "losses": 0, "cases": 128, "supported": true}, "9": {"ref_successes": 124, "alt_successes": 127, "retained": 1.0, "gains": 3, "losses": 0, "cases": 128, "supported": true}}}
+V2_priced          bench    mean=0.962 ci=[0.950,0.973] MEETS exc=0 trips=0 newpeak=1 | F1:1.00(256/256) F2:0.98(251/256) F3:0.85(143/137) F4:1.00(256/256) F5:0.95(188/192) F10:0.98(252/256) | cal={'sel_pick': {'e': 219, 'e_tr0': 37}, 'breakaway_fallbacks': 3}
+V2_fit0483         bench    mean=0.918 ci=[0.901,0.932] FAILS exc=0 trips=0 newpeak=1 | F1:1.00(256/256) F2:0.93(237/256) F3:0.69(120/137) F4:1.00(256/256) F5:0.91(179/192) F10:0.98(250/256) | cal={'sel_pick': {'e': 220, 'e_tr0': 36}, 'breakaway_fallbacks': 5}
+V1_P_priced        bench    mean=0.955 ci=[0.938,0.971] MEETS exc=0 trips=0 newpeak=2 | F1:1.00(256/256) F2:0.98(251/256) F3:0.81(155/137) F4:1.00(255/256) F5:0.95(199/192) F10:0.99(254/256)
+V2_priced_refface  bench    mean=0.953 ci=[0.939,0.966] MEETS exc=0 trips=0 newpeak=1 | F1:1.00(255/256) F2:0.96(247/256) F3:0.82(155/137) F4:1.00(256/256) F5:0.95(199/192) F10:0.98(251/256) | cal={'sel_pick': {'e': 208, 'e_tr0': 48}, 'breakaway_fallbacks': 3}
+V2_priced          wear135  mean=0.940 ci=[0.927,0.953] MEETS exc=0 trips=1 newpeak=0 | F1:1.00(256/256) F2:0.95(243/256) F3:0.80(130/137) F4:1.00(255/256) F5:0.96(191/192) F10:0.93(238/256) | cal={'sel_pick': {'e': 219, 'e_tr0': 37}, 'breakaway_fallbacks': 3}

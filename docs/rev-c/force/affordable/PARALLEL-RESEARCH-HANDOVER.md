@@ -1,8 +1,11 @@
 # A $140–160 finger matched the $805 reference in simulation, if its force sensor sits at the contact and each unit is calibrated
 
-**Status: 2026-12-16, 19:00 EST. Simulation and calculation only; nothing here is a physical measurement.**
+**Status: 2026-12-16, 20:15 EST. Simulation and calculation only; nothing here is a physical measurement.**
 A 12-investigator parallel study (16:25–19:15 EST) with independent reviewers produced the results
-below. A final comparison then ran once on 128 never-seen device pairs. The previous agent can resume
+below. A final comparison then ran once on 128 never-seen device pairs (v1, 18:31). Six round-two
+investigators and one reviewer then closed the gaps it left (18:47–20:05, §2.6). A second frozen
+comparison ran once on 128 new pairs with the design's own face, unit spread and deployable
+calibration (v2, 19:42, §2.5). The previous agent can resume
 from this document. The shared interface is [team/README.md](../../../../revc/force/affordable/team/README.md).
 Every investigator report and its independent review is indexed in [team/](team/README.md). The
 chronological record of discoveries is [team/BULLETIN.md](team/BULLETIN.md).
@@ -10,6 +13,24 @@ chronological record of discoveries is [team/BULLETIN.md](team/BULLETIN.md).
 All hardware release gates stay open. No PCB, purchase, programming, fabrication or powered test took place.
 
 ## 1. Executive summary
+
+**Bottom line at 20:15 (simulation only).** A finger that costs about one sixth of the
+reference ($139.69–$159.14 per hinge at batch eight, plus up to about $4 of face casting) kept 90% or
+more of the $805.02 reference's capability in two frozen comparisons. The second comparison
+included its own cast face, assumed unit-to-unit spread, and only calibration a real unit could
+measure. It scored **96.2% [95.0, 97.3]** on 256 new devices, with every family above 75% (§2.5). It
+needs no exotic hardware, but it does need five things that cost almost nothing:
+
+- a force sensor at the contact, normal to the pad;
+- a two-stage soft face;
+- a tare before each approach, in the pose and at the temperature of use;
+- one station gain point and a self-test per unit;
+- a guarded microcontroller form of the relaxation predictor.
+
+Cheaper routes fail: the $114.54 FIT0483 design failed One gram once unit spread was added. The
+biggest open question is physical: whether the load cell's listed hysteresis is a total width or a
+half-width. If it is a half-width, Squeeze sits near its floor (§2.6 X1). Nothing has been
+measured.
 
 1. **A cheap finger met every protocol floor in the frozen final comparison (simulation).** The
    nominated design `P_priced` kept **95.6% [94.1, 97.0]** of the $805.02 reference's successes on the
@@ -47,8 +68,9 @@ All hardware release gates stay open. No PCB, purchase, programming, fabrication
    breakaway test for geared drives. Without the gain point, retention fell to about 30% under
    realistic sensor spread. Storing the constants in the actuator matters: a swapped calibration file
    performed as badly as no calibration. The frozen comparison gave every candidate ideal per-unit
-   constants (gain error +0.5%). **With realistic unit spread and only the priced recipe, One gram sits near its
-   floor.** The frozen recipe is one station gain point, a power-up breakaway test and the fixed
+   constants (gain error +0.5%). **With realistic unit spread and only the priced recipe, One gram sat near its
+   floor on transfer devices. The v2 final run (§2.5) added the self-test below and settled the question:
+   on 256 new devices One gram kept 85%.** The frozen recipe is one station gain point, a power-up breakaway test and the fixed
    3 N dither. Over 192 transfer devices with calib's assumed spread it keeps 94.2% [92.3, 96.0],
    but One gram keeps 77.8% [69.2, 85.9] of the reference's successes. The chance that One gram is
    truly under 75% is about 0.24 ([SPREAD.md](team/SPREAD.md), [CALIB2.md](team/CALIB2.md)). Scaling
@@ -74,11 +96,21 @@ All hardware release gates stay open. No PCB, purchase, programming, fabrication
    sensor, and a 30 ms step detector recognises placement. No shear sensor was needed. Obstruction
    alone needs reference-class noise: about 2 mN rms or less, with an output period of 2 ms or less.
    This model's slip family never credits a detected-and-recovered slip, so it tests squeeze margin,
-   not slip sensing.
+   not slip sensing. **Round two corrected this.** The 95.8% variant lacked P_priced's spring and
+   dither. With them, Lift fails under manip's default law. With a gear force law (GEAR_LAW) the
+   design keeps 99.7% on the v2 final objects. The slip detector that passes has a p95 latency of
+   100–186 ms, not 4 ms. The tilt needs a cell normal to the pad (§2.6).
 9. **The biggest remaining unknowns are physical and cheap to measure.** The open properties are the
    gear's presliding compliance and friction band, the load cell's hysteresis, creep and per-unit gain,
    and the flexure pivot's stiffness. The dither and the one-gram result depend on them. A $265
    dead-weight fixture and a dial indicator would answer most of them ([section 11](#11-recommended-next-experiments)).
+10. **Round two turned four hidden assumptions into requirements, at almost no cost in parts**
+    ([§2.6](#26-round-two-what-the-first-final-comparison-did-not-cover-sim-calc-reviewed); one
+    reviewer reproduced 13 of 26 headline claims, found 5 overstated and refuted 1).
+    - **Face.** A single soft pad or a rigid tip loses 13–25 points. A two-stage cast silicone drum matches the reference face (96.9% against 96.7%).
+    - **Tare.** The cell's zero tolerates only −0.19 to +0.4 gf. A tare at another pose (2 g at 22°) or across +20 K drops retention to 54%. So does a slower 1 kSPS force path, which gave 91.9%, inconclusive.
+    - **Microcontroller.** The relaxation predictor must be rewritten for the microcontroller. The rewrite costs about 2% of the mode-4 budget and reproduces the frozen result exactly. It still needs a slip-in-fit-window guard and a NaN guard, and one large wrong fit escapes the present guard.
+    - **$100 tier.** Nothing at or under $100 passes.
 
 ## Final comparison on never-seen devices (frozen commit d1eea37)
 
@@ -106,6 +138,10 @@ above 75% with at least 24 reference successes. Run time was 723 s. Evidence:
   in families 1–5. The rigid and wear conditions change the candidate's gear only. Gear presliding,
   which sets the best dither, is unmeasured. Families 6–9 used manip's development object generator
   with the commit seed, not a separate final namespace.
+- **Second final run (v2, commit `93d2ec0`, 256 new devices).** The own face, unit spread and
+  deployable calibration were added. V2_priced: **96.2% [95.0, 97.3] meets**, One gram 85% (143 vs 137).
+  The $114.54 FIT0483 route with the same additions **fails** (One gram 69%). Full table in
+  [§2.5](#25-second-final-run-the-deployable-design-on-256-new-devices-sim-freeze-93d2ec0).
 
 ## Labels and terms used below
 
@@ -149,8 +185,11 @@ family stays above the 75 % floor (sim, `bench` condition).** It costs about one
 reference on the same boundary ($923.23). The weakest family is One gram (108 of 130 kept,
 83 %). The result does not include per-unit sensor and friction spread: with that spread,
 a one-point station and a breakaway test, the same design keeps 94.0 % but One gram falls to
-74 %, just below the 75 % floor ([SPREAD.md](team/SPREAD.md), transfer, sim). Families 6–9 were scored only for
-the leader family of designs in a separate, unverified model (95.8 % [93.7, 97.7]).
+74 %, just below the 75 % floor ([SPREAD.md](team/SPREAD.md), transfer, sim). **A second frozen run
+(§2.5) answers that:** with that unit spread, its own cast face and a 1.4 s station self-test added,
+V2_priced keeps **96.2 % [95.0, 97.3]** on 256 new devices, and One gram keeps 85 %. Families 6–9 were
+first scored for the leader family in a separate, unverified model (95.8 % [93.7, 97.7]). That
+variant lacked P_priced's spring and dither. With them and a gear force law, the score is 99.7 % (§2.3, §2.5).
 
 ### 2.1 Final run: 256 never-seen devices, four plant conditions (sim)
 
@@ -234,7 +273,10 @@ econ's JSON is wrong at $9.59, the code and the table use $13.81).
 
 **Takeaway: the leader family of designs keeps 95.8 % [93.7, 97.7] of the reference on 128
 fresh objects, with every family above 75 %, but only if the fingers tilt about 22° and a
-30 ms step detector marks placement.** Source:
+30 ms step detector marks placement.** **Correction from round two (MANIP2, reproduced): `lead_tilt`
+did not carry P_priced's 2 kN/m spring and 3 N dither. With them and manip's default law, Lift fails
+(F6 0.60). With manip's GEAR_LAW it passes: 0.988 development, 0.990 transfer, and 99.7 % on the v2
+final objects (§2.5, §2.6).** Source:
 [manip.json](../../../../revc/out/affordable/team/final/d1eea37268e6d24d068f19f23954c09b400c797d/manip.json),
 variant `lead_tilt`, final commit seed, `development` object namespace (manip's `objects()`
 has no final namespace).
@@ -272,6 +314,109 @@ effect of 22° tilt on families 1–5 and 10 has not been checked.
 Station gain error after one point: sd 0.16 %, max 0.62 % (sim). Breakaway estimate / true
 Coulomb: median 1.08 (5–95 %: 0.94–1.27), one fallback to nameplate. Even with true constants One gram keeps only 80 %, so the loss comes from the spread itself, not from the identification procedure (SPREAD). Transfer was already used
 for selection elsewhere; the spreads are allowances, not measurements.
+
+**Superseded at 19:55:** on 256 never-seen devices, with the station self-test added and the
+drum face, One gram kept 85.4% (V2_priced, [§2.5](#25-second-final-run-the-deployable-design-on-256-new-devices-sim-freeze-93d2ec0)).
+
+### 2.5 Second final run: the deployable design on 256 new devices (sim, freeze `93d2ec0`)
+
+**Takeaway: V2_priced still meets every floor at 96.2% [95.0, 97.3] once it has its own cast face,
+unit-to-unit spread and only the calibration a real unit can measure. One gram keeps 85% (143
+successes against the reference's 137).** V2_priced is v1's P_priced made deployable, with three
+changes:
+
+- **Face.** It has its own cast Dragon Skin 30 drum face ([§2.6](#26-round-two-what-the-first-final-comparison-did-not-cover-sim-calc-reviewed)) instead of the reference face.
+- **Unit spread.** Each simulated unit draws its own motor, friction, spring, sensor and face constants from calib's assumed tolerances.
+- **Calibration.** The controller gets only four constants, each the output of a procedure a real unit could run: a station gain point, a power-up breakaway test, calib2's 1.4 s station self-test and a free-air tare.
+
+The cheaper FIT0483 route, with the same additions, **fails** One gram (69%).
+
+The integrator froze the four candidates and wrote the nomination at commit `93d2ec0`. That happened
+before the final population existed: its seed is 211201216, derived as sha256('final2-' + commit)
+and different from v1's. The run used 128 pairs (256 devices) per design, from 19:42 to 19:55 EST.
+It used the same pinned builds as v1 (`sim` 98b282da…, `sim_creep` 2074b231…) and all 9 freeze
+tests passed first. There were **0 simulator exceptions** in any row. Evidence:
+[report.json](../../../../revc/force/affordable/team/final2/evidence/report.json),
+[manip.json](../../../../revc/force/affordable/team/final2/evidence/manip.json), per-case rows and logs
+with [SHA256SUMS](../../../../revc/force/affordable/team/final2/evidence/SHA256SUMS); nomination
+[NOMINATION.md](../../../../revc/force/affordable/team/final2/NOMINATION.md).
+
+| Design (condition) | Retention [95% CI] | Verdict | One gram kept (cand./ref.) | Squeeze kept | Fragile kept | Track kept | Trips | New peak hazards |
+|---|---|---|---|---|---|---|---:|---:|
+| **V2_priced** (bench, headline) | **96.2% [95.0, 97.3]** | **MEETS** | 85.4% (143/137) | 95.3% | 98.0% | 98.4% | 0 | 1 (Fragile) |
+| V2_priced (wear ×1.35, constants not re-identified) | 94.0% [92.7, 95.3] | MEETS | 80.3% (130/137) | 96.4% | 94.9% | 93.0% | **1** (One gram) | 0 |
+| V2_priced_refface (same, reference face) | 95.3% [93.9, 96.6] | MEETS | 82.5% (155/137) | 95.3% | 96.5% | 98.0% | 0 | 1 |
+| V1_P_priced (v1 design, unchanged anchor) | 95.5% [93.8, 97.1] | MEETS | 81.0% (155/137) | 95.3% | 98.0% | 99.2% | 0 | 2 |
+| V2_fit0483 ($114.54 FIT0483 route, same additions) | 91.8% [90.1, 93.2] | **FAILS** | **69.3%** (120/137) | 91.1% | 92.6% | 97.7% | 0 | 1 |
+
+Touch and Hold kept 99.6–100% in every row. Families 6–9 used manip's reduced two-finger model,
+which is not the C++ bench and not the V2 candidates (it has no relaxation predictor, spread,
+station or face). On 128 objects from the v2 seed, MANIP2's faithful P_priced finger with GEAR_LAW kept
+**99.7% [99.2, 100]**: Lift 127/123, Slip 109/98 (1 loss), Obstruction 128/90, Put-down 127/124.
+
+What the table shows:
+
+- **The face cost nothing.** With unit spread and the same calibration, the drum face scored 96.2% and the reference face 95.3%. The intervals overlap, so the cast face is at least as good in this model.
+- **Unit spread with the deployable recipe cost about nothing at 256 devices.** V1_P_priced had exact constants and no spread, and scored 95.5%. Round one's worry was that One gram might fall below its floor. With the self-test it kept 85% (V2_priced) and 82.5% (V2_priced_refface), well above 75%.
+- **The FIT0483 route fails, so $114.54 is not a passing price on this evidence.** It passed in TIER100 without unit spread (97.9%), but spread plus the recipe drops One gram to 69%. The cheapest design that passed both finals is the N20 capstan route, at $139.69 to $159.14 plus the face.
+- **Hazards.** The wear condition tripped protection once, in One gram, where the reference did not. That is a protection event during the test, not a pass. V2_priced at bench had 1 new Fragile peak over 0.15 N; v1 P_priced had 3 in the v1 final and 2 here.
+
+**What this run does not cover.**
+
+- It uses the frozen sensor model (hysteresis half-width 0.195 gf). If the listed 390 mg is a half-width, the Squeeze margin may be close to the floor (X1, §2.6).
+- The spreads are calib's assumed allowances, not measured.
+- The tare is taken as used, so pose and temperature changes after the tare (ATTACK2) are not in this run.
+- Silicone creep, families 6–9 with the V2 finger, and the hinge-friction condition were not run.
+- The 1.4 s self-test and breakaway test are simulated procedures; nobody has built the station.
+
+### 2.6 Round two: what the first final comparison did not cover (sim, calc; reviewed)
+
+**Takeaway: round two found four conditions a built P_priced must meet that the v1 final run never
+tested, and one datasheet ambiguity that could put its Squeeze pass on the floor.** These are the
+conditions:
+
+- a two-stage compliant face;
+- a tare taken in the pose and at the temperature of use;
+- a different force law for lifting;
+- a microcontroller form of the relaxation predictor, with a guard.
+
+None of them needs an extra part. Six investigators ran from 18:47 to 19:40 EST. One independent
+reviewer then re-ran slices of each study and recomputed every headline figure from the stored
+per-case rows ([ROUND2-REVIEW.md](team/ROUND2-REVIEW.md)). Of 26 headline claims, the review
+reproduced 13, found 7 plausible but did not re-run them, found 5 overstated and refuted 1. All 79
+round-two unit tests pass. The table gives each claim with the reviewer's verdict.
+
+| Topic | Result | Reviewer's verdict |
+|---|---|---|
+| **Face** ([FACE.md](team/FACE.md)) | A cast Dragon Skin 30 drum has two stages: a 0.5 mm membrane at 2% pre-stretch over a 0.25 mm printed gap (104 N/m, calc), then a 1.5 mm cushion (7.2 kN/m, calc). On frozen P_priced it kept **96.9% [94.5, 98.8]** against 96.7% with the reference face. It was run on transfer devices 160–223 and had 0 new hazards. Under wear ×1.35 it kept 95.9% and with 4 mN of hinge friction 97.9%. Single-layer faces kept 75–87% (rigid printed tip 75.6% with 23 new Touch and Fragile peak hazards; silicone dome 87.3%, with Squeeze at 35%). The silicone costs about $0.02, and casting is allowed about 5 minutes of labour. | Main result **reproduced**. "Only if two stages" is **overstated**: only a finite set of faces was tried, and the cushion was the best of three drum variants on the same transfer devices. The tolerance claim is also **overstated**, because One gram has only 14 reference successes on development 0–31. |
+| **Face requirement** (calc and sim sweep) | The stiffness at first contact must stay at or below about 450 N/m over at least 0.15–0.25 mm. A firm stage of at least 5 kN/m must follow within about 0.5 mm. On a hard object the Touch peak was 17.1 gf with a rigid tip and 1.0 gf with the reference face. | Hand model gives 843 N/m against about 450 N/m simulated. The test only requires agreement within a factor of 2, so this is weak agreement. |
+| **Tare** ([ATTACK2.md](team/ATTACK2.md)) | After the tare, the cell's zero tolerates only about −0.19 to +0.4 gf. Each of the following used that up. A 2 g sensing-side mass tared at one pose and used at 22° kept **54.4%**. A tare taken before a cell temperature change failed at −5 K (92.2%) and at +20 K (54.0%). Embedded's lean 1 kSPS converter with 2 ms latency kept 91.9% [88.6, 94.9], INCONCLUSIVE, with 5 new peak hazards. All the mild impairments together kept 79.1%, which FAILS. Three fixes need no parts: tare before every approach in the pose and at the temperature of use; subtract gravity when the pose changes in contact; and keep the frozen force path (at least 4 kSPS, at most 1 ms). A thermistor using the listed 39 mg/K coefficient does not fix temperature: it kept 80.0% when the unit's coefficient was half the listed value. | Pose result and lean converter **reproduced**. Temperature cases **plausible, not re-run**; the hand calculation (0.78 gf at +20 K) checks. The −0.19 gf edge is decided by one Squeeze case. |
+| **Families 6–9 with the true P_priced values** ([MANIP2.md](team/MANIP2.md)) | The first-round score for families 6–9 (95.8%) used manip's lead_tilt, which did not have P_priced's spring and dither. With them, and manip's default force law, Lift failed: F6 kept 0.60 and the mean was 0.872. The 2 kN/m spring pushed the squeeze over 6 N. With manip's GEAR_LAW it kept **0.988** [0.976, 0.998] (development) and **0.990** [0.980, 0.998] (transfer). Slip recovery needs a new position-step reflex. The reference's force-ramp reflex recovers 0 slips on the N20 gear. | F6 and GEAR_LAW **reproduced**. "Detects slip in 4 ms with no false alarms" is **overstated**: that holds for the variant that fails Lift. The passing variant has a p95 latency of 100–186 ms and gave 1 false alarm. Recovery is **plausible, not re-run**: the success metric was changed after the first results, and the family is unresolved by protocol. |
+| **Tilt** (MANIP2) | The 22° tilt that carries the load onto the normal sensor needs a cell that measures normal to the pad, with under about 1% cross-talk. A cell aligned with the finger motion loses families 1–5. | The need for a pad-normal cell **survives**. "Retention about 0.3" is **overstated**: the model applies one constant, uncalibrated gain error that the station would remove. The part that depends on the surface (0.97–1.29, calc) remains. |
+| **Relaxation predictor, independent model** ([INDEP2.md](team/INDEP2.md)) | In a separately written model, the predictor's One-gram gain survived: +13 −0 per drive on held-out relaxing objects, with no losses on elastic objects or in Hold. Its one weakness is a 0.1 mm support slip during the 150 ms fit window. That dropped One gram to 6/18, against 12/18 for the bare controller. A residual guard (residual / Σv² > 0.10 falls back to mode 4) restored the bare result. INDEP2 proposed this guard; it is not adopted. | **Reproduced**. The model is independent in its solver and friction law, not in its parameters or law structure, so it rules out solver artefacts only. The guard is **plausible, not re-run**. |
+| **Relaxation predictor on a microcontroller** ([EMBED2.md](team/EMBED2.md)) | As coded, the predictor costs about 15 Mcyc/s on a Cortex-M4F, more than mode 4's whole budget (calc, with assumed libm costs). A float32 rewrite that uses a decay table at 1 kHz costs about 0.17 Mcyc/s (about 2% of mode 4) and 180 B. It reproduced frozen P_priced exactly: 0 differences in 288 transfer and 240 development rows. An unguarded NaN crashes the predictor. Switching the dither off during holds keeps One gram only if the dither fades out over at least 0.5 s. | Exact reproduction **reproduced**. "The guard and the 2 mm/s clamp limit every wrong fit to plain mode 4" is **overstated**: EMBED2's own fault (τ = 5 s with A × 5) escapes, and One gram falls from 20 to 15. The fade was designed after a first transfer run on the same devices. |
+| **$100 tier** ([TIER100.md](team/TIER100.md)) | Nothing at or under $100 passes at batch eight. The nearest design is F1 at **$114.54** with the dead-weight station. It pairs a FIT0483 100:1 gearmotor with a 12-bit encoder on the motor shaft, and uses P_priced's spring, flexure and cell. F1 kept 97.9% on the bench, 93.6% under wear ×1.35 and 96.6% with 4 mN of hinge friction (transfer 160–223). Every cheaper hardware change failed: a printed pin pivot kept 32.6%, and a 2204 gimbal drive cost $125.68 and failed One gram. | F1 **reproduced** (8-device slice, prices to $0.01). The commodity-cell failure is **refuted** (finding X1). Even if that cell worked, it would save only $2.31, and $112.23 still misses $100. |
+
+**X1: the load cell's hysteresis figure can be read two ways, and P_priced's Squeeze margin depends
+on which reading is right** (review, sim). The frozen model reads the Phidgets 3132's "hysteresis
+390 mg" as a total width, so its half-width is 0.195 gf. TIER100 read the TAL220F's "± 0.05%FS" as a
+half-width. 390 mg is exactly 0.05% of the 3132's 780 g capacity, so the two cells carry the same
+class figure. What differs is how each investigator read it. Suppose the 3132 figure is also a
+half-width (0.39 gf). Then P_priced's Squeeze keeps 36/50 on development (72%, below the floor) and
+37/49 on transfer (76%). Over all six transfer families it still keeps **93.3% [90.7, 95.7]**, which
+meets, by one Squeeze case. The datasheets cannot settle the question. One measured up-and-down
+loop on one cell would ([§11](#11-recommended-next-experiments), item 2).
+
+**X3: the transfer devices 160–255 are now spent.** Four studies evaluated on them. FACE and EMBED2
+made choices after seeing results there. Any later selection needs new devices.
+
+**What round two does not cover.**
+
+- Silicone creep is not modelled. The face law has no relaxation memory. By calculation, 5% creep at 4.5 N would be about 2.2 gf of slow drift, which is an open risk.
+- The face's loss factor is an assumption.
+- Families 6–9 were not run with the new face.
+- No study combined the tilt with families 1–5 in the C++ bench.
+- The reviewer re-ran slices of 6 to 24 devices per study, not full populations.
 
 ---
 
@@ -857,7 +1002,7 @@ change the design or the ≤ $150 verdict); cost is source price or allowance.
 | Rank | Experiment | Decides | Pass / kill criterion | Cost (price or allowance) |
 |---|---|---|---|---|
 | 1 | **Gear presliding, friction band and breakaway of a real Pololu 3071 + printed 10:1 capstan** on calib's dead-weight fixture: small current reversals against a dead weight, output displacement read by a 1 µm indicator (0.1 µm below 5 µm presliding); 4–8 units for spread | Whether `bench` (0.956) or `rigid` (0.993) is closer; dither size 3 vs 4 N; breakaway-test bias; unit friction spread | Presliding < ≈1–2 µm and damped: dither result stands. Larger: One-gram results need re-scoring with the measured value | $265 fixture (Kern 200 g M1 $60.06 + $25 fixture + 4 h) + $27.45 per motor + $481–$501 indicator |
-| 2 | **Phidgets 3132 characterisation:** per-unit gain against M1 weights (4–8 cells), hysteresis at 0.1–0.4 gf reversals, 0.35 s creep, zero drift over 10–20 K | Whether the station is needed; whether the sensor model (±0.195 gf, gain 1.005) is honest | Gain sd ≤ 1 % → station optional; hysteresis > ±0.2 gf or creep > 0.1–0.3 % → sensor model and result must be re-run | $6 per cell + weight set + an ADC board |
+| 2 | **Phidgets 3132 characterisation:** per-unit gain against M1 weights (4–8 cells), an up-and-down hysteresis loop at 0.1–0.4 gf reversals, 0.35 s creep, zero drift over 10–20 K | Whether the station is needed; whether the sensor model (±0.195 gf, gain 1.005) is honest. Round two (X1, [§2.6](#26-round-two-what-the-first-final-comparison-did-not-cover-sim-calc-reviewed)) found that if the listed 390 mg is a half-width, Squeeze sits on its floor, so this is now the single most decisive measurement for the ≤ $150 verdict | Gain sd ≤ 1 % → station optional; hysteresis half-width > 0.2 gf or creep > 0.1–0.3 % → sensor model and result must be re-run | $6 per cell + weight set + an ADC board |
 | 3 | **MT6701 code noise at rest** on the 3071 back shaft, and magnet fit | Whether the 3 ms frozen-encoder check works or a back-EMF observer is needed | > 1 LSB toggling at rest: check usable | $1.64 + magnet + PCB |
 | 4 | **Steel crossed-strip flexure stiffness and hysteresis** (feeler stock), plus buckling margin | Whether the 60 N/m frictionless pivot exists | ≤ 60–100 N/m, hysteresis ≪ 1 mN at the pad | ≈ $1.50 of stock + fixture |
 | 5 | **Relaxation of real pads and test objects** (step load, record force decay) | Whether the relaxation predictor's gain is real | One dominant exponential at 0.02–5 s | Uses the same fixture |
@@ -878,6 +1023,11 @@ Simulation work that needs no hardware (allowed now), in order of value:
 6. A run-time stick alarm (no dither-synchronous encoder motion while holding) that triggers
    the breakaway re-test (adversary).
 7. Investigate the 3 Fragile peak hazards of P_priced under `bench`.
+8. **Added after round two.** Re-score P_priced and V2_priced with the cell hysteresis read as a
+   half-width (0.39 gf) on new devices (X1). Add INDEP2's residual guard and a guard for EMBED2's
+   τ = 5 s, A × 5 fault to the predictor, and confirm both on new devices. Run families 6–9 with
+   the drum face. Add a silicone relaxation term to the face law. Run families 1–5 and 10 with a
+   pad-normal cell under the 22° tilt. Draw a new transfer set, because 160–255 is spent.
 
 ---
 
@@ -891,6 +1041,23 @@ since 57700e7, almost all under `revc/force/affordable/team/` and
 (`team/attack2`, `calib2`, `embed2`, `face`, `indep2`, `manip2`, `tier100`, and
 [CALIB2.md](team/CALIB2.md)), some of which were untracked at 18:56. Outputs under `revc/out/` are
 ignored by `revc/.gitignore` and are not in git.
+
+**Added after c60e207 (integrator, 18:45–20:20 EST).**
+
+| Commit | What it added |
+|---|---|
+| 145c05f, 4dfac56 | v1 final evidence (`team/final/evidence/`) and the executive summary |
+| f169d6a, 07b9f74, 894081a | SPREAD.md, sections 2–12 merged, and CALIB2.md with `team/calib2` |
+| a110eb2 | INTEGRATOR-LOG.md |
+| 93d2ec0 | the v2 freeze (`team/final2/`: candidates, evaluator, runner, 9 tests, vendored investigator code with VENDOR.sha256). It also includes the six round-two working folders (`team/face`, `manip2`, `indep2`, `attack2`, `tier100`, `embed2`) and their reports FACE, MANIP2, INDEP2, ATTACK2, TIER100 and EMBED2 |
+| cc97c2c | the v2 freeze hash, posted to the bulletin |
+| the final commit of this session | v2 evidence (`team/final2/evidence/`: report.json, manip.json, rows.csv.gz, logs, SHA256SUMS); ROUND2-REVIEW.md; §2.5 and §2.6 of this file; three datasheet entries in `board/datasheet-log.md` |
+
+Test count at 20:15: `python3 -B -m unittest discover -s revc/force/affordable -t . -p 'test_*.py'`
+(through `team/run`) ran **338 tests, all pass**, in 292 s. The documentation check
+(`python3 -B -c "from revc.check import documents; documents()"`) passes: 169 C documents and
+2,744 local references. It does not scan `docs/rev-c/force/`, so a separate script checked every
+link in this file: 0 missing.
 
 | Directory | Files | Lines added | Contents |
 |---|---:|---:|---|
@@ -935,7 +1102,8 @@ ignored by `revc/.gitignore` and are not in git.
 7. **The bench gives cheap direct drives the reference gear's presliding** and gives every
    unit the same cogging phase; both need explicit fields per profile.
 8. **Datasheets** read by sensing, calib, embedded and adversary are in scratch folders, not
-   `docs/datasheets/`, and none is logged in `board/datasheet-log.md`.
+   `docs/datasheets/`, and none is logged in `board/datasheet-log.md`. The three round-two PDFs
+   (MT6701, TAL220F, Adafruit 4540) are now in `docs/datasheets/` and logged.
 9. **Econ needs:** a hand-calc test for the headline `n20_capstan_cell` total; the $9.59 →
    $13.81 fix in its JSON; a supply regulator and current limit line for the DRV8833 at 12 V;
    the Hall and trim prices corrected per the reviews.
@@ -943,5 +1111,14 @@ ignored by `revc/.gitignore` and are not in git.
 11. **The handover's interim section (17:30) is superseded** by the final run on points 3 and
     5: the leader now passes every floor on 256 final devices under `bench`; the hinge result
     is confirmed (reference One gram 130 → 84 with 4 mN).
-12. `make check` has not been run for this study.
+12. `make check` has not been run for this study. AGENTS.md says to use the documentation check
+    alone during Revision C, and the full target starts the held A/B builds.
+13. **Round-two follow-ups that are not done.**
+    - Port EMBED2's float32 predictor and guard 2 into the bench, and add INDEP2's residual guard.
+    - Close the τ = 5 s, A × 5 escape.
+    - Re-score with the 0.39 gf hysteresis reading (X1).
+    - Add a silicone relaxation term to the face law.
+    - Run families 6–9 with the drum face and with the V2 finger.
+    - Draw a new transfer set.
+    - Write the zero-cost procedure requirements into REQUIREMENTS.md as proposals: tare in pose and temperature, a pad-normal cell, the ≥ 4 kSPS / ≤ 1 ms force path, an overload stop above 7.5 N, and a dither fade of at least 0.5 s.
 
