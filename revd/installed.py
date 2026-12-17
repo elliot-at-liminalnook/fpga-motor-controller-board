@@ -58,7 +58,7 @@ class Budget:
     arm_minutes:float=75.
 
 
-def workload(b):
+def workload(b,observations=None):
     T.require(b.lot>0 and b.active>0 and b.life>0 and b.pay>=0 and 0.<b.yield_other<=1. and
        0<=b.attended<=1. and b.shear in ('shared','local') and b.compute in (1,2,4,8),
        'bad commercial assumptions')
@@ -67,7 +67,7 @@ def workload(b):
     if b.route!='cassette':
         T.require(b.duty=='base','missing architecture stress')
         code=b.route
-    q=data[code+'.'+b.station]
+    q=data[code+'.'+b.station] if observations is None else observations
     station_ok=q['final']['good']/q['final']['starts']
     yield_eff=station_ok*b.yield_other
     T.require(yield_eff>0,'no accepted axes, cannot price per success')
@@ -92,8 +92,8 @@ def workload(b):
                 consumed=q['replacement'])
 
 
-def quote(b=Budget()):
-    w=workload(b)
+def quote(b=Budget(),observations=None):
+    w=workload(b,observations)
     table=[]
     robot=b.active
     started=w['starts']
@@ -178,7 +178,7 @@ def quote(b=Budget()):
     add('fixtures','mass_pair',1,scope='station')
     allowance('fixtures','registration cradle, lever, test coupon and flags',35.,1,'station')
     allowance('fixtures','optical pickup and lighting',
-            30. if b.station in ('physics','learn') else 12.,1,'station')
+            30. if b.station in ('physics','learn','depth') else 12.,1,'station')
     allowance('correction','expected replacement cash',w['consumed'])
     hrs=lambda t:t*b.pay/60.
     allowance('labor','assembly',hrs(w['mechanism_min']),kind='time')

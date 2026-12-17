@@ -52,7 +52,7 @@ def service(base,s,procedure,w):
 
 @lru_cache(maxsize=8)
 def stages(seed,s,procedure='physics',w=A.World(),robots=10,width=24,first=0):
-    T.require(procedure in ('physics','check','prior','same','reroute'),'unknown recipe')
+    T.require(procedure in ('physics','check','prior','same','reroute','depth'),'unknown recipe')
     b=A.shop.Batch(seed,robots,width,start=first)
     r,old,new=coach.run(b,s,w,procedure)
     # Retest duration is reported separately in the station study. For

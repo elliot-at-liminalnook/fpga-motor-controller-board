@@ -149,6 +149,9 @@ def score(m,f,d,w):
 
 
 def evaluate(b,z,m,f,s,w,method,*,model=None,common=0.,bias_mm=0.):
+    if method=='depth':
+        from . import depth
+        return depth.evaluate(b,z,m,f,s,w,common,bias_mm)
     o=witness(b,z,m,f,s,method,common,bias_mm)
     d=decide(o,s,method,model)
     return d,score(m,f,d,w)

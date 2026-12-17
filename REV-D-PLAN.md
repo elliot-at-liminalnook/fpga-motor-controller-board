@@ -36,3 +36,5 @@ Compare commercial installed cost below $150 with $100, $75 and $50 stretches, a
 - 20:43 UTC. [Search complete](docs/rev-d/SEARCH.md) across 8,960 coupled trials. Freeze [candidate definitions](revd/nominees.json), including commissioning and wear interventions, for [the separate lifecycle comparison](docs/rev-d/HOLDOUT.md).
 
 - 21:03 UTC. [Repeated grips](docs/rev-d/DUTY.md) on a clean station improved with zero tracking. A trapped object under preload can poison the zero. Simulate an independent opening check. Allow the grasped object to rotate in the guide study.
+
+- 21:32 UTC. The nominated design lost 200 of 1,920 starts at the station. Preserve all results. [Derive the pad mismatch, test an additional observation and freeze a separate comparison](docs/rev-d/REWORK.md) on unused seeds.
