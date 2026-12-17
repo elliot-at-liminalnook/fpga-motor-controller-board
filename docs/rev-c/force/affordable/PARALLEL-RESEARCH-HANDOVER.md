@@ -1125,6 +1125,10 @@ link in this file: 0 missing.
    bench. Builds are pinned by hash; the duplication should be retired once (1) is done.
 6. **`common.scorecard` scores simulator exceptions as task failures silently**; the final
    evaluator counts them separately, but investigators' scripts do not all do so.
+   Related: `team/final/evaluate.table()` counts a trip only if the field is 1, 1., "1" or True.
+   Rows reloaded from CSV carry "1.0", so their trips vanish. The frozen reports were computed in
+   memory and are correct. Any script that re-scores stored rows must convert the field first, as
+   `team/x1/x1.py` does (test_x1 tests this). The frozen file was left unchanged.
 7. **The bench gives cheap direct drives the reference gear's presliding** and gives every
    unit the same cogging phase; both need explicit fields per profile.
 8. **Datasheets** read by sensing, calib, embedded and adversary are in scratch folders, not
