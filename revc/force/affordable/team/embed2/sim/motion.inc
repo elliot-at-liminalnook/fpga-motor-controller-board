@@ -14,6 +14,16 @@ int rx_state=0;   // 0 waiting, 1 fitting, 2 predicting
 static constexpr int MK=24;
 float m_svb[MK]={},m_sbb[MK]={},m_b[MK]={},m_d[MK]={},m_tk[MK]={},m_svv=0.f,m_p=0.f,m_pd=1.f;
 int m_cnt=0,m_K=12;
+// Level 3 independently checks the parameters actually used against the
+// accumulated observations. A corrupted time constant changes the bin.
+bool consistent_fit() const {
+    for(int k=0;k<m_K;++k) {
+        if(rx_tau!=m_tk[k]) continue;
+        double residual=m_svv-2.*rx_A*m_svb[k]+rx_A*rx_A*m_sbb[k];
+        return m_svv>0.f && residual>=-1e-4*m_svv && residual<=.10*m_svv;
+    }
+    return false;
+}
 double rx_bad=0.,rx_last=0.;
 bool rx_off=false,rx_checked=false;
 void rx_faults() {   // embed2 fault injection on the finished fit (deployed code has none)
@@ -112,6 +122,7 @@ double relax_ff(double set,bool opening,double elapsed,double error_f) {
             rx_checked=true;
             const double p0=rx_A*std::exp(-(rx_t-c.relax_t0)/rx_tau);
             if(!(abs(p0)<=c.relax_max)) rx_off=true;
+            if(c.rx_guard>=3. && (!c.rx_impl || !consistent_fit())) rx_off=true;
         }
         rx_bad=abs(error_f)>c.rx_gerr ? rx_bad+elapsed : 0.;
         if(rx_bad>=c.rx_gtime) rx_off=true;

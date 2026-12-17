@@ -1,22 +1,10 @@
-# Project state · December 16, 2026 UTC
+# Project state · December 17, 2026 UTC
 
-**Parallel affordable study, December 16, 16:25–20:12 EST: in simulation, a $140–$159 finger kept 95.6% of the $805.02 reference's successes on 128 never-seen device pairs. A second frozen run added its own cast face, unit-to-unit spread and only calibration a real unit can measure: 96.2% [95.0, 97.3] on 128 new pairs.** Twelve investigators and twelve independent reviewers worked under owner direction [D-AF02](DECISIONS.md). Read the [handover](docs/rev-c/force/affordable/PARALLEL-RESEARCH-HANDOVER.md) and the [report index](docs/rev-c/force/affordable/team/README.md). Where a review narrowed a claim, the reviewed version stands.
+**The $150 target remains open.** In a [one-time integrated review](docs/rev-c/force/affordable/INTEGRATION.md), I reproduced 96.2% retention on six simulated tasks. I then ran all ten on the same actuator model. The later static-calibration version completed 118/128 lifts and 109/128 placements. Of 46 actual slides, none met every recovery condition. One reference rescue is insufficient for a comparison. The current estimates are $183.45 per hinge with onboard sensing and $266.46 with an independent station reference. All release gates remain open.
 
-- **Final run (simulation, families 1–5 and 10).** The primary design pairs an N20 10:1 gearmotor, printed 10:1 capstan, motor-shaft encoder and dither with a small bridge load cell, a free-air tare, a relaxation predictor, a 2 kN/m spring and a steel flexure pivot. It scored 95.6% [94.1, 97.0] on 256 devices, with One gram at 83% (108 of 130). It met the protocol's bar for these six families in all four simulated plant conditions (frozen bench, no gear presliding, 4 mN hinge friction on both designs, gear friction ×1.35), 95.6–99.3%. In three Fragile cases its peak exceeded 0.15 N where the reference stayed under.
-- **Second final run (v2, freeze `93d2ec0`, simulation).** V2_priced kept 96.2% [95.0, 97.3], with One gram at 85% (143 against the reference's 137), and met every floor. It also met under gear friction ×1.35 (94.0%, with 1 protection trip). The $114.54 FIT0483 route failed One gram (69%). If the cell's listed hysteresis is a half-width, V2_priced still met (92.9%), but Squeeze cleared its floor by only two devices; with gear wear as well it was inconclusive (90.6% [88.9, 92.2]).
-- **Round two** (six investigators and one reviewer, 18:47–20:05) turned four untested assumptions into requirements:
-  - a two-stage cast silicone face (single-layer faces kept 75–87%);
-  - a tare in the pose and at the temperature of use;
-  - a gear force law for lifting;
-  - a cell normal to the pad;
-  - a guarded microcontroller form of the relaxation predictor.
+[Explore the simulations](docs/rev-c/force/affordable/INTEGRATED.html) · [Reproduce the findings](revc/force/affordable/README.md) · [Historical parallel work](docs/rev-c/force/affordable/PARALLEL-RESEARCH-HANDOVER.md). The owner's one-time request superseded the December 16 timed plan. No hardware work or ongoing run.
 
-  Nothing at or under $100 passed.
-- **Families 6–9** ran only in a new, unverified two-finger model on development objects, with a generic leader that does not model the primary's controller or mechanics: 95.8% [93.7, 97.7]. A review found scoring loopholes in slip recovery and put-down.
-- **Price (calculation with allowances).** $139.69–$159.14 per accepted hinge at a batch of eight, against $923.23 for the reference on the same boundary. Over the allowance uncertainty, the chance of staying at or under $150 is 0.36 with a $265 dead-weight calibration station and 0.17 with the basic station. $25 is impossible, and $50 is impossible with paid labor.
-- **Open.** The contact force sensor and its per-unit gain calibration decide the result, not the motor. The final run kept the reference's compliant face, gave the controller an exact motor and gear model and gave every sensor the same +0.5% gain error. A post-freeze per-unit spread attack (simulation, 96 transfer devices, unreviewed) gave tare alone 32.3%; one station gain point and a power-up breakaway friction test raised it to 94.0%, but One gram fell to 74% (37 of 50), just under the 75% floor. The v2 run settled this with a 1.4 s station self-test: One gram kept 85% on 256 new devices. Gear presliding, hinge friction, wear and creep are unmeasured. No physical measurement exists, and all ten gates stay open.
-
-**The [affordability study](AFFORDABLE-PLAN.md) started at 19:42:32 UTC on December 16.** The comparison ends at 19:42:32 UTC on December 17. The [test contract](docs/rev-c/force/affordable/PROTOCOL.md) counts the same work on the same objects. The $805 lifting hinge excludes the light probe and height adjustment. No low-cost result is established at entry.
+## Earlier force study
 
 **A one gram-force change under load looks achievable in simulation. The force on each side still depends on the object.** See the [interactive study](docs/rev-c/force/index.html), [engineering assessment](docs/rev-c/force/FINDINGS.md) and [evidence guide](revc/force/README.md). The [precision investigation](FORCE-PLAN.md) extends the archived Revision C comparison at `e33eba8`. All ten gates remain open. No board, purchase or physical work is authorized.
 

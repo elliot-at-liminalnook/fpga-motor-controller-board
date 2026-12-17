@@ -1,6 +1,8 @@
 # Start with actual force on both fingers and support through a stop
 
-**For the December 16–17 investigation, start at the [affordability plan](../AFFORDABLE-PLAN.md) and [test contract](../docs/rev-c/force/affordable/PROTOCOL.md).** Keep new experiments under [affordable](force/affordable/README.md) and the frozen studies unchanged. The baseline and physical holds below still apply.
+**The one-time affordability review is closed.** Start with the [audit and limitations](../docs/rev-c/force/affordable/INTEGRATION.md) and [replay instructions](force/affordable/README.md). All recorded seeds are now spent. Use new draws for design decisions. Keep pairs 1, 64, 85 and 102, the early current clamp, thermal trips, the previous tilt model and the original V2 evidence as counterexamples. Neither station nor the powered hold is qualified. Do not resume the historical timed runs below.
+
+The [affordability plan](../AFFORDABLE-PLAN.md) and [test contract](../docs/rev-c/force/affordable/PROTOCOL.md) preserve the original scope. Test the installed sensor before assuming 10% gain spread. With a tight mount, using a calibration weight changed zero outcomes across two jobs on 96 simulated devices. The baseline and physical holds below still apply.
 
 **Keep one drive per motor and measure force at the object in the next comparison.** The [assessment](../docs/rev-c/force/FINDINGS.md) and [interactive report](../docs/rev-c/force/index.html) explain when a one gram-force change is feasible. This is a simulation recommendation. Keep Revision A, Revision B and the archived C study frozen. No board, purchase, physical operation or distribution is authorized.
 

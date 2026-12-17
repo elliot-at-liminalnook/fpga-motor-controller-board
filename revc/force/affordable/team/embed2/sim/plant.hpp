@@ -11,6 +11,8 @@ struct Power {
 
 struct Motor {
     World w;  // A private copy. The pad stiffness changes under side load.
+    const double cushion=w.face_stiff;
+    double history=0.;
     const Rig& r;
     const bool dc;
     const int carrier,refine,ticks;
@@ -102,6 +104,17 @@ struct Motor {
             first=false;
         } else if(last!=u.surface) work+=energy(last)-energy(u.surface);
         last=u.surface+u.surface_inc;
+        // Sensitivity model only. A loaded backing relaxes over 150 ms,
+        // recovers unloaded over 1 s. Account for imposed stiffness work.
+        if(r.softening) {
+            require(r.softening>0. && r.softening<1.,"backing loss");
+            double d=(w.beam_k?link.foot:link.y)-link.face.z;
+            double before=link.face.stored(d);
+            bool loaded=d>w.face_knee;
+            history+=dt*((loaded?1.:0.)-history)/(loaded?.15:1.);
+            w.face_stiff=cushion*(1.-r.softening*history);
+            work+=before-link.face.stored(d);
+        }
         link.surface_rate=u.surface_inc*fs;
         z.least=1e12;
         measured={};

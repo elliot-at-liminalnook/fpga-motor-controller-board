@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can a $150 finger keep its grip?</title>
+<style>
+:root{color-scheme:light;--ink:#122e34;--hot:#a63319;--sea:#006959;--cream:#f5f3ec}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{margin:auto;width:min(94%,1050px);padding:38px 0}a{color:var(--sea)}p{max-width:76ch}h1,h2{font:normal clamp(36px,5vw,64px)/1.07 Georgia,serif;margin:18px 0}h2{font-size:clamp(26px,3vw,34px)}small,.tag{letter-spacing:.11em;font-weight:650;font-size:12px;text-transform:uppercase}header{padding:24px 0}.tag{color:var(--hot)}
+section{background:#fffefb;border:1px solid #d2dcd8;border-radius:14px;margin:18px 0;padding:clamp(14px,3vw,32px)}.row{display:flex;gap:1em;flex-wrap:wrap;align-items:center}.stat{flex:1;min-width:175px;padding:14px 0;border-top:2px solid var(--ink)}.stat strong{display:block;font-size:32px}select,input{font:inherit;color:var(--ink);padding:6px;accent-color:var(--sea);max-width:100%;vertical-align:middle}select{background:white;border:1px solid #738488;border-radius:6px}input[type=range]{width:100%}label{flex:1;min-width:min(235px,100%)}svg{display:block;width:100%}.hot{color:var(--hot)}.sea{color:var(--sea)}.note{color:#40595c;font-size:14px}table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:right;border-bottom:1px solid #d2dcd8;padding:7px}td:first-child,th:first-child{text-align:left}th{font-size:13px}.scroll{overflow:auto}.flag{background:#fff1e9}output{font-weight:700}.bar{height:9px;width:95px;background:#e4e8e6;display:inline-block;margin-left:8px}.bar span{display:block;background:var(--sea);height:100%}
+@media(max-width:600px){.bar{display:none}td,th{padding:4px;font-size:13px}.stat{min-width:130px}}
+</style>
+<main>
+<header><div class="tag">Force lab &nbsp; / &nbsp; December 17, 2026 &nbsp; / &nbsp; simulation</div>
+<h1>Can a $150 finger keep its grip?</h1>
+<p>It can touch gently and make fine adjustments. A sudden loss of friction exposes a different problem. The fingers can sense the slide and still run out of travel trying to stop it.</p>
+<div class="row"><div class="stat"><strong>$183.45</strong>per finger with static calibration</div><div class="stat"><strong>104 / 138</strong>one-gram reference wins kept</div><div class="stat"><strong class="hot">0 / 46</strong>slides fully rescued</div></div>
+<p class="note">The later current limit is shown above. All figures are model results or cost estimates. The ten-task comparison remains unresolved. <a href="INTEGRATION.md">Read the audit and limits</a></p></header>
+<section>
+<small>01 &nbsp; / &nbsp; Event replay</small><h2>What happens when the surface gets slippery?</h2>
+<div class="row"><label>Replay <select id="pair"><option value="1">Pair 1 · runs out of travel</option><option value="64">Pair 64 · still bouncing</option><option value="85">Pair 85 · mesh sensitivity</option></select></label>
+<label>Measure <select id="view"><option value="0">Object height · mm</option><option value="1">Left squeeze · N</option><option value="2">Maximum travel · mm</option></select></label></div>
+<p id="legend"></p><svg id="plot" viewBox="0 0 800 284" role="img" aria-label="Simulated response around a friction drop at zero milliseconds"></svg>
+<label>Time relative to friction loss &nbsp; <output id="at"></output><input id="time" type="range" min="-40" max="350" value="40"></label>
+<p id="sample" aria-live="polite"></p><p class="note">One point per millisecond from a 20 kHz simulation. Orange in the height view shows the same object with the sideways force signal disconnected. The task score uses every sample, including the time outside this view.</p>
+</section>
+<section><small>02 &nbsp; / &nbsp; The score</small><h2>Most grips never needed rescuing</h2>
+<div class="row"><label>Experiment <select id="experiment"><option value="late">Static · limit after 800 ms</option><option value="early">Static · limit after 200 ms</option><option value="dynamic">External reference · no added cap</option><option value="archive">Archived V2 · six only</option></select></label>
+<label><input type="checkbox" id="loose"> Count uneventful holds as wins</label></div>
+<p id="score" aria-live="polite"></p>
+<div class="scroll"><table><thead><tr><th>Task</th><th>Trials</th><th>$805 wins</th><th>Low-cost wins</th><th>Shared</th><th>Kept</th><th>Trips¹</th></tr></thead><tbody id="tasks"></tbody></table></div>
+<p class="note">¹ Low-cost trials with trips. Rows may involve the same unit. Each family needs 24 reference wins and 75% retention. Each experiment uses a different device population. Turn on uneventful holds to see how a misleading average arises.</p>
+</section>
+<section><small>03 &nbsp; / &nbsp; Same 96 units per comparison</small><h2>Which imperfections matter?</h2>
+<div class="row"><label>Current limit <select id="cap"><option value="lateStress">After 800 ms</option><option value="earlyStress">After 200 ms</option></select></label>
+<label>Condition <select id="fault"><option value="compound">Combined stress</option><option value="sensor">Higher hysteresis</option><option value="drift">Zero drift · −5 K</option><option value="backing">Backing softens 20%</option><option value="gear">5 µm gear presliding</option><option value="wear">Gear wear ×1.35</option><option value="noise">Noisier readout</option><option value="tare_only">No gain calibration</option><option value="no_fit">No relaxation predictor</option></select></label></div>
+<p id="stress"></p>
+<h2>Can learning improve the result?</h2>
+<label>Force correction <select id="method"><option value="network">16-unit neural network</option><option value="linear">Linear regression</option><option value="play">Mechanical memory model</option><option value="nominal">No individual gain</option></select></label>
+<p id="learn"></p><p class="note">A separate 96-device draw. Personal calibration is the baseline. Counts are absolute successes, so a gain on one device cannot hide a loss on another. These controls select recorded trials.</p>
+<h2>How much gain error is there to learn?</h2>
+<p>With a well-mounted sensor, the weight calibration changed no outcomes. With broad variation it recovered 44 fine adjustments and 64 squeezes. Measure the assembled fingers before buying into a complex calibration process.</p>
+<label>Sensor and mounting <select id="spread"><option value="tight">Bare cell limits · ideal mount</option><option value="mounted">Add 1% mounting scatter</option><option value="wide">Original broad variation</option></select></label>
+<p id="scale"></p><p class="note">Another 96 devices. No-gain trials exclude personal scale calibration even during commissioning. All retain zeroing, friction identification and contact feedback. The assumed error distributions remain unmeasured.</p>
+</section>
+<section><small>04 &nbsp; / &nbsp; Installation cost</small><h2>How much does a station really save?</h2>
+<div class="row"><label>Station <select id="station"><option value="static">Weight + onboard sensing</option><option value="dynamic">Dynamic reference</option></select></label><label>Paid time per start <output id="minutes"></output><input id="hours" type="range" min="20" max="130" step=".1" value="89.2"></label></div>
+<p id="money"></p><p class="note">Nine starts per eight accepted hinges at $45 per hour. Shared robot costs span 24 axes. Station costs span 80 accepted units. Changing labor time assumes unchanged yield and performance. These assumptions need a timed assembly study.</p>
+</section>
+<p><a href="INTEGRATION.md">Methods, source prices and counterexamples</a> &nbsp; · &nbsp; <a href="PROTOCOL.md">Frozen task definitions</a></p>
+<p class="note">Offline research only. No hardware validation or release. Independent shutdown, passive support and manual restart remain required.</p>
+</main>
+<script>
+"use strict";
+const d=DATA_GOES_HERE;
+const el=id=>document.getElementById(id), value=id=>el(id).value, show=(id,html)=>el(id).innerHTML=html;
+const pct=n=>(100*n).toFixed(1)+'%', usd=x=>'$'+x.toFixed(2);
+function plot(){
+ const a=d.traces[value('pair')],v=+value('view'),t=+value('time'),cols=[[0,1],[2,3,4],[5]][v],max=[22,8,12][v],limit=[18,7.5,8][v];
+ const x=i=>48+728*i/390,y=f=>244-220*f/max,colors=['#006959','#ac401e','#4954b4'];
+ let g='',legend=[],vals=[];
+ for(let j=0;j<=4;j++){let n=max*j/4;g+='<path d="M48 '+y(n)+'H776" stroke="#d4dfdb"/><text x="4" y="'+(y(n)+6)+'">'+n+'</text>'}
+ for(let j=0;j<=300;j+=50){g+='<text x="'+x(j+40)+'" y="271" text-anchor="middle">'+j+'</text>'}
+ g+='<path d="M'+x(40)+' 18V244M48 '+y(limit)+'H776" stroke="#435a62" stroke-dasharray="5 5"/>';
+ cols.forEach((c,i)=>{
+ let name=['With shear sensing','Signal disconnected','Requested','Actual','Estimated','Travel'][c],color=colors[i];
+ g+='<polyline fill="none" stroke="'+color+'" stroke-width="2.6" points="'+a.map((r,k)=>x(k)+','+y(r[c])).join(' ')+'"/>';
+ legend.push('<b style="color:'+color+'">'+name+'</b>');vals.push(name+' '+a[t+40][c].toFixed(3))});
+ g+='<path d="M'+x(t+40)+' 15V244" stroke="#142f34" stroke-width="2"/>';
+ show('plot',g);show('legend',legend.join(' &nbsp; · &nbsp; ')+' &nbsp; / &nbsp; dashed limit '+limit+(v===1?' N':' mm'));show('at',t+' ms');show('sample',vals.join(' &nbsp; · &nbsp; '))
+}
+function score(){
+ const key=value('experiment'),archive=key==='archive',loose=el('loose').checked;
+ el('loose').disabled=archive;
+ const a=archive?d.archive:d[key][loose?'survival':'protocol'];
+ show('score',archive?'Six families only. ':loose?'<b class="hot">Diagnostic only.</b> ':'<b class="hot">Unresolved.</b> Too few successful reference rescues. '+d[key].guarded[7].moved+' low-cost pairs slid. ');
+ if(a.mean)el('score').innerHTML+=pct(a.mean)+' retained, 95% interval '+a.ci.map(pct).join(' to ')+'.';
+ show('tasks',a.tasks.map(q=>'<tr class="'+(q.reference<24||q.retained<.75||q.job===7?'flag':'')+'"><td>'+d.names[q.job]+'</td><td>'+[q.n,q.reference,q.alternative,q.matched,q.reference<24?'Too few':pct(q.retained),q.trips[1]].join('</td><td>')+'</td></tr>').join(''))
+}
+function comparisons(){
+ const z=d.span[value('spread')];
+ show('scale',[3,5].map(k=>d.names[k]+' &nbsp; No gain '+z.nominal[k].success+' &nbsp; · &nbsp; Calibrated '+z.personal[k].success+' &nbsp; · &nbsp; Neural '+z.network[k].success).join('<br>'));
+ const a=d[value('cap')],m=d.training[value('method')];
+ show('stress',[1,3,5].map(k=>{let t=a[value('fault')][k];return d.names[k]+' &nbsp; '+(t?a.static[k].success+' → <strong>'+t.success+'</strong> of 96 <span class="bar"><span style="width:'+pct(t.success/96)+'"></span></span> &nbsp; Trips '+t.trips:'Untested')}).join('<br>'));
+ show('learn',[3,5].map(k=>d.names[k]+' &nbsp; '+d.training.personal[k].success+' → <strong>'+m[k].success+'</strong> of 96 &nbsp; · &nbsp; '+m[k].wins+' gained, '+m[k].losses+' lost').join('<br>'))
+}
+function cost(){
+ const a=d.prices[value('station')],t=+value('hours'),total=a.total-a.parts.labor+t*45/60*9/8;
+ show('minutes',t.toFixed(1)+' min');show('money','<strong class="'+(total>150?'hot':'sea')+'">'+usd(total)+'</strong> per finger &nbsp; · &nbsp; '+usd(total*2)+' per pair &nbsp; · &nbsp; '+usd(a.parts.station)+' per finger for the station. At the assumed '+a.minutes.toFixed(1)+' minutes the estimate is '+usd(a.total)+'.')
+}
+el('station').oninput=()=>{el('hours').value=d.prices[value('station')].minutes;cost()};
+for(let i of document.querySelectorAll('select,input'))i.addEventListener('input',()=>{plot();score();comparisons();cost()});
+plot();score();comparisons();cost();
+</script></html>

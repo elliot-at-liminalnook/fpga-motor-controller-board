@@ -133,6 +133,10 @@ struct Servo {
             vibration=amp*std::sin(tau*c.dither_hz*(tick*dt)+c.dither_rad);
         }
         double set=clamp(wanted+u.correction+vibration,-c.max_I,c.max_I);
+        // The independent winding budget still trips. Remove sustained
+        // torque against stiction after the command stops changing.
+        if(c.hold_A>0. && !u.opening && dg_since>c.hold_delay)
+            set=clamp(set,-c.hold_A,c.hold_A);
         double err=set-iq;
         double limit=c.voltage_limit*(c.dc?1.:1./touch::root3);
         double bus=r.power>1.?r.power:c.bus;

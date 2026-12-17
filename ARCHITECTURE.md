@@ -1,5 +1,7 @@
 # Revision C favors one drive per motor at the limb base
 
+**Keep the inexpensive powered finger as a simulation candidate.** Combine the geared brushed motor, capstan, steel pivot, spring and two-stage pad with local current control, normal force feedback and a separate sideways force channel. Use a guarded relaxation estimate. Preserve authority for an independent stop and mechanical support. The [integrated comparison](docs/rev-c/force/affordable/INTEGRATION.md) exposes inadequate travel during slip recovery. No electronics platform or layout is selected by this result.
+
 **Use a shared interface with local control and independent shutdown.** The [recommendation](docs/rev-c/DECISION.md) compares 13 installations. One motor processor per joint keeps local control separate. Four drives can share a network connection where loss of the group is acceptable. Separate the power, control and mechanical support paths of joints that must back one another up. None of the [release gates](docs/rev-c/COVERAGE.md) has closed.
 
 [Read the architecture study](docs/rev-c/index.html) · [Watch the simulated arm](docs/rev-c/decision.html) · [See the digital implementation](docs/rev-c/BOUNDARIES.md) · [Learn the terms](docs/rev-c/GUIDE.md)

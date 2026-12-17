@@ -1,5 +1,7 @@
 # Can a $150 finger do 90% of the work of an $805 finger?
 
+**Closed as a one-time review on December 17.** The owner's latest instruction supersedes the original work window below. [Integrated results](docs/rev-c/force/affordable/INTEGRATION.md) · [Interactive report](docs/rev-c/force/affordable/INTEGRATED.html) · [Reproduction](revc/force/affordable/README.md). The six-task number survived. The ten-task comparison is unresolved and the revised installed estimates exceed $150. No scheduled continuation or hardware work.
+
 **The owner authorized a 24-hour offline study from December 16 at 19:42:32 UTC to December 17, 2026 at 19:42:32 UTC.** Test the affordability of one powered lifting hinge. Use a pair for grasps. Keep strength, delicacy, reliability and independent protection in view. The owner set $75 and $50 as stretch objectives. All prices and scores are research questions.
 
 The starting point is the [precision study](FORCE-PLAN.md) at `a5fefe5b8352ef244b5c63327cc467e4335c1217`. Its [cost model](docs/rev-c/force/COST.md) counts $805.02 for a single lifting hinge in a batch of eight. It omits some shared robot costs. Its [two fixed fingers](docs/rev-c/force/LOADED_STEP.md) made both signed 1 gram-force changes on 24 of 24 centred lifts but held both absolute forces within 0.25 gram-force on only two. Do not credit it with the extra height drive, fast winding or separate 25 milligram-force probe.

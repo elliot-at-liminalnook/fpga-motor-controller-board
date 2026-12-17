@@ -36,3 +36,4 @@ extern "C" int trial(int nconf,const double* values,int nt,const double* maps,
         return 1;
     }
 }
+#include "pair.hpp"

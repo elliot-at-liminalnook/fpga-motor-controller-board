@@ -313,3 +313,5 @@ FIELD(dg_on,0.)        // 1: dither only while a request change is recent
 FIELD(dg_hold,.3)      // s: dither stays on this long after the last request change
 FIELD(dg_eps,.0005)    // N: request change that counts as a change
 FIELD(dg_ramp,0.)      // s: linear ramp-down of the dither after dg_hold (0 = switch off)
+FIELD(hold_A,0.)
+FIELD(hold_delay,.20)

@@ -48,3 +48,4 @@ FIELD(regular,0)
 // Change of face stiffness per newton of tangential tension.
 FIELD(axial_gain,0.)
 FIELD(compressive_limit,0.)
+FIELD(softening,0.)

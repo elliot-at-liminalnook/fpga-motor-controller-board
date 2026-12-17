@@ -1,5 +1,7 @@
 # Roadmap by evidence gate
 
+**Resolve slip recovery first in the low-cost hand.** [The integrated trial](docs/rev-c/force/affordable/INTEGRATION.md) identifies lost travel and vertical oscillation. Check the usable stroke, independent force reference and energy limits before choosing a new mechanism. Validate on fresh objects with rotation, actual mounting sensitivity, wear and an independent contact solver. Any future physical work needs separate authorization.
+
 **Evaluate scheduled precision separately from contact response.** A [learned movement](docs/rev-c/force/OPENING.md) can use advance notice and practice. An unexpected impact has neither. Verify the force in the preparation interval, the transition back to feedback, independent authorization of the added command and motion after a stop. Keep the live demonstration offline until the verification gates change.
 
 **The next decision concerns the load path.** The [precision force study](docs/rev-c/force/FINDINGS.md) indicates that the same electronics can serve a strong grip and a light probe. The moving parts, sensing and stop distance differ. Test [support under rotation](docs/rev-c/force/LEVEL.md), [first impact and release](docs/rev-c/force/FILM.md) and [correlated sensor errors](docs/rev-c/force/COIL_DRIFT.md) before committing to an implementation. Keep the [original plan and results](FORCE-PLAN.md) as regression cases.

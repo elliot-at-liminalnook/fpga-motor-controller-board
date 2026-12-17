@@ -1,5 +1,9 @@
 # Reproduce the affordable actuation study
 
+**Use the [integrated audit](../../../docs/rev-c/force/affordable/INTEGRATION.md) and [offline comparison](../../../docs/rev-c/force/affordable/INTEGRATED.html) for the December 17 checkpoint.** From the root, run `bash revc/force/affordable/replay_joint.sh` to compile, replay the trials, retrain, compare the saved JSON and page, and execute focused regressions. The script holds the shared heavy-job lock. Run `python3 -Bm revc.force.affordable.check_page` for a separate isolated Chromium control test.
+
+For a single step use `QTHREADS=1 revc/force/affordable/team/q python3 -Bm revc.force.affordable.integrate` and substitute the module and flags from [the script](replay_joint.sh). Each module compares by default. Only `--record` overwrites that stage's results. Never overwrite the historical snapshots. [Evidence](evidence/joint) includes the original station adaptation, two static-coupon policies, stress results, serialized weights, counterexamples and a SHA-256 input manifest in `audit.json`. Same-host reproduction uses Python, NumPy and the native compiler versions below. Cross-platform floating point may differ. The report reads only local data. The original acquisition instructions below are separate.
+
 **Start with the [test contract](../../../docs/rev-c/force/affordable/PROTOCOL.md).** Keep the [original force results](../README.md) and all earlier failures frozen. See the [run plan](../../../AFFORDABLE-PLAN.md) for scope.
 
 Run from the repository root. Set `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1` in the environment. Use one heavy job at a time. Write raw files under `revc/out/affordable`. Do not run earlier hardware or re-export earlier designs.
