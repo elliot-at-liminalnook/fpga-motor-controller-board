@@ -1,5 +1,7 @@
 # Roadmap by evidence gate
 
+**Revision D starts from the builder's experience.** Compare physical error prevention, controller compensation and guided repair on the same manufacturing draws. Track costs through replacement and common failure across a robot. See the [fixed investigation plan](REV-D-PLAN.md).
+
 **Resolve slip recovery first in the low-cost hand.** [The integrated trial](docs/rev-c/force/affordable/INTEGRATION.md) identifies lost travel and vertical oscillation. Check the usable stroke, independent force reference and energy limits before choosing a new mechanism. Validate on fresh objects with rotation, actual mounting sensitivity, wear and an independent contact solver. Any future physical work needs separate authorization.
 
 **Evaluate scheduled precision separately from contact response.** A [learned movement](docs/rev-c/force/OPENING.md) can use advance notice and practice. An unexpected impact has neither. Verify the force in the preparation interval, the transition back to feedback, independent authorization of the added command and motion after a stop. Keep the live demonstration offline until the verification gates change.

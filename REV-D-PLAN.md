@@ -1,0 +1,22 @@
+# Revision D asks what an ordinary builder can assemble reliably
+
+[Evaluation contract](docs/rev-d/CONTRACT.md) · [Reproduction and baseline](revd/README.md)
+
+**Start with assembly error and real contact outcomes.** The owner authorized one continuous eight-hour investigation from **December 17, 2026 at 18:32:07 UTC to December 18 at 02:32:07 UTC**. This ends December 17 at 9:32:07 pm Eastern. No automatic extension. Research, code, digital mechanical design and simulation only. No PCB work, fabrication, purchases, programming devices, hardware operation or external distribution. Preserve every [engineering hold](VERIFICATION.md).
+
+## Compare against the actual failures
+
+Keep Revision C at `f8a0dd46e966f7ed8e1c68de676fca05e04e5fab`. [The integration review](docs/rev-c/force/affordable/INTEGRATION.md) reproduced 96.2% retention across six jobs. The $183.45 later configuration failed all 46 actual slides. The reference achieved one qualifying rescue, so ten-job retention is unresolved. Keep all [ten tasks](docs/rev-c/force/affordable/PROTOCOL.md), the eight-millimeter travel limit, the release tests, thermal trips, individual counterexamples, trained weights and the independent protection boundary. A new assembly screen cannot substitute for any of them.
+
+## Make competing proposals earn their complexity
+
+1. Through 19:02 UTC, reproduce the starting evidence, identify modeling gaps and fix the evaluation contract before tuning. Preserve old sources and results. Build in `revd` and `docs/rev-d`.
+2. Through 20:32, investigate dimensional evidence, compliant registration, prefabricated interfaces, drive alternatives, grip stability and how to detect incorrect assembly. Eliminate proposals that fail basic force, travel, power or geometry checks.
+3. Through 22:32, model printer, lot, builder and unit effects across mechanisms. Separate installed truth from signals available to commissioning. Test substitutions, combined faults, reassembly and unobservable errors.
+4. Through 00:32, optimize across shared populations, compare learned and conventional diagnostics where informative and run full closed-loop trials. Account for labor, failed starts, fixtures, electronics and servicing.
+5. Through 01:32, challenge selected mechanisms on unseen lots and adversarial assemblies. Independently verify the strongest claims and retain disconfirming evidence.
+6. Through 02:32:07, consolidate results, replay checks, inspect the local interactive report and hand over unresolved tests. Adapt earlier allocations to evidence. Record meaningful checkpoints as work proceeds.
+
+## Aspirations are research targets
+
+Compare commercial installed cost below $150 with $100, $75 and $50 stretches, assembly below 30 minutes, commissioning below two minutes, no manual precision adjustment and no specialized equipment. Seek 95% initial success, 99.5% after guided correction, 95% capability retained after reassembly and 90% useful work against the precision reference. Report absolute failures, bad units accepted, full-system consequences at 24 and 48 axes and assumptions that dominate. No claim of novice success without observations of actual builders.

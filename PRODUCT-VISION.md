@@ -1,5 +1,7 @@
 # One robotics actuator interface, two ranges of physical effort
 
+**Revision D · December 17, 2026.** Aim for a mechanism someone can assemble with a consumer printer, basic tools and commodity parts. Let geometry locate parts, commissioning explain errors and independent protection remain in control. Compare the cost of the whole working mechanism including failed builds and repairs. See the [owner's research targets](REV-D-PLAN.md).
+
 **Owner direction · December 12, 2026.** A hand should be able to increase its grip gently and repeatably. A wheel should be able to catch a falling robot. Both should report what happened, at what instant, and how much authority remains. Design for personal robots and open development first. Maximum rpm is secondary.
 
 Our product is a general-purpose actuator controller for balancing wheels, arms, hands, grippers, legs, multifunction appendages and experimental mechanisms. The first proposal centralized electronics. The [Revision C comparison](docs/rev-c/DECISION.md) favors the fixed end of the limb for the four-finger arm. Keep placement open for other mechanisms. Count every sensor, cable, cooler, protection device and shared service when comparing performance per dollar. There is no fixed price ceiling. Standardize the host experience and expansion points where useful.

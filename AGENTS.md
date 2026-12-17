@@ -1,8 +1,10 @@
 # Motor controller engineering
 
-Start with the [active Revision C study](REV-C-PLAN.md), [rebuild and evidence](revc/README.md), [status](STATUS.md), [vision](PRODUCT-VISION.md) and [requirements](REQUIREMENTS.md). The [B handover](board/rev-b/HANDOVER.md) identifies the preserved design and its failures. Use [verification](VERIFICATION.md) for release gates. The process and tool rules in [CLAUDE.md](CLAUDE.md) also apply.
+Start with [Revision D](REV-D-PLAN.md), [status](STATUS.md), [vision](PRODUCT-VISION.md) and [requirements](REQUIREMENTS.md). Preserve the [Revision C study](REV-C-PLAN.md), [rebuild and evidence](revc/README.md) and [B handover](board/rev-b/HANDOVER.md). Use [verification](VERIFICATION.md) for release gates. The process and tool rules in [CLAUDE.md](CLAUDE.md) also apply.
 
-**The owner stopped B and authorized Revision C architecture and simulation.** Preserve the held A and B designs, tests and archives. Do not resume their development or start a C board. Work in this thread. No fabrication, purchases, external distribution, programming or powered hardware work.
+**The owner authorized Revision D research, digital mechanics, software and simulation.** Preserve A, B and the entire C implementation and evidence at `f8a0dd4`. Extend C via `revd` and `docs/rev-d`. Work in this thread. No PCB development, fabrication, purchases, external distribution, programming devices or powered hardware work. Respect the fixed end time in the plan.
+
+Keep the ten manipulation tasks and failure cases. A commissioning pass is a prediction. Evaluate it against independently computed outcomes and report unsafe acceptances, refused good assemblies and unidentified defects separately. Keep actual dimensions and future events out of deployed controller inputs. Draw fresh device lots for selection and final evaluation. Never translate synthetic yields into claims about human builders.
 
 Engineering conservatism must be traceable to a requirement, physical constraint or credible failure scenario. Every significant cost, complexity or performance penalty should have a documented justification. Prefer measured evidence over speculative margins, and distinguish protection against a fault from continuous operation during that fault.
 
