@@ -20,3 +20,8 @@ Keep Revision C at `f8a0dd46e966f7ed8e1c68de676fca05e04e5fab`. [The integration 
 ## Aspirations are research targets
 
 Compare commercial installed cost below $150 with $100, $75 and $50 stretches, assembly below 30 minutes, commissioning below two minutes, no manual precision adjustment and no specialized equipment. Seek 95% initial success, 99.5% after guided correction, 95% capability retained after reassembly and 90% useful work against the precision reference. Report absolute failures, bad units accepted, full-system consequences at 24 and 48 axes and assumptions that dominate. No claim of novice success without observations of actual builders.
+
+## Checkpoint record
+
+- 18:42 UTC. Checked archived trees and the prior receipt. The existing ten-job replay, model retraining, page comparison and 77 tests passed. The earlier study's failed grasps remain reproducible.
+- 18:44 UTC. [Clearance](docs/rev-d/PRINT.md) and [mechanical interventions](docs/rev-d/DRIVES.md) point to separate locating surfaces and a spring that stiffens under load. Stroke alone did not produce reliable rescues.

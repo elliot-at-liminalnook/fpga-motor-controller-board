@@ -3,3 +3,9 @@
 **Run from the repository root.** Start with `python3 -Bm revd.baseline`. It verifies the archived trees against `f8a0dd4` and checks the original Revision C receipt. For the precise earlier finger comparison use `bash revc/force/affordable/replay_joint.sh`. This checks the original outcomes including failures.
 
 Follow the [study plan](../REV-D-PLAN.md) and [evaluation contract](../docs/rev-d/CONTRACT.md). Serialize heavy work through `QTHREADS=1 revc/force/affordable/team/q` with the command as arguments. Keep scratch output under `revd/out`. Use explicit seeds and retain enough information to reproduce failed cases. No hardware interfaces.
+
+## Use the offline data first
+
+The source extracts, licenses and optional network rebuild are in [inputs](inputs/README.md). `python3 -Bm revd.dimensions` checks clearance calculations. [Measurements and assumptions](../docs/rev-d/PRINT.md) distinguish hole diameter, scale and location errors. The [drive screen](../docs/rev-d/DRIVES.md) separates rotor gearing from cable travel. Prepared digital models use the original C compiler, Python and NumPy. No CAD or firmware is sent to a machine.
+
+Use `QTHREADS=1 revc/force/affordable/team/q python3 -Bm revd.pilot` to check the spring intervention. `python3 -Bm revd.pilot --summary` reads the stored outcomes immediately. The comparison scripts use `--record` only when creating a new study archive. Preserve unsuccessful rows. The SHA-256 hashes refer to the uncompressed, deterministically ordered lines of JSON. Never overwrite a historical selection with retuned results.
