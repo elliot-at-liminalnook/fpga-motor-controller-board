@@ -38,3 +38,5 @@ Compare commercial installed cost below $150 with $100, $75 and $50 stretches, a
 - 21:03 UTC. [Repeated grips](docs/rev-d/DUTY.md) on a clean station improved with zero tracking. A trapped object under preload can poison the zero. Simulate an independent opening check. Allow the grasped object to rotate in the guide study.
 
 - 21:32 UTC. The nominated design lost 200 of 1,920 starts at the station. Preserve all results. [Derive the pad mismatch, test an additional observation and freeze a separate comparison](docs/rev-d/REWORK.md) on unused seeds.
+
+- 22:21 UTC. All twelve first-panel arms completed 960 paired cases each. The precision reference rescued just 11 moving objects. Keep the larger, predeclared support check. Thirty [matching trace reconstructions](revd/story.py) reproduce the original scores. Several placements touched the table but lacked full clearance. Challenge lateral table friction and controlled unloading separately.
