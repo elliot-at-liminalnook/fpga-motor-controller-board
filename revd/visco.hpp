@@ -81,20 +81,35 @@ public:
     void commit() {starts+=(next.sliding && old.sliding!=next.sliding);old=next;}
 };
 
+struct Cylinder {
+    double radius,inertia,viscous;
+    // Position is rim travel R*angle. Inertia ratio is I/(m*R^2).
+    // Moving upward on the right decreases deformation at that face.
+    double speed(double mass,double dt,double start,double difference) const {
+        double effective=mass*inertia;
+        return (start*(effective-.5*dt*viscous)+dt*difference)/(effective+.5*dt*viscous);
+    }
+};
+
 class Slide {
     const touch::Object& obj;
+    Cylinder disk;
     double h,m,tap=0.,v=0.,x=0.,z=0.,u=0.;
     Patch l,r;
     touch::Capture out{};
 public:
-    double numerical=0.,guide_J=0.;
+    double numerical=0.,guide_J=0.,rim=0.,rate=0.,angular_J=0.;
     double switches() const {return l.starts+r.starts;}
-    Slide(const touch::Object& o,const touch::Shear& a,const touch::Shear& b,const Layer& mat)
-        :obj(o),h(study::dt/o.refine),m(o.mass),
+    Slide(const touch::Object& o,const touch::Shear& a,const touch::Shear& b,const Layer& mat,
+          Cylinder roll={})
+        :obj(o),disk(roll),h(study::dt/o.refine),m(o.mass),
          l(mat,mat.slopeL,a.stiffness,a.kinetic,h),
          r(mat,mat.slopeR,b.stiffness,b.kinetic,h) {
         require(m>=.01 && m<=1. && o.refine>=1. && o.refine<=64. && floor(o.refine)==o.refine,
                 "object data");
+        require((disk.radius==0. && disk.inertia==0. && disk.viscous==0.) ||
+              (disk.radius>=.003 && disk.radius<=.12 && disk.inertia>=.2 && disk.inertia<=1.
+                && disk.viscous>=0. && disk.viscous<=50.), "rolling object domain");
     }
 
     touch::Capture move(const touch::Motion& y,double left,double right,
@@ -103,16 +118,25 @@ public:
         double dl=guide_l/obj.refine,dr=guide_r/obj.refine;
         out.floor=out.shear_a=out.shear_b=0.;
         for(int t=0;t<int(obj.refine);++t) {
-            double next=0.,dz=h*v;
+            double next=0.,dz=h*v,turn=h*rate,after=rate;
             double weight=m*obj.weight+y.down;
             int iter=0;
             for(;;) {
-                double f=l.predict(step+dl-dz,y.mu_a*left)+r.predict(step+dr-dz,y.mu_b*right);
+                double f=l.predict(step+dl-dz+turn,y.mu_a*left)+r.predict(step+dr-dz-turn,y.mu_b*right);
                 next=v+(f-weight)*h/m;
                 double inc=std::max(-z,(next+v)*.5*h);
-                if(std::abs(inc-dz)<2.e-15) break;
+                if(disk.radius) after=disk.speed(m,h,rate,r.force-l.force);
+                double arc=.5*h*(after+rate);
+                if(std::abs(inc-dz)<2.e-15 && std::abs(arc-turn)<2.e-15) break;
                 require(++iter<40,"inconsistent rate-dependent slip");
                 dz=inc;
+                turn=arc;
+            }
+            if(disk.radius) {
+                double arc=.5*h*(after+rate);
+                rim+=arc;
+                out.heat_J+=disk.viscous*arc*arc/h;
+                rate=after;
             }
             double up=l.force+r.force;
             if(z+.5*h*(v+next)<0.) {
@@ -140,6 +164,10 @@ public:
         x+=study::dt*(u+study::dt*.5*a);
         u+=study::dt*a;
         out.vertical_J=.5*m*v*v+m*obj.weight*z+l.stored()+r.stored();
+        if(disk.radius) {
+            angular_J=.5*m*disk.inertia*rate*rate;
+            out.vertical_J+=angular_J;
+        }
         out.balance_J=out.arm_J+guide_J+out.disturbance_J-out.vertical_J-out.heat_J-out.ground_J-numerical;
         out.bulk_a=l.travel();out.bulk_b=r.travel();
         out.center=x;out.lateral=u;out.height=z;out.speed=v;

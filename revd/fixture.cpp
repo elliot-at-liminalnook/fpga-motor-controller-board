@@ -33,31 +33,45 @@ struct Setup {
            accelerometer_gain,accel_latency,residual,cable_hz,cable_phase;
     Layer polymer;
     Guide axisL,axisR;
+    double edge,interval,absolute,slow,slow_samples;
+    Cylinder roll;
 };
 struct Extra {
     SamplePair record;
     double shearL,shearR,slipForce,additionalA,sourceJ,heatJ,maxA,marginJ,estimatedR,
            motorL,motorR,encoderL,encoderR,allowed,padL,padR,integrator,loss,switches,
            raw_reaction,lift_accel,measured_accel,
-           guideL,guideR,reactionL,reactionR,exchange,work_error,carL,carR;
+           guideL,guideR,reactionL,reactionR,exchange,work_error,carL,carR,
+           angle,spin,rotation_J;
 };
 struct Supervisor {
     double level=0.,value=0.,request=0.;
     double extra=0.,low=0.;
+    double recent[32]{};
+    int below=0;
     int first=-1;
     bool alarm=false,open=false;
     // Controller inputs: public task type and schedule, delayed shear,
     // previous observed normal force and a policy. No mass/friction inputs.
     void update(int k, bool placing,double observed,double estimate,
                 double rate,double threshold,int samples,double high,
-                double pulse,int duration,double base,double limit) {
+                double pulse,int duration,double base,double limit,const Setup& v) {
         value=observed;
         if(k>=38000 && !alarm && !open) {
-            if(k==38000) level=value;
+            if(k==38000) {
+                level=value;
+                for(double& s:recent) s=value;
+            }
             bool descending=placing && k>=53000;
-            if(value<level*(descending?.50:threshold)) ++low;
+            bool edge=v.edge>0. && !descending;
+            bool falling=recent[(k/20+32-int(v.interval))%32]-value>max(v.absolute,v.edge*level);
+            recent[(k/20)%32]=value;
+            bool deficit=value<level*(descending?.50:threshold);
+            if(edge && v.slow>0. && value<v.slow*level) ++below;
+            else below=0;
+            if(deficit && (!edge || falling)) ++low;
             else { low=0; level+=.004*(value-level); }
-            if(low>=samples && level>.4) {
+            if((low>=samples || below>=v.slow_samples) && level>.4) {
                 if(descending) open=true;
                 else {alarm=true;first=k;}
             }
@@ -80,6 +94,8 @@ template<class Axis> void trial(const Program& a,const Program& b,const Setup& v
     require(whole(v.compensate,0,2) && whole(v.accel_latency,0,30) &&
             v.jolt_width>=.01 && v.carried>=0. && v.estimated_mass>=0. &&
             v.accelerometer_noise>=0. && std::abs(v.jolt)<=.001,"reaction model");
+    require(v.edge>=0. && v.edge<1. && whole(v.interval,1,31) && v.absolute>=0.
+           && whole(v.slow_samples,1,80) && v.slow>=0. && v.slow<1.,"event discriminator");
     Axis left(a), right(b);
     touch::Object object{};
     object.mass=v.m; object.weight=9.80665; object.refine=v.refine; object.translation=1.;
@@ -96,7 +112,8 @@ template<class Axis> void trial(const Program& a,const Program& b,const Setup& v
     // Construct the alternate only when requested. Both use the exact
     // same axis implementation and event supervisor.
     std::unique_ptr<Slide> slide;
-    if(alternate) slide=std::make_unique<Slide>(object,ls,rs,v.polymer);
+    require(alternate || (!v.roll.radius && !v.roll.inertia && !v.roll.viscous),"rolling requires layer");
+    if(alternate) slide=std::make_unique<Slide>(object,ls,rs,v.polymer,v.roll);
     touch::Capture s{};
     touch::Motion move{};
     Noise noise(v.seed,17281);
@@ -148,7 +165,7 @@ template<class Axis> void trial(const Program& a,const Program& b,const Setup& v
             buffer[(i/20)%32]=observed;
             double value=v.shear?buffer[(i/20+32-int(v.delay_ms))%32]:0.;
             c.update(i,placing,value,estimate,v.rate,v.trigger,int(v.samples),v.max_request,
-                     v.pulse,int(v.duration),v.base,v.kick_limit);
+                     v.pulse,int(v.duration),v.base,v.kick_limit,v);
         }
         Frame u{};
         u.target=c.request;u.withdraw=c.open;u.supply=1.;
@@ -185,7 +202,9 @@ template<class Axis> void trial(const Program& a,const Program& b,const Setup& v
               x.x,y.x,x.encoder,y.encoder,double(allowed),s.bulk_a,s.bulk_b,
               alternate?slide->numerical:0.,s.heat_J,alternate?slide->switches():0.,
               raw,acceleration,measured_a,liftL,liftR,forceL,forceR,drive_J,
-              alternate?drive_J-slide->guide_J:0.,x.carrier,y.carrier},width,out+i*width);
+              alternate?drive_J-slide->guide_J:0.,x.carrier,y.carrier,
+              v.roll.radius?slide->rim/v.roll.radius:0.,v.roll.radius?slide->rate/v.roll.radius:0.,
+              alternate?slide->angular_J:0.},width,out+i*width);
     }
 }
 }

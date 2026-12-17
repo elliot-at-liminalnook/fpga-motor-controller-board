@@ -18,7 +18,14 @@ CPP=HERE/"fixture.cpp"
 FIELDS=P.FIELDS+("shearL shearR slipForce additionalA sourceJ heatJ maxA marginJ estimatedR "
                  "motorL motorR encoderL encoderR allowed padL padR integrator loss switches "
                  "raw_reaction lift_accel measured_accel guideL guideR reactionL reactionR "
-                 "exchange work_error carL carR").split()
+                 "exchange work_error carL carR angle spin rotation_J").split()
+
+
+@dataclass(frozen=True)
+class Cylinder:
+    radius: float=0.
+    inertia: float=0.
+    viscous: float=0.
 
 
 @dataclass(frozen=True)
@@ -27,6 +34,15 @@ class Guide:
     center: float=0.
     arc: int=0
     tilt: float=0.
+
+
+@dataclass(frozen=True)
+class Edge:
+    fraction: float=0.
+    interval: int=2
+    absolute: float=0.
+    slow: float=0.
+    samples: int=8
 
 
 @dataclass(frozen=True)
@@ -112,7 +128,8 @@ def native():
 
 
 def grip(ps,i,seed,settings=Policy(),*,delay=-1.,drop=1.,refine=1,rate=240.,shear=True,
-         objects=None,layer=None,object_ratio=1.,slopes=(1.,1.),weakening=None,guides=(Guide(),Guide())):
+         objects=None,layer=None,object_ratio=1.,slopes=(1.,1.),weakening=None,
+         guides=(Guide(),Guide()),edge=Edge(),roll=Cylinder()):
     o=P.bank(seed) if objects is None else objects
     k=o['kobj'][i]
     material=np.zeros(20)
@@ -128,7 +145,7 @@ def grip(ps,i,seed,settings=Policy(),*,delay=-1.,drop=1.,refine=1,rate=240.,shea
             material[18:]=weakening
     config=np.array([o['m'][i],*o['mu'][i],o['kin'][i],*.8*k,*o['gap'][i],
                     delay,refine,o['seed'][i],drop,rate,shear,*astuple(settings),*material,
-                    *astuple(guides[0]),*astuple(guides[1])],float)
+                    *astuple(guides[0]),*astuple(guides[1]),*astuple(edge),*astuple(roll)],float)
     require(np.all(np.isfinite(config)) and len(ps)==2,'invalid config')
     a,b=[P.fixture(p,1./ki) for p,ki in zip(ps,k)]
     n=56000 if delay<0 else 84000
