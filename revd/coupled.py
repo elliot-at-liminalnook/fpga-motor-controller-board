@@ -19,7 +19,7 @@ class Control:
     stance:str='mass'
     tuning:bool=True
     period:int=5
-    release:float=0.
+    trim:float=1.
 
     def model(self,layout):
         return M.Design(path=layout.drive,spring=layout.spring,guide=layout.guide_rate,
@@ -66,7 +66,7 @@ def instrument(case,s,w,z,m,i,c=Control()):
         pre=3e-6*w.slip_scale*exp(.4*z['gearshift'][i]),hard_share=.25)
     T.require(not (s.cpr<1 or c.period<1 or min(params['kt'],params['r'])<=0),'outside drive model')
     assist=min(q.law['dither']*c.vibration,.95*q.law['max_I'])
-    return q.modify(world=params,rig=r,law={'dither':assist})
+    return q.modify(world=params,rig=r,law={'dither':assist,'spring_v':.85*c.trim})
 
 
 def calibrate(q,s,c=Control(),*,jig_error=0.,scale=None):
