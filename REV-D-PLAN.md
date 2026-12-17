@@ -40,3 +40,7 @@ Compare commercial installed cost below $150 with $100, $75 and $50 stretches, a
 - 21:32 UTC. The nominated design lost 200 of 1,920 starts at the station. Preserve all results. [Derive the pad mismatch, test an additional observation and freeze a separate comparison](docs/rev-d/REWORK.md) on unused seeds.
 
 - 22:21 UTC. All twelve first-panel arms completed 960 paired cases each. The precision reference rescued just 11 moving objects. Keep the larger, predeclared support check. Thirty [matching trace reconstructions](revd/story.py) reproduce the original scores. Several placements touched the table but lacked full clearance. Challenge lateral table friction and controlled unloading separately.
+
+- 22:36 UTC. The [supplementary reference](docs/rev-d/PANELS.md) supports family seven with 55 wins. The original wide cassette still misses the family floor. Freeze [a smaller, faster intervention](docs/rev-d/INTERVENTION.md) on independent builds.
+- 22:44 UTC. [Phone camera model](docs/rev-d/OPTICS.md) favors registration in a common plane. Check the optical assumptions before charging a low fixture cost.
+- 22:48 UTC. [Service](docs/rev-d/SERVICE.md) exposed large losses from repeated screening of an untouched stiff pad. Keep the replacement tip accessible without undoing the whole mechanism.
