@@ -10,19 +10,24 @@ struct Layer {
     double k[7];
     double object_ratio;
     double slopeL,slopeR; // assembly-dependent modulus multipliers
+    double length,heal; // optional weakening distance and recovery time
 };
 
 class Patch {
     struct State {
         double arm[7]{},x=0.,f=0.,energy=0.;
         int sliding=0;
+        double strength=1.;
     };
     State old{},next{};
-    double k,modulus,inv,kin,fac[7]{},spring[7]{},elastic[7]{};
+    double k,modulus,inv,kin,fac[7]{},spring[7]{},elastic[7]{},length,heal;
 public:
     double slip=0.,heat=0.,force=0.,algorithmic=0.;
+    int starts=0;
     Patch(const Layer& a,double scale,double ko,double kinetic,double dt)
-        :k(a.equilibrium*scale),modulus(k),inv(1./(ko*a.object_ratio)),kin(kinetic) {
+        :k(a.equilibrium*scale),modulus(k),inv(1./(ko*a.object_ratio)),kin(kinetic),
+         length(a.length),heal(a.heal>0. ? dt/a.heal:0.) {
+        require(length>=0. && ((length>0.)==(heal>0.)),"weakening law");
         require(k>0. && inv>0. && kin>0. && kin<=1. && dt>0.,"material domain");
         for(int j=0;j<7;++j) {
             require(a.rates[j]>0. && a.k[j]>=0.,"negative Maxwell strength");
@@ -41,12 +46,20 @@ public:
         for(int j=0;j<7;++j) start+=fac[j]*old.arm[j];
         double trial=(start+modulus*(delta+inv*old.f))/(1.+modulus*inv);
         int sign=(trial>0.)-(trial<0.);
-        double bound=(sign==old.sliding?kin:1.)*cap;
+        double bound=length?cap*(kin+(1.-kin)*old.strength):(sign==old.sliding?kin:1.)*cap;
         next.sliding=(std::abs(trial)>bound && cap>0.)?sign:0;
-        force=std::abs(trial)>bound ? sign*cap*kin : trial;
+        force=std::abs(trial)>bound ? (length?sign*bound:sign*cap*kin) : trial;
         double dx=(force-start)/modulus;
         double interface=delta-dx-(force-old.f)*inv;
         slip=next.sliding ? interface:0.;
+        // Rate sensitivity screen, NOT calibrated to a particular pad.
+        // Exact state evolution for constant plastic speed over this step.
+        if(length) {
+            double decay=heal+std::abs(slip)/length;
+            double eq=heal/decay;
+            next.strength=eq+(old.strength-eq)*std::exp(-decay);
+            require(next.strength>=-1.e-12 && next.strength<=1.+1.e-12,"friction state");
+        }
         next.f=force;
         next.x=old.x+dx;
         next.energy=.5*(k*next.x*next.x+inv*force*force);
@@ -65,7 +78,7 @@ public:
             "patch energy");
         return force;
     }
-    void commit() {old=next;}
+    void commit() {starts+=(next.sliding && old.sliding!=next.sliding);old=next;}
 };
 
 class Slide {
@@ -74,7 +87,8 @@ class Slide {
     Patch l,r;
     touch::Capture out{};
 public:
-    double numerical=0.;
+    double numerical=0.,guide_J=0.;
+    double switches() const {return l.starts+r.starts;}
     Slide(const touch::Object& o,const touch::Shear& a,const touch::Shear& b,const Layer& mat)
         :obj(o),h(study::dt/o.refine),m(o.mass),
          l(mat,mat.slopeL,a.stiffness,a.kinetic,h),
@@ -83,15 +97,17 @@ public:
                 "object data");
     }
 
-    touch::Capture move(const touch::Motion& y,double left,double right,double) {
+    touch::Capture move(const touch::Motion& y,double left,double right,
+                        double guide_l=0.,double guide_r=0.) {
         double step=(y.lift-tap)/obj.refine;
+        double dl=guide_l/obj.refine,dr=guide_r/obj.refine;
         out.floor=out.shear_a=out.shear_b=0.;
         for(int t=0;t<int(obj.refine);++t) {
             double next=0.,dz=h*v;
             double weight=m*obj.weight+y.down;
             int iter=0;
             for(;;) {
-                double f=l.predict(step-dz,y.mu_a*left)+r.predict(step-dz,y.mu_b*right);
+                double f=l.predict(step+dl-dz,y.mu_a*left)+r.predict(step+dr-dz,y.mu_b*right);
                 next=v+(f-weight)*h/m;
                 double inc=std::max(-z,(next+v)*.5*h);
                 if(std::abs(inc-dz)<2.e-15) break;
@@ -115,6 +131,7 @@ public:
             numerical+=l.algorithmic+r.algorithmic;
             out.disturbance_J-=y.down*dz;
             out.arm_J+=step*up;
+            guide_J+=dl*l.force+dr*r.force;
             l.commit();
             r.commit();
         }
@@ -123,7 +140,7 @@ public:
         x+=study::dt*(u+study::dt*.5*a);
         u+=study::dt*a;
         out.vertical_J=.5*m*v*v+m*obj.weight*z+l.stored()+r.stored();
-        out.balance_J=out.arm_J+out.disturbance_J-out.vertical_J-out.heat_J-out.ground_J-numerical;
+        out.balance_J=out.arm_J+guide_J+out.disturbance_J-out.vertical_J-out.heat_J-out.ground_J-numerical;
         out.bulk_a=l.travel();out.bulk_b=r.travel();
         out.center=x;out.lateral=u;out.height=z;out.speed=v;
         return out;

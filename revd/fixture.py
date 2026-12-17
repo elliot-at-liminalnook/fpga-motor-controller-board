@@ -16,7 +16,17 @@ import hashlib
 
 CPP=HERE/"fixture.cpp"
 FIELDS=P.FIELDS+("shearL shearR slipForce additionalA sourceJ heatJ maxA marginJ estimatedR "
-                 "motorL motorR encoderL encoderR allowed padL padR integrator loss").split()
+                 "motorL motorR encoderL encoderR allowed padL padR integrator loss switches "
+                 "raw_reaction lift_accel measured_accel guideL guideR reactionL reactionR "
+                 "exchange work_error carL carR").split()
+
+
+@dataclass(frozen=True)
+class Guide:
+    curvature: float=0.
+    center: float=0.
+    arc: int=0
+    tilt: float=0.
 
 
 @dataclass(frozen=True)
@@ -42,6 +52,18 @@ class Policy:
     pattern: int=0
     bias: float=0.
     kick_limit: float=5.6
+    carried: float=0.
+    jolt: float=0.
+    jolt_s: float=2.02
+    jolt_width: float=.105
+    compensate: int=0
+    estimated_mass: float=0.
+    accelerometer_noise: float=.035
+    accelerometer_gain: float=1.
+    accel_latency: int=2
+    residual: float=0.
+    cable_hz: float=41.
+    cable_phase: float=0.
 
 
 def manifest():
@@ -90,18 +112,23 @@ def native():
 
 
 def grip(ps,i,seed,settings=Policy(),*,delay=-1.,drop=1.,refine=1,rate=240.,shear=True,
-         objects=None,layer=None,object_ratio=1.,slopes=(1.,1.)):
+         objects=None,layer=None,object_ratio=1.,slopes=(1.,1.),weakening=None,guides=(Guide(),Guide())):
     o=P.bank(seed) if objects is None else objects
     k=o['kobj'][i]
-    material=np.zeros(18)
+    material=np.zeros(20)
+    require(weakening is None or (layer is not None and len(weakening)==2 and min(weakening)>0),
+            'invalid friction transition')
     if layer is not None:
         from .shear import RELAX
         mod=layer.stiffness()
         require(settings.drag==0. and not settings.pattern and settings.ks==1. and
                 object_ratio>0. and mod[0]>0. and len(slopes)==2 and min(slopes)>0.,'ambiguous law')
-        material[:]=[mod[0],*(1./RELAX),*mod[1:],object_ratio,*slopes]
+        material[:18]=[mod[0],*(1./RELAX),*mod[1:],object_ratio,*slopes]
+        if weakening is not None:
+            material[18:]=weakening
     config=np.array([o['m'][i],*o['mu'][i],o['kin'][i],*.8*k,*o['gap'][i],
-                    delay,refine,o['seed'][i],drop,rate,shear,*astuple(settings),*material],float)
+                    delay,refine,o['seed'][i],drop,rate,shear,*astuple(settings),*material,
+                    *astuple(guides[0]),*astuple(guides[1])],float)
     require(np.all(np.isfinite(config)) and len(ps)==2,'invalid config')
     a,b=[P.fixture(p,1./ki) for p,ki in zip(ps,k)]
     n=56000 if delay<0 else 84000

@@ -5,18 +5,41 @@
 #include "visco.hpp"
 namespace revd {
 using namespace study;
+// Kinematic mapping from carriage travel to vertical surface movement.
+// Sag curvature in 1/m, with an optional exact circular arc. The
+// derivative maps the vertical reaction back to a resisting normal load.
+struct Guide {
+    double curvature,center,arc,tilt;
+    double slope(double x) const {
+        double a=(x-center)*curvature;
+        if(!arc) return tilt+a;
+        require(std::abs(a)<.99,"pivot angle");
+        return tilt+a/std::sqrt(1.-a*a);
+    }
+    double rise(double x) const {
+        if(!arc) return tilt*x+.5*curvature*x*(x-2.*center);
+        double u=center*curvature,v=(x-center)*curvature;
+        require(std::abs(u)<.99 && std::abs(v)<.99 && curvature!=0.,"pivot radius");
+        return tilt*x+(std::sqrt(1.-u*u)-std::sqrt(1.-v*v))/curvature;
+    }
+};
 struct Setup {
     double m, muL, muR, kinetic, kL, kR, gapL, gapR;
     double delay, refine, seed, drop, rate, shear;
     double drag, ks, shift, fall_time, tau, noise, trigger, samples;
     double max_request, pulse, duration, delay_ms, drift, leak, gain, base;
     double ms, unload, pattern, bias, kick_limit;
+    double carried,jolt,jolt_s,jolt_width,compensate,estimated_mass,accelerometer_noise,
+           accelerometer_gain,accel_latency,residual,cable_hz,cable_phase;
     Layer polymer;
+    Guide axisL,axisR;
 };
 struct Extra {
     SamplePair record;
     double shearL,shearR,slipForce,additionalA,sourceJ,heatJ,maxA,marginJ,estimatedR,
-           motorL,motorR,encoderL,encoderR,allowed,padL,padR,integrator,loss;
+           motorL,motorR,encoderL,encoderR,allowed,padL,padR,integrator,loss,switches,
+           raw_reaction,lift_accel,measured_accel,
+           guideL,guideR,reactionL,reactionR,exchange,work_error,carL,carR;
 };
 struct Supervisor {
     double level=0.,value=0.,request=0.;
@@ -54,6 +77,9 @@ template<class Axis> void trial(const Program& a,const Program& b,const Setup& v
             v.tau>=0. && v.unload>=0. && v.shear>=0. && v.shear<=1.,
             "invalid fixture settings");
     require(!a.r.legacy || v.pulse==0.,"reference current override not supported");
+    require(whole(v.compensate,0,2) && whole(v.accel_latency,0,30) &&
+            v.jolt_width>=.01 && v.carried>=0. && v.estimated_mass>=0. &&
+            v.accelerometer_noise>=0. && std::abs(v.jolt)<=.001,"reaction model");
     Axis left(a), right(b);
     touch::Object object{};
     object.mass=v.m; object.weight=9.80665; object.refine=v.refine; object.translation=1.;
@@ -63,6 +89,9 @@ template<class Axis> void trial(const Program& a,const Program& b,const Setup& v
     };
     auto ls=skin(v.kL),rs=skin(v.kR);
     bool alternate=v.polymer.equilibrium>0.;
+    require(alternate || (!v.axisL.curvature && !v.axisR.curvature && !v.axisL.tilt && !v.axisR.tilt),
+            "guide needs two surface kinematics");
+    double prevL=0.,prevR=0.,liftL=0.,liftR=0.,drive_J=0.;
     touch::Block original(object,ls,rs);
     // Construct the alternate only when requested. Both use the exact
     // same axis implementation and event supervisor.
@@ -71,6 +100,8 @@ template<class Axis> void trial(const Program& a,const Program& b,const Setup& v
     touch::Capture s{};
     touch::Motion move{};
     Noise noise(v.seed,17281);
+    Noise accelerometer(v.seed,84814);
+    double previous_pos=0.,prior_speed=0.,history[32]{},raw=0.,measured_a=0.;
     Supervisor c;
     double buffer[32]{}, estimate=0., observed=0., last=0.;
     const int interval=int(std::round(fs*v.ms));
@@ -79,6 +110,21 @@ template<class Axis> void trial(const Program& a,const Program& b,const Setup& v
         double t=(i+1)*dt;
         move.lift=.020*curve(t-.9);
         if(placing) move.lift-=.021*curve((t-2.65-v.delay)/.80);
+        // A smooth bump has zero velocity AND acceleration at both ends.
+        // It perturbs actual motion. No jolt timing is fed to the detector.
+        double elapsed=(t-v.jolt_s)/v.jolt_width;
+        if(v.jolt!=0. && elapsed>0. && elapsed<1.) {
+            double u=std::sin(3.141592653589793*elapsed);
+            move.lift+=v.jolt*u*u*u*u;
+        }
+        double speed=(move.lift-previous_pos)/dt;
+        double acceleration=(speed-prior_speed)/dt;
+        previous_pos=move.lift; prior_speed=speed;
+        if(i%20==0) {
+            history[(i/20)%32]=acceleration*v.accelerometer_gain+
+                               v.accelerometer_noise*accelerometer.unit();
+            measured_a=history[(i/20+32-int(v.accel_latency))%32];
+        }
         double event=i*dt-(2.2+v.shift);
         double progress=event<0. ? 0. : v.fall_time ? curve(event/v.fall_time) : 1.;
         double loss=progress==1. ? v.drop : 1.+(v.drop-1.)*progress;
@@ -88,6 +134,12 @@ template<class Axis> void trial(const Program& a,const Program& b,const Setup& v
         if(i%interval==0) {
             double force=s.shear_a+s.shear_b;
             double input=force*v.gain+v.bias+v.drift*t+v.leak*estimate;
+            if(v.carried>0. || v.residual!=0.) {
+                input+=v.carried*acceleration+v.residual*std::sin(v.cable_phase+tau*t*v.cable_hz);
+                raw=input+v.carried*9.80665;
+                if(v.compensate) input-=v.estimated_mass*measured_a;
+                if(v.compensate==2.) input/=clamp(1.+measured_a/9.80665,.7,1.3);
+            }
             double alpha=v.tau>0.? -std::expm1(-dt*interval/v.tau):1.;
             last=v.tau ? last+alpha*(input-last):input;
             observed=.001*std::round((last+v.noise*noise.unit())*1000.);
@@ -107,14 +159,20 @@ template<class Axis> void trial(const Program& a,const Program& b,const Setup& v
         u.current=allowed ? c.extra : 0.;
         u.surface=v.gapL+s.center;
         u.surface_inc=dt*s.lateral;
+        double forceL=s.shear_a*v.axisL.slope(prevL),forceR=s.shear_b*v.axisR.slope(prevR);
+        u.external=forceL;
         // The frozen fixture does not excite the optional six-axis beam port.
         auto x=left.step(u);
         u.surface=v.gapR-s.center;
         u.surface_inc=-u.surface_inc;
+        u.external=forceR;
         auto y=right.step(u);
+        double nextL=v.axisL.rise(x.carrier),nextR=v.axisR.rise(y.carrier);
+        drive_J+=forceL*(x.carrier-prevL)+forceR*(y.carrier-prevR);
         estimate=max(x.estimated,y.estimated);
-        s=alternate ? slide->move(move,x.actual,y.actual,0.) :
+        s=alternate ? slide->move(move,x.actual,y.actual,nextL-liftL,nextR-liftR) :
                       original.move(move,x.actual,y.actual,0.);
+        prevL=x.carrier;prevR=y.carrier;liftL=nextL;liftR=nextR;
         const double travel=max({abs(x.x),abs(y.x),abs(x.finger),abs(y.finger),
                                   abs(x.carrier),abs(y.carrier)});
         SamplePair row{move.lift,s.height,s.speed,s.center,s.slip_a,s.slip_b,s.floor,
@@ -125,7 +183,9 @@ template<class Axis> void trial(const Program& a,const Program& b,const Setup& v
         emit(Extra{row,s.shear_a,s.shear_b,s.strip_a+s.strip_b,u.current,x.source+y.source,
               x.heat+y.heat,max(x.max_amp,y.max_amp),min(x.margin,y.margin),y.estimated,
               x.x,y.x,x.encoder,y.encoder,double(allowed),s.bulk_a,s.bulk_b,
-              alternate?slide->numerical:0.,s.heat_J},width,out+i*width);
+              alternate?slide->numerical:0.,s.heat_J,alternate?slide->switches():0.,
+              raw,acceleration,measured_a,liftL,liftR,forceL,forceR,drive_J,
+              alternate?drive_J-slide->guide_J:0.,x.carrier,y.carrier},width,out+i*width);
     }
 }
 }
