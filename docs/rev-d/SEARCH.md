@@ -27,3 +27,20 @@ The [sampler](../../revd/shop.py) and [physical effects](BUILD.md) set the searc
 [First population](../../revd/evidence/round0.json) · [Per-pair data](../../revd/evidence/round0.jsonl.gz)
 
 All 3,072 matched trials ran. The leading cassette on that screen made 34 of 48 small adjustments and 42 of 48 changes in strength. It passed 22 of 24 lifts and 21 of 24 placements, but failed to rescue any fixed-friction slides. Five pairs exceeded the motion limit somewhere and one exceeded the recovery force limit. Across 768 repeated evaluations per architecture there were only 4, 3, 2 and 1 detected successes for pivot, wide cassette, rack and remote drive. Each involved a moving case. These are related evaluations on the **same 24 objects**. Keep the top designs for further comparison only. The scalar score prioritizes which hypotheses to re-evaluate. It never overrides a violation.
+
+## Two distinct failures account for the recoverable slides
+
+All 3,840 second-round trials ran. The leading [cassette](../../revd/evidence/round1.json) passed 79 of 96 fine steps and 89 of 96 strength changes. Forty-six of 48 lifts worked. No design passed a strict slip rescue among the [80 repetitions on 48 surfaces](../../revd/evidence/round1.jsonl.gz). Eight pairs in that cassette exceeded travel somewhere, three exceeded recovery force and two tripped.
+
+[Replaying each moving or overloaded case](../../revd/room.py) recovered the same peak force within 0.51 µN of the rounded archive. Of 48, 41 needed at most the starting 4.5 N per side under an equal-force static calculation. Two needed over 7.5 N to stay up. One more could stay still but needed over 7.5 N to brake once both sides slid. For the remaining four, divide weight by the sum of the two friction coefficients after the change. Divide again by the kinetic multiplier for the sliding column. This ignores tilt and any additional support.
+
+| Pair | Static N | Sliding N | Ideal delay budget | Cassette outcome |
+|---|---:|---:|---:|---|
+| 6 | 4.561 | 5.049 | 55 ms | Missed. 19.33 mm accumulated sliding |
+| 11 | 4.582 | 5.086 | 53 ms | Missed. 19.82 mm |
+| 19 | 4.806 | 5.815 | 32 ms | Detected. 0.46 mm and 8.03 N peak with a trip |
+| 32 | 5.326 | 5.811 | 32 ms | Detected. 0.46 mm and 7.67 N peak |
+
+The last two also failed the speed test. [Per-trial evidence](../../revd/evidence/room1.json) preserves the cases. A resting object on the floor can pass a speed test, which is why height matters. For the ideal budget imagine a rigid object beginning to slide on both sides. For t seconds the pinch stays at 4.5 N, giving downward acceleration a. Then it jumps immediately to 7.5 N, giving an upward braking acceleration b. Distance is (a + a²/b)t²/2. Solve for 2 mm. A [separate work calculation](../../revd/tests/test_room.py) checks the result. Real motion includes skin deformation and a changing force. This is an illustrative timing budget for the stated case. It cannot establish a safe delay.
+
+On pair 6 a fully sliding load can still return 4.5/5.049 = 89.1% of weight. A level alarm below 88% can be blind even after slip. On pair 19 the drop is much easier to see, while overshoot becomes the problem. Test threshold changes and force shaping separately. A control that silences the detector to hide a violation loses this family.

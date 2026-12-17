@@ -35,3 +35,5 @@ Check the [stack](../docs/rev-d/PACKAGE.md) with `python3 -Bm revd.carriage` and
 [Lifecycles and new held-out sets](../docs/rev-d/HOLDOUT.md) share the original task engine and the same assembly across jobs. Run `python3 -Bm unittest revd.tests.test_lifecycle revd.tests.test_results` for retained components, service, calibration, exact archival comparison, station failures and the 24-axis confidence calculation. The archive test checks pair 23 in the late-hold study for both designs, each job on each applicable axis and each paired trial.
 
 Run `python3 -Bm revd.installed` to recalculate the [commercial and DIY comparisons](../docs/rev-d/COST.md). Check counts, shared channels, yield and attendance with `python3 -Bm unittest revd.tests.test_installed`. This uses the D coaching and C price ledgers, without requesting new prices.
+
+After the first search, check `python3 -Bm revd.search 1 --summary` for the recorded [search results](../docs/rev-d/SEARCH.md). Run `python3 -Bm revd.room 1` for the [seven motion replays](evidence/room1.json) and `python3 -Bm unittest revd.tests.test_room` for the independent distance bound.
