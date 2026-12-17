@@ -55,12 +55,14 @@ def common(rows,reference):
     return byfamily,np.stack(clusters,axis=1)
 
 
-def supplement(rare,reference):
+def supplement(rare,reference,origin=min(H.RARE)):
     T.require(H.keys(rare)==H.keys([x for x in reference if x['jobs']['7']['success']]),
                'conditioned membership')
     out=np.zeros((len(reference)//H.PAIRS,2),int)
     for x in rare:
-        out[system(x,min(H.RARE))]+=[1,x['jobs']['7']['success']]
+        i=system(x,origin)
+        T.require(0<=i<len(out),'wrong population')
+        out[i]+=[1,x['jobs']['7']['success']]
     return out
 
 

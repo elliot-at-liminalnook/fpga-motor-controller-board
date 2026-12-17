@@ -18,3 +18,9 @@ Keep the post-repair serial identity when reassembling. Keep the printed geometr
 ## Never promote a numerical match to hardware clearance
 
 The matched benchmark retains the common translating body, arm, force limits, measurement conventions and grip stimulus. Additional experiments change assumptions such as sampled current, vertical contact dynamics, mounting tilt, press history, motion interference, heating, power, dropped observations or independent vetoes. Keep the different tests identifiable. Catalog limits, modeled averages, fabrication reliability, human performance and safety are different claims.
+
+## Use the actor's own successes to evaluate service
+
+A finger can pass a different set of jobs from the $805 reference. For reassembly, compare the nominated D design to its own previously successful cases. The ordinary 960 pairs supply ten-family counts, including new gains, losses, refusals and trips. Keep the $805 comparison frozen.
+
+Independently reserve 5,760 additional pairs at page indices 56–103, using the same seed formula, **only for the service question**. Run family seven on every original D pair in this sample. Repeat each D success on the same serials after one reassembly, after a worn refit and with stale tuning following that worn refit. Include every loss. Apply the same cluster interval and minimum support rules, with a 95% mean target and 95% lower bound for repeatability. The 75% per-family floor still applies. Report inconclusive comparisons when support is insufficient. This additional set contributes no evidence to the reference comparison, candidate selection or price. No measurements of rebuild time or wear are implied.
