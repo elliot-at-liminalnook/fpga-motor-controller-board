@@ -17,5 +17,7 @@ Deadline: budget window resets 22:00 EST (03:00 UTC). Leave handover complete by
 
 - 20:09 X1 sensitivity: V2_priced with pessimistic cell hysteresis 92.9% MEETS, Squeeze 76.0% (margin 2 devices). team/x1/.
 
+- 20:17 X1 under wear135: 90.6% INCONCLUSIVE. Fixed the trip reload in x1.stored_rows (test added).
+
 ## Still open (for the next agent)
 See handover §12 items 1–13 and §11. Most decisive: measure the Phidgets 3132 hysteresis loop (X1).

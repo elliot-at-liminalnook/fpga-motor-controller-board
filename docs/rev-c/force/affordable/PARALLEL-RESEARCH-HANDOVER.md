@@ -30,7 +30,8 @@ needs no exotic hardware, but it does need five things that cost almost nothing:
 Cheaper routes fail: the $114.54 FIT0483 design failed One gram once unit spread was added. The
 biggest open question is physical: whether the load cell's listed hysteresis is a total width or a
 half-width. If it is a half-width, the design still meets (92.9% [91.3, 94.3] on the same 256
-devices), but Squeeze clears its 75% floor by two devices (§2.6 X1). Nothing has been
+devices), but Squeeze clears its 75% floor by two devices. Under gear wear as well, the result is
+INCONCLUSIVE (90.6% [88.9, 92.2]) (§2.6 X1). Nothing has been
 measured.
 
 1. **A cheap finger met every protocol floor in the frozen final comparison (simulation).** The
@@ -417,9 +418,13 @@ reproduced 36 stored V2_priced rows exactly. The run took 118 s and had 0 except
 |---|---|---|---|---|
 | hysteresis half-width 1.95 mN (frozen) | 96.2% [95.0, 97.3] | MEETS | 95.3% (9 losses) | 85.4% |
 | half-width 3.825 mN (pessimistic) | **92.9% [91.3, 94.3]** | **MEETS** | **76.0%** (146 of the reference's 192 successes kept, 46 losses) | 84.7% |
+| frozen, gear wear ×1.35 (the v2 final row) | 94.0% [92.7, 95.3] | MEETS | 96.4% | 80.3% (1 trip) |
+| pessimistic, gear wear ×1.35 (20:17) | **90.6% [88.9, 92.2]** | **INCONCLUSIVE** | 77.6% (43 losses) | 79.6% (1 trip); Track 94.1%, Fragile 92.6% |
 
-Every other family is unchanged within one case. Under the pessimistic reading, the design still
-meets, but Squeeze clears its floor by only two devices (it needs 144). So the hysteresis loop
+At bench every other family is unchanged within one case. Under the pessimistic reading, the
+design still meets, but Squeeze clears its floor by only two devices (it needs 144). Add gear wear
+as well, and the lower bound drops below 90%, so the verdict is INCONCLUSIVE, not a pass. No family
+fails its floor. So the hysteresis loop
 measurement decides whether the ≤ $150 verdict has margin or rests on a coin flip. This
 post-hoc sensitivity used a spent population. It does not replace the v2 verdict and no choice
 follows from it. Script and test:
@@ -1043,8 +1048,8 @@ Simulation work that needs no hardware (allowed now), in order of value:
 6. A run-time stick alarm (no dither-synchronous encoder motion while holding) that triggers
    the breakaway re-test (adversary).
 7. Investigate the 3 Fragile peak hazards of P_priced under `bench`.
-8. **Added after round two.** X1 is done for V2_priced: 92.9%, with Squeeze at 76% (§2.6). Repeat it
-   under wear ×1.35 and on new devices. Add INDEP2's residual guard and a guard for EMBED2's
+8. **Added after round two.** X1 is done for V2_priced: 92.9% at bench and 90.6% (inconclusive)
+   under wear (§2.6). Repeat it on new devices. Add INDEP2's residual guard and a guard for EMBED2's
    τ = 5 s, A × 5 fault to the predictor, and confirm both on new devices. Run families 6–9 with
    the drum face. Add a silicone relaxation term to the face law. Run families 1–5 and 10 with a
    pad-normal cell under the 22° tilt. Draw a new transfer set, because 160–255 is spent.
@@ -1137,7 +1142,7 @@ link in this file: 0 missing.
 13. **Round-two follow-ups that are not done.**
     - Port EMBED2's float32 predictor and guard 2 into the bench, and add INDEP2's residual guard.
     - Close the τ = 5 s, A × 5 escape.
-    - X1 is done for V2_priced on the v2 final devices (92.9%, Squeeze 76%). It is not done for families 6–9 or under wear.
+    - X1 is done for V2_priced on the v2 final devices: bench 92.9%, wear 90.6% (inconclusive). It is not done for families 6–9.
     - Add a silicone relaxation term to the face law.
     - Run families 6–9 with the drum face and with the V2 finger.
     - Draw a new transfer set.

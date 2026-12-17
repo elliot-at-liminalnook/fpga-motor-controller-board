@@ -20,6 +20,14 @@ class T(unittest.TestCase):
         self.assertEqual(a.world, b.world)
         self.assertEqual(a.law, b.law)
 
+    def test_stored_trip_survives_csv(self):
+        # Failure seen 2026-12-16 20:16: the stored V2_priced wear135 trip ("1.0" in the
+        # CSV) was dropped on reload. report.json counts exactly 1 such trip.
+        from ..final import evaluate as E1
+        rows = [r for r in x1.stored_rows() if r["condition"] == "wear135"]
+        trips = E1.table(rows, "V2_priced", "wear135", 256)[2]
+        self.assertEqual(sum(int(t.sum()) for t in trips.values()), 1)
+
 
 if __name__ == "__main__":
     unittest.main()

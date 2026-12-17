@@ -11,6 +11,8 @@ This is a post-hoc sensitivity on a spent population, not a selection: no design
 choice follows from it, and the v2 verdict is not replaced. Simulation only.
 Run (heavy lane, ~2 min serial):
   revc/force/affordable/team/q python3 -B -m revc.force.affordable.team.x1.x1
+  revc/force/affordable/team/q python3 -B -m revc.force.affordable.team.x1.x1 all wear135
+(wear135: the reference rows are the bench rows aliased, v1 convention, as stored.)
 """
 from __future__ import annotations
 import csv, gzip, json, sys, time
@@ -43,12 +45,15 @@ def stored_rows():
         for r in csv.DictReader(f):
             r["device"], r["family"] = int(r["device"]), int(r["family"])
             r["index"], r["success"] = int(r["index"]), int(r["success"])
+            # The CSV stores a trip as "1.0", which final/evaluate.table() does not
+            # count (it accepts 1, 1., "1", True). Convert, or stored trips vanish.
+            r["trip"] = 1 if r["trip"] not in ("", "0", "0.0", "False") else ""
             rows.append(r)
     return rows
 
 
-def main(limit=None):
-    rows = [r for r in stored_rows() if r["condition"] == "bench"
+def main(limit=None, condition="bench"):
+    rows = [r for r in stored_rows() if r["condition"] == condition
             and r["design"] in ("reference", "V2_priced")]
     pos = sorted({(r["device"], r["index"]) for r in rows if r["design"] == "V2_priced"})
     if limit:
@@ -58,7 +63,7 @@ def main(limit=None):
     for p, i in pos:
         case = J.sample(SEED, i)
         try:
-            q, eng = V2_priced_h2(case, "bench"); err = ""
+            q, eng = V2_priced_h2(case, condition); err = ""
         except Exception as e:
             q = eng = None; err = "build: " + repr(e)[:110]
         for k in E1.FAMILIES:
@@ -68,14 +73,14 @@ def main(limit=None):
                     r = E1._result(q, k, eng)
                 except Exception as e:
                     e2 = repr(e)[:120]
-            rows.append(dict(design="V2_priced_h2", condition="bench", device=p, index=i, family=k,
+            rows.append(dict(design="V2_priced_h2", condition=condition, device=p, index=i, family=k,
                              success=int(r.get("success", 0)) if not e2 else 0, exception=e2,
                              trip=r.get("trip", ""), peak_N=r.get("peak_N", "")))
         if p % 32 == 31:
             print(f"{p + 1}/{n} devices {time.time() - t0:.0f} s", flush=True)
-    rep = {d: E1.compare(rows, d, "bench", n) for d in ("V2_priced", "V2_priced_h2")}
+    rep = {d: E1.compare(rows, d, condition, n) for d in ("V2_priced", "V2_priced_h2")}
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / f"report_{n}.json").write_text(json.dumps(dict(seed=SEED, devices=n, memory_N=HALF_WIDTH_N,
+    (OUT / (f"report_{n}.json" if condition == "bench" else f"report_{n}_{condition}.json")).write_text(json.dumps(dict(seed=SEED, devices=n, condition=condition, memory_N=HALF_WIDTH_N,
                                                          seconds=round(time.time() - t0), results=rep), indent=1))
     for d, r in rep.items():
         print(E2.line(r), flush=True)
@@ -83,4 +88,5 @@ def main(limit=None):
 
 
 if __name__ == "__main__":
-    main(int(sys.argv[1]) if len(sys.argv) > 1 else None)
+    main(int(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1] != "all" else None,
+         sys.argv[2] if len(sys.argv) > 2 else "bench")
