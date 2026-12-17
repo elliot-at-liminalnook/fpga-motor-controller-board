@@ -311,8 +311,7 @@ def motor(z,s,f,w,m):
             drive_ok=(kt>.65)&(kt<1.4)&(dry<2.3)&(resistance>.65)&(resistance<1.5))
 
 
-def construct(z,s,w=World(),force=None):
-    f=issues(z,s,w,force)
+def realize(z,s,w,f):
     m=surroundings(z,s,f,w)
     for fn in (support,cable,springs,backing,sensor,motor):
         m.update(fn(z,s,f,w,m))
@@ -321,6 +320,10 @@ def construct(z,s,w=World(),force=None):
     m['stroke_ok']=m['stop']>=.008
     m['usable']=np.logical_and.reduce([m[k] for k in CHECKS])
     return m,f
+
+
+def construct(z,s,w=World(),force=None):
+    return realize(z,s,w,issues(z,s,w,force))
 
 
 CHECKS=('fit','preload_ok','guide_ok','route_ok','spring_ok','pad_ok','sensor_ok',
