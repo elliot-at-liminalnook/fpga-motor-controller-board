@@ -19,3 +19,7 @@ To test the [assembly cohort generator](shop.py), use `python3 -Bm unittest revd
 [Slip intervention](../docs/rev-d/RECOVERY.md) uses `python3 -Bm revd.recovery --summary` and `python3 -Bm revd.shear`. Run `python3 -Bm revd.rubber` for the [independent compression calculations](../docs/rev-d/RUBBER.md). To replay the full intervention, serialize `python3 -Bm revd.recovery` under the lock. The original 96-object task is for diagnosis and selection only.
 
 Replay the [mechanical screen](../docs/rev-d/BUILD.md) with `python3 -Bm revd.fit`. This covers the same build inputs under 12 design configurations and 12 scenarios. Run `python3 -Bm unittest revd.tests.test_assembly` for geometry, same-unit reassembly, blocked information and the original calibration dependency.
+
+The [diagnostic comparison](../docs/rev-d/DIAGNOSIS.md) runs with `QTHREADS=1 revc/force/affordable/team/q python3 -Bm revd.repair`. The test suite `python3 -Bm unittest revd.tests.test_diagnosis` includes hidden swapped channels, wrong mass, high-load bypass, the thin-guide blind spot and an unrelated second fault. No physical tests occur.
+
+Reproduce the [force and angle interventions](../docs/rev-d/SENSING.md) with `QTHREADS=1 QTIMEOUT=4200 revc/force/affordable/team/q python3 -Bm revd.sensing`. For the stored tables alone use `python3 -Bm revd.sensing --summary`. The [selection plan](../docs/rev-d/SEARCH.md) specifies the subsequent experiments.

@@ -82,9 +82,7 @@ def calibrate(q,s,c=Control(),*,jig_error=0.,scale=None):
             scale=M.S.gain(z,x)
         elif c.stance=='nominal': scale=1.
         else: raise ValueError('unknown reference')
-    compatibility=replace(q,rig={k:v for k,v in q.rig.items() if k!='softening'})
-    p,receipt=M.commission(compatibility,c.model(s),scale,retune=c.tuning)
-    return p.modify(rig={'softening':q.rig['softening']}),receipt
+    return M.commission(q,c.model(s),scale,retune=c.tuning)
 
 
 @lru_cache(maxsize=12)

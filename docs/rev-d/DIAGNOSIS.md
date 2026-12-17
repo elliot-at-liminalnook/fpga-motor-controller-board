@@ -23,3 +23,23 @@ The witness station assumes a shared fixture. The clamp indication is a proxy fo
 The decision function receives synthetic observations and nominal test mode. Physical truth remains private until scoring. Apply the first action from the test sequence. Replace or reseat the indicated module, draw new assembly errors for those operations and retest once. A first pass, even a false pass, receives no repair. A failed action can preserve a defect or create a new one. A nonfinite result remains held. Assume 94% compliance with the requested action, then vary it. No measured builder compliance is available.
 
 In addition to the [mechanical checks](BUILD.md), require the fitted gain to leave at most 0.08 N error at 4.5 N. This leaves 0.02 N of the 0.10 N absolute task allowance for other errors. The separate high-consequence subset includes reversed drive, inverted or crossed channels, load bypass, shorted or weak drives, frozen shear, especially short travel, axial instability and gain error exceeding 0.25 N at 4.5 N. It is an incomplete hazard screen. A held socket, thermal budget, independent shutdown authority, stale command handling and unpowered load support remain separate requirements.
+
+## One repair helps, but the dashboard can be wrong
+
+The [first comparison](../../revd/evidence/repair.json) covers 1,500 simulated robots with 48 axes each (seed 788150197). Outcomes below use the wider cassette. Base error rates remain hypothetical. An apparent zero for one category only applies to these draws and to the high-consequence subset above.
+
+| Procedure | Correct ready at start | False ready at start | High-consequence false ready | Correct ready after one action | Fully ready 48-axis systems after action |
+|---|---:|---:|---:|---:|---:|
+| Internal | 68,948 | 841 | 165 | 70,644 | 688 |
+| Weight | 68,981 | 706 | 60 | 70,776 | 728 |
+| Witness | 68,909 | 119 | 0 | 71,346 | 1,001 |
+| Lever | 68,909 | 119 | 0 | 71,468 | 1,080 |
+| Strip | 68,909 | 119 | 0 | 71,468 | 1,080 |
+
+With the lever, 119 of 2,946 bad starts passed undetected. The test also rejected 145 of 69,054 usable starts. After the one allowed action the display showed all axes ready on 1,160 systems. Only 1,080 really cleared this screen. Independent arithmetic gives 70.05% (99.261% raised to 48) against the 72% system simulation. For 24 axes the corresponding observed count was 1,254 of 1,500 systems. Shared problems concentrate failures in some builds.
+
+Station budget excluding human handling was 69 s at the median and 111 s at the 99th percentile for the lever. The strip procedure adds 15 s per attempt and brought the 99th percentile including retests to 141 s. It adds no value for the wide support in this particular baseline. Substituting the thin guide makes it valuable. The lever missed 22,000 high-consequence starts with the thin guide. The strip procedure missed 30. A free deflection test cannot certify buckling or detect fatigue.
+
+For each separate fault injection use 4,800 new starts. The lever procedure missed all or part of several problems, including 386 passes with a bad pad and seven with the weak-motor substitution. In the original scorer a weak substitution is flagged separately as high-consequence even when the motor constant happens to meet the functional envelope. Keep both columns. The correction rule also misclassifies a shorted winding as a plug issue. Preserve this comparison when testing better decisions.
+
+A 4% heavy common weight caused 68,994 first passes to use the wrong gain in the strip procedure. None met the gain screen. A common error can survive a precisely repeated test and correct ratios. An independent reference, a bounded factory span or a held result is necessary. Greater spread (1.35×) produced two high-consequence false ready outcomes after repair even with the wider guide.

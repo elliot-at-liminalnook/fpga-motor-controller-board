@@ -65,8 +65,12 @@ def commission(q,design,scale,*,retune=True):
     # used in decision rules. Nominal controller constants do not vary with
     # the manufactured world. The actuator path itself is disclosed.
     air=replace(q,device=replace(q.device,gap=.05)).modify(world=C.STATION_OBJECT)
-    zero=C.K1.free_air_tare(air)
-    bk=C.A.breakaway(air)
+    # The archived free-air binary precedes the backing history parameter.
+    # It cannot engage the loaded backing in a motionless tare. Keep that
+    # parameter in the loaded station and every deployed task.
+    free=replace(air,rig={k:v for k,v in air.rig.items() if k!='softening'})
+    zero=C.K1.free_air_tare(free)
+    bk=C.A.breakaway(free)
     dry,fallback,_=C.A.coulomb_from(bk,air)
     law=design.post()|dict(coulomb=dry,tare=zero,load_scale=scale)
     stop=replace(q.device,gap=.0005).inputs(3,0)
