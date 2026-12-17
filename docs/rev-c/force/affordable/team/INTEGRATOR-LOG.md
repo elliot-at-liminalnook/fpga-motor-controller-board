@@ -15,5 +15,7 @@ Deadline: budget window resets 22:00 EST (03:00 UTC). Leave handover complete by
 - 20:20 checks: 338 affordable unit tests pass (team/run, 292 s); C documentation check passes; handover links 0 missing.
   `make check` not run (AGENTS.md: documentation check alone during C).
 
+- 20:40 X1 sensitivity: V2_priced with pessimistic cell hysteresis 92.9% MEETS, Squeeze 76.0% (margin 2 devices). team/x1/.
+
 ## Still open (for the next agent)
 See handover §12 items 1–13 and §11. Most decisive: measure the Phidgets 3132 hysteresis loop (X1).

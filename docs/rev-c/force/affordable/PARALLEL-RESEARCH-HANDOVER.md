@@ -29,7 +29,8 @@ needs no exotic hardware, but it does need five things that cost almost nothing:
 
 Cheaper routes fail: the $114.54 FIT0483 design failed One gram once unit spread was added. The
 biggest open question is physical: whether the load cell's listed hysteresis is a total width or a
-half-width. If it is a half-width, Squeeze sits near its floor (§2.6 X1). Nothing has been
+half-width. If it is a half-width, the design still meets (92.9% [91.3, 94.3] on the same 256
+devices), but Squeeze clears its 75% floor by two devices (§2.6 X1). Nothing has been
 measured.
 
 1. **A cheap finger met every protocol floor in the frozen final comparison (simulation).** The
@@ -406,6 +407,25 @@ half-width (0.39 gf). Then P_priced's Squeeze keeps 36/50 on development (72%, b
 37/49 on transfer (76%). Over all six transfer families it still keeps **93.3% [90.7, 95.7]**, which
 meets, by one Squeeze case. The datasheets cannot settle the question. One measured up-and-down
 loop on one cell would ([§11](#11-recommended-next-experiments), item 2).
+
+**X1 on the v2 final devices (integrator, 20:40, sim).** The integrator re-scored the frozen V2_priced
+with only the cell's hysteresis changed to the half-width reading (390 mg × g = 3.825 mN). It used
+the same 256 v2 final devices, paired against the stored rows. Before the run, the harness
+reproduced 36 stored V2_priced rows exactly. The run took 118 s and had 0 exceptions and 0 trips.
+
+| V2_priced, bench, 256 devices | Retention [95% CI] | Verdict | Squeeze kept | One gram kept |
+|---|---|---|---|---|
+| hysteresis half-width 1.95 mN (frozen) | 96.2% [95.0, 97.3] | MEETS | 95.3% (9 losses) | 85.4% |
+| half-width 3.825 mN (pessimistic) | **92.9% [91.3, 94.3]** | **MEETS** | **76.0%** (146 of the reference's 192 successes kept, 46 losses) | 84.7% |
+
+Every other family is unchanged within one case. Under the pessimistic reading, the design still
+meets, but Squeeze clears its floor by only two devices (it needs 144). So the hysteresis loop
+measurement decides whether the ≤ $150 verdict has margin or rests on a coin flip. This
+post-hoc sensitivity used a spent population. It does not replace the v2 verdict and no choice
+follows from it. Script and test:
+[x1.py](../../../../revc/force/affordable/team/x1/x1.py),
+[test_x1.py](../../../../revc/force/affordable/team/x1/test_x1.py); evidence
+[report_256.json](../../../../revc/force/affordable/team/x1/evidence/report_256.json).
 
 **X3: the transfer devices 160–255 are now spent.** Four studies evaluated on them. FACE and EMBED2
 made choices after seeing results there. Any later selection needs new devices.
@@ -1023,8 +1043,8 @@ Simulation work that needs no hardware (allowed now), in order of value:
 6. A run-time stick alarm (no dither-synchronous encoder motion while holding) that triggers
    the breakaway re-test (adversary).
 7. Investigate the 3 Fragile peak hazards of P_priced under `bench`.
-8. **Added after round two.** Re-score P_priced and V2_priced with the cell hysteresis read as a
-   half-width (0.39 gf) on new devices (X1). Add INDEP2's residual guard and a guard for EMBED2's
+8. **Added after round two.** X1 is done for V2_priced: 92.9%, with Squeeze at 76% (§2.6). Repeat it
+   under wear ×1.35 and on new devices. Add INDEP2's residual guard and a guard for EMBED2's
    τ = 5 s, A × 5 fault to the predictor, and confirm both on new devices. Run families 6–9 with
    the drum face. Add a silicone relaxation term to the face law. Run families 1–5 and 10 with a
    pad-normal cell under the 22° tilt. Draw a new transfer set, because 160–255 is spent.
@@ -1051,6 +1071,7 @@ ignored by `revc/.gitignore` and are not in git.
 | a110eb2 | INTEGRATOR-LOG.md |
 | 93d2ec0 | the v2 freeze (`team/final2/`: candidates, evaluator, runner, 9 tests, vendored investigator code with VENDOR.sha256). It also includes the six round-two working folders (`team/face`, `manip2`, `indep2`, `attack2`, `tier100`, `embed2`) and their reports FACE, MANIP2, INDEP2, ATTACK2, TIER100 and EMBED2 |
 | cc97c2c | the v2 freeze hash, posted to the bulletin |
+| the X1 commit | `team/x1/` (x1.py, test_x1.py with 2 tests, evidence/report_256.json): V2_priced re-scored with the pessimistic cell hysteresis |
 | the final commit of this session | v2 evidence (`team/final2/evidence/`: report.json, manip.json, rows.csv.gz, logs, SHA256SUMS); ROUND2-REVIEW.md; §2.5 and §2.6 of this file; three datasheet entries in `board/datasheet-log.md` |
 
 Test count at 20:15: `python3 -B -m unittest discover -s revc/force/affordable -t . -p 'test_*.py'`
@@ -1116,7 +1137,7 @@ link in this file: 0 missing.
 13. **Round-two follow-ups that are not done.**
     - Port EMBED2's float32 predictor and guard 2 into the bench, and add INDEP2's residual guard.
     - Close the τ = 5 s, A × 5 escape.
-    - Re-score with the 0.39 gf hysteresis reading (X1).
+    - X1 is done for V2_priced on the v2 final devices (92.9%, Squeeze 76%). It is not done for families 6–9 or under wear.
     - Add a silicone relaxation term to the face law.
     - Run families 6–9 with the drum face and with the V2 finger.
     - Draw a new transfer set.
