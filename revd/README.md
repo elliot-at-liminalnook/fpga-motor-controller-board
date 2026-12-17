@@ -39,3 +39,5 @@ Run `python3 -Bm revd.installed` to recalculate the [commercial and DIY comparis
 After the first search, check `python3 -Bm revd.search 1 --summary` for the recorded [search results](../docs/rev-d/SEARCH.md). Run `python3 -Bm revd.room 1` for the [seven motion replays](evidence/room1.json) and `python3 -Bm unittest revd.tests.test_room` for the independent distance bound.
 
 Run the [thermal and repeated-touch study](../docs/rev-d/DUTY.md) with `QTHREADS=1 QTIMEOUT=3200 revc/force/affordable/team/q python3 -Bm revd.duty`. Add `--build` to build only. Then run `python3 -Bm unittest revd.tests.test_duty revd.tests.test_zero`. Read the full population with `python3 -Bm revd.duty --summary`.
+
+Reproduce the [orientation experiment](../docs/rev-d/ORIENTATION.md) with `python3 -Bm revd.gravity`, `python3 -Bm unittest revd.tests.test_gravity` and a serialized `python3 -Bm revd.pose`. Use `--summary` on the latter to read stored counts.
