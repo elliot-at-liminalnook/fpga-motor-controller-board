@@ -1,0 +1,31 @@
+{
+  "baseline": "a16aeba982c757b4c649875311ef08153294c5ba",
+  "inputs": {
+    "reve/controller/identify.py": "87bf5eb3eeb0d2d16304be2def7b0827253d5aff76fcb908c05638ace10be6d1",
+    "reve/evidence/calibration.json": "0f14e829447e15f8b8ccc24ede9e1860ac97e812ae2b896c00ceabde8d6d4526",
+    "reve/evidence/instrument.json": "a9303f05b1e3b45d5bf5b9d0f2d61e13814886d0cea3f9f04c3df9065c68eebe",
+    "reve/lab/cohort.py": "ab51de360d624ca16fdd92b45177cb499a31b19ec059e2e0a5970eb012f94179",
+    "reve/lab/instrument.py": "1f34ef7e38c584c244e8a81d84e0c5a17e4e28c2fd085f56d2f882cc17546083",
+    "reve/lab/records.py": "813b8f5d267c87316b7493c6b4b634cb1a2608b6d07c06f5ec6374179a135a18",
+    "reve/lab/relative.py": "6cec882bf09868562c91b9caf76a7291661fc18e40b61503f5025c5786fbf828",
+    "reve/lab/response_check.py": "fc82aaa64741254d031320b8f91330a3c6164eed3da9bbdd83db95b59fe424d8",
+    "reve/reference/contract.json": "0ad5c0de1515498ffd78f25226f82ca21d9b455d93ae0e089bb80f8207d42d02"
+  },
+  "outputs": {
+    "reve/evidence/response-devices.csv": "f87af510712a21b1b669e0ad73fd769bf66d8730a53ae0dfe659f96df9be9499",
+    "reve/evidence/response.csv": "9f7424a7aabf6900be8a9ddc678b304a4533825c3524f5ea07f3dc726b325db8"
+  },
+  "python": "3.14.10",
+  "results": {
+    "index": [
+      0,
+      63
+    ],
+    "lot": "challenge",
+    "questions": [
+      "Retain accuracy on another ADC shape?",
+      "Preserve refusals?"
+    ],
+    "shape": "interpolated knots, every 16 codes"
+  }
+}

@@ -1,0 +1,18 @@
+id	type	url	locator
+ina296	pdf	https://www.ti.com/lit/ds/symlink/ina296a.pdf	TI SBOSA04D pp.5–7,13 Fig 6-33 and package options • INA296A3IDDFR
+einahold	pdf	https://www.ti.com/lit/ds/symlink/ina241a.pdf	TI SBOSA30D pp.5–7,15–16, package options • INA241A3IDGKR
+egain	pdf	https://www.ti.com/lit/ds/symlink/tmcs1133.pdf	TI SBOSAG0E pp.3,8–9,11 and package options • TMCS1133A1AQDVGR, TMCS1133B5AQDVGR
+eisolated	pdf	https://www.ti.com/lit/ds/symlink/amc1306m05.pdf	TI SBAS734D electrical characteristics 05, §7.3 and package options • AMC1306M05DWVR
+esensing	pdf	https://bourns.com/docs/product-datasheets/css4j-4026.pdf	Bourns CSS4J-4026 K2540 05/26R pp.1–2,4 • shunt tolerance, inductance and terminal derating
+eg4adc	pdf	https://www.st.com/resource/en/datasheet/stm32g474re.pdf	ST DS12288 Rev 6 pp.138–151 ADC input impedance, noise, linearity and accuracy
+eg4err	pdf	https://www.st.com/resource/en/errata_sheet/dm00500968-stm32g471xx473xx474xx483xx484xx-device-errata-stmicroelectronics.pdf	ST ES0430 Rev 10 limitations and workarounds under ADC, DMA and high resolution timer
+g4manual	pdf	https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf	ST RM0440 Rev 9 analog to digital converter, timer and DMA chapters
+tms320f28p	pdf	https://www.ti.com/lit/ds/symlink/tms320f28p650dh.pdf	TI SPRSP69D ADC, sigma delta filter, accelerator and clock options
+ad8410	web	https://www.analog.com/media/en/technical-documentation/data-sheets/ad8410a.pdf	Analog Devices AD8410A Rev D pp.5–7 offset, gain, CMRR. Reviewed secondary option
+max40056	web	https://www.analog.com/media/en/technical-documentation/data-sheets/MAX40056F-MAX40056U.pdf	Analog Devices MAX40056F/T/U pp.1,16,20 PWM rejection and inductance • secondary option
+sigpart2	web	https://www.analog.com/en/resources/analog-dialogue/articles/optimized-sigma-delta-modulated-current-measurement-for-motor-control-part-2.html	Analog Devices optimized sigma delta part 2, flushing filter and implementation delays
+esigfirst	web	https://www.analog.com/en/resources/technical-articles/sigma-delta-conversion-used-for-motor-control.html	Analog Devices Sigma Delta Conversion Used for Motor Control, aligning sinc aperture
+ephys	web	https://www.analog.com/en/resources/technical-articles/impact-of-nonideal-effects-in-a-motor-drive-current-loop.html	Analog Devices nonideal motor current loop, gain and offsets, dead time and torque ripple
+evoltphase	pdf	https://www.diva-portal.org/smash/get/diva2%3A1248348/FULLTEXT01.pdf	Peretti and Zigliotto ICEM 2010 §III–IV • integrating phase voltages with field programmable logic
+eswitchlearn	web	https://www.mdpi.com/2079-9292/15/12/2722	Electronics 15(12) 2722 (2026) nonlinear inverter compensation and identification experiment
+ephasepaper	web	https://research.uni-hannover.de/en/publications/compensation-of-switching-dead-time-effects-in-voltage-fed-pwm-in/	Hannover indexed abstract only • in-cycle estimates from oversampled current, lookup based corrections

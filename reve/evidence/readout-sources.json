@@ -1,0 +1,124 @@
+{
+  "observed_utc": "2026-12-21",
+  "sources": {
+    "ad8410": {
+      "id": "ad8410",
+      "locator": "Analog Devices AD8410A Rev D pp.5–7 offset, gain, CMRR. Reviewed secondary option",
+      "sha256": null,
+      "type": "web",
+      "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/ad8410a.pdf"
+    },
+    "eg4adc": {
+      "id": "eg4adc",
+      "locator": "ST DS12288 Rev 6 pp.138–151 ADC input impedance, noise, linearity and accuracy",
+      "sha256": "b018e20dbe34b63a43e49365518b186ef0e0e8e899deeabc1c9f53a3a10c1add",
+      "type": "pdf",
+      "url": "https://www.st.com/resource/en/datasheet/stm32g474re.pdf"
+    },
+    "eg4err": {
+      "id": "eg4err",
+      "locator": "ST ES0430 Rev 10 limitations and workarounds under ADC, DMA and high resolution timer",
+      "sha256": "b94cdbe0a62a214fc7078be8f8e5987ef4c9b26423eee1982074b30e3864790b",
+      "type": "pdf",
+      "url": "https://www.st.com/resource/en/errata_sheet/dm00500968-stm32g471xx473xx474xx483xx484xx-device-errata-stmicroelectronics.pdf"
+    },
+    "egain": {
+      "id": "egain",
+      "locator": "TI SBOSAG0E pp.3,8–9,11 and package options • TMCS1133A1AQDVGR, TMCS1133B5AQDVGR",
+      "sha256": "2a5d4408fae0a705495db52f34a8f2451ec6cd3674a5274ebb0a96639dcd92dd",
+      "type": "pdf",
+      "url": "https://www.ti.com/lit/ds/symlink/tmcs1133.pdf"
+    },
+    "einahold": {
+      "id": "einahold",
+      "locator": "TI SBOSA30D pp.5–7,15–16, package options • INA241A3IDGKR",
+      "sha256": "5d3700f01621e346e52c6764072bab29169aa164305a2be42bc377c3d0370b3a",
+      "type": "pdf",
+      "url": "https://www.ti.com/lit/ds/symlink/ina241a.pdf"
+    },
+    "eisolated": {
+      "id": "eisolated",
+      "locator": "TI SBAS734D electrical characteristics 05, §7.3 and package options • AMC1306M05DWVR",
+      "sha256": "7588c1085d109737987d3474a3d0dcbded5b29839baed7179146cd4042f5349d",
+      "type": "pdf",
+      "url": "https://www.ti.com/lit/ds/symlink/amc1306m05.pdf"
+    },
+    "ephasepaper": {
+      "id": "ephasepaper",
+      "locator": "Hannover indexed abstract only • in-cycle estimates from oversampled current, lookup based corrections",
+      "sha256": null,
+      "type": "web",
+      "url": "https://research.uni-hannover.de/en/publications/compensation-of-switching-dead-time-effects-in-voltage-fed-pwm-in/"
+    },
+    "ephys": {
+      "id": "ephys",
+      "locator": "Analog Devices nonideal motor current loop, gain and offsets, dead time and torque ripple",
+      "sha256": null,
+      "type": "web",
+      "url": "https://www.analog.com/en/resources/technical-articles/impact-of-nonideal-effects-in-a-motor-drive-current-loop.html"
+    },
+    "esensing": {
+      "id": "esensing",
+      "locator": "Bourns CSS4J-4026 K2540 05/26R pp.1–2,4 • shunt tolerance, inductance and terminal derating",
+      "sha256": "27be7941ff95afc1c0a98ac573d33a987279ce2ee55985ed78308d502543e49d",
+      "type": "pdf",
+      "url": "https://bourns.com/docs/product-datasheets/css4j-4026.pdf"
+    },
+    "esigfirst": {
+      "id": "esigfirst",
+      "locator": "Analog Devices Sigma Delta Conversion Used for Motor Control, aligning sinc aperture",
+      "sha256": null,
+      "type": "web",
+      "url": "https://www.analog.com/en/resources/technical-articles/sigma-delta-conversion-used-for-motor-control.html"
+    },
+    "eswitchlearn": {
+      "id": "eswitchlearn",
+      "locator": "Electronics 15(12) 2722 (2026) nonlinear inverter compensation and identification experiment",
+      "sha256": null,
+      "type": "web",
+      "url": "https://www.mdpi.com/2079-9292/15/12/2722"
+    },
+    "evoltphase": {
+      "id": "evoltphase",
+      "locator": "Peretti and Zigliotto ICEM 2010 §III–IV • integrating phase voltages with field programmable logic",
+      "sha256": "5b0b07664de0239d113d554522509715b9ac05fd64b9006196287663c023336a",
+      "type": "pdf",
+      "url": "https://www.diva-portal.org/smash/get/diva2%3A1248348/FULLTEXT01.pdf"
+    },
+    "g4manual": {
+      "id": "g4manual",
+      "locator": "ST RM0440 Rev 9 analog to digital converter, timer and DMA chapters",
+      "sha256": "7f8c15bc667c46614e2c5ad0341b9eaa20e8d417f21b819b9f2dde7dfe1ae564",
+      "type": "pdf",
+      "url": "https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf"
+    },
+    "ina296": {
+      "id": "ina296",
+      "locator": "TI SBOSA04D pp.5–7,13 Fig 6-33 and package options • INA296A3IDDFR",
+      "sha256": "248f118e429a27daece4f57fd05ee448dfe3db62c9bb8a983b1e5928e83f6d86",
+      "type": "pdf",
+      "url": "https://www.ti.com/lit/ds/symlink/ina296a.pdf"
+    },
+    "max40056": {
+      "id": "max40056",
+      "locator": "Analog Devices MAX40056F/T/U pp.1,16,20 PWM rejection and inductance • secondary option",
+      "sha256": null,
+      "type": "web",
+      "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/MAX40056F-MAX40056U.pdf"
+    },
+    "sigpart2": {
+      "id": "sigpart2",
+      "locator": "Analog Devices optimized sigma delta part 2, flushing filter and implementation delays",
+      "sha256": null,
+      "type": "web",
+      "url": "https://www.analog.com/en/resources/analog-dialogue/articles/optimized-sigma-delta-modulated-current-measurement-for-motor-control-part-2.html"
+    },
+    "tms320f28p": {
+      "id": "tms320f28p",
+      "locator": "TI SPRSP69D ADC, sigma delta filter, accelerator and clock options",
+      "sha256": "849b8f009e1ab2ae679783ef4325e68ee7c2b4ddc3fb9832c87c9a02dc247cc9",
+      "type": "pdf",
+      "url": "https://www.ti.com/lit/ds/symlink/tms320f28p650dh.pdf"
+    }
+  }
+}

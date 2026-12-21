@@ -1,0 +1,9 @@
+fault,zero,linear,linear+ref,curve,curve+ref
+good,admit,admit,admit,admit,admit
+swapped,admit,admit,refuse,admit,refuse
+reversed,admit,refuse,refuse,refuse,refuse
+wrong_gain,admit,admit,refuse,admit,refuse
+stale_reference,admit,admit,admit,admit,admit
+constant,admit,refuse,refuse,refuse,refuse
+single_line,admit,refuse,refuse,refuse,refuse
+false_zero,admit,admit,admit,admit,admit

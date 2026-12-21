@@ -1,0 +1,32 @@
+{
+  "baseline": "a16aeba982c757b4c649875311ef08153294c5ba",
+  "inputs": {
+    "reve/evidence/readout-sources.json": "3a8643f75d3450558010fe5f04d73110ca6b318925dd57f8d010965ed01dec10",
+    "reve/lab/instrument.py": "1f34ef7e38c584c244e8a81d84e0c5a17e4e28c2fd085f56d2f882cc17546083",
+    "reve/lab/records.py": "813b8f5d267c87316b7493c6b4b634cb1a2608b6d07c06f5ec6374179a135a18",
+    "reve/reference/contract.json": "0ad5c0de1515498ffd78f25226f82ca21d9b455d93ae0e089bb80f8207d42d02"
+  },
+  "outputs": {
+    "reve/evidence/amplifier-stress.csv": "8c540628bf142c29344d62f1f3f5f7bb3f01c1a48b25a551562697850464ad02",
+    "reve/evidence/instrument.csv": "ced86103b53f5ed3063e6b4a0c1237792e683150823e7ccb7d34ebf6a0678dd8"
+  },
+  "python": "3.14.10",
+  "results": {
+    "converter": "pdftocairo version 26.12.0",
+    "graph": {
+      "after_minus_low_V": 0.0005100544784926164,
+      "falling": {
+        "deviation_Vus": -0.02559428673362543,
+        "peak_V_relative_low": -0.0664232856908975,
+        "peak_time_us": 0.38018867924528266
+      },
+      "high_minus_low_V": -0.018631513366197394,
+      "pulse_step_V": 115.17523218938227,
+      "rising": {
+        "deviation_Vus": -0.004980792462415601,
+        "peak_V_relative_low": -0.17829449128244224,
+        "peak_time_us": 0.3009433962264151
+      }
+    }
+  }
+}

@@ -104,3 +104,14 @@ QTHREADS=1 QTIMEOUT=900 revc/force/affordable/team/q python3 -Bum reve.lab.apert
 ```
 
 This builds the C controller tests, an independent integration check and a C++ motor fixture using the same controller header. It compares 12,096 cases and checks the [stored receipt](evidence/aperture.json). The optional `--raw` leaves readable tables in `reve/out`. The compact individual files in `reve/evidence` also open with `gzip -dc`. Read [the result](../docs/rev-e/APERTURE.md) and [its assumptions](../docs/rev-e/DYNAMOMETER.md) before interpreting the numbers.
+
+## Check current sensing and individual calibration
+
+```sh
+python3 -Bm reve.lab.sources readout --local
+python3 -Bm reve.lab.instrument
+python3 -Bm reve.lab.relative
+python3 -Bm reve.lab.response_check
+```
+
+[Sensor data and chart extraction](../docs/rev-e/READOUT.md) need the isolated public data sheets and the installed Poppler tools. Use `--fetch` in place of `--local` once to retrieve missing public inputs. A byte change requires source review. The [static study](../docs/rev-e/CALIBRATION.md) and alternate converter check can run from the included numbers. Their outputs have no release authority.
