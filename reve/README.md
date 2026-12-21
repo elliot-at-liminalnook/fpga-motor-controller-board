@@ -412,3 +412,15 @@ Check [expanded converter tables](../docs/rev-e/SCHEDULING.md#more-memory-can-ke
 QTHREADS=1 QTIMEOUT=300 revc/force/affordable/team/q python3 -Bum reve.lab.expanded
 python3 -Bm unittest reve.tests.test_expanded
 ```
+
+## Check fault detection before interruption
+
+The [sensor comparison](../docs/rev-e/DISAGREEMENT.md) adds a second measurement to an isolated copy of the switching model. Run the prepared controller workload first to retain the uninstrumented implementation for comparison.
+
+```sh
+python3 -Bm reve.lab.sources disagreement --local
+QTHREADS=1 QTIMEOUT=720 revc/force/affordable/team/q python3 -Bum reve.lab.gearing_alarm --workers 4
+QTHREADS=1 QTIMEOUT=900 revc/force/affordable/team/q python3 -Bum reve.lab.choose_alarm --workers 4
+QTHREADS=1 QTIMEOUT=1400 revc/force/affordable/team/q python3 -Bum reve.lab.held_alarm --workers 4
+QTHREADS=1 QTIMEOUT=180 revc/force/affordable/team/q python3 -Bm unittest reve.tests.test_sidecar
+```
