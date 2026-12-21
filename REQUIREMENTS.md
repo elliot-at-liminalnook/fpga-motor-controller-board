@@ -1,5 +1,7 @@
 # Motor controller requirements and evidence contract
 
+**Revision E keeps the 21 stable IDs below.** The [29 design challenges](docs/rev-e/TRACE.md) distinguish the required observations, controller responsibilities, independent mechanics, host work and counterexamples. Use the [historical comparisons](docs/rev-e/HISTORY.md) to interpret differences between versions. Identifying a candidate feature leaves the corresponding release gate open.
+
 **Revision E · owner direction, December 21, 2026.** Investigate a [universal controller](REV-E-PLAN.md) that works with independently chosen motors, mechanisms and sensors. Keep the [21 stable IDs](#trace-register), independent limits, startup test, manual restart, configurable response to a lost link, power management and load support. Compare processing, sensing and power options by useful physical outcomes on the same tasks. Report excluded motor types and operating conditions. Automatic setup must explain uncertainty and refuse unsafe proposals. It cannot grant operating authority.
 
 Apply the [provisional numbers](#proposed-acceptance-numbers--p) to the relevant drive and task only. The earlier motor family, axis count per board, placement, price and example mechanisms remain comparison cases. The heavy drive goals still apply to that class. No device, architecture or rating is selected by this request.

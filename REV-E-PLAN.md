@@ -33,3 +33,5 @@ Report executable logic separately from proxies. Include measurement timing and 
 ## Progress
 
 - 16:31:34 UTC. Opened Revision E at the D checkpoint. Preserved the original deadline and engineering holds for every prior study.
+- 16:58 UTC. Reproduced 49 selected historical checks in an isolated copy. Restored the [original verified compiler libraries](docs/rev-e/TOOLS.md) for replay without changing the host.
+- 17:24 UTC. Mapped [29 challenges](docs/rev-e/TRACE.md) to all 21 requirement IDs, reviewed [seven commercial drives](docs/rev-e/COMMERCIAL.md) and extended the n1 audit to [EAGLE and brake timing](docs/rev-e/INTERLOCK.md). [Prior conclusions and superseded assumptions](docs/rev-e/HISTORY.md).
