@@ -1,0 +1,5 @@
+id	type	url	locator
+eflying	web	https://software-dl.ti.com/mcu-sdk/esd/AM13E2X-SDK/26_01_00_03/exports/docs/docs/am13e230x/user_guide/chapters/solutions/am13e230x/motor_control/control_start_sequence.html	Texas Instruments AM13E230X SDK 26.01.00.03, Flying Start (Initial Speed Detection), measurement paths and threshold
+erfly	pdf	https://www.renesas.com/en/document/apn/sensorless-vector-control-pm-motor-equipped-flying-start-mckmcb-ra-familyrx-family	Renesas Sensorless Vector Control of PM Motor with Flying Start, section 7.10 pp. 58–61, Fig 7-17, current pulses on a rotating machine
+j3601	html	https://jlcpcb.com/partdetail/TexasInstruments-TLV3601DBVR/C5213958	JLCPCB C5213958 TLV3601DBVR, public assembly part detail, SMT, library, stock fields and quantity tiers
+j3501	html	https://jlcpcb.com/partdetail/TexasInstruments-TLV3501AIDBVR/C193413	JLCPCB C193413 TLV3501AIDBVR, public assembly part detail, SMT, library, stock fields and quantity tiers

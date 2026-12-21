@@ -1,0 +1,33 @@
+{
+  "observed_utc": "2026-12-21",
+  "sources": {
+    "eflying": {
+      "id": "eflying",
+      "locator": "Texas Instruments AM13E230X SDK 26.01.00.03, Flying Start (Initial Speed Detection), measurement paths and threshold",
+      "sha256": null,
+      "type": "web",
+      "url": "https://software-dl.ti.com/mcu-sdk/esd/AM13E2X-SDK/26_01_00_03/exports/docs/docs/am13e230x/user_guide/chapters/solutions/am13e230x/motor_control/control_start_sequence.html"
+    },
+    "erfly": {
+      "id": "erfly",
+      "locator": "Renesas Sensorless Vector Control of PM Motor with Flying Start, section 7.10 pp. 58–61, Fig 7-17, current pulses on a rotating machine",
+      "sha256": "dfa535b1feea281f303fa7db17eb1dabb3572bbcada6a4691aa08c78c37dd177",
+      "type": "pdf",
+      "url": "https://www.renesas.com/en/document/apn/sensorless-vector-control-pm-motor-equipped-flying-start-mckmcb-ra-familyrx-family"
+    },
+    "j3501": {
+      "id": "j3501",
+      "locator": "JLCPCB C193413 TLV3501AIDBVR, public assembly part detail, SMT, library, stock fields and quantity tiers",
+      "sha256": "b70a1e5222967bb66c8afab722b46abf749d544c2e9bdba9d78a9d174a9e0269",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/TexasInstruments-TLV3501AIDBVR/C193413"
+    },
+    "j3601": {
+      "id": "j3601",
+      "locator": "JLCPCB C5213958 TLV3601DBVR, public assembly part detail, SMT, library, stock fields and quantity tiers",
+      "sha256": "3a61b7ffd3622b6f2203e6d664f7b600deb563ee273e8f3ab3c7063b3c8fe5e1",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/TexasInstruments-TLV3601DBVR/C5213958"
+    }
+  }
+}

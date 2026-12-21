@@ -291,3 +291,15 @@ QTHREADS=1 QTIMEOUT=1200 revc/force/affordable/team/q python3 -Bum reve.lab.fore
 QTHREADS=1 QTIMEOUT=1200 revc/force/affordable/team/q python3 -Bum reve.lab.forecast_check --workers 4
 python3 -Bm unittest reve.tests.test_forecast
 ```
+
+## Compare moving starts and phase correction
+
+Read [the voltage direction study](../docs/rev-e/ORIENT.md). Inputs are generated offline without a power connection.
+
+```sh
+python3 -Bm reve.lab.sources capture
+QTHREADS=1 QTIMEOUT=990 revc/force/affordable/team/q python3 -Bum reve.lab.orient_search --workers 4
+QTHREADS=1 QTIMEOUT=300 revc/force/affordable/team/q python3 -Bum reve.lab.pickup
+QTHREADS=1 QTIMEOUT=990 revc/force/affordable/team/q python3 -Bum reve.lab.orient_check --workers 4
+python3 -Bm unittest reve.tests.test_orient
+```
