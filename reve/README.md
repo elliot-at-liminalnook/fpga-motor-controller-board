@@ -336,3 +336,12 @@ QTHREADS=1 QTIMEOUT=1300 revc/force/affordable/team/q python3 -Bum reve.lab.regu
 QTHREADS=1 QTIMEOUT=1400 revc/force/affordable/team/q python3 -Bum reve.lab.regulation_check --workers 4
 python3 -Bm unittest reve.tests.test_return_limits
 ```
+
+## Measure the response through switching
+
+The [two disturbance locations](../docs/rev-e/EXCITATION.md) use the stored profiles and the same bridge fixture. Do not replace a failed raw step with its filtered version.
+
+```sh
+QTHREADS=1 QTIMEOUT=900 revc/force/affordable/team/q python3 -Bum reve.lab.excitation_check --workers 4
+python3 -Bm unittest reve.tests.test_excitation
+```
