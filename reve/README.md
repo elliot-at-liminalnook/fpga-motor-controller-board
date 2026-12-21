@@ -96,3 +96,11 @@ QTHREADS=1 QTIMEOUT=1200 revc/force/affordable/team/q python3 -Bum reve.lab.orbi
 ```
 
 The second command builds only [a host numerical solver](lab/chronological.cpp) with the existing GNU C++ compiler. See [the run receipt](evidence/orbit.json) for compiler identity, flags, meshes and repeatability limits. The solver needs no device or board support.
+
+## Exercise the new current controller
+
+```sh
+QTHREADS=1 QTIMEOUT=900 revc/force/affordable/team/q python3 -Bum reve.lab.aperture --workers 4 --raw
+```
+
+This builds the C controller tests, an independent integration check and a C++ motor fixture using the same controller header. It compares 12,096 cases and checks the [stored receipt](evidence/aperture.json). The optional `--raw` leaves readable tables in `reve/out`. The compact individual files in `reve/evidence` also open with `gzip -dc`. Read [the result](../docs/rev-e/APERTURE.md) and [its assumptions](../docs/rev-e/DYNAMOMETER.md) before interpreting the numbers.
