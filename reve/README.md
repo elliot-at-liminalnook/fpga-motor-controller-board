@@ -325,3 +325,14 @@ QTHREADS=1 QTIMEOUT=1200 revc/force/affordable/team/q python3 -Bum reve.lab.edge
 QTHREADS=1 QTIMEOUT=1500 revc/force/affordable/team/q python3 -Bum reve.lab.edge_check --workers 4
 QTHREADS=1 QTIMEOUT=120 revc/force/affordable/team/q python3 -Bm unittest reve.tests.test_terminal
 ```
+
+## Check two injection points and separate winding gains
+
+Use [the signed voltage comparison](../docs/rev-e/LOOP.md), then [check actual moving windings](../docs/rev-e/REGULATION.md). `--record` on the selection deliberately rebuilds its gain profiles. Default commands leave tracked evidence unchanged.
+
+```sh
+QTHREADS=1 QTIMEOUT=160 revc/force/affordable/team/q python3 -Bum reve.lab.loop_check
+QTHREADS=1 QTIMEOUT=1300 revc/force/affordable/team/q python3 -Bum reve.lab.regulation_search --workers 4
+QTHREADS=1 QTIMEOUT=1400 revc/force/affordable/team/q python3 -Bum reve.lab.regulation_check --workers 4
+python3 -Bm unittest reve.tests.test_return_limits
+```
