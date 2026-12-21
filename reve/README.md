@@ -64,3 +64,12 @@ The historical reader's last line about the n1 reflects its KiCad scope. The E r
 ## Check the frozen Revision E comparison rules
 
 **Use [E1](../docs/rev-e/EVALUATION.md) for new controller choices.** Run `python3 -Bm reve.lab.cohort` to verify the registered scenarios, four independent lot namespaces and thirteen random processes. Run `python3 -Bm reve.lab.trace` to check the [requirements map](../docs/rev-e/TRACE.md). Preserve the first protocol and record any extension separately.
+
+## Replay gearing, voltage, warm pulse and acceleration screens
+
+**[Study the ratio trade](../docs/rev-e/REDUCTION.md) before interpreting a drive current.** Check the selected speed, winding current and work examples with `python3 -Bm unittest reve.tests.test_load`. Recompute the full grids with the following two serial jobs. `--raw` keeps an extra untracked copy of the initial grid for analysis. The evidence receipt includes its digest.
+
+```sh
+QTHREADS=1 QTIMEOUT=1600 revc/force/affordable/team/q python3 -Bum reve.lab.reduction --workers 3 --raw
+QTHREADS=1 QTIMEOUT=600 revc/force/affordable/team/q python3 -Bum reve.lab.lift --workers 3
+```
