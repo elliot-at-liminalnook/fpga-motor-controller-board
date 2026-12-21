@@ -214,3 +214,15 @@ python3 -Bm reve.lab.sources position
 QTHREADS=1 QTIMEOUT=90 revc/force/affordable/team/q python3 -Bm reve.lab.wire
 python3 -Bm unittest reve.tests.test_wire
 ```
+
+## Infer motor phase and reciprocal conversion on a service host
+
+Read [the passive study](../docs/rev-e/COAST.md). The [shaft audit](../docs/rev-e/SHAFT.md) uses license and source records for the authors' public oscilloscope and processed data. Its optional download uses only the public URLs, verifies against stored hashes and keeps the files separate. A metadata change can require manual source review. The synthetic studies do not require those downloads.
+
+```sh
+python3 -Bm reve.lab.sources shaft --fetch
+python3 -Bm reve.lab.shaft
+QTHREADS=1 QTIMEOUT=1200 revc/force/affordable/team/q python3 -Bum reve.lab.coast_compare --workers 4
+QTHREADS=1 QTIMEOUT=1200 revc/force/affordable/team/q python3 -Bum reve.lab.coast_challenge --workers 4
+python3 -Bm unittest reve.tests.test_coast
+```

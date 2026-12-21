@@ -1,0 +1,221 @@
+{
+  "baseline": "a16aeba982c757b4c649875311ef08153294c5ba",
+  "inputs": {
+    "docs/rev-c/datasheet-log.md": "44a8948e59950beb88a9ad803a91c3e54fcb1d938b812129a34d74e250e5c046",
+    "docs/rev-e/COAST-HOLDOUT.md": "2bd97c1f4af46b9ed36a8b7f69ffe8f431c0732e01bf04dddd80a82d68966f80",
+    "docs/rev-e/COAST-TEST.md": "579e0e4722c0210038e54e4c198077ffc158053a0a6ac66c4dca83a89de335c9",
+    "revc/reference/motors.csv": "2ab3db26d127d964217cae5f7bb344f66d4039a988e8f1140cd96aafc5939c39",
+    "revd/market/goods.csv": "6518273ebcb81bf7961acb4e7510ff697b6a2163b74081b725e3ad2f6ba46f8b",
+    "reve/controller/angle.h": "87b48dbf194c80f615d4c22cd5773de62fd0f01672afd238b55450e54a7c7169",
+    "reve/controller/coast.py": "4db42996325be6c387108f52a9666761ffcdb07bf8a87c74ee221edbe2d904ee",
+    "reve/controller/identify.py": "87bf5eb3eeb0d2d16304be2def7b0827253d5aff76fcb908c05638ace10be6d1",
+    "reve/evidence/coast.json": "95533cfb667cf31797fe5b6a92f0466cfe6552380415adad63ac31a7a7f7e5ad",
+    "reve/evidence/magnetic.json": "95a67c6952ce1df3d5e961d0b4092aa1a83ae470797a27c3b9692a459c0e169e",
+    "reve/evidence/motor-levels.json": "7a907bf6ede125cb1b9a70dc527e7280c795c6e48c3538f60640af5a41e579c2",
+    "reve/evidence/motor_docs-sources.json": "8d2c6cd14cce77e662bcbf0007afd10fa5593317e86245668aa7dba4d95617ac",
+    "reve/evidence/position-sources.json": "d65fff640419d2a2b6acc881cc5d6125f00ecd39c15cbbd006bb69ab1e87b7b0",
+    "reve/evidence/systems-sources.json": "c7bdbb33bd7b529d2b4fe360450f00ac89ccaa0423bbd96d2d309fa653d7d8f3",
+    "reve/evidence/wire.json": "bdcb7d26455bdf01f9300ea0163b62cb3c268f0eb39a00896d2779714291c22f",
+    "reve/lab/catalog.py": "d480ca1b9a3c94d782e69aa2e195fac37731e7a57e4b206d9b73ff7ebfa64389",
+    "reve/lab/coast_challenge.py": "54c9471ceb148922bcbf40039b8f4b6ab96e6c816adb0eb683de52343f9daea7",
+    "reve/lab/coast_compare.py": "8b4c21a44b6e5b837e535f22639ea8b995b81b389f18f7895a7d77a74eef354e",
+    "reve/lab/cohort.py": "ab51de360d624ca16fdd92b45177cb499a31b19ec059e2e0a5970eb012f94179",
+    "reve/lab/compile.py": "ebf690151962c3a329eeb41e6b66eca870655fd8b7a249537c04e7af512ee9a2",
+    "reve/lab/learn.py": "f6b514428a7a6f5d77a2a77a175b273a11c4aba98b0d57806c7db06aef695303",
+    "reve/lab/openrotor.py": "1e2c11ab4a1d7f7a573c38bac0b71db7ca7b8c276cee557a854b4fda37858cf6",
+    "reve/lab/reciprocity.py": "a207e8e1507cde864d08b03890b86caed6b065cfadaaf7c2f1b2fc4fe10aea1f",
+    "reve/lab/records.py": "813b8f5d267c87316b7493c6b4b634cb1a2608b6d07c06f5ec6374179a135a18",
+    "reve/lab/sources.py": "82687ecdc4b5a65320c7af4d2927996d40ccce9acf11c86c2ae26612d1d96131",
+    "reve/lab/wire.cpp": "4745713af87304a1bdb0c45ea7176e08dc4ccacaf2dec0e5edb25b6c40375c8d",
+    "reve/lab/wire.py": "3af8ec21dcabb69fe813df856c1293daf972f6b2d7cb6678074bccb4d95b8f16",
+    "reve/reference/contract.json": "0ad5c0de1515498ffd78f25226f82ca21d9b455d93ae0e089bb80f8207d42d02",
+    "reve/reference/motor_docs.tsv": "13af9ca1b1c913a57fa60cca493baed01d1ff67562edebe20d050751a947a069",
+    "reve/reference/motors.psv": "be62e8a05a0dbc7c9b991fc4c3adbd7c3f3732a15964e7a4ecb9bd5696dd31f9",
+    "reve/reference/systems.tsv": "dd3da42e49b4d2a617ef41be4f868422c8a9f1929739eb474440532da9e7f98a",
+    "reve/tests/wire_unit.c": "c0365cc896573964b1c0e506e8add6c3c940e6eadf49952b02b9978eabb95743"
+  },
+  "outputs": {
+    "reve/evidence/passive-abuse.csv": "4e0a86104d5d7e261901f26702a8929f115e98363e98f44a9df333f923443bbb",
+    "reve/evidence/passive-after.csv": "c7bb985cfdbcf70de95ae0ea04d2f33223374a36d8c8a7418e1ff52721b93472",
+    "reve/evidence/passive-cases.csv.gz": "693c25a63515d7f8b7755c2a7efc60e14a05c74e26132ee470bd7f7eef644252",
+    "reve/evidence/passive-disturbances.csv.gz": "d91be207b7fc20c84c9703fdfee00eec5a4400bb611c87f214d958fba17b5afa",
+    "reve/evidence/passive-exposures.csv": "ee31e052a74c7578d708f31076439ebf54006da57f2ea9a738ea7927bdb2e199",
+    "reve/evidence/passive-extrapolation.csv.gz": "b89fc779c036d71d028292b7ebdc4c4ce5ee47757a2861928c4a31618317293c",
+    "reve/evidence/passive-nominal.csv.gz": "287c19cce824d7c7b3375ccaf67f17ebeac48cac2521237b15c66db11eefb131",
+    "reve/evidence/passive-reader.csv": "443b1e07fb52dda303d1bde0961af869e824372c7d7495b6d5faccbf6705b16b",
+    "reve/evidence/passive-refine.csv": "e5ffa30945addf4f0331ad79ea3943ca5b4422c81dd7d96fd5670343ac0c331e",
+    "reve/evidence/passive-responses.csv": "32251b66e2e53ae5c59fd4abce83cb7af237f0f09f64fca63f87b7f2ce5b3263",
+    "reve/evidence/passive-torque.csv.gz": "8ca16f5c4b53da5d48682382f8742cda1bb8fb4dea0b1a304abe251a9f30e469",
+    "reve/evidence/passive-use.csv": "7a7840d69309de58d79ca1064c3e2d5593a929438896074bb31c87bf300bae7c"
+  },
+  "python": "3.14.10",
+  "results": {
+    "build": {
+      "unit": {
+        "binary_sha256": "8aac907d6fbf40394b424b5fa4a2ad1aa291dac7d3a0315c5b415c1f5ace1287",
+        "compiler": "16.2.1",
+        "flags": [
+          "-std=c17",
+          "-O3",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Werror",
+          "-Wshadow",
+          "-fno-fast-math",
+          "-ffp-contract=off"
+        ]
+      },
+      "wrapper": {
+        "binary_sha256": "f04191f6a7b2cd7d9a62e1745872b8a6088791e5af6955488c69c9b2c4668bc9",
+        "compiler": "16.2.1",
+        "flags": [
+          "-std=c++20",
+          "-O3",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Werror",
+          "-Wshadow",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-fPIC",
+          "-shared"
+        ]
+      }
+    },
+    "conditions": [
+      "plain",
+      "sinusoidal",
+      "distorted",
+      "trapezoid",
+      "unequal",
+      "periodic",
+      "crooked",
+      "lag",
+      "pitch",
+      "extra",
+      "open",
+      "unbound",
+      "unmarked",
+      "flipped_mark",
+      "scale",
+      "invert",
+      "voltage_exchange",
+      "coil_low",
+      "slip",
+      "jump_gain",
+      "disconnected",
+      "stuck",
+      "late_frame",
+      "ratio",
+      "noisebit",
+      "limited"
+    ],
+    "devices": [
+      2150,
+      2151,
+      2152,
+      2153,
+      2154,
+      2155,
+      2156,
+      2157,
+      2158,
+      2159,
+      2160,
+      2161,
+      2162,
+      2163,
+      2164,
+      2165
+    ],
+    "faults": [
+      2170,
+      2171,
+      2172,
+      2173,
+      2174,
+      2175,
+      2176,
+      2177,
+      2178,
+      2179,
+      2180,
+      2181
+    ],
+    "lot": "challenge",
+    "normal": [
+      {
+        "attempts": 576,
+        "extra_heat_p95": 0.0,
+        "fit": 576,
+        "good": 576,
+        "peak_p95": 1.0,
+        "proposals": 576,
+        "rms_med": 4.1011486,
+        "rms_p95": 6.7868662,
+        "strategy": "magnitude0",
+        "successful": 144,
+        "transverse_p95": 0.9187753,
+        "worst": 11.3850771
+      },
+      {
+        "attempts": 576,
+        "extra_heat_p95": 1.3282146,
+        "fit": 576,
+        "good": 576,
+        "peak_p95": 1.1033084,
+        "proposals": 576,
+        "rms_med": 1.3398394,
+        "rms_p95": 2.685244,
+        "strategy": "magnitude2",
+        "successful": 468,
+        "transverse_p95": 0.9210184,
+        "worst": 4.3526044
+      },
+      {
+        "attempts": 576,
+        "extra_heat_p95": 1.4354338,
+        "fit": 576,
+        "good": 576,
+        "peak_p95": 1.1281474,
+        "proposals": 576,
+        "rms_med": 0.1562888,
+        "rms_p95": 0.4488321,
+        "strategy": "magnitude4",
+        "successful": 576,
+        "transverse_p95": 0.9211513,
+        "worst": 2.0349443
+      }
+    ],
+    "number": 576,
+    "policy": "detail",
+    "ports": [
+      [
+        "M83",
+        "core"
+      ],
+      [
+        "MJ",
+        "OA"
+      ],
+      [
+        "GBM",
+        "light"
+      ],
+      [
+        "N34",
+        "poll"
+      ]
+    ],
+    "probes": 1248,
+    "users": [
+      "core",
+      "OA",
+      "poll",
+      "light"
+    ],
+    "wave": "magnitude4"
+  }
+}
