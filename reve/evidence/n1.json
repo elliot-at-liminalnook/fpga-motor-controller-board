@@ -1,0 +1,56 @@
+{
+  "baseline": "a16aeba982c757b4c649875311ef08153294c5ba",
+  "inputs": {
+    "revc/tools/reference.py": "43892f2ecca6c1deca935420c0d40f23dc0309ba9a2e9722bc20ad1b66eff647",
+    "reve/lab/n1.py": "0c9ea6ff4837f1f9856ba02f85ca9b744e1277df2fff95eb9eb19d45710030ec",
+    "reve/lab/records.py": "813b8f5d267c87316b7493c6b4b634cb1a2608b6d07c06f5ec6374179a135a18"
+  },
+  "outputs": {
+    "reve/evidence/n1-control.csv": "bfb922436e201dbb29ce214e86c982e9424b8933b187a00ac73139e9d25314eb"
+  },
+  "python": "3.14.10",
+  "results": {
+    "IC_sheets": {
+      "drv8353.pdf": "8bb3a1d29ec9ea079d0ef452a2a0c614511f37575756b11a03646d8a82ed758c",
+      "stm32g474re.pdf": "b018e20dbe34b63a43e49365518b186ef0e0e8e899deeabc1c9f53a3a10c1add"
+    },
+    "commit": "dfd74db65ce33b8e8a7bd9c37afc32e2ed7a1fe5",
+    "inspected": {
+      "DESIGN.md": {
+        "sha256": "61378cee042478b0efa421f2a7ce339f17a3a5352ee2ce0e75720e372765681e",
+        "source": "https://raw.githubusercontent.com/mjbots/moteus/dfd74db65ce33b8e8a7bd9c37afc32e2ed7a1fe5/hw/n1/DESIGN.md"
+      },
+      "moteus_n1.brd": {
+        "sha256": "02ee4a571435fa1a0047dfc492d8badb526108ba2f7927318e450d6c4a13726d",
+        "source": "https://raw.githubusercontent.com/mjbots/moteus/dfd74db65ce33b8e8a7bd9c37afc32e2ed7a1fe5/hw/n1/moteus_n1.brd"
+      },
+      "moteus_n1.sch": {
+        "sha256": "928818c95346ed9030901a2b5a615ffacf63df48d8c75a759faec3f0e4a6631a",
+        "source": "https://raw.githubusercontent.com/mjbots/moteus/dfd74db65ce33b8e8a7bd9c37afc32e2ed7a1fe5/hw/n1/moteus_n1.sch"
+      },
+      "pinout.txt": {
+        "sha256": "60a263d0866e800bc42220b9f6607a6c3bb97af5d9576962eae595bc9225ad8d",
+        "source": "https://raw.githubusercontent.com/mjbots/moteus/dfd74db65ce33b8e8a7bd9c37afc32e2ed7a1fe5/hw/n1/pinout.txt"
+      },
+      "r1.3/moteus_n1.brd": {
+        "sha256": "77c0fa5d8ce45b9f266e2470490190aeb8d1de8ccf76c8f8db0e1b08e219014e",
+        "source": "https://raw.githubusercontent.com/mjbots/moteus/dfd74db65ce33b8e8a7bd9c37afc32e2ed7a1fe5/hw/n1/r1.3/moteus_n1.brd"
+      },
+      "r1.3/moteus_n1.sch": {
+        "sha256": "25509be03cdf8bf14a1b5b67474ad3c3a09ba6bd5213ca5a9b57bd3650da0e7c",
+        "source": "https://raw.githubusercontent.com/mjbots/moteus/dfd74db65ce33b8e8a7bd9c37afc32e2ed7a1fe5/hw/n1/r1.3/moteus_n1.sch"
+      }
+    },
+    "license": "Apache-2.0",
+    "per_copy": {
+      "audited_control_nets": 10,
+      "contacts": 617,
+      "driver_pins": 12,
+      "nets": 104,
+      "parts": 192
+    },
+    "project": "mjbots/moteus, mjbots Robotic Systems LLC and contributors",
+    "scope": "EAGLE declared connections. No copper continuity or shutdown proof.",
+    "tree_sha256": "90f347cb25e2c052267887e1bb80a350e4126252fa6b8f7320dcd61a5a75b83f"
+  }
+}

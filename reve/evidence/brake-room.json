@@ -1,0 +1,27 @@
+{
+  "baseline": "a16aeba982c757b4c649875311ef08153294c5ba",
+  "inputs": {
+    "revb/profiles.json": "d41e53512320055d593c6160528e056d49121865a0881bd72ee65a154fc0216c",
+    "revc/buyer_interface.py": "e1acfa901bc0f2816b8a6c83fafc7348cf0ca894850391c904def3756959f327",
+    "revc/evidence/buyer-interface.json": "b313b00744c5811142e7ba6ed6bd96b201c6483c73d01a5976bbb0ba2d655e49",
+    "reve/evidence/brake-config.json": "e97b3112bc091d0accc4c531b635e6b29bf663060ed44f0ee0355738d0753be2",
+    "reve/lab/brake_room.py": "7c9e524f4fdcf4ee5022ccea0d9a5f6849f19cb1f9b3b39a7b68d4175f442dd5",
+    "reve/lab/buy.py": "7f5a5335efa261b6c0814471f8cc7f117c21fd75b292777ef1d16d1be8def584",
+    "reve/lab/records.py": "813b8f5d267c87316b7493c6b4b634cb1a2608b6d07c06f5ec6374179a135a18",
+    "reve/reference/drives.csv": "5e53fb2c2ea50acc2ccabe8845c9a8cd20a31876e813866254d69ddab87c33e1"
+  },
+  "outputs": {
+    "reve/evidence/brake-time.csv": "316b65e290d5a4629adbcfeb545f15c4034713199aa0ea166f96f0371f23588d"
+  },
+  "python": "3.14.10",
+  "results": {
+    "at_40A_d_remaining_W": 156.59999999999997,
+    "at_72A_vector_remaining_W": 157.53599999999994,
+    "cases": 128,
+    "fast_injection_d_A": 65.39818863640701,
+    "ideal_needed_vector_A": 88.75203139603666,
+    "ideal_rotor_W": 460.8,
+    "no_warning": 88,
+    "note": "Upper bound on the reading before a limit, not a protection test."
+  }
+}

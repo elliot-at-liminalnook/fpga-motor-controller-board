@@ -4,6 +4,8 @@
 
 [Input records](../../reve/reference/drives.csv) · [Source log](../../reve/reference/systems.tsv) · [Dated receipts](../../reve/evidence/systems-sources.json) · [Executable comparisons](../../reve/lab/buy.py) · [Calculated tables](../../reve/evidence/buy.json)
 
+The [n1 EAGLE connection audit and voltage-delay test](INTERLOCK.md) extend the earlier c1 and x1 checks. Keep the published voltage ceiling separate from firmware defaults.
+
 ## Controllers already do more than spin motors
 
 - **TRAMPA VESC 6 MkVI** supports brushed and brushless motors, Hall sensors, incremental feedback and the AS5047. Vedder's published VESC firmware includes [motor identification](https://github.com/vedderb/bldc/blob/87253a999e5a1b48315ca1260bdeacd83d8dc847/motor/mcpwm_foc.c#L1783), [configurable command expiry](https://github.com/vedderb/bldc/blob/87253a999e5a1b48315ca1260bdeacd83d8dc847/documentation/comm_can.md#L16) and [triggered data capture](https://github.com/vedderb/bldc/blob/87253a999e5a1b48315ca1260bdeacd83d8dc847/motor/mc_interface.c#L2064). Evaluate the additional value of a recorder that gives a demonstrable timing guarantee during a host flood and preserves synchronized evidence across several joints.

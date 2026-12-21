@@ -39,3 +39,24 @@ python3 -Bm unittest reve.tests.test_buy
 ```
 
 For an independent local file check, run the first command with `--local`. On a clean workstation `--fetch` will try a single HTTPS request per missing indexed file without credentials or redirects. A changed page needs human comparison against the recorded claims. Network use is opt-in. Keep vendor files in `docs/datasheets/rev-e`, outside Git. Use `--record YYYY-MM-DD` only for a new reviewed source snapshot. Each calculation needs its own explicit `--record` after any deliberate change to expected results.
+
+## Check the purchased drive's control connections and braking time
+
+**[First-response calculation](../docs/rev-e/INTERLOCK.md).** The ordinary offline run uses the inspected firmware settings and public limits. It requires no network or vendor files.
+
+```sh
+python3 -Bm reve.lab.brake_room
+python3 -Bm unittest reve.tests.test_n1 reve.tests.test_brake_room
+```
+
+To repeat the source inspection, use the [pinned mjbots inputs and instructions](../revc/reference/mjbots/README.md) and the exact [TI and ST sheets](../docs/rev-c/datasheet-log.md). Keep them outside Git. The n1 reader needs `revc/out/public/moteus-tree.json` and the two sheets in `docs/datasheets/revc`. Use `--fetch` on `reve.lab.n1` only to obtain missing public n1 XML and notes from the pinned upstream, with file size and Git blob checks. The following checks remain offline.
+
+```sh
+python3 -Bm revc.tools.reference --folder revc/out/public
+python3 -Bm revc.tools.hot_reference
+python3 -Bm revc.buyer_interface --local
+python3 -Bm reve.lab.n1
+python3 -Bm reve.lab.brake_room --local
+```
+
+The historical reader's last line about the n1 reflects its KiCad scope. The E reader checks the EAGLE exports separately. The n1 mutation using vendor files is skipped by the unit tests when the inputs are absent. This skip never substitutes for the source check.

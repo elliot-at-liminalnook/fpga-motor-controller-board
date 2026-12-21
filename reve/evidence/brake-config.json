@@ -1,0 +1,34 @@
+{
+  "defaults": {
+    "c1": {
+      "family": 2,
+      "feedback_V": 51,
+      "hardware_ceiling_V": 51.0,
+      "pwm_Hz": 30000,
+      "voltage_setting_V": 54
+    },
+    "n1": {
+      "family": 1,
+      "feedback_V": 53,
+      "hardware_ceiling_V": 54.0,
+      "pwm_Hz": 20000,
+      "voltage_setting_V": 56
+    },
+    "x1": {
+      "family": 3,
+      "feedback_V": 53,
+      "hardware_ceiling_V": 54.0,
+      "pwm_Hz": 15000,
+      "voltage_setting_V": 56
+    }
+  },
+  "files": {
+    "bldc_servo.cc": "e19dd9c467b801848c217f11e2b3a1b9221193f5f314054b00d2a8d1c45bd352",
+    "bldc_servo_control.h": "3135939cead6db81e647fe0d2e425783f917267df61c2e44c9a6f774615eb21e",
+    "bldc_servo_structs.h": "08db735a861690547e9e2b714f657cd484a5cd694ba6f5f089847b362ced6330",
+    "moteus_hw.cc": "e3132107241a1be83159d9060a0c428f2f5fbebf4422f6da3698311fb5047bf3"
+  },
+  "note": "Initialization expressions only. Shipped configuration unknown.",
+  "project": "mjbots/moteus, Apache-2.0, source inspection",
+  "study_commit": "dfd74db65ce33b8e8a7bd9c37afc32e2ed7a1fe5"
+}
