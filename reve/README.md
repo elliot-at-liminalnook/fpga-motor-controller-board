@@ -303,3 +303,13 @@ QTHREADS=1 QTIMEOUT=300 revc/force/affordable/team/q python3 -Bum reve.lab.picku
 QTHREADS=1 QTIMEOUT=990 revc/force/affordable/team/q python3 -Bum reve.lab.orient_check --workers 4
 python3 -Bm unittest reve.tests.test_orient
 ```
+
+## Check an alignment claim against other times
+
+The [consistency comparison](../docs/rev-e/WITNESS.md) includes paired mistakes, weak signals, gradual changes and a change just before the proposed start.
+
+```sh
+QTHREADS=1 QTIMEOUT=360 revc/force/affordable/team/q python3 -Bum reve.lab.flux_check
+QTHREADS=1 QTIMEOUT=360 revc/force/affordable/team/q python3 -Bum reve.lab.continuous_fit
+python3 -Bm unittest reve.tests.test_witness
+```
