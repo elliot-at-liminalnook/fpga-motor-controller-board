@@ -1,0 +1,7 @@
+# Check a candidate before using the map
+
+**Freeze the 96-position, 60° layout for errors repeating up to four times per shaft revolution.** This is the [selection result](../../reve/evidence/optical-search.csv) on 24 synthetic devices, sorted by fewest bad proposals, most correct proposals and smallest worst admitted angle after excluding designs with <80% issued. Only two consecutive positions are blank, leaving 94 marks. This layout is deliberately blind at order six. Use 50.3° and order six separately for higher-order challenges.
+
+Compare one pass through the existing service procedure with two stricter checks. In the first require stable spacing within 0.003 rad between any two runs of like direction. In the second also move the second pickup to roughly 136°, leaving the wheel and encoder alone. This changes how a repeatable bias in just one pickup projects onto the estimated magnetic error. Require independently issued maps to agree within 0.05° root mean square and 0.15° peak after removing constant offset. Do not use the second pose to fit the first. Include a fault that turns with the shaft, for which even that test can be blind.
+
+Use fresh challenge devices 2350–2413. Run the [registered](INDEX-TEST.md) geometric and noise scores. Challenge gain assumptions, mechanical and electronic faults on at least 16 devices each. Keep the combined angular and torque test separate. A mathematically fitted map can still fail at the transistor, after reassembly or with a new load. No fixture is authorized for operation.
