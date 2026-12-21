@@ -1,5 +1,7 @@
 # Revision C favors one drive per motor at the limb base
 
+**Revision D · December 21.** Study a 6 V brushed gearmotor with a keyed drum specific to the ratio, separate shaft angle and distal force sensing, and a staged full-width steel cartridge. [Commercial alternatives](docs/rev-d/COMMERCIAL.md) include a 75:1 motor with a 4.7 mm drum and a longer single-gauge guide. These interventions have separate evidence. No combined validation. The [assembly audit](docs/rev-d/SOURCING.md) changes the proposed controller package and separates remote accelerometers. Independent trips, braking and support remain unresolved.
+
 **Revision D reopens the mechanism and sensing choices.** [The investigation](REV-D-PLAN.md) will compare how geometry and commissioning change the probability of useful motion after assembly and service. Retain independent limits and the original contact tasks. The following choices describe the Revision C baseline.
 
 **Keep the inexpensive powered finger as a simulation candidate.** Combine the geared brushed motor, capstan, steel pivot, spring and two-stage pad with local current control, normal force feedback and a separate sideways force channel. Use a guarded relaxation estimate. Preserve authority for an independent stop and mechanical support. The [integrated comparison](docs/rev-c/force/affordable/INTEGRATION.md) exposes inadequate travel during slip recovery. No electronics platform or layout is selected by this result.

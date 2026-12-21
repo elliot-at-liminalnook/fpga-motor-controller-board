@@ -1,0 +1,28 @@
+key,role,maker,mpn,code
+drv8833,dual bridge,Texas Instruments,DRV8833PWPR,C50506
+preamp,bridge amplifier,Texas Instruments,OPA2388IDR,C1517414
+current,current sense,Texas Instruments,INA240A1DR,C2060769
+ads131m08,bridge ADC,Texas Instruments,ADS131M08IPBSR,C2862610
+stm32g431,controller,STMicroelectronics,STM32G431CBU6,C529356
+mspm0,supervisor,Texas Instruments,MSPM0G3507SPTR,C22362630
+mt6701,shaft encoder,NOVOSENSE,MT6701CT-STD-R,C3003196
+imu,motion,STMicroelectronics,LIS2DW12TR,C189624
+can,classic CAN,Texas Instruments,SN65HVD230DR,C12084
+trip,comparator,Texas Instruments,TLV3201AIDBVR,C105188
+pull,resistor,YAGEO,RC0603FR-0710KL,C98220
+alt_mcu,controller,STMicroelectronics,STM32G431CBT6,C529355
+as5600,shaft encoder,AMS,AS5600-ASOT,C499458
+cap,capacitor,Samsung Electro-Mechanics,CL10B104KB8NNNC,C1591
+fet,switch,Alpha & Omega Semicon,AO3400A,C20917
+driver,gate driver,Infineon Technologies,IR2104STRPBF,C2960
+fpga,programmable logic,Lattice,ICE40UP5K-SG48I,C2678152
+bus,CAN FD,Texas Instruments,TCAN1042VDRQ1,C485806
+bus2,CAN FD,Microchip Tech,MCP2562FD-E/SN,C124016
+header,cable header,JST,SM06B-SRSS-TB,C7588156
+as5048,shaft encoder,AMS,AS5048A-HTSP-500,C2655181
+buck,logic supply,Texas Instruments,TPS54302DDCR,C311983
+sense2,current shunt,Milliohm,HoLR2512-1W-50mR-1%-15ppm,C2885417
+sense3,current shunt,RALEC,LR1206-21R050F4,C154645
+sense,current shunt,Vishay Intertech,WSL2512R0500FEA,C413486
+sense4,current shunt,Milliohm,HoLR1206-1W-50mR-1%-75ppm,C601102
+sense5,current shunt,Milliohm,HoYLR2512-3W-50mR-1%,C5375474

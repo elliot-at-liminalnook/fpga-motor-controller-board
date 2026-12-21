@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>What can we build? · Revision D</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;width:min(1160px,92%);background:#f4f3ef;color:#142d36;font:16px/1.5 system-ui;font-variant-numeric:tabular-nums}
+header,section{padding:24px 0;border-bottom:1px solid #bccbc9}
+nav,.row,.top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}nav{padding:18px 0}nav b,small{font:600 12px/1.4 monospace;letter-spacing:.09em;text-transform:uppercase}
+h1{font-size:clamp(36px,5.2vw,65px);max-width:920px;margin:12px 0;line-height:1.06;letter-spacing:-.045em}h2{font-size:27px;line-height:1.12;margin:10px 0}
+p{max-width:810px;margin:10px 0}a{color:#00665c}label{flex:auto;min-width:0;color:#36515b;font-size:14px}select,input{display:block;border:1px solid #99acab;border-radius:6px;background:white;font:inherit;color:#142d36;padding:10px;margin-top:5px;width:100%;max-width:100%}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}
+article{min-width:0;background:white;border-radius:12px;padding:20px;border:1px solid #d5deda}
+.num{font-weight:650;font-size:clamp(24px,3vw,35px);letter-spacing:-.04em;display:block}
+#sum{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:20px;background:#123e41;color:white;border-radius:10px;margin:16px 0}
+#sum div{font-size:14px;color:#c5e9e5}#sum b{color:white}.bad{color:#9b391a}#warning{background:#ffe9d6;border-left:5px solid #b64720;padding:12px 16px}
+.row{font-size:14px;margin-top:8px}.track{height:9px;border-radius:3px;background:#e5edeb;position:relative;overflow:hidden}.track i{height:100%;display:block;background:#007c71}.track u{height:100%;width:3px;background:#162e39;position:absolute;top:0}
+.scroll{max-height:560px;overflow:auto;border-bottom:1px solid #bbc9c9}table{width:100%;font-size:14px;border-spacing:0;text-align:left;background:white}td,th{padding:8px;border-bottom:1px solid #d3dddc}
+th{position:sticky;top:0;background:#d9e6e2}td:nth-child(2){min-width:170px}
+svg{width:100%;font:14px system-ui;fill:#17373f}.note{font-size:14px;color:#425f67}
+footer{padding:30px 0} @media(max-width:760px){.grid{grid-template-columns:1fr}#sum{grid-template-columns:1fr 1fr}label{flex-basis:100%}article{padding:14px}}
+</style><body>
+<nav><b>Revision D / Commercial study</b><span><a href="index.html">Manipulation lab</a> · <a href="COMMERCIAL.md">Evidence and limits</a></span></nav>
+<header><small>21 December 2026 · US prices · engineering hold</small>
+<h1>How much does a working finger cost?</h1>
+<p>Compare what a builder would have to buy with what the simulated fingers could do. Every design still needs a tested stop, load support, electronics and a qualified mechanism.</p></header>
+<section><div class="top">
+<label>Motor and mechanism<select id="design"></select></label>
+<label>Powered fingers<select id="n"><option>1</option><option>2</option><option selected>8</option><option>24</option><option>48</option><option value="96">96 · four robots, paid labor</option></select></label>
+<label>Change the supply assumptions<select id="shock"></select></label></div>
+<div id="sum"></div><p id="choice"></p><div id="warning"></div>
+<p id="context" class="note"></p>
+<div class="grid"><article><small>01 / Acquiring the parts</small><h2>Where the money goes</h2><div id="spend"></div><p class="note" id="explain"></p></article>
+<article><small>02 / Simulated manipulation</small><h2>What the fingers managed</h2>
+<p class="note" id="compare"></p><div id="scores"></div><p id="risk" class="bad"></p></article></div>
+<p class="note">Only the mechanism selector changes the manipulation data. Supply shocks affect the budget and sourcing flags. A crossed threshold on this page cannot establish physical suitability.</p></section>
+<section><small>03 / A part that does three jobs</small><h2>Can clamp position replace a custom spring?</h2>
+<div class="grid"><article><p>Leave different lengths of the same strip free to bend. A second pair engages after 0.75 mm. The longest pair guides the finger. Lengths below show free spans, without clamps.</p>
+<svg viewBox="0 0 480 167" id="strips" role="img" aria-label="Guide and two spring lengths"></svg>
+<p class="note">All three pairs use full 12.7 mm width. The longer guide trades packaging space for lower bending stress. Check actual material strength independently.</p></article>
+<article><label>Assumed strength of steel<select id="strength"><option>250</option><option selected>320</option><option>400</option><option>965</option></select></label>
+<h2 id="stressTitle"></h2><div id="stress"></div>
+<p class="note">Counts among 9,600 starts per configuration. The test station cannot see hidden weakness. This is a separate manufacturing challenge.</p></article></div></section>
+<section><small>04 / Planning list · incomplete</small><h2>Which purchases are still uncertain?</h2>
+<p>Click an ordering code for its public listing. Pack sizes are in pieces, grams for polymers or millimeters for cord. Surplus includes attrition. Stock is an observation, never a reservation.</p>
+<label>Find a part, supplier, service or cost allowance<input type="search" id="find" placeholder="Try JLCPCB, spring, trip or allowance"></label>
+<div class="scroll"><table><thead><tr><th>Group</th><th>Part or estimate</th><th>Vendor / code</th><th>Need</th><th>Buy × pack</th><th>Surplus</th><th>USD</th><th>Evidence</th></tr></thead><tbody id="bill"></tbody></table></div>
+<p><a href="../../revd/evidence/market_baskets.csv">All base lists · CSV</a> · <a href="../../revd/evidence/market_catalog.json">Catalog · JSON</a></p></section>
+<footer>Research only. No design files have been sent to suppliers. No fabrication or powered work.</footer>
+<script type="application/json" id="data">__PAYLOAD__</script>
+<script>
+const $=id=>document.getElementById(id), db=JSON.parse($('data').textContent)
+const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const fill=(id,html)=>$(id).innerHTML=html, val=id=>$(id).value
+const usd=x=>'$'+x.toFixed(2), pct=x=>(100*x).toFixed(1)+'%'
+const designs={robust:'100:1 · stock springs',single:'100:1 · one gauge, long guide',catalog:'50:1 · fastest catalog choice',alternate:'50:1 · substitute drive',middle:'75:1 · substitute drive',match50:'50:1 · resized drum',match75:'75:1 · resized drum',kit:'100:1 · integrated encoder',ideal:'100:1 · idealized custom strips'}
+const shocks={base:'Current parts',original:'Original processor package',motor_out:'100:1 drive unavailable',encoder_out:'MT6701 unavailable',amp_2x:'Amplifier price doubles',min100:'100 encoders minimum',no_US:'Four US sources unavailable',no_bus:'Different CAN supplier',no_shunt:'Different shunt footprint',small_supply:'5.5 A converter',double:'Double-sided controller',weak:'Weak steel · short guide only',steel_out:'Thin guide unavailable',stock99:'99% modeled fill probability'}
+for(const [id,items] of [['design',designs],['shock',shocks]])for(const [key,title] of Object.entries(items))$(id).add(new Option(title,key))
+const jobs=['Gentle touch','Fragile surface','One gram-force adjustment','Hold pressure','Change strength','Lift','Recover slip','Unexpected contact','Place and release','Track at 5 Hz']
+function bar(title,value,f,tick=null){
+ return '<div class="row"><span>'+esc(title)+'</span><b>'+esc(value)+'</b></div><div class="track"><i style="width:'+100*f+'%"></i>'+(tick===null?'':'<u style="left:'+Math.min(99.5,tick*100)+'%"></u>')+'</div>'
+}
+function update(){
+ const d=val('design'),n=val('n')
+ $('shock').querySelector('option[value=weak]').disabled=d!=='robust'
+ if(d!=='robust'&&val('shock')==='weak')$('shock').value='base'
+ const s=val('shock'),q=db.offers[[d,n,s].join('.')],single=d==='single'
+ const best=db.winners[n+'.'+s]
+ $('choice').textContent=best?'Lowest modeled cost after the precision screen · '+(best.name?designs[best.name]:'no candidate')+'. No design qualified.':''
+ const delta=q.cash-db.offers[[d,n,'base'].join('.')].cash
+ const metric=(x,t)=>'<div><b class="num">'+x+'</b>'+t+'</div>'
+ fill('sum',metric(usd(q.cash),'Estimated checkout')+metric(usd(q.installed),n==='96'?'With labor / axis':'Cash / axis')+metric(usd(q.estimate),'Unquoted allowances')+metric(q.starts,'Starts for '+n+' axes'))
+ $('warning').textContent=(q.blocks.length?'Blocked · '+q.blocks.join(', ')+'. Price assumes unavailable items could still be bought. ':'No shortage found among checked assembly lines. ')+
+ 'Incomplete shopping list. Mechanical stock, protection and board fit remain open.'
+ $('context').textContent='Change from base '+usd(delta)+' · '+q.vendors.length+' named vendors · '+q.hours+' modeled labor hours · '+pct(q.fill)+' chance of enough good starts assuming independence. '+(s==='weak'?'False acceptances invalidate this cost as a purchasing target.':'')
+ const groups={}
+ for(const l of q.lines) groups[l.group]=(groups[l.group]||0)+l.cash
+ fill('spend',Object.entries(groups).sort((a,b)=>b[1]-a[1]).map(([k,x])=>bar(k,usd(x),x/Math.max(...Object.values(groups)))).join(''))
+ $('explain').textContent='Allocated cost per axis '+usd(q.allocated)+' excludes station, freight and unused pack contents. Board minimums remain. Paid labor '+usd(q.labor)+' is separate from checkout.'
+ const adapted=d.startsWith('match')
+ const a=adapted?db.gears.tasks[d]:single?db.length.tasks.single:db.tasks[d].families, b=adapted?db.gears.tasks[d==='match50'?'alternate':'middle']:single?db.length.tasks.short:db.tasks.ideal.families
+ $('compare').textContent='Wins / attempts. Dark marks show '+(adapted?'the same motor with its original drum on the third lot.':single?'the short stock guide on the second lot.':'the custom-strip baseline on the first lot.')
+ fill('scores',jobs.map((k,i)=>{const v=a[i+1];return bar(k,v.done+' / '+v.attempts,v.done/v.attempts,b[i+1].done/b[i+1].attempts)}).join(''))
+ $('risk').textContent=a[7].actual+' rescues among '+a[7].moved+' moving objects. No ten-task qualification.'
+ let html=''
+ for(const [i,name,len] of [[0,'Guide',70],[1,'First stage',32.5],[2,'Second stage',19]]){
+   const y=i*52+23,w=4*len
+   html+='<text x="4" y="'+(y+4)+'">'+name+'</text><rect x="125" y="'+(y-3)+'" width="'+w+'" height="6" fill="#007c71"/><text x="'+(135+w)+'" y="'+(y+4)+'">'+len+' mm</text>'
+   for(const x of [118,125+w])html+='<rect x="'+x+'" y="'+(y-10)+'" width="7" height="20"/>'
+ }
+ fill('strips',html)
+ $('stressTitle').textContent='Overstressed units cleared at '+val('strength')+' MPa'
+ fill('stress',Object.entries({short:'44 mm guide',single:'70 mm guide',wrong:'Thicker second stage',reclamp:'Thicker, moved clamp'}).map(([k,t])=>{
+    const v=db.length.stress[k][val('strength')];return bar(t,v.stress_clear+' / '+v.starts,v.stress_clear/v.starts)
+ }).join(''))
+ const query=val('find').toLowerCase()
+ fill('bill',q.lines.map(l=>{
+   const p=db.parts[l.key]
+   if(!JSON.stringify([l,p]).toLowerCase().includes(query))return ''
+   const name=p?esc(p.maker)+' <a rel="noreferrer" href="'+esc(p.url)+'">'+esc(p.mpn)+'</a><br>'+esc(p.role):esc(l.key)
+   const cells=[esc(l.group),name,esc(l.source)+(p?' / '+esc(p.sku):''),l.need,l.buy+' × '+(p?p.pack:1),l.spare,usd(l.cash),esc(l.kind)+(p?'<br>'+esc(l.state)+' · '+(p.stock??'unknown'):'')]
+   return '<tr>'+cells.map(x=>'<td>'+x+'</td>').join('')+'</tr>'
+ }).join('')||'<tr><td colspan="8">No matching line</td></tr>')
+}
+for(const id of ['design','n','shock','strength','find'])$(id).oninput=update
+update()
+</script></body></html>

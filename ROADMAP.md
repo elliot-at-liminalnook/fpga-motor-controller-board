@@ -1,5 +1,7 @@
 # Roadmap by evidence gate
 
+**Next after the [commercial comparison](docs/rev-d/COMMERCIAL.md)** — Establish steel properties and packaging, measure what the station cannot see, then challenge the combined mechanism on new slip, thermal and loss-of-power cases. A physical experiment requires separate authorization. Keep the frozen baselines.
+
 **Revision D starts from the builder's experience.** Compare physical error prevention, controller compensation and guided repair on the same manufacturing draws. Track costs through replacement and common failure across a robot. See the [fixed investigation plan](REV-D-PLAN.md).
 
 **Resolve slip recovery first in the low-cost hand.** [The integrated trial](docs/rev-c/force/affordable/INTEGRATION.md) identifies lost travel and vertical oscillation. Check the usable stroke, independent force reference and energy limits before choosing a new mechanism. Validate on fresh objects with rotation, actual mounting sensitivity, wear and an independent contact solver. Any future physical work needs separate authorization.

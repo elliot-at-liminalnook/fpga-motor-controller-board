@@ -1,5 +1,7 @@
 # Open robotics actuator controller
 
+**[What could a builder actually buy?](docs/rev-d/commercial.html)** Explore Revision D stock parts, price breaks, motor swaps, spring lengths and failures. The [commercial study](docs/rev-d/COMMERCIAL.md) includes a [supplier audit](docs/rev-d/SOURCING.md) and [replay instructions](revd/market/README.md). The shopping lists are incomplete. All hardware remains held.
+
 **[How gently can a strong hand grip?](docs/rev-c/force/index.html)** Replay the two fingers lifting a 360 g block, try smaller changes and watch a probe touch down with the force of a 25 mg weight. These are simulations. Read the [findings and failure cases](docs/rev-c/force/FINDINGS.md) or [repeat the comparisons](revc/force/README.md).
 
 **[Revision C recommends one controller per motor near the limb base](docs/rev-c/DECISION.md).** Four drives share a timed gateway. Keep independent electrical shutdown and load support. The proposed architecture is a simulation result. No new circuit board has been designed or qualified.

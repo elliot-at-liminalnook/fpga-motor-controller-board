@@ -1,0 +1,1253 @@
+{
+  "drv8833": {
+    "key": "drv8833",
+    "role": "dual bridge",
+    "maker": "Texas Instruments",
+    "mpn": "DRV8833PWPR",
+    "code": "C50506",
+    "url": "https://jlcpcb.com/partdetail/C50506",
+    "observed": "2026-12-21T13:37:02+00:00",
+    "componentSpecificationEn": "TSSOP-16-EP",
+    "componentLibraryType": "expand",
+    "overseasStockCount": 31969,
+    "canPresaleNumber": 31698,
+    "initialPrice": 1.5714,
+    "lossNumber": 0,
+    "largeUsageLossRatio": 0.002,
+    "preMinPurchaseNum": 6,
+    "leastPatchNumber": 2,
+    "assemblyMode": "smtWeld",
+    "noBuyReason": null,
+    "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_1810151712_Texas-Instruments-DRV8833PWPR_C50506.pdf",
+    "route": "Economic and Standard",
+    "tiers": [
+      [
+        1,
+        1.5714
+      ],
+      [
+        10,
+        1.3581
+      ],
+      [
+        30,
+        1.2083
+      ],
+      [
+        100,
+        1.0715
+      ],
+      [
+        500,
+        1.008
+      ],
+      [
+        1000,
+        0.9836
+      ]
+    ],
+    "sha256": "26c3b4b07f0be5ab95a7658d943daa7054f232c7002fb772d6fcd9d8ffa1e494"
+  },
+  "preamp": {
+    "key": "preamp",
+    "role": "bridge amplifier",
+    "maker": "Texas Instruments",
+    "mpn": "OPA2388IDR",
+    "code": "C1517414",
+    "url": "https://jlcpcb.com/partdetail/C1517414",
+    "observed": "2026-12-21T13:37:05+00:00",
+    "componentSpecificationEn": "SOIC-8",
+    "componentLibraryType": "expand",
+    "overseasStockCount": 9295,
+    "canPresaleNumber": 9242,
+    "initialPrice": 2.0778,
+    "lossNumber": 0,
+    "largeUsageLossRatio": 0.002,
+    "preMinPurchaseNum": 5,
+    "leastPatchNumber": 0,
+    "assemblyMode": "smtWeld",
+    "noBuyReason": null,
+    "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2303020700_Texas-Instruments-OPA2388IDR_C1517414.pdf",
+    "route": "Economic and Standard",
+    "tiers": [
+      [
+        1,
+        2.0778
+      ],
+      [
+        10,
+        1.8042
+      ],
+      [
+        30,
+        1.6121
+      ],
+      [
+        100,
+        1.4362
+      ],
+      [
+        500,
+        1.3564
+      ],
+      [
+        1000,
+        1.3222
+      ]
+    ],
+    "sha256": "a3db5faae467e24049931c2296e65add542fbbbaaaee7969170d23836a041143"
+  },
+  "current": {
+    "key": "current",
+    "role": "current sense",
+    "maker": "Texas Instruments",
+    "mpn": "INA240A1DR",
+    "code": "C2060769",
+    "url": "https://jlcpcb.com/partdetail/C2060769",
+    "observed": "2026-12-21T13:37:07+00:00",
+    "componentSpecificationEn": "SOIC-8",
+    "componentLibraryType": "expand",
+    "overseasStockCount": 7689,
+    "canPresaleNumber": 7193,
+    "initialPrice": 4.3021,
+    "lossNumber": 0,
+    "largeUsageLossRatio": 0.002,
+    "preMinPurchaseNum": 3,
+    "leastPatchNumber": 0,
+    "assemblyMode": "smtWeld",
+    "noBuyReason": null,
+    "dataManualUrl": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2309191425_Texas-Instruments-INA240A1DR_C2060769.pdf",
+    "route": "Economic and Standard",
+    "tiers": [
+      [
+        1,
+        4.3021
+      ],
+      [
+        10,
+        3.7191
+      ],
+      [
+        30,
+        3.4228
+      ],
+      [
+        100,
+        3.0238
+      ],
+      [
+        500,
+        2.8822
+      ],
+      [
+        1000,
+        2.8203
+      ]
+    ],
+    "sha256": "40ac167b1bfd4510ef5dec9c622127ae6ddfc06fc70e121fabf27bf66634e9a5"
+  },
+  "ads131m08": {
+    "key": "ads131m08",
+    "role": "bridge ADC",
+    "maker": "Texas Instruments",
+    "mpn": "ADS131M08IPBSR",
+    "code": "C2862610",
+    "url": "https://jlcpcb.com/partdetail/C2862610",
+    "observed": "2026-12-21T13:37:11+00:00",
+    "componentSpecificationEn": "TQFP-32(5x5)",
+    "componentLibraryType": "expand",
+    "overseasStockCount": 7357,
+    "canPresaleNumber": 7222,
+    "initialPrice": 4.3509,
+    "lossNumber": 0,
+    "largeUsageLossRatio": 0.002,
+    "preMinPurchaseNum": 3,
+    "leastPatchNumber": 0,
+    "assemblyMode": "smtWeld",
+    "noBuyReason": null,
+    "dataManualUrl": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2302220800_Texas-Instruments-ADS131M08IPBSR_C2862610.pdf",
+    "route": "Economic and Standard",
+    "tiers": [
+      [
+        1,
+        4.3509
+      ],
+      [
+        10,
+        3.7859
+      ],
+      [
+        30,
+        3.4505
+      ],
+      [
+        100,
+        3.1101
+      ],
+      [
+        500,
+        2.9538
+      ],
+      [
+        1000,
+        2.8838
+      ]
+    ],
+    "sha256": "b729cba896b3f30a54d97cacaf0b4db8a67416378fd8b391d63afd569251a95f"
+  },
+  "stm32g431": {
+    "key": "stm32g431",
+    "role": "controller",
+    "maker": "STMicroelectronics",
+    "mpn": "STM32G431CBU6",
+    "code": "C529356",
+    "url": "https://jlcpcb.com/partdetail/C529356",
+    "observed": "2026-12-21T13:37:13+00:00",
+    "componentSpecificationEn": "UFQFPN-48(7x7)",
+    "componentLibraryType": "expand",
+    "overseasStockCount": 0,
+    "canPresaleNumber": 0,
+    "initialPrice": 5.5477,
+    "lossNumber": 0,
+    "largeUsageLossRatio": 0.002,
+    "preMinPurchaseNum": 2,
+    "leastPatchNumber": 0,
+    "assemblyMode": "smtWeld",
+    "noBuyReason": null,
+    "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_STMicroelectronics-STM32G431CBU6_C529356.pdf",
+    "route": "Economic and Standard",
+    "tiers": [
+      [
+        1,
+        5.5477
+      ],
+      [
+        10,
+        4.8394
+      ],
+      [
+        30,
+        4.4779
+      ],
+      [
+        260,
+        3.9943
+      ],
+      [
+        520,
+        3.8201
+      ],
+      [
+        1040,
+        3.7452
+      ]
+    ],
+    "sha256": "d8a8330d334840c137e17799ae1aee734e09e421c3d351b32bd60b63967fdaa1"
+  },
+  "mspm0": {
+    "key": "mspm0",
+    "role": "supervisor",
+    "maker": "Texas Instruments",
+    "mpn": "MSPM0G3507SPTR",
+    "code": "C22362630",
+    "url": "https://jlcpcb.com/partdetail/C22362630",
+    "observed": "2026-12-21T13:37:17+00:00",
+    "componentSpecificationEn": "LQFP-48(7x7)",
+    "componentLibraryType": "expand",
+    "overseasStockCount": 2048,
+    "canPresaleNumber": 1967,
+    "initialPrice": 1.7114,
+    "lossNumber": 0,
+    "largeUsageLossRatio": 0.002,
+    "preMinPurchaseNum": 6,
+    "leastPatchNumber": 0,
+    "assemblyMode": "smtWeld",
+    "noBuyReason": null,
+    "dataManualUrl": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2403181536_Texas-Instruments-MSPM0G3507SPTR_C22362630.pdf",
+    "route": "Economic and Standard",
+    "tiers": [
+      [
+        1,
+        1.7114
+      ],
+      [
+        10,
+        1.4476
+      ],
+      [
+        30,
+        1.2832
+      ],
+      [
+        100,
+        1.1138
+      ],
+      [
+        500,
+        1.0389
+      ],
+      [
+        1000,
+        1.0047
+      ]
+    ],
+    "sha256": "da54013ed25623758483341b95e9766d26cec0c521a5328569fa970d1b7567f3"
+  },
+  "mt6701": {
+    "key": "mt6701",
+    "role": "shaft encoder",
+    "maker": "NOVOSENSE",
+    "mpn": "MT6701CT-STD-R",
+    "code": "C3003196",
+    "url": "https://jlcpcb.com/partdetail/C3003196",
+    "observed": "2026-12-21T13:43:24+00:00",
+    "componentSpecificationEn": "SOP-8",
+    "componentLibraryType": "expand",
+    "overseasStockCount": 2890,
+    "canPresaleNumber": 2756,
+    "initialPrice": 1.5779,
+    "lossNumber": 0,
+    "largeUsageLossRatio": 0.002,
+    "preMinPurchaseNum": 6,
+    "leastPatchNumber": 0,
+    "assemblyMode": "smtWeld",
+    "noBuyReason": null,
+    "dataManualUrl": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2205121145_Magn-Tek-MT6701CT-STD-R_C3003196.pdf",
+    "route": "Economic and Standard",
+    "tiers": [
+      [
+        1,
+        1.5779
+      ],
+      [
+        10,
+        1.3906
+      ],
+      [
+        30,
+        1.2587
+      ],
+      [
+        100,
+        1.1399
+      ],
+      [
+        500,
+        1.0845
+      ],
+      [
+        1000,
+        1.0617
+      ]
+    ],
+    "sha256": "6adb0913c0c1cce3784cfe6dd3c8c8b04d7097079c1dcc065fc0f2c60976f81c"
+  },
+  "imu": {
+    "key": "imu",
+    "role": "motion",
+    "maker": "STMicroelectronics",
+    "mpn": "LIS2DW12TR",
+    "code": "C189624",
+    "url": "https://jlcpcb.com/partdetail/C189624",
+    "observed": "2026-12-21T13:37:23+00:00",
+    "componentSpecificationEn": "LGA-12(2x2)",
+    "componentLibraryType": "expand",
+    "overseasStockCount": 17238,
+    "canPresaleNumber": 17974,
+    "initialPrice": 0.8989,
+    "lossNumber": 0,
+    "largeUsageLossRatio": 0.002,
+    "preMinPurchaseNum": 12,
+    "leastPatchNumber": 0,
+    "assemblyMode": "smtWeld",
+    "noBuyReason": null,
+    "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_1810010032_STMicroelectronics-LIS2DW12TR_C189624.pdf",
+    "route": "Standard",
+    "tiers": [
+      [
+        1,
+        0.8989
+      ],
+      [
+        10,
+        0.7816
+      ],
+      [
+        30,
+        0.6709
+      ],
+      [
+        100,
+        0.5895
+      ],
+      [
+        500,
+        0.5553
+      ],
+      [
+        1000,
+        0.5374
+      ]
+    ],
+    "sha256": "afad18e9630615703589ef8169a52a7c6b14fe361913ff87ffa12f8e210b340b"
+  },
+  "can": {
+    "key": "can",
+    "role": "classic CAN",
+    "maker": "Texas Instruments",
+    "mpn": "SN65HVD230DR",
+    "code": "C12084",
+    "url": "https://jlcpcb.com/partdetail/C12084",
+    "observed": "2026-12-21T13:37:27+00:00",
+    "componentSpecificationEn": "SOIC-8",
+    "componentLibraryType": "expand",
+    "overseasStockCount": 49730,
+    "canPresaleNumber": 25761,
+    "initialPrice": 0.5683,
+    "lossNumber": 0,
+    "largeUsageLossRatio": 0.002,
+    "preMinPurchaseNum": 20,
+    "leastPatchNumber": 0,
+    "assemblyMode": "smtWeld",
+    "noBuyReason": null,
+    "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Texas-Instruments-SN65HVD230DR_C12084.pdf",
+    "route": "Economic and Standard",
+    "tiers": [
+      [
+        1,
+        0.5683
+      ],
+      [
+        10,
+        0.4706
+      ],
+      [
+        30,
+        0.4006
+      ],
+      [
+        100,
+        0.3436
+      ],
+      [
+        500,
+        0.3257
+      ],
+      [
+        1000,
+        0.3143
+      ]
+    ],
+    "sha256": "e1f4d1078af14d9cce180954323cb30720bd94447ae91652e84b6f20f9f621bb"
+  },
+  "trip": {
+    "key": "trip",
+    "role": "comparator",
+    "maker": "Texas Instruments",
+    "mpn": "TLV3201AIDBVR",
+    "code": "C105188",
+    "url": "https://jlcpcb.com/partdetail/C105188",
+    "observed": "2026-12-21T13:37:30+00:00",
+    "componentSpecificationEn": "SOT-23-5",
+    "componentLibraryType": "expand",
+    "overseasStockCount": 52665,
+    "canPresaleNumber": 51963,
+    "initialPrice": 0.8614,
+    "lossNumber": 0,
+    "largeUsageLossRatio": 0.002,
+    "preMinPurchaseNum": 13,
+    "leastPatchNumber": 2,
+    "assemblyMode": "smtWeld",
+    "noBuyReason": null,
+    "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Texas-Instruments-TLV3201AIDBVR_C105188.pdf",
+    "route": "Economic and Standard",
+    "tiers": [
+      [
+        1,
+        0.8614
+      ],
+      [
+        10,
+        0.7475
+      ],
+      [
+        30,
+        0.64
+      ],
+      [
+        100,
+        0.5602
+      ],
+      [
+        500,
+        0.5276
+      ],
+      [
+        1000,
+        0.5113
+      ]
+    ],
+    "sha256": "567946a809cd324faeebfb99176b84c919869bc59a5b494a4d1e091d7f9e986d"
+  },
+  "pull": {
+    "key": "pull",
+    "role": "resistor",
+    "maker": "YAGEO",
+    "mpn": "RC0603FR-0710KL",
+    "code": "C98220",
+    "url": "https://jlcpcb.com/partdetail/C98220",
+    "observed": "2026-12-21T13:37:33+00:00",
+    "componentSpecificationEn": "0603",
+    "componentLibraryType": "expand",
+    "overseasStockCount": 12806667,
+    "canPresaleNumber": 10690583,
+    "initialPrice": 0.0017,
+    "lossNumber": 15,
+    "largeUsageLossRatio": 0.004,
+    "preMinPurchaseNum": 5000,
+    "leastPatchNumber": 20,
+    "assemblyMode": "smtWeld",
+    "noBuyReason": null,
+    "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_YAGEO-RC0603FR-0710KL_C98220.pdf",
+    "route": "Economic and Standard",
+    "tiers": [
+      [
+        1,
+        0.0017
+      ],
+      [
+        1000,
+        0.0013
+      ],
+      [
+        5000,
+        0.0011
+      ],
+      [
+        10000,
+        0.0009
+      ],
+      [
+        50000,
+        0.0008
+      ],
+      [
+        50200,
+        0.0008
+      ]
+    ],
+    "sha256": "b3eb6c0750da081e0bcc11a775638096c3df412ca03fd92fb0d7ba6b59fd1aa1"
+  },
+  "alt_mcu": {
+    "key": "alt_mcu",
+    "role": "controller",
+    "maker": "STMicroelectronics",
+    "mpn": "STM32G431CBT6",
+    "code": "C529355",
+    "url": "https://jlcpcb.com/partdetail/C529355",
+    "observed": "2026-12-21T13:37:36+00:00",
+    "componentSpecificationEn": "LQFP-48(7x7)",
+    "componentLibraryType": "expand",
+    "overseasStockCount": 1310,
+    "canPresaleNumber": 669,
+    "initialPrice": 4.1653,
+    "lossNumber": 0,
+    "largeUsageLossRatio": 0.002,
+    "preMinPurchaseNum": 3,
+    "leastPatchNumber": 0,
+    "assemblyMode": "smtWeld",
+    "noBuyReason": null,
+    "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_STMicroelectronics-STM32G431CBT6_C529355.pdf",
+    "route": "Economic and Standard",
+    "tiers": [
+      [
+        1,
+        4.1653
+      ],
+      [
+        10,
+        3.6328
+      ],
+      [
+        30,
+        3.3625
+      ],
+      [
+        250,
+        2.9555
+      ],
+      [
+        500,
+        2.8252
+      ],
+      [
+        1000,
+        2.7682
+      ]
+    ],
+    "sha256": "88a695ed5ce3956d39eb52073e75b2c8005b920b1bcaea79e695db055a1689ad"
+  },
+  "as5600": {
+    "key": "as5600",
+    "role": "shaft encoder",
+    "maker": "AMS",
+    "mpn": "AS5600-ASOT",
+    "code": "C499458",
+    "url": "https://jlcpcb.com/partdetail/C499458",
+    "observed": "2026-12-21T13:37:39+00:00",
+    "componentSpecificationEn": "SOIC-8",
+    "componentLibraryType": "expand",
+    "overseasStockCount": 4,
+    "canPresaleNumber": 0,
+    "initialPrice": 1.5632,
+    "lossNumber": 0,
+    "largeUsageLossRatio": 0.002,
+    "preMinPurchaseNum": 6,
+    "leastPatchNumber": 0,
+    "assemblyMode": "smtWeld",
+    "noBuyReason": null,
+    "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_AMS-AS5600-ASOT_C499458.pdf",
+    "route": "Economic and Standard",
+    "tiers": [
+      [
+        1,
+        1.5632
+      ],
+      [
+        10,
+        1.4199
+      ],
+      [
+        30,
+        1.2864
+      ],
+      [
+        100,
+        1.1855
+      ],
+      [
+        500,
+        1.1448
+      ],
+      [
+        1000,
+        1.1236
+      ]
+    ],
+    "sha256": "aa03a5673d1c2d43982e58678bdbc9ff7c67fce1688b2261d078ffde794cce36"
+  },
+  "cap": {
+    "key": "cap",
+    "role": "capacitor",
+    "maker": "Samsung Electro-Mechanics",
+    "mpn": "CL10B104KB8NNNC",
+    "code": "C1591",
+    "url": "https://jlcpcb.com/partdetail/C1591",
+    "observed": "2026-12-21T13:37:42+00:00",
+    "componentSpecificationEn": "0603",
+    "componentLibraryType": "expand",
+    "overseasStockCount": 2578754,
+    "canPresaleNumber": 1426730,
+    "initialPrice": 0.0056,
+    "lossNumber": 14,
+    "largeUsageLossRatio": 0.004,
+    "preMinPurchaseNum": 2149,
+    "leastPatchNumber": 20,
+    "assemblyMode": "smtWeld",
+    "noBuyReason": null,
+    "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Samsung-Electro-Mechanics-CL10B104KB8NNNC_C1591.pdf",
+    "route": "Economic and Standard",
+    "tiers": [
+      [
+        1,
+        0.0056
+      ],
+      [
+        1000,
+        0.0042
+      ],
+      [
+        4000,
+        0.0036
+      ],
+      [
+        8000,
+        0.0032
+      ],
+      [
+        48000,
+        0.003
+      ],
+      [
+        100000,
+        0.0029
+      ]
+    ],
+    "sha256": "3c00cf3a6fb299efb2e4328199e9f177d70d6016545334db335c0d8faec22956"
+  },
+  "fet": {
+    "key": "fet",
+    "role": "switch",
+    "maker": "Alpha & Omega Semicon",
+    "mpn": "AO3400A",
+    "code": "C20917",
+    "url": "https://jlcpcb.com/partdetail/C20917",
+    "observed": "2026-12-21T13:37:45+00:00",
+    "componentSpecificationEn": "SOT-23",
+    "componentLibraryType": "base",
+    "overseasStockCount": 1347165,
+    "canPresaleNumber": 1174223,
+    "initialPrice": 0.078,
+    "lossNumber": 4,
+    "largeUsageLossRatio": 0.004,
+    "preMinPurchaseNum": 146,
+    "leastPatchNumber": 5,
+    "assemblyMode": "smtWeld",
+    "noBuyReason": null,
+    "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_1811081213_Alpha---Omega-Semicon-AO3400A_C20917.pdf",
+    "route": "Economic and Standard",
+    "tiers": [
+      [
+        1,
+        0.078
+      ],
+      [
+        50,
+        0.0618
+      ],
+      [
+        150,
+        0.0533
+      ],
+      [
+        500,
+        0.0463
+      ],
+      [
+        3000,
+        0.0439
+      ],
+      [
+        6000,
+        0.0422
+      ]
+    ],
+    "sha256": "b4608042f73662785b4749bf4826ff6ddf1a71db29d45b4d88c97ec9a17a6d93"
+  },
+  "driver": {
+    "key": "driver",
+    "role": "gate driver",
+    "maker": "Infineon Technologies",
+    "mpn": "IR2104STRPBF",
+    "code": "C2960",
+    "url": "https://jlcpcb.com/partdetail/C2960",
+    "observed": "2026-12-21T13:37:48+00:00",
+    "componentSpecificationEn": "SOIC-8",
+    "componentLibraryType": "expand",
+    "overseasStockCount": 18890,
+    "canPresaleNumber": 18433,
+    "initialPrice": 0.7979,
+    "lossNumber": 0,
+    "largeUsageLossRatio": 0.002,
+    "preMinPurchaseNum": 14,
+    "leastPatchNumber": 0,
+    "assemblyMode": "smtWeld",
+    "noBuyReason": null,
+    "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_1809192312_Infineon-Technologies-IR2104STRPBF_C2960.pdf",
+    "route": "Economic and Standard",
+    "tiers": [
+      [
+        1,
+        0.7979
+      ],
+      [
+        10,
+        0.6774
+      ],
+      [
+        30,
+        0.5911
+      ],
+      [
+        100,
+        0.5211
+      ],
+      [
+        500,
+        0.4218
+      ],
+      [
+        1000,
+        0.4071
+      ]
+    ],
+    "sha256": "0cb58b66c22d05b133e69e4a860384527dd520256cc3bb1a2d2f83ebb3f0135c"
+  },
+  "fpga": {
+    "key": "fpga",
+    "role": "programmable logic",
+    "maker": "Lattice",
+    "mpn": "ICE40UP5K-SG48I",
+    "code": "C2678152",
+    "url": "https://jlcpcb.com/partdetail/C2678152",
+    "observed": "2026-12-21T13:37:51+00:00",
+    "componentSpecificationEn": "QFN-48-EP(7x7)",
+    "componentLibraryType": "expand",
+    "overseasStockCount": 0,
+    "canPresaleNumber": 0,
+    "initialPrice": 26.1623,
+    "lossNumber": 0,
+    "largeUsageLossRatio": 0.002,
+    "preMinPurchaseNum": 1,
+    "leastPatchNumber": 0,
+    "assemblyMode": "smtWeld",
+    "noBuyReason": null,
+    "dataManualUrl": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2404021105_Lattice-ICE40UP5K-SG48I_C2678152.pdf",
+    "route": "Economic and Standard",
+    "tiers": [
+      [
+        1,
+        26.1623
+      ],
+      [
+        10,
+        24.7945
+      ],
+      [
+        30,
+        23.1532
+      ],
+      [
+        100,
+        21.7203
+      ],
+      [
+        102,
+        21.7203
+      ],
+      [
+        104,
+        21.7203
+      ]
+    ],
+    "sha256": "a0a3051c67a37d3750522afb255fce249efbfbf7217e91bc5ccdcb72e4a51203"
+  },
+  "bus": {
+    "key": "bus",
+    "role": "CAN FD",
+    "maker": "Texas Instruments",
+    "mpn": "TCAN1042VDRQ1",
+    "code": "C485806",
+    "url": "https://jlcpcb.com/partdetail/C485806",
+    "observed": "2026-12-21T13:47:40+00:00",
+    "componentSpecificationEn": "SOIC-8",
+    "componentLibraryType": "expand",
+    "overseasStockCount": 17475,
+    "canPresaleNumber": 17365,
+    "initialPrice": 1.021,
+    "lossNumber": 0,
+    "largeUsageLossRatio": 0.002,
+    "preMinPurchaseNum": 9,
+    "leastPatchNumber": 0,
+    "assemblyMode": "smtWeld",
+    "noBuyReason": null,
+    "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Texas-Instruments-TCAN1042VDRQ1_C485806.pdf",
+    "route": "Economic and Standard",
+    "tiers": [
+      [
+        1,
+        1.021
+      ],
+      [
+        10,
+        0.8452
+      ],
+      [
+        30,
+        0.7572
+      ],
+      [
+        100,
+        0.6693
+      ],
+      [
+        500,
+        0.5781
+      ],
+      [
+        1000,
+        0.5504
+      ]
+    ],
+    "sha256": "0c05848d0dec389c6b1c196813002519c4a96ac01f0f23c555bd4ac4f4af09f0"
+  },
+  "bus2": {
+    "key": "bus2",
+    "role": "CAN FD",
+    "maker": "Microchip Tech",
+    "mpn": "MCP2562FD-E/SN",
+    "code": "C124016",
+    "url": "https://jlcpcb.com/partdetail/C124016",
+    "observed": "2026-12-21T13:47:43+00:00",
+    "componentSpecificationEn": "SOIC-8",
+    "componentLibraryType": "expand",
+    "overseasStockCount": 411,
+    "canPresaleNumber": 273,
+    "initialPrice": 2.2553,
+    "lossNumber": 0,
+    "largeUsageLossRatio": 0.002,
+    "preMinPurchaseNum": 5,
+    "leastPatchNumber": 0,
+    "assemblyMode": "smtWeld",
+    "noBuyReason": null,
+    "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Microchip-Tech-MCP2562FD-E-SN_C124016.pdf",
+    "route": "Economic and Standard",
+    "tiers": [
+      [
+        1,
+        2.2553
+      ],
+      [
+        10,
+        1.9133
+      ],
+      [
+        30,
+        1.7
+      ],
+      [
+        100,
+        1.4786
+      ],
+      [
+        500,
+        1.3792
+      ],
+      [
+        1000,
+        1.3369
+      ]
+    ],
+    "sha256": "578620fe32d20ddac61058037460948ea3a584a3ae9ded3343dc35928eb956a7"
+  },
+  "as5048": {
+    "key": "as5048",
+    "role": "shaft encoder",
+    "maker": "AMS",
+    "mpn": "AS5048A-HTSP-500",
+    "code": "C2655181",
+    "url": "https://jlcpcb.com/partdetail/C2655181",
+    "observed": "2026-12-21T13:47:50+00:00",
+    "componentSpecificationEn": "TSSOP-14",
+    "componentLibraryType": "expand",
+    "overseasStockCount": 0,
+    "canPresaleNumber": 0,
+    "initialPrice": 15.0604,
+    "lossNumber": 0,
+    "largeUsageLossRatio": 0.002,
+    "preMinPurchaseNum": 1,
+    "leastPatchNumber": 0,
+    "assemblyMode": "smtWeld",
+    "noBuyReason": null,
+    "dataManualUrl": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2304140030_AMS-AS5048A-HTSP-500_C2655181.pdf",
+    "route": "Economic and Standard",
+    "tiers": [
+      [
+        1,
+        15.0604
+      ],
+      [
+        10,
+        14.4465
+      ],
+      [
+        30,
+        13.3816
+      ],
+      [
+        100,
+        12.4535
+      ],
+      [
+        102,
+        12.4535
+      ],
+      [
+        104,
+        12.4535
+      ]
+    ],
+    "sha256": "6590af329c5ad5185196657f1faf167bb09693c17a00d09e10b90d685c67caad"
+  },
+  "buck": {
+    "key": "buck",
+    "role": "logic supply",
+    "maker": "Texas Instruments",
+    "mpn": "TPS54302DDCR",
+    "code": "C311983",
+    "url": "https://jlcpcb.com/partdetail/C311983",
+    "observed": "2026-12-21T13:47:53+00:00",
+    "componentSpecificationEn": "TSOT-23-6",
+    "componentLibraryType": "expand",
+    "overseasStockCount": 41642,
+    "canPresaleNumber": 34556,
+    "initialPrice": 0.2484,
+    "lossNumber": 1,
+    "largeUsageLossRatio": 0.002,
+    "preMinPurchaseNum": 37,
+    "leastPatchNumber": 5,
+    "assemblyMode": "smtWeld",
+    "noBuyReason": null,
+    "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2411041759_Texas-Instruments-TPS54302DDCR_C311983.pdf",
+    "route": "Economic and Standard",
+    "tiers": [
+      [
+        1,
+        0.2484
+      ],
+      [
+        50,
+        0.1997
+      ],
+      [
+        150,
+        0.1758
+      ],
+      [
+        500,
+        0.1546
+      ],
+      [
+        3000,
+        0.1487
+      ],
+      [
+        6000,
+        0.1451
+      ]
+    ],
+    "sha256": "6af0f2221e8ff9e27310f72d3897f48032fdb465660570f9a33d48691ddd27d6"
+  },
+  "header": {
+    "key": "header",
+    "role": "cable header",
+    "maker": "JST",
+    "mpn": "SM06B-SRSS-TB",
+    "code": "C7588156",
+    "url": "https://jlcpcb.com/partdetail/C7588156",
+    "observed": "2026-12-21T13:48:05+00:00",
+    "componentSpecificationEn": "SMD,P=1mm,Surface Mount，Right Angle",
+    "componentLibraryType": "expand",
+    "overseasStockCount": 0,
+    "canPresaleNumber": 0,
+    "initialPrice": 0.1676,
+    "lossNumber": 0,
+    "largeUsageLossRatio": 0.002,
+    "preMinPurchaseNum": 54,
+    "leastPatchNumber": 0,
+    "assemblyMode": "smtWeld",
+    "noBuyReason": "This product is no longer manufactured.",
+    "dataManualUrl": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2311271012_JST-SM06B-SRSS-TB_C7588156.pdf",
+    "route": "Economic and Standard",
+    "unverified": "price conflict · excluded from pricing",
+    "tiers": [],
+    "sha256": "192933465bf2131ce839ce1f6b7e0adedeaadc3129255879a0aea3b34871944f"
+  },
+  "sense2": {
+    "key": "sense2",
+    "role": "current shunt",
+    "maker": "Milliohm",
+    "mpn": "HoLR2512-1W-50mR-1%-15ppm",
+    "code": "C2885417",
+    "url": "https://jlcpcb.com/partdetail/C2885417",
+    "observed": "2026-12-21T13:53:40+00:00",
+    "componentSpecificationEn": "2512",
+    "componentLibraryType": "expand",
+    "overseasStockCount": 0,
+    "canPresaleNumber": 0,
+    "initialPrice": 0.1192,
+    "lossNumber": 2,
+    "largeUsageLossRatio": 0.002,
+    "preMinPurchaseNum": 76,
+    "leastPatchNumber": 5,
+    "assemblyMode": "smtWeld",
+    "noBuyReason": "This product is no longer manufactured.",
+    "dataManualUrl": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2109071830_Milliohm-HoLR2512-1W-50mR-1--15ppm_C2885417.pdf",
+    "route": "Economic and Standard",
+    "unverified": "price conflict · excluded from pricing",
+    "tiers": [],
+    "sha256": "0cdb31b10aee0986fa70a7e97ea27210798b5e717e78161f9c163f2b095d8828"
+  },
+  "sense3": {
+    "key": "sense3",
+    "role": "current shunt",
+    "maker": "RALEC",
+    "mpn": "LR1206-21R050F4",
+    "code": "C154645",
+    "url": "https://jlcpcb.com/partdetail/C154645",
+    "observed": "2026-12-21T13:53:42+00:00",
+    "componentSpecificationEn": "1206",
+    "componentLibraryType": "expand",
+    "overseasStockCount": 4,
+    "canPresaleNumber": 0,
+    "initialPrice": 0.1067,
+    "lossNumber": 4,
+    "largeUsageLossRatio": 0.004,
+    "preMinPurchaseNum": 85,
+    "leastPatchNumber": 5,
+    "assemblyMode": "smtWeld",
+    "noBuyReason": null,
+    "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_RALEC-LR1206-21R050F4_C154645.pdf",
+    "route": "Economic and Standard",
+    "unverified": "price conflict · excluded from pricing",
+    "tiers": [],
+    "sha256": "1eddb54b33837c723ef23731070dac6f66d50dd1048c1f397de6715231247a7c"
+  },
+  "sense": {
+    "key": "sense",
+    "role": "current shunt",
+    "maker": "Vishay Intertech",
+    "mpn": "WSL2512R0500FEA",
+    "code": "C413486",
+    "url": "https://jlcpcb.com/partdetail/C413486",
+    "observed": "2026-12-21T13:53:51+00:00",
+    "componentSpecificationEn": "2512",
+    "componentLibraryType": "expand",
+    "overseasStockCount": 32128,
+    "canPresaleNumber": 32093,
+    "initialPrice": 0.2007,
+    "lossNumber": 0,
+    "largeUsageLossRatio": 0.002,
+    "preMinPurchaseNum": 45,
+    "leastPatchNumber": 5,
+    "assemblyMode": "smtWeld",
+    "noBuyReason": null,
+    "dataManualUrl": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/1912111437_Vishay-Intertech-WSL2512R0500FEA_C413486.pdf",
+    "route": "Economic and Standard",
+    "tiers": [
+      [
+        1,
+        0.2007
+      ],
+      [
+        50,
+        0.1562
+      ],
+      [
+        150,
+        0.1372
+      ],
+      [
+        500,
+        0.1134
+      ],
+      [
+        2000,
+        0.1028
+      ],
+      [
+        4000,
+        0.0964
+      ]
+    ],
+    "sha256": "3cff601feb2024db7d311ca09a75eebcd6e7f5d1f3b64090d50f474f10bcc3ea"
+  },
+  "sense4": {
+    "key": "sense4",
+    "role": "current shunt",
+    "maker": "Milliohm",
+    "mpn": "HoLR1206-1W-50mR-1%-75ppm",
+    "code": "C601102",
+    "url": "https://jlcpcb.com/partdetail/C601102",
+    "observed": "2026-12-21T13:53:54+00:00",
+    "componentSpecificationEn": "1206",
+    "componentLibraryType": "expand",
+    "overseasStockCount": 17040,
+    "canPresaleNumber": 16932,
+    "initialPrice": 0.1199,
+    "lossNumber": 2,
+    "largeUsageLossRatio": 0.004,
+    "preMinPurchaseNum": 92,
+    "leastPatchNumber": 5,
+    "assemblyMode": "smtWeld",
+    "noBuyReason": null,
+    "dataManualUrl": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2006112328_Milliohm-HoLR1206-1W-50mR-1--75ppm_C601102.pdf",
+    "route": "Economic and Standard",
+    "tiers": [
+      [
+        1,
+        0.1199
+      ],
+      [
+        50,
+        0.0981
+      ],
+      [
+        150,
+        0.0872
+      ],
+      [
+        500,
+        0.0789
+      ],
+      [
+        2500,
+        0.0608
+      ],
+      [
+        5000,
+        0.0575
+      ]
+    ],
+    "sha256": "170783f60fb1c00db42b96a16b59bab49e2336d84b0986e89b3ac6a963e4b6bf"
+  },
+  "sense5": {
+    "key": "sense5",
+    "role": "current shunt",
+    "maker": "Milliohm",
+    "mpn": "HoYLR2512-3W-50mR-1%",
+    "code": "C5375474",
+    "url": "https://jlcpcb.com/partdetail/C5375474",
+    "observed": "2026-12-21T13:53:57+00:00",
+    "componentSpecificationEn": "2512",
+    "componentLibraryType": "expand",
+    "overseasStockCount": 37181,
+    "canPresaleNumber": 36779,
+    "initialPrice": 0.051,
+    "lossNumber": 2,
+    "largeUsageLossRatio": 0.004,
+    "preMinPurchaseNum": 219,
+    "leastPatchNumber": 5,
+    "assemblyMode": "smtWeld",
+    "noBuyReason": null,
+    "dataManualUrl": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2304101800_Milliohm-HoYLR2512-3W-50mR-1-_C5375474.pdf",
+    "route": "Economic and Standard",
+    "tiers": [
+      [
+        1,
+        0.051
+      ],
+      [
+        100,
+        0.0412
+      ],
+      [
+        300,
+        0.0364
+      ],
+      [
+        1000,
+        0.0328
+      ],
+      [
+        4000,
+        0.0276
+      ],
+      [
+        8000,
+        0.0261
+      ]
+    ],
+    "sha256": "26f0b716a4e31e8aeb3716c01bca23bfe42c31327cb391d1455821e85fa3f84e"
+  }
+}

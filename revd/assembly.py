@@ -174,6 +174,8 @@ def surroundings(z,s,f,w):
 
 def support(z,s,f,w,m):
     """Compute restoring stiffness and axial margin, plus contact parasitic travel."""
+    if hasattr(s,'stock_guide'):
+        return s.stock_guide(z,f,w)
     zeros=np.zeros_like(z['strip'])
     wear=w.wear
     pivot=s.guide=='pivot'
@@ -251,6 +253,8 @@ def cable(z,s,f,w,m):
 
 
 def springs(z,s,f,w,m):
+    if hasattr(s,'stock_springs'):
+        return s.stock_springs(z,f,w,m)
     a=(s.blade+.000012*z['strip'])/.0002
     length=s.length*(1+z['long'])+.00012*z['length']+.12*m['settle']
     k1=leaf.SOFT.rate*(a*.0245/length)**3

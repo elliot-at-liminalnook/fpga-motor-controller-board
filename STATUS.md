@@ -1,8 +1,8 @@
-# Project state · December 17, 2026 UTC
+# Project state · December 21, 2026 UTC
 
-**Revision D is investigating accessible assembly.** The [eight-hour study](REV-D-PLAN.md) runs December 17 at 18:32:07 UTC through December 18 at 02:32:07 UTC. The C baseline is `f8a0dd4`. The findings below describe that checkpoint. No hardware activity is authorized.
+**Revision D reached a research checkpoint. No build is cleared.** [Explore the commercial study](docs/rev-d/commercial.html) or read the [findings](docs/rev-d/COMMERCIAL.md), [sourcing gaps](docs/rev-d/SOURCING.md) and [handover](revd/HANDOVER.md). The 75:1 drive with a resized drum retained 110 lifts in 120 attempts but rescued only 3 of 32 moving objects. The short 100:1 design costs an estimated $1,722 for eight before labor, with $828 of allowances. Support, stop circuitry, commissioning and material life remain open. No automatic extension of the earlier timed study.
 
-**The $150 target remains open.** In a [one-time integrated review](docs/rev-c/force/affordable/INTEGRATION.md), I reproduced 96.2% retention on six simulated tasks. I then ran all ten on the same actuator model. The later static-calibration version completed 118/128 lifts and 109/128 placements. Of 46 actual slides, none met every recovery condition. One reference rescue is insufficient for a comparison. The current estimates are $183.45 per hinge with onboard sensing and $266.46 with an independent station reference. All release gates remain open.
+**Earlier Revision C evidence.** In a [one-time integrated review](docs/rev-c/force/affordable/INTEGRATION.md), I reproduced 96.2% retention on six simulated tasks. I then ran all ten on the same actuator model. The later static-calibration version completed 118/128 lifts and 109/128 placements. Of 46 actual slides, none met every recovery condition. One reference rescue is insufficient for a comparison. The current estimates are $183.45 per hinge with onboard sensing and $266.46 with an independent station reference. All release gates remain open.
 
 [Explore the simulations](docs/rev-c/force/affordable/INTEGRATED.html) · [Reproduce the findings](revc/force/affordable/README.md) · [Historical parallel work](docs/rev-c/force/affordable/PARALLEL-RESEARCH-HANDOVER.md). The owner's one-time request superseded the December 16 timed plan. No hardware work or ongoing run.
 

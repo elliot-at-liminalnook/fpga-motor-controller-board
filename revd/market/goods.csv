@@ -1,0 +1,35 @@
+key,role,maker,mpn,seller,sku,usd,pack,stock,terms,url
+g50,drive,Pololu,3073,Pololu,3073,1:27.45 5:25.25 25:23.23 100:21.38,1,,active backorders,https://www.pololu.com/product/3073
+g75,drive,Pololu,3074,Pololu,3074,1:27.45 5:25.25 25:23.23 100:21.38,1,,active backorders,https://www.pololu.com/product/3074
+g100,drive,Pololu,3075,Pololu,3075,1:27.45 5:25.25 25:23.23 100:21.38,1,,active backorders,https://www.pololu.com/product/3075
+kit,drive,Pololu,5191,Pololu,5191,1:32.45 5:29.85 25:27.47 100:25.27,1,,12 CPR side exit,https://www.pololu.com/product/5191
+lead,cable,Pololu,5541,Pololu,5541,1:3 5:2.76 25:2.54 100:2.34,1,,300 mm single end six pin,https://www.pololu.com/product/5541
+hub,hub,Pololu,1996,Pololu,1996,1:9.95 5:9.15 25:8.42,2,,3 mm bore M3 assess axial stack,https://www.pololu.com/product/1996
+large,converter,Pololu,D42V110F6,Pololu,5673,1:69.95,1,,rationed 6 V 11 A,https://www.pololu.com/product/5673
+small,converter,Pololu,D42V55F6,Pololu,5573,1:47.95,1,,rationed 6 V 5.5 A,https://www.pololu.com/product/5573
+beam,force,Phidgets,3132_0,Phidgets,223,1:6 10:5.7 25:5.1 50:4.8 100:4.5,1,1000,at least 1000 · 780 g 45 mm,https://www.phidgets.com/?prodid=223
+long,force,Phidgets,FRC4114_0,Phidgets,1192,1:7 10:6.65 25:5.95 50:5.6 100:5.25,1,,58 mm no fit · price Dec 16,https://www.phidgets.com/?prodid=1192
+s5,guide,Starrett,667-5,KD Depot,5UAD4,1:6.58,1,,tempered stock,https://kddepot.com/products/5uad4
+s8,spring,Starrett,667-8,KD Depot,5UAD7,1:6.34,1,,tempered stock,https://kddepot.com/products/5uad7
+s10,spring,Starrett,667-10,KD Depot,5UAD9,1:5.92,1,,tempered stock,https://kddepot.com/products/5uad9
+s12,spring,Starrett,667-12,KD Depot,5UAE1,1:6.09,1,,tempered stock,https://kddepot.com/products/5uae1
+pad,casting,Smooth-On,Ecoflex 00-20 Trial Kit,Reynolds,Ecoflex 00-20 Trial Kit,1:33.44,907,,grams per kit · 4 h cure,https://www.reynoldsam.com/product/ecoflex
+psu,supply,MEAN WELL,GST160A12-R7B,DigiKey,7703599,1:52.40 5:50 10:47.70 25:46.4004,1,822,12 V 138 W · excludes cables,https://www.digikey.com/en/products/detail/mean-well-usa-inc/GST160A12-R7B/7703599
+mag,magnet,K&J Magnetics,D42DIA,K&J Magnetics,D42DIA,1:0.46 50:0.44 100:0.43 500:0.42,1,,6.35 x 3.175 mm diametric N42,https://www.kjmagnetics.com/d42dia-neodymium-diametric-disc-magnet
+pivot,bearing,NSK,MR63ZZ,Misumi,MR63ZZ,,1,,alternative guide only,https://sg.misumi-ec.com/vona2/detail/221000058301/?HissuCode=MR63ZZ
+cord,tendon,Berkley,BUFLFS20-GG,Berkley,1543496,1:24.99,114300,,mm per 125 yd reel · 0.012 inch 20 lb nominal,https://www.berkley-fishing.com/products/fireline-1292708?variant=42291199312011
+screw,fastener,Accu,SHSB-M3-8-A2,Accu,10314,,1,,5.7 x 1.66 mm maximum head · security T10,https://www.accu.co.uk/security-torx-button-head-screws/10314-SHSB-M3-8-A2
+servo,assembly,ROBOTIS,XL330-M288-T,ROBOTIS,XL330-M288-T,1:27.49,1,,4096 counts at output · source current,https://robotis.us/products/dynamixel-xl330-m288-t
+pla,printing,Prusament,PLA Jet Black 1kg,Prusa,PLA Jet Black 1kg,,1000,,material family only · grams,https://prusament.com/materials/pla/
+coil,spring,Lee Spring,LC028BD12S,Lee Spring,327891,,1,,1.297 N/mm · OD 5.54 free 31.75 mm · guided seat required,https://www.leespring.com/product/compression-spring-lc028bd12s-stainless-steel
+pulley,pulley,Adafruit catalog,1251,Adafruit,1251,1:7.95 10:7.16 100:6.36,1,,GT2 20 teeth 5 mm bore mismatch,https://www.adafruit.com/product/1251
+belt,belt,Adafruit catalog,1184,Adafruit,1184,1:9.95 10:8.96 100:7.96,1,,GT2 6 mm 1164 mm,https://www.adafruit.com/product/1184
+rail,extrusion,Adafruit catalog,1221,Adafruit,1221,,1,,20 x 20 x 610 mm · fixture,https://www.adafruit.com/product/1221
+rack,rack,KHK,SR0.5-100,KHK,SR0.5-100,,1,,module 0.5 · 62 teeth · 46 g,https://khkgears.net/pdf/sr.pdf
+shunt,current shunt,Vishay Intertech,WSL2512R0500FEA,DigiKey,712568,1:0.67 10:0.398 25:0.3368 50:0.3018 100:0.2739 250:0.24564,1,89527,50 milliohm 1% 1 W 2512 · also JLCPCB C413486,https://www.digikey.com/en/products/detail/vishay-dale/WSL2512R0500FEA/712568
+fuse,fuse,Littelfuse,0467002.NR,DigiKey,552300,1:1.81 5:1.50 10:1.383 50:1.1476 100:1.0588,1,15497,2 A · comparison only · no coordination study,https://www.digikey.com/en/products/detail/littelfuse-inc/0467002-NR/552300
+micro,drive,DFRobot,FIT0483,DFRobot,1433,1:11.90,1,,6 V 155 rpm 100:1 · comparison only,https://www.dfrobot.com/product-1433.html
+optical,optical encoder,Broadcom,HEDS-5500#A06,DigiKey,1990417,1:70.19,1,16,500 pulse quadrature · 6.35 mm bore mismatch,https://www.digikey.com/en/products/detail/broadcom-limited/HEDS-5500-A06/1990417
+pin,registration pin,Himeno Precision,HPB-3X10-SUS,Misumi UK,HPB-3X10-SUS,,1,,3 x 10 mm · available region unverified,https://uk.misumi-ec.com/vona2/detail/221000596803/?HissuCode=HPB-3X10-SUS
+rail_sensor,bus monitor,Texas Instruments,INA226AIDGSR,DigiKey,2687236,,1,,conflicting price and stock snapshots · telemetry only,https://www.digikey.com/en/products/detail/texas-instruments/INA226AIDGSR/2687236
+roller,brushless assembly,M5Stack,U188,M5Stack,U188,1:43.90,1,,CAN 6–16 V input · closed module,https://shop.m5stack.com/products/rollercan-unit-with-bldc-motor-stm32

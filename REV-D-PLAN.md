@@ -2,7 +2,11 @@
 
 [Evaluation contract](docs/rev-d/CONTRACT.md) · [Reproduction and baseline](revd/README.md)
 
-**Start with assembly error and real contact outcomes.** The owner authorized one continuous eight-hour investigation from **December 17, 2026 at 18:32:07 UTC to December 18 at 02:32:07 UTC**. This ends December 17 at 9:32:07 pm Eastern. No automatic extension. Research, code, digital mechanical design and simulation only. No PCB work, fabrication, purchases, programming devices, hardware operation or external distribution. Preserve every [engineering hold](VERIFICATION.md).
+**The eight-hour study is closed.** The owner authorized one continuous eight-hour investigation from **December 17, 2026 at 18:32:07 UTC to December 18 at 02:32:07 UTC**. This ends December 17 at 9:32:07 pm Eastern. No automatic extension. Research, code, digital mechanical design and simulation only. No PCB work, fabrication, purchases, programming devices, hardware operation or external distribution. Preserve every [engineering hold](VERIFICATION.md).
+
+## December 21 · Separate commercial follow-up completed
+
+The owner requested a one-time sourcing and manufacturing comparison. [Findings](docs/rev-d/COMMERCIAL.md), [sources](docs/rev-d/SOURCING.md), [working catalog and code](revd/market/README.md), [interactive report](docs/rev-d/commercial.html) and [handover](revd/HANDOVER.md) preserve the results. No timer restarted. The original record follows.
 
 ## Compare against the actual failures
 

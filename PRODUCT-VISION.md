@@ -1,5 +1,7 @@
 # One robotics actuator interface, two ranges of physical effort
 
+**Commercial reproducibility · December 21.** A builder should know the complete checkout cost, what changes when a part disappears and which steps require skill. Prefer [common stock and swappable interfaces](docs/rev-d/COMMERCIAL.md) where they preserve independent protection and useful performance.
+
 **Revision D · December 17, 2026.** Aim for a mechanism someone can assemble with a consumer printer, basic tools and commodity parts. Let geometry locate parts, commissioning explain errors and independent protection remain in control. Compare the cost of the whole working mechanism including failed builds and repairs. See the [owner's research targets](REV-D-PLAN.md).
 
 **Owner direction · December 12, 2026.** A hand should be able to increase its grip gently and repeatably. A wheel should be able to catch a falling robot. Both should report what happened, at what instant, and how much authority remains. Design for personal robots and open development first. Maximum rpm is secondary.

@@ -1,5 +1,7 @@
 # Eight working fingers are close to $150 each only if the kit saves labor
 
+**Historical estimate.** See the [commercial follow-up](COMMERCIAL.md) for whole packs, separate assembly jobs and remaining sourcing gaps.
+
 **Budget $159 per finger for an initial commercial comparison. Keep $150 as a research target.** With nine starts for eight accepted fingers, the estimate is $149.19 each. One more minute of assembly per start at $45 per hour takes it over $150. With ten starts it is $158.89. The extra start raises the independent probability of filling the order from 96.32% to 99.58%. Neither protects against a bad common fixture. No supplier quoted an assembled unit. No builder demonstrated the assumed times.
 
 [Executable budget](../../revd/installed.py) · [Prices, quantities and scenarios](../../revd/evidence/installed.json) · [Cash and stock checks](../../revd/tests/test_installed.py) · [C integration](../rev-c/force/affordable/INTEGRATION.md)
