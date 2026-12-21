@@ -376,3 +376,15 @@ QTHREADS=1 QTIMEOUT=1600 revc/force/affordable/team/q python3 -Bum reve.lab.wind
 QTHREADS=1 QTIMEOUT=2400 revc/force/affordable/team/q python3 -Bum reve.lab.window_check --workers 4
 python3 -Bm unittest reve.tests.test_window reve.tests.test_carrier
 ```
+
+Use `python3 -Bm reve.lab.work_motion` and `python3 -Bm unittest reve.tests.test_work_motion` to verify the [imposed motion and work](../docs/rev-e/WINDOW.md) with the window challenge data.
+
+## Replay the processor
+
+Use the [pinned tool restoration](../docs/rev-e/TOOLS.md) and Revision C Arm tool archives. The [instruction check](../docs/rev-e/DISPATCH.md) runs in nested disposable isolation. No processor or peripheral driver is installed. Output assembly stays in ignored scratch.
+
+```sh
+QTHREADS=1 QTIMEOUT=480 revc/force/affordable/team/q python3 -Bm reve.lab.word_check
+QTHREADS=1 QTIMEOUT=720 revc/force/affordable/team/q python3 -Bum reve.lab.dispatch
+python3 -Bm unittest reve.tests.test_thumb
+```
