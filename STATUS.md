@@ -1,5 +1,7 @@
 # Project state · December 21, 2026 UTC
 
+**18:32 UTC · [Revision E sensing checkpoint](docs/rev-e/CLOSED.md).** The new controller executes in a switched winding simulation. Using [calibrated measurements](docs/rev-e/CALIBRATION.md) and an independently justified quiet window met 1,440 mean-current screens in one synthetic comparison. Another 97 low-frequency checks on those trials failed. A switching hold and a false zero can reverse force intent. No current, protection or actuator release follows.
+
 **17:57 UTC · [Revision E motion checkpoint](docs/rev-e/MOTORS.md).** Replayed 60 calls across 59 prior commands, matched seven external [motor data fixtures](docs/rev-e/MAGNETICS.md), inventoried 22 motor and servo options and evaluated 24,175 ideal electrical waveforms. Two numerical methods agreed on 69 selected examples including a sign discrepancy and a peak over the earlier trip screen. A controller still needs a test through real executable control logic, sensor errors, switching faults and the load.
 
 **[Revision E](REV-E-PLAN.md) opened at 16:31:34 UTC.** Investigate the universal robotics motor controller through December 22 at 16:31:34 UTC. The evidence starts at `a16aeba`. All ten gates remain open. This investigation authorizes offline engineering only.

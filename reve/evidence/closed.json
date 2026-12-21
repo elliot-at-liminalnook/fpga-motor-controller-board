@@ -1,0 +1,181 @@
+{
+  "baseline": "a16aeba982c757b4c649875311ef08153294c5ba",
+  "inputs": {
+    "revb/profiles.json": "d41e53512320055d593c6160528e056d49121865a0881bd72ee65a154fc0216c",
+    "reve/controller/current.h": "54d3f23ea8d51c528ced0d38e470031b73c21933debfc6ea7b49e887fcda3ff4",
+    "reve/controller/identify.py": "87bf5eb3eeb0d2d16304be2def7b0827253d5aff76fcb908c05638ace10be6d1",
+    "reve/controller/linearize.h": "dde76442470cd12afaa4f83427314f2719906b33bc38d5668a360c1a73f79c0a",
+    "reve/controller/observe.h": "f65a97e1a8214315a206f3f7fcc1a396e485c163591e9d182e2c12c0e6e69135",
+    "reve/controller/vector.h": "1f1dcc54490d983f38a6dfd7c0a10fc8dd1bdf34a49d85245d08ba45fcd18cd0",
+    "reve/evidence/aperture.json": "0cd95fd168569df931575b69b4267bb0ace2c2b132c18e27c0c86fd37e8d4d73",
+    "reve/evidence/calibration.json": "0f14e829447e15f8b8ccc24ede9e1860ac97e812ae2b896c00ceabde8d6d4526",
+    "reve/evidence/catalog.json": "67e1a0ac366e0f0b214631224b036f23c9e9c3d6dbd7f4f860637c62eb5f5e16",
+    "reve/evidence/instrument.json": "a9303f05b1e3b45d5bf5b9d0f2d61e13814886d0cea3f9f04c3df9065c68eebe",
+    "reve/lab/aperture.py": "80f2b8d995bae4a2dbfdf723c585b117c0cc6a459a5250a0d2740dcc7db36a0c",
+    "reve/lab/catalog.py": "d480ca1b9a3c94d782e69aa2e195fac37731e7a57e4b206d9b73ff7ebfa64389",
+    "reve/lab/closed.py": "0d3c2fccbdd91191996149a0ced0c0dae3d0b3e6dc069c48e2f74d28f17b3dbb",
+    "reve/lab/cohort.py": "ab51de360d624ca16fdd92b45177cb499a31b19ec059e2e0a5970eb012f94179",
+    "reve/lab/compile.py": "ebf690151962c3a329eeb41e6b66eca870655fd8b7a249537c04e7af512ee9a2",
+    "reve/lab/dynamometer.hpp": "a200120754a1155d82030e7d27e6f902f7baa07a2c0aff8d93a9ddbd64358829",
+    "reve/lab/feedback.cpp": "db03ac2ccb01f3066c8efcfa567643f32beab3a04599fdedc8060f7fb73388a6",
+    "reve/lab/feedback.py": "8a02f9b839a380e9853e84670ce995e88fdccc49ac8e3687c78a8493ab463b71",
+    "reve/lab/instrument.py": "1f34ef7e38c584c244e8a81d84e0c5a17e4e28c2fd085f56d2f882cc17546083",
+    "reve/lab/meter.cpp": "b73cb751cf91e2d9ac7008fbbcccbcbcf4f57c654c1dcec48a3bde617a9c0dad",
+    "reve/lab/meter.py": "bab8add8cb1164f2d943084f9aedd145ca1b5f10fdc97bbce6f26b5a4d7175b0",
+    "reve/lab/records.py": "813b8f5d267c87316b7493c6b4b634cb1a2608b6d07c06f5ec6374179a135a18",
+    "reve/lab/relative.py": "6cec882bf09868562c91b9caf76a7291661fc18e40b61503f5025c5786fbf828",
+    "reve/lab/switched.hpp": "19d895634c5b5eb1c2b2cc2ac4dfe5d58af865c7500f487e723a55cb8161f94f",
+    "reve/lab/transducer.hpp": "bfbc5e20b26813df2a0f246550273b4ac76073b9d5bd01d2ad1e171effbf2e33",
+    "reve/reference/contract.json": "0ad5c0de1515498ffd78f25226f82ca21d9b455d93ae0e089bb80f8207d42d02",
+    "reve/reference/motors.psv": "be62e8a05a0dbc7c9b991fc4c3adbd7c3f3732a15964e7a4ecb9bd5696dd31f9",
+    "reve/tests/current_unit.c": "d0f402cd55aeb781015c05ca738c919f7d71a21bc34c2a2cfd221e93c01d11f4",
+    "reve/tests/physics_unit.cpp": "31422858cba29b8d8e0938ca66e98e97628316262e012b90227fa1d27ff1d804"
+  },
+  "outputs": {
+    "reve/evidence/closed-sensitivity.csv": "03d9da15ebb9b802d61302bd71cf160d076d87bc24552d3a5a661b31d8f81e0c",
+    "reve/evidence/closed-speed.csv": "3e60ac754f604598a2f74cca192854b4b3d19cd17c6dd333756c5dd29210ddd8",
+    "reve/evidence/closed-trials.csv.gz": "22083416830ae50e7e958d9ac854c93dedffd4611e463f6046ecf510505b29a9",
+    "reve/evidence/closed.csv": "35e4ec40b2239a960fe9cd7494fcd73b9cf777e136033a74ef1e75addfa5aed8"
+  },
+  "python": "3.14.10",
+  "results": {
+    "build": {
+      "binary_sha256": "f04191f6a7b2cd7d9a62e1745872b8a6088791e5af6955488c69c9b2c4668bc9",
+      "compiler": "16.2.1",
+      "flags": [
+        "-std=c++20",
+        "-O3",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-Wshadow",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-fPIC",
+        "-shared"
+      ]
+    },
+    "devices": [
+      200,
+      201,
+      202,
+      203,
+      204,
+      205,
+      206,
+      207,
+      208,
+      209,
+      210,
+      211,
+      212,
+      213,
+      214,
+      215
+    ],
+    "independent": [
+      {
+        "errors": {
+          "abs95": 0.0,
+          "band": 5.854691731421724e-18,
+          "mean": 1.734723475976807e-18,
+          "observed": 0.0,
+          "sse": 2.168404344971009e-19,
+          "worst": 6.505213034913027e-19
+        },
+        "motor": "P"
+      },
+      {
+        "errors": {
+          "abs95": 0.0,
+          "band": 3.885780586188048e-16,
+          "mean": 1.8735013540549517e-16,
+          "observed": 4.85722573273506e-17,
+          "sse": 1.3877787807814457e-17,
+          "worst": 2.7755575615628914e-17
+        },
+        "motor": "H"
+      },
+      {
+        "errors": {
+          "abs95": 0.0,
+          "band": 1.1275702593849246e-17,
+          "mean": 8.326672684688674e-17,
+          "observed": 4.85722573273506e-17,
+          "sse": 9.71445146547012e-17,
+          "worst": 1.3877787807814457e-16
+        },
+        "motor": "M83"
+      }
+    ],
+    "lot": "selection",
+    "summary": [
+      {
+        "attempts": 1440,
+        "band_failed": 244,
+        "calibration": "zero",
+        "mean_failed": 124,
+        "missed_any": 362,
+        "phase_A": 12.097063,
+        "refused": 0,
+        "worst_band_mA": 34.373851,
+        "worst_mean_mA": 161.188987,
+        "worst_ms_mA": 175.24919,
+        "wrong": 0
+      },
+      {
+        "attempts": 1440,
+        "band_failed": 183,
+        "calibration": "curve+ref",
+        "mean_failed": 52,
+        "missed_any": 235,
+        "phase_A": 11.998969,
+        "refused": 0,
+        "worst_band_mA": 20.29398,
+        "worst_mean_mA": 84.806951,
+        "worst_ms_mA": 93.958657,
+        "wrong": 0
+      },
+      {
+        "attempts": 1440,
+        "band_failed": 164,
+        "calibration": "fresh",
+        "mean_failed": 78,
+        "missed_any": 236,
+        "phase_A": 12.119834,
+        "refused": 0,
+        "worst_band_mA": 33.740849,
+        "worst_mean_mA": 130.10561,
+        "worst_ms_mA": 162.065489,
+        "wrong": 0
+      },
+      {
+        "attempts": 1440,
+        "band_failed": 96,
+        "calibration": "relative",
+        "mean_failed": 33,
+        "missed_any": 119,
+        "phase_A": 12.04467,
+        "refused": 0,
+        "worst_band_mA": 17.488833,
+        "worst_mean_mA": 121.620094,
+        "worst_ms_mA": 131.293195,
+        "wrong": 0
+      },
+      {
+        "attempts": 1440,
+        "band_failed": 97,
+        "calibration": "recheck",
+        "mean_failed": 0,
+        "missed_any": 97,
+        "phase_A": 12.029973,
+        "refused": 0,
+        "worst_band_mA": 17.474586,
+        "worst_mean_mA": 55.655006,
+        "worst_ms_mA": 81.155881,
+        "wrong": 0
+      }
+    ]
+  }
+}

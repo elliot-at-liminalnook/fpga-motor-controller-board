@@ -115,3 +115,11 @@ python3 -Bm reve.lab.response_check
 ```
 
 [Sensor data and chart extraction](../docs/rev-e/READOUT.md) need the isolated public data sheets and the installed Poppler tools. Use `--fetch` in place of `--local` once to retrieve missing public inputs. A byte change requires source review. The [static study](../docs/rev-e/CALIBRATION.md) and alternate converter check can run from the included numbers. Their outputs have no release authority.
+
+## Apply the learned correction to every converter reading
+
+```sh
+QTHREADS=1 QTIMEOUT=900 revc/force/affordable/team/q python3 -Bum reve.lab.closed --workers 4 --raw
+```
+
+The [selection comparison](../docs/rev-e/CLOSED.md) uses a locally compiled host library. Raw rows in `reve/out/closed-raw.csv` include both the controller's belief and the independently integrated winding.

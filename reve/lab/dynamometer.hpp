@@ -149,6 +149,13 @@ struct Rotor {
         for(auto &r:sensor) r.prepare(p.sensor,plant.r,plant.w);
     }
     Work run(int id,Buffer &b) {
+        auto sample=[&](int k,double amp,double /* common */,double /* time */) {
+            return adc.code(amp,k);
+        };
+        return capture(id,b,sample);
+    }
+    template<class Measurement>
+    Work capture(int id,Buffer &b,Measurement &sample) {
         const double period=p.period();
         Work work;
         Phases v{};
@@ -182,7 +189,7 @@ struct Rotor {
                         C th=rot(plant.w*t);
                         for(int k=0;k<3;++k) {
                             double reading=model[k].observe(sensor[k],id*tick+measure,t,th,decay);
-                            b.samples[idx].code[k]=adc.code(reading,k);
+                            b.samples[idx].code[k]=sample(k,reading,v[k],id*tick+measure);
                         }
                         ++idx;
                     }
