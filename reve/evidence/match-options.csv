@@ -1,0 +1,721 @@
+job,motor,cells,test,kHz,original_gear,original_peak_A,original_issues,amplitude_options,guarded_options,least_ratio,first_peak_A,fine_target_mA,absolute_fine_mA
+H,M83,6,rated inputs,15,8,57.8313253,,3,3,8,64.42465576,48.19277108,-84.20353919
+H,M83,6,rated inputs,20,8,57.8313253,,3,3,8,62.74396477,48.19277108,-26.28770034
+H,M83,6,rated inputs,40,8,57.8313253,,3,3,8,60.26058176,48.19277108,29.57083457
+H,M83,6,rated inputs,60,8,57.8313253,,3,3,8,59.44806038,48.19277108,39.9162052
+H,M83,6,rated inputs,100,8,57.8313253,,3,3,8,58.79826874,48.19277108,45.21317978
+H,M83,6,combined,15,8,72.28915663,stage hold + stage peak,2,2,10,70.53417156,48.19277108,-361.73035634
+H,M83,6,combined,20,8,72.28915663,stage hold + stage peak,2,2,10,67.33446574,48.19277108,-182.49890905
+H,M83,6,combined,40,8,72.28915663,stage hold + stage peak,2,2,10,62.51238874,48.19277108,-9.50664643
+H,M83,6,combined,60,8,72.28915663,stage hold + stage peak,2,2,10,60.9274103,48.19277108,22.54640473
+H,M83,6,combined,100,8,72.28915663,stage hold + stage peak,2,2,10,59.67786072,48.19277108,38.95967723
+H,M83,9,rated inputs,15,8,57.8313253,,7,7,8,66.17536458,48.19277108,-87.51982724
+H,M83,9,rated inputs,20,8,57.8313253,,7,7,8,64.05991861,48.19277108,-28.15397693
+H,M83,9,rated inputs,40,8,57.8313253,,7,7,8,60.92691041,48.19277108,29.10405695
+H,M83,9,rated inputs,60,8,57.8313253,,7,7,8,59.89098642,48.19277108,39.70873133
+H,M83,9,rated inputs,100,8,57.8313253,,7,7,8,59.06500949,48.19277108,45.13848603
+H,M83,9,combined,15,8,72.28915663,stage hold + stage peak,5,4,11,69.86498003,43.81161008,-453.50909097
+H,M83,9,combined,20,8,72.28915663,stage hold + stage peak,5,5,10,70.43539366,48.19277108,-196.35096275
+H,M83,9,combined,40,8,72.28915663,stage hold + stage peak,5,5,10,64.05563752,48.19277108,-12.97401208
+H,M83,9,combined,60,8,72.28915663,stage hold + stage peak,5,5,10,61.95846511,48.19277108,21.00499491
+H,M83,9,combined,100,8,72.28915663,stage hold + stage peak,5,5,10,60.29938277,48.19277108,38.40470362
+H,M83,10,rated inputs,15,8,57.8313253,,8,8,8,66.52949665,48.19277108,-88.02392815
+H,M83,10,rated inputs,20,8,57.8313253,,8,8,8,64.32689105,48.19277108,-28.43766625
+H,M83,10,rated inputs,40,8,57.8313253,,8,8,8,61.06045636,48.19277108,29.03310266
+H,M83,10,rated inputs,60,8,57.8313253,,8,8,8,59.97969234,48.19277108,39.67719345
+H,M83,10,rated inputs,100,8,57.8313253,,8,8,8,59.11840159,48.19277108,45.12713191
+H,M83,10,combined,15,8,72.28915663,stage hold + stage peak,6,5,11,70.79618868,43.81161008,-458.36516312
+H,M83,10,combined,20,8,72.28915663,stage hold + stage peak,6,6,10,71.06216753,48.19277108,-198.45643752
+H,M83,10,combined,40,8,72.28915663,stage hold + stage peak,6,6,10,64.36686029,48.19277108,-13.50105567
+H,M83,10,combined,60,8,72.28915663,stage hold + stage peak,6,6,10,62.16728591,48.19277108,20.77069773
+H,M83,10,combined,100,8,72.28915663,stage hold + stage peak,6,6,10,60.4239568,48.19277108,38.32034639
+H,M83,12,rated inputs,15,8,57.8313253,,9,9,8,67.06187238,48.19277108,-88.68060856
+H,M83,12,rated inputs,20,8,57.8313253,,9,9,8,64.72802517,48.19277108,-28.8072221
+H,M83,12,rated inputs,40,8,57.8313253,,9,9,8,61.26094621,48.19277108,28.94067195
+H,M83,12,rated inputs,60,8,57.8313253,,9,9,8,60.11282673,48.19277108,39.6361097
+H,M83,12,rated inputs,100,8,57.8313253,,9,9,8,59.19851722,48.19277108,45.11234112
+H,M83,12,combined,15,8,72.28915663,stage hold + stage peak,7,5,12,68.44682255,40.16064257,-538.52748077
+H,M83,12,combined,20,8,72.28915663,stage hold + stage peak,7,6,11,67.22287139,43.81161008,-242.37284501
+H,M83,12,combined,40,8,72.28915663,stage hold + stage peak,7,7,10,64.83473741,48.19277108,-14.18760451
+H,M83,12,combined,60,8,72.28915663,stage hold + stage peak,7,7,10,62.48098903,48.19277108,20.46549207
+H,M83,12,combined,100,8,72.28915663,stage hold + stage peak,7,7,10,60.61098666,48.19277108,38.21045893
+H,D63,6,rated inputs,15,8,87.27272727,stage hold + stage peak,2,2,12,60.86691404,48.48484848,18.46290169
+H,D63,6,rated inputs,20,8,87.27272727,stage hold + stage peak,2,2,12,60.1826444,48.48484848,31.59687129
+H,D63,6,rated inputs,40,8,87.27272727,stage hold + stage peak,2,2,12,59.1767755,48.48484848,44.26270181
+H,D63,6,rated inputs,60,8,87.27272727,stage hold + stage peak,2,2,12,58.84404462,48.48484848,46.60832631
+H,D63,6,rated inputs,100,8,87.27272727,stage hold + stage peak,2,2,12,58.57782587,48.48484848,47.80929819
+H,D63,6,combined,15,8,109.09090909,motor peak + stage hold + stage peak + voltage,0,0,,,,
+H,D63,6,combined,20,8,109.09090909,motor peak + stage hold + stage peak + voltage,0,0,,,,
+H,D63,6,combined,40,8,109.09090909,motor peak + stage hold + stage peak + voltage,0,0,,,,
+H,D63,6,combined,60,8,109.09090909,motor peak + stage hold + stage peak + voltage,0,0,,,,
+H,D63,6,combined,100,8,109.09090909,motor peak + stage hold + stage peak + voltage,0,0,,,,
+H,D63,9,rated inputs,15,8,87.27272727,stage hold + stage peak,5,5,12,61.79404457,48.48484848,17.53891192
+H,D63,9,rated inputs,20,8,87.27272727,stage hold + stage peak,5,5,12,60.88330405,48.48484848,31.07705072
+H,D63,9,rated inputs,40,8,87.27272727,stage hold + stage peak,5,5,12,59.52654872,48.48484848,44.13272827
+H,D63,9,rated inputs,60,8,87.27272727,stage hold + stage peak,5,5,12,59.07750442,48.48484848,46.55055878
+H,D63,9,rated inputs,100,8,87.27272727,stage hold + stage peak,5,5,12,58.71768344,48.48484848,47.7885016
+H,D63,9,combined,15,8,109.09090909,motor peak + stage hold + stage peak,3,3,16,61.89953915,45.45454545,-67.89482678
+H,D63,9,combined,20,8,109.09090909,motor peak + stage hold + stage peak,3,3,16,60.02395575,45.45454545,-18.31802437
+H,D63,9,combined,40,8,109.09090909,motor peak + stage hold + stage peak,3,3,16,57.25938787,45.45454545,29.50813658
+H,D63,9,combined,60,8,109.09090909,motor peak + stage hold + stage peak,3,3,16,56.34873513,45.45454545,38.36698376
+H,D63,9,combined,100,8,109.09090909,motor peak + stage hold + stage peak,3,3,16,55.62416921,45.45454545,42.90297369
+H,D63,10,rated inputs,15,8,87.27272727,stage hold + stage peak,5,5,12,61.98019172,48.48484848,17.39846016
+H,D63,10,rated inputs,20,8,87.27272727,stage hold + stage peak,5,5,12,61.02385001,48.48484848,30.99803488
+H,D63,10,rated inputs,40,8,87.27272727,stage hold + stage peak,5,5,12,59.59683417,48.48484848,44.11297148
+H,D63,10,rated inputs,60,8,87.27272727,stage hold + stage peak,5,5,12,59.12424595,48.48484848,46.54177775
+H,D63,10,rated inputs,100,8,87.27272727,stage hold + stage peak,5,5,12,58.74571797,48.48484848,47.78534039
+H,D63,10,combined,15,8,109.09090909,motor peak + stage hold + stage peak,3,3,16,62.36218163,45.45454545,-69.09449139
+H,D63,10,combined,20,8,109.09090909,motor peak + stage hold + stage peak,3,3,16,60.3732365,45.45454545,-18.99316777
+H,D63,10,combined,40,8,109.09090909,motor peak + stage hold + stage peak,3,3,16,57.43427904,45.45454545,29.33927064
+H,D63,10,combined,60,8,109.09090909,motor peak + stage hold + stage peak,3,3,16,56.46486908,45.45454545,38.29192564
+H,D63,10,combined,100,8,109.09090909,motor peak + stage hold + stage peak,3,3,16,55.69416103,45.45454545,42.87595155
+H,D63,12,rated inputs,15,8,87.27272727,stage hold + stage peak,5,5,12,62.25986458,48.48484848,17.21549867
+H,D63,12,rated inputs,20,8,87.27272727,stage hold + stage peak,5,5,12,61.23492835,48.48484848,30.89510372
+H,D63,12,rated inputs,40,8,87.27272727,stage hold + stage peak,5,5,12,59.70232758,48.48484848,44.087235
+H,D63,12,rated inputs,60,8,87.27272727,stage hold + stage peak,5,5,12,59.19438714,48.48484848,46.53033901
+H,D63,12,rated inputs,100,8,87.27272727,stage hold + stage peak,5,5,12,58.78789208,48.48484848,47.78122238
+H,D63,12,combined,15,8,109.09090909,motor peak + stage hold + stage peak,3,3,16,63.05918632,45.45454545,-70.65721107
+H,D63,12,combined,20,8,109.09090909,motor peak + stage hold + stage peak,3,3,16,60.89889803,45.45454545,-19.87263333
+H,D63,12,combined,40,8,109.09090909,motor peak + stage hold + stage peak,3,3,16,57.69705608,45.45454545,29.11929916
+H,D63,12,combined,60,8,109.09090909,motor peak + stage hold + stage peak,3,3,16,56.63926489,45.45454545,38.19415189
+H,D63,12,combined,100,8,109.09090909,motor peak + stage hold + stage peak,3,3,16,55.79921966,45.45454545,42.8407514
+H,D50,6,rated inputs,15,8,154.83870968,motor hold + motor peak + stage hold + stage peak + voltage,1,1,24,55.62351448,43.01075269,-49.48667935
+H,D50,6,rated inputs,20,8,154.83870968,motor hold + motor peak + stage hold + stage peak + voltage,1,1,24,54.59534042,43.01075269,-9.02382255
+H,D50,6,rated inputs,40,8,154.83870968,motor hold + motor peak + stage hold + stage peak + voltage,1,1,24,53.08340481,43.01075269,30.00095955
+H,D50,6,rated inputs,60,8,154.83870968,motor hold + motor peak + stage hold + stage peak + voltage,1,1,24,52.59109391,43.01075269,37.22852783
+H,D50,6,rated inputs,100,8,154.83870968,motor hold + motor peak + stage hold + stage peak + voltage,1,1,24,52.19753743,43.01075269,40.92913431
+H,D50,6,combined,15,8,193.5483871,motor hold + motor peak + stage hold + stage peak + voltage,0,0,,,,
+H,D50,6,combined,20,8,193.5483871,motor hold + motor peak + stage hold + stage peak + voltage,0,0,,,,
+H,D50,6,combined,40,8,193.5483871,motor hold + motor peak + stage hold + stage peak + voltage,0,0,,,,
+H,D50,6,combined,60,8,193.5483871,motor hold + motor peak + stage hold + stage peak + voltage,0,0,,,,
+H,D50,6,combined,100,8,193.5483871,motor hold + motor peak + stage hold + stage peak + voltage,0,0,,,,
+H,D50,9,rated inputs,15,8,154.83870968,motor hold + motor peak + stage hold + stage peak,1,1,24,57.15645969,43.01075269,-52.00710138
+H,D50,9,rated inputs,20,8,154.83870968,motor hold + motor peak + stage hold + stage peak,1,1,24,55.74821967,43.01075269,-10.44222979
+H,D50,9,rated inputs,40,8,154.83870968,motor hold + motor peak + stage hold + stage peak,1,1,24,53.6670748,43.01075269,29.64619622
+H,D50,9,rated inputs,60,8,154.83870968,motor hold + motor peak + stage hold + stage peak,1,1,24,52.97951975,43.01075269,37.07084195
+H,D50,9,rated inputs,100,8,154.83870968,motor hold + motor peak + stage hold + stage peak,1,1,24,52.43137791,43.01075269,40.87236494
+H,D50,9,combined,15,8,193.5483871,motor hold + motor peak + stage hold + stage peak,0,0,,,,
+H,D50,9,combined,20,8,193.5483871,motor hold + motor peak + stage hold + stage peak,0,0,,,,
+H,D50,9,combined,40,8,193.5483871,motor hold + motor peak + stage hold + stage peak,0,0,,,,
+H,D50,9,combined,60,8,193.5483871,motor hold + motor peak + stage hold + stage peak,0,0,,,,
+H,D50,9,combined,100,8,193.5483871,motor hold + motor peak + stage hold + stage peak,0,0,,,,
+H,D50,10,rated inputs,15,8,154.83870968,motor hold + motor peak + stage hold + stage peak,1,1,24,57.46688844,43.01075269,-52.39022663
+H,D50,10,rated inputs,20,8,154.83870968,motor hold + motor peak + stage hold + stage peak,1,1,24,55.98214146,43.01075269,-10.65784053
+H,D50,10,rated inputs,40,8,154.83870968,motor hold + motor peak + stage hold + stage peak,1,1,24,53.78413785,43.01075269,29.59226876
+H,D50,10,rated inputs,60,8,154.83870968,motor hold + motor peak + stage hold + stage peak,1,1,24,53.05732321,43.01075269,37.04687215
+H,D50,10,rated inputs,100,8,154.83870968,motor hold + motor peak + stage hold + stage peak,1,1,24,52.47819501,43.01075269,40.86373544
+H,D50,10,combined,15,8,193.5483871,motor hold + motor peak + stage hold + stage peak,0,0,,,,
+H,D50,10,combined,20,8,193.5483871,motor hold + motor peak + stage hold + stage peak,0,0,,,,
+H,D50,10,combined,40,8,193.5483871,motor hold + motor peak + stage hold + stage peak,0,0,,,,
+H,D50,10,combined,60,8,193.5483871,motor hold + motor peak + stage hold + stage peak,0,0,,,,
+H,D50,10,combined,100,8,193.5483871,motor hold + motor peak + stage hold + stage peak,0,0,,,,
+H,D50,12,rated inputs,15,8,154.83870968,motor hold + motor peak + stage hold + stage peak,1,1,24,57.93368712,43.01075269,-52.88931672
+H,D50,12,rated inputs,20,8,154.83870968,motor hold + motor peak + stage hold + stage peak,1,1,24,56.33368634,43.01075269,-10.93871296
+H,D50,12,rated inputs,40,8,154.83870968,motor hold + motor peak + stage hold + stage peak,1,1,24,53.95989993,43.01075269,29.52201827
+H,D50,12,rated inputs,60,8,154.83870968,motor hold + motor peak + stage hold + stage peak,1,1,24,53.17410242,43.01075269,37.01564704
+H,D50,12,rated inputs,100,8,154.83870968,motor hold + motor peak + stage hold + stage peak,1,1,24,52.54844759,43.01075269,40.85249391
+H,D50,12,combined,15,8,193.5483871,motor hold + motor peak + stage hold + stage peak,0,0,,,,
+H,D50,12,combined,20,8,193.5483871,motor hold + motor peak + stage hold + stage peak,0,0,,,,
+H,D50,12,combined,40,8,193.5483871,motor hold + motor peak + stage hold + stage peak,0,0,,,,
+H,D50,12,combined,60,8,193.5483871,motor hold + motor peak + stage hold + stage peak,0,0,,,,
+H,D50,12,combined,100,8,193.5483871,motor hold + motor peak + stage hold + stage peak,0,0,,,,
+H,D53,6,rated inputs,15,8,192.0,motor hold + motor peak + stage hold + stage peak + voltage,0,0,,,,
+H,D53,6,rated inputs,20,8,192.0,motor hold + motor peak + stage hold + stage peak + voltage,0,0,,,,
+H,D53,6,rated inputs,40,8,192.0,motor hold + motor peak + stage hold + stage peak + voltage,0,0,,,,
+H,D53,6,rated inputs,60,8,192.0,motor hold + motor peak + stage hold + stage peak + voltage,0,0,,,,
+H,D53,6,rated inputs,100,8,192.0,motor hold + motor peak + stage hold + stage peak + voltage,0,0,,,,
+H,D53,6,combined,15,8,240.0,motor hold + motor peak + stage hold + stage peak + voltage,0,0,,,,
+H,D53,6,combined,20,8,240.0,motor hold + motor peak + stage hold + stage peak + voltage,0,0,,,,
+H,D53,6,combined,40,8,240.0,motor hold + motor peak + stage hold + stage peak + voltage,0,0,,,,
+H,D53,6,combined,60,8,240.0,motor hold + motor peak + stage hold + stage peak + voltage,0,0,,,,
+H,D53,6,combined,100,8,240.0,motor hold + motor peak + stage hold + stage peak + voltage,0,0,,,,
+H,D53,9,rated inputs,15,8,192.0,motor hold + motor peak + stage hold + stage peak,0,0,,,,
+H,D53,9,rated inputs,20,8,192.0,motor hold + motor peak + stage hold + stage peak,0,0,,,,
+H,D53,9,rated inputs,40,8,192.0,motor hold + motor peak + stage hold + stage peak,0,0,,,,
+H,D53,9,rated inputs,60,8,192.0,motor hold + motor peak + stage hold + stage peak,0,0,,,,
+H,D53,9,rated inputs,100,8,192.0,motor hold + motor peak + stage hold + stage peak,0,0,,,,
+H,D53,9,combined,15,8,240.0,motor hold + motor peak + stage hold + stage peak + voltage,0,0,,,,
+H,D53,9,combined,20,8,240.0,motor hold + motor peak + stage hold + stage peak + voltage,0,0,,,,
+H,D53,9,combined,40,8,240.0,motor hold + motor peak + stage hold + stage peak + voltage,0,0,,,,
+H,D53,9,combined,60,8,240.0,motor hold + motor peak + stage hold + stage peak + voltage,0,0,,,,
+H,D53,9,combined,100,8,240.0,motor hold + motor peak + stage hold + stage peak + voltage,0,0,,,,
+H,D53,10,rated inputs,15,8,192.0,motor hold + motor peak + stage hold + stage peak,0,0,,,,
+H,D53,10,rated inputs,20,8,192.0,motor hold + motor peak + stage hold + stage peak,0,0,,,,
+H,D53,10,rated inputs,40,8,192.0,motor hold + motor peak + stage hold + stage peak,0,0,,,,
+H,D53,10,rated inputs,60,8,192.0,motor hold + motor peak + stage hold + stage peak,0,0,,,,
+H,D53,10,rated inputs,100,8,192.0,motor hold + motor peak + stage hold + stage peak,0,0,,,,
+H,D53,10,combined,15,8,240.0,motor hold + motor peak + stage hold + stage peak + voltage,0,0,,,,
+H,D53,10,combined,20,8,240.0,motor hold + motor peak + stage hold + stage peak + voltage,0,0,,,,
+H,D53,10,combined,40,8,240.0,motor hold + motor peak + stage hold + stage peak + voltage,0,0,,,,
+H,D53,10,combined,60,8,240.0,motor hold + motor peak + stage hold + stage peak + voltage,0,0,,,,
+H,D53,10,combined,100,8,240.0,motor hold + motor peak + stage hold + stage peak + voltage,0,0,,,,
+H,D53,12,rated inputs,15,8,192.0,motor hold + motor peak + stage hold + stage peak,0,0,,,,
+H,D53,12,rated inputs,20,8,192.0,motor hold + motor peak + stage hold + stage peak,0,0,,,,
+H,D53,12,rated inputs,40,8,192.0,motor hold + motor peak + stage hold + stage peak,0,0,,,,
+H,D53,12,rated inputs,60,8,192.0,motor hold + motor peak + stage hold + stage peak,0,0,,,,
+H,D53,12,rated inputs,100,8,192.0,motor hold + motor peak + stage hold + stage peak,0,0,,,,
+H,D53,12,combined,15,8,240.0,motor hold + motor peak + stage hold + stage peak,0,0,,,,
+H,D53,12,combined,20,8,240.0,motor hold + motor peak + stage hold + stage peak,0,0,,,,
+H,D53,12,combined,40,8,240.0,motor hold + motor peak + stage hold + stage peak,0,0,,,,
+H,D53,12,combined,60,8,240.0,motor hold + motor peak + stage hold + stage peak,0,0,,,,
+H,D53,12,combined,100,8,240.0,motor hold + motor peak + stage hold + stage peak,0,0,,,,
+H,N34,6,rated inputs,15,8,50.52631579,motor hold + motor peak + voltage,0,0,,,,
+H,N34,6,rated inputs,20,8,50.52631579,motor hold + motor peak + voltage,0,0,,,,
+H,N34,6,rated inputs,40,8,50.52631579,motor hold + motor peak + voltage,0,0,,,,
+H,N34,6,rated inputs,60,8,50.52631579,motor hold + motor peak + voltage,0,0,,,,
+H,N34,6,rated inputs,100,8,50.52631579,motor hold + motor peak + voltage,0,0,,,,
+H,N34,6,combined,15,8,63.15789474,motor hold + motor peak + stage hold + stage peak + voltage,0,0,,,,
+H,N34,6,combined,20,8,63.15789474,motor hold + motor peak + stage hold + stage peak + voltage,0,0,,,,
+H,N34,6,combined,40,8,63.15789474,motor hold + motor peak + stage hold + stage peak + voltage,0,0,,,,
+H,N34,6,combined,60,8,63.15789474,motor hold + motor peak + stage hold + stage peak + voltage,0,0,,,,
+H,N34,6,combined,100,8,63.15789474,motor hold + motor peak + stage hold + stage peak + voltage,0,0,,,,
+H,N34,9,rated inputs,15,8,50.52631579,motor hold + motor peak,3,3,11,37.40370833,30.62200957,27.26021064
+H,N34,9,rated inputs,20,8,50.52631579,motor hold + motor peak,3,3,11,37.23841013,30.62200957,28.73098956
+H,N34,9,rated inputs,40,8,50.52631579,motor hold + motor peak,3,3,11,36.99168205,30.62200957,30.14925261
+H,N34,9,rated inputs,60,8,50.52631579,motor hold + motor peak,3,3,11,36.9095214,30.62200957,30.41189521
+H,N34,9,rated inputs,100,8,50.52631579,motor hold + motor peak,3,3,11,36.84435896,30.62200957,30.54636837
+H,N34,9,combined,15,8,63.15789474,motor hold + motor peak + stage hold + stage peak,1,1,14,37.35188494,30.07518797,19.45621614
+H,N34,9,combined,20,8,63.15789474,motor hold + motor peak + stage hold + stage peak,1,1,14,37.03463362,30.07518797,24.10194386
+H,N34,9,combined,40,8,63.15789474,motor hold + motor peak + stage hold + stage peak,1,1,14,36.55987986,30.07518797,28.58185948
+H,N34,9,combined,60,8,63.15789474,motor hold + motor peak + stage hold + stage peak,1,1,14,36.40274278,30.07518797,29.41148498
+H,N34,9,combined,100,8,63.15789474,motor hold + motor peak + stage hold + stage peak,1,1,14,36.27711609,30.07518797,29.83625463
+H,N34,10,rated inputs,15,8,50.52631579,motor hold + motor peak,4,4,11,37.46565243,30.62200957,27.24691042
+H,N34,10,rated inputs,20,8,50.52631579,motor hold + motor peak,4,4,11,37.28501638,30.62200957,28.72350799
+H,N34,10,rated inputs,40,8,50.52631579,motor hold + motor peak,4,4,11,37.01494092,30.62200957,30.14738217
+H,N34,10,rated inputs,60,8,50.52631579,motor hold + motor peak,4,4,11,36.9250955,30.62200957,30.41106389
+H,N34,10,rated inputs,100,8,50.52631579,motor hold + motor peak,4,4,11,36.85369412,30.62200957,30.5460691
+H,N34,10,combined,15,8,63.15789474,motor hold + motor peak + stage hold + stage peak,2,2,14,37.49642553,30.07518797,19.31577509
+H,N34,10,combined,20,8,63.15789474,motor hold + motor peak + stage hold + stage peak,2,2,14,37.14366926,30.07518797,24.02294125
+H,N34,10,combined,40,8,63.15789474,motor hold + motor peak + stage hold + stage peak,2,2,14,36.61461811,30.07518797,28.56210773
+H,N34,10,combined,60,8,63.15789474,motor hold + motor peak + stage hold + stage peak,2,2,14,36.43920148,30.07518797,29.40270634
+H,N34,10,combined,100,8,63.15789474,motor hold + motor peak + stage hold + stage peak,2,2,14,36.29908415,30.07518797,29.8330943
+H,N34,12,rated inputs,15,8,50.52631579,motor hold + motor peak,5,5,11,37.55863119,30.62200957,27.22958389
+H,N34,12,rated inputs,20,8,50.52631579,motor hold + motor peak,5,5,11,37.35496147,30.62200957,28.71376155
+H,N34,12,rated inputs,40,8,50.52631579,motor hold + motor peak,5,5,11,37.04983811,30.62200957,30.1449455
+H,N34,12,rated inputs,60,8,50.52631579,motor hold + motor peak,5,5,11,36.94846316,30.62200957,30.40998092
+H,N34,12,rated inputs,100,8,50.52631579,motor hold + motor peak,5,5,11,36.8676992,30.62200957,30.54567923
+H,N34,12,combined,15,8,63.15789474,motor hold + motor peak + stage hold + stage peak,3,3,14,37.71512447,30.07518797,19.13282882
+H,N34,12,combined,20,8,63.15789474,motor hold + motor peak + stage hold + stage peak,3,3,14,37.30740353,30.07518797,23.92002804
+H,N34,12,combined,40,8,63.15789474,motor hold + motor peak + stage hold + stage peak,3,3,14,36.6967613,30.07518797,28.536378
+H,N34,12,combined,60,8,63.15789474,motor hold + motor peak + stage hold + stage peak,3,3,14,36.4939054,30.07518797,29.39127078
+H,N34,12,combined,100,8,63.15789474,motor hold + motor peak + stage hold + stage peak,3,3,14,36.33204362,30.07518797,29.82897748
+H,BW,6,rated inputs,15,1,36.34069401,motor hold + motor peak + voltage + speed above rated,0,0,,,,
+H,BW,6,rated inputs,20,1,36.34069401,motor hold + motor peak + voltage + speed above rated,0,0,,,,
+H,BW,6,rated inputs,40,1,36.34069401,motor hold + motor peak + voltage + speed above rated,0,0,,,,
+H,BW,6,rated inputs,60,1,36.34069401,motor hold + motor peak + voltage + speed above rated,0,0,,,,
+H,BW,6,rated inputs,100,1,36.34069401,motor hold + motor peak + voltage + speed above rated,0,0,,,,
+H,BW,6,combined,15,1,40.3785489,motor hold + motor peak + voltage + speed above rated,0,0,,,,
+H,BW,6,combined,20,1,40.3785489,motor hold + motor peak + voltage + speed above rated,0,0,,,,
+H,BW,6,combined,40,1,40.3785489,motor hold + motor peak + voltage + speed above rated,0,0,,,,
+H,BW,6,combined,60,1,40.3785489,motor hold + motor peak + voltage + speed above rated,0,0,,,,
+H,BW,6,combined,100,1,40.3785489,motor hold + motor peak + voltage + speed above rated,0,0,,,,
+H,BW,9,rated inputs,15,1,36.34069401,motor hold + motor peak + voltage + speed above rated,0,0,,,,
+H,BW,9,rated inputs,20,1,36.34069401,motor hold + motor peak + voltage + speed above rated,0,0,,,,
+H,BW,9,rated inputs,40,1,36.34069401,motor hold + motor peak + voltage + speed above rated,0,0,,,,
+H,BW,9,rated inputs,60,1,36.34069401,motor hold + motor peak + voltage + speed above rated,0,0,,,,
+H,BW,9,rated inputs,100,1,36.34069401,motor hold + motor peak + voltage + speed above rated,0,0,,,,
+H,BW,9,combined,15,1,40.3785489,motor hold + motor peak + voltage + speed above rated,0,0,,,,
+H,BW,9,combined,20,1,40.3785489,motor hold + motor peak + voltage + speed above rated,0,0,,,,
+H,BW,9,combined,40,1,40.3785489,motor hold + motor peak + voltage + speed above rated,0,0,,,,
+H,BW,9,combined,60,1,40.3785489,motor hold + motor peak + voltage + speed above rated,0,0,,,,
+H,BW,9,combined,100,1,40.3785489,motor hold + motor peak + voltage + speed above rated,0,0,,,,
+H,BW,10,rated inputs,15,1,36.34069401,motor hold + motor peak + voltage + speed above rated,0,0,,,,
+H,BW,10,rated inputs,20,1,36.34069401,motor hold + motor peak + voltage + speed above rated,0,0,,,,
+H,BW,10,rated inputs,40,1,36.34069401,motor hold + motor peak + voltage + speed above rated,0,0,,,,
+H,BW,10,rated inputs,60,1,36.34069401,motor hold + motor peak + voltage + speed above rated,0,0,,,,
+H,BW,10,rated inputs,100,1,36.34069401,motor hold + motor peak + voltage + speed above rated,0,0,,,,
+H,BW,10,combined,15,1,40.3785489,motor hold + motor peak + voltage + speed above rated,0,0,,,,
+H,BW,10,combined,20,1,40.3785489,motor hold + motor peak + voltage + speed above rated,0,0,,,,
+H,BW,10,combined,40,1,40.3785489,motor hold + motor peak + voltage + speed above rated,0,0,,,,
+H,BW,10,combined,60,1,40.3785489,motor hold + motor peak + voltage + speed above rated,0,0,,,,
+H,BW,10,combined,100,1,40.3785489,motor hold + motor peak + voltage + speed above rated,0,0,,,,
+H,BW,12,rated inputs,15,1,36.34069401,motor hold + motor peak + voltage + speed above rated,0,0,,,,
+H,BW,12,rated inputs,20,1,36.34069401,motor hold + motor peak + voltage + speed above rated,0,0,,,,
+H,BW,12,rated inputs,40,1,36.34069401,motor hold + motor peak + voltage + speed above rated,0,0,,,,
+H,BW,12,rated inputs,60,1,36.34069401,motor hold + motor peak + voltage + speed above rated,0,0,,,,
+H,BW,12,rated inputs,100,1,36.34069401,motor hold + motor peak + voltage + speed above rated,0,0,,,,
+H,BW,12,combined,15,1,40.3785489,motor hold + motor peak + voltage + speed above rated,0,0,,,,
+H,BW,12,combined,20,1,40.3785489,motor hold + motor peak + voltage + speed above rated,0,0,,,,
+H,BW,12,combined,40,1,40.3785489,motor hold + motor peak + voltage + speed above rated,0,0,,,,
+H,BW,12,combined,60,1,40.3785489,motor hold + motor peak + voltage + speed above rated,0,0,,,,
+H,BW,12,combined,100,1,40.3785489,motor hold + motor peak + voltage + speed above rated,0,0,,,,
+P,M83,6,rated inputs,15,10,1.20481928,,11,11,4,3.8891369,3.01204819,-3.10053105
+P,M83,6,rated inputs,20,10,1.20481928,,11,11,4,3.66741092,3.01204819,-0.42669364
+P,M83,6,rated inputs,40,10,1.20481928,,11,11,4,3.33788734,3.01204819,2.15226243
+P,M83,6,rated inputs,60,10,1.20481928,,11,11,4,3.2288646,3.01204819,2.62991293
+P,M83,6,rated inputs,100,10,1.20481928,,11,11,4,3.14194132,3.01204819,2.87447798
+P,M83,6,combined,15,10,1.56180277,,11,11,4,5.55833401,3.90450692,-18.61603335
+P,M83,6,combined,20,10,1.56180277,,11,11,4,5.13460568,3.90450692,-8.77122085
+P,M83,6,combined,40,10,1.56180277,,11,11,4,4.5118264,3.90450692,0.73366264
+P,M83,6,combined,60,10,1.56180277,,11,11,4,4.30766472,3.90450692,2.4950853
+P,M83,6,combined,100,10,1.56180277,,11,11,4,4.14557432,3.90450692,3.3970861
+P,M83,9,rated inputs,15,10,1.20481928,,11,11,4,3.89900854,3.01204819,-3.10326701
+P,M83,9,rated inputs,20,10,1.20481928,,11,11,4,3.67473127,3.01204819,-0.42823289
+P,M83,9,rated inputs,40,10,1.20481928,,11,11,4,3.34148559,3.01204819,2.15187755
+P,M83,9,rated inputs,60,10,1.20481928,,11,11,4,3.23124978,3.01204819,2.62974187
+P,M83,9,rated inputs,100,10,1.20481928,,11,11,4,3.1433659,3.01204819,2.87441639
+P,M83,9,combined,15,10,1.56180277,,11,11,4,5.57803094,3.90450692,-18.62427375
+P,M83,9,combined,20,10,1.56180277,,11,11,4,5.14900552,3.90450692,-8.77586024
+P,M83,9,combined,40,10,1.56180277,,11,11,4,4.51875237,3.90450692,0.73250179
+P,M83,9,combined,60,10,1.56180277,,11,11,4,4.31222217,3.90450692,2.49456928
+P,M83,9,combined,100,10,1.56180277,,11,11,4,4.14828028,3.90450692,3.39690032
+P,M83,10,rated inputs,15,10,1.20481928,,11,11,4,3.90098368,3.01204819,-3.10368287
+P,M83,10,rated inputs,20,10,1.20481928,,11,11,4,3.6761958,3.01204819,-0.42846685
+P,M83,10,rated inputs,40,10,1.20481928,,11,11,4,3.34220535,3.01204819,2.15181905
+P,M83,10,rated inputs,60,10,1.20481928,,11,11,4,3.23172687,3.01204819,2.62971587
+P,M83,10,rated inputs,100,10,1.20481928,,11,11,4,3.14365084,3.01204819,2.87440703
+P,M83,10,combined,15,10,1.56180277,,11,11,4,5.58197407,3.90450692,-18.6255263
+P,M83,10,combined,20,10,1.56180277,,11,11,4,5.15188754,3.90450692,-8.77656542
+P,M83,10,combined,40,10,1.56180277,,11,11,4,4.52013806,3.90450692,0.73232534
+P,M83,10,combined,60,10,1.56180277,,11,11,4,4.31313388,3.90450692,2.49449085
+P,M83,10,combined,100,10,1.56180277,,11,11,4,4.14882155,3.90450692,3.39687208
+P,M83,12,rated inputs,15,10,1.20481928,,11,11,4,3.9039469,3.01204819,-3.1042246
+P,M83,12,rated inputs,20,10,1.20481928,,11,11,4,3.67839287,3.01204819,-0.42877163
+P,M83,12,rated inputs,40,10,1.20481928,,11,11,4,3.34328507,3.01204819,2.15174284
+P,M83,12,rated inputs,60,10,1.20481928,,11,11,4,3.23244253,3.01204819,2.62968199
+P,M83,12,rated inputs,100,10,1.20481928,,11,11,4,3.14407825,3.01204819,2.87439484
+P,M83,12,combined,15,10,1.56180277,,11,11,4,5.58789111,3.90450692,-18.6271579
+P,M83,12,combined,20,10,1.56180277,,11,11,4,5.15621186,3.90450692,-8.77748402
+P,M83,12,combined,40,10,1.56180277,,11,11,4,4.5222169,3.90450692,0.73209549
+P,M83,12,combined,60,10,1.56180277,,11,11,4,4.31450157,3.90450692,2.49438868
+P,M83,12,combined,100,10,1.56180277,,11,11,4,4.1496335,3.90450692,3.3968353
+P,D63,6,rated inputs,15,10,1.81818182,,11,11,4,4.88109393,4.54545455,3.50494948
+P,D63,6,rated inputs,20,10,1.81818182,,11,11,4,4.79658845,4.54545455,3.96014261
+P,D63,6,rated inputs,40,10,1.81818182,,11,11,4,4.6705745,4.54545455,4.39911985
+P,D63,6,rated inputs,60,10,1.81818182,,11,11,4,4.62876847,4.54545455,4.48041635
+P,D63,6,rated inputs,100,10,1.81818182,,11,11,4,4.59539519,4.54545455,4.52204069
+P,D63,6,combined,15,10,2.35690236,,10,10,6,4.69210284,3.92817059,-1.93551994
+P,D63,6,combined,20,10,2.35690236,,10,10,6,4.49809072,3.92817059,0.62901298
+P,D63,6,combined,40,10,2.35690236,,10,10,6,4.21085406,3.92817059,3.10318061
+P,D63,6,combined,60,10,2.35690236,,10,10,6,4.11611954,3.92817059,3.56149186
+P,D63,6,combined,100,10,2.35690236,,10,10,6,4.04069659,3.92817059,3.79616321
+P,D63,9,rated inputs,15,10,1.81818182,,11,11,4,4.88457069,4.54545455,3.50474319
+P,D63,9,rated inputs,20,10,1.81818182,,11,11,4,4.79917726,4.54545455,3.96002656
+P,D63,9,rated inputs,40,10,1.81818182,,11,11,4,4.67185492,4.54545455,4.39909083
+P,D63,9,rated inputs,60,10,1.81818182,,11,11,4,4.62961899,4.54545455,4.48040345
+P,D63,9,rated inputs,100,10,1.81818182,,11,11,4,4.59590402,4.54545455,4.52203605
+P,D63,9,combined,15,10,2.35690236,,10,10,6,4.70225959,3.92817059,-1.93764289
+P,D63,9,combined,20,10,2.35690236,,10,10,6,4.50558468,3.92817059,0.6278184
+P,D63,9,combined,40,10,2.35690236,,10,10,6,4.21450955,3.92817059,3.10288186
+P,D63,9,combined,60,10,2.35690236,,10,10,6,4.11853641,3.92817059,3.56135908
+P,D63,9,combined,100,10,2.35690236,,10,10,6,4.0421371,3.92817059,3.7961154
+P,D63,10,rated inputs,15,10,1.81818182,,11,11,4,4.88526621,4.54545455,3.50471183
+P,D63,10,rated inputs,20,10,1.81818182,,11,11,4,4.79969512,4.54545455,3.96000892
+P,D63,10,rated inputs,40,10,1.81818182,,11,11,4,4.67211102,4.54545455,4.39908642
+P,D63,10,rated inputs,60,10,1.81818182,,11,11,4,4.6297891,4.54545455,4.48040149
+P,D63,10,rated inputs,100,10,1.81818182,,11,11,4,4.59600579,4.54545455,4.52203535
+P,D63,10,combined,15,10,2.35690236,,10,10,6,4.70429233,3.92817059,-1.93796557
+P,D63,10,combined,20,10,2.35690236,,10,10,6,4.50708425,3.92817059,0.62763682
+P,D63,10,combined,40,10,2.35690236,,10,10,6,4.21524083,3.92817059,3.10283645
+P,D63,10,combined,60,10,2.35690236,,10,10,6,4.11901987,3.92817059,3.56133889
+P,D63,10,combined,100,10,2.35690236,,10,10,6,4.04242524,3.92817059,3.79610814
+P,D63,12,rated inputs,15,10,1.81818182,,11,11,4,4.8863096,4.54545455,3.50467098
+P,D63,12,rated inputs,20,10,1.81818182,,11,11,4,4.80047196,4.54545455,3.95998594
+P,D63,12,rated inputs,40,10,1.81818182,,11,11,4,4.67249519,4.54545455,4.39908068
+P,D63,12,rated inputs,60,10,1.81818182,,11,11,4,4.63004428,4.54545455,4.48039894
+P,D63,12,rated inputs,100,10,1.81818182,,11,11,4,4.59615844,4.54545455,4.52203443
+P,D63,12,combined,15,10,2.35690236,,10,10,6,4.70734232,3.92817059,-1.93838592
+P,D63,12,combined,20,10,2.35690236,,10,10,6,4.50933408,3.92817059,0.62740029
+P,D63,12,combined,40,10,2.35690236,,10,10,6,4.21633788,3.92817059,3.10277729
+P,D63,12,combined,60,10,2.35690236,,10,10,6,4.11974511,3.92817059,3.5613126
+P,D63,12,combined,100,10,2.35690236,,10,10,6,4.04285746,3.92817059,3.79609867
+P,D50,6,rated inputs,15,10,3.22580645,,9,9,8,4.55270891,4.03225806,1.38843905
+P,D50,6,rated inputs,20,10,3.22580645,,9,9,8,4.42122288,4.03225806,2.54495091
+P,D50,6,rated inputs,40,10,3.22580645,,9,9,8,4.22570951,4.03225806,3.66039295
+P,D50,6,rated inputs,60,10,3.22580645,,9,9,8,4.16099643,4.03225806,3.86698152
+P,D50,6,rated inputs,100,10,3.22580645,,9,9,8,4.109391,4.03225806,3.97275793
+P,D50,6,combined,15,10,4.18160096,,8,8,9,5.76579279,4.64622328,-6.50461055
+P,D50,6,combined,20,10,4.18160096,,8,8,9,5.47931497,4.64622328,-1.62967857
+P,D50,6,combined,40,10,4.18160096,,8,8,9,5.05781313,4.64622328,3.07638927
+P,D50,6,combined,60,10,4.18160096,,8,8,9,4.91951251,4.64622328,3.94844857
+P,D50,6,combined,100,10,4.18160096,,8,8,9,4.80966637,4.64622328,4.39501135
+P,D50,9,rated inputs,15,10,3.22580645,,9,9,8,4.55832546,4.03225806,1.38777505
+P,D50,9,rated inputs,20,10,3.22580645,,9,9,8,4.42539033,4.03225806,2.54457735
+P,D50,9,rated inputs,40,10,3.22580645,,9,9,8,4.22775981,4.03225806,3.66029954
+P,D50,9,rated inputs,60,10,3.22580645,,9,9,8,4.16235592,4.03225806,3.86694001
+P,D50,9,rated inputs,100,10,3.22580645,,9,9,8,4.11020317,4.03225806,3.97274298
+P,D50,9,combined,15,10,4.18160096,,8,8,9,5.78047859,4.64622328,-6.50749612
+P,D50,9,combined,20,10,4.18160096,,8,8,9,5.49006479,4.64622328,-1.63130302
+P,D50,9,combined,40,10,4.18160096,,8,8,9,5.06299341,4.64622328,3.07598284
+P,D50,9,combined,60,10,4.18160096,,8,8,9,4.92292344,4.64622328,3.94826791
+P,D50,9,combined,100,10,4.18160096,,8,8,9,4.81169264,4.64622328,4.39494631
+P,D50,10,rated inputs,15,10,3.22580645,,9,9,8,4.55944918,4.03225806,1.38767412
+P,D50,10,rated inputs,20,10,3.22580645,,9,9,8,4.42622405,4.03225806,2.54452057
+P,D50,10,rated inputs,40,10,3.22580645,,9,9,8,4.22816993,4.03225806,3.66028535
+P,D50,10,rated inputs,60,10,3.22580645,,9,9,8,4.16262784,4.03225806,3.8669337
+P,D50,10,rated inputs,100,10,3.22580645,,9,9,8,4.11036561,4.03225806,3.97274071
+P,D50,10,combined,15,10,4.18160096,,8,8,9,5.78341868,4.64622328,-6.50793473
+P,D50,10,combined,20,10,4.18160096,,8,8,9,5.49221636,4.64622328,-1.63154994
+P,D50,10,combined,40,10,4.18160096,,8,8,9,5.06402985,4.64622328,3.07592106
+P,D50,10,combined,60,10,4.18160096,,8,8,9,4.9236058,4.64622328,3.94824045
+P,D50,10,combined,100,10,4.18160096,,8,8,9,4.81209796,4.64622328,4.39493642
+P,D50,12,rated inputs,15,10,3.22580645,,9,9,8,4.56113503,4.03225806,1.38754265
+P,D50,12,rated inputs,20,10,3.22580645,,9,9,8,4.42747478,4.03225806,2.5444466
+P,D50,12,rated inputs,40,10,3.22580645,,9,9,8,4.22878514,4.03225806,3.66026685
+P,D50,12,rated inputs,60,10,3.22580645,,9,9,8,4.16303574,4.03225806,3.86692548
+P,D50,12,rated inputs,100,10,3.22580645,,9,9,8,4.11060928,4.03225806,3.97273775
+P,D50,12,combined,15,10,4.18160096,,8,8,9,5.78783064,4.64622328,-6.50850607
+P,D50,12,combined,20,10,4.18160096,,8,8,9,5.49544472,4.64622328,-1.63187158
+P,D50,12,combined,40,10,4.18160096,,8,8,9,5.06558475,4.64622328,3.07584059
+P,D50,12,combined,60,10,4.18160096,,8,8,9,4.92462944,4.64622328,3.94820468
+P,D50,12,combined,100,10,4.18160096,,8,8,9,4.81270597,4.64622328,4.39492355
+P,D53,6,rated inputs,15,10,4.0,,9,9,8,5.33863525,5.0,4.00841156
+P,D53,6,rated inputs,20,10,4.0,,9,9,8,5.25338086,5.0,4.4422053
+P,D53,6,rated inputs,40,10,4.0,,9,9,8,5.12624357,5.0,4.86054501
+P,D53,6,rated inputs,60,10,4.0,,9,9,8,5.08406305,5.0,4.93801948
+P,D53,6,rated inputs,100,10,4.0,,9,9,8,5.05039015,5.0,4.97768692
+P,D53,6,combined,15,10,5.18518519,stage hold + stage peak,6,6,11,5.46766236,4.71380471,-0.37489812
+P,D53,6,combined,20,10,5.18518519,stage hold + stage peak,6,6,11,5.27620817,4.71380471,1.85069622
+P,D53,6,combined,40,10,5.18518519,stage hold + stage peak,6,6,11,4.99276624,4.71380471,3.9978556
+P,D53,6,combined,60,10,5.18518519,stage hold + stage peak,6,6,11,4.89928058,4.71380471,4.39559095
+P,D53,6,combined,100,10,5.18518519,stage hold + stage peak,6,6,11,4.82485082,4.71380471,4.59924515
+P,D53,9,rated inputs,15,10,4.0,,9,9,8,5.34204935,5.0,4.00825086
+P,D53,9,rated inputs,20,10,4.0,,9,9,8,5.25592324,5.0,4.4421149
+P,D53,9,rated inputs,40,10,4.0,,9,9,8,5.1275012,5.0,4.86052241
+P,D53,9,rated inputs,60,10,4.0,,9,9,8,5.08489847,5.0,4.93800944
+P,D53,9,rated inputs,100,10,4.0,,9,9,8,5.05088996,5.0,4.9776833
+P,D53,9,combined,15,10,5.18518519,stage hold + stage peak,6,6,11,5.47713545,4.71380471,-0.37617299
+P,D53,9,combined,20,10,5.18518519,stage hold + stage peak,6,6,11,5.2832069,4.71380471,1.84997886
+P,D53,9,combined,40,10,5.18518519,stage hold + stage peak,6,6,11,4.99618092,4.71380471,3.99767619
+P,D53,9,combined,60,10,5.18518519,stage hold + stage peak,6,6,11,4.90153841,4.71380471,4.39551121
+P,D53,9,combined,100,10,5.18518519,stage hold + stage peak,6,6,11,4.82619663,4.71380471,4.59921644
+P,D53,10,rated inputs,15,10,4.0,,9,9,8,5.34273232,5.0,4.00822644
+P,D53,10,rated inputs,20,10,4.0,,9,9,8,5.25643181,5.0,4.44210116
+P,D53,10,rated inputs,40,10,4.0,,9,9,8,5.12775275,5.0,4.86051897
+P,D53,10,rated inputs,60,10,4.0,,9,9,8,5.08506556,5.0,4.93800791
+P,D53,10,rated inputs,100,10,4.0,,9,9,8,5.05098992,5.0,4.97768275
+P,D53,10,combined,15,10,5.18518519,stage hold + stage peak,6,6,11,5.4790335,4.71380471,-0.37636676
+P,D53,10,combined,20,10,5.18518519,stage hold + stage peak,6,6,11,5.28460733,4.71380471,1.84986982
+P,D53,10,combined,40,10,5.18518519,stage hold + stage peak,6,6,11,4.99686403,4.71380471,3.99764892
+P,D53,10,combined,60,10,5.18518519,stage hold + stage peak,6,6,11,4.90199005,4.71380471,4.39549909
+P,D53,10,combined,100,10,5.18518519,stage hold + stage peak,6,6,11,4.82646582,4.71380471,4.59921208
+P,D53,12,rated inputs,15,10,4.0,,9,9,8,5.34375689,5.0,4.00819462
+P,D53,12,rated inputs,20,10,4.0,,9,9,8,5.25719471,5.0,4.44208326
+P,D53,12,rated inputs,40,10,4.0,,9,9,8,5.12813008,5.0,4.8605145
+P,D53,12,rated inputs,60,10,4.0,,9,9,8,5.08531621,5.0,4.93800592
+P,D53,12,rated inputs,100,10,4.0,,9,9,8,5.05113988,5.0,4.97768204
+P,D53,12,combined,15,10,5.18518519,stage hold + stage peak,6,6,11,5.48188135,4.71380471,-0.37661919
+P,D53,12,combined,20,10,5.18518519,stage hold + stage peak,6,6,11,5.2867084,4.71380471,1.84972778
+P,D53,12,combined,40,10,5.18518519,stage hold + stage peak,6,6,11,4.99788879,4.71380471,3.9976134
+P,D53,12,combined,60,10,5.18518519,stage hold + stage peak,6,6,11,4.90266756,4.71380471,4.3954833
+P,D53,12,combined,100,10,5.18518519,stage hold + stage peak,6,6,11,4.82686962,4.71380471,4.59920639
+P,N34,6,rated inputs,15,10,1.05263158,,11,11,4,2.708863,2.63157895,2.55392113
+P,N34,6,rated inputs,20,10,1.05263158,,11,11,4,2.68950852,2.63157895,2.58789629
+P,N34,6,rated inputs,40,10,1.05263158,,11,11,4,2.66051863,2.63157895,2.62065825
+P,N34,6,rated inputs,60,10,1.05263158,,11,11,4,2.65086649,2.63157895,2.6267253
+P,N34,6,rated inputs,100,10,1.05263158,,11,11,4,2.6431488,2.63157895,2.62983163
+P,N34,6,combined,15,10,1.36452242,,11,11,4,3.56414844,3.41130604,3.11969175
+P,N34,6,combined,20,10,1.36452242,,11,11,4,3.5257849,3.41130604,3.24727039
+P,N34,6,combined,40,10,1.36452242,,11,11,4,3.46843071,3.41130604,3.3702965
+P,N34,6,combined,60,10,1.36452242,,11,11,4,3.44936364,3.41130604,3.39307953
+P,N34,6,combined,100,10,1.36452242,,11,11,4,3.43412835,3.41130604,3.40474449
+P,N34,9,rated inputs,15,10,1.05263158,,11,11,4,2.70995803,2.63157895,2.5538759
+P,N34,9,rated inputs,20,10,1.05263158,,11,11,4,2.69032835,2.63157895,2.58787086
+P,N34,9,rated inputs,40,10,1.05263158,,11,11,4,2.66092747,2.63157895,2.62065189
+P,N34,9,rated inputs,60,10,1.05263158,,11,11,4,2.65113881,2.63157895,2.62672248
+P,N34,9,rated inputs,100,10,1.05263158,,11,11,4,2.64331207,2.63157895,2.62983062
+P,N34,9,combined,15,10,1.36452242,,11,11,4,3.56652086,3.41130604,3.11955196
+P,N34,9,combined,20,10,1.36452242,,11,11,4,3.52755689,3.41130604,3.24719176
+P,N34,9,combined,40,10,1.36452242,,11,11,4,3.46931123,3.41130604,3.37027684
+P,N34,9,combined,60,10,1.36452242,,11,11,4,3.44994944,3.41130604,3.39307079
+P,N34,9,combined,100,10,1.36452242,,11,11,4,3.43447925,3.41130604,3.40474134
+P,N34,10,rated inputs,15,10,1.05263158,,11,11,4,2.71017705,2.63157895,2.55386903
+P,N34,10,rated inputs,20,10,1.05263158,,11,11,4,2.69049233,2.63157895,2.58786699
+P,N34,10,rated inputs,40,10,1.05263158,,11,11,4,2.66100924,2.63157895,2.62065093
+P,N34,10,rated inputs,60,10,1.05263158,,11,11,4,2.65119327,2.63157895,2.62672205
+P,N34,10,rated inputs,100,10,1.05263158,,11,11,4,2.64334473,2.63157895,2.62983046
+P,N34,10,combined,15,10,1.36452242,,11,11,4,3.56699545,3.41130604,3.11953072
+P,N34,10,combined,20,10,1.36452242,,11,11,4,3.52791135,3.41130604,3.24717981
+P,N34,10,combined,40,10,1.36452242,,11,11,4,3.46948735,3.41130604,3.37027385
+P,N34,10,combined,60,10,1.36452242,,11,11,4,3.45006661,3.41130604,3.39306946
+P,N34,10,combined,100,10,1.36452242,,11,11,4,3.43454943,3.41130604,3.40474086
+P,N34,12,rated inputs,15,10,1.05263158,,11,11,4,2.7105056,2.63157895,2.55386007
+P,N34,12,rated inputs,20,10,1.05263158,,11,11,4,2.6907383,2.63157895,2.58786195
+P,N34,12,rated inputs,40,10,1.05263158,,11,11,4,2.66113189,2.63157895,2.62064967
+P,N34,12,rated inputs,60,10,1.05263158,,11,11,4,2.65127497,2.63157895,2.62672149
+P,N34,12,rated inputs,100,10,1.05263158,,11,11,4,2.64339371,2.63157895,2.62983026
+P,N34,12,combined,15,10,1.36452242,,11,11,4,3.56770738,3.41130604,3.11950304
+P,N34,12,combined,20,10,1.36452242,,11,11,4,3.52844306,3.41130604,3.24716424
+P,N34,12,combined,40,10,1.36452242,,11,11,4,3.46975153,3.41130604,3.37026996
+P,N34,12,combined,60,10,1.36452242,,11,11,4,3.45024236,3.41130604,3.39306773
+P,N34,12,combined,100,10,1.36452242,,11,11,4,3.43465471,3.41130604,3.40474024
+P,BW,6,rated inputs,15,1,0.7360673,,1,1,1,0.75229723,0.7360673,0.71962087
+P,BW,6,rated inputs,20,1,0.7360673,,1,1,1,0.74823356,0.7360673,0.72681615
+P,BW,6,rated inputs,40,1,0.7360673,,1,1,1,0.74214579,0.7360673,0.7337545
+P,BW,6,rated inputs,60,1,0.7360673,,1,1,1,0.74011859,0.7360673,0.73503939
+P,BW,6,rated inputs,100,1,0.7360673,,1,1,1,0.73849758,0.7360673,0.73569725
+P,BW,6,combined,15,1,0.81785255,,1,1,1,0.84932283,0.81785255,0.75485964
+P,BW,6,combined,20,1,0.81785255,,1,1,1,0.84142754,0.81785255,0.78241841
+P,BW,6,combined,40,1,0.81785255,,1,1,1,0.82961922,0.81785255,0.80899387
+P,BW,6,combined,60,1,0.81785255,,1,1,1,0.82569237,0.81785255,0.81391535
+P,BW,6,combined,100,1,0.81785255,,1,1,1,0.82255422,0.81785255,0.81643516
+P,BW,9,rated inputs,15,1,0.7360673,,1,1,1,0.75298301,0.7360673,0.71956032
+P,BW,9,rated inputs,20,1,0.7360673,,1,1,1,0.74874704,0.7360673,0.72678209
+P,BW,9,rated inputs,40,1,0.7360673,,1,1,1,0.74240188,0.7360673,0.73374599
+P,BW,9,rated inputs,60,1,0.7360673,,1,1,1,0.74028918,0.7360673,0.7350356
+P,BW,9,rated inputs,100,1,0.7360673,,1,1,1,0.73859986,0.7360673,0.73569589
+P,BW,9,combined,15,1,0.81785255,,1,1,1,0.85076373,0.81785255,0.75466946
+P,BW,9,combined,20,1,0.81785255,,1,1,1,0.84250394,0.81785255,0.78231143
+P,BW,9,combined,40,1,0.81785255,,1,1,1,0.83015423,0.81785255,0.80896712
+P,BW,9,combined,60,1,0.81785255,,1,1,1,0.82604833,0.81785255,0.81390346
+P,BW,9,combined,100,1,0.81785255,,1,1,1,0.82276745,0.81785255,0.81643088
+P,BW,10,rated inputs,15,1,0.7360673,,1,1,1,0.7531202,0.7360673,0.71955112
+P,BW,10,rated inputs,20,1,0.7360673,,1,1,1,0.74884975,0.7360673,0.72677692
+P,BW,10,rated inputs,40,1,0.7360673,,1,1,1,0.74245311,0.7360673,0.7337447
+P,BW,10,rated inputs,60,1,0.7360673,,1,1,1,0.7403233,0.7360673,0.73503503
+P,BW,10,rated inputs,100,1,0.7360673,,1,1,1,0.73862032,0.7360673,0.73569568
+P,BW,10,combined,15,1,0.81785255,,1,1,1,0.85105208,0.81785255,0.75464055
+P,BW,10,combined,20,1,0.81785255,,1,1,1,0.84271932,0.81785255,0.78229517
+P,BW,10,combined,40,1,0.81785255,,1,1,1,0.83026126,0.81785255,0.80896306
+P,BW,10,combined,60,1,0.81785255,,1,1,1,0.82611953,0.81785255,0.81390165
+P,BW,10,combined,100,1,0.81785255,,1,1,1,0.82281011,0.81785255,0.81643023
+P,BW,12,rated inputs,15,1,0.7360673,,1,1,1,0.753326,0.7360673,0.71953913
+P,BW,12,rated inputs,20,1,0.7360673,,1,1,1,0.74900383,0.7360673,0.72677017
+P,BW,12,rated inputs,40,1,0.7360673,,1,1,1,0.74252994,0.7360673,0.73374301
+P,BW,12,rated inputs,60,1,0.7360673,,1,1,1,0.74037448,0.7360673,0.73503428
+P,BW,12,rated inputs,100,1,0.7360673,,1,1,1,0.73865101,0.7360673,0.73569541
+P,BW,12,combined,15,1,0.81785255,,1,1,1,0.85148471,0.81785255,0.75460289
+P,BW,12,combined,20,1,0.81785255,,1,1,1,0.84304245,0.81785255,0.78227399
+P,BW,12,combined,40,1,0.81785255,,1,1,1,0.83042181,0.81785255,0.80895776
+P,BW,12,combined,60,1,0.81785255,,1,1,1,0.82622635,0.81785255,0.8138993
+P,BW,12,combined,100,1,0.81785255,,1,1,1,0.82287409,0.81785255,0.81642938
+arm,M83,6,rated inputs,15,8,18.07228916,,10,10,6,27.53683415,20.08032129,-5.15790534
+arm,M83,6,rated inputs,20,8,18.07228916,,10,10,6,26.66803378,20.08032129,5.88220151
+arm,M83,6,rated inputs,40,8,18.07228916,,10,10,6,25.3752143,20.08032129,16.5304014
+arm,M83,6,rated inputs,60,8,18.07228916,,10,10,6,24.94727376,20.08032129,18.50254701
+arm,M83,6,rated inputs,100,8,18.07228916,,10,10,6,24.60626351,20.08032129,19.51231663
+arm,M83,6,combined,15,8,22.94893861,,9,9,8,30.30503071,19.12411551,-96.34753276
+arm,M83,6,combined,20,8,22.94893861,,9,9,8,28.43260057,19.12411551,-45.86810634
+arm,M83,6,combined,40,8,22.94893861,,9,9,8,25.66298651,19.12411551,2.86654756
+arm,M83,6,combined,60,8,22.94893861,,9,9,8,24.75089072,19.12411551,11.89774637
+arm,M83,6,combined,100,8,22.94893861,,9,9,8,24.0270022,19.12411551,16.52247821
+arm,M83,9,rated inputs,15,8,18.07228916,,10,10,6,27.73391433,20.08032129,-5.29685178
+arm,M83,9,rated inputs,20,8,18.07228916,,10,10,6,26.81445912,20.08032129,5.80402835
+arm,M83,9,rated inputs,40,8,18.07228916,,10,10,6,25.44806448,20.08032129,16.5108543
+arm,M83,9,rated inputs,60,8,18.07228916,,10,10,6,24.9956042,20.08032129,18.4938591
+arm,M83,9,rated inputs,100,8,18.07228916,,10,10,6,24.63528272,20.08032129,19.50918893
+arm,M83,9,combined,15,8,22.94893861,,9,9,8,30.83406357,19.12411551,-97.36336549
+arm,M83,9,combined,20,8,22.94893861,,9,9,8,28.82127762,19.12411551,-46.44004962
+arm,M83,9,combined,40,8,22.94893861,,9,9,8,25.85135076,19.12411551,2.72343204
+arm,M83,9,combined,60,8,22.94893861,,9,9,8,24.87640669,19.12411551,11.8341288
+arm,M83,9,combined,100,8,22.94893861,,9,9,8,24.10160631,19.12411551,16.49957391
+arm,M83,10,rated inputs,15,8,18.07228916,,10,10,6,27.77340357,20.08032129,-5.31797201
+arm,M83,10,rated inputs,20,8,18.07228916,,10,10,6,26.84378499,20.08032129,5.79214581
+arm,M83,10,rated inputs,40,8,18.07228916,,10,10,6,25.46264473,20.08032129,16.50788308
+arm,M83,10,rated inputs,60,8,18.07228916,,10,10,6,25.00531857,20.08032129,18.49253851
+arm,M83,10,rated inputs,100,8,18.07228916,,10,10,6,24.6410882,20.08032129,19.5087135
+arm,M83,10,combined,15,8,22.94893861,,9,9,8,30.94039797,19.12411551,-97.51777187
+arm,M83,10,combined,20,8,22.94893861,,9,9,8,28.89930407,19.12411551,-46.52698514
+arm,M83,10,combined,40,8,22.94893861,,9,9,8,25.88909421,19.12411551,2.70167838
+arm,M83,10,combined,60,8,22.94893861,,9,9,8,24.90154142,19.12411551,11.82445888
+arm,M83,10,combined,100,8,22.94893861,,9,9,8,24.11661749,19.12411551,16.49609244
+arm,M83,12,rated inputs,15,8,18.07228916,,10,10,6,27.83268325,20.08032129,-5.34548422
+arm,M83,12,rated inputs,20,8,18.07228916,,10,10,6,26.88779933,20.08032129,5.77666706
+arm,M83,12,rated inputs,40,8,18.07228916,,10,10,6,25.48452148,20.08032129,16.50401264
+arm,M83,12,rated inputs,60,8,18.07228916,,10,10,6,25.01989298,20.08032129,18.49081826
+arm,M83,12,rated inputs,100,8,18.07228916,,10,10,6,24.64979743,20.08032129,19.5080942
+arm,M83,12,combined,15,8,22.94893861,,9,9,8,31.10023101,19.12411551,-97.71890678
+arm,M83,12,combined,20,8,22.94893861,,9,9,8,29.01652628,19.12411551,-46.64023035
+arm,M83,12,combined,40,8,22.94893861,,9,9,8,25.94606845,19.12411551,2.67334129
+arm,M83,12,combined,60,8,22.94893861,,9,9,8,24.93926325,19.12411551,11.81186249
+arm,M83,12,combined,100,8,22.94893861,,9,9,8,24.13914688,19.12411551,16.49155735
+arm,D63,6,rated inputs,15,8,27.27272727,,9,9,8,28.83079417,22.72727273,17.22796789
+arm,D63,6,rated inputs,20,8,27.27272727,,9,9,8,28.43902687,22.72727273,19.63377221
+arm,D63,6,rated inputs,40,8,27.27272727,,9,9,8,27.85395189,22.72727273,21.95386347
+arm,D63,6,rated inputs,60,8,27.27272727,,9,9,8,27.65990306,22.72727273,22.38353247
+arm,D63,6,rated inputs,100,8,27.27272727,,9,9,8,27.5048852,22.72727273,22.60352572
+arm,D63,6,combined,15,8,34.63203463,stage hold + stage peak,7,7,10,31.00890412,23.08802309,-1.56231915
+arm,D63,6,combined,20,8,34.63203463,stage hold + stage peak,7,7,10,30.17214327,23.08802309,9.21876397
+arm,D63,6,combined,40,8,34.63203463,stage hold + stage peak,7,7,10,28.9307641,23.08802309,19.61987828
+arm,D63,6,combined,60,8,34.63203463,stage hold + stage peak,7,7,10,28.52045412,23.08802309,21.54655706
+arm,D63,6,combined,100,8,34.63203463,stage hold + stage peak,7,7,10,28.19383179,23.08802309,22.53308272
+arm,D63,9,rated inputs,15,8,27.27272727,,9,9,8,28.93471309,22.72727273,17.20274448
+arm,D63,9,rated inputs,20,8,27.27272727,,9,9,8,28.51645587,22.72727273,19.61958299
+arm,D63,9,rated inputs,40,8,27.27272727,,9,9,8,27.89249088,22.72727273,21.95031592
+arm,D63,9,rated inputs,60,8,27.27272727,,9,9,8,27.68552053,22.72727273,22.38195576
+arm,D63,9,rated inputs,100,8,27.27272727,,9,9,8,27.52021963,22.72727273,22.6029581
+arm,D63,9,combined,15,8,34.63203463,stage hold + stage peak,7,7,10,31.28041061,23.08802309,-1.71500292
+arm,D63,9,combined,20,8,34.63203463,stage hold + stage peak,7,7,10,30.37332537,23.08802309,9.13284768
+arm,D63,9,combined,40,8,34.63203463,stage hold + stage peak,7,7,10,29.03020395,23.08802309,19.59839157
+arm,D63,9,combined,60,8,34.63203463,stage hold + stage peak,7,7,10,28.58666384,23.08802309,21.53700679
+arm,D63,9,combined,100,8,34.63203463,stage hold + stage peak,7,7,10,28.23334832,23.08802309,22.52964451
+arm,D63,10,rated inputs,15,8,27.27272727,,9,9,8,28.9555244,22.72727273,17.19891048
+arm,D63,10,rated inputs,20,8,27.27272727,,9,9,8,28.53195705,22.72727273,19.61742621
+arm,D63,10,rated inputs,40,8,27.27272727,,9,9,8,27.90020252,22.72727273,21.94977668
+arm,D63,10,rated inputs,60,8,27.27272727,,9,9,8,27.69064573,22.72727273,22.3817161
+arm,D63,10,rated inputs,100,8,27.27272727,,9,9,8,27.52328712,22.72727273,22.60287182
+arm,D63,10,combined,15,8,34.63203463,stage hold + stage peak,7,7,10,31.3349066,23.08802309,-1.73821089
+arm,D63,10,combined,20,8,34.63203463,stage hold + stage peak,7,7,10,30.41406335,23.08802309,9.11978838
+arm,D63,10,combined,40,8,34.63203463,stage hold + stage peak,7,7,10,29.05011881,23.08802309,19.59512558
+arm,D63,10,combined,60,8,34.63203463,stage hold + stage peak,7,7,10,28.59991776,23.08802309,21.53555514
+arm,D63,10,combined,100,8,34.63203463,stage hold + stage peak,7,7,10,28.24125591,23.08802309,22.5291219
+arm,D63,12,rated inputs,15,8,27.27272727,,9,9,8,28.9867586,22.72727273,17.19391615
+arm,D63,12,rated inputs,20,8,27.27272727,,9,9,8,28.55521844,22.72727273,19.61461669
+arm,D63,12,rated inputs,40,8,27.27272727,,9,9,8,27.91177238,22.72727273,21.94907425
+arm,D63,12,rated inputs,60,8,27.27272727,,9,9,8,27.69833458,22.72727273,22.3814039
+arm,D63,12,rated inputs,100,8,27.27272727,,9,9,8,27.52788875,22.72727273,22.60275943
+arm,D63,12,combined,15,8,34.63203463,stage hold + stage peak,7,7,10,31.41677268,23.08802309,-1.76844235
+arm,D63,12,combined,20,8,34.63203463,stage hold + stage peak,7,7,10,30.47523918,23.08802309,9.10277689
+arm,D63,12,combined,40,8,34.63203463,stage hold + stage peak,7,7,10,29.08006261,23.08802309,19.59087119
+arm,D63,12,combined,60,8,34.63203463,stage hold + stage peak,7,7,10,28.61980612,23.08802309,21.53366418
+arm,D63,12,combined,100,8,34.63203463,stage hold + stage peak,7,7,10,28.25311998,23.08802309,22.52844113
+arm,D50,6,rated inputs,15,8,48.38709677,stage hold + stage peak,4,4,14,29.99254646,23.04147465,10.5590013
+arm,D50,6,rated inputs,20,8,48.38709677,stage hold + stage peak,4,4,14,29.40050349,23.04147465,16.01936847
+arm,D50,6,rated inputs,40,8,48.38709677,stage hold + stage peak,4,4,14,28.52099578,23.04147465,21.28577573
+arm,D50,6,rated inputs,60,8,48.38709677,stage hold + stage peak,4,4,14,28.22953505,23.04147465,22.26114983
+arm,D50,6,rated inputs,100,8,48.38709677,stage hold + stage peak,4,4,14,27.99731122,23.04147465,22.7605551
+arm,D50,6,combined,15,8,61.44393241,stage hold + stage peak,2,2,20,29.60991546,20.4813108,-42.77818262
+arm,D50,6,combined,20,8,61.44393241,stage hold + stage peak,2,2,20,28.33085083,20.4813108,-15.12182003
+arm,D50,6,combined,40,8,61.44393241,stage hold + stage peak,2,2,20,26.43572153,20.4813108,11.57578286
+arm,D50,6,combined,60,8,61.44393241,stage hold + stage peak,2,2,20,25.81217495,20.4813108,16.52290762
+arm,D50,6,combined,100,8,61.44393241,stage hold + stage peak,2,2,20,25.31612484,20.4813108,19.05621362
+arm,D50,9,rated inputs,15,8,48.38709677,stage hold + stage peak,4,4,14,30.1494449,23.04147465,10.50499136
+arm,D50,9,rated inputs,20,8,48.38709677,stage hold + stage peak,4,4,14,29.51775052,23.04147465,15.98898265
+arm,D50,9,rated inputs,40,8,48.38709677,stage hold + stage peak,4,4,14,28.57905473,23.04147465,21.27817802
+arm,D50,9,rated inputs,60,8,48.38709677,stage hold + stage peak,4,4,14,28.26824365,23.04147465,22.25777297
+arm,D50,9,rated inputs,100,8,48.38709677,stage hold + stage peak,4,4,14,28.02045538,23.04147465,22.75933941
+arm,D50,9,combined,15,8,61.44393241,stage hold + stage peak,2,2,20,30.03846661,20.4813108,-43.2669185
+arm,D50,9,combined,20,8,61.44393241,stage hold + stage peak,2,2,20,28.64622172,20.4813108,-15.39696649
+arm,D50,9,combined,40,8,61.44393241,stage hold + stage peak,2,2,20,26.58961479,20.4813108,11.50694012
+arm,D50,9,combined,60,8,61.44393241,stage hold + stage peak,2,2,20,25.91427352,20.4813108,16.49230623
+arm,D50,9,combined,100,8,61.44393241,stage hold + stage peak,2,2,20,25.37718573,20.4813108,19.04519627
+arm,D50,10,rated inputs,15,8,48.38709677,stage hold + stage peak,4,4,14,30.18088679,23.04147465,10.49678172
+arm,D50,10,rated inputs,20,8,48.38709677,stage hold + stage peak,4,4,14,29.54135685,23.04147465,15.98436394
+arm,D50,10,rated inputs,40,8,48.38709677,stage hold + stage peak,4,4,14,28.5906752,23.04147465,21.27702315
+arm,D50,10,rated inputs,60,8,48.38709677,stage hold + stage peak,4,4,14,28.27598924,23.04147465,22.25725968
+arm,D50,10,rated inputs,100,8,48.38709677,stage hold + stage peak,4,4,14,28.0250856,23.04147465,22.75915463
+arm,D50,10,combined,15,8,61.44393241,stage hold + stage peak,2,2,20,30.12464403,20.4813108,-43.34120632
+arm,D50,10,combined,20,8,61.44393241,stage hold + stage peak,2,2,20,28.70955393,20.4813108,-15.43878883
+arm,D50,10,combined,40,8,61.44393241,stage hold + stage peak,2,2,20,26.62063778,20.4813108,11.49647598
+arm,D50,10,combined,60,8,61.44393241,stage hold + stage peak,2,2,20,25.93472125,20.4813108,16.48765479
+arm,D50,10,combined,100,8,61.44393241,stage hold + stage peak,2,2,20,25.38941045,20.4813108,19.04352162
+arm,D50,12,rated inputs,15,8,48.38709677,stage hold + stage peak,4,4,14,30.22808858,23.04147465,10.48608748
+arm,D50,12,rated inputs,20,8,48.38709677,stage hold + stage peak,4,4,14,29.57678841,23.04147465,15.97834739
+arm,D50,12,rated inputs,40,8,48.38709677,stage hold + stage peak,4,4,14,28.60811134,23.04147465,21.27551876
+arm,D50,12,rated inputs,60,8,48.38709677,stage hold + stage peak,4,4,14,28.28761005,23.04147465,22.25659104
+arm,D50,12,rated inputs,100,8,48.38709677,stage hold + stage peak,4,4,14,28.0320318,23.04147465,22.75891391
+arm,D50,12,combined,15,8,61.44393241,stage hold + stage peak,2,2,20,30.25420365,20.4813108,-43.43797613
+arm,D50,12,combined,20,8,61.44393241,stage hold + stage peak,2,2,20,28.80471411,20.4813108,-15.49326806
+arm,D50,12,combined,40,8,61.44393241,stage hold + stage peak,2,2,20,26.66721217,20.4813108,11.48284503
+arm,D50,12,combined,60,8,61.44393241,stage hold + stage peak,2,2,20,25.96541037,20.4813108,16.48159567
+arm,D50,12,combined,100,8,61.44393241,stage hold + stage peak,2,2,20,25.40775385,20.4813108,19.04134017
+arm,D53,6,rated inputs,15,8,60.0,stage hold + stage peak,3,3,16,31.57814099,25.0,18.86440996
+arm,D53,6,rated inputs,20,8,60.0,stage hold + stage peak,3,3,16,31.18019033,25.0,21.5485839
+arm,D53,6,rated inputs,40,8,60.0,stage hold + stage peak,3,3,16,30.58808579,25.0,24.13711061
+arm,D53,6,rated inputs,60,8,60.0,stage hold + stage peak,3,3,16,30.39144754,25.0,24.61649069
+arm,D53,6,rated inputs,100,8,60.0,stage hold + stage peak,3,3,16,30.23477193,25.0,24.86193611
+arm,D53,6,combined,15,8,76.19047619,motor peak + stage hold + stage peak,1,1,24,28.79081742,21.16402116,-9.32606126
+arm,D53,6,combined,20,8,76.19047619,motor peak + stage hold + stage peak,1,1,24,27.93150034,21.16402116,4.0093344
+arm,D53,6,combined,40,8,76.19047619,motor peak + stage hold + stage peak,1,1,24,26.65440132,21.16402116,16.87438116
+arm,D53,6,combined,60,8,76.19047619,motor peak + stage hold + stage peak,1,1,24,26.23342815,21.16402116,19.25743478
+arm,D53,6,combined,100,8,76.19047619,motor peak + stage hold + stage peak,1,1,24,25.89759341,21.16402116,20.47763537
+arm,D53,9,rated inputs,15,8,60.0,stage hold + stage peak,3,3,16,31.68444353,25.0,18.84597822
+arm,D53,9,rated inputs,20,8,60.0,stage hold + stage peak,3,3,16,31.26013127,25.0,21.53821509
+arm,D53,9,rated inputs,40,8,60.0,stage hold + stage peak,3,3,16,30.62765683,25.0,24.13451818
+arm,D53,9,rated inputs,60,8,60.0,stage hold + stage peak,3,3,16,30.41785181,25.0,24.61533848
+arm,D53,9,rated inputs,100,8,60.0,stage hold + stage peak,3,3,16,30.25057829,25.0,24.86152131
+arm,D53,9,combined,15,8,76.19047619,motor peak + stage hold + stage peak,1,1,24,29.07201284,21.16402116,-9.52516167
+arm,D53,9,combined,20,8,76.19047619,motor peak + stage hold + stage peak,1,1,24,28.14069329,21.16402116,3.89729429
+arm,D53,9,combined,40,8,76.19047619,motor peak + stage hold + stage peak,1,1,24,26.75801686,21.16402116,16.84636001
+arm,D53,9,combined,60,8,76.19047619,motor peak + stage hold + stage peak,1,1,24,26.30200207,21.16402116,19.24498002
+arm,D53,9,combined,100,8,76.19047619,motor peak + stage hold + stage peak,1,1,24,25.93870201,21.16402116,20.47315149
+arm,D53,10,rated inputs,15,8,60.0,stage hold + stage peak,3,3,16,31.70573192,25.0,18.84317646
+arm,D53,10,rated inputs,20,8,60.0,stage hold + stage peak,3,3,16,31.27613527,25.0,21.53663895
+arm,D53,10,rated inputs,40,8,60.0,stage hold + stage peak,3,3,16,30.63557494,25.0,24.1341241
+arm,D53,10,rated inputs,60,8,60.0,stage hold + stage peak,3,3,16,30.42313441,25.0,24.61516334
+arm,D53,10,rated inputs,100,8,60.0,stage hold + stage peak,3,3,16,30.25374019,25.0,24.86145826
+arm,D53,10,combined,15,8,76.19047619,motor peak + stage hold + stage peak,1,1,24,29.12870228,21.16402116,-9.55542536
+arm,D53,10,combined,20,8,76.19047619,motor peak + stage hold + stage peak,1,1,24,28.18264429,21.16402116,3.88026394
+arm,D53,10,combined,40,8,76.19047619,motor peak + stage hold + stage peak,1,1,24,26.77876798,21.16402116,16.84210072
+arm,D53,10,combined,60,8,76.19047619,motor peak + stage hold + stage peak,1,1,24,26.31572921,21.16402116,19.24308687
+arm,D53,10,combined,100,8,76.19047619,motor peak + stage hold + stage peak,1,1,24,25.94692819,21.16402116,20.47246993
+arm,D53,12,rated inputs,15,8,60.0,stage hold + stage peak,3,3,16,31.73768195,25.0,18.83952667
+arm,D53,12,rated inputs,20,8,60.0,stage hold + stage peak,3,3,16,31.30015118,25.0,21.53458576
+arm,D53,12,rated inputs,40,8,60.0,stage hold + stage peak,3,3,16,30.64745457,25.0,24.13361076
+arm,D53,12,rated inputs,60,8,60.0,stage hold + stage peak,3,3,16,30.4310594,25.0,24.61493518
+arm,D53,12,rated inputs,100,8,60.0,stage hold + stage peak,3,3,16,30.25848344,25.0,24.86137612
+arm,D53,12,combined,15,8,76.19047619,motor peak + stage hold + stage peak,1,1,24,29.2138633,21.16402116,-9.59484818
+arm,D53,12,combined,20,8,76.19047619,motor peak + stage hold + stage peak,1,1,24,28.24564121,21.16402116,3.85807944
+arm,D53,12,combined,40,8,76.19047619,motor peak + stage hold + stage peak,1,1,24,26.80991219,21.16402116,16.83655239
+arm,D53,12,combined,60,8,76.19047619,motor peak + stage hold + stage peak,1,1,24,26.33632765,21.16402116,19.24062076
+arm,D53,12,combined,100,8,76.19047619,motor peak + stage hold + stage peak,1,1,24,25.95927025,21.16402116,20.4715821
+arm,N34,6,rated inputs,15,8,15.78947368,,10,10,6,21.3601264,17.54385965,17.20493461
+arm,N34,6,rated inputs,20,8,15.78947368,,10,10,6,21.28319092,17.54385965,17.3532138
+arm,N34,6,rated inputs,40,8,15.78947368,,10,10,6,21.167865,17.54385965,17.49619806
+arm,N34,6,rated inputs,60,8,15.78947368,,10,10,6,21.1294436,17.54385965,17.52267671
+arm,N34,6,rated inputs,100,8,15.78947368,,10,10,6,21.09871387,17.54385965,17.53623379
+arm,N34,6,combined,15,8,20.05012531,,10,10,6,27.37590776,22.27791701,21.15767147
+arm,N34,6,combined,20,8,20.05012531,,10,10,6,27.21483566,22.27791701,21.6477691
+arm,N34,6,combined,40,8,20.05012531,,10,10,6,26.97390101,22.27791701,22.12037768
+arm,N34,6,combined,60,8,20.05012531,,10,10,6,26.89370804,22.27791701,22.20789934
+arm,N34,6,combined,100,8,20.05012531,,10,10,6,26.82959644,22.27791701,22.25271061
+arm,N34,9,rated inputs,15,8,15.78947368,,10,10,6,21.3867456,17.54385965,17.20269063
+arm,N34,9,rated inputs,20,8,15.78947368,,10,10,6,21.3031283,17.54385965,17.35195156
+arm,N34,9,rated inputs,40,8,15.78947368,,10,10,6,21.17781343,17.54385965,17.4958825
+arm,N34,9,rated inputs,60,8,15.78947368,,10,10,6,21.13607138,17.54385965,17.52253646
+arm,N34,9,rated inputs,100,8,15.78947368,,10,10,6,21.10268838,17.54385965,17.5361833
+arm,N34,9,combined,15,8,20.05012531,,10,10,6,27.44409978,22.27791701,21.15037621
+arm,N34,9,combined,20,8,20.05012531,,10,10,6,27.26593782,22.27791701,21.64366542
+arm,N34,9,combined,40,8,20.05012531,,10,10,6,26.99933461,22.27791701,22.11935173
+arm,N34,9,combined,60,8,20.05012531,,10,10,6,26.91063769,22.27791701,22.20744336
+arm,N34,9,combined,100,8,20.05012531,,10,10,6,26.83974171,22.27791701,22.25254646
+arm,N34,10,rated inputs,15,8,15.78947368,,10,10,6,21.39207162,17.54385965,17.20234954
+arm,N34,10,rated inputs,20,8,15.78947368,,10,10,6,21.307117,17.54385965,17.35175969
+arm,N34,10,rated inputs,40,8,15.78947368,,10,10,6,21.17980342,17.54385965,17.49583453
+arm,N34,10,rated inputs,60,8,15.78947368,,10,10,6,21.13739708,17.54385965,17.52251514
+arm,N34,10,rated inputs,100,8,15.78947368,,10,10,6,21.10348333,17.54385965,17.53617562
+arm,N34,10,combined,15,8,20.05012531,,10,10,6,27.45778413,22.27791701,21.14926732
+arm,N34,10,combined,20,8,20.05012531,,10,10,6,27.27616683,22.27791701,21.64304166
+arm,N34,10,combined,40,8,20.05012531,,10,10,6,27.00442346,22.27791701,22.11919579
+arm,N34,10,combined,60,8,20.05012531,,10,10,6,26.91402457,22.27791701,22.20737405
+arm,N34,10,combined,100,8,20.05012531,,10,10,6,26.84177111,22.27791701,22.25252151
+arm,N34,12,rated inputs,15,8,15.78947368,,10,10,6,21.40006201,17.54385965,17.20190521
+arm,N34,12,rated inputs,20,8,15.78947368,,10,10,6,21.31310081,17.54385965,17.35150975
+arm,N34,12,rated inputs,40,8,15.78947368,,10,10,6,21.1827886,17.54385965,17.49577205
+arm,N34,12,rated inputs,60,8,15.78947368,,10,10,6,21.1393857,17.54385965,17.52248737
+arm,N34,12,rated inputs,100,8,15.78947368,,10,10,6,21.10467579,17.54385965,17.53616563
+arm,N34,12,combined,15,8,20.05012531,,10,10,6,27.47832022,22.27791701,21.14782285
+arm,N34,12,combined,20,8,20.05012531,,10,10,6,27.2915157,22.27791701,21.64222912
+arm,N34,12,combined,40,8,20.05012531,,10,10,6,27.01205808,22.27791701,22.11899265
+arm,N34,12,combined,60,8,20.05012531,,10,10,6,26.91910547,22.27791701,22.20728377
+arm,N34,12,combined,100,8,20.05012531,,10,10,6,26.84481542,22.27791701,22.25248901
+arm,BW,6,rated inputs,15,1,10.09463722,voltage,0,0,,,,
+arm,BW,6,rated inputs,20,1,10.09463722,voltage,0,0,,,,
+arm,BW,6,rated inputs,40,1,10.09463722,voltage,0,0,,,,
+arm,BW,6,rated inputs,60,1,10.09463722,voltage,0,0,,,,
+arm,BW,6,rated inputs,100,1,10.09463722,voltage,0,0,,,,
+arm,BW,6,combined,15,1,11.21626358,voltage,0,0,,,,
+arm,BW,6,combined,20,1,11.21626358,voltage,0,0,,,,
+arm,BW,6,combined,40,1,11.21626358,voltage,0,0,,,,
+arm,BW,6,combined,60,1,11.21626358,voltage,0,0,,,,
+arm,BW,6,combined,100,1,11.21626358,voltage,0,0,,,,
+arm,BW,9,rated inputs,15,1,10.09463722,,1,1,1,10.15247524,8.41219769,8.36897083
+arm,BW,9,rated inputs,20,1,10.09463722,,1,1,1,10.13801566,8.41219769,8.3878825
+arm,BW,9,rated inputs,40,1,10.09463722,,1,1,1,10.11632639,8.41219769,8.40611887
+arm,BW,9,rated inputs,60,1,10.09463722,,1,1,1,10.10909666,8.41219769,8.40949599
+arm,BW,9,rated inputs,100,1,10.09463722,,1,1,1,10.10331288,8.41219769,8.41122508
+arm,BW,9,combined,15,1,11.21626358,voltage,0,0,,,,
+arm,BW,9,combined,20,1,11.21626358,voltage,0,0,,,,
+arm,BW,9,combined,40,1,11.21626358,voltage,0,0,,,,
+arm,BW,9,combined,60,1,11.21626358,voltage,0,0,,,,
+arm,BW,9,combined,100,1,11.21626358,voltage,0,0,,,,
+arm,BW,10,rated inputs,15,1,10.09463722,,1,1,1,10.15778112,8.41219769,8.36882927
+arm,BW,10,rated inputs,20,1,10.09463722,,1,1,1,10.14199226,8.41219769,8.38780288
+arm,BW,10,rated inputs,40,1,10.09463722,,1,1,1,10.11831259,8.41219769,8.40609897
+arm,BW,10,rated inputs,60,1,10.09463722,,1,1,1,10.11042033,8.41219769,8.40948714
+arm,BW,10,rated inputs,100,1,10.09463722,,1,1,1,10.10410686,8.41219769,8.41122189
+arm,BW,10,combined,15,1,11.21626358,voltage,0,0,,,,
+arm,BW,10,combined,20,1,11.21626358,voltage,0,0,,,,
+arm,BW,10,combined,40,1,11.21626358,voltage,0,0,,,,
+arm,BW,10,combined,60,1,11.21626358,voltage,0,0,,,,
+arm,BW,10,combined,100,1,11.21626358,voltage,0,0,,,,
+arm,BW,12,rated inputs,15,1,10.09463722,,1,1,1,10.16574483,8.41219769,8.36864488
+arm,BW,12,rated inputs,20,1,10.09463722,,1,1,1,10.14795993,8.41219769,8.38769916
+arm,BW,12,rated inputs,40,1,10.09463722,,1,1,1,10.12129258,8.41219769,8.40607304
+arm,BW,12,rated inputs,60,1,10.09463722,,1,1,1,10.11240613,8.41219769,8.40947562
+arm,BW,12,rated inputs,100,1,10.09463722,,1,1,1,10.10529793,8.41219769,8.41121774
+arm,BW,12,combined,15,1,11.21626358,,1,1,1,11.36005238,9.34688632,9.18768186
+arm,BW,12,combined,20,1,11.21626358,,1,1,1,11.32402087,9.34688632,9.25733224
+arm,BW,12,combined,40,1,11.21626358,,1,1,1,11.27012669,9.34688632,9.32449742
+arm,BW,12,combined,60,1,11.21626358,,1,1,1,11.25216883,9.34688632,9.33693567
+arm,BW,12,combined,100,1,11.21626358,,1,1,1,11.23780505,9.34688632,9.34330408

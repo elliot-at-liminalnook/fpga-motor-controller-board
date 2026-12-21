@@ -1,0 +1,32 @@
+{
+  "baseline": "a16aeba982c757b4c649875311ef08153294c5ba",
+  "inputs": {
+    "docs/rev-e/MOTOR-SCREEN.md": "e5aa6280eb8df1f9cba412f43e974b909bf8807bd5ce5087f508b2b451a4c111",
+    "revb/profiles.json": "d41e53512320055d593c6160528e056d49121865a0881bd72ee65a154fc0216c",
+    "revc/bus_pulses.py": "d4d0c9e030da9fe7101fe8d2667e2072482b8755b76276ab885800c7b0d27391",
+    "revc/winding_cycle.py": "37ea9279ca4f78178e6ec807cc89ff35c805ed226ed336966c408eb8e8a37808",
+    "reve/evidence/catalog.json": "67e1a0ac366e0f0b214631224b036f23c9e9c3d6dbd7f4f860637c62eb5f5e16",
+    "reve/lab/buy.py": "7f5a5335efa261b6c0814471f8cc7f117c21fd75b292777ef1d16d1be8def584",
+    "reve/lab/catalog.py": "d480ca1b9a3c94d782e69aa2e195fac37731e7a57e4b206d9b73ff7ebfa64389",
+    "reve/lab/motor_screen.py": "5d534e82500f7fe27dd8e366ed9c3c1c827c0d0fbf8d460a65e5a8d5d8ef79ef",
+    "reve/lab/records.py": "813b8f5d267c87316b7493c6b4b634cb1a2608b6d07c06f5ec6374179a135a18",
+    "reve/reference/contract.json": "0ad5c0de1515498ffd78f25226f82ca21d9b455d93ae0e089bb80f8207d42d02",
+    "reve/reference/motors.psv": "be62e8a05a0dbc7c9b991fc4c3adbd7c3f3732a15964e7a4ecb9bd5696dd31f9"
+  },
+  "outputs": {
+    "reve/evidence/match-motion.csv": "8765a9bd844bdc1c11696dd2ac33d5e45f64e453efa898996fb182ebe49131eb",
+    "reve/evidence/match-options.csv": "0b165a8b392de209665503f34f7d7462540c397ffe12ee5d3e9b25e31c545716",
+    "reve/evidence/match-pulse.csv": "338830d9ea8b91debb06778e3722179ee9e6cc6a4d5e29bfe2ac2494f4519ced",
+    "reve/evidence/match-sign.csv": "bb9712fca30bb072439061546986d801a1de3d5009ccc273c1197ba919137856"
+  },
+  "python": "3.14.10",
+  "results": {
+    "complete_sha256": "d390029843cb2924549c52d7037002dc3fea3a9ba6adde97b3283debfeaa6842",
+    "max_balance_uW": 8.64872617967194e-05,
+    "n_average": 1584,
+    "n_group": 4835,
+    "over_72": 5,
+    "upper_peak_over_motor": 0,
+    "waveforms": 24175
+  }
+}

@@ -85,3 +85,14 @@ python3 -Bm unittest reve.tests.test_magnetic
 ```
 
 To verify the original 260 processed points, use C's [pinned public files](../revc/reference/mjbots/README.md), run `python3 -Bm reve.lab.sources magnetics --fetch` to obtain the additional public fixtures and text, then `python3 -Bm reve.lab.magnetic_data --local`. The latter checks all 12 file hashes, Git blob IDs and C's performance model before comparing the derived registers. No vendor program runs.
+
+## Match commercial motors to output tasks
+
+**[Read the scope of the match](../docs/rev-e/MOTORS.md).** The [screen](../docs/rev-e/MOTOR-SCREEN.md) specifies the common electrical work. Run `python3 -Bm reve.lab.catalog` for the curated parts and `python3 -Bm unittest reve.tests.test_catalog reve.tests.test_matching` for the guards and counterexamples. For source comparison, use `python3 -Bm reve.lab.sources motor_docs --fetch` and `systems --fetch` through the same module, the five C [CubeMars PDFs](../docs/rev-c/datasheet-log.md) in `docs/datasheets/revc` and `python3 -Bm reve.lab.catalog --local`. This reads the ODrive tables, verifies PDF identity, links D's motor pricing and reports the online-only sources. The remainder of the component claims were reviewed by hand.
+
+```sh
+QTHREADS=1 QTIMEOUT=1400 revc/force/affordable/team/q python3 -Bum reve.lab.motor_screen --workers 3 --raw
+QTHREADS=1 QTIMEOUT=1200 revc/force/affordable/team/q python3 -Bum reve.lab.orbit --workers 3
+```
+
+The second command builds only [a host numerical solver](lab/chronological.cpp) with the existing GNU C++ compiler. See [the run receipt](evidence/orbit.json) for compiler identity, flags, meshes and repeatability limits. The solver needs no device or board support.

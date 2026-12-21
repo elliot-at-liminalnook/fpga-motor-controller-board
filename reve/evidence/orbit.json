@@ -1,0 +1,76 @@
+{
+  "baseline": "a16aeba982c757b4c649875311ef08153294c5ba",
+  "inputs": {
+    "reve/evidence/match-motion.csv": "8765a9bd844bdc1c11696dd2ac33d5e45f64e453efa898996fb182ebe49131eb",
+    "reve/evidence/match-options.csv": "0b165a8b392de209665503f34f7d7462540c397ffe12ee5d3e9b25e31c545716",
+    "reve/evidence/match-pulse.csv": "338830d9ea8b91debb06778e3722179ee9e6cc6a4d5e29bfe2ac2494f4519ced",
+    "reve/evidence/match-sign.csv": "bb9712fca30bb072439061546986d801a1de3d5009ccc273c1197ba919137856",
+    "reve/evidence/motor-screen.json": "be670e506fe247119ec4c64c3f46d9352cada3d023736f811d13e2507089c741",
+    "reve/lab/chronological.cpp": "194465c155b35e0c4b59c33b17e88865412f1a24d8fa40591be79818e6055a60",
+    "reve/lab/compile.py": "ebf690151962c3a329eeb41e6b66eca870655fd8b7a249537c04e7af512ee9a2",
+    "reve/lab/motor_screen.py": "5d534e82500f7fe27dd8e366ed9c3c1c827c0d0fbf8d460a65e5a8d5d8ef79ef",
+    "reve/lab/orbit.py": "c05a0e603af09a0c1f93834e903d75be669e1d7e2fcd2249ac8e37a2abf4e303",
+    "reve/lab/records.py": "813b8f5d267c87316b7493c6b4b634cb1a2608b6d07c06f5ec6374179a135a18"
+  },
+  "outputs": {
+    "reve/evidence/orbits.csv": "3ecae44fa7d16b0e4ff4aa0601b4df83bb002eea8f468821c5147ad5dd7290e2"
+  },
+  "python": "3.14.10",
+  "results": {
+    "cases": 69,
+    "maxima": {
+      "fft_A": 58.16941931489624,
+      "fft_grid_mA": 0.003824114934047884,
+      "fft_grid_peak_A": 0.035560099898276576,
+      "fft_peak_A": 76.86255643824072,
+      "fft_upper_A": 76.86255643824072,
+      "ideal_W": 704.124868983287,
+      "mean_delta_mA": 0.0008030824290017335,
+      "pair_delta_mA": 0.0007798357515298449,
+      "peak_delta_A": 0.005892002018754283,
+      "phase_sum_A": 2.238209617644316e-13,
+      "power_balance_mW": 0.0043114648633491015,
+      "power_delta_mW": 0.008921351309254533,
+      "ripple_delta_mA": 0.005130786776774698,
+      "step_mean_mA": 0.019094703354483045,
+      "step_pair_mA": 0.02063438130051054,
+      "step_peak_A": 0.03260985388425297,
+      "step_ripple_mA": 0.14617075581568884
+    },
+    "meshes": [
+      [
+        243,
+        303,
+        12
+      ],
+      [
+        987,
+        1299,
+        30
+      ]
+    ],
+    "repeatability": {
+      "mean_delta_mA": 0.05,
+      "pair_delta_mA": 0.05,
+      "peak_delta_A": 0.05,
+      "power_balance_mW": 0.1,
+      "power_delta_mW": 0.1,
+      "ripple_delta_mA": 0.05
+    },
+    "solver": {
+      "binary_sha256": "f04191f6a7b2cd7d9a62e1745872b8a6088791e5af6955488c69c9b2c4668bc9",
+      "compiler": "16.2.1",
+      "flags": [
+        "-std=c++20",
+        "-O3",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-Wshadow",
+        "-fno-fast-math",
+        "-ffp-contract=off"
+      ]
+    }
+  }
+}
