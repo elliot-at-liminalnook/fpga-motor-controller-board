@@ -405,3 +405,10 @@ QTHREADS=1 QTIMEOUT=2400 revc/force/affordable/team/q python3 -Bum reve.lab.shor
 QTHREADS=1 QTIMEOUT=120 revc/force/affordable/team/q python3 -Bc 'from reve.lab.compile import build;build("short_unit",["reve/lab/short_unit.c"],c=True,shared=True)'
 QTHREADS=1 QTIMEOUT=180 revc/force/affordable/team/q python3 -Bm unittest reve.tests.test_short
 ```
+
+Check [expanded converter tables](../docs/rev-e/SCHEDULING.md#more-memory-can-keep-individual-correction-affordable-in-time) separately after timing the controller.
+
+```sh
+QTHREADS=1 QTIMEOUT=300 revc/force/affordable/team/q python3 -Bum reve.lab.expanded
+python3 -Bm unittest reve.tests.test_expanded
+```
