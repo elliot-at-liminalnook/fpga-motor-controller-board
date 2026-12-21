@@ -1,0 +1,36 @@
+{
+  "baseline": "a16aeba982c757b4c649875311ef08153294c5ba",
+  "inputs": {
+    "revc/evidence/approach-traces.csv": "9eed47efbe56b31b05e678aef850334b7552f9f8a3faf44ec8eea19f4ab229d7",
+    "revc/evidence/command-fit-cases.csv": "de07667f2b9661a6fbfce36e3de57832711bc9f1f4c3afe2b7f2da7f5d902fea",
+    "revc/evidence/command-fit-events.csv": "324d41f4464a42adf5cad0a782cc1e4187f29929562b45f57ba5ec953ac66ef3",
+    "revc/evidence/progress-traces.csv": "47afb79b87f72f7542c80cec043732c773dd72fe36c0caae73bb534d2b6289c0",
+    "revc/evidence/routed-arm-traces.csv": "e95a8f6f1f119622178525480f66b493ecfeea72e43eba99612fe6e8b63c581f",
+    "reve/lab/ramps.py": "aab104bd556419bccdae6cd192b01b8627176a0e3d673910c5b6eb3810edf2ae",
+    "reve/lab/records.py": "813b8f5d267c87316b7493c6b4b634cb1a2608b6d07c06f5ec6374179a135a18"
+  },
+  "outputs": {
+    "reve/evidence/ramp-errors.csv": "4f3d22a372eca27bb04e915c892c7182ae870e8d22897de4bfcd04cf86dfa57d"
+  },
+  "python": "3.14.10",
+  "results": {
+    "H": {
+      "max_A": 35.79711914,
+      "median_A": 16.67480469,
+      "min_A": 11.81030273,
+      "one_code_A": 0.006103515625
+    },
+    "algorithm": "20 samples per ms, two 500 us holds, endpoint limit 9830",
+    "arm": {
+      "max_A": 20.94726562,
+      "median_A": 10.05249023,
+      "min_A": 6.80847168,
+      "one_code_A": 0.0030517578125
+    },
+    "changes": 46,
+    "intervals_ms": 22626,
+    "numpy": "2.5.5",
+    "rejected_ms": 20849,
+    "traces": 82
+  }
+}

@@ -15,8 +15,11 @@ import tempfile
 import time
 
 from ..baseline import ROOT, BASE, verify
+from . import toolchain
 from revc.held import ARCHIVE
 
+ARM = frozenset(('revc.m4run', 'revc.m4drive', 'revc.aperture', 'revc.m4zero',
+                 'revc.flight', 'revc.alignment'))
 GROUPS = {
     'reference': (
         'revc.commercial', 'revc.catalog_motor', 'revc.actuator',
@@ -24,7 +27,7 @@ GROUPS = {
         'revc.native permission', 'revc.model', 'revc.baseline', 'revc.partner_check',
         'revc.integrated', 'revc.m4run', 'revc.m4drive', 'revc.aperture',
         'revc.m4zero', 'revc.residual', 'revc.command_fit', 'revc.identify', 'revc.commission',
-        'revc.messages', 'revc.queue_faults', 'revc.network_clock', 'revc.bus_time',
+        'revc.messages', 'revc.queue_faults', 'revc.alignment', 'revc.network_clock', 'revc.bus_time',
         'revc.fleet', 'revc.native permit', 'revc.synchrony', 'revc.flight',
         'revc.junction', 'revc.coast_spice', 'revc.reject', 'revc.stall',
         'revc.guard', 'revc.formal_run guard', 'revc.harness', 'revc.grants',
@@ -41,7 +44,8 @@ GROUPS = {
 }
 INPUTS = (ARCHIVE.relative_to(ROOT), Path('revc/out/architecture-pkg'),
           *(Path('board/rev-b/out/independent') / name
-            for name in ['packages', 'src/sby', 'src/motulator']))
+            for name in ['packages', 'src/sby', 'src/motulator', 'src/Xyce',
+                         'provenance/nix', 'nix/store']))
 
 
 def stamp():
@@ -65,6 +69,7 @@ def stage(folder):
 
 def run(group):
     verify()
+    libraries = toolchain.prepare()
     env = dict(os.environ, OPENBLAS_NUM_THREADS='1', OMP_NUM_THREADS='1',
                MKL_NUM_THREADS='1', MPLBACKEND='Agg', PYTHONDONTWRITEBYTECODE='1')
     out = ROOT / 'reve/out'
@@ -74,13 +79,15 @@ def run(group):
     results = []
     with tempfile.TemporaryDirectory(prefix='src-', dir=run_dir) as work:
         stage(Path(work))
+        arm = toolchain.wrapper(work, libraries)
         for i, name in enumerate(GROUPS[group], 1):
             start = stamp()
             then = time.monotonic()
             print(f'{start} {i}/{len(GROUPS[group])} {name}', flush=True)
             path = run_dir / f'{i:02}.txt'
             with path.open('wb') as log:
-                p = sp.run([sys.executable, '-B', '-m', *name.split()], cwd=work,
+                prefix = arm if group == 'motion' or name in ARM else []
+                p = sp.run([*prefix, sys.executable, '-B', '-m', *name.split()], cwd=work,
                            env=env, stdout=log, stderr=sp.STDOUT)
             body = path.read_bytes()
             row = dict(command=name, utc=start, seconds=round(time.monotonic()-then, 2),
