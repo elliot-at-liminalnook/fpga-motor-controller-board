@@ -345,3 +345,14 @@ The [two disturbance locations](../docs/rev-e/EXCITATION.md) use the stored prof
 QTHREADS=1 QTIMEOUT=900 revc/force/affordable/team/q python3 -Bum reve.lab.excitation_check --workers 4
 python3 -Bm unittest reve.tests.test_excitation
 ```
+
+## Compare one update per carrier
+
+[Fast and delayed controller](../docs/rev-e/CARRIER.md). The stationary fit, moving selection and independent challenge are distinct runs. The seven tests compare both return paths, timing, causality and refusal.
+
+```sh
+QTHREADS=1 QTIMEOUT=450 revc/force/affordable/team/q python3 -Bum reve.lab.carrier_fit
+QTHREADS=1 QTIMEOUT=800 revc/force/affordable/team/q python3 -Bum reve.lab.slot_search --workers 4
+QTHREADS=1 QTIMEOUT=1600 revc/force/affordable/team/q python3 -Bum reve.lab.slot_check --workers 4
+python3 -Bm unittest reve.tests.test_carrier
+```
