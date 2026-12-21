@@ -1,0 +1,11 @@
+id	type	url	locator
+ewatanabe	pdf	https://www.imeko.org/publications/wc-2012/IMEKO-WC-2012-TC14-O13.pdf	T. Watanabe, IMEKO 2012 pp.1–2 • equal division blind orders and multiple layouts
+ewatanabe2	pdf	https://www.imeko.org/publications/tc14-2014/IMEKO-TC14-2014-02.pdf	R. D. Geckeler et al., IMEKO TC14 2014, §2 • multiple reading heads and error separation
+eadjs	web	https://www.mdpi.com/2075-1702/12/4/246	Machines 12(4) 246 abstract and §2 • two adjustable heads for angle calibration
+etcst	pdf	https://www.vishay.com/docs/81147/tcst2103.pdf	Vishay 81147 Rev 1.0 pp.1–3, 5 • TCST2300 opening, aperture, transfer and response
+eopto	pdf	https://omronfs.omron.com/en_US/ecb/products/pdf/en-ee_sx398_498.pdf	Omron EE-SX398 and 498 p.1 • logic output alternative times and gap
+eopto2	pdf	https://omronfs.omron.com/en_US/ecb/products/pdf/en-ee_sx1321.pdf	Omron EE-SX1321 p.1 • adjacent channels, surface mounting and gap
+egateada	html	https://www.adafruit.com/product/3986	Adafruit 3986 T-slot photo interrupter price and geometry
+egatelc	html	https://www.lcsc.com/product-detail/C3656371.html	LCSC C3656371 • TCST2300 part, supplier stock and order breaks
+egatedk	web	https://www.digikey.com/en/products/detail/vishay-semiconductor-opto-division/TCST2300/1681172	DigiKey TCST2300-ND • USD breaks and stock, indexed observation only
+egatemou	web	https://www.mouser.com/en/ProductDetail/Vishay-Semiconductors/TCST2300?qs=%2Fjqivxn91cfG9h%2Fy7%252BSCVg%3D%3D	Mouser TCST2300 • single-unit price, indexed observation only

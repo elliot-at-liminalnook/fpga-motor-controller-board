@@ -1,0 +1,75 @@
+{
+  "observed_utc": "2026-12-21",
+  "sources": {
+    "eadjs": {
+      "id": "eadjs",
+      "locator": "Machines 12(4) 246 abstract and §2 • two adjustable heads for angle calibration",
+      "sha256": null,
+      "type": "web",
+      "url": "https://www.mdpi.com/2075-1702/12/4/246"
+    },
+    "egateada": {
+      "id": "egateada",
+      "locator": "Adafruit 3986 T-slot photo interrupter price and geometry",
+      "sha256": "1bc2bd0b96de3241540d172853db9be3c314065322762244e93fc13aa9be8d53",
+      "type": "html",
+      "url": "https://www.adafruit.com/product/3986"
+    },
+    "egatedk": {
+      "id": "egatedk",
+      "locator": "DigiKey TCST2300-ND • USD breaks and stock, indexed observation only",
+      "sha256": null,
+      "type": "web",
+      "url": "https://www.digikey.com/en/products/detail/vishay-semiconductor-opto-division/TCST2300/1681172"
+    },
+    "egatelc": {
+      "id": "egatelc",
+      "locator": "LCSC C3656371 • TCST2300 part, supplier stock and order breaks",
+      "sha256": "7c0c73a5bfca685bdd4abfb1f094b2c212e8e065d62841d0fd157de1a82aa102",
+      "type": "html",
+      "url": "https://www.lcsc.com/product-detail/C3656371.html"
+    },
+    "egatemou": {
+      "id": "egatemou",
+      "locator": "Mouser TCST2300 • single-unit price, indexed observation only",
+      "sha256": null,
+      "type": "web",
+      "url": "https://www.mouser.com/en/ProductDetail/Vishay-Semiconductors/TCST2300?qs=%2Fjqivxn91cfG9h%2Fy7%252BSCVg%3D%3D"
+    },
+    "eopto": {
+      "id": "eopto",
+      "locator": "Omron EE-SX398 and 498 p.1 • logic output alternative times and gap",
+      "sha256": "d1f42187b8fe12b8ffff127983a665936877b7e5958695207f7746be1aa2997b",
+      "type": "pdf",
+      "url": "https://omronfs.omron.com/en_US/ecb/products/pdf/en-ee_sx398_498.pdf"
+    },
+    "eopto2": {
+      "id": "eopto2",
+      "locator": "Omron EE-SX1321 p.1 • adjacent channels, surface mounting and gap",
+      "sha256": "f29ff33018118dee325a13ef960e8abd0bd2971ee2ffcbd2bf2a84b40442debf",
+      "type": "pdf",
+      "url": "https://omronfs.omron.com/en_US/ecb/products/pdf/en-ee_sx1321.pdf"
+    },
+    "etcst": {
+      "id": "etcst",
+      "locator": "Vishay 81147 Rev 1.0 pp.1–3, 5 • TCST2300 opening, aperture, transfer and response",
+      "sha256": "6db07ca81b3d1d06978b23fef12193f6414ae89d791c6e6be520e094143fbf0b",
+      "type": "pdf",
+      "url": "https://www.vishay.com/docs/81147/tcst2103.pdf"
+    },
+    "ewatanabe": {
+      "id": "ewatanabe",
+      "locator": "T. Watanabe, IMEKO 2012 pp.1–2 • equal division blind orders and multiple layouts",
+      "sha256": "98d04cccfe290b7dad304a2dcfcb87547f62da296bb11a35c4eecf18be3a6041",
+      "type": "pdf",
+      "url": "https://www.imeko.org/publications/wc-2012/IMEKO-WC-2012-TC14-O13.pdf"
+    },
+    "ewatanabe2": {
+      "id": "ewatanabe2",
+      "locator": "R. D. Geckeler et al., IMEKO TC14 2014, §2 • multiple reading heads and error separation",
+      "sha256": "48d0d43a91e8a29abba9b8f59ba7ad17bf13efa3570f2d1ae5ef2e64860c9886",
+      "type": "pdf",
+      "url": "https://www.imeko.org/publications/tc14-2014/IMEKO-TC14-2014-02.pdf"
+    }
+  }
+}
