@@ -1,0 +1,137 @@
+{
+  "ejl1134": {
+    "assemblyMode": "smtWeld",
+    "canPresaleNumber": 4033,
+    "code": "C2866620",
+    "componentLibraryType": "expand",
+    "componentSpecificationEn": "TSSOP-20",
+    "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2302220700_Texas-Instruments-TMUX1134PWR_C2866620.pdf",
+    "initialPrice": 3.1313,
+    "largeUsageLossRatio": 0.002,
+    "leastPatchNumber": 0,
+    "lossNumber": 0,
+    "maker": "Texas Instruments",
+    "mpn": "TMUX1134PWR",
+    "noBuyReason": null,
+    "overseasStockCount": 4081,
+    "preMinPurchaseNum": 3,
+    "route": "Economic and Standard",
+    "sha256": "37f57548eb9daa48ed7055706c140789d54af3662c1b388abdc5796263bdf382",
+    "tiers": [
+      [
+        1,
+        3.1313
+      ],
+      [
+        10,
+        2.6624
+      ],
+      [
+        30,
+        2.3823
+      ],
+      [
+        100,
+        2.1006
+      ],
+      [
+        500,
+        1.9703
+      ],
+      [
+        1000,
+        1.9117
+      ]
+    ]
+  },
+  "ejl228": {
+    "assemblyMode": "smtWeld",
+    "canPresaleNumber": 0,
+    "code": "C2887910",
+    "componentLibraryType": "expand",
+    "componentSpecificationEn": "VSSOP-10-0.5mm",
+    "dataManualUrl": "https://www.ti.com/cn/lit/gpn/ina228",
+    "initialPrice": 4.8101,
+    "largeUsageLossRatio": 0.002,
+    "leastPatchNumber": 0,
+    "lossNumber": 0,
+    "maker": "Texas Instruments",
+    "mpn": "INA228AIDGSR",
+    "noBuyReason": null,
+    "overseasStockCount": 4,
+    "preMinPurchaseNum": 2,
+    "route": "Economic and Standard",
+    "sha256": "c345205c542c92c6600e0ac6e9d6bf72dfceb6b4fa8d23ef45785a84cc147d8b",
+    "tiers": [
+      [
+        1,
+        4.8101
+      ],
+      [
+        10,
+        4.2891
+      ],
+      [
+        30,
+        3.9569
+      ],
+      [
+        100,
+        3.6345
+      ],
+      [
+        102,
+        3.6345
+      ],
+      [
+        104,
+        3.6345
+      ]
+    ]
+  },
+  "ejl320": {
+    "assemblyMode": "smtWeld",
+    "canPresaleNumber": 18130,
+    "code": "C92494",
+    "componentLibraryType": "expand",
+    "componentSpecificationEn": "SOT-23-5",
+    "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_1809251712_Texas-Instruments-OPA320AIDBVR_C92494.pdf",
+    "initialPrice": 1.192,
+    "largeUsageLossRatio": 0.002,
+    "leastPatchNumber": 0,
+    "lossNumber": 0,
+    "maker": "Texas Instruments",
+    "mpn": "OPA320AIDBVR",
+    "noBuyReason": null,
+    "overseasStockCount": 18548,
+    "preMinPurchaseNum": 8,
+    "route": "Economic and Standard",
+    "sha256": "5ac08f6813298142708656b84232d8b3934f61a8c794fe3f9ab80a6b5a538d67",
+    "tiers": [
+      [
+        1,
+        1.192
+      ],
+      [
+        10,
+        0.9933
+      ],
+      [
+        30,
+        0.8842
+      ],
+      [
+        100,
+        0.7149
+      ],
+      [
+        500,
+        0.6611
+      ],
+      [
+        1000,
+        0.6351
+      ]
+    ]
+  }
+}

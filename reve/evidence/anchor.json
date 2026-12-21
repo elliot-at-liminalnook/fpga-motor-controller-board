@@ -1,0 +1,27 @@
+{
+  "baseline": "a16aeba982c757b4c649875311ef08153294c5ba",
+  "inputs": {
+    "revd/market/refresh.py": "f1e3f9609da4a0b362e53425d833250df7fb8411d1f860adcd10d57945f39cec",
+    "reve/evidence/anchor-stock.json": "7d96c57bbfd4988abcf83388dbfa37953a4ce5bac2807e64a0198c3c6dc0300a",
+    "reve/evidence/voltage-sources.json": "a082016b860510e9d2b7f1a091f9235fcfe57791de5e325ae1e3024163c78ee4",
+    "reve/lab/anchor.py": "a9a432ea3b2b2a586bd034a68aa85a78946a624fe45bc80f56ba62bf758d6657",
+    "reve/lab/records.py": "813b8f5d267c87316b7493c6b4b634cb1a2608b6d07c06f5ec6374179a135a18",
+    "reve/reference/contract.json": "0ad5c0de1515498ffd78f25226f82ca21d9b455d93ae0e089bb80f8207d42d02"
+  },
+  "outputs": {
+    "reve/evidence/anchor.csv": "56dc8a5802a76e673193cc9bc9e57d283da31e983fa98833795df88023f25ff4"
+  },
+  "python": "3.14.10",
+  "results": {
+    "NPLC_seconds_60Hz": 1.6666666666666667,
+    "analog_switch_buffer_USD": 4.3233,
+    "nominal_uA_per_code": [
+      5.208333333333334,
+      20.833333333333336
+    ],
+    "shop_USD": {
+      "epowerkit": 14.95,
+      "esdmstore": 857.0
+    }
+  }
+}

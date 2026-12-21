@@ -141,3 +141,13 @@ Exercise [all four proposed setups](../docs/rev-e/SHAPE.md) on the held-out lot,
 QTHREADS=1 QTIMEOUT=1900 revc/force/affordable/team/q python3 -Bum reve.lab.shapes --workers 4
 python3 -Bm unittest reve.tests.test_challenge
 ```
+
+## Check current references and supplier observations
+
+```sh
+python3 -Bm reve.lab.sources voltage
+python3 -Bm reve.lab.anchor
+python3 -Bm unittest reve.tests.test_anchor
+```
+
+[Reference comparison](../docs/rev-e/REFERENCE.md) uses the saved public observations. Use `--local` on the second command to re-read the assembly offers and store prices against all 14 cached documents. Three publications were available for online reading only. As with other source groups use `--fetch` with the sources command to acquire absent inputs. Changed commercial pages require a new, separately reviewed snapshot.

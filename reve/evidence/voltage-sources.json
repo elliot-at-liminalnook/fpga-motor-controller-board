@@ -1,0 +1,124 @@
+{
+  "observed_utc": "2026-12-21",
+  "sources": {
+    "ea40": {
+      "id": "ea40",
+      "locator": "Fluke A40B Precision AC Current Shunt Set manual rev 1 (2009), specifications, DC offset and resistance uncertainty",
+      "sha256": "d993ddc6f257fd94d85b42a722b0b3557c67028458a7640be002127099e1e448",
+      "type": "pdf",
+      "url": "https://assets.fluke.com/manuals/A40B____imeng0100.pdf"
+    },
+    "eadcalt": {
+      "id": "eadcalt",
+      "locator": "Analog Devices article, histogram testing and distinction between count and width",
+      "sha256": null,
+      "type": "web",
+      "url": "https://www.analog.com/en/resources/technical-articles/histogram-testing-determines-dnl-and-inl-errors.html"
+    },
+    "eeht": {
+      "id": "eeht",
+      "locator": "Wu and colleagues (2020) Electronics Letters, DOI 10.1049/el.2020.0180. Exponential transition estimation",
+      "sha256": null,
+      "type": "web",
+      "url": "https://ietresearch.onlinelibrary.wiley.com/doi/10.1049/el.2020.0180"
+    },
+    "eflux": {
+      "id": "eflux",
+      "locator": "Danisense DS50UB-1V, 2022-11-24 pp.1–2. Nominal DC current and total error",
+      "sha256": "b5d74736004caf0466cb8072f6f6edd3eaa3ac2de0dceb8183e12a8e15d7e72f",
+      "type": "pdf",
+      "url": "https://danisense.com/wp-content/uploads/DS50UB-1V.pdf"
+    },
+    "eina790": {
+      "id": "eina790",
+      "locator": "TI SBOSAA6B pp.1,6–9 INA790A integrated-shunt alternative",
+      "sha256": "e9e0a763e854f3960f182ce353b9e501edb81bf3134f7289117db68f04f1d6bd",
+      "type": "pdf",
+      "url": "https://www.ti.com/lit/ds/symlink/ina790a.pdf"
+    },
+    "einaref": {
+      "id": "einaref",
+      "locator": "TI SLYS021A pp.1,5–6, shunt conversion and gain, VSHUNT resolution • INA228AIDGSR",
+      "sha256": "6dd06c522c1ea8847ca6c7486b35fc59fc9571a7129f4f3b26e15bdd453abaf9",
+      "type": "pdf",
+      "url": "https://www.ti.com/lit/ds/symlink/ina228.pdf"
+    },
+    "ejl1134": {
+      "id": "ejl1134",
+      "locator": "JLCPCB public product offer C2866620 TMUX1134PWR, manufacturer, assembly and tiers",
+      "sha256": "37f57548eb9daa48ed7055706c140789d54af3662c1b388abdc5796263bdf382",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/TexasInstruments-TMUX1134PWR/C2866620"
+    },
+    "ejl228": {
+      "id": "ejl228",
+      "locator": "JLCPCB public product offer C2887910 INA228AIDGSR, manufacturer, assembly and tiers",
+      "sha256": "c345205c542c92c6600e0ac6e9d6bf72dfceb6b4fa8d23ef45785a84cc147d8b",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/TexasInstruments-INA228AIDGSR/C2887910"
+    },
+    "ejl320": {
+      "id": "ejl320",
+      "locator": "JLCPCB public product offer C92494 OPA320AIDBVR, manufacturer, assembly and tiers",
+      "sha256": "5ac08f6813298142708656b84232d8b3934f61a8c794fe3f9ab80a6b5a538d67",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/TexasInstruments-OPA320AIDBVR/C92494"
+    },
+    "elem": {
+      "id": "elem",
+      "locator": "LEM IT 60-S Ultrastab 88.36.27.000.0 electrical data, offset and scale reference",
+      "sha256": "b4c8badbae017914777c743d426c45494c0192c1f680484619d92e56812ae4b6",
+      "type": "pdf",
+      "url": "https://www.lem.com/sites/default/files/products_datasheets/it_60-s-ultrastab-v4.pdf"
+    },
+    "epowerkit": {
+      "id": "epowerkit",
+      "locator": "Adafruit 5832, offer and description of 0.015 Ω shunt, assembly level accuracy and maximum current",
+      "sha256": "d7991d264810d15398e7136d75601048838b2a0cf3ea9fcc68e5c0c24fa6c373",
+      "type": "html",
+      "url": "https://www.adafruit.com/product/5832"
+    },
+    "erampseir": {
+      "id": "erampseir",
+      "locator": "Jin and colleagues (2005), opening and abstract. Identify stimulus error separately in paired tests",
+      "sha256": null,
+      "type": "web",
+      "url": "https://class.ece.iastate.edu/vlsi2/docs/Linked%20Publications/2005-06-LJ-ITOIAM.pdf"
+    },
+    "erccal": {
+      "id": "erccal",
+      "locator": "Michaeli, Šaliga, Sakmár and Buša (2008), pp. 1–5. Exponential code counts and source identification",
+      "sha256": "0e376d2f8366cab2397e3fcc56fbec088758c93b0708d21d909dd5a859b8a95e",
+      "type": "pdf",
+      "url": "https://www.imeko.info/publications/iwadc-2008/IMEKO-IWADC-2008-074.pdf"
+    },
+    "esdm": {
+      "id": "esdm",
+      "locator": "Siglent SDM3065X E03A pp.3–4 DC characteristics, warmup and power-line period count",
+      "sha256": "ac27a760d45d231a32ccb3df087781ca185315c8e5f5c506086d63af8375aa72",
+      "type": "pdf",
+      "url": "https://siglentna.com/wp-content/uploads/dlm_uploads/2023/04/SDM3065X_DataSheet_E03A.pdf"
+    },
+    "esdmstore": {
+      "id": "esdmstore",
+      "locator": "Siglent US SDM3065X price comparison, base version without scanner card",
+      "sha256": "01cde66eeee02f72ae72d10ac575c5ea0659ac4196d3679cff75146b13106c8e",
+      "type": "html",
+      "url": "https://siglentna.com/digital-multimeters/sdm3065x-6-%C2%BD-digits-dual-display-digital-multimeters/"
+    },
+    "eswref": {
+      "id": "eswref",
+      "locator": "TI SCDS412B pp.1,8,17, TMUX1134, individual selection, switch resistance and matching at 3.3 V",
+      "sha256": "6cedd719bcb2ac8a079f1b1dfe5aedbc063f9e200e501536a4d9b6fc72d34884",
+      "type": "pdf",
+      "url": "https://www.ti.com/lit/ds/symlink/tmux1134.pdf"
+    },
+    "evoltb": {
+      "id": "evoltb",
+      "locator": "TI SBOS513F p.1,7–9 OPA320 output buffer and settling under specified conditions",
+      "sha256": "0ec8512b3e6b38d801515f6e52fcda1302f473c11b42e6cb779a4b8e630d26d0",
+      "type": "pdf",
+      "url": "https://www.ti.com/lit/ds/symlink/opa320.pdf"
+    }
+  }
+}

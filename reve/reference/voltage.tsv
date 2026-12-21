@@ -1,0 +1,18 @@
+id	type	url	locator
+erccal	pdf	https://www.imeko.info/publications/iwadc-2008/IMEKO-IWADC-2008-074.pdf	Michaeli, Šaliga, Sakmár and Buša (2008), pp. 1–5. Exponential code counts and source identification
+erampseir	web	https://class.ece.iastate.edu/vlsi2/docs/Linked%20Publications/2005-06-LJ-ITOIAM.pdf	Jin and colleagues (2005), opening and abstract. Identify stimulus error separately in paired tests
+eadcalt	web	https://www.analog.com/en/resources/technical-articles/histogram-testing-determines-dnl-and-inl-errors.html	Analog Devices article, histogram testing and distinction between count and width
+eeht	web	https://ietresearch.onlinelibrary.wiley.com/doi/10.1049/el.2020.0180	Wu and colleagues (2020) Electronics Letters, DOI 10.1049/el.2020.0180. Exponential transition estimation
+eswref	pdf	https://www.ti.com/lit/ds/symlink/tmux1134.pdf	TI SCDS412B pp.1,8,17, TMUX1134, individual selection, switch resistance and matching at 3.3 V
+evoltb	pdf	https://www.ti.com/lit/ds/symlink/opa320.pdf	TI SBOS513F p.1,7–9 OPA320 output buffer and settling under specified conditions
+ejl1134	html	https://jlcpcb.com/partdetail/TexasInstruments-TMUX1134PWR/C2866620	JLCPCB public product offer C2866620 TMUX1134PWR, manufacturer, assembly and tiers
+ejl320	html	https://jlcpcb.com/partdetail/TexasInstruments-OPA320AIDBVR/C92494	JLCPCB public product offer C92494 OPA320AIDBVR, manufacturer, assembly and tiers
+einaref	pdf	https://www.ti.com/lit/ds/symlink/ina228.pdf	TI SLYS021A pp.1,5–6, shunt conversion and gain, VSHUNT resolution • INA228AIDGSR
+ejl228	html	https://jlcpcb.com/partdetail/TexasInstruments-INA228AIDGSR/C2887910	JLCPCB public product offer C2887910 INA228AIDGSR, manufacturer, assembly and tiers
+eina790	pdf	https://www.ti.com/lit/ds/symlink/ina790a.pdf	TI SBOSAA6B pp.1,6–9 INA790A integrated-shunt alternative
+ea40	pdf	https://assets.fluke.com/manuals/A40B____imeng0100.pdf	Fluke A40B Precision AC Current Shunt Set manual rev 1 (2009), specifications, DC offset and resistance uncertainty
+eflux	pdf	https://danisense.com/wp-content/uploads/DS50UB-1V.pdf	Danisense DS50UB-1V, 2022-11-24 pp.1–2. Nominal DC current and total error
+elem	pdf	https://www.lem.com/sites/default/files/products_datasheets/it_60-s-ultrastab-v4.pdf	LEM IT 60-S Ultrastab 88.36.27.000.0 electrical data, offset and scale reference
+esdm	pdf	https://siglentna.com/wp-content/uploads/dlm_uploads/2023/04/SDM3065X_DataSheet_E03A.pdf	Siglent SDM3065X E03A pp.3–4 DC characteristics, warmup and power-line period count
+epowerkit	html	https://www.adafruit.com/product/5832	Adafruit 5832, offer and description of 0.015 Ω shunt, assembly level accuracy and maximum current
+esdmstore	html	https://siglentna.com/digital-multimeters/sdm3065x-6-%C2%BD-digits-dual-display-digital-multimeters/	Siglent US SDM3065X price comparison, base version without scanner card
