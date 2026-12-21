@@ -1,0 +1,13 @@
+# Separate the work that needs the latest sample
+
+**Compare simplified C with the same fast regulator before committing to any processor split.** The [emulation](DISPATCH.md) rules out one implementation. A less general version could still run on inexpensive hardware. The fast deadline applies to the portion which depends on the last current reading. The entire frame still has a capacity bound.
+
+## Change one timing dependency at a time
+
+- Keep [the eight windings and torque test](CARRIER.md), 60 kHz switching, 1.5 million sets/s, 20 kHz encoder and triangular voltage history. Compare the full 12-sample, 3,820 Hz algorithm, a 4× finer edge timer with the same model, a prepared law with simpler field and dead-time calculations, a simpler encoder path, and a reduced sensor path. Include 8 samples, slower regulation and at least one creditable processor-only alternative. Check motion, light torque, the raw step and settling separately. Use additional high-frequency and held-sensor challenges. Preserve clipping and all refusals.
+- A pulse under the prepared law may depend on the encoder data **only after** the 75-sample window closes. That instant is one carrier ahead of the first target pulse. Precompute constants and past terms. Charge the CPU for them in their actual time windows. Keep the number and type of data transfers explicit. Do not infer a processor pass from a cycle proxy or a pin pass from logic synthesis.
+- Use development groups starting at 3950 for engineering, selection from 4200 and challenge from 4380. Keep one representative per viable scheduling strategy based first on no fault concealment, then motion passes, raw steps and least time demanded. Retain failed timing and protection cases. A protective path still has to succeed separately. This is a speed study inside an existing [engineering hold](../../VERIFICATION.md).
+
+## Test the limits of averaging
+
+The [STM32G4 reference manual, section 21.4.29](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf#page=651) describes triggered accumulation. A sum of eight unsigned 12-bit conversions needs 15 bits. Sixteen need 16 bits. Both fit without shifting. However, hardware offset subtraction becomes unavailable and the watchdog acts on high bits of the **oversampled result**. An individual clipped conversion can disappear. A credible configuration requires separate protection, clock and converter-overrun checks, and separate evidence for any claimed per-code correction or full-aperture observer. Retain the more expensive individual data path and a comparison against a DMA buffer even if the averages look equivalent.
