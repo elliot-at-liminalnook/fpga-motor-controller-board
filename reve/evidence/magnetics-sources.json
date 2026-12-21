@@ -1,0 +1,89 @@
+{
+  "observed_utc": "2026-12-21",
+  "sources": {
+    "ld_be8108": {
+      "id": "ld_be8108",
+      "locator": "Voltage, electrical speed and fit · raw, params and fit",
+      "sha256": "1be2469e34c6d441282090695af458da59afafa2c617b2b23dae8b92c9505972",
+      "type": "data",
+      "url": "https://raw.githubusercontent.com/mjbots/moteus/dfd74db65ce33b8e8a7bd9c37afc32e2ed7a1fe5/lib/python/moteus/test/testdata/ld_be8108.json"
+    },
+    "ld_capture": {
+      "id": "ld_capture",
+      "locator": "Fixture format · JSON writing and setup variables",
+      "sha256": "d63a47cea6fff319a656d41be70bf0ac463496730abaa3a0e67d2e7b808b63f4",
+      "type": "data",
+      "url": "https://raw.githubusercontent.com/mjbots/moteus/dfd74db65ce33b8e8a7bd9c37afc32e2ed7a1fe5/utils/measure_ld_data.py"
+    },
+    "ld_custom": {
+      "id": "ld_custom",
+      "locator": "Voltage, electrical speed and fit · raw, params and fit",
+      "sha256": "69fcdc2b86a145e7962d133b8a938476d8b534de6b2668a2350adfe80c001c1b",
+      "type": "data",
+      "url": "https://raw.githubusercontent.com/mjbots/moteus/dfd74db65ce33b8e8a7bd9c37afc32e2ed7a1fe5/lib/python/moteus/test/testdata/ld_custom.json"
+    },
+    "ld_flipsky6374": {
+      "id": "ld_flipsky6374",
+      "locator": "Voltage, electrical speed and fit · raw, params and fit",
+      "sha256": "9fc36cd96a1510154da6af3c9b49fd19861184cc18b599eb18715117baf2c7d5",
+      "type": "data",
+      "url": "https://raw.githubusercontent.com/mjbots/moteus/dfd74db65ce33b8e8a7bd9c37afc32e2ed7a1fe5/lib/python/moteus/test/testdata/ld_flipsky6374.json"
+    },
+    "ld_fw": {
+      "id": "ld_fw",
+      "locator": "mjbots field weakening guide · calibration and stability",
+      "sha256": "8f8bc83320ffb925b6da9b056200ba77ef790a01b6abe4fce7892df7f938c506",
+      "type": "data",
+      "url": "https://raw.githubusercontent.com/mjbots/moteus/dfd74db65ce33b8e8a7bd9c37afc32e2ed7a1fe5/docs/guides/field-weakening.md"
+    },
+    "ld_hoverboard": {
+      "id": "ld_hoverboard",
+      "locator": "Voltage, electrical speed and fit · raw, params and fit",
+      "sha256": "ee085c63a3752c82a36cc2113e67738b27c21f7939f2274c702ba92687cc2681",
+      "type": "data",
+      "url": "https://raw.githubusercontent.com/mjbots/moteus/dfd74db65ce33b8e8a7bd9c37afc32e2ed7a1fe5/lib/python/moteus/test/testdata/ld_hoverboard.json"
+    },
+    "ld_how": {
+      "id": "ld_how",
+      "locator": "Acquisition description · sampling medians at d-axis targets",
+      "sha256": "3aaef79643dc3f3b2e93fc0ac575132854b291dc09cc8a6225ebae77c99f1236",
+      "type": "data",
+      "url": "https://raw.githubusercontent.com/mjbots/moteus/dfd74db65ce33b8e8a7bd9c37afc32e2ed7a1fe5/lib/python/moteus/ld_measure.py"
+    },
+    "ld_mad8318": {
+      "id": "ld_mad8318",
+      "locator": "Voltage, electrical speed and fit · raw, params and fit",
+      "sha256": "76d531f3f17d8a53cdb1f157b57c86ea602e25a69294afac2e7832fc19288ea0",
+      "type": "data",
+      "url": "https://raw.githubusercontent.com/mjbots/moteus/dfd74db65ce33b8e8a7bd9c37afc32e2ed7a1fe5/lib/python/moteus/test/testdata/ld_mad8318.json"
+    },
+    "ld_mj5208": {
+      "id": "ld_mj5208",
+      "locator": "Voltage, electrical speed and fit · raw, params and fit",
+      "sha256": "6e92897bc0f8763c4a6704e2eeb00c5c14f6d29fd94435fe936bd0889c2228ae",
+      "type": "data",
+      "url": "https://raw.githubusercontent.com/mjbots/moteus/dfd74db65ce33b8e8a7bd9c37afc32e2ed7a1fe5/lib/python/moteus/test/testdata/ld_mj5208.json"
+    },
+    "ld_solver": {
+      "id": "ld_solver",
+      "locator": "mjbots fitting definition · reject_outliers, global_fit and analyze_detailed",
+      "sha256": "60e90ab1280d2f458b5648cd0b067fc3360a093a5d854c9ba2f4744e0c0f56cb",
+      "type": "data",
+      "url": "https://raw.githubusercontent.com/mjbots/moteus/dfd74db65ce33b8e8a7bd9c37afc32e2ed7a1fe5/lib/python/moteus/ld_saturation.py"
+    },
+    "ld_spindle": {
+      "id": "ld_spindle",
+      "locator": "Voltage, electrical speed and fit · raw, params and fit",
+      "sha256": "99bd6a6d1cb083c583251e5d85032499fc51aef7b83f0eb4011bf36b3f8c45ce",
+      "type": "data",
+      "url": "https://raw.githubusercontent.com/mjbots/moteus/dfd74db65ce33b8e8a7bd9c37afc32e2ed7a1fe5/lib/python/moteus/test/testdata/ld_spindle.json"
+    },
+    "ld_test": {
+      "id": "ld_test",
+      "locator": "mjbots unit tests · test_analyze_*",
+      "sha256": "d787755e4b02cef9341dd69cbe400483e3488a6fbb1796e49c80924637b350e3",
+      "type": "data",
+      "url": "https://raw.githubusercontent.com/mjbots/moteus/dfd74db65ce33b8e8a7bd9c37afc32e2ed7a1fe5/lib/python/moteus/test/ld_saturation_test.py"
+    }
+  }
+}

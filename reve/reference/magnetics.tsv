@@ -1,0 +1,13 @@
+id	type	url	locator
+ld_mj5208	data	https://raw.githubusercontent.com/mjbots/moteus/dfd74db65ce33b8e8a7bd9c37afc32e2ed7a1fe5/lib/python/moteus/test/testdata/ld_mj5208.json	Voltage, electrical speed and fit · raw, params and fit
+ld_mad8318	data	https://raw.githubusercontent.com/mjbots/moteus/dfd74db65ce33b8e8a7bd9c37afc32e2ed7a1fe5/lib/python/moteus/test/testdata/ld_mad8318.json	Voltage, electrical speed and fit · raw, params and fit
+ld_be8108	data	https://raw.githubusercontent.com/mjbots/moteus/dfd74db65ce33b8e8a7bd9c37afc32e2ed7a1fe5/lib/python/moteus/test/testdata/ld_be8108.json	Voltage, electrical speed and fit · raw, params and fit
+ld_spindle	data	https://raw.githubusercontent.com/mjbots/moteus/dfd74db65ce33b8e8a7bd9c37afc32e2ed7a1fe5/lib/python/moteus/test/testdata/ld_spindle.json	Voltage, electrical speed and fit · raw, params and fit
+ld_hoverboard	data	https://raw.githubusercontent.com/mjbots/moteus/dfd74db65ce33b8e8a7bd9c37afc32e2ed7a1fe5/lib/python/moteus/test/testdata/ld_hoverboard.json	Voltage, electrical speed and fit · raw, params and fit
+ld_custom	data	https://raw.githubusercontent.com/mjbots/moteus/dfd74db65ce33b8e8a7bd9c37afc32e2ed7a1fe5/lib/python/moteus/test/testdata/ld_custom.json	Voltage, electrical speed and fit · raw, params and fit
+ld_flipsky6374	data	https://raw.githubusercontent.com/mjbots/moteus/dfd74db65ce33b8e8a7bd9c37afc32e2ed7a1fe5/lib/python/moteus/test/testdata/ld_flipsky6374.json	Voltage, electrical speed and fit · raw, params and fit
+ld_test	data	https://raw.githubusercontent.com/mjbots/moteus/dfd74db65ce33b8e8a7bd9c37afc32e2ed7a1fe5/lib/python/moteus/test/ld_saturation_test.py	mjbots unit tests · test_analyze_*
+ld_solver	data	https://raw.githubusercontent.com/mjbots/moteus/dfd74db65ce33b8e8a7bd9c37afc32e2ed7a1fe5/lib/python/moteus/ld_saturation.py	mjbots fitting definition · reject_outliers, global_fit and analyze_detailed
+ld_how	data	https://raw.githubusercontent.com/mjbots/moteus/dfd74db65ce33b8e8a7bd9c37afc32e2ed7a1fe5/lib/python/moteus/ld_measure.py	Acquisition description · sampling medians at d-axis targets
+ld_capture	data	https://raw.githubusercontent.com/mjbots/moteus/dfd74db65ce33b8e8a7bd9c37afc32e2ed7a1fe5/utils/measure_ld_data.py	Fixture format · JSON writing and setup variables
+ld_fw	data	https://raw.githubusercontent.com/mjbots/moteus/dfd74db65ce33b8e8a7bd9c37afc32e2ed7a1fe5/docs/guides/field-weakening.md	mjbots field weakening guide · calibration and stability
