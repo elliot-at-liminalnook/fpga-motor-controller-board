@@ -1,5 +1,7 @@
 # Verification and acceptance
 
+**Use the [Revision E comparison rules](docs/rev-e/EVALUATION.md) before tuning the controller.** [Check E independently](reve/README.md). Keep each condition, first fault and unsuccessful installation visible.
+
 **Revision E retains all ten open gates.** Keep the [D checkpoint](revd/HANDOVER.md) intact. Record executed code, clock and interface models, substitutions, input sources, independent checks and failed trials. Compare equivalent conditions and include commissioning refusals in the denominator. Any eligible control proposal still needs independent authorization. No physical evidence follows from a simulation.
 
 **December 21 · Revision D commercial study.** [Replay the catalog, commissioning, paired motion and price calculations](revd/market/README.md). All 144 D tests passed, including the weak-material counterexample and independent task counts. The three commercial panels contain 1,920 simulated pair cases across all alternatives. The first has only one successful reference rescue. The [original gate](docs/rev-d/CONTRACT.md) remains unmet. A supplier listing establishes no fit, safety, stock reservation or manufacturing approval.

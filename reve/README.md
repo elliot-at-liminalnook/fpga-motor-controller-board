@@ -60,3 +60,7 @@ python3 -Bm reve.lab.brake_room --local
 ```
 
 The historical reader's last line about the n1 reflects its KiCad scope. The E reader checks the EAGLE exports separately. The n1 mutation using vendor files is skipped by the unit tests when the inputs are absent. This skip never substitutes for the source check.
+
+## Check the frozen Revision E comparison rules
+
+**Use [E1](../docs/rev-e/EVALUATION.md) for new controller choices.** Run `python3 -Bm reve.lab.cohort` to verify the registered scenarios, four independent lot namespaces and thirteen random processes. Run `python3 -Bm reve.lab.trace` to check the [requirements map](../docs/rev-e/TRACE.md). Preserve the first protocol and record any extension separately.

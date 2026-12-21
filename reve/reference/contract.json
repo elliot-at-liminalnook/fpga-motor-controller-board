@@ -1,0 +1,41 @@
+{
+  "contract": "E1",
+  "declared_utc": "2026-12-21",
+  "scope": "Provisional simulation screens before E controller selection. Every release gate remains open.",
+  "seed_family": {"development": 1260580079, "selection": 2960701833, "challenge": 3616037078, "confirmation": 2014746952},
+  "signed_phase_peak_A": {
+    "P": {"absolute_A":0.002, "change_A":0.005, "band_noise_A":0.001},
+    "H": {"absolute_A":0.020, "change_A":0.050, "band_noise_A":0.010}
+  },
+  "current": {
+    "temperature_C": [0,25,60],
+    "relative_error":0.005, "angles":12, "band_Hz":100,
+    "paired_repeats":30, "min_correct_signs":29,
+    "window_ms":100, "relative_step_error":0.2, "coverage":0.95,
+    "request_fraction":[0,0.01,0.1,0.5,1]
+  },
+  "local": {
+    "frequency_Hz":20000, "sample_to_output_us":50,
+    "jitter_us":0.5, "bandwidth_Hz":1000, "margin_deg":45,
+    "overshoot_fraction":0.15, "interaction_Hz":2000, "output_torque_Hz":50,
+    "disturbance_to_first_duty_us":1000
+  },
+  "coordination": {
+    "axes":[24,48], "epochs":1000000, "period_us":1000, "skew_us":5,
+    "command_bytes":48, "state_bytes":48, "delivery_us":945
+  },
+  "history": {
+    "tick_Hz":2000, "bytes_per_axis":16, "span_ms":100,
+    "goal_post_samples":50, "optional_Hz":20000, "optional_bytes_per_two_axes":64, "optional_ms":2000
+  },
+  "compute": {"logic_reserve":0.2, "ram_reserve":0.2, "dsp_reserve":0.2, "frequency_uplift":0.2},
+  "tasks": {
+    "grip": {"protocol":"docs/rev-c/force/affordable/PROTOCOL.md", "families":10, "reference_min":24, "paired_min":128, "retention":0.90, "floor":0.75},
+    "balance": {"initial_tilt_deg":3, "excursion_deg":15, "settled_deg":2, "recover_s":1, "travel_m":0.50},
+    "joint": {"test_Hz":50, "heavy_bias_Nm":8.64, "heavy_sine_Nm":3.456, "arm_bias_Nm":1.60, "arm_sine_Nm":0.640, "finger_bias_Nm":0.14, "finger_sine_Nm":0.0007},
+    "heavy": {"hold_A":30,"peak_A":60,"burst_s":[0.20,0.24,2],"joint_speed_rad_s":12,"challenge_rad_s":24},
+    "contact": {"approach_m_s":0.12,"surface_N_per_mm":[2.5,25],"obstacle_mm":24,"trigger_N":2},
+    "brushed": {"search_A":0.75,"switching_Hz":40000,"low_L_uH":65},
+    "low_inductance": {"phase_uH":[8.8,16], "addition_ohm":0.005, "rail_V":42}
+  }
+}
