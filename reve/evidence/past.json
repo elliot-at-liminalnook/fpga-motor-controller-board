@@ -1,0 +1,776 @@
+{
+  "environment": {
+    "base": "a16aeba982c757b4c649875311ef08153294c5ba",
+    "group": "reference",
+    "results": [
+      {
+        "command": "revc.commercial",
+        "log_sha256": "999e76f26b4c579e6b1d448a530b9b47d6e4cec09b494f368b51cbf63c4f5cdb",
+        "seconds": 0.09,
+        "status": 0,
+        "utc": "2026-12-21T16:37:25+00:00"
+      },
+      {
+        "command": "revc.catalog_motor",
+        "log_sha256": "c63456d1f86fceff6ec67b3f40a7850b5222ac65ed23f4628ba5c971701c6a71",
+        "seconds": 0.07,
+        "status": 0,
+        "utc": "2026-12-21T16:37:25+00:00"
+      },
+      {
+        "command": "revc.actuator",
+        "log_sha256": "a680cfae3b2cd8503b19f0757e38eecd7bc313c2065401184e2867d87e955d37",
+        "seconds": 0.22,
+        "status": 0,
+        "utc": "2026-12-21T16:37:26+00:00"
+      },
+      {
+        "command": "revc.native motor",
+        "log_sha256": "34be7b5e57f1d843a0200f343580efc5e355d537e2cf668ed4820a056a9829f9",
+        "seconds": 0.81,
+        "status": 0,
+        "utc": "2026-12-21T16:37:26+00:00"
+      },
+      {
+        "command": "revc.native charge",
+        "log_sha256": "aa927939befadd863d154d0d3ec14d881a930540345410809db744c15f695920",
+        "seconds": 0.68,
+        "status": 0,
+        "utc": "2026-12-21T16:37:27+00:00"
+      },
+      {
+        "command": "revc.native bridge",
+        "log_sha256": "ea309dd895261187ff193063a20cae47e25994cb0452bf36cccb15e9e7ec9161",
+        "seconds": 0.69,
+        "status": 0,
+        "utc": "2026-12-21T16:37:27+00:00"
+      },
+      {
+        "command": "revc.native permission",
+        "log_sha256": "8063e82701db52aee55160478e627d2c97c18a9920714b1b5af661767f7a5e46",
+        "seconds": 1.05,
+        "status": 0,
+        "utc": "2026-12-21T16:37:28+00:00"
+      },
+      {
+        "command": "revc.model",
+        "log_sha256": "bfa9bdaaf30f0138f85ee9fb9c94d1a9a4c36c3b631693a2cd874888e6faa1d2",
+        "seconds": 8.23,
+        "status": 0,
+        "utc": "2026-12-21T16:37:29+00:00"
+      },
+      {
+        "command": "revc.baseline",
+        "log_sha256": "3dc701eaff285ca2e0c580bf64ec02ce94dc3d54fa944b5ef79279916affc4ab",
+        "seconds": 55.71,
+        "status": 0,
+        "utc": "2026-12-21T16:37:37+00:00"
+      },
+      {
+        "command": "revc.partner_check",
+        "log_sha256": "c6ed1a9b987ad5f0987ad06ce589fe8a0564b6f0fbf57dd86f517d41983ecfdb",
+        "seconds": 39.75,
+        "status": 0,
+        "utc": "2026-12-21T16:38:33+00:00"
+      },
+      {
+        "command": "revc.integrated",
+        "log_sha256": "6e152f1bdb7adeeb193fedcad505d563829cdb92f3727e56470ee0defd3897fd",
+        "seconds": 134.84,
+        "status": 0,
+        "utc": "2026-12-21T16:39:13+00:00"
+      },
+      {
+        "command": "revc.m4run",
+        "log_sha256": "5713871f822beab1135eda09d38b22ed6714b317d1ac94b179089ff86b676a8e",
+        "seconds": 0.3,
+        "status": 1,
+        "utc": "2026-12-21T16:41:28+00:00"
+      },
+      {
+        "command": "revc.m4drive",
+        "log_sha256": "1a26a0f0ba18d028154d7e1c56708fba63f62f6007d7f94d377d1d2b3c61d92b",
+        "seconds": 0.19,
+        "status": 1,
+        "utc": "2026-12-21T16:41:28+00:00"
+      },
+      {
+        "command": "revc.aperture",
+        "log_sha256": "3dd9024420cf0fb881a70c88c7dceb46fff17e4f4ce83f819c944f2548c2e9be",
+        "seconds": 0.19,
+        "status": 1,
+        "utc": "2026-12-21T16:41:28+00:00"
+      },
+      {
+        "command": "revc.m4zero",
+        "log_sha256": "50ba37afcb4fab4e93c67e64ea8bd4654837e4f4630b52cdafa5fdd92972a939",
+        "seconds": 0.28,
+        "status": 1,
+        "utc": "2026-12-21T16:41:28+00:00"
+      },
+      {
+        "command": "revc.residual",
+        "log_sha256": "113ae874393fe6ad9c45336ae97d17d767dfdefdbe8e865e1578048fdfd2739f",
+        "seconds": 1.89,
+        "status": 0,
+        "utc": "2026-12-21T16:41:28+00:00"
+      },
+      {
+        "command": "revc.command_fit",
+        "log_sha256": "51a076f0ca725f531ab41ca76645ba994f1526bbee643e7ff5ed810311ce11e7",
+        "seconds": 1.34,
+        "status": 0,
+        "utc": "2026-12-21T16:41:30+00:00"
+      },
+      {
+        "command": "revc.identify",
+        "log_sha256": "e7c5420393f26ec3c19fc9d41c0cfb2476f7c890d1483d004175aac16d3e648f",
+        "seconds": 4.57,
+        "status": 0,
+        "utc": "2026-12-21T16:41:32+00:00"
+      },
+      {
+        "command": "revc.commission",
+        "log_sha256": "b81d4b0e69fdc5bb5b5261939dbca1292c5e9f6ef709b9df039c553a386c291c",
+        "seconds": 1.2,
+        "status": 0,
+        "utc": "2026-12-21T16:41:36+00:00"
+      },
+      {
+        "command": "revc.messages",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "seconds": 0.36,
+        "status": 0,
+        "utc": "2026-12-21T16:41:37+00:00"
+      },
+      {
+        "command": "revc.queue_faults",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "seconds": 7.06,
+        "status": 0,
+        "utc": "2026-12-21T16:41:38+00:00"
+      },
+      {
+        "command": "revc.network_clock",
+        "log_sha256": "d9b832d1dce082fd4fc56e95fbcc197ccc01b0ab6c14098f6802308d80e498a0",
+        "seconds": 0.32,
+        "status": 1,
+        "utc": "2026-12-21T16:41:45+00:00"
+      },
+      {
+        "command": "revc.bus_time",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "seconds": 0.12,
+        "status": 0,
+        "utc": "2026-12-21T16:41:45+00:00"
+      },
+      {
+        "command": "revc.fleet",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "seconds": 0.37,
+        "status": 0,
+        "utc": "2026-12-21T16:41:45+00:00"
+      },
+      {
+        "command": "revc.native permit",
+        "log_sha256": "70e6a42d3422b0b218a6bc93343b8bf9f5e7fe369eb5c4a4067d70517656a541",
+        "seconds": 0.59,
+        "status": 0,
+        "utc": "2026-12-21T16:41:46+00:00"
+      },
+      {
+        "command": "revc.synchrony",
+        "log_sha256": "3f752367fa5833bf6ac2382189693d97956f4efb993b17a5b8c653c058d91a0e",
+        "seconds": 52.79,
+        "status": 0,
+        "utc": "2026-12-21T16:41:46+00:00"
+      },
+      {
+        "command": "revc.flight",
+        "log_sha256": "07f138a52714c59fe52022f25b189d2f1c92e8e52295fecf0fef47dd85b8ea86",
+        "seconds": 0.46,
+        "status": 1,
+        "utc": "2026-12-21T16:42:39+00:00"
+      },
+      {
+        "command": "revc.junction",
+        "log_sha256": "1bf300c226428b2e76be284e6bc4ca83b81bc61611cbced11d7a1c3fe08b9489",
+        "seconds": 6.48,
+        "status": 0,
+        "utc": "2026-12-21T16:42:40+00:00"
+      },
+      {
+        "command": "revc.coast_spice",
+        "log_sha256": "3779a3458ca283032a8e2963274b0e49e4a6c49679c2be9ab0c0fe2f188d1e09",
+        "seconds": 0.07,
+        "status": 1,
+        "utc": "2026-12-21T16:42:46+00:00"
+      },
+      {
+        "command": "revc.reject",
+        "log_sha256": "004329942ba51905a798485b399c96a0bbaed501532dc727983007e572a64995",
+        "seconds": 31.81,
+        "status": 0,
+        "utc": "2026-12-21T16:42:46+00:00"
+      },
+      {
+        "command": "revc.stall",
+        "log_sha256": "fc95edbd7b180dd02536c621c82d676d5fa86369f132be7c88827b5bc14e93d4",
+        "seconds": 80.92,
+        "status": 0,
+        "utc": "2026-12-21T16:43:18+00:00"
+      },
+      {
+        "command": "revc.guard",
+        "log_sha256": "1ec94a9a045eb6af6a0f8e142e6276f4a7ba9c5732d2bbc0a7f9509b0c0a0bee",
+        "seconds": 6.52,
+        "status": 0,
+        "utc": "2026-12-21T16:44:39+00:00"
+      },
+      {
+        "command": "revc.formal_run guard",
+        "log_sha256": "ec5a795eabd51472bde64bc93a51673bc1bbcc14028fb6e49d25d41461c28c8d",
+        "seconds": 3.9,
+        "status": 0,
+        "utc": "2026-12-21T16:44:45+00:00"
+      },
+      {
+        "command": "revc.harness",
+        "log_sha256": "4d21fa97d320a883c2010d68e51337c0e6be16e4f5355c48f485a7e070e2ac43",
+        "seconds": 0.82,
+        "status": 0,
+        "utc": "2026-12-21T16:44:49+00:00"
+      },
+      {
+        "command": "revc.grants",
+        "log_sha256": "d89e1647007bb56dcaa327d2681cbafbe6e5593439e5090ae543a7c4f2bdf77f",
+        "seconds": 5.91,
+        "status": 0,
+        "utc": "2026-12-21T16:44:50+00:00"
+      },
+      {
+        "command": "revc.support",
+        "log_sha256": "dd841f6279966597852ffc53a322088171b214c3fe94b41252ac98dcc3ad59d5",
+        "seconds": 0.2,
+        "status": 0,
+        "utc": "2026-12-21T16:44:56+00:00"
+      },
+      {
+        "command": "revc.fall",
+        "log_sha256": "f900f5346c17d8a72d38461995da292844c374d5b122974c208f54d3d61c6195",
+        "seconds": 1.58,
+        "status": 0,
+        "utc": "2026-12-21T16:44:56+00:00"
+      },
+      {
+        "command": "revc.island",
+        "log_sha256": "35b6614abd8332c05a09be2dbbac9418eb9ee1f564c0d12d1d918d2688e48f39",
+        "seconds": 0.12,
+        "status": 0,
+        "utc": "2026-12-21T16:44:58+00:00"
+      },
+      {
+        "command": "revc.sharing",
+        "log_sha256": "d47a22ede59b624c9f04125c9ed213a534f55bb87cfb5350f38a29e9a9d85423",
+        "seconds": 1.02,
+        "status": 0,
+        "utc": "2026-12-21T16:44:58+00:00"
+      },
+      {
+        "command": "revc.work_mix",
+        "log_sha256": "0620d8e6efa1f6c809e1f6237f94dcd2215f4b23b65a04ef3eb14c15c51fbecb",
+        "seconds": 6.26,
+        "status": 0,
+        "utc": "2026-12-21T16:44:59+00:00"
+      },
+      {
+        "command": "revc.winding_cycle",
+        "log_sha256": "3d09403fde4d3f0f40a850f8787f86fc1eeb382a5f4622bbec6a13b9e64c19a1",
+        "seconds": 7.1,
+        "status": 0,
+        "utc": "2026-12-21T16:45:05+00:00"
+      },
+      {
+        "command": "revc.cycle_mean",
+        "log_sha256": "9c58476ea795509b517d80b105fae65e7d4d11775d3b407cc136044a1711d25a",
+        "seconds": 2.2,
+        "status": 0,
+        "utc": "2026-12-21T16:45:12+00:00"
+      },
+      {
+        "command": "revd.audit",
+        "log_sha256": "bb561be52798aea301d986cf029bce4faf7eedd431d7bdb8f1fbfc1b5bbb9415",
+        "seconds": 5.23,
+        "status": 0,
+        "utc": "2026-12-21T16:45:14+00:00"
+      },
+      {
+        "command": "revd.market.screen",
+        "log_sha256": "047d4f7a696876ab521c41cfd12a088b8d5d751096ac3c64d8fd78d918e63919",
+        "seconds": 2.47,
+        "status": 0,
+        "utc": "2026-12-21T16:45:20+00:00"
+      },
+      {
+        "command": "revd.market.trials --summary",
+        "log_sha256": "3fd355621190c3d37f1460e7b58c034144fac1f86404c2918a366cf49c5b8c9c",
+        "seconds": 0.87,
+        "status": 0,
+        "utc": "2026-12-21T16:45:22+00:00"
+      },
+      {
+        "command": "revd.market.gears --summary",
+        "log_sha256": "a0cab4d45cfe92457e008b6b80e51a2db6776cb69d792c1e80e80a02524f3abb",
+        "seconds": 0.66,
+        "status": 0,
+        "utc": "2026-12-21T16:45:23+00:00"
+      },
+      {
+        "command": "revd.market.length --summary",
+        "log_sha256": "62253cdc3a9c2b866264a4653a0553fcd5b7db2be3e59738d06092fbbdd36b36",
+        "seconds": 2.44,
+        "status": 0,
+        "utc": "2026-12-21T16:45:24+00:00"
+      },
+      {
+        "command": "revd.market.resilience",
+        "log_sha256": "7fc2fc6c0f1efd6c584abde6e7c11a525b731e060459114410a8be0533a617b2",
+        "seconds": 1.63,
+        "status": 0,
+        "utc": "2026-12-21T16:45:26+00:00"
+      }
+    ]
+  },
+  "motion": {
+    "base": "a16aeba982c757b4c649875311ef08153294c5ba",
+    "group": "motion",
+    "results": [
+      {
+        "command": "revc.dyno",
+        "log_sha256": "9ab6e6ca70a33e8b819dbcc9723098629a5629d821fd0b6dfbd6731a163afd84",
+        "seconds": 170.13,
+        "status": 0,
+        "utc": "2026-12-21T16:58:10+00:00"
+      },
+      {
+        "command": "revc.shortlist",
+        "log_sha256": "f207fda83fb7b8842a1cc1764b74987d3c05189247fc64b86909785915fed794",
+        "seconds": 0.54,
+        "status": 0,
+        "utc": "2026-12-21T17:01:00+00:00"
+      },
+      {
+        "command": "revc.force.probes",
+        "log_sha256": "558ffea79e67b4580f79bc5ae02a1eb08e1b79a9f012e3305a29966c3275c1b5",
+        "seconds": 55.25,
+        "status": 0,
+        "utc": "2026-12-21T17:01:01+00:00"
+      },
+      {
+        "command": "revc.force.settling",
+        "log_sha256": "22e3da62df4c50ab01d3fa6fffe4b87ce07a5240eac1947fa25a855662bfc95d",
+        "seconds": 132.83,
+        "status": 0,
+        "utc": "2026-12-21T17:01:56+00:00"
+      },
+      {
+        "command": "revc.force.reference",
+        "log_sha256": "73d3634b9e2133281fbe0adb06f6073d5c83d0af711e42ec906630fdd9166387",
+        "seconds": 1.63,
+        "status": 0,
+        "utc": "2026-12-21T17:04:09+00:00"
+      },
+      {
+        "command": "revc.force.friction",
+        "log_sha256": "c23a0c89650c937efb993b6dd2d21210417b0682bbc496b431ad1d8c4c98bcb9",
+        "seconds": 139.6,
+        "status": 0,
+        "utc": "2026-12-21T17:04:11+00:00"
+      },
+      {
+        "command": "revc.routed_arm",
+        "log_sha256": "7fe18c807589c4c8d372090d489363f072064abbc8e062539b4b3164bcd62247",
+        "seconds": 211.67,
+        "status": 0,
+        "utc": "2026-12-21T17:06:30+00:00"
+      },
+      {
+        "command": "revc.approach",
+        "log_sha256": "bf8cfe13d7da4d40e73818c6eeae857c1437d0fa63184758f8d897ddc4715027",
+        "seconds": 212.91,
+        "status": 0,
+        "utc": "2026-12-21T17:10:02+00:00"
+      },
+      {
+        "command": "revc.progress",
+        "log_sha256": "4cc401bbbc76198de7c148f9f61029c6c24d72af669059920627a24e4388fd36",
+        "seconds": 534.29,
+        "status": 0,
+        "utc": "2026-12-21T17:13:35+00:00"
+      },
+      {
+        "command": "revc.arm_loss",
+        "log_sha256": "dbf150d2ecb1e5b160482a451191e8c7a1cb0d170682668d4f27f3153cf9c293",
+        "seconds": 352.18,
+        "status": 0,
+        "utc": "2026-12-21T17:22:29+00:00"
+      },
+      {
+        "command": "revc.command_fit",
+        "log_sha256": "51a076f0ca725f531ab41ca76645ba994f1526bbee643e7ff5ed810311ce11e7",
+        "seconds": 1.43,
+        "status": 0,
+        "utc": "2026-12-21T17:28:21+00:00"
+      }
+    ]
+  },
+  "reference": {
+    "base": "a16aeba982c757b4c649875311ef08153294c5ba",
+    "group": "reference",
+    "results": [
+      {
+        "command": "revc.commercial",
+        "log_sha256": "999e76f26b4c579e6b1d448a530b9b47d6e4cec09b494f368b51cbf63c4f5cdb",
+        "seconds": 0.08,
+        "status": 0,
+        "utc": "2026-12-21T16:45:42+00:00"
+      },
+      {
+        "command": "revc.catalog_motor",
+        "log_sha256": "c63456d1f86fceff6ec67b3f40a7850b5222ac65ed23f4628ba5c971701c6a71",
+        "seconds": 0.06,
+        "status": 0,
+        "utc": "2026-12-21T16:45:42+00:00"
+      },
+      {
+        "command": "revc.actuator",
+        "log_sha256": "a680cfae3b2cd8503b19f0757e38eecd7bc313c2065401184e2867d87e955d37",
+        "seconds": 0.2,
+        "status": 0,
+        "utc": "2026-12-21T16:45:42+00:00"
+      },
+      {
+        "command": "revc.native motor",
+        "log_sha256": "34be7b5e57f1d843a0200f343580efc5e355d537e2cf668ed4820a056a9829f9",
+        "seconds": 0.67,
+        "status": 0,
+        "utc": "2026-12-21T16:45:43+00:00"
+      },
+      {
+        "command": "revc.native charge",
+        "log_sha256": "aa927939befadd863d154d0d3ec14d881a930540345410809db744c15f695920",
+        "seconds": 0.65,
+        "status": 0,
+        "utc": "2026-12-21T16:45:43+00:00"
+      },
+      {
+        "command": "revc.native bridge",
+        "log_sha256": "ea309dd895261187ff193063a20cae47e25994cb0452bf36cccb15e9e7ec9161",
+        "seconds": 0.66,
+        "status": 0,
+        "utc": "2026-12-21T16:45:44+00:00"
+      },
+      {
+        "command": "revc.native permission",
+        "log_sha256": "8063e82701db52aee55160478e627d2c97c18a9920714b1b5af661767f7a5e46",
+        "seconds": 1.0,
+        "status": 0,
+        "utc": "2026-12-21T16:45:45+00:00"
+      },
+      {
+        "command": "revc.model",
+        "log_sha256": "bfa9bdaaf30f0138f85ee9fb9c94d1a9a4c36c3b631693a2cd874888e6faa1d2",
+        "seconds": 7.63,
+        "status": 0,
+        "utc": "2026-12-21T16:45:46+00:00"
+      },
+      {
+        "command": "revc.baseline",
+        "log_sha256": "3dc701eaff285ca2e0c580bf64ec02ce94dc3d54fa944b5ef79279916affc4ab",
+        "seconds": 54.32,
+        "status": 0,
+        "utc": "2026-12-21T16:45:53+00:00"
+      },
+      {
+        "command": "revc.partner_check",
+        "log_sha256": "c6ed1a9b987ad5f0987ad06ce589fe8a0564b6f0fbf57dd86f517d41983ecfdb",
+        "seconds": 35.55,
+        "status": 0,
+        "utc": "2026-12-21T16:46:48+00:00"
+      },
+      {
+        "command": "revc.integrated",
+        "log_sha256": "6e152f1bdb7adeeb193fedcad505d563829cdb92f3727e56470ee0defd3897fd",
+        "seconds": 124.95,
+        "status": 0,
+        "utc": "2026-12-21T16:47:23+00:00"
+      },
+      {
+        "command": "revc.m4run",
+        "log_sha256": "ce7e617bcca34dc832cb752abac644f7501c261c82eb72b1bb307eca2f9fe872",
+        "seconds": 1.2,
+        "status": 0,
+        "utc": "2026-12-21T16:49:28+00:00"
+      },
+      {
+        "command": "revc.m4drive",
+        "log_sha256": "871885140322db99d82c3686b0232811f3ba71c542c4710d690245c313a72ef6",
+        "seconds": 15.85,
+        "status": 0,
+        "utc": "2026-12-21T16:49:29+00:00"
+      },
+      {
+        "command": "revc.aperture",
+        "log_sha256": "e57ad4fc98fa8a03fc0e70b1bd5ee8917fbaf0d8a46f8ffc97d9632f8e61a6bb",
+        "seconds": 37.21,
+        "status": 0,
+        "utc": "2026-12-21T16:49:45+00:00"
+      },
+      {
+        "command": "revc.m4zero",
+        "log_sha256": "b1755caf34cf3b913d00113c5af136734f76ac3cb632c606c2857b96590cb25f",
+        "seconds": 22.52,
+        "status": 0,
+        "utc": "2026-12-21T16:50:22+00:00"
+      },
+      {
+        "command": "revc.residual",
+        "log_sha256": "113ae874393fe6ad9c45336ae97d17d767dfdefdbe8e865e1578048fdfd2739f",
+        "seconds": 1.75,
+        "status": 0,
+        "utc": "2026-12-21T16:50:45+00:00"
+      },
+      {
+        "command": "revc.command_fit",
+        "log_sha256": "51a076f0ca725f531ab41ca76645ba994f1526bbee643e7ff5ed810311ce11e7",
+        "seconds": 1.28,
+        "status": 0,
+        "utc": "2026-12-21T16:50:47+00:00"
+      },
+      {
+        "command": "revc.identify",
+        "log_sha256": "e7c5420393f26ec3c19fc9d41c0cfb2476f7c890d1483d004175aac16d3e648f",
+        "seconds": 4.28,
+        "status": 0,
+        "utc": "2026-12-21T16:50:48+00:00"
+      },
+      {
+        "command": "revc.commission",
+        "log_sha256": "b81d4b0e69fdc5bb5b5261939dbca1292c5e9f6ef709b9df039c553a386c291c",
+        "seconds": 1.14,
+        "status": 0,
+        "utc": "2026-12-21T16:50:52+00:00"
+      },
+      {
+        "command": "revc.messages",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "seconds": 0.34,
+        "status": 0,
+        "utc": "2026-12-21T16:50:53+00:00"
+      },
+      {
+        "command": "revc.queue_faults",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "seconds": 6.56,
+        "status": 0,
+        "utc": "2026-12-21T16:50:54+00:00"
+      },
+      {
+        "command": "revc.alignment",
+        "log_sha256": "a3b35a4ba838ab457e01bc4ecff48faaca0f8619e55c6208a2b7b8cd88f2e749",
+        "seconds": 167.15,
+        "status": 0,
+        "utc": "2026-12-21T16:51:00+00:00"
+      },
+      {
+        "command": "revc.network_clock",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "seconds": 1.39,
+        "status": 0,
+        "utc": "2026-12-21T16:53:47+00:00"
+      },
+      {
+        "command": "revc.bus_time",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "seconds": 0.11,
+        "status": 0,
+        "utc": "2026-12-21T16:53:49+00:00"
+      },
+      {
+        "command": "revc.fleet",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "seconds": 0.35,
+        "status": 0,
+        "utc": "2026-12-21T16:53:49+00:00"
+      },
+      {
+        "command": "revc.native permit",
+        "log_sha256": "70e6a42d3422b0b218a6bc93343b8bf9f5e7fe369eb5c4a4067d70517656a541",
+        "seconds": 0.57,
+        "status": 0,
+        "utc": "2026-12-21T16:53:49+00:00"
+      },
+      {
+        "command": "revc.synchrony",
+        "log_sha256": "3f752367fa5833bf6ac2382189693d97956f4efb993b17a5b8c653c058d91a0e",
+        "seconds": 52.58,
+        "status": 0,
+        "utc": "2026-12-21T16:53:50+00:00"
+      },
+      {
+        "command": "revc.flight",
+        "log_sha256": "a5f9bcb1f423a7b2687e6baff1b16665c09bfc983971d313c2f6ab7c75b4be38",
+        "seconds": 5.68,
+        "status": 0,
+        "utc": "2026-12-21T16:54:42+00:00"
+      },
+      {
+        "command": "revc.junction",
+        "log_sha256": "1bf300c226428b2e76be284e6bc4ca83b81bc61611cbced11d7a1c3fe08b9489",
+        "seconds": 6.35,
+        "status": 0,
+        "utc": "2026-12-21T16:54:48+00:00"
+      },
+      {
+        "command": "revc.coast_spice",
+        "log_sha256": "3a0929a469d5da79c5f6d9eb76d24355a5d8dac9de54ab33d095e0d6103d8250",
+        "seconds": 26.46,
+        "status": 0,
+        "utc": "2026-12-21T16:54:54+00:00"
+      },
+      {
+        "command": "revc.reject",
+        "log_sha256": "004329942ba51905a798485b399c96a0bbaed501532dc727983007e572a64995",
+        "seconds": 30.36,
+        "status": 0,
+        "utc": "2026-12-21T16:55:21+00:00"
+      },
+      {
+        "command": "revc.stall",
+        "log_sha256": "fc95edbd7b180dd02536c621c82d676d5fa86369f132be7c88827b5bc14e93d4",
+        "seconds": 78.74,
+        "status": 0,
+        "utc": "2026-12-21T16:55:51+00:00"
+      },
+      {
+        "command": "revc.guard",
+        "log_sha256": "1ec94a9a045eb6af6a0f8e142e6276f4a7ba9c5732d2bbc0a7f9509b0c0a0bee",
+        "seconds": 5.97,
+        "status": 0,
+        "utc": "2026-12-21T16:57:10+00:00"
+      },
+      {
+        "command": "revc.formal_run guard",
+        "log_sha256": "e69daf0bf777ecb81ae0bab66c97757b0f5fffc071f8c6859a004198846fa42a",
+        "seconds": 3.96,
+        "status": 0,
+        "utc": "2026-12-21T16:57:16+00:00"
+      },
+      {
+        "command": "revc.harness",
+        "log_sha256": "4d21fa97d320a883c2010d68e51337c0e6be16e4f5355c48f485a7e070e2ac43",
+        "seconds": 0.82,
+        "status": 0,
+        "utc": "2026-12-21T16:57:20+00:00"
+      },
+      {
+        "command": "revc.grants",
+        "log_sha256": "d89e1647007bb56dcaa327d2681cbafbe6e5593439e5090ae543a7c4f2bdf77f",
+        "seconds": 5.98,
+        "status": 0,
+        "utc": "2026-12-21T16:57:21+00:00"
+      },
+      {
+        "command": "revc.support",
+        "log_sha256": "dd841f6279966597852ffc53a322088171b214c3fe94b41252ac98dcc3ad59d5",
+        "seconds": 0.2,
+        "status": 0,
+        "utc": "2026-12-21T16:57:27+00:00"
+      },
+      {
+        "command": "revc.fall",
+        "log_sha256": "f900f5346c17d8a72d38461995da292844c374d5b122974c208f54d3d61c6195",
+        "seconds": 1.6,
+        "status": 0,
+        "utc": "2026-12-21T16:57:27+00:00"
+      },
+      {
+        "command": "revc.island",
+        "log_sha256": "35b6614abd8332c05a09be2dbbac9418eb9ee1f564c0d12d1d918d2688e48f39",
+        "seconds": 0.11,
+        "status": 0,
+        "utc": "2026-12-21T16:57:29+00:00"
+      },
+      {
+        "command": "revc.sharing",
+        "log_sha256": "d47a22ede59b624c9f04125c9ed213a534f55bb87cfb5350f38a29e9a9d85423",
+        "seconds": 1.04,
+        "status": 0,
+        "utc": "2026-12-21T16:57:29+00:00"
+      },
+      {
+        "command": "revc.work_mix",
+        "log_sha256": "0620d8e6efa1f6c809e1f6237f94dcd2215f4b23b65a04ef3eb14c15c51fbecb",
+        "seconds": 6.18,
+        "status": 0,
+        "utc": "2026-12-21T16:57:30+00:00"
+      },
+      {
+        "command": "revc.winding_cycle",
+        "log_sha256": "3d09403fde4d3f0f40a850f8787f86fc1eeb382a5f4622bbec6a13b9e64c19a1",
+        "seconds": 7.13,
+        "status": 0,
+        "utc": "2026-12-21T16:57:36+00:00"
+      },
+      {
+        "command": "revc.cycle_mean",
+        "log_sha256": "9c58476ea795509b517d80b105fae65e7d4d11775d3b407cc136044a1711d25a",
+        "seconds": 2.15,
+        "status": 0,
+        "utc": "2026-12-21T16:57:43+00:00"
+      },
+      {
+        "command": "revd.audit",
+        "log_sha256": "bb561be52798aea301d986cf029bce4faf7eedd431d7bdb8f1fbfc1b5bbb9415",
+        "seconds": 5.26,
+        "status": 0,
+        "utc": "2026-12-21T16:57:45+00:00"
+      },
+      {
+        "command": "revd.market.screen",
+        "log_sha256": "047d4f7a696876ab521c41cfd12a088b8d5d751096ac3c64d8fd78d918e63919",
+        "seconds": 2.46,
+        "status": 0,
+        "utc": "2026-12-21T16:57:50+00:00"
+      },
+      {
+        "command": "revd.market.trials --summary",
+        "log_sha256": "3fd355621190c3d37f1460e7b58c034144fac1f86404c2918a366cf49c5b8c9c",
+        "seconds": 0.9,
+        "status": 0,
+        "utc": "2026-12-21T16:57:53+00:00"
+      },
+      {
+        "command": "revd.market.gears --summary",
+        "log_sha256": "a0cab4d45cfe92457e008b6b80e51a2db6776cb69d792c1e80e80a02524f3abb",
+        "seconds": 0.67,
+        "status": 0,
+        "utc": "2026-12-21T16:57:54+00:00"
+      },
+      {
+        "command": "revd.market.length --summary",
+        "log_sha256": "62253cdc3a9c2b866264a4653a0553fcd5b7db2be3e59738d06092fbbdd36b36",
+        "seconds": 2.47,
+        "status": 0,
+        "utc": "2026-12-21T16:57:54+00:00"
+      },
+      {
+        "command": "revd.market.resilience",
+        "log_sha256": "7fc2fc6c0f1efd6c584abde6e7c11a525b731e060459114410a8be0533a617b2",
+        "seconds": 1.61,
+        "status": 0,
+        "utc": "2026-12-21T16:57:57+00:00"
+      }
+    ]
+  }
+}
