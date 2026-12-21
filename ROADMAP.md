@@ -1,5 +1,7 @@
 # Roadmap by evidence gate
 
+**[Revision E](REV-E-PLAN.md) prioritizes the controller.** Reconstruct the evidence, compare credible motor and sensor combinations, then execute control and protection logic against independent physics. Measure the whole delay from a physical event to action. Include commissioning refusals, common failures, loss of support, diagnostics and installed costs. The following actuator work remains a way to challenge the controller.
+
 **Next after the [commercial comparison](docs/rev-d/COMMERCIAL.md)** — Establish steel properties and packaging, measure what the station cannot see, then challenge the combined mechanism on new slip, thermal and loss-of-power cases. A physical experiment requires separate authorization. Keep the frozen baselines.
 
 **Revision D starts from the builder's experience.** Compare physical error prevention, controller compensation and guided repair on the same manufacturing draws. Track costs through replacement and common failure across a robot. See the [fixed investigation plan](REV-D-PLAN.md).

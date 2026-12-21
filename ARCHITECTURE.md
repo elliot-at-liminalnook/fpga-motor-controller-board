@@ -1,4 +1,8 @@
-# Revision C favors one drive per motor at the limb base
+# Universal robotics motor controller
+
+**Revision E reopens the hardware partition.** Keep the [controller](reve/controller) separate from [reference mechanisms](reve/examples) and [evaluation](reve/lab). Define each axis by its permitted electrical and mechanical envelope, time-stamped measurements, commands, independent stop and recoverable event history. Evaluate the installed cost and physical outcomes before choosing processors, sensors, power ranges or the number of drives per board.
+
+## Revision C favors one drive per motor at the limb base
 
 **Revision D · December 21.** Study a 6 V brushed gearmotor with a keyed drum specific to the ratio, separate shaft angle and distal force sensing, and a staged full-width steel cartridge. [Commercial alternatives](docs/rev-d/COMMERCIAL.md) include a 75:1 motor with a 4.7 mm drum and a longer single-gauge guide. These interventions have separate evidence. No combined validation. The [assembly audit](docs/rev-d/SOURCING.md) changes the proposed controller package and separates remote accelerometers. Independent trips, braking and support remain unresolved.
 

@@ -4,11 +4,11 @@
 
 Engineering conservatism must be traceable to a requirement, physical constraint or credible failure scenario. Every significant cost, complexity or performance penalty should have a documented justification. Prefer measured evidence over speculative margins, and distinguish protection against a fault from continuous operation during that fault.
 
-Use the [Revision D plan](REV-D-PLAN.md) and [AGENTS.md](AGENTS.md) for the
-current scope. Preserve the held boards and Revision C at `f8a0dd4`.
-Investigate low-cost manufacturing uncertainty, maintenance, self-diagnosis
-and robust actuation in software. No new boards, purchases, external
-distribution, fabrication, device programming or powered tests.
+Use the [Revision E plan](REV-E-PLAN.md) and [AGENTS.md](AGENTS.md) for the
+current scope. Preserve the held boards and all prior studies at `a16aeba`.
+Develop a universal controller independently of the example actuators and
+simulation framework. No PCB development, purchases, external distribution,
+fabrication, device programming or powered tests.
 
 Use open-source tools. Write for an owner learning power electronics.
 Record test limits, uncertainties and competing aims. Preserve third-party
@@ -73,7 +73,7 @@ only when the owner says so.
 - Makers' datasheets are the exception (the owner, 2026-12-09): download
   them without asking. Keep them in `docs/datasheets/`, which is out of
   git. Preserve `board/datasheet-log.md` for earlier boards. Log any new
-  Revision D references under `docs/rev-d` to keep the held archive intact.
+  Revision E references under `docs/rev-e` to keep the held archive intact.
 - KiCad files may be changed as text, with `kicad-cli`, or by a script
   that uses KiCad's own Python module (`pcbnew`). Keep the script in the
   project, so the change can be read and re-run.

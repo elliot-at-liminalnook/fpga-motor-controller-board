@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**E-D01 · owner direction, December 21, 2026.** Open [Revision E](REV-E-PLAN.md) for 24 hours after the closed D checkpoint. Focus on a general robotics motor controller. Keep reference actuators and the reusable engineering framework separate. Compare processor, programmable logic, dedicated drive and hybrid alternatives on matched physical cases. Keep optional sensors specific to their tasks. Preserve the A–D evidence, including failures, and every hardware hold.
+
 **D-D02 · December 21, 2026.** Prefer stocked commodities, then manufacturer parts with alternatives, accessible electronics assembly, consumer prints, simple material preparation, quoted custom work and finally precision fabrication. Document the performance or cost reason for departures. The [stock study](docs/rev-d/COMMERCIAL.md) favors a high-resolution shaft reader, tip sensing and replaceable drums. Keep the 75:1 fallback and longer common strip as separate hypotheses. Retain independent limits, veto and unpowered support. No hardware selection or release.
 
 **D-D01 · December 17, 2026.** Begin [Revision D](REV-D-PLAN.md) at 18:32:07 UTC for eight hours. Preserve the C study at `f8a0dd4` and its negative results. Test whether mechanical registration and automatic diagnostics reduce reliance on accurate parts and skilled assembly. Keep true manufacturing errors hidden from the controller. Use evidence from fresh correlated lots, adverse conditions and real task outcomes before recommending a design. All release gates remain open.

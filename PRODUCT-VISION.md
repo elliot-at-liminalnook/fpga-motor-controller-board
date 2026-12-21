@@ -1,4 +1,10 @@
-# One robotics actuator interface, two ranges of physical effort
+# Give ordinary motors precise, predictable control
+
+**[Revision E](REV-E-PLAN.md) · owner direction, December 21, 2026.** A builder should be able to bring a motor and sensors, learn which jobs that combination can do, configure local control and understand a refusal. The universal motor controller is the primary product. Reference mechanisms demonstrate and challenge it. The engineering framework supports all three activities through simulation, verification and sourcing.
+
+Protect people, mechanisms and electronics through independent limits and predictable fault behavior. Then prioritize reliability, responsive physical interaction, useful measurements at low and high effort, broad compatibility, installed value, accessible setup, maintainability, efficiency and finally size. Evaluate added hardware by the physical difference it makes. Keep maximum speed secondary.
+
+## Earlier studies and their priorities
 
 **Commercial reproducibility · December 21.** A builder should know the complete checkout cost, what changes when a part disappears and which steps require skill. Prefer [common stock and swappable interfaces](docs/rev-d/COMMERCIAL.md) where they preserve independent protection and useful performance.
 

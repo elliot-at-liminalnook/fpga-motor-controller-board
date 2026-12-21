@@ -1,0 +1,35 @@
+# Revision E · Universal robotics motor controller
+
+**Make the controller useful with a motor and sensors the builder already owns.** The owner opened a new 24-hour architecture and simulation investigation at **2026-12-21 16:31:34 UTC**, ending **2026-12-22 16:31:34 UTC** (11:31:34 am Eastern). No automatic extension. The [previous window](REV-D-PLAN.md) is closed. The starting source is `a16aeba982c757b4c649875311ef08153294c5ba`. Keep A through D, their original test definitions, negative results, licenses and archives intact.
+
+## Keep three products independent
+
+1. [Controller](reve/controller) is primary. Deliver reusable local control, validated configuration, timestamped observations, protection boundaries, coordination and diagnostics. It must work without a reference mechanism or a simulator.
+2. [Reference applications](reve/examples) supply demanding tasks and replaceable motor, sensor and mechanism choices. They must expose what goes wrong with inexpensive hardware.
+3. [Engineering framework](reve/lab) owns independent plant models, configuration discovery, sourcing, search, verification and reproducible reports. It must keep hidden truth, future events and reference instrumentation out of the controller.
+
+All work stays local to this thread. This phase authorizes research, architecture, digital models, software, FPGA experiments and offline validation only. No PCB development, purchases, orders, fabrication, external distribution, programming devices or powered operation. Preserve all [release gates](VERIFICATION.md). A successful simulation cannot grant permission to operate.
+
+## Spend time on decisions that can change the product
+
+| UTC checkpoint | Question to answer |
+|---|---|
+| Dec 21, 19:31 | What do A–D demonstrate and where did they fail? Reproduce material baselines. Compare commercial systems on the same definitions. Freeze evaluation rules, the requirements map and rejection criteria. |
+| 22:31 | Which motors are credible fits? Model measurement quality, automatic identification, ambiguous cases and commissioning refusals. Test credible supply, driver and sensing partitions. |
+| Dec 22, 02:31 | Where does programmable logic change a physical outcome? Execute local logic and processor alternatives. Test sensing, actuation, protection, time alignment, computation and recorder contention. |
+| 06:31 | Can the same controller accommodate very different machines? Close loops through motors, transmissions, physical contact and measured signals. Compare independently implemented physics. |
+| 10:31 | Which power and communications choices survive hot, low-inductance, shared-rail and fault cases? Challenge synchronization and failure containment at 24 and 48 axes. Price the installed system. |
+| 13:31 | Retest selected alternatives on fresh cases, investigate discrepancies, preserve counterexamples and check procurement. |
+| 16:31:34 | Complete independent readback, regression and visual checks. Deliver an interactive report, reasoned recommendation, outstanding risks and handover before the hard stop. |
+
+Reallocate effort when experiments expose a more consequential uncertainty. Run heavy jobs serially. Checkpoint working results throughout. Preserve the [integrated test requirements](ROADMAP.md#test-the-actual-fpga-and-board-as-one-machine), [D measurement contract](docs/rev-d/CONTRACT.md), [C comparison](docs/rev-c/BOUNDARIES.md), [B handover](board/rev-b/HANDOVER.md) and [A audit](docs/rev-b/AUDIT.md).
+
+## Compare delivered behavior under the same conditions
+
+Protection, predictable faults, reliable physical interaction and credible observation outrank speed. Report signed current, torque inferred from motor parameters, measured output effort and contact force separately. Include post-stop motion and required support. Treat controller-inferred settings as proposals. Keep an independently authorized ceiling and explain insufficient evidence in plain language. Require a fresh manual restart after faults.
+
+Report executable logic separately from proxies. Include measurement timing and error, actuators that could not be commissioned, amplifier and current range limits, energy and heat, unavailable components, installed cost, and the mechanisms needed to keep control local. No comparison can average away a critical failure.
+
+## Progress
+
+- 16:31:34 UTC. Opened Revision E at the D checkpoint. Preserved the original deadline and engineering holds for every prior study.

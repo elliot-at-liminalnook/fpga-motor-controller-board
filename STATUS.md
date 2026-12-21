@@ -1,5 +1,7 @@
 # Project state · December 21, 2026 UTC
 
+**[Revision E](REV-E-PLAN.md) opened at 16:31:34 UTC.** Investigate the universal robotics motor controller through December 22 at 16:31:34 UTC. The evidence starts at `a16aeba`. All ten gates remain open. This investigation authorizes offline engineering only.
+
 **Revision D reached a research checkpoint. No build is cleared.** [Explore the commercial study](docs/rev-d/commercial.html) or read the [findings](docs/rev-d/COMMERCIAL.md), [sourcing gaps](docs/rev-d/SOURCING.md) and [handover](revd/HANDOVER.md). The 75:1 drive with a resized drum retained 110 lifts in 120 attempts but rescued only 3 of 32 moving objects. The short 100:1 design costs an estimated $1,722 for eight before labor, with $828 of allowances. Support, stop circuitry, commissioning and material life remain open. No automatic extension of the earlier timed study.
 
 **Earlier Revision C evidence.** In a [one-time integrated review](docs/rev-c/force/affordable/INTEGRATION.md), I reproduced 96.2% retention on six simulated tasks. I then ran all ten on the same actuator model. The later static-calibration version completed 118/128 lifts and 109/128 placements. Of 46 actual slides, none met every recovery condition. One reference rescue is insufficient for a comparison. The current estimates are $183.45 per hinge with onboard sensing and $266.46 with an independent station reference. All release gates remain open.
