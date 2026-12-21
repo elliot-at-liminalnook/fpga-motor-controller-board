@@ -1,0 +1,19 @@
+{
+  "observed_utc": "2026-12-21",
+  "sources": {
+    "efadaptive": {
+      "id": "efadaptive",
+      "locator": "H. Ayano, M. Ohmi, Y. Omae and Y. Matsui, IEEJ JIA 14(6) 755–763, doi 10.1541/ieejjia.24014418, p.756 load and drive, p.762 conclusions",
+      "sha256": "3f73be54247a52aae50a7a1129bceb7531f544f48fbc58e3174ca4ff2f7524cc",
+      "type": "pdf",
+      "url": "https://www.jstage.jst.go.jp/article/ieejjia/14/6/14_24014418/_pdf/-char/ja"
+    },
+    "efmargin": {
+      "id": "efmargin",
+      "locator": "P. Seiler, A. Packard and P. Gahinet, An Introduction to Disk Margins, p.5 limitations of classical margins",
+      "sha256": "fc1674b46c08f041c3c6d99c99ae601321f5f41cd8252d88c08257496e44e3ff",
+      "type": "pdf",
+      "url": "https://arxiv.org/pdf/2003.04771"
+    }
+  }
+}

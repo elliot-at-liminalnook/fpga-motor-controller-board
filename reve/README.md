@@ -313,3 +313,15 @@ QTHREADS=1 QTIMEOUT=360 revc/force/affordable/team/q python3 -Bum reve.lab.flux_
 QTHREADS=1 QTIMEOUT=360 revc/force/affordable/team/q python3 -Bum reve.lab.continuous_fit
 python3 -Bm unittest reve.tests.test_witness
 ```
+
+## Compare pulse timing and measured motion
+
+Read the [lock](../docs/rev-e/EDGE-TEST.md) and [results](../docs/rev-e/EDGE.md) first. Reuse the angle, tracking, fitted motion, capture and orientation inputs above. Only `--local` rechecks the supplier file contents. `--record` also requires them.
+
+```sh
+python3 -Bm reve.lab.sources compensation
+QTHREADS=1 QTIMEOUT=240 revc/force/affordable/team/q python3 -Bum reve.lab.transitions
+QTHREADS=1 QTIMEOUT=1200 revc/force/affordable/team/q python3 -Bum reve.lab.edge_search --workers 4
+QTHREADS=1 QTIMEOUT=1500 revc/force/affordable/team/q python3 -Bum reve.lab.edge_check --workers 4
+QTHREADS=1 QTIMEOUT=120 revc/force/affordable/team/q python3 -Bm unittest reve.tests.test_terminal
+```

@@ -1,0 +1,92 @@
+{
+  "j3501": {
+    "assemblyMode": "smtWeld",
+    "canPresaleNumber": 9789,
+    "code": "C193413",
+    "componentLibraryType": "expand",
+    "componentSpecificationEn": "SOT-23-6",
+    "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_1809051528_Texas-Instruments-TLV3501AIDBVR_C193413.pdf",
+    "initialPrice": 1.8401,
+    "largeUsageLossRatio": 0.002,
+    "leastPatchNumber": 0,
+    "lossNumber": 0,
+    "maker": "Texas Instruments",
+    "mpn": "TLV3501AIDBVR",
+    "noBuyReason": null,
+    "overseasStockCount": 9953,
+    "preMinPurchaseNum": 5,
+    "route": "Economic and Standard",
+    "sha256": "b70a1e5222967bb66c8afab722b46abf749d544c2e9bdba9d78a9d174a9e0269",
+    "tiers": [
+      [
+        1,
+        1.8401
+      ],
+      [
+        10,
+        1.5909
+      ],
+      [
+        30,
+        1.4134
+      ],
+      [
+        100,
+        1.2522
+      ],
+      [
+        500,
+        1.179
+      ],
+      [
+        1000,
+        1.148
+      ]
+    ]
+  },
+  "j3601": {
+    "assemblyMode": "smtWeld",
+    "canPresaleNumber": 2033,
+    "code": "C5213958",
+    "componentLibraryType": "expand",
+    "componentSpecificationEn": "SOT-23-5",
+    "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2302281630_Texas-Instruments-TLV3601DBVR_C5213958.pdf",
+    "initialPrice": 4.5854,
+    "largeUsageLossRatio": 0.002,
+    "leastPatchNumber": 0,
+    "lossNumber": 0,
+    "maker": "Texas Instruments",
+    "mpn": "TLV3601DBVR",
+    "noBuyReason": null,
+    "overseasStockCount": 2305,
+    "preMinPurchaseNum": 2,
+    "route": "Economic and Standard",
+    "sha256": "3a61b7ffd3622b6f2203e6d664f7b600deb563ee273e8f3ab3c7063b3c8fe5e1",
+    "tiers": [
+      [
+        1,
+        4.5854
+      ],
+      [
+        10,
+        4.1083
+      ],
+      [
+        30,
+        3.8657
+      ],
+      [
+        100,
+        3.54
+      ],
+      [
+        500,
+        3.4228
+      ],
+      [
+        1000,
+        3.3723
+      ]
+    ]
+  }
+}
