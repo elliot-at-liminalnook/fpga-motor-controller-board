@@ -88,6 +88,18 @@ class TimingHistory(unittest.TestCase):
             self.assertFalse(a['peak'][90:].any())
             self.assertFalse(w['accepted'][90:].any())
 
+    def test_short_windows_are_causal(self):
+        for n in (1,2,5,8,17,24):
+            z,w,samples=self.execute('fast_full',samples=n)
+            self.assertEqual(z['fault'],0.)
+            self.assertLess(max(abs(w['balance'])),1.e-11)
+            self.assertTrue((w['accepted']==1.).all())
+            np.testing.assert_array_equal(samples['sample'].ravel(),np.arange(600)-1)
+            tripped,w,_=self.execute('fast_full',samples=n,sensor='rail',begin=80)
+            self.assertEqual((tripped['at'],tripped['fault']),(80.,4.))
+        for n in (0,26,-1):
+            with self.assertRaises(ValueError):self.execute('fast_mid',samples=n)
+
     def test_previous_command_only(self):
         cmd=c.request(c.Spec(motor='D50',n=200))
         other=cmd.copy()

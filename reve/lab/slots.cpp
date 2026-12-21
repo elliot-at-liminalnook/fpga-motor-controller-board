@@ -13,11 +13,15 @@ struct Extra {
 struct Tuning {
     double lag,size,kq,ku,ki,position,line,gate;
     double tap[EV_STORE];
+    double first,length;
     ECarrier get() const {
         need(lag>=0. && lag<=1. && size>=0. && size<=double(EV_STORE),"carrier");
         ECarrier t{};
         t.wait=unsigned(lag);t.kp_q=float(kq);t.kp_u=float(ku);t.ki=float(ki);
         t.count=unsigned(size);
+        need(first>=0. && first<=12. && first==std::floor(first) &&
+             length>=1. && length<=25. && length==std::floor(length),"aperture");
+        t.first=unsigned(first);t.length=unsigned(length);
         for(unsigned i=0;i<t.count;i++)t.weight[i]=float(tap[i]);
         need(e_carrier_ok(&t),"coefficients");
         return t;
@@ -40,10 +44,10 @@ struct State {
     }
     void meter(int slot,EIntegral &result) const {
         auto &a=core.front;
-        auto cal=core.local.cal;cal.count=25;
+        auto cal=core.local.cal;cal.count=tuning.length;
         e_begin(&result);
         int zero[3]{};
-        for(int j=0;j<25;j++) {
+        for(unsigned j=tuning.first;j<tuning.first+tuning.length;j++) {
             auto *z=slot<0?zero:a.block[(slot/3)%3][(slot%3)*25+j].adc;
             e_measure(&result,&cal,z);
         }

@@ -1,5 +1,7 @@
 # Project state · December 21, 2026 UTC
 
+**22:31 UTC · [Control timing](docs/rev-e/CARRIER.md).** A faster winding correction improved abrupt slowdowns from 33 to 139 passes out of 144 at the same switching frequency. No demonstrated processor deadline yet. All 48 frozen-current trials exceeded the simulated ceiling. All 48 frozen-angle trials reversed torque even though this fast candidate stayed below that ceiling. Independent electrical and motion protection remain open. [Next deadlines](REV-E-PLAN.md).
+
 **19:44 UTC · [Motor identification](docs/rev-e/DECAY.md).** At 12 V, a pulse response test proposed 576 accurate small-signal models in 594 simulated setups. At normal voltage, observed transition timing improved coverage. Shared scale errors defeated both. [A separate heating comparison](docs/rev-e/TRIM.md) showed why service calibration alone cannot cover unequal shunt temperatures. No hardware clearance.
 
 **19:20 UTC · [Range and temperature](docs/rev-e/VOLTAGE.md).** The new setup met the mean and slow-variation screens on all 7,776 synthetic jobs at 25 °C. Reusing it across temperatures missed 2,479 low-frequency checks. Renewing both converter shape and current scale left one miss. Separate switching holds still reversed 18 requests. [Small signed changes under load](docs/rev-e/INCREMENTS.md) survived in the preceding experiment. The results cannot establish output force or protection.

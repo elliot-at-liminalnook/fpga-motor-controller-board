@@ -9,6 +9,7 @@ enum { EV_STORE=48 };
 typedef struct {
     unsigned wait,count;
     float kp_q,kp_u,ki,weight[EV_STORE];    /* normalized for one carrier */
+    unsigned first,length;                 /* current codes in [first,first+length) */
 } ECarrier;
 typedef struct {
     EHistory update;
@@ -26,6 +27,8 @@ typedef struct {
 
 static inline int e_carrier_ok(const ECarrier *c) {
     if(!c || c->wait>1u || c->count>EV_STORE || !e_in(c->kp_q,.00001f,200.f) ||
+       !c->length || c->length>25u || c->first>12u ||
+       2u*c->first+c->length<25u || 2u*c->first+c->length>26u ||
        !e_in(c->kp_u,.00001f,200.f) || !e_in(c->ki,.000001f,100.f))return 0;
     float dc=0.f,norm=0.f;
     for(unsigned k=0;k<c->count;k++) {
@@ -42,13 +45,13 @@ static inline unsigned e_fast_speed(const ECycle *p,const EMotion *o,
     // Center each phase at its own calibrated zero before any transform.
     float a[3];
     for(unsigned j=0;j<3;j++)
-        a[j]=(cur->sum[j]*(1.f/25.f)-cal->zero[j])*cal->amperes[j];
+        a[j]=(cur->sum[j]*(1.f/cal->count)-cal->zero[j])*cal->amperes[j];
     EPair stat=e_clarke(a[0],a[1],a[2]);
     stat.y*=p->tracker.phase_sign;
     EPair local=e_mul(stat,e_inv(f->axis));
     EPair flux=e_mul(e_xy(local.x*(3.f*o->q),local.y*(3.f*o->u)),f->axis);
     unsigned delay=t->wait;
-    float shift=(p->age-5.f/6.f)*3.f;
+    float shift=(p->age-5.f/6.f)*3.f-(2u*t->first+t->length-25u)*(1.f/50.f);
     EPair applied=e_add(e_scale(s->recent[delay],.5f-shift),
                         e_scale(s->recent[delay+1],.5f+shift));
     EPair resist=e_scale(e_add(stat,s->current),.5f*p->field.ohms);
@@ -103,19 +106,19 @@ static inline unsigned e_carrier(const ECycle *p,const EMotion *o,const ECarrier
         return e_latch(state,a,E_PROFILE);
     if(!e_in(in->bus,d->bus_min,d->bus_max))return e_latch(state,a,E_POWER);
     if(!e_in(in->request,-d->ceiling,d->ceiling))return e_latch(state,a,E_BOUNDS);
-    if(!samples || samples->taken!=25u || samples->clip ||
+    if(!samples || samples->taken!=t->length || samples->clip ||
        !e_in(reference->turn,-.5f,.5f) || !e_in(e_dot(reference->axis,reference->axis),.999f,1.001f))
         return e_latch(state,a,E_SAMPLE);
     if(!e_in(e_dot(state->integral,state->integral),0.f,d->bus_max*d->bus_max*4.f))
         return e_latch(state,a,E_STATE);
     EFrame *f=&y->frame;
     f->sequence=step;f->request=in->request;f->bus=in->bus;f->permit=in->permit;
-    f->age=p->age-5.f/6.f+(.5f+t->wait)*(1.f/3.f);
+    f->age=p->age-5.f/6.f+(.5f+t->wait)*(1.f/3.f)-(2u*t->first+t->length-25u)*(1.f/150.f);
     float offset=p->age+j*(1.f/3.f)-f->age;
     f->turn=reference->turn;
     f->axis=e_mul(reference->axis,e_rot(offset*f->turn));
     ECalibration cal=p->cal;
-    cal.count=25;
+    cal.count=t->length;
     if(t->count) {
         unsigned issue=e_fast_speed(p,o,t,s,&cal,samples,y);
         if(issue)return e_latch(state,a,issue);
@@ -123,7 +126,9 @@ static inline unsigned e_carrier(const ECycle *p,const EMotion *o,const ECarrier
     float order=(float)p->tracker.phase_sign;
     EPair aligned=f->axis;
     aligned.y*=order;
-    f->observed=(unsigned)e_average(&cal,samples,aligned,order*f->turn/3.f,1,&f->current);
+    float arc=order*f->turn/3.f;
+    if(t->length!=25u) arc*=t->length*(1.f/25.f);
+    f->observed=(unsigned)e_average(&cal,samples,aligned,arc,1,&f->current);
     f->current.y*=order;
     if(!f->observed || !e_in(e_dot(f->current,f->current),0.f,d->span*d->span))
         return e_latch(state,a,E_SAMPLE);

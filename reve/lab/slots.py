@@ -25,25 +25,26 @@ def connect(lib=None):
     return f
 
 
-def packet(spec,ctrl,setting):
+def packet(spec,ctrl,setting,samples=25):
     w=c.learn.winding(spec.motor)
     ki=(w.R+spec.contact_R)*b.TS*2.*np.pi*ctrl.hz
     def kp(L):return ki/np.expm1((w.R+spec.contact_R)*b.TS/L)
     count=len(ctrl.taps) if any(ctrl.taps) else 0
     check(count<=48 and ctrl.lag in (0,1) and ctrl.outer==0,'carrier limits')
+    check(isinstance(samples,int) and 1<=samples<=25,'sample count')
     return np.r_[ctrl.lag,count,kp(w.Lq),kp(w.Ld),ki,1./setting.limit,float(spec.age),
-                  setting.shift,np.asarray(ctrl.taps[:count]),np.zeros(48-count)]
+                  setting.shift,np.asarray(ctrl.taps[:count]),np.zeros(48-count),(26-samples)//2,samples]
 
 
 def run(lib,x,h,d,ctrl,slow,method=t.Method(4,shape=1),policy=None,
-        guide=None,cmd=None,begin=None):
+        guide=None,cmd=None,begin=None,samples=25):
     if guide is None:guide=t.oc.guided()
     if policy is None:policy=t.oc.os.fs.POLICY
     check(not policy.ideal and policy.slots==3 and not method.sense and method.mode in (0,4),
          'causal three carrier model')
     tools=slow.guide(guide).packet(x.b)
     v=t.settings(h,method,d,x.b.voltage)
-    q=packet(x.b,ctrl,slow)
+    q=packet(x.b,ctrl,slow,samples)
     cols=2+3*len(COLUMNS)
     extra=np.zeros((x.b.n,cols))
     def process(*args):
@@ -55,8 +56,8 @@ def run(lib,x,h,d,ctrl,slow,method=t.Method(4,shape=1),policy=None,
     return end,w,details
 
 
-def trial(lib,x,h,d,ctrl,slow,label,key,obs,policy=None,method=t.Method(4,shape=1)):
-    z,w,v=run(lib,x,h,d,ctrl,slow,method,policy,obs)
+def trial(lib,x,h,d,ctrl,slow,label,key,obs,policy=None,method=t.Method(4,shape=1),samples=25):
+    z,w,v=run(lib,x,h,d,ctrl,slow,method,policy,obs,samples=samples)
     cfg=policy or t.oc.os.fs.POLICY
     r=t.emf.fs.run_task(x,key,cfg,z,w)
     extra=dict.fromkeys('slot_rms slot_peak slot_change flips issued_error spread_turn'.split(),'')

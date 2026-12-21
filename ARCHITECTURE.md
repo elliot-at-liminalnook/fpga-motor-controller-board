@@ -2,6 +2,10 @@
 
 **Revision E reopens the hardware partition.** Keep the [controller](reve/controller) separate from [reference mechanisms](reve/examples) and [evaluation](reve/lab). Define each axis by its permitted electrical and mechanical envelope, time-stamped measurements, commands, independent stop and recoverable event history. Evaluate the installed cost and physical outcomes before choosing processors, sensors, power ranges or the number of drives per board.
 
+## Compare where to make the next voltage decision
+
+Keep [electrical position](docs/rev-e/PREDICTION.md), [switch timing](docs/rev-e/RESOLUTION.md) and [voltage selection](docs/rev-e/CARRIER.md) as separate jobs. A lower-latency current path may be worth dedicated logic on a rapidly disturbed, low-inductance drive. The same case for extra hardware has yet to be made on a slow geared mechanism. Both need a physical refusal path that does not depend on correct software, functioning control clocks or a host response.
+
 ## Revision C favors one drive per motor at the limb base
 
 **Revision D · December 21.** Study a 6 V brushed gearmotor with a keyed drum specific to the ratio, separate shaft angle and distal force sensing, and a staged full-width steel cartridge. [Commercial alternatives](docs/rev-d/COMMERCIAL.md) include a 75:1 motor with a 4.7 mm drum and a longer single-gauge guide. These interventions have separate evidence. No combined validation. The [assembly audit](docs/rev-d/SOURCING.md) changes the proposed controller package and separates remote accelerometers. Independent trips, braking and support remain unresolved.

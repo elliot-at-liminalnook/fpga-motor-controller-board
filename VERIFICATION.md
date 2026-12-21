@@ -1,5 +1,7 @@
 # Verification and acceptance
 
+**Revision E timing tests.** Measure both voltage disturbance paths through the [winding loop](docs/rev-e/EXCITATION.md). Preserve settling, current ceilings, energy and sign at startup, through motion and on a fault. Account for the age of each observation, the last conversion and transfer, calculation, coherent preload and physical edges. Recheck [frozen measurements](docs/rev-e/CARRIER.md) independently even with correct timestamps, plausible current and zero reported controller faults.
+
 **Use the [Revision E comparison rules](docs/rev-e/EVALUATION.md) before tuning the controller.** [Check E independently](reve/README.md). Keep each condition, first fault and unsuccessful installation visible.
 
 **Revision E retains all ten open gates.** Keep the [D checkpoint](revd/HANDOVER.md) intact. Record executed code, clock and interface models, substitutions, input sources, independent checks and failed trials. Compare equivalent conditions and include commissioning refusals in the denominator. Any eligible control proposal still needs independent authorization. No physical evidence follows from a simulation.

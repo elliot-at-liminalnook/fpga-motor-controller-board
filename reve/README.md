@@ -365,3 +365,14 @@ Use the [fixed-frequency comparison](../docs/rev-e/RESOLUTION.md) after the exci
 QTHREADS=1 QTIMEOUT=900 revc/force/affordable/team/q python3 -Bum reve.lab.divider_check --workers 4
 python3 -Bm unittest reve.tests.test_substep
 ```
+
+## Leave time to use the current measurement
+
+The [window screen](../docs/rev-e/WINDOW-TEST.md) and [eight locked configurations](../docs/rev-e/EARLY-TEST.md) keep every sample on the longer observation path. A new slot build needs the current version of `carrier.h`. The original 25-sample selection and challenge repeated with identical tabular outputs after the change.
+
+```sh
+QTHREADS=1 QTIMEOUT=1000 revc/force/affordable/team/q python3 -Bum reve.lab.window_grid --workers 4
+QTHREADS=1 QTIMEOUT=1600 revc/force/affordable/team/q python3 -Bum reve.lab.window_search --workers 4
+QTHREADS=1 QTIMEOUT=2400 revc/force/affordable/team/q python3 -Bum reve.lab.window_check --workers 4
+python3 -Bm unittest reve.tests.test_window reve.tests.test_carrier
+```
