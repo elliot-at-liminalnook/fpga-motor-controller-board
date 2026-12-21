@@ -1,0 +1,78 @@
+{
+  "baseline": "a16aeba982c757b4c649875311ef08153294c5ba",
+  "inputs": {
+    "docs/rev-c/datasheet-log.md": "44a8948e59950beb88a9ad803a91c3e54fcb1d938b812129a34d74e250e5c046",
+    "docs/rev-e/PULSE-TEST.md": "e234857ee762704950a5a8ebd30df39e43391a662f5aaca1cbebbd538f65b785",
+    "revc/plant/charge.hpp": "83fdd89ab0bbfc6a07f56be64f75e7e3cf731f29c3f85dc3f590aa1ad28b4988",
+    "revc/plant/motor.hpp": "857c8a1460ed181effcc143f0193929ecd4dfd2c04b35e849419221b3d42402d",
+    "revc/reference/motors.csv": "2ab3db26d127d964217cae5f7bb344f66d4039a988e8f1140cd96aafc5939c39",
+    "revc/reference/stage-switches.csv": "08642cd88f6bdb3f28cb8a340a0805db735131f5a1f4f6041dfcabc09217713d",
+    "revd/market/goods.csv": "6518273ebcb81bf7961acb4e7510ff697b6a2163b74081b725e3ad2f6ba46f8b",
+    "reve/evidence/identification-sources.json": "e066b0c6644dac731a6510b1fee627d3bb8c4b510513fca230a32748488fe63c",
+    "reve/evidence/motor-levels.json": "7a907bf6ede125cb1b9a70dc527e7280c795c6e48c3538f60640af5a41e579c2",
+    "reve/evidence/motor_docs-sources.json": "8d2c6cd14cce77e662bcbf0007afd10fa5593317e86245668aa7dba4d95617ac",
+    "reve/evidence/systems-sources.json": "c7bdbb33bd7b529d2b4fe360450f00ac89ccaa0423bbd96d2d309fa653d7d8f3",
+    "reve/lab/catalog.py": "d480ca1b9a3c94d782e69aa2e195fac37731e7a57e4b206d9b73ff7ebfa64389",
+    "reve/lab/cohort.py": "ab51de360d624ca16fdd92b45177cb499a31b19ec059e2e0a5970eb012f94179",
+    "reve/lab/coil.hpp": "8c05dacb75a909b5b5efc0c26231d9f514a0c840d3c75a9a3f98b6533df457fd",
+    "reve/lab/compile.py": "ebf690151962c3a329eeb41e6b66eca870655fd8b7a249537c04e7af512ee9a2",
+    "reve/lab/pulse.py": "1b7bc97fc0fc4aa441c8868c2a8c37d575de09b919c39a98816f896428a335cf",
+    "reve/lab/pulse_fixture.cpp": "bdc300638aa802e0d6c57c0997407cfb3864acc93b45ef4e07808b327a72e401",
+    "reve/lab/records.py": "813b8f5d267c87316b7493c6b4b634cb1a2608b6d07c06f5ec6374179a135a18",
+    "reve/lab/sources.py": "82687ecdc4b5a65320c7af4d2927996d40ccce9acf11c86c2ae26612d1d96131",
+    "reve/lab/switched.hpp": "19d895634c5b5eb1c2b2cc2ac4dfe5d58af865c7500f487e723a55cb8161f94f",
+    "reve/lab/transducer.hpp": "bfbc5e20b26813df2a0f246550273b4ac76073b9d5bd01d2ad1e171effbf2e33",
+    "reve/reference/contract.json": "0ad5c0de1515498ffd78f25226f82ca21d9b455d93ae0e089bb80f8207d42d02",
+    "reve/reference/motor_docs.tsv": "13af9ca1b1c913a57fa60cca493baed01d1ff67562edebe20d050751a947a069",
+    "reve/reference/motors.psv": "be62e8a05a0dbc7c9b991fc4c3adbd7c3f3732a15964e7a4ecb9bd5696dd31f9",
+    "reve/reference/systems.tsv": "dd3da42e49b4d2a617ef41be4f868422c8a9f1929739eb474440532da9e7f98a",
+    "reve/tests/coil_unit.cpp": "a0e839494bdf5eb55b95e086d7e1b245d97aa4392ea8ae39206eaf5acb89273c",
+    "reve/tests/decay_baseline.cpp": "536716f1f1a444c8a00d7275adb1131e47f6aeb26d23c0b61ad112abb6f81241"
+  },
+  "outputs": {
+    "reve/evidence/pulse-model.csv": "b077f94d67b61e36eaeb165244b3e5feb92d061805ed984057e002b84fc010cb"
+  },
+  "python": "3.14.10",
+  "results": {
+    "build": {
+      "binary_sha256": "f04191f6a7b2cd7d9a62e1745872b8a6088791e5af6955488c69c9b2c4668bc9",
+      "compiler": "16.2.1",
+      "flags": [
+        "-std=c++20",
+        "-O3",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-Wshadow",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-fPIC",
+        "-shared"
+      ]
+    },
+    "reference": {
+      "binary_sha256": "f04191f6a7b2cd7d9a62e1745872b8a6088791e5af6955488c69c9b2c4668bc9",
+      "compiler": "16.2.1",
+      "flags": [
+        "-std=c++20",
+        "-O3",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-Wshadow",
+        "-fno-fast-math",
+        "-ffp-contract=off"
+      ]
+    },
+    "unit": {
+      "analog_A": 6.769978448e-06,
+      "error_A": 4.635876168e-12,
+      "intervals": 2240,
+      "linear_J": 2.940356292e-16,
+      "nonlinear_J": 3.632519632e-13,
+      "work_J": 1.730022443e-14
+    }
+  }
+}

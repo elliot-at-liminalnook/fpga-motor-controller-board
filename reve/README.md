@@ -182,3 +182,15 @@ QTHREADS=1 QTIMEOUT=1400 revc/force/affordable/team/q python3 -Bum reve.lab.trim
 QTHREADS=1 QTIMEOUT=800 revc/force/affordable/team/q python3 -Bum reve.lab.thermal_trim --workers 4
 python3 -Bm unittest reve.tests.test_trim reve.tests.test_thermal_trim
 ```
+
+## Identify the electrical model under separate limits
+
+See the [numerical validation](../docs/rev-e/PULSE-MODEL.md) and [supported winding comparison](../docs/rev-e/DECAY.md). The reproduction uses [the earlier star solver](../revc/plant/motor.hpp) in a separate comparison executable. No board, device or motor is accessed.
+
+```sh
+python3 -Bm reve.lab.sources identification
+QTHREADS=1 QTIMEOUT=160 revc/force/affordable/team/q python3 -Bum reve.lab.pulse
+QTHREADS=1 QTIMEOUT=1600 revc/force/affordable/team/q python3 -Bum reve.lab.decay_search --workers 4
+QTHREADS=1 QTIMEOUT=1800 revc/force/affordable/team/q python3 -Bum reve.lab.decay_check --workers 4
+python3 -Bm unittest reve.tests.test_decay reve.tests.test_learn reve.tests.test_identification
+```
