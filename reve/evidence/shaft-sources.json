@@ -1,0 +1,61 @@
+{
+  "observed_utc": "2026-12-21",
+  "sources": {
+    "escope1": {
+      "id": "escope1",
+      "locator": "T0001A.txt • raw voltage and position scope",
+      "sha256": "5d5a4da31413f37988cf5cd02d77a7fbd0880f1edeb8a5fb189ec672667218fd",
+      "type": "txt",
+      "url": "https://zenodo.org/api/records/3235668/files/T0001A.txt/content"
+    },
+    "escope2": {
+      "id": "escope2",
+      "locator": "T0002A.txt • raw voltage and position scope",
+      "sha256": "c5180a6c64ee32a0ffe5a2f4ba4ba5972b9928c97c5bee8469d8072c20d2a7b4",
+      "type": "txt",
+      "url": "https://zenodo.org/records/3235668/files/T0002A.txt?download=1"
+    },
+    "escope3": {
+      "id": "escope3",
+      "locator": "T0003A.txt • raw voltage and position scope",
+      "sha256": "9b9550c4c1c3634ea60c5c409c39fc2e3f82eb68749bbf6e385d0e41105ae3d4",
+      "type": "txt",
+      "url": "https://zenodo.org/api/records/3235668/files/T0003A.txt/content"
+    },
+    "escope_record": {
+      "id": "escope_record",
+      "locator": "Grzybowski and Baratieri, Zenodo 3235668, May 2019 • file inventory, checksums, four-pole reference and CC BY 4.0",
+      "sha256": "baf885d211cdd6a89f4af093256957854027c8b92e5188c69b1b1e71ccb24531",
+      "type": "data",
+      "url": "https://zenodo.org/api/records/3235668"
+    },
+    "esync1": {
+      "id": "esync1",
+      "locator": "data0001.csv • processed voltages and rotor pulses",
+      "sha256": "d497287c73980be731744ef7eb0ec1f0a8552a89b66a1c950529fb01f046bae1",
+      "type": "txt",
+      "url": "https://zenodo.org/api/records/3235668/files/data0001.csv/content"
+    },
+    "esync2": {
+      "id": "esync2",
+      "locator": "data0002.csv • processed voltages and rotor pulses",
+      "sha256": "703cb7c20be7297b48abea64488e13c855cc546fdfe8b89b00d922d82bae2338",
+      "type": "txt",
+      "url": "https://zenodo.org/api/records/3235668/files/data0002.csv/content"
+    },
+    "esync3": {
+      "id": "esync3",
+      "locator": "data0003.csv • processed voltages and rotor pulses",
+      "sha256": "dcee3ad4b9e0fab378905e6f1c93892cdd90d95927e02f31d37206b1939e30f3",
+      "type": "txt",
+      "url": "https://zenodo.org/api/records/3235668/files/data0003.csv/content"
+    },
+    "eyan": {
+      "id": "eyan",
+      "locator": "Yan et al., IET Power Electronics 2019, Abstract and experimental results §4 • minimizing harmonic currents and torque ripple",
+      "sha256": null,
+      "type": "web",
+      "url": "https://ietresearch.onlinelibrary.wiley.com/doi/10.1049/iet-pel.2018.5647"
+    }
+  }
+}

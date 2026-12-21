@@ -1,0 +1,9 @@
+id	type	url	locator
+escope_record	data	https://zenodo.org/api/records/3235668	Grzybowski and Baratieri, Zenodo 3235668, May 2019 • file inventory, checksums, four-pole reference and CC BY 4.0
+esync1	txt	https://zenodo.org/api/records/3235668/files/data0001.csv/content	data0001.csv • processed voltages and rotor pulses
+esync2	txt	https://zenodo.org/api/records/3235668/files/data0002.csv/content	data0002.csv • processed voltages and rotor pulses
+esync3	txt	https://zenodo.org/api/records/3235668/files/data0003.csv/content	data0003.csv • processed voltages and rotor pulses
+escope1	txt	https://zenodo.org/api/records/3235668/files/T0001A.txt/content	T0001A.txt • raw voltage and position scope
+escope2	txt	https://zenodo.org/records/3235668/files/T0002A.txt?download=1	T0002A.txt • raw voltage and position scope
+escope3	txt	https://zenodo.org/api/records/3235668/files/T0003A.txt/content	T0003A.txt • raw voltage and position scope
+eyan	web	https://ietresearch.onlinelibrary.wiley.com/doi/10.1049/iet-pel.2018.5647	Yan et al., IET Power Electronics 2019, Abstract and experimental results §4 • minimizing harmonic currents and torque ripple

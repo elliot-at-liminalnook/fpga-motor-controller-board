@@ -1,0 +1,25 @@
+{
+  "baseline": "a16aeba982c757b4c649875311ef08153294c5ba",
+  "inputs": {
+    "reve/controller/coast.py": "4db42996325be6c387108f52a9666761ffcdb07bf8a87c74ee221edbe2d904ee",
+    "reve/controller/identify.py": "87bf5eb3eeb0d2d16304be2def7b0827253d5aff76fcb908c05638ace10be6d1",
+    "reve/evidence/shaft-sources.json": "926a536d45a981e49d6589a92f51b82216ec3533efaf5a51a96d828867dc4110",
+    "reve/lab/records.py": "813b8f5d267c87316b7493c6b4b634cb1a2608b6d07c06f5ec6374179a135a18",
+    "reve/lab/shaft.py": "d33e394a7b6a223a0e0270ccf3a2f20a7b780f2a9e44738def104ba44647c0d5",
+    "reve/lab/sources.py": "82687ecdc4b5a65320c7af4d2927996d40ccce9acf11c86c2ae26612d1d96131",
+    "reve/reference/shaft.tsv": "80dd54f719c043ea946725493cf8af4e72dbf39b108633e0428bc7870106a344"
+  },
+  "outputs": {
+    "reve/evidence/shaft-summary.csv": "0e2c58221519090d7e4cbcc8a45118d4d1db5e6ff785fc8ce235f53b71fceefe",
+    "reve/evidence/shaft-turns.csv": "16eb3ed990de81d4ce372e39eac880c1edb91c0d10785e330ae8bfc1be60a0e0"
+  },
+  "python": "3.14.10",
+  "results": {
+    "doi": "10.5281/zenodo.3235668",
+    "eligible_physical_calibrations": 0,
+    "generator_permitted": false,
+    "license": "CC BY 4.0",
+    "reference": "Grzybowski and Baratieri, 2019",
+    "turns": 32
+  }
+}
