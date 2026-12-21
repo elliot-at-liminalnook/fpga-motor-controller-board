@@ -356,3 +356,12 @@ QTHREADS=1 QTIMEOUT=800 revc/force/affordable/team/q python3 -Bum reve.lab.slot_
 QTHREADS=1 QTIMEOUT=1600 revc/force/affordable/team/q python3 -Bum reve.lab.slot_check --workers 4
 python3 -Bm unittest reve.tests.test_carrier
 ```
+
+## Change the timer and converter independently
+
+Use the [fixed-frequency comparison](../docs/rev-e/RESOLUTION.md) after the excitation study. The voltage input is unperturbed. This fixture does not allow comparator-based feedback.
+
+```sh
+QTHREADS=1 QTIMEOUT=900 revc/force/affordable/team/q python3 -Bum reve.lab.divider_check --workers 4
+python3 -Bm unittest reve.tests.test_substep
+```
