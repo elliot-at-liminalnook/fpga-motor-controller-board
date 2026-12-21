@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>How much precision can a printed hand afford? · Revision D</title>
+<style>
+:root{--ink:#162e39;--a:#006a67;--fill:#e3f3ed;--b:#bb421e;--c:#5146a2;--rule:#ccd5d4;--muted:#4c6269;--paper:#fafaf5}
+*{box-sizing:border-box}
+html{scroll-padding-top:38px}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--a);text-underline-offset:3px}
+nav{font-size:14px;font-weight:600;padding:14px 0;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+nav b{margin-right:auto}
+header,main,footer,nav{width:min(1140px,93%);margin:auto}
+header{border-block:1px solid var(--rule);padding:40px 0}
+.kicker,.caption{font-size:12px;text-transform:uppercase;font-weight:750;letter-spacing:1.5px;color:var(--a)}
+h1,h2,h3,p{margin:0 0 .66em}
+h1,h2{font-family:ui-serif,Georgia,serif;font-weight:500;line-height:1.07;letter-spacing:-.03em;text-wrap:balance}
+h1{font-size:clamp(38px,5.6vw,72px);max-width:940px}
+h2{font-size:clamp(31px,3.7vw,48px)}
+h3{font-size:19px}
+p{max-width:82ch}
+.hero{font-size:19px}
+small,.note,.line{color:var(--muted);font-size:14px}
+section{padding:42px 0;border-bottom:1px solid var(--rule)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.aside{display:grid;grid-template-columns:minmax(0,1.72fr) minmax(276px,1fr);gap:20px}
+.box{padding:20px;background:white;border:1px solid var(--rule);border-radius:12px;min-width:0}
+.box p:last-child{margin-bottom:0}
+.summary{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--rule);margin-top:18px;gap:12px}
+.summary div{padding-top:12px}
+.summary span,output,small{display:block}
+.big,.summary strong{font-size:clamp(24px,3vw,38px);font-weight:660;letter-spacing:-.035em;line-height:1.3;display:block}
+.good{color:var(--a)}.bad{color:var(--b)}.violet{color:var(--c)}
+.warning{background:#fff1de;color:#742e13;border-left:4px solid #c35021;padding:13px 16px;margin:18px 0 0}
+.controls{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin:16px 0}
+label{display:block;color:var(--muted);font-size:14px;font-weight:600;flex:1 1 155px}
+select,input[type=range]{display:block;width:100%;min-width:0}
+select,button{font:inherit;color:var(--ink);border:1px solid #8ca2a3;padding:9px;border-radius:8px;background:white;cursor:pointer;min-height:42px}
+button{background:var(--a);color:white;padding-inline:16px}
+button:hover{background:#124941}
+input,select,button{accent-color:var(--a);margin-top:5px}
+input[type=range]{min-height:28px}
+.row{margin:12px 0}
+.line{display:flex;gap:8px;justify-content:space-between}
+.line b{color:var(--ink)}
+.track{height:10px;position:relative;background:#e7eeeb;border-radius:3px;overflow:hidden;margin-top:4px}
+.track i{display:block;height:100%;background:var(--a)}
+.track em{height:100%;position:absolute;border-left:2px solid var(--ink);top:0}
+.track .warn{background:var(--b)}
+#jobs .line span,#motion .line span{text-align:right}
+svg{display:block;width:100%;height:auto;font:14px system-ui;overflow:visible}
+svg text{fill:currentColor}
+#sketch{max-width:340px;margin:0 auto 14px}
+.tag{padding:3px 7px;font-size:13px;background:var(--fill);border-radius:5px;display:inline-block}
+.sub{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:8px 0}
+.sub label{margin:0}
+.sub strong{min-width:76px;text-align:right}
+.seq{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.seq div{background:#f0f5f3;padding:10px;border-radius:7px;font-size:13px}
+.seq strong{font-size:20px;display:block}
+#details{padding:16px 0;font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:10px 5px;border-bottom:1px solid var(--rule);text-align:right}
+td:first-child,th:first-child{text-align:left}
+details{margin-top:12px}
+summary{cursor:pointer;color:var(--a)}
+.scroll{overflow:auto}
+footer{padding:28px 0 55px}
+@media(max-width:820px){.two,.aside{grid-template-columns:1fr}.box{padding:15px}nav{gap:10px}nav b{width:100%}section{padding:30px 0}.summary,.seq{gap:7px}.seq div{padding:7px}.seq strong{font-size:17px}.summary small{font-size:12px}.summary strong{font-size:23px}.hero{font-size:17px}.line{font-size:13px}}
+@media print{body{background:white}button,input,nav{display:none}.box{break-inside:avoid}h2{break-after:avoid}.aside,.two{display:block}}
+</style>
+</head>
+<body>
+<nav aria-label="Chapters"><b>REVISION D &nbsp; / &nbsp; Accessible precision robotics</b>
+<a href="#build">Assembly</a><a href="#scores">Tasks</a><a href="#replay">Replay</a><a href="#sensors">Motion</a><a href="#wires">Wiring</a><a href="#cost">Cost</a></nav>
+<header><a href="commercial.html">Explore commercial parts, supply gaps and checkout costs →</a>
+<p class="kicker">Research notebook · simulations only</p>
+<h1>How much precision can a printed hand afford?</h1>
+<p class="hero" id="intro"></p>
+<div class="summary" id="head"></div>
+<p class="warning">Engineering hold. These are offline experiments with uncertain material, labor and fault assumptions. No design is cleared for fabrication or powered operation.</p>
+</header>
+<main>
+<section id="build">
+<p class="kicker">01 &nbsp; Assembly</p>
+<h2>A stiff backing can fool the test station</h2>
+<p>A soft skin makes gentle contact. A firmer layer behind it supports a strong grip. The motion search favored a very firm backing. Many good fingers then looked too stiff to the station. Explore how the same simulated builders fare with different castings.</p>
+<div class="aside">
+<div class="box">
+<div class="controls">
+<label>Backing relative to default <output id="factor"></output><input type="range" id="stiff" min="0" max="13" value="5" step="1"></label>
+<label>Inspection<select id="inspection"><option value="physics">Two weights and markers</option><option value="depth">Add low-load depth</option></select></label>
+</div>
+<svg viewBox="0 0 612 202" id="pad" role="img" aria-label="Estimated backing stiffness and station limits"></svg>
+<div class="seq" id="counts"></div>
+<div id="dist"></div>
+<p class="note">Each run uses 12,000 builds from 250 shops. The chart shows nonnegative simulated readings in 500 N/m bins. Counts include every start.</p>
+</div>
+<div class="box"><h3>One correction per finger</h3>
+<label>Fingers per system<select id="size"><option>48</option><option>24</option></select></label>
+<div id="yield"></div>
+<svg viewBox="0 0 340 169" id="hist" role="img" aria-label="Remaining work per system after correction"></svg>
+<p id="lot" class="note"></p>
+<p id="buildCost"></p><a href="REWORK.md">Read the pad experiment</a>
+</div>
+</div>
+</section>
+<section id="scores">
+<p class="kicker">02 &nbsp; Simulated tasks</p>
+<h2>Does it repeat the same useful work?</h2>
+<p>For each job, count how often the candidate repeats the reference's successes on the same objects. Extra wins are reported separately. A rejected assembly loses its jobs. Each family gets equal weight.</p>
+<div class="controls">
+<label>Experiment<select id="panel"><option value="fresh">New backing comparison</option><option value="fast">Faster recovery</option><option value="primary">Original finalists</option><option value="service">Reassembly and wear</option></select></label>
+<label>Mechanism or condition<select id="arm"></select></label>
+<label>Show<select id="outcome"><option value="match">Repeated successes</option><option value="raw">All successes</option><option value="loss">Refusals</option><option value="trips">Trips</option><option value="travel">Over 8 mm</option></select></label>
+</div>
+<div class="aside">
+<div class="box"><div id="jobs"></div><p class="note" id="legend"></p></div>
+<div>
+<div class="box" id="verdict"></div>
+<div class="box" style="margin-top:14px"><h3>What happened during slip?</h3><div id="seventh"></div>
+<p class="note">Ordinary pairs (480 for faster recovery, 960 otherwise) measure actual task frequency. The separate 5,760 pairs estimate repetition on rare successes. Each has its own denominator.</p></div>
+</div></div>
+<details><summary>Show all wins, losses and gains from ordinary pairs</summary><div class="scroll" id="details"></div></details>
+<p class="note">The earlier 96.2% headline covered six families. Compare all ten here. <a href="HOLDOUT.md">Scoring rules</a> · <a href="../rev-c/force/affordable/PROTOCOL.md">Task definitions</a></p>
+</section>
+<section id="replay">
+<p class="kicker">03 &nbsp; Failure analysis</p>
+<h2>Watch the grip respond to lost friction</h2>
+<p>At zero milliseconds, both surfaces retain 55% of their original friction. The controller sees delayed force readings. Try the same object on six architectures. The examples come from the first comparison and deliberately include failures.</p>
+<div class="controls">
+<label>Object and cassette outcome<select id="case"><option value="0">26 · Caught</option><option value="1">43 · No warning</option><option value="2">6 · Excess force</option><option value="3">56 · Slid too far</option><option value="4">45 · Caught by the remote drive</option></select></label>
+<label>Architecture<select id="actor"></select></label>
+<label>Vertical axis<select id="signal"><option value="grip">Pinch force · N</option><option value="load">Vertical force · N</option><option value="height">Object height · mm</option><option value="travel">Travel · mm</option></select></label></div>
+<div class="aside">
+<div class="box">
+<p id="lines"></p>
+<svg id="trace" viewBox="0 0 660 276" role="img" aria-label="Recorded trajectory after the friction drop"></svg>
+<div class="sub"><button id="play" type="button">Play</button><label>Time after change<input type="range" min="-50" max="599" id="time" value="20"></label><strong id="stamp"></strong></div>
+<div class="seq" id="readouts"></div>
+<p class="note">One sample per millisecond. Peak force includes both pads over the following millisecond. Success uses the full 20 kHz records.</p>
+</div>
+<div class="box"><span id="badge" class="tag"></span>
+<svg viewBox="0 0 324 178" role="img" aria-label="Schematic pinch and object height" id="sketch"></svg>
+<div id="story"></div>
+<p class="note">The drawing uses simulated height and exaggerates changes in squeeze. Rotation is constrained in these original tests.</p></div>
+</div>
+</section>
+<section id="sensors">
+<p class="kicker">04 &nbsp; Commissioning</p>
+<h2>The pad senses its own weight</h2>
+<p>One gram-force (gf) is the weight of a one-gram mass. A five-gram pad can swamp a one-gram touch. Six free orientations teach the controller its offset as the hand turns. The gain still requires a known load.</p>
+<div class="two">
+<div class="box">
+<label>What changed after calibration?<select id="condition"></select></label>
+<div id="motion"></div>
+<p class="note">Count estimates within half a gram-force on 12,000 simulated fingers. A remounted sensor, moving cable or force across the tip can undo a good fit.</p>
+<a href="ORIENTATION.md">See the closed-loop study</a></div>
+<div class="box"><h3>How far is the sensor from the moving pad?</h3>
+<label>Offset from the rotation center <output id="mm"></output><input id="offset" type="range" min="0" max="90" value="60"></label>
+<label>Supported pad mass <output id="grams"></output><input id="mass" type="range" min="1" max="12" value="5" step=".25"></label>
+<div id="lever"></div>
+<p class="note">An illustrative calculation for the adverse direction during a 0.84 radian turn in 290 ms. It isolates the angular acceleration term. Other errors still apply.</p>
+</div></div>
+</section>
+<section id="wires">
+<p class="kicker">05 &nbsp; Diagnose an installation</p>
+<h2>Can the hand tell left from right?</h2>
+<p>Four fingers share two motion sensors. Turning the hand reveals the order of the fingers as they accelerate. Now try reversing both sets of wires. A single weight at a known location supplies information the movement cannot.</p>
+<div class="two"><div class="box">
+<label>Wiring fault<select id="wiring"><option value="both">Reverse the entire harness</option><option value="reversed">Swap the motion sensors</option><option value="middle">Swap the two middle fingers</option><option value="duplicate">Read one end twice</option><option value="correct">No fault</option></select></label>
+<svg id="route" viewBox="0 0 420 206" role="img" aria-label="Physical fingers and the channels reporting their loads"></svg>
+<label>Commissioning movement<select id="gesture"></select></label>
+<label>Weight position<select id="anchor"><option value="anchored">Independent left station</option><option value="mirrored">Fixture also reversed</option></select></label>
+</div><div class="box">
+<h3>Assemblies that would get clearance</h3>
+<div id="identity"></div>
+<p id="lesson"></p><a href="REGISTRATION.md">See the identity test</a>
+</div></div>
+<details><summary>Compare camera quality and maintenance on the wide cassette</summary>
+<div class="two" style="margin-top:18px">
+<div class="box"><h3>What can the camera see?</h3>
+<label>Setup<select id="camera"></select></label><div id="precision"></div>
+<p class="note">Simulated reading error, standard deviation in micrometers. The markers show the assumptions of the original station. <a href="OPTICS.md">Optical study</a></p></div>
+<div class="box"><h3>How many systems survive service?</h3>
+<label>Work on all axes<select id="servicePart"><option value="all">Full refit</option><option value="repeat">Repeat test only</option><option value="plug">Harness</option><option value="pod">Harness and mount</option><option value="tip">Tip only</option></select></label>
+<label>Environment<select id="serviceEnv"><option value="refit">Ordinary variation</option><option value="worn">Modeled wear</option><option value="novice">Triple assembly errors</option></select></label>
+<div id="repair"></div><p class="note">Count previously working 48-axis systems that clear every station check. <a href="SERVICE.md">Service study</a></p></div>
+</div></details>
+</section>
+<section id="cost">
+<p class="kicker">06 &nbsp; Installed economics</p>
+<h2>What would a builder pay?</h2>
+<div class="controls">
+<label>Installation<select id="offer"></select></label>
+<label>Commercial labor per hour <output id="payVal"></output><input id="pay" type="range" min="0" max="100" value="45" step="1"></label>
+<label>Extra minutes per start <output id="extraVal"></output><input id="extra" type="range" min="0" max="60" step="1" value="0"></label></div>
+<div class="aside">
+<div class="box" id="price"></div>
+<div class="box" id="share"></div></div>
+<p class="note">Use the first panel to vary pad stiffness and station yield. These separate installation scenarios use the original wide cassette station assumptions. Electronics and protection allowances are incomplete. <a href="COST.md">Read the assumptions</a></p>
+</section>
+</main>
+<footer>Read the <a href="FINDINGS.md">engineering findings</a>, <a href="CONTRACT.md">evaluation contract</a> and <a href="../../revd/README.md">replay instructions</a>. Keep the <a href="../../VERIFICATION.md">release holds</a> in force.</footer>
+<script id="evidence" type="application/json">__PAYLOAD__</script>
+<script>
+'use strict';
+__CODE__
+</script>
+</body></html>
