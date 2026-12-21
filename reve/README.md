@@ -226,3 +226,16 @@ QTHREADS=1 QTIMEOUT=1200 revc/force/affordable/team/q python3 -Bum reve.lab.coas
 QTHREADS=1 QTIMEOUT=1200 revc/force/affordable/team/q python3 -Bum reve.lab.coast_challenge --workers 4
 python3 -Bm unittest reve.tests.test_coast
 ```
+
+## Separate rotor coordinates from magnetic strength
+
+The [two-gate investigation](../docs/rev-e/OPTICAL.md) tests what an additional measurement can reveal. [Coordinate comparisons](../docs/rev-e/COORDINATE.md) link it to the ideal-current torque problem.
+
+```sh
+python3 -Bm reve.lab.sources indexing
+QTHREADS=1 QTIMEOUT=400 revc/force/affordable/team/q python3 -Bum reve.lab.whole --workers 4
+QTHREADS=1 QTIMEOUT=400 revc/force/affordable/team/q python3 -Bum reve.lab.gate_search --workers 4
+QTHREADS=1 QTIMEOUT=400 revc/force/affordable/team/q python3 -Bum reve.lab.gate_check --workers 4
+QTHREADS=1 QTIMEOUT=500 revc/force/affordable/team/q python3 -Bum reve.lab.coordinate --workers 4
+python3 -Bm unittest reve.tests.test_whole reve.tests.test_optical
+```

@@ -1,0 +1,154 @@
+{
+  "baseline": "a16aeba982c757b4c649875311ef08153294c5ba",
+  "inputs": {
+    "docs/rev-c/datasheet-log.md": "44a8948e59950beb88a9ad803a91c3e54fcb1d938b812129a34d74e250e5c046",
+    "docs/rev-d/PRINT.md": "80acd0eb259f4ae087afd3769aeb81266bb5fc2560367b3ca2112ae9fe75d4e7",
+    "docs/rev-e/COAST-HOLDOUT.md": "2bd97c1f4af46b9ed36a8b7f69ffe8f431c0732e01bf04dddd80a82d68966f80",
+    "docs/rev-e/COAST-TEST.md": "579e0e4722c0210038e54e4c198077ffc158053a0a6ac66c4dca83a89de335c9",
+    "docs/rev-e/INDEX-TEST.md": "7ea49ad3e06656e1c5d87b7256d14215c476b7b260790a43646050c153061029",
+    "docs/rev-e/OPTICAL-TRIAL.md": "15750d1c3548fc88f8c2c051f9d36982fc508c80a8e694868af08a766b6fb9e9",
+    "revc/reference/motors.csv": "2ab3db26d127d964217cae5f7bb344f66d4039a988e8f1140cd96aafc5939c39",
+    "revd/market/goods.csv": "6518273ebcb81bf7961acb4e7510ff697b6a2163b74081b725e3ad2f6ba46f8b",
+    "reve/controller/angle.h": "87b48dbf194c80f615d4c22cd5773de62fd0f01672afd238b55450e54a7c7169",
+    "reve/controller/coast.py": "4db42996325be6c387108f52a9666761ffcdb07bf8a87c74ee221edbe2d904ee",
+    "reve/controller/identify.py": "87bf5eb3eeb0d2d16304be2def7b0827253d5aff76fcb908c05638ace10be6d1",
+    "reve/controller/marks.py": "b9b7e5ccb69f2a9b9420f62019baa1779d0ed33740b3891901e69b738353a07d",
+    "reve/controller/registration.py": "5da1cb8487ef9a6fa05f53121c57542abf14eaa2a24c231c0d68c1d332c50961",
+    "reve/controller/repeat.py": "2f7700832e4833edff9989df4396ac9c3db34c6572c92e62f85142a3af15a56c",
+    "reve/controller/spatial.py": "a0a353ab8e30ac1e21acb3649bc97e2d8f750a99228c991366f3f26abc44fa78",
+    "reve/evidence/coast.json": "95533cfb667cf31797fe5b6a92f0466cfe6552380415adad63ac31a7a7f7e5ad",
+    "reve/evidence/indexing-sources.json": "615d5403d7ff0c5b7b9adfa9aed9b68cc5397813bf597cb8949b7666a9a97329",
+    "reve/evidence/magnetic.json": "95a67c6952ce1df3d5e961d0b4092aa1a83ae470797a27c3b9692a459c0e169e",
+    "reve/evidence/motor-levels.json": "7a907bf6ede125cb1b9a70dc527e7280c795c6e48c3538f60640af5a41e579c2",
+    "reve/evidence/motor_docs-sources.json": "8d2c6cd14cce77e662bcbf0007afd10fa5593317e86245668aa7dba4d95617ac",
+    "reve/evidence/optical.json": "f53f2e88c51300a32cda19434f2b780a49d2b8b0be33cf63bcdf918268996793",
+    "reve/evidence/passive.json": "ca39bd4725a3776503e3291932bf76b6eaface41c91c68d3338f0df4503a648d",
+    "reve/evidence/pickup.json": "84d26540399982130f543cdc15dbc9e16c8e539e9a27e792e48bb9c863aabb08",
+    "reve/evidence/position-sources.json": "d65fff640419d2a2b6acc881cc5d6125f00ecd39c15cbbd006bb69ab1e87b7b0",
+    "reve/evidence/systems-sources.json": "c7bdbb33bd7b529d2b4fe360450f00ac89ccaa0423bbd96d2d309fa653d7d8f3",
+    "reve/evidence/whole.json": "79a9a71a0150074f78118884d18470f2002c15d37bcf860f1e62db549450421e",
+    "reve/evidence/wire.json": "bdcb7d26455bdf01f9300ea0163b62cb3c268f0eb39a00896d2779714291c22f",
+    "reve/lab/catalog.py": "d480ca1b9a3c94d782e69aa2e195fac37731e7a57e4b206d9b73ff7ebfa64389",
+    "reve/lab/coast_challenge.py": "54c9471ceb148922bcbf40039b8f4b6ab96e6c816adb0eb683de52343f9daea7",
+    "reve/lab/coast_compare.py": "8b4c21a44b6e5b837e535f22639ea8b995b81b389f18f7895a7d77a74eef354e",
+    "reve/lab/cohort.py": "ab51de360d624ca16fdd92b45177cb499a31b19ec059e2e0a5970eb012f94179",
+    "reve/lab/compile.py": "ebf690151962c3a329eeb41e6b66eca870655fd8b7a249537c04e7af512ee9a2",
+    "reve/lab/coordinate.py": "f85a30d5905e0c5466f564851156add5e5ac28012cf44d2d62ed1ebf0de3e6c1",
+    "reve/lab/gate_check.py": "84f7c0d6ab1f6c690ae111300e6c55046d36fb2f66874c21b9e0417666b843e4",
+    "reve/lab/gate_search.py": "1f67b416afa103869affc96966fdfc85f9c2401f49d105ff774f347221112be3",
+    "reve/lab/learn.py": "f6b514428a7a6f5d77a2a77a175b273a11c4aba98b0d57806c7db06aef695303",
+    "reve/lab/openrotor.py": "1e2c11ab4a1d7f7a573c38bac0b71db7ca7b8c276cee557a854b4fda37858cf6",
+    "reve/lab/optical.py": "0bf1260071f161452736aebd37ec48af116db244f9f04a9ee6f95c988fe06924",
+    "reve/lab/reciprocity.py": "a207e8e1507cde864d08b03890b86caed6b065cfadaaf7c2f1b2fc4fe10aea1f",
+    "reve/lab/records.py": "813b8f5d267c87316b7493c6b4b634cb1a2608b6d07c06f5ec6374179a135a18",
+    "reve/lab/sources.py": "82687ecdc4b5a65320c7af4d2927996d40ccce9acf11c86c2ae26612d1d96131",
+    "reve/lab/whole.py": "8e12ec75618721e30502ac2386701b7e0bad4b29d72b8f9cc41b6b0cd41d1d01",
+    "reve/lab/wire.cpp": "4745713af87304a1bdb0c45ea7176e08dc4ccacaf2dec0e5edb25b6c40375c8d",
+    "reve/lab/wire.py": "3af8ec21dcabb69fe813df856c1293daf972f6b2d7cb6678074bccb4d95b8f16",
+    "reve/reference/contract.json": "0ad5c0de1515498ffd78f25226f82ca21d9b455d93ae0e089bb80f8207d42d02",
+    "reve/reference/motor_docs.tsv": "13af9ca1b1c913a57fa60cca493baed01d1ff67562edebe20d050751a947a069",
+    "reve/reference/motors.psv": "be62e8a05a0dbc7c9b991fc4c3adbd7c3f3732a15964e7a4ecb9bd5696dd31f9",
+    "reve/reference/systems.tsv": "dd3da42e49b4d2a617ef41be4f868422c8a9f1929739eb474440532da9e7f98a",
+    "reve/tests/wire_unit.c": "c0365cc896573964b1c0e506e8add6c3c940e6eadf49952b02b9978eabb95743"
+  },
+  "outputs": {
+    "reve/evidence/coordinate-summary.csv": "3d6477353402a5de320a7c0222515d3da6296abe60c0ed216efca59fddfe3bf8",
+    "reve/evidence/coordinate-trials.csv.gz": "39e9f85c4cb4fca11a085236c33dde890b424a15af0a1b8504ccaac0d368deb1"
+  },
+  "python": "3.14.10",
+  "results": {
+    "commands": {
+      "unit": {
+        "binary_sha256": "8aac907d6fbf40394b424b5fa4a2ad1aa291dac7d3a0315c5b415c1f5ace1287",
+        "compiler": "16.2.1",
+        "flags": [
+          "-std=c17",
+          "-O3",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Werror",
+          "-Wshadow",
+          "-fno-fast-math",
+          "-ffp-contract=off"
+        ]
+      },
+      "wrapper": {
+        "binary_sha256": "f04191f6a7b2cd7d9a62e1745872b8a6088791e5af6955488c69c9b2c4668bc9",
+        "compiler": "16.2.1",
+        "flags": [
+          "-std=c++20",
+          "-O3",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Werror",
+          "-Wshadow",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-fPIC",
+          "-shared"
+        ]
+      }
+    },
+    "forms": [
+      "plain",
+      "unequal",
+      "pitch",
+      "extra",
+      "six",
+      "distorted",
+      "trapezoid",
+      "shaft",
+      "iron",
+      "periodic_edge",
+      "clock",
+      "shift",
+      "invert",
+      "scale",
+      "wrong_mark"
+    ],
+    "ids": [
+      2450,
+      2451,
+      2452,
+      2453,
+      2454,
+      2455,
+      2456,
+      2457,
+      2458,
+      2459,
+      2460,
+      2461,
+      2462,
+      2463,
+      2464,
+      2465
+    ],
+    "lot": "confirmation",
+    "optical": [
+      96,
+      50.3,
+      6
+    ],
+    "ports": [
+      [
+        "M83",
+        "core"
+      ],
+      [
+        "MJ",
+        "OA"
+      ],
+      [
+        "GBM",
+        "light"
+      ],
+      [
+        "N34",
+        "poll"
+      ]
+    ]
+  }
+}
