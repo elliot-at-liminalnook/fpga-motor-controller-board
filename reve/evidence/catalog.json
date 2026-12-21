@@ -1,0 +1,42 @@
+{
+  "baseline": "a16aeba982c757b4c649875311ef08153294c5ba",
+  "inputs": {
+    "docs/rev-c/datasheet-log.md": "44a8948e59950beb88a9ad803a91c3e54fcb1d938b812129a34d74e250e5c046",
+    "revc/reference/motors.csv": "2ab3db26d127d964217cae5f7bb344f66d4039a988e8f1140cd96aafc5939c39",
+    "revd/market/goods.csv": "6518273ebcb81bf7961acb4e7510ff697b6a2163b74081b725e3ad2f6ba46f8b",
+    "reve/evidence/motor-levels.json": "7a907bf6ede125cb1b9a70dc527e7280c795c6e48c3538f60640af5a41e579c2",
+    "reve/evidence/motor_docs-sources.json": "8d2c6cd14cce77e662bcbf0007afd10fa5593317e86245668aa7dba4d95617ac",
+    "reve/evidence/systems-sources.json": "c7bdbb33bd7b529d2b4fe360450f00ac89ccaa0423bbd96d2d309fa653d7d8f3",
+    "reve/lab/catalog.py": "d480ca1b9a3c94d782e69aa2e195fac37731e7a57e4b206d9b73ff7ebfa64389",
+    "reve/lab/records.py": "813b8f5d267c87316b7493c6b4b634cb1a2608b6d07c06f5ec6374179a135a18",
+    "reve/lab/sources.py": "82687ecdc4b5a65320c7af4d2927996d40ccce9acf11c86c2ae26612d1d96131",
+    "reve/reference/motor_docs.tsv": "13af9ca1b1c913a57fa60cca493baed01d1ff67562edebe20d050751a947a069",
+    "reve/reference/motors.psv": "be62e8a05a0dbc7c9b991fc4c3adbd7c3f3732a15964e7a4ecb9bd5696dd31f9",
+    "reve/reference/systems.tsv": "dd3da42e49b4d2a617ef41be4f868422c8a9f1929739eb474440532da9e7f98a"
+  },
+  "outputs": {
+    "reve/evidence/motor-interface.csv": "f5ae7584bc90e0e56ebab2f1586bf4cb4b15c54a00cf263b81a3e38ed71b3eb8"
+  },
+  "python": "3.14.10",
+  "results": {
+    "primary_readback": "optional with --local on original inputs",
+    "status": {
+      "armature screen": 1,
+      "coil screen": 2,
+      "electrical screen": 6,
+      "host integration": 2,
+      "model only": 2,
+      "resolve current convention": 2,
+      "resolve winding": 4,
+      "unknown L and current duty": 2,
+      "unknown L and current rating": 1
+    },
+    "total": 22,
+    "wiring": {
+      "data link only": 2,
+      "one full bridge": 3,
+      "three half bridges": 15,
+      "two full bridges": 2
+    }
+  }
+}
