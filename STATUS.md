@@ -1,5 +1,7 @@
 # Project state · December 21, 2026 UTC
 
+**23:54 UTC · [Light-load errors](docs/rev-e/ADJACENT.md).** A shared scale change at low torque escaped all 800 abrupt injections. [Independently scaled readings and an accumulated comparison](docs/rev-e/SCALE.md) detected all 912 injected scale errors on new cases. Even that comparison allowed sustained torque error in 166 cases with a further period of communication. The current analysis only predicts when a veto could begin. Clock, switching, stopping and support remain open.
+
 **22:31 UTC · [Control timing](docs/rev-e/CARRIER.md).** A faster winding correction improved abrupt slowdowns from 33 to 139 passes out of 144 at the same switching frequency. No demonstrated processor deadline yet. All 48 frozen-current trials exceeded the simulated ceiling. All 48 frozen-angle trials reversed torque even though this fast candidate stayed below that ceiling. Independent electrical and motion protection remain open. [Next deadlines](REV-E-PLAN.md).
 
 **19:44 UTC · [Motor identification](docs/rev-e/DECAY.md).** At 12 V, a pulse response test proposed 576 accurate small-signal models in 594 simulated setups. At normal voltage, observed transition timing improved coverage. Shared scale errors defeated both. [A separate heating comparison](docs/rev-e/TRIM.md) showed why service calibration alone cannot cover unequal shunt temperatures. No hardware clearance.

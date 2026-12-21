@@ -424,3 +424,13 @@ QTHREADS=1 QTIMEOUT=900 revc/force/affordable/team/q python3 -Bum reve.lab.choos
 QTHREADS=1 QTIMEOUT=1400 revc/force/affordable/team/q python3 -Bum reve.lab.held_alarm --workers 4
 QTHREADS=1 QTIMEOUT=180 revc/force/affordable/team/q python3 -Bm unittest reve.tests.test_sidecar
 ```
+
+Compare [adjacent samples](../docs/rev-e/ADJACENT.md) and [three locations for gain loss](../docs/rev-e/SCALE.md). Time limits include CPU contention during execution. Keep the runs serialized.
+
+```sh
+python3 -Bm unittest reve.tests.test_adjacent
+QTHREADS=1 QTIMEOUT=720 revc/force/affordable/team/q python3 -Bum reve.lab.adjacent_grid --workers 4
+QTHREADS=1 QTIMEOUT=1500 revc/force/affordable/team/q python3 -Bum reve.lab.alarm_confirm --workers 4
+QTHREADS=1 QTIMEOUT=1200 revc/force/affordable/team/q python3 -Bum reve.lab.gain_event --workers 4
+QTHREADS=1 QTIMEOUT=1200 revc/force/affordable/team/q python3 -Bum reve.lab.check_scale --workers 4
+```

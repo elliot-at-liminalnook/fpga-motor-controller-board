@@ -1,0 +1,12 @@
+# Can the ordinary drive waveform expose a shared fault?
+
+**Check the shape of the electrical readings before adding more sensors.** In the first [two device draws](../../reve/evidence/adjacent-measures.csv.gz), an abrupt common factor of two in the two current paths created an intersample jump of at least 132 ADC counts. The largest ordinary jump was 58 and the stressed comparison reached 68. This result could depend entirely on the time of injection and on the particular current. A gradual change need not trigger this check.
+
+Keep the [original slip and reversal criteria](VETO-TEST.md) and the [large error diagnostic](DISAGREEMENT.md). Fix the following designs before observing new lots.
+
+1. Keep the selected two-current, 200 µs optical travel check. This is the baseline.
+2. Add a 96-count step check at 1.5 million samples per second, a flat sample block while the shaft moves, and disagreement between electrical movement and a repeating angle over 48 periods. Compare two optical intervals. At 12 periods reject above 1,536 parts per 65,536 electrical turn. At 48 reject above 1,536. Reject absolute disagreement above 4,608. At 60 kHz the longer interval lasts 800 µs. Test the same rules without an aligned index. Retain the original current comparison, with a separate 72-count current-sum allowance for noisier signals.
+3. Compare a cheaper version omitting the second optical signal, then drop the duplicated current channel. These use primary information and estimate movement from the voltage record. They cannot award their own independent protection credit.
+4. Record which additional check fired and how early. A 48-period voltage discrepancy must exceed 1,408 turn units with the primary code unchanged over at least three readings. A full constant window of 25 triples must coincide with a change greater than 640 units over 12 periods. Evaluate the stream through sample 18 of the prior period, including the preceding tail. Do not wait for samples 19–24 of the last period.
+
+Use confirmation lots from 5100 with the existing 43 cases and retain every disagreement. Separately inject common gain changes at arbitrary converter phases, ramps and smaller amplitudes. Include a real change in the requested torque, unmodeled magnetic strength, saturation, high analog noise and physically difficult low-inductance conditions. Require a later independent lot for any subsequent revisions. Do not infer a safe stop from a digital threshold. Retain the fast independent analog path, actual gate veto, energy containment and mechanical support.
