@@ -134,3 +134,10 @@ QTHREADS=1 QTIMEOUT=700 revc/force/affordable/team/q python3 -Bum reve.lab.fit_s
 QTHREADS=1 QTIMEOUT=700 revc/force/affordable/team/q python3 -Bum reve.lab.sar
 python3 -Bm unittest reve.tests.test_shape
 ```
+
+Exercise [all four proposed setups](../docs/rev-e/SHAPE.md) on the held-out lot, including the third converter family, with the following commands.
+
+```sh
+QTHREADS=1 QTIMEOUT=1900 revc/force/affordable/team/q python3 -Bum reve.lab.shapes --workers 4
+python3 -Bm unittest reve.tests.test_challenge
+```
