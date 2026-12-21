@@ -1,0 +1,26 @@
+id	type	url	locator
+o83	web	https://shop.odriverobotics.com/products/m8325s	US · M8325s and M8325s_2, weight, torque interface and listing
+o63	html	https://shop.odriverobotics.com/products/odrive-custom-motor-d6374-150kv	US · D6374, primary shaft and pricing
+o50	web	https://shop.odriverobotics.com/products/odrive-custom-motor-d5065	US · D5065, secondary shaft and pricing
+o53	web	https://shop.odriverobotics.com/products/dual-shaft-motor-d5212s-300kv	US · D5312s, mass and sold-out control
+obw	web	https://shop.odriverobotics.com/products/botwheels	US · BW0124_x2 pair, diameter, mass and rated work
+on34	web	https://shop.odriverobotics.com/collections/all/products/nema-34-brushless-motor-w-16384-cpr-rs485-encoder	US · N3401-AMT21 48 V recommendation, mass, rated torque, sold-out control
+mj52	web	https://mjbots.com/products/mj5208	mj5208 · retail Kv, mass, maximum speed and price
+tgb	web	https://store.tmotor.com/product/gb54-1-gimbal-type.html	GB54-1 · Test Item, torsion and price
+re25	html	https://www.maxongroup.com/maxon/view/product/motor/dcmotor/re/re25/118746	RE25 · 118746 specifications, thermal data and NRND
+if22	html	https://shop.iflight.com/index.php?product_id=2590&route=product%2Fproduct	XING2 2207 2050KV without logo · voltage, resistance and repeated 2750KV peak label
+so20	html	https://www.pololu.com/product/1204	SOYO SY20STH30-0604A · Pololu 1204 specification and price
+n20	html	https://www.pololu.com/product/3075	Pololu 3075 · motor and gearing table, load advice and tiers
+n20kit	html	https://www.pololu.com/product/5191	Pololu 5191 · electrical and incremental feedback data
+xm	html	https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/	XM430-W350 · Specifications, communication and voltages
+xmp	web	https://robotis.us/products/dynamixel-xm430-w350-t	US · XM430-W350-T price, control modes and continuous torque estimate
+mjcal	html	https://blog.mjbots.com/2025/04/24/improving-motor-constant-calibration-in-moteus/	2025-04-24 · Validation table, methods and exceptions
+mad83	web	https://mad-motor.com/products/mad-components-8318-ipe-for-agriculture-drone-motor	Agricultural MAD 8318 IPE 120KV option and listing
+gbm52	html	https://www.rctimer.com/rctimer-gimbal-motor-gbm5208-75t-p0448.html	GBM5208-75T · description, turns, poles, speed, resistance, price
+n20spec	html	https://www.pololu.com/product/3075/specs	3075 · dimensions, mass and electrical specifications
+n20kitspec	html	https://www.pololu.com/product/5191/specs	5191 · dimensions, mass and electrical specifications
+cprod	web	https://store.cubemars.com/collections/ri-framless-inrunner-motor	RI80 V2.0 / RI100 catalog starting prices
+cak	web	https://store.cubemars.com/products/ak10-9-v3-0-kv60	AK10-9 V3.0 KV60 current store entry and price
+cpot	web	https://store.cubemars.com/collections/ri-potting-inrunner-torque-motor	RI85-PH / RI115-PH current price listing
+s42	html	https://www.pololu.com/product/2267	SOYO SY42STH38-1684A · Pololu 2267 per coil values and price
+s42spec	html	https://www.pololu.com/product/2267/specs	2267 · supplier specifications and weight

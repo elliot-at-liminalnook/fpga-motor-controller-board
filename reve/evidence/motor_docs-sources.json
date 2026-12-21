@@ -1,0 +1,180 @@
+{
+  "observed_utc": "2026-12-21",
+  "sources": {
+    "cak": {
+      "id": "cak",
+      "locator": "AK10-9 V3.0 KV60 current store entry and price",
+      "sha256": null,
+      "type": "web",
+      "url": "https://store.cubemars.com/products/ak10-9-v3-0-kv60"
+    },
+    "cpot": {
+      "id": "cpot",
+      "locator": "RI85-PH / RI115-PH current price listing",
+      "sha256": null,
+      "type": "web",
+      "url": "https://store.cubemars.com/collections/ri-potting-inrunner-torque-motor"
+    },
+    "cprod": {
+      "id": "cprod",
+      "locator": "RI80 V2.0 / RI100 catalog starting prices",
+      "sha256": null,
+      "type": "web",
+      "url": "https://store.cubemars.com/collections/ri-framless-inrunner-motor"
+    },
+    "gbm52": {
+      "id": "gbm52",
+      "locator": "GBM5208-75T · description, turns, poles, speed, resistance, price",
+      "sha256": "20a8071ab5caaa0b7b89d73a6978263690069c6fd993bf0c72f0962ca84a35f1",
+      "type": "html",
+      "url": "https://www.rctimer.com/rctimer-gimbal-motor-gbm5208-75t-p0448.html"
+    },
+    "if22": {
+      "id": "if22",
+      "locator": "XING2 2207 2050KV without logo · voltage, resistance and repeated 2750KV peak label",
+      "sha256": "bed1ca3fbe28838beea60f7a4bc4beeda9e4fb02cab617ce669bc116926cedf4",
+      "type": "html",
+      "url": "https://shop.iflight.com/index.php?product_id=2590&route=product%2Fproduct"
+    },
+    "mad83": {
+      "id": "mad83",
+      "locator": "Agricultural MAD 8318 IPE 120KV option and listing",
+      "sha256": null,
+      "type": "web",
+      "url": "https://mad-motor.com/products/mad-components-8318-ipe-for-agriculture-drone-motor"
+    },
+    "mj52": {
+      "id": "mj52",
+      "locator": "mj5208 · retail Kv, mass, maximum speed and price",
+      "sha256": null,
+      "type": "web",
+      "url": "https://mjbots.com/products/mj5208"
+    },
+    "mjcal": {
+      "id": "mjcal",
+      "locator": "2025-04-24 · Validation table, methods and exceptions",
+      "sha256": "fcd250f8f08b07a9368bd499a636c85b42f62dbaf40b74c0d09d729d098635af",
+      "type": "html",
+      "url": "https://blog.mjbots.com/2025/04/24/improving-motor-constant-calibration-in-moteus/"
+    },
+    "n20": {
+      "id": "n20",
+      "locator": "Pololu 3075 · motor and gearing table, load advice and tiers",
+      "sha256": "837b848eaa1cde02d71f573213a02b1eef505c4f930b70d8906447092da81159",
+      "type": "html",
+      "url": "https://www.pololu.com/product/3075"
+    },
+    "n20kit": {
+      "id": "n20kit",
+      "locator": "Pololu 5191 · electrical and incremental feedback data",
+      "sha256": "926bc0cc7b3c5d1942baa9f3bb4259c0559c72412a10fe4984deeed657265991",
+      "type": "html",
+      "url": "https://www.pololu.com/product/5191"
+    },
+    "n20kitspec": {
+      "id": "n20kitspec",
+      "locator": "5191 · dimensions, mass and electrical specifications",
+      "sha256": "65c3a229d316b73d44fcf216936201caee256ddf8686f73705d777c50113d627",
+      "type": "html",
+      "url": "https://www.pololu.com/product/5191/specs"
+    },
+    "n20spec": {
+      "id": "n20spec",
+      "locator": "3075 · dimensions, mass and electrical specifications",
+      "sha256": "6645e84b69066658129b314758346064bf0a71183488f80ca5103cd63ceb0cd2",
+      "type": "html",
+      "url": "https://www.pololu.com/product/3075/specs"
+    },
+    "o50": {
+      "id": "o50",
+      "locator": "US · D5065, secondary shaft and pricing",
+      "sha256": null,
+      "type": "web",
+      "url": "https://shop.odriverobotics.com/products/odrive-custom-motor-d5065"
+    },
+    "o53": {
+      "id": "o53",
+      "locator": "US · D5312s, mass and sold-out control",
+      "sha256": null,
+      "type": "web",
+      "url": "https://shop.odriverobotics.com/products/dual-shaft-motor-d5212s-300kv"
+    },
+    "o63": {
+      "id": "o63",
+      "locator": "US · D6374, primary shaft and pricing",
+      "sha256": "4b6ea8b5fe7d9243d462e9e231fa29243f79c0f9d6355c88beff5fc9b4ca41ed",
+      "type": "html",
+      "url": "https://shop.odriverobotics.com/products/odrive-custom-motor-d6374-150kv"
+    },
+    "o83": {
+      "id": "o83",
+      "locator": "US · M8325s and M8325s_2, weight, torque interface and listing",
+      "sha256": null,
+      "type": "web",
+      "url": "https://shop.odriverobotics.com/products/m8325s"
+    },
+    "obw": {
+      "id": "obw",
+      "locator": "US · BW0124_x2 pair, diameter, mass and rated work",
+      "sha256": null,
+      "type": "web",
+      "url": "https://shop.odriverobotics.com/products/botwheels"
+    },
+    "on34": {
+      "id": "on34",
+      "locator": "US · N3401-AMT21 48 V recommendation, mass, rated torque, sold-out control",
+      "sha256": null,
+      "type": "web",
+      "url": "https://shop.odriverobotics.com/collections/all/products/nema-34-brushless-motor-w-16384-cpr-rs485-encoder"
+    },
+    "re25": {
+      "id": "re25",
+      "locator": "RE25 · 118746 specifications, thermal data and NRND",
+      "sha256": "c2b8d41d3d2a7f4f2a98e01565692fc404691b08a00844b658b0d62e23326f60",
+      "type": "html",
+      "url": "https://www.maxongroup.com/maxon/view/product/motor/dcmotor/re/re25/118746"
+    },
+    "s42": {
+      "id": "s42",
+      "locator": "SOYO SY42STH38-1684A · Pololu 2267 per coil values and price",
+      "sha256": "d09b5360816dd836785dcc2725c9018593711baf1f06e17b1ced89737cddc0a3",
+      "type": "html",
+      "url": "https://www.pololu.com/product/2267"
+    },
+    "s42spec": {
+      "id": "s42spec",
+      "locator": "2267 · supplier specifications and weight",
+      "sha256": "5e1ae73bc5198f2a7f2c24fe2af514e963f40522f82234628f4c90f5da02c965",
+      "type": "html",
+      "url": "https://www.pololu.com/product/2267/specs"
+    },
+    "so20": {
+      "id": "so20",
+      "locator": "SOYO SY20STH30-0604A · Pololu 1204 specification and price",
+      "sha256": "6f7cdfb744e04d8c747aec32202d22359784cbdcf612c646eaf55773c9ae9719",
+      "type": "html",
+      "url": "https://www.pololu.com/product/1204"
+    },
+    "tgb": {
+      "id": "tgb",
+      "locator": "GB54-1 · Test Item, torsion and price",
+      "sha256": null,
+      "type": "web",
+      "url": "https://store.tmotor.com/product/gb54-1-gimbal-type.html"
+    },
+    "xm": {
+      "id": "xm",
+      "locator": "XM430-W350 · Specifications, communication and voltages",
+      "sha256": "38038f5b32cbbb7e3c26570658855986be33589b06eb6d15e6259db338caafd3",
+      "type": "html",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/"
+    },
+    "xmp": {
+      "id": "xmp",
+      "locator": "US · XM430-W350-T price, control modes and continuous torque estimate",
+      "sha256": null,
+      "type": "web",
+      "url": "https://robotis.us/products/dynamixel-xm430-w350-t"
+    }
+  }
+}

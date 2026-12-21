@@ -73,3 +73,15 @@ The historical reader's last line about the n1 reflects its KiCad scope. The E r
 QTHREADS=1 QTIMEOUT=1600 revc/force/affordable/team/q python3 -Bum reve.lab.reduction --workers 3 --raw
 QTHREADS=1 QTIMEOUT=600 revc/force/affordable/team/q python3 -Bum reve.lab.lift --workers 3
 ```
+
+## Test magnetic identification on public data
+
+**[Compare six methods](../docs/rev-e/MAGNETICS.md) without device access.** The default path uses derived statistics under the [original license](../revc/reference/mjbots/LICENSE).
+
+```sh
+python3 -Bm reve.lab.magnetic_data
+python3 -Bm reve.lab.magnetic
+python3 -Bm unittest reve.tests.test_magnetic
+```
+
+To verify the original 260 processed points, use C's [pinned public files](../revc/reference/mjbots/README.md), run `python3 -Bm reve.lab.sources magnetics --fetch` to obtain the additional public fixtures and text, then `python3 -Bm reve.lab.magnetic_data --local`. The latter checks all 12 file hashes, Git blob IDs and C's performance model before comparing the derived registers. No vendor program runs.

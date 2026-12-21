@@ -1,0 +1,94 @@
+{
+  "baseline": "a16aeba982c757b4c649875311ef08153294c5ba",
+  "inputs": {
+    "docs/rev-e/MAGNETICS-TEST.md": "0e07c71c26a9df2b8a1a7049fdbb0d1d4bc5420144f02abf5f372f5393f2f713",
+    "reve/evidence/motor-levels.json": "7a907bf6ede125cb1b9a70dc527e7280c795c6e48c3538f60640af5a41e579c2",
+    "reve/lab/magnetic.py": "6e20b0598900970a957ed15186b3d6488e61286b3037df37520a7fdad0c6c689",
+    "reve/lab/magnetic_data.py": "8af12add727e921846b12f5dac58a0a65408a91a3e5ab4b509a9f65916a0ae05",
+    "reve/lab/records.py": "813b8f5d267c87316b7493c6b4b634cb1a2608b6d07c06f5ec6374179a135a18"
+  },
+  "outputs": {
+    "reve/evidence/magnetic-comparison.csv": "bd741325bbbc372d997c830650b17585866a72ccdda1b2c3320686603309d145",
+    "reve/evidence/magnetic-hidden.csv": "9ca67476d75efdd6204e5669d236405107ab7f4fcd90f2c6bf3facd1597e6a17"
+  },
+  "python": "3.14.10",
+  "results": {
+    "methods": {
+      "curve": {
+        "median": 0.57156,
+        "nonpositive_models": 0,
+        "over_five": 2,
+        "samples": 21,
+        "worst": 15.60635,
+        "worst_actual_mV": 131.64473,
+        "worst_level": 5,
+        "worst_motor": "spindle"
+      },
+      "limited": {
+        "median": 0.90073,
+        "nonpositive_models": 0,
+        "over_five": 2,
+        "samples": 21,
+        "worst": 8.25736,
+        "worst_actual_mV": 104.34361,
+        "worst_level": 5,
+        "worst_motor": "spindle"
+      },
+      "line": {
+        "median": 1.26086,
+        "nonpositive_models": 0,
+        "over_five": 2,
+        "samples": 21,
+        "worst": 15.20711,
+        "worst_actual_mV": 123.45835,
+        "worst_level": 5,
+        "worst_motor": "spindle"
+      },
+      "origin": {
+        "median": 1.8475,
+        "nonpositive_models": 0,
+        "over_five": 3,
+        "samples": 21,
+        "worst": 18.86205,
+        "worst_actual_mV": 198.40233,
+        "worst_level": 5,
+        "worst_motor": "spindle"
+      },
+      "short": {
+        "median": 2.84819,
+        "nonpositive_models": 0,
+        "over_five": 5,
+        "samples": 21,
+        "worst": 26.8868,
+        "worst_actual_mV": 362.94878,
+        "worst_level": 5,
+        "worst_motor": "spindle"
+      },
+      "table": {
+        "median": 0.72033,
+        "nonpositive_models": 0,
+        "over_five": 2,
+        "samples": 21,
+        "worst": 14.63327,
+        "worst_actual_mV": 111.69185,
+        "worst_level": 5,
+        "worst_motor": "spindle"
+      }
+    },
+    "published_match": 7,
+    "synthetic_origin_and_slope_mWb": [
+      [
+        2.5,
+        2.5
+      ],
+      [
+        3.18125557,
+        2.5
+      ],
+      [
+        3.38125557,
+        2.7
+      ]
+    ]
+  }
+}
