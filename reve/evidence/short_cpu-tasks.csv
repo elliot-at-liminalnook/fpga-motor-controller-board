@@ -1,0 +1,13 @@
+plan,task,count,optimistic,table,busy,instructions,transfers,divides
+prepared,angle,256,2126,3485,5100,2193,757,29
+prepared,prepare,768,549,886,1355,556,196,8
+prepared,issue,768,484,751,1129,513,167,4
+prepared,retire,768,167,324,482,171,134,0
+direct,angle,256,694,1097,1533,732,262,3
+direct,prepare,768,549,886,1355,556,196,8
+direct,issue,768,484,751,1129,513,167,4
+direct,retire,768,160,311,462,164,126,0
+integrate,angle,256,694,1097,1533,732,262,3
+integrate,prepare,768,595,947,1447,611,202,8
+integrate,issue,768,484,751,1129,513,167,4
+integrate,retire,768,160,311,462,164,126,0

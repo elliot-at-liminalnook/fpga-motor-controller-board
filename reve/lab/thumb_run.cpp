@@ -40,7 +40,11 @@ struct Target {
         std::vector<char> code{std::istreambuf_iterator<char>(src),{}};
         expect(code.size()>4 && code.size()<=limit-4,"arithmetic size");
         status(uc_open(UC_ARCH_ARM,uc_mode(UC_MODE_THUMB|UC_MODE_MCLASS),&cpu));
+#ifdef TARGET_HIGH
+        status(uc_ctl_set_cpu_model(cpu,UC_CPU_ARM_CORTEX_M7));
+#else
         status(uc_ctl_set_cpu_model(cpu,UC_CPU_ARM_CORTEX_M4));
+#endif
         status(uc_mem_map(cpu,address,limit,UC_PROT_READ|UC_PROT_EXEC));
         status(uc_mem_write(cpu,address,code.data(),code.size()));
         status(uc_mem_map(cpu,data,block*2,UC_PROT_READ));

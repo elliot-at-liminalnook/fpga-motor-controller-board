@@ -55,6 +55,8 @@ ALIAS(__aeabi_memset,8)
 
 def run():
     need(Path.cwd()==WORK,'run from the E instrument wrapper')
+    target=(WORK/'target').read_text()
+    need(target in ('m4','m7'),'CPU type')
     with runtime() as (wd,tool,info):
         for name in ['controller','lab']:
             shutil.copytree(WORK/name,wd/name)
@@ -62,6 +64,9 @@ def run():
         for path,body in [('stdint.h',INTEGER),('link.txt',LINK),('moves.c',SUPPORT)]:
             (wd/path).write_text(body)
         cflags=[*THUMB,'-ffunction-sections','-fdata-sections','-I.']
+        if target=='m7':
+            cflags[cflags.index('-mcpu=cortex-m4')]='-mcpu=cortex-m7'
+            cflags[cflags.index('-mfpu=fpv4-sp-d16')]='-mfpu=fpv5-d16'
         for name,source in [('subject','lab/subject.c'),('moves','moves.c')]:
             tool(*cflags,source,'-o',name+'.o')
         tool('ld','-T','link.txt','--gc-sections','subject.o','moves.o','-o','functions.o')
@@ -74,6 +79,7 @@ def run():
         (WORK/'function.asm').write_text(assembly)
         host=['g++','-B/usr/bin/','-std=c++20','-O2','-Wall','-Wextra','-Werror',
             '-I/arch/usr/include','-L/arch/usr/lib','lab/thumb_run.cpp','-l:libunicorn.so.2','-o','runner']
+        if target=='m7':host.insert(1,'-DTARGET_HIGH')
         tool(*host)
         status=tool('./runner')
         need(status.endswith(' complete and bit-identical\n'),'incomplete processor check')

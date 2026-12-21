@@ -1,0 +1,6 @@
+id	type	url	locator
+eh743	pdf	https://www.st.com/resource/en/datasheet/stm32h743zi.pdf	ST DS12110 Rev 11 pp. 20–21 and 43, Table 9, Tables 174–176 silicon V
+eh723	pdf	https://www.st.com/resource/en/datasheet/stm32h723zg.pdf	ST DS13313 Rev 5 pp.1–3 and timers, two 16-bit and one 12-bit converter
+eh743err	pdf	https://www.st.com/resource/en/errata_sheet/es0392-stm32h742x743xig-st32h750xb-and-stm32h753xi-device-errata-stmicroelectronics.pdf	ST ES0392 Rev 16 tables 2–3 and sections 2.9 and 2.15
+ef28p	pdf	https://www.ti.com/lit/ds/symlink/tms320f28p650dh.pdf	Texas Instruments SPRSP69D pp.1–2 and device comparison, sample rates and PWM
+em7	pdf	https://documentation-service.arm.com/static/5e906d72c8052b1608760d63	Arm DDI 0489C r1p0 chapter 1 dual issue, ports and tightly coupled memory

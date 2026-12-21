@@ -1,0 +1,40 @@
+{
+  "observed_utc": "2026-12-21",
+  "sources": {
+    "ef28p": {
+      "id": "ef28p",
+      "locator": "Texas Instruments SPRSP69D pp.1–2 and device comparison, sample rates and PWM",
+      "sha256": "849b8f009e1ab2ae679783ef4325e68ee7c2b4ddc3fb9832c87c9a02dc247cc9",
+      "type": "pdf",
+      "url": "https://www.ti.com/lit/ds/symlink/tms320f28p650dh.pdf"
+    },
+    "eh723": {
+      "id": "eh723",
+      "locator": "ST DS13313 Rev 5 pp.1–3 and timers, two 16-bit and one 12-bit converter",
+      "sha256": "0a5bec4bfab75d44768e917943db1ffc8ebf7f291b6cdd2a17b8d1642e210492",
+      "type": "pdf",
+      "url": "https://www.st.com/resource/en/datasheet/stm32h723zg.pdf"
+    },
+    "eh743": {
+      "id": "eh743",
+      "locator": "ST DS12110 Rev 11 pp. 20–21 and 43, Table 9, Tables 174–176 silicon V",
+      "sha256": "f6e620179006c8c4d497b477ba065edc89c6dd9ac24d9debb3362910651f42ee",
+      "type": "pdf",
+      "url": "https://www.st.com/resource/en/datasheet/stm32h743zi.pdf"
+    },
+    "eh743err": {
+      "id": "eh743err",
+      "locator": "ST ES0392 Rev 16 tables 2–3 and sections 2.9 and 2.15",
+      "sha256": "b7aab7d077257e4e5934ef9abc632e9a28e6c2ff588b88258aa4dc46e001203f",
+      "type": "pdf",
+      "url": "https://www.st.com/resource/en/errata_sheet/es0392-stm32h742x743xig-st32h750xb-and-stm32h753xi-device-errata-stmicroelectronics.pdf"
+    },
+    "em7": {
+      "id": "em7",
+      "locator": "Arm DDI 0489C r1p0 chapter 1 dual issue, ports and tightly coupled memory",
+      "sha256": "f5b0fc2101b3f9f9d5a9ccff1a782c9623fd9557c8f753b61de361a0bb498e67",
+      "type": "pdf",
+      "url": "https://documentation-service.arm.com/static/5e906d72c8052b1608760d63"
+    }
+  }
+}

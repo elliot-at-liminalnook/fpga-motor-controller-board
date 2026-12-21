@@ -388,3 +388,20 @@ QTHREADS=1 QTIMEOUT=480 revc/force/affordable/team/q python3 -Bm reve.lab.word_c
 QTHREADS=1 QTIMEOUT=720 revc/force/affordable/team/q python3 -Bum reve.lab.dispatch
 python3 -Bm unittest reve.tests.test_thumb
 ```
+
+## Schedule the prepared current loop
+
+Check the [pulse arithmetic](../docs/rev-e/PREPARED.md) and the [single-core schedule](../docs/rev-e/SCHEDULING.md). Use the same Arm tools as above. Verify downloaded originals with `python3 -Bm reve.lab.sources processors --local` and `python3 -Bm reve.lab.clock_manual`. Use `--fetch` to obtain either set from its public publisher instead. Normal simulations stay offline.
+
+```sh
+QTHREADS=1 QTIMEOUT=480 revc/force/affordable/team/q python3 -Bum reve.lab.short_cost
+QTHREADS=1 QTIMEOUT=480 revc/force/affordable/team/q python3 -Bum reve.lab.short_cost --cpu m7
+QTHREADS=1 QTIMEOUT=480 revc/force/affordable/team/q python3 -Bum reve.lab.advance_cost
+QTHREADS=1 QTIMEOUT=480 revc/force/affordable/team/q python3 -Bum reve.lab.gather_cost
+QTHREADS=1 QTIMEOUT=900 revc/force/affordable/team/q python3 -Bum reve.lab.short_compare --workers 4
+QTHREADS=1 QTIMEOUT=1300 revc/force/affordable/team/q python3 -Bum reve.lab.short_select --workers 4
+python3 -Bm reve.lab.pulse_budget
+QTHREADS=1 QTIMEOUT=2400 revc/force/affordable/team/q python3 -Bum reve.lab.short_challenge --workers 4
+QTHREADS=1 QTIMEOUT=120 revc/force/affordable/team/q python3 -Bc 'from reve.lab.compile import build;build("short_unit",["reve/lab/short_unit.c"],c=True,shared=True)'
+QTHREADS=1 QTIMEOUT=180 revc/force/affordable/team/q python3 -Bm unittest reve.tests.test_short
+```

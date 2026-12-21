@@ -41,6 +41,9 @@ def decode(info):
               'uadd16','usub16','ssat','smlatt','smultt','smlatb','bics','sel'}:
         return service.Cost(size)
     if op in ('tbh','tbb'):return service.Cost(size,1,1,branch=True)
+    if op in ('vselge','vseleq','vselvs','vselgt','vmaxnm','vminnm',
+              'vrintz','vrintm','vrintn','vrintp','vcvta','vcvtm','vcvtp','vcvtn'):
+        return service.Cost(size,floating=True)
     return service.decode(name,size,args)
 
 
@@ -80,7 +83,7 @@ def costs(raw,table):
     return result,dict(unique=int(used.sum()),extra_mnemonics=sorted(extra))
 
 
-def execute(image,subject,headers,other=(),save=None):
+def execute(image,subject,headers,other=(),save=None,cpu='m4'):
     """The supplied files are local sources. Never load a target executable."""
     image=Path(image)
     check(image.resolve().is_relative_to(OUT.resolve()) and not image.is_symlink(),'private input only')
@@ -91,6 +94,8 @@ def execute(image,subject,headers,other=(),save=None):
     libraries=toolchain.prepare()
     with tempfile.TemporaryDirectory(prefix='emulate-',dir=OUT) as root:
         work=Path(root)
+        check(cpu in ('m4','m7'),'unsupported core')
+        (work/'target').write_text(cpu)
         (work/'controller').mkdir()
         def copy(name,where):
             source=(ROOT/name).resolve(strict=True)
