@@ -172,3 +172,13 @@ QTHREADS=1 QTIMEOUT=2400 revc/force/affordable/team/q python3 -Bum reve.lab.volt
 QTHREADS=1 QTIMEOUT=800 revc/force/affordable/team/q python3 -Bum reve.lab.voltage_stress --workers 4
 python3 -Bm unittest reve.tests.test_density reve.tests.test_voltage
 ```
+
+## Evaluate phase balance and uneven heating
+
+The [drift challenge](../docs/rev-e/TRIM.md) uses constant-temperature thought experiments and adversarial data. It deliberately preserves a false correction.
+
+```sh
+QTHREADS=1 QTIMEOUT=1400 revc/force/affordable/team/q python3 -Bum reve.lab.trim_check --workers 4
+QTHREADS=1 QTIMEOUT=800 revc/force/affordable/team/q python3 -Bum reve.lab.thermal_trim --workers 4
+python3 -Bm unittest reve.tests.test_trim reve.tests.test_thermal_trim
+```
