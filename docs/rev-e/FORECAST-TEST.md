@@ -1,0 +1,7 @@
+# Keep wrong-direction torque ahead of the count
+
+**Test whether a short fixed history can suppress feedback from wrong inductance.** The [rapid update](MOTION.md) performed well at nominal inductance and failed at 52%. Use a scalar stationary winding as an inexpensive development model. Design causal filters to project motion forward by the time between the triangle center and the next drive center. Constrain their maximum gain and the return of a voltage perturbation. Include several fixed-gain alternatives and both earlier controls.
+
+Use fresh selection devices 2800–2807 for all eight machines. Use all six original tasks at nominal settings. Mix in 52% inductance, 135% inductance, hot copper, multiple parameter changes and 60 ns gap. Use one motion per change and device. Keep the [torque rule](FIELD-TEST.md) and favor fewer wrong-direction cases including startup immediately after the eligibility criterion. No zero signs in the command. Report earlier comparison controls separately. Exclude any estimator with an unstable linear example inside its proposed envelope.
+
+Reassess the winner on unseen devices under more adverse combinations. Keep deliberately incompatible cases, narrower copper and inductance claims, sign errors, current, and performance on a small command separate. Compare time- and frequency-domain predictions. The order of methods on synthetic tasks is a design aid. Require a direct measurement for any real motor rating.

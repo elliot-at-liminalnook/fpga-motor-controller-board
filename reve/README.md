@@ -280,3 +280,14 @@ QTHREADS=1 QTIMEOUT=1000 revc/force/affordable/team/q python3 -Bum reve.lab.moti
 QTHREADS=1 QTIMEOUT=1000 revc/force/affordable/team/q python3 -Bum reve.lab.motion_challenge --workers 4
 python3 -Bm unittest reve.tests.test_emf
 ```
+
+## Check winding uncertainty in feedback
+
+Reproduce the [return path study](../docs/rev-e/FORECAST.md). It uses the installed SciPy constrained optimizer with one numerical library thread.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+QTHREADS=1 QTIMEOUT=1200 revc/force/affordable/team/q python3 -Bum reve.lab.forecast_search --workers 4
+QTHREADS=1 QTIMEOUT=1200 revc/force/affordable/team/q python3 -Bum reve.lab.forecast_check --workers 4
+python3 -Bm unittest reve.tests.test_forecast
+```
