@@ -270,3 +270,13 @@ QTHREADS=1 QTIMEOUT=300 revc/force/affordable/team/q python3 -Bum reve.lab.repla
 QTHREADS=1 QTIMEOUT=880 revc/force/affordable/team/q python3 -Bum reve.lab.field_search --workers 4
 python3 -Bm unittest reve.tests.test_couple
 ```
+
+## Compare an electrical motion estimate with encoders
+
+Read [Motion](../docs/rev-e/MOTION.md) for the reversal counterexample. The second run consumes the recorded selection.
+
+```sh
+QTHREADS=1 QTIMEOUT=1000 revc/force/affordable/team/q python3 -Bum reve.lab.motion_search --workers 4
+QTHREADS=1 QTIMEOUT=1000 revc/force/affordable/team/q python3 -Bum reve.lab.motion_challenge --workers 4
+python3 -Bm unittest reve.tests.test_emf
+```
