@@ -249,3 +249,13 @@ python3 -Bm reve.lab.sources polarity
 python3 -Bm unittest reve.tests.test_consistency
 QTHREADS=1 QTIMEOUT=300 revc/force/affordable/team/q python3 -Bum reve.lab.polarity --workers 4
 ```
+
+## Use arriving encoder words at operating speed
+
+The [prediction study](../docs/rev-e/PREDICTION.md) includes wrapping timers and valid stale data.
+
+```sh
+QTHREADS=1 QTIMEOUT=400 revc/force/affordable/team/q python3 -Bum reve.lab.track_search --workers 4
+QTHREADS=1 QTIMEOUT=400 revc/force/affordable/team/q python3 -Bum reve.lab.track_check --workers 4
+python3 -Bm unittest reve.tests.test_moving
+```
