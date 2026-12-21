@@ -194,3 +194,13 @@ QTHREADS=1 QTIMEOUT=1600 revc/force/affordable/team/q python3 -Bum reve.lab.deca
 QTHREADS=1 QTIMEOUT=1800 revc/force/affordable/team/q python3 -Bum reve.lab.decay_check --workers 4
 python3 -Bm unittest reve.tests.test_decay reve.tests.test_learn reve.tests.test_identification
 ```
+
+## Check the current response before increasing the test
+
+The [staged challenge](../docs/rev-e/GUARD.md) tests which defects are visible early and which still require an independent bounded stop. The pulse trials use independent resets in a numerical plant only.
+
+```sh
+QTHREADS=1 QTIMEOUT=240 revc/force/affordable/team/q python3 -Bum reve.lab.precheck --workers 4
+QTHREADS=1 QTIMEOUT=600 revc/force/affordable/team/q python3 -Bum reve.lab.staged --workers 4
+python3 -Bm unittest reve.tests.test_precheck reve.tests.test_staged
+```
