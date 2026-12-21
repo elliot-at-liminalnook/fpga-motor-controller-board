@@ -1,0 +1,33 @@
+{
+  "observed_utc": "2026-12-21",
+  "sources": {
+    "ehall": {
+      "id": "ehall",
+      "locator": "TI SLIS150N §§5.6–5.7 and ordering table • DRV5013ADQDBZR, latch thresholds and response",
+      "sha256": "357190cfe25e12c4cb4eab42925f42dc5906d03f84ea3fb30e33be108b80adf3",
+      "type": "pdf",
+      "url": "https://www.ti.com/lit/ds/symlink/drv5013.pdf"
+    },
+    "ehallsix": {
+      "id": "ehallsix",
+      "locator": "Microchip §15.8.1 • electrical sector spacing",
+      "sha256": null,
+      "type": "web",
+      "url": "https://onlinedocs.microchip.com/oxy/GUID-D6315DA4-4399-4D39-80F4-F1F66A173640-en-US-4/GUID-A1DD3CA4-D59F-45CF-AA9F-EBBCB9EF37BA.html"
+    },
+    "ehed": {
+      "id": "ehed",
+      "locator": "Avago (Broadcom) AV02-1046EN 2014-11-20 pp.4–5 and ordering table • HEDS-5540#A06",
+      "sha256": "b2272d5033179041584b394b4f2e68b9635f2a0840733fcb93ed7d142f9a7509",
+      "type": "pdf",
+      "url": "https://docs.broadcom.com/doc/AV02-1046EN"
+    },
+    "ehed500": {
+      "id": "ehed500",
+      "locator": "Broadcom HEDS-5540#A06 selector • 500 cycles per turn, index and 1/4 inch bore",
+      "sha256": null,
+      "type": "web",
+      "url": "https://www.broadcom.com/products/motion-control-encoders/incremental-encoders/transmissive-encoders/heds-5540a06"
+    }
+  }
+}

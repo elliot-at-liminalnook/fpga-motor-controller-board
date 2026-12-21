@@ -1,0 +1,5 @@
+id	type	url	locator
+ehall	pdf	https://www.ti.com/lit/ds/symlink/drv5013.pdf	TI SLIS150N §§5.6–5.7 and ordering table • DRV5013ADQDBZR, latch thresholds and response
+ehed	pdf	https://docs.broadcom.com/doc/AV02-1046EN	Avago (Broadcom) AV02-1046EN 2014-11-20 pp.4–5 and ordering table • HEDS-5540#A06
+ehed500	web	https://www.broadcom.com/products/motion-control-encoders/incremental-encoders/transmissive-encoders/heds-5540a06	Broadcom HEDS-5540#A06 selector • 500 cycles per turn, index and 1/4 inch bore
+ehallsix	web	https://onlinedocs.microchip.com/oxy/GUID-D6315DA4-4399-4D39-80F4-F1F66A173640-en-US-4/GUID-A1DD3CA4-D59F-45CF-AA9F-EBBCB9EF37BA.html	Microchip §15.8.1 • electrical sector spacing
