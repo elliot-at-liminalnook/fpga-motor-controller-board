@@ -1,0 +1,9 @@
+id	type	url	locator
+eipm	pdf	https://sparklab.engr.uky.edu/sites/spark/files/2017%20IEEE%20ECCE%20UKSpark%20Inductance%201812%20Std%20IPM-compressed.pdf	Rallabandi et al., IEEE ECCE 2017, abstract, pp. 1–2 and conclusions • separate d and q measurements in interior magnet machines
+epidstat	pdf	https://iris.polito.it/retrieve/handle/11583/2710980/204628/2018%20-%20Parameter%20Identification.pdf	Odhano et al., IEEE TPEL, DOI 10.1109/TPEL.2018.2856589, §IV, standstill identification under inverter uncertainty
+enxpm	pdf	https://www.nxp.com/docs/en/application-note/AN12169.pdf	NXP AN12169 Rev 1 §5.1.1–5.1.4, known-motor stage characterization, resistance, inductance and speed-voltage test
+etlv3601	pdf	https://www.ti.com/lit/ds/symlink/tlv3601.pdf	TI SNOSDB1E §6.5 pp. 7–8, pulse propagation, 3.3 V conditions and overdrive dispersion
+etlv3501	pdf	https://www.ti.com/lit/ds/symlink/tlv3501.pdf	TI SBOS321E p. 6, step, overdrive, temperature and output edge skew
+einj	web	https://www.mdpi.com/1996-1073/13/11/3010	Long et al., Energies 13(11) 3010, abstract and §1, inverter-error cancellation needs assumptions and known limits
+ehsat	web	https://www.mdpi.com/1996-1073/17/23/6096	Gierczynski et al., Energies 17(23) 6096, abstract, §2 and sensitivity to dead time, angle and filter delay
+elt6752	web	https://www.analog.com/media/en/technical-documentation/data-sheets/6752fc.pdf	Analog Devices 6752fc, p.1, delay and dispersion over 10–125 mV input overdrive

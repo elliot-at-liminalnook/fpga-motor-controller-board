@@ -1,0 +1,61 @@
+{
+  "observed_utc": "2026-12-21",
+  "sources": {
+    "ehsat": {
+      "id": "ehsat",
+      "locator": "Gierczynski et al., Energies 17(23) 6096, abstract, §2 and sensitivity to dead time, angle and filter delay",
+      "sha256": null,
+      "type": "web",
+      "url": "https://www.mdpi.com/1996-1073/17/23/6096"
+    },
+    "einj": {
+      "id": "einj",
+      "locator": "Long et al., Energies 13(11) 3010, abstract and §1, inverter-error cancellation needs assumptions and known limits",
+      "sha256": null,
+      "type": "web",
+      "url": "https://www.mdpi.com/1996-1073/13/11/3010"
+    },
+    "eipm": {
+      "id": "eipm",
+      "locator": "Rallabandi et al., IEEE ECCE 2017, abstract, pp. 1–2 and conclusions • separate d and q measurements in interior magnet machines",
+      "sha256": "ed783184c1cb947593bf74995d334cbc1cea5d02efede983ab0ef90caf27665d",
+      "type": "pdf",
+      "url": "https://sparklab.engr.uky.edu/sites/spark/files/2017%20IEEE%20ECCE%20UKSpark%20Inductance%201812%20Std%20IPM-compressed.pdf"
+    },
+    "elt6752": {
+      "id": "elt6752",
+      "locator": "Analog Devices 6752fc, p.1, delay and dispersion over 10–125 mV input overdrive",
+      "sha256": null,
+      "type": "web",
+      "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/6752fc.pdf"
+    },
+    "enxpm": {
+      "id": "enxpm",
+      "locator": "NXP AN12169 Rev 1 §5.1.1–5.1.4, known-motor stage characterization, resistance, inductance and speed-voltage test",
+      "sha256": "60c08851254b88e1c5b33baa7733da05d6dd05b79b10b287aa041be06ba9fd09",
+      "type": "pdf",
+      "url": "https://www.nxp.com/docs/en/application-note/AN12169.pdf"
+    },
+    "epidstat": {
+      "id": "epidstat",
+      "locator": "Odhano et al., IEEE TPEL, DOI 10.1109/TPEL.2018.2856589, §IV, standstill identification under inverter uncertainty",
+      "sha256": "50def260ada9e044e1b4b6803de242f886674386e9a228a849b7ac9d299fdff7",
+      "type": "pdf",
+      "url": "https://iris.polito.it/retrieve/handle/11583/2710980/204628/2018%20-%20Parameter%20Identification.pdf"
+    },
+    "etlv3501": {
+      "id": "etlv3501",
+      "locator": "TI SBOS321E p. 6, step, overdrive, temperature and output edge skew",
+      "sha256": "fcfbeffce874629849fe7b2324fa40731a41453b587b8f50782f0ff42311b946",
+      "type": "pdf",
+      "url": "https://www.ti.com/lit/ds/symlink/tlv3501.pdf"
+    },
+    "etlv3601": {
+      "id": "etlv3601",
+      "locator": "TI SNOSDB1E §6.5 pp. 7–8, pulse propagation, 3.3 V conditions and overdrive dispersion",
+      "sha256": "4cc4248683737d1a6539a01ef67db29b8300dcf7806f7b14b3f49cdbb294ca2d",
+      "type": "pdf",
+      "url": "https://www.ti.com/lit/ds/symlink/tlv3601.pdf"
+    }
+  }
+}
