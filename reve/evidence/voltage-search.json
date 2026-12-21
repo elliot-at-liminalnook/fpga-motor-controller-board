@@ -1,0 +1,153 @@
+{
+  "baseline": "a16aeba982c757b4c649875311ef08153294c5ba",
+  "inputs": {
+    "docs/rev-e/CURVE-TEST.md": "8fe35cc9c8834181d607ca834751c2e95f315a0a39f401b4de903c1fd7c02fbd",
+    "docs/rev-e/VOLTAGE-TEST.md": "eca6afa6a2423b988b12330317e0db9f080afdbfe1c5c0478220cb793dd89c4e",
+    "revb/profiles.json": "d41e53512320055d593c6160528e056d49121865a0881bd72ee65a154fc0216c",
+    "reve/controller/current.h": "54d3f23ea8d51c528ced0d38e470031b73c21933debfc6ea7b49e887fcda3ff4",
+    "reve/controller/density.py": "8a3de24f4848f1bf78d04b8caf7b7bf0e3577bc2380fc712be6a4afa7060d831",
+    "reve/controller/identify.py": "87bf5eb3eeb0d2d16304be2def7b0827253d5aff76fcb908c05638ace10be6d1",
+    "reve/controller/ladder.py": "475e496cddf3d2339c855b7106780ec8571a1c54ca1bc875d2c8a3df87abc46f",
+    "reve/controller/linearize.h": "dde76442470cd12afaa4f83427314f2719906b33bc38d5668a360c1a73f79c0a",
+    "reve/controller/observe.h": "f65a97e1a8214315a206f3f7fcc1a396e485c163591e9d182e2c12c0e6e69135",
+    "reve/controller/shape.py": "d2bf2b0a4f0fdcf7dca76469e1d60495d6a9c02c1b663e7c49172497d3784e44",
+    "reve/controller/station.py": "a3075ebc9e9bcb75ea2e3086b9c9712e00da6d817ffdbf85a43f311eee7799ba",
+    "reve/controller/vector.h": "1f1dcc54490d983f38a6dfd7c0a10fc8dd1bdf34a49d85245d08ba45fcd18cd0",
+    "reve/evidence/aperture.json": "0cd95fd168569df931575b69b4267bb0ace2c2b132c18e27c0c86fd37e8d4d73",
+    "reve/evidence/calibration.json": "0f14e829447e15f8b8ccc24ede9e1860ac97e812ae2b896c00ceabde8d6d4526",
+    "reve/evidence/catalog.json": "67e1a0ac366e0f0b214631224b036f23c9e9c3d6dbd7f4f860637c62eb5f5e16",
+    "reve/evidence/closed.json": "29e96b8db84d06a5ff399121ad9d26a5d7eb8bdc58470659ee23246300fc8c75",
+    "reve/evidence/fit-search.json": "0eef7a154f606b7c186eda192db3e5e704ac3ce75984871ab58ccd8423348eae",
+    "reve/evidence/grid.json": "90c25e743a4a4d1e9d08e8a520b7aea1fd73f2501d268ce657d354bac5ea35e6",
+    "reve/evidence/instrument.json": "a9303f05b1e3b45d5bf5b9d0f2d61e13814886d0cea3f9f04c3df9065c68eebe",
+    "reve/evidence/matched.json": "4aca7d48e4f5a769f6e3a0ec76a35211fc22cb9d5232e1c8abe88d66bea13461",
+    "reve/evidence/sar.json": "b5984b295512a26a78ce44a9d945bdb5df38a832caf94349105adf3a6a9d28a5",
+    "reve/evidence/shapes.json": "45bdc3561e5cd100971c2e5b55065103de4108886c3e6a5eb08d71db3e042242",
+    "reve/evidence/voltage-sources.json": "a082016b860510e9d2b7f1a091f9235fcfe57791de5e325ae1e3024163c78ee4",
+    "reve/lab/aperture.py": "80f2b8d995bae4a2dbfdf723c585b117c0cc6a459a5250a0d2740dcc7db36a0c",
+    "reve/lab/catalog.py": "d480ca1b9a3c94d782e69aa2e195fac37731e7a57e4b206d9b73ff7ebfa64389",
+    "reve/lab/closed.py": "0d3c2fccbdd91191996149a0ced0c0dae3d0b3e6dc069c48e2f74d28f17b3dbb",
+    "reve/lab/cohort.py": "ab51de360d624ca16fdd92b45177cb499a31b19ec059e2e0a5970eb012f94179",
+    "reve/lab/compile.py": "ebf690151962c3a329eeb41e6b66eca870655fd8b7a249537c04e7af512ee9a2",
+    "reve/lab/dynamometer.hpp": "a200120754a1155d82030e7d27e6f902f7baa07a2c0aff8d93a9ddbd64358829",
+    "reve/lab/feedback.cpp": "db03ac2ccb01f3066c8efcfa567643f32beab3a04599fdedc8060f7fb73388a6",
+    "reve/lab/feedback.py": "8a02f9b839a380e9853e84670ce995e88fdccc49ac8e3687c78a8493ab463b71",
+    "reve/lab/fit_search.py": "89f2c58add1f0f1dd4103611f6504371a4a51f799d3adb0ed309f223e94444cc",
+    "reve/lab/instrument.py": "1f34ef7e38c584c244e8a81d84e0c5a17e4e28c2fd085f56d2f882cc17546083",
+    "reve/lab/matched.py": "9b025f8b8d1f457ea1ab34f28b2406ffbfb2e76cf31356fcae6ee620ee9703da",
+    "reve/lab/meter.cpp": "71e3304c95ca23f321c51594488edc35421e2c08a71cdd2d048af86a55b41e6b",
+    "reve/lab/meter.py": "bab8add8cb1164f2d943084f9aedd145ca1b5f10fdc97bbce6f26b5a4d7175b0",
+    "reve/lab/records.py": "813b8f5d267c87316b7493c6b4b634cb1a2608b6d07c06f5ec6374179a135a18",
+    "reve/lab/relative.py": "6cec882bf09868562c91b9caf76a7291661fc18e40b61503f5025c5786fbf828",
+    "reve/lab/sar.py": "18cecce405d9115c7a71660418212c50e7a3b1a04e8222f9bddc74c00bdfb9ff",
+    "reve/lab/shapes.py": "b6dc918f391fd1adc6efe0f97e24234585c9e8458b14306fd36d154b966e7c55",
+    "reve/lab/switched.hpp": "19d895634c5b5eb1c2b2cc2ac4dfe5d58af865c7500f487e723a55cb8161f94f",
+    "reve/lab/transducer.hpp": "bfbc5e20b26813df2a0f246550273b4ac76073b9d5bd01d2ad1e171effbf2e33",
+    "reve/lab/voltage.py": "4270cbdc2363820844cb17e688a28f7207ceeb63fa805cbdb697f05c660d7058",
+    "reve/lab/voltage_search.py": "f9458ad538f055499a6b290230d3f9571f75fb6b2a3f5ad79c69a25e5aeb4636",
+    "reve/reference/contract.json": "0ad5c0de1515498ffd78f25226f82ca21d9b455d93ae0e089bb80f8207d42d02",
+    "reve/reference/motors.psv": "be62e8a05a0dbc7c9b991fc4c3adbd7c3f3732a15964e7a4ecb9bd5696dd31f9",
+    "reve/tests/current_unit.c": "d0f402cd55aeb781015c05ca738c919f7d71a21bc34c2a2cfd221e93c01d11f4",
+    "reve/tests/physics_unit.cpp": "31422858cba29b8d8e0938ca66e98e97628316262e012b90227fa1d27ff1d804"
+  },
+  "outputs": {
+    "reve/evidence/voltage-search.csv": "72567237c163de1a3b84c91c4be59d14abc2dcf51b95d14cb56b7bdbf2f04d00"
+  },
+  "python": "3.14.10",
+  "results": {
+    "devices": [
+      1530,
+      1531,
+      1532,
+      1533,
+      1534,
+      1535,
+      1536,
+      1537,
+      1538,
+      1539,
+      1540,
+      1541,
+      1542,
+      1543,
+      1544,
+      1545,
+      1546,
+      1547
+    ],
+    "equivalence": {
+      "examples": [
+        {
+          "load_A": 0.05,
+          "mean_mA": -1.7963180106000026e-07,
+          "peak_mA": 1.2667151799705678e-05,
+          "third_rms_mA": 8.83000456025575e-06
+        },
+        {
+          "load_A": 0.6,
+          "mean_mA": -2.139517882428067e-06,
+          "peak_mA": 0.0018003413301270754,
+          "third_rms_mA": 0.001271520680811531
+        },
+        {
+          "load_A": 6.0,
+          "mean_mA": -5.389206981910712e-06,
+          "peak_mA": 0.17982556921047887,
+          "third_rms_mA": 0.1271520686590101
+        },
+        {
+          "load_A": 10.0,
+          "mean_mA": 3.892213232751611e-05,
+          "peak_mA": 0.49953942606784096,
+          "third_rms_mA": 0.3532001935392916
+        },
+        {
+          "load_A": 30.0,
+          "mean_mA": 0.0019131719326962817,
+          "peak_mA": 4.4974181560348825,
+          "third_rms_mA": 3.1788020591060464
+        },
+        {
+          "load_A": 60.0,
+          "mean_mA": 0.015952084761603976,
+          "peak_mA": 17.997978078405197,
+          "third_rms_mA": 12.715212519238895
+        }
+      ],
+      "fraction_error_down": 6.661338147750939e-16,
+      "fraction_error_up": 7.027711745877241e-14,
+      "interval_error_down": 6.997629142801998e-09,
+      "interval_error_up": 7.001761836988862e-09,
+      "r": 1.002,
+      "unit_step_error": 2.045954556163906
+    },
+    "fast": {
+      "algorithm": "common",
+      "amplitudes": 1,
+      "attempts": 252,
+      "cycles": 16,
+      "key": "common/16/2/1",
+      "misses": 0,
+      "p95": 0.657542006,
+      "peak": 0.684272,
+      "refused": 0,
+      "sigma": 2.0,
+      "time_s": 1.30414933
+    },
+    "lot": "selection",
+    "numpy": "2.5.5",
+    "prioritized": {
+      "algorithm": "common",
+      "amplitudes": 1,
+      "attempts": 252,
+      "cycles": 16,
+      "key": "common/16/2/1",
+      "misses": 0,
+      "p95": 0.657542006,
+      "peak": 0.684272,
+      "refused": 0,
+      "sigma": 2.0,
+      "time_s": 1.30414933
+    }
+  }
+}

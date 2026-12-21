@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**E-D06 · engineering proposal, December 21.** Separate converter shape, inter-channel gain, quiet offset and absolute current scale. A [voltage test with an additive cross-check](docs/rev-e/STIMULUS.md) reduced full-range errors, but [0.1 count of calibration-path distortion](docs/rev-e/VOLTAGE.md) defeated 15 of 24 challenges. Keep this as a shared instrument candidate. Eliminate extra hardware if an alternative passes the same angle, drift, switching and fault tests at lower installed cost. An independent, approved current limit remains necessary.
+
 **E-D05 · engineering proposal, December 21.** Use three-wire current balance for [relative sensor calibration](docs/rev-e/CALIBRATION.md). A device-specific curve reduced errors on two simulated populations. Absolute calibration still needs independent evidence. A balanced offset, phase swap or shared scale error may look perfectly consistent. Reject automatic zero updates without independent support and quiet verification. Drop the curve if switching tests, compute cost or real variation erase its advantage.
 
 **E-D04 · engineering proposal, December 21.** Compare a [time-weighted current window](docs/rev-e/APERTURE.md) against the two-endpoint method on each [real measurement path](docs/rev-e/READOUT.md). Prefer the former only with continuous, adequately settled readings. Preserve sign, smallest increment and rolling error checks. Require separate protection if the measuring amplifier can freeze. Retain timer fractions before adding extra pulse computation.

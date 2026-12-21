@@ -151,3 +151,24 @@ python3 -Bm unittest reve.tests.test_anchor
 ```
 
 [Reference comparison](../docs/rev-e/REFERENCE.md) uses the saved public observations. Use `--local` on the second command to re-read the assembly offers and store prices against all 14 cached documents. Three publications were available for online reading only. As with other source groups use `--fetch` with the sources command to acquire absent inputs. Changed commercial pages require a new, separately reviewed snapshot.
+
+## Reproduce the wider range and signed changes
+
+[Results](../docs/rev-e/INCREMENTS.md) · [Protocol](../docs/rev-e/INCREMENT-TEST.md). The paired run includes 155,520 episodes. The last check reads back every pair and includes a second independent reduction of static response.
+
+```sh
+QTHREADS=1 QTIMEOUT=1800 revc/force/affordable/team/q python3 -Bum reve.lab.increments grid --workers 4
+QTHREADS=1 QTIMEOUT=4200 revc/force/affordable/team/q python3 -Bum reve.lab.increments increment --workers 4
+python3 -Bm unittest reve.tests.test_increments
+```
+
+## Test the voltage sweep, motion and setup faults
+
+Read the [estimator and counterexample](../docs/rev-e/STIMULUS.md) and [held-out comparison](../docs/rev-e/VOLTAGE.md). The programs compare results against the archived outputs. Only an explicit `--record` writes new evidence.
+
+```sh
+QTHREADS=1 QTIMEOUT=600 revc/force/affordable/team/q python3 -Bum reve.lab.voltage_search --workers 3
+QTHREADS=1 QTIMEOUT=2400 revc/force/affordable/team/q python3 -Bum reve.lab.voltage_check --workers 4
+QTHREADS=1 QTIMEOUT=800 revc/force/affordable/team/q python3 -Bum reve.lab.voltage_stress --workers 4
+python3 -Bm unittest reve.tests.test_density reve.tests.test_voltage
+```
