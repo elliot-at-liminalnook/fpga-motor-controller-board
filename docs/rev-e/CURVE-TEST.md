@@ -1,0 +1,18 @@
+# Challenge the calibration procedure before recommending hardware
+
+**Test the failure the fit can hide.** At equal electrical frequency the two heavy motors showed similar variation. With simulated nonlinear channel response removed, the slow variation nearly disappeared. This justifies testing a different commissioning procedure. Keep the earlier [static](CALIBRATION.md) and [motion](CLOSED.md) failures intact. The following is an offline selection protocol. It cannot give anyone permission to apply a current.
+
+## A correct sum can still hide two wrong readings
+
+At the end of a three-phase winding, adding the true currents gives zero under the assumed no-leakage condition. Adding +20 mA to one reading and −20 mA to a second leaves the sum unchanged. A known quiet measurement ties down this ambiguity at zero. A fitted curve could still move each channel away from zero by different amounts at larger readings.
+
+**Mix two forms of evidence.** Repeatedly bring different channels close to zero while the other two carry varied, opposite currents. Also retain many directions in which all three carry current. If every sample were (+x, −x, 0) or a permutation, any shared odd function would pass. Neither strategy alone fixes absolute scale. Use two external U readings in the ranked calibration. Require a separate support and inhibition witness for quiet measurements. Preserve failures with a false witness.
+
+## Choose on one group, assess on others
+
+These criteria follow pilot trials on the existing selection devices 200–207. Their purpose is to avoid changing a rule after inspecting a new lot.
+
+1. On new selection IDs 620–635, vary the proportion aimed near one zero channel (0, 25, 50 or 80%), spacing between correction values (8, 12, 16, 24 or 32 counts), weight against curvature (0.1, 0.4, 0.8 or 1.6) and independently settled settings (400, 600 or 1,200). Keep approximately 307,200 dynamic converter readings. Add 4,096 quiet and two 4,096-reading reference points. Use both smooth and irregular response families across devices. Perturb the local direction and phase errors. Give the algorithm only sampled converter data, a nominal scale and the external reference.
+2. Before the expensive runs, estimate the error as current varies through 360° on the H path, zero, 50 mA and 1, 3, 6, 10, 12 and 15 A. Charge a refusal against all jobs. Use whole rotations of converter response and the first five harmonics at 20 electrical Hz. Keep [E1 limits](EVALUATION.md). This approximation omits pulse ripple and feedback. Minimize missed jobs first, then the largest ratio to the two error targets and then the median ratio. Resolve ties in favor of fewer settings. Include the old fit, a derivative penalty without altered excitation and a different excitation without the new penalty.
+3. On challenge IDs starting at 620, compare the leading procedure and the earlier one, on unseen transfers and new poses in the closed-loop winding. Include the 20 Hz matched motion, higher frequencies, low and high temperature, setup drift, a previously unseen converter family and adverse conditions. Track all denominators. Reconfirm any subsequent changes with new devices. Never infer whole-life calibration from one temperature.
+4. Treat commissioning time and standards as installed costs. The fraction of proposed settings near a crossing is a direction in current space. Rotor torque can be substantial even with a single current channel close to zero. An independent fixture or a separately qualified excitation procedure must limit the shaft and the rail. No command generator here is intended to run a physical motor.

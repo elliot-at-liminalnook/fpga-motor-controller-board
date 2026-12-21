@@ -123,3 +123,14 @@ QTHREADS=1 QTIMEOUT=900 revc/force/affordable/team/q python3 -Bum reve.lab.close
 ```
 
 The [selection comparison](../docs/rev-e/CLOSED.md) uses a locally compiled host library. Raw rows in `reve/out/closed-raw.csv` include both the controller's belief and the independently integrated winding.
+
+## Change the calibration experiment and check an independent converter
+
+Read [the matched motor comparison](../docs/rev-e/MATCHED.md), [the frozen search rules](../docs/rev-e/CURVE-TEST.md) and [the successive approximation model](../docs/rev-e/SAR.md). Check source files locally with `python3 -Bm reve.lab.sources conversion --local`. The normal simulations require no network. Set the single-thread math variables at the top of this file first.
+
+```sh
+QTHREADS=1 QTIMEOUT=700 revc/force/affordable/team/q python3 -Bum reve.lab.matched --workers 4
+QTHREADS=1 QTIMEOUT=700 revc/force/affordable/team/q python3 -Bum reve.lab.fit_search --workers 4
+QTHREADS=1 QTIMEOUT=700 revc/force/affordable/team/q python3 -Bum reve.lab.sar
+python3 -Bm unittest reve.tests.test_shape
+```

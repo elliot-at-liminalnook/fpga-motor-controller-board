@@ -1,0 +1,40 @@
+{
+  "observed_utc": "2026-12-21",
+  "sources": {
+    "eaccu": {
+      "id": "eaccu",
+      "locator": "ST AN2834 Rev 10 Fig. 1, ADC errors and accuracy recommendations",
+      "sha256": "da96e285ee1e151646b285e8828b3486ed40bf7ca2680620f06ef693be2cd569",
+      "type": "pdf",
+      "url": "https://www.st.com/resource/en/application_note/an2834-how-to-optimize-the-adc-accuracy-in-the-stm32-mcus-stmicroelectronics.pdf"
+    },
+    "egt4": {
+      "id": "egt4",
+      "locator": "ST AN5346 Rev 2 §2.1–2.3 switched capacitor architecture and speed",
+      "sha256": "c0cc584138a5564c2a0b376ac2d1172eb62c78d6f797aaa42d36f0c22372cb6c",
+      "type": "pdf",
+      "url": "https://www.st.com/resource/en/application_note/dm00625282.pdf"
+    },
+    "ekcl": {
+      "id": "ekcl",
+      "locator": "Energies 18(23) 6298 (2025), q voltage diagnostic and current channel mismatch",
+      "sha256": null,
+      "type": "web",
+      "url": "https://www.mdpi.com/1996-1073/18/23/6298"
+    },
+    "ephasebias": {
+      "id": "ephasebias",
+      "locator": "Sensors 24(5) 1538 (2024), gain error impact on current and torque",
+      "sha256": null,
+      "type": "web",
+      "url": "https://www.mdpi.com/1424-8220/24/5/1538"
+    },
+    "esarsys": {
+      "id": "esarsys",
+      "locator": "Analog Devices, Understanding SAR ADCs (2001), Fig. 3 charge redistribution and matching",
+      "sha256": null,
+      "type": "web",
+      "url": "https://www.analog.com/en/resources/technical-articles/successive-approximation-registers-sar-and-flash-adcs.html"
+    }
+  }
+}

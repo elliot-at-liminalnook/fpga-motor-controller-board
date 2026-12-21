@@ -1,0 +1,6 @@
+id	type	url	locator
+egt4	pdf	https://www.st.com/resource/en/application_note/dm00625282.pdf	ST AN5346 Rev 2 §2.1–2.3 switched capacitor architecture and speed
+eaccu	pdf	https://www.st.com/resource/en/application_note/an2834-how-to-optimize-the-adc-accuracy-in-the-stm32-mcus-stmicroelectronics.pdf	ST AN2834 Rev 10 Fig. 1, ADC errors and accuracy recommendations
+esarsys	web	https://www.analog.com/en/resources/technical-articles/successive-approximation-registers-sar-and-flash-adcs.html	Analog Devices, Understanding SAR ADCs (2001), Fig. 3 charge redistribution and matching
+ephasebias	web	https://www.mdpi.com/1424-8220/24/5/1538	Sensors 24(5) 1538 (2024), gain error impact on current and torque
+ekcl	web	https://www.mdpi.com/1996-1073/18/23/6298	Energies 18(23) 6298 (2025), q voltage diagnostic and current channel mismatch

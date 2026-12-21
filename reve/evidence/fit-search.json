@@ -1,0 +1,67 @@
+{
+  "baseline": "a16aeba982c757b4c649875311ef08153294c5ba",
+  "inputs": {
+    "docs/rev-e/CURVE-TEST.md": "8fe35cc9c8834181d607ca834751c2e95f315a0a39f401b4de903c1fd7c02fbd",
+    "reve/controller/identify.py": "87bf5eb3eeb0d2d16304be2def7b0827253d5aff76fcb908c05638ace10be6d1",
+    "reve/controller/shape.py": "d2bf2b0a4f0fdcf7dca76469e1d60495d6a9c02c1b663e7c49172497d3784e44",
+    "reve/evidence/closed.json": "29e96b8db84d06a5ff399121ad9d26a5d7eb8bdc58470659ee23246300fc8c75",
+    "reve/evidence/instrument.json": "a9303f05b1e3b45d5bf5b9d0f2d61e13814886d0cea3f9f04c3df9065c68eebe",
+    "reve/evidence/matched.json": "4aca7d48e4f5a769f6e3a0ec76a35211fc22cb9d5232e1c8abe88d66bea13461",
+    "reve/lab/cohort.py": "ab51de360d624ca16fdd92b45177cb499a31b19ec059e2e0a5970eb012f94179",
+    "reve/lab/fit_search.py": "89f2c58add1f0f1dd4103611f6504371a4a51f799d3adb0ed309f223e94444cc",
+    "reve/lab/instrument.py": "1f34ef7e38c584c244e8a81d84e0c5a17e4e28c2fd085f56d2f882cc17546083",
+    "reve/lab/records.py": "813b8f5d267c87316b7493c6b4b634cb1a2608b6d07c06f5ec6374179a135a18",
+    "reve/lab/relative.py": "6cec882bf09868562c91b9caf76a7291661fc18e40b61503f5025c5786fbf828",
+    "reve/reference/contract.json": "0ad5c0de1515498ffd78f25226f82ca21d9b455d93ae0e089bb80f8207d42d02"
+  },
+  "outputs": {
+    "reve/evidence/fit-search.csv": "aaa89239e7812ae799217a2be82d433ec5758b01af189197fbe803a54ba59343"
+  },
+  "python": "3.14.10",
+  "results": {
+    "algorithm": "joint calibration design",
+    "chosen": {
+      "attempts": 128,
+      "largest_ratio": 0.37593135,
+      "median_ratio": 0.1933959,
+      "missed": 0,
+      "name": "1200/0.25/16/0.8",
+      "near": 0.25,
+      "original": false,
+      "pitch": 16,
+      "refused": 0,
+      "smooth": 0.8,
+      "trials": 1200
+    },
+    "devices": [
+      620,
+      621,
+      622,
+      623,
+      624,
+      625,
+      626,
+      627,
+      628,
+      629,
+      630,
+      631,
+      632,
+      633,
+      634,
+      635
+    ],
+    "levels": [
+      0.0,
+      0.05,
+      1.0,
+      3.0,
+      6.0,
+      10.0,
+      12.0,
+      15.0
+    ],
+    "lot": "selection",
+    "numpy": "2.5.5"
+  }
+}

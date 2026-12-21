@@ -40,17 +40,29 @@ struct Task {
         return p;
     }
 };
+// The threshold model stores the first input that produces at least
+// code i+1, relative to its ideal transition i-2047.5. Equal thresholds
+// are allowed. They correspond to skipped codes. The final two words
+// hold the input gain and offset. Binary comparisons are checked separately.
+int successive(const float *a,double x) {
+    auto n=int(std::clamp(x+2048.5,0.,4095.));
+    while(n>0 && x<n-2048.5+double(a[n-1]))--n;
+    while(n<4095 && x>=n-2047.5+double(a[n]))++n;
+    return n-2048;
+}
 struct Channel {
     const Task &t;
     const Front &actual;
     const ECorrection &proposal;
+    const bool transitions;
     double residual[3]={};
     Converter rand;
     double white;
     int extreme=0;
     double sum_noise=0.;
     explicit Channel(const Task &spec,const Front &analog,const ECorrection &fit,
-                     std::uint64_t seed): t(spec),actual(analog),proposal(fit) {
+                     std::uint64_t seed,bool stepped):
+                     t(spec),actual(analog),proposal(fit),transitions(stepped) {
         rand.state=seed;
         need(t.noise>=0 && t.rho>=0 && t.rho<1,"noise law");
         white=t.noise*std::sqrt(1.-t.rho*t.rho);
@@ -59,12 +71,17 @@ struct Channel {
         // The calibrated channel map is separate from the physical input.
         // The latter includes ADC transfer error and a common-mode sensitivity.
         double x=(amp*(1+(1-k)*t.jitter)+pole*t.effect)/t.signal;
-        double point=std::clamp(x+2048.,0.,4095.999999);
-        int n=int(point);
-        double err=actual[k][n]+(point-n)*(actual[k][n+1]-actual[k][n]);
         residual[k]=t.rho*residual[k]+white*rand.noise();
         sum_noise+=residual[k]*residual[k];
-        int code=int(std::clamp(std::floor(x+err+residual[k]+.5),-2048.,2047.));
+        int code;
+        if(transitions) {
+            code=successive(actual[k],x*actual[k][4095]+actual[k][4096]+residual[k]);
+        } else {
+            double point=std::clamp(x+2048.,0.,4095.999999);
+            int n=int(point);
+            double err=actual[k][n]+(point-n)*(actual[k][n+1]-actual[k][n]);
+            code=int(std::clamp(std::floor(x+err+residual[k]+.5),-2048.,2047.));
+        }
         extreme=std::max(extreme,std::abs(code));
         // Only the nominal 12-bit signed conversion reaches e_correct.
         return e_correct(&proposal,unsigned(k),code);
@@ -94,14 +111,14 @@ struct Output {
     double limited,age,spare,hold,abs95;
 };
 int trial(const Task &t,const Front &actual,const ECorrection &lut,std::uint64_t seed,
-          Output &out,double *waves) {
+          Output &out,double *waves,bool steps_mode) {
     if(!e_map_ok(&lut))return 256;
     const Case p=t.profile();
     Readout ctrl(p);
     for(auto &v:ctrl.cal.amperes)v=float(t.expected/32.);
     if(!e_cal_ok(&ctrl.cal))return 512;
     Rotor r(p);
-    Channel adc(t,actual,lut,seed);
+    Channel adc(t,actual,lut,seed,steps_mode);
     Buffer buffers[3];
     Bands true_q,estimate;
     double errors[steps],slide=0.;
@@ -153,12 +170,23 @@ int trial(const Task &t,const Front &actual,const ECorrection &lut,std::uint64_t
     return 0;
 }
 }
+extern "C" int steps_probe(const float *a,int len,const double *input,int count,int *dest) {
+    if(!a || !input || !dest || len!=4097 || count<1)return -1;
+    for(int i=0;i<count;++i) {
+        if(!std::isfinite(input[i]))return -2;
+        dest[i]=meter::successive(a,input[i]);
+    }
+    return 0;
+}
 extern "C" int measure(const double *args,int count,const float *physical,int points,
                        const short *digital,int entries,std::uint64_t seed,double *result,int quantity,
                        double *wave,int samples) {
     using namespace meter;
     static_assert(sizeof(short)==2);
-    if(!args || !physical || !digital || !result || count!=int(sizeof(Task)/sizeof(double)) ||
+    // An extra argument selects a converter with discrete transitions.
+    bool stepped=count==int(sizeof(Task)/sizeof(double))+1;
+    if(!args || !physical || !digital || !result ||
+       (!stepped && count!=int(sizeof(Task)/sizeof(double))) || (stepped && args[count-1]!=1.) ||
        points!=3*octets || entries!=3*4096 || quantity!=int(sizeof(Output)/sizeof(double)) ||
        (wave && samples!=2400*columns))return -1;
     for(int i=0;i<count;++i)if(!std::isfinite(args[i]))return -2;
@@ -167,10 +195,14 @@ extern "C" int measure(const double *args,int count,const float *physical,int po
     std::memcpy(&t,args,sizeof(t));
     std::memcpy(&map,digital,sizeof(map));
     std::memcpy(&curve,physical,sizeof(curve));
+    if(stepped)for(auto &a:curve) {
+        if(a[4095]<.5 || a[4095]>1.5)return -6;
+        for(int i=1;i<4095;++i)if(1.+double(a[i])-a[i-1]<0)return -7;
+    }
     if(t.carriers<1 || t.carriers>5 || t.N<1 || t.N>128 || t.M<1 || t.M>t.N ||
        t.signal<1e-7 || t.mode<0 || t.mode>15 || t.expected<1e-7)return -4;
     try {
-        auto state=trial(t,curve,map,seed,out,wave);
+        auto state=trial(t,curve,map,seed,out,wave,stepped);
         std::memcpy(result,&out,sizeof(out));
         return state;
     } catch(...) {return -5;}
