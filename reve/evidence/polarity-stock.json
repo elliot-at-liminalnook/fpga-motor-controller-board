@@ -1,0 +1,68 @@
+{
+  "ej3025": {
+    "assemblyMode": "smtWeld",
+    "canPresaleNumber": 0,
+    "code": "C96625",
+    "componentLibraryType": "expand",
+    "componentSpecificationEn": "SOT-23",
+    "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_1810191025_Texas-Instruments-REF3025AIDBZT_C96625.pdf",
+    "initialPrice": 0.6156,
+    "largeUsageLossRatio": 0.002,
+    "leastPatchNumber": 5,
+    "lossNumber": 0,
+    "maker": "Texas Instruments",
+    "mpn": "REF3025AIDBZT",
+    "noBuyReason": null,
+    "overseasStockCount": 205,
+    "preMinPurchaseNum": 15,
+    "route": "Economic and Standard",
+    "sha256": "30d99690d0368d49dfa147d445435edf65b81990f8d2df6e819b5b6da77f2a4e",
+    "tiers": [],
+    "unverified": "price conflict · excluded from pricing"
+  },
+  "ej3025e": {
+    "assemblyMode": "smtWeld",
+    "canPresaleNumber": 0,
+    "code": "C53222239",
+    "componentLibraryType": "expand",
+    "componentSpecificationEn": "SOT-23-3",
+    "dataManualUrl": null,
+    "initialPrice": 1.3874,
+    "largeUsageLossRatio": 0.002,
+    "leastPatchNumber": 0,
+    "lossNumber": 0,
+    "maker": "Texas Instruments",
+    "mpn": "REF3025EAIDBZR",
+    "noBuyReason": null,
+    "overseasStockCount": 10,
+    "preMinPurchaseNum": 7,
+    "route": "Economic and Standard",
+    "sha256": "969ee57fba4cf35fe2c9d73412f741e7a5bac17a30618d73b7304e6eb48c473c",
+    "tiers": [
+      [
+        1,
+        1.3874
+      ],
+      [
+        10,
+        1.1659
+      ],
+      [
+        30,
+        1.0438
+      ],
+      [
+        100,
+        0.907
+      ],
+      [
+        500,
+        0.8452
+      ],
+      [
+        1000,
+        0.8175
+      ]
+    ]
+  }
+}

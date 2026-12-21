@@ -239,3 +239,13 @@ QTHREADS=1 QTIMEOUT=400 revc/force/affordable/team/q python3 -Bum reve.lab.gate_
 QTHREADS=1 QTIMEOUT=500 revc/force/affordable/team/q python3 -Bum reve.lab.coordinate --workers 4
 python3 -Bm unittest reve.tests.test_whole reve.tests.test_optical
 ```
+
+## Check direction and reference failures separately
+
+Use [Polarity](../docs/rev-e/POLARITY.md) for the proposed fixture and its shared-failure cases. The last command does not require network access. Add `--local` when the indexed source cache is present.
+
+```sh
+python3 -Bm reve.lab.sources polarity
+python3 -Bm unittest reve.tests.test_consistency
+QTHREADS=1 QTIMEOUT=300 revc/force/affordable/team/q python3 -Bum reve.lab.polarity --workers 4
+```

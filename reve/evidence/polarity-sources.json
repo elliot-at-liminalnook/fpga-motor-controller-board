@@ -1,0 +1,26 @@
+{
+  "observed_utc": "2026-12-21",
+  "sources": {
+    "ej3025": {
+      "id": "ej3025",
+      "locator": "JLCPCB C96625 • REF3025AIDBZT alternative. Initial price and assembly tiers conflict",
+      "sha256": "30d99690d0368d49dfa147d445435edf65b81990f8d2df6e819b5b6da77f2a4e",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/TexasInstruments-REF3025AIDBZT/C96625"
+    },
+    "ej3025e": {
+      "id": "ej3025e",
+      "locator": "JLCPCB C53222239 • public assembly offering and price breaks",
+      "sha256": "969ee57fba4cf35fe2c9d73412f741e7a5bac17a30618d73b7304e6eb48c473c",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/TexasInstruments-REF3025EAIDBZR/C53222239"
+    },
+    "eref30": {
+      "id": "eref30",
+      "locator": "TI SBVS032K §6.5 REF3025E at 25 °C, open-circuit output and regulation",
+      "sha256": "71c2732f824439ab82a323975a167d637ff1f03c3eaf0b9b974c0d5829ac4d0a",
+      "type": "pdf",
+      "url": "https://www.ti.com/lit/ds/symlink/ref30.pdf"
+    }
+  }
+}
