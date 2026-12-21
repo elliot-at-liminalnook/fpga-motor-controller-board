@@ -1,0 +1,6 @@
+format,words,same_length,accepted,nonzero,within_1_degree,all_zero,all_one
+AMT14,65536,1,16384,16383,90,0,0
+AMT12,65536,1,16384,16380,88,0,0
+OA,65536,1,16384,16383,90,0,0
+OA_CRC,65536,0,0,0,0,0,0
+AS,65536,1,16384,16383,90,1,0

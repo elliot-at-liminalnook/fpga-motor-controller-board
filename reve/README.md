@@ -204,3 +204,13 @@ QTHREADS=1 QTIMEOUT=240 revc/force/affordable/team/q python3 -Bum reve.lab.prech
 QTHREADS=1 QTIMEOUT=600 revc/force/affordable/team/q python3 -Bum reve.lab.staged --workers 4
 python3 -Bm unittest reve.tests.test_precheck reve.tests.test_staged
 ```
+
+## Challenge the angle receivers
+
+Review [wire timing, silent failures and timing assumptions](../docs/rev-e/ANGLE.md). The host executable only consumes generated frames. No device is accessed.
+
+```sh
+python3 -Bm reve.lab.sources position
+QTHREADS=1 QTIMEOUT=90 revc/force/affordable/team/q python3 -Bm reve.lab.wire
+python3 -Bm unittest reve.tests.test_wire
+```

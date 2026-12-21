@@ -1,0 +1,7 @@
+format,Mbps,single_us,double_us,slack_in_50us,two_in_50us,half_clock_less_51ns,additional_guard,timing
+OA,2.0,18.2,36.4,31.8,13.6,,not included,angle timing
+OA_CRC,2.0,33.2,66.4,16.8,-16.4,,not included,3.2 us assumed for combined
+AMT14,2.0,18.0,36.0,32.0,14.0,,not included,lower bound
+AMT12,2.0,18.0,36.0,32.0,14.0,,not included,lower bound
+AS,5.25,7.145238,14.290476,42.854762,35.709524,44.2381,not included,SPI register plus reply
+AS_10,10.0,4.25,8.5,45.75,41.5,-1.0,not included,"SPI ceiling, setup unresolved"

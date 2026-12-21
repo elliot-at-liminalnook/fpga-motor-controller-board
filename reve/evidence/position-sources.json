@@ -1,0 +1,117 @@
+{
+  "observed_utc": "2026-12-21",
+  "sources": {
+    "eads": {
+      "id": "eads",
+      "locator": "TI ADS131M03 SBAS889A Table 7-1 and §8.3 digital filters • three simultaneous channels",
+      "sha256": "f6e3fc466c0d292e51bc8f9d349293004cdc0a64c19ff1e1b559076a1853b4c7",
+      "type": "pdf",
+      "url": "https://www.ti.com/lit/ds/symlink/ads131m03.pdf"
+    },
+    "eamtod": {
+      "id": "eamtod",
+      "locator": "ODrive product page AMT212B-V-OD / AMT213B-V-OD custom firmware and maximum speed",
+      "sha256": null,
+      "type": "web",
+      "url": "https://wwshop.odriverobotics.com/products/cui-amt212b-v-od"
+    },
+    "easp": {
+      "id": "easp",
+      "locator": "AS5047P ams v2-00 July 2021 in Infineon edition, Figs 8–9 and 11–16, SPI, dynamic compensation and 14-bit angle",
+      "sha256": null,
+      "type": "web",
+      "url": "https://www.infineon.com/assets/row/public/documents/30/49/infineon-as5047p-datasheet-en.pdf"
+    },
+    "eds65": {
+      "id": "eds65",
+      "locator": "TI ADS8353 SBAS584B p.1 • simultaneous pseudo-differential SAR comparison",
+      "sha256": "e2063e2e6b42560a9dd21e1deaac35158dcb51abfb5c01ac267099a5062d81d2",
+      "type": "pdf",
+      "url": "https://www.ti.com/lit/ds/symlink/ads8353.pdf"
+    },
+    "ema732": {
+      "id": "ema732",
+      "locator": "MPS MA732GQ-Z p.5 characteristics • constant speed latency and typical nonlinearity",
+      "sha256": null,
+      "type": "web",
+      "url": "https://www.monolithicpower.com/en/documentview/productdocument/index/version/2/document_type/Datasheet/lang/en/sku/MA732GQ-Z/"
+    },
+    "emjcomp": {
+      "id": "emjcomp",
+      "locator": "Josh Pieper, 2025-02-06 • velocity histogram vs AksIM-2 reference on GL80/MA600",
+      "sha256": "119d560572b56e06bebc29368235a3ada20862270a72f4f27f600de6703ccbc3",
+      "type": "html",
+      "url": "https://blog.mjbots.com/2025/02/06/nonlinear-encoder-compensation-with-no-reference/"
+    },
+    "eoa1": {
+      "id": "eoa1",
+      "locator": "ODrive OA1 datasheet • MA702 resolution, environmental and connection limits",
+      "sha256": "a2e62ab9a6e1144e4a88528e8104c5d2580709dfe61041a3646a49298d66d6be",
+      "type": "html",
+      "url": "https://docs.odriverobotics.com/v/latest/hardware/oa1-datasheet.html"
+    },
+    "eoacost": {
+      "id": "eoacost",
+      "locator": "ODrive official US shop OA1 listed price with ambiguous stock",
+      "sha256": null,
+      "type": "web",
+      "url": "https://shop.odriverobotics.com/collections/all/products/odrive-rs485-magnetic-encoder"
+    },
+    "eoaenc": {
+      "id": "eoaenc",
+      "locator": "ODrive OA1 communications protocol, angle, temperature, combined read, timing and AMT21 coexistence",
+      "sha256": "af3f6a1bc5388d86e1a66bd2ea8045d11d3a40eb707082734b9139d6049e4cb8",
+      "type": "html",
+      "url": "https://docs.odriverobotics.com/v/latest/hardware/oa1-protocol.html"
+    },
+    "eodenc": {
+      "id": "eodenc",
+      "locator": "ODrive 0.6.12, RS485 encoder mode and coexistence table",
+      "sha256": "90231724a0a7abbd44e74ab69642d70fe261e32d6fc60f2c5e1cf5c2f13c09f4",
+      "type": "html",
+      "url": "https://docs.odriverobotics.com/v/latest/manual/hardware-config.html"
+    },
+    "eodharm": {
+      "id": "eodharm",
+      "locator": "ODrive magnetic encoders • harmonic compensation and offset",
+      "sha256": "d37f6b2a1c385f57cf30f559b0b2d92afeb18376dd6247228aa426fc8e629353",
+      "type": "html",
+      "url": "https://docs.odriverobotics.com/v/latest/articles/magnetic-encoders.html"
+    },
+    "ers422": {
+      "id": "ers422",
+      "locator": "TI AM26LV32E SLLS849E pp.1,5–6 and §8.3 • input and switching",
+      "sha256": "2e3c8f022c192972982a712da7b04f96dd181caf854a420ae59aa670b9798618",
+      "type": "pdf",
+      "url": "https://www.ti.com/lit/ds/symlink/am26lv32e.pdf"
+    },
+    "ers485": {
+      "id": "ers485",
+      "locator": "TI SN65HVD75 series Rev H §7.8 pp.8 and §§9.3–9.4 • propagation and enables",
+      "sha256": "90426f60b3a025ab48232672c7cdbede5ed118d56061eee13ec777f7af4a25f0",
+      "type": "pdf",
+      "url": "https://www.ti.com/lit/ds/symlink/sn65hvd75.pdf"
+    },
+    "esky": {
+      "id": "esky",
+      "locator": "Same Sky AMT21 06/23/2026 pp.1–4 • accuracy, RS485 checksum, timing and examples",
+      "sha256": "94c44ddb80e847127fe7d43e18c80a1b85b9c01e601a1f78f473fb07e5a4d8eb",
+      "type": "pdf",
+      "url": "https://www.sameskydevices.com/product/resource/amt21-v.pdf"
+    },
+    "etalley": {
+      "id": "etalley",
+      "locator": "TI ADS131M04 • differential simultaneous four channel alternative, noise table",
+      "sha256": "cc5bfca62f8b1b0dbd956d786943616cd28414ccce6c15cc9e503e669cb89d71",
+      "type": "pdf",
+      "url": "https://www.ti.com/lit/ds/symlink/ads131m04.pdf"
+    },
+    "eywt": {
+      "id": "eywt",
+      "locator": "Yokogawa Test & Measurement WT5000 dq parameter white paper Feb 2024 pp.2–4 • back voltage angle and line vs phase",
+      "sha256": "36a6eb2e848cbfb17f0e006f88c58ecc6a7a46d55e0306f6b435180f9fbc2b3c",
+      "type": "pdf",
+      "url": "https://cdn.tmi.yokogawa.com/1/9729/files/WP_WT5000_dqCalc-01EN_r2.pdf"
+    }
+  }
+}

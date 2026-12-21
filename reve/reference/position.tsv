@@ -1,0 +1,17 @@
+id	type	url	locator
+esky	pdf	https://www.sameskydevices.com/product/resource/amt21-v.pdf	Same Sky AMT21 06/23/2026 pp.1–4 • accuracy, RS485 checksum, timing and examples
+eodenc	html	https://docs.odriverobotics.com/v/latest/manual/hardware-config.html	ODrive 0.6.12, RS485 encoder mode and coexistence table
+eamtod	web	https://wwshop.odriverobotics.com/products/cui-amt212b-v-od	ODrive product page AMT212B-V-OD / AMT213B-V-OD custom firmware and maximum speed
+eodharm	html	https://docs.odriverobotics.com/v/latest/articles/magnetic-encoders.html	ODrive magnetic encoders • harmonic compensation and offset
+eoaenc	html	https://docs.odriverobotics.com/v/latest/hardware/oa1-protocol.html	ODrive OA1 communications protocol, angle, temperature, combined read, timing and AMT21 coexistence
+easp	web	https://www.infineon.com/assets/row/public/documents/30/49/infineon-as5047p-datasheet-en.pdf	AS5047P ams v2-00 July 2021 in Infineon edition, Figs 8–9 and 11–16, SPI, dynamic compensation and 14-bit angle
+ema732	web	https://www.monolithicpower.com/en/documentview/productdocument/index/version/2/document_type/Datasheet/lang/en/sku/MA732GQ-Z/	MPS MA732GQ-Z p.5 characteristics • constant speed latency and typical nonlinearity
+emjcomp	html	https://blog.mjbots.com/2025/02/06/nonlinear-encoder-compensation-with-no-reference/	Josh Pieper, 2025-02-06 • velocity histogram vs AksIM-2 reference on GL80/MA600
+ers422	pdf	https://www.ti.com/lit/ds/symlink/am26lv32e.pdf	TI AM26LV32E SLLS849E pp.1,5–6 and §8.3 • input and switching
+ers485	pdf	https://www.ti.com/lit/ds/symlink/sn65hvd75.pdf	TI SN65HVD75 series Rev H §7.8 pp.8 and §§9.3–9.4 • propagation and enables
+eywt	pdf	https://cdn.tmi.yokogawa.com/1/9729/files/WP_WT5000_dqCalc-01EN_r2.pdf	Yokogawa Test & Measurement WT5000 dq parameter white paper Feb 2024 pp.2–4 • back voltage angle and line vs phase
+eads	pdf	https://www.ti.com/lit/ds/symlink/ads131m03.pdf	TI ADS131M03 SBAS889A Table 7-1 and §8.3 digital filters • three simultaneous channels
+etalley	pdf	https://www.ti.com/lit/ds/symlink/ads131m04.pdf	TI ADS131M04 • differential simultaneous four channel alternative, noise table
+eds65	pdf	https://www.ti.com/lit/ds/symlink/ads8353.pdf	TI ADS8353 SBAS584B p.1 • simultaneous pseudo-differential SAR comparison
+eoa1	html	https://docs.odriverobotics.com/v/latest/hardware/oa1-datasheet.html	ODrive OA1 datasheet • MA702 resolution, environmental and connection limits
+eoacost	web	https://shop.odriverobotics.com/collections/all/products/odrive-rs485-magnetic-encoder	ODrive official US shop OA1 listed price with ambiguous stock
