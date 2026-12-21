@@ -1,0 +1,6 @@
+id	type	url	locator
+eantig	html	https://docs.odriverobotics.com/v/latest/guides/anticogging.html	ODrive 0.6.12 Anticogging • calibration duration and stability warning
+etqin	html	https://www.jstage.jst.go.jp/article/ieejjia/advpub/0/advpub_20003337/_article/-char/en	Nakao et al., IEEJ JIA, abstract • harmonic voltage cancellation
+etqr	html	https://pmc.ncbi.nlm.nih.gov/articles/PMC7219577/	Jędryczka et al., Sensors 2020, 20, 2406, abstract and model • phase modulation
+efdr	web	https://www.mdpi.com/2032-6653/14/5/123	Saha and Kar, World Electric Vehicle Journal 2023 14,123, abstract • failure detection and observer
+elowdrive	web	https://www.mdpi.com/1996-1073/13/23/6184	Kasper and Golovakha, Energies 2020 13,6184, abstract and §1 • low inductance slotless prototype and modal feedback

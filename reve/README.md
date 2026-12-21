@@ -259,3 +259,14 @@ QTHREADS=1 QTIMEOUT=400 revc/force/affordable/team/q python3 -Bum reve.lab.track
 QTHREADS=1 QTIMEOUT=400 revc/force/affordable/team/q python3 -Bum reve.lab.track_check --workers 4
 python3 -Bm unittest reve.tests.test_moving
 ```
+
+## Use the real feedback code on moving three-phase motors
+
+Reproduce the [recorded torque and flux comparisons](../docs/rev-e/FIELD.md). The second solver reads timer widths. It does not include any controller headers. The comparison is numerical only.
+
+```sh
+python3 -Bm reve.lab.sources field
+QTHREADS=1 QTIMEOUT=300 revc/force/affordable/team/q python3 -Bum reve.lab.replay --workers 4
+QTHREADS=1 QTIMEOUT=880 revc/force/affordable/team/q python3 -Bum reve.lab.field_search --workers 4
+python3 -Bm unittest reve.tests.test_couple
+```

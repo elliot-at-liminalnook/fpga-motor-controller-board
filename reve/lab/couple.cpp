@@ -100,9 +100,10 @@ inline Electronics physical(const Settings &w,std::uint64_t seed,const ECycle &c
             Winding{w.winding_R,w.Lq,w.Ld,int(w.pairs)}};
 }
 
-inline Result simulate(const Settings &w,const ETracker &g,const EAngleArrival *encoder,
+template<class Control>
+Result simulate(const Settings &w,const ETracker &g,const EAngleArrival *encoder,
            const Point *truth,const double *ideal,const double *commands,int count,int prep,
-           unsigned clock,std::uint64_t seed,int fault,int begin,Record *traces) {
+           unsigned clock,std::uint64_t seed,int fault,int begin,Record *traces,Control run) {
     ECycle c=create(w,g);
     Electronics motor=physical(w,seed,c);
     Aperture front;
@@ -130,7 +131,7 @@ inline Result simulate(const Settings &w,const ETracker &g,const EAngleArrival *
             y.estimate.turn=float(ideal[2*i+1]);
             y.estimate.shaft=0.f;
             issue=e_feedback(&c,&state,&input,&y.estimate,&y);
-        } else issue=e_cycle(&c,&state,&input,&y);
+        } else issue=run(&c,&state,&input,&y);
         Record &t=traces[i];
         t={};t.stamp=i*tick;t.command=cmd[0];t.bus=cmd[2];
         if(issue) {
@@ -185,9 +186,11 @@ inline Result simulate(const Settings &w,const ETracker &g,const EAngleArrival *
     return res;
 }
 }
-extern "C" int rotate(const double *model,int cols,const ETracker *g,const EAngleArrival *arrival,
+template<class Control>
+static int with_driver(const double *model,int cols,const ETracker *g,const EAngleArrival *arrival,
               const double *truth,const double *ideal,const double *requests,int n,int prep,
-              unsigned clock,std::uint64_t seed,int fault,int begin,double *r,int nr,double *trace,int width) {
+              unsigned clock,std::uint64_t seed,int fault,int begin,double *r,int nr,double *trace,int width,
+              Control run) {
     using namespace bench;
     if(cols!=int(sizeof(Settings)/sizeof(double)) || nr!=int(sizeof(Result)/sizeof(double)) ||
        width!=int(sizeof(Record)/sizeof(double)) || prep<20 || n<=0 || n>30000)return -2;
@@ -201,9 +204,15 @@ extern "C" int rotate(const double *model,int cols,const ETracker *g,const EAngl
         std::memcpy(profile.data(),truth,sizeof(Point)*profile.size());
         std::vector<Record> data(n);
         auto response=simulate(w,*g,arrival,profile.data(),ideal,requests,n,prep,
-                           clock,seed,fault,begin,data.data());
+                           clock,seed,fault,begin,data.data(),run);
         std::memcpy(r,&response,sizeof(response));
         std::memcpy(trace,data.data(),sizeof(Record)*data.size());
     } catch(const std::exception &){return -1;}
     return 0;
+}
+extern "C" int rotate(const double *model,int cols,const ETracker *g,const EAngleArrival *arrival,
+              const double *truth,const double *ideal,const double *requests,int n,int prep,
+              unsigned clock,std::uint64_t seed,int fault,int begin,double *r,int nr,double *trace,int width) {
+    return with_driver(model,cols,g,arrival,truth,ideal,requests,n,prep,clock,seed,fault,begin,
+                       r,nr,trace,width,e_cycle);
 }
