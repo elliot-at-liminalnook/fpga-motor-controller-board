@@ -1,0 +1,36 @@
+id	type	url	locator
+mkvi_product	html	https://trampaboards.com/vesc-6-mkvi-the-amazing-trampa-vesc-6-mkvi--gives-maximum-power-original-p-27536.html	TRAMPA VESC 6 MkVI · Technical Data Sheet and currency selector
+vesc_can	txt	https://raw.githubusercontent.com/vedderb/bldc/87253a999e5a1b48315ca1260bdeacd83d8dc847/documentation/comm_can.md	Vedder VESC firmware · CAN-Bus communication, timeout and motor commands
+vesc_foc	txt	https://raw.githubusercontent.com/vedderb/bldc/87253a999e5a1b48315ca1260bdeacd83d8dc847/motor/mcpwm_foc.c	Vedder VESC firmware · motor identification and current regulation
+vesc_mc	txt	https://raw.githubusercontent.com/vedderb/bldc/87253a999e5a1b48315ca1260bdeacd83d8dc847/motor/mc_interface.c	Vedder VESC firmware · sampling, fault handling and current limits
+ods1curve	png	https://docs.odriverobotics.com/v/latest/_images/s1-current-vs-voltage.png	ODrive S1 · peak current graph read with S1 derating paragraph
+ods1	html	https://docs.odriverobotics.com/v/latest/hardware/s1-datasheet.html	ODrive S1 · electrical specifications, derating curve and power pads
+odpro	html	https://docs.odriverobotics.com/v/latest/hardware/pro-datasheet.html	ODrive Pro · electrical and mechanical specifications
+odregen	html	https://docs.odriverobotics.com/v/latest/hardware/regen-clamp-datasheet.html	ODrive Regen Clamp · limits, power pads, brake resistor calculation
+ods1_price	web	https://shop.odriverobotics.com/products/odrive-s1	S1 US · base product
+odpro_price	web	https://shop.odriverobotics.com/products/odrive-pro	Pro US · base product
+odctrl	html	https://docs.odriverobotics.com/v/latest/manual/control.html	ODrive · position, velocity and current control loops
+odsetup	html	https://docs.odriverobotics.com/v/latest/articles/motor-parameters.html	ODrive · resistance and inductance calibration
+odcan	html	https://docs.odriverobotics.com/v/latest/manual/can-protocol.html	ODrive · watchdog, CAN-FD and cyclic messages
+odmotor	html	https://docs.odriverobotics.com/v/latest/hardware/odrive-motors.html	ODrive motors · model-specific electrical and mechanical fields
+mjc1	web	https://mjbots.com/products/moteus-c1	mjbots moteus-c1 · USD quantity pricing and specifications
+mjn1	web	https://mjbots.com/products/moteus-n1	mjbots moteus-n1 · USD quantity pricing and specifications
+mjx1	web	https://mjbots.com/products/moteus-x1	mjbots moteus-x1 · USD quantity pricing and specifications
+mjhardware	html	https://mjbots.github.io/moteus/reference/hardware/	moteus · absolute voltages and switching-rate power limits
+mjconfig	html	https://mjbots.github.io/moteus/reference/configuration/	moteus · current command limits and local gains
+mjrated	html	https://blog.mjbots.com/2025/09/11/updated-moteus-output-specifications/	mjbots · September 11, 2025 rating conditions
+mjregisters	html	https://mjbots.github.io/moteus/protocol/registers/	moteus register map · torque, control gains and watchdog
+mjdual	html	https://mjbots.github.io/moteus/guides/dual-encoders/	moteus · output position disambiguation with a second encoder
+mjpower	html	https://mjbots.github.io/moteus/guides/electrical-setup/	moteus · regenerative braking
+mjtimeout	html	https://mjbots.github.io/moteus/troubleshooting/timeout-mode-11/	moteus · consequences of command expiry
+odmicro	html	https://docs.odriverobotics.com/v/latest/hardware/micro-datasheet.html	ODrive Micro · electrical and mechanical specifications
+odcompare	html	https://docs.odriverobotics.com/v/latest/hardware/odrive-comparison.html	ODrive · cross-check naming and conflicting values
+odcfg	html	https://docs.odriverobotics.com/v/latest/manual/hardware-config.html	ODrive · bus current estimate, software limits, brake ramp and saturation
+odmicro_price	web	https://shop.odriverobotics.com/products/odrive-micro	ODrive US · Micro
+odregen_price	web	https://shop.odriverobotics.com/products/odrive-regeneration-clamp	ODrive US · Regen Clamp with resistor, order control unavailable
+odpro_plate	web	https://shop.odriverobotics.com/products/heat-spreader-plate-for-odrive-pro	ODrive US · heat spreader for Pro
+ods1_plate	web	https://shop.odriverobotics.com/products/heat-spreader-plate-for-odrive-s1	ODrive US · heat spreader for S1 and clamp
+odheatsink	web	https://shop.odriverobotics.com/products/heatsink-and-fan-for-odrive-pro	ODrive US · ACC-HS01-F1 and fan supply
+odresistors	web	https://shop.odriverobotics.com/products/set-of-8-brake-resistors	ODrive US · spare 2 Ω 50 W power resistors, 8-pack
+mjfan5	web	https://mjbots.com/products/moteus-cooling-fan?variant=44989344612513	mjbots · n1 5 V fan option
+mjfan12	web	https://mjbots.com/products/moteus-cooling-fan?variant=44989344940193	mjbots · x1 12 V fan option

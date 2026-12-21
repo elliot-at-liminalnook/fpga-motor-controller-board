@@ -1,0 +1,250 @@
+{
+  "observed_utc": "2026-12-21",
+  "sources": {
+    "mjc1": {
+      "id": "mjc1",
+      "locator": "mjbots moteus-c1 · USD quantity pricing and specifications",
+      "sha256": null,
+      "type": "web",
+      "url": "https://mjbots.com/products/moteus-c1"
+    },
+    "mjconfig": {
+      "id": "mjconfig",
+      "locator": "moteus · current command limits and local gains",
+      "sha256": "68e6bc392052c6e7da0f8b5ed28c66f4944a028bfd176c55314f12b57e874038",
+      "type": "html",
+      "url": "https://mjbots.github.io/moteus/reference/configuration/"
+    },
+    "mjdual": {
+      "id": "mjdual",
+      "locator": "moteus · output position disambiguation with a second encoder",
+      "sha256": "03deb4cd8f42dcc9c502cda7f25675a110c4b277180093a4cf2e9d612bd21183",
+      "type": "html",
+      "url": "https://mjbots.github.io/moteus/guides/dual-encoders/"
+    },
+    "mjfan12": {
+      "id": "mjfan12",
+      "locator": "mjbots · x1 12 V fan option",
+      "sha256": null,
+      "type": "web",
+      "url": "https://mjbots.com/products/moteus-cooling-fan?variant=44989344940193"
+    },
+    "mjfan5": {
+      "id": "mjfan5",
+      "locator": "mjbots · n1 5 V fan option",
+      "sha256": null,
+      "type": "web",
+      "url": "https://mjbots.com/products/moteus-cooling-fan?variant=44989344612513"
+    },
+    "mjhardware": {
+      "id": "mjhardware",
+      "locator": "moteus · absolute voltages and switching-rate power limits",
+      "sha256": "e9428317eb4c21defbaccd09e4d4c2857cfa95188a09d589461705ac0f1fc839",
+      "type": "html",
+      "url": "https://mjbots.github.io/moteus/reference/hardware/"
+    },
+    "mjn1": {
+      "id": "mjn1",
+      "locator": "mjbots moteus-n1 · USD quantity pricing and specifications",
+      "sha256": null,
+      "type": "web",
+      "url": "https://mjbots.com/products/moteus-n1"
+    },
+    "mjpower": {
+      "id": "mjpower",
+      "locator": "moteus · regenerative braking",
+      "sha256": "8085fcd58a2c964b987e8093659bc85b5152f8952d38d847638d84a3b4fb0366",
+      "type": "html",
+      "url": "https://mjbots.github.io/moteus/guides/electrical-setup/"
+    },
+    "mjrated": {
+      "id": "mjrated",
+      "locator": "mjbots · September 11, 2025 rating conditions",
+      "sha256": "dca504315c6f9da3923cabf6005ba71f370735e4f6c2768f3a5eaef67bfac02c",
+      "type": "html",
+      "url": "https://blog.mjbots.com/2025/09/11/updated-moteus-output-specifications/"
+    },
+    "mjregisters": {
+      "id": "mjregisters",
+      "locator": "moteus register map · torque, control gains and watchdog",
+      "sha256": "3735f1a07c9001a75a10150b97bfbbc36484c526e440c6909e3e5096e5a252e6",
+      "type": "html",
+      "url": "https://mjbots.github.io/moteus/protocol/registers/"
+    },
+    "mjtimeout": {
+      "id": "mjtimeout",
+      "locator": "moteus · consequences of command expiry",
+      "sha256": "07cd337fd061191e1722ddb2dc10c793c251438d11f35ebcb87e6935e34c0a5a",
+      "type": "html",
+      "url": "https://mjbots.github.io/moteus/troubleshooting/timeout-mode-11/"
+    },
+    "mjx1": {
+      "id": "mjx1",
+      "locator": "mjbots moteus-x1 · USD quantity pricing and specifications",
+      "sha256": null,
+      "type": "web",
+      "url": "https://mjbots.com/products/moteus-x1"
+    },
+    "mkvi_product": {
+      "id": "mkvi_product",
+      "locator": "TRAMPA VESC 6 MkVI · Technical Data Sheet and currency selector",
+      "sha256": "efdaf1268700417e407cac82da73be822beb7498485781d52c7250b7e51d0ab8",
+      "type": "html",
+      "url": "https://trampaboards.com/vesc-6-mkvi-the-amazing-trampa-vesc-6-mkvi--gives-maximum-power-original-p-27536.html"
+    },
+    "odcan": {
+      "id": "odcan",
+      "locator": "ODrive · watchdog, CAN-FD and cyclic messages",
+      "sha256": "69432d6fa1f988ea4261a92ab4e47054edd66af93ebc479746b54b784a7eb074",
+      "type": "html",
+      "url": "https://docs.odriverobotics.com/v/latest/manual/can-protocol.html"
+    },
+    "odcfg": {
+      "id": "odcfg",
+      "locator": "ODrive · bus current estimate, software limits, brake ramp and saturation",
+      "sha256": "90231724a0a7abbd44e74ab69642d70fe261e32d6fc60f2c5e1cf5c2f13c09f4",
+      "type": "html",
+      "url": "https://docs.odriverobotics.com/v/latest/manual/hardware-config.html"
+    },
+    "odcompare": {
+      "id": "odcompare",
+      "locator": "ODrive · cross-check naming and conflicting values",
+      "sha256": "4f3136ddb5aa0945a1e9d3ba1ac0180665dd057dbe2d2092dbc5955aa2cf74a5",
+      "type": "html",
+      "url": "https://docs.odriverobotics.com/v/latest/hardware/odrive-comparison.html"
+    },
+    "odctrl": {
+      "id": "odctrl",
+      "locator": "ODrive · position, velocity and current control loops",
+      "sha256": "f08d1a373c71058bb83ba90d6ec3a3f2cc51c45e3c8212c3e7640e406e0aed58",
+      "type": "html",
+      "url": "https://docs.odriverobotics.com/v/latest/manual/control.html"
+    },
+    "odheatsink": {
+      "id": "odheatsink",
+      "locator": "ODrive US · ACC-HS01-F1 and fan supply",
+      "sha256": null,
+      "type": "web",
+      "url": "https://shop.odriverobotics.com/products/heatsink-and-fan-for-odrive-pro"
+    },
+    "odmicro": {
+      "id": "odmicro",
+      "locator": "ODrive Micro · electrical and mechanical specifications",
+      "sha256": "9bf643273dced0b753506dbf69cc6b1cd6f896f0089742d4fa9ce64359556a70",
+      "type": "html",
+      "url": "https://docs.odriverobotics.com/v/latest/hardware/micro-datasheet.html"
+    },
+    "odmicro_price": {
+      "id": "odmicro_price",
+      "locator": "ODrive US · Micro",
+      "sha256": null,
+      "type": "web",
+      "url": "https://shop.odriverobotics.com/products/odrive-micro"
+    },
+    "odmotor": {
+      "id": "odmotor",
+      "locator": "ODrive motors · model-specific electrical and mechanical fields",
+      "sha256": "f2408707a968065fb2536b3401fbd08a15c74a98ac3e47e8a00fad32db0f2f1a",
+      "type": "html",
+      "url": "https://docs.odriverobotics.com/v/latest/hardware/odrive-motors.html"
+    },
+    "odpro": {
+      "id": "odpro",
+      "locator": "ODrive Pro · electrical and mechanical specifications",
+      "sha256": "34e34a8da9a94d2e786e3038c3bfe941c83d7ad372b93062b6ca82bce1fc7fef",
+      "type": "html",
+      "url": "https://docs.odriverobotics.com/v/latest/hardware/pro-datasheet.html"
+    },
+    "odpro_plate": {
+      "id": "odpro_plate",
+      "locator": "ODrive US · heat spreader for Pro",
+      "sha256": null,
+      "type": "web",
+      "url": "https://shop.odriverobotics.com/products/heat-spreader-plate-for-odrive-pro"
+    },
+    "odpro_price": {
+      "id": "odpro_price",
+      "locator": "Pro US · base product",
+      "sha256": null,
+      "type": "web",
+      "url": "https://shop.odriverobotics.com/products/odrive-pro"
+    },
+    "odregen": {
+      "id": "odregen",
+      "locator": "ODrive Regen Clamp · limits, power pads, brake resistor calculation",
+      "sha256": "96fa2d1e68aa943d94f70ecb604dccd699b635373a890f108b4e0330f8c79d5e",
+      "type": "html",
+      "url": "https://docs.odriverobotics.com/v/latest/hardware/regen-clamp-datasheet.html"
+    },
+    "odregen_price": {
+      "id": "odregen_price",
+      "locator": "ODrive US · Regen Clamp with resistor, order control unavailable",
+      "sha256": null,
+      "type": "web",
+      "url": "https://shop.odriverobotics.com/products/odrive-regeneration-clamp"
+    },
+    "odresistors": {
+      "id": "odresistors",
+      "locator": "ODrive US · spare 2 Ω 50 W power resistors, 8-pack",
+      "sha256": null,
+      "type": "web",
+      "url": "https://shop.odriverobotics.com/products/set-of-8-brake-resistors"
+    },
+    "ods1": {
+      "id": "ods1",
+      "locator": "ODrive S1 · electrical specifications, derating curve and power pads",
+      "sha256": "4e5c9f1471a2e36477e346b07ac45fef8bc4c6a32adafa1d7aa314ff694e2601",
+      "type": "html",
+      "url": "https://docs.odriverobotics.com/v/latest/hardware/s1-datasheet.html"
+    },
+    "ods1_plate": {
+      "id": "ods1_plate",
+      "locator": "ODrive US · heat spreader for S1 and clamp",
+      "sha256": null,
+      "type": "web",
+      "url": "https://shop.odriverobotics.com/products/heat-spreader-plate-for-odrive-s1"
+    },
+    "ods1_price": {
+      "id": "ods1_price",
+      "locator": "S1 US · base product",
+      "sha256": null,
+      "type": "web",
+      "url": "https://shop.odriverobotics.com/products/odrive-s1"
+    },
+    "ods1curve": {
+      "id": "ods1curve",
+      "locator": "ODrive S1 · peak current graph read with S1 derating paragraph",
+      "sha256": "da193863e5d861167952c7fe1b801de1490abbdd8970874ff5aefb279b5d268a",
+      "type": "png",
+      "url": "https://docs.odriverobotics.com/v/latest/_images/s1-current-vs-voltage.png"
+    },
+    "odsetup": {
+      "id": "odsetup",
+      "locator": "ODrive · resistance and inductance calibration",
+      "sha256": "bd17f52500a2c24a78a374574f36a27e74cff787360b02f69b726b36c687a9b2",
+      "type": "html",
+      "url": "https://docs.odriverobotics.com/v/latest/articles/motor-parameters.html"
+    },
+    "vesc_can": {
+      "id": "vesc_can",
+      "locator": "Vedder VESC firmware · CAN-Bus communication, timeout and motor commands",
+      "sha256": "c7c90f60d91be4b49958caf2e4c5a62cf4e0db2e875a40144c1b1abc394308dd",
+      "type": "txt",
+      "url": "https://raw.githubusercontent.com/vedderb/bldc/87253a999e5a1b48315ca1260bdeacd83d8dc847/documentation/comm_can.md"
+    },
+    "vesc_foc": {
+      "id": "vesc_foc",
+      "locator": "Vedder VESC firmware · motor identification and current regulation",
+      "sha256": "1eb178f2d6d516f264eabce69f1834f38235cdaaa295f33229d5ecaadb5427dd",
+      "type": "txt",
+      "url": "https://raw.githubusercontent.com/vedderb/bldc/87253a999e5a1b48315ca1260bdeacd83d8dc847/motor/mcpwm_foc.c"
+    },
+    "vesc_mc": {
+      "id": "vesc_mc",
+      "locator": "Vedder VESC firmware · sampling, fault handling and current limits",
+      "sha256": "3bbde267f0ff5ddf98fffded652b184b8e1e028e6206f52a12938716061ec491",
+      "type": "txt",
+      "url": "https://raw.githubusercontent.com/vedderb/bldc/87253a999e5a1b48315ca1260bdeacd83d8dc847/motor/mc_interface.c"
+    }
+  }
+}

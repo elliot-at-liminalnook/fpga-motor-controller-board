@@ -1,0 +1,396 @@
+{
+  "baseline": "a16aeba982c757b4c649875311ef08153294c5ba",
+  "inputs": {
+    "revb/profiles.json": "d41e53512320055d593c6160528e056d49121865a0881bd72ee65a154fc0216c",
+    "revc/evidence/buyer-heavy.csv": "f5dfa64de71b5aaf54cc2688c2603852a1cf8c1cee4e2cd724f437ce89304234",
+    "revc/reference/mjbots/points.json": "441f8251267c8be1432854266c7ad354c422419f448ab559af171f6672edf15a",
+    "reve/evidence/systems-sources.json": "c7bdbb33bd7b529d2b4fe360450f00ac89ccaa0423bbd96d2d309fa653d7d8f3",
+    "reve/lab/buy.py": "7f5a5335efa261b6c0814471f8cc7f117c21fd75b292777ef1d16d1be8def584",
+    "reve/lab/records.py": "813b8f5d267c87316b7493c6b4b634cb1a2608b6d07c06f5ec6374179a135a18",
+    "reve/reference/drives.csv": "5e53fb2c2ea50acc2ccabe8845c9a8cd20a31876e813866254d69ddab87c33e1",
+    "reve/reference/systems.tsv": "dd3da42e49b4d2a617ef41be4f868422c8a9f1929739eb474440532da9e7f98a"
+  },
+  "outputs": {
+    "reve/evidence/drive-rate.csv": "b1f211a508c334d3da3910c48743d8ac2fce90e21f4204abea097e745ffc2159",
+    "reve/evidence/drive-sink.csv": "502d4443aa4dde547b104307d4c46b3c77e0d63e342c153cbe8dca471e406209",
+    "reve/evidence/drive-window.csv": "b20e751229fb11d2b1bebcf1ffb13cc1fbbc9e922ac2280351d83291909d3abd"
+  },
+  "python": "3.14.10",
+  "results": {
+    "limitations": [
+      "No thermal proof, board, firmware execution or pulse qualification.",
+      "Trip placeholders and assumed 470 uF represent scenarios only.",
+      "VESC peak convention unresolved. Do not compare as phase amplitude."
+    ],
+    "motor_peak_W": 671.4,
+    "motor_return_W": 250.2,
+    "ten_cell_x1_steady_and_moving": [
+      {
+        "fit": false,
+        "heat_W": 13.9535,
+        "held_junction_C": 114.6447,
+        "hz": 15000
+      },
+      {
+        "fit": false,
+        "heat_W": 14.1054,
+        "held_junction_C": 115.51544,
+        "hz": 15250
+      },
+      {
+        "fit": false,
+        "heat_W": 14.2573,
+        "held_junction_C": 116.38705,
+        "hz": 15500
+      },
+      {
+        "fit": false,
+        "heat_W": 14.4092,
+        "held_junction_C": 117.25952,
+        "hz": 15750
+      },
+      {
+        "fit": false,
+        "heat_W": 14.5611,
+        "held_junction_C": 118.13286,
+        "hz": 16000
+      },
+      {
+        "fit": false,
+        "heat_W": 14.713,
+        "held_junction_C": 119.00706,
+        "hz": 16250
+      },
+      {
+        "fit": true,
+        "heat_W": 14.8649,
+        "held_junction_C": 119.88212,
+        "hz": 16500
+      },
+      {
+        "fit": true,
+        "heat_W": 15.0168,
+        "held_junction_C": 120.75805,
+        "hz": 16750
+      },
+      {
+        "fit": true,
+        "heat_W": 15.1687,
+        "held_junction_C": 121.63484,
+        "hz": 17000
+      },
+      {
+        "fit": true,
+        "heat_W": 15.3206,
+        "held_junction_C": 122.5125,
+        "hz": 17250
+      },
+      {
+        "fit": true,
+        "heat_W": 15.4725,
+        "held_junction_C": 123.39102,
+        "hz": 17500
+      },
+      {
+        "fit": true,
+        "heat_W": 15.6244,
+        "held_junction_C": 124.2704,
+        "hz": 17750
+      },
+      {
+        "fit": false,
+        "heat_W": 15.7763,
+        "held_junction_C": 125.15065,
+        "hz": 18000
+      },
+      {
+        "fit": false,
+        "heat_W": 15.9282,
+        "held_junction_C": 126.03176,
+        "hz": 18250
+      },
+      {
+        "fit": false,
+        "heat_W": 16.0801,
+        "held_junction_C": 126.91374,
+        "hz": 18500
+      },
+      {
+        "fit": false,
+        "heat_W": 16.232,
+        "held_junction_C": 127.79658,
+        "hz": 18750
+      },
+      {
+        "fit": false,
+        "heat_W": 16.3839,
+        "held_junction_C": 128.68028,
+        "hz": 19000
+      },
+      {
+        "fit": false,
+        "heat_W": 16.5358,
+        "held_junction_C": 129.56485,
+        "hz": 19250
+      },
+      {
+        "fit": false,
+        "heat_W": 16.6877,
+        "held_junction_C": 130.45028,
+        "hz": 19500
+      },
+      {
+        "fit": false,
+        "heat_W": 16.8396,
+        "held_junction_C": 131.33657,
+        "hz": 19750
+      },
+      {
+        "fit": false,
+        "heat_W": 16.9915,
+        "held_junction_C": 132.22373,
+        "hz": 20000
+      },
+      {
+        "fit": false,
+        "heat_W": 17.149625,
+        "held_junction_C": 133.12545,
+        "hz": 20250
+      },
+      {
+        "fit": false,
+        "heat_W": 17.30775,
+        "held_junction_C": 134.02803,
+        "hz": 20500
+      },
+      {
+        "fit": false,
+        "heat_W": 17.465875,
+        "held_junction_C": 134.93148,
+        "hz": 20750
+      },
+      {
+        "fit": false,
+        "heat_W": 17.624,
+        "held_junction_C": 135.83579,
+        "hz": 21000
+      },
+      {
+        "fit": false,
+        "heat_W": 17.782125,
+        "held_junction_C": 136.74097,
+        "hz": 21250
+      },
+      {
+        "fit": false,
+        "heat_W": 17.94025,
+        "held_junction_C": 137.647,
+        "hz": 21500
+      },
+      {
+        "fit": false,
+        "heat_W": 18.098375,
+        "held_junction_C": 138.55391,
+        "hz": 21750
+      },
+      {
+        "fit": false,
+        "heat_W": 18.2565,
+        "held_junction_C": 139.46167,
+        "hz": 22000
+      },
+      {
+        "fit": false,
+        "heat_W": 18.414625,
+        "held_junction_C": 140.3703,
+        "hz": 22250
+      },
+      {
+        "fit": false,
+        "heat_W": 18.57275,
+        "held_junction_C": 141.2798,
+        "hz": 22500
+      },
+      {
+        "fit": false,
+        "heat_W": 18.730875,
+        "held_junction_C": 142.19016,
+        "hz": 22750
+      },
+      {
+        "fit": false,
+        "heat_W": 18.889,
+        "held_junction_C": 143.10138,
+        "hz": 23000
+      },
+      {
+        "fit": false,
+        "heat_W": 19.047125,
+        "held_junction_C": 144.01346,
+        "hz": 23250
+      },
+      {
+        "fit": false,
+        "heat_W": 19.20525,
+        "held_junction_C": 144.92641,
+        "hz": 23500
+      },
+      {
+        "fit": false,
+        "heat_W": 19.363375,
+        "held_junction_C": 145.84023,
+        "hz": 23750
+      },
+      {
+        "fit": false,
+        "heat_W": 19.5215,
+        "held_junction_C": 146.75491,
+        "hz": 24000
+      },
+      {
+        "fit": false,
+        "heat_W": 19.676437,
+        "held_junction_C": 147.66343,
+        "hz": 24250
+      },
+      {
+        "fit": false,
+        "heat_W": 19.831375,
+        "held_junction_C": 148.57282,
+        "hz": 24500
+      },
+      {
+        "fit": false,
+        "heat_W": 19.986313,
+        "held_junction_C": 149.48308,
+        "hz": 24750
+      },
+      {
+        "fit": false,
+        "heat_W": 20.14125,
+        "held_junction_C": 150.3942,
+        "hz": 25000
+      },
+      {
+        "fit": false,
+        "heat_W": 20.296187,
+        "held_junction_C": 151.30618,
+        "hz": 25250
+      },
+      {
+        "fit": false,
+        "heat_W": 20.451125,
+        "held_junction_C": 152.21903,
+        "hz": 25500
+      },
+      {
+        "fit": false,
+        "heat_W": 20.606063,
+        "held_junction_C": 153.13274,
+        "hz": 25750
+      },
+      {
+        "fit": false,
+        "heat_W": 20.761,
+        "held_junction_C": 154.04731,
+        "hz": 26000
+      },
+      {
+        "fit": false,
+        "heat_W": 20.915938,
+        "held_junction_C": 154.96275,
+        "hz": 26250
+      },
+      {
+        "fit": false,
+        "heat_W": 21.070875,
+        "held_junction_C": 155.87906,
+        "hz": 26500
+      },
+      {
+        "fit": false,
+        "heat_W": 21.225812,
+        "held_junction_C": 156.79622,
+        "hz": 26750
+      },
+      {
+        "fit": false,
+        "heat_W": 21.38075,
+        "held_junction_C": 157.71425,
+        "hz": 27000
+      },
+      {
+        "fit": false,
+        "heat_W": 21.535687,
+        "held_junction_C": 158.63315,
+        "hz": 27250
+      },
+      {
+        "fit": false,
+        "heat_W": 21.690625,
+        "held_junction_C": 159.5529,
+        "hz": 27500
+      },
+      {
+        "fit": false,
+        "heat_W": 21.845562,
+        "held_junction_C": 160.47352,
+        "hz": 27750
+      },
+      {
+        "fit": false,
+        "heat_W": 22.0005,
+        "held_junction_C": 161.39501,
+        "hz": 28000
+      },
+      {
+        "fit": false,
+        "heat_W": 22.155438,
+        "held_junction_C": 162.31736,
+        "hz": 28250
+      },
+      {
+        "fit": false,
+        "heat_W": 22.310375,
+        "held_junction_C": 163.24057,
+        "hz": 28500
+      },
+      {
+        "fit": false,
+        "heat_W": 22.465313,
+        "held_junction_C": 164.16465,
+        "hz": 28750
+      },
+      {
+        "fit": false,
+        "heat_W": 22.62025,
+        "held_junction_C": 165.08959,
+        "hz": 29000
+      },
+      {
+        "fit": false,
+        "heat_W": 22.775187,
+        "held_junction_C": 166.0154,
+        "hz": 29250
+      },
+      {
+        "fit": false,
+        "heat_W": 22.930125,
+        "held_junction_C": 166.94206,
+        "hz": 29500
+      },
+      {
+        "fit": false,
+        "heat_W": 23.085062,
+        "held_junction_C": 167.8696,
+        "hz": 29750
+      },
+      {
+        "fit": false,
+        "heat_W": 23.24,
+        "held_junction_C": 168.79799,
+        "hz": 30000
+      }
+    ]
+  }
+}

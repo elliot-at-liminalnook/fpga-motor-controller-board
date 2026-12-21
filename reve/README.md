@@ -27,3 +27,15 @@ QTHREADS=1 QTIMEOUT=6200 revc/force/affordable/team/q python3 -Bum reve.lab.hist
 ```
 
 The reference group covers motor and charge calculations, the permission path, closed-loop digital control, a second motor model, processor arithmetic, setup, timing, recorder, heat, supply events and prior actuator scores. The motion group exercises current regulation, force, coordinated motion and the independent command monitor. Review the exact selection in `GROUPS`. The groups sample the older experiments. They do not constitute a complete replay of all archived projects.
+
+## Compare catalog drives on the same joint
+
+**Use [the commercial screen](../docs/rev-e/COMMERCIAL.md) to reject combinations on documented limits.** The source inventory records URLs, locators, observation date and local file digests where available. It marks the storefronts viewed online separately. The calculator reads the curated prices and limits together with frozen Revision C evidence.
+
+```sh
+python3 -Bm reve.lab.sources systems
+python3 -Bm reve.lab.buy
+python3 -Bm unittest reve.tests.test_buy
+```
+
+For an independent local file check, run the first command with `--local`. On a clean workstation `--fetch` will try a single HTTPS request per missing indexed file without credentials or redirects. A changed page needs human comparison against the recorded claims. Network use is opt-in. Keep vendor files in `docs/datasheets/rev-e`, outside Git. Use `--record YYYY-MM-DD` only for a new reviewed source snapshot. Each calculation needs its own explicit `--record` after any deliberate change to expected results.

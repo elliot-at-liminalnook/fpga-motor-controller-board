@@ -1,0 +1,8 @@
+id,product,source,price_source,min_V,ceiling_V,free_A,managed_A,peak_A,peak_s,bare_g,USD1,USD10,USD40,USD100,managed_option,option_USD,option_source,brake,conditions
+micro,ODrive Micro,odmicro,odmicro_price,10,31,3.5,,7,,6.8,89,84,81,79,none,0,,external,25 °C free air. Compare guide uses 30 V.
+s1,ODrive S1,ods1,ods1_price,12,50.5,20,40,80,,35,149,147,145,143,plate,12,ods1_plate,one resistor included,At 25 °C. Peak depends on configured trip. Mass from listing without terminals.
+pro,ODrive Pro,odpro,odpro_price,15,58,20,70,100,3,32,229,219,214,209,plate and fan,40,odpro_plate+odheatsink,external,Datasheet 80 A active at 25 °C. Listing 70 A with fan. Bare mass varies by source.
+c1,moteus-c1,mjhardware,mjc1,10,51,5,14,20,,8.9,69,65,65,61,no kit priced,,,external,24 V default PWM. Strong cooling figures require separate evidence.
+n1,moteus-n1,mjhardware,mjn1,10,54,9,26,100,,14.6,149,139,139,129,5 V fan,29,mjfan5,external,24 V default PWM. Fan alone has no guarantee of managed figure.
+x1,moteus-x1,mjhardware,mjx1,10,54,25,62,120,,23.7,175,165,165,155,12 V fan,32,mjfan12,external,24 V default PWM. Managed figure needs stronger cooling than this fan.
+mkvi,TRAMPA VESC 6 MkVI,mkvi_product,mkvi_product,11.1,60,,80,120,,,249.75,,,,no kit priced,,,external,USD approximation from £185 before tax. Current convention and cooling conditions unknown. Limit 12S.
