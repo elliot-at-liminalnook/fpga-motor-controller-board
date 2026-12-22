@@ -841,3 +841,18 @@ QTHREADS=1 QTIMEOUT=5400 revc/force/affordable/team/q bash -ec '
     python3 -Bm reve.lab.bank_motion --workers 4
     python3 -Bm unittest reve.tests.test_packing'
 ```
+
+## Check a lower-cost shaft witness
+
+[Measured setup, mounting error and warning time](../docs/rev-e/DISC.md) use the original drive, independent raw-word check, isolated stress cases and previous failures. The speed test changes the simulated primary data and recalibrates before each history. The 14-bit fast option is synthetic. All processing stays local.
+
+```sh
+QTHREADS=1 QTIMEOUT=5400 revc/force/affordable/team/q bash -ec '
+    python3 -Bm reve.lab.sources reflect
+    python3 -Bm reve.lab.disc_trials --workers 4
+    python3 -Bm reve.lab.disc_held --workers 4
+    python3 -Bm reve.lab.disc_stress
+    python3 -Bm reve.lab.edge_guard --workers 4
+    python3 -Bm reve.lab.disc_speed --workers 4
+    python3 -Bm unittest reve.tests.test_disc'
+```

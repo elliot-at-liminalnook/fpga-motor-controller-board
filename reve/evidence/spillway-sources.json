@@ -1,0 +1,19 @@
+{
+  "observed_utc": "2026-12-22",
+  "sources": {
+    "e8s": {
+      "id": "e8s",
+      "locator": "Vishay 98229 23 Jan 2026 pp.1–4 • SM8S48CA 25°C breakdown, clamp current, surge, thermal derating",
+      "sha256": "8f510440ae05ed18e557286b2fe4e1185ff8ce72ddd83a65cd87d78d26031548",
+      "type": "pdf",
+      "url": "https://www.vishay.com/docs/98229/sm8s10cathrusm8s85ca.pdf"
+    },
+    "estdio": {
+      "id": "estdio",
+      "locator": "DigiKey US SM30T56CAY • indexed last month, stock and USD quantity breaks",
+      "sha256": null,
+      "type": "web",
+      "url": "https://www.digikey.com/en/products/detail/stmicroelectronics/SM30T56CAY/5848371"
+    }
+  }
+}

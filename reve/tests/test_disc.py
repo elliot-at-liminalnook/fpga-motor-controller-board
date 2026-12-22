@@ -76,3 +76,19 @@ class Disc(unittest.TestCase):
         self.assertEqual(sum(r['freeze']!='-1' for r in t),7036)
         self.assertEqual({r['test'] for r in rows('edge_guard-direction') if r['refused']=='1'},
             {'copied','swap_leads','wrong_revision'})
+
+    def test_fast_primary_replays_failed_lot(self):
+        match('disc_speed')
+        records=rows('disc_speed-trial')
+        self.assertEqual(len(records),3*34*43*2)
+        for reader,early in [('poll',8),('light',0),('fast14',0)]:
+            devices=[r for r in records if r['rule']=='two' and r['comparison']==reader]
+            old=[r for r in devices if r['test']=='old' and r['raw_hazard']==r['inside']=='1']
+            self.assertEqual(sum(int(r['premature']) for r in old),early)
+            if reader=='light':
+                fresh=[r for r in devices if r['test']=='fresh']
+                hits=[r for r in fresh if r['raw_hazard']=='1']
+                self.assertEqual(len(hits),392)
+                self.assertTrue(all(r['eligible']=='1' and int(r['lead'])>=3 for r in hits))
+                self.assertEqual(sum(int(r['premature']) for r in fresh if r['grade']=='ordinary'),0)
+                self.assertEqual(sum(int(r['hidden']) for r in fresh),95)
