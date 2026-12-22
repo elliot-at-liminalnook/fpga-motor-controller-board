@@ -1,0 +1,33 @@
+{
+  "observed_utc": "2026-12-22",
+  "sources": {
+    "mcol": {
+      "id": "mcol",
+      "locator": "J. Edward Colgate and Gerd Schenkel, 1994 ACC, Passivity of a class of sampled-data systems. Sampling dependence of damping. Different haptic system",
+      "sha256": "e213502fe6ab1bf0fbeb05ed2ca5aad9a4c87cba03f39825a92dea8d01acf18b",
+      "type": "pdf",
+      "url": "https://cim.mcgill.ca/~hayward/Teach/papers/Part-II/Colgate-Schenkel-94.pdf"
+    },
+    "mkeem": {
+      "id": "mkeem",
+      "locator": "A.Q.L. Keemink, H. van der Kooij and A.H.A. Stienen, Admittance control for physical human–robot interaction, Fig 1 and Sec 6 guidelines. Inertia, filtering, flexibility, damping and velocity control",
+      "sha256": "2781ae39aed6b5d1df339b07a2c747276d2c6c04fce575a0f7f150e3fbd6656a",
+      "type": "pdf",
+      "url": "https://ris.utwente.nl/ws/files/29087621/admittance.pdf"
+    },
+    "mpad": {
+      "id": "mpad",
+      "locator": "F. Veiga, B. Edin and J. Peters, Sensors 20 (2020) 1748, sections 3–4. 100 Hz per-finger tactile slip response in two different hands",
+      "sha256": "ef71b0a24f3ecbfea50380d4a7d90411635afad989d61568c1d5f77ed5c5bfee",
+      "type": "html",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7146159/"
+    },
+    "mryu": {
+      "id": "mryu",
+      "locator": "B. Hannaford and J.-H. Ryu, IEEE Trans Robotics and Automation 18(1), 2002. Time-domain passivity of haptic interfaces, observer concept",
+      "sha256": "b6c36ddbde91e11342c645f96aec1f46e17adcb53dbd0963ea058570c2957ddb",
+      "type": "pdf",
+      "url": "https://cim.mcgill.ca/~hayward/Teach/papers/Part-II/Hannaford-Ryu-02.pdf"
+    }
+  }
+}

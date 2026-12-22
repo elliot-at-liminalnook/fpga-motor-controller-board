@@ -1,0 +1,50 @@
+{
+  "baseline": "a16aeba982c757b4c649875311ef08153294c5ba",
+  "inputs": {
+    "docs/rev-e/SETTLE-TEST.md": "0792593b9c21fe13c8a08c6b80aaef7a0cbb453ad3ffc4efd646b24a01150f90",
+    "revc/force/affordable/team/manip/model.py": "f7f8880b418454046f9564728d496318aa1fce3f1fe4946997262916c1095084",
+    "revc/force/bench/object.hpp": "aa7fc486b9c2425f830dc5fc0da0bec85c9a8620e3887c9bf0cb0a64137e9ca4",
+    "revd/fixture.cpp": "1b25518c2bf73e3bbd2f7d2fac50974a60fa26436cf74f338d1b3aa86fec05c9",
+    "revd/reaction.py": "32725ccb2773d484bcc92d8705960b85df8c365a0b6f6dab48c457768f6fbb6e",
+    "reve/evidence/settle-sources.json": "2ec25c68b223325d0900cd6923ddd71bfd9f969f3e59ebbf95a0a0ee9b728971",
+    "reve/lab/records.py": "813b8f5d267c87316b7493c6b4b634cb1a2608b6d07c06f5ec6374179a135a18",
+    "reve/lab/settle.py": "2dcc7416bd3f5589b0e7285fee8db933981c39a930464cfd2c269f5f399b5f74",
+    "reve/reference/settle.tsv": "50f9dfb5dc29059ae6b4456bd93ca081b3a4268d048a0473a205381a133f94a7"
+  },
+  "outputs": {
+    "reve/evidence/settling-delay.csv": "a0fe97b0e468225cda0e6df2097d4d7482126b54aefc81ee5b460de66c23824a",
+    "reve/evidence/settling-grid.csv": "6faa122f18325585ca2eb5787eaddba05e0d5cfa588742244f2ef98474bf35bc",
+    "reve/evidence/settling-integration.csv": "65c0e5f1894200c23cdb10fc204ad0dedee216d4d0b715ca554fb51555dd071e"
+  },
+  "python": "3.14.10",
+  "results": {
+    "decisions": {
+      "heavy": {
+        "center": 20.0,
+        "gain": 0.002
+      },
+      "late": {
+        "center": 20.0,
+        "gain": 0.005
+      },
+      "pads": {
+        "center": 20.0,
+        "gain": 0.009
+      },
+      "sync": {
+        "center": 20.0,
+        "gain": 0.0075
+      },
+      "unloaded": {
+        "center": 20.0,
+        "gain": 0.009
+      },
+      "wrist": {
+        "center": 20.0,
+        "gain": 0.009
+      }
+    },
+    "seconds": 0.001,
+    "tests": 113400
+  }
+}
