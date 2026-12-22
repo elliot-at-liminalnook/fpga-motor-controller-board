@@ -598,3 +598,17 @@ python3 -Bm unittest reve.tests.test_balance'
 python3 -Bm reve.lab.hall_check
 python3 -Bm unittest reve.tests.test_hall
 ```
+
+## Preserve the complete hand benchmark
+
+[The fixed panels](../docs/rev-e/HAND-PANEL.md) use four libraries rebuilt in `reve/out/fingers`. Test against four prior assemblies before the long comparison. There are 960 ordinary pairs, plus 5,760 pairs evaluated on the reference for the separate recovery comparison. Use the same four jobs under a single queue entry. Each panel can take hours on a shared machine.
+
+```sh
+QTIMEOUT=28800 QTHREADS=1 revc/force/affordable/team/q bash -ec '
+python3 -Bm reve.lab.handbase
+python3 -Bm unittest reve.tests.test_handbase
+python3 -Bm reve.lab.handpanel reference --workers 4
+python3 -Bm reve.lab.handpanel robust --workers 4'
+```
+
+A fresh run never reads cached pairs by default. To split the work, pass `--pages 0 8 9` to the desired role as an example. Partial pages can only populate ignored scratch. Rerun that role with `--resume` and without `--pages` to verify every membership key and fill all remaining cases. Inputs, membership, role, batch width and population key the reusable directory. SHA256, identity, axis order, task count and refusal flags are checked again on reading. Use a clean rerun to validate execution independently.
