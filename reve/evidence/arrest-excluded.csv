@@ -1,0 +1,13 @@
+id,panel,motor,gear,lot,device,speed,case,event,trigger,path,cut,end,frames
+27,fixture,D50,6,challenge,9580,1.2,inverted,compare,140,late_gate,340,samples,230
+104,fixture,D50,8,challenge,9580,1.2,inverted,compare,150,late_gate,350,samples,240
+181,fixture,D50,12,challenge,9580,1.2,inverted,compare,150,late_gate,350,samples,250
+258,fixture,D50,16,challenge,9580,1.2,inverted,compare,160,late_gate,360,samples,270
+335,fixture,D63,6,challenge,9580,1.2,inverted,compare,150,late_gate,350,samples,240
+412,fixture,D63,8,challenge,9580,1.2,inverted,compare,150,late_gate,350,samples,250
+489,fixture,D63,12,challenge,9580,1.2,inverted,compare,160,late_gate,360,samples,280
+566,fixture,D63,16,challenge,9580,1.2,inverted,compare,170,late_gate,370,samples,310
+643,fixture,M83,6,challenge,9580,1.2,inverted,compare,150,late_gate,350,samples,260
+720,fixture,M83,8,challenge,9580,1.2,inverted,compare,160,late_gate,360,samples,280
+797,fixture,M83,12,challenge,9580,1.2,inverted,compare,170,late_gate,370,samples,320
+874,fixture,M83,16,challenge,9580,1.2,inverted,compare,190,late_gate,390,samples,360
