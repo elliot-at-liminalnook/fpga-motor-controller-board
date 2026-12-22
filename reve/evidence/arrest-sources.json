@@ -1,0 +1,12 @@
+{
+  "observed_utc": "2026-12-22",
+  "sources": {
+    "mayr8981": {
+      "id": "mayr8981",
+      "locator": "Chr. Mayr B.8981.EN type 8981.29_01 ROBA-servostop Cobot 15 Nov 2022 pp.3,15–19,25. Torque, reduction with speed/temperature, mass, inertia, permitted work, delay and permitted use",
+      "sha256": "14b566e581a835cf2c7d7aeedc5fbc8f6c19e02c5093566033d148bd7d307131",
+      "type": "pdf",
+      "url": "https://mayr.com.sg/wp-content/uploads/2025/03/b.8981_Cobot.en_.pdf"
+    }
+  }
+}
