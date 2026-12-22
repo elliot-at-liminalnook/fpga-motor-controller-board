@@ -1,0 +1,7 @@
+# Would a finer simulation or a small change in force reverse the wheel verdict?
+
+**Keep the failed 40 N shove.** The gyro-only command on confirmation wheel 8001 reached 15.09° in the reduced model and about 15.02° under pulse control. Retain the 15° line. This is an investigation of that failure on the same device. No parameter reselection or new qualification credit.
+
+- Compare the archived 50 µs mechanical update against three consecutive 16.67 µs steps with the actual individual torque impulses from the 60 kHz switching model. Repeat at 8.33 µs while holding each carrier's calculated torque fixed. Check total impulse. Recompute bearing, rolling and magnetic ripple contributions as the body moves. Keep the electrical extrapolation step. Continue checking both physical signs and energy accounting separately.
+- Use the new three-step version to vary the strength of the push by ±1%, sensor height within its installation range, body center height by ±1%, and onset by a single 0.5 ms sample. Use both pulse implementation cases. Include the height-corrected controller as a matched contrast. Evaluate tire demand independently by the impulse on the center of mass.
+- Do not infer a robust threshold from one discretized response. Expose model sensitivity separately from operating variation. A full tire and support model, IMU characterization, measured inertia and winding dynamics would be required before trusting a boundary.

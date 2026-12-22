@@ -1,0 +1,61 @@
+{
+  "baseline": "a16aeba982c757b4c649875311ef08153294c5ba",
+  "inputs": {
+    "docs/rev-e/BALANCE-CASES.md": "afa2915dca5a40c9d0baecd0a31a45c57a8a7896a120887404366e64b5c4227e",
+    "docs/rev-e/BALANCE-SPLIT.md": "1822821cdb1d7c0c7a38e231143b7adc9a95b829573c47cf0d8932c2778849ad",
+    "docs/rev-e/BALANCE-TEST.md": "186b109b754ca3aa1d912c3ce1bf7ed7f80c261b3d369c157a6f70747e48297e",
+    "docs/rev-e/HEIGHT-SELECTION.md": "6b4ed2cc4a8249d844b3b3e52872349fb772cedca5cbc9383c66b2ce0e976e53",
+    "docs/rev-e/HEIGHT-TEST.md": "d1913e5d271ebc944472030b348eb2c3f716bf10802b9a2bc342679ae480c0fb",
+    "reve/controller/balance.h": "86c1fc04a30cf447289a2e5af100a2b62b1e401e11c6a18be2f05f56988abe5c",
+    "reve/controller/height.py": "a1993fb53068b9fd346497a8f191fe688bd3cc0f7868c6bc30f4af0ea068ed24",
+    "reve/controller/identify.py": "87bf5eb3eeb0d2d16304be2def7b0827253d5aff76fcb908c05638ace10be6d1",
+    "reve/evidence/balance-sources.json": "50aa4fb0217e4994d6793d26530f145b11832c4d83f5b4840a93253f45b7a898",
+    "reve/evidence/balance_select.json": "487c52109f2d5e218e63154cab7935f8d7b776f3bb9a3bcd616a12b62316395e",
+    "reve/evidence/wheel.json": "c8fddd3fe660d35b4c3b9dfcea209bed3545fb3d1e0a50659f5c4f73b06932bc",
+    "reve/evidence/wheel_motion.json": "ed1155592733a47ecebab7204a4bbafb8fec11a86e9fed2bb7d030174f9f1398",
+    "reve/examples/wheel.py": "739e8ee2f6a71cf890653c0c89bd6a1e75ad877a54ae1769f898c3edacebd0dd",
+    "reve/lab/balance.py": "8bf84007993037ad21fa9a7b7e4998990fa69e5bfc3b05c22a3b592e0846b4b4",
+    "reve/lab/balance_cases.py": "629a8418e96e63b9ccf258e8239961c4832a3368657a696f454fc15a844ff6ac",
+    "reve/lab/balance_choose.py": "4e796a61df6b74ea1598bcdc804150f26910c95c284b68af0dd5f72d1d3c59bc",
+    "reve/lab/balance_trials.py": "6567497df7cc30cf524833af6b0be436acc82c1207bb696fa8de7c081605bd5e",
+    "reve/lab/cohort.py": "ab51de360d624ca16fdd92b45177cb499a31b19ec059e2e0a5970eb012f94179",
+    "reve/lab/height_control.py": "009bfc8a1e1cae9143f8f3462e5932649e7adabdba180d8ada649b9809849765",
+    "reve/lab/pendulum.hpp": "5a03e0dae9ec91ddeb7cd6ce1f35ee7700472182f7e3f2a8de36f35564585845",
+    "reve/lab/records.py": "813b8f5d267c87316b7493c6b4b634cb1a2608b6d07c06f5ec6374179a135a18",
+    "reve/lab/rock.py": "f38f8c524421cbfc26df57d648681e434d3ef3605d374d7154c51157c5851d89",
+    "reve/lab/upright.cpp": "55be806cb6f455cf616478dfe34810f7947d2942a357c8f72af6359c1e273237",
+    "reve/lab/upright.hpp": "4510fc2ea094fb725fa455bbe2de7865efabf043f4d735dc6a51d50948fb10e5",
+    "reve/reference/balance.tsv": "3db1ab0e29f6097d4f5fc4d22d49b54fe431d5b9a3c0dfad2711f984e8da3f7e",
+    "reve/reference/contract.json": "0ad5c0de1515498ffd78f25226f82ca21d9b455d93ae0e089bb80f8207d42d02",
+    "reve/reference/motors.psv": "be62e8a05a0dbc7c9b991fc4c3adbd7c3f3732a15964e7a4ecb9bd5696dd31f9"
+  },
+  "outputs": {
+    "reve/evidence/mount_selection-cases.csv.gz": "863d17aaa27805c2d8c4d441992732a6e75a139d0e7de82dcc071faf6529bc43",
+    "reve/evidence/mount_selection-ranked.csv": "329018646283413d235eced3ba1e115e3c5ba41338f7d57d2857d837e3065e0e",
+    "reve/evidence/mount_selection-summary.csv": "0397a6577d0a42276b7eb7781be5c810710e71e93d09b62459eaa104ec55eede"
+  },
+  "python": "3.14.10",
+  "results": {
+    "attempts": 896,
+    "cases": 896,
+    "compiler": {
+      "binary_sha256": "f04191f6a7b2cd7d9a62e1745872b8a6088791e5af6955488c69c9b2c4668bc9",
+      "compiler": "16.2.1",
+      "flags": [
+        "-std=c++20",
+        "-O3",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-Wshadow",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-fPIC",
+        "-shared"
+      ]
+    },
+    "duration_s": 12.0,
+    "winner": "fixed_0.34_0.6"
+  }
+}

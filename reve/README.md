@@ -612,3 +612,18 @@ python3 -Bm reve.lab.handpanel robust --workers 4'
 ```
 
 A fresh run never reads cached pairs by default. To split the work, pass `--pages 0 8 9` to the desired role as an example. Partial pages can only populate ignored scratch. Rerun that role with `--resume` and without `--pages` to verify every membership key and fill all remaining cases. Inputs, membership, role, batch width and population key the reusable directory. SHA256, identity, axis order, task count and refusal flags are checked again on reading. Use a clean rerun to validate execution independently.
+
+## Replay a wheel against full switching and challenge how it infers tilt
+
+[The switching comparison](../docs/rev-e/WHEEL-BRIDGE.md) requires the slot and absolute encoder experiments. The [mounting experiment](../docs/rev-e/HEIGHT.md) uses the fixed balance trials. Only the first controller ranking uses selection devices.
+
+```sh
+QTHREADS=1 QTIMEOUT=4200 revc/force/affordable/team/q bash -ec '
+python3 -Bm reve.lab.rotary_match
+python3 -Bm reve.lab.wheel_bridge --workers 4
+python3 -Bm reve.lab.wheel_limit --workers 4
+python3 -Bm reve.lab.rock
+python3 -Bm reve.lab.height_control selection --workers 4
+python3 -Bm reve.lab.height_control challenge --workers 4
+python3 -Bm unittest reve.tests.test_coupled_wheel'
+```
