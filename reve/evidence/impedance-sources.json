@@ -1,0 +1,19 @@
+{
+  "observed_utc": "2026-12-22",
+  "sources": {
+    "egent": {
+      "id": "egent",
+      "locator": "K. Vanthuyne, M. Gulec and P. Sergeant, High-frequency motor modelling, Parameter variation due to manufacturing, pp.4–5 • eight induction machines, not permanent magnet motor measurements",
+      "sha256": "da859452f2858773f5bf5cf8266006d0460cb402fd2befbc4d86e549a385d2f9",
+      "type": "pdf",
+      "url": "https://backoffice.biblio.ugent.be/download/01GPDG4R2RFCJY4G4M90WKQ3XA/01GPDGGQ6M9HQC13ZW5EGFK36J"
+    },
+    "ezhf": {
+      "id": "ezhf",
+      "locator": "J. E. Ruiz-Sarrio, F. Chauvicourt, J. Gyselinck and C. Martis, Impedance Modelling Oriented Towards the Early Prediction of High-Frequency Response for Permanent Magnet Synchronous Machines, manuscript pp.3,7–8 • separate 4.7 kW example, validation and damping discrepancy",
+      "sha256": "5bf84fd266c19aa56e56bf81b4a050d432cd993784e9a5eeea38b15f96495a31",
+      "type": "pdf",
+      "url": "https://zenodo.org/records/7077461/files/Impedance%20Modelling%20Oriented%20Towards%20the%20Early%20Prediction%20of%20High-Frequency%20Response%20for%20Permanent%20Magnet%20Synchronous%20Machines%20-%20Highlighted.pdf"
+    }
+  }
+}

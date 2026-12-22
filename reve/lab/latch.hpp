@@ -10,7 +10,8 @@ struct Tap {
     int size=0;
     const double *fractions=nullptr;
     void take(const Winding &start,const Interval &sofar,const Phases &volts,
-              double now,double width,const Point *ref,double base,int &next) const {
+              double now,double width,const Point *ref,double base,int &next,
+              bool in_transition) const {
         if(!data)return;
         constexpr double period=tick/3.;
         while(next<size && fractions[next]*period<=now+width+1.e-15) {
@@ -24,10 +25,11 @@ struct Tap {
             C g=C(f.A,f.B);
             auto point=state*axis;
             double torque=1.5*(dot(point,g)+copy.pair*(copy.Lq-copy.Lu)*state.real()*state.imag());
-            double *row=data+((evidence::port.done-1)*size+next)*13;
-            double values[13]={state.real(),state.imag(),f.x,f.y,f.A,f.B,f.speed,
-                std::max(part.peak_A,top(point)),part.Nm_s,part.time,torque,copy.field(),copy.R};
-            std::copy(values,values+13,row);
+            double *row=data+((evidence::port.done-1)*size+next)*17;
+            double values[17]={state.real(),state.imag(),f.x,f.y,f.A,f.B,f.speed,
+                std::max(part.peak_A,top(point)),part.Nm_s,part.time,torque,copy.field(),copy.R,
+                volts[0],volts[1],volts[2],double(in_transition)};
+            std::copy(values,values+17,row);
             ++next;
         }
     }

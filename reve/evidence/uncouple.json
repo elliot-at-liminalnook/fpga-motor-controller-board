@@ -1,0 +1,50 @@
+{
+  "baseline": "a16aeba982c757b4c649875311ef08153294c5ba",
+  "inputs": {
+    "docs/rev-e/CUT-TEST.md": "eb91d45aca55a4ae1b00339a36c9d67fe3635bbef2fd28e13e3dc4b7db3d1119",
+    "revb/profiles.json": "d41e53512320055d593c6160528e056d49121865a0881bd72ee65a154fc0216c",
+    "revc/actuator.py": "b428d7281d4a55c1db988116e95469adeb7092ed41fb1e7a9453fc5a93058b72",
+    "revc/coast.py": "dde2d2a3e9a12f0a9a5337f42dda298fb580e6e5c2ce208b1ffc6ed68aa0076d",
+    "revc/evidence/coast.csv": "93b7db29d8634ef304e2fd6aa003755c1a99851f4f161cce1397644004dcc1d5",
+    "revc/evidence/coast.json": "18617c39b3f9d05320d4466994ade67483251fe3c91c7e13bb4852dc51893b19",
+    "revc/island.py": "d7e36ce7aa19b31c3224b05f4f275616b3e7b2d34896b0c6309878a1a5b9dcf6",
+    "revc/plant/motor.hpp": "857c8a1460ed181effcc143f0193929ecd4dfd2c04b35e849419221b3d42402d",
+    "revc/tools/coast.cpp": "93e0934d2ecf797d9b343d0d4a6269ad2b31efd1da9782a6563850542cfda71f",
+    "reve/lab/passive.cpp": "5ead51cd1d9c4dc013355c4e36c7c2c663864c82520cf2c7f456c1de79c16e30",
+    "reve/lab/passive.py": "a7d815ca254ffa869c41381ae50185257346365439588317d97dd18c06110d4f",
+    "reve/lab/records.py": "813b8f5d267c87316b7493c6b4b634cb1a2608b6d07c06f5ec6374179a135a18",
+    "reve/lab/switched.hpp": "19d895634c5b5eb1c2b2cc2ac4dfe5d58af865c7500f487e723a55cb8161f94f",
+    "reve/lab/uncouple.py": "dc78f39592269522d29accd0aa57ea87048edff300a20a03c8b22d716b0a926e"
+  },
+  "outputs": {
+    "reve/evidence/uncouple-cases.csv.gz": "00fb6f4bff52c4fde6ebccb39b97641e81eb382e6e80b5232ca97214fe8092fe",
+    "reve/evidence/uncouple-comparison.csv": "307795df1818a28bd0c842590f068f2c827e657f5ce72c2562550d5f43f959f6"
+  },
+  "python": "3.14.10",
+  "results": {
+    "cases": 1449,
+    "thresholds": {
+      "cap_V": 0.02,
+      "dc_A": 0.1,
+      "shaft_J": 0.0005,
+      "terminal_V": 0.02
+    },
+    "tool": {
+      "binary_sha256": "f04191f6a7b2cd7d9a62e1745872b8a6088791e5af6955488c69c9b2c4668bc9",
+      "compiler": "16.2.1",
+      "flags": [
+        "-std=c++20",
+        "-O3",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-Wshadow",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-fPIC",
+        "-shared"
+      ]
+    }
+  }
+}

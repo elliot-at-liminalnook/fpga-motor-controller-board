@@ -459,3 +459,18 @@ python3 -Bm reve.lab.combined
 python3 -Bm reve.lab.slot_order
 QTHREADS=1 QTIMEOUT=300 revc/force/affordable/team/q python3 -Bm unittest reve.tests.test_delivery
 ```
+
+## Follow shutdown through the winding and local capacitor
+
+Start with [the test](../docs/rev-e/CUT-TEST.md), [voltage and remaining impulse](../docs/rev-e/WITHDRAWAL.md) and [where the model stops working](../docs/rev-e/RINGING.md). Reuse the serial FPGA output and rerun the matching primary signals. Test the original C fixtures in the independent flux formulation, then run the pole circuits through both installed C solvers in E scratch. No C evidence is updated.
+
+```sh
+python3 -Bm reve.lab.sources impedance --local
+QTHREADS=1 QTIMEOUT=3000 revc/force/affordable/team/q bash -ec '
+python3 -Bm reve.lab.latch --workers 3
+python3 -Bm reve.lab.uncouple --workers 3
+python3 -Bm reve.lab.tail --workers 3
+python3 -Bm reve.lab.open_spice
+python3 -Bm reve.lab.ringing
+python3 -Bm unittest reve.tests.test_passive'
+```

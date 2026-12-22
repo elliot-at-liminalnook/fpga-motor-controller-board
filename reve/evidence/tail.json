@@ -1,0 +1,41 @@
+{
+  "baseline": "a16aeba982c757b4c649875311ef08153294c5ba",
+  "inputs": {
+    "docs/rev-e/CUT-TEST.md": "eb91d45aca55a4ae1b00339a36c9d67fe3635bbef2fd28e13e3dc4b7db3d1119",
+    "reve/evidence/intervene-states.csv.gz": "37e63a62468d24e5957626ff260237e4d4d4e2cc180a6532ffb06eadcd638cc9",
+    "reve/evidence/intervene.json": "f0226e5f6d8c47bde318ba8368d327fd099636450f42868cb0f10800dd832088",
+    "reve/evidence/uncouple.json": "b8470fe6f69d82e3396f8452029f0637b2f6193057128f60c22dd9c7fd3ec60b",
+    "reve/lab/passive.cpp": "5ead51cd1d9c4dc013355c4e36c7c2c663864c82520cf2c7f456c1de79c16e30",
+    "reve/lab/passive.py": "a7d815ca254ffa869c41381ae50185257346365439588317d97dd18c06110d4f",
+    "reve/lab/records.py": "813b8f5d267c87316b7493c6b4b634cb1a2608b6d07c06f5ec6374179a135a18",
+    "reve/lab/switched.hpp": "19d895634c5b5eb1c2b2cc2ac4dfe5d58af865c7500f487e723a55cb8161f94f",
+    "reve/lab/tail.py": "95dfe9d58c4113c691e5c171c6a1ac636e7f79bde7b23471fd7677fab088d189"
+  },
+  "outputs": {
+    "reve/evidence/tail-cases.csv.gz": "d709c502d5821232c0c4196a710e89870ffd93874debe67fb543d8808b26c760",
+    "reve/evidence/tail-summary.csv": "5d43a7c44d5aa4eecf2aa5795fab7e64afa81ce86a978a7ea47df2daffae2d9b",
+    "reve/evidence/tail-trace.csv.gz": "716a77e7fce6aa6baf561bc33e1abc88dda2beb9efe6f00ca3e498680c91b9ad"
+  },
+  "python": "3.14.10",
+  "results": {
+    "cases": 1880,
+    "program": {
+      "binary_sha256": "f04191f6a7b2cd7d9a62e1745872b8a6088791e5af6955488c69c9b2c4668bc9",
+      "compiler": "16.2.1",
+      "flags": [
+        "-std=c++20",
+        "-O3",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-Wshadow",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-fPIC",
+        "-shared"
+      ]
+    },
+    "traces": 47757
+  }
+}

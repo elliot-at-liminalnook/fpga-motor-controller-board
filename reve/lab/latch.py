@@ -29,7 +29,8 @@ def library():
             for a,b in [('namespace terminal {','#include "../../lab/latch.hpp"\nnamespace terminal {'),
                        ('int edge=0,idx=0;', 'int edge=0,idx=0,which_time=0;'),
                        ('winding.step(width,mid,volts,stats);',
-                        'interrupt::tap.take(winding,stats,volts,now,width,ref,base,which_time);\n'
+                        'interrupt::tap.take(winding,stats,volts,now,width,ref,base,which_time,'
+                        'leg[0].path || leg[1].path || leg[2].path);\n'
                         '                winding.step(width,mid,volts,stats);')]:
                 check(text.count(a)==1,'tap location')
                 text=text.replace(a,b)
@@ -47,7 +48,7 @@ class Watch(d.sc.Instrument):
         self.memory=local()
 
     def run(self,x,*args,**kwargs):
-        v=np.full((x.b.n*3,len(MARKS),13),np.nan)
+        v=np.full((x.b.n*3,len(MARKS),17),np.nan)
         self.bind(v.ctypes.data,len(MARKS),MARKS.ctypes.data)
         try:
             row=super().run(x,*args,**kwargs)
@@ -79,7 +80,7 @@ def points(trial,entry,readings):
         plus,point=divmod(318+step,400)
         j=key+plus
         slot=list(MARKS).index((point+1)/400.)
-        q,u,e,f,g,y,velocity,peak,impulse,duration,torque,field,R=readings[j,slot]
+        q,u,e,f,g,y,velocity,peak,impulse,duration,torque,field,R,vu,vv,vw,edge=readings[j,slot]
         p=(j+MARKS[slot])*d.sc.SLOT+b.warm*c.s.T
         theta,speed=c.s.trajectory(b.case,b.angle,b.phase,b.initial)(p)
         a=m.axis(theta)
@@ -103,7 +104,7 @@ def points(trial,entry,readings):
               torque=torque,field_J=field,peak=peak_A,
               mean_min=lowest,impulse=total,high=int(peak_A>c.DUTY[b.motor][1]),
               reversed=int(lowest<0.),instant=int(torque<0.),angle_model=diff,
-              speed_error=abs(velocity-speed))
+              speed_error=abs(velocity-speed),U=vu,V=vv,W=vw,switching=int(edge))
         for order,amp,phase in m.wave:
             row['h'+str(order)]=amp
             row['p'+str(order)]=phase
