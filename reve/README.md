@@ -747,3 +747,29 @@ QTHREADS=1 QTIMEOUT=3600 revc/force/affordable/team/q bash -ec '
     python3 -Bm reve.lab.after --workers 4
     python3 -Bm unittest reve.tests.test_holding'
 ```
+
+## Compare switch heating and the available voltage
+
+[Hot pulses](../docs/rev-e/HOT.md), [floating supplies](../docs/rev-e/FLOATING.md) and the [cooling comparison](../docs/rev-e/SURFACE.md) precede [voltage checks](../docs/rev-e/OVERRUN.md) and [repeated operation](../docs/rev-e/BURSTS.md). The [optional shift](../docs/rev-e/SHARING.md) is a separate experiment. The surface extraction needs the cached manufacturer sources. Use the source instructions above.
+
+```sh
+QTHREADS=1 QTIMEOUT=14400 revc/force/affordable/team/q bash -ec '
+    python3 -Bm reve.lab.load_line --workers 4
+    python3 -Bm reve.lab.charge_audit
+    python3 -Bm reve.lab.heat_sweep --workers 4
+    python3 -Bm reve.lab.floating --workers 4
+    python3 -Bm reve.lab.sources surface --local
+    python3 -Bm reve.lab.surface_data
+    python3 -Bm reve.lab.measured_cooling
+    for study in overspeed voltage_window sag slew rebase
+    do python3 -Bm "reve.lab.$study" --workers 4
+    done
+    for study in hot_cycle bursts thermometer
+    do python3 -Bm "reve.lab.$study" --workers 3
+    done
+    for study in sharing park idle
+    do python3 -Bm "reve.lab.$study" --workers 4
+    done
+    python3 -Bm reve.lab.idle_cost
+    python3 -Bm unittest reve.tests.test_hot reve.tests.test_overrun reve.tests.test_refresh reve.tests.test_bursts reve.tests.test_sharing'
+```
