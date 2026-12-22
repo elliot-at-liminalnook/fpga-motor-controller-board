@@ -1,0 +1,199 @@
+key,job,port,quantity,needs,loss,absent,remaining,outcome,reference,permission
+M83,effort,three half bridges,Motor current and angle,shaft witness,release,shaft witness veto clock,,ready for offline comparison only,FIELD,none
+M83,speed,three half bridges,Shaft speed,shaft witness,release,shaft witness veto clock,,ready for offline comparison only,OVERRUN,none
+M83,track,three half bridges,Output angle,shaft witness output,release,shaft witness output veto clock,,ready for offline comparison only,RETIME,none
+M83,spring,three half bridges,Angle and rate at the output,shaft witness output,release,shaft witness output veto clock,,ready for offline comparison only,CONTACT,none
+M83,moment,three half bridges,Measured output torque,shaft witness output moment,release,shaft witness output moment veto clock,,ready for offline comparison only,DELIVERED,none
+M83,touch,three half bridges,Measured pad force,shaft witness output normal,release,shaft witness output normal zero veto clock,,ready for offline comparison only,PORT-HAND,none
+M83,carry,three half bridges,"Normal force, shear and relative movement",shaft witness output normal shear relative,transfer,shaft witness output normal shear relative zero veto clock support,,ready for offline comparison only,GRIP,none
+M83,balance,three half bridges,"Wheel motion, body angle and angular rate",shaft witness inertial,balance,shaft witness inertial veto clock support,,ready for offline comparison only,OBSERVER,none
+M83,land,three half bridges,Body motion and load travel,shaft witness inertial stroke,transfer,shaft witness inertial stroke veto clock support,,ready for offline comparison only,ARREST,none
+D63,effort,three half bridges,Motor current and angle,shaft witness,release,shaft witness veto clock,,ready for offline comparison only,FIELD,none
+D63,speed,three half bridges,Shaft speed,shaft witness,release,shaft witness veto clock,,ready for offline comparison only,OVERRUN,none
+D63,track,three half bridges,Output angle,shaft witness output,release,shaft witness output veto clock,,ready for offline comparison only,RETIME,none
+D63,spring,three half bridges,Angle and rate at the output,shaft witness output,release,shaft witness output veto clock,,ready for offline comparison only,CONTACT,none
+D63,moment,three half bridges,Measured output torque,shaft witness output moment,release,shaft witness output moment veto clock,,ready for offline comparison only,DELIVERED,none
+D63,touch,three half bridges,Measured pad force,shaft witness output normal,release,shaft witness output normal zero veto clock,,ready for offline comparison only,PORT-HAND,none
+D63,carry,three half bridges,"Normal force, shear and relative movement",shaft witness output normal shear relative,transfer,shaft witness output normal shear relative zero veto clock support,,ready for offline comparison only,GRIP,none
+D63,balance,three half bridges,"Wheel motion, body angle and angular rate",shaft witness inertial,balance,shaft witness inertial veto clock support,,ready for offline comparison only,OBSERVER,none
+D63,land,three half bridges,Body motion and load travel,shaft witness inertial stroke,transfer,shaft witness inertial stroke veto clock support,,ready for offline comparison only,ARREST,none
+D50,effort,three half bridges,Motor current and angle,shaft witness,release,shaft witness veto clock,,ready for offline comparison only,FIELD,none
+D50,speed,three half bridges,Shaft speed,shaft witness,release,shaft witness veto clock,,ready for offline comparison only,OVERRUN,none
+D50,track,three half bridges,Output angle,shaft witness output,release,shaft witness output veto clock,,ready for offline comparison only,RETIME,none
+D50,spring,three half bridges,Angle and rate at the output,shaft witness output,release,shaft witness output veto clock,,ready for offline comparison only,CONTACT,none
+D50,moment,three half bridges,Measured output torque,shaft witness output moment,release,shaft witness output moment veto clock,,ready for offline comparison only,DELIVERED,none
+D50,touch,three half bridges,Measured pad force,shaft witness output normal,release,shaft witness output normal zero veto clock,,ready for offline comparison only,PORT-HAND,none
+D50,carry,three half bridges,"Normal force, shear and relative movement",shaft witness output normal shear relative,transfer,shaft witness output normal shear relative zero veto clock support,,ready for offline comparison only,GRIP,none
+D50,balance,three half bridges,"Wheel motion, body angle and angular rate",shaft witness inertial,balance,shaft witness inertial veto clock support,,ready for offline comparison only,OBSERVER,none
+D50,land,three half bridges,Body motion and load travel,shaft witness inertial stroke,transfer,shaft witness inertial stroke veto clock support,,ready for offline comparison only,ARREST,none
+D53,effort,three half bridges,Motor current and angle,shaft witness,release,shaft witness veto clock,,ready for offline comparison only,FIELD,none
+D53,speed,three half bridges,Shaft speed,shaft witness,release,shaft witness veto clock,,ready for offline comparison only,OVERRUN,none
+D53,track,three half bridges,Output angle,shaft witness output,release,shaft witness output veto clock,,ready for offline comparison only,RETIME,none
+D53,spring,three half bridges,Angle and rate at the output,shaft witness output,release,shaft witness output veto clock,,ready for offline comparison only,CONTACT,none
+D53,moment,three half bridges,Measured output torque,shaft witness output moment,release,shaft witness output moment veto clock,,ready for offline comparison only,DELIVERED,none
+D53,touch,three half bridges,Measured pad force,shaft witness output normal,release,shaft witness output normal zero veto clock,,ready for offline comparison only,PORT-HAND,none
+D53,carry,three half bridges,"Normal force, shear and relative movement",shaft witness output normal shear relative,transfer,shaft witness output normal shear relative zero veto clock support,,ready for offline comparison only,GRIP,none
+D53,balance,three half bridges,"Wheel motion, body angle and angular rate",shaft witness inertial,balance,shaft witness inertial veto clock support,,ready for offline comparison only,OBSERVER,none
+D53,land,three half bridges,Body motion and load travel,shaft witness inertial stroke,transfer,shaft witness inertial stroke veto clock support,,ready for offline comparison only,ARREST,none
+N34,effort,three half bridges,Motor current and angle,shaft witness,release,shaft witness veto clock,,ready for offline comparison only,FIELD,none
+N34,speed,three half bridges,Shaft speed,shaft witness,release,shaft witness veto clock,,ready for offline comparison only,OVERRUN,none
+N34,track,three half bridges,Output angle,shaft witness output,release,shaft witness output veto clock,,ready for offline comparison only,RETIME,none
+N34,spring,three half bridges,Angle and rate at the output,shaft witness output,release,shaft witness output veto clock,,ready for offline comparison only,CONTACT,none
+N34,moment,three half bridges,Measured output torque,shaft witness output moment,release,shaft witness output moment veto clock,,ready for offline comparison only,DELIVERED,none
+N34,touch,three half bridges,Measured pad force,shaft witness output normal,release,shaft witness output normal zero veto clock,,ready for offline comparison only,PORT-HAND,none
+N34,carry,three half bridges,"Normal force, shear and relative movement",shaft witness output normal shear relative,transfer,shaft witness output normal shear relative zero veto clock support,,ready for offline comparison only,GRIP,none
+N34,balance,three half bridges,"Wheel motion, body angle and angular rate",shaft witness inertial,balance,shaft witness inertial veto clock support,,ready for offline comparison only,OBSERVER,none
+N34,land,three half bridges,Body motion and load travel,shaft witness inertial stroke,transfer,shaft witness inertial stroke veto clock support,,ready for offline comparison only,ARREST,none
+BW,effort,three half bridges,Motor current and angle,shaft witness,release,shaft witness veto clock,,ready for offline comparison only,FIELD,none
+BW,speed,three half bridges,Shaft speed,shaft witness,release,shaft witness veto clock,,ready for offline comparison only,OVERRUN,none
+BW,track,three half bridges,Output angle,shaft witness output,release,shaft witness output veto clock,,ready for offline comparison only,RETIME,none
+BW,spring,three half bridges,Angle and rate at the output,shaft witness output,release,shaft witness output veto clock,,ready for offline comparison only,CONTACT,none
+BW,moment,three half bridges,Measured output torque,shaft witness output moment,release,shaft witness output moment veto clock,,ready for offline comparison only,DELIVERED,none
+BW,touch,three half bridges,Measured pad force,shaft witness output normal,release,shaft witness output normal zero veto clock,,ready for offline comparison only,PORT-HAND,none
+BW,carry,three half bridges,"Normal force, shear and relative movement",shaft witness output normal shear relative,transfer,shaft witness output normal shear relative zero veto clock support,,ready for offline comparison only,GRIP,none
+BW,balance,three half bridges,"Wheel motion, body angle and angular rate",shaft witness inertial,balance,shaft witness inertial veto clock support,,ready for offline comparison only,OBSERVER,none
+BW,land,three half bridges,Body motion and load travel,shaft witness inertial stroke,transfer,shaft witness inertial stroke veto clock support,,ready for offline comparison only,ARREST,none
+C80,effort,three half bridges,Motor current and angle,shaft witness,release,winding rating shaft witness veto clock,winding rating,unresolved,FIELD,none
+C80,speed,three half bridges,Shaft speed,shaft witness,release,winding rating shaft witness veto clock,winding rating,unresolved,OVERRUN,none
+C80,track,three half bridges,Output angle,shaft witness output,release,winding rating shaft witness output veto clock,winding rating,unresolved,RETIME,none
+C80,spring,three half bridges,Angle and rate at the output,shaft witness output,release,winding rating shaft witness output veto clock,winding rating,unresolved,CONTACT,none
+C80,moment,three half bridges,Measured output torque,shaft witness output moment,release,winding rating shaft witness output moment veto clock,winding rating,unresolved,DELIVERED,none
+C80,touch,three half bridges,Measured pad force,shaft witness output normal,release,winding rating shaft witness output normal zero veto clock,winding rating,unresolved,PORT-HAND,none
+C80,carry,three half bridges,"Normal force, shear and relative movement",shaft witness output normal shear relative,transfer,winding rating shaft witness output normal shear relative zero veto clock support,winding rating,unresolved,GRIP,none
+C80,balance,three half bridges,"Wheel motion, body angle and angular rate",shaft witness inertial,balance,winding rating shaft witness inertial veto clock support,winding rating,unresolved,OBSERVER,none
+C80,land,three half bridges,Body motion and load travel,shaft witness inertial stroke,transfer,winding rating shaft witness inertial stroke veto clock support,winding rating,unresolved,ARREST,none
+C100,effort,three half bridges,Motor current and angle,shaft witness,release,winding rating shaft witness veto clock,winding rating,unresolved,FIELD,none
+C100,speed,three half bridges,Shaft speed,shaft witness,release,winding rating shaft witness veto clock,winding rating,unresolved,OVERRUN,none
+C100,track,three half bridges,Output angle,shaft witness output,release,winding rating shaft witness output veto clock,winding rating,unresolved,RETIME,none
+C100,spring,three half bridges,Angle and rate at the output,shaft witness output,release,winding rating shaft witness output veto clock,winding rating,unresolved,CONTACT,none
+C100,moment,three half bridges,Measured output torque,shaft witness output moment,release,winding rating shaft witness output moment veto clock,winding rating,unresolved,DELIVERED,none
+C100,touch,three half bridges,Measured pad force,shaft witness output normal,release,winding rating shaft witness output normal zero veto clock,winding rating,unresolved,PORT-HAND,none
+C100,carry,three half bridges,"Normal force, shear and relative movement",shaft witness output normal shear relative,transfer,winding rating shaft witness output normal shear relative zero veto clock support,winding rating,unresolved,GRIP,none
+C100,balance,three half bridges,"Wheel motion, body angle and angular rate",shaft witness inertial,balance,winding rating shaft witness inertial veto clock support,winding rating,unresolved,OBSERVER,none
+C100,land,three half bridges,Body motion and load travel,shaft witness inertial stroke,transfer,winding rating shaft witness inertial stroke veto clock support,winding rating,unresolved,ARREST,none
+C85,effort,three half bridges,Motor current and angle,shaft witness,release,winding rating shaft witness veto clock,winding rating,unresolved,FIELD,none
+C85,speed,three half bridges,Shaft speed,shaft witness,release,winding rating shaft witness veto clock,winding rating,unresolved,OVERRUN,none
+C85,track,three half bridges,Output angle,shaft witness output,release,winding rating shaft witness output veto clock,winding rating,unresolved,RETIME,none
+C85,spring,three half bridges,Angle and rate at the output,shaft witness output,release,winding rating shaft witness output veto clock,winding rating,unresolved,CONTACT,none
+C85,moment,three half bridges,Measured output torque,shaft witness output moment,release,winding rating shaft witness output moment veto clock,winding rating,unresolved,DELIVERED,none
+C85,touch,three half bridges,Measured pad force,shaft witness output normal,release,winding rating shaft witness output normal zero veto clock,winding rating,unresolved,PORT-HAND,none
+C85,carry,three half bridges,"Normal force, shear and relative movement",shaft witness output normal shear relative,transfer,winding rating shaft witness output normal shear relative zero veto clock support,winding rating,unresolved,GRIP,none
+C85,balance,three half bridges,"Wheel motion, body angle and angular rate",shaft witness inertial,balance,winding rating shaft witness inertial veto clock support,winding rating,unresolved,OBSERVER,none
+C85,land,three half bridges,Body motion and load travel,shaft witness inertial stroke,transfer,winding rating shaft witness inertial stroke veto clock support,winding rating,unresolved,ARREST,none
+C115,effort,three half bridges,Motor current and angle,shaft witness,release,winding rating shaft witness veto clock,winding rating,unresolved,FIELD,none
+C115,speed,three half bridges,Shaft speed,shaft witness,release,winding rating shaft witness veto clock,winding rating,unresolved,OVERRUN,none
+C115,track,three half bridges,Output angle,shaft witness output,release,winding rating shaft witness output veto clock,winding rating,unresolved,RETIME,none
+C115,spring,three half bridges,Angle and rate at the output,shaft witness output,release,winding rating shaft witness output veto clock,winding rating,unresolved,CONTACT,none
+C115,moment,three half bridges,Measured output torque,shaft witness output moment,release,winding rating shaft witness output moment veto clock,winding rating,unresolved,DELIVERED,none
+C115,touch,three half bridges,Measured pad force,shaft witness output normal,release,winding rating shaft witness output normal zero veto clock,winding rating,unresolved,PORT-HAND,none
+C115,carry,three half bridges,"Normal force, shear and relative movement",shaft witness output normal shear relative,transfer,winding rating shaft witness output normal shear relative zero veto clock support,winding rating,unresolved,GRIP,none
+C115,balance,three half bridges,"Wheel motion, body angle and angular rate",shaft witness inertial,balance,winding rating shaft witness inertial veto clock support,winding rating,unresolved,OBSERVER,none
+C115,land,three half bridges,Body motion and load travel,shaft witness inertial stroke,transfer,winding rating shaft witness inertial stroke veto clock support,winding rating,unresolved,ARREST,none
+AK,effort,data link only,Motor current and angle,shaft witness,reject,sealed shaft witness veto clock,sealed,unresolved,FIELD,none
+AK,speed,data link only,Shaft speed,shaft witness,reject,sealed shaft witness veto clock,sealed,unresolved,OVERRUN,none
+AK,track,data link only,Output angle,shaft witness output,reject,sealed shaft witness output veto clock,sealed,unresolved,RETIME,none
+AK,spring,data link only,Angle and rate at the output,shaft witness output,reject,sealed shaft witness output veto clock,sealed,unresolved,CONTACT,none
+AK,moment,data link only,Measured output torque,shaft witness output moment,reject,sealed shaft witness output moment veto clock,sealed,unresolved,DELIVERED,none
+AK,touch,data link only,Measured pad force,shaft witness output normal,reject,sealed shaft witness output normal zero veto clock,sealed,unresolved,PORT-HAND,none
+AK,carry,data link only,"Normal force, shear and relative movement",shaft witness output normal shear relative,reject,sealed shaft witness output normal shear relative zero veto clock support,sealed,unresolved,GRIP,none
+AK,balance,data link only,"Wheel motion, body angle and angular rate",shaft witness inertial,reject,sealed shaft witness inertial veto clock support,sealed,unresolved,OBSERVER,none
+AK,land,data link only,Body motion and load travel,shaft witness inertial stroke,reject,sealed shaft witness inertial stroke veto clock support,sealed,unresolved,ARREST,none
+MJ,effort,three half bridges,Motor current and angle,shaft witness,release,winding rating shaft witness veto clock,winding rating,unresolved,FIELD,none
+MJ,speed,three half bridges,Shaft speed,shaft witness,release,winding rating shaft witness veto clock,winding rating,unresolved,OVERRUN,none
+MJ,track,three half bridges,Output angle,shaft witness output,release,winding rating shaft witness output veto clock,winding rating,unresolved,RETIME,none
+MJ,spring,three half bridges,Angle and rate at the output,shaft witness output,release,winding rating shaft witness output veto clock,winding rating,unresolved,CONTACT,none
+MJ,moment,three half bridges,Measured output torque,shaft witness output moment,release,winding rating shaft witness output moment veto clock,winding rating,unresolved,DELIVERED,none
+MJ,touch,three half bridges,Measured pad force,shaft witness output normal,release,winding rating shaft witness output normal zero veto clock,winding rating,unresolved,PORT-HAND,none
+MJ,carry,three half bridges,"Normal force, shear and relative movement",shaft witness output normal shear relative,transfer,winding rating shaft witness output normal shear relative zero veto clock support,winding rating,unresolved,GRIP,none
+MJ,balance,three half bridges,"Wheel motion, body angle and angular rate",shaft witness inertial,balance,winding rating shaft witness inertial veto clock support,winding rating,unresolved,OBSERVER,none
+MJ,land,three half bridges,Body motion and load travel,shaft witness inertial stroke,transfer,winding rating shaft witness inertial stroke veto clock support,winding rating,unresolved,ARREST,none
+MAD,effort,three half bridges,Motor current and angle,shaft witness,release,winding rating shaft witness veto clock,winding rating,unresolved,FIELD,none
+MAD,speed,three half bridges,Shaft speed,shaft witness,release,winding rating shaft witness veto clock,winding rating,unresolved,OVERRUN,none
+MAD,track,three half bridges,Output angle,shaft witness output,release,winding rating shaft witness output veto clock,winding rating,unresolved,RETIME,none
+MAD,spring,three half bridges,Angle and rate at the output,shaft witness output,release,winding rating shaft witness output veto clock,winding rating,unresolved,CONTACT,none
+MAD,moment,three half bridges,Measured output torque,shaft witness output moment,release,winding rating shaft witness output moment veto clock,winding rating,unresolved,DELIVERED,none
+MAD,touch,three half bridges,Measured pad force,shaft witness output normal,release,winding rating shaft witness output normal zero veto clock,winding rating,unresolved,PORT-HAND,none
+MAD,carry,three half bridges,"Normal force, shear and relative movement",shaft witness output normal shear relative,transfer,winding rating shaft witness output normal shear relative zero veto clock support,winding rating,unresolved,GRIP,none
+MAD,balance,three half bridges,"Wheel motion, body angle and angular rate",shaft witness inertial,balance,winding rating shaft witness inertial veto clock support,winding rating,unresolved,OBSERVER,none
+MAD,land,three half bridges,Body motion and load travel,shaft witness inertial stroke,transfer,winding rating shaft witness inertial stroke veto clock support,winding rating,unresolved,ARREST,none
+GBM,effort,three half bridges,Motor current and angle,shaft witness,release,winding rating shaft witness veto clock,winding rating,unresolved,FIELD,none
+GBM,speed,three half bridges,Shaft speed,shaft witness,release,winding rating shaft witness veto clock,winding rating,unresolved,OVERRUN,none
+GBM,track,three half bridges,Output angle,shaft witness output,release,winding rating shaft witness output veto clock,winding rating,unresolved,RETIME,none
+GBM,spring,three half bridges,Angle and rate at the output,shaft witness output,release,winding rating shaft witness output veto clock,winding rating,unresolved,CONTACT,none
+GBM,moment,three half bridges,Measured output torque,shaft witness output moment,release,winding rating shaft witness output moment veto clock,winding rating,unresolved,DELIVERED,none
+GBM,touch,three half bridges,Measured pad force,shaft witness output normal,release,winding rating shaft witness output normal zero veto clock,winding rating,unresolved,PORT-HAND,none
+GBM,carry,three half bridges,"Normal force, shear and relative movement",shaft witness output normal shear relative,transfer,winding rating shaft witness output normal shear relative zero veto clock support,winding rating,unresolved,GRIP,none
+GBM,balance,three half bridges,"Wheel motion, body angle and angular rate",shaft witness inertial,balance,winding rating shaft witness inertial veto clock support,winding rating,unresolved,OBSERVER,none
+GBM,land,three half bridges,Body motion and load travel,shaft witness inertial stroke,transfer,winding rating shaft witness inertial stroke veto clock support,winding rating,unresolved,ARREST,none
+GB,effort,three half bridges,Motor current and angle,shaft witness,release,winding rating shaft witness veto clock,winding rating,unresolved,FIELD,none
+GB,speed,three half bridges,Shaft speed,shaft witness,release,winding rating shaft witness veto clock,winding rating,unresolved,OVERRUN,none
+GB,track,three half bridges,Output angle,shaft witness output,release,winding rating shaft witness output veto clock,winding rating,unresolved,RETIME,none
+GB,spring,three half bridges,Angle and rate at the output,shaft witness output,release,winding rating shaft witness output veto clock,winding rating,unresolved,CONTACT,none
+GB,moment,three half bridges,Measured output torque,shaft witness output moment,release,winding rating shaft witness output moment veto clock,winding rating,unresolved,DELIVERED,none
+GB,touch,three half bridges,Measured pad force,shaft witness output normal,release,winding rating shaft witness output normal zero veto clock,winding rating,unresolved,PORT-HAND,none
+GB,carry,three half bridges,"Normal force, shear and relative movement",shaft witness output normal shear relative,transfer,winding rating shaft witness output normal shear relative zero veto clock support,winding rating,unresolved,GRIP,none
+GB,balance,three half bridges,"Wheel motion, body angle and angular rate",shaft witness inertial,balance,winding rating shaft witness inertial veto clock support,winding rating,unresolved,OBSERVER,none
+GB,land,three half bridges,Body motion and load travel,shaft witness inertial stroke,transfer,winding rating shaft witness inertial stroke veto clock support,winding rating,unresolved,ARREST,none
+X2,effort,three half bridges,Motor current and angle,shaft witness,release,winding rating shaft witness veto clock,winding rating,unresolved,FIELD,none
+X2,speed,three half bridges,Shaft speed,shaft witness,release,winding rating shaft witness veto clock,winding rating,unresolved,OVERRUN,none
+X2,track,three half bridges,Output angle,shaft witness output,release,winding rating shaft witness output veto clock,winding rating,unresolved,RETIME,none
+X2,spring,three half bridges,Angle and rate at the output,shaft witness output,release,winding rating shaft witness output veto clock,winding rating,unresolved,CONTACT,none
+X2,moment,three half bridges,Measured output torque,shaft witness output moment,release,winding rating shaft witness output moment veto clock,winding rating,unresolved,DELIVERED,none
+X2,touch,three half bridges,Measured pad force,shaft witness output normal,release,winding rating shaft witness output normal zero veto clock,winding rating,unresolved,PORT-HAND,none
+X2,carry,three half bridges,"Normal force, shear and relative movement",shaft witness output normal shear relative,transfer,winding rating shaft witness output normal shear relative zero veto clock support,winding rating,unresolved,GRIP,none
+X2,balance,three half bridges,"Wheel motion, body angle and angular rate",shaft witness inertial,balance,winding rating shaft witness inertial veto clock support,winding rating,unresolved,OBSERVER,none
+X2,land,three half bridges,Body motion and load travel,shaft witness inertial stroke,transfer,winding rating shaft witness inertial stroke veto clock support,winding rating,unresolved,ARREST,none
+N20,effort,one full bridge,Motor current and angle,shaft witness,release,brush shaft witness veto clock,brush,unresolved,FIELD,none
+N20,speed,one full bridge,Shaft speed,shaft witness,release,brush shaft witness veto clock,brush,unresolved,OVERRUN,none
+N20,track,one full bridge,Output angle,shaft witness output,release,brush shaft witness output veto clock,brush,unresolved,RETIME,none
+N20,spring,one full bridge,Angle and rate at the output,shaft witness output,release,brush shaft witness output veto clock,brush,unresolved,CONTACT,none
+N20,moment,one full bridge,Measured output torque,shaft witness output moment,release,brush shaft witness output moment veto clock,brush,unresolved,DELIVERED,none
+N20,touch,one full bridge,Measured pad force,shaft witness output normal,release,brush shaft witness output normal zero veto clock,brush,unresolved,PORT-HAND,none
+N20,carry,one full bridge,"Normal force, shear and relative movement",shaft witness output normal shear relative,transfer,brush shaft witness output normal shear relative zero veto clock support,brush,unresolved,GRIP,none
+N20,balance,one full bridge,"Wheel motion, body angle and angular rate",shaft witness inertial,balance,brush shaft witness inertial veto clock support,brush,unresolved,OBSERVER,none
+N20,land,one full bridge,Body motion and load travel,shaft witness inertial stroke,transfer,brush shaft witness inertial stroke veto clock support,brush,unresolved,ARREST,none
+N20Q,effort,one full bridge,Motor current and angle,shaft witness,release,brush shaft witness veto clock,brush,unresolved,FIELD,none
+N20Q,speed,one full bridge,Shaft speed,shaft witness,release,brush shaft witness veto clock,brush,unresolved,OVERRUN,none
+N20Q,track,one full bridge,Output angle,shaft witness output,release,brush shaft witness output veto clock,brush,unresolved,RETIME,none
+N20Q,spring,one full bridge,Angle and rate at the output,shaft witness output,release,brush shaft witness output veto clock,brush,unresolved,CONTACT,none
+N20Q,moment,one full bridge,Measured output torque,shaft witness output moment,release,brush shaft witness output moment veto clock,brush,unresolved,DELIVERED,none
+N20Q,touch,one full bridge,Measured pad force,shaft witness output normal,release,brush shaft witness output normal zero veto clock,brush,unresolved,PORT-HAND,none
+N20Q,carry,one full bridge,"Normal force, shear and relative movement",shaft witness output normal shear relative,transfer,brush shaft witness output normal shear relative zero veto clock support,brush,unresolved,GRIP,none
+N20Q,balance,one full bridge,"Wheel motion, body angle and angular rate",shaft witness inertial,balance,brush shaft witness inertial veto clock support,brush,unresolved,OBSERVER,none
+N20Q,land,one full bridge,Body motion and load travel,shaft witness inertial stroke,transfer,brush shaft witness inertial stroke veto clock support,brush,unresolved,ARREST,none
+RE,effort,one full bridge,Motor current and angle,shaft witness,release,brush shaft witness veto clock,brush,unresolved,FIELD,none
+RE,speed,one full bridge,Shaft speed,shaft witness,release,brush shaft witness veto clock,brush,unresolved,OVERRUN,none
+RE,track,one full bridge,Output angle,shaft witness output,release,brush shaft witness output veto clock,brush,unresolved,RETIME,none
+RE,spring,one full bridge,Angle and rate at the output,shaft witness output,release,brush shaft witness output veto clock,brush,unresolved,CONTACT,none
+RE,moment,one full bridge,Measured output torque,shaft witness output moment,release,brush shaft witness output moment veto clock,brush,unresolved,DELIVERED,none
+RE,touch,one full bridge,Measured pad force,shaft witness output normal,release,brush shaft witness output normal zero veto clock,brush,unresolved,PORT-HAND,none
+RE,carry,one full bridge,"Normal force, shear and relative movement",shaft witness output normal shear relative,transfer,brush shaft witness output normal shear relative zero veto clock support,brush,unresolved,GRIP,none
+RE,balance,one full bridge,"Wheel motion, body angle and angular rate",shaft witness inertial,balance,brush shaft witness inertial veto clock support,brush,unresolved,OBSERVER,none
+RE,land,one full bridge,Body motion and load travel,shaft witness inertial stroke,transfer,brush shaft witness inertial stroke veto clock support,brush,unresolved,ARREST,none
+S8,effort,two full bridges,Motor current and angle,shaft witness,release,stepper shaft witness veto clock,stepper,unresolved,FIELD,none
+S8,speed,two full bridges,Shaft speed,shaft witness,release,stepper shaft witness veto clock,stepper,unresolved,OVERRUN,none
+S8,track,two full bridges,Output angle,shaft witness output,release,stepper shaft witness output veto clock,stepper,unresolved,RETIME,none
+S8,spring,two full bridges,Angle and rate at the output,shaft witness output,release,stepper shaft witness output veto clock,stepper,unresolved,CONTACT,none
+S8,moment,two full bridges,Measured output torque,shaft witness output moment,release,stepper shaft witness output moment veto clock,stepper,unresolved,DELIVERED,none
+S8,touch,two full bridges,Measured pad force,shaft witness output normal,release,stepper shaft witness output normal zero veto clock,stepper,unresolved,PORT-HAND,none
+S8,carry,two full bridges,"Normal force, shear and relative movement",shaft witness output normal shear relative,transfer,stepper shaft witness output normal shear relative zero veto clock support,stepper,unresolved,GRIP,none
+S8,balance,two full bridges,"Wheel motion, body angle and angular rate",shaft witness inertial,balance,stepper shaft witness inertial veto clock support,stepper,unresolved,OBSERVER,none
+S8,land,two full bridges,Body motion and load travel,shaft witness inertial stroke,transfer,stepper shaft witness inertial stroke veto clock support,stepper,unresolved,ARREST,none
+S17,effort,two full bridges,Motor current and angle,shaft witness,release,stepper shaft witness veto clock,stepper,unresolved,FIELD,none
+S17,speed,two full bridges,Shaft speed,shaft witness,release,stepper shaft witness veto clock,stepper,unresolved,OVERRUN,none
+S17,track,two full bridges,Output angle,shaft witness output,release,stepper shaft witness output veto clock,stepper,unresolved,RETIME,none
+S17,spring,two full bridges,Angle and rate at the output,shaft witness output,release,stepper shaft witness output veto clock,stepper,unresolved,CONTACT,none
+S17,moment,two full bridges,Measured output torque,shaft witness output moment,release,stepper shaft witness output moment veto clock,stepper,unresolved,DELIVERED,none
+S17,touch,two full bridges,Measured pad force,shaft witness output normal,release,stepper shaft witness output normal zero veto clock,stepper,unresolved,PORT-HAND,none
+S17,carry,two full bridges,"Normal force, shear and relative movement",shaft witness output normal shear relative,transfer,stepper shaft witness output normal shear relative zero veto clock support,stepper,unresolved,GRIP,none
+S17,balance,two full bridges,"Wheel motion, body angle and angular rate",shaft witness inertial,balance,stepper shaft witness inertial veto clock support,stepper,unresolved,OBSERVER,none
+S17,land,two full bridges,Body motion and load travel,shaft witness inertial stroke,transfer,stepper shaft witness inertial stroke veto clock support,stepper,unresolved,ARREST,none
+XM,effort,data link only,Motor current and angle,shaft witness,reject,sealed shaft witness veto clock,sealed,unresolved,FIELD,none
+XM,speed,data link only,Shaft speed,shaft witness,reject,sealed shaft witness veto clock,sealed,unresolved,OVERRUN,none
+XM,track,data link only,Output angle,shaft witness output,reject,sealed shaft witness output veto clock,sealed,unresolved,RETIME,none
+XM,spring,data link only,Angle and rate at the output,shaft witness output,reject,sealed shaft witness output veto clock,sealed,unresolved,CONTACT,none
+XM,moment,data link only,Measured output torque,shaft witness output moment,reject,sealed shaft witness output moment veto clock,sealed,unresolved,DELIVERED,none
+XM,touch,data link only,Measured pad force,shaft witness output normal,reject,sealed shaft witness output normal zero veto clock,sealed,unresolved,PORT-HAND,none
+XM,carry,data link only,"Normal force, shear and relative movement",shaft witness output normal shear relative,reject,sealed shaft witness output normal shear relative zero veto clock support,sealed,unresolved,GRIP,none
+XM,balance,data link only,"Wheel motion, body angle and angular rate",shaft witness inertial,reject,sealed shaft witness inertial veto clock support,sealed,unresolved,OBSERVER,none
+XM,land,data link only,Body motion and load travel,shaft witness inertial stroke,reject,sealed shaft witness inertial stroke veto clock support,sealed,unresolved,ARREST,none

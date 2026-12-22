@@ -1,0 +1,36 @@
+{
+  "baseline": "a16aeba982c757b4c649875311ef08153294c5ba",
+  "inputs": {
+    "docs/rev-e/BUILDER-TEST.md": "d7caf906ec2006271a99eaeb46d134d6183b62421aa0cd2de5e1f3a549570909",
+    "reve/controller/profile.py": "91941c00f8f43602ae17a33bde6e19e3380ed072366c2c44caaf3840478c0799",
+    "reve/controller/review.py": "3b73d9d8503d9dccd2ee3dab95864d5a37ca053186447757fca023dc9ec42d50",
+    "reve/evidence/catalog.json": "67e1a0ac366e0f0b214631224b036f23c9e9c3d6dbd7f4f860637c62eb5f5e16",
+    "reve/evidence/enrollment.json": "2524450a5ffccd480c895ad1da94215b93a1c38ec969eb1809b1a7d7bd334e81",
+    "reve/evidence/intake-trials.csv.gz": "e0f29cd9e8a1b49ef4236d7725868670e3fc49e637619033ff0ba5992a513e8b",
+    "reve/evidence/intake.json": "4806764a8ae800ae0defbec775a88ce90cb755a723269960b4d0420fe0efa2fd",
+    "reve/evidence/motor-interface.csv": "f5ae7584bc90e0e56ebab2f1586bf4cb4b15c54a00cf263b81a3e38ed71b3eb8",
+    "reve/evidence/observations.json": "10e2eed718af504cbe9db01c9c6c1589541861dc9482869148e747811f4eb31d",
+    "reve/evidence/resolution-new-motors.csv": "78d18ef56872b3c9fc8d737101f5a457b33ccaa5be43e67e2c5b5df465b4471e",
+    "reve/evidence/resolution.json": "a771e24ba918dc311869977a0441c1c3b5fb3985229c1bcadf89634bc84fb7a1",
+    "reve/examples/unfamiliar.json": "e7870cf0d7045733fbf75b99823ad77d34f78cf339c9b003f51e77838f167ff3",
+    "reve/lab/builder.py": "cf6a232fd96d30c6078a1849fe21980793dae00cb22d5614bc02459437ba154e",
+    "reve/lab/catalog.py": "d480ca1b9a3c94d782e69aa2e195fac37731e7a57e4b206d9b73ff7ebfa64389",
+    "reve/lab/coast_compare.py": "8b4c21a44b6e5b837e535f22639ea8b995b81b389f18f7895a7d77a74eef354e",
+    "reve/lab/records.py": "813b8f5d267c87316b7493c6b4b634cb1a2608b6d07c06f5ec6374179a135a18",
+    "reve/reference/motors.psv": "be62e8a05a0dbc7c9b991fc4c3adbd7c3f3732a15964e7a4ecb9bd5696dd31f9"
+  },
+  "outputs": {
+    "reve/evidence/builder-jobs.csv": "fe4ad50bc78c0960fb041c1621805b1659cf881281f52d9bc55f74460d918db7",
+    "reve/evidence/builder-motors.csv": "03982fb3163498d8e58a34f8f9c143a1ac248361ae7e8f32ad05e5689f12f640",
+    "reve/evidence/builder-points.csv": "a155300e50cf29c0c28d4c90c33e1160d8a6f75fbd2b8ef08d6a1c996a48d96a",
+    "reve/evidence/builder-probes.csv.gz": "fcf497a6b8f4eb899d81ff4897a048b109bcdb2b517ae8ceb51122dd625f26c1"
+  },
+  "python": "3.14.10",
+  "results": {
+    "jobs": 198,
+    "motors": 22,
+    "points": 154,
+    "probes": 682,
+    "rechecked": 42
+  }
+}

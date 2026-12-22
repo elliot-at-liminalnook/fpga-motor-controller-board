@@ -1,0 +1,23 @@
+key,name,port,scope,candidate_scale,plain,drafts,paired,wrong,motion,met,permission
+M83,ODrive M8325s_2,three half bridges,electrical screen,1,12,12,72,72,168,149,none
+D63,ODrive D6374,three half bridges,electrical screen,1,12,12,72,72,168,166,none
+D50,ODrive D5065,three half bridges,electrical screen,1,12,12,72,72,168,160,none
+D53,ODrive D5312s,three half bridges,electrical screen,1,0,0,0,0,,,none
+N34,ODrive N3401-AMT21,three half bridges,electrical screen,1,12,12,72,72,168,168,none
+BW,ODrive BW0124_x2,three half bridges,electrical screen,1,12,12,72,72,168,168,none
+C80,CubeMars RI80-KV75,three half bridges,resolve current convention,0,0,0,0,0,,,none
+C100,CubeMars RI100-KV105,three half bridges,resolve current convention,0,0,0,0,0,,,none
+C85,CubeMars RI85-PH-KV85,three half bridges,resolve winding,0,0,0,0,0,,,none
+C115,CubeMars RI115-PH-KV40,three half bridges,resolve winding,0,0,0,0,0,,,none
+AK,CubeMars AK10-9-V3.0-KV60,data link only,host integration,0,0,0,0,0,,,none
+MJ,mjbots mj5208,three half bridges,model only,0,12,12,72,72,168,166,none
+MAD,MAD 8318 IPE 120KV,three half bridges,model only,0,12,12,72,72,168,149,none
+GBM,Rctimer GBM5208-75T,three half bridges,resolve winding,0,12,0,72,0,168,168,none
+GB,T-MOTOR GB54-1 KV33,three half bridges,resolve winding,0,0,0,0,0,,,none
+X2,iFlight 2590 2050KV without logo,three half bridges,unknown L and current rating,0,0,0,0,0,,,none
+N20,Pololu 3075,one full bridge,unknown L and current duty,0,0,0,0,0,,,none
+N20Q,Pololu 5191,one full bridge,unknown L and current duty,0,0,0,0,0,,,none
+RE,Maxon 118746,one full bridge,armature screen,0,0,0,0,0,,,none
+S8,SOYO SY20STH30-0604A,two full bridges,coil screen,0,0,0,0,0,,,none
+S17,SOYO SY42STH38-1684A,two full bridges,coil screen,0,0,0,0,0,,,none
+XM,ROBOTIS XM430-W350-T,data link only,host integration,0,0,0,0,0,,,none
