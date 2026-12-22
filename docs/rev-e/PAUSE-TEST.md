@@ -1,0 +1,7 @@
+# Can the gate resistor and the off interval replace the extra damping parts?
+
+**Compare a longer pause against the same limit on simultaneous conduction.** Slower switching may solve one problem while adding heat and changing the voltage applied at low current. Keep the tied gate outputs and the [previous tests](DAMP-TEST.md).
+
+1. Use 29, 36 and 48 periods of a proposed 480 MHz clock, then subtract 8 ns of adverse skew. Demand the requested interval actually appears in the model. Compare 5.6, 6.2, 6.8 and 8.2 Ω, 42, 47 and 55 V, and currents of both signs at 0.75, 56 and 72 A. Use the stronger charge and weaker discharge curves. Keep all numerical and electrical failures.
+2. Prefer passing all events with 50 mV or more headroom on the driver output. Next prefer passing, then fewer failures, then lowest worst switching heat at 56 A. Break ties on the largest absolute voltage error at 0.75 A. Use 60 kHz. Check an alternative gate supply and output capacitance, timing, rail, temperature and resistor tolerance on the previously used challenge set. The challenge measures robustness to assumptions already selected. It cannot independently establish yield.
+3. Audit results against previous 5.6 Ω and 6.8 Ω examples, 25 ps runs and a second solver. Report both heat and small-current voltage distortion. Keep driver activation and protection latency separate from the intentional delay before the opposite transistor turns on.
