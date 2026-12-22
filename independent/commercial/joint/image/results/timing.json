@@ -1,0 +1,381 @@
+{
+ "label": "VENDOR CODE EXECUTED on the maker's processor model with the maker's small simulated motor: idle, holding, moving, limited moves, field weakening. All our rules are switched on except the demand for a permission, because this bench gives its orders over the console, which has none; the joint runs (results/levels.json, `cycles`) have it on. The processor model's clock counts are not a measurement.",
+ "command": "python3 -B -m independent.commercial.joint.image.timing",
+ "rows": [
+  {
+   "image": "stock",
+   "board": "x1",
+   "pwm_hz": 15000,
+   "period": 11332,
+   "longest": 3934.0,
+   "where": "jerk limited, field weakening enabled",
+   "share": 0.347,
+   "faults": [
+    0,
+    102,
+    105
+   ],
+   "all_modes_reached": true,
+   "by_mode": {
+    "idle": 2098.0,
+    "position hold": 3340.0,
+    "hold against 0.1 Nm": 3340.0,
+    "constant velocity": 3348.0,
+    "trajectory": 3504.0,
+    "trajectory, field weakening enabled": 3736.0,
+    "jerk limited, field weakening enabled": 3934.0,
+    "field weakening active": 3606.0
+   }
+  },
+  {
+   "image": "repaired",
+   "board": "x1",
+   "pwm_hz": 15000,
+   "period": 11332,
+   "longest": 4126.0,
+   "where": "jerk limited, field weakening enabled",
+   "share": 0.364,
+   "faults": [
+    0,
+    102,
+    105
+   ],
+   "all_modes_reached": true,
+   "by_mode": {
+    "idle": 2277.0,
+    "position hold": 3535.0,
+    "hold against 0.1 Nm": 3535.0,
+    "constant velocity": 3543.0,
+    "trajectory": 3699.0,
+    "trajectory, field weakening enabled": 3929.0,
+    "jerk limited, field weakening enabled": 4126.0,
+    "field weakening active": 3800.0
+   }
+  },
+  {
+   "image": "joint",
+   "board": "x1",
+   "pwm_hz": 15000,
+   "period": 11332,
+   "longest": 5146.0,
+   "where": "jerk limited, field weakening enabled",
+   "share": 0.454,
+   "faults": [
+    0,
+    75,
+    102
+   ],
+   "all_modes_reached": false,
+   "by_mode": {
+    "idle": 2390.0,
+    "position hold": 4560.0,
+    "hold against 0.1 Nm": 4560.0,
+    "constant velocity": 4565.0,
+    "trajectory": 4724.0,
+    "trajectory, field weakening enabled": 4948.0,
+    "jerk limited, field weakening enabled": 5146.0,
+    "field weakening active": 2580.0
+   }
+  },
+  {
+   "image": "stock",
+   "board": "x1",
+   "pwm_hz": 20000,
+   "period": 8500,
+   "longest": 3934.0,
+   "where": "jerk limited, field weakening enabled",
+   "share": 0.463,
+   "faults": [
+    0,
+    102,
+    105
+   ],
+   "all_modes_reached": true,
+   "by_mode": {
+    "idle": 2098.0,
+    "position hold": 3340.0,
+    "hold against 0.1 Nm": 3340.0,
+    "constant velocity": 3342.0,
+    "trajectory": 3508.0,
+    "trajectory, field weakening enabled": 3736.0,
+    "jerk limited, field weakening enabled": 3934.0,
+    "field weakening active": 3606.0
+   }
+  },
+  {
+   "image": "repaired",
+   "board": "x1",
+   "pwm_hz": 20000,
+   "period": 8500,
+   "longest": 4129.0,
+   "where": "jerk limited, field weakening enabled",
+   "share": 0.486,
+   "faults": [
+    0,
+    102,
+    105
+   ],
+   "all_modes_reached": true,
+   "by_mode": {
+    "idle": 2277.0,
+    "position hold": 3535.0,
+    "hold against 0.1 Nm": 3535.0,
+    "constant velocity": 3537.0,
+    "trajectory": 3703.0,
+    "trajectory, field weakening enabled": 3929.0,
+    "jerk limited, field weakening enabled": 4129.0,
+    "field weakening active": 3798.0
+   }
+  },
+  {
+   "image": "joint",
+   "board": "x1",
+   "pwm_hz": 20000,
+   "period": 8500,
+   "longest": 5120.0,
+   "where": "jerk limited, field weakening enabled",
+   "share": 0.602,
+   "faults": [
+    0,
+    102,
+    105
+   ],
+   "all_modes_reached": true,
+   "by_mode": {
+    "idle": 2402.0,
+    "position hold": 4535.0,
+    "hold against 0.1 Nm": 4535.0,
+    "constant velocity": 4537.0,
+    "trajectory": 4703.0,
+    "trajectory, field weakening enabled": 4922.0,
+    "jerk limited, field weakening enabled": 5120.0,
+    "field weakening active": 4797.0
+   }
+  },
+  {
+   "image": "stock",
+   "board": "n1",
+   "pwm_hz": 20000,
+   "period": 8500,
+   "longest": 3946.0,
+   "where": "jerk limited, field weakening enabled",
+   "share": 0.464,
+   "faults": [
+    0,
+    102,
+    105
+   ],
+   "all_modes_reached": true,
+   "by_mode": {
+    "idle": 2110.0,
+    "position hold": 3352.0,
+    "hold against 0.1 Nm": 3352.0,
+    "constant velocity": 3354.0,
+    "trajectory": 3520.0,
+    "trajectory, field weakening enabled": 3748.0,
+    "jerk limited, field weakening enabled": 3946.0,
+    "field weakening active": 3617.0
+   }
+  },
+  {
+   "image": "repaired",
+   "board": "n1",
+   "pwm_hz": 20000,
+   "period": 8500,
+   "longest": 4136.0,
+   "where": "jerk limited, field weakening enabled",
+   "share": 0.487,
+   "faults": [
+    0,
+    102,
+    105
+   ],
+   "all_modes_reached": true,
+   "by_mode": {
+    "idle": 2273.0,
+    "position hold": 3533.0,
+    "hold against 0.1 Nm": 3533.0,
+    "constant velocity": 3535.0,
+    "trajectory": 3701.0,
+    "trajectory, field weakening enabled": 3927.0,
+    "jerk limited, field weakening enabled": 4136.0,
+    "field weakening active": 3802.0
+   }
+  },
+  {
+   "image": "joint",
+   "board": "n1",
+   "pwm_hz": 20000,
+   "period": 8500,
+   "longest": 5117.0,
+   "where": "jerk limited, field weakening enabled",
+   "share": 0.602,
+   "faults": [
+    0,
+    102,
+    105
+   ],
+   "all_modes_reached": true,
+   "by_mode": {
+    "idle": 2392.0,
+    "position hold": 4531.0,
+    "hold against 0.1 Nm": 4531.0,
+    "constant velocity": 4533.0,
+    "trajectory": 4699.0,
+    "trajectory, field weakening enabled": 4919.0,
+    "jerk limited, field weakening enabled": 5117.0,
+    "field weakening active": 4793.0
+   }
+  },
+  {
+   "image": "stock",
+   "board": "n1",
+   "pwm_hz": 30000,
+   "period": 5666,
+   "longest": 3927.0,
+   "where": "jerk limited, field weakening enabled",
+   "share": 0.693,
+   "faults": [
+    0,
+    102,
+    105
+   ],
+   "all_modes_reached": true,
+   "by_mode": {
+    "idle": 2110.0,
+    "position hold": 3335.0,
+    "hold against 0.1 Nm": 3326.0,
+    "constant velocity": 3335.0,
+    "trajectory": 3495.0,
+    "trajectory, field weakening enabled": 3727.0,
+    "jerk limited, field weakening enabled": 3927.0,
+    "field weakening active": 3589.0
+   }
+  },
+  {
+   "image": "repaired",
+   "board": "n1",
+   "pwm_hz": 30000,
+   "period": 5666,
+   "longest": 4098.0,
+   "where": "jerk limited, field weakening enabled",
+   "share": 0.723,
+   "faults": [
+    0,
+    102,
+    105
+   ],
+   "all_modes_reached": true,
+   "by_mode": {
+    "idle": 2273.0,
+    "position hold": 3516.0,
+    "hold against 0.1 Nm": 3508.0,
+    "constant velocity": 3516.0,
+    "trajectory": 3676.0,
+    "trajectory, field weakening enabled": 3906.0,
+    "jerk limited, field weakening enabled": 4098.0,
+    "field weakening active": 3769.0
+   }
+  },
+  {
+   "image": "joint",
+   "board": "n1",
+   "pwm_hz": 30000,
+   "period": 5666,
+   "longest": 5111.0,
+   "where": "jerk limited, field weakening enabled",
+   "share": 0.902,
+   "faults": [
+    0,
+    102,
+    105
+   ],
+   "all_modes_reached": true,
+   "by_mode": {
+    "idle": 2398.0,
+    "position hold": 4539.0,
+    "hold against 0.1 Nm": 4531.0,
+    "constant velocity": 4539.0,
+    "trajectory": 4699.0,
+    "trajectory, field weakening enabled": 4919.0,
+    "jerk limited, field weakening enabled": 5111.0,
+    "field weakening active": 4789.0
+   }
+  },
+  {
+   "image": "stock",
+   "board": "c1",
+   "pwm_hz": 30000,
+   "period": 5666,
+   "longest": 3929.0,
+   "where": "jerk limited, field weakening enabled",
+   "share": 0.693,
+   "faults": [
+    0,
+    102,
+    105
+   ],
+   "all_modes_reached": true,
+   "by_mode": {
+    "idle": 2118.0,
+    "position hold": 3343.0,
+    "hold against 0.1 Nm": 3335.0,
+    "constant velocity": 3343.0,
+    "trajectory": 3503.0,
+    "trajectory, field weakening enabled": 3735.0,
+    "jerk limited, field weakening enabled": 3929.0,
+    "field weakening active": 3593.0
+   }
+  },
+  {
+   "image": "repaired",
+   "board": "c1",
+   "pwm_hz": 30000,
+   "period": 5666,
+   "longest": 4118.0,
+   "where": "jerk limited, field weakening enabled",
+   "share": 0.727,
+   "faults": [
+    0,
+    102,
+    105
+   ],
+   "all_modes_reached": true,
+   "by_mode": {
+    "idle": 2293.0,
+    "position hold": 3534.0,
+    "hold against 0.1 Nm": 3528.0,
+    "constant velocity": 3536.0,
+    "trajectory": 3696.0,
+    "trajectory, field weakening enabled": 3926.0,
+    "jerk limited, field weakening enabled": 4118.0,
+    "field weakening active": 3786.0
+   }
+  },
+  {
+   "image": "joint",
+   "board": "c1",
+   "pwm_hz": 30000,
+   "period": 5666,
+   "longest": 5131.0,
+   "where": "jerk limited, field weakening enabled",
+   "share": 0.906,
+   "faults": [
+    0,
+    102,
+    105
+   ],
+   "all_modes_reached": true,
+   "by_mode": {
+    "idle": 2414.0,
+    "position hold": 4561.0,
+    "hold against 0.1 Nm": 4553.0,
+    "constant velocity": 4561.0,
+    "trajectory": 4721.0,
+    "trajectory, field weakening enabled": 4941.0,
+    "jerk limited, field weakening enabled": 5131.0,
+    "field weakening active": 4809.0
+   }
+  }
+ ]
+}

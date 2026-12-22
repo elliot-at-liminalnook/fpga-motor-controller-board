@@ -1,0 +1,288 @@
+{
+ "label": "The other board type with the same image and the heavy joint's motor: a first look, four cases on `short`. -> results/n1.json",
+ "command": "independent/commercial/bin/light python3 -B -m independent.commercial.joint.image.levels n1",
+ "rows": [
+  {
+   "level": 0,
+   "image": "joint",
+   "job": "short",
+   "fault": null,
+   "said": 0,
+   "stopped_ms": null,
+   "peak_a": 20.0,
+   "energy_unexplained": -5.896617420091538e-06,
+   "missed_plan_mm": 5.39,
+   "cycles": {
+    "steps": 8530,
+    "middle": 4558,
+    "p99": 4736,
+    "longest": 4761,
+    "period": 8500
+   },
+   "seconds": 10.6
+  },
+  {
+   "level": 1,
+   "image": "joint",
+   "job": "short",
+   "fault": null,
+   "said": 0,
+   "stopped_ms": null,
+   "peak_a": 19.1,
+   "energy_unexplained": 2.7784221287820517e-07,
+   "missed_plan_mm": 5.42,
+   "near": {
+    "voltage": 0.07685816130073317,
+    "asked": 0.01999744214117527
+   },
+   "seconds": 0.6
+  },
+  {
+   "level": 0,
+   "image": "joint",
+   "job": "short",
+   "fault": "program frozen",
+   "said": 0,
+   "stopped_ms": 0.25,
+   "peak_a": 15.4,
+   "energy_unexplained": 3.6084940005289345e-07,
+   "t": 0.19,
+   "off_ms": 0.25,
+   "moved_mm": 35.41,
+   "held": true,
+   "log": [
+    [
+     0.25,
+     "health wire quiet: brake"
+    ],
+    [
+     3.5,
+     "drive has gone quiet or reports a fault"
+    ],
+    [
+     3.5,
+     "reset"
+    ],
+    [
+     12.5,
+     "supply cut"
+    ]
+   ],
+   "cycles": {
+    "steps": 6330,
+    "middle": 4551,
+    "p99": 4736,
+    "longest": 4759,
+    "period": 8500
+   },
+   "seconds": 8.0
+  },
+  {
+   "level": 1,
+   "image": "joint",
+   "job": "short",
+   "fault": "program frozen",
+   "said": 0,
+   "stopped_ms": 0.2,
+   "peak_a": 13.1,
+   "energy_unexplained": 2.602137088133617e-07,
+   "t": 0.19,
+   "off_ms": 0.25,
+   "moved_mm": 35.9,
+   "held": true,
+   "log": [
+    [
+     0.2,
+     "health wire quiet: brake"
+    ],
+    [
+     3.5,
+     "drive has gone quiet or reports a fault"
+    ],
+    [
+     3.5,
+     "reset"
+    ],
+    [
+     12.5,
+     "supply cut"
+    ]
+   ],
+   "near": {
+    "voltage": 0.0569977925601496,
+    "asked": 0.01999744214117527
+   },
+   "seconds": 0.5
+  },
+  {
+   "level": 0,
+   "image": "joint",
+   "job": "short",
+   "fault": "full voltage",
+   "said": 75,
+   "stopped_ms": 0.3,
+   "peak_a": 178.0,
+   "energy_unexplained": -3.944727893156825e-05,
+   "t": 0.19,
+   "off_ms": 0.25,
+   "moved_mm": 34.93,
+   "held": true,
+   "log": [
+    [
+     0.3,
+     "health wire quiet: brake"
+    ],
+    [
+     1.0,
+     "drive reports a fault"
+    ],
+    [
+     3.5,
+     "drive has gone quiet or reports a fault"
+    ],
+    [
+     3.5,
+     "reset"
+    ],
+    [
+     12.5,
+     "supply cut"
+    ]
+   ],
+   "cycles": {
+    "steps": 6400,
+    "middle": 4551,
+    "p99": 4736,
+    "longest": 4759,
+    "period": 8500
+   },
+   "seconds": 7.4
+  },
+  {
+   "level": 1,
+   "image": "joint",
+   "job": "short",
+   "fault": "full voltage",
+   "said": 75,
+   "stopped_ms": 0.3,
+   "peak_a": 260.3,
+   "energy_unexplained": -6.952895665872614e-07,
+   "t": 0.19,
+   "off_ms": 0.25,
+   "moved_mm": 35.1,
+   "held": true,
+   "log": [
+    [
+     0.3,
+     "health wire quiet: brake"
+    ],
+    [
+     1.0,
+     "drive reports a fault"
+    ],
+    [
+     3.5,
+     "drive has gone quiet or reports a fault"
+    ],
+    [
+     3.5,
+     "reset"
+    ],
+    [
+     12.5,
+     "supply cut"
+    ]
+   ],
+   "near": {
+    "voltage": 1.3001202027183612,
+    "asked": 3.5070993900299072
+   },
+   "seconds": 0.5
+  },
+  {
+   "level": 0,
+   "image": "joint",
+   "job": "short",
+   "fault": "orders without permission",
+   "said": 67,
+   "stopped_ms": 18.55,
+   "peak_a": 15.4,
+   "energy_unexplained": 2.2159703520313556e-07,
+   "t": 0.19,
+   "off_ms": 18.5,
+   "moved_mm": 44.78,
+   "held": true,
+   "log": [
+    [
+     18.55,
+     "health wire quiet: brake"
+    ],
+    [
+     19.0,
+     "drive reports a fault"
+    ],
+    [
+     22.0,
+     "drive has gone quiet or reports a fault"
+    ],
+    [
+     22.0,
+     "reset"
+    ],
+    [
+     31.5,
+     "supply cut"
+    ]
+   ],
+   "cycles": {
+    "steps": 6770,
+    "middle": 4556,
+    "p99": 4736,
+    "longest": 4761,
+    "period": 8500
+   },
+   "seconds": 8.1
+  },
+  {
+   "level": 1,
+   "image": "joint",
+   "job": "short",
+   "fault": "orders without permission",
+   "said": 67,
+   "stopped_ms": 18.4,
+   "peak_a": 15.1,
+   "energy_unexplained": 8.323899334244377e-08,
+   "t": 0.19,
+   "off_ms": 18.5,
+   "moved_mm": 45.22,
+   "held": true,
+   "log": [
+    [
+     18.4,
+     "health wire quiet: brake"
+    ],
+    [
+     19.0,
+     "drive reports a fault"
+    ],
+    [
+     21.5,
+     "drive has gone quiet or reports a fault"
+    ],
+    [
+     21.5,
+     "reset"
+    ],
+    [
+     31.0,
+     "supply cut"
+    ]
+   ],
+   "near": {
+    "voltage": 0.06600193421738576,
+    "asked": 0.01999744214117527
+   },
+   "seconds": 0.5
+  }
+ ]
+}

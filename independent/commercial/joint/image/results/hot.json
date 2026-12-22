@@ -1,0 +1,97 @@
+{
+ "label": "Level 1: VENDOR CODE EXECUTED with our patches; motor and joint OUR SIMULATION; one nominal machine, healthy, motion `raise`. `times` 6 is a made-up winding with six times the resistance, to show the effect of `room` (ext_asked.error_ohm); it is no motor we know. Copper 0.393 % for each K is the usual textbook figure, NOT looked up in a source here.",
+ "command": "independent/commercial/bin/light python3 -B -m independent.commercial.joint.image.hot",
+ "rows": [
+  {
+   "times": 1,
+   "kelvin": 0,
+   "room": 0.0,
+   "said": 0,
+   "nearest_voltage_rule": 0.578,
+   "nearest_asked_rule": 0.093,
+   "missed_plan_mm": 12.12,
+   "largest_a": 27.9,
+   "told_ohm": 0.0271,
+   "real_ohm": 0.02946,
+   "unexplained_v": 0.066
+  },
+  {
+   "times": 1,
+   "kelvin": 0,
+   "room": 0.5,
+   "said": 0,
+   "nearest_voltage_rule": 0.507,
+   "nearest_asked_rule": 0.093,
+   "missed_plan_mm": 12.12,
+   "largest_a": 27.9,
+   "told_ohm": 0.0271,
+   "real_ohm": 0.02946,
+   "unexplained_v": 0.066
+  },
+  {
+   "times": 1,
+   "kelvin": 100,
+   "room": 0.0,
+   "said": 0,
+   "nearest_voltage_rule": 0.723,
+   "nearest_asked_rule": 0.095,
+   "missed_plan_mm": 12.13,
+   "largest_a": 27.6,
+   "told_ohm": 0.0271,
+   "real_ohm": 0.03982,
+   "unexplained_v": 0.351
+  },
+  {
+   "times": 1,
+   "kelvin": 100,
+   "room": 0.5,
+   "said": 0,
+   "nearest_voltage_rule": 0.607,
+   "nearest_asked_rule": 0.095,
+   "missed_plan_mm": 12.13,
+   "largest_a": 27.6,
+   "told_ohm": 0.0271,
+   "real_ohm": 0.03982,
+   "unexplained_v": 0.351
+  },
+  {
+   "times": 6,
+   "kelvin": 0,
+   "room": 0.5,
+   "said": 0,
+   "nearest_voltage_rule": 0.435,
+   "nearest_asked_rule": 0.035,
+   "missed_plan_mm": 11.71,
+   "largest_a": 26.7,
+   "told_ohm": 0.14834,
+   "real_ohm": 0.16125,
+   "unexplained_v": 0.344
+  },
+  {
+   "times": 6,
+   "kelvin": 100,
+   "room": 0.0,
+   "said": 75,
+   "nearest_voltage_rule": 1.0,
+   "nearest_asked_rule": 0.015,
+   "missed_plan_mm": 412.03,
+   "largest_a": 10.7,
+   "told_ohm": 0.14834,
+   "real_ohm": 0.2234,
+   "unexplained_v": 0.807
+  },
+  {
+   "times": 6,
+   "kelvin": 100,
+   "room": 0.5,
+   "said": 0,
+   "nearest_voltage_rule": 0.801,
+   "nearest_asked_rule": 0.03,
+   "missed_plan_mm": 11.58,
+   "largest_a": 26.6,
+   "told_ohm": 0.14834,
+   "real_ohm": 0.2234,
+   "unexplained_v": 2.0
+  }
+ ]
+}

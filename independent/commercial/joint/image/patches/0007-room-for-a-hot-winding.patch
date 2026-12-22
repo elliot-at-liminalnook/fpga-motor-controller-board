@@ -1,0 +1,61 @@
+Subject: [PATCH] The voltage rule leaves room for a hot winding
+
+ext_asked.error_V compares the voltage the program puts out with what the current explains, using the resistance in
+the settings. Copper resists about 0.393 % more for each degree (textbook figure, source not looked up), so a healthy winding 100 degrees warmer than at set-up
+misses the sum by 39 % of current times resistance. New setting ext_asked.error_ohm: the limit also grows by this share
+of current times resistance, smoothed like the voltage. 0 as delivered, which is the rule as it was.
+
+The price: with current flowing the rule sees less. At 60 A and 27 mohm, 0.5 hides 0.8 V more.
+
+Idea and form from the unreviewed second draft of studies/weakout. Applies after studies/weakout/patches/0006.
+For moteus dfd74db (Apache-2.0). This change is offered under the same licence.
+Written by an independent study, not by the maker. Never run on hardware.
+---
+--- a/fw/ext_asked.h
++++ b/fw/ext_asked.h
+@@ -39,6 +39,8 @@
+     float error_V = 0.0f;
+     float error_ratio = 0.05f;   // error_V grows by this share of the magnet's voltage
+     float filter_s = 0.0003f;    // for error_V
++    float error_ohm = 0.0f;      // error_V also grows by this share of current
++                                 // times resistance: a hot winding resists more
+ 
+     template <typename Archive>
+     void Serialize(Archive* a) {
+@@ -47,6 +49,7 @@
+       a->Visit(MJ_NVP(error_V));
+       a->Visit(MJ_NVP(error_ratio));
+       a->Visit(MJ_NVP(filter_s));
++      a->Visit(MJ_NVP(error_ohm));
+     }
+   };
+ 
+@@ -66,7 +69,7 @@
+   Config config;
+ 
+   bool on() const { return config.error_A > 0.0f || config.error_V > 0.0f; }
+-  void Reset() { warm_ = 0; count_ = 0; rd_ = rq_ = 0.0f; }
++  void Reset() { warm_ = 0; count_ = 0; rd_ = rq_ = amps_ = 0.0f; }
+ 
+   /// 0: fine. 1: error_A. 2: error_V.
+   int ISR_Step(const Input& x) {
+@@ -104,15 +107,17 @@
+     const float vq = 0.5f * (x.q_V + old_q_V_) - x.ohm * iq - (x.q_A - old_q_A_) / t_l - x.omega * (x.flux + x.henry * id);
+     const float b = std::min(1.0f, x.period_s / config.filter_s);
+     rd_ += b * (vd - rd_); rq_ += b * (vq - rq_);
++    amps_ += b * (std::sqrt(id * id + iq * iq) - amps_);
+     Remember(x);
+ 
+     if (limit > 0.0f && count_ >= std::max<int>(1, config.steps)) { return 1; }
+-    const float most = config.error_V + config.error_ratio * std::abs(x.omega) * x.flux;
++    const float most = config.error_V + config.error_ratio * std::abs(x.omega) * x.flux +
++        config.error_ohm * x.ohm * amps_;
+     if (config.error_V > 0.0f && rd_ * rd_ + rq_ * rq_ > most * most) { return 2; }
+     return 0;
+   }
+ 
+-  float ref_d_ = 0.0f, ref_q_ = 0.0f, rd_ = 0.0f, rq_ = 0.0f;
++  float ref_d_ = 0.0f, ref_q_ = 0.0f, rd_ = 0.0f, rq_ = 0.0f, amps_ = 0.0f;
+ 
+  private:
+   static float Between(float x, float lo, float hi) { return std::max(lo, std::min(hi, x)); }

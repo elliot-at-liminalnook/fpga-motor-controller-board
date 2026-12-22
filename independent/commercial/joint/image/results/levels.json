@@ -1,0 +1,186 @@
+{
+ "label": "VENDOR CODE EXECUTED at both levels, with our patches; motor, gear, brake, boards and supply are OUR SIMULATION. One nominal machine: no statistic.",
+ "command": "python3 -B -m independent.commercial.joint.image.levels",
+ "rows": [
+  { "level": 0, "image": "joint", "job": "short", "fault": null, "said": 0, "stopped_ms": null, "peak_a": 20.0, "energy_unexplained": -5.873239179925031e-06, "missed_plan_mm": 5.4, "cycles": {  "steps": 8527,  "middle": 4561,  "p99": 4740,  "longest": 4760,  "period": 8500 }, "seconds": 6.1
+  },
+  { "level": 0, "image": "stock", "job": "short", "fault": null, "said": 0, "stopped_ms": null, "peak_a": 20.0, "energy_unexplained": -5.895825122986624e-06, "missed_plan_mm": 5.4, "cycles": {  "steps": 8388,  "middle": 3363,  "p99": 3536,  "longest": 3663,  "period": 8500 }, "seconds": 5.1
+  },
+  { "level": 1, "image": "joint", "job": "short", "fault": null, "said": 0, "stopped_ms": null, "peak_a": 19.0, "energy_unexplained": 2.1694952250357324e-07, "missed_plan_mm": 5.4, "near": {  "voltage": 0.5062217438467614,  "asked": 0.0886402577161789 }, "seconds": 0.4
+  },
+  { "level": 1, "image": "stock", "job": "short", "fault": null, "said": 0, "stopped_ms": null, "peak_a": 19.0, "energy_unexplained": 2.1694952250357324e-07, "missed_plan_mm": 5.4, "seconds": 0.4
+  },
+  { "level": 0, "image": "joint", "job": "lower", "fault": null, "said": 0, "stopped_ms": null, "peak_a": 22.8, "energy_unexplained": -3.422785556090841e-06, "missed_plan_mm": 5.07, "cycles": {  "steps": 25528,  "middle": 4566,  "p99": 4737,  "longest": 4758,  "period": 8500 }, "seconds": 19.4
+  },
+  { "level": 0, "image": "stock", "job": "lower", "fault": null, "said": 0, "stopped_ms": null, "peak_a": 22.6, "energy_unexplained": -3.432154833290918e-06, "missed_plan_mm": 4.97, "cycles": {  "steps": 25388,  "middle": 3366,  "p99": 3536,  "longest": 3668,  "period": 8500 }, "seconds": 20.3
+  },
+  { "level": 1, "image": "joint", "job": "lower", "fault": null, "said": 0, "stopped_ms": null, "peak_a": 21.1, "energy_unexplained": -5.628686238759919e-07, "missed_plan_mm": 4.44, "near": {  "voltage": 0.510395864129573,  "asked": 0.09708789736032486 }, "seconds": 1.4
+  },
+  { "level": 1, "image": "stock", "job": "lower", "fault": null, "said": 0, "stopped_ms": null, "peak_a": 21.1, "energy_unexplained": -5.628686238759919e-07, "missed_plan_mm": 4.44, "seconds": 1.4
+  },
+  { "level": 0, "image": "joint", "job": "raise", "fault": null, "said": 0, "stopped_ms": null, "peak_a": 28.1, "energy_unexplained": -3.665325702770484e-06, "missed_plan_mm": 12.58, "cycles": {  "steps": 25527,  "middle": 4564,  "p99": 4737,  "longest": 4756,  "period": 8500 }, "seconds": 25.9
+  },
+  { "level": 0, "image": "stock", "job": "raise", "fault": null, "said": 0, "stopped_ms": null, "peak_a": 28.3, "energy_unexplained": -3.6662507417712327e-06, "missed_plan_mm": 12.47, "cycles": {  "steps": 25389,  "middle": 3365,  "p99": 3536,  "longest": 3670,  "period": 8500 }, "seconds": 22.6
+  },
+  { "level": 1, "image": "joint", "job": "raise", "fault": null, "said": 0, "stopped_ms": null, "peak_a": 28.3, "energy_unexplained": 1.4243299261377436e-06, "missed_plan_mm": 12.12, "near": {  "voltage": 0.5065684153224438,  "asked": 0.09317170083522797 }, "seconds": 2.3
+  },
+  { "level": 1, "image": "stock", "job": "raise", "fault": null, "said": 0, "stopped_ms": null, "peak_a": 28.3, "energy_unexplained": 1.4243299261377436e-06, "missed_plan_mm": 12.12, "seconds": 1.9
+  },
+  { "level": 0, "image": "joint", "job": "short", "fault": "program frozen", "said": 0, "stopped_ms": 0.2, "peak_a": 15.4, "energy_unexplained": 3.9063502043160024e-07, "t": 0.19, "off_ms": 0.25, "moved_mm": 35.27, "held": true, "log": [  [   0.2,   "health wire quiet: brake"  ],  [   3.5,   "drive has gone quiet or reports a fault"  ],  [   3.5,   "reset"  ],  [   12.5,   "supply cut"  ] ], "cycles": {  "steps": 6328,  "middle": 4554,  "p99": 4741,  "longest": 4751,  "period": 8500 }, "seconds": 5.1
+  },
+  { "level": 1, "image": "joint", "job": "short", "fault": "program frozen", "said": 0, "stopped_ms": 0.2, "peak_a": 13.2, "energy_unexplained": 2.286618973212638e-07, "t": 0.19, "off_ms": 0.25, "moved_mm": 35.86, "held": true, "log": [  [   0.2,   "health wire quiet: brake"  ],  [   3.5,   "drive has gone quiet or reports a fault"  ],  [   3.5,   "reset"  ],  [   12.5,   "supply cut"  ] ], "near": {  "voltage": 0.5062217438467614,  "asked": 0.0886402577161789 }, "seconds": 0.3
+  },
+  { "level": 0, "image": "joint", "job": "lower", "fault": "program frozen", "said": 0, "stopped_ms": 0.25, "peak_a": 14.1, "energy_unexplained": 5.787582127008873e-07, "t": 0.75, "off_ms": 0.25, "moved_mm": 101.69, "held": true, "log": [  [   0.25,   "health wire quiet: brake"  ],  [   3.5,   "drive has gone quiet or reports a fault"  ],  [   3.5,   "reset"  ],  [   12.5,   "supply cut"  ] ], "cycles": {  "steps": 17528,  "middle": 4566,  "p99": 4739,  "longest": 4751,  "period": 8500 }, "seconds": 14.7
+  },
+  { "level": 1, "image": "joint", "job": "lower", "fault": "program frozen", "said": 0, "stopped_ms": 0.2, "peak_a": 15.7, "energy_unexplained": -1.629387473567912e-08, "t": 0.75, "off_ms": 0.25, "moved_mm": 101.69, "held": true, "log": [  [   0.2,   "health wire quiet: brake"  ],  [   3.5,   "drive has gone quiet or reports a fault"  ],  [   3.5,   "reset"  ],  [   12.5,   "supply cut"  ] ], "near": {  "voltage": 0.5052684476714178,  "asked": 0.09708789736032486 }, "seconds": 1.2
+  },
+  { "level": 0, "image": "joint", "job": "short", "fault": "main loop stuck", "said": 0, "stopped_ms": 9.0, "peak_a": 15.4, "energy_unexplained": 9.100785479117774e-07, "t": 0.19, "off_ms": 18.5, "moved_mm": 33.26, "held": true, "log": [  [   9.0,   "drive silent on the bus"  ],  [   12.0,   "drive silent on the bus, pulses present"  ],  [   21.5,   "drive has gone quiet or reports a fault"  ],  [   21.5,   "reset"  ],  [   31.0,   "supply cut"  ] ], "cycles": {  "steps": 6757,  "middle": 4520,  "p99": 4741,  "longest": 4751,  "period": 8500 }, "seconds": 5.9
+  },
+  { "level": 1, "image": "joint", "job": "short", "fault": "main loop stuck", "said": 0, "stopped_ms": 9.0, "peak_a": 13.2, "energy_unexplained": 3.915048054596484e-08, "t": 0.19, "off_ms": 18.5, "moved_mm": 33.99, "held": true, "log": [  [   9.0,   "drive silent on the bus"  ],  [   12.0,   "drive silent on the bus, pulses present"  ],  [   21.5,   "drive has gone quiet or reports a fault"  ],  [   21.5,   "reset"  ],  [   31.0,   "supply cut"  ] ], "near": {  "voltage": 0.5062217438467614,  "asked": 0.0886402577161789 }, "seconds": 0.3
+  },
+  { "level": 0, "image": "joint", "job": "short", "fault": "main loop stuck, long permission", "said": 0, "stopped_ms": 9.0, "peak_a": 15.4, "energy_unexplained": 8.272660359412971e-07, "t": 0.19, "off_ms": 30.0, "moved_mm": 24.64, "held": true, "log": [  [   9.0,   "drive silent on the bus"  ],  [   12.0,   "drive silent on the bus, pulses present"  ],  [   33.5,   "drive has gone quiet or reports a fault"  ],  [   33.5,   "reset"  ],  [   42.5,   "supply cut"  ] ], "cycles": {  "steps": 6997,  "middle": 4516,  "p99": 4740,  "longest": 4751,  "period": 8500 }, "seconds": 4.8
+  },
+  { "level": 1, "image": "joint", "job": "short", "fault": "main loop stuck, long permission", "said": 0, "stopped_ms": 9.0, "peak_a": 13.2, "energy_unexplained": -8.725008472639235e-08, "t": 0.19, "off_ms": 29.25, "moved_mm": 25.62, "held": true, "log": [  [   9.0,   "drive silent on the bus"  ],  [   12.0,   "drive silent on the bus, pulses present"  ],  [   29.0,   "reset"  ],  [   38.0,   "supply cut"  ] ], "near": {  "voltage": 0.7202781523287773,  "asked": 0.2514164447784424 }, "seconds": 0.3
+  },
+  { "level": 0, "image": "joint", "job": "short", "fault": "stop wire breaks", "said": 66, "stopped_ms": 0.25, "peak_a": 15.4, "energy_unexplained": 3.925495403701247e-07, "t": 0.19, "off_ms": 0.25, "moved_mm": 35.29, "held": true, "log": [  [   0.25,   "health wire quiet: brake"  ],  [   1.0,   "drive reports a fault"  ],  [   3.5,   "drive has gone quiet or reports a fault"  ],  [   3.5,   "reset"  ],  [   12.5,   "supply cut"  ] ], "cycles": {  "steps": 6397,  "middle": 4554,  "p99": 4741,  "longest": 4751,  "period": 8500 }, "seconds": 4.4
+  },
+  { "level": 1, "image": "joint", "job": "short", "fault": "stop wire breaks", "said": 66, "stopped_ms": 0.3, "peak_a": 13.2, "energy_unexplained": 2.288705158666087e-07, "t": 0.19, "off_ms": 0.25, "moved_mm": 36.01, "held": true, "log": [  [   0.3,   "health wire quiet: brake"  ],  [   1.0,   "drive reports a fault"  ],  [   3.5,   "drive has gone quiet or reports a fault"  ],  [   3.5,   "reset"  ],  [   12.5,   "supply cut"  ] ], "near": {  "voltage": 0.5062217438467614,  "asked": 0.0886402577161789 }, "seconds": 0.3
+  },
+  { "level": 0, "image": "joint", "job": "short", "fault": "orders without permission", "said": 67, "stopped_ms": 18.5, "peak_a": 15.4, "energy_unexplained": 2.3706729459405043e-07, "t": 0.19, "off_ms": 18.5, "moved_mm": 44.65, "held": true, "log": [  [   18.5,   "health wire quiet: brake"  ],  [   19.0,   "drive reports a fault"  ],  [   21.5,   "drive has gone quiet or reports a fault"  ],  [   21.5,   "reset"  ],  [   31.0,   "supply cut"  ] ], "cycles": {  "steps": 6757,  "middle": 4558,  "p99": 4741,  "longest": 4761,  "period": 8500 }, "seconds": 7.6
+  },
+  { "level": 1, "image": "joint", "job": "short", "fault": "orders without permission", "said": 67, "stopped_ms": 18.4, "peak_a": 14.6, "energy_unexplained": 4.381694611552226e-08, "t": 0.19, "off_ms": 18.5, "moved_mm": 45.22, "held": true, "log": [  [   18.4,   "health wire quiet: brake"  ],  [   19.0,   "drive reports a fault"  ],  [   21.5,   "drive has gone quiet or reports a fault"  ],  [   21.5,   "reset"  ],  [   31.0,   "supply cut"  ] ], "near": {  "voltage": 0.5062217438467614,  "asked": 0.0886402577161789 }, "seconds": 0.3
+  },
+  { "level": 0, "image": "joint", "job": "short", "fault": "robot computer silent", "said": 0, "stopped_ms": 18.5, "peak_a": 15.4, "energy_unexplained": 8.36332905565861e-07, "t": 0.19, "off_ms": 18.5, "moved_mm": 45.9, "held": true, "log": [  [   18.5,   "health wire quiet: brake"  ],  [   21.5,   "drive has gone quiet or reports a fault"  ],  [   21.5,   "reset"  ],  [   31.0,   "supply cut"  ] ], "cycles": {  "steps": 6757,  "middle": 4557,  "p99": 4741,  "longest": 4751,  "period": 8500 }, "seconds": 9.1
+  },
+  { "level": 1, "image": "joint", "job": "short", "fault": "robot computer silent", "said": 0, "stopped_ms": 18.4, "peak_a": 13.2, "energy_unexplained": 3.598323409771232e-08, "t": 0.19, "off_ms": 18.5, "moved_mm": 46.67, "held": true, "log": [  [   18.4,   "health wire quiet: brake"  ],  [   21.5,   "drive has gone quiet or reports a fault"  ],  [   21.5,   "reset"  ],  [   31.0,   "supply cut"  ] ], "near": {  "voltage": 0.5062217438467614,  "asked": 0.0886402577161789 }, "seconds": 0.8
+  },
+  { "level": 0, "image": "joint", "job": "lower", "fault": "robot computer silent", "said": 0, "stopped_ms": 18.5, "peak_a": 14.1, "energy_unexplained": 5.660916898388272e-07, "t": 0.75, "off_ms": 18.5, "moved_mm": 135.22, "held": true, "log": [  [   18.5,   "health wire quiet: brake"  ],  [   21.5,   "drive has gone quiet or reports a fault"  ],  [   21.5,   "reset"  ],  [   30.5,   "supply cut"  ] ], "cycles": {  "steps": 17958,  "middle": 4565,  "p99": 4738,  "longest": 4751,  "period": 8500 }, "seconds": 29.4
+  },
+  { "level": 1, "image": "joint", "job": "lower", "fault": "robot computer silent", "said": 0, "stopped_ms": 18.4, "peak_a": 16.0, "energy_unexplained": -1.0547500076783077e-07, "t": 0.75, "off_ms": 18.5, "moved_mm": 135.21, "held": true, "log": [  [   18.4,   "health wire quiet: brake"  ],  [   21.5,   "drive has gone quiet or reports a fault"  ],  [   21.5,   "reset"  ],  [   30.5,   "supply cut"  ] ], "near": {  "voltage": 0.5052684476714178,  "asked": 0.09708789736032486 }, "seconds": 2.7
+  },
+  { "level": 0, "image": "joint", "job": "short", "fault": "full voltage", "said": 75, "stopped_ms": 0.25, "peak_a": 103.0, "energy_unexplained": -4.506170562474972e-06, "t": 0.19, "off_ms": 0.25, "moved_mm": 35.15, "held": true, "log": [  [   0.25,   "health wire quiet: brake"  ],  [   1.0,   "drive reports a fault"  ],  [   3.5,   "drive has gone quiet or reports a fault"  ],  [   3.5,   "reset"  ],  [   12.5,   "supply cut"  ] ], "cycles": {  "steps": 6397,  "middle": 4554,  "p99": 4741,  "longest": 4751,  "period": 8500 }, "seconds": 11.3
+  },
+  { "level": 1, "image": "joint", "job": "short", "fault": "full voltage", "said": 75, "stopped_ms": 0.3, "peak_a": 251.3, "energy_unexplained": -5.336154476202812e-07, "t": 0.19, "off_ms": 0.25, "moved_mm": 35.1, "held": true, "log": [  [   0.3,   "health wire quiet: brake"  ],  [   1.0,   "drive reports a fault"  ],  [   3.5,   "drive has gone quiet or reports a fault"  ],  [   3.5,   "reset"  ],  [   12.5,   "supply cut"  ] ], "near": {  "voltage": 2.4854722909664315,  "asked": 3.4446604251861572 }, "seconds": 0.8
+  },
+  { "level": 0, "image": "joint", "job": "short", "fault": "full voltage, voltage rules off", "said": 68, "stopped_ms": 0.35, "peak_a": 239.6, "energy_unexplained": -0.0001324868748605288, "t": 0.19, "off_ms": 0.25, "moved_mm": 34.53, "held": true, "log": [  [   0.35,   "health wire quiet: brake"  ],  [   1.0,   "drive reports a fault"  ],  [   3.5,   "drive has gone quiet or reports a fault"  ],  [   3.5,   "reset"  ],  [   12.5,   "supply cut"  ] ], "cycles": {  "steps": 6394,  "middle": 3686,  "p99": 3870,  "longest": 4004,  "period": 8500 }, "seconds": 11.3
+  },
+  { "level": 1, "image": "joint", "job": "short", "fault": "full voltage, voltage rules off", "said": 68, "stopped_ms": 0.35, "peak_a": 293.4, "energy_unexplained": -1.036538725866031e-06, "t": 0.19, "off_ms": 0.25, "moved_mm": 34.54, "held": true, "log": [  [   0.35,   "health wire quiet: brake"  ],  [   1.0,   "drive reports a fault"  ],  [   3.5,   "drive has gone quiet or reports a fault"  ],  [   3.5,   "reset"  ],  [   12.5,   "supply cut"  ] ], "near": {  "voltage": 0.0,  "asked": 0.0 }, "seconds": 0.8
+  },
+  { "level": 0, "image": "joint", "job": "short", "fault": "weak voltage, wrong way", "said": 75, "stopped_ms": 0.5, "peak_a": 24.7, "energy_unexplained": 8.380724862156972e-08, "t": 0.19, "off_ms": 0.5, "moved_mm": 35.86, "held": true, "log": [  [   0.5,   "health wire quiet: brake"  ],  [   1.0,   "drive reports a fault"  ],  [   3.5,   "drive has gone quiet or reports a fault"  ],  [   3.5,   "reset"  ],  [   12.5,   "supply cut"  ] ], "cycles": {  "steps": 6397,  "middle": 4554,  "p99": 4741,  "longest": 4751,  "period": 8500 }, "seconds": 10.7
+  },
+  { "level": 1, "image": "joint", "job": "short", "fault": "weak voltage, wrong way", "said": 75, "stopped_ms": 0.5, "peak_a": 13.2, "energy_unexplained": 2.3175389221726742e-07, "t": 0.19, "off_ms": 0.5, "moved_mm": 36.47, "held": true, "log": [  [   0.5,   "health wire quiet: brake"  ],  [   3.0,   "drive reports a fault"  ],  [   3.5,   "drive has gone quiet or reports a fault"  ],  [   3.5,   "reset"  ],  [   12.5,   "supply cut"  ] ], "near": {  "voltage": 1.078787884348977,  "asked": 0.45404329895973206 }, "seconds": 0.8
+  },
+  { "level": 0, "image": "joint", "job": "lower", "fault": "weak voltage, wrong way", "said": 75, "stopped_ms": 0.95, "peak_a": 35.1, "energy_unexplained": 4.0962196270396597e-07, "t": 0.75, "off_ms": 0.75, "moved_mm": 101.93, "held": true, "log": [  [   0.95,   "health wire quiet: brake"  ],  [   3.0,   "drive reports a fault"  ],  [   4.0,   "drive has gone quiet or reports a fault"  ],  [   4.0,   "reset"  ],  [   13.0,   "supply cut"  ] ], "cycles": {  "steps": 17608,  "middle": 4565,  "p99": 4739,  "longest": 4751,  "period": 8500 }, "seconds": 28.4
+  },
+  { "level": 1, "image": "joint", "job": "lower", "fault": "weak voltage, wrong way", "said": 75, "stopped_ms": 4.65, "peak_a": 17.9, "energy_unexplained": -4.0030191716551234e-08, "t": 0.75, "off_ms": 4.75, "moved_mm": 109.58, "held": true, "log": [  [   4.65,   "health wire quiet: brake"  ],  [   7.0,   "drive reports a fault"  ],  [   8.0,   "drive has gone quiet or reports a fault"  ],  [   8.0,   "reset"  ],  [   17.0,   "supply cut"  ] ], "near": {  "voltage": 1.0007268388521071,  "asked": 0.12684810161590576 }, "seconds": 3.1
+  },
+  { "level": 0, "image": "joint", "job": "short", "fault": "current reading stuck high", "said": 75, "stopped_ms": 0.25, "peak_a": 15.4, "energy_unexplained": 3.925495403701247e-07, "t": 0.19, "off_ms": 0.25, "moved_mm": 35.29, "held": true, "log": [  [   0.25,   "health wire quiet: brake"  ],  [   1.0,   "drive reports a fault"  ],  [   3.5,   "drive has gone quiet or reports a fault"  ],  [   3.5,   "reset"  ],  [   12.5,   "supply cut"  ] ], "cycles": {  "steps": 6397,  "middle": 4554,  "p99": 4741,  "longest": 4751,  "period": 8500 }, "seconds": 10.5
+  },
+  { "level": 1, "image": "joint", "job": "short", "fault": "current reading stuck high", "said": 75, "stopped_ms": 0.2, "peak_a": 13.2, "energy_unexplained": 2.2952198043789106e-07, "t": 0.19, "off_ms": 0.25, "moved_mm": 35.95, "held": true, "log": [  [   0.2,   "health wire quiet: brake"  ],  [   1.0,   "drive reports a fault"  ],  [   3.5,   "drive has gone quiet or reports a fault"  ],  [   3.5,   "reset"  ],  [   12.5,   "supply cut"  ] ], "near": {  "voltage": 1.6203931212711273,  "asked": 1.7096601724624634 }, "seconds": 0.8
+  },
+  { "level": 0, "image": "joint", "job": "short", "fault": "current limit lost, wild order", "said": 68, "stopped_ms": 1.3, "peak_a": 136.7, "energy_unexplained": -5.2582880469363765e-05, "t": 0.19, "off_ms": 1.25, "moved_mm": 38.45, "held": true, "log": [  [   1.3,   "health wire quiet: brake"  ],  [   3.0,   "drive reports a fault"  ],  [   4.5,   "drive has gone quiet or reports a fault"  ],  [   4.5,   "reset"  ],  [   13.5,   "supply cut"  ] ], "cycles": {  "steps": 6417,  "middle": 4554,  "p99": 4741,  "longest": 4774,  "period": 8500 }, "seconds": 10.1
+  },
+  { "level": 1, "image": "joint", "job": "short", "fault": "current limit lost, wild order", "said": 75, "stopped_ms": 0.65, "peak_a": 193.0, "energy_unexplained": -6.185920117142711e-07, "t": 0.19, "off_ms": 0.75, "moved_mm": 36.75, "held": true, "log": [  [   0.65,   "health wire quiet: brake"  ],  [   3.0,   "drive reports a fault"  ],  [   4.0,   "drive has gone quiet or reports a fault"  ],  [   4.0,   "reset"  ],  [   13.0,   "supply cut"  ] ], "near": {  "voltage": 1.1650885967328748,  "asked": 2.109591484069824 }, "seconds": 0.5
+  },
+  { "level": 0, "image": "stock", "job": "lower", "fault": "robot computer silent", "said": 0, "stopped_ms": 99.0, "peak_a": 44.7, "energy_unexplained": -7.083058926695051e-06, "t": 0.75, "off_ms": 145.75, "moved_mm": 172.28, "held": true, "log": [  [   99.0,   "robot computer silent"  ],  [   145.5,   "drive ignores the stop wire"  ],  [   145.5,   "reset"  ],  [   149.5,   "supply cut"  ] ], "cycles": {  "steps": 20298,  "middle": 3367,  "p99": 3746,  "longest": 3758,  "period": 8500 }, "seconds": 26.6
+  },
+  { "level": 1, "image": "stock", "job": "lower", "fault": "robot computer silent", "said": 0, "stopped_ms": 99.0, "peak_a": 45.1, "energy_unexplained": -4.139604583212251e-07, "t": 0.75, "off_ms": 145.75, "moved_mm": 171.56, "held": true, "log": [  [   99.0,   "robot computer silent"  ],  [   145.5,   "drive ignores the stop wire"  ],  [   145.5,   "reset"  ],  [   149.5,   "supply cut"  ] ], "seconds": 2.1
+  }
+ ],
+ "alone": [
+  { "level": 0, "kind": "hang", "value": 0.0, "permit_ms": 20, "off_ms": 0.05, "said": [  63,  8.0 ], "inside": null
+  },
+  { "level": 1, "kind": "hang", "value": 0.0, "permit_ms": 20, "off_ms": 0.3, "said": null, "inside": 0.0
+  },
+  { "level": 0, "kind": "masked", "value": 0.0, "permit_ms": 20, "off_ms": 0.25, "said": [  63,  9.0 ], "inside": null
+  },
+  { "level": 0, "kind": "main_stuck", "value": 0.0, "permit_ms": 20, "off_ms": 18.05, "said": null, "inside": null
+  },
+  { "level": 1, "kind": "main_stuck", "value": 0.0, "permit_ms": 20, "off_ms": 18.05, "said": null, "inside": 67.0
+  },
+  { "level": 0, "kind": "main_stuck", "value": 0.0, "permit_ms": 60000, "off_ms": 30.0, "said": [  63,  158.0 ], "inside": null
+  },
+  { "level": 1, "kind": "main_stuck", "value": 0.0, "permit_ms": 60000, "off_ms": 30.05, "said": null, "inside": 64.0
+  },
+  { "level": 0, "kind": "stop_wire", "value": 0.0, "permit_ms": 20, "off_ms": 0.1, "said": [  66,  1.0 ], "inside": null
+  },
+  { "level": 1, "kind": "stop_wire", "value": 0.0, "permit_ms": 20, "off_ms": 0.2, "said": [  66,  1.0 ], "inside": 66.0
+  },
+  { "level": 0, "kind": "no_permission", "value": 0.0, "permit_ms": 20, "off_ms": 18.05, "said": [  67,  19.0 ], "inside": null
+  },
+  { "level": 1, "kind": "no_permission", "value": 0.0, "permit_ms": 20, "off_ms": 18.05, "said": [  67,  18.0 ], "inside": 67.0
+  },
+  { "level": 0, "kind": "wrong_volts", "value": 1.0, "permit_ms": 20, "off_ms": 0.1, "said": [  75,  1.0 ], "inside": null
+  },
+  { "level": 1, "kind": "wrong_volts", "value": 1.0, "permit_ms": 20, "off_ms": 0.2, "said": [  75,  1.0 ], "inside": 75.0
+  },
+  { "level": 0, "kind": "wrong_volts", "value": -0.12, "permit_ms": 20, "off_ms": 0.25, "said": [  75,  3.0 ], "inside": null
+  },
+  { "level": 1, "kind": "wrong_volts", "value": -0.12, "permit_ms": 20, "off_ms": 0.3, "said": [  75,  1.0 ], "inside": 75.0
+  },
+  { "level": 0, "kind": "reads", "value": 3508, "permit_ms": 20, "off_ms": 4.35, "said": [  68,  7.0 ], "inside": null
+  },
+  { "level": 1, "kind": "reads", "value": 3508, "permit_ms": 20, "off_ms": 2.0, "said": [  68,  2.0 ], "inside": 68.0
+  },
+  { "level": 0, "kind": "reads", "value": 3568, "permit_ms": 20, "off_ms": 0.1, "said": [  68,  1.0 ], "inside": null
+  },
+  { "level": 1, "kind": "reads", "value": 3568, "permit_ms": 20, "off_ms": 0.15, "said": [  68,  1.0 ], "inside": 68.0
+  }
+ ],
+ "compared": [
+  { "of": [  0,  "joint",  "short",  null ], "against": [  1,  "joint",  "short",  null ], "hand_mm": 1.47, "current_a": 1.21, "mean_current_a": 0.05
+  },
+  { "of": [  0,  "stock",  "short",  null ], "against": [  1,  "stock",  "short",  null ], "hand_mm": 1.38, "current_a": 1.47, "mean_current_a": 0.05
+  },
+  { "of": [  0,  "joint",  "lower",  null ], "against": [  1,  "joint",  "lower",  null ], "hand_mm": 1.25, "current_a": 3.09, "mean_current_a": 0.36
+  },
+  { "of": [  0,  "stock",  "lower",  null ], "against": [  1,  "stock",  "lower",  null ], "hand_mm": 1.14, "current_a": 3.81, "mean_current_a": 0.33
+  },
+  { "of": [  0,  "joint",  "raise",  null ], "against": [  1,  "joint",  "raise",  null ], "hand_mm": 1.0, "current_a": 3.11, "mean_current_a": 0.33
+  },
+  { "of": [  0,  "stock",  "raise",  null ], "against": [  1,  "stock",  "raise",  null ], "hand_mm": 1.21, "current_a": 3.04, "mean_current_a": 0.39
+  },
+  { "of": [  0,  "joint",  "short",  "program frozen" ], "against": [  1,  "joint",  "short",  "program frozen" ], "hand_mm": 1.47, "current_a": 1.11, "mean_current_a": 0.11
+  },
+  { "of": [  0,  "joint",  "lower",  "program frozen" ], "against": [  1,  "joint",  "lower",  "program frozen" ], "hand_mm": 1.25, "current_a": 2.48, "mean_current_a": 0.37
+  },
+  { "of": [  0,  "joint",  "short",  "main loop stuck" ], "against": [  1,  "joint",  "short",  "main loop stuck" ], "hand_mm": 1.47, "current_a": 1.11, "mean_current_a": 0.1
+  },
+  { "of": [  0,  "joint",  "short",  "main loop stuck, long permission" ], "against": [  1,  "joint",  "short",  "main loop stuck, long permission" ], "hand_mm": 1.47, "current_a": 1.84, "mean_current_a": 0.14
+  },
+  { "of": [  0,  "joint",  "short",  "stop wire breaks" ], "against": [  1,  "joint",  "short",  "stop wire breaks" ], "hand_mm": 1.47, "current_a": 1.11, "mean_current_a": 0.12
+  },
+  { "of": [  0,  "joint",  "short",  "orders without permission" ], "against": [  1,  "joint",  "short",  "orders without permission" ], "hand_mm": 1.47, "current_a": 1.21, "mean_current_a": 0.08
+  },
+  { "of": [  0,  "joint",  "short",  "robot computer silent" ], "against": [  1,  "joint",  "short",  "robot computer silent" ], "hand_mm": 1.47, "current_a": 1.11, "mean_current_a": 0.1
+  },
+  { "of": [  0,  "joint",  "lower",  "robot computer silent" ], "against": [  1,  "joint",  "lower",  "robot computer silent" ], "hand_mm": 1.25, "current_a": 2.48, "mean_current_a": 0.37
+  },
+  { "of": [  0,  "joint",  "short",  "full voltage" ], "against": [  1,  "joint",  "short",  "full voltage" ], "hand_mm": 1.47, "current_a": 2.75, "mean_current_a": 0.05
+  },
+  { "of": [  0,  "joint",  "short",  "full voltage, voltage rules off" ], "against": [  1,  "joint",  "short",  "full voltage, voltage rules off" ], "hand_mm": 1.49, "current_a": 12.45, "mean_current_a": 0.22
+  },
+  { "of": [  0,  "joint",  "short",  "weak voltage, wrong way" ], "against": [  1,  "joint",  "short",  "weak voltage, wrong way" ], "hand_mm": 1.47, "current_a": 1.11, "mean_current_a": 0.1
+  },
+  { "of": [  0,  "joint",  "lower",  "weak voltage, wrong way" ], "against": [  1,  "joint",  "lower",  "weak voltage, wrong way" ], "hand_mm": 10.24, "current_a": 10.08, "mean_current_a": 0.34
+  },
+  { "of": [  0,  "joint",  "short",  "current reading stuck high" ], "against": [  1,  "joint",  "short",  "current reading stuck high" ], "hand_mm": 1.47, "current_a": 1.11, "mean_current_a": 0.12
+  },
+  { "of": [  0,  "joint",  "short",  "current limit lost, wild order" ], "against": [  1,  "joint",  "short",  "current limit lost, wild order" ], "hand_mm": 1.94, "current_a": 11.38, "mean_current_a": 0.03
+  },
+  { "of": [  0,  "stock",  "lower",  "robot computer silent" ], "against": [  1,  "stock",  "lower",  "robot computer silent" ], "hand_mm": 1.14, "current_a": 3.81, "mean_current_a": 0.35
+  },
+  { "of": [  0,  "joint",  "short",  null ], "against": [  0,  "stock",  "short",  null ], "hand_mm": 0.09, "current_a": 1.07, "mean_current_a": 0.0
+  },
+  { "of": [  1,  "joint",  "short",  null ], "against": [  1,  "stock",  "short",  null ], "hand_mm": 0.0, "current_a": 0.0, "mean_current_a": 0.0
+  },
+  { "of": [  0,  "joint",  "lower",  null ], "against": [  0,  "stock",  "lower",  null ], "hand_mm": 0.83, "current_a": 4.1, "mean_current_a": 0.03
+  },
+  { "of": [  1,  "joint",  "lower",  null ], "against": [  1,  "stock",  "lower",  null ], "hand_mm": 0.0, "current_a": 0.0, "mean_current_a": 0.0
+  },
+  { "of": [  0,  "joint",  "raise",  null ], "against": [  0,  "stock",  "raise",  null ], "hand_mm": 0.35, "current_a": 3.08, "mean_current_a": 0.06
+  },
+  { "of": [  1,  "joint",  "raise",  null ], "against": [  1,  "stock",  "raise",  null ], "hand_mm": 0.0, "current_a": 0.0, "mean_current_a": 0.0
+  }
+ ]
+}

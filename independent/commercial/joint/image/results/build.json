@@ -1,0 +1,80 @@
+{
+ "command": "python3 -B -m independent.commercial.joint.image.build",
+ "label": "development build with the maker's compiler flags, not the maker's official build",
+ "combine": {
+  "0002-health-wire.patch": 1,
+  "0003-stop-input.patch": 1,
+  "0004-current-check.patch": 6,
+  "0006-asked-and-voltage.patch": 5
+ },
+ "chip": {
+  "sha256": "eb0a278feec8be3540f11fcb5f146437ff330e2197e072686130c30d3bab372e",
+  "program": 293760,
+  "fast_memory": 31296,
+  "fast_memory_left": 1472,
+  "compiled": [
+   "bldc_servo",
+   "board_debug",
+   "error",
+   "moteus",
+   "moteus_controller",
+   "moteus_hw"
+  ],
+  "patches": [
+   "image/joint.patch bc70aa1fe742"
+  ],
+  "g_ext_watchdog": 536871496,
+  "bank1_left": 6704,
+  "control_interrupt_reaches_bank2": []
+ },
+ "clashes": {
+  "fault_numbers_twice": [],
+  "registers": {
+   "write": [
+    "0x180"
+   ],
+   "read": [
+    "0x180",
+    "0x181",
+    "0x182",
+    "0x1e0"
+   ]
+  },
+  "registers_twice": {
+   "write": [],
+   "read": []
+  },
+  "settings_groups": [
+   "can",
+   "clock",
+   "drv8323_conf",
+   "ext_asked",
+   "ext_current",
+   "ext_reflex",
+   "ext_wire",
+   "id",
+   "motor",
+   "motor_position",
+   "servo",
+   "servopos",
+   "uuid"
+  ]
+ },
+ "host": {
+  "n1": "4a3a8d29b6fbd7427d06bb2ff319d99142c826c521cd0b8098c171116118ea22",
+  "x1": "d9c99a88b2a876da8f0701f3b9e8629b537eb0396ea5c3e31ed02ef0bbee477b"
+ },
+ "order": [
+  "studies/image/patches/0001-watchdog.patch",
+  "studies/image/patches/0002-counter.patch",
+  "studies/image/patches/0003-reflex.patch",
+  "studies/faultwire/patches/0002-health-wire.patch",
+  "studies/faultwire/patches/0003-stop-input.patch",
+  "studies/patchreview/patches/0101-wire-pins.patch",
+  "studies/patchreview/patches/0102-permission-latch.patch",
+  "studies/patchreview/patches/0104-guards.patch",
+  "studies/currentcheck/patches/0004-current-check.patch",
+  "studies/weakout/patches/0006-asked-and-voltage.patch",
+  "joint/image/patches/0007-room-for-a-hot-winding.patch"
+ ]
+}
