@@ -1,0 +1,17 @@
+# How much can an alarm tell us about a falling object?
+
+**Test whether the two fingertips can estimate vertical motion before anything else moves.** [A wrist that begins correcting at 24 ms](BOUNCE.md) was slower than the falling load. A requested increase in grip proves nothing about actual support. A local recorder can retain the missing impulse and expose a reason for failure without using another position sensor. This is a diagnostic experiment only.
+
+## Predict speed from the missing force
+
+Use the sum of upward shear at 1 kHz. Estimate the weight from the 40 packets ending eight packets before an alarm. Assume a stationary object at that point and no vertical force other than gravity and fingertip traction. Compare the ordinary last reading of every interval with a separate channel reporting the mean of that interval. Keep the original alarm, latency, alignment and noise sequence. Assume the additional channel can report the mean with the same readout noise. Never pass the hidden mass or vertical motion into either estimator.
+
+Integrate acceleration equal to gravity times (shear / estimated weight − 1). Use upward positive. Estimate speed and change in height as of the last completed sample. The information is already 1 ms old. Compare an additional extrapolation to the present by repeating that acceleration once. Neither reading directly measures slip. A flexible surface can carry a changing load without sliding.
+
+Declare a fast descent below −15 mm/s, faster than the proposed stage. Compare the simple estimate to a guarded warning that subtracts confidence for a weight error of 8 mN, a 3 mN systematic force error per sample, 35 mN times the square root of elapsed samples of total impulse error in mN·ms, and 1 mm/s initial motion. These are provisional statistical allowances for this simulator. They are not deterministic bounds. Compare estimates against actual motion at 8, 14 and 22 ms after the alarm and keep changes in speed and displacement separate. Reject invalid, late, missing or preempted data. No estimate grants motion or disables protection.
+
+## Keep the test independent
+
+- Use six new E1 confirmation draws with index 19200 plus page and task run 32107. Use the first 24 objects in each without selection. Also include up to twelve more objects per page requiring over 4.55 N static and 6.1–6.8 N per side while sliding, in order from the remaining 96. Preserve commissioning failures, non-events and missed detections. Do not inflate ordinary frequency with the extra objects.
+- Test the original controller and fixed fingers on the support axis with the hidden loss of friction and a matched unchanged grasp. Keep the expensive reference's successful supplemental cases as a separate historical explanation. Do not use them for design selection. Report incorrect and missed warnings, actual error and whether the known velocity was inside the estimated band.
+- On the first challenge page use the same extra criteria. Inject a gain error, drift, sensor bias, a cable force, a moving wrist or an additional force on the object. Exercise both declared invalid data and plausible undetected errors. Preserve counterexamples. Test direct integration with the actual object mass and true interval averages only in the evaluator. If floor support acts or another force intervenes the two tips alone cannot close the force balance. No release decision can depend on this method.
