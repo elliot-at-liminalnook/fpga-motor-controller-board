@@ -1,0 +1,12 @@
+{
+  "observed_utc": "2026-12-22",
+  "sources": {
+    "cheetah": {
+      "id": "cheetah",
+      "locator": "Wensing et al., IEEE Transactions on Robotics (2017), doi:10.1109/TRO.2016.2640183, pp.4–6,9, effective inertia at impact, rotor inertia 3.0279e-4 kg m² and 5.8:1 example only",
+      "sha256": "839c9d00d293c638494e612e9e4e88d4c704a636a171a0804f59be575ebdf3f4",
+      "type": "pdf",
+      "url": "https://www.mit.edu/~pwensing/Papers/Wensing_et_al-2017-TRO.pdf"
+    }
+  }
+}
