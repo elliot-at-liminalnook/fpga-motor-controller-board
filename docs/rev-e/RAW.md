@@ -31,7 +31,7 @@ The fresh group uses four device lots, 7800 through 7803, and [432 matched histo
 - The new check found 128 of the 138 in range and all 16 outside it. The shortest head start among detections in range was six periods. Every missed hazard froze both readings. The earlier monitor caught all ten through other observations, and already detected all 154 by the hazard period in this group. The strongest additional benefit remains the two earlier M83 cases.
 - The listener missed all 48 failures at standstill and very slow motion. The isolated [pin tests](../../reve/evidence/listener-pins.csv) also preserved a pair of stuck readings and plausible cycling values. No electronic check here proves that a sensor mount physically follows the joint.
 
-## Integrity detects damage, not the accuracy of the angle
+## A valid integrity check can accompany the wrong angle
 
 [Raw fault trials](../../reve/evidence/tap-modes.csv) include 72 single bit changes. All were refused. Flipping two bits at one test angle got through on 42/120 AMT12 combinations and 56/120 AMT14 combinations. None of 780 two-bit changes passed for OA1 with its cyclic redundancy check. These are deterministic combinations at specific payloads, not field error rates.
 

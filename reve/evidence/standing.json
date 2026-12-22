@@ -1,0 +1,41 @@
+{
+  "baseline": "a16aeba982c757b4c649875311ef08153294c5ba",
+  "inputs": {
+    "docs/rev-e/STANDING-TEST.md": "d41a87025efb5927526e141caf5090644ea9eeac5f2f68be6a3af10d4ea17b84",
+    "revc/messages.py": "96b0b49dd29c276f53e7864dbd5cbb040dbc587cd973513b0005750770c38747",
+    "revc/network/route.hpp": "86022b2b281cc6f19f65e30b1c2f17f31c29b4b403d16ec077fb79c2183b8db7",
+    "reve/controller/standing.h": "7242c254419111bfc21122c93bb283ad092be43ea0117e9056c4b3557b0b640d",
+    "reve/lab/coast_compare.py": "8b4c21a44b6e5b837e535f22639ea8b995b81b389f18f7895a7d77a74eef354e",
+    "reve/lab/cohort.py": "ab51de360d624ca16fdd92b45177cb499a31b19ec059e2e0a5970eb012f94179",
+    "reve/lab/records.py": "813b8f5d267c87316b7493c6b4b634cb1a2608b6d07c06f5ec6374179a135a18",
+    "reve/lab/standing.c": "22c7373bba9766a5ed7b17c79996b3f4d32546b61a00daab7038e799d6feea1c",
+    "reve/lab/standing.py": "6efdbcdf1d248eb1564e6b0cd9ea6ee3dfdd6633a563e895187f3bbfcbc5c237",
+    "reve/reference/contract.json": "0ad5c0de1515498ffd78f25226f82ca21d9b455d93ae0e089bb80f8207d42d02"
+  },
+  "outputs": {
+    "reve/evidence/standing-votes.csv": "6e80e4605ae2081a2a2d48285e71db044c708aa3e4d5c0cafdf0f442ff3ca05b"
+  },
+  "python": "3.14.10",
+  "results": {
+    "cases": 652,
+    "compilation": {
+      "binary_sha256": "8aac907d6fbf40394b424b5fa4a2ad1aa291dac7d3a0315c5b415c1f5ace1287",
+      "compiler": "16.2.1",
+      "flags": [
+        "-std=c17",
+        "-O3",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-Wshadow",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-fPIC",
+        "-shared"
+      ]
+    },
+    "decisions": 52081,
+    "packet": 48
+  }
+}

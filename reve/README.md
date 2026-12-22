@@ -547,3 +547,12 @@ python3 -Bm reve.lab.listener
 python3 -Bm reve.lab.listener_edges
 python3 -Bm unittest reve.tests.test_listener'
 ```
+
+## Check expiry before applying a renewal
+
+[Standing behavior](../docs/rev-e/STANDING.md) uses a separate receiver for fixed, time-bounded balance authority. The source and tests below work without a mechanical model.
+
+```sh
+python3 -Bm reve.lab.standing
+python3 -Bm unittest reve.tests.test_standing
+```

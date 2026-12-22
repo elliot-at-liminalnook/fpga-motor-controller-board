@@ -1,0 +1,19 @@
+{
+  "observed_utc": "2026-12-22",
+  "sources": {
+    "eimu": {
+      "id": "eimu",
+      "locator": "STMicroelectronics LSM6DSO32X DS13607 Rev 1 pp.10–11. Gyro and accelerometer scale, high performance noise density, output rates. Latency and mounting error not specified here.",
+      "sha256": "45325a3fe164a8aad0144bf109eaa452efd395fd158218c361015d06119f33bc",
+      "type": "pdf",
+      "url": "https://www.st.com/resource/en/datasheet/lsm6dso32x.pdf"
+    },
+    "epole": {
+      "id": "epole",
+      "locator": "Keller, Schilliger and Schnider, ETH Zürich, Two-Wheeled Balancing Robot §3.2 equations 18–20, printed p.7 (PDF p.9). Use straight motion, retain reaction torque.",
+      "sha256": "c2ccad798a24f35ed350453b67a854c2d2ed45a71939f643210ce962d6422e9e",
+      "type": "pdf",
+      "url": "https://ethz.ch/content/dam/ethz/special-interest/mavt/dynamic-systems-n-control/idsc-dam/Lectures/Control-Lab/SigiStudent.pdf"
+    }
+  }
+}
