@@ -1,0 +1,10 @@
+# Can the original two-millisecond observer check its own messages?
+
+**Give the FPGA an independent copy of the actual 48-byte standing renewal.** A fast motor processor cannot be the sole authority for its own permission. Keep all previous electrical, deadline, reset, rearm and sensor vetoes. This experiment covers the [fixed behavior](STANDING.md) with a two millisecond deadline. No new privilege or control law. A correct authorization still needs a separate check on the actual physical response.
+
+## Criteria before selecting a solution
+
+- Establish identity, allowed behavior, first target and time through a trusted independent installation path. Use exact agreement on the programmed axis, profile, session, type, mode, sequence, time, zero override and check bits. A gateway may forward an untrusted packet. Neither a replay nor a held or spurious request line may keep a running vote alive.
+- Check on an independent clock. Allow 48 motors and full [diagnostic reservations](REGIONS.md). Start a read after the latest selected receipt. Finish by 945 µs and count the fixed transaction, checking, crossing and wire assumptions. The previous authority can continue at most to its original cutoff. Missing qualification must withdraw earlier. No automatic recovery.
+- Compare nominal function, exhaustive single-bit corruption, coherently changed valid frames, missing and repeated packets, failed input lanes, permission withdrawal, discontinuities, variable-rate clocks and a common wrong source. Retain failures, including a lying but formally valid source. Test the actual serial logic alongside the paced voter. Estimate the added FPGA resources and compare against a separate software checker. Recheck isolation and digital deadlines.
+- Separate timing permission from authenticated communication, independent power and clock evidence, measured physical response, actual gate withdrawal and mechanical support. Identify the logic's trusted inputs. No change to any current release hold.
