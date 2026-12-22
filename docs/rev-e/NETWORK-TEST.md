@@ -1,0 +1,7 @@
+# Replace the ideal pulse damper with real candidates
+
+**Test a reproducible damping budget before recommending the driver.** A 1 nF, 1.5 Ω ideal branch helped in the [separate return-path experiment](RETURN-PATH-TEST.md). Investigate a 100 V KEMET C0805C102J1GACTU and an additional Vishay CRCW25122R00JNEGHP per switch, using the same part number as the inlet. Price assembly and the full resistor order. Do not extrapolate repetitive pulse limits from one nominal power rating.
+
+1. Start with no added inductance. Reproduce the 30 cases for the original ideal branch. Check energy and peak current independently from both ends of the new branch. Change to 2 Ω and add estimated series inductance including the component and its wiring. Vary the operating point to include 42, 47 and 55 V. Test both directions and a nearly unloaded leg.
+2. Change resistance ±7% (5% plus illustrative temperature) and capacitance ±5%. Challenge 0.5–5 nH extra inductance, 0.8–3 nH main loops, 0.05–0.23 nH common, 8 ns adverse driver mismatch, contrasting drive strengths, temperature and pad loading. Keep previous electrical and numerical limits. Require ≤100 V across the added capacitor as a necessary condition. Keep pulsed ratings and absolute maxima separate.
+3. Cross-check selected trials in both solvers with a finer time step. Preserve warnings, failure cases, charging peak, pulse width and per-resistor loss. Verify constant-current loss calculations with independent integration over the two physical edges.

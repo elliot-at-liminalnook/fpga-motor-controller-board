@@ -1,0 +1,33 @@
+{
+  "observed_utc": "2026-12-22",
+  "sources": {
+    "edk2544692": {
+      "id": "edk2544692",
+      "locator": "Murata Electronics GRM2165C2A102JA01D indexed USA 3 months ago 11124 and $0.0356 at 100. Prequalify separately",
+      "sha256": null,
+      "type": "web",
+      "url": "https://www.digikey.com/en/products/detail/murata-electronics/GRM2165C2A102JA01D/2544692"
+    },
+    "ejlc162289": {
+      "id": "ejlc162289",
+      "locator": "Murata Electronics | GRM2165C2A102JA01D | price absent on parts page",
+      "sha256": "7b14c6c973681dbd760097ae59fbac115aac0b9b0b7e3be342a2cf6a62c6e8cc",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/C162289"
+    },
+    "ejlc2167273": {
+      "id": "ejlc2167273",
+      "locator": "KEMET | C0805C102J1GACTU | assembly quantity tiers",
+      "sha256": "49988b629f5f5d5775336b121728e3352e9a7aa6c31c0b1dbb645d15f0d8b92a",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/C2167273"
+    },
+    "escg": {
+      "id": "escg",
+      "locator": "Yageo KEMET C0805C102J1GACTU p.1 1 nF ±5% 100 V C0G 0805. Pulse behavior unverified",
+      "sha256": "1a0492ee587f170796c8e345b7c94980e7e27adda5cb566d7c31afacfef70504",
+      "type": "pdf",
+      "url": "https://search.kemet.com/component-documentation/download/specsheet/C0805C102J1GAC7800"
+    }
+  }
+}
