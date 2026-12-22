@@ -1,0 +1,911 @@
+{
+"made": {
+"label": "the maker's control source with our repaired additions executed on this computer, the same files as the chip image; 200 us guard, reset lead, motor, bridge and gear: our model",
+"drive": "image",
+"stream": "development",
+"machines": 1,
+"healthy_machines": 0,
+"only": "program",
+"files": "de0acc9ba738",
+"command": "independent/commercial/bin/heavy python3 -B -m independent.commercial.joint.cases.report --drive image --machines 1 --healthy 0 --only program --jobs 3 --out image-development-program",
+"made_utc": "2026-12-22 20:18",
+"seconds": 14
+},
+"faults": [
+{
+"case": "wrong voltage that the program believes",
+"group": "voltage",
+"machine": 0,
+"job": "knock while lifting",
+"state": "as built",
+"t": 0.4411,
+"values": [
+0.1324
+],
+"speed": -0.0004,
+"phase": "still",
+"outcome": "not tested",
+"why": "'level 1 cannot do volts_believed with this library'"
+},
+{
+"case": "drive program frozen",
+"group": "program",
+"machine": 0,
+"job": "knock while lifting",
+"state": "as built",
+"t": 0.4411,
+"values": [
+0.0
+],
+"speed": -0.0004,
+"phase": "still",
+"outcome": "stopped",
+"first": "health timer",
+"first_text": "health wire quiet: brake",
+"noticed_ms": 0.119,
+"acts": [
+[
+0.119,
+"health timer",
+"health wire quiet: brake"
+],
+[
+0.419,
+"drive watchdog",
+"outputs off"
+],
+[
+3.419,
+"watcher",
+"drive has gone quiet or reports a fault"
+],
+[
+3.419,
+"watcher",
+"reset"
+],
+[
+13.919,
+"branch board",
+"supply cut"
+]
+],
+"past_plan_mm": 16.6371,
+"moved_mm": 16.6371,
+"beyond_healthy_mm": 9.5893,
+"off_path_mm": 321.3307,
+"held": 1.0,
+"push_ended_ms": 0.419,
+"brake_grips_ms": 28.919,
+"peak_v": 33.0472,
+"peak_a": 13.0009,
+"recorded_before_ms": 441.081,
+"seconds": 0.891
+},
+{
+"case": "program frozen at full voltage",
+"group": "program",
+"machine": 0,
+"job": "knock while lifting",
+"state": "as built",
+"t": 0.4411,
+"values": [
+-1.0
+],
+"speed": -0.0004,
+"phase": "still",
+"outcome": "stopped",
+"first": "health timer",
+"first_text": "health wire quiet: brake",
+"noticed_ms": 0.119,
+"acts": [
+[
+0.119,
+"health timer",
+"health wire quiet: brake"
+],
+[
+0.419,
+"branch board",
+"short circuit trip"
+],
+[
+0.419,
+"drive watchdog",
+"outputs off"
+],
+[
+3.419,
+"watcher",
+"drive has gone quiet or reports a fault"
+],
+[
+3.419,
+"watcher",
+"reset"
+],
+[
+12.919,
+"branch board",
+"supply cut"
+]
+],
+"past_plan_mm": 17.2227,
+"moved_mm": 17.2227,
+"beyond_healthy_mm": 10.1748,
+"off_path_mm": 321.5391,
+"held": 1.0,
+"push_ended_ms": 0.419,
+"brake_grips_ms": 28.919,
+"peak_v": 34.5231,
+"peak_a": 245.0993,
+"recorded_before_ms": 441.081,
+"seconds": 0.891
+},
+{
+"case": "drive clock stopped",
+"group": "program",
+"machine": 0,
+"job": "knock while lifting",
+"state": "as built",
+"t": 0.4411,
+"values": [
+0.0
+],
+"speed": -0.0004,
+"phase": "still",
+"outcome": "stopped",
+"first": "health timer",
+"first_text": "health wire quiet: brake",
+"noticed_ms": 0.119,
+"acts": [
+[
+0.119,
+"health timer",
+"health wire quiet: brake"
+],
+[
+1.169,
+"drive watchdog",
+"outputs off"
+],
+[
+3.419,
+"watcher",
+"drive has gone quiet or reports a fault"
+],
+[
+3.419,
+"watcher",
+"reset"
+],
+[
+13.919,
+"branch board",
+"supply cut"
+]
+],
+"past_plan_mm": 16.5986,
+"moved_mm": 16.5986,
+"beyond_healthy_mm": 9.5508,
+"off_path_mm": 321.3136,
+"held": 1.0,
+"push_ended_ms": 1.169,
+"brake_grips_ms": 28.919,
+"peak_v": 33.0278,
+"peak_a": 13.0009,
+"recorded_before_ms": 441.081,
+"seconds": 0.891
+},
+{
+"case": "drive crashes in motion",
+"group": "program",
+"machine": 0,
+"job": "knock while lifting",
+"state": "as built",
+"t": 0.4411,
+"values": [
+0.0
+],
+"speed": -0.0004,
+"phase": "still",
+"outcome": "stopped",
+"first": "health timer",
+"first_text": "health wire quiet: brake",
+"noticed_ms": 0.569,
+"acts": [
+[
+0.169,
+"fault itself",
+"outputs off"
+],
+[
+0.569,
+"health timer",
+"health wire quiet: brake"
+],
+[
+3.919,
+"watcher",
+"drive has gone quiet or reports a fault"
+],
+[
+3.919,
+"watcher",
+"reset"
+],
+[
+13.919,
+"branch board",
+"supply cut"
+]
+],
+"past_plan_mm": 16.7273,
+"moved_mm": 16.7273,
+"beyond_healthy_mm": 9.6795,
+"off_path_mm": 321.2964,
+"held": 1.0,
+"push_ended_ms": 0.169,
+"brake_grips_ms": 29.419,
+"peak_v": 33.0757,
+"peak_a": 13.0009,
+"recorded_before_ms": 441.081,
+"seconds": 0.891
+},
+{
+"case": "drive dead at start",
+"group": "program",
+"machine": 0,
+"job": "knock while lifting",
+"state": "as built",
+"t": 0.01,
+"values": [
+0.0
+],
+"speed": -0.0029,
+"phase": "still",
+"outcome": "stopped",
+"first": "fault itself",
+"first_text": "outputs off",
+"noticed_ms": 0.0,
+"acts": [
+[
+0.0,
+"fault itself",
+"outputs off"
+]
+],
+"past_plan_mm": 7.0425,
+"moved_mm": 7.1288,
+"beyond_healthy_mm": 1.8141,
+"off_path_mm": 311.0333,
+"held": 1.0,
+"push_ended_ms": 0.0,
+"brake_grips_ms": 0.0,
+"peak_v": 33.0278,
+"peak_a": 0.0,
+"recorded_before_ms": null,
+"seconds": 0.891
+},
+{
+"case": "drive main loop stuck",
+"group": "program",
+"machine": 0,
+"job": "knock while lifting",
+"state": "as built",
+"t": 0.4411,
+"values": [
+0.0
+],
+"speed": -0.0004,
+"phase": "still",
+"outcome": "stopped",
+"first": "watcher",
+"first_text": "drive silent on the bus",
+"noticed_ms": 9.919,
+"acts": [
+[
+9.919,
+"watcher",
+"drive silent on the bus"
+],
+[
+12.919,
+"watcher",
+"drive silent on the bus, pulses present"
+],
+[
+19.419,
+"drive error check",
+"error 67"
+],
+[
+22.419,
+"watcher",
+"drive has gone quiet or reports a fault"
+],
+[
+22.419,
+"watcher",
+"reset"
+],
+[
+32.919,
+"branch board",
+"supply cut"
+]
+],
+"past_plan_mm": 10.6243,
+"moved_mm": 10.6243,
+"beyond_healthy_mm": 3.5765,
+"off_path_mm": 318.2776,
+"held": 1.0,
+"push_ended_ms": 19.419,
+"brake_grips_ms": 38.669,
+"peak_v": 33.0424,
+"peak_a": 13.0009,
+"recorded_before_ms": 441.081,
+"seconds": 0.891
+},
+{
+"case": "current limit lost and wild orders",
+"group": "program",
+"machine": 0,
+"job": "knock while lifting",
+"state": "as built",
+"t": 0.4411,
+"values": [
+23.2954
+],
+"speed": -0.0004,
+"phase": "still",
+"outcome": "stopped",
+"first": "watcher",
+"first_text": "joint moves faster than ordered",
+"noticed_ms": 20.919,
+"acts": [
+[
+20.919,
+"watcher",
+"joint moves faster than ordered"
+],
+[
+20.919,
+"watcher",
+"reset"
+],
+[
+21.169,
+"drive error check",
+"error 75"
+],
+[
+29.919,
+"branch board",
+"supply cut"
+]
+],
+"past_plan_mm": 0.0002,
+"moved_mm": 63.7793,
+"beyond_healthy_mm": 56.6566,
+"off_path_mm": 277.8007,
+"held": 1.0,
+"push_ended_ms": 21.169,
+"brake_grips_ms": 49.669,
+"peak_v": 34.8564,
+"peak_a": 129.5342,
+"recorded_before_ms": 441.081,
+"seconds": 0.891
+},
+{
+"case": "watcher program frozen",
+"group": "stop parts",
+"machine": 0,
+"job": "knock while lifting",
+"state": "as built",
+"t": 0.4411,
+"values": [
+0.0
+],
+"speed": -0.0004,
+"phase": "still",
+"outcome": "stopped",
+"first": "alive timer",
+"first_text": "processor silent: brakes, then reset, then cut",
+"noticed_ms": 2.219,
+"acts": [
+[
+2.219,
+"alive timer",
+"processor silent: brakes, then reset, then cut"
+],
+[
+52.069,
+"health timer",
+"health wire quiet: brake"
+]
+],
+"past_plan_mm": 7.0505,
+"moved_mm": 7.1256,
+"beyond_healthy_mm": 0.0029,
+"off_path_mm": 314.916,
+"held": 1.0,
+"push_ended_ms": 51.919,
+"brake_grips_ms": 31.169,
+"peak_v": 33.0455,
+"peak_a": 13.0009,
+"recorded_before_ms": 441.081,
+"seconds": 0.891
+},
+{
+"case": "program frozen at full voltage, own watchdog dead, reset lead broken",
+"group": "pairs",
+"machine": 0,
+"job": "knock while lifting",
+"state": "as built",
+"t": 0.4411,
+"values": [
+-1.0,
+0.0,
+0.0
+],
+"speed": -0.0004,
+"phase": "still",
+"outcome": "stopped",
+"first": "health timer",
+"first_text": "health wire quiet: brake",
+"noticed_ms": 0.119,
+"acts": [
+[
+0.119,
+"health timer",
+"health wire quiet: brake"
+],
+[
+0.419,
+"branch board",
+"short circuit trip"
+],
+[
+0.419,
+"watcher",
+"branch voltage lost"
+],
+[
+0.669,
+"drive watchdog",
+"outputs off"
+],
+[
+3.419,
+"watcher",
+"drive has gone quiet or reports a fault"
+],
+[
+3.419,
+"watcher",
+"reset"
+],
+[
+12.419,
+"branch board",
+"supply cut"
+]
+],
+"past_plan_mm": 19.019,
+"moved_mm": 19.019,
+"beyond_healthy_mm": 11.9712,
+"off_path_mm": 323.8481,
+"held": 1.0,
+"push_ended_ms": 0.669,
+"brake_grips_ms": 28.919,
+"peak_v": 33.0278,
+"peak_a": 263.9398,
+"recorded_before_ms": 441.081,
+"seconds": 0.891
+}
+],
+"healthy": [],
+"summary": {
+"cases": {
+"wrong voltage that the program believes": {
+"group": "voltage",
+"machines": 1,
+"outcomes": {
+"not tested": 1
+},
+"first": {},
+"noticed_ms": [
+null,
+null
+],
+"past_plan_mm": [
+null,
+null
+],
+"beyond_healthy_mm": [
+null,
+null
+],
+"off_path_unnoticed_mm": null,
+"worst": null,
+"bad": null
+},
+"drive program frozen": {
+"group": "program",
+"machines": 1,
+"outcomes": {
+"stopped": 1
+},
+"first": {
+"health timer": 1
+},
+"noticed_ms": [
+0.119,
+0.119
+],
+"past_plan_mm": [
+16.6371,
+16.6371
+],
+"beyond_healthy_mm": [
+9.5893,
+9.5893
+],
+"off_path_unnoticed_mm": null,
+"worst": {
+"phase": "still",
+"job": "knock while lifting",
+"state": "as built"
+},
+"bad": {
+"bad": 0,
+"machines": 1,
+"at_least": 0.0,
+"at_most": 0.95
+}
+},
+"program frozen at full voltage": {
+"group": "program",
+"machines": 1,
+"outcomes": {
+"stopped": 1
+},
+"first": {
+"health timer": 1
+},
+"noticed_ms": [
+0.119,
+0.119
+],
+"past_plan_mm": [
+17.2227,
+17.2227
+],
+"beyond_healthy_mm": [
+10.1748,
+10.1748
+],
+"off_path_unnoticed_mm": null,
+"worst": {
+"phase": "still",
+"job": "knock while lifting",
+"state": "as built"
+},
+"bad": {
+"bad": 0,
+"machines": 1,
+"at_least": 0.0,
+"at_most": 0.95
+}
+},
+"drive clock stopped": {
+"group": "program",
+"machines": 1,
+"outcomes": {
+"stopped": 1
+},
+"first": {
+"health timer": 1
+},
+"noticed_ms": [
+0.119,
+0.119
+],
+"past_plan_mm": [
+16.5986,
+16.5986
+],
+"beyond_healthy_mm": [
+9.5508,
+9.5508
+],
+"off_path_unnoticed_mm": null,
+"worst": {
+"phase": "still",
+"job": "knock while lifting",
+"state": "as built"
+},
+"bad": {
+"bad": 0,
+"machines": 1,
+"at_least": 0.0,
+"at_most": 0.95
+}
+},
+"drive crashes in motion": {
+"group": "program",
+"machines": 1,
+"outcomes": {
+"stopped": 1
+},
+"first": {
+"health timer": 1
+},
+"noticed_ms": [
+0.569,
+0.569
+],
+"past_plan_mm": [
+16.7273,
+16.7273
+],
+"beyond_healthy_mm": [
+9.6795,
+9.6795
+],
+"off_path_unnoticed_mm": null,
+"worst": {
+"phase": "still",
+"job": "knock while lifting",
+"state": "as built"
+},
+"bad": {
+"bad": 0,
+"machines": 1,
+"at_least": 0.0,
+"at_most": 0.95
+}
+},
+"drive dead at start": {
+"group": "program",
+"machines": 1,
+"outcomes": {
+"stopped": 1
+},
+"first": {
+"fault itself": 1
+},
+"noticed_ms": [
+0.0,
+0.0
+],
+"past_plan_mm": [
+7.0425,
+7.0425
+],
+"beyond_healthy_mm": [
+1.8141,
+1.8141
+],
+"off_path_unnoticed_mm": null,
+"worst": {
+"phase": "still",
+"job": "knock while lifting",
+"state": "as built"
+},
+"bad": {
+"bad": 0,
+"machines": 1,
+"at_least": 0.0,
+"at_most": 0.95
+}
+},
+"drive main loop stuck": {
+"group": "program",
+"machines": 1,
+"outcomes": {
+"stopped": 1
+},
+"first": {
+"watcher": 1
+},
+"noticed_ms": [
+9.919,
+9.919
+],
+"past_plan_mm": [
+10.6243,
+10.6243
+],
+"beyond_healthy_mm": [
+3.5765,
+3.5765
+],
+"off_path_unnoticed_mm": null,
+"worst": {
+"phase": "still",
+"job": "knock while lifting",
+"state": "as built"
+},
+"bad": {
+"bad": 0,
+"machines": 1,
+"at_least": 0.0,
+"at_most": 0.95
+}
+},
+"current limit lost and wild orders": {
+"group": "program",
+"machines": 1,
+"outcomes": {
+"stopped": 1
+},
+"first": {
+"watcher": 1
+},
+"noticed_ms": [
+20.919,
+20.919
+],
+"past_plan_mm": [
+0.0002,
+0.0002
+],
+"beyond_healthy_mm": [
+56.6566,
+56.6566
+],
+"off_path_unnoticed_mm": null,
+"worst": {
+"phase": "still",
+"job": "knock while lifting",
+"state": "as built"
+},
+"bad": {
+"bad": 1,
+"machines": 1,
+"at_least": 0.05,
+"at_most": 1.0
+}
+},
+"watcher program frozen": {
+"group": "stop parts",
+"machines": 1,
+"outcomes": {
+"stopped": 1
+},
+"first": {
+"alive timer": 1
+},
+"noticed_ms": [
+2.219,
+2.219
+],
+"past_plan_mm": [
+7.0505,
+7.0505
+],
+"beyond_healthy_mm": [
+0.0029,
+0.0029
+],
+"off_path_unnoticed_mm": null,
+"worst": {
+"phase": "still",
+"job": "knock while lifting",
+"state": "as built"
+},
+"bad": {
+"bad": 0,
+"machines": 1,
+"at_least": 0.0,
+"at_most": 0.95
+}
+},
+"program frozen at full voltage, own watchdog dead, reset lead broken": {
+"group": "pairs",
+"machines": 1,
+"outcomes": {
+"stopped": 1
+},
+"first": {
+"health timer": 1
+},
+"noticed_ms": [
+0.119,
+0.119
+],
+"past_plan_mm": [
+19.019,
+19.019
+],
+"beyond_healthy_mm": [
+11.9712,
+11.9712
+],
+"off_path_unnoticed_mm": null,
+"worst": {
+"phase": "still",
+"job": "knock while lifting",
+"state": "as built"
+},
+"bad": {
+"bad": 0,
+"machines": 1,
+"at_least": 0.0,
+"at_most": 0.95
+}
+}
+},
+"layers": {
+"drive error check": {
+"first": 0,
+"acted": 2
+},
+"drive watchdog": {
+"first": 0,
+"acted": 4
+},
+"health timer": {
+"first": 5,
+"acted": 6
+},
+"watcher": {
+"first": 2,
+"acted": 7
+},
+"stop wire": {
+"first": 0,
+"acted": 0
+},
+"alive timer": {
+"first": 1,
+"acted": 1
+},
+"branch board": {
+"first": 0,
+"acted": 7
+},
+"fault itself": {
+"first": 1,
+"acted": 2
+}
+},
+"phases": {
+"still": {
+"runs": 9,
+"machines": 1,
+"outcomes": {
+"stopped": 9
+},
+"past_plan_mm": 19.019,
+"beyond_healthy_mm": [
+9.5893,
+56.6566
+]
+},
+"slow": {
+"runs": 0,
+"machines": 0,
+"outcomes": {},
+"past_plan_mm": null,
+"beyond_healthy_mm": [
+null,
+null
+]
+},
+"fast": {
+"runs": 0,
+"machines": 0,
+"outcomes": {},
+"past_plan_mm": null,
+"beyond_healthy_mm": [
+null,
+null
+]
+}
+},
+"unrecorded": 0
+}
+}

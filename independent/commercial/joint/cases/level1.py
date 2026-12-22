@@ -1,8 +1,8 @@
 """Level 1 with every fault of faults.py. VENDOR CODE EXECUTED inside our motor model: ../image/level1.py (all our patches run as code) or ../drives.py; only faults are added. SPDX-License-Identifier: MIT
 
-The model source is copied to build/ with SWAP applied, the way studies/faultwire/live.py does it. No source file is touched, and with no fault the numbers stay the same bit for bit (test).
+../native.py copies the model source to build/ and applies SWAP there, the way studies/faultwire/live.py does it. No source file is touched, and with no fault the numbers stay the same bit for bit (test).
 host() uses the library of studies/weakout: current check, voltage rule OFF, and a place to plant a voltage that the program believes."""
-import ctypes as C, hashlib, os, shutil, subprocess as sp
+import ctypes as C
 from dataclasses import replace
 from pathlib import Path
 from .. import drives, native
@@ -20,15 +20,7 @@ _lib = []
 
 def lib():
     if _lib: return _lib[0]
-    base = native.lib(); src = {'joint/core.cpp': native.HERE / 'core.cpp', 'joint/cases/more.cpp': HERE / 'more.cpp', 'openstack/twin/twin.cpp': TOP / 'openstack/twin/twin.cpp', 'openstack/twin/joint.hpp': TOP / 'openstack/twin/joint.hpp', 'studies/capstone/joint.hpp': TOP / 'studies/capstone/joint.hpp', **{f'bench/{f}': bm.HERE / f for f in ('plant.hpp', 'json.hpp', 'bm_api.h', 'bm_ext.h')}}
-    text = {k: p.read_text() for k, p in src.items()}
-    for a, b in SWAP:
-        if text['studies/capstone/joint.hpp'].count(a) != 1: raise RuntimeError(f'the model source changed, substitution no longer fits: {a}')
-        text['studies/capstone/joint.hpp'] = text['studies/capstone/joint.hpp'].replace(a, b)
-    key = hashlib.sha256(''.join(k + t for k, t in text.items()).encode()).hexdigest()[:12]; d = native.OUT / f'cases-{key}'; so = d / 'libmore.so'
-    if not so.exists():
-        for k, t in text.items(): (d / k).parent.mkdir(parents=True, exist_ok=True); (d / k).write_text(t)
-        tmp = d / f'{os.getpid()}.tmp'; sp.run(['g++', '-std=c++17', '-O2', '-ffp-contract=off', '-Wall', '-Wno-misleading-indentation', '-Wno-unused-function', '-shared', '-fPIC', '-o', str(tmp), str(d / 'joint/cases/more.cpp'), '-ldl'], check=True); tmp.rename(so)
+    base = native.lib(); so = native.tree('cases', 'joint/cases/more.cpp', {'joint/cases/more.cpp': HERE / 'more.cpp'}, [('studies/capstone/joint.hpp', SWAP)])
     L = C.CDLL(str(so))
     for n in ('tw_error', 'jc_open', 'jc_close', 'jc_place', 'jc_command', 'jc_fault', 'jc_watch', 'jc_reset', 'jc_report', 'jc_truth', 'jc_advance', 'jc_energy'): f, g = getattr(L, n), getattr(base, n); f.restype, f.argtypes = g.restype, g.argtypes
     L.jx_fault.restype, L.jx_fault.argtypes = C.c_int, [C.c_void_p, C.c_int, C.c_double]; _lib.append(L); return L
