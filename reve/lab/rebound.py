@@ -15,7 +15,8 @@ T=.00005
 INPUTS=[*panel.INPUTS,panel.__file__,__file__,EVIDENCE/'settling.json',
         'reve/lab/rebound.c','reve/controller/rebound.h','revc/force/bench/shear.hpp',
         'docs/rev-e/BOUNCE-TEST.md']
-WIDTH='height speed floor slip_l slip_r shear position velocity command accel reading reference raw load work energy indicated status denied left right loss'.split()
+WIDTH=('height speed floor slip_l slip_r shear position velocity command accel reading reference raw '
+       'load work energy indicated status denied left right loss weighted stored ground').split()
 F64=np.ctypeslib.ndpointer(dtype=np.float64,ndim=1,flags='C_CONTIGUOUS')
 NAT=np.ctypeslib.ndpointer(dtype=np.float64,ndim=2,flags='C_CONTIGUOUS')
 
@@ -111,14 +112,19 @@ def stats(y,d):
     trip=np.flatnonzero((d['denied']+d['status'])>0)
     def peak(key):return float(np.max(abs(d[key])))
     dy=np.diff(d['position'],prepend=0.)
-    actual=(d['shear']-d['reference'])*dy
-    check(abs(sum(actual)-d['work'][-1])<2.e-13,'work replay')
+    # At finer integration, force and displacement are correlated
+    # within each 50 us sample. The exponential response contributes
+    # a nonuniform part. Check without changing the single-step tolerance.
+    mean=(d['shear']-d['reference'])*dy
+    actual=mean+(d['weighted']-d['shear'])*(dy-T*d['command'])
+    check(abs(np.sum(actual)-d['work'][-1])<2.e-13,'work replay')
     check(peak('energy')<1.e-9,'object energy')
     return dict(peak_um=peak('position')*1.e6,travel_um=np.sum(abs(dy))*1.e6,
           peak_mms=peak('velocity')*1000.,rms_mms=np.sqrt(np.mean(d['load'][P.EVENT:]**2))*1000.,
           accel=peak('accel'),peak_signal_N=peak('raw'),measured_N=d['reference'][-1],
           work_uJ=d['work'][-1]*1.e6,indicated_uJ=d['indicated'][-1]*1.e6,
-          supply_uJ=np.sum(np.maximum(actual,0.))*1.e6,
+          positive_uJ=np.sum(np.maximum(actual,0.))*1.e6,
+          sample_error_pJ=(np.sum(mean)-d['work'][-1])*1.e12,
           unbalanced=peak('energy'),max_heat=peak('loss'),support_fault=int(d['status'][-1]),
           first=int(trip[0]) if len(trip) else -1,alarm=first if first<len(y) else -1,
           veto=int(d['denied'][-1]),over=int(peak('position')>150.e-6 or peak('raw')>7.649),

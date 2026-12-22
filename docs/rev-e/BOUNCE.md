@@ -1,0 +1,25 @@
+# A wrist can settle a caught load and still miss the falling ones
+
+**Keep a small, locally commanded wrist response optional. Prioritize the fingers' ability to arrest a slide.** The idealized velocity servo increased recoveries from **27 to 92 of 253 alarms** in ordinary grasps. It saved none of the 25 failed attempts on objects recovered by the reference. It cannot rescue this controller's [ten-family comparison](GRIP.md).
+
+[Registered test](BOUNCE-TEST.md) · [Confirmation](../../reve/evidence/bounce_confirmation-groups.csv) · [Challenge](../../reve/evidence/bounce_challenge-groups.csv) · [Falling objects](../../reve/evidence/bounce_confirmation-audit.csv) · [Independent integration](../../reve/lab/rebound.c) · [Local command](../../reve/controller/rebound.h)
+
+## The gap in time matters more than alarm latency
+
+The hand loses traction at 2.2 s. A separate 1 kHz controller takes a stable shear reading, stores the previous 48 ms and excludes the last 8 ms when estimating the static load. After the automatic alarm it waits 22 ms, giving the fingers time to respond. From 22 to 200 ms, the support moves downward by up to 9 mm/s for each newton above the reference and upward below it. It also returns toward center at 20 times the displacement per second. The command cannot exceed 10 mm/s or grant itself permission. An additional velocity actuator follows with a 1.5 ms time constant. This is an assumed drive response. [A moving coil](COIL.md) is a different mechanism.
+
+On the 25 lost reference successes, the original alarm came at 2 ms. Both fingers first reached at least 6.3 N after 21.8 ms at the median. At 24 ms all objects were still above 18 mm. The median height was 19.09 mm and the median downward velocity **44.4 mm/s**. The slowest fell at 35.7 mm/s. The first clearance failure was at 43.5 ms and the median at 50.6 ms. The wrist had too little speed or stroke. On the ordinary panel, 52 of the 226 alarmed failures had already fallen below clearance by the time support began.
+
+## Settling and catching are different physical achievements
+
+For the 253 ordinary actual slides with a timely alarm, 161 eventually missed height. The largest light-sensor movement was 119.94 µm. On the original 960 ordinary pair starts, another ten actual slides had no timely alarm. No other pair receives credit from the intervention. No prior success was lost. Repeating the sensor model at the wrist with 180 g moving through the sensor kept the same 92 successful objects in this stationary fixture. Peak uncorrected indicated load rose from 4.37 to 6.06 N. In the supplemental 60 reference successes, one candidate was refused and 34 of the 59 remaining attempts succeeded under all three support options.
+
+The simulation gives the support actuator the measured change in shear. Multiplying actual incremental pull by support displacement gives work relative to the recorded reference. The light sensor path absorbed a median 12.65 µJ in successful ordinary rescues. It delivered positive work in 125 failed attempts, up to 102.6 µJ. A loading change, a fall onto the table and a recentering command can all change this sign. This is **not** the electrical consumption of the support or a guarantee of passive contact.
+
+## Preserve the solver disagreement
+
+The independent program replays the same horizontal pressure history from both parallel fingers. Zero tilt and no shear-dependent change of command after the latched alarm make this possible. It solves for object motion, floor support and two shear contacts by iteration at each 50 µs interval and records energy. No method sees a future alarm. Each control follows the exact same history before friction changes. No choice changed the original vertical pass result when the wrist was kept fixed. Four of 312 confirmation cases and four of 123 challenge comparisons still crossed the predeclared numerical tolerance. Peak difference reached 89 µm and 0.365 N on confirmation. Excluding the three affected ordinary grips leaves 26 versus 89 successes on 250 alarms. Do not use close thresholds for a release decision.
+
+The 41-case challenge gave 10 rescues with fixed support versus 32 with either sensor. At 2, 4 and 8 vertical substeps the latter count became 32, 34 and 38. This sensitivity is consistent with the [abrupt static-to-kinetic model](../rev-d/RECOVERY.md). Retain it alongside the [second contact law](CATCH-TEST.md). The energy check now accounts for covariance of force with motion over substeps. Ignoring it shifted one result by 390 pJ. Across 936 confirmation waveforms the independent object balance residual remained below 2.7 × 10⁻¹³ J.
+
+Reversing the correction produced zero credited rescues and 40 limit excursions on 41 cases. Loss of permission, invalid data, overdue samples or a malformed 13 mm/s command denied all 41 in each test. With 430 g carried and delayed acceleration compensation, 20 exceeded the envelope. The 150 µm stop check uses an assumed independent observation. Stopping a simulated request relies on a functioning velocity drive. No independent physical cutoff, support on power loss, or hardware permission was tested.

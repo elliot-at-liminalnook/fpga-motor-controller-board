@@ -13,7 +13,8 @@ typedef struct {double m,kl,kr,f1,f2,kinetic,loss,viscous,event,parts;
     double outlier,defect;} Settings;
 typedef struct {
     double height,speed,floor,slip_l,slip_r,shear,position,velocity,command,accel,reading,
-           reference,raw,load,work,energy,indicated,status,denied,left,right,loss;
+           reference,raw,load,work,energy,indicated,status,denied,left,right,loss,
+           weighted,stored,ground;
 } Vertical;
 typedef struct {double elastic; int moving;} Face;
 typedef struct {double load,travel,heat;Face next;} Try;
@@ -178,14 +179,21 @@ int e_rebound(const double *config,unsigned dims,const double *data,unsigned cou
         double step=(x.lift-nominal)/p.parts;
         double before=offset;
         nominal=x.lift;
+        double weight=1.,weight_total=0.;
         for(unsigned m=0;m<(unsigned)p.parts;m++) {
             double change=demand-rate;
             double delta=h*demand-tau*change*u;
             offset+=delta;
             rate+=u*change;
+            double prev=r.shear;
             int err=advance(&o,&r,&p,x.l*p.f1*loss,x.r*p.f2*loss,step+delta,delta,h);
             if(err)return err;
+            r.weighted+=(r.shear-prev)*p.parts*weight;
+            weight_total+=weight;
+            weight*=(1.-u);
         }
+        r.weighted/=weight_total;
+        r.stored=o.energy;r.ground=o.land;
         double sample=(offset-before)/base;
         active_force=r.shear;
         r.height=o.height;r.speed=o.speed;
