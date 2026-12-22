@@ -1,0 +1,6 @@
+id	type	url	locator
+ecrcw	pdf	https://www.vishay.com/docs/20043/crcwhpe3.pdf	Vishay 20043 revision 17 Mar 2026 pp.1–3,5 • CRCW25122R00JNEGHP, 2 Ω 5% 200 ppm/K. Single pulse graph starts at 1 µs
+ecga8	web	https://product.tdk.com/en/system/files/dam/doc/product/capacitor/ceramic/mlcc/charasheet/cga8r2c0g2a104j320ka.pdf	TDK characterization sheet CGA8R2C0G2A104J320KA p.1 100 nF ±5% C0G rated 100 VDC, commercial retrieval returned HTTP 403, indexed original read
+ectdk	web	https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=CGA8R2C0G2A104J320KA	TDK part details, production and distributor inventory dated 2026-09-02 • DigiKey 289
+edk2781321	web	https://www.digikey.com/en/products/detail/tdk/CGA8R2C0G2A104J320KA/2781321	DigiKey US CGA8R2C0G2A104J320KA 4 months old • 1854 in stock, USD tiers, alternate stock count at TDK
+edk2230068	web	https://www.digikey.com/en/products/detail/vishay-dale/CRCW25122R00JNEGHP/2230068	DigiKey US CRCW25122R00JNEGHP 2 months old • 6368 in stock, USD tiers

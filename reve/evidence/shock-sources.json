@@ -1,0 +1,40 @@
+{
+  "observed_utc": "2026-12-22",
+  "sources": {
+    "ecga8": {
+      "id": "ecga8",
+      "locator": "TDK characterization sheet CGA8R2C0G2A104J320KA p.1 100 nF ±5% C0G rated 100 VDC, commercial retrieval returned HTTP 403, indexed original read",
+      "sha256": null,
+      "type": "web",
+      "url": "https://product.tdk.com/en/system/files/dam/doc/product/capacitor/ceramic/mlcc/charasheet/cga8r2c0g2a104j320ka.pdf"
+    },
+    "ecrcw": {
+      "id": "ecrcw",
+      "locator": "Vishay 20043 revision 17 Mar 2026 pp.1–3,5 • CRCW25122R00JNEGHP, 2 Ω 5% 200 ppm/K. Single pulse graph starts at 1 µs",
+      "sha256": "37ab0b06a3e4313896009f06f09e05bf221d7a603e719dcf5b4442abe8a9a887",
+      "type": "pdf",
+      "url": "https://www.vishay.com/docs/20043/crcwhpe3.pdf"
+    },
+    "ectdk": {
+      "id": "ectdk",
+      "locator": "TDK part details, production and distributor inventory dated 2026-09-02 • DigiKey 289",
+      "sha256": null,
+      "type": "web",
+      "url": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=CGA8R2C0G2A104J320KA"
+    },
+    "edk2230068": {
+      "id": "edk2230068",
+      "locator": "DigiKey US CRCW25122R00JNEGHP 2 months old • 6368 in stock, USD tiers",
+      "sha256": null,
+      "type": "web",
+      "url": "https://www.digikey.com/en/products/detail/vishay-dale/CRCW25122R00JNEGHP/2230068"
+    },
+    "edk2781321": {
+      "id": "edk2781321",
+      "locator": "DigiKey US CGA8R2C0G2A104J320KA 4 months old • 1854 in stock, USD tiers, alternate stock count at TDK",
+      "sha256": null,
+      "type": "web",
+      "url": "https://www.digikey.com/en/products/detail/tdk/CGA8R2C0G2A104J320KA/2781321"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "baseline": "a16aeba982c757b4c649875311ef08153294c5ba",
+  "inputs": {
+    "reve/evidence/branch-sources.json": "4228b0478b610b54c9ea8a603a119fc5a97b62082b33b9a60af4b1d9af68d70b",
+    "reve/evidence/island-options.csv": "9dc73905cf96e8bd3cd879a4d0d25b143e095157908fbde7b5f33341b9834592",
+    "reve/evidence/island-sources.json": "541586215f4799c159fa4f476e565e3234fbb3de2e8de0298b579dfa6b2bd7c4",
+    "reve/evidence/island.json": "d9815b73d8b1adbccfb480b67df92c85112a98bd8d48afd89bb6adaf3d539cc2",
+    "reve/evidence/polarity-sources.json": "d8f09832e745c973776a0cab8fcac188343f07ed6e1a8f0cbc905fc1fc276c1f",
+    "reve/evidence/weight-jobs.csv.gz": "493e4cc411f190c4b6e185866ad7a1d365fcb968b2754276a517fda1aa79b128",
+    "reve/evidence/weight.json": "a3183344e6710e3040debc189f8d91e0acf9a3be1670b0ac00878f1a238ec791",
+    "reve/lab/coast_compare.py": "8b4c21a44b6e5b837e535f22639ea8b995b81b389f18f7895a7d77a74eef354e",
+    "reve/lab/records.py": "813b8f5d267c87316b7493c6b4b634cb1a2608b6d07c06f5ec6374179a135a18",
+    "reve/lab/reserve.py": "cba19014631e50026e59f19d181b6116cf72574548cdab4c6782a1754cdf1191"
+  },
+  "outputs": {
+    "reve/evidence/reserve-times.csv": "66bfe5787c55d897515a666220446a2f674cca709605b653a04c48577214e561",
+    "reve/evidence/reserve-windows.csv": "08c1159281104dfdc4fdce2aa33df01dd448a218be6bac551ac11fa5f9840ed2"
+  },
+  "python": "3.14.10",
+  "results": {
+    "hold": 216,
+    "screen": 432
+  }
+}
