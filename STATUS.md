@@ -1,5 +1,7 @@
 # Project state · December 22, 2026 UTC
 
+**00:31 UTC · [Source schedule](docs/rev-e/DELIVERY.md).** Corrected two signed boundary errors. The paired reporter reproduced 858,284 fresh drive records. The revised workload fit the middle estimate with extra transfer costs by just 32 stressed clocks. Under heavy contention the model accumulated a backlog. No complete processor fit.
+
 **00:25 UTC · [Permission logic](docs/rev-e/MONITOR.md).** An FPGA model matched all 859,976 simulated alarm decisions. The 96 hazardous histories allowed at least a period between a projected veto and the first wrong or high pulse. Eight stationary freezes and eight creeping freezes remained invisible. The [timing comparison](docs/rev-e/WIRETIME.md) depends on external sources, clock, memory and enable behavior. Charging the drive for the first sender uncovered a time shortfall and a one-code rounding error. Release remains on hold.
 
 ## December 21

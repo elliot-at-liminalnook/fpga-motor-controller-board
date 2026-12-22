@@ -450,3 +450,12 @@ QTHREADS=1 QTIMEOUT=300 revc/force/affordable/team/q python3 -Bm unittest reve.t
 ```
 
 To charge the sender's work independently run `QTHREADS=1 QTIMEOUT=980 revc/force/affordable/team/q python3 -Bum reve.lab.emit_budget --workers 3`. Its first integer conversion has an unresolved rounding case at 1.6026743650436401 radians. The archived double version in `reve/lab/fixtures` encountered an unsupported instruction on the emulated processor.
+
+Use `et_send` in the [paired sender comparison](../docs/rev-e/DELIVERY.md). The old `es_send` function stays available to reproduce the historical boundary error. The two use different fixed-point histories. Clear and qualify the state before changing implementations.
+
+```sh
+QTHREADS=1 QTIMEOUT=980 revc/force/affordable/team/q python3 -Bum reve.lab.report_budget --workers 3
+python3 -Bm reve.lab.combined
+python3 -Bm reve.lab.slot_order
+QTHREADS=1 QTIMEOUT=300 revc/force/affordable/team/q python3 -Bm unittest reve.tests.test_delivery
+```
