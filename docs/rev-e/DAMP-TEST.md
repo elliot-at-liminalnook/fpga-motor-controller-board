@@ -1,0 +1,7 @@
+# Reduce gate output undershoot without hiding switch heat
+
+**Do not accept the 4.7 Ω driver hypothesis on motion alone.** Two solvers put an LMG1205 output below its −0.3 V rating in parts of the 55 V study. Use the same approximation and accessible nominal values, with no new clamp.
+
+1. Keep the two gate outputs tied ahead of a single resistor. Compare 2.2, 3.3, 4.7, 5.6, 6.8, 8.2, 10 and 12 Ω in the positive and negative 56 and 72 A events. Include ±1 A for maximum drain stress. Test 0.8 and 3 nH at 55 V and the unequal driver strengths, 125 °C and 8 ns adverse timing skew. Keep zero solver warnings, energy and endpoint tests, <100 V across each power device, its −4 to 6 V gate, the driver's own voltage bounds and ≤1 A simultaneous channel comparison. Prefer ≥50 mV simulated headroom to the driver limit. This is an investigation target for uncertain model fits, not a new part requirement.
+2. Among passing candidates choose the smallest maximum extra switching energy at 56 A within that target. If none meets it, report the shortfall and retain the most promising trade-off. Compare with 4.7 Ω and preserve every failed candidate.
+3. Challenge the choice across new stress points including the chosen service interval, both modeled drive strengths, gate resistance tolerance, pad capacitance, common source inductance, heating and at least two solver or step calculations. Flag evidence for voltages where the model loses credibility. Never infer a safe assembly from a single parasitic set.
