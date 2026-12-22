@@ -1,0 +1,7 @@
+id	type	url	locator
+tps4811	pdf	https://www.ti.com/lit/ds/symlink/tps4811-q1.pdf	Texas Instruments SLUSEE5E pp.1,10,38 and ordering addendum. TPS48111LQDGXRQ1 trip polarity, 47 nF timing and input surge guidance
+lm74930	pdf	https://www.ti.com/lit/ds/symlink/lm74930-q1.pdf	Texas Instruments SNOSDF6 pp.1,4 and section 7.3.9. Disabling reverse-current blocking
+mossoa	pdf	https://www.ti.com/lit/an/sluaao2/sluaao2.pdf	Texas Instruments SLUAAO2 pp.2-7. Using MOSFET safe operating area curves and temperature derating
+tmcs1133	pdf	https://www.ti.com/lit/ds/symlink/tmcs1133.pdf	Texas Instruments SBOSAG0E pp.3,8-9,18-20,25-26,33 and ordering addendum. TMCS1133A1AQDVGR range, threshold, transient, timing and supply coupling
+acs37032	pdf	https://www.allegromicro.com/-/media/files/datasheets/acs37030-32-datasheet.pdf?sc_lang=en	Allegro Microsystems ACS37030-DS rev 7 pp.5-6. ACS37032 fixed overcurrent comparator and response
+sm30t56	pdf	https://www.st.com/resource/en/datasheet/sm30t56ay.pdf	STMicroelectronics DS8599 rev 13 pp.2-3 table 2 SM30T56AY. Clamp slope, waveform limits and temperature correction

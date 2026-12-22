@@ -1,0 +1,47 @@
+{
+  "observed_utc": "2026-12-22",
+  "sources": {
+    "acs37032": {
+      "id": "acs37032",
+      "locator": "Allegro Microsystems ACS37030-DS rev 7 pp.5-6. ACS37032 fixed overcurrent comparator and response",
+      "sha256": "e22de96862290befbcac2f8eb44437cab99625da142e5b1aed852bff30f57788",
+      "type": "pdf",
+      "url": "https://www.allegromicro.com/-/media/files/datasheets/acs37030-32-datasheet.pdf?sc_lang=en"
+    },
+    "lm74930": {
+      "id": "lm74930",
+      "locator": "Texas Instruments SNOSDF6 pp.1,4 and section 7.3.9. Disabling reverse-current blocking",
+      "sha256": "d54d88498a76c31aa7e3bc8f747a4d1e2f30f021ecd95ee71fe70652a9cbf8c9",
+      "type": "pdf",
+      "url": "https://www.ti.com/lit/ds/symlink/lm74930-q1.pdf"
+    },
+    "mossoa": {
+      "id": "mossoa",
+      "locator": "Texas Instruments SLUAAO2 pp.2-7. Using MOSFET safe operating area curves and temperature derating",
+      "sha256": "9ffe563a9fa5cab1631cbbd1bce6d98b9ddc6d39cb17375517fbc8cce328a7a3",
+      "type": "pdf",
+      "url": "https://www.ti.com/lit/an/sluaao2/sluaao2.pdf"
+    },
+    "sm30t56": {
+      "id": "sm30t56",
+      "locator": "STMicroelectronics DS8599 rev 13 pp.2-3 table 2 SM30T56AY. Clamp slope, waveform limits and temperature correction",
+      "sha256": "f6d47dc33b5be94c77a85e78d9c8a80b15ed466b0071044c6c6a89e2474a40d3",
+      "type": "pdf",
+      "url": "https://www.st.com/resource/en/datasheet/sm30t56ay.pdf"
+    },
+    "tmcs1133": {
+      "id": "tmcs1133",
+      "locator": "Texas Instruments SBOSAG0E pp.3,8-9,18-20,25-26,33 and ordering addendum. TMCS1133A1AQDVGR range, threshold, transient, timing and supply coupling",
+      "sha256": "2a5d4408fae0a705495db52f34a8f2451ec6cd3674a5274ebb0a96639dcd92dd",
+      "type": "pdf",
+      "url": "https://www.ti.com/lit/ds/symlink/tmcs1133.pdf"
+    },
+    "tps4811": {
+      "id": "tps4811",
+      "locator": "Texas Instruments SLUSEE5E pp.1,10,38 and ordering addendum. TPS48111LQDGXRQ1 trip polarity, 47 nF timing and input surge guidance",
+      "sha256": "3cfe41fef1407b85abaaee1e27a95ac3cf2cb1bdf218209b8578a835c4c9497f",
+      "type": "pdf",
+      "url": "https://www.ti.com/lit/ds/symlink/tps4811-q1.pdf"
+    }
+  }
+}
