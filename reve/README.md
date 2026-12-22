@@ -434,3 +434,19 @@ QTHREADS=1 QTIMEOUT=1500 revc/force/affordable/team/q python3 -Bum reve.lab.alar
 QTHREADS=1 QTIMEOUT=1200 revc/force/affordable/team/q python3 -Bum reve.lab.gain_event --workers 4
 QTHREADS=1 QTIMEOUT=1200 revc/force/affordable/team/q python3 -Bum reve.lab.check_scale --workers 4
 ```
+
+## Exercise the withdrawal monitor on serial histories
+
+Run in order using the [original tool environment](../docs/rev-e/TOOLS.md). The [timing study](../docs/rev-e/WIRETIME.md) reroutes the exact maps under `reve/out/route`. The CPU comparison verifies the previous [wire run](../docs/rev-e/MONITOR.md) by hash. Keep the scratch maps and input stream until those checks finish.
+
+```sh
+QTHREADS=1 QTIMEOUT=1600 revc/force/affordable/team/q python3 -Bum reve.lab.monitor_route
+QTHREADS=1 QTIMEOUT=1000 revc/force/affordable/team/q python3 -Bum reve.lab.link_pins
+QTHREADS=1 QTIMEOUT=900 revc/force/affordable/team/q python3 -Bum reve.lab.monitor_wire --bench
+QTHREADS=1 QTIMEOUT=1800 revc/force/affordable/team/q python3 -Bum reve.lab.monitor_wire --workers 3
+QTHREADS=1 QTIMEOUT=720 revc/force/affordable/team/q python3 -Bum reve.lab.inspect_budget
+QTHREADS=1 QTIMEOUT=1200 revc/force/affordable/team/q python3 -Bum reve.lab.monitor_proof
+QTHREADS=1 QTIMEOUT=300 revc/force/affordable/team/q python3 -Bm unittest reve.tests.test_monitor
+```
+
+To charge the sender's work independently run `QTHREADS=1 QTIMEOUT=980 revc/force/affordable/team/q python3 -Bum reve.lab.emit_budget --workers 3`. Its first integer conversion has an unresolved rounding case at 1.6026743650436401 radians. The archived double version in `reve/lab/fixtures` encountered an unsupported instruction on the emulated processor.

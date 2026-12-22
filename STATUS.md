@@ -1,4 +1,8 @@
-# Project state · December 21, 2026 UTC
+# Project state · December 22, 2026 UTC
+
+**00:25 UTC · [Permission logic](docs/rev-e/MONITOR.md).** An FPGA model matched all 859,976 simulated alarm decisions. The 96 hazardous histories allowed at least a period between a projected veto and the first wrong or high pulse. Eight stationary freezes and eight creeping freezes remained invisible. The [timing comparison](docs/rev-e/WIRETIME.md) depends on external sources, clock, memory and enable behavior. Charging the drive for the first sender uncovered a time shortfall and a one-code rounding error. Release remains on hold.
+
+## December 21
 
 **23:54 UTC · [Light-load errors](docs/rev-e/ADJACENT.md).** A shared scale change at low torque escaped all 800 abrupt injections. [Independently scaled readings and an accumulated comparison](docs/rev-e/SCALE.md) detected all 912 injected scale errors on new cases. Even that comparison allowed sustained torque error in 166 cases with a further period of communication. The current analysis only predicts when a veto could begin. Clock, switching, stopping and support remain open.
 

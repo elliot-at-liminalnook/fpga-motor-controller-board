@@ -1,0 +1,71 @@
+{
+  "baseline": "a16aeba982c757b4c649875311ef08153294c5ba",
+  "inputs": {
+    "board/rev-b/independent/formal/abc": "e55dd942a9fb66a847c52709cbc94c6e65d0d2ba4beccf876086d060cd6bbd40",
+    "board/rev-b/independent/logic-packages.txt": "94b621ed426c2eed6a14af7cad241dcfd70d0748e71b0f05b8ac0c8d76047c5a",
+    "board/rev-b/independent/nix_runtime.py": "c5d42eab7a0d5a183e5a2cbe3e7180ca7d6bead853410317a6648fcd3a24ed0c",
+    "board/rev-b/independent/provenance.py": "63b5fad11876f3933b48b93360b810c4201a7212dc76c12a1fc45084104afe36",
+    "board/rev-b/independent/python-packages.txt": "d020c963c411f04f105a0887c6b60c404932ed02de795ff0758818ba1ed84866",
+    "board/rev-b/independent/sources.json": "2cbe8a2fd8eed86e1f890995849a0682c6bce0afeff7c7192aedb3321b5c8e00",
+    "docs/rev-e/LOGIC-TEST.md": "d58f772ba178038ffcf879686816ba47d8e611797a5e159fdc0aaf0b44a64fcb",
+    "revc/build.py": "04a2ec6c55da29c1adb5fd66fe4bf73a1baa869c91e706ab24c86c6467e96e29",
+    "revc/formal_run.py": "5bc8295acd8fd7f3da182f0e45546d9f07d48e5437aaaa5bb3c5f2e1ff2cf9fd",
+    "revc/held.py": "2efafb93179434f05bcfac5de90ece1f80907580e5a39d92e33f95f2548daed7",
+    "revc/placement.py": "a03c05fdd91d09b2aeb3a992c4b63f97b197fcb78b5e6aa31e57736d77c64558",
+    "revc/reference/pnr.json": "5ac128a673e66fca4df2dfd4e9281e7b36d6ab7056b4c5b9fb5d1b1f05bb2a6a",
+    "revc/upstream.py": "d4ff24eede4119f475db3483f929253ea1a13cb027ab83433fce389cb02508eb",
+    "reve/controller/rtl/checker.sv": "740bdeb8323167fbfa3ea10958343a34aa57edcf66a9adf058f80134c21c405e",
+    "reve/controller/rtl/monitor.sv": "357f9091988f08eb52027238efde1494693b7f58cb2455614a6a3ff573024c49",
+    "reve/controller/rtl/reader.sv": "2b97ae931ca58e3a33cbffde3b1d8dcaaf7bbd6d4aa56f42918afe7ff4b8d0cc",
+    "reve/controller/rtl/rearm.sv": "176aebc5102baa46ca21a71846fe56301914126ddd2992090467ad3e84dd5671",
+    "reve/lab/fabric.py": "13bb7772300378b087eabb012b4448e3600771cf8dbb06a03ded99ef83dbe9cf",
+    "reve/lab/monitor.cpp": "e121188355a5ef02f756be49c0cca996bc936321d8f6ba4769331bf9a2651c02",
+    "reve/lab/monitor_bench.hpp": "4903fb0c020485d0a1d07fefc1d694ed9c886468a0c83b29064beaed841e1dcb",
+    "reve/lab/monitor_route.py": "061b73802310c56555835025c9af9ab9771f8f0a71ed7b65ae2e79cd493e9b66",
+    "reve/lab/monitor_wire.py": "ea17982fd291adc4749593ee50830fd4408dc48661a5280f252effaa93c79015",
+    "reve/lab/records.py": "813b8f5d267c87316b7493c6b4b634cb1a2608b6d07c06f5ec6374179a135a18"
+  },
+  "outputs": {},
+  "python": "3.14.10",
+  "results": {
+    "build": {
+      "authors": "Wilson Snyder and contributors",
+      "change": "Unmodified tool, custom experiments and harness only",
+      "executables": {
+        "g++": "g++ (GCC) 16.2.1 20260810",
+        "make": "GNU Make 4.4.1",
+        "verilator": "Verilator 5.054 2026-11-01 rev v5.054"
+      },
+      "license": "LGPL-3.0 or Artistic-2.0",
+      "pins": {
+        "verilator": "d74a5f9cbe9665135fcdcfe2415894e26951d98eb5f01621c38955e6845003d9",
+        "verilator_bin": "bbfb523b6e1ad070f712201bfdc83c5ec4442a4246093ef11d72a41b4630f7c5"
+      },
+      "source": "https://github.com/verilator/verilator"
+    },
+    "count": {
+      "full": {
+        "alias": 1,
+        "asynchronous": 400,
+        "clocks": 39241252,
+        "coincident": 1,
+        "expiration": 2,
+        "flips": 192,
+        "restarts": 15,
+        "rollover": 65542,
+        "stops": 15
+      },
+      "half": {
+        "alias": 1,
+        "asynchronous": 400,
+        "clocks": 39241252,
+        "coincident": 1,
+        "expiration": 2,
+        "flips": 192,
+        "restarts": 15,
+        "rollover": 65542,
+        "stops": 15
+      }
+    }
+  }
+}

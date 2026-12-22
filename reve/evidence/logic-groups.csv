@@ -1,0 +1,7 @@
+group,count,frames,refused,early,stops,hidden,hazards,late,digital_late,above
+ordinary,88,226560,0,0,0,0,0,0,0,2
+secondary,24,57600,0,0,16,8,0,0,0,0
+primary,96,219788,0,0,80,8,51,0,0,0
+common,24,56580,0,0,24,0,16,0,0,0
+changed,64,168960,3,3,0,0,0,0,0,2
+more,48,130488,0,0,40,8,29,0,0,2
