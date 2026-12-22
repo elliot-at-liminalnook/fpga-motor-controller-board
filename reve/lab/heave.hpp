@@ -3,6 +3,7 @@
 // Only the physical model receives the unmeasured state of the winding.
 #include "passive.cpp"
 #include "landing.hpp"
+#include <type_traits>
 
 namespace heave {
 using land::Physical;
@@ -56,8 +57,10 @@ inline double engage(Physical &p,double h,double assist,double burden,
     }
     throw std::runtime_error("transfer work");
 }
+template<class Attachment=std::nullptr_t>
 inline int run(const rotary::Motor &motor,const land::Rig &r,const Design &d,
-               const Start &u,int elapsed,int duration,double *events,int *stop){
+               const Start &u,int elapsed,int duration,double *events,int *stop,
+               Attachment special=nullptr){
     need(u.Lq>0. && u.Lq==u.Lu && u.volts>0. && u.resistance>0. && d.capacitor>0. &&
         d.resistance>=0. && d.stiffness>=0. && d.stiffness<=50000. &&
         d.delay>=0. && d.diode>0. && d.esr>=0. && d.switch_R>=0. &&
@@ -114,13 +117,22 @@ inline int run(const rotary::Motor &motor,const land::Rig &r,const Design &d,
                 high=std::max(high,dc+d.esr*amps);
                 if(amps>.01)tail=j*tick+dt+h;
             }
-            double pad=engage(p,h,torque,load,anchor,K,damper,&friction);
+            double pad=0.,increment=0.;
+            if constexpr(std::is_same_v<Attachment,std::nullptr_t>){
+                pad=engage(p,h,torque,load,anchor,K,damper,&friction);
+            }else{
+                // A friction device supplies an external torque. Its
+                // heat is separate from the rack's viscous drag.
+                double old=friction;
+                pad=special->move(p,tick*j+dt,h,torque,load,friction);
+                increment=friction-old;
+            }
             double delta=p.x.displacement()-x;
             // Separate work actually delivered from shaft work in the
             // electrical approximation.
             shift+=-torque*(f*delta+speed*h);
             double next=.5*K*sqr(positive(p.x.displacement()-anchor));
-            double error=(p.work-offset)+torque*f*delta+next-stored;
+            double error=(p.work-offset)+torque*f*delta+next-stored+increment;
             guard+=error;
             stored=next;
             if(std::abs(pad)>std::abs(aux))aux=pad;
@@ -131,11 +143,13 @@ inline int run(const rotary::Motor &motor,const land::Rig &r,const Design &d,
         double cap=.5*d.capacitor*(dc-u.volts)*(dc+u.volts);
         double magnetic=.75*u.Lq*std::norm(i);
         double electrical=cap+numeric+loss+W+magnetic-field;
-        double mechanical=p.energy()-p.initial+stored+p.ground_loss+p.drag_loss-p.external-W-shift;
+        double drag=p.drag_loss;
+        if constexpr(!std::is_same_v<Attachment,std::nullptr_t>)drag+=friction;
+        double mechanical=p.energy()-p.initial+stored+p.ground_loss+drag-p.external-W-shift;
         need(std::abs(guard)<1.e-8 && std::abs(mechanical)<1.e-7 &&
             std::abs(electrical)<1.e-8,"post trip energy");
         Series a{p.x.body,p.x.foot,p.x.up,p.x.down,p.x.displacement(),floor,reaction,aux,
-            p.energy(),p.drag_loss,p.external,p.ground_loss,friction,stored,field,W,loss,magnetic,
+            p.energy(),drag,p.external,p.ground_loss,friction,stored,field,W,loss,magnetic,
             cap,numeric,electrical,shift,mechanical,peak,tail,high,dc,anchor,effort,r.drag};
         std::memcpy(events+j*sizeof(a)/sizeof(double),&a,sizeof(a));
         if(a.stroke>.065 || a.stroke<-.005){
