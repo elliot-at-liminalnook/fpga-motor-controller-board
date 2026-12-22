@@ -1,0 +1,133 @@
+{
+  "baseline": "a16aeba982c757b4c649875311ef08153294c5ba",
+  "inputs": {
+    "docs/rev-c/datasheet-log.md": "44a8948e59950beb88a9ad803a91c3e54fcb1d938b812129a34d74e250e5c046",
+    "docs/rev-e/INTERRUPT-TEST.md": "aec81a2b3491bca66ad99742761b4e651103d77a23cac2f1830792069dcb85f4",
+    "revc/spice.py": "0b939e1735c24ed5a230f0aaa48d1683eb492bb2960f1a5b1d6ea267279e7b5b",
+    "revc/upstream.py": "d4ff24eede4119f475db3483f929253ea1a13cb027ab83433fce389cb02508eb",
+    "reve/lab/ktt.py": "031038db5c47d2ecf5e3eb63f41204d459fa0f564ece5c7bc0912df478891491",
+    "reve/lab/open_spice.py": "0a0a83cd62ec11d0b1528e38ecfadd98b50aafde8d7598bd1ad777bbb3a276c9",
+    "reve/lab/records.py": "813b8f5d267c87316b7493c6b4b634cb1a2608b6d07c06f5ec6374179a135a18",
+    "reve/lab/sources.py": "82687ecdc4b5a65320c7af4d2927996d40ccce9acf11c86c2ae26612d1d96131"
+  },
+  "outputs": {
+    "reve/evidence/ktt-screen.csv": "3282900f7a86a7d9c5c15f430dd220401b7450d4051ebac0eec84cdab3b42c6d"
+  },
+  "python": "3.14.10",
+  "results": {
+    "charge_nC": {
+      "cds": 176.914557,
+      "cgd": 10.586792999999998
+    },
+    "implemented_nC": {
+      "cds": 176.75073981818184,
+      "cgd": 10.569589
+    },
+    "logs": [
+      {
+        "sha256": "03a7504a1e01d1797d7e08703080f469096889b44096d700deaca0701b7e6b1f",
+        "solver": "ngspice",
+        "steps": 1666,
+        "warnings": []
+      },
+      {
+        "sha256": "b669ac4db378750c408e16f288cc04991f593624078a895ce1dec46d5c15fb2c",
+        "solver": "xyce",
+        "steps": 699,
+        "warnings": []
+      },
+      {
+        "sha256": "54ca088e9390e25d0deba468f0368ec7380d28af190b8c94debb3962f0b8570a",
+        "solver": "ngspice",
+        "steps": 1957,
+        "warnings": []
+      },
+      {
+        "sha256": "e85921fd57f677df27e33bb57ccf6658078de715a35443ca186864f9bcebb184",
+        "solver": "xyce",
+        "steps": 1312,
+        "warnings": []
+      },
+      {
+        "sha256": "cd6ae3139a3179124f5294fb6f5d39e0d4f52761d67cd67f100955e8f9d7cb2e",
+        "solver": "ngspice",
+        "steps": 3663,
+        "warnings": []
+      },
+      {
+        "sha256": "4539d0f87ed940095784fa421addffeefc105780d2fe0f58777459742a323a0c",
+        "solver": "xyce",
+        "steps": 2151,
+        "warnings": []
+      },
+      {
+        "sha256": "1d2001c1c721515054408c756d3390dac9a63c89a0a8b2298cf69323745e274c",
+        "solver": "ngspice",
+        "steps": 1670,
+        "warnings": []
+      },
+      {
+        "sha256": "977f47cd3017a191e4d494fdd592db0b7bc77463c0a9cc2c26f6bf3929caa3f6",
+        "solver": "xyce",
+        "steps": 699,
+        "warnings": []
+      },
+      {
+        "sha256": "f1c2b6e3968dff9f85ec162cbb5f377e8818f4e9211136b617ba141327ae82bd",
+        "solver": "ngspice",
+        "steps": 1964,
+        "warnings": []
+      },
+      {
+        "sha256": "b08e9653fd36a9926d31213932a710b571a85224f36bfe540aa86a158b3e041a",
+        "solver": "xyce",
+        "steps": 1312,
+        "warnings": []
+      },
+      {
+        "sha256": "e39969489f73ae2169f549d20b783e0d26c1bf15d592727dd71a7a6693852f7d",
+        "solver": "ngspice",
+        "steps": 3673,
+        "warnings": []
+      },
+      {
+        "sha256": "cd2dd4c3740b76b8c3d165802c0b44163cbeb5c63f23d898c3d644577ad8fceb",
+        "solver": "xyce",
+        "steps": 2151,
+        "warnings": []
+      }
+    ],
+    "member": "0783420a27c99023e1407bed75f015569526205b045a3c5c2dfc490a489c3416",
+    "sha256": "f69721b50c6f76d3040729ee1a6af845bf62a40cb812a07c255ea3267597f03b",
+    "solvers": {
+      "exe": "/nix/store/xmcdxf82pwjly2chykywmqw6aryf8jwp-xyce-7.10.0/bin/Xyce",
+      "ngspice": {
+        "contributors": "ngspice team and Berkeley",
+        "license": "Berkeley and component notices in the ngspice distribution",
+        "package": "ngspice 47-1",
+        "sha256": "3e0f126c93dc66ac2b80ac3043eba5c57b0ee545aa323cdc06f59b3d86f6a70e",
+        "upstream": "https://ngspice.sourceforge.io/"
+      },
+      "nix_pins": {
+        "nix_runtime.py": "c5d42eab7a0d5a183e5a2cbe3e7180ca7d6bead853410317a6648fcd3a24ed0c",
+        "provenance.py": "63b5fad11876f3933b48b93360b810c4201a7212dc76c12a1fc45084104afe36",
+        "xyce-runtime.json": "577d9c47ef8d7ce629755296c76c29fe314e5a2cf5b56654a12c1acdd286057a"
+      },
+      "packages": 17,
+      "xyce": {
+        "authors": "National Technology & Engineering Solutions of Sandia, LLC and Xyce contributors",
+        "commit": "a592a42ae7472151d1c8e3bca0ca62d27476f2f3",
+        "git_tree": "36a2f69ed8a0731e879c86636ed5b308b4f3f7ee",
+        "github_verification": "unsigned",
+        "license": "GPL-3.0-or-later",
+        "notices": {
+          "COPYING": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+        },
+        "sha256": "db520c6376f8acda00ea87fae62da9af355b4e62448ef3aa947259a96d5cd882",
+        "url": "https://github.com/Xyce/Xyce",
+        "version": "Release-7.10.0"
+      }
+    },
+    "url": "https://www.ti.com/lit/mo/slpm159a/slpm159a.zip"
+  }
+}
