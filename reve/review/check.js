@@ -106,6 +106,10 @@ try{
  overEach('example');setControl('compare_ratio','0');insist($('nominal').textContent.includes('Review the input'),'invalid ratio');
  visit('faults');
  insist($('coastAnswer').textContent.includes('306 / 576'),'lost supply');
+ insist($('whyGuard').textContent.includes('18.176 A'),'paired legs');
+ overEach('permission');setControl('permission','both');insist($('whyGuard').textContent.includes('No disagreement'),'joint loss');
+ overEach('stripFault');setControl('stripFault','silent');insist($('stripDetail').textContent.includes('misses the goal'),'third loss');
+ overEach('engagement');setControl('engagement','10');insist($('timingCost').textContent.includes('only 111'),'tolerance corner');
  overEach('disturbance');overEach('withdraw');press('[data-value]');
  visit('control');overEach('ratePort',()=>overEach('levelPort',()=>overEach('syncPort')));press('[data-value]');
  visit('network');overEach('axisCount',()=>overEach('axisGroup',()=>overEach('logRate',()=>overEach('traffic'))));

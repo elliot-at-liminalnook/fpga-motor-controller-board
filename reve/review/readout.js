@@ -30,7 +30,24 @@ function hazards(){
  <div class="panel"><h3>What would change the decision?</h3>
  <ol class="remarks"><li>Bound the real delay from excess current to both switches ceasing conduction, including electrical noise and a failed supply.</li><li>Prove that every credible open, short and loss of input has a viable path for energy. Include local capacitors.</li><li>Show how an independent support catches the actual moving mass. Require a deliberate reset and new permission before restart.</li></ol>
  ${tool('trials/land','Explore the moving leg')}</div>
- </div>`;
+ </div>
+ <div class="air">${section('04 · Check a reflex without blocking it','A 2 ms permission lets the leg adapt between host messages. The local observer checks what the leg decided to do with that permission.')}</div>
+ <div class="panel">
+ <div class="inputs">${pick('permission','Compare simulated feedback',{pair:'Same permission, two healthy legs',freeze:'One frozen position signal',both:'Two frozen position signals'},'pair')}</div>
+ <div id="compareGuard" class="block"></div><div id="whyGuard" aria-live="polite"></div>
+ ${refs(['LAND-CHECK','How the second calculation works'],['STANDING','Command expiry'],['ARREST','Timed position check'])}
+ </div>
+ <div class="panel block"><h3>Can a separate strip see the joint move?</h3>
+ <p class="note">Two beams watch alternating openings in a moving strip. This gives a second way to detect travel when both primary reports freeze. A quarter electrical turn is 4.5° of motor rotation here. Current may already be wrong by then.</p>
+ <div class="inputs block">${pick('stripFault','Change the installation',{base:'Nominal assembly range',skew:'Misalign one beam by 190 µm',delay:'Delay both beams by 400 µs',silent:'Freeze this channel too'},'base')}</div>
+ <div id="stripDetail" aria-live="polite"></div>
+ ${refs(['RACK','How the optical test can fail'],['RACK-TEST','Selection rules'],['rack_fresh-summary.csv','Fresh results'],['VETO-TIME','Processor budget'])}</div>
+ <div class="air">${section('05 · Catch the weight after the warning','See what a few milliseconds cost when a moving leg loses its motor. Each bar covers 32 fresh legs at five freeze times.')}</div>
+ <div class="panel">
+ <div class="inputs">${pick('engagement','Time until support engages',[[2,'2 ms'],[5,'5 ms'],[10,'10 ms'],[15,'15 ms'],[20,'20 ms'],[30,'30 ms']],5)}</div>
+ <div id="timingCost" aria-live="polite"></div>
+ ${refs(['RACK-STOP','Simulated support'],['RACK-BUDGET-TEST','How the target was chosen'],['rack_budget_fresh-summary.csv','Assembly corners'])}</div>`;
+ vigilance();
  function display(){
    const k=value('disturbance'),pulse=k==='pulse',key=pulse?'expected':k;
    const supported=['expected','common'].includes(key);
@@ -318,4 +335,51 @@ function sources(sub){
  $('previousDoc').onclick=()=>{page--;lookup()};
  listen('docSearch docType',()=>{page=0;lookup()});listen('needId',lesson);listen('inputSearch inputType',inputTable);
  lesson();lookup();inputTable()
+}
+function vigilance(){
+ function guard(){
+   const k=value('permission'),pair=k==='pair',dual=k==='both';
+   const a=D.guard[pair?'13368_normal':'13360_'+k],b=pair?D.guard['13384_normal']:a;
+   const lines=pair?[series('Leg 13368',a,2,.001,.05),series('Leg 13384',b,2,.001,.05)]:
+     [series('Actual compression',a,6,1000,.05,{wash:true}),series('Sensor',b,1,.001,.05,{dashed:true})];
+   const i=a.findIndex(r=>r[4]||r[5]);
+   const flags=pair?[]:[{t:15,desc:'Position frozen at 15 ms'}];
+   if(i>=0)flags.push({t:a[i][0]*.05,desc:`Disagreement at ${f(a[i][0]*.05,2)} ms`});
+   plot('compareGuard',lines,{yTitle:pair?'Current requested after rate limiting':'Compression',unit:pair?'A':'mm',x0:12,x1:40,
+     cursor:pair?21.6:36.5,dp:3,flags});
+   const noteText=pair?
+    box('Both responses are legitimate.',`The current requests differ by ${f((b[432][2]-a[432][2])/1000,3)} A at 21.6 ms. Any single prediction using only the host messages must miss by at least half the difference on one leg. The local check uses the sensor history and stays within 1 mA across all 32 healthy landings.`):
+    box(dual?'No disagreement detected.':'The rotating shaft gives it away.',(dual?
+      'Both readings agree even as the leg keeps moving. All 32 legs exceeded travel.':
+      'The compression reading stays still while the shaft turns. The additional comparison flags 32 of 32 cases.')+
+      ' The simulated motion continues after any warning so we can see the consequences. The controller never sees the actual compression curve.',dual);
+   el('whyGuard',noteText)
+ }
+ function rack(){
+   const r=D.strip.find(row=>row.variant===value('stripFault'));
+   const ok=!r.false&&!r.miss&&r.travel===r.stroke;
+   el('stripDetail',metrics([
+     ['Before a quarter turn',scoreText(r.covers,r.angle),'With 50 µs reserved to withdraw',r.miss?'negative':'positive'],
+     ['Before 65 mm travel',scoreText(r.travel,r.stroke),'Only cases crossing that line',r.travel===r.stroke?'positive':'negative'],
+     ['Premature alarms',scoreText(r.false,r.n),'Including healthy controls',r.false?'negative':'positive']
+   ])+box(ok?'Early enough for this test.':'This installation misses the goal.',(r.miss?'An absent or premature warning earns no credit.':`Shortest remaining lead before a quarter turn was ${f(r.min_us)} µs.`)+` A single marker at 2 mm warned in time in ${r.vane} of ${r.angle} quarter-turn cases. A warning cannot support the weight of a falling leg.`,!ok))
+ }
+ function engagement(){
+   const ms=+value('engagement'),r=D.support.find(x=>x.action==='wait'+ms);
+   const test=D.support.filter(x=>x.ms===ms&&x.action.startsWith('corner'));
+   const lower=test.length?Math.min(...test.map(x=>x.captured)):null;
+   const prev=D.support.find(x=>x.action==='prior'+ms);
+   const base=D.passive.find(x=>x.action==='bare');
+   el('timingCost',metrics([
+     ['Held and settled',scoreText(r.captured,r.n),'Including those with hard impacts',r.captured<r.n?'negative':'positive'],
+     ['Also within impact limit',scoreText(r.clear,r.n),'Ground force at most 328 N, rounded'],
+     ['Maximum support force',fmt(r.peak_support_N,'N',0),'Ideal support only'],
+     ['Peak absorption rate',fmt(r.power_W,'W',0),'Short event, across these trials']
+   ])+'<div class="block">'+D.support.filter(x=>x.action.startsWith('wait')).map(x=>
+     bar(x.ms+' ms',x.captured,x.n,x.ms===ms?colors[1]:colors[0],scoreText(x.captured,x.n))).join('')+'</div>'+
+     note('The model connects a spring and damper at the current position after power is removed. On a separate earlier set, removing drive alone used up the available travel in all '+base.n+' trials.')+
+     (prev?box('Check part variation.',`At ${ms} ms the earlier design held ${prev.captured} of 160. The revised design held ${r.captured}, but only ${lower} at the weakest result across four tolerance combinations. No physical device has demonstrated this response.`,true):
+       box('A design target only.','Choose 2 or 10 ms to include the previous design and changes in spring stiffness and damping.')))
+ }
+ listen('permission',guard);listen('stripFault',rack);listen('engagement',engagement);guard();rack();engagement()
 }

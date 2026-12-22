@@ -894,3 +894,115 @@ QTHREADS=1 QTIMEOUT=3600 revc/force/affordable/team/q bash -ec '
     python3 -Bm reve.lab.crossing
     python3 -Bm unittest reve.tests.test_crest'
 ```
+
+## Compare price, supply, motor operation and physical gate limits together
+
+Use the [cost contract](../docs/rev-e/PRICE-TEST.md), [driver substitutions](../docs/rev-e/GATES.md) and [return test](../docs/rev-e/RETURN-PATH.md). The price records preserve indexed observations separately from downloaded pages. Metadata checks do not query stock. Add `--local` to the relevant catalog passes to check available cached pages. Obtain permitted sources using the procedure above.
+
+```sh
+QTHREADS=1 QTIMEOUT=7200 revc/force/affordable/team/q bash -ec '
+    for group in supply assembly dist shops drivers returns
+    do
+        python3 -Bm reve.lab.sources "$group"
+    done
+    for step in merchants offers installed price_drivers damped_cost
+    do
+        python3 -Bm "reve.lab.$step"
+    done
+    for step in priced_motion paired_feed driver_check recharge small_edge damp shared_gate package_damping pause skew resolution
+    do
+        python3 -Bm "reve.lab.$step" --workers 4
+    done
+    python3 -Bm unittest reve.tests.test_shopping reve.tests.test_paired_feed reve.tests.test_gate_paths reve.tests.test_return'
+```
+
+## Commission an unfamiliar machine and check its timing
+
+[Use the planner](../docs/rev-e/BUILDER.md) from the repository root with only the Python standard library. Its reports do not grant permission. Missing safety data is a valid reason to refuse a calculation.
+
+```sh
+python3 -Bm reve.controller.review --list
+python3 -Bm reve.controller.review --motor D50 --task land --point 34.56 12 8 .9 42
+python3 -Bm reve.controller.review --motor N20Q --task touch --sensors shaft
+```
+
+Reproduce [combined electrical calibration](../docs/rev-e/INTAKE.md), [mechanical fitting](../docs/rev-e/DYNAMICS.md), [a known added mass](../docs/rev-e/MIRROR.md), [actual movement](../docs/rev-e/SPIN.md) and [scheduling](../docs/rev-e/RETIME.md). Compare read-only proposals with independent calculations. Retain common errors.
+
+```sh
+QTHREADS=1 QTIMEOUT=7200 revc/force/affordable/team/q bash -ec '
+    for step in intake quiet disk_cases spin parabola mirrored retimed
+    do
+        case "$step" in
+            disk_cases|parabola) python3 -Bm "reve.lab.$step" ;;
+            *) python3 -Bm "reve.lab.$step" --workers 4 ;;
+        esac
+    done'
+```
+
+## Compare the expansion channel and the processor schedule
+
+[The sensor link](../docs/rev-e/PORT.md) and [finger comparison](../docs/rev-e/PORT-HAND.md) require the saved data from C. [The observer](../docs/rev-e/OBSERVER.md) and [schedule](../docs/rev-e/OPTION.md) test separate compute paths. Check the latter with the original and earlier clock marker.
+
+```sh
+QTHREADS=1 QTIMEOUT=7200 revc/force/affordable/team/q bash -ec '
+    python3 -Bm reve.lab.observations
+    python3 -Bm reve.lab.port
+    python3 -Bm reve.lab.port_hand --workers 4
+    python3 -Bm reve.lab.search_contact --workers 4
+    python3 -Bm reve.lab.observer
+    python3 -Bm reve.lab.observer --routes
+    python3 -Bm reve.lab.option
+    python3 -Bm reve.lab.advance_mark
+    python3 -Bm reve.lab.builder'
+```
+
+## Pass a switching decision into the mechanism
+
+[Switch timing](../docs/rev-e/SECONDS.md), [independent cutoff](../docs/rev-e/LEVER.md), [moving foot](../docs/rev-e/TOE.md) and [response selection](../docs/rev-e/RESPONSE.md) keep earlier failures. Run these in order against versioned inputs. Use four workers within one job. The selection and confirmation commands write only scratch unless explicitly recording a new experiment.
+
+```sh
+QTHREADS=1 QTIMEOUT=10800 revc/force/affordable/team/q bash -ec '
+    for step in resistor discharge both_off volt_seconds area_drive area_trim area_stop leverage confinement earlier flight
+    do
+        python3 -Bm "reve.lab.$step" --workers 4
+    done
+    python3 -Bm reve.lab.touchdown
+    python3 -Bm reve.lab.arrival --workers 4
+    python3 -Bm reve.lab.sole --workers 4
+    python3 -Bm reve.lab.sole --workers 4 --held
+    python3 -Bm reve.lab.toe --workers 4
+    for step in toe_search leg_gain
+    do
+        python3 -Bm "reve.lab.$step" --workers 4
+        python3 -Bm "reve.lab.$step" --workers 4 --fresh
+    done'
+```
+
+## Reproduce the last response and its counterexamples
+
+The [observer](../docs/rev-e/LAND-CHECK.md), [additional motion evidence](../docs/rev-e/RACK.md), [withdrawal](../docs/rev-e/RACK-STOP.md) and [Arm timing harness](../docs/rev-e/VETO-TIME.md) are distinct checks. This sequence compares new results with the checked-in records without replacing them.
+
+```sh
+QTHREADS=1 QTIMEOUT=3600 revc/force/affordable/team/q bash -ec '
+    python3 -Bu -m reve.lab.land_check --workers 4
+    python3 -Bu -m reve.lab.rack --workers 4 --both
+    python3 -Bu -m reve.lab.rack_stop --workers 4
+    python3 -Bu -m reve.lab.rack_budget --workers 4 --both
+    python3 -Bu -m reve.lab.veto_time
+    python3 -Bm unittest reve.tests.test_landing_check'
+```
+
+## Check the delivered report and evidence
+
+[Open the local page](../docs/rev-e/index.html) directly. The charts and calculator do not require a server or network. The research links point into this repository or to labeled outside sources. Regenerate and compare the report before reviewing a change. The isolated Chromium check uses a temporary profile, blocked network resolution and one CPU core. Run it on its own, outside the memory-limited compiler wrapper.
+
+```sh
+python3 -Bm reve.lab.atlas
+python3 -Bm reve.lab.atlas_check
+python3 -Bm reve.lab.readback
+sha256sum --check --quiet reve/receipts.sha256
+```
+
+Add `--local` to `readback` to require the cached source files and verify their bytes. Sources recorded only as a public web observation do not have downloaded bytes to compare. Readback checks file identity and references. To verify observed behavior, run the relevant experiments above.
+
+For a reviewed change, update the specific data first. Use `python3 -Bm reve.lab.atlas --record` to refresh the page and its receipt. Then use `python3 -Bm reve.lab.readback --local --record-index` to refresh the versioned list of JSON files. Review the diff and rerun the checks without recording. Never use a recording pass to clear an unexplained discrepancy.

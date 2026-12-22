@@ -158,6 +158,11 @@ class Extract:
           land=tab('leg_gain_fresh-cases',
               'device id case L spring peak_A status end_max_mm_s peak_frame ground clear impact stroke_mm stroke_pad_mm low high peak_rad_s copper_J returned_J alarm touch effort good'),
           flight=tab('flight-summary'),sole=tab('sole_held-scores',predicate=lambda x:x['lot']=='confirmation'),
+          guard=h('land_check-signals','index change','frame read_um issued estimate reason match travel',
+                  lambda r:r['frame']<=800 and ((r['index'] in (13368,13384) and r['change']=='normal')
+                  or (r['index']==13360 and r['change'] in ('both','freeze'))),decimals=7),
+          strip=tab('rack_fresh-summary'),support=tab('rack_budget_fresh-summary'),
+          passive=tab('rack_stop-summary'),
           armScores=tab('reaction-cases','case mode event_H_A peak_N positive_window_mJ command_step_A post_drop_mm reported witness trip cut'),
           arm=h('reaction-signals','case mode',
                 'ms normal_N hand_N proposed_A H_true_A E_true_A peak_A pending on',
