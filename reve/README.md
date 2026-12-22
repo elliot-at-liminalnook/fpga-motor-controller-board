@@ -474,3 +474,19 @@ python3 -Bm reve.lab.open_spice
 python3 -Bm reve.lab.ringing
 python3 -Bm unittest reve.tests.test_passive'
 ```
+
+### Repeated positions
+
+To replay [stuck reader comparisons](../docs/rev-e/REPEATS.md), run the selection, sensor tests and feedback tests in this order. The three drive studies run new current and angle loops.
+
+```sh
+QTHREADS=1 QTIMEOUT=4500 revc/force/affordable/team/q bash -ec '
+for step in plausible watch_motion motion_union neighbors fresh travel
+do
+  python3 -Bm reve.lab.$step
+  case "$step" in
+    motion_union|fresh|travel) python3 -Bm reve.lab.$step --drive --workers 3 ;;
+  esac
+done
+python3 -Bm unittest reve.tests.test_plausible reve.tests.test_neighbors reve.tests.test_fresh reve.tests.test_travel'
+```
