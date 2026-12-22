@@ -490,3 +490,15 @@ do
 done
 python3 -Bm unittest reve.tests.test_plausible reve.tests.test_neighbors reve.tests.test_fresh reve.tests.test_travel'
 ```
+
+### One arm with two current processors
+
+[Compare five paired responses](../docs/rev-e/REACTION.md). The two current processors control the shoulder and elbow of **one arm**. The original [isolated tool environment](../docs/rev-e/TOOLS.md) is required. The empty-motion command regenerates the checked `out/region_normal.npy` training trace. Each following comparison uses its own private copy of the old source.
+
+```sh
+QTHREADS=1 QTIMEOUT=5000 revc/force/affordable/team/q bash -ec '
+python3 -Bm reve.lab.paired_arm
+python3 -Bm reve.lab.reaction --workers 3
+python3 -Bm reve.lab.react_check --workers 3
+python3 -Bm unittest reve.tests.test_reflex'
+```

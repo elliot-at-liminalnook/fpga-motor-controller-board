@@ -1,0 +1,189 @@
+{
+  "baseline": "a16aeba982c757b4c649875311ef08153294c5ba",
+  "inputs": {
+    "docs/rev-e/REFLEX-TEST.md": "40a626e041ec09514f00c95f27771bb5fc053dcb9ebaf9111ce7048b4145eed8",
+    "revc/arm_tools.py": "1f7f35d8d89f0de95e69758ee27924fc48c0a04f66ee8f509b8ddb9ee765609c",
+    "revc/force/elbow.py": "7949e3ba129ea4fa1bf81f4a93b780d8b9c812dbf1553fa29db3cf94cb22f98a",
+    "revc/force/evidence/percussion.json": "4066cb2a8574f286c619646c1512dd5b30ffb9a1e1849f8a0b58842a8e2753aa",
+    "revc/force/percussion.py": "15ec89be9c11f6c328d8bd8284e611986461d77dc1bd85f5a578865b76ed4092",
+    "revc/force/watch/effect.h": "846c26201473b0bd44b87de56c13f232aeb00bf4917d391785df7016d114064c",
+    "revc/force/watch/local.hpp": "5bff303e52d52b7dbf8b35580385145499e917da3a55e9bfb6b01416a4aa5f81",
+    "revc/force/watch/policy.c": "c6338a18a2ce90e11d83a638395b6f3db57e9ad78874ba80a1a1dd630854a369",
+    "revc/m4/arm_trial.cpp": "97b56da5ce0f92a3620e66a6180ecdd7bbc947c54e78321134fbe7d71910adfa",
+    "revc/reference/architecture-packages.txt": "e7e07052f2ae7b9ccd46c4bba2ba24cb28a8328e5441595dfa4431a9fc597b67",
+    "reve/lab/arm_origin.py": "37398a7febdc9949bf33c6edd143a7fa77d638e4ffe795c6b9abad2566db361c",
+    "reve/lab/paired_arm.py": "dd618c253b22fff97524d0a713b4c3372f4fbe52bd900cdb24cdf8bf6ca5d559",
+    "reve/lab/records.py": "813b8f5d267c87316b7493c6b4b634cb1a2608b6d07c06f5ec6374179a135a18",
+    "reve/lab/toolchain.py": "1beb51086dec55be411605ba5419033b20ba2f3e1f2305b38201df9b68bd0cd5"
+  },
+  "outputs": {},
+  "python": "3.14.10",
+  "results": {
+    "build": {
+      "base": {
+        "adapted": {
+          "m4/carry.h": "3e7e63a870db894eae48e63fc837e6a70ec2c58134eb17161b0748846fa65fe5",
+          "m4/execute.hpp": "6beafc6fa440e501af483764a926c300efb3dc2fe02dcbeb64c2ebf6177dd28b",
+          "m4/live.cpp": "98e7e40307340e9cd3217c183942b7bad57ef7db066e5c7571408c5e8710d679",
+          "m4/step.c": "5bfa0b6ce7b04a4b2237a22ffad035b5c97c303872c6c41bd41d88610e4b2ecf"
+        },
+        "assembly": "02a3ce24c2840d5d57a05798080dbdc0c2e37031340e4a40df3eac6f63e6fedf",
+        "code_hash": "579dcc537b1a0390eccc90434f72b1aafca5bce6f2fdea2861c9c0dce78b148f",
+        "compile": [
+          "clang-23",
+          "--target=thumbv7em-none-eabi",
+          "-mcpu=cortex-m4",
+          "-mthumb",
+          "-mfpu=fpv4-sp-d16",
+          "-mfloat-abi=hard",
+          "-std=c11",
+          "-O3",
+          "-ffp-contract=off",
+          "-ffreestanding",
+          "-fno-builtin",
+          "-fno-unwind-tables",
+          "-fno-asynchronous-unwind-tables",
+          "-nostdinc",
+          "-Werror",
+          "-Wall",
+          "-Wextra",
+          "-c",
+          "-mllvm",
+          "-arm-restrict-it"
+        ],
+        "decode": "d3e9ad4bbe11110defe09793d9116b92b9fb94dc425f77e960711f88c67f5f6a",
+        "function_bytes": 3572,
+        "libraries": {
+          "libLLVM.so.23.1": "edd0ff8c7e5144d01045164ddb2a32c472e9f27a608987859ed4885ee122db2a",
+          "libclang-cpp.so.23.1": "c19b18002c63873b64ae619839d67327cb6e760801f6ec0008cfd56e37d3300a"
+        },
+        "native": [
+          "g++",
+          "-B/usr/bin/",
+          "-std=c++17",
+          "-ffp-contract=off",
+          "-O2",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-I/arch/usr/include",
+          "-L/arch/usr/lib"
+        ],
+        "packages": "e7e07052f2ae7b9ccd46c4bba2ba24cb28a8328e5441595dfa4431a9fc597b67",
+        "recipe": "4cdc9292d04aa036451e2be3f1e40f5774ee1277e50a5a09c47845f24d117007",
+        "shared_objects": [
+          "ld-linux-x86-64.so.2",
+          "libLLVM.so.23.1",
+          "libc.so.6",
+          "libclang-cpp.so.23.1",
+          "libdebuginfod.so.1",
+          "libm.so.6",
+          "libstdc++.so.6",
+          "libzstd.so.1"
+        ],
+        "sources": {
+          "m4/angle_guard.h": "b344d7912f17363767f5b480b0f25d38cd2c3490d77830189ac059e97793577e",
+          "m4/arm_trial.cpp": "97b56da5ce0f92a3620e66a6180ecdd7bbc947c54e78321134fbe7d71910adfa",
+          "m4/assemble.c": "4764fbdd57d89e2eca0cc0f85afc88757002d0083c2757d453f1e33fbcbde9dd",
+          "m4/carry.h": "fef79f8ca784a0e0d9c8ff7196b6f8434a136e9cb82618163dbc62739796434f",
+          "m4/collector.hpp": "ee2593e4109db7a6f0f1be3b7813ef9d8f56bc837264447cebf1cafbd5c0d29d",
+          "m4/edges.h": "f54268216c1b813a58f1633d7488823c53db20db6196793f4f110bf358eb15b0",
+          "m4/execute.hpp": "d0dcfc4d7f1dea56143481c69dce4f86045decc92734b88b6539911330beb58d",
+          "m4/fraction.c": "33c49244f3cad24da8eaa18f03ee5ef2881fe6f1aa5f400ed5d72e21cfcb2950",
+          "m4/frame_jump.h": "e6e2ddecbfbfcb21653547c5ca96f4c8cfaad36a6b31c2fab370bb5f4e3f58e1",
+          "m4/front.hpp": "7438179a52b5f81612c73a4ed75e83ef2a70fa4ecead7cae0ec1f96d2d15a562",
+          "m4/limb_capture.hpp": "361f7eb26a763b9c98419fd9eb2f005cac2289e75a32adde7849e7ed76268d67",
+          "m4/live.cpp": "a5615e4496c60f8c9feb1850a38b89bb164a78269d3a971977f4971aa7074e1b",
+          "m4/load_check.h": "23f6d099fde6047701826a84c5f3e11ceec6704d90308f4bab15a5bb2b10725c",
+          "m4/pairing.h": "ffaf76bffa9a5deda9fee6ef5751779df1c2beddffbeb2e497195889e20217d0",
+          "m4/phase_veto.hpp": "11d22f10fff1629ffe6203c25fdaff89f9d29eb2d8d287c0f69f3de78da99308",
+          "m4/sampled.hpp": "1b1adb5890d0d26baa5405ddc6f32a953b95cc61ce6cd825ecdf7c4b5badfd28",
+          "m4/shaft_check.h": "3ffc7944ce431f05273607263c7ed1068475b6125b9307b0fe178fa2046cd516",
+          "m4/step.c": "2784c92e32d511bd2d613cdc25a49a68c05e73b9d28078531610a6ecc551574f",
+          "m4/stream.hpp": "2e23d03a290d3dbbbb6d470729bba4585a4e5f819379743242c777562f13515c",
+          "m4/trace_cost.hpp": "4fd6f0021f1b11a0ec5d522b2d587b9e8dcddcbc3d0032946d01cf1cdd3dbbc0",
+          "m4/witness.hpp": "0702020fd9df27c114b8d2b760d60121aaa0313e3ecb6d5f40b497d751cc9767",
+          "plant/charge.hpp": "83fdd89ab0bbfc6a07f56be64f75e7e3cf731f29c3f85dc3f590aa1ad28b4988",
+          "plant/flex_arm.hpp": "fb5cb88ed428fb2a54a855fa288ccc8239ef62b448b4b57aded31d07bc37269b",
+          "plant/friction.hpp": "5805670473ffea14ac43778e3f69c0a1f1103d694757557747b6cacebd08e48a",
+          "plant/hand_stop.hpp": "ff9a2c00968f0753d9de258e788bd44a8fe94825d62fccdb3067780aed28435c",
+          "plant/inline.hpp": "b6bb2936f05862ce8728f3d962bc7769eb2dae1fdf5a04c8900fc96d02f9baf8",
+          "plant/motor.hpp": "857c8a1460ed181effcc143f0193929ecd4dfd2c04b35e849419221b3d42402d",
+          "plant/progress.hpp": "ebf0d88a772e4e76faf135cc415e6fbd83ef8fee26720580597e18ecdba1e18a",
+          "plant/search.hpp": "a4dfd4db0f2d2a3dd60553c5e207b1f1fbf78a9f82b7c143fc62e30ada2402e5",
+          "plant/serial_arm.hpp": "064a8a8f7a1f7b6bdb065d50e3b9e8ec0a9f5458232c4027d61c189bfd542ff2",
+          "plant/servo.hpp": "08352d5bc23345ae81056a49426804b7fd3cb574bfee4717eac0db75424093ea"
+        },
+        "table": "0cc6a92ad9aa155b08b48b83f22a91c1c95d631332cd4364536399d1104a188c",
+        "tools": {
+          "clang-23": "clang version 23.1.7",
+          "gcc": "gcc (GCC) 16.2.1 20260810",
+          "ld": "GNU ld (GNU Binutils) 2.47.20260726",
+          "objdump": "GNU objdump (GNU Binutils) 2.47.20260726"
+        }
+      },
+      "collector": {
+        "assembly": "38f8bd1b90eb719f80a0cf482d82ea32803c963da2f4a42eaa8e8a6ae37b88c4",
+        "code_hash": "b38d551522e764f93b6ebd8a462db5858f95b4735a0ad1eb5f4a28e979140f64",
+        "function_bytes": 1064,
+        "timing": "b1a1cf60ea4301f2d6b7cec3e4d3278b61e241a0f7de806234825913280238e6"
+      },
+      "core": {
+        "asm": "d3218aef83b3d3dd85990f709184a618a28d08960299c60679eab84bdefcdcf1",
+        "code": "159025fa601bd5e9ba62bcb97e1392c1abbe300a5f894c5312c7ec45b735dbc7",
+        "cost": "05ecf631bb72bf50229d64fe1649c1395ade35116713bbb191791ac159b238b5",
+        "flags": [
+          "clang-23",
+          "--target=thumbv7em-none-eabi",
+          "-mcpu=cortex-m4",
+          "-mthumb",
+          "-mfpu=fpv4-sp-d16",
+          "-mfloat-abi=hard",
+          "-std=c11",
+          "-O3",
+          "-ffp-contract=off",
+          "-ffreestanding",
+          "-fno-builtin",
+          "-fno-unwind-tables",
+          "-fno-asynchronous-unwind-tables",
+          "-nostdinc",
+          "-Werror",
+          "-Wall",
+          "-Wextra",
+          "-c",
+          "-mllvm",
+          "-arm-restrict-it"
+        ],
+        "kind": "change",
+        "size": 4088,
+        "step": "6826dd94b5e2cf444f446375352fba3555fe612e97a9ee80125917a58b13351e"
+      },
+      "inputs": {
+        "m4/arm_trial.cpp": "48c81d79d6e1763a63801bf06cd4c5a2da89529b7a94a07a8e4815227cccd928",
+        "m4/carry.h": "3e7e63a870db894eae48e63fc837e6a70ec2c58134eb17161b0748846fa65fe5",
+        "m4/execute.hpp": "102c5e01ad8abd53794bedd01f0d0c406654a09453ba6d9ddd810e6c5667d7ce",
+        "m4/live.cpp": "6aa4fdf07ee9ffc9acb580957af76983cc95c8b5d7222c8ad798a293bd62ae32",
+        "m4/step.c": "6826dd94b5e2cf444f446375352fba3555fe612e97a9ee80125917a58b13351e",
+        "m4/witness.hpp": "37ed9915e3415eaf9188f980fc61b6f3b5862200a5e1eb74ab092349264ea558",
+        "plant/flex_arm.hpp": "ea0f0c579d6402e818d8d9fd0eeaf7b85ad1cc3d95d568b0c937485db0a1f6d7",
+        "plant/hand_stop.hpp": "12e662bdd7d661dc8e38a7f3a1d3f9b7def47d4b5a00fd3d90d53456a77f37a3"
+      }
+    },
+    "frames": 5580,
+    "reference": 1117,
+    "run": {
+      "ids": [
+        "region_normal"
+      ],
+      "load": "cd1c85f06ddc2b34922d6029f63c4c971cbebf7381a0b98e5c436676bb7f52f0",
+      "mechanical": "112784e429348dfb82741bcb116ae1b2ef8fb5962f6a5334c9697e6a20f67463",
+      "raw": "3b78ca279379a35a14abaef79a1f41d5206f64f84b849efbc9a20168aba0f85b",
+      "sensors": "6ea5a73b93fac562773c1d7a08b3b590ac21f1ca266a01d08be7f61143a7976c",
+      "stimulus": "163771b15f01a9b0dbbea8809f4c12188763ce372d1c52eabda4a46925886ffe",
+      "touch": "b7b9c6dc1b38519fcaf408338ad01ef1b034883b2de1b8599ad26de007c3d5fb",
+      "veto": "b810567837299cf883d39aa92ca9023501843fd7cb087c4cac5ea16b083d066a",
+      "watch": "25be0e8088ec3f9e74f7bbd5e712a2b3e4c2be5ffa3538173ad730a1327aa362"
+    },
+    "source": "ff876dff6dc4bfa1f3f68369464ccbad5d5268ea9d5288e3304e6493e5b1eb76"
+  }
+}

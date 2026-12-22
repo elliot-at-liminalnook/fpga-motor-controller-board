@@ -1,0 +1,7 @@
+# Does waiting reduce the effect of a false signal without making impact worse?
+
+**Repeat the immediate, zero and tapered responses on other sensor draws.** The [original comparison](../../reve/evidence/reaction-cases.csv) cut winding current during a false retreat, but the slow reach grew harsher. The short sweep still violated the drive check. The [control contract](REFLEX-TEST.md) and 500 µs timeout stay in force.
+
+Use distinct synthetic sensor numbers 7050–7055 with fresh matched phase, bandwidth, transit, gain and noise. Include 7050–7052 for the false positive in air, the slow reach, slow loaded reach and a fast strike. The settings in the next block omit the known payload correction, add 25 µs to the acceleration reading, measure only one torque path or add a 0.15 g vibration. Include a fast motion without contact to reveal nuisance trips. Measure a 300 ms post-trip tail for every fast strike that still disables. If a strike can complete without disabling, shorten that trial to its original length and disclose the change. These are new sensor populations on the same mechanisms, with the same contact geometry for each named case.
+
+Keep actual peak force, measured response times, drive refusals, estimated command deviation, winding peak, positive work and post-trip motion separate. Favor reducing false-command exposure only where physical performance is adequate. A trusted fallback requires its own evidence.
