@@ -1,0 +1,61 @@
+{
+  "observed_utc": "2026-12-22",
+  "sources": {
+    "e563": {
+      "id": "e563",
+      "locator": "ST DS14258 pp. 2,62 and alternate functions. PTP and dedicated MAC",
+      "sha256": "f9497fcad236b767810db349d3b8e54829c29cf81a3e4c46ea31ade437871144",
+      "type": "pdf",
+      "url": "https://www.st.com/resource/en/datasheet/stm32h563zi.pdf"
+    },
+    "ecomms": {
+      "id": "ecomms",
+      "locator": "TI AM243x SPRSP65J pp. 1–2,261. R5F, industrial communications, ordering options",
+      "sha256": "8c479e384b37a0929adf49e5badc02cc351417b6f10018a27dbaa963e21663b3",
+      "type": "pdf",
+      "url": "https://www.ti.com/lit/ds/symlink/am2434.pdf"
+    },
+    "edco": {
+      "id": "edco",
+      "locator": "SiTime SiT3521 pp. 1–2 and digital frequency pulling. Differential outputs, extra interface",
+      "sha256": "0cc23a30d560bb2d7ab21534dfdc1ad5b8e3689b368a3d640233a80a9e7f5f71",
+      "type": "pdf",
+      "url": "https://www.sitime.com/datasheet/SiT3521"
+    },
+    "edcsync": {
+      "id": "edcsync",
+      "locator": "Beckhoff Distributed Clocks. Reference time, propagation and continuous correction",
+      "sha256": null,
+      "type": "web",
+      "url": "https://infosys.beckhoff.com/content/1033/ethercatsystem/2469118347.html"
+    },
+    "efan": {
+      "id": "efan",
+      "locator": "TI SCAS895B pp. 1,7,10. LVCMOS distribution, load and skew",
+      "sha256": "7b5ccb44b8bc0016ad2ccc11335aaed807d6dd04dce0078dc0ea0fc196be7820",
+      "type": "pdf",
+      "url": "https://www.ti.com/lit/ds/symlink/cdclvc1110.pdf"
+    },
+    "eptp": {
+      "id": "eptp",
+      "locator": "TI SNOSAY8F p. 1 and IEEE 1588 descriptions. DP83640 time stamps and GPIO triggers",
+      "sha256": "b440c211a6419242dae35df9ccae43ab9286cc1894604b4441372d30a2c5f40b",
+      "type": "pdf",
+      "url": "https://www.ti.com/lit/ds/symlink/dp83640.pdf"
+    },
+    "eswitch": {
+      "id": "eswitch",
+      "locator": "Microchip KSZ9477S DS00002392C p. 1 and 4.4. Gigabit switch, priority queues, transparent clock",
+      "sha256": "73deb606faa230e834c6175490e24e4b6aec67fe22f136c9b3160751cc6c6d6f",
+      "type": "pdf",
+      "url": "https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ProductDocuments/DataSheets/KSZ9477S-Data-Sheet-DS00002392C.pdf"
+    },
+    "evc": {
+      "id": "evc",
+      "locator": "SiTime SiT3808 pp. 1–2,10. Voltage-controlled alternative, absolute tuning budget and aging",
+      "sha256": "01c39375c5b1bedc7535e3e099063fd54226e732f091b02badd7590068cdafa0",
+      "type": "pdf",
+      "url": "https://www.sitime.com/datasheet/SiT3808"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+id	type	url	locator
+evc	pdf	https://www.sitime.com/datasheet/SiT3808	SiTime SiT3808 pp. 1–2,10. Voltage-controlled alternative, absolute tuning budget and aging
+edco	pdf	https://www.sitime.com/datasheet/SiT3521	SiTime SiT3521 pp. 1–2 and digital frequency pulling. Differential outputs, extra interface
+efan	pdf	https://www.ti.com/lit/ds/symlink/cdclvc1110.pdf	TI SCAS895B pp. 1,7,10. LVCMOS distribution, load and skew
+eptp	pdf	https://www.ti.com/lit/ds/symlink/dp83640.pdf	TI SNOSAY8F p. 1 and IEEE 1588 descriptions. DP83640 time stamps and GPIO triggers
+eswitch	pdf	https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ProductDocuments/DataSheets/KSZ9477S-Data-Sheet-DS00002392C.pdf	Microchip KSZ9477S DS00002392C p. 1 and 4.4. Gigabit switch, priority queues, transparent clock
+e563	pdf	https://www.st.com/resource/en/datasheet/stm32h563zi.pdf	ST DS14258 pp. 2,62 and alternate functions. PTP and dedicated MAC
+ecomms	pdf	https://www.ti.com/lit/ds/symlink/am2434.pdf	TI AM243x SPRSP65J pp. 1–2,261. R5F, industrial communications, ordering options
+edcsync	web	https://infosys.beckhoff.com/content/1033/ethercatsystem/2469118347.html	Beckhoff Distributed Clocks. Reference time, propagation and continuous correction

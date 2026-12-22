@@ -1,0 +1,44 @@
+{
+  "baseline": "a16aeba982c757b4c649875311ef08153294c5ba",
+  "inputs": {
+    "docs/rev-e/PACING-TEST.md": "1d5a5ff1416b22e967df2ae1fbb2bb16e221a42f095bbe35d684429cf28d3f7c",
+    "reve/controller/pace_table.h": "1f4d35f77adb67f1c7cf74edbbc71397efaba8ea4bd3b95281a5c10af7cf3478",
+    "reve/controller/rhythm.h": "e7633b3e7ebde2e6e9f763bf399de8326a564f699d275a8b91e8a3e9b87217e7",
+    "reve/evidence/processors-sources.json": "7714ac02ceb53c283330572052cb957b92695d0c139111d1c832fc62359458f8",
+    "reve/evidence/region-sources.json": "cabe17d1a9a7fb78b06332665430239e09753c1865d2ca76c8367037cbc51e83",
+    "reve/evidence/tempo.json": "04055f0f7e2e0d9e5c9fd0c2b79b538934289b4ea67c72a8bf221b81e2549556",
+    "reve/lab/clock_manual.py": "b0f3cd959acb6a8cf1e5aa674aae0822c3f9981b6ecd10640559f9f97d49216e",
+    "reve/lab/coast_compare.py": "8b4c21a44b6e5b837e535f22639ea8b995b81b389f18f7895a7d77a74eef354e",
+    "reve/lab/compile.py": "ebf690151962c3a329eeb41e6b66eca870655fd8b7a249537c04e7af512ee9a2",
+    "reve/lab/pace_table.c": "294120dcd6ac7187775e783c678abed978a27c21850e3bc35effa07169d6ae1e",
+    "reve/lab/records.py": "813b8f5d267c87316b7493c6b4b634cb1a2608b6d07c06f5ec6374179a135a18",
+    "reve/lab/timer_table.py": "716e3377290eac46d8e553a1394b28033d0d792e42e5d4b5cd1a7188ef836372"
+  },
+  "outputs": {
+    "reve/evidence/timer_table-bits.csv": "bd02c1603c898c10c29b02f002b85767540e41cde3150c55e8af2a1b2093c166",
+    "reve/evidence/timer_table-events.csv": "b73de1f9b78bb1dccff424ee24aa55b92c16711cee675aa27c07f0ca4be71be2"
+  },
+  "python": "3.14.10",
+  "results": {
+    "bit_flips": 32640,
+    "compiler": {
+      "binary_sha256": "8aac907d6fbf40394b424b5fa4a2ad1aa291dac7d3a0315c5b415c1f5ace1287",
+      "compiler": "16.2.1",
+      "flags": [
+        "-std=c17",
+        "-O3",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-Wshadow",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-fPIC",
+        "-shared"
+      ]
+    },
+    "lengths": 1020,
+    "manual": "672a9433d6602da224e5215f571beed2be0e683cb025526f4afe9db61c26b6a0"
+  }
+}
