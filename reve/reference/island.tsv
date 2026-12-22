@@ -1,0 +1,6 @@
+id	type	url	locator
+etpsi3050	pdf	https://www.ti.com/lit/ds/symlink/tpsi3050.pdf	TI SLVSGO9C 2023-08 §6.10 • EN falling in 2-wire and 3-wire modes
+etpsi3100	pdf	https://www.ti.com/lit/ds/symlink/tpsi3100.pdf	TI SLVSHN4B 2025-07 §6.10 • EN falling vs secondary comparator path, operating conditions
+eucc5350	pdf	https://www.ti.com/lit/ds/symlink/ucc5350.pdf	TI SLLSER8J 2024-08 §§6.1, 6.3, 6.11–12, Table 8-1, §8.3.4.2 and ordering • UCC5350SBDR split output
+eisbias	pdf	https://www.ti.com/lit/ds/symlink/ucc14130-q1.pdf	TI SLUSEU7A 2023-09 §§7.1–3, characteristics, §11, Fig. 12-12 and package addendum • UCC14130QDWNRQ1
+esdiode	pdf	https://www.st.com/resource/en/datasheet/stps30h100djf.pdf	ST DS8985 Rev 3 pp. 2–4 • STPS30H100DJF-TR 100 V Schottky pulse, surge and heat equation

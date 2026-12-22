@@ -1,0 +1,40 @@
+{
+  "observed_utc": "2026-12-22",
+  "sources": {
+    "eisbias": {
+      "id": "eisbias",
+      "locator": "TI SLUSEU7A 2023-09 §§7.1–3, characteristics, §11, Fig. 12-12 and package addendum • UCC14130QDWNRQ1",
+      "sha256": "207a6837552733a6533c3ed9f2780474f0dca760e88e09f940b5516f45aeee8a",
+      "type": "pdf",
+      "url": "https://www.ti.com/lit/ds/symlink/ucc14130-q1.pdf"
+    },
+    "esdiode": {
+      "id": "esdiode",
+      "locator": "ST DS8985 Rev 3 pp. 2–4 • STPS30H100DJF-TR 100 V Schottky pulse, surge and heat equation",
+      "sha256": "a5d508ae3809448543495176743b3e5428b02b6b37d85cefca6f457deff6207d",
+      "type": "pdf",
+      "url": "https://www.st.com/resource/en/datasheet/stps30h100djf.pdf"
+    },
+    "etpsi3050": {
+      "id": "etpsi3050",
+      "locator": "TI SLVSGO9C 2023-08 §6.10 • EN falling in 2-wire and 3-wire modes",
+      "sha256": "b1f221f0b5bb596bfca766e4805ffb4e69809e5f19cee968f9b21fcc12fe8478",
+      "type": "pdf",
+      "url": "https://www.ti.com/lit/ds/symlink/tpsi3050.pdf"
+    },
+    "etpsi3100": {
+      "id": "etpsi3100",
+      "locator": "TI SLVSHN4B 2025-07 §6.10 • EN falling vs secondary comparator path, operating conditions",
+      "sha256": "57192d85c0c55d9fd7cfe4c1469fb954b039adcce39bc593433369e3d12c30a7",
+      "type": "pdf",
+      "url": "https://www.ti.com/lit/ds/symlink/tpsi3100.pdf"
+    },
+    "eucc5350": {
+      "id": "eucc5350",
+      "locator": "TI SLLSER8J 2024-08 §§6.1, 6.3, 6.11–12, Table 8-1, §8.3.4.2 and ordering • UCC5350SBDR split output",
+      "sha256": "eb278e53fd6c50cee816e6683c06f4fd13001b953911f4e36ccf7d2c554de877",
+      "type": "pdf",
+      "url": "https://www.ti.com/lit/ds/symlink/ucc5350.pdf"
+    }
+  }
+}
