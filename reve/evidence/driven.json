@@ -1,0 +1,29 @@
+{
+  "baseline": "a16aeba982c757b4c649875311ef08153294c5ba",
+  "inputs": {
+    "docs/rev-e/COIL-TEST.md": "66d5933ad7476f1cedd0ae220962efbb68ce4d9db9016afa80f69423f9398953",
+    "docs/rev-e/DRIVEN-TEST.md": "f3141e3e4758ae07e6b525fcf32150dac3d20d0cac8e345862b4c0ad47ef12e2",
+    "reve/evidence/coil-chosen.csv": "faf91ba645af2ed17255001b74a9ca426691b8f4a9394a3d0450938703aba22e",
+    "reve/evidence/coil.json": "0a4b00be44247cea92da2aad944a611e244180293768df1a7ff6af28759189c9",
+    "reve/evidence/voice-sources.json": "dd457cc789ffe96a4b4eb214ef2a5180d66bd6971880829a64bc13f51e04f848",
+    "reve/lab/coil.py": "1ae8464830eb6cfb780d1c725ef589bf826623d5e17ea72c671de3ec97b48cb0",
+    "reve/lab/driven.py": "f48c98346c3413a6a712b09ea9431ab7561f34394ff3808eb0c423882526492f",
+    "reve/lab/records.py": "813b8f5d267c87316b7493c6b4b634cb1a2608b6d07c06f5ec6374179a135a18",
+    "reve/lab/settle.py": "2dcc7416bd3f5589b0e7285fee8db933981c39a930464cfd2c269f5f399b5f74",
+    "reve/reference/voice.tsv": "46038a039eeec4a5ac4e1d07ab0b4bbf7530d69bc5372377bc1cfd9c5c45b087"
+  },
+  "outputs": {
+    "reve/evidence/driven-audit.csv": "a61be92f8fdae67cfe5083e1f9e8525729b7ffb5c9614536b17fb2c1e8cc4e7f",
+    "reve/evidence/driven-chosen.csv": "1771ce4e40adf5205183b3a89e3445916e399dcfe5f2f94f2dd2bd9ce61f7c93",
+    "reve/evidence/driven-grid.csv": "4cbcf79d03eaf76934c06c6ce59b0144414f5e12873be3f76e9ddec45ced3517",
+    "reve/evidence/driven-stress.csv": "101ef4a413c8974ab6d56e10862ab95f0ec3c19e6cc5904cc3fb165d856268c0"
+  },
+  "python": "3.14.10",
+  "results": {
+    "dt": 0.001,
+    "head": 0.008,
+    "series": 0.15,
+    "steps": 10,
+    "trials": 260000
+  }
+}
