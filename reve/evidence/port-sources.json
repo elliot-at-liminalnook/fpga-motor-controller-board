@@ -1,0 +1,61 @@
+{
+  "observed_utc": "2026-12-22",
+  "sources": {
+    "ebus": {
+      "id": "ebus",
+      "locator": "Texas Instruments SLLSEY3E pp.4,11,33. THVD1451DR full duplex and propagation. Alternative to four dedicated half-duplex transceivers",
+      "sha256": "414d05cf8239e28e1785869a2f446bf09aaa10e509dbf303d9b123bdeb9d18e7",
+      "type": "pdf",
+      "url": "https://www.ti.com/lit/ds/symlink/thvd1451.pdf"
+    },
+    "eforce": {
+      "id": "eforce",
+      "locator": "Phidgets 3132_0 780 g Single Point Load Cell. Specifications, price tiers and availability",
+      "sha256": "b1c55856a3a6f9117ab337fe3ff7935099c6435247a4af772d4b7a3f28bff4ad",
+      "type": "html",
+      "url": "https://www.phidgets.com/?prodid=223"
+    },
+    "eg431": {
+      "id": "eg431",
+      "locator": "ST DS12589 Rev 6 §§3.29–31 USART and SPI options and p.1 G431CB memory, CPU",
+      "sha256": "c2e903e3de4b05c0b5d77e5bfda037ce65e8652c41f7a4fe092f6893c870f6e9",
+      "type": "pdf",
+      "url": "https://www.st.com/resource/en/datasheet/stm32g431cb.pdf"
+    },
+    "ejlc2922448": {
+      "id": "ejlc2922448",
+      "locator": "Texas Instruments | ADS131M02IPWR | JLCPCB part number, assembly, stock and USD tiers",
+      "sha256": "8273e3eb42f1ed0a045714a11dacc1852a7c87ee49d5d4495003eb277be686b3",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/C2922448"
+    },
+    "ejlc529355": {
+      "id": "ejlc529355",
+      "locator": "STMicroelectronics | STM32G431CBT6 | JLCPCB part number, assembly, stock and USD tiers",
+      "sha256": "1c496dd324a17d73e80915f5c38677c7f124c0d692795884a38d8fd3313914c5",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/C529355"
+    },
+    "eopa": {
+      "id": "eopa",
+      "locator": "Texas Instruments SBOS777D pp.7–8 input limits, bandwidth, voltage and current noise",
+      "sha256": "6e572bcf93ca0e497692d33fa7d0917fa291e7c902689067816553b40364a108",
+      "type": "pdf",
+      "url": "https://www.ti.com/lit/ds/symlink/opa2388.pdf"
+    },
+    "epair": {
+      "id": "epair",
+      "locator": "Texas Instruments SBAS853A pp.5, 8, 15, 21, 35. Two-channel alternative. Noise and timing, SPI frame",
+      "sha256": "e07ab926af54085ed5b2f853979819602c429b214c4da4905077275016537251",
+      "type": "pdf",
+      "url": "https://www.ti.com/lit/ds/symlink/ads131m02.pdf"
+    },
+    "epod": {
+      "id": "epod",
+      "locator": "Texas Instruments SBAS950B pp.7–10,18,24,38 and Tables 7-1, 8-1. Input range, typical noise, timing and eight-channel conversion frame",
+      "sha256": "ce4fc7801d21b70154cad7a105b832065ae949a6bad8f90903a1e9f9fbebbbcd",
+      "type": "pdf",
+      "url": "https://www.ti.com/lit/ds/symlink/ads131m08.pdf"
+    }
+  }
+}

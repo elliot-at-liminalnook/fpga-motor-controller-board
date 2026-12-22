@@ -1,0 +1,36 @@
+{
+  "baseline": "a16aeba982c757b4c649875311ef08153294c5ba",
+  "inputs": {
+    "docs/rev-e/PORT-TEST.md": "a532086bd8bd3f67f5872f3e89e3444054dc1d0539264d76b1dfc91517ff190c",
+    "revc/force/affordable/bridge.py": "c4cba2689213d4b9acb98ba5066b8758d45be902725b45a063c1f92f813e075d",
+    "revd/market/refresh.py": "f1e3f9609da4a0b362e53425d833250df7fb8411d1f860adcd10d57945f39cec",
+    "reve/evidence/assembly-sources.json": "ee953ef08c1b25f8958e49f8ddcd125806646d737b443dd34821120a5d32c8f0",
+    "reve/evidence/observations-costs.csv.gz": "f7876cf0918a57f8c848f3adc9564fc85210cdc4bbb1c7a696ca86585bc4c828",
+    "reve/evidence/observations.json": "10e2eed718af504cbe9db01c9c6c1589541861dc9482869148e747811f4eb31d",
+    "reve/evidence/port-sources.json": "ad10cb7572acc3805b4d27973f9ce0822c6aa86b57539706875b5952ba5b8782",
+    "reve/evidence/position-sources.json": "d65fff640419d2a2b6acc881cc5d6125f00ecd39c15cbbd006bb69ab1e87b7b0",
+    "reve/evidence/processors-sources.json": "7714ac02ceb53c283330572052cb957b92695d0c139111d1c832fc62359458f8",
+    "reve/lab/coast_compare.py": "8b4c21a44b6e5b837e535f22639ea8b995b81b389f18f7895a7d77a74eef354e",
+    "reve/lab/merchants.py": "f5de5e44609e6694e271a6edfa1e6e984bf32522fa8011f9d064d7fceb234d9d",
+    "reve/lab/port.py": "ec532b35bddb28e471e4d0ec9b918d083f4cce68f5072c1e502863f1147d1919",
+    "reve/lab/records.py": "813b8f5d267c87316b7493c6b4b634cb1a2608b6d07c06f5ec6374179a135a18",
+    "reve/lab/sources.py": "82687ecdc4b5a65320c7af4d2927996d40ccce9acf11c86c2ae26612d1d96131",
+    "reve/reference/assembly.psv": "7c546abbfad033fe8a99f8508dd44ed2751656bd38a3174d1dbd1afcc6a66bb2",
+    "reve/reference/assembly.tsv": "1c7fd6d6f158cf3d8b181ed8454140ca224925c4bb955095c1232cc7484c55b7",
+    "reve/reference/port.tsv": "06fe2b5fe1c1fa61978c673390a97d0da4363b6cfee865bf912ae6423df09881",
+    "reve/reference/position.tsv": "798641f8fa6c9adc001f0f19cf3f88e0da01534170c03f1f9f022444d3b8c94b",
+    "reve/reference/processors.tsv": "cc4c05b4a6a9aabc5ba7e8632def63197288cab48d852b35d59ac4494c1805ce"
+  },
+  "outputs": {
+    "reve/evidence/port-links.csv": "20bececa4cf0846f805fb8012ae4a769fc232b0ec22359df9ed1f282d043e24f",
+    "reve/evidence/port-parts.csv": "bc435e5cd88efc4bfd31351007092712a580718a7e326c41aa9819a166634879",
+    "reve/evidence/port-phases.csv": "3783006aa26731f4c8b52e72c1248b26bb263e037413e5dad7fd306df9760953",
+    "reve/evidence/port-ranges.csv": "2d91cab3869206163ae061ce015dd1de4c29f305e42c3cf870ff519f321d093f"
+  },
+  "python": "3.14.10",
+  "results": {
+    "clocks": 72,
+    "links": 16,
+    "noise": 8
+  }
+}

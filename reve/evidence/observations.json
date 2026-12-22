@@ -1,0 +1,231 @@
+{
+  "baseline": "a16aeba982c757b4c649875311ef08153294c5ba",
+  "inputs": {
+    "docs/rev-e/PORT-TEST.md": "a532086bd8bd3f67f5872f3e89e3444054dc1d0539264d76b1dfc91517ff190c",
+    "revc/__init__.py": "cd7fc8a6697f0efe27c6f07d3998d47981eb3671abc67faa37579f3fd296057a",
+    "revc/arm_tools.py": "1f7f35d8d89f0de95e69758ee27924fc48c0a04f66ee8f509b8ddb9ee765609c",
+    "revc/held.py": "2efafb93179434f05bcfac5de90ece1f80907580e5a39d92e33f95f2548daed7",
+    "revc/reference/architecture-packages.txt": "e7e07052f2ae7b9ccd46c4bba2ba24cb28a8328e5441595dfa4431a9fc597b67",
+    "revc/service.py": "d3e9ad4bbe11110defe09793d9116b92b9fb94dc425f77e960711f88c67f5f6a",
+    "revc/upstream.py": "d4ff24eede4119f475db3483f929253ea1a13cb027ab83433fce389cb02508eb",
+    "reve/controller/observation.h": "55415193dc17831f316ec81c0eb71061a3e4564eaa326eed36bcc0d9a81c4d56",
+    "reve/controller/pace_table.h": "1f4d35f77adb67f1c7cf74edbbc71397efaba8ea4bd3b95281a5c10af7cf3478",
+    "reve/controller/rhythm.h": "e7633b3e7ebde2e6e9f763bf399de8326a564f699d275a8b91e8a3e9b87217e7",
+    "reve/controller/stamp.h": "c28a66634d090614f2710fcf54f6cd2002ec54aa4edb1cb7d129c1d78cb270a2",
+    "reve/controller/standing.h": "7242c254419111bfc21122c93bb283ad092be43ea0117e9056c4b3557b0b640d",
+    "reve/evidence/array.json": "c69f4493ea2f5fa12039a05872507ff3cc0bdb51f88c4e661413b2f4a4782a4c",
+    "reve/evidence/port-sources.json": "ad10cb7572acc3805b4d27973f9ce0822c6aa86b57539706875b5952ba5b8782",
+    "reve/evidence/standing.json": "aa9818da5212144db58314fadfcec0a5ef9e96415eaf9775f822ff6b3b33a099",
+    "reve/evidence/timer_table.json": "11d5f93fb09ba4f3d53ebb321dfa79174263344a6c90a9cd27186be51482a10b",
+    "reve/lab/coast_compare.py": "8b4c21a44b6e5b837e535f22639ea8b995b81b389f18f7895a7d77a74eef354e",
+    "reve/lab/compile.py": "ebf690151962c3a329eeb41e6b66eca870655fd8b7a249537c04e7af512ee9a2",
+    "reve/lab/endpoint.c": "fa07e6cdd46b2d3d8091450dc70b82e545ddae56e91601ae3fb2e140e5ef0f20",
+    "reve/lab/endpoint.py": "c09e55381daecb2569541af24907fffe8e2c822cd1df68898f39ae4e47529488",
+    "reve/lab/observation.c": "2aeb9202a7b92d3f55549c0ed0bf56d3082ae11ce98f66ae9812384f6d3bd56c",
+    "reve/lab/observations.py": "14435788146296b380a444cf137b8895c6f0b38a8327b98483125b3107d7ac61",
+    "reve/lab/records.py": "813b8f5d267c87316b7493c6b4b634cb1a2608b6d07c06f5ec6374179a135a18",
+    "reve/lab/standing.py": "6efdbcdf1d248eb1564e6b0cd9ea6ee3dfdd6633a563e895187f3bbfcbc5c237",
+    "reve/lab/thumb.py": "55fef8cefb55c2f429952aaa1878ed902df6699c41658976335d84a099a8555e",
+    "reve/lab/thumb_job.py": "bead46782476a3a58444ef43d4d5e97f34576e892c52be18a0e369a966b3c6bd",
+    "reve/lab/thumb_run.cpp": "b3d1e78b1080d99fc71ef0e8212a2bf95ee1a5025f0ae6c3155c8fcc09729c00",
+    "reve/lab/toolchain.py": "1beb51086dec55be411605ba5419033b20ba2f3e1f2305b38201df9b68bd0cd5",
+    "reve/reference/port.tsv": "06fe2b5fe1c1fa61978c673390a97d0da4363b6cfee865bf912ae6423df09881"
+  },
+  "outputs": {
+    "reve/evidence/observations-costs.csv.gz": "f7876cf0918a57f8c848f3adc9564fc85210cdc4bbb1c7a696ca86585bc4c828"
+  },
+  "python": "3.14.10",
+  "results": {
+    "arms": {
+      "m4": {
+        "calls": "61c004e0ead3a1d5b124002fd5e00afdb81ae8c97e35e8163339a210528e0f23",
+        "checked": 300,
+        "code": "11b9331c07f3393928b4c5e7282e523f6186ea711c119a276d742a36061d7820",
+        "code_size": 908,
+        "compiler_flags": [
+          "clang-23",
+          "--target=thumbv7em-none-eabi",
+          "-mcpu=cortex-m4",
+          "-mthumb",
+          "-mfpu=fpv4-sp-d16",
+          "-mfloat-abi=hard",
+          "-std=c11",
+          "-O3",
+          "-ffp-contract=off",
+          "-ffreestanding",
+          "-fno-builtin",
+          "-fno-unwind-tables",
+          "-fno-asynchronous-unwind-tables",
+          "-nostdinc",
+          "-Werror",
+          "-Wall",
+          "-Wextra",
+          "-c",
+          "-ffunction-sections",
+          "-fdata-sections",
+          "-I."
+        ],
+        "counts": "7239af38b53e959c7015c97bf6d416a007447eed200779741ba3db2ac5b28794",
+        "disassembly": "e118072173830ff21ba861f950969826d3342bc9b8e67992cf75fd353697fb3d",
+        "extra_mnemonics": [
+          "bcc.n",
+          "bcc.w",
+          "bcs.n",
+          "beq.n",
+          "bhi.n",
+          "bls.n",
+          "bne.n",
+          "cmpne.w",
+          "it"
+        ],
+        "host": [
+          "g++",
+          "-B/usr/bin/",
+          "-std=c++20",
+          "-O2",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-I/arch/usr/include",
+          "-L/arch/usr/lib",
+          "lab/thumb_run.cpp",
+          "-l:libunicorn.so.2",
+          "-o",
+          "runner"
+        ],
+        "libraries": {
+          "libLLVM.so.23.1": "edd0ff8c7e5144d01045164ddb2a32c472e9f27a608987859ed4885ee122db2a",
+          "libclang-cpp.so.23.1": "c19b18002c63873b64ae619839d67327cb6e760801f6ec0008cfd56e37d3300a"
+        },
+        "packages": "e7e07052f2ae7b9ccd46c4bba2ba24cb28a8328e5441595dfa4431a9fc597b67",
+        "shared_objects": [
+          "ld-linux-x86-64.so.2",
+          "libLLVM.so.23.1",
+          "libc.so.6",
+          "libclang-cpp.so.23.1",
+          "libdebuginfod.so.1",
+          "libm.so.6",
+          "libstdc++.so.6",
+          "libzstd.so.1"
+        ],
+        "sizes": {
+          "answer": 252,
+          "profile": 4,
+          "record": 88,
+          "state": 80
+        },
+        "tools": {
+          "clang-23": "clang version 23.1.7",
+          "gcc": "gcc (GCC) 16.2.1 20260810",
+          "ld": "GNU ld (GNU Binutils) 2.47.20260726",
+          "objdump": "GNU objdump (GNU Binutils) 2.47.20260726"
+        },
+        "unique": 275
+      },
+      "m7": {
+        "calls": "61c004e0ead3a1d5b124002fd5e00afdb81ae8c97e35e8163339a210528e0f23",
+        "checked": 300,
+        "code": "d4a32b98bfd5518cf8491911df10fafb0da7a4c217f57f5ee1b9ff462514bf41",
+        "code_size": 932,
+        "compiler_flags": [
+          "clang-23",
+          "--target=thumbv7em-none-eabi",
+          "-mcpu=cortex-m7",
+          "-mthumb",
+          "-mfpu=fpv5-d16",
+          "-mfloat-abi=hard",
+          "-std=c11",
+          "-O3",
+          "-ffp-contract=off",
+          "-ffreestanding",
+          "-fno-builtin",
+          "-fno-unwind-tables",
+          "-fno-asynchronous-unwind-tables",
+          "-nostdinc",
+          "-Werror",
+          "-Wall",
+          "-Wextra",
+          "-c",
+          "-ffunction-sections",
+          "-fdata-sections",
+          "-I."
+        ],
+        "counts": "51372d1e55ea3a24948064bd6c6aff8028e48afa1e6d84223f2c1c3036c9b1fc",
+        "disassembly": "7a4e5b6dd1f1cecd847f4bc6dc0ffbf34879b09a5b1ae369a7cf072becbd3c17",
+        "extra_mnemonics": [
+          "bcc.n",
+          "bcc.w",
+          "bcs.n",
+          "beq.n",
+          "bhi.n",
+          "bls.n",
+          "bne.n",
+          "cmpne.w",
+          "it"
+        ],
+        "host": [
+          "g++",
+          "-DTARGET_HIGH",
+          "-B/usr/bin/",
+          "-std=c++20",
+          "-O2",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-I/arch/usr/include",
+          "-L/arch/usr/lib",
+          "lab/thumb_run.cpp",
+          "-l:libunicorn.so.2",
+          "-o",
+          "runner"
+        ],
+        "libraries": {
+          "libLLVM.so.23.1": "edd0ff8c7e5144d01045164ddb2a32c472e9f27a608987859ed4885ee122db2a",
+          "libclang-cpp.so.23.1": "c19b18002c63873b64ae619839d67327cb6e760801f6ec0008cfd56e37d3300a"
+        },
+        "packages": "e7e07052f2ae7b9ccd46c4bba2ba24cb28a8328e5441595dfa4431a9fc597b67",
+        "shared_objects": [
+          "ld-linux-x86-64.so.2",
+          "libLLVM.so.23.1",
+          "libc.so.6",
+          "libclang-cpp.so.23.1",
+          "libdebuginfod.so.1",
+          "libm.so.6",
+          "libstdc++.so.6",
+          "libzstd.so.1"
+        ],
+        "sizes": {
+          "answer": 252,
+          "profile": 4,
+          "record": 88,
+          "state": 80
+        },
+        "tools": {
+          "clang-23": "clang version 23.1.7",
+          "gcc": "gcc (GCC) 16.2.1 20260810",
+          "ld": "GNU ld (GNU Binutils) 2.47.20260726",
+          "objdump": "GNU objdump (GNU Binutils) 2.47.20260726"
+        },
+        "unique": 274
+      }
+    },
+    "native": {
+      "binary_sha256": "8aac907d6fbf40394b424b5fa4a2ad1aa291dac7d3a0315c5b415c1f5ace1287",
+      "compiler": "16.2.1",
+      "flags": [
+        "-std=c17",
+        "-O3",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-Wshadow",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-fPIC",
+        "-shared"
+      ]
+    },
+    "trials": 300
+  }
+}

@@ -1,0 +1,9 @@
+id	type	url	locator
+epod	pdf	https://www.ti.com/lit/ds/symlink/ads131m08.pdf	Texas Instruments SBAS950B pp.7–10,18,24,38 and Tables 7-1, 8-1. Input range, typical noise, timing and eight-channel conversion frame
+epair	pdf	https://www.ti.com/lit/ds/symlink/ads131m02.pdf	Texas Instruments SBAS853A pp.5, 8, 15, 21, 35. Two-channel alternative. Noise and timing, SPI frame
+eopa	pdf	https://www.ti.com/lit/ds/symlink/opa2388.pdf	Texas Instruments SBOS777D pp.7–8 input limits, bandwidth, voltage and current noise
+ebus	pdf	https://www.ti.com/lit/ds/symlink/thvd1451.pdf	Texas Instruments SLLSEY3E pp.4,11,33. THVD1451DR full duplex and propagation. Alternative to four dedicated half-duplex transceivers
+eforce	html	https://www.phidgets.com/?prodid=223	Phidgets 3132_0 780 g Single Point Load Cell. Specifications, price tiers and availability
+eg431	pdf	https://www.st.com/resource/en/datasheet/stm32g431cb.pdf	ST DS12589 Rev 6 §§3.29–31 USART and SPI options and p.1 G431CB memory, CPU
+ejlc2922448	html	https://jlcpcb.com/partdetail/C2922448	Texas Instruments | ADS131M02IPWR | JLCPCB part number, assembly, stock and USD tiers
+ejlc529355	html	https://jlcpcb.com/partdetail/C529355	STMicroelectronics | STM32G431CBT6 | JLCPCB part number, assembly, stock and USD tiers
