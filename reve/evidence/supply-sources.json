@@ -1,0 +1,285 @@
+{
+  "observed_utc": "2026-12-22",
+  "sources": {
+    "eam26": {
+      "id": "eam26",
+      "locator": "TI SLLS849E p.1 and switching characteristics • differential receiver AM26LV32EIPWR",
+      "sha256": "2e3c8f022c192972982a712da7b04f96dd181caf854a420ae59aa670b9798618",
+      "type": "pdf",
+      "url": "https://www.ti.com/lit/ds/symlink/am26lv32e.pdf"
+    },
+    "edk12174669": {
+      "id": "edk12174669",
+      "locator": "DigiKey US TMC4671-LA • indexed stock and USD tiers. Crawler label 3 months ago",
+      "sha256": null,
+      "type": "web",
+      "url": "https://www.digikey.com/en/products/detail/analog-devices-inc-maxim-integrated/TMC4671-LA/12174669"
+    },
+    "edk13986415": {
+      "id": "edk13986415",
+      "locator": "DigiKey US STSPIN32G4 • indexed stock and USD tiers. Crawler label 3 months ago",
+      "sha256": null,
+      "type": "web",
+      "url": "https://www.digikey.com/en/products/detail/stmicroelectronics/STSPIN32G4/13986415"
+    },
+    "edk16629627": {
+      "id": "edk16629627",
+      "locator": "DigiKey US PMEG10010ELR-QX • indexed stock and USD tiers. Crawler label 3 months ago",
+      "sha256": null,
+      "type": "web",
+      "url": "https://www.digikey.com/en/products/detail/nexperia-usa-inc/PMEG10010ELR-QX/16629627"
+    },
+    "edk17395029": {
+      "id": "edk17395029",
+      "locator": "DigiKey US DRV8316CRRGFR • indexed stock and USD tiers. Crawler label 3 months ago",
+      "sha256": null,
+      "type": "web",
+      "url": "https://www.digikey.com/en/products/detail/texas-instruments/DRV8316CRRGFR/17395029"
+    },
+    "edk18085119": {
+      "id": "edk18085119",
+      "locator": "DigiKey US STSPIN32G4TR • indexed stock and USD tiers. Crawler label 2 months ago",
+      "sha256": null,
+      "type": "web",
+      "url": "https://www.digikey.com/en/products/detail/stmicroelectronics/STSPIN32G4TR/18085119"
+    },
+    "edk18159245": {
+      "id": "edk18159245",
+      "locator": "DigiKey US LMR38020FDDAR • indexed stock and USD tiers. Crawler label 3 months ago • cut tape instead of the separate Digi-Reel tiers",
+      "sha256": null,
+      "type": "web",
+      "url": "https://www.digikey.com/en/products/detail/texas-instruments/LMR38020FDDAR/18159245"
+    },
+    "edk1896013": {
+      "id": "edk1896013",
+      "locator": "DigiKey US AM26LV32EIPWR • indexed stock and USD tiers. Crawler label 3 months ago",
+      "sha256": null,
+      "type": "web",
+      "url": "https://www.digikey.com/en/products/detail/texas-instruments/AM26LV32EIPWR/1896013"
+    },
+    "edk24394844": {
+      "id": "edk24394844",
+      "locator": "DigiKey US TMCS1133B5AQDVGR • indexed stock and USD tiers. Crawler label last month",
+      "sha256": null,
+      "type": "web",
+      "url": "https://www.digikey.com/en/products/detail/texas-instruments/TMCS1133B5AQDVGR/24394844"
+    },
+    "edk28721523": {
+      "id": "edk28721523",
+      "locator": "DigiKey US REF3025EAIDBZR • indexed stock and USD tiers. Crawler label 2 months ago",
+      "sha256": null,
+      "type": "web",
+      "url": "https://www.digikey.com/en/products/detail/texas-instruments/REF3025EAIDBZR/28721523"
+    },
+    "edk3131343": {
+      "id": "edk3131343",
+      "locator": "DigiKey US SN65HVD75DR • indexed stock and USD tiers. Crawler label 2 months ago",
+      "sha256": null,
+      "type": "web",
+      "url": "https://www.digikey.com/en/products/detail/texas-instruments/SN65HVD75DR/3131343"
+    },
+    "edk3188691": {
+      "id": "edk3188691",
+      "locator": "DigiKey US TLV3201AIDBVR • indexed stock and USD tiers. Crawler label 2 months ago",
+      "sha256": null,
+      "type": "web",
+      "url": "https://www.digikey.com/en/products/detail/texas-instruments/TLV3201AIDBVR/3188691"
+    },
+    "edk3518730": {
+      "id": "edk3518730",
+      "locator": "DigiKey US TLV3202AIDR • indexed stock and USD tiers. Crawler label 3 months ago",
+      "sha256": null,
+      "type": "web",
+      "url": "https://www.digikey.com/en/products/detail/texas-instruments/TLV3202AIDR/3518730"
+    },
+    "edk4079932": {
+      "id": "edk4079932",
+      "locator": "DigiKey US LAN8742AI-CZ-TR • indexed stock and USD tiers. Crawler label 3 months ago",
+      "sha256": null,
+      "type": "web",
+      "url": "https://www.digikey.com/en/products/detail/microchip-technology/LAN8742AI-CZ-TR/4079932"
+    },
+    "edk5218158": {
+      "id": "edk5218158",
+      "locator": "DigiKey US CSD19536KTTT • indexed stock and USD tiers. Crawler label 3 months ago",
+      "sha256": null,
+      "type": "web",
+      "url": "https://www.digikey.com/en/products/detail/texas-instruments/CSD19536KTTT/5218158"
+    },
+    "edk5252340": {
+      "id": "edk5252340",
+      "locator": "DigiKey US LAN9252I-ML • indexed stock and USD tiers. Crawler label last month",
+      "sha256": null,
+      "type": "web",
+      "url": "https://www.digikey.com/en/products/detail/microchip-technology/LAN9252I-ML/5252340"
+    },
+    "edk6193769": {
+      "id": "edk6193769",
+      "locator": "DigiKey US W25Q16JVSSIQ • indexed stock and USD tiers. Crawler label 3 months ago",
+      "sha256": null,
+      "type": "web",
+      "url": "https://www.digikey.com/en/products/detail/winbond-electronics/W25Q16JVSSIQ/6193769"
+    },
+    "edk6834201": {
+      "id": "edk6834201",
+      "locator": "DigiKey US KSZ9477STXI • indexed stock and USD tiers. Crawler label 3 months ago",
+      "sha256": null,
+      "type": "web",
+      "url": "https://www.digikey.com/en/products/detail/microchip-technology/KSZ9477STXI/6834201"
+    },
+    "edk8635317": {
+      "id": "edk8635317",
+      "locator": "DigiKey US REF3450IDBVR • indexed stock and USD tiers. Crawler label 2 months ago",
+      "sha256": null,
+      "type": "web",
+      "url": "https://www.digikey.com/en/products/detail/texas-instruments/REF3450IDBVR/8635317"
+    },
+    "edrv8316c": {
+      "id": "edrv8316c",
+      "locator": "TI SLVSH07 §1, recommended conditions, electrical and switching characteristics • DRV8316CRRGFR supply, heat and timing",
+      "sha256": "fa6fd2e30c7e823544ce6014160c8af53e5808367f56027da2d050ba162a9443",
+      "type": "pdf",
+      "url": "https://www.ti.com/lit/ds/symlink/drv8316c.pdf"
+    },
+    "ejexample": {
+      "id": "ejexample",
+      "locator": "JLCPCB prototype cost comparison Oct 2026 • real 140 × 75 mm 4-layer example, loading, handling and Economic limits",
+      "sha256": "1b5348be149eb2ddbe16425ad551070b8fe2cc836f102d555b9ac3f2a389ee15",
+      "type": "html",
+      "url": "https://jlcpcb.com/blog/reduce-pcb-assembly-cost-prototype"
+    },
+    "ejlc129325": {
+      "id": "ejlc129325",
+      "locator": "Texas Instruments | TLV3202AIDR | JLCPCB public PCBA part, stock, assembly method, package, quantity tiers",
+      "sha256": "7fe2ccc01bea4877840f31810a161d9db450030e8d2a6df4aaa706c40456f717",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/C129325"
+    },
+    "ejlc131025": {
+      "id": "ejlc131025",
+      "locator": "Winbond Elec | W25Q16JVSSIQ | JLCPCB public PCBA part, stock, assembly method, package, quantity tiers",
+      "sha256": "5ef43e56a4fd18e89c8a3a26b23c5929ec26b5e47735f1944c2950581a3a596a",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/C131025"
+    },
+    "ejlc2758355": {
+      "id": "ejlc2758355",
+      "locator": "Microchip Tech | LAN9252I/ML | JLCPCB public PCBA part, stock, assembly method, package, quantity tiers",
+      "sha256": "9109898e47601ba9d2896c10953bcff9a4a049e2ce7711a586a1135c1216bae0",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/C2758355"
+    },
+    "ejlc2860358": {
+      "id": "ejlc2860358",
+      "locator": "Texas Instruments | CSD19536KTTT | JLCPCB public PCBA part, stock, assembly method, package, quantity tiers",
+      "sha256": "1d9401f06db690e0446819131c9611d55056a2ee37eb705d77b1501d1296b183",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/C2860358"
+    },
+    "ejlc2942224": {
+      "id": "ejlc2942224",
+      "locator": "STMicroelectronics | STSPIN32G4TR | JLCPCB public PCBA part, stock, assembly method, package, quantity tiers",
+      "sha256": "08f4846fc7354667364e6196843bc03c2b90895e931159d9fbed3f26d0b64d9d",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/C2942224"
+    },
+    "ejlc465954": {
+      "id": "ejlc465954",
+      "locator": "TRINAMIC Motion Control GmbH | TMC4671-LA | JLCPCB public PCBA part, stock, assembly method, package, quantity tiers",
+      "sha256": "609d04d4749c6c90d98c98cfdd3deba8bb2a670ed8ba1ba4df205d6ea1770c15",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/C465954"
+    },
+    "ejlc485518": {
+      "id": "ejlc485518",
+      "locator": "Texas Instruments | CDCLVC1104PWR | JLCPCB public PCBA part, stock, assembly method, package, quantity tiers",
+      "sha256": "15d9bb72310cd209584851041ca744e1c57f79d4f2b398fa1962c675fdca3b21",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/C485518"
+    },
+    "ejlc5149193": {
+      "id": "ejlc5149193",
+      "locator": "Texas Instruments | LMR38020FDDAR | JLCPCB public PCBA part, stock, assembly method, package, quantity tiers",
+      "sha256": "4a8d38ef7adba92e289c7be67b9513fca34825ef7975456a504cab9577ec815a",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/C5149193"
+    },
+    "ejlc5361358": {
+      "id": "ejlc5361358",
+      "locator": "Nexperia | PMEG10010ELR-QX | JLCPCB public PCBA part, stock, assembly method, package, quantity tiers",
+      "sha256": "80a8085214420ac2eeedb2e7d9af848547a53c8f3860fab3988e33a85f399078",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/C5361358"
+    },
+    "ejlc5447274": {
+      "id": "ejlc5447274",
+      "locator": "Texas Instruments | DRV8316CRRGFR | JLCPCB public PCBA part, stock, assembly method, package, quantity tiers",
+      "sha256": "3b5f74443877fec0f1bfb136b0363fabe9ac323212556f067b4f7db713d7c261",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/C5447274"
+    },
+    "ejlc7434864": {
+      "id": "ejlc7434864",
+      "locator": "STMicroelectronics | STSPIN32G4 | JLCPCB public PCBA part, stock, assembly method, package, quantity tiers",
+      "sha256": "760b31cf0dc1077d4446c300596a0066ce29976d062ceaaeadca0b922dc8896e",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/C7434864"
+    },
+    "ejlc82317": {
+      "id": "ejlc82317",
+      "locator": "Winbond Elec | W25Q16JVSSIQ | JLCPCB public PCBA part, stock, assembly method, package, quantity tiers",
+      "sha256": "28a54631cbb4ff03abdf846aecc2ff146449454edb5a1800a5b34512fb9dfe7f",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/C82317"
+    },
+    "ekttrev": {
+      "id": "ekttrev",
+      "locator": "TI SLPS540C May 2025 p.1 and package addendum • CSD19536KTT and CSD19536KTTT quantity and common device",
+      "sha256": "19e1a9660fac8577743f40acc2cdc791539afd5232bbc1fc350e15fec735d78d",
+      "type": "pdf",
+      "url": "https://www.ti.com/lit/ds/symlink/csd19536ktt.pdf"
+    },
+    "elm80": {
+      "id": "elm80",
+      "locator": "TI SNVSC40E Sep 2023 p.1 input, output and orderable LMR38020FDDAR",
+      "sha256": "da2ed000a8525ec9794e943e4cda8e6e3433515b2be24d5ead1d4478916b1585",
+      "type": "pdf",
+      "url": "https://www.ti.com/lit/ds/symlink/lmr38020.pdf"
+    },
+    "em1210": {
+      "id": "em1210",
+      "locator": "Mouser Europe LMG1210RVRR • redirected indexed 3 days ago. Zero immediately available",
+      "sha256": null,
+      "type": "web",
+      "url": "https://eu.mouser.com/en/ProductDetail/Texas-Instruments/LMG1210RVRR?qs=r5DSvlrkXmKqI241KOY62g%3D%3D"
+    },
+    "emcpcl": {
+      "id": "emcpcl",
+      "locator": "TI SCAS895B pp.1 and 7–10 • CDCLVC1104PWR local clock fanout",
+      "sha256": "7b5ccb44b8bc0016ad2ccc11335aaed807d6dd04dce0078dc0ea0fc196be7820",
+      "type": "pdf",
+      "url": "https://www.ti.com/lit/ds/symlink/cdclvc1104.pdf"
+    },
+    "emktt": {
+      "id": "emktt",
+      "locator": "Mouser US CSD19536KTT • indexed 3 days ago. Zero immediately available. Possible tariff",
+      "sha256": null,
+      "type": "web",
+      "url": "https://www.mouser.com/en/ProductDetail/Texas-Instruments/CSD19536KTT?qs=MiqG6Kq1qKP2NIsb3jZrDg%3D%3D"
+    },
+    "espin4": {
+      "id": "espin4",
+      "locator": "ST DS13630 Rev 3 May 2026 pp.1–2 • STSPIN32G4, integrated CPU, converters, gate and voltage",
+      "sha256": "5b690f2e11146bbd8233b8649f1bb56a446c620c6ac1a9419064e10e1804b52d",
+      "type": "pdf",
+      "url": "https://www.st.com/resource/en/datasheet/stspin32g4.pdf"
+    },
+    "etmc47": {
+      "id": "etmc47",
+      "locator": "ADI 19-101065 Rev 1 Feb 2024 pp.1,67,86, TMC4671-LA clock, increments and PWM_MAXCNT. Official indexed text. PDF access failed via HTTP2 and timed out via HTTP1",
+      "sha256": null,
+      "type": "web",
+      "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/TMC4671.pdf"
+    }
+  }
+}

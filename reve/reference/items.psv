@@ -1,0 +1,54 @@
+item|company|mpn|joints|xray|grams|purpose
+h7|STMicroelectronics|STM32H743ZIT6|144|0|1.5|Motion or separate gateway. Verify revision 0x2003 silicon
+g4|STMicroelectronics|STM32G474RET6|64|0|0.4|Reduced workload or host of dedicated chip
+spin|STMicroelectronics|STSPIN32G4|65|1|0.5|G431 and gate driver. Insufficient converters for E heavy timing
+check|Texas Instruments|MSPM0G3507SPTR|48|0|0.3|Independent low rate supervisor. No gate path proof
+logic|Lattice|ICE40UP5K-SG48I|49|1|0.2|Independent digital monitoring and event recorder
+wide|Lattice|LFE5U-25F-6BG256C|256|1|1.2|Larger programmable device. Separate timing and configuration
+boot|Winbond Elec|W25Q16JVSSIQ|8|0|0.2|Serial storage allowance. Confirm boot compatibility and protection
+tmc|TRINAMIC Motion Control GmbH|TMC4671-LA|77|1|0.4|Alternative field controller and ADC. Check package and version
+selector|Texas Instruments|REF3450IDBVR|5|0|0.01|Phase comparison reference with independent supply
+busref|Texas Instruments|REF3025EAIDBZR|3|0|0.01|Inlet 0.4 V threshold divider reference
+buck|Texas Instruments|LMR38020FDDAR|9|1|0.1|42 to 12 V house supply. Independent ride through extra
+voltage|Texas Instruments|TLV3201AIDBVR|5|0|0.01|Branch voltage supervision
+window|Texas Instruments|TLV3202AIDR|8|0|0.09|Two opposite phase comparators. One common package
+fast|Texas Instruments|TLV3601DBVR|5|0|0.01|Alternative rapid phase comparator
+veto|Texas Instruments|TLV3201AIDBVR|5|0|0.01|Separate analog comparison
+entry|Texas Instruments|CSD19536KTTT|3|1|1.6|Opposed input interrupter. Same die type as 500 reel
+large|Texas Instruments|CSD19536KTT|3|1|1.6|Large reel supply alternative
+float|Texas Instruments|UCC5350SBDR|8|0|0.11|Split gate driver for interrupter
+bias|Texas Instruments|UCC14130QDWNRQ1|36|0|1.6|12 V floating drive supply. Confirm SO-MOD package
+fly|STMicroelectronics|STPS30H100DJF-TR|8|1|0.2|Lead reverse current path
+clamp|STMicroelectronics|SM30T56CAY|2|0|0.28|Lead positive surge. Bidirectional family
+damp|Vishay Dale|CRCW25122R00JNEGHP|2|0|0.04|2 ohm input series group
+pulse|TDK|CGA8R2C0G2A104J320KA|2|0|0.13|100 nF C0G bypass
+block|Coilcraft|SER2915H-222KL|2|0|29.7|2.2 µH branch limiter. Verify height and machine handling
+bank|Panasonic|EEH-ZU1J151P|2|0|3.2|63 V 150 µF link. Verify assembly and cooling
+hall|Texas Instruments|TMCS1133A1AQDVGR|10|0|0.35|Independent sensor for heavy phase or branch
+fine|Texas Instruments|TMCS1133B5AQDVGR|10|0|0.35|High sensitivity detector. Separate reference pending
+sense|Texas Instruments|INA296A3IDDFR|8|0|0.03|Current acquisition. DDF8 check required
+trim|Texas Instruments|INA241A3IDGKR|8|0|0.03|Alternative amplifier requires independent validation
+small|BOURNS|CSS4J-4026K-5L00F|4|0|0.5|5 mΩ four terminal
+strong|BOURNS|CSS4J-4026R-L500F|4|0|0.5|0.5 mΩ four terminal
+fet|Texas Instruments|CSD19532Q5B|9|1|0.13|100 V silicon
+drive|Texas Instruments|DRV8353SRTAR|41|1|0.15|Three phase silicon gate controller
+int|Texas Instruments|LMG2100R044RARR|17|1|0.12|Integrated gallium nitride half bridge
+gan|EPC|EPC2361|7|1|0.08|Discrete gallium nitride. Bottom contacts need process approval
+gate|Texas Instruments|LMG1210RVRR|20|1|0.05|Floating high side. Confirm oscillator and threshold behavior
+pump|Nexperia|PMEG10010ELR-QX|2|0|0.04|External charge diode. Confirm packaging
+light|Texas Instruments|DRV8316CRRGFR|41|1|0.22|35 V integrated stage
+brush|Texas Instruments|DRV8213DSGR|9|1|0.02|Low voltage single bridge
+coil|Sunlord|SWPA8040S680MT|2|0|0.8|Brushed series inductance 68 µH
+can|Microchip Tech|MCP2562FD-E/SN|8|0|0.1|CAN FD transport. Check bit rates
+wire|Texas Instruments|SN65HVD75DR|8|0|0.09|Single half duplex encoder interface
+abz|Texas Instruments|AM26LV32EIPWR|16|0|0.06|Four differential receivers
+gain|Texas Instruments|OPA2388IDR|8|0|0.1|Two analog interface channels
+bridge|Texas Instruments|ADS131M08IPBSR|32|0|0.24|Optional distal bridge conversion. Verify bandwidth and group delay
+phy|Microchip Tech|LAN8742AI-CZ-TR|25|1|0.07|100 Mb regional physical interface
+ether|Microchip Tech|LAN9252I/ML|65|1|0.45|Industrial line alternative. Verify slash ordering
+fanout|Texas Instruments|CDCLVC1104PWR|8|0|0.05|Four short clock paths
+primary|Same Sky|AMT212B-V|0|0|15.7|12-bit reader. Requires correct shaft and mount
+secondary|Same Sky|AMT102-V|0|0|20.5|Independent incremental kit when shaft permits
+optic|Broadcom Limited|AEDR-8300-1K0|0|0|0.3|External optical subassembly before mount disk and cable
+mag|AMS|AS5047P-ATSM|0|0|0.08|External sensor head before magnet and cable
+wheel|Vishay Intertech|TCST2300|0|0|0.9|Optical interrupter before wheel and mount

@@ -1,0 +1,16 @@
+id|company|mpn|stock|package|category|assembly|route|minimum|fixed_loss|large_ratio|preorder_min|preorder|usd_at_quantity|warning
+ejlc5149193|Texas Instruments|LMR38020FDDAR|1|SO-PowerPAD-8|expand|smtWeld|Economic and Standard|0|0|0.002|8|0|1=1.2698 10=1.1103 30=0.9572 100=0.8514 500=0.8058 1000=0.7831|
+ejlc2758355|Microchip Tech|LAN9252I/ML|5409|QFN-64-EP(9x9)|expand|smtWeld|Economic and Standard|0|0|0.002|2|5325|1=7.275 10=6.3585 30=5.7724 100=5.206 102=5.206 104=5.206|
+ejlc465954|TRINAMIC Motion Control GmbH|TMC4671-LA|277|QFN-76-EP(6.5x10.5)|expand|smtWeld|Economic and Standard|0|0|0.002|1|271|1=21.7776 10=19.7118 30=18.1002 100=16.6938 102=16.6938 104=16.6938|
+ejlc82317|Winbond Elec|W25Q16JVSSIQ|0|SOIC-8-208mil|expand|smtWeld|Economic and Standard|0|0|0.002|7|0|1=1.3056 10=1.081 30=0.9572 90=0.8189 540=0.757 990=0.7277|
+ejlc129325|Texas Instruments|TLV3202AIDR|730|SOIC-8|expand|smtWeld|Economic and Standard|0|0|0.002|11|581|1=0.9768 10=0.8205 30=0.7098 100=0.591 500=0.5617 1000=0.5438|
+ejlc2860358|Texas Instruments|CSD19536KTTT|0|TO-263-3|expand|smtWeld|Economic and Standard|0|0|0.002|2|0|1=8.9321 10=8.0042 30=7.4101 100=6.8371 102=6.8371 104=6.8371|
+ejlc2942224|STMicroelectronics|STSPIN32G4TR|0|VFQFPN-64(9x9)|expand|smtWeld|Economic and Standard|0|0|0.002|2|0|1=8.0824 10=7.008 30=5.989 100=5.4404 102=5.4404 104=5.4404|
+ejlc7434864|STMicroelectronics|STSPIN32G4|842|VFQFPN-64(9x9)|expand|smtWeld|Economic and Standard|0|0|0.002|2|805|1=8.5219 10=7.358 30=6.6499 100=6.0541 102=6.0541 104=6.0541|
+ejlc5361358|Nexperia|PMEG10010ELR-QX|8024|SOD-123W|expand|smtWeld|Economic and Standard|5|0|0.002|66|8005|1=0.1773 50=0.1381 150=0.1212 500=0.1002 3000=0.0907 6000=0.0852|
+ejlc5447274|Texas Instruments|DRV8316CRRGFR|4318|VQFN40|expand|smtWeld|Economic and Standard|0|0|0.002|2|4266|1=5.6552 10=4.9015 30=4.4523 100=3.9997 500=3.7897 1000=3.6953|
+ejlc485518|Texas Instruments|CDCLVC1104PWR|14273|TSSOP-8|expand|smtWeld|Economic and Standard|0|0|0.002|4|14248|1=2.717 10=2.3084 30=2.0528 100=1.7891 500=1.6702 1000=1.6198|
+ejlc131025|Winbond Elec|W25Q16JVSSIQ|33712|SOIC-8-208mil|expand|smtWeld|Economic and Standard|0|0|0.002|8|32746|1=1.2877 50=1.1347 150=0.9898 500=0.8824 2000=0.7586 4000=0.7358|
+swpa8040|Sunlord|SWPA8040S680MT|10138|SMD,8x8mm|expand|smtWeld|Economic and Standard|2|1|0.004|81|10076|1=0.1366 50=0.1116 150=0.099 1000=0.0896 2000=0.0821 5000=0.0784|
+ekttc|Texas Instruments|CSD19536KTT|0||||||||||1=17.7066 10=17.0524 30=16.6625 100=16.2692 500=16.0875 1000=16.0049|
+e1210|Texas Instruments|LMG1210RVRR|12||||||||||1=12.8072 10=11.092 30=10.0487 100=9.1721|

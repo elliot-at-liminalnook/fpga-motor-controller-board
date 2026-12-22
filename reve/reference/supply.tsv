@@ -1,0 +1,41 @@
+id	type	url	locator
+ekttrev	pdf	https://www.ti.com/lit/ds/symlink/csd19536ktt.pdf	TI SLPS540C May 2025 p.1 and package addendum • CSD19536KTT and CSD19536KTTT quantity and common device
+elm80	pdf	https://www.ti.com/lit/ds/symlink/lmr38020.pdf	TI SNVSC40E Sep 2023 p.1 input, output and orderable LMR38020FDDAR
+eam26	pdf	https://www.ti.com/lit/ds/symlink/am26lv32e.pdf	TI SLLS849E p.1 and switching characteristics • differential receiver AM26LV32EIPWR
+espin4	pdf	https://www.st.com/resource/en/datasheet/stspin32g4.pdf	ST DS13630 Rev 3 May 2026 pp.1–2 • STSPIN32G4, integrated CPU, converters, gate and voltage
+emcpcl	pdf	https://www.ti.com/lit/ds/symlink/cdclvc1104.pdf	TI SCAS895B pp.1 and 7–10 • CDCLVC1104PWR local clock fanout
+edrv8316c	pdf	https://www.ti.com/lit/ds/symlink/drv8316c.pdf	TI SLVSH07 §1, recommended conditions, electrical and switching characteristics • DRV8316CRRGFR supply, heat and timing
+etmc47	web	https://www.analog.com/media/en/technical-documentation/data-sheets/TMC4671.pdf	ADI 19-101065 Rev 1 Feb 2024 pp.1,67,86, TMC4671-LA clock, increments and PWM_MAXCNT. Official indexed text. PDF access failed via HTTP2 and timed out via HTTP1
+ejexample	html	https://jlcpcb.com/blog/reduce-pcb-assembly-cost-prototype	JLCPCB prototype cost comparison Oct 2026 • real 140 × 75 mm 4-layer example, loading, handling and Economic limits
+emktt	web	https://www.mouser.com/en/ProductDetail/Texas-Instruments/CSD19536KTT?qs=MiqG6Kq1qKP2NIsb3jZrDg%3D%3D	Mouser US CSD19536KTT • indexed 3 days ago. Zero immediately available. Possible tariff
+em1210	web	https://eu.mouser.com/en/ProductDetail/Texas-Instruments/LMG1210RVRR?qs=r5DSvlrkXmKqI241KOY62g%3D%3D	Mouser Europe LMG1210RVRR • redirected indexed 3 days ago. Zero immediately available
+ejlc5149193	html	https://jlcpcb.com/partdetail/C5149193	Texas Instruments | LMR38020FDDAR | JLCPCB public PCBA part, stock, assembly method, package, quantity tiers
+ejlc2758355	html	https://jlcpcb.com/partdetail/C2758355	Microchip Tech | LAN9252I/ML | JLCPCB public PCBA part, stock, assembly method, package, quantity tiers
+ejlc465954	html	https://jlcpcb.com/partdetail/C465954	TRINAMIC Motion Control GmbH | TMC4671-LA | JLCPCB public PCBA part, stock, assembly method, package, quantity tiers
+ejlc82317	html	https://jlcpcb.com/partdetail/C82317	Winbond Elec | W25Q16JVSSIQ | JLCPCB public PCBA part, stock, assembly method, package, quantity tiers
+ejlc129325	html	https://jlcpcb.com/partdetail/C129325	Texas Instruments | TLV3202AIDR | JLCPCB public PCBA part, stock, assembly method, package, quantity tiers
+ejlc2860358	html	https://jlcpcb.com/partdetail/C2860358	Texas Instruments | CSD19536KTTT | JLCPCB public PCBA part, stock, assembly method, package, quantity tiers
+ejlc2942224	html	https://jlcpcb.com/partdetail/C2942224	STMicroelectronics | STSPIN32G4TR | JLCPCB public PCBA part, stock, assembly method, package, quantity tiers
+ejlc7434864	html	https://jlcpcb.com/partdetail/C7434864	STMicroelectronics | STSPIN32G4 | JLCPCB public PCBA part, stock, assembly method, package, quantity tiers
+ejlc5361358	html	https://jlcpcb.com/partdetail/C5361358	Nexperia | PMEG10010ELR-QX | JLCPCB public PCBA part, stock, assembly method, package, quantity tiers
+ejlc5447274	html	https://jlcpcb.com/partdetail/C5447274	Texas Instruments | DRV8316CRRGFR | JLCPCB public PCBA part, stock, assembly method, package, quantity tiers
+ejlc485518	html	https://jlcpcb.com/partdetail/C485518	Texas Instruments | CDCLVC1104PWR | JLCPCB public PCBA part, stock, assembly method, package, quantity tiers
+ejlc131025	html	https://jlcpcb.com/partdetail/C131025	Winbond Elec | W25Q16JVSSIQ | JLCPCB public PCBA part, stock, assembly method, package, quantity tiers
+edk5218158	web	https://www.digikey.com/en/products/detail/texas-instruments/CSD19536KTTT/5218158	DigiKey US CSD19536KTTT • indexed stock and USD tiers. Crawler label 3 months ago
+edk8635317	web	https://www.digikey.com/en/products/detail/texas-instruments/REF3450IDBVR/8635317	DigiKey US REF3450IDBVR • indexed stock and USD tiers. Crawler label 2 months ago
+edk28721523	web	https://www.digikey.com/en/products/detail/texas-instruments/REF3025EAIDBZR/28721523	DigiKey US REF3025EAIDBZR • indexed stock and USD tiers. Crawler label 2 months ago
+edk3188691	web	https://www.digikey.com/en/products/detail/texas-instruments/TLV3201AIDBVR/3188691	DigiKey US TLV3201AIDBVR • indexed stock and USD tiers. Crawler label 2 months ago
+edk18159245	web	https://www.digikey.com/en/products/detail/texas-instruments/LMR38020FDDAR/18159245	DigiKey US LMR38020FDDAR • indexed stock and USD tiers. Crawler label 3 months ago • cut tape instead of the separate Digi-Reel tiers
+edk4079932	web	https://www.digikey.com/en/products/detail/microchip-technology/LAN8742AI-CZ-TR/4079932	DigiKey US LAN8742AI-CZ-TR • indexed stock and USD tiers. Crawler label 3 months ago
+edk3131343	web	https://www.digikey.com/en/products/detail/texas-instruments/SN65HVD75DR/3131343	DigiKey US SN65HVD75DR • indexed stock and USD tiers. Crawler label 2 months ago
+edk6834201	web	https://www.digikey.com/en/products/detail/microchip-technology/KSZ9477STXI/6834201	DigiKey US KSZ9477STXI • indexed stock and USD tiers. Crawler label 3 months ago
+edk1896013	web	https://www.digikey.com/en/products/detail/texas-instruments/AM26LV32EIPWR/1896013	DigiKey US AM26LV32EIPWR • indexed stock and USD tiers. Crawler label 3 months ago
+edk3518730	web	https://www.digikey.com/en/products/detail/texas-instruments/TLV3202AIDR/3518730	DigiKey US TLV3202AIDR • indexed stock and USD tiers. Crawler label 3 months ago
+edk12174669	web	https://www.digikey.com/en/products/detail/analog-devices-inc-maxim-integrated/TMC4671-LA/12174669	DigiKey US TMC4671-LA • indexed stock and USD tiers. Crawler label 3 months ago
+edk5252340	web	https://www.digikey.com/en/products/detail/microchip-technology/LAN9252I-ML/5252340	DigiKey US LAN9252I-ML • indexed stock and USD tiers. Crawler label last month
+edk6193769	web	https://www.digikey.com/en/products/detail/winbond-electronics/W25Q16JVSSIQ/6193769	DigiKey US W25Q16JVSSIQ • indexed stock and USD tiers. Crawler label 3 months ago
+edk24394844	web	https://www.digikey.com/en/products/detail/texas-instruments/TMCS1133B5AQDVGR/24394844	DigiKey US TMCS1133B5AQDVGR • indexed stock and USD tiers. Crawler label last month
+edk13986415	web	https://www.digikey.com/en/products/detail/stmicroelectronics/STSPIN32G4/13986415	DigiKey US STSPIN32G4 • indexed stock and USD tiers. Crawler label 3 months ago
+edk18085119	web	https://www.digikey.com/en/products/detail/stmicroelectronics/STSPIN32G4TR/18085119	DigiKey US STSPIN32G4TR • indexed stock and USD tiers. Crawler label 2 months ago
+edk16629627	web	https://www.digikey.com/en/products/detail/nexperia-usa-inc/PMEG10010ELR-QX/16629627	DigiKey US PMEG10010ELR-QX • indexed stock and USD tiers. Crawler label 3 months ago
+edk17395029	web	https://www.digikey.com/en/products/detail/texas-instruments/DRV8316CRRGFR/17395029	DigiKey US DRV8316CRRGFR • indexed stock and USD tiers. Crawler label 3 months ago
