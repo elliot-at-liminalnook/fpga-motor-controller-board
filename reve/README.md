@@ -856,3 +856,14 @@ QTHREADS=1 QTIMEOUT=5400 revc/force/affordable/team/q bash -ec '
     python3 -Bm reve.lab.disc_speed --workers 4
     python3 -Bm unittest reve.tests.test_disc'
 ```
+
+## Recheck interruption from the beginning of a short
+
+[Gate bias](../docs/rev-e/ISLAND.md), [pulse duration](../docs/rev-e/SPILLWAY.md) and [charged onset](../docs/rev-e/SHOCK.md) need the same reviewed TI archive, ngspice and Xyce as the original interruption test. Paper ratings, analytical bounds, solver agreement, failed executions and untested conditions remain separate. Preserve the original output before a tool revision.
+
+```sh
+QTHREADS=1 QTIMEOUT=5400 revc/force/affordable/team/q bash -ec '
+    for project in island spillway shock; do python3 -Bm reve.lab.sources "$project"; done
+    for test in island_testbed spillway reserve onset shock; do python3 -Bm reve.lab."$test"; done
+    python3 -Bm unittest reve.tests.test_discharge'
+```

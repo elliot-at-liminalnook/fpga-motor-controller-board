@@ -1,0 +1,40 @@
+{
+  "observed_utc": "2026-12-22",
+  "sources": {
+    "e1210": {
+      "id": "e1210",
+      "locator": "LCSC Texas Instruments LMG1210RVRR • C2677136 distributor stock separate from assembly",
+      "sha256": "04f844cabe300d796e633554810fc6822bba090425768451366700847cdc64c1",
+      "type": "html",
+      "url": "https://www.lcsc.com/product-detail/C2677136.html"
+    },
+    "edk14114135": {
+      "id": "edk14114135",
+      "locator": "DigiKey US EEH-ZU1J151P last month • 6250 units, USD price tiers",
+      "sha256": null,
+      "type": "web",
+      "url": "https://www.digikey.com/en/products/detail/panasonic-industry/EEH-ZU1J151P/14114135"
+    },
+    "ekttc": {
+      "id": "ekttc",
+      "locator": "LCSC Texas Instruments CSD19536KTT • C2687963 distributor stock separate from assembly",
+      "sha256": "4dd85bca35c7acc82c74ae9a08ab34ce001459132a9d3f6e262f09452eb7a151",
+      "type": "html",
+      "url": "https://www.lcsc.com/product-detail/C2687963.html"
+    },
+    "ezu1": {
+      "id": "ezu1",
+      "locator": "Panasonic Industry EEHZU1J151P • 150 µF 63 V standard G16, 5.2 A and 3.6 A ripple",
+      "sha256": "a02e36650d8aa792cf5de04d5a1898a2bab0a7b2fbf37e4ed14dfbc3a91910ea",
+      "type": "html",
+      "url": "https://industrial.panasonic.com/ww/products/pt/hybrid-aluminum/models/EEHZU1J151P"
+    },
+    "ezus": {
+      "id": "ezus",
+      "locator": "Panasonic ZU table pp.1–2 • rated capacitance and tolerance, ESR, life, frequency bands, standard vs vibration-proof",
+      "sha256": "a49c6afb18d935488e2e7fad920f51fe7cc0b049cf47f3f8021b6b10019eb232",
+      "type": "pdf",
+      "url": "https://industrial.panasonic.com/cdbs/www-data/pdf/RDD0000/ast-ind-156944.pdf"
+    }
+  }
+}

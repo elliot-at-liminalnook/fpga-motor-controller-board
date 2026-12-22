@@ -1,0 +1,6 @@
+id	type	url	locator
+ezu1	html	https://industrial.panasonic.com/ww/products/pt/hybrid-aluminum/models/EEHZU1J151P	Panasonic Industry EEHZU1J151P • 150 µF 63 V standard G16, 5.2 A and 3.6 A ripple
+ezus	pdf	https://industrial.panasonic.com/cdbs/www-data/pdf/RDD0000/ast-ind-156944.pdf	Panasonic ZU table pp.1–2 • rated capacitance and tolerance, ESR, life, frequency bands, standard vs vibration-proof
+edk14114135	web	https://www.digikey.com/en/products/detail/panasonic-industry/EEH-ZU1J151P/14114135	DigiKey US EEH-ZU1J151P last month • 6250 units, USD price tiers
+ekttc	html	https://www.lcsc.com/product-detail/C2687963.html	LCSC Texas Instruments CSD19536KTT • C2687963 distributor stock separate from assembly
+e1210	html	https://www.lcsc.com/product-detail/C2677136.html	LCSC Texas Instruments LMG1210RVRR • C2677136 distributor stock separate from assembly
