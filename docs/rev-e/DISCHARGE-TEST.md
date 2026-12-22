@@ -1,0 +1,6 @@
+# Separate switch turn-off from the commanded gap
+
+**Keep the [first result](RESISTOR-TEST.md) and challenge each next slower gate.** The 9.1 Ω design left only 26 mV in the 25 °C or 100 °C cases. Use the shortest gap from the previous table reaching 50 mV for each of 9.1, 10, 11 and 12 Ω. Keep all earlier comparison limits.
+
+1. Repeat the 326-case challenge on all four candidates. At turn-off check the channel conducting in the positive direction at the start of the active transition. Observe when forward current drops to 1 A until the other transistor is commanded. Reverse conduction can persist via the passive path after the driver stops and must be considered separately. Check the inner gate voltage and the forward tail through the entire event. Resolve turn-off timing with a second solver and smaller time steps. This is a switching surrogate. A true asynchronous trip and the independent branch current are separate tests.
+2. Check near the worst voltage event with 0.025, 0.12, 0.2 and 0.27 nH common inductance. Use 30 °C and 85 °C, 48 V and 55 V, 2.00 nH loop, 10 pF, ±1% resistors, both current directions and the weak discharge curve. Verify the result against the previous pin threshold. Compare new switching heat estimates at 56 A and small-current error on the previous common conditions. Explicitly flag a design that still fails.
