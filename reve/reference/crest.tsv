@@ -1,0 +1,4 @@
+id	type	url	locator
+eriup	pdf	https://bpb-us-e1.wpmucdn.com/sites.mit.edu/dist/6/1408/files/2023/03/15_SIAM.pdf	M. A. Mohamad and T. P. Sapsis, SIAM/ASA J. Uncertainty Quantification, Eq. (8) • stationary Gaussian level crossings
+etl320	pdf	https://www.ti.com/lit/ds/symlink/tlv3202.pdf	TI SBOS561C May 2024 §6.5 5 V, TLV3201/2 offsets, specified delay and overdrive
+e3450	pdf	https://www.ti.com/lit/ds/symlink/ref34.pdf	TI SBAS804G April 2026 §6.5 accuracy and drift, pp. 6–7, REF3450IDBVR supply, load, ordering

@@ -867,3 +867,15 @@ QTHREADS=1 QTIMEOUT=5400 revc/force/affordable/team/q bash -ec '
     for test in island_testbed spillway reserve onset shock; do python3 -Bm reve.lab."$test"; done
     python3 -Bm unittest reve.tests.test_discharge'
 ```
+
+## Compare an available capacitor through motion and failure
+
+[Duty and replacement](../docs/rev-e/REPLACEMENT.md) use the same drive as the cable study. The charge recorder is an observer. The power path sees the replacement part in every run.
+
+```sh
+QTHREADS=1 QTIMEOUT=3600 revc/force/affordable/team/q bash -ec '
+    python3 -Bm reve.lab.sources replacement
+    python3 -Bm reve.lab.spectrum --workers 4
+    python3 -Bm reve.lab.replacement --workers 4
+    python3 -Bm unittest reve.tests.test_spectrum'
+```

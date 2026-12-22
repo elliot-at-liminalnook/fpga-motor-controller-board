@@ -1,0 +1,26 @@
+{
+  "observed_utc": "2026-12-22",
+  "sources": {
+    "e3450": {
+      "id": "e3450",
+      "locator": "TI SBAS804G April 2026 §6.5 accuracy and drift, pp. 6–7, REF3450IDBVR supply, load, ordering",
+      "sha256": "123bcf855f96964a60b7f97989aa87d5174d230b2400fcb558c4e02b3e33bee5",
+      "type": "pdf",
+      "url": "https://www.ti.com/lit/ds/symlink/ref34.pdf"
+    },
+    "eriup": {
+      "id": "eriup",
+      "locator": "M. A. Mohamad and T. P. Sapsis, SIAM/ASA J. Uncertainty Quantification, Eq. (8) • stationary Gaussian level crossings",
+      "sha256": "04091cb0e764a0f202de87becb0150bf92f058969b7319f1e03d39a056682dea",
+      "type": "pdf",
+      "url": "https://bpb-us-e1.wpmucdn.com/sites.mit.edu/dist/6/1408/files/2023/03/15_SIAM.pdf"
+    },
+    "etl320": {
+      "id": "etl320",
+      "locator": "TI SBOS561C May 2024 §6.5 5 V, TLV3201/2 offsets, specified delay and overdrive",
+      "sha256": "c906e41a02f11b40b9b2f748623dda778bc170d94a3cac9a4d402ee7cb9bfaf2",
+      "type": "pdf",
+      "url": "https://www.ti.com/lit/ds/symlink/tlv3202.pdf"
+    }
+  }
+}
