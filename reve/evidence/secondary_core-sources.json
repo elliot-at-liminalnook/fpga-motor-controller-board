@@ -1,0 +1,26 @@
+{
+  "observed_utc": "2026-12-22",
+  "sources": {
+    "eh745": {
+      "id": "eh745",
+      "locator": "ST DS12923 Rev 3 January 2026 pp.1–2 14, §3.28.1 and electrical conditions for CPU1, CPU2. LQFP144 example, ADC and timers.",
+      "sha256": "0ec31e736f6c94e199860978c3fbea7920a8691ca59181a872be46d43b372427",
+      "type": "pdf",
+      "url": "https://www.st.com/resource/en/datasheet/stm32h745zg.pdf"
+    },
+    "ejlc730192": {
+      "id": "ejlc730192",
+      "locator": "STMicroelectronics | STM32H745ZGT6 | JLCPCB extended assembly part, USD prices and inventory",
+      "sha256": "bf69a55f86a865f61c41f8fc135017319399746738b5e772cf5e3844a87ce258",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/C730192"
+    },
+    "ejlc730212": {
+      "id": "ejlc730212",
+      "locator": "STMicroelectronics | STM32H755ZIT6 | JLCPCB separate extended part only, compatibility unverified",
+      "sha256": "6635686e24f0030f54acf355aad1ad84984f41e74850f92aaea921da735d6756",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/C730212"
+    }
+  }
+}

@@ -1,0 +1,4 @@
+id	type	url	locator
+eh745	pdf	https://www.st.com/resource/en/datasheet/stm32h745zg.pdf	ST DS12923 Rev 3 January 2026 pp.1–2 14, §3.28.1 and electrical conditions for CPU1, CPU2. LQFP144 example, ADC and timers.
+ejlc730192	html	https://jlcpcb.com/partdetail/C730192	STMicroelectronics | STM32H745ZGT6 | JLCPCB extended assembly part, USD prices and inventory
+ejlc730212	html	https://jlcpcb.com/partdetail/C730212	STMicroelectronics | STM32H755ZIT6 | JLCPCB separate extended part only, compatibility unverified
