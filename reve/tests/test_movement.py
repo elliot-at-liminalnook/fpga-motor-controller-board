@@ -91,6 +91,22 @@ class Monitor(unittest.TestCase):
 
 
 class Replays(unittest.TestCase):
+    def test_balance_path_overlay_is_recorded(self):
+        from .test_balance import EVIDENCE,json
+        import hashlib
+        # A counter freeze applies to the balance task as well as
+        # the current loop. Check the generated overlay against the
+        # artifact used for the archived replay.
+        body=(m.ROOT/'reve/lab/upright.hpp').read_text().replace(
+            '"pendulum.hpp"','"../../lab/pendulum.hpp"').replace(
+            'current.counts=enc-initial;',
+            'if(!contactless::probe || !contactless::probe->stuck(k*10))\n'
+            '                current.counts=enc-initial;')
+        for sample in ('selection','confirmation'):
+            table=json.loads((EVIDENCE/f'wheel_check_{sample}.json').read_text())
+            stamp=table['results']['build']['sources']['upright.hpp']
+            self.assertEqual(hashlib.sha256(body.encode()).hexdigest(),stamp)
+
     def test_scoring_includes_unexposed_early_stops_and_shared_losses(self):
         from .test_balance import rows, EVIDENCE, manifest, json
         for phase in ('selection','confirmation'):
