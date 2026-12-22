@@ -1,0 +1,47 @@
+{
+  "observed_utc": "2026-12-22",
+  "sources": {
+    "mjoint": {
+      "id": "mjoint",
+      "locator": "Scales Plus price for Rice Lake 116206 M1 2 kg and adjacent 10 kg variant range without relying on a certificate",
+      "sha256": "4516c8210f25b6010a585a277672cd41efef1cba2fc2d3efe98b5cd878cdecf6",
+      "type": "html",
+      "url": "https://www.scalesplus.com/rice-lake-2-kg-stainless-steel-cylindrical-calibration-weight-kit-oiml-class-m1-116206/"
+    },
+    "msmall": {
+      "id": "msmall",
+      "locator": "Scales Plus price excluding optional certificate. Rice Lake cylindrical M1 116203, 200 g",
+      "sha256": "ea90a1438b4e3e5de19415fe7a3799d605c7c46b775c15618ecd18ec724ebb65",
+      "type": "html",
+      "url": "https://www.scalesplus.com/rice-lake-200-g-stainless-steel-cylindrical-calibration-weight-kit-oiml-class-m1-116203/"
+    },
+    "mtool": {
+      "id": "mtool",
+      "locator": "Harbor Freight Pittsburgh digital caliper 58231, accuracy in mm, length range, price in USD",
+      "sha256": "028380d433feacf64800dda16fb48a334844cceb513c0e90524e831b24eea9d6",
+      "type": "html",
+      "url": "https://www.harborfreight.com/home/hobby-tools/precision-tools/precision-measuring-tools/12-in-digital-caliper-58231.html"
+    },
+    "npl107": {
+      "id": "npl107",
+      "locator": "Andy Robinson, NPL Good Practice Guide 107 on torque transducers, PDF pp.6–8,13,16–17. Lever calibration, alignment, hysteresis and side loads",
+      "sha256": "b4ededc6c1afd63a93e5ceee7401a19e61211daf10ab8b51e058f2e59669f066",
+      "type": "pdf",
+      "url": "https://eprintspublications.npl.co.uk/4092/1/MGPG107.pdf"
+    },
+    "oimlweights": {
+      "id": "oimlweights",
+      "locator": "OIML R 111-1 2004 E, sections 5.1–5.3 and Table 1, p.13 maximum permissible error at initial verification for class M1",
+      "sha256": "2a35fe12280a2498a28a0b9a96e920612f9a3bc6fdc54e9d5ebf7d9157cad77f",
+      "type": "pdf",
+      "url": "https://www.oiml.org/en/files/pdf_r/r111-1-e04.pdf/@@download/file/R111-1-e04.pdf"
+    },
+    "ptbalternating": {
+      "id": "ptbalternating",
+      "locator": "PTB DKD-R 10-5 Edition 01/2020 Revision 1, 10.7795/550.20210407, sections 3.3 and 4.3–4.4 and Annex A p.10. Zero following alternating loads",
+      "sha256": "22b668d77b7f05b3d248ad60e6a8530d10828ef145fa9b993c80ccc454a93393",
+      "type": "pdf",
+      "url": "https://oar.ptb.de/files/download/681c528b53218de84f08e842"
+    }
+  }
+}

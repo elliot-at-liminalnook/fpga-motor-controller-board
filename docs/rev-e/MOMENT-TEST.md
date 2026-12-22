@@ -1,0 +1,19 @@
+# A lever can avoid a difficult measurement
+
+**Test whether a common reference station can make tiny load changes credible.** The [selection panel](../../reve/evidence/fine_selection-score.csv) left only four correct small proposals at its most cautious setting. A contact can be sensitive to both an error in the mean and a failure to move at all. Keep the absolute gate. Score change alone separately.
+
+## Subtract two loaded readings
+
+For a rigid horizontal arm, a vertical weight with effective force W at distances x₁ and x₂ from the center produces torques W x₁ and W x₂. The difference is W (x₁ − x₂). Compare the same weight at opposite ends of a bar that stays in place. This removes the unknown pivot location and the fixed weight of the bar. A separate unloaded reading still sets zero. A stiff temporary fixture with independent restraint is assumed. No experiment here powers a real assembly.
+
+Use a **280 mm span** with nominal 200 g for the finger, 2 kg for the arm and first try 2 kg for the heavy joint. Compare 10 kg for full heavy coverage. The smaller heavy reference reaches just 2.746 N m each way at standard gravity before correction. It cannot establish linearity at 8.64 N m. Compare one-sided loading, signed differences, occasional zero checks and no adjustment. Use measured or stipulated reference bounds only. Calibration cannot issue permission.
+
+- [OIML R 111-1, Table 1, p.13](https://www.oiml.org/en/files/pdf_r/r111-1-e04.pdf/@@download/file/R111-1-e04.pdf#page=13) gives maximum conventional mass errors at initial verification for the M1 class of 10 mg, 100 mg and 500 mg respectively. This is 50 parts per million. Do not apply it to arbitrary pieces of steel. Nominal mass times standard gravity omits local gravity and buoyancy.
+- [Andy Robinson, NPL Guide 107, PDF pp.6–8,13,16–17](https://eprintspublications.npl.co.uk/4092/1/MGPG107.pdf#page=6) explains alignment, parasitic loads, hysteresis and the influence of bending. [PTB DKD-R 10-5, edition 01/2020 Rev 1, Annex A](https://oar.ptb.de/files/download/681c528b53218de84f08e842#page=10) treats the change of zero under opposite loading. Both address reference measurements. Neither establishes the accuracy of our model or a 50 Hz reaction.
+- The [300 mm caliper](https://www.harborfreight.com/home/hobby-tools/precision-tools/precision-measuring-tools/12-in-digital-caliper-58231.html) advertises ±0.03 mm. This is only the tool contribution. Include separate error in where the load acts and allow the arm to tilt and flex. Share equipment cost across joints. [Prices and source hashes](../../reve/evidence/moment-sources.json).
+
+## Keep mechanical and electrical reasons for failure separate
+
+Use known variations for fixtures, independent of the motor draws. Report correct slope and actual applied pressure separately. Include linear, nonlinear, wrong gravity, bent arm, offset load, hysteresis and changed installation. Vary the held signal and electrical uncertainty. A difference between loaded endpoints can conceal equal biases or a nonlinear relation. Challenge extrapolation by checking a larger independent torque in the plant. Withheld torque, actual mass, true pivot, simulated defects and random seeds are unavailable to the estimator.
+
+For closed-loop comparison select the control law from the original fit and 37.5 Hz procedure on each new installation. Freeze it across comparisons. In independent executions, repeat the exact [50 Hz small task](JOINT-TEST.md). Separately allow extra settling before scoring to test the time dependence. Independently compute error at the fixed bias, the ripple, the sine component and any loss of protection. Use fresh confirmation devices 8750–8761 from all 13 selection conditions. Keep the previous qualification intact even if a hindsight alternative does better. A better signal in this study cannot renew a declined test.
