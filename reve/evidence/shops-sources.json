@@ -1,0 +1,40 @@
+{
+  "observed_utc": "2026-12-22",
+  "sources": {
+    "ejconsign": {
+      "id": "ejconsign",
+      "locator": "JLCPCB Dec 2 2026 consignment • source mixing per code, quantity, eligibility and fees",
+      "sha256": "9de61fb37bd79ddd753f1154a3fc53f660f999a276a90255338630f78028f181",
+      "type": "html",
+      "url": "https://jlcpcb.com/help/article/consignment-part-terms-conditions"
+    },
+    "ejpre": {
+      "id": "ejpre",
+      "locator": "JLCPCB channel and parts pre-order limitations",
+      "sha256": "23a15ff181bc7c9e120945fcbc128bc849c491b7c066e606a018a708100e1692",
+      "type": "html",
+      "url": "https://jlcpcb.com/help/article/what-is-jlcpcb-parts-pre-order-service"
+    },
+    "ejtariff": {
+      "id": "ejtariff",
+      "locator": "JLCPCB Oct 22 2026 service rate table • setup, stencil, joints, feeders, handling, X-ray, fixtures",
+      "sha256": "ac256b737af75b376450d0d462d646605e45101d5a5969461893ccaafb53fa89",
+      "type": "html",
+      "url": "https://jlcpcb.com/help/article/pcb-assembly-price"
+    },
+    "emeltec": {
+      "id": "emeltec",
+      "locator": "Meltec optical encoder wheel • reflective PET process and resolution examples. Custom, no price.",
+      "sha256": "e1e8b4fcd8cdbff87c4a66b5a55860e359306056c81bef47e8d3c524f9f2a0f2",
+      "type": "html",
+      "url": "https://etching-meltec.com/encoder-discs-code-wheels/"
+    },
+    "eszl": {
+      "id": "eszl",
+      "locator": "Panasonic Industry EEHZL1J221V • 63 V 220 µF hybrid, impedance, rating and dimensions",
+      "sha256": "22572f87338d969d8aaed1bd860f4e8d6ab0ea3dd73a9a3b56af8dfb4dadbb8b",
+      "type": "html",
+      "url": "https://industrial.panasonic.com/ww/products/pt/hybrid-aluminum/models/EEHZL1J221V"
+    }
+  }
+}

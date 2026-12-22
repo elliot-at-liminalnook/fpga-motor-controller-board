@@ -1,0 +1,229 @@
+{
+  "observed_utc": "2026-12-22",
+  "sources": {
+    "edk10231569": {
+      "id": "edk10231569",
+      "locator": "DigiKey US STM32G431CBU6 • indexed In-Stock and USD unit tiers. Crawler label 3 months ago",
+      "sha256": null,
+      "type": "web",
+      "url": "https://www.digikey.com/en/products/detail/stmicroelectronics/STM32G431CBU6/10231569"
+    },
+    "edk10326780": {
+      "id": "edk10326780",
+      "locator": "DigiKey US STM32G474RET6 • indexed In-Stock and USD unit tiers. Crawler label last month",
+      "sha256": null,
+      "type": "web",
+      "url": "https://www.digikey.com/en/products/detail/stmicroelectronics/STM32G474RET6/10326780"
+    },
+    "edk10434847": {
+      "id": "edk10434847",
+      "locator": "DigiKey US LMG1210RVRR • indexed In-Stock and USD unit tiers. Crawler label 3 months ago",
+      "sha256": null,
+      "type": "web",
+      "url": "https://www.digikey.com/en/products/detail/texas-instruments/LMG1210RVRR/10434847"
+    },
+    "edk10448389": {
+      "id": "edk10448389",
+      "locator": "DigiKey US DRV8353SRTAR • indexed In-Stock and USD unit tiers. Crawler label 3 months ago",
+      "sha256": null,
+      "type": "web",
+      "url": "https://www.digikey.com/en/products/detail/texas-instruments/DRV8353SRTAR/10448389"
+    },
+    "edk16669317": {
+      "id": "edk16669317",
+      "locator": "DigiKey US TLV3601DBVR • indexed In-Stock and USD unit tiers. Crawler label 3 months ago",
+      "sha256": null,
+      "type": "web",
+      "url": "https://www.digikey.com/en/products/detail/texas-instruments/TLV3601DBVR/16669317"
+    },
+    "edk1681172": {
+      "id": "edk1681172",
+      "locator": "DigiKey US TCST2300 • indexed In-Stock and USD unit tiers. Crawler label 3 months ago",
+      "sha256": null,
+      "type": "web",
+      "url": "https://www.digikey.com/en/products/detail/vishay-semiconductor-opto-division/TCST2300/1681172"
+    },
+    "edk17748329": {
+      "id": "edk17748329",
+      "locator": "DigiKey US TPS48111LQDGXRQ1 • indexed In-Stock and USD unit tiers. Crawler label 2 months ago",
+      "sha256": null,
+      "type": "web",
+      "url": "https://www.digikey.com/en/products/detail/texas-instruments/TPS48111LQDGXRQ1/17748329"
+    },
+    "edk17748467": {
+      "id": "edk17748467",
+      "locator": "DigiKey US INA296A3IDDFR • indexed In-Stock and USD unit tiers. Crawler label 3 months ago",
+      "sha256": null,
+      "type": "web",
+      "url": "https://www.digikey.com/en/products/detail/texas-instruments/INA296A3IDDFR/17748467"
+    },
+    "edk1990420": {
+      "id": "edk1990420",
+      "locator": "DigiKey US HEDS-5540#A06 • indexed In-Stock and USD unit tiers. Crawler label 2 months ago",
+      "sha256": null,
+      "type": "web",
+      "url": "https://www.digikey.com/en/products/detail/broadcom-limited/HEDS-5540-A06/1990420"
+    },
+    "edk2179744": {
+      "id": "edk2179744",
+      "locator": "DigiKey US SBR60A100CT • indexed In-Stock and USD unit tiers. Crawler label last month",
+      "sha256": null,
+      "type": "web",
+      "url": "https://www.digikey.com/en/products/detail/diodes-incorporated/SBR60A100CT/2179744"
+    },
+    "edk2210564": {
+      "id": "edk2210564",
+      "locator": "DigiKey US AEDR-8300-1K0 • indexed In-Stock and USD unit tiers. Crawler label 2 months ago",
+      "sha256": null,
+      "type": "web",
+      "url": "https://www.digikey.com/en/products/detail/broadcom-limited/AEDR-8300-1K0/2210564"
+    },
+    "edk2210568": {
+      "id": "edk2210568",
+      "locator": "DigiKey US AEDR-8300-1P1 • indexed In-Stock and USD unit tiers. Crawler label 3 months ago",
+      "sha256": null,
+      "type": "web",
+      "url": "https://www.digikey.com/en/products/detail/broadcom-limited/AEDR-8300-1P1/2210568"
+    },
+    "edk22106821": {
+      "id": "edk22106821",
+      "locator": "DigiKey US DRV8213DSGR • indexed In-Stock and USD unit tiers. Crawler label 3 months ago",
+      "sha256": null,
+      "type": "web",
+      "url": "https://www.digikey.com/en/products/detail/texas-instruments/DRV8213DSGR/22106821"
+    },
+    "edk22106911": {
+      "id": "edk22106911",
+      "locator": "DigiKey US UCC14130QDWNRQ1 • indexed In-Stock and USD unit tiers. Crawler label last month",
+      "sha256": null,
+      "type": "web",
+      "url": "https://www.digikey.com/en/products/detail/texas-instruments/UCC14130QDWNRQ1/22106911"
+    },
+    "edk22531578": {
+      "id": "edk22531578",
+      "locator": "DigiKey US LMG2100R044RARR • indexed In-Stock and USD unit tiers. Crawler label 2 months ago",
+      "sha256": null,
+      "type": "web",
+      "url": "https://www.digikey.com/en/products/detail/texas-instruments/LMG2100R044RARR/22531578"
+    },
+    "edk24394790": {
+      "id": "edk24394790",
+      "locator": "DigiKey US TMCS1133A1AQDVGR • indexed In-Stock and USD unit tiers. Crawler label last month",
+      "sha256": null,
+      "type": "web",
+      "url": "https://www.digikey.com/en/products/detail/texas-instruments/TMCS1133A1AQDVGR/24394790"
+    },
+    "edk26772295": {
+      "id": "edk26772295",
+      "locator": "DigiKey US EPC2361 • indexed In-Stock and USD unit tiers. Crawler label 2 months ago",
+      "sha256": null,
+      "type": "web",
+      "url": "https://www.digikey.com/en/products/detail/epc/EPC2361/26772295"
+    },
+    "edk4357543": {
+      "id": "edk4357543",
+      "locator": "DigiKey US STPS30H100DJF-TR • indexed In-Stock and USD unit tiers. Crawler label 3 months ago",
+      "sha256": null,
+      "type": "web",
+      "url": "https://www.digikey.com/en/products/detail/stmicroelectronics/STPS30H100DJF-TR/4357543"
+    },
+    "edk4515180": {
+      "id": "edk4515180",
+      "locator": "DigiKey US CSD19532Q5B • indexed In-Stock and USD unit tiers. Crawler label 3 months ago",
+      "sha256": null,
+      "type": "web",
+      "url": "https://www.digikey.com/en/products/detail/texas-instruments/CSD19532Q5B/4515180"
+    },
+    "edk4835227": {
+      "id": "edk4835227",
+      "locator": "DigiKey US AMT112S-V • indexed In-Stock and USD unit tiers. Crawler label last month",
+      "sha256": null,
+      "type": "web",
+      "url": "https://www.digikey.com/en/products/detail/same-sky-formerly-cui-devices/AMT112S-V/4835227"
+    },
+    "edk6023762": {
+      "id": "edk6023762",
+      "locator": "DigiKey US CSS4J-4026R-L500F • indexed In-Stock and USD unit tiers. Crawler label 3 months ago",
+      "sha256": null,
+      "type": "web",
+      "url": "https://www.digikey.com/en/products/detail/bourns-inc/CSS4J-4026R-L500F/6023762"
+    },
+    "edk6229301": {
+      "id": "edk6229301",
+      "locator": "DigiKey US CSS4J-4026K-5L00F • indexed In-Stock and USD unit tiers. Crawler label 2 months ago",
+      "sha256": null,
+      "type": "web",
+      "url": "https://www.digikey.com/en/products/detail/bourns-inc/CSS4J-4026K-5L00F/6229301"
+    },
+    "edk7688264": {
+      "id": "edk7688264",
+      "locator": "DigiKey US CSD19536KTT • indexed In-Stock and USD unit tiers. Crawler label 3 months ago",
+      "sha256": null,
+      "type": "web",
+      "url": "https://www.digikey.com/en/products/detail/texas-instruments/CSD19536KTT/7688264"
+    },
+    "edk7809238": {
+      "id": "edk7809238",
+      "locator": "DigiKey US STM32H743ZIT6 • indexed In-Stock and USD unit tiers. Crawler label last month",
+      "sha256": null,
+      "type": "web",
+      "url": "https://www.digikey.com/en/products/detail/stmicroelectronics/STM32H743ZIT6/7809238"
+    },
+    "edk827015": {
+      "id": "edk827015",
+      "locator": "DigiKey US AMT102-V • indexed In-Stock and USD unit tiers. Crawler label 2 months ago",
+      "sha256": null,
+      "type": "web",
+      "url": "https://www.digikey.com/en/products/detail/cui-devices/AMT102-V/102-1307-ND/827015"
+    },
+    "edk8537386": {
+      "id": "edk8537386",
+      "locator": "DigiKey US AMT212B-V • indexed In-Stock and USD unit tiers. Crawler label 3 months ago",
+      "sha256": null,
+      "type": "web",
+      "url": "https://www.digikey.com/en/products/detail/same-sky-formerly-cui-devices/AMT212B-V/8537386"
+    },
+    "edk8537387": {
+      "id": "edk8537387",
+      "locator": "DigiKey US AMT213B-V • indexed In-Stock and USD unit tiers. Crawler label 2 months ago",
+      "sha256": null,
+      "type": "web",
+      "url": "https://www.digikey.com/en/products/detail/same-sky-formerly-cui-devices/AMT213B-V/8537387"
+    },
+    "edk9462949": {
+      "id": "edk9462949",
+      "locator": "DigiKey US UCC5350SBDR • indexed In-Stock and USD unit tiers. Crawler label 2 months ago",
+      "sha256": null,
+      "type": "web",
+      "url": "https://www.digikey.com/en/products/detail/texas-instruments/UCC5350SBDR/9462949"
+    },
+    "edk9553918": {
+      "id": "edk9553918",
+      "locator": "DigiKey US LFE5U-25F-6BG256C • indexed In-Stock and USD unit tiers. Crawler label 3 months ago",
+      "sha256": null,
+      "type": "web",
+      "url": "https://www.digikey.com/en/products/detail/lattice-semiconductor-corporation/LFE5U-25F-6BG256C/9553918"
+    },
+    "edk9563352": {
+      "id": "edk9563352",
+      "locator": "DigiKey US ICE40UP5K-SG48I • indexed In-Stock and USD unit tiers. Crawler label 2 months ago",
+      "sha256": null,
+      "type": "web",
+      "url": "https://www.digikey.com/en/products/detail/lattice-semiconductor-corporation/ICE40UP5K-SG48I/9563352"
+    },
+    "edk9696305": {
+      "id": "edk9696305",
+      "locator": "DigiKey US EEH-ZS1J151V • indexed In-Stock and USD unit tiers. Crawler label 2 months ago",
+      "sha256": null,
+      "type": "web",
+      "url": "https://www.digikey.com/en/products/detail/panasonic-industry/EEH-ZS1J151V/9696305"
+    },
+    "edk9953062": {
+      "id": "edk9953062",
+      "locator": "DigiKey US LMG1210RVRT • indexed In-Stock and USD unit tiers. Crawler label 2 months ago",
+      "sha256": null,
+      "type": "web",
+      "url": "https://www.digikey.com/en/products/detail/texas-instruments/LMG1210RVRT/296-53417-1-ND/9953062"
+    }
+  }
+}

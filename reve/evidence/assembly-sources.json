@@ -1,0 +1,341 @@
+{
+  "observed_utc": "2026-12-22",
+  "sources": {
+    "ejlc105188": {
+      "id": "ejlc105188",
+      "locator": "Texas Instruments | TLV3201AIDBVR | JLCPCB US dollar table, parts library, PCBA type, stock, package and attrition",
+      "sha256": "826fc7a883cb495d1328936cefe96cbb7744cc298c03ba9f041ab2a8d4c3a42f",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/C105188"
+    },
+    "ejlc114408": {
+      "id": "ejlc114408",
+      "locator": "STMicroelectronics | STM32H743ZIT6 | JLCPCB US dollar table, parts library, PCBA type, stock, package and attrition",
+      "sha256": "76f6afe33fb50949e1b473adf48f8bdaf98eb66536ae47439bd1c64e9e3c414f",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/C114408"
+    },
+    "ejlc124016": {
+      "id": "ejlc124016",
+      "locator": "Microchip Tech | MCP2562FD-E/SN | JLCPCB US dollar table, parts library, PCBA type, stock, package and attrition",
+      "sha256": "988b2584afee120de720dd335329c01de357ad1f5f0213dd7949df598dd68de6",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/C124016"
+    },
+    "ejlc1517414": {
+      "id": "ejlc1517414",
+      "locator": "Texas Instruments | OPA2388IDR | JLCPCB US dollar table, parts library, PCBA type, stock, package and attrition",
+      "sha256": "2624fbe91e70473045d559d2528f378ea5700f31a180b93ee1f928beb292e980",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/C1517414"
+    },
+    "ejlc1518116": {
+      "id": "ejlc1518116",
+      "locator": "BOURNS | CSS4J-4026K-5L00F | JLCPCB US dollar table, parts library, PCBA type, stock, package and attrition",
+      "sha256": "6407c7700f46dbd14a95dfc0905c4b68f09ea537f4c21514bd74157294e458bf",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/C1518116"
+    },
+    "ejlc1591": {
+      "id": "ejlc1591",
+      "locator": "Samsung Electro-Mechanics | CL10B104KB8NNNC | JLCPCB US dollar table, parts library, PCBA type, stock, package and attrition",
+      "sha256": "93fed32bdcab1ee5bd3b2447c3959b6f8cacb1f5d610161dbbedaef9f6063502",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/C1591"
+    },
+    "ejlc17324712": {
+      "id": "ejlc17324712",
+      "locator": "Broadcom Limited | AEDR-8300-1P1 | JLCPCB US dollar table, parts library, PCBA type, stock, package and attrition",
+      "sha256": "3532685fd234e31914135657cef6776e9b3beec0c941096ad268f8b3676313c4",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/C17324712"
+    },
+    "ejlc17558994": {
+      "id": "ejlc17558994",
+      "locator": "Texas Instruments | TPS48111LQDGXRQ1 | JLCPCB US dollar table, parts library, PCBA type, stock, package and attrition",
+      "sha256": "64cc6e740dec57b56db12f15bb1f0a5db55793dd744e786c6baf5bfe98694850",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/C17558994"
+    },
+    "ejlc17569067": {
+      "id": "ejlc17569067",
+      "locator": "Broadcom Limited | AEDR-8300-1K2 | JLCPCB US dollar table, parts library, PCBA type, stock, package and attrition",
+      "sha256": "f961538e8fa2da1f4c1341ad41e59b1027e0bb81640b2d5ddc6f9faca575355a",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/C17569067"
+    },
+    "ejlc193413": {
+      "id": "ejlc193413",
+      "locator": "Texas Instruments | TLV3501AIDBVR | JLCPCB US dollar table, parts library, PCBA type, stock, package and attrition",
+      "sha256": "7086e51c375c366cb4d984b15b9616f4f0516836de00b78db14db4d651dba2e9",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/C193413"
+    },
+    "ejlc19712055": {
+      "id": "ejlc19712055",
+      "locator": "Texas Instruments | INA296A3IDDFR | JLCPCB US dollar table, parts library, PCBA type, stock, package and attrition",
+      "sha256": "8bc56881cc803ed234c20b62c841cc98453c6459ff18a1dfd5b339e2739938cb",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/C19712055"
+    },
+    "ejlc2060769": {
+      "id": "ejlc2060769",
+      "locator": "Texas Instruments | INA240A1DR | JLCPCB US dollar table, parts library, PCBA type, stock, package and attrition",
+      "sha256": "13e2c3955d9f7097f50945570c362bf4080dbffb9d8b3452688bd7cc69107132",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/C2060769"
+    },
+    "ejlc2076423": {
+      "id": "ejlc2076423",
+      "locator": "BOURNS | CSS4J-4026R-L500F | JLCPCB US dollar table, parts library, PCBA type, stock, package and attrition",
+      "sha256": "64a64d839219ff8347f5733370485952f7d2ded02bb76fb85ac10f0f40879813",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/C2076423"
+    },
+    "ejlc22362630": {
+      "id": "ejlc22362630",
+      "locator": "Texas Instruments | MSPM0G3507SPTR | JLCPCB US dollar table, parts library, PCBA type, stock, package and attrition",
+      "sha256": "704ea3326df442506147670731bf3cad8f4fee8da418e8d538dbad08c72f3427",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/C22362630"
+    },
+    "ejlc22401762": {
+      "id": "ejlc22401762",
+      "locator": "Texas Instruments | UCC14130QDWNRQ1 | JLCPCB US dollar table, parts library, PCBA type, stock, package and attrition",
+      "sha256": "d6484a2f7eb3d399a89294d2bb6dd2108df5f915fe8948b5109a1db10fa8d42c",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/C22401762"
+    },
+    "ejlc22407186": {
+      "id": "ejlc22407186",
+      "locator": "Texas Instruments | DRV8213DSGR | JLCPCB US dollar table, parts library, PCBA type, stock, package and attrition",
+      "sha256": "718dd87f3f7fbe0f16322393f063ecc255cd7bb93d9194756a0fce3a5e2d8b49",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/C22407186"
+    },
+    "ejlc22426767": {
+      "id": "ejlc22426767",
+      "locator": "AMS | AS5147-HTSM | JLCPCB US dollar table, parts library, PCBA type, stock, package and attrition",
+      "sha256": "1d3c1e498db2c7ffb77d3e27433845da7f0c7d0be964410099ecd20f05f4d11f",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/C22426767"
+    },
+    "ejlc22433314": {
+      "id": "ejlc22433314",
+      "locator": "Texas Instruments | INA241A3IDGKR | JLCPCB US dollar table, parts library, PCBA type, stock, package and attrition",
+      "sha256": "18eb7e815be5974fbff2b2daf6aef3ba5f755b06fa94808abb89dc6878883fe0",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/C22433314"
+    },
+    "ejlc22453052": {
+      "id": "ejlc22453052",
+      "locator": "Texas Instruments | LMG2100R044RARR | JLCPCB US dollar table, parts library, PCBA type, stock, package and attrition",
+      "sha256": "5a91a25e30d4d71c20db43960478920772e4611c3951ccf77bd38c62f58f2397",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/C22453052"
+    },
+    "ejlc22453800": {
+      "id": "ejlc22453800",
+      "locator": "Broadcom Limited | AEDR-8300-1Q0 | JLCPCB US dollar table, parts library, PCBA type, stock, package and attrition",
+      "sha256": "c07b1d1d7abccf3c3d8fbe80cf446f157e2ce412df23dce6d1d2513db5b61e28",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/C22453800"
+    },
+    "ejlc2655181": {
+      "id": "ejlc2655181",
+      "locator": "AMS | AS5048A-HTSP-500 | JLCPCB US dollar table, parts library, PCBA type, stock, package and attrition",
+      "sha256": "98767da96470fd574019e11b9ff4062d109dae25a33bb1d0ceac0a5a408f7df7",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/C2655181"
+    },
+    "ejlc2677136": {
+      "id": "ejlc2677136",
+      "locator": "Texas Instruments | LMG1210RVRR | JLCPCB US dollar table, parts library, PCBA type, stock, package and attrition",
+      "sha256": "81c7a6a7d6dfcbdd2cdde7af9adf3c36caad0a14bc10f58d6f0460a9ddaed08a",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/C2677136"
+    },
+    "ejlc2678152": {
+      "id": "ejlc2678152",
+      "locator": "Lattice | ICE40UP5K-SG48I | JLCPCB US dollar table, parts library, PCBA type, stock, package and attrition",
+      "sha256": "fb2e26f9075f74b44397de534d8ac5b2a91c32b993af0822aaee13991f680525",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/C2678152"
+    },
+    "ejlc2687963": {
+      "id": "ejlc2687963",
+      "locator": "Texas Instruments | CSD19536KTT | JLCPCB US dollar table, parts library, PCBA type, stock, package and attrition",
+      "sha256": "9b1f15153ff1e4abbcf796e45649a3903a43ea7116ebe945867920f6d58ef5de",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/C2687963"
+    },
+    "ejlc2862610": {
+      "id": "ejlc2862610",
+      "locator": "Texas Instruments | ADS131M08IPBSR | JLCPCB US dollar table, parts library, PCBA type, stock, package and attrition",
+      "sha256": "f6ecfba3d09cad96eca0a3ea03b182c4efc8d833694396c06b42add7b9ba6448",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/C2862610"
+    },
+    "ejlc2878307": {
+      "id": "ejlc2878307",
+      "locator": "Texas Instruments | UCC5350SBDR | JLCPCB US dollar table, parts library, PCBA type, stock, package and attrition",
+      "sha256": "48484a048a5af36d1445dadeb1d37236b01de15e8b39869d184ae6ed685107b3",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/C2878307"
+    },
+    "ejlc2969851": {
+      "id": "ejlc2969851",
+      "locator": "STMicroelectronics | STPS30H100DJF-TR | JLCPCB US dollar table, parts library, PCBA type, stock, package and attrition",
+      "sha256": "344335cc529325676320c5788ec5eccaf123472660f5556b08ca775e3f6fa69d",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/C2969851"
+    },
+    "ejlc311983": {
+      "id": "ejlc311983",
+      "locator": "Texas Instruments | TPS54302DDCR | JLCPCB US dollar table, parts library, PCBA type, stock, package and attrition",
+      "sha256": "ad02d47413bf71960c02237139b22aa4feb5f9bf0300b09d0935fea6110bb0c2",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/C311983"
+    },
+    "ejlc33544545": {
+      "id": "ejlc33544545",
+      "locator": "Texas Instruments | TMCS1133A1AQDVGR | JLCPCB US dollar table, parts library, PCBA type, stock, package and attrition",
+      "sha256": "8b81d0998fa55e1381a75c68b15105ac5c2b00a28a3d31ed823ff2e9bdea3582",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/C33544545"
+    },
+    "ejlc3656371": {
+      "id": "ejlc3656371",
+      "locator": "Vishay Intertech | TCST2300 | JLCPCB US dollar table, parts library, PCBA type, stock, package and attrition",
+      "sha256": "f152d1fd44944b9cf7abcef053a44cde7128e14cdb65a0803edb74870a82d7f2",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/C3656371"
+    },
+    "ejlc404024": {
+      "id": "ejlc404024",
+      "locator": "Texas Instruments | AM26LV32EIPWR | JLCPCB US dollar table, parts library, PCBA type, stock, package and attrition",
+      "sha256": "bb53df34c55638eee88f4e71c0202404daa7a1b86b0369ccc59bffaff4447446",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/C404024"
+    },
+    "ejlc41365331": {
+      "id": "ejlc41365331",
+      "locator": "ElecSuper | SN65HVD75DR | JLCPCB US dollar table, parts library, PCBA type, stock, package and attrition",
+      "sha256": "0a88552da35710ff878911294670d07355bbd243686041b26db462d286b38dde",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/C41365331"
+    },
+    "ejlc473333": {
+      "id": "ejlc473333",
+      "locator": "Texas Instruments | CSD19532Q5B | JLCPCB US dollar table, parts library, PCBA type, stock, package and attrition",
+      "sha256": "f1463edc5289ddf53dc1064c86eac92b40d3547586444a01808a37e57377dadc",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/C473333"
+    },
+    "ejlc485806": {
+      "id": "ejlc485806",
+      "locator": "Texas Instruments | TCAN1042VDRQ1 | JLCPCB US dollar table, parts library, PCBA type, stock, package and attrition",
+      "sha256": "20890ee47336b3667fff821e51ce586d306abf96a1c2049ef2911707f2ca62f6",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/C485806"
+    },
+    "ejlc50506": {
+      "id": "ejlc50506",
+      "locator": "Texas Instruments | DRV8833PWPR | JLCPCB US dollar table, parts library, PCBA type, stock, package and attrition",
+      "sha256": "0c60d07a799157477eb87ccb4b894840c4b86bf856a4a785b6a2b80e4df8075f",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/C50506"
+    },
+    "ejlc5213958": {
+      "id": "ejlc5213958",
+      "locator": "Texas Instruments | TLV3601DBVR | JLCPCB US dollar table, parts library, PCBA type, stock, package and attrition",
+      "sha256": "de5bd34886a8279450a25327b487e2b7a9764958a67274a561b053b6a7857b3f",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/C5213958"
+    },
+    "ejlc521608": {
+      "id": "ejlc521608",
+      "locator": "STMicroelectronics | STM32G474RET6 | JLCPCB US dollar table, parts library, PCBA type, stock, package and attrition",
+      "sha256": "41c996dacbc8f40d97d63964fdf02540b4413b14e613809b6788ec8fa7b65f86",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/C521608"
+    },
+    "ejlc529356": {
+      "id": "ejlc529356",
+      "locator": "STMicroelectronics | STM32G431CBU6 | JLCPCB US dollar table, parts library, PCBA type, stock, package and attrition",
+      "sha256": "1d69cb18bd0fd021c191e085acc20d2279cf44e296edcaa8c320d2dc7a94459c",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/C529356"
+    },
+    "ejlc53222239": {
+      "id": "ejlc53222239",
+      "locator": "Texas Instruments | REF3025EAIDBZR | JLCPCB US dollar table, parts library, PCBA type, stock, package and attrition",
+      "sha256": "fe80642a53d6df11e7995b66a4101af533a023e8e95b6866306f10c1ad2797bb",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/C53222239"
+    },
+    "ejlc57928": {
+      "id": "ejlc57928",
+      "locator": "Texas Instruments | SN65HVD75DR | JLCPCB US dollar table, parts library, PCBA type, stock, package and attrition",
+      "sha256": "957304d610b67c478c57b22e1420054fcaf4475826084d6f54e1e3d1b5c1ac96",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/C57928"
+    },
+    "ejlc621425": {
+      "id": "ejlc621425",
+      "locator": "Microchip Tech | LAN8742AI-CZ-TR | JLCPCB US dollar table, parts library, PCBA type, stock, package and attrition",
+      "sha256": "5f1360b5c6026eff1b711c8fd14ee7614c52c0bfbb5f1000b2c791c4b70f9177",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/C621425"
+    },
+    "ejlc638293": {
+      "id": "ejlc638293",
+      "locator": "Microchip Tech | KSZ9477STXI | JLCPCB US dollar table, parts library, PCBA type, stock, package and attrition",
+      "sha256": "ef2c4ce71c6f4ebfc8ef63be5b1b742ee9c2c704baee5213170ae973e08f2dbd",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/C638293"
+    },
+    "ejlc6807803": {
+      "id": "ejlc6807803",
+      "locator": "STMicroelectronics | STM32H563ZIT6 | JLCPCB US dollar table, parts library, PCBA type, stock, package and attrition",
+      "sha256": "1c83f67bc0fe18bafe5162e004395e4191c570565f500d4c052843f943e58461",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/C6807803"
+    },
+    "ejlc701785": {
+      "id": "ejlc701785",
+      "locator": "Texas Instruments | DRV8353SRTAR | JLCPCB US dollar table, parts library, PCBA type, stock, package and attrition",
+      "sha256": "49a28aa385a375e9ccd3530cfde3269e3ea91f22963753a50377ac209380d6b1",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/C701785"
+    },
+    "ejlc7588156": {
+      "id": "ejlc7588156",
+      "locator": "JST | SM06B-SRSS-TB | JLCPCB US dollar table, parts library, PCBA type, stock, package and attrition",
+      "sha256": "67abc0fd32ec9b1c79b1256859f38bfcfe82e238606d240c771f1df7bd528f88",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/C7588156"
+    },
+    "ejlc962063": {
+      "id": "ejlc962063",
+      "locator": "AMS | AS5047P-ATSM | JLCPCB US dollar table, parts library, PCBA type, stock, package and attrition",
+      "sha256": "fba02a8b03c5553a31ba8c938f16dfd6540d6a213ce08c8d7b715645564d9ac9",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/C962063"
+    },
+    "ejlc96625": {
+      "id": "ejlc96625",
+      "locator": "Texas Instruments | REF3025AIDBZT | JLCPCB US dollar table, parts library, PCBA type, stock, package and attrition",
+      "sha256": "221eb3ac53134c1860bb721765a665041e3b9c915bebc9a828dd4aec4023661a",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/C96625"
+    },
+    "ejlc98220": {
+      "id": "ejlc98220",
+      "locator": "YAGEO | RC0603FR-0710KL | JLCPCB US dollar table, parts library, PCBA type, stock, package and attrition",
+      "sha256": "76e60b0b3bd0a18f02f471e28df4de6ac4488aec8d067109f502fa3fa557f629",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/C98220"
+    }
+  }
+}

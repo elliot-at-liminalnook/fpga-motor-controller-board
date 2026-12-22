@@ -1,0 +1,81 @@
+key,checked_utc,source,company,code,package,stock,price_1,price_100,stock_for_24,category,method,route,other_offer,different_maker,warning,age,link
+ejlc105188,2026-12-22,assembly,Texas Instruments,TLV3201AIDBVR,SOT-23-5,45684,0.8612,0.56,1,expand,smtWeld,Economic and Standard,,,,public page,https://jlcpcb.com/partdetail/C105188
+ejlc114408,2026-12-22,assembly,STMicroelectronics,STM32H743ZIT6,LQFP-144(20x20),125,9.6793,6.925,1,expand,smtWeld,Economic and Standard,edk7809238,,,public page,https://jlcpcb.com/partdetail/C114408
+ejlc124016,2026-12-22,assembly,Microchip Tech,MCP2562FD-E/SN,SOIC-8,401,2.2546,1.4781,1,expand,smtWeld,Economic and Standard,,,,public page,https://jlcpcb.com/partdetail/C124016
+ejlc1517414,2026-12-22,assembly,Texas Instruments,OPA2388IDR,SOIC-8,9231,2.0772,1.4358,1,expand,smtWeld,Economic and Standard,,,,public page,https://jlcpcb.com/partdetail/C1517414
+ejlc1518116,2026-12-22,assembly,BOURNS,CSS4J-4026K-5L00F,4026,0,0.7717,0.7717,0,expand,smtWeld,Economic and Standard,edk6229301,,,public page,https://jlcpcb.com/partdetail/C1518116
+ejlc1591,2026-12-22,assembly,Samsung Electro-Mechanics,CL10B104KB8NNNC,0603,2196390,0.0056,0.0056,1,expand,smtWeld,Economic and Standard,,,,public page,https://jlcpcb.com/partdetail/C1591
+ejlc17324712,2026-12-22,assembly,Broadcom Limited,AEDR-8300-1P1,SMD-6P,10,16.8126,16.3129,0,expand,smtWeld,Economic and Standard,edk2210568,,,public page,https://jlcpcb.com/partdetail/C17324712
+ejlc17558994,2026-12-22,assembly,Texas Instruments,TPS48111LQDGXRQ1,VSSOP-19,10321,3.3811,2.4223,1,expand,smtWeld,Economic and Standard,edk17748329,,,public page,https://jlcpcb.com/partdetail/C17558994
+ejlc17569067,2026-12-22,assembly,Broadcom Limited,AEDR-8300-1K2,SMD-6P,0,12.6323,12.2269,0,expand,smtWeld,Economic and Standard,,,,public page,https://jlcpcb.com/partdetail/C17569067
+ejlc193413,2026-12-22,assembly,Texas Instruments,TLV3501AIDBVR,SOT-23-6,9733,1.8395,1.2519,1,expand,smtWeld,Economic and Standard,,,,public page,https://jlcpcb.com/partdetail/C193413
+ejlc19712055,2026-12-22,assembly,Texas Instruments,INA296A3IDDFR,SOT-23,1597,3.0132,1.9242,1,expand,smtWeld,Economic and Standard,edk17748467,,,public page,https://jlcpcb.com/partdetail/C19712055
+ejlc2060769,2026-12-22,assembly,Texas Instruments,INA240A1DR,SOIC-8,7527,4.3009,3.023,1,expand,smtWeld,Economic and Standard,,,,public page,https://jlcpcb.com/partdetail/C2060769
+ejlc2076423,2026-12-22,assembly,BOURNS,CSS4J-4026R-L500F,4026,0,0.7114,0.7114,0,expand,smtWeld,Economic and Standard,edk6023762,,,public page,https://jlcpcb.com/partdetail/C2076423
+ejlc22362630,2026-12-22,assembly,Texas Instruments,MSPM0G3507SPTR,LQFP-48(7x7),2038,1.7109,1.1135,1,expand,smtWeld,Economic and Standard,,,,public page,https://jlcpcb.com/partdetail/C22362630
+ejlc22401762,2026-12-22,assembly,Texas Instruments,UCC14130QDWNRQ1,SSOP-36,6,9.7851,9.4547,0,expand,smtWeld,Economic and Standard,edk22106911,,,public page,https://jlcpcb.com/partdetail/C22401762
+ejlc22407186,2026-12-22,assembly,Texas Instruments,DRV8213DSGR,WSON-8-EP(2x2),1299,1.1916,0.8807,1,expand,smtWeld,Economic and Standard,edk22106821,,,public page,https://jlcpcb.com/partdetail/C22407186
+ejlc22426767,2026-12-22,assembly,AMS,AS5147-HTSM,TSSOP-14,3,12.0332,8.46,0,expand,smtWeld,Economic and Standard,,,,public page,https://jlcpcb.com/partdetail/C22426767
+ejlc22433314,2026-12-22,assembly,Texas Instruments,INA241A3IDGKR,VSSOP-8,0,4.0371,2.7153,0,expand,smtWeld,Economic and Standard,,,,public page,https://jlcpcb.com/partdetail/C22433314
+ejlc22453052,2026-12-22,assembly,Texas Instruments,LMG2100R044RARR,VQFN-FCRLF-16(4.5x5.5),6716,5.6243,3.8923,1,expand,smtWeld,Economic and Standard,edk22531578,,,public page,https://jlcpcb.com/partdetail/C22453052
+ejlc22453800,2026-12-22,assembly,Broadcom Limited,AEDR-8300-1Q0,"SMD,5.1x4mm",88,6.5278,5.8522,1,expand,smtWeld,Economic and Standard,,,,public page,https://jlcpcb.com/partdetail/C22453800
+ejlc2655181,2026-12-22,assembly,AMS,AS5048A-HTSP-500,TSSOP-14,0,15.0561,12.4499,0,expand,smtWeld,Economic and Standard,,,,public page,https://jlcpcb.com/partdetail/C2655181
+ejlc2677136,2026-12-22,assembly,Texas Instruments,LMG1210RVRR,WQFN-19-EP(3x4),12,12.629,9.0445,0,expand,smtWeld,Economic and Standard,edk10434847,,,public page,https://jlcpcb.com/partdetail/C2677136
+ejlc2678152,2026-12-22,assembly,Lattice,ICE40UP5K-SG48I,QFN-48-EP(7x7),0,26.1549,21.7141,0,expand,smtWeld,Economic and Standard,edk9563352,,,public page,https://jlcpcb.com/partdetail/C2678152
+ejlc2687963,2026-12-22,assembly,Texas Instruments,CSD19536KTT,TO-263-3,0,17.4458,16.0296,0,expand,smtWeld,Economic and Standard,edk7688264,,,public page,https://jlcpcb.com/partdetail/C2687963
+ejlc2862610,2026-12-22,assembly,Texas Instruments,ADS131M08IPBSR,TQFP-32(5x5),7319,4.3497,3.1093,1,expand,smtWeld,Economic and Standard,,,,public page,https://jlcpcb.com/partdetail/C2862610
+ejlc2878307,2026-12-22,assembly,Texas Instruments,UCC5350SBDR,SOIC-8,13,1.7972,1.1835,0,expand,smtWeld,Economic and Standard,edk9462949,,,public page,https://jlcpcb.com/partdetail/C2878307
+ejlc2969851,2026-12-22,assembly,STMicroelectronics,STPS30H100DJF-TR,PowerFLAT5x6-8,9143,1.2519,0.7603,1,expand,smtWeld,Economic and Standard,edk4357543,,,public page,https://jlcpcb.com/partdetail/C2969851
+ejlc311983,2026-12-22,assembly,Texas Instruments,TPS54302DDCR,TSOT-23-6,31949,0.2483,0.1996,1,expand,smtWeld,Economic and Standard,,,,public page,https://jlcpcb.com/partdetail/C311983
+ejlc33544545,2026-12-22,assembly,Texas Instruments,TMCS1133A1AQDVGR,SOIC-10,13,4.8641,3.6497,0,expand,smtWeld,Economic and Standard,edk24394790,,,public page,https://jlcpcb.com/partdetail/C33544545
+ejlc3656371,2026-12-22,assembly,Vishay Intertech,TCST2300,DIP-4,0,1.514,1.4309,0,expand,manualWeld,Economic and Standard,edk1681172,,,public page,https://jlcpcb.com/partdetail/C3656371
+ejlc404024,2026-12-22,assembly,Texas Instruments,AM26LV32EIPWR,TSSOP-16,10658,0.591,0.3712,1,expand,smtWeld,Economic and Standard,,,,public page,https://jlcpcb.com/partdetail/C404024
+ejlc41365331,2026-12-22,assembly,ElecSuper,SN65HVD75DR,SOP-8,10,0.2546,0.1986,0,expand,smtWeld,Economic and Standard,,ejlc57928,,public page,https://jlcpcb.com/partdetail/C41365331
+ejlc473333,2026-12-22,assembly,Texas Instruments,CSD19532Q5B,SON-8(5x6),10528,2.3946,1.5449,1,expand,smtWeld,Economic and Standard,edk4515180,,,public page,https://jlcpcb.com/partdetail/C473333
+ejlc485806,2026-12-22,assembly,Texas Instruments,TCAN1042VDRQ1,SOIC-8,17135,1.0207,0.6691,1,expand,smtWeld,Economic and Standard,,,,public page,https://jlcpcb.com/partdetail/C485806
+ejlc50506,2026-12-22,assembly,Texas Instruments,DRV8833PWPR,TSSOP-16-EP,32440,1.5709,1.0712,1,expand,smtWeld,Economic and Standard,,,,public page,https://jlcpcb.com/partdetail/C50506
+ejlc5213958,2026-12-22,assembly,Texas Instruments,TLV3601DBVR,SOT-23-5,2105,4.5841,3.539,1,expand,smtWeld,Economic and Standard,edk16669317,,,public page,https://jlcpcb.com/partdetail/C5213958
+ejlc521608,2026-12-22,assembly,STMicroelectronics,STM32G474RET6,LQFP-64(10x10),2480,12.9253,9.0331,1,expand,smtWeld,Economic and Standard,edk10326780,,,public page,https://jlcpcb.com/partdetail/C521608
+ejlc529356,2026-12-22,assembly,STMicroelectronics,STM32G431CBU6,UFQFPN-48(7x7),0,5.5462,4.4767,0,expand,smtWeld,Economic and Standard,edk10231569,,,public page,https://jlcpcb.com/partdetail/C529356
+ejlc53222239,2026-12-22,assembly,Texas Instruments,REF3025EAIDBZR,SOT-23-3,8,1.387,0.9068,0,expand,smtWeld,Economic and Standard,,,,public page,https://jlcpcb.com/partdetail/C53222239
+ejlc57928,2026-12-22,assembly,Texas Instruments,SN65HVD75DR,SOIC-8,18954,0.9198,0.6186,1,expand,smtWeld,Economic and Standard,,ejlc41365331,,public page,https://jlcpcb.com/partdetail/C57928
+ejlc621425,2026-12-22,assembly,Microchip Tech,LAN8742AI-CZ-TR,VQFN-24-EP(4x4),11742,1.457,0.8205,1,expand,smtWeld,Economic and Standard,,,,public page,https://jlcpcb.com/partdetail/C621425
+ejlc638293,2026-12-22,assembly,Microchip Tech,KSZ9477STXI,TQFP-128(14x14),5,29.0183,28.0807,0,expand,smtWeld,Economic and Standard,,,,public page,https://jlcpcb.com/partdetail/C638293
+ejlc6807803,2026-12-22,assembly,STMicroelectronics,STM32H563ZIT6,LQFP-144(20x20),0,15.7887,15.3199,0,expand,smtWeld,Economic and Standard,,,,public page,https://jlcpcb.com/partdetail/C6807803
+ejlc701785,2026-12-22,assembly,Texas Instruments,DRV8353SRTAR,WQFN-40-EP(6x6),3004,3.3665,2.2677,1,expand,smtWeld,Economic and Standard,edk10448389,,,public page,https://jlcpcb.com/partdetail/C701785
+ejlc7588156,2026-12-22,assembly,JST,SM06B-SRSS-TB,"SMD,P=1mm,Surface Mount，Right Angle",0,,,0,expand,smtWeld,Economic and Standard,,,price conflict · excluded from pricing,public page,https://jlcpcb.com/partdetail/C7588156
+ejlc962063,2026-12-22,assembly,AMS,AS5047P-ATSM,TSSOP-14,8277,4.8446,3.1581,1,expand,smtWeld,Economic and Standard,,,,public page,https://jlcpcb.com/partdetail/C962063
+ejlc96625,2026-12-22,assembly,Texas Instruments,REF3025AIDBZT,SOT-23,195,,,0,expand,smtWeld,Economic and Standard,,,price conflict · excluded from pricing,public page,https://jlcpcb.com/partdetail/C96625
+ejlc98220,2026-12-22,assembly,YAGEO,RC0603FR-0710KL,0603,12613289,0.0017,0.0017,1,expand,smtWeld,Economic and Standard,,,,public page,https://jlcpcb.com/partdetail/C98220
+edk9563352,2026-12-22,dist,Lattice,ICE40UP5K-SG48I,,1266,11.11,9.9448,1,,,,ejlc2678152,,,2 months ago,https://www.digikey.com/en/products/detail/lattice-semiconductor-corporation/ICE40UP5K-SG48I/9563352
+edk26772295,2026-12-22,dist,EPC,EPC2361,,32196,9.11,4.5801,1,,,,,,,2 months ago,https://www.digikey.com/en/products/detail/epc/EPC2361/26772295
+edk17748467,2026-12-22,dist,Texas Instruments,INA296A3IDDFR,,5525,3.76,2.347,1,,,,ejlc19712055,,,3 months ago,https://www.digikey.com/en/products/detail/texas-instruments/INA296A3IDDFR/17748467
+edk6023762,2026-12-22,dist,BOURNS,CSS4J-4026R-L500F,,3213,2.19,1.019,1,,,,ejlc2076423,,,3 months ago,https://www.digikey.com/en/products/detail/bourns-inc/CSS4J-4026R-L500F/6023762
+edk6229301,2026-12-22,dist,BOURNS,CSS4J-4026K-5L00F,,4462,2.41,1.1309,1,,,,ejlc1518116,,,2 months ago,https://www.digikey.com/en/products/detail/bourns-inc/CSS4J-4026K-5L00F/6229301
+edk7688264,2026-12-22,dist,Texas Instruments,CSD19536KTT,,0,5.87,2.8052,0,,,,ejlc2687963,,,3 months ago,https://www.digikey.com/en/products/detail/texas-instruments/CSD19536KTT/7688264
+edk10434847,2026-12-22,dist,Texas Instruments,LMG1210RVRR,,0,4.56,2.8851,0,,,,ejlc2677136,,,3 months ago,https://www.digikey.com/en/products/detail/texas-instruments/LMG1210RVRR/10434847
+edk17748329,2026-12-22,dist,Texas Instruments,TPS48111LQDGXRQ1,,8079,5.35,3.4051,1,,,,ejlc17558994,,,2 months ago,https://www.digikey.com/en/products/detail/texas-instruments/TPS48111LQDGXRQ1/17748329
+edk24394790,2026-12-22,dist,Texas Instruments,TMCS1133A1AQDVGR,,1160,4.55,3.4181,1,,,,ejlc33544545,,,last month,https://www.digikey.com/en/products/detail/texas-instruments/TMCS1133A1AQDVGR/24394790
+edk7809238,2026-12-22,dist,STMicroelectronics,STM32H743ZIT6,,1179,19.57,13.72967,1,,,,ejlc114408,,,last month,https://www.digikey.com/en/products/detail/stmicroelectronics/STM32H743ZIT6/7809238
+edk10326780,2026-12-22,dist,STMicroelectronics,STM32G474RET6,,0,10.7,7.0545,0,,,,ejlc521608,,,last month,https://www.digikey.com/en/products/detail/stmicroelectronics/STM32G474RET6/10326780
+edk1990420,2026-12-22,dist,Broadcom Limited,HEDS-5540#A06,,311,70.95,45.6351,1,,,,,,,2 months ago,https://www.digikey.com/en/products/detail/broadcom-limited/HEDS-5540-A06/1990420
+edk8537386,2026-12-22,dist,Same Sky,AMT212B-V,,422,73.49,48.23,1,,,,,,,3 months ago,https://www.digikey.com/en/products/detail/same-sky-formerly-cui-devices/AMT212B-V/8537386
+edk8537387,2026-12-22,dist,Same Sky,AMT213B-V,,50,73.49,48.23,1,,,,,,,2 months ago,https://www.digikey.com/en/products/detail/same-sky-formerly-cui-devices/AMT213B-V/8537387
+edk1681172,2026-12-22,dist,Vishay Intertech,TCST2300,,62,1.54,1.12176,1,,,,ejlc3656371,,,3 months ago,https://www.digikey.com/en/products/detail/vishay-semiconductor-opto-division/TCST2300/1681172
+edk9553918,2026-12-22,dist,Lattice,LFE5U-25F-6BG256C,,78,21.78,17.6,1,,,,,,,3 months ago,https://www.digikey.com/en/products/detail/lattice-semiconductor-corporation/LFE5U-25F-6BG256C/9553918
+edk9696305,2026-12-22,dist,Panasonic,EEH-ZS1J151V,,0,3.97,1.9843,0,,,,,,,2 months ago,https://www.digikey.com/en/products/detail/panasonic-industry/EEH-ZS1J151V/9696305
+edk827015,2026-12-22,dist,Same Sky,AMT102-V,,3981,36.29,22.1269,1,,,,,,,2 months ago,https://www.digikey.com/en/products/detail/cui-devices/AMT102-V/102-1307-ND/827015
+edk4835227,2026-12-22,dist,Same Sky,AMT112S-V,,318,52.1,32.4137,1,,,,,,,last month,https://www.digikey.com/en/products/detail/same-sky-formerly-cui-devices/AMT112S-V/4835227
+edk2210564,2026-12-22,dist,Broadcom Limited,AEDR-8300-1K0,,1310,9.93,7.6594,1,,,,,,,2 months ago,https://www.digikey.com/en/products/detail/broadcom-limited/AEDR-8300-1K0/2210564
+edk2210568,2026-12-22,dist,Broadcom Limited,AEDR-8300-1P1,,696,10.53,8.119,1,,,,ejlc17324712,,,3 months ago,https://www.digikey.com/en/products/detail/broadcom-limited/AEDR-8300-1P1/2210568
+edk9953062,2026-12-22,dist,Texas Instruments,LMG1210RVRT,,0,7.1,4.6164,0,,,,,,,2 months ago,https://www.digikey.com/en/products/detail/texas-instruments/LMG1210RVRT/296-53417-1-ND/9953062
+edk4515180,2026-12-22,dist,Texas Instruments,CSD19532Q5B,,9275,3.32,1.494,1,,,,ejlc473333,,,3 months ago,https://www.digikey.com/en/products/detail/texas-instruments/CSD19532Q5B/4515180
+edk22531578,2026-12-22,dist,Texas Instruments,LMG2100R044RARR,,684,7.81,5.1073,1,,,,ejlc22453052,,,2 months ago,https://www.digikey.com/en/products/detail/texas-instruments/LMG2100R044RARR/22531578
+edk10448389,2026-12-22,dist,Texas Instruments,DRV8353SRTAR,,0,5.28,3.3717,0,,,,ejlc701785,,,3 months ago,https://www.digikey.com/en/products/detail/texas-instruments/DRV8353SRTAR/10448389
+edk22106821,2026-12-22,dist,Texas Instruments,DRV8213DSGR,,2806,1.49,0.873,1,,,,ejlc22407186,,,3 months ago,https://www.digikey.com/en/products/detail/texas-instruments/DRV8213DSGR/22106821
+edk16669317,2026-12-22,dist,Texas Instruments,TLV3601DBVR,,169,5.31,3.3855,1,,,,ejlc5213958,,,3 months ago,https://www.digikey.com/en/products/detail/texas-instruments/TLV3601DBVR/16669317
+edk10231569,2026-12-22,dist,STMicroelectronics,STM32G431CBU6,,0,6.08,3.8831,0,,,,ejlc529356,,,3 months ago,https://www.digikey.com/en/products/detail/stmicroelectronics/STM32G431CBU6/10231569
+edk9462949,2026-12-22,dist,Texas Instruments,UCC5350SBDR,,384,2.25,1.3586,1,,,,ejlc2878307,,,2 months ago,https://www.digikey.com/en/products/detail/texas-instruments/UCC5350SBDR/9462949
+edk22106911,2026-12-22,dist,Texas Instruments,UCC14130QDWNRQ1,,118,8.11,7.2764,1,,,,ejlc22401762,,,last month,https://www.digikey.com/en/products/detail/texas-instruments/UCC14130QDWNRQ1/22106911
+edk2179744,2026-12-22,dist,Diodes Incorporated,SBR60A100CT,,38,4.04,2.2644,1,,,,,,,last month,https://www.digikey.com/en/products/detail/diodes-incorporated/SBR60A100CT/2179744
+edk4357543,2026-12-22,dist,STMicroelectronics,STPS30H100DJF-TR,,12761,1.86,0.7916,1,,,,ejlc2969851,,,3 months ago,https://www.digikey.com/en/products/detail/stmicroelectronics/STPS30H100DJF-TR/4357543

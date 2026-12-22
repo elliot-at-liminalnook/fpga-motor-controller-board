@@ -1,0 +1,27 @@
+{
+  "baseline": "a16aeba982c757b4c649875311ef08153294c5ba",
+  "inputs": {
+    "revd/market/refresh.py": "f1e3f9609da4a0b362e53425d833250df7fb8411d1f860adcd10d57945f39cec",
+    "reve/evidence/assembly-sources.json": "ee953ef08c1b25f8958e49f8ddcd125806646d737b443dd34821120a5d32c8f0",
+    "reve/evidence/dist-sources.json": "49ffa55d2b4b1747ac8f68e258499a390056dc6e9ff9bd0cab8ea4754c0f784f",
+    "reve/evidence/shops-sources.json": "885c156a3960449777886770f9472b55e0c1cffd864708186bce18db989230ba",
+    "reve/lab/merchants.py": "f5de5e44609e6694e271a6edfa1e6e984bf32522fa8011f9d064d7fceb234d9d",
+    "reve/lab/records.py": "813b8f5d267c87316b7493c6b4b634cb1a2608b6d07c06f5ec6374179a135a18",
+    "reve/lab/sources.py": "82687ecdc4b5a65320c7af4d2927996d40ccce9acf11c86c2ae26612d1d96131",
+    "reve/reference/assembly.psv": "7c546abbfad033fe8a99f8508dd44ed2751656bd38a3174d1dbd1afcc6a66bb2",
+    "reve/reference/assembly.tsv": "1c7fd6d6f158cf3d8b181ed8454140ca224925c4bb955095c1232cc7484c55b7",
+    "reve/reference/dist.psv": "07e9942862285b1ab9f070fe41bbfb3570ee271dafa4ec4d818baf647a332751",
+    "reve/reference/dist.tsv": "4aab3595cc6708d2b2cb9faf3adc93cbd7d6fe4d8ab6fc2a1fce0901b82dc354",
+    "reve/reference/shops.tsv": "584a560485849977dee7c38c30de2f1e2d60c44564d166dc831239fbfd491c23"
+  },
+  "outputs": {
+    "reve/evidence/merchants-parts.csv": "439eed3bce619eca5d355d801df2d10a380014c957a9ad8a8c97afc09fd8d1d0"
+  },
+  "python": "3.14.10",
+  "results": {
+    "ambiguous": 2,
+    "collisions": 2,
+    "total": 80,
+    "unique": 59
+  }
+}
