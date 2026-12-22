@@ -576,3 +576,16 @@ python3 -Bm reve.lab.hall_start
 python3 -Bm reve.lab.marked
 python3 -Bm unittest reve.tests.test_sectors'
 ```
+
+## Compare local balance against delayed feedback
+
+[Balance results](../docs/rev-e/BALANCE.md) keep the original heartbeat error visible. Read the separate standing receiver comparison for command expiry.
+
+```sh
+QTIMEOUT=4200 QTHREADS=1 revc/force/affordable/team/q bash -ec '
+python3 -Bm reve.lab.balance_cases
+python3 -Bm reve.lab.balance_choose --workers 4
+python3 -Bm reve.lab.balance_trials --workers 4
+python3 -Bm reve.lab.standing_trials --workers 4
+python3 -Bm unittest reve.tests.test_balance'
+```
