@@ -565,3 +565,14 @@ python3 -Bm unittest reve.tests.test_standing
 QTHREADS=4 QTIMEOUT=7200 revc/force/affordable/team/q python3 -Bm reve.lab.provisional --workers 4
 python3 -Bm unittest reve.tests.test_provisional
 ```
+
+## Compare passive wheel origins
+
+[Wheel signals](../docs/rev-e/WHEEL-COUNT.md) exercise simulated wiring changes, including ones invisible to both witnesses. The movements below exist only in the model.
+
+```sh
+QTHREADS=1 revc/force/affordable/team/q bash -ec '
+python3 -Bm reve.lab.hall_start
+python3 -Bm reve.lab.marked
+python3 -Bm unittest reve.tests.test_sectors'
+```
