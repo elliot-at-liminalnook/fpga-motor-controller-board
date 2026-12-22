@@ -1,0 +1,4 @@
+id	type	url	locator
+eweak	html	https://arxiv.org/abs/2302.13271	Bortz, Messenger and Dukic, WENDy, abstract. Weak-form regression principle and errors in variables. Different model and estimator here
+einertia	web	https://www.mdpi.com/1996-1073/14/1/166	Energies 14 (2021) 166, abstract on variable acceleration, inertia and torque error. Different observer. Public text reviewed, direct file returned 403
+emsload	html	https://au.mathworks.com/help/simscape-electrical/ug/parameterize-a-pmsm-from-measurements.html	PMSM parameterization, Controlled Motor Test. Friction from steady speeds and inertia from run-down

@@ -1,0 +1,54 @@
+{
+  "baseline": "a16aeba982c757b4c649875311ef08153294c5ba",
+  "inputs": {
+    "docs/rev-e/DYNAMICS-TEST.md": "92da6ce168ccdab58e6d7a652faa367142106828a3bbb61acc86cef22fdbc241",
+    "docs/rev-e/PARABOLA-TEST.md": "114edf21ddebb3c640b011cb84f8ff1475a06bd9f64eae0e94ac7ded9ca5ae92",
+    "docs/rev-e/WINDOW-FIT-TEST.md": "52bf2d395fb3dc85135b0f7ca5b1275236f1fabaf7789bf436b59ec122d83b2f",
+    "reve/controller/dynamics.py": "d899ec6583fce68d22534b1970bf877c628b2a41c14effa93def3450c21db18f",
+    "reve/controller/gravity.py": "1da1f8cfe28fcde4f18fbbba732939caa4f9bd2e424fe5c584584b431e195380",
+    "reve/controller/identify.py": "87bf5eb3eeb0d2d16304be2def7b0827253d5aff76fcb908c05638ace10be6d1",
+    "reve/controller/lesson.h": "c52f973dc70e1e4ceef47d48b45e1aba5bf97bbc158924a5b9d09fc261a57939",
+    "reve/controller/vector.h": "1f1dcc54490d983f38a6dfd7c0a10fc8dd1bdf34a49d85245d08ba45fcd18cd0",
+    "reve/evidence/disk_cases.json": "3cd6e1a908aaf5f1be2a7b74b3b02dda3cec11ae20defd6aa0dddb447e998763",
+    "reve/evidence/dynamics-sources.json": "16103732158203cc23739eb2e402fb39d77618f9ddcb9da6f10d068f84eedf6c",
+    "reve/lab/coast_compare.py": "8b4c21a44b6e5b837e535f22639ea8b995b81b389f18f7895a7d77a74eef354e",
+    "reve/lab/cohort.py": "ab51de360d624ca16fdd92b45177cb499a31b19ec059e2e0a5970eb012f94179",
+    "reve/lab/compile.py": "ebf690151962c3a329eeb41e6b66eca870655fd8b7a249537c04e7af512ee9a2",
+    "reve/lab/disk_cases.py": "f56c6affabf3d2c3a122a7d6a18959612dd7b28b0a673f8eb81e709cd8df439b",
+    "reve/lab/disks.py": "a184a4b3d1786864c987ab3c03a90a1d4631ab5988dedb5449128c12a735adf2",
+    "reve/lab/parabola.py": "9195536fa8c5b5e641739d82b776cbfd96beea18894791c41af0123d80fc7b0c",
+    "reve/lab/records.py": "813b8f5d267c87316b7493c6b4b634cb1a2608b6d07c06f5ec6374179a135a18",
+    "reve/lab/shaftload.c": "86c5cba44368a5c907d38a8b3397418e3263ff2e4c3f829e4ce27d90f980c7c3",
+    "reve/lab/shaftload.h": "9f8f5a0ba199ec86988ef64423c4b27448bdbe98a39ea0d076c84dadbd91b084",
+    "reve/reference/contract.json": "0ad5c0de1515498ffd78f25226f82ca21d9b455d93ae0e089bb80f8207d42d02",
+    "reve/reference/dynamics.tsv": "fbba42946426a899f1a407b0a00c5f824f75b27a9ccff5a0dc2ac52d9b15d7e6"
+  },
+  "outputs": {
+    "reve/evidence/gravity-choices.csv": "b6462bbd855dfde2037212fc7c973dbbd486ad596d648febcbc5ed17d81a450f",
+    "reve/evidence/gravity-scores.csv": "df8672a1e574ee6dcb0b1d543d058612844da76cd67a957e43063366a207c212",
+    "reve/evidence/gravity-search.csv.gz": "fe15843366d138df74c21b18412c46f5e0511abaed1a0795c07c73a128b33b0d",
+    "reve/evidence/gravity-trials.csv.gz": "9d5bdacf844905c2ff96ee323045162ecc7286182c1fa0f81981b17d75177a99"
+  },
+  "python": "3.14.10",
+  "results": {
+    "chosen": "zero",
+    "compiler": {
+      "binary_sha256": "8aac907d6fbf40394b424b5fa4a2ad1aa291dac7d3a0315c5b415c1f5ace1287",
+      "compiler": "16.2.1",
+      "flags": [
+        "-std=c17",
+        "-O3",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-Wshadow",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-fPIC",
+        "-shared"
+      ]
+    },
+    "tests": 1140
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "baseline": "a16aeba982c757b4c649875311ef08153294c5ba",
+  "inputs": {
+    "docs/rev-e/DYNAMICS-TEST.md": "92da6ce168ccdab58e6d7a652faa367142106828a3bbb61acc86cef22fdbc241",
+    "docs/rev-e/WINDOW-FIT-TEST.md": "52bf2d395fb3dc85135b0f7ca5b1275236f1fabaf7789bf436b59ec122d83b2f",
+    "reve/controller/dynamics.py": "d899ec6583fce68d22534b1970bf877c628b2a41c14effa93def3450c21db18f",
+    "reve/controller/identify.py": "87bf5eb3eeb0d2d16304be2def7b0827253d5aff76fcb908c05638ace10be6d1",
+    "reve/controller/lesson.h": "c52f973dc70e1e4ceef47d48b45e1aba5bf97bbc158924a5b9d09fc261a57939",
+    "reve/controller/vector.h": "1f1dcc54490d983f38a6dfd7c0a10fc8dd1bdf34a49d85245d08ba45fcd18cd0",
+    "reve/evidence/dynamics-sources.json": "16103732158203cc23739eb2e402fb39d77618f9ddcb9da6f10d068f84eedf6c",
+    "reve/lab/coast_compare.py": "8b4c21a44b6e5b837e535f22639ea8b995b81b389f18f7895a7d77a74eef354e",
+    "reve/lab/cohort.py": "ab51de360d624ca16fdd92b45177cb499a31b19ec059e2e0a5970eb012f94179",
+    "reve/lab/compile.py": "ebf690151962c3a329eeb41e6b66eca870655fd8b7a249537c04e7af512ee9a2",
+    "reve/lab/disk_cases.py": "f56c6affabf3d2c3a122a7d6a18959612dd7b28b0a673f8eb81e709cd8df439b",
+    "reve/lab/disks.py": "a184a4b3d1786864c987ab3c03a90a1d4631ab5988dedb5449128c12a735adf2",
+    "reve/lab/records.py": "813b8f5d267c87316b7493c6b4b634cb1a2608b6d07c06f5ec6374179a135a18",
+    "reve/lab/shaftload.c": "86c5cba44368a5c907d38a8b3397418e3263ff2e4c3f829e4ce27d90f980c7c3",
+    "reve/lab/shaftload.h": "9f8f5a0ba199ec86988ef64423c4b27448bdbe98a39ea0d076c84dadbd91b084",
+    "reve/reference/contract.json": "0ad5c0de1515498ffd78f25226f82ca21d9b455d93ae0e089bb80f8207d42d02",
+    "reve/reference/dynamics.tsv": "fbba42946426a899f1a407b0a00c5f824f75b27a9ccff5a0dc2ac52d9b15d7e6"
+  },
+  "outputs": {
+    "reve/evidence/disk_cases-choices.csv": "d9f0a3c7b5c0bdcacb1225a38bfde9cefb249122da3ca83d94821e7d370be16d",
+    "reve/evidence/disk_cases-controls.csv.gz": "9f773929b5ae815e2390aa16801a0f7440ad5c58b1f1ceb77135b06290e35ff1",
+    "reve/evidence/disk_cases-estimates.csv.gz": "19d5eabdaa475cd4ec03d180061aaf298e839c6c1fff65c2364ade991e03b2c0",
+    "reve/evidence/disk_cases-fits.csv": "3911de19d4c8788bd9a77c52539b63355837427f9544cc0d1ce4ac26e4126513",
+    "reve/evidence/disk_cases-gains.csv": "816af179c8e1aa028b3debc05a874c924abbb95bc66a86a0659a585a31c195a1",
+    "reve/evidence/disk_cases-pairs.csv": "2238d4c61d8926040c1360695723214381781822328f166296ce42cc0d13a527",
+    "reve/evidence/disk_cases-selection.csv.gz": "e4f10d72c8dabe2d88360f844efa02e8d37e368356a8e44ff5c3351edd367d3d",
+    "reve/evidence/disk_cases-steps.csv": "9ddb60749a9aa30f3c0a71bc2901553800a48ff5679d1f2c0e0d4a873dce44f0",
+    "reve/evidence/disk_cases-stress.csv.gz": "e047f890b8e85b04c6605ae12a9bbf6b7b18f5b8752e0c884376b5ea5b0ae005",
+    "reve/evidence/disk_cases-tracking.csv": "3d118b766b3e63da76a4b219423efb39c6ebba95ac6e7e17b11917d04bf404a4",
+    "reve/evidence/disk_cases-tunes.csv.gz": "11a9b7cb200c2787b2957462f5a7514a68e8ca2a61a676b51dbc3536cf550c9c"
+  },
+  "python": "3.14.10",
+  "results": {
+    "compiled": {
+      "binary_sha256": "8aac907d6fbf40394b424b5fa4a2ad1aa291dac7d3a0315c5b415c1f5ace1287",
+      "compiler": "16.2.1",
+      "flags": [
+        "-std=c17",
+        "-O3",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-Wshadow",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-fPIC",
+        "-shared"
+      ]
+    },
+    "control": "accel",
+    "mode": "weak",
+    "radius": 14,
+    "rate": 9
+  }
+}

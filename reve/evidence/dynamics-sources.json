@@ -1,0 +1,26 @@
+{
+  "observed_utc": "2026-12-22",
+  "sources": {
+    "einertia": {
+      "id": "einertia",
+      "locator": "Energies 14 (2021) 166, abstract on variable acceleration, inertia and torque error. Different observer. Public text reviewed, direct file returned 403",
+      "sha256": null,
+      "type": "web",
+      "url": "https://www.mdpi.com/1996-1073/14/1/166"
+    },
+    "emsload": {
+      "id": "emsload",
+      "locator": "PMSM parameterization, Controlled Motor Test. Friction from steady speeds and inertia from run-down",
+      "sha256": "ed8afba45b1e047f283f63d3b123ecd5d2f1ba2f2d752a16c3a7f76ac30f0997",
+      "type": "html",
+      "url": "https://au.mathworks.com/help/simscape-electrical/ug/parameterize-a-pmsm-from-measurements.html"
+    },
+    "eweak": {
+      "id": "eweak",
+      "locator": "Bortz, Messenger and Dukic, WENDy, abstract. Weak-form regression principle and errors in variables. Different model and estimator here",
+      "sha256": "ce64dc2ae08e232d0b1448121ec8c2e9319a9318fd8a24ca90cd851e10c2091d",
+      "type": "html",
+      "url": "https://arxiv.org/abs/2302.13271"
+    }
+  }
+}
