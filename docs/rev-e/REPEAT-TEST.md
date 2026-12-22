@@ -1,0 +1,5 @@
+# Follow-up after the first challenge
+
+The original rule held its false alarm count at zero on 8,192 additional ordinary streams. It missed 4,061 alternating single-code faults in 7,680 moving streams. The selected band spans one step on a 14-bit angle but only a quarter step on a 12-bit angle.
+
+Keep that rule. In a parallel check use a 16-unit band, three counts and 18 periods of optical delay. Three counts are the smallest with zero unwanted stops in this wider band on the original selection set. Delay twice the fastest surviving delay of nine periods, still shorter than the original choice. No further tuning on the new data. Compare the two rules and their union on new challenge cases starting at 5900. Include optical count asymmetry, delays, quiet angles and neighbor-code changes. Compare full E position and current loop signals on confirmation devices 6000–6007. Examine conservatively charged whole-pulse impulse up to the proposed veto. The proposal does not change the original FPGA hardware, vote timing or the post-veto plant calculation.

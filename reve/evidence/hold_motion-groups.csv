@@ -1,0 +1,2 @@
+rule,all,active,false,early,invalid,freeze_miss,freeze_p50_ms,freeze_p95_ms,both_miss,both_p50_ms,both_p95_ms,jitter_miss,jitter_p50_ms,jitter_p95_ms,disk_miss,disk_p50_ms,disk_p95_ms,edge_miss,edge_p50_ms,edge_p95_ms
+0,8192,7680,0,0,128,451,2.2666666666666666,20.0,6368,20.0,20.0,4061,20.0,20.0,7680,20.0,27.9,6998,20.0,27.9
