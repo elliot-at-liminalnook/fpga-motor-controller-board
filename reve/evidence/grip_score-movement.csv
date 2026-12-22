@@ -1,0 +1,6 @@
+group,attempt,refused,changed,trip,successful,false,original,quiet,detected,active,alarm_no_drift,clearance,force,speed,distance,bad_control,impossible
+reference,960,0,268,0,5,0,697,692,242,5,0,161,79,119,158,54,46
+robust,960,9,263,1,27,0,715,688,253,27,0,165,0,96,163,52,46
+ref_all,5760,0,1717,0,60,0,4103,4043,1526,60,0,1078,528,735,1065,364,310
+ref_selected,60,0,60,0,60,0,60,0,60,60,0,0,0,0,0,0,0
+robust_selected,60,1,59,0,34,0,34,0,59,34,0,25,0,13,24,0,0
