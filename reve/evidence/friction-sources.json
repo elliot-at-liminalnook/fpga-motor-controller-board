@@ -1,0 +1,40 @@
+{
+  "observed_utc": "2026-12-22",
+  "sources": {
+    "mfdlr": {
+      "id": "mfdlr",
+      "locator": "S. Wolf and M. Iskandar, Extending a dynamic friction model with nonlinear viscous and thermal dependency for a motor and harmonic drive gear, Figs 5–10 and Sec VI. PDF text reader reports repaired cross-reference.",
+      "sha256": "1a00d7c8c27cbc6c6b9831c0516884746a0d6b56bc55b405153eaffe4c29cdf5",
+      "type": "pdf",
+      "url": "https://elib.dlr.de/120472/1/dynamic_friction_model.pdf"
+    },
+    "mfgms": {
+      "id": "mfgms",
+      "locator": "C. C. Casanova et al., IFAC 2008 Friction Compensation in Flexible Joints Robot with GMS Model, Eqs 2–3, Tables 1 and 2, Fig 4",
+      "sha256": "4c3715ee048f6f5c3758f269de3e761e8f001ee746fab177e3e7af7fdbf4439f",
+      "type": "pdf",
+      "url": "https://skoge.folk.ntnu.no/prost/proceedings/ifac2008/data/papers/3548.pdf"
+    },
+    "mfmas": {
+      "id": "mfmas",
+      "locator": "M. Ruderman and T. Bertram, IFAC 2011 Modified Maxwell-slip Model of Presliding Friction, Sec 2.2 and Figs 5–8",
+      "sha256": "dc2bf772f812eeda72c284e9d21b010cbef9d7115e5a5f5c42e673b6e077d5b8",
+      "type": "pdf",
+      "url": "https://skoge.folk.ntnu.no/prost/proceedings/ifac11-proceedings/data/html/papers/0309.pdf"
+    },
+    "mfmax": {
+      "id": "mfmax",
+      "locator": "D. D. Rizos and S. D. Fassois, CDC-ECC 2005 Maxwell Slip Model Based Identification and Control of Systems with Friction, Sec III and Table I",
+      "sha256": "35304c843476aed35c55ff6af760631bc5c55af2d940f121af322c115f46f710",
+      "type": "pdf",
+      "url": "https://skoge.folk.ntnu.no/prost/proceedings/cdc-ecc05/pdffiles/papers/1515.pdf"
+    },
+    "mftien": {
+      "id": "mftien",
+      "locator": "L. Le Tien, A. Albu-Schäffer, A. De Luca and G. Hirzinger, IROS 2008 Friction Observer and Compensation for Control of Robots with Joint Torque Measurement, Sec VI–VII and Figs 7–12",
+      "sha256": "1e30d6505df0dcaf8c68d7fefc80a8f96ff0a5275c1636b6f4a429b9a044646f",
+      "type": "pdf",
+      "url": "https://elib.dlr.de/55742/1/LeTienIROS2008.pdf"
+    }
+  }
+}

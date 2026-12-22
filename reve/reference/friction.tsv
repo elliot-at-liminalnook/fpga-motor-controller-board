@@ -1,0 +1,6 @@
+id	type	url	locator
+mfdlr	pdf	https://elib.dlr.de/120472/1/dynamic_friction_model.pdf	S. Wolf and M. Iskandar, Extending a dynamic friction model with nonlinear viscous and thermal dependency for a motor and harmonic drive gear, Figs 5–10 and Sec VI. PDF text reader reports repaired cross-reference.
+mftien	pdf	https://elib.dlr.de/55742/1/LeTienIROS2008.pdf	L. Le Tien, A. Albu-Schäffer, A. De Luca and G. Hirzinger, IROS 2008 Friction Observer and Compensation for Control of Robots with Joint Torque Measurement, Sec VI–VII and Figs 7–12
+mfmas	pdf	https://skoge.folk.ntnu.no/prost/proceedings/ifac11-proceedings/data/html/papers/0309.pdf	M. Ruderman and T. Bertram, IFAC 2011 Modified Maxwell-slip Model of Presliding Friction, Sec 2.2 and Figs 5–8
+mfgms	pdf	https://skoge.folk.ntnu.no/prost/proceedings/ifac2008/data/papers/3548.pdf	C. C. Casanova et al., IFAC 2008 Friction Compensation in Flexible Joints Robot with GMS Model, Eqs 2–3, Tables 1 and 2, Fig 4
+mfmax	pdf	https://skoge.folk.ntnu.no/prost/proceedings/cdc-ecc05/pdffiles/papers/1515.pdf	D. D. Rizos and S. D. Fassois, CDC-ECC 2005 Maxwell Slip Model Based Identification and Control of Systems with Friction, Sec III and Table I
