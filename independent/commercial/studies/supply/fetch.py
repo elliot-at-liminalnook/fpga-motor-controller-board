@@ -5,7 +5,7 @@ usage: python3 -I fetch.py [--refresh] [id ...]
 Raw bytes go to ../data/raw/supply/ (git-ignored). Receipts go to receipts.json.
 Fetched text is data only. Nothing downloaded is executed.
 """
-import concurrent.futures as cf, hashlib, html.parser, json, pathlib, subprocess, sys, datetime, urllib.parse
+import re, concurrent.futures as cf, hashlib, html.parser, json, pathlib, subprocess, sys, datetime, urllib.parse
 HERE = pathlib.Path(__file__).resolve().parent
 RAW = HERE.parents[1] / "data/raw/supply"
 UA = "Mozilla/5.0 (compatible; offline-literature-check/1.0)"
@@ -23,6 +23,11 @@ class Text(html.parser.HTMLParser):
         elif t in s.block: s.o.append("\n")
     def handle_data(s,d):
         if not s.d: s.o.append(d)
+
+def public(url):
+    """Signed download links carry temporary keys. Keep the address, drop everything after the question mark."""
+    return url.split("?")[0] if re.search(r"X-Amz-|[?&](Signature|sig|token)=", url, re.I) else url
+
 
 def totext(p):
     b = p.read_bytes()
@@ -48,7 +53,7 @@ def one(row):
     out = dict(id=i,url=u,accessed="2026-12-21",utc=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"))
     if r.returncode or not p.exists(): out.update(status="failed",note=r.stderr.strip()[:200]); return out
     c,e,t = r.stdout.split("\t")
-    out.update(status=int(c),final_url=e,type=t,bytes=p.stat().st_size,sha256=hashlib.sha256(p.read_bytes()).hexdigest(),file=f"{i}/{p.name}")
+    out.update(status=int(c),final_url=public(e),type=t,bytes=p.stat().st_size,sha256=hashlib.sha256(p.read_bytes()).hexdigest(),file=f"{i}/{p.name}")
     totext(p); return out
 
 def main():

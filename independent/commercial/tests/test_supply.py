@@ -7,6 +7,13 @@ M, H = load("model"), load("history")
 RES = json.loads((S/"results.json").read_text())
 
 class Model(unittest.TestCase):
+    def test_no_signed_links_are_stored(self):
+        """Failure seen 2026-12-22: GitHub flagged a publisher's expired download signature in receipts.json."""
+        from pathlib import Path; import ast, re
+        d = Path(__file__).resolve().parents[1]/"studies/supply"; self.assertNotRegex((d/"receipts.json").read_text(), r"X-Amz-|(ASIA|AKIA)[A-Z0-9]{16}")
+        f = next(n for n in ast.parse((d/"fetch.py").read_text()).body if getattr(n, "name", "") == "public"); g = dict(re=re); exec(compile(ast.Module([f], []), "f", "exec"), g)
+        self.assertEqual(g["public"]("https://a.b/c.csv?X-Amz-Expires=3600&X-Amz-Signature=0"), "https://a.b/c.csv"); self.assertEqual(g["public"]("https://a.b/c?id=7"), "https://a.b/c?id=7")
+
     def test_hand_sum_closed_drive(self):
         # 1-0.95*0.95 = 9.75% a year. Five years * (9.75% * 400 h + 15% * 30 h) = 217.5 h. Cash 5*9.75%*$2,000 = $975
         e = M.expected("closed drive, small Western maker", M.LIKELY)
