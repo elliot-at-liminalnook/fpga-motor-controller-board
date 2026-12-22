@@ -115,3 +115,48 @@ class LandingVeto(unittest.TestCase):
             else:
                 self.assertEqual(alarm,-1)
                 if stroke>=0:self.assertEqual(when,-1)
+
+    def test_carry_the_three_masses_through_a_real_cut(self):
+        match('rack_stop','rack_budget','rack_budget_fresh')
+        data={r['action']:r for r in rows('rack_stop-summary')}
+        self.assertEqual(data['bare']['over'],'160')
+        self.assertEqual(data['quick']['captured'],'148')
+        self.assertEqual(data['firm']['impact'],'63')
+        self.assertEqual(data['delayed']['clear'],'4')
+        proposal=rows('rack_budget-summary')
+        self.assertEqual(len(proposal),42)
+        self.assertEqual((proposal[0]['stiffness'],proposal[0]['damping']),('5500','340'))
+        cases=rows('rack_budget_fresh-cases')
+        self.assertEqual(len(cases),2720)
+        self.assertEqual({int(x['index'])for x in cases},set(range(13640,13672)))
+        for x in cases:
+            self.assertEqual(int(x['cut']),int(x['when'])+1)
+            self.assertLess(float(x['check_el']),1.e-8)
+            self.assertLess(float(x['check_mech']),1.e-7)
+            if int(x['stop']) or not int(x['room']):self.assertFalse(int(x['captured']))
+            if int(x['impact']):self.assertFalse(int(x['clear']))
+        table={r['action']:r for r in rows('rack_budget_fresh-summary')}
+        for name,expected in [('wait5',160),('wait10',159),('wait30',17),('corner110_80_10',111)]:
+            self.assertEqual(int(table[name]['captured']),expected)
+        ref={(x['index'],x['freeze']):x for x in cases if x['action']=='fine10'}
+        for r in cases:
+            if r['action']!='wait10':continue
+            check=ref[r['index'],r['freeze']]
+            for key in ('stop','clear','captured'):self.assertEqual(r[key],check[key])
+            for key,limit in [('dc_V',.006),('peak_mm',.00012),('peak_N',.0013)]:
+                self.assertLess(abs(float(r[key])-float(check[key])),limit)
+
+    def test_worst_observer_work_includes_both_packets(self):
+        match('veto_time')
+        data=rows('veto_time-summary')
+        for cpu in ('m4','m7'):
+            relevant=[r for r in data if r['cpu']==cpu]
+            self.assertEqual(sum(int(r['n'])for r in relevant),3762)
+            worst=max(relevant,key=lambda row:int(row['charged']))
+            self.assertEqual(worst['path'],'joint')
+            self.assertEqual(int(worst['minimum_MHz']),127)
+            self.assertLess(float(worst['room_80_us']),0.)
+            self.assertGreater(float(worst['room_160_us']),8.)
+            for r in relevant:
+                self.assertEqual(int(r['charged']),(6*int(r['busy'])+4)//5+160)
+                self.assertAlmostEqual(float(r['room_160_us']),40.-int(r['charged'])/160)
