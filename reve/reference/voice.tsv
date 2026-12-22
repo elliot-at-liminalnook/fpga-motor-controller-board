@@ -1,0 +1,11 @@
+id	type	url	locator
+edamp	pdf	https://www.precisionmechatronicslab.com/wp-content/publications/J06a.pdf	A. J. Fleming and S. O. R. Moheimani, IEEE/ASME Transactions on Mechatronics 11(1), 2006, pp.84–85 Figs.1–2, force and reciprocal induced voltage, active impedance
+eisolator	pdf	https://www.precisionmechatronicslab.com/wp-content/publications/D04a.pdf	S. Behrens, A. J. Fleming and S. O. R. Moheimani, Vibration isolation using a shunted electromagnetic transducer, §§3–5 circuit and experimental comparison
+ncc02	html	https://www.h2wtech.com/product/voice-coil-actuators/NCC02-13-010-1MR	H2W Technologies NCC02-13-010-1MR specifications and construction notes, winding at 20 °C, bearing requirement, force and power at stated duty
+lvcm25	pdf	https://moticont.com/pdf/lvcm-025-029-01M.pdf	Moticont LVCM-025-029-01M outline drawing rev 1, page 1, forces, mass and coil data
+nd91old	pdf	https://www.parts-express.com/pedocs/specs/290-224--dayton-audio-nd91-4-specification-sheet.pdf	Dayton Audio ND91-4 specification via Parts Express 290-224, p.1 Parameters, BL, motion, electrical and acoustic limits
+nd91shop	html	https://www.parts-express.com/Dayton-Audio-ND91-4-3-1-2-Aluminum-Cone-Full-Range-Driver-4-290-224?quantity=1	Parts Express 290-224 product offer, one driver in USD before delivery, listing specifications
+exc25	pdf	https://www.parts-express.com/pedocs/specs/295-224--dayton-audio-daex25fhe-4-specifications.pdf	Dayton Audio DAEX25FHE-4 via Parts Express 295-224, p.1 parameters and missing damping
+as5311	pdf	https://look.ams-osram.com/m/27ea8328172c5288/original/AS5311-DS000200.pdf	ams AS5311 rev 1.13, pp.1,3,7–12, Table 9 absolute and incremental timing, linearity and mounting
+as5311kit	pdf	https://look.ams-osram.com/m/d77559749c83f475/original/AS5311_UG000217_2-00.pdf	ams OSRAM AS5311 guide UG000217 v2.00, magnet pole pattern and gap
+as5311j	html	https://jlcpcb.com/partdetail/AMS-/C22459687	JLCPCB public assembly C22459687 AS5311-ATST, package, library type, inventory and quantity tiers

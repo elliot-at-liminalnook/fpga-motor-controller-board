@@ -1,0 +1,179 @@
+{
+  "baseline": "a16aeba982c757b4c649875311ef08153294c5ba",
+  "inputs": {
+    "docs/rev-e/COIL-TEST.md": "66d5933ad7476f1cedd0ae220962efbb68ce4d9db9016afa80f69423f9398953",
+    "reve/evidence/voice-sources.json": "dd457cc789ffe96a4b4eb214ef2a5180d66bd6971880829a64bc13f51e04f848",
+    "reve/lab/coil.py": "1ae8464830eb6cfb780d1c725ef589bf826623d5e17ea72c671de3ec97b48cb0",
+    "reve/lab/records.py": "813b8f5d267c87316b7493c6b4b634cb1a2608b6d07c06f5ec6374179a135a18",
+    "reve/lab/settle.py": "2dcc7416bd3f5589b0e7285fee8db933981c39a930464cfd2c269f5f399b5f74",
+    "reve/reference/voice.tsv": "46038a039eeec4a5ac4e1d07ab0b4bbf7530d69bc5372377bc1cfd9c5c45b087"
+  },
+  "outputs": {
+    "reve/evidence/coil-audit.csv": "e7fcc387ddeffd9574b71901d470238913a14fb530d2a7eed8c31dd3db5dae9f",
+    "reve/evidence/coil-chosen.csv": "faf91ba645af2ed17255001b74a9ca426691b8f4a9394a3d0450938703aba22e",
+    "reve/evidence/coil-grid.csv": "7e5be14aefeb8d866eacce2098c1f41dcb00cf1860e8643daf47f613cc389205",
+    "reve/evidence/coil-stress.csv": "3bbdbbbf05081bf8c8b4d9ff55048dbab9af655827a7ee4009047fb22be3e1af"
+  },
+  "python": "3.14.10",
+  "results": {
+    "candidates": 810,
+    "challenge": [
+      {
+        "R": 1.3,
+        "fitting": 0.001,
+        "guide": 1.0,
+        "magnetic": 0.9,
+        "mass": 1.2,
+        "name": "soft",
+        "spring": 0.9,
+        "suspension": 0.8,
+        "viscous": 1.0,
+        "wire": true
+      },
+      {
+        "R": 1.0,
+        "fitting": 0.001,
+        "guide": 1.0,
+        "magnetic": 1.0,
+        "mass": 0.8,
+        "name": "light",
+        "spring": 1.1,
+        "suspension": 1.2,
+        "viscous": 1.0,
+        "wire": true
+      },
+      {
+        "R": 1.0,
+        "fitting": 0.001,
+        "guide": 1.0,
+        "magnetic": 1.0,
+        "mass": 1.0,
+        "name": "broken",
+        "spring": 1.0,
+        "suspension": 1.0,
+        "viscous": 1.0,
+        "wire": false
+      },
+      {
+        "R": 1.0,
+        "fitting": 0.003,
+        "guide": 1.0,
+        "magnetic": 1.0,
+        "mass": 2.0,
+        "name": "loaded",
+        "spring": 1.0,
+        "suspension": 1.0,
+        "viscous": 1.0,
+        "wire": true
+      },
+      {
+        "R": 1.0,
+        "fitting": 0.001,
+        "guide": 0.5,
+        "magnetic": 1.0,
+        "mass": 1.0,
+        "name": "loss",
+        "spring": 1.0,
+        "suspension": 1.0,
+        "viscous": 0.5,
+        "wire": true
+      }
+    ],
+    "checks": 240,
+    "cores": [
+      {
+        "drag": 0.0,
+        "henry": 0.0002,
+        "k": 0.0,
+        "kg": 0.0,
+        "name": "ideal",
+        "newton_amp": 0.0,
+        "ohm": 1.0,
+        "one_way_mm": 100.0
+      },
+      {
+        "drag": 0.0,
+        "henry": 0.00125,
+        "k": 0.0,
+        "kg": 0.0038,
+        "name": "NCC",
+        "newton_amp": 5.3,
+        "ohm": 6.5,
+        "one_way_mm": 2.8
+      },
+      {
+        "drag": 0.5263649578090067,
+        "henry": 0.00083,
+        "k": 1041.6666666666667,
+        "kg": 0.0048,
+        "name": "ND91",
+        "newton_amp": 4.59,
+        "ohm": 4.3,
+        "one_way_mm": 4.6
+      }
+    ],
+    "poses": 20,
+    "training": [
+      {
+        "R": 1.0,
+        "fitting": 0.001,
+        "guide": 1.0,
+        "magnetic": 1.0,
+        "mass": 1.0,
+        "name": "nominal",
+        "spring": 1.0,
+        "suspension": 1.0,
+        "viscous": 1.0,
+        "wire": true
+      },
+      {
+        "R": 1.3,
+        "fitting": 0.001,
+        "guide": 1.0,
+        "magnetic": 0.9,
+        "mass": 1.0,
+        "name": "hot",
+        "spring": 1.0,
+        "suspension": 1.0,
+        "viscous": 1.0,
+        "wire": true
+      },
+      {
+        "R": 1.0,
+        "fitting": 0.001,
+        "guide": 1.0,
+        "magnetic": 1.0,
+        "mass": 1.2,
+        "name": "load",
+        "spring": 1.0,
+        "suspension": 1.0,
+        "viscous": 1.0,
+        "wire": true
+      },
+      {
+        "R": 1.0,
+        "fitting": 0.001,
+        "guide": 1.0,
+        "magnetic": 1.0,
+        "mass": 1.0,
+        "name": "loose",
+        "spring": 0.9,
+        "suspension": 1.0,
+        "viscous": 1.0,
+        "wire": true
+      },
+      {
+        "R": 1.0,
+        "fitting": 0.001,
+        "guide": 1.0,
+        "magnetic": 1.0,
+        "mass": 1.0,
+        "name": "tight",
+        "spring": 1.1,
+        "suspension": 1.0,
+        "viscous": 1.0,
+        "wire": true
+      }
+    ]
+  }
+}

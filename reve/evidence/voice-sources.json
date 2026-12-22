@@ -1,0 +1,75 @@
+{
+  "observed_utc": "2026-12-22",
+  "sources": {
+    "as5311": {
+      "id": "as5311",
+      "locator": "ams AS5311 rev 1.13, pp.1,3,7–12, Table 9 absolute and incremental timing, linearity and mounting",
+      "sha256": "8de11db50f68a275e2354b11b74a02c42821a6b878b17085f67a8d6153f3abb1",
+      "type": "pdf",
+      "url": "https://look.ams-osram.com/m/27ea8328172c5288/original/AS5311-DS000200.pdf"
+    },
+    "as5311j": {
+      "id": "as5311j",
+      "locator": "JLCPCB public assembly C22459687 AS5311-ATST, package, library type, inventory and quantity tiers",
+      "sha256": "c72d9b04ab33d3bcd8af4c7919bd19a53069d44ddb1f04b26b454912759460b8",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/AMS-/C22459687"
+    },
+    "as5311kit": {
+      "id": "as5311kit",
+      "locator": "ams OSRAM AS5311 guide UG000217 v2.00, magnet pole pattern and gap",
+      "sha256": "804bc5cade1e548e9b4711f517f904e6f38182c7092e90b93831f28a0701acbe",
+      "type": "pdf",
+      "url": "https://look.ams-osram.com/m/d77559749c83f475/original/AS5311_UG000217_2-00.pdf"
+    },
+    "edamp": {
+      "id": "edamp",
+      "locator": "A. J. Fleming and S. O. R. Moheimani, IEEE/ASME Transactions on Mechatronics 11(1), 2006, pp.84–85 Figs.1–2, force and reciprocal induced voltage, active impedance",
+      "sha256": "f40f0f61fd09b9b71c4bedae4f9ab91a11494434634f60c59e7b88d24b0d62f0",
+      "type": "pdf",
+      "url": "https://www.precisionmechatronicslab.com/wp-content/publications/J06a.pdf"
+    },
+    "eisolator": {
+      "id": "eisolator",
+      "locator": "S. Behrens, A. J. Fleming and S. O. R. Moheimani, Vibration isolation using a shunted electromagnetic transducer, §§3–5 circuit and experimental comparison",
+      "sha256": "565f5cedd25282f2e0df7daa99b2a3a368c9fed239029ceec28c58209770416c",
+      "type": "pdf",
+      "url": "https://www.precisionmechatronicslab.com/wp-content/publications/D04a.pdf"
+    },
+    "exc25": {
+      "id": "exc25",
+      "locator": "Dayton Audio DAEX25FHE-4 via Parts Express 295-224, p.1 parameters and missing damping",
+      "sha256": "7fa4ab22f6be6a8d16c480a6ddd579878f599409b0811ec51d21784a72692468",
+      "type": "pdf",
+      "url": "https://www.parts-express.com/pedocs/specs/295-224--dayton-audio-daex25fhe-4-specifications.pdf"
+    },
+    "lvcm25": {
+      "id": "lvcm25",
+      "locator": "Moticont LVCM-025-029-01M outline drawing rev 1, page 1, forces, mass and coil data",
+      "sha256": "a1d2a330b1ffacf51cbb0e634a8948a78b78944f03bd5da3215f62ec2f123b31",
+      "type": "pdf",
+      "url": "https://moticont.com/pdf/lvcm-025-029-01M.pdf"
+    },
+    "ncc02": {
+      "id": "ncc02",
+      "locator": "H2W Technologies NCC02-13-010-1MR specifications and construction notes, winding at 20 °C, bearing requirement, force and power at stated duty",
+      "sha256": "e762b1fa5c6939bdb4b904091bc56de433adb4fbc3bfc859d346dc935db38b68",
+      "type": "html",
+      "url": "https://www.h2wtech.com/product/voice-coil-actuators/NCC02-13-010-1MR"
+    },
+    "nd91old": {
+      "id": "nd91old",
+      "locator": "Dayton Audio ND91-4 specification via Parts Express 290-224, p.1 Parameters, BL, motion, electrical and acoustic limits",
+      "sha256": "261aa33d48543b9b2386342f1f59647bfe833c379cd67a1e5e1580327956f8e9",
+      "type": "pdf",
+      "url": "https://www.parts-express.com/pedocs/specs/290-224--dayton-audio-nd91-4-specification-sheet.pdf"
+    },
+    "nd91shop": {
+      "id": "nd91shop",
+      "locator": "Parts Express 290-224 product offer, one driver in USD before delivery, listing specifications",
+      "sha256": "fbcfb6b32399e902221ef270d22a927bd582c72e196fb525d9fcd8e3c7fbef9d",
+      "type": "html",
+      "url": "https://www.parts-express.com/Dayton-Audio-ND91-4-3-1-2-Aluminum-Cone-Full-Range-Driver-4-290-224?quantity=1"
+    }
+  }
+}
