@@ -57,3 +57,20 @@ class Listener(unittest.TestCase):
         for tag in ('tap','tap_motion','listener_fit','listener_pins','narrow_fit','narrow_formal'):
             meta=json.loads((EVIDENCE/f'{tag}.json').read_text())
             for key in ('inputs','outputs'):self.assertEqual(manifest(meta[key]),meta[key])
+
+    def test_spi_uses_select_and_clock_paths(self):
+        meta=json.loads((EVIDENCE/'listener_edges.json').read_text())
+        for k in ('inputs','outputs'):self.assertEqual(meta[k],manifest(meta[k]))
+        data=rows('listener-edges')
+        self.assertEqual(len(data),12)
+        for r in data:
+            self.assertEqual((r['verified_hold'],r['setup']),('0','1'))
+            self.assertEqual(r['slow_out'],'eligible$sb_io')
+            self.assertFalse(r['ss_n_async_ns'] or r['sclk_async_ns'])
+            if r['name']=='narrow':
+                self.assertTrue(r['eligible_async_ns'])
+                self.assertFalse(r['eligible_ns'])
+            time=34 if r['source']=='G474' else 27
+            self.assertAlmostEqual(float(r['first_ns']),2000/24-4-time-
+                    float(r['ss_n_ns'])-float(r['input_ns']),delta=.00051)
+        self.assertEqual(min(float(r['select_ns']) for r in data),5.348)

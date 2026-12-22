@@ -1,0 +1,13 @@
+name,seed,source,first_ns,bit_ns,select_ns,release_ns,external_hold_ns,setup,verified_hold,ss_n_ns,ss_n_async_ns,sclk_ns,sclk_async_ns,permit_ns,permit_async_ns,eligible_ns,eligible_async_ns,input_ns,input_reported,slow_in,slow_out
+listener,1,G474,6.253,29.654,6.539,19.845,6.0,1,0,7.318,,5.917,,23.286,,31.68,,31.762,25.844,idle$sb_io,eligible$sb_io
+listener,1,H743V,13.253,25.654,13.682,23.416,10.0,1,0,7.318,,5.917,,23.286,,31.68,,31.762,25.844,idle$sb_io,eligible$sb_io
+listener,2,G474,5.756,28.404,5.348,17.901,6.0,1,0,8.509,,7.861,,21.989,,29.494,,31.068,26.602,offer$sb_io,eligible$sb_io
+listener,2,H743V,12.756,24.404,12.491,21.472,10.0,1,0,8.509,,7.861,,21.989,,29.494,,31.068,26.602,offer$sb_io,eligible$sb_io
+listener,3,G474,9.166,31.814,7.94,20.493,6.0,1,0,5.917,,5.269,,23.496,,28.951,,30.25,27.192,consent$sb_io,eligible$sb_io
+listener,3,H743V,16.166,27.814,15.083,24.064,10.0,1,0,5.917,,5.269,,23.496,,28.951,,30.25,27.192,consent$sb_io,eligible$sb_io
+narrow,1,G474,6.139,31.274,6.644,21.684,6.0,1,0,7.213,,4.078,,22.41,,,29.137,31.981,30.714,offer$sb_io,eligible$sb_io
+narrow,1,H743V,13.139,27.274,13.787,25.255,10.0,1,0,7.213,,4.078,,22.41,,,29.137,31.981,30.714,offer$sb_io,eligible$sb_io
+narrow,2,G474,8.357,27.117,8.588,17.253,6.0,1,0,5.269,,8.509,,24.344,,,30.5,31.707,25.042,offer$sb_io,eligible$sb_io
+narrow,2,H743V,15.357,23.117,15.731,20.824,10.0,1,0,5.269,,8.509,,24.344,,,30.5,31.707,25.042,offer$sb_io,eligible$sb_io
+narrow,3,G474,6.215,25.619,6.539,15.848,6.0,1,0,7.318,,9.914,,22.334,,,28.649,31.8,26.338,offer$sb_io,eligible$sb_io
+narrow,3,H743V,13.215,21.619,13.682,19.419,10.0,1,0,7.318,,9.914,,22.334,,,28.649,31.8,26.338,offer$sb_io,eligible$sb_io
