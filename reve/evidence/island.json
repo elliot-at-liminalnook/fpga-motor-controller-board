@@ -1,0 +1,482 @@
+{
+  "baseline": "a16aeba982c757b4c649875311ef08153294c5ba",
+  "inputs": {
+    "docs/rev-c/datasheet-log.md": "44a8948e59950beb88a9ad803a91c3e54fcb1d938b812129a34d74e250e5c046",
+    "docs/rev-e/INTERRUPT-TEST.md": "aec81a2b3491bca66ad99742761b4e651103d77a23cac2f1830792069dcb85f4",
+    "docs/rev-e/ISLAND-TEST.md": "37d14084a3a435b5f4b0624edd5d13c5a6d5fc00be76e8becd5da553beaffbf3",
+    "docs/rev-e/LOCAL-TEST.md": "861655fcb63272700495edadc212891debca6eba3410214e5eb29977f825c598",
+    "revc/spice.py": "0b939e1735c24ed5a230f0aaa48d1683eb492bb2960f1a5b1d6ea267279e7b5b",
+    "revc/upstream.py": "d4ff24eede4119f475db3483f929253ea1a13cb027ab83433fce389cb02508eb",
+    "reve/evidence/branch-sources.json": "4228b0478b610b54c9ea8a603a119fc5a97b62082b33b9a60af4b1d9af68d70b",
+    "reve/evidence/interrupt_branch.json": "8a1a4bd8393814535a0d1440456c01b9fb6719c2ecaf8742e881bac7c54b13ef",
+    "reve/evidence/island-sources.json": "541586215f4799c159fa4f476e565e3234fbb3de2e8de0298b579dfa6b2bd7c4",
+    "reve/evidence/ktt-screen.csv": "3282900f7a86a7d9c5c15f430dd220401b7450d4051ebac0eec84cdab3b42c6d",
+    "reve/evidence/ktt.json": "fb4195a51762f0dad6013a104426232f80f49872d3956495302945405f48a731",
+    "reve/evidence/weight.json": "a3183344e6710e3040debc189f8d91e0acf9a3be1670b0ac00878f1a238ec791",
+    "reve/lab/coast_compare.py": "8b4c21a44b6e5b837e535f22639ea8b995b81b389f18f7895a7d77a74eef354e",
+    "reve/lab/freewheel.py": "a42b3d61da6787e35714bfb95bd1af9aa14e90f1d2e69d608b4a11d60dc7e3c5",
+    "reve/lab/interrupt_branch.py": "16eea078cf0dfdae3058c8288b68c3a1d2b266c5ce8f2fbce145a128c6aefd82",
+    "reve/lab/island.py": "1f3397e9babcc826d3f2d604461daf9dd6228025b7a645d767efbe697a531644",
+    "reve/lab/island_testbed.py": "3c1b2147dff5b05436e3b9762853a39d0e808577d95e92d7b628617b394525a2",
+    "reve/lab/ktt.py": "031038db5c47d2ecf5e3eb63f41204d459fa0f564ece5c7bc0912df478891491",
+    "reve/lab/land_trials.py": "ffec68a5ad4658395c2310a86adb9331aff70bc3e991449bf5ddeb08c8d74538",
+    "reve/lab/open_pair.py": "7977449d370e6028a224ef0c52412c497144aec98839b1ef7e5e45ad6626c094",
+    "reve/lab/open_spice.py": "0a0a83cd62ec11d0b1528e38ecfadd98b50aafde8d7598bd1ad777bbb3a276c9",
+    "reve/lab/records.py": "813b8f5d267c87316b7493c6b4b634cb1a2608b6d07c06f5ec6374179a135a18",
+    "reve/lab/sources.py": "82687ecdc4b5a65320c7af4d2927996d40ccce9acf11c86c2ae26612d1d96131",
+    "reve/reference/branch.tsv": "91a14e934722ddb31b99614d2d92decb522088e39283d4283f72eecca29b50da",
+    "reve/reference/island.tsv": "5220b54633492ede1bf4cd38f2c42b9c519e008f62285b8281708502ea27b631"
+  },
+  "outputs": {
+    "reve/evidence/island-comparison.csv": "3d95549327a12d6a4615ac99060770e09cffb1a2efd11478e77107bc4a7e7819",
+    "reve/evidence/island-options.csv": "9dc73905cf96e8bd3cd879a4d0d25b143e095157908fbde7b5f33341b9834592",
+    "reve/evidence/island-timing.csv": "1ca182aa13e9d73ce164c22b1c2a0837ce6c25a37012496ed761c5e921a0c157",
+    "reve/evidence/island-waves.csv.gz": "ea4a83cab41a868923178f7a0217b2fe72017df858962b93a0178bf9ebb2be96"
+  },
+  "python": "3.14.10",
+  "results": {
+    "attempts": 69,
+    "completed": 67,
+    "logs": [
+      {
+        "sha256": "deb8b8961fc11f6e4ff0d80022ca64a5fdc2bc521d0420fd5533f471889fe87a",
+        "solver": "ngspice",
+        "steps": 3300,
+        "warnings": []
+      },
+      {
+        "sha256": "b63e8c53679ccaf8fedd0abc08aadd0a3e5ef578366aebfd2572c14290b404b5",
+        "solver": "xyce",
+        "steps": 2453,
+        "warnings": []
+      },
+      {
+        "sha256": "e8eabc007f3aad2514f5d3f3ea939ad65272cc569d6378a14b9d6fd037479bd9",
+        "solver": "ngspice",
+        "steps": 8713,
+        "warnings": []
+      },
+      {
+        "sha256": "18ca4299b444cac21aff5d775d636da0294493620802889875ee8141c5448523",
+        "solver": "xyce",
+        "steps": 8532,
+        "warnings": []
+      },
+      {
+        "sha256": "e2824232a34628760ddf5def8d6502aaaebc2f39df49d7dea601629df2e33720",
+        "solver": "ngspice",
+        "steps": 3374,
+        "warnings": []
+      },
+      {
+        "sha256": "e3c3d1bd5ff3e8cc6cb7b752ecc2a6d04e2195f68a19c6817c3a224e81e894d7",
+        "solver": "ngspice",
+        "steps": 3098,
+        "warnings": []
+      },
+      {
+        "sha256": "03b56e2b2da51f597fc2e97b59356c34039ac030ff96f937417348dbcf3c08d2",
+        "solver": "ngspice",
+        "steps": 4066,
+        "warnings": []
+      },
+      {
+        "sha256": "9f27afcc419425e7ef097a208f4ab8b23f370ff8e18223970ec3f7d2ad975cd4",
+        "solver": "ngspice",
+        "steps": 3250,
+        "warnings": []
+      },
+      {
+        "sha256": "0a66f0e13c98c3f024d9a3536d9ff43ac828b983b2e7547e097386c70767bb41",
+        "solver": "ngspice",
+        "steps": 3221,
+        "warnings": []
+      },
+      {
+        "sha256": "44ef166e91c1257180c3bca632a6cfcbc9d02734749c39ebace3e2bd0e6196fb",
+        "solver": "xyce",
+        "steps": 2432,
+        "warnings": []
+      },
+      {
+        "sha256": "3e50eb8584857e1c7c23b518e500ad2dcfdb7b0a6f878d65039115bf71c7523c",
+        "solver": "ngspice",
+        "steps": 3239,
+        "warnings": []
+      },
+      {
+        "sha256": "a6257d50cefc328bc7512f8b7be78de2bc559014904548408ac30bc0218ec2e1",
+        "solver": "ngspice",
+        "steps": 3182,
+        "warnings": []
+      },
+      {
+        "sha256": "681474f3c063dc7eb5f7de725aa716c98e7614f3c6520c8b7c22f945895ef5cf",
+        "solver": "ngspice",
+        "steps": 3665,
+        "warnings": []
+      },
+      {
+        "sha256": "c427d68bb79220b02922bd0545cea921c402a13cbe20853b0268df94d80bce7b",
+        "solver": "xyce",
+        "steps": 3061,
+        "warnings": []
+      },
+      {
+        "sha256": "d7523ce44972d1767a28537a701c694c8f9fc4a238d7325f583574f36b2f5526",
+        "solver": "ngspice",
+        "steps": 3556,
+        "warnings": []
+      },
+      {
+        "sha256": "7d73bb511410c66711db0a81ef2c9b2fb1356ef41c7a7745d8747381ee109015",
+        "solver": "ngspice",
+        "steps": 5522,
+        "warnings": []
+      },
+      {
+        "sha256": "38b9a769beb685432ec2863c5f9354f9e9035d5fd53b7ac4f41078d846740278",
+        "solver": "ngspice",
+        "steps": 4186,
+        "warnings": []
+      },
+      {
+        "sha256": "e9c9634a5cb81ff268928e423e70f9969841d2d60c605e116a34725b2f6d5136",
+        "solver": "ngspice",
+        "steps": 3206,
+        "warnings": []
+      },
+      {
+        "sha256": "bcefcc525a958f506e732f7f0ac203143f64a0d4f28fb4961579431e2bc1e52f",
+        "solver": "ngspice",
+        "steps": 3550,
+        "warnings": []
+      },
+      {
+        "sha256": "31ee13e31ba73e2eb24607f9197dd31a6c7ba4da660c8de8fb8951fb9d608ca0",
+        "solver": "ngspice",
+        "steps": 2964,
+        "warnings": []
+      },
+      {
+        "sha256": "544d2ae72b08258c8ad2b4c0b28997d042b4dfb35e09dab79984ddfcaad925df",
+        "solver": "xyce",
+        "steps": 2191,
+        "warnings": []
+      },
+      {
+        "sha256": "bf5648edd46fe4a6c7204856e412a31006f8f20fc18f20be344ffb633aacc0b4",
+        "solver": "ngspice",
+        "steps": 3248,
+        "warnings": []
+      },
+      {
+        "sha256": "0f9ae14eb1034f26869815a1f92b4ad9ac5c09959420a8b6496ed52d3fc1f260",
+        "solver": "ngspice",
+        "steps": 3844,
+        "warnings": []
+      },
+      {
+        "sha256": "335a3e29d5cd345a8d0f8b8019c7a3b24cd0e147a12729f0e829254d4988dc1f",
+        "solver": "xyce",
+        "steps": 2117,
+        "warnings": []
+      },
+      {
+        "sha256": "e832b9e881f88ef9d83c5f0fa0f4c54037e51b1f1d2e0401c9c3ace20c3c884d",
+        "solver": "ngspice",
+        "steps": 3493,
+        "warnings": []
+      },
+      {
+        "error": "step",
+        "sha": "315446961d7e7759512180b9a040079ed853fb383ae804d4061e45b25c1427ab"
+      },
+      {
+        "sha256": "2833eaa9be605f1bc4f1fde723d22f8443a98d7fd2c7802b667e4e57f8e48cdc",
+        "solver": "ngspice",
+        "steps": 3415,
+        "warnings": []
+      },
+      {
+        "sha256": "d6bcd510e682b23c59a153d2506f7f93b2fa1b1105013cd3879df3b78d17013d",
+        "solver": "xyce",
+        "steps": 3104,
+        "warnings": []
+      },
+      {
+        "sha256": "2ca56507da6a737a74dec52c347fa708a9842f89e42423e25e8027181a397e7d",
+        "solver": "ngspice",
+        "steps": 3441,
+        "warnings": []
+      },
+      {
+        "sha256": "39e488c2499d99f77fc62aab417f289781a855a3e88eabc26d3f76131c551780",
+        "solver": "ngspice",
+        "steps": 3595,
+        "warnings": []
+      },
+      {
+        "sha256": "73d12e54da96bc9297de22eae2e7d3a56560b68bcf99c0e8929023346163e44a",
+        "solver": "xyce",
+        "steps": 3505,
+        "warnings": []
+      },
+      {
+        "sha256": "0f8fcadaa497c6326c699ab586a1c7e655ef661aa2fb927e2da64ec76818c460",
+        "solver": "ngspice",
+        "steps": 3322,
+        "warnings": []
+      },
+      {
+        "sha256": "b7e86ea730e805f25cd78a1b22a310d304d6b734d2c23849162f32c13064dd2c",
+        "solver": "ngspice",
+        "steps": 5316,
+        "warnings": []
+      },
+      {
+        "sha256": "6cf1f2cd1c43c1671d18a2612227a5189018c6cf33e3f12b43e46254d02bfb1b",
+        "solver": "xyce",
+        "steps": 2756,
+        "warnings": []
+      },
+      {
+        "sha256": "2a96843792d509f5b1239c0dc739445af466da6f2f7ad832e2db4d4299a289a4",
+        "solver": "ngspice",
+        "steps": 4092,
+        "warnings": []
+      },
+      {
+        "sha256": "4f521a1005877360d17de8b69d8b06120af97e9dba7ce3613e36552259afc09e",
+        "solver": "xyce",
+        "steps": 2517,
+        "warnings": []
+      },
+      {
+        "sha256": "698d38f91ea9943e5399d0f7dc37efdce96c32881afc79efea9b358f08c7a1ac",
+        "solver": "ngspice",
+        "steps": 8768,
+        "warnings": []
+      },
+      {
+        "sha256": "8428901cedfc0928489ff73e3ccce4944fc0819ff82cb6db9397bfc7d0320c1f",
+        "solver": "xyce",
+        "steps": 8528,
+        "warnings": []
+      },
+      {
+        "sha256": "dd0353e9a2a1fef105ddc35ca478f1f88911dbf20c6e95231de56d49952724e7",
+        "solver": "ngspice",
+        "steps": 4179,
+        "warnings": []
+      },
+      {
+        "sha256": "b8cb5e4e90762c7422f01f0013ee827ecd0bd08edc92861bf4cd007e6f41f882",
+        "solver": "ngspice",
+        "steps": 4336,
+        "warnings": []
+      },
+      {
+        "sha256": "96657c859b2fb9540cfd51f949967d75217f790aca513da4abb326e6aecb1ccc",
+        "solver": "ngspice",
+        "steps": 5326,
+        "warnings": []
+      },
+      {
+        "sha256": "956ba276a980ba34ffb7af79e8123e56326fa36c7e13f435edc06a805b304c92",
+        "solver": "ngspice",
+        "steps": 3947,
+        "warnings": []
+      },
+      {
+        "sha256": "1809626341e9eb2b583b3546ddc2e2dd652b9f0debfd5e41749044cf41270f4b",
+        "solver": "ngspice",
+        "steps": 4696,
+        "warnings": []
+      },
+      {
+        "sha256": "8c0fb1cb9641c5585689bc3585c7a2d113ffdb7b532521c64c35fc6e56419ec3",
+        "solver": "xyce",
+        "steps": 2440,
+        "warnings": []
+      },
+      {
+        "sha256": "0e1f8bb0672a7b2cc770246b89ad18fc86b3029df86607e66eeb8b74b761f3aa",
+        "solver": "ngspice",
+        "steps": 4106,
+        "warnings": []
+      },
+      {
+        "sha256": "eeefec91418d09dec14ceb5abe166ea970f4280682b6c33894773de3315dc615",
+        "solver": "ngspice",
+        "steps": 4093,
+        "warnings": []
+      },
+      {
+        "sha256": "2ec07500133485246b2d6dfdb8e062af8195c65bb13f5d3d81d9794933797405",
+        "solver": "ngspice",
+        "steps": 4249,
+        "warnings": []
+      },
+      {
+        "sha256": "32265ab4acaf11a18f6c4e7eabff2199e8c8671c81765c18f10972b417a4219d",
+        "solver": "xyce",
+        "steps": 3040,
+        "warnings": []
+      },
+      {
+        "sha256": "ec0b11d8cf2c5c491bc41dea5e271a3e6cdead9056e5490596058f745a385b07",
+        "solver": "ngspice",
+        "steps": 3600,
+        "warnings": []
+      },
+      {
+        "sha256": "dc97de4d77a703a2c98a945a29e5516b1a2f17c559b7144d14a5f8c463d4b1fb",
+        "solver": "ngspice",
+        "steps": 4194,
+        "warnings": []
+      },
+      {
+        "sha256": "9acc2e59bfa81f6f77c0a2be375b5eb6588ce675487ebb7766315e099bd2aeea",
+        "solver": "ngspice",
+        "steps": 6892,
+        "warnings": []
+      },
+      {
+        "sha256": "27c78fdd24689481cf8babd1a9b0b252efb51ab7c8a80ea4f5d164bc717eb795",
+        "solver": "ngspice",
+        "steps": 4016,
+        "warnings": []
+      },
+      {
+        "sha256": "adb0ccf808814e73f74d405fa5d60385cb8d32de25c9a9f2c0120a55501001ab",
+        "solver": "ngspice",
+        "steps": 4399,
+        "warnings": []
+      },
+      {
+        "sha256": "acd1c50e71b5a329e06aa858f6763975ac962548ba3edf2ed093808c02a54a9d",
+        "solver": "ngspice",
+        "steps": 3047,
+        "warnings": []
+      },
+      {
+        "sha256": "3dae74f308e9c3f53eb837006e3597cc161dab9774a13071fa11b52a23e0072f",
+        "solver": "xyce",
+        "steps": 2192,
+        "warnings": []
+      },
+      {
+        "sha256": "6c395855b72775aaa43006b623434c247e2ba405d70ee4e0c78eb6cfbbc43139",
+        "solver": "ngspice",
+        "steps": 3018,
+        "warnings": []
+      },
+      {
+        "sha256": "e8b2dd9195ecd595cc40f0deb2df61768c387ff7d5b811cd0c1efd2a60048ba0",
+        "solver": "ngspice",
+        "steps": 3849,
+        "warnings": []
+      },
+      {
+        "sha256": "1e7e1b03386abd11c57aaa667cd444491d8cd5eb3204578ea930a4302281c54f",
+        "solver": "xyce",
+        "steps": 2117,
+        "warnings": []
+      },
+      {
+        "sha256": "1d3f392a186614e6b44881dec4ab07d33555576d3686cfefca0a7004cf20af98",
+        "solver": "ngspice",
+        "steps": 4729,
+        "warnings": []
+      },
+      {
+        "error": "step",
+        "sha": "4b23eff4637928534a3cd4261c833952526426995badb9a2b4dc7d2878470675"
+      },
+      {
+        "sha256": "45be22fb258c3fe6aaf18a35cca44d58f26c5f90838a4254abf7f234b1465636",
+        "solver": "ngspice",
+        "steps": 5014,
+        "warnings": []
+      },
+      {
+        "sha256": "22cee77fc5f6fd127c52085b43899205801b598c7009ae246be8b3b8d936a389",
+        "solver": "xyce",
+        "steps": 3345,
+        "warnings": []
+      },
+      {
+        "sha256": "fe8480e8d6af9bead6376be412d56042f5ed8dc9bc2c7bfa3173af7957c79570",
+        "solver": "ngspice",
+        "steps": 4907,
+        "warnings": []
+      },
+      {
+        "sha256": "c8df332e988a7853ed1dca27ad6d3a4c2f4437f26a06838487ba2b816816c0df",
+        "solver": "ngspice",
+        "steps": 3642,
+        "warnings": []
+      },
+      {
+        "sha256": "6bd4a8b1e914a8e6c2cbcc39c38b38ac89ae007e2286bb88a0951c7657e32226",
+        "solver": "xyce",
+        "steps": 3538,
+        "warnings": []
+      },
+      {
+        "sha256": "7d36fb9dd5f0f33280648bf372458c7e142f26c142c2a89ccdaf025034e9cf8c",
+        "solver": "ngspice",
+        "steps": 6870,
+        "warnings": []
+      },
+      {
+        "sha256": "7f8339d0b24a0022a946a5e1958a6034171e183f23921911ae9a1e2e689f973b",
+        "solver": "xyce",
+        "steps": 2380,
+        "warnings": []
+      },
+      {
+        "sha256": "7a4377f4aee740349eac665951c54b8fbf088330a7532df90fe5c78c73c94ba6",
+        "solver": "ngspice",
+        "steps": 4630,
+        "warnings": []
+      },
+      {
+        "sha256": "7ca581c391fbf5f151fcf93bf7e42c44d7daee678992f53cbae05bbf2d3abbae",
+        "solver": "xyce",
+        "steps": 2530,
+        "warnings": []
+      }
+    ],
+    "programs": {
+      "exe": "/nix/store/xmcdxf82pwjly2chykywmqw6aryf8jwp-xyce-7.10.0/bin/Xyce",
+      "ngspice": {
+        "contributors": "ngspice team and Berkeley",
+        "license": "Berkeley and component notices in the ngspice distribution",
+        "package": "ngspice 47-1",
+        "sha256": "3e0f126c93dc66ac2b80ac3043eba5c57b0ee545aa323cdc06f59b3d86f6a70e",
+        "upstream": "https://ngspice.sourceforge.io/"
+      },
+      "nix_pins": {
+        "nix_runtime.py": "c5d42eab7a0d5a183e5a2cbe3e7180ca7d6bead853410317a6648fcd3a24ed0c",
+        "provenance.py": "63b5fad11876f3933b48b93360b810c4201a7212dc76c12a1fc45084104afe36",
+        "xyce-runtime.json": "577d9c47ef8d7ce629755296c76c29fe314e5a2cf5b56654a12c1acdd286057a"
+      },
+      "packages": 17,
+      "xyce": {
+        "authors": "National Technology & Engineering Solutions of Sandia, LLC and Xyce contributors",
+        "commit": "a592a42ae7472151d1c8e3bca0ca62d27476f2f3",
+        "git_tree": "36a2f69ed8a0731e879c86636ed5b308b4f3f7ee",
+        "github_verification": "unsigned",
+        "license": "GPL-3.0-or-later",
+        "notices": {
+          "COPYING": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+        },
+        "sha256": "db520c6376f8acda00ea87fae62da9af355b4e62448ef3aa947259a96d5cd882",
+        "url": "https://github.com/Xyce/Xyce",
+        "version": "Release-7.10.0"
+      }
+    }
+  }
+}
