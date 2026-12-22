@@ -2,6 +2,8 @@
 
 **Revision E · controller architecture and executable study delivered, hardware held.** [Open the interactive review](docs/rev-e/index.html), [read the findings](docs/rev-e/FINDINGS.md), [check the evidence](docs/rev-e/VERIFICATION.md) or [resume here](reve/HANDOVER.md). A single setup and telemetry interface supports different electrical profiles. The planner covers 22 motors and nine jobs. No universal operating rating, complete target image or buildable installation has been established.
 
+**16:30 UTC · [Final verification](reve/HANDOVER.md#what-returned-the-same-result).** All 550 tracked tests passed after a fresh local rebuild. A clean checkout passed 548 and skipped two that need original supplier files. The interactive page reproduced byte for byte. Six expected failures in additional workspace tests remain engineering gaps. The study closes at the fixed deadline. All ten gates remain open.
+
 **16:14 UTC · [Independent observer](docs/rev-e/VETO-TIME.md) and [support timing](docs/rev-e/RACK-STOP.md).** Both Arm replays matched 3,762 calls. One shared sensor loss escaped two correct programs. A separate optical check saw all 160 paired freezes on the holdout. In the next 160 falls, simulated withdrawal without support exhausted travel every time. A revised catch on another population held 160/160 at 5 ms but exceeded the impact limit three times. Temperature, supplier, transfer, installation, supply interruption and mechanical support remain open.
 
 **15:43 UTC · [Check the response locally](docs/rev-e/LAND-CHECK.md).** The same permission called for currents 18.176 A apart at 21.6 ms. A 2 A change was rejected on 32/32 devices. A blanket host prediction cannot distinguish legitimate corrections without more information.

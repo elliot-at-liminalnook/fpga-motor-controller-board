@@ -29,6 +29,19 @@
 4. **Decide what to buy or design with matched evidence.** Model a configured existing drive with the same sensors, independent supervisor, energy paths and duty. Include service parts, connector and assembly cost. Favor the existing drive if it meets the same task and independence tests at lower installed cost.
 5. **Keep measurement requests separate from authority.** Bench work would need later, explicit authorization. The highest-value unknowns are loaded winding inductance and phase convention, detector and switch delays under disturbance, supply opening stress, independent motion timing, force drift under mounting load and actual stopping energy.
 
+## What returned the same result
+
+**Rebuild the native tests before trusting a short test run.** Use the [offline command](README.md#rebuild-the-report-and-run-the-tracked-tests-offline). The page at `2a3e95b6` reproduced byte for byte from Git history and saved data in a separate checkout. The [launcher](lab/verify_study.py) added in `cc70ea77` removes the dependency on a previous simulation run. The clean checkout used the original workstation's installed compilers and Python packages.
+
+| Check | What it establishes |
+|---|---|
+| Clean checkout with the launcher | 548 tests passed. Two tests need local copies of the ODrive motor specification and moteus-n1 design. Plain discovery before compiling reported 20 skips including whole classes. |
+| Original study workspace | 550 tracked tests passed. Broader discovery counted 569 with six expected failures in separate uncommitted tests. These cover missing, stuck or mis-scaled current readings, frozen angle and incorrect startup scale on the bare control path. Retain these as open failures even when a separate observer can detect some cases. |
+| Offline report | The 5,492,434-byte page passed Chromium checks at ten widths from 320 to 1,680 pixels. Each run visited 13 screens, exercised 154 motor demand cases and checked seven custom input round trips. These checks compare the presentation to saved results. |
+| Engineering results | Repeated 16 selected comparisons across landing, stopping, timing, sensing, motor review, current limits, finger response, personalization and cost. Verified 337 experiment receipts covering 2,489 distinct inputs and outputs. Other saved results retain their original evidence level. |
+
+The earlier C documentation check passed with this workspace's held B sources. It failed in the clean copy on the missing B qualification source list. Keep that separate from E's portable check. The [verification matrix](../docs/rev-e/VERIFICATION.md) keeps all ten gates open.
+
 ## Preserve a reproducible baseline
 
 Run the checks in [README](README.md) before changing the comparison. E started at `a16aeba982c757b4c649875311ef08153294c5ba`. Preserve held boards, Revision C at `f8a0dd4`, D, their archives and licenses. Keep the original comparison definitions and failure files. New selections need fresh devices. The landing studies through [support timing](../docs/rev-e/RACK-BUDGET-TEST.md) consumed devices up to 13671 in that sequence. Check the cohort keys and reserve distinct identifiers for subsequent work.
