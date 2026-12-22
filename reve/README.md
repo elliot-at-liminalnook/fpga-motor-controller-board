@@ -736,3 +736,14 @@ QTHREADS=1 QTIMEOUT=10800 revc/force/affordable/team/q bash -ec '
     python3 -Bm reve.lab.arrest_cases --workers 4
     python3 -Bm unittest reve.tests.test_loads reve.tests.test_tandem'
 ```
+
+## Compare a real brake family with the support assumption
+
+[The brake screen](../docs/rev-e/HOLD.md) loads each inertia from the first instant. The [motion test](../docs/rev-e/AFTER-TEST.md) follows the ground independently after capture. These comparisons do not authorize operation.
+
+```sh
+QTHREADS=1 QTIMEOUT=3600 revc/force/affordable/team/q bash -ec '
+    python3 -Bm reve.lab.holding_trials --workers 4
+    python3 -Bm reve.lab.after --workers 4
+    python3 -Bm unittest reve.tests.test_holding'
+```

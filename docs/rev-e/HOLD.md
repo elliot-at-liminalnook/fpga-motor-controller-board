@@ -30,7 +30,7 @@ The [matched fixture](../../reve/evidence/holding-groups.csv) uses twelve motor 
 
 Across 1,452 simulated continuations no event exceeded the associated single-event work or speed figure. That arithmetic cannot establish repeated use, reaction strength, contamination tolerance or actual friction. The [raw ratings](../../reve/reference/cobot.csv) record 25–350 J versus 10.58 J maximum modeled friction work. In 26 runs the model entered the first speed derating region. Reaching neither energy nor speed limits still allowed collapse.
 
-In the fresh panel, a lying compression measurement at 15 ms caused 112 local votes. Nineteen locked after the additional detection and shutdown delays. A supply interruption at 250 ms left 68 brakes locked but only two of 112 mechanisms met the body settling test by 400 ms. Late loss is a different event from planned parking. See the [longer motion check](AFTER-TEST.md).
+In the fresh panel, a frozen compression measurement at 15 ms caused 112 local votes. Nineteen locked after the additional detection and shutdown delays. A supply interruption at 250 ms left 68 brakes locked but only two of 112 mechanisms met the body settling test by 400 ms. Late loss is a different event from planned parking. See the [longer motion check](AFTER.md).
 
 ## Separate rotation from movement
 
