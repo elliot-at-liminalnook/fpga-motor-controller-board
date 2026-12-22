@@ -1,0 +1,11 @@
+# Can the drive interrupt a single pulse without spoiling the grasp?
+
+**The 0.75 A winding screen failed on all 23 hard catches with 80 kHz drive and 68 µH added.** [Stationary predictions](../../reve/evidence/brush-periodic.csv) miss the surge at the first grip change. Retain that failure on both contact laws. Compare two ways to remove the end of a pulse without changing the earlier stand, ceiling, gains or force measurements. Neither can serve as independent electrical protection.
+
+## Keep both voltage edges and each load
+
+Model the [DRV8213DSGR](https://www.ti.com/lit/ds/symlink/drv8213.pdf) with GAINSEL low. Sections 7.5 and 8.4.2 describe an internal reference of 470–550 mV (nominal 510), 205 µA/A with ±6% error above 350 mA, 1.8 µs blanking, 2 µs deglitch and 20 µs off. Use 1% resistors of 3.74, 4.12, 4.53 and 4.99 kΩ. Assume rectified phase current in the active direction. Compare sequential and overlapping blanking. Active input changes cancel the remainder of off time. Require a transition before the next pulse. Keep the failed pulse cases. Validate the actual off-state conduction path and comparator timing separately.
+
+Also screen an external, continuously active signed crossing detector with effective thresholds of 0.54, 0.60 and 0.66 A. Assume 1.2 µs total response, then test 0.6 and 3 µs, ±3% gain and ±15 mA offset. This is an assumed interface target. The ordinary filtered sample never triggers this detector. Both systems may reduce drive only. Do not extend a pulse or use future data.
+
+Repeat the ten selection grasps, including each unchanged control. First reproduce the earlier no-chop traces and keep every alarm, limit and pressure failure. Rank by most valid unchanged controls, fewest pairs with true peak above 0.75 A, most completed rescues and then most height above 18 mm throughout the event. Prefer lower maximum current at ties. A credible contender must preserve the unchanged grip and satisfy the peak on every pair. Test the strongest of each method at electrical and manufacturing extremes and under substep refinement. Use new objects for separate confirmation. Keep regulator cutoff, hard shutdown and torque saturation separate. Added external hardware must earn its cost.
