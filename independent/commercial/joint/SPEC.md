@@ -1,17 +1,18 @@
 # One virtual joint: how the parts fit together
 
-One heavy joint lowers a load, its drive program freezes, the brake closes, and distances and a recording come out. It runs end to end, at level 1 and at level 0, through one interface. Everything except the maker's code is **our simulation**. Nothing here shows how real hardware behaves. The parts in `outside/` and `cases/` are first versions that their owners replace. Written 2026-12-22 19:34 UTC.
+How the virtual joint is put together, for somebody who wants to change it or plug in another drive. What came out of it: `docs/independent-commercial/topics/VIRTUALJOINT.md`. Everything except the maker's code is **our simulation**. Nothing here shows how real hardware behaves. Brought up to date after joining, 2026-12-22.
 
 Run from the repository root:
 
-    independent/commercial/bin/light python3 -B -m independent.commercial.joint.run smoke     # about 5 s
+    independent/commercial/bin/light python3 -B -m independent.commercial.joint.run smoke     # under 60 s
+    python3 -B -m independent.commercial.joint.run all                                        # everything, about an hour, queues itself
     ... run one 'drive program frozen' lower 0.62      ... run steps      ... run chip     (level 0, about 12 s)
-    python3 -B -m independent.commercial.joint.image.prepare        # once, builds level 0, no network
-    independent/commercial/bin/light python3 -B -m unittest independent.commercial.tests.test_joint_core     # about 45 s
+    python3 -B -m independent.commercial.joint.cases.report --drive my.module:my_drive        # another controller through the same lists
+    for t in core outside image cases all; do independent/commercial/bin/light python3 -B -m unittest independent.commercial.tests.test_joint_$t; done
 
 ## Words
 
-- **Level 1**: the maker's control source, compiled for this computer. The repairs (guard, health wire, stop wire, reset) are our model of them.
+- **Level 1**: the maker's control source with our repairs, compiled for this computer. Only the 200 us guard timer and the reset lead are our model. `drives.HostDrive` is the older level 1 without the new rules.
 - **Level 0**: the maker's compiled firmware with our repairs, run as machine code on the maker's processor model. The motor, gear, brake and reset lead are ours.
 - **Health wire**: a line the drive toggles while its control loop runs. **Stop wire**: a line that makes the drive let go when it opens.
 - **Clamp**: a resistor switched across the supply when braking lifts its voltage.
@@ -88,19 +89,17 @@ Level 0 needs 13 to 28 s for a simulated second, its start-up included, level 1 
 
 ## Known limits
 
-- **Clamp and trip** act once per step. The real 5 us and 1.6 us delays are not resolved.
-- **Boards** hold only a few rules of topics/STOPBOARD.md; `outside/boards.py` lists what is missing. They trust a joint only after 20 ms of health pulses, so a drive without the repaired image is not guarded.
-- **Reset** is final at level 1. Level 0 can start again, which no test covers yet.
+- **Boards**: rails, precharge and the start test are missing. They trust a joint after 20 ms of health pulses. A drive that dies before that is braked and reported.
+- **Reset** is final at level 1. At level 0 the chip restarts, but the board holds it in reset.
 - **Start-up** is squeezed: the brake opens at 0.03 s, and moves start at 0.55 s because the drive's speed ceiling climbs slowly after power-up.
+- **Motor solver**: our copy carries a cure for a defect in `bench/plant.hpp` (outside/PARTS.md).
 - **Level 0** has no bridge losses, ripple or dead time, and no bus time for frames. It takes the drive's processor as dead under 8 V: assumed.
-- **Left out on purpose**: oversampling and the self-check patch. The weak-voltage rule (patch 0006) is not in the image.
+- **Left out on purpose**: oversampling and the self-check patch. The weak-voltage rule (patch 0006) **is** in the image.
 - **Estimates**: battery and lead resistance, neighbour, play, gear stiffness, sensor noise. Sources are in `outside/data.py`.
 - **20 kHz needs two settings.** `servo.pwm_rate_hz` tells only the maker's code. The bench needs `options.pwm_hz` as well, or it runs at 15 kHz and the drive misreads speed by 4/3. `drives.py` sets both.
 
-## Who replaces what
+## Where things are
 
-- `image/`: build of the image, emulator, more faults at level 0. Contract: `image/contract.py`.
-- `outside/`: supply, clamp, brake, both boards, sensors, data. Contract: `outside/contract.py`. Reuse `studies/stopspec/walk.py` `rules()` and `studies/watcher/watcher.c`.
-- `cases/`: faults, healthy work, scores, report. Contract: `cases/contract.py`.
-
-Add your own `tests/test_joint_<name>.py`. Change `core.py` or `parts.py` only by agreement.
+- `image/`: the firmware image, the emulator, the drive at both levels. `outside/`: supply, clamp, brake, both boards, sensors, data. `cases/`: faults, healthy work, scores, reports, layers taken away. `leg.py`: three copies on one branch. `predict.py`: the locked prediction.
+- Each part has a `contract.py` with tests that a replacement must pass.
+- `cases/results/superseded/`: tables from before the parts were joined. Do not quote them.

@@ -1,0 +1,83 @@
+"""Catching a leg that is landing: studies/landcatch. Hand sums, bookkeeping, honesty rules and the stored tables. SPDX-License-Identifier: MIT"""
+import hashlib, json, unittest
+from pathlib import Path
+import numpy as np
+from independent.commercial.studies.landcatch import cost, fail, hand, model as M, page, study as S
+R = M.HERE / 'results'
+def load(n): return json.loads((R / n).read_text())
+
+
+class Physics(unittest.TestCase):
+    def test_hand_sums(self):
+        rows = hand.cases(); self.assertEqual(len(rows), 8)
+        for r in rows: self.assertLessEqual(r['off_percent'], r['allowed_percent'], r)
+        self.assertEqual(rows, load('hand.json'))
+
+    def test_energy_closes(self):
+        for c in M.CONCEPTS:
+            for k in (0, 1, 3, 4):
+                ps = M.lanes('tune', range(3), 1.8, k, c); o = M.go(ps); e = [.5 * (p['MASS'] + .3) * 1.8**2 for p in ps]
+                self.assertLess(float((o['O_ERR'] / e).max()), .005, (c, k))
+
+    def test_half_the_step_changes_little(self):
+        for c in ('windings + spring', 'windings + planned brake', 'crush block'):
+            a, b = (M.go(M.lanes('tune', range(6), 1.8, 3, c, lambda p, m: p.update(H=h))) for h in (2e-5, 1e-5)); np.testing.assert_allclose(a['O_SMAX'], b['O_SMAX'], atol=1.5e-4); np.testing.assert_allclose(a['O_JPEAK'], b['O_JPEAK'], rtol=.04)
+
+    def test_a_locked_brake_does_not_creep(self):
+        """First model: smoothed friction let a held leg sink. Dry friction is now an impulse that can stop a motion but not reverse it."""
+        p = M.nominal(.05, KIND=1, TFAULT=0., TDET=0., B_T0=0., B_T1=1e-3, B_F=343., TEND=2.); _, r = M.trace(p); s = r[:, 1]; self.assertLess(abs(s[-1] - s[len(s) // 2]), 1e-5)
+
+    def test_a_locked_leg_can_hop(self):
+        """'Still moving' was first counted as sinking. The trace showed the foot in the air: a caught leg on a springy foot jumps."""
+        ps = M.lanes('tune', range(24), 1.2, 1, 'windings + planned brake', None, S.at(0)); o = M.go(ps); self.assertGreater(o['O_HOP'].max(), .010); self.assertEqual(int((o['O_STOP'] >= 0).sum()), 0); self.assertLess(M.verdict(o).tolist().count('sinks'), 3)
+
+
+class Honest(unittest.TestCase):
+    def test_nothing_acts_before_the_fault(self):
+        for c in ('planned brake', 'windings + spring', 'windings + planned brake + crush block', 'second drive'):
+            a, b = (M.lanes('tune', [1], 1.2, k, c)[0] for k in (0, 3)); a['TEND'] = b['TEND']; x, y = M.trace(a)[1], M.trace(b)[1]; n = int(b['TFAULT'] / b['H'] / 100); self.assertGreater(n, 3); np.testing.assert_array_equal(x[:n], y[:n])
+
+    def test_a_catch_waits_for_the_notice(self):
+        """Brake and windings may use the wire that reports the fault, never the fault itself."""
+        a = M.lanes('tune', [1], 1.2, 3, 'nothing')[0]; b = M.lanes('tune', [1], 1.2, 3, 'windings + planned brake', lambda p, m: p.update(MROT=a['MROT']))[0]; x, y = M.trace(a)[1], M.trace(b)[1]; n = int((b['TFAULT'] + b['TDET']) / b['H'] / 100); np.testing.assert_array_equal(x[:n], y[:n])
+
+    def test_exact_limits(self):
+        self.assertAlmostEqual(S.limits(0, 200)[1], 1 - .025**(1 / 200), 9); self.assertAlmostEqual(S.limits(200, 200)[0], .025**(1 / 200), 9)
+
+    def test_machines_are_counted_not_runs(self):
+        r = S.worst('tune', range(4), 1.2, 1, 'nothing'); self.assertEqual((r['n'], len(r['worst']), r['runs']), (4, 4, 4 * S.MOMENTS)); self.assertEqual(sum(S.count(r)), 4)
+
+    def test_streams_differ(self): self.assertEqual(len(set(M.SEED.values())), 4); self.assertNotEqual(M.machine('pick', 0, 1.2)[0]['MASS'], M.machine('score', 0, 1.2)[0]['MASS'])
+
+    def test_a_broken_gear_defeats_everything_on_the_motor_side(self):
+        for c in ('planned brake', 'windings', 'windings + planned brake', 'second drive'): self.assertEqual(S.count(S.worst('tune', range(6), 1.2, 4, c))[4], 6, c)
+        self.assertEqual(S.count(S.worst('tune', range(6), 1.2, 4, 'crush block'))[4], 0)
+
+
+class Stored(unittest.TestCase):
+    def test_same_cliff_as_revision_e(self):
+        r = load('reve_check.json'); self.assertLess(r['ours'][5] / 160, .15); self.assertLess(r['theirs'][5] / 160, .15)
+        for a, b in zip(r['ours'], r['theirs']): self.assertLess(abs(a - b) / 160, .19)      # same shape; ours loses more of the late cuts because its leg stands 3 mm deeper
+
+    def test_cost(self): self.assertEqual(cost.table(), load('cost.json'))
+
+    def test_scored_once_with_frozen_sizes(self):
+        """The sizes and both source files were written down before the first scoring run. Changing either means scoring on a new stream."""
+        f = load('frozen.json'); self.assertEqual(f['size'], M.SIZE); h = lambda n: hashlib.sha256((M.HERE / n).read_bytes()).hexdigest(); self.assertEqual((f['model'], f['sim']), (h('model.py'), h('sim.c')))
+        rows = load('score.json'); self.assertEqual({r['concept'] for r in rows}, set(f['scored'])); self.assertEqual({(r['n'], r['runs']) for r in rows}, {(200, 1600)}); self.assertEqual(len(rows), 5 * 4 * 5)
+        for r in rows: self.assertEqual(sum(r['count'].values()), 200); np.testing.assert_allclose([100 * x for x in S.limits(r['count']['hit'], 200)], r['hit_limits'], atol=.051); self.assertLess(r['err'], .02)
+
+    def test_a_scored_row_can_be_made_again(self):
+        """Machines of a cheap row with hits, worked out anew: the slice must fit inside the stored whole."""
+        rows = page.index(load('score.json')); r = S.worst('score', range(4), 1.8, 1, 'planned brake', lambda p, m: p.update(H=4e-5)); self.assertLessEqual(S.count(r)[4], rows['planned brake', 1.8, 1]['count']['hit']); self.assertLessEqual(max(r['leg']), rows['planned brake', 1.8, 1]['leg'][1]); self.assertGreater(S.count(r)[4], 0)
+
+    def test_double_step_is_good_enough(self):
+        for c in ('windings + rubber block', 'damper + rubber block', 'planned brake + rubber block'):
+            a, b = (M.go(M.lanes('tune', range(6), 2.4, 3, c, lambda p, m: p.update(H=h))) for h in (4e-5, 1e-5)); np.testing.assert_allclose(a['O_SMAX'], b['O_SMAX'], atol=5e-5)
+
+    def test_page_tables_are_the_stored_results(self): t = page.DOC.read_text(); self.assertEqual(page.fill(t), t)
+
+    def test_catalogue_blocks(self): self.assertAlmostEqual(fail.stiffness('TR76-46'), 2 * 34.5 / .046**2, 6); self.assertGreater(fail.stiffness('TS35-19') / M.SIZE['bump_k'], 3)
+
+    def test_joint_runs_kept_their_books(self):
+        rows = load('on_joint.json')['rows']; self.assertEqual(len(rows), 32); self.assertLess(max(r['energy_err_J'] for r in rows), .05)

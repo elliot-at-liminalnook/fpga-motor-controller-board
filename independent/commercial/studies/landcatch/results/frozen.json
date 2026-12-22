@@ -1,0 +1,35 @@
+{
+ "when": "2026-12-22T22:37:59+00:00",
+ "size": {
+  "rx": 0.05,
+  "spring_k": 2500.0,
+  "spring_f": 40.0,
+  "damper": 300.0,
+  "crush_f": 600.0,
+  "bump_k": 50000.0,
+  "oil_f": 600.0,
+  "prop": 190.0,
+  "light": 110.0,
+  "extra": 0.025
+ },
+ "model": "9042167479c4e9b87b6a4eda628efa41bb2df561d3da22adc372d64ee6cc3165",
+ "sim": "bd57ab58d6544f828c25c1fe354075c342540e0ac62cb3beeb8cf195bdf7e501",
+ "scored": [
+  "planned brake",
+  "planned brake + rubber block",
+  "windings + rubber block",
+  "windings + spring + rubber block",
+  "damper + rubber block"
+ ],
+ "speeds": [
+  1.2,
+  1.8,
+  2.4,
+  3.0,
+  3.6
+ ],
+ "machines": 200,
+ "moments": 8,
+ "stream": "score",
+ "note": "Written before the first scoring run. Hit means: end stop reached faster than 0.3 m/s at any of the 8 moments."
+}

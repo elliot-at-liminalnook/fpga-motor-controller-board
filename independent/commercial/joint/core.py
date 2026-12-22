@@ -10,12 +10,17 @@ from .drives import HostDrive
 from .host import Host
 from .load import Link
 from .outside import data
+from .image import level1
 from .parts import BoardIn, BranchLines, DriveIn, DriveOut
 from .recorder import Recorder, Trace
 H = 50e-6                                                          # exchange step, s. SPEC.md says why
 
 
+ASK_AT = 2e-3                                                      # s after power-up of the first question to a drive. At time zero its program has not read its angle yet and answers 0: one turn off for some start angles
+
+
 def host_drive(m): return HostDrive(m['joint'], seed=m['seed'])
+def joint_drive(m): return level1.drive(m)                         # all our additions run as code, the same files as the chip image
 
 
 def felt(d, h): return h / (d.cap_f * -math.expm1(-h / (d.lead_ohm * d.cap_f)))      # mean current of a capacitor behind its lead when the branch stands still for h: C dV (1 - exp(-h/RC)) / h
@@ -27,15 +32,15 @@ class Result:
 
 
 class Rig:
-    def __init__(self, job, machines=None, drive=host_drive, faults=(), h=H, stop_at=None, nominal=None, neighbour_w=None, parts=None):
+    def __init__(self, job, machines=None, drive=joint_drive, faults=(), h=H, stop_at=None, nominal=None, neighbour_w=None, parts=None):
         """machines: one dict a joint, as outside.data.heavy(). drive: machine -> parts.Drive. stop_at: a planned stop ordered from outside, the healthy stop that faults are compared with."""
         self.job, self.h = job, h; self.m = machines or [data.heavy() for _ in job.q0]; self.n = n = len(self.m); o = {**outside.build(self.m, neighbour_w), **(parts or {})}; self.supply, self.board, self.brakes, self.angles, self.forces = (o[k] for k in ('supply', 'board', 'brakes', 'angles', 'forces'))
         self.host = Host(job, self.m, nominal or [data.heavy() for _ in self.m]); self.link = Link([x['load'] for x in self.m], job.q0); self.drives = []
         try:
             for i, x in enumerate(self.m): d = drive(x); self.drives.append(d); d.place(job.q0[i], -self.link.gravity(i))
         except BaseException: self.close(); raise
-        self.out = [DriveOut(cap_v=self.supply.v) for _ in range(n)]; self.t = 0.; self.k = 0; self.faults = list(faults); self.stop_at = stop_at; self.rec, self.trace = Recorder(), Trace(); self.wire = []; self.lines, self.branch = None, BranchLines(); self.start = self.stored(); self.steps = 0; self.ask = set(range(n)); self.said = [None] * n      # one question at power-up
-        ev = [(0., 0, lambda: [self.board.start(i) for i in range(n)]), (job.release, 1, lambda: [self.board.release(i) for i in range(n)])]
+        self.out = [DriveOut(cap_v=self.supply.v) for _ in range(n)]; self.t = 0.; self.k = 0; self.faults = list(faults); self.stop_at = stop_at; self.rec, self.trace = Recorder(), Trace(); self.wire = []; self.lines, self.branch = None, BranchLines(); self.start = self.stored(); self.steps = 0; self.ask = set(); self.said = [None] * n
+        ev = [(0., 0, lambda: [self.board.start(i) for i in range(n)]), (ASK_AT, 0, lambda: self.ask.update(range(n))), (job.release, 1, lambda: [self.board.release(i) for i in range(n)])]
         for t, i, nm in job.push: ev.append((t, 2, lambda i=i, nm=nm: self.link.push.__setitem__(i, nm)))
         for f in self.faults:
             part = dict(drive=self.drives, brake=self.brakes, angle=self.angles, force=self.forces).get(f.part); part = part[f.joint] if part else dict(supply=self.supply, board=self.board, host=self.host)[f.part]
@@ -96,5 +101,5 @@ class Rig:
     def __exit__(self, *a): self.close()
 
 
-def run(job, **k):
-    with Rig(job, **k) as r: return r.run()
+def run(job, end=None, **k):
+    with Rig(job, **k) as r: return r.run(end)

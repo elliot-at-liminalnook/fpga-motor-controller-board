@@ -5,7 +5,7 @@ What runs here, and where it comes from:
   processor, motion and bus       studies/watcher/watcher.c, unchanged, called every 1 ms, one copy a joint. It compares order, answer and joint angle
   timer chips                     written here after walk.py look(): alive timer, run latch, two chained delays, health timer. They work without the processor
 One reading differs from walk.py. It takes "branch voltage still there 1 ms after the cut" as a switch that did not open, and then drops the main contactor. But 2.4 mF
-keep a branch at 37 V after a good cut. So here the board counts the branch as live after a cut only while over 0.5 A flow through the switch. `cut_check='volts'` gives the design's own reading.
+keep a branch at 37 V after a good cut. So here the board counts the branch as live after a cut only while over 0.5 A flow OUT of the battery. `cut_check='volts'` gives the design's own reading, 'both ways' our first version, which took braking current for a switch that did not open and dropped the main contactor.
 After a planned stop or a pause the watcher's "too fast" and "off its path" are not obeyed: the brake itself takes the joint off its path, and the arm then rings on its gear.
 Instead the joint may not get further than 0.05 rad from where it is 60 ms after the stop. A drive nobody asks is not called silent, or an 8 ms gap in the orders would stop the robot.
 The force sensor stops nothing, because STOPBOARD.md gives it no rule. A disagreement goes into `advice`, which is not the log.
@@ -35,15 +35,15 @@ class Joint:
     """What the board holds for one joint: the processor's orders and memory, its watcher, and the health timer's last pulse."""
     def __init__(self, f):
         self.cmd, self.mem, self.lim = walk.Cmd(brake_hi=False, brake_lo=False, reset=True, permit=False, stop_ok=False), walk.Mem(), dict(walk.STORED); self.w = ct.create_string_buffer(lib().wo_size() + 16); lib().wo_init(self.w, arr([f[k] for k in 'track fast over cross volts amps grip_s cut_s host_s calm_s settle_s coast_s'.split()]), (ct.c_int * 4)(*COUNTS))
-        self.good = self.released = self.closed = self.reset = None; self.armed = False; self.pulse = -1.; self.order = self.reply = self.used = None; self.fresh = False; self.wo = arr([0.] * 9); self.kind = 0; self.zero = None; self.ang = []; self.told = set(); self.odd = self.asked = self.rest = None
+        self.good = self.released = self.closed = self.reset = None; self.armed = False; self.pulse = -1.; self.order = self.reply = self.used = None; self.fresh = False; self.wo = arr([0.] * 9); self.kind = 0; self.zero = None; self.ang = []; self.told = set(); self.odd = self.asked = self.rest = self.began = None; self.ran = False
 
 
 class StopBoard(Board):
-    def __init__(self, joints=1, brakes=None, branch=None, said=None, lapse_ms=T['health_lapse_ms'], alive_ms=T['alive_lapse_ms'], delay1_ms=T['brake_to_reset_ms'], delay2_ms=T['reset_to_cut_ms'], contactor_ms=T['contactor_ms'], pull=.89, coupling_pf=50., schmitt_v=1.70, health_wire=True, cut_check='amps', squeezed=True, limits=None, amps_err=0., volts_err=0.):
+    def __init__(self, joints=1, brakes=None, branch=None, said=None, lapse_ms=T['health_lapse_ms'], alive_ms=T['alive_lapse_ms'], delay1_ms=T['brake_to_reset_ms'], delay2_ms=T['reset_to_cut_ms'], contactor_ms=T['contactor_ms'], pull=.89, coupling_pf=50., schmitt_v=1.70, health_wire=True, cut_check='amps', squeezed=True, brake_with_cut=True, off=(), limits=None, amps_err=0., volts_err=0.):
         """brakes, branch: functions that give the board's own readings. said: gear ratio and set-up resistance. The rest: this board's own parts, in their data-sheet range (data.py)."""
         super().__init__(); self.lim = {**LIMITS, **(limits or {})}; self.j = [Joint(self.lim) for _ in range(joints)]; self.lines = [Lines() for _ in range(joints)]; self.branch = BranchLines(); self.first = None; self.advice = []; self.brakes, self.pins, self.said = brakes, branch, said or [dict(ratio=1., r=0.)] * joints
         self.lapse, self.alive, self.d1, self.d2, self.cont = (1e-3 * x for x in (lapse_ms, alive_ms, delay1_ms, delay2_ms, contactor_ms)); self.pull, self.noise_v, self.schmitt, self.wired, self.cut_check, self.settle, self.err = pull, wire_noise_v(coupling_pf), schmitt_v, health_wire, cut_check, 0. if squeezed else 1e-3 * T['brake_settle_ms'], (amps_err, volts_err)
-        self.kr = self.kw = 0; self.fed = 0.; self.latch = True; self.run_off = self.d1_off = self.loop_off = None; self.fault = {}; self.d1_on = self.d2_on = True; self.poll = False; self.neigh = 0.
+        self.with_cut, self.off = brake_with_cut, set(off); self.kr = self.kw = 0; self.fed = 0.; self.latch = True; self.run_off = self.d1_off = self.loop_off = None; self.fault = {}; self.d1_on = self.d2_on = True; self.poll = False; self.neigh = 0.
 
     def note(self, t, i, what): self.log.append((t, i, what)); self.first = self.first if self.first is not None or what == 'started' else t
     def start(self, i): c = self.j[i].cmd; c.reset, c.permit, c.stop_ok = False, True, True                  # the drive may run, the brake is still closed
@@ -83,15 +83,26 @@ class StopBoard(Board):
             if c.brake_lo and s.released is not None and not live[i] and s.armed and s.closed is None: s.closed = t; self.note(t, i, 'health wire quiet: brake')
             l.coil = run and pin(c.brake_hi and c.brake_lo) and live[i]; was = l.reset, l.stop_open
             l.reset = (not (self.d1_on and pin(c.permit)) or c.reset) and F.get('reset_open') != i; l.stop_open = not (self.d1_on and pin(c.stop_ok)) and F.get('stop_wire_grounded') != i
+            if not s.armed and s.released is not None and s.closed is None:                                 # not trusted yet: a drive that is dead or dies now must not get the brake opened again by a late pulse
+                s.began = t if s.began is None else s.began; s.ran |= live[i] and l.coil
+                if s.ran and not live[i]: s.closed = t; self.close(s); self.note(t, i, 'health wire quiet: brake')
+                elif not s.ran and t - s.began > ARM_S and self.wired: s.closed = t; self.close(s); self.note(t, i, 'health wire never started: brake stays closed')
             if not s.armed and s.released is not None:
                 s.good = (t if s.good is None else s.good) if live[i] and l.coil else None
                 if s.good is not None and t - s.good >= ARM_S: s.armed = True; self.note(t, i, 'started')
             if s.armed and s.reset is None and (not self.d1_on or not pin(c.permit)) and not was[0]: s.reset = t
-        cut = any(not s.cmd.branch for s in self.j); self.branch.switch = self.d2_on and not dead and not cut; loop = dead or all(s.cmd.contactor for s in self.j)
+        cut = any(not s.cmd.branch for s in self.j)
+        if cut and self.with_cut and not (dead or frozen or blank):                                         # the other joints on this branch are about to lose their supply: brake them now, not when their voltage has sagged
+            for i, s in enumerate(self.j):
+                if s.armed and s.closed is None: s.closed = t; self.close(s); self.note(t, i, 'branch cut: brake')
+        self.branch.switch = self.d2_on and not dead and not cut; loop = dead or all(s.cmd.contactor for s in self.j)
         self.loop_off = None if loop else t if self.loop_off is None else self.loop_off; self.branch.contactor = loop or t - self.loop_off < self.cont; return self.lines, self.branch
 
     def think(self, t, i, s, x, watch):
         """The processor, one joint. Everything it uses is a reading, an order it heard, or its own memory."""
+        if 'boards' in self.off:                                                                               # layers taken away on purpose, cases/layers.py. Without the boards only an ordered stop closes the brake
+            if s.armed and x.stop_asked and s.closed is None: s.closed = t; self.close(s); self.note(t, i, 'planned stop: brake')
+            return
         F, c, N = self.fault, s.cmd, self.said[i]['ratio']; s.mem.t = 1e3 * t; a = x.angle[i]; alive = a is not None and t - a[0] < 3.5e-3; amps, volts = x.branch_a * (1 + self.err[0]), x.branch_v * (1 + self.err[1]); pin = self.pins() if self.pins else {}
         if a and (not s.ang or a[0] > s.ang[-1][0]): s.ang = [*s.ang[-5:], a]
         v = (s.ang[-1][1] - s.ang[0][1]) / (s.ang[-1][0] - s.ang[0][0]) if len(s.ang) > 4 else 0.; r = s.reply; new = r is not None and r is not s.used
@@ -101,6 +112,7 @@ class StopBoard(Board):
             lib().wo_step(s.w, w, s.wo); s.fresh = False; s.used = r if new else s.used
         if not s.armed: return
         kind, why = int(s.wo[0]), int(s.wo[1])
+        if 'motion' in self.off and why not in (5, 6, 7, 8, 11): kind = 0                                      # keeps silence, reported faults, voltage and current
         if not self.latch and s.closed is None: s.closed = t; self.close(s)                                      # the button or the alive timer closed the brakes: keep the orders in step with that
         ours = s.closed is not None and s.kind == 0 and why in (1, 2) or not c.stop_ok and why in (5, 6) or s.mem.reset is not None      # we closed the brake or opened the stop wire ourselves: what follows is no news
         if kind and not ours:
@@ -120,11 +132,12 @@ class StopBoard(Board):
             for k, q in enumerate(self.j): b = q.reply; extra -= (b.torque_nm * b.vel_rad_s + 1.5 * self.said[k]['r'] * b.iq_a**2) / volts if b and t - b.t < .01 else 0.
             extra += amps - pin.get('neighbour_a', 0.)
         coil = self.brakes[i]()['brake_a'] if self.brakes else .84; coil = .84 if t - s.good < self.settle or not self.lines[i].coil else coil      # not judged while the coil settles
-        dv = volts if c.branch or self.cut_check == 'volts' or abs(amps) > .5 else 0.
+        dv = volts if c.branch or self.cut_check == 'volts' or amps > .5 or self.cut_check == 'both ways' and amps < -.5 else 0.      # an open switch still lets braking current back into the battery through its own diode: only current OUT of the battery means it did not open
         m = dict(pulse_age_ms=1e3 * (t - s.pulse) if self.wired else .9 * s.lim['health_lapse_ms'] + 1, brake_A=coil, reset_V=0. if self.lines[i].reset or F.get('reset_open') == i else 3.3 * self.pull, drive_3V3=3.3 if volts > 8 else 0., angle_pulses=alive, angle_moves=c.reset and abs(v) > .15,
                  bus=bus, run=self.latch, delay_1=self.d1_on, delay_2=self.d2_on, branch_V=dv, extra_A=extra, clamp_gate=pin.get('clamp_gate', False), rail_24_V=24., rail_12_V=12.)
         if not self.wired: m['pulse_age_ms'] = 1.; s.lim['health_lapse_ms'] = 1e9
         was = s.mem.reset, c.branch, c.contactor, c.brake_lo; told = set(s.mem.seen); walk.rules(m, c, s.mem, s.lim, lambda name: name != 'processor_reads_health' or self.wired)
+        if 'cut' in self.off: c.branch = c.contactor = True
         for k in s.mem.seen:
             if k not in told and k not in s.told: s.told.add(k); self.note(t, i, k)
         if was[3] and not c.brake_lo and s.closed is None:

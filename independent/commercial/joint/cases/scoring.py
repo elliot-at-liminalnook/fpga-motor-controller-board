@@ -50,7 +50,7 @@ def acts(r, t0, takes_away=False, joint=0):
     """Everything that acted from t0 on: [(ms, layer, text)], in order. Read from the transistors, the drive's error code and the board's log, never from the fault. takes_away: the fault itself ends the drive's output (told by the scorer)."""
     T, p = r.trace, f'j{joint}.'; t = T['t']; out = [(1e3 * (a - t0), layer(w), w) for a, _, w in r.log if a >= t0 - 1e-9 and w != 'started' and 'planned stop' not in w]; off = np.nonzero((t >= t0 - 1e-9) & (T[p + 'gates'] < .5))[0]
     if len(off):
-        a = t[off[0]]; ordered = [x for x, _, w in r.log if w != 'started' and x <= a + 1e-9 and ('reset' in w or 'planned stop' in w or 'cut' in w)]; code = T[p + 'fault'][min(off[0] + 1, len(t) - 1)]
+        a = t[off[0]]; ordered = [x for x, _, w in r.log if w != 'started' and x <= a + 1e-9 and ('reset' in w or 'planned stop' in w or 'cut' in w)]; soon = T[p + 'fault'][off[0]:off[0] + 1 + int(np.searchsorted(t[off[0]:], a + .006))]; soon = soon[np.isfinite(soon) & (soon != 0)]; code = soon[0] if len(soon) else 0.      # level 0 tells its error only in its next answer, up to 2 ms later
         if takes_away: out.append((1e3 * (a - t0), 'fault itself', 'outputs off'))
         elif code == 66:                                           # the maker's program with our patch reads the stop wire
             if not ordered: out.append((1e3 * (a - t0), 'stop wire', 'error 66'))

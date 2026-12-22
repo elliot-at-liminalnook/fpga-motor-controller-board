@@ -1,0 +1,44 @@
+{
+ "label": "trial by hand in a closed-off folder: empty home, only Arch Linux packages, network for the locked sources; branch independent-commercial at ff8195c7 plus studies/fresh2; 2026-12-22",
+ "computer": "16 threads, load average 60 to 99 from other work. The compiler ran at the lowest priority on one thread",
+ "small_copy": {
+  "clone": "shallow, sparse, blob:none, from a copy on the same computer, not over the public address",
+  "clone_s": 4.4,
+  "git_mb": 12,
+  "before_build_mb": 57,
+  "after_build_mb": 164,
+  "fetch_s": 19,
+  "compile_s": 317,
+  "watch_s": 28,
+  "total_s": 369,
+  "minutes_shown": 6,
+  "exit_code": 0,
+  "moved_mm": 101.834,
+  "by_hand_mm": 102.7,
+  "later_runs_s": 7,
+  "note": "The stored run gives 101.689 mm: the joint in the working folder is newer than the branch. With the newer joint files the same copy gives the figure in with_newer_joint_mm",
+  "with_newer_joint_mm": 101.689
+ },
+ "broke": [
+  {
+   "what": "A zip file or `git archive` copy: the old setup script stops, because it reads old commits",
+   "now": "Use a clone. The small copy here reads no old commit"
+  },
+  {
+   "what": "The old setup script never built the drive program of the virtual joint. That build wanted a 6 GB toolchain",
+   "now": "`start.py` builds only what is needed from the committed patch"
+  },
+  {
+   "what": "The old setup script ended after 9 minutes **without a message**: one compile job passed the 120 s limit on a busy computer",
+   "now": "`start.py` allows 1,800 s. For the old script, set `RTIMEOUT=1800`. It still gives no message"
+  },
+  {
+   "what": "Nine files hold one person's folder names. Two builds read the place of a library from there",
+   "now": "`start.py` goes around it. The files still need repair"
+  },
+  {
+   "what": "Our own new script failed on its first fresh start: one import was missing",
+   "now": "Repaired, with a test"
+  }
+ ]
+}

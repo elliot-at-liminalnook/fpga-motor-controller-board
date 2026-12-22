@@ -1,0 +1,107 @@
+"""The bench-day kit: hand calculations with a tolerance, what it must refuse, and that the published tables come from the stored result. SPDX-License-Identifier: MIT
+Fast: no run of the virtual joint except one of 0.1 s when its library is built. Run: independent/commercial/bin/light python3 -B -m unittest independent.commercial.tests.test_benchday (repository root)"""
+import json, math, re, sys, unittest
+from pathlib import Path
+import numpy as np
+ROOT = Path(__file__).resolve().parents[3]; sys.path[:0] = [str(ROOT)] * (str(ROOT) not in sys.path)
+from independent.commercial.studies.benchday import build, fits, hardware, hidden, judge, kit, player, steps      # noqa: E402
+HERE = ROOT / 'independent/commercial/studies/benchday'; PAGE = ROOT / 'docs/independent-commercial/topics/BENCHDAY.md'; N = 15.
+
+
+def made_up(R=.030, kt=.080, c=.8, f0=.5, f1=.1, Jm=6e-4, G=17., Jl=.18, K=1500., play=.012, tail=0.):
+    """A slow and a quick stroke worked out from the equations in fits.py, on paper, without any simulator. -> two Logs and the truth."""
+    out = []
+    for f in (steps.slow(), steps.fast()):
+        x, v = f[:, 0] / N, f[:, 1] / N; w = np.hanning(61); x = np.convolve(np.pad(np.nan_to_num(x), 30, 'edge'), w / w.sum(), 'valid'); v = np.gradient(x, 1e-3); a = np.gradient(v, 1e-3)      # rounded corners: a real shaft has no jumps
+        s = np.tanh(v / .02); F = G * np.sin(x) + Jl * a; xm = x + F / K + play / 2 * np.tanh(F / .3); am = np.gradient(np.gradient(xm, 1e-3), 1e-3); T = (F + Jm * N * N * am + s * (f0 + f1 * np.abs(F))) / N; i = T / kt; we = 20 * v * N; t = np.arange(len(x)) * 1e-3 + tail
+        P = 1.5 * (R * i * i + kt / 30 * we * i + c * np.abs(i)); z = dict(t=t, mode=0 * t + 10, fault=0 * t, pos=N * xm, vel=v * N, iq=i, id=0 * t, vq=0 * t, vd=0 * t, volt=0 * t + 36, power=P, ta=t, angle=x, tf=t, force=F, coil=0 * t + 1); out.append(kit.Log(z)); tail = t[-1] + 1
+    return out
+
+
+class ByHand(unittest.TestCase):
+    def near(self, got, want, share): self.assertLess(abs(got / want - 1), share, f'{got} against {want}')
+    def test_resistance_from_power(self):
+        """20 A in 30 mohm with 0.8 V of dead time: 1.5 x (0.030 x 400 + 0.8 x 20) = 42 W. The fit must give 30 mohm back."""
+        i = np.repeat([5, -5, 12, -12, 20, -20, 30, -30.], 45); P = 1.5 * (.030 * i * i + .8 * abs(i)); self.assertAlmostEqual(P[4 * 45], 42.); self.near(fits.winding(dict(iq=i, power=P, mode=0 * i + 10))[0], .030, .002)
+    def test_everything_from_two_strokes(self):
+        L = made_up(); z = (0., 0.); kt = fits.magnets(L, (.030, 0))[0]; self.near(kt, .080, .003); self.near(fits.ratio(L, z)[0], N, .012); S = fits.join([fits.smooth(x, z, kt, N) for x in L]); m = fits.mechanics(S, N); g = fits.gear(S)
+        for k, want, tol in (('arm_nm', 17., .01), ('arm_j', .18, .03), ('rotor_j', 6e-4, .03), ('f0', .5, .05), ('f1', .1, .08), ('beta', 1., .01)): self.near(m[k][0], want, tol)
+        self.near(g['play'][0], .012, .05); self.near(g['stiffness'][0], 1500., .05); self.assertLess(fits.shift(L, z, kt, N, g), 1e-3)
+    def test_wrong_ratio_shows(self):
+        L = made_up(); [L[k].update(pos=L[k]['pos'] * 12 / 15) for k in (0, 1)]; self.near(fits.ratio(L, (0., 0.))[0], 12., .015)
+    def test_a_slip_shows(self):
+        """The second stroke starts 8 mrad further on: the creep must read 8 mrad within 1.5."""
+        L = made_up(); L[1]['pos'] = L[1]['pos'] + N * .008; S = fits.join([fits.smooth(x, (0., 0.), .08, N) for x in made_up()]); self.assertAlmostEqual(fits.shift(L, (0., 0.), .08, N, fits.gear(S)), .008, delta=1.5e-3)
+    def test_brake_slip(self):
+        i = np.linspace(0, 45, 300); p = np.where(i < 30, 0., (i - 30) * .1); a = fits.grip(dict(mode=0 * i + 10, iq=i, pos=p), .08, None); self.assertTrue(a['slipped']); self.near(a['brake_nm'][0], .08 * 30.5, .03)
+
+    def test_brake_that_gives_before_it_slips(self):
+        """Development machine 5042: a closed brake gives like a spring (900 N.m/rad) and creeps before it slips at 2.4 N.m. A fixed "still at rest" limit of 3 mrad read 1.9 N.m."""
+        T = np.linspace(0, 4, 260); rate = np.where(T < 2.4, .36 * (T / 2.4)**12, .36 + 8 * (T - 2.4)); p = T / 900 + np.cumsum(rate) * 1e-3; self.assertLess(T[np.flatnonzero(p < .003)[-1]], 2.2)      # the old rule's mistake
+        a = fits.grip(dict(mode=0 * T + 10, iq=T / .08, pos=p), .08, None); self.assertTrue(a['slipped']); self.near(a['brake_nm'][0], 2.4, .06)
+
+    def test_power_while_the_supply_climbs(self):
+        """The drive divides by a supply value smoothed over 0.5 s, and the message gives the raw one. By hand: supply climbing k V/s from 24 V, smoothed value lags by k x 0.5 x (1 - exp(-t / 0.5)). True power 100 W must come back within 0.5 %."""
+        t = np.arange(0, 2., 1e-3); k = 6.; raw = 24 + k * t; slow = raw - k * .5 * (1 - np.exp(-t / .5)); L = dict(t=t, volt=raw, power=100. * slow / raw)
+        self.assertGreater(abs(L['power'] / 100 - 1).max(), .05); self.assertLess(abs(fits.true_power(L) / 100 - 1).max(), .005)
+
+    def test_energy_that_comes_back(self):
+        """17.28 N.m x (1 - cos 1.2) = 11.0 J on the way down; 2 x 1.2 mF from 24 to 46 V takes 1/2 x 0.0024 x (46^2 - 24^2) = 1.85 J. The warning in steps.py must say both."""
+        self.assertAlmostEqual(steps.NAME['arm_nm'] * (1 - math.cos(1.2)), 11.0, delta=.1); self.assertAlmostEqual(.5 * .0024 * (46**2 - 24**2), 1.85, delta=.01); self.assertIn('11 J', steps.CLAMP); self.assertIn('1.9 J', steps.CLAMP)
+
+
+class Never(unittest.TestCase):
+    def test_nothing_moves_without_a_yes(self):
+        class Link:
+            made_by = 'test'; sent = 0
+            def play(self, f, l, z): Link.sent += 1; return dict(rows=[[0.] * 16] * 60, why=None)
+        for yes in (None, lambda s: False, lambda s: 'yes', lambda s: 1):
+            s = kit.Session(Link(), yes); s.do('look'); n = Link.sent
+            with self.assertRaises(kit.NotDone): s.do('winding')
+            self.assertEqual(Link.sent, n)
+    def test_only_the_exact_sentence(self):
+        w = steps.BY['winding']; import contextlib, io
+        with contextlib.redirect_stdout(io.StringIO()): self.assertFalse(hardware.ask(w, lambda _: 'yes')); self.assertFalse(hardware.ask(w, lambda _: hardware.SENTENCE.format('slow'))); self.assertTrue(hardware.ask(w, lambda _: hardware.SENTENCE.format('winding'))); self.assertFalse(sys.stdin.isatty() or hardware.ask(w))
+    def test_a_failed_step_stops_the_day(self):
+        class Link:
+            made_by = 'test'
+            def play(self, f, l, z): return dict(rows=[[0.] * 16] * 60, why='fault' if len(f) > 200 else None)
+        s = kit.Session(Link(), lambda s: True); s.do('look'); s.do('winding'); self.assertIsNone(s.do('first')); self.assertIn('did not pass', s.why['first'])
+    def test_every_moving_step_says_nobody_is_near(self):
+        for s in steps.LIST: self.assertTrue(not s.moves or any('Nobody is within reach' in b for b in s.before), s.id)
+    def test_limits_close_the_brake(self):
+        """The motor turns 1 rad where 0.2 is allowed: from the next frame on the brake is closed, and the last frames are stop orders."""
+        p = player.Player(steps.first(), dict(turn=.2), (0., 0.)); r = dict(pos=0., vel=0., fault=0, volt=36.); p.next(None); self.assertEqual(p.next(r)[7], 1); f = p.next(dict(r, pos=1.)); self.assertEqual(f[7], 0); self.assertEqual(p.why, 'turn'); k = [f]
+        while (g := p.next(r)) is not None: k.append(g)
+        self.assertEqual(k[-1][6], 0); self.assertTrue(all(g[7] == 0 for g in k))
+    def test_orders_stay_in_bounds(self):
+        for s in steps.LIST:
+            if s.frames:
+                for f in (x for x in ([s.frames()] if not isinstance(s.frames(), list) else s.frames()) if isinstance(x, np.ndarray)): self.assertLessEqual(np.nanmax(np.abs(f[:, 5])), 4.2); self.assertLessEqual(np.nanmax(np.abs(np.nan_to_num(f[:, 0]))) / N, 1.25)
+    def test_the_kit_knows_no_simulator(self):
+        for n in ('kit', 'steps', 'fits', 'player', 'judge', 'hardware'):
+            t = (HERE / f'{n}.py').read_text(); self.assertFalse(re.search(r'^\s*(from|import)\s.*\b(hidden|joint|rig|score|bench)\b(?!day)', t, re.M), n); self.assertNotIn('sealed.json', t)
+    def test_a_talking_bench_is_caught(self):
+        p = kit.Pipe.__new__(kit.Pipe); import io; p.p = type('P', (), dict(stdin=io.StringIO(), stdout=io.StringIO('{"rows": [], "kind": "weak brake"}\n')))
+        with self.assertRaises(kit.Leak): p.ask(dict(op='play'))
+
+
+class Judging(unittest.TestCase):
+    def test_three_way_mark(self): self.assertEqual([judge.mark(v, 1, 2) for v in ((1.5, .1), (1.95, .1), (2.5, .1), (.5, .1), (1.5, math.inf))], ['PASS', 'CANNOT TELL', 'OUTSIDE', 'OUTSIDE', 'CANNOT TELL'])
+    def test_maker_message(self):
+        """10 rad and 6.2832 rad/s at the motor are 1.5915 turns and 1 turn/s in the maker's units."""
+        try: d = hardware.Drive(None, None, None)
+        except Exception as e: self.skipTest(f'maker library: {e}')
+        got = {}; d.c.make_position = lambda **k: got.update(k); d.order([10., math.tau, .5, 1., 1., 2., 10, 1], 0.); self.assertAlmostEqual(got['position'], 1.591549, 5); self.assertAlmostEqual(got['velocity'], 1.); self.assertEqual((got['feedforward_torque'], got['maximum_torque']), (.5, 2.)); d.order([math.nan, 0, 1, 0, 0, 2, 10, 0], 5.); self.assertTrue(math.isnan(got['position']))
+    def test_a_brake_that_held_is_not_called_weak(self):
+        """Development machine 5032: weak magnets, so the test only pushed 2.8 N.m. The brake held all of it. That is 'cannot tell', not 'too weak'."""
+        self.assertEqual(judge.brake_mark((2.8, .08), False), 'CANNOT TELL'); self.assertEqual(judge.brake_mark((3.9, .1), False), 'PASS'); self.assertEqual(judge.brake_mark((2.6, .1), True), 'OUTSIDE')
+        d = dict(why=dict(grip='turn')); quiet = dict(kt='PASS'); say = lambda m: [s for _, c in judge.suspects(d, {}, {}, dict(brake_slipped=True), dict(quiet, brake_nm=m)) for s in c]
+        self.assertIn('weak brake', say('OUTSIDE')); self.assertNotIn('weak brake', say('PASS'))
+    def test_named_sign_before_a_stopped_step(self):
+        """The same machine: 'torque per ampere is off' must be named before the vague 'step fast ended'."""
+        out = judge.suspects(dict(why=dict(fast='fault')), {}, {}, {}, dict(kt='OUTSIDE')); self.assertEqual(out[0][1][0], 'weak magnets')
+    def test_draws_differ_and_repeat(self): a, b = (hidden.draw('development', 7, 'weak brake') for _ in (0, 1)); self.assertEqual(a, b); self.assertLess(a['value'], 3.6)
+
+
+if __name__ == '__main__': unittest.main()

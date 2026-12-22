@@ -34,7 +34,7 @@ class Spread:                      # how a value differs from machine to machine
 
 @dataclass(frozen=True)
 class Case:
-    name: str; group: str; faults: tuple; source: str = 'new here'; ask_stop: float = math.nan; at: float = math.nan      # at: a fixed moment instead of a drawn one. ask_stop: a planned stop is ordered this long after the fault. For broken stop parts, which matter only then
+    name: str; group: str; faults: tuple; source: str = 'new here'; ask_stop: float = math.nan; at: float = math.nan      # at: a fixed moment instead of a drawn one. ask_stop: a planned stop is ordered this long after the fault, negative: before it. For broken stop parts, which matter only then
     @property
     def layers(self): return len(self.faults)
 
@@ -42,7 +42,7 @@ class Case:
 def F(part, kind, value=0., spread=None, until=math.inf): return Fault('', 0., part, kind, value=value, until=until), spread
 
 
-ASK = .05; CH = Spread(0, 2, whole=True); HALF = Spread(.02, math.pi / PP, either=True)
+ASK = .05; MID = .015; CH = Spread(0, 2, whole=True); HALF = Spread(.02, math.pi / PP, either=True)
 FROZEN, IGNORES, STRONG, WEAK = F('drive', 'hang'), F('drive', 'stage_ignores_off'), F('drive', 'wrong_volts', 1., Spread(.5, 1., either=True)), F('drive', 'wrong_volts', .15, Spread(.05, .3, either=True))
 NO_GRIP, WATCHER, J_FROZEN = F('brake', 'no_grip'), F('board', 'processor_dead'), F('angle', 'freeze'); REFUSES, CLAMP, NEAR = F('supply', 'battery_refuses'), F('supply', 'clamp_dead'), F('neighbour', 'power', -600., Spread(-900., -300.), until=.15)
 _ = [
@@ -98,6 +98,8 @@ _ = [
     Case('weak wrong voltage, watcher dead', 'pairs', (WEAK, WATCHER)), Case('weak wrong voltage, joint angle sensor frozen', 'pairs', (WEAK, J_FROZEN)), Case('motor angle frozen, one current sensor dead', 'pairs', (F('drive', 'enc_freeze'), F('drive', 'phase_sensor_dead', 0., CH))),
     Case('motor angle slipped, joint angle sensor frozen', 'pairs', (F('drive', 'enc_jump', math.pi / 2 / PP, HALF), J_FROZEN)), Case('gear slips, joint angle sensor frozen', 'pairs', (F('drive', 'gear_slip', 8., Spread(4., 14.)), J_FROZEN)), Case('drive supply wire cut, brake weak', 'pairs', (F('drive', 'lead_cut'), F('brake', 'weak', .3, Spread(.2, .5)))),
     Case('neighbours brake, battery refuses, clamp dead', 'pairs', (NEAR, REFUSES, CLAMP), 'studies/package/supply.py dead clamp'),
+    *(Case(f'{n}, during a planned stop', 'during a stop', f, 'new here: a stop is already going on when it breaks', -MID) for n, f in (('drive program frozen', (FROZEN,)), ('program frozen at full voltage', (F('drive', 'hang_full', 1., Spread(1., 1., either=True)),)), ('strong wrong voltage', (STRONG,)), ('motor angle sensor frozen', (F('drive', 'enc_freeze'),)), ('battery lost', (F('supply', 'battery_lost'),)), ('stop board loses power', (F('board', 'power_lost'),)), ('clamp dead while neighbours brake', (CLAMP, NEAR)))),
 ]
 CASES = {c.name: c for c in _}
-FAULTS = {c.name: replace(c.faults[0][0], name=c.name, t=.75, note=c.source) for c in _ if c.layers == 1 and math.isnan(c.at)}      # single faults with a fixed moment, for run.py
+LEVEL0 = ('motor angle sensor frozen', 'motor angle sensor slipped', 'one current sensor stuck near its end', 'weak wrong voltage', 'strong wrong voltage', 'drive program frozen', 'drive main loop stuck', 'current limit lost and wild orders', 'robot computer silent', 'battery refuses while neighbours brake', 'brake weak', 'health wire stuck healthy', 'drive program frozen, during a planned stop')      # what level 0 can plant and is slow enough to be worth choosing: each of its faults once, and one supply fault, two broken stop parts, one fault within a stop
+FAULTS = {c.name: replace(c.faults[0][0], name=c.name, t=.75, note=c.source) for c in _ if c.layers == 1 and math.isnan(c.at) and not c.ask_stop < 0}      # single faults with a fixed moment, for run.py

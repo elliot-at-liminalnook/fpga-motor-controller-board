@@ -1,0 +1,834 @@
+{
+ "label": "PREDICTION FROM OUR SIMULATION. Level 1: vendor control source executed with our additions; motor, gear, brake, supply, boards and sensors are models with estimated numbers",
+ "made_utc": "2026-12-22 20:48:20",
+ "parts": {
+  "motor": "[doc] ODrive M8325s 100KV, $149, 840 g, 92 mm: docs.odriverobotics.com/v/latest/hardware/odrive-motors.html, read 2026-12-22: 24 mohm and 9.9 uH phase to neutral, 0.083 N.m/A peak, 20 pole pairs, 40 A still air, 60 A fan, 80 A for 3 s, thermistor NTC 10k 3435. Shop page as saved 2026-12-21 (data/raw/rep-cost): LCC40 version in stock, bare wire not",
+  "gear": "[doc] REV MAXPlanetary base kit REV-25-2109 + 3:1 REV-21-2101 + 5:1 REV-21-2103: $100, 0.581 kg; standing load 290 N.m held, 240 fails, output socket 250 (docs.revrobotics.com load ratings), read 2026-12-22. 8 mm keyed input, 1/2 inch hex output",
+  "brake": "[doc] mayr ROBA-servostop 8981 size 80, B.8981.EN pp. 15-18. [calc] 24.3 to 31.9 ms with the SMCJ58A clamp, studies/stopspec/circuits.json",
+  "force": "ATO-DYJN-103 flange, 100 N.m, $135 (studies/torquecell/sources.csv). The 50 N.m size has 75 N.m as its last limit, and a brake at +75 % puts 105 N.m on the gear",
+  "load": "[job] 17.28 N.m level, 0.18 kg m2, hand at 0.4 m: studies/package/sweep.py JOB heavy"
+ },
+ "made_by_hand": [
+  "a flanged 8 mm keyed shaft: the motor drives only through M3 screws on a 31 mm circle",
+  "a hub that carries the brake rotor on that shaft",
+  "the frame, and bearings for sideways load: the maker warns that it weakens the gear"
+ ],
+ "board_of_the_drive": "moteus_x1",
+ "stream": "selection",
+ "machines": [
+  100,
+  139
+ ],
+ "range": "5th to 95th percentile of the machines",
+ "predictions": {
+  "holding_current_a": {
+   "what": "mean current while holding 0.3 rad above level, A at the peak of a phase",
+   "low": 10.84,
+   "middle": 11.74,
+   "high": 12.94
+  },
+  "behind_plan_mm": {
+   "what": "furthest the hand is from its plan while lowering 1 rad in 0.4 s",
+   "low": 2.61,
+   "middle": 7.36,
+   "high": 12.73
+  },
+  "planned_stop_mm": {
+   "what": "hand movement after a planned stop at top speed (4.7 rad/s)",
+   "low": 57.8,
+   "middle": 64.97,
+   "high": 71.05
+  },
+  "frozen_noticed_ms": {
+   "what": "drive program frozen at top speed: until the brake coil is switched off",
+   "low": 0.15,
+   "middle": 0.2,
+   "high": 0.25
+  },
+  "frozen_grip_ms": {
+   "what": "the same: until the brake grips",
+   "low": 24.99,
+   "middle": 28.38,
+   "high": 31.75
+  },
+  "frozen_mm": {
+   "what": "the same: hand movement",
+   "low": 81.25,
+   "middle": 97.63,
+   "high": 114.2
+  },
+  "frozen_beyond_mm": {
+   "what": "the same: further than the planned stop",
+   "low": 23.58,
+   "middle": 31.71,
+   "high": 44.12
+  },
+  "silent_off_ms": {
+   "what": "robot computer falls silent at top speed: until the drive switches its outputs off",
+   "low": 18.5,
+   "middle": 18.5,
+   "high": 18.5
+  },
+  "silent_mm": {
+   "what": "the same: hand movement",
+   "low": 115.22,
+   "middle": 131.25,
+   "high": 147.66
+  },
+  "peak_v": {
+   "what": "highest branch voltage while lowering, with a supply that takes no current back and the clamp working",
+   "low": 40.42,
+   "middle": 40.79,
+   "high": 41.12
+  }
+ },
+ "wrong_if": "a reading of one well-built joint outside low..high. With ten readings, about one may fall outside by chance; two or more mean that an estimate or the model is wrong",
+ "weakest": "gear friction, play, stiffness, rotor inertia and the pull of the brake are estimates: measure them first and make a second prediction with a new name",
+ "stopped_for_nothing": [],
+ "inputs": {
+  "joint/__init__.py": "8ff4d233ca483daf",
+  "joint/cases/__init__.py": "3ff17e1d78ee1ec9",
+  "joint/cases/contract.py": "c3ef8db96b24d4fc",
+  "joint/cases/faults.py": "287ec7b3609a63c7",
+  "joint/cases/layers.py": "ae7071366547d4bc",
+  "joint/cases/level1.py": "5368b281931c1d36",
+  "joint/cases/more.cpp": "96616f7eb8eff85c",
+  "joint/cases/play.py": "aa784227c63234d1",
+  "joint/cases/scoring.py": "a137a827ff3c3f5c",
+  "joint/cases/work.py": "4502f02d62326ce4",
+  "joint/core.cpp": "a1d68eca41790d9d",
+  "joint/core.py": "6c0c3fa265b267e7",
+  "joint/drives.py": "b88411becb3cee3b",
+  "joint/host.py": "2ec95f39de7b6b56",
+  "joint/image/__init__.py": "e3b0c44298fc1c14",
+  "joint/image/build.py": "ebb75b62625bf8b3",
+  "joint/image/chip.py": "d3cde313fc49c7bb",
+  "joint/image/combined/joint.patch": "bc70aa1fe74298e0",
+  "joint/image/contract.py": "d8b5f40d8690a9df",
+  "joint/image/hot.py": "a731050cf2f21510",
+  "joint/image/joint.rs": "70e4bdfb66e02bb2",
+  "joint/image/level1.py": "0adf97567e80fe53",
+  "joint/image/levels.py": "78efdc99b07c14a4",
+  "joint/image/motor.rs": "57ba4f299be65a09",
+  "joint/image/patches/0007-room-for-a-hot-winding.patch": "fb2f89c1ff67761e",
+  "joint/image/prepare.py": "1802cdbb21512c7e",
+  "joint/image/settings.py": "ed5cdf819ddc562f",
+  "joint/image/shim/doors.h": "dbbb960a1639678e",
+  "joint/image/shim/pins.h": "bfe0f65f51203900",
+  "joint/image/shim/wires.h": "56475571069e9397",
+  "joint/image/short.py": "a19913ef49f76112",
+  "joint/image/timing.py": "af79a137551c78e3",
+  "joint/image/timing.rs": "4d1eae3039744968",
+  "joint/load.py": "4aaa01d7fd9d97f2",
+  "joint/native.py": "31cd38627ada5b6a",
+  "joint/outside/__init__.py": "03dab380a38d98f3",
+  "joint/outside/boards.py": "d54ff6d7383b0028",
+  "joint/outside/brake.py": "ed016ace9b9d0d5a",
+  "joint/outside/contract.py": "627299fc79eb6ca5",
+  "joint/outside/data.py": "a8e0afb99b47e20c",
+  "joint/outside/native.py": "d7934d66ef318979",
+  "joint/outside/part.c": "15385353163168a1",
+  "joint/outside/sensors.py": "61e623afca655767",
+  "joint/outside/supply.py": "52ce82108081a08d",
+  "joint/outside/tune.py": "0d11e58568ecf329",
+  "joint/parts.py": "41e783d510aecad5",
+  "joint/recorder.py": "c13e738619e44943",
+  "openstack/twin/twin.cpp": "d27983ab806fff8b",
+  "openstack/twin/joint.hpp": "28d3038e63c4b7ec",
+  "studies/capstone/joint.hpp": "ff4f1a77430c750e",
+  "bench/plant.hpp": "1a588228b2f9c431",
+  "bench/json.hpp": "5e3d377b0cd33913",
+  "bench/bm_api.h": "26a5013f4257c730",
+  "bench/bm_ext.h": "d51c3213e18b99d2",
+  "studies/watcher/watcher.c": "7317366a8aa4d907",
+  "studies/watcher/watcher.h": "8505e57fcfc24b36",
+  "studies/stopspec/walk.py": "3daab0eea2eecb1f",
+  "studies/stopspec/limits.json": "355ee5dcd6c67dfe",
+  "studies/weakout/results/limits.json": "a17fcfb5e43d0208",
+  "build/joint/image/joint_x1.so": "d9c99a88b2a876da",
+  "build/joint/image/joint.elf": "eb0a278feec8be35"
+ },
+ "rows": [
+  {
+   "machine": 100,
+   "stopped_for_nothing": [
+    false,
+    false
+   ],
+   "holding_current_a": 10.84744444422688,
+   "behind_plan_mm": 9.458341008583693,
+   "planned_stop_mm": 68.57726917409899,
+   "frozen_noticed_ms": 0.200000000000089,
+   "frozen_grip_ms": 29.750000000000053,
+   "frozen_mm": 99.53396023675029,
+   "frozen_beyond_mm": 30.95669106265132,
+   "silent_off_ms": 18.50000000000007,
+   "silent_mm": 133.7653779457989,
+   "peak_v": 40.51996765397403
+  },
+  {
+   "machine": 101,
+   "stopped_for_nothing": [
+    false,
+    false
+   ],
+   "holding_current_a": 13.019388636119356,
+   "behind_plan_mm": 11.415883818383987,
+   "planned_stop_mm": 68.88686925416204,
+   "frozen_noticed_ms": 0.2500000000000835,
+   "frozen_grip_ms": 26.75000000000005,
+   "frozen_mm": 108.23155117605212,
+   "frozen_beyond_mm": 39.34468192189009,
+   "silent_off_ms": 18.50000000000007,
+   "silent_mm": 142.06678417396031,
+   "peak_v": 40.58604404612475
+  },
+  {
+   "machine": 102,
+   "stopped_for_nothing": [
+    false,
+    false
+   ],
+   "holding_current_a": 12.748873679858375,
+   "behind_plan_mm": 11.22723282604774,
+   "planned_stop_mm": 64.8215409768346,
+   "frozen_noticed_ms": 0.2500000000000835,
+   "frozen_grip_ms": 26.00000000000002,
+   "frozen_mm": 95.05772984092697,
+   "frozen_beyond_mm": 30.236188864092362,
+   "silent_off_ms": 18.50000000000007,
+   "silent_mm": 129.1074512970127,
+   "peak_v": 41.11621939711717
+  },
+  {
+   "machine": 103,
+   "stopped_for_nothing": [
+    false,
+    false
+   ],
+   "holding_current_a": 11.559340778791926,
+   "behind_plan_mm": 6.147812886461734,
+   "planned_stop_mm": 64.01245223584921,
+   "frozen_noticed_ms": 0.14999999999998348,
+   "frozen_grip_ms": 25.500000000000078,
+   "frozen_mm": 93.99324203367425,
+   "frozen_beyond_mm": 29.980789797825047,
+   "silent_off_ms": 18.50000000000007,
+   "silent_mm": 127.96411314174796,
+   "peak_v": 40.566162011993576
+  },
+  {
+   "machine": 104,
+   "stopped_for_nothing": [
+    false,
+    false
+   ],
+   "holding_current_a": 11.221303384355283,
+   "behind_plan_mm": 5.6149990972041985,
+   "planned_stop_mm": 57.8011396214421,
+   "frozen_noticed_ms": 0.200000000000089,
+   "frozen_grip_ms": 25.00000000000002,
+   "frozen_mm": 79.90636585453996,
+   "frozen_beyond_mm": 22.105226233097863,
+   "silent_off_ms": 18.50000000000007,
+   "silent_mm": 113.93573822263095,
+   "peak_v": 40.89715577617723
+  },
+  {
+   "machine": 105,
+   "stopped_for_nothing": [
+    false,
+    false
+   ],
+   "holding_current_a": 12.868138621891383,
+   "behind_plan_mm": 6.043492068052125,
+   "planned_stop_mm": 64.82551768340909,
+   "frozen_noticed_ms": 0.2500000000000835,
+   "frozen_grip_ms": 30.750000000000057,
+   "frozen_mm": 104.5517732899758,
+   "frozen_beyond_mm": 39.72625560656672,
+   "silent_off_ms": 18.50000000000007,
+   "silent_mm": 138.21948466009513,
+   "peak_v": 40.62439057000108
+  },
+  {
+   "machine": 106,
+   "stopped_for_nothing": [
+    false,
+    false
+   ],
+   "holding_current_a": 12.46518844869258,
+   "behind_plan_mm": 5.643808542516648,
+   "planned_stop_mm": 66.61612046664335,
+   "frozen_noticed_ms": 0.2500000000000835,
+   "frozen_grip_ms": 31.750000000000057,
+   "frozen_mm": 118.1895646444907,
+   "frozen_beyond_mm": 51.57344417784735,
+   "silent_off_ms": 18.50000000000007,
+   "silent_mm": 151.13784475885726,
+   "peak_v": 41.10754116511296
+  },
+  {
+   "machine": 107,
+   "stopped_for_nothing": [
+    false,
+    false
+   ],
+   "holding_current_a": 11.500334308321902,
+   "behind_plan_mm": 11.640281185175883,
+   "planned_stop_mm": 70.02466676345895,
+   "frozen_noticed_ms": 0.200000000000089,
+   "frozen_grip_ms": 29.25,
+   "frozen_mm": 100.92676274442513,
+   "frozen_beyond_mm": 30.90209598096618,
+   "silent_off_ms": 18.50000000000007,
+   "silent_mm": 135.23138186076633,
+   "peak_v": 40.93477404704685
+  },
+  {
+   "machine": 108,
+   "stopped_for_nothing": [
+    false,
+    false
+   ],
+   "holding_current_a": 12.411355322859142,
+   "behind_plan_mm": 13.081735597641387,
+   "planned_stop_mm": 72.65747136093539,
+   "frozen_noticed_ms": 0.2500000000000835,
+   "frozen_grip_ms": 29.750000000000053,
+   "frozen_mm": 111.26436342402599,
+   "frozen_beyond_mm": 38.606892063090605,
+   "silent_off_ms": 18.50000000000007,
+   "silent_mm": 145.47614342403057,
+   "peak_v": 41.108696873801485
+  },
+  {
+   "machine": 109,
+   "stopped_for_nothing": [
+    false,
+    false
+   ],
+   "holding_current_a": 11.708737172515503,
+   "behind_plan_mm": 9.980498900758938,
+   "planned_stop_mm": 66.38347962672762,
+   "frozen_noticed_ms": 0.14999999999998348,
+   "frozen_grip_ms": 27.500000000000078,
+   "frozen_mm": 105.23126383944523,
+   "frozen_beyond_mm": 38.847784212717606,
+   "silent_off_ms": 18.50000000000007,
+   "silent_mm": 138.98684998203169,
+   "peak_v": 40.88177968645456
+  },
+  {
+   "machine": 110,
+   "stopped_for_nothing": [
+    false,
+    false
+   ],
+   "holding_current_a": 11.084220602425765,
+   "behind_plan_mm": 10.352286004988365,
+   "planned_stop_mm": 67.60686971223127,
+   "frozen_noticed_ms": 0.2500000000000835,
+   "frozen_grip_ms": 26.75000000000005,
+   "frozen_mm": 96.92772782294713,
+   "frozen_beyond_mm": 29.320858110715864,
+   "silent_off_ms": 18.50000000000007,
+   "silent_mm": 131.154919843218,
+   "peak_v": 40.482477924090986
+  },
+  {
+   "machine": 111,
+   "stopped_for_nothing": [
+    false,
+    false
+   ],
+   "holding_current_a": 12.696599530280674,
+   "behind_plan_mm": 9.447237967051114,
+   "planned_stop_mm": 67.25881853084209,
+   "frozen_noticed_ms": 0.200000000000089,
+   "frozen_grip_ms": 31.750000000000057,
+   "frozen_mm": 110.32583471852419,
+   "frozen_beyond_mm": 43.06701618768209,
+   "silent_off_ms": 18.50000000000007,
+   "silent_mm": 143.9340373591918,
+   "peak_v": 40.781589529437326
+  },
+  {
+   "machine": 112,
+   "stopped_for_nothing": [
+    false,
+    false
+   ],
+   "holding_current_a": 12.746381951637666,
+   "behind_plan_mm": 10.691061575506634,
+   "planned_stop_mm": 69.45254358537825,
+   "frozen_noticed_ms": 0.200000000000089,
+   "frozen_grip_ms": 30.750000000000057,
+   "frozen_mm": 113.36674363555889,
+   "frozen_beyond_mm": 43.91420005018066,
+   "silent_off_ms": 18.50000000000007,
+   "silent_mm": 147.05860819308165,
+   "peak_v": 40.80280188988601
+  },
+  {
+   "machine": 113,
+   "stopped_for_nothing": [
+    false,
+    false
+   ],
+   "holding_current_a": 12.147510508501455,
+   "behind_plan_mm": 5.575248603585581,
+   "planned_stop_mm": 62.09827939837197,
+   "frozen_noticed_ms": 0.200000000000089,
+   "frozen_grip_ms": 29.50000000000008,
+   "frozen_mm": 93.3840035503946,
+   "frozen_beyond_mm": 31.28572415202263,
+   "silent_off_ms": 18.50000000000007,
+   "silent_mm": 127.20415246213066,
+   "peak_v": 40.658594522144064
+  },
+  {
+   "machine": 114,
+   "stopped_for_nothing": [
+    false,
+    false
+   ],
+   "holding_current_a": 12.138719063849601,
+   "behind_plan_mm": 9.787073775768707,
+   "planned_stop_mm": 66.68056097207213,
+   "frozen_noticed_ms": 0.200000000000089,
+   "frozen_grip_ms": 28.50000000000008,
+   "frozen_mm": 98.19542257710543,
+   "frozen_beyond_mm": 31.514861605033285,
+   "silent_off_ms": 18.50000000000007,
+   "silent_mm": 132.32318635210194,
+   "peak_v": 40.41642136308496
+  },
+  {
+   "machine": 115,
+   "stopped_for_nothing": [
+    false,
+    false
+   ],
+   "holding_current_a": 11.233636358847987,
+   "behind_plan_mm": 4.512085125887566,
+   "planned_stop_mm": 59.77344594084525,
+   "frozen_noticed_ms": 0.200000000000089,
+   "frozen_grip_ms": 27.249999999999996,
+   "frozen_mm": 86.46034132154038,
+   "frozen_beyond_mm": 26.68689538069513,
+   "silent_off_ms": 18.50000000000007,
+   "silent_mm": 120.4380915588651,
+   "peak_v": 40.95339366723861
+  },
+  {
+   "machine": 116,
+   "stopped_for_nothing": [
+    false,
+    false
+   ],
+   "holding_current_a": 12.934684479870906,
+   "behind_plan_mm": 10.623466109059132,
+   "planned_stop_mm": 65.1404066070549,
+   "frozen_noticed_ms": 0.2500000000000835,
+   "frozen_grip_ms": 27.750000000000053,
+   "frozen_mm": 100.41040926905443,
+   "frozen_beyond_mm": 35.27000266199951,
+   "silent_off_ms": 18.50000000000007,
+   "silent_mm": 134.37728719195994,
+   "peak_v": 40.87068469730841
+  },
+  {
+   "machine": 117,
+   "stopped_for_nothing": [
+    false,
+    false
+   ],
+   "holding_current_a": 11.224400616048587,
+   "behind_plan_mm": 0.7852206220300362,
+   "planned_stop_mm": 59.481363746846704,
+   "frozen_noticed_ms": 0.14999999999998348,
+   "frozen_grip_ms": 30.00000000000003,
+   "frozen_mm": 88.25411809448491,
+   "frozen_beyond_mm": 28.77275434763821,
+   "silent_off_ms": 18.50000000000007,
+   "silent_mm": 122.01953356723618,
+   "peak_v": 40.92645646394357
+  },
+  {
+   "machine": 118,
+   "stopped_for_nothing": [
+    false,
+    false
+   ],
+   "holding_current_a": 12.443871784401194,
+   "behind_plan_mm": 7.241744764942926,
+   "planned_stop_mm": 66.12690987259046,
+   "frozen_noticed_ms": 0.200000000000089,
+   "frozen_grip_ms": 28.750000000000053,
+   "frozen_mm": 114.14234631689189,
+   "frozen_beyond_mm": 48.015436444301415,
+   "silent_off_ms": 18.50000000000007,
+   "silent_mm": 147.58037095990483,
+   "peak_v": 41.051101189792895
+  },
+  {
+   "machine": 119,
+   "stopped_for_nothing": [
+    false,
+    false
+   ],
+   "holding_current_a": 10.735533383655433,
+   "behind_plan_mm": 3.0188357010374034,
+   "planned_stop_mm": 65.12167890542439,
+   "frozen_noticed_ms": 0.2500000000000835,
+   "frozen_grip_ms": 31.750000000000057,
+   "frozen_mm": 102.16496937539985,
+   "frozen_beyond_mm": 37.04329046997547,
+   "silent_off_ms": 18.50000000000007,
+   "silent_mm": 135.91925888695593,
+   "peak_v": 40.5577104863474
+  },
+  {
+   "machine": 120,
+   "stopped_for_nothing": [
+    false,
+    false
+   ],
+   "holding_current_a": 11.9884426116891,
+   "behind_plan_mm": 6.955843119929006,
+   "planned_stop_mm": 60.45754583244833,
+   "frozen_noticed_ms": 0.2500000000000835,
+   "frozen_grip_ms": 29.25,
+   "frozen_mm": 97.70391290388787,
+   "frozen_beyond_mm": 37.246367071439536,
+   "silent_off_ms": 18.50000000000007,
+   "silent_mm": 131.1039924957769,
+   "peak_v": 40.84135126435971
+  },
+  {
+   "machine": 121,
+   "stopped_for_nothing": [
+    false,
+    false
+   ],
+   "holding_current_a": 11.256063141479698,
+   "behind_plan_mm": 2.417799751248606,
+   "planned_stop_mm": 62.265922589685196,
+   "frozen_noticed_ms": 0.200000000000089,
+   "frozen_grip_ms": 31.750000000000057,
+   "frozen_mm": 95.55725488223689,
+   "frozen_beyond_mm": 33.2913322925517,
+   "silent_off_ms": 18.50000000000007,
+   "silent_mm": 129.313173985841,
+   "peak_v": 40.90732466042672
+  },
+  {
+   "machine": 122,
+   "stopped_for_nothing": [
+    false,
+    false
+   ],
+   "holding_current_a": 12.160645537424408,
+   "behind_plan_mm": 7.709391710901814,
+   "planned_stop_mm": 64.14812085765494,
+   "frozen_noticed_ms": 0.14999999999998348,
+   "frozen_grip_ms": 25.500000000000078,
+   "frozen_mm": 97.55266035614663,
+   "frozen_beyond_mm": 33.404539498491694,
+   "silent_off_ms": 18.50000000000007,
+   "silent_mm": 131.34136584078172,
+   "peak_v": 40.91386811302193
+  },
+  {
+   "machine": 123,
+   "stopped_for_nothing": [
+    false,
+    false
+   ],
+   "holding_current_a": 12.640999987246019,
+   "behind_plan_mm": 12.716148413809304,
+   "planned_stop_mm": 69.65269549353943,
+   "frozen_noticed_ms": 0.2500000000000835,
+   "frozen_grip_ms": 27.500000000000078,
+   "frozen_mm": 101.39977782420306,
+   "frozen_beyond_mm": 31.747082330663634,
+   "silent_off_ms": 18.50000000000007,
+   "silent_mm": 135.7950059781593,
+   "peak_v": 40.734782954742336
+  },
+  {
+   "machine": 124,
+   "stopped_for_nothing": [
+    false,
+    false
+   ],
+   "holding_current_a": 12.47364577490071,
+   "behind_plan_mm": 8.483616961992313,
+   "planned_stop_mm": 63.65119646559441,
+   "frozen_noticed_ms": 0.14999999999998348,
+   "frozen_grip_ms": 28.249999999999996,
+   "frozen_mm": 94.75520070115343,
+   "frozen_beyond_mm": 31.104004235559024,
+   "silent_off_ms": 18.50000000000007,
+   "silent_mm": 128.63841011261684,
+   "peak_v": 41.0244958878678
+  },
+  {
+   "machine": 125,
+   "stopped_for_nothing": [
+    false,
+    false
+   ],
+   "holding_current_a": 11.219378713870288,
+   "behind_plan_mm": 6.248596757346436,
+   "planned_stop_mm": 57.67855209522218,
+   "frozen_noticed_ms": 0.2500000000000835,
+   "frozen_grip_ms": 25.500000000000078,
+   "frozen_mm": 81.29495474471878,
+   "frozen_beyond_mm": 23.616402649496592,
+   "silent_off_ms": 18.50000000000007,
+   "silent_mm": 115.26346418037545,
+   "peak_v": 41.16990607036596
+  },
+  {
+   "machine": 126,
+   "stopped_for_nothing": [
+    false,
+    false
+   ],
+   "holding_current_a": 11.15393591203284,
+   "behind_plan_mm": 5.3276179042794025,
+   "planned_stop_mm": 60.42984880906461,
+   "frozen_noticed_ms": 0.2500000000000835,
+   "frozen_grip_ms": 24.75000000000005,
+   "frozen_mm": 85.73421732314296,
+   "frozen_beyond_mm": 25.304368514078345,
+   "silent_off_ms": 18.50000000000007,
+   "silent_mm": 119.71002784033236,
+   "peak_v": 40.4317197906222
+  },
+  {
+   "machine": 127,
+   "stopped_for_nothing": [
+    false,
+    false
+   ],
+   "holding_current_a": 11.073985266930695,
+   "behind_plan_mm": 2.6190057407707856,
+   "planned_stop_mm": 61.586849705777624,
+   "frozen_noticed_ms": 0.200000000000089,
+   "frozen_grip_ms": 27.500000000000078,
+   "frozen_mm": 92.4883357699624,
+   "frozen_beyond_mm": 30.90148606418478,
+   "silent_off_ms": 18.50000000000007,
+   "silent_mm": 126.15443603832266,
+   "peak_v": 40.526660891134945
+  },
+  {
+   "machine": 128,
+   "stopped_for_nothing": [
+    false,
+    false
+   ],
+   "holding_current_a": 11.251763289064366,
+   "behind_plan_mm": 4.04139216277068,
+   "planned_stop_mm": 62.72903230325534,
+   "frozen_noticed_ms": 0.200000000000089,
+   "frozen_grip_ms": 31.25,
+   "frozen_mm": 97.8240121248977,
+   "frozen_beyond_mm": 35.09497982164237,
+   "silent_off_ms": 18.50000000000007,
+   "silent_mm": 131.36956281456148,
+   "peak_v": 41.021565569814165
+  },
+  {
+   "machine": 129,
+   "stopped_for_nothing": [
+    false,
+    false
+   ],
+   "holding_current_a": 11.162882751437273,
+   "behind_plan_mm": 3.894993691062254,
+   "planned_stop_mm": 58.91109646889122,
+   "frozen_noticed_ms": 0.200000000000089,
+   "frozen_grip_ms": 25.500000000000078,
+   "frozen_mm": 84.94883833961862,
+   "frozen_beyond_mm": 26.037741870727395,
+   "silent_off_ms": 18.50000000000007,
+   "silent_mm": 118.69146328773897,
+   "peak_v": 41.106058495510005
+  },
+  {
+   "machine": 130,
+   "stopped_for_nothing": [
+    false,
+    false
+   ],
+   "holding_current_a": 10.941171639333357,
+   "behind_plan_mm": 3.1648573499550414,
+   "planned_stop_mm": 60.02478087955957,
+   "frozen_noticed_ms": 0.2500000000000835,
+   "frozen_grip_ms": 26.75000000000005,
+   "frozen_mm": 86.61164341580218,
+   "frozen_beyond_mm": 26.586862536242606,
+   "silent_off_ms": 18.50000000000007,
+   "silent_mm": 120.58486319220556,
+   "peak_v": 40.7190313143047
+  },
+  {
+   "machine": 131,
+   "stopped_for_nothing": [
+    false,
+    false
+   ],
+   "holding_current_a": 12.857457743829752,
+   "behind_plan_mm": 7.483867434997538,
+   "planned_stop_mm": 65.32823839613286,
+   "frozen_noticed_ms": 0.200000000000089,
+   "frozen_grip_ms": 29.750000000000053,
+   "frozen_mm": 102.79258626459776,
+   "frozen_beyond_mm": 37.46434786846491,
+   "silent_off_ms": 18.50000000000007,
+   "silent_mm": 136.63764601483942,
+   "peak_v": 40.65989981226371
+  },
+  {
+   "machine": 132,
+   "stopped_for_nothing": [
+    false,
+    false
+   ],
+   "holding_current_a": 11.763904744259566,
+   "behind_plan_mm": 3.3151369125039576,
+   "planned_stop_mm": 62.7937313927194,
+   "frozen_noticed_ms": 0.200000000000089,
+   "frozen_grip_ms": 29.50000000000008,
+   "frozen_mm": 96.36151677038896,
+   "frozen_beyond_mm": 33.56778537766956,
+   "silent_off_ms": 18.50000000000007,
+   "silent_mm": 130.18300844356745,
+   "peak_v": 40.85943837035916
+  },
+  {
+   "machine": 133,
+   "stopped_for_nothing": [
+    false,
+    false
+   ],
+   "holding_current_a": 12.32609547867223,
+   "behind_plan_mm": 8.516987207490567,
+   "planned_stop_mm": 68.59641564607453,
+   "frozen_noticed_ms": 0.200000000000089,
+   "frozen_grip_ms": 31.750000000000057,
+   "frozen_mm": 108.83456570768912,
+   "frozen_beyond_mm": 40.23815006161458,
+   "silent_off_ms": 18.50000000000007,
+   "silent_mm": 142.75640364235952,
+   "peak_v": 40.54471258935301
+  },
+  {
+   "machine": 134,
+   "stopped_for_nothing": [
+    false,
+    false
+   ],
+   "holding_current_a": 10.92688962532805,
+   "behind_plan_mm": 8.11972303638342,
+   "planned_stop_mm": 70.9641060974314,
+   "frozen_noticed_ms": 0.2500000000000835,
+   "frozen_grip_ms": 30.50000000000008,
+   "frozen_mm": 111.6819268344323,
+   "frozen_beyond_mm": 40.7178207370009,
+   "silent_off_ms": 18.50000000000007,
+   "silent_mm": 145.59080469417586,
+   "peak_v": 40.421318035072616
+  },
+  {
+   "machine": 135,
+   "stopped_for_nothing": [
+    false,
+    false
+   ],
+   "holding_current_a": 11.799178069803839,
+   "behind_plan_mm": 7.9455361055616125,
+   "planned_stop_mm": 65.41178525503915,
+   "frozen_noticed_ms": 0.200000000000089,
+   "frozen_grip_ms": 28.50000000000008,
+   "frozen_mm": 97.09252954194262,
+   "frozen_beyond_mm": 31.680744286903483,
+   "silent_off_ms": 18.50000000000007,
+   "silent_mm": 131.1683724101323,
+   "peak_v": 40.768236101890345
+  },
+  {
+   "machine": 136,
+   "stopped_for_nothing": [
+    false,
+    false
+   ],
+   "holding_current_a": 10.727262458917686,
+   "behind_plan_mm": 5.163401858776195,
+   "planned_stop_mm": 62.22569817854915,
+   "frozen_noticed_ms": 0.200000000000089,
+   "frozen_grip_ms": 28.249999999999996,
+   "frozen_mm": 91.75820731785443,
+   "frozen_beyond_mm": 29.532509139305287,
+   "silent_off_ms": 18.50000000000007,
+   "silent_mm": 125.5167956481789,
+   "peak_v": 40.411256921788386
+  },
+  {
+   "machine": 137,
+   "stopped_for_nothing": [
+    false,
+    false
+   ],
+   "holding_current_a": 10.932210469497681,
+   "behind_plan_mm": 4.908638072638172,
+   "planned_stop_mm": 57.495515841961975,
+   "frozen_noticed_ms": 0.14999999999998348,
+   "frozen_grip_ms": 24.75000000000005,
+   "frozen_mm": 80.39287888411201,
+   "frozen_beyond_mm": 22.897363042150033,
+   "silent_off_ms": 18.50000000000007,
+   "silent_mm": 114.35623569965716,
+   "peak_v": 40.42354893977657
+  },
+  {
+   "machine": 138,
+   "stopped_for_nothing": [
+    false,
+    false
+   ],
+   "holding_current_a": 11.387413448372584,
+   "behind_plan_mm": 11.430051640878048,
+   "planned_stop_mm": 66.01515821150076,
+   "frozen_noticed_ms": 0.200000000000089,
+   "frozen_grip_ms": 25.75000000000005,
+   "frozen_mm": 95.53009392324489,
+   "frozen_beyond_mm": 29.51493571174414,
+   "silent_off_ms": 18.50000000000007,
+   "silent_mm": 129.56792874389197,
+   "peak_v": 40.419400950678735
+  },
+  {
+   "machine": 139,
+   "stopped_for_nothing": [
+    false,
+    false
+   ],
+   "holding_current_a": 14.716132924325725,
+   "behind_plan_mm": 18.562765986211758,
+   "planned_stop_mm": 73.41772015938592,
+   "frozen_noticed_ms": 0.200000000000089,
+   "frozen_grip_ms": 27.000000000000025,
+   "frozen_mm": 115.224105802119,
+   "frozen_beyond_mm": 41.80638564273307,
+   "silent_off_ms": 18.50000000000007,
+   "silent_mm": 149.22261751845932,
+   "peak_v": 41.13789110420079
+  }
+ ],
+ "checksum": "175229a7ca4cdf613bda7c0e346541d7b2a0e85a1498f7a03a4a25eb3e48d2c4"
+}

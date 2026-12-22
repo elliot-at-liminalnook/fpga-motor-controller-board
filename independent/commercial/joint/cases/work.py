@@ -13,9 +13,11 @@ J = lambda name, q0, *moves, end, push=(): Job(name, [q0], [list(moves)], end, p
 JOBS = {'lower': J('lower', .5, (T0, .4, -.5), end=1.15), 'raise': J('raise', -.5, (T0, .4, .5), end=1.15), 'short': J('short', .1, (.12, .15, 0.), end=.3),      # 1 rad in 0.4 s: 4.7 rad/s at the peak
         'hold': J('hold', .3, end=.9), 'hold hanging': J('hold hanging', -1.4, end=.9), 'creep down': J('creep down', .2, (T0, .6, .1), end=1.25), 'fast down': J('fast down', .5, (T0, .3, -.5), end=1.05), 'fast up': J('fast up', -.5, (T0, .3, .5), end=1.05),
         'there and back': J('there and back', .3, (T0, .3, -.3), (.9, .3, .3), end=1.3), 'start and stop': J('start and stop', .3, (T0, .12, .2), (.72, .12, .1), (.89, .12, .2), (1.06, .12, .3), end=1.25),
-        'full effort': J('full effort', -.5, (T0, .25, .5), end=1., push=bump(T0, .2, -20.)),                                # as fast as the drive's own acceleration limit allows (100 rad/s2, outside/data.py) while something pushes back. By hand 50 to 60 N.m, over 40 of the 60 A
+        'hard work': J('hard work', -.5, (T0, .3, .5), end=1.05, push=bump(T0, .25, -10.)),                                   # fast up while something pushes back with 25 N. By hand 38 of the 60 A, friction left out
+        'overload': J('overload', -.5, (T0, .25, .5), end=1., push=bump(T0, .2, -20.)),                                      # MORE THAN THE DRIVE CAN DO, see OVER
         'person pushes down': J('person pushes down', .2, end=1.15, push=bump(.6, .3, -20.)), 'person lifts': J('person lifts', .2, end=1.15, push=bump(.6, .3, 20.)), 'lower onto a table': J('lower onto a table', .4, (T0, .4, 0.), end=1.15, push=hit(.85, 12.)), 'knock while lifting': J('knock while lifting', -.4, (T0, .4, .4), end=1.15, push=hit(.72, -15., stay=.03))}
-WORK = [n for n in JOBS if n != 'short']                           # what faults and false stops are drawn over
+OVER = ('overload',)                                               # was 'full effort' in the healthy list until the first joined run: the current sat at its 60 A limit and the hand fell 42 to 64 mm behind its plan on all 6 machines looked at, with the board's motion limits wide open. A stop there is right, so it is played and shown, but not counted as a false stop
+WORK = [n for n in JOBS if n != 'short' and n not in OVER]          # what faults and false stops are drawn over
 
 
 def _heat(m, c, fric):

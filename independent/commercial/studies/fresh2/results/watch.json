@@ -1,0 +1,50 @@
+{
+ "command": "python3 -B -m independent.commercial.studies.fresh2.watch --save",
+ "label": "maker's control source with our repairs executed; everything around it our simulation; one nominal machine",
+ "drive": "the maker's control source with our repaired additions executed on this computer, the same files as the chip image; 200 us guard, reset lead, motor, bridge and gear: our model",
+ "fault": "drive program frozen",
+ "job": "lower",
+ "at_s": 0.75,
+ "frozen": {
+  "past_plan_mm": 0.0,
+  "moved_mm": 101.689,
+  "held": true,
+  "noticed_ms": 0.2,
+  "by": "health wire quiet: brake",
+  "peak_v": 37.83,
+  "peak_a": 15.733,
+  "push_ended_ms": 0.25,
+  "brake_grips_ms": 28.25,
+  "beyond_healthy_mm": 38.514
+ },
+ "planned_stop": {
+  "past_plan_mm": 0.0,
+  "moved_mm": 63.175,
+  "held": true,
+  "noticed_ms": 0.0,
+  "by": "planned stop: brake",
+  "peak_v": 37.845,
+  "peak_a": 29.936,
+  "push_ended_ms": 45.25,
+  "brake_grips_ms": 28.25
+ },
+ "events": [
+  [
+   0.2,
+   "health wire quiet: brake"
+  ],
+  [
+   3.5,
+   "drive has gone quiet or reports a fault"
+  ],
+  [
+   3.5,
+   "reset"
+  ],
+  [
+   12.5,
+   "supply cut"
+  ]
+ ],
+ "by_hand_mm": 102.7
+}

@@ -62,10 +62,10 @@ class FaultyHost(Faults, drives.HostDrive):
         finally: drives.CHECKED = old
 
 
-def host(m): return FaultyHost(m['joint'], seed=m['seed'])
+def host(m): return FaultyHost(dict(m['joint'], conf={**CHECK, **m['joint']['conf']}), seed=m['seed'])
 
 
-def image(m):
+def image(m, **k):
     """The drive of the joint: every patch switched on, as ../image/settings.py says."""
     from ..image import level1 as I
-    return type('FaultyImage', (Faults, I.ImageDrive), {})(m['joint'], seed=m['seed'])
+    return type('FaultyImage', (Faults, I.ImageDrive), {})(m['joint'], seed=m['seed'], **k)

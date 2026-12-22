@@ -1,0 +1,55 @@
+"""The tables of topics/BENCHDAY.md, made from the stored result. SPDX-License-Identifier: MIT
+
+    python3 -B -m independent.commercial.studies.benchday.report            puts them between the marks in the page. tests/test_benchday.py compares page and result"""
+import json, re
+from pathlib import Path
+from . import steps
+HERE = Path(__file__).resolve().parent; PAGE = HERE.parents[3] / 'docs/independent-commercial/topics/BENCHDAY.md'
+WORDS = dict(r_ohm='Winding resistance', kt='Torque per ampere', rotor_j='Rotor inertia', f0='Fixed gear friction', f1='Friction that grows with load', play='Play', stiffness='Gear stiffness', arm_nm='Arm weight torque', arm_j='Arm inertia', brake_ms='Brake delay', ratio='Gear ratio', beta='Flange against motor torque')
+READ = dict(holding_current_a='Holding current, A', behind_plan_mm='Furthest behind the plan, mm', planned_stop_mm='Planned stop, mm', silent_off_ms='Silent computer: drive lets go, ms', silent_mm='Silent computer: hand moves, mm', peak_v='Highest voltage, V')
+load = lambda s: json.loads((HERE / f'results/{s}.json').read_text()); pc = lambda x: f'{100 * x:.1f} %'
+
+
+def kinds(r):
+    k = r['summary']['kinds']; H = ['right refusal', 'stopped, wrong suspect', 'cannot tell', 'silent']; out = ['| Hidden trouble | Machines | Stopped, right suspect named | Stopped, wrong suspect | "Cannot tell" | Passed: missed |', '|---|---:|---:|---:|---:|---:|']
+    for n in sorted(k): out += [f"| {n.capitalize()} | {sum(k[n].values())} | " + ' | '.join(str(k[n].get(h, 0)) for h in H) + ' |'] if n != 'healthy' else []
+    h = k.get('healthy', {}); return '\n'.join(out + ['', f"**Healthy machines: {sum(h.values())}.** Passed {h.get('right pass', 0)}, \"cannot tell\" {h.get('cannot tell', 0)}, stopped for nothing {h.get('needless stop', 0)}."])
+
+
+def values(r):
+    out = ['| Value | Machines | Middle error | Worst error | Typical stated range | Truth outside the range |', '|---|---:|---:|---:|---:|---:|']; v = r['summary']['values']
+    for k, w in WORDS.items():
+        if k in v: x = v[k]; out.append(f"| {w} | {x['stated']} | {pc(x['middle_error'])} | {pc(x['worst_error'])} | ±{pc(x['middle_range'])} | {x['wrong']} |")
+    return '\n'.join(out)
+
+
+def locked(r):
+    p = json.loads((HERE.parents[1] / 'joint/predictions/first-heavy-joint.json').read_text())['predictions']; ok = [x for x in r['rows'] if x['kind'] == 'healthy' and x['locked']]; out = [f'| Reading | Locked range | Inside, of {len(ok)} healthy joints |', '|---|---:|---:|']
+    for k, w in READ.items(): n = [x['locked'][k][1] for x in ok if k in x['locked']]; out.append(f"| {w} | {p[k]['low']:g} to {p[k]['high']:g} | {n.count('inside')} |")
+    return '\n'.join(out)
+
+
+def plan(r=None):
+    out = ['| | Step | Moves? | Must have passed | Shows |', '|---:|---|---|---|---|']
+    for n, s in enumerate(steps.LIST): out.append(f"| {n} | {s.title} | {'**yes**' if s.moves else 'no'} | {', '.join(str([x.id for x in steps.LIST].index(i)) for i in s.needs) or '-'} | {s.shows} |")
+    return '\n'.join(out)
+
+
+def marks(r=None):
+    M = json.loads((HERE / 'marks.json').read_text())['pass']; out = ['| Part | Passes at | Because |', '|---|---|---|']
+    for k, m in M.items(): out.append(f"| {WORDS.get(k, 'Brake torque')} | " + (f"at least {m['low']:g}" if m['high'] == 99 else f"up to {m['high']:g}" if not m['low'] else f"{m['low']:g} to {m['high']:g}") + f" {m['unit']} | {m['why']} |")
+    return '\n'.join(out)
+
+
+def overturn(r=None): return '\n'.join(['| If the bench shows | Then |', '|---|---|'] + [f"| {x['when'][0].upper() + x['when'][1:]} | {x['means']} |" for x in json.loads((HERE / 'marks.json').read_text())['overturn']])
+
+
+def tables(stream='confirmation'): r = load(stream); return {f.__name__: f(r) for f in (kinds, values, locked, plan, marks, overturn)}
+def place(text, t):
+    for k, v in t.items():
+        text, n = re.subn(rf'(<!-- {k} -->\n).*?(\n<!-- end {k} -->)', lambda m: m[1] + v + m[2], text, flags=re.S)
+        if n != 1: raise SystemExit(f'the page has {n} places for {k}')
+    return text
+
+
+if __name__ == '__main__': PAGE.write_text(place(PAGE.read_text(), tables())); print('page updated')

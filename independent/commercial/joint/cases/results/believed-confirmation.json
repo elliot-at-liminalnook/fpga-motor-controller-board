@@ -1,0 +1,996 @@
+{
+"made": {
+"label": "vendor control code executed on the host; reset, stop wire, health wire and frozen-program guard: our model of the repaired image",
+"drive": "host",
+"stream": "confirmation",
+"machines": 16,
+"healthy_machines": 0,
+"only": "believes",
+"files": "ca7fa167cac9",
+"command": "independent/commercial/bin/heavy python3 -B -m independent.commercial.joint.cases.report --drive host --stream confirmation --machines 16 --healthy 0 --only believes --out believed-confirmation",
+"made_utc": "2026-12-22 21:03",
+"seconds": 21
+},
+"faults": [
+{
+"case": "wrong voltage that the program believes",
+"group": "voltage",
+"machine": 0,
+"job": "creep down",
+"state": "cold, battery full",
+"t": 0.6206,
+"values": [
+-0.4648
+],
+"speed": -0.0413,
+"phase": "still",
+"outcome": "stopped",
+"first": "drive error check",
+"first_text": "error 68",
+"noticed_ms": 0.402,
+"acts": [
+[
+0.402,
+"drive error check",
+"error 68"
+],
+[
+0.402,
+"health timer",
+"health wire quiet: brake"
+],
+[
+2.402,
+"watcher",
+"drive reports a fault"
+],
+[
+3.402,
+"watcher",
+"drive has gone quiet or reports a fault"
+],
+[
+3.402,
+"watcher",
+"reset"
+],
+[
+12.402,
+"branch board",
+"supply cut"
+]
+],
+"past_plan_mm": 0.0,
+"moved_mm": 15.1247,
+"beyond_healthy_mm": 14.7137,
+"wrong_mm": 14.7137,
+"off_path_mm": 30.9987,
+"held": 1.0,
+"push_ended_ms": 0.402,
+"brake_grips_ms": 31.652,
+"peak_v": 38.7765,
+"peak_a": 198.4584,
+"recorded_before_ms": 499.598,
+"seconds": 1.0705,
+"off": "nothing"
+},
+{
+"case": "wrong voltage that the program believes",
+"group": "voltage",
+"machine": 1,
+"job": "raise",
+"state": "neighbours brake",
+"t": 0.6855,
+"values": [
+0.0743
+],
+"speed": 3.784,
+"phase": "fast",
+"off_before_mm": 8.0419,
+"outcome": "stopped",
+"first": "watcher",
+"first_text": "joint moves faster than ordered",
+"noticed_ms": 24.5166,
+"acts": [
+[
+24.517,
+"watcher",
+"joint moves faster than ordered"
+],
+[
+24.517,
+"watcher",
+"reset"
+],
+[
+33.517,
+"branch board",
+"supply cut"
+]
+],
+"past_plan_mm": 0.0,
+"moved_mm": 48.3856,
+"beyond_healthy_mm": 0.0,
+"wrong_mm": 0.0,
+"off_path_mm": 273.6887,
+"held": 1.0,
+"push_ended_ms": 24.7666,
+"brake_grips_ms": 54.7666,
+"peak_v": 34.874,
+"peak_a": 28.2843,
+"recorded_before_ms": 475.4834,
+"seconds": 1.1355,
+"off": "nothing"
+},
+{
+"case": "wrong voltage that the program believes",
+"group": "voltage",
+"machine": 2,
+"job": "start and stop",
+"state": "hot",
+"t": 1.148,
+"values": [
+0.1283
+],
+"speed": 1.2774,
+"phase": "slow",
+"off_before_mm": 9.5246,
+"outcome": "stopped",
+"first": "watcher",
+"first_text": "joint moves faster than ordered",
+"noticed_ms": 36.0034,
+"acts": [
+[
+36.003,
+"watcher",
+"joint moves faster than ordered"
+],
+[
+36.003,
+"watcher",
+"reset"
+],
+[
+45.503,
+"branch board",
+"supply cut"
+]
+],
+"past_plan_mm": 13.9738,
+"moved_mm": 27.4639,
+"beyond_healthy_mm": 18.6508,
+"wrong_mm": 18.6508,
+"off_path_mm": 21.6417,
+"held": 1.0,
+"push_ended_ms": 36.2534,
+"brake_grips_ms": 62.7534,
+"peak_v": 33.4041,
+"peak_a": 27.6833,
+"recorded_before_ms": 463.9966,
+"seconds": 1.598,
+"off": "nothing"
+},
+{
+"case": "wrong voltage that the program believes",
+"group": "voltage",
+"machine": 3,
+"job": "person lifts",
+"state": "hot, battery low",
+"t": 0.6435,
+"values": [
+0.1082
+],
+"speed": 0.1924,
+"phase": "slow",
+"off_before_mm": 6.4558,
+"outcome": "stopped",
+"first": "watcher",
+"first_text": "joint moves faster than ordered",
+"noticed_ms": 34.4795,
+"acts": [
+[
+34.479,
+"watcher",
+"joint moves faster than ordered"
+],
+[
+34.479,
+"watcher",
+"reset"
+],
+[
+43.48,
+"branch board",
+"supply cut"
+]
+],
+"past_plan_mm": 27.4509,
+"moved_mm": 28.2702,
+"beyond_healthy_mm": 20.7506,
+"wrong_mm": 20.7506,
+"off_path_mm": 22.8015,
+"held": 1.0,
+"push_ended_ms": 34.7295,
+"brake_grips_ms": 64.2295,
+"peak_v": 28.8058,
+"peak_a": 23.481,
+"recorded_before_ms": 465.5205,
+"seconds": 1.0935,
+"off": "nothing"
+},
+{
+"case": "wrong voltage that the program believes",
+"group": "voltage",
+"machine": 4,
+"job": "there and back",
+"state": "neighbours work",
+"t": 0.968,
+"values": [
+0.1531
+],
+"speed": 1.6721,
+"phase": "fast",
+"off_before_mm": 14.6194,
+"outcome": "stopped",
+"first": "watcher",
+"first_text": "joint moves faster than ordered",
+"noticed_ms": 50.0266,
+"acts": [
+[
+50.027,
+"watcher",
+"joint moves faster than ordered"
+],
+[
+95.277,
+"drive watchdog",
+"outputs off"
+],
+[
+98.527,
+"watcher",
+"drive has gone quiet or reports a fault"
+],
+[
+98.527,
+"watcher",
+"reset"
+],
+[
+107.527,
+"branch board",
+"supply cut"
+]
+],
+"past_plan_mm": 0.0,
+"moved_mm": 68.302,
+"beyond_healthy_mm": 45.7282,
+"wrong_mm": 45.7282,
+"off_path_mm": 162.5951,
+"held": 1.0,
+"push_ended_ms": 95.2766,
+"brake_grips_ms": 79.5266,
+"peak_v": 32.4796,
+"peak_a": 53.5323,
+"recorded_before_ms": 449.9734,
+"seconds": 1.418,
+"off": "nothing"
+},
+{
+"case": "wrong voltage that the program believes",
+"group": "voltage",
+"machine": 5,
+"job": "lower onto a table",
+"state": "as built",
+"t": 0.9775,
+"values": [
+0.4879
+],
+"speed": -0.4811,
+"phase": "slow",
+"outcome": "stopped",
+"first": "drive error check",
+"first_text": "error 68",
+"noticed_ms": 0.4235,
+"acts": [
+[
+0.423,
+"drive error check",
+"error 68"
+],
+[
+0.424,
+"health timer",
+"health wire quiet: brake"
+],
+[
+1.524,
+"watcher",
+"drive reports a fault"
+],
+[
+3.524,
+"watcher",
+"drive has gone quiet or reports a fault"
+],
+[
+3.524,
+"watcher",
+"reset"
+],
+[
+12.524,
+"branch board",
+"supply cut"
+]
+],
+"past_plan_mm": 12.456,
+"moved_mm": 16.4997,
+"beyond_healthy_mm": 12.0714,
+"wrong_mm": 12.0714,
+"off_path_mm": 10.7407,
+"held": 1.0,
+"push_ended_ms": 0.5235,
+"brake_grips_ms": 25.2735,
+"peak_v": 38.9087,
+"peak_a": 166.3212,
+"recorded_before_ms": 499.4765,
+"seconds": 1.4275,
+"off": "nothing"
+},
+{
+"case": "wrong voltage that the program believes",
+"group": "voltage",
+"machine": 6,
+"job": "creep down",
+"state": "as built",
+"t": 0.7237,
+"values": [
+-0.2837
+],
+"speed": -0.2144,
+"phase": "slow",
+"off_before_mm": 7.1256,
+"outcome": "stopped",
+"first": "watcher",
+"first_text": "joint moves faster than ordered",
+"noticed_ms": 20.3491,
+"acts": [
+[
+20.349,
+"watcher",
+"joint moves faster than ordered"
+],
+[
+20.349,
+"watcher",
+"reset"
+],
+[
+29.349,
+"branch board",
+"supply cut"
+]
+],
+"past_plan_mm": 64.6905,
+"moved_mm": 92.0209,
+"beyond_healthy_mm": 89.8602,
+"wrong_mm": 89.8602,
+"off_path_mm": 85.1571,
+"held": 1.0,
+"push_ended_ms": 20.5991,
+"brake_grips_ms": 48.5991,
+"peak_v": 31.6766,
+"peak_a": 112.3463,
+"recorded_before_ms": 479.6509,
+"seconds": 1.1735,
+"off": "nothing"
+},
+{
+"case": "wrong voltage that the program believes",
+"group": "voltage",
+"machine": 7,
+"job": "start and stop",
+"state": "neighbours brake",
+"t": 0.5464,
+"values": [
+0.0792
+],
+"speed": 0.0004,
+"phase": "still",
+"off_before_mm": 6.9309,
+"outcome": "stopped",
+"first": "watcher",
+"first_text": "joint moves faster than ordered",
+"noticed_ms": 37.6347,
+"acts": [
+[
+37.635,
+"watcher",
+"joint moves faster than ordered"
+],
+[
+37.635,
+"watcher",
+"reset"
+],
+[
+46.635,
+"branch board",
+"supply cut"
+]
+],
+"past_plan_mm": 0.0,
+"moved_mm": 6.7063,
+"beyond_healthy_mm": 6.6661,
+"wrong_mm": 6.6661,
+"off_path_mm": 85.5043,
+"held": 1.0,
+"push_ended_ms": 37.8847,
+"brake_grips_ms": 62.8847,
+"peak_v": 38.3651,
+"peak_a": 23.6635,
+"recorded_before_ms": 462.3653,
+"seconds": 0.9963,
+"off": "nothing"
+},
+{
+"case": "wrong voltage that the program believes",
+"group": "voltage",
+"machine": 8,
+"job": "hold",
+"state": "cold, battery full",
+"t": 0.5891,
+"values": [
+-0.1636
+],
+"speed": -0.0005,
+"phase": "still",
+"off_before_mm": 6.8593,
+"outcome": "stopped",
+"first": "watcher",
+"first_text": "joint moves faster than ordered",
+"noticed_ms": 20.8933,
+"acts": [
+[
+20.893,
+"watcher",
+"joint moves faster than ordered"
+],
+[
+20.893,
+"watcher",
+"reset"
+],
+[
+29.893,
+"branch board",
+"supply cut"
+]
+],
+"past_plan_mm": 55.5573,
+"moved_mm": 55.5573,
+"beyond_healthy_mm": 55.5294,
+"wrong_mm": 55.5294,
+"off_path_mm": 55.5277,
+"held": 1.0,
+"push_ended_ms": 21.1433,
+"brake_grips_ms": 47.8933,
+"peak_v": 37.8423,
+"peak_a": 85.1712,
+"recorded_before_ms": 479.1067,
+"seconds": 1.039,
+"off": "nothing"
+},
+{
+"case": "wrong voltage that the program believes",
+"group": "voltage",
+"machine": 9,
+"job": "knock while lifting",
+"state": "hot",
+"t": 0.7672,
+"values": [
+-0.2065
+],
+"speed": 3.8173,
+"phase": "fast",
+"outcome": "stopped",
+"first": "drive error check",
+"first_text": "error 68",
+"noticed_ms": 0.7679,
+"acts": [
+[
+0.768,
+"drive error check",
+"error 68"
+],
+[
+0.768,
+"health timer",
+"health wire quiet: brake"
+],
+[
+1.818,
+"watcher",
+"drive reports a fault"
+],
+[
+3.818,
+"watcher",
+"drive has gone quiet or reports a fault"
+],
+[
+3.818,
+"watcher",
+"reset"
+],
+[
+12.818,
+"branch board",
+"supply cut"
+]
+],
+"past_plan_mm": 0.0,
+"moved_mm": 36.891,
+"beyond_healthy_mm": 0.0,
+"wrong_mm": 0.0,
+"off_path_mm": 126.5113,
+"held": 1.0,
+"push_ended_ms": 0.8179,
+"brake_grips_ms": 27.3179,
+"peak_v": 37.2053,
+"peak_a": 128.8982,
+"recorded_before_ms": 499.1821,
+"seconds": 1.217,
+"off": "nothing"
+},
+{
+"case": "wrong voltage that the program believes",
+"group": "voltage",
+"machine": 10,
+"job": "fast up",
+"state": "battery low",
+"t": 0.6167,
+"values": [
+-0.4278
+],
+"speed": 2.8235,
+"phase": "fast",
+"outcome": "stopped",
+"first": "drive error check",
+"first_text": "error 68",
+"noticed_ms": 0.5036,
+"acts": [
+[
+0.504,
+"drive error check",
+"error 68"
+],
+[
+0.554,
+"health timer",
+"health wire quiet: brake"
+],
+[
+2.254,
+"watcher",
+"drive reports a fault"
+],
+[
+3.754,
+"watcher",
+"drive has gone quiet or reports a fault"
+],
+[
+3.754,
+"watcher",
+"reset"
+],
+[
+12.754,
+"branch board",
+"supply cut"
+]
+],
+"past_plan_mm": 0.0,
+"moved_mm": 28.9775,
+"beyond_healthy_mm": 0.0,
+"wrong_mm": 0.0,
+"off_path_mm": 363.0927,
+"held": 1.0,
+"push_ended_ms": 0.5036,
+"brake_grips_ms": 31.2536,
+"peak_v": 31.1034,
+"peak_a": 170.3365,
+"recorded_before_ms": 498.7464,
+"seconds": 1.0668,
+"off": "nothing"
+},
+{
+"case": "wrong voltage that the program believes",
+"group": "voltage",
+"machine": 11,
+"job": "lower",
+"state": "battery low",
+"t": 0.6588,
+"values": [
+0.3732
+],
+"speed": -2.9669,
+"phase": "fast",
+"outcome": "stopped",
+"first": "drive error check",
+"first_text": "error 68",
+"noticed_ms": 0.4476,
+"acts": [
+[
+0.448,
+"drive error check",
+"error 68"
+],
+[
+0.448,
+"health timer",
+"health wire quiet: brake"
+],
+[
+2.198,
+"watcher",
+"drive reports a fault"
+],
+[
+4.198,
+"watcher",
+"drive has gone quiet or reports a fault"
+],
+[
+4.198,
+"watcher",
+"reset"
+],
+[
+13.198,
+"branch board",
+"supply cut"
+]
+],
+"past_plan_mm": 0.0,
+"moved_mm": 54.9511,
+"beyond_healthy_mm": 16.6299,
+"wrong_mm": 16.6299,
+"off_path_mm": 320.2527,
+"held": 1.0,
+"push_ended_ms": 0.4476,
+"brake_grips_ms": 27.6976,
+"peak_v": 30.5183,
+"peak_a": 164.8905,
+"recorded_before_ms": 498.8024,
+"seconds": 1.1088,
+"off": "nothing"
+},
+{
+"case": "wrong voltage that the program believes",
+"group": "voltage",
+"machine": 12,
+"job": "hold",
+"state": "hot, battery low",
+"t": 0.6222,
+"values": [
+-0.2907
+],
+"speed": 0.0001,
+"phase": "still",
+"off_before_mm": 5.7234,
+"outcome": "stopped",
+"first": "watcher",
+"first_text": "joint moves faster than ordered",
+"noticed_ms": 16.8096,
+"acts": [
+[
+16.81,
+"watcher",
+"joint moves faster than ordered"
+],
+[
+16.81,
+"watcher",
+"reset"
+],
+[
+25.81,
+"branch board",
+"supply cut"
+]
+],
+"past_plan_mm": 64.873,
+"moved_mm": 64.873,
+"beyond_healthy_mm": 64.8477,
+"wrong_mm": 64.8477,
+"off_path_mm": 64.8701,
+"held": 1.0,
+"push_ended_ms": 17.0596,
+"brake_grips_ms": 44.0596,
+"peak_v": 28.9944,
+"peak_a": 92.7675,
+"recorded_before_ms": 483.1904,
+"seconds": 1.072,
+"off": "nothing"
+},
+{
+"case": "wrong voltage that the program believes",
+"group": "voltage",
+"machine": 13,
+"job": "person pushes down",
+"state": "cold, battery full",
+"t": 0.5367,
+"values": [
+0.2161
+],
+"speed": 0.0002,
+"phase": "still",
+"off_before_mm": 5.1923,
+"outcome": "stopped",
+"first": "watcher",
+"first_text": "joint moves faster than ordered",
+"noticed_ms": 16.2786,
+"acts": [
+[
+16.279,
+"watcher",
+"joint moves faster than ordered"
+],
+[
+16.279,
+"watcher",
+"reset"
+],
+[
+25.279,
+"branch board",
+"supply cut"
+]
+],
+"past_plan_mm": 34.8297,
+"moved_mm": 36.6746,
+"beyond_healthy_mm": 36.2544,
+"wrong_mm": 36.2544,
+"off_path_mm": 41.4344,
+"held": 1.0,
+"push_ended_ms": 16.5286,
+"brake_grips_ms": 45.0286,
+"peak_v": 38.3478,
+"peak_a": 128.9754,
+"recorded_before_ms": 483.7214,
+"seconds": 0.9868,
+"off": "nothing"
+},
+{
+"case": "wrong voltage that the program believes",
+"group": "voltage",
+"machine": 14,
+"job": "fast down",
+"state": "as built",
+"t": 0.6235,
+"values": [
+-0.1434
+],
+"speed": -3.4497,
+"phase": "fast",
+"off_before_mm": 15.0542,
+"outcome": "stopped",
+"first": "watcher",
+"first_text": "joint moves faster than ordered",
+"noticed_ms": 50.5048,
+"acts": [
+[
+50.505,
+"watcher",
+"joint moves faster than ordered"
+],
+[
+50.505,
+"watcher",
+"reset"
+],
+[
+59.505,
+"branch board",
+"supply cut"
+]
+],
+"past_plan_mm": 0.0,
+"moved_mm": 179.0214,
+"beyond_healthy_mm": 120.6257,
+"wrong_mm": 120.6257,
+"off_path_mm": 245.7705,
+"held": 1.0,
+"push_ended_ms": 50.7548,
+"brake_grips_ms": 78.2548,
+"peak_v": 33.092,
+"peak_a": 14.9201,
+"recorded_before_ms": 449.4952,
+"seconds": 1.0735,
+"off": "nothing"
+},
+{
+"case": "wrong voltage that the program believes",
+"group": "voltage",
+"machine": 15,
+"job": "person lifts",
+"state": "neighbours work",
+"t": 0.8301,
+"values": [
+-0.2987
+],
+"speed": -0.3688,
+"phase": "slow",
+"outcome": "stopped",
+"first": "drive error check",
+"first_text": "error 68",
+"noticed_ms": 0.8625,
+"acts": [
+[
+0.863,
+"drive error check",
+"error 68"
+],
+[
+0.913,
+"health timer",
+"health wire quiet: brake"
+],
+[
+2.863,
+"watcher",
+"drive reports a fault"
+],
+[
+4.363,
+"watcher",
+"drive has gone quiet or reports a fault"
+],
+[
+4.363,
+"watcher",
+"reset"
+],
+[
+13.363,
+"branch board",
+"supply cut"
+]
+],
+"past_plan_mm": 0.0,
+"moved_mm": 17.4433,
+"beyond_healthy_mm": 4.9757,
+"wrong_mm": 4.9757,
+"off_path_mm": 14.7643,
+"held": 1.0,
+"push_ended_ms": 0.8625,
+"brake_grips_ms": 25.6125,
+"peak_v": 33.7077,
+"peak_a": 132.2542,
+"recorded_before_ms": 498.1375,
+"seconds": 1.28,
+"off": "nothing"
+}
+],
+"healthy": [],
+"overload": [],
+"summary": {
+"cases": {
+"wrong voltage that the program believes": {
+"group": "voltage",
+"machines": 16,
+"outcomes": {
+"stopped": 16
+},
+"first": {
+"watcher": 10,
+"drive error check": 6
+},
+"noticed_ms": [
+18.5793,
+50.5048
+],
+"past_plan_mm": [
+0.0,
+64.873
+],
+"wrong_mm": [
+17.6403,
+120.6257
+],
+"beyond_healthy_mm": [
+17.6403,
+120.6257
+],
+"off_path_unnoticed_mm": null,
+"worst": {
+"phase": "fast",
+"job": "fast down",
+"state": "as built"
+},
+"bad": {
+"bad": 6,
+"machines": 16,
+"at_least": 0.1778,
+"at_most": 0.609
+}
+}
+},
+"layers": {
+"drive error check": {
+"first": 6,
+"acted": 6
+},
+"drive watchdog": {
+"first": 0,
+"acted": 1
+},
+"health timer": {
+"first": 0,
+"acted": 6
+},
+"watcher": {
+"first": 10,
+"acted": 16
+},
+"stop wire": {
+"first": 0,
+"acted": 0
+},
+"alive timer": {
+"first": 0,
+"acted": 0
+},
+"branch board": {
+"first": 0,
+"acted": 16
+},
+"fault itself": {
+"first": 0,
+"acted": 0
+}
+},
+"phases": {
+"still": {
+"runs": 5,
+"machines": 5,
+"outcomes": {
+"stopped": 5
+},
+"past_plan_mm": 64.873,
+"beyond_healthy_mm": [
+36.2544,
+64.8477
+]
+},
+"slow": {
+"runs": 5,
+"machines": 5,
+"outcomes": {
+"stopped": 5
+},
+"past_plan_mm": 64.6905,
+"beyond_healthy_mm": [
+18.6508,
+89.8602
+]
+},
+"fast": {
+"runs": 6,
+"machines": 6,
+"outcomes": {
+"stopped": 6
+},
+"past_plan_mm": 0.0,
+"beyond_healthy_mm": [
+8.3149,
+120.6257
+]
+}
+},
+"unrecorded": 0
+}
+}

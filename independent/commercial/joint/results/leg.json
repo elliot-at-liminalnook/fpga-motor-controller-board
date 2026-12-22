@@ -1,0 +1,1758 @@
+{
+ "what": "Three copies of the joint on one branch and one stop board: does one joint's stop hurt the other two? SPDX-License-Identifier: MIT",
+ "label": "level 1: vendor control source executed with our additions; everything else our simulation; nominal machines, no statistic",
+ "files": "35b31aaf151f",
+ "made_utc": "2026-12-22 20:37",
+ "rows": [
+  {
+   "board": "first version",
+   "also": "",
+   "t": 0.65,
+   "frozen_moved_mm": 58.305,
+   "frozen_beyond_mm": 24.0807,
+   "healthy_moved_mm": 39.8849,
+   "healthy_beyond_mm": 5.6607,
+   "planned_stop_mm": 34.2243,
+   "peak_v": 38.7711,
+   "all_held": true,
+   "contactor_dropped": true,
+   "log": [
+    [
+     0.2,
+     1,
+     "health wire quiet: brake"
+    ],
+    [
+     3.5,
+     1,
+     "drive has gone quiet or reports a fault"
+    ],
+    [
+     3.5,
+     1,
+     "reset"
+    ],
+    [
+     13.0,
+     1,
+     "supply cut"
+    ],
+    [
+     16.0,
+     1,
+     "branch switch did not open"
+    ],
+    [
+     16.0,
+     1,
+     "main contactor dropped"
+    ],
+    [
+     20.0,
+     0,
+     "joint moves faster than ordered"
+    ],
+    [
+     20.0,
+     2,
+     "joint moves faster than ordered"
+    ],
+    [
+     67.0,
+     0,
+     "reset"
+    ],
+    [
+     67.0,
+     2,
+     "reset"
+    ],
+    [
+     76.0,
+     0,
+     "supply cut"
+    ],
+    [
+     76.0,
+     2,
+     "supply cut"
+    ]
+   ]
+  },
+  {
+   "board": "first version",
+   "also": "clamp dead",
+   "t": 0.65,
+   "frozen_moved_mm": 58.305,
+   "frozen_beyond_mm": 24.0807,
+   "healthy_moved_mm": 39.8849,
+   "healthy_beyond_mm": 5.6607,
+   "planned_stop_mm": 34.2243,
+   "peak_v": 38.7711,
+   "all_held": true,
+   "contactor_dropped": true,
+   "log": [
+    [
+     0.2,
+     1,
+     "health wire quiet: brake"
+    ],
+    [
+     3.5,
+     1,
+     "drive has gone quiet or reports a fault"
+    ],
+    [
+     3.5,
+     1,
+     "reset"
+    ],
+    [
+     13.0,
+     1,
+     "supply cut"
+    ],
+    [
+     16.0,
+     1,
+     "branch switch did not open"
+    ],
+    [
+     16.0,
+     1,
+     "main contactor dropped"
+    ],
+    [
+     20.0,
+     0,
+     "joint moves faster than ordered"
+    ],
+    [
+     20.0,
+     2,
+     "joint moves faster than ordered"
+    ],
+    [
+     67.0,
+     0,
+     "reset"
+    ],
+    [
+     67.0,
+     2,
+     "reset"
+    ],
+    [
+     76.0,
+     0,
+     "supply cut"
+    ],
+    [
+     76.0,
+     2,
+     "supply cut"
+    ]
+   ]
+  },
+  {
+   "board": "first version",
+   "also": "clamp dead, battery refuses",
+   "t": 0.65,
+   "frozen_moved_mm": 58.3051,
+   "frozen_beyond_mm": 24.0808,
+   "healthy_moved_mm": 39.8924,
+   "healthy_beyond_mm": 5.6682,
+   "planned_stop_mm": 34.2243,
+   "peak_v": 43.6692,
+   "all_held": true,
+   "contactor_dropped": false,
+   "log": [
+    [
+     0.2,
+     1,
+     "health wire quiet: brake"
+    ],
+    [
+     3.5,
+     1,
+     "drive has gone quiet or reports a fault"
+    ],
+    [
+     3.5,
+     1,
+     "reset"
+    ],
+    [
+     13.0,
+     1,
+     "supply cut"
+    ],
+    [
+     20.0,
+     0,
+     "joint moves faster than ordered"
+    ],
+    [
+     20.0,
+     2,
+     "joint moves faster than ordered"
+    ],
+    [
+     67.0,
+     0,
+     "reset"
+    ],
+    [
+     67.0,
+     2,
+     "reset"
+    ],
+    [
+     76.0,
+     0,
+     "supply cut"
+    ],
+    [
+     76.0,
+     2,
+     "supply cut"
+    ]
+   ]
+  },
+  {
+   "board": "corrected",
+   "also": "",
+   "t": 0.65,
+   "frozen_moved_mm": 58.305,
+   "frozen_beyond_mm": 24.0807,
+   "healthy_moved_mm": 39.602,
+   "healthy_beyond_mm": 5.3778,
+   "planned_stop_mm": 34.2243,
+   "peak_v": 38.6336,
+   "all_held": true,
+   "contactor_dropped": false,
+   "log": [
+    [
+     0.2,
+     1,
+     "health wire quiet: brake"
+    ],
+    [
+     3.5,
+     1,
+     "drive has gone quiet or reports a fault"
+    ],
+    [
+     3.5,
+     1,
+     "reset"
+    ],
+    [
+     13.0,
+     1,
+     "supply cut"
+    ],
+    [
+     13.0,
+     0,
+     "branch cut: brake"
+    ],
+    [
+     13.0,
+     2,
+     "branch cut: brake"
+    ],
+    [
+     172.0,
+     0,
+     "branch voltage lost"
+    ],
+    [
+     172.0,
+     2,
+     "branch voltage lost"
+    ]
+   ]
+  },
+  {
+   "board": "corrected",
+   "also": "clamp dead",
+   "t": 0.65,
+   "frozen_moved_mm": 58.305,
+   "frozen_beyond_mm": 24.0807,
+   "healthy_moved_mm": 39.602,
+   "healthy_beyond_mm": 5.3778,
+   "planned_stop_mm": 34.2243,
+   "peak_v": 38.6336,
+   "all_held": true,
+   "contactor_dropped": false,
+   "log": [
+    [
+     0.2,
+     1,
+     "health wire quiet: brake"
+    ],
+    [
+     3.5,
+     1,
+     "drive has gone quiet or reports a fault"
+    ],
+    [
+     3.5,
+     1,
+     "reset"
+    ],
+    [
+     13.0,
+     1,
+     "supply cut"
+    ],
+    [
+     13.0,
+     0,
+     "branch cut: brake"
+    ],
+    [
+     13.0,
+     2,
+     "branch cut: brake"
+    ],
+    [
+     172.0,
+     0,
+     "branch voltage lost"
+    ],
+    [
+     172.0,
+     2,
+     "branch voltage lost"
+    ]
+   ]
+  },
+  {
+   "board": "corrected",
+   "also": "clamp dead, battery refuses",
+   "t": 0.65,
+   "frozen_moved_mm": 58.3051,
+   "frozen_beyond_mm": 24.0808,
+   "healthy_moved_mm": 39.6115,
+   "healthy_beyond_mm": 5.3873,
+   "planned_stop_mm": 34.2243,
+   "peak_v": 43.6692,
+   "all_held": true,
+   "contactor_dropped": false,
+   "log": [
+    [
+     0.2,
+     1,
+     "health wire quiet: brake"
+    ],
+    [
+     3.5,
+     1,
+     "drive has gone quiet or reports a fault"
+    ],
+    [
+     3.5,
+     1,
+     "reset"
+    ],
+    [
+     13.0,
+     1,
+     "supply cut"
+    ],
+    [
+     13.0,
+     0,
+     "branch cut: brake"
+    ],
+    [
+     13.0,
+     2,
+     "branch cut: brake"
+    ],
+    [
+     254.5,
+     0,
+     "branch voltage lost"
+    ],
+    [
+     254.5,
+     2,
+     "branch voltage lost"
+    ]
+   ]
+  },
+  {
+   "board": "corrected, branch never cut",
+   "also": "",
+   "t": 0.65,
+   "frozen_moved_mm": 58.305,
+   "frozen_beyond_mm": 24.0807,
+   "healthy_moved_mm": 39.8831,
+   "healthy_beyond_mm": 5.6589,
+   "planned_stop_mm": 34.2243,
+   "peak_v": 37.8552,
+   "all_held": true,
+   "contactor_dropped": false,
+   "log": [
+    [
+     0.2,
+     1,
+     "health wire quiet: brake"
+    ],
+    [
+     3.5,
+     1,
+     "drive has gone quiet or reports a fault"
+    ],
+    [
+     3.5,
+     1,
+     "reset"
+    ],
+    [
+     14.0,
+     1,
+     "branch switch did not open"
+    ],
+    [
+     20.0,
+     0,
+     "joint moves faster than ordered"
+    ],
+    [
+     20.0,
+     2,
+     "joint moves faster than ordered"
+    ],
+    [
+     67.0,
+     0,
+     "reset"
+    ],
+    [
+     67.0,
+     2,
+     "reset"
+    ],
+    [
+     77.5,
+     0,
+     "branch switch did not open"
+    ],
+    [
+     77.5,
+     2,
+     "branch switch did not open"
+    ]
+   ]
+  },
+  {
+   "board": "corrected, branch never cut",
+   "also": "clamp dead",
+   "t": 0.65,
+   "frozen_moved_mm": 58.305,
+   "frozen_beyond_mm": 24.0807,
+   "healthy_moved_mm": 39.8831,
+   "healthy_beyond_mm": 5.6589,
+   "planned_stop_mm": 34.2243,
+   "peak_v": 37.8552,
+   "all_held": true,
+   "contactor_dropped": false,
+   "log": [
+    [
+     0.2,
+     1,
+     "health wire quiet: brake"
+    ],
+    [
+     3.5,
+     1,
+     "drive has gone quiet or reports a fault"
+    ],
+    [
+     3.5,
+     1,
+     "reset"
+    ],
+    [
+     14.0,
+     1,
+     "branch switch did not open"
+    ],
+    [
+     20.0,
+     0,
+     "joint moves faster than ordered"
+    ],
+    [
+     20.0,
+     2,
+     "joint moves faster than ordered"
+    ],
+    [
+     67.0,
+     0,
+     "reset"
+    ],
+    [
+     67.0,
+     2,
+     "reset"
+    ],
+    [
+     77.5,
+     0,
+     "branch switch did not open"
+    ],
+    [
+     77.5,
+     2,
+     "branch switch did not open"
+    ]
+   ]
+  },
+  {
+   "board": "corrected, branch never cut",
+   "also": "clamp dead, battery refuses",
+   "t": 0.65,
+   "frozen_moved_mm": 58.3051,
+   "frozen_beyond_mm": 24.0808,
+   "healthy_moved_mm": 39.8924,
+   "healthy_beyond_mm": 5.6682,
+   "planned_stop_mm": 34.2243,
+   "peak_v": 43.6692,
+   "all_held": true,
+   "contactor_dropped": false,
+   "log": [
+    [
+     0.2,
+     1,
+     "health wire quiet: brake"
+    ],
+    [
+     3.5,
+     1,
+     "drive has gone quiet or reports a fault"
+    ],
+    [
+     3.5,
+     1,
+     "reset"
+    ],
+    [
+     14.0,
+     1,
+     "branch switch did not open"
+    ],
+    [
+     20.0,
+     0,
+     "joint moves faster than ordered"
+    ],
+    [
+     20.0,
+     2,
+     "joint moves faster than ordered"
+    ],
+    [
+     67.0,
+     0,
+     "reset"
+    ],
+    [
+     67.0,
+     2,
+     "reset"
+    ],
+    [
+     77.5,
+     0,
+     "branch switch did not open"
+    ],
+    [
+     77.5,
+     2,
+     "branch switch did not open"
+    ]
+   ]
+  },
+  {
+   "board": "first version",
+   "also": "",
+   "t": 0.75,
+   "frozen_moved_mm": 101.6898,
+   "frozen_beyond_mm": 38.5168,
+   "healthy_moved_mm": 77.3808,
+   "healthy_beyond_mm": 14.2077,
+   "planned_stop_mm": 63.1731,
+   "peak_v": 40.8039,
+   "all_held": true,
+   "contactor_dropped": true,
+   "log": [
+    [
+     0.2,
+     1,
+     "health wire quiet: brake"
+    ],
+    [
+     3.5,
+     1,
+     "drive has gone quiet or reports a fault"
+    ],
+    [
+     3.5,
+     1,
+     "reset"
+    ],
+    [
+     12.5,
+     1,
+     "supply cut"
+    ],
+    [
+     13.5,
+     1,
+     "branch switch did not open"
+    ],
+    [
+     13.5,
+     1,
+     "main contactor dropped"
+    ],
+    [
+     25.0,
+     0,
+     "joint moves faster than ordered"
+    ],
+    [
+     25.0,
+     2,
+     "joint moves faster than ordered"
+    ],
+    [
+     29.5,
+     1,
+     "clamp on without cause"
+    ],
+    [
+     71.0,
+     0,
+     "reset"
+    ],
+    [
+     71.0,
+     2,
+     "reset"
+    ],
+    [
+     80.0,
+     0,
+     "supply cut"
+    ],
+    [
+     80.0,
+     2,
+     "supply cut"
+    ]
+   ]
+  },
+  {
+   "board": "first version",
+   "also": "clamp dead",
+   "t": 0.75,
+   "frozen_moved_mm": 101.6898,
+   "frozen_beyond_mm": 38.5168,
+   "healthy_moved_mm": 76.9529,
+   "healthy_beyond_mm": 13.7799,
+   "planned_stop_mm": 63.1731,
+   "peak_v": 46.3698,
+   "all_held": true,
+   "contactor_dropped": true,
+   "log": [
+    [
+     0.2,
+     1,
+     "health wire quiet: brake"
+    ],
+    [
+     3.5,
+     1,
+     "drive has gone quiet or reports a fault"
+    ],
+    [
+     3.5,
+     1,
+     "reset"
+    ],
+    [
+     12.5,
+     1,
+     "supply cut"
+    ],
+    [
+     13.5,
+     1,
+     "branch switch did not open"
+    ],
+    [
+     13.5,
+     1,
+     "main contactor dropped"
+    ],
+    [
+     25.0,
+     0,
+     "joint moves faster than ordered"
+    ],
+    [
+     25.0,
+     2,
+     "joint moves faster than ordered"
+    ],
+    [
+     57.0,
+     0,
+     "reset"
+    ],
+    [
+     57.0,
+     2,
+     "reset"
+    ],
+    [
+     66.0,
+     0,
+     "supply cut"
+    ],
+    [
+     66.0,
+     2,
+     "supply cut"
+    ]
+   ]
+  },
+  {
+   "board": "first version",
+   "also": "clamp dead, battery refuses",
+   "t": 0.75,
+   "frozen_moved_mm": 101.6909,
+   "frozen_beyond_mm": 38.5178,
+   "healthy_moved_mm": 71.5716,
+   "healthy_beyond_mm": 8.3985,
+   "planned_stop_mm": 63.1731,
+   "peak_v": 46.8166,
+   "all_held": true,
+   "contactor_dropped": false,
+   "log": [
+    [
+     0.2,
+     1,
+     "health wire quiet: brake"
+    ],
+    [
+     3.5,
+     1,
+     "drive has gone quiet or reports a fault"
+    ],
+    [
+     3.5,
+     1,
+     "reset"
+    ],
+    [
+     12.5,
+     1,
+     "supply cut"
+    ],
+    [
+     14.0,
+     0,
+     "branch voltage too high"
+    ],
+    [
+     14.0,
+     2,
+     "branch voltage too high"
+    ],
+    [
+     46.0,
+     0,
+     "reset"
+    ],
+    [
+     46.0,
+     2,
+     "reset"
+    ],
+    [
+     55.0,
+     0,
+     "supply cut"
+    ],
+    [
+     55.0,
+     2,
+     "supply cut"
+    ]
+   ]
+  },
+  {
+   "board": "corrected",
+   "also": "",
+   "t": 0.75,
+   "frozen_moved_mm": 101.6898,
+   "frozen_beyond_mm": 38.5168,
+   "healthy_moved_mm": 73.6437,
+   "healthy_beyond_mm": 10.4707,
+   "planned_stop_mm": 63.1731,
+   "peak_v": 38.7082,
+   "all_held": true,
+   "contactor_dropped": false,
+   "log": [
+    [
+     0.2,
+     1,
+     "health wire quiet: brake"
+    ],
+    [
+     3.5,
+     1,
+     "drive has gone quiet or reports a fault"
+    ],
+    [
+     3.5,
+     1,
+     "reset"
+    ],
+    [
+     12.5,
+     1,
+     "supply cut"
+    ],
+    [
+     12.5,
+     0,
+     "branch cut: brake"
+    ],
+    [
+     12.5,
+     2,
+     "branch cut: brake"
+    ],
+    [
+     219.0,
+     0,
+     "branch voltage lost"
+    ],
+    [
+     219.0,
+     2,
+     "branch voltage lost"
+    ]
+   ]
+  },
+  {
+   "board": "corrected",
+   "also": "clamp dead",
+   "t": 0.75,
+   "frozen_moved_mm": 101.6898,
+   "frozen_beyond_mm": 38.5168,
+   "healthy_moved_mm": 73.6437,
+   "healthy_beyond_mm": 10.4707,
+   "planned_stop_mm": 63.1731,
+   "peak_v": 38.7082,
+   "all_held": true,
+   "contactor_dropped": false,
+   "log": [
+    [
+     0.2,
+     1,
+     "health wire quiet: brake"
+    ],
+    [
+     3.5,
+     1,
+     "drive has gone quiet or reports a fault"
+    ],
+    [
+     3.5,
+     1,
+     "reset"
+    ],
+    [
+     12.5,
+     1,
+     "supply cut"
+    ],
+    [
+     12.5,
+     0,
+     "branch cut: brake"
+    ],
+    [
+     12.5,
+     2,
+     "branch cut: brake"
+    ],
+    [
+     219.0,
+     0,
+     "branch voltage lost"
+    ],
+    [
+     219.0,
+     2,
+     "branch voltage lost"
+    ]
+   ]
+  },
+  {
+   "board": "corrected",
+   "also": "clamp dead, battery refuses",
+   "t": 0.75,
+   "frozen_moved_mm": 101.6909,
+   "frozen_beyond_mm": 38.5178,
+   "healthy_moved_mm": 70.979,
+   "healthy_beyond_mm": 7.8059,
+   "planned_stop_mm": 63.1731,
+   "peak_v": 46.8166,
+   "all_held": true,
+   "contactor_dropped": false,
+   "log": [
+    [
+     0.2,
+     1,
+     "health wire quiet: brake"
+    ],
+    [
+     3.5,
+     1,
+     "drive has gone quiet or reports a fault"
+    ],
+    [
+     3.5,
+     1,
+     "reset"
+    ],
+    [
+     12.5,
+     1,
+     "supply cut"
+    ],
+    [
+     12.5,
+     0,
+     "branch cut: brake"
+    ],
+    [
+     12.5,
+     2,
+     "branch cut: brake"
+    ],
+    [
+     14.0,
+     0,
+     "branch voltage too high"
+    ],
+    [
+     14.0,
+     2,
+     "branch voltage too high"
+    ],
+    [
+     46.0,
+     0,
+     "reset"
+    ],
+    [
+     46.0,
+     2,
+     "reset"
+    ],
+    [
+     56.0,
+     0,
+     "supply cut"
+    ],
+    [
+     56.0,
+     2,
+     "supply cut"
+    ]
+   ]
+  },
+  {
+   "board": "corrected, branch never cut",
+   "also": "",
+   "t": 0.75,
+   "frozen_moved_mm": 101.6898,
+   "frozen_beyond_mm": 38.5168,
+   "healthy_moved_mm": 77.3708,
+   "healthy_beyond_mm": 14.1977,
+   "planned_stop_mm": 63.1731,
+   "peak_v": 37.9001,
+   "all_held": true,
+   "contactor_dropped": false,
+   "log": [
+    [
+     0.2,
+     1,
+     "health wire quiet: brake"
+    ],
+    [
+     3.5,
+     1,
+     "drive has gone quiet or reports a fault"
+    ],
+    [
+     3.5,
+     1,
+     "reset"
+    ],
+    [
+     13.5,
+     1,
+     "branch switch did not open"
+    ],
+    [
+     25.0,
+     0,
+     "joint moves faster than ordered"
+    ],
+    [
+     25.0,
+     2,
+     "joint moves faster than ordered"
+    ],
+    [
+     71.0,
+     0,
+     "reset"
+    ],
+    [
+     71.0,
+     2,
+     "reset"
+    ],
+    [
+     81.0,
+     0,
+     "branch switch did not open"
+    ],
+    [
+     81.0,
+     2,
+     "branch switch did not open"
+    ]
+   ]
+  },
+  {
+   "board": "corrected, branch never cut",
+   "also": "clamp dead",
+   "t": 0.75,
+   "frozen_moved_mm": 101.6898,
+   "frozen_beyond_mm": 38.5168,
+   "healthy_moved_mm": 77.3708,
+   "healthy_beyond_mm": 14.1977,
+   "planned_stop_mm": 63.1731,
+   "peak_v": 37.9001,
+   "all_held": true,
+   "contactor_dropped": false,
+   "log": [
+    [
+     0.2,
+     1,
+     "health wire quiet: brake"
+    ],
+    [
+     3.5,
+     1,
+     "drive has gone quiet or reports a fault"
+    ],
+    [
+     3.5,
+     1,
+     "reset"
+    ],
+    [
+     13.5,
+     1,
+     "branch switch did not open"
+    ],
+    [
+     25.0,
+     0,
+     "joint moves faster than ordered"
+    ],
+    [
+     25.0,
+     2,
+     "joint moves faster than ordered"
+    ],
+    [
+     71.0,
+     0,
+     "reset"
+    ],
+    [
+     71.0,
+     2,
+     "reset"
+    ],
+    [
+     81.0,
+     0,
+     "branch switch did not open"
+    ],
+    [
+     81.0,
+     2,
+     "branch switch did not open"
+    ]
+   ]
+  },
+  {
+   "board": "corrected, branch never cut",
+   "also": "clamp dead, battery refuses",
+   "t": 0.75,
+   "frozen_moved_mm": 101.6909,
+   "frozen_beyond_mm": 38.5178,
+   "healthy_moved_mm": 71.5716,
+   "healthy_beyond_mm": 8.3985,
+   "planned_stop_mm": 63.1731,
+   "peak_v": 46.8166,
+   "all_held": true,
+   "contactor_dropped": false,
+   "log": [
+    [
+     0.2,
+     1,
+     "health wire quiet: brake"
+    ],
+    [
+     3.5,
+     1,
+     "drive has gone quiet or reports a fault"
+    ],
+    [
+     3.5,
+     1,
+     "reset"
+    ],
+    [
+     13.5,
+     1,
+     "branch switch did not open"
+    ],
+    [
+     14.0,
+     0,
+     "branch voltage too high"
+    ],
+    [
+     14.0,
+     2,
+     "branch voltage too high"
+    ],
+    [
+     46.0,
+     0,
+     "reset"
+    ],
+    [
+     46.0,
+     2,
+     "reset"
+    ],
+    [
+     57.0,
+     0,
+     "branch switch did not open"
+    ],
+    [
+     57.0,
+     2,
+     "branch switch did not open"
+    ]
+   ]
+  },
+  {
+   "board": "first version",
+   "also": "",
+   "t": 0.85,
+   "frozen_moved_mm": 57.2675,
+   "frozen_beyond_mm": 29.1492,
+   "healthy_moved_mm": 31.01,
+   "healthy_beyond_mm": 2.8917,
+   "planned_stop_mm": 28.1182,
+   "peak_v": 38.6422,
+   "all_held": true,
+   "contactor_dropped": true,
+   "log": [
+    [
+     0.2,
+     1,
+     "health wire quiet: brake"
+    ],
+    [
+     3.5,
+     1,
+     "drive has gone quiet or reports a fault"
+    ],
+    [
+     3.5,
+     1,
+     "reset"
+    ],
+    [
+     12.5,
+     1,
+     "supply cut"
+    ],
+    [
+     15.0,
+     1,
+     "branch switch did not open"
+    ],
+    [
+     15.0,
+     1,
+     "main contactor dropped"
+    ],
+    [
+     28.0,
+     0,
+     "joint moves faster than ordered"
+    ],
+    [
+     28.0,
+     2,
+     "joint moves faster than ordered"
+    ],
+    [
+     75.0,
+     0,
+     "reset"
+    ],
+    [
+     75.0,
+     2,
+     "reset"
+    ],
+    [
+     86.0,
+     0,
+     "supply cut"
+    ],
+    [
+     86.0,
+     2,
+     "supply cut"
+    ]
+   ]
+  },
+  {
+   "board": "first version",
+   "also": "clamp dead",
+   "t": 0.85,
+   "frozen_moved_mm": 57.2675,
+   "frozen_beyond_mm": 29.1492,
+   "healthy_moved_mm": 31.01,
+   "healthy_beyond_mm": 2.8917,
+   "planned_stop_mm": 28.1182,
+   "peak_v": 38.6422,
+   "all_held": true,
+   "contactor_dropped": true,
+   "log": [
+    [
+     0.2,
+     1,
+     "health wire quiet: brake"
+    ],
+    [
+     3.5,
+     1,
+     "drive has gone quiet or reports a fault"
+    ],
+    [
+     3.5,
+     1,
+     "reset"
+    ],
+    [
+     12.5,
+     1,
+     "supply cut"
+    ],
+    [
+     15.0,
+     1,
+     "branch switch did not open"
+    ],
+    [
+     15.0,
+     1,
+     "main contactor dropped"
+    ],
+    [
+     28.0,
+     0,
+     "joint moves faster than ordered"
+    ],
+    [
+     28.0,
+     2,
+     "joint moves faster than ordered"
+    ],
+    [
+     75.0,
+     0,
+     "reset"
+    ],
+    [
+     75.0,
+     2,
+     "reset"
+    ],
+    [
+     86.0,
+     0,
+     "supply cut"
+    ],
+    [
+     86.0,
+     2,
+     "supply cut"
+    ]
+   ]
+  },
+  {
+   "board": "first version",
+   "also": "clamp dead, battery refuses",
+   "t": 0.85,
+   "frozen_moved_mm": 57.268,
+   "frozen_beyond_mm": 29.1497,
+   "healthy_moved_mm": 31.0123,
+   "healthy_beyond_mm": 2.8941,
+   "planned_stop_mm": 28.1182,
+   "peak_v": 44.5671,
+   "all_held": true,
+   "contactor_dropped": false,
+   "log": [
+    [
+     0.2,
+     1,
+     "health wire quiet: brake"
+    ],
+    [
+     3.5,
+     1,
+     "drive has gone quiet or reports a fault"
+    ],
+    [
+     3.5,
+     1,
+     "reset"
+    ],
+    [
+     12.5,
+     1,
+     "supply cut"
+    ],
+    [
+     28.0,
+     0,
+     "joint moves faster than ordered"
+    ],
+    [
+     28.0,
+     2,
+     "joint moves faster than ordered"
+    ],
+    [
+     75.0,
+     0,
+     "reset"
+    ],
+    [
+     75.0,
+     2,
+     "reset"
+    ],
+    [
+     86.0,
+     0,
+     "supply cut"
+    ],
+    [
+     86.0,
+     2,
+     "supply cut"
+    ]
+   ]
+  },
+  {
+   "board": "corrected",
+   "also": "",
+   "t": 0.85,
+   "frozen_moved_mm": 57.2675,
+   "frozen_beyond_mm": 29.1492,
+   "healthy_moved_mm": 30.7808,
+   "healthy_beyond_mm": 2.6626,
+   "planned_stop_mm": 28.1182,
+   "peak_v": 38.6422,
+   "all_held": true,
+   "contactor_dropped": false,
+   "log": [
+    [
+     0.2,
+     1,
+     "health wire quiet: brake"
+    ],
+    [
+     3.5,
+     1,
+     "drive has gone quiet or reports a fault"
+    ],
+    [
+     3.5,
+     1,
+     "reset"
+    ],
+    [
+     12.5,
+     1,
+     "supply cut"
+    ],
+    [
+     12.5,
+     0,
+     "branch cut: brake"
+    ],
+    [
+     12.5,
+     2,
+     "branch cut: brake"
+    ],
+    [
+     174.0,
+     0,
+     "branch voltage lost"
+    ],
+    [
+     174.0,
+     2,
+     "branch voltage lost"
+    ]
+   ]
+  },
+  {
+   "board": "corrected",
+   "also": "clamp dead",
+   "t": 0.85,
+   "frozen_moved_mm": 57.2675,
+   "frozen_beyond_mm": 29.1492,
+   "healthy_moved_mm": 30.7808,
+   "healthy_beyond_mm": 2.6626,
+   "planned_stop_mm": 28.1182,
+   "peak_v": 38.6422,
+   "all_held": true,
+   "contactor_dropped": false,
+   "log": [
+    [
+     0.2,
+     1,
+     "health wire quiet: brake"
+    ],
+    [
+     3.5,
+     1,
+     "drive has gone quiet or reports a fault"
+    ],
+    [
+     3.5,
+     1,
+     "reset"
+    ],
+    [
+     12.5,
+     1,
+     "supply cut"
+    ],
+    [
+     12.5,
+     0,
+     "branch cut: brake"
+    ],
+    [
+     12.5,
+     2,
+     "branch cut: brake"
+    ],
+    [
+     174.0,
+     0,
+     "branch voltage lost"
+    ],
+    [
+     174.0,
+     2,
+     "branch voltage lost"
+    ]
+   ]
+  },
+  {
+   "board": "corrected",
+   "also": "clamp dead, battery refuses",
+   "t": 0.85,
+   "frozen_moved_mm": 57.268,
+   "frozen_beyond_mm": 29.1497,
+   "healthy_moved_mm": 30.7862,
+   "healthy_beyond_mm": 2.668,
+   "planned_stop_mm": 28.1182,
+   "peak_v": 44.5671,
+   "all_held": true,
+   "contactor_dropped": false,
+   "log": [
+    [
+     0.2,
+     1,
+     "health wire quiet: brake"
+    ],
+    [
+     3.5,
+     1,
+     "drive has gone quiet or reports a fault"
+    ],
+    [
+     3.5,
+     1,
+     "reset"
+    ],
+    [
+     12.5,
+     1,
+     "supply cut"
+    ],
+    [
+     12.5,
+     0,
+     "branch cut: brake"
+    ],
+    [
+     12.5,
+     2,
+     "branch cut: brake"
+    ],
+    [
+     272.0,
+     0,
+     "branch voltage lost"
+    ],
+    [
+     272.0,
+     2,
+     "branch voltage lost"
+    ]
+   ]
+  },
+  {
+   "board": "corrected, branch never cut",
+   "also": "",
+   "t": 0.85,
+   "frozen_moved_mm": 57.2675,
+   "frozen_beyond_mm": 29.1492,
+   "healthy_moved_mm": 31.0081,
+   "healthy_beyond_mm": 2.8899,
+   "planned_stop_mm": 28.1182,
+   "peak_v": 37.9176,
+   "all_held": true,
+   "contactor_dropped": false,
+   "log": [
+    [
+     0.2,
+     1,
+     "health wire quiet: brake"
+    ],
+    [
+     3.5,
+     1,
+     "drive has gone quiet or reports a fault"
+    ],
+    [
+     3.5,
+     1,
+     "reset"
+    ],
+    [
+     13.5,
+     1,
+     "branch switch did not open"
+    ],
+    [
+     28.0,
+     0,
+     "joint moves faster than ordered"
+    ],
+    [
+     28.0,
+     2,
+     "joint moves faster than ordered"
+    ],
+    [
+     75.0,
+     0,
+     "reset"
+    ],
+    [
+     75.0,
+     2,
+     "reset"
+    ],
+    [
+     87.0,
+     0,
+     "branch switch did not open"
+    ],
+    [
+     87.0,
+     2,
+     "branch switch did not open"
+    ]
+   ]
+  },
+  {
+   "board": "corrected, branch never cut",
+   "also": "clamp dead",
+   "t": 0.85,
+   "frozen_moved_mm": 57.2675,
+   "frozen_beyond_mm": 29.1492,
+   "healthy_moved_mm": 31.0081,
+   "healthy_beyond_mm": 2.8899,
+   "planned_stop_mm": 28.1182,
+   "peak_v": 37.9176,
+   "all_held": true,
+   "contactor_dropped": false,
+   "log": [
+    [
+     0.2,
+     1,
+     "health wire quiet: brake"
+    ],
+    [
+     3.5,
+     1,
+     "drive has gone quiet or reports a fault"
+    ],
+    [
+     3.5,
+     1,
+     "reset"
+    ],
+    [
+     13.5,
+     1,
+     "branch switch did not open"
+    ],
+    [
+     28.0,
+     0,
+     "joint moves faster than ordered"
+    ],
+    [
+     28.0,
+     2,
+     "joint moves faster than ordered"
+    ],
+    [
+     75.0,
+     0,
+     "reset"
+    ],
+    [
+     75.0,
+     2,
+     "reset"
+    ],
+    [
+     87.0,
+     0,
+     "branch switch did not open"
+    ],
+    [
+     87.0,
+     2,
+     "branch switch did not open"
+    ]
+   ]
+  },
+  {
+   "board": "corrected, branch never cut",
+   "also": "clamp dead, battery refuses",
+   "t": 0.85,
+   "frozen_moved_mm": 57.268,
+   "frozen_beyond_mm": 29.1497,
+   "healthy_moved_mm": 31.0123,
+   "healthy_beyond_mm": 2.8941,
+   "planned_stop_mm": 28.1182,
+   "peak_v": 44.5671,
+   "all_held": true,
+   "contactor_dropped": false,
+   "log": [
+    [
+     0.2,
+     1,
+     "health wire quiet: brake"
+    ],
+    [
+     3.5,
+     1,
+     "drive has gone quiet or reports a fault"
+    ],
+    [
+     3.5,
+     1,
+     "reset"
+    ],
+    [
+     13.5,
+     1,
+     "branch switch did not open"
+    ],
+    [
+     28.0,
+     0,
+     "joint moves faster than ordered"
+    ],
+    [
+     28.0,
+     2,
+     "joint moves faster than ordered"
+    ],
+    [
+     75.0,
+     0,
+     "reset"
+    ],
+    [
+     75.0,
+     2,
+     "reset"
+    ],
+    [
+     87.0,
+     0,
+     "branch switch did not open"
+    ],
+    [
+     87.0,
+     2,
+     "branch switch did not open"
+    ]
+   ]
+  }
+ ]
+}

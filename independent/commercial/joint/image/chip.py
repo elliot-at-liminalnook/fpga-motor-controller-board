@@ -80,7 +80,7 @@ class ChipDrive(Drive):
         self._say(' '.join([f'run {t_end * 1e6:.4f} {x.q:.15g} {x.qd:.15g} {x.branch_v:.12g} {x.brake_nm:.9g} {int(x.lead)} {int(x.reset)} {int(x.stop_open or self.cut)}', *(f'{max(t, self.t) * 1e6:.3f}:8001:{d.hex()}' for t, d in sorted(due, key=lambda b: b[0]))])); a, b = self._hear().split('|'); s = self.s = [float(v) for v in a.split()]
         for f in b.split():
             at, _, d = f.split(':'); v = decode(bytes.fromhex(d)); self.count += 1
-            if 0 in v: self.said = Report(float(at) * 1e-6, int(v[0]), int(v[15]), v[1] * TAU, v[2] * TAU, v[3], v[4], v[13], self.count)
+            if 0 in v: self.code = float(v[15]); self.said = Report(float(at) * 1e-6, int(v[0]), int(v[15]), v[1] * TAU, v[2] * TAU, v[3], v[4], v[13], self.count)
         h = t_end - self.t; self.t = t_end; self.gear = s[0] / h; return DriveOut(s[0] / h, s[1] / h, s[10], s[2] * 1e-6 if self.ours and s[2] >= 0 else -1.)
 
     def inject(self, kind, on=True, value=0.):
@@ -102,7 +102,7 @@ class ChipDrive(Drive):
         """Length of every control step since the last question, in clock cycles of 1/170 us, and of the period they must fit in."""
         self._say('cycles'); w = self._hear().split(); return dict(zip(('steps', 'middle', 'p99', 'longest', 'period'), map(int, w[1:])))
 
-    def truth(self): s = self.s; return dict(rotor_rad=s[6], rotor_rad_s=s[7], iq_a=s[8], motor_nm=s[9], gear_nm=getattr(self, 'gear', 0.), cap_v=s[10], gates=s[3], fault=float('nan'), peak_a=s[11])
+    def truth(self): s = self.s; return dict(rotor_rad=s[6], rotor_rad_s=s[7], iq_a=s[8], motor_nm=s[9], gear_nm=getattr(self, 'gear', 0.), cap_v=s[10], gates=s[3], fault=getattr(self, 'code', float('nan')), peak_a=s[11])
     def energy(self):
         """The same accounts as level 1. motor.rs adds up all power that enters the gear; what the spring still holds is taken off here. The bridge has no loss here, and cogging is absent."""
         if len(self.s) < 23: return dict.fromkeys('supply lead copper bridge friction cogging gear_work gear_loss winding rotor spring bridge_in shaft'.split(), 0.) | dict(capacitor=self.e0, spring=self.sp0)

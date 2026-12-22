@@ -1,16 +1,30 @@
-# Compare motor controllers without owning any
+# Test robot motor controllers without owning any
 
-**This runs the real code of several motor controllers on the same simulated motors, joints and faults, and scores what the joint does.** It also holds a test environment that grows from one joint to a 24-joint robot. Everything is simulation. No hardware was measured.
+**This runs the real code of several motor controllers on simulated motors, joints and faults, and shows what the joint does.** You can freeze a drive's program and watch the arm stop, compare two drives on one task, or test a 24-joint robot. Everything is simulation. No hardware was measured.
 
-## Compare two drives on one task, in three commands
+## Freeze a drive and watch the arm stop
 
-On Arch Linux, with `git gcc make curl fmt boost python-numpy python-scipy python-yaml` installed. Clone with full history: the pinned Revision E code is read from old commits, so a shallow clone or a zip file will not work.
+On Arch Linux, with `git gcc patch diffutils fmt boost python-numpy python-scipy` installed. Use the address from this repository's own page:
 
 ```sh
-git clone <this repository> repo && cd repo          # works once these folders are committed
-independent/commercial/studies/fresh/setup.sh          # fetch and compile, 1 to 3 minutes, needs a network once
+git clone --depth 1 --filter=blob:none --sparse --branch independent-commercial <address> joint && cd joint
+git sparse-checkout set independent docs/independent-commercial
+python3 -B independent/commercial/studies/fresh2/start.py
+```
+
+**It took 6 minutes on a very busy computer.** The hand moves 102 mm after the program freezes, and the brake holds it. The motor maker's control source, with our repairs, really runs. The motor, gear, brake and safety boards are our models. What you see and why, more faults to try, and a tour: [From a fresh copy to a stopped arm](../../docs/independent-commercial/topics/USEIT.md).
+
+## Compare two drives on one task
+
+This and everything below needs `make curl python-yaml` too, and a **full clone, about 500 MB**. The pinned Revision E code is read from old commits, so the small copy above or a zip file will not work.
+
+```sh
+git clone --single-branch --branch independent-commercial <address> repo && cd repo
+RTIMEOUT=1800 independent/commercial/studies/fresh/setup.sh          # fetch and compile, 1 to 3 minutes on a free computer
 python3 -B -m independent.commercial.studies.fresh.compare force/tendon/pad "moteus, newer settings" "Revision E, newer settings"
 ```
+
+`RTIMEOUT` is the time limit for one job, in seconds. Without it a slow or busy computer passes the usual 120 and the script ends **without a message**.
 
 The last command takes 15 seconds to a minute. It presses a simulated tendon finger to four forces on twelve simulated joints, the same twelve for both. Expect 12 of 12 for each, and a note that twelve joints are too few to rank them.
 
@@ -63,6 +77,8 @@ A pass never means the model matches real hardware.
 
 ## Whose code this is
 
+Every file that is not plain MIT is listed in [NOTICE.md](NOTICE.md). In short:
+
 | Part | Licence | Where |
 |---|---|---|
 | Our own files, unless the file says otherwise | MIT | here |
@@ -74,8 +90,11 @@ A pass never means the model matches real hardware.
 | BAM friction models, by Rhoban | Apache-2.0 | `vendor/bam`, fetched |
 | Published measurements | Each source's own terms | not copied here; addresses in `external/*/sources.tsv` |
 
-Exact commits are in [`vendor.lock`](vendor.lock). Licence texts: [Apache-2.0](studies/fresh/licences/Apache-2.0.txt), [GPL-3.0](studies/fresh/licences/GPL-3.0-or-later.txt). If you hand out a patched moteus or anything built with VESC, include the matching text and source.
+If you hand out a patched moteus or anything built with VESC, include the matching licence text and source.
 
 ## What this does not show
 
-Nothing here was run on a real motor. Other Linux distributions were not tried. What broke on a fresh copy, and what still does: [FRESH.md](../../docs/independent-commercial/topics/FRESH.md).
+- Nothing here was run on a real motor. A stop in the simulation does not make a real arm safe.
+- The safety boards and the repairs to the maker's program are ours. Neither has been built or tried on hardware.
+- Other Linux distributions were not tried. The small clone was tried from a copy on the same computer, not over the public address.
+- What broke on a fresh copy, and what still does: [FRESH.md](../../docs/independent-commercial/topics/FRESH.md).

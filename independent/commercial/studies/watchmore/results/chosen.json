@@ -1,0 +1,18 @@
+{
+ "rules": {
+  "jump": 0.02,
+  "same": 2,
+  "torque": 60.0,
+  "torque_n": 1,
+  "volts": 2.5,
+  "volts_n": 3,
+  "gap": 2.5,
+  "gap_share": 0.3,
+  "gap_acc": 0.12,
+  "wrong_way": 0.5,
+  "still": 0.2,
+  "gap_sum": 0.05
+ },
+ "how": "Development machines only. gap: 13 settings over 9 to 27 h of healthy work in the small model, then the recordings of the big one; the loosest setting that still found 9 of 10 blind current sensors within 4 s of mixed work. torque: healthy work came to 50 N.m, the drive's own limit allows 75. volts: STOPBOARD's 2.5 V. jump: 0.02 rad leaves 3 ms of bus delay at the fastest move, 6.3 rad/s.",
+ "dropped": "force far from the plan, supply power unexplained: see dev.json"
+}

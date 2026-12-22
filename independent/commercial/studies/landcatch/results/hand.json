@@ -1,0 +1,66 @@
+[
+ {
+  "name": "No catch: speed at the 65 mm stop",
+  "hand": 1.2213,
+  "sim": 1.2209,
+  "off_percent": 0.03,
+  "allowed_percent": 4,
+  "unit": "m/s"
+ },
+ {
+  "name": "Windings tied: sinking speed under 8 kg",
+  "hand": 0.1795,
+  "sim": 0.1795,
+  "off_percent": 0.0,
+  "allowed_percent": 2,
+  "unit": "m/s"
+ },
+ {
+  "name": "Windings tied: largest force they can ever make",
+  "hand": 994.0837,
+  "sim": 993.536,
+  "off_percent": 0.06,
+  "allowed_percent": 4,
+  "unit": "N"
+ },
+ {
+  "name": "Brake 4 N.m, no delay: fold until it stands",
+  "hand": 14.534,
+  "sim": 14.9243,
+  "off_percent": 2.69,
+  "allowed_percent": 4,
+  "unit": "mm"
+ },
+ {
+  "name": "Crush block 600 N: length crushed",
+  "hand": 17.1457,
+  "sim": 16.8474,
+  "off_percent": 1.74,
+  "allowed_percent": 4,
+  "unit": "mm"
+ },
+ {
+  "name": "One-way friction 190 N: fold until it stands",
+  "hand": 34.4506,
+  "sim": 34.3868,
+  "off_percent": 0.19,
+  "allowed_percent": 4,
+  "unit": "mm"
+ },
+ {
+  "name": "Spring 2.5 kN/m with 40 N at rest: standing fold",
+  "hand": 15.3813,
+  "sim": 15.3789,
+  "off_percent": 0.02,
+  "allowed_percent": 2,
+  "unit": "mm"
+ },
+ {
+  "name": "Rubber block 50 kN/m: squeezed by",
+  "hand": 20.5468,
+  "sim": 20.3113,
+  "off_percent": 1.15,
+  "allowed_percent": 4,
+  "unit": "mm"
+ }
+]

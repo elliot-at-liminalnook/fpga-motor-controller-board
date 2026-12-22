@@ -1,0 +1,344 @@
+{
+ "command": "bin/light python3 -B studies/fresh2/numbers.py",
+ "label": "stored results read again; no simulation was repeated",
+ "count": {
+  "holds": 15,
+  "condition missing": 8,
+  "does not hold": 2
+ },
+ "rows": [
+  {
+   "page": "RECOMMENDATION.md",
+   "published": "Bought drives plus our add-ons | 94% | 59%",
+   "stored": [
+    94,
+    59
+   ],
+   "verdict": "holds",
+   "remark": ""
+  },
+  {
+   "page": "RECOMMENDATION.md",
+   "published": "Revision E | 1% | 21%",
+   "stored": [
+    1,
+    21
+   ],
+   "verdict": "holds",
+   "remark": ""
+  },
+  {
+   "page": "RECOMMENDATION.md",
+   "published": "bought drives win 53% with free time and Revision E 28%",
+   "stored": [
+    53,
+    28
+   ],
+   "verdict": "holds",
+   "remark": ""
+  },
+  {
+   "page": "RECOMMENDATION.md",
+   "published": "In 83 to 85% of these draws the leg moves further",
+   "stored": [
+    83,
+    84,
+    85
+   ],
+   "verdict": "holds",
+   "remark": ""
+  },
+  {
+   "page": "RECOMMENDATION.md",
+   "published": "Expect about 33 months to a tested two-joint arm, against 70 with Revision E.",
+   "stored": [
+    33,
+    70
+   ],
+   "verdict": "holds",
+   "remark": ""
+  },
+  {
+   "page": "RECOMMENDATION.md",
+   "published": "Eight trials in ten fell between 24 and 53 months for moteus, and 52 and 95 for Revision E",
+   "stored": [
+    [
+     24,
+     53
+    ],
+    [
+     52,
+     95
+    ]
+   ],
+   "verdict": "holds",
+   "remark": ""
+  },
+  {
+   "page": "RECOMMENDATION.md",
+   "published": "8 | 5 / 33 months | 59 / 128 months",
+   "stored": [
+    5,
+    33,
+    59,
+    128
+   ],
+   "verdict": "holds",
+   "remark": ""
+  },
+  {
+   "page": "RECOMMENDATION.md",
+   "published": "about $31,000 and 43 months with moteus, or $48,000 and 99 months with Revision E",
+   "stored": [
+    31000.0,
+    43.0,
+    48000.0,
+    99.0
+   ],
+   "verdict": "holds",
+   "remark": ""
+  },
+  {
+   "page": "RECOMMENDATION.md",
+   "published": "Closed actuators cost $3,000 to $3,900 less for 24 joints.",
+   "stored": [
+    2915,
+    3858
+   ],
+   "verdict": "holds",
+   "remark": ""
+  },
+  {
+   "page": "RECOMMENDATION.md",
+   "published": "the worst simulated hand end 77 mm past its plan with 15:1 gears",
+   "stored": {
+    "brake_20_ms": [
+     77.5,
+     76.6
+    ],
+    "brake_32_ms": [
+     123.5,
+     124.5
+    ]
+   },
+   "verdict": "condition missing",
+   "remark": "The 77 mm needs a 20 ms brake. A later study with a 32 ms brake, the slow end of what our stop boards allow, gives 124 mm on other machines. The \"within 4 mm\" beside it comes from that later study"
+  },
+  {
+   "page": "WHERE-CUSTOM.md",
+   "published": "With 8:1 gears, 128 and 134 mm.",
+   "stored": {
+    "brake_20_ms": [
+     128.1,
+     133.9
+    ],
+    "brake_32_ms": [
+     158.5,
+     165.0
+    ]
+   },
+   "verdict": "condition missing",
+   "remark": "Also with a 20 ms brake. The later study with 32 ms gives 159 and 165 mm"
+  },
+  {
+   "page": "RECOMMENDATION.md",
+   "published": "Each noticed all 960 faults on a falling joint",
+   "stored": [
+    960,
+    960,
+    960
+   ],
+   "verdict": "holds",
+   "remark": "Only a third of the 960 runs lower the joint. The others hold or lift it"
+  },
+  {
+   "page": "WHERE-CUSTOM.md",
+   "published": "the joint turned up to 86 mm further along its path, against 8 mm on Revision E",
+   "stored": [
+    102.3,
+    6.8
+   ],
+   "verdict": "does not hold",
+   "remark": "Our own stored runs hold a worse one: 102 mm on moteus. The 86 and 8 come from a reviewer whose runs are not in the table"
+  },
+  {
+   "page": "RECOMMENDATION.md",
+   "published": "both miss about half the cases where the program believes its own wrong voltage",
+   "stored": {
+    "moteus, check and voltage rule": [
+     103,
+     240
+    ],
+    "moteus, check and both rules": [
+     197,
+     240
+    ],
+    "Revision E newest, monitor": [
+     118,
+     240
+    ]
+   },
+   "verdict": "condition missing",
+   "remark": "True for the voltage rule alone. With both of our rules, as in the virtual joint, moteus noticed 197 of 240 and missed 18%"
+  },
+  {
+   "page": "WHERE-CUSTOM.md",
+   "published": "52 mm on moteus as sold, 19 mm with our check, 17 mm on Revision E",
+   "stored": [
+    52.0,
+    19.0,
+    16.5
+   ],
+   "verdict": "condition missing",
+   "remark": "The row does not say that this too is a 20 ms brake"
+  },
+  {
+   "page": "WHERE-CUSTOM.md",
+   "published": "At half voltage: 45, 39 and 17 mm",
+   "stored": [
+    45.3,
+    39.1,
+    17.1
+   ],
+   "verdict": "holds",
+   "remark": ""
+  },
+  {
+   "page": "WHERE-CUSTOM.md",
+   "published": "It stopped 1 of 400 healthy x1 machines",
+   "stored": [
+    [
+     1,
+     200
+    ],
+    [
+     0,
+     200
+    ]
+   ],
+   "verdict": "condition missing",
+   "remark": "The limit was chosen on the first 200. The honest count is 0 of 200 fresh ones, which still allows 1.5%"
+  },
+  {
+   "page": "RECOMMENDATION.md",
+   "published": "the hand goes 71 to 106 mm past its path with the 24 to 32 ms brake",
+   "stored": [
+    71,
+    106,
+    53,
+    70,
+    106,
+    53
+   ],
+   "verdict": "holds",
+   "remark": "Six machines. The virtual joint gives other numbers because it counts from a planned stop"
+  },
+  {
+   "page": "RECOMMENDATION.md",
+   "published": "Revision E noticed a sensor 3 A wrong in 48 of 48 simulated runs, and moteus in none",
+   "stored": {
+    "x1, shared limits": [
+     0,
+     48
+    ],
+    "x1, fitted dead time, own limits": [
+     0,
+     48
+    ],
+    "Revision E, shared limits": [
+     0,
+     48
+    ],
+    "Revision E, own limits": [
+     48,
+     48
+    ],
+    "Revision E, 180 ns, own limits": [
+     48,
+     48
+    ],
+    "x1, loss measured, own limits": [
+     1,
+     48
+    ]
+   },
+   "verdict": "condition missing",
+   "remark": "Only with limits fitted to each drive. With one shared set, Revision E also sees 0 of 48. A tighter limit on moteus was not tried. 48 runs are 8 machines"
+  },
+  {
+   "page": "RECOMMENDATION.md",
+   "published": "noticed half of 160 simulated faults within 0.063 ms",
+   "stored": [
+    63.291666666666664,
+    160,
+    18.17995833333333
+   ],
+   "verdict": "holds",
+   "remark": ""
+  },
+  {
+   "page": "RECOMMENDATION.md",
+   "published": "Our outside board takes 9 to 65 ms",
+   "stored": [
+    84.12,
+    367.16
+   ],
+   "verdict": "does not hold",
+   "remark": "That range is for a slipped angle sensor in an early study. For weak wrong voltages the outside board took up to 367 ms, and missed one of 960"
+  },
+  {
+   "page": "RECOMMENDATION.md",
+   "published": "The outside board stopped 3 of them",
+   "stored": [
+    400,
+    2,
+    3
+   ],
+   "verdict": "holds",
+   "remark": ""
+  },
+  {
+   "page": "RECOMMENDATION.md",
+   "published": "caught 159 of 160 legs when it engaged within 10 ms, 98 at 20 ms and 17 at 30 ms",
+   "stored": {
+    "wait10": 159,
+    "wait20": 98,
+    "wait30": 17,
+    "corner110_80_10": 111
+   },
+   "verdict": "condition missing",
+   "remark": "For the nominal spring and damper. With 10% more stiffness and 20% less damping the same page gives 111 of 160 at 10 ms"
+  },
+  {
+   "page": "RECOMMENDATION.md",
+   "published": "Without one, even a perfect drive passed 0 of 24 gentle-force tests",
+   "stored": {
+    "bare": [
+     22,
+     24
+    ],
+    "cable": [
+     0,
+     24
+    ],
+    "direct": [
+     22,
+     24
+    ]
+   },
+   "verdict": "condition missing",
+   "remark": "For a cable finger with friction. A finger without friction passed 22 of 24 without a force sensor"
+  },
+  {
+   "page": "WHERE-CUSTOM.md",
+   "published": "It passed 46 of 48 simulated fingers in one noise test and 40 of 48 in another",
+   "stored": [
+    46,
+    46,
+    40
+   ],
+   "verdict": "holds",
+   "remark": ""
+  }
+ ]
+}

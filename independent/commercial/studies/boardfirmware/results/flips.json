@@ -1,0 +1,146 @@
+{
+ "what": "one wrong bit",
+ "label": "our simulation of our compiled program",
+ "steps_ms": 0.5,
+ "sets": [
+  {
+   "moment": "before the first start",
+   "step": 20,
+   "steps": 300,
+   "change": "memory bit turned once",
+   "bits": 8032,
+   "brake_ordered_open": 0,
+   "which": [],
+   "alive_pin_stopped": 0
+  },
+  {
+   "moment": "before the first start",
+   "step": 20,
+   "steps": 300,
+   "change": "reading bit stuck at 0",
+   "bits": 288,
+   "brake_ordered_open": 0,
+   "which": [],
+   "alive_pin_stopped": 0
+  },
+  {
+   "moment": "before the first start",
+   "step": 20,
+   "steps": 300,
+   "change": "reading bit stuck at 1",
+   "bits": 288,
+   "brake_ordered_open": 0,
+   "which": [],
+   "alive_pin_stopped": 0
+  },
+  {
+   "moment": "ready, brake closed, no order to open",
+   "step": 603,
+   "steps": 40,
+   "change": "memory bit turned once",
+   "bits": 8032,
+   "brake_ordered_open": 0,
+   "which": [],
+   "alive_pin_stopped": 0
+  },
+  {
+   "moment": "ready, brake closed, no order to open",
+   "step": 603,
+   "steps": 40,
+   "change": "reading bit stuck at 0",
+   "bits": 288,
+   "brake_ordered_open": 0,
+   "which": [],
+   "alive_pin_stopped": 0
+  },
+  {
+   "moment": "ready, brake closed, no order to open",
+   "step": 603,
+   "steps": 40,
+   "change": "reading bit stuck at 1",
+   "bits": 288,
+   "brake_ordered_open": 0,
+   "which": [],
+   "alive_pin_stopped": 0
+  },
+  {
+   "moment": "after the stop, drive in reset",
+   "step": 2212,
+   "steps": 300,
+   "change": "memory bit turned once",
+   "bits": 8032,
+   "brake_ordered_open": 0,
+   "which": [],
+   "alive_pin_stopped": 0
+  },
+  {
+   "moment": "after the stop, drive in reset",
+   "step": 2212,
+   "steps": 300,
+   "change": "reading bit stuck at 0",
+   "bits": 288,
+   "brake_ordered_open": 0,
+   "which": [],
+   "alive_pin_stopped": 0
+  },
+  {
+   "moment": "after the stop, drive in reset",
+   "step": 2212,
+   "steps": 300,
+   "change": "reading bit stuck at 1",
+   "bits": 288,
+   "brake_ordered_open": 0,
+   "which": [],
+   "alive_pin_stopped": 0
+  },
+  {
+   "moment": "running, then the drive program stops 10 ms later",
+   "step": 2180,
+   "steps": 120,
+   "change": "memory bit turned once",
+   "bits": 8032,
+   "false_stop": 272,
+   "stop_missed": 0,
+   "latest_ms": 0.5,
+   "usual_ms": 0.5,
+   "no_reset": 0,
+   "which": [],
+   "alive_pin_stopped": 0
+  },
+  {
+   "moment": "running, then the drive program stops 10 ms later",
+   "step": 2180,
+   "steps": 120,
+   "change": "reading bit stuck at 0",
+   "bits": 288,
+   "false_stop": 30,
+   "stop_missed": 0,
+   "latest_ms": 0.5,
+   "usual_ms": 0.0,
+   "no_reset": 0,
+   "which": [],
+   "alive_pin_stopped": 0
+  },
+  {
+   "moment": "running, then the drive program stops 10 ms later",
+   "step": 2180,
+   "steps": 120,
+   "change": "reading bit stuck at 1",
+   "bits": 288,
+   "false_stop": 66,
+   "stop_missed": 0,
+   "latest_ms": 0.5,
+   "usual_ms": 0.5,
+   "no_reset": 0,
+   "which": [],
+   "alive_pin_stopped": 0
+  }
+ ],
+ "limits": {
+  "bits": 864,
+  "missed": 0,
+  "longest_ms": 25.5,
+  "hand_ms": 27.0,
+  "bytes": 108
+ }
+}

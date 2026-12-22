@@ -25,9 +25,9 @@ class Lists(unittest.TestCase):
 
     def test_every_job_in_every_state(self): self.assertEqual({(s.job, s.state) for i in range(len(work.STATES)) for s in work.shifts(i)}, {(j, s) for j in work.WORK for s in work.STATES})
 
-    def test_full_effort_by_hand(self):
-        """Peak of a minimum-jerk move: 5.7735 x distance / time^2. 1 rad in 0.25 s: 92 rad/s2, under the drive's setting of 100. With the push it needs over 40 A but less than the 60 A the drive may use: near the ceiling, not over it."""
-        j = JOBS['full effort']; ts = np.arange(.5, .8, 1e-4); a = np.array([j.plan(0, t)[2] for t in ts]); self.assertAlmostEqual(a.max(), 5.7735 / .0625, delta=.1); push = np.array([next((nm for t, _, nm in reversed(j.push) if t <= x), 0.) for x in ts])
+    def test_overload_by_hand(self):
+        """Peak of a minimum-jerk move: 5.7735 x distance / time^2. 1 rad in 0.25 s: 92 rad/s2, under the drive's setting of 100. With the push it needs over 40 A but less than the 60 A the drive may use: near the ceiling. Friction and a machine's own errors then push it over, so a stop is right and 'overload' is not healthy work."""
+        j = JOBS['overload']; ts = np.arange(.5, .8, 1e-4); a = np.array([j.plan(0, t)[2] for t in ts]); self.assertAlmostEqual(a.max(), 5.7735 / .0625, delta=.1); push = np.array([next((nm for t, _, nm in reversed(j.push) if t <= x), 0.) for x in ts])
         i = ((a * (J + data.J_ROTOR * N * N) + G * np.cos([j.plan(0, t)[0] for t in ts]) - push) / N / data.KT25).max(); self.assertTrue(40 < i < 60, i)
 
 
@@ -37,6 +37,11 @@ class Draws(unittest.TestCase):
         s = play.strikes('development', 8); span, a = {}, 0.
         for j in work.WORK: span[j] = a; a += JOBS[j].end - play.LAST - play.begins(j)
         self.assertEqual(sorted(int((span[x.job] + x.t - play.begins(x.job)) / a * 8) for x in s), list(range(8))); v = [abs(JOBS[x.job].plan(0, x.t)[1]) for x in play.strikes('development', 64)]; self.assertGreater(sum(x < .1 for x in v), 12); self.assertGreater(sum(x > 1.5 for x in v), 10); self.assertGreater(sum(.1 <= x <= 1.5 for x in v), 3)
+
+    def test_the_few_for_level_0_move(self):
+        """The first three moments for level 0 were all at rest, so the two levels were compared without any motion. Now fast, slow and still take turns, and they are moments of the big table."""
+        for stream in ('development', 'selection'):
+            m = play.mixed(stream, 3); v = [abs(JOBS[x.job].plan(0, x.t)[1]) for x in m]; self.assertTrue(v[0] > 1.5 > v[1] >= .1 > v[2], v); self.assertLessEqual(set(m), set(play.strikes(stream, 16)))
 
     def test_same_stream_same_strikes_other_stream_others(self): self.assertEqual(play.strikes('development', 5), play.strikes('development', 5)); self.assertNotEqual([x.t for x in play.strikes('development', 5)], [x.t for x in play.strikes('selection', 5)])
 
@@ -146,11 +151,32 @@ class Arithmetic(unittest.TestCase):
         a = fake(lambda t: 0 * t, lambda t: 0 * t); a.trace['j0.fault'] = 68. * (a.trace['t'] > 1.0005); a.trace['j0.gates'] = 1. * (a.trace['t'] < 1.0005); a.log = [(1.0002, 0, 'health wire quiet: brake'), (1.003, 0, 'reset')]; x = scoring.acts(a, 1.); self.assertEqual([y[1] for y in x], ['drive error check', 'health timer', 'watcher'])
         self.assertEqual(scoring.new([(50., 'watcher', 'reset'), (9., 'watcher', 'joint too fast')], [(51., 'watcher', 'reset')]), [(9., 'watcher', 'joint too fast')])
 
+    def test_an_error_code_that_comes_with_the_next_answer(self):
+        """At level 0 the error code is known only from the drive's next answer, 2 ms after it stopped itself. The first joined table therefore called the same stop 'drive watchdog' at level 0 and 'drive error check' at level 1."""
+        a = fake(lambda t: 0 * t, lambda t: 0 * t); a.trace['j0.gates'] = 1. * (a.trace['t'] < 1.0005); a.trace['j0.fault'] = 75. * (a.trace['t'] > 1.0025); a.log = []; self.assertEqual([y[1:] for y in scoring.acts(a, 1.)], [('drive error check', 'error 75')])
+        a.trace['j0.fault'][:] = math.nan; self.assertEqual(scoring.acts(a, 1.)[0][1], 'drive watchdog')
+
     def test_outcomes(self): o = scoring.outcome; self.assertEqual([o(dict(held=h), d, off, a) for h, d, off, a in ((True, [1], 0, False), (False, [1], 0, False), (False, [], 9., False), (False, [], .1, False), (False, [], .1, True))], ['stopped', 'not stopped', 'missed', 'no effect', 'not stopped'])
 
     def test_published_tables_come_from_their_numbers(self):
         for f in sorted(report.OUT.glob('*.json')):
-            if 'made' in (d := json.loads(f.read_text())): self.assertEqual(report.table(d), f.with_suffix('.md').read_text()[:-1], f.name); self.assertEqual(report.tidy(json.loads(json.dumps(report.summary(d['faults'], d['healthy']), default=float))), d['summary'])
+            if 'made' in (d := json.loads(f.read_text())):
+                lay = d['made'].get('layers'); self.assertEqual((report.layer_table if lay else report.table)(d), f.with_suffix('.md').read_text()[:-1], f.name); self.assertEqual(report.tidy(json.loads(json.dumps((report.layer_summary if lay else report.summary)(d['faults'], d['healthy']), default=float))), d['summary'])
+
+
+@unittest.skipUnless(READY.exists(), 'python3 -B -m independent.commercial.joint.image.build')
+class Joined(unittest.TestCase):
+    """Clashes found when the parts ran together, one small case each."""
+    def test_work_done_before_anybody_noticed_is_not_wrong_motion(self):
+        """Battery lost at the start of a lowering: the falling load feeds the drive, the hand goes on with its plan and stops late. 'Beyond a healthy stop' then counts the whole plan, 328 mm in the first table. Wrong motion counts from the moment of the first action."""
+        r = play.Bay('development', play.Strike(1, 'lower', 'as built', .6474)).play(CASES['battery lost']); self.assertGreater(r['beyond_healthy_mm'], 100.); self.assertLess(r['off_before_mm'], scoring.SEEN_MM); self.assertLess(r['wrong_mm'], 40.)
+
+    def test_every_layer_can_be_taken_away(self):
+        """Taking a layer away must change the run it was built for. Same machine, same moment."""
+        s = play.Strike(0, 'lower', 'as built', .75)
+        for off, case, is_there in (("drive's current and voltage checks", 'strong wrong voltage', lambda r: any(a[2] in ('error 75', 'error 68') for a in r['acts'])), ('permission that runs out', 'robot computer silent', lambda r: any(a[2] == 'error 67' for a in r['acts'])), ('health wire', 'drive program frozen', lambda r: any(a[1] == 'health timer' for a in r['acts'])),
+                                    ('supply cut', 'drive program frozen', lambda r: any(a[2] == 'supply cut' for a in r['acts'])), ('both boards', 'strong wrong voltage', lambda r: any(a[1] in ('watcher', 'health timer', 'branch board') for a in r['acts']))):
+            with self.subTest(off): self.assertTrue(is_there(play.Bay('development', s).play(CASES[case]))); self.assertFalse(is_there(play.Bay('development', s, off=off).play(CASES[case])))
 
 
 if __name__ == '__main__': unittest.main()

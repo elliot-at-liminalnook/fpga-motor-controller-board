@@ -1,0 +1,143 @@
+{
+ "solver": "z3 4.16.0",
+ "translation": {
+  "states": 400,
+  "different": 0
+ },
+ "rules": [
+  {
+   "rule": "true at power-up: all of the above",
+   "result": "proved"
+  },
+  {
+   "rule": "kept: codes are whole",
+   "result": "proved"
+  },
+  {
+   "rule": "kept: timers fit",
+   "result": "proved"
+  },
+  {
+   "rule": "kept: flags are 0 or 1",
+   "result": "proved"
+  },
+  {
+   "rule": "kept: a remembered press was a real one",
+   "result": "proved"
+  },
+  {
+   "rule": "kept: a paused joint is not yet late",
+   "result": "proved"
+  },
+  {
+   "rule": "kept: an unanswered silence is not yet late",
+   "result": "proved"
+  },
+  {
+   "rule": "a stop never becomes weaker without a new start",
+   "result": "proved"
+  },
+  {
+   "rule": "a new start needs a press and release by a person since the last start",
+   "result": "proved"
+  },
+  {
+   "rule": "a joint is let go again only at the end of such a start",
+   "result": "proved"
+  },
+  {
+   "rule": "no new start while any joint is not at rest",
+   "result": "proved"
+  },
+  {
+   "rule": "a brake opens only for an order, with the watcher warm and the angle seen",
+   "result": "proved"
+  },
+  {
+   "rule": "an open brake stays open only with branch, run latch, angle, limits and branch volts good",
+   "result": "proved"
+  },
+  {
+   "rule": "after the first 20 ms an open brake needs pulses in this very step",
+   "result": "proved"
+  },
+  {
+   "rule": "a drive that never pulses gets its brake closed within 20.5 ms",
+   "result": "proved"
+  },
+  {
+   "rule": "a pause becomes a stopped drive at 45.5 ms, never later",
+   "result": "proved"
+  },
+  {
+   "rule": "a drive that is fine holds the load until the brake had its 45 ms",
+   "result": "proved"
+  },
+  {
+   "rule": "a silent drive without pulses is in reset within 3.5 ms",
+   "result": "proved"
+  },
+  {
+   "rule": "the branch is cut only when this joint has been told to brake",
+   "result": "proved"
+  },
+  {
+   "rule": "nobody asks: the drive is off after 10 s",
+   "result": "proved"
+  },
+  {
+   "rule": "after a cut only a new start or the main contactor follows",
+   "result": "proved"
+  },
+  {
+   "rule": "a dropped main contactor stays dropped",
+   "result": "proved"
+  },
+  {
+   "rule": "no timer ever goes round",
+   "result": "proved"
+  },
+  {
+   "rule": "ANY wrong bits in the stored stage: the joint is in reset one step later",
+   "result": "proved"
+  },
+  {
+   "rule": "ANY wrong bits in its copy: the same",
+   "result": "proved"
+  }
+ ],
+ "planted": {
+  "SB_PLANT_WRAP": [
+   "kept: a remembered press was a real one",
+   "kept: a paused joint is not yet late",
+   "a drive that never pulses gets its brake closed within 20.5 ms",
+   "a silent drive without pulses is in reset within 3.5 ms",
+   "no timer ever goes round"
+  ],
+  "SB_PLANT_GUARD": [
+   "ANY wrong bits in the stored stage: the joint is in reset one step later",
+   "ANY wrong bits in its copy: the same"
+  ],
+  "SB_PLANT_REOPEN": [
+   "a stop never becomes weaker without a new start",
+   "a brake opens only for an order, with the watcher warm and the angle seen",
+   "a drive that is fine holds the load until the brake had its 45 ms"
+  ],
+  "SB_PLANT_NOPERSON": [
+   "a new start needs a press and release by a person since the last start"
+  ],
+  "SB_PLANT_CUTFIRST": [
+   "the branch is cut only when this joint has been told to brake"
+  ],
+  "SB_OLD_READY": [
+   "kept: an unanswered silence is not yet late",
+   "nobody asks: the drive is off after 10 s"
+  ],
+  "SB_OLD_WARM": [
+   "a brake opens only for an order, with the watcher warm and the angle seen"
+  ],
+  "SB_OLD_ON": [
+   "an open brake stays open only with branch, run latch, angle, limits and branch volts good"
+  ]
+ }
+}

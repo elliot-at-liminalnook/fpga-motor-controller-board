@@ -203,20 +203,17 @@ class Together(unittest.TestCase):
         z = tune.look(data.heavy(('development', 6)), tune.JOBS[0]); self.assertEqual((z['advice'], z['stopped']), ([], []))
         with core.Rig(LOWER, faults=[Fault('x', .3, 'force', 'offset', value=10.)]) as r: r.run(); self.assertEqual([w for _, _, w in r.board.advice], ['force sensor and motor torque disagree']); self.assertIsNone(r.board.first)
     def test_motor_drives_a_dead_branch(self):
-        """Frozen drive, brake that does not grip, branch cut: the falling arm turns the motor into a generator. The bench's motor solver (bench/plant.hpp, not ours to change) gives up when a diode's current stays near 1 nA. PARTS.md has the two lines that cure it."""
-        try: r = core.run(replace(LOWER, end=.82), machines=[data.heavy(('development', 2))], faults=[replace(FROZEN, t=.75), Fault('b', .75, 'brake', 'no_grip')])
-        except RuntimeError as e:
-            self.assertIn('diode commutation did not settle', str(e)); self.skipTest('KNOWN DEFECT in bench/plant.hpp: diode commutation did not settle')
-        self.assertGreater(r.trace['j0.q'].size, 1000)
+        """Frozen drive, brake that does not grip, branch cut: the falling arm turns the motor into a generator. The bench's motor solver gave up when a diode's current stayed near 1 nA. native.py cures our own copy of it."""
+        r = core.run(replace(LOWER, end=.82), machines=[data.heavy(('development', 2))], faults=[replace(FROZEN, t=.75), Fault('b', .75, 'brake', 'no_grip')]); self.assertGreater(r.trace['j0.q'].size, 1000)
     def test_fall_by_hand_with_these_parts(self):
         """From torque off until the brake begins only gravity and gear friction act: the change of momentum is their sum over time. 5 %; here 0.1 %."""
         T = core.run(replace(LOWER, end=.78), faults=[replace(FROZEN, t=.75)]).trace; t = T['t']; k = (t > .751) & (t < .77); p = data.J_LINK * T['j0.qd'] + data.J_ROTOR * 15 * T['j0.rotor_rad_s']; f = -data.G * np.cos(T['j0.q'][k]) + data.FRIC[0] + data.FRIC[1] * abs(T['j0.gear'][k])
         self.assertAlmostEqual((p[k][-1] - p[k][0]) / (f[:-1].sum() * 2.5e-4), 1., delta=.05)
     def test_a_cut_branch_takes_its_healthy_joints_along(self):
-        """STOPBOARD.md: neighbours on a cut branch lose their supply. The frozen joint is braked at once, the others only when the voltage is gone, some 0.07 s later, and never before the cut."""
+        """STOPBOARD.md: neighbours on a cut branch lose their supply. The frozen joint is braked at once, the others at the cut and never before it. Our first version waited until their voltage had gone, 0.02 to 0.07 s later: brake_with_cut=False."""
         s = Job('short', [.1] * 3, [[(.12, .15, 0.)]] * 3, .4); r = core.run(s, faults=[replace(FROZEN, t=.19, joint=1)]); cut = next(t for t, _, w in r.log if w == 'supply cut'); first = {j: min(t for t, i, w in r.log if i == j and w != 'started') for j in range(3)}
         self.assertAlmostEqual(first[1], .1903, delta=2e-4)
-        for j in (0, 2): self.assertGreater(first[j], cut + .02); self.assertEqual(r.trace[f'j{j}.brake'][-1], 4.)
+        for j in (0, 2): self.assertAlmostEqual(first[j], cut, delta=1e-4); self.assertEqual(r.trace[f'j{j}.brake'][-1], 4.)
     def test_every_listed_fault_plays(self):
         """No kind in outside.FAULTS is only a name."""
         value = dict(sag=30., short=.5, weak=.5, noisy=3., offset=.02, noisy_cable=60.)

@@ -1,0 +1,158 @@
+{
+ "nothing": {
+  "copper_W": 3.215,
+  "peak_A": 18.421,
+  "travel_m": 0.1,
+  "part_W": 0.0,
+  "hold_W": 0.0,
+  "kg": 0.0,
+  "total_W": 3.215
+ },
+ "planned brake": {
+  "copper_W": 3.247,
+  "peak_A": 18.537,
+  "travel_m": 0.1,
+  "part_W": 0.0,
+  "hold_W": 6.7,
+  "kg": 0.52,
+  "total_W": 9.947
+ },
+ "two small brakes": {
+  "copper_W": 3.23,
+  "peak_A": 18.476,
+  "travel_m": 0.1,
+  "part_W": 0.0,
+  "hold_W": 9.4,
+  "kg": 0.52,
+  "total_W": 12.63
+ },
+ "magnet brake": {
+  "copper_W": 3.237,
+  "peak_A": 18.503,
+  "travel_m": 0.1,
+  "part_W": 0.0,
+  "hold_W": 12.0,
+  "kg": 0.35,
+  "total_W": 15.237
+ },
+ "spring": {
+  "copper_W": 8.333,
+  "peak_A": 20.935,
+  "travel_m": 0.1,
+  "part_W": 0.0,
+  "hold_W": 0.0,
+  "kg": 0.15,
+  "total_W": 8.333
+ },
+ "damper": {
+  "copper_W": 3.243,
+  "peak_A": 18.421,
+  "travel_m": 0.1,
+  "part_W": 5.346,
+  "hold_W": 0.0,
+  "kg": 0.3,
+  "total_W": 8.589,
+  "damper_life_h": 16.667
+ },
+ "friction": {
+  "copper_W": 11.789,
+  "peak_A": 30.722,
+  "travel_m": 0.1,
+  "part_W": 15.833,
+  "hold_W": 0.0,
+  "kg": 0.25,
+  "total_W": 27.622
+ },
+ "light friction": {
+  "copper_W": 4.619,
+  "peak_A": 19.477,
+  "travel_m": 0.1,
+  "part_W": 9.167,
+  "hold_W": 0.0,
+  "kg": 0.25,
+  "total_W": 13.785
+ },
+ "windings": {
+  "copper_W": 3.215,
+  "peak_A": 18.421,
+  "travel_m": 0.1,
+  "part_W": 0.0,
+  "hold_W": 0.0,
+  "kg": 0.05,
+  "total_W": 3.215
+ },
+ "crush block": {
+  "copper_W": 3.215,
+  "peak_A": 18.421,
+  "travel_m": 0.1,
+  "part_W": 0.0,
+  "hold_W": 0.0,
+  "kg": 0.03,
+  "total_W": 3.215
+ },
+ "rubber block": {
+  "copper_W": 3.215,
+  "peak_A": 18.421,
+  "travel_m": 0.1,
+  "part_W": 0.0,
+  "hold_W": 0.0,
+  "kg": 0.1,
+  "total_W": 3.215
+ },
+ "second drive": {
+  "copper_W": 2.036,
+  "peak_A": 10.418,
+  "travel_m": 0.1,
+  "part_W": 0.0,
+  "hold_W": 0.0,
+  "kg": 0.84,
+  "total_W": 2.036
+ },
+ "windings + spring + rubber block": {
+  "copper_W": 8.333,
+  "peak_A": 20.935,
+  "travel_m": 0.1,
+  "part_W": 0.0,
+  "hold_W": 0.0,
+  "kg": 0.3,
+  "total_W": 8.333
+ },
+ "spring + damper + rubber block": {
+  "copper_W": 13.419,
+  "peak_A": 32.986,
+  "travel_m": 0.1,
+  "part_W": 5.346,
+  "hold_W": 0.0,
+  "kg": 0.55,
+  "total_W": 18.765,
+  "damper_life_h": 16.667
+ },
+ "planned brake + rubber block": {
+  "copper_W": 3.247,
+  "peak_A": 18.537,
+  "travel_m": 0.1,
+  "part_W": 0.0,
+  "hold_W": 6.7,
+  "kg": 0.62,
+  "total_W": 9.947
+ },
+ "windings + rubber block": {
+  "copper_W": 3.215,
+  "peak_A": 18.421,
+  "travel_m": 0.1,
+  "part_W": 0.0,
+  "hold_W": 0.0,
+  "kg": 0.15,
+  "total_W": 3.215
+ },
+ "damper + rubber block": {
+  "copper_W": 3.243,
+  "peak_A": 18.421,
+  "travel_m": 0.1,
+  "part_W": 5.346,
+  "hold_W": 0.0,
+  "kg": 0.4,
+  "total_W": 8.589,
+  "damper_life_h": 16.667
+ }
+}

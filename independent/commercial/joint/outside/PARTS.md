@@ -46,12 +46,16 @@ The motor/joint limit was 0.060 at first and was raised after the first ten deve
 3. **After a planned stop the arm rings on its gear.** The paper's speed rule then resets the drive and cuts the branch. Now the joint may not get further than 0.05 rad from where it is 60 ms after the stop.
 4. **A drive that our own stop wire told to stop is not a fault.**
 5. **Not changed, a weakness:** if the board's processor dies with its pins let go, reset and cut come together. RESETSTOP asks for 3 ms between them.
-6. **Not changed, a cost:** a cut branch takes its healthy joints along, some 70 ms later.
+6. **A cut brakes the healthy joints of that branch at once.** Before, they were braked only when their voltage had sagged, 7 to 16 ms later in our three-joint runs.
+7. **Only current out of the battery means that a cut failed.** Braking current flows back through the open switch's own diode. Our first version took it for a switch that had not opened and dropped the main contactor. That stopped the whole robot and closed the energy's way back.
+8. **A drive that dies in its first 20 ms** after the brake opened is now reported and stays braked.
 
-## Known defect in the motor solver, not ours to edit
+## Defect in the motor solver, cured in our own copy
 
-With a stopped drive, a turning motor and a sagging branch the run ends with "diode commutation did not settle". It hits a frozen drive whose brake does not grip, a short on the branch and a clamp that sticks on.
-Cause: a diode's current hovers near 1 nA and the solver switches it for ever. Cure for `bench/plant.hpp`, tried in a scratch copy: the healthy and the frozen run printed the same digits, and six machines that failed now finish.
+`joint/native.py` applies the cure below to its copy of the source. `bench/plant.hpp` itself still has the defect.
+
+With a stopped drive, a turning motor and a sagging branch the run ended with "diode commutation did not settle". It hit a frozen drive whose brake does not grip, a short on the branch and a clamp that sticks on.
+Cause: a diode's current hovers near 1 nA and the solver switches it for ever. With the cure the healthy and the frozen run print the same digits, and six machines that failed now finish.
 
     // members, before settle():
     double rest[3] = {-1, -1, -1};

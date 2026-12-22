@@ -8,10 +8,9 @@ from .. import core, outside
 from ..outside import data
 from ..parts import NAN, DriveOut
 from ...bench import bm
-from . import level1, scoring, work
+from . import layers, level1, scoring, work
 LOST_MM = 60.                                                      # a healthy run further than this from its plan did not do its work. OUR CHOICE
 AFTER, FROM, LAST, SETTLE = .45, .2, .05, .3                                   # s watched after the fault; strikes begin this long after power-up, end this long before the job's end
-ASK_AT = 2e-3                                                      # s after power-up of the first question to the drive
 TAKES = {'crash', 'lead_cut', 'battery_lost'}                              # faults that end the drive's output by themselves
 
 
@@ -120,7 +119,6 @@ class Rig(core.Rig):
             if f.part not in ('drive', 'brake', 'angle', 'force', 'supply', 'board', 'host', 'bus', 'neighbour'): raise KeyError(f'no part called {f.part}')
         super().__init__(job, machines=machines, drive=lambda m: Drive(drive(m), m), faults=[f for f in faults if f not in mine], neighbour_w=near, parts=w, **k)
         self.faults = list(faults); self.host = Bus(self.host, [m['joint']['gear']['ratio'] for m in machines]); part = dict(bus=self.host, neighbour=near)
-        self.ask = set(); self.events.append((ASK_AT, 0, lambda: self.ask.update(range(self.n))))      # core.Rig asks at time zero, before the drive's program has read its angle. test_the_first_answer_is_not_trusted
         for f in mine:
             self.events.append((f.t, 3, lambda f=f: part[f.part].inject(f.kind, True, f.value)))
             if math.isfinite(f.until): self.events.append((f.until, 3, lambda f=f: part[f.part].inject(f.kind, False, f.value)))
@@ -159,7 +157,19 @@ def strikes(stream, n):
     return out
 
 
-def machine(stream, unit, state='as built', conf=None): return work.state(data.heavy((stream, unit), conf={**level1.CHECK, **(conf or {})}), state)
+def mixed(stream, n, of=16):
+    """n of the `of` strikes of the big table, in turn one still, one slow and one fast by the PLAN's speed. For level 0, where only a few are affordable: the first draw of three happened to hold still each time and compared no motion at all."""
+    s = strikes(stream, of); v = lambda x: abs(work.JOBS[x.job].plan(0, x.t)[1]); kinds = [[x for x in s if v(x) > 1.5], [x for x in s if .1 <= v(x) <= 1.5], [x for x in s if v(x) < .1]]; out = []
+    while len(out) < n and any(kinds): out += [k.pop(0) for k in kinds if k]
+    return out[:n]
+
+
+def machine(stream, unit, state='as built', conf=None): return work.state(data.heavy((stream, unit), conf=conf), state)
+
+
+def without(name, m, drive):
+    """One layer taken away -> (machine, drive, faults that are there all the time)."""
+    o = layers.OFF[name]; m = copy.deepcopy(m); m['board'] = {**m.get('board', {}), **o.get('board', {})}; k = o.get('drive'); return m, (lambda x: drive(x, **k)) if k else drive, o.get('broken', [])
 
 
 def aim(case, strike, stream):
@@ -174,8 +184,9 @@ def aim(case, strike, stream):
 
 class Bay:
     """One machine at its moment: the undisturbed run and the planned stops are made once and serve every fault."""
-    def __init__(self, stream, strike, drive=level1.image, conf=None): self.s, self.stream, self.drive = strike, stream, drive; self.m = machine(stream, strike.unit, strike.state, conf); self.near = work.NEAR.get(strike.state); self.kept = {}
-    def go(self, **k): return run(work.JOBS[self.s.job], [copy.deepcopy(self.m)], end=self.s.t + AFTER, drive=self.drive, near=self.near, settle=SETTLE, **k)
+    def __init__(self, stream, strike, drive=level1.image, conf=None, off='nothing'):
+        self.s, self.stream = strike, stream; self.m, self.drive, self.always = without(off, machine(stream, strike.unit, strike.state, conf), drive); self.near = work.NEAR.get(strike.state); self.kept = {}
+    def go(self, faults=(), **k): return run(work.JOBS[self.s.job], [copy.deepcopy(self.m)], end=self.s.t + AFTER, drive=self.drive, near=self.near, settle=SETTLE, faults=[*self.always, *faults], **k)
     def free(self): return self.kept.get('free') or self.kept.__setitem__('free', self.go()) or self.kept['free']
     def stop(self, t): return self.kept.get(t) or self.kept.__setitem__(t, self.go(stop_at=t)) or self.kept[t]
 
@@ -191,16 +202,22 @@ class Bay:
             if w is None or w.t < s.t + .01: return dict(row, outcome='error')
             r = types.SimpleNamespace(trace=w.trace.table(), log=w.board.log, stopped_t=w.board.first, machines=w.m, peak_v=getattr(w.supply, 'top', NAN), job=w.job, t_fault=s.t, recorder=w.rec); row['until_ms'] = 1e3 * (w.t - s.t)
         if not np.isfinite(r.trace['j0.q']).all(): return dict(row, outcome='error', why='the run gave numbers that are not finite')
-        z = scoring.score(r, good, t0=s.t); did = scoring.new(scoring.acts(r, s.t, any(f.kind in TAKES for f in fs)), scoring.acts(good, s.t) if asked else []); R = r.trace; k = (R['t'] >= s.t) & (R['t'] <= T['t'][-1]); mm = 1e3 * self.m['load']['hand_m']; off = mm * float(np.abs(R['j0.q'][k] - np.interp(R['t'][k], T['t'], T['j0.q'])).max()); rec = r.recorder.rows()
-        how = scoring.outcome(z, did, off, asked) if 'why' not in row else 'not stopped' if z['moved_mm'] > scoring.FELL_MM else 'error'; seen = [a for a in did if a[1] != 'fault itself'] or did
-        return dict(row, outcome=how, first=seen[0][1] if seen else None, first_text=seen[0][2] if seen else None, noticed_ms=seen[0][0] if seen else None, acts=[[round(a, 3), b, c] for a, b, c in did], past_plan_mm=z['past_plan_mm'], moved_mm=z['moved_mm'], beyond_healthy_mm=z['beyond_healthy_mm'] if did or asked or 'why' in row else None, off_path_mm=off, held=z['held'],
+        z = scoring.score(r, good, t0=s.t); did = scoring.new(scoring.acts(r, s.t, any(f.kind in TAKES for f in fs)), scoring.acts(good, s.t) if asked else []); R = r.trace; k = (R['t'] >= s.t) & (R['t'] <= T['t'][-1]); mm = 1e3 * self.m['load']['hand_m']; off = mm * float(np.abs(R['j0.q'][k] - np.interp(R['t'][k], T['t'], T['j0.q'])).max()); rec = r.recorder.rows(); seen = [a for a in did if a[1] != 'fault itself'] or did
+        # a fault that harms nothing until somebody sees it: the hand went on with its plan, and all of that would count as 'beyond a healthy stop'. So the wrong part is counted from the moment of the first action
+        wrong = z['beyond_healthy_mm']; ta = s.t + 1e-3 * seen[0][0] if seen else None
+        if seen and not asked and seen[0][0] > 5. and 'why' not in row:
+            early = (R['t'] >= s.t) & (R['t'] <= ta); before = mm * float(np.abs(R['j0.q'][early] - np.interp(R['t'][early], T['t'], T['j0.q'])).max(initial=0.)); row['off_before_mm'] = before
+            if before < scoring.SEEN_MM and ta < s.t + AFTER - .01: wrong = scoring.score(r, self.stop(round(ta, 5)), t0=ta)['beyond_healthy_mm']
+        how = scoring.outcome(z, did, off, asked) if 'why' not in row else 'not stopped' if z['moved_mm'] > scoring.FELL_MM else 'error'
+        return dict(row, outcome=how, first=seen[0][1] if seen else None, first_text=seen[0][2] if seen else None, noticed_ms=seen[0][0] if seen else None, acts=[[round(a, 3), b, c] for a, b, c in did], past_plan_mm=z['past_plan_mm'], moved_mm=z['moved_mm'], beyond_healthy_mm=z['beyond_healthy_mm'] if did or asked or 'why' in row else None, wrong_mm=wrong if did or asked or 'why' in row else None, off_path_mm=off, held=z['held'],
                     push_ended_ms=z['push_ended_ms'], brake_grips_ms=z['brake_grips_ms'], peak_v=r.peak_v, peak_a=float(R['j0.peak_a'].max()), recorded_before_ms=1e3 * (s.t - float(rec[0, 0])) if r.recorder.trigger is not None else None, seconds=float(R['t'][-1]))
 
 
-def healthy(stream, unit, shift, drive=level1.image, conf=None, **k):
+def healthy(stream, unit, shift, drive=level1.image, conf=None, off='nothing', **k):
     """One healthy run -> a row for scoring.false_stops()."""
     j = work.JOBS[shift.job]; m = machine(stream, unit, shift.state, conf); row = dict(machine=unit, job=shift.job, state=shift.state)
-    try: r = run(j, [m], drive=drive, near=work.NEAR.get(shift.state), **k)
+    m, drive, always = without(off, m, drive)
+    try: r = run(j, [m], drive=drive, near=work.NEAR.get(shift.state), faults=always, **k)
     except RuntimeError as e: return dict(row, stopped=True, why='error: ' + str(e)[-200:], seconds=j.end, error=True, done=False)
     T = r.trace; a = scoring.acts(r, 0.); t = T['t'] > .15; e = 1e3 * m['load']['hand_m'] * np.abs(T['j0.q'] - T['j0.plan'])
     a = [x for x in a if x[0] > 1e3 * j.release or x[1] != 'drive watchdog']      # before the first order the drive has nothing to switch

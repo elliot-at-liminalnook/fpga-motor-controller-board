@@ -1,0 +1,144 @@
+# From a fresh copy to a stopped arm
+
+**You can freeze a robot drive's program and watch the arm stop, without owning a motor. It took 6 minutes from a small copy on a very busy computer.** The hand moved 102 mm after the freeze. A planned stop from the same moment takes 63 mm. The brake decides most of that, not the electronics.
+
+**It is a simulation.** The motor maker's control program really runs, with our repairs. The motor, gear, brake, supply and safety boards around it are our models. Nothing was measured, and it does not show that a real arm would be safe.
+
+## Words
+
+- **Drive:** the board that turns battery power into motor current. Here it is a moteus x1.
+- **Drive program:** the maker's code on the drive's processor. "Frozen" means that it stops running, and the transistors would keep their last setting.
+- **Health wire:** a wire that the running program keeps toggling. Silence means trouble.
+- **Guard timer:** a timer on the drive's processor that we added. If the program stops resetting it, it switches the transistors off after 0.2 ms.
+- **Stop board:** our own small board. It closes the brake when the health wire goes quiet. No such board has been built.
+- **Brake:** springs hold the shaft, and current keeps it free. It takes time to **grip**, 28 ms here.
+- **Planned stop:** the board closes the brake while the healthy drive slows the arm.
+
+## Do it
+
+**1. Install, once.** On Arch Linux. Other systems were not tried.
+
+```sh
+sudo pacman -S --needed git gcc patch diffutils fmt boost python-numpy python-scipy
+```
+
+**2. Get a small copy.** Use the address from this repository's own page.
+
+```sh
+git clone --depth 1 --filter=blob:none --sparse --branch independent-commercial <address> joint && cd joint
+git sparse-checkout set independent docs/independent-commercial
+```
+
+This leaves out the other boards and all history. It is enough for the virtual joint. It is **not** enough for the drive comparisons, which read old commits ([README](../../../independent/commercial/README.md)).
+
+**3. Build, freeze the program and watch.**
+
+```sh
+python3 -B independent/commercial/studies/fresh2/start.py
+```
+
+It downloads the maker's source at two fixed versions and compiles it inside this folder. Nothing is installed on your system. Compiling takes most of the time and needs 0.2 GB of disk. Later runs take about 7 s.
+
+## What you see
+
+An arm lowers 17.3 N·m of weight at its top speed. At 0.75 s its drive program freezes.
+
+<!-- table watch -->
+| After the fault | What happens |
+|---:|---|
+| 0 ms | The program freezes. The transistors keep pushing |
+| 0.2 ms | The stop board sees that the health wire is quiet and orders the brake to close |
+| 0.25 ms | The guard timer has switched the transistors off. The motor no longer pushes |
+| 3.5 ms | A slower check finds that the drive no longer answers |
+| 3.5 ms | The board resets the drive |
+| 12.5 ms | The board cuts the supply |
+| 28.25 ms | The brake grips |
+<!-- end -->
+
+<!-- table stop -->
+| | Hand moves, mm |
+|---|---:|
+| Program frozen | **102** |
+| Planned stop from the same moment | 63 |
+<!-- end -->
+
+**Why so far?** The program freezes, but the weight does not. Until the brake grips, the arm keeps moving and gravity speeds it up. Then the brake slows it. By hand that gives 103 mm. The simulation gives 102 mm. Noticing takes a fraction of a millisecond, so faster electronics would barely help. **A faster brake would.**
+
+Open `independent/commercial/build/fresh2/watch.html` for a moving picture, ten times slowed.
+
+## Break something else
+
+```sh
+W="python3 -B -m independent.commercial.studies.fresh2.watch"
+$W --list                                   # every fault and job
+$W "drive program frozen" --at 0.3          # another moment
+$W "brake does not grip" --then-stop        # this one is not caught: the arm falls
+```
+
+Run the last one. Only the brake can hold this arm when the drive lets go, so no electronics can save it. [One complete virtual joint](VIRTUALJOINT.md) runs every fault on many machines.
+
+## The rest of the environment
+
+| You want to | Go to | Copy needed |
+|---|---|---|
+| Try every fault on one joint | [Virtual joint](VIRTUALJOINT.md) | Small |
+| Compare moteus, VESC, ODrive, SimpleFOC and Revision E on one task | [README](../../../independent/commercial/README.md#compare-two-drives-on-one-task) | Full |
+| Test your own control code | [README](../../../independent/commercial/README.md#add-your-own-controller) | Full |
+| Test a leg or a 24-joint robot | [Robot environment](../../../independent/commercial/openstack/README.md) | Full |
+| Run the maker's compiled program in a processor model | [Emulator](../../../independent/commercial/emulator/README.md), 6 GB | Full |
+| Choose parts | [Recommendation](../RECOMMENDATION.md) | None |
+| Reuse the code | [Whose work is in this folder](../../../independent/commercial/NOTICE.md) | None |
+
+## What broke on a fresh copy
+
+We followed the older guide as a stranger, in a closed-off folder with only Arch packages.
+
+<!-- table broke -->
+| Trouble | Now |
+|---|---|
+| A zip file or `git archive` copy: the old setup script stops, because it reads old commits | Use a clone. The small copy here reads no old commit |
+| The old setup script never built the drive program of the virtual joint. That build wanted a 6 GB toolchain | `start.py` builds only what is needed from the committed patch |
+| The old setup script ended after 9 minutes **without a message**: one compile job passed the 120 s limit on a busy computer | `start.py` allows 1,800 s. For the old script, set `RTIMEOUT=1800`. It still gives no message |
+| Nine files hold one person's folder names. Two builds read the place of a library from there | `start.py` goes around it. The files still need repair |
+| Our own new script failed on its first fresh start: one import was missing | Repaired, with a test |
+<!-- end -->
+
+## Our published numbers, read again
+
+We took 25 numbers from the [recommendation](../RECOMMENDATION.md) and [Where custom hardware wins](../WHERE-CUSTOM.md) and worked each out again from the stored results.
+
+<!-- table numbers -->
+| Verdict | Numbers |
+|---|---:|
+| Holds | 15 |
+| Condition missing | 8 |
+| Does not hold | 2 |
+<!-- end -->
+
+The ones that did not pass:
+
+<!-- table wrong -->
+| Page | Published | Verdict | Why |
+|---|---|---|---|
+| Recommendation | the worst simulated hand end 77 mm past its plan with 15:1 gears | Condition missing | The 77 mm needs a 20 ms brake. A later study with a 32 ms brake, the slow end of what our stop boards allow, gives 124 mm on other machines. The "within 4 mm" beside it comes from that later study |
+| Where-custom | With 8:1 gears, 128 and 134 mm. | Condition missing | Also with a 20 ms brake. The later study with 32 ms gives 159 and 165 mm |
+| Where-custom | the joint turned up to 86 mm further along its path, against 8 mm on Revision E | Does not hold | Our own stored runs hold a worse one: 102 mm on moteus. The 86 and 8 come from a reviewer whose runs are not in the table |
+| Recommendation | both miss about half the cases where the program believes its own wrong voltage | Condition missing | True for the voltage rule alone. With both of our rules, as in the virtual joint, moteus noticed 197 of 240 and missed 18% |
+| Where-custom | 52 mm on moteus as sold, 19 mm with our check, 17 mm on Revision E | Condition missing | The row does not say that this too is a 20 ms brake |
+| Where-custom | It stopped 1 of 400 healthy x1 machines | Condition missing | The limit was chosen on the first 200. The honest count is 0 of 200 fresh ones, which still allows 1.5% |
+| Recommendation | Revision E noticed a sensor 3 A wrong in 48 of 48 simulated runs, and moteus in none | Condition missing | Only with limits fitted to each drive. With one shared set, Revision E also sees 0 of 48. A tighter limit on moteus was not tried. 48 runs are 8 machines |
+| Recommendation | Our outside board takes 9 to 65 ms | Does not hold | That range is for a slipped angle sensor in an early study. For weak wrong voltages the outside board took up to 367 ms, and missed one of 960 |
+| Recommendation | caught 159 of 160 legs when it engaged within 10 ms, 98 at 20 ms and 17 at 30 ms | Condition missing | For the nominal spring and damper. With 10% more stiffness and 20% less damping the same page gives 111 of 160 at 10 ms |
+| Recommendation | Without one, even a perfect drive passed 0 of 24 gentle-force tests | Condition missing | For a cable finger with friction. A finger without friction passed 22 of 24 without a force sensor |
+<!-- end -->
+
+"Condition missing" means that the number is stored, but the page leaves out something that changes how you would read it.
+
+## What this does not show
+
+- **Nothing about a real arm.** No motor turned. A real brake, gear or processor can fail in ways that we did not model.
+- **One nominal machine at one moment.** Other machines, loads and moments stop later. See the spread in [One complete virtual joint](VIRTUALJOINT.md).
+- **The virtual joint is still being checked** by another part of this project, so its numbers may change slightly.
+- **The safety boards exist on paper only.** The 200 µs guard timer on the drive is our model too.
+- **The download was tested against a copy on the same computer,** not over the public address. A slow connection adds time. The partial clone depends on the server allowing it. If yours refuses, leave out `--filter=blob:none`; the copy is then about 400 MB.
+- **Reading a stored result again** shows that a page quotes it correctly. It does not show that the simulation was right.

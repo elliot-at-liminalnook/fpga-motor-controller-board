@@ -4,13 +4,13 @@ import math, unittest
 from dataclasses import replace
 import numpy as np
 from independent.commercial.joint import core
-from independent.commercial.joint.cases import FAULTS, JOBS, score
+from independent.commercial.joint.cases import FAULTS, JOBS, level1, play, score
 from independent.commercial.joint.cases.contract import Cases                      # noqa: F401  run here
 from independent.commercial.joint.image.contract import Frames, Level0             # noqa: F401
 from independent.commercial.joint.outside import data, supply
 from independent.commercial.joint.outside.contract import Outside                  # noqa: F401
 from independent.commercial.joint.parts import Fault
-FROZEN = FAULTS['drive program frozen']; G, N, KT = 17.28, 15., .083; J, JR = .18, 5.33232e-4
+FROZEN = FAULTS['drive program frozen']; G, N, KT, J, JR = data.G, data.RATIO, data.KT25, data.J_LINK, data.J_ROTOR; F0, F1 = data.FRIC      # the nominal machine's own numbers, one source
 
 
 class Whole(unittest.TestCase):
@@ -38,12 +38,12 @@ class Whole(unittest.TestCase):
         self.assertLess(400 * np.abs(a.trace['j0.q'][-400:] - b.trace['j0.q'][-400:]).max(), .3); self.assertLess(abs(a.audit['supply']), 1e-3 * a.audit['moved'])
 
     def test_holding_current_by_hand(self):
-        """At rest at q the motor carries (load -+ friction) / ratio: with q = 0.49, 15.2 -+ 1.87 N.m, 10.7 to 13.8 A. Same limits that the gear friction allows."""
-        T = self.ok.trace; k = (T['t'] > .45) & (T['t'] < .54); load = G * math.cos(T['j0.q'][k].mean()); f = .4057 + .0965 * load; i = T['j0.iq_a'][k].mean(); self.assertTrue((load - f) / N / KT - .1 < i < (load + f) / N / KT + .1, i)
+        """At rest at q the motor carries (load -+ friction) / ratio: with q = 0.5, 15.2 -+ 2.4 N.m, 10.2 to 14.2 A at the magnets' cold strength. Same limits that the gear friction allows."""
+        T = self.ok.trace; k = (T['t'] > .45) & (T['t'] < .54); load = G * math.cos(T['j0.q'][k].mean()); f = F0 + F1 * load; i = T['j0.iq_a'][k].mean(); self.assertTrue((load - f) / N / KT - .1 < i < (load + f) / N / KT + .1, i)
 
     def test_fall_before_the_brake_by_hand(self):
         """From torque off to 21 ms later nothing but gravity and gear friction acts: the momentum J qd + Jr N w changes by the time integral of -G cos q + friction. 5 %."""
-        T = self.bad.trace; t = T['t']; k = (t > FROZEN.t + 1e-3) & (t < FROZEN.t + 20e-3); p = J * T['j0.qd'] + JR * N * T['j0.rotor_rad_s']; f = -G * np.cos(T['j0.q'][k]) + .4057 + .0965 * abs(T['j0.gear'][k])
+        T = self.bad.trace; t = T['t']; k = (t > FROZEN.t + 1e-3) & (t < FROZEN.t + 20e-3); p = J * T['j0.qd'] + JR * N * T['j0.rotor_rad_s']; f = -G * np.cos(T['j0.q'][k]) + F0 + F1 * abs(T['j0.gear'][k])
         self.assertAlmostEqual((p[k][-1] - p[k][0]) / (f[:-1].sum() * 2.5e-4), 1., delta=.05)
 
     def test_brake_holds_the_load(self):
@@ -79,10 +79,32 @@ class Whole(unittest.TestCase):
         with self.assertRaises(KeyError): core.run(JOBS['short'], faults=[Fault('x', .1, 'drive', 'no such thing')])
 
     def test_three_copies_on_one_branch(self):
-        """The leg to come: three joints, one supply and one board. Unloaded copies do what one does. Only joint 1 freezes, only joint 1 is braked."""
+        """The leg to come: three joints, one supply and one board. Copies do what one does. Only joint 1 freezes and only joint 1 is braked at once. Then the board cuts the branch, because a loaded joint still moves after the reset, and brakes the two healthy joints at that moment."""
         s = JOBS['short']; j = replace(s, q0=s.q0 * 3, moves=s.moves * 3); one = core.run(s).trace; three = core.run(j).trace
         for i in range(3): self.assertLess(400 * np.abs(three[f'j{i}.q'] - one['j0.q']).max(), .3)
-        r = core.run(j, faults=[replace(FROZEN, t=.19, joint=1)]); self.assertEqual({q[1] for q in r.log if q[2] != 'started'}, {1}); self.assertEqual(r.trace['j0.brake'][-1], 0.); self.assertEqual(r.trace['j1.brake'][-1], 4.)
+        r = core.run(j, faults=[replace(FROZEN, t=.19, joint=1)]); log = [q for q in r.log if q[2] != 'started']; self.assertEqual((log[0][1], log[0][2]), (1, 'health wire quiet: brake')); cut = next(q[0] for q in log if q[2] == 'supply cut'); self.assertLess(cut, .19 + .025)
+        T = r.trace; early = (T['t'] > .15) & (T['t'] < cut); self.assertEqual(T['j0.brake'][early].max(), 0.); self.assertEqual(T['j1.brake'][-1], 4.); others = [q[0] for q in log if q[1] in (0, 2)]; self.assertAlmostEqual(min(others), cut, delta=1e-4)
+
+
+class Joined(unittest.TestCase):
+    """What went wrong when the three parts were joined. One small case each."""
+    def test_the_solver_no_longer_gives_up_on_a_dead_branch(self):
+        """Frozen drive and a brake that does not grip: the joint falls and spins the motor on a sagging branch. By hand from 5 ms after the fault: the fall never gains more than G / (J + Jr N^2) x t."""
+        r = core.run(JOBS['lower'], faults=[replace(FROZEN, t=.75), Fault('b', .75, 'brake', 'no_grip')], end=.85); T = r.trace; k = T['t'] >= .75; self.assertAlmostEqual(T['t'][-1], .85, places=6); self.assertLess(abs(T['j0.qd'][k][-1] - T['j0.qd'][k][0]), G / (J + JR * N * N) * .1); self.assertFalse(score(r)['held'])
+
+    def test_a_drive_that_dies_before_it_is_trusted(self):
+        """The board trusts the health wire after 20 ms of pulses. A drive that crashed inside those 20 ms was braked, but nobody was told and a late pulse would have opened the brake again."""
+        for t, text in ((.035, 'health wire quiet: brake'), (.01, 'health wire never started: brake stays closed')):
+            r = play.run(JOBS['hold'], [data.heavy(conf=level1.CHECK)], faults=[Fault('x', t, 'drive', 'crash')], end=.2); self.assertEqual(r.log[0][2], text); self.assertEqual(r.trace['j0.brake'][-1], 4.); self.assertLess(400 * np.ptp(r.trace['j0.q']), 30.)
+
+
+    def test_braking_neighbours_do_not_drop_the_main_contactor(self):
+        """Three joints lower together, one freezes, the branch is cut. The two others are slowing down and send current back through the open switch's own diode. The board's first version took that for a switch that had not opened and dropped the main contactor:
+        the whole robot lost its supply, and with a dead clamp the braking energy had nowhere to go. By hand: the diode path holds the branch near battery + 0.8 V + 20 mohm x current, under 40 V; without it only the suppressor diodes are left, above 44 V."""
+        L = JOBS['lower']; j = replace(L, q0=L.q0 * 3, moves=L.moves * 3); fs = [replace(FROZEN, joint=1), Fault('c', FROZEN.t, 'supply', 'clamp_dead')]; peak = {}
+        for how in ('both ways', 'amps'):
+            m = [data.heavy() for _ in range(3)]; m[0]['board'] = dict(cut_check=how, brake_with_cut=how == 'amps'); r = core.run(j, machines=m, faults=fs, end=.95); peak[how] = r.peak_v; self.assertEqual(any('contactor' in q[2] for q in r.log), how == 'both ways')
+        self.assertLess(peak['amps'], 40.); self.assertGreater(peak['both ways'], 44.)
 
 
 if __name__ == '__main__': unittest.main()
