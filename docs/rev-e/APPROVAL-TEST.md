@@ -1,0 +1,7 @@
+# Can a fixed contact response work without knowing the object?
+
+**Keep the 500 µs limit and vary the physical evidence.** Compare the [earlier hand signal](THRESHOLDS-TEST.md) and the [2 mm retreat](RETREAT-TEST.md) together. Select one hand threshold from the completed comparison and use it for all new motions. Use the 2 N/mm tip with 6 mm available at both speeds. Hold the clearance check, bridge measurement model, elbow criterion and paired disable fixed.
+
+Use four fresh devices per approach with 11.7, 18.6, 29.1 and 36.1 mm to contact, 8, 25, 55 or 100 N/mm walls and damping of 0, 5, 12 or 20 N·s/m. Use the same physical variation at both speeds. Repeat selected trials with a 3 mm retreat at 2 N. Include a different payload, 1.5 ms latency, silent hand, extra mechanical clearance, weaker drive shaft and a smaller integration step. Count agreement failures, limit stops, peak and final pressures and every refusal. Keep contact forces in newtons.
+
+Probe hand errors that affect both arithmetic paths. Include independent noise, short correlated interference, mounting offset, gain errors and a bogus reading in empty space. Compare indicated contact with independent motion and force. A freely moving arm may legitimately stop as a result of the injected fault. Count true false confirmations separately from correctly rejected or unobserved bad data. Preserve original delivery and independent missing and unexpected deadlines. Never infer an acceptable human impact force from these screens.

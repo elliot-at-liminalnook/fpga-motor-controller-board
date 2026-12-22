@@ -1,0 +1,7 @@
+# Match contact thresholds without extending the timeout
+
+**A slowly rising force takes time to cross two different thresholds.** The [damping challenge](PAD-TEST.md) includes contact pairs with too little damping to jump immediately above 2 N. At 0.12 m/s, 2 N/mm and no damping, gaining 1 N requires about 4.2 ms before accounting for the wall. Waiting only 500 µs for that change can reject a real object, even if both instruments are accurate.
+
+Test triggering earlier on the 2 kHz hand reading. Preserve the existing 1 N independent indication, contradictory input veto, 500 µs deadline, 2 N unconditional trigger, paired authorization, upper limits and motor protections. Apply the enabling condition to both the proposed contact response and independent trajectory calculation. Neither source can extend the deadline. Verify 2 N behavior against stored histories.
+
+Compare 2, 1.10 and 1 N on fresh 340 ms scans with three contact distances, damping of 0, 5, 12 and 18 N·s/m and the more compliant 6 mm tip. Hold commanded retreat at 3 mm in this comparison. Rank settings by completed tasks, then lower peak force, then higher trigger threshold. The trigger is held across physical variations. Keep missed and false reports, bottoming, residual pressure, dependence on the measurement phase and limits of first-contact protection. A useful earlier reaction also needs an obstacle-free test under noise, drift and errors common to the local pair.

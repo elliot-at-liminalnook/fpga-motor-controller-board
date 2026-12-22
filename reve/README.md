@@ -517,3 +517,17 @@ python3 -Bm reve.lab.recorder
 python3 -Bm reve.lab.store_proof
 python3 -Bm unittest reve.tests.test_recorder'
 ```
+
+## Contact authority and encoder limits
+
+The [speed audit](../docs/rev-e/RATING.md) splits out-of-range sensor histories from logic evidence. The [arm experiments](../docs/rev-e/CONTACT.md) depend on the isolated ARM environment and [reference activity](../docs/rev-e/REACTION.md). Run each internally parallel simulation as a single queued job. The traces hash the two motor histories and both contact decisions.
+
+```sh
+python3 -Bm reve.lab.rating
+QTHREADS=1 QTIMEOUT=5000 revc/force/affordable/team/q bash -ec '
+python3 -Bm reve.lab.paired_arm
+for study in compliance pad_check retreat thresholds approval; do
+    python3 -Bm reve.lab."$study" --workers 3
+done
+python3 -Bm unittest reve.tests.test_rating reve.tests.test_approach reve.tests.test_force_margin'
+```
