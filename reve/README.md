@@ -2,7 +2,19 @@
 
 **Use the controller separately from the laboratory.** The [controller](controller) contains device-facing logic. [Examples](examples) define applications. The [lab](lab) supplies independent measurements, plant dynamics and scoring. No command here programs hardware. See the [plan](../REV-E-PLAN.md) for scope.
 
-## Check the starting point first
+## Rebuild the report and run the tracked tests offline
+
+**Start here on a fresh checkout with Git history.** The [single command](lab/verify_study.py) checks the preserved revisions, verifies the saved evidence, recreates the page in memory and compares its bytes. It rebuilds the native C and C++ test libraries before running the versioned tests. This catches missing test dependencies that plain discovery can silently skip. Run at the project root with the lab environment. The original host used Python 3.14.10, NumPy 2.5.5, SciPy 1.18.1 and GCC 16.2.1 on x86-64 Linux.
+
+```sh
+QTHREADS=1 QTIMEOUT=600 revc/force/affordable/team/q python3 -Bum reve.lab.verify_study
+```
+
+Only the ODrive document mutation and moteus-n1 board-file mutation may be skipped when their local originals are absent. The command reports each skip. Append `--local` on the original workstation to require both, check all 294 cached file records and reject every skip. The 120 web observations have no archived file. Neither mode reruns the full research program or performs the separate browser check.
+
+To use the controller without this environment, [enter a motor in the local page](../docs/rev-e/index.html#fit/custom) or follow the [standard-library guide](../docs/rev-e/BUILDER.md).
+
+## Check the earlier work and any additional local tests
 
 From the repository root, use the existing Python environment. Keep expensive jobs serial on a shared workstation. The prior studies depend on local inputs, including a held archive which cannot be recreated by a code checkout alone.
 
@@ -13,7 +25,7 @@ python3 -B -c 'from revc.check import documents; documents()'
 python3 -Bm unittest discover -s reve/tests -t .
 ```
 
-The first command checks for changes in preserved paths against `a16aeba` and verifies the receipt from Revision C. The second checks earlier documentation and root links. The third runs new unit tests. A reproduced failure still blocks the engineering claim.
+The first command checks for changes in preserved paths against `a16aeba` and verifies the receipt from Revision C. The second checks earlier documentation and root links. It needs Revision B's local `board/rev-b/out/qualification/report-00381bf9d8ec/sources.csv` for a link in C's boundary review. A clean checkout lacks that file. Leave the original check intact. The third command also finds uncommitted test modules. A reproduced failure still blocks the engineering claim.
 
 ## Reproduce selected older experiments
 
