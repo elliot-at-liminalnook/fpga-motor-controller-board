@@ -1,0 +1,3 @@
+condition,stress,margin,attempts,tripped,earlier,earlier_good,correct,incorrect,declined,no_success,original
+preloaded,standard,1.0,156,0,156,154,135,0,19,2,23
+small,standard,0.55,156,0,156,50,18,1,58,79,5

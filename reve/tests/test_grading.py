@@ -104,3 +104,14 @@ class TorqueGrade(unittest.TestCase):
             if review:self.assertEqual(review[0]['option'],d['winner'])
 
     def test_selection_screen(self):self.audit('selection',156)
+
+    def test_challenge(self):self.audit('challenge',400)
+
+    def test_confirmation(self):
+        self.audit('confirmation',312)
+        picks=[a for a in rows('fine_confirmation-grades') if int(a['admit'])]
+        failures=[a for a in picks if not int(a['qualified_truth'])]
+        self.assertEqual([(a['index'],a['spec'],a['condition']) for a in failures],
+                         [('8705','2','small')])
+        self.assertEqual(sum(a['condition']=='preloaded' for a in picks),135)
+        self.assertEqual(sum(a['condition']=='small' for a in picks),19)
