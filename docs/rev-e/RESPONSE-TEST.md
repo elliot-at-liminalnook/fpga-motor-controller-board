@@ -1,0 +1,7 @@
+# Can two feedback gains recover the landings that still move?
+
+**Try the existing controller before adding a sensor or another timed command.** The plate reduced impact but four systems exceeded the speed requirement. Freeze the 28 kN/m spring with a 240 N·s/m damper in both directions. Also check the original 32/160 moving plate as a substitution.
+
+Use the ordinary local compression law. Search response parameters 18–66 radians/s in steps of 2 and damping ratios 0.35–1.35 in steps of 0.05. Keep the 31.5 A peak, 20 A holding cap, 0.2 mm contact threshold, 25 mm reference and full electrical screens. Test 24 selection systems 13080–13103 including variation of the shoe. Use the three-mass ranking approximation. Maximize clear trials, then completed trials. Break ties by lower maximum body speed over the final 40 ms, then lower peak force. Take the first six separated by at least 4 radians/s or 0.10 damping ratio plus the unchanged control into switched motor selection. Try a slow, medium and fast response among the finalists if present.
+
+Freeze the selected pair before scoring 64 independent new assemblies 13160–13223. Compare the unchanged law, the new pair, reduced inductance and the previous shoe. Repeat at 1.5 m/s and with a 2 ms misreported delay. Preserve the 400 ms time, 30 mm/s speed and 327.54 N research thresholds. No new sensor or unmeasured physical signal may enter this comparison. Score electrical continuity, weak or late sensors and lost support separately.
