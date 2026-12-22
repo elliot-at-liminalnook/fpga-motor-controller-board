@@ -1,0 +1,4 @@
+id	type	url	locator
+eaedr	pdf	https://docs.broadcom.com/doc/AV02-0088EN	Broadcom / Avago AEDR-8300 series AV02-0088EN June 21 2007 pp. 2–6, 8, 10 • center phase, pulse shape, mounting, disk and ordering
+eamten	pdf	https://www.sameskydevices.com/product/resource/amt10.pdf	Same Sky AMT10 June 23 2026 pp. 1–2, 4 • accuracy, shaft and resolution-dependent speed
+eamtenfaq	html	https://www.sameskydevices.com/amt-faq	Same Sky AMT FAQ • position error and acceleration, sampling and moving average

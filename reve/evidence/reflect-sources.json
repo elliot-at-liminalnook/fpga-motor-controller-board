@@ -1,0 +1,26 @@
+{
+  "observed_utc": "2026-12-22",
+  "sources": {
+    "eaedr": {
+      "id": "eaedr",
+      "locator": "Broadcom / Avago AEDR-8300 series AV02-0088EN June 21 2007 pp. 2–6, 8, 10 • center phase, pulse shape, mounting, disk and ordering",
+      "sha256": "c431a3c3d9e9406d85806b7167b67173080ba16cd795b8d5a5c11d5de1465656",
+      "type": "pdf",
+      "url": "https://docs.broadcom.com/doc/AV02-0088EN"
+    },
+    "eamten": {
+      "id": "eamten",
+      "locator": "Same Sky AMT10 June 23 2026 pp. 1–2, 4 • accuracy, shaft and resolution-dependent speed",
+      "sha256": "f103ff5167360cd620d812c73325cce0b341eaaf9a2758c78d2886c57668589b",
+      "type": "pdf",
+      "url": "https://www.sameskydevices.com/product/resource/amt10.pdf"
+    },
+    "eamtenfaq": {
+      "id": "eamtenfaq",
+      "locator": "Same Sky AMT FAQ • position error and acceleration, sampling and moving average",
+      "sha256": "ed91fe52c2be739c969f2bcb4194888d956a66414723c1292a7e2de9b1115fe5",
+      "type": "html",
+      "url": "https://www.sameskydevices.com/amt-faq"
+    }
+  }
+}
