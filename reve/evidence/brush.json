@@ -1,0 +1,65 @@
+{
+  "baseline": "a16aeba982c757b4c649875311ef08153294c5ba",
+  "inputs": {
+    "docs/rev-e/BRUSH-TEST.md": "e789f9844d43e9038627e5249f8a457f0f9a4394c7ddd80c34b19981f978cf4c",
+    "revd/market/refresh.py": "f1e3f9609da4a0b362e53425d833250df7fb8411d1f860adcd10d57945f39cec",
+    "reve/controller/pulse_dc.py": "0fc748ce56fdb56ddb6a8b056d34ba90f274193bf31e7a69641096c07226072d",
+    "reve/evidence/brush-stock.json": "a3667a1b2c6061ec555056ddb74dfdf62cd05f6ad94d58347289228d8d787a7a",
+    "reve/evidence/brushed-sources.json": "42486e284993f0770364406128b2c4a9e0c8fbb609c24169bedb7a0e70d01746",
+    "reve/lab/brush.py": "05ad9c5451328be0a743d52bd5073eda3a3e99f3be0e342b0ecd7bc06fc2345a",
+    "reve/lab/records.py": "813b8f5d267c87316b7493c6b4b634cb1a2608b6d07c06f5ec6374179a135a18",
+    "reve/reference/brushed.tsv": "425606b08e15158564a016e04e4fb8c90de7682e7c3d93ed11338449da37d747"
+  },
+  "outputs": {
+    "reve/evidence/brush-interval.csv": "57d0eb430553393e2e2a65fa7c3e50055eebaef3cf62577d7092b030152c63da",
+    "reve/evidence/brush-periodic.csv": "720fa43e8cdce5cb106de0b33695e46041ea13844273c85c9d494e3eee66cec4"
+  },
+  "python": "3.14.10",
+  "results": {
+    "parts": [
+      {
+        "heat": 100.0,
+        "name": "none",
+        "nominal": 0.0,
+        "saturation": 100.0,
+        "uH": 0.0,
+        "upper": 0.0
+      },
+      {
+        "heat": 0.7,
+        "name": "swpa6028",
+        "nominal": 0.5,
+        "saturation": 0.65,
+        "uH": 100.0,
+        "upper": 0.65
+      },
+      {
+        "heat": 0.8,
+        "name": "swpa6045",
+        "nominal": 0.433,
+        "saturation": 0.95,
+        "uH": 100.0,
+        "upper": 0.563
+      },
+      {
+        "heat": 1.25,
+        "name": "swpa8040",
+        "nominal": 0.196,
+        "saturation": 1.45,
+        "uH": 68.0,
+        "upper": 0.255
+      }
+    ],
+    "paths": {
+      "eb8213": [
+        0.37,
+        0.67
+      ],
+      "eb8833": [
+        0.49,
+        0.74
+      ]
+    },
+    "tests": 207360
+  }
+}

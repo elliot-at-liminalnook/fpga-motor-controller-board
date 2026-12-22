@@ -1,0 +1,75 @@
+{
+  "observed_utc": "2026-12-22",
+  "sources": {
+    "drv8213": {
+      "id": "drv8213",
+      "locator": "Texas Instruments SLVSGV9 Aug 2023, pp.3,5–8, DSG, low gain, PWM frequency, switch resistance, deglitch, timing, regulation and overcurrent delay",
+      "sha256": "b8c22889d8385e059ba7a3dff4734a743f773bc288104b4f3f5a39fef2dba0b4",
+      "type": "pdf",
+      "url": "https://www.ti.com/lit/ds/symlink/drv8213.pdf"
+    },
+    "drv8833": {
+      "id": "drv8833",
+      "locator": "Texas Instruments SLVSAR1E Jul 2015, §§6.3–6.5, bridge timing and switch resistance, Table 2 operation",
+      "sha256": "3e400e333f08f1b93ec99a2d52a6af2a864e88462cc892282208548d9e9f0de4",
+      "type": "pdf",
+      "url": "https://www.ti.com/lit/ds/symlink/drv8833.pdf"
+    },
+    "eb240": {
+      "id": "eb240",
+      "locator": "JLCPCB C2060769 · Texas Instruments INA240A1DR · public package, assembly routes, inventory, loss allowance and unit tiers",
+      "sha256": "fc41c50c7602c3d9693b0c0c196ccdc0fff81721834925691f2e250a040fc73e",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/TexasInstruments-INA240A1DR/C2060769"
+    },
+    "eb8213": {
+      "id": "eb8213",
+      "locator": "JLCPCB C22407186 · Texas Instruments DRV8213DSGR · public package, assembly routes, inventory, loss allowance and unit tiers",
+      "sha256": "d334d55b1203098478dac1af7eb20628fbed36d1ea0d58f12e3992776f71f4c5",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/TexasInstruments-DRV8213DSGR/C22407186"
+    },
+    "eb8833": {
+      "id": "eb8833",
+      "locator": "JLCPCB C50506 · Texas Instruments DRV8833PWPR · public package, assembly routes, inventory, loss allowance and unit tiers",
+      "sha256": "6f7a3b54f6760bad346067d074737dcd7f0c6be6b959eaea63fe3071fcee22d9",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/TexasInstruments-DRV8833PWPR/C50506"
+    },
+    "ina240": {
+      "id": "ina240",
+      "locator": "Texas Instruments SBOS662C Dec 2021, p.5 A1 gain and frequency response, shunt offset",
+      "sha256": "a9f6c81d224a1a2df49c2f0843a3aad4c5a4383ad562780e4e62ae9ca5f3d3be",
+      "type": "pdf",
+      "url": "https://www.ti.com/lit/ds/symlink/ina240.pdf"
+    },
+    "swpa": {
+      "id": "swpa",
+      "locator": "Sunlord SWPA series specifications pp.13–16, saturated and thermal DC current, manufacturing tolerance, resistance, 20 °C references",
+      "sha256": "f08f8c1a753b71e4104101bcc60d2bb77f10ea4ecb5777e897f15d3283a9e266",
+      "type": "pdf",
+      "url": "https://www.sunlordinc.com/uploads/files/20221122/SWPA%20series%20of%20SMD%20Power%20Inductor.pdf"
+    },
+    "swpa6028": {
+      "id": "swpa6028",
+      "locator": "JLCPCB C114214 · Sunlord SWPA6028S101MT · public package, assembly routes, inventory, loss allowance and unit tiers",
+      "sha256": "fa665fd9a4fe7aad00cff1ce4d80420adb4d7876454195682e03813a15aafe7a",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/Sunlord-SWPA6028S101MT/C114214"
+    },
+    "swpa6045": {
+      "id": "swpa6045",
+      "locator": "JLCPCB C60633 · Sunlord SWPA6045S101MT · public package, assembly routes, inventory, loss allowance and unit tiers",
+      "sha256": "0be777e20660e6e21f0077f649f21e4b4cc1915e49f83621b66d5225bcad6682",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/Sunlord-SWPA6045S101MT/C60633"
+    },
+    "swpa8040": {
+      "id": "swpa8040",
+      "locator": "JLCPCB C36418 · Sunlord SWPA8040S680MT · public package, assembly routes, inventory, loss allowance and unit tiers",
+      "sha256": "b28ba1c6b8135623325a33d90f9b1675065abd32c5c8bac5206ade1a2166e777",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/Sunlord-SWPA8040S680MT/C36418"
+    }
+  }
+}

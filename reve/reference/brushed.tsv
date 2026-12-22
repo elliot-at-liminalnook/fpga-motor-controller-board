@@ -1,0 +1,11 @@
+id	type	url	locator
+swpa	pdf	https://www.sunlordinc.com/uploads/files/20221122/SWPA%20series%20of%20SMD%20Power%20Inductor.pdf	Sunlord SWPA series specifications pp.13–16, saturated and thermal DC current, manufacturing tolerance, resistance, 20 °C references
+drv8213	pdf	https://www.ti.com/lit/ds/symlink/drv8213.pdf	Texas Instruments SLVSGV9 Aug 2023, pp.3,5–8, DSG, low gain, PWM frequency, switch resistance, deglitch, timing, regulation and overcurrent delay
+drv8833	pdf	https://www.ti.com/lit/ds/symlink/drv8833.pdf	Texas Instruments SLVSAR1E Jul 2015, §§6.3–6.5, bridge timing and switch resistance, Table 2 operation
+ina240	pdf	https://www.ti.com/lit/ds/symlink/ina240.pdf	Texas Instruments SBOS662C Dec 2021, p.5 A1 gain and frequency response, shunt offset
+swpa8040	html	https://jlcpcb.com/partdetail/Sunlord-SWPA8040S680MT/C36418	JLCPCB C36418 · Sunlord SWPA8040S680MT · public package, assembly routes, inventory, loss allowance and unit tiers
+swpa6045	html	https://jlcpcb.com/partdetail/Sunlord-SWPA6045S101MT/C60633	JLCPCB C60633 · Sunlord SWPA6045S101MT · public package, assembly routes, inventory, loss allowance and unit tiers
+swpa6028	html	https://jlcpcb.com/partdetail/Sunlord-SWPA6028S101MT/C114214	JLCPCB C114214 · Sunlord SWPA6028S101MT · public package, assembly routes, inventory, loss allowance and unit tiers
+eb8213	html	https://jlcpcb.com/partdetail/TexasInstruments-DRV8213DSGR/C22407186	JLCPCB C22407186 · Texas Instruments DRV8213DSGR · public package, assembly routes, inventory, loss allowance and unit tiers
+eb8833	html	https://jlcpcb.com/partdetail/TexasInstruments-DRV8833PWPR/C50506	JLCPCB C50506 · Texas Instruments DRV8833PWPR · public package, assembly routes, inventory, loss allowance and unit tiers
+eb240	html	https://jlcpcb.com/partdetail/TexasInstruments-INA240A1DR/C2060769	JLCPCB C2060769 · Texas Instruments INA240A1DR · public package, assembly routes, inventory, loss allowance and unit tiers

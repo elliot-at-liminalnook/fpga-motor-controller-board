@@ -1,0 +1,272 @@
+{
+  "eb240": {
+    "assemblyMode": "smtWeld",
+    "canPresaleNumber": 7080,
+    "code": "C2060769",
+    "componentLibraryType": "expand",
+    "componentSpecificationEn": "SOIC-8",
+    "dataManualUrl": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2309191425_Texas-Instruments-INA240A1DR_C2060769.pdf",
+    "initialPrice": 4.3009,
+    "largeUsageLossRatio": 0.002,
+    "leastPatchNumber": 0,
+    "lossNumber": 0,
+    "maker": "Texas Instruments",
+    "mpn": "INA240A1DR",
+    "noBuyReason": null,
+    "overseasStockCount": 7575,
+    "preMinPurchaseNum": 3,
+    "route": "Economic and Standard",
+    "sha256": "fc41c50c7602c3d9693b0c0c196ccdc0fff81721834925691f2e250a040fc73e",
+    "tiers": [
+      [
+        1,
+        4.3009
+      ],
+      [
+        10,
+        3.7181
+      ],
+      [
+        30,
+        3.4218
+      ],
+      [
+        100,
+        3.023
+      ],
+      [
+        500,
+        2.8814
+      ],
+      [
+        1000,
+        2.8195
+      ]
+    ]
+  },
+  "eb8213": {
+    "assemblyMode": "smtWeld",
+    "canPresaleNumber": 1221,
+    "code": "C22407186",
+    "componentLibraryType": "expand",
+    "componentSpecificationEn": "WSON-8-EP(2x2)",
+    "dataManualUrl": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2406211023_Texas-Instruments-DRV8213DSGR_C22407186.pdf",
+    "initialPrice": 1.1916,
+    "largeUsageLossRatio": 0.002,
+    "leastPatchNumber": 0,
+    "lossNumber": 0,
+    "maker": "Texas Instruments",
+    "mpn": "DRV8213DSGR",
+    "noBuyReason": null,
+    "overseasStockCount": 1299,
+    "preMinPurchaseNum": 8,
+    "route": "Economic and Standard",
+    "sha256": "d334d55b1203098478dac1af7eb20628fbed36d1ea0d58f12e3992776f71f4c5",
+    "tiers": [
+      [
+        1,
+        1.1916
+      ],
+      [
+        10,
+        1.0744
+      ],
+      [
+        30,
+        0.9637
+      ],
+      [
+        100,
+        0.8807
+      ],
+      [
+        500,
+        0.8482
+      ],
+      [
+        1000,
+        0.8303
+      ]
+    ]
+  },
+  "eb8833": {
+    "assemblyMode": "smtWeld",
+    "canPresaleNumber": 31188,
+    "code": "C50506",
+    "componentLibraryType": "expand",
+    "componentSpecificationEn": "TSSOP-16-EP",
+    "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_1810151712_Texas-Instruments-DRV8833PWPR_C50506.pdf",
+    "initialPrice": 1.5709,
+    "largeUsageLossRatio": 0.002,
+    "leastPatchNumber": 2,
+    "lossNumber": 0,
+    "maker": "Texas Instruments",
+    "mpn": "DRV8833PWPR",
+    "noBuyReason": null,
+    "overseasStockCount": 31463,
+    "preMinPurchaseNum": 6,
+    "route": "Economic and Standard",
+    "sha256": "6f7a3b54f6760bad346067d074737dcd7f0c6be6b959eaea63fe3071fcee22d9",
+    "tiers": [
+      [
+        1,
+        1.5709
+      ],
+      [
+        10,
+        1.3577
+      ],
+      [
+        30,
+        1.2079
+      ],
+      [
+        100,
+        1.0712
+      ],
+      [
+        500,
+        1.0077
+      ],
+      [
+        1000,
+        0.9833
+      ]
+    ]
+  },
+  "swpa6028": {
+    "assemblyMode": "smtWeld",
+    "canPresaleNumber": 3523,
+    "code": "C114214",
+    "componentLibraryType": "expand",
+    "componentSpecificationEn": "SMD,6x6mm",
+    "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2310251551_Sunlord-SWPA6028S101MT_C114214.pdf",
+    "initialPrice": 0.0759,
+    "largeUsageLossRatio": 0.004,
+    "leastPatchNumber": 5,
+    "lossNumber": 1,
+    "maker": "Sunlord",
+    "mpn": "SWPA6028S101MT",
+    "noBuyReason": null,
+    "overseasStockCount": 3535,
+    "preMinPurchaseNum": 149,
+    "route": "Economic and Standard",
+    "sha256": "fa665fd9a4fe7aad00cff1ce4d80420adb4d7876454195682e03813a15aafe7a",
+    "tiers": [
+      [
+        1,
+        0.0759
+      ],
+      [
+        100,
+        0.0609
+      ],
+      [
+        300,
+        0.0533
+      ],
+      [
+        2000,
+        0.0477
+      ],
+      [
+        4000,
+        0.0432
+      ],
+      [
+        10000,
+        0.0409
+      ]
+    ]
+  },
+  "swpa6045": {
+    "assemblyMode": "smtWeld",
+    "canPresaleNumber": 14621,
+    "code": "C60633",
+    "componentLibraryType": "expand",
+    "componentSpecificationEn": "SMD,6x6mm",
+    "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2310251551_Sunlord-SWPA6045S101MT_C60633.pdf",
+    "initialPrice": 0.0953,
+    "largeUsageLossRatio": 0.004,
+    "leastPatchNumber": 5,
+    "lossNumber": 1,
+    "maker": "Sunlord",
+    "mpn": "SWPA6045S101MT",
+    "noBuyReason": null,
+    "overseasStockCount": 15229,
+    "preMinPurchaseNum": 115,
+    "route": "Economic and Standard",
+    "sha256": "0be777e20660e6e21f0077f649f21e4b4cc1915e49f83621b66d5225bcad6682",
+    "tiers": [
+      [
+        1,
+        0.0953
+      ],
+      [
+        50,
+        0.0787
+      ],
+      [
+        150,
+        0.0704
+      ],
+      [
+        1500,
+        0.0595
+      ],
+      [
+        3000,
+        0.0546
+      ],
+      [
+        4500,
+        0.052
+      ]
+    ]
+  },
+  "swpa8040": {
+    "assemblyMode": "smtWeld",
+    "canPresaleNumber": 10076,
+    "code": "C36418",
+    "componentLibraryType": "expand",
+    "componentSpecificationEn": "SMD,8x8mm",
+    "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2310251551_Sunlord-SWPA8040S680MT_C36418.pdf",
+    "initialPrice": 0.1366,
+    "largeUsageLossRatio": 0.004,
+    "leastPatchNumber": 2,
+    "lossNumber": 1,
+    "maker": "Sunlord",
+    "mpn": "SWPA8040S680MT",
+    "noBuyReason": null,
+    "overseasStockCount": 10138,
+    "preMinPurchaseNum": 81,
+    "route": "Economic and Standard",
+    "sha256": "b28ba1c6b8135623325a33d90f9b1675065abd32c5c8bac5206ade1a2166e777",
+    "tiers": [
+      [
+        1,
+        0.1366
+      ],
+      [
+        50,
+        0.1116
+      ],
+      [
+        150,
+        0.099
+      ],
+      [
+        1000,
+        0.0896
+      ],
+      [
+        2000,
+        0.0821
+      ],
+      [
+        5000,
+        0.0784
+      ]
+    ]
+  }
+}
