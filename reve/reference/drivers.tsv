@@ -1,0 +1,10 @@
+id	type	url	locator
+em1205	pdf	https://www.ti.com/lit/ds/symlink/lmg1205.pdf	TI SNOSD37B April 2023 pp. 4–6 operation levels diode clamp and timing. §7.3.3 negative phase node. §8 gate charge
+em27282	pdf	https://www.ti.com/lit/ds/symlink/ucc27282.pdf	TI SNVSAQ5B May 2022 pp. 4–6 recommended levels, diode, timing. §8.2 dead time. DRCR option with enable
+ejlc2867844	html	https://jlcpcb.com/partdetail/C2867844	Texas Instruments | UCC27282DR | JLCPCB SO-8 stock and US assembly tiers
+ejlc2677035	html	https://jlcpcb.com/partdetail/C2677035	Texas Instruments | UCC27282DRCR | JLCPCB VSON stock and US assembly tiers
+ejlc2653814	html	https://jlcpcb.com/partdetail/C2653814	Texas Instruments | LMG1205YFXR | JLCPCB DSBGA stock and US assembly tiers
+ejlc2653820	html	https://jlcpcb.com/partdetail/C2653820	Texas Instruments | LMG1205YFXT | JLCPCB smaller reel stock and US assembly tiers
+ejlc2862667	html	https://jlcpcb.com/partdetail/C2862667	Texas Instruments | LMG1210RVRT | JLCPCB smaller reel stock and US assembly tiers
+e1210t	html	https://www.lcsc.com/product-detail/C2862667.html	Texas Instruments LMG1210RVRT LCSC stock and USD tiers
+edk7173738	web	https://www.digikey.com/en/products/detail/texas-instruments/LMG1205YFXR/7173738	DigiKey USA LMG1205YFXR indexed product page 3217 stock, $2.488 at 25. No current lot or stock guarantee

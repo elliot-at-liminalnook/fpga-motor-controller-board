@@ -1,0 +1,68 @@
+{
+  "observed_utc": "2026-12-22",
+  "sources": {
+    "e1210t": {
+      "id": "e1210t",
+      "locator": "Texas Instruments LMG1210RVRT LCSC stock and USD tiers",
+      "sha256": "a1a82dab2bdc38298c2418acec2efabfa41f1e588f937975a723517137aa48e3",
+      "type": "html",
+      "url": "https://www.lcsc.com/product-detail/C2862667.html"
+    },
+    "edk7173738": {
+      "id": "edk7173738",
+      "locator": "DigiKey USA LMG1205YFXR indexed product page 3217 stock, $2.488 at 25. No current lot or stock guarantee",
+      "sha256": null,
+      "type": "web",
+      "url": "https://www.digikey.com/en/products/detail/texas-instruments/LMG1205YFXR/7173738"
+    },
+    "ejlc2653814": {
+      "id": "ejlc2653814",
+      "locator": "Texas Instruments | LMG1205YFXR | JLCPCB DSBGA stock and US assembly tiers",
+      "sha256": "54bb6dbfc35ec5f84f44c375fc146e22409a74bfb47c692d0a6664f6c18c038c",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/C2653814"
+    },
+    "ejlc2653820": {
+      "id": "ejlc2653820",
+      "locator": "Texas Instruments | LMG1205YFXT | JLCPCB smaller reel stock and US assembly tiers",
+      "sha256": "4ce6eb08e4df4e06f34f6f9a3fc908e350beca0f1d2af0561c2737bcc4debd04",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/C2653820"
+    },
+    "ejlc2677035": {
+      "id": "ejlc2677035",
+      "locator": "Texas Instruments | UCC27282DRCR | JLCPCB VSON stock and US assembly tiers",
+      "sha256": "72c63fda78ba0f081f126b81886e86cc9585959cb339aede12a7363a0d06072b",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/C2677035"
+    },
+    "ejlc2862667": {
+      "id": "ejlc2862667",
+      "locator": "Texas Instruments | LMG1210RVRT | JLCPCB smaller reel stock and US assembly tiers",
+      "sha256": "2200aab839b7ce12aa7d4e721d36b0245c383f6323203ce097c97002aefc0b02",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/C2862667"
+    },
+    "ejlc2867844": {
+      "id": "ejlc2867844",
+      "locator": "Texas Instruments | UCC27282DR | JLCPCB SO-8 stock and US assembly tiers",
+      "sha256": "a8981ddd337b0d2c1067852efe7a1f1656d6e0db92a174341b63f5988b066be2",
+      "type": "html",
+      "url": "https://jlcpcb.com/partdetail/C2867844"
+    },
+    "em1205": {
+      "id": "em1205",
+      "locator": "TI SNOSD37B April 2023 pp. 4–6 operation levels diode clamp and timing. §7.3.3 negative phase node. §8 gate charge",
+      "sha256": "f924476a31269e85c58414671f059a54c9045ae146197624a052eeb4c5a9343b",
+      "type": "pdf",
+      "url": "https://www.ti.com/lit/ds/symlink/lmg1205.pdf"
+    },
+    "em27282": {
+      "id": "em27282",
+      "locator": "TI SNVSAQ5B May 2022 pp. 4–6 recommended levels, diode, timing. §8.2 dead time. DRCR option with enable",
+      "sha256": "b7777b9862e213d58085a2f3bc918bba2741d54903d07815cb440f60ac1a6c56",
+      "type": "pdf",
+      "url": "https://www.ti.com/lit/ds/symlink/ucc27282.pdf"
+    }
+  }
+}
