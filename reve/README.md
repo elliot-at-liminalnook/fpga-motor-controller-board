@@ -826,3 +826,18 @@ QTHREADS=1 QTIMEOUT=5400 revc/force/affordable/team/q bash -ec '
     python3 -Bm reve.lab.enrollment
     python3 -Bm unittest reve.tests.test_renewal'
 ```
+
+## Time the processor with real background work
+
+[Processor headroom](../docs/rev-e/PACKING.md) compares compiled variants, the same-buffer check and both physical wheel models. Use the same pinned Arm workspace and 4-worker limit as above.
+
+```sh
+QTHREADS=1 QTIMEOUT=5400 revc/force/affordable/team/q bash -ec '
+    python3 -Bm reve.lab.strip
+    python3 -Bm reve.lab.panel
+    python3 -Bm reve.lab.bank --workers 4
+    python3 -Bm reve.lab.patterns
+    python3 -Bm reve.lab.free_slots
+    python3 -Bm reve.lab.bank_motion --workers 4
+    python3 -Bm unittest reve.tests.test_packing'
+```
