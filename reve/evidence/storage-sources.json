@@ -1,0 +1,19 @@
+{
+  "observed_utc": "2026-12-22",
+  "sources": {
+    "espram": {
+      "id": "espram",
+      "locator": "Lattice FPGA-TN-02022-1.4 pp.5–11 • port, clock and nibble enables",
+      "sha256": "78cf5d8ee382f0d4e908f5977de3c453b1ad45883df3eb9987f860d5c6456bc0",
+      "type": "pdf",
+      "url": "https://www.latticesemi.com/api/document/download?id=51966"
+    },
+    "eultraplus": {
+      "id": "eultraplus",
+      "locator": "Lattice FPGA-DS-02008-2.4 pp.9,17–18,35 • iCE40UP5K, 4 × 16,384 × 16-bit single-port memories, standalone speed",
+      "sha256": "2ef891342e6bc31ebbdf1d3bef1fafaa2299a3a3ec66dab00ffc7f57d8547cc6",
+      "type": "pdf",
+      "url": "https://www.latticesemi.com/api/document/download?id=51968"
+    }
+  }
+}

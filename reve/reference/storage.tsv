@@ -1,0 +1,3 @@
+id	type	url	locator
+eultraplus	pdf	https://www.latticesemi.com/api/document/download?id=51968	Lattice FPGA-DS-02008-2.4 pp.9,17–18,35 • iCE40UP5K, 4 × 16,384 × 16-bit single-port memories, standalone speed
+espram	pdf	https://www.latticesemi.com/api/document/download?id=51966	Lattice FPGA-TN-02022-1.4 pp.5–11 • port, clock and nibble enables

@@ -502,3 +502,18 @@ python3 -Bm reve.lab.reaction --workers 3
 python3 -Bm reve.lab.react_check --workers 3
 python3 -Bm unittest reve.tests.test_reflex'
 ```
+
+### Diagnostic isolation and capture
+
+[Recorder comparison](../docs/rev-e/CAPTURE.md). The earlier `monitor_wire` run supplies the input packets. Regenerate them if `out/vote_stream/input.bin` is absent. Run the full suite with the same pinned tools as the monitor. `--quick` on `recorder` runs only the constructed cases without updating evidence.
+
+```sh
+python3 -Bm reve.lab.sources storage --local
+QTHREADS=1 QTIMEOUT=3000 revc/force/affordable/team/q bash -ec '
+python3 -Bm reve.lab.monitor_wire --workers 3
+python3 -Bm reve.lab.scope_fit
+python3 -Bm reve.lab.compact
+python3 -Bm reve.lab.recorder
+python3 -Bm reve.lab.store_proof
+python3 -Bm unittest reve.tests.test_recorder'
+```
