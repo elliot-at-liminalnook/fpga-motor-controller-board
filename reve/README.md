@@ -812,3 +812,17 @@ QTHREADS=1 QTIMEOUT=10800 revc/force/affordable/team/q bash -ec '
     done
     python3 -Bm unittest reve.tests.test_pacing reve.tests.test_rhythm reve.tests.test_regions reve.tests.test_journal'
 ```
+
+## Check an installed command independently of the fast processor
+
+See [processor work](../docs/rev-e/ENDPOINT.md) and [renewal](../docs/rev-e/RENEWAL.md). Run the placement and pin checks in this order. This uses the same archived Arm toolchain and open logic tools as the previous trials. A small logic smoke run accepts `--quick` on `renewal`.
+
+```sh
+QTHREADS=1 QTIMEOUT=5400 revc/force/affordable/team/q bash -ec '
+    for study in endpoint endpoint_budget renewal_fit split_fit split_wire renewal_proof renewal
+    do python3 -Bm "reve.lab.$study"
+    done
+    python3 -Bm reve.lab.renewal --split
+    python3 -Bm reve.lab.enrollment
+    python3 -Bm unittest reve.tests.test_renewal'
+```
