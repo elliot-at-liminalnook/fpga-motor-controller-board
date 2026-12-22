@@ -111,7 +111,16 @@ class Extract:
                        issues=list(u['issues'].values()),local=u['work']))
         with review.PATH.open(encoding='utf-8')as stream:
             raw={u['key']:u for u in csv.DictReader(stream,delimiter='|')}
-        return dict(motors={k:dict(**sample[k],raw=raw[k],model=asdict(m))for k,m in motors.items()},
+        # Unknown motors start without catalog ratings, fixtures or prior outcomes.
+        proposals={}
+        for drive in api.PORTS:
+            templates={}
+            for task in api.TASKS:
+                u=api.review(api.Model('Unidentified motor',drive),builder.complete(task))
+                check(u['permission']is None,'Unreviewed custom motor')
+                templates[task]=dict(requires=u['required'],loss=u['loss'],warnings=u['issues'],local=u['work'])
+            proposals[drive]=dict(port=api.PORTS[drive],jobs=templates)
+        return dict(personal=proposals,motors={k:dict(**sample[k],raw=raw[k],model=asdict(m))for k,m in motors.items()},
                ports=api.PORT_TEXT,sensors=api.SENSORS,losses=api.LOSSES,tasks={k:asdict(v)for k,v in api.TASKS.items()},
                jobs=jobs,points=self.trim('builder-points'))
 

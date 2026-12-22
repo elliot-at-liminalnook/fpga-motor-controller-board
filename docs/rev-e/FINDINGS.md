@@ -6,6 +6,8 @@ The investigation supports developing that controller in software. **No configur
 
 [Explore the controller](index.html) · [Try your motor](index.html#fit) · [Inspect a fault](index.html#faults) · [Review the costs](index.html#price) · [Check the evidence](VERIFICATION.md) · [Continue the work](../../reve/HANDOVER.md)
 
+**Have a motor in mind?** [Enter your own specification](index.html#fit/custom). Choose the output type and job first. Leave unknown ratings blank. For three-phase motors, confirm the winding and current conventions before entering electrical data. The form creates a local description for the standalone planner. It never connects to hardware.
+
 ## Four results changed the recommendation
 
 | Question | What happened in simulation | What to give the builder |

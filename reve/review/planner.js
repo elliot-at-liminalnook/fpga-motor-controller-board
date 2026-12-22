@@ -18,12 +18,13 @@ const pointNames={leg:'High joint torque',hold:'Stationary hold',speed:'Faster m
 const extraSignals={zero:'Independent confirmation of zero load',veto:'Independent electrical stop and manual restart check',clock:'Checked time, age and error bounds',support:'Separate support after a shutdown'};
 const activity={land:'land',carry:'finger',touch:'finger',balance:'wheel',track:'time',speed:'drive',spring:'arm',moment:'arm',effort:'drive'};
 function planner(sub){
- const requested=item(D.motors,sub,'M83');
+ const requested=sub==='custom'?'custom':item(D.motors,sub,'M83');
  el('main',`${heading('Read-only planner','What would my motor need?','Choose a motor and a job. See the required measurements first. Then change the gear ratio, torque or supply to find obvious electrical conflicts.')}
  <div class="panel">
- <div class="formrow">${pick('motor','Commercial motor',motorNames,requested)}
+ <div class="formrow">${pick('motor','Motor or custom entry',[['custom','Enter my own motor…'],...motorNames],requested)}
  ${pick('job','Requested behavior',jobNames,requested==='BW'?'balance':requested.startsWith('N20')?'touch':'land','narrow')}
  </div>
+ ${motorForm()}
  <div id="motorSummary" aria-live="polite" class="space"></div>
  </div>
  <div class="block splitL">
@@ -56,7 +57,8 @@ function planner(sub){
    compute();
  };
  function compute(){
-   const model=D.motors[value('motor')].model,d={};
+   const custom=value('motor')==='custom',model=custom?customMotor():D.motors[value('motor')].model,d={};
+   if(!model){el('nominal',box('Review the motor inputs.','No demand calculation is available until every supplied value is valid.',true));return}
    const valid=dutyFields.every(([key])=>{
      const control=$('compare_'+key);
      d[key]=control.valueAsNumber;
@@ -65,12 +67,14 @@ function planner(sub){
    if(!valid){
      el('nominal',box('Review the input fields.','Use finite values, positive torque and supply, nonnegative speed, 0.01–10,000 motor turns per output turn and an efficiency from 0.001 to 1.',true));return
    }
+   if(custom)text('myCommand',`python3 -Bm reve.controller.review --custom motor.json --task ${value('job')} --point ${dutyFields.map(([k])=>String(d[k])).join(' ')} --json`);
    const z=estimate(model,d);
    if(!z.peak_phase_A){
      el('nominal',`${segmentTitle('Calculation withheld','The current convention is incomplete','This estimate needs an unambiguous torque constant and a peak phase current convention. A stall rating, RMS current or motor speed constant on its own does not meet that test.')}
-     <p class="note">This catalog entry uses ${e(D.motors[value('motor')].raw.terminals||'unresolved')} data. Use the job and interface checks above.</p>${refs(['MOTORS','Source conventions'],['MAGNETICS','Measured counterexamples'])}`);return
+     <p class="note">This comparison uses ${custom?'no confirmed torque conversion':e(D.motors[value('motor')].raw.terminals||'unresolved')+' data'}. Use the job and interface checks above.</p>${refs(['MOTORS','Source conventions'],['MAGNETICS','Measured counterexamples'])}`);return
    }
    const warnings=[];
+   if(!model.peak_3s_A)warnings.push('There is no verified three-second phase rating to compare with the calculated current.');
    if(model.peak_3s_A&&z.peak_phase_A>model.peak_3s_A)warnings.push('The calculated current is above the listed three-second peak.');
    if(z.ideal_dc_V>d.bus_V)warnings.push('Even ideal switching cannot supply this motion at the selected voltage.');
    if(z.shaft_rpm>model.rated_rpm&&model.rated_rpm)warnings.push('This exceeds the rated speed point. Check the independent speed limit.');
@@ -96,10 +100,12 @@ function planner(sub){
    }
  }
  function load(){
-   const key=value('motor'),job=value('job'),v=D.motors[key],raw=v.raw;
-   const info=D.jobs.find(r=>r.key===key&&r.task===job),task=D.tasks[job];
+   const key=value('motor'),job=value('job'),custom=key==='custom',drive=value('kind');
+   $('personal').hidden=!custom;
+   const v=custom?{port:D.personal[drive].port}:D.motors[key],raw=v.raw;
+   const info=custom?{...D.personal[drive].jobs[job],issues:[]}:D.jobs.find(r=>r.key===key&&r.task===job),task=D.tasks[job];
    const roles=[...info.requires,...(info.requires.includes('normal')?['zero']:[]),'veto','clock',...(task.supported_load?['support']:[])];
-   el('motorSummary',`<div class="between rule"><h2>${e(v.name)}</h2><div class="tags">${tag(v.port)}${tag(v.scope,'warn')}</div></div>
+   el('motorSummary',custom?`<div class="between rule"><h2>Unverified motor</h2>${tag(v.port)}</div>`:`<div class="between rule"><h2>${e(v.name)}</h2><div class="tags">${tag(v.port)}${tag(v.scope,'warn')}</div></div>
     <p class="note space">${e(D.ports[v.model.drive])} ${e(v.model.note)}</p>
     <details class="space"><summary>Inspect the supplier data and conventions</summary>
     ${table(['Catalog field','Source value'],[
@@ -131,7 +137,7 @@ function planner(sub){
       'This model did not go through the combined motor identification test. It has no commissioning result.')}
      <p class="note">The study estimates winding resistance, inductance, magnetic direction and torque scale under controlled assumptions. A shared timing or polarity error can fool repeated tests. Use an independent physical reference before relying on a result.</p>
      <p class="note">One motor moved 2.84° during an invalid stillness test. A sample immediately before a pulse does not guarantee the shaft will stay still.</p>`);
-   text('recipe',`python3 -Bm reve.controller.review --motor ${key} --task ${job}\n\npython3 -Bm reve.controller.review --custom reve/examples/unfamiliar.json --task ${job} --json`);
+   text('recipe',custom?`python3 -Bm reve.controller.review --custom motor.json --task ${job}`:`python3 -Bm reve.controller.review --motor ${key} --task ${job}\n\npython3 -Bm reve.controller.review --custom reve/examples/unfamiliar.json --task ${job} --json`);
    el('allMotors',table(['Motor','Interface','Has scale¹','Setup drafts','Switched cases²'],Object.entries(D.motors).map(([z,u])=>[
     `<button data-motor="${e(z)}">${e(u.name)}</button>`,e(u.port),u.candidate_scale?'Yes':'No',
     u.plain?`${u.drafts}/${u.plain}`:'—',u.motion?`${u.met}/${u.motion}`:'—'
@@ -139,7 +145,55 @@ function planner(sub){
    for(const x of all('[data-motor]',$('allMotors')))x.onclick=()=>{$('motor').value=x.dataset.motor;load();$('motor').focus();window.scrollTo(0,0)};
    compute()
  }
- listen('motor job',load);$('example').oninput=preset;
+ listen('motor job kind',load);
+ listen('motorLabel agreePhase '+customFields.map(([k])=>'own_'+k).join(' '),compute);$('example').oninput=preset;
  for(const [k]of dutyFields)$('compare_'+k).oninput=()=>{$('example').value='own';compute()};
  preset();load()
+}
+const customFields=[
+ ['pairs','Magnet pairs',1,1000,1],
+ ['Nm_A','Torque per peak phase amp · N·m/A',1e-8,1e4,'any'],
+ ['R_mohm','Phase resistance · mΩ',1e-6,1e9,'any'],
+ ['L_uH','Phase inductance · µH',1e-6,1e9,'any'],
+ ['peak_3s_A','Three-second phase peak · A',1e-6,1e5,'any'],
+ ['rated_rpm','Rated shaft speed · rpm',1e-6,1e7,'any']
+];
+function motorForm(){
+ return `<div id="personal" class="personal space" hidden>
+ <div class="inputs">
+ <label>My motor’s name<input type="text" id="motorLabel" maxlength="100" autocomplete="off" placeholder="Unidentified motor"></label>
+ ${pick('kind','Output type',{three:'Three-phase synchronous',brushed:'Brushed DC',stepper:'Bipolar stepper',network:'Servo with built-in drive'},'three')}
+ </div>
+ <div id="customWind" class="space">
+ ${checkBox('agreePhase','I have per-phase data and the torque constant uses peak phase current.')}
+ <p class="note">Leave this unchecked for line-to-line readings, root mean square (RMS) current or unknown conventions. Keep missing values blank. Enter a three-second rating only if the manufacturer specifies that duration.</p>
+ <div class="inputs space">${customFields.map(([k,label,min,max,step])=>
+    `<label>${label}<input type="number" id="own_${k}" placeholder="Unknown" min="${min}" max="${max}" step="${step}" inputmode="decimal"></label>`).join('')}
+ </div></div>
+ <div id="myResult" class="space" aria-live="polite"></div>
+ <details class="space"><summary>Use these inputs with the offline planner</summary>
+ <p class="note">Save the first block as <b>motor.json</b>. Run the second from the project folder. It includes the separate load example when valid. The signal checklist is for discussion and does not carry over. This page sends no data. Changing pages clears your entries.</p>
+ <pre id="myJson"></pre><pre id="myCommand"></pre></details>
+ </div>`
+}
+function customMotor(){
+ const drive=value('kind'),phase=drive==='three'&&$('agreePhase').checked;
+ const m={name:value('motorLabel').trim()||'Unidentified motor',drive,phase};
+ const problems=[];
+ if(m.name.length>100||/[\p{C}\p{Zl}\p{Zp}]|[^\S ]/u.test(m.name))problems.push('Use a short printable name.');
+ $('customWind').hidden=drive!=='three';
+ for(const [key,label,min,max] of customFields){
+    const input=$('own_'+key);
+    input.disabled=drive!=='three'||(!phase&&!['pairs','rated_rpm'].includes(key));
+    if(input.disabled)continue;
+    if(input.validity.badInput || !input.validity.valid)problems.push(`${label} must be ${key==='pairs'?'a whole number ':''}between ${min} and ${max}.`);
+    else if(input.value!=='')m[key]=input.valueAsNumber;
+ }
+ const warnings=D.personal[drive].jobs[value('job')].warnings;
+ const gaps=Object.entries(warnings).filter(([k])=>!(k==='winding'&&m.Nm_A&&m.R_mohm&&m.L_uH&&m.pairs)&&!(k==='rating'&&m.peak_3s_A)).map(([,s])=>e(s));
+ el('myResult',problems.length?box('Check these fields.',problems.map(e).join(' '),true):
+   note('User input only. '+e(D.ports[drive]))+(gaps.length?`<ul class="note">${gaps.map(x=>`<li>${x}</li>`).join('')}</ul>`:''));
+ text('myJson',problems.length?'Review the highlighted inputs first.':JSON.stringify(m,null,2));
+ text('myCommand',problems.length?'':`python3 -Bm reve.controller.review --custom motor.json --task ${value('job')} --json`);
+ return problems.length?null:m
 }

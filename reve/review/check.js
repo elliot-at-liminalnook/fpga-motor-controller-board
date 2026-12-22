@@ -1,5 +1,5 @@
 // Injected only into a disposable copy, in the existing closure after first render.
-const qa={errors:[],pages:[],links:new Set(),views:0,graphs:0,points:0};
+const qa={errors:[],pages:[],links:new Set(),personal:[],views:0,graphs:0,points:0};
 let here='overview';
 function insist(x,what){
  if(!x&&qa.errors.length<30)qa.errors.push(here+' :: '+what)
@@ -103,6 +103,36 @@ try{
  insist(qa.points===154,'point count');
  overEach('motor',()=>{reviewView(true);$('allInputs').click();insist($('missing').textContent.includes('All proposed'),'complete signals');$('removeInputs').click();insist($('missing').textContent.includes('left'),'missing signals')});
  overEach('job',()=>reviewView(true));
+ function sampleOwn(){
+   const raw=$('myJson').textContent;
+   const demand=Object.fromEntries(dutyFields.map(([k])=>[k,$('compare_'+k).valueAsNumber]));
+   qa.personal.push({raw,demand,job:value('job'),command:$('myCommand').textContent,z:estimate(JSON.parse(raw),demand)});
+ }
+ setControl('motor','custom');overEach('kind',()=>{reviewView(true);sampleOwn()});overEach('job');
+ insist(!JSON.parse($('myJson').textContent).phase&&$('own_Nm_A').disabled,'require explicit peak phase convention');
+ setControl('motorLabel','Reader sample & <em>name</em>');
+ insist(!$('myJson').querySelector('em'),'motor name must be text');
+ $('agreePhase').click();
+ const reference=D.motors.M83.model;
+ for(const [key]of customFields)if(reference[key]!=null)setControl('own_'+key,reference[key]);
+ const own=JSON.parse($('myJson').textContent);
+ insist(own.drive==='three'&&own.phase&&own.Nm_A===reference.Nm_A,'custom winding scale');
+ setControl('example','leg',true);
+ sampleOwn();
+ const proof=D.points.find(r=>r.key==='M83'&&r.case==='leg');
+ insist($('nominal').textContent.includes(f(proof.peak_phase_A,2)),'custom motor demand');
+ setControl('own_pairs','7.5',true);
+ insist($('nominal').textContent.includes('Review the motor'),'fractional pole pair');
+ setControl('own_pairs','7');
+ setControl('own_L_uH','0');
+ insist(!$('myCommand').textContent,'invalid inductance');
+ setControl('own_L_uH','');
+ insist($('nominal').textContent.includes('Missing winding'),'missing inductance');sampleOwn();
+ $('agreePhase').click();
+ insist(!('Nm_A'in JSON.parse($('myJson').textContent))&&!$('demandPlot'),'withdraw convention');sampleOwn();
+ setControl('kind','network',true);
+ insist($('division').textContent.includes('enclosed drive')&&!('pairs'in JSON.parse($('myJson').textContent)),'sealed drive');
+ setControl('motor','M83');
  overEach('example');setControl('compare_ratio','0');insist($('nominal').textContent.includes('Review the input'),'invalid ratio');
  visit('faults');
  insist($('coastAnswer').textContent.includes('306 / 576'),'lost supply');

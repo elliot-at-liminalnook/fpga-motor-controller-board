@@ -6,6 +6,8 @@ import os
 import re
 import subprocess
 import tempfile
+import math
+from ..controller import profile
 from pathlib import Path
 from .records import ROOT, DOCS, check
 
@@ -43,6 +45,26 @@ def exercise(page, width):
         check(data['width']==width and not data['errors']and len(data['pages'])==13 and
               data['views']>400 and len(refs)>300, str(data))
         check(not missing,'missing links '+str(missing))
+        # Check user-input round trips with the deployed standard-library reader.
+        parsed=[]
+        for entry in data.pop('personal'):
+            motor=profile.read_custom(entry['raw'])
+            parsed.append(motor)
+            duty=profile.Duty(**entry['demand'])
+            tokens=entry['command'].split()
+            check(tokens[:7]==['python3','-Bm','reve.controller.review','--custom','motor.json','--task',entry['job']]
+                  and tokens[7]=='--point' and tokens[-1]=='--json' and len(tokens)==14
+                  and profile.Duty(*map(float,tokens[8:13]))==duty,'planner handoff')
+            reference=profile.demand(motor,duty)
+            result=entry['z']
+            check(result.keys()==reference.keys() and
+                  all(math.isclose(v,result[k],rel_tol=2e-12,abs_tol=1e-11)
+                      for k,v in reference.items()),'custom calculation diverges')
+        check(len(parsed)==7 and {q.drive for q in parsed}==set(profile.PORTS)
+              and parsed[4].phase and parsed[4].Nm_A and parsed[4].L_uH
+              and parsed[5].Nm_A and parsed[5].L_uH is None and
+              not parsed[6].phase and parsed[6].Nm_A is None,'custom motor type or range')
+        print('Custom inputs matched across',len(parsed),'round trips')
         return data
 
 

@@ -20,12 +20,12 @@ function overview(){
  <p class="heroNote" id="heroNote" aria-live="polite"></p>
  </div></article>
  <div class="opening">
- <div><div class="kicker">01 &nbsp; Recommended direction</div><h3>One processor per drive</h3>
+ <div><div class="kicker">01 &nbsp; Recommended direction</div><h3>Local control at each drive</h3>
  <p class="note">Keep fast control local. Use programmable logic to check motion and protect the event history. An independent circuit still needs the last word.</p>${tool('control','Compare architectures')}</div>
  <div><div class="kicker">02 &nbsp; Hardware decision</div><h3>The power stage stays on hold</h3>
  <p class="note">A moving motor can drive current after shutdown. In the sudden supply-loss model, 306 of 576 cases exceeded 72 A.</p>${tool('faults','Follow a fault')}</div>
  <div><div class="kicker">03 &nbsp; Estimated cost</div><h3>$269 drive, $1,204 installed</h3>
- <p class="note">Per axis in a 24-axis heavy joint budget. Sensing, support and shared power dominate. The motor and mechanism are separate.</p>${tool('price','See where the money goes')}</div>
+ <p class="note">Per axis in the earlier 24-axis, 10:1 joint budget. Excludes motor and mechanism. The later 12:1 design still needs pricing.</p>${tool('price','See where the money goes')}</div>
  </div>
  <div class="air">${section('One controller, very different jobs','Start with an interaction you care about. Each comparison uses recorded outcomes.')}</div>
  <div class="story">

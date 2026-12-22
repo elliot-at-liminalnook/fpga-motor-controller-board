@@ -95,7 +95,7 @@
     "docs/rev-e/FIELD-TEST.md": "44424cc481afd7a1f7b32198cf86592f50b1fb33757e20c4b943934666c530dc",
     "docs/rev-e/FIELD.md": "30adc245224263dee80bca7baa00922d9fd5221ed05b37b0f3f58d878efeae2b",
     "docs/rev-e/FIFTH.md": "9508bc10fe7fdc2ee1cb035f54dfe40e3956352d406b5732516f30258c92055b",
-    "docs/rev-e/FINDINGS.md": "921465b8759f4e7c8d825fc23fe1f91441fdeadb63c9af5eb6578fedf9236d79",
+    "docs/rev-e/FINDINGS.md": "210f9e5f25b43e328fdf26cfb27256a003d3d8c735a3a20fc4005a3f41eeb4f9",
     "docs/rev-e/FINE-TEST.md": "a7aac755f3cc34bf1325fb613a39058df8194aa4f201195ae955c05ba9073cd0",
     "docs/rev-e/FINE.md": "ec5e49100d6e38b26fb58f13feb86b47060790c7494a35e0776f4670d9008eb9",
     "docs/rev-e/FLIGHT-TEST.md": "c21195736939d52712a83407fcbfea292429414860a27d791e1484279931f3ac",
@@ -422,7 +422,7 @@
     "reve/evidence/split_fit.json": "fd5d2a012195e0dcf36b03aadf2f4f58d1f4e81f88b8f7cb541b060e0d4831d0",
     "reve/evidence/supply-sources.json": "b3527fd4357c083d8a0ec06314c769c3e074098018c9c8935885857e8c707c29",
     "reve/evidence/systems-sources.json": "c7bdbb33bd7b529d2b4fe360450f00ac89ccaa0423bbd96d2d309fa653d7d8f3",
-    "reve/lab/atlas.py": "f26bd4ffab60381985dda4a37153340b0ccac67d219c686705fd666cddc08150",
+    "reve/lab/atlas.py": "b43b26cbe55bc4463125b78877d7959a920a84e572b2542ea80e5a081e9df33c",
     "reve/lab/builder.py": "cf6a232fd96d30c6078a1849fe21980793dae00cb22d5614bc02459437ba154e",
     "reve/lab/coast_compare.py": "8b4c21a44b6e5b837e535f22639ea8b995b81b389f18f7895a7d77a74eef354e",
     "reve/lab/damped_cost.py": "0ca669a7b942cbb046a4ff61ddece4b2d44048fbf37f66288878d32812452abf",
@@ -454,20 +454,20 @@
     "reve/reference/spillway.tsv": "abb24697162a1bdcbc654ee89414771ed57e653d4a9fda17f56c3940ed460af1",
     "reve/reference/supply.psv": "1bdd3469bb32c82b673688b2c0fef6f11d6068082849dfdbf6562703e41c8f0b",
     "reve/reference/supply.tsv": "d2a72d2bb310ada37896be163023be4456206c08565bcb27ff6be0a77b309f4b",
-    "reve/review/decision.js": "1811a3e432b9c19dfb537ddea20407567eddde7bad25a4269ed7cb9ecd78c275",
+    "reve/review/decision.js": "325b1b12f86bd84695cb1d56babb6616a612988ac9ecf19ef578ec8c7b9b550e",
     "reve/review/index.html": "e2d9106850a3827516fe0a9efa113d9342654652bf50224851e5351ea93b02a8",
-    "reve/review/planner.js": "016c917bb31757e25789eb016161cdb145d42954b662aa6593cc951b7f5308f3",
+    "reve/review/planner.js": "5e26d7ad83dd4009a531252f3341786e32193b4021441902d9bdcefe52cf9477",
     "reve/review/readout.js": "a1bf64121986e6b61827d91e48cf725ac07e28fd7df52c6d81efdc2e74f64dc0",
     "reve/review/trials.js": "234def6dfc32f7279677edbdb4a8f78f0aa3c04f071fcb9eecc44d3eb93c0429",
-    "reve/review/ui.css": "bce8cf3925a6110ba42ff2a8bc9fff79cd21009eee40244a949c7a3d2a295e4f",
+    "reve/review/ui.css": "0d97336ed056591044dd1fc8f08ae3e581d8c0b34c1d4347d83915a7a02b7f06",
     "reve/review/ui.js": "01916d5409e5bf50bdf0b75ed8c7b6dce0e9723874d5b939af52cd684d8b8676"
   },
   "outputs": {
-    "docs/rev-e/index.html": "caa935dc07a792babd7a15f2ec66eeb608088cb9c11c25ee8d5816df3ef948d1"
+    "docs/rev-e/index.html": "374506a9b252b464f4dc4bc45ab74c0ba5afba9bc55ff312c5eabaebe014915f"
   },
   "python": "3.14.10",
   "results": {
-    "bytes": 5477279,
+    "bytes": 5492434,
     "comparisons": 2430,
     "documents": 329,
     "motors": 22,

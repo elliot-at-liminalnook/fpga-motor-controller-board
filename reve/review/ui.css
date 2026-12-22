@@ -453,3 +453,9 @@ input[type=search],input[type=number] {width:100%}
  .herofoot .toggle{width:auto}
  .measure strong{overflow-wrap:anywhere}
 }
+
+.personal input[type=text]{width:100%;min-width:0}
+.personal input:disabled{background:#eef1ef;color:#667573;opacity:.68}
+.personal pre{overflow-wrap:anywhere;white-space:pre-wrap}
+.personal .switchline{display:flex;align-items:flex-start;gap:.65rem}
+.personal [hidden],.personal[hidden]{display:none}
