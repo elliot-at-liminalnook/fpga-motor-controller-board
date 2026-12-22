@@ -627,3 +627,10 @@ python3 -Bm reve.lab.height_control selection --workers 4
 python3 -Bm reve.lab.height_control challenge --workers 4
 python3 -Bm unittest reve.tests.test_coupled_wheel'
 ```
+
+[Wheel sensors on the moving plant](../docs/rev-e/WHEEL-CLOSED.md) require the mount search and magnetic sector reports.
+
+```sh
+QTIMEOUT=2400 QTHREADS=1 revc/force/affordable/team/q python3 -Bm reve.lab.wheel_closed --workers 4
+python3 -Bm unittest reve.tests.test_wheel_closed
+```
