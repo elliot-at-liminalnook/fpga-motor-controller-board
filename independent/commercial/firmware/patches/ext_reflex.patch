@@ -1,0 +1,140 @@
+--- a/fw/ext_reflex.h
++++ b/fw/ext_reflex.h
+@@ -0,0 +1,137 @@
++// Added to moteus by an independent study; not part of the vendor firmware.
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++#pragma once
++
++#include <algorithm>
++#include <cmath>
++#include <cstdint>
++#include <limits>
++
++#include "mbed.h"
++
++#include "mjlib/base/visitor.h"
++
++#include "fw/ccm.h"
++
++namespace moteus {
++
++/// (b) A contact reflex which acts in the control step that sees the
++/// contact, and permission to make torque which expires by itself.
++class ExtReflex {
++ public:
++  struct Config {
++    int8_t force_pin = -1;  // aux2 analog input, -1 for none
++    float force_zero = 0.5f;      // reading (0 to 1) at no force
++    float force_scale_N = 100.0f;  // newtons per unit of reading
++    float force_limit_N = std::numeric_limits<float>::quiet_NaN();
++    float velocity_limit = std::numeric_limits<float>::quiet_NaN();
++
++    // What a trip does: current away from the contact for a time, then
++    // zero until armed again.
++    float retreat_A = 0.0f;
++    float retreat_s = 0.0f;
++
++    // Without a lease no current is made at all.
++    bool require_lease = false;
++
++    template <typename Archive>
++    void Serialize(Archive* a) {
++      a->Visit(MJ_NVP(force_pin));
++      a->Visit(MJ_NVP(force_zero));
++      a->Visit(MJ_NVP(force_scale_N));
++      a->Visit(MJ_NVP(force_limit_N));
++      a->Visit(MJ_NVP(velocity_limit));
++      a->Visit(MJ_NVP(retreat_A));
++      a->Visit(MJ_NVP(retreat_s));
++      a->Visit(MJ_NVP(require_lease));
++    }
++  };
++
++  enum Cause { kNone = 0, kForce = 1, kVelocity = 2, };
++
++  void Update(float period_s) {
++    period_s_ = period_s;
++    limit_ = config.force_limit_N / config.force_scale_N;
++  }
++
++  /// Main loop.  The upper 16 bits are a number which must be new after
++  /// a trip, so that a repeated old frame cannot clear it.  The lower 16
++  /// are the lease in milliseconds.
++  void Arm(uint32_t value) {
++    const uint32_t token = value >> 16;
++    const bool fresh = token != token_;
++    if (cause_ != kNone && !fresh) { return; }
++    __disable_irq();
++    token_ = token;
++    cause_ = kNone;
++    lease_s_ = static_cast<float>(value & 0xffff) * 0.001f;
++    __enable_irq();
++  }
++
++  /// Before the control law, after the sensors are read.
++  void ISR_Update(const float* analog, float velocity) MOTEUS_CCM_ATTRIBUTE {
++    lease_s_ = std::max(0.0f, lease_s_ - period_s_);
++    retreat_left_s_ -= period_s_;
++    if (cause_ != kNone) { return; }
++
++    if (config.force_pin >= 0) {
++      const float force = analog[config.force_pin] - config.force_zero;
++      if (std::abs(force) > limit_) { ISR_Trip(kForce, force); }
++    }
++    if (std::abs(velocity) > config.velocity_limit) {
++      ISR_Trip(kVelocity, velocity);
++    }
++  }
++
++  /// The q axis current to use in place of the requested one.
++  float ISR_Current(float requested) const MOTEUS_CCM_ATTRIBUTE {
++    if (cause_ != kNone) {
++      return retreat_left_s_ > 0.0f && lease_s_ > 0.0f ? retreat_A_ : 0.0f;
++    }
++    if (config.require_lease && lease_s_ <= 0.0f) { return 0.0f; }
++    return requested;
++  }
++
++  bool stopped() const MOTEUS_CCM_ATTRIBUTE {
++    return cause_ != kNone || (config.require_lease && lease_s_ <= 0.0f);
++  }
++
++  int cause() const { return cause_; }
++  int trips() const { return trips_; }
++  float lease_s() const { return lease_s_; }
++
++  Config config;
++
++ private:
++  // Rare, so left in flash: CCM is nearly full.
++  __attribute__((noinline))
++  void ISR_Trip(Cause cause, float direction) {
++    cause_ = cause;
++    trips_++;
++    retreat_left_s_ = config.retreat_s;
++    retreat_A_ = -std::copysign(config.retreat_A, direction);
++  }
++
++  float period_s_ = 0.0f;
++  float limit_ = std::numeric_limits<float>::quiet_NaN();
++  float lease_s_ = 0.0f;
++  float retreat_left_s_ = 0.0f;
++  float retreat_A_ = 0.0f;
++  uint32_t token_ = 0;
++  int32_t trips_ = 0;
++  Cause cause_ = kNone;
++};
++
++}

@@ -1,0 +1,8198 @@
+{
+ "family": {
+  "nominal": {
+   "moteus x1 + fan": {
+    "MAD8318": {
+     "n": 12.0,
+     "cells": 7,
+     "hold_A": 23.3,
+     "move_A": 59.8,
+     "inertia": 0.0857
+    },
+    "M8325s": {
+     "n": 10.0,
+     "cells": 7,
+     "hold_A": 23.5,
+     "move_A": 59.1,
+     "inertia": 0.0543
+    },
+    "D6374": null,
+    "RI85-PH": null,
+    "RI115-PH": null,
+    "U13II": {
+     "n": 10.5,
+     "cells": 7,
+     "hold_A": 29.1,
+     "move_A": 77.8,
+     "inertia": 0.083
+    },
+    "U15II": {
+     "n": 6.5,
+     "cells": 7,
+     "hold_A": 28.9,
+     "move_A": 83.0,
+     "inertia": 0.1204
+    }
+   },
+   "moteus x1, no fan": {
+    "MAD8318": {
+     "n": 16.0,
+     "cells": 9,
+     "hold_A": 17.5,
+     "move_A": 51.3,
+     "inertia": 0.1523
+    },
+    "M8325s": {
+     "n": 13.5,
+     "cells": 9,
+     "hold_A": 17.4,
+     "move_A": 48.1,
+     "inertia": 0.099
+    },
+    "D6374": null,
+    "RI85-PH": null,
+    "RI115-PH": null,
+    "U13II": {
+     "n": 16.0,
+     "cells": 7,
+     "hold_A": 19.1,
+     "move_A": 63.3,
+     "inertia": 0.1926
+    },
+    "U15II": {
+     "n": 10.0,
+     "cells": 7,
+     "hold_A": 18.8,
+     "move_A": 71.5,
+     "inertia": 0.2849
+    }
+   },
+   "moteus n1 + fan": {
+    "MAD8318": null,
+    "M8325s": null,
+    "D6374": null,
+    "RI85-PH": null,
+    "RI115-PH": null,
+    "U13II": null,
+    "U15II": null
+   },
+   "ODrive S1": {
+    "MAD8318": {
+     "n": 12.0,
+     "cells": 9,
+     "hold_A": 23.3,
+     "move_A": 59.8,
+     "inertia": 0.0857
+    },
+    "M8325s": {
+     "n": 10.0,
+     "cells": 9,
+     "hold_A": 23.5,
+     "move_A": 59.1,
+     "inertia": 0.0543
+    },
+    "D6374": {
+     "n": 19.5,
+     "cells": 10,
+     "hold_A": 18.2,
+     "move_A": 57.3,
+     "inertia": 0.1113
+    },
+    "RI85-PH": null,
+    "RI115-PH": null,
+    "U13II": {
+     "n": 12.5,
+     "cells": 7,
+     "hold_A": 24.4,
+     "move_A": 70.2,
+     "inertia": 0.1176
+    },
+    "U15II": {
+     "n": 8.0,
+     "cells": 7,
+     "hold_A": 23.5,
+     "move_A": 75.6,
+     "inertia": 0.1823
+    }
+   },
+   "ODrive Pro": {
+    "MAD8318": {
+     "n": 12.0,
+     "cells": 7,
+     "hold_A": 23.3,
+     "move_A": 59.8,
+     "inertia": 0.0857
+    },
+    "M8325s": {
+     "n": 10.0,
+     "cells": 7,
+     "hold_A": 23.5,
+     "move_A": 59.1,
+     "inertia": 0.0543
+    },
+    "D6374": {
+     "n": 18.5,
+     "cells": 9,
+     "hold_A": 19.2,
+     "move_A": 59.2,
+     "inertia": 0.1002
+    },
+    "RI85-PH": null,
+    "RI115-PH": {
+     "n": 6.0,
+     "cells": 10,
+     "hold_A": 15.7,
+     "move_A": 34.9,
+     "inertia": 0.0128
+    },
+    "U13II": {
+     "n": 8.0,
+     "cells": 7,
+     "hold_A": 38.4,
+     "move_A": 95.2,
+     "inertia": 0.0482
+    },
+    "U15II": {
+     "n": 5.0,
+     "cells": 7,
+     "hold_A": 37.7,
+     "move_A": 98.0,
+     "inertia": 0.0712
+    }
+   },
+   "Everest XCR (certified stop)": {
+    "MAD8318": {
+     "n": 12.0,
+     "cells": 7,
+     "hold_A": 23.3,
+     "move_A": 59.8,
+     "inertia": 0.0857
+    },
+    "M8325s": {
+     "n": 10.0,
+     "cells": 7,
+     "hold_A": 23.5,
+     "move_A": 59.1,
+     "inertia": 0.0543
+    },
+    "D6374": {
+     "n": 18.5,
+     "cells": 9,
+     "hold_A": 19.2,
+     "move_A": 59.2,
+     "inertia": 0.1002
+    },
+    "RI85-PH": null,
+    "RI115-PH": {
+     "n": 6.0,
+     "cells": 10,
+     "hold_A": 15.7,
+     "move_A": 34.9,
+     "inertia": 0.0128
+    },
+    "U13II": null,
+    "U15II": null
+   },
+   "VESC 75/300": {
+    "MAD8318": {
+     "n": 12.0,
+     "cells": 7,
+     "hold_A": 23.3,
+     "move_A": 59.8,
+     "inertia": 0.0857
+    },
+    "M8325s": {
+     "n": 10.0,
+     "cells": 7,
+     "hold_A": 23.5,
+     "move_A": 59.1,
+     "inertia": 0.0543
+    },
+    "D6374": {
+     "n": 18.5,
+     "cells": 9,
+     "hold_A": 19.2,
+     "move_A": 59.2,
+     "inertia": 0.1002
+    },
+    "RI85-PH": null,
+    "RI115-PH": {
+     "n": 6.0,
+     "cells": 10,
+     "hold_A": 15.7,
+     "move_A": 34.9,
+     "inertia": 0.0128
+    },
+    "U13II": {
+     "n": 7.5,
+     "cells": 7,
+     "hold_A": 41.0,
+     "move_A": 100.6,
+     "inertia": 0.0423
+    },
+    "U15II": {
+     "n": 4.0,
+     "cells": 7,
+     "hold_A": 47.4,
+     "move_A": 117.4,
+     "inertia": 0.0456
+    }
+   },
+   "Revision E board": {
+    "MAD8318": {
+     "n": 12.0,
+     "cells": 7,
+     "hold_A": 23.3,
+     "move_A": 59.8,
+     "inertia": 0.0857
+    },
+    "M8325s": {
+     "n": 10.0,
+     "cells": 7,
+     "hold_A": 23.5,
+     "move_A": 59.1,
+     "inertia": 0.0543
+    },
+    "D6374": {
+     "n": 18.5,
+     "cells": 9,
+     "hold_A": 19.2,
+     "move_A": 59.2,
+     "inertia": 0.1002
+    },
+    "RI85-PH": null,
+    "RI115-PH": {
+     "n": 6.0,
+     "cells": 12,
+     "hold_A": 15.7,
+     "move_A": 34.9,
+     "inertia": 0.0128
+    },
+    "U13II": null,
+    "U15II": null
+   },
+   "perfect stage": {
+    "MAD8318": {
+     "n": 12.0,
+     "cells": 7,
+     "hold_A": 23.3,
+     "move_A": 59.8,
+     "inertia": 0.0857
+    },
+    "M8325s": {
+     "n": 10.0,
+     "cells": 7,
+     "hold_A": 23.5,
+     "move_A": 59.1,
+     "inertia": 0.0543
+    },
+    "D6374": {
+     "n": 18.5,
+     "cells": 9,
+     "hold_A": 19.2,
+     "move_A": 59.2,
+     "inertia": 0.1002
+    },
+    "RI85-PH": null,
+    "RI115-PH": {
+     "n": 6.0,
+     "cells": 10,
+     "hold_A": 15.7,
+     "move_A": 34.9,
+     "inertia": 0.0128
+    },
+    "U13II": {
+     "n": 7.5,
+     "cells": 7,
+     "hold_A": 41.0,
+     "move_A": 100.6,
+     "inertia": 0.0423
+    },
+    "U15II": {
+     "n": 4.0,
+     "cells": 7,
+     "hold_A": 47.4,
+     "move_A": 117.4,
+     "inertia": 0.0456
+    }
+   }
+  },
+  "stress": {
+   "moteus x1 + fan": {
+    "MAD8318": null,
+    "M8325s": {
+     "n": 14.0,
+     "cells": 9,
+     "hold_A": 20.6,
+     "move_A": 56.9,
+     "inertia": 0.1065
+    },
+    "D6374": null,
+    "RI85-PH": null,
+    "RI115-PH": null,
+    "U13II": {
+     "n": 12.5,
+     "cells": 7,
+     "hold_A": 30.1,
+     "move_A": 84.6,
+     "inertia": 0.1176
+    },
+    "U15II": {
+     "n": 8.0,
+     "cells": 7,
+     "hold_A": 28.9,
+     "move_A": 90.5,
+     "inertia": 0.1823
+    }
+   },
+   "moteus x1, no fan": {
+    "MAD8318": null,
+    "M8325s": null,
+    "D6374": null,
+    "RI85-PH": null,
+    "RI115-PH": null,
+    "U13II": null,
+    "U15II": null
+   },
+   "moteus n1 + fan": {
+    "MAD8318": null,
+    "M8325s": null,
+    "D6374": null,
+    "RI85-PH": null,
+    "RI115-PH": null,
+    "U13II": null,
+    "U15II": null
+   },
+   "ODrive S1": {
+    "MAD8318": null,
+    "M8325s": {
+     "n": 14.0,
+     "cells": 10,
+     "hold_A": 20.6,
+     "move_A": 56.9,
+     "inertia": 0.1065
+    },
+    "D6374": null,
+    "RI85-PH": null,
+    "RI115-PH": null,
+    "U13II": null,
+    "U15II": null
+   },
+   "ODrive Pro": {
+    "MAD8318": {
+     "n": 17.0,
+     "cells": 9,
+     "hold_A": 20.2,
+     "move_A": 59.7,
+     "inertia": 0.172
+    },
+    "M8325s": {
+     "n": 14.0,
+     "cells": 9,
+     "hold_A": 20.6,
+     "move_A": 56.9,
+     "inertia": 0.1065
+    },
+    "D6374": null,
+    "RI85-PH": null,
+    "RI115-PH": null,
+    "U13II": {
+     "n": 10.5,
+     "cells": 7,
+     "hold_A": 35.9,
+     "move_A": 94.6,
+     "inertia": 0.083
+    },
+    "U15II": {
+     "n": 7.0,
+     "cells": 7,
+     "hold_A": 33.1,
+     "move_A": 96.3,
+     "inertia": 0.1396
+    }
+   },
+   "Everest XCR (certified stop)": {
+    "MAD8318": {
+     "n": 17.0,
+     "cells": 9,
+     "hold_A": 20.2,
+     "move_A": 59.7,
+     "inertia": 0.172
+    },
+    "M8325s": {
+     "n": 14.0,
+     "cells": 9,
+     "hold_A": 20.6,
+     "move_A": 56.9,
+     "inertia": 0.1065
+    },
+    "D6374": null,
+    "RI85-PH": null,
+    "RI115-PH": null,
+    "U13II": null,
+    "U15II": null
+   },
+   "VESC 75/300": {
+    "MAD8318": {
+     "n": 17.0,
+     "cells": 9,
+     "hold_A": 20.2,
+     "move_A": 59.7,
+     "inertia": 0.172
+    },
+    "M8325s": {
+     "n": 14.0,
+     "cells": 9,
+     "hold_A": 20.6,
+     "move_A": 56.9,
+     "inertia": 0.1065
+    },
+    "D6374": null,
+    "RI85-PH": null,
+    "RI115-PH": null,
+    "U13II": {
+     "n": 10.5,
+     "cells": 7,
+     "hold_A": 35.9,
+     "move_A": 94.6,
+     "inertia": 0.083
+    },
+    "U15II": {
+     "n": 5.5,
+     "cells": 7,
+     "hold_A": 42.3,
+     "move_A": 112.1,
+     "inertia": 0.0862
+    }
+   },
+   "Revision E board": {
+    "MAD8318": {
+     "n": 17.0,
+     "cells": 9,
+     "hold_A": 20.2,
+     "move_A": 59.7,
+     "inertia": 0.172
+    },
+    "M8325s": {
+     "n": 14.0,
+     "cells": 9,
+     "hold_A": 20.6,
+     "move_A": 56.9,
+     "inertia": 0.1065
+    },
+    "D6374": null,
+    "RI85-PH": null,
+    "RI115-PH": null,
+    "U13II": null,
+    "U15II": null
+   },
+   "perfect stage": {
+    "MAD8318": {
+     "n": 17.0,
+     "cells": 9,
+     "hold_A": 20.2,
+     "move_A": 59.7,
+     "inertia": 0.172
+    },
+    "M8325s": {
+     "n": 14.0,
+     "cells": 9,
+     "hold_A": 20.6,
+     "move_A": 56.9,
+     "inertia": 0.1065
+    },
+    "D6374": null,
+    "RI85-PH": null,
+    "RI115-PH": null,
+    "U13II": {
+     "n": 10.5,
+     "cells": 7,
+     "hold_A": 35.9,
+     "move_A": 94.6,
+     "inertia": 0.083
+    },
+    "U15II": {
+     "n": 5.5,
+     "cells": 7,
+     "hold_A": 42.3,
+     "move_A": 112.1,
+     "inertia": 0.0862
+    }
+   }
+  },
+  "nominal, low stall heat": {
+   "moteus x1 + fan": {
+    "MAD8318": {
+     "n": 10.0,
+     "cells": 7,
+     "hold_A": 28.0,
+     "move_A": 67.9,
+     "inertia": 0.0595
+    },
+    "M8325s": {
+     "n": 8.5,
+     "cells": 7,
+     "hold_A": 27.7,
+     "move_A": 67.8,
+     "inertia": 0.0392
+    },
+    "D6374": null,
+    "RI85-PH": null,
+    "RI115-PH": null,
+    "U13II": {
+     "n": 10.5,
+     "cells": 7,
+     "hold_A": 29.1,
+     "move_A": 77.8,
+     "inertia": 0.083
+    },
+    "U15II": {
+     "n": 6.5,
+     "cells": 7,
+     "hold_A": 28.9,
+     "move_A": 83.0,
+     "inertia": 0.1204
+    }
+   },
+   "moteus x1, no fan": {
+    "MAD8318": {
+     "n": 16.0,
+     "cells": 9,
+     "hold_A": 17.5,
+     "move_A": 51.3,
+     "inertia": 0.1523
+    },
+    "M8325s": {
+     "n": 13.5,
+     "cells": 9,
+     "hold_A": 17.4,
+     "move_A": 48.1,
+     "inertia": 0.099
+    },
+    "D6374": null,
+    "RI85-PH": null,
+    "RI115-PH": null,
+    "U13II": {
+     "n": 16.0,
+     "cells": 7,
+     "hold_A": 19.1,
+     "move_A": 63.3,
+     "inertia": 0.1926
+    },
+    "U15II": {
+     "n": 10.0,
+     "cells": 7,
+     "hold_A": 18.8,
+     "move_A": 71.5,
+     "inertia": 0.2849
+    }
+   },
+   "moteus n1 + fan": {
+    "MAD8318": null,
+    "M8325s": null,
+    "D6374": null,
+    "RI85-PH": null,
+    "RI115-PH": null,
+    "U13II": null,
+    "U15II": null
+   },
+   "ODrive S1": {
+    "MAD8318": {
+     "n": 11.5,
+     "cells": 9,
+     "hold_A": 24.3,
+     "move_A": 61.5,
+     "inertia": 0.0787
+    },
+    "M8325s": {
+     "n": 10.0,
+     "cells": 9,
+     "hold_A": 23.5,
+     "move_A": 59.1,
+     "inertia": 0.0543
+    },
+    "D6374": {
+     "n": 15.5,
+     "cells": 9,
+     "hold_A": 23.1,
+     "move_A": 67.2,
+     "inertia": 0.0703
+    },
+    "RI85-PH": null,
+    "RI115-PH": null,
+    "U13II": {
+     "n": 12.5,
+     "cells": 7,
+     "hold_A": 24.4,
+     "move_A": 70.2,
+     "inertia": 0.1176
+    },
+    "U15II": {
+     "n": 8.0,
+     "cells": 7,
+     "hold_A": 23.5,
+     "move_A": 75.6,
+     "inertia": 0.1823
+    }
+   },
+   "ODrive Pro": {
+    "MAD8318": {
+     "n": 10.0,
+     "cells": 7,
+     "hold_A": 28.0,
+     "move_A": 67.9,
+     "inertia": 0.0595
+    },
+    "M8325s": {
+     "n": 8.5,
+     "cells": 7,
+     "hold_A": 27.7,
+     "move_A": 67.8,
+     "inertia": 0.0392
+    },
+    "D6374": {
+     "n": 15.5,
+     "cells": 9,
+     "hold_A": 23.1,
+     "move_A": 67.2,
+     "inertia": 0.0703
+    },
+    "RI85-PH": {
+     "n": 15.5,
+     "cells": 13,
+     "hold_A": 13.0,
+     "move_A": 29.8,
+     "inertia": 0.0181
+    },
+    "RI115-PH": {
+     "n": 5.5,
+     "cells": 10,
+     "hold_A": 17.2,
+     "move_A": 38.0,
+     "inertia": 0.0108
+    },
+    "U13II": {
+     "n": 8.0,
+     "cells": 7,
+     "hold_A": 38.4,
+     "move_A": 95.2,
+     "inertia": 0.0482
+    },
+    "U15II": {
+     "n": 5.0,
+     "cells": 7,
+     "hold_A": 37.7,
+     "move_A": 98.0,
+     "inertia": 0.0712
+    }
+   },
+   "Everest XCR (certified stop)": {
+    "MAD8318": {
+     "n": 12.0,
+     "cells": 7,
+     "hold_A": 23.3,
+     "move_A": 59.8,
+     "inertia": 0.0857
+    },
+    "M8325s": {
+     "n": 10.0,
+     "cells": 7,
+     "hold_A": 23.5,
+     "move_A": 59.1,
+     "inertia": 0.0543
+    },
+    "D6374": {
+     "n": 18.5,
+     "cells": 9,
+     "hold_A": 19.2,
+     "move_A": 59.2,
+     "inertia": 0.1002
+    },
+    "RI85-PH": {
+     "n": 15.5,
+     "cells": 13,
+     "hold_A": 13.0,
+     "move_A": 29.8,
+     "inertia": 0.0181
+    },
+    "RI115-PH": {
+     "n": 5.5,
+     "cells": 10,
+     "hold_A": 17.2,
+     "move_A": 38.0,
+     "inertia": 0.0108
+    },
+    "U13II": null,
+    "U15II": null
+   },
+   "VESC 75/300": {
+    "MAD8318": {
+     "n": 10.0,
+     "cells": 7,
+     "hold_A": 28.0,
+     "move_A": 67.9,
+     "inertia": 0.0595
+    },
+    "M8325s": {
+     "n": 8.5,
+     "cells": 7,
+     "hold_A": 27.7,
+     "move_A": 67.8,
+     "inertia": 0.0392
+    },
+    "D6374": {
+     "n": 15.5,
+     "cells": 9,
+     "hold_A": 23.1,
+     "move_A": 67.2,
+     "inertia": 0.0703
+    },
+    "RI85-PH": {
+     "n": 15.5,
+     "cells": 13,
+     "hold_A": 13.0,
+     "move_A": 29.8,
+     "inertia": 0.0181
+    },
+    "RI115-PH": {
+     "n": 5.5,
+     "cells": 10,
+     "hold_A": 17.2,
+     "move_A": 38.0,
+     "inertia": 0.0108
+    },
+    "U13II": {
+     "n": 6.5,
+     "cells": 7,
+     "hold_A": 47.5,
+     "move_A": 114.7,
+     "inertia": 0.0318
+    },
+    "U15II": {
+     "n": 3.5,
+     "cells": 7,
+     "hold_A": 54.3,
+     "move_A": 133.0,
+     "inertia": 0.0349
+    }
+   },
+   "Revision E board": {
+    "MAD8318": {
+     "n": 12.0,
+     "cells": 7,
+     "hold_A": 23.3,
+     "move_A": 59.8,
+     "inertia": 0.0857
+    },
+    "M8325s": {
+     "n": 10.0,
+     "cells": 7,
+     "hold_A": 23.5,
+     "move_A": 59.1,
+     "inertia": 0.0543
+    },
+    "D6374": {
+     "n": 18.5,
+     "cells": 9,
+     "hold_A": 19.2,
+     "move_A": 59.2,
+     "inertia": 0.1002
+    },
+    "RI85-PH": null,
+    "RI115-PH": {
+     "n": 5.5,
+     "cells": 10,
+     "hold_A": 17.2,
+     "move_A": 38.0,
+     "inertia": 0.0108
+    },
+    "U13II": null,
+    "U15II": null
+   },
+   "perfect stage": {
+    "MAD8318": {
+     "n": 10.0,
+     "cells": 7,
+     "hold_A": 28.0,
+     "move_A": 67.9,
+     "inertia": 0.0595
+    },
+    "M8325s": {
+     "n": 8.5,
+     "cells": 7,
+     "hold_A": 27.7,
+     "move_A": 67.8,
+     "inertia": 0.0392
+    },
+    "D6374": {
+     "n": 15.5,
+     "cells": 9,
+     "hold_A": 23.1,
+     "move_A": 67.2,
+     "inertia": 0.0703
+    },
+    "RI85-PH": {
+     "n": 15.5,
+     "cells": 13,
+     "hold_A": 13.0,
+     "move_A": 29.8,
+     "inertia": 0.0181
+    },
+    "RI115-PH": {
+     "n": 5.5,
+     "cells": 10,
+     "hold_A": 17.2,
+     "move_A": 38.0,
+     "inertia": 0.0108
+    },
+    "U13II": {
+     "n": 6.5,
+     "cells": 7,
+     "hold_A": 47.5,
+     "move_A": 114.7,
+     "inertia": 0.0318
+    },
+    "U15II": {
+     "n": 3.5,
+     "cells": 7,
+     "hold_A": 54.3,
+     "move_A": 133.0,
+     "inertia": 0.0349
+    }
+   }
+  },
+  "stress, low stall heat": {
+   "moteus x1 + fan": {
+    "MAD8318": null,
+    "M8325s": {
+     "n": 13.0,
+     "cells": 9,
+     "hold_A": 22.2,
+     "move_A": 59.7,
+     "inertia": 0.0918
+    },
+    "D6374": null,
+    "RI85-PH": null,
+    "RI115-PH": null,
+    "U13II": {
+     "n": 12.5,
+     "cells": 7,
+     "hold_A": 30.1,
+     "move_A": 84.6,
+     "inertia": 0.1176
+    },
+    "U15II": {
+     "n": 8.0,
+     "cells": 7,
+     "hold_A": 28.9,
+     "move_A": 90.5,
+     "inertia": 0.1823
+    }
+   },
+   "moteus x1, no fan": {
+    "MAD8318": null,
+    "M8325s": null,
+    "D6374": null,
+    "RI85-PH": null,
+    "RI115-PH": null,
+    "U13II": null,
+    "U15II": null
+   },
+   "moteus n1 + fan": {
+    "MAD8318": null,
+    "M8325s": null,
+    "D6374": null,
+    "RI85-PH": null,
+    "RI115-PH": null,
+    "U13II": null,
+    "U15II": null
+   },
+   "ODrive S1": {
+    "MAD8318": null,
+    "M8325s": {
+     "n": 12.0,
+     "cells": 9,
+     "hold_A": 24.1,
+     "move_A": 63.1,
+     "inertia": 0.0782
+    },
+    "D6374": null,
+    "RI85-PH": null,
+    "RI115-PH": null,
+    "U13II": null,
+    "U15II": null
+   },
+   "ODrive Pro": {
+    "MAD8318": {
+     "n": 14.0,
+     "cells": 9,
+     "hold_A": 24.6,
+     "move_A": 65.7,
+     "inertia": 0.1166
+    },
+    "M8325s": {
+     "n": 12.0,
+     "cells": 9,
+     "hold_A": 24.1,
+     "move_A": 63.1,
+     "inertia": 0.0782
+    },
+    "D6374": {
+     "n": 21.5,
+     "cells": 10,
+     "hold_A": 20.4,
+     "move_A": 67.3,
+     "inertia": 0.1353
+    },
+    "RI85-PH": null,
+    "RI115-PH": {
+     "n": 7.5,
+     "cells": 13,
+     "hold_A": 15.5,
+     "move_A": 34.7,
+     "inertia": 0.02
+    },
+    "U13II": {
+     "n": 10.0,
+     "cells": 7,
+     "hold_A": 37.8,
+     "move_A": 98.1,
+     "inertia": 0.0753
+    },
+    "U15II": {
+     "n": 7.0,
+     "cells": 7,
+     "hold_A": 33.1,
+     "move_A": 96.3,
+     "inertia": 0.1396
+    }
+   },
+   "Everest XCR (certified stop)": {
+    "MAD8318": {
+     "n": 17.0,
+     "cells": 9,
+     "hold_A": 20.2,
+     "move_A": 59.7,
+     "inertia": 0.172
+    },
+    "M8325s": {
+     "n": 13.0,
+     "cells": 9,
+     "hold_A": 22.2,
+     "move_A": 59.7,
+     "inertia": 0.0918
+    },
+    "D6374": null,
+    "RI85-PH": null,
+    "RI115-PH": {
+     "n": 7.5,
+     "cells": 13,
+     "hold_A": 15.5,
+     "move_A": 34.7,
+     "inertia": 0.02
+    },
+    "U13II": null,
+    "U15II": null
+   },
+   "VESC 75/300": {
+    "MAD8318": {
+     "n": 14.0,
+     "cells": 9,
+     "hold_A": 24.6,
+     "move_A": 65.7,
+     "inertia": 0.1166
+    },
+    "M8325s": {
+     "n": 12.0,
+     "cells": 9,
+     "hold_A": 24.1,
+     "move_A": 63.1,
+     "inertia": 0.0782
+    },
+    "D6374": {
+     "n": 21.5,
+     "cells": 10,
+     "hold_A": 20.4,
+     "move_A": 67.3,
+     "inertia": 0.1353
+    },
+    "RI85-PH": null,
+    "RI115-PH": {
+     "n": 7.5,
+     "cells": 13,
+     "hold_A": 15.5,
+     "move_A": 34.7,
+     "inertia": 0.02
+    },
+    "U13II": {
+     "n": 9.0,
+     "cells": 7,
+     "hold_A": 42.0,
+     "move_A": 106.5,
+     "inertia": 0.061
+    },
+    "U15II": {
+     "n": 4.5,
+     "cells": 7,
+     "hold_A": 51.9,
+     "move_A": 131.7,
+     "inertia": 0.0577
+    }
+   },
+   "Revision E board": {
+    "MAD8318": {
+     "n": 17.0,
+     "cells": 9,
+     "hold_A": 20.2,
+     "move_A": 59.7,
+     "inertia": 0.172
+    },
+    "M8325s": {
+     "n": 13.0,
+     "cells": 9,
+     "hold_A": 22.2,
+     "move_A": 59.7,
+     "inertia": 0.0918
+    },
+    "D6374": null,
+    "RI85-PH": null,
+    "RI115-PH": null,
+    "U13II": null,
+    "U15II": null
+   },
+   "perfect stage": {
+    "MAD8318": {
+     "n": 14.0,
+     "cells": 9,
+     "hold_A": 24.6,
+     "move_A": 65.7,
+     "inertia": 0.1166
+    },
+    "M8325s": {
+     "n": 12.0,
+     "cells": 9,
+     "hold_A": 24.1,
+     "move_A": 63.1,
+     "inertia": 0.0782
+    },
+    "D6374": {
+     "n": 21.5,
+     "cells": 10,
+     "hold_A": 20.4,
+     "move_A": 67.3,
+     "inertia": 0.1353
+    },
+    "RI85-PH": null,
+    "RI115-PH": {
+     "n": 7.5,
+     "cells": 13,
+     "hold_A": 15.5,
+     "move_A": 34.7,
+     "inertia": 0.02
+    },
+    "U13II": {
+     "n": 9.0,
+     "cells": 7,
+     "hold_A": 42.0,
+     "move_A": 106.5,
+     "inertia": 0.061
+    },
+    "U15II": {
+     "n": 4.5,
+     "cells": 7,
+     "hold_A": 51.9,
+     "move_A": 131.7,
+     "inertia": 0.0577
+    }
+   }
+  }
+ },
+ "sweep": [
+  {
+   "pool": "small",
+   "case": "nominal",
+   "stall": 2.0,
+   "winding_limit_C": 80.0,
+   "cooling_factor": 1.0,
+   "perfect_points": 399,
+   "missing_same_battery": 5,
+   "ratios_missing_any_battery": 1,
+   "where": [
+    [
+     "U15II",
+     21.0,
+     [
+      13
+     ],
+     8.9,
+     84.2,
+     42
+    ]
+   ]
+  },
+  {
+   "pool": "small",
+   "case": "stress",
+   "stall": 2.0,
+   "winding_limit_C": 80.0,
+   "cooling_factor": 1.0,
+   "perfect_points": 224,
+   "missing_same_battery": 5,
+   "ratios_missing_any_battery": 1,
+   "where": [
+    [
+     "U15II",
+     20.5,
+     [
+      13
+     ],
+     11.2,
+     95.5,
+     44
+    ]
+   ]
+  },
+  {
+   "pool": "small",
+   "case": "nominal",
+   "stall": 2.0,
+   "winding_limit_C": 80.0,
+   "cooling_factor": 0.6,
+   "perfect_points": 532,
+   "missing_same_battery": 22,
+   "ratios_missing_any_battery": 4,
+   "where": [
+    [
+     "U13II",
+     7.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     41.0,
+     100.6,
+     77
+    ],
+    [
+     "U15II",
+     4.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     47.4,
+     117.4,
+     72
+    ],
+    [
+     "U15II",
+     4.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     42.0,
+     106.3,
+     64
+    ],
+    [
+     "U15II",
+     21.0,
+     [
+      13
+     ],
+     8.9,
+     84.2,
+     41
+    ]
+   ]
+  },
+  {
+   "pool": "small",
+   "case": "stress",
+   "stall": 2.0,
+   "winding_limit_C": 80.0,
+   "cooling_factor": 0.6,
+   "perfect_points": 330,
+   "missing_same_battery": 22,
+   "ratios_missing_any_battery": 4,
+   "where": [
+    [
+     "U15II",
+     5.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     42.3,
+     112.1,
+     73
+    ],
+    [
+     "U15II",
+     6.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     38.7,
+     105.5,
+     67
+    ],
+    [
+     "U15II",
+     6.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     35.7,
+     100.4,
+     63
+    ],
+    [
+     "U15II",
+     20.5,
+     [
+      13
+     ],
+     11.2,
+     95.5,
+     42
+    ]
+   ]
+  },
+  {
+   "pool": "small",
+   "case": "nominal",
+   "stall": 2.0,
+   "winding_limit_C": 80.0,
+   "cooling_factor": 0.3,
+   "perfect_points": 675,
+   "missing_same_battery": 41,
+   "ratios_missing_any_battery": 7,
+   "where": [
+    [
+     "U13II",
+     6.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     47.5,
+     114.7,
+     64
+    ],
+    [
+     "U13II",
+     7.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     44.0,
+     107.0,
+     60
+    ],
+    [
+     "U13II",
+     7.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     41.0,
+     100.6,
+     57
+    ],
+    [
+     "U15II",
+     3.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     54.3,
+     133.0,
+     60
+    ],
+    [
+     "U15II",
+     4.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     47.4,
+     117.4,
+     55
+    ],
+    [
+     "U15II",
+     4.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     42.0,
+     106.3,
+     52
+    ],
+    [
+     "U15II",
+     21.0,
+     [
+      13
+     ],
+     8.9,
+     84.2,
+     41
+    ]
+   ]
+  },
+  {
+   "pool": "small",
+   "case": "stress",
+   "stall": 2.0,
+   "winding_limit_C": 80.0,
+   "cooling_factor": 0.3,
+   "perfect_points": 473,
+   "missing_same_battery": 54,
+   "ratios_missing_any_battery": 10,
+   "where": [
+    [
+     "U13II",
+     8.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     47.4,
+     117.9,
+     72
+    ],
+    [
+     "U13II",
+     8.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     44.6,
+     111.7,
+     68
+    ],
+    [
+     "U13II",
+     9.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     42.0,
+     106.5,
+     65
+    ],
+    [
+     "U13II",
+     9.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     39.8,
+     102.0,
+     62
+    ],
+    [
+     "U15II",
+     4.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     51.9,
+     131.7,
+     64
+    ],
+    [
+     "U15II",
+     5.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     46.6,
+     120.5,
+     59
+    ],
+    [
+     "U15II",
+     5.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     42.3,
+     112.1,
+     56
+    ],
+    [
+     "U15II",
+     6.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     38.7,
+     105.5,
+     53
+    ],
+    [
+     "U15II",
+     6.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     35.7,
+     100.4,
+     51
+    ],
+    [
+     "U15II",
+     20.5,
+     [
+      13
+     ],
+     11.2,
+     95.5,
+     41
+    ]
+   ]
+  },
+  {
+   "pool": "small",
+   "case": "nominal",
+   "stall": 2.0,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 1.0,
+   "perfect_points": 528,
+   "missing_same_battery": 22,
+   "ratios_missing_any_battery": 4,
+   "where": [
+    [
+     "U13II",
+     7.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     41.0,
+     100.6,
+     109
+    ],
+    [
+     "U15II",
+     4.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     47.4,
+     117.4,
+     97
+    ],
+    [
+     "U15II",
+     4.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     42.0,
+     106.3,
+     83
+    ],
+    [
+     "U15II",
+     21.0,
+     [
+      13
+     ],
+     8.9,
+     84.2,
+     42
+    ]
+   ]
+  },
+  {
+   "pool": "small",
+   "case": "stress",
+   "stall": 2.0,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 1.0,
+   "perfect_points": 322,
+   "missing_same_battery": 22,
+   "ratios_missing_any_battery": 4,
+   "where": [
+    [
+     "U15II",
+     5.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     42.3,
+     112.1,
+     100
+    ],
+    [
+     "U15II",
+     6.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     38.7,
+     105.5,
+     88
+    ],
+    [
+     "U15II",
+     6.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     35.7,
+     100.4,
+     80
+    ],
+    [
+     "U15II",
+     20.5,
+     [
+      13
+     ],
+     11.2,
+     95.5,
+     44
+    ]
+   ]
+  },
+  {
+   "pool": "small",
+   "case": "nominal",
+   "stall": 2.0,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 0.6,
+   "perfect_points": 635,
+   "missing_same_battery": 37,
+   "ratios_missing_any_battery": 7,
+   "where": [
+    [
+     "U13II",
+     6.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     47.5,
+     114.7,
+     93
+    ],
+    [
+     "U13II",
+     7.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     44.0,
+     107.0,
+     84
+    ],
+    [
+     "U13II",
+     7.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     41.0,
+     100.6,
+     77
+    ],
+    [
+     "U15II",
+     3.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     54.3,
+     133.0,
+     83
+    ],
+    [
+     "U15II",
+     4.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     47.4,
+     117.4,
+     72
+    ],
+    [
+     "U15II",
+     4.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     42.0,
+     106.3,
+     64
+    ],
+    [
+     "U15II",
+     21.0,
+     [
+      13
+     ],
+     8.9,
+     84.2,
+     41
+    ]
+   ]
+  },
+  {
+   "pool": "small",
+   "case": "stress",
+   "stall": 2.0,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 0.6,
+   "perfect_points": 434,
+   "missing_same_battery": 48,
+   "ratios_missing_any_battery": 9,
+   "where": [
+    [
+     "U13II",
+     8.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     44.6,
+     111.7,
+     102
+    ],
+    [
+     "U13II",
+     9.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     42.0,
+     106.5,
+     94
+    ],
+    [
+     "U13II",
+     9.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     39.8,
+     102.0,
+     87
+    ],
+    [
+     "U15II",
+     4.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     51.9,
+     131.7,
+     93
+    ],
+    [
+     "U15II",
+     5.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     46.6,
+     120.5,
+     81
+    ],
+    [
+     "U15II",
+     5.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     42.3,
+     112.1,
+     73
+    ],
+    [
+     "U15II",
+     6.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     38.7,
+     105.5,
+     67
+    ],
+    [
+     "U15II",
+     6.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     35.7,
+     100.4,
+     63
+    ],
+    [
+     "U15II",
+     20.5,
+     [
+      13
+     ],
+     11.2,
+     95.5,
+     42
+    ]
+   ]
+  },
+  {
+   "pool": "small",
+   "case": "nominal",
+   "stall": 2.0,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 0.3,
+   "perfect_points": 723,
+   "missing_same_battery": 41,
+   "ratios_missing_any_battery": 7,
+   "where": [
+    [
+     "U13II",
+     6.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     47.5,
+     114.7,
+     64
+    ],
+    [
+     "U13II",
+     7.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     44.0,
+     107.0,
+     60
+    ],
+    [
+     "U13II",
+     7.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     41.0,
+     100.6,
+     57
+    ],
+    [
+     "U15II",
+     3.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     54.3,
+     133.0,
+     60
+    ],
+    [
+     "U15II",
+     4.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     47.4,
+     117.4,
+     55
+    ],
+    [
+     "U15II",
+     4.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     42.0,
+     106.3,
+     52
+    ],
+    [
+     "U15II",
+     21.0,
+     [
+      13
+     ],
+     8.9,
+     84.2,
+     41
+    ]
+   ]
+  },
+  {
+   "pool": "small",
+   "case": "stress",
+   "stall": 2.0,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 0.3,
+   "perfect_points": 530,
+   "missing_same_battery": 57,
+   "ratios_missing_any_battery": 10,
+   "where": [
+    [
+     "U13II",
+     8.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     47.4,
+     117.9,
+     72
+    ],
+    [
+     "U13II",
+     8.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     44.6,
+     111.7,
+     68
+    ],
+    [
+     "U13II",
+     9.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     42.0,
+     106.5,
+     65
+    ],
+    [
+     "U13II",
+     9.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     39.8,
+     102.0,
+     62
+    ],
+    [
+     "U15II",
+     4.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     51.9,
+     131.7,
+     64
+    ],
+    [
+     "U15II",
+     5.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     46.6,
+     120.5,
+     59
+    ],
+    [
+     "U15II",
+     5.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     42.3,
+     112.1,
+     56
+    ],
+    [
+     "U15II",
+     6.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     38.7,
+     105.5,
+     53
+    ],
+    [
+     "U15II",
+     6.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     35.7,
+     100.4,
+     51
+    ],
+    [
+     "U15II",
+     20.5,
+     [
+      13
+     ],
+     11.2,
+     95.5,
+     41
+    ]
+   ]
+  },
+  {
+   "pool": "small",
+   "case": "nominal",
+   "stall": 2.0,
+   "winding_limit_C": 145.0,
+   "cooling_factor": 1.0,
+   "perfect_points": 600,
+   "missing_same_battery": 37,
+   "ratios_missing_any_battery": 7,
+   "where": [
+    [
+     "U13II",
+     6.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     47.5,
+     114.7,
+     141
+    ],
+    [
+     "U13II",
+     7.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     44.0,
+     107.0,
+     122
+    ],
+    [
+     "U13II",
+     7.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     41.0,
+     100.6,
+     109
+    ],
+    [
+     "U15II",
+     3.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     54.3,
+     133.0,
+     121
+    ],
+    [
+     "U15II",
+     4.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     47.4,
+     117.4,
+     97
+    ],
+    [
+     "U15II",
+     4.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     42.0,
+     106.3,
+     83
+    ],
+    [
+     "U15II",
+     21.0,
+     [
+      13
+     ],
+     8.9,
+     84.2,
+     42
+    ]
+   ]
+  },
+  {
+   "pool": "small",
+   "case": "stress",
+   "stall": 2.0,
+   "winding_limit_C": 145.0,
+   "cooling_factor": 1.0,
+   "perfect_points": 396,
+   "missing_same_battery": 43,
+   "ratios_missing_any_battery": 8,
+   "where": [
+    [
+     "U13II",
+     9.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     42.0,
+     106.5,
+     143
+    ],
+    [
+     "U13II",
+     9.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     39.8,
+     102.0,
+     129
+    ],
+    [
+     "U15II",
+     4.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     51.9,
+     131.7,
+     142
+    ],
+    [
+     "U15II",
+     5.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     46.6,
+     120.5,
+     117
+    ],
+    [
+     "U15II",
+     5.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     42.3,
+     112.1,
+     100
+    ],
+    [
+     "U15II",
+     6.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     38.7,
+     105.5,
+     88
+    ],
+    [
+     "U15II",
+     6.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     35.7,
+     100.4,
+     80
+    ],
+    [
+     "U15II",
+     20.5,
+     [
+      13
+     ],
+     11.2,
+     95.5,
+     44
+    ]
+   ]
+  },
+  {
+   "pool": "small",
+   "case": "nominal",
+   "stall": 2.0,
+   "winding_limit_C": 145.0,
+   "cooling_factor": 0.6,
+   "perfect_points": 687,
+   "missing_same_battery": 41,
+   "ratios_missing_any_battery": 7,
+   "where": [
+    [
+     "U13II",
+     6.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     47.5,
+     114.7,
+     93
+    ],
+    [
+     "U13II",
+     7.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     44.0,
+     107.0,
+     84
+    ],
+    [
+     "U13II",
+     7.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     41.0,
+     100.6,
+     77
+    ],
+    [
+     "U15II",
+     3.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     54.3,
+     133.0,
+     83
+    ],
+    [
+     "U15II",
+     4.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     47.4,
+     117.4,
+     72
+    ],
+    [
+     "U15II",
+     4.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     42.0,
+     106.3,
+     64
+    ],
+    [
+     "U15II",
+     21.0,
+     [
+      13
+     ],
+     8.9,
+     84.2,
+     41
+    ]
+   ]
+  },
+  {
+   "pool": "small",
+   "case": "stress",
+   "stall": 2.0,
+   "winding_limit_C": 145.0,
+   "cooling_factor": 0.6,
+   "perfect_points": 486,
+   "missing_same_battery": 55,
+   "ratios_missing_any_battery": 10,
+   "where": [
+    [
+     "U13II",
+     8.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     47.4,
+     117.9,
+     113
+    ],
+    [
+     "U13II",
+     8.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     44.6,
+     111.7,
+     102
+    ],
+    [
+     "U13II",
+     9.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     42.0,
+     106.5,
+     94
+    ],
+    [
+     "U13II",
+     9.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     39.8,
+     102.0,
+     87
+    ],
+    [
+     "U15II",
+     4.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     51.9,
+     131.7,
+     93
+    ],
+    [
+     "U15II",
+     5.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     46.6,
+     120.5,
+     81
+    ],
+    [
+     "U15II",
+     5.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     42.3,
+     112.1,
+     73
+    ],
+    [
+     "U15II",
+     6.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     38.7,
+     105.5,
+     67
+    ],
+    [
+     "U15II",
+     6.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     35.7,
+     100.4,
+     63
+    ],
+    [
+     "U15II",
+     20.5,
+     [
+      13
+     ],
+     11.2,
+     95.5,
+     42
+    ]
+   ]
+  },
+  {
+   "pool": "small",
+   "case": "nominal",
+   "stall": 2.0,
+   "winding_limit_C": 145.0,
+   "cooling_factor": 0.3,
+   "perfect_points": 733,
+   "missing_same_battery": 42,
+   "ratios_missing_any_battery": 7,
+   "where": [
+    [
+     "U13II",
+     6.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     47.5,
+     114.7,
+     64
+    ],
+    [
+     "U13II",
+     7.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     44.0,
+     107.0,
+     60
+    ],
+    [
+     "U13II",
+     7.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     41.0,
+     100.6,
+     57
+    ],
+    [
+     "U15II",
+     3.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     54.3,
+     133.0,
+     60
+    ],
+    [
+     "U15II",
+     4.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     47.4,
+     117.4,
+     55
+    ],
+    [
+     "U15II",
+     4.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     42.0,
+     106.3,
+     52
+    ],
+    [
+     "U15II",
+     21.0,
+     [
+      13
+     ],
+     8.9,
+     84.2,
+     41
+    ]
+   ]
+  },
+  {
+   "pool": "small",
+   "case": "stress",
+   "stall": 2.0,
+   "winding_limit_C": 145.0,
+   "cooling_factor": 0.3,
+   "perfect_points": 542,
+   "missing_same_battery": 57,
+   "ratios_missing_any_battery": 10,
+   "where": [
+    [
+     "U13II",
+     8.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     47.4,
+     117.9,
+     72
+    ],
+    [
+     "U13II",
+     8.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     44.6,
+     111.7,
+     68
+    ],
+    [
+     "U13II",
+     9.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     42.0,
+     106.5,
+     65
+    ],
+    [
+     "U13II",
+     9.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     39.8,
+     102.0,
+     62
+    ],
+    [
+     "U15II",
+     4.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     51.9,
+     131.7,
+     64
+    ],
+    [
+     "U15II",
+     5.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     46.6,
+     120.5,
+     59
+    ],
+    [
+     "U15II",
+     5.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     42.3,
+     112.1,
+     56
+    ],
+    [
+     "U15II",
+     6.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     38.7,
+     105.5,
+     53
+    ],
+    [
+     "U15II",
+     6.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     35.7,
+     100.4,
+     51
+    ],
+    [
+     "U15II",
+     20.5,
+     [
+      13
+     ],
+     11.2,
+     95.5,
+     41
+    ]
+   ]
+  },
+  {
+   "pool": "small",
+   "case": "nominal",
+   "stall": 1.414,
+   "winding_limit_C": 80.0,
+   "cooling_factor": 1.0,
+   "perfect_points": 497,
+   "missing_same_battery": 17,
+   "ratios_missing_any_battery": 3,
+   "where": [
+    [
+     "U15II",
+     4.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     47.4,
+     117.4,
+     78
+    ],
+    [
+     "U15II",
+     4.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     42.0,
+     106.3,
+     69
+    ],
+    [
+     "U15II",
+     21.0,
+     [
+      13
+     ],
+     8.9,
+     84.2,
+     41
+    ]
+   ]
+  },
+  {
+   "pool": "small",
+   "case": "stress",
+   "stall": 1.414,
+   "winding_limit_C": 80.0,
+   "cooling_factor": 1.0,
+   "perfect_points": 296,
+   "missing_same_battery": 21,
+   "ratios_missing_any_battery": 4,
+   "where": [
+    [
+     "U15II",
+     5.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     42.3,
+     112.1,
+     80
+    ],
+    [
+     "U15II",
+     6.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     38.7,
+     105.5,
+     73
+    ],
+    [
+     "U15II",
+     6.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     35.7,
+     100.4,
+     67
+    ],
+    [
+     "U15II",
+     20.5,
+     [
+      13
+     ],
+     11.2,
+     95.5,
+     42
+    ]
+   ]
+  },
+  {
+   "pool": "small",
+   "case": "nominal",
+   "stall": 1.414,
+   "winding_limit_C": 80.0,
+   "cooling_factor": 0.6,
+   "perfect_points": 615,
+   "missing_same_battery": 37,
+   "ratios_missing_any_battery": 7,
+   "where": [
+    [
+     "U13II",
+     6.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     47.5,
+     114.7,
+     75
+    ],
+    [
+     "U13II",
+     7.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     44.0,
+     107.0,
+     70
+    ],
+    [
+     "U13II",
+     7.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     41.0,
+     100.6,
+     65
+    ],
+    [
+     "U15II",
+     3.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     54.3,
+     133.0,
+     69
+    ],
+    [
+     "U15II",
+     4.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     47.4,
+     117.4,
+     62
+    ],
+    [
+     "U15II",
+     4.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     42.0,
+     106.3,
+     57
+    ],
+    [
+     "U15II",
+     21.0,
+     [
+      13
+     ],
+     8.9,
+     84.2,
+     41
+    ]
+   ]
+  },
+  {
+   "pool": "small",
+   "case": "stress",
+   "stall": 1.414,
+   "winding_limit_C": 80.0,
+   "cooling_factor": 0.6,
+   "perfect_points": 408,
+   "missing_same_battery": 43,
+   "ratios_missing_any_battery": 8,
+   "where": [
+    [
+     "U13II",
+     9.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     42.0,
+     106.5,
+     76
+    ],
+    [
+     "U13II",
+     9.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     39.8,
+     102.0,
+     72
+    ],
+    [
+     "U15II",
+     4.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     51.9,
+     131.7,
+     76
+    ],
+    [
+     "U15II",
+     5.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     46.6,
+     120.5,
+     68
+    ],
+    [
+     "U15II",
+     5.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     42.3,
+     112.1,
+     63
+    ],
+    [
+     "U15II",
+     6.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     38.7,
+     105.5,
+     59
+    ],
+    [
+     "U15II",
+     6.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     35.7,
+     100.4,
+     56
+    ],
+    [
+     "U15II",
+     20.5,
+     [
+      13
+     ],
+     11.2,
+     95.5,
+     41
+    ]
+   ]
+  },
+  {
+   "pool": "small",
+   "case": "nominal",
+   "stall": 1.414,
+   "winding_limit_C": 80.0,
+   "cooling_factor": 0.3,
+   "perfect_points": 712,
+   "missing_same_battery": 41,
+   "ratios_missing_any_battery": 7,
+   "where": [
+    [
+     "U13II",
+     6.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     47.5,
+     114.7,
+     57
+    ],
+    [
+     "U13II",
+     7.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     44.0,
+     107.0,
+     54
+    ],
+    [
+     "U13II",
+     7.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     41.0,
+     100.6,
+     52
+    ],
+    [
+     "U15II",
+     3.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     54.3,
+     133.0,
+     54
+    ],
+    [
+     "U15II",
+     4.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     47.4,
+     117.4,
+     50
+    ],
+    [
+     "U15II",
+     4.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     42.0,
+     106.3,
+     48
+    ],
+    [
+     "U15II",
+     21.0,
+     [
+      13
+     ],
+     8.9,
+     84.2,
+     40
+    ]
+   ]
+  },
+  {
+   "pool": "small",
+   "case": "stress",
+   "stall": 1.414,
+   "winding_limit_C": 80.0,
+   "cooling_factor": 0.3,
+   "perfect_points": 521,
+   "missing_same_battery": 57,
+   "ratios_missing_any_battery": 10,
+   "where": [
+    [
+     "U13II",
+     8.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     47.4,
+     117.9,
+     62
+    ],
+    [
+     "U13II",
+     8.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     44.6,
+     111.7,
+     59
+    ],
+    [
+     "U13II",
+     9.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     42.0,
+     106.5,
+     57
+    ],
+    [
+     "U13II",
+     9.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     39.8,
+     102.0,
+     55
+    ],
+    [
+     "U15II",
+     4.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     51.9,
+     131.7,
+     57
+    ],
+    [
+     "U15II",
+     5.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     46.6,
+     120.5,
+     53
+    ],
+    [
+     "U15II",
+     5.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     42.3,
+     112.1,
+     51
+    ],
+    [
+     "U15II",
+     6.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     38.7,
+     105.5,
+     49
+    ],
+    [
+     "U15II",
+     6.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     35.7,
+     100.4,
+     48
+    ],
+    [
+     "U15II",
+     20.5,
+     [
+      13
+     ],
+     11.2,
+     95.5,
+     41
+    ]
+   ]
+  },
+  {
+   "pool": "small",
+   "case": "nominal",
+   "stall": 1.414,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 1.0,
+   "perfect_points": 610,
+   "missing_same_battery": 37,
+   "ratios_missing_any_battery": 7,
+   "where": [
+    [
+     "U13II",
+     6.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     47.5,
+     114.7,
+     104
+    ],
+    [
+     "U13II",
+     7.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     44.0,
+     107.0,
+     93
+    ],
+    [
+     "U13II",
+     7.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     41.0,
+     100.6,
+     85
+    ],
+    [
+     "U15II",
+     3.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     54.3,
+     133.0,
+     93
+    ],
+    [
+     "U15II",
+     4.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     47.4,
+     117.4,
+     78
+    ],
+    [
+     "U15II",
+     4.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     42.0,
+     106.3,
+     69
+    ],
+    [
+     "U15II",
+     21.0,
+     [
+      13
+     ],
+     8.9,
+     84.2,
+     41
+    ]
+   ]
+  },
+  {
+   "pool": "small",
+   "case": "stress",
+   "stall": 1.414,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 1.0,
+   "perfect_points": 403,
+   "missing_same_battery": 43,
+   "ratios_missing_any_battery": 8,
+   "where": [
+    [
+     "U13II",
+     9.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     42.0,
+     106.5,
+     106
+    ],
+    [
+     "U13II",
+     9.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     39.8,
+     102.0,
+     97
+    ],
+    [
+     "U15II",
+     4.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     51.9,
+     131.7,
+     105
+    ],
+    [
+     "U15II",
+     5.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     46.6,
+     120.5,
+     90
+    ],
+    [
+     "U15II",
+     5.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     42.3,
+     112.1,
+     80
+    ],
+    [
+     "U15II",
+     6.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     38.7,
+     105.5,
+     73
+    ],
+    [
+     "U15II",
+     6.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     35.7,
+     100.4,
+     67
+    ],
+    [
+     "U15II",
+     20.5,
+     [
+      13
+     ],
+     11.2,
+     95.5,
+     42
+    ]
+   ]
+  },
+  {
+   "pool": "small",
+   "case": "nominal",
+   "stall": 1.414,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 0.6,
+   "perfect_points": 693,
+   "missing_same_battery": 41,
+   "ratios_missing_any_battery": 7,
+   "where": [
+    [
+     "U13II",
+     6.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     47.5,
+     114.7,
+     75
+    ],
+    [
+     "U13II",
+     7.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     44.0,
+     107.0,
+     70
+    ],
+    [
+     "U13II",
+     7.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     41.0,
+     100.6,
+     65
+    ],
+    [
+     "U15II",
+     3.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     54.3,
+     133.0,
+     69
+    ],
+    [
+     "U15II",
+     4.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     47.4,
+     117.4,
+     62
+    ],
+    [
+     "U15II",
+     4.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     42.0,
+     106.3,
+     57
+    ],
+    [
+     "U15II",
+     21.0,
+     [
+      13
+     ],
+     8.9,
+     84.2,
+     41
+    ]
+   ]
+  },
+  {
+   "pool": "small",
+   "case": "stress",
+   "stall": 1.414,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 0.6,
+   "perfect_points": 495,
+   "missing_same_battery": 56,
+   "ratios_missing_any_battery": 10,
+   "where": [
+    [
+     "U13II",
+     8.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     47.4,
+     117.9,
+     88
+    ],
+    [
+     "U13II",
+     8.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     44.6,
+     111.7,
+     81
+    ],
+    [
+     "U13II",
+     9.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     42.0,
+     106.5,
+     76
+    ],
+    [
+     "U13II",
+     9.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     39.8,
+     102.0,
+     72
+    ],
+    [
+     "U15II",
+     4.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     51.9,
+     131.7,
+     76
+    ],
+    [
+     "U15II",
+     5.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     46.6,
+     120.5,
+     68
+    ],
+    [
+     "U15II",
+     5.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     42.3,
+     112.1,
+     63
+    ],
+    [
+     "U15II",
+     6.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     38.7,
+     105.5,
+     59
+    ],
+    [
+     "U15II",
+     6.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     35.7,
+     100.4,
+     56
+    ],
+    [
+     "U15II",
+     20.5,
+     [
+      13
+     ],
+     11.2,
+     95.5,
+     41
+    ]
+   ]
+  },
+  {
+   "pool": "small",
+   "case": "nominal",
+   "stall": 1.414,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 0.3,
+   "perfect_points": 733,
+   "missing_same_battery": 42,
+   "ratios_missing_any_battery": 7,
+   "where": [
+    [
+     "U13II",
+     6.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     47.5,
+     114.7,
+     57
+    ],
+    [
+     "U13II",
+     7.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     44.0,
+     107.0,
+     54
+    ],
+    [
+     "U13II",
+     7.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     41.0,
+     100.6,
+     52
+    ],
+    [
+     "U15II",
+     3.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     54.3,
+     133.0,
+     54
+    ],
+    [
+     "U15II",
+     4.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     47.4,
+     117.4,
+     50
+    ],
+    [
+     "U15II",
+     4.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     42.0,
+     106.3,
+     48
+    ],
+    [
+     "U15II",
+     21.0,
+     [
+      13
+     ],
+     8.9,
+     84.2,
+     40
+    ]
+   ]
+  },
+  {
+   "pool": "small",
+   "case": "stress",
+   "stall": 1.414,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 0.3,
+   "perfect_points": 544,
+   "missing_same_battery": 57,
+   "ratios_missing_any_battery": 10,
+   "where": [
+    [
+     "U13II",
+     8.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     47.4,
+     117.9,
+     62
+    ],
+    [
+     "U13II",
+     8.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     44.6,
+     111.7,
+     59
+    ],
+    [
+     "U13II",
+     9.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     42.0,
+     106.5,
+     57
+    ],
+    [
+     "U13II",
+     9.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     39.8,
+     102.0,
+     55
+    ],
+    [
+     "U15II",
+     4.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     51.9,
+     131.7,
+     57
+    ],
+    [
+     "U15II",
+     5.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     46.6,
+     120.5,
+     53
+    ],
+    [
+     "U15II",
+     5.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     42.3,
+     112.1,
+     51
+    ],
+    [
+     "U15II",
+     6.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     38.7,
+     105.5,
+     49
+    ],
+    [
+     "U15II",
+     6.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     35.7,
+     100.4,
+     48
+    ],
+    [
+     "U15II",
+     20.5,
+     [
+      13
+     ],
+     11.2,
+     95.5,
+     41
+    ]
+   ]
+  },
+  {
+   "pool": "small",
+   "case": "nominal",
+   "stall": 1.414,
+   "winding_limit_C": 145.0,
+   "cooling_factor": 1.0,
+   "perfect_points": 663,
+   "missing_same_battery": 40,
+   "ratios_missing_any_battery": 7,
+   "where": [
+    [
+     "U13II",
+     6.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     47.5,
+     114.7,
+     104
+    ],
+    [
+     "U13II",
+     7.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     44.0,
+     107.0,
+     93
+    ],
+    [
+     "U13II",
+     7.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     41.0,
+     100.6,
+     85
+    ],
+    [
+     "U15II",
+     3.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     54.3,
+     133.0,
+     93
+    ],
+    [
+     "U15II",
+     4.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     47.4,
+     117.4,
+     78
+    ],
+    [
+     "U15II",
+     4.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     42.0,
+     106.3,
+     69
+    ],
+    [
+     "U15II",
+     21.0,
+     [
+      13
+     ],
+     8.9,
+     84.2,
+     41
+    ]
+   ]
+  },
+  {
+   "pool": "small",
+   "case": "stress",
+   "stall": 1.414,
+   "winding_limit_C": 145.0,
+   "cooling_factor": 1.0,
+   "perfect_points": 464,
+   "missing_same_battery": 54,
+   "ratios_missing_any_battery": 10,
+   "where": [
+    [
+     "U13II",
+     8.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     47.4,
+     117.9,
+     130
+    ],
+    [
+     "U13II",
+     8.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     44.6,
+     111.7,
+     116
+    ],
+    [
+     "U13II",
+     9.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     42.0,
+     106.5,
+     106
+    ],
+    [
+     "U13II",
+     9.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     39.8,
+     102.0,
+     97
+    ],
+    [
+     "U15II",
+     4.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     51.9,
+     131.7,
+     105
+    ],
+    [
+     "U15II",
+     5.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     46.6,
+     120.5,
+     90
+    ],
+    [
+     "U15II",
+     5.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     42.3,
+     112.1,
+     80
+    ],
+    [
+     "U15II",
+     6.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     38.7,
+     105.5,
+     73
+    ],
+    [
+     "U15II",
+     6.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     35.7,
+     100.4,
+     67
+    ],
+    [
+     "U15II",
+     20.5,
+     [
+      13
+     ],
+     11.2,
+     95.5,
+     42
+    ]
+   ]
+  },
+  {
+   "pool": "small",
+   "case": "nominal",
+   "stall": 1.414,
+   "winding_limit_C": 145.0,
+   "cooling_factor": 0.6,
+   "perfect_points": 718,
+   "missing_same_battery": 41,
+   "ratios_missing_any_battery": 7,
+   "where": [
+    [
+     "U13II",
+     6.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     47.5,
+     114.7,
+     75
+    ],
+    [
+     "U13II",
+     7.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     44.0,
+     107.0,
+     70
+    ],
+    [
+     "U13II",
+     7.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     41.0,
+     100.6,
+     65
+    ],
+    [
+     "U15II",
+     3.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     54.3,
+     133.0,
+     69
+    ],
+    [
+     "U15II",
+     4.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     47.4,
+     117.4,
+     62
+    ],
+    [
+     "U15II",
+     4.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     42.0,
+     106.3,
+     57
+    ],
+    [
+     "U15II",
+     21.0,
+     [
+      13
+     ],
+     8.9,
+     84.2,
+     41
+    ]
+   ]
+  },
+  {
+   "pool": "small",
+   "case": "stress",
+   "stall": 1.414,
+   "winding_limit_C": 145.0,
+   "cooling_factor": 0.6,
+   "perfect_points": 530,
+   "missing_same_battery": 57,
+   "ratios_missing_any_battery": 10,
+   "where": [
+    [
+     "U13II",
+     8.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     47.4,
+     117.9,
+     88
+    ],
+    [
+     "U13II",
+     8.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     44.6,
+     111.7,
+     81
+    ],
+    [
+     "U13II",
+     9.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     42.0,
+     106.5,
+     76
+    ],
+    [
+     "U13II",
+     9.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     39.8,
+     102.0,
+     72
+    ],
+    [
+     "U15II",
+     4.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     51.9,
+     131.7,
+     76
+    ],
+    [
+     "U15II",
+     5.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     46.6,
+     120.5,
+     68
+    ],
+    [
+     "U15II",
+     5.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     42.3,
+     112.1,
+     63
+    ],
+    [
+     "U15II",
+     6.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     38.7,
+     105.5,
+     59
+    ],
+    [
+     "U15II",
+     6.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     35.7,
+     100.4,
+     56
+    ],
+    [
+     "U15II",
+     20.5,
+     [
+      13
+     ],
+     11.2,
+     95.5,
+     41
+    ]
+   ]
+  },
+  {
+   "pool": "small",
+   "case": "nominal",
+   "stall": 1.414,
+   "winding_limit_C": 145.0,
+   "cooling_factor": 0.3,
+   "perfect_points": 735,
+   "missing_same_battery": 42,
+   "ratios_missing_any_battery": 7,
+   "where": [
+    [
+     "U13II",
+     6.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     47.5,
+     114.7,
+     57
+    ],
+    [
+     "U13II",
+     7.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     44.0,
+     107.0,
+     54
+    ],
+    [
+     "U13II",
+     7.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     41.0,
+     100.6,
+     52
+    ],
+    [
+     "U15II",
+     3.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     54.3,
+     133.0,
+     54
+    ],
+    [
+     "U15II",
+     4.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     47.4,
+     117.4,
+     50
+    ],
+    [
+     "U15II",
+     4.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     42.0,
+     106.3,
+     48
+    ],
+    [
+     "U15II",
+     21.0,
+     [
+      13
+     ],
+     8.9,
+     84.2,
+     40
+    ]
+   ]
+  },
+  {
+   "pool": "small",
+   "case": "stress",
+   "stall": 1.414,
+   "winding_limit_C": 145.0,
+   "cooling_factor": 0.3,
+   "perfect_points": 546,
+   "missing_same_battery": 57,
+   "ratios_missing_any_battery": 10,
+   "where": [
+    [
+     "U13II",
+     8.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     47.4,
+     117.9,
+     62
+    ],
+    [
+     "U13II",
+     8.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     44.6,
+     111.7,
+     59
+    ],
+    [
+     "U13II",
+     9.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     42.0,
+     106.5,
+     57
+    ],
+    [
+     "U13II",
+     9.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     39.8,
+     102.0,
+     55
+    ],
+    [
+     "U15II",
+     4.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     51.9,
+     131.7,
+     57
+    ],
+    [
+     "U15II",
+     5.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     46.6,
+     120.5,
+     53
+    ],
+    [
+     "U15II",
+     5.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     42.3,
+     112.1,
+     51
+    ],
+    [
+     "U15II",
+     6.0,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     38.7,
+     105.5,
+     49
+    ],
+    [
+     "U15II",
+     6.5,
+     [
+      7,
+      9,
+      10,
+      12,
+      13
+     ],
+     35.7,
+     100.4,
+     48
+    ],
+    [
+     "U15II",
+     20.5,
+     [
+      13
+     ],
+     11.2,
+     95.5,
+     41
+    ]
+   ]
+  },
+  {
+   "pool": "all",
+   "case": "nominal",
+   "stall": 2.0,
+   "winding_limit_C": 80.0,
+   "cooling_factor": 1.0,
+   "perfect_points": 399,
+   "missing_same_battery": 2,
+   "ratios_missing_any_battery": 0,
+   "where": []
+  },
+  {
+   "pool": "all",
+   "case": "stress",
+   "stall": 2.0,
+   "winding_limit_C": 80.0,
+   "cooling_factor": 1.0,
+   "perfect_points": 224,
+   "missing_same_battery": 3,
+   "ratios_missing_any_battery": 1,
+   "where": [
+    [
+     "U15II",
+     20.5,
+     [
+      13
+     ],
+     11.2,
+     95.5,
+     44
+    ]
+   ]
+  },
+  {
+   "pool": "all",
+   "case": "nominal",
+   "stall": 2.0,
+   "winding_limit_C": 80.0,
+   "cooling_factor": 0.6,
+   "perfect_points": 532,
+   "missing_same_battery": 2,
+   "ratios_missing_any_battery": 0,
+   "where": []
+  },
+  {
+   "pool": "all",
+   "case": "stress",
+   "stall": 2.0,
+   "winding_limit_C": 80.0,
+   "cooling_factor": 0.6,
+   "perfect_points": 330,
+   "missing_same_battery": 4,
+   "ratios_missing_any_battery": 1,
+   "where": [
+    [
+     "U15II",
+     20.5,
+     [
+      13
+     ],
+     11.2,
+     95.5,
+     42
+    ]
+   ]
+  },
+  {
+   "pool": "all",
+   "case": "nominal",
+   "stall": 2.0,
+   "winding_limit_C": 80.0,
+   "cooling_factor": 0.3,
+   "perfect_points": 675,
+   "missing_same_battery": 4,
+   "ratios_missing_any_battery": 0,
+   "where": []
+  },
+  {
+   "pool": "all",
+   "case": "stress",
+   "stall": 2.0,
+   "winding_limit_C": 80.0,
+   "cooling_factor": 0.3,
+   "perfect_points": 473,
+   "missing_same_battery": 4,
+   "ratios_missing_any_battery": 1,
+   "where": [
+    [
+     "U15II",
+     20.5,
+     [
+      13
+     ],
+     11.2,
+     95.5,
+     41
+    ]
+   ]
+  },
+  {
+   "pool": "all",
+   "case": "nominal",
+   "stall": 2.0,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 1.0,
+   "perfect_points": 528,
+   "missing_same_battery": 2,
+   "ratios_missing_any_battery": 0,
+   "where": []
+  },
+  {
+   "pool": "all",
+   "case": "stress",
+   "stall": 2.0,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 1.0,
+   "perfect_points": 322,
+   "missing_same_battery": 4,
+   "ratios_missing_any_battery": 1,
+   "where": [
+    [
+     "U15II",
+     20.5,
+     [
+      13
+     ],
+     11.2,
+     95.5,
+     44
+    ]
+   ]
+  },
+  {
+   "pool": "all",
+   "case": "nominal",
+   "stall": 2.0,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 0.6,
+   "perfect_points": 635,
+   "missing_same_battery": 2,
+   "ratios_missing_any_battery": 0,
+   "where": []
+  },
+  {
+   "pool": "all",
+   "case": "stress",
+   "stall": 2.0,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 0.6,
+   "perfect_points": 434,
+   "missing_same_battery": 4,
+   "ratios_missing_any_battery": 1,
+   "where": [
+    [
+     "U15II",
+     20.5,
+     [
+      13
+     ],
+     11.2,
+     95.5,
+     42
+    ]
+   ]
+  },
+  {
+   "pool": "all",
+   "case": "nominal",
+   "stall": 2.0,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 0.3,
+   "perfect_points": 723,
+   "missing_same_battery": 4,
+   "ratios_missing_any_battery": 0,
+   "where": []
+  },
+  {
+   "pool": "all",
+   "case": "stress",
+   "stall": 2.0,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 0.3,
+   "perfect_points": 530,
+   "missing_same_battery": 4,
+   "ratios_missing_any_battery": 1,
+   "where": [
+    [
+     "U15II",
+     20.5,
+     [
+      13
+     ],
+     11.2,
+     95.5,
+     41
+    ]
+   ]
+  },
+  {
+   "pool": "all",
+   "case": "nominal",
+   "stall": 2.0,
+   "winding_limit_C": 145.0,
+   "cooling_factor": 1.0,
+   "perfect_points": 600,
+   "missing_same_battery": 2,
+   "ratios_missing_any_battery": 0,
+   "where": []
+  },
+  {
+   "pool": "all",
+   "case": "stress",
+   "stall": 2.0,
+   "winding_limit_C": 145.0,
+   "cooling_factor": 1.0,
+   "perfect_points": 396,
+   "missing_same_battery": 4,
+   "ratios_missing_any_battery": 1,
+   "where": [
+    [
+     "U15II",
+     20.5,
+     [
+      13
+     ],
+     11.2,
+     95.5,
+     44
+    ]
+   ]
+  },
+  {
+   "pool": "all",
+   "case": "nominal",
+   "stall": 2.0,
+   "winding_limit_C": 145.0,
+   "cooling_factor": 0.6,
+   "perfect_points": 687,
+   "missing_same_battery": 4,
+   "ratios_missing_any_battery": 0,
+   "where": []
+  },
+  {
+   "pool": "all",
+   "case": "stress",
+   "stall": 2.0,
+   "winding_limit_C": 145.0,
+   "cooling_factor": 0.6,
+   "perfect_points": 486,
+   "missing_same_battery": 4,
+   "ratios_missing_any_battery": 1,
+   "where": [
+    [
+     "U15II",
+     20.5,
+     [
+      13
+     ],
+     11.2,
+     95.5,
+     42
+    ]
+   ]
+  },
+  {
+   "pool": "all",
+   "case": "nominal",
+   "stall": 2.0,
+   "winding_limit_C": 145.0,
+   "cooling_factor": 0.3,
+   "perfect_points": 733,
+   "missing_same_battery": 5,
+   "ratios_missing_any_battery": 0,
+   "where": []
+  },
+  {
+   "pool": "all",
+   "case": "stress",
+   "stall": 2.0,
+   "winding_limit_C": 145.0,
+   "cooling_factor": 0.3,
+   "perfect_points": 542,
+   "missing_same_battery": 4,
+   "ratios_missing_any_battery": 1,
+   "where": [
+    [
+     "U15II",
+     20.5,
+     [
+      13
+     ],
+     11.2,
+     95.5,
+     41
+    ]
+   ]
+  },
+  {
+   "pool": "all",
+   "case": "nominal",
+   "stall": 1.414,
+   "winding_limit_C": 80.0,
+   "cooling_factor": 1.0,
+   "perfect_points": 497,
+   "missing_same_battery": 2,
+   "ratios_missing_any_battery": 0,
+   "where": []
+  },
+  {
+   "pool": "all",
+   "case": "stress",
+   "stall": 1.414,
+   "winding_limit_C": 80.0,
+   "cooling_factor": 1.0,
+   "perfect_points": 296,
+   "missing_same_battery": 4,
+   "ratios_missing_any_battery": 1,
+   "where": [
+    [
+     "U15II",
+     20.5,
+     [
+      13
+     ],
+     11.2,
+     95.5,
+     42
+    ]
+   ]
+  },
+  {
+   "pool": "all",
+   "case": "nominal",
+   "stall": 1.414,
+   "winding_limit_C": 80.0,
+   "cooling_factor": 0.6,
+   "perfect_points": 615,
+   "missing_same_battery": 2,
+   "ratios_missing_any_battery": 0,
+   "where": []
+  },
+  {
+   "pool": "all",
+   "case": "stress",
+   "stall": 1.414,
+   "winding_limit_C": 80.0,
+   "cooling_factor": 0.6,
+   "perfect_points": 408,
+   "missing_same_battery": 4,
+   "ratios_missing_any_battery": 1,
+   "where": [
+    [
+     "U15II",
+     20.5,
+     [
+      13
+     ],
+     11.2,
+     95.5,
+     41
+    ]
+   ]
+  },
+  {
+   "pool": "all",
+   "case": "nominal",
+   "stall": 1.414,
+   "winding_limit_C": 80.0,
+   "cooling_factor": 0.3,
+   "perfect_points": 712,
+   "missing_same_battery": 4,
+   "ratios_missing_any_battery": 0,
+   "where": []
+  },
+  {
+   "pool": "all",
+   "case": "stress",
+   "stall": 1.414,
+   "winding_limit_C": 80.0,
+   "cooling_factor": 0.3,
+   "perfect_points": 521,
+   "missing_same_battery": 4,
+   "ratios_missing_any_battery": 1,
+   "where": [
+    [
+     "U15II",
+     20.5,
+     [
+      13
+     ],
+     11.2,
+     95.5,
+     41
+    ]
+   ]
+  },
+  {
+   "pool": "all",
+   "case": "nominal",
+   "stall": 1.414,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 1.0,
+   "perfect_points": 610,
+   "missing_same_battery": 2,
+   "ratios_missing_any_battery": 0,
+   "where": []
+  },
+  {
+   "pool": "all",
+   "case": "stress",
+   "stall": 1.414,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 1.0,
+   "perfect_points": 403,
+   "missing_same_battery": 4,
+   "ratios_missing_any_battery": 1,
+   "where": [
+    [
+     "U15II",
+     20.5,
+     [
+      13
+     ],
+     11.2,
+     95.5,
+     42
+    ]
+   ]
+  },
+  {
+   "pool": "all",
+   "case": "nominal",
+   "stall": 1.414,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 0.6,
+   "perfect_points": 693,
+   "missing_same_battery": 4,
+   "ratios_missing_any_battery": 0,
+   "where": []
+  },
+  {
+   "pool": "all",
+   "case": "stress",
+   "stall": 1.414,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 0.6,
+   "perfect_points": 495,
+   "missing_same_battery": 4,
+   "ratios_missing_any_battery": 1,
+   "where": [
+    [
+     "U15II",
+     20.5,
+     [
+      13
+     ],
+     11.2,
+     95.5,
+     41
+    ]
+   ]
+  },
+  {
+   "pool": "all",
+   "case": "nominal",
+   "stall": 1.414,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 0.3,
+   "perfect_points": 733,
+   "missing_same_battery": 5,
+   "ratios_missing_any_battery": 0,
+   "where": []
+  },
+  {
+   "pool": "all",
+   "case": "stress",
+   "stall": 1.414,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 0.3,
+   "perfect_points": 544,
+   "missing_same_battery": 4,
+   "ratios_missing_any_battery": 1,
+   "where": [
+    [
+     "U15II",
+     20.5,
+     [
+      13
+     ],
+     11.2,
+     95.5,
+     41
+    ]
+   ]
+  },
+  {
+   "pool": "all",
+   "case": "nominal",
+   "stall": 1.414,
+   "winding_limit_C": 145.0,
+   "cooling_factor": 1.0,
+   "perfect_points": 663,
+   "missing_same_battery": 4,
+   "ratios_missing_any_battery": 0,
+   "where": []
+  },
+  {
+   "pool": "all",
+   "case": "stress",
+   "stall": 1.414,
+   "winding_limit_C": 145.0,
+   "cooling_factor": 1.0,
+   "perfect_points": 464,
+   "missing_same_battery": 4,
+   "ratios_missing_any_battery": 1,
+   "where": [
+    [
+     "U15II",
+     20.5,
+     [
+      13
+     ],
+     11.2,
+     95.5,
+     42
+    ]
+   ]
+  },
+  {
+   "pool": "all",
+   "case": "nominal",
+   "stall": 1.414,
+   "winding_limit_C": 145.0,
+   "cooling_factor": 0.6,
+   "perfect_points": 718,
+   "missing_same_battery": 4,
+   "ratios_missing_any_battery": 0,
+   "where": []
+  },
+  {
+   "pool": "all",
+   "case": "stress",
+   "stall": 1.414,
+   "winding_limit_C": 145.0,
+   "cooling_factor": 0.6,
+   "perfect_points": 530,
+   "missing_same_battery": 4,
+   "ratios_missing_any_battery": 1,
+   "where": [
+    [
+     "U15II",
+     20.5,
+     [
+      13
+     ],
+     11.2,
+     95.5,
+     41
+    ]
+   ]
+  },
+  {
+   "pool": "all",
+   "case": "nominal",
+   "stall": 1.414,
+   "winding_limit_C": 145.0,
+   "cooling_factor": 0.3,
+   "perfect_points": 735,
+   "missing_same_battery": 5,
+   "ratios_missing_any_battery": 0,
+   "where": []
+  },
+  {
+   "pool": "all",
+   "case": "stress",
+   "stall": 1.414,
+   "winding_limit_C": 145.0,
+   "cooling_factor": 0.3,
+   "perfect_points": 546,
+   "missing_same_battery": 4,
+   "ratios_missing_any_battery": 1,
+   "where": [
+    [
+     "U15II",
+     20.5,
+     [
+      13
+     ],
+     11.2,
+     95.5,
+     41
+    ]
+   ]
+  }
+ ],
+ "saturation": [
+  {
+   "I_half": null,
+   "meaning": "no loss",
+   "joint_Nm_at_57_83A_8to1_90pct": 34.56,
+   "lowest_ratio": 10.0,
+   "lowest_ratio_perfect": 10.0,
+   "stress": 14.0,
+   "stress_perfect": 14.0
+  },
+  {
+   "I_half": 258,
+   "meaning": "loss judged from torque per volume (used)",
+   "joint_Nm_at_57_83A_8to1_90pct": 32.91,
+   "lowest_ratio": 10.0,
+   "lowest_ratio_perfect": 10.0,
+   "stress": 14.0,
+   "stress_perfect": 14.0
+  },
+  {
+   "I_half": 98,
+   "meaning": "same loss per ampere as the U8Lite",
+   "joint_Nm_at_57_83A_8to1_90pct": 25.63,
+   "lowest_ratio": 13.0,
+   "lowest_ratio_perfect": 13.0,
+   "stress": 18.5,
+   "stress_perfect": 18.5
+  }
+ ],
+ "drive_cut": [
+  {
+   "case": "nominal",
+   "rating_factor": 1.0,
+   "perfect_points": 528,
+   "missing_same_battery": 2,
+   "ratios_missing_any_battery": 0,
+   "where": []
+  },
+  {
+   "case": "stress",
+   "rating_factor": 1.0,
+   "perfect_points": 322,
+   "missing_same_battery": 4,
+   "ratios_missing_any_battery": 1,
+   "where": [
+    [
+     "U15II",
+     20.5,
+     [
+      13
+     ],
+     11.2,
+     95.5,
+     44
+    ]
+   ]
+  },
+  {
+   "case": "nominal",
+   "rating_factor": 0.75,
+   "perfect_points": 528,
+   "missing_same_battery": 2,
+   "ratios_missing_any_battery": 0,
+   "where": []
+  },
+  {
+   "case": "stress",
+   "rating_factor": 0.75,
+   "perfect_points": 322,
+   "missing_same_battery": 4,
+   "ratios_missing_any_battery": 1,
+   "where": [
+    [
+     "U15II",
+     20.5,
+     [
+      13
+     ],
+     11.2,
+     95.5,
+     44
+    ]
+   ]
+  }
+ ],
+ "by_battery": [
+  {
+   "case": "nominal",
+   "cells": 7,
+   "stall": 1.414,
+   "perfect": 70,
+   "bought": 69,
+   "bought_small": 60,
+   "revision_e": 10,
+   "perfect_not_bought": [
+    [
+     "U15II",
+     "frame",
+     11.0
+    ]
+   ],
+   "without_big_motors": {
+    "perfect": 21,
+    "bought": 21,
+    "bought_small": 19,
+    "revision_e": 10
+   }
+  },
+  {
+   "case": "nominal",
+   "cells": 9,
+   "stall": 1.414,
+   "perfect": 131,
+   "bought": 130,
+   "bought_small": 121,
+   "revision_e": 43,
+   "perfect_not_bought": [
+    [
+     "U13II",
+     "frame",
+     23.5
+    ]
+   ],
+   "without_big_motors": {
+    "perfect": 62,
+    "bought": 62,
+    "bought_small": 60,
+    "revision_e": 42
+   }
+  },
+  {
+   "case": "nominal",
+   "cells": 10,
+   "stall": 1.414,
+   "perfect": 153,
+   "bought": 153,
+   "bought_small": 144,
+   "revision_e": 61,
+   "perfect_not_bought": [],
+   "without_big_motors": {
+    "perfect": 77,
+    "bought": 77,
+    "bought_small": 77,
+    "revision_e": 60
+   }
+  },
+  {
+   "case": "nominal",
+   "cells": 12,
+   "stall": 1.414,
+   "perfect": 180,
+   "bought": 180,
+   "bought_small": 173,
+   "revision_e": 83,
+   "perfect_not_bought": [],
+   "without_big_motors": {
+    "perfect": 98,
+    "bought": 98,
+    "bought_small": 98,
+    "revision_e": 82
+   }
+  },
+  {
+   "case": "nominal",
+   "cells": 13,
+   "stall": 1.414,
+   "perfect": 195,
+   "bought": 195,
+   "bought_small": 187,
+   "revision_e": 0,
+   "perfect_not_bought": [],
+   "without_big_motors": {
+    "perfect": 108,
+    "bought": 108,
+    "bought_small": 108,
+    "revision_e": 0
+   }
+  },
+  {
+   "case": "stress",
+   "cells": 7,
+   "stall": 1.414,
+   "perfect": 39,
+   "bought": 37,
+   "bought_small": 28,
+   "revision_e": 0,
+   "perfect_not_bought": [
+    [
+     "U13II",
+     "frame",
+     17.0
+    ],
+    [
+     "U15II",
+     "frame",
+     10.5
+    ]
+   ],
+   "without_big_motors": {
+    "perfect": 0,
+    "bought": 0,
+    "bought_small": 0,
+    "revision_e": 0
+   }
+  },
+  {
+   "case": "stress",
+   "cells": 9,
+   "stall": 1.414,
+   "perfect": 80,
+   "bought": 79,
+   "bought_small": 67,
+   "revision_e": 9,
+   "perfect_not_bought": [
+    [
+     "M8325s",
+     "frame",
+     16.0
+    ]
+   ],
+   "without_big_motors": {
+    "perfect": 22,
+    "bought": 21,
+    "bought_small": 19,
+    "revision_e": 9
+   }
+  },
+  {
+   "case": "stress",
+   "cells": 10,
+   "stall": 1.414,
+   "perfect": 100,
+   "bought": 100,
+   "bought_small": 89,
+   "revision_e": 20,
+   "perfect_not_bought": [],
+   "without_big_motors": {
+    "perfect": 34,
+    "bought": 34,
+    "bought_small": 33,
+    "revision_e": 20
+   }
+  },
+  {
+   "case": "stress",
+   "cells": 12,
+   "stall": 1.414,
+   "perfect": 130,
+   "bought": 130,
+   "bought_small": 121,
+   "revision_e": 41,
+   "perfect_not_bought": [],
+   "without_big_motors": {
+    "perfect": 57,
+    "bought": 57,
+    "bought_small": 57,
+    "revision_e": 41
+   }
+  },
+  {
+   "case": "stress",
+   "cells": 13,
+   "stall": 1.414,
+   "perfect": 141,
+   "bought": 140,
+   "bought_small": 131,
+   "revision_e": 0,
+   "perfect_not_bought": [
+    [
+     "U15II",
+     "frame",
+     20.5
+    ]
+   ],
+   "without_big_motors": {
+    "perfect": 63,
+    "bought": 63,
+    "bought_small": 63,
+    "revision_e": 0
+   }
+  },
+  {
+   "case": "nominal",
+   "cells": 7,
+   "stall": 2.0,
+   "perfect": 59,
+   "bought": 58,
+   "bought_small": 52,
+   "revision_e": 10,
+   "perfect_not_bought": [
+    [
+     "U15II",
+     "frame",
+     11.0
+    ]
+   ],
+   "without_big_motors": {
+    "perfect": 13,
+    "bought": 13,
+    "bought_small": 11,
+    "revision_e": 10
+   }
+  },
+  {
+   "case": "nominal",
+   "cells": 9,
+   "stall": 2.0,
+   "perfect": 112,
+   "bought": 111,
+   "bought_small": 106,
+   "revision_e": 43,
+   "perfect_not_bought": [
+    [
+     "U13II",
+     "frame",
+     23.5
+    ]
+   ],
+   "without_big_motors": {
+    "perfect": 46,
+    "bought": 46,
+    "bought_small": 45,
+    "revision_e": 42
+   }
+  },
+  {
+   "case": "nominal",
+   "cells": 10,
+   "stall": 2.0,
+   "perfect": 133,
+   "bought": 133,
+   "bought_small": 127,
+   "revision_e": 59,
+   "perfect_not_bought": [],
+   "without_big_motors": {
+    "perfect": 60,
+    "bought": 60,
+    "bought_small": 60,
+    "revision_e": 58
+   }
+  },
+  {
+   "case": "nominal",
+   "cells": 12,
+   "stall": 2.0,
+   "perfect": 160,
+   "bought": 160,
+   "bought_small": 156,
+   "revision_e": 81,
+   "perfect_not_bought": [],
+   "without_big_motors": {
+    "perfect": 81,
+    "bought": 81,
+    "bought_small": 81,
+    "revision_e": 80
+   }
+  },
+  {
+   "case": "nominal",
+   "cells": 13,
+   "stall": 2.0,
+   "perfect": 169,
+   "bought": 169,
+   "bought_small": 164,
+   "revision_e": 0,
+   "perfect_not_bought": [],
+   "without_big_motors": {
+    "perfect": 85,
+    "bought": 85,
+    "bought_small": 85,
+    "revision_e": 0
+   }
+  },
+  {
+   "case": "stress",
+   "cells": 7,
+   "stall": 2.0,
+   "perfect": 32,
+   "bought": 30,
+   "bought_small": 26,
+   "revision_e": 0,
+   "perfect_not_bought": [
+    [
+     "U13II",
+     "frame",
+     17.0
+    ],
+    [
+     "U15II",
+     "frame",
+     10.5
+    ]
+   ],
+   "without_big_motors": {
+    "perfect": 0,
+    "bought": 0,
+    "bought_small": 0,
+    "revision_e": 0
+   }
+  },
+  {
+   "case": "stress",
+   "cells": 9,
+   "stall": 2.0,
+   "perfect": 60,
+   "bought": 59,
+   "bought_small": 52,
+   "revision_e": 5,
+   "perfect_not_bought": [
+    [
+     "M8325s",
+     "frame",
+     16.0
+    ]
+   ],
+   "without_big_motors": {
+    "perfect": 9,
+    "bought": 8,
+    "bought_small": 6,
+    "revision_e": 5
+   }
+  },
+  {
+   "case": "stress",
+   "cells": 10,
+   "stall": 2.0,
+   "perfect": 78,
+   "bought": 78,
+   "bought_small": 73,
+   "revision_e": 16,
+   "perfect_not_bought": [],
+   "without_big_motors": {
+    "perfect": 19,
+    "bought": 19,
+    "bought_small": 19,
+    "revision_e": 16
+   }
+  },
+  {
+   "case": "stress",
+   "cells": 12,
+   "stall": 2.0,
+   "perfect": 103,
+   "bought": 103,
+   "bought_small": 99,
+   "revision_e": 36,
+   "perfect_not_bought": [],
+   "without_big_motors": {
+    "perfect": 37,
+    "bought": 37,
+    "bought_small": 37,
+    "revision_e": 36
+   }
+  },
+  {
+   "case": "stress",
+   "cells": 13,
+   "stall": 2.0,
+   "perfect": 111,
+   "bought": 110,
+   "bought_small": 106,
+   "revision_e": 0,
+   "perfect_not_bought": [
+    [
+     "U15II",
+     "frame",
+     20.5
+    ]
+   ],
+   "without_big_motors": {
+    "perfect": 40,
+    "bought": 40,
+    "bought_small": 40,
+    "revision_e": 0
+   }
+  }
+ ],
+ "eight_to_one": [
+  {
+   "motor": "M8325s",
+   "stall": 1.414,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 1.0,
+   "cells": 7,
+   "drive": "moteus-c1",
+   "fault": "motor winding heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 117
+  },
+  {
+   "motor": "M8325s",
+   "stall": 1.414,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 1.0,
+   "cells": 7,
+   "drive": "moteus-n1",
+   "fault": "motor winding heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 117
+  },
+  {
+   "motor": "M8325s",
+   "stall": 1.414,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 1.0,
+   "cells": 7,
+   "drive": "moteus-n1 fan",
+   "fault": "motor winding heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 117
+  },
+  {
+   "motor": "M8325s",
+   "stall": 1.414,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 1.0,
+   "cells": 7,
+   "drive": "moteus-x1",
+   "fault": "motor winding heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 117
+  },
+  {
+   "motor": "M8325s",
+   "stall": 1.414,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 1.0,
+   "cells": 7,
+   "drive": "moteus-x1 fan",
+   "fault": "motor winding heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 117
+  },
+  {
+   "motor": "M8325s",
+   "stall": 1.414,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 1.0,
+   "cells": 7,
+   "drive": "ODrive S1",
+   "fault": "motor winding heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 117
+  },
+  {
+   "motor": "M8325s",
+   "stall": 1.414,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 1.0,
+   "cells": 7,
+   "drive": "ODrive Pro",
+   "fault": "motor winding heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 117
+  },
+  {
+   "motor": "M8325s",
+   "stall": 1.414,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 1.0,
+   "cells": 7,
+   "drive": "Everest XCR",
+   "fault": "motor winding heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 117
+  },
+  {
+   "motor": "M8325s",
+   "stall": 1.414,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 1.0,
+   "cells": 7,
+   "drive": "VESC 75/300",
+   "fault": "motor winding heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 117
+  },
+  {
+   "motor": "M8325s",
+   "stall": 1.414,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 1.0,
+   "cells": 7,
+   "drive": "Revision E board",
+   "fault": "motor winding heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 117
+  },
+  {
+   "motor": "M8325s",
+   "stall": 1.414,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 1.0,
+   "cells": 7,
+   "drive": "free perfect stage",
+   "fault": "motor winding heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 117
+  },
+  {
+   "motor": "M8325s",
+   "stall": 1.414,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 1.0,
+   "cells": 9,
+   "drive": "moteus-c1",
+   "fault": "motor winding heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 117
+  },
+  {
+   "motor": "M8325s",
+   "stall": 1.414,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 1.0,
+   "cells": 9,
+   "drive": "moteus-n1",
+   "fault": "motor winding heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 117
+  },
+  {
+   "motor": "M8325s",
+   "stall": 1.414,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 1.0,
+   "cells": 9,
+   "drive": "moteus-n1 fan",
+   "fault": "motor winding heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 117
+  },
+  {
+   "motor": "M8325s",
+   "stall": 1.414,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 1.0,
+   "cells": 9,
+   "drive": "moteus-x1",
+   "fault": "motor winding heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 117
+  },
+  {
+   "motor": "M8325s",
+   "stall": 1.414,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 1.0,
+   "cells": 9,
+   "drive": "moteus-x1 fan",
+   "fault": "motor winding heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 117
+  },
+  {
+   "motor": "M8325s",
+   "stall": 1.414,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 1.0,
+   "cells": 9,
+   "drive": "ODrive S1",
+   "fault": "motor winding heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 117
+  },
+  {
+   "motor": "M8325s",
+   "stall": 1.414,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 1.0,
+   "cells": 9,
+   "drive": "ODrive Pro",
+   "fault": "motor winding heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 117
+  },
+  {
+   "motor": "M8325s",
+   "stall": 1.414,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 1.0,
+   "cells": 9,
+   "drive": "Everest XCR",
+   "fault": "motor winding heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 117
+  },
+  {
+   "motor": "M8325s",
+   "stall": 1.414,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 1.0,
+   "cells": 9,
+   "drive": "VESC 75/300",
+   "fault": "motor winding heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 117
+  },
+  {
+   "motor": "M8325s",
+   "stall": 1.414,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 1.0,
+   "cells": 9,
+   "drive": "Revision E board",
+   "fault": "motor winding heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 117
+  },
+  {
+   "motor": "M8325s",
+   "stall": 1.414,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 1.0,
+   "cells": 9,
+   "drive": "free perfect stage",
+   "fault": "motor winding heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 117
+  },
+  {
+   "motor": "M8325s",
+   "stall": 1.414,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 0.6,
+   "cells": 7,
+   "drive": "moteus-c1",
+   "fault": "drive peak current",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 81
+  },
+  {
+   "motor": "M8325s",
+   "stall": 1.414,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 0.6,
+   "cells": 7,
+   "drive": "moteus-n1",
+   "fault": "drive heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 81
+  },
+  {
+   "motor": "M8325s",
+   "stall": 1.414,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 0.6,
+   "cells": 7,
+   "drive": "moteus-n1 fan",
+   "fault": "drive heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 81
+  },
+  {
+   "motor": "M8325s",
+   "stall": 1.414,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 0.6,
+   "cells": 7,
+   "drive": "moteus-x1",
+   "fault": "drive heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 81
+  },
+  {
+   "motor": "M8325s",
+   "stall": 1.414,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 0.6,
+   "cells": 7,
+   "drive": "moteus-x1 fan",
+   "fault": "passes",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 81
+  },
+  {
+   "motor": "M8325s",
+   "stall": 1.414,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 0.6,
+   "cells": 7,
+   "drive": "ODrive S1",
+   "fault": "drive heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 81
+  },
+  {
+   "motor": "M8325s",
+   "stall": 1.414,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 0.6,
+   "cells": 7,
+   "drive": "ODrive Pro",
+   "fault": "passes",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 81
+  },
+  {
+   "motor": "M8325s",
+   "stall": 1.414,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 0.6,
+   "cells": 7,
+   "drive": "Everest XCR",
+   "fault": "drive peak current",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 81
+  },
+  {
+   "motor": "M8325s",
+   "stall": 1.414,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 0.6,
+   "cells": 7,
+   "drive": "VESC 75/300",
+   "fault": "passes",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 81
+  },
+  {
+   "motor": "M8325s",
+   "stall": 1.414,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 0.6,
+   "cells": 7,
+   "drive": "Revision E board",
+   "fault": "drive peak current",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 81
+  },
+  {
+   "motor": "M8325s",
+   "stall": 1.414,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 0.6,
+   "cells": 7,
+   "drive": "free perfect stage",
+   "fault": "passes",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 81
+  },
+  {
+   "motor": "M8325s",
+   "stall": 1.414,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 0.6,
+   "cells": 9,
+   "drive": "moteus-c1",
+   "fault": "drive peak current",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 81
+  },
+  {
+   "motor": "M8325s",
+   "stall": 1.414,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 0.6,
+   "cells": 9,
+   "drive": "moteus-n1",
+   "fault": "drive heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 81
+  },
+  {
+   "motor": "M8325s",
+   "stall": 1.414,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 0.6,
+   "cells": 9,
+   "drive": "moteus-n1 fan",
+   "fault": "drive heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 81
+  },
+  {
+   "motor": "M8325s",
+   "stall": 1.414,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 0.6,
+   "cells": 9,
+   "drive": "moteus-x1",
+   "fault": "drive heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 81
+  },
+  {
+   "motor": "M8325s",
+   "stall": 1.414,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 0.6,
+   "cells": 9,
+   "drive": "moteus-x1 fan",
+   "fault": "drive heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 81
+  },
+  {
+   "motor": "M8325s",
+   "stall": 1.414,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 0.6,
+   "cells": 9,
+   "drive": "ODrive S1",
+   "fault": "drive peak current",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 81
+  },
+  {
+   "motor": "M8325s",
+   "stall": 1.414,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 0.6,
+   "cells": 9,
+   "drive": "ODrive Pro",
+   "fault": "passes",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 81
+  },
+  {
+   "motor": "M8325s",
+   "stall": 1.414,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 0.6,
+   "cells": 9,
+   "drive": "Everest XCR",
+   "fault": "drive peak current",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 81
+  },
+  {
+   "motor": "M8325s",
+   "stall": 1.414,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 0.6,
+   "cells": 9,
+   "drive": "VESC 75/300",
+   "fault": "passes",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 81
+  },
+  {
+   "motor": "M8325s",
+   "stall": 1.414,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 0.6,
+   "cells": 9,
+   "drive": "Revision E board",
+   "fault": "drive peak current",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 81
+  },
+  {
+   "motor": "M8325s",
+   "stall": 1.414,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 0.6,
+   "cells": 9,
+   "drive": "free perfect stage",
+   "fault": "passes",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 81
+  },
+  {
+   "motor": "M8325s",
+   "stall": 1.414,
+   "winding_limit_C": 145.0,
+   "cooling_factor": 1.0,
+   "cells": 7,
+   "drive": "moteus-c1",
+   "fault": "drive peak current",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 117
+  },
+  {
+   "motor": "M8325s",
+   "stall": 1.414,
+   "winding_limit_C": 145.0,
+   "cooling_factor": 1.0,
+   "cells": 7,
+   "drive": "moteus-n1",
+   "fault": "drive heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 117
+  },
+  {
+   "motor": "M8325s",
+   "stall": 1.414,
+   "winding_limit_C": 145.0,
+   "cooling_factor": 1.0,
+   "cells": 7,
+   "drive": "moteus-n1 fan",
+   "fault": "drive heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 117
+  },
+  {
+   "motor": "M8325s",
+   "stall": 1.414,
+   "winding_limit_C": 145.0,
+   "cooling_factor": 1.0,
+   "cells": 7,
+   "drive": "moteus-x1",
+   "fault": "drive heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 117
+  },
+  {
+   "motor": "M8325s",
+   "stall": 1.414,
+   "winding_limit_C": 145.0,
+   "cooling_factor": 1.0,
+   "cells": 7,
+   "drive": "moteus-x1 fan",
+   "fault": "passes",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 117
+  },
+  {
+   "motor": "M8325s",
+   "stall": 1.414,
+   "winding_limit_C": 145.0,
+   "cooling_factor": 1.0,
+   "cells": 7,
+   "drive": "ODrive S1",
+   "fault": "drive heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 117
+  },
+  {
+   "motor": "M8325s",
+   "stall": 1.414,
+   "winding_limit_C": 145.0,
+   "cooling_factor": 1.0,
+   "cells": 7,
+   "drive": "ODrive Pro",
+   "fault": "passes",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 117
+  },
+  {
+   "motor": "M8325s",
+   "stall": 1.414,
+   "winding_limit_C": 145.0,
+   "cooling_factor": 1.0,
+   "cells": 7,
+   "drive": "Everest XCR",
+   "fault": "drive peak current",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 117
+  },
+  {
+   "motor": "M8325s",
+   "stall": 1.414,
+   "winding_limit_C": 145.0,
+   "cooling_factor": 1.0,
+   "cells": 7,
+   "drive": "VESC 75/300",
+   "fault": "passes",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 117
+  },
+  {
+   "motor": "M8325s",
+   "stall": 1.414,
+   "winding_limit_C": 145.0,
+   "cooling_factor": 1.0,
+   "cells": 7,
+   "drive": "Revision E board",
+   "fault": "drive peak current",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 117
+  },
+  {
+   "motor": "M8325s",
+   "stall": 1.414,
+   "winding_limit_C": 145.0,
+   "cooling_factor": 1.0,
+   "cells": 7,
+   "drive": "free perfect stage",
+   "fault": "passes",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 117
+  },
+  {
+   "motor": "M8325s",
+   "stall": 1.414,
+   "winding_limit_C": 145.0,
+   "cooling_factor": 1.0,
+   "cells": 9,
+   "drive": "moteus-c1",
+   "fault": "drive peak current",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 117
+  },
+  {
+   "motor": "M8325s",
+   "stall": 1.414,
+   "winding_limit_C": 145.0,
+   "cooling_factor": 1.0,
+   "cells": 9,
+   "drive": "moteus-n1",
+   "fault": "drive heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 117
+  },
+  {
+   "motor": "M8325s",
+   "stall": 1.414,
+   "winding_limit_C": 145.0,
+   "cooling_factor": 1.0,
+   "cells": 9,
+   "drive": "moteus-n1 fan",
+   "fault": "drive heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 117
+  },
+  {
+   "motor": "M8325s",
+   "stall": 1.414,
+   "winding_limit_C": 145.0,
+   "cooling_factor": 1.0,
+   "cells": 9,
+   "drive": "moteus-x1",
+   "fault": "drive heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 117
+  },
+  {
+   "motor": "M8325s",
+   "stall": 1.414,
+   "winding_limit_C": 145.0,
+   "cooling_factor": 1.0,
+   "cells": 9,
+   "drive": "moteus-x1 fan",
+   "fault": "drive heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 117
+  },
+  {
+   "motor": "M8325s",
+   "stall": 1.414,
+   "winding_limit_C": 145.0,
+   "cooling_factor": 1.0,
+   "cells": 9,
+   "drive": "ODrive S1",
+   "fault": "drive peak current",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 117
+  },
+  {
+   "motor": "M8325s",
+   "stall": 1.414,
+   "winding_limit_C": 145.0,
+   "cooling_factor": 1.0,
+   "cells": 9,
+   "drive": "ODrive Pro",
+   "fault": "passes",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 117
+  },
+  {
+   "motor": "M8325s",
+   "stall": 1.414,
+   "winding_limit_C": 145.0,
+   "cooling_factor": 1.0,
+   "cells": 9,
+   "drive": "Everest XCR",
+   "fault": "drive peak current",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 117
+  },
+  {
+   "motor": "M8325s",
+   "stall": 1.414,
+   "winding_limit_C": 145.0,
+   "cooling_factor": 1.0,
+   "cells": 9,
+   "drive": "VESC 75/300",
+   "fault": "passes",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 117
+  },
+  {
+   "motor": "M8325s",
+   "stall": 1.414,
+   "winding_limit_C": 145.0,
+   "cooling_factor": 1.0,
+   "cells": 9,
+   "drive": "Revision E board",
+   "fault": "drive peak current",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 117
+  },
+  {
+   "motor": "M8325s",
+   "stall": 1.414,
+   "winding_limit_C": 145.0,
+   "cooling_factor": 1.0,
+   "cells": 9,
+   "drive": "free perfect stage",
+   "fault": "passes",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 117
+  },
+  {
+   "motor": "M8325s",
+   "stall": 2.0,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 1.0,
+   "cells": 7,
+   "drive": "moteus-c1",
+   "fault": "motor winding heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 163
+  },
+  {
+   "motor": "M8325s",
+   "stall": 2.0,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 1.0,
+   "cells": 7,
+   "drive": "moteus-n1",
+   "fault": "motor winding heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 163
+  },
+  {
+   "motor": "M8325s",
+   "stall": 2.0,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 1.0,
+   "cells": 7,
+   "drive": "moteus-n1 fan",
+   "fault": "motor winding heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 163
+  },
+  {
+   "motor": "M8325s",
+   "stall": 2.0,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 1.0,
+   "cells": 7,
+   "drive": "moteus-x1",
+   "fault": "motor winding heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 163
+  },
+  {
+   "motor": "M8325s",
+   "stall": 2.0,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 1.0,
+   "cells": 7,
+   "drive": "moteus-x1 fan",
+   "fault": "motor winding heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 163
+  },
+  {
+   "motor": "M8325s",
+   "stall": 2.0,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 1.0,
+   "cells": 7,
+   "drive": "ODrive S1",
+   "fault": "motor winding heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 163
+  },
+  {
+   "motor": "M8325s",
+   "stall": 2.0,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 1.0,
+   "cells": 7,
+   "drive": "ODrive Pro",
+   "fault": "motor winding heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 163
+  },
+  {
+   "motor": "M8325s",
+   "stall": 2.0,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 1.0,
+   "cells": 7,
+   "drive": "Everest XCR",
+   "fault": "motor winding heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 163
+  },
+  {
+   "motor": "M8325s",
+   "stall": 2.0,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 1.0,
+   "cells": 7,
+   "drive": "VESC 75/300",
+   "fault": "motor winding heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 163
+  },
+  {
+   "motor": "M8325s",
+   "stall": 2.0,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 1.0,
+   "cells": 7,
+   "drive": "Revision E board",
+   "fault": "motor winding heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 163
+  },
+  {
+   "motor": "M8325s",
+   "stall": 2.0,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 1.0,
+   "cells": 7,
+   "drive": "free perfect stage",
+   "fault": "motor winding heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 163
+  },
+  {
+   "motor": "M8325s",
+   "stall": 2.0,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 1.0,
+   "cells": 9,
+   "drive": "moteus-c1",
+   "fault": "motor winding heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 163
+  },
+  {
+   "motor": "M8325s",
+   "stall": 2.0,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 1.0,
+   "cells": 9,
+   "drive": "moteus-n1",
+   "fault": "motor winding heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 163
+  },
+  {
+   "motor": "M8325s",
+   "stall": 2.0,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 1.0,
+   "cells": 9,
+   "drive": "moteus-n1 fan",
+   "fault": "motor winding heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 163
+  },
+  {
+   "motor": "M8325s",
+   "stall": 2.0,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 1.0,
+   "cells": 9,
+   "drive": "moteus-x1",
+   "fault": "motor winding heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 163
+  },
+  {
+   "motor": "M8325s",
+   "stall": 2.0,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 1.0,
+   "cells": 9,
+   "drive": "moteus-x1 fan",
+   "fault": "motor winding heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 163
+  },
+  {
+   "motor": "M8325s",
+   "stall": 2.0,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 1.0,
+   "cells": 9,
+   "drive": "ODrive S1",
+   "fault": "motor winding heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 163
+  },
+  {
+   "motor": "M8325s",
+   "stall": 2.0,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 1.0,
+   "cells": 9,
+   "drive": "ODrive Pro",
+   "fault": "motor winding heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 163
+  },
+  {
+   "motor": "M8325s",
+   "stall": 2.0,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 1.0,
+   "cells": 9,
+   "drive": "Everest XCR",
+   "fault": "motor winding heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 163
+  },
+  {
+   "motor": "M8325s",
+   "stall": 2.0,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 1.0,
+   "cells": 9,
+   "drive": "VESC 75/300",
+   "fault": "motor winding heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 163
+  },
+  {
+   "motor": "M8325s",
+   "stall": 2.0,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 1.0,
+   "cells": 9,
+   "drive": "Revision E board",
+   "fault": "motor winding heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 163
+  },
+  {
+   "motor": "M8325s",
+   "stall": 2.0,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 1.0,
+   "cells": 9,
+   "drive": "free perfect stage",
+   "fault": "motor winding heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 163
+  },
+  {
+   "motor": "M8325s",
+   "stall": 2.0,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 0.6,
+   "cells": 7,
+   "drive": "moteus-c1",
+   "fault": "drive peak current",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 102
+  },
+  {
+   "motor": "M8325s",
+   "stall": 2.0,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 0.6,
+   "cells": 7,
+   "drive": "moteus-n1",
+   "fault": "drive heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 102
+  },
+  {
+   "motor": "M8325s",
+   "stall": 2.0,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 0.6,
+   "cells": 7,
+   "drive": "moteus-n1 fan",
+   "fault": "drive heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 102
+  },
+  {
+   "motor": "M8325s",
+   "stall": 2.0,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 0.6,
+   "cells": 7,
+   "drive": "moteus-x1",
+   "fault": "drive heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 102
+  },
+  {
+   "motor": "M8325s",
+   "stall": 2.0,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 0.6,
+   "cells": 7,
+   "drive": "moteus-x1 fan",
+   "fault": "passes",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 102
+  },
+  {
+   "motor": "M8325s",
+   "stall": 2.0,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 0.6,
+   "cells": 7,
+   "drive": "ODrive S1",
+   "fault": "drive heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 102
+  },
+  {
+   "motor": "M8325s",
+   "stall": 2.0,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 0.6,
+   "cells": 7,
+   "drive": "ODrive Pro",
+   "fault": "passes",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 102
+  },
+  {
+   "motor": "M8325s",
+   "stall": 2.0,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 0.6,
+   "cells": 7,
+   "drive": "Everest XCR",
+   "fault": "drive peak current",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 102
+  },
+  {
+   "motor": "M8325s",
+   "stall": 2.0,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 0.6,
+   "cells": 7,
+   "drive": "VESC 75/300",
+   "fault": "passes",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 102
+  },
+  {
+   "motor": "M8325s",
+   "stall": 2.0,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 0.6,
+   "cells": 7,
+   "drive": "Revision E board",
+   "fault": "drive peak current",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 102
+  },
+  {
+   "motor": "M8325s",
+   "stall": 2.0,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 0.6,
+   "cells": 7,
+   "drive": "free perfect stage",
+   "fault": "passes",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 102
+  },
+  {
+   "motor": "M8325s",
+   "stall": 2.0,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 0.6,
+   "cells": 9,
+   "drive": "moteus-c1",
+   "fault": "drive peak current",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 102
+  },
+  {
+   "motor": "M8325s",
+   "stall": 2.0,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 0.6,
+   "cells": 9,
+   "drive": "moteus-n1",
+   "fault": "drive heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 102
+  },
+  {
+   "motor": "M8325s",
+   "stall": 2.0,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 0.6,
+   "cells": 9,
+   "drive": "moteus-n1 fan",
+   "fault": "drive heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 102
+  },
+  {
+   "motor": "M8325s",
+   "stall": 2.0,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 0.6,
+   "cells": 9,
+   "drive": "moteus-x1",
+   "fault": "drive heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 102
+  },
+  {
+   "motor": "M8325s",
+   "stall": 2.0,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 0.6,
+   "cells": 9,
+   "drive": "moteus-x1 fan",
+   "fault": "drive heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 102
+  },
+  {
+   "motor": "M8325s",
+   "stall": 2.0,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 0.6,
+   "cells": 9,
+   "drive": "ODrive S1",
+   "fault": "drive peak current",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 102
+  },
+  {
+   "motor": "M8325s",
+   "stall": 2.0,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 0.6,
+   "cells": 9,
+   "drive": "ODrive Pro",
+   "fault": "passes",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 102
+  },
+  {
+   "motor": "M8325s",
+   "stall": 2.0,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 0.6,
+   "cells": 9,
+   "drive": "Everest XCR",
+   "fault": "drive peak current",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 102
+  },
+  {
+   "motor": "M8325s",
+   "stall": 2.0,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 0.6,
+   "cells": 9,
+   "drive": "VESC 75/300",
+   "fault": "passes",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 102
+  },
+  {
+   "motor": "M8325s",
+   "stall": 2.0,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 0.6,
+   "cells": 9,
+   "drive": "Revision E board",
+   "fault": "drive peak current",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 102
+  },
+  {
+   "motor": "M8325s",
+   "stall": 2.0,
+   "winding_limit_C": 110.0,
+   "cooling_factor": 0.6,
+   "cells": 9,
+   "drive": "free perfect stage",
+   "fault": "passes",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 102
+  },
+  {
+   "motor": "M8325s",
+   "stall": 2.0,
+   "winding_limit_C": 145.0,
+   "cooling_factor": 1.0,
+   "cells": 7,
+   "drive": "moteus-c1",
+   "fault": "motor winding heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 163
+  },
+  {
+   "motor": "M8325s",
+   "stall": 2.0,
+   "winding_limit_C": 145.0,
+   "cooling_factor": 1.0,
+   "cells": 7,
+   "drive": "moteus-n1",
+   "fault": "motor winding heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 163
+  },
+  {
+   "motor": "M8325s",
+   "stall": 2.0,
+   "winding_limit_C": 145.0,
+   "cooling_factor": 1.0,
+   "cells": 7,
+   "drive": "moteus-n1 fan",
+   "fault": "motor winding heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 163
+  },
+  {
+   "motor": "M8325s",
+   "stall": 2.0,
+   "winding_limit_C": 145.0,
+   "cooling_factor": 1.0,
+   "cells": 7,
+   "drive": "moteus-x1",
+   "fault": "motor winding heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 163
+  },
+  {
+   "motor": "M8325s",
+   "stall": 2.0,
+   "winding_limit_C": 145.0,
+   "cooling_factor": 1.0,
+   "cells": 7,
+   "drive": "moteus-x1 fan",
+   "fault": "motor winding heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 163
+  },
+  {
+   "motor": "M8325s",
+   "stall": 2.0,
+   "winding_limit_C": 145.0,
+   "cooling_factor": 1.0,
+   "cells": 7,
+   "drive": "ODrive S1",
+   "fault": "motor winding heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 163
+  },
+  {
+   "motor": "M8325s",
+   "stall": 2.0,
+   "winding_limit_C": 145.0,
+   "cooling_factor": 1.0,
+   "cells": 7,
+   "drive": "ODrive Pro",
+   "fault": "motor winding heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 163
+  },
+  {
+   "motor": "M8325s",
+   "stall": 2.0,
+   "winding_limit_C": 145.0,
+   "cooling_factor": 1.0,
+   "cells": 7,
+   "drive": "Everest XCR",
+   "fault": "motor winding heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 163
+  },
+  {
+   "motor": "M8325s",
+   "stall": 2.0,
+   "winding_limit_C": 145.0,
+   "cooling_factor": 1.0,
+   "cells": 7,
+   "drive": "VESC 75/300",
+   "fault": "motor winding heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 163
+  },
+  {
+   "motor": "M8325s",
+   "stall": 2.0,
+   "winding_limit_C": 145.0,
+   "cooling_factor": 1.0,
+   "cells": 7,
+   "drive": "Revision E board",
+   "fault": "motor winding heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 163
+  },
+  {
+   "motor": "M8325s",
+   "stall": 2.0,
+   "winding_limit_C": 145.0,
+   "cooling_factor": 1.0,
+   "cells": 7,
+   "drive": "free perfect stage",
+   "fault": "motor winding heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 163
+  },
+  {
+   "motor": "M8325s",
+   "stall": 2.0,
+   "winding_limit_C": 145.0,
+   "cooling_factor": 1.0,
+   "cells": 9,
+   "drive": "moteus-c1",
+   "fault": "motor winding heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 163
+  },
+  {
+   "motor": "M8325s",
+   "stall": 2.0,
+   "winding_limit_C": 145.0,
+   "cooling_factor": 1.0,
+   "cells": 9,
+   "drive": "moteus-n1",
+   "fault": "motor winding heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 163
+  },
+  {
+   "motor": "M8325s",
+   "stall": 2.0,
+   "winding_limit_C": 145.0,
+   "cooling_factor": 1.0,
+   "cells": 9,
+   "drive": "moteus-n1 fan",
+   "fault": "motor winding heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 163
+  },
+  {
+   "motor": "M8325s",
+   "stall": 2.0,
+   "winding_limit_C": 145.0,
+   "cooling_factor": 1.0,
+   "cells": 9,
+   "drive": "moteus-x1",
+   "fault": "motor winding heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 163
+  },
+  {
+   "motor": "M8325s",
+   "stall": 2.0,
+   "winding_limit_C": 145.0,
+   "cooling_factor": 1.0,
+   "cells": 9,
+   "drive": "moteus-x1 fan",
+   "fault": "motor winding heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 163
+  },
+  {
+   "motor": "M8325s",
+   "stall": 2.0,
+   "winding_limit_C": 145.0,
+   "cooling_factor": 1.0,
+   "cells": 9,
+   "drive": "ODrive S1",
+   "fault": "motor winding heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 163
+  },
+  {
+   "motor": "M8325s",
+   "stall": 2.0,
+   "winding_limit_C": 145.0,
+   "cooling_factor": 1.0,
+   "cells": 9,
+   "drive": "ODrive Pro",
+   "fault": "motor winding heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 163
+  },
+  {
+   "motor": "M8325s",
+   "stall": 2.0,
+   "winding_limit_C": 145.0,
+   "cooling_factor": 1.0,
+   "cells": 9,
+   "drive": "Everest XCR",
+   "fault": "motor winding heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 163
+  },
+  {
+   "motor": "M8325s",
+   "stall": 2.0,
+   "winding_limit_C": 145.0,
+   "cooling_factor": 1.0,
+   "cells": 9,
+   "drive": "VESC 75/300",
+   "fault": "motor winding heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 163
+  },
+  {
+   "motor": "M8325s",
+   "stall": 2.0,
+   "winding_limit_C": 145.0,
+   "cooling_factor": 1.0,
+   "cells": 9,
+   "drive": "Revision E board",
+   "fault": "motor winding heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 163
+  },
+  {
+   "motor": "M8325s",
+   "stall": 2.0,
+   "winding_limit_C": 145.0,
+   "cooling_factor": 1.0,
+   "cells": 9,
+   "drive": "free perfect stage",
+   "fault": "motor winding heat",
+   "hold_A": 29.5,
+   "move_A": 71.7,
+   "winding_C": 163
+  }
+ ],
+ "rs04": {
+  "rows": [
+   {
+    "check": "standing",
+    "weak_motor": false,
+    "sticky_gear": false,
+    "winding_limit_C": 110.0,
+    "plate": "345 x 345 mm",
+    "stall_Nm": 21.77,
+    "fault": "passes"
+   },
+   {
+    "check": "standing",
+    "weak_motor": false,
+    "sticky_gear": false,
+    "winding_limit_C": 110.0,
+    "plate": "220 x 200 mm",
+    "stall_Nm": 19.05,
+    "fault": "passes"
+   },
+   {
+    "check": "standing",
+    "weak_motor": false,
+    "sticky_gear": false,
+    "winding_limit_C": 145.0,
+    "plate": "345 x 345 mm",
+    "stall_Nm": 26.66,
+    "fault": "passes"
+   },
+   {
+    "check": "standing",
+    "weak_motor": false,
+    "sticky_gear": false,
+    "winding_limit_C": 145.0,
+    "plate": "220 x 200 mm",
+    "stall_Nm": 23.33,
+    "fault": "passes"
+   },
+   {
+    "check": "speed",
+    "weak_motor": false,
+    "sticky_gear": false,
+    "cells": 12,
+    "inertia_times_printed": 1.0,
+    "spare_V": 1.41,
+    "fault": "passes"
+   },
+   {
+    "check": "speed",
+    "weak_motor": false,
+    "sticky_gear": false,
+    "cells": 12,
+    "inertia_times_printed": 1.65,
+    "spare_V": 1.09,
+    "fault": "passes"
+   },
+   {
+    "check": "speed",
+    "weak_motor": false,
+    "sticky_gear": false,
+    "cells": 12,
+    "inertia_times_printed": 3.1,
+    "spare_V": 0.34,
+    "fault": "passes"
+   },
+   {
+    "check": "speed",
+    "weak_motor": false,
+    "sticky_gear": false,
+    "cells": 12,
+    "inertia_times_printed": 3.4,
+    "spare_V": 0.18,
+    "fault": "passes"
+   },
+   {
+    "check": "speed",
+    "weak_motor": false,
+    "sticky_gear": false,
+    "cells": 12,
+    "inertia_times_printed": 3.7,
+    "spare_V": 0.02,
+    "fault": "passes"
+   },
+   {
+    "check": "speed",
+    "weak_motor": false,
+    "sticky_gear": false,
+    "cells": 12,
+    "inertia_times_printed": 5.95,
+    "spare_V": -1.21,
+    "fault": "supply too low for speed"
+   },
+   {
+    "check": "speed",
+    "weak_motor": false,
+    "sticky_gear": false,
+    "cells": 13,
+    "inertia_times_printed": 1.0,
+    "spare_V": 2.84,
+    "fault": "passes"
+   },
+   {
+    "check": "speed",
+    "weak_motor": false,
+    "sticky_gear": false,
+    "cells": 13,
+    "inertia_times_printed": 1.65,
+    "spare_V": 2.52,
+    "fault": "passes"
+   },
+   {
+    "check": "speed",
+    "weak_motor": false,
+    "sticky_gear": false,
+    "cells": 13,
+    "inertia_times_printed": 3.1,
+    "spare_V": 1.77,
+    "fault": "passes"
+   },
+   {
+    "check": "speed",
+    "weak_motor": false,
+    "sticky_gear": false,
+    "cells": 13,
+    "inertia_times_printed": 3.4,
+    "spare_V": 1.61,
+    "fault": "passes"
+   },
+   {
+    "check": "speed",
+    "weak_motor": false,
+    "sticky_gear": false,
+    "cells": 13,
+    "inertia_times_printed": 3.7,
+    "spare_V": 1.45,
+    "fault": "passes"
+   },
+   {
+    "check": "speed",
+    "weak_motor": false,
+    "sticky_gear": false,
+    "cells": 13,
+    "inertia_times_printed": 5.95,
+    "spare_V": 0.22,
+    "fault": "passes"
+   },
+   {
+    "check": "standing",
+    "weak_motor": true,
+    "sticky_gear": false,
+    "winding_limit_C": 110.0,
+    "plate": "345 x 345 mm",
+    "stall_Nm": 17.18,
+    "fault": "standing heat"
+   },
+   {
+    "check": "standing",
+    "weak_motor": true,
+    "sticky_gear": false,
+    "winding_limit_C": 110.0,
+    "plate": "220 x 200 mm",
+    "stall_Nm": 15.03,
+    "fault": "standing heat"
+   },
+   {
+    "check": "standing",
+    "weak_motor": true,
+    "sticky_gear": false,
+    "winding_limit_C": 145.0,
+    "plate": "345 x 345 mm",
+    "stall_Nm": 21.04,
+    "fault": "passes"
+   },
+   {
+    "check": "standing",
+    "weak_motor": true,
+    "sticky_gear": false,
+    "winding_limit_C": 145.0,
+    "plate": "220 x 200 mm",
+    "stall_Nm": 18.41,
+    "fault": "passes"
+   },
+   {
+    "check": "speed",
+    "weak_motor": true,
+    "sticky_gear": false,
+    "cells": 12,
+    "inertia_times_printed": 1.0,
+    "spare_V": 0.09,
+    "fault": "passes"
+   },
+   {
+    "check": "speed",
+    "weak_motor": true,
+    "sticky_gear": false,
+    "cells": 12,
+    "inertia_times_printed": 1.65,
+    "spare_V": -0.33,
+    "fault": "supply too low for speed"
+   },
+   {
+    "check": "speed",
+    "weak_motor": true,
+    "sticky_gear": false,
+    "cells": 12,
+    "inertia_times_printed": 3.1,
+    "spare_V": -1.28,
+    "fault": "supply too low for speed"
+   },
+   {
+    "check": "speed",
+    "weak_motor": true,
+    "sticky_gear": false,
+    "cells": 12,
+    "inertia_times_printed": 3.4,
+    "spare_V": -1.48,
+    "fault": "supply too low for speed"
+   },
+   {
+    "check": "speed",
+    "weak_motor": true,
+    "sticky_gear": false,
+    "cells": 12,
+    "inertia_times_printed": 3.7,
+    "spare_V": -1.68,
+    "fault": "supply too low for speed"
+   },
+   {
+    "check": "speed",
+    "weak_motor": true,
+    "sticky_gear": false,
+    "cells": 12,
+    "inertia_times_printed": 5.95,
+    "spare_V": -3.22,
+    "fault": "supply too low for speed"
+   },
+   {
+    "check": "speed",
+    "weak_motor": true,
+    "sticky_gear": false,
+    "cells": 13,
+    "inertia_times_printed": 1.0,
+    "spare_V": 1.52,
+    "fault": "passes"
+   },
+   {
+    "check": "speed",
+    "weak_motor": true,
+    "sticky_gear": false,
+    "cells": 13,
+    "inertia_times_printed": 1.65,
+    "spare_V": 1.1,
+    "fault": "passes"
+   },
+   {
+    "check": "speed",
+    "weak_motor": true,
+    "sticky_gear": false,
+    "cells": 13,
+    "inertia_times_printed": 3.1,
+    "spare_V": 0.15,
+    "fault": "passes"
+   },
+   {
+    "check": "speed",
+    "weak_motor": true,
+    "sticky_gear": false,
+    "cells": 13,
+    "inertia_times_printed": 3.4,
+    "spare_V": -0.05,
+    "fault": "supply too low for speed"
+   },
+   {
+    "check": "speed",
+    "weak_motor": true,
+    "sticky_gear": false,
+    "cells": 13,
+    "inertia_times_printed": 3.7,
+    "spare_V": -0.25,
+    "fault": "supply too low for speed"
+   },
+   {
+    "check": "speed",
+    "weak_motor": true,
+    "sticky_gear": false,
+    "cells": 13,
+    "inertia_times_printed": 5.95,
+    "spare_V": -1.79,
+    "fault": "supply too low for speed"
+   },
+   {
+    "check": "standing",
+    "weak_motor": true,
+    "sticky_gear": true,
+    "winding_limit_C": 110.0,
+    "plate": "345 x 345 mm",
+    "stall_Nm": 17.18,
+    "fault": "standing heat"
+   },
+   {
+    "check": "standing",
+    "weak_motor": true,
+    "sticky_gear": true,
+    "winding_limit_C": 110.0,
+    "plate": "220 x 200 mm",
+    "stall_Nm": 15.03,
+    "fault": "standing heat"
+   },
+   {
+    "check": "standing",
+    "weak_motor": true,
+    "sticky_gear": true,
+    "winding_limit_C": 145.0,
+    "plate": "345 x 345 mm",
+    "stall_Nm": 21.04,
+    "fault": "passes"
+   },
+   {
+    "check": "standing",
+    "weak_motor": true,
+    "sticky_gear": true,
+    "winding_limit_C": 145.0,
+    "plate": "220 x 200 mm",
+    "stall_Nm": 18.41,
+    "fault": "standing heat"
+   },
+   {
+    "check": "speed",
+    "weak_motor": true,
+    "sticky_gear": true,
+    "cells": 12,
+    "inertia_times_printed": 1.0,
+    "spare_V": -0.59,
+    "fault": "supply too low for speed"
+   },
+   {
+    "check": "speed",
+    "weak_motor": true,
+    "sticky_gear": true,
+    "cells": 12,
+    "inertia_times_printed": 1.65,
+    "spare_V": -1.06,
+    "fault": "supply too low for speed"
+   },
+   {
+    "check": "speed",
+    "weak_motor": true,
+    "sticky_gear": true,
+    "cells": 12,
+    "inertia_times_printed": 3.1,
+    "spare_V": -2.12,
+    "fault": "supply too low for speed"
+   },
+   {
+    "check": "speed",
+    "weak_motor": true,
+    "sticky_gear": true,
+    "cells": 12,
+    "inertia_times_printed": 3.4,
+    "spare_V": -2.35,
+    "fault": "supply too low for speed"
+   },
+   {
+    "check": "speed",
+    "weak_motor": true,
+    "sticky_gear": true,
+    "cells": 12,
+    "inertia_times_printed": 3.7,
+    "spare_V": -2.57,
+    "fault": "supply too low for speed"
+   },
+   {
+    "check": "speed",
+    "weak_motor": true,
+    "sticky_gear": true,
+    "cells": 12,
+    "inertia_times_printed": 5.95,
+    "spare_V": -4.29,
+    "fault": "supply too low for speed"
+   },
+   {
+    "check": "speed",
+    "weak_motor": true,
+    "sticky_gear": true,
+    "cells": 13,
+    "inertia_times_printed": 1.0,
+    "spare_V": 0.84,
+    "fault": "passes"
+   },
+   {
+    "check": "speed",
+    "weak_motor": true,
+    "sticky_gear": true,
+    "cells": 13,
+    "inertia_times_printed": 1.65,
+    "spare_V": 0.37,
+    "fault": "passes"
+   },
+   {
+    "check": "speed",
+    "weak_motor": true,
+    "sticky_gear": true,
+    "cells": 13,
+    "inertia_times_printed": 3.1,
+    "spare_V": -0.69,
+    "fault": "supply too low for speed"
+   },
+   {
+    "check": "speed",
+    "weak_motor": true,
+    "sticky_gear": true,
+    "cells": 13,
+    "inertia_times_printed": 3.4,
+    "spare_V": -0.92,
+    "fault": "supply too low for speed"
+   },
+   {
+    "check": "speed",
+    "weak_motor": true,
+    "sticky_gear": true,
+    "cells": 13,
+    "inertia_times_printed": 3.7,
+    "spare_V": -1.14,
+    "fault": "supply too low for speed"
+   },
+   {
+    "check": "speed",
+    "weak_motor": true,
+    "sticky_gear": true,
+    "cells": 13,
+    "inertia_times_printed": 5.95,
+    "spare_V": -2.86,
+    "fault": "supply too low for speed"
+   }
+  ],
+  "inertia_limit": {
+   "12 cells": {
+    "times_printed": 3.7,
+    "inertia": 0.148
+   },
+   "13 cells": {
+    "times_printed": 6.3,
+    "inertia": 0.252
+   },
+   "12 cells, weak motor": {
+    "times_printed": 1.1,
+    "inertia": 0.044
+   },
+   "13 cells, weak motor": {
+    "times_printed": 3.3,
+    "inertia": 0.132
+   },
+   "12 cells, weak motor, sticky gear": {
+    "times_printed": 0.15,
+    "inertia": 0.006
+   },
+   "13 cells, weak motor, sticky gear": {
+    "times_printed": 2.15,
+    "inertia": 0.086
+   }
+  }
+ },
+ "repay": [
+  {
+   "against": "ODrive S1",
+   "bought_USD": 161,
+   "saved_at_24_joints": -16.1,
+   "saved_at_4800": 28.8,
+   "joints_standalone": 554,
+   "joints_marginal": 243
+  },
+  {
+   "against": "moteus-x1 fan",
+   "bought_USD": 207,
+   "saved_at_24_joints": 29.9,
+   "saved_at_4800": 74.8,
+   "joints_standalone": 232,
+   "joints_marginal": 139
+  },
+  {
+   "against": "ODrive Pro",
+   "bought_USD": 269,
+   "saved_at_24_joints": 91.9,
+   "saved_at_4800": 136.8,
+   "joints_standalone": 118,
+   "joints_marginal": 88
+  }
+ ],
+ "mechanical_front": [
+  {
+   "pool": "small",
+   "case": "nominal",
+   "points": 115,
+   "matched": 113,
+   "pairs": 9,
+   "misses": [
+    {
+     "factor": 1.049,
+     "motor": "U13II",
+     "n": 7.5,
+     "cells": 7,
+     "hold_A": 41.0,
+     "move_A": 100.6
+    },
+    {
+     "factor": 1.05,
+     "motor": "U15II",
+     "n": 21.0,
+     "cells": 13,
+     "hold_A": 8.9,
+     "move_A": 84.2
+    }
+   ]
+  },
+  {
+   "pool": "small",
+   "case": "stress",
+   "points": 81,
+   "matched": 80,
+   "pairs": 6,
+   "misses": [
+    {
+     "factor": 1.051,
+     "motor": "U15II",
+     "n": 20.5,
+     "cells": 13,
+     "hold_A": 11.2,
+     "move_A": 95.5
+    }
+   ]
+  },
+  {
+   "pool": "all",
+   "case": "nominal",
+   "points": 115,
+   "matched": 115,
+   "pairs": 9,
+   "misses": []
+  },
+  {
+   "pool": "all",
+   "case": "stress",
+   "points": 81,
+   "matched": 80,
+   "pairs": 6,
+   "misses": [
+    {
+     "factor": 1.051,
+     "motor": "U15II",
+     "n": 20.5,
+     "cells": 13,
+     "hold_A": 11.2,
+     "move_A": 95.5
+    }
+   ]
+  }
+ ]
+}

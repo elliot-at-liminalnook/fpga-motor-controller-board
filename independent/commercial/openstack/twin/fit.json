@@ -1,0 +1,70 @@
+{
+ "label": "identified from vendor code executed on our simulated motor (mj5208, 25 C, clamped link); no hardware",
+ "command": "bin/light python3 -B -m independent.commercial.openstack.twin.fit",
+ "names": "delay_halves: PWM half-periods from sample to new voltage. dead_scale: lost volts per lead / (dead time x rate x supply). dead_i_scale: current that swings a node fully within the dead time / (capacitance x supply / dead time). enable_extra_s: start-up beyond the 256 calibration samples. sd: fit standard deviation, optimistic",
+ "boards": {
+  "moteus_n1": {
+   "delay_halves": 1.0963,
+   "dead_scale": 0.9914,
+   "dead_i_scale": 0.8154,
+   "enable_extra_s": 0.00505,
+   "sd": [
+    0.0132,
+    0.0077,
+    0.0076
+   ],
+   "current_error_share": 0.0356,
+   "before_fit": 0.1014,
+   "per_run": [
+    0.057,
+    0.0155,
+    0.007,
+    0.0623,
+    0.0121,
+    0.0059
+   ]
+  },
+  "moteus_c1": {
+   "delay_halves": 2.1925,
+   "dead_scale": 1.0679,
+   "dead_i_scale": 1.0559,
+   "enable_extra_s": 0.00403,
+   "sd": [
+    0.0105,
+    0.0005,
+    0.0014
+   ],
+   "current_error_share": 0.0189,
+   "before_fit": 0.268,
+   "per_run": [
+    0.0268,
+    0.014,
+    0.0068,
+    0.0322,
+    0.011,
+    0.0049
+   ]
+  },
+  "moteus_x1": {
+   "delay_halves": 1.2693,
+   "dead_scale": 1.0865,
+   "dead_i_scale": 1.0904,
+   "enable_extra_s": 0.00407,
+   "sd": [
+    0.0148,
+    0.0014,
+    0.0031
+   ],
+   "current_error_share": 0.0393,
+   "before_fit": 0.354,
+   "per_run": [
+    0.0545,
+    0.0428,
+    0.015,
+    0.0532,
+    0.0354,
+    0.013
+   ]
+  }
+ }
+}

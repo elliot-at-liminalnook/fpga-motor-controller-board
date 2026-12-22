@@ -1,0 +1,690 @@
+{
+ "label": "our calculation. 0.08 = 8% to spare on the first part to give out",
+ "jobs": {
+  "synthetic leg": {
+   "hold": 17.28,
+   "peak": 34.56,
+   "w": 12.0,
+   "acc": 100.0,
+   "jl": 0.18
+  },
+  "robot knee, fast crouch, stands easy": {
+   "hold": 17.28,
+   "peak": 53.55,
+   "w": 12.0,
+   "acc": 100.0,
+   "jl": 0.18
+  },
+  "robot knee, holds a half crouch": {
+   "hold": 25.08,
+   "peak": 53.55,
+   "w": 3.75,
+   "acc": 23.1,
+   "jl": 0.18
+  }
+ },
+ "by_job": {
+  "synthetic leg": {
+   "10": {
+    "expected, pays all": [
+     -0.012,
+     "motor heat, standing"
+    ],
+    "expected, load only": [
+     0.143,
+     "motor heat, standing"
+    ],
+    "bad day, pays all": [
+     -0.315,
+     "motor heat, standing"
+    ],
+    "bad day, load only": [
+     -0.099,
+     "motor heat, standing"
+    ]
+   },
+   "11": {
+    "expected, pays all": [
+     0.089,
+     "motor heat, standing"
+    ],
+    "expected, load only": [
+     0.259,
+     "motor heat, standing"
+    ],
+    "bad day, pays all": [
+     -0.245,
+     "motor heat, standing"
+    ],
+    "bad day, load only": [
+     -0.008,
+     "motor heat, standing"
+    ]
+   },
+   "12": {
+    "expected, pays all": [
+     0.189,
+     "motor heat, standing"
+    ],
+    "expected, load only": [
+     0.283,
+     "battery voltage for speed"
+    ],
+    "bad day, pays all": [
+     -0.175,
+     "motor heat, standing"
+    ],
+    "bad day, load only": [
+     0.084,
+     "motor heat, standing"
+    ]
+   },
+   "13": {
+    "expected, pays all": [
+     0.212,
+     "battery voltage for speed"
+    ],
+    "expected, load only": [
+     0.212,
+     "battery voltage for speed"
+    ],
+    "bad day, pays all": [
+     -0.105,
+     "motor heat, standing"
+    ],
+    "bad day, load only": [
+     0.108,
+     "battery voltage for speed"
+    ]
+   },
+   "14": {
+    "expected, pays all": [
+     0.147,
+     "battery voltage for speed"
+    ],
+    "expected, load only": [
+     0.147,
+     "battery voltage for speed"
+    ],
+    "bad day, pays all": [
+     -0.035,
+     "motor heat, standing"
+    ],
+    "bad day, load only": [
+     0.057,
+     "battery voltage for speed"
+    ]
+   },
+   "15": {
+    "expected, pays all": [
+     0.087,
+     "battery voltage for speed"
+    ],
+    "expected, load only": [
+     0.087,
+     "battery voltage for speed"
+    ],
+    "bad day, pays all": [
+     0.01,
+     "battery voltage for speed"
+    ],
+    "bad day, load only": [
+     0.01,
+     "battery voltage for speed"
+    ]
+   },
+   "16": {
+    "expected, pays all": [
+     0.032,
+     "battery voltage for speed"
+    ],
+    "expected, load only": [
+     0.032,
+     "battery voltage for speed"
+    ],
+    "bad day, pays all": [
+     -0.036,
+     "battery voltage for speed"
+    ],
+    "bad day, load only": [
+     -0.036,
+     "battery voltage for speed"
+    ]
+   }
+  },
+  "robot knee, fast crouch, stands easy": {
+   "10": {
+    "expected, pays all": [
+     -1.0,
+     "motor torque"
+    ],
+    "expected, load only": [
+     -1.0,
+     "motor torque"
+    ],
+    "bad day, pays all": [
+     -1.0,
+     "motor torque"
+    ],
+    "bad day, load only": [
+     -1.0,
+     "motor torque"
+    ]
+   },
+   "11": {
+    "expected, pays all": [
+     0.023,
+     "drive heat"
+    ],
+    "expected, load only": [
+     0.059,
+     "motor torque"
+    ],
+    "bad day, pays all": [
+     -1.0,
+     "motor torque"
+    ],
+    "bad day, load only": [
+     -1.0,
+     "motor torque"
+    ]
+   },
+   "12": {
+    "expected, pays all": [
+     0.117,
+     "drive heat"
+    ],
+    "expected, load only": [
+     0.151,
+     "motor torque"
+    ],
+    "bad day, pays all": [
+     -1.0,
+     "motor torque"
+    ],
+    "bad day, load only": [
+     -1.0,
+     "motor torque"
+    ]
+   },
+   "13": {
+    "expected, pays all": [
+     0.162,
+     "battery voltage for speed"
+    ],
+    "expected, load only": [
+     0.162,
+     "battery voltage for speed"
+    ],
+    "bad day, pays all": [
+     -0.111,
+     "drive heat"
+    ],
+    "bad day, load only": [
+     -0.044,
+     "drive power limit"
+    ]
+   },
+   "14": {
+    "expected, pays all": [
+     0.11,
+     "battery voltage for speed"
+    ],
+    "expected, load only": [
+     0.11,
+     "battery voltage for speed"
+    ],
+    "bad day, pays all": [
+     -0.042,
+     "drive heat"
+    ],
+    "bad day, load only": [
+     0.002,
+     "drive power limit"
+    ]
+   },
+   "15": {
+    "expected, pays all": [
+     0.061,
+     "battery voltage for speed"
+    ],
+    "expected, load only": [
+     0.061,
+     "battery voltage for speed"
+    ],
+    "bad day, pays all": [
+     -0.031,
+     "battery voltage for speed"
+    ],
+    "bad day, load only": [
+     -0.031,
+     "battery voltage for speed"
+    ]
+   },
+   "16": {
+    "expected, pays all": [
+     0.014,
+     "battery voltage for speed"
+    ],
+    "expected, load only": [
+     0.014,
+     "battery voltage for speed"
+    ],
+    "bad day, pays all": [
+     -0.064,
+     "battery voltage for speed"
+    ],
+    "bad day, load only": [
+     -0.064,
+     "battery voltage for speed"
+    ]
+   }
+  },
+  "robot knee, holds a half crouch": {
+   "10": {
+    "expected, pays all": [
+     -1.0,
+     "motor torque"
+    ],
+    "expected, load only": [
+     -1.0,
+     "motor torque"
+    ],
+    "bad day, pays all": [
+     -1.0,
+     "motor torque"
+    ],
+    "bad day, load only": [
+     -1.0,
+     "motor torque"
+    ]
+   },
+   "11": {
+    "expected, pays all": [
+     -0.249,
+     "motor heat, standing"
+    ],
+    "expected, load only": [
+     -0.138,
+     "motor heat, standing"
+    ],
+    "bad day, pays all": [
+     -1.0,
+     "motor torque"
+    ],
+    "bad day, load only": [
+     -1.0,
+     "motor torque"
+    ]
+   },
+   "12": {
+    "expected, pays all": [
+     -0.178,
+     "motor heat, standing"
+    ],
+    "expected, load only": [
+     -0.058,
+     "motor heat, standing"
+    ],
+    "bad day, pays all": [
+     -1.0,
+     "motor torque"
+    ],
+    "bad day, load only": [
+     -1.0,
+     "motor torque"
+    ]
+   },
+   "13": {
+    "expected, pays all": [
+     -0.108,
+     "motor heat, standing"
+    ],
+    "expected, load only": [
+     0.022,
+     "motor heat, standing"
+    ],
+    "bad day, pays all": [
+     -0.378,
+     "motor heat, standing"
+    ],
+    "bad day, load only": [
+     -0.195,
+     "motor heat, standing"
+    ]
+   },
+   "14": {
+    "expected, pays all": [
+     -0.038,
+     "motor heat, standing"
+    ],
+    "expected, load only": [
+     0.102,
+     "motor heat, standing"
+    ],
+    "bad day, pays all": [
+     -0.329,
+     "motor heat, standing"
+    ],
+    "bad day, load only": [
+     -0.132,
+     "motor heat, standing"
+    ]
+   },
+   "15": {
+    "expected, pays all": [
+     0.032,
+     "motor heat, standing"
+    ],
+    "expected, load only": [
+     0.182,
+     "motor heat, standing"
+    ],
+    "bad day, pays all": [
+     -0.279,
+     "motor heat, standing"
+    ],
+    "bad day, load only": [
+     -0.068,
+     "motor heat, standing"
+    ]
+   },
+   "16": {
+    "expected, pays all": [
+     0.102,
+     "motor heat, standing"
+    ],
+    "expected, load only": [
+     0.262,
+     "motor heat, standing"
+    ],
+    "bad day, pays all": [
+     -0.23,
+     "motor heat, standing"
+    ],
+    "bad day, load only": [
+     -0.005,
+     "motor heat, standing"
+    ]
+   }
+  }
+ },
+ "torque lost at high current like the small U8": {
+  "10": {
+   "expected, pays all": [
+    -1.0,
+    "motor torque"
+   ],
+   "expected, load only": [
+    -1.0,
+    "motor torque"
+   ],
+   "bad day, pays all": [
+    -1.0,
+    "motor torque"
+   ],
+   "bad day, load only": [
+    -1.0,
+    "motor torque"
+   ]
+  },
+  "11": {
+   "expected, pays all": [
+    -1.0,
+    "motor torque"
+   ],
+   "expected, load only": [
+    -1.0,
+    "motor torque"
+   ],
+   "bad day, pays all": [
+    -1.0,
+    "motor torque"
+   ],
+   "bad day, load only": [
+    -1.0,
+    "motor torque"
+   ]
+  },
+  "12": {
+   "expected, pays all": [
+    -1.0,
+    "motor torque"
+   ],
+   "expected, load only": [
+    -1.0,
+    "motor torque"
+   ],
+   "bad day, pays all": [
+    -1.0,
+    "motor torque"
+   ],
+   "bad day, load only": [
+    -1.0,
+    "motor torque"
+   ]
+  },
+  "13": {
+   "expected, pays all": [
+    -1.0,
+    "motor torque"
+   ],
+   "expected, load only": [
+    -1.0,
+    "motor torque"
+   ],
+   "bad day, pays all": [
+    -1.0,
+    "motor torque"
+   ],
+   "bad day, load only": [
+    -1.0,
+    "motor torque"
+   ]
+  },
+  "14": {
+   "expected, pays all": [
+    0.034,
+    "motor torque"
+   ],
+   "expected, load only": [
+    0.034,
+    "motor torque"
+   ],
+   "bad day, pays all": [
+    -1.0,
+    "motor torque"
+   ],
+   "bad day, load only": [
+    -1.0,
+    "motor torque"
+   ]
+  },
+  "15": {
+   "expected, pays all": [
+    0.027,
+    "battery voltage for speed"
+   ],
+   "expected, load only": [
+    0.027,
+    "battery voltage for speed"
+   ],
+   "bad day, pays all": [
+    -1.0,
+    "motor torque"
+   ],
+   "bad day, load only": [
+    -1.0,
+    "motor torque"
+   ]
+  },
+  "16": {
+   "expected, pays all": [
+    -0.014,
+    "battery voltage for speed"
+   ],
+   "expected, load only": [
+    -0.014,
+    "battery voltage for speed"
+   ],
+   "bad day, pays all": [
+    -1.0,
+    "motor torque"
+   ],
+   "bad day, load only": [
+    -1.0,
+    "motor torque"
+   ]
+  }
+ },
+ "motor heat path, times the estimate": {
+  "0.8": {
+   "12:1 eased": [
+    0.16,
+    "battery voltage for speed"
+   ],
+   "14:1 eased": [
+    0.057,
+    "battery voltage for speed"
+   ],
+   "15:1 not eased": [
+    0.01,
+    "battery voltage for speed"
+   ],
+   "15:1 eased": [
+    0.01,
+    "battery voltage for speed"
+   ]
+  },
+  "0.9": {
+   "12:1 eased": [
+    0.142,
+    "motor heat, standing"
+   ],
+   "14:1 eased": [
+    0.057,
+    "battery voltage for speed"
+   ],
+   "15:1 not eased": [
+    0.01,
+    "battery voltage for speed"
+   ],
+   "15:1 eased": [
+    0.01,
+    "battery voltage for speed"
+   ]
+  },
+  "1": {
+   "12:1 eased": [
+    0.084,
+    "motor heat, standing"
+   ],
+   "14:1 eased": [
+    0.057,
+    "battery voltage for speed"
+   ],
+   "15:1 not eased": [
+    0.01,
+    "battery voltage for speed"
+   ],
+   "15:1 eased": [
+    0.01,
+    "battery voltage for speed"
+   ]
+  },
+  "1.1": {
+   "12:1 eased": [
+    0.033,
+    "motor heat, standing"
+   ],
+   "14:1 eased": [
+    0.057,
+    "battery voltage for speed"
+   ],
+   "15:1 not eased": [
+    -0.013,
+    "motor heat, standing"
+   ],
+   "15:1 eased": [
+    0.01,
+    "battery voltage for speed"
+   ]
+  },
+  "1.2": {
+   "12:1 eased": [
+    -0.011,
+    "motor heat, standing"
+   ],
+   "14:1 eased": [
+    0.057,
+    "battery voltage for speed"
+   ],
+   "15:1 not eased": [
+    -0.055,
+    "motor heat, standing"
+   ],
+   "15:1 eased": [
+    0.01,
+    "battery voltage for speed"
+   ]
+  }
+ },
+ "fixed friction, times one stage": {
+  "1": {
+   "12": [
+    -0.16,
+    "motor heat, standing"
+   ],
+   "14": [
+    -0.017,
+    "motor heat, standing"
+   ],
+   "15": [
+    0.011,
+    "battery voltage for speed"
+   ]
+  },
+  "1.5": {
+   "12": [
+    -0.175,
+    "motor heat, standing"
+   ],
+   "14": [
+    -0.035,
+    "motor heat, standing"
+   ],
+   "15": [
+    0.01,
+    "battery voltage for speed"
+   ]
+  },
+  "2": {
+   "12": [
+    -0.19,
+    "motor heat, standing"
+   ],
+   "14": [
+    -0.052,
+    "motor heat, standing"
+   ],
+   "15": [
+    0.008,
+    "battery voltage for speed"
+   ]
+  },
+  "2.5": {
+   "12": [
+    -0.204,
+    "motor heat, standing"
+   ],
+   "14": [
+    -0.069,
+    "motor heat, standing"
+   ],
+   "15": [
+    -0.001,
+    "motor heat, standing"
+   ]
+  }
+ }
+}

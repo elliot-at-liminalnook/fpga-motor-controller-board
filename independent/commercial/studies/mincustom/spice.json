@@ -1,0 +1,438 @@
+{
+ "label": "our simulation and hand calculation from datasheet limits. Nothing was built",
+ "reset_veto": {
+  "hand_s": 4.404e-05,
+  "sim_s": 4.418e-05,
+  "reset_low_s": 4.221e-05
+ },
+ "reset_veto_slow_corner": {
+  "hand_s": 9.025e-05,
+  "sim_s": 9.044e-05,
+  "reset_low_s": 8.845e-05
+ },
+ "tail_states": {
+  "nothing_broken": {
+   "joint_switch": {
+    "reset_pin_V": 0.02294,
+    "drive_held_off": true
+   },
+   "shared_feed": {
+    "reset_pin_V": 0.02294,
+    "drive_held_off": true
+   }
+  },
+  "lamp_wire_cut_or_hub_dead": {
+   "joint_switch": {
+    "reset_pin_V": 0.02294,
+    "drive_held_off": true
+   },
+   "shared_feed": {
+    "reset_pin_V": 0.02294,
+    "drive_held_off": true
+   }
+  },
+  "lead_loses_its_3V3": {
+   "joint_switch": {
+    "reset_pin_V": 3.3,
+    "drive_held_off": false
+   },
+   "shared_feed": {
+    "reset_pin_V": 3.3,
+    "drive_held_off": false
+   }
+  },
+  "opto_shorted": {
+   "joint_switch": {
+    "reset_pin_V": 3.3,
+    "drive_held_off": false
+   },
+   "shared_feed": {
+    "reset_pin_V": 3.3,
+    "drive_held_off": false
+   }
+  },
+  "buffer_output_open": {
+   "joint_switch": {
+    "reset_pin_V": 3.3,
+    "drive_held_off": false
+   },
+   "shared_feed": {
+    "reset_pin_V": 3.3,
+    "drive_held_off": false
+   }
+  },
+  "plug_out": {
+   "joint_switch": {
+    "reset_pin_V": 3.3,
+    "drive_held_off": false
+   },
+   "shared_feed": {
+    "reset_pin_V": 3.3,
+    "drive_held_off": false
+   }
+  },
+  "lamp_switch_shorted": {
+   "joint_switch": {
+    "reset_pin_V": 3.3,
+    "drive_held_off": false
+   },
+   "shared_feed": {
+    "reset_pin_V": 0.02294,
+    "drive_held_off": true
+   }
+  },
+  "lamp_return_wire_touches_ground": {
+   "joint_switch": {
+    "reset_pin_V": 3.3,
+    "drive_held_off": false
+   },
+   "shared_feed": {
+    "reset_pin_V": 0.02294,
+    "drive_held_off": true
+   }
+  },
+  "running normally, no stop asked": {
+   "reset_pin_V": 3.3,
+   "drive_held_off": false
+  }
+ },
+ "winding_into_supply": {
+  "100 uF": {
+   "hand_s": 3.104e-05,
+   "sim_s": 2.993e-05,
+   "hand_peak_V": 47.88,
+   "sim_peak_V": 47.04,
+   "winding_J": 0.0432
+  },
+  "470 uF": {
+   "hand_s": 3.386e-05,
+   "sim_s": 3.324e-05,
+   "hand_peak_V": 40.16,
+   "sim_peak_V": 39.93,
+   "winding_J": 0.0432
+  },
+  "1370 uF": {
+   "hand_s": 3.448e-05,
+   "sim_s": 3.398e-05,
+   "hand_peak_V": 38.63,
+   "sim_peak_V": 38.54,
+   "winding_J": 0.0432
+  }
+ },
+ "short_circuit": {
+  "as_designed": {
+   "trip_level_A": 100.0,
+   "hand_peak_A": 219.7,
+   "sim_peak_A": 215.9,
+   "opens_after_fault_s": 2.582e-06,
+   "assumed_breakdown_V": 105.0,
+   "tail_to_10A_s": 9.89e-05,
+   "switch_peak_V": 39.79,
+   "input_peak_V": 39.06,
+   "output_min_V": -0.9919,
+   "switch_J": 1.895e-05
+  },
+  "no_input_capacitors": {
+   "trip_level_A": 100.0,
+   "hand_peak_A": 139.9,
+   "sim_peak_A": 138.4,
+   "opens_after_fault_s": 4.528e-06,
+   "assumed_breakdown_V": 105.0,
+   "tail_to_10A_s": 7.443e-05,
+   "switch_peak_V": 105.4,
+   "input_peak_V": 105.1,
+   "output_min_V": -0.7796,
+   "switch_J": 0.01466
+  },
+  "no_output_diode": {
+   "trip_level_A": 100.0,
+   "hand_peak_A": 219.7,
+   "sim_peak_A": 215.8,
+   "opens_after_fault_s": 2.582e-06,
+   "assumed_breakdown_V": 105.0,
+   "tail_to_10A_s": 1.521e-06,
+   "switch_peak_V": 105.5,
+   "input_peak_V": 38.17,
+   "output_min_V": -70.52,
+   "switch_J": 0.01741
+  }
+ },
+ "breakdown_is_an_input": {
+  "105 V assumed": {
+   "no_input_capacitors_V": 105.1,
+   "no_output_diode_V": -70.52,
+   "no_clamp_diode_V": 105.6
+  },
+  "115 V assumed": {
+   "no_input_capacitors_V": 115.1,
+   "no_output_diode_V": -80.53,
+   "no_clamp_diode_V": 115.6
+  },
+  "130 V assumed": {
+   "no_input_capacitors_V": 130.1,
+   "no_output_diode_V": -95.52,
+   "no_clamp_diode_V": 130.6
+  }
+ },
+ "spinning_case": {
+  "energy_J": 0.1251,
+  "least_capacitance_F": 0.0001683,
+  "peak_V": {
+   "100 uF": 62.7,
+   "470 uF": 44.29,
+   "600 uF": 42.96
+  }
+ },
+ "inrush": {
+  "direct": {
+   "hand_peak_A": 807.6,
+   "sim_peak_A": 807.6,
+   "time_to_95pct_s": 0.0001393,
+   "resistor_J": null,
+   "each_of_four_transistors_if_even_A": 201.9,
+   "capacitor_J": 1.715
+  },
+  "precharge_15_ohm": {
+   "hand_peak_A": 2.507,
+   "sim_peak_A": 2.509,
+   "time_to_95pct_s": 0.1084,
+   "resistor_J": 1.706,
+   "each_of_four_transistors_if_even_A": 0.6273,
+   "capacitor_J": 1.715
+  }
+ },
+ "clamp": {
+  "bare_470uF": {
+   "hand_peak_V": 42.13,
+   "sim_peak_V": 42.14,
+   "switch_peak_V": 42.13,
+   "resistor_peak_A": 27.87,
+   "switching_Hz": 10950.0,
+   "lost_without_diode_W": null
+  },
+  "with_banks_2870uF": {
+   "hand_peak_V": 42.02,
+   "sim_peak_V": 42.02,
+   "switch_peak_V": 42.02,
+   "resistor_peak_A": 27.92,
+   "switching_Hz": 2249.0,
+   "lost_without_diode_W": null
+  },
+  "no_flyback_diode": {
+   "hand_peak_V": 42.13,
+   "sim_peak_V": 42.14,
+   "switch_peak_V": 105.6,
+   "resistor_peak_A": 27.87,
+   "switching_Hz": 10900.0,
+   "lost_without_diode_W": 8.47
+  }
+ },
+ "stuck": {
+  "cut_shorted": {
+   "resistor_W": 952.6,
+   "seconds_until_contactor": 0.02,
+   "resistor_J": 19.05
+  },
+  "clamp_shorted": {
+   "branch_A": 25.2,
+   "seconds_to_notice": 0.001,
+   "resistor_J": 2.667,
+   "below_trip_level": true
+  },
+  "precharge_into_short": {
+   "resistor_W": 95.26,
+   "seconds_allowed": 0.25,
+   "resistor_J": 23.81
+  }
+ },
+ "fork_trip": {
+  "phase_short_1uH": {
+   "hand_peak_A": 168.8,
+   "sim_peak_A": 168.4,
+   "reaction_s": 1.876e-06,
+   "slope_A_us": 42.0
+  },
+  "winding_16uH": {
+   "hand_peak_A": 94.92,
+   "sim_peak_A": 94.9,
+   "reaction_s": 1.876e-06,
+   "slope_A_us": 2.625
+  }
+ },
+ "driver_own_trip": {
+  "700 mV, 4 us filter": {
+   "level_hot_A": [
+    283.8,
+    442.5
+   ],
+   "level_cold_A": [
+    466.7,
+    726.4
+   ],
+   "overshoot_1uH_A": 233.7,
+   "peak_1uH_hot_A": [
+    517.5,
+    676.3
+   ],
+   "peak_1uH_cold_A": [
+    700.4,
+    960.1
+   ],
+   "sim_peak_1uH_lowest_and_highest_A": [
+    515.5,
+    955.4
+   ]
+  },
+  "200 mV, 4 us filter": {
+   "level_hot_A": [
+    81.08,
+    126.4
+   ],
+   "level_cold_A": [
+    133.3,
+    207.5
+   ],
+   "overshoot_1uH_A": 233.7,
+   "peak_1uH_hot_A": [
+    314.8,
+    360.2
+   ],
+   "peak_1uH_cold_A": [
+    367.1,
+    441.3
+   ],
+   "sim_peak_1uH_lowest_and_highest_A": [
+    313.8,
+    439.5
+   ]
+  },
+  "200 mV, 1 us filter": {
+   "level_hot_A": [
+    81.08,
+    126.4
+   ],
+   "level_cold_A": [
+    133.3,
+    207.5
+   ],
+   "overshoot_1uH_A": 107.7,
+   "peak_1uH_hot_A": [
+    188.8,
+    234.2
+   ],
+   "peak_1uH_cold_A": [
+    241.1,
+    315.3
+   ],
+   "sim_peak_1uH_lowest_and_highest_A": [
+    188.6,
+    314.7
+   ]
+  },
+  "shunt trip, shipped 500 mV on 0.5 mohm": 1000.0,
+  "shunt trip, lowest 250 mV on 0.5 mohm": 500.0
+ },
+ "current_sense": {
+  "x1 as shipped: 20 V/V, 0.5 mohm": {
+   "A_per_step": 0.08057,
+   "range_A": 140.0,
+   "shunt_W_each_at_60A_peak": 0.9
+  },
+  "x1, gain setting 40, no hardware": {
+   "A_per_step": 0.04028,
+   "range_A": 70.0,
+   "shunt_W_each_at_60A_peak": 0.9
+  },
+  "fork: INA241A2 20 V/V, 1 mohm": {
+   "A_per_step": 0.04028,
+   "range_A": 70.0,
+   "shunt_W_each_at_60A_peak": 1.8
+  },
+  "fork, second range: 100 V/V, 1 mohm": {
+   "A_per_step": 0.008057,
+   "range_A": 14.0,
+   "shunt_W_each_at_60A_peak": 1.8
+  }
+ },
+ "notice": {
+  "joint_acceleration_rad_s2": 259.2,
+  "speed_window_rad_s": 1.9,
+  "one_step_between_frames_rad_s": 1.534,
+  "one_step_over_four_frames_rad_s": 0.3835,
+  "sensing_lag_s": 0.004,
+  "notice_s": 0.015,
+  "notice_by_direction_s": {
+   "gravity_helps": 0.01133,
+   "level": 0.015,
+   "gravity_opposes": 0.02599
+  },
+  "speed_when_noticed_rad_s": {
+   "gravity_helps": 2.937,
+   "level": 2.591,
+   "gravity_opposes": 2.246
+  },
+  "window_that_2ms_would_need_rad_s": 0.3456
+ },
+ "torque_gone": {
+  "reset line": {
+   "stop_s": 7.952e-05,
+   "added_joint_speed_rad_s": 0.02061,
+   "with_detection_rad_s": {
+    "2 ms": 0.539,
+    "5 ms": 1.317,
+    "10 ms": 2.613,
+    "15 ms": 3.909,
+    "20 ms": 5.205,
+    "50 ms": 12.98
+   }
+  },
+  "branch cut and drain (architecture study)": {
+   "stop_s": 0.008006,
+   "added_joint_speed_rad_s": 2.075,
+   "with_detection_rad_s": {
+    "2 ms": 2.594,
+    "5 ms": 3.371,
+    "10 ms": 4.667,
+    "15 ms": 5.963,
+    "20 ms": 7.259,
+    "50 ms": 15.04
+   }
+  },
+  "contactor alone, 10 ms release plus 32 ms drain": {
+   "stop_s": 0.042,
+   "added_joint_speed_rad_s": 10.89,
+   "with_detection_rad_s": {
+    "2 ms": 11.4,
+    "5 ms": 12.18,
+    "10 ms": 13.48,
+    "15 ms": 14.77,
+    "20 ms": 16.07,
+    "50 ms": 23.85
+   }
+  },
+  "certified torque-off drive": {
+   "stop_s": 0.0063,
+   "added_joint_speed_rad_s": 1.633,
+   "with_detection_rad_s": {
+    "2 ms": 2.151,
+    "5 ms": 2.929,
+    "10 ms": 4.225,
+    "15 ms": 5.521,
+    "20 ms": 6.817,
+    "50 ms": 14.59
+   }
+  },
+  "gate input inside a forked drive": {
+   "stop_s": 3.555e-05,
+   "added_joint_speed_rad_s": 0.009216,
+   "with_detection_rad_s": {
+    "2 ms": 0.5276,
+    "5 ms": 1.305,
+    "10 ms": 2.601,
+    "15 ms": 3.897,
+    "20 ms": 5.193,
+    "50 ms": 12.97
+   }
+  }
+ }
+}

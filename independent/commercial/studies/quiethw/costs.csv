@@ -1,0 +1,18 @@
+option,usd_per_joint,owner_hours_once,openness,basis
+gain40,0,0.5,open: moteus Apache-2.0 firmware and files,one saved setting
+gain40 avg8,0,25,open,ESTIMATE: hours for a firmware patch and its emulator run; not fitted into the maker's timing here
+law,0,8,open,ESTIMATE: retune the force loop and test loss of contact. Assumes the force sensor and force loop of TASKS.md already exist
+law gain40,0,8.5,open,ESTIMATE: as law plus one setting
+wind4,0,4,motor itself closed,"ESTIMATE: choosing a faster motor at purchase; 2204 and 2205 size 2300 rpm/V motors listed at $11-26 (search summaries of getfpv.com and buddyrc.com, 2026-12-22), extra cost taken as zero"
+shunt10,3,6,open,"three 10 mOhm 0805 0.5 W resistors, CSRF0805FT10L0 CAD 0.89 each (search summary of digikey.ca, 2026-12-22); ESTIMATE: hours, including practice and a check"
+shunt10 gain40,3,6.5,open,as shunt10 plus one setting
+shunt20 gain40,3,6.5,open,"CSRF0805FT20L0: 0805, 0.5 W, 1%, about $0.12 at 5,000 and out of stock (search summary of findchips.com, 2026-12-22); ESTIMATE: single-piece price as the 10 mOhm part, and hours"
+button shunt20 gain40,97,66.5,as button,as button plus shunt20 gain40
+bar1,38,60,open board and code; sensor closed,"ESTIMATE: $26 helper (FINGERS.md) plus $12 for bar and mounting difference; the 47 mm bar does not fit a 35 mm finger"
+bar1 gain40,38,60.5,as above,as above
+bar1 shunt20 gain40,41,66.5,as above,as above
+button,94,60,open board and code; sensor and chips closed,"FORCESENSOR.md total $111-130 less the $27 bar and converter that TASKS.md already assumed; ESTIMATE: hours for helper code and pad mounting"
+reve,95,1110,ours,"small card about $95 at 80 (BUILDOPEN.md); 1,110 h likely for an own full design (OPEN-HARDWARE.md stage 5)"
+separate current sensor,40,160,open if we publish it,"ESTIMATE: two in-line shunts, amplifiers, a converter and a processor on our own board; needs a layout and the rotor angle"
+fork with larger resistors,64,610,open: Apache-2.0,"c1 copy at 500 is $64 middle case (BUILDOPEN.md); $1,500 and 610 h to a tested fork (OPEN-HARDWARE.md stage 4)"
+integrated driver board,30,300,open designs exist; chip closed,"ESTIMATE: DRV8316-class board; our own firmware for the bus and protection"

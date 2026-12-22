@@ -1,0 +1,35 @@
+schema = 1
+about = "Lost bus: in mid swing every message stops, both ways. Each drive must end its own torque at 0.1 s, and the program must notice."
+robot = "../../demo/robots/knee1"
+script = "../../demo/scripts/move.py"
+duration_s = 1.0
+control_hz = 500
+expect = "aborted"
+# By hand: the last reading is from about 0.398 s. The target runs 0.1 rad ahead of it, the script's guard, 45 ms later
+# (tests/test_openstack_second.py). The 0.1 s age limit would come second.
+end_from_s = 0.42
+end_to_s = 0.48
+
+[args.moves]
+left_knee = [[0.10, 0.45, 0.8]]
+left_hip_pitch = [[0.10, 0.45, -0.4]]
+left_ankle_pitch = [[0.10, 0.45, -0.3]]
+
+[[fault]]
+t = 0.4
+target = "bus:0"
+type = "bus_lost"
+[[check]]
+name = "knee stays inside its range"
+signal = "truth/left_knee/q_rad"
+measure = "max_abs"
+from_s = 0.4
+limit = 1.6
+why = "design: twice the 0.8 rad target, well before the end stop at 2.4 rad"
+[[check]]
+name = "knee ends slow"
+signal = "truth/left_knee/qd_rad_s"
+measure = "max_abs"
+from_s = 0.7
+limit = 1.0
+why = "design: 0.4 m/s at the heel 0.4 m from the knee, 0.2 s after the drive's own time ran out"

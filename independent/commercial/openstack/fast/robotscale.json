@@ -1,0 +1,411 @@
+{
+ "command": "independent/commercial/bin/light python3 -B -m independent.commercial.openstack.fast.robotscale",
+ "label": "our simulation, one nominal unit unless said; the two maker_code rows execute the maker's control source in the left knee",
+ "made_utc": "2026-12-22 09:08 UTC",
+ "one_knee_alone": {
+  "ended": "aborted",
+  "furthest_rad": 0.693118031046024,
+  "rest_speed_rad_s": 0.146586753159001,
+  "top_speed_rad_s": 3.3163190732232444
+ },
+ "drive_lost": {
+  "stop_all_wrist": {
+   "robot": "demo/robots/stand24",
+   "script": "demo/scripts/move.py",
+   "lost": "left_wrist_roll",
+   "level": "joint",
+   "ended": "stale",
+   "why": "left_wrist_roll: last answer is 0.102 s old, too old to read its position",
+   "verdict": "fail",
+   "fell_after_s": 0.309,
+   "program_stopped_all_after_s": 0.1,
+   "trunk_sunk_by_then_m": 1.3183421212148438e-05,
+   "knee_before_nm": -2.631917005335387,
+   "knee_after_nm": -0.5987235684098877,
+   "sink_rad_s": 4.44592410659243
+  },
+  "stop_all_knee": {
+   "robot": "demo/robots/stand24",
+   "script": "demo/scripts/move.py",
+   "lost": "left_knee",
+   "level": "joint",
+   "ended": "stale",
+   "why": "left_knee: last answer is 0.102 s old, too old to read its position",
+   "verdict": "fail",
+   "fell_after_s": 0.378,
+   "program_stopped_all_after_s": 0.1,
+   "trunk_sunk_by_then_m": 1.3235672051137293e-05,
+   "knee_before_nm": -2.631917005335387,
+   "knee_after_nm": -3.633775260673347,
+   "sink_rad_s": 0.4873760132502655
+  },
+  "stop_all_knee_holding_drives": {
+   "robot": "fast/robots/stand24",
+   "script": "demo/scripts/move.py",
+   "lost": "left_knee",
+   "level": "joint",
+   "ended": "stale",
+   "why": "left_knee: last answer is 0.102 s old, too old to read its position",
+   "verdict": "fail",
+   "fell_after_s": 0.376,
+   "program_stopped_all_after_s": 0.1,
+   "trunk_sunk_by_then_m": 1.3183421212148438e-05,
+   "knee_before_nm": -2.631917005335387,
+   "knee_after_nm": -3.3135008631249705,
+   "sink_rad_s": 0.011908322020253992
+  },
+  "carry_on_wrist": {
+   "robot": "demo/robots/stand24",
+   "script": "fast/scripts/carry_on.py",
+   "lost": "left_wrist_roll",
+   "level": "joint",
+   "ended": "finished",
+   "why": "",
+   "verdict": "fail",
+   "fell_after_s": null,
+   "program_stopped_all_after_s": null,
+   "trunk_sunk_by_then_m": null,
+   "knee_before_nm": -2.631917005335387,
+   "knee_after_nm": -2.805015520630079,
+   "sink_rad_s": 0.004452738355186225
+  },
+  "carry_on_knee": {
+   "robot": "demo/robots/stand24",
+   "script": "fast/scripts/carry_on.py",
+   "lost": "left_knee",
+   "level": "joint",
+   "ended": "aborted",
+   "why": "right_knee is -0.100 rad from its target",
+   "verdict": "fail",
+   "fell_after_s": 1.351,
+   "program_stopped_all_after_s": 1.16,
+   "trunk_sunk_by_then_m": 0.008611350521003258,
+   "knee_before_nm": -2.631917005335387,
+   "knee_after_nm": -1.3247647480376374,
+   "sink_rad_s": 0.13273296984729677
+  },
+  "carry_on_knee_no_guard": {
+   "robot": "demo/robots/stand24",
+   "script": "fast/scripts/carry_on.py",
+   "lost": "left_knee",
+   "level": "joint",
+   "ended": "finished",
+   "why": "",
+   "verdict": "fail",
+   "fell_after_s": 1.506,
+   "program_stopped_all_after_s": null,
+   "trunk_sunk_by_then_m": null,
+   "knee_before_nm": -2.631917005335387,
+   "knee_after_nm": -1.3247647480376374,
+   "sink_rad_s": 0.13273296984729677
+  },
+  "carry_on_knee_holding_drives": {
+   "robot": "fast/robots/stand24",
+   "script": "fast/scripts/carry_on.py",
+   "lost": "left_knee",
+   "level": "joint",
+   "ended": "finished",
+   "why": "",
+   "verdict": "pass",
+   "fell_after_s": null,
+   "program_stopped_all_after_s": null,
+   "trunk_sunk_by_then_m": null,
+   "knee_before_nm": -2.631917005335387,
+   "knee_after_nm": -2.805015520630079,
+   "sink_rad_s": 0.004452738355186225
+  },
+  "carry_on_bus_holding_drives": {
+   "robot": "fast/robots/stand24",
+   "script": "fast/scripts/carry_on.py",
+   "lost": "bus:0",
+   "level": "joint",
+   "ended": "finished",
+   "why": "",
+   "verdict": "pass",
+   "fell_after_s": null,
+   "program_stopped_all_after_s": null,
+   "trunk_sunk_by_then_m": null,
+   "knee_before_nm": -2.631917005335387,
+   "knee_after_nm": -2.805015520630079,
+   "sink_rad_s": 0.004452738355186225
+  },
+  "carry_on_knee_maker_code": {
+   "robot": "demo/robots/stand24",
+   "script": "fast/scripts/carry_on.py",
+   "lost": "left_knee",
+   "level": "mixed",
+   "ended": "aborted",
+   "why": "right_knee is -0.100 rad from its target",
+   "verdict": "fail",
+   "fell_after_s": 1.351,
+   "program_stopped_all_after_s": 1.16,
+   "trunk_sunk_by_then_m": 0.008588308658638022,
+   "knee_before_nm": -2.6569048541513203,
+   "knee_after_nm": -1.3214389321537856,
+   "sink_rad_s": 0.1299100712247478
+  },
+  "carry_on_knee_holding_drives_maker_code": {
+   "robot": "fast/robots/stand24",
+   "script": "fast/scripts/carry_on.py",
+   "lost": "left_knee",
+   "level": "mixed",
+   "ended": "finished",
+   "why": "",
+   "verdict": "pass",
+   "fell_after_s": null,
+   "program_stopped_all_after_s": null,
+   "trunk_sunk_by_then_m": null,
+   "knee_before_nm": -2.6569048541513203,
+   "knee_after_nm": -2.742051031337258,
+   "sink_rad_s": 0.004304278140205009
+  }
+ },
+ "six_development_units_fell_after_s": {
+  "stop_all_wrist": [
+   0.3,
+   0.312,
+   0.314,
+   0.305,
+   0.309,
+   0.312
+  ],
+  "carry_on_wrist": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "carry_on_knee": [
+   1.24,
+   1.422,
+   1.453,
+   1.279,
+   1.507,
+   1.332
+  ],
+  "carry_on_knee_no_guard": [
+   1.37,
+   1.591,
+   1.616,
+   1.427,
+   1.667,
+   1.483
+  ],
+  "carry_on_knee_holding_drives": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "shared_supply": {
+  "old_environment_all_six": {
+   "moving": "all six",
+   "max_voltage": 56.0,
+   "shared": false,
+   "ended": "finished",
+   "verdict": "cannot tell",
+   "highest_rail_v": null,
+   "lowest_rail_v": null,
+   "highest_drive_v": 33.757335424259814,
+   "most_returned_a": 10.513527042527476,
+   "most_drawn_a": 26.851002094761018,
+   "drives_tripped": 0,
+   "guard_check": null
+  },
+  "one_elbow": {
+   "moving": [
+    "left_elbow"
+   ],
+   "max_voltage": 56.0,
+   "shared": true,
+   "ended": "finished",
+   "verdict": "pass",
+   "highest_rail_v": 35.227744470131036,
+   "lowest_rail_v": 33.50203817386961,
+   "highest_drive_v": 35.26692183560417,
+   "most_returned_a": 0.5971435939454437,
+   "most_drawn_a": 1.9597447229001161,
+   "drives_tripped": 0,
+   "guard_check": {
+    "limit_v": 41.6,
+    "drives_above": 0,
+    "longest_ms": 0.0
+   }
+  },
+  "all_six": {
+   "moving": "all six",
+   "max_voltage": 56.0,
+   "shared": true,
+   "ended": "finished",
+   "verdict": "fail",
+   "highest_rail_v": 53.318070203419815,
+   "lowest_rail_v": 32.19828953932775,
+   "highest_drive_v": 53.34857468956186,
+   "most_returned_a": 8.252838924997691,
+   "most_drawn_a": 28.029307754185528,
+   "drives_tripped": 0,
+   "guard_check": {
+    "limit_v": 41.6,
+    "drives_above": 24,
+    "longest_ms": 72.0
+   }
+  },
+  "all_six_battery_takes_it": {
+   "moving": "all six",
+   "max_voltage": 56.0,
+   "shared": true,
+   "ended": "finished",
+   "verdict": "pass",
+   "highest_rail_v": 34.11149348352746,
+   "lowest_rail_v": 32.19836250971942,
+   "highest_drive_v": 34.266164594929904,
+   "most_returned_a": 10.353406641430807,
+   "most_drawn_a": 28.02429174014721,
+   "drives_tripped": 0,
+   "guard_check": {
+    "limit_v": 41.6,
+    "drives_above": 0,
+    "longest_ms": 0.0
+   }
+  },
+  "all_six_drives_set_to_40v": {
+   "moving": "all six",
+   "max_voltage": 40.0,
+   "shared": true,
+   "ended": "finished",
+   "verdict": "pass",
+   "highest_rail_v": 37.537077569307975,
+   "lowest_rail_v": 32.19828953932775,
+   "highest_drive_v": 37.60524836977561,
+   "most_returned_a": 4.870084484664175,
+   "most_drawn_a": 28.029307754185528,
+   "drives_tripped": 0,
+   "guard_check": {
+    "limit_v": 41.6,
+    "drives_above": 0,
+    "longest_ms": 0.0
+   }
+  },
+  "all_six_resistor": {
+   "moving": "all six",
+   "max_voltage": 56.0,
+   "shared": true,
+   "ended": "finished",
+   "verdict": "pass",
+   "highest_rail_v": 45.40193640649029,
+   "lowest_rail_v": 32.19828953932775,
+   "highest_drive_v": 45.47249182208129,
+   "most_returned_a": 8.327274136691583,
+   "most_drawn_a": 28.029307754185528,
+   "drives_tripped": 0,
+   "guard_check": {
+    "limit_v": 41.6,
+    "drives_above": 24,
+    "longest_ms": 43.0
+   }
+  },
+  "all_six_stronger_resistor": {
+   "moving": "all six",
+   "max_voltage": 56.0,
+   "shared": true,
+   "ended": "finished",
+   "verdict": "pass",
+   "highest_rail_v": 39.93664723442686,
+   "lowest_rail_v": 32.19828953932775,
+   "highest_drive_v": 40.056973628004016,
+   "most_returned_a": 8.933520296592743,
+   "most_drawn_a": 28.029307754185528,
+   "drives_tripped": 0,
+   "guard_check": {
+    "limit_v": 41.6,
+    "drives_above": 0,
+    "longest_ms": 0.0
+   }
+  },
+  "all_six_4_mf": {
+   "moving": "all six",
+   "max_voltage": 56.0,
+   "shared": true,
+   "ended": "finished",
+   "verdict": "fail",
+   "highest_rail_v": 51.40348891245614,
+   "lowest_rail_v": 32.19986190417701,
+   "highest_drive_v": 51.43343810794952,
+   "most_returned_a": 8.584599890492786,
+   "most_drawn_a": 28.03440993718215,
+   "drives_tripped": 0,
+   "guard_check": {
+    "limit_v": 41.6,
+    "drives_above": 24,
+    "longest_ms": 70.0
+   }
+  },
+  "all_six_20_mf": {
+   "moving": "all six",
+   "max_voltage": 56.0,
+   "shared": true,
+   "ended": "finished",
+   "verdict": "pass",
+   "highest_rail_v": 43.3570318661159,
+   "lowest_rail_v": 32.20560002956966,
+   "highest_drive_v": 43.398165471343084,
+   "most_returned_a": 9.417312011504857,
+   "most_drawn_a": 28.02958965090162,
+   "drives_tripped": 0,
+   "guard_check": {
+    "limit_v": 41.6,
+    "drives_above": 24,
+    "longest_ms": 38.0
+   }
+  },
+  "all_six_c1_factory_setting": {
+   "moving": "all six",
+   "max_voltage": 54.0,
+   "shared": true,
+   "ended": "finished",
+   "verdict": "fail",
+   "highest_rail_v": 51.53696872544693,
+   "lowest_rail_v": 32.19828953932775,
+   "highest_drive_v": 51.57728861141214,
+   "most_returned_a": 8.252838924997691,
+   "most_drawn_a": 28.029307754185528,
+   "drives_tripped": 0,
+   "guard_check": {
+    "limit_v": 41.6,
+    "drives_above": 24,
+    "longest_ms": 68.0
+   }
+  }
+ },
+ "one_knee_on_a_bench_supply": {
+  "moving": [
+   "left_knee"
+  ],
+  "ended": "finished",
+  "highest_rail_v": 53.72428622609756,
+  "most_returned_a": 1.2170677446613798
+ },
+ "by_hand": {
+  "knee_static_nm": {
+   "simulated": 2.631917005335387,
+   "by_hand": 2.776502092060764
+  },
+  "sink_rad_s": {
+   "simulated": 0.13273296984729677,
+   "by_hand": 0.1227509377675068
+  },
+  "stop_all_not_before_s": {
+   "simulated": 0.309,
+   "by_hand": 0.24278431229270644
+  },
+  "battery_peak_v": {
+   "simulated": 34.11149348352746,
+   "by_hand": 34.11767033207154
+  }
+ }
+}

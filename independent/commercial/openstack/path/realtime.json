@@ -1,0 +1,52 @@
+{
+ "command": "independent/commercial/bin/light python3 -B -m independent.commercial.openstack.path.realtime",
+ "label": "our simulation in real time, through the maker's serial code and a pseudo-terminal",
+ "made_utc": "2026-12-22 04:13 UTC",
+ "load_average": 10.794921875,
+ "runs": [
+  {
+   "robot": "knee1",
+   "test": "step",
+   "joints": 1,
+   "ended": "finished",
+   "why": "",
+   "cycles": 601,
+   "late_cycles": 0,
+   "bad_frames": 0,
+   "unanswered": 0,
+   "seconds": 1.2008884740062058,
+   "reply_age_ms": {
+    "median": 1.8369589961366728,
+    "worst": 5.2480719750747085
+   },
+   "furthest_seen_from_target_mrad": 14.735144227941143,
+   "furthest_rad": {
+    "left_knee": 0.7952067248482092
+   },
+   "robot_behind_clock_ms": 0.15533197154288247
+  },
+  {
+   "robot": "leg3",
+   "test": "step",
+   "joints": 3,
+   "ended": "finished",
+   "why": "",
+   "cycles": 601,
+   "late_cycles": 0,
+   "bad_frames": 0,
+   "unanswered": 0,
+   "seconds": 1.2005878610070795,
+   "reply_age_ms": {
+    "median": 2.2632020118180662,
+    "worst": 3.84532698080875
+   },
+   "furthest_seen_from_target_mrad": 13.492879864724832,
+   "furthest_rad": {
+    "left_hip_pitch": 0.40469429346855085,
+    "left_knee": 0.7940283330982729,
+    "left_ankle_pitch": 0.29954674594889824
+   },
+   "robot_behind_clock_ms": 0.18157398449247797
+  }
+ ]
+}

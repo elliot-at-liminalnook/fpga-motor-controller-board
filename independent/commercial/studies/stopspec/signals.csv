@@ -1,0 +1,29 @@
+signal,per,count,pin kind,note
+health pulse in,joint,1,timer capture,after the Schmitt chip U6
+permit out,joint,1,output,to gate U12. Low resets the drive
+second reset out,joint,1,output,Q3
+stop wire out,joint,1,output,Q4. High means run
+brake plus out,joint,1,timer output,to gate U7. Needs PWM at 200 Hz
+brake minus out,joint,1,output,to gate U8
+brake current in,joint,1,analog,across a small resistor at the minus switch
+reset lead voltage in,joint,1,analog,before any filter over 10 us
+drive 3.3 V in,joint,1,analog,
+output angle in,joint,1,timer capture,PWM from the angle chip
+bus pairs,board,3,two pins each,three CAN buses
+debug plug,board,2,fixed,SWDIO and SWCLK
+alive toggle out,board,1,output,to U1
+start request out,board,1,output,sets U2
+run readback in,board,1,input,
+both delays readback in,board,2,input,
+stop button loop in,board,1,input,
+branch switch out,board,1,output,to U9
+precharge out,board,1,output,to U9
+contactor loop out,board,1,output,
+clamp test out,board,1,output,
+branch volts before and after the switch,board,2,analog,
+branch current in,board,1,analog,IMON of U9
+clamp gate and resistor temperature,board,2,analog and input,
+rails 24 V and 12 V,board,2,analog,
+board temperature,board,1,analog,
+branch switch fault in,board,1,input,FLT of U9
+power watcher test out,board,1,output,

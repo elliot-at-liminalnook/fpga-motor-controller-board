@@ -1,0 +1,154 @@
+{
+"label": "our simulation; vendor control code executed in moteus rows, project code in Revision E rows",
+"arm": {
+"vendor_within_torque": {
+"runs": 18,
+"drive_switched_itself_off": 0,
+"cases": [
+"lift 0 kg",
+"lower 0 kg",
+"lower 0.5 kg"
+],
+"amps": 6.41887045,
+"volts": 41.4549484,
+"track": [
+0.0139682889,
+0.0155251641,
+0.0145760849
+],
+"fast": [
+0.373866796,
+0.63573873,
+0.977309942
+],
+"over": [
+3.14465737,
+7.36312819,
+6.51950788
+],
+"cross": [
+0.00904691219,
+0.00593304634,
+0.00679275393
+]
+},
+"vendor_at_current_limit": {
+"runs": 18,
+"drive_switched_itself_off": 6,
+"cases": [
+"lift 0.5 kg",
+"lift 1 kg",
+"lower 1 kg"
+],
+"amps": 10.3786612,
+"volts": 38.8673363,
+"track": [
+0.0173925906,
+0.106283426,
+0.0224077106
+],
+"fast": [
+0.348457575,
+2.30982089,
+0.941381454
+],
+"over": [
+2.99129462,
+8.13016796,
+6.82620955
+],
+"cross": [
+0.00923144817,
+0.00674057007,
+0.00693637133
+]
+},
+"reduced": {
+"track": [
+0.019031,
+0.061806,
+0.034525
+],
+"fast": [
+0.39168,
+0.57745,
+1.117
+],
+"over": [
+5.2155,
+7.133,
+6.1359
+],
+"cross": [
+0.0098152,
+0.0098962,
+0.011752
+],
+"hours": 3.0,
+"amps": 13.04,
+"volts": 41.84
+}
+},
+"heavy": {
+"vendor_within_torque": {
+"runs": 11,
+"drive_switched_itself_off": 0,
+"cases": [
+"lift 0 kg",
+"lower 0 kg"
+],
+"amps": 8.20753384,
+"volts": 47.7113037,
+"track": [
+0.0119820386
+],
+"fast": [
+0.362886786
+],
+"over": [
+6.28942299
+],
+"cross": [
+0.00611633062
+]
+},
+"vendor_at_current_limit": {
+"runs": 1,
+"drive_switched_itself_off": 0,
+"cases": [
+"lift 0 kg"
+],
+"amps": 9.28352547,
+"volts": 42.6778221,
+"track": [
+0.0039922893
+],
+"fast": [
+0.386228561
+],
+"over": [
+6.36601019
+],
+"cross": [
+0.00127846003
+]
+},
+"reduced": {
+"track": [
+0.02027
+],
+"fast": [
+0.46979
+],
+"over": [
+6.6728
+],
+"cross": [
+0.010238
+],
+"hours": 3.0,
+"amps": 8.846,
+"volts": 47.9
+}
+}
+}

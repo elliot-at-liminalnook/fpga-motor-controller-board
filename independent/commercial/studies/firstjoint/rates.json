@@ -1,0 +1,193 @@
+{
+ "label": "our simulation: made-up recordings, five runs of 20 s at each gain, job mix. Not a measurement",
+ "command": "studies/firstjoint/rates.sh",
+ "sessions": 539,
+ "wrong": 0,
+ "bounds_95": {
+  "clear boards": {
+   "sessions": 442,
+   "wrong": 0,
+   "wrong_at_most_95": 0.006754758192076924
+  },
+  "quiet board called noisy": {
+   "sessions": 214,
+   "wrong": 0,
+   "wrong_at_most_95": 0.013901222070988156
+  },
+  "noisy board called quiet": {
+   "sessions": 228,
+   "wrong": 0,
+   "wrong_at_most_95": 0.013053234471903465
+  },
+  "clear boards with a disturbance": {
+   "sessions": 300,
+   "wrong": 0,
+   "wrong_at_most_95": 0.009936081944457708
+  },
+  "disturbed quiet board called noisy": {
+   "sessions": 150,
+   "wrong": 0,
+   "wrong_at_most_95": 0.01977343816450844
+  },
+  "one kind of disturbance, 25 sessions": 0.11292814500684323
+ },
+ "middle_size_error": 0.004111012090272236,
+ "worst_size_error": 0.023159377400997536,
+ "cases": {
+  "quiet board": {
+   "sessions": 25,
+   "right": 25,
+   "unclear though the board is clear": 0,
+   "too firm": 0,
+   "WRONG": 0
+  },
+  "noisy board": {
+   "sessions": 25,
+   "right": 25,
+   "unclear though the board is clear": 0,
+   "too firm": 0,
+   "WRONG": 0
+  },
+  "any board": {
+   "sessions": 40,
+   "right": 39,
+   "unclear though the board is clear": 1,
+   "too firm": 0,
+   "WRONG": 0
+  },
+  "near the lower limit": {
+   "sessions": 25,
+   "right": 25,
+   "unclear though the board is clear": 0,
+   "too firm": 0,
+   "WRONG": 0
+  },
+  "near the upper limit": {
+   "sessions": 25,
+   "right": 23,
+   "unclear though the board is clear": 2,
+   "too firm": 0,
+   "WRONG": 0
+  },
+  "only fast noise": {
+   "sessions": 25,
+   "right": 25,
+   "unclear though the board is clear": 0,
+   "too firm": 0,
+   "WRONG": 0
+  },
+  "wander below 10 Hz": {
+   "sessions": 25,
+   "right": 25,
+   "unclear though the board is clear": 0,
+   "too firm": 0,
+   "WRONG": 0
+  },
+  "one phase 2.6 times noisier": {
+   "sessions": 25,
+   "right": 25,
+   "unclear though the board is clear": 0,
+   "too firm": 0,
+   "WRONG": 0
+  },
+  "quiet, plus noise shared by all phases": {
+   "sessions": 25,
+   "right": 25,
+   "unclear though the board is clear": 0,
+   "too firm": 0,
+   "WRONG": 0
+  },
+  "noisy, plus shared noise": {
+   "sessions": 25,
+   "right": 25,
+   "unclear though the board is clear": 0,
+   "too firm": 0,
+   "WRONG": 0
+  },
+  "quiet, plus mains hum": {
+   "sessions": 25,
+   "right": 9,
+   "unclear though the board is clear": 16,
+   "too firm": 0,
+   "WRONG": 0
+  },
+  "noisy, plus mains hum": {
+   "sessions": 25,
+   "right": 14,
+   "unclear though the board is clear": 11,
+   "too firm": 0,
+   "WRONG": 0
+  },
+  "quiet, plus a tone that is not mains": {
+   "sessions": 25,
+   "right": 4,
+   "unclear though the board is clear": 21,
+   "too firm": 0,
+   "WRONG": 0
+  },
+  "noisy, plus such a tone": {
+   "sessions": 25,
+   "right": 16,
+   "unclear though the board is clear": 9,
+   "too firm": 0,
+   "WRONG": 0
+  },
+  "quiet, one amplifier dead, converter alive": {
+   "sessions": 25,
+   "right": 25,
+   "unclear though the board is clear": 0,
+   "too firm": 0,
+   "WRONG": 0
+  },
+  "noisy, one amplifier dead": {
+   "sessions": 25,
+   "right": 3,
+   "unclear though the board is clear": 22,
+   "too firm": 0,
+   "WRONG": 0
+  },
+  "quiet, plus a loose wire": {
+   "sessions": 25,
+   "right": 4,
+   "unclear though the board is clear": 21,
+   "too firm": 0,
+   "WRONG": 0
+  },
+  "noisy, plus a loose wire": {
+   "sessions": 25,
+   "right": 9,
+   "unclear though the board is clear": 16,
+   "too firm": 0,
+   "WRONG": 0
+  },
+  "quiet, warming up": {
+   "sessions": 25,
+   "right": 25,
+   "unclear though the board is clear": 0,
+   "too firm": 0,
+   "WRONG": 0
+  },
+  "noisy, warming up": {
+   "sessions": 25,
+   "right": 21,
+   "unclear though the board is clear": 4,
+   "too firm": 0,
+   "WRONG": 0
+  },
+  "clipped": {
+   "sessions": 12,
+   "right": 12,
+   "unclear though the board is clear": 0,
+   "too firm": 0,
+   "WRONG": 0
+  },
+  "dead channel": {
+   "sessions": 12,
+   "right": 12,
+   "unclear though the board is clear": 0,
+   "too firm": 0,
+   "WRONG": 0
+  }
+ },
+ "misses": []
+}

@@ -1,0 +1,26 @@
+{
+"label": "our simulation",
+"command": "independent/commercial/bin/light python3 -B -m independent.commercial.studies.robotpack.runs clamps",
+"results": {
+"1 ohm": {
+"robot_volts": 40.82,
+"robot_clamp_j": 3.4,
+"bound_volts": 41.2
+},
+"1.5 ohm": {
+"robot_volts": 40.82,
+"robot_clamp_j": 3.4,
+"bound_volts": 44.2
+},
+"3 ohm": {
+"robot_volts": 40.81,
+"robot_clamp_j": 3.5,
+"bound_volts": 52.3
+},
+"10 ohm": {
+"robot_volts": 40.81,
+"robot_clamp_j": 3.5,
+"bound_volts": 52.5
+}
+}
+}

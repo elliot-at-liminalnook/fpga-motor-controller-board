@@ -1,0 +1,105 @@
+# id	url	what
+sdn	https://www.treasury.gov/ofac/downloads/sdn.csv	OFAC SDN list
+sdnalt	https://www.treasury.gov/ofac/downloads/alt.csv	OFAC alternate names
+1260h	https://www.federalregister.gov/documents/full_text/html/2026/06/10/2026-11571.html	DoD section 1260H list June 2026
+el2024	https://www.federalregister.gov/documents/full_text/html/2024/04/11/2024-07760.html	BIS Entity List April 2024
+robot232	https://www.whitehouse.gov/presidential-actions/2026/10/adjusting-imports-of-robotics-industrial-machinery-and-their-parts-and-components-into-the-united-states/	Section 232 robotics proclamation
+crs-china	https://www.everycrsreport.com/reports/IF12990.html	CRS overview of China tariffs
+cube-about	https://www.cubemars.com/about-us	CubeMars about page
+cube-home	https://www.cubemars.com	CubeMars home
+mj-about	https://mjbots.com/pages/about-us	mjbots about
+mj-warranty	https://mjbots.com/pages/warranty	mjbots warranty
+mj-blog	https://blog.mjbots.com/	mjbots blog
+od-about	https://odriverobotics.com/about	ODrive about
+od-terms	https://odriverobotics.com/terms	ODrive terms
+od-legacy	https://docs.odriverobotics.com/v/latest/articles/migration-v3.html	ODrive migration
+od-changelog	https://docs.odriverobotics.com/v/latest/fibre_types/com_odriverobotics_ODrive.html	ODrive API
+tiny-home	https://tinymovr.com/	Tinymovr home
+tiny-repo	https://raw.githubusercontent.com/tinymovr/Tinymovr/main/README.md	Tinymovr readme
+drv8353rs	https://www.ti.com/product/DRV8353	TI DRV8353 product page
+drv8353f	https://www.ti.com/product/DRV8353F	TI DRV8353F
+st-long	https://www.st.com/content/st_com/en/about/quality-and-reliability/product-longevity.html	ST longevity
+ti-long	https://www.ti.com/support-quality/quality-policies-procedures/product-life-cycle.html	TI life cycle
+gowin-prod	https://www.gowinsemi.com/en/product/detail/60/	Gowin GW5A
+gowin-about	https://www.gowinsemi.com/en/about/	Gowin about
+efinix-long	https://www.efinixinc.com/products-trion.html	Efinix Trion
+efinix-about	https://www.efinixinc.com/company.html	Efinix company
+lattice-long	https://www.latticesemi.com/en/Products/FPGAandCPLD/iCE40	Lattice iCE40
+nov-10k	https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&company=novanta&type=10-K	Novanta filings
+maxon-co	https://www.maxongroup.com/en/company	maxon company
+rob-warranty	https://www.robotis.us/warranty/	Robotis warranty
+rs-home	https://www.robstride.com/	RobStride
+dm-home	https://www.damiaokeji.com/	Damiao
+fee-home	https://www.feetechrc.com/	Feetech
+bls-surv	https://www.bls.gov/bdm/us_age_naics_00_table7.txt	BLS establishment survival
+bls-mfg	https://www.bls.gov/bdm/us_age_naics_31_table7.txt	BLS manufacturing survival
+tre-2700	https://home.treasury.gov/news/press-releases/jy2700	Treasury release 2024-10-30
+tre-2785	https://home.treasury.gov/news/press-releases/jy2785	Treasury release 2025-01-15
+tre-2546	https://home.treasury.gov/news/press-releases/jy2546	Treasury release 2024-08-23
+sanrui-ipo	https://pdf.dfcfw.com/pdf/H2_AN202505301681862972_1.PDF	Sanrui prospectus draft
+efinix-pcn	https://www.efinixinc.com/docs/PCN-2605-001-v1.0.pdf	Efinix substrate change notice
+od-eol	https://discourse.odriverobotics.com/t/how-long-will-the-odrives-v3-6-be-sold/9374	ODrive staff on v3.6
+od-comp	https://docs.odriverobotics.com/v/latest/hardware/odrive-comparison.html	ODrive comparison
+od-v36eu	https://eu.odriverobotics.com/shop/odrive-v36	ODrive v3.6 NRND
+mj-100	https://blog.mjbots.com/2026/05/28/moteus-firmware-version-1.0.0/	moteus 1.0.0
+mj-r5	https://blog.mjbots.com/2026/11/09/moteus-r5/	moteus r5
+mj-n1fix	https://blog.mjbots.com/2026/08/20/moteus-n1-gate-drive-strength-fix/	n1 field damage
+rs-kr	https://kr-asia.com/robstride-builds-the-joints-that-keep-chinas-robots-moving-and-a-thriving-industry-around-them	RobStride profile
+trampa-warr	https://trampaboards.com/terms-and-conditions	Trampa terms
+trampa-home	https://trampaboards.com	Trampa home
+tang-wiki	https://wiki.sipeed.com/hardware/en/tang/tang-primer-25k/primer-25k.html	Tang Primer wiki
+ofac-2410	https://ofac.treasury.gov/recent-actions/20241030	OFAC action
+ofac-2501	https://ofac.treasury.gov/recent-actions/20250115	OFAC action
+ofac-2408	https://ofac.treasury.gov/recent-actions/20240823	OFAC action
+ofac-2406	https://ofac.treasury.gov/recent-actions/20240612	OFAC action
+od-tos	https://odriverobotics.com/terms-of-sale	ODrive terms of sale
+bls-ted	https://www.bls.gov/opub/ted/2024/34-7-percent-of-business-establishments-born-in-2013-were-still-operating-in-2023.htm	BLS ten-year survival
+z2data	https://www.z2data.com/insights/components-are-going-eol-without-product-change-notifications-at-alarming-rates	Z2Data parts discontinued
+od-v36	https://shop.odriverobotics.com/products/odrive-v36	ODrive v3.6 now
+nov-10k25	https://s24.q4cdn.com/409314640/files/doc_financials/2025/q4/e6e985a0-6a52-4dd5-96ac-78cc49811449.pdf	Novanta FY2025 10-K
+maxon-25	https://www.maxongroup.com/en/news-and-events/news/new-chair-of-the-board-of-directors-and-stable-fiscal-year-at-maxon-301688	maxon fiscal 2025
+dxl-manual	https://emanual.robotis.com/docs/en/dxl/	Dynamixel manual list with discontinued series
+dxl-xl320	https://www.robotis.us/robotis-blog/dynamixel-xl320-product-modification-/	XL-320 change notice
+trampa-tos	https://trampaboards.com/terms-and-conditions-i-3.html	Trampa terms
+moteus-hw	https://api.github.com/repos/mjbots/moteus/contents/hw	moteus hardware folder
+tiny-hw	https://api.github.com/repos/tinymovr/Tinymovr/contents/	Tinymovr repository root
+bldc-hw	https://api.github.com/repos/vedderb/bldc-hardware	VESC hardware repository
+moteus-api	https://api.github.com/repos/mjbots/moteus	moteus counts
+bldc-api	https://api.github.com/repos/vedderb/bldc	VESC counts
+odrive-api	https://api.github.com/repos/odriverobotics/ODrive	ODrive counts
+tiny-api	https://api.github.com/repos/tinymovr/Tinymovr	Tinymovr counts
+rs-api	https://api.github.com/orgs/RobStride/repos	RobStride repositories
+spark-tang	https://www.sparkfun.com/sipeed-tang-primer-25k.html	Tang Primer retired
+core-tang	https://core-electronics.com.au/sipeed-tang-primer-25k.html	Tang Primer retired
+rs-gitee	https://gitee.com/robstride/rob-stride_release	RobStride firmware notes
+rs-seeed	https://wiki.seeedstudio.com/robstride_control/	RobStride protocol at Seeed
+dm-openelab	https://openelab.io/products/damiao-brushless-servo-dm-j4310	Damiao reseller
+motionlayer	https://motionlayer.company/	Tinymovr new shop
+mj-r411	https://mjbots.com/products/moteus-r4-11	moteus r4.11 today
+vesc-hw	https://vesc-project.com/Hardware	VESC hardware page
+vesc-labs	https://vesc-labs.com/	VESC Labs
+pmsm-ti	https://www.ti.com/product/INA240	TI INA240 status
+g474	https://www.st.com/en/microcontrollers-microprocessors/stm32g474ve.html	STM32G474VE status
+tinyhw	https://tinymovr.readthedocs.io/en/latest/hardware/overview.html	Tinymovr hardware
+max-epos2	https://support.maxongroup.com/hc/en-us/articles/360012871153	maxon support EPOS2
+maxon-ltb	https://support.maxongroup.com/hc/en-us/articles/360012697460	maxon support article
+maxon-plc	https://support.maxongroup.com/hc/en-us/articles/360019696519	maxon support article
+maxon-e2e4	https://support.maxongroup.com/hc/fr/articles/4404658261394	EPOS2 to EPOS4 compatibility
+vesc-hw2	https://vesc-project.com/node/21	VESC hardware
+vesc-hw3	http://vesc-project.com/Hardware	VESC hardware page
+fusion-oct	https://info.fusionww.com/blog/the-greensheet-october-2026	Component market report October 2026
+trend-st	https://www.trendforce.com/news/2026/08/21/news-stmicroelectronics-plans-third-2026-price-hike-for-august-23-power-device-lead-times-reportedly-hit-52-weeks/	ST price and lead time report
+trend-ti	https://www.trendforce.com/news/2026/05/12/news-ti-reportedly-raises-select-power-component-prices-5-15-in-july-de-china-supply-chain-shift-adds-momentum-to-upcycle/	TI price report
+lattice-pol	https://www.latticesemi.com/support/answerdatabase/7/2/724	Lattice last-time-buy policy
+lattice-blog	https://www.latticesemi.com/Blog/2024/06/03/20/14/Product-Longevity-You-Can-Count-On	Lattice longevity table
+ti-csd	https://www.ti.com/product/CSD19532Q5B	transistor status
+ti-mspm	https://www.ti.com/product/MSPM0G3507	watcher processor status
+ti-tmcs	https://www.ti.com/product/TMCS1133	current sensor status
+ti-lmg	https://www.ti.com/product/LMG2100R044	GaN stage status
+ti-ina241	https://www.ti.com/product/INA241A	amplifier status
+ti-tps	https://www.ti.com/product/TPS4811-Q1	cut-off driver status
+lan9252	https://www.microchip.com/en-us/product/lan9252	EtherCAT chip status
+g474com	https://community.st.com/stm32-mcus-products-25/stm32g474vet6-availability-169285	ST forum on G474 supply
+g4long	https://community.st.com/t5/stm32-mcus/how-to-check-stm32-part-numbers-longevity/ta-p/863108	ST longevity rules
+este-g474	https://estore.st.com/en/stm32g474ceu6-cpn.html	STM32G474CEU6 in ST's own shop
+dk-g474	https://www.digikey.com.mx/en/products/detail/stmicroelectronics/STM32G474CEU6/10326774	STM32G474CEU6 stock and lead time, DigiKey Mexico site

@@ -1,0 +1,706 @@
+{
+ "_about": "OUR SIMULATION on synthetic recordings, not measurements. Share of the synthetic sessions that got each verdict. Made by measurement/power.py.",
+ "cut": {
+  "cells": {
+   "at the limit": {
+    "3": {
+     "FAIL": 0.12,
+     "INVALID": 0.0,
+     "PASS": 0.03,
+     "UNCLEAR": 0.85
+    },
+    "6": {
+     "FAIL": 0.02,
+     "INVALID": 0.0,
+     "PASS": 0.0,
+     "UNCLEAR": 0.98
+    }
+   },
+   "bad: 6 W load": {
+    "3": {
+     "FAIL": 1.0,
+     "INVALID": 0.0,
+     "PASS": 0.0,
+     "UNCLEAR": 0.0
+    },
+    "6": {
+     "FAIL": 1.0,
+     "INVALID": 0.0,
+     "PASS": 0.0,
+     "UNCLEAR": 0.0
+    }
+   },
+   "good: 12 W load": {
+    "3": {
+     "FAIL": 0.0,
+     "INVALID": 0.0,
+     "PASS": 1.0,
+     "UNCLEAR": 0.0
+    },
+    "6": {
+     "FAIL": 0.0,
+     "INVALID": 0.0,
+     "PASS": 1.0,
+     "UNCLEAR": 0.0
+    }
+   }
+  },
+  "size_is": "each",
+  "trials_per_cell": 100
+ },
+ "cut, returned energy": {
+  "cells": {
+   "at the limit": {
+    "3": {
+     "FAIL": 0.02,
+     "INVALID": 0.0,
+     "PASS": 0.02,
+     "UNCLEAR": 0.96
+    },
+    "6": {
+     "FAIL": 0.05,
+     "INVALID": 0.0,
+     "PASS": 0.01,
+     "UNCLEAR": 0.94
+    }
+   },
+   "bad: 40% returned": {
+    "3": {
+     "FAIL": 1.0,
+     "INVALID": 0.0,
+     "PASS": 0.0,
+     "UNCLEAR": 0.0
+    },
+    "6": {
+     "FAIL": 1.0,
+     "INVALID": 0.0,
+     "PASS": 0.0,
+     "UNCLEAR": 0.0
+    }
+   },
+   "good: 5% returned": {
+    "3": {
+     "FAIL": 0.0,
+     "INVALID": 0.0,
+     "PASS": 1.0,
+     "UNCLEAR": 0.0
+    },
+    "6": {
+     "FAIL": 0.0,
+     "INVALID": 0.0,
+     "PASS": 1.0,
+     "UNCLEAR": 0.0
+    }
+   }
+  },
+  "size_is": "each",
+  "trials_per_cell": 100
+ },
+ "freeze": {
+  "cells": {
+   "bad: keeps driving": {
+    "10": {
+     "FAIL": 1.0,
+     "INVALID": 0.0,
+     "PASS": 0.0,
+     "UNCLEAR": 0.0
+    },
+    "3": {
+     "FAIL": 1.0,
+     "INVALID": 0.0,
+     "PASS": 0.0,
+     "UNCLEAR": 0.0
+    }
+   },
+   "good: 20 us": {
+    "10": {
+     "FAIL": 0.0,
+     "INVALID": 0.0,
+     "PASS": 1.0,
+     "UNCLEAR": 0.0
+    },
+    "3": {
+     "FAIL": 0.0,
+     "INVALID": 0.0,
+     "PASS": 1.0,
+     "UNCLEAR": 0.0
+    }
+   }
+  },
+  "size_is": "each",
+  "trials_per_cell": 100
+ },
+ "friction": {
+  "cells": {
+   "at the limit": {
+    "3": {
+     "FAIL": 0.07,
+     "INVALID": 0.0,
+     "PASS": 0.01,
+     "UNCLEAR": 0.92
+    },
+    "6": {
+     "FAIL": 0.16,
+     "INVALID": 0.0,
+     "PASS": 0.0,
+     "UNCLEAR": 0.84
+    }
+   },
+   "bad: 0.008 N.m left": {
+    "3": {
+     "FAIL": 1.0,
+     "INVALID": 0.0,
+     "PASS": 0.0,
+     "UNCLEAR": 0.0
+    },
+    "6": {
+     "FAIL": 1.0,
+     "INVALID": 0.0,
+     "PASS": 0.0,
+     "UNCLEAR": 0.0
+    }
+   },
+   "good: 0.10 N.m left": {
+    "3": {
+     "FAIL": 0.0,
+     "INVALID": 0.0,
+     "PASS": 1.0,
+     "UNCLEAR": 0.0
+    },
+    "6": {
+     "FAIL": 0.0,
+     "INVALID": 0.0,
+     "PASS": 1.0,
+     "UNCLEAR": 0.0
+    }
+   }
+  },
+  "size_is": "cycles",
+  "trials_per_cell": 100
+ },
+ "hand": {
+  "band noise from 0.36 A per phase, mA": {
+   "c1": 22.76839915321233,
+   "n1": 27.8854800926934,
+   "x1": 32.19937887599697
+  },
+  "cut: lightest load that stops within the limit, 2.2 mF from 12 V to 5.4 V, W": 8.421600000000002,
+  "cut: run-on at 1, 6 and 12 W, ms": [
+   126.32400000000001,
+   21.054000000000002,
+   10.527000000000001
+  ],
+  "energy room of 2.2 mF up to 30 V, from 12 and 24 V, J": [
+   0.8316,
+   0.3564
+  ],
+  "latency from a touch: most late answers allowed in 200": 3,
+  "latency: hours watched, and longest average gap between stalls that this rules out at 97.5%": [
+   1,
+   0.2710850306818168
+  ],
+  "phase noise at which 29 of 30 signs of a 5 mA step are right 90% of the time, converter steps": {
+   "c1": 5.6191077898314665,
+   "n1": 1.1441494317005094,
+   "x1": 0.9908624735781696
+  },
+  "phase noise that just passes the band limit, converter steps": {
+   "c1": 0.7866362338727313,
+   "n1": 1.601730085280156,
+   "x1": 1.3871389438584303
+  },
+  "touch: chance of a wrong pass exactly on the limit, one look and both looks": [
+   0.01604223981876966,
+   0.03251584377219244
+  ],
+  "touch: chance to pass with 40 when 95% succeed": 0.9519717397457845,
+  "touch: fewest successes that pass, first look of 40 and extension to 80": [
+   36,
+   68
+  ],
+  "touch: gear friction of 0.37 N.m at a 0.3 m arm, N": 1.2333333333333334,
+  "units: share of all units that could still be bad after 1, 2, 5 good ones": [
+   0.95,
+   0.7763932022500211,
+   0.4507197283469412
+  ]
+ },
+ "heat": {
+  "cells": {
+   "at the limit": {
+    "3": {
+     "FAIL": 0.02,
+     "INVALID": 0.0,
+     "PASS": 0.02,
+     "UNCLEAR": 0.96
+    },
+    "4": {
+     "FAIL": 0.07,
+     "INVALID": 0.0,
+     "PASS": 0.02,
+     "UNCLEAR": 0.91
+    }
+   },
+   "bad: ends at 60 C": {
+    "3": {
+     "FAIL": 1.0,
+     "INVALID": 0.0,
+     "PASS": 0.0,
+     "UNCLEAR": 0.0
+    },
+    "4": {
+     "FAIL": 1.0,
+     "INVALID": 0.0,
+     "PASS": 0.0,
+     "UNCLEAR": 0.0
+    }
+   },
+   "good: ends at 45 C": {
+    "3": {
+     "FAIL": 0.0,
+     "INVALID": 0.0,
+     "PASS": 1.0,
+     "UNCLEAR": 0.0
+    },
+    "4": {
+     "FAIL": 0.0,
+     "INVALID": 0.0,
+     "PASS": 1.0,
+     "UNCLEAR": 0.0
+    }
+   }
+  },
+  "size_is": "runs",
+  "trials_per_cell": 100
+ },
+ "latency": {
+  "cells": {
+   "at the limit": {
+    "12": {
+     "FAIL": 0.025,
+     "INVALID": 0.0,
+     "PASS": 0.0,
+     "UNCLEAR": 0.975
+    },
+    "6": {
+     "FAIL": 0.025,
+     "INVALID": 0.0,
+     "PASS": 0.0,
+     "UNCLEAR": 0.975
+    }
+   },
+   "bad: 1.8 s stall once a minute": {
+    "12": {
+     "FAIL": 1.0,
+     "INVALID": 0.0,
+     "PASS": 0.0,
+     "UNCLEAR": 0.0
+    },
+    "6": {
+     "FAIL": 1.0,
+     "INVALID": 0.0,
+     "PASS": 0.0,
+     "UNCLEAR": 0.0
+    }
+   },
+   "bad: 3% late": {
+    "12": {
+     "FAIL": 1.0,
+     "INVALID": 0.0,
+     "PASS": 0.0,
+     "UNCLEAR": 0.0
+    },
+    "6": {
+     "FAIL": 1.0,
+     "INVALID": 0.0,
+     "PASS": 0.0,
+     "UNCLEAR": 0.0
+    }
+   },
+   "good: 0.1% late": {
+    "12": {
+     "FAIL": 0.0,
+     "INVALID": 0.0,
+     "PASS": 1.0,
+     "UNCLEAR": 0.0
+    },
+    "6": {
+     "FAIL": 0.0,
+     "INVALID": 0.0,
+     "PASS": 1.0,
+     "UNCLEAR": 0.0
+    }
+   }
+  },
+  "size_is": "blocks",
+  "trials_per_cell": 40
+ },
+ "latency, from a touch": {
+  "cells": {
+   "at the limit": {
+    "100": {
+     "FAIL": 0.025,
+     "INVALID": 0.0,
+     "PASS": 0.0,
+     "UNCLEAR": 0.975
+    },
+    "200": {
+     "FAIL": 0.0,
+     "INVALID": 0.0,
+     "PASS": 0.0,
+     "UNCLEAR": 1.0
+    }
+   },
+   "bad: 20% too slow": {
+    "100": {
+     "FAIL": 1.0,
+     "INVALID": 0.0,
+     "PASS": 0.0,
+     "UNCLEAR": 0.0
+    },
+    "200": {
+     "FAIL": 1.0,
+     "INVALID": 0.0,
+     "PASS": 0.0,
+     "UNCLEAR": 0.0
+    }
+   },
+   "good: always in time": {
+    "100": {
+     "FAIL": 0.0,
+     "INVALID": 0.0,
+     "PASS": 1.0,
+     "UNCLEAR": 0.0
+    },
+    "200": {
+     "FAIL": 0.0,
+     "INVALID": 0.0,
+     "PASS": 1.0,
+     "UNCLEAR": 0.0
+    }
+   }
+  },
+  "size_is": "touches",
+  "trials_per_cell": 40
+ },
+ "noise": {
+  "cells": {
+   "at the limit": {
+    "10": {
+     "FAIL": 0.1,
+     "INVALID": 0.0,
+     "PASS": 0.0,
+     "UNCLEAR": 0.9
+    },
+    "6": {
+     "FAIL": 0.1,
+     "INVALID": 0.0,
+     "PASS": 0.0,
+     "UNCLEAR": 0.9
+    }
+   },
+   "bad: 0.36 A per phase": {
+    "10": {
+     "FAIL": 1.0,
+     "INVALID": 0.0,
+     "PASS": 0.0,
+     "UNCLEAR": 0.0
+    },
+    "6": {
+     "FAIL": 1.0,
+     "INVALID": 0.0,
+     "PASS": 0.0,
+     "UNCLEAR": 0.0
+    }
+   },
+   "bad: quiet but 15 mA of mains hum": {
+    "10": {
+     "FAIL": 1.0,
+     "INVALID": 0.0,
+     "PASS": 0.0,
+     "UNCLEAR": 0.0
+    },
+    "6": {
+     "FAIL": 1.0,
+     "INVALID": 0.0,
+     "PASS": 0.0,
+     "UNCLEAR": 0.0
+    }
+   },
+   "good: 0.6 converter steps": {
+    "10": {
+     "FAIL": 0.0,
+     "INVALID": 0.0,
+     "PASS": 1.0,
+     "UNCLEAR": 0.0
+    },
+    "6": {
+     "FAIL": 0.0,
+     "INVALID": 0.0,
+     "PASS": 1.0,
+     "UNCLEAR": 0.0
+    }
+   }
+  },
+  "size_is": "enables",
+  "trials_per_cell": 40
+ },
+ "steps": {
+  "cells": {
+   "at the limit": {
+    "1.0": {
+     "FAIL": 0.01,
+     "INVALID": 0.0,
+     "PASS": 0.04,
+     "UNCLEAR": 0.95
+    },
+    "2.0": {
+     "FAIL": 0.01,
+     "INVALID": 0.0,
+     "PASS": 0.06,
+     "UNCLEAR": 0.93
+    }
+   },
+   "bad: drive gives 55%": {
+    "1.0": {
+     "FAIL": 1.0,
+     "INVALID": 0.0,
+     "PASS": 0.0,
+     "UNCLEAR": 0.0
+    },
+    "2.0": {
+     "FAIL": 1.0,
+     "INVALID": 0.0,
+     "PASS": 0.0,
+     "UNCLEAR": 0.0
+    }
+   },
+   "gears hide it": {
+    "1.0": {
+     "FAIL": 0.0,
+     "INVALID": 0.0,
+     "PASS": 1.0,
+     "UNCLEAR": 0.0
+    },
+    "2.0": {
+     "FAIL": 0.0,
+     "INVALID": 0.0,
+     "PASS": 1.0,
+     "UNCLEAR": 0.0
+    }
+   },
+   "good: 50 mA arrives": {
+    "1.0": {
+     "FAIL": 0.0,
+     "INVALID": 0.0,
+     "PASS": 1.0,
+     "UNCLEAR": 0.0
+    },
+    "2.0": {
+     "FAIL": 0.0,
+     "INVALID": 0.0,
+     "PASS": 1.0,
+     "UNCLEAR": 0.0
+    }
+   }
+  },
+  "size_is": "hold",
+  "trials_per_cell": 100
+ },
+ "torque": {
+  "cells": {
+   "at the limit": {
+    "3": {
+     "FAIL": 0.02,
+     "INVALID": 0.0,
+     "PASS": 0.02,
+     "UNCLEAR": 0.96
+    },
+    "5": {
+     "FAIL": 0.02,
+     "INVALID": 0.0,
+     "PASS": 0.01,
+     "UNCLEAR": 0.97
+    },
+    "8": {
+     "FAIL": 0.04,
+     "INVALID": 0.0,
+     "PASS": 0.03,
+     "UNCLEAR": 0.93
+    }
+   },
+   "bad: 10% lost": {
+    "3": {
+     "FAIL": 1.0,
+     "INVALID": 0.0,
+     "PASS": 0.0,
+     "UNCLEAR": 0.0
+    },
+    "5": {
+     "FAIL": 1.0,
+     "INVALID": 0.0,
+     "PASS": 0.0,
+     "UNCLEAR": 0.0
+    },
+    "8": {
+     "FAIL": 1.0,
+     "INVALID": 0.0,
+     "PASS": 0.0,
+     "UNCLEAR": 0.0
+    }
+   },
+   "bad: 10% lost, other curve": {
+    "3": {
+     "FAIL": 1.0,
+     "INVALID": 0.0,
+     "PASS": 0.0,
+     "UNCLEAR": 0.0
+    },
+    "5": {
+     "FAIL": 1.0,
+     "INVALID": 0.0,
+     "PASS": 0.0,
+     "UNCLEAR": 0.0
+    },
+    "8": {
+     "FAIL": 1.0,
+     "INVALID": 0.0,
+     "PASS": 0.0,
+     "UNCLEAR": 0.0
+    }
+   },
+   "good: 1% lost": {
+    "3": {
+     "FAIL": 0.0,
+     "INVALID": 0.0,
+     "PASS": 1.0,
+     "UNCLEAR": 0.0
+    },
+    "5": {
+     "FAIL": 0.0,
+     "INVALID": 0.0,
+     "PASS": 1.0,
+     "UNCLEAR": 0.0
+    },
+    "8": {
+     "FAIL": 0.0,
+     "INVALID": 0.0,
+     "PASS": 1.0,
+     "UNCLEAR": 0.0
+    }
+   }
+  },
+  "size_is": "sweeps",
+  "trials_per_cell": 100
+ },
+ "touch": {
+  "cells": {
+   "at the limit": {
+    "40": {
+     "FAIL": 0.02,
+     "INVALID": 0.0,
+     "PASS": 0.0,
+     "UNCLEAR": 0.98
+    },
+    "80": {
+     "FAIL": 0.04,
+     "INVALID": 0.0,
+     "PASS": 0.0,
+     "UNCLEAR": 0.96
+    }
+   },
+   "bad: 50% succeed": {
+    "40": {
+     "FAIL": 0.84,
+     "INVALID": 0.0,
+     "PASS": 0.0,
+     "UNCLEAR": 0.16
+    },
+    "80": {
+     "FAIL": 0.98,
+     "INVALID": 0.0,
+     "PASS": 0.0,
+     "UNCLEAR": 0.02
+    }
+   },
+   "good: 95% succeed": {
+    "40": {
+     "FAIL": 0.0,
+     "INVALID": 0.0,
+     "PASS": 0.94,
+     "UNCLEAR": 0.06
+    },
+    "80": {
+     "FAIL": 0.0,
+     "INVALID": 0.0,
+     "PASS": 1.0,
+     "UNCLEAR": 0.0
+    }
+   }
+  },
+  "size_is": "trials",
+  "trials_per_cell": 50
+ },
+ "touch, worse on purpose": {
+  "cells": {
+   "at the limit": {
+    "40": {
+     "FAIL": 0.025,
+     "INVALID": 0.0,
+     "PASS": 0.025,
+     "UNCLEAR": 0.95
+    },
+    "80": {
+     "FAIL": 0.025,
+     "INVALID": 0.0,
+     "PASS": 0.025,
+     "UNCLEAR": 0.95
+    }
+   },
+   "clear effect, 15 mN": {
+    "40": {
+     "FAIL": 1.0,
+     "INVALID": 0.0,
+     "PASS": 0.0,
+     "UNCLEAR": 0.0
+    },
+    "80": {
+     "FAIL": 1.0,
+     "INVALID": 0.0,
+     "PASS": 0.0,
+     "UNCLEAR": 0.0
+    }
+   },
+   "no effect": {
+    "40": {
+     "FAIL": 0.0,
+     "INVALID": 0.0,
+     "PASS": 1.0,
+     "UNCLEAR": 0.0
+    },
+    "80": {
+     "FAIL": 0.0,
+     "INVALID": 0.0,
+     "PASS": 1.0,
+     "UNCLEAR": 0.0
+    }
+   },
+   "shakes by 0.1 N": {
+    "40": {
+     "FAIL": 1.0,
+     "INVALID": 0.0,
+     "PASS": 0.0,
+     "UNCLEAR": 0.0
+    },
+    "80": {
+     "FAIL": 1.0,
+     "INVALID": 0.0,
+     "PASS": 0.0,
+     "UNCLEAR": 0.0
+    }
+   }
+  },
+  "size_is": "trials",
+  "trials_per_cell": 40
+ }
+}

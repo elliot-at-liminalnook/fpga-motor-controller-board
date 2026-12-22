@@ -1,0 +1,22 @@
+file	sha256	read	url	used for
+rsspec.pdf	8f638f53eb04002ac69fc3f6b163f982c4e38cbfb70e0aa2a5d215703fc4d7ce	2026-12-21	https://raw.githubusercontent.com/RobStride/Product_Information/main/%E7%81%B5%E8%B6%B3%E6%97%B6%E4%BB%A3RS%E7%B3%BB%E5%88%97%E4%BA%A7%E5%93%81%E8%A7%84%E6%A0%BC%E4%BB%8B%E7%BB%8D%282026.12.08%29.pdf	RobStride RS series ratings, locked and turning overload, torque-speed points, inertia
+rs04.html	c4605aac3acf6328e7c40e156ca67869b396e73f0cf31a006dabd6e08022bdeb	2026-12-21	https://www.seeedstudio.com/Robostride-04-Actuator-p-6775.html	RobStride 04 price
+rs03.html	41b4d4707c42a0c3275e0b1665ae5e8038427df35e1fb2685ef8b7aab3a5a848	2026-12-21	https://www.seeedstudio.com/Robostride-03-Actuator-p-6774.html	RobStride 03 price
+RS03_manual.pdf	53fca37a717b0717d059e7227b53d7d6d2ab9a32fea790ce0c1896527347a1ff	2026-12-21	https://github.com/RobStride/Product_Information (Product Literature/CAN2.0/RS03)	1.414 heat factor, p. 11, against turning and locked ratings on the same pages
+RS04_manual.pdf	6782bf105cf4cc945142e65356bd7a21a9fc007b008ec3616307956030d72b31	2026-12-21	https://github.com/RobStride/Product_Information (Product Literature/CAN2.0/RS04)	plate size, 25 C air, 145 C winding limit, turning and locked ratings, pp. 9 to 11
+actubench.md	dcbc2d1f72666a09fa269f1e8c85364740111c409ce8fc580f3bf1a4ba8bc79c	2026-12-21	https://raw.githubusercontent.com/orribbie/ActuBench/main/README.md	RobStride 03 inertia 0.0735 kg m2 and friction, one amateur bench
+bello162.json	a2c1a22417adcaf6e1969ceeb0e89ca20f0e8e75f4beb6d4f8f66a7a8fba4cb1	2026-12-21	https://api.github.com/repos/MotomindKR/bello-stack/issues/162	RobStride 03 inertia 0.0629 kg m2, RS00 and RS06 values
+damiao2025.pdf	c99c4ad41a9635833f80444cc9e4fc0e007a64940e123d00286a98048b65eed3	2026-12-21	https://www.worldrobotconference.com (2025-06-30 Damiao selection guide)	Damiao J10010L and J8009P ratings, pp. 18 and 20
+ak109.html	0a008c84c219a5cb21b7e0777b4a8d6cf3d18e73cefb08181709d0804a4852bf	2026-12-21	https://www.cubemars.com/goods-1148-AK10-9+V20.html	CubeMars AK10-9 ratings and price
+ak809paper.pdf	4adc54f17572fe6a39bed146ad08e13059d851d69e63b2234b76837a54d116bb	2026-12-21	https://arxiv.org/pdf/2110.01562	AK80-9 friction, stiffness and reflected inertia
+urs.pdf	a3b37e729cebd8d20fd238cdade54556f730d564deb7052a7d528490a2daad0f	2026-12-21	https://arxiv.org/pdf/2202.12365	T-Motor U8 rotor inertia
+compact95.json	a7b035ac18b8106cd31a5b8e9206793d8417761a90e1451fa3c8363a30288b58	2026-12-21	https://api.github.com/repos/singhaman1750/COMPAct/pulls/95	U8 rotor inertia, second quote
+mjlab_g1.py	30805e420c1dd03518ee582465fbce9cf097f4dc2eb0c1c2fce55c0332040c07	2026-12-21	https://raw.githubusercontent.com/mujocolab/mjlab/main/src/mjlab/asset_zoo/robots/unitree_g1/g1_constants.py	Unitree G1 gear ratios and rotor inertias
+odmotors.html	f2408707a968065fb2536b3401fbd08a15c74a98ac3e47e8a00fad32db0f2f1a	2026-12-21	https://docs.odriverobotics.com/v/latest/hardware/odrive-motors.html	ODrive motor tables
+s1ds.html	4e5c9f1471a2e36477e346b07ac45fef8bc4c6a32adafa1d7aa314ff694e2601	2026-12-21	https://docs.odriverobotics.com/v/latest/hardware/s1-datasheet.html	ODrive S1: 40 A on a plate at 25 C, 78 % maximum modulation
+prods.html	34e34a8da9a94d2e786e3038c3bfe941c83d7ad372b93062b6ca82bce1fc7fef	2026-12-21	https://docs.odriverobotics.com/v/latest/hardware/pro-datasheet.html	ODrive Pro: 99 % maximum modulation, 100 A for 3 s
+u15.html	86c855ede0c1eec77c495db446359202368d8fdaee841f237511349421b416a1	2026-12-21	https://store.tmotor.com/goods-731-U15_KV80.html	U15II KV80 resistance, mass, size, 180 s current, price
+u13.html	313995598c7743acadc564c0cad9f4252a0c22dfe42cbdee81bb4486f2fbcf6d	2026-12-21	https://www.ligpower.com/product/U13-v2-KV130-Power-Type-UAV-Motor.html	U13II KV130 resistance, mass, size, 180 s current, price
+vesc300.html	e5ea50a541dc14daa7476b64bed5cd3cdd55335f187a8b41b70c7169e2ddc483	2026-12-21	https://trampaboards.com/the-most-powerful-vesc-yet-a-vesc-with-300a-75v-perfect-for-electric-vehicles-electric-boats-electric-hydrofoils-industrial-applications-p-25831.html	VESC 75/300 voltage, 300 A claim, price
+not saved		2026-12-21	https://aifitlab.com	Damiao prices, search result text only: the shop refused our request
+not saved		2026-12-21	https://shop.odriverobotics.com/products/m8325s	M8325s diameter 92 mm, search result text only

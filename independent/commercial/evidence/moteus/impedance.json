@@ -1,0 +1,146 @@
+{
+ "c1 tool default filter kp 1.0": {
+  "asked_kp": 1.0,
+  "static_kp": 0.9914977781901342,
+  "asked_zeta": 0.3,
+  "zeta_seen": 0.309043417602728,
+  "natural_hz": 21.26797387362059,
+  "fault": 0
+ },
+ "c1 tool default filter kp 5.0": {
+  "asked_kp": 5.0,
+  "static_kp": 5.006343719299717,
+  "asked_zeta": 0.3,
+  "zeta_seen": 0.318222726937268,
+  "natural_hz": 47.55663532510516,
+  "fault": 0
+ },
+ "c1 tool default filter kp 20.0": {
+  "asked_kp": 20.0,
+  "static_kp": 19.92264537187634,
+  "asked_zeta": 0.3,
+  "zeta_seen": 0.29686226149185446,
+  "natural_hz": 95.11327065021032,
+  "fault": 0
+ },
+ "c1 widest filter kp 1.0": {
+  "asked_kp": 1.0,
+  "static_kp": 0.9914852549854055,
+  "asked_zeta": 0.3,
+  "zeta_seen": 0.30434128376334424,
+  "natural_hz": 21.26797387362059,
+  "fault": 0
+ },
+ "c1 widest filter kp 5.0": {
+  "asked_kp": 5.0,
+  "static_kp": 5.011487998647641,
+  "asked_zeta": 0.3,
+  "zeta_seen": 0.3132095890078111,
+  "natural_hz": 47.55663532510516,
+  "fault": 0
+ },
+ "c1 widest filter kp 20.0": {
+  "asked_kp": 20.0,
+  "static_kp": 20.020338236919798,
+  "asked_zeta": 0.3,
+  "zeta_seen": 0.33069273091224577,
+  "natural_hz": 95.11327065021032,
+  "fault": 0
+ },
+ "n1 tool default filter kp 1.0": {
+  "asked_kp": 1.0,
+  "static_kp": 0.9952389574484098,
+  "asked_zeta": 0.3,
+  "zeta_seen": 0.3114913158147534,
+  "natural_hz": 21.26797387362059,
+  "fault": 0
+ },
+ "n1 tool default filter kp 5.0": {
+  "asked_kp": 5.0,
+  "static_kp": 5.002431068754597,
+  "asked_zeta": 0.3,
+  "zeta_seen": 0.3152857420861496,
+  "natural_hz": 47.55663532510516,
+  "fault": 0
+ },
+ "n1 tool default filter kp 20.0": {
+  "asked_kp": 20.0,
+  "static_kp": 19.79129948181831,
+  "asked_zeta": 0.3,
+  "zeta_seen": 0.21688529014560182,
+  "natural_hz": 95.11327065021032,
+  "fault": 0
+ },
+ "n1 widest filter kp 1.0": {
+  "asked_kp": 1.0,
+  "static_kp": 0.9952297237522055,
+  "asked_zeta": 0.3,
+  "zeta_seen": 0.3055060427383067,
+  "natural_hz": 21.26797387362059,
+  "fault": 0
+ },
+ "n1 widest filter kp 5.0": {
+  "asked_kp": 5.0,
+  "static_kp": 5.010875697173863,
+  "asked_zeta": 0.3,
+  "zeta_seen": 0.3179172650705302,
+  "natural_hz": 47.55663532510516,
+  "fault": 0
+ },
+ "n1 widest filter kp 20.0": {
+  "asked_kp": 20.0,
+  "static_kp": 19.995187286810577,
+  "asked_zeta": 0.3,
+  "zeta_seen": 0.34716902933454985,
+  "natural_hz": 95.11327065021032,
+  "fault": 0
+ },
+ "x1 tool default filter kp 1.0": {
+  "asked_kp": 1.0,
+  "static_kp": 0.9949138063974872,
+  "asked_zeta": 0.3,
+  "zeta_seen": 0.3131889969411175,
+  "natural_hz": 21.26797387362059,
+  "fault": 0
+ },
+ "x1 tool default filter kp 5.0": {
+  "asked_kp": 5.0,
+  "static_kp": 4.9649195733123745,
+  "asked_zeta": 0.3,
+  "zeta_seen": 0.3009141026293255,
+  "natural_hz": 47.55663532510516,
+  "fault": 0
+ },
+ "x1 tool default filter kp 20.0": {
+  "asked_kp": 20.0,
+  "static_kp": 19.93861085919667,
+  "asked_zeta": 0.3,
+  "zeta_seen": 0.14662070569962363,
+  "natural_hz": 95.11327065021032,
+  "fault": 0
+ },
+ "x1 widest filter kp 1.0": {
+  "asked_kp": 1.0,
+  "static_kp": 0.9951934888410767,
+  "asked_zeta": 0.3,
+  "zeta_seen": 0.3074512846007872,
+  "natural_hz": 21.26797387362059,
+  "fault": 0
+ },
+ "x1 widest filter kp 5.0": {
+  "asked_kp": 5.0,
+  "static_kp": 5.008747263611663,
+  "asked_zeta": 0.3,
+  "zeta_seen": 0.3231076734133297,
+  "natural_hz": 47.55663532510516,
+  "fault": 0
+ },
+ "x1 widest filter kp 20.0": {
+  "asked_kp": 20.0,
+  "static_kp": 19.964885343122972,
+  "asked_zeta": 0.3,
+  "zeta_seen": 0.34103900829222844,
+  "natural_hz": 95.11327065021032,
+  "fault": 0
+ }
+}

@@ -1,0 +1,293 @@
+{
+ "label": "code executed on our simulation; locked shaft, 100 mA asked, mA of real q-axis current, 3 seeds",
+ "rows": [
+  {
+   "option": "moteus c1 as in TASKS.md",
+   "bandwidth_hz": 1100,
+   "noise": "none",
+   "mean": 87.32874507977037,
+   "rms": 1.6210931502531307,
+   "below100": 0.131316210345901
+  },
+  {
+   "option": "moteus c1 as in TASKS.md",
+   "bandwidth_hz": 1100,
+   "noise": "low cycle",
+   "mean": 102.4955004633232,
+   "rms": 9.250658499369443,
+   "below100": 2.1343116969240046
+  },
+  {
+   "option": "moteus c1 as in TASKS.md",
+   "bandwidth_hz": 1100,
+   "noise": "middle conversion",
+   "mean": 102.62676072840276,
+   "rms": 13.59700214150866,
+   "below100": 3.336174607673548
+  },
+  {
+   "option": "moteus c1 as in TASKS.md",
+   "bandwidth_hz": 1100,
+   "noise": "middle cycle",
+   "mean": 103.15073694943163,
+   "rms": 13.609266168890846,
+   "below100": 3.0924215117837286
+  },
+  {
+   "option": "moteus c1 as in TASKS.md",
+   "bandwidth_hz": 1100,
+   "noise": "high conversion",
+   "mean": 108.79978108139831,
+   "rms": 27.955094338034126,
+   "below100": 7.148465776356587
+  },
+  {
+   "option": "moteus c1 as in TASKS.md",
+   "bandwidth_hz": 1100,
+   "noise": "high cycle",
+   "mean": 107.57141002303791,
+   "rms": 27.87335105419755,
+   "below100": 6.687869151117101
+  },
+  {
+   "option": "c1, quiet settings only",
+   "bandwidth_hz": 200,
+   "noise": "none",
+   "mean": 93.90638369689547,
+   "rms": 0.5135583216644476,
+   "below100": 0.040630219957754274
+  },
+  {
+   "option": "c1, quiet settings only",
+   "bandwidth_hz": 200,
+   "noise": "low cycle",
+   "mean": 101.24877454089761,
+   "rms": 2.5639014595180316,
+   "below100": 1.4079439806730585
+  },
+  {
+   "option": "c1, quiet settings only",
+   "bandwidth_hz": 200,
+   "noise": "middle conversion",
+   "mean": 100.44462980290332,
+   "rms": 3.419692504986942,
+   "below100": 2.141758763779607
+  },
+  {
+   "option": "c1, quiet settings only",
+   "bandwidth_hz": 200,
+   "noise": "middle cycle",
+   "mean": 100.69692789560625,
+   "rms": 3.347547565526388,
+   "below100": 1.9723308042819367
+  },
+  {
+   "option": "c1, quiet settings only",
+   "bandwidth_hz": 200,
+   "noise": "high conversion",
+   "mean": 104.07814637174818,
+   "rms": 6.930197176533301,
+   "below100": 4.531341971054993
+  },
+  {
+   "option": "c1, quiet settings only",
+   "bandwidth_hz": 200,
+   "noise": "high cycle",
+   "mean": 102.64907956434206,
+   "rms": 6.696936526655119,
+   "below100": 4.285893027670288
+  },
+  {
+   "option": "c1, quiet settings + 16 averaged",
+   "bandwidth_hz": 200,
+   "noise": "none",
+   "mean": 93.92135762769041,
+   "rms": 0.4615726203673902,
+   "below100": 0.06077017929948175
+  },
+  {
+   "option": "c1, quiet settings + 16 averaged",
+   "bandwidth_hz": 200,
+   "noise": "low cycle",
+   "mean": 100.63029524400547,
+   "rms": 0.9249381633874972,
+   "below100": 0.5515934716235413
+  },
+  {
+   "option": "c1, quiet settings + 16 averaged",
+   "bandwidth_hz": 200,
+   "noise": "middle conversion",
+   "mean": 100.53053076789301,
+   "rms": 1.5204543017198562,
+   "below100": 1.1643290289289272
+  },
+  {
+   "option": "c1, quiet settings + 16 averaged",
+   "bandwidth_hz": 200,
+   "noise": "middle cycle",
+   "mean": 99.86775596861867,
+   "rms": 2.3919596760426325,
+   "below100": 1.454172286089563
+  },
+  {
+   "option": "c1, quiet settings + 16 averaged",
+   "bandwidth_hz": 200,
+   "noise": "high conversion",
+   "mean": 99.95406464352624,
+   "rms": 3.8200593406204066,
+   "below100": 3.2629043886802185
+  },
+  {
+   "option": "c1, quiet settings + 16 averaged",
+   "bandwidth_hz": 200,
+   "noise": "high cycle",
+   "mean": 99.46911361105477,
+   "rms": 6.351746007394758,
+   "below100": 4.201495653721135
+  },
+  {
+   "option": "c1, quiet settings + 16 averaged",
+   "bandwidth_hz": 1100,
+   "noise": "none",
+   "mean": 94.38729678643328,
+   "rms": 0.8670921615082127,
+   "below100": 0.10337925558871723
+  },
+  {
+   "option": "c1, quiet settings + 16 averaged",
+   "bandwidth_hz": 1100,
+   "noise": "low cycle",
+   "mean": 100.62827339127803,
+   "rms": 2.0277319932310363,
+   "below100": 0.5424274359862472
+  },
+  {
+   "option": "c1, quiet settings + 16 averaged",
+   "bandwidth_hz": 1100,
+   "noise": "middle conversion",
+   "mean": 100.5321540089778,
+   "rms": 2.668878433575761,
+   "below100": 1.1774378794885199
+  },
+  {
+   "option": "c1, quiet settings + 16 averaged",
+   "bandwidth_hz": 1100,
+   "noise": "middle cycle",
+   "mean": 99.85714256949848,
+   "rms": 5.468914900719329,
+   "below100": 1.4903894148081278
+  },
+  {
+   "option": "c1, quiet settings + 16 averaged",
+   "bandwidth_hz": 1100,
+   "noise": "high conversion",
+   "mean": 99.93967767495732,
+   "rms": 5.64926066195614,
+   "below100": 3.314192017632038
+  },
+  {
+   "option": "c1, quiet settings + 16 averaged",
+   "bandwidth_hz": 1100,
+   "noise": "high cycle",
+   "mean": 99.45933423580115,
+   "rms": 13.74061906731277,
+   "below100": 4.318505511568698
+  },
+  {
+   "option": "Revision E",
+   "bandwidth_hz": 1100,
+   "noise": "none",
+   "mean": 99.59114843892723,
+   "rms": 0.600279860950394,
+   "below100": 0.0224111720435141
+  },
+  {
+   "option": "Revision E",
+   "bandwidth_hz": 1100,
+   "noise": "low cycle",
+   "mean": 100.00029020186848,
+   "rms": 0.5608727369116505,
+   "below100": 0.15129993065830222
+  },
+  {
+   "option": "Revision E",
+   "bandwidth_hz": 1100,
+   "noise": "middle conversion",
+   "mean": 99.5355137036537,
+   "rms": 0.8661500183409583,
+   "below100": 0.4582948249816597
+  },
+  {
+   "option": "Revision E",
+   "bandwidth_hz": 1100,
+   "noise": "middle cycle",
+   "mean": 100.0470065404982,
+   "rms": 2.0166724518502135,
+   "below100": 0.5532184236291453
+  },
+  {
+   "option": "Revision E",
+   "bandwidth_hz": 1100,
+   "noise": "high conversion",
+   "mean": 99.09136884141266,
+   "rms": 2.043725985419525,
+   "below100": 1.2591484296946325
+  },
+  {
+   "option": "Revision E",
+   "bandwidth_hz": 1100,
+   "noise": "high cycle",
+   "mean": 100.36845858106601,
+   "rms": 5.1875216089848655,
+   "below100": 1.5243039908849367
+  },
+  {
+   "option": "Revision E",
+   "bandwidth_hz": 200,
+   "noise": "none",
+   "mean": 99.35823985157357,
+   "rms": 0.21077877838745684,
+   "below100": 0.003975476683603032
+  },
+  {
+   "option": "Revision E",
+   "bandwidth_hz": 200,
+   "noise": "low cycle",
+   "mean": 100.00041507812522,
+   "rms": 0.2852818731773636,
+   "below100": 0.14959319932961057
+  },
+  {
+   "option": "Revision E",
+   "bandwidth_hz": 200,
+   "noise": "middle conversion",
+   "mean": 99.53723584566198,
+   "rms": 0.5506235943310193,
+   "below100": 0.45363296767838335
+  },
+  {
+   "option": "Revision E",
+   "bandwidth_hz": 200,
+   "noise": "middle cycle",
+   "mean": 100.0482589106032,
+   "rms": 0.8434951343192605,
+   "below100": 0.5386286356097599
+  },
+  {
+   "option": "Revision E",
+   "bandwidth_hz": 200,
+   "noise": "high conversion",
+   "mean": 99.09034332528692,
+   "rms": 1.452075459779722,
+   "below100": 1.2431151709023571
+  },
+  {
+   "option": "Revision E",
+   "bandwidth_hz": 200,
+   "noise": "high cycle",
+   "mean": 100.37052258817904,
+   "rms": 2.2594053211902545,
+   "below100": 1.496713451831053
+  }
+ ]
+}

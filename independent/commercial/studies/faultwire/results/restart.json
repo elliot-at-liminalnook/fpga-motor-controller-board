@@ -1,0 +1,7 @@
+{"command": "python3 -B studies/faultwire/study.py restart",
+"images": {"wire": "12f36e4e4a349fae9b3850961ba9c9903d6292d2217c8c1afd54d407397c69eb"},
+"rows": [
+{"image": "wire", "pwm_arg": 30000, "kind": "restart", "board": "moteus-c1", "before": [10, 0], "reset_us": 236.20588235294116, "cause": "WWDG", "first_reply_after_reset_us": 14740.235294, "after_1_5_s_of_commands": [1, 63], "gate_on_events": 0, "after_stop": [0, 0], "after_new_command": [10, 0], "poles": "14", "resets": 1},
+{"image": "wire", "pwm_arg": 0, "kind": "restart", "board": "moteus-n1", "before": [10, 0], "reset_us": 280.29999999999995, "cause": "WWDG", "first_reply_after_reset_us": 17677.411765, "after_1_5_s_of_commands": [1, 63], "gate_on_events": 0, "after_stop": [0, 0], "after_new_command": [10, 0], "poles": "14", "resets": 1},
+{"image": "wire", "pwm_arg": 0, "kind": "restart", "board": "moteus-x1", "before": [10, 0], "reset_us": 220.2294117647059, "cause": "WWDG", "first_reply_after_reset_us": 14679.823529, "after_1_5_s_of_commands": [1, 63], "gate_on_events": 0, "after_stop": [0, 0], "after_new_command": [10, 0], "poles": "14", "resets": 1}
+]}

@@ -1,0 +1,2 @@
+Adds back the voltage which each half bridge loses while both of its transistors are off. Off
+until ext_deadtime.time_ns is set.

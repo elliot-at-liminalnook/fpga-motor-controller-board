@@ -1,0 +1,10168 @@
+{
+ "label": "vendor code executed (moteus x1) on our simulated joint",
+ "law": {
+  "on": 1,
+  "motor_enc": 0,
+  "quiet": 0.0008,
+  "wait": 0.15,
+  "rate": 4.0,
+  "slip": 0.002,
+  "floor": 1.0,
+  "margin": 0.08,
+  "shove": 0.006,
+  "ret": 0.005
+ },
+ "arrive": {
+  "8:1 | fast lift | as is": {
+   "joint_nm": 15.86717534521272,
+   "load_nm": 17.28,
+   "s": -0.5306185566414281,
+   "first_s": -0.32144455661950055,
+   "iq_a": 24.105371589057118,
+   "heat_w": 23.620470129804755,
+   "first_iq_a": 24.96761921849902,
+   "sag_mrad": 2.533284933022406,
+   "low_mrad": 2.563492593754435,
+   "end_speed_mrad_s": 0.15312696247129612,
+   "code": 0,
+   "ease_t": null,
+   "back_t": null,
+   "state": 0,
+   "backs": 0,
+   "fulls": 0
+  },
+  "8:1 | slow lift | as is": {
+   "joint_nm": 19.59194568606856,
+   "load_nm": 17.28,
+   "s": 0.868303988621843,
+   "first_s": 0.8963930604529958,
+   "iq_a": 29.90313118345765,
+   "heat_w": 36.34914133179546,
+   "first_iq_a": 30.020429021848408,
+   "sag_mrad": -0.6842062872314258,
+   "low_mrad": -0.04255972636679761,
+   "end_speed_mrad_s": 0.25249203161862577,
+   "code": 0,
+   "ease_t": null,
+   "back_t": null,
+   "state": 0,
+   "backs": 0,
+   "fulls": 0
+  },
+  "8:1 | fast lowering | as is": {
+   "joint_nm": 18.799089711955357,
+   "load_nm": 17.28,
+   "s": 0.5705288250989335,
+   "first_s": 0.4872846648547246,
+   "iq_a": 28.66201335702702,
+   "heat_w": 33.39443494544851,
+   "first_iq_a": 28.316093871198724,
+   "sag_mrad": -1.3035059733739196,
+   "low_mrad": 0.25944310552783456,
+   "end_speed_mrad_s": 0.07141238047776297,
+   "code": 0,
+   "ease_t": null,
+   "back_t": null,
+   "state": 0,
+   "backs": 0,
+   "fulls": 0
+  },
+  "8:1 | slow lowering | as is": {
+   "joint_nm": 14.961160172144995,
+   "load_nm": 17.28,
+   "s": -0.8708932409764158,
+   "first_s": -0.9219338383582737,
+   "iq_a": 22.706757541193046,
+   "heat_w": 20.959066419215436,
+   "first_iq_a": 22.49730935371206,
+   "sag_mrad": 1.1765931804803564,
+   "low_mrad": 1.2357117571774046,
+   "end_speed_mrad_s": 0.6395763419115862,
+   "code": 0,
+   "ease_t": null,
+   "back_t": null,
+   "state": 0,
+   "backs": 0,
+   "fulls": 0
+  },
+  "8:1 | fast lift | eased": {
+   "joint_nm": 17.123679766743045,
+   "load_nm": 17.28,
+   "s": -0.05870963269475645,
+   "first_s": -0.32144455661950055,
+   "iq_a": 26.05215142517953,
+   "heat_w": 27.58975331547109,
+   "first_iq_a": 24.96761921849902,
+   "sag_mrad": 1.999351651798431,
+   "low_mrad": 2.264586203482799,
+   "end_speed_mrad_s": 0.13748002031144396,
+   "code": 0,
+   "ease_t": 0.734,
+   "back_t": 1.075067,
+   "state": 2,
+   "backs": 1,
+   "fulls": 0
+  },
+  "8:1 | slow lift | eased": {
+   "joint_nm": 17.11400079406145,
+   "load_nm": 17.28,
+   "s": -0.06234479187510992,
+   "first_s": 0.8963930604529958,
+   "iq_a": 26.037149303581707,
+   "heat_w": 27.558011549375202,
+   "first_iq_a": 30.020429021848408,
+   "sag_mrad": 0.05601762922524678,
+   "low_mrad": 0.05902712748784289,
+   "end_speed_mrad_s": 0.018076261437192456,
+   "code": 0,
+   "ease_t": 1.8,
+   "back_t": 2.466,
+   "state": 2,
+   "backs": 1,
+   "fulls": 0
+  },
+  "8:1 | fast lowering | eased": {
+   "joint_nm": 17.117815358153056,
+   "load_nm": 17.28,
+   "s": -0.0609121452365865,
+   "first_s": 0.4872846648547246,
+   "iq_a": 26.043063432891426,
+   "heat_w": 27.57051136323189,
+   "first_iq_a": 28.316093871198724,
+   "sag_mrad": -0.7680992584055968,
+   "low_mrad": 0.25944310552783456,
+   "end_speed_mrad_s": 0.06576423063660483,
+   "code": 0,
+   "ease_t": 0.725,
+   "back_t": 1.177067,
+   "state": 2,
+   "backs": 1,
+   "fulls": 0
+  },
+  "8:1 | slow lowering | eased": {
+   "joint_nm": 17.11555639716094,
+   "load_nm": 17.28,
+   "s": -0.06176054961365062,
+   "first_s": -0.9219338383582737,
+   "iq_a": 26.039546924122142,
+   "heat_w": 27.563086935024916,
+   "first_iq_a": 22.49730935371206,
+   "sag_mrad": 0.026676675391357207,
+   "low_mrad": 0.10039475476275594,
+   "end_speed_mrad_s": 0.02784080787192109,
+   "code": 0,
+   "ease_t": 1.8,
+   "back_t": 2.391067,
+   "state": 2,
+   "backs": 1,
+   "fulls": 0
+  },
+  "12:1 | fast lift | as is": {
+   "joint_nm": 15.059069102277173,
+   "load_nm": 17.28,
+   "s": -0.834121306813882,
+   "first_s": -0.9312116711196933,
+   "iq_a": 15.17194046623852,
+   "heat_w": 9.35721155997036,
+   "first_iq_a": 14.909722804137985,
+   "sag_mrad": 1.0048533581350494,
+   "low_mrad": 1.0593613956152437,
+   "end_speed_mrad_s": 0.4750666343738153,
+   "code": 0,
+   "ease_t": null,
+   "back_t": null,
+   "state": 0,
+   "backs": 0,
+   "fulls": 0
+  },
+  "12:1 | slow lift | as is": {
+   "joint_nm": 19.50276238107092,
+   "load_nm": 17.28,
+   "s": 0.8348091622015857,
+   "first_s": 0.9256955695206938,
+   "iq_a": 19.695423656933375,
+   "heat_w": 15.7685676549212,
+   "first_iq_a": 19.94274095892993,
+   "sag_mrad": -0.9188450539908688,
+   "low_mrad": -0.04753946434055134,
+   "end_speed_mrad_s": 0.32453422681837985,
+   "code": 0,
+   "ease_t": null,
+   "back_t": null,
+   "state": 0,
+   "backs": 0,
+   "fulls": 0
+  },
+  "12:1 | fast lowering | as is": {
+   "joint_nm": 18.412588220252537,
+   "load_nm": 17.28,
+   "s": 0.4253693653087961,
+   "first_s": 0.4643144843260517,
+   "iq_a": 18.582630136903035,
+   "heat_w": 14.037040959628001,
+   "first_iq_a": 18.688392123483826,
+   "sag_mrad": -0.3381677366161018,
+   "low_mrad": 0.5713787354535427,
+   "end_speed_mrad_s": 0.017127949546116385,
+   "code": 0,
+   "ease_t": null,
+   "back_t": null,
+   "state": 0,
+   "backs": 0,
+   "fulls": 0
+  },
+  "12:1 | slow lowering | as is": {
+   "joint_nm": 15.037268178429935,
+   "load_nm": 17.28,
+   "s": -0.8423091415222256,
+   "first_s": -0.9421783859665626,
+   "iq_a": 15.149822720537705,
+   "heat_w": 9.329896965595022,
+   "first_iq_a": 14.880112360965192,
+   "sag_mrad": 0.9783560748259923,
+   "low_mrad": 1.002683779037561,
+   "end_speed_mrad_s": 0.21206454888641366,
+   "code": 0,
+   "ease_t": null,
+   "back_t": null,
+   "state": 0,
+   "backs": 0,
+   "fulls": 0
+  },
+  "12:1 | fast lift | eased": {
+   "joint_nm": 17.212877007677598,
+   "load_nm": 17.28,
+   "s": -0.025209572315206968,
+   "first_s": -0.9312116711196933,
+   "iq_a": 17.360413543288438,
+   "heat_w": 12.251289589353625,
+   "first_iq_a": 14.909722804137985,
+   "sag_mrad": 0.12033216033158212,
+   "low_mrad": 0.19689062591310424,
+   "end_speed_mrad_s": 0.012569464397481881,
+   "code": 0,
+   "ease_t": 0.66,
+   "back_t": 1.272,
+   "state": 2,
+   "backs": 1,
+   "fulls": 0
+  },
+  "12:1 | slow lift | eased": {
+   "joint_nm": 17.21719592969464,
+   "load_nm": 17.28,
+   "s": -0.02358750254231311,
+   "first_s": 0.9256955695206938,
+   "iq_a": 17.36480402589665,
+   "heat_w": 12.257490209732264,
+   "first_iq_a": 19.94274095892993,
+   "sag_mrad": 0.0034343965846783675,
+   "low_mrad": 0.004095304969808922,
+   "end_speed_mrad_s": 0.006281779168338142,
+   "code": 0,
+   "ease_t": 1.8,
+   "back_t": 2.449067,
+   "state": 2,
+   "backs": 1,
+   "fulls": 0
+  },
+  "12:1 | fast lowering | eased": {
+   "joint_nm": 17.22530302433568,
+   "load_nm": 17.28,
+   "s": -0.02054269804912416,
+   "first_s": 0.4643144843260517,
+   "iq_a": 17.373052772597006,
+   "heat_w": 12.269118477436118,
+   "first_iq_a": 18.688392123483826,
+   "sag_mrad": -0.02544540939619644,
+   "low_mrad": 0.5713787354535427,
+   "end_speed_mrad_s": 0.03042705735303975,
+   "code": 0,
+   "ease_t": 0.64,
+   "back_t": 0.965867,
+   "state": 2,
+   "backs": 1,
+   "fulls": 0
+  },
+  "12:1 | slow lowering | eased": {
+   "joint_nm": 17.208795785989594,
+   "load_nm": 17.28,
+   "s": -0.026742368302369666,
+   "first_s": -0.9421783859665626,
+   "iq_a": 17.35625294527365,
+   "heat_w": 12.245407393322598,
+   "first_iq_a": 14.880112360965192,
+   "sag_mrad": 0.018086137923534196,
+   "low_mrad": 0.08719358164577251,
+   "end_speed_mrad_s": 0.009664676573650161,
+   "code": 0,
+   "ease_t": 1.8,
+   "back_t": 2.422,
+   "state": 2,
+   "backs": 1,
+   "fulls": 0
+  },
+  "14:1 | fast lift | as is": {
+   "joint_nm": 16.369764907169547,
+   "load_nm": 17.28,
+   "s": -0.3418595715508604,
+   "first_s": -0.41054655582645055,
+   "iq_a": 14.129918581614145,
+   "heat_w": 8.115976472528734,
+   "first_iq_a": 13.971130351795953,
+   "sag_mrad": 0.4789655291468353,
+   "low_mrad": 0.8242965578276751,
+   "end_speed_mrad_s": 0.11888439669072103,
+   "code": 0,
+   "ease_t": null,
+   "back_t": null,
+   "state": 0,
+   "backs": 0,
+   "fulls": 0
+  },
+  "14:1 | slow lift | as is": {
+   "joint_nm": 19.46149968538125,
+   "load_nm": 17.28,
+   "s": 0.8193120147276948,
+   "first_s": 0.9426695825369197,
+   "iq_a": 16.81960219525804,
+   "heat_w": 11.499893728275422,
+   "first_iq_a": 17.10595952941198,
+   "sag_mrad": -0.8780238959397169,
+   "low_mrad": -0.037443811316206776,
+   "end_speed_mrad_s": 0.15267411935767478,
+   "code": 0,
+   "ease_t": null,
+   "back_t": null,
+   "state": 0,
+   "backs": 0,
+   "fulls": 0
+  },
+  "14:1 | fast lowering | as is": {
+   "joint_nm": 17.075922978441348,
+   "load_nm": 17.28,
+   "s": -0.0766457849218651,
+   "first_s": -0.07697427722674088,
+   "iq_a": 14.74337272188642,
+   "heat_w": 8.83601927773003,
+   "first_iq_a": 14.74262132786402,
+   "sag_mrad": 0.1260420141018237,
+   "low_mrad": 0.8520911830858235,
+   "end_speed_mrad_s": 0.08030782429994861,
+   "code": 0,
+   "ease_t": null,
+   "back_t": null,
+   "state": 0,
+   "backs": 0,
+   "fulls": 0
+  },
+  "14:1 | slow lowering | as is": {
+   "joint_nm": 15.090409274860452,
+   "load_nm": 17.28,
+   "s": -0.8223507894431069,
+   "first_s": -0.940268341870241,
+   "iq_a": 13.01972246367195,
+   "heat_w": 6.890759205262869,
+   "first_iq_a": 12.747494641307135,
+   "sag_mrad": 0.862493943579068,
+   "low_mrad": 0.907098790336569,
+   "end_speed_mrad_s": 0.36944878003917075,
+   "code": 0,
+   "ease_t": null,
+   "back_t": null,
+   "state": 0,
+   "backs": 0,
+   "fulls": 0
+  },
+  "14:1 | fast lift | eased": {
+   "joint_nm": 17.236616955129335,
+   "load_nm": 17.28,
+   "s": -0.016293493020511404,
+   "first_s": -0.41054655582645055,
+   "iq_a": 14.883039729906681,
+   "heat_w": 9.004177596312937,
+   "first_iq_a": 13.971130351795953,
+   "sag_mrad": 0.31427121916005607,
+   "low_mrad": 0.8242965578276751,
+   "end_speed_mrad_s": 0.07562920569326771,
+   "code": 0,
+   "ease_t": 0.839867,
+   "back_t": 1.076,
+   "state": 2,
+   "backs": 1,
+   "fulls": 0
+  },
+  "14:1 | slow lift | eased": {
+   "joint_nm": 17.238691589706335,
+   "load_nm": 17.28,
+   "s": -0.01551431663717492,
+   "first_s": 0.9426695825369197,
+   "iq_a": 14.884844266139677,
+   "heat_w": 9.00639337383802,
+   "first_iq_a": 17.10595952941198,
+   "sag_mrad": -0.03316119181140387,
+   "low_mrad": -0.030624653723498874,
+   "end_speed_mrad_s": 0.002031322643605102,
+   "code": 0,
+   "ease_t": 1.8,
+   "back_t": 2.449067,
+   "state": 2,
+   "backs": 1,
+   "fulls": 0
+  },
+  "14:1 | fast lowering | eased": {
+   "joint_nm": 17.246353757344423,
+   "load_nm": 17.28,
+   "s": -0.012636614638494038,
+   "first_s": -0.07697427722674088,
+   "iq_a": 14.891503161563927,
+   "heat_w": 9.014449033855177,
+   "first_iq_a": 14.74262132786402,
+   "sag_mrad": 0.06909743224703391,
+   "low_mrad": 0.8520911830858235,
+   "end_speed_mrad_s": 0.09343527356766144,
+   "code": 0,
+   "ease_t": 0.7976,
+   "back_t": 0.846933,
+   "state": 2,
+   "backs": 1,
+   "fulls": 0
+  },
+  "14:1 | slow lowering | eased": {
+   "joint_nm": 17.237860576194333,
+   "load_nm": 17.28,
+   "s": -0.015826422735262805,
+   "first_s": -0.940268341870241,
+   "iq_a": 14.884119777610453,
+   "heat_w": 9.005514117671215,
+   "first_iq_a": 12.747494641307135,
+   "sag_mrad": 0.005107837876439092,
+   "low_mrad": 0.05247496889237979,
+   "end_speed_mrad_s": 0.002721169454893157,
+   "code": 0,
+   "ease_t": 1.8,
+   "back_t": 2.427067,
+   "state": 2,
+   "backs": 1,
+   "fulls": 0
+  }
+ },
+ "tune": {
+  "floor 1.0 | slip 0.001 | rate 4.0": {
+   "good": 18,
+   "of": 18,
+   "worst_s": 1.2182454778031144,
+   "mean_nm": 17.214109873258607,
+   "worst_nm": 18.918432241221126,
+   "worst_sag": 0.4392457759219148,
+   "worst_low": 0.5054066546054115,
+   "fastest": 0.09495522663184015
+  },
+  "floor 1.0 | slip 0.001 | rate 12.0": {
+   "good": 18,
+   "of": 18,
+   "worst_s": 1.1888621807433306,
+   "mean_nm": 17.214037736870164,
+   "worst_nm": 18.912564578502934,
+   "worst_sag": 0.41771707006987846,
+   "worst_low": 0.5054066546054115,
+   "fastest": 0.1074806229976603
+  },
+  "floor 1.0 | slip 0.002 | rate 4.0": {
+   "good": 18,
+   "of": 18,
+   "worst_s": 1.2182454778031144,
+   "mean_nm": 17.214109873258607,
+   "worst_nm": 18.918432241221126,
+   "worst_sag": 0.4392457759219148,
+   "worst_low": 0.5054066546054115,
+   "fastest": 0.09495522663184015
+  },
+  "floor 1.0 | slip 0.002 | rate 12.0": {
+   "good": 18,
+   "of": 18,
+   "worst_s": 1.1888621807433306,
+   "mean_nm": 17.214037736870164,
+   "worst_nm": 18.912564578502934,
+   "worst_sag": 0.41771707006987846,
+   "worst_low": 0.5054066546054115,
+   "fastest": 0.1074806229976603
+  },
+  "floor 0.9 | slip 0.001 | rate 4.0": {
+   "good": 18,
+   "of": 18,
+   "worst_s": -0.0426633924308122,
+   "mean_nm": 15.830343683391915,
+   "worst_nm": 17.0726516477108,
+   "worst_sag": 1.6402408795770373,
+   "worst_low": 1.646629197351146,
+   "fastest": 0.12334611701465793
+  },
+  "floor 0.9 | slip 0.001 | rate 12.0": {
+   "good": 18,
+   "of": 18,
+   "worst_s": -0.04452637838494439,
+   "mean_nm": 15.749552433336163,
+   "worst_nm": 17.056755750966683,
+   "worst_sag": 3.454412740315105,
+   "worst_low": 3.484332429057435,
+   "fastest": 0.374603676152267
+  },
+  "floor 0.9 | slip 0.002 | rate 4.0": {
+   "good": 18,
+   "of": 18,
+   "worst_s": -0.0426633924308122,
+   "mean_nm": 15.806667598386506,
+   "worst_nm": 17.052808953140897,
+   "worst_sag": 3.7447476144880643,
+   "worst_low": 3.776668087872581,
+   "fastest": 0.2717028219840765
+  },
+  "floor 0.9 | slip 0.002 | rate 12.0": {
+   "good": 18,
+   "of": 18,
+   "worst_s": -0.04452637838494439,
+   "mean_nm": 15.731837324116036,
+   "worst_nm": 17.056755750966683,
+   "worst_sag": 4.887798284428646,
+   "worst_low": 4.903215388415205,
+   "fastest": 0.6445945781205756
+  },
+  "floor 0.0 | slip 0.001 | rate 4.0": {
+   "good": 13,
+   "of": 18,
+   "worst_s": -0.15574881573713764,
+   "mean_nm": 13.280355398936912,
+   "worst_nm": 17.0726516477108,
+   "worst_sag": 1.72760688654372,
+   "worst_low": 1.7417298177718754,
+   "fastest": 1.3688289138833267
+  },
+  "floor 0.0 | slip 0.001 | rate 12.0": {
+   "good": 13,
+   "of": 18,
+   "worst_s": -0.33056965199176414,
+   "mean_nm": 12.683371794635336,
+   "worst_nm": 16.839912720151982,
+   "worst_sag": 13.580279629896719,
+   "worst_low": 17.342543789717446,
+   "fastest": 49.143300344348916
+  },
+  "floor 0.0 | slip 0.002 | rate 4.0": {
+   "good": 9,
+   "of": 18,
+   "worst_s": -0.19199051302758746,
+   "mean_nm": 14.472866645068953,
+   "worst_nm": 17.024403086835566,
+   "worst_sag": 11.468799516646477,
+   "worst_low": 15.792004273761595,
+   "fastest": 2.9855700464815644
+  },
+  "floor 0.0 | slip 0.002 | rate 12.0": {
+   "good": 10,
+   "of": 18,
+   "worst_s": 0.47816621373355195,
+   "mean_nm": 14.30821830285996,
+   "worst_nm": 18.553165077612558,
+   "worst_sag": 11.516273336241834,
+   "worst_low": 15.657124026154602,
+   "fastest": 4.018197284169345
+  }
+ },
+ "push": {
+  "-5 N.m | as is": {
+   "joint_nm": 19.07246923786312,
+   "load_nm": 17.28,
+   "s": 0.6732027478401361,
+   "first_s": 0.9256955695206938,
+   "iq_a": 19.255951966678,
+   "heat_w": 15.072727625342514,
+   "first_iq_a": 19.94274095892993,
+   "sag_mrad": -2.384625774730087,
+   "low_mrad": 5.9513761036913415,
+   "end_speed_mrad_s": 0.30889814403601823,
+   "code": 0,
+   "ease_t": null,
+   "back_t": null,
+   "state": 0,
+   "backs": 0,
+   "fulls": 0
+  },
+  "-5 N.m | eased": {
+   "joint_nm": 17.93480310057303,
+   "load_nm": 17.28,
+   "s": 0.24592625484915984,
+   "first_s": 0.9256955695206938,
+   "iq_a": 18.095634303067953,
+   "heat_w": 13.313133452711014,
+   "first_iq_a": 19.94274095892993,
+   "sag_mrad": -1.5606200688521588,
+   "low_mrad": 8.554815369104073,
+   "end_speed_mrad_s": 0.08326099740849956,
+   "code": 0,
+   "ease_t": 1.8,
+   "back_t": 2.449067,
+   "state": 1,
+   "backs": 1,
+   "fulls": 1
+  },
+  "-10 N.m | as is": {
+   "joint_nm": 19.425169008864863,
+   "load_nm": 17.28,
+   "s": 0.8056671996619259,
+   "first_s": 0.9256955695206938,
+   "iq_a": 19.616150824825844,
+   "heat_w": 15.641920574715334,
+   "first_iq_a": 19.94274095892993,
+   "sag_mrad": -1.1790258670622,
+   "low_mrad": 19.452729478781738,
+   "end_speed_mrad_s": 0.4185632138470707,
+   "code": 0,
+   "ease_t": null,
+   "back_t": null,
+   "state": 0,
+   "backs": 0,
+   "fulls": 0
+  },
+  "-10 N.m | eased": {
+   "joint_nm": 18.237721302142912,
+   "load_nm": 17.28,
+   "s": 0.35969410166071475,
+   "first_s": 0.9256955695206938,
+   "iq_a": 18.404376946417234,
+   "heat_w": 13.771310108634275,
+   "first_iq_a": 19.94274095892993,
+   "sag_mrad": -0.8633331851688464,
+   "low_mrad": 20.52171384628332,
+   "end_speed_mrad_s": 0.08001082928345248,
+   "code": 0,
+   "ease_t": 1.8,
+   "back_t": 2.449067,
+   "state": 1,
+   "backs": 1,
+   "fulls": 1
+  },
+  "+5 N.m | as is": {
+   "joint_nm": 15.505303522281373,
+   "load_nm": 17.28,
+   "s": -0.6665277819811742,
+   "first_s": 0.9256955695206938,
+   "iq_a": 15.624787587122173,
+   "heat_w": 9.924121261233097,
+   "first_iq_a": 19.94274095892993,
+   "sag_mrad": -14.713283619998352,
+   "low_mrad": -0.04753946434055134,
+   "end_speed_mrad_s": 0.3380579851773516,
+   "code": 0,
+   "ease_t": null,
+   "back_t": null,
+   "state": 0,
+   "backs": 0,
+   "fulls": 0
+  },
+  "+5 N.m | eased": {
+   "joint_nm": 16.634184816156733,
+   "load_nm": 17.28,
+   "s": -0.2425506375096694,
+   "first_s": 0.9256955695206938,
+   "iq_a": 16.771747849375487,
+   "heat_w": 11.436679427792615,
+   "first_iq_a": 19.94274095892993,
+   "sag_mrad": -14.774749859379321,
+   "low_mrad": 0.004384528267009635,
+   "end_speed_mrad_s": 0.36310904884566936,
+   "code": 0,
+   "ease_t": 1.8,
+   "back_t": 2.449067,
+   "state": 1,
+   "backs": 1,
+   "fulls": 1
+  }
+ },
+ "motor": {
+  "friction x1 | 243 N.m/rad | joint angle": {
+   "joint_nm": 15.416255740245454,
+   "load_nm": 17.28,
+   "s": -0.6999717096589045,
+   "first_s": 0.9193209806946677,
+   "iq_a": 15.53449403969998,
+   "heat_w": 9.81542881568616,
+   "first_iq_a": 19.92539106892461,
+   "sag_mrad": 1.9945962531554562,
+   "low_mrad": 2.3424746604359115,
+   "end_speed_mrad_s": 0.7005219946691317,
+   "code": 0,
+   "ease_t": 1.8,
+   "back_t": 3.284,
+   "state": 2,
+   "backs": 1,
+   "fulls": 0
+  },
+  "friction x1 | 243 N.m/rad | motor angle": {
+   "joint_nm": 15.329101109107949,
+   "load_nm": 17.28,
+   "s": -0.7327046212924164,
+   "first_s": 0.9193209806946677,
+   "iq_a": 15.446067363181998,
+   "heat_w": 9.705928976687037,
+   "first_iq_a": 19.92539106892461,
+   "sag_mrad": 2.180695946693456,
+   "low_mrad": 2.5813416210207496,
+   "end_speed_mrad_s": 0.8447806534848143,
+   "code": 0,
+   "ease_t": 1.8,
+   "back_t": 3.301067,
+   "state": 2,
+   "backs": 1,
+   "fulls": 0
+  },
+  "friction x1 | 1614 N.m/rad | joint angle": {
+   "joint_nm": 15.347952775428098,
+   "load_nm": 17.28,
+   "s": -0.7256244475856591,
+   "first_s": 0.9256955695206938,
+   "iq_a": 15.465202018250167,
+   "heat_w": 9.730187310532658,
+   "first_iq_a": 19.94274095892993,
+   "sag_mrad": 1.9705152437829998,
+   "low_mrad": 2.157876505043066,
+   "end_speed_mrad_s": 2.2850243921530966,
+   "code": 0,
+   "ease_t": 1.8,
+   "back_t": 3.300067,
+   "state": 2,
+   "backs": 1,
+   "fulls": 0
+  },
+  "friction x1 | 1614 N.m/rad | motor angle": {
+   "joint_nm": 15.350285587087086,
+   "load_nm": 17.28,
+   "s": -0.7247483069044967,
+   "first_s": 0.9256955695206938,
+   "iq_a": 15.467573973726397,
+   "heat_w": 9.733478115503432,
+   "first_iq_a": 19.94274095892993,
+   "sag_mrad": 1.9878384669054228,
+   "low_mrad": 2.1912494829298135,
+   "end_speed_mrad_s": 2.481943207254314,
+   "code": 0,
+   "ease_t": 1.8,
+   "back_t": 3.301067,
+   "state": 2,
+   "backs": 1,
+   "fulls": 0
+  },
+  "friction x2 | 243 N.m/rad | joint angle": {
+   "joint_nm": 16.303886260481555,
+   "load_nm": 17.28,
+   "s": -0.18330090072611596,
+   "first_s": 0.9563279819320475,
+   "iq_a": 16.435969385819348,
+   "heat_w": 10.983368019489284,
+   "first_iq_a": 22.63574843661274,
+   "sag_mrad": 0.20075878401204506,
+   "low_mrad": 0.40636724657905354,
+   "end_speed_mrad_s": 0.1475745950749195,
+   "code": 0,
+   "ease_t": 1.8,
+   "back_t": -1.0,
+   "state": 1,
+   "backs": 0,
+   "fulls": 0
+  },
+  "friction x2 | 243 N.m/rad | motor angle": {
+   "joint_nm": 16.303886260481555,
+   "load_nm": 17.28,
+   "s": -0.18330090072611596,
+   "first_s": 0.9563279819320475,
+   "iq_a": 16.435969385819348,
+   "heat_w": 10.983368019489284,
+   "first_iq_a": 22.63574843661274,
+   "sag_mrad": 0.20075878401204506,
+   "low_mrad": 0.40636724657905354,
+   "end_speed_mrad_s": 0.1475745950749195,
+   "code": 0,
+   "ease_t": 1.8,
+   "back_t": -1.0,
+   "state": 1,
+   "backs": 0,
+   "fulls": 0
+  },
+  "friction x2 | 1614 N.m/rad | joint angle": {
+   "joint_nm": 16.294662293245356,
+   "load_nm": 17.28,
+   "s": -0.18503303647445363,
+   "first_s": 0.9570731944703916,
+   "iq_a": 16.426595395663583,
+   "heat_w": 10.970875660220408,
+   "first_iq_a": 22.639823495550967,
+   "sag_mrad": -0.052762759879199095,
+   "low_mrad": -0.03750437942440232,
+   "end_speed_mrad_s": 0.1604335983274929,
+   "code": 0,
+   "ease_t": 1.8,
+   "back_t": -1.0,
+   "state": 1,
+   "backs": 0,
+   "fulls": 0
+  },
+  "friction x2 | 1614 N.m/rad | motor angle": {
+   "joint_nm": 16.294662293245356,
+   "load_nm": 17.28,
+   "s": -0.18503303647445363,
+   "first_s": 0.9570731944703916,
+   "iq_a": 16.426595395663583,
+   "heat_w": 10.970875660220408,
+   "first_iq_a": 22.639823495550967,
+   "sag_mrad": -0.052762759879199095,
+   "low_mrad": -0.03750437942440232,
+   "end_speed_mrad_s": 0.1604335983274929,
+   "code": 0,
+   "ease_t": 1.8,
+   "back_t": -1.0,
+   "state": 1,
+   "backs": 0,
+   "fulls": 0
+  }
+ },
+ "long": {
+  "friction x1": {
+   "joint_nm": 17.249953938625424,
+   "load_nm": 17.28,
+   "s": -0.011284484359269787,
+   "first_s": 0.9256955695206938,
+   "iq_a": 17.398150419122373,
+   "heat_w": 12.304628526773456,
+   "first_iq_a": 19.94274095892993,
+   "sag_mrad": 0.10330102807476482,
+   "low_mrad": 0.10612838661328006,
+   "end_speed_mrad_s": 0.0051623866736745395,
+   "code": 0,
+   "ease_t": 1.8,
+   "back_t": 2.449067,
+   "state": 2,
+   "backs": 1,
+   "fulls": 0
+  },
+  "friction x2": {
+   "joint_nm": 17.2352960543974,
+   "load_nm": 17.28,
+   "s": -0.008394793724562151,
+   "first_s": 0.9570731944703916,
+   "iq_a": 17.383232539829695,
+   "heat_w": 12.283506058030413,
+   "first_iq_a": 22.639823495550967,
+   "sag_mrad": 0.002664193375023771,
+   "low_mrad": 0.004936357019147408,
+   "end_speed_mrad_s": 0.004647752141912415,
+   "code": 0,
+   "ease_t": 1.8,
+   "back_t": 3.114,
+   "state": 2,
+   "backs": 1,
+   "fulls": 0
+  }
+ },
+ "check": {
+  "as is": {
+   "units": 48,
+   "errors": 0,
+   "within_12_percent": 37,
+   "motor_over_load_worst": 1.426798330537375,
+   "motor_over_load_mean": 0.9811540457591473,
+   "good": 0,
+   "s_median": -0.21137424346738934,
+   "s_worst": 1.343735185800481,
+   "sag_worst": 9.302310300992712,
+   "codes": 0,
+   "falls": 0,
+   "rows": [
+    {
+     "way": "ratio 10.0 | friction 1.146 | sticky 1.323 | stiff 290.0 | load 12.15 | guess 1.037",
+     "arrival": "fast lift",
+     "joint_nm": 11.9931706092666,
+     "s": -0.06666462803690813,
+     "first_s": 0.8167408173905389,
+     "sag_mrad": -16.197909334464743,
+     "low_mrad": -7.681772747510807,
+     "end_speed_mrad_s": 0.1700571859187493,
+     "state": 0,
+     "backs": 0,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 14.0 | friction 0.67 | sticky 1.001 | stiff 3768.0 | load 13.95 | guess 0.912",
+     "arrival": "slow lift",
+     "joint_nm": 15.668210038803908,
+     "s": 1.131343728389387,
+     "first_s": 1.1717295852335197,
+     "sag_mrad": -0.1622291577993984,
+     "low_mrad": 0.009527848550128226,
+     "end_speed_mrad_s": 0.07962356854912259,
+     "state": 0,
+     "backs": 0,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 15.0 | friction 0.471 | sticky 1.471 | stiff 555.0 | load 14.6 | guess 0.99",
+     "arrival": "fast lowering",
+     "joint_nm": 14.433561325438113,
+     "s": -0.1507543618929282,
+     "first_s": 0.2396979592034064,
+     "sag_mrad": -2.21310462797053,
+     "low_mrad": 0.482548943371075,
+     "end_speed_mrad_s": 0.010712398224575894,
+     "state": 0,
+     "backs": 0,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 14.0 | friction 0.843 | sticky 1.12 | stiff 735.0 | load 21.59 | guess 0.929",
+     "arrival": "slow lowering",
+     "joint_nm": 18.54806467284285,
+     "s": -1.13655169705644,
+     "first_s": -1.1636793311411413,
+     "sag_mrad": 0.2522290338411448,
+     "low_mrad": 0.4570463164119687,
+     "end_speed_mrad_s": 0.049343023211053855,
+     "state": 0,
+     "backs": 0,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 10.0 | friction 0.592 | sticky 1.443 | stiff 244.0 | load 18.99 | guess 0.987",
+     "arrival": "fast lift",
+     "joint_nm": 18.541738982042308,
+     "s": -0.2642126342426757,
+     "first_s": 2.486481234401306,
+     "sag_mrad": -35.2586879513137,
+     "low_mrad": -15.340406686609631,
+     "end_speed_mrad_s": 0.4301994973112864,
+     "state": 0,
+     "backs": 0,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 12.0 | friction 0.469 | sticky 1.435 | stiff 948.0 | load 8.17 | guess 1.03",
+     "arrival": "slow lift",
+     "joint_nm": 9.129801853069416,
+     "s": 1.2954848743539042,
+     "first_s": 1.373993878660735,
+     "sag_mrad": -0.03806427517216715,
+     "low_mrad": 0.5804526323529569,
+     "end_speed_mrad_s": 0.05285038480063122,
+     "state": 0,
+     "backs": 0,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 15.0 | friction 0.402 | sticky 1.216 | stiff 1037.0 | load 15.96 | guess 1.041",
+     "arrival": "fast lowering",
+     "joint_nm": 15.95026338703158,
+     "s": -0.009666160883089584,
+     "first_s": -0.0785247915371431,
+     "sag_mrad": 0.6666835801087956,
+     "low_mrad": 1.8026134158708462,
+     "end_speed_mrad_s": 0.004170361468960831,
+     "state": 0,
+     "backs": 0,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 10.0 | friction 2.018 | sticky 1.596 | stiff 738.0 | load 23.0 | guess 0.99",
+     "arrival": "slow lowering",
+     "joint_nm": 15.696671786733852,
+     "s": -1.0827411147179524,
+     "first_s": -1.0887439763919888,
+     "sag_mrad": -0.327728421294915,
+     "low_mrad": 0.2840401968875472,
+     "end_speed_mrad_s": 0.052628689995186106,
+     "state": 0,
+     "backs": 0,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 10.0 | friction 1.74 | sticky 1.571 | stiff 513.0 | load 14.59 | guess 1.087",
+     "arrival": "fast lift",
+     "joint_nm": 11.911949333192364,
+     "s": -0.6569410162779349,
+     "first_s": -0.6673690791808787,
+     "sag_mrad": 1.8856395078793442,
+     "low_mrad": 5.453019014008298,
+     "end_speed_mrad_s": 0.04606132851022423,
+     "state": 0,
+     "backs": 0,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 15.0 | friction 0.516 | sticky 1.273 | stiff 991.0 | load 21.51 | guess 0.98",
+     "arrival": "slow lift",
+     "joint_nm": 23.401099530442828,
+     "s": 1.1578018072693113,
+     "first_s": 1.2016687605251493,
+     "sag_mrad": -0.09999123708792634,
+     "low_mrad": 0.3559095164347159,
+     "end_speed_mrad_s": 0.03498680640090698,
+     "state": 0,
+     "backs": 0,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 14.0 | friction 0.878 | sticky 1.221 | stiff 2937.0 | load 11.14 | guess 0.904",
+     "arrival": "fast lowering",
+     "joint_nm": 11.654417790443343,
+     "s": 0.3031423652094938,
+     "first_s": 0.32728627363320956,
+     "sag_mrad": -0.1370525205113271,
+     "low_mrad": 0.4247965108012952,
+     "end_speed_mrad_s": 0.002637369980333983,
+     "state": 0,
+     "backs": 0,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 10.0 | friction 0.775 | sticky 1.513 | stiff 1937.0 | load 7.05 | guess 0.934",
+     "arrival": "slow lowering",
+     "joint_nm": 5.638526206517608,
+     "s": -1.259014038379239,
+     "first_s": -1.3108840904890948,
+     "sag_mrad": 0.2755886848986311,
+     "low_mrad": 0.32817795044093323,
+     "end_speed_mrad_s": 0.021043766005403593,
+     "state": 0,
+     "backs": 0,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 12.0 | friction 1.103 | sticky 1.398 | stiff 973.0 | load 21.7 | guess 1.006",
+     "arrival": "fast lift",
+     "joint_nm": 19.217504431022583,
+     "s": -0.7059839776496029,
+     "first_s": -0.7179134865292522,
+     "sag_mrad": -0.3222709864896256,
+     "low_mrad": 0.6195605700141105,
+     "end_speed_mrad_s": 0.05669125395402933,
+     "state": 0,
+     "backs": 0,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 10.0 | friction 1.143 | sticky 1.201 | stiff 1107.0 | load 17.73 | guess 0.938",
+     "arrival": "slow lift",
+     "joint_nm": 21.065428867545748,
+     "s": 1.0743882542500702,
+     "first_s": 1.0940768458325558,
+     "sag_mrad": -0.6018014591074872,
+     "low_mrad": 0.14006483257222868,
+     "end_speed_mrad_s": 0.05190151019841917,
+     "state": 0,
+     "backs": 0,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 10.0 | friction 1.649 | sticky 1.032 | stiff 854.0 | load 15.99 | guess 1.003",
+     "arrival": "fast lowering",
+     "joint_nm": 17.063768187538773,
+     "s": 0.2595042063076567,
+     "first_s": 0.259610754089805,
+     "sag_mrad": 0.26221186334884905,
+     "low_mrad": 2.567410411899118,
+     "end_speed_mrad_s": 0.005404252290949484,
+     "state": 0,
+     "backs": 0,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 10.0 | friction 1.896 | sticky 1.056 | stiff 1146.0 | load 17.49 | guess 0.911",
+     "arrival": "slow lowering",
+     "joint_nm": 11.958166359611633,
+     "s": -1.085606203130903,
+     "first_s": -1.0950105627700346,
+     "sag_mrad": 0.5546313623545629,
+     "low_mrad": 0.8906728155322341,
+     "end_speed_mrad_s": 0.04016895267021472,
+     "state": 0,
+     "backs": 0,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 14.0 | friction 0.899 | sticky 1.044 | stiff 380.0 | load 8.29 | guess 0.942",
+     "arrival": "fast lift",
+     "joint_nm": 7.727820854749622,
+     "s": -0.39231481320617206,
+     "first_s": -0.8216012642074806,
+     "sag_mrad": 3.9862905700864815,
+     "low_mrad": 10.354866484121317,
+     "end_speed_mrad_s": 0.010766176890745442,
+     "state": 0,
+     "backs": 0,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 10.0 | friction 0.913 | sticky 1.533 | stiff 324.0 | load 21.7 | guess 1.053",
+     "arrival": "slow lift",
+     "joint_nm": 24.914305137014892,
+     "s": 1.1043282958693286,
+     "first_s": 1.1167178328473264,
+     "sag_mrad": -0.527263622559837,
+     "low_mrad": 0.8188901463648257,
+     "end_speed_mrad_s": 0.04759292277804522,
+     "state": 0,
+     "backs": 0,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 12.0 | friction 0.554 | sticky 1.019 | stiff 1648.0 | load 23.75 | guess 0.998",
+     "arrival": "fast lowering",
+     "joint_nm": 25.450847368486222,
+     "s": 0.8946411887899325,
+     "first_s": 0.9419938190030095,
+     "sag_mrad": -0.4621776113862275,
+     "low_mrad": 0.2464640443742283,
+     "end_speed_mrad_s": 0.0677535109262861,
+     "state": 0,
+     "backs": 0,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 15.0 | friction 0.455 | sticky 1.218 | stiff 1040.0 | load 10.93 | guess 1.053",
+     "arrival": "slow lowering",
+     "joint_nm": 9.788320618248052,
+     "s": -1.3152357499997407,
+     "first_s": -1.3958696320695294,
+     "sag_mrad": 0.11131484393067659,
+     "low_mrad": 0.11700652826962532,
+     "end_speed_mrad_s": 0.02756323257300038,
+     "state": 0,
+     "backs": 0,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 12.0 | friction 1.018 | sticky 1.362 | stiff 4540.0 | load 17.13 | guess 0.982",
+     "arrival": "fast lift",
+     "joint_nm": 14.147921636249315,
+     "s": -1.1076014320821566,
+     "first_s": -1.1361273140058756,
+     "sag_mrad": 0.3293120161464991,
+     "low_mrad": 0.33183498152911106,
+     "end_speed_mrad_s": 0.024892001061163176,
+     "state": 0,
+     "backs": 0,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 14.0 | friction 0.517 | sticky 1.272 | stiff 1045.0 | load 7.61 | guess 1.065",
+     "arrival": "slow lift",
+     "joint_nm": 8.661195172281497,
+     "s": 1.343735185800481,
+     "first_s": 1.4182932999381783,
+     "sag_mrad": -0.04949029066481092,
+     "low_mrad": 0.41602007613061875,
+     "end_speed_mrad_s": 0.028302682225171023,
+     "state": 0,
+     "backs": 0,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 14.0 | friction 1.263 | sticky 1.088 | stiff 599.0 | load 9.91 | guess 0.968",
+     "arrival": "fast lowering",
+     "joint_nm": 9.255594301504399,
+     "s": -0.29002237592074676,
+     "first_s": -0.3173668065784609,
+     "sag_mrad": -1.9237366373803244,
+     "low_mrad": 1.9484935514506585,
+     "end_speed_mrad_s": 0.02313909784319957,
+     "state": 0,
+     "backs": 0,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 14.0 | friction 1.355 | sticky 1.449 | stiff 424.0 | load 15.3 | guess 0.901",
+     "arrival": "slow lowering",
+     "joint_nm": 11.380812145399394,
+     "s": -1.1916374404997356,
+     "first_s": -1.2072973541209726,
+     "sag_mrad": 0.421415467979358,
+     "low_mrad": 0.9155741758299918,
+     "end_speed_mrad_s": 0.07190715314437145,
+     "state": 0,
+     "backs": 0,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 10.0 | friction 1.007 | sticky 1.519 | stiff 1025.0 | load 21.14 | guess 0.976",
+     "arrival": "fast lift",
+     "joint_nm": 18.407952430566105,
+     "s": -0.8691703035304789,
+     "first_s": -0.8873601626824136,
+     "sag_mrad": 0.44986101779787013,
+     "low_mrad": 1.0434426080766501,
+     "end_speed_mrad_s": 0.0317521804274311,
+     "state": 0,
+     "backs": 0,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 14.0 | friction 1.441 | sticky 1.573 | stiff 373.0 | load 18.21 | guess 1.055",
+     "arrival": "slow lift",
+     "joint_nm": 22.768434784777412,
+     "s": 1.1407194364271889,
+     "first_s": 1.1463798074250073,
+     "sag_mrad": -0.15725418541456815,
+     "low_mrad": 0.6338453118391874,
+     "end_speed_mrad_s": 0.024462481950761075,
+     "state": 0,
+     "backs": 0,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 15.0 | friction 0.748 | sticky 1.326 | stiff 303.0 | load 14.75 | guess 1.06",
+     "arrival": "fast lowering",
+     "joint_nm": 14.579577224663709,
+     "s": -0.09646539442667493,
+     "first_s": -0.08207068125088283,
+     "sag_mrad": -3.877569844247919,
+     "low_mrad": 6.797049946571709,
+     "end_speed_mrad_s": 0.02433841304228269,
+     "state": 0,
+     "backs": 0,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 14.0 | friction 1.804 | sticky 1.225 | stiff 617.0 | load 16.32 | guess 1.07",
+     "arrival": "slow lowering",
+     "joint_nm": 11.082777499838219,
+     "s": -1.1391536761726961,
+     "first_s": -1.1485502361870887,
+     "sag_mrad": 0.3399160525234812,
+     "low_mrad": 0.7718716869928866,
+     "end_speed_mrad_s": 0.04133999810704403,
+     "state": 0,
+     "backs": 0,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 15.0 | friction 1.138 | sticky 1.455 | stiff 275.0 | load 23.57 | guess 1.057",
+     "arrival": "fast lift",
+     "joint_nm": 23.14574900305638,
+     "s": -0.10931762853893429,
+     "first_s": -0.13744880944999055,
+     "sag_mrad": 9.302310300992712,
+     "low_mrad": 23.955389814638515,
+     "end_speed_mrad_s": 0.021608073515847682,
+     "state": 0,
+     "backs": 0,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 14.0 | friction 1.249 | sticky 1.368 | stiff 603.0 | load 10.75 | guess 0.905",
+     "arrival": "slow lift",
+     "joint_nm": 13.637814090362523,
+     "s": 1.2256765984381737,
+     "first_s": 1.2363161216016036,
+     "sag_mrad": -0.35070038063689246,
+     "low_mrad": 0.1489499019380336,
+     "end_speed_mrad_s": 0.015163110945394305,
+     "state": 0,
+     "backs": 0,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 12.0 | friction 0.659 | sticky 1.28 | stiff 2379.0 | load 12.14 | guess 0.963",
+     "arrival": "fast lowering",
+     "joint_nm": 13.597813924776872,
+     "s": 1.0782534476315833,
+     "first_s": 1.1529997794358622,
+     "sag_mrad": -0.47329606460255746,
+     "low_mrad": 0.2059382797368059,
+     "end_speed_mrad_s": 0.04578942601119768,
+     "state": 0,
+     "backs": 0,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 15.0 | friction 1.875 | sticky 1.061 | stiff 495.0 | load 11.4 | guess 1.085",
+     "arrival": "slow lowering",
+     "joint_nm": 7.033265139306898,
+     "s": -1.186017283915699,
+     "first_s": -1.200140376195701,
+     "sag_mrad": 0.47041011096715657,
+     "low_mrad": 0.897428230082209,
+     "end_speed_mrad_s": 0.03801224743659884,
+     "state": 0,
+     "backs": 0,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 10.0 | friction 0.569 | sticky 1.353 | stiff 409.0 | load 21.61 | guess 0.933",
+     "arrival": "fast lift",
+     "joint_nm": 21.76786051864415,
+     "s": 0.08731783824653777,
+     "first_s": 0.24123585085717597,
+     "sag_mrad": -2.139914795492026,
+     "low_mrad": 2.9518964057840824,
+     "end_speed_mrad_s": 0.045048837538060646,
+     "state": 0,
+     "backs": 0,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 15.0 | friction 1.053 | sticky 1.244 | stiff 675.0 | load 10.77 | guess 1.078",
+     "arrival": "slow lift",
+     "joint_nm": 13.255698213435362,
+     "s": 1.2498046711712565,
+     "first_s": 1.2666062287420983,
+     "sag_mrad": -0.26414134512842136,
+     "low_mrad": 0.16657449930257417,
+     "end_speed_mrad_s": 0.046500448102006674,
+     "state": 0,
+     "backs": 0,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 15.0 | friction 1.443 | sticky 1.003 | stiff 387.0 | load 15.41 | guess 1.068",
+     "arrival": "fast lowering",
+     "joint_nm": 13.785886838393322,
+     "s": -0.46121565797522085,
+     "first_s": -0.4658676006502304,
+     "sag_mrad": -8.488946382978257,
+     "low_mrad": -1.0301758416624285,
+     "end_speed_mrad_s": 0.011832655593350963,
+     "state": 0,
+     "backs": 0,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 15.0 | friction 0.4 | sticky 1.19 | stiff 2463.0 | load 11.68 | guess 1.091",
+     "arrival": "slow lowering",
+     "joint_nm": 10.662428605374519,
+     "s": -1.2739163621412035,
+     "first_s": -1.3593477020644893,
+     "sag_mrad": 0.16596032985027875,
+     "low_mrad": 0.1694595691215106,
+     "end_speed_mrad_s": 0.023607718190099762,
+     "state": 0,
+     "backs": 0,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 12.0 | friction 0.714 | sticky 1.2 | stiff 259.0 | load 13.74 | guess 0.901",
+     "arrival": "fast lift",
+     "joint_nm": 12.90057211503722,
+     "s": -0.5244298836526775,
+     "first_s": 1.1725277620706405,
+     "sag_mrad": -16.10828326401159,
+     "low_mrad": -5.814374840828029,
+     "end_speed_mrad_s": 0.15592245805709445,
+     "state": 0,
+     "backs": 0,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 12.0 | friction 2.099 | sticky 1.549 | stiff 1175.0 | load 18.18 | guess 1.092",
+     "arrival": "slow lift",
+     "joint_nm": 24.477821056825363,
+     "s": 1.083337517615871,
+     "first_s": 1.0879783007855068,
+     "sag_mrad": -0.36096859749590315,
+     "low_mrad": 0.1806025855477511,
+     "end_speed_mrad_s": 0.029303275766966137,
+     "state": 0,
+     "backs": 0,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 10.0 | friction 0.7 | sticky 1.482 | stiff 1311.0 | load 21.17 | guess 1.093",
+     "arrival": "fast lowering",
+     "joint_nm": 22.857479628078117,
+     "s": 0.771419687582769,
+     "first_s": 0.8123824480591667,
+     "sag_mrad": -0.47380942022190453,
+     "low_mrad": 0.4949296958502991,
+     "end_speed_mrad_s": 0.019453284546041925,
+     "state": 0,
+     "backs": 0,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 10.0 | friction 0.517 | sticky 1.2 | stiff 1330.0 | load 15.99 | guess 0.964",
+     "arrival": "slow lowering",
+     "joint_nm": 14.587334913949979,
+     "s": -1.0812297039922063,
+     "first_s": -1.1554079454273474,
+     "sag_mrad": 0.6293266927219765,
+     "low_mrad": 0.6421302437984444,
+     "end_speed_mrad_s": 0.10100056126604069,
+     "state": 0,
+     "backs": 0,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 14.0 | friction 1.336 | sticky 1.534 | stiff 4048.0 | load 13.58 | guess 1.0",
+     "arrival": "fast lift",
+     "joint_nm": 12.21518477038316,
+     "s": -0.459589215962357,
+     "first_s": -0.4779133577615897,
+     "sag_mrad": 0.17678086763395218,
+     "low_mrad": 0.5014194856198806,
+     "end_speed_mrad_s": 0.008858848191984833,
+     "state": 0,
+     "backs": 0,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 10.0 | friction 1.302 | sticky 1.267 | stiff 2740.0 | load 15.54 | guess 1.04",
+     "arrival": "slow lift",
+     "joint_nm": 18.93587259462202,
+     "s": 1.0620698007920886,
+     "first_s": 1.082207552166715,
+     "sag_mrad": -0.3671814010872687,
+     "low_mrad": 0.25109613638529815,
+     "end_speed_mrad_s": 0.021481959246932858,
+     "state": 0,
+     "backs": 0,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 15.0 | friction 1.653 | sticky 1.265 | stiff 2326.0 | load 11.04 | guess 0.966",
+     "arrival": "fast lowering",
+     "joint_nm": 8.213801745054305,
+     "s": -0.890090581884592,
+     "first_s": -0.9070737772546184,
+     "sag_mrad": 0.09578649795893845,
+     "low_mrad": 0.2941336185353638,
+     "end_speed_mrad_s": 0.01218636092607257,
+     "state": 0,
+     "backs": 0,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 12.0 | friction 0.46 | sticky 1.515 | stiff 507.0 | load 14.83 | guess 0.923",
+     "arrival": "slow lowering",
+     "joint_nm": 13.471436863226089,
+     "s": -1.2454389053687493,
+     "first_s": -1.3163364439354568,
+     "sag_mrad": 0.708387816491296,
+     "low_mrad": 1.066108778576158,
+     "end_speed_mrad_s": 0.05621835474656826,
+     "state": 0,
+     "backs": 0,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 15.0 | friction 0.824 | sticky 1.242 | stiff 4494.0 | load 13.3 | guess 0.949",
+     "arrival": "fast lift",
+     "joint_nm": 12.836310889002089,
+     "s": -0.2570125105953265,
+     "first_s": -0.2590303002810833,
+     "sag_mrad": 0.06951075872263512,
+     "low_mrad": 0.20551089614440077,
+     "end_speed_mrad_s": 0.004720838707600275,
+     "state": 0,
+     "backs": 0,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 14.0 | friction 2.171 | sticky 1.056 | stiff 952.0 | load 10.92 | guess 1.077",
+     "arrival": "slow lift",
+     "joint_nm": 15.580637769468135,
+     "s": 1.1259706018887228,
+     "first_s": 1.1335656135676027,
+     "sag_mrad": 0.11401603714067399,
+     "low_mrad": 0.6185063602193175,
+     "end_speed_mrad_s": 0.016710480199977853,
+     "state": 0,
+     "backs": 0,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 14.0 | friction 0.899 | sticky 1.486 | stiff 576.0 | load 18.2 | guess 1.034",
+     "arrival": "fast lowering",
+     "joint_nm": 17.786987486735487,
+     "s": -0.1657359763394522,
+     "first_s": -0.18231527646888554,
+     "sag_mrad": -2.522801455699275,
+     "low_mrad": 1.668621623197586,
+     "end_speed_mrad_s": 0.030471982585778757,
+     "state": 0,
+     "backs": 0,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 12.0 | friction 0.716 | sticky 1.482 | stiff 3775.0 | load 12.82 | guess 0.937",
+     "arrival": "slow lowering",
+     "joint_nm": 11.007166318393562,
+     "s": -1.1873178816340333,
+     "first_s": -1.2231074209587385,
+     "sag_mrad": 0.26163085404085074,
+     "low_mrad": 0.26628301776487895,
+     "end_speed_mrad_s": 0.03756597753456673,
+     "state": 0,
+     "backs": 0,
+     "fulls": 0,
+     "error": null
+    }
+   ]
+  },
+  "eased to the load": {
+   "units": 48,
+   "errors": 0,
+   "within_12_percent": 48,
+   "motor_over_load_worst": 1.0879411045527132,
+   "motor_over_load_mean": 0.996072802360081,
+   "good": 47,
+   "s_median": -0.09317051498817208,
+   "s_worst": 1.2859106250495824,
+   "sag_worst": 9.267099081191166,
+   "codes": 0,
+   "falls": 0,
+   "rows": [
+    {
+     "way": "ratio 10.0 | friction 1.146 | sticky 1.323 | stiff 290.0 | load 12.15 | guess 1.037",
+     "arrival": "fast lift",
+     "joint_nm": 12.557038864190764,
+     "s": 0.1730230178855367,
+     "first_s": 0.8167408173905389,
+     "sag_mrad": -16.222297359914982,
+     "low_mrad": -7.681772747510807,
+     "end_speed_mrad_s": 0.17548458936329445,
+     "state": 2,
+     "backs": 1,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 14.0 | friction 0.67 | sticky 1.001 | stiff 3768.0 | load 13.95 | guess 0.912",
+     "arrival": "slow lift",
+     "joint_nm": 12.731446451047386,
+     "s": -0.8023483067726986,
+     "first_s": 1.1717295852335197,
+     "sag_mrad": 0.09169768185490756,
+     "low_mrad": 0.09885746114390859,
+     "end_speed_mrad_s": 0.06458764764660067,
+     "state": 2,
+     "backs": 1,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 15.0 | friction 0.471 | sticky 1.471 | stiff 555.0 | load 14.6 | guess 0.99",
+     "arrival": "fast lowering",
+     "joint_nm": 14.435367870281734,
+     "s": -0.14911805641376033,
+     "first_s": 0.2396979592034064,
+     "sag_mrad": -2.2132064023847597,
+     "low_mrad": 0.482548943371075,
+     "end_speed_mrad_s": 0.011098665885885869,
+     "state": 2,
+     "backs": 1,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 14.0 | friction 0.843 | sticky 1.12 | stiff 735.0 | load 21.59 | guess 0.929",
+     "arrival": "slow lowering",
+     "joint_nm": 19.987648023783102,
+     "s": -0.5986832927026834,
+     "first_s": -1.1636793311411413,
+     "sag_mrad": 0.11030446950943684,
+     "low_mrad": 0.4570463164119687,
+     "end_speed_mrad_s": 0.013956382587414808,
+     "state": 2,
+     "backs": 1,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 10.0 | friction 0.592 | sticky 1.443 | stiff 244.0 | load 18.99 | guess 0.987",
+     "arrival": "fast lift",
+     "joint_nm": 18.611081870410548,
+     "s": -0.22334076167779932,
+     "first_s": 2.486481234401306,
+     "sag_mrad": -35.26383706265357,
+     "low_mrad": -15.340406686609631,
+     "end_speed_mrad_s": 0.42761884938161937,
+     "state": 2,
+     "backs": 1,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 12.0 | friction 0.469 | sticky 1.435 | stiff 948.0 | load 8.17 | guess 1.03",
+     "arrival": "slow lift",
+     "joint_nm": 8.403539765880254,
+     "s": 0.315218431065208,
+     "first_s": 1.373993878660735,
+     "sag_mrad": 0.1855371241342718,
+     "low_mrad": 0.5804526323529569,
+     "end_speed_mrad_s": 0.002434718568107638,
+     "state": 2,
+     "backs": 1,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 15.0 | friction 0.402 | sticky 1.216 | stiff 1037.0 | load 15.96 | guess 1.041",
+     "arrival": "fast lowering",
+     "joint_nm": 16.54469658248085,
+     "s": 0.5804658408815278,
+     "first_s": -0.0785247915371431,
+     "sag_mrad": 0.5311887326240328,
+     "low_mrad": 1.8026134158708462,
+     "end_speed_mrad_s": 0.015318952109766904,
+     "state": 2,
+     "backs": 1,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 10.0 | friction 2.018 | sticky 1.596 | stiff 738.0 | load 23.0 | guess 0.99",
+     "arrival": "slow lowering",
+     "joint_nm": 22.533704074669835,
+     "s": -0.0691298207115128,
+     "first_s": -1.0887439763919888,
+     "sag_mrad": -0.414758534271531,
+     "low_mrad": 0.2840401968875472,
+     "end_speed_mrad_s": 0.03560178306194338,
+     "state": 2,
+     "backs": 1,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 10.0 | friction 1.74 | sticky 1.571 | stiff 513.0 | load 14.59 | guess 1.087",
+     "arrival": "fast lift",
+     "joint_nm": 15.775881829574022,
+     "s": 0.2909035381449915,
+     "first_s": -0.6673690791808787,
+     "sag_mrad": 1.8097827443140924,
+     "low_mrad": 5.453019014008298,
+     "end_speed_mrad_s": 0.035659180463831895,
+     "state": 2,
+     "backs": 1,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 15.0 | friction 0.516 | sticky 1.273 | stiff 991.0 | load 21.51 | guess 0.98",
+     "arrival": "slow lift",
+     "joint_nm": 21.013505889485188,
+     "s": -0.3039722495822382,
+     "first_s": 1.2016687605251493,
+     "sag_mrad": 0.18133340670989373,
+     "low_mrad": 0.3573471922277971,
+     "end_speed_mrad_s": 0.010871436158117642,
+     "state": 2,
+     "backs": 1,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 14.0 | friction 0.878 | sticky 1.221 | stiff 2937.0 | load 11.14 | guess 0.904",
+     "arrival": "fast lowering",
+     "joint_nm": 10.092291087357465,
+     "s": -0.6174066366480103,
+     "first_s": 0.32728627363320956,
+     "sag_mrad": 0.08306241206001985,
+     "low_mrad": 0.4247965108012952,
+     "end_speed_mrad_s": 0.014130996462244801,
+     "state": 2,
+     "backs": 1,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 10.0 | friction 0.775 | sticky 1.513 | stiff 1937.0 | load 7.05 | guess 0.934",
+     "arrival": "slow lowering",
+     "joint_nm": 6.602998346557058,
+     "s": -0.3987189556491159,
+     "first_s": -1.3108840904890948,
+     "sag_mrad": 0.08502879951777231,
+     "low_mrad": 0.32388305419162045,
+     "end_speed_mrad_s": 0.012496243161841714,
+     "state": 2,
+     "backs": 1,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 12.0 | friction 1.103 | sticky 1.398 | stiff 973.0 | load 21.7 | guess 1.006",
+     "arrival": "fast lift",
+     "joint_nm": 21.69266598405661,
+     "s": -0.0020856825738432877,
+     "first_s": -0.7179134865292522,
+     "sag_mrad": -0.44511104881517216,
+     "low_mrad": 0.6195605700141105,
+     "end_speed_mrad_s": 0.012062263645898862,
+     "state": 2,
+     "backs": 1,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 10.0 | friction 1.143 | sticky 1.201 | stiff 1107.0 | load 17.73 | guess 0.938",
+     "arrival": "slow lift",
+     "joint_nm": 16.54736627370442,
+     "s": -0.38094285174994447,
+     "first_s": 1.0940768458325558,
+     "sag_mrad": -0.31446671966883777,
+     "low_mrad": 0.14006483257222868,
+     "end_speed_mrad_s": 0.01860062745004821,
+     "state": 2,
+     "backs": 1,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 10.0 | friction 1.649 | sticky 1.032 | stiff 854.0 | load 15.99 | guess 1.003",
+     "arrival": "fast lowering",
+     "joint_nm": 15.953413506544166,
+     "s": -0.008842084405200068,
+     "first_s": 0.259610754089805,
+     "sag_mrad": 0.3140321014014624,
+     "low_mrad": 2.567410411899118,
+     "end_speed_mrad_s": 0.01483271354757175,
+     "state": 2,
+     "backs": 1,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 10.0 | friction 1.896 | sticky 1.056 | stiff 1146.0 | load 17.49 | guess 0.911",
+     "arrival": "slow lowering",
+     "joint_nm": 15.863401885396772,
+     "s": -0.31921513154728953,
+     "first_s": -1.0950105627700346,
+     "sag_mrad": 0.3749860181549991,
+     "low_mrad": 0.8906728155322341,
+     "end_speed_mrad_s": 0.01359754733092193,
+     "state": 2,
+     "backs": 1,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 14.0 | friction 0.899 | sticky 1.044 | stiff 380.0 | load 8.29 | guess 0.942",
+     "arrival": "fast lift",
+     "joint_nm": 7.80852336654485,
+     "s": -0.3359968385753041,
+     "first_s": -0.8216012642074806,
+     "sag_mrad": 3.981118597180533,
+     "low_mrad": 10.354866484121317,
+     "end_speed_mrad_s": 0.011044672277483313,
+     "state": 2,
+     "backs": 1,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 10.0 | friction 0.913 | sticky 1.533 | stiff 324.0 | load 21.7 | guess 1.053",
+     "arrival": "slow lift",
+     "joint_nm": 22.605573123403726,
+     "s": 0.31112479417005307,
+     "first_s": 1.1167178328473264,
+     "sag_mrad": -0.4402255243437514,
+     "low_mrad": 0.8188901463648257,
+     "end_speed_mrad_s": 0.011099820036113948,
+     "state": 2,
+     "backs": 1,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 12.0 | friction 0.554 | sticky 1.019 | stiff 1648.0 | load 23.75 | guess 0.998",
+     "arrival": "fast lowering",
+     "joint_nm": 23.52694503477624,
+     "s": -0.11732631801693504,
+     "first_s": 0.9419938190030095,
+     "sag_mrad": -0.13366353807486853,
+     "low_mrad": 0.2464640443742283,
+     "end_speed_mrad_s": 0.010614325609503284,
+     "state": 2,
+     "backs": 1,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 15.0 | friction 0.455 | sticky 1.218 | stiff 1040.0 | load 10.93 | guess 1.053",
+     "arrival": "slow lowering",
+     "joint_nm": 11.509129316204092,
+     "s": 0.6671676765990848,
+     "first_s": -1.3958696320695294,
+     "sag_mrad": -0.195669342018423,
+     "low_mrad": 0.0951164695077722,
+     "end_speed_mrad_s": 0.009847283987972284,
+     "state": 2,
+     "backs": 1,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 12.0 | friction 1.018 | sticky 1.362 | stiff 4540.0 | load 17.13 | guess 0.982",
+     "arrival": "fast lift",
+     "joint_nm": 16.77205501772086,
+     "s": -0.13294767159651447,
+     "first_s": -1.1361273140058756,
+     "sag_mrad": 0.15443036954820855,
+     "low_mrad": 0.20992293729782396,
+     "end_speed_mrad_s": 0.00853342649876195,
+     "state": 2,
+     "backs": 1,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 14.0 | friction 0.517 | sticky 1.272 | stiff 1045.0 | load 7.61 | guess 1.065",
+     "arrival": "slow lift",
+     "joint_nm": 8.074194694322095,
+     "s": 0.5933767203940927,
+     "first_s": 1.4182932999381783,
+     "sag_mrad": 0.09136571342382993,
+     "low_mrad": 0.41602007613061875,
+     "end_speed_mrad_s": 0.004288590644234128,
+     "state": 2,
+     "backs": 1,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 14.0 | friction 1.263 | sticky 1.088 | stiff 599.0 | load 9.91 | guess 0.968",
+     "arrival": "fast lowering",
+     "joint_nm": 9.59124783671568,
+     "s": -0.14126597604225702,
+     "first_s": -0.3173668065784609,
+     "sag_mrad": -1.9378310034290358,
+     "low_mrad": 1.9484935514506585,
+     "end_speed_mrad_s": 0.0273342511335384,
+     "state": 2,
+     "backs": 1,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 14.0 | friction 1.355 | sticky 1.449 | stiff 424.0 | load 15.3 | guess 0.901",
+     "arrival": "slow lowering",
+     "joint_nm": 13.768555434432125,
+     "s": -0.4656389920779917,
+     "first_s": -1.2072973541209726,
+     "sag_mrad": 0.35196873819165475,
+     "low_mrad": 0.9155741758299918,
+     "end_speed_mrad_s": 0.0056561536457907955,
+     "state": 2,
+     "backs": 1,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 10.0 | friction 1.007 | sticky 1.519 | stiff 1025.0 | load 21.14 | guess 0.976",
+     "arrival": "fast lift",
+     "joint_nm": 20.45235069671827,
+     "s": -0.2187679161749551,
+     "first_s": -0.8873601626824136,
+     "sag_mrad": 0.306158456083061,
+     "low_mrad": 1.0434426080766501,
+     "end_speed_mrad_s": 0.021541131205253264,
+     "state": 2,
+     "backs": 1,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 14.0 | friction 1.441 | sticky 1.573 | stiff 373.0 | load 18.21 | guess 1.055",
+     "arrival": "slow lift",
+     "joint_nm": 19.15312929369257,
+     "s": 0.23601213293029316,
+     "first_s": 1.1463798074250073,
+     "sag_mrad": -0.09273860508751675,
+     "low_mrad": 0.6338453118391874,
+     "end_speed_mrad_s": 0.00099100755499757,
+     "state": 2,
+     "backs": 1,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 15.0 | friction 0.748 | sticky 1.326 | stiff 303.0 | load 14.75 | guess 1.06",
+     "arrival": "fast lowering",
+     "joint_nm": 15.608640817394768,
+     "s": 0.4860214543354549,
+     "first_s": -0.08207068125088283,
+     "sag_mrad": -3.921862606537818,
+     "low_mrad": 6.797049946571709,
+     "end_speed_mrad_s": 0.02888895126878602,
+     "state": 2,
+     "backs": 1,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 14.0 | friction 1.804 | sticky 1.225 | stiff 617.0 | load 16.32 | guess 1.07",
+     "arrival": "slow lowering",
+     "joint_nm": 17.410081412622937,
+     "s": 0.2371047341369561,
+     "first_s": -1.1485502361870887,
+     "sag_mrad": 0.20453797372210758,
+     "low_mrad": 0.7718716869928866,
+     "end_speed_mrad_s": 0.0055090975740373915,
+     "state": 2,
+     "backs": 1,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 15.0 | friction 1.138 | sticky 1.455 | stiff 275.0 | load 23.57 | guess 1.057",
+     "arrival": "fast lift",
+     "joint_nm": 24.75929651156387,
+     "s": 0.3064484826445021,
+     "first_s": -0.13744880944999055,
+     "sag_mrad": 9.267099081191166,
+     "low_mrad": 23.955389814638515,
+     "end_speed_mrad_s": 0.012285427402668242,
+     "state": 2,
+     "backs": 1,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 14.0 | friction 1.249 | sticky 1.368 | stiff 603.0 | load 10.75 | guess 0.905",
+     "arrival": "slow lift",
+     "joint_nm": 9.731065727300633,
+     "s": -0.43246686050951955,
+     "first_s": 1.2363161216016036,
+     "sag_mrad": -0.22086729138093286,
+     "low_mrad": 0.1499726490861164,
+     "end_speed_mrad_s": 0.004898569556763351,
+     "state": 2,
+     "backs": 1,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 12.0 | friction 0.659 | sticky 1.28 | stiff 2379.0 | load 12.14 | guess 0.963",
+     "arrival": "fast lowering",
+     "joint_nm": 11.695637179793035,
+     "s": -0.32866728376242443,
+     "first_s": 1.1529997794358622,
+     "sag_mrad": -0.15562443440164664,
+     "low_mrad": 0.2059382797368059,
+     "end_speed_mrad_s": 0.007228699379436244,
+     "state": 2,
+     "backs": 1,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 15.0 | friction 1.875 | sticky 1.061 | stiff 495.0 | load 11.4 | guess 1.085",
+     "arrival": "slow lowering",
+     "joint_nm": 12.371640793839193,
+     "s": 0.2639003310285577,
+     "first_s": -1.200140376195701,
+     "sag_mrad": 0.37951836187799515,
+     "low_mrad": 0.897428230082209,
+     "end_speed_mrad_s": 0.000261307389650632,
+     "state": 2,
+     "backs": 1,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 10.0 | friction 0.569 | sticky 1.353 | stiff 409.0 | load 21.61 | guess 0.933",
+     "arrival": "fast lift",
+     "joint_nm": 20.00602097643876,
+     "s": -0.8872134852532416,
+     "first_s": 0.24123585085717597,
+     "sag_mrad": -1.9890274557988752,
+     "low_mrad": 2.9518964057840824,
+     "end_speed_mrad_s": 0.06130047051207095,
+     "state": 2,
+     "backs": 1,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 15.0 | friction 1.053 | sticky 1.244 | stiff 675.0 | load 10.77 | guess 1.078",
+     "arrival": "slow lift",
+     "joint_nm": 11.586695319154707,
+     "s": 0.41063296392387877,
+     "first_s": 1.2666062287420983,
+     "sag_mrad": -0.1967090985012243,
+     "low_mrad": 0.16679893613336105,
+     "end_speed_mrad_s": 0.004251331460409788,
+     "state": 2,
+     "backs": 1,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 15.0 | friction 1.443 | sticky 1.003 | stiff 387.0 | load 15.41 | guess 1.068",
+     "arrival": "fast lowering",
+     "joint_nm": 16.43687562947264,
+     "s": 0.2916121427385126,
+     "first_s": -0.4658676006502304,
+     "sag_mrad": -8.552578465906846,
+     "low_mrad": -1.0301758416624285,
+     "end_speed_mrad_s": 0.013304438234785781,
+     "state": 2,
+     "backs": 1,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 15.0 | friction 0.4 | sticky 1.19 | stiff 2463.0 | load 11.68 | guess 1.091",
+     "arrival": "slow lowering",
+     "joint_nm": 12.707152101175689,
+     "s": 1.2859106250495824,
+     "first_s": -1.3593477020644893,
+     "sag_mrad": -0.1831958246893972,
+     "low_mrad": 0.05668347059595291,
+     "end_speed_mrad_s": 0.07940101207107465,
+     "state": 2,
+     "backs": 1,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 12.0 | friction 0.714 | sticky 1.2 | stiff 259.0 | load 13.74 | guess 0.901",
+     "arrival": "fast lift",
+     "joint_nm": 12.367205831380641,
+     "s": -0.8576487617635499,
+     "first_s": 1.1725277620706405,
+     "sag_mrad": -16.066619607755904,
+     "low_mrad": -5.814374840828029,
+     "end_speed_mrad_s": 0.13908539226182678,
+     "state": 2,
+     "backs": 1,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 12.0 | friction 2.099 | sticky 1.549 | stiff 1175.0 | load 18.18 | guess 1.092",
+     "arrival": "slow lift",
+     "joint_nm": 19.748680551854143,
+     "s": 0.2698410259110489,
+     "first_s": 1.0879783007855068,
+     "sag_mrad": -0.27610399565780597,
+     "low_mrad": 0.1806025855477511,
+     "end_speed_mrad_s": 0.003297123929569342,
+     "state": 2,
+     "backs": 1,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 10.0 | friction 0.7 | sticky 1.482 | stiff 1311.0 | load 21.17 | guess 1.093",
+     "arrival": "fast lowering",
+     "joint_nm": 22.840141260575507,
+     "s": 0.7634935723162447,
+     "first_s": 0.8123824480591667,
+     "sag_mrad": -0.47167439933826216,
+     "low_mrad": 0.4949296958502991,
+     "end_speed_mrad_s": 0.021516413948388716,
+     "state": 2,
+     "backs": 1,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 10.0 | friction 0.517 | sticky 1.2 | stiff 1330.0 | load 15.99 | guess 0.964",
+     "arrival": "slow lowering",
+     "joint_nm": 15.378180510656613,
+     "s": -0.47161465123672663,
+     "first_s": -1.1554079454273474,
+     "sag_mrad": 0.3737565951762445,
+     "low_mrad": 0.5381740025953707,
+     "end_speed_mrad_s": 0.02356241213335797,
+     "state": 2,
+     "backs": 1,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 14.0 | friction 1.336 | sticky 1.534 | stiff 4048.0 | load 13.58 | guess 1.0",
+     "arrival": "fast lift",
+     "joint_nm": 13.57373307733191,
+     "s": -0.0021103296717553577,
+     "first_s": -0.4779133577615897,
+     "sag_mrad": 0.08512072659294656,
+     "low_mrad": 0.5014194856198806,
+     "end_speed_mrad_s": 0.0017671804598377307,
+     "state": 2,
+     "backs": 1,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 10.0 | friction 1.302 | sticky 1.267 | stiff 2740.0 | load 15.54 | guess 1.04",
+     "arrival": "slow lift",
+     "joint_nm": 16.077576132845937,
+     "s": 0.16812862096960277,
+     "first_s": 1.082207552166715,
+     "sag_mrad": -0.11552385632751516,
+     "low_mrad": 0.2511228188442072,
+     "end_speed_mrad_s": 0.0020677948619004494,
+     "state": 2,
+     "backs": 1,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 15.0 | friction 1.653 | sticky 1.265 | stiff 2326.0 | load 11.04 | guess 0.966",
+     "arrival": "fast lowering",
+     "joint_nm": 10.667833254472866,
+     "s": -0.11721120926483136,
+     "first_s": -0.9070737772546184,
+     "sag_mrad": -0.0013637385845033378,
+     "low_mrad": 0.2938232298552723,
+     "end_speed_mrad_s": 0.003118562686421307,
+     "state": 2,
+     "backs": 1,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 12.0 | friction 0.46 | sticky 1.515 | stiff 507.0 | load 14.83 | guess 0.923",
+     "arrival": "slow lowering",
+     "joint_nm": 13.717964360765297,
+     "s": -1.0194391499156283,
+     "first_s": -1.3163364439354568,
+     "sag_mrad": 0.6663708797094436,
+     "low_mrad": 1.066108778576158,
+     "end_speed_mrad_s": 0.04413242619393292,
+     "state": 2,
+     "backs": 1,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 15.0 | friction 0.824 | sticky 1.242 | stiff 4494.0 | load 13.3 | guess 0.949",
+     "arrival": "fast lift",
+     "joint_nm": 12.645864415522656,
+     "s": -0.362572734292699,
+     "first_s": -0.2590303002810833,
+     "sag_mrad": 0.10617137641810714,
+     "low_mrad": 0.20551089614440077,
+     "end_speed_mrad_s": 0.009791620337467954,
+     "state": 2,
+     "backs": 1,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 14.0 | friction 2.171 | sticky 1.056 | stiff 952.0 | load 10.92 | guess 1.077",
+     "arrival": "slow lift",
+     "joint_nm": 11.75906816661437,
+     "s": 0.2027117607760931,
+     "first_s": 1.1335656135676027,
+     "sag_mrad": 0.20598795968085337,
+     "low_mrad": 0.6185063602193175,
+     "end_speed_mrad_s": 0.0010436832837004374,
+     "state": 2,
+     "backs": 1,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 14.0 | friction 0.899 | sticky 1.486 | stiff 576.0 | load 18.2 | guess 1.034",
+     "arrival": "fast lowering",
+     "joint_nm": 18.761272035863,
+     "s": 0.2252303885916661,
+     "first_s": -0.18231527646888554,
+     "sag_mrad": -2.559298549148492,
+     "low_mrad": 1.668621623197586,
+     "end_speed_mrad_s": 0.02364795744816529,
+     "state": 2,
+     "backs": 1,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 12.0 | friction 0.716 | sticky 1.482 | stiff 3775.0 | load 12.82 | guess 0.937",
+     "arrival": "slow lowering",
+     "joint_nm": 12.007887370576984,
+     "s": -0.5318942695064693,
+     "first_s": -1.2231074209587385,
+     "sag_mrad": 0.10204407918301683,
+     "low_mrad": 0.1336763876993441,
+     "end_speed_mrad_s": 0.011652468955886177,
+     "state": 2,
+     "backs": 1,
+     "fulls": 0,
+     "error": null
+    }
+   ]
+  },
+  "searching for the slip": {
+   "units": 48,
+   "errors": 0,
+   "within_12_percent": 48,
+   "motor_over_load_worst": 0.9634064666724675,
+   "motor_over_load_mean": 0.7097469618771016,
+   "good": 27,
+   "s_median": -1.8321109567388105,
+   "s_worst": -0.15086506179375414,
+   "sag_worst": 9.405073393466523,
+   "codes": 0,
+   "falls": 0,
+   "rows": [
+    {
+     "way": "ratio 10.0 | friction 1.146 | sticky 1.323 | stiff 290.0 | load 12.15 | guess 1.037",
+     "arrival": "fast lift",
+     "joint_nm": 8.007890281727562,
+     "s": -1.760717186781032,
+     "first_s": 0.8167408173905389,
+     "sag_mrad": -15.971692490442502,
+     "low_mrad": -7.681772747510807,
+     "end_speed_mrad_s": 0.26130623716919704,
+     "state": 1,
+     "backs": 0,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 14.0 | friction 0.67 | sticky 1.001 | stiff 3768.0 | load 13.95 | guess 0.912",
+     "arrival": "slow lift",
+     "joint_nm": 11.47995107109087,
+     "s": -1.6263869383987386,
+     "first_s": 1.1717295852335197,
+     "sag_mrad": 1.272779550567149,
+     "low_mrad": 1.2854708268797976,
+     "end_speed_mrad_s": 0.13615088406795797,
+     "state": 2,
+     "backs": 1,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 15.0 | friction 0.471 | sticky 1.471 | stiff 555.0 | load 14.6 | guess 0.99",
+     "arrival": "fast lowering",
+     "joint_nm": 12.527419291686925,
+     "s": -1.8772715114187757,
+     "first_s": 0.2396979592034064,
+     "sag_mrad": -1.2800728021526986,
+     "low_mrad": 0.482548943371075,
+     "end_speed_mrad_s": 0.15916501601316502,
+     "state": 2,
+     "backs": 1,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 14.0 | friction 0.843 | sticky 1.12 | stiff 735.0 | load 21.59 | guess 0.929",
+     "arrival": "slow lowering",
+     "joint_nm": 17.717364732991083,
+     "s": -1.4469243134478456,
+     "first_s": -1.1636793311411413,
+     "sag_mrad": 1.1967151504697071,
+     "low_mrad": 1.2097463167453082,
+     "end_speed_mrad_s": 0.14659565421388368,
+     "state": 2,
+     "backs": 1,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 10.0 | friction 0.592 | sticky 1.443 | stiff 244.0 | load 18.99 | guess 0.987",
+     "arrival": "fast lift",
+     "joint_nm": 15.523735626255448,
+     "s": -2.0430749150153114,
+     "first_s": 2.486481234401306,
+     "sag_mrad": -34.12231160013168,
+     "low_mrad": -15.340406686609631,
+     "end_speed_mrad_s": 6.487991959892297,
+     "state": 2,
+     "backs": 1,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 12.0 | friction 0.469 | sticky 1.435 | stiff 948.0 | load 8.17 | guess 1.03",
+     "arrival": "slow lift",
+     "joint_nm": 6.215805132966027,
+     "s": -2.637658891453978,
+     "first_s": 1.373993878660735,
+     "sag_mrad": 2.543601925765193,
+     "low_mrad": 2.563154166422499,
+     "end_speed_mrad_s": 0.21362393846030717,
+     "state": 2,
+     "backs": 1,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 15.0 | friction 0.402 | sticky 1.216 | stiff 1037.0 | load 15.96 | guess 1.041",
+     "arrival": "fast lowering",
+     "joint_nm": 14.640847953370528,
+     "s": -1.3096069396342778,
+     "first_s": -0.0785247915371431,
+     "sag_mrad": 2.113481519111726,
+     "low_mrad": 2.1301816744205837,
+     "end_speed_mrad_s": 0.12768847009944015,
+     "state": 2,
+     "backs": 1,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 10.0 | friction 2.018 | sticky 1.596 | stiff 738.0 | load 23.0 | guess 0.99",
+     "arrival": "slow lowering",
+     "joint_nm": 9.27827141466068,
+     "s": -2.0342889256106975,
+     "first_s": -1.0887439763919888,
+     "sag_mrad": 0.5527542913055239,
+     "low_mrad": 0.5897208521183916,
+     "end_speed_mrad_s": 0.12312084082496323,
+     "state": 2,
+     "backs": 1,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 10.0 | friction 1.74 | sticky 1.571 | stiff 513.0 | load 14.59 | guess 1.087",
+     "arrival": "fast lift",
+     "joint_nm": 6.656566285804794,
+     "s": -1.9461162820305198,
+     "first_s": -0.6673690791808787,
+     "sag_mrad": 2.0944496314541095,
+     "low_mrad": 5.453019014008298,
+     "end_speed_mrad_s": 0.33785482824848967,
+     "state": 1,
+     "backs": 0,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 15.0 | friction 0.516 | sticky 1.273 | stiff 991.0 | load 21.51 | guess 0.98",
+     "arrival": "slow lift",
+     "joint_nm": 19.493169189699238,
+     "s": -1.234779195665001,
+     "first_s": 1.2016687605251493,
+     "sag_mrad": 1.053881473245144,
+     "low_mrad": 1.061782056448246,
+     "end_speed_mrad_s": 0.04247328230009303,
+     "state": 2,
+     "backs": 1,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 14.0 | friction 0.878 | sticky 1.221 | stiff 2937.0 | load 11.14 | guess 0.904",
+     "arrival": "fast lowering",
+     "joint_nm": 7.26629328434729,
+     "s": -2.282744955027361,
+     "first_s": 0.32728627363320956,
+     "sag_mrad": 1.6434449759044067,
+     "low_mrad": 1.6831286639689136,
+     "end_speed_mrad_s": 0.44503903892182306,
+     "state": 2,
+     "backs": 1,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 10.0 | friction 0.775 | sticky 1.513 | stiff 1937.0 | load 7.05 | guess 0.934",
+     "arrival": "slow lowering",
+     "joint_nm": 3.8516005258073167,
+     "s": -2.8529256844495565,
+     "first_s": -1.3108840904890948,
+     "sag_mrad": 0.9232105819989567,
+     "low_mrad": 0.9384559719256558,
+     "end_speed_mrad_s": 0.21213104880760633,
+     "state": 2,
+     "backs": 1,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 12.0 | friction 1.103 | sticky 1.398 | stiff 973.0 | load 21.7 | guess 1.006",
+     "arrival": "fast lift",
+     "joint_nm": 17.61328634047583,
+     "s": -1.1621992002403787,
+     "first_s": -0.7179134865292522,
+     "sag_mrad": -0.11706880769346562,
+     "low_mrad": 0.6195605700141105,
+     "end_speed_mrad_s": 0.03819432991639978,
+     "state": 2,
+     "backs": 1,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 10.0 | friction 1.143 | sticky 1.201 | stiff 1107.0 | load 17.73 | guess 0.938",
+     "arrival": "slow lift",
+     "joint_nm": 12.607486234862133,
+     "s": -1.6500332760950247,
+     "first_s": 1.0940768458325558,
+     "sag_mrad": -0.03466235796478756,
+     "low_mrad": 0.14006483257222868,
+     "end_speed_mrad_s": 0.6829710495764144,
+     "state": 1,
+     "backs": 0,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 10.0 | friction 1.649 | sticky 1.032 | stiff 854.0 | load 15.99 | guess 1.003",
+     "arrival": "fast lowering",
+     "joint_nm": 10.346128326243367,
+     "s": -1.363989412423894,
+     "first_s": 0.259610754089805,
+     "sag_mrad": 0.5527935201545819,
+     "low_mrad": 2.567410411899118,
+     "end_speed_mrad_s": 0.33531526751624025,
+     "state": 1,
+     "backs": 0,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 10.0 | friction 1.896 | sticky 1.056 | stiff 1146.0 | load 17.49 | guess 0.911",
+     "arrival": "slow lowering",
+     "joint_nm": 7.975747524921531,
+     "s": -1.8671442737698811,
+     "first_s": -1.0950105627700346,
+     "sag_mrad": 1.7765570828122135,
+     "low_mrad": 1.810605549280253,
+     "end_speed_mrad_s": 0.20444730258181093,
+     "state": 2,
+     "backs": 1,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 14.0 | friction 0.899 | sticky 1.044 | stiff 380.0 | load 8.29 | guess 0.942",
+     "arrival": "fast lift",
+     "joint_nm": 4.670761164982481,
+     "s": -2.525673567766463,
+     "first_s": -0.8216012642074806,
+     "sag_mrad": 5.455476128602199,
+     "low_mrad": 10.354866484121317,
+     "end_speed_mrad_s": 1.2921322160971644,
+     "state": 2,
+     "backs": 1,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 10.0 | friction 0.913 | sticky 1.533 | stiff 324.0 | load 21.7 | guess 1.053",
+     "arrival": "slow lift",
+     "joint_nm": 17.221431603619294,
+     "s": -1.5386870860998845,
+     "first_s": 1.1167178328473264,
+     "sag_mrad": -0.15015593408373995,
+     "low_mrad": 0.8188901463648257,
+     "end_speed_mrad_s": 0.4909032822926155,
+     "state": 1,
+     "backs": 0,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 12.0 | friction 0.554 | sticky 1.019 | stiff 1648.0 | load 23.75 | guess 0.998",
+     "arrival": "fast lowering",
+     "joint_nm": 21.983001978719088,
+     "s": -0.929436256091088,
+     "first_s": 0.9419938190030095,
+     "sag_mrad": 0.6898933308363553,
+     "low_mrad": 0.6958148482127946,
+     "end_speed_mrad_s": 0.05149176878049039,
+     "state": 2,
+     "backs": 1,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 15.0 | friction 0.455 | sticky 1.218 | stiff 1040.0 | load 10.93 | guess 1.053",
+     "arrival": "slow lowering",
+     "joint_nm": 9.296578594178174,
+     "s": -1.8817316508379136,
+     "first_s": -1.3958696320695294,
+     "sag_mrad": 1.4261978844487544,
+     "low_mrad": 1.4432367444292549,
+     "end_speed_mrad_s": 0.17173867638796692,
+     "state": 2,
+     "backs": 1,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 12.0 | friction 1.018 | sticky 1.362 | stiff 4540.0 | load 17.13 | guess 0.982",
+     "arrival": "fast lift",
+     "joint_nm": 11.955132833378538,
+     "s": -1.9220454949332302,
+     "first_s": -1.1361273140058756,
+     "sag_mrad": 1.3231398388897642,
+     "low_mrad": 1.3447541014217634,
+     "end_speed_mrad_s": 0.18620343017077798,
+     "state": 2,
+     "backs": 1,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 14.0 | friction 0.517 | sticky 1.272 | stiff 1045.0 | load 7.61 | guess 1.065",
+     "arrival": "slow lift",
+     "joint_nm": 5.612992645108249,
+     "s": -2.5527600581025136,
+     "first_s": 1.4182932999381783,
+     "sag_mrad": 2.0009073555876666,
+     "low_mrad": 2.0295390652302903,
+     "end_speed_mrad_s": 0.204042389007694,
+     "state": 2,
+     "backs": 1,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 14.0 | friction 1.263 | sticky 1.088 | stiff 599.0 | load 9.91 | guess 0.968",
+     "arrival": "fast lowering",
+     "joint_nm": 4.282003979775661,
+     "s": -2.4942398594790673,
+     "first_s": -0.3173668065784609,
+     "sag_mrad": -0.9981421301907822,
+     "low_mrad": 1.9484935514506585,
+     "end_speed_mrad_s": 1.5544242036270135,
+     "state": 2,
+     "backs": 1,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 14.0 | friction 1.355 | sticky 1.449 | stiff 424.0 | load 15.3 | guess 0.901",
+     "arrival": "slow lowering",
+     "joint_nm": 14.740118940088754,
+     "s": -0.17023303244669472,
+     "first_s": -1.2072973541209726,
+     "sag_mrad": 9.014617448291018,
+     "low_mrad": 13.350104220042347,
+     "end_speed_mrad_s": 0.42179038212245845,
+     "state": 1,
+     "backs": 1,
+     "fulls": 1,
+     "error": null
+    },
+    {
+     "way": "ratio 10.0 | friction 1.007 | sticky 1.519 | stiff 1025.0 | load 21.14 | guess 0.976",
+     "arrival": "fast lift",
+     "joint_nm": 15.901664804053294,
+     "s": -1.666517612355781,
+     "first_s": -0.8873601626824136,
+     "sag_mrad": 1.0293305761136518,
+     "low_mrad": 1.0434426080766501,
+     "end_speed_mrad_s": 0.056639184022396614,
+     "state": 2,
+     "backs": 1,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 14.0 | friction 1.441 | sticky 1.573 | stiff 373.0 | load 18.21 | guess 1.055",
+     "arrival": "slow lift",
+     "joint_nm": 14.35447427266841,
+     "s": -0.9648208963083756,
+     "first_s": 1.1463798074250073,
+     "sag_mrad": -0.003886185068413539,
+     "low_mrad": 0.6338453118391874,
+     "end_speed_mrad_s": 0.11835266345705184,
+     "state": 1,
+     "backs": 0,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 15.0 | friction 0.748 | sticky 1.326 | stiff 303.0 | load 14.75 | guess 1.06",
+     "arrival": "fast lowering",
+     "joint_nm": 10.52608968155965,
+     "s": -2.39088451697384,
+     "first_s": -0.08207068125088283,
+     "sag_mrad": -3.163037021590487,
+     "low_mrad": 6.797049946571709,
+     "end_speed_mrad_s": 2.59882781933535,
+     "state": 1,
+     "backs": 0,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 14.0 | friction 1.804 | sticky 1.225 | stiff 617.0 | load 16.32 | guess 1.07",
+     "arrival": "slow lowering",
+     "joint_nm": 6.6446200716953046,
+     "s": -2.1045018830793123,
+     "first_s": -1.1485502361870887,
+     "sag_mrad": 2.4328265695707785,
+     "low_mrad": 2.4684913884873705,
+     "end_speed_mrad_s": 0.3713135354956961,
+     "state": 2,
+     "backs": 1,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 15.0 | friction 1.138 | sticky 1.455 | stiff 275.0 | load 23.57 | guess 1.057",
+     "arrival": "fast lift",
+     "joint_nm": 19.22259652650294,
+     "s": -1.1202044107106282,
+     "first_s": -0.13744880944999055,
+     "sag_mrad": 9.405073393466523,
+     "low_mrad": 23.955389814638515,
+     "end_speed_mrad_s": 0.19516982106739483,
+     "state": 1,
+     "backs": 0,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 14.0 | friction 1.249 | sticky 1.368 | stiff 603.0 | load 10.75 | guess 0.905",
+     "arrival": "slow lift",
+     "joint_nm": 4.672916337657997,
+     "s": -2.5793001206488633,
+     "first_s": 1.2363161216016036,
+     "sag_mrad": 0.22094287374374577,
+     "low_mrad": 0.4048413344767132,
+     "end_speed_mrad_s": 1.6868919573988181,
+     "state": 1,
+     "backs": 0,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 12.0 | friction 0.659 | sticky 1.28 | stiff 2379.0 | load 12.14 | guess 0.963",
+     "arrival": "fast lowering",
+     "joint_nm": 9.224537148936651,
+     "s": -2.1563848562374046,
+     "first_s": 1.1529997794358622,
+     "sag_mrad": 1.2131949634399675,
+     "low_mrad": 1.2397528062957353,
+     "end_speed_mrad_s": 0.17089658138536287,
+     "state": 2,
+     "backs": 1,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 15.0 | friction 1.875 | sticky 1.061 | stiff 495.0 | load 11.4 | guess 1.085",
+     "arrival": "slow lowering",
+     "joint_nm": 10.844537838082442,
+     "s": -0.15086506179375414,
+     "first_s": -1.200140376195701,
+     "sag_mrad": 8.787566154962567,
+     "low_mrad": 12.541949306970945,
+     "end_speed_mrad_s": 1.4723172011880081,
+     "state": 4,
+     "backs": 1,
+     "fulls": 1,
+     "error": null
+    },
+    {
+     "way": "ratio 10.0 | friction 0.569 | sticky 1.353 | stiff 409.0 | load 21.61 | guess 0.933",
+     "arrival": "fast lift",
+     "joint_nm": 18.707175811488533,
+     "s": -1.6056474103062608,
+     "first_s": 0.24123585085717597,
+     "sag_mrad": -1.4910273344346248,
+     "low_mrad": 2.9518964057840824,
+     "end_speed_mrad_s": 1.6125462175096337,
+     "state": 2,
+     "backs": 1,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 15.0 | friction 1.053 | sticky 1.244 | stiff 675.0 | load 10.77 | guess 1.078",
+     "arrival": "slow lift",
+     "joint_nm": 5.725764186861054,
+     "s": -2.536232857100346,
+     "first_s": 1.2666062287420983,
+     "sag_mrad": 1.0910576500066105,
+     "low_mrad": 1.2341381102511928,
+     "end_speed_mrad_s": 1.2326020115818042,
+     "state": 2,
+     "backs": 1,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 15.0 | friction 1.443 | sticky 1.003 | stiff 387.0 | load 15.41 | guess 1.068",
+     "arrival": "fast lowering",
+     "joint_nm": 9.123729912531187,
+     "s": -1.7851749885049122,
+     "first_s": -0.4658676006502304,
+     "sag_mrad": -8.150939382377098,
+     "low_mrad": -1.0301758416624285,
+     "end_speed_mrad_s": 1.1840214122296666,
+     "state": 1,
+     "backs": 0,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 15.0 | friction 0.4 | sticky 1.19 | stiff 2463.0 | load 11.68 | guess 1.091",
+     "arrival": "slow lowering",
+     "joint_nm": 10.372243244330607,
+     "s": -1.637204757864779,
+     "first_s": -1.3593477020644893,
+     "sag_mrad": 1.4481767147802582,
+     "low_mrad": 1.4527402178272641,
+     "end_speed_mrad_s": 0.03730962949060642,
+     "state": 2,
+     "backs": 1,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 12.0 | friction 0.714 | sticky 1.2 | stiff 259.0 | load 13.74 | guess 0.901",
+     "arrival": "fast lift",
+     "joint_nm": 10.574846282914027,
+     "s": -1.9774196513233941,
+     "first_s": 1.1725277620706405,
+     "sag_mrad": -14.608881388301963,
+     "low_mrad": -5.814374840828029,
+     "end_speed_mrad_s": 0.3009808366075182,
+     "state": 2,
+     "backs": 1,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 12.0 | friction 2.099 | sticky 1.549 | stiff 1175.0 | load 18.18 | guess 1.092",
+     "arrival": "slow lift",
+     "joint_nm": 16.10387091226091,
+     "s": -0.3571312223493265,
+     "first_s": 1.0879783007855068,
+     "sag_mrad": -0.2349341080164491,
+     "low_mrad": 0.1806025855477511,
+     "end_speed_mrad_s": 0.062153938129195285,
+     "state": 1,
+     "backs": 0,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 10.0 | friction 0.7 | sticky 1.482 | stiff 1311.0 | load 21.17 | guess 1.093",
+     "arrival": "fast lowering",
+     "joint_nm": 17.587546915191847,
+     "s": -1.6376937495891977,
+     "first_s": 0.8123824480591667,
+     "sag_mrad": 0.8927936959437499,
+     "low_mrad": 0.9091953522133434,
+     "end_speed_mrad_s": 0.12302921370320571,
+     "state": 2,
+     "backs": 1,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 10.0 | friction 0.517 | sticky 1.2 | stiff 1330.0 | load 15.99 | guess 0.964",
+     "arrival": "slow lowering",
+     "joint_nm": 14.104875941557973,
+     "s": -1.4531281543748162,
+     "first_s": -1.1554079454273474,
+     "sag_mrad": 1.5724086667501247,
+     "low_mrad": 1.5806704490479717,
+     "end_speed_mrad_s": 0.047484315121853006,
+     "state": 2,
+     "backs": 1,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 14.0 | friction 1.336 | sticky 1.534 | stiff 4048.0 | load 13.58 | guess 1.0",
+     "arrival": "fast lift",
+     "joint_nm": 6.2141578862819005,
+     "s": -2.480380881224923,
+     "first_s": -0.4779133577615897,
+     "sag_mrad": 1.1934435732431359,
+     "low_mrad": 1.2347901016618312,
+     "end_speed_mrad_s": 0.34143856543087425,
+     "state": 2,
+     "backs": 1,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 10.0 | friction 1.302 | sticky 1.267 | stiff 2740.0 | load 15.54 | guess 1.04",
+     "arrival": "slow lift",
+     "joint_nm": 9.794005996084058,
+     "s": -1.7970776397077401,
+     "first_s": 1.082207552166715,
+     "sag_mrad": 0.23697475106765342,
+     "low_mrad": 0.3106085527850855,
+     "end_speed_mrad_s": 0.557007876054392,
+     "state": 1,
+     "backs": 0,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 15.0 | friction 1.653 | sticky 1.265 | stiff 2326.0 | load 11.04 | guess 0.966",
+     "arrival": "fast lowering",
+     "joint_nm": 3.2703837340574,
+     "s": -2.446984124723311,
+     "first_s": -0.9070737772546184,
+     "sag_mrad": 1.6187613235396636,
+     "low_mrad": 1.6481486672230705,
+     "end_speed_mrad_s": 0.49636947252886887,
+     "state": 2,
+     "backs": 1,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 12.0 | friction 0.46 | sticky 1.515 | stiff 507.0 | load 14.83 | guess 0.923",
+     "arrival": "slow lowering",
+     "joint_nm": 13.290238378392946,
+     "s": -1.4115494353077203,
+     "first_s": -1.3163364439354568,
+     "sag_mrad": 3.8944193199053068,
+     "low_mrad": 4.737817617265216,
+     "end_speed_mrad_s": 0.06567024500988487,
+     "state": 2,
+     "backs": 1,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 15.0 | friction 0.824 | sticky 1.242 | stiff 4494.0 | load 13.3 | guess 0.949",
+     "arrival": "fast lift",
+     "joint_nm": 9.574085512513,
+     "s": -2.0651911247854295,
+     "first_s": -0.2590303002810833,
+     "sag_mrad": 1.6565100693163304,
+     "low_mrad": 1.6805407157386432,
+     "end_speed_mrad_s": 0.2864720436753495,
+     "state": 2,
+     "backs": 1,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 14.0 | friction 2.171 | sticky 1.056 | stiff 952.0 | load 10.92 | guess 1.077",
+     "arrival": "slow lift",
+     "joint_nm": 6.386186375739274,
+     "s": -1.0953309628142822,
+     "first_s": 1.1335656135676027,
+     "sag_mrad": 0.3093174743099558,
+     "low_mrad": 0.6185063602193175,
+     "end_speed_mrad_s": 0.11277154624604727,
+     "state": 1,
+     "backs": 0,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 14.0 | friction 0.899 | sticky 1.486 | stiff 576.0 | load 18.2 | guess 1.034",
+     "arrival": "fast lowering",
+     "joint_nm": 12.357797772800259,
+     "s": -2.3443916564274927,
+     "first_s": -0.18231527646888554,
+     "sag_mrad": -1.655989134228708,
+     "low_mrad": 1.668621623197586,
+     "end_speed_mrad_s": 2.828823059131825,
+     "state": 2,
+     "backs": 1,
+     "fulls": 0,
+     "error": null
+    },
+    {
+     "way": "ratio 12.0 | friction 0.716 | sticky 1.482 | stiff 3775.0 | load 12.82 | guess 0.937",
+     "arrival": "slow lowering",
+     "joint_nm": 9.291903151254772,
+     "s": -2.3107318223146898,
+     "first_s": -1.2231074209587385,
+     "sag_mrad": 1.5052485538225024,
+     "low_mrad": 1.5539190794289226,
+     "end_speed_mrad_s": 0.4193968582152396,
+     "state": 2,
+     "backs": 1,
+     "fulls": 0,
+     "error": null
+    }
+   ]
+  }
+ },
+ "wrong": {
+  "slow lift | believes 0.5 of the load": {
+   "joint_nm": 15.636638872663674,
+   "load_nm": 17.28,
+   "s": -0.6172017925034883,
+   "first_s": 0.9240828643872793,
+   "iq_a": 15.758125278526679,
+   "heat_w": 10.094190234611798,
+   "first_iq_a": 19.93835202631749,
+   "sag_mrad": 2.252032057213693,
+   "low_mrad": 2.2584554212267127,
+   "end_speed_mrad_s": 0.05675295057177018,
+   "code": 0,
+   "ease_t": 1.8,
+   "back_t": 3.304,
+   "state": 2,
+   "backs": 1,
+   "fulls": 0
+  },
+  "slow lift | believes 0.7 of the load": {
+   "joint_nm": 15.63189447383824,
+   "load_nm": 17.28,
+   "s": -0.6189836598062372,
+   "first_s": 0.9144953722993716,
+   "iq_a": 15.753307899400383,
+   "heat_w": 10.088036463475719,
+   "first_iq_a": 19.91226182688443,
+   "sag_mrad": 2.1964752020942058,
+   "low_mrad": 2.205332953118311,
+   "end_speed_mrad_s": 0.06762074358713718,
+   "code": 0,
+   "ease_t": 1.8,
+   "back_t": 3.295067,
+   "state": 2,
+   "backs": 1,
+   "fulls": 0
+  },
+  "slow lift | believes 0.85 of the load": {
+   "joint_nm": 15.011439067231883,
+   "load_nm": 17.28,
+   "s": -0.852009853961523,
+   "first_s": 0.9247166576090043,
+   "iq_a": 15.12362109362121,
+   "heat_w": 9.297686535390287,
+   "first_iq_a": 19.940076007074982,
+   "sag_mrad": 1.9242432853746605,
+   "low_mrad": 1.9573426670698169,
+   "end_speed_mrad_s": 0.47226332180065533,
+   "code": 0,
+   "ease_t": 1.8,
+   "back_t": 3.145067,
+   "state": 2,
+   "backs": 1,
+   "fulls": 0
+  },
+  "slow lift | believes 1.2 of the load": {
+   "joint_nm": 18.482328995790493,
+   "load_nm": 17.28,
+   "s": 0.4515621058796883,
+   "first_s": 0.9284069539903236,
+   "iq_a": 18.653758480799905,
+   "heat_w": 14.14471031538537,
+   "first_iq_a": 19.95012326155032,
+   "sag_mrad": -2.238332128107978,
+   "low_mrad": -0.059253816288684646,
+   "end_speed_mrad_s": 0.02537440018287275,
+   "code": 0,
+   "ease_t": 1.8,
+   "back_t": 2.043067,
+   "state": 2,
+   "backs": 1,
+   "fulls": 0
+  },
+  "slow lift | believes 1.5 of the load": {
+   "joint_nm": 18.494692565060404,
+   "load_nm": 17.28,
+   "s": 0.4562055266033482,
+   "first_s": 0.9227183278866201,
+   "iq_a": 18.66636082608059,
+   "heat_w": 14.163828073238918,
+   "first_iq_a": 19.934641904037136,
+   "sag_mrad": -2.23801564090631,
+   "low_mrad": -0.04611215922945,
+   "end_speed_mrad_s": 0.028909905407550618,
+   "code": 0,
+   "ease_t": 1.8,
+   "back_t": 2.048,
+   "state": 2,
+   "backs": 1,
+   "fulls": 0
+  },
+  "slow lift | friction doubled | believes 0.5 of the load": {
+   "joint_nm": 12.787681507547951,
+   "load_nm": 17.28,
+   "s": -0.8435963891065451,
+   "first_s": 0.9525242089207678,
+   "iq_a": 12.871057686539363,
+   "heat_w": 6.734300371761349,
+   "first_iq_a": 22.614933611473628,
+   "sag_mrad": 2.286523996820722,
+   "low_mrad": 2.3236670090680533,
+   "end_speed_mrad_s": 0.3519682050974542,
+   "code": 0,
+   "ease_t": 1.8,
+   "back_t": 4.64,
+   "state": 2,
+   "backs": 1,
+   "fulls": 0
+  },
+  "slow lift | friction doubled | believes 1.2 of the load": {
+   "joint_nm": 20.57473344735873,
+   "load_nm": 17.28,
+   "s": 0.6187061856656753,
+   "first_s": 0.9518156908000742,
+   "iq_a": 20.79179733973886,
+   "heat_w": 17.57298147453155,
+   "first_iq_a": 22.611060974233705,
+   "sag_mrad": -0.18288387663234484,
+   "low_mrad": -0.030782659812822466,
+   "end_speed_mrad_s": 0.030424113467353867,
+   "code": 0,
+   "ease_t": 1.8,
+   "back_t": 2.248,
+   "state": 2,
+   "backs": 1,
+   "fulls": 0
+  },
+  "slow lift | friction doubled | believes 1.5 of the load": {
+   "joint_nm": 20.900661465550012,
+   "load_nm": 17.28,
+   "s": 0.6799110400669801,
+   "first_s": 0.9565291452441168,
+   "iq_a": 21.12558171915344,
+   "heat_w": 18.14171165883115,
+   "first_iq_a": 22.636848305394885,
+   "sag_mrad": -2.459065730216148,
+   "low_mrad": -0.05319164754180594,
+   "end_speed_mrad_s": 0.033276243294620825,
+   "code": 0,
+   "ease_t": 1.8,
+   "back_t": 2.056,
+   "state": 2,
+   "backs": 1,
+   "fulls": 0
+  },
+  "slow lowering | believes 0.5 of the load": {
+   "joint_nm": 15.660165240995546,
+   "load_nm": 17.28,
+   "s": -0.6083659277236851,
+   "first_s": -0.93924838039424,
+   "iq_a": 15.782011361650262,
+   "heat_w": 10.124800575305816,
+   "first_iq_a": 14.888022620942131,
+   "sag_mrad": 2.3925156557322858,
+   "low_mrad": 2.3995449817844072,
+   "end_speed_mrad_s": 0.05769809400382942,
+   "code": 0,
+   "ease_t": 1.8,
+   "back_t": 2.037067,
+   "state": 2,
+   "backs": 1,
+   "fulls": 0
+  },
+  "slow lowering | believes 0.7 of the load": {
+   "joint_nm": 15.66923763051572,
+   "load_nm": 17.28,
+   "s": -0.6049585846990772,
+   "first_s": -0.9374844018370454,
+   "iq_a": 15.791221358463602,
+   "heat_w": 10.136622949806577,
+   "first_iq_a": 14.892784681739982,
+   "sag_mrad": 2.411168898974525,
+   "low_mrad": 2.425723292003079,
+   "end_speed_mrad_s": 0.13927112508449646,
+   "code": 0,
+   "ease_t": 1.8,
+   "back_t": 2.037067,
+   "state": 2,
+   "backs": 1,
+   "fulls": 0
+  },
+  "slow lowering | believes 0.85 of the load": {
+   "joint_nm": 15.15380836467424,
+   "load_nm": 17.28,
+   "s": -0.7985398137389507,
+   "first_s": -0.9438879325875744,
+   "iq_a": 15.268059215337239,
+   "heat_w": 9.476129867645609,
+   "first_iq_a": 14.875496723426865,
+   "sag_mrad": 1.8880739686795156,
+   "low_mrad": 1.9215227547837443,
+   "end_speed_mrad_s": 0.2865407950571196,
+   "code": 0,
+   "ease_t": 1.8,
+   "back_t": 1.834,
+   "state": 2,
+   "backs": 1,
+   "fulls": 0
+  },
+  "slow lowering | believes 1.2 of the load": {
+   "joint_nm": 18.4974340846777,
+   "load_nm": 17.28,
+   "s": 0.457235166889851,
+   "first_s": -0.9340826084973268,
+   "iq_a": 18.669163304100906,
+   "heat_w": 14.168099829742104,
+   "first_iq_a": 14.901970386158961,
+   "sag_mrad": -2.1571523438481677,
+   "low_mrad": 0.05383591996976911,
+   "end_speed_mrad_s": 0.07550511062499819,
+   "code": 0,
+   "ease_t": 1.8,
+   "back_t": 3.310067,
+   "state": 2,
+   "backs": 1,
+   "fulls": 0
+  },
+  "slow lowering | believes 1.5 of the load": {
+   "joint_nm": 18.500604154387798,
+   "load_nm": 17.28,
+   "s": 0.45842575894833837,
+   "first_s": -0.9334669495831377,
+   "iq_a": 18.672397002296872,
+   "heat_w": 14.172979304748283,
+   "first_iq_a": 14.903634205814182,
+   "sag_mrad": -2.142951969842044,
+   "low_mrad": 0.06626946632803943,
+   "end_speed_mrad_s": 0.04991233239509838,
+   "code": 0,
+   "ease_t": 1.8,
+   "back_t": 3.311067,
+   "state": 2,
+   "backs": 1,
+   "fulls": 0
+  },
+  "slow lowering | friction doubled | believes 0.5 of the load": {
+   "joint_nm": 12.931670209095206,
+   "load_nm": 17.28,
+   "s": -0.8165572669023885,
+   "first_s": -0.9693841694217372,
+   "iq_a": 13.016720706144074,
+   "heat_w": 6.887558999393443,
+   "first_iq_a": 12.193734910757208,
+   "sag_mrad": 2.896757298097574,
+   "low_mrad": 2.9125485729830647,
+   "end_speed_mrad_s": 0.1647517822539846,
+   "code": 0,
+   "ease_t": 1.8,
+   "back_t": 2.033067,
+   "state": 2,
+   "backs": 1,
+   "fulls": 0
+  },
+  "slow lowering | friction doubled | believes 1.2 of the load": {
+   "joint_nm": 20.60416575662547,
+   "load_nm": 17.28,
+   "s": 0.6242331735366833,
+   "first_s": -0.9738218066501535,
+   "iq_a": 20.82192330804629,
+   "heat_w": 17.62393141999721,
+   "first_iq_a": 12.169847816041372,
+   "sag_mrad": -0.1960964773169982,
+   "low_mrad": 0.09161039101646118,
+   "end_speed_mrad_s": 0.04149618834486633,
+   "code": 0,
+   "ease_t": 1.8,
+   "back_t": 3.971067,
+   "state": 2,
+   "backs": 1,
+   "fulls": 0
+  },
+  "slow lowering | friction doubled | believes 1.5 of the load": {
+   "joint_nm": 20.941022350770595,
+   "load_nm": 17.28,
+   "s": 0.6874902660480486,
+   "first_s": -0.9707208053467771,
+   "iq_a": 21.166928029370577,
+   "heat_w": 18.212820952250944,
+   "first_iq_a": 12.186540844688615,
+   "sag_mrad": -2.1675143978606703,
+   "low_mrad": 0.11578425979152929,
+   "end_speed_mrad_s": 0.20068338999759622,
+   "code": 0,
+   "ease_t": 1.8,
+   "back_t": 4.665333,
+   "state": 2,
+   "backs": 1,
+   "fulls": 0
+  }
+ },
+ "repair": {
+  "first law | seed 5511": {
+   "joints": 48,
+   "errors": 0,
+   "over": 1,
+   "worst": 1.107,
+   "mean": 0.97,
+   "most_A": 19.3,
+   "sag_worst_mrad": 3.2,
+   "unfinished": 0,
+   "codes": 0,
+   "moving": 0,
+   "rows": [
+    [
+     0.725,
+     12.6,
+     -2.41,
+     2
+    ],
+    [
+     1.034,
+     18.02,
+     -0.05,
+     2
+    ],
+    [
+     0.948,
+     16.52,
+     -0.74,
+     2
+    ],
+    [
+     0.987,
+     17.2,
+     0.09,
+     2
+    ],
+    [
+     0.963,
+     16.78,
+     -0.49,
+     2
+    ],
+    [
+     0.935,
+     16.29,
+     -0.01,
+     2
+    ],
+    [
+     0.954,
+     16.62,
+     -0.01,
+     2
+    ],
+    [
+     0.959,
+     16.71,
+     -0.26,
+     2
+    ],
+    [
+     1.003,
+     17.48,
+     -0.01,
+     2
+    ],
+    [
+     1.014,
+     17.67,
+     -0.55,
+     2
+    ],
+    [
+     0.963,
+     16.78,
+     0.03,
+     2
+    ],
+    [
+     0.92,
+     16.03,
+     0.27,
+     2
+    ],
+    [
+     0.908,
+     15.81,
+     -0.91,
+     2
+    ],
+    [
+     0.99,
+     17.25,
+     0.08,
+     2
+    ],
+    [
+     1.012,
+     17.64,
+     -0.01,
+     2
+    ],
+    [
+     0.994,
+     17.32,
+     0.07,
+     2
+    ],
+    [
+     0.916,
+     15.95,
+     2.15,
+     2
+    ],
+    [
+     1.061,
+     18.5,
+     -0.01,
+     2
+    ],
+    [
+     1.004,
+     17.5,
+     0.79,
+     2
+    ],
+    [
+     0.953,
+     16.6,
+     -0.0,
+     2
+    ],
+    [
+     1.01,
+     17.6,
+     0.08,
+     2
+    ],
+    [
+     1.021,
+     17.79,
+     0.06,
+     2
+    ],
+    [
+     0.936,
+     16.31,
+     -0.28,
+     2
+    ],
+    [
+     1.042,
+     18.17,
+     -0.4,
+     2
+    ],
+    [
+     0.838,
+     14.59,
+     -2.39,
+     2
+    ],
+    [
+     1.034,
+     18.03,
+     -0.07,
+     2
+    ],
+    [
+     1.061,
+     18.5,
+     -4.04,
+     2
+    ],
+    [
+     0.919,
+     16.01,
+     0.02,
+     2
+    ],
+    [
+     1.038,
+     18.1,
+     3.24,
+     2
+    ],
+    [
+     0.972,
+     16.94,
+     0.01,
+     2
+    ],
+    [
+     1.036,
+     18.05,
+     -8.48,
+     2
+    ],
+    [
+     1.016,
+     17.71,
+     0.09,
+     2
+    ],
+    [
+     0.906,
+     15.78,
+     -0.19,
+     2
+    ],
+    [
+     1.082,
+     18.87,
+     -0.15,
+     2
+    ],
+    [
+     0.878,
+     15.29,
+     0.35,
+     2
+    ],
+    [
+     1.06,
+     18.48,
+     -0.02,
+     2
+    ],
+    [
+     0.953,
+     16.59,
+     0.03,
+     2
+    ],
+    [
+     0.92,
+     16.03,
+     0.14,
+     2
+    ],
+    [
+     0.994,
+     17.32,
+     0.03,
+     2
+    ],
+    [
+     1.048,
+     18.27,
+     0.12,
+     2
+    ],
+    [
+     0.945,
+     16.46,
+     0.04,
+     2
+    ],
+    [
+     1.008,
+     17.57,
+     -0.6,
+     2
+    ],
+    [
+     0.875,
+     15.23,
+     -9.83,
+     2
+    ],
+    [
+     1.015,
+     17.69,
+     -0.06,
+     2
+    ],
+    [
+     0.903,
+     15.73,
+     0.26,
+     2
+    ],
+    [
+     1.107,
+     19.31,
+     -0.01,
+     2
+    ],
+    [
+     1.025,
+     17.87,
+     -0.26,
+     2
+    ],
+    [
+     0.662,
+     11.5,
+     0.48,
+     2
+    ]
+   ]
+  },
+  "first law | seed 5512": {
+   "joints": 48,
+   "errors": 0,
+   "over": 3,
+   "worst": 1.402,
+   "mean": 0.967,
+   "most_A": 24.5,
+   "sag_worst_mrad": 6.9,
+   "unfinished": 0,
+   "codes": 0,
+   "moving": 0,
+   "rows": [
+    [
+     1.033,
+     18.0,
+     0.1,
+     2
+    ],
+    [
+     1.029,
+     17.94,
+     -0.21,
+     2
+    ],
+    [
+     0.953,
+     16.6,
+     0.99,
+     2
+    ],
+    [
+     1.027,
+     17.91,
+     -0.27,
+     2
+    ],
+    [
+     0.894,
+     15.57,
+     -10.22,
+     2
+    ],
+    [
+     0.989,
+     17.24,
+     -0.06,
+     2
+    ],
+    [
+     0.935,
+     16.28,
+     0.75,
+     2
+    ],
+    [
+     0.785,
+     13.67,
+     0.27,
+     2
+    ],
+    [
+     0.946,
+     16.48,
+     0.09,
+     2
+    ],
+    [
+     0.958,
+     16.69,
+     -0.15,
+     2
+    ],
+    [
+     1.014,
+     17.68,
+     -0.01,
+     2
+    ],
+    [
+     0.675,
+     11.73,
+     0.72,
+     2
+    ],
+    [
+     0.955,
+     16.63,
+     6.29,
+     2
+    ],
+    [
+     1.132,
+     19.76,
+     0.6,
+     2
+    ],
+    [
+     0.904,
+     15.74,
+     -6.87,
+     2
+    ],
+    [
+     0.644,
+     11.19,
+     0.82,
+     2
+    ],
+    [
+     0.988,
+     17.22,
+     0.17,
+     2
+    ],
+    [
+     1.214,
+     21.21,
+     -0.31,
+     2
+    ],
+    [
+     0.934,
+     16.27,
+     -0.31,
+     2
+    ],
+    [
+     1.003,
+     17.47,
+     0.01,
+     2
+    ],
+    [
+     0.951,
+     16.57,
+     -0.08,
+     2
+    ],
+    [
+     0.973,
+     16.96,
+     -0.07,
+     2
+    ],
+    [
+     0.983,
+     17.12,
+     -2.28,
+     2
+    ],
+    [
+     0.941,
+     16.39,
+     -0.03,
+     2
+    ],
+    [
+     1.059,
+     18.46,
+     0.58,
+     2
+    ],
+    [
+     1.045,
+     18.21,
+     -0.07,
+     2
+    ],
+    [
+     0.943,
+     16.43,
+     -0.01,
+     2
+    ],
+    [
+     1.007,
+     17.56,
+     0.49,
+     2
+    ],
+    [
+     0.744,
+     12.94,
+     6.93,
+     2
+    ],
+    [
+     1.402,
+     24.54,
+     -0.45,
+     2
+    ],
+    [
+     0.957,
+     16.68,
+     0.72,
+     2
+    ],
+    [
+     0.984,
+     17.15,
+     0.18,
+     2
+    ],
+    [
+     0.997,
+     17.37,
+     0.95,
+     2
+    ],
+    [
+     1.053,
+     18.36,
+     -0.08,
+     2
+    ],
+    [
+     1.074,
+     18.74,
+     0.51,
+     2
+    ],
+    [
+     0.966,
+     16.83,
+     -0.29,
+     2
+    ],
+    [
+     0.953,
+     16.6,
+     0.17,
+     2
+    ],
+    [
+     1.058,
+     18.44,
+     0.29,
+     2
+    ],
+    [
+     0.938,
+     16.33,
+     0.22,
+     2
+    ],
+    [
+     0.708,
+     12.31,
+     0.76,
+     2
+    ],
+    [
+     0.741,
+     12.89,
+     1.28,
+     2
+    ],
+    [
+     1.023,
+     17.83,
+     -0.38,
+     2
+    ],
+    [
+     0.891,
+     15.51,
+     2.5,
+     2
+    ],
+    [
+     0.942,
+     16.41,
+     0.06,
+     2
+    ],
+    [
+     1.061,
+     18.49,
+     -0.01,
+     2
+    ],
+    [
+     1.048,
+     18.28,
+     -0.33,
+     2
+    ],
+    [
+     0.971,
+     16.92,
+     -0.2,
+     2
+    ],
+    [
+     0.994,
+     17.33,
+     -0.03,
+     2
+    ]
+   ]
+  },
+  "first law | seed 5513": {
+   "joints": 48,
+   "errors": 0,
+   "over": 5,
+   "worst": 1.389,
+   "mean": 0.992,
+   "most_A": 24.3,
+   "sag_worst_mrad": 7.2,
+   "unfinished": 0,
+   "codes": 0,
+   "moving": 0,
+   "rows": [
+    [
+     0.892,
+     15.53,
+     -4.99,
+     2
+    ],
+    [
+     1.309,
+     22.89,
+     0.39,
+     2
+    ],
+    [
+     1.099,
+     19.18,
+     0.55,
+     2
+    ],
+    [
+     0.936,
+     16.31,
+     0.0,
+     2
+    ],
+    [
+     0.835,
+     14.53,
+     1.98,
+     2
+    ],
+    [
+     0.94,
+     16.37,
+     0.02,
+     2
+    ],
+    [
+     0.988,
+     17.22,
+     -0.14,
+     2
+    ],
+    [
+     1.047,
+     18.26,
+     -0.3,
+     2
+    ],
+    [
+     1.066,
+     18.59,
+     3.55,
+     2
+    ],
+    [
+     1.049,
+     18.29,
+     -0.64,
+     2
+    ],
+    [
+     0.862,
+     15.0,
+     -11.55,
+     2
+    ],
+    [
+     0.849,
+     14.78,
+     0.03,
+     2
+    ],
+    [
+     1.058,
+     18.45,
+     -0.06,
+     2
+    ],
+    [
+     1.389,
+     24.31,
+     -0.55,
+     2
+    ],
+    [
+     0.987,
+     17.2,
+     -0.05,
+     2
+    ],
+    [
+     0.865,
+     15.06,
+     0.33,
+     2
+    ],
+    [
+     0.769,
+     13.38,
+     0.27,
+     2
+    ],
+    [
+     1.038,
+     18.09,
+     -0.02,
+     2
+    ],
+    [
+     1.043,
+     18.19,
+     -1.07,
+     2
+    ],
+    [
+     1.031,
+     17.97,
+     0.06,
+     2
+    ],
+    [
+     0.986,
+     17.18,
+     0.11,
+     2
+    ],
+    [
+     0.977,
+     17.03,
+     -0.1,
+     2
+    ],
+    [
+     0.98,
+     17.08,
+     1.9,
+     2
+    ],
+    [
+     0.662,
+     11.51,
+     0.69,
+     2
+    ],
+    [
+     0.774,
+     13.46,
+     0.15,
+     2
+    ],
+    [
+     0.988,
+     17.22,
+     -0.02,
+     2
+    ],
+    [
+     0.836,
+     14.55,
+     0.37,
+     2
+    ],
+    [
+     0.985,
+     17.17,
+     0.09,
+     2
+    ],
+    [
+     0.969,
+     16.88,
+     -0.03,
+     2
+    ],
+    [
+     1.208,
+     21.09,
+     -0.27,
+     2
+    ],
+    [
+     1.069,
+     18.64,
+     -1.11,
+     2
+    ],
+    [
+     0.982,
+     17.11,
+     -0.05,
+     2
+    ],
+    [
+     1.025,
+     17.87,
+     0.08,
+     2
+    ],
+    [
+     1.027,
+     17.9,
+     -0.07,
+     2
+    ],
+    [
+     0.977,
+     17.03,
+     0.38,
+     2
+    ],
+    [
+     1.058,
+     18.45,
+     0.2,
+     2
+    ],
+    [
+     1.048,
+     18.28,
+     -0.03,
+     2
+    ],
+    [
+     0.922,
+     16.06,
+     -0.31,
+     2
+    ],
+    [
+     0.932,
+     16.23,
+     0.02,
+     2
+    ],
+    [
+     1.016,
+     17.71,
+     -0.36,
+     2
+    ],
+    [
+     1.058,
+     18.44,
+     0.51,
+     2
+    ],
+    [
+     1.058,
+     18.45,
+     0.14,
+     2
+    ],
+    [
+     1.056,
+     18.42,
+     -0.19,
+     2
+    ],
+    [
+     0.978,
+     17.03,
+     0.17,
+     2
+    ],
+    [
+     0.828,
+     14.41,
+     7.15,
+     2
+    ],
+    [
+     1.096,
+     19.12,
+     0.49,
+     2
+    ],
+    [
+     0.999,
+     17.41,
+     -0.13,
+     2
+    ],
+    [
+     1.065,
+     18.57,
+     -0.05,
+     2
+    ]
+   ]
+  },
+  "first law | seed 5512, bad-day motor": {
+   "joints": 48,
+   "errors": 0,
+   "over": 5,
+   "worst": 1.396,
+   "mean": 0.918,
+   "most_A": 27.2,
+   "sag_worst_mrad": 5.7,
+   "unfinished": 0,
+   "codes": 0,
+   "moving": 0,
+   "rows": [
+    [
+     0.93,
+     18.01,
+     0.55,
+     2
+    ],
+    [
+     1.076,
+     20.87,
+     -0.26,
+     2
+    ],
+    [
+     1.139,
+     22.11,
+     0.28,
+     2
+    ],
+    [
+     0.925,
+     17.92,
+     -0.23,
+     2
+    ],
+    [
+     0.948,
+     18.36,
+     -10.09,
+     2
+    ],
+    [
+     0.89,
+     17.24,
+     -0.02,
+     2
+    ],
+    [
+     0.98,
+     19.0,
+     0.6,
+     2
+    ],
+    [
+     0.676,
+     13.07,
+     0.47,
+     2
+    ],
+    [
+     0.842,
+     16.3,
+     0.53,
+     2
+    ],
+    [
+     0.863,
+     16.7,
+     -0.07,
+     2
+    ],
+    [
+     0.915,
+     17.71,
+     0.05,
+     2
+    ],
+    [
+     0.677,
+     13.09,
+     0.72,
+     2
+    ],
+    [
+     0.962,
+     18.64,
+     5.01,
+     2
+    ],
+    [
+     1.128,
+     21.91,
+     0.59,
+     2
+    ],
+    [
+     1.064,
+     20.65,
+     -5.77,
+     2
+    ],
+    [
+     0.647,
+     12.51,
+     0.84,
+     2
+    ],
+    [
+     0.89,
+     17.24,
+     0.29,
+     2
+    ],
+    [
+     0.927,
+     17.95,
+     -0.23,
+     2
+    ],
+    [
+     0.84,
+     16.27,
+     -0.39,
+     2
+    ],
+    [
+     0.903,
+     17.48,
+     0.05,
+     2
+    ],
+    [
+     0.858,
+     16.61,
+     0.38,
+     2
+    ],
+    [
+     0.876,
+     16.96,
+     -0.03,
+     2
+    ],
+    [
+     0.849,
+     16.44,
+     0.3,
+     2
+    ],
+    [
+     0.847,
+     16.39,
+     -0.06,
+     2
+    ],
+    [
+     0.953,
+     18.47,
+     0.25,
+     2
+    ],
+    [
+     0.941,
+     18.22,
+     -0.03,
+     2
+    ],
+    [
+     0.848,
+     16.42,
+     -0.02,
+     2
+    ],
+    [
+     0.908,
+     17.58,
+     0.6,
+     2
+    ],
+    [
+     0.871,
+     16.86,
+     5.67,
+     2
+    ],
+    [
+     1.396,
+     27.22,
+     -0.49,
+     2
+    ],
+    [
+     0.861,
+     16.67,
+     0.27,
+     2
+    ],
+    [
+     0.887,
+     17.17,
+     0.22,
+     2
+    ],
+    [
+     0.898,
+     17.38,
+     1.17,
+     2
+    ],
+    [
+     0.948,
+     18.36,
+     -0.05,
+     2
+    ],
+    [
+     1.118,
+     21.71,
+     0.46,
+     2
+    ],
+    [
+     0.87,
+     16.85,
+     -0.25,
+     2
+    ],
+    [
+     0.859,
+     16.63,
+     0.31,
+     2
+    ],
+    [
+     0.952,
+     18.45,
+     0.38,
+     2
+    ],
+    [
+     1.119,
+     21.73,
+     -0.16,
+     2
+    ],
+    [
+     0.711,
+     13.75,
+     0.76,
+     2
+    ],
+    [
+     0.875,
+     16.94,
+     0.23,
+     2
+    ],
+    [
+     0.921,
+     17.84,
+     -0.29,
+     2
+    ],
+    [
+     0.909,
+     17.6,
+     2.62,
+     2
+    ],
+    [
+     0.849,
+     16.43,
+     0.14,
+     2
+    ],
+    [
+     0.955,
+     18.5,
+     0.15,
+     2
+    ],
+    [
+     0.945,
+     18.3,
+     -0.23,
+     2
+    ],
+    [
+     0.937,
+     18.15,
+     -0.05,
+     2
+    ],
+    [
+     0.896,
+     17.34,
+     0.01,
+     2
+    ]
+   ]
+  },
+  "wait 150 ms | seed 5511": {
+   "joints": 48,
+   "errors": 0,
+   "over": 1,
+   "worst": 1.096,
+   "mean": 0.997,
+   "most_A": 19.1,
+   "sag_worst_mrad": 3.2,
+   "unfinished": 0,
+   "codes": 0,
+   "moving": 0,
+   "rows": [
+    [
+     1.029,
+     17.93,
+     -2.54,
+     2
+    ],
+    [
+     1.034,
+     18.03,
+     -0.06,
+     2
+    ],
+    [
+     0.949,
+     16.53,
+     -0.76,
+     2
+    ],
+    [
+     0.987,
+     17.2,
+     0.08,
+     2
+    ],
+    [
+     0.962,
+     16.77,
+     -0.49,
+     2
+    ],
+    [
+     0.935,
+     16.28,
+     -0.03,
+     2
+    ],
+    [
+     0.954,
+     16.61,
+     -0.03,
+     2
+    ],
+    [
+     0.958,
+     16.7,
+     -0.26,
+     2
+    ],
+    [
+     1.003,
+     17.48,
+     -0.01,
+     2
+    ],
+    [
+     1.014,
+     17.67,
+     -0.62,
+     2
+    ],
+    [
+     0.963,
+     16.78,
+     0.01,
+     2
+    ],
+    [
+     0.92,
+     16.03,
+     0.29,
+     2
+    ],
+    [
+     0.94,
+     16.37,
+     -0.94,
+     2
+    ],
+    [
+     0.989,
+     17.24,
+     0.06,
+     2
+    ],
+    [
+     1.012,
+     17.65,
+     -0.03,
+     2
+    ],
+    [
+     0.994,
+     17.32,
+     0.08,
+     2
+    ],
+    [
+     0.93,
+     16.2,
+     2.11,
+     2
+    ],
+    [
+     1.062,
+     18.51,
+     -0.03,
+     2
+    ],
+    [
+     1.004,
+     17.5,
+     0.79,
+     2
+    ],
+    [
+     0.953,
+     16.6,
+     -0.01,
+     2
+    ],
+    [
+     1.01,
+     17.6,
+     0.11,
+     2
+    ],
+    [
+     1.02,
+     17.78,
+     0.03,
+     2
+    ],
+    [
+     1.096,
+     19.13,
+     -0.46,
+     2
+    ],
+    [
+     1.042,
+     18.17,
+     -0.37,
+     2
+    ],
+    [
+     1.008,
+     17.57,
+     -2.44,
+     2
+    ],
+    [
+     1.034,
+     18.02,
+     -0.09,
+     2
+    ],
+    [
+     1.061,
+     18.5,
+     -4.03,
+     2
+    ],
+    [
+     0.919,
+     16.01,
+     0.02,
+     2
+    ],
+    [
+     1.038,
+     18.1,
+     3.24,
+     2
+    ],
+    [
+     0.972,
+     16.94,
+     -0.02,
+     2
+    ],
+    [
+     0.936,
+     16.31,
+     -8.41,
+     2
+    ],
+    [
+     1.017,
+     17.72,
+     0.1,
+     2
+    ],
+    [
+     0.995,
+     17.33,
+     -0.23,
+     2
+    ],
+    [
+     1.029,
+     17.94,
+     -0.12,
+     2
+    ],
+    [
+     1.028,
+     17.92,
+     0.09,
+     2
+    ],
+    [
+     1.06,
+     18.48,
+     0.02,
+     2
+    ],
+    [
+     0.953,
+     16.59,
+     0.02,
+     2
+    ],
+    [
+     0.921,
+     16.04,
+     0.13,
+     2
+    ],
+    [
+     0.994,
+     17.33,
+     0.02,
+     2
+    ],
+    [
+     1.047,
+     18.26,
+     0.12,
+     2
+    ],
+    [
+     0.945,
+     16.46,
+     0.06,
+     2
+    ],
+    [
+     1.008,
+     17.57,
+     -0.62,
+     2
+    ],
+    [
+     1.06,
+     18.49,
+     -9.92,
+     2
+    ],
+    [
+     1.015,
+     17.69,
+     -0.04,
+     2
+    ],
+    [
+     1.037,
+     18.08,
+     0.24,
+     2
+    ],
+    [
+     1.038,
+     18.1,
+     0.02,
+     2
+    ],
+    [
+     1.025,
+     17.87,
+     -0.26,
+     2
+    ],
+    [
+     0.979,
+     17.06,
+     0.37,
+     2
+    ]
+   ]
+  },
+  "wait 150 ms | seed 5512": {
+   "joints": 48,
+   "errors": 0,
+   "over": 0,
+   "worst": 1.069,
+   "mean": 0.994,
+   "most_A": 18.6,
+   "sag_worst_mrad": 6.8,
+   "unfinished": 0,
+   "codes": 0,
+   "moving": 0,
+   "rows": [
+    [
+     1.032,
+     17.99,
+     0.12,
+     2
+    ],
+    [
+     1.029,
+     17.94,
+     -0.22,
+     2
+    ],
+    [
+     0.953,
+     16.6,
+     0.95,
+     2
+    ],
+    [
+     1.027,
+     17.9,
+     -0.28,
+     2
+    ],
+    [
+     0.997,
+     17.37,
+     -10.3,
+     2
+    ],
+    [
+     0.99,
+     17.25,
+     -0.1,
+     2
+    ],
+    [
+     0.934,
+     16.26,
+     0.74,
+     2
+    ],
+    [
+     0.941,
+     16.39,
+     0.22,
+     2
+    ],
+    [
+     0.933,
+     16.25,
+     0.12,
+     2
+    ],
+    [
+     0.958,
+     16.69,
+     -0.17,
+     2
+    ],
+    [
+     1.015,
+     17.7,
+     -0.02,
+     2
+    ],
+    [
+     0.964,
+     16.8,
+     0.56,
+     2
+    ],
+    [
+     1.069,
+     18.65,
+     6.26,
+     2
+    ],
+    [
+     1.054,
+     18.37,
+     0.62,
+     2
+    ],
+    [
+     1.009,
+     17.58,
+     -6.94,
+     2
+    ],
+    [
+     0.982,
+     17.12,
+     0.67,
+     2
+    ],
+    [
+     0.988,
+     17.22,
+     0.22,
+     2
+    ],
+    [
+     1.029,
+     17.94,
+     -0.25,
+     2
+    ],
+    [
+     0.934,
+     16.27,
+     -0.32,
+     2
+    ],
+    [
+     1.003,
+     17.47,
+     0.02,
+     2
+    ],
+    [
+     0.951,
+     16.57,
+     -0.07,
+     2
+    ],
+    [
+     0.973,
+     16.95,
+     -0.09,
+     2
+    ],
+    [
+     1.038,
+     18.1,
+     -2.28,
+     2
+    ],
+    [
+     0.941,
+     16.39,
+     -0.04,
+     2
+    ],
+    [
+     1.059,
+     18.46,
+     0.6,
+     2
+    ],
+    [
+     1.045,
+     18.21,
+     -0.06,
+     2
+    ],
+    [
+     0.942,
+     16.42,
+     -0.02,
+     2
+    ],
+    [
+     1.008,
+     17.57,
+     0.52,
+     2
+    ],
+    [
+     0.99,
+     17.26,
+     6.84,
+     2
+    ],
+    [
+     0.982,
+     17.11,
+     -0.23,
+     2
+    ],
+    [
+     0.957,
+     16.68,
+     0.66,
+     2
+    ],
+    [
+     0.985,
+     17.16,
+     0.21,
+     2
+    ],
+    [
+     0.997,
+     17.37,
+     0.96,
+     2
+    ],
+    [
+     1.053,
+     18.36,
+     -0.11,
+     2
+    ],
+    [
+     0.992,
+     17.28,
+     0.59,
+     2
+    ],
+    [
+     0.966,
+     16.83,
+     -0.3,
+     2
+    ],
+    [
+     0.952,
+     16.58,
+     0.21,
+     2
+    ],
+    [
+     1.057,
+     18.44,
+     0.27,
+     2
+    ],
+    [
+     0.995,
+     17.33,
+     0.15,
+     2
+    ],
+    [
+     1.036,
+     18.06,
+     0.57,
+     2
+    ],
+    [
+     0.972,
+     16.94,
+     1.08,
+     2
+    ],
+    [
+     1.023,
+     17.83,
+     -0.38,
+     2
+    ],
+    [
+     0.887,
+     15.44,
+     2.51,
+     2
+    ],
+    [
+     0.942,
+     16.41,
+     0.08,
+     2
+    ],
+    [
+     1.061,
+     18.5,
+     0.02,
+     2
+    ],
+    [
+     1.048,
+     18.28,
+     -0.34,
+     2
+    ],
+    [
+     1.039,
+     18.11,
+     -0.35,
+     2
+    ],
+    [
+     0.994,
+     17.32,
+     -0.0,
+     2
+    ]
+   ]
+  },
+  "wait 150 ms | seed 5513": {
+   "joints": 48,
+   "errors": 0,
+   "over": 0,
+   "worst": 1.072,
+   "mean": 1.0,
+   "most_A": 18.7,
+   "sag_worst_mrad": 7.1,
+   "unfinished": 0,
+   "codes": 0,
+   "moving": 0,
+   "rows": [
+    [
+     0.945,
+     16.46,
+     -5.1,
+     2
+    ],
+    [
+     0.964,
+     16.8,
+     0.77,
+     2
+    ],
+    [
+     0.975,
+     17.0,
+     0.71,
+     2
+    ],
+    [
+     0.936,
+     16.31,
+     -0.0,
+     2
+    ],
+    [
+     0.942,
+     16.41,
+     1.83,
+     2
+    ],
+    [
+     0.939,
+     16.36,
+     -0.0,
+     2
+    ],
+    [
+     0.989,
+     17.23,
+     -0.14,
+     2
+    ],
+    [
+     1.047,
+     18.26,
+     -0.31,
+     2
+    ],
+    [
+     1.025,
+     17.87,
+     3.61,
+     2
+    ],
+    [
+     1.049,
+     18.29,
+     -0.67,
+     2
+    ],
+    [
+     1.028,
+     17.92,
+     -11.62,
+     2
+    ],
+    [
+     0.93,
+     16.2,
+     0.0,
+     2
+    ],
+    [
+     1.058,
+     18.45,
+     -0.02,
+     2
+    ],
+    [
+     0.962,
+     16.76,
+     -0.25,
+     2
+    ],
+    [
+     0.987,
+     17.21,
+     -0.07,
+     2
+    ],
+    [
+     0.926,
+     16.13,
+     0.27,
+     2
+    ],
+    [
+     1.072,
+     18.7,
+     -0.01,
+     2
+    ],
+    [
+     1.038,
+     18.09,
+     -0.03,
+     2
+    ],
+    [
+     1.043,
+     18.19,
+     -1.07,
+     2
+    ],
+    [
+     1.031,
+     17.97,
+     0.08,
+     2
+    ],
+    [
+     0.985,
+     17.17,
+     0.13,
+     2
+    ],
+    [
+     0.977,
+     17.03,
+     -0.14,
+     2
+    ],
+    [
+     0.981,
+     17.09,
+     1.9,
+     2
+    ],
+    [
+     0.939,
+     16.36,
+     0.53,
+     2
+    ],
+    [
+     1.056,
+     18.41,
+     -0.12,
+     2
+    ],
+    [
+     0.988,
+     17.21,
+     -0.04,
+     2
+    ],
+    [
+     1.01,
+     17.61,
+     0.16,
+     2
+    ],
+    [
+     0.985,
+     17.17,
+     0.08,
+     2
+    ],
+    [
+     0.968,
+     16.87,
+     -0.02,
+     2
+    ],
+    [
+     0.948,
+     16.51,
+     -0.18,
+     2
+    ],
+    [
+     1.069,
+     18.64,
+     -1.11,
+     2
+    ],
+    [
+     0.982,
+     17.11,
+     -0.05,
+     2
+    ],
+    [
+     1.026,
+     17.88,
+     0.11,
+     2
+    ],
+    [
+     1.027,
+     17.9,
+     -0.1,
+     2
+    ],
+    [
+     1.018,
+     17.74,
+     0.29,
+     2
+    ],
+    [
+     1.058,
+     18.45,
+     0.2,
+     2
+    ],
+    [
+     1.048,
+     18.28,
+     -0.02,
+     2
+    ],
+    [
+     0.921,
+     16.04,
+     -0.36,
+     2
+    ],
+    [
+     0.931,
+     16.22,
+     -0.02,
+     2
+    ],
+    [
+     1.017,
+     17.72,
+     -0.34,
+     2
+    ],
+    [
+     1.058,
+     18.44,
+     0.51,
+     2
+    ],
+    [
+     1.057,
+     18.44,
+     0.13,
+     2
+    ],
+    [
+     1.057,
+     18.44,
+     -0.18,
+     2
+    ],
+    [
+     0.977,
+     17.02,
+     0.19,
+     2
+    ],
+    [
+     0.918,
+     16.0,
+     7.1,
+     2
+    ],
+    [
+     1.069,
+     18.64,
+     0.51,
+     2
+    ],
+    [
+     0.999,
+     17.42,
+     -0.16,
+     2
+    ],
+    [
+     1.065,
+     18.57,
+     -0.05,
+     2
+    ]
+   ]
+  },
+  "wait 150 ms | seed 5512, bad-day motor": {
+   "joints": 48,
+   "errors": 0,
+   "over": 0,
+   "worst": 0.963,
+   "mean": 0.899,
+   "most_A": 18.7,
+   "sag_worst_mrad": 5.7,
+   "unfinished": 1,
+   "codes": 0,
+   "moving": 0,
+   "rows": [
+    [
+     0.93,
+     18.01,
+     0.58,
+     2
+    ],
+    [
+     0.927,
+     17.96,
+     -0.15,
+     2
+    ],
+    [
+     0.858,
+     16.6,
+     0.58,
+     2
+    ],
+    [
+     0.926,
+     17.93,
+     -0.21,
+     2
+    ],
+    [
+     0.903,
+     17.48,
+     -10.1,
+     2
+    ],
+    [
+     0.89,
+     17.24,
+     -0.05,
+     2
+    ],
+    [
+     0.842,
+     16.29,
+     0.65,
+     2
+    ],
+    [
+     0.847,
+     16.39,
+     0.29,
+     2
+    ],
+    [
+     0.842,
+     16.29,
+     0.5,
+     2
+    ],
+    [
+     0.863,
+     16.71,
+     -0.09,
+     2
+    ],
+    [
+     0.914,
+     17.71,
+     0.02,
+     2
+    ],
+    [
+     0.869,
+     16.83,
+     0.57,
+     2
+    ],
+    [
+     0.963,
+     18.67,
+     5.03,
+     2
+    ],
+    [
+     0.948,
+     18.37,
+     0.66,
+     2
+    ],
+    [
+     0.908,
+     17.59,
+     -5.68,
+     2
+    ],
+    [
+     0.884,
+     17.12,
+     0.71,
+     2
+    ],
+    [
+     0.89,
+     17.23,
+     0.32,
+     2
+    ],
+    [
+     0.926,
+     17.95,
+     -0.23,
+     2
+    ],
+    [
+     0.841,
+     16.28,
+     -0.39,
+     2
+    ],
+    [
+     0.903,
+     17.48,
+     0.06,
+     2
+    ],
+    [
+     0.858,
+     16.6,
+     0.38,
+     2
+    ],
+    [
+     0.876,
+     16.96,
+     -0.06,
+     2
+    ],
+    [
+     0.935,
+     18.11,
+     0.24,
+     2
+    ],
+    [
+     0.847,
+     16.39,
+     -0.06,
+     2
+    ],
+    [
+     0.953,
+     18.47,
+     0.26,
+     2
+    ],
+    [
+     0.94,
+     18.22,
+     -0.03,
+     2
+    ],
+    [
+     0.849,
+     16.43,
+     -0.03,
+     2
+    ],
+    [
+     0.908,
+     17.58,
+     0.59,
+     2
+    ],
+    [
+     0.891,
+     17.26,
+     5.67,
+     2
+    ],
+    [
+     0.912,
+     17.66,
+     -0.24,
+     1
+    ],
+    [
+     0.862,
+     16.69,
+     0.27,
+     2
+    ],
+    [
+     0.887,
+     17.17,
+     0.22,
+     2
+    ],
+    [
+     0.897,
+     17.38,
+     1.18,
+     2
+    ],
+    [
+     0.948,
+     18.37,
+     -0.05,
+     2
+    ],
+    [
+     0.892,
+     17.26,
+     0.6,
+     2
+    ],
+    [
+     0.87,
+     16.84,
+     -0.24,
+     2
+    ],
+    [
+     0.859,
+     16.62,
+     0.33,
+     2
+    ],
+    [
+     0.952,
+     18.45,
+     0.35,
+     2
+    ],
+    [
+     0.897,
+     17.36,
+     0.05,
+     2
+    ],
+    [
+     0.932,
+     18.06,
+     0.61,
+     2
+    ],
+    [
+     0.875,
+     16.94,
+     0.25,
+     2
+    ],
+    [
+     0.922,
+     17.85,
+     -0.33,
+     2
+    ],
+    [
+     0.918,
+     17.78,
+     2.6,
+     2
+    ],
+    [
+     0.849,
+     16.43,
+     0.13,
+     2
+    ],
+    [
+     0.955,
+     18.51,
+     0.18,
+     2
+    ],
+    [
+     0.944,
+     18.3,
+     -0.26,
+     2
+    ],
+    [
+     0.937,
+     18.15,
+     -0.07,
+     2
+    ],
+    [
+     0.895,
+     17.33,
+     0.03,
+     2
+    ]
+   ]
+  },
+  "slip limit 2 mrad | seed 5511": {
+   "joints": 48,
+   "errors": 0,
+   "over": 0,
+   "worst": 1.061,
+   "mean": 0.995,
+   "most_A": 18.5,
+   "sag_worst_mrad": 3.2,
+   "unfinished": 0,
+   "codes": 0,
+   "moving": 0,
+   "rows": [
+    [
+     1.029,
+     17.93,
+     -2.55,
+     2
+    ],
+    [
+     1.034,
+     18.02,
+     -0.05,
+     2
+    ],
+    [
+     0.948,
+     16.52,
+     -0.74,
+     2
+    ],
+    [
+     0.987,
+     17.2,
+     0.09,
+     2
+    ],
+    [
+     0.963,
+     16.78,
+     -0.49,
+     2
+    ],
+    [
+     0.935,
+     16.29,
+     -0.01,
+     2
+    ],
+    [
+     0.954,
+     16.62,
+     -0.01,
+     2
+    ],
+    [
+     0.959,
+     16.71,
+     -0.26,
+     2
+    ],
+    [
+     1.003,
+     17.48,
+     -0.01,
+     2
+    ],
+    [
+     1.014,
+     17.67,
+     -0.55,
+     2
+    ],
+    [
+     0.963,
+     16.78,
+     0.03,
+     2
+    ],
+    [
+     0.92,
+     16.03,
+     0.27,
+     2
+    ],
+    [
+     0.904,
+     15.75,
+     -0.91,
+     2
+    ],
+    [
+     0.99,
+     17.25,
+     0.08,
+     2
+    ],
+    [
+     1.012,
+     17.64,
+     -0.01,
+     2
+    ],
+    [
+     0.994,
+     17.32,
+     0.07,
+     2
+    ],
+    [
+     0.913,
+     15.9,
+     2.14,
+     2
+    ],
+    [
+     1.061,
+     18.5,
+     -0.01,
+     2
+    ],
+    [
+     1.004,
+     17.5,
+     0.79,
+     2
+    ],
+    [
+     0.953,
+     16.6,
+     -0.0,
+     2
+    ],
+    [
+     1.01,
+     17.6,
+     0.08,
+     2
+    ],
+    [
+     1.021,
+     17.79,
+     0.06,
+     2
+    ],
+    [
+     1.054,
+     18.37,
+     -0.41,
+     2
+    ],
+    [
+     1.042,
+     18.17,
+     -0.4,
+     2
+    ],
+    [
+     1.008,
+     17.57,
+     -2.44,
+     2
+    ],
+    [
+     1.034,
+     18.03,
+     -0.07,
+     2
+    ],
+    [
+     1.061,
+     18.5,
+     -4.04,
+     2
+    ],
+    [
+     0.919,
+     16.01,
+     0.02,
+     2
+    ],
+    [
+     1.038,
+     18.1,
+     3.24,
+     2
+    ],
+    [
+     0.972,
+     16.94,
+     0.01,
+     2
+    ],
+    [
+     0.936,
+     16.31,
+     -8.41,
+     2
+    ],
+    [
+     1.016,
+     17.71,
+     0.09,
+     2
+    ],
+    [
+     0.994,
+     17.32,
+     -0.25,
+     2
+    ],
+    [
+     1.029,
+     17.95,
+     -0.09,
+     2
+    ],
+    [
+     1.028,
+     17.92,
+     0.06,
+     2
+    ],
+    [
+     1.06,
+     18.48,
+     -0.02,
+     2
+    ],
+    [
+     0.953,
+     16.59,
+     0.03,
+     2
+    ],
+    [
+     0.92,
+     16.03,
+     0.14,
+     2
+    ],
+    [
+     0.994,
+     17.32,
+     0.03,
+     2
+    ],
+    [
+     1.048,
+     18.27,
+     0.12,
+     2
+    ],
+    [
+     0.945,
+     16.46,
+     0.04,
+     2
+    ],
+    [
+     1.008,
+     17.57,
+     -0.6,
+     2
+    ],
+    [
+     1.06,
+     18.49,
+     -9.93,
+     2
+    ],
+    [
+     1.015,
+     17.69,
+     -0.06,
+     2
+    ],
+    [
+     1.036,
+     18.06,
+     0.21,
+     2
+    ],
+    [
+     1.038,
+     18.1,
+     0.05,
+     2
+    ],
+    [
+     1.025,
+     17.87,
+     -0.26,
+     2
+    ],
+    [
+     0.978,
+     17.05,
+     0.33,
+     2
+    ]
+   ]
+  },
+  "slip limit 2 mrad | seed 5512": {
+   "joints": 48,
+   "errors": 0,
+   "over": 1,
+   "worst": 1.126,
+   "mean": 0.995,
+   "most_A": 19.6,
+   "sag_worst_mrad": 6.8,
+   "unfinished": 0,
+   "codes": 0,
+   "moving": 0,
+   "rows": [
+    [
+     1.033,
+     18.0,
+     0.1,
+     2
+    ],
+    [
+     1.029,
+     17.94,
+     -0.21,
+     2
+    ],
+    [
+     0.953,
+     16.59,
+     0.97,
+     2
+    ],
+    [
+     1.027,
+     17.91,
+     -0.27,
+     2
+    ],
+    [
+     0.901,
+     15.68,
+     -10.23,
+     2
+    ],
+    [
+     0.989,
+     17.24,
+     -0.06,
+     2
+    ],
+    [
+     0.935,
+     16.28,
+     0.75,
+     2
+    ],
+    [
+     0.941,
+     16.39,
+     0.2,
+     2
+    ],
+    [
+     0.933,
+     16.25,
+     0.1,
+     2
+    ],
+    [
+     0.958,
+     16.69,
+     -0.15,
+     2
+    ],
+    [
+     1.014,
+     17.68,
+     -0.01,
+     2
+    ],
+    [
+     0.964,
+     16.8,
+     0.53,
+     2
+    ],
+    [
+     1.069,
+     18.65,
+     6.25,
+     2
+    ],
+    [
+     1.126,
+     19.64,
+     0.63,
+     2
+    ],
+    [
+     1.009,
+     17.58,
+     -6.95,
+     2
+    ],
+    [
+     0.983,
+     17.13,
+     0.64,
+     2
+    ],
+    [
+     0.988,
+     17.22,
+     0.17,
+     2
+    ],
+    [
+     1.028,
+     17.93,
+     -0.23,
+     2
+    ],
+    [
+     0.934,
+     16.27,
+     -0.31,
+     2
+    ],
+    [
+     1.003,
+     17.47,
+     0.01,
+     2
+    ],
+    [
+     0.951,
+     16.57,
+     -0.08,
+     2
+    ],
+    [
+     0.973,
+     16.96,
+     -0.07,
+     2
+    ],
+    [
+     0.988,
+     17.21,
+     -2.28,
+     2
+    ],
+    [
+     0.941,
+     16.39,
+     -0.03,
+     2
+    ],
+    [
+     1.059,
+     18.46,
+     0.58,
+     2
+    ],
+    [
+     1.045,
+     18.21,
+     -0.07,
+     2
+    ],
+    [
+     0.943,
+     16.43,
+     -0.01,
+     2
+    ],
+    [
+     1.007,
+     17.56,
+     0.49,
+     2
+    ],
+    [
+     0.99,
+     17.25,
+     6.84,
+     2
+    ],
+    [
+     0.982,
+     17.12,
+     -0.19,
+     2
+    ],
+    [
+     0.958,
+     16.69,
+     0.69,
+     2
+    ],
+    [
+     0.984,
+     17.15,
+     0.18,
+     2
+    ],
+    [
+     0.997,
+     17.37,
+     0.95,
+     2
+    ],
+    [
+     1.053,
+     18.36,
+     -0.08,
+     2
+    ],
+    [
+     0.992,
+     17.28,
+     0.59,
+     2
+    ],
+    [
+     0.966,
+     16.83,
+     -0.29,
+     2
+    ],
+    [
+     0.953,
+     16.6,
+     0.17,
+     2
+    ],
+    [
+     1.058,
+     18.44,
+     0.29,
+     2
+    ],
+    [
+     0.995,
+     17.34,
+     0.15,
+     2
+    ],
+    [
+     1.035,
+     18.05,
+     0.54,
+     2
+    ],
+    [
+     0.972,
+     16.93,
+     1.05,
+     2
+    ],
+    [
+     1.023,
+     17.83,
+     -0.38,
+     2
+    ],
+    [
+     1.019,
+     17.76,
+     2.43,
+     2
+    ],
+    [
+     0.942,
+     16.41,
+     0.06,
+     2
+    ],
+    [
+     1.061,
+     18.49,
+     -0.01,
+     2
+    ],
+    [
+     1.048,
+     18.28,
+     -0.33,
+     2
+    ],
+    [
+     1.039,
+     18.11,
+     -0.35,
+     2
+    ],
+    [
+     0.994,
+     17.33,
+     -0.03,
+     2
+    ]
+   ]
+  },
+  "slip limit 2 mrad | seed 5513": {
+   "joints": 48,
+   "errors": 0,
+   "over": 0,
+   "worst": 1.073,
+   "mean": 0.996,
+   "most_A": 18.7,
+   "sag_worst_mrad": 7.1,
+   "unfinished": 0,
+   "codes": 0,
+   "moving": 0,
+   "rows": [
+    [
+     0.889,
+     15.48,
+     -5.01,
+     2
+    ],
+    [
+     0.964,
+     16.8,
+     0.77,
+     2
+    ],
+    [
+     0.976,
+     17.01,
+     0.72,
+     2
+    ],
+    [
+     0.936,
+     16.31,
+     0.0,
+     2
+    ],
+    [
+     0.942,
+     16.41,
+     1.8,
+     2
+    ],
+    [
+     0.94,
+     16.37,
+     0.02,
+     2
+    ],
+    [
+     0.988,
+     17.22,
+     -0.14,
+     2
+    ],
+    [
+     1.047,
+     18.26,
+     -0.3,
+     2
+    ],
+    [
+     1.025,
+     17.87,
+     3.61,
+     2
+    ],
+    [
+     1.049,
+     18.29,
+     -0.64,
+     2
+    ],
+    [
+     0.866,
+     15.08,
+     -11.55,
+     2
+    ],
+    [
+     0.93,
+     16.19,
+     -0.02,
+     2
+    ],
+    [
+     1.058,
+     18.45,
+     -0.06,
+     2
+    ],
+    [
+     0.962,
+     16.76,
+     -0.22,
+     2
+    ],
+    [
+     0.987,
+     17.2,
+     -0.05,
+     2
+    ],
+    [
+     0.927,
+     16.14,
+     0.26,
+     2
+    ],
+    [
+     1.073,
+     18.71,
+     -0.02,
+     2
+    ],
+    [
+     1.038,
+     18.09,
+     -0.02,
+     2
+    ],
+    [
+     1.043,
+     18.19,
+     -1.07,
+     2
+    ],
+    [
+     1.031,
+     17.97,
+     0.06,
+     2
+    ],
+    [
+     0.986,
+     17.18,
+     0.11,
+     2
+    ],
+    [
+     0.977,
+     17.03,
+     -0.1,
+     2
+    ],
+    [
+     0.98,
+     17.08,
+     1.9,
+     2
+    ],
+    [
+     0.939,
+     16.36,
+     0.53,
+     2
+    ],
+    [
+     1.056,
+     18.41,
+     -0.13,
+     2
+    ],
+    [
+     0.988,
+     17.22,
+     -0.02,
+     2
+    ],
+    [
+     1.011,
+     17.62,
+     0.14,
+     2
+    ],
+    [
+     0.985,
+     17.17,
+     0.09,
+     2
+    ],
+    [
+     0.969,
+     16.88,
+     -0.03,
+     2
+    ],
+    [
+     0.949,
+     16.53,
+     -0.18,
+     2
+    ],
+    [
+     1.069,
+     18.64,
+     -1.11,
+     2
+    ],
+    [
+     0.982,
+     17.11,
+     -0.05,
+     2
+    ],
+    [
+     1.025,
+     17.87,
+     0.08,
+     2
+    ],
+    [
+     1.027,
+     17.9,
+     -0.07,
+     2
+    ],
+    [
+     1.018,
+     17.75,
+     0.3,
+     2
+    ],
+    [
+     1.058,
+     18.45,
+     0.2,
+     2
+    ],
+    [
+     1.048,
+     18.28,
+     -0.03,
+     2
+    ],
+    [
+     0.922,
+     16.06,
+     -0.31,
+     2
+    ],
+    [
+     0.932,
+     16.23,
+     0.02,
+     2
+    ],
+    [
+     1.016,
+     17.71,
+     -0.36,
+     2
+    ],
+    [
+     1.058,
+     18.44,
+     0.51,
+     2
+    ],
+    [
+     1.058,
+     18.45,
+     0.14,
+     2
+    ],
+    [
+     1.056,
+     18.42,
+     -0.19,
+     2
+    ],
+    [
+     0.978,
+     17.03,
+     0.17,
+     2
+    ],
+    [
+     0.919,
+     16.0,
+     7.09,
+     2
+    ],
+    [
+     1.07,
+     18.66,
+     0.53,
+     2
+    ],
+    [
+     0.999,
+     17.41,
+     -0.13,
+     2
+    ],
+    [
+     1.065,
+     18.57,
+     -0.05,
+     2
+    ]
+   ]
+  },
+  "slip limit 2 mrad | seed 5512, bad-day motor": {
+   "joints": 48,
+   "errors": 0,
+   "over": 0,
+   "worst": 0.962,
+   "mean": 0.899,
+   "most_A": 18.6,
+   "sag_worst_mrad": 5.7,
+   "unfinished": 0,
+   "codes": 0,
+   "moving": 0,
+   "rows": [
+    [
+     0.93,
+     18.01,
+     0.55,
+     2
+    ],
+    [
+     0.927,
+     17.96,
+     -0.13,
+     2
+    ],
+    [
+     0.858,
+     16.61,
+     0.6,
+     2
+    ],
+    [
+     0.925,
+     17.92,
+     -0.23,
+     2
+    ],
+    [
+     0.945,
+     18.31,
+     -10.09,
+     2
+    ],
+    [
+     0.89,
+     17.24,
+     -0.02,
+     2
+    ],
+    [
+     0.841,
+     16.28,
+     0.68,
+     2
+    ],
+    [
+     0.847,
+     16.39,
+     0.27,
+     2
+    ],
+    [
+     0.842,
+     16.3,
+     0.53,
+     2
+    ],
+    [
+     0.863,
+     16.7,
+     -0.07,
+     2
+    ],
+    [
+     0.915,
+     17.71,
+     0.05,
+     2
+    ],
+    [
+     0.869,
+     16.82,
+     0.57,
+     2
+    ],
+    [
+     0.962,
+     18.64,
+     5.01,
+     2
+    ],
+    [
+     0.948,
+     18.37,
+     0.69,
+     2
+    ],
+    [
+     0.909,
+     17.6,
+     -5.67,
+     2
+    ],
+    [
+     0.884,
+     17.12,
+     0.69,
+     2
+    ],
+    [
+     0.89,
+     17.24,
+     0.29,
+     2
+    ],
+    [
+     0.927,
+     17.95,
+     -0.23,
+     2
+    ],
+    [
+     0.84,
+     16.27,
+     -0.39,
+     2
+    ],
+    [
+     0.903,
+     17.48,
+     0.05,
+     2
+    ],
+    [
+     0.858,
+     16.61,
+     0.38,
+     2
+    ],
+    [
+     0.876,
+     16.96,
+     -0.03,
+     2
+    ],
+    [
+     0.935,
+     18.11,
+     0.23,
+     2
+    ],
+    [
+     0.847,
+     16.39,
+     -0.06,
+     2
+    ],
+    [
+     0.953,
+     18.47,
+     0.25,
+     2
+    ],
+    [
+     0.941,
+     18.22,
+     -0.03,
+     2
+    ],
+    [
+     0.848,
+     16.42,
+     -0.02,
+     2
+    ],
+    [
+     0.908,
+     17.58,
+     0.6,
+     2
+    ],
+    [
+     0.892,
+     17.27,
+     5.66,
+     2
+    ],
+    [
+     0.884,
+     17.11,
+     -0.2,
+     2
+    ],
+    [
+     0.861,
+     16.67,
+     0.27,
+     2
+    ],
+    [
+     0.887,
+     17.17,
+     0.22,
+     2
+    ],
+    [
+     0.898,
+     17.38,
+     1.17,
+     2
+    ],
+    [
+     0.948,
+     18.36,
+     -0.05,
+     2
+    ],
+    [
+     0.892,
+     17.27,
+     0.61,
+     2
+    ],
+    [
+     0.87,
+     16.85,
+     -0.25,
+     2
+    ],
+    [
+     0.859,
+     16.63,
+     0.31,
+     2
+    ],
+    [
+     0.952,
+     18.45,
+     0.38,
+     2
+    ],
+    [
+     0.895,
+     17.34,
+     0.05,
+     2
+    ],
+    [
+     0.932,
+     18.06,
+     0.62,
+     2
+    ],
+    [
+     0.875,
+     16.94,
+     0.23,
+     2
+    ],
+    [
+     0.921,
+     17.84,
+     -0.29,
+     2
+    ],
+    [
+     0.918,
+     17.78,
+     2.6,
+     2
+    ],
+    [
+     0.849,
+     16.43,
+     0.14,
+     2
+    ],
+    [
+     0.955,
+     18.5,
+     0.15,
+     2
+    ],
+    [
+     0.945,
+     18.3,
+     -0.23,
+     2
+    ],
+    [
+     0.937,
+     18.15,
+     -0.05,
+     2
+    ],
+    [
+     0.896,
+     17.34,
+     0.01,
+     2
+    ]
+   ]
+  },
+  "both | seed 5511": {
+   "joints": 48,
+   "errors": 0,
+   "over": 0,
+   "worst": 1.062,
+   "mean": 0.997,
+   "most_A": 18.5,
+   "sag_worst_mrad": 3.2,
+   "unfinished": 0,
+   "codes": 0,
+   "moving": 0,
+   "rows": [
+    [
+     1.029,
+     17.93,
+     -2.54,
+     2
+    ],
+    [
+     1.034,
+     18.03,
+     -0.06,
+     2
+    ],
+    [
+     0.949,
+     16.53,
+     -0.76,
+     2
+    ],
+    [
+     0.987,
+     17.2,
+     0.08,
+     2
+    ],
+    [
+     0.962,
+     16.77,
+     -0.49,
+     2
+    ],
+    [
+     0.935,
+     16.28,
+     -0.03,
+     2
+    ],
+    [
+     0.954,
+     16.61,
+     -0.03,
+     2
+    ],
+    [
+     0.958,
+     16.7,
+     -0.26,
+     2
+    ],
+    [
+     1.003,
+     17.48,
+     -0.01,
+     2
+    ],
+    [
+     1.014,
+     17.67,
+     -0.62,
+     2
+    ],
+    [
+     0.963,
+     16.78,
+     0.01,
+     2
+    ],
+    [
+     0.92,
+     16.03,
+     0.29,
+     2
+    ],
+    [
+     0.94,
+     16.37,
+     -0.94,
+     2
+    ],
+    [
+     0.989,
+     17.24,
+     0.06,
+     2
+    ],
+    [
+     1.012,
+     17.65,
+     -0.03,
+     2
+    ],
+    [
+     0.994,
+     17.32,
+     0.08,
+     2
+    ],
+    [
+     0.93,
+     16.2,
+     2.11,
+     2
+    ],
+    [
+     1.062,
+     18.51,
+     -0.03,
+     2
+    ],
+    [
+     1.004,
+     17.5,
+     0.79,
+     2
+    ],
+    [
+     0.953,
+     16.6,
+     -0.01,
+     2
+    ],
+    [
+     1.01,
+     17.6,
+     0.11,
+     2
+    ],
+    [
+     1.02,
+     17.78,
+     0.03,
+     2
+    ],
+    [
+     1.054,
+     18.38,
+     -0.4,
+     2
+    ],
+    [
+     1.042,
+     18.17,
+     -0.37,
+     2
+    ],
+    [
+     1.008,
+     17.57,
+     -2.44,
+     2
+    ],
+    [
+     1.034,
+     18.02,
+     -0.09,
+     2
+    ],
+    [
+     1.061,
+     18.5,
+     -4.03,
+     2
+    ],
+    [
+     0.919,
+     16.01,
+     0.02,
+     2
+    ],
+    [
+     1.038,
+     18.1,
+     3.24,
+     2
+    ],
+    [
+     0.972,
+     16.94,
+     -0.02,
+     2
+    ],
+    [
+     0.936,
+     16.31,
+     -8.41,
+     2
+    ],
+    [
+     1.017,
+     17.72,
+     0.1,
+     2
+    ],
+    [
+     0.995,
+     17.33,
+     -0.23,
+     2
+    ],
+    [
+     1.029,
+     17.94,
+     -0.12,
+     2
+    ],
+    [
+     1.028,
+     17.92,
+     0.09,
+     2
+    ],
+    [
+     1.06,
+     18.48,
+     0.02,
+     2
+    ],
+    [
+     0.953,
+     16.59,
+     0.02,
+     2
+    ],
+    [
+     0.921,
+     16.04,
+     0.13,
+     2
+    ],
+    [
+     0.994,
+     17.33,
+     0.02,
+     2
+    ],
+    [
+     1.047,
+     18.26,
+     0.12,
+     2
+    ],
+    [
+     0.945,
+     16.46,
+     0.06,
+     2
+    ],
+    [
+     1.008,
+     17.57,
+     -0.62,
+     2
+    ],
+    [
+     1.06,
+     18.49,
+     -9.92,
+     2
+    ],
+    [
+     1.015,
+     17.69,
+     -0.04,
+     2
+    ],
+    [
+     1.037,
+     18.08,
+     0.24,
+     2
+    ],
+    [
+     1.038,
+     18.1,
+     0.02,
+     2
+    ],
+    [
+     1.025,
+     17.87,
+     -0.26,
+     2
+    ],
+    [
+     0.979,
+     17.06,
+     0.37,
+     2
+    ]
+   ]
+  },
+  "both | seed 5512": {
+   "joints": 48,
+   "errors": 0,
+   "over": 0,
+   "worst": 1.069,
+   "mean": 0.997,
+   "most_A": 18.6,
+   "sag_worst_mrad": 6.8,
+   "unfinished": 0,
+   "codes": 0,
+   "moving": 0,
+   "rows": [
+    [
+     1.032,
+     17.99,
+     0.12,
+     2
+    ],
+    [
+     1.029,
+     17.94,
+     -0.22,
+     2
+    ],
+    [
+     0.953,
+     16.6,
+     0.95,
+     2
+    ],
+    [
+     1.027,
+     17.9,
+     -0.28,
+     2
+    ],
+    [
+     0.997,
+     17.37,
+     -10.3,
+     2
+    ],
+    [
+     0.99,
+     17.25,
+     -0.1,
+     2
+    ],
+    [
+     0.934,
+     16.26,
+     0.74,
+     2
+    ],
+    [
+     0.941,
+     16.39,
+     0.22,
+     2
+    ],
+    [
+     0.933,
+     16.25,
+     0.12,
+     2
+    ],
+    [
+     0.958,
+     16.69,
+     -0.17,
+     2
+    ],
+    [
+     1.015,
+     17.7,
+     -0.02,
+     2
+    ],
+    [
+     0.964,
+     16.8,
+     0.56,
+     2
+    ],
+    [
+     1.069,
+     18.65,
+     6.26,
+     2
+    ],
+    [
+     1.054,
+     18.37,
+     0.62,
+     2
+    ],
+    [
+     1.009,
+     17.58,
+     -6.94,
+     2
+    ],
+    [
+     0.982,
+     17.12,
+     0.67,
+     2
+    ],
+    [
+     0.988,
+     17.22,
+     0.22,
+     2
+    ],
+    [
+     1.029,
+     17.94,
+     -0.25,
+     2
+    ],
+    [
+     0.934,
+     16.27,
+     -0.32,
+     2
+    ],
+    [
+     1.003,
+     17.47,
+     0.02,
+     2
+    ],
+    [
+     0.951,
+     16.57,
+     -0.07,
+     2
+    ],
+    [
+     0.973,
+     16.95,
+     -0.09,
+     2
+    ],
+    [
+     1.038,
+     18.1,
+     -2.28,
+     2
+    ],
+    [
+     0.941,
+     16.39,
+     -0.04,
+     2
+    ],
+    [
+     1.059,
+     18.46,
+     0.6,
+     2
+    ],
+    [
+     1.045,
+     18.21,
+     -0.06,
+     2
+    ],
+    [
+     0.942,
+     16.42,
+     -0.02,
+     2
+    ],
+    [
+     1.008,
+     17.57,
+     0.52,
+     2
+    ],
+    [
+     0.99,
+     17.26,
+     6.84,
+     2
+    ],
+    [
+     0.982,
+     17.11,
+     -0.23,
+     2
+    ],
+    [
+     0.957,
+     16.68,
+     0.66,
+     2
+    ],
+    [
+     0.985,
+     17.16,
+     0.21,
+     2
+    ],
+    [
+     0.997,
+     17.37,
+     0.96,
+     2
+    ],
+    [
+     1.053,
+     18.36,
+     -0.11,
+     2
+    ],
+    [
+     0.992,
+     17.28,
+     0.59,
+     2
+    ],
+    [
+     0.966,
+     16.83,
+     -0.3,
+     2
+    ],
+    [
+     0.952,
+     16.58,
+     0.21,
+     2
+    ],
+    [
+     1.057,
+     18.44,
+     0.27,
+     2
+    ],
+    [
+     0.995,
+     17.33,
+     0.15,
+     2
+    ],
+    [
+     1.036,
+     18.06,
+     0.57,
+     2
+    ],
+    [
+     0.972,
+     16.94,
+     1.08,
+     2
+    ],
+    [
+     1.023,
+     17.83,
+     -0.38,
+     2
+    ],
+    [
+     1.019,
+     17.76,
+     2.44,
+     2
+    ],
+    [
+     0.942,
+     16.41,
+     0.08,
+     2
+    ],
+    [
+     1.061,
+     18.5,
+     0.02,
+     2
+    ],
+    [
+     1.048,
+     18.28,
+     -0.34,
+     2
+    ],
+    [
+     1.039,
+     18.11,
+     -0.35,
+     2
+    ],
+    [
+     0.994,
+     17.32,
+     -0.0,
+     2
+    ]
+   ]
+  },
+  "both | seed 5513": {
+   "joints": 48,
+   "errors": 0,
+   "over": 0,
+   "worst": 1.072,
+   "mean": 1.0,
+   "most_A": 18.7,
+   "sag_worst_mrad": 7.1,
+   "unfinished": 0,
+   "codes": 0,
+   "moving": 0,
+   "rows": [
+    [
+     0.945,
+     16.46,
+     -5.1,
+     2
+    ],
+    [
+     0.964,
+     16.8,
+     0.77,
+     2
+    ],
+    [
+     0.975,
+     17.0,
+     0.71,
+     2
+    ],
+    [
+     0.936,
+     16.31,
+     -0.0,
+     2
+    ],
+    [
+     0.942,
+     16.41,
+     1.83,
+     2
+    ],
+    [
+     0.939,
+     16.36,
+     -0.0,
+     2
+    ],
+    [
+     0.989,
+     17.23,
+     -0.14,
+     2
+    ],
+    [
+     1.047,
+     18.26,
+     -0.31,
+     2
+    ],
+    [
+     1.025,
+     17.87,
+     3.61,
+     2
+    ],
+    [
+     1.049,
+     18.29,
+     -0.67,
+     2
+    ],
+    [
+     1.028,
+     17.92,
+     -11.62,
+     2
+    ],
+    [
+     0.93,
+     16.2,
+     0.0,
+     2
+    ],
+    [
+     1.058,
+     18.45,
+     -0.02,
+     2
+    ],
+    [
+     0.962,
+     16.76,
+     -0.25,
+     2
+    ],
+    [
+     0.987,
+     17.21,
+     -0.07,
+     2
+    ],
+    [
+     0.926,
+     16.13,
+     0.27,
+     2
+    ],
+    [
+     1.072,
+     18.7,
+     -0.01,
+     2
+    ],
+    [
+     1.038,
+     18.09,
+     -0.03,
+     2
+    ],
+    [
+     1.043,
+     18.19,
+     -1.07,
+     2
+    ],
+    [
+     1.031,
+     17.97,
+     0.08,
+     2
+    ],
+    [
+     0.985,
+     17.17,
+     0.13,
+     2
+    ],
+    [
+     0.977,
+     17.03,
+     -0.14,
+     2
+    ],
+    [
+     0.981,
+     17.09,
+     1.9,
+     2
+    ],
+    [
+     0.939,
+     16.36,
+     0.53,
+     2
+    ],
+    [
+     1.056,
+     18.41,
+     -0.12,
+     2
+    ],
+    [
+     0.988,
+     17.21,
+     -0.04,
+     2
+    ],
+    [
+     1.01,
+     17.61,
+     0.16,
+     2
+    ],
+    [
+     0.985,
+     17.17,
+     0.08,
+     2
+    ],
+    [
+     0.968,
+     16.87,
+     -0.02,
+     2
+    ],
+    [
+     0.948,
+     16.51,
+     -0.18,
+     2
+    ],
+    [
+     1.069,
+     18.64,
+     -1.11,
+     2
+    ],
+    [
+     0.982,
+     17.11,
+     -0.05,
+     2
+    ],
+    [
+     1.026,
+     17.88,
+     0.11,
+     2
+    ],
+    [
+     1.027,
+     17.9,
+     -0.1,
+     2
+    ],
+    [
+     1.018,
+     17.74,
+     0.29,
+     2
+    ],
+    [
+     1.058,
+     18.45,
+     0.2,
+     2
+    ],
+    [
+     1.048,
+     18.28,
+     -0.02,
+     2
+    ],
+    [
+     0.921,
+     16.04,
+     -0.36,
+     2
+    ],
+    [
+     0.931,
+     16.22,
+     -0.02,
+     2
+    ],
+    [
+     1.017,
+     17.72,
+     -0.34,
+     2
+    ],
+    [
+     1.058,
+     18.44,
+     0.51,
+     2
+    ],
+    [
+     1.057,
+     18.44,
+     0.13,
+     2
+    ],
+    [
+     1.057,
+     18.44,
+     -0.18,
+     2
+    ],
+    [
+     0.977,
+     17.02,
+     0.19,
+     2
+    ],
+    [
+     0.918,
+     16.0,
+     7.1,
+     2
+    ],
+    [
+     1.069,
+     18.64,
+     0.51,
+     2
+    ],
+    [
+     0.999,
+     17.42,
+     -0.16,
+     2
+    ],
+    [
+     1.065,
+     18.57,
+     -0.05,
+     2
+    ]
+   ]
+  },
+  "both | seed 5512, bad-day motor": {
+   "joints": 48,
+   "errors": 0,
+   "over": 0,
+   "worst": 0.963,
+   "mean": 0.899,
+   "most_A": 18.7,
+   "sag_worst_mrad": 5.7,
+   "unfinished": 1,
+   "codes": 0,
+   "moving": 0,
+   "rows": [
+    [
+     0.93,
+     18.01,
+     0.58,
+     2
+    ],
+    [
+     0.927,
+     17.96,
+     -0.15,
+     2
+    ],
+    [
+     0.858,
+     16.6,
+     0.58,
+     2
+    ],
+    [
+     0.926,
+     17.93,
+     -0.21,
+     2
+    ],
+    [
+     0.903,
+     17.48,
+     -10.1,
+     2
+    ],
+    [
+     0.89,
+     17.24,
+     -0.05,
+     2
+    ],
+    [
+     0.842,
+     16.29,
+     0.65,
+     2
+    ],
+    [
+     0.847,
+     16.39,
+     0.29,
+     2
+    ],
+    [
+     0.842,
+     16.29,
+     0.5,
+     2
+    ],
+    [
+     0.863,
+     16.71,
+     -0.09,
+     2
+    ],
+    [
+     0.914,
+     17.71,
+     0.02,
+     2
+    ],
+    [
+     0.869,
+     16.83,
+     0.57,
+     2
+    ],
+    [
+     0.963,
+     18.67,
+     5.03,
+     2
+    ],
+    [
+     0.948,
+     18.37,
+     0.66,
+     2
+    ],
+    [
+     0.908,
+     17.59,
+     -5.68,
+     2
+    ],
+    [
+     0.884,
+     17.12,
+     0.71,
+     2
+    ],
+    [
+     0.89,
+     17.23,
+     0.32,
+     2
+    ],
+    [
+     0.926,
+     17.95,
+     -0.23,
+     2
+    ],
+    [
+     0.841,
+     16.28,
+     -0.39,
+     2
+    ],
+    [
+     0.903,
+     17.48,
+     0.06,
+     2
+    ],
+    [
+     0.858,
+     16.6,
+     0.38,
+     2
+    ],
+    [
+     0.876,
+     16.96,
+     -0.06,
+     2
+    ],
+    [
+     0.935,
+     18.11,
+     0.24,
+     2
+    ],
+    [
+     0.847,
+     16.39,
+     -0.06,
+     2
+    ],
+    [
+     0.953,
+     18.47,
+     0.26,
+     2
+    ],
+    [
+     0.94,
+     18.22,
+     -0.03,
+     2
+    ],
+    [
+     0.849,
+     16.43,
+     -0.03,
+     2
+    ],
+    [
+     0.908,
+     17.58,
+     0.59,
+     2
+    ],
+    [
+     0.891,
+     17.26,
+     5.67,
+     2
+    ],
+    [
+     0.912,
+     17.66,
+     -0.24,
+     1
+    ],
+    [
+     0.862,
+     16.69,
+     0.27,
+     2
+    ],
+    [
+     0.887,
+     17.17,
+     0.22,
+     2
+    ],
+    [
+     0.897,
+     17.38,
+     1.18,
+     2
+    ],
+    [
+     0.948,
+     18.37,
+     -0.05,
+     2
+    ],
+    [
+     0.892,
+     17.26,
+     0.6,
+     2
+    ],
+    [
+     0.87,
+     16.84,
+     -0.24,
+     2
+    ],
+    [
+     0.859,
+     16.62,
+     0.33,
+     2
+    ],
+    [
+     0.952,
+     18.45,
+     0.35,
+     2
+    ],
+    [
+     0.897,
+     17.36,
+     0.05,
+     2
+    ],
+    [
+     0.932,
+     18.06,
+     0.61,
+     2
+    ],
+    [
+     0.875,
+     16.94,
+     0.25,
+     2
+    ],
+    [
+     0.922,
+     17.85,
+     -0.33,
+     2
+    ],
+    [
+     0.918,
+     17.78,
+     2.6,
+     2
+    ],
+    [
+     0.849,
+     16.43,
+     0.13,
+     2
+    ],
+    [
+     0.955,
+     18.51,
+     0.18,
+     2
+    ],
+    [
+     0.944,
+     18.3,
+     -0.26,
+     2
+    ],
+    [
+     0.937,
+     18.15,
+     -0.07,
+     2
+    ],
+    [
+     0.895,
+     17.33,
+     0.03,
+     2
+    ]
+   ]
+  }
+ },
+ "confirm": {
+  "12:1, seed 7101": {
+   "joints": 48,
+   "errors": 0,
+   "over": 0,
+   "worst": 1.074,
+   "mean": 0.997,
+   "most_A": 18.7,
+   "sag_worst_mrad": 2.4,
+   "unfinished": 0,
+   "codes": 0,
+   "moving": 0,
+   "rows": [
+    [
+     0.933,
+     16.26,
+     0.07,
+     2
+    ],
+    [
+     0.999,
+     17.42,
+     -0.09,
+     2
+    ],
+    [
+     1.044,
+     18.19,
+     -0.04,
+     2
+    ],
+    [
+     1.0,
+     17.42,
+     0.04,
+     2
+    ],
+    [
+     1.012,
+     17.65,
+     0.28,
+     2
+    ],
+    [
+     0.927,
+     16.15,
+     -0.02,
+     2
+    ],
+    [
+     0.992,
+     17.28,
+     -6.58,
+     2
+    ],
+    [
+     1.004,
+     17.5,
+     0.47,
+     2
+    ],
+    [
+     1.071,
+     18.68,
+     -0.2,
+     2
+    ],
+    [
+     0.976,
+     17.01,
+     -0.07,
+     2
+    ],
+    [
+     0.998,
+     17.4,
+     0.05,
+     2
+    ],
+    [
+     0.979,
+     17.05,
+     0.7,
+     2
+    ],
+    [
+     1.019,
+     17.76,
+     0.1,
+     2
+    ],
+    [
+     1.019,
+     17.76,
+     -0.22,
+     2
+    ],
+    [
+     0.965,
+     16.81,
+     -6.94,
+     2
+    ],
+    [
+     1.049,
+     18.3,
+     -0.36,
+     2
+    ],
+    [
+     0.969,
+     16.89,
+     0.03,
+     2
+    ],
+    [
+     1.072,
+     18.69,
+     0.02,
+     2
+    ],
+    [
+     0.973,
+     16.96,
+     0.02,
+     2
+    ],
+    [
+     1.025,
+     17.87,
+     0.21,
+     2
+    ],
+    [
+     0.933,
+     16.25,
+     0.18,
+     2
+    ],
+    [
+     1.018,
+     17.74,
+     -0.11,
+     2
+    ],
+    [
+     1.028,
+     17.92,
+     -7.82,
+     2
+    ],
+    [
+     0.94,
+     16.38,
+     0.2,
+     2
+    ],
+    [
+     1.004,
+     17.5,
+     0.07,
+     2
+    ],
+    [
+     1.041,
+     18.15,
+     -0.1,
+     2
+    ],
+    [
+     0.931,
+     16.21,
+     0.51,
+     2
+    ],
+    [
+     1.004,
+     17.51,
+     0.4,
+     2
+    ],
+    [
+     0.919,
+     16.0,
+     1.31,
+     2
+    ],
+    [
+     1.064,
+     18.56,
+     -0.12,
+     2
+    ],
+    [
+     0.983,
+     17.13,
+     1.26,
+     2
+    ],
+    [
+     0.973,
+     16.96,
+     0.09,
+     2
+    ],
+    [
+     1.002,
+     17.47,
+     2.39,
+     2
+    ],
+    [
+     0.948,
+     16.52,
+     0.12,
+     2
+    ],
+    [
+     1.073,
+     18.72,
+     -0.16,
+     2
+    ],
+    [
+     0.984,
+     17.15,
+     0.09,
+     2
+    ],
+    [
+     1.06,
+     18.49,
+     0.07,
+     2
+    ],
+    [
+     1.005,
+     17.51,
+     0.02,
+     2
+    ],
+    [
+     1.072,
+     18.7,
+     1.94,
+     2
+    ],
+    [
+     0.938,
+     16.34,
+     0.12,
+     2
+    ],
+    [
+     0.939,
+     16.36,
+     0.16,
+     2
+    ],
+    [
+     0.927,
+     16.14,
+     -0.04,
+     2
+    ],
+    [
+     1.03,
+     17.96,
+     1.47,
+     2
+    ],
+    [
+     1.074,
+     18.72,
+     -0.1,
+     2
+    ],
+    [
+     1.002,
+     17.47,
+     -0.03,
+     2
+    ],
+    [
+     0.932,
+     16.24,
+     -0.2,
+     2
+    ],
+    [
+     1.028,
+     17.92,
+     0.08,
+     2
+    ],
+    [
+     0.974,
+     16.97,
+     0.23,
+     2
+    ]
+   ]
+  },
+  "12:1, seed 7102": {
+   "joints": 48,
+   "errors": 0,
+   "over": 0,
+   "worst": 1.075,
+   "mean": 0.997,
+   "most_A": 18.8,
+   "sag_worst_mrad": 5.3,
+   "unfinished": 1,
+   "codes": 0,
+   "moving": 0,
+   "rows": [
+    [
+     0.996,
+     17.36,
+     4.46,
+     2
+    ],
+    [
+     1.048,
+     18.28,
+     -0.49,
+     2
+    ],
+    [
+     1.025,
+     17.87,
+     -2.16,
+     2
+    ],
+    [
+     0.968,
+     16.86,
+     0.09,
+     2
+    ],
+    [
+     1.041,
+     18.14,
+     0.14,
+     2
+    ],
+    [
+     0.988,
+     17.22,
+     -0.55,
+     2
+    ],
+    [
+     1.019,
+     17.77,
+     -0.37,
+     2
+    ],
+    [
+     0.975,
+     16.98,
+     0.58,
+     2
+    ],
+    [
+     0.963,
+     16.77,
+     4.7,
+     2
+    ],
+    [
+     1.004,
+     17.51,
+     -0.17,
+     2
+    ],
+    [
+     0.979,
+     17.06,
+     -2.13,
+     2
+    ],
+    [
+     0.98,
+     17.08,
+     0.08,
+     2
+    ],
+    [
+     0.925,
+     16.11,
+     -0.07,
+     2
+    ],
+    [
+     1.047,
+     18.26,
+     -0.48,
+     2
+    ],
+    [
+     1.025,
+     17.87,
+     0.2,
+     2
+    ],
+    [
+     1.033,
+     18.0,
+     0.14,
+     2
+    ],
+    [
+     0.978,
+     17.04,
+     0.08,
+     2
+    ],
+    [
+     0.989,
+     17.23,
+     -0.05,
+     2
+    ],
+    [
+     0.99,
+     17.26,
+     -0.08,
+     2
+    ],
+    [
+     1.04,
+     18.13,
+     0.03,
+     2
+    ],
+    [
+     0.964,
+     16.8,
+     3.88,
+     1
+    ],
+    [
+     0.944,
+     16.45,
+     -0.03,
+     2
+    ],
+    [
+     1.028,
+     17.91,
+     0.99,
+     2
+    ],
+    [
+     0.945,
+     16.46,
+     0.67,
+     2
+    ],
+    [
+     0.951,
+     16.56,
+     5.33,
+     2
+    ],
+    [
+     0.997,
+     17.38,
+     -0.06,
+     2
+    ],
+    [
+     0.935,
+     16.28,
+     -0.0,
+     2
+    ],
+    [
+     0.979,
+     17.07,
+     0.14,
+     2
+    ],
+    [
+     1.03,
+     17.96,
+     -0.25,
+     2
+    ],
+    [
+     0.932,
+     16.23,
+     -0.03,
+     2
+    ],
+    [
+     0.965,
+     16.81,
+     -5.69,
+     2
+    ],
+    [
+     0.976,
+     17.01,
+     0.17,
+     2
+    ],
+    [
+     0.946,
+     16.48,
+     0.16,
+     2
+    ],
+    [
+     1.052,
+     18.34,
+     -0.23,
+     2
+    ],
+    [
+     0.962,
+     16.77,
+     -0.2,
+     2
+    ],
+    [
+     0.969,
+     16.88,
+     0.08,
+     2
+    ],
+    [
+     1.075,
+     18.75,
+     0.45,
+     2
+    ],
+    [
+     0.949,
+     16.53,
+     0.15,
+     2
+    ],
+    [
+     1.011,
+     17.62,
+     -0.09,
+     2
+    ],
+    [
+     1.049,
+     18.28,
+     0.3,
+     2
+    ],
+    [
+     0.996,
+     17.36,
+     3.6,
+     2
+    ],
+    [
+     0.971,
+     16.91,
+     0.24,
+     2
+    ],
+    [
+     1.054,
+     18.39,
+     -1.2,
+     2
+    ],
+    [
+     1.005,
+     17.51,
+     -0.05,
+     2
+    ],
+    [
+     1.071,
+     18.68,
+     1.43,
+     2
+    ],
+    [
+     1.032,
+     17.98,
+     -0.24,
+     2
+    ],
+    [
+     1.008,
+     17.57,
+     0.06,
+     2
+    ],
+    [
+     1.052,
+     18.34,
+     -0.11,
+     2
+    ]
+   ]
+  },
+  "12:1, seed 7103": {
+   "joints": 48,
+   "errors": 0,
+   "over": 0,
+   "worst": 1.069,
+   "mean": 1.007,
+   "most_A": 18.6,
+   "sag_worst_mrad": 6.7,
+   "unfinished": 0,
+   "codes": 0,
+   "moving": 0,
+   "rows": [
+    [
+     1.047,
+     18.25,
+     0.06,
+     2
+    ],
+    [
+     0.993,
+     17.31,
+     0.01,
+     2
+    ],
+    [
+     1.05,
+     18.31,
+     -0.12,
+     2
+    ],
+    [
+     1.038,
+     18.09,
+     0.09,
+     2
+    ],
+    [
+     1.05,
+     18.31,
+     0.2,
+     2
+    ],
+    [
+     1.059,
+     18.47,
+     -0.02,
+     2
+    ],
+    [
+     1.069,
+     18.64,
+     -1.83,
+     2
+    ],
+    [
+     0.984,
+     17.15,
+     0.08,
+     2
+    ],
+    [
+     1.048,
+     18.28,
+     6.72,
+     2
+    ],
+    [
+     0.924,
+     16.1,
+     -0.04,
+     2
+    ],
+    [
+     0.987,
+     17.2,
+     0.54,
+     2
+    ],
+    [
+     1.019,
+     17.76,
+     0.06,
+     2
+    ],
+    [
+     0.977,
+     17.03,
+     0.3,
+     2
+    ],
+    [
+     1.011,
+     17.62,
+     -0.07,
+     2
+    ],
+    [
+     0.952,
+     16.58,
+     0.22,
+     2
+    ],
+    [
+     0.991,
+     17.27,
+     -0.22,
+     2
+    ],
+    [
+     1.009,
+     17.59,
+     0.24,
+     2
+    ],
+    [
+     1.036,
+     18.06,
+     -0.18,
+     2
+    ],
+    [
+     1.024,
+     17.85,
+     -0.17,
+     2
+    ],
+    [
+     0.981,
+     17.1,
+     -0.01,
+     2
+    ],
+    [
+     0.922,
+     16.05,
+     3.93,
+     2
+    ],
+    [
+     1.024,
+     17.85,
+     -0.06,
+     2
+    ],
+    [
+     0.968,
+     16.87,
+     -11.08,
+     2
+    ],
+    [
+     1.029,
+     17.95,
+     0.01,
+     2
+    ],
+    [
+     0.951,
+     16.56,
+     0.03,
+     2
+    ],
+    [
+     0.928,
+     16.16,
+     0.84,
+     2
+    ],
+    [
+     1.035,
+     18.05,
+     -0.31,
+     2
+    ],
+    [
+     1.052,
+     18.34,
+     0.23,
+     2
+    ],
+    [
+     1.01,
+     17.6,
+     0.24,
+     2
+    ],
+    [
+     0.922,
+     16.06,
+     0.54,
+     2
+    ],
+    [
+     1.045,
+     18.23,
+     0.95,
+     2
+    ],
+    [
+     1.033,
+     18.01,
+     -0.79,
+     2
+    ],
+    [
+     0.969,
+     16.88,
+     -2.14,
+     2
+    ],
+    [
+     1.032,
+     18.0,
+     0.27,
+     2
+    ],
+    [
+     0.983,
+     17.13,
+     0.07,
+     2
+    ],
+    [
+     1.055,
+     18.4,
+     -0.08,
+     2
+    ],
+    [
+     0.993,
+     17.31,
+     0.39,
+     2
+    ],
+    [
+     1.029,
+     17.94,
+     -0.11,
+     2
+    ],
+    [
+     0.974,
+     16.98,
+     0.56,
+     2
+    ],
+    [
+     0.958,
+     16.68,
+     -0.35,
+     2
+    ],
+    [
+     1.035,
+     18.04,
+     -0.38,
+     2
+    ],
+    [
+     1.039,
+     18.12,
+     -0.67,
+     2
+    ],
+    [
+     0.924,
+     16.09,
+     -0.04,
+     2
+    ],
+    [
+     1.01,
+     17.6,
+     0.06,
+     2
+    ],
+    [
+     1.04,
+     18.14,
+     2.03,
+     2
+    ],
+    [
+     1.058,
+     18.45,
+     0.32,
+     2
+    ],
+    [
+     1.026,
+     17.88,
+     -9.15,
+     2
+    ],
+    [
+     1.025,
+     17.87,
+     0.12,
+     2
+    ]
+   ]
+  },
+  "12:1, bad-day motor, seed 7104": {
+   "joints": 48,
+   "errors": 0,
+   "over": 0,
+   "worst": 0.961,
+   "mean": 0.897,
+   "most_A": 18.6,
+   "sag_worst_mrad": 4.4,
+   "unfinished": 1,
+   "codes": 0,
+   "moving": 0,
+   "rows": [
+    [
+     0.878,
+     17.0,
+     0.14,
+     2
+    ],
+    [
+     0.937,
+     18.14,
+     -0.58,
+     2
+    ],
+    [
+     0.84,
+     16.25,
+     0.43,
+     2
+    ],
+    [
+     0.9,
+     17.44,
+     0.1,
+     2
+    ],
+    [
+     0.954,
+     18.49,
+     0.25,
+     2
+    ],
+    [
+     0.935,
+     18.11,
+     0.41,
+     2
+    ],
+    [
+     0.953,
+     18.46,
+     0.02,
+     2
+    ],
+    [
+     0.909,
+     17.6,
+     -0.28,
+     2
+    ],
+    [
+     0.898,
+     17.39,
+     0.42,
+     2
+    ],
+    [
+     0.878,
+     16.99,
+     -0.56,
+     2
+    ],
+    [
+     0.842,
+     16.3,
+     1.18,
+     2
+    ],
+    [
+     0.851,
+     16.48,
+     0.1,
+     2
+    ],
+    [
+     0.929,
+     17.99,
+     0.69,
+     2
+    ],
+    [
+     0.946,
+     18.33,
+     -0.59,
+     2
+    ],
+    [
+     0.86,
+     16.64,
+     0.02,
+     2
+    ],
+    [
+     0.841,
+     16.27,
+     0.38,
+     2
+    ],
+    [
+     0.913,
+     17.69,
+     2.13,
+     2
+    ],
+    [
+     0.943,
+     18.27,
+     -0.08,
+     2
+    ],
+    [
+     0.852,
+     16.5,
+     -0.03,
+     2
+    ],
+    [
+     0.936,
+     18.13,
+     -0.05,
+     2
+    ],
+    [
+     0.836,
+     16.19,
+     4.36,
+     2
+    ],
+    [
+     0.864,
+     16.72,
+     -0.23,
+     1
+    ],
+    [
+     0.938,
+     18.17,
+     1.89,
+     2
+    ],
+    [
+     0.904,
+     17.5,
+     0.37,
+     2
+    ],
+    [
+     0.88,
+     17.03,
+     0.82,
+     2
+    ],
+    [
+     0.885,
+     17.13,
+     -0.44,
+     2
+    ],
+    [
+     0.961,
+     18.62,
+     -0.02,
+     2
+    ],
+    [
+     0.844,
+     16.33,
+     -0.23,
+     2
+    ],
+    [
+     0.883,
+     17.1,
+     0.32,
+     2
+    ],
+    [
+     0.905,
+     17.54,
+     -0.04,
+     2
+    ],
+    [
+     0.843,
+     16.31,
+     -9.31,
+     2
+    ],
+    [
+     0.93,
+     18.01,
+     0.58,
+     2
+    ],
+    [
+     0.873,
+     16.9,
+     -0.09,
+     2
+    ],
+    [
+     0.914,
+     17.7,
+     -0.05,
+     2
+    ],
+    [
+     0.855,
+     16.56,
+     -5.68,
+     2
+    ],
+    [
+     0.928,
+     17.97,
+     0.66,
+     2
+    ],
+    [
+     0.92,
+     17.82,
+     0.28,
+     2
+    ],
+    [
+     0.86,
+     16.66,
+     0.05,
+     2
+    ],
+    [
+     0.92,
+     17.83,
+     1.87,
+     2
+    ],
+    [
+     0.904,
+     17.5,
+     0.2,
+     2
+    ],
+    [
+     0.896,
+     17.35,
+     0.21,
+     2
+    ],
+    [
+     0.912,
+     17.67,
+     -0.45,
+     2
+    ],
+    [
+     0.92,
+     17.83,
+     4.35,
+     2
+    ],
+    [
+     0.86,
+     16.65,
+     0.22,
+     2
+    ],
+    [
+     0.919,
+     17.8,
+     0.28,
+     2
+    ],
+    [
+     0.909,
+     17.61,
+     0.73,
+     2
+    ],
+    [
+     0.877,
+     16.99,
+     -4.42,
+     2
+    ],
+    [
+     0.936,
+     18.14,
+     0.13,
+     2
+    ]
+   ]
+  },
+  "12:1, bad-day motor, seed 7105": {
+   "joints": 48,
+   "errors": 0,
+   "over": 0,
+   "worst": 0.958,
+   "mean": 0.892,
+   "most_A": 18.6,
+   "sag_worst_mrad": 5.8,
+   "unfinished": 0,
+   "codes": 0,
+   "moving": 0,
+   "rows": [
+    [
+     0.873,
+     16.89,
+     4.11,
+     2
+    ],
+    [
+     0.856,
+     16.57,
+     0.0,
+     2
+    ],
+    [
+     0.945,
+     18.31,
+     0.1,
+     2
+    ],
+    [
+     0.888,
+     17.2,
+     0.12,
+     2
+    ],
+    [
+     0.835,
+     16.16,
+     5.82,
+     2
+    ],
+    [
+     0.869,
+     16.82,
+     0.46,
+     2
+    ],
+    [
+     0.854,
+     16.53,
+     0.34,
+     2
+    ],
+    [
+     0.958,
+     18.56,
+     0.4,
+     2
+    ],
+    [
+     0.863,
+     16.7,
+     3.01,
+     2
+    ],
+    [
+     0.906,
+     17.55,
+     0.38,
+     2
+    ],
+    [
+     0.861,
+     16.67,
+     0.44,
+     2
+    ],
+    [
+     0.909,
+     17.6,
+     -0.19,
+     2
+    ],
+    [
+     0.903,
+     17.49,
+     0.27,
+     2
+    ],
+    [
+     0.931,
+     18.04,
+     0.39,
+     2
+    ],
+    [
+     0.937,
+     18.14,
+     -0.14,
+     2
+    ],
+    [
+     0.828,
+     16.03,
+     0.19,
+     2
+    ],
+    [
+     0.922,
+     17.85,
+     1.88,
+     2
+    ],
+    [
+     0.943,
+     18.26,
+     -0.29,
+     2
+    ],
+    [
+     0.834,
+     16.15,
+     -0.54,
+     2
+    ],
+    [
+     0.893,
+     17.28,
+     -0.68,
+     2
+    ],
+    [
+     0.853,
+     16.52,
+     0.16,
+     2
+    ],
+    [
+     0.928,
+     17.98,
+     0.34,
+     2
+    ],
+    [
+     0.852,
+     16.49,
+     0.09,
+     2
+    ],
+    [
+     0.875,
+     16.94,
+     -0.27,
+     2
+    ],
+    [
+     0.944,
+     18.28,
+     3.74,
+     2
+    ],
+    [
+     0.885,
+     17.13,
+     0.05,
+     2
+    ],
+    [
+     0.918,
+     17.78,
+     -0.41,
+     2
+    ],
+    [
+     0.868,
+     16.8,
+     0.16,
+     2
+    ],
+    [
+     0.85,
+     16.45,
+     0.33,
+     2
+    ],
+    [
+     0.914,
+     17.71,
+     0.31,
+     2
+    ],
+    [
+     0.913,
+     17.69,
+     0.04,
+     2
+    ],
+    [
+     0.953,
+     18.46,
+     0.19,
+     2
+    ],
+    [
+     0.842,
+     16.29,
+     0.41,
+     2
+    ],
+    [
+     0.953,
+     18.46,
+     -0.08,
+     2
+    ],
+    [
+     0.949,
+     18.38,
+     -2.7,
+     2
+    ],
+    [
+     0.908,
+     17.59,
+     0.07,
+     2
+    ],
+    [
+     0.839,
+     16.24,
+     0.16,
+     2
+    ],
+    [
+     0.907,
+     17.56,
+     0.15,
+     2
+    ],
+    [
+     0.848,
+     16.4,
+     0.1,
+     2
+    ],
+    [
+     0.92,
+     17.81,
+     -0.07,
+     2
+    ],
+    [
+     0.856,
+     16.57,
+     2.78,
+     2
+    ],
+    [
+     0.866,
+     16.77,
+     -0.08,
+     2
+    ],
+    [
+     0.886,
+     17.16,
+     2.68,
+     2
+    ],
+    [
+     0.935,
+     18.12,
+     -0.33,
+     2
+    ],
+    [
+     0.889,
+     17.22,
+     -0.62,
+     2
+    ],
+    [
+     0.917,
+     17.76,
+     -0.59,
+     2
+    ],
+    [
+     0.901,
+     17.44,
+     0.07,
+     2
+    ],
+    [
+     0.828,
+     16.03,
+     0.3,
+     2
+    ]
+   ]
+  },
+  "15:1, seed 7106": {
+   "joints": 48,
+   "errors": 0,
+   "over": 0,
+   "worst": 1.077,
+   "mean": 1.001,
+   "most_A": 15.0,
+   "sag_worst_mrad": 10.7,
+   "unfinished": 0,
+   "codes": 0,
+   "moving": 0,
+   "rows": [
+    [
+     1.0,
+     13.92,
+     6.66,
+     2
+    ],
+    [
+     1.005,
+     13.99,
+     -0.13,
+     2
+    ],
+    [
+     0.959,
+     13.35,
+     0.03,
+     2
+    ],
+    [
+     1.068,
+     14.87,
+     -0.0,
+     2
+    ],
+    [
+     0.986,
+     13.72,
+     -1.72,
+     2
+    ],
+    [
+     0.978,
+     13.61,
+     0.26,
+     2
+    ],
+    [
+     1.046,
+     14.57,
+     -0.09,
+     2
+    ],
+    [
+     0.993,
+     13.82,
+     0.08,
+     2
+    ],
+    [
+     1.002,
+     13.95,
+     7.08,
+     2
+    ],
+    [
+     1.053,
+     14.66,
+     -0.22,
+     2
+    ],
+    [
+     1.027,
+     14.29,
+     0.0,
+     2
+    ],
+    [
+     0.928,
+     12.91,
+     -0.2,
+     2
+    ],
+    [
+     0.977,
+     13.59,
+     0.13,
+     2
+    ],
+    [
+     0.97,
+     13.5,
+     0.64,
+     2
+    ],
+    [
+     1.067,
+     14.85,
+     -9.14,
+     2
+    ],
+    [
+     1.072,
+     14.93,
+     0.03,
+     2
+    ],
+    [
+     1.077,
+     14.99,
+     10.67,
+     2
+    ],
+    [
+     0.983,
+     13.68,
+     -0.05,
+     2
+    ],
+    [
+     1.014,
+     14.12,
+     -0.05,
+     2
+    ],
+    [
+     1.017,
+     14.16,
+     0.06,
+     2
+    ],
+    [
+     0.989,
+     13.76,
+     0.05,
+     2
+    ],
+    [
+     0.972,
+     13.52,
+     0.07,
+     2
+    ],
+    [
+     1.026,
+     14.28,
+     -0.01,
+     2
+    ],
+    [
+     0.935,
+     13.01,
+     -0.14,
+     2
+    ],
+    [
+     1.05,
+     14.62,
+     -1.63,
+     2
+    ],
+    [
+     0.997,
+     13.88,
+     -0.01,
+     2
+    ],
+    [
+     1.029,
+     14.33,
+     1.39,
+     2
+    ],
+    [
+     0.946,
+     13.16,
+     0.38,
+     2
+    ],
+    [
+     0.92,
+     12.8,
+     -1.58,
+     2
+    ],
+    [
+     1.069,
+     14.89,
+     0.52,
+     2
+    ],
+    [
+     0.943,
+     13.13,
+     -10.62,
+     2
+    ],
+    [
+     0.926,
+     12.88,
+     -0.0,
+     2
+    ],
+    [
+     1.074,
+     14.96,
+     -0.34,
+     2
+    ],
+    [
+     1.008,
+     14.03,
+     -0.39,
+     2
+    ],
+    [
+     1.067,
+     14.86,
+     1.68,
+     2
+    ],
+    [
+     0.922,
+     12.83,
+     0.06,
+     2
+    ],
+    [
+     1.054,
+     14.68,
+     10.21,
+     2
+    ],
+    [
+     0.954,
+     13.28,
+     -0.4,
+     2
+    ],
+    [
+     0.978,
+     13.61,
+     -8.89,
+     2
+    ],
+    [
+     1.057,
+     14.72,
+     0.08,
+     2
+    ],
+    [
+     1.059,
+     14.75,
+     -1.82,
+     2
+    ],
+    [
+     0.929,
+     12.92,
+     -0.07,
+     2
+    ],
+    [
+     0.985,
+     13.71,
+     -3.52,
+     2
+    ],
+    [
+     0.956,
+     13.3,
+     -0.19,
+     2
+    ],
+    [
+     0.925,
+     12.88,
+     7.2,
+     2
+    ],
+    [
+     0.921,
+     12.82,
+     -0.01,
+     2
+    ],
+    [
+     1.067,
+     14.86,
+     -0.07,
+     2
+    ],
+    [
+     1.057,
+     14.72,
+     0.09,
+     2
+    ]
+   ]
+  },
+  "12:1, seed 7101, not eased": {
+   "joints": 48,
+   "errors": 0,
+   "over": 12,
+   "worst": 1.292,
+   "mean": 0.949,
+   "most_A": 22.6,
+   "sag_worst_mrad": 2.5,
+   "unfinished": 48,
+   "codes": 0,
+   "moving": 0,
+   "rows": [
+    [
+     0.859,
+     14.96,
+     0.15,
+     0
+    ],
+    [
+     1.199,
+     20.94,
+     -0.3,
+     0
+    ],
+    [
+     1.079,
+     18.81,
+     -0.1,
+     0
+    ],
+    [
+     0.685,
+     11.91,
+     0.17,
+     0
+    ],
+    [
+     0.872,
+     15.18,
+     0.4,
+     0
+    ],
+    [
+     1.212,
+     21.18,
+     -0.24,
+     0
+    ],
+    [
+     0.922,
+     16.06,
+     -6.55,
+     0
+    ],
+    [
+     0.677,
+     11.78,
+     0.53,
+     0
+    ],
+    [
+     0.836,
+     14.55,
+     -0.05,
+     0
+    ],
+    [
+     1.245,
+     21.76,
+     -0.28,
+     0
+    ],
+    [
+     0.972,
+     16.93,
+     0.07,
+     0
+    ],
+    [
+     0.663,
+     11.53,
+     0.77,
+     0
+    ],
+    [
+     0.817,
+     14.22,
+     0.31,
+     0
+    ],
+    [
+     1.178,
+     20.57,
+     -0.4,
+     0
+    ],
+    [
+     0.98,
+     17.08,
+     -6.95,
+     0
+    ],
+    [
+     0.785,
+     13.65,
+     -0.16,
+     0
+    ],
+    [
+     0.813,
+     14.15,
+     0.13,
+     0
+    ],
+    [
+     1.237,
+     21.62,
+     -0.13,
+     0
+    ],
+    [
+     0.996,
+     17.36,
+     -0.01,
+     0
+    ],
+    [
+     0.677,
+     11.77,
+     0.35,
+     0
+    ],
+    [
+     0.813,
+     14.14,
+     0.32,
+     0
+    ],
+    [
+     1.291,
+     22.56,
+     -0.27,
+     0
+    ],
+    [
+     0.972,
+     16.93,
+     -7.79,
+     0
+    ],
+    [
+     0.805,
+     14.01,
+     0.38,
+     0
+    ],
+    [
+     0.831,
+     14.46,
+     0.29,
+     0
+    ],
+    [
+     1.255,
+     21.93,
+     -0.25,
+     0
+    ],
+    [
+     0.963,
+     16.77,
+     0.49,
+     0
+    ],
+    [
+     0.814,
+     14.16,
+     0.57,
+     0
+    ],
+    [
+     0.888,
+     15.46,
+     1.35,
+     0
+    ],
+    [
+     1.192,
+     20.82,
+     -0.25,
+     0
+    ],
+    [
+     1.044,
+     18.2,
+     1.24,
+     0
+    ],
+    [
+     0.746,
+     12.97,
+     0.28,
+     0
+    ],
+    [
+     0.892,
+     15.54,
+     2.45,
+     0
+    ],
+    [
+     1.189,
+     20.76,
+     -0.02,
+     0
+    ],
+    [
+     0.943,
+     16.43,
+     -0.1,
+     0
+    ],
+    [
+     0.794,
+     13.82,
+     0.26,
+     0
+    ],
+    [
+     0.817,
+     14.21,
+     0.24,
+     0
+    ],
+    [
+     1.283,
+     22.42,
+     -0.15,
+     0
+    ],
+    [
+     0.984,
+     17.15,
+     1.99,
+     0
+    ],
+    [
+     0.747,
+     13.0,
+     0.28,
+     0
+    ],
+    [
+     0.822,
+     14.3,
+     0.28,
+     0
+    ],
+    [
+     1.292,
+     22.58,
+     -0.23,
+     0
+    ],
+    [
+     0.949,
+     16.54,
+     1.5,
+     0
+    ],
+    [
+     0.821,
+     14.29,
+     0.15,
+     0
+    ],
+    [
+     0.831,
+     14.46,
+     0.16,
+     0
+    ],
+    [
+     1.276,
+     22.3,
+     -0.39,
+     0
+    ],
+    [
+     0.905,
+     15.76,
+     0.2,
+     0
+    ],
+    [
+     0.682,
+     11.87,
+     0.4,
+     0
+    ]
+   ]
+  }
+ }
+}

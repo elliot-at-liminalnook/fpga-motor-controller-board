@@ -1,0 +1,535 @@
+{
+ "moteus r4.3": {
+  "file": "vendor/moteus/hw/controller/r4.3/controller.sch",
+  "enable": {
+   "net": "MOTOR_ENABLE",
+   "processor": [
+    "U1.PA3"
+   ],
+   "driver": [
+    "U4.ENABLE"
+   ],
+   "connector_pins": [],
+   "pulldowns": [],
+   "pullups": [],
+   "other": []
+  },
+  "all_off": {
+   "net": "MOTOR_HIZ",
+   "processor": [
+    "U1.PB7"
+   ],
+   "driver": [
+    "U4.INLA",
+    "U4.INLB",
+    "U4.INLC"
+   ],
+   "connector_pins": [],
+   "pulldowns": [],
+   "pullups": [],
+   "other": []
+  },
+  "reset": {
+   "net": "NRST",
+   "processor": [
+    "U1.PG10-NRST"
+   ],
+   "driver": [],
+   "connector_pins": [
+    "SWD.2"
+   ],
+   "pulldowns": [],
+   "pullups": [],
+   "other": [
+    "C3.P$1 0.1uF"
+   ]
+  },
+  "least_change": "reset on a connector"
+ },
+ "moteus r4.5": {
+  "file": "vendor/moteus/hw/controller/r4.5/controller.sch",
+  "enable": {
+   "net": "MOTOR_ENABLE",
+   "processor": [
+    "U1.PA3"
+   ],
+   "driver": [
+    "U4.ENABLE"
+   ],
+   "connector_pins": [],
+   "pulldowns": [],
+   "pullups": [],
+   "other": []
+  },
+  "all_off": {
+   "net": "MOTOR_HIZ",
+   "processor": [
+    "U1.PB7"
+   ],
+   "driver": [
+    "U4.INLA",
+    "U4.INLB",
+    "U4.INLC"
+   ],
+   "connector_pins": [],
+   "pulldowns": [],
+   "pullups": [],
+   "other": []
+  },
+  "reset": {
+   "net": "NRST",
+   "processor": [
+    "U1.PG10-NRST"
+   ],
+   "driver": [],
+   "connector_pins": [
+    "SWD.2"
+   ],
+   "pulldowns": [],
+   "pullups": [],
+   "other": [
+    "C3.P$1 0.1uF"
+   ]
+  },
+  "least_change": "reset on a connector"
+ },
+ "moteus r4.8": {
+  "file": "vendor/moteus/hw/controller/r4.8/controller.sch",
+  "enable": {
+   "net": "MOTOR_ENABLE",
+   "processor": [
+    "U1.PA3"
+   ],
+   "driver": [
+    "U5.ENABLE"
+   ],
+   "connector_pins": [],
+   "pulldowns": [],
+   "pullups": [],
+   "other": []
+  },
+  "all_off": {
+   "net": "MOTOR_HIZ",
+   "processor": [
+    "U1.PB7"
+   ],
+   "driver": [
+    "U5.INLA",
+    "U5.INLB",
+    "U5.INLC"
+   ],
+   "connector_pins": [],
+   "pulldowns": [],
+   "pullups": [],
+   "other": []
+  },
+  "reset": {
+   "net": "NRST",
+   "processor": [
+    "U1.PG10-NRST"
+   ],
+   "driver": [],
+   "connector_pins": [
+    "SWD.2"
+   ],
+   "pulldowns": [],
+   "pullups": [],
+   "other": [
+    "C3.P$1 0.1uF"
+   ]
+  },
+  "least_change": "reset on a connector"
+ },
+ "moteus r4.11": {
+  "file": "vendor/moteus/hw/controller/r4.11/controller.sch",
+  "enable": {
+   "net": "MOTOR_ENABLE",
+   "processor": [
+    "U1.PA3"
+   ],
+   "driver": [
+    "U5.ENABLE"
+   ],
+   "connector_pins": [],
+   "pulldowns": [],
+   "pullups": [],
+   "other": []
+  },
+  "all_off": {
+   "net": "MOTOR_HIZ",
+   "processor": [
+    "U1.PB7"
+   ],
+   "driver": [
+    "U5.INLA",
+    "U5.INLB",
+    "U5.INLC"
+   ],
+   "connector_pins": [],
+   "pulldowns": [],
+   "pullups": [],
+   "other": []
+  },
+  "reset": {
+   "net": "NRST",
+   "processor": [
+    "U1.PG10-NRST"
+   ],
+   "driver": [],
+   "connector_pins": [
+    "SWD.2"
+   ],
+   "pulldowns": [],
+   "pullups": [],
+   "other": [
+    "C3.P$1 0.1uF"
+   ]
+  },
+  "least_change": "reset on a connector"
+ },
+ "moteus n1 r1.3": {
+  "file": "vendor/moteus/hw/n1/r1.3/moteus_n1.sch",
+  "enable": {
+   "net": "MOTOR_ENABLE",
+   "processor": [
+    "U3.PC14-OSC32_IN"
+   ],
+   "driver": [
+    "U7.ENABLE"
+   ],
+   "connector_pins": [],
+   "pulldowns": [],
+   "pullups": [],
+   "other": []
+  },
+  "all_off": {
+   "net": "MOTOR_HIZ",
+   "processor": [
+    "U3.PC15-OSC32_OUT"
+   ],
+   "driver": [
+    "U7.INLA",
+    "U7.INLB",
+    "U7.INLC"
+   ],
+   "connector_pins": [],
+   "pulldowns": [],
+   "pullups": [],
+   "other": []
+  },
+  "reset": {
+   "net": "NRST",
+   "processor": [
+    "U3.PG10-NRST"
+   ],
+   "driver": [],
+   "connector_pins": [
+    "SWD.2"
+   ],
+   "pulldowns": [],
+   "pullups": [],
+   "other": [
+    "C9.P$1 0.1uF"
+   ]
+  },
+  "least_change": "reset on a connector"
+ },
+ "moteus c1 r1.2": {
+  "file": "vendor/moteus/hw/c1/r1.2/moteus_c1.kicad_pcb",
+  "enable": {
+   "net": "/Gate Driver/MOTOR_ENABLE",
+   "processor": [
+    "U3.3:PC14-OSC32_IN"
+   ],
+   "driver": [
+    "U4.30:ENABLE"
+   ],
+   "connector_pins": [],
+   "pulldowns": [],
+   "pullups": [],
+   "other": []
+  },
+  "all_off": {
+   "net": "/Gate Driver/MOTOR_HIZ",
+   "processor": [
+    "U3.4:PC15-OSC32_OUT"
+   ],
+   "driver": [
+    "U4.35:INLA",
+    "U4.37:INLB",
+    "U4.39:INLC"
+   ],
+   "connector_pins": [],
+   "pulldowns": [],
+   "pullups": [],
+   "other": []
+  },
+  "reset": {
+   "net": "/stm32g4/NRST",
+   "processor": [
+    "U3.7:PG10-NRST"
+   ],
+   "driver": [],
+   "connector_pins": [
+    "SWD1.2:2"
+   ],
+   "pulldowns": [],
+   "pullups": [],
+   "other": [
+    "C6.1 0.1uF"
+   ]
+  },
+  "least_change": "reset on a connector"
+ },
+ "moteus x1 r1": {
+  "file": "vendor/moteus/hw/x1/r1/moteus_x1.kicad_pcb",
+  "enable": {
+   "net": "/Gate Driver/MOTOR_ENABLE",
+   "processor": [
+    "U4.3:PC14-OSC32_IN"
+   ],
+   "driver": [
+    "U5.31:ENABLE"
+   ],
+   "connector_pins": [],
+   "pulldowns": [],
+   "pullups": [],
+   "other": []
+  },
+  "all_off": {
+   "net": "/Gate Driver/MOTOR_HIZ",
+   "processor": [
+    "U4.4:PC15-OSC32_OUT"
+   ],
+   "driver": [
+    "U5.33:INLA",
+    "U5.35:INLB",
+    "U5.37:INLC"
+   ],
+   "connector_pins": [],
+   "pulldowns": [],
+   "pullups": [],
+   "other": []
+  },
+  "reset": {
+   "net": "/stm32g4/NRST",
+   "processor": [
+    "U4.7:PG10-NRST"
+   ],
+   "driver": [],
+   "connector_pins": [
+    "SWD1.2:2"
+   ],
+   "pulldowns": [],
+   "pullups": [],
+   "other": [
+    "C11.1 0.1uF"
+   ]
+  },
+  "least_change": "reset on a connector"
+ },
+ "moteus r5 (repository head)": {
+  "file": "vendor/moteus/hw/r5/moteus_r5.kicad_pcb",
+  "enable": {
+   "net": "/Gate Driver/MOTOR_ENABLE",
+   "processor": [
+    "U3.3:PC14-OSC32_IN"
+   ],
+   "driver": [
+    "U5.31:ENABLE"
+   ],
+   "connector_pins": [],
+   "pulldowns": [],
+   "pullups": [],
+   "other": []
+  },
+  "all_off": {
+   "net": "/Gate Driver/MOTOR_HIZ",
+   "processor": [
+    "U3.4:PC15-OSC32_OUT"
+   ],
+   "driver": [
+    "U5.33:INLA",
+    "U5.35:INLB",
+    "U5.37:INLC"
+   ],
+   "connector_pins": [],
+   "pulldowns": [],
+   "pullups": [],
+   "other": []
+  },
+  "reset": {
+   "net": "/stm32g4/NRST",
+   "processor": [
+    "U3.7:PG10-NRST"
+   ],
+   "driver": [],
+   "connector_pins": [
+    "SWD1.2:2"
+   ],
+   "pulldowns": [],
+   "pullups": [],
+   "other": [
+    "C8.1 0.1uF"
+   ]
+  },
+  "least_change": "reset on a connector"
+ },
+ "VESC 4.12": {
+  "file": "data/raw/schematics/vesc4.kicad_pcb",
+  "enable": {
+   "net": "/MCU/EN_GATE",
+   "processor": [
+    "U1.51"
+   ],
+   "driver": [
+    "U3.16"
+   ],
+   "connector_pins": [],
+   "pulldowns": [],
+   "pullups": [],
+   "other": []
+  },
+  "all_off": null,
+  "reset": {
+   "net": "NRST",
+   "processor": [
+    "U1.7"
+   ],
+   "driver": [],
+   "connector_pins": [
+    "P2.5"
+   ],
+   "pulldowns": [],
+   "pullups": [],
+   "other": [
+    "C32.2 100n"
+   ]
+  },
+  "least_change": "reset on a connector"
+ },
+ "Cheap FOCer 2": {
+  "file": "data/raw/schematics/cfoc2.kicad_pcb",
+  "enable": {
+   "net": "/MCU/EN_GATE",
+   "processor": [
+    "U5.57"
+   ],
+   "driver": [
+    "U2.16"
+   ],
+   "connector_pins": [],
+   "pulldowns": [],
+   "pullups": [
+    "R25 2k2"
+   ],
+   "other": [
+    "R25.1 2k2"
+   ]
+  },
+  "all_off": null,
+  "reset": {
+   "net": "NRST",
+   "processor": [
+    "U5.7"
+   ],
+   "driver": [],
+   "connector_pins": [
+    "P5.5"
+   ],
+   "pulldowns": [],
+   "pullups": [],
+   "other": [
+    "C52.2 100n"
+   ]
+  },
+  "least_change": "reset on a connector"
+ },
+ "Mini Cheetah driver V4": {
+  "file": "data/raw/schematics/hkc4.sch",
+  "enable": {
+   "net": "ENABLE",
+   "processor": [
+    "U$3.PA11"
+   ],
+   "driver": [
+    "U$1.ENABLE",
+    "U$1.INLA",
+    "U$1.INLB",
+    "U$1.INLC"
+   ],
+   "connector_pins": [],
+   "pulldowns": [],
+   "pullups": [],
+   "other": []
+  },
+  "all_off": {
+   "net": "ENABLE",
+   "processor": [
+    "U$3.PA11"
+   ],
+   "driver": [
+    "U$1.ENABLE",
+    "U$1.INLA",
+    "U$1.INLB",
+    "U$1.INLC"
+   ],
+   "connector_pins": [],
+   "pulldowns": [],
+   "pullups": [],
+   "other": []
+  },
+  "reset": {
+   "net": "NRST",
+   "processor": [
+    "U$3.NRST"
+   ],
+   "driver": [],
+   "connector_pins": [
+    "PROG.S"
+   ],
+   "pulldowns": [],
+   "pullups": [],
+   "other": []
+  },
+  "least_change": "reset on a connector"
+ },
+ "ODRI micro driver v2 (axis A)": {
+  "file": "data/raw/schematics/udriver2.sch",
+  "enable": {
+   "net": "A.EN_GATE",
+   "processor": [
+    "U1.GPIO50/EQEP1A/MDXA/TZ1"
+   ],
+   "driver": [
+    "U6.EN_GATE"
+   ],
+   "connector_pins": [],
+   "pulldowns": [],
+   "pullups": [],
+   "other": []
+  },
+  "all_off": null,
+  "reset": {
+   "net": "RESET#",
+   "processor": [
+    "U1.!XRS"
+   ],
+   "driver": [
+    "U5.PWRGD",
+    "U6.PWRGD"
+   ],
+   "connector_pins": [],
+   "pulldowns": [],
+   "pullups": [
+    "R6 2.2k"
+   ],
+   "other": [
+    "B1.P$2 B3U",
+    "C39.1 0.1u",
+    "R6.1 2.2k"
+   ]
+  },
+  "least_change": "one wire to reset"
+ }
+}

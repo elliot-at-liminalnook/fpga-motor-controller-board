@@ -1,0 +1,1145 @@
+{
+ "command": "python3 -B studies/watchdog/study.py unlucky",
+ "data": [
+  {
+   "kind": "clock",
+   "board": "moteus-c1",
+   "case": "clock, unlucky moment",
+   "seed": 1,
+   "spin": 0.5,
+   "load": 0,
+   "off_us": null,
+   "cause": null,
+   "peak_A": 353.817017,
+   "levels": [
+    0,
+    1,
+    0
+   ],
+   "lsi_hz": 33508.594173,
+   "firmware": "stock",
+   "pwm_hz": 30000
+  },
+  {
+   "kind": "clock",
+   "board": "moteus-c1",
+   "case": "clock, unlucky moment",
+   "seed": 2,
+   "spin": 0.5,
+   "load": 0,
+   "off_us": null,
+   "cause": null,
+   "peak_A": 354.255737,
+   "levels": [
+    0,
+    1,
+    0
+   ],
+   "lsi_hz": 33191.607717,
+   "firmware": "stock",
+   "pwm_hz": 30000
+  },
+  {
+   "kind": "clock",
+   "board": "moteus-c1",
+   "case": "clock, unlucky moment",
+   "seed": 3,
+   "spin": 0.5,
+   "load": 0,
+   "off_us": null,
+   "cause": null,
+   "peak_A": 354.042725,
+   "levels": [
+    0,
+    1,
+    0
+   ],
+   "lsi_hz": 29606.293712,
+   "firmware": "stock",
+   "pwm_hz": 30000
+  },
+  {
+   "kind": "clock",
+   "board": "moteus-c1",
+   "case": "clock, unlucky moment",
+   "seed": 4,
+   "spin": 0.5,
+   "load": 0,
+   "off_us": null,
+   "cause": null,
+   "peak_A": 353.802979,
+   "levels": [
+    0,
+    1,
+    0
+   ],
+   "lsi_hz": 31625.88749,
+   "firmware": "stock",
+   "pwm_hz": 30000
+  },
+  {
+   "kind": "clock",
+   "board": "moteus-c1",
+   "case": "clock, unlucky moment",
+   "seed": 5,
+   "spin": 0.5,
+   "load": 0,
+   "off_us": null,
+   "cause": null,
+   "peak_A": 354.198792,
+   "levels": [
+    0,
+    1,
+    0
+   ],
+   "lsi_hz": 30659.573352,
+   "firmware": "stock",
+   "pwm_hz": 30000
+  },
+  {
+   "kind": "clock",
+   "board": "moteus-c1",
+   "case": "clock, unlucky moment",
+   "seed": 6,
+   "spin": 0.5,
+   "load": 0,
+   "off_us": null,
+   "cause": null,
+   "peak_A": 370.920532,
+   "levels": [
+    0,
+    1,
+    1
+   ],
+   "lsi_hz": 29846.603888,
+   "firmware": "stock",
+   "pwm_hz": 30000
+  },
+  {
+   "kind": "clock",
+   "board": "moteus-c1",
+   "case": "clock, unlucky moment",
+   "seed": 7,
+   "spin": 0.5,
+   "load": 0,
+   "off_us": null,
+   "cause": null,
+   "peak_A": 354.269989,
+   "levels": [
+    0,
+    1,
+    0
+   ],
+   "lsi_hz": 29688.977741,
+   "firmware": "stock",
+   "pwm_hz": 30000
+  },
+  {
+   "kind": "clock",
+   "board": "moteus-c1",
+   "case": "clock, unlucky moment",
+   "seed": 8,
+   "spin": 0.5,
+   "load": 0,
+   "off_us": null,
+   "cause": null,
+   "peak_A": 354.198792,
+   "levels": [
+    0,
+    1,
+    0
+   ],
+   "lsi_hz": 32931.035232,
+   "firmware": "stock",
+   "pwm_hz": 30000
+  },
+  {
+   "kind": "clock",
+   "board": "moteus-c1",
+   "case": "clock, unlucky moment",
+   "seed": 9,
+   "spin": 0.5,
+   "load": 0,
+   "off_us": null,
+   "cause": null,
+   "peak_A": 353.536926,
+   "levels": [
+    0,
+    1,
+    0
+   ],
+   "lsi_hz": 29969.601722,
+   "firmware": "stock",
+   "pwm_hz": 30000
+  },
+  {
+   "kind": "clock",
+   "board": "moteus-c1",
+   "case": "clock, unlucky moment",
+   "seed": 10,
+   "spin": 0.5,
+   "load": 0,
+   "off_us": null,
+   "cause": null,
+   "peak_A": 353.746826,
+   "levels": [
+    0,
+    1,
+    0
+   ],
+   "lsi_hz": 33170.618576,
+   "firmware": "stock",
+   "pwm_hz": 30000
+  },
+  {
+   "kind": "clock",
+   "board": "moteus-n1",
+   "case": "clock, unlucky moment",
+   "seed": 1,
+   "spin": 0.5,
+   "load": 0,
+   "off_us": null,
+   "cause": null,
+   "peak_A": 353.825317,
+   "levels": [
+    0,
+    1,
+    0
+   ],
+   "lsi_hz": 33508.594173,
+   "firmware": "stock",
+   "pwm_hz": 30000
+  },
+  {
+   "kind": "clock",
+   "board": "moteus-n1",
+   "case": "clock, unlucky moment",
+   "seed": 2,
+   "spin": 0.5,
+   "load": 0,
+   "off_us": null,
+   "cause": null,
+   "peak_A": 354.264282,
+   "levels": [
+    0,
+    1,
+    0
+   ],
+   "lsi_hz": 33191.607717,
+   "firmware": "stock",
+   "pwm_hz": 30000
+  },
+  {
+   "kind": "clock",
+   "board": "moteus-n1",
+   "case": "clock, unlucky moment",
+   "seed": 3,
+   "spin": 0.5,
+   "load": 0,
+   "off_us": null,
+   "cause": null,
+   "peak_A": 354.051178,
+   "levels": [
+    0,
+    1,
+    0
+   ],
+   "lsi_hz": 29606.293712,
+   "firmware": "stock",
+   "pwm_hz": 30000
+  },
+  {
+   "kind": "clock",
+   "board": "moteus-n1",
+   "case": "clock, unlucky moment",
+   "seed": 4,
+   "spin": 0.5,
+   "load": 0,
+   "off_us": null,
+   "cause": null,
+   "peak_A": 353.811249,
+   "levels": [
+    0,
+    1,
+    0
+   ],
+   "lsi_hz": 31625.88749,
+   "firmware": "stock",
+   "pwm_hz": 30000
+  },
+  {
+   "kind": "clock",
+   "board": "moteus-n1",
+   "case": "clock, unlucky moment",
+   "seed": 5,
+   "spin": 0.5,
+   "load": 0,
+   "off_us": null,
+   "cause": null,
+   "peak_A": 354.207306,
+   "levels": [
+    0,
+    1,
+    0
+   ],
+   "lsi_hz": 30659.573352,
+   "firmware": "stock",
+   "pwm_hz": 30000
+  },
+  {
+   "kind": "clock",
+   "board": "moteus-n1",
+   "case": "clock, unlucky moment",
+   "seed": 6,
+   "spin": 0.5,
+   "load": 0,
+   "off_us": null,
+   "cause": null,
+   "peak_A": 370.92688,
+   "levels": [
+    0,
+    1,
+    1
+   ],
+   "lsi_hz": 29846.603888,
+   "firmware": "stock",
+   "pwm_hz": 30000
+  },
+  {
+   "kind": "clock",
+   "board": "moteus-n1",
+   "case": "clock, unlucky moment",
+   "seed": 7,
+   "spin": 0.5,
+   "load": 0,
+   "off_us": null,
+   "cause": null,
+   "peak_A": 354.278503,
+   "levels": [
+    0,
+    1,
+    0
+   ],
+   "lsi_hz": 29688.977741,
+   "firmware": "stock",
+   "pwm_hz": 30000
+  },
+  {
+   "kind": "clock",
+   "board": "moteus-n1",
+   "case": "clock, unlucky moment",
+   "seed": 8,
+   "spin": 0.5,
+   "load": 0,
+   "off_us": null,
+   "cause": null,
+   "peak_A": 354.207306,
+   "levels": [
+    0,
+    1,
+    0
+   ],
+   "lsi_hz": 32931.035232,
+   "firmware": "stock",
+   "pwm_hz": 30000
+  },
+  {
+   "kind": "clock",
+   "board": "moteus-n1",
+   "case": "clock, unlucky moment",
+   "seed": 9,
+   "spin": 0.5,
+   "load": 0,
+   "off_us": null,
+   "cause": null,
+   "peak_A": 353.544952,
+   "levels": [
+    0,
+    1,
+    0
+   ],
+   "lsi_hz": 29969.601722,
+   "firmware": "stock",
+   "pwm_hz": 30000
+  },
+  {
+   "kind": "clock",
+   "board": "moteus-n1",
+   "case": "clock, unlucky moment",
+   "seed": 10,
+   "spin": 0.5,
+   "load": 0,
+   "off_us": null,
+   "cause": null,
+   "peak_A": 353.755005,
+   "levels": [
+    0,
+    1,
+    0
+   ],
+   "lsi_hz": 33170.618576,
+   "firmware": "stock",
+   "pwm_hz": 30000
+  },
+  {
+   "kind": "clock",
+   "board": "moteus-x1",
+   "case": "clock, unlucky moment",
+   "seed": 1,
+   "spin": 0.5,
+   "load": 0,
+   "off_us": null,
+   "cause": null,
+   "peak_A": 353.860168,
+   "levels": [
+    0,
+    1,
+    0
+   ],
+   "lsi_hz": 33508.594173,
+   "firmware": "stock",
+   "pwm_hz": 30000
+  },
+  {
+   "kind": "clock",
+   "board": "moteus-x1",
+   "case": "clock, unlucky moment",
+   "seed": 2,
+   "spin": 0.5,
+   "load": 0,
+   "off_us": null,
+   "cause": null,
+   "peak_A": 371.433258,
+   "levels": [
+    0,
+    1,
+    1
+   ],
+   "lsi_hz": 33191.607717,
+   "firmware": "stock",
+   "pwm_hz": 30000
+  },
+  {
+   "kind": "clock",
+   "board": "moteus-x1",
+   "case": "clock, unlucky moment",
+   "seed": 3,
+   "spin": 0.5,
+   "load": 0,
+   "off_us": null,
+   "cause": null,
+   "peak_A": 354.086334,
+   "levels": [
+    0,
+    1,
+    0
+   ],
+   "lsi_hz": 29606.293712,
+   "firmware": "stock",
+   "pwm_hz": 30000
+  },
+  {
+   "kind": "clock",
+   "board": "moteus-x1",
+   "case": "clock, unlucky moment",
+   "seed": 4,
+   "spin": 0.5,
+   "load": 0,
+   "off_us": null,
+   "cause": null,
+   "peak_A": 353.8461,
+   "levels": [
+    0,
+    1,
+    0
+   ],
+   "lsi_hz": 31625.88749,
+   "firmware": "stock",
+   "pwm_hz": 30000
+  },
+  {
+   "kind": "clock",
+   "board": "moteus-x1",
+   "case": "clock, unlucky moment",
+   "seed": 5,
+   "spin": 0.5,
+   "load": 0,
+   "off_us": null,
+   "cause": null,
+   "peak_A": 354.228394,
+   "levels": [
+    0,
+    1,
+    0
+   ],
+   "lsi_hz": 30659.573352,
+   "firmware": "stock",
+   "pwm_hz": 30000
+  },
+  {
+   "kind": "clock",
+   "board": "moteus-x1",
+   "case": "clock, unlucky moment",
+   "seed": 6,
+   "spin": 0.5,
+   "load": 0,
+   "off_us": null,
+   "cause": null,
+   "peak_A": 353.663483,
+   "levels": [
+    0,
+    1,
+    0
+   ],
+   "lsi_hz": 29846.603888,
+   "firmware": "stock",
+   "pwm_hz": 30000
+  },
+  {
+   "kind": "clock",
+   "board": "moteus-x1",
+   "case": "clock, unlucky moment",
+   "seed": 7,
+   "spin": 0.5,
+   "load": 0,
+   "off_us": null,
+   "cause": null,
+   "peak_A": 354.313934,
+   "levels": [
+    0,
+    1,
+    0
+   ],
+   "lsi_hz": 29688.977741,
+   "firmware": "stock",
+   "pwm_hz": 30000
+  },
+  {
+   "kind": "clock",
+   "board": "moteus-x1",
+   "case": "clock, unlucky moment",
+   "seed": 8,
+   "spin": 0.5,
+   "load": 0,
+   "off_us": null,
+   "cause": null,
+   "peak_A": 354.242676,
+   "levels": [
+    0,
+    1,
+    0
+   ],
+   "lsi_hz": 32931.035232,
+   "firmware": "stock",
+   "pwm_hz": 30000
+  },
+  {
+   "kind": "clock",
+   "board": "moteus-x1",
+   "case": "clock, unlucky moment",
+   "seed": 9,
+   "spin": 0.5,
+   "load": 0,
+   "off_us": null,
+   "cause": null,
+   "peak_A": 353.579468,
+   "levels": [
+    0,
+    1,
+    0
+   ],
+   "lsi_hz": 29969.601722,
+   "firmware": "stock",
+   "pwm_hz": 30000
+  },
+  {
+   "kind": "clock",
+   "board": "moteus-x1",
+   "case": "clock, unlucky moment",
+   "seed": 10,
+   "spin": 0.5,
+   "load": 0,
+   "off_us": null,
+   "cause": null,
+   "peak_A": 353.789795,
+   "levels": [
+    0,
+    1,
+    0
+   ],
+   "lsi_hz": 33170.618576,
+   "firmware": "stock",
+   "pwm_hz": 30000
+  },
+  {
+   "kind": "clock",
+   "board": "moteus-c1",
+   "case": "clock, unlucky moment",
+   "seed": 1,
+   "spin": 0.5,
+   "load": 0,
+   "off_us": 818.0,
+   "cause": "IWDG",
+   "peak_A": 246.793793,
+   "levels": [
+    0,
+    1,
+    0
+   ],
+   "lsi_hz": 33508.594173,
+   "firmware": "watchdog",
+   "pwm_hz": 30000
+  },
+  {
+   "kind": "clock",
+   "board": "moteus-c1",
+   "case": "clock, unlucky moment",
+   "seed": 2,
+   "spin": 0.5,
+   "load": 0,
+   "off_us": 870.0,
+   "cause": "IWDG",
+   "peak_A": 253.462234,
+   "levels": [
+    0,
+    1,
+    0
+   ],
+   "lsi_hz": 33191.607717,
+   "firmware": "watchdog",
+   "pwm_hz": 30000
+  },
+  {
+   "kind": "clock",
+   "board": "moteus-c1",
+   "case": "clock, unlucky moment",
+   "seed": 3,
+   "spin": 0.5,
+   "load": 0,
+   "off_us": 973.0,
+   "cause": "IWDG",
+   "peak_A": 265.069183,
+   "levels": [
+    0,
+    1,
+    0
+   ],
+   "lsi_hz": 29606.293712,
+   "firmware": "watchdog",
+   "pwm_hz": 30000
+  },
+  {
+   "kind": "clock",
+   "board": "moteus-c1",
+   "case": "clock, unlucky moment",
+   "seed": 4,
+   "spin": 0.5,
+   "load": 0,
+   "off_us": 973.0,
+   "cause": "IWDG",
+   "peak_A": 265.115173,
+   "levels": [
+    0,
+    1,
+    0
+   ],
+   "lsi_hz": 31625.88749,
+   "firmware": "watchdog",
+   "pwm_hz": 30000
+  },
+  {
+   "kind": "clock",
+   "board": "moteus-c1",
+   "case": "clock, unlucky moment",
+   "seed": 5,
+   "spin": 0.5,
+   "load": 0,
+   "off_us": 934.0,
+   "cause": "IWDG",
+   "peak_A": 260.920044,
+   "levels": [
+    0,
+    1,
+    0
+   ],
+   "lsi_hz": 30659.573352,
+   "firmware": "watchdog",
+   "pwm_hz": 30000
+  },
+  {
+   "kind": "clock",
+   "board": "moteus-c1",
+   "case": "clock, unlucky moment",
+   "seed": 6,
+   "spin": 0.5,
+   "load": 0,
+   "off_us": 940.0,
+   "cause": "IWDG",
+   "peak_A": 261.677368,
+   "levels": [
+    0,
+    1,
+    0
+   ],
+   "lsi_hz": 29846.603888,
+   "firmware": "watchdog",
+   "pwm_hz": 30000
+  },
+  {
+   "kind": "clock",
+   "board": "moteus-c1",
+   "case": "clock, unlucky moment",
+   "seed": 7,
+   "spin": 0.5,
+   "load": 0,
+   "off_us": 1012.0,
+   "cause": "IWDG",
+   "peak_A": 268.857117,
+   "levels": [
+    0,
+    1,
+    0
+   ],
+   "lsi_hz": 29688.977741,
+   "firmware": "watchdog",
+   "pwm_hz": 30000
+  },
+  {
+   "kind": "clock",
+   "board": "moteus-c1",
+   "case": "clock, unlucky moment",
+   "seed": 8,
+   "spin": 0.5,
+   "load": 0,
+   "off_us": 880.0,
+   "cause": "IWDG",
+   "peak_A": 254.695465,
+   "levels": [
+    0,
+    1,
+    0
+   ],
+   "lsi_hz": 32931.035232,
+   "firmware": "watchdog",
+   "pwm_hz": 30000
+  },
+  {
+   "kind": "clock",
+   "board": "moteus-c1",
+   "case": "clock, unlucky moment",
+   "seed": 9,
+   "spin": 0.5,
+   "load": 0,
+   "off_us": 978.0,
+   "cause": "IWDG",
+   "peak_A": 267.441528,
+   "levels": [
+    0,
+    1,
+    1
+   ],
+   "lsi_hz": 29969.601722,
+   "firmware": "watchdog",
+   "pwm_hz": 30000
+  },
+  {
+   "kind": "clock",
+   "board": "moteus-c1",
+   "case": "clock, unlucky moment",
+   "seed": 10,
+   "spin": 0.5,
+   "load": 0,
+   "off_us": 959.0,
+   "cause": "IWDG",
+   "peak_A": 263.679077,
+   "levels": [
+    0,
+    1,
+    0
+   ],
+   "lsi_hz": 33170.618576,
+   "firmware": "watchdog",
+   "pwm_hz": 30000
+  },
+  {
+   "kind": "clock",
+   "board": "moteus-n1",
+   "case": "clock, unlucky moment",
+   "seed": 1,
+   "spin": 0.5,
+   "load": 0,
+   "off_us": 925.0,
+   "cause": "IWDG",
+   "peak_A": 259.988647,
+   "levels": [
+    0,
+    1,
+    0
+   ],
+   "lsi_hz": 33508.594173,
+   "firmware": "watchdog",
+   "pwm_hz": 30000
+  },
+  {
+   "kind": "clock",
+   "board": "moteus-n1",
+   "case": "clock, unlucky moment",
+   "seed": 2,
+   "spin": 0.5,
+   "load": 0,
+   "off_us": 912.0,
+   "cause": "IWDG",
+   "peak_A": 258.445984,
+   "levels": [
+    0,
+    1,
+    0
+   ],
+   "lsi_hz": 33191.607717,
+   "firmware": "watchdog",
+   "pwm_hz": 30000
+  },
+  {
+   "kind": "clock",
+   "board": "moteus-n1",
+   "case": "clock, unlucky moment",
+   "seed": 3,
+   "spin": 0.5,
+   "load": 0,
+   "off_us": 940.0,
+   "cause": "IWDG",
+   "peak_A": 261.597778,
+   "levels": [
+    0,
+    1,
+    0
+   ],
+   "lsi_hz": 29606.293712,
+   "firmware": "watchdog",
+   "pwm_hz": 30000
+  },
+  {
+   "kind": "clock",
+   "board": "moteus-n1",
+   "case": "clock, unlucky moment",
+   "seed": 4,
+   "spin": 0.5,
+   "load": 0,
+   "off_us": 942.0,
+   "cause": "IWDG",
+   "peak_A": 261.858215,
+   "levels": [
+    0,
+    1,
+    0
+   ],
+   "lsi_hz": 31625.88749,
+   "firmware": "watchdog",
+   "pwm_hz": 30000
+  },
+  {
+   "kind": "clock",
+   "board": "moteus-n1",
+   "case": "clock, unlucky moment",
+   "seed": 5,
+   "spin": 0.5,
+   "load": 0,
+   "off_us": 896.0,
+   "cause": "IWDG",
+   "peak_A": 256.603821,
+   "levels": [
+    0,
+    1,
+    0
+   ],
+   "lsi_hz": 30659.573352,
+   "firmware": "watchdog",
+   "pwm_hz": 30000
+  },
+  {
+   "kind": "clock",
+   "board": "moteus-n1",
+   "case": "clock, unlucky moment",
+   "seed": 6,
+   "spin": 0.5,
+   "load": 0,
+   "off_us": 1026.0,
+   "cause": "IWDG",
+   "peak_A": 272.216461,
+   "levels": [
+    0,
+    1,
+    1
+   ],
+   "lsi_hz": 29846.603888,
+   "firmware": "watchdog",
+   "pwm_hz": 30000
+  },
+  {
+   "kind": "clock",
+   "board": "moteus-n1",
+   "case": "clock, unlucky moment",
+   "seed": 7,
+   "spin": 0.5,
+   "load": 0,
+   "off_us": 968.0,
+   "cause": "IWDG",
+   "peak_A": 264.513489,
+   "levels": [
+    0,
+    1,
+    0
+   ],
+   "lsi_hz": 29688.977741,
+   "firmware": "watchdog",
+   "pwm_hz": 30000
+  },
+  {
+   "kind": "clock",
+   "board": "moteus-n1",
+   "case": "clock, unlucky moment",
+   "seed": 8,
+   "spin": 0.5,
+   "load": 0,
+   "off_us": 953.0,
+   "cause": "IWDG",
+   "peak_A": 265.021606,
+   "levels": [
+    0,
+    1,
+    1
+   ],
+   "lsi_hz": 32931.035232,
+   "firmware": "watchdog",
+   "pwm_hz": 30000
+  },
+  {
+   "kind": "clock",
+   "board": "moteus-n1",
+   "case": "clock, unlucky moment",
+   "seed": 9,
+   "spin": 0.5,
+   "load": 0,
+   "off_us": 1030.0,
+   "cause": "IWDG",
+   "peak_A": 272.556091,
+   "levels": [
+    0,
+    1,
+    1
+   ],
+   "lsi_hz": 29969.601722,
+   "firmware": "watchdog",
+   "pwm_hz": 30000
+  },
+  {
+   "kind": "clock",
+   "board": "moteus-n1",
+   "case": "clock, unlucky moment",
+   "seed": 10,
+   "spin": 0.5,
+   "load": 0,
+   "off_us": 866.0,
+   "cause": "IWDG",
+   "peak_A": 253.045761,
+   "levels": [
+    0,
+    1,
+    0
+   ],
+   "lsi_hz": 33170.618576,
+   "firmware": "watchdog",
+   "pwm_hz": 30000
+  },
+  {
+   "kind": "clock",
+   "board": "moteus-x1",
+   "case": "clock, unlucky moment",
+   "seed": 1,
+   "spin": 0.5,
+   "load": 0,
+   "off_us": 874.0,
+   "cause": "IWDG",
+   "peak_A": 254.018829,
+   "levels": [
+    0,
+    1,
+    0
+   ],
+   "lsi_hz": 33508.594173,
+   "firmware": "watchdog",
+   "pwm_hz": 30000
+  },
+  {
+   "kind": "clock",
+   "board": "moteus-x1",
+   "case": "clock, unlucky moment",
+   "seed": 2,
+   "spin": 0.5,
+   "load": 0,
+   "off_us": 853.0,
+   "cause": "IWDG",
+   "peak_A": 251.328079,
+   "levels": [
+    0,
+    1,
+    0
+   ],
+   "lsi_hz": 33191.607717,
+   "firmware": "watchdog",
+   "pwm_hz": 30000
+  },
+  {
+   "kind": "clock",
+   "board": "moteus-x1",
+   "case": "clock, unlucky moment",
+   "seed": 3,
+   "spin": 0.5,
+   "load": 0,
+   "off_us": 1049.0,
+   "cause": "IWDG",
+   "peak_A": 272.281677,
+   "levels": [
+    0,
+    1,
+    0
+   ],
+   "lsi_hz": 29606.293712,
+   "firmware": "watchdog",
+   "pwm_hz": 30000
+  },
+  {
+   "kind": "clock",
+   "board": "moteus-x1",
+   "case": "clock, unlucky moment",
+   "seed": 4,
+   "spin": 0.5,
+   "load": 0,
+   "off_us": 984.0,
+   "cause": "IWDG",
+   "peak_A": 266.220947,
+   "levels": [
+    0,
+    1,
+    0
+   ],
+   "lsi_hz": 31625.88749,
+   "firmware": "watchdog",
+   "pwm_hz": 30000
+  },
+  {
+   "kind": "clock",
+   "board": "moteus-x1",
+   "case": "clock, unlucky moment",
+   "seed": 5,
+   "spin": 0.5,
+   "load": 0,
+   "off_us": 898.0,
+   "cause": "IWDG",
+   "peak_A": 256.835236,
+   "levels": [
+    0,
+    1,
+    0
+   ],
+   "lsi_hz": 30659.573352,
+   "firmware": "watchdog",
+   "pwm_hz": 30000
+  },
+  {
+   "kind": "clock",
+   "board": "moteus-x1",
+   "case": "clock, unlucky moment",
+   "seed": 6,
+   "spin": 0.5,
+   "load": 0,
+   "off_us": 1006.0,
+   "cause": "IWDG",
+   "peak_A": 270.301544,
+   "levels": [
+    0,
+    1,
+    1
+   ],
+   "lsi_hz": 29846.603888,
+   "firmware": "watchdog",
+   "pwm_hz": 30000
+  },
+  {
+   "kind": "clock",
+   "board": "moteus-x1",
+   "case": "clock, unlucky moment",
+   "seed": 7,
+   "spin": 0.5,
+   "load": 0,
+   "off_us": 944.0,
+   "cause": "IWDG",
+   "peak_A": 261.986023,
+   "levels": [
+    0,
+    1,
+    0
+   ],
+   "lsi_hz": 29688.977741,
+   "firmware": "watchdog",
+   "pwm_hz": 30000
+  },
+  {
+   "kind": "clock",
+   "board": "moteus-x1",
+   "case": "clock, unlucky moment",
+   "seed": 8,
+   "spin": 0.5,
+   "load": 0,
+   "off_us": 888.0,
+   "cause": "IWDG",
+   "peak_A": 255.650574,
+   "levels": [
+    0,
+    1,
+    0
+   ],
+   "lsi_hz": 32931.035232,
+   "firmware": "watchdog",
+   "pwm_hz": 30000
+  },
+  {
+   "kind": "clock",
+   "board": "moteus-x1",
+   "case": "clock, unlucky moment",
+   "seed": 9,
+   "spin": 0.5,
+   "load": 0,
+   "off_us": 1014.0,
+   "cause": "IWDG",
+   "peak_A": 269.193268,
+   "levels": [
+    0,
+    1,
+    0
+   ],
+   "lsi_hz": 29969.601722,
+   "firmware": "watchdog",
+   "pwm_hz": 30000
+  },
+  {
+   "kind": "clock",
+   "board": "moteus-x1",
+   "case": "clock, unlucky moment",
+   "seed": 10,
+   "spin": 0.5,
+   "load": 0,
+   "off_us": 927.0,
+   "cause": "IWDG",
+   "peak_A": 260.220398,
+   "levels": [
+    0,
+    1,
+    0
+   ],
+   "lsi_hz": 33170.618576,
+   "firmware": "watchdog",
+   "pwm_hz": 30000
+  }
+ ]
+}

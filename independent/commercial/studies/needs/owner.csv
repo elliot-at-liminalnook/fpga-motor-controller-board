@@ -1,0 +1,22 @@
+requirement,challenges,stock,settings,patched,supervisor,certified,reve
+COM1,E09 E14 E22 E23,partly E09,partly E09,unknown E09,partly E09,unknown E09,partly E09
+CTL1,E08 E09 E11 E12 E13 E16 E17 E20 E26 E27,no E11,no E13,no E26,no E13,no E08,partly E08
+CTL2,E10 E14 E15 E20 E21 E23,no E21,partly E10,partly E10,partly E10,partly E20,partly E10
+CTL3,E06 E07 E11 E16 E18 E19 E29,no E11,partly E06,unknown E07,partly E06,unknown E06,partly E06
+ELE1,E02 E03 E05 E17,no E05,unknown E17,unknown E17,unknown E17,unknown E02,no E02
+ELE2,E02 E07 E08 E26 E27,no E26,no E26,no E26,no E26,no E08,no E02
+ELE3,E04 E28,no E04,partly E04,partly E04,partly E28,no E04,no E28
+ELE4,E04,no E04,partly E04,partly E04,yes E04,no E04,partly E04
+EXT1,E07 E10 E18 E23 E25 E27 E28,partly E07,partly E07,unknown E07,partly E07,unknown E25,no E28
+FAB1,E25 E28,yes E25,yes E25,partly E25,partly E28,unknown E25,no E28
+FUT1,E19 E29,outside,outside,outside,outside,outside,outside
+REC1,E24,no E24,no E24,partly E24,unknown E24,unknown E24,partly E24
+REC2,E01 E24,no E01,no E01,no E01,unknown E24,unknown E24,partly E01
+REP1,E24 E29,no E24,no E24,partly E24,unknown E24,unknown E24,partly E24
+SAF1,E01 E06 E21,no E01,no E01,no E01,partly E01,unknown E06,partly E01
+SAF2,E01 E02 E04 E19 E20 E21 E25 E26,no E01,no E01,no E01,no E26,no E04,no E02
+SAF3,E03 E05 E22,no E05,partly E03,partly E03,partly E03,unknown E22,partly E03
+SAF4,E04 E05 E15 E22,no E04,partly E04,partly E04,partly E05,no E04,partly E04
+SEN1,E06 E10 E12,no E12,partly E06,unknown E12,partly E06,unknown E06,partly E06
+SEN2,E03 E11 E12 E13 E14 E15 E16 E17 E18,no E11,no E13,unknown E12,no E13,unknown E11,partly E03
+SEN3,E02 E08 E09 E26,no E26,no E26,no E26,no E26,no E08,no E02

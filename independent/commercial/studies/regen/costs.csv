@@ -1,0 +1,13 @@
+option,what to buy per robot,quantity,unit price,currency,parts per robot USD,price source (accessed 2026-12-21; diodes 2026-12-22 UTC),price status
+settings,nothing; set servo.cooldown_cycles and servo.max_voltage on every moteus,0,0,USD,0,vendor/moteus/fw/bldc_servo_structs.h:518 and :694,vendor code
+"diodes, 4 a drive, low price","SMCJ36A (30 V) or SMCJ26A (24 V), 64 for 16 heavy or arm drives",64,0.25,USD,16.00,LCSC and DigiKey listings of SMCJ36A as reported by a search index,index prices; not confirmed on a seller's page
+"diodes, 4 a drive, high price",as above,64,0.55,USD,35.20,LCSC and DigiKey listings of SMCJ36A as reported by a search index,index prices; not confirmed on a seller's page
+"diodes, 8 a drive, low price","as above, 128 for 24 joints",128,0.25,USD,32.00,LCSC and DigiKey listings of SMCJ36A as reported by a search index,index prices; not confirmed on a seller's page
+"diodes, 8 a drive, high price",as above,128,0.55,USD,70.40,LCSC and DigiKey listings of SMCJ36A as reported by a search index,index prices; not confirmed on a seller's page
+"diode carrier boards, low",small board with copper for 4 to 8 diodes at each of 16 drives,16,2.00,USD,32.00,our estimate; no quote,ESTIMATE
+"diode carrier boards, high",as above,16,5.00,USD,80.00,our estimate; no quote,ESTIMATE
+Pololu 33 V shunts 24 joints,item 3777 4.1 ohm 15 W,4,15.98,USD,63.92,https://www.pololu.com/product/3777,read on the page
+capacitors,CDE SLPX103M063E9P3 10 mF 63 V,8,11.69,USD,93.52,DigiKey listing as reported by a search index,index price; also needs a precharge circuit
+ODrive clamp 24 joints,Regen Clamp with its 2 ohm resistor,1,89.00,USD,89.00,b4a964611aa18faf94900b588df1fafdd03a2535:docs/rev-e/COMMERCIAL.md:60,project record; sold out then; shop page answered 429 today
+ODrive clamp extra resistors,two 2.2 ohm 50 W in parallel with the bundled 2 ohm to reach 0.71 ohm,2,7.08,EUR,16.57,RS listing of Arcol HS50 1 ohm as reported by a search index,neighbouring value; index price; converted at 1.17 USD per EUR which is our assumption
+ODrive clamp 48 joints,two clamps on two separate halves of the robot; each with two extra resistors,2,105.57,USD,211.14,sum of the two rows above,derived

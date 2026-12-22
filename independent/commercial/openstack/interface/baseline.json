@@ -1,0 +1,768 @@
+{
+ "hello/joint": {
+  "status": "finished",
+  "expect": "finished",
+  "verdict": "pass",
+  "checks": [
+   {
+    "name": "follows the target",
+    "measure": "max_abs",
+    "limit": 0.02,
+    "at_least": null,
+    "why": "design: about one degree. No torque is sent along, so the drive's stiffness alone carries the arm's 1 N.m",
+    "value": 0.017806897242212516,
+    "verdict": "pass"
+   },
+   {
+    "name": "no fault",
+    "measure": "max_abs",
+    "limit": 0,
+    "at_least": null,
+    "why": "design. The first answers are given 0.02 s to arrive",
+    "value": 0.0,
+    "verdict": "pass"
+   }
+  ],
+  "label": "our simulation"
+ },
+ "hello/switch": {
+  "status": "finished",
+  "expect": "finished",
+  "verdict": "pass",
+  "checks": [
+   {
+    "name": "follows the target",
+    "measure": "max_abs",
+    "limit": 0.02,
+    "at_least": null,
+    "why": "design: about one degree. No torque is sent along, so the drive's stiffness alone carries the arm's 1 N.m",
+    "value": 0.01842357848097928,
+    "verdict": "pass"
+   },
+   {
+    "name": "no fault",
+    "measure": "max_abs",
+    "limit": 0,
+    "at_least": null,
+    "why": "design. The first answers are given 0.02 s to arrive",
+    "value": 0.0,
+    "verdict": "pass"
+   }
+  ],
+  "label": "vendor code executed, our simulation"
+ },
+ "swing/joint": {
+  "status": "finished",
+  "expect": "finished",
+  "verdict": "pass",
+  "checks": [
+   {
+    "name": "arm follows",
+    "measure": "rms",
+    "limit": 0.004,
+    "at_least": null,
+    "why": "design: play is 0.0058 rad in total, so half of it plus 1 mrad",
+    "value": 0.0008777137170005827,
+    "verdict": "pass"
+   },
+   {
+    "name": "program sees it follow",
+    "measure": "rms",
+    "limit": 0.004,
+    "at_least": null,
+    "why": "design: the same rule for what a real run can see",
+    "value": 0.003519259371352082,
+    "verdict": "pass"
+   },
+   {
+    "name": "no fault",
+    "measure": "max_abs",
+    "limit": 0,
+    "at_least": null,
+    "why": "design. The first answers are given 0.02 s to arrive",
+    "value": 0.0,
+    "verdict": "pass"
+   }
+  ],
+  "label": "our simulation"
+ },
+ "swing/switch": {
+  "status": "finished",
+  "expect": "finished",
+  "verdict": "pass",
+  "checks": [
+   {
+    "name": "arm follows",
+    "measure": "rms",
+    "limit": 0.004,
+    "at_least": null,
+    "why": "design: play is 0.0058 rad in total, so half of it plus 1 mrad",
+    "value": 0.0008881209663230995,
+    "verdict": "pass"
+   },
+   {
+    "name": "program sees it follow",
+    "measure": "rms",
+    "limit": 0.004,
+    "at_least": null,
+    "why": "design: the same rule for what a real run can see",
+    "value": 0.0034852762057919063,
+    "verdict": "pass"
+   },
+   {
+    "name": "no fault",
+    "measure": "max_abs",
+    "limit": 0,
+    "at_least": null,
+    "why": "design. The first answers are given 0.02 s to arrive",
+    "value": 0.0,
+    "verdict": "pass"
+   }
+  ],
+  "label": "vendor code executed, our simulation"
+ },
+ "hold/joint": {
+  "status": "finished",
+  "expect": "finished",
+  "verdict": "pass",
+  "checks": [
+   {
+    "name": "gives way a little",
+    "measure": "max_abs",
+    "limit": 0.012,
+    "at_least": null,
+    "why": "hand: 1 N.m / 516 N.m/rad = 1.9 mrad, doubled for a sudden push, plus 5.8 mrad of play, rounded up",
+    "value": 0.008920112123126532,
+    "verdict": "pass"
+   },
+   {
+    "name": "comes back",
+    "measure": "max_abs",
+    "limit": 0.007,
+    "at_least": null,
+    "why": "hand: play 5.8 mrad plus 0.8 mrad held by friction (0.41 N.m / 516)",
+    "value": 0.0004491465128413051,
+    "verdict": "pass"
+   }
+  ],
+  "label": "our simulation"
+ },
+ "hold/switch": {
+  "status": "finished",
+  "expect": "finished",
+  "verdict": "pass",
+  "checks": [
+   {
+    "name": "gives way a little",
+    "measure": "max_abs",
+    "limit": 0.012,
+    "at_least": null,
+    "why": "hand: 1 N.m / 516 N.m/rad = 1.9 mrad, doubled for a sudden push, plus 5.8 mrad of play, rounded up",
+    "value": 0.009061908608479781,
+    "verdict": "pass"
+   },
+   {
+    "name": "comes back",
+    "measure": "max_abs",
+    "limit": 0.007,
+    "at_least": null,
+    "why": "hand: play 5.8 mrad plus 0.8 mrad held by friction (0.41 N.m / 516)",
+    "value": 6.932258515603574e-05,
+    "verdict": "pass"
+   }
+  ],
+  "label": "vendor code executed, our simulation"
+ },
+ "ring/joint": {
+  "status": "finished",
+  "expect": "finished",
+  "verdict": "pass",
+  "checks": [
+   {
+    "name": "still follows",
+    "measure": "rms",
+    "limit": 0.01,
+    "at_least": null,
+    "why": "design: 0.6 degrees, more than anyone would see. It passes even while shaking: that is the trap",
+    "value": 0.005061989201361236,
+    "verdict": "pass"
+   },
+   {
+    "name": "motor shakes",
+    "measure": "std",
+    "limit": null,
+    "at_least": 0.05,
+    "why": "level 0 gave 1.37 N.m RMS at the gear; 0.05 N.m at the motor is 0.45 N.m at the gear",
+    "value": 0.38982527074728196,
+    "verdict": "pass"
+   },
+   {
+    "name": "shakes at the expected rate",
+    "measure": "tone_hz",
+    "limit": 186,
+    "at_least": 138,
+    "why": "gate G3: within 15 % of the 162 Hz seen at level 0",
+    "value": 147.92603698152553,
+    "verdict": "pass"
+   },
+   {
+    "name": "shaking shows in the reported torque",
+    "measure": "std",
+    "limit": null,
+    "at_least": 0.45,
+    "why": "0.05 N.m at the motor times 9. A real run can use this check: it needs no hidden value",
+    "value": 3.502245489742906,
+    "verdict": "pass"
+   }
+  ],
+  "label": "our simulation"
+ },
+ "ring/switch": {
+  "status": "finished",
+  "expect": "finished",
+  "verdict": "pass",
+  "checks": [
+   {
+    "name": "still follows",
+    "measure": "rms",
+    "limit": 0.01,
+    "at_least": null,
+    "why": "design: 0.6 degrees, more than anyone would see. It passes even while shaking: that is the trap",
+    "value": 0.002490812377685866,
+    "verdict": "pass"
+   },
+   {
+    "name": "motor shakes",
+    "measure": "std",
+    "limit": null,
+    "at_least": 0.05,
+    "why": "level 0 gave 1.37 N.m RMS at the gear; 0.05 N.m at the motor is 0.45 N.m at the gear",
+    "value": 0.22846030532564301,
+    "verdict": "pass"
+   },
+   {
+    "name": "shakes at the expected rate",
+    "measure": "tone_hz",
+    "limit": 186,
+    "at_least": 138,
+    "why": "gate G3: within 15 % of the 162 Hz seen at level 0",
+    "value": 141.9290354822745,
+    "verdict": "pass"
+   },
+   {
+    "name": "shaking shows in the reported torque",
+    "measure": "std",
+    "limit": null,
+    "at_least": 0.45,
+    "why": "0.05 N.m at the motor times 9. A real run can use this check: it needs no hidden value",
+    "value": 2.0537074404547466,
+    "verdict": "pass"
+   }
+  ],
+  "label": "vendor code executed, our simulation"
+ },
+ "quiet/joint": {
+  "status": "finished",
+  "expect": "finished",
+  "verdict": "pass",
+  "checks": [
+   {
+    "name": "still follows",
+    "measure": "rms",
+    "limit": 0.01,
+    "at_least": null,
+    "why": "design: 0.6 degrees, more than anyone would see. It passes even while shaking: that is the trap",
+    "value": 0.0012627743542470672,
+    "verdict": "pass"
+   },
+   {
+    "name": "motor is quiet",
+    "measure": "std",
+    "limit": 0.05,
+    "at_least": null,
+    "why": "the same line the ring scenario must be above",
+    "value": 0.029991989262953156,
+    "verdict": "pass"
+   },
+   {
+    "name": "nothing shows in the reported torque",
+    "measure": "std",
+    "limit": 0.45,
+    "at_least": null,
+    "why": "0.05 N.m at the motor times 9. A real run can use this check: it needs no hidden value",
+    "value": 0.25388900410643456,
+    "verdict": "pass"
+   }
+  ],
+  "label": "our simulation"
+ },
+ "quiet/switch": {
+  "status": "finished",
+  "expect": "finished",
+  "verdict": "pass",
+  "checks": [
+   {
+    "name": "still follows",
+    "measure": "rms",
+    "limit": 0.01,
+    "at_least": null,
+    "why": "design: 0.6 degrees, more than anyone would see. It passes even while shaking: that is the trap",
+    "value": 0.0012462854415881445,
+    "verdict": "pass"
+   },
+   {
+    "name": "motor is quiet",
+    "measure": "std",
+    "limit": 0.05,
+    "at_least": null,
+    "why": "the same line the ring scenario must be above",
+    "value": 0.0300247483258391,
+    "verdict": "pass"
+   },
+   {
+    "name": "nothing shows in the reported torque",
+    "measure": "std",
+    "limit": 0.45,
+    "at_least": null,
+    "why": "0.05 N.m at the motor times 9. A real run can use this check: it needs no hidden value",
+    "value": 0.25601713865627584,
+    "verdict": "pass"
+   }
+  ],
+  "label": "vendor code executed, our simulation"
+ },
+ "slip/joint": {
+  "status": "aborted",
+  "expect": "aborted",
+  "verdict": "pass",
+  "checks": [
+   {
+    "name": "stopped before the end stop",
+    "measure": "travel",
+    "limit": 0.5,
+    "at_least": null,
+    "why": "hand: 4 N.m on 0.025 kg.m2 reaches the guard at 4.4 rad/s after 27 ms, then coasts about 0.25 rad against weight and friction",
+    "value": 0.1315655343579494,
+    "verdict": "pass"
+   },
+   {
+    "name": "drive says nothing",
+    "measure": "max_abs",
+    "limit": 0,
+    "at_least": null,
+    "why": "documents that the factory settings do not catch this (docs/independent-commercial/STATUS.md)",
+    "value": 0.0,
+    "verdict": "pass"
+   }
+  ],
+  "label": "our simulation"
+ },
+ "slip/switch": {
+  "status": "aborted",
+  "expect": "aborted",
+  "verdict": "pass",
+  "checks": [
+   {
+    "name": "stopped before the end stop",
+    "measure": "travel",
+    "limit": 0.5,
+    "at_least": null,
+    "why": "hand: 4 N.m on 0.025 kg.m2 reaches the guard at 4.4 rad/s after 27 ms, then coasts about 0.25 rad against weight and friction",
+    "value": 0.1102970205345584,
+    "verdict": "pass"
+   },
+   {
+    "name": "drive says nothing",
+    "measure": "max_abs",
+    "limit": 0,
+    "at_least": null,
+    "why": "documents that the factory settings do not catch this (docs/independent-commercial/STATUS.md)",
+    "value": 0.0,
+    "verdict": "pass"
+   }
+  ],
+  "label": "vendor code executed, our simulation"
+ },
+ "slip_small/joint": {
+  "status": "finished",
+  "expect": "finished",
+  "verdict": "pass",
+  "checks": [
+   {
+    "name": "arm really is off",
+    "measure": "mean",
+    "limit": -0.004,
+    "at_least": -0.018,
+    "why": "hand: -0.1 rad / 9 = -0.011, give or take 5.8 mrad of play and 1 mrad held by friction",
+    "value": -0.011297676122471156,
+    "verdict": "pass"
+   },
+   {
+    "name": "program thinks all is well",
+    "measure": "max_abs",
+    "limit": 0.005,
+    "at_least": null,
+    "why": "documents the blind spot: only a sensor after the gears would show it",
+    "value": 0.00019947879544172584,
+    "verdict": "pass"
+   }
+  ],
+  "label": "our simulation"
+ },
+ "slip_small/switch": {
+  "status": "finished",
+  "expect": "finished",
+  "verdict": "pass",
+  "checks": [
+   {
+    "name": "arm really is off",
+    "measure": "mean",
+    "limit": -0.004,
+    "at_least": -0.018,
+    "why": "hand: -0.1 rad / 9 = -0.011, give or take 5.8 mrad of play and 1 mrad held by friction",
+    "value": -0.011652023643001046,
+    "verdict": "pass"
+   },
+   {
+    "name": "program thinks all is well",
+    "measure": "max_abs",
+    "limit": 0.005,
+    "at_least": null,
+    "why": "documents the blind spot: only a sensor after the gears would show it",
+    "value": 0.0005539375067364809,
+    "verdict": "pass"
+   }
+  ],
+  "label": "vendor code executed, our simulation"
+ },
+ "freeze/joint": {
+  "status": "aborted",
+  "expect": "aborted",
+  "verdict": "pass",
+  "checks": [
+   {
+    "name": "arm did not run far",
+    "measure": "travel",
+    "limit": 0.5,
+    "at_least": null,
+    "why": "design: half the angle between the arm and its end stop",
+    "value": 0.08894261334009257,
+    "verdict": "pass"
+   }
+  ],
+  "label": "our simulation"
+ },
+ "freeze/switch": {
+  "status": "aborted",
+  "expect": "aborted",
+  "verdict": "pass",
+  "checks": [
+   {
+    "name": "arm did not run far",
+    "measure": "travel",
+    "limit": 0.5,
+    "at_least": null,
+    "why": "design: half the angle between the arm and its end stop",
+    "value": 0.08568933100472131,
+    "verdict": "pass"
+   }
+  ],
+  "label": "vendor code executed, our simulation"
+ },
+ "silent/joint": {
+  "status": "stale",
+  "expect": "stale",
+  "verdict": "pass",
+  "checks": [
+   {
+    "name": "age reached the limit",
+    "measure": "max_abs",
+    "limit": 0.152,
+    "at_least": 0.1,
+    "why": "hand: 0.1 s time-out; silence lasts 0.15 s",
+    "value": 0.15000000000000002,
+    "verdict": "pass"
+   },
+   {
+    "name": "drive reports its time-out when it can be heard again",
+    "measure": "first_time_above",
+    "limit": 0.41,
+    "at_least": 0.4,
+    "why": "hand: last command at 0.300 s plus 0.1 s",
+    "value": 0.402,
+    "verdict": "pass"
+   }
+  ],
+  "label": "our simulation"
+ },
+ "silent/switch": {
+  "status": "stale",
+  "expect": "stale",
+  "verdict": "pass",
+  "checks": [
+   {
+    "name": "age reached the limit",
+    "measure": "max_abs",
+    "limit": 0.152,
+    "at_least": 0.1,
+    "why": "hand: 0.1 s time-out; silence lasts 0.15 s",
+    "value": 0.15000000000000002,
+    "verdict": "pass"
+   },
+   {
+    "name": "drive reports its time-out when it can be heard again",
+    "measure": "first_time_above",
+    "limit": 0.41,
+    "at_least": 0.4,
+    "why": "hand: last command at 0.300 s plus 0.1 s",
+    "value": 0.402,
+    "verdict": "pass"
+   }
+  ],
+  "label": "vendor code executed, our simulation"
+ },
+ "hello/real": {
+  "status": "finished",
+  "expect": "finished",
+  "verdict": "pass",
+  "checks": [
+   {
+    "name": "follows the target",
+    "measure": "max_abs",
+    "limit": 0.02,
+    "at_least": null,
+    "why": "design: about one degree. No torque is sent along, so the drive's stiffness alone carries the arm's 1 N.m",
+    "value": 0.017806897242212516,
+    "verdict": "pass"
+   },
+   {
+    "name": "no fault",
+    "measure": "max_abs",
+    "limit": 0,
+    "at_least": null,
+    "why": "design. The first answers are given 0.02 s to arrive",
+    "value": 0.0,
+    "verdict": "pass"
+   }
+  ],
+  "label": "our simulation, through the maker's Python library"
+ },
+ "silent/real": {
+  "status": "stale",
+  "expect": "stale",
+  "verdict": "pass",
+  "checks": [
+   {
+    "name": "age reached the limit",
+    "measure": "max_abs",
+    "limit": 0.152,
+    "at_least": 0.1,
+    "why": "hand: 0.1 s time-out; silence lasts 0.15 s",
+    "value": 0.15000000000000002,
+    "verdict": "pass"
+   },
+   {
+    "name": "drive reports its time-out when it can be heard again",
+    "measure": "first_time_above",
+    "limit": 0.41,
+    "at_least": 0.4,
+    "why": "hand: last command at 0.300 s plus 0.1 s",
+    "value": 0.402,
+    "verdict": "pass"
+   }
+  ],
+  "label": "our simulation, through the maker's Python library"
+ },
+ "hello/chip": {
+  "status": "finished",
+  "expect": "finished",
+  "verdict": "pass",
+  "checks": [
+   {
+    "name": "follows the target",
+    "measure": "max_abs",
+    "limit": 0.02,
+    "at_least": null,
+    "why": "design: about one degree. No torque is sent along, so the drive's stiffness alone carries the arm's 1 N.m",
+    "value": 0.01785006086611582,
+    "verdict": "pass"
+   },
+   {
+    "name": "no fault",
+    "measure": "max_abs",
+    "limit": 0,
+    "at_least": null,
+    "why": "design. The first answers are given 0.02 s to arrive",
+    "value": 0.0,
+    "verdict": "pass"
+   }
+  ],
+  "label": "vendor code executed, our simulation"
+ },
+ "swing/chip": {
+  "status": "finished",
+  "expect": "finished",
+  "verdict": "pass",
+  "checks": [
+   {
+    "name": "arm follows",
+    "measure": "rms",
+    "limit": 0.004,
+    "at_least": null,
+    "why": "design: play is 0.0058 rad in total, so half of it plus 1 mrad",
+    "value": 0.000811401309848136,
+    "verdict": "pass"
+   },
+   {
+    "name": "program sees it follow",
+    "measure": "rms",
+    "limit": 0.004,
+    "at_least": null,
+    "why": "design: the same rule for what a real run can see",
+    "value": 0.002795867022026746,
+    "verdict": "pass"
+   },
+   {
+    "name": "no fault",
+    "measure": "max_abs",
+    "limit": 0,
+    "at_least": null,
+    "why": "design. The first answers are given 0.02 s to arrive",
+    "value": 0.0,
+    "verdict": "pass"
+   }
+  ],
+  "label": "vendor code executed, our simulation"
+ },
+ "hold/chip": {
+  "status": "finished",
+  "expect": "finished",
+  "verdict": "pass",
+  "checks": [
+   {
+    "name": "gives way a little",
+    "measure": "max_abs",
+    "limit": 0.012,
+    "at_least": null,
+    "why": "hand: 1 N.m / 516 N.m/rad = 1.9 mrad, doubled for a sudden push, plus 5.8 mrad of play, rounded up",
+    "value": 0.009929651935559588,
+    "verdict": "pass"
+   },
+   {
+    "name": "comes back",
+    "measure": "max_abs",
+    "limit": 0.007,
+    "at_least": null,
+    "why": "hand: play 5.8 mrad plus 0.8 mrad held by friction (0.41 N.m / 516)",
+    "value": 4.587651103747821e-05,
+    "verdict": "pass"
+   }
+  ],
+  "label": "vendor code executed, our simulation"
+ },
+ "ring/chip": {
+  "status": "finished",
+  "expect": "finished",
+  "verdict": "pass",
+  "checks": [
+   {
+    "name": "still follows",
+    "measure": "rms",
+    "limit": 0.01,
+    "at_least": null,
+    "why": "design: 0.6 degrees, more than anyone would see. It passes even while shaking: that is the trap",
+    "value": 0.0025197550579037155,
+    "verdict": "pass"
+   },
+   {
+    "name": "motor shakes",
+    "measure": "std",
+    "limit": null,
+    "at_least": 0.05,
+    "why": "level 0 gave 1.37 N.m RMS at the gear; 0.05 N.m at the motor is 0.45 N.m at the gear",
+    "value": 0.24806254006635997,
+    "verdict": "pass"
+   },
+   {
+    "name": "shakes at the expected rate",
+    "measure": "tone_hz",
+    "limit": 186,
+    "at_least": 138,
+    "why": "gate G3: within 15 % of the 162 Hz seen at level 0",
+    "value": 143.92803598202485,
+    "verdict": "pass"
+   },
+   {
+    "name": "shaking shows in the reported torque",
+    "measure": "std",
+    "limit": null,
+    "at_least": 0.45,
+    "why": "0.05 N.m at the motor times 9. A real run can use this check: it needs no hidden value",
+    "value": 2.217179165219962,
+    "verdict": "pass"
+   }
+  ],
+  "label": "vendor code executed, our simulation"
+ },
+ "quiet/chip": {
+  "status": "finished",
+  "expect": "finished",
+  "verdict": "pass",
+  "checks": [
+   {
+    "name": "still follows",
+    "measure": "rms",
+    "limit": 0.01,
+    "at_least": null,
+    "why": "design: 0.6 degrees, more than anyone would see. It passes even while shaking: that is the trap",
+    "value": 0.001141394820822012,
+    "verdict": "pass"
+   },
+   {
+    "name": "motor is quiet",
+    "measure": "std",
+    "limit": 0.05,
+    "at_least": null,
+    "why": "the same line the ring scenario must be above",
+    "value": 0.02996948992484725,
+    "verdict": "pass"
+   },
+   {
+    "name": "nothing shows in the reported torque",
+    "measure": "std",
+    "limit": 0.45,
+    "at_least": null,
+    "why": "0.05 N.m at the motor times 9. A real run can use this check: it needs no hidden value",
+    "value": 0.2583436255513737,
+    "verdict": "pass"
+   }
+  ],
+  "label": "vendor code executed, our simulation"
+ },
+ "silent/chip": {
+  "status": "stale",
+  "expect": "stale",
+  "verdict": "pass",
+  "checks": [
+   {
+    "name": "age reached the limit",
+    "measure": "max_abs",
+    "limit": 0.152,
+    "at_least": 0.1,
+    "why": "hand: 0.1 s time-out; silence lasts 0.15 s",
+    "value": 0.15000000000000002,
+    "verdict": "pass"
+   },
+   {
+    "name": "drive reports its time-out when it can be heard again",
+    "measure": "first_time_above",
+    "limit": 0.41,
+    "at_least": 0.4,
+    "why": "hand: last command at 0.300 s plus 0.1 s",
+    "value": 0.402,
+    "verdict": "pass"
+   }
+  ],
+  "label": "vendor code executed, our simulation"
+ }
+}

@@ -1,0 +1,112 @@
+# The open hardware path. ladder.py reads this file. Prices are USD [low, likely, high] and hours [low, likely, high].
+# All prices and hours are ESTIMATES. `from` names the tracked file each one is built from; the tests recompute them.
+# A gate name ending in * can only be passed by a measurement on real hardware.
+schema = 1
+
+[[stage]]
+id = "simulate"
+name = "Test environment only"
+needs = []
+usd = [0, 0, 0]
+hours = [20, 60, 200]
+from = "hours: our judgment, no source"
+gains = "robot files, control scripts, fault tests, every line of the simulator"
+closed = "nothing is bought yet"
+exit = ["G0", "G1", "G2", "G3", "G4", "G5", "G6", "G8"]
+publish = "simulator, scenarios and results"
+licence = "MIT for our code; Apache-2.0 notices kept where maker's code is used; GPL-3.0-or-later for anything linked with VESC firmware"
+
+[[stage]]
+id = "stock"
+name = "One stock moteus joint"
+needs = ["simulate"]
+usd = [843, 1488, 2645]
+hours = [48, 96.5, 193]
+from = "measurement/plan.json: whole kit (finger motor and geared motor) and all nine tests. Hours range: half to double, our judgment"
+gains = "settings, host software, limits, measured numbers for your own joint"
+closed = "motor, gearbox, bearings, magnets, all chips, the maker's board stock"
+exit = ["R1*", "R2*", "R3*", "R4*", "cut*", "freeze*"]
+publish = "recordings, fitted joints.toml, the test rig drawings"
+licence = "CC BY 4.0 for data and documents, MIT for scripts"
+
+[[stage]]
+id = "firmware"
+name = "Own firmware features"
+needs = ["stock"]
+usd = [159, 194, 265]
+hours = [60, 150, 400]
+from = "measurement/plan.json: a second drive and a second debug probe, so one untouched unit remains. Hours: our judgment"
+gains = "watchdog, stop reflex, recorder, torque tricks: all code in the drive's processor"
+closed = "processor and its factory boot code, gate driver chip, compiler's vendor headers stay under their own licences"
+exit = ["patch-applies", "emulator-timing", "freeze-emulated", "freeze*", "R1*", "R2*"]
+publish = "one patch per feature against a named moteus commit, offered to the maker first"
+licence = "Apache-2.0, the same as the file being patched"
+
+[[stage]]
+id = "stopboard"
+name = "Own stop and sensing board"
+needs = ["stock"]
+usd = [400, 900, 2000]
+hours = [123, 260, 577]
+from = "studies/schedule/params.csv: usd_stop; h_stop + h_stop_up + h_stop_test. A replacement is extra, chance 0.5"
+gains = "an outside stop that does not trust the drive, own output-angle sensing, own fault rules"
+closed = "its processor, sensor and logic chips; magnets"
+exit = ["erc-drc", "fault-list-simulated", "owner-review", "stop-time*", "stop-with-frozen-drive*", "R4*"]
+publish = "KiCad source, Gerbers, parts list, placement file, test program, fault results including failures"
+licence = "CERN-OHL-S-2.0 (changes must be shared) or CERN-OHL-P-2.0 (no such duty); code MIT"
+
+[[stage]]
+id = "fork"
+name = "Own fork of the open drive"
+needs = ["stock", "firmware", "stopboard"]
+usd = [900, 1500, 3000]
+hours = [240, 610, 1500]
+from = "studies/schedule/params.csv: usd_fork; h_fork + h_fork_fw + h_fork_up + h_fork_test. A replacement is extra, chance 0.45"
+gains = "board shape, connectors, stop input, current trip, choice of parts, own stock"
+closed = "processor, gate driver, transistors, sensors; board makers' processes"
+exit = ["need-shown*", "erc-drc", "parts-in-stock", "owner-review", "R1*", "R2*", "R3*", "cut*", "freeze*", "heat*"]
+publish = "changed KiCad source with a list of changes, Gerbers, parts list, placement file, heat and fault recordings"
+licence = "Apache-2.0, notices kept, changes stated, no moteus or mjbots in the name"
+
+[[stage]]
+id = "own"
+name = "Own full design"
+needs = ["stock", "firmware", "stopboard", "fork"]
+usd = [1000, 1900, 4000]
+hours = [410, 1110, 2850]
+from = "studies/schedule/params.csv: usd_custom; h_custom + h_custom_fw + h_custom_up + h_custom_test. A replacement is extra, chance 0.7"
+gains = "circuit, protection, processor or FPGA choice, firmware, every design decision"
+closed = "silicon, magnets, copper and bearings still come from others"
+exit = ["need-shown*", "erc-drc", "parts-in-stock", "second-source", "owner-review", "R1*", "R2*", "R3*", "R4*", "cut*", "freeze*", "heat*"]
+publish = "everything above plus design reasons, simulations and rejected ideas"
+licence = "CERN-OHL-S-2.0 or CERN-OHL-P-2.0 for hardware, CC BY 4.0 for documents, MIT or Apache-2.0 for firmware"
+
+[[stage]]
+id = "openjoint"
+name = "Printed open gearbox (side branch)"
+needs = ["stock"]
+usd = [390, 660, 1400]
+hours = [40, 100, 250]
+from = "our judgment: printer 200/350/800; two gearboxes at 50/90/200 in motor, bearings and plastic; output encoder 40/60/100; load cell 50/70/100"
+gains = "gear ratio, size, strength, repairs: the mechanical half of the joint"
+closed = "motor, bearings, magnets, plastic; durability is yours to prove"
+exit = ["R3*", "R4*", "wear*", "heat*"]
+publish = "native CAD and STEP, print settings, parts list, efficiency, play and stiffness recordings"
+licence = "CERN-OHL-S-2.0, or CC BY-SA 4.0 when derived from Berkeley Humanoid Lite; check the terms when mixing"
+
+[gates]
+"need-shown" = "a recording from an earlier stage that the simpler stage cannot fix by settings, firmware or a plug-in board"
+"patch-applies" = "each patch applies alone to the named moteus commit and builds"
+"emulator-timing" = "worst control step still fits its period in our firmware emulator"
+"freeze-emulated" = "every injected freeze turns the output off in the emulator"
+"erc-drc" = "KiCad's own electrical and layout checks, with planted faults caught"
+"parts-in-stock" = "every part of the parts list bought or in stock at the moment of ordering"
+"second-source" = "one drive with different main chips runs the same scenarios"
+"fault-list-simulated" = "every fault scenario ends as predicted in the test environment"
+"owner-review" = "the owner has read the design and said yes in writing"
+"stop-time" = "measured time from fault to motor off, against a limit chosen beforehand"
+"stop-with-frozen-drive" = "the drive's processor is halted and the board still stops it"
+"wear" = "play and friction before and after a stated number of strokes"
+"cut" = "measurement test cut"
+"freeze" = "measurement test freeze"
+"heat" = "measurement test heat"

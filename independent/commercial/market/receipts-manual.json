@@ -1,0 +1,82 @@
+[
+ {
+  "id": "mx-micro",
+  "url": "https://www.maxongroup.com/medias/sys_master/root/9157360615454/EPOS4-Micro-Compact-24-5-EtherCAT-Hardware-Reference-En.pdf",
+  "accessed": "2026-12-21",
+  "status": 200,
+  "via": "fetched with the browsing tool because curl got 403",
+  "bytes": 9338813,
+  "sha256": "c414c410cde9a22b23a35d520e7d47848e36a7c9ea8259b7bc5fa95b2ced9717",
+  "file": "mx-micro/source.pdf"
+ },
+ {
+  "id": "mx-features",
+  "url": "https://www.maxongroup.com/medias/sys_master/root/9567255691294/EPOS4-Feature-Chart-En.pdf",
+  "accessed": "2026-12-21",
+  "status": 200,
+  "via": "fetched with the browsing tool because curl got 403",
+  "bytes": 4025810,
+  "sha256": "d451670834ee45ecfa04eb6e8af6cf8f3ed57d07b7518fc48e27cbcf8283bd72",
+  "file": "mx-features/source.pdf"
+ },
+ {
+  "id": "nov-cert-evs",
+  "url": "https://distext.ingeniamc.com/products/EVS-XCR-E/certifications/Everest%20S%20Series%20-%20EC-Type%20Examination%20Certificate.pdf",
+  "accessed": "2026-12-21",
+  "status": 200,
+  "via": "copy fetched by the cut-off replication (replication/cutoff/COMPARE.md); the host drops connections from fetch.py's client",
+  "bytes": 609439,
+  "sha256": "4050ffefd81f2ff3fc559f23bf80a70d638ded30557405ea5c88267621e7e6fb",
+  "file": "nov-cert-evs/source.pdf"
+ },
+ {
+  "id": "nov-rev-evs",
+  "url": "https://distext.ingeniamc.com/products/EVS-NET-E/certifications/Revision%20List%20(EVS-XCR%20and%20EVS-NET).pdf",
+  "accessed": "2026-12-21",
+  "status": 200,
+  "via": "copy fetched by the cut-off replication (replication/cutoff/COMPARE.md); the host drops connections from fetch.py's client",
+  "bytes": 69696,
+  "sha256": "25bddfd27481fb9c650bfd60b35b9814b0ff5cb0588148b73bb20d5f458e607b",
+  "file": "nov-rev-evs/source.pdf"
+ },
+ {
+  "id": "nov-cert-den",
+  "url": "https://distext.ingeniamc.com/products/DEN-XCR-E/certifications/Denali%20Series%20-%20EC-Type%20Examination%20Certificate.pdf",
+  "accessed": "2026-12-21",
+  "status": 200,
+  "via": "copy fetched by the cut-off replication (replication/cutoff/COMPARE.md); the host drops connections from fetch.py's client",
+  "bytes": 609405,
+  "sha256": "56fad59a8ac669e35c26bb1cf16139f7c22932788534eb4d0ed4a713ee0cf508",
+  "file": "nov-cert-den/source.pdf"
+ },
+ {
+  "id": "nov-rev-den",
+  "url": "https://distext.ingeniamc.com/products/DEN-NET-E/certifications/Revision%20List%20(DEN-XCR%20and%20DEN-NET).pdf",
+  "accessed": "2026-12-21",
+  "status": 200,
+  "via": "copy fetched by the cut-off replication (replication/cutoff/COMPARE.md); the host drops connections from fetch.py's client",
+  "bytes": 68814,
+  "sha256": "9ba2472443e9655eaa6aac364851aee228a868f6f4ec83eda3217aba14a87ce1",
+  "file": "nov-rev-den/source.pdf"
+ },
+ {
+  "id": "nov-cert-safe",
+  "url": "https://distext.ingeniamc.com/products/DEN-S-NET-E/Certifications/EC%20Type-Examination%20Certification%2001_205_6022_00_25_en_el.pdf",
+  "accessed": "2026-12-21",
+  "status": 200,
+  "via": "copy fetched by the cut-off replication (replication/cutoff/COMPARE.md); the host drops connections from fetch.py's client",
+  "bytes": 639640,
+  "sha256": "b8413b284e18d937607eeded9a4914dcb21a4b8ddea1b0a993ce8f341c3bfc37",
+  "file": "nov-cert-safe/source.pdf"
+ },
+ {
+  "id": "nov-rev-safe",
+  "url": "https://distext.ingeniamc.com/products/DEN-S-NET-E/Certifications/Revision%20List%20(DEN-S-NET%20and%20EVS-S-NET).pdf",
+  "accessed": "2026-12-21",
+  "status": 200,
+  "via": "copy fetched by the cut-off replication (replication/cutoff/COMPARE.md); the host drops connections from fetch.py's client",
+  "bytes": 247360,
+  "sha256": "70dc8e8d49ed822f229aa7ae34d5f0a220d7fa8c0d8cf9bf126ed4e9ddfcf213",
+  "file": "nov-rev-safe/source.pdf"
+ }
+]

@@ -1,0 +1,26 @@
+{
+"label": "our simulation; vendor control code executed in moteus rows, project code in Revision E rows",
+"lapse_ms": [
+4.443248419746527,
+7.785775570977193
+],
+"brake_to_reset_ms": [
+26.562219647232833,
+46.73470714099747
+],
+"cut_after_reset_ms": {
+"together": [
+-15.115291740386166,
+25.250641413826195
+],
+"chain": [
+3.687234664457061,
+6.487829200789694
+]
+},
+"share_cut_before_1ms": {
+"together": 0.287605,
+"chain": 0.0
+},
+"hand_chain_min_ms": 3.6812582615500635
+}

@@ -1,0 +1,2230 @@
+{
+"label": "our simulation; spreads from published measurements where named",
+"kit": "package",
+"duty_machines": 200,
+"duty_hours": 400,
+"sessions": 23,
+"rms_a": [
+9.943056106567383,
+3.848154306411743,
+0.8150687217712402
+],
+"top_speed": [
+1561.4427490234375,
+3314.513916015625,
+1853.6956787109375
+],
+"evidence": {
+"unit_tolerance": {
+"value": 0.12,
+"what": "resistance and no-load speed, +-12 %",
+"source": "Faulhaber Technical Information, PDF p. 29 (brushless motors)",
+"label": "documented by vendor"
+},
+"maker_r": {
+"mean": 0.02,
+"sd": 0.18,
+"worst": 0.53,
+"source": "mjbots blog 2025-04-24, moteus calibration of 5 motors on 4 boards, 4 repeats, new tools",
+"label": "published measurement"
+},
+"maker_kv": {
+"mean": 0.07,
+"sd": 0.1,
+"worst": 0.4,
+"source": "the same",
+"label": "published measurement"
+},
+"maker_l": {
+"mean": 0.07,
+"sd": 0.17,
+"worst": 0.39,
+"source": "the same",
+"label": "published measurement"
+},
+"heat": {
+"source": "Unitree Go2 motor thermal dataset, 23 sessions, 48 h, two robots, 12 joints, doi 10.5281/zenodo.24274994",
+"label": "published measurement"
+},
+"copper": {
+"value": 0.0039,
+"unit": "1/K",
+"source": "Faulhaber Technical Information, PDF p. 29: 0.004 1/K at 22 C, rounded there",
+"label": "documented by vendor"
+},
+"magnet": {
+"value": -0.00107,
+"unit": "1/K",
+"source": "EVIDENCE-MOTORS.md, Paderborn bench, one motor",
+"label": "published measurement"
+},
+"gain_moteus": {
+"value": 0.03,
+"source": "TI DRV8353 SLVSDY6A p. 14, GCSA 38.8 to 41.2 V/V",
+"label": "documented by vendor"
+},
+"drift_moteus": {
+"value": 1e-05,
+"unit": "V/K, typical, no maximum given",
+"source": "the same page, VDRIFT",
+"label": "documented by vendor"
+},
+"gain_reve": {
+"value": 0.002,
+"source": "TI INA240 electrical characteristics, gain error",
+"label": "documented by vendor",
+"page": "p. 1 and 5, SBOS662C"
+},
+"drift_reve": {
+"value": 2.5e-07,
+"unit": "V/K, maximum",
+"source": "the same table, dVOS/dT",
+"label": "documented by vendor"
+},
+"dead": {
+"value": 0.15,
+"unit": "V, sd",
+"source": "GUARD.md",
+"label": "estimate"
+},
+"angle": {
+"value": 0.05,
+"unit": "electrical rad, sd",
+"source": "ours",
+"label": "estimate"
+},
+"shunt": {
+"value": 0.01,
+"source": "ours, a usual 1 % part",
+"label": "estimate"
+},
+"board_heat": {
+"value": "0 to 50 K since the last zeroing",
+"source": "ours",
+"label": "estimate"
+},
+"volts": {
+"value": 0.01,
+"unit": "share, sd",
+"source": "ours",
+"label": "estimate"
+}
+},
+"ways": {
+"sheet, guard": {
+"way": "numbers from the data sheet",
+"limit": [
+[
+150.0,
+150.0,
+150.0
+],
+0.25,
+1.2
+],
+"limit_volts": [
+0.41500000000000004,
+0.2927619047619047,
+0.2927619047619047
+],
+"machines": 8000,
+"hours_each": 10,
+"stops": 79629,
+"bad_machines": 7974,
+"per_500_arm_h": 497.68125,
+"range_95": [
+477.5170260298252,
+520.1144237762529
+],
+"wrong_limit_if_hours_were_independent": 500.592034861087,
+"share_of_machines": 0.99675,
+"share_limit_95": 0.9977217153494458,
+"limit_95_if_a_bad_machine_stops_every_hour": 498.86085767472287,
+"stops_per_hour_on_a_bad_machine": 0.9986079759217457,
+"shape": 1096.6264085111218,
+"closest": 4.1100942790958745,
+"middle": 2.022951564639054,
+"one_in_100": 3.3294396670419815,
+"by_joint": [
+5779,
+7178,
+6996
+],
+"range_95_if_duty_were_not_shared": [
+496.9375,
+498.31875
+],
+"duty_arms_with_a_stop": 200,
+"sessions_with_a_stop": 23,
+"if_the_formula_reads_low": {
+"machines": 8000,
+"hours_each": 10,
+"stops": 79921,
+"bad_machines": 7995,
+"per_500_arm_h": 499.50625,
+"range_95": [
+477.29971739411246,
+521.0321236865312
+],
+"wrong_limit_if_hours_were_independent": 502.4223489012625,
+"share_of_machines": 0.999375,
+"share_limit_95": 0.9997537000531209,
+"limit_95_if_a_bad_machine_stops_every_hour": 499.8768500265605,
+"stops_per_hour_on_a_bad_machine": 0.9996372732958099,
+"shape": 1096.6266529845432,
+"closest": 4.270094279095875,
+"middle": 2.1829515646390543,
+"one_in_100": 3.4894396670419816,
+"by_joint": [
+6688,
+7579,
+7471
+],
+"range_95_if_duty_were_not_shared": [
+499.14984375,
+499.80015625
+],
+"duty_arms_with_a_stop": 200,
+"sessions_with_a_stop": 23
+},
+"first_hour_of_the_bad_ones": [
+0.94413067935519,
+0.9570629368747222,
+0.965648708968916,
+0.9681209565000348,
+0.9746614285342398,
+0.9855824561971583,
+0.9868865471388839,
+0.9874155573881523,
+0.9903354405343341,
+0.9909854033182695,
+0.9981365659969157,
+1.0057134004408703,
+1.0108922818072996,
+1.0109635871755724,
+1.013108988425369,
+1.0136828378234628,
+1.0197014946265575,
+1.0215701110550843,
+1.0224891611298437,
+1.02281299180571
+],
+"if_the_first_hour_stayed_below": {
+"0.5": {
+"machines_passed": 0,
+"of_those_stopped_later": 0,
+"limit_95": null
+},
+"0.6": {
+"machines_passed": 0,
+"of_those_stopped_later": 0,
+"limit_95": null
+},
+"0.7": {
+"machines_passed": 2,
+"of_those_stopped_later": 0,
+"limit_95": 0.776393202250021
+},
+"0.8": {
+"machines_passed": 7,
+"of_those_stopped_later": 0,
+"limit_95": 0.34816365513116077
+},
+"0.9": {
+"machines_passed": 13,
+"of_those_stopped_later": 0,
+"limit_95": 0.20581666518655062
+}
+}
+},
+"maker, guard": {
+"way": "maker's calibration, once",
+"limit": [
+[
+150.0,
+150.0,
+150.0
+],
+0.25,
+1.2
+],
+"limit_volts": [
+0.41500000000000004,
+0.2927619047619047,
+0.2927619047619047
+],
+"machines": 8000,
+"hours_each": 10,
+"stops": 79806,
+"bad_machines": 7987,
+"per_500_arm_h": 498.7875,
+"range_95": [
+477.9364061189971,
+520.0554636246153
+],
+"wrong_limit_if_hours_were_independent": 501.70150720361556,
+"share_of_machines": 0.998375,
+"share_limit_95": 0.9990385436069281,
+"limit_95_if_a_bad_machine_stops_every_hour": 499.51927180346405,
+"stops_per_hour_on_a_bad_machine": 0.9991986978840617,
+"shape": 1096.626556209383,
+"closest": 6.897895490446594,
+"middle": 2.531419985508829,
+"one_in_100": 4.868922378166665,
+"by_joint": [
+6263,
+7481,
+7215
+],
+"range_95_if_duty_were_not_shared": [
+498.24359375,
+499.2625
+],
+"duty_arms_with_a_stop": 200,
+"sessions_with_a_stop": 23,
+"if_the_formula_reads_low": {
+"machines": 8000,
+"hours_each": 10,
+"stops": 79992,
+"bad_machines": 8000,
+"per_500_arm_h": 499.95,
+"range_95": [
+478.5045691770631,
+522.7630121538156
+],
+"wrong_limit_if_hours_were_independent": 502.8673895459056,
+"share_of_machines": 1.0,
+"share_limit_95": 1.0,
+"limit_95_if_a_bad_machine_stops_every_hour": 500.0,
+"stops_per_hour_on_a_bad_machine": 0.9999,
+"shape": 1096.6267148758752,
+"closest": 7.057895490446594,
+"middle": 2.691419985508829,
+"one_in_100": 5.028922378166665,
+"by_joint": [
+6985,
+7783,
+7615
+],
+"range_95_if_duty_were_not_shared": [
+499.84375,
+500.0
+],
+"duty_arms_with_a_stop": 200,
+"sessions_with_a_stop": 23
+},
+"first_hour_of_the_bad_ones": [
+0.9557321545323652,
+0.9578090871820456,
+0.9697540283905743,
+0.9803162202771045,
+0.9847723327761552,
+0.9961204700574537,
+0.9997793337620534,
+0.999889073431573,
+1.003877645095182,
+1.0058193737049372,
+1.0079870885358981,
+1.0109462341652042,
+1.013080341461664,
+1.0233666927088982,
+1.0237559000121863,
+1.0288117456168917,
+1.0310223358149533,
+1.0418325509921544,
+1.0532665979960911,
+1.057707260827974
+],
+"if_the_first_hour_stayed_below": {
+"0.5": {
+"machines_passed": 0,
+"of_those_stopped_later": 0,
+"limit_95": null
+},
+"0.6": {
+"machines_passed": 0,
+"of_those_stopped_later": 0,
+"limit_95": null
+},
+"0.7": {
+"machines_passed": 0,
+"of_those_stopped_later": 0,
+"limit_95": null
+},
+"0.8": {
+"machines_passed": 0,
+"of_those_stopped_later": 0,
+"limit_95": null
+},
+"0.9": {
+"machines_passed": 6,
+"of_those_stopped_later": 0,
+"limit_95": 0.39303776899708265
+}
+}
+},
+"own, guard": {
+"way": "own slow set-up test",
+"limit": [
+[
+150.0,
+150.0,
+150.0
+],
+0.25,
+1.2
+],
+"limit_volts": [
+0.41500000000000004,
+0.2927619047619047,
+0.2927619047619047
+],
+"machines": 8000,
+"hours_each": 10,
+"stops": 72486,
+"bad_machines": 7350,
+"per_500_arm_h": 453.0375,
+"range_95": [
+431.5686709783579,
+475.6973138465202
+],
+"wrong_limit_if_hours_were_independent": 455.815115433207,
+"share_of_machines": 0.91875,
+"share_limit_95": 0.9237235700071597,
+"limit_95_if_a_bad_machine_stops_every_hour": 461.8617850035798,
+"stops_per_hour_on_a_bad_machine": 0.986204081632653,
+"shape": 1096.626644478718,
+"closest": 3.2087934761546153,
+"middle": 1.4519416337212716,
+"one_in_100": 2.4958895441819284,
+"by_joint": [
+2680,
+5585,
+4969
+],
+"range_95_if_duty_were_not_shared": [
+449.64359375,
+456.1065625
+],
+"duty_arms_with_a_stop": 200,
+"sessions_with_a_stop": 23,
+"if_the_formula_reads_low": {
+"machines": 8000,
+"hours_each": 10,
+"stops": 77973,
+"bad_machines": 7838,
+"per_500_arm_h": 487.33125,
+"range_95": [
+466.17539319256105,
+509.3586881946661
+],
+"wrong_limit_if_hours_were_independent": 490.2117116183228,
+"share_of_machines": 0.97975,
+"share_limit_95": 0.9822724340798578,
+"limit_95_if_a_bad_machine_stops_every_hour": 491.13621703992885,
+"stops_per_hour_on_a_bad_machine": 0.9948073488134728,
+"shape": 1096.6260072935363,
+"closest": 3.3687934761546154,
+"middle": 1.6119416337212715,
+"one_in_100": 2.6558895441819286,
+"by_joint": [
+4092,
+6686,
+6189
+],
+"range_95_if_duty_were_not_shared": [
+485.68734375,
+488.8815625
+],
+"duty_arms_with_a_stop": 200,
+"sessions_with_a_stop": 23
+},
+"first_hour_of_the_bad_ones": [
+0.7953700017678049,
+0.8238964961102926,
+0.8291393177845645,
+0.844254069098286,
+0.8448089872798927,
+0.8540277538761271,
+0.8702046486459823,
+0.8733261452524487,
+0.8797080597059221,
+0.8830427358061327,
+0.8931567786550639,
+0.8972096904381056,
+0.8990278936246061,
+0.9015969896902862,
+0.9028614953098154,
+0.9047981488234833,
+0.904897570952998,
+0.9054266175262853,
+0.9084557835552267,
+0.9150025903486583
+],
+"if_the_first_hour_stayed_below": {
+"0.5": {
+"machines_passed": 0,
+"of_those_stopped_later": 0,
+"limit_95": null
+},
+"0.6": {
+"machines_passed": 3,
+"of_those_stopped_later": 0,
+"limit_95": 0.6315968501359612
+},
+"0.7": {
+"machines_passed": 38,
+"of_those_stopped_later": 0,
+"limit_95": 0.07580765168296455
+},
+"0.8": {
+"machines_passed": 134,
+"of_those_stopped_later": 1,
+"limit_95": 0.03491124619969144
+},
+"0.9": {
+"machines_passed": 367,
+"of_those_stopped_later": 13,
+"limit_95": 0.05572853766874649
+}
+}
+},
+"sensor, guard": {
+"way": "own test, corrected by a winding sensor",
+"limit": [
+[
+150.0,
+150.0,
+150.0
+],
+0.25,
+1.2
+],
+"limit_volts": [
+0.41500000000000004,
+0.2927619047619047,
+0.2927619047619047
+],
+"machines": 8000,
+"hours_each": 10,
+"stops": 64758,
+"bad_machines": 6512,
+"per_500_arm_h": 404.7375,
+"range_95": [
+384.6179258577354,
+425.6853418881205
+],
+"wrong_limit_if_hours_were_independent": 407.36341646637976,
+"share_of_machines": 0.814,
+"share_limit_95": 0.8211328477982999,
+"limit_95_if_a_bad_machine_stops_every_hour": 410.5664238991499,
+"stops_per_hour_on_a_bad_machine": 0.994441031941032,
+"shape": 2.55684553353731,
+"closest": 2.991264392232857,
+"middle": 1.2921534817267903,
+"one_in_100": 2.3462940497308646,
+"by_joint": [
+1786,
+4435,
+3801
+],
+"range_95_if_duty_were_not_shared": [
+400.59328125,
+409.25625
+],
+"duty_arms_with_a_stop": 200,
+"sessions_with_a_stop": 23,
+"if_the_formula_reads_low": {
+"machines": 8000,
+"hours_each": 10,
+"stops": 74327,
+"bad_machines": 7459,
+"per_500_arm_h": 464.54375,
+"range_95": [
+444.1082422036327,
+485.32265930525233
+],
+"wrong_limit_if_hours_were_independent": 467.35629314166613,
+"share_of_machines": 0.932375,
+"share_limit_95": 0.9369381462339919,
+"limit_95_if_a_bad_machine_stops_every_hour": 468.4690731169959,
+"stops_per_hour_on_a_bad_machine": 0.9964740581847433,
+"shape": 1096.6263008529534,
+"closest": 3.151264392232857,
+"middle": 1.4521534817267905,
+"one_in_100": 2.506294049730865,
+"by_joint": [
+2988,
+5767,
+5050
+],
+"range_95_if_duty_were_not_shared": [
+461.78109375,
+467.40640625
+],
+"duty_arms_with_a_stop": 200,
+"sessions_with_a_stop": 23
+},
+"first_hour_of_the_bad_ones": [
+0.8757907573346154,
+0.8886604294624586,
+0.9172982613244639,
+0.918819898855762,
+0.92260921404937,
+0.9495887039064368,
+0.9705780010015482,
+0.9775623686015903,
+0.9795372864197628,
+0.9821468671553432,
+0.9853163871344947,
+0.9857958177813653,
+0.9862038757961273,
+0.986518450800652,
+0.9866352362581556,
+0.9893866929278875,
+0.9899090306778715,
+0.9900199125052185,
+0.9904248814680785,
+0.9918731043219764
+],
+"if_the_first_hour_stayed_below": {
+"0.5": {
+"machines_passed": 1,
+"of_those_stopped_later": 0,
+"limit_95": 0.95
+},
+"0.6": {
+"machines_passed": 24,
+"of_those_stopped_later": 0,
+"limit_95": 0.11734615615494873
+},
+"0.7": {
+"machines_passed": 134,
+"of_those_stopped_later": 0,
+"limit_95": 0.02210816282264092
+},
+"0.8": {
+"machines_passed": 419,
+"of_those_stopped_later": 0,
+"limit_95": 0.007124220593931966
+},
+"0.9": {
+"machines_passed": 870,
+"of_those_stopped_later": 2,
+"limit_95": 0.007218699183546603
+}
+}
+},
+"learned, guard": {
+"way": "own test, then slow learning",
+"limit": [
+[
+150.0,
+150.0,
+150.0
+],
+0.25,
+1.2
+],
+"limit_volts": [
+0.41500000000000004,
+0.2927619047619047,
+0.2927619047619047
+],
+"machines": 8000,
+"hours_each": 10,
+"stops": 42020,
+"bad_machines": 4308,
+"per_500_arm_h": 262.625,
+"range_95": [
+244.62959364986332,
+281.45930872806514
+],
+"wrong_limit_if_hours_were_independent": 264.74216563969946,
+"share_of_machines": 0.5385,
+"share_limit_95": 0.5477187659038725,
+"limit_95_if_a_bad_machine_stops_every_hour": 273.85938295193625,
+"stops_per_hour_on_a_bad_machine": 0.9753946146703807,
+"shape": 0.3684398165786185,
+"closest": 2.9260181036666055,
+"middle": 1.0306974002150788,
+"one_in_100": 2.016724512210153,
+"by_joint": [
+646,
+2976,
+1626
+],
+"range_95_if_duty_were_not_shared": [
+257.38109375,
+268.00078125
+],
+"duty_arms_with_a_stop": 200,
+"sessions_with_a_stop": 23,
+"if_the_formula_reads_low": {
+"machines": 8000,
+"hours_each": 10,
+"stops": 59333,
+"bad_machines": 6051,
+"per_500_arm_h": 370.83125,
+"range_95": [
+350.81993844054534,
+391.7337670450885
+],
+"wrong_limit_if_hours_were_independent": 373.3451909585375,
+"share_of_machines": 0.756375,
+"share_limit_95": 0.7642618591073169,
+"limit_95_if_a_bad_machine_stops_every_hour": 382.13092955365846,
+"stops_per_hour_on_a_bad_machine": 0.9805486696413815,
+"shape": 1.3459960897796144,
+"closest": 3.0860181036666057,
+"middle": 1.1906974002150787,
+"one_in_100": 2.176724512210153,
+"by_joint": [
+1234,
+4540,
+2734
+],
+"range_95_if_duty_were_not_shared": [
+366.1246875,
+375.5878125
+],
+"duty_arms_with_a_stop": 200,
+"sessions_with_a_stop": 23
+},
+"first_hour_of_the_bad_ones": [
+0.6775851334709365,
+0.7225562165338537,
+0.7718614732561621,
+0.8014419041260886,
+0.8175535301184331,
+0.8299719153884769,
+0.8325504041838387,
+0.8501148268392977,
+0.8508254451550498,
+0.8596501328837436,
+0.8610337065361312,
+0.8716104656075511,
+0.878305418760818,
+0.8784596384695108,
+0.8846633713166948,
+0.8916340402015495,
+0.8950916271326159,
+0.897888231337001,
+0.8984349756020354,
+0.9097709853696087
+],
+"if_the_first_hour_stayed_below": {
+"0.5": {
+"machines_passed": 40,
+"of_those_stopped_later": 0,
+"limit_95": 0.07215752450551455
+},
+"0.6": {
+"machines_passed": 255,
+"of_those_stopped_later": 0,
+"limit_95": 0.011679231744630135
+},
+"0.7": {
+"machines_passed": 802,
+"of_those_stopped_later": 1,
+"limit_95": 0.005901254784387073
+},
+"0.8": {
+"machines_passed": 1653,
+"of_those_stopped_later": 3,
+"limit_95": 0.004683916500463602
+},
+"0.9": {
+"machines_passed": 2728,
+"of_those_stopped_later": 19,
+"limit_95": 0.010203022080694941
+}
+}
+},
+"maker_learned, guard": {
+"way": "maker's calibration, then slow learning",
+"limit": [
+[
+150.0,
+150.0,
+150.0
+],
+0.25,
+1.2
+],
+"limit_volts": [
+0.41500000000000004,
+0.2927619047619047,
+0.2927619047619047
+],
+"machines": 8000,
+"hours_each": 10,
+"stops": 48407,
+"bad_machines": 5020,
+"per_500_arm_h": 302.54375,
+"range_95": [
+282.69934823001256,
+321.1106104818268
+],
+"wrong_limit_if_hours_were_independent": 304.81540828224973,
+"share_of_machines": 0.6275,
+"share_limit_95": 0.6364181715036173,
+"limit_95_if_a_bad_machine_stops_every_hour": 318.2090857518087,
+"stops_per_hour_on_a_bad_machine": 0.9642828685258964,
+"shape": 0.5685826971995821,
+"closest": 3.3128066507894465,
+"middle": 1.1035025183732938,
+"one_in_100": 2.2248244225229397,
+"by_joint": [
+990,
+3394,
+2073
+],
+"range_95_if_duty_were_not_shared": [
+297.50609375,
+307.61375
+],
+"duty_arms_with_a_stop": 200,
+"sessions_with_a_stop": 23,
+"if_the_formula_reads_low": {
+"machines": 8000,
+"hours_each": 10,
+"stops": 63793,
+"bad_machines": 6522,
+"per_500_arm_h": 398.70625,
+"range_95": [
+378.4344926331748,
+419.7999011744985
+],
+"wrong_limit_if_hours_were_independent": 401.31260135395746,
+"share_of_machines": 0.81525,
+"share_limit_95": 0.8223639016921387,
+"limit_95_if_a_bad_machine_stops_every_hour": 411.18195084606936,
+"stops_per_hour_on_a_bad_machine": 0.9781202085249923,
+"shape": 2.44856689540407,
+"closest": 3.4728066507894466,
+"middle": 1.2635025183732935,
+"one_in_100": 2.38482442252294,
+"by_joint": [
+1703,
+4895,
+3220
+],
+"range_95_if_duty_were_not_shared": [
+394.4365625,
+403.01265625
+],
+"duty_arms_with_a_stop": 200,
+"sessions_with_a_stop": 23
+},
+"first_hour_of_the_bad_ones": [
+0.5874233158492859,
+0.7183904522897218,
+0.7279489050735948,
+0.756047774506212,
+0.7695252101289581,
+0.8071908820659959,
+0.8113916814693879,
+0.8115836418602574,
+0.8169528065909186,
+0.825324394208689,
+0.8384512761794137,
+0.8569017046170083,
+0.8576423235342966,
+0.8586215597585926,
+0.859249789194369,
+0.8659840056182905,
+0.8678812329314535,
+0.8696040031178689,
+0.8739135137436378,
+0.878550184527056
+],
+"if_the_first_hour_stayed_below": {
+"0.5": {
+"machines_passed": 33,
+"of_those_stopped_later": 0,
+"limit_95": 0.08678118929147494
+},
+"0.6": {
+"machines_passed": 203,
+"of_those_stopped_later": 1,
+"limit_95": 0.023154401518737797
+},
+"0.7": {
+"machines_passed": 614,
+"of_those_stopped_later": 1,
+"limit_95": 0.00770264851417018
+},
+"0.8": {
+"machines_passed": 1316,
+"of_those_stopped_later": 5,
+"limit_95": 0.007971904604063253
+},
+"0.9": {
+"machines_passed": 2205,
+"of_those_stopped_later": 23,
+"limit_95": 0.014745799784500324
+}
+}
+},
+"sheet, guard and speed": {
+"way": "numbers from the data sheet",
+"limit": [
+[
+150.0,
+150.0,
+150.0
+],
+0.25,
+1.2,
+0.1
+],
+"limit_volts": [
+0.41500000000000004,
+0.2927619047619047,
+0.2927619047619047
+],
+"machines": 8000,
+"hours_each": 10,
+"stops": 46981,
+"bad_machines": 5029,
+"per_500_arm_h": 293.63125,
+"range_95": [
+275.1970831176418,
+312.8373336510608
+],
+"wrong_limit_if_hours_were_independent": 295.8693442910767,
+"share_of_machines": 0.628625,
+"share_limit_95": 0.637537387777251,
+"limit_95_if_a_bad_machine_stops_every_hour": 318.7686938886255,
+"stops_per_hour_on_a_bad_machine": 0.9342016305428515,
+"shape": 0.5627675156947908,
+"closest": 2.2696022873802746,
+"middle": 1.0645131724662493,
+"one_in_100": 1.6929611510627787,
+"by_joint": [
+997,
+2765,
+2770
+],
+"range_95_if_duty_were_not_shared": [
+288.40609375,
+298.8625
+],
+"duty_arms_with_a_stop": 200,
+"sessions_with_a_stop": 23,
+"if_the_formula_reads_low": {
+"machines": 8000,
+"hours_each": 10,
+"stops": 69134,
+"bad_machines": 7111,
+"per_500_arm_h": 432.0875,
+"range_95": [
+411.42912656362876,
+453.3259754825488
+],
+"wrong_limit_if_hours_were_independent": 434.80036210796135,
+"share_of_machines": 0.888875,
+"share_limit_95": 0.894611851808532,
+"limit_95_if_a_bad_machine_stops_every_hour": 447.30592590426596,
+"stops_per_hour_on_a_bad_machine": 0.9722120658135284,
+"shape": 11.349957023338224,
+"closest": 2.4296022873802747,
+"middle": 1.2245131724662492,
+"one_in_100": 1.8529611510627786,
+"by_joint": [
+2549,
+4802,
+4676
+],
+"range_95_if_duty_were_not_shared": [
+428.7121875,
+435.738125
+],
+"duty_arms_with_a_stop": 200,
+"sessions_with_a_stop": 23
+},
+"first_hour_of_the_bad_ones": [
+0.8473500701946051,
+0.8596919612455127,
+0.8738959928898797,
+0.8864904899751266,
+0.8954183656200014,
+0.902961144445201,
+0.9078693966600473,
+0.9082721144548441,
+0.9109537719147186,
+0.91123781485064,
+0.9134446764539854,
+0.9151852281839492,
+0.9153384250939951,
+0.9165128121172469,
+0.9168281408538487,
+0.9176364024046969,
+0.9198576231814448,
+0.919858293555815,
+0.9207417098752385,
+0.9221899544468478
+],
+"if_the_first_hour_stayed_below": {
+"0.5": {
+"machines_passed": 3,
+"of_those_stopped_later": 0,
+"limit_95": 0.6315968501359612
+},
+"0.6": {
+"machines_passed": 37,
+"of_those_stopped_later": 0,
+"limit_95": 0.07777471100513791
+},
+"0.7": {
+"machines_passed": 215,
+"of_those_stopped_later": 0,
+"limit_95": 0.013837014635494704
+},
+"0.8": {
+"machines_passed": 749,
+"of_those_stopped_later": 0,
+"limit_95": 0.003991654637681636
+},
+"0.9": {
+"machines_passed": 1816,
+"of_those_stopped_later": 5,
+"limit_95": 0.005780332375603137
+}
+}
+},
+"maker, guard and speed": {
+"way": "maker's calibration, once",
+"limit": [
+[
+150.0,
+150.0,
+150.0
+],
+0.25,
+1.2,
+0.1
+],
+"limit_volts": [
+0.41500000000000004,
+0.2927619047619047,
+0.2927619047619047
+],
+"machines": 8000,
+"hours_each": 10,
+"stops": 67813,
+"bad_machines": 7019,
+"per_500_arm_h": 423.83125,
+"range_95": [
+402.50427067895833,
+445.1729906753454
+],
+"wrong_limit_if_hours_were_independent": 426.5181630575358,
+"share_of_machines": 0.877375,
+"share_limit_95": 0.8833672370526889,
+"limit_95_if_a_bad_machine_stops_every_hour": 441.68361852634445,
+"stops_per_hour_on_a_bad_machine": 0.9661347770337654,
+"shape": 6.845010511199938,
+"closest": 3.279671303845934,
+"middle": 1.3435832698536814,
+"one_in_100": 2.410735391405058,
+"by_joint": [
+2785,
+4695,
+4220
+],
+"range_95_if_duty_were_not_shared": [
+419.91828125,
+427.48171875
+],
+"duty_arms_with_a_stop": 200,
+"sessions_with_a_stop": 23,
+"if_the_formula_reads_low": {
+"machines": 8000,
+"hours_each": 10,
+"stops": 76455,
+"bad_machines": 7734,
+"per_500_arm_h": 477.84375,
+"range_95": [
+456.28510617516366,
+499.14578464521475
+],
+"wrong_limit_if_hours_were_independent": 480.69613116404463,
+"share_of_machines": 0.96675,
+"share_limit_95": 0.9699830428848562,
+"limit_95_if_a_bad_machine_stops_every_hour": 484.99152144242805,
+"stops_per_hour_on_a_bad_machine": 0.9885570209464701,
+"shape": 1096.628219496902,
+"closest": 3.4396713038459343,
+"middle": 1.5035832698536813,
+"one_in_100": 2.570735391405058,
+"by_joint": [
+4197,
+6084,
+5590
+],
+"range_95_if_duty_were_not_shared": [
+475.68109375,
+479.9321875
+],
+"duty_arms_with_a_stop": 200,
+"sessions_with_a_stop": 23
+},
+"first_hour_of_the_bad_ones": [
+0.8413821624035055,
+0.847192125682571,
+0.850270063929501,
+0.8559803862879128,
+0.8568672902140831,
+0.8695944698256463,
+0.8712569935279102,
+0.8850901174928975,
+0.894328297854567,
+0.8944116870945945,
+0.9008014976739412,
+0.9054754158226077,
+0.9055057567173614,
+0.9080296653286422,
+0.9094489459421373,
+0.912356305941984,
+0.9179227541772729,
+0.918269929770348,
+0.9186027204239436,
+0.919996580924551
+],
+"if_the_first_hour_stayed_below": {
+"0.5": {
+"machines_passed": 0,
+"of_those_stopped_later": 0,
+"limit_95": null
+},
+"0.6": {
+"machines_passed": 11,
+"of_those_stopped_later": 0,
+"limit_95": 0.2384041903808526
+},
+"0.7": {
+"machines_passed": 65,
+"of_those_stopped_later": 0,
+"limit_95": 0.04504225812301352
+},
+"0.8": {
+"machines_passed": 239,
+"of_those_stopped_later": 0,
+"limit_95": 0.012456215701070032
+},
+"0.9": {
+"machines_passed": 623,
+"of_those_stopped_later": 10,
+"limit_95": 0.027074555388234705
+}
+}
+},
+"own, guard and speed": {
+"way": "own slow set-up test",
+"limit": [
+[
+150.0,
+150.0,
+150.0
+],
+0.25,
+1.2,
+0.1
+],
+"limit_volts": [
+0.41500000000000004,
+0.2927619047619047,
+0.2927619047619047
+],
+"machines": 8000,
+"hours_each": 10,
+"stops": 17638,
+"bad_machines": 1972,
+"per_500_arm_h": 110.2375,
+"range_95": [
+98.19261469611257,
+123.18260056845288
+],
+"wrong_limit_if_hours_were_independent": 111.61264478707676,
+"share_of_machines": 0.2465,
+"share_limit_95": 0.25455573055928116,
+"limit_95_if_a_bad_machine_stops_every_hour": 127.27786527964058,
+"stops_per_hour_on_a_bad_machine": 0.8944219066937119,
+"shape": 0.09604604210646278,
+"closest": 2.3036332688679177,
+"middle": 0.8431021292548323,
+"one_in_100": 1.589581199009737,
+"by_joint": [
+123,
+709,
+1284
+],
+"range_95_if_duty_were_not_shared": [
+105.90625,
+114.69375
+],
+"duty_arms_with_a_stop": 200,
+"sessions_with_a_stop": 23,
+"if_the_formula_reads_low": {
+"machines": 8000,
+"hours_each": 10,
+"stops": 37360,
+"bad_machines": 4059,
+"per_500_arm_h": 233.5,
+"range_95": [
+216.12316623726988,
+251.88148660050913
+],
+"wrong_limit_if_hours_were_independent": 235.49688220962318,
+"share_of_machines": 0.507375,
+"share_limit_95": 0.5166284431297166,
+"limit_95_if_a_bad_machine_stops_every_hour": 258.31422156485826,
+"stops_per_hour_on_a_bad_machine": 0.9204237496920424,
+"shape": 0.31807533845203656,
+"closest": 2.463633268867918,
+"middle": 1.0031021292548323,
+"one_in_100": 1.749581199009737,
+"by_joint": [
+563,
+1962,
+2347
+],
+"range_95_if_duty_were_not_shared": [
+228.3990625,
+239.0440625
+],
+"duty_arms_with_a_stop": 200,
+"sessions_with_a_stop": 23
+},
+"first_hour_of_the_bad_ones": [
+0.800619347093031,
+0.8239737189903713,
+0.8712432834717532,
+0.8720095522485098,
+0.8799898746322786,
+0.8859606418210038,
+0.8907834699189309,
+0.8976698382607089,
+0.898094654703195,
+0.8988147525634619,
+0.9011451585555075,
+0.9026237574900745,
+0.905991264215049,
+0.9062016299171782,
+0.9070087053638893,
+0.9073273151007091,
+0.9118073578547818,
+0.9140454827512262,
+0.9150243744197376,
+0.9164195555934207
+],
+"if_the_first_hour_stayed_below": {
+"0.5": {
+"machines_passed": 104,
+"of_those_stopped_later": 0,
+"limit_95": 0.028394205516576565
+},
+"0.6": {
+"machines_passed": 671,
+"of_those_stopped_later": 0,
+"limit_95": 0.00445462723298961
+},
+"0.7": {
+"machines_passed": 1944,
+"of_those_stopped_later": 0,
+"limit_95": 0.0015398277907764364
+},
+"0.8": {
+"machines_passed": 3586,
+"of_those_stopped_later": 0,
+"limit_95": 0.0008350477717855878
+},
+"0.9": {
+"machines_passed": 5129,
+"of_those_stopped_later": 10,
+"limit_95": 0.003304875593792414
+}
+}
+},
+"sensor, guard and speed": {
+"way": "own test, corrected by a winding sensor",
+"limit": [
+[
+150.0,
+150.0,
+150.0
+],
+0.25,
+1.2,
+0.1
+],
+"limit_volts": [
+0.41500000000000004,
+0.2927619047619047,
+0.2927619047619047
+],
+"machines": 8000,
+"hours_each": 10,
+"stops": 19281,
+"bad_machines": 2001,
+"per_500_arm_h": 120.50625,
+"range_95": [
+107.66958971148145,
+133.94123815438374
+],
+"wrong_limit_if_hours_were_independent": 121.94356802864922,
+"share_of_machines": 0.250125,
+"share_limit_95": 0.2582185754512444,
+"limit_95_if_a_bad_machine_stops_every_hour": 129.10928772562218,
+"stops_per_hour_on_a_bad_machine": 0.963568215892054,
+"shape": 0.09610802745723569,
+"closest": 2.354397992766723,
+"middle": 0.83521934079847,
+"one_in_100": 1.6061089040436383,
+"by_joint": [
+165,
+729,
+1259
+],
+"range_95_if_duty_were_not_shared": [
+115.91078125,
+125.13765625
+],
+"duty_arms_with_a_stop": 200,
+"sessions_with_a_stop": 23,
+"if_the_formula_reads_low": {
+"machines": 8000,
+"hours_each": 10,
+"stops": 38517,
+"bad_machines": 3937,
+"per_500_arm_h": 240.73125,
+"range_95": [
+224.00203548724093,
+258.7386067055211
+],
+"wrong_limit_if_hours_were_independent": 242.75866586689875,
+"share_of_machines": 0.492125,
+"share_limit_95": 0.5013824110531755,
+"limit_95_if_a_bad_machine_stops_every_hour": 250.69120552658774,
+"stops_per_hour_on_a_bad_machine": 0.9783337566675133,
+"shape": 0.2980728118909986,
+"closest": 2.5143979927667233,
+"middle": 0.9952193407984701,
+"one_in_100": 1.7661089040436382,
+"by_joint": [
+578,
+1918,
+2217
+],
+"range_95_if_duty_were_not_shared": [
+235.05328125,
+246.0878125
+],
+"duty_arms_with_a_stop": 200,
+"sessions_with_a_stop": 23
+},
+"first_hour_of_the_bad_ones": [
+0.8437954169689473,
+0.8676083455575622,
+0.9236739798498367,
+0.935671610872441,
+0.9442796781125734,
+0.9464080677383315,
+0.9467975457400466,
+0.951644781695041,
+0.9516525402640438,
+0.9517623939415568,
+0.954886215821044,
+0.9554936443450643,
+0.956626949299306,
+0.9627615701322894,
+0.9646690210328613,
+0.9657248062989969,
+0.9671467256329279,
+0.9692897469612197,
+0.9696761201346793,
+0.9704235504891532
+],
+"if_the_first_hour_stayed_below": {
+"0.5": {
+"machines_passed": 127,
+"of_those_stopped_later": 0,
+"limit_95": 0.023312410428213085
+},
+"0.6": {
+"machines_passed": 742,
+"of_those_stopped_later": 0,
+"limit_95": 0.004029235790577833
+},
+"0.7": {
+"machines_passed": 1934,
+"of_those_stopped_later": 0,
+"limit_95": 0.0015477835069969278
+},
+"0.8": {
+"machines_passed": 3576,
+"of_those_stopped_later": 0,
+"limit_95": 0.0008373819385846075
+},
+"0.9": {
+"machines_passed": 5000,
+"of_those_stopped_later": 2,
+"limit_95": 0.001258617924966361
+}
+}
+},
+"learned, guard and speed": {
+"way": "own test, then slow learning",
+"limit": [
+[
+150.0,
+150.0,
+150.0
+],
+0.25,
+1.2,
+0.1
+],
+"limit_volts": [
+0.41500000000000004,
+0.2927619047619047,
+0.2927619047619047
+],
+"machines": 8000,
+"hours_each": 10,
+"stops": 8130,
+"bad_machines": 868,
+"per_500_arm_h": 50.8125,
+"range_95": [
+42.544865414050996,
+59.5327379570672
+],
+"wrong_limit_if_hours_were_independent": 51.74928856851486,
+"share_of_machines": 0.1085,
+"share_limit_95": 0.11438791818586679,
+"limit_95_if_a_bad_machine_stops_every_hour": 57.19395909293339,
+"stops_per_hour_on_a_bad_machine": 0.9366359447004609,
+"shape": 0.03479973730941253,
+"closest": 1.8164268045482526,
+"middle": 0.710561106889178,
+"one_in_100": 1.3691313513124568,
+"by_joint": [
+7,
+810,
+56
+],
+"range_95_if_duty_were_not_shared": [
+47.6240625,
+54.05625
+],
+"duty_arms_with_a_stop": 200,
+"sessions_with_a_stop": 23,
+"if_the_formula_reads_low": {
+"machines": 8000,
+"hours_each": 10,
+"stops": 20421,
+"bad_machines": 2155,
+"per_500_arm_h": 127.63125,
+"range_95": [
+114.77879387559491,
+141.37286980174704
+],
+"wrong_limit_if_hours_were_independent": 129.1101617120036,
+"share_of_machines": 0.269375,
+"share_limit_95": 0.2776573363997225,
+"limit_95_if_a_bad_machine_stops_every_hour": 138.82866819986126,
+"stops_per_hour_on_a_bad_machine": 0.9476102088167053,
+"shape": 0.10716659259115596,
+"closest": 1.9764268045482525,
+"middle": 0.8705611068891779,
+"one_in_100": 1.5291313513124567,
+"by_joint": [
+38,
+1845,
+347
+],
+"range_95_if_duty_were_not_shared": [
+122.9375,
+132.3125
+],
+"duty_arms_with_a_stop": 200,
+"sessions_with_a_stop": 23
+},
+"first_hour_of_the_bad_ones": [
+0.7518861826922636,
+0.7905802571783834,
+0.8096606073218939,
+0.8121687344023394,
+0.827035779731707,
+0.8473551928570778,
+0.8538363044394801,
+0.8643197015054259,
+0.8797658663137523,
+0.9030047435900183,
+0.9098733844106144,
+0.9198933865196222,
+0.9211309428009958,
+0.9325101066451668,
+0.9461655333737041,
+0.950783758723979,
+0.9632994752684659,
+0.9670049492426491,
+0.9671544414636437,
+0.9698412057095726
+],
+"if_the_first_hour_stayed_below": {
+"0.5": {
+"machines_passed": 674,
+"of_those_stopped_later": 0,
+"limit_95": 0.004434843547033042
+},
+"0.6": {
+"machines_passed": 2097,
+"of_those_stopped_later": 0,
+"limit_95": 0.0014275600717899896
+},
+"0.7": {
+"machines_passed": 3944,
+"of_those_stopped_later": 0,
+"limit_95": 0.0007592786084843627
+},
+"0.8": {
+"machines_passed": 5449,
+"of_those_stopped_later": 2,
+"limit_95": 0.0011549481361909251
+},
+"0.9": {
+"machines_passed": 6532,
+"of_those_stopped_later": 9,
+"limit_95": 0.002403116324900874
+}
+}
+},
+"maker_learned, guard and speed": {
+"way": "maker's calibration, then slow learning",
+"limit": [
+[
+150.0,
+150.0,
+150.0
+],
+0.25,
+1.2,
+0.1
+],
+"limit_volts": [
+0.41500000000000004,
+0.2927619047619047,
+0.2927619047619047
+],
+"machines": 8000,
+"hours_each": 10,
+"stops": 9369,
+"bad_machines": 1032,
+"per_500_arm_h": 58.55625,
+"range_95": [
+49.247855382178095,
+68.33776264032299
+],
+"wrong_limit_if_hours_were_independent": 59.56116422610164,
+"share_of_machines": 0.129,
+"share_limit_95": 0.13532695657655452,
+"limit_95_if_a_bad_machine_stops_every_hour": 67.66347828827726,
+"stops_per_hour_on_a_bad_machine": 0.9078488372093023,
+"shape": 0.04288077603294122,
+"closest": 1.787432596827629,
+"middle": 0.7386040675404741,
+"one_in_100": 1.415868881645429,
+"by_joint": [
+30,
+902,
+119
+],
+"range_95_if_duty_were_not_shared": [
+55.2871875,
+62.0628125
+],
+"duty_arms_with_a_stop": 199,
+"sessions_with_a_stop": 23,
+"if_the_formula_reads_low": {
+"machines": 8000,
+"hours_each": 10,
+"stops": 23638,
+"bad_machines": 2536,
+"per_500_arm_h": 147.7375,
+"range_95": [
+133.1399199829931,
+162.8110658797437
+],
+"wrong_limit_if_hours_were_independent": 149.32789467382986,
+"share_of_machines": 0.317,
+"share_limit_95": 0.3256679217571563,
+"limit_95_if_a_bad_machine_stops_every_hour": 162.83396087857815,
+"stops_per_hour_on_a_bad_machine": 0.9320977917981071,
+"shape": 0.13638226005762302,
+"closest": 1.947432596827629,
+"middle": 0.8986040675404742,
+"one_in_100": 1.575868881645429,
+"by_joint": [
+135,
+2030,
+556
+],
+"range_95_if_duty_were_not_shared": [
+142.73109375,
+152.68765625
+],
+"duty_arms_with_a_stop": 200,
+"sessions_with_a_stop": 23
+},
+"first_hour_of_the_bad_ones": [
+0.7579339194509769,
+0.7718499377983806,
+0.7955214585422006,
+0.8174559356464619,
+0.8339649299782387,
+0.8538355299802676,
+0.8670952554865923,
+0.8683291531923046,
+0.8776430928843645,
+0.8837121940633741,
+0.8892198691391557,
+0.8900075776244966,
+0.897008969954591,
+0.9147975063076144,
+0.9290139594710491,
+0.9331105504068962,
+0.9338667591448258,
+0.9368708517429628,
+0.9373752105640416,
+0.9437742511486535
+],
+"if_the_first_hour_stayed_below": {
+"0.5": {
+"machines_passed": 555,
+"of_those_stopped_later": 0,
+"limit_95": 0.005383174315611538
+},
+"0.6": {
+"machines_passed": 1835,
+"of_those_stopped_later": 0,
+"limit_95": 0.001631219760162453
+},
+"0.7": {
+"machines_passed": 3570,
+"of_those_stopped_later": 0,
+"limit_95": 0.0008387887127815391
+},
+"0.8": {
+"machines_passed": 5114,
+"of_those_stopped_later": 3,
+"limit_95": 0.0015154582580006943
+},
+"0.9": {
+"machines_passed": 6294,
+"of_those_stopped_later": 13,
+"limit_95": 0.003281852085178998
+}
+}
+},
+"sheet, volts": {
+"way": "numbers from the data sheet",
+"limit": [
+[
+542.1686746987951,
+768.5426154847105,
+768.5426154847105
+],
+0.25,
+1.2,
+0.1
+],
+"limit_volts": [
+1.5,
+1.5,
+1.5
+],
+"machines": 8000,
+"hours_each": 10,
+"stops": 0,
+"bad_machines": 0,
+"per_500_arm_h": 0.0,
+"range_95": [
+0.0,
+7.433519615636027
+],
+"wrong_limit_if_hours_were_independent": 0.018723326709712437,
+"share_of_machines": 0.0,
+"share_limit_95": 0.0003743964303524203,
+"limit_95_if_a_bad_machine_stops_every_hour": 0.18719821517621016,
+"stops_per_hour_on_a_bad_machine": null,
+"shape": null,
+"closest": 0.720594861686823,
+"middle": 0.37113491968216106,
+"one_in_100": 0.5725631202590925,
+"by_joint": [
+0,
+0,
+0
+],
+"if_the_formula_reads_low": {
+"machines": 8000,
+"hours_each": 10,
+"stops": 0,
+"bad_machines": 0,
+"per_500_arm_h": 0.0,
+"range_95": [
+0.0,
+7.433519615636027
+],
+"wrong_limit_if_hours_were_independent": 0.018723326709712437,
+"share_of_machines": 0.0,
+"share_limit_95": 0.0003743964303524203,
+"limit_95_if_a_bad_machine_stops_every_hour": 0.18719821517621016,
+"stops_per_hour_on_a_bad_machine": null,
+"shape": null,
+"closest": 0.880594861686823,
+"middle": 0.5311349196821611,
+"one_in_100": 0.7325631202590925,
+"by_joint": [
+0,
+0,
+0
+]
+},
+"first_hour_of_the_bad_ones": [],
+"if_the_first_hour_stayed_below": {
+"0.5": {
+"machines_passed": 7619,
+"of_those_stopped_later": 0,
+"limit_95": 0.0003931150283866165
+},
+"0.6": {
+"machines_passed": 7966,
+"of_those_stopped_later": 0,
+"limit_95": 0.00037599410612798676
+},
+"0.7": {
+"machines_passed": 7998,
+"of_those_stopped_later": 0,
+"limit_95": 0.0003744900353330991
+},
+"0.8": {
+"machines_passed": 8000,
+"of_those_stopped_later": 0,
+"limit_95": 0.0003743964303524203
+},
+"0.9": {
+"machines_passed": 8000,
+"of_those_stopped_later": 0,
+"limit_95": 0.0003743964303524203
+}
+}
+},
+"maker, volts": {
+"way": "maker's calibration, once",
+"limit": [
+[
+542.1686746987951,
+768.5426154847105,
+768.5426154847105
+],
+0.25,
+1.2,
+0.1
+],
+"limit_volts": [
+1.5,
+1.5,
+1.5
+],
+"machines": 8000,
+"hours_each": 10,
+"stops": 246,
+"bad_machines": 32,
+"per_500_arm_h": 1.5375,
+"range_95": [
+0.4146171445040011,
+3.2357913317423597
+],
+"wrong_limit_if_hours_were_independent": 1.7087925776090969,
+"share_of_machines": 0.004,
+"share_limit_95": 0.00536911702160903,
+"limit_95_if_a_bad_machine_stops_every_hour": 2.684558510804515,
+"stops_per_hour_on_a_bad_machine": 0.76875,
+"shape": 0.001231984251601929,
+"closest": 1.3219631439884505,
+"middle": 0.48889968298027237,
+"one_in_100": 0.9180013337987829,
+"by_joint": [
+2,
+30,
+0
+],
+"range_95_if_duty_were_not_shared": [
+1.00609375,
+2.125
+],
+"duty_arms_with_a_stop": 26,
+"sessions_with_a_stop": 17,
+"if_the_formula_reads_low": {
+"machines": 8000,
+"hours_each": 10,
+"stops": 1427,
+"bad_machines": 177,
+"per_500_arm_h": 8.91875,
+"range_95": [
+5.537611782261153,
+13.056227536268766
+],
+"wrong_limit_if_hours_were_independent": 9.31700305662298,
+"share_of_machines": 0.022125,
+"share_limit_95": 0.025025368643261416,
+"limit_95_if_a_bad_machine_stops_every_hour": 12.512684321630708,
+"stops_per_hour_on_a_bad_machine": 0.8062146892655366,
+"shape": 0.006809044354416895,
+"closest": 1.4819631439884504,
+"middle": 0.6488996829802723,
+"one_in_100": 1.078001333798783,
+"by_joint": [
+53,
+113,
+12
+],
+"range_95_if_duty_were_not_shared": [
+7.53734375,
+10.312812499999998
+],
+"duty_arms_with_a_stop": 118,
+"sessions_with_a_stop": 23
+},
+"first_hour_of_the_bad_ones": [
+0.8616239750970708,
+0.8958110263317284,
+0.9085490853664409,
+0.914691438246446,
+0.9694970114999664,
+0.9703426827846549,
+0.9837927203463306,
+0.9920433488764602,
+0.9992154942723416,
+1.0000110185563886,
+1.0022885196901523,
+1.0162280319996058,
+1.0192644533832151,
+1.0243765641073561,
+1.0256626247515435,
+1.0378071645260956,
+1.048857771337506,
+1.0664039300526948,
+1.0744178472387669,
+1.0845276233441716
+],
+"if_the_first_hour_stayed_below": {
+"0.5": {
+"machines_passed": 4621,
+"of_those_stopped_later": 0,
+"limit_95": 0.0006480764849270235
+},
+"0.6": {
+"machines_passed": 6409,
+"of_those_stopped_later": 0,
+"limit_95": 0.000467316623697444
+},
+"0.7": {
+"machines_passed": 7380,
+"of_those_stopped_later": 0,
+"limit_95": 0.00040584340560066674
+},
+"0.8": {
+"machines_passed": 7783,
+"of_those_stopped_later": 0,
+"limit_95": 0.0003848330731269269
+},
+"0.9": {
+"machines_passed": 7929,
+"of_those_stopped_later": 2,
+"limit_95": 0.0007938060743493387
+}
+}
+},
+"own, volts": {
+"way": "own slow set-up test",
+"limit": [
+[
+542.1686746987951,
+768.5426154847105,
+768.5426154847105
+],
+0.25,
+1.2,
+0.1
+],
+"limit_volts": [
+1.5,
+1.5,
+1.5
+],
+"machines": 8000,
+"hours_each": 10,
+"stops": 0,
+"bad_machines": 0,
+"per_500_arm_h": 0.0,
+"range_95": [
+0.0,
+7.433519615636027
+],
+"wrong_limit_if_hours_were_independent": 0.018723326709712437,
+"share_of_machines": 0.0,
+"share_limit_95": 0.0003743964303524203,
+"limit_95_if_a_bad_machine_stops_every_hour": 0.18719821517621016,
+"stops_per_hour_on_a_bad_machine": null,
+"shape": null,
+"closest": 0.7123863333517085,
+"middle": 0.27755903658832515,
+"one_in_100": 0.46665996319683234,
+"by_joint": [
+0,
+0,
+0
+],
+"if_the_formula_reads_low": {
+"machines": 8000,
+"hours_each": 10,
+"stops": 0,
+"bad_machines": 0,
+"per_500_arm_h": 0.0,
+"range_95": [
+0.0,
+7.433519615636027
+],
+"wrong_limit_if_hours_were_independent": 0.018723326709712437,
+"share_of_machines": 0.0,
+"share_limit_95": 0.0003743964303524203,
+"limit_95_if_a_bad_machine_stops_every_hour": 0.18719821517621016,
+"stops_per_hour_on_a_bad_machine": null,
+"shape": null,
+"closest": 0.8723863333517086,
+"middle": 0.4375590365883252,
+"one_in_100": 0.6266599631968324,
+"by_joint": [
+0,
+0,
+0
+]
+},
+"first_hour_of_the_bad_ones": [],
+"if_the_first_hour_stayed_below": {
+"0.5": {
+"machines_passed": 7976,
+"of_those_stopped_later": 0,
+"limit_95": 0.00037552278779786344
+},
+"0.6": {
+"machines_passed": 7997,
+"of_those_stopped_later": 0,
+"limit_95": 0.00037453685537766786
+},
+"0.7": {
+"machines_passed": 7999,
+"of_those_stopped_later": 0,
+"limit_95": 0.0003744432269928127
+},
+"0.8": {
+"machines_passed": 8000,
+"of_those_stopped_later": 0,
+"limit_95": 0.0003743964303524203
+},
+"0.9": {
+"machines_passed": 8000,
+"of_those_stopped_later": 0,
+"limit_95": 0.0003743964303524203
+}
+}
+},
+"sensor, volts": {
+"way": "own test, corrected by a winding sensor",
+"limit": [
+[
+542.1686746987951,
+768.5426154847105,
+768.5426154847105
+],
+0.25,
+1.2,
+0.1
+],
+"limit_volts": [
+1.5,
+1.5,
+1.5
+],
+"machines": 8000,
+"hours_each": 10,
+"stops": 0,
+"bad_machines": 0,
+"per_500_arm_h": 0.0,
+"range_95": [
+0.0,
+7.433519615636027
+],
+"wrong_limit_if_hours_were_independent": 0.018723326709712437,
+"share_of_machines": 0.0,
+"share_limit_95": 0.0003743964303524203,
+"limit_95_if_a_bad_machine_stops_every_hour": 0.18719821517621016,
+"stops_per_hour_on_a_bad_machine": null,
+"shape": null,
+"closest": 0.7077481048750304,
+"middle": 0.270208378619875,
+"one_in_100": 0.4746753612581475,
+"by_joint": [
+0,
+0,
+0
+],
+"if_the_formula_reads_low": {
+"machines": 8000,
+"hours_each": 10,
+"stops": 0,
+"bad_machines": 0,
+"per_500_arm_h": 0.0,
+"range_95": [
+0.0,
+7.433519615636027
+],
+"wrong_limit_if_hours_were_independent": 0.018723326709712437,
+"share_of_machines": 0.0,
+"share_limit_95": 0.0003743964303524203,
+"limit_95_if_a_bad_machine_stops_every_hour": 0.18719821517621016,
+"stops_per_hour_on_a_bad_machine": null,
+"shape": null,
+"closest": 0.8677481048750304,
+"middle": 0.430208378619875,
+"one_in_100": 0.6346753612581476,
+"by_joint": [
+0,
+0,
+0
+]
+},
+"first_hour_of_the_bad_ones": [],
+"if_the_first_hour_stayed_below": {
+"0.5": {
+"machines_passed": 7969,
+"of_those_stopped_later": 0,
+"limit_95": 0.0003758525864499493
+},
+"0.6": {
+"machines_passed": 7997,
+"of_those_stopped_later": 0,
+"limit_95": 0.00037453685537766786
+},
+"0.7": {
+"machines_passed": 7999,
+"of_those_stopped_later": 0,
+"limit_95": 0.0003744432269928127
+},
+"0.8": {
+"machines_passed": 8000,
+"of_those_stopped_later": 0,
+"limit_95": 0.0003743964303524203
+},
+"0.9": {
+"machines_passed": 8000,
+"of_those_stopped_later": 0,
+"limit_95": 0.0003743964303524203
+}
+}
+},
+"learned, volts": {
+"way": "own test, then slow learning",
+"limit": [
+[
+542.1686746987951,
+768.5426154847105,
+768.5426154847105
+],
+0.25,
+1.2,
+0.1
+],
+"limit_volts": [
+1.5,
+1.5,
+1.5
+],
+"machines": 8000,
+"hours_each": 10,
+"stops": 0,
+"bad_machines": 0,
+"per_500_arm_h": 0.0,
+"range_95": [
+0.0,
+7.433519615636027
+],
+"wrong_limit_if_hours_were_independent": 0.018723326709712437,
+"share_of_machines": 0.0,
+"share_limit_95": 0.0003743964303524203,
+"limit_95_if_a_bad_machine_stops_every_hour": 0.18719821517621016,
+"stops_per_hour_on_a_bad_machine": null,
+"shape": null,
+"closest": 0.7118485225756468,
+"middle": 0.24561106735882304,
+"one_in_100": 0.5236594352254482,
+"by_joint": [
+0,
+0,
+0
+],
+"if_the_formula_reads_low": {
+"machines": 8000,
+"hours_each": 10,
+"stops": 0,
+"bad_machines": 0,
+"per_500_arm_h": 0.0,
+"range_95": [
+0.0,
+7.433519615636027
+],
+"wrong_limit_if_hours_were_independent": 0.018723326709712437,
+"share_of_machines": 0.0,
+"share_limit_95": 0.0003743964303524203,
+"limit_95_if_a_bad_machine_stops_every_hour": 0.18719821517621016,
+"stops_per_hour_on_a_bad_machine": null,
+"shape": null,
+"closest": 0.8718485225756468,
+"middle": 0.405611067358823,
+"one_in_100": 0.6836594352254483,
+"by_joint": [
+0,
+0,
+0
+]
+},
+"first_hour_of_the_bad_ones": [],
+"if_the_first_hour_stayed_below": {
+"0.5": {
+"machines_passed": 7906,
+"of_those_stopped_later": 0,
+"limit_95": 0.00037884704977866077
+},
+"0.6": {
+"machines_passed": 7987,
+"of_those_stopped_later": 0,
+"limit_95": 0.0003750057005258777
+},
+"0.7": {
+"machines_passed": 7999,
+"of_those_stopped_later": 0,
+"limit_95": 0.0003744432269928127
+},
+"0.8": {
+"machines_passed": 8000,
+"of_those_stopped_later": 0,
+"limit_95": 0.0003743964303524203
+},
+"0.9": {
+"machines_passed": 8000,
+"of_those_stopped_later": 0,
+"limit_95": 0.0003743964303524203
+}
+}
+},
+"maker_learned, volts": {
+"way": "maker's calibration, then slow learning",
+"limit": [
+[
+542.1686746987951,
+768.5426154847105,
+768.5426154847105
+],
+0.25,
+1.2,
+0.1
+],
+"limit_volts": [
+1.5,
+1.5,
+1.5
+],
+"machines": 8000,
+"hours_each": 10,
+"stops": 0,
+"bad_machines": 0,
+"per_500_arm_h": 0.0,
+"range_95": [
+0.0,
+7.433519615636027
+],
+"wrong_limit_if_hours_were_independent": 0.018723326709712437,
+"share_of_machines": 0.0,
+"share_limit_95": 0.0003743964303524203,
+"limit_95_if_a_bad_machine_stops_every_hour": 0.18719821517621016,
+"stops_per_hour_on_a_bad_machine": null,
+"shape": null,
+"closest": 0.7580484518865058,
+"middle": 0.25773649048900926,
+"one_in_100": 0.5331162289302407,
+"by_joint": [
+0,
+0,
+0
+],
+"if_the_formula_reads_low": {
+"machines": 8000,
+"hours_each": 10,
+"stops": 0,
+"bad_machines": 0,
+"per_500_arm_h": 0.0,
+"range_95": [
+0.0,
+7.433519615636027
+],
+"wrong_limit_if_hours_were_independent": 0.018723326709712437,
+"share_of_machines": 0.0,
+"share_limit_95": 0.0003743964303524203,
+"limit_95_if_a_bad_machine_stops_every_hour": 0.18719821517621016,
+"stops_per_hour_on_a_bad_machine": null,
+"shape": null,
+"closest": 0.9180484518865059,
+"middle": 0.41773649048900924,
+"one_in_100": 0.6931162289302407,
+"by_joint": [
+0,
+0,
+0
+]
+},
+"first_hour_of_the_bad_ones": [],
+"if_the_first_hour_stayed_below": {
+"0.5": {
+"machines_passed": 7886,
+"of_those_stopped_later": 0,
+"limit_95": 0.00037980767644914325
+},
+"0.6": {
+"machines_passed": 7984,
+"of_those_stopped_later": 0,
+"limit_95": 0.00037514658304742434
+},
+"0.7": {
+"machines_passed": 7999,
+"of_those_stopped_later": 0,
+"limit_95": 0.0003744432269928127
+},
+"0.8": {
+"machines_passed": 8000,
+"of_those_stopped_later": 0,
+"limit_95": 0.0003743964303524203
+},
+"0.9": {
+"machines_passed": 8000,
+"of_those_stopped_later": 0,
+"limit_95": 0.0003743964303524203
+}
+}
+}
+}
+}

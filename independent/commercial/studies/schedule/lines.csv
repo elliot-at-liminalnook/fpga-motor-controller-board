@@ -1,0 +1,11 @@
+line,kind,origin,first_board_respun,repo,commit,first_seen,evidence
+moteus r1,motor drive,new,yes,moteus,9db815b,2018-11-04,mjbots/moteus hw history: errata after r1 and r2
+mjbots power_dist r1,power switch,new,yes,power_dist,4bb5118,2020-12-01,"mjbots/power_dist hw/power_dist/ERRATA: r1 had input connector polarity reversed, wrong processor pinout, wrong resistor parts, wrong pin size. It followed an older precharge board, whose own r1 was also replaced, so the answer is yes whichever is called first. Date is the first public commit"
+mjbots pi3 hat r1,interface,new,yes,mjmech,0103bda,2018-07-13,"mjbots/mjmech hw/pi3_hat: sent 2018-07-13, wrong resistor value in ERRATA, then r2 and r3. An earlier version of this file wrongly used r4"
+mjbots fdcanusb r1,interface,new,yes,fdcanusb,90fd7e7,2019-11-17,mjbots/fdcanusb 2019-11-17 Update to use correct STM32 pinout then r2
+ODrive v3.0,motor drive,not first,yes,odrivehw,80b2d34,2016-06-25,"odriverobotics/ODriveHardware: replaced by v3.1, but the first commit already holds a v2 design, so v3.0 is not a first board. Not counted"
+moteus n1,motor drive,derived,yes,moteus,66e98a1,2023-02-25,mjbots/moteus hw/n1 holds r1 r1.1 r1.2 r1.3
+moteus c1,motor drive,derived,yes,moteus,9e88601,2024-04-29,mjbots/moteus hw/c1 holds r1.0 r1.1 r1.2
+moteus x1,motor drive,derived,none visible,moteus,777b133,2025-04-30,"mjbots/moteus hw/x1 holds r1 only. Files appear at release, so earlier prototypes may be hidden"
+moteus r5,motor drive,derived,none visible,moteus,832b5a4,2026-11-09,mjbots/moteus hw/r5 has one commit six weeks old. Too new to count
+Amulet,motor drive,derived,no,,,,"studies/buildopen/field.csv F10, page read: worked on the first try"

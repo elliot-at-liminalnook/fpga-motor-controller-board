@@ -1,0 +1,46 @@
+name|low|likely|high|unit|label|basis
+rate|75|100|160|USD/h|estimate|architecture/prices.csv rate_eng
+h_custom|1000|2500|6000|h|estimate|architecture/prices.csv h_custom: extra hours to design, debug and validate the motor card and firmware
+proto_custom|15000|50000|140000|USD|estimate|architecture/prices.csv proto_custom
+h_keep|100|300|800|h/yr|estimate|architecture/prices.csv h_custom_keep divided by three years
+h_layer|60|120|250|h|estimate|our judgment. Our simulator adapters are 147 to 439 lines each, but have no CAN, set-up or fault handling
+h_layer_keep|10|20|50|h/yr|estimate|our judgment
+h_second|80|160|320|h|estimate|bring-up, tuning, thermal and fault tests of a second drive on each joint class
+kit_second|300|700|2000|USD|estimate|two or three sample drives and leads
+h_second_keep|15|30|60|h/yr|estimate|repeat the acceptance test at each firmware release
+h_move|150|400|900|h|estimate|move to a new drive without a common interface: protocol, tuning, mounting, heat, fault tests
+h_joint|200|500|1500|h|estimate|extra redesign of the joint when motor, gears and drive are one unit
+usd_joint|3000|8000|30000|USD|estimate|new actuators to try and machined parts
+wk_joint|4|10|26|weeks|estimate|extra elapsed time for that redesign
+h_move_layer|60|150|350|h|estimate|same with a common interface and written acceptance test
+h_move_second|10|30|80|h|estimate|switch to a drive already accepted
+usd_move|500|2000|6000|USD|estimate|samples, brackets and cables for a move
+wk_move|8|16|30|weeks|estimate|elapsed time without a common interface
+wk_move_layer|4|8|16|weeks|estimate|elapsed time with one
+wk_move_second|1|2|6|weeks|estimate|order and fit the accepted alternative
+h_selfbuild|60|150|400|h|estimate|have a published board design built by an assembler
+usd_selfbuild|3000|6000|15000|USD|estimate|first batch set-up and test
+wk_selfbuild|8|14|30|weeks|estimate|parts, assembly and test
+h_respin|120|300|800|h|estimate|replace an obsolete single-source part on our own card and revalidate
+usd_respin|4000|10000|30000|USD|estimate|prototype run and repeat tests
+wk_respin|10|20|40|weeks|estimate|redesign, fabricate, test
+h_respin_alt|20|60|200|h|estimate|alternate already laid out and tested
+wk_respin_alt|3|6|14|weeks|estimate|order and test one batch
+exit_small|0.02|0.05|0.10|per year|estimate|43.6% of US manufacturing establishments born in 2013 were open in 2023 (BLS), 8.0% a year averaged over all young firms. Lower here because these firms are past the first years
+exit_large|0.003|0.01|0.03|per year|estimate|sale or closure of a drive line at a 3,000-person company
+drop|0.02|0.05|0.12|per year|estimate|product line withdrawn. See observed count in results.json
+trade|0.01|0.04|0.12|per year|estimate|sanction, import ban or tariff that ends practical supply from a Chinese maker
+brk|0.05|0.15|0.4|per year|estimate|update or revision that needs our code or hardware changed
+h_brk|10|30|100|h|estimate|cost of one such change
+part_eol|0.01|0.03|0.08|per part per year|estimate|TI states typical product lives of 10 to 15 years, so 7 to 10% a year at a mature age and less early
+n_parts|4|5|8|parts|estimate|controller or FPGA, gate driver, current amplifier, transistor, bulk capacitor
+short_buy|0.1|0.3|0.6|per year|estimate|drive out of stock long enough to matter. See history.json
+wk_short_buy|3|8|52|weeks|estimate|length of that gap. The seller's finished stock is a buffer, but the chip inside was quoted at 52 weeks on 2026-12-21 (dist.csv)
+short_part|0.05|0.12|0.3|per part per year|estimate|project stock checks of 2026-12-10 and 12 found several key lines at zero
+wk_short_part|8|20|52|weeks|estimate|maker lead times seen in 2026: 12 to 52+ weeks
+cover|13|26|40|weeks|estimate|weeks of demand held as spares under the stocking policy
+unit|69|120|197|USD|estimate|average price of a drive
+hold|0.08|0.15|0.25|per year|estimate|cost of holding stock
+h_orphan|50|150|800|h/yr|estimate|after the seller of an open drive is gone: keeping its firmware and parts list alive ourselves. The top is our own card's top figure
+h_week|25|35|40|h/week|estimate|useful hours from one full-time engineer
+wk_first_buy|1|2|8|weeks|estimate|order and receive a drive that is in stock

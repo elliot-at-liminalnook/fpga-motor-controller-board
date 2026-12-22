@@ -1,0 +1,2754 @@
+{
+"label": "our simulation",
+"command": "independent/commercial/bin/light python3 -B -m independent.commercial.studies.robotpack.runs units-2",
+"results": {
+"confirmation 4, as recommended, crouch 1.0 s": {
+"up": false,
+"fell_s": 1.727,
+"tilt_deg": 34.4,
+"plan_done": false,
+"volts_top": [
+37.8,
+37.8,
+37.8,
+37.8
+],
+"volts_low": [
+4.98,
+37.74,
+37.74,
+37.74
+],
+"amps_1ms": [
+1.0,
+0.8,
+0.1,
+0.1
+],
+"amps_back_1ms": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"battery_a": [
+0.1,
+1.8
+],
+"clamp_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"clamp_w": 0,
+"diode_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"worst_err": [
+"left_knee",
+8.31
+],
+"heavy_nm": 61.3,
+"heavy_a": 31.3,
+"arm_nm": 4.0,
+"arm_a": 2.9,
+"drive_faults": {},
+"stops": [
+{
+"limb": 0,
+"kind": "now",
+"why": "cross",
+"joint": "left_knee",
+"t": 0.666,
+"reset": [
+"left_knee"
+]
+},
+{
+"limb": 1,
+"kind": "now",
+"why": "cross",
+"joint": "right_knee",
+"t": 0.63,
+"reset": [
+"right_hip_pitch",
+"right_knee",
+"right_ankle_pitch"
+]
+}
+],
+"seen_cross": 0.0208,
+"limits": "first",
+"planned_heavy_nm": 38.9,
+"planned_arm_nm": 1.5
+},
+"confirmation 4, as recommended, crouch 0.5 s": {
+"up": false,
+"fell_s": 1.012,
+"tilt_deg": 34.4,
+"plan_done": false,
+"volts_top": [
+37.86,
+37.87,
+37.85,
+37.85
+],
+"volts_low": [
+4.97,
+37.73,
+37.75,
+37.75
+],
+"amps_1ms": [
+0.8,
+1.6,
+0.1,
+0.1
+],
+"amps_back_1ms": [
+0.9,
+0.8,
+0.0,
+0.0
+],
+"battery_a": [
+-1.6,
+1.7
+],
+"clamp_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"clamp_w": 0,
+"diode_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"worst_err": [
+"left_knee",
+15.42
+],
+"heavy_nm": 71.6,
+"heavy_a": 35.5,
+"arm_nm": 5.5,
+"arm_a": 4.7,
+"drive_faults": {},
+"stops": [
+{
+"limb": 0,
+"kind": "now",
+"why": "cross",
+"joint": "left_knee",
+"t": 0.338,
+"reset": [
+"left_knee",
+"left_ankle_pitch"
+]
+},
+{
+"limb": 1,
+"kind": "now",
+"why": "cross",
+"joint": "right_knee",
+"t": 0.318,
+"reset": [
+"right_hip_pitch",
+"right_knee",
+"right_ankle_pitch"
+]
+}
+],
+"seen_cross": 0.0223,
+"limits": "first",
+"planned_heavy_nm": 53.6,
+"planned_arm_nm": 2.0
+},
+"confirmation 4, as recommended, three lifts of 1 kg": {
+"up": false,
+"fell_s": 5.16,
+"tilt_deg": 34.4,
+"plan_done": false,
+"volts_top": [
+37.75,
+37.75,
+37.76,
+37.76
+],
+"volts_low": [
+37.56,
+37.56,
+37.56,
+37.56
+],
+"amps_1ms": [
+1.9,
+1.9,
+1.9,
+1.8
+],
+"amps_back_1ms": [
+0.0,
+0.0,
+0.1,
+0.1
+],
+"battery_a": [
+1.4,
+7.2
+],
+"clamp_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"clamp_w": 0,
+"diode_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"worst_err": [
+"left_ankle_pitch",
+5.84
+],
+"heavy_nm": 32.0,
+"heavy_a": 20.5,
+"arm_nm": 16.4,
+"arm_a": 16.9,
+"drive_faults": {},
+"stops": [
+{
+"limb": 0,
+"kind": "now",
+"why": "cross",
+"joint": "left_ankle_pitch",
+"t": 4.031,
+"reset": [
+"left_hip_pitch",
+"left_ankle_pitch"
+]
+},
+{
+"limb": 1,
+"kind": "now",
+"why": "cross",
+"joint": "right_hip_pitch",
+"t": 4.01,
+"reset": [
+"right_hip_pitch"
+]
+}
+],
+"seen_cross": 0.0202,
+"limits": "first",
+"planned_heavy_nm": 12.6,
+"planned_arm_nm": 12.5
+},
+"confirmation 4, as recommended, hung knee lowering": {
+"up": false,
+"fell_s": 2.298,
+"tilt_deg": 34.4,
+"plan_done": false,
+"volts_top": [
+37.8,
+37.8,
+37.8,
+37.8
+],
+"volts_low": [
+37.62,
+37.58,
+37.63,
+37.63
+],
+"amps_1ms": [
+1.2,
+4.6,
+0.1,
+0.0
+],
+"amps_back_1ms": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"battery_a": [
+0.2,
+5.6
+],
+"clamp_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"clamp_w": 0,
+"diode_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"worst_err": [
+"right_knee",
+6.33
+],
+"heavy_nm": 71.3,
+"heavy_a": 44.6,
+"arm_nm": 13.3,
+"arm_a": 10.8,
+"drive_faults": {},
+"stops": [
+{
+"limb": 0,
+"kind": "grip",
+"why": "silent",
+"joint": "left_knee",
+"t": 0.511,
+"reset": [
+"left_knee"
+]
+},
+{
+"limb": 1,
+"kind": "hold",
+"why": "track",
+"joint": "right_knee",
+"t": 1.838,
+"reset": []
+}
+],
+"seen_cross": 0.039,
+"limits": "wide",
+"planned_heavy_nm": 38.9,
+"planned_arm_nm": 1.5
+},
+"confirmation 4, as recommended, leg bus lost lowering fast": {
+"up": true,
+"fell_s": null,
+"tilt_deg": 8.4,
+"plan_done": false,
+"volts_top": [
+37.86,
+37.87,
+37.85,
+37.85
+],
+"volts_low": [
+37.48,
+37.45,
+37.52,
+37.52
+],
+"amps_1ms": [
+3.2,
+6.4,
+0.1,
+0.1
+],
+"amps_back_1ms": [
+1.1,
+0.9,
+0.0,
+0.0
+],
+"battery_a": [
+-1.6,
+9.2
+],
+"clamp_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"clamp_w": 0,
+"diode_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"worst_err": [
+"left_knee",
+19.5
+],
+"heavy_nm": 71.6,
+"heavy_a": 60.4,
+"arm_nm": 6.4,
+"arm_a": 3.1,
+"drive_faults": {},
+"stops": [
+{
+"limb": 0,
+"kind": "hold",
+"why": "fast",
+"joint": "left_knee",
+"t": 0.35,
+"reset": []
+},
+{
+"limb": 1,
+"kind": "hold",
+"why": "track",
+"joint": "right_knee",
+"t": 0.367,
+"reset": []
+}
+],
+"seen_cross": 0.0472,
+"limits": "wide",
+"planned_heavy_nm": 53.6,
+"planned_arm_nm": 2.0
+},
+"confirmation 4, as recommended, slip knee lowering": {
+"up": false,
+"fell_s": 1.43,
+"tilt_deg": 34.4,
+"plan_done": false,
+"volts_top": [
+38.22,
+38.07,
+38.08,
+38.07
+],
+"volts_low": [
+4.96,
+37.18,
+37.18,
+37.18
+],
+"amps_1ms": [
+20.2,
+3.5,
+0.4,
+0.5
+],
+"amps_back_1ms": [
+4.7,
+0.0,
+0.1,
+0.0
+],
+"battery_a": [
+-4.5,
+20.3
+],
+"clamp_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"clamp_w": 0,
+"diode_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"worst_err": [
+"left_knee",
+17.82
+],
+"heavy_nm": 91.1,
+"heavy_a": 70.2,
+"arm_nm": 10.2,
+"arm_a": 5.5,
+"drive_faults": {
+"left_knee": 50
+},
+"stops": [
+{
+"limb": 0,
+"kind": "now",
+"why": "fast",
+"joint": "left_knee",
+"t": 0.517,
+"reset": [
+"left_knee"
+]
+},
+{
+"limb": 1,
+"kind": "hold",
+"why": "fast",
+"joint": "right_hip_pitch",
+"t": 0.555,
+"reset": []
+}
+],
+"seen_cross": 0.0296,
+"limits": "wide",
+"planned_heavy_nm": 38.9,
+"planned_arm_nm": 1.5
+},
+"confirmation 4, changed, crouch 1.0 s": {
+"up": true,
+"fell_s": null,
+"tilt_deg": 4.3,
+"plan_done": true,
+"volts_top": [
+37.8,
+37.8,
+37.8,
+37.8
+],
+"volts_low": [
+37.38,
+37.36,
+37.44,
+37.44
+],
+"amps_1ms": [
+5.2,
+6.7,
+0.0,
+0.0
+],
+"amps_back_1ms": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"battery_a": [
+0.2,
+11.9
+],
+"clamp_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"clamp_w": 0,
+"diode_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"worst_err": [
+"right_knee",
+4.17
+],
+"heavy_nm": 45.4,
+"heavy_a": 48.9,
+"arm_nm": 3.0,
+"arm_a": 1.9,
+"drive_faults": {},
+"stops": [],
+"seen_cross": 0.0306,
+"limits": "wide",
+"planned_heavy_nm": 38.9,
+"planned_arm_nm": 1.5
+},
+"confirmation 4, changed, crouch 0.5 s": {
+"up": true,
+"fell_s": null,
+"tilt_deg": 4.6,
+"plan_done": true,
+"volts_top": [
+37.86,
+37.86,
+37.85,
+37.85
+],
+"volts_low": [
+36.96,
+36.94,
+37.09,
+37.09
+],
+"amps_1ms": [
+11.1,
+12.2,
+0.1,
+0.1
+],
+"amps_back_1ms": [
+0.8,
+0.8,
+0.0,
+0.0
+],
+"battery_a": [
+-1.6,
+23.4
+],
+"clamp_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"clamp_w": 0,
+"diode_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"worst_err": [
+"right_knee",
+5.13
+],
+"heavy_nm": 55.4,
+"heavy_a": 60.9,
+"arm_nm": 3.0,
+"arm_a": 2.4,
+"drive_faults": {},
+"stops": [],
+"seen_cross": 0.037,
+"limits": "wide",
+"planned_heavy_nm": 53.6,
+"planned_arm_nm": 2.0
+},
+"confirmation 4, changed, three lifts of 1 kg": {
+"up": true,
+"fell_s": null,
+"tilt_deg": 3.7,
+"plan_done": true,
+"volts_top": [
+37.76,
+37.76,
+37.76,
+37.76
+],
+"volts_low": [
+37.61,
+37.61,
+37.6,
+37.6
+],
+"amps_1ms": [
+1.1,
+1.3,
+1.9,
+1.8
+],
+"amps_back_1ms": [
+0.0,
+0.0,
+0.1,
+0.1
+],
+"battery_a": [
+1.2,
+5.9
+],
+"clamp_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"clamp_w": 0,
+"diode_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"worst_err": [
+"left_sh_pitch",
+2.33
+],
+"heavy_nm": 16.1,
+"heavy_a": 14.7,
+"arm_nm": 13.2,
+"arm_a": 17.0,
+"drive_faults": {},
+"stops": [],
+"seen_cross": 0.0182,
+"limits": "wide",
+"planned_heavy_nm": 12.6,
+"planned_arm_nm": 12.5
+},
+"confirmation 4, changed, hung knee lowering": {
+"up": true,
+"fell_s": null,
+"tilt_deg": 1.2,
+"plan_done": false,
+"volts_top": [
+37.8,
+37.8,
+37.8,
+37.8
+],
+"volts_low": [
+37.66,
+37.66,
+37.69,
+37.69
+],
+"amps_1ms": [
+1.8,
+1.9,
+0.0,
+0.0
+],
+"amps_back_1ms": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"battery_a": [
+0.2,
+3.8
+],
+"clamp_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"clamp_w": 0,
+"diode_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"worst_err": [
+"left_knee",
+3.76
+],
+"heavy_nm": 55.6,
+"heavy_a": 24.4,
+"arm_nm": 15.4,
+"arm_a": 1.6,
+"drive_faults": {},
+"stops": [
+{
+"limb": 0,
+"kind": "grip",
+"why": "silent",
+"joint": "left_knee",
+"t": 0.511,
+"reset": [
+"left_knee"
+]
+}
+],
+"seen_cross": 0.0333,
+"limits": "wide",
+"planned_heavy_nm": 38.9,
+"planned_arm_nm": 1.5
+},
+"confirmation 4, changed, leg bus lost lowering fast": {
+"up": false,
+"fell_s": 2.54,
+"tilt_deg": 34.4,
+"plan_done": false,
+"volts_top": [
+37.86,
+37.87,
+37.85,
+37.85
+],
+"volts_low": [
+37.46,
+37.43,
+37.5,
+37.5
+],
+"amps_1ms": [
+3.4,
+6.1,
+0.1,
+0.1
+],
+"amps_back_1ms": [
+0.9,
+0.9,
+0.0,
+0.0
+],
+"battery_a": [
+-1.6,
+9.7
+],
+"clamp_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"clamp_w": 0,
+"diode_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"worst_err": [
+"left_knee",
+19.99
+],
+"heavy_nm": 89.6,
+"heavy_a": 59.9,
+"arm_nm": 17.7,
+"arm_a": 3.4,
+"drive_faults": {},
+"stops": [
+{
+"limb": 0,
+"kind": "hold",
+"why": "fast",
+"joint": "left_knee",
+"t": 0.35,
+"reset": []
+},
+{
+"limb": 1,
+"kind": "hold",
+"why": "track",
+"joint": "right_knee",
+"t": 0.371,
+"reset": []
+}
+],
+"seen_cross": 0.0461,
+"limits": "wide",
+"planned_heavy_nm": 53.6,
+"planned_arm_nm": 2.0
+},
+"confirmation 4, changed, slip knee lowering": {
+"up": false,
+"fell_s": 1.439,
+"tilt_deg": 34.4,
+"plan_done": false,
+"volts_top": [
+38.21,
+38.07,
+38.07,
+38.07
+],
+"volts_low": [
+36.94,
+37.18,
+37.18,
+37.18
+],
+"amps_1ms": [
+20.2,
+2.3,
+0.4,
+0.5
+],
+"amps_back_1ms": [
+4.6,
+0.0,
+0.1,
+0.0
+],
+"battery_a": [
+-4.4,
+20.3
+],
+"clamp_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"clamp_w": 0,
+"diode_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"worst_err": [
+"left_knee",
+11.9
+],
+"heavy_nm": 95.2,
+"heavy_a": 70.4,
+"arm_nm": 19.8,
+"arm_a": 4.9,
+"drive_faults": {
+"left_knee": 50
+},
+"stops": [
+{
+"limb": 0,
+"kind": "now",
+"why": "fast",
+"joint": "left_knee",
+"t": 0.517,
+"reset": [
+"left_hip_pitch",
+"left_knee"
+]
+},
+{
+"limb": 1,
+"kind": "hold",
+"why": "fast",
+"joint": "right_hip_pitch",
+"t": 0.55,
+"reset": []
+}
+],
+"seen_cross": 0.0377,
+"limits": "wide",
+"planned_heavy_nm": 38.9,
+"planned_arm_nm": 1.5
+},
+"confirmation 5, as recommended, crouch 1.0 s": {
+"up": false,
+"fell_s": 1.96,
+"tilt_deg": 34.4,
+"plan_done": false,
+"volts_top": [
+37.8,
+37.8,
+37.8,
+37.8
+],
+"volts_low": [
+37.74,
+37.73,
+37.74,
+37.74
+],
+"amps_1ms": [
+0.9,
+1.0,
+0.1,
+0.1
+],
+"amps_back_1ms": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"battery_a": [
+0.2,
+1.8
+],
+"clamp_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"clamp_w": 0,
+"diode_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"worst_err": [
+"right_ankle_pitch",
+2.96
+],
+"heavy_nm": 55.9,
+"heavy_a": 15.1,
+"arm_nm": 3.8,
+"arm_a": 3.2,
+"drive_faults": {},
+"stops": [
+{
+"limb": 0,
+"kind": "now",
+"why": "cross",
+"joint": "left_knee",
+"t": 0.507,
+"reset": [
+"left_knee"
+]
+},
+{
+"limb": 1,
+"kind": "now",
+"why": "cross",
+"joint": "right_knee",
+"t": 0.498,
+"reset": [
+"right_knee",
+"right_ankle_pitch"
+]
+}
+],
+"seen_cross": 0.0204,
+"limits": "first",
+"planned_heavy_nm": 38.9,
+"planned_arm_nm": 1.5
+},
+"confirmation 5, as recommended, crouch 0.5 s": {
+"up": false,
+"fell_s": 1.049,
+"tilt_deg": 34.4,
+"plan_done": false,
+"volts_top": [
+37.86,
+37.86,
+37.85,
+37.85
+],
+"volts_low": [
+37.67,
+37.67,
+37.69,
+37.69
+],
+"amps_1ms": [
+1.8,
+1.8,
+0.1,
+0.1
+],
+"amps_back_1ms": [
+0.7,
+0.8,
+0.0,
+0.0
+],
+"battery_a": [
+-1.4,
+3.6
+],
+"clamp_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"clamp_w": 0,
+"diode_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"worst_err": [
+"right_knee",
+8.08
+],
+"heavy_nm": 67.4,
+"heavy_a": 17.0,
+"arm_nm": 5.2,
+"arm_a": 4.7,
+"drive_faults": {},
+"stops": [
+{
+"limb": 0,
+"kind": "now",
+"why": "cross",
+"joint": "left_knee",
+"t": 0.282,
+"reset": [
+"left_hip_pitch",
+"left_knee",
+"left_ankle_pitch"
+]
+},
+{
+"limb": 1,
+"kind": "now",
+"why": "cross",
+"joint": "right_knee",
+"t": 0.283,
+"reset": [
+"right_hip_pitch",
+"right_knee",
+"right_ankle_pitch"
+]
+}
+],
+"seen_cross": 0.0214,
+"limits": "first",
+"planned_heavy_nm": 53.6,
+"planned_arm_nm": 2.0
+},
+"confirmation 5, as recommended, three lifts of 1 kg": {
+"up": false,
+"fell_s": 2.962,
+"tilt_deg": 34.4,
+"plan_done": false,
+"volts_top": [
+37.75,
+37.75,
+37.76,
+37.76
+],
+"volts_low": [
+37.63,
+37.63,
+37.62,
+37.62
+],
+"amps_1ms": [
+1.7,
+1.1,
+1.7,
+1.7
+],
+"amps_back_1ms": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"battery_a": [
+1.3,
+5.3
+],
+"clamp_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"clamp_w": 0,
+"diode_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"worst_err": [
+"right_ankle_pitch",
+4.84
+],
+"heavy_nm": 35.9,
+"heavy_a": 17.7,
+"arm_nm": 13.1,
+"arm_a": 15.8,
+"drive_faults": {},
+"stops": [
+{
+"limb": 1,
+"kind": "now",
+"why": "cross",
+"joint": "right_ankle_pitch",
+"t": 1.215,
+"reset": [
+"right_ankle_pitch"
+]
+}
+],
+"seen_cross": 0.0201,
+"limits": "first",
+"planned_heavy_nm": 12.6,
+"planned_arm_nm": 12.5
+},
+"confirmation 5, as recommended, hung knee lowering": {
+"up": false,
+"fell_s": 2.152,
+"tilt_deg": 34.4,
+"plan_done": false,
+"volts_top": [
+37.8,
+37.8,
+37.8,
+37.8
+],
+"volts_low": [
+37.65,
+4.64,
+37.66,
+37.66
+],
+"amps_1ms": [
+1.1,
+3.9,
+0.1,
+0.1
+],
+"amps_back_1ms": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"battery_a": [
+0.2,
+4.8
+],
+"clamp_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"clamp_w": 0,
+"diode_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"worst_err": [
+"right_ankle_roll",
+32.97
+],
+"heavy_nm": 65.5,
+"heavy_a": 38.2,
+"arm_nm": 11.0,
+"arm_a": 11.1,
+"drive_faults": {
+"right_ankle_roll": 49
+},
+"stops": [
+{
+"limb": 0,
+"kind": "grip",
+"why": "silent",
+"joint": "left_knee",
+"t": 0.511,
+"reset": [
+"left_knee"
+]
+},
+{
+"limb": 1,
+"kind": "now",
+"why": "drive",
+"joint": "right_ankle_roll",
+"t": 1.691,
+"reset": [
+"right_ankle_roll"
+]
+}
+],
+"seen_cross": 0.0457,
+"limits": "wide",
+"planned_heavy_nm": 38.9,
+"planned_arm_nm": 1.5
+},
+"confirmation 5, as recommended, leg bus lost lowering fast": {
+"up": false,
+"fell_s": 1.546,
+"tilt_deg": 34.4,
+"plan_done": false,
+"volts_top": [
+37.86,
+37.86,
+37.85,
+37.85
+],
+"volts_low": [
+37.58,
+37.57,
+37.61,
+37.61
+],
+"amps_1ms": [
+2.7,
+3.5,
+0.2,
+0.1
+],
+"amps_back_1ms": [
+1.1,
+0.9,
+0.0,
+0.0
+],
+"battery_a": [
+-1.5,
+6.3
+],
+"clamp_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"clamp_w": 0,
+"diode_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"worst_err": [
+"left_knee",
+20.65
+],
+"heavy_nm": 100.2,
+"heavy_a": 51.5,
+"arm_nm": 5.6,
+"arm_a": 3.7,
+"drive_faults": {},
+"stops": [
+{
+"limb": 0,
+"kind": "hold",
+"why": "fast",
+"joint": "left_knee",
+"t": 0.35,
+"reset": []
+},
+{
+"limb": 1,
+"kind": "now",
+"why": "fast",
+"joint": "right_knee",
+"t": 0.322,
+"reset": [
+"right_knee"
+]
+}
+],
+"seen_cross": 0.0449,
+"limits": "wide",
+"planned_heavy_nm": 53.6,
+"planned_arm_nm": 2.0
+},
+"confirmation 5, as recommended, slip knee lowering": {
+"up": false,
+"fell_s": 1.796,
+"tilt_deg": 34.4,
+"plan_done": false,
+"volts_top": [
+38.21,
+38.06,
+38.06,
+38.06
+],
+"volts_low": [
+36.88,
+37.15,
+37.15,
+37.15
+],
+"amps_1ms": [
+20.9,
+3.4,
+0.5,
+0.5
+],
+"amps_back_1ms": [
+3.4,
+0.0,
+0.1,
+0.1
+],
+"battery_a": [
+-3.3,
+21.0
+],
+"clamp_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"clamp_w": 0,
+"diode_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"worst_err": [
+"left_knee",
+7.04
+],
+"heavy_nm": 52.7,
+"heavy_a": 72.1,
+"arm_nm": 4.9,
+"arm_a": 3.3,
+"drive_faults": {
+"left_knee": 50
+},
+"stops": [
+{
+"limb": 0,
+"kind": "now",
+"why": "drive",
+"joint": "left_knee",
+"t": 0.519,
+"reset": [
+"left_knee"
+]
+}
+],
+"seen_cross": 0.0444,
+"limits": "wide",
+"planned_heavy_nm": 38.9,
+"planned_arm_nm": 1.5
+},
+"confirmation 5, changed, crouch 1.0 s": {
+"up": true,
+"fell_s": null,
+"tilt_deg": 6.5,
+"plan_done": true,
+"volts_top": [
+37.8,
+37.8,
+37.8,
+37.8
+],
+"volts_low": [
+37.34,
+37.33,
+37.41,
+37.41
+],
+"amps_1ms": [
+6.3,
+6.6,
+0.0,
+0.0
+],
+"amps_back_1ms": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"battery_a": [
+0.2,
+12.9
+],
+"clamp_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"clamp_w": 0,
+"diode_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"worst_err": [
+"right_knee",
+4.97
+],
+"heavy_nm": 45.4,
+"heavy_a": 50.5,
+"arm_nm": 2.0,
+"arm_a": 1.8,
+"drive_faults": {},
+"stops": [],
+"seen_cross": 0.0436,
+"limits": "wide",
+"planned_heavy_nm": 38.9,
+"planned_arm_nm": 1.5
+},
+"confirmation 5, changed, crouch 0.5 s": {
+"up": true,
+"fell_s": null,
+"tilt_deg": 5.2,
+"plan_done": false,
+"volts_top": [
+37.86,
+37.86,
+37.85,
+37.85
+],
+"volts_low": [
+36.82,
+36.82,
+36.98,
+36.98
+],
+"amps_1ms": [
+13.4,
+13.7,
+0.1,
+0.1
+],
+"amps_back_1ms": [
+0.7,
+0.8,
+0.0,
+0.0
+],
+"battery_a": [
+-1.5,
+27.1
+],
+"clamp_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"clamp_w": 0,
+"diode_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"worst_err": [
+"right_knee",
+10.68
+],
+"heavy_nm": 71.1,
+"heavy_a": 64.4,
+"arm_nm": 15.8,
+"arm_a": 2.9,
+"drive_faults": {},
+"stops": [
+{
+"limb": 0,
+"kind": "hold",
+"why": "track",
+"joint": "left_knee",
+"t": 0.943,
+"reset": []
+},
+{
+"limb": 1,
+"kind": "hold",
+"why": "track",
+"joint": "right_knee",
+"t": 0.933,
+"reset": []
+}
+],
+"seen_cross": 0.0539,
+"limits": "wide",
+"planned_heavy_nm": 53.6,
+"planned_arm_nm": 2.0
+},
+"confirmation 5, changed, three lifts of 1 kg": {
+"up": true,
+"fell_s": null,
+"tilt_deg": 5.2,
+"plan_done": true,
+"volts_top": [
+37.76,
+37.76,
+37.77,
+37.77
+],
+"volts_low": [
+37.6,
+37.6,
+37.6,
+37.6
+],
+"amps_1ms": [
+1.6,
+1.4,
+1.7,
+1.7
+],
+"amps_back_1ms": [
+0.0,
+0.0,
+0.1,
+0.1
+],
+"battery_a": [
+1.1,
+6.0
+],
+"clamp_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"clamp_w": 0,
+"diode_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"worst_err": [
+"right_ankle_pitch",
+2.2
+],
+"heavy_nm": 19.2,
+"heavy_a": 18.4,
+"arm_nm": 13.2,
+"arm_a": 16.0,
+"drive_faults": {},
+"stops": [],
+"seen_cross": 0.0235,
+"limits": "wide",
+"planned_heavy_nm": 12.6,
+"planned_arm_nm": 12.5
+},
+"confirmation 5, changed, hung knee lowering": {
+"up": true,
+"fell_s": null,
+"tilt_deg": 1.7,
+"plan_done": false,
+"volts_top": [
+37.8,
+37.8,
+37.8,
+37.8
+],
+"volts_low": [
+37.67,
+37.66,
+37.69,
+37.69
+],
+"amps_1ms": [
+1.7,
+1.9,
+0.0,
+0.0
+],
+"amps_back_1ms": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"battery_a": [
+0.2,
+3.7
+],
+"clamp_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"clamp_w": 0,
+"diode_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"worst_err": [
+"left_knee",
+3.79
+],
+"heavy_nm": 49.7,
+"heavy_a": 21.6,
+"arm_nm": 15.1,
+"arm_a": 2.3,
+"drive_faults": {},
+"stops": [
+{
+"limb": 0,
+"kind": "grip",
+"why": "silent",
+"joint": "left_knee",
+"t": 0.511,
+"reset": [
+"left_knee"
+]
+}
+],
+"seen_cross": 0.0423,
+"limits": "wide",
+"planned_heavy_nm": 38.9,
+"planned_arm_nm": 1.5
+},
+"confirmation 5, changed, leg bus lost lowering fast": {
+"up": false,
+"fell_s": 2.049,
+"tilt_deg": 34.4,
+"plan_done": false,
+"volts_top": [
+37.86,
+37.86,
+37.85,
+37.85
+],
+"volts_low": [
+4.97,
+37.47,
+37.54,
+37.54
+],
+"amps_1ms": [
+2.9,
+5.4,
+0.1,
+0.1
+],
+"amps_back_1ms": [
+1.0,
+0.9,
+0.0,
+0.0
+],
+"battery_a": [
+-1.5,
+8.5
+],
+"clamp_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"clamp_w": 0,
+"diode_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"worst_err": [
+"left_knee",
+28.39
+],
+"heavy_nm": 83.0,
+"heavy_a": 58.2,
+"arm_nm": 15.8,
+"arm_a": 3.2,
+"drive_faults": {},
+"stops": [
+{
+"limb": 0,
+"kind": "now",
+"why": "fast",
+"joint": "left_knee",
+"t": 0.35,
+"reset": [
+"left_knee"
+]
+},
+{
+"limb": 1,
+"kind": "hold",
+"why": "fast",
+"joint": "right_knee",
+"t": 0.342,
+"reset": []
+}
+],
+"seen_cross": 0.0538,
+"limits": "wide",
+"planned_heavy_nm": 53.6,
+"planned_arm_nm": 2.0
+},
+"confirmation 5, changed, slip knee lowering": {
+"up": false,
+"fell_s": 1.709,
+"tilt_deg": 34.4,
+"plan_done": false,
+"volts_top": [
+38.21,
+38.06,
+38.07,
+38.07
+],
+"volts_low": [
+4.94,
+37.14,
+37.14,
+37.14
+],
+"amps_1ms": [
+20.9,
+1.8,
+0.5,
+0.5
+],
+"amps_back_1ms": [
+3.2,
+0.0,
+0.1,
+0.1
+],
+"battery_a": [
+-3.0,
+21.0
+],
+"clamp_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"clamp_w": 0,
+"diode_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"worst_err": [
+"left_knee",
+6.9
+],
+"heavy_nm": 81.2,
+"heavy_a": 72.3,
+"arm_nm": 15.4,
+"arm_a": 2.2,
+"drive_faults": {
+"left_knee": 50
+},
+"stops": [
+{
+"limb": 0,
+"kind": "now",
+"why": "drive",
+"joint": "left_knee",
+"t": 0.519,
+"reset": [
+"left_hip_pitch",
+"left_knee"
+]
+}
+],
+"seen_cross": 0.0668,
+"limits": "wide",
+"planned_heavy_nm": 38.9,
+"planned_arm_nm": 1.5
+},
+"selection 2, as recommended, crouch 1.0 s": {
+"up": false,
+"fell_s": 2.407,
+"tilt_deg": 34.4,
+"plan_done": false,
+"volts_top": [
+37.79,
+37.79,
+37.79,
+37.79
+],
+"volts_low": [
+4.94,
+37.69,
+37.7,
+37.7
+],
+"amps_1ms": [
+2.4,
+1.1,
+0.1,
+0.1
+],
+"amps_back_1ms": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"battery_a": [
+0.2,
+3.3
+],
+"clamp_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"clamp_w": 0,
+"diode_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"worst_err": [
+"left_knee",
+19.3
+],
+"heavy_nm": 46.6,
+"heavy_a": 30.9,
+"arm_nm": 11.9,
+"arm_a": 5.0,
+"drive_faults": {},
+"stops": [
+{
+"limb": 0,
+"kind": "now",
+"why": "cross",
+"joint": "left_knee",
+"t": 1.543,
+"reset": [
+"left_hip_roll",
+"left_hip_pitch",
+"left_knee",
+"left_ankle_roll"
+]
+},
+{
+"limb": 1,
+"kind": "now",
+"why": "cross",
+"joint": "right_knee",
+"t": 0.394,
+"reset": [
+"right_knee"
+]
+}
+],
+"seen_cross": 0.0202,
+"limits": "first",
+"planned_heavy_nm": 38.9,
+"planned_arm_nm": 1.5
+},
+"selection 2, as recommended, crouch 0.5 s": {
+"up": false,
+"fell_s": 1.078,
+"tilt_deg": 34.4,
+"plan_done": false,
+"volts_top": [
+37.85,
+37.84,
+37.84,
+37.84
+],
+"volts_low": [
+4.97,
+37.73,
+37.76,
+37.76
+],
+"amps_1ms": [
+0.9,
+1.9,
+0.1,
+0.1
+],
+"amps_back_1ms": [
+1.0,
+0.5,
+0.0,
+0.0
+],
+"battery_a": [
+-1.1,
+1.3
+],
+"clamp_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"clamp_w": 0,
+"diode_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"worst_err": [
+"left_knee",
+13.2
+],
+"heavy_nm": 61.3,
+"heavy_a": 38.1,
+"arm_nm": 7.9,
+"arm_a": 4.5,
+"drive_faults": {},
+"stops": [
+{
+"limb": 0,
+"kind": "now",
+"why": "cross",
+"joint": "left_knee",
+"t": 0.306,
+"reset": [
+"left_hip_pitch",
+"left_knee"
+]
+},
+{
+"limb": 1,
+"kind": "now",
+"why": "cross",
+"joint": "right_knee",
+"t": 0.255,
+"reset": [
+"right_hip_pitch",
+"right_knee",
+"right_ankle_pitch"
+]
+}
+],
+"seen_cross": 0.021,
+"limits": "first",
+"planned_heavy_nm": 53.6,
+"planned_arm_nm": 2.0
+},
+"selection 2, as recommended, three lifts of 1 kg": {
+"up": true,
+"fell_s": null,
+"tilt_deg": 9.1,
+"plan_done": true,
+"volts_top": [
+37.75,
+37.75,
+37.76,
+37.76
+],
+"volts_low": [
+37.58,
+37.58,
+37.58,
+37.58
+],
+"amps_1ms": [
+2.3,
+2.2,
+1.8,
+1.8
+],
+"amps_back_1ms": [
+0.0,
+0.0,
+0.1,
+0.1
+],
+"battery_a": [
+1.4,
+6.6
+],
+"clamp_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"clamp_w": 0,
+"diode_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"worst_err": [
+"left_ankle_pitch",
+3.26
+],
+"heavy_nm": 27.2,
+"heavy_a": 20.4,
+"arm_nm": 13.3,
+"arm_a": 16.5,
+"drive_faults": {},
+"stops": [],
+"seen_cross": 0.0202,
+"limits": "first",
+"planned_heavy_nm": 12.6,
+"planned_arm_nm": 12.5
+},
+"selection 2, as recommended, hung knee lowering": {
+"up": false,
+"fell_s": 1.984,
+"tilt_deg": 34.4,
+"plan_done": false,
+"volts_top": [
+37.8,
+37.8,
+37.8,
+37.8
+],
+"volts_low": [
+4.89,
+4.81,
+37.67,
+37.67
+],
+"amps_1ms": [
+1.2,
+3.3,
+0.1,
+0.1
+],
+"amps_back_1ms": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"battery_a": [
+0.1,
+4.3
+],
+"clamp_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"clamp_w": 0,
+"diode_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"worst_err": [
+"right_ankle_roll",
+23.85
+],
+"heavy_nm": 65.5,
+"heavy_a": 36.9,
+"arm_nm": 12.0,
+"arm_a": 7.6,
+"drive_faults": {},
+"stops": [
+{
+"limb": 0,
+"kind": "grip",
+"why": "silent",
+"joint": "left_knee",
+"t": 0.511,
+"reset": [
+"left_hip_yaw",
+"left_hip_roll",
+"left_hip_pitch",
+"left_knee",
+"left_ankle_pitch",
+"left_ankle_roll"
+]
+},
+{
+"limb": 1,
+"kind": "now",
+"why": "track",
+"joint": "right_knee",
+"t": 1.476,
+"reset": [
+"right_knee",
+"right_ankle_roll"
+]
+}
+],
+"seen_cross": 0.061,
+"limits": "wide",
+"planned_heavy_nm": 38.9,
+"planned_arm_nm": 1.5
+},
+"selection 2, as recommended, leg bus lost lowering fast": {
+"up": false,
+"fell_s": 1.409,
+"tilt_deg": 34.4,
+"plan_done": false,
+"volts_top": [
+37.86,
+37.87,
+37.85,
+37.85
+],
+"volts_low": [
+37.62,
+4.98,
+37.65,
+37.65
+],
+"amps_1ms": [
+3.5,
+2.5,
+0.1,
+0.1
+],
+"amps_back_1ms": [
+1.1,
+0.9,
+0.0,
+0.0
+],
+"battery_a": [
+-1.6,
+4.8
+],
+"clamp_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"clamp_w": 0,
+"diode_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"worst_err": [
+"left_knee",
+20.12
+],
+"heavy_nm": 79.2,
+"heavy_a": 46.2,
+"arm_nm": 7.6,
+"arm_a": 4.1,
+"drive_faults": {},
+"stops": [
+{
+"limb": 0,
+"kind": "hold",
+"why": "fast",
+"joint": "left_knee",
+"t": 0.35,
+"reset": []
+},
+{
+"limb": 1,
+"kind": "now",
+"why": "fast",
+"joint": "right_knee",
+"t": 0.318,
+"reset": [
+"right_knee"
+]
+}
+],
+"seen_cross": 0.0507,
+"limits": "wide",
+"planned_heavy_nm": 53.6,
+"planned_arm_nm": 2.0
+},
+"selection 2, as recommended, slip knee lowering": {
+"up": false,
+"fell_s": 1.316,
+"tilt_deg": 34.4,
+"plan_done": false,
+"volts_top": [
+38.21,
+38.07,
+38.07,
+38.07
+],
+"volts_low": [
+36.94,
+37.18,
+37.18,
+37.18
+],
+"amps_1ms": [
+20.2,
+3.1,
+0.4,
+0.5
+],
+"amps_back_1ms": [
+0.4,
+0.1,
+0.0,
+0.0
+],
+"battery_a": [
+-0.3,
+20.2
+],
+"clamp_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"clamp_w": 0,
+"diode_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"worst_err": [
+"left_knee",
+16.73
+],
+"heavy_nm": 78.6,
+"heavy_a": 70.0,
+"arm_nm": 8.1,
+"arm_a": 6.2,
+"drive_faults": {
+"left_knee": 50
+},
+"stops": [
+{
+"limb": 0,
+"kind": "now",
+"why": "fast",
+"joint": "left_knee",
+"t": 0.516,
+"reset": [
+"left_knee"
+]
+},
+{
+"limb": 1,
+"kind": "now",
+"why": "fast",
+"joint": "right_knee",
+"t": 0.56,
+"reset": [
+"right_knee"
+]
+}
+],
+"seen_cross": 0.0539,
+"limits": "wide",
+"planned_heavy_nm": 38.9,
+"planned_arm_nm": 1.5
+},
+"selection 2, changed, crouch 1.0 s": {
+"up": false,
+"fell_s": 2.745,
+"tilt_deg": 34.4,
+"plan_done": false,
+"volts_top": [
+37.8,
+37.8,
+37.8,
+37.8
+],
+"volts_low": [
+37.29,
+4.89,
+37.37,
+37.37
+],
+"amps_1ms": [
+6.2,
+8.1,
+0.2,
+0.1
+],
+"amps_back_1ms": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"battery_a": [
+0.2,
+14.4
+],
+"clamp_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"clamp_w": 0,
+"diode_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"worst_err": [
+"right_knee",
+19.89
+],
+"heavy_nm": 70.9,
+"heavy_a": 60.0,
+"arm_nm": 11.5,
+"arm_a": 3.9,
+"drive_faults": {},
+"stops": [
+{
+"limb": 1,
+"kind": "now",
+"why": "track",
+"joint": "right_knee",
+"t": 1.5,
+"reset": [
+"right_knee"
+]
+}
+],
+"seen_cross": 0.0597,
+"limits": "wide",
+"planned_heavy_nm": 38.9,
+"planned_arm_nm": 1.5
+},
+"selection 2, changed, crouch 0.5 s": {
+"up": false,
+"fell_s": 2.608,
+"tilt_deg": 34.4,
+"plan_done": false,
+"volts_top": [
+37.87,
+37.86,
+37.85,
+37.85
+],
+"volts_low": [
+4.7,
+4.87,
+37.0,
+37.0
+],
+"amps_1ms": [
+13.4,
+13.1,
+0.2,
+0.2
+],
+"amps_back_1ms": [
+0.9,
+0.7,
+0.0,
+0.0
+],
+"battery_a": [
+-1.6,
+26.7
+],
+"clamp_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"clamp_w": 0,
+"diode_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"worst_err": [
+"right_knee",
+16.21
+],
+"heavy_nm": 77.4,
+"heavy_a": 64.7,
+"arm_nm": 16.3,
+"arm_a": 2.8,
+"drive_faults": {},
+"stops": [
+{
+"limb": 0,
+"kind": "now",
+"why": "fast",
+"joint": "left_hip_pitch",
+"t": 0.975,
+"reset": [
+"left_knee"
+]
+},
+{
+"limb": 1,
+"kind": "now",
+"why": "track",
+"joint": "right_knee",
+"t": 0.932,
+"reset": [
+"right_knee"
+]
+}
+],
+"seen_cross": 0.069,
+"limits": "wide",
+"planned_heavy_nm": 53.6,
+"planned_arm_nm": 2.0
+},
+"selection 2, changed, three lifts of 1 kg": {
+"up": true,
+"fell_s": null,
+"tilt_deg": 3.6,
+"plan_done": true,
+"volts_top": [
+37.76,
+37.76,
+37.77,
+37.77
+],
+"volts_low": [
+37.62,
+37.62,
+37.62,
+37.62
+],
+"amps_1ms": [
+1.1,
+1.2,
+1.8,
+1.8
+],
+"amps_back_1ms": [
+0.0,
+0.0,
+0.1,
+0.1
+],
+"battery_a": [
+1.0,
+5.5
+],
+"clamp_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"clamp_w": 0,
+"diode_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"worst_err": [
+"right_sh_pitch",
+2.08
+],
+"heavy_nm": 16.5,
+"heavy_a": 14.9,
+"arm_nm": 13.5,
+"arm_a": 16.7,
+"drive_faults": {},
+"stops": [],
+"seen_cross": 0.0175,
+"limits": "wide",
+"planned_heavy_nm": 12.6,
+"planned_arm_nm": 12.5
+},
+"selection 2, changed, hung knee lowering": {
+"up": true,
+"fell_s": null,
+"tilt_deg": 2.5,
+"plan_done": false,
+"volts_top": [
+37.8,
+37.8,
+37.8,
+37.8
+],
+"volts_low": [
+37.66,
+37.66,
+37.68,
+37.68
+],
+"amps_1ms": [
+1.8,
+2.0,
+0.0,
+0.0
+],
+"amps_back_1ms": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"battery_a": [
+0.2,
+3.8
+],
+"clamp_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"clamp_w": 0,
+"diode_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"worst_err": [
+"left_knee",
+3.44
+],
+"heavy_nm": 55.8,
+"heavy_a": 27.4,
+"arm_nm": 14.7,
+"arm_a": 1.7,
+"drive_faults": {},
+"stops": [
+{
+"limb": 0,
+"kind": "grip",
+"why": "silent",
+"joint": "left_knee",
+"t": 0.511,
+"reset": [
+"left_knee"
+]
+}
+],
+"seen_cross": 0.0504,
+"limits": "wide",
+"planned_heavy_nm": 38.9,
+"planned_arm_nm": 1.5
+},
+"selection 2, changed, leg bus lost lowering fast": {
+"up": true,
+"fell_s": null,
+"tilt_deg": 9.0,
+"plan_done": false,
+"volts_top": [
+37.86,
+37.86,
+37.85,
+37.85
+],
+"volts_low": [
+37.62,
+37.62,
+37.65,
+37.65
+],
+"amps_1ms": [
+2.2,
+2.6,
+0.1,
+0.1
+],
+"amps_back_1ms": [
+1.0,
+0.9,
+0.0,
+0.0
+],
+"battery_a": [
+-1.5,
+4.8
+],
+"clamp_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"clamp_w": 0,
+"diode_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"worst_err": [
+"left_knee",
+17.99
+],
+"heavy_nm": 84.2,
+"heavy_a": 46.0,
+"arm_nm": 18.2,
+"arm_a": 4.0,
+"drive_faults": {},
+"stops": [
+{
+"limb": 0,
+"kind": "hold",
+"why": "host",
+"joint": "-",
+"t": 0.499,
+"reset": []
+},
+{
+"limb": 1,
+"kind": "now",
+"why": "fast",
+"joint": "right_knee",
+"t": 0.318,
+"reset": [
+"right_knee"
+]
+}
+],
+"seen_cross": 0.0503,
+"limits": "wide",
+"planned_heavy_nm": 53.6,
+"planned_arm_nm": 2.0
+},
+"selection 2, changed, slip knee lowering": {
+"up": false,
+"fell_s": 1.375,
+"tilt_deg": 34.4,
+"plan_done": false,
+"volts_top": [
+38.2,
+38.06,
+38.06,
+38.06
+],
+"volts_low": [
+36.94,
+4.92,
+37.18,
+37.18
+],
+"amps_1ms": [
+20.1,
+1.6,
+0.4,
+0.4
+],
+"amps_back_1ms": [
+4.6,
+0.1,
+0.1,
+0.1
+],
+"battery_a": [
+-4.4,
+20.2
+],
+"clamp_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"clamp_w": 0,
+"diode_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"worst_err": [
+"left_knee",
+12.48
+],
+"heavy_nm": 85.2,
+"heavy_a": 69.9,
+"arm_nm": 18.2,
+"arm_a": 3.9,
+"drive_faults": {
+"left_knee": 50
+},
+"stops": [
+{
+"limb": 0,
+"kind": "now",
+"why": "fast",
+"joint": "left_knee",
+"t": 0.516,
+"reset": [
+"left_knee"
+]
+},
+{
+"limb": 1,
+"kind": "now",
+"why": "fast",
+"joint": "right_hip_pitch",
+"t": 0.551,
+"reset": [
+"right_knee"
+]
+}
+],
+"seen_cross": 0.0574,
+"limits": "wide",
+"planned_heavy_nm": 38.9,
+"planned_arm_nm": 1.5
+}
+}
+}

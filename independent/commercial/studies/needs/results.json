@@ -1,0 +1,453 @@
+{
+ "label": "our calculation",
+ "pin": "e77d0b55911ec8ecc0bdb2764d9eac2b570b7374",
+ "command": "bin/light python3 -B -m studies.needs.needs",
+ "verdicts": {
+  "tighter than needed": 14,
+  "unprovable": 10,
+  "physically derived": 10,
+  "looser than needed": 1
+ },
+ "numbers": {
+  "stock": {
+   "meets_project": {
+    "yes": 6,
+    "no": 11,
+    "unknown": 8
+   },
+   "meets_derived": {
+    "yes": 10,
+    "no": 6,
+    "unknown": 9
+   }
+  },
+  "settings": {
+   "meets_project": {
+    "yes": 7,
+    "no": 10,
+    "unknown": 8
+   },
+   "meets_derived": {
+    "yes": 11,
+    "no": 5,
+    "unknown": 9
+   }
+  },
+  "patched": {
+   "meets_project": {
+    "yes": 4,
+    "no": 5,
+    "unknown": 16
+   },
+   "meets_derived": {
+    "yes": 5,
+    "no": 4,
+    "unknown": 16
+   }
+  },
+  "supervisor": {
+   "meets_project": {
+    "yes": 7,
+    "no": 10,
+    "unknown": 8
+   },
+   "meets_derived": {
+    "yes": 11,
+    "no": 5,
+    "unknown": 9
+   }
+  },
+  "certified": {
+   "meets_project": {
+    "yes": 3,
+    "no": 2,
+    "unknown": 20
+   },
+   "meets_derived": {
+    "yes": 4,
+    "no": 1,
+    "unknown": 20
+   }
+  },
+  "reve": {
+   "meets_project": {
+    "yes": 11,
+    "no": 3,
+    "unknown": 11
+   },
+   "meets_derived": {
+    "yes": 12,
+    "no": 1,
+    "unknown": 12
+   }
+  }
+ },
+ "shared": {
+  "rows": [
+   "A01",
+   "A02",
+   "A05",
+   "A07",
+   "A09",
+   "A10",
+   "A12",
+   "A13",
+   "A15",
+   "A18",
+   "A19",
+   "A23"
+  ],
+  "stock": {
+   "meets": 8,
+   "misses": [
+    "A09",
+    "A12",
+    "A19",
+    "A23"
+   ]
+  },
+  "settings": {
+   "meets": 9,
+   "misses": [
+    "A09",
+    "A19",
+    "A23"
+   ]
+  },
+  "reve": {
+   "meets": 11,
+   "misses": [
+    "A23"
+   ]
+  }
+ },
+ "functions": {
+  "stock": {
+   "yes": 2,
+   "partly": 11,
+   "no": 9,
+   "unknown": 1,
+   "outside": 6
+  },
+  "settings": {
+   "yes": 2,
+   "partly": 16,
+   "no": 4,
+   "unknown": 1,
+   "outside": 6
+  },
+  "patched": {
+   "yes": 3,
+   "partly": 11,
+   "no": 2,
+   "unknown": 7,
+   "outside": 6
+  },
+  "supervisor": {
+   "yes": 2,
+   "partly": 17,
+   "no": 2,
+   "unknown": 2,
+   "outside": 6
+  },
+  "certified": {
+   "yes": 2,
+   "partly": 9,
+   "no": 2,
+   "unknown": 10,
+   "outside": 6
+  },
+  "reve": {
+   "yes": 2,
+   "partly": 19,
+   "no": 2,
+   "unknown": 0,
+   "outside": 6
+  }
+ },
+ "stops": {
+  "limit_ms": 12.028130608117204,
+  "limit_loaded_ms": 9.820927516479825,
+  "limit_arm_ms": 11.410886614690959,
+  "four_arm_card_ms": 15.010000000000002,
+  "absolute_5mm_ms_by_start_speed": {
+   "0": 12.028130608117204,
+   "1": 7.560836336424533,
+   "4": 2.9384899758903797,
+   "12": 1.0339692020292974
+  },
+  "stops": [
+   {
+    "stop": "Reset wire on a moteus board, typical parts",
+    "torque_ends_ms": 0.044,
+    "left_ms": 11.984130608117203,
+    "left_loaded_ms": 9.776927516479825,
+    "travel_if_noticed_at_once_mm": 0.06096958636032001
+   },
+   {
+    "stop": "Certified drive, 6.3 ms",
+    "torque_ends_ms": 6.3,
+    "left_ms": 5.728130608117204,
+    "left_loaded_ms": 3.520927516479826,
+    "travel_if_noticed_at_once_mm": 11.660989132800003
+   },
+   {
+    "stop": "Supply cut by the supervisor card, two heavy joints",
+    "torque_ends_ms": 8.005999999999998,
+    "left_ms": 4.022130608117204,
+    "left_loaded_ms": 1.8149275164798269,
+    "travel_if_noticed_at_once_mm": 15.831196328632318
+   },
+   {
+    "stop": "Certified drive, 50 ms",
+    "torque_ends_ms": 50.0,
+    "left_ms": -37.9718693918828,
+    "left_loaded_ms": -40.17907248352018,
+    "travel_if_noticed_at_once_mm": 255.05280000000002
+   }
+  ],
+  "supply_cut_fails_when_lowering_above_rad_s": {
+   "DRV832x, 5.4 V": 3.593,
+   "DRV8353 on x1 and r4.11, 8.0 V": 4.937
+  },
+  "card_only_below_rad_s": 7.307,
+  "card_only_if_fault_starts_below_rad_s": 5.228539030917347,
+  "hand_mm_when_card_must_have_noticed": 0.5590955967697131,
+  "extra_mm_by_start_speed": {
+   "0": 24.038762853725718,
+   "4": 46.20901319060736,
+   "12": 90.5495138643706
+  },
+  "extra_mm_loaded": 50.55117204000253,
+  "healthy_stop_mm_from_12_rad_s": 326.40000000000003,
+  "healthy_drop_mm": 31.95169811320755
+ },
+ "frozen_processor": [
+  {
+   "case": "Pushing at 60 A from rest, no load",
+   "7 pole pairs": {
+    "farthest_mm": 17.7088976132217,
+    "five_mm_ms": 12.812,
+    "settled": true,
+    "peak_a": 67.72432472978915
+   },
+   "20 pole pairs": {
+    "farthest_mm": 6.744749401088048,
+    "five_mm_ms": 14.016,
+    "settled": true,
+    "peak_a": 65.97750464286977
+   }
+  },
+  {
+   "case": "Same, 17.3 N.m load pushing the same way",
+   "7 pole pairs": {
+    "farthest_mm": 27.729685818288168,
+    "five_mm_ms": 10.312,
+    "settled": true,
+    "peak_a": 79.7797066712155
+   },
+   "20 pole pairs": {
+    "farthest_mm": 972.3242987663585,
+    "five_mm_ms": 10.828,
+    "settled": false,
+    "peak_a": 90.64046988037728
+   }
+  },
+  {
+   "case": "Same, already turning at 12 rad/s",
+   "7 pole pairs": {
+    "farthest_mm": 119.48676908361249,
+    "five_mm_ms": 1.036,
+    "settled": true,
+    "peak_a": 276.93677304936114
+   },
+   "20 pole pairs": {
+    "farthest_mm": 167.54310171462063,
+    "five_mm_ms": 1.04,
+    "settled": true,
+    "peak_a": 273.77976619125235
+   }
+  },
+  {
+   "case": "Holding 90 % of what 30 A can hold",
+   "7 pole pairs": {
+    "farthest_mm": 4.057272453724805,
+    "five_mm_ms": null,
+    "settled": true,
+    "peak_a": 30.580713420829614
+   },
+   "20 pole pairs": {
+    "farthest_mm": 1.5953450572305294,
+    "five_mm_ms": null,
+    "settled": true,
+    "peak_a": 30.65026741360516
+   }
+  },
+  {
+   "case": "Holding 1 % more than 30 A can hold",
+   "7 pole pairs": {
+    "farthest_mm": 714.453704795507,
+    "five_mm_ms": 192.59199999999998,
+    "settled": false,
+    "peak_a": 60.52370118969565
+   },
+   "20 pole pairs": {
+    "farthest_mm": 863.3122384392206,
+    "five_mm_ms": 113.196,
+    "settled": false,
+    "peak_a": 60.82793455335512
+   }
+  }
+ ],
+ "sensitivity": {
+  "balance_passes_by_delay_ms": {
+   "1": true,
+   "10": true,
+   "40": true,
+   "80": true,
+   "100": false
+  },
+  "reference_four_times_better_adds_pct": 3.0776406404415146,
+  "contact_ms_by_limit_n": {
+   "5": 0.1812156164762418,
+   "7": 0.9050762173703347,
+   "10": 2.0574812983939155,
+   "15": 4.296045191244024,
+   "20": 7.76217210323579
+  },
+  "heavy_offset_ma_by_leftover_friction": {
+   "0.0346": 20.023148148148145,
+   "0.1": 57.87037037037037,
+   "0.2": 115.74074074074073,
+   "0.39": 225.69444444444443
+  },
+  "verdict_flips_with_other_choice": [
+   "A02",
+   "A05",
+   "A07",
+   "A09",
+   "A10",
+   "A12",
+   "A15",
+   "A16",
+   "A18"
+  ],
+  "bandwidth_hz_by_miss": {
+   "0.05": 998.7492177719089,
+   "0.1": 497.49371855331,
+   "0.17": 289.836488923356,
+   "0.2": 244.9489742783178
+  },
+  "stiffness_khz_by_tip_n_per_m": {
+   "1000.0": 0.5039097104130326,
+   "2500.0": 0.8223343272980023,
+   "5000.0": 1.206619553692271,
+   "7500.0": 1.521638434461351
+  },
+  "skew_us_by_pair_stiffness": {
+   "1080.0": 925.925925925926,
+   "11400.0": 87.71929824561403,
+   "52400.0": 19.083969465648856,
+   "200000.0": 5.0
+  },
+  "gear_resonance_hz": {
+   "243": 18.492133321844992,
+   "1614": 47.65798149295042,
+   "21762": 174.99807929202134
+  },
+  "carrier_khz_for_5pct_ripple_heat": {
+   "8.8 uH": 12.340701346433228,
+   "16 uH": 6.7873857405382765
+  },
+  "cutoff_ms_by_travel_mm": {
+   "1": 5.379143536399189,
+   "5": 12.028130608117204,
+   "10": 17.010345435994292,
+   "25": 26.895717681995947
+  }
+ },
+ "missing": [
+  {
+   "id": "N01",
+   "name": "Torque gone after a drive fault, noticing it included",
+   "unit": "ms",
+   "sense": "max",
+   "derived": 12.028130608117204,
+   "reason": "From rest and unloaded, a heavy drive stuck at full torque moves the hand 5 mm in this time. 9.8 ms when a 17.28 N.m load pushes the same way. At speed it is the extra travel over a healthy joint"
+  },
+  {
+   "id": "N02",
+   "name": "Voltage clamp acting, full 12-cell pack",
+   "unit": "us",
+   "sense": "max",
+   "derived": 176.50359712230224,
+   "reason": "Half the time the project's braking example takes to pass 54 V. A nine-cell pack allows four times longer"
+  },
+  {
+   "id": "N03",
+   "name": "Joint reacts to lost commands",
+   "unit": "ms",
+   "sense": "max",
+   "derived": 50,
+   "reason": "A choice, not a limit. At 4 rad/s the hand travels 32 mm in 20 ms, 80 mm in 50 ms and 160 mm in 100 ms. 20 ms stopped healthy arms when the computer paused (studies/capstone), and studies/package ran at 50 ms"
+  }
+ ],
+ "proposal_exact": {
+  "A01": 11.190476190476192,
+  "A02": 225.69444444444443,
+  "A03": 1.4266666666666665,
+  "A04": 2.083333333333334,
+  "A05": 115.15022675736961,
+  "A06": 25.000000000000004,
+  "A07": 677.0833333333333,
+  "A08": null,
+  "A09": 17.286044153744573,
+  "A10": 57.85013569940326,
+  "A11": 0.5607315389924085,
+  "A12": 998.7492177719089,
+  "A13": 58.8,
+  "A14": 19.999999999999996,
+  "A15": 1.206619553692271,
+  "A16": 49.937460888595446,
+  "A17": 1.8981270378249298,
+  "A18": 1.0,
+  "A19": 87.71929824561403,
+  "A20": null,
+  "A21": null,
+  "A22": null,
+  "A23": 316.67924528301893,
+  "A24": 24.65753424657534,
+  "A25": null,
+  "A26": null,
+  "A27": null,
+  "A28": 0.20612660075969574,
+  "A29": 0.20612660075969574,
+  "A30": 12.128468576040422,
+  "A31": 12.128468576040422,
+  "A32": 4.7,
+  "A33": null,
+  "A34": null,
+  "A35": null,
+  "N01": 12.028130608117204,
+  "N02": 176.50359712230224,
+  "N03": 50,
+  "A01 other": 54.26356589147288,
+  "A02 other": 20.0,
+  "A05 other": 10.20408163265306,
+  "A07 other": 59.99999999999999,
+  "A09 other": 6.1115498147287814,
+  "A10 other": 167.506302543202,
+  "A12 other": 497.49371855331,
+  "A15 other": 1.385574738103476,
+  "A16 other": 24.8746859276655,
+  "A17 other": 1.7375678258083498,
+  "A18 other": 0.25,
+  "A32 other": 22.79069767441861,
+  "rate local": 250.0,
+  "N01 loaded": 9.820927516479825,
+  "travel": 24.038762853725718,
+  "drop": 4.57674362540727,
+  "pad": 0.02,
+  "strength": 34.56
+ }
+}

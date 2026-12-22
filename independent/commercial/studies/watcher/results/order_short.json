@@ -1,0 +1,75 @@
+{
+"label": "our simulation; vendor control code executed in moteus rows, project code in Revision E rows",
+"rows": {
+"33.6 V, cut after 0.01 ms": {
+"peak_a": 192.424,
+"i2t_a2s": 0.181612,
+"rail_after_v": 0.307843,
+"hand_final_a": 746.6666666666667,
+"hand_i2t": 0.27220756740149377
+},
+"33.6 V, cut after 0.1 ms": {
+"peak_a": 725.476,
+"i2t_a2s": 33.6571,
+"rail_after_v": 0.0942364,
+"hand_final_a": 746.6666666666667,
+"hand_i2t": 37.44190467047921
+},
+"33.6 V, cut after 1 ms": {
+"peak_a": 746.69,
+"i2t_a2s": 534.965,
+"rail_after_v": 0.0941643,
+"hand_final_a": 746.6666666666667,
+"hand_i2t": 538.9274074074076
+},
+"33.6 V, cut after 4 ms": {
+"peak_a": 746.69,
+"i2t_a2s": 2207.5,
+"rail_after_v": 0.0941643,
+"hand_final_a": 746.6666666666667,
+"hand_i2t": 2211.4607407407416
+},
+"33.6 V, cut after 28 ms": {
+"peak_a": 746.69,
+"i2t_a2s": 15587.8,
+"rail_after_v": 0.0941643,
+"hand_final_a": 746.6666666666667,
+"hand_i2t": 15591.727407407412
+},
+"42.0 V, cut after 0.01 ms": {
+"peak_a": 240.53,
+"i2t_a2s": 0.317231,
+"rail_after_v": 0.385784,
+"hand_final_a": 933.3333333333334,
+"hand_i2t": 0.4253243240648339
+},
+"42.0 V, cut after 0.1 ms": {
+"peak_a": 906.845,
+"i2t_a2s": 53.6035,
+"rail_after_v": 0.114653,
+"hand_final_a": 933.3333333333334,
+"hand_i2t": 58.502976047623754
+},
+"42.0 V, cut after 1 ms": {
+"peak_a": 933.363,
+"i2t_a2s": 836.82,
+"rail_after_v": 0.102541,
+"hand_final_a": 933.3333333333334,
+"hand_i2t": 842.0740740740741
+},
+"42.0 V, cut after 4 ms": {
+"peak_a": 933.363,
+"i2t_a2s": 3450.15,
+"rail_after_v": 0.102541,
+"hand_final_a": 933.3333333333334,
+"hand_i2t": 3455.407407407408
+},
+"42.0 V, cut after 28 ms": {
+"peak_a": 933.363,
+"i2t_a2s": 24356.8,
+"rail_after_v": 0.102541,
+"hand_final_a": 933.3333333333334,
+"hand_i2t": 24362.074074074077
+}
+}
+}

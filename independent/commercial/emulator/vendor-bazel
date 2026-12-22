@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Run the vendor's pinned bazel on the untouched vendor tree.
+#   emulator/vendor-bazel test //fw/emulator:host
+# Takes the shared heavy lock through bin/heavy. Real memory is capped at 6 GB by
+# a transient cgroup, address space at 8 GB by bin/heavy. --batch means no server
+# outlives the command (a lingering server would keep the lock).
+set -euo pipefail
+HERE="$(cd "$(dirname "$0")/.." && pwd)"
+verb="$1"; shift
+export QTIMEOUT="${QTIMEOUT:-5400}" PYTHONDONTWRITEBYTECODE=1 MALLOC_ARENA_MAX=2
+cd "$HERE/vendor/moteus"
+exec "$HERE/bin/heavy" systemd-run --user --scope --quiet \
+  -p MemoryMax=6G -p MemorySwapMax=0 \
+  bazel --batch --output_user_root="$HERE/build/bazel" \
+  --host_jvm_args=-Xmx1500m --host_jvm_args=-XX:CompressedClassSpaceSize=256m \
+  "$verb" --config=host \
+  --symlink_prefix=/ --repository_cache="$HERE/build/bazel-repo" \
+  --override_repository=llvm_toolchain="$HERE/emulator/llvm_stub" \
+  --cxxopt=-std=c++20 --host_cxxopt=-std=c++20 \
+  --experimental_repository_resolved_file="$HERE/build/bazel-resolved.bzl" \
+  --jobs=6 --local_resources=cpu=6 --local_resources=memory=4000 \
+  --curses=no --color=no --show_progress_rate_limit=30 "$@"

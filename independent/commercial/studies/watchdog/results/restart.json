@@ -1,0 +1,111 @@
+{
+ "command": "python3 -B studies/watchdog/study.py restart",
+ "data": [
+  {
+   "kind": "restart",
+   "board": "moteus-c1",
+   "before": [
+    10,
+    0
+   ],
+   "reset_us": 250.34705882352944,
+   "cause": "WWDG",
+   "first_reply_after_reset_us": 14516.670588,
+   "after_1_5_s_of_commands": [
+    1,
+    63
+   ],
+   "gate_on_events": 0,
+   "after_stop": [
+    0,
+    0
+   ],
+   "after_new_command": [
+    10,
+    0
+   ],
+   "poles": "14",
+   "resets": 1,
+   "firmware": "watchdog",
+   "pwm_hz": 30000
+  },
+  {
+   "kind": "restart",
+   "board": "moteus-n1",
+   "before": [
+    10,
+    0
+   ],
+   "reset_us": 249.60588235294117,
+   "cause": "WWDG",
+   "first_reply_after_reset_us": 17515.952941,
+   "after_1_5_s_of_commands": [
+    1,
+    63
+   ],
+   "gate_on_events": 0,
+   "after_stop": [
+    0,
+    0
+   ],
+   "after_new_command": [
+    10,
+    0
+   ],
+   "poles": "14",
+   "resets": 1,
+   "firmware": "watchdog",
+   "pwm_hz": 30000
+  },
+  {
+   "kind": "restart",
+   "board": "moteus-x1",
+   "before": [
+    10,
+    0
+   ],
+   "reset_us": 233.07647058823528,
+   "cause": "WWDG",
+   "first_reply_after_reset_us": 14517.788235,
+   "after_1_5_s_of_commands": [
+    1,
+    63
+   ],
+   "gate_on_events": 0,
+   "after_stop": [
+    0,
+    0
+   ],
+   "after_new_command": [
+    10,
+    0
+   ],
+   "poles": "14",
+   "resets": 1,
+   "firmware": "watchdog",
+   "pwm_hz": 30000
+  },
+  {
+   "kind": "update",
+   "board": "moteus-c1",
+   "resets": "",
+   "reached_bootloader": true,
+   "after_ms": 0.141006,
+   "watchdog_running": false,
+   "gates_on": false,
+   "firmware": "stock",
+   "pwm_hz": 30000
+  },
+  {
+   "kind": "update",
+   "board": "moteus-c1",
+   "resets": "software",
+   "reached_bootloader": true,
+   "after_ms": 6.626012,
+   "watchdog_running": false,
+   "gates_on": false,
+   "firmware": "watchdog",
+   "pwm_hz": 30000
+  }
+ ]
+}

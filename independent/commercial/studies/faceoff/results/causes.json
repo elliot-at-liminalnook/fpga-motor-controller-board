@@ -1,0 +1,15 @@
+{"head": {"kind": "vendor or project code executed on our simulated motor and board", "command": "bin/heavy python3 -m studies.faceoff.run causes", "stream": "development units 2-3 for dead time, confirmation units 12-15 (already open) for gate delays", "motor": "M83"},
+ "rows": [
+  {"kind":"dead time, 12 A at 96 rad/s","board":"vesc6","unit":2,"err":-0.08719,"without":0.005006},
+  {"kind":"dead time, 12 A at 96 rad/s","board":"vesc6","unit":3,"err":-0.09291,"without":-0.0004365},
+  {"kind":"dead time, 12 A at 96 rad/s","board":"odrive","unit":2,"err":-0.128,"without":-0.06418},
+  {"kind":"dead time, 12 A at 96 rad/s","board":"odrive","unit":3,"err":-0.1179,"without":-0.05537},
+  {"kind":"uneven gate delays, 50 mA at rest","board":"n1","unit":12,"err":-0.02124,"without":0.0006332},
+  {"kind":"uneven gate delays, 50 mA at rest","board":"n1","unit":13,"err":0.02011,"without":0.001304},
+  {"kind":"uneven gate delays, 50 mA at rest","board":"n1","unit":14,"err":0.01129,"without":-0.00064},
+  {"kind":"uneven gate delays, 50 mA at rest","board":"n1","unit":15,"err":0.02283,"without":0.0009743},
+  {"kind":"uneven gate delays, 50 mA at rest","board":"vesc6","unit":12,"err":-0.03897,"without":0.006727},
+  {"kind":"uneven gate delays, 50 mA at rest","board":"vesc6","unit":13,"err":0.03786,"without":0.006745},
+  {"kind":"uneven gate delays, 50 mA at rest","board":"vesc6","unit":14,"err":0.008401,"without":-0.005894},
+  {"kind":"uneven gate delays, 50 mA at rest","board":"vesc6","unit":15,"err":0.0413,"without":0.006634}
+]}

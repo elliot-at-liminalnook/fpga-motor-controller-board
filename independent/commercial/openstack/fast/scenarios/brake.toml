@@ -1,0 +1,46 @@
+schema = 1
+about = "Six arm joints swing down and stop at once while the legs stand. All 24 drives share one supply, and it refuses returned current: a bench supply, or a battery whose protection blocks charging."
+robot = "../robots/strongstand24"
+script = "../../demo/scripts/move.py"
+world = "../../demo/worlds/stand.toml"
+duration_s = 1.6
+control_hz = 500
+
+[args]
+own_weight = false
+[args.moves]
+left_elbow = [[0.10, 0.60, -1.5], [0.80, 0.30, 0.0]]
+right_elbow = [[0.10, 0.60, -1.5], [0.80, 0.30, 0.0]]
+left_sh_yaw = [[0.10, 0.60, 1.0], [0.80, 0.30, 0.0]]
+right_sh_yaw = [[0.10, 0.60, -1.0], [0.80, 0.30, 0.0]]
+left_sh_roll = [[0.10, 0.60, 1.0], [0.80, 0.30, 0.0]]
+right_sh_roll = [[0.10, 0.60, -1.0], [0.80, 0.30, 0.0]]
+
+# One battery or bench supply, one wire to a common capacitor, and from there one wire to each drive (the drive's own capacitor and wire come
+# from its bus_supply figures). returns: takes current back. A resistor across the supply can be added with clamp_v and clamp_ohm.
+[supply]
+volts = 33.6
+r_ohm = 0.05
+c_f = 0.001
+returns = false
+why = "8 full cells, the choice of docs/independent-commercial/topics/REGEN.md. Resistance and common capacitor are estimates"
+
+[[check]]
+name = "supply stays below the weakest board"
+signal = "truth/rail/v"
+measure = "max_abs"
+limit = 51
+why = "moteus c1, 51 V: vendor/moteus/docs/reference/hardware.md:17. These drives are n1, but a hand would use c1 on the same supply"
+[[check]]
+name = "stays upright"
+signal = "truth/body/tilt_rad"
+measure = "max_abs"
+limit = 0.1
+why = "as demo/scenarios/stand.toml"
+[[check]]
+name = "legs keep their power"
+signal = "seen/left_knee/fault"
+measure = "max_abs"
+from_s = 0.02
+limit = 0
+why = "design: a voltage fault would let the knee go"

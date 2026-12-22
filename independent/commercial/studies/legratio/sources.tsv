@@ -1,0 +1,23 @@
+file	source	read	sha256
+cycloidal.pdf	https://arxiv.org/pdf/2410.16591	2026-12-22	fd9f0a5b0f8359dcf3a4086b65225d3bf7484e2e7ea554938be2ca0bbb4d03b7
+urs.pdf	https://arxiv.org/pdf/2202.12395	2026-12-22	389be7c89de14af2cd19f1556650a17ddfe342c466b57ef2439dc381a9ace949
+bhl.pdf	https://arxiv.org/pdf/2504.17249	2026-12-22	522711d885003aeccf908f3b0ac5f9e9e48a63f97a0467e15f58ada6cde7d18b
+compact.pdf	https://arxiv.org/pdf/2510.07197	2026-12-22	d857e9f80d0d33855c06be2e84ac1ecfbdbbe899024333c695a240f20fa900b0
+compact.html	https://github.com/singhaman1750/COMPAct	2026-12-22	8f0b5a468b4ce8e9cc73bc2b6c16126e3e0ecb069a07f2a8cc51aac92403b114
+spry.html	https://github.com/bbokser/sprydrive	2026-12-22	03d6525e8f39cfcb00466041c4adf7e42116049cb71dfe7beab0fa6866056795
+odri.html	https://github.com/open-dynamic-robot-initiative/open_robot_actuator_hardware	2026-12-22	e2a1efcf35f08810f120d934a6f86318be9aa9cc28735e0872cadd86ae20aad0
+lite.html	https://github.com/HybridRobotics/Berkeley-Humanoid-Lite	2026-12-22	288decc14ee20cb48f36eb821315c7c4f77eb5ab936e1332288ce0ac0f062597
+rev-21-2101.html	https://www.revrobotics.com/rev-21-2101/	2026-12-22	75a99d1c32618db71387c50fdfae45560a9275e338e586530844eb905c360d92
+rev-21-2102.html	https://www.revrobotics.com/rev-21-2102/	2026-12-22	f2b4984e5c59ad786d72ab8037b7706433c99d71bcfb04c33d44c7592f4f724f
+rev-21-2103.html	https://www.revrobotics.com/rev-21-2103/	2026-12-22	42cb7a63c776e865035c408d8d0cba319e1016818b81841e9fcffa10fa855ff9
+rev-21-2140.html	https://www.revrobotics.com/rev-21-2140/	2026-12-22	542cbfba81803a5c050c32ba0ffc5e4957610d5d921fab68affc6ba872231516
+rev-25-2109.html	https://www.revrobotics.com/rev-25-2109/	2026-12-22	71c8ebdc199be10fb9bf277289fe7769dcaa5cacfe713849a8d9625a624caa06
+maxload.html	https://docs.revrobotics.com/ion-build/motion/maxplanetary-system/load-ratings	2026-12-22	052b301884ac43e5b64b5215b639fecb183fdcdea5b23a2a23ddefaa461214b9
+revfeat.html	https://docs.revrobotics.com/ion-build/motion/maxplanetary-system/system-features	2026-12-22	5aec0d445d5807e2f29c86742c15f5989ddde74686bb576eb92c9e753d901639
+wcpload.html	https://docs.wcproducts.com/welcome/gearboxes/planetaryx/general-info/load-ratings	2026-12-22	7d9041d6ab31c0f4aa97c295e8a8a11a982b9455eb75f0ab357a4dd381f04c8d
+tg90g10.html	https://www.omc-stepperonline.com/tg-series-90mm-10-1-planetary-gearbox-backlash-10-arc-min-for-servo-motors-tg90-g10	2026-12-22	ce212c9878b666bdf3cc6e0082b90870ee7b541bed81e223d569a3008f11e845
+tg60g10.html	https://www.omc-stepperonline.com/tg-series-60mm-10-1-planetary-gearbox-backlash-10-arc-min-for-servo-motors-tg60-g10	2026-12-22	d3882f809dcc6584a68cb3dd1ff65306956f6adf7fcc729d4694536417332cc9
+tg90g20.html	https://www.omc-stepperonline.com/tg-series-90mm-20-1-planetary-gearbox-backlash-15-arc-min-for-servo-motors-tg90-g20	2026-12-22	189e104f2f343bce121416d6ab3a0275340979e7a82fdf96b8aa68137c7256b3
+belt.pdf	https://fab.cba.mit.edu/classes/865.21/topics/mechanical_design/reference/BeltTensileProperties.pdf	2026-12-22	90177cc92d1971c1b614c12ff675cefcefb0dbaebc23ae7527ab6711d57f2191
+docs/datasheets/revc/ple.pdf	Neugart PLE catalogue, pp. 20-23, already in the repository folder	2026-12-22	4e8882eb876019c354ae3c126ea798054a0621e4f6283be1d6a5fcc045e4d63e
+data/raw/rep-cost/shop.odriverobotics.com.json	ODrive shop listing saved by an earlier study: M8325s mounting	2026-12-22	f7998228fc419aafbe8458dcf031f10b15ee66fbf9b348521e9f13d460aaca9d

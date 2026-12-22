@@ -1,0 +1,18 @@
+From: independent/commercial/studies/currentcheck
+Subject: mjlib: room for 20 settings groups instead of 16
+License: Apache-2.0, as mjlib
+
+moteus registers 10 groups. The eight patches of studies/image with the two wires and this check bring 7 more. The 17th stops the program at
+start-up: PoolMap asserts, before any motor output. Only the image with everything needs this patch. It applies to the root of mjlib.
+---
+--- a/mjlib/micro/persistent_config.cc
++++ b/mjlib/micro/persistent_config.cc
+@@ -47,7 +47,7 @@
+ namespace mjlib {
+ namespace micro {
+ namespace {
+-constexpr int kMaxSize = 16;
++constexpr int kMaxSize = 20;
+ 
+ class SizeCountingStream : public base::WriteStream {
+  public:

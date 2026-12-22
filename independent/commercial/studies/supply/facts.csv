@@ -1,0 +1,52 @@
+subject|field|value|label|source|quote|speaker
+mjbots moteus|size|Five commit addresses in 12 months, one with 97.9%|counted by us|repos.json||
+mjbots moteus|age|First r4 board announced 2019|documented by vendor|mj-100|The first public version of moteus-r4 was announced way back in 2019|
+mjbots moteus|licence|Apache-2.0 firmware and board files in the same repository|documented by vendor|moteus-api|Apache-2.0|
+mjbots moteus|breaking changes|CAN protocol backward compatible since 2019 by the maker's account. No maintenance period promised|documented by vendor|mj-100|Currently there is no “maintenance timeline” policy for releases|
+mjbots moteus|field problem|n1 gate setting likely damaged many deployed boards. Refunds or replacements offered by email|documented by vendor|mj-n1fix|it likely contributed to electrical damage on many deployed moteus boards|
+mjbots moteus|succession|r5 announced 2026-11-09. Different bolt pattern, 34 V instead of 42 V, no built-in daisy chain|documented by vendor|mj-r5|the input voltage range is slightly smaller, 34V vs 42V|
+mjbots moteus|warranty|One year limited|documented by vendor, live page not stored|https://mjbots.com/pages/warranty-policy||
+ODrive|lifecycle|v3.6 not recommended for new designs, approaching end of life|documented by vendor|od-comp|approaching its end of life|
+ODrive|cause|2022: parts at a reasonable price were becoming very difficult|documented by vendor|od-eol|that in itself is becoming very difficult|
+ODrive|firmware|Public repository had one commit in the last 12 months. Its last firmware tag is 0.5.6, 2023-05-02|counted by us|repos.json||
+ODrive|warranty|One year from purchase|documented by vendor|od-tos|one year from the date of purchase|
+VESC|licence|GPL-3.0-or-later firmware|documented by vendor|vendor.lock||
+VESC|makers|Firmware tree holds 23 board folders, most named after a maker|counted by us|vendor/bldc/hwconf||
+VESC|succession|Project team left its main hardware partner Trampa in 2025 and founded VESC Labs. Trampa keeps selling older boards|documented by vendor, search index only|https://vesc-project.com/Hardware||
+VESC|hardware files|bldc-hardware repository last changed 2016, so current boards are not covered by it|documented by vendor|bldc-hw|2016-04-05T19:41:49Z|
+Tinymovr|succession|tinymovr.com now redirects to motionlayer.company. X5 and R5.4 controllers sold out there on 2026-12-21, M5.2 on sale|documented by vendor, live page not stored|https://motionlayer.company/||
+Tinymovr|licence|GPL-3.0 repository, with hardware folder|documented by vendor|tiny-api|gpl-3.0|
+Novanta|size|About 3,000 people. Founded 1968|documented by vendor|nov-10k25|we employed approximately 3,000 people|
+Novanta|own supply|Some key parts have one source, and those suppliers could stop|documented by vendor|nov-10k25|Certain single source suppliers of key components for us could decide to stop producing some of these|
+maxon|size|3,197 people at the end of 2025, CHF 595.2 million sales|documented by vendor, search index only|https://www.maxongroup.com/en/news-and-events/news/new-chair-of-the-board-of-directors-and-stable-fiscal-year-at-maxon-301688||
+maxon|lifecycle|Typically six months to place a last order|documented by vendor, search index only|https://support.maxongroup.com/hc/en-us/articles/360012697460||
+maxon|breaking changes|EPOS4 is not a plug-in replacement for EPOS2|documented by vendor|maxon-e2e4|L'EPOS4 n'est pas un remplacement 1:1 ou plug-and-play de l'EPOS2|
+CubeMars|size|Brand since 2018 of Sanrui Intelligent, listed in Shenzhen 2026|documented by vendor|cube-home|CubeMars is a brand under Sanrui Intelligent (IPO in 2026)|
+CubeMars|sanction|Jiangxi Xintuo, also known as T MOTOR, put on the US SDN list 2025-01-15|official|ofac-2501|JIANGXI XINTUO ENTERPRISE CO LTD|
+CubeMars|sanction still listed|Present in the list downloaded 2026-12-21|official|sdn|JIANGXI XINTUO ENTERPRISE CO LTD|
+CubeMars|link|Prospectus p. 49: Xintuo is wholly owned by Sanrui and handled overseas drone sales and robot power sales, stopping gradually from January 2025|documented by vendor|sanrui-ipo|自 2025 年 1 月以来已逐步停止相关业务经营|
+CubeMars|export control|Same firm on the US Entity List since 2024-04-11|official|el2024|Jiangxi Xintuo Enterprise Co., Ltd.|
+RobStride|age|Founded November 2023|press|rs-kr|founded in November 2023|
+RobStride|breaking changes|Weekly firmware updates and quarterly hardware versions in 2025|press|rs-kr|firmware updates are released weekly, while new hardware versions arrive quarterly|
+RobStride|price|RS03 list price CNY 999|documented by vendor|rs-gitee|¥999|
+Damiao|company facts|Age, size, warranty and lifecycle not found|unknown|||
+Feetech|age|Founded 2011|documented by vendor|fee-home|was founded in 2011|
+Dynamixel|lifecycle|EX, DX, RX and PRO series discontinued|documented by vendor|dxl-manual|RX Series has been discontinued|
+Dynamixel|warranty|One year|documented by vendor, search index only|https://www.robotis.us/shipping-returns-warranty/||
+Trade|robot tariffs|October 2026 finding on robotics imports orders talks. An update is due within 180 days. No new duty yet|official|robot232|within 180 days of the date of this proclamation|
+Trade|China average|US average tariff on Chinese goods estimated at 36.5% in July 2026|official report|crs-china|36.5|
+Trade|Gowin|Not named in the June 2026 list of Chinese military companies|official|1260h||
+Own card|Gowin module|Tang Primer 25K kit retired by SparkFun|documented by seller|spark-tang|retired from our catalog and is no longer for sale|
+Own card|gate driver|DRV8353 listed active by TI|documented by vendor|drv8353rs|ACTIVE|
+Own card|TI policy|Typical product life 10 to 15 years|documented by vendor|ti-long|TI’s product life cycles are typically 10 to 15 years|
+Own card|Efinix|Intends to support Trion until at least 2045|documented by vendor|efinix-long|until at least 2045|
+Own card|Efinix change|Substrate changed because of supply limits, Trion from January 2027|documented by vendor|efinix-pcn|Due to ongoing supply constraints affecting certain substrate materials|
+Own card|STM32G474|A forum visitor wrote that it was being delivered normally. The ST moderator in the thread gave no availability|unverified forum post by an unidentified user|g474com|The STM32G474VET6 is being delivered normally|Visitor II
+Market|TI|Quoted 12 to 16 weeks is nearer six months, some customers 52 weeks or more|trade press|fusion-oct|stretching closer to six months|
+Market|ST|Power device lead times mostly over 30 weeks, some 52|trade press|trend-st|with some reaching 52 weeks|
+Market|parts withdrawn|621,909 part numbers went obsolete in 2025, 52% without a maker's notice|trade press|z2data|621,909|
+Market|ST processors|Quoted at 52 weeks or more. Not specific to the STM32G474|trade press|fusion-oct|STMicroelectronics is quoting 52+ weeks on MCUs|
+Market|TI processors|40 weeks or more|trade press|fusion-oct|MCUs at 40+ weeks|
+Shared chip|STM32G474CEU6|ST's own online shop shows it out of stock|documented by vendor|este-g474|Out of Stock|
+Shared chip|STM32G474CEU6|DigiKey UK, Canada and Mexico each show 0 in stock and a 52 week maker lead time|documented by seller, live pages not stored|dist.csv||
+Shared chip|STM32G474CEU6 elsewhere|Future Electronics 0 in stock with 12 weeks. Avnet 0 in stock with 140 weeks for the reel version. Undated|search index only|https://www.futureelectronics.com/p/semiconductors--microcontrollers--32-bit/stm32g474ceu6-stmicroelectronics-3114251||

@@ -1,0 +1,118 @@
+{
+ "pin": "0058b8ec1c68fe114283521ef4935cce0ad97ad7",
+ "label": "recomputed from the project's simulation rows",
+ "result": {
+  "modes": {
+   "coarse": {
+    "trials": 1008,
+    "passes": 973,
+    "project": 973,
+    "by_motion": {
+     "collision": 144,
+     "light": 109,
+     "negative": 144,
+     "positive": 144,
+     "rest": 144,
+     "reverse": 144,
+     "vibrate": 144
+    }
+   },
+   "fine": {
+    "trials": 1008,
+    "passes": 973,
+    "project": 973,
+    "by_motion": {
+     "collision": 144,
+     "light": 109,
+     "negative": 144,
+     "positive": 144,
+     "rest": 144,
+     "reverse": 144,
+     "vibrate": 144
+    }
+   },
+   "mixed": {
+    "trials": 1008,
+    "passes": 862,
+    "project": 862,
+    "by_motion": {
+     "collision": 106,
+     "light": 68,
+     "negative": 129,
+     "positive": 143,
+     "rest": 144,
+     "reverse": 131,
+     "vibrate": 141
+    }
+   },
+   "split_mid": {
+    "trials": 1008,
+    "passes": 965,
+    "project": 965,
+    "by_motion": {
+     "collision": 144,
+     "light": 103,
+     "negative": 144,
+     "positive": 144,
+     "rest": 144,
+     "reverse": 144,
+     "vibrate": 142
+    }
+   },
+   "split8": {
+    "trials": 1008,
+    "passes": 958,
+    "project": 958,
+    "by_motion": {
+     "collision": 144,
+     "light": 94,
+     "negative": 144,
+     "positive": 144,
+     "rest": 144,
+     "reverse": 144,
+     "vibrate": 144
+    }
+   }
+  },
+  "hand_margin_clocks": {
+   "table": 676.0,
+   "busy": -87.0
+  },
+  "hand_margin_us": {
+   "table": 1.4083333333333334,
+   "busy": -0.18125
+  },
+  "project_margin": [
+   {
+    "cost": "optimistic",
+    "early": "10",
+    "worst": "1058",
+    "slowest": "894",
+    "total": "9389"
+   },
+   {
+    "cost": "table",
+    "early": "10",
+    "worst": "676",
+    "slowest": "435",
+    "total": "14582"
+   },
+   {
+    "cost": "busy",
+    "early": "0",
+    "worst": "-87",
+    "slowest": "-746",
+    "total": "18688"
+   }
+  ],
+  "g474": {
+   "clock_limit": 8400,
+   "control_only": {
+    "optimistic": 5383,
+    "table": 8787,
+    "busy": 13135
+   },
+   "note": "control tasks alone, before reading the converter, entry, messages or protection"
+  }
+ }
+}

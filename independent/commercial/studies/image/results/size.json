@@ -1,0 +1,149 @@
+{
+ "command": "python3 -B studies/image/build.py",
+ "stock": {
+  "sha256": "425d8948c9fe13edf15ad32a4b2e6b736998e426fdb7873852fb405c01f51e85",
+  "additions": [],
+  "program": 287712,
+  "fast_memory": 30568,
+  "fast_memory_left": 2200,
+  "static_ram": 5216
+ },
+ "full": {
+  "sha256": "84a7089551daa1268fdd488549c390c2c5c9312df6d960284abf996cb2c2707c",
+  "additions": [
+   "WATCHDOG",
+   "COUNTER",
+   "REFLEX",
+   "RECORDER",
+   "SYNC",
+   "DEADTIME",
+   "TORQUE",
+   "SUPERVISOR"
+  ],
+  "program": 297960,
+  "fast_memory": 32584,
+  "fast_memory_left": 184,
+  "static_ram": 5240,
+  "source_sha256": "ed0ff252797ba338a2bc189ba7893f8e5433a457e47414e8e61ed05a78219f64",
+  "bank1_left": 3648,
+  "control_interrupt_reaches_bank2": [],
+  "g_ext_watchdog": 536874568
+ },
+ "none": {
+  "sha256": "319d833c90379d8bbc7d20aa81107fbddb1bddb538470881469ebb0e3d4e6c02",
+  "additions": [],
+  "program": 287712,
+  "fast_memory": 30568,
+  "fast_memory_left": 2200,
+  "static_ram": 5216,
+  "source_sha256": "b41f06310ddd13ffffce235cde4feea45faf8918aabd6525daf767d64513e8ab"
+ },
+ "counter": {
+  "sha256": "20a73f42c8566db4f4147a08236b18ae0c203643e18635f415ec48a22950b46e",
+  "additions": [
+   "COUNTER"
+  ],
+  "program": 288256,
+  "fast_memory": 30600,
+  "fast_memory_left": 2168,
+  "static_ram": 5216,
+  "source_sha256": "76c60d5c9241f7a7b1c5bcb3e823fde8e257207240495e6431a1a1395c664e92"
+ },
+ "lowtrip": {
+  "sha256": "d7f5bec753770227f96b30cb0a4b095c9a34c0cd25df325c9335a3c9df32b3df",
+  "additions": [
+   "WATCHDOG",
+   "COUNTER",
+   "REFLEX",
+   "RECORDER",
+   "SYNC",
+   "DEADTIME",
+   "TORQUE",
+   "SUPERVISOR",
+   "LOWTRIP"
+  ],
+  "program": 297960,
+  "fast_memory": 32584,
+  "fast_memory_left": 184,
+  "static_ram": 5240,
+  "source_sha256": "75e716a5d309697882c1eecb5d300f1c8f58f8a066d9ffefb936767e2f6fa89b",
+  "bank1_left": 3648,
+  "control_interrupt_reaches_bank2": [],
+  "g_ext_watchdog": 536874568
+ },
+ "nocheck": {
+  "sha256": "a84adee9f8ca7d6dd650acbee4c6bbd8b1413f24f956fd089597038c36673dcd",
+  "additions": [
+   "WATCHDOG",
+   "COUNTER",
+   "REFLEX",
+   "RECORDER",
+   "SYNC",
+   "DEADTIME",
+   "TORQUE"
+  ],
+  "program": 296040,
+  "fast_memory": 32456,
+  "fast_memory_left": 312,
+  "static_ram": 5240,
+  "source_sha256": "4afa94fc1643b41efda3354b68777936baa05e7a4158123712b67db3e262f6df",
+  "bank1_left": 5472,
+  "control_interrupt_reaches_bank2": [],
+  "g_ext_watchdog": 536874568
+ },
+ "fivems": {
+  "sha256": "d9fb92690a29cbd4b1fb2599d1e8c9f595ea49c4f0af615919d751a9aa770357",
+  "additions": [
+   "WATCHDOG",
+   "COUNTER",
+   "REFLEX",
+   "RECORDER",
+   "SYNC",
+   "DEADTIME",
+   "TORQUE",
+   "SUPERVISOR"
+  ],
+  "program": 297960,
+  "fast_memory": 32584,
+  "fast_memory_left": 184,
+  "static_ram": 5240,
+  "source_sha256": "ad168a45ac827e0f138ea202c34f09c38efbf92e5824ed008e5e138ef6d0e9fa",
+  "bank1_left": 3648,
+  "control_interrupt_reaches_bank2": [],
+  "g_ext_watchdog": 536874568
+ },
+ "patches": {
+  "0001-watchdog.patch": {
+   "added": 378,
+   "removed": 12
+  },
+  "0002-counter.patch": {
+   "added": 46,
+   "removed": 0
+  },
+  "0003-reflex.patch": {
+   "added": 164,
+   "removed": 0
+  },
+  "0004-recorder.patch": {
+   "added": 229,
+   "removed": 1
+  },
+  "0005-sync.patch": {
+   "added": 246,
+   "removed": 2
+  },
+  "0006-deadtime.patch": {
+   "added": 73,
+   "removed": 3
+  },
+  "0007-torque.patch": {
+   "added": 148,
+   "removed": 0
+  },
+  "0008-supervisor.patch": {
+   "added": 278,
+   "removed": 0
+  }
+ }
+}

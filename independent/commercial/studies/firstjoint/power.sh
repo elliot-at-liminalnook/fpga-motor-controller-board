@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# How often would the narrow prediction notice a planted error, over joints of the published spread? AT_ONCE workers (default 3), about a minute at a time.
+cd "$(dirname "$0")/../.." || exit 2
+one() { for _ in $(seq 60); do bin/light python3 -B -m studies.firstjoint.power work; r=$?; [ $r = 3 ] || return $r; done; }
+for _ in $(seq "${AT_ONCE:-3}"); do one & done; wait
+bin/light python3 -B -m studies.firstjoint.power spread

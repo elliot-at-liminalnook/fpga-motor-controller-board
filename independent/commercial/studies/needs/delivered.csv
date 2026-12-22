@@ -1,0 +1,229 @@
+id,name,unit,system,value,evidence,source,meets_project,meets_derived
+A01,Finger current error near zero,mA,stock,10.96,executed,evidence/moteus/current.json,no,yes
+A01,Finger current error near zero,mA,settings,10.96,executed,evidence/moteus/current.json,no,yes
+A01,Finger current error near zero,mA,patched,,unknown,,unknown,unknown
+A01,Finger current error near zero,mA,supervisor,10.96,executed,evidence/moteus/current.json,no,yes
+A01,Finger current error near zero,mA,certified,,unknown,,unknown,unknown
+A01,Finger current error near zero,mA,reve,1.558,simulated,bench/baseline.json,yes,yes
+A02,Heavy current error near zero,mA,stock,61.3,executed,evidence/moteus/current.json,no,yes
+A02,Heavy current error near zero,mA,settings,61.3,executed,evidence/moteus/current.json,no,yes
+A02,Heavy current error near zero,mA,patched,,unknown,,unknown,unknown
+A02,Heavy current error near zero,mA,supervisor,61.3,executed,evidence/moteus/current.json,no,yes
+A02,Heavy current error near zero,mA,certified,374,documented,@docs/independent-commercial/MARKET.md,no,no
+A02,Heavy current error near zero,mA,reve,21.13,simulated,bench/baseline.json,no,yes
+A03,Current gain error,% of reading,stock,,unknown,,unknown,unknown
+A03,Current gain error,% of reading,settings,,unknown,,unknown,unknown
+A03,Current gain error,% of reading,patched,,unknown,,unknown,unknown
+A03,Current gain error,% of reading,supervisor,,unknown,,unknown,unknown
+A03,Current gain error,% of reading,certified,,unknown,,unknown,unknown
+A03,Current gain error,% of reading,reve,,unknown,,unknown,unknown
+A04,"Finger current noise, 0-100 Hz",mA RMS,stock,0.951 to 5.59,executed,evidence/moteus/current.json,unknown,unknown
+A04,"Finger current noise, 0-100 Hz",mA RMS,settings,0.951 to 5.59,executed,evidence/moteus/current.json,unknown,unknown
+A04,"Finger current noise, 0-100 Hz",mA RMS,patched,,unknown,,unknown,unknown
+A04,"Finger current noise, 0-100 Hz",mA RMS,supervisor,0.951 to 5.59,executed,evidence/moteus/current.json,unknown,unknown
+A04,"Finger current noise, 0-100 Hz",mA RMS,certified,,unknown,,unknown,unknown
+A04,"Finger current noise, 0-100 Hz",mA RMS,reve,0.0645 to 3.486,simulated,bench/baseline.json,unknown,unknown
+A05,"Heavy current noise, 0-100 Hz",mA RMS,stock,33.3,executed,evidence/moteus/current.json,no,yes
+A05,"Heavy current noise, 0-100 Hz",mA RMS,settings,33.3,executed,evidence/moteus/current.json,no,yes
+A05,"Heavy current noise, 0-100 Hz",mA RMS,patched,,unknown,,unknown,unknown
+A05,"Heavy current noise, 0-100 Hz",mA RMS,supervisor,33.3,executed,evidence/moteus/current.json,no,yes
+A05,"Heavy current noise, 0-100 Hz",mA RMS,certified,,unknown,,unknown,unknown
+A05,"Heavy current noise, 0-100 Hz",mA RMS,reve,21.49,simulated,bench/baseline.json,no,yes
+A06,Finger smallest repeatable change,mA,stock,5/50,executed,evidence/moteus/increments_c1.json,no,unknown
+A06,Finger smallest repeatable change,mA,settings,5/50,executed,evidence/moteus/increments_c1.json,no,unknown
+A06,Finger smallest repeatable change,mA,patched,,unknown,,unknown,unknown
+A06,Finger smallest repeatable change,mA,supervisor,5/50,executed,evidence/moteus/increments_c1.json,no,unknown
+A06,Finger smallest repeatable change,mA,certified,,unknown,,unknown,unknown
+A06,Finger smallest repeatable change,mA,reve,5/never,simulated,^docs/rev-e/INCREMENTS.md,no,unknown
+A07,Heavy smallest repeatable change,mA,stock,50,executed,evidence/moteus/increments_x1.json,yes,yes
+A07,Heavy smallest repeatable change,mA,settings,50,executed,evidence/moteus/increments_x1.json,yes,yes
+A07,Heavy smallest repeatable change,mA,patched,,unknown,,unknown,unknown
+A07,Heavy smallest repeatable change,mA,supervisor,50,executed,evidence/moteus/increments_x1.json,yes,yes
+A07,Heavy smallest repeatable change,mA,certified,,unknown,,unknown,unknown
+A07,Heavy smallest repeatable change,mA,reve,50,simulated,^docs/rev-e/INCREMENTS.md,yes,yes
+A08,Error of a small change; 29 of 30 right signs,%,stock,,unknown,,unknown,unknown
+A08,Error of a small change; 29 of 30 right signs,%,settings,,unknown,,unknown,unknown
+A08,Error of a small change; 29 of 30 right signs,%,patched,,unknown,,unknown,unknown
+A08,Error of a small change; 29 of 30 right signs,%,supervisor,,unknown,,unknown,unknown
+A08,Error of a small change; 29 of 30 right signs,%,certified,,unknown,,unknown,unknown
+A08,Error of a small change; 29 of 30 right signs,%,reve,,unknown,,unknown,unknown
+A09,Current loop update,kHz,stock,15,documented,adapters/moteus/README.md,no,no
+A09,Current loop update,kHz,settings,15,documented,adapters/moteus/README.md,no,no
+A09,Current loop update,kHz,patched,15,documented,adapters/moteus/README.md,no,no
+A09,Current loop update,kHz,supervisor,15,documented,adapters/moteus/README.md,no,no
+A09,Current loop update,kHz,certified,50,documented,@docs/independent-commercial/MARKET.md,yes,yes
+A09,Current loop update,kHz,reve,20,simulated,^docs/rev-e/REGULATION.md,yes,yes
+A10,Current sample to new duty,us,stock,33.4,calculated,emulator/README.md,yes,yes
+A10,Current sample to new duty,us,settings,33.4,calculated,emulator/README.md,yes,yes
+A10,Current sample to new duty,us,patched,,unknown,,unknown,unknown
+A10,Current sample to new duty,us,supervisor,33.4,calculated,emulator/README.md,yes,yes
+A10,Current sample to new duty,us,certified,,unknown,,unknown,unknown
+A10,Current sample to new duty,us,reve,50,simulated,^docs/rev-e/EVALUATION.md,yes,yes
+A11,Update timing jitter,us,stock,,unknown,,unknown,unknown
+A11,Update timing jitter,us,settings,,unknown,,unknown,unknown
+A11,Update timing jitter,us,patched,,unknown,,unknown,unknown
+A11,Update timing jitter,us,supervisor,,unknown,,unknown,unknown
+A11,Update timing jitter,us,certified,,unknown,,unknown,unknown
+A11,Update timing jitter,us,reve,,unknown,,unknown,unknown
+A12,Current loop bandwidth,Hz,stock,652,executed,evidence/moteus/bandwidth.json,no,no
+A12,Current loop bandwidth,Hz,settings,1292,executed,evidence/moteus/bandwidth.json,yes,yes
+A12,Current loop bandwidth,Hz,patched,,unknown,,unknown,unknown
+A12,Current loop bandwidth,Hz,supervisor,1292,executed,evidence/moteus/bandwidth.json,yes,yes
+A12,Current loop bandwidth,Hz,certified,,unknown,,unknown,unknown
+A12,Current loop bandwidth,Hz,reve,1038,simulated,^docs/rev-e/LOOP.md,yes,yes
+A13,Phase margin,deg,stock,86.5,executed,evidence/moteus/bandwidth.json,yes,yes
+A13,Phase margin,deg,settings,72.1,executed,evidence/moteus/bandwidth.json,yes,yes
+A13,Phase margin,deg,patched,,unknown,,unknown,unknown
+A13,Phase margin,deg,supervisor,72.1,executed,evidence/moteus/bandwidth.json,yes,yes
+A13,Phase margin,deg,certified,,unknown,,unknown,unknown
+A13,Phase margin,deg,reve,66.28,simulated,^reve/evidence/returns-checks.csv,yes,yes
+A14,Current step overshoot,%,stock,,unknown,,unknown,unknown
+A14,Current step overshoot,%,settings,,unknown,,unknown,unknown
+A14,Current step overshoot,%,patched,,unknown,,unknown,unknown
+A14,Current step overshoot,%,supervisor,,unknown,,unknown,unknown
+A14,Current step overshoot,%,certified,,unknown,,unknown,unknown
+A14,Current step overshoot,%,reve,10.4,simulated,^docs/rev-e/LOOP.md,yes,yes
+A15,Local stiffness loop,kHz,stock,15,documented,adapters/moteus/README.md,yes,yes
+A15,Local stiffness loop,kHz,settings,15,documented,adapters/moteus/README.md,yes,yes
+A15,Local stiffness loop,kHz,patched,15,documented,adapters/moteus/README.md,yes,yes
+A15,Local stiffness loop,kHz,supervisor,15,documented,adapters/moteus/README.md,yes,yes
+A15,Local stiffness loop,kHz,certified,25,documented,@docs/independent-commercial/MARKET.md,yes,yes
+A15,Local stiffness loop,kHz,reve,2,simulated,^docs/rev-e/EVALUATION.md,yes,yes
+A16,Output torque bandwidth,Hz,stock,,unknown,,unknown,unknown
+A16,Output torque bandwidth,Hz,settings,,unknown,,unknown,unknown
+A16,Output torque bandwidth,Hz,patched,,unknown,,unknown,unknown
+A16,Output torque bandwidth,Hz,supervisor,,unknown,,unknown,unknown
+A16,Output torque bandwidth,Hz,certified,,unknown,,unknown,unknown
+A16,Output torque bandwidth,Hz,reve,,unknown,,unknown,unknown
+A17,Disturbance to first corrective duty,ms,stock,,unknown,,unknown,unknown
+A17,Disturbance to first corrective duty,ms,settings,,unknown,,unknown,unknown
+A17,Disturbance to first corrective duty,ms,patched,,unknown,,unknown,unknown
+A17,Disturbance to first corrective duty,ms,supervisor,,unknown,,unknown,unknown
+A17,Disturbance to first corrective duty,ms,certified,,unknown,,unknown,unknown
+A17,Disturbance to first corrective duty,ms,reve,,unknown,,unknown,unknown
+A18,Command and state rate per joint,kHz,stock,1,simulated,studies/fleet/fleet.json,yes,yes
+A18,Command and state rate per joint,kHz,settings,1,simulated,studies/fleet/fleet.json,yes,yes
+A18,Command and state rate per joint,kHz,patched,1,simulated,studies/fleet/fleet.json,yes,yes
+A18,Command and state rate per joint,kHz,supervisor,1,simulated,studies/fleet/fleet.json,yes,yes
+A18,Command and state rate per joint,kHz,certified,,unknown,,unknown,unknown
+A18,Command and state rate per joint,kHz,reve,1,simulated,^docs/rev-c/FLEET.md,yes,yes
+A19,Timing spread between joints,us,stock,453,executed,emulator/README.md,no,no
+A19,Timing spread between joints,us,settings,453,executed,emulator/README.md,no,no
+A19,Timing spread between joints,us,patched,43.5,executed,studies/needs/patched.jsonl,no,yes
+A19,Timing spread between joints,us,supervisor,453,executed,emulator/README.md,no,no
+A19,Timing spread between joints,us,certified,,unknown,,unknown,unknown
+A19,Timing spread between joints,us,reve,4.109,simulated,^docs/rev-c/SYNCHRONY.md,yes,yes
+A20,Command bytes per joint,bytes,stock,,unknown,,unknown,unknown
+A20,Command bytes per joint,bytes,settings,,unknown,,unknown,unknown
+A20,Command bytes per joint,bytes,patched,,unknown,,unknown,unknown
+A20,Command bytes per joint,bytes,supervisor,,unknown,,unknown,unknown
+A20,Command bytes per joint,bytes,certified,,unknown,,unknown,unknown
+A20,Command bytes per joint,bytes,reve,,unknown,,unknown,unknown
+A21,Delivery deadline in the cycle,us,stock,,unknown,,unknown,unknown
+A21,Delivery deadline in the cycle,us,settings,,unknown,,unknown,unknown
+A21,Delivery deadline in the cycle,us,patched,,unknown,,unknown,unknown
+A21,Delivery deadline in the cycle,us,supervisor,,unknown,,unknown,unknown
+A21,Delivery deadline in the cycle,us,certified,,unknown,,unknown,unknown
+A21,Delivery deadline in the cycle,us,reve,,unknown,,unknown,unknown
+A22,Periods tested without a timing miss,periods,stock,,unknown,,unknown,unknown
+A22,Periods tested without a timing miss,periods,settings,,unknown,,unknown,unknown
+A22,Periods tested without a timing miss,periods,patched,,unknown,,unknown,unknown
+A22,Periods tested without a timing miss,periods,supervisor,,unknown,,unknown,unknown
+A22,Periods tested without a timing miss,periods,certified,,unknown,,unknown,unknown
+A22,Periods tested without a timing miss,periods,reve,,unknown,,unknown,unknown
+A23,Fault record length,ms,stock,0,documented,~docs/reference/configuration.md,no,no
+A23,Fault record length,ms,settings,0,documented,~docs/reference/configuration.md,no,no
+A23,Fault record length,ms,patched,100,executed,studies/needs/patched.jsonl,yes,no
+A23,Fault record length,ms,supervisor,0,documented,~docs/reference/configuration.md,no,no
+A23,Fault record length,ms,certified,,unknown,,unknown,unknown
+A23,Fault record length,ms,reve,100,simulated,^docs/rev-c/RECORDER.md,yes,no
+A24,Optional fast record length,ms,stock,,unknown,,unknown,unknown
+A24,Optional fast record length,ms,settings,,unknown,,unknown,unknown
+A24,Optional fast record length,ms,patched,,unknown,,unknown,unknown
+A24,Optional fast record length,ms,supervisor,,unknown,,unknown,unknown
+A24,Optional fast record length,ms,certified,,unknown,,unknown,unknown
+A24,Optional fast record length,ms,reve,,unknown,,unknown,unknown
+A25,"Spare logic, memory, arithmetic and clock",%,stock,6.7,calculated,firmware/results/size.json,no,unknown
+A25,"Spare logic, memory, arithmetic and clock",%,settings,6.7,calculated,firmware/results/size.json,no,unknown
+A25,"Spare logic, memory, arithmetic and clock",%,patched,0.8,calculated,firmware/results/size.json,no,unknown
+A25,"Spare logic, memory, arithmetic and clock",%,supervisor,6.7,calculated,firmware/results/size.json,no,unknown
+A25,"Spare logic, memory, arithmetic and clock",%,certified,,unknown,,unknown,unknown
+A25,"Spare logic, memory, arithmetic and clock",%,reve,,unknown,,unknown,unknown
+A26,Heavy peak current,A,stock,,unknown,,unknown,unknown
+A26,Heavy peak current,A,settings,,unknown,,unknown,unknown
+A26,Heavy peak current,A,patched,,unknown,,unknown,unknown
+A26,Heavy peak current,A,supervisor,,unknown,,unknown,unknown
+A26,Heavy peak current,A,certified,,unknown,,unknown,unknown
+A26,Heavy peak current,A,reve,,unknown,,unknown,unknown
+A27,Heavy holding current,A,stock,,unknown,,unknown,unknown
+A27,Heavy holding current,A,settings,,unknown,,unknown,unknown
+A27,Heavy holding current,A,patched,,unknown,,unknown,unknown
+A27,Heavy holding current,A,supervisor,,unknown,,unknown,unknown
+A27,Heavy holding current,A,certified,,unknown,,unknown,unknown
+A27,Heavy holding current,A,reve,,unknown,,unknown,unknown
+A28,"Heavy burst, short",s,stock,0.1,simulated,^reve/evidence/reduction-detail.csv,no,no
+A28,"Heavy burst, short",s,settings,0.1,simulated,^reve/evidence/reduction-detail.csv,no,no
+A28,"Heavy burst, short",s,patched,0.1,simulated,^reve/evidence/reduction-detail.csv,no,no
+A28,"Heavy burst, short",s,supervisor,0.1,simulated,^reve/evidence/reduction-detail.csv,no,no
+A28,"Heavy burst, short",s,certified,1,documented,@docs/independent-commercial/MARKET.md,yes,yes
+A28,"Heavy burst, short",s,reve,,unknown,,unknown,unknown
+A29,"Heavy burst, long",s,stock,0.1,simulated,^reve/evidence/reduction-detail.csv,no,no
+A29,"Heavy burst, long",s,settings,0.1,simulated,^reve/evidence/reduction-detail.csv,no,no
+A29,"Heavy burst, long",s,patched,0.1,simulated,^reve/evidence/reduction-detail.csv,no,no
+A29,"Heavy burst, long",s,supervisor,0.1,simulated,^reve/evidence/reduction-detail.csv,no,no
+A29,"Heavy burst, long",s,certified,1,documented,@docs/independent-commercial/MARKET.md,no,yes
+A29,"Heavy burst, long",s,reve,,unknown,,unknown,unknown
+A30,Heavy joint speed,rad/s,stock,17.43,simulated,^docs/rev-e/REDUCTION.md,yes,yes
+A30,Heavy joint speed,rad/s,settings,17.43,simulated,^docs/rev-e/REDUCTION.md,yes,yes
+A30,Heavy joint speed,rad/s,patched,17.43,simulated,^docs/rev-e/REDUCTION.md,yes,yes
+A30,Heavy joint speed,rad/s,supervisor,17.43,simulated,^docs/rev-e/REDUCTION.md,yes,yes
+A30,Heavy joint speed,rad/s,certified,,unknown,,unknown,unknown
+A30,Heavy joint speed,rad/s,reve,,unknown,,unknown,unknown
+A31,"Heavy joint speed, challenge",rad/s,stock,17.43,simulated,^docs/rev-e/REDUCTION.md,no,yes
+A31,"Heavy joint speed, challenge",rad/s,settings,17.43,simulated,^docs/rev-e/REDUCTION.md,no,yes
+A31,"Heavy joint speed, challenge",rad/s,patched,17.43,simulated,^docs/rev-e/REDUCTION.md,no,yes
+A31,"Heavy joint speed, challenge",rad/s,supervisor,17.43,simulated,^docs/rev-e/REDUCTION.md,no,yes
+A31,"Heavy joint speed, challenge",rad/s,certified,,unknown,,unknown,unknown
+A31,"Heavy joint speed, challenge",rad/s,reve,,unknown,,unknown,unknown
+A32,"Fingertip torque sine, 50 Hz",mN.m,stock,,unknown,,unknown,unknown
+A32,"Fingertip torque sine, 50 Hz",mN.m,settings,,unknown,,unknown,unknown
+A32,"Fingertip torque sine, 50 Hz",mN.m,patched,,unknown,,unknown,unknown
+A32,"Fingertip torque sine, 50 Hz",mN.m,supervisor,,unknown,,unknown,unknown
+A32,"Fingertip torque sine, 50 Hz",mN.m,certified,,unknown,,unknown,unknown
+A32,"Fingertip torque sine, 50 Hz",mN.m,reve,,unknown,,unknown,unknown
+A33,Brushed finger current peak,A,stock,,unknown,,unknown,unknown
+A33,Brushed finger current peak,A,settings,,unknown,,unknown,unknown
+A33,Brushed finger current peak,A,patched,,unknown,,unknown,unknown
+A33,Brushed finger current peak,A,supervisor,,unknown,,unknown,unknown
+A33,Brushed finger current peak,A,certified,,unknown,,unknown,unknown
+A33,Brushed finger current peak,A,reve,,unknown,,unknown,unknown
+A34,"Task retention, average",%,stock,,unknown,,unknown,unknown
+A34,"Task retention, average",%,settings,,unknown,,unknown,unknown
+A34,"Task retention, average",%,patched,,unknown,,unknown,unknown
+A34,"Task retention, average",%,supervisor,,unknown,,unknown,unknown
+A34,"Task retention, average",%,certified,,unknown,,unknown,unknown
+A34,"Task retention, average",%,reve,,unknown,,unknown,unknown
+A35,"Task retention, each family",%,stock,,unknown,,unknown,unknown
+A35,"Task retention, each family",%,settings,,unknown,,unknown,unknown
+A35,"Task retention, each family",%,patched,,unknown,,unknown,unknown
+A35,"Task retention, each family",%,supervisor,,unknown,,unknown,unknown
+A35,"Task retention, each family",%,certified,,unknown,,unknown,unknown
+A35,"Task retention, each family",%,reve,,unknown,,unknown,unknown
+N01,"Torque gone after a drive fault, noticing it included",ms,stock,never,executed,emulator/README.md,unknown,no
+N01,"Torque gone after a drive fault, noticing it included",ms,settings,never,executed,emulator/README.md,unknown,no
+N01,"Torque gone after a drive fault, noticing it included",ms,patched,never,executed,studies/needs/patched.jsonl,unknown,no
+N01,"Torque gone after a drive fault, noticing it included",ms,supervisor,0.044 after detection,calculated,architecture/supervisor.json,unknown,unknown
+N01,"Torque gone after a drive fault, noticing it included",ms,certified,6.3 after detection,documented,architecture/supervisor.json,unknown,unknown
+N01,"Torque gone after a drive fault, noticing it included",ms,reve,,unknown,,unknown,unknown
+N02,"Voltage clamp acting, full 12-cell pack",us,stock,1267,calculated,^docs/rev-e/INTERLOCK.md,unknown,no
+N02,"Voltage clamp acting, full 12-cell pack",us,settings,1267,calculated,^docs/rev-e/INTERLOCK.md,unknown,no
+N02,"Voltage clamp acting, full 12-cell pack",us,patched,1267,calculated,^docs/rev-e/INTERLOCK.md,unknown,no
+N02,"Voltage clamp acting, full 12-cell pack",us,supervisor,5,calculated,@docs/independent-commercial/ARCHITECTURE.md,unknown,yes
+N02,"Voltage clamp acting, full 12-cell pack",us,certified,,unknown,,unknown,unknown
+N02,"Voltage clamp acting, full 12-cell pack",us,reve,,unknown,,unknown,unknown
+N03,Joint reacts to lost commands,ms,stock,101,executed,emulator/README.md,unknown,no
+N03,Joint reacts to lost commands,ms,settings,20,documented,~docs/protocol/registers.md,unknown,yes
+N03,Joint reacts to lost commands,ms,patched,20.03,executed,studies/needs/patched.jsonl,unknown,yes
+N03,Joint reacts to lost commands,ms,supervisor,20,documented,~docs/protocol/registers.md,unknown,yes
+N03,Joint reacts to lost commands,ms,certified,,unknown,,unknown,unknown
+N03,Joint reacts to lost commands,ms,reve,5,simulated,^docs/rev-c/COMMANDS.md,unknown,yes

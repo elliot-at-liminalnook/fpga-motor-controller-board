@@ -1,0 +1,13 @@
+what,value,label,source,read_utc
+STM32G474CEU6 (every moteus board),0 in stock; 52 weeks,distributor page,docs/independent-commercial/topics/SUPPLY.md section 4 (DigiKey),2026-12-21
+STM32G473CEU6 (same 48 pins),0 in stock; 52 weeks; GBP 7.49 each and 4.91 at 100,distributor page,DigiKey UK product 10326718,2026-12-22
+STM32G473CEU6 pinout,UFQFPN48 pins identical to STM32G474CEU6,documented by vendor,ST DS12712 Rev 5 p. 48 Figure 6 against DS12288 Rev 6 p. 49 Figure 5,2026-12-22
+STM32G473 difference,no HRTIM timer,maker's forum,community.st.com moderator answer 2026-11-05,2026-12-22
+moteus use of HRTIM,none found by text search of fw/,read from the files,vendor/moteus/fw at the pinned commit,2026-12-22
+STM32F405RGT6 (VESC6_OPEN_HARDWARE),37996 in stock; maker's lead 52 weeks; GBP 10.28 each and 6.87 at 100,distributor page,DigiKey UK,2026-12-22
+STM32F405RGT6,1920 in stock; USD 5.20 at 100,distributor page,JLCPCB parts page,2026-12-22
+VESC6_OPEN_HARDWARE,commit 1a11171; MIT; KiCad + Gerbers + parts and placement lists; 10-60 V; 70 A claimed,documented by designer,https://github.com/craigg96/VESC6_OPEN_HARDWARE README and LICENSE,2026-12-22
+VESC6_OPEN_HARDWARE price,USD 84 each at 100; all 43 part types in stock,estimate,docs/independent-commercial/topics/BUILDOPEN.md,2026-12-21
+moteus pull requests by outsiders,13 merged (robots included); 22 closed unmerged or open,read from the site,GitHub search API,2026-12-22
+mjbots names,written permission needed to sell hardware named moteus or mjbots; true 'compatible with' statements allowed,documented by vendor,https://mjbots.com/trademark-policy,2026-12-22
+open hardware definition,no limit on field of use; business use must be allowed,documented,https://www.oshwa.org/definition/,2026-12-21

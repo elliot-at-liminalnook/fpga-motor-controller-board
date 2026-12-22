@@ -1,0 +1,50 @@
+{
+  "_about": "Inputs to plan.py. Prices are USD [low, likely, high]. Hours are a first-timer's hands-on hours. Hours and chances are OUR JUDGMENT. No purchase is authorised.",
+  "hour_usd": 45, "hour_source": "docs/rev-c/force/affordable/PROTOCOL.md at pin A",
+  "kit": {
+    "drive": {"what": "Open drive that reports full-precision current, such as moteus-n1", "usd": [139, 149, 175], "hours": 2, "src": "docs/rev-e/COMMERCIAL.md at pin B, n1 149 and x1 175"},
+    "link": {"what": "USB to CAN FD adapter", "usd": [39, 39, 120], "hours": 1, "src": "market/market.csv mjcanfd-usb-1x"},
+    "supply": {"what": "Bench supply with adjustable current limit, 0-30 V, 5 A", "usd": [50, 80, 150], "hours": 0.5, "src": "estimate"},
+    "meter": {"what": "Multimeter with a temperature probe", "usd": [20, 35, 60], "hours": 0, "src": "estimate"},
+    "stop": {"what": "Cut-off switch, 5 A fuse and holder, ready-made power lead, insulation", "usd": [30, 50, 80], "hours": 1.5, "src": "estimate"},
+    "stream": {"what": "Fast serial adapter for the drive's own every-step data stream", "usd": [10, 25, 50], "hours": 4, "src": "estimate. Stream: moteus fw/bldc_servo.cc:1110-1170"},
+    "solder": {"what": "Soldering iron with a wide tip, flux, practice boards and wire", "usd": [40, 80, 150], "hours": 5, "src": "estimate. Needed for motor wires: moteus docs/guides/electrical-setup.md"},
+    "energy": {"what": "Series diode, 2.2 mF capacitor rated 50 V or more, discharge resistor", "usd": [15, 30, 60], "hours": 2, "src": "estimate"},
+    "finger": {"what": "Small low-friction motor, direct drive or low gear ratio, with rotor magnet", "usd": [35, 70, 140], "hours": 5, "src": "architecture/prices.csv motor_F, a project estimate with no named part"},
+    "rig": {"what": "Clamp, 35 mm lever, padded stops, clear guard, eye protection", "usd": [25, 45, 90], "hours": 3, "src": "estimate"},
+    "scope": {"what": "Four-channel oscilloscope, 1 million readings a second, and a current sensor", "usd": [200, 380, 700], "hours": 4, "src": "estimate. Speed: docs/independent-commercial/topics/MINCUSTOM.md"},
+    "cell": {"what": "Two small load cells, amplifiers read 1,000 times a second or more, small processor board", "usd": [55, 90, 160], "hours": 4, "src": "architecture/prices.csv Teensy 4.1 31.50 and bridge amplifier 6-30, cells are an estimate"},
+    "weights": {"what": "Two weights near 100 g and 200 g, true to 0.1 g", "usd": [15, 30, 60], "hours": 0.5, "src": "estimate"},
+    "wheel": {"what": "Small flywheel", "usd": [10, 20, 40], "hours": 1, "src": "estimate"},
+    "debugger": {"what": "Debug probe, cable and a transistor to pull the reset pin", "usd": [20, 45, 90], "hours": 4, "src": "estimate. Pin: docs/independent-commercial/VETO.md"},
+    "actuator": {"what": "Geared arm motor without its own electronics, 5-7 N.m class", "usd": [90, 220, 330], "hours": 6, "src": "architecture/prices.csv motor_A, a project estimate with no named part"},
+    "arm": {"what": "Bench clamp, 0.3 m arm, end stops, larger guard, 1 kg weight, 20 kg load cell", "usd": [50, 100, 190], "hours": 5, "src": "estimate"}
+  },
+  "drive_c1": {"what": "moteus-c1, the drive whose unknown current noise decides our finger studies", "usd": [69, 69, 69], "hours": 2, "src": "architecture/prices.csv c1, list price for one. In no set: the noise test may be run on it first, instead of on the n1"},
+  "sets": {
+    "bare": ["drive", "link", "supply", "meter", "stop"],
+    "moving": ["drive", "link", "supply", "meter", "stop", "solder", "energy", "finger", "rig"],
+    "geared": ["drive", "link", "supply", "meter", "stop", "solder", "energy", "actuator", "arm"]
+  },
+  "tests": {
+    "noise": {"set": "bare", "kit": ["stream"], "hours": 3, "after": []},
+    "latency": {"set": "moving", "kit": ["scope"], "hours": 6, "after": []},
+    "touch": {"set": "moving", "kit": ["cell", "weights"], "hours": 12, "after": ["noise"], "why_after": "The dose is a multiple of the error found in noise"},
+    "cut": {"set": "moving", "kit": ["scope", "wheel"], "hours": 5, "after": []},
+    "freeze": {"set": "moving", "kit": ["scope", "debugger"], "hours": 5, "after": ["cut"], "why_after": "Never halt a driving processor before the supply cut is known to work"},
+    "steps": {"set": "moving", "kit": ["cell", "weights"], "hours": 4, "after": ["noise"], "use": "Explains a failed touch test"},
+    "friction": {"set": "geared", "kit": [], "hours": 3, "after": ["noise"], "use": "Helps choose a gear"},
+    "torque": {"set": "geared", "kit": ["cell"], "hours": 4, "after": [], "use": "Helps choose a motor"},
+    "heat": {"set": "geared", "kit": [], "hours": 6, "after": [], "use": "Helps choose a drive size and cooling"}
+  },
+  "_chances": "Our judgment of the chance that a bought drive is good on each question. [chance, power.json entry, size, good case, bad case, reason]",
+  "chances": {
+    "noise.noise": [0.5, "noise", "10", "good: 0.6 converter steps", "bad: 0.36 A per phase", "The maker's test code suggests more noise than quiet electronics would have"],
+    "latency.fast": [0.7, "latency", "12", "good: 0.1% late", "bad: 1.8 s stall once a minute", "Median delay looks easy. An hour with no stall over 20 ms on an ordinary computer is less sure"],
+    "latency.reaction": [0.7, "latency, from a touch", "200", "good: always in time", "bad: 20% too slow", "Simulated drive delay is 0.15-0.63 ms, but the force sensor is unproven"],
+    "touch.works": [0.5, "touch", "40", "good: 95% succeed", "bad: 50% succeed", "Unknown"],
+    "touch.insensitive": [0.5, "touch, worse on purpose", "40", "no effect", "clear effect, 15 mN", "Unknown"],
+    "cut.stops": [0.2, "cut", "6", "good: 12 W load", "bad: 6 W load", "The capacitor formula already predicts more than 15 ms below about 8.4 W"],
+    "freeze.frozen": [0.8, "freeze", "10", "good: 20 us", "bad: keeps driving", "VETO.md traced the reset path on paper"]
+  }
+}

@@ -1,0 +1,35 @@
+| Joint, mean torque | Straight line | Our model, dry friction off | Our model | Same, numbers from an earlier day |
+|---|---:|---:|---:|---:|
+| Hip, sideways, 8 N·m | 5.9 | 2.1 | **1.8** (1.2–2.8) | 1.9 |
+| Hip, forward, 12 N·m | 8.4 | 3.0 | **2.8** (1.4–8.7) | 3.7 |
+| Knee, 29 N·m | 14.0 | 4.1 | **2.9** (2.2–3.5) | 3.0 |
+| UR5 joint | Average current only | Maker's own model | Our model, friction off | Our model | Spread between repeat runs |
+|---|---:|---:|---:|---:|---:|
+| Base | 6.7 | 2.6 | 6.3 | **2.4** | 0.5 |
+| Shoulder | 19.6 | 7.2 | 8.8 | **4.2** | 0.6 |
+| Elbow | 9.0 | 5.4 | 7.9 | **2.6** | 0.4 |
+| First wrist | 2.8 | 1.7 | 4.9 | **1.1** | 0.3 |
+| UR5 joint | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---:|---:|---:|---:|---:|---:|
+| Measured rise over 66 min, K | 3.6 | 4.1 | 3.3 | 6.5 | 7.7 | 8.1 |
+| Miss at the end, winding heat only | -2.3 | -2.6 | -2.8 | -4.9 | -9.6 | -10.2 |
+| Miss at the end, constant heat added | -2.3 | -2.4 | -2.4 | -4.0 | -4.9 | -5.6 |
+C1 | joint model beats the straight line by at least a factor of two in mean torque error, on every joint | 35 of 36 | 34 of 36
+C2 | median peak-torque miss at most 10 %, the peak limit of openstack/SPEC.md G2, on every joint | 33 of 36 | 32 of 36
+C3 | the model with friction beats the same model without it, on every joint | 35 of 36 | 34 of 36
+C4 | fitted drive law: gain within 5 % of the recorded kp, on every joint | 35 of 36 | None
+C5 | the 'harmonic' library friction is no worse than the fitted friction, on every joint | 0 of 36 | 4 of 36
+C6 | moving the development walk's numbers to a later day costs at most 25 % more error than a fresh fit, on every joint | None | 29 of 36
+own HAA {'T': 7.706, 'law': 1.817, 'law5': 1.762, 'rms': 2.388, 'p95': 4.369, 'none': 2.11, 'library': 2.489, 'line': 5.875, 'mean': 6.837, 'still': 1.855, 'still_line': 5.857, 'moving': 1.744, 'peak': 1.026, 'miss': 0.05, 'miss90': 0.122, 'drive': 0.696, 'drive_rec': 2.883, 'angle': 1.465, 'twist': 6.048, 'share': 0.404, 'inertia': 2.61, 'dry': 1.539, 'drag': 1.033} alike 2.13 bias over 25 A [-0.49, -1.54, 0.62, 0.68, 1.23, 2.54, 0.37, 0.47, 3.53]
+own HFE {'T': 12.073, 'law': 2.77, 'law5': 2.655, 'rms': 3.438, 'p95': 6.32, 'none': 3.003, 'library': 3.164, 'line': 8.393, 'mean': 11.163, 'still': 2.2, 'still_line': 5.52, 'moving': 3.028, 'peak': 1.048, 'miss': 0.092, 'miss90': 0.185, 'drive': 1.009, 'drive_rec': 8.05, 'angle': 2.22, 'twist': 11.256, 'share': 0.313, 'inertia': 3.943, 'dry': 2.223, 'drag': 2.151} alike 2.53 bias over 25 A [0.23, 0.68, 0.05, 0.55, -9.12, 1.74, -0.43, -0.45, 3.48, 1.64, -0.04, 0.09]
+own KFE {'T': 28.644, 'law': 2.865, 'law5': 2.687, 'rms': 4.14, 'p95': 8.802, 'none': 4.057, 'library': 3.6, 'line': 14.047, 'mean': 25.097, 'still': 1.634, 'still_line': 7.772, 'moving': 3.52, 'peak': 1.041, 'miss': 0.043, 'miss90': 0.095, 'drive': 1.973, 'drive_rec': 10.653, 'angle': 2.318, 'twist': 25.981, 'share': 0.339, 'inertia': 7.044, 'dry': 4.127, 'drag': 2.635} alike 2.32 bias over 25 A [1.14, 0.91, 1.1, 0.7, 1.71, 3.68, 1.71, -0.08, 1.97, 2.34, 1.01, 0.6]
+moved HAA {'T': 8.125, 'law': 1.783, 'law5': 1.708, 'rms': 2.327, 'p95': 4.42, 'none': 2.042, 'library': 2.561, 'line': 5.694, 'mean': 6.591, 'still': 1.699, 'still_line': 5.164, 'moving': 1.827, 'peak': 1.041, 'miss': 0.055, 'miss90': 0.124, 'drive': 0.717, 'drive_rec': 2.99, 'angle': 1.402, 'twist': 6.384, 'share': 0.309, 'inertia': 2.685, 'dry': 1.713, 'drag': 0.737} alike nan bias over 25 A [-0.95, -1.56, 0.67, 0.57, 0.29, 6.38, 0.32, 0.08, 1.03]
+moved HFE {'T': 13.12, 'law': 3.871, 'law5': 3.771, 'rms': 4.732, 'p95': 8.497, 'none': 4.03, 'library': 4.258, 'line': 9.052, 'mean': 11.954, 'still': 2.68, 'still_line': 5.512, 'moving': 4.182, 'peak': 1.057, 'miss': 0.14, 'miss90': 0.242, 'drive': 1.013, 'drive_rec': 8.735, 'angle': 4.668, 'twist': 11.693, 'share': 0.208, 'inertia': 4.006, 'dry': 2.114, 'drag': 1.937} alike nan bias over 25 A [-0.66, -1.45, -2.03, 3.35, -3.97, 2.02, 1.82, 4.39, 1.23, 0.89, -1.09, 3.14]
+moved KFE {'T': 30.932, 'law': 3.251, 'law5': 3.048, 'rms': 4.495, 'p95': 9.383, 'none': 4.605, 'library': 3.877, 'line': 15.2, 'mean': 26.474, 'still': 2.057, 'still_line': 8.102, 'moving': 3.62, 'peak': 1.039, 'miss': 0.042, 'miss90': 0.094, 'drive': 1.925, 'drive_rec': 11.162, 'angle': 5.888, 'twist': 27.704, 'share': 0.238, 'inertia': 7.207, 'dry': 4.328, 'drag': 2.248} alike nan bias over 25 A [1.73, 1.04, 0.63, 1.33, 1.62, 3.44, 1.26, 0.19, 1.29, 4.09, 0.18, 1.05]
+later day / fresh fit 0.93–2.09 1.15
+law HAA ['3.55–3.89', '-0.43–0.59', '0.70–2.07', '0.00–0.09', '0.91–2.53', '0.14–0.17', '0.00–1.76', '-0.02–0.39']
+law HFE ['3.38–3.88', '-0.47–1.61', '0.28–1.90', '0.03–0.11', '0.91–1.59', '0.13–0.19', '1.55–3.06', '-0.36–0.27']
+law KFE ['2.95–3.18', '-1.24–1.08', '0.00–1.15', '0.10–0.13', '0.85–1.72', '0.14–0.16', '1.15–2.52', '-0.20–0.16']
+drive HAA ['1.00–1.03', '5.10–5.33', '-0.17–0.23', '4.00–4.00', '0.00–0.00']
+drive HFE ['0.96–1.04', '5.28–5.61', '-0.16–0.19', '4.00–4.00', '0.00–1.00']
+drive KFE ['0.94–0.99', '4.97–5.32', '-1.45–2.35', '4.00–5.00', '0.00–0.00']

@@ -1,0 +1,331 @@
+[
+ {
+  "joint": "finger",
+  "chain": "Everest NET STO",
+  "total_ms": 5.06,
+  "source": "https://drives.novantamotion.com/eve-net/safe-torque-off-sto",
+  "status": "page says certification pending",
+  "left_for_detection_ms": {
+   "1 deg": -0.71,
+   "double KE from rated speed": -4.47,
+   "35 N, 5 N/mm contact": 5.18,
+   "35 N, rigid contact": -3.76
+  },
+  "speed_from_rest": 9.782553775099148,
+  "excess_deg_from_rest": 1.371914325448927,
+  "speed_from_rated": 11.775570200328493,
+  "KE_J": 0.034666013385716114
+ },
+ {
+  "joint": "finger",
+  "chain": "Capitan NET STO",
+  "total_ms": 5.359999999999999,
+  "source": "https://drives.novantamotion.com/cap-net/safe-torque-off-sto",
+  "status": "page records STO certification approval",
+  "left_for_detection_ms": {
+   "1 deg": -1.01,
+   "double KE from rated speed": -4.77,
+   "35 N, 5 N/mm contact": 4.88,
+   "35 N, rigid contact": -4.06
+  },
+  "speed_from_rest": 10.382553775099082,
+  "excess_deg_from_rest": 1.5452550363246973,
+  "speed_from_rated": 12.375570200328427,
+  "KE_J": 0.03828868444581425
+ },
+ {
+  "joint": "finger",
+  "chain": "Everest XCR STO",
+  "total_ms": 6.56,
+  "source": "https://drives.novantamotion.com/eve-xcr/safe-torque-off-sto",
+  "status": "SIL3/PLe, TUV per Novanta news",
+  "left_for_detection_ms": {
+   "1 deg": -2.21,
+   "double KE from rated speed": -5.97,
+   "35 N, 5 N/mm contact": 3.68,
+   "35 N, rigid contact": -5.26
+  },
+  "speed_from_rest": 12.782553775098817,
+  "excess_deg_from_rest": 2.3417502829513155,
+  "speed_from_rated": 14.775570200328163,
+  "KE_J": 0.054579368686206414
+ },
+ {
+  "joint": "finger",
+  "chain": "Synapticon Circulo SMM, fast input to STO",
+  "total_ms": 7.26,
+  "source": "https://doc.synapticon.com/circulo_safe_motion/technical_specs/circulo_safety_specs.html",
+  "status": "SIL3/PLe",
+  "left_for_detection_ms": {
+   "1 deg": -2.91,
+   "double KE from rated speed": -6.67,
+   "35 N, 5 N/mm contact": 2.98,
+   "35 N, rigid contact": -5.96
+  },
+  "speed_from_rest": 14.182553775098663,
+  "excess_deg_from_rest": 2.882575896902567,
+  "speed_from_rated": 16.175570200328085,
+  "KE_J": 0.06541226782643549
+ },
+ {
+  "joint": "finger",
+  "chain": "Synapticon Node Safety STO/SBC",
+  "total_ms": 10.26,
+  "source": "https://doc.synapticon.com/node/hw/node_safety/node_safety_specs.html",
+  "status": "SIL3/PLe",
+  "left_for_detection_ms": {
+   "1 deg": -5.91,
+   "double KE from rated speed": -9.67,
+   "35 N, 5 N/mm contact": -0.02,
+   "35 N, rigid contact": -8.96
+  },
+  "speed_from_rest": 20.18255377509986,
+  "excess_deg_from_rest": 5.8363831092888985,
+  "speed_from_rated": 22.17557020033009,
+  "KE_J": 0.12293897842744196
+ },
+ {
+  "joint": "finger",
+  "chain": "Denali Safe NET functions",
+  "total_ms": 25.26,
+  "source": "https://drives.novantamotion.com/den-safe-net/product-description",
+  "status": "certification pending",
+  "left_for_detection_ms": {
+   "1 deg": -20.91,
+   "double KE from rated speed": -24.67,
+   "35 N, 5 N/mm contact": -15.02,
+   "35 N, rigid contact": -23.96
+  },
+  "speed_from_rest": 50.18655377509373,
+  "excess_deg_from_rest": 36.0810305951929,
+  "speed_from_rated": 52.17957020032219,
+  "KE_J": 0.6806768865725878
+ },
+ {
+  "joint": "finger",
+  "chain": "PNOZ s4 relay (20 max) + Everest XCR",
+  "total_ms": 26.56,
+  "source": "Pilz 1001742-EN-05 PDF p.9",
+  "status": "relay PL e",
+  "left_for_detection_ms": {
+   "1 deg": -22.21,
+   "double KE from rated speed": -25.97,
+   "35 N, 5 N/mm contact": -16.32,
+   "35 N, rigid contact": -25.26
+  },
+  "speed_from_rest": 52.78655377509229,
+  "excess_deg_from_rest": 39.91613046710167,
+  "speed_from_rated": 54.77957020032075,
+  "KE_J": 0.7502003278329673
+ },
+ {
+  "joint": "arm",
+  "chain": "Everest NET STO",
+  "total_ms": 4.93,
+  "source": "https://drives.novantamotion.com/eve-net/safe-torque-off-sto",
+  "status": "page says certification pending",
+  "left_for_detection_ms": {
+   "1 deg": 5.84,
+   "double KE from rated speed": 1.95
+  },
+  "speed_from_rest": 1.4807564525862762,
+  "excess_deg_from_rest": 0.20673347413193047,
+  "speed_from_rated": 6.479436648711437,
+  "KE_J": 1.0495774821166226
+ },
+ {
+  "joint": "arm",
+  "chain": "Capitan NET STO",
+  "total_ms": 5.2299999999999995,
+  "source": "https://drives.novantamotion.com/cap-net/safe-torque-off-sto",
+  "status": "page records STO certification approval",
+  "left_for_detection_ms": {
+   "1 deg": 5.54,
+   "double KE from rated speed": 1.65
+  },
+  "speed_from_rest": 1.5719564525862675,
+  "excess_deg_from_rest": 0.23297483433674823,
+  "speed_from_rated": 6.570636648711395,
+  "KE_J": 1.079331649234733
+ },
+ {
+  "joint": "arm",
+  "chain": "Everest XCR STO",
+  "total_ms": 6.43,
+  "source": "https://drives.novantamotion.com/eve-xcr/safe-torque-off-sto",
+  "status": "SIL3/PLe, TUV per Novanta news",
+  "left_for_detection_ms": {
+   "1 deg": 4.34,
+   "double KE from rated speed": 0.45
+  },
+  "speed_from_rest": 1.9367564525862326,
+  "excess_deg_from_rest": 0.35361640043079656,
+  "speed_from_rated": 6.935436648711227,
+  "KE_J": 1.2025070377071705
+ },
+ {
+  "joint": "arm",
+  "chain": "Synapticon Circulo SMM, fast input to STO",
+  "total_ms": 7.13,
+  "source": "https://doc.synapticon.com/circulo_safe_motion/technical_specs/circulo_safety_specs.html",
+  "status": "SIL3/PLe",
+  "left_for_detection_ms": {
+   "1 deg": 3.64,
+   "double KE from rated speed": -0.25
+  },
+  "speed_from_rest": 2.1495564525862667,
+  "excess_deg_from_rest": 0.4355735621053559,
+  "speed_from_rated": 7.148236648711129,
+  "KE_J": 1.2774321796494228
+ },
+ {
+  "joint": "arm",
+  "chain": "Synapticon Node Safety STO/SBC",
+  "total_ms": 10.13,
+  "source": "https://doc.synapticon.com/node/hw/node_safety/node_safety_specs.html",
+  "status": "SIL3/PLe",
+  "left_for_detection_ms": {
+   "1 deg": 0.64,
+   "double KE from rated speed": -3.25
+  },
+  "speed_from_rest": 3.0615564525865127,
+  "excess_deg_from_rest": 0.8834879799051081,
+  "speed_from_rated": 8.06023664871071,
+  "KE_J": 1.6241853708304814
+ },
+ {
+  "joint": "arm",
+  "chain": "Denali Safe NET functions",
+  "total_ms": 25.130000000000003,
+  "source": "https://drives.novantamotion.com/den-safe-net/product-description",
+  "status": "certification pending",
+  "left_for_detection_ms": {
+   "1 deg": -14.36,
+   "double KE from rated speed": -18.25
+  },
+  "speed_from_rest": 7.622164452585097,
+  "excess_deg_from_rest": 5.475352295828269,
+  "speed_from_rated": 12.620844648708609,
+  "KE_J": 3.9821429911709183
+ },
+ {
+  "joint": "arm",
+  "chain": "PNOZ s4 relay (20 max) + Everest XCR",
+  "total_ms": 26.430000000000003,
+  "source": "Pilz 1001742-EN-05 PDF p.9",
+  "status": "relay PL e",
+  "left_for_detection_ms": {
+   "1 deg": -15.66,
+   "double KE from rated speed": -19.55
+  },
+  "speed_from_rest": 8.017364452584916,
+  "excess_deg_from_rest": 6.057826289015748,
+  "speed_from_rated": 13.016044648708426,
+  "KE_J": 4.235435457429282
+ },
+ {
+  "joint": "leg",
+  "chain": "Everest NET STO",
+  "total_ms": 4.84,
+  "source": "https://drives.novantamotion.com/eve-net/safe-torque-off-sto",
+  "status": "page says certification pending",
+  "left_for_detection_ms": {
+   "1 deg": 6.37,
+   "double KE from rated speed": 13.03
+  },
+  "speed_from_rest": 1.3447891044144609,
+  "excess_deg_from_rest": 0.18617187015324047,
+  "speed_from_rated": 13.3439851082065,
+  "KE_J": 17.806193856803684
+ },
+ {
+  "joint": "leg",
+  "chain": "Capitan NET STO",
+  "total_ms": 5.14,
+  "source": "https://drives.novantamotion.com/cap-net/safe-torque-off-sto",
+  "status": "page records STO certification approval",
+  "left_for_detection_ms": {
+   "1 deg": 6.07,
+   "double KE from rated speed": 12.73
+  },
+  "speed_from_rest": 1.4277523044144644,
+  "excess_deg_from_rest": 0.2098460068608771,
+  "speed_from_rated": 13.426948308206503,
+  "KE_J": 18.028294087124948
+ },
+ {
+  "joint": "leg",
+  "chain": "Everest XCR STO",
+  "total_ms": 6.34,
+  "source": "https://drives.novantamotion.com/eve-xcr/safe-torque-off-sto",
+  "status": "SIL3/PLe, TUV per Novanta news",
+  "left_for_detection_ms": {
+   "1 deg": 4.87,
+   "double KE from rated speed": 11.53
+  },
+  "speed_from_rest": 1.7618323044144788,
+  "excess_deg_from_rest": 0.3195149901263672,
+  "speed_from_rated": 13.761028308206518,
+  "KE_J": 18.936590009926114
+ },
+ {
+  "joint": "leg",
+  "chain": "Synapticon Circulo SMM, fast input to STO",
+  "total_ms": 7.04,
+  "source": "https://doc.synapticon.com/circulo_safe_motion/technical_specs/circulo_safety_specs.html",
+  "status": "SIL3/PLe",
+  "left_for_detection_ms": {
+   "1 deg": 4.17,
+   "double KE from rated speed": 10.83
+  },
+  "speed_from_rest": 1.9567123044144872,
+  "excess_deg_from_rest": 0.39409607513383765,
+  "speed_from_rated": 13.955908308206526,
+  "KE_J": 19.476737670706793
+ },
+ {
+  "joint": "leg",
+  "chain": "Synapticon Node Safety STO/SBC",
+  "total_ms": 10.040000000000001,
+  "source": "https://doc.synapticon.com/node/hw/node_safety/node_safety_specs.html",
+  "status": "SIL3/PLe",
+  "left_for_detection_ms": {
+   "1 deg": 1.17,
+   "double KE from rated speed": 7.83
+  },
+  "speed_from_rest": 2.791912304414523,
+  "excess_deg_from_rest": 0.8022581514356826,
+  "speed_from_rated": 14.791108308206562,
+  "KE_J": 21.87768849850972
+ },
+ {
+  "joint": "leg",
+  "chain": "Denali Safe NET functions",
+  "total_ms": 25.04,
+  "source": "https://drives.novantamotion.com/den-safe-net/product-description",
+  "status": "certification pending",
+  "left_for_detection_ms": {
+   "1 deg": -13.83,
+   "double KE from rated speed": -7.17
+  },
+  "speed_from_rest": 6.9684691044147025,
+  "excess_deg_from_rest": 4.997271637903386,
+  "speed_from_rated": 18.967665108197274,
+  "KE_J": 35.97723196567243
+ },
+ {
+  "joint": "leg",
+  "chain": "PNOZ s4 relay (20 max) + Everest XCR",
+  "total_ms": 26.34,
+  "source": "Pilz 1001742-EN-05 PDF p.9",
+  "status": "relay PL e",
+  "left_for_detection_ms": {
+   "1 deg": -15.13,
+   "double KE from rated speed": -8.47
+  },
+  "speed_from_rest": 7.330389104414718,
+  "excess_deg_from_rest": 5.529814122086153,
+  "speed_from_rated": 19.329585108196135,
+  "KE_J": 37.36328604549978
+ }
+]

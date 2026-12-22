@@ -1,0 +1,233 @@
+{
+ "command": "python3 -B studies/watchdog/study.py words",
+ "data": [
+  {
+   "kind": "save",
+   "board": "moteus-c1",
+   "case": "stopped",
+   "extra": "",
+   "aux_errors": [
+    0,
+    0
+   ],
+   "cache_helps": false,
+   "erase_ms": 0.001,
+   "first_save_resets": 0,
+   "resets": [],
+   "still_answers": true,
+   "mode": 0,
+   "fault": 0,
+   "gate_low_events": 0,
+   "feed_gap_us": 134.717647,
+   "main_gap_ms": 43.244194,
+   "stalls": 356,
+   "stalled_ms": 16.180894,
+   "longest_stall_ms": 0.071153,
+   "first_stall": [
+    "_ZN6moteus16BldcServoControlINS_9BldcServo4ImplEE13ISR_DoStoppedERKNS_6SinCosE+0x44",
+    "0804aaec",
+    14
+   ],
+   "writes_with_data_cache_on": 0,
+   "pages": [
+    520192,
+    522240
+   ],
+   "program_unchanged": true,
+   "kp": "6.5",
+   "timeout": "0.65",
+   "firmware": "first layout",
+   "pwm_hz": 15000
+  },
+  {
+   "kind": "save",
+   "board": "moteus-c1",
+   "case": "holding",
+   "extra": "",
+   "aux_errors": [
+    0,
+    0
+   ],
+   "cache_helps": false,
+   "erase_ms": 0.001,
+   "first_save_resets": 0,
+   "resets": [],
+   "still_answers": true,
+   "mode": 1,
+   "fault": 37,
+   "gate_low_events": 1,
+   "feed_gap_us": 128.835294,
+   "main_gap_ms": 43.646565,
+   "stalls": 356,
+   "stalled_ms": 15.743624,
+   "longest_stall_ms": 0.071906,
+   "first_stall": [
+    "_ZN6moteus16BldcServoControlINS_9BldcServo4ImplEE13ISR_DoControlERKNS_6SinCosEPNS_20BldcServoCommandDataE+0xaa",
+    "0804aaf8",
+    14
+   ],
+   "writes_with_data_cache_on": 0,
+   "pages": [
+    520192,
+    522240
+   ],
+   "program_unchanged": true,
+   "kp": "6.5",
+   "timeout": "0.65",
+   "firmware": "first layout",
+   "pwm_hz": 15000
+  },
+  {
+   "kind": "save",
+   "board": "moteus-c1",
+   "case": "stopped",
+   "extra": "",
+   "aux_errors": [
+    0,
+    0
+   ],
+   "cache_helps": false,
+   "erase_ms": 0.001,
+   "first_save_resets": 0,
+   "resets": [],
+   "still_answers": true,
+   "mode": 0,
+   "fault": 0,
+   "gate_low_events": 0,
+   "feed_gap_us": 104.929412,
+   "main_gap_ms": 49.289065,
+   "stalls": 356,
+   "stalled_ms": 21.527341,
+   "longest_stall_ms": 0.071529,
+   "first_stall": [
+    "_ZN6moteus16BldcServoControlINS_9BldcServo4ImplEE13ISR_DoStoppedERKNS_6SinCosE+0x44",
+    "0804aaec",
+    14
+   ],
+   "writes_with_data_cache_on": 0,
+   "pages": [
+    520192,
+    522240
+   ],
+   "program_unchanged": true,
+   "kp": "6.5",
+   "timeout": "0.65",
+   "firmware": "first layout",
+   "pwm_hz": 30000
+  },
+  {
+   "kind": "save",
+   "board": "moteus-c1",
+   "case": "holding",
+   "extra": "",
+   "aux_errors": [
+    0,
+    0
+   ],
+   "cache_helps": false,
+   "erase_ms": 0.001,
+   "first_save_resets": 0,
+   "resets": [],
+   "still_answers": true,
+   "mode": 1,
+   "fault": 37,
+   "gate_low_events": 1,
+   "feed_gap_us": 104.835294,
+   "main_gap_ms": 49.8591,
+   "stalls": 356,
+   "stalled_ms": 21.724329,
+   "longest_stall_ms": 0.071906,
+   "first_stall": [
+    "_ZN6moteus16BldcServoControlINS_9BldcServo4ImplEE13ISR_DoControlERKNS_6SinCosEPNS_20BldcServoCommandDataE+0xaa",
+    "0804aaf8",
+    14
+   ],
+   "writes_with_data_cache_on": 0,
+   "pages": [
+    520192,
+    522240
+   ],
+   "program_unchanged": true,
+   "kp": "6.5",
+   "timeout": "0.65",
+   "firmware": "first layout",
+   "pwm_hz": 30000
+  },
+  {
+   "kind": "save",
+   "board": "moteus-c1",
+   "case": "stopped",
+   "extra": "",
+   "aux_errors": [
+    0,
+    0
+   ],
+   "cache_helps": false,
+   "erase_ms": 0.001,
+   "first_save_resets": 0,
+   "resets": [],
+   "still_answers": true,
+   "mode": 0,
+   "fault": 0,
+   "gate_low_events": 0,
+   "feed_gap_us": 109.176471,
+   "main_gap_ms": 44.069147,
+   "stalls": 356,
+   "stalled_ms": 22.639153,
+   "longest_stall_ms": 0.071812,
+   "first_stall": [
+    "_ZN6moteus16BldcServoControlINS_9BldcServo4ImplEE13ISR_DoStoppedERKNS_6SinCosE+0x44",
+    "0804aaec",
+    14
+   ],
+   "writes_with_data_cache_on": 0,
+   "pages": [
+    520192,
+    522240
+   ],
+   "program_unchanged": true,
+   "kp": "6.5",
+   "timeout": "0.65",
+   "firmware": "first layout",
+   "pwm_hz": 60000
+  },
+  {
+   "kind": "save",
+   "board": "moteus-c1",
+   "case": "holding",
+   "extra": "",
+   "aux_errors": [
+    0,
+    0
+   ],
+   "cache_helps": false,
+   "erase_ms": 0.001,
+   "first_save_resets": 0,
+   "resets": [],
+   "still_answers": true,
+   "mode": 10,
+   "fault": 0,
+   "gate_low_events": 0,
+   "feed_gap_us": 115.658824,
+   "main_gap_ms": 53.680765,
+   "stalls": 356,
+   "stalled_ms": 23.174118,
+   "longest_stall_ms": 0.072188,
+   "first_stall": [
+    "_ZN6moteus16BldcServoControlINS_9BldcServo4ImplEE13ISR_DoControlERKNS_6SinCosEPNS_20BldcServoCommandDataE+0xaa",
+    "0804aaf8",
+    14
+   ],
+   "writes_with_data_cache_on": 0,
+   "pages": [
+    520192,
+    522240
+   ],
+   "program_unchanged": true,
+   "kp": "6.5",
+   "timeout": "0.65",
+   "firmware": "first layout",
+   "pwm_hz": 60000
+  }
+ ]
+}

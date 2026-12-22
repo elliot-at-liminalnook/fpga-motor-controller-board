@@ -1,0 +1,237 @@
+{
+"label": "our simulation",
+"arms": 400,
+"hours_each": 2,
+"arm_hours": 800,
+"ratio": 15,
+"limits": {
+"volts": [
+1.5,
+1.5,
+1.5
+],
+"speed_share": 0.1,
+"sum_a": 6,
+"supply_v": 8,
+"card": "sim.py"
+},
+"angle_calibration_electrical_rad_sd": 0.05,
+"card_stops_by_reason": {
+"31": 3
+},
+"card_highest": [
+[
+0.1518,
+0.601,
+0.1082
+],
+[
+8.201,
+10.6,
+9.708
+],
+[
+9.395,
+10.6,
+11.24
+],
+[
+0.043,
+0.05852,
+0.05129
+],
+[
+4.445,
+2.372,
+1.154
+],
+[
+9.0,
+9.0,
+9.0
+]
+],
+"joints_per_branch_over_ours": 1.3333333333333333,
+"fault_wire_by_hand": {
+"joint_hours": 2400,
+"stops_expected_here": 3.054321123215539,
+"per_branch_500h": {
+"3": 2.545267602679616,
+"4": 0.0907998595249697,
+"5": 0.0032391935846252193
+}
+},
+"card_stops": [
+{
+"stream": 71,
+"arm": 176,
+"at_s": 2549.232,
+"reason": 31,
+"joint": 2,
+"torque_removed": false
+},
+{
+"stream": 72,
+"arm": 36,
+"at_s": 7.441,
+"reason": 31,
+"joint": 1,
+"torque_removed": false
+},
+{
+"stream": 72,
+"arm": 167,
+"at_s": 2184.423,
+"reason": 31,
+"joint": 2,
+"torque_removed": false
+}
+],
+"one set of motors each": {
+"sets": 400,
+"stops": 3,
+"sets_with_a_stop": 3,
+"arms_with_a_stop": 3,
+"per_branch_500h": 2.5,
+"by_check": {
+"winding": 0,
+"three_currents": 0,
+"supply": 0,
+"card and jump": 3
+},
+"share_of_arms_limit_95": 0.019269229283088177,
+"range_95": [
+0.5155601024130011,
+7.306060891451936
+],
+"by_arm_upper_95": 6.423076427696058,
+"stops_expected_at_the_mark": 0.7584000000000001,
+"chance_of_this_many_at_the_mark": 0.041629207179647354,
+"highest": {
+"winding": 0.5571566834381799,
+"three_currents_a": 3.287232810252492,
+"supply_v": 5.1178425992247725
+}
+},
+"40 sets of motors each": {
+"sets": 16000,
+"stops": 120,
+"sets_with_a_stop": 120,
+"arms_with_a_stop": 3,
+"per_branch_500h": 2.5,
+"by_check": {
+"winding": 0,
+"three_currents": 0,
+"supply": 0,
+"card and jump": 120
+},
+"share_of_arms_limit_95": 0.019269229283088177,
+"highest": {
+"winding": 0.7366681267098139,
+"three_currents_a": 3.9668980881022056,
+"supply_v": 5.9132167326735265
+}
+},
+"angle 0.1": {
+"sets": 16000,
+"stops": 123,
+"sets_with_a_stop": 122,
+"arms_with_a_stop": 5,
+"per_branch_500h": 2.5625,
+"by_check": {
+"winding": 3,
+"three_currents": 0,
+"supply": 0,
+"card and jump": 120
+},
+"share_of_arms_limit_95": 0.026101799066913275,
+"highest": {
+"winding": 1.059475729099713,
+"three_currents_a": 4.143631493796255,
+"supply_v": 5.737927189153787
+}
+},
+"angle 0.15": {
+"sets": 16000,
+"stops": 582,
+"sets_with_a_stop": 359,
+"arms_with_a_stop": 184,
+"per_branch_500h": 12.125,
+"by_check": {
+"winding": 465,
+"three_currents": 0,
+"supply": 0,
+"card and jump": 120
+},
+"share_of_arms_limit_95": 0.5023596384280996,
+"highest": {
+"winding": 1.4528347393089363,
+"three_currents_a": 4.034710563781676,
+"supply_v": 5.80851161419054
+}
+},
+"angle 0.2": {
+"sets": 16000,
+"stops": 3120,
+"sets_with_a_stop": 1665,
+"arms_with_a_stop": 393,
+"per_branch_500h": 65.0,
+"by_check": {
+"winding": 3008,
+"three_currents": 0,
+"supply": 0,
+"card and jump": 120
+},
+"share_of_arms_limit_95": 0.9917586451813121,
+"highest": {
+"winding": 2.253042738286219,
+"three_currents_a": 4.079031543116971,
+"supply_v": 5.924756820225532
+}
+},
+"angle 0.3": {
+"sets": 16000,
+"stops": 12728,
+"sets_with_a_stop": 6474,
+"arms_with_a_stop": 400,
+"per_branch_500h": 265.16666666666663,
+"by_check": {
+"winding": 12664,
+"three_currents": 0,
+"supply": 0,
+"card and jump": 120
+},
+"share_of_arms_limit_95": 1.0,
+"highest": {
+"winding": 3.087708147288819,
+"three_currents_a": 4.242532972630499,
+"supply_v": 5.865755583827394
+}
+},
+"old winding limit": {
+"sets": 400,
+"stops": 741,
+"sets_with_a_stop": 372,
+"arms_with_a_stop": 372,
+"per_branch_500h": 617.5,
+"by_check": {
+"winding": 741,
+"three_currents": 0,
+"supply": 0,
+"card and jump": 3
+},
+"share_of_arms_limit_95": 0.9497957303522934,
+"range_95": [
+573.8338159182351,
+663.6079463869838
+],
+"by_arm_upper_95": 630.6439392392915,
+"stops_expected_at_the_mark": 0.7584000000000001,
+"chance_of_this_many_at_the_mark": 0.0,
+"highest": {
+"winding": 2.935163830270411,
+"three_currents_a": 3.1138785576987704,
+"supply_v": 5.4724539030216075
+}
+}
+}

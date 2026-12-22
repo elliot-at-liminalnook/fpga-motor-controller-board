@@ -1,0 +1,138 @@
+{
+"used": {
+"unit_tolerance": {
+"value": 0.12,
+"what": "resistance and no-load speed, +-12 %",
+"source": "Faulhaber Technical Information, PDF p. 29 (brushless motors)",
+"label": "documented by vendor"
+},
+"maker_r": {
+"mean": 0.02,
+"sd": 0.18,
+"worst": 0.53,
+"source": "mjbots blog 2025-04-24, moteus calibration of 5 motors on 4 boards, 4 repeats, new tools",
+"label": "published measurement"
+},
+"maker_kv": {
+"mean": 0.07,
+"sd": 0.1,
+"worst": 0.4,
+"source": "the same",
+"label": "published measurement"
+},
+"maker_l": {
+"mean": 0.07,
+"sd": 0.17,
+"worst": 0.39,
+"source": "the same",
+"label": "published measurement"
+},
+"heat": {
+"source": "Unitree Go2 motor thermal dataset, 23 sessions, 48 h, two robots, 12 joints, doi 10.5281/zenodo.24274994",
+"label": "published measurement"
+},
+"copper": {
+"value": 0.0039,
+"unit": "1/K",
+"source": "Faulhaber Technical Information, PDF p. 29: 0.004 1/K at 22 C, rounded there",
+"label": "documented by vendor"
+},
+"magnet": {
+"value": -0.00107,
+"unit": "1/K",
+"source": "EVIDENCE-MOTORS.md, Paderborn bench, one motor",
+"label": "published measurement"
+},
+"gain_moteus": {
+"value": 0.03,
+"source": "TI DRV8353 SLVSDY6A p. 14, GCSA 38.8 to 41.2 V/V",
+"label": "documented by vendor"
+},
+"drift_moteus": {
+"value": 1e-05,
+"unit": "V/K, typical, no maximum given",
+"source": "the same page, VDRIFT",
+"label": "documented by vendor"
+},
+"gain_reve": {
+"value": 0.002,
+"source": "TI INA240 electrical characteristics, gain error",
+"label": "documented by vendor",
+"page": "p. 1 and 5, SBOS662C"
+},
+"drift_reve": {
+"value": 2.5e-07,
+"unit": "V/K, maximum",
+"source": "the same table, dVOS/dT",
+"label": "documented by vendor"
+},
+"dead": {
+"value": 0.15,
+"unit": "V, sd",
+"source": "GUARD.md",
+"label": "estimate"
+},
+"angle": {
+"value": 0.05,
+"unit": "electrical rad, sd",
+"source": "ours",
+"label": "estimate"
+},
+"shunt": {
+"value": 0.01,
+"source": "ours, a usual 1 % part",
+"label": "estimate"
+},
+"board_heat": {
+"value": "0 to 50 K since the last zeroing",
+"source": "ours",
+"label": "estimate"
+},
+"volts": {
+"value": 0.01,
+"unit": "share, sd",
+"source": "ours",
+"label": "estimate"
+}
+},
+"files": {
+"docs/datasheets/drv8353.pdf": "8bb3a1d29ec9ea079d0ef452a2a0c614511f37575756b11a03646d8a82ed758c",
+"docs/datasheets/ina240.pdf": "a9f6c81d224a1a2df49c2f0843a3aad4c5a4383ad562780e4e62ae9ca5f3d3be",
+"independent/commercial/data/raw/drives/mjbots/2025-04-24-improving-motor-constant-calibration-in-moteus.html": "fcd250f8f08b07a9368bd499a636c85b42f62dbaf40b74c0d09d729d098635af",
+"independent/commercial/data/raw/falsestop/faulhaber_bldc.pdf": "5d9e893aa2a904496fe17c9ea6fd842e9a4a080691a006d43c5b7f04f5078cf4",
+"independent/commercial/data/raw/falsestop/faulhaber_bldc.txt": "01a30937d1bdb5daf13695d9f71c3712a7b1113f52f030de61f9e8645918c60f",
+"independent/commercial/data/raw/falsestop/faulhaber_tech.pdf": "98338e561eed23b8803421377465e06a1039382b4a263b0a979e5bb4fb3332a0",
+"independent/commercial/data/raw/falsestop/faulhaber_tech.txt": "c0efc26a1e364860b84640e92c3884c60aa1231244ccc7c3baf85456f901a4d2",
+"independent/commercial/data/raw/falsestop/mdh1892.pdf": "6a80600c3446ee9682cad546d51ce223d8c04ca3fa112d958add2ee2afc2637b",
+"independent/commercial/data/raw/falsestop/mdh1892.txt": "5adafd0f2c06bd5d542afd165594de51416fa222da671f9a0928d8c4dcd9148c",
+"independent/commercial/data/raw/falsestop/mdh2078.pdf": "4881fb2580a83abaca17f7e8e4cdfa1b9233a8aa99840799228351b9f0fb6b1e",
+"independent/commercial/data/raw/falsestop/mdh2078.txt": "cc76a24d0c6a3fe0db0d7df6bd03dab78da0481b86efa8e195a7896c51a408ac",
+"independent/commercial/data/raw/falsestop/odrive12944.json": "d9426df5e329c400d2445b7dd4d121e4d0e2f93c8d504153c7101619e2ba69ed",
+"independent/commercial/data/raw/falsestop/odrive5053.json": "d612aeacc885774abd9cfe4714dfb8e541ae6b5be9453df47de0c46d39835adf",
+"independent/commercial/data/raw/falsestop/york.pdf": "c6728e7a8e8724a9ec48f0d38c6d09d0c1cb69b5a57b22dc912f0fcf38c66955",
+"independent/commercial/data/raw/falsestop/york.txt": "91edc64de4dbec2c0238edff722b689e3ce06eacd27fe52d36fad57c13a84104"
+},
+"bus": [
+{
+"what": "1e-11 to 1e-7 errors per bit, Ferreira et al. 2004, as quoted by Davis and Burns, RPAforCANv2.3, p. 1",
+"label": "published measurement, second hand; we could not find the original"
+},
+{
+"what": "0.01 (laboratory) to 100 (aggressive) errors an hour; 90 % of factory errors in bursts, mean 5 us",
+"source": "es.mdu.se/pdf_publications/2078.pdf",
+"label": "published measurement, second hand"
+}
+],
+"encoder": [
+{
+"what": "SPI errors near 1 in 10 million at rest, almost every reading within 2 s of closing the loop",
+"source": "discourse.odriverobotics.com/t/5053, post 22, 2021-04-26",
+"label": "one user, not a survey"
+}
+],
+"not_found": [
+"any published rate of encoder glitches",
+"any published message-loss rate on a working robot",
+"measured spread of resistance across many drone motors of one type"
+]
+}

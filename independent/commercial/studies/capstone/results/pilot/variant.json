@@ -1,0 +1,390 @@
+{
+"label": "our simulation; vendor control code executed in moteus rows, project code in Revision E rows",
+"rows": [
+{
+"variant": "as studied",
+"drive": "ideal",
+"unit": "sele0",
+"err_rms_mm": 1.9189034044458155,
+"err_peak_mm": 2.46661235467421,
+"rest_mm": 2.042505694734924,
+"shake_mm_s": 3.886688782721288,
+"speed_m_s": 1.6385263584030718,
+"trip": "",
+"drive_fault": 0,
+"i_peak": [
+0,
+0,
+0
+],
+"vmax": 36
+},
+{
+"variant": "as studied",
+"drive": "moteus",
+"unit": "sele0",
+"err_rms_mm": 2.0025991049920724,
+"err_peak_mm": 2.6450999648423,
+"rest_mm": 2.053358632716234,
+"shake_mm_s": 3.109898271515692,
+"speed_m_s": 1.6330602965833712,
+"trip": "",
+"drive_fault": 0,
+"i_peak": [
+25.0345542,
+15.1759931,
+2.15922793
+],
+"vmax": 38.8232209
+},
+{
+"variant": "as studied",
+"drive": "ideal",
+"unit": "sele0",
+"task": "press",
+"errors_n": [
+0.43317860436754074,
+0.19742756122343152,
+0.0884745841577228
+],
+"worst_n": 0.43317860436754074,
+"ripple_n": 0.2998673286779633,
+"overshoot_n": 0.6163944461374307,
+"lost": false,
+"trip": "",
+"drive_fault": 0
+},
+{
+"variant": "as studied",
+"drive": "moteus",
+"unit": "sele0",
+"task": "press",
+"errors_n": [
+0.9450103463419808,
+0.3405571100372704,
+0.16039780231974277
+],
+"worst_n": 0.9450103463419808,
+"ripple_n": 0.27262137485483917,
+"overshoot_n": 2.8304137654375445,
+"lost": false,
+"trip": "",
+"drive_fault": 0
+},
+{
+"variant": "no friction or play",
+"drive": "ideal",
+"unit": "sele0",
+"err_rms_mm": 0.4880667589083717,
+"err_peak_mm": 0.8560864531330998,
+"rest_mm": 0.42130404778331765,
+"shake_mm_s": 0.8078194731662185,
+"speed_m_s": 1.6403631701684962,
+"trip": "",
+"drive_fault": 0,
+"i_peak": [
+0,
+0,
+0
+],
+"vmax": 36
+},
+{
+"variant": "no friction or play",
+"drive": "moteus",
+"unit": "sele0",
+"err_rms_mm": 0.45068591043324324,
+"err_peak_mm": 0.8317150914093981,
+"rest_mm": 0.4369817040787457,
+"shake_mm_s": 0.9677686810994209,
+"speed_m_s": 1.6341506158872166,
+"trip": "",
+"drive_fault": 0,
+"i_peak": [
+30.30973,
+13.1764018,
+0.776001094
+],
+"vmax": 40.9703839
+},
+{
+"variant": "no friction or play",
+"drive": "ideal",
+"unit": "sele0",
+"task": "press",
+"errors_n": [
+0.7192006077749138,
+0.19686327332762943,
+0.33894659666877214
+],
+"worst_n": 0.7192006077749138,
+"ripple_n": 0.08246179092225762,
+"overshoot_n": 0.988937223419601,
+"lost": false,
+"trip": "position",
+"drive_fault": 1
+},
+{
+"variant": "no friction or play",
+"drive": "moteus",
+"unit": "sele0",
+"task": "press",
+"errors_n": [
+0.7261397575233435,
+0.6888470999358205,
+0.22905642555887962
+],
+"worst_n": 0.7261397575233435,
+"ripple_n": 0.03682934732546963,
+"overshoot_n": 1.4627269514332468,
+"lost": false,
+"trip": "",
+"drive_fault": 0
+},
+{
+"variant": "all gears 1,614 N.m/rad",
+"drive": "ideal",
+"unit": "sele0",
+"err_rms_mm": 6.01620417534491,
+"err_peak_mm": 10.153262501776032,
+"rest_mm": 6.581582337767194,
+"shake_mm_s": 25.969691393531235,
+"speed_m_s": 1.6449854584202628,
+"trip": "",
+"drive_fault": 0,
+"i_peak": [
+0,
+0,
+0
+],
+"vmax": 36
+},
+{
+"variant": "all gears 1,614 N.m/rad",
+"drive": "moteus",
+"unit": "sele0",
+"err_rms_mm": 6.0998082997933505,
+"err_peak_mm": 10.207095000186804,
+"rest_mm": 6.5844545374446115,
+"shake_mm_s": 23.54010020476631,
+"speed_m_s": 1.6365529817554654,
+"trip": "",
+"drive_fault": 0,
+"i_peak": [
+25.8501628,
+15.6239987,
+2.20292772
+],
+"vmax": 38.7024715
+},
+{
+"variant": "all gears 1,614 N.m/rad",
+"drive": "ideal",
+"unit": "sele0",
+"task": "press",
+"errors_n": [
+0.006428367489572651,
+-0.167397295630348,
+-0.05493749870339126
+],
+"worst_n": 0.167397295630348,
+"ripple_n": 0.2011458173528151,
+"overshoot_n": 1.0317860933488348,
+"lost": false,
+"trip": "",
+"drive_fault": 0
+},
+{
+"variant": "all gears 1,614 N.m/rad",
+"drive": "moteus",
+"unit": "sele0",
+"task": "press",
+"errors_n": [
+1.036237243590195,
+-0.21026707265475508,
+0.26858983378192214
+],
+"worst_n": 1.036237243590195,
+"ripple_n": 0.3601502808715365,
+"overshoot_n": 2.267812590247015,
+"lost": false,
+"trip": "",
+"drive_fault": 0
+},
+{
+"variant": "host 250 Hz",
+"drive": "ideal",
+"unit": "sele0",
+"err_rms_mm": 1.9177063088678983,
+"err_peak_mm": 2.4886192328386034,
+"rest_mm": 2.0518448576933523,
+"shake_mm_s": 3.8840638570341373,
+"speed_m_s": 1.6357452073987058,
+"trip": "",
+"drive_fault": 0,
+"i_peak": [
+0,
+0,
+0
+],
+"vmax": 36
+},
+{
+"variant": "host 250 Hz",
+"drive": "moteus",
+"unit": "sele0",
+"err_rms_mm": 2.0008348974193364,
+"err_peak_mm": 2.6552020694846177,
+"rest_mm": 2.046455734030007,
+"shake_mm_s": 2.4119834167751493,
+"speed_m_s": 1.6286623311673192,
+"trip": "",
+"drive_fault": 0,
+"i_peak": [
+25.678429,
+15.1734175,
+2.18561438
+],
+"vmax": 38.8047196
+},
+{
+"variant": "host 250 Hz",
+"drive": "ideal",
+"unit": "sele0",
+"task": "press",
+"errors_n": [
+0.38841296229234956,
+0.21234219429613432,
+0.07448929909176982
+],
+"worst_n": 0.38841296229234956,
+"ripple_n": 0.2975854469135999,
+"overshoot_n": 0.8832950771058137,
+"lost": false,
+"trip": "",
+"drive_fault": 0
+},
+{
+"variant": "host 250 Hz",
+"drive": "moteus",
+"unit": "sele0",
+"task": "press",
+"errors_n": [
+1.0461025691600074,
+0.3211535086166002,
+0.1694009487517203
+],
+"worst_n": 1.0461025691600074,
+"ripple_n": 0.3862183042604406,
+"overshoot_n": 2.869544804716366,
+"lost": false,
+"trip": "",
+"drive_fault": 0
+},
+{
+"variant": "host 1000 Hz, PCIe card",
+"drive": "ideal",
+"unit": "sele0",
+"err_rms_mm": 1.9188589160223524,
+"err_peak_mm": 2.4732904272694727,
+"rest_mm": 2.046850004415219,
+"shake_mm_s": 3.895912077359794,
+"speed_m_s": 1.6372731480130798,
+"trip": "",
+"drive_fault": 0,
+"i_peak": [
+0,
+0,
+0
+],
+"vmax": 36
+},
+{
+"variant": "host 1000 Hz, PCIe card",
+"drive": "moteus",
+"unit": "sele0",
+"err_rms_mm": 2.008900823205724,
+"err_peak_mm": 2.6372889917200704,
+"rest_mm": 2.0656687079889036,
+"shake_mm_s": 2.4998211172733114,
+"speed_m_s": 1.6309924602663093,
+"trip": "",
+"drive_fault": 0,
+"i_peak": [
+25.1873383,
+15.1832954,
+2.14986778
+],
+"vmax": 38.8090497
+},
+{
+"variant": "host 1000 Hz, PCIe card",
+"drive": "ideal",
+"unit": "sele0",
+"task": "press",
+"errors_n": [
+0.4378717867244202,
+0.19455949851414545,
+0.11739877187354075
+],
+"worst_n": 0.4378717867244202,
+"ripple_n": 0.30620416276428797,
+"overshoot_n": 0.5317682791430798,
+"lost": false,
+"trip": "",
+"drive_fault": 0
+},
+{
+"variant": "host 1000 Hz, PCIe card",
+"drive": "moteus",
+"unit": "sele0",
+"task": "press",
+"errors_n": [
+0.8507211818168035,
+0.3109187860997764,
+0.2187312462918456
+],
+"worst_n": 0.8507211818168035,
+"ripple_n": 0.21714639069425273,
+"overshoot_n": 2.8619694449627637,
+"lost": false,
+"trip": "",
+"drive_fault": 0
+},
+{
+"variant": "transistor charge included",
+"drive": "moteus",
+"unit": "sele0",
+"err_rms_mm": 2.011890546409624,
+"err_peak_mm": 2.673576130578199,
+"rest_mm": 2.067694076420038,
+"shake_mm_s": 2.5968619772951778,
+"speed_m_s": 1.6329252478055596,
+"trip": "",
+"drive_fault": 0,
+"i_peak": [
+25.0427901,
+15.0820827,
+2.16175207
+],
+"vmax": 38.1307666
+},
+{
+"variant": "transistor charge included",
+"drive": "moteus",
+"unit": "sele0",
+"task": "press",
+"errors_n": [
+0.8195738294114765,
+0.33128409722215935,
+0.13649366909735772
+],
+"worst_n": 0.8195738294114765,
+"ripple_n": 0.25114864610982324,
+"overshoot_n": 2.9776851356383958,
+"lost": false,
+"trip": "",
+"drive_fault": 0
+}
+]
+}

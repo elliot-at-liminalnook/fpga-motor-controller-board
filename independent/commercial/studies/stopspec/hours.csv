@@ -1,0 +1,16 @@
+board,block,design_low,design_likely,design_high,bringup_low,bringup_likely,bringup_high,test_low,test_likely,test_high
+logic,24 V and 5 V and 3.3 V rails with crowbar and power watcher,10,18,40,4,8,20,4,8,16
+logic,processor bus chips and debug plug,8,14,30,6,10,25,3,5,10
+logic,alive timer run latch two delays and stop button loop,8,14,30,3,6,14,6,12,24
+logic,four reset leads with readback,5,9,20,2,5,12,5,10,22
+logic,four health receivers and stop wires,6,10,22,2,5,12,5,10,22
+logic,four brake drives,10,18,40,4,8,20,8,14,30
+logic,four output angle inputs,4,8,18,3,6,14,3,6,14
+logic,layout review and order,20,35,80,4,6,12,0,0,0
+logic,program: rules limits start test log,30,60,140,10,20,50,20,40,90
+logic,cables and plugs,4,8,18,3,6,12,3,6,12
+logic,fault box that breaks each wire on purpose,10,20,45,5,10,20,15,30,70
+branch,fuse switch driver and precharge,14,25,60,6,12,30,10,22,50
+branch,clamp with its own check,10,18,40,4,8,20,6,14,35
+branch,contactor loop and battery side,6,10,24,3,6,14,4,8,18
+branch,high-current layout heat and order,14,26,60,3,5,12,4,8,20

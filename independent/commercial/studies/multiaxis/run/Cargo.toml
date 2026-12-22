@@ -1,0 +1,18 @@
+# Runs our timing program in the moteus maker's Cortex-M4 emulator. The library is the vendor's source, untouched.
+[package]
+name = "multiaxis_run"
+version = "0.0.0"
+edition = "2021"
+license = "Apache-2.0"
+publish = false
+[lib]
+name = "moteus_emulator"
+path = "../../../vendor/moteus/fw/emulator/src/lib.rs"
+[[bin]]
+name = "multiaxis_run"
+path = "src/main.rs"
+[dependencies]
+moteus = { path = "../../../vendor/moteus/lib/rust/moteus", default-features = false }
+zmu_cortex_m = { path = "../../../vendor/moteus/fw/emulator/zmu_cortex_m", default-features = false, features = ["armv7em", "has-dsp-ext", "has-fp", "vfp-register-bank-d16", "fpv4-sp-d16"] }
+[profile.release]
+opt-level = 3

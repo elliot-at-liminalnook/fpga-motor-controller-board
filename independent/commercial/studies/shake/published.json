@@ -1,0 +1,122 @@
+{
+ "label": "the shares this study published on 2026-12-22 07:52 UTC, kept so that a test can replay the old rules",
+ "main": {
+  "finger": {
+   "best_with_hindsight": {
+    "stock": 0.72158,
+    "sense": 0.27153,
+    "fork": 0.00643,
+    "custom": 0.00046
+   },
+   "lowest_average": "stock",
+   "average_loss": {
+    "stock": 13900.122996953944,
+    "sense": 14505.133460058873,
+    "fork": 51665.306583214,
+    "custom": 107893.9805266486
+   },
+   "stock_beats": {
+    "sense": 0.72843,
+    "fork": 0.98423,
+    "custom": 0.99675
+   },
+   "regret_of_lowest_average": 1875.9880256110641,
+   "right_share": 0.72158
+  },
+  "arm": {
+   "best_with_hindsight": {
+    "stock": 0.94204,
+    "sense": 0.0,
+    "fork": 0.05635,
+    "custom": 0.00161
+   },
+   "lowest_average": "stock",
+   "average_loss": {
+    "stock": 56960.374751643336,
+    "sense": 60825.956096853035,
+    "fork": 102408.75752276773,
+    "custom": 165562.55744791427
+   },
+   "stock_beats": {
+    "sense": 1.0,
+    "fork": 0.94232,
+    "custom": 0.97991
+   },
+   "regret_of_lowest_average": 2115.7936019000886,
+   "right_share": 0.94204
+  },
+  "leg": {
+   "best_with_hindsight": {
+    "stock": 0.97414,
+    "sense": 0.0,
+    "fork": 0.02518,
+    "custom": 0.00068
+   },
+   "lowest_average": "stock",
+   "average_loss": {
+    "stock": 76411.09749778765,
+    "sense": 80285.13681546052,
+    "fork": 125490.34918716563,
+    "custom": 188933.045665485
+   },
+   "stock_beats": {
+    "sense": 1.0,
+    "fork": 0.97427,
+    "custom": 0.99146
+   },
+   "regret_of_lowest_average": 941.3316578062545,
+   "right_share": 0.97414
+  },
+  "robot": {
+   "best_with_hindsight": {
+    "stock": 0.67092,
+    "sense": 0.24954,
+    "fork": 0.07821999999999998,
+    "custom": 0.0013200000000000002
+   },
+   "lowest_average": [
+    "stock",
+    "stock",
+    "stock"
+   ],
+   "average_loss": {
+    "stock": 110214.73330419736,
+    "sense": 112867.07134051001,
+    "fork": 177614.08932224708,
+    "custom": 258182.8254022586
+   },
+   "stock_beats": {
+    "sense": 0.80589,
+    "fork": 0.94325,
+    "custom": 0.98079
+   },
+   "regret_of_lowest_average": 5103.370605649731,
+   "right_share": 0.67092
+  }
+ },
+ "own_reasons": {
+  "free_time_no_hurry": {
+   "share": {
+    "stock": 0.29391,
+    "sense": 0.4056,
+    "fork": 0.21783,
+    "custom": 0.08265999999999998
+   },
+   "lowest_average": [
+    "fork",
+    "fork",
+    "fork"
+   ],
+   "average_loss": {
+    "stock": 78906.87276483959,
+    "sense": 77216.16403269446,
+    "fork": 74488.6710358324,
+    "custom": 83898.11607570219
+   }
+  },
+  "openness_weight_needed": {
+   "fork": 399402.89645676536,
+   "custom": 591870.9450384909
+  }
+ }
+}

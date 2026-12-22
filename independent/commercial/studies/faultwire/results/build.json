@@ -1,0 +1,101 @@
+{
+ "command": "python3 -B studies/faultwire/build.py",
+ "watchdog": {
+  "sha256": "8215e02c628a260f25ffe07a1721d51bd9a9b78081acdcec6b19bc3591c1947b",
+  "program": 288536,
+  "fast_memory": 30768,
+  "fast_memory_left": 2000,
+  "compiled": [
+   "bldc_servo",
+   "board_debug",
+   "error",
+   "moteus",
+   "moteus_controller",
+   "moteus_hw"
+  ],
+  "patches": [
+   "watchdog/0001-watchdog.patch 7a39d876cfb4"
+  ],
+  "g_ext_watchdog": 536874480,
+  "bank1_left": 11376,
+  "control_interrupt_reaches_bank2": []
+ },
+ "wire": {
+  "sha256": "12f36e4e4a349fae9b3850961ba9c9903d6292d2217c8c1afd54d407397c69eb",
+  "program": 289592,
+  "fast_memory": 30864,
+  "fast_memory_left": 1904,
+  "compiled": [
+   "bldc_servo",
+   "board_debug",
+   "error",
+   "moteus",
+   "moteus_controller",
+   "moteus_hw"
+  ],
+  "patches": [
+   "watchdog/0001-watchdog.patch 7a39d876cfb4",
+   "faultwire/0002-health-wire.patch ffdda472c14a",
+   "faultwire/0003-stop-input.patch 666176ef9f76"
+  ],
+  "g_ext_watchdog": 536874480,
+  "bank1_left": 10448,
+  "control_interrupt_reaches_bank2": []
+ },
+ "alone": {
+  "sha256": "494227541c55563703712a06fe7b3d64ae8e922540df6d1ec32b8f68a2d8d663",
+  "program": 288680,
+  "fast_memory": 30664,
+  "fast_memory_left": 2104,
+  "compiled": [
+   "bldc_servo",
+   "board_debug",
+   "error",
+   "moteus",
+   "moteus_controller"
+  ],
+  "patches": [
+   "faultwire/0002-health-wire.patch ffdda472c14a",
+   "faultwire/0003-stop-input.patch 666176ef9f76"
+  ]
+ },
+ "all": {
+  "sha256": "ce308ee423e148c13f4c0bfe6859931ff076da2f1af95197dbd7fd6922895ba4",
+  "program": 298960,
+  "fast_memory": 32680,
+  "fast_memory_left": 88,
+  "compiled": [
+   "bldc_servo",
+   "board_debug",
+   "error",
+   "moteus",
+   "moteus_controller",
+   "moteus_hw"
+  ],
+  "patches": [
+   "image/0001-watchdog.patch b31acdf68e35",
+   "image/0002-counter.patch ceabab961306",
+   "image/0003-reflex.patch 05c0bf139561",
+   "image/0004-recorder.patch dfd75ea2e315",
+   "image/0005-sync.patch ae074551c9a0",
+   "image/0006-deadtime.patch 2747a9e75568",
+   "image/0007-torque.patch 40fa587dda3b",
+   "image/0008-supervisor.patch dd7784fb48b4",
+   "faultwire/0002-health-wire.patch ffdda472c14a",
+   "faultwire/0003-stop-input.patch 666176ef9f76"
+  ],
+  "g_ext_watchdog": 536874480,
+  "bank1_left": 2880,
+  "control_interrupt_reaches_bank2": []
+ },
+ "lines": {
+  "0002-health-wire.patch": {
+   "added": 116,
+   "removed": 0
+  },
+  "0003-stop-input.patch": {
+   "added": 54,
+   "removed": 0
+  }
+ }
+}

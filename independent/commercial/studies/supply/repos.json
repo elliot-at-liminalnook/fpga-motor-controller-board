@@ -1,0 +1,263 @@
+{
+ "asof": "2026-12-21",
+ "label": "counted by us from public commit history",
+ "note": "one person can use several addresses, so author counts are upper bounds and top shares lower bounds",
+ "repos": {
+  "moteus": {
+   "url": "https://github.com/mjbots/moteus",
+   "head": "15c662fbb8a09adeddd80a8dd304b6440ee0ae4f",
+   "first": "2018-09-26",
+   "last": "2026-12-21",
+   "commits": 2353,
+   "by_year": {
+    "2018": 88,
+    "2019": 279,
+    "2020": 381,
+    "2021": 201,
+    "2022": 147,
+    "2023": 262,
+    "2024": 119,
+    "2025": 448,
+    "2026": 428
+   },
+   "last12": 431,
+   "authors_last12": 5,
+   "top_author_share_last12": 0.979,
+   "top_author_share_all": 0.992,
+   "tags": 80,
+   "latest_tags": [
+    "2026-11-07 python/v1.1.3",
+    "2026-11-09 firmware/v1.2.0",
+    "2026-12-04 firmware/v1.2.1"
+   ]
+  },
+  "vesc": {
+   "url": "https://github.com/vedderb/bldc",
+   "head": "87253a999e5a1b48315ca1260bdeacd83d8dc847",
+   "first": "2014-01-09",
+   "last": "2026-12-19",
+   "commits": 3966,
+   "by_year": {
+    "2014": 151,
+    "2015": 55,
+    "2016": 19,
+    "2017": 23,
+    "2018": 30,
+    "2019": 195,
+    "2020": 340,
+    "2021": 374,
+    "2022": 1201,
+    "2023": 422,
+    "2024": 404,
+    "2025": 326,
+    "2026": 426
+   },
+   "last12": 428,
+   "authors_last12": 32,
+   "top_author_share_last12": 0.554,
+   "top_author_share_all": 0.704,
+   "tags": 75,
+   "latest_tags": [
+    "2021-01-11 5.02",
+    "2022-01-16 5.03",
+    "2022-12-08 6.00"
+   ]
+  },
+  "odrive_v3": {
+   "url": "https://github.com/odriverobotics/ODrive",
+   "head": "3a2e4dd1bfbda9e4c534d5c7d8428a99c361e783",
+   "first": "2016-04-24",
+   "last": "2026-01-20",
+   "commits": 3601,
+   "by_year": {
+    "2016": 135,
+    "2017": 423,
+    "2018": 1314,
+    "2019": 475,
+    "2020": 852,
+    "2021": 262,
+    "2022": 131,
+    "2023": 5,
+    "2024": 3,
+    "2026": 1
+   },
+   "last12": 1,
+   "authors_last12": 1,
+   "top_author_share_last12": 1.0,
+   "top_author_share_all": 0.361,
+   "tags": 41,
+   "latest_tags": [
+    "2021-10-12 fw-v0.5.4",
+    "2022-08-11 fw-v0.5.5",
+    "2023-05-02 fw-v0.5.6"
+   ]
+  },
+  "tinymovr": {
+   "url": "https://github.com/tinymovr/Tinymovr",
+   "head": "52519558b567ea1d2597784d4d3f249dac540668",
+   "first": "2020-07-20",
+   "last": "2026-11-14",
+   "commits": 822,
+   "by_year": {
+    "2020": 100,
+    "2021": 62,
+    "2022": 49,
+    "2023": 267,
+    "2024": 274,
+    "2025": 1,
+    "2026": 69
+   },
+   "last12": 70,
+   "authors_last12": 3,
+   "top_author_share_last12": 0.971,
+   "top_author_share_all": 0.726,
+   "tags": 70,
+   "latest_tags": [
+    "2026-08-02 3.1.0",
+    "2026-08-02 3.2.0",
+    "2026-11-14 3.2.1"
+   ]
+  },
+  "simplefoc": {
+   "url": "https://github.com/simplefoc/Arduino-FOC",
+   "head": "b3d8f3931342ae68a980d0140e24b9048eba098b",
+   "first": "2019-03-04",
+   "last": "2026-10-04",
+   "commits": 1469,
+   "by_year": {
+    "2019": 12,
+    "2020": 335,
+    "2021": 290,
+    "2022": 257,
+    "2023": 218,
+    "2024": 175,
+    "2025": 134,
+    "2026": 48
+   },
+   "last12": 57,
+   "authors_last12": 3,
+   "top_author_share_last12": 0.684,
+   "top_author_share_all": 0.487,
+   "tags": 27,
+   "latest_tags": [
+    "2024-07-21 v2.3.4",
+    "2025-07-28 v2.3.5",
+    "2026-02-18 v2.4.0"
+   ]
+  },
+  "dynamixel_sdk": {
+   "url": "https://github.com/ROBOTIS-GIT/DynamixelSDK",
+   "head": "1710dbd784d0ccf59ce1cdb3ac85a811e6726b06",
+   "first": "2016-03-08",
+   "last": "2026-12-18",
+   "commits": 689,
+   "by_year": {
+    "2016": 180,
+    "2017": 149,
+    "2018": 74,
+    "2019": 26,
+    "2020": 26,
+    "2021": 52,
+    "2022": 1,
+    "2023": 9,
+    "2024": 10,
+    "2025": 127,
+    "2026": 35
+   },
+   "last12": 35,
+   "authors_last12": 4,
+   "top_author_share_last12": 0.571,
+   "top_author_share_all": 0.425,
+   "tags": 43,
+   "latest_tags": [
+    "2026-04-02 4.0.4",
+    "2026-05-06 4.0.5",
+    "2026-09-14 4.1.0"
+   ]
+  },
+  "novanta_ingenialink": {
+   "url": "https://github.com/ingeniamc/ingenialink-python",
+   "head": "8804f77ffb843c9ea06f1e320aa4701cd83ef77b",
+   "first": "2017-08-27",
+   "last": "2026-10-15",
+   "commits": 5444,
+   "by_year": {
+    "2017": 151,
+    "2018": 89,
+    "2019": 80,
+    "2020": 99,
+    "2021": 501,
+    "2022": 532,
+    "2023": 496,
+    "2024": 953,
+    "2025": 1323,
+    "2026": 1220
+   },
+   "last12": 1236,
+   "authors_last12": 16,
+   "top_author_share_last12": 0.278,
+   "top_author_share_all": 0.206,
+   "tags": 81,
+   "latest_tags": [
+    "2026-04-29 7.6.1",
+    "2026-08-12 7.6.2",
+    "2026-10-15 7.6.3"
+   ]
+  },
+  "apicula_gowin": {
+   "url": "https://github.com/YosysHQ/apicula",
+   "head": "81d10fd55f1c5ecfb676b599c55a05e92c3971c6",
+   "first": "2019-09-11",
+   "last": "2026-12-18",
+   "commits": 1139,
+   "by_year": {
+    "2019": 102,
+    "2020": 83,
+    "2021": 153,
+    "2022": 85,
+    "2023": 68,
+    "2024": 157,
+    "2025": 246,
+    "2026": 245
+   },
+   "last12": 246,
+   "authors_last12": 23,
+   "top_author_share_last12": 0.439,
+   "top_author_share_all": 0.526,
+   "tags": 65,
+   "latest_tags": [
+    "2026-10-02 0.34",
+    "2026-10-21 0.35",
+    "2026-11-24 0.36"
+   ]
+  },
+  "nextpnr": {
+   "url": "https://github.com/YosysHQ/nextpnr",
+   "head": "ec25787819bdd6b3c0687f8a0b3ca1b71c71dd9d",
+   "first": "2018-05-23",
+   "last": "2026-12-21",
+   "commits": 5420,
+   "by_year": {
+    "2018": 1818,
+    "2019": 603,
+    "2020": 442,
+    "2021": 1100,
+    "2022": 337,
+    "2023": 324,
+    "2024": 173,
+    "2025": 222,
+    "2026": 401
+   },
+   "last12": 404,
+   "authors_last12": 53,
+   "top_author_share_last12": 0.47,
+   "top_author_share_all": 0.205,
+   "tags": 12,
+   "latest_tags": [
+    "2026-03-11 nextpnr-0.10",
+    "2026-08-07 nextpnr-0.11",
+    "2026-08-10 nextpnr-0.11.1"
+   ]
+  }
+ }
+}

@@ -1,0 +1,39 @@
+{
+"label": "our simulation, earlier designs",
+"first": {
+"machines": 320,
+"hours": 320,
+"removals_f": 10,
+"per_machine": [
+8,
+1,
+1
+],
+"per_500h": 15.625,
+"limit_if_independent": 26.503467555815472,
+"limit_by_machine": 62.32928477637691,
+"limit_by_redrawing_machines": 40.625,
+"share_of_machines_upper_95": 0.02405073168057823,
+"limit_if_a_bad_machine_removes": {
+"1": 62.32928477637691,
+"3.3": 62.32928477637691,
+"8": 62.32928477637691
+}
+},
+"second": {
+"machines": 2500,
+"hours": 2500,
+"removals_f": 0,
+"per_machine": [],
+"per_500h": 0.0,
+"limit_if_independent": 0.599146454710798,
+"limit_by_machine": 0.5991464547107979,
+"limit_by_redrawing_machines": 0.0,
+"share_of_machines_upper_95": 0.0011975752431599646,
+"limit_if_a_bad_machine_removes": {
+"1": 0.5991464547107979,
+"3.3": 1.977183300545633,
+"8": 4.793171637686383
+}
+}
+}

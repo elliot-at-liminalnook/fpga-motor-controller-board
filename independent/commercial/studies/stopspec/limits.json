@@ -1,0 +1,344 @@
+{
+ "label": "choices and copied results, each with its source",
+ "limits": {
+  "battery_full_V": {
+   "value": 37.8,
+   "low": 37.8,
+   "high": 37.8,
+   "unit": "V",
+   "what": "nine full cells",
+   "source": "PACKAGE",
+   "kind": "choice"
+  },
+  "clamp_on_V": {
+   "value": 40.8,
+   "low": 40.4,
+   "high": 41.2,
+   "unit": "V",
+   "what": "braking resistor switches on. Off again 1 V lower",
+   "source": "studies/package/supply.py CLAMP_ON",
+   "kind": "choice"
+  },
+  "clamp_peak_V": {
+   "value": 42.3,
+   "low": 42.3,
+   "high": 42.3,
+   "unit": "V",
+   "what": "highest branch voltage with the 1.0 ohm clamp, every drive braking at its limit",
+   "source": "studies/package/supply.json rows 9",
+   "kind": "our simulation"
+  },
+  "diode_conducts_V": {
+   "value": 44.4,
+   "low": 44.4,
+   "high": 49.1,
+   "unit": "V",
+   "what": "lowest SMCJ40A at a drive starts to conduct, 25 C",
+   "source": "Vishay SMCJ p. 2",
+   "kind": "documented by vendor"
+  },
+  "drive_burns_V": {
+   "value": 44.8,
+   "low": 44.8,
+   "high": 44.8,
+   "unit": "V",
+   "what": "drive starts to burn energy in the motor: 3 V under its setting",
+   "source": "moteus fw/bldc_servo_structs.h:518-526",
+   "kind": "choice"
+  },
+  "drive_max_voltage_V": {
+   "value": 47.8,
+   "low": 47.8,
+   "high": 47.8,
+   "unit": "V",
+   "what": "servo.max_voltage on x1 and n1: battery + 10 V, as GUARD ran it. PACKAGE now says the same",
+   "source": "GUARD, ENGINE voltage list",
+   "kind": "choice"
+  },
+  "drive_check_V": {
+   "value": 45.8,
+   "low": 45.8,
+   "high": 45.8,
+   "unit": "V",
+   "what": "guard check inside the drive: full battery + 8 V",
+   "source": "GUARD",
+   "kind": "choice"
+  },
+  "supply_gap_V": {
+   "value": 2.5,
+   "low": 2.5,
+   "high": 2.5,
+   "unit": "V",
+   "what": "drive reports this much more than the board measures, for 5 ms: its supply wire is cut",
+   "source": "this study, not simulated on a joint",
+   "kind": "choice"
+  },
+  "dead_clamp_peak_V": {
+   "value": 52.9,
+   "low": 50.1,
+   "high": 52.9,
+   "unit": "V",
+   "what": "highest with a dead clamp, warm diodes",
+   "source": "studies/package/supply.json rows 9",
+   "kind": "our simulation"
+  },
+  "drive_limit_V": {
+   "value": 54.0,
+   "low": 54.0,
+   "high": 54.0,
+   "unit": "V",
+   "what": "x1 and n1. The c1 has 51 V: feed it from its own 24 V",
+   "source": "moteus docs/reference/hardware.md",
+   "kind": "documented by vendor"
+  },
+  "health_gap_ms": {
+   "value": 0.103,
+   "low": 0.103,
+   "high": 0.103,
+   "unit": "ms",
+   "what": "longest quiet spell of a healthy drive",
+   "source": "FAULTWIRE",
+   "kind": "vendor code executed"
+  },
+  "health_lapse_ms": {
+   "value": 0.23,
+   "low": 0.17,
+   "high": 0.29,
+   "unit": "ms",
+   "what": "pulses missing this long: brakes close. 200 kohm, 1 nF, factor 1.15 read by eye from SN74LVC1G123 fig. 8-5, 25% allowed",
+   "source": "this study",
+   "kind": "estimate"
+  },
+  "ask_drive_ms": {
+   "value": 3.0,
+   "low": 3.0,
+   "high": 3.0,
+   "unit": "ms",
+   "what": "then reset, unless the drive has answered that it is well",
+   "source": "GUARD",
+   "kind": "choice"
+  },
+  "stop_wire_ms": {
+   "value": 0.14,
+   "low": 0.14,
+   "high": 0.14,
+   "unit": "ms",
+   "what": "stop wire opened to transistors off, x1, at most",
+   "source": "FAULTWIRE",
+   "kind": "vendor code executed"
+  },
+  "notice_wrong_ms": {
+   "value": 12.0,
+   "low": 3.5,
+   "high": 12.0,
+   "unit": "ms",
+   "what": "watcher finds a drive that pushes wrongly",
+   "source": "GUARD",
+   "kind": "our simulation"
+  },
+  "bus_quiet_ms": {
+   "value": 8.0,
+   "low": 8.0,
+   "high": 8.0,
+   "unit": "ms",
+   "what": "no answer on the bus, pulses present: pause",
+   "source": "PROTECTION",
+   "kind": "our simulation"
+  },
+  "host_quiet_ms": {
+   "value": 100.0,
+   "low": 100.0,
+   "high": 100.0,
+   "unit": "ms",
+   "what": "no word from the robot computer: pause",
+   "source": "GUARD",
+   "kind": "our simulation"
+  },
+  "brake_hot_A": {
+   "value": 1.45,
+   "low": 1.45,
+   "high": 1.45,
+   "unit": "A",
+   "what": "brake current above this while holding: plus side stuck at 24 V. Healthy is 0.84 A, stuck is 2.5 A. Not checked in the first 0.6 s after opening",
+   "source": "mayr B.8981.EN p. 15: 8 V and 24 V into 9.55 ohm",
+   "kind": "choice"
+  },
+  "brake_short_A": {
+   "value": 5.0,
+   "low": 5.0,
+   "high": 5.0,
+   "unit": "A",
+   "what": "above this only the battery can feed it: cut the branch",
+   "source": "37.8 V into 9.55 ohm is 4.0 A",
+   "kind": "choice"
+  },
+  "clamp_extra_A": {
+   "value": 20.0,
+   "low": 20.0,
+   "high": 20.0,
+   "unit": "A",
+   "what": "branch current above what the drives report. The clamp draws 37.8 A",
+   "source": "this study, spread of the reports not studied",
+   "kind": "choice"
+  },
+  "clamp_time_ms": {
+   "value": 20.0,
+   "low": 20.0,
+   "high": 20.0,
+   "unit": "ms",
+   "what": "that long: the clamp is stuck on. By hand it has burned 29 J, against the 50 to 72 J it is rated for",
+   "source": "this study",
+   "kind": "choice"
+  },
+  "reset_acts_ms": {
+   "value": 0.01128,
+   "low": 0.01128,
+   "high": 0.02767,
+   "unit": "ms",
+   "what": "order to reset accepted by the drive",
+   "source": "circuits.json",
+   "kind": "our simulation"
+  },
+  "reset_ratio_low": {
+   "value": 0.83,
+   "low": 0.83,
+   "high": 0.83,
+   "unit": "",
+   "what": "lowest healthy share of the 3.3 V on the reset lead",
+   "source": "circuits.json, 3% taken off",
+   "kind": "choice"
+  },
+  "reset_ratio_high": {
+   "value": 0.955,
+   "low": 0.955,
+   "high": 0.955,
+   "unit": "",
+   "what": "highest healthy share",
+   "source": "circuits.json, 3% added",
+   "kind": "choice"
+  },
+  "ground_shift_V": {
+   "value": 0.9805,
+   "low": 0.9805,
+   "high": 0.9805,
+   "unit": "V",
+   "what": "board ground this far above the drive's: reset no longer sure",
+   "source": "circuits.json",
+   "kind": "our simulation"
+  },
+  "alive_lapse_ms": {
+   "value": 3.0,
+   "low": 2.25,
+   "high": 3.75,
+   "unit": "ms",
+   "what": "processor silent: run drops, brakes close",
+   "source": "this study",
+   "kind": "choice"
+  },
+  "brake_grip_ms": {
+   "value": 31.85,
+   "low": 24.28,
+   "high": 31.85,
+   "unit": "ms",
+   "what": "mayr size 80, order to 90% torque, slow end",
+   "source": "circuits.json from mayr B.8981.EN p. 15, 18",
+   "kind": "our simulation"
+  },
+  "brake_grip_slow_ms": {
+   "value": 107.9,
+   "low": 89.94,
+   "high": 107.9,
+   "unit": "ms",
+   "what": "same, when only the plus-side switch opens",
+   "source": "circuits.json",
+   "kind": "our simulation"
+  },
+  "brake_to_reset_ms": {
+   "value": 45.0,
+   "low": 33.88,
+   "high": 55.97,
+   "unit": "ms",
+   "what": "then every drive is reset",
+   "source": "circuits.json",
+   "kind": "our simulation"
+  },
+  "reset_to_cut_ms": {
+   "value": 4.0,
+   "low": 3.229,
+   "high": 5.339,
+   "unit": "ms",
+   "what": "then the branch switch opens. Never under 3 ms",
+   "source": "circuits.json, RESETSTOP",
+   "kind": "our simulation"
+  },
+  "contactor_ms": {
+   "value": 12.0,
+   "low": 12.0,
+   "high": 12.0,
+   "unit": "ms",
+   "what": "main contactor lets go",
+   "source": "SHORT, Sensata GV24 p. 2",
+   "kind": "documented by vendor"
+  },
+  "brake_open_ms": {
+   "value": 140.0,
+   "low": 140.0,
+   "high": 140.0,
+   "unit": "ms",
+   "what": "24 V on the coil, then a third of it. One brake at a time",
+   "source": "mayr B.8981.EN p. 18",
+   "kind": "documented by vendor"
+  },
+  "brake_settle_ms": {
+   "value": 600.0,
+   "low": 600.0,
+   "high": 600.0,
+   "unit": "ms",
+   "what": "no motion until the coil current has fallen to its holding level",
+   "source": "hand calculation in the test",
+   "kind": "estimate"
+  },
+  "precharge_ms": {
+   "value": 110.0,
+   "low": 110.0,
+   "high": 110.0,
+   "unit": "ms",
+   "what": "15 ohm into 2.4 mF, to 95%",
+   "source": "MINCUSTOM",
+   "kind": "our simulation"
+  }
+ },
+ "branch": {
+  "heavy": {
+   "joints": 2,
+   "peak_A_all_joints": 77.10661726187074,
+   "sense_ohm": 0.00025,
+   "switch_trips_A": [
+    140.0,
+    180.0
+   ],
+   "fuse": "JJN-60"
+  },
+  "arm": {
+   "joints": 4,
+   "peak_A_all_joints": 23.39092134449856,
+   "sense_ohm": 0.0003,
+   "switch_trips_A": [
+    116.66666666666669,
+    150.0
+   ],
+   "fuse": "JJN-30"
+  },
+  "finger": {
+   "joints": 8,
+   "peak_A_all_joints": 4.20052618607081,
+   "sense_ohm": 0.0003,
+   "switch_trips_A": [
+    116.66666666666669,
+    150.0
+   ],
+   "fuse": "JJN-15"
+  }
+ },
+ "conflicts": []
+}

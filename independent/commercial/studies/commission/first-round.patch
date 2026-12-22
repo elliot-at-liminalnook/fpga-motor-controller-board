@@ -1,0 +1,513 @@
+--- a/build.py
++++ b/build.py
+@@ -8,11 +8,11 @@
+ TOP = Path(__file__).resolve().parents[2]; OUT = TOP / 'build' / 'commission'; SRC = OUT / 'src'
+ 
+ EXTRA = r'''
+-struct ExtraP { double slip = 0, slipped = 0, spot = 0, spot_at = 0, spot_w = .05, fexp = 1, asym = 0, strib = 0, stribw = 5, wave = 0, wave_k = 0, tf = 0, lo = -1e9, lo_k = 0, tw0 = -1e9, tc0 = -1e9;
++struct ExtraP { double slip = 0, slipped = 0, spot = 0, spot_at = 0, spot_w = .05, fexp = 1, asym = 0, strib = 0, stribw = 5, wave = 0, wave_k = 0, tf = 0, lo = -1e9, lo_k = 0, jam = 0;
+   void load() { const char *e = std::getenv("COMMISSION_PLANT"); if (!e) return; std::string s = e; unsetenv("COMMISSION_PLANT"); size_t i = 0;   // unset: nothing loaded later can read it
+     while (i < s.size()) { size_t q = s.find('=', i), z = s.find(';', i); if (z == std::string::npos) z = s.size(); if (q == std::string::npos) break; std::string k = s.substr(i, q - i); double v = std::stod(s.substr(q + 1, z - q - 1)); i = z + 1;
+       if (k == "slip") slip = v; else if (k == "spot") spot = v; else if (k == "spot_at") spot_at = v; else if (k == "spot_w") spot_w = v; else if (k == "fexp") fexp = v; else if (k == "asym") asym = v; else if (k == "strib") strib = v;
+-      else if (k == "stribw") stribw = v; else if (k == "wave") wave = v; else if (k == "wave_k") wave_k = v; else if (k == "tf") tf = v; else if (k == "lo") lo = v; else if (k == "lo_k") lo_k = v; else if (k == "tw0") tw0 = v; else if (k == "tc0") tc0 = v; else throw std::runtime_error("COMMISSION_PLANT " + k); } }
++      else if (k == "stribw") stribw = v; else if (k == "wave") wave = v; else if (k == "wave_k") wave_k = v; else if (k == "tf") tf = v; else if (k == "lo") lo = v; else if (k == "lo_k") lo_k = v; else throw std::runtime_error("COMMISSION_PLANT " + k); } }
+   // Friction referred to the output, N.m. f0 + f1*|g| unless a term is switched on.
+   double fric(double f0, double f1, double g, double wm, double b, double Tc) const { double r = f0 * (1 + asym * (wm > 0 ? 1 : -1)) + f1 * (fexp == 1 ? std::fabs(g) : 5 * std::pow(std::fabs(g) / 5, fexp));
+     if (strib) r += strib * std::exp(-std::fabs(wm) / stribw); if (wave) r *= 1 + wave * std::sin(wave_k * b); if (spot) { double u = (b - spot_at) / spot_w; r += spot * std::exp(-u * u); }
+@@ -22,8 +22,6 @@
+     ('plant.hpp', 'struct Quad {', EXTRA + 'struct Quad {'),
+     ('plant.hpp', 'MotorP m; BridgeP br;', 'ExtraP x_; MotorP m; BridgeP br;'),
+     ('plant.hpp', 'void init(double vbus0) {', 'void init(double vbus0) { x_.load();'),
+-    ('plant.hpp', 'Tw = Tc = Th = ht.amb; for', 'Tw = Tc = Th = ht.amb; if (x_.tw0 > -100) Tw = x_.tw0; if (x_.tc0 > -100) Tc = x_.tc0; for'),      # start as warm as the last move left it
+-    ('runner.cpp', 'o.num("t_wind_c", P.Tw);', 'o.num("t_wind_c", P.Tw); o.num("t_case_c", P.Tc);'),
+     ('plant.hpp', 'tw = a / me.N - b, rate', 'tw = a / me.N - b - x_.slipped, rate'),
+     ('plant.hpp', 'if (g * z < 0) g = 0; }', 'if (g * z < 0) g = 0; if (x_.slip > 0 && std::fabs(g) > x_.slip) { double e = (std::fabs(g) - x_.slip) / me.K; x_.slipped += g > 0 ? e : -e; g = g > 0 ? x_.slip : -x_.slip; } }'),
+     ('plant.hpp', '(mu * std::fabs(g) + me.f0 + me.f1 * std::fabs(g)) / me.N', '(mu * std::fabs(g) + x_.fric(me.f0, me.f1, g, wm, b, Tc)) / me.N'),
+--- a/rig.py
++++ b/rig.py
+@@ -2,7 +2,7 @@
+ """Hidden joint server: one JSON request per line on stdin, one reply per line.
+ SPDX-License-Identifier: MIT.  All physics here is OUR SIMULATION; the drive code is the vendor's.
+ 
+-Requests 'nameplate' and 'run' are for the identifier. 'truth', 'change', 'set', 'park' and 'score' need
++Requests 'nameplate' and 'run' are for the identifier. 'truth', 'change' and 'score' need
+ the key passed in the environment by study.py, which never hands it to the identifier."""
+ import base64, copy, json, math, os, sys, tempfile
+ from pathlib import Path
+@@ -55,7 +55,7 @@
+ 
+ class Rig:
+     def __init__(self, truth):
+-        self.d, self.th, self.heat = truth, 0., None        # heat: winding and case temperature left by the last move
++        self.d, self.th = truth, 0.
+ 
+     def nameplate(self):
+         return dict(ratio=self.d['label'], kt=bm.MOTORS['mj5208']['kt_nm_a'], cell_n_per_code=CELL, arm_m=ARM, weight_nm=WEIGHT, vbus=24, i_max=20)
+@@ -66,7 +66,6 @@
+         grav = d['grav'] + (WEIGHT if q.get('weight') else 0); J = d['J'] + (.02 if q.get('weight') else 0)
+         jr = bm.MOTORS['mj5208']['rotor_j']; red = 1 / (1 / J + 1 / (jr * d['N']**2))
+         x = d['extra']; env = dict(x, lo=d['lo'], lo_k=2000.)
+-        if self.heat and not d.get('cold'): env.update(tw0=self.heat[0], tc0=self.heat[1])
+         c = {'adapter': str(OUT / 'tap.so'), 'seed': d['sense'] + 1, 'duration_s': q['seconds'] + 1.2,
+              'motor': {'pole_pairs': 7, 'r_ohm': d['r'], 'l_h': d['l'], 'kt_nm_a': d['kt'], 'tc_flux': -.0011, 'theta_e0_rad': d['e0'], 'theta0_rad': self.th,
+                        'torque_curve': [[5, 1], [10, 1 - .3 * d['drop']], [20, 1 - d['drop']], [40, .8 - d['drop']]]},
+@@ -94,7 +93,7 @@
+             if not r.ok or not f.exists():
+                 print(f'rig: {r.err or "refused"} {r.get("options_refused")}', file=sys.stderr)      # to the operator's terminal, never into the reply
+                 return {'refused': True}, r
+-            self.th = float(r['theta_end']); self.heat = float(r['t_wind_c']), float(r['t_case_c'])
++            self.th = float(r['theta_end'])
+             raw = f.read_bytes()
+         return {'log': base64.b64encode(raw[8:]).decode(), 'abort': np.frombuffer(raw[:8])[0]}, r
+ 
+@@ -108,9 +107,8 @@
+         elif op == 'run': a = rig.run(q)[0]
+         elif not mine: a = {'refused': True}
+         elif op == 'truth': a = rig.d
+-        elif op == 'change': rig.d = changed(rig.d, q['what']); rig.th, rig.heat = 0., None; a = {}
+-        elif op == 'set': rig.d = {**rig.d, **q.get('joint', {}), 'extra': {**rig.d['extra'], **q.get('fault', {})}}; rig.th, rig.heat = 0., None; a = {}      # severity sweeps
+-        elif op == 'park': rig.th, rig.heat = TAU * q.get('turns', 0), None; a = {}                    # rested until cold; 'turns' = whole motor turns away from home
++        elif op == 'change': rig.d = changed(rig.d, q['what']); rig.th = 0.; a = {}
++        elif op == 'park': rig.th = 0.; a = {}
+         elif op == 'score':                                   # the same run, plus what the output really did, at 1 kHz
+             a, r = rig.run(q, trace={'decimate': 30})
+             if 'log' in a:
+--- a/identify.py
++++ b/identify.py
+@@ -14,9 +14,6 @@
+ TRAVEL = .85                 # rad at the output the user says must be free, each way
+ RATED = 3.2                  # N.m at the output the user wants to rely on
+ KP, KD = 1.2, .016             # rotor N.m/rad, N.m.s/rad
+-FAST = 30.                   # rad/s2, fast strokes. 45 needlessly refused a sound heavy arm
+-LOSS, SHARE = .25, .06       # allowances when nothing at the output measures torque: loss at 20 A, and load friction the bare arm cannot show (it read up to 0.055 low on nine first-round joints)
+-CREEP = 5e-4                 # output rad per pulse on a stop
+ 
+ 
+ def vendor_fit():
+@@ -191,7 +188,7 @@
+ 
+ 
+ class Setup:
+-    """Order: winding, encoder sweep, gentle travel check, fast strokes, slow strokes, weight, push on the end stop, clamp, load cell.
++    """Order: listen, winding, encoder sweep, gentle travel check, fast strokes, slow strokes, weight, clamp, load cell.
+     Each step uses only what earlier steps proved, and stops the procedure when its own check fails."""
+     def __init__(self, joint):
+         self.j, self.N, self.plate = joint, joint.plate['ratio'], joint.plate
+@@ -235,8 +232,7 @@
+             return self.stop(f'maker\'s encoder fit failed: {type(e).__name__}')
+         if r.errors: return self.stop('maker\'s encoder fit: ' + r.errors[0].split(',')[0])
+         self.pp = r.poles // 2; self.offset = np.array(r.offset); self.facts.update(pole_pairs=self.pp, phase_invert=bool(r.phase_invert))
+-        self.conf.update({'motor.poles': r.poles, 'motor.phase_invert': int(r.phase_invert), 'motor_position.sources.0.sign': 1}); self.kv(self.kt); self.offsets()
+-        self.maker = {**self.conf, 'servo.pid_dq_hz': 200, 'motor_position.sources.0.pll_filter_hz': 200}; return self      # what the maker's own steps leave behind on a joint that cannot spin freely: default bandwidth, nameplate torque constant
++        self.conf.update({'motor.poles': r.poles, 'motor.phase_invert': int(r.phase_invert), 'motor_position.sources.0.sign': 1}); self.kv(self.kt); self.offsets(); return self
+ 
+     def kv(self, kt): self.conf['motor.Kv'] = 60 / (math.sqrt(3) * TAU * kt / 1.5)
+     def offsets(self):
+@@ -273,10 +269,10 @@
+     def commutation(self):
+         L = self.strokes(.5, 6., keep=False)                                          # gentle: is the declared travel free?
+         if L is None: return self
+-        A = self.strokes(4., FAST, 2, keep=False)
++        A = self.strokes(4., 45., 2, keep=False)
+         if A is None: return self
+         kt, eps = self.emf([L, A]); self.facts.update(angle_error_after_maker_fit=eps); self.offset = self.offset - eps; self.offsets()
+-        B = self.strokes(4., FAST, 2)
++        B = self.strokes(4., 45., 2)
+         if B is None: return self
+         C = self.strokes(1., 12.)
+         if C is None: return self
+@@ -293,35 +289,10 @@
+         self.needs = 'motor'; parts = [Data.of(L, self.N, self.kt, wt) for L, wt, _ in self.logs]; self.bare = Linear(self.N).fit(Data.cat([d for d in parts if not d.wt.any()]))
+         self.data = Data.cat(parts); self.facts['bare'] = {**self.bare.facts, 'rms': self.bare.rms * self.N}; self.lin = Linear(self.N).fit(self.data); self.facts.update(self.lin.facts); return self
+ 
+-    def through(self, amps):
+-        """Least torque that surely went through the coupling at this current, N.m at the output."""
+-        return (self.N * self.kt * amps * (1 - LOSS * min(amps / 20, 1.2)**2) - self.bare.c[8] * self.N) / (1 + self.bare.c[9] * self.N + SHARE)
+-    def push_torque(self):
+-        """Rotor torque to ask for so that `through` reaches the rated load, or all the drive has."""
+-        a = np.arange(0, 19.8, .05); ok = np.array([self.through(x) for x in a]) >= 1.02 * RATED; return float(self.kt * (a[ok][0] if ok.any() else 19.8))
+-    def prove(self, kit, nm):
+-        """Approve no more load than the coupling was seen to carry."""
+-        self.facts.setdefault('proven', {})[kit] = float(min(max(nm, 0.), RATED))
+-
+-    def stop_push(self):
+-        """Three slow pushes on the joint's own end stop. A coupling that slips lets the motor creep or run on. Needs no added sensor, but the stop must take the push."""
+-        self.settle_home(); self.needs = 'stop'; N, d = self.N, self.facts.get('direction', 1); hold = lambda q: d * float(self.bare.load(Data(dict(q=np.array([d * q]), wt=np.zeros(1))))[0])
+-        need = max(hold(q) for q in np.arange(.8, 1.3, .05)); base = (need + N * self.bare.c[8] + (N * self.bare.c[9] + SHARE) * need + .3) / N; top = max(self.push_torque(), base)
+-        a = np.arange(0, 1.35 / .4, 1e-3) * .4 * N; one = np.concatenate([np.linspace(base, top, 400), np.full(80, top), np.linspace(top, base, 320), np.full(900, base)])      # short, with a rest: the drive cuts its current after about half a second near 20 A
+-        P = np.vstack([rows(150, 4, kp=KP, kd=KD), rows(len(a), 4, pos=d * a, vel=d * .4 * N, kp=KP, kd=KD, maxt=min(base + .05, .5)), rows(300, 2, tau=d * base)] + [rows(len(one), 2, tau=d * one, maxt=.6)] * 3 + [rows(3000, 4, pos=d * np.linspace(a[-1], 0, 3000), kp=KP, kd=KD, maxt=.45)])
+-        L = self.go(P, err=1e9, window=(-1.6 * N, 1.6 * N)); n0 = 150 + len(a) + 300; self.pushed = P
+-        if L.abort: return self.stop('push on the end stop: motor ran on (' + ABORTS.get(L.abort, '?') + '), so the coupling slips or the stop gave way')
+-        at = lambda i, a, b: slice(n0 + 1700 * i + a, n0 + 1700 * i + b); high = [float(d * L.pos[at(i, 430, 480)].mean() / N) for i in range(3)]; low = [float(d * L.pos[at(i, 1500, 1690)].mean() / N) for i in range(3)]
+-        creep = max(high[2] - high[1], low[2] - low[1], high[1] - high[0], low[1] - low[0]); amps = [float(np.percentile(np.abs(L.iq[at(i, 380, 480)]), 90)) for i in range(3)]; best = 1 + int(amps[2] > amps[1]); amps = amps[best]; self.facts.update(stop_creep=creep, stop_amps=amps); self.push_window = n0 + 1700, n0 + 5100        # creep is judged from one push to the next, so the first push proves nothing
+-        if creep > CREEP: return self.stop(f'motor crept {1e3 * creep:.1f} mrad per push on the end stop: coupling slips')
+-        self.prove('stop', self.through(amps))
+-        if 'cell' in L: k = at(best, 380, 500); self.cell_push = float(self.plate['cell_n_per_code'] * self.plate['arm_m'] * (np.percentile(L.cell[k], 90) - np.median(L.cell[:300])) + hold(low[2]))      # the cell sees the same push directly
+-        return self
+-
+     def clamp(self):
+         """Output held in a fixture: slow torque triangle to the rated load. Gives stiffness, play and slip."""
+-        self.settle_home(); self.needs = 'clamp'; top = self.push_torque(); tri = top * np.interp(np.arange(6000), [0, 1000, 3000, 5000, 6000], [0, 1, -1, 1, 0])
+-        L = self.go(np.vstack([rows(200, 4, kp=KP, kd=KD), rows(6000, 2, tau=tri, maxt=.6), rows(50, 0)]), clamp=True, err=1e9)
++        self.settle_home(); self.needs = 'clamp'; want = 1.1 * RATED; top = min((want + self.N * float(self.lin.friction(np.array([want]), .1)[0])) / self.N, 19.3 * self.kt); tri = top * np.interp(np.arange(6000), [0, 1000, 3000, 5000, 6000], [0, 1, -1, 1, 0])
++        L = self.go(np.vstack([rows(200, 4, kp=KP, kd=KD), rows(6000, 2, tau=tri), rows(50, 0)]), clamp=True, err=1e9)
+         if L.abort: return self.stop('clamped test stopped: ' + ABORTS.get(L.abort, '?'))
+         k = slice(1200, 6150); x = L.pos[k] / self.N; T = self.N * self.kt * L.iq[k]; hold = self.lin.friction(np.abs(T), .1) * self.N
+         up = np.r_[np.zeros(2000, bool), np.ones(2000, bool), np.zeros(950, bool)]; dn = np.r_[np.ones(2000, bool), np.zeros(2950, bool)]
+@@ -330,8 +301,7 @@
+         def line(kk, s): m = push(s, kk); return np.polyfit(g[kk][m], x[kk][m], 1) if m.sum() > 30 else (np.nan, np.nan)
+         a, b = line(dn, -1), line(up, 1); comp = .5 * (a[0] + b[0]); play = b[1] - a[1]; self.facts.update(k_clamp=1 / comp if comp > 0 else np.nan, lash_clamp=play)
+         drift = float(L.pos[3150:3250].mean() - 0); ends = (L.pos[1150:1250].mean() - L.pos[5150:5250].mean()) / self.N; self.facts['clamp_walk'] = float(ends)
+-        if abs(ends) > .004: self.stop(f'motor crept {1e3 * ends:+.1f} mrad per cycle with the output clamped: coupling slips')
+-        else: self.prove('clamp', self.through(float(min(np.percentile(L.iq[1000:1400], 99), -np.percentile(L.iq[3000:3400], 1)))))
++        if abs(ends) > .004: self.stop(f'motor crept {1e3 * ends:+.1f} mrad per cycle with the output clamped: coupling slips below rated load')
+         return self
+ 
+     def output_encoder(self):
+@@ -369,14 +339,12 @@
+         # two unknowns: the cell's own scale, and torque per ampere sagging at high current. The known weight ties the scale at low current.
+         def model(sag): return np.array([N * self.kt * d * (L.iq[k] * (1 - sag * np.minimum(np.abs(L.iq[k]) / 20, 1.2)**2)).mean() - hold(d * L.pos[k].mean() / N) for k in ks])
+         best = None
+-        for sag in np.arange(0, .61, .01):
++        for sag in np.arange(0, .41, .01):
+             v = model(sag); g = (v @ T + .05) / (v @ v + .05); e = np.sum((T - g * v)**2) + .02 * (g - 1)**2 / .05**2 * .05
+             if best is None or e < best[0]: best = (e, g, sag, v)
+         _, gain, self.sag, v = best; self.facts.update(cell_gain=float(gain), sag_at_20a=float(self.sag), stop_at=float(d * L.pos[ks[1]].mean() / N), cell_curve=dict(motor=m.round(3).tolist(), fitted=(gain * v).round(3).tolist(), cell=T.round(3).tolist(), peak_a=np.round(pk, 1).tolist()))
+         w = self.facts['weight_ratio']
+         if abs(gain - 1) > .15: self.stop(f'load cell reads {gain:.2f} of what the motor current implies, while the known weight reads {w:.2f}: cell, or a loss the drive cannot see')
+-        elif self.sag > .40: self.stop(f'explaining the load cell needs {100 * self.sag:.0f}% torque loss at 20 A: a weak cell looks the same')
+-        elif hasattr(self, 'cell_push'): self.prove('cell', .97 * self.cell_push)      # 3% for the cell's own scale and noise
+         return self
+ 
+     def sanity(self):
+@@ -395,7 +363,7 @@
+         return self
+ 
+     def all(self, weight=True):
+-        for step in (self.winding, self.encoder, self.commutation, self.friction, self.output_encoder, self.stop_push, self.clamp, self.sanity, self.cell):
++        for step in (self.winding, self.encoder, self.commutation, self.friction, self.clamp, self.output_encoder, self.sanity, self.cell):
+             step(); self.last = step.__name__
+             if self.refuse and not hasattr(self, 'lin'): break        # later checks still run, to learn which equipment catches what
+         return self
+--- a/study.py
++++ b/study.py
+@@ -1,15 +1,11 @@
+ #!/usr/bin/env python3
+ """Run commissioning on hidden joints and score it. SPDX-License-Identifier: MIT
+-    python3 studies/commission/study.py tune                              # integrator gain on development joints 0-3
+-    python3 studies/commission/study.py selection                         # three new joints, then the gate
+-    python3 studies/commission/study.py confirmation                      # six new joints, only if the gate passed
+-    bin/light python3 studies/commission/study.py do development 0 slip setup      # one hidden joint, one scenario, one stage
+-    bin/light python3 studies/commission/study.py table            # -> results-second.json
+-results.json is the first round, frozen: first-round.patch turns this folder back into the code that made it.
+-The three batches start many jobs of about a minute, each through bin/light, four at a time.
++    QTHREADS=4 bin/heavy python3 studies/commission/study.py batch                     # selection, then confirmation if the gate passes
++    bin/light python3 studies/commission/study.py development 0 slip                   # one hidden joint, one scenario
++    bin/light python3 studies/commission/study.py table            # -> results.json
+ Every number is OUR SIMULATION of joints; the drive code inside is the maker's."""
+-import base64, copy, hashlib, json, math, os, pickle, secrets, subprocess, sys, time
+-from concurrent.futures import ThreadPoolExecutor
++import base64, hashlib, json, math, os, secrets, sys, time
++from concurrent.futures import ProcessPoolExecutor
+ from pathlib import Path
+ import numpy as np
+ HERE = Path(__file__).resolve().parent; TOP = HERE.parents[1]
+@@ -17,14 +13,11 @@
+ import identify as I  # noqa: E402
+ from client import COLS, Joint, Log  # noqa: E402
+ CODE = {f: hashlib.sha256((HERE / f).read_bytes()).hexdigest()[:12] for f in ('identify.py', 'rig.py', 'study.py', 'tap.cc')}      # as loaded
+-CASES = TOP / 'build' / 'commission' / 'cases-second'
+-FIRST = 10                                                                       # units 0-9 of selection and confirmation were opened in, or kept for, the first round
++CASES = TOP / 'build' / 'commission' / 'cases'
+ DURING = ['healthy', 'family', 'slip', 'spot', 'deadcell', 'contact', 'twin']
+ AFTER = {'load': 'unload', 'hot': 'cool', 'lead': 'lead', 'enc': 'enc', 'worn': None}      # change after set-up -> how to undo it (wear stays, so it goes last)
+-KITS = {'motor side only': {'motor'}, '+ push on the end stop': {'motor', 'stop'}, '+ clamped output': {'motor', 'clamp'}, '+ output encoder': {'motor', 'encoder'}, '+ known weight': {'motor', 'weight'},
+-        '+ encoder, weight, end stop': {'motor', 'stop', 'encoder', 'weight'}, '+ all, with load cell': {'motor', 'stop', 'clamp', 'encoder', 'weight', 'cell'}}
+-GAINS = {'soft': dict(kp=.5, kd=.008, ki=5.), 'stiff': dict(kp=I.KP, kd=I.KD, ki=20.)}      # rotor N.m/rad, N.m.s/rad, N.m/(rad.s). ki from `tune`: best that stays stable when doubled
+-ARMS = ['maker calibration', 'maker calibration with integrator', 'stock drive', 'stock drive with integrator', 'least squares', 'least squares with integrator']
++KITS = {'motor side only': {'motor'}, '+ clamped output': {'motor', 'clamp'}, '+ output encoder': {'motor', 'encoder'}, '+ known weight': {'motor', 'weight'},
++        '+ encoder, weight, clamp': {'motor', 'clamp', 'encoder', 'weight'}, '+ all, with load cell': {'motor', 'clamp', 'encoder', 'weight', 'cell'}}
+ 
+ 
+ class Judge:
+@@ -32,7 +25,7 @@
+     def __init__(self, stream, idx, scen):
+         self.key = secrets.token_hex(8); self.j = Joint(stream, idx, scen, env={**os.environ, 'COMMISSION_KEY': self.key})
+     def ask(self, op, **k): return self.j._ask({'op': op, 'key': self.key, **k}, {'refused', 'log', 'abort', 'true'} if op == 'score' else set(self._truth_keys) if op == 'truth' else {'refused'})
+-    _truth_keys = ('N label kt r l cog ecc e0 mount sign swap f0 f1 strib visc K lash ripple grav grav0 J hi lo drop c_wind r_wc amb mount2 ecc2 ph2 cell_gain cell_off sense extra late cold').split()
++    _truth_keys = ('N label kt r l cog ecc e0 mount sign swap f0 f1 strib visc K lash ripple grav grav0 J hi lo drop c_wind r_wc amb mount2 ecc2 ph2 cell_gain cell_off sense extra late').split()
+     def score(self, prog, conf, start=0., err=1e9):
+         head = np.array([len(prog), start, -1e9, 1e9, err, 120.] + [0] * 6, float); self.ask('park')
+         r = self.ask('score', prog=base64.b64encode(head.tobytes() + np.ascontiguousarray(prog, float).tobytes()).decode(), seconds=len(prog) * 1e-3, conf=conf)
+@@ -55,26 +48,24 @@
+     s = np.tanh(d.w / (.02 * N)); return tau - s * m.friction(m.load(d), d.w) + np.tanh(v / .08) * (m.friction(m.load(d), d.w) + extra_f / N) + extra_load * np.sin(q) / N
+ 
+ 
+-def tracking(jd, st, models, conf, variants, adapt=(0., 0.), gains='soft', ki=None):
++def tracking(jd, st, models, conf, variants, adapt=(0., 0.)):
+     q, v, a = held_out_motion(); N = st.N; d = st.facts.get('direction', 1); out = {}
+-    G = GAINS[gains]; stiffness = dict(kp=G['kp'], kd=G['kd']); ki = G['ki'] if ki is None else ki
++    soft = dict(kp=.5, kd=.008)
+     for name in variants:
+         c, x = dict(conf), 0.; ff = np.zeros(len(q))
+-        if name.startswith('maker calibration'): c = dict(st.maker)               # the maker's own steps only: nothing this study learned
+-        if name.endswith('with integrator'): c.update({'servo.pid_position.ki': ki * I.TAU, 'servo.pid_position.ilimit': .4}); x = 1.
+-        if name.startswith('stock drive'): c['motor.cogging_dq_scale'] = 0.
+-        elif name.startswith('maker'): pass
++        if name == 'stock drive': c['motor.cogging_dq_scale'] = 0.
++        elif name == 'stock drive with integrator': c.update({'motor.cogging_dq_scale': 0., 'servo.pid_position.ki': 5 * I.TAU, 'servo.pid_position.ilimit': .4}); x = 1.
++        elif name == 'maker cogging table only': pass
+         else:
+-            m = models[name.split(' +')[0].split(' with')[0]]; ff = feedforward(m, N, q, v, a, *(adapt if '+ recheck' in name else ()))
+-        P = I.track(q, v, N, ff, maxt=.52, x=x, **stiffness); L, T = jd.score(P, c)
++            m = models[name.split(' +')[0]]; ff = feedforward(m, N, q, v, a, *(adapt if '+ recheck' in name else ()))
++        P = I.track(q, v, N, ff, maxt=.52, x=x, **soft); L, T = jd.score(P, c)
+         if L is None or L.abort: out[name] = dict(failed=True); continue
+         k = np.searchsorted(T['t'], L.t[800:-120] + .02); k = np.minimum(k, len(T['t']) - 1); ref = q[650:650 + len(k)]; e = d * T['thl'][k] - ref
+         D = I.Data.of(L, N, st.kt, False, skip=800); out[name] = dict(rms_mrad=1e3 * float(np.sqrt(np.mean(e**2))), peak_mrad=1e3 * float(np.abs(e).max()))
+-        if name == 'stock drive':
++        if name == 'stock drive' or name == variants[0]:
+             out['_predict'] = {}
+             for n, m in models.items():
+                 p = m.predict(D); out['_predict'][n] = float(np.sqrt(np.mean((p - D.tau)**2)) * N)
+-            if 'recursive' not in models: continue
+             r = I.Recursive(N); r.__dict__.update({k: (v.copy() if isinstance(v, np.ndarray) else v) for k, v in models['recursive'].__dict__.items()}); r.forget = .999; p = r.online(D); out['_predict']['recursive, still learning'] = float(np.sqrt(np.mean((p - D.tau)**2)) * N)
+     return out
+ 
+@@ -100,78 +91,36 @@
+     out['asked_nm'] = want.round(3).tolist(); return out
+ 
+ 
+-def save(stream, unit, scen, stage, out):
+-    (CASES / f'{stream}-{unit}-{scen}.{stage}.json').write_text(json.dumps(out, default=float))
+-
+-
+-def stage_setup(stream, unit, scen):
+-    """The whole set-up on a fresh joint. Its result is stored so that every later stage is a short job of its own."""
+-    CASES.mkdir(parents=True, exist_ok=True); pkl = CASES / f'{stream}-{unit}-{scen}.pkl'; pkl.unlink(missing_ok=True)
+-    jd = Judge(stream, unit, scen); st = I.Setup(jd.j); out = dict(stream=stream, unit=unit, scenario=scen, code=CODE, tune=GAINS)
++def one(arg):
++    stream, idx, scen, deep = arg; t0 = time.time(); jd = Judge(stream, idx, scen); st = I.Setup(jd.j)
++    out = dict(stream=stream, unit=idx, scenario=scen, code=CODE)
+     try:
+-        st.all(); out.update(refuse=list(map(list, st.refuse)), last=st.last, seconds=jd.j.seconds, sessions=jd.j.sessions, vendor_extra_s=st.vendor_s, truth=jd.ask('truth')); have = hasattr(st, 'lin')
+-        out['facts'] = json.loads(json.dumps(st.facts, default=float))
+-        if have: out['errors'] = errors(st, out['truth']); out['can_deliver_nm'] = capability(out['truth'])
+-    except Exception:
++        st.all(); out.update(refuse=list(map(list, st.refuse)), last=st.last, seconds=jd.j.seconds, sessions=jd.j.sessions, vendor_extra_s=st.vendor_s)
++        have = hasattr(st, 'lin')
++        if have:
++            conf = st.package(); t1 = time.time(); models = {}
++            if deep:
++                for M in (I.Linear, I.NonLinear, I.Recursive, I.Learned):
++                    t = time.process_time(); models[M.name] = M(st.N).fit(st.data); out.setdefault('fit_s', {})[M.name] = time.process_time() - t
++            if deep: jd.ask('park'); st.at = 0.; st.thermal()
++            out['recheck_same'] = st_recheck(st, jd)
++        d = jd.ask('truth'); out['truth'] = d; out['facts'] = json.loads(json.dumps(st.facts, default=float))
++        if have:
++            out['errors'] = errors(st, d)
++            if deep:
++                allv = ['stock drive', 'stock drive with integrator', 'maker cogging table only', *models]
++                out['track'] = {'as set up': tracking(jd, st, models, conf, allv)}; out['push'] = pushing(jd, st, conf)
++                for w, undo in AFTER.items() if scen == 'healthy' else ():
++                    jd.ask('change', what=[w]); r = st_recheck(st, jd); out.setdefault('after', {})[w] = r
++                    if w not in ('lead', 'enc'): out['track'][w] = tracking(jd, st, models, conf, ['stock drive', 'stock drive with integrator', 'least squares', 'least squares + recheck'], adapt=(r.get('d_friction', 0.), r.get('d_load', 0.)))
++                    if undo: jd.ask('change', what=[undo])
++    except Exception as e:
+         import traceback; out['crash'] = traceback.format_exc()[-1500:]
+-    jd.j.close()
+-    if 'crash' not in out and have: st.j = None; pkl.write_bytes(pickle.dumps(st))
+-    return out
++    jd.j.close(); out['wall_s'] = time.time() - t0; CASES.mkdir(parents=True, exist_ok=True); (CASES / f'{stream}-{idx}-{scen}.json').write_text(json.dumps(out, default=float)); return out
+ 
+ 
+-def later(stage, jd, st):
+-    """One short job on a joint that has been set up. The joint starts cold and at home each time."""
+-    st = copy.copy(st); st.j, st.refuse, st.at = jd.j, [], 0.; conf, models, d = st.package(), {'least squares': st.lin}, jd.ask('truth')
+-    if stage == 'soft': return dict(track={'as set up': tracking(jd, st, models, conf, ARMS)})
+-    if stage == 'stiff': return dict(track={'as set up, stiff': tracking(jd, st, models, conf, ARMS, gains='stiff')})
+-    if stage == 'push':
+-        out = dict(push=pushing(jd, st, conf), recheck_same=st_recheck(st, jd), wrong_turn={k: st_recheck(st, jd, k) for k in (1, -1)}, after={})
+-        if hasattr(st, 'pushed'): L, T = jd.score(st.pushed, st.conf); t = (T['t'] - .02) * 1e3; k = (t > st.push_window[0]) & (t < st.push_window[1]); out['push_true_peak_nm'] = float(np.abs(T['tout'][k]).max())      # second and third push, the ones that count
+-        for w in ('lead', 'enc'): jd.ask('change', what=[w]); out['after'][w] = st_recheck(st, jd); jd.ask('change', what=[w])
+-        return out
+-    if stage in ('load', 'hot', 'worn'):
+-        jd.ask('change', what=[stage]); r = st_recheck(st, jd); a = r.get('d_friction', 0.), r.get('d_load', 0.)
+-        return dict(after={stage: r}, track={stage + (', stiff' if g == 'stiff' else ''): tracking(jd, st, models, conf, ['stock drive', 'stock drive with integrator', 'least squares', 'least squares + recheck'], adapt=a, gains=g) for g in GAINS})
+-    if stage.startswith('sweep-'): return dict(sweep={stage[6:]: sweep(jd, st, d, stage[6:])})
+-    if stage.startswith('tune-'): g = stage[5:]; return dict(tune_runs={g: {ki: tracking(jd, st, models, conf, ['stock drive with integrator'], gains=g, ki=ki)['stock drive with integrator'] for ki in dict(soft=(2.5, 5, 10, 20), stiff=(10, 20, 40, 80))[g]}})
+-    raise SystemExit('unknown stage')
+-
+-
+-def do(stream, unit, scen, stage):
+-    t0 = time.time(); unit = int(unit)
+-    if stage == 'setup': out = stage_setup(stream, unit, scen)
+-    else:
+-        f = CASES / f'{stream}-{unit}-{scen}.pkl'
+-        if not f.exists(): print(stream, unit, scen, stage, 'no package: set-up refused early'); return
+-        jd = Judge(stream, unit, scen); out = later(stage, jd, pickle.loads(f.read_bytes())); jd.j.close(); out['stage_code'] = CODE
+-    out['wall_s'] = {stage: time.time() - t0}; save(stream, unit, scen, stage, out); print(stream, unit, scen, stage, round(time.time() - t0), out.get('crash', '')[-600:], out.get('refuse', ''), flush=True)
+-
+-
+-def capability(d):
+-    """Largest torque this joint can put through its gears at the drive's 20 A limit, from truth: ratio x constant x current x loss, less friction."""
+-    return (d['N'] * d['kt'] * 20 * (1 - d['drop']) - d['f0']) / (1 + d['f1'])
+-
+-
+-def sweep(jd, st, d, kind):
+-    """How small a fault is still caught? One sound, set-up joint; one fault at a time; only the steps that could see it are run again."""
+-    out = {}
+-    def again(steps, fault={}, joint={}, keep=2):
+-        z = copy.copy(st); z.facts, z.refuse, z.logs, z.conf = copy.deepcopy(st.facts), [], st.logs[:keep], dict(st.conf); z.facts.pop('proven', None); jd.ask('set', fault=fault, joint=joint)
+-        for s in steps:
+-            jd.ask('park'); z.at = 0.; getattr(z, s)()
+-            if z.refuse and s == 'friction': break
+-        return dict(refused=sorted({n for n, _ in z.refuse}), proven=z.facts.get('proven', {}), creep=z.facts.get('stop_creep'), gain=z.facts.get('cell_gain'), sag=z.facts.get('sag_at_20a'))
+-    base = min(st.facts['proven'][k] for k in ('stop', 'clamp')) if {'stop', 'clamp'} <= set(st.facts.get('proven', {})) else None
+-    q = d['late']; at = dict(spot_at=q['s'] * (.15 + .5 * q['b']), spot_w=.03 + .03 * q['c'])
+-    if kind == 'slip': return {x: again(('stop_push', 'clamp'), dict(slip=x * base), keep=99) for x in (.9, .98, 1.1, 1.3)} if base else {}
+-    if kind == 'cell': return {x: again(('cell',), joint=dict(cell_gain=x), keep=99) for x in (.9, .8, .7, .6, .5)}
+-    if kind == 'spot': return {x: again(('friction', 'sanity'), dict(spot=x, **at)) for x in (.1, .2, .3)}
+-    if kind == 'ratio': return {x: again(('friction', 'output_encoder', 'sanity'), joint=dict(N=st.N * (1 - x))) for x in (.015, .03, .06)}
+-    raise SystemExit('unknown sweep')
+-
+-
+-def st_recheck(st, jd, turns=0):
+-    n = len(st.refuse); jd.ask('park', turns=turns); r = st.recheck(); r['flag'] = [w for _, w in st.refuse[n:]]; del st.refuse[n:]; return r
++def st_recheck(st, jd):
++    n = len(st.refuse); jd.ask('park'); r = st.recheck(); r['flag'] = [w for _, w in st.refuse[n:]]; del st.refuse[n:]; return r
+ 
+ 
+ def errors(st, d):
+@@ -188,35 +137,31 @@
+ 
+ def table():
+     """Reduce build/commission/cases to results.json."""
+-    rows = {}
+-    for p in sorted(CASES.glob('*.json')):
+-        name, stage = p.stem.rsplit('.', 1); x = json.loads(p.read_text()); y = rows.setdefault(name, {})
+-        for k, v in x.items():
+-            if k == 'tune' and stage.startswith('tune-'): k = 'tune_runs'
+-            if isinstance(v, dict) and isinstance(y.get(k), dict) and k in ('track', 'after', 'sweep', 'wall_s', 'tune_runs', 'tune'): y[k].update(v)
+-            else: y[k] = v
+-    out = reduce_cases([r for r in rows.values() if r.get('stream') in ('selection', 'confirmation')])
+-    out['integrator_tuning'] = {n.split('-')[1]: r['tune_runs'] for n, r in rows.items() if 'tune_runs' in r}      # development joints: gain -> error after set-up
+-    return out
++    rows = [json.loads(p.read_text()) for p in sorted(CASES.glob('*.json'))]; return reduce_cases(rows)
+ 
+ 
+-def approved(r, has):
+-    """Load the package approves with this equipment. Without any push it can only repeat the user's figure."""
+-    p = r.get('facts', {}).get('proven', {}); v = [p[k] for k in ('stop', 'clamp', 'cell') if k in has and k in p]; return max(v) if v else I.RATED
+-
+-
+-def wrong(r, has=frozenset()):
++def wrong(r):
+     """Would the package have been harmful if nobody refused it? Judged on truth."""
+     s = r['scenario']; e = r.get('errors')
+-    if s == 'slip' and e is not None: return r['truth']['extra']['slip'] < approved(r, has)            # it may be fit for a lower load
+     if e is None: return s not in ('healthy', 'family', 'deadcell')                                   # stopped before a package existed: that is a needless refusal if the joint was sound
+-    if s in ('spot', 'contact'): return True                       # the joint itself is not fit for use as described
++    if s in ('slip', 'spot', 'contact'): return True                       # the joint itself is not fit for use as described
+     if s == 'deadcell': return False                                                                  # the package does not depend on the cell; only its force reading is wrong
+     p = r.get('track', {}).get('as set up', {}).get('_predict', {}).get('least squares')              # torque error on motion never used for fitting, N.m at the output
+     return abs(e['torque_scale']) > .08 or (p is not None and p > .2)
+ 
+ 
++def repair_push(r):
++    """The 2026-12-22 batch scored pushing with the sign flipped on joints whose motor encoder counts backwards. The raw errors allow an exact repair."""
++    p = r.get('push')
++    if not p or r['code']['study.py'] != '8379706443bf' or r['facts'].get('direction', 1) == 1: return r
++    w = np.array(p['asked_nm'])
++    for h, v in p.items():
++        if h != 'asked_nm' and 'error_nm' in v and not v.get('repaired'): e = -(np.array(v['error_nm']) + w) - w; v.update(error_nm=e.round(3).tolist(), rms_nm=float(np.sqrt(np.mean(e**2))), worst_nm=float(np.abs(e).max()), repaired=True)
++    return r
++
++
+ def reduce_cases(rows):
++    rows = [repair_push(r) for r in rows]
+     med = lambda v: float(np.median(v)) if len(v) else None; out = {'_about': 'OUR SIMULATION. Made by studies/commission/study.py table. Units are independent; repeats are not counted as units.'}
+     for stream in ('development', 'selection', 'confirmation'):
+         R = [r for r in rows if r['stream'] == stream and 'crash' not in r]
+@@ -230,17 +175,11 @@
+                 c = dict(good=0, refused=0, silent=0, needless=0)
+                 for r in Q:
+                     ref = [w for n, w in r['refuse'] if n in has]
+-                    bad = wrong(r, has)
++                    bad = wrong(r)
+                     if s == 'deadcell': bad = 'cell' in has
+                     c['refused' if ref and bad else 'needless' if ref else 'silent' if bad else 'good'] += 1
+                 o['outcome'][s][kit] = c
+         H = [r for r in R if r['scenario'] == 'healthy' and 'errors' in r]
+-        o['load'] = {f"{r['unit']}": dict(can_deliver_nm=round(r['can_deliver_nm'], 2), push_true_peak_nm=round(r['push_true_peak_nm'], 2), ratio=r['truth']['N'], **{k: round(approved(r, h), 2) for k, h in (('stop', {'stop'}), ('clamp', {'clamp'}), ('all', KITS['+ all, with load cell']))}) for r in H if 'push_true_peak_nm' in r}
+-        o['slips'] = {f"{r['unit']}": dict(limit_nm=round(r['truth']['extra']['slip'], 2), proven={k: round(v, 2) for k, v in r['facts'].get('proven', {}).items()}, refused=sorted({n for n, _ in r['refuse']})) for r in R if r['scenario'] == 'slip'}
+-        o['stop_creep_mrad'] = {f"{r['unit']}-{r['scenario']}": round(1e3 * r['facts']['stop_creep'], 3) for r in R if r.get('facts', {}).get('stop_creep') is not None}
+-        o['wrong_turn_caught'] = [sum(bool(x['flag']) for r in H for x in r.get('wrong_turn', {}).values()), sum(len(r.get('wrong_turn', {})) for r in H)]
+-        W = [r for r in H if 'sweep' in r]
+-        o['sweep'] = {f: {x: {n: sum(n in r['sweep'][f][x]['refused'] for r in W if f in r['sweep']) for n in ('motor', 'stop', 'clamp', 'encoder', 'weight', 'cell')} | {'joints': sum(f in r['sweep'] for r in W)} for x in W[0]['sweep'].get(f, {})} for f in ('slip', 'cell', 'spot', 'ratio')} if W else {}
+         o['after_setup'] = {w: dict(caught=sum(bool(r['after'][w]['flag']) for r in H if 'after' in r), units=sum('after' in r for r in H), d_friction=[round(r['after'][w].get('d_friction', math.nan), 3) for r in H if 'after' in r]) for w in AFTER}
+         if H:
+             o['estimate_errors'] = {k: dict(median_abs=med([abs(r['errors'][k]) for r in H if r['errors'][k] == r['errors'][k]]), worst_abs=max([abs(r['errors'][k]) for r in H if r['errors'][k] == r['errors'][k]], default=None)) for k in H[0]['errors']}
+@@ -250,7 +189,6 @@
+             D = [r for r in R if r['scenario'] == s and 'track' in r]
+             if D:
+                 o[f'track_{s}'] = {c: {v: dict(median_rms_mrad=med([r['track'][c][v]['rms_mrad'] for r in D if 'rms_mrad' in r['track'][c].get(v, {})]), worst_rms_mrad=max([r['track'][c][v]['rms_mrad'] for r in D if 'rms_mrad' in r['track'][c].get(v, {})], default=None), failed=sum('failed' in r['track'][c].get(v, {}) for r in D)) for v in D[0]['track'][c] if v[0] != '_'} for c in D[0]['track']}
+-                o[f'track_{s}_each'] = {c: {v: {r['unit']: [round(r['track'][c][v][k], 2) for k in ('rms_mrad', 'peak_mrad')] for r in D if 'rms_mrad' in r['track'][c].get(v, {})} for v in D[0]['track'][c] if v[0] != '_'} for c in D[0]['track']}
+                 o[f'predict_{s}'] = {c: {v: med([r['track'][c]['_predict'][v] for r in D if '_predict' in r['track'][c]]) for v in D[0]['track'][c].get('_predict', {})} for c in D[0]['track']}
+                 o[f'push_{s}'] = {h: dict(median_rms_nm=med([r['push'][h]['rms_nm'] for r in D if 'rms_nm' in r['push'][h]]), worst_nm=max([r['push'][h]['worst_nm'] for r in D if 'worst_nm' in r['push'][h]], default=None), failed=sum('failed' in r['push'][h] for r in D)) for h in ('nameplate only', 'friction model', '20 Hz dither')}
+                 o[f'units_{s}'] = len(D)
+@@ -260,40 +198,28 @@
+     return out
+ 
+ 
+-LATER = ('soft', 'stiff', 'push', 'load', 'hot', 'worn'); SWEEPS = ('sweep-slip', 'sweep-cell', 'sweep-spot', 'sweep-ratio')
+-
+-
+-def batch(todo):
+-    """Many short single-thread jobs, each through bin/light, WORKERS at a time. Stages already stored by this same code are not repeated."""
+-    def go(j):
+-        f = CASES / '{}-{}-{}.{}.json'.format(*j)
+-        if f.exists() and json.loads(f.read_text()).get('code' if j[3] == 'setup' else 'stage_code') == CODE: return
+-        r = subprocess.run([str(TOP / 'bin' / 'light'), sys.executable, '-B', __file__, 'do', *map(str, j)], capture_output=True, text=True); print(r.stdout.strip() or f'{j} FAILED rc={r.returncode} {r.stderr[-300:]}', flush=True)
+-    with ThreadPoolExecutor(int(os.environ.get('WORKERS', 4))) as pool: list(pool.map(go, todo))
++def run(jobs):
++    with ProcessPoolExecutor(int(os.environ.get('OMP_NUM_THREADS', 1))) as pool:
++        for r in pool.map(one, jobs):
++            print(r['unit'], r['scenario'], round(r['wall_s']), r.get('crash', '')[-300:], r.get('refuse'), 'recheck', r.get('recheck_same', {}), {w: x['flag'] for w, x in r.get('after', {}).items()}, {k: round(float(v), 3) for k, v in r.get('errors', {}).items()}, flush=True)
+ 
+ 
+-def gate(o):
+-    """Written before any second-round selection joint was run. Confirmation joints are opened only if this holds."""
++def gate(o, units):
++    """Written before any selection joint was run. Confirmation joints are opened only if this holds."""
+     s = o['selection']; full = '+ all, with load cell'; h = s['outcome']['healthy'][full]
+     bad = sum(s['outcome'][x][full]['silent'] for x in ('slip', 'spot', 'deadcell', 'contact', 'twin'))
+-    return {'no crash': not s['crashed'], 'at most one healthy joint refused': h['needless'] <= 1, 'at most one silent error with full kit': bad <= 1, 'lead and encoder swaps caught': all(s['after_setup'][w]['caught'] == s['after_setup'][w]['units'] for w in ('lead', 'enc')),
+-            'no slip below an approved load': all(s['outcome']['slip'][k]['silent'] == 0 for k in ('+ push on the end stop', '+ clamped output', full)), 'no load approved that never went through': all(v[k] <= v['push_true_peak_nm'] for v in s['load'].values() for k in ('stop', 'all'))}
++    return {'no crash': not s['crashed'], 'at most one healthy joint refused': h['needless'] <= 1, 'at most one silent error with full kit': bad <= 1, 'lead and encoder swaps caught': all(s['after_setup'][w]['caught'] == s['after_setup'][w]['units'] for w in ('lead', 'enc'))}
+ 
+ 
+ def main():
+-    a = sys.argv[1:]
+-    if a[0] == 'table':
+-        o = table(); (HERE / 'results-second.json').write_text(json.dumps(o, indent=1)); print(json.dumps(o, indent=1)[:200]); return
+-    if a[0] == 'do': return do(*a[1:5])
+-    import build; build.build()
+-    if a[0] in ('tune', 'selection', 'confirmation'):
+-        u, stream = {'tune': (range(4), 'development'), 'selection': (range(FIRST, FIRST + 3), 'selection'), 'confirmation': (range(FIRST, FIRST + 6), 'confirmation')}[a[0]]
+-        if a[0] == 'confirmation' and not all(gate(table()).values()): raise SystemExit('gate closed')
+-        batch([(stream, i, s, 'setup') for s in (['healthy'] if a[0] == 'tune' else DURING) for i in u])
+-        batch([(stream, i, 'healthy', s) for s in (('tune-soft', 'tune-stiff') if a[0] == 'tune' else LATER) for i in u] + ([(stream, i, 'healthy', s) for s in SWEEPS for i in u[:4]] if a[0] == 'confirmation' else []))
+-        if a[0] == 'selection': g = gate(table()); print('GATE', g); (CASES.parent / 'gate-second.json').write_text(json.dumps(g))
++    if sys.argv[1] == 'table':
++        o = table(); (HERE / 'results.json').write_text(json.dumps(o, indent=1)); print(json.dumps(o, indent=1)[:200]); return
++    import build; build.build(); jobs = lambda st, us, sc: [(st, i, s, s in ('healthy', 'family') and not os.environ.get('SHALLOW')) for s in sc for i in us]
++    if sys.argv[1] == 'batch':
++        run(jobs('selection', range(3), DURING)); g = gate(table(), 3); print('GATE', g, flush=True); (CASES.parent / 'gate.json').write_text(json.dumps(g))
++        if all(g.values()): run(jobs('confirmation', range(6), DURING))
+         return
+-    raise SystemExit(__doc__)
++    stream, span = sys.argv[1:3]; a, _, b = span.partition('-'); run(jobs(stream, range(int(a), int(b or a) + 1), sys.argv[3:] or DURING))
+ 
+ 
+ if __name__ == '__main__':

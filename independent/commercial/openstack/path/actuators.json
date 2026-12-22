@@ -1,0 +1,350 @@
+{
+ "label": "our judgment applied to published measurements and repository contents; nothing built or measured by us",
+ "command": "bin/light python3 -B -m independent.commercial.openstack.path.actuators",
+ "jobs": {
+  "arm": {
+   "hold": 3.2,
+   "peak": 9.6,
+   "at": 5.0
+  },
+  "leg": {
+   "hold": 17.28,
+   "peak": 34.56,
+   "at": 12.0
+  }
+ },
+ "order": [
+  "BHL 6512",
+  "COMPAct 7.2",
+  "COMPAct 14",
+  "Anti-backlash cycloidal",
+  "ODRI / Solo",
+  "SpryDrive",
+  "BHL 5010",
+  "RO80-IDSPG-16",
+  "Doggo",
+  "KRC-Actuator",
+  "OpenTorque"
+ ],
+ "first_in_share_of_weights": {
+  "BHL 6512": 0.697,
+  "COMPAct 7.2": 0.242,
+  "COMPAct 14": 0.0,
+  "Anti-backlash cycloidal": 0.015,
+  "ODRI / Solo": 0.045,
+  "SpryDrive": 0.0,
+  "BHL 5010": 0.0,
+  "RO80-IDSPG-16": 0.0,
+  "Doggo": 0.0,
+  "KRC-Actuator": 0.0,
+  "OpenTorque": 0.0
+ },
+ "top3_in_share_of_weights": {
+  "BHL 6512": 1.0,
+  "COMPAct 7.2": 0.909,
+  "COMPAct 14": 0.879,
+  "Anti-backlash cycloidal": 0.121,
+  "ODRI / Solo": 0.091,
+  "SpryDrive": 0.0,
+  "BHL 5010": 0.0,
+  "RO80-IDSPG-16": 0.0,
+  "Doggo": 0.0,
+  "KRC-Actuator": 0.0,
+  "OpenTorque": 0.0
+ },
+ "rows": {
+  "BHL 6512": {
+   "open": 0.917,
+   "measured": 0.833,
+   "sim": 0.583,
+   "mean": 0.778,
+   "reusable": true,
+   "hold_40c_nm": null,
+   "arm": "not known",
+   "leg": "not known",
+   "gear": {
+    "k_nm_rad": 319.0,
+    "backlash_rad": 0.0229,
+    "fric_load": 0.1111
+   },
+   "basis": {
+    "k_nm_rad": "published",
+    "backlash_rad": "published",
+    "fric_load": "published efficiency, converted by us"
+   }
+  },
+  "COMPAct 7.2": {
+   "open": 0.833,
+   "measured": 0.5,
+   "sim": 0.75,
+   "mean": 0.694,
+   "reusable": true,
+   "hold_40c_nm": null,
+   "arm": "not known",
+   "leg": "not known",
+   "gear": {
+    "ratio": 7.2,
+    "k_nm_rad": 242.7,
+    "backlash_rad": 0.0103,
+    "fric_load": 0.4286
+   },
+   "basis": {
+    "ratio": "published",
+    "k_nm_rad": "published",
+    "backlash_rad": "published",
+    "fric_load": "published efficiency, converted by us"
+   }
+  },
+  "COMPAct 14": {
+   "open": 0.833,
+   "measured": 0.5,
+   "sim": 0.75,
+   "mean": 0.694,
+   "reusable": true,
+   "hold_40c_nm": null,
+   "arm": "not known",
+   "leg": "not known",
+   "gear": {
+    "ratio": 14.0,
+    "k_nm_rad": 201.6,
+    "backlash_rad": 0.0454,
+    "fric_load": 0.6667
+   },
+   "basis": {
+    "ratio": "published",
+    "k_nm_rad": "published",
+    "backlash_rad": "published",
+    "fric_load": "published efficiency, converted by us"
+   }
+  },
+  "Anti-backlash cycloidal": {
+   "open": 1.0,
+   "measured": 0.25,
+   "sim": 0.25,
+   "mean": 0.5,
+   "reusable": true,
+   "hold_40c_nm": null,
+   "arm": "not known",
+   "leg": "not known",
+   "gear": {
+    "k_nm_rad": 242.7
+   },
+   "basis": {
+    "k_nm_rad": "estimate, borrowed from COMPAct 7.2"
+   }
+  },
+  "ODRI / Solo": {
+   "open": 1.0,
+   "measured": 0.083,
+   "sim": 0.333,
+   "mean": 0.472,
+   "reusable": true,
+   "hold_40c_nm": null,
+   "arm": "no",
+   "leg": "no",
+   "gear": {
+    "ratio": 9.0,
+    "k_nm_rad": 242.7
+   },
+   "basis": {
+    "ratio": "published",
+    "k_nm_rad": "estimate, borrowed from COMPAct 7.2"
+   }
+  },
+  "SpryDrive": {
+   "open": 0.833,
+   "measured": 0.083,
+   "sim": 0.25,
+   "mean": 0.389,
+   "reusable": true,
+   "hold_40c_nm": null,
+   "arm": "not known",
+   "leg": "not known",
+   "gear": {
+    "ratio": 7.0,
+    "backlash_rad": 0.0023,
+    "k_nm_rad": 242.7
+   },
+   "basis": {
+    "ratio": "published",
+    "backlash_rad": "published",
+    "k_nm_rad": "estimate, borrowed from COMPAct 7.2"
+   }
+  },
+  "BHL 5010": {
+   "open": 0.917,
+   "measured": 0.0,
+   "sim": 0.083,
+   "mean": 0.333,
+   "reusable": true,
+   "hold_40c_nm": null,
+   "arm": "not known",
+   "leg": "not known",
+   "gear": {
+    "k_nm_rad": 242.7
+   },
+   "basis": {
+    "k_nm_rad": "estimate, borrowed from COMPAct 7.2"
+   }
+  },
+  "RO80-IDSPG-16": {
+   "open": 0.833,
+   "measured": 0.0,
+   "sim": 0.167,
+   "mean": 0.333,
+   "reusable": true,
+   "hold_40c_nm": null,
+   "arm": "not known",
+   "leg": "not known",
+   "gear": {
+    "ratio": 16.0,
+    "k_nm_rad": 242.7
+   },
+   "basis": {
+    "ratio": "published",
+    "k_nm_rad": "estimate, borrowed from COMPAct 7.2"
+   }
+  },
+  "Doggo": {
+   "open": 0.75,
+   "measured": 0.0,
+   "sim": 0.167,
+   "mean": 0.306,
+   "reusable": true,
+   "hold_40c_nm": null,
+   "arm": "not known",
+   "leg": "not known",
+   "gear": {
+    "k_nm_rad": 242.7
+   },
+   "basis": {
+    "k_nm_rad": "estimate, borrowed from COMPAct 7.2"
+   }
+  },
+  "KRC-Actuator": {
+   "open": 0.833,
+   "measured": 0.0,
+   "sim": 0.0,
+   "mean": 0.278,
+   "reusable": true,
+   "hold_40c_nm": null,
+   "arm": "not known",
+   "leg": "not known",
+   "gear": {
+    "k_nm_rad": 242.7
+   },
+   "basis": {
+    "k_nm_rad": "estimate, borrowed from COMPAct 7.2"
+   }
+  },
+  "OpenTorque": {
+   "open": 0.833,
+   "measured": 0.0,
+   "sim": 0.0,
+   "mean": 0.278,
+   "reusable": true,
+   "hold_40c_nm": null,
+   "arm": "not known",
+   "leg": "not known",
+   "gear": {
+    "k_nm_rad": 242.7
+   },
+   "basis": {
+    "k_nm_rad": "estimate, borrowed from COMPAct 7.2"
+   }
+  },
+  "Michigan 7.5": {
+   "open": 0.333,
+   "measured": 0.833,
+   "sim": 0.833,
+   "mean": 0.666,
+   "reusable": false,
+   "hold_40c_nm": 4.08,
+   "arm": "no",
+   "leg": "no",
+   "gear": {
+    "ratio": 7.5,
+    "backlash_rad": 0.028,
+    "k_nm_rad": 242.7
+   },
+   "basis": {
+    "ratio": "published",
+    "backlash_rad": "published",
+    "k_nm_rad": "estimate, borrowed from COMPAct 7.2"
+   }
+  },
+  "Michigan 15": {
+   "open": 0.333,
+   "measured": 0.333,
+   "sim": 0.667,
+   "mean": 0.444,
+   "reusable": false,
+   "hold_40c_nm": 8.16,
+   "arm": "yes",
+   "leg": "no",
+   "gear": {
+    "ratio": 15.04,
+    "k_nm_rad": 242.7
+   },
+   "basis": {
+    "ratio": "published",
+    "k_nm_rad": "estimate, borrowed from COMPAct 7.2"
+   }
+  },
+  "C-QDD": {
+   "open": 0.0,
+   "measured": 0.417,
+   "sim": 0.5,
+   "mean": 0.306,
+   "reusable": false,
+   "hold_40c_nm": null,
+   "arm": "not known",
+   "leg": "not known",
+   "gear": {
+    "ratio": 10.0,
+    "backlash_rad": 0.00204,
+    "fric_load": 0.2151,
+    "k_nm_rad": 242.7
+   },
+   "basis": {
+    "ratio": "published",
+    "backlash_rad": "published",
+    "fric_load": "published efficiency, converted by us",
+    "k_nm_rad": "estimate, borrowed from COMPAct 7.2"
+   }
+  }
+ },
+ "simulated": {
+  "label": "our simulation, scenario swing, level joint. Fixed friction of the printed gears is our guess",
+  "rows": {
+   "bench gear 9:1, fixed friction 0.4057": {
+    "ended": "finished",
+    "why": "",
+    "error_mrad": 0.88,
+    "by_hand_mrad": 1.08,
+    "rings_at_hz": 104.9
+   },
+   "COMPAct 7.2, fixed friction 0.2": {
+    "ended": "finished",
+    "why": "",
+    "error_mrad": 2.13,
+    "by_hand_mrad": 2.58,
+    "rings_at_hz": 49.2
+   },
+   "COMPAct 14, fixed friction 0.2": {
+    "ended": "finished",
+    "why": "",
+    "error_mrad": 1.57,
+    "by_hand_mrad": 1.53,
+    "rings_at_hz": 26.7
+   },
+   "COMPAct 7.2, fixed friction 0": {
+    "ended": "refused",
+    "why": "knee: target jumps 0.01744 rad in one cycle, the speed limit allows 0.01201.",
+    "error_mrad": 1379.75,
+    "by_hand_mrad": 1.98,
+    "rings_at_hz": 49.2
+   }
+  }
+ }
+}

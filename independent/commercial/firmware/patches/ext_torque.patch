@@ -1,0 +1,137 @@
+--- a/fw/ext_torque.h
++++ b/fw/ext_torque.h
+@@ -0,0 +1,134 @@
++// Added to moteus by an independent study; not part of the vendor firmware.
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++#pragma once
++
++#include <algorithm>
++#include <array>
++#include <cmath>
++
++#include "mjlib/base/visitor.h"
++
++#include "fw/ccm.h"
++
++namespace moteus {
++
++/// (a) A measured torque curve, and friction compensation whose state
++/// remembers which way the joint was last pushed.
++///
++/// The curve is the rotor torque at evenly spaced phase currents.  The
++/// inverse, which the control interrupt needs, is resampled at evenly
++/// spaced torques whenever the configuration changes, so that neither
++/// direction searches or divides.
++class ExtTorque {
++ public:
++  static constexpr int kPoints = 17;
++
++  struct Config {
++    float max_A = 0.0f;  // current of the last point.  0 disables.
++    std::array<float, kPoints> torque_Nm = {};
++
++    // At the output.  Friction is coulomb + load_coeff * |torque|.
++    float coulomb_Nm = 0.0f;
++    float load_coeff = 0.0f;
++    float viscous = 0.0f;           // Nm per rev/s
++    float presliding_rev = 0.001f;  // travel over which friction reverses
++
++    template <typename Archive>
++    void Serialize(Archive* a) {
++      a->Visit(MJ_NVP(max_A));
++      a->Visit(MJ_NVP(torque_Nm));
++      a->Visit(MJ_NVP(coulomb_Nm));
++      a->Visit(MJ_NVP(load_coeff));
++      a->Visit(MJ_NVP(viscous));
++      a->Visit(MJ_NVP(presliding_rev));
++    }
++  };
++
++  // Main loop, with the control interrupt possibly running: a curve
++  // is only in use while valid_ is set.
++  void Update(float period_s) {
++    valid_ = false;
++    travel_scale_ = config.presliding_rev > 0.0f ?
++        period_s / config.presliding_rev : 0.0f;
++    if (!(config.max_A > 0.0f)) { return; }
++    for (int i = 1; i < kPoints; i++) {
++      if (!(config.torque_Nm[i] > config.torque_Nm[i - 1])) { return; }
++    }
++    constexpr float kLast = static_cast<float>(kPoints - 1);
++    const float step_A = config.max_A / kLast;
++    const float step_Nm = config.torque_Nm[kPoints - 1] / kLast;
++    inv_step_A_ = 1.0f / step_A;
++    inv_step_Nm_ = 1.0f / step_Nm;
++    int left = 0;
++    for (int i = 0; i < kPoints; i++) {
++      const float want = static_cast<float>(i) * step_Nm;
++      while (left < kPoints - 2 && config.torque_Nm[left + 1] < want) {
++        left++;
++      }
++      const float a = config.torque_Nm[left];
++      const float b = config.torque_Nm[left + 1];
++      current_A_[i] =
++          (static_cast<float>(left) + (want - a) / (b - a)) * step_A;
++    }
++    valid_ = true;
++  }
++
++  bool valid() const { return valid_; }
++
++  float ISR_TorqueToCurrent(float torque) const MOTEUS_CCM_ATTRIBUTE {
++    return Sample(current_A_, inv_step_Nm_, torque);
++  }
++
++  float ISR_CurrentToTorque(float current) const MOTEUS_CCM_ATTRIBUTE {
++    return Sample(config.torque_Nm, inv_step_A_, current);
++  }
++
++  /// The torque to add so that the load feels 'torque_Nm'.  Velocity is
++  /// the commanded one when there is one.
++  float ISR_Friction(float command_velocity, float measured_velocity,
++                     float torque_Nm) MOTEUS_CCM_ATTRIBUTE {
++    const float velocity =
++        command_velocity != 0.0f ? command_velocity : measured_velocity;
++    const float travel = velocity * travel_scale_;
++    const float next = state_ + travel - state_ * std::abs(travel);
++    state_ = std::min(1.0f, std::max(-1.0f, next));
++    return state_ * (config.coulomb_Nm +
++                     config.load_coeff * std::abs(torque_Nm)) +
++        velocity * config.viscous;
++  }
++
++  Config config;
++
++ private:
++  static float Sample(const std::array<float, kPoints>& table,
++                      float inv_step, float in)
++      MOTEUS_CCM_NOINLINE_ATTRIBUTE {
++    const float x = std::abs(in) * inv_step;
++    // Beyond the last point the last segment is extended.
++    const int left = std::min(kPoints - 2, static_cast<int>(x));
++    const float a = table[left];
++    return std::copysign(
++        a + (table[left + 1] - a) * (x - static_cast<float>(left)), in);
++  }
++
++  volatile bool valid_ = false;
++  float inv_step_A_ = 0.0f;
++  float inv_step_Nm_ = 0.0f;
++  float travel_scale_ = 0.0f;
++  float state_ = 0.0f;  // -1 to 1
++  std::array<float, kPoints> current_A_ = {};
++};
++
++}

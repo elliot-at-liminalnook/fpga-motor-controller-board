@@ -1,0 +1,134 @@
+[
+ {
+  "board": "libmoteus",
+  "K": 0.001,
+  "speed_filter": "tool default at 200 Hz current bandwidth",
+  "torque": 0.05,
+  "final_speed": 48.552047512275564,
+  "hand_final_speed": 50.0,
+  "rise_ms": 55.199999999999996,
+  "hand_rise_ms": 56.0,
+  "fault": 0
+ },
+ {
+  "board": "libmoteus",
+  "K": 0.004,
+  "speed_filter": "tool default at 200 Hz current bandwidth",
+  "torque": 0.05,
+  "final_speed": 12.411107969197873,
+  "hand_final_speed": 12.5,
+  "rise_ms": 13.600000000000001,
+  "hand_rise_ms": 14.0,
+  "fault": 0
+ },
+ {
+  "board": "libmoteus_n1",
+  "K": 0.001,
+  "speed_filter": "tool default at 200 Hz current bandwidth",
+  "torque": 0.05,
+  "final_speed": 48.42669227871459,
+  "hand_final_speed": 50.0,
+  "rise_ms": 55.29999999999999,
+  "hand_rise_ms": 56.0,
+  "fault": 0
+ },
+ {
+  "board": "libmoteus_n1",
+  "K": 0.004,
+  "speed_filter": "tool default at 200 Hz current bandwidth",
+  "torque": 0.05,
+  "final_speed": 12.493228516346552,
+  "hand_final_speed": 12.5,
+  "rise_ms": 13.399999999999995,
+  "hand_rise_ms": 14.0,
+  "fault": 0
+ },
+ {
+  "board": "libmoteus_x1",
+  "K": 0.001,
+  "speed_filter": "tool default at 200 Hz current bandwidth",
+  "torque": 0.05,
+  "final_speed": 48.45419545830365,
+  "hand_final_speed": 50.0,
+  "rise_ms": 55.66666666666667,
+  "hand_rise_ms": 56.0,
+  "fault": 0
+ },
+ {
+  "board": "libmoteus_x1",
+  "K": 0.004,
+  "speed_filter": "tool default at 200 Hz current bandwidth",
+  "torque": 0.05,
+  "final_speed": 12.49872609517853,
+  "hand_final_speed": 12.5,
+  "rise_ms": 13.266666666666662,
+  "hand_rise_ms": 14.0,
+  "fault": 0
+ },
+ {
+  "board": "libmoteus",
+  "K": 0.03,
+  "speed_filter": "tool default at 200 Hz current bandwidth",
+  "torque": 0.1,
+  "final_speed": 3.3321072798458258,
+  "hand_final_speed": 3.3333333333333335,
+  "rise_ms": 1.4333333333333282,
+  "hand_rise_ms": 1.8666666666666667,
+  "fault": 0
+ },
+ {
+  "board": "libmoteus",
+  "K": 0.03,
+  "speed_filter": "widest",
+  "torque": 0.1,
+  "final_speed": 3.351846359607455,
+  "hand_final_speed": 3.3333333333333335,
+  "rise_ms": 1.6333333333333337,
+  "hand_rise_ms": 1.8666666666666667,
+  "fault": 0
+ },
+ {
+  "board": "libmoteus_n1",
+  "K": 0.03,
+  "speed_filter": "tool default at 200 Hz current bandwidth",
+  "torque": 0.1,
+  "final_speed": 3.3276403725310235,
+  "hand_final_speed": 3.3333333333333335,
+  "rise_ms": 1.3999999999999986,
+  "hand_rise_ms": 1.8666666666666667,
+  "fault": 0
+ },
+ {
+  "board": "libmoteus_n1",
+  "K": 0.03,
+  "speed_filter": "widest",
+  "torque": 0.1,
+  "final_speed": 3.33234112452506,
+  "hand_final_speed": 3.3333333333333335,
+  "rise_ms": 1.5000000000000013,
+  "hand_rise_ms": 1.8666666666666667,
+  "fault": 0
+ },
+ {
+  "board": "libmoteus_x1",
+  "K": 0.03,
+  "speed_filter": "tool default at 200 Hz current bandwidth",
+  "torque": 0.1,
+  "final_speed": 3.32704372506826,
+  "hand_final_speed": 3.3333333333333335,
+  "rise_ms": 1.3999999999999986,
+  "hand_rise_ms": 1.8666666666666667,
+  "fault": 0
+ },
+ {
+  "board": "libmoteus_x1",
+  "K": 0.03,
+  "speed_filter": "widest",
+  "torque": 0.1,
+  "final_speed": 3.32767362985873,
+  "hand_final_speed": 3.3333333333333335,
+  "rise_ms": 1.4666666666666717,
+  "hand_rise_ms": 1.8666666666666667,
+  "fault": 0
+ }
+]

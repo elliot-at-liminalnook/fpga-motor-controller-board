@@ -1,0 +1,428 @@
+{
+ "label": "our simulation; moteus rows execute vendor code",
+ "fingers": [
+  {
+   "name": "FINGERS rebuilt, 1.0 ms",
+   "drive": "perfect",
+   "finger": "gl30",
+   "loop_ms": 1.0,
+   "of": 40,
+   "passed": {
+    "touch": [
+     39,
+     0.59
+    ],
+    "fragile": [
+     36,
+     0.68
+    ],
+    "gram": [
+     27,
+     0.64
+    ],
+    "hold": [
+     40,
+     0.15
+    ],
+    "squeeze": [
+     22,
+     0.93
+    ],
+    "wave": [
+     34,
+     0.55
+    ]
+   }
+  },
+  {
+   "name": "same, friction may stretch before it slips, 1.0 ms",
+   "drive": "perfect",
+   "finger": "gl30",
+   "loop_ms": 1.0,
+   "of": 40,
+   "passed": {
+    "touch": [
+     24,
+     0.79
+    ],
+    "fragile": [
+     19,
+     5.04
+    ],
+    "gram": [
+     0,
+     5.68
+    ],
+    "hold": [
+     28,
+     0.66
+    ],
+    "squeeze": [
+     22,
+     0.98
+    ],
+    "wave": [
+     26,
+     0.72
+    ]
+   }
+  },
+  {
+   "name": "same, real moteus code at 0.6 code, 1.0 ms",
+   "drive": "moteus",
+   "finger": "gl30",
+   "loop_ms": 1.0,
+   "of": 40,
+   "passed": {
+    "touch": [
+     29,
+     0.74
+    ],
+    "fragile": [
+     20,
+     2.17
+    ],
+    "gram": [
+     0,
+     4.15
+    ],
+    "hold": [
+     30,
+     0.42
+    ],
+    "squeeze": [
+     21,
+     0.92
+    ],
+    "wave": [
+     29,
+     0.65
+    ]
+   }
+  },
+  {
+   "name": "FINGERS rebuilt, 0.25 ms",
+   "drive": "perfect",
+   "finger": "gl30",
+   "loop_ms": 0.25,
+   "of": 40,
+   "passed": {
+    "touch": [
+     40,
+     0.58
+    ],
+    "fragile": [
+     40,
+     0.69
+    ],
+    "gram": [
+     31,
+     0.36
+    ],
+    "hold": [
+     40,
+     0.13
+    ],
+    "squeeze": [
+     34,
+     0.91
+    ],
+    "wave": [
+     40,
+     0.39
+    ]
+   }
+  },
+  {
+   "name": "same, friction may stretch before it slips, 0.25 ms",
+   "drive": "perfect",
+   "finger": "gl30",
+   "loop_ms": 0.25,
+   "of": 40,
+   "passed": {
+    "touch": [
+     39,
+     0.58
+    ],
+    "fragile": [
+     40,
+     0.7
+    ],
+    "gram": [
+     17,
+     1.25
+    ],
+    "hold": [
+     40,
+     0.19
+    ],
+    "squeeze": [
+     30,
+     0.92
+    ],
+    "wave": [
+     30,
+     0.5
+    ]
+   }
+  },
+  {
+   "name": "same, real moteus code at 0.6 code, 0.25 ms",
+   "drive": "moteus",
+   "finger": "gl30",
+   "loop_ms": 0.25,
+   "of": 40,
+   "passed": {
+    "touch": [
+     40,
+     0.56
+    ],
+    "fragile": [
+     40,
+     0.68
+    ],
+    "gram": [
+     30,
+     0.41
+    ],
+    "hold": [
+     40,
+     0.14
+    ],
+    "squeeze": [
+     30,
+     0.92
+    ],
+    "wave": [
+     33,
+     0.39
+    ]
+   }
+  }
+ ],
+ "tasks": [
+  {
+   "name": "TASKS rebuilt, perfect",
+   "drive": "perfect",
+   "finger": "tendon",
+   "loop_ms": 1.0,
+   "of": 40,
+   "passed": {
+    "stair": [
+     38,
+     0.41
+    ]
+   }
+  },
+  {
+   "name": "TASKS rebuilt, reve",
+   "drive": "reve",
+   "finger": "tendon",
+   "loop_ms": 1.0,
+   "of": 40,
+   "passed": {
+    "stair": [
+     38,
+     0.43
+    ]
+   }
+  },
+  {
+   "name": "TASKS rebuilt, moteus, gain 20",
+   "drive": "moteus",
+   "finger": "tendon",
+   "loop_ms": 1.0,
+   "of": 40,
+   "passed": {
+    "stair": [
+     28,
+     0.71
+    ]
+   }
+  },
+  {
+   "name": "TASKS rebuilt, moteus, gain 40",
+   "drive": "moteus",
+   "finger": "tendon",
+   "loop_ms": 1.0,
+   "of": 40,
+   "passed": {
+    "stair": [
+     36,
+     0.62
+    ]
+   }
+  },
+  {
+   "name": "TASKS, moteus gain 20, quiet pad (2 mN)",
+   "drive": "moteus",
+   "finger": "tendon",
+   "loop_ms": 1.0,
+   "of": 40,
+   "passed": {
+    "stair": [
+     30,
+     0.76
+    ]
+   }
+  },
+  {
+   "name": "TASKS, pad zero error never above 2 mN, perfect",
+   "drive": "perfect",
+   "finger": "tendon",
+   "loop_ms": 1.0,
+   "of": 40,
+   "passed": {
+    "stair": [
+     40,
+     0.4
+    ]
+   }
+  },
+  {
+   "name": "TASKS, pad zero error never above 2 mN, reve",
+   "drive": "reve",
+   "finger": "tendon",
+   "loop_ms": 1.0,
+   "of": 40,
+   "passed": {
+    "stair": [
+     40,
+     0.4
+    ]
+   }
+  },
+  {
+   "name": "TASKS, pad zero error never above 2 mN, moteus, gain 20",
+   "drive": "moteus",
+   "finger": "tendon",
+   "loop_ms": 1.0,
+   "of": 40,
+   "passed": {
+    "stair": [
+     32,
+     0.71
+    ]
+   }
+  },
+  {
+   "name": "TASKS, pad zero error never above 2 mN, moteus, gain 40",
+   "drive": "moteus",
+   "finger": "tendon",
+   "loop_ms": 1.0,
+   "of": 40,
+   "passed": {
+    "stair": [
+     37,
+     0.61
+    ]
+   }
+  }
+ ],
+ "swap": [
+  {
+   "name": "TASKS law and pad, gain 20, 0.6 codes fast",
+   "drive": "moteus",
+   "finger": "tendon",
+   "loop_ms": 1.0,
+   "of": 40,
+   "passed": {
+    "stair": [
+     28,
+     0.71
+    ]
+   }
+  },
+  {
+   "name": "TASKS law and pad, gain 40, 0.6 codes fast",
+   "drive": "moteus",
+   "finger": "tendon",
+   "loop_ms": 1.0,
+   "of": 40,
+   "passed": {
+    "stair": [
+     36,
+     0.62
+    ]
+   }
+  },
+  {
+   "name": "searched settings (TASKS law), 2 mN pad, gain 40, 1 ms, 0.6 codes fast",
+   "drive": "moteus",
+   "finger": "tendon",
+   "loop_ms": 1.0,
+   "of": 40,
+   "passed": {
+    "stair": [
+     40,
+     0.24
+    ]
+   }
+  },
+  {
+   "name": "searched settings (TASKS law), 2 mN pad, gain 40, 0.25 ms, 0.6 codes fast",
+   "drive": "moteus",
+   "finger": "tendon",
+   "loop_ms": 0.25,
+   "of": 40,
+   "passed": {
+    "stair": [
+     40,
+     0.27
+    ]
+   }
+  },
+  {
+   "name": "TASKS law and pad, gain 20, 4.7 codes fast",
+   "drive": "moteus",
+   "finger": "tendon",
+   "loop_ms": 1.0,
+   "of": 40,
+   "passed": {
+    "stair": [
+     0,
+     2.25
+    ]
+   }
+  },
+  {
+   "name": "TASKS law and pad, gain 40, 4.7 codes fast",
+   "drive": "moteus",
+   "finger": "tendon",
+   "loop_ms": 1.0,
+   "of": 40,
+   "passed": {
+    "stair": [
+     19,
+     1.04
+    ]
+   }
+  },
+  {
+   "name": "searched settings (TASKS law), 2 mN pad, gain 40, 1 ms, 4.7 codes fast",
+   "drive": "moteus",
+   "finger": "tendon",
+   "loop_ms": 1.0,
+   "of": 40,
+   "passed": {
+    "stair": [
+     28,
+     0.86
+    ]
+   }
+  },
+  {
+   "name": "searched settings (TASKS law), 2 mN pad, gain 40, 0.25 ms, 4.7 codes fast",
+   "drive": "moteus",
+   "finger": "tendon",
+   "loop_ms": 0.25,
+   "of": 40,
+   "passed": {
+    "stair": [
+     35,
+     0.69
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+# Our own small program around a copy of the emulator library (see build.sh).
+[package]
+name = "firstjoint_probe"
+version = "0.0.0"
+edition = "2021"
+license = "Apache-2.0"
+publish = false
+
+[dependencies]
+moteus_emulator = { path = "../emu" }
+moteus = { path = "../../../vendor/moteus/lib/rust/moteus", default-features = false }
+
+[profile.release]
+opt-level = 3
+debug = false

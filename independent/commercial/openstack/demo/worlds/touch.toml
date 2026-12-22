@@ -1,0 +1,5 @@
+# What stands around the robot. Test scripts are not told. Metres, world axes. The heel meets the pad at a knee angle of 0.40 rad.
+schema = 1
+[[pad]]
+centre_m = [-0.2772, 0.09, -0.736]
+size_m = [0.1, 0.2, 0.2]

@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Build the changed-copy study's emulator. Same vendor sources, caches and limits as emulator/cargo.
+set -euo pipefail
+HERE="$(cd "$(dirname "$0")/../../.." && pwd)"
+python3 -B "$HERE/studies/forkspec/emu/prepare.py"
+export CARGO_HOME="$HERE/build/cargo-home" CARGO_TARGET_DIR="$HERE/build/forkspec/target"
+export CARGO_BUILD_JOBS=1 MOTEUS_VENDOR="$HERE/vendor/moteus"
+cd "$HERE/build/forkspec/emu"
+RTIMEOUT="${RTIMEOUT:-600}" exec "$HERE/bin/light" cargo "$@"

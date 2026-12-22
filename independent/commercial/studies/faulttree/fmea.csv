@@ -1,0 +1,14 @@
+cause,likely per joint or robot in 500 h,what the joint does,bought alone,bought with cut,bought with reset lead,certified,custom
+Transistor shorts,0.0077,Drags or locks. No sustained runaway,Fuse only,"Fuse, then branch cut. Drag stays","Reset useless. Fuse, then main contactor. Drag stays",Fuse only. Maker warns of up to 180 electrical degrees,Gate stop useless. Branch cut. Drag stays
+Gate driver sticks on,5.1e-06,As a shorted transistor,Fuse only,Branch cut,"Reset useless. Fuse, then main contactor","Gate power removed, may help. Fuse",Enable may not reach the stage. Branch cut
+Processor stops,0.00031,Jams within a few degrees if the load stays put. Slips and drops the load if the load rises,Person,Watcher and cut,Watcher and reset,Person presses stop,Own veto
+"Firmware bug, every axis",0.01,"Any joint, or all, can run away",Person,Watcher and cut,Watcher and reset,Person presses stop,"Own veto, same author unless open firmware is ported"
+Position sensor slips or misreads,2.5e-06,Runs away,"Two settings, off as shipped, position mode only","Settings, then output sensor","Settings, then output sensor","Drive checks, then person","Own check, then output sensor"
+Wire or connector,0.01,Mostly limp or jammed,"Settings, timeout","Settings, then output sensor","Settings, then output sensor",Drive checks,Own check
+Returned energy meets an open supply,0.1,Drive can be destroyed,"Firmware limit, may be too slow",Clamp,Clamp,Needs a clamp you add,Clamp
+Wrong setting,0.12,Can run away at first start,Set-up test,"Watcher, unless it shares the mistake","Watcher, unless it shares the mistake","Set-up test, person","Veto, unless it shares the mistake"
+Watcher or stop path dead,0.02,Nothing until a second fault,None fitted,Start-up test. Processor stall cuts power,Start-up test: drive must vanish from the bus,None fitted,Start-up test
+Watcher trips falsely,1,Power goes. Load falls without a brake,None fitted,Every joint on the branch needs its brake,One joint needs its brake,None fitted,One joint needs its brake
+Operator command,0.012,"Moves as told, wrongly",Person,Speed and position limits,Speed and position limits,Person presses stop,Speed and position limits
+Flaw in a first supply cut or watcher board,0.1,Joints lose power. The cut card can also damage drives,None fitted,"Brake, fuse",Brake. Carries no motor power,None fitted,Counted in the drive
+Unproven drive hardware,0.15,"Anything above, on every axis",Small,Small,Small,Smallest,Largest new hardware risk

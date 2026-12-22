@@ -1,0 +1,44 @@
+schema = 1
+about = "Contact: the knee swings the heel back against a pad, with a fifth of its stiffness, presses 0.04 rad past it and lets go."
+robot = "../robots/knee1"
+script = "../scripts/move.py"
+world = "../worlds/touch.toml"
+duration_s = 1.7
+control_hz = 500
+
+[args]
+guard_rad = 0.15
+[args.stiffness]
+left_knee = 0.2
+[args.moves]
+left_knee = [[0.10, 0.60, 0.44], [1.20, 0.40, 0.0]]
+
+[[check]]
+name = "presses"
+signal = "truth/body/push_x_n"
+measure = "mean"
+from_s = 1.0
+to_s = 1.18
+at_least = 2.0
+why = "design: clearly above what gear friction alone can hide (0.4 N.m / 0.34 m = 1.2 N)"
+[[check]]
+name = "does not hit hard"
+signal = "truth/body/push_x_n"
+measure = "max_abs"
+from_s = 0.1
+limit = 100
+why = "hand: heel at 0.26 m/s, 0.85 kg behind it, two 20 kN/m spheres: 0.26 * sqrt(40000 * 0.85) = 48 N, doubled. First set to 40 N, a guess that forgot the impact; changed after the first run failed it"
+[[check]]
+name = "lets go"
+signal = "truth/body/push_x_n"
+measure = "max_abs"
+from_s = 1.6
+limit = 0
+why = "design: the heel is back under the knee"
+[[check]]
+name = "no fault"
+signal = "seen/left_knee/fault"
+measure = "max_abs"
+from_s = 0.02
+limit = 0
+why = "design"

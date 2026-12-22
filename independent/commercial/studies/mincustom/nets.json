@@ -1,0 +1,914 @@
+{
+ "label": "read from vendor schematics at the pinned commit",
+ "boards": {
+  "c1": {
+   "MOTOR_ENABLE reaches only processor and driver": true,
+   "MOTOR_HIZ reaches only processor and driver": true,
+   "MOTOR1 reaches only processor and driver": true,
+   "MOTOR2 reaches only processor and driver": true,
+   "MOTOR3 reaches only processor and driver": true,
+   "reset reaches processor": true,
+   "reset reaches debug connector, pin": "2",
+   "reset capacitor": "0.1uF",
+   "anything else on reset": []
+  },
+  "x1": {
+   "MOTOR_ENABLE reaches only processor and driver": true,
+   "MOTOR_HIZ reaches only processor and driver": true,
+   "MOTOR1 reaches only processor and driver": true,
+   "MOTOR2 reaches only processor and driver": true,
+   "MOTOR3 reaches only processor and driver": true,
+   "reset reaches processor": true,
+   "reset reaches debug connector, pin": "2",
+   "reset capacitor": "0.1uF",
+   "anything else on reset": []
+  },
+  "r5": {
+   "MOTOR_ENABLE reaches only processor and driver": true,
+   "MOTOR_HIZ reaches only processor and driver": true,
+   "MOTOR1 reaches only processor and driver": true,
+   "MOTOR2 reaches only processor and driver": true,
+   "MOTOR3 reaches only processor and driver": true,
+   "reset reaches processor": true,
+   "reset reaches debug connector, pin": "2",
+   "reset capacitor": "0.1uF",
+   "anything else on reset": []
+  },
+  "n1 r1.3": {
+   "MOTOR_ENABLE reaches only processor and driver": true,
+   "MOTOR_HIZ reaches only processor and driver": true,
+   "MOTOR1 reaches only processor and driver": true,
+   "MOTOR2 reaches only processor and driver": true,
+   "MOTOR3 reaches only processor and driver": true,
+   "reset reaches processor": true,
+   "reset reaches debug connector, pin": "2",
+   "reset capacitor": "0.1uF",
+   "anything else on reset": []
+  },
+  "r4.11": {
+   "MOTOR_ENABLE reaches only processor and driver": true,
+   "MOTOR_HIZ reaches only processor and driver": true,
+   "MOTOR1 reaches only processor and driver": false,
+   "MOTOR2 reaches only processor and driver": false,
+   "MOTOR3 reaches only processor and driver": false,
+   "reset reaches processor": true,
+   "reset reaches debug connector, pin": "2",
+   "reset capacitor": "0.1uF",
+   "anything else on reset": []
+  }
+ },
+ "nets": {
+  "c1": {
+   "MOTOR1": [
+    [
+     "DRV8323SRTAR",
+     "U4",
+     "34"
+    ],
+    [
+     "STM32G474CEU6",
+     "U3",
+     "8"
+    ]
+   ],
+   "MOTOR2": [
+    [
+     "DRV8323SRTAR",
+     "U4",
+     "36"
+    ],
+    [
+     "STM32G474CEU6",
+     "U3",
+     "9"
+    ]
+   ],
+   "MOTOR3": [
+    [
+     "DRV8323SRTAR",
+     "U4",
+     "38"
+    ],
+    [
+     "STM32G474CEU6",
+     "U3",
+     "10"
+    ]
+   ],
+   "MOTOR_ENABLE": [
+    [
+     "DRV8323SRTAR",
+     "U4",
+     "30"
+    ],
+    [
+     "STM32G474CEU6",
+     "U3",
+     "3"
+    ]
+   ],
+   "MOTOR_HIZ": [
+    [
+     "DRV8323SRTAR",
+     "U4",
+     "35"
+    ],
+    [
+     "DRV8323SRTAR",
+     "U4",
+     "37"
+    ],
+    [
+     "DRV8323SRTAR",
+     "U4",
+     "39"
+    ],
+    [
+     "STM32G474CEU6",
+     "U3",
+     "4"
+    ]
+   ],
+   "NRST": [
+    [
+     "0.1uF",
+     "C6",
+     "1"
+    ],
+    [
+     "S6B-ZR-SM4A-TF(LF)(SN)",
+     "SWD1",
+     "2"
+    ],
+    [
+     "STM32G474CEU6",
+     "U3",
+     "7"
+    ]
+   ]
+  },
+  "x1": {
+   "MOTOR1": [
+    [
+     "DRV8353SRTAR",
+     "U5",
+     "32"
+    ],
+    [
+     "STM32G474CEU6",
+     "U4",
+     "8"
+    ]
+   ],
+   "MOTOR2": [
+    [
+     "DRV8353SRTAR",
+     "U5",
+     "34"
+    ],
+    [
+     "STM32G474CEU6",
+     "U4",
+     "9"
+    ]
+   ],
+   "MOTOR3": [
+    [
+     "DRV8353SRTAR",
+     "U5",
+     "36"
+    ],
+    [
+     "STM32G474CEU6",
+     "U4",
+     "10"
+    ]
+   ],
+   "MOTOR_ENABLE": [
+    [
+     "DRV8353SRTAR",
+     "U5",
+     "31"
+    ],
+    [
+     "STM32G474CEU6",
+     "U4",
+     "3"
+    ]
+   ],
+   "MOTOR_HIZ": [
+    [
+     "DRV8353SRTAR",
+     "U5",
+     "33"
+    ],
+    [
+     "DRV8353SRTAR",
+     "U5",
+     "35"
+    ],
+    [
+     "DRV8353SRTAR",
+     "U5",
+     "37"
+    ],
+    [
+     "STM32G474CEU6",
+     "U4",
+     "4"
+    ]
+   ],
+   "NRST": [
+    [
+     "0.1uF",
+     "C11",
+     "1"
+    ],
+    [
+     "S6B-ZR-SM4A-TF(LF)(SN)",
+     "SWD1",
+     "2"
+    ],
+    [
+     "STM32G474CEU6",
+     "U4",
+     "7"
+    ]
+   ]
+  },
+  "r5": {
+   "MOTOR1": [
+    [
+     "DRV8353SRTAR",
+     "U5",
+     "32"
+    ],
+    [
+     "STM32G474CEU6",
+     "U3",
+     "8"
+    ]
+   ],
+   "MOTOR2": [
+    [
+     "DRV8353SRTAR",
+     "U5",
+     "34"
+    ],
+    [
+     "STM32G474CEU6",
+     "U3",
+     "9"
+    ]
+   ],
+   "MOTOR3": [
+    [
+     "DRV8353SRTAR",
+     "U5",
+     "36"
+    ],
+    [
+     "STM32G474CEU6",
+     "U3",
+     "10"
+    ]
+   ],
+   "MOTOR_ENABLE": [
+    [
+     "DRV8353SRTAR",
+     "U5",
+     "31"
+    ],
+    [
+     "STM32G474CEU6",
+     "U3",
+     "3"
+    ]
+   ],
+   "MOTOR_HIZ": [
+    [
+     "DRV8353SRTAR",
+     "U5",
+     "33"
+    ],
+    [
+     "DRV8353SRTAR",
+     "U5",
+     "35"
+    ],
+    [
+     "DRV8353SRTAR",
+     "U5",
+     "37"
+    ],
+    [
+     "STM32G474CEU6",
+     "U3",
+     "4"
+    ]
+   ],
+   "NRST": [
+    [
+     "0.1uF",
+     "C8",
+     "1"
+    ],
+    [
+     "S6B-ZR-SM4A-TF(LF)(SN)",
+     "SWD1",
+     "2"
+    ],
+    [
+     "STM32G474CEU6",
+     "U3",
+     "7"
+    ]
+   ]
+  },
+  "n1 r1.3": {
+   "NRST": [
+    [
+     "0.1uF",
+     "C9",
+     "P$1"
+    ],
+    [
+     "JST-ZH6",
+     "SWD",
+     "2"
+    ],
+    [
+     "STM32G474CEU6",
+     "U3",
+     "PG10-NRST"
+    ]
+   ],
+   "MOTOR1": [
+    [
+     "DRV8353S",
+     "U7",
+     "INHA"
+    ],
+    [
+     "STM32G474CEU6",
+     "U3",
+     "PA0"
+    ]
+   ],
+   "MOTOR2": [
+    [
+     "DRV8353S",
+     "U7",
+     "INHB"
+    ],
+    [
+     "STM32G474CEU6",
+     "U3",
+     "PA1"
+    ]
+   ],
+   "MOTOR3": [
+    [
+     "DRV8353S",
+     "U7",
+     "INHC"
+    ],
+    [
+     "STM32G474CEU6",
+     "U3",
+     "PA2"
+    ]
+   ],
+   "MOTOR_HIZ": [
+    [
+     "DRV8353S",
+     "U7",
+     "INLA"
+    ],
+    [
+     "DRV8353S",
+     "U7",
+     "INLB"
+    ],
+    [
+     "DRV8353S",
+     "U7",
+     "INLC"
+    ],
+    [
+     "STM32G474CEU6",
+     "U3",
+     "PC15-OSC32_OUT"
+    ]
+   ],
+   "MOTOR_ENABLE": [
+    [
+     "DRV8353S",
+     "U7",
+     "ENABLE"
+    ],
+    [
+     "STM32G474CEU6",
+     "U3",
+     "PC14-OSC32_IN"
+    ]
+   ]
+  },
+  "r4.11": {
+   "NRST": [
+    [
+     "0.1uF",
+     "C3",
+     "P$1"
+    ],
+    [
+     "JST-ZH6",
+     "SWD",
+     "2"
+    ],
+    [
+     "STM32G474CEU6",
+     "U1",
+     "PG10-NRST"
+    ]
+   ],
+   "MOTOR1": [
+    [
+     "DRV8353S",
+     "U5",
+     "INHA"
+    ],
+    [
+     "PAD",
+     "MOT1",
+     "P$1"
+    ],
+    [
+     "STM32G474CEU6",
+     "U1",
+     "PA0"
+    ]
+   ],
+   "MOTOR2": [
+    [
+     "DRV8353S",
+     "U5",
+     "INHB"
+    ],
+    [
+     "PAD",
+     "MOT2",
+     "P$1"
+    ],
+    [
+     "STM32G474CEU6",
+     "U1",
+     "PA1"
+    ]
+   ],
+   "MOTOR3": [
+    [
+     "DRV8353S",
+     "U5",
+     "INHC"
+    ],
+    [
+     "PAD",
+     "MOT3",
+     "P$1"
+    ],
+    [
+     "STM32G474CEU6",
+     "U1",
+     "PA2"
+    ]
+   ],
+   "MOTOR_HIZ": [
+    [
+     "DRV8353S",
+     "U5",
+     "INLA"
+    ],
+    [
+     "DRV8353S",
+     "U5",
+     "INLB"
+    ],
+    [
+     "DRV8353S",
+     "U5",
+     "INLC"
+    ],
+    [
+     "STM32G474CEU6",
+     "U1",
+     "PB7"
+    ]
+   ],
+   "MOTOR_ENABLE": [
+    [
+     "DRV8353S",
+     "U5",
+     "ENABLE"
+    ],
+    [
+     "STM32G474CEU6",
+     "U1",
+     "PA3"
+    ]
+   ]
+  }
+ },
+ "maker_drawing_labels_on_debug_connector": {
+  "c1": {
+   "names_reset": true,
+   "has_SWDIO": true,
+   "label_on_pin_2": "NRST"
+  },
+  "x1": {
+   "names_reset": true,
+   "has_SWDIO": true,
+   "label_on_pin_2": "NRST"
+  },
+  "r5": {
+   "names_reset": true,
+   "has_SWDIO": true,
+   "label_on_pin_2": "NRST"
+  },
+  "n1": {
+   "names_reset": false,
+   "has_SWDIO": true,
+   "label_on_pin_2": "GND"
+  },
+  "r4": {
+   "names_reset": false,
+   "has_SWDIO": true,
+   "label_on_pin_2": "GND"
+  }
+ },
+ "debug_connector_pins": {
+  "c1": {
+   "6": "+3V",
+   "2": "NRST",
+   "5": "SWCLK",
+   "3": "SWDIO",
+   "4": "GND",
+   "1": "unconnected-(SWD1-Pad1)",
+   "SH1": "unconnected-(SWD1-SHIELD-PadSH1)",
+   "SH2": "unconnected-(SWD1-SHIELD-PadSH2)"
+  },
+  "x1": {
+   "6": "+3V",
+   "2": "NRST",
+   "5": "SWCLK",
+   "3": "SWDIO",
+   "4": "GND",
+   "1": "unconnected-(SWD1-Pad1)",
+   "SH1": "unconnected-(SWD1-SHIELD-PadSH1)",
+   "SH2": "unconnected-(SWD1-SHIELD-PadSH2)"
+  },
+  "r5": {
+   "6": "+3V",
+   "2": "NRST",
+   "5": "SWCLK",
+   "3": "SWDIO",
+   "4": "GND",
+   "1": "unconnected-(SWD1-Pad1)",
+   "SH1": "unconnected-(SWD1-SHIELD-PadSH1)",
+   "SH2": "unconnected-(SWD1-SHIELD-PadSH2)"
+  },
+  "n1 r1.3": {
+   "6": "+3V3",
+   "4": "GND",
+   "2": "NRST",
+   "5": "SWCLK",
+   "3": "SWDIO"
+  },
+  "r4.11": {
+   "6": "+3V3",
+   "4": "GND",
+   "2": "NRST",
+   "5": "SWCLK",
+   "3": "SWDIO"
+  }
+ },
+ "licence": {
+  "repository_LICENSE_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+  "first_line": "Version 2.0, January 2004",
+  "files": {
+   "c1/aux1.kicad_sch": {
+    "apache_notes": 0,
+    "third_party_all_rights_reserved": 0,
+    "mentions_SnapEDA": 0,
+    "mentions_moteus_or_mjbots": 10
+   },
+   "c1/aux2.kicad_sch": {
+    "apache_notes": 0,
+    "third_party_all_rights_reserved": 0,
+    "mentions_SnapEDA": 3,
+    "mentions_moteus_or_mjbots": 25
+   },
+   "c1/bulk_capacitance.kicad_sch": {
+    "apache_notes": 0,
+    "third_party_all_rights_reserved": 0,
+    "mentions_SnapEDA": 0,
+    "mentions_moteus_or_mjbots": 13
+   },
+   "c1/can.kicad_sch": {
+    "apache_notes": 0,
+    "third_party_all_rights_reserved": 0,
+    "mentions_SnapEDA": 3,
+    "mentions_moteus_or_mjbots": 13
+   },
+   "c1/current_sense.kicad_sch": {
+    "apache_notes": 0,
+    "third_party_all_rights_reserved": 0,
+    "mentions_SnapEDA": 0,
+    "mentions_moteus_or_mjbots": 7
+   },
+   "c1/gate_driver.kicad_sch": {
+    "apache_notes": 0,
+    "third_party_all_rights_reserved": 0,
+    "mentions_SnapEDA": 0,
+    "mentions_moteus_or_mjbots": 12
+   },
+   "c1/h_bridge.kicad_sch": {
+    "apache_notes": 0,
+    "third_party_all_rights_reserved": 0,
+    "mentions_SnapEDA": 0,
+    "mentions_moteus_or_mjbots": 20
+   },
+   "c1/led_sense.kicad_sch": {
+    "apache_notes": 0,
+    "third_party_all_rights_reserved": 0,
+    "mentions_SnapEDA": 0,
+    "mentions_moteus_or_mjbots": 6
+   },
+   "c1/moteus.kicad_sym": {
+    "apache_notes": 0,
+    "third_party_all_rights_reserved": 0,
+    "mentions_SnapEDA": 13,
+    "mentions_moteus_or_mjbots": 0
+   },
+   "c1/moteus_c1.kicad_pcb": {
+    "apache_notes": 0,
+    "third_party_all_rights_reserved": 0,
+    "mentions_SnapEDA": 0,
+    "mentions_moteus_or_mjbots": 38
+   },
+   "c1/moteus_c1.kicad_sch": {
+    "apache_notes": 1,
+    "third_party_all_rights_reserved": 0,
+    "mentions_SnapEDA": 0,
+    "mentions_moteus_or_mjbots": 17
+   },
+   "c1/power_input.kicad_sch": {
+    "apache_notes": 0,
+    "third_party_all_rights_reserved": 0,
+    "mentions_SnapEDA": 4,
+    "mentions_moteus_or_mjbots": 34
+   },
+   "c1/stm32g4.kicad_sch": {
+    "apache_notes": 0,
+    "third_party_all_rights_reserved": 0,
+    "mentions_SnapEDA": 3,
+    "mentions_moteus_or_mjbots": 23
+   },
+   "c1/vt_sense.kicad_sch": {
+    "apache_notes": 0,
+    "third_party_all_rights_reserved": 0,
+    "mentions_SnapEDA": 0,
+    "mentions_moteus_or_mjbots": 10
+   },
+   "x1/aux1.kicad_sch": {
+    "apache_notes": 0,
+    "third_party_all_rights_reserved": 0,
+    "mentions_SnapEDA": 0,
+    "mentions_moteus_or_mjbots": 25
+   },
+   "x1/aux2.kicad_sch": {
+    "apache_notes": 0,
+    "third_party_all_rights_reserved": 0,
+    "mentions_SnapEDA": 3,
+    "mentions_moteus_or_mjbots": 25
+   },
+   "x1/bulk_capacitance.kicad_sch": {
+    "apache_notes": 0,
+    "third_party_all_rights_reserved": 0,
+    "mentions_SnapEDA": 0,
+    "mentions_moteus_or_mjbots": 37
+   },
+   "x1/can.kicad_sch": {
+    "apache_notes": 0,
+    "third_party_all_rights_reserved": 0,
+    "mentions_SnapEDA": 3,
+    "mentions_moteus_or_mjbots": 16
+   },
+   "x1/current_sense.kicad_sch": {
+    "apache_notes": 0,
+    "third_party_all_rights_reserved": 0,
+    "mentions_SnapEDA": 0,
+    "mentions_moteus_or_mjbots": 7
+   },
+   "x1/fan.kicad_sch": {
+    "apache_notes": 0,
+    "third_party_all_rights_reserved": 0,
+    "mentions_SnapEDA": 0,
+    "mentions_moteus_or_mjbots": 4
+   },
+   "x1/gate_driver.kicad_sch": {
+    "apache_notes": 0,
+    "third_party_all_rights_reserved": 0,
+    "mentions_SnapEDA": 0,
+    "mentions_moteus_or_mjbots": 13
+   },
+   "x1/h_bridge.kicad_sch": {
+    "apache_notes": 0,
+    "third_party_all_rights_reserved": 0,
+    "mentions_SnapEDA": 0,
+    "mentions_moteus_or_mjbots": 15
+   },
+   "x1/led_sense.kicad_sch": {
+    "apache_notes": 0,
+    "third_party_all_rights_reserved": 0,
+    "mentions_SnapEDA": 0,
+    "mentions_moteus_or_mjbots": 6
+   },
+   "x1/moteus.kicad_sym": {
+    "apache_notes": 0,
+    "third_party_all_rights_reserved": 0,
+    "mentions_SnapEDA": 14,
+    "mentions_moteus_or_mjbots": 0
+   },
+   "x1/moteus_x1.kicad_pcb": {
+    "apache_notes": 0,
+    "third_party_all_rights_reserved": 0,
+    "mentions_SnapEDA": 0,
+    "mentions_moteus_or_mjbots": 46
+   },
+   "x1/moteus_x1.kicad_sch": {
+    "apache_notes": 1,
+    "third_party_all_rights_reserved": 0,
+    "mentions_SnapEDA": 0,
+    "mentions_moteus_or_mjbots": 19
+   },
+   "x1/power_input.kicad_sch": {
+    "apache_notes": 0,
+    "third_party_all_rights_reserved": 0,
+    "mentions_SnapEDA": 4,
+    "mentions_moteus_or_mjbots": 68
+   },
+   "x1/rs422.kicad_sch": {
+    "apache_notes": 0,
+    "third_party_all_rights_reserved": 0,
+    "mentions_SnapEDA": 0,
+    "mentions_moteus_or_mjbots": 11
+   },
+   "x1/stm32g4.kicad_sch": {
+    "apache_notes": 0,
+    "third_party_all_rights_reserved": 0,
+    "mentions_SnapEDA": 3,
+    "mentions_moteus_or_mjbots": 23
+   },
+   "x1/vt_sense.kicad_sch": {
+    "apache_notes": 0,
+    "third_party_all_rights_reserved": 0,
+    "mentions_SnapEDA": 0,
+    "mentions_moteus_or_mjbots": 10
+   },
+   "r5/aux1.kicad_sch": {
+    "apache_notes": 1,
+    "third_party_all_rights_reserved": 0,
+    "mentions_SnapEDA": 0,
+    "mentions_moteus_or_mjbots": 12
+   },
+   "r5/aux2.kicad_sch": {
+    "apache_notes": 1,
+    "third_party_all_rights_reserved": 0,
+    "mentions_SnapEDA": 3,
+    "mentions_moteus_or_mjbots": 21
+   },
+   "r5/bulk_capacitance.kicad_sch": {
+    "apache_notes": 1,
+    "third_party_all_rights_reserved": 0,
+    "mentions_SnapEDA": 0,
+    "mentions_moteus_or_mjbots": 15
+   },
+   "r5/can.kicad_sch": {
+    "apache_notes": 1,
+    "third_party_all_rights_reserved": 0,
+    "mentions_SnapEDA": 3,
+    "mentions_moteus_or_mjbots": 13
+   },
+   "r5/current_sense.kicad_sch": {
+    "apache_notes": 1,
+    "third_party_all_rights_reserved": 0,
+    "mentions_SnapEDA": 0,
+    "mentions_moteus_or_mjbots": 9
+   },
+   "r5/gate_driver.kicad_sch": {
+    "apache_notes": 1,
+    "third_party_all_rights_reserved": 0,
+    "mentions_SnapEDA": 0,
+    "mentions_moteus_or_mjbots": 14
+   },
+   "r5/h_bridge.kicad_sch": {
+    "apache_notes": 1,
+    "third_party_all_rights_reserved": 0,
+    "mentions_SnapEDA": 0,
+    "mentions_moteus_or_mjbots": 17
+   },
+   "r5/led_sense.kicad_sch": {
+    "apache_notes": 1,
+    "third_party_all_rights_reserved": 0,
+    "mentions_SnapEDA": 0,
+    "mentions_moteus_or_mjbots": 8
+   },
+   "r5/moteus.kicad_sym": {
+    "apache_notes": 0,
+    "third_party_all_rights_reserved": 0,
+    "mentions_SnapEDA": 13,
+    "mentions_moteus_or_mjbots": 0
+   },
+   "r5/moteus_r5.kicad_pcb": {
+    "apache_notes": 0,
+    "third_party_all_rights_reserved": 0,
+    "mentions_SnapEDA": 0,
+    "mentions_moteus_or_mjbots": 4
+   },
+   "r5/moteus_r5.kicad_sch": {
+    "apache_notes": 2,
+    "third_party_all_rights_reserved": 0,
+    "mentions_SnapEDA": 0,
+    "mentions_moteus_or_mjbots": 22
+   },
+   "r5/power_input.kicad_sch": {
+    "apache_notes": 1,
+    "third_party_all_rights_reserved": 0,
+    "mentions_SnapEDA": 4,
+    "mentions_moteus_or_mjbots": 34
+   },
+   "r5/stm32g4.kicad_sch": {
+    "apache_notes": 1,
+    "third_party_all_rights_reserved": 0,
+    "mentions_SnapEDA": 3,
+    "mentions_moteus_or_mjbots": 27
+   },
+   "r5/vt_sense.kicad_sch": {
+    "apache_notes": 1,
+    "third_party_all_rights_reserved": 0,
+    "mentions_SnapEDA": 0,
+    "mentions_moteus_or_mjbots": 12
+   },
+   "n1/moteus_n1.brd": {
+    "apache_notes": 0,
+    "third_party_all_rights_reserved": 3,
+    "mentions_SnapEDA": 2,
+    "mentions_moteus_or_mjbots": 61
+   },
+   "n1/moteus_n1.lbr": {
+    "apache_notes": 0,
+    "third_party_all_rights_reserved": 13,
+    "mentions_SnapEDA": 0,
+    "mentions_moteus_or_mjbots": 0
+   },
+   "n1/moteus_n1.sch": {
+    "apache_notes": 1,
+    "third_party_all_rights_reserved": 9,
+    "mentions_SnapEDA": 3,
+    "mentions_moteus_or_mjbots": 63
+   },
+   "r4.11/controller.brd": {
+    "apache_notes": 0,
+    "third_party_all_rights_reserved": 1,
+    "mentions_SnapEDA": 0,
+    "mentions_moteus_or_mjbots": 1
+   },
+   "r4.11/controller.lbr": {
+    "apache_notes": 0,
+    "third_party_all_rights_reserved": 0,
+    "mentions_SnapEDA": 1,
+    "mentions_moteus_or_mjbots": 0
+   },
+   "r4.11/controller.sch": {
+    "apache_notes": 1,
+    "third_party_all_rights_reserved": 3,
+    "mentions_SnapEDA": 0,
+    "mentions_moteus_or_mjbots": 1
+   },
+   "r4.11/controller_tcan334gdcnt.brd": {
+    "apache_notes": 0,
+    "third_party_all_rights_reserved": 1,
+    "mentions_SnapEDA": 0,
+    "mentions_moteus_or_mjbots": 1
+   },
+   "r4.11/controller_tcan334gdcnt.sch": {
+    "apache_notes": 1,
+    "third_party_all_rights_reserved": 3,
+    "mentions_SnapEDA": 0,
+    "mentions_moteus_or_mjbots": 1
+   }
+  }
+ },
+ "firmware_files_using_the_independent_watchdog": []
+}

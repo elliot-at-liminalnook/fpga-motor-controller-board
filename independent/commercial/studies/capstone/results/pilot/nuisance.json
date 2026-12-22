@@ -1,0 +1,795 @@
+{
+"label": "our simulation; vendor control code executed in moteus rows, project code in Revision E rows",
+"units": 3,
+"runs": 18,
+"errors": 0,
+"supervisor_trips": [],
+"drive_faults": 0,
+"false_contacts": {
+"pos_rad": 0,
+"cell_nm": 0
+},
+"free_runs": 15,
+"closest": {
+"pos_rad": 0.6851948299319728,
+"vel_rad_s": 0.5467834750443875,
+"over_rad_s": 0.3333336855400578
+},
+"energy_residual_worst": 1.3997874515723463e-09,
+"rows": [
+{
+"unit": "sele0",
+"motion": "reach",
+"hz": 500,
+"link": "mjcanfd",
+"window_pos_rad": [
+0.00142307092,
+0.00468503614,
+0.00617025226
+],
+"window_vel_rad_s": [
+0.153398079,
+0.218374556,
+0.213280495
+],
+"window_over_rad_s": [
+2.1475731,
+5.59902988,
+4.98543756
+],
+"host_err_rad": [
+0.00166201612,
+0.0047468775,
+0.00493783321
+],
+"host_residual_nm": [
+1.3140685,
+1.31099742,
+0.17338288
+],
+"trip_why": "",
+"trip_joint": null,
+"drive_fault": 0,
+"i_peak_a": [
+25.0345542,
+15.1759931,
+2.15922793
+],
+"bus_max_v": 38.8232209,
+"arm_energy_residual_j": -3.1033931e-10,
+"joint_energy_residual_j": -3.13270933e-09,
+"energy_scale_j": 15.1585
+},
+{
+"unit": "sele0",
+"motion": "carry",
+"hz": 500,
+"link": "mjcanfd",
+"window_pos_rad": [
+0.00173690935,
+0.00580594705,
+0.00804554397
+],
+"window_vel_rad_s": [
+0.153398079,
+0.230097118,
+0.187913574
+],
+"window_over_rad_s": [
+1.61067983,
+3.98835005,
+3.52815581
+],
+"host_err_rad": [
+0.00118145271,
+0.00287394481,
+0.00606907647
+],
+"host_residual_nm": [
+1.49297873,
+1.09474932,
+0.24129999
+],
+"trip_why": "",
+"trip_joint": null,
+"drive_fault": 0,
+"i_peak_a": [
+33.9782109,
+23.8242825,
+6.23575543
+],
+"bus_max_v": 36,
+"arm_energy_residual_j": -9.89466287e-11,
+"joint_energy_residual_j": -3.60500714e-09,
+"energy_scale_j": 29.98452
+},
+{
+"unit": "sele0",
+"motion": "hard",
+"hz": 250,
+"link": "mjcanfd",
+"window_pos_rad": [
+0.00783604384,
+0.00698304918,
+0.00950109458
+],
+"window_vel_rad_s": [
+0.423210055,
+0.447707411,
+0.706738767
+],
+"window_over_rad_s": [
+5.0621366,
+7.36310778,
+6.44271931
+],
+"host_err_rad": [
+0.00500115633,
+0.00698591055,
+0.005254417
+],
+"host_residual_nm": [
+5.48530251,
+2.34724561,
+0.657756991
+],
+"trip_why": "",
+"trip_joint": null,
+"drive_fault": 0,
+"i_peak_a": [
+57.0942793,
+21.3793403,
+3.17016566
+],
+"bus_max_v": 41.0017526,
+"arm_energy_residual_j": -2.61810706e-09,
+"joint_energy_residual_j": -9.11353392e-09,
+"energy_scale_j": 30.4975932
+},
+{
+"unit": "sele0",
+"motion": "hard",
+"hz": 500,
+"link": "mjcanfd",
+"window_pos_rad": [
+0.00781620368,
+0.0069293173,
+0.00955572467
+],
+"window_vel_rad_s": [
+0.404619444,
+0.511338267,
+0.702760696
+],
+"window_over_rad_s": [
+5.0621366,
+7.28640874,
+6.44271931
+],
+"host_err_rad": [
+0.00486695489,
+0.00585342341,
+0.00523733757
+],
+"host_residual_nm": [
+5.4868479,
+2.45286153,
+1.26405256
+],
+"trip_why": "",
+"trip_joint": null,
+"drive_fault": 0,
+"i_peak_a": [
+56.3743942,
+21.2851533,
+3.21851762
+],
+"bus_max_v": 41.0024959,
+"arm_energy_residual_j": -1.95278904e-09,
+"joint_energy_residual_j": -9.32540865e-09,
+"energy_scale_j": 30.4811133
+},
+{
+"unit": "sele0",
+"motion": "hard",
+"hz": 1000,
+"link": "pcie",
+"window_pos_rad": [
+0.00778970813,
+0.00693888842,
+0.00955698591
+],
+"window_vel_rad_s": [
+0.401526557,
+0.436702567,
+0.693805381
+],
+"window_over_rad_s": [
+5.0621366,
+7.28640874,
+6.44271931
+],
+"host_err_rad": [
+0.00394397521,
+0.00444678595,
+0.00533321169
+],
+"host_residual_nm": [
+5.72420227,
+2.67974164,
+1.20251902
+],
+"trip_why": "",
+"trip_joint": null,
+"drive_fault": 0,
+"i_peak_a": [
+55.4716343,
+20.5865992,
+3.19895198
+],
+"bus_max_v": 41.0006991,
+"arm_energy_residual_j": -2.0970643e-09,
+"joint_energy_residual_j": -7.32436463e-09,
+"energy_scale_j": 30.4991113
+},
+{
+"unit": "sele0",
+"motion": "press",
+"hz": 500,
+"link": "mjcanfd",
+"window_pos_rad": [
+0.00232880048,
+0.00946090132,
+0.00413733883
+],
+"window_vel_rad_s": [
+0.153398079,
+0.275891017,
+0.220612885
+],
+"window_over_rad_s": [
+1.07378655,
+4.06504909,
+3.06796158
+],
+"host_err_rad": [
+0.00207026386,
+0.00529916868,
+0.00527106987
+],
+"host_residual_nm": [
+14.5098297,
+2.25069526,
+0.149514926
+],
+"trip_why": "",
+"trip_joint": null,
+"drive_fault": 0,
+"i_peak_a": [
+20.9979599,
+15.0310769,
+1.48338701
+],
+"bus_max_v": 36,
+"arm_energy_residual_j": -1.59829464e-09,
+"joint_energy_residual_j": -2.83413643e-09,
+"energy_scale_j": 4.44787665
+},
+{
+"unit": "sele1",
+"motion": "reach",
+"hz": 500,
+"link": "mjcanfd",
+"window_pos_rad": [
+0.00547905508,
+0.00396888711,
+0.00265873345
+],
+"window_vel_rad_s": [
+0.153398079,
+0.227133277,
+0.24384668
+],
+"window_over_rad_s": [
+2.22427214,
+5.59902988,
+4.98543756
+],
+"host_err_rad": [
+0.00210183513,
+0.00455783134,
+0.00395034157
+],
+"host_residual_nm": [
+1.48600959,
+0.616351254,
+0.143030569
+],
+"trip_why": "",
+"trip_joint": null,
+"drive_fault": 0,
+"i_peak_a": [
+27.3771012,
+15.9314831,
+2.00712185
+],
+"bus_max_v": 39.179167,
+"arm_energy_residual_j": -2.1757085e-10,
+"joint_energy_residual_j": -3.38493527e-09,
+"energy_scale_j": 15.6582725
+},
+{
+"unit": "sele1",
+"motion": "carry",
+"hz": 500,
+"link": "mjcanfd",
+"window_pos_rad": [
+0.0056789122,
+0.00558180962,
+0.00359537255
+],
+"window_vel_rad_s": [
+0.153398079,
+0.18610262,
+0.185630062
+],
+"window_over_rad_s": [
+1.68737887,
+4.06504909,
+3.52815581
+],
+"host_err_rad": [
+0.0016554797,
+0.00305240208,
+0.00249459672
+],
+"host_residual_nm": [
+1.46995361,
+0.893998246,
+0.217404067
+],
+"trip_why": "",
+"trip_joint": null,
+"drive_fault": 0,
+"i_peak_a": [
+36.3340504,
+24.1914437,
+5.8637795
+],
+"bus_max_v": 36,
+"arm_energy_residual_j": 8.15703061e-12,
+"joint_energy_residual_j": -4.97312281e-09,
+"energy_scale_j": 30.3240448
+},
+{
+"unit": "sele1",
+"motion": "hard",
+"hz": 250,
+"link": "mjcanfd",
+"window_pos_rad": [
+0.010072364,
+0.00623650664,
+0.00643914667
+],
+"window_vel_rad_s": [
+0.554329087,
+0.574927821,
+0.588311691
+],
+"window_over_rad_s": [
+5.0621366,
+7.36310778,
+6.51941835
+],
+"host_err_rad": [
+0.00668013264,
+0.00661689959,
+0.00500223376
+],
+"host_residual_nm": [
+6.57411042,
+2.53384279,
+0.440740206
+],
+"trip_why": "",
+"trip_joint": null,
+"drive_fault": 0,
+"i_peak_a": [
+54.3816402,
+23.9834845,
+2.77660312
+],
+"bus_max_v": 41.000365,
+"arm_energy_residual_j": -2.3909652e-09,
+"joint_energy_residual_j": -7.74636437e-09,
+"energy_scale_j": 31.4926613
+},
+{
+"unit": "sele1",
+"motion": "hard",
+"hz": 500,
+"link": "mjcanfd",
+"window_pos_rad": [
+0.0096783576,
+0.00638292713,
+0.00636118053
+],
+"window_vel_rad_s": [
+0.511097741,
+0.572766507,
+0.67767559
+],
+"window_over_rad_s": [
+5.0621366,
+7.36310778,
+6.51941835
+],
+"host_err_rad": [
+0.00662552034,
+0.00589178284,
+0.00537627666
+],
+"host_residual_nm": [
+7.79551,
+2.53554423,
+0.888596402
+],
+"trip_why": "",
+"trip_joint": null,
+"drive_fault": 0,
+"i_peak_a": [
+53.2955321,
+22.6250186,
+2.86555593
+],
+"bus_max_v": 41.0005868,
+"arm_energy_residual_j": -1.473484e-09,
+"joint_energy_residual_j": -8.2346124e-09,
+"energy_scale_j": 31.4798844
+},
+{
+"unit": "sele1",
+"motion": "hard",
+"hz": 1000,
+"link": "pcie",
+"window_pos_rad": [
+0.00998859793,
+0.00623500104,
+0.00628938387
+],
+"window_vel_rad_s": [
+0.498868281,
+0.566690391,
+0.605053558
+],
+"window_over_rad_s": [
+5.0621366,
+7.36310778,
+6.51941835
+],
+"host_err_rad": [
+0.00574531529,
+0.00522005841,
+0.0041635121
+],
+"host_residual_nm": [
+7.49559617,
+2.57620943,
+0.93123662
+],
+"trip_why": "",
+"trip_joint": null,
+"drive_fault": 0,
+"i_peak_a": [
+52.8055839,
+22.0676286,
+2.86374475
+],
+"bus_max_v": 41.0003511,
+"arm_energy_residual_j": -2.34086217e-09,
+"joint_energy_residual_j": -7.45743865e-09,
+"energy_scale_j": 31.4886055
+},
+{
+"unit": "sele1",
+"motion": "press",
+"hz": 500,
+"link": "mjcanfd",
+"window_pos_rad": [
+0.00571245537,
+0.0089225176,
+0.00511395713
+],
+"window_vel_rad_s": [
+0.153398079,
+0.212993959,
+0.306796158
+],
+"window_over_rad_s": [
+1.07378655,
+4.06504909,
+3.06796158
+],
+"host_err_rad": [
+0.00237501797,
+0.00660304244,
+0.00210220347
+],
+"host_residual_nm": [
+13.4696476,
+2.90136342,
+0.135522022
+],
+"trip_why": "",
+"trip_joint": null,
+"drive_fault": 0,
+"i_peak_a": [
+21.4002818,
+18.1232839,
+2.01445698
+],
+"bus_max_v": 36.0015709,
+"arm_energy_residual_j": -2.45193232e-09,
+"joint_energy_residual_j": -2.90697408e-09,
+"energy_scale_j": 4.6254585
+},
+{
+"unit": "sele2",
+"motion": "reach",
+"hz": 500,
+"link": "mjcanfd",
+"window_pos_rad": [
+0.00392233026,
+0.00285440231,
+0.00583347248
+],
+"window_vel_rad_s": [
+0.194816423,
+0.215675284,
+0.273482651
+],
+"window_over_rad_s": [
+2.1475731,
+5.59902988,
+4.98543756
+],
+"host_err_rad": [
+0.00149474131,
+0.0053577024,
+0.00338464821
+],
+"host_residual_nm": [
+1.58931511,
+2.01747003,
+0.161555026
+],
+"trip_why": "",
+"trip_joint": null,
+"drive_fault": 0,
+"i_peak_a": [
+26.3672243,
+15.6664067,
+1.69975461
+],
+"bus_max_v": 39.926384,
+"arm_energy_residual_j": -5.09720266e-10,
+"joint_energy_residual_j": -6.37596337e-09,
+"energy_scale_j": 14.4803821
+},
+{
+"unit": "sele2",
+"motion": "carry",
+"hz": 500,
+"link": "mjcanfd",
+"window_pos_rad": [
+0.00421532408,
+0.00372028049,
+0.00813444366
+],
+"window_vel_rad_s": [
+0.153398079,
+0.225615298,
+0.190795112
+],
+"window_over_rad_s": [
+1.68737887,
+4.06504909,
+3.52815581
+],
+"host_err_rad": [
+0.00146949665,
+0.00387831643,
+0.00397022674
+],
+"host_residual_nm": [
+1.49094506,
+3.38045883,
+0.231055185
+],
+"trip_why": "",
+"trip_joint": null,
+"drive_fault": 0,
+"i_peak_a": [
+36.7331134,
+25.5771127,
+5.70297369
+],
+"bus_max_v": 36,
+"arm_energy_residual_j": -1.22312915e-09,
+"joint_energy_residual_j": -1.76671091e-08,
+"energy_scale_j": 29.6248451
+},
+{
+"unit": "sele2",
+"motion": "hard",
+"hz": 250,
+"link": "mjcanfd",
+"window_pos_rad": [
+0.00732221378,
+0.00438988303,
+0.00645556079
+],
+"window_vel_rad_s": [
+0.450165777,
+0.461075327,
+0.783437807
+],
+"window_over_rad_s": [
+5.0621366,
+7.36310778,
+6.44271931
+],
+"host_err_rad": [
+0.00574088796,
+0.00761507436,
+0.00440059764
+],
+"host_residual_nm": [
+5.30340707,
+3.21112528,
+1.09483005
+],
+"trip_why": "",
+"trip_joint": null,
+"drive_fault": 0,
+"i_peak_a": [
+47.8605356,
+21.9161313,
+2.65426504
+],
+"bus_max_v": 41.000574,
+"arm_energy_residual_j": -2.98541236e-09,
+"joint_energy_residual_j": -1.21759588e-08,
+"energy_scale_j": 28.87262
+},
+{
+"unit": "sele2",
+"motion": "hard",
+"hz": 500,
+"link": "mjcanfd",
+"window_pos_rad": [
+0.00681546461,
+0.00438415764,
+0.00654610551
+],
+"window_vel_rad_s": [
+0.404619444,
+0.390847567,
+0.871943478
+],
+"window_over_rad_s": [
+5.0621366,
+7.28640874,
+6.51941835
+],
+"host_err_rad": [
+0.00601801912,
+0.00651850093,
+0.00442292301
+],
+"host_residual_nm": [
+5.82077376,
+2.48930648,
+0.569624363
+],
+"trip_why": "",
+"trip_joint": null,
+"drive_fault": 0,
+"i_peak_a": [
+46.7877646,
+21.3130169,
+2.63175744
+],
+"bus_max_v": 41.000439,
+"arm_energy_residual_j": -1.02894648e-09,
+"joint_energy_residual_j": -9.57016209e-09,
+"energy_scale_j": 28.8421998
+},
+{
+"unit": "sele2",
+"motion": "hard",
+"hz": 1000,
+"link": "pcie",
+"window_pos_rad": [
+0.00730413155,
+0.00451998688,
+0.00651772714
+],
+"window_vel_rad_s": [
+0.401526557,
+0.381368911,
+0.787406168
+],
+"window_over_rad_s": [
+5.0621366,
+7.36310778,
+6.51941835
+],
+"host_err_rad": [
+0.00462822982,
+0.00481664561,
+0.00338210364
+],
+"host_residual_nm": [
+6.2152615,
+3.03851274,
+1.07202808
+],
+"trip_why": "",
+"trip_joint": null,
+"drive_fault": 0,
+"i_peak_a": [
+46.0380403,
+21.0886681,
+2.69069364
+],
+"bus_max_v": 41.0019266,
+"arm_energy_residual_j": -2.69837619e-09,
+"joint_energy_residual_j": -1.25576754e-08,
+"energy_scale_j": 28.8642764
+},
+{
+"unit": "sele2",
+"motion": "press",
+"hz": 500,
+"link": "mjcanfd",
+"window_pos_rad": [
+0.00377713548,
+0.00819034339,
+0.00449473436
+],
+"window_vel_rad_s": [
+0.153398079,
+0.230097118,
+0.306796158
+],
+"window_over_rad_s": [
+0.997087512,
+4.06504909,
+3.14466062
+],
+"host_err_rad": [
+0.00332530549,
+0.00578457675,
+0.00301729172
+],
+"host_residual_nm": [
+12.2904224,
+2.8607646,
+0.138683442
+],
+"trip_why": "",
+"trip_joint": null,
+"drive_fault": 0,
+"i_peak_a": [
+21.1663747,
+17.5339881,
+1.34362127
+],
+"bus_max_v": 36,
+"arm_energy_residual_j": -2.20750812e-09,
+"joint_energy_residual_j": -3.80692682e-09,
+"energy_scale_j": 4.29667728
+}
+]
+}

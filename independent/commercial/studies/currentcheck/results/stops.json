@@ -1,0 +1,1791 @@
+{
+ "label": "our simulation; vendor control code with our patch executed",
+ "command": "studies/currentcheck/stops.sh",
+ "chosen": {
+  "ratio": 2,
+  "steps": 2,
+  "note": "x1 only. First 1.5; changed to 2 after the confirmation scores below were seen, so `more` holds a second, fresh set of machines for it"
+ },
+ "tune": {
+  "stream": "development",
+  "machines_per_board": 24,
+  "other_faults": [
+   {
+    "board": "c1",
+    "machine": 0,
+    "work": "eased, voltage at its limit",
+    "ratio": 0,
+    "fault": 51,
+    "err": ""
+   },
+   {
+    "board": "c1",
+    "machine": 0,
+    "work": "steps, voltage at its limit",
+    "ratio": 0,
+    "fault": 51,
+    "err": ""
+   },
+   {
+    "board": "c1",
+    "machine": 4,
+    "work": "eased, voltage at its limit",
+    "ratio": 0,
+    "fault": 51,
+    "err": ""
+   },
+   {
+    "board": "c1",
+    "machine": 4,
+    "work": "steps, voltage at its limit",
+    "ratio": 0,
+    "fault": 51,
+    "err": ""
+   },
+   {
+    "board": "c1",
+    "machine": 5,
+    "work": "eased, voltage at its limit",
+    "ratio": 0,
+    "fault": 51,
+    "err": ""
+   },
+   {
+    "board": "c1",
+    "machine": 5,
+    "work": "steps, voltage at its limit",
+    "ratio": 0,
+    "fault": 51,
+    "err": ""
+   },
+   {
+    "board": "c1",
+    "machine": 7,
+    "work": "eased, voltage at its limit",
+    "ratio": 0,
+    "fault": 51,
+    "err": ""
+   },
+   {
+    "board": "c1",
+    "machine": 7,
+    "work": "steps, voltage at its limit",
+    "ratio": 0,
+    "fault": 51,
+    "err": ""
+   },
+   {
+    "board": "c1",
+    "machine": 8,
+    "work": "eased, voltage at its limit",
+    "ratio": 0,
+    "fault": 51,
+    "err": ""
+   },
+   {
+    "board": "c1",
+    "machine": 8,
+    "work": "steps, voltage at its limit",
+    "ratio": 0,
+    "fault": 51,
+    "err": ""
+   },
+   {
+    "board": "c1",
+    "machine": 9,
+    "work": "eased, voltage at its limit",
+    "ratio": 0,
+    "fault": 51,
+    "err": ""
+   },
+   {
+    "board": "c1",
+    "machine": 9,
+    "work": "steps, voltage at its limit",
+    "ratio": 0,
+    "fault": 51,
+    "err": ""
+   },
+   {
+    "board": "c1",
+    "machine": 11,
+    "work": "eased, voltage at its limit",
+    "ratio": 0,
+    "fault": 51,
+    "err": ""
+   },
+   {
+    "board": "c1",
+    "machine": 11,
+    "work": "steps, voltage at its limit",
+    "ratio": 0,
+    "fault": 51,
+    "err": ""
+   },
+   {
+    "board": "c1",
+    "machine": 13,
+    "work": "eased, voltage at its limit",
+    "ratio": 0,
+    "fault": 51,
+    "err": ""
+   },
+   {
+    "board": "c1",
+    "machine": 13,
+    "work": "steps, voltage at its limit",
+    "ratio": 0,
+    "fault": 51,
+    "err": ""
+   },
+   {
+    "board": "c1",
+    "machine": 15,
+    "work": "eased, voltage at its limit",
+    "ratio": 0,
+    "fault": 51,
+    "err": ""
+   },
+   {
+    "board": "c1",
+    "machine": 15,
+    "work": "steps, voltage at its limit",
+    "ratio": 0,
+    "fault": 51,
+    "err": ""
+   },
+   {
+    "board": "c1",
+    "machine": 16,
+    "work": "eased, voltage at its limit",
+    "ratio": 0,
+    "fault": 51,
+    "err": ""
+   },
+   {
+    "board": "c1",
+    "machine": 16,
+    "work": "steps, voltage at its limit",
+    "ratio": 0,
+    "fault": 51,
+    "err": ""
+   }
+  ],
+  "other_faults_count": 64,
+  "boards": {
+   "c1": {
+    "1.1 x, 1": {
+     "of": 24,
+     "any": 24,
+     "eased": 24,
+     "abrupt": 24,
+     "by_work": {
+      "eased, factory current loop": 17,
+      "eased, high speed": 5,
+      "eased, voltage at its limit": 24,
+      "steps, factory current loop": 15,
+      "steps, high speed": 13,
+      "steps, voltage at its limit": 24
+     }
+    },
+    "1.2 x, 1": {
+     "of": 24,
+     "any": 24,
+     "eased": 24,
+     "abrupt": 24,
+     "by_work": {
+      "eased, factory current loop": 15,
+      "eased, high speed": 4,
+      "eased, voltage at its limit": 23,
+      "steps, factory current loop": 13,
+      "steps, high speed": 10,
+      "steps, voltage at its limit": 24
+     }
+    },
+    "1.3 x, 1": {
+     "of": 24,
+     "any": 24,
+     "eased": 24,
+     "abrupt": 24,
+     "by_work": {
+      "eased, factory current loop": 12,
+      "eased, high speed": 3,
+      "eased, voltage at its limit": 22,
+      "steps, factory current loop": 11,
+      "steps, high speed": 5,
+      "steps, voltage at its limit": 24
+     }
+    },
+    "1.5 x, 1": {
+     "of": 24,
+     "any": 24,
+     "eased": 22,
+     "abrupt": 24,
+     "by_work": {
+      "eased, factory current loop": 8,
+      "eased, voltage at its limit": 21,
+      "steps, factory current loop": 8,
+      "steps, high speed": 1,
+      "steps, voltage at its limit": 24
+     }
+    },
+    "2 x, 1": {
+     "of": 24,
+     "any": 24,
+     "eased": 17,
+     "abrupt": 24,
+     "by_work": {
+      "eased, factory current loop": 1,
+      "eased, voltage at its limit": 17,
+      "steps, factory current loop": 3,
+      "steps, voltage at its limit": 24
+     }
+    },
+    "1.1 x, 2": {
+     "of": 24,
+     "any": 24,
+     "eased": 24,
+     "abrupt": 24,
+     "by_work": {
+      "eased, factory current loop": 17,
+      "eased, high speed": 5,
+      "eased, voltage at its limit": 24,
+      "steps, factory current loop": 15,
+      "steps, high speed": 13,
+      "steps, voltage at its limit": 24
+     }
+    },
+    "1.2 x, 2": {
+     "of": 24,
+     "any": 24,
+     "eased": 24,
+     "abrupt": 24,
+     "by_work": {
+      "eased, factory current loop": 15,
+      "eased, high speed": 4,
+      "eased, voltage at its limit": 23,
+      "steps, factory current loop": 13,
+      "steps, high speed": 10,
+      "steps, voltage at its limit": 24
+     }
+    },
+    "1.3 x, 2": {
+     "of": 24,
+     "any": 24,
+     "eased": 24,
+     "abrupt": 24,
+     "by_work": {
+      "eased, factory current loop": 12,
+      "eased, high speed": 1,
+      "eased, voltage at its limit": 22,
+      "steps, factory current loop": 10,
+      "steps, high speed": 4,
+      "steps, voltage at its limit": 24
+     }
+    },
+    "1.5 x, 2": {
+     "of": 24,
+     "any": 24,
+     "eased": 22,
+     "abrupt": 24,
+     "by_work": {
+      "eased, factory current loop": 8,
+      "eased, voltage at its limit": 21,
+      "steps, factory current loop": 8,
+      "steps, high speed": 1,
+      "steps, voltage at its limit": 24
+     }
+    },
+    "2 x, 2": {
+     "of": 24,
+     "any": 24,
+     "eased": 17,
+     "abrupt": 24,
+     "by_work": {
+      "eased, factory current loop": 1,
+      "eased, voltage at its limit": 17,
+      "steps, factory current loop": 3,
+      "steps, voltage at its limit": 24
+     }
+    },
+    "1.1 x, 3": {
+     "of": 24,
+     "any": 24,
+     "eased": 24,
+     "abrupt": 24,
+     "by_work": {
+      "eased, factory current loop": 17,
+      "eased, high speed": 5,
+      "eased, voltage at its limit": 24,
+      "steps, factory current loop": 15,
+      "steps, high speed": 12,
+      "steps, voltage at its limit": 24
+     }
+    },
+    "1.2 x, 3": {
+     "of": 24,
+     "any": 24,
+     "eased": 24,
+     "abrupt": 24,
+     "by_work": {
+      "eased, factory current loop": 15,
+      "eased, high speed": 4,
+      "eased, voltage at its limit": 23,
+      "steps, factory current loop": 13,
+      "steps, high speed": 10,
+      "steps, voltage at its limit": 24
+     }
+    },
+    "1.3 x, 3": {
+     "of": 24,
+     "any": 24,
+     "eased": 24,
+     "abrupt": 24,
+     "by_work": {
+      "eased, factory current loop": 12,
+      "eased, high speed": 1,
+      "eased, voltage at its limit": 22,
+      "steps, factory current loop": 10,
+      "steps, high speed": 4,
+      "steps, voltage at its limit": 24
+     }
+    },
+    "1.5 x, 3": {
+     "of": 24,
+     "any": 24,
+     "eased": 22,
+     "abrupt": 24,
+     "by_work": {
+      "eased, factory current loop": 8,
+      "eased, voltage at its limit": 21,
+      "steps, factory current loop": 8,
+      "steps, voltage at its limit": 24
+     }
+    },
+    "2 x, 3": {
+     "of": 24,
+     "any": 24,
+     "eased": 16,
+     "abrupt": 24,
+     "by_work": {
+      "eased, factory current loop": 1,
+      "eased, voltage at its limit": 16,
+      "steps, factory current loop": 3,
+      "steps, voltage at its limit": 24
+     }
+    },
+    "no check: highest true peak over the set limit": {
+     "eased": 1.12,
+     "eased, supply at half": 1.09,
+     "eased, factory current loop": 1.88,
+     "eased, high speed": 1.49,
+     "eased, voltage at its limit": 5.08,
+     "steps": 1.08,
+     "steps, supply at half": 1.04,
+     "steps, factory current loop": 2.12,
+     "steps, high speed": 1.57,
+     "steps, voltage at its limit": 5.19
+    }
+   },
+   "n1": {
+    "1.1 x, 1": {
+     "of": 24,
+     "any": 24,
+     "eased": 22,
+     "abrupt": 24,
+     "by_work": {
+      "eased, factory current loop": 3,
+      "eased, high speed": 12,
+      "eased, voltage at its limit": 16,
+      "steps": 4,
+      "steps, supply at half": 1,
+      "steps, factory current loop": 19,
+      "steps, high speed": 20,
+      "steps, voltage at its limit": 24
+     }
+    },
+    "1.2 x, 1": {
+     "of": 24,
+     "any": 24,
+     "eased": 15,
+     "abrupt": 24,
+     "by_work": {
+      "eased, factory current loop": 2,
+      "eased, high speed": 5,
+      "eased, voltage at its limit": 13,
+      "steps": 1,
+      "steps, factory current loop": 16,
+      "steps, high speed": 16,
+      "steps, voltage at its limit": 24
+     }
+    },
+    "1.3 x, 1": {
+     "of": 24,
+     "any": 24,
+     "eased": 15,
+     "abrupt": 24,
+     "by_work": {
+      "eased, factory current loop": 2,
+      "eased, high speed": 5,
+      "eased, voltage at its limit": 13,
+      "steps": 1,
+      "steps, factory current loop": 11,
+      "steps, high speed": 17,
+      "steps, voltage at its limit": 22
+     }
+    },
+    "1.5 x, 1": {
+     "of": 24,
+     "any": 23,
+     "eased": 12,
+     "abrupt": 23,
+     "by_work": {
+      "eased, high speed": 4,
+      "eased, voltage at its limit": 12,
+      "steps, factory current loop": 7,
+      "steps, high speed": 15,
+      "steps, voltage at its limit": 21
+     }
+    },
+    "2 x, 1": {
+     "of": 24,
+     "any": 24,
+     "eased": 12,
+     "abrupt": 24,
+     "by_work": {
+      "eased, high speed": 4,
+      "eased, voltage at its limit": 12,
+      "steps, high speed": 16,
+      "steps, voltage at its limit": 22
+     }
+    },
+    "1.1 x, 2": {
+     "of": 24,
+     "any": 24,
+     "eased": 19,
+     "abrupt": 24,
+     "by_work": {
+      "eased, factory current loop": 3,
+      "eased, high speed": 8,
+      "eased, voltage at its limit": 15,
+      "steps": 4,
+      "steps, supply at half": 1,
+      "steps, factory current loop": 18,
+      "steps, high speed": 21,
+      "steps, voltage at its limit": 23
+     }
+    },
+    "1.2 x, 2": {
+     "of": 24,
+     "any": 24,
+     "eased": 15,
+     "abrupt": 24,
+     "by_work": {
+      "eased, factory current loop": 2,
+      "eased, high speed": 5,
+      "eased, voltage at its limit": 13,
+      "steps": 1,
+      "steps, factory current loop": 15,
+      "steps, high speed": 18,
+      "steps, voltage at its limit": 23
+     }
+    },
+    "1.3 x, 2": {
+     "of": 24,
+     "any": 24,
+     "eased": 14,
+     "abrupt": 24,
+     "by_work": {
+      "eased, factory current loop": 2,
+      "eased, high speed": 4,
+      "eased, voltage at its limit": 12,
+      "steps": 1,
+      "steps, factory current loop": 11,
+      "steps, high speed": 19,
+      "steps, voltage at its limit": 24
+     }
+    },
+    "1.5 x, 2": {
+     "of": 24,
+     "any": 24,
+     "eased": 12,
+     "abrupt": 24,
+     "by_work": {
+      "eased, high speed": 4,
+      "eased, voltage at its limit": 12,
+      "steps, factory current loop": 7,
+      "steps, high speed": 18,
+      "steps, voltage at its limit": 23
+     }
+    },
+    "2 x, 2": {
+     "of": 24,
+     "any": 24,
+     "eased": 12,
+     "abrupt": 24,
+     "by_work": {
+      "eased, high speed": 4,
+      "eased, voltage at its limit": 12,
+      "steps, high speed": 17,
+      "steps, voltage at its limit": 23
+     }
+    },
+    "1.1 x, 3": {
+     "of": 24,
+     "any": 24,
+     "eased": 17,
+     "abrupt": 24,
+     "by_work": {
+      "eased, factory current loop": 3,
+      "eased, high speed": 6,
+      "eased, voltage at its limit": 13,
+      "steps": 3,
+      "steps, supply at half": 1,
+      "steps, factory current loop": 18,
+      "steps, high speed": 19,
+      "steps, voltage at its limit": 23
+     }
+    },
+    "1.2 x, 3": {
+     "of": 24,
+     "any": 24,
+     "eased": 15,
+     "abrupt": 24,
+     "by_work": {
+      "eased, factory current loop": 2,
+      "eased, high speed": 5,
+      "eased, voltage at its limit": 13,
+      "steps": 1,
+      "steps, factory current loop": 15,
+      "steps, high speed": 19,
+      "steps, voltage at its limit": 24
+     }
+    },
+    "1.3 x, 3": {
+     "of": 24,
+     "any": 24,
+     "eased": 14,
+     "abrupt": 24,
+     "by_work": {
+      "eased, factory current loop": 2,
+      "eased, high speed": 4,
+      "eased, voltage at its limit": 12,
+      "steps": 1,
+      "steps, factory current loop": 11,
+      "steps, high speed": 19,
+      "steps, voltage at its limit": 24
+     }
+    },
+    "1.5 x, 3": {
+     "of": 24,
+     "any": 23,
+     "eased": 12,
+     "abrupt": 23,
+     "by_work": {
+      "eased, high speed": 4,
+      "eased, voltage at its limit": 12,
+      "steps, factory current loop": 7,
+      "steps, high speed": 17,
+      "steps, voltage at its limit": 23
+     }
+    },
+    "2 x, 3": {
+     "of": 24,
+     "any": 22,
+     "eased": 12,
+     "abrupt": 22,
+     "by_work": {
+      "eased, high speed": 4,
+      "eased, voltage at its limit": 12,
+      "steps, high speed": 12,
+      "steps, voltage at its limit": 22
+     }
+    },
+    "no check: highest true peak over the set limit": {
+     "eased": 1.1,
+     "eased, supply at half": 1.05,
+     "eased, factory current loop": 1.51,
+     "eased, high speed": 2.26,
+     "eased, voltage at its limit": 2.2,
+     "steps": 1.44,
+     "steps, supply at half": 1.12,
+     "steps, factory current loop": 1.95,
+     "steps, high speed": 3.35,
+     "steps, voltage at its limit": 3.6
+    }
+   },
+   "x1": {
+    "1.1 x, 1": {
+     "of": 24,
+     "any": 24,
+     "eased": 3,
+     "abrupt": 24,
+     "by_work": {
+      "eased, factory current loop": 3,
+      "steps": 14,
+      "steps, supply at half": 15,
+      "steps, factory current loop": 24,
+      "steps, high speed": 1,
+      "steps, voltage at its limit": 1
+     }
+    },
+    "1.2 x, 1": {
+     "of": 24,
+     "any": 24,
+     "eased": 3,
+     "abrupt": 21,
+     "by_work": {
+      "eased, factory current loop": 3,
+      "steps": 12,
+      "steps, supply at half": 13,
+      "steps, factory current loop": 21
+     }
+    },
+    "1.3 x, 1": {
+     "of": 24,
+     "any": 21,
+     "eased": 1,
+     "abrupt": 20,
+     "by_work": {
+      "eased, factory current loop": 1,
+      "steps": 9,
+      "steps, supply at half": 9,
+      "steps, factory current loop": 20
+     }
+    },
+    "1.5 x, 1": {
+     "of": 24,
+     "any": 12,
+     "eased": 0,
+     "abrupt": 12,
+     "by_work": {
+      "steps": 3,
+      "steps, supply at half": 5,
+      "steps, factory current loop": 11
+     }
+    },
+    "2 x, 1": {
+     "of": 24,
+     "any": 0,
+     "eased": 0,
+     "abrupt": 0,
+     "by_work": {}
+    },
+    "1.1 x, 2": {
+     "of": 24,
+     "any": 24,
+     "eased": 3,
+     "abrupt": 24,
+     "by_work": {
+      "eased, factory current loop": 3,
+      "steps": 14,
+      "steps, supply at half": 15,
+      "steps, factory current loop": 24
+     }
+    },
+    "1.2 x, 2": {
+     "of": 24,
+     "any": 24,
+     "eased": 3,
+     "abrupt": 21,
+     "by_work": {
+      "eased, factory current loop": 3,
+      "steps": 12,
+      "steps, supply at half": 13,
+      "steps, factory current loop": 21
+     }
+    },
+    "1.3 x, 2": {
+     "of": 24,
+     "any": 20,
+     "eased": 0,
+     "abrupt": 20,
+     "by_work": {
+      "steps": 8,
+      "steps, supply at half": 9,
+      "steps, factory current loop": 20
+     }
+    },
+    "1.5 x, 2": {
+     "of": 24,
+     "any": 12,
+     "eased": 0,
+     "abrupt": 12,
+     "by_work": {
+      "steps": 2,
+      "steps, supply at half": 5,
+      "steps, factory current loop": 11
+     }
+    },
+    "2 x, 2": {
+     "of": 24,
+     "any": 0,
+     "eased": 0,
+     "abrupt": 0,
+     "by_work": {}
+    },
+    "1.1 x, 3": {
+     "of": 24,
+     "any": 24,
+     "eased": 3,
+     "abrupt": 23,
+     "by_work": {
+      "eased, factory current loop": 3,
+      "steps": 14,
+      "steps, supply at half": 14,
+      "steps, factory current loop": 23
+     }
+    },
+    "1.2 x, 3": {
+     "of": 24,
+     "any": 24,
+     "eased": 3,
+     "abrupt": 21,
+     "by_work": {
+      "eased, factory current loop": 3,
+      "steps": 11,
+      "steps, supply at half": 13,
+      "steps, factory current loop": 21
+     }
+    },
+    "1.3 x, 3": {
+     "of": 24,
+     "any": 20,
+     "eased": 0,
+     "abrupt": 20,
+     "by_work": {
+      "steps": 8,
+      "steps, supply at half": 9,
+      "steps, factory current loop": 20
+     }
+    },
+    "1.5 x, 3": {
+     "of": 24,
+     "any": 12,
+     "eased": 0,
+     "abrupt": 12,
+     "by_work": {
+      "steps": 2,
+      "steps, supply at half": 4,
+      "steps, factory current loop": 11
+     }
+    },
+    "2 x, 3": {
+     "of": 24,
+     "any": 0,
+     "eased": 0,
+     "abrupt": 0,
+     "by_work": {}
+    },
+    "no check: highest true peak over the set limit": {
+     "eased": 1.06,
+     "eased, supply at half": 1.03,
+     "eased, factory current loop": 1.4,
+     "eased, high speed": 1.09,
+     "eased, voltage at its limit": 1.09,
+     "steps": 1.84,
+     "steps, supply at half": 1.85,
+     "steps, factory current loop": 2.0,
+     "steps, high speed": 1.26,
+     "steps, voltage at its limit": 1.26
+    }
+   }
+  }
+ },
+ "choose": {
+  "stream": "selection",
+  "machines_per_board": 40,
+  "other_faults": [
+   {
+    "board": "c1",
+    "machine": 0,
+    "work": "eased, voltage at its limit",
+    "ratio": 0,
+    "fault": 51,
+    "err": ""
+   },
+   {
+    "board": "c1",
+    "machine": 0,
+    "work": "steps, voltage at its limit",
+    "ratio": 0,
+    "fault": 51,
+    "err": ""
+   },
+   {
+    "board": "c1",
+    "machine": 2,
+    "work": "eased, voltage at its limit",
+    "ratio": 0,
+    "fault": 51,
+    "err": ""
+   },
+   {
+    "board": "c1",
+    "machine": 2,
+    "work": "steps, voltage at its limit",
+    "ratio": 0,
+    "fault": 51,
+    "err": ""
+   },
+   {
+    "board": "c1",
+    "machine": 3,
+    "work": "eased, voltage at its limit",
+    "ratio": 0,
+    "fault": 51,
+    "err": ""
+   },
+   {
+    "board": "c1",
+    "machine": 3,
+    "work": "steps, voltage at its limit",
+    "ratio": 0,
+    "fault": 51,
+    "err": ""
+   },
+   {
+    "board": "c1",
+    "machine": 5,
+    "work": "eased, voltage at its limit",
+    "ratio": 0,
+    "fault": 51,
+    "err": ""
+   },
+   {
+    "board": "c1",
+    "machine": 5,
+    "work": "steps, voltage at its limit",
+    "ratio": 0,
+    "fault": 51,
+    "err": ""
+   },
+   {
+    "board": "c1",
+    "machine": 7,
+    "work": "eased, voltage at its limit",
+    "ratio": 0,
+    "fault": 51,
+    "err": ""
+   },
+   {
+    "board": "c1",
+    "machine": 7,
+    "work": "steps, voltage at its limit",
+    "ratio": 0,
+    "fault": 51,
+    "err": ""
+   },
+   {
+    "board": "c1",
+    "machine": 9,
+    "work": "eased, voltage at its limit",
+    "ratio": 0,
+    "fault": 51,
+    "err": ""
+   },
+   {
+    "board": "c1",
+    "machine": 9,
+    "work": "steps, voltage at its limit",
+    "ratio": 0,
+    "fault": 51,
+    "err": ""
+   },
+   {
+    "board": "c1",
+    "machine": 11,
+    "work": "eased, voltage at its limit",
+    "ratio": 0,
+    "fault": 51,
+    "err": ""
+   },
+   {
+    "board": "c1",
+    "machine": 11,
+    "work": "steps, voltage at its limit",
+    "ratio": 0,
+    "fault": 51,
+    "err": ""
+   },
+   {
+    "board": "c1",
+    "machine": 16,
+    "work": "eased, voltage at its limit",
+    "ratio": 0,
+    "fault": 51,
+    "err": ""
+   },
+   {
+    "board": "c1",
+    "machine": 16,
+    "work": "steps, voltage at its limit",
+    "ratio": 0,
+    "fault": 51,
+    "err": ""
+   },
+   {
+    "board": "c1",
+    "machine": 17,
+    "work": "eased, voltage at its limit",
+    "ratio": 0,
+    "fault": 51,
+    "err": ""
+   },
+   {
+    "board": "c1",
+    "machine": 17,
+    "work": "steps, voltage at its limit",
+    "ratio": 0,
+    "fault": 51,
+    "err": ""
+   },
+   {
+    "board": "c1",
+    "machine": 19,
+    "work": "eased, voltage at its limit",
+    "ratio": 0,
+    "fault": 51,
+    "err": ""
+   },
+   {
+    "board": "c1",
+    "machine": 19,
+    "work": "steps, voltage at its limit",
+    "ratio": 0,
+    "fault": 51,
+    "err": ""
+   }
+  ],
+  "other_faults_count": 65,
+  "boards": {
+   "c1": {
+    "1.2 x, 2": {
+     "of": 40,
+     "any": 40,
+     "eased": 36,
+     "abrupt": 40,
+     "by_work": {
+      "eased, factory current loop": 16,
+      "eased, high speed": 2,
+      "eased, voltage at its limit": 34,
+      "steps, factory current loop": 19,
+      "steps, high speed": 11,
+      "steps, voltage at its limit": 40
+     }
+    },
+    "1.3 x, 2": {
+     "of": 40,
+     "any": 40,
+     "eased": 36,
+     "abrupt": 40,
+     "by_work": {
+      "eased, factory current loop": 10,
+      "eased, high speed": 1,
+      "eased, voltage at its limit": 34,
+      "steps, factory current loop": 16,
+      "steps, high speed": 11,
+      "steps, voltage at its limit": 40
+     }
+    },
+    "1.5 x, 2": {
+     "of": 40,
+     "any": 40,
+     "eased": 34,
+     "abrupt": 40,
+     "by_work": {
+      "eased, factory current loop": 6,
+      "eased, voltage at its limit": 31,
+      "steps, factory current loop": 14,
+      "steps, high speed": 2,
+      "steps, voltage at its limit": 40
+     }
+    },
+    "2 x, 2": {
+     "of": 40,
+     "any": 35,
+     "eased": 26,
+     "abrupt": 34,
+     "by_work": {
+      "eased, factory current loop": 5,
+      "eased, voltage at its limit": 24,
+      "steps, factory current loop": 8,
+      "steps, voltage at its limit": 31
+     }
+    },
+    "no check: highest true peak over the set limit": {
+     "eased": 1.17,
+     "eased, supply at half": 1.08,
+     "eased, factory current loop": 2.25,
+     "eased, high speed": 1.39,
+     "eased, voltage at its limit": 5.03,
+     "steps": 1.06,
+     "steps, supply at half": 1.04,
+     "steps, factory current loop": 2.24,
+     "steps, high speed": 1.66,
+     "steps, voltage at its limit": 5.04
+    }
+   },
+   "n1": {
+    "1.2 x, 2": {
+     "of": 40,
+     "any": 40,
+     "eased": 23,
+     "abrupt": 40,
+     "by_work": {
+      "eased, factory current loop": 2,
+      "eased, high speed": 3,
+      "eased, voltage at its limit": 21,
+      "steps": 1,
+      "steps, factory current loop": 19,
+      "steps, high speed": 29,
+      "steps, voltage at its limit": 38
+     }
+    },
+    "1.3 x, 2": {
+     "of": 40,
+     "any": 40,
+     "eased": 22,
+     "abrupt": 40,
+     "by_work": {
+      "eased, factory current loop": 2,
+      "eased, high speed": 3,
+      "eased, voltage at its limit": 20,
+      "steps, factory current loop": 14,
+      "steps, high speed": 28,
+      "steps, voltage at its limit": 39
+     }
+    },
+    "1.5 x, 2": {
+     "of": 40,
+     "any": 39,
+     "eased": 20,
+     "abrupt": 39,
+     "by_work": {
+      "eased, high speed": 3,
+      "eased, voltage at its limit": 20,
+      "steps, factory current loop": 5,
+      "steps, high speed": 26,
+      "steps, voltage at its limit": 39
+     }
+    },
+    "2 x, 2": {
+     "of": 40,
+     "any": 39,
+     "eased": 20,
+     "abrupt": 39,
+     "by_work": {
+      "eased, high speed": 3,
+      "eased, voltage at its limit": 20,
+      "steps, high speed": 22,
+      "steps, voltage at its limit": 39
+     }
+    },
+    "no check: highest true peak over the set limit": {
+     "eased": 1.1,
+     "eased, supply at half": 1.05,
+     "eased, factory current loop": 1.51,
+     "eased, high speed": 2.25,
+     "eased, voltage at its limit": 2.21,
+     "steps": 1.28,
+     "steps, supply at half": 1.14,
+     "steps, factory current loop": 1.9,
+     "steps, high speed": 3.2,
+     "steps, voltage at its limit": 3.58
+    }
+   },
+   "x1": {
+    "1.2 x, 2": {
+     "of": 40,
+     "any": 36,
+     "eased": 2,
+     "abrupt": 36,
+     "by_work": {
+      "eased, factory current loop": 2,
+      "steps": 22,
+      "steps, supply at half": 20,
+      "steps, factory current loop": 36
+     }
+    },
+    "1.3 x, 2": {
+     "of": 40,
+     "any": 29,
+     "eased": 1,
+     "abrupt": 29,
+     "by_work": {
+      "eased, factory current loop": 1,
+      "steps": 15,
+      "steps, supply at half": 13,
+      "steps, factory current loop": 29
+     }
+    },
+    "1.5 x, 2": {
+     "of": 40,
+     "any": 21,
+     "eased": 1,
+     "abrupt": 21,
+     "by_work": {
+      "eased, factory current loop": 1,
+      "steps": 2,
+      "steps, supply at half": 3,
+      "steps, factory current loop": 21
+     }
+    },
+    "2 x, 2": {
+     "of": 40,
+     "any": 0,
+     "eased": 0,
+     "abrupt": 0,
+     "by_work": {}
+    },
+    "no check: highest true peak over the set limit": {
+     "eased": 1.1,
+     "eased, supply at half": 1.09,
+     "eased, factory current loop": 2.02,
+     "eased, high speed": 1.04,
+     "eased, voltage at its limit": 1.14,
+     "steps": 1.69,
+     "steps, supply at half": 1.75,
+     "steps, factory current loop": 2.03,
+     "steps, high speed": 1.25,
+     "steps, voltage at its limit": 1.23
+    }
+   }
+  }
+ },
+ "score": {
+  "stream": "confirmation",
+  "machines_per_board": 200,
+  "other_faults": [
+   {
+    "board": "c1",
+    "machine": 0,
+    "work": "eased, voltage at its limit",
+    "ratio": 0,
+    "fault": 51,
+    "err": ""
+   },
+   {
+    "board": "c1",
+    "machine": 0,
+    "work": "steps, voltage at its limit",
+    "ratio": 0,
+    "fault": 51,
+    "err": ""
+   },
+   {
+    "board": "c1",
+    "machine": 1,
+    "work": "eased, voltage at its limit",
+    "ratio": 0,
+    "fault": 51,
+    "err": ""
+   },
+   {
+    "board": "c1",
+    "machine": 1,
+    "work": "steps, voltage at its limit",
+    "ratio": 0,
+    "fault": 51,
+    "err": ""
+   },
+   {
+    "board": "c1",
+    "machine": 2,
+    "work": "eased, voltage at its limit",
+    "ratio": 0,
+    "fault": 51,
+    "err": ""
+   },
+   {
+    "board": "c1",
+    "machine": 2,
+    "work": "steps, voltage at its limit",
+    "ratio": 0,
+    "fault": 51,
+    "err": ""
+   },
+   {
+    "board": "c1",
+    "machine": 3,
+    "work": "eased, voltage at its limit",
+    "ratio": 0,
+    "fault": 51,
+    "err": ""
+   },
+   {
+    "board": "c1",
+    "machine": 3,
+    "work": "steps, voltage at its limit",
+    "ratio": 0,
+    "fault": 51,
+    "err": ""
+   },
+   {
+    "board": "c1",
+    "machine": 6,
+    "work": "eased, voltage at its limit",
+    "ratio": 0,
+    "fault": 51,
+    "err": ""
+   },
+   {
+    "board": "c1",
+    "machine": 6,
+    "work": "steps, voltage at its limit",
+    "ratio": 0,
+    "fault": 51,
+    "err": ""
+   },
+   {
+    "board": "c1",
+    "machine": 7,
+    "work": "eased, voltage at its limit",
+    "ratio": 0,
+    "fault": 51,
+    "err": ""
+   },
+   {
+    "board": "c1",
+    "machine": 7,
+    "work": "steps, voltage at its limit",
+    "ratio": 0,
+    "fault": 51,
+    "err": ""
+   },
+   {
+    "board": "c1",
+    "machine": 8,
+    "work": "eased, voltage at its limit",
+    "ratio": 0,
+    "fault": 51,
+    "err": ""
+   },
+   {
+    "board": "c1",
+    "machine": 8,
+    "work": "steps, voltage at its limit",
+    "ratio": 0,
+    "fault": 51,
+    "err": ""
+   },
+   {
+    "board": "c1",
+    "machine": 9,
+    "work": "eased, voltage at its limit",
+    "ratio": 0,
+    "fault": 51,
+    "err": ""
+   },
+   {
+    "board": "c1",
+    "machine": 9,
+    "work": "steps, voltage at its limit",
+    "ratio": 0,
+    "fault": 51,
+    "err": ""
+   },
+   {
+    "board": "c1",
+    "machine": 10,
+    "work": "eased, voltage at its limit",
+    "ratio": 0,
+    "fault": 51,
+    "err": ""
+   },
+   {
+    "board": "c1",
+    "machine": 10,
+    "work": "steps, voltage at its limit",
+    "ratio": 0,
+    "fault": 51,
+    "err": ""
+   },
+   {
+    "board": "c1",
+    "machine": 11,
+    "work": "eased, voltage at its limit",
+    "ratio": 0,
+    "fault": 51,
+    "err": ""
+   },
+   {
+    "board": "c1",
+    "machine": 11,
+    "work": "steps, voltage at its limit",
+    "ratio": 0,
+    "fault": 51,
+    "err": ""
+   }
+  ],
+  "other_faults_count": 294,
+  "boards": {
+   "c1": {
+    "1.5 x, 2": {
+     "of": 200,
+     "any": 196,
+     "eased": 173,
+     "abrupt": 195,
+     "by_work": {
+      "eased, factory current loop": 44,
+      "eased, voltage at its limit": 164,
+      "steps, factory current loop": 53,
+      "steps, high speed": 7,
+      "steps, voltage at its limit": 194
+     },
+     "eased_upper_95": 0.903
+    },
+    "2 x, 2": {
+     "of": 200,
+     "any": 186,
+     "eased": 150,
+     "abrupt": 185,
+     "by_work": {
+      "eased, factory current loop": 25,
+      "eased, voltage at its limit": 143,
+      "steps, factory current loop": 29,
+      "steps, voltage at its limit": 183
+     },
+     "eased_upper_95": 0.7998
+    },
+    "no check: highest true peak over the set limit": {
+     "eased": 1.14,
+     "eased, supply at half": 1.09,
+     "eased, factory current loop": 2.23,
+     "eased, high speed": 1.52,
+     "eased, voltage at its limit": 5.05,
+     "steps": 1.18,
+     "steps, supply at half": 1.1,
+     "steps, factory current loop": 2.24,
+     "steps, high speed": 1.66,
+     "steps, voltage at its limit": 5.15
+    }
+   },
+   "n1": {
+    "1.5 x, 2": {
+     "of": 200,
+     "any": 198,
+     "eased": 104,
+     "abrupt": 198,
+     "by_work": {
+      "eased, factory current loop": 4,
+      "eased, high speed": 17,
+      "eased, voltage at its limit": 100,
+      "steps": 3,
+      "steps, factory current loop": 40,
+      "steps, high speed": 135,
+      "steps, voltage at its limit": 193
+     },
+     "eased_upper_95": 0.5801
+    },
+    "2 x, 2": {
+     "of": 200,
+     "any": 193,
+     "eased": 95,
+     "abrupt": 193,
+     "by_work": {
+      "eased, high speed": 17,
+      "eased, voltage at its limit": 94,
+      "steps, factory current loop": 5,
+      "steps, high speed": 114,
+      "steps, voltage at its limit": 188
+     },
+     "eased_upper_95": 0.5356
+    },
+    "no check: highest true peak over the set limit": {
+     "eased": 1.12,
+     "eased, supply at half": 1.06,
+     "eased, factory current loop": 1.91,
+     "eased, high speed": 2.27,
+     "eased, voltage at its limit": 2.23,
+     "steps": 1.72,
+     "steps, supply at half": 1.27,
+     "steps, factory current loop": 2.4,
+     "steps, high speed": 3.56,
+     "steps, voltage at its limit": 3.61
+    }
+   },
+   "x1": {
+    "1.5 x, 2": {
+     "of": 200,
+     "any": 99,
+     "eased": 8,
+     "abrupt": 97,
+     "by_work": {
+      "eased, factory current loop": 8,
+      "steps": 26,
+      "steps, supply at half": 25,
+      "steps, factory current loop": 94
+     },
+     "eased_upper_95": 0.071
+    },
+    "2 x, 2": {
+     "of": 200,
+     "any": 1,
+     "eased": 0,
+     "abrupt": 1,
+     "by_work": {
+      "steps, factory current loop": 1
+     },
+     "eased_upper_95": 0.0149
+    },
+    "no check: highest true peak over the set limit": {
+     "eased": 1.15,
+     "eased, supply at half": 1.09,
+     "eased, factory current loop": 2.03,
+     "eased, high speed": 1.07,
+     "eased, voltage at its limit": 1.08,
+     "steps": 1.86,
+     "steps, supply at half": 1.82,
+     "steps, factory current loop": 2.17,
+     "steps, high speed": 1.35,
+     "steps, voltage at its limit": 1.33
+    }
+   }
+  },
+  "crashed_runs": {
+   "c1": {
+    "0": 0,
+    "1.5": 0,
+    "2": 0
+   },
+   "n1": {
+    "0": 0,
+    "1.5": 9,
+    "2": 13
+   },
+   "x1": {
+    "0": 0,
+    "1.5": 0,
+    "2": 0
+   }
+  }
+ },
+ "machines whose healthy current passed": {
+  "x1": {
+   "81 A": {
+    "any work": 173,
+    "tuned current loop": 99,
+    "eased, tuned current loop": 0
+   },
+   "100 A": {
+    "any work": 74,
+    "tuned current loop": 21,
+    "eased, tuned current loop": 0
+   },
+   "144 A": {
+    "any work": 0,
+    "tuned current loop": 0,
+    "eased, tuned current loop": 0
+   },
+   "208 A": {
+    "any work": 0,
+    "tuned current loop": 0,
+    "eased, tuned current loop": 0
+   }
+  },
+  "n1": {
+   "48 A": {
+    "any work": 200,
+    "tuned current loop": 200,
+    "eased, tuned current loop": 187
+   },
+   "116 A": {
+    "any work": 52,
+    "tuned current loop": 52,
+    "eased, tuned current loop": 0
+   }
+  }
+ },
+ "revision_e": {
+  "label": "our simulation; project code at b4a9646",
+  "of": 200,
+  "eased": 0,
+  "abrupt": 77,
+  "by_work": {
+   "steps": 62,
+   "steps, supply at half": 5,
+   "steps, high speed": 71,
+   "steps, voltage at its limit": 33
+  },
+  "numbers": [
+   0,
+   262144
+  ]
+ },
+ "more": {
+  "x1, own motors": {
+   "of": 200,
+   "first": 23000,
+   "limit_a": 60,
+   "any": 0,
+   "eased": 0,
+   "abrupt": 0,
+   "by_work": {},
+   "by_motor": {},
+   "crashed_runs": 0,
+   "crashed_or_stopped": 0,
+   "crashed_runs_without_check": 0,
+   "highest_peak_a": {
+    "eased": 124.3,
+    "eased, voltage at its limit": 67.9,
+    "abrupt": 125.8
+   },
+   "other_faults": []
+  },
+  "n1, small motors": {
+   "of": 60,
+   "first": 24000,
+   "limit_a": 40,
+   "any": 59,
+   "eased": 29,
+   "abrupt": 59,
+   "by_work": {
+    "eased, high speed": 5,
+    "eased, voltage at its limit": 29,
+    "steps, high speed": 34,
+    "steps, voltage at its limit": 58
+   },
+   "by_motor": {
+    "small": 30,
+    "mj5208": 29
+   },
+   "crashed_runs": 3,
+   "crashed_or_stopped": 60,
+   "crashed_runs_without_check": 0,
+   "highest_peak_a": {
+    "eased": 91.0,
+    "eased, voltage at its limit": 88.9,
+    "abrupt": 141.6
+   },
+   "other_faults": []
+  },
+  "x1, small motors": {
+   "of": 60,
+   "first": 24000,
+   "limit_a": 40,
+   "any": 43,
+   "eased": 30,
+   "abrupt": 43,
+   "by_work": {
+    "eased, high speed": 2,
+    "eased, voltage at its limit": 30,
+    "steps, factory current loop": 5,
+    "steps, high speed": 23,
+    "steps, voltage at its limit": 34
+   },
+   "by_motor": {
+    "small": 30,
+    "mj5208": 13
+   },
+   "crashed_runs": 49,
+   "crashed_or_stopped": 60,
+   "crashed_runs_without_check": 0,
+   "highest_peak_a": {
+    "eased": 92.3,
+    "eased, voltage at its limit": 92.3,
+    "abrupt": 161.6
+   },
+   "other_faults": []
+  },
+  "n1, heavy motors": {
+   "of": 60,
+   "first": 24000,
+   "limit_a": 40,
+   "any": 2,
+   "eased": 1,
+   "abrupt": 2,
+   "by_work": {
+    "eased, factory current loop": 1,
+    "steps, factory current loop": 2
+   },
+   "by_motor": {
+    "H": 1,
+    "H-low": 1
+   },
+   "crashed_runs": 0,
+   "crashed_or_stopped": 2,
+   "crashed_runs_without_check": 0,
+   "highest_peak_a": {
+    "eased": 98.2,
+    "eased, voltage at its limit": 76.0,
+    "abrupt": 97.7
+   },
+   "other_faults": []
+  },
+  "x1, heavy motors": {
+   "of": 60,
+   "first": 24000,
+   "limit_a": 40,
+   "any": 0,
+   "eased": 0,
+   "abrupt": 0,
+   "by_work": {},
+   "by_motor": {},
+   "crashed_runs": 0,
+   "crashed_or_stopped": 0,
+   "crashed_runs_without_check": 0,
+   "highest_peak_a": {
+    "eased": 80.0,
+    "eased, voltage at its limit": 61.1,
+    "abrupt": 83.2
+   },
+   "other_faults": []
+  },
+  "Revision E, small motors": {
+   "of": 60,
+   "first": 24000,
+   "limit_a": 40,
+   "any": 0,
+   "eased": 0,
+   "abrupt": 0,
+   "by_work": {},
+   "by_motor": {},
+   "crashed_runs": 2,
+   "crashed_or_stopped": 1,
+   "crashed_runs_without_check": 2,
+   "highest_peak_a": {
+    "eased": 58.9,
+    "eased, voltage at its limit": 55.1,
+    "abrupt": 75.5
+   },
+   "other_faults": []
+  },
+  "x1, M83 at 85-98 %": {
+   "of": 60,
+   "first": 25000,
+   "limit_a": 60,
+   "any": 16,
+   "eased": 10,
+   "abrupt": 11,
+   "by_work": {
+    "eased, voltage at its limit": 10,
+    "steps, voltage at its limit": 11
+   },
+   "by_motor": {
+    "M83": 16
+   },
+   "crashed_runs": 78,
+   "crashed_or_stopped": 50,
+   "crashed_runs_without_check": 20,
+   "highest_peak_a": {
+    "eased": 458.4,
+    "eased, voltage at its limit": 458.4,
+    "abrupt": 471.9
+   },
+   "other_faults": []
+  },
+  "Revision E, M83 at 85-98 %": {
+   "of": 60,
+   "first": 25000,
+   "limit_a": 60,
+   "any": 55,
+   "eased": 43,
+   "abrupt": 44,
+   "by_work": {
+    "eased, voltage at its limit": 43,
+    "steps, voltage at its limit": 44
+   },
+   "by_motor": {
+    "M83": 55
+   },
+   "crashed_runs": 0,
+   "crashed_or_stopped": 55,
+   "crashed_runs_without_check": 0,
+   "highest_peak_a": {
+    "eased": 108.6,
+    "eased, voltage at its limit": 108.6,
+    "abrupt": 115.9
+   },
+   "other_faults": [
+    66560,
+    262144
+   ]
+  },
+  "x1, M83 held to 1000.0 electrical turns a second": {
+   "of": 60,
+   "first": 25000,
+   "limit_a": 60,
+   "any": 0,
+   "eased": 0,
+   "abrupt": 0,
+   "by_work": {},
+   "by_motor": {},
+   "crashed_runs": 0,
+   "crashed_or_stopped": 0,
+   "crashed_runs_without_check": 0,
+   "highest_peak_a": {
+    "eased": 64.1,
+    "eased, voltage at its limit": 64.1,
+    "abrupt": 74.5
+   },
+   "other_faults": []
+  },
+  "x1, M83 held to 1100.0 electrical turns a second": {
+   "of": 60,
+   "first": 25000,
+   "limit_a": 60,
+   "any": 0,
+   "eased": 0,
+   "abrupt": 0,
+   "by_work": {},
+   "by_motor": {},
+   "crashed_runs": 0,
+   "crashed_or_stopped": 0,
+   "crashed_runs_without_check": 0,
+   "highest_peak_a": {
+    "eased": 69.1,
+    "eased, voltage at its limit": 69.1,
+    "abrupt": 80.4
+   },
+   "other_faults": []
+  },
+  "x1, M83 held to 1200.0 electrical turns a second": {
+   "of": 60,
+   "first": 25000,
+   "limit_a": 60,
+   "any": 0,
+   "eased": 0,
+   "abrupt": 0,
+   "by_work": {},
+   "by_motor": {},
+   "crashed_runs": 2,
+   "crashed_or_stopped": 2,
+   "crashed_runs_without_check": 0,
+   "highest_peak_a": {
+    "eased": 68.3,
+    "eased, voltage at its limit": 68.3,
+    "abrupt": 457.4
+   },
+   "other_faults": []
+  }
+ },
+ "moves": {
+  "heavy": {
+   "machines": 60,
+   "moves": 300,
+   "seconds": 194.0,
+   "errors": 0,
+   "drives_stopped": 0,
+   "supervisor_stopped": 0,
+   "highest_peak_a": [
+    58.3
+   ],
+   "upper_95_machines": 0.0487
+  },
+  "arm": {
+   "machines": 30,
+   "moves": 150,
+   "seconds": 144.5,
+   "errors": 0,
+   "drives_stopped": 0,
+   "supervisor_stopped": 0,
+   "highest_peak_a": [
+    57.6,
+    29.4,
+    6.1
+   ],
+   "upper_95_machines": 0.095
+  }
+ }
+}

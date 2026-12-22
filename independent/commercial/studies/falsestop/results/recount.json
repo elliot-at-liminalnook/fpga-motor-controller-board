@@ -1,0 +1,405 @@
+{
+"label": "our simulation: studies/watcher/life.cpp as copied 2026-12-22 09:39 UTC. age0: the original. age1: each joint has its own order age",
+"rows": {
+"arm_loss.01_age0": {
+"machines": 200,
+"hours": 200,
+"drops": 36,
+"machines_with_a_drop": 34,
+"per_500h": 90.0,
+"range_90_by_machine": [
+65.0,
+115.0
+],
+"range_90_as_in_watcher": [
+66.82791620412026,
+118.85183333655405
+],
+"pauses_per_500h": 1630.0,
+"pauses": 652,
+"drops_by": {
+"off command": 1,
+"too fast": 8,
+"drive silent": 27
+},
+"pauses_by": {
+"off command": 143,
+"too fast": 17,
+"drive silent": 492
+},
+"units": [
+3000,
+3199
+],
+"the_machines_of_watcher_md": {
+"hours": 60,
+"drops": 9,
+"machines_with_a_drop": 9,
+"per_500h": 75.0,
+"range_90_as_in_watcher": [
+39.12689616953743,
+130.87680351762884
+],
+"pauses": 223
+}
+},
+"arm_loss.01_age1": {
+"machines": 200,
+"hours": 200,
+"drops": 37,
+"machines_with_a_drop": 35,
+"per_500h": 92.5,
+"range_90_by_machine": [
+67.5,
+117.5
+],
+"range_90_as_in_watcher": [
+68.98653885244838,
+121.68871297379118
+],
+"pauses_per_500h": 1680.0,
+"pauses": 672,
+"drops_by": {
+"off command": 3,
+"too fast": 7,
+"drive silent": 27
+},
+"pauses_by": {
+"off command": 145,
+"too fast": 20,
+"drive silent": 507
+},
+"units": [
+3000,
+3199
+],
+"the_machines_of_watcher_md": {
+"hours": 60,
+"drops": 10,
+"machines_with_a_drop": 10,
+"per_500h": 83.33333333333333,
+"range_90_as_in_watcher": [
+45.21171414242746,
+141.3518269643492
+],
+"pauses": 229
+}
+},
+"arm_loss.0001_age0": {
+"machines": 200,
+"hours": 200,
+"drops": 8,
+"machines_with_a_drop": 8,
+"per_500h": 20.0,
+"range_90_by_machine": [
+10.0,
+32.5
+],
+"range_90_as_in_watcher": [
+9.952056965473188,
+36.08662428799078
+],
+"pauses_per_500h": 430.0,
+"pauses": 172,
+"drops_by": {
+"off command": 5,
+"too fast": 1,
+"drive silent": 2
+},
+"pauses_by": {
+"off command": 123,
+"too fast": 28,
+"drive silent": 21
+},
+"units": [
+3000,
+3199
+],
+"the_machines_of_watcher_md": {
+"hours": 60,
+"drops": 2,
+"machines_with_a_drop": 2,
+"per_500h": 16.666666666666668,
+"range_90_as_in_watcher": [
+2.96134592248885,
+52.46494684893324
+],
+"pauses": 53
+}
+},
+"arm_loss.0001_age1": {
+"machines": 200,
+"hours": 200,
+"drops": 8,
+"machines_with_a_drop": 8,
+"per_500h": 20.0,
+"range_90_by_machine": [
+10.0,
+32.5
+],
+"range_90_as_in_watcher": [
+9.952056965473188,
+36.08662428799078
+],
+"pauses_per_500h": 430.0,
+"pauses": 172,
+"drops_by": {
+"off command": 5,
+"too fast": 1,
+"drive silent": 2
+},
+"pauses_by": {
+"off command": 123,
+"too fast": 28,
+"drive silent": 21
+},
+"units": [
+3000,
+3199
+],
+"the_machines_of_watcher_md": {
+"hours": 60,
+"drops": 2,
+"machines_with_a_drop": 2,
+"per_500h": 16.666666666666668,
+"range_90_as_in_watcher": [
+2.96134592248885,
+52.46494684893324
+],
+"pauses": 53
+}
+},
+"arm_calmer_loss.01_age0": {
+"machines": 200,
+"hours": 200,
+"drops": 23,
+"machines_with_a_drop": 21,
+"per_500h": 57.5,
+"range_90_by_machine": [
+37.5,
+80.0
+],
+"range_90_as_in_watcher": [
+39.298744083371304,
+81.46346112946227
+],
+"pauses_per_500h": 1680.0,
+"pauses": 672,
+"drops_by": {
+"off command": 1,
+"too fast": 1,
+"drive silent": 21
+},
+"pauses_by": {
+"off command": 145,
+"too fast": 24,
+"drive silent": 503
+},
+"units": [
+3000,
+3199
+],
+"the_machines_of_watcher_md": {
+"hours": 60,
+"drops": 3,
+"machines_with_a_drop": 3,
+"per_500h": 25.0,
+"range_90_as_in_watcher": [
+6.814095393032945,
+64.61380439943937
+],
+"pauses": 238
+}
+},
+"arm_calmer_loss.01_age1": {
+"machines": 200,
+"hours": 200,
+"drops": 24,
+"machines_with_a_drop": 22,
+"per_500h": 60.0,
+"range_90_by_machine": [
+40.0,
+82.5
+],
+"range_90_as_in_watcher": [
+41.372596786857855,
+84.38100818692651
+],
+"pauses_per_500h": 1730.0,
+"pauses": 692,
+"drops_by": {
+"off command": 1,
+"too fast": 1,
+"drive silent": 22
+},
+"pauses_by": {
+"off command": 148,
+"too fast": 26,
+"drive silent": 518
+},
+"units": [
+3000,
+3199
+],
+"the_machines_of_watcher_md": {
+"hours": 60,
+"drops": 3,
+"machines_with_a_drop": 3,
+"per_500h": 25.0,
+"range_90_as_in_watcher": [
+6.814095393032945,
+64.61380439943937
+],
+"pauses": 245
+}
+},
+"heavy_loss.01_age0": {
+"machines": 100,
+"hours": 100,
+"drops": 2,
+"machines_with_a_drop": 2,
+"per_500h": 10.0,
+"range_90_by_machine": [
+0.0,
+20.0
+],
+"range_90_as_in_watcher": [
+1.7768075534933099,
+31.478968109359943
+],
+"pauses_per_500h": 415.0,
+"pauses": 83,
+"drops_by": {
+"drive silent": 2
+},
+"pauses_by": {
+"drive silent": 83
+},
+"units": [
+3000,
+3099
+],
+"the_machines_of_watcher_md": {
+"hours": 40,
+"drops": 2,
+"machines_with_a_drop": 2,
+"per_500h": 25.0,
+"range_90_as_in_watcher": [
+4.442018883733274,
+78.69742027339986
+],
+"pauses": 34
+}
+},
+"heavy_loss.01_age1": {
+"machines": 100,
+"hours": 100,
+"drops": 2,
+"machines_with_a_drop": 2,
+"per_500h": 10.0,
+"range_90_by_machine": [
+0.0,
+20.0
+],
+"range_90_as_in_watcher": [
+1.7768075534933099,
+31.478968109359943
+],
+"pauses_per_500h": 415.0,
+"pauses": 83,
+"drops_by": {
+"drive silent": 2
+},
+"pauses_by": {
+"drive silent": 83
+},
+"units": [
+3000,
+3099
+],
+"the_machines_of_watcher_md": {
+"hours": 40,
+"drops": 2,
+"machines_with_a_drop": 2,
+"per_500h": 25.0,
+"range_90_as_in_watcher": [
+4.442018883733274,
+78.69742027339986
+],
+"pauses": 34
+}
+},
+"heavy_loss.0001_age0": {
+"machines": 100,
+"hours": 100,
+"drops": 0,
+"machines_with_a_drop": 0,
+"per_500h": 0.0,
+"range_90_by_machine": [
+0.0,
+0.0
+],
+"range_90_as_in_watcher": [
+0.0,
+14.978661367769948
+],
+"pauses_per_500h": 65.0,
+"pauses": 13,
+"drops_by": {},
+"pauses_by": {
+"drive silent": 13
+},
+"units": [
+3000,
+3099
+],
+"the_machines_of_watcher_md": {
+"hours": 40,
+"drops": 0,
+"machines_with_a_drop": 0,
+"per_500h": 0.0,
+"range_90_as_in_watcher": [
+0.0,
+37.44665341942487
+],
+"pauses": 4
+}
+},
+"heavy_loss.0001_age1": {
+"machines": 100,
+"hours": 100,
+"drops": 0,
+"machines_with_a_drop": 0,
+"per_500h": 0.0,
+"range_90_by_machine": [
+0.0,
+0.0
+],
+"range_90_as_in_watcher": [
+0.0,
+14.978661367769948
+],
+"pauses_per_500h": 65.0,
+"pauses": 13,
+"drops_by": {},
+"pauses_by": {
+"drive silent": 13
+},
+"units": [
+3000,
+3099
+],
+"the_machines_of_watcher_md": {
+"hours": 40,
+"drops": 0,
+"machines_with_a_drop": 0,
+"per_500h": 0.0,
+"range_90_as_in_watcher": [
+0.0,
+37.44665341942487
+],
+"pauses": 4
+}
+}
+}
+}

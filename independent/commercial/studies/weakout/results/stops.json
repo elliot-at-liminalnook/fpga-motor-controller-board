@@ -1,0 +1,1300 @@
+{
+ "label": "our simulation; vendor control code with our patches executed in moteus rows; project control code and monitor code executed in Revision E rows, sensors ours",
+ "command": "studies/weakout/run_stops.sh, then bin/light python3 -B -m independent.commercial.studies.weakout.table stops",
+ "note": "healthy machines of the confirmation stream, scored once with the limits of results/limits.json. A machine counts once. upper_95: one-sided 95 % limit of the share",
+ "tables": {
+  "bench asked, x1": {
+   "all": {
+    "machines": 240,
+    "stopped": 90,
+    "upper_95": 0.4294,
+    "without_field_weakening": {
+     "machines": 240,
+     "stopped": 0,
+     "upper_95": 0.0124
+    },
+    "runs": 3360,
+    "by": {
+     "fault 68": 88,
+     "fault 74": 5
+    },
+    "by_work": {
+     "eased, field weakening": 49,
+     "steps, field weakening": 65
+    }
+   },
+   "0.6": {
+    "machines": 74,
+    "stopped": 22,
+    "upper_95": 0.3966,
+    "without_field_weakening": {
+     "machines": 74,
+     "stopped": 0,
+     "upper_95": 0.0397
+    },
+    "runs": 1036,
+    "by": {
+     "fault 68": 20,
+     "fault 74": 4
+    },
+    "by_work": {
+     "eased, field weakening": 15,
+     "steps, field weakening": 19
+    }
+   },
+   "4.7": {
+    "machines": 75,
+    "stopped": 29,
+    "upper_95": 0.488,
+    "without_field_weakening": {
+     "machines": 75,
+     "stopped": 0,
+     "upper_95": 0.0392
+    },
+    "runs": 1050,
+    "by": {
+     "fault 68": 29,
+     "fault 74": 1
+    },
+    "by_work": {
+     "eased, field weakening": 16,
+     "steps, field weakening": 19
+    }
+   },
+   "9.4": {
+    "machines": 91,
+    "stopped": 39,
+    "upper_95": 0.5202,
+    "without_field_weakening": {
+     "machines": 91,
+     "stopped": 0,
+     "upper_95": 0.0324
+    },
+    "runs": 1274,
+    "by": {
+     "fault 68": 39
+    },
+    "by_work": {
+     "eased, field weakening": 18,
+     "steps, field weakening": 27
+    }
+   }
+  },
+  "bench both, c1": {
+   "all": {
+    "machines": 60,
+    "stopped": 60,
+    "upper_95": 1.0,
+    "without_field_weakening": {
+     "machines": 60,
+     "stopped": 60,
+     "upper_95": 1.0
+    },
+    "runs": 840,
+    "by": {
+     "fault 68": 49,
+     "fault 74": 50
+    },
+    "by_work": {
+     "eased, field weakening": 60,
+     "eased, voltage at its limit": 56,
+     "steps, field weakening": 60,
+     "steps, voltage at its limit": 58
+    }
+   },
+   "0.6": {
+    "machines": 21,
+    "stopped": 21,
+    "upper_95": 1.0,
+    "without_field_weakening": {
+     "machines": 21,
+     "stopped": 21,
+     "upper_95": 1.0
+    },
+    "runs": 294,
+    "by": {
+     "fault 68": 15,
+     "fault 74": 16
+    },
+    "by_work": {
+     "eased, field weakening": 21,
+     "eased, voltage at its limit": 20,
+     "steps, field weakening": 21,
+     "steps, voltage at its limit": 20
+    }
+   },
+   "4.7": {
+    "machines": 23,
+    "stopped": 23,
+    "upper_95": 1.0,
+    "without_field_weakening": {
+     "machines": 23,
+     "stopped": 23,
+     "upper_95": 1.0
+    },
+    "runs": 322,
+    "by": {
+     "fault 68": 22,
+     "fault 74": 22
+    },
+    "by_work": {
+     "eased, field weakening": 23,
+     "eased, voltage at its limit": 21,
+     "steps, field weakening": 23,
+     "steps, voltage at its limit": 22
+    }
+   },
+   "9.4": {
+    "machines": 16,
+    "stopped": 16,
+    "upper_95": 1.0,
+    "without_field_weakening": {
+     "machines": 16,
+     "stopped": 16,
+     "upper_95": 1.0
+    },
+    "runs": 224,
+    "by": {
+     "fault 68": 12,
+     "fault 74": 12
+    },
+    "by_work": {
+     "eased, field weakening": 16,
+     "eased, voltage at its limit": 15,
+     "steps, field weakening": 16,
+     "steps, voltage at its limit": 16
+    }
+   }
+  },
+  "bench both, n1": {
+   "all": {
+    "machines": 60,
+    "stopped": 60,
+    "upper_95": 1.0,
+    "without_field_weakening": {
+     "machines": 60,
+     "stopped": 60,
+     "upper_95": 1.0
+    },
+    "runs": 840,
+    "by": {
+     "fault 68": 30,
+     "fault 74": 40,
+     "fault 75": 49
+    },
+    "by_work": {
+     "eased, field weakening": 36,
+     "eased, high speed": 4,
+     "eased, voltage at its limit": 33,
+     "steps, field weakening": 60,
+     "steps, high speed": 45,
+     "steps, voltage at its limit": 60
+    }
+   },
+   "0.6": {
+    "machines": 21,
+    "stopped": 21,
+    "upper_95": 1.0,
+    "without_field_weakening": {
+     "machines": 21,
+     "stopped": 21,
+     "upper_95": 1.0
+    },
+    "runs": 294,
+    "by": {
+     "fault 68": 11,
+     "fault 74": 14,
+     "fault 75": 19
+    },
+    "by_work": {
+     "eased, field weakening": 16,
+     "eased, high speed": 2,
+     "eased, voltage at its limit": 15,
+     "steps, field weakening": 21,
+     "steps, high speed": 16,
+     "steps, voltage at its limit": 21
+    }
+   },
+   "4.7": {
+    "machines": 23,
+    "stopped": 23,
+    "upper_95": 1.0,
+    "without_field_weakening": {
+     "machines": 23,
+     "stopped": 23,
+     "upper_95": 1.0
+    },
+    "runs": 322,
+    "by": {
+     "fault 68": 12,
+     "fault 74": 13,
+     "fault 75": 17
+    },
+    "by_work": {
+     "eased, field weakening": 12,
+     "eased, voltage at its limit": 11,
+     "steps, field weakening": 23,
+     "steps, high speed": 17,
+     "steps, voltage at its limit": 23
+    }
+   },
+   "9.4": {
+    "machines": 16,
+    "stopped": 16,
+    "upper_95": 1.0,
+    "without_field_weakening": {
+     "machines": 16,
+     "stopped": 16,
+     "upper_95": 1.0
+    },
+    "runs": 224,
+    "by": {
+     "fault 68": 7,
+     "fault 74": 13,
+     "fault 75": 13
+    },
+    "by_work": {
+     "eased, field weakening": 8,
+     "eased, high speed": 2,
+     "eased, voltage at its limit": 7,
+     "steps, field weakening": 16,
+     "steps, high speed": 12,
+     "steps, voltage at its limit": 16
+    }
+   }
+  },
+  "bench both, x1": {
+   "all": {
+    "machines": 240,
+    "stopped": 90,
+    "upper_95": 0.4294,
+    "without_field_weakening": {
+     "machines": 240,
+     "stopped": 0,
+     "upper_95": 0.0124
+    },
+    "runs": 3360,
+    "by": {
+     "fault 68": 88,
+     "fault 74": 5
+    },
+    "by_work": {
+     "eased, field weakening": 49,
+     "steps, field weakening": 65
+    }
+   },
+   "0.6": {
+    "machines": 74,
+    "stopped": 22,
+    "upper_95": 0.3966,
+    "without_field_weakening": {
+     "machines": 74,
+     "stopped": 0,
+     "upper_95": 0.0397
+    },
+    "runs": 1036,
+    "by": {
+     "fault 68": 20,
+     "fault 74": 4
+    },
+    "by_work": {
+     "eased, field weakening": 15,
+     "steps, field weakening": 19
+    }
+   },
+   "4.7": {
+    "machines": 75,
+    "stopped": 29,
+    "upper_95": 0.488,
+    "without_field_weakening": {
+     "machines": 75,
+     "stopped": 0,
+     "upper_95": 0.0392
+    },
+    "runs": 1050,
+    "by": {
+     "fault 68": 29,
+     "fault 74": 1
+    },
+    "by_work": {
+     "eased, field weakening": 16,
+     "steps, field weakening": 19
+    }
+   },
+   "9.4": {
+    "machines": 91,
+    "stopped": 39,
+    "upper_95": 0.5202,
+    "without_field_weakening": {
+     "machines": 91,
+     "stopped": 0,
+     "upper_95": 0.0324
+    },
+    "runs": 1274,
+    "by": {
+     "fault 68": 39
+    },
+    "by_work": {
+     "eased, field weakening": 18,
+     "steps, field weakening": 27
+    }
+   }
+  },
+  "bench check, c1": {
+   "all": {
+    "machines": 60,
+    "stopped": 60,
+    "upper_95": 1.0,
+    "without_field_weakening": {
+     "machines": 60,
+     "stopped": 60,
+     "upper_95": 1.0
+    },
+    "runs": 840,
+    "by": {
+     "fault 68": 60
+    },
+    "by_work": {
+     "eased, field weakening": 60,
+     "eased, voltage at its limit": 55,
+     "steps, field weakening": 60,
+     "steps, voltage at its limit": 58
+    }
+   },
+   "0.6": {
+    "machines": 21,
+    "stopped": 21,
+    "upper_95": 1.0,
+    "without_field_weakening": {
+     "machines": 21,
+     "stopped": 21,
+     "upper_95": 1.0
+    },
+    "runs": 294,
+    "by": {
+     "fault 68": 21
+    },
+    "by_work": {
+     "eased, field weakening": 21,
+     "eased, voltage at its limit": 20,
+     "steps, field weakening": 21,
+     "steps, voltage at its limit": 20
+    }
+   },
+   "4.7": {
+    "machines": 23,
+    "stopped": 23,
+    "upper_95": 1.0,
+    "without_field_weakening": {
+     "machines": 23,
+     "stopped": 23,
+     "upper_95": 1.0
+    },
+    "runs": 322,
+    "by": {
+     "fault 68": 23
+    },
+    "by_work": {
+     "eased, field weakening": 23,
+     "eased, voltage at its limit": 20,
+     "steps, field weakening": 23,
+     "steps, voltage at its limit": 22
+    }
+   },
+   "9.4": {
+    "machines": 16,
+    "stopped": 16,
+    "upper_95": 1.0,
+    "without_field_weakening": {
+     "machines": 16,
+     "stopped": 16,
+     "upper_95": 1.0
+    },
+    "runs": 224,
+    "by": {
+     "fault 68": 16
+    },
+    "by_work": {
+     "eased, field weakening": 16,
+     "eased, voltage at its limit": 15,
+     "steps, field weakening": 16,
+     "steps, voltage at its limit": 16
+    }
+   }
+  },
+  "bench check, n1": {
+   "all": {
+    "machines": 60,
+    "stopped": 60,
+    "upper_95": 1.0,
+    "without_field_weakening": {
+     "machines": 60,
+     "stopped": 60,
+     "upper_95": 1.0
+    },
+    "runs": 840,
+    "by": {
+     "fault 68": 60
+    },
+    "by_work": {
+     "eased, field weakening": 1,
+     "eased, high speed": 4,
+     "eased, voltage at its limit": 33,
+     "steps, field weakening": 59,
+     "steps, high speed": 37,
+     "steps, voltage at its limit": 60
+    }
+   },
+   "0.6": {
+    "machines": 21,
+    "stopped": 21,
+    "upper_95": 1.0,
+    "without_field_weakening": {
+     "machines": 21,
+     "stopped": 21,
+     "upper_95": 1.0
+    },
+    "runs": 294,
+    "by": {
+     "fault 68": 21
+    },
+    "by_work": {
+     "eased, field weakening": 1,
+     "eased, high speed": 2,
+     "eased, voltage at its limit": 15,
+     "steps, field weakening": 21,
+     "steps, high speed": 13,
+     "steps, voltage at its limit": 21
+    }
+   },
+   "4.7": {
+    "machines": 23,
+    "stopped": 23,
+    "upper_95": 1.0,
+    "without_field_weakening": {
+     "machines": 23,
+     "stopped": 23,
+     "upper_95": 1.0
+    },
+    "runs": 322,
+    "by": {
+     "fault 68": 23
+    },
+    "by_work": {
+     "eased, voltage at its limit": 11,
+     "steps, field weakening": 22,
+     "steps, high speed": 15,
+     "steps, voltage at its limit": 23
+    }
+   },
+   "9.4": {
+    "machines": 16,
+    "stopped": 16,
+    "upper_95": 1.0,
+    "without_field_weakening": {
+     "machines": 16,
+     "stopped": 16,
+     "upper_95": 1.0
+    },
+    "runs": 224,
+    "by": {
+     "fault 68": 16
+    },
+    "by_work": {
+     "eased, high speed": 2,
+     "eased, voltage at its limit": 7,
+     "steps, field weakening": 16,
+     "steps, high speed": 9,
+     "steps, voltage at its limit": 16
+    }
+   }
+  },
+  "bench check, x1": {
+   "all": {
+    "machines": 240,
+    "stopped": 90,
+    "upper_95": 0.4294,
+    "without_field_weakening": {
+     "machines": 240,
+     "stopped": 0,
+     "upper_95": 0.0124
+    },
+    "runs": 3360,
+    "by": {
+     "fault 68": 90
+    },
+    "by_work": {
+     "eased, field weakening": 47,
+     "steps, field weakening": 65
+    }
+   },
+   "0.6": {
+    "machines": 74,
+    "stopped": 22,
+    "upper_95": 0.3966,
+    "without_field_weakening": {
+     "machines": 74,
+     "stopped": 0,
+     "upper_95": 0.0397
+    },
+    "runs": 1036,
+    "by": {
+     "fault 68": 22
+    },
+    "by_work": {
+     "eased, field weakening": 14,
+     "steps, field weakening": 19
+    }
+   },
+   "4.7": {
+    "machines": 75,
+    "stopped": 29,
+    "upper_95": 0.488,
+    "without_field_weakening": {
+     "machines": 75,
+     "stopped": 0,
+     "upper_95": 0.0392
+    },
+    "runs": 1050,
+    "by": {
+     "fault 68": 29
+    },
+    "by_work": {
+     "eased, field weakening": 15,
+     "steps, field weakening": 19
+    }
+   },
+   "9.4": {
+    "machines": 91,
+    "stopped": 39,
+    "upper_95": 0.5202,
+    "without_field_weakening": {
+     "machines": 91,
+     "stopped": 0,
+     "upper_95": 0.0324
+    },
+    "runs": 1274,
+    "by": {
+     "fault 68": 39
+    },
+    "by_work": {
+     "eased, field weakening": 18,
+     "steps, field weakening": 27
+    }
+   }
+  },
+  "bench early, x1": {
+   "all": {
+    "machines": 240,
+    "stopped": 166,
+    "upper_95": 0.7408,
+    "without_field_weakening": {
+     "machines": 240,
+     "stopped": 166,
+     "upper_95": 0.7408
+    },
+    "runs": 2880,
+    "by": {
+     "CURRENT": 1,
+     "RETURN": 166
+    },
+    "by_work": {
+     "eased": 166,
+     "eased, factory current loop": 166,
+     "eased, high speed": 166,
+     "eased, supply at half": 166,
+     "eased, supply jumps": 166,
+     "eased, voltage at its limit": 166,
+     "steps": 166,
+     "steps, factory current loop": 166,
+     "steps, high speed": 166,
+     "steps, supply at half": 166,
+     "steps, supply jumps": 166,
+     "steps, voltage at its limit": 166
+    }
+   },
+   "0.6": {
+    "machines": 74,
+    "stopped": 0,
+    "upper_95": 0.0397,
+    "without_field_weakening": {
+     "machines": 74,
+     "stopped": 0,
+     "upper_95": 0.0397
+    },
+    "runs": 888,
+    "by": {},
+    "by_work": {}
+   },
+   "4.7": {
+    "machines": 75,
+    "stopped": 75,
+    "upper_95": 1.0,
+    "without_field_weakening": {
+     "machines": 75,
+     "stopped": 75,
+     "upper_95": 1.0
+    },
+    "runs": 900,
+    "by": {
+     "RETURN": 75
+    },
+    "by_work": {
+     "eased": 75,
+     "eased, factory current loop": 75,
+     "eased, high speed": 75,
+     "eased, supply at half": 75,
+     "eased, supply jumps": 75,
+     "eased, voltage at its limit": 75,
+     "steps": 75,
+     "steps, factory current loop": 75,
+     "steps, high speed": 75,
+     "steps, supply at half": 75,
+     "steps, supply jumps": 75,
+     "steps, voltage at its limit": 75
+    }
+   },
+   "9.4": {
+    "machines": 91,
+    "stopped": 91,
+    "upper_95": 1.0,
+    "without_field_weakening": {
+     "machines": 91,
+     "stopped": 91,
+     "upper_95": 1.0
+    },
+    "runs": 1092,
+    "by": {
+     "CURRENT": 1,
+     "RETURN": 91
+    },
+    "by_work": {
+     "eased": 91,
+     "eased, factory current loop": 91,
+     "eased, high speed": 91,
+     "eased, supply at half": 91,
+     "eased, supply jumps": 91,
+     "eased, voltage at its limit": 91,
+     "steps": 91,
+     "steps, factory current loop": 91,
+     "steps, high speed": 91,
+     "steps, supply at half": 91,
+     "steps, supply jumps": 91,
+     "steps, voltage at its limit": 91
+    }
+   }
+  },
+  "bench newest without two rules, x1": {
+   "all": {
+    "machines": 240,
+    "stopped": 45,
+    "upper_95": 0.2338,
+    "without_field_weakening": {
+     "machines": 240,
+     "stopped": 45,
+     "upper_95": 0.2338
+    },
+    "runs": 2880,
+    "by": {
+     "ANG12": 19,
+     "ANG12+ANG48": 7,
+     "ANG48": 28,
+     "JUMP": 17
+    },
+    "by_work": {
+     "eased": 1,
+     "eased, factory current loop": 1,
+     "eased, high speed": 1,
+     "eased, voltage at its limit": 1,
+     "steps": 23,
+     "steps, factory current loop": 24,
+     "steps, high speed": 29,
+     "steps, supply at half": 14,
+     "steps, supply jumps": 22,
+     "steps, voltage at its limit": 26
+    }
+   },
+   "0.6": {
+    "machines": 74,
+    "stopped": 7,
+    "upper_95": 0.1703,
+    "without_field_weakening": {
+     "machines": 74,
+     "stopped": 7,
+     "upper_95": 0.1703
+    },
+    "runs": 888,
+    "by": {
+     "ANG12": 4,
+     "ANG12+ANG48": 4,
+     "ANG48": 7
+    },
+    "by_work": {
+     "steps": 6,
+     "steps, factory current loop": 5,
+     "steps, high speed": 7,
+     "steps, supply at half": 4,
+     "steps, supply jumps": 5,
+     "steps, voltage at its limit": 6
+    }
+   },
+   "4.7": {
+    "machines": 75,
+    "stopped": 7,
+    "upper_95": 0.1682,
+    "without_field_weakening": {
+     "machines": 75,
+     "stopped": 7,
+     "upper_95": 0.1682
+    },
+    "runs": 900,
+    "by": {
+     "ANG12": 6,
+     "ANG12+ANG48": 1,
+     "ANG48": 7
+    },
+    "by_work": {
+     "steps": 4,
+     "steps, factory current loop": 4,
+     "steps, high speed": 7,
+     "steps, supply at half": 3,
+     "steps, supply jumps": 6,
+     "steps, voltage at its limit": 6
+    }
+   },
+   "9.4": {
+    "machines": 91,
+    "stopped": 31,
+    "upper_95": 0.431,
+    "without_field_weakening": {
+     "machines": 91,
+     "stopped": 31,
+     "upper_95": 0.431
+    },
+    "runs": 1092,
+    "by": {
+     "ANG12": 9,
+     "ANG12+ANG48": 2,
+     "ANG48": 14,
+     "JUMP": 17
+    },
+    "by_work": {
+     "eased": 1,
+     "eased, factory current loop": 1,
+     "eased, high speed": 1,
+     "eased, voltage at its limit": 1,
+     "steps": 13,
+     "steps, factory current loop": 15,
+     "steps, high speed": 15,
+     "steps, supply at half": 7,
+     "steps, supply jumps": 11,
+     "steps, voltage at its limit": 14
+    }
+   }
+  },
+  "bench newest, x1": {
+   "all": {
+    "machines": 240,
+    "stopped": 173,
+    "upper_95": 0.7683,
+    "without_field_weakening": {
+     "machines": 240,
+     "stopped": 173,
+     "upper_95": 0.7683
+    },
+    "runs": 2880,
+    "by": {
+     "ANG12": 4,
+     "ANG12+ANG48": 4,
+     "ANG48": 7,
+     "CURRENT": 1,
+     "RETURN": 166
+    },
+    "by_work": {
+     "eased": 166,
+     "eased, factory current loop": 166,
+     "eased, high speed": 166,
+     "eased, supply at half": 166,
+     "eased, supply jumps": 166,
+     "eased, voltage at its limit": 166,
+     "steps": 172,
+     "steps, factory current loop": 171,
+     "steps, high speed": 173,
+     "steps, supply at half": 170,
+     "steps, supply jumps": 171,
+     "steps, voltage at its limit": 172
+    }
+   },
+   "0.6": {
+    "machines": 74,
+    "stopped": 7,
+    "upper_95": 0.1703,
+    "without_field_weakening": {
+     "machines": 74,
+     "stopped": 7,
+     "upper_95": 0.1703
+    },
+    "runs": 888,
+    "by": {
+     "ANG12": 4,
+     "ANG12+ANG48": 4,
+     "ANG48": 7
+    },
+    "by_work": {
+     "steps": 6,
+     "steps, factory current loop": 5,
+     "steps, high speed": 7,
+     "steps, supply at half": 4,
+     "steps, supply jumps": 5,
+     "steps, voltage at its limit": 6
+    }
+   },
+   "4.7": {
+    "machines": 75,
+    "stopped": 75,
+    "upper_95": 1.0,
+    "without_field_weakening": {
+     "machines": 75,
+     "stopped": 75,
+     "upper_95": 1.0
+    },
+    "runs": 900,
+    "by": {
+     "RETURN": 75
+    },
+    "by_work": {
+     "eased": 75,
+     "eased, factory current loop": 75,
+     "eased, high speed": 75,
+     "eased, supply at half": 75,
+     "eased, supply jumps": 75,
+     "eased, voltage at its limit": 75,
+     "steps": 75,
+     "steps, factory current loop": 75,
+     "steps, high speed": 75,
+     "steps, supply at half": 75,
+     "steps, supply jumps": 75,
+     "steps, voltage at its limit": 75
+    }
+   },
+   "9.4": {
+    "machines": 91,
+    "stopped": 91,
+    "upper_95": 1.0,
+    "without_field_weakening": {
+     "machines": 91,
+     "stopped": 91,
+     "upper_95": 1.0
+    },
+    "runs": 1092,
+    "by": {
+     "CURRENT": 1,
+     "RETURN": 91
+    },
+    "by_work": {
+     "eased": 91,
+     "eased, factory current loop": 91,
+     "eased, high speed": 91,
+     "eased, supply at half": 91,
+     "eased, supply jumps": 91,
+     "eased, voltage at its limit": 91,
+     "steps": 91,
+     "steps, factory current loop": 91,
+     "steps, high speed": 91,
+     "steps, supply at half": 91,
+     "steps, supply jumps": 91,
+     "steps, voltage at its limit": 91
+    }
+   }
+  },
+  "bench voltage, x1": {
+   "all": {
+    "machines": 240,
+    "stopped": 90,
+    "upper_95": 0.4294,
+    "without_field_weakening": {
+     "machines": 240,
+     "stopped": 0,
+     "upper_95": 0.0124
+    },
+    "runs": 3360,
+    "by": {
+     "fault 68": 90
+    },
+    "by_work": {
+     "eased, field weakening": 47,
+     "steps, field weakening": 65
+    }
+   },
+   "0.6": {
+    "machines": 74,
+    "stopped": 22,
+    "upper_95": 0.3966,
+    "without_field_weakening": {
+     "machines": 74,
+     "stopped": 0,
+     "upper_95": 0.0397
+    },
+    "runs": 1036,
+    "by": {
+     "fault 68": 22
+    },
+    "by_work": {
+     "eased, field weakening": 14,
+     "steps, field weakening": 19
+    }
+   },
+   "4.7": {
+    "machines": 75,
+    "stopped": 29,
+    "upper_95": 0.488,
+    "without_field_weakening": {
+     "machines": 75,
+     "stopped": 0,
+     "upper_95": 0.0392
+    },
+    "runs": 1050,
+    "by": {
+     "fault 68": 29
+    },
+    "by_work": {
+     "eased, field weakening": 15,
+     "steps, field weakening": 19
+    }
+   },
+   "9.4": {
+    "machines": 91,
+    "stopped": 39,
+    "upper_95": 0.5202,
+    "without_field_weakening": {
+     "machines": 91,
+     "stopped": 0,
+     "upper_95": 0.0324
+    },
+    "runs": 1274,
+    "by": {
+     "fault 68": 39
+    },
+    "by_work": {
+     "eased, field weakening": 18,
+     "steps, field weakening": 27
+    }
+   }
+  },
+  "moves both": {
+   "all": {
+    "machines": 240,
+    "stopped": 0,
+    "upper_95": 0.0124,
+    "without_field_weakening": {
+     "machines": 240,
+     "stopped": 0,
+     "upper_95": 0.0124
+    },
+    "runs": 480,
+    "by": {},
+    "by_work": {}
+   },
+   "0.6": {
+    "machines": 80,
+    "stopped": 0,
+    "upper_95": 0.0368,
+    "without_field_weakening": {
+     "machines": 80,
+     "stopped": 0,
+     "upper_95": 0.0368
+    },
+    "runs": 160,
+    "by": {},
+    "by_work": {}
+   },
+   "4.7": {
+    "machines": 80,
+    "stopped": 0,
+    "upper_95": 0.0368,
+    "without_field_weakening": {
+     "machines": 80,
+     "stopped": 0,
+     "upper_95": 0.0368
+    },
+    "runs": 160,
+    "by": {},
+    "by_work": {}
+   },
+   "9.4": {
+    "machines": 80,
+    "stopped": 0,
+    "upper_95": 0.0368,
+    "without_field_weakening": {
+     "machines": 80,
+     "stopped": 0,
+     "upper_95": 0.0368
+    },
+    "runs": 160,
+    "by": {},
+    "by_work": {}
+   }
+  },
+  "moves early": {
+   "all": {
+    "machines": 240,
+    "stopped": 160,
+    "upper_95": 0.717,
+    "without_field_weakening": {
+     "machines": 240,
+     "stopped": 160,
+     "upper_95": 0.717
+    },
+    "runs": 480,
+    "by": {
+     "RETURN": 160
+    },
+    "by_work": {
+     "move": 160
+    }
+   },
+   "0.6": {
+    "machines": 80,
+    "stopped": 0,
+    "upper_95": 0.0368,
+    "without_field_weakening": {
+     "machines": 80,
+     "stopped": 0,
+     "upper_95": 0.0368
+    },
+    "runs": 160,
+    "by": {},
+    "by_work": {}
+   },
+   "4.7": {
+    "machines": 80,
+    "stopped": 80,
+    "upper_95": 1.0,
+    "without_field_weakening": {
+     "machines": 80,
+     "stopped": 80,
+     "upper_95": 1.0
+    },
+    "runs": 160,
+    "by": {
+     "RETURN": 80
+    },
+    "by_work": {
+     "move": 80
+    }
+   },
+   "9.4": {
+    "machines": 80,
+    "stopped": 80,
+    "upper_95": 1.0,
+    "without_field_weakening": {
+     "machines": 80,
+     "stopped": 80,
+     "upper_95": 1.0
+    },
+    "runs": 160,
+    "by": {
+     "RETURN": 80
+    },
+    "by_work": {
+     "move": 80
+    }
+   }
+  },
+  "moves newest without two rules": {
+   "all": {
+    "machines": 240,
+    "stopped": 32,
+    "upper_95": 0.1749,
+    "without_field_weakening": {
+     "machines": 240,
+     "stopped": 32,
+     "upper_95": 0.1749
+    },
+    "runs": 480,
+    "by": {
+     "ANG48": 32
+    },
+    "by_work": {
+     "move": 32
+    }
+   },
+   "0.6": {
+    "machines": 80,
+    "stopped": 10,
+    "upper_95": 0.2028,
+    "without_field_weakening": {
+     "machines": 80,
+     "stopped": 10,
+     "upper_95": 0.2028
+    },
+    "runs": 160,
+    "by": {
+     "ANG48": 10
+    },
+    "by_work": {
+     "move": 10
+    }
+   },
+   "4.7": {
+    "machines": 80,
+    "stopped": 16,
+    "upper_95": 0.2878,
+    "without_field_weakening": {
+     "machines": 80,
+     "stopped": 16,
+     "upper_95": 0.2878
+    },
+    "runs": 160,
+    "by": {
+     "ANG48": 16
+    },
+    "by_work": {
+     "move": 16
+    }
+   },
+   "9.4": {
+    "machines": 80,
+    "stopped": 6,
+    "upper_95": 0.1427,
+    "without_field_weakening": {
+     "machines": 80,
+     "stopped": 6,
+     "upper_95": 0.1427
+    },
+    "runs": 160,
+    "by": {
+     "ANG48": 6
+    },
+    "by_work": {
+     "move": 6
+    }
+   }
+  },
+  "moves newest": {
+   "all": {
+    "machines": 240,
+    "stopped": 170,
+    "upper_95": 0.7565,
+    "without_field_weakening": {
+     "machines": 240,
+     "stopped": 170,
+     "upper_95": 0.7565
+    },
+    "runs": 480,
+    "by": {
+     "ANG48": 10,
+     "RETURN": 160
+    },
+    "by_work": {
+     "move": 170
+    }
+   },
+   "0.6": {
+    "machines": 80,
+    "stopped": 10,
+    "upper_95": 0.2028,
+    "without_field_weakening": {
+     "machines": 80,
+     "stopped": 10,
+     "upper_95": 0.2028
+    },
+    "runs": 160,
+    "by": {
+     "ANG48": 10
+    },
+    "by_work": {
+     "move": 10
+    }
+   },
+   "4.7": {
+    "machines": 80,
+    "stopped": 80,
+    "upper_95": 1.0,
+    "without_field_weakening": {
+     "machines": 80,
+     "stopped": 80,
+     "upper_95": 1.0
+    },
+    "runs": 160,
+    "by": {
+     "RETURN": 80
+    },
+    "by_work": {
+     "move": 80
+    }
+   },
+   "9.4": {
+    "machines": 80,
+    "stopped": 80,
+    "upper_95": 1.0,
+    "without_field_weakening": {
+     "machines": 80,
+     "stopped": 80,
+     "upper_95": 1.0
+    },
+    "runs": 160,
+    "by": {
+     "RETURN": 80
+    },
+    "by_work": {
+     "move": 80
+    }
+   }
+  },
+  "moves outside": {
+   "all": {
+    "machines": 240,
+    "stopped": 0,
+    "upper_95": 0.0124,
+    "without_field_weakening": {
+     "machines": 240,
+     "stopped": 0,
+     "upper_95": 0.0124
+    },
+    "runs": 480,
+    "by": {},
+    "by_work": {}
+   },
+   "0.6": {
+    "machines": 80,
+    "stopped": 0,
+    "upper_95": 0.0368,
+    "without_field_weakening": {
+     "machines": 80,
+     "stopped": 0,
+     "upper_95": 0.0368
+    },
+    "runs": 160,
+    "by": {},
+    "by_work": {}
+   },
+   "4.7": {
+    "machines": 80,
+    "stopped": 0,
+    "upper_95": 0.0368,
+    "without_field_weakening": {
+     "machines": 80,
+     "stopped": 0,
+     "upper_95": 0.0368
+    },
+    "runs": 160,
+    "by": {},
+    "by_work": {}
+   },
+   "9.4": {
+    "machines": 80,
+    "stopped": 0,
+    "upper_95": 0.0368,
+    "without_field_weakening": {
+     "machines": 80,
+     "stopped": 0,
+     "upper_95": 0.0368
+    },
+    "runs": 160,
+    "by": {},
+    "by_work": {}
+   }
+  }
+ }
+}

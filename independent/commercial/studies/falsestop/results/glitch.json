@@ -1,0 +1,77 @@
+{
+"label": "our calculation; the programs were run, the error rates are not ours",
+"rows": [
+{
+"chance_per_reading": 1e-12,
+"revision_e_per_joint_500h": 0.035999999999964,
+"jump_check_per_joint_500h": 2.6999999999972994e-110
+},
+{
+"chance_per_reading": 1e-11,
+"revision_e_per_joint_500h": 0.3599999999964,
+"jump_check_per_joint_500h": 2.6999999999729985e-100
+},
+{
+"chance_per_reading": 1e-10,
+"revision_e_per_joint_500h": 3.59999999964,
+"jump_check_per_joint_500h": 2.699999999730001e-90
+},
+{
+"chance_per_reading": 1e-09,
+"revision_e_per_joint_500h": 35.999999964000004,
+"jump_check_per_joint_500h": 2.6999999973000018e-80
+},
+{
+"chance_per_reading": 1e-08,
+"revision_e_per_joint_500h": 359.9999964,
+"jump_check_per_joint_500h": 2.6999999730000002e-70
+},
+{
+"chance_per_reading": 1e-07,
+"revision_e_per_joint_500h": 3599.99964,
+"jump_check_per_joint_500h": 2.699999729999999e-60
+},
+{
+"chance_per_reading": 1e-06,
+"revision_e_per_joint_500h": 35999.964,
+"jump_check_per_joint_500h": 2.699997299999999e-50
+},
+{
+"chance_per_reading": 0.0001,
+"revision_e_per_joint_500h": 3599640.0,
+"jump_check_per_joint_500h": 2.6997300000000017e-30
+},
+{
+"chance_per_reading": 0.01,
+"revision_e_per_joint_500h": 356400000.0,
+"jump_check_per_joint_500h": 2.6730000000000005e-10
+}
+],
+"largest_chance_for_0632_per_branch": {
+"revision_e": 4.388888888888889e-12,
+"jump_check": 0.07528861921134189
+},
+"check_by_drawing": {
+"chance": 0.3,
+"runs_of_ten_expected": 82.66859999999996,
+"seen": 81
+},
+"share_of_bursts_that_reach_ten_readings": {
+"1.5": 5.080526342529091e-05,
+"3": 0.026012294873748946,
+"10": 0.3874204890000001,
+"30": 0.7370393728531729
+},
+"bus": {
+"frames_per_hour": 10800000,
+"errors_per_hour_published": [
+0.01,
+100.0
+],
+"share_of_frames": [
+9.25925925925926e-10,
+9.259259259259259e-06
+],
+"assumed_loss": 0.0001
+}
+}

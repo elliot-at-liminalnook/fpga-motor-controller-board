@@ -1,0 +1,846 @@
+{
+"label": "our simulation; vendor control code executed in moteus rows, project code in Revision E rows",
+"watts": 250.0,
+"rows": [
+{
+"volts": 33.6,
+"kit": "nothing added",
+"delay_ms": -5.0,
+"peak": 196.203,
+"hand": 196.25899206063843
+},
+{
+"volts": 33.6,
+"kit": "nothing added",
+"delay_ms": -3.0,
+"peak": 154.079,
+"hand": 154.08567929142066
+},
+{
+"volts": 33.6,
+"kit": "nothing added",
+"delay_ms": -1.0,
+"peak": 94.7391,
+"hand": 94.69530696259108
+},
+{
+"volts": 33.6,
+"kit": "nothing added",
+"delay_ms": -0.2,
+"peak": 55.3798,
+"hand": 55.29125608950908
+},
+{
+"volts": 33.6,
+"kit": "nothing added",
+"delay_ms": 0.0,
+"peak": 39.8691,
+"hand": 39.74422548949414
+},
+{
+"volts": 33.6,
+"kit": "nothing added",
+"delay_ms": 0.1,
+"peak": 34.5248,
+"hand": 33.6
+},
+{
+"volts": 33.6,
+"kit": "nothing added",
+"delay_ms": 0.3,
+"peak": 34.5248,
+"hand": 33.6
+},
+{
+"volts": 33.6,
+"kit": "nothing added",
+"delay_ms": 1.0,
+"peak": 34.5248,
+"hand": 33.6
+},
+{
+"volts": 33.6,
+"kit": "nothing added",
+"delay_ms": 3.0,
+"peak": 34.5248,
+"hand": 33.6
+},
+{
+"volts": 33.6,
+"kit": "nothing added",
+"delay_ms": 5.0,
+"peak": 34.5248,
+"hand": 33.6
+},
+{
+"volts": 33.6,
+"kit": "nothing added",
+"delay_ms": 10.0,
+"peak": 34.5248,
+"hand": 33.6
+},
+{
+"volts": 33.6,
+"kit": "nothing added",
+"delay_ms": 20.0,
+"peak": 34.5248,
+"hand": 33.6
+},
+{
+"volts": 33.6,
+"kit": "1 mF beside the drives",
+"delay_ms": -5.0,
+"peak": 59.3265,
+"hand": 59.15278659915927
+},
+{
+"volts": 33.6,
+"kit": "1 mF beside the drives",
+"delay_ms": -3.0,
+"peak": 50.8379,
+"hand": 50.62056837052457
+},
+{
+"volts": 33.6,
+"kit": "1 mF beside the drives",
+"delay_ms": -1.0,
+"peak": 40.6194,
+"hand": 40.32160366186133
+},
+{
+"volts": 33.6,
+"kit": "1 mF beside the drives",
+"delay_ms": -0.2,
+"peak": 35.7273,
+"hand": 35.37213074933343
+},
+{
+"volts": 33.6,
+"kit": "1 mF beside the drives",
+"delay_ms": 0.0,
+"peak": 34.3965,
+"hand": 34.02244276531106
+},
+{
+"volts": 33.6,
+"kit": "1 mF beside the drives",
+"delay_ms": 0.1,
+"peak": 33.8641,
+"hand": 33.6
+},
+{
+"volts": 33.6,
+"kit": "1 mF beside the drives",
+"delay_ms": 0.3,
+"peak": 33.8641,
+"hand": 33.6
+},
+{
+"volts": 33.6,
+"kit": "1 mF beside the drives",
+"delay_ms": 1.0,
+"peak": 33.8641,
+"hand": 33.6
+},
+{
+"volts": 33.6,
+"kit": "1 mF beside the drives",
+"delay_ms": 3.0,
+"peak": 33.8641,
+"hand": 33.6
+},
+{
+"volts": 33.6,
+"kit": "1 mF beside the drives",
+"delay_ms": 5.0,
+"peak": 33.8641,
+"hand": 33.6
+},
+{
+"volts": 33.6,
+"kit": "1 mF beside the drives",
+"delay_ms": 10.0,
+"peak": 33.8641,
+"hand": 33.6
+},
+{
+"volts": 33.6,
+"kit": "1 mF beside the drives",
+"delay_ms": 20.0,
+"peak": 33.8641,
+"hand": 33.6
+},
+{
+"volts": 33.6,
+"kit": "diode across the supply switch",
+"delay_ms": -5.0,
+"peak": 34.9124,
+"hand": null
+},
+{
+"volts": 33.6,
+"kit": "diode across the supply switch",
+"delay_ms": -3.0,
+"peak": 34.9124,
+"hand": null
+},
+{
+"volts": 33.6,
+"kit": "diode across the supply switch",
+"delay_ms": -1.0,
+"peak": 34.9124,
+"hand": null
+},
+{
+"volts": 33.6,
+"kit": "diode across the supply switch",
+"delay_ms": -0.2,
+"peak": 34.9124,
+"hand": null
+},
+{
+"volts": 33.6,
+"kit": "diode across the supply switch",
+"delay_ms": 0.0,
+"peak": 34.9124,
+"hand": null
+},
+{
+"volts": 33.6,
+"kit": "diode across the supply switch",
+"delay_ms": 0.1,
+"peak": 34.5248,
+"hand": null
+},
+{
+"volts": 33.6,
+"kit": "diode across the supply switch",
+"delay_ms": 0.3,
+"peak": 34.5248,
+"hand": null
+},
+{
+"volts": 33.6,
+"kit": "diode across the supply switch",
+"delay_ms": 1.0,
+"peak": 34.5248,
+"hand": null
+},
+{
+"volts": 33.6,
+"kit": "diode across the supply switch",
+"delay_ms": 3.0,
+"peak": 34.5248,
+"hand": null
+},
+{
+"volts": 33.6,
+"kit": "diode across the supply switch",
+"delay_ms": 5.0,
+"peak": 34.5248,
+"hand": null
+},
+{
+"volts": 33.6,
+"kit": "diode across the supply switch",
+"delay_ms": 10.0,
+"peak": 34.5248,
+"hand": null
+},
+{
+"volts": 33.6,
+"kit": "diode across the supply switch",
+"delay_ms": 20.0,
+"peak": 34.5248,
+"hand": null
+},
+{
+"volts": 33.6,
+"kit": "diode and 1 mF",
+"delay_ms": -5.0,
+"peak": 34.5374,
+"hand": null
+},
+{
+"volts": 33.6,
+"kit": "diode and 1 mF",
+"delay_ms": -3.0,
+"peak": 34.5374,
+"hand": null
+},
+{
+"volts": 33.6,
+"kit": "diode and 1 mF",
+"delay_ms": -1.0,
+"peak": 34.5374,
+"hand": null
+},
+{
+"volts": 33.6,
+"kit": "diode and 1 mF",
+"delay_ms": -0.2,
+"peak": 34.5374,
+"hand": null
+},
+{
+"volts": 33.6,
+"kit": "diode and 1 mF",
+"delay_ms": 0.0,
+"peak": 34.3214,
+"hand": null
+},
+{
+"volts": 33.6,
+"kit": "diode and 1 mF",
+"delay_ms": 0.1,
+"peak": 33.8641,
+"hand": null
+},
+{
+"volts": 33.6,
+"kit": "diode and 1 mF",
+"delay_ms": 0.3,
+"peak": 33.8641,
+"hand": null
+},
+{
+"volts": 33.6,
+"kit": "diode and 1 mF",
+"delay_ms": 1.0,
+"peak": 33.8641,
+"hand": null
+},
+{
+"volts": 33.6,
+"kit": "diode and 1 mF",
+"delay_ms": 3.0,
+"peak": 33.8641,
+"hand": null
+},
+{
+"volts": 33.6,
+"kit": "diode and 1 mF",
+"delay_ms": 5.0,
+"peak": 33.8641,
+"hand": null
+},
+{
+"volts": 33.6,
+"kit": "diode and 1 mF",
+"delay_ms": 10.0,
+"peak": 33.8641,
+"hand": null
+},
+{
+"volts": 33.6,
+"kit": "diode and 1 mF",
+"delay_ms": 20.0,
+"peak": 33.8641,
+"hand": null
+},
+{
+"volts": 33.6,
+"kit": "diode, 1 mF, battery gone",
+"delay_ms": -5.0,
+"peak": 62.9691,
+"hand": 62.98696113157896
+},
+{
+"volts": 33.6,
+"kit": "diode, 1 mF, battery gone",
+"delay_ms": -3.0,
+"peak": 55.0595,
+"hand": 55.05222113866356
+},
+{
+"volts": 33.6,
+"kit": "diode, 1 mF, battery gone",
+"delay_ms": -1.0,
+"peak": 45.8083,
+"hand": 45.76173982716993
+},
+{
+"volts": 33.6,
+"kit": "diode, 1 mF, battery gone",
+"delay_ms": -0.2,
+"peak": 41.5372,
+"hand": 41.46676674028615
+},
+{
+"volts": 33.6,
+"kit": "diode, 1 mF, battery gone",
+"delay_ms": 0.0,
+"peak": 40.3992,
+"hand": 40.32160366186133
+},
+{
+"volts": 33.6,
+"kit": "diode, 1 mF, battery gone",
+"delay_ms": 0.1,
+"peak": 40.3983,
+"hand": 40.32160366186133
+},
+{
+"volts": 33.6,
+"kit": "diode, 1 mF, battery gone",
+"delay_ms": 0.3,
+"peak": 40.3983,
+"hand": 40.32160366186133
+},
+{
+"volts": 33.6,
+"kit": "diode, 1 mF, battery gone",
+"delay_ms": 1.0,
+"peak": 40.3983,
+"hand": 40.32160366186133
+},
+{
+"volts": 33.6,
+"kit": "diode, 1 mF, battery gone",
+"delay_ms": 3.0,
+"peak": 40.3983,
+"hand": 40.32160366186133
+},
+{
+"volts": 33.6,
+"kit": "diode, 1 mF, battery gone",
+"delay_ms": 5.0,
+"peak": 40.3983,
+"hand": 40.32160366186133
+},
+{
+"volts": 33.6,
+"kit": "diode, 1 mF, battery gone",
+"delay_ms": 10.0,
+"peak": 40.3983,
+"hand": 40.32160366186133
+},
+{
+"volts": 33.6,
+"kit": "diode, 1 mF, battery gone",
+"delay_ms": 20.0,
+"peak": 40.3983,
+"hand": 40.32160366186133
+},
+{
+"volts": 42.0,
+"kit": "nothing added",
+"delay_ms": -5.0,
+"peak": 197.813,
+"hand": 197.8702402198414
+},
+{
+"volts": 42.0,
+"kit": "nothing added",
+"delay_ms": -3.0,
+"peak": 156.124,
+"hand": 156.13275301069453
+},
+{
+"volts": 42.0,
+"kit": "nothing added",
+"delay_ms": -1.0,
+"peak": 98.0325,
+"hand": 97.99102591941443
+},
+{
+"volts": 42.0,
+"kit": "nothing added",
+"delay_ms": -0.2,
+"peak": 60.8436,
+"hand": 60.76317141127243
+},
+{
+"volts": 42.0,
+"kit": "nothing added",
+"delay_ms": 0.0,
+"peak": 47.1657,
+"hand": 47.05999850998463
+},
+{
+"volts": 42.0,
+"kit": "nothing added",
+"delay_ms": 0.1,
+"peak": 42.745,
+"hand": 42.0
+},
+{
+"volts": 42.0,
+"kit": "nothing added",
+"delay_ms": 0.3,
+"peak": 42.745,
+"hand": 42.0
+},
+{
+"volts": 42.0,
+"kit": "nothing added",
+"delay_ms": 1.0,
+"peak": 42.745,
+"hand": 42.0
+},
+{
+"volts": 42.0,
+"kit": "nothing added",
+"delay_ms": 3.0,
+"peak": 42.745,
+"hand": 42.0
+},
+{
+"volts": 42.0,
+"kit": "nothing added",
+"delay_ms": 5.0,
+"peak": 42.745,
+"hand": 42.0
+},
+{
+"volts": 42.0,
+"kit": "nothing added",
+"delay_ms": 10.0,
+"peak": 42.745,
+"hand": 42.0
+},
+{
+"volts": 42.0,
+"kit": "nothing added",
+"delay_ms": 20.0,
+"peak": 42.745,
+"hand": 42.0
+},
+{
+"volts": 42.0,
+"kit": "1 mF beside the drives",
+"delay_ms": -5.0,
+"peak": 64.4657,
+"hand": 64.2969063209551
+},
+{
+"volts": 42.0,
+"kit": "1 mF beside the drives",
+"delay_ms": -3.0,
+"peak": 56.7493,
+"hand": 56.54628141756938
+},
+{
+"volts": 42.0,
+"kit": "1 mF beside the drives",
+"delay_ms": -1.0,
+"peak": 47.8067,
+"hand": 47.54862481570028
+},
+{
+"volts": 42.0,
+"kit": "1 mF beside the drives",
+"delay_ms": -0.2,
+"peak": 43.7225,
+"hand": 43.430722233782156
+},
+{
+"volts": 42.0,
+"kit": "1 mF beside the drives",
+"delay_ms": 0.0,
+"peak": 42.6406,
+"hand": 42.33871291996093
+},
+{
+"volts": 42.0,
+"kit": "1 mF beside the drives",
+"delay_ms": 0.1,
+"peak": 42.2118,
+"hand": 42.0
+},
+{
+"volts": 42.0,
+"kit": "1 mF beside the drives",
+"delay_ms": 0.3,
+"peak": 42.2118,
+"hand": 42.0
+},
+{
+"volts": 42.0,
+"kit": "1 mF beside the drives",
+"delay_ms": 1.0,
+"peak": 42.2118,
+"hand": 42.0
+},
+{
+"volts": 42.0,
+"kit": "1 mF beside the drives",
+"delay_ms": 3.0,
+"peak": 42.2118,
+"hand": 42.0
+},
+{
+"volts": 42.0,
+"kit": "1 mF beside the drives",
+"delay_ms": 5.0,
+"peak": 42.2118,
+"hand": 42.0
+},
+{
+"volts": 42.0,
+"kit": "1 mF beside the drives",
+"delay_ms": 10.0,
+"peak": 42.2118,
+"hand": 42.0
+},
+{
+"volts": 42.0,
+"kit": "1 mF beside the drives",
+"delay_ms": 20.0,
+"peak": 42.2118,
+"hand": 42.0
+},
+{
+"volts": 42.0,
+"kit": "diode across the supply switch",
+"delay_ms": -5.0,
+"peak": 43.2628,
+"hand": null
+},
+{
+"volts": 42.0,
+"kit": "diode across the supply switch",
+"delay_ms": -3.0,
+"peak": 43.2628,
+"hand": null
+},
+{
+"volts": 42.0,
+"kit": "diode across the supply switch",
+"delay_ms": -1.0,
+"peak": 43.2628,
+"hand": null
+},
+{
+"volts": 42.0,
+"kit": "diode across the supply switch",
+"delay_ms": -0.2,
+"peak": 43.2628,
+"hand": null
+},
+{
+"volts": 42.0,
+"kit": "diode across the supply switch",
+"delay_ms": 0.0,
+"peak": 43.2628,
+"hand": null
+},
+{
+"volts": 42.0,
+"kit": "diode across the supply switch",
+"delay_ms": 0.1,
+"peak": 42.745,
+"hand": null
+},
+{
+"volts": 42.0,
+"kit": "diode across the supply switch",
+"delay_ms": 0.3,
+"peak": 42.745,
+"hand": null
+},
+{
+"volts": 42.0,
+"kit": "diode across the supply switch",
+"delay_ms": 1.0,
+"peak": 42.745,
+"hand": null
+},
+{
+"volts": 42.0,
+"kit": "diode across the supply switch",
+"delay_ms": 3.0,
+"peak": 42.745,
+"hand": null
+},
+{
+"volts": 42.0,
+"kit": "diode across the supply switch",
+"delay_ms": 5.0,
+"peak": 42.745,
+"hand": null
+},
+{
+"volts": 42.0,
+"kit": "diode across the supply switch",
+"delay_ms": 10.0,
+"peak": 42.745,
+"hand": null
+},
+{
+"volts": 42.0,
+"kit": "diode across the supply switch",
+"delay_ms": 20.0,
+"peak": 42.745,
+"hand": null
+},
+{
+"volts": 42.0,
+"kit": "diode and 1 mF",
+"delay_ms": -5.0,
+"peak": 42.8849,
+"hand": null
+},
+{
+"volts": 42.0,
+"kit": "diode and 1 mF",
+"delay_ms": -3.0,
+"peak": 42.8849,
+"hand": null
+},
+{
+"volts": 42.0,
+"kit": "diode and 1 mF",
+"delay_ms": -1.0,
+"peak": 42.8849,
+"hand": null
+},
+{
+"volts": 42.0,
+"kit": "diode and 1 mF",
+"delay_ms": -0.2,
+"peak": 42.8849,
+"hand": null
+},
+{
+"volts": 42.0,
+"kit": "diode and 1 mF",
+"delay_ms": 0.0,
+"peak": 42.6063,
+"hand": null
+},
+{
+"volts": 42.0,
+"kit": "diode and 1 mF",
+"delay_ms": 0.1,
+"peak": 42.2118,
+"hand": null
+},
+{
+"volts": 42.0,
+"kit": "diode and 1 mF",
+"delay_ms": 0.3,
+"peak": 42.2118,
+"hand": null
+},
+{
+"volts": 42.0,
+"kit": "diode and 1 mF",
+"delay_ms": 1.0,
+"peak": 42.2118,
+"hand": null
+},
+{
+"volts": 42.0,
+"kit": "diode and 1 mF",
+"delay_ms": 3.0,
+"peak": 42.2118,
+"hand": null
+},
+{
+"volts": 42.0,
+"kit": "diode and 1 mF",
+"delay_ms": 5.0,
+"peak": 42.2118,
+"hand": null
+},
+{
+"volts": 42.0,
+"kit": "diode and 1 mF",
+"delay_ms": 10.0,
+"peak": 42.2118,
+"hand": null
+},
+{
+"volts": 42.0,
+"kit": "diode and 1 mF",
+"delay_ms": 20.0,
+"peak": 42.2118,
+"hand": null
+},
+{
+"volts": 42.0,
+"kit": "diode, 1 mF, battery gone",
+"delay_ms": -5.0,
+"peak": 67.8335,
+"hand": 67.84097045732055
+},
+{
+"volts": 42.0,
+"kit": "diode, 1 mF, battery gone",
+"delay_ms": -3.0,
+"peak": 60.5613,
+"hand": 60.545743469713166
+},
+{
+"volts": 42.0,
+"kit": "diode, 1 mF, battery gone",
+"delay_ms": -1.0,
+"peak": 52.2897,
+"hand": 52.24152402074035
+},
+{
+"volts": 42.0,
+"kit": "diode, 1 mF, battery gone",
+"delay_ms": -0.2,
+"peak": 48.5896,
+"hand": 48.52352773545326
+},
+{
+"volts": 42.0,
+"kit": "diode, 1 mF, battery gone",
+"delay_ms": 0.0,
+"peak": 47.6196,
+"hand": 47.548624815700286
+},
+{
+"volts": 42.0,
+"kit": "diode, 1 mF, battery gone",
+"delay_ms": 0.1,
+"peak": 47.6189,
+"hand": 47.548624815700286
+},
+{
+"volts": 42.0,
+"kit": "diode, 1 mF, battery gone",
+"delay_ms": 0.3,
+"peak": 47.6189,
+"hand": 47.548624815700286
+},
+{
+"volts": 42.0,
+"kit": "diode, 1 mF, battery gone",
+"delay_ms": 1.0,
+"peak": 47.6189,
+"hand": 47.548624815700286
+},
+{
+"volts": 42.0,
+"kit": "diode, 1 mF, battery gone",
+"delay_ms": 3.0,
+"peak": 47.6189,
+"hand": 47.548624815700286
+},
+{
+"volts": 42.0,
+"kit": "diode, 1 mF, battery gone",
+"delay_ms": 5.0,
+"peak": 47.6189,
+"hand": 47.548624815700286
+},
+{
+"volts": 42.0,
+"kit": "diode, 1 mF, battery gone",
+"delay_ms": 10.0,
+"peak": 47.6189,
+"hand": 47.548624815700286
+},
+{
+"volts": 42.0,
+"kit": "diode, 1 mF, battery gone",
+"delay_ms": 20.0,
+"peak": 47.6189,
+"hand": 47.548624815700286
+}
+]
+}

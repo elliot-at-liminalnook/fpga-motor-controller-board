@@ -1,0 +1,630 @@
+{
+ "label": "vendor code executed in the vendor emulator, from the first instruction after reset. ASSUMED by our reset model, not evidence: that any pulse resets everything, and that a frozen program makes no difference",
+ "scenarios": {
+  "silent": "held 50 ms, then released, host says nothing",
+  "ask": "held 50 ms, released, host only asks for status",
+  "same": "held 50 ms, released, host keeps sending the old position 3.2 turns",
+  "glitch": "reset with no hold time, host keeps sending. Assumes the pulse was long enough",
+  "frozen": "program frozen 20 ms with the last voltages applied, then held 50 ms. Assumes a frozen chip resets like a running one"
+ },
+ "c1": {
+  "silent": [
+   {
+    "what": "silent",
+    "board": "moteus-c1",
+    "before": {
+     "rev": 3.1751,
+     "rev_s": -0.004,
+     "amp": 3.611
+    },
+    "clock_ms": 10.9817,
+    "enable_first_ms": null,
+    "can_ms": 24.2316,
+    "reply_ms": null,
+    "first_reply": null,
+    "first_fault": null,
+    "drive_ms": null,
+    "danger_steps": 0,
+    "replies": 0,
+    "last_reply": null,
+    "after": {
+     "rev": 3.1746,
+     "rev_s": -0.004,
+     "amp": 0.0
+    },
+    "moved_rev": 0.0003,
+    "peak_rev_s": 0.0,
+    "peak_amp": 0.0
+   }
+  ],
+  "ask": [
+   {
+    "what": "ask",
+    "board": "moteus-c1",
+    "before": {
+     "rev": 3.1751,
+     "rev_s": -0.004,
+     "amp": 3.611
+    },
+    "clock_ms": 10.9817,
+    "enable_first_ms": null,
+    "can_ms": 24.2316,
+    "reply_ms": 24.4287,
+    "first_reply": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "first_fault": 0,
+    "drive_ms": null,
+    "danger_steps": 0,
+    "replies": 45,
+    "last_reply": [
+     0.0,
+     0.1746,
+     -0.0001,
+     0.0
+    ],
+    "after": {
+     "rev": 3.1746,
+     "rev_s": -0.004,
+     "amp": 0.0
+    },
+    "moved_rev": 0.0003,
+    "peak_rev_s": 0.0,
+    "peak_amp": 0.0
+   }
+  ],
+  "same": [
+   {
+    "what": "same",
+    "board": "moteus-c1",
+    "before": {
+     "rev": 3.1751,
+     "rev_s": -0.004,
+     "amp": 3.611
+    },
+    "clock_ms": 10.9817,
+    "enable_first_ms": 25.5555,
+    "can_ms": 24.2316,
+    "reply_ms": 24.4545,
+    "first_reply": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "first_fault": 0,
+    "drive_ms": 38.4286,
+    "danger_steps": 0,
+    "replies": 685,
+    "last_reply": [
+     10.0,
+     3.2,
+     -0.0003,
+     0.0004
+    ],
+    "after": {
+     "rev": 6.2001,
+     "rev_s": -0.0,
+     "amp": 0.001
+    },
+    "moved_rev": 3.0295,
+    "peak_rev_s": 12.4,
+    "peak_amp": 0.83
+   }
+  ],
+  "glitch": [
+   {
+    "what": "glitch",
+    "board": "moteus-c1",
+    "before": {
+     "rev": 3.1751,
+     "rev_s": -0.004,
+     "amp": 3.611
+    },
+    "clock_ms": 10.9817,
+    "enable_first_ms": 25.5555,
+    "can_ms": 24.2316,
+    "reply_ms": 24.4545,
+    "first_reply": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "first_fault": 0,
+    "drive_ms": 38.4286,
+    "danger_steps": 0,
+    "replies": 685,
+    "last_reply": [
+     10.0,
+     3.2,
+     -0.0057,
+     0.0004
+    ],
+    "after": {
+     "rev": 6.2001,
+     "rev_s": -0.001,
+     "amp": 0.002
+    },
+    "moved_rev": 3.0293,
+    "peak_rev_s": 12.4,
+    "peak_amp": 0.83
+   }
+  ],
+  "frozen": [
+   {
+    "what": "while frozen",
+    "board": "moteus-c1",
+    "rev": 3.1758,
+    "rev_s": 0.045,
+    "amp": 3.616
+   },
+   {
+    "what": "frozen",
+    "board": "moteus-c1",
+    "before": {
+     "rev": 3.1751,
+     "rev_s": -0.004,
+     "amp": 3.611
+    },
+    "clock_ms": 10.9817,
+    "enable_first_ms": null,
+    "can_ms": 24.2316,
+    "reply_ms": null,
+    "first_reply": null,
+    "first_fault": null,
+    "drive_ms": null,
+    "danger_steps": 0,
+    "replies": 0,
+    "last_reply": null,
+    "after": {
+     "rev": 3.1806,
+     "rev_s": 0.043,
+     "amp": 0.0
+    },
+    "moved_rev": 0.0026,
+    "peak_rev_s": 0.04,
+    "peak_amp": 0.0
+   }
+  ]
+ },
+ "n1": {
+  "silent": [
+   {
+    "what": "silent",
+    "board": "moteus-n1",
+    "before": {
+     "rev": 3.1751,
+     "rev_s": -0.0,
+     "amp": 3.627
+    },
+    "clock_ms": 10.9817,
+    "enable_first_ms": 13.4456,
+    "can_ms": 27.2319,
+    "reply_ms": null,
+    "first_reply": null,
+    "first_fault": null,
+    "drive_ms": null,
+    "danger_steps": 0,
+    "replies": 0,
+    "last_reply": null,
+    "after": {
+     "rev": 3.1751,
+     "rev_s": -0.0,
+     "amp": 0.0
+    },
+    "moved_rev": 0.0,
+    "peak_rev_s": 0.0,
+    "peak_amp": 0.0
+   }
+  ],
+  "ask": [
+   {
+    "what": "ask",
+    "board": "moteus-n1",
+    "before": {
+     "rev": 3.1751,
+     "rev_s": -0.0,
+     "amp": 3.627
+    },
+    "clock_ms": 10.9817,
+    "enable_first_ms": 13.4456,
+    "can_ms": 27.2319,
+    "reply_ms": 27.4198,
+    "first_reply": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "first_fault": 0,
+    "drive_ms": null,
+    "danger_steps": 0,
+    "replies": 42,
+    "last_reply": [
+     0.0,
+     0.175,
+     0.0,
+     0.0
+    ],
+    "after": {
+     "rev": 3.1751,
+     "rev_s": -0.0,
+     "amp": 0.0
+    },
+    "moved_rev": 0.0,
+    "peak_rev_s": 0.0,
+    "peak_amp": 0.0
+   }
+  ],
+  "same": [
+   {
+    "what": "same",
+    "board": "moteus-n1",
+    "before": {
+     "rev": 3.1751,
+     "rev_s": -0.0,
+     "amp": 3.627
+    },
+    "clock_ms": 10.9817,
+    "enable_first_ms": 13.4456,
+    "can_ms": 27.2319,
+    "reply_ms": 27.4447,
+    "first_reply": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "first_fault": 0,
+    "drive_ms": 45.4055,
+    "danger_steps": 0,
+    "replies": 682,
+    "last_reply": [
+     10.0,
+     3.2,
+     0.0068,
+     -0.0009
+    ],
+    "after": {
+     "rev": 6.2,
+     "rev_s": -0.004,
+     "amp": 0.019
+    },
+    "moved_rev": 3.0293,
+    "peak_rev_s": 12.39,
+    "peak_amp": 0.82
+   }
+  ],
+  "glitch": [
+   {
+    "what": "glitch",
+    "board": "moteus-n1",
+    "before": {
+     "rev": 3.1751,
+     "rev_s": -0.0,
+     "amp": 3.627
+    },
+    "clock_ms": 10.9817,
+    "enable_first_ms": 13.4456,
+    "can_ms": 27.2319,
+    "reply_ms": 27.4447,
+    "first_reply": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "first_fault": 0,
+    "drive_ms": 45.4055,
+    "danger_steps": 0,
+    "replies": 682,
+    "last_reply": [
+     10.0,
+     3.2,
+     -0.0036,
+     0.0009
+    ],
+    "after": {
+     "rev": 6.2,
+     "rev_s": 0.001,
+     "amp": 0.079
+    },
+    "moved_rev": 3.0293,
+    "peak_rev_s": 12.39,
+    "peak_amp": 0.82
+   }
+  ],
+  "frozen": [
+   {
+    "what": "while frozen",
+    "board": "moteus-n1",
+    "rev": 3.175,
+    "rev_s": -0.006,
+    "amp": 3.62
+   },
+   {
+    "what": "frozen",
+    "board": "moteus-n1",
+    "before": {
+     "rev": 3.1751,
+     "rev_s": -0.0,
+     "amp": 3.627
+    },
+    "clock_ms": 10.981,
+    "enable_first_ms": 13.4449,
+    "can_ms": 27.2312,
+    "reply_ms": null,
+    "first_reply": null,
+    "first_fault": null,
+    "drive_ms": null,
+    "danger_steps": 0,
+    "replies": 0,
+    "last_reply": null,
+    "after": {
+     "rev": 3.1744,
+     "rev_s": -0.006,
+     "amp": 0.0
+    },
+    "moved_rev": 0.0004,
+    "peak_rev_s": 0.01,
+    "peak_amp": 0.0
+   }
+  ]
+ },
+ "x1": {
+  "silent": [
+   {
+    "what": "silent",
+    "board": "moteus-x1",
+    "before": {
+     "rev": 3.1751,
+     "rev_s": -0.001,
+     "amp": 3.625
+    },
+    "clock_ms": 10.9817,
+    "enable_first_ms": null,
+    "can_ms": 24.234,
+    "reply_ms": null,
+    "first_reply": null,
+    "first_fault": null,
+    "drive_ms": null,
+    "danger_steps": 0,
+    "replies": 0,
+    "last_reply": null,
+    "after": {
+     "rev": 3.175,
+     "rev_s": -0.001,
+     "amp": 0.0
+    },
+    "moved_rev": 0.0,
+    "peak_rev_s": 0.0,
+    "peak_amp": 0.0
+   }
+  ],
+  "ask": [
+   {
+    "what": "ask",
+    "board": "moteus-x1",
+    "before": {
+     "rev": 3.1751,
+     "rev_s": -0.001,
+     "amp": 3.625
+    },
+    "clock_ms": 10.9817,
+    "enable_first_ms": null,
+    "can_ms": 24.234,
+    "reply_ms": 24.4307,
+    "first_reply": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "first_fault": 0,
+    "drive_ms": null,
+    "danger_steps": 0,
+    "replies": 45,
+    "last_reply": [
+     0.0,
+     0.175,
+     -0.0001,
+     0.0
+    ],
+    "after": {
+     "rev": 3.175,
+     "rev_s": -0.001,
+     "amp": 0.0
+    },
+    "moved_rev": 0.0,
+    "peak_rev_s": 0.0,
+    "peak_amp": 0.0
+   }
+  ],
+  "same": [
+   {
+    "what": "same",
+    "board": "moteus-x1",
+    "before": {
+     "rev": 3.1751,
+     "rev_s": -0.001,
+     "amp": 3.625
+    },
+    "clock_ms": 10.9817,
+    "enable_first_ms": 25.5821,
+    "can_ms": 24.234,
+    "reply_ms": 24.4467,
+    "first_reply": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "first_fault": 0,
+    "drive_ms": 46.6585,
+    "danger_steps": 0,
+    "replies": 685,
+    "last_reply": [
+     10.0,
+     3.2,
+     -0.0001,
+     0.0015
+    ],
+    "after": {
+     "rev": 6.2001,
+     "rev_s": -0.001,
+     "amp": 0.005
+    },
+    "moved_rev": 3.0293,
+    "peak_rev_s": 12.39,
+    "peak_amp": 0.81
+   }
+  ],
+  "glitch": [
+   {
+    "what": "glitch",
+    "board": "moteus-x1",
+    "before": {
+     "rev": 3.1751,
+     "rev_s": -0.001,
+     "amp": 3.625
+    },
+    "clock_ms": 10.9817,
+    "enable_first_ms": 25.5821,
+    "can_ms": 24.234,
+    "reply_ms": 24.4467,
+    "first_reply": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "first_fault": 0,
+    "drive_ms": 46.6585,
+    "danger_steps": 0,
+    "replies": 685,
+    "last_reply": [
+     10.0,
+     3.2001,
+     0.0001,
+     -0.0015
+    ],
+    "after": {
+     "rev": 6.2001,
+     "rev_s": -0.0,
+     "amp": 0.003
+    },
+    "moved_rev": 3.0292,
+    "peak_rev_s": 12.39,
+    "peak_amp": 0.81
+   }
+  ],
+  "frozen": [
+   {
+    "what": "while frozen",
+    "board": "moteus-x1",
+    "rev": 3.175,
+    "rev_s": -0.008,
+    "amp": 3.625
+   },
+   {
+    "what": "frozen",
+    "board": "moteus-x1",
+    "before": {
+     "rev": 3.1751,
+     "rev_s": -0.001,
+     "amp": 3.625
+    },
+    "clock_ms": 10.9817,
+    "enable_first_ms": null,
+    "can_ms": 24.234,
+    "reply_ms": null,
+    "first_reply": null,
+    "first_fault": null,
+    "drive_ms": null,
+    "danger_steps": 0,
+    "replies": 0,
+    "last_reply": null,
+    "after": {
+     "rev": 3.1741,
+     "rev_s": -0.008,
+     "amp": 0.0
+    },
+    "moved_rev": 0.0005,
+    "peak_rev_s": 0.01,
+    "peak_amp": 0.0
+   }
+  ]
+ },
+ "trip_setting": {
+  "c1": {
+   "what": "trip260",
+   "board": "moteus-c1",
+   "default": [
+    1312,
+    26
+   ],
+   "set": [
+    1312,
+    19
+   ],
+   "in_reset": [
+    2047,
+    345
+   ],
+   "after_reset": [
+    1312,
+    19
+   ],
+   "fault": 0,
+   "drives": true
+  },
+  "n1": {
+   "what": "trip200",
+   "board": "moteus-n1",
+   "default": [
+    1328,
+    42
+   ],
+   "set": [
+    1328,
+    37
+   ],
+   "in_reset": [
+    2047,
+    345
+   ],
+   "after_reset": [
+    1328,
+    37
+   ],
+   "fault": 0,
+   "drives": true
+  },
+  "x1": {
+   "what": "trip200",
+   "board": "moteus-x1",
+   "default": [
+    1481,
+    42
+   ],
+   "set": [
+    1481,
+    37
+   ],
+   "in_reset": [
+    2047,
+    345
+   ],
+   "after_reset": [
+    1481,
+    37
+   ],
+   "fault": 0,
+   "drives": true
+  }
+ }
+}

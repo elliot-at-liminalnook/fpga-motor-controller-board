@@ -1,0 +1,799 @@
+{
+ "made_by": "studies/fresh/suites.py --jobs 4 in a sandbox without the owner's home folder or a network",
+ "runs": {
+  "bare0": {
+   "state": "only our two folders, no Git history, nothing fetched or built",
+   "verdicts": {
+    "part": 15,
+    "pass": 11,
+    "FAIL": 44,
+    "NOTHING TESTED": 3
+   },
+   "suites": 73,
+   "tests": 1227,
+   "skipped": 135,
+   "failed": [
+    "tests.test_bench",
+    "tests.test_bench_independent",
+    "tests.test_bench_node",
+    "tests.test_bench_protect",
+    "tests.test_bench_reve",
+    "tests.test_brushed_layer",
+    "tests.test_brushed_numbers",
+    "tests.test_capstone",
+    "tests.test_claims",
+    "tests.test_commission",
+    "tests.test_corpus",
+    "tests.test_documents",
+    "tests.test_emulator",
+    "tests.test_faceoff",
+    "tests.test_fastloop",
+    "tests.test_faults",
+    "tests.test_fingers",
+    "tests.test_firmware",
+    "tests.test_fleet",
+    "tests.test_fleet_bus",
+    "tests.test_forcesensor",
+    "tests.test_image",
+    "tests.test_multiaxis",
+    "tests.test_needs",
+    "tests.test_openstack_demo",
+    "tests.test_openstack_interface",
+    "tests.test_openstack_interface_drives",
+    "tests.test_openstack_path",
+    "tests.test_openstack_twin",
+    "tests.test_package",
+    "tests.test_package_runs",
+    "tests.test_quietfw",
+    "tests.test_quiethw",
+    "tests.test_regen",
+    "tests.test_ripple",
+    "tests.test_schedule",
+    "tests.test_showdown",
+    "tests.test_smoothfinger",
+    "tests.test_thermal",
+    "tests.test_torquecell",
+    "tests.test_vesc",
+    "tests.test_vesc_detect",
+    "tests.test_watchdog_flash",
+    "tests.test_watcher"
+   ],
+   "nothing_tested": [
+    "tests.test_moteus",
+    "tests.test_odrive",
+    "tests.test_simplefoc"
+   ],
+   "skip_reasons": {
+    "external.drives.test_drives": {
+     "raw downloads absent: run fetch.py": 2
+    },
+    "external.mechanics.test_mechanics": {
+     "download absent": 7,
+     "vendor/bam absent": 1
+    },
+    "external.motors.test_motors": {
+     "raw files not downloaded": 1
+    },
+    "tests.test_buildopen": {
+     "repositories not fetched": 1
+    },
+    "tests.test_characterize": {
+     "servo recordings not downloaded": 1,
+     "ankle recordings not downloaded": 1
+    },
+    "tests.test_claims": {
+     "pinned vendor sources absent": 1
+    },
+    "tests.test_emulator": {
+     "not built: ['independent/commercial/build/emu-target/release/emulator', 'independent/commercial/build/firmware/vendor-emulator', 'independent/commercial/build/firmware/moteus.elf']": 1,
+     "not built: ['independent/commercial/build/emu-target/release/probe', 'independent/commercial/build/firmware/moteus.elf']": 1,
+     "not built: ['independent/commercial/build/firmware/vendor-emulator', 'independent/commercial/build/firmware/moteus.elf']": 1
+    },
+    "tests.test_faults": {
+     "vendor sources absent": 1
+    },
+    "tests.test_firmware": {
+     "not built: ['independent/commercial/build/fwemu-target/release/ext', 'independent/commercial/build/fwext/recorder.elf', 'independent/commercial/build/fwext/off.elf']": 2
+    },
+    "tests.test_forcesensor": {
+     "build with studies/forcesensor/build.sh": 3
+    },
+    "tests.test_image": {
+     "build/image is missing": 1
+    },
+    "tests.test_market": {
+     "raw copies are not in git. Run market/fetch.py": 1
+    },
+    "tests.test_mincustom": {
+     "vendor source not fetched": 3,
+     "datasheets not downloaded": 1
+    },
+    "tests.test_moteus": {
+     "run adapters/moteus/build.sh": 24
+    },
+    "tests.test_odrive": {
+     "build first: bin/light adapters/odrive/build.sh": 15
+    },
+    "tests.test_openstack_robot": {
+     "run openstack/robot/fetch.sh for Bullet": 1
+    },
+    "tests.test_openstack_twin": {
+     "level 0 is not built: python3 -B -m independent.commercial.openstack.twin.chip": 2
+    },
+    "tests.test_quietfw": {
+     "run studies/quietfw/build.sh": 8
+    },
+    "tests.test_regen": {
+     "moteus library not built": 7
+    },
+    "tests.test_resetstop": {
+     "reset emulator not built: studies/resetstop/emu/cargo build --release --locked": 1,
+     "moteus adapter not built": 2,
+     "data sheets not fetched": 1,
+     "vendor files not fetched": 1,
+     "kicad-cli or vendor files missing": 1
+    },
+    "tests.test_ripple": {
+     "run adapters/moteus/build.sh": 3
+    },
+    "tests.test_robots": {
+     "raw copies absent": 1
+    },
+    "tests.test_schedule": {
+     "commit history not cloned": 1
+    },
+    "tests.test_schematics": {
+     "drawings not present": 1,
+     "design files not present": 2
+    },
+    "tests.test_simplefoc": {
+     "build first: bin/light adapters/simplefoc/build.sh": 12
+    },
+    "tests.test_smoothfinger": {
+     "build the moteus adapter first": 3
+    },
+    "tests.test_supply": {
+     "raw copy absent": 1,
+     "raw copies are not in git. Run studies/supply/fetch.py": 1,
+     "vendor source absent": 1
+    },
+    "tests.test_tasks": {
+     "run studies/tasks/build.sh": 4
+    },
+    "tests.test_telemetry": {
+     "bench not built: adapter 'libmoteus': 0 builds under build/*/": 1,
+     "vendor source not fetched": 1
+    },
+    "tests.test_watchdog": {
+     "build/watchdog is missing": 7
+    },
+    "tests.test_watchdog_flash": {
+     "build/watchdog is missing": 3
+    }
+   }
+  },
+  "clone1": {
+   "state": "whole repository with history, vendor sources and five adapters built",
+   "verdicts": {
+    "part": 23,
+    "pass": 44,
+    "FAIL": 6
+   },
+   "suites": 73,
+   "tests": 1531,
+   "skipped": 60,
+   "failed": [
+    "tests.test_image",
+    "tests.test_mincustom",
+    "tests.test_multiaxis",
+    "tests.test_quiethw",
+    "tests.test_showdown",
+    "tests.test_watcher"
+   ],
+   "nothing_tested": [],
+   "skip_reasons": {
+    "external.drives.test_drives": {
+     "raw downloads absent: run fetch.py": 2
+    },
+    "external.mechanics.test_mechanics": {
+     "download absent": 7
+    },
+    "external.motors.test_motors": {
+     "raw files not downloaded": 1
+    },
+    "tests.test_buildopen": {
+     "repositories not fetched": 1
+    },
+    "tests.test_characterize": {
+     "servo recordings not downloaded": 1,
+     "ankle recordings not downloaded": 1
+    },
+    "tests.test_emulator": {
+     "not built: ['independent/commercial/build/emu-target/release/emulator', 'independent/commercial/build/firmware/vendor-emulator', 'independent/commercial/build/firmware/moteus.elf']": 1,
+     "not built: ['independent/commercial/build/emu-target/release/probe', 'independent/commercial/build/firmware/moteus.elf']": 1,
+     "not built: ['independent/commercial/build/firmware/vendor-emulator', 'independent/commercial/build/firmware/moteus.elf']": 1
+    },
+    "tests.test_firmware": {
+     "not built: ['independent/commercial/build/fwemu-target/release/ext', 'independent/commercial/build/fwext/recorder.elf', 'independent/commercial/build/fwext/off.elf']": 2
+    },
+    "tests.test_forcesensor": {
+     "build with studies/forcesensor/build.sh": 3
+    },
+    "tests.test_image": {
+     "build/image is missing": 1
+    },
+    "tests.test_market": {
+     "raw copies are not in git. Run market/fetch.py": 1
+    },
+    "tests.test_mincustom": {
+     "datasheets not downloaded": 1
+    },
+    "tests.test_openstack_interface_drives": {
+     "the emulated drive is not built (openstack/SPEC.md, appendix)": 2
+    },
+    "tests.test_openstack_path": {
+     "the firmware node of SPEC's appendix is not built": 1
+    },
+    "tests.test_openstack_robot": {
+     "run openstack/robot/fetch.sh for Bullet": 1
+    },
+    "tests.test_openstack_twin": {
+     "level 0 is not built: python3 -B -m independent.commercial.openstack.twin.chip": 2
+    },
+    "tests.test_quietfw": {
+     "run studies/quietfw/build.sh": 8
+    },
+    "tests.test_resetstop": {
+     "reset emulator not built: studies/resetstop/emu/cargo build --release --locked": 1,
+     "data sheets not fetched": 1
+    },
+    "tests.test_ripple": {
+     "run studies/ripple/build_vesc.sh": 1
+    },
+    "tests.test_robots": {
+     "raw copies absent": 1
+    },
+    "tests.test_schedule": {
+     "commit history not cloned": 1
+    },
+    "tests.test_schematics": {
+     "drawings not present": 1
+    },
+    "tests.test_supply": {
+     "raw copy absent": 1,
+     "raw copies are not in git. Run studies/supply/fetch.py": 1
+    },
+    "tests.test_tasks": {
+     "run studies/tasks/build.sh": 4
+    },
+    "tests.test_watchdog": {
+     "build/watchdog is missing": 7
+    },
+    "tests.test_watchdog_flash": {
+     "build/watchdog is missing": 3
+    }
+   }
+  },
+  "clone2": {
+   "state": "the same later, after studies/fresh/setup.sh",
+   "verdicts": {
+    "part": 23,
+    "pass": 48,
+    "FAIL": 4
+   },
+   "suites": 75,
+   "tests": 1576,
+   "skipped": 57,
+   "failed": [
+    "tests.test_mincustom",
+    "tests.test_multiaxis",
+    "tests.test_showdown",
+    "tests.test_watcher"
+   ],
+   "nothing_tested": [],
+   "skip_reasons": {
+    "external.drives.test_drives": {
+     "raw downloads absent: run fetch.py": 2
+    },
+    "external.mechanics.test_mechanics": {
+     "download absent": 7
+    },
+    "external.motors.test_motors": {
+     "raw files not downloaded": 1
+    },
+    "tests.test_buildopen": {
+     "repositories not fetched": 1
+    },
+    "tests.test_characterize": {
+     "servo recordings not downloaded": 1,
+     "ankle recordings not downloaded": 1
+    },
+    "tests.test_emulator": {
+     "not built: ['independent/commercial/build/emu-target/release/emulator', 'independent/commercial/build/firmware/vendor-emulator', 'independent/commercial/build/firmware/moteus.elf']": 1,
+     "not built: ['independent/commercial/build/emu-target/release/probe', 'independent/commercial/build/firmware/moteus.elf']": 1,
+     "not built: ['independent/commercial/build/firmware/vendor-emulator', 'independent/commercial/build/firmware/moteus.elf']": 1
+    },
+    "tests.test_firmware": {
+     "not built: ['independent/commercial/build/fwemu-target/release/ext', 'independent/commercial/build/fwext/recorder.elf', 'independent/commercial/build/fwext/off.elf']": 2
+    },
+    "tests.test_forcesensor": {
+     "build with studies/forcesensor/build.sh": 3
+    },
+    "tests.test_image": {
+     "build/image is missing": 2
+    },
+    "tests.test_market": {
+     "raw copies are not in git. Run market/fetch.py": 1
+    },
+    "tests.test_mincustom": {
+     "datasheets not downloaded": 1
+    },
+    "tests.test_openstack_interface_drives": {
+     "the emulated drive is not built (openstack/SPEC.md, appendix)": 2
+    },
+    "tests.test_openstack_path": {
+     "the firmware node of SPEC's appendix is not built": 1
+    },
+    "tests.test_openstack_robot": {
+     "run openstack/robot/fetch.sh for Bullet": 1
+    },
+    "tests.test_openstack_twin": {
+     "level 0 is not built: python3 -B -m independent.commercial.openstack.twin.chip": 2
+    },
+    "tests.test_quietfw": {
+     "run studies/quietfw/build.sh": 8
+    },
+    "tests.test_resetstop": {
+     "reset emulator not built: studies/resetstop/emu/cargo build --release --locked": 1,
+     "data sheets not fetched": 1
+    },
+    "tests.test_ripple": {
+     "run studies/ripple/build_vesc.sh": 1
+    },
+    "tests.test_robots": {
+     "raw copies absent": 1
+    },
+    "tests.test_schedule": {
+     "commit history not cloned": 1
+    },
+    "tests.test_schematics": {
+     "drawings not present": 1
+    },
+    "tests.test_supply": {
+     "raw copy absent": 1,
+     "raw copies are not in git. Run studies/supply/fetch.py": 1
+    },
+    "tests.test_watchdog": {
+     "build/watchdog is missing": 7
+    },
+    "tests.test_watchdog_flash": {
+     "build/watchdog is missing": 3
+    }
+   }
+  },
+  "clone3": {
+   "state": "a git clone at 1a6bb999 plus our 1,515 uncommitted files, home folder hidden, set up by studies/fresh/setup.sh with the signed Arch package boost 1.92.0-2, 2026-12-22 09:00-09:04 UTC",
+   "verdicts": {
+    "part": 27,
+    "pass": 57,
+    "FAIL": 5
+   },
+   "suites": 89,
+   "tests": 1803,
+   "skipped": 72,
+   "failed": [
+    "tests.test_faultwire",
+    "tests.test_guard",
+    "tests.test_mincustom",
+    "tests.test_multiaxis",
+    "tests.test_showdown"
+   ],
+   "nothing_tested": [],
+   "skip_reasons": {
+    "external.drives.test_drives": {
+     "raw downloads absent: run fetch.py": 2
+    },
+    "external.mechanics.test_mechanics": {
+     "download absent": 7
+    },
+    "external.motors.test_motors": {
+     "raw files not downloaded": 1
+    },
+    "tests.test_buildopen": {
+     "repositories not fetched": 1
+    },
+    "tests.test_characterize": {
+     "servo recordings not downloaded": 1,
+     "ankle recordings not downloaded": 1
+    },
+    "tests.test_emulator": {
+     "not built: ['/tmp/work/repo/independent/commercial/build/emu-target/release/emulator', '/tmp/work/repo/independent/commercial/build/firmware/vendor-emulator', '/tmp/work/repo/independent/commercial/build/firmware/moteus.elf']": 1,
+     "not built: ['/tmp/work/repo/independent/commercial/build/emu-target/release/probe', '/tmp/work/repo/independent/commercial/build/firmware/moteus.elf']": 1,
+     "not built: ['/tmp/work/repo/independent/commercial/build/firmware/vendor-emulator', '/tmp/work/repo/independent/commercial/build/firmware/moteus.elf']": 1
+    },
+    "tests.test_faultwire": {
+     "build/faultwire is missing": 3
+    },
+    "tests.test_firmware": {
+     "not built: ['/tmp/work/repo/independent/commercial/build/fwemu-target/release/ext', '/tmp/work/repo/independent/commercial/build/fwext/recorder.elf', '/tmp/work/repo/independent/commercial/build/fwext/off.elf']": 2
+    },
+    "tests.test_firstjoint_live": {
+     "openstack's firmware node is not built": 1,
+     "run studies/firstjoint/probe/build.sh first": 3
+    },
+    "tests.test_forcesensor": {
+     "build with studies/forcesensor/build.sh": 3
+    },
+    "tests.test_image": {
+     "build/image is missing": 2
+    },
+    "tests.test_market": {
+     "raw copies are not in git. Run market/fetch.py": 1
+    },
+    "tests.test_mincustom": {
+     "datasheets not downloaded": 1
+    },
+    "tests.test_openstack_interface_drives": {
+     "the emulated drive is not built (openstack/SPEC.md, appendix)": 2
+    },
+    "tests.test_openstack_path": {
+     "the firmware node of SPEC's appendix is not built": 1
+    },
+    "tests.test_openstack_robot": {
+     "run openstack/robot/fetch.sh for Bullet": 1
+    },
+    "tests.test_openstack_second": {
+     "the VESC joint program is not built yet. Once, from the repository root:\\n  independent/commercial/bin/fetch-vendor\\n  independent/commercial/bin/light independent/commercial/adapters/vesc/build.sh\\n  independent/commercial/bin/light independent/commercial/openstack/second/vesc/build.sh": 6
+    },
+    "tests.test_openstack_twin": {
+     "level 0 is not built: python3 -B -m independent.commercial.openstack.twin.chip": 2
+    },
+    "tests.test_quietfw": {
+     "run studies/quietfw/build.sh": 8
+    },
+    "tests.test_reality": {
+     "raw files not here": 1
+    },
+    "tests.test_resetstop": {
+     "reset emulator not built: studies/resetstop/emu/cargo build --release --locked": 1,
+     "data sheets not fetched": 1
+    },
+    "tests.test_ripple": {
+     "run studies/ripple/build_vesc.sh": 1
+    },
+    "tests.test_robots": {
+     "raw copies absent": 1
+    },
+    "tests.test_schedule": {
+     "commit history not cloned": 1
+    },
+    "tests.test_schematics": {
+     "drawings not present": 1
+    },
+    "tests.test_supply": {
+     "raw copy absent": 1,
+     "raw copies are not in git. Run studies/supply/fetch.py": 1
+    },
+    "tests.test_watchdog": {
+     "build/watchdog is missing": 7
+    },
+    "tests.test_watchdog_flash": {
+     "build/watchdog is missing": 3
+    },
+    "tests.test_watchdog_listing": {
+     "build/watchdog is missing": 1
+    }
+   }
+  },
+  "main_folder": {
+   "state": "the owner's own folder, not a copy, everything built, while others were editing, 2026-12-22 08:50-08:55 UTC. test_revenew was ours, half written, and is fixed",
+   "verdicts": {
+    "pass": 86,
+    "FAIL": 3
+   },
+   "suites": 89,
+   "tests": 1806,
+   "skipped": 0,
+   "failed": [
+    "tests.test_faultwire",
+    "tests.test_guard",
+    "tests.test_revenew"
+   ],
+   "nothing_tested": [],
+   "skip_reasons": {}
+  },
+  "reviewer": {
+   "state": "the reviewer's own git clone plus 1,470 files, 08:15 UTC. Totals reported to us, not rerun by us",
+   "verdicts": {
+    "pass": 54,
+    "part": 25,
+    "FAIL": 7
+   },
+   "suites": 86,
+   "tests": 1764,
+   "skipped": 69,
+   "failed": [
+    "tests.test_mincustom",
+    "tests.test_multiaxis",
+    "tests.test_showdown",
+    "tests.test_firstjoint",
+    "tests.test_openstack_balance",
+    "tests.test_watchdog_flash",
+    "tests.test_watchdog_listing"
+   ]
+  },
+  "clone4": {
+   "state": "a new git clone plus our 1,678 uncommitted files, after the repairs, 2026-12-22 09:58-10:06 UTC. The two failing suites were being edited",
+   "verdicts": {
+    "part": 31,
+    "pass": 60,
+    "FAIL": 2
+   },
+   "suites": 93,
+   "tests": 1955,
+   "skipped": 79,
+   "failed": [
+    "tests.test_shake",
+    "tests.test_stopspec"
+   ],
+   "nothing_tested": [],
+   "skip_reasons": {
+    "external.drives.test_drives": {
+     "raw downloads absent: run fetch.py": 2
+    },
+    "external.mechanics.test_mechanics": {
+     "download absent": 7
+    },
+    "external.motors.test_motors": {
+     "raw files not downloaded": 1
+    },
+    "tests.test_buildopen": {
+     "repositories not fetched": 1
+    },
+    "tests.test_characterize": {
+     "servo recordings not downloaded": 1,
+     "ankle recordings not downloaded": 1
+    },
+    "tests.test_emulator": {
+     "not built: ['/tmp/work/repo/independent/commercial/build/emu-target/release/emulator', '/tmp/work/repo/independent/commercial/build/firmware/vendor-emulator', '/tmp/work/repo/independent/commercial/build/firmware/moteus.elf']": 1,
+     "not built: ['/tmp/work/repo/independent/commercial/build/emu-target/release/probe', '/tmp/work/repo/independent/commercial/build/firmware/moteus.elf']": 1,
+     "not built: ['/tmp/work/repo/independent/commercial/build/firmware/vendor-emulator', '/tmp/work/repo/independent/commercial/build/firmware/moteus.elf']": 1
+    },
+    "tests.test_faultwire": {
+     "build/faultwire is missing": 3
+    },
+    "tests.test_firmware": {
+     "not built: ['/tmp/work/repo/independent/commercial/build/fwemu-target/release/ext', '/tmp/work/repo/independent/commercial/build/fwext/recorder.elf', '/tmp/work/repo/independent/commercial/build/fwext/off.elf']": 2
+    },
+    "tests.test_firstjoint_live": {
+     "openstack's firmware node is not built": 1,
+     "run studies/firstjoint/probe/build.sh first": 3
+    },
+    "tests.test_forcesensor": {
+     "build with studies/forcesensor/build.sh": 3
+    },
+    "tests.test_forkspec": {
+     "emulator or firmware not built here; stored runs are checked above": 1
+    },
+    "tests.test_image": {
+     "build/image is missing": 2
+    },
+    "tests.test_market": {
+     "raw copies are not in git. Run market/fetch.py": 1
+    },
+    "tests.test_mincustom": {
+     "datasheets not downloaded": 1
+    },
+    "tests.test_multiaxis": {
+     "the Arm compiler is not fetched: build the processor model first (emulator/README.md, section 8)": 4
+    },
+    "tests.test_openstack_interface_drives": {
+     "the emulated drive is not built (openstack/SPEC.md, appendix)": 2
+    },
+    "tests.test_openstack_path": {
+     "the firmware node of SPEC's appendix is not built": 1
+    },
+    "tests.test_openstack_robot": {
+     "run openstack/robot/fetch.sh for Bullet": 1
+    },
+    "tests.test_openstack_second": {
+     "the VESC joint program is not built yet. Once, from the repository root:\\n  independent/commercial/bin/fetch-vendor\\n  independent/commercial/bin/light independent/commercial/adapters/vesc/build.sh\\n  independent/commercial/bin/light independent/commercial/openstack/second/vesc/build.sh": 8
+    },
+    "tests.test_openstack_twin": {
+     "level 0 is not built: python3 -B -m independent.commercial.openstack.twin.chip": 2
+    },
+    "tests.test_quietfw": {
+     "run studies/quietfw/build.sh": 8
+    },
+    "tests.test_reality": {
+     "raw files not here": 1
+    },
+    "tests.test_resetstop": {
+     "reset emulator not built: studies/resetstop/emu/cargo build --release --locked": 1,
+     "data sheets not fetched": 1
+    },
+    "tests.test_ripple": {
+     "run studies/ripple/build_vesc.sh": 1
+    },
+    "tests.test_robots": {
+     "raw copies absent": 1
+    },
+    "tests.test_schedule": {
+     "commit history not cloned": 1
+    },
+    "tests.test_schematics": {
+     "drawings not present": 1
+    },
+    "tests.test_supply": {
+     "raw copy absent": 1,
+     "raw copies are not in git. Run studies/supply/fetch.py": 1
+    },
+    "tests.test_watchdog": {
+     "build/watchdog is missing": 7
+    },
+    "tests.test_watchdog_flash": {
+     "build/watchdog is missing": 3
+    },
+    "tests.test_watchdog_listing": {
+     "build/watchdog is missing": 1
+    }
+   }
+  },
+  "clone5": {
+   "state": "the clone of clone4 with our 1,710 files of that minute, 2026-12-22 10:31-10:36 UTC. stepping was still being written",
+   "verdicts": {
+    "part": 31,
+    "pass": 62,
+    "FAIL": 1
+   },
+   "suites": 94,
+   "tests": 2002,
+   "skipped": 79,
+   "failed": [
+    "tests.test_stepping"
+   ],
+   "nothing_tested": [],
+   "skip_reasons": {
+    "external.drives.test_drives": {
+     "raw downloads absent: run fetch.py": 2
+    },
+    "external.mechanics.test_mechanics": {
+     "download absent": 7
+    },
+    "external.motors.test_motors": {
+     "raw files not downloaded": 1
+    },
+    "tests.test_buildopen": {
+     "repositories not fetched": 1
+    },
+    "tests.test_characterize": {
+     "servo recordings not downloaded": 1,
+     "ankle recordings not downloaded": 1
+    },
+    "tests.test_emulator": {
+     "not built: ['/tmp/work/repo/independent/commercial/build/emu-target/release/emulator', '/tmp/work/repo/independent/commercial/build/firmware/vendor-emulator', '/tmp/work/repo/independent/commercial/build/firmware/moteus.elf']": 1,
+     "not built: ['/tmp/work/repo/independent/commercial/build/emu-target/release/probe', '/tmp/work/repo/independent/commercial/build/firmware/moteus.elf']": 1,
+     "not built: ['/tmp/work/repo/independent/commercial/build/firmware/vendor-emulator', '/tmp/work/repo/independent/commercial/build/firmware/moteus.elf']": 1
+    },
+    "tests.test_faultwire": {
+     "build/faultwire is missing": 3
+    },
+    "tests.test_firmware": {
+     "not built: ['/tmp/work/repo/independent/commercial/build/fwemu-target/release/ext', '/tmp/work/repo/independent/commercial/build/fwext/recorder.elf', '/tmp/work/repo/independent/commercial/build/fwext/off.elf']": 2
+    },
+    "tests.test_firstjoint_live": {
+     "openstack's firmware node is not built": 1,
+     "run studies/firstjoint/probe/build.sh first": 3
+    },
+    "tests.test_forcesensor": {
+     "build with studies/forcesensor/build.sh": 3
+    },
+    "tests.test_forkspec": {
+     "emulator or firmware not built here; stored runs are checked above": 1
+    },
+    "tests.test_image": {
+     "build/image is missing": 2
+    },
+    "tests.test_market": {
+     "raw copies are not in git. Run market/fetch.py": 1
+    },
+    "tests.test_mincustom": {
+     "datasheets not downloaded": 1
+    },
+    "tests.test_multiaxis": {
+     "the Arm compiler is not fetched: build the processor model first (emulator/README.md, section 8)": 4
+    },
+    "tests.test_openstack_interface_drives": {
+     "the emulated drive is not built (openstack/SPEC.md, appendix)": 2
+    },
+    "tests.test_openstack_path": {
+     "the firmware node of SPEC's appendix is not built": 1
+    },
+    "tests.test_openstack_robot": {
+     "run openstack/robot/fetch.sh for Bullet": 1
+    },
+    "tests.test_openstack_second": {
+     "the VESC joint program is not built yet. Once, from the repository root:\\n  independent/commercial/bin/fetch-vendor\\n  independent/commercial/bin/light independent/commercial/adapters/vesc/build.sh\\n  independent/commercial/bin/light independent/commercial/openstack/second/vesc/build.sh": 8
+    },
+    "tests.test_openstack_twin": {
+     "level 0 is not built: python3 -B -m independent.commercial.openstack.twin.chip": 2
+    },
+    "tests.test_quietfw": {
+     "run studies/quietfw/build.sh": 8
+    },
+    "tests.test_reality": {
+     "raw files not here": 1
+    },
+    "tests.test_resetstop": {
+     "reset emulator not built: studies/resetstop/emu/cargo build --release --locked": 1,
+     "data sheets not fetched": 1
+    },
+    "tests.test_ripple": {
+     "run studies/ripple/build_vesc.sh": 1
+    },
+    "tests.test_robots": {
+     "raw copies absent": 1
+    },
+    "tests.test_schedule": {
+     "commit history not cloned": 1
+    },
+    "tests.test_schematics": {
+     "drawings not present": 1
+    },
+    "tests.test_supply": {
+     "raw copy absent": 1,
+     "raw copies are not in git. Run studies/supply/fetch.py": 1
+    },
+    "tests.test_watchdog": {
+     "build/watchdog is missing": 7
+    },
+    "tests.test_watchdog_flash": {
+     "build/watchdog is missing": 3
+    },
+    "tests.test_watchdog_listing": {
+     "build/watchdog is missing": 1
+    }
+   }
+  },
+  "main_folder2": {
+   "state": "the owner's own folder, everything built, one suite at a time, while others were editing, 2026-12-22 10:06-10:26 UTC. Both failing suites were being edited",
+   "verdicts": {
+    "pass": 91,
+    "FAIL": 2
+   },
+   "suites": 93,
+   "tests": 1985,
+   "skipped": 0,
+   "failed": [
+    "tests.test_falsestop",
+    "tests.test_firstjoint"
+   ],
+   "nothing_tested": [],
+   "skip_reasons": {}
+  },
+  "main_folder2_again": {
+   "state": "the owner's own folder, ten suites run again, 2026-12-22 10:26 UTC, among them the four that had failed in clone4 and main_folder2",
+   "verdicts": {
+    "pass": 10
+   },
+   "suites": 10,
+   "tests": 228,
+   "skipped": 0,
+   "failed": [],
+   "nothing_tested": [],
+   "skip_reasons": {},
+   "names": [
+    "tests.test_claims",
+    "tests.test_documents",
+    "tests.test_falsestop",
+    "tests.test_firstjoint",
+    "tests.test_firstjoint_live",
+    "tests.test_fresh",
+    "tests.test_guard",
+    "tests.test_shake",
+    "tests.test_stopspec",
+    "tests.test_watcher"
+   ]
+  }
+ }
+}

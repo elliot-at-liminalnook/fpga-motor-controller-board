@@ -1,0 +1,235 @@
+Subject: [PATCH] Turn the motor off when a phase current passes a multiple of its limit
+
+If the output goes to full voltage while the program lives, moteus goes on: its current loop is the thing
+that has failed, or is no longer in charge. This check compares the raw converter codes with
+ext_current.ratio times servo.max_current_A. When any phase is above it for ext_current.steps control steps
+in a row, all six transistors go off within that step and the drive reports fault 68 until the host sends a stop.
+
+Off as delivered (ratio 0). 1.5 and 2 are the values we tested. The limit is never set beyond the range the
+current amplifiers can read, so a drive whose servo.max_current_A is above about 63% of that range has less
+headroom than the ratio says; see studies/currentcheck/README.md.
+
+It adds up its own five numbers in each step. If one is damaged it asks for "off" until the power is switched off and on.
+
+It is part of the program it watches, and it uses the same current readings as the current loop.
+It cannot see readings that are all dead, wrong torque within the limit, or a driver chip that ignores its off pin.
+
+Applies alone, after studies/image/patches, or after studies/faultwire/patches.
+
+For moteus dfd74db (Apache-2.0). This change is offered under the same licence.
+Written by an independent study, not by the maker. Never run on hardware.
+---
+--- a/fw/bldc_servo.cc
++++ b/fw/bldc_servo.cc
+@@ -32,6 +32,7 @@
+ #include "fw/moteus_hw.h"
+ #include "fw/stm32_dma.h"
+ #include "fw/stm32g4_adc.h"
++#include "fw/ext_current.h"
+ #include "fw/thermistor.h"
+ #include "fw/torque_model.h"
+ 
+@@ -181,6 +182,8 @@
+ 
+     persistent_config->Register("servo", &config_,
+                                 std::bind(&Impl::UpdateConfig, this));
++    persistent_config->Register("ext_current", &ext_current_.config,
++                                std::bind(&Impl::UpdateConfig, this));
+     persistent_config->Register("servopos", &position_config_,
+                                 std::bind(&Impl::UpdateConfig, this));
+     telemetry_manager->Register("servo_stats", &status_);
+@@ -326,6 +329,7 @@
+     adc_scale_ = 3.3f / (4096.0f *
+                          config_.current_sense_ohm *
+                          motor_driver_->i_gain());
++    ext_current_.Update(config_.max_current_A, adc_scale_);
+ 
+     pwm_derate_ = (static_cast<float>(config_.pwm_rate_hz) / 30000.0f);
+ 
+@@ -853,6 +857,24 @@
+     NVIC_EnableIRQ(pwm_irqn_);
+   }
+ 
++  // Left in flash: CCM is nearly full.
++  __attribute__((noinline))
++  void ISR_ExtCurrent() {
++    if (!ext_current_.ISR_MustStop(
++            status_.adc_cur1_raw, status_.adc_cur2_raw, status_.adc_cur3_raw)) {
++      return;
++    }
++    // The amplifiers have no supply while the motor is off, and read anything.
++    if (!torque_on() && !status_.cooldown_count) { return; }
++    if (status_.mode != kFault) {
++      status_.mode = kFault;
++      status_.fault = errc::kExtOverCurrent;
++    }
++    // Off in this control step, without first bringing the current to zero:
++    // that needs the current loop, which may be what is wrong.
++    status_.cooldown_count = 0;
++  }
++
+   void ISR_DoSenseCritical() __attribute__((always_inline)) MOTEUS_CCM_ATTRIBUTE {
+     // ADCs are triggered by hardware: Timer Update -> DMA -> LPTIM1
+     // -> LPTIM1_OUT -> ADCs.  This satisfies STM32G4 errata ES0430
+@@ -921,6 +943,8 @@
+       status_.adc_cur3_raw = ADC1->DR;
+     }
+ 
++    ISR_ExtCurrent();
++
+     // With hardware LPTIM1 triggering, ADC5 samples one channel per
+     // control cycle. We alternate between the two channels
+     // (vsense/tsense or tsense/msense depending on board version)
+@@ -1110,6 +1134,7 @@
+     status_.adc_cur1_offset = new_adc1_offset;
+     status_.adc_cur2_offset = new_adc2_offset;
+     status_.adc_cur3_offset = new_adc3_offset;
++    ext_current_.ISR_SetZero(new_adc1_offset, new_adc2_offset, new_adc3_offset);
+     status_.mode = kCalibrationComplete;
+   }
+ 
+@@ -1367,6 +1392,7 @@
+ 
+   Motor& motor_ = *motor_position_->motor();
+   const MotorPosition::Status& position_ = motor_position_->status();
++  ExtCurrent ext_current_;
+   Config config_;
+   PositionConfig position_config_;
+ 
+--- a/fw/BUILD
++++ b/fw/BUILD
+@@ -113,6 +113,7 @@
+     "cui_amt21.h",
+     "cui_amt22.h",
+     "drv8323.h",
++    "ext_current.h",
+     "drv8323.cc",
+     "error.cc",
+     "fxl6408.h",
+--- a/fw/error.h
++++ b/fw/error.h
+@@ -55,6 +55,9 @@
+   kFetJunctionOverTemperature = 51,
+   kMotorOverTemperature = 52,
+ 
++  // fw/ext_current.h
++  kExtOverCurrent = 68,
++
+   // The following are not hard faults, but instead codes that are
+   // presented while in a control mode if some factor is limiting the
+   // total output.
+--- /dev/null
++++ b/fw/ext_current.h
+@@ -0,0 +1,112 @@
++// Added to moteus by an independent study; not part of the vendor firmware.
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++#pragma once
++
++#include <algorithm>
++#include <cstdint>
++
++#include "mbed.h"
++
++#include "mjlib/base/visitor.h"
++
++namespace moteus {
++
++/// Turns the motor off when a phase carries more current than the current
++/// loop would ever ask for: the output, or the program behind it, is wrong.
++///
++/// It compares converter codes, before they are scaled, with its own copy
++/// of the zero points and of the limit.  A wrong scale, offset or current
++/// limit elsewhere in memory therefore does not blind it.
++class ExtCurrent {
++ public:
++  struct Config {
++    // Off when any phase is above this many times servo.max_current_A ...
++    // 0 disables.
++    float ratio = 0.0f;
++    // ... in this many control steps in a row.
++    uint8_t steps = 2;
++
++    template <typename Archive>
++    void Serialize(Archive* a) {
++      a->Visit(MJ_NVP(ratio));
++      a->Visit(MJ_NVP(steps));
++    }
++  };
++
++  Config config;
++
++  // The driver chip keeps its current amplifiers linear to 0.25 V from
++  // either end of the 3.3 V range (DRV8323 max_sense_V()): 1737 codes from
++  // the middle.  A limit beyond that could never be reached.
++  static constexpr float kLargestCodes = 1737.0f;
++
++  /// From the main loop, when a setting changed.
++  void Update(float max_current_A, float A_per_code) {
++    const float codes = config.ratio * max_current_A / A_per_code;
++    __disable_irq();
++    Set(&limit_, codes > 0.0f ?
++        static_cast<uint32_t>(std::min(codes, kLargestCodes)) : kOff);
++    Set(&steps_, std::max<uint32_t>(1, config.steps));
++    __enable_irq();
++  }
++
++  /// From the control interrupt, after the maker's zero current calibration.
++  /// Rare.
++  __attribute__((noinline))
++  void ISR_SetZero(uint32_t a, uint32_t b, uint32_t c) {
++    Set(&zero_[0], a);
++    Set(&zero_[1], b);
++    Set(&zero_[2], c);
++  }
++
++  /// Once in each control step, with what the converters gave.
++  __attribute__((always_inline))
++  bool ISR_MustStop(uint32_t a, uint32_t b, uint32_t c) {
++    const uint32_t za = zero_[0], zb = zero_[1], zc = zero_[2];
++    const uint32_t limit = limit_, steps = steps_, span = 2 * limit;
++    // One of the five numbers above was damaged.  Do not count: the number
++    // of steps may be the damaged one.
++    if (za + zb + zc + limit + steps != seal_) { return true; }
++    // Within the limits when 0 <= code - zero + limit <= 2 limit, as
++    // unsigned numbers.
++    if (a - za + limit <= span &&
++        b - zb + limit <= span &&
++        c - zc + limit <= span) {
++      count_ = 0;
++      return false;
++    }
++    return ++count_ >= steps;
++  }
++
++ private:
++  static constexpr uint32_t kOff = 0x7fffffff;
++
++  /// The sum follows the change, not the new contents.  So damage done
++  /// before is not made good by the next setting or zero point: the check
++  /// goes on asking for "off" until the power is switched off and on.
++  void Set(uint32_t* word, uint32_t value) {
++    seal_ += value - *word;
++    *word = value;
++  }
++
++  // In this order: the emulator looks for them.
++  uint32_t zero_[3] = {2048, 2048, 2048};
++  uint32_t limit_ = kOff;
++  uint32_t steps_ = 2;
++  uint32_t seal_ = 3 * 2048 + kOff + 2;
++  uint32_t count_ = 0;
++};
++
++}

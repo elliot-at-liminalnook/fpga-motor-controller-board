@@ -1,0 +1,388 @@
+diff a/fw/bldc_servo.cc b/fw/bldc_servo.cc
+--- a/fw/bldc_servo.cc
++++ b/fw/bldc_servo.cc
+@@ -28,6 +28,7 @@
+ 
+ #include "fw/bldc_servo_control.h"
+ #include "fw/bldc_servo_position.h"
++#include "fw/ext_watchdog.h"
+ #include "fw/foc.h"
+ #include "fw/moteus_hw.h"
+ #include "fw/stm32_dma.h"
+@@ -233,6 +234,8 @@
+       return;
+     }
+ 
++    if (data.mode == kStopped) { g_ext_watchdog.Acknowledge(); }
++
+     // Actually setting values will happen in the interrupt routine,
+     // so we need to update this atomically.
+     CommandData* next = next_data_;
+@@ -827,6 +830,11 @@
+     status_.dwt.curstate = DWT->CYCCNT;
+ #endif
+ 
++    const auto alive = g_ext_watchdog.ISR_Check(rate_config_.period_s);
++    if (alive != ExtWatchdog::kGood || g_ext_watchdog.locked()) {
++      ISR_ExtNotAlive(alive, data->mode);
++    }
++
+     ISR_DoControl(sin_cos, data);
+ 
+ #ifdef MOTEUS_PERFORMANCE_MEASURE
+@@ -850,9 +858,28 @@
+     debug_out_ = 0;
+ #endif
+ 
++    g_ext_watchdog.ISR_Done();
+     NVIC_EnableIRQ(pwm_irqn_);
+   }
+ 
++  // Rare, so left in flash: CCM is nearly full.
++  __attribute__((noinline))
++  void ISR_ExtNotAlive(ExtWatchdog::Result alive, Mode commanded) {
++    if (g_ext_watchdog.locked() && commanded != kStopped) {
++      status_.mode = kFault;
++      status_.fault = errc::kExtWatchdogReset;
++    } else if (alive != ExtWatchdog::kGood &&
++               status_.mode != kStopped && status_.mode != kFault) {
++      status_.mode = kFault;
++      status_.fault = errc::kExtMainStalled;
++      if (alive == ExtWatchdog::kGateGuard) {
++        // The outputs are off already.  Do not turn them on to cool down.
++        status_.fault = errc::kExtGateGuard;
++        status_.cooldown_count = 0;
++      }
++    }
++  }
++
+   void ISR_DoSenseCritical() __attribute__((always_inline)) MOTEUS_CCM_ATTRIBUTE {
+     // ADCs are triggered by hardware: Timer Update -> DMA -> LPTIM1
+     // -> LPTIM1_OUT -> ADCs.  This satisfies STM32G4 errata ES0430
+diff a/fw/board_debug.cc b/fw/board_debug.cc
+--- a/fw/board_debug.cc
++++ b/fw/board_debug.cc
+@@ -29,6 +29,7 @@
+ #include "fw/bldc_servo.h"
+ #include "fw/bootloader.h"
+ #include "fw/drv8323.h"
++#include "fw/ext_watchdog.h"
+ #include "fw/moteus_hw.h"
+ #include "fw/strtof.h"
+ 
+@@ -984,6 +985,16 @@
+       // Ensure everything is stopped!
+       MoteusEnsureOff();
+ 
++      // Comes back to EnterBootloader below, with no watchdog running.
++      g_ext_watchdog.RestartForUpdate();
++    }
++
++    WriteMessage(response, "ERR unknown command\r\n");
++  }
++
++  void EnterBootloader() {
++    {
++
+       // Use indirect call to avoid linker warning about branch to
+       // absolute symbol on Thumb-only CPU (GCC 15+).
+       void (*volatile boot_fn)(uint8_t, USART_TypeDef*, GPIO_TypeDef*, int) =
+@@ -992,8 +1003,6 @@
+       // We should never get here.
+       MJ_ASSERT(false);
+     }
+-
+-    WriteMessage(response, "ERR unknown command\r\n");
+   }
+ 
+   float SampleHistogram(HistogramSource* source, bool x_axis) {
+@@ -1254,4 +1263,6 @@
+ 
+ void BoardDebug::PollMillisecond() { impl_->PollMillisecond(); }
+ 
++void BoardDebug::EnterBootloader() { impl_->EnterBootloader(); }
++
+ }
+diff a/fw/board_debug.h b/fw/board_debug.h
+--- a/fw/board_debug.h
++++ b/fw/board_debug.h
+@@ -35,6 +35,9 @@
+ 
+   void PollMillisecond();
+ 
++  // Does not return.
++  void EnterBootloader();
++
+  private:
+   class Impl;
+   mjlib::micro::PoolPtr<Impl> impl_;
+diff a/fw/BUILD b/fw/BUILD
+--- a/fw/BUILD
++++ b/fw/BUILD
+@@ -115,6 +115,7 @@
+     "drv8323.h",
+     "drv8323.cc",
+     "error.cc",
++    "ext_watchdog.h",
+     "fxl6408.h",
+     "hardfault.s",
+     "firmware_info.h",
+diff a/fw/error.h b/fw/error.h
+--- a/fw/error.h
++++ b/fw/error.h
+@@ -55,6 +55,11 @@
+   kFetJunctionOverTemperature = 51,
+   kMotorOverTemperature = 52,
+ 
++  // fw/ext_watchdog.h
++  kExtWatchdogReset = 63,
++  kExtMainStalled = 64,
++  kExtGateGuard = 65,
++
+   // The following are not hard faults, but instead codes that are
+   // presented while in a control mode if some factor is limiting the
+   // total output.
+diff a/fw/moteus.cc b/fw/moteus.cc
+--- a/fw/moteus.cc
++++ b/fw/moteus.cc
+@@ -29,6 +29,7 @@
+ 
+ #include "fw/board_debug.h"
+ #include "fw/clock_manager.h"
++#include "fw/ext_watchdog.h"
+ #include "fw/firmware_info.h"
+ #include "fw/git_info.h"
+ #include "fw/millisecond_timer.h"
+@@ -147,6 +148,7 @@
+ volatile uint8_t g_measured_hw_rev;
+ volatile uint8_t g_measured_hw_pins;
+ MoteusHwPins g_hw_pins;
++ExtWatchdog g_ext_watchdog;
+ }
+ 
+ namespace {
+@@ -178,6 +180,7 @@
+ #endif
+ 
+   SetupClock();
++  g_ext_watchdog.Boot();
+ 
+   // I initially used a Ticker here to enqueue events at 1ms
+   // intervals.  However, it introduced jitter into the current
+@@ -361,6 +364,9 @@
+   command_manager.AsyncStart();
+   multiplex_protocol.Start(moteus_controller.multiplex_server());
+ 
++  if (g_ext_watchdog.update()) { board_debug.EnterBootloader(); }
++  g_ext_watchdog.Start(g_hw_pins.drv8323_hiz);
++
+   auto old_time = timer.read_us();
+ 
+   for (;;) {
+@@ -386,6 +392,7 @@
+       board_debug.PollMillisecond();
+       system_info.SetCanResetCount(multi_transport.can_reset_count());
+       timer.AdvanceMsSinceBoot();
++      g_ext_watchdog.MainProgress();
+ 
+       old_time += 1000;
+     }
+diff a/fw/moteus_hw.cc b/fw/moteus_hw.cc
+--- a/fw/moteus_hw.cc
++++ b/fw/moteus_hw.cc
+@@ -750,6 +750,15 @@
+ // window the GPIOs are still in MCU reset state and the on-board
+ // pull-downs hold the driver off, so there is nothing to disable.
+ void MoteusEnsureOff() {
++  // We want to ensure that our primary interrupt is not running.
++  // Which one it is could vary, so just turn them all off.  This has
++  // to come first, or it could turn the outputs back on.
++  NVIC_DisableIRQ(TIM1_UP_TIM16_IRQn);
++  NVIC_DisableIRQ(TIM2_IRQn);
++  NVIC_DisableIRQ(TIM3_IRQn);
++  NVIC_DisableIRQ(TIM4_IRQn);
++  NVIC_DisableIRQ(TIM5_IRQn);
++
+   if (moteus::g_hw_pins.drv8323_enable != NC) {
+     gpio_t power;
+     gpio_init_out(&power, moteus::g_hw_pins.drv8323_hiz);
+@@ -760,14 +769,6 @@
+     gpio_init_out(&enable, moteus::g_hw_pins.drv8323_enable);
+     gpio_write(&enable, 0);
+   }
+-
+-  // We want to ensure that our primary interrupt is not running.
+-  // Which one it is could vary, so just turn them all off.
+-  NVIC_DisableIRQ(TIM1_UP_TIM16_IRQn);
+-  NVIC_DisableIRQ(TIM2_IRQn);
+-  NVIC_DisableIRQ(TIM3_IRQn);
+-  NVIC_DisableIRQ(TIM4_IRQn);
+-  NVIC_DisableIRQ(TIM5_IRQn);
+ }
+ 
+ }
+diff a/fw/stm32g474.ld b/fw/stm32g474.ld
+--- a/fw/stm32g474.ld
++++ b/fw/stm32g474.ld
+@@ -55,8 +55,126 @@
+     } >FLASH_ISR
+ }
+ 
+-/* And now delegate everything else to the regular mbed linker script */
+-INCLUDE external/com_github_ARMmbed_mbed-g4/linker_script.ld
++/* The rest is the script which mbed generates, with one change.
++
++   Settings are saved in bank 2 of the flash, from 0x8040000 on.  While a
++   page there is erased (up to 24.5 ms) or written, any read of bank 2
++   stops the processor (RM0440 Rev 9 p. 103), and the control interrupt
++   with it.  So all constants come first, and then all code but some that
++   never runs during a save: the text console, telemetry, the C library and
++   C++ exceptions.  This is part of .text because moteus_tool only writes
++   sections it knows by name. */
++STACK_SIZE = 0x400;
++MEMORY
++{
++  FLASH (rx) : ORIGIN = 0x8010000, LENGTH = 0x0070000
++  RAM (rwx) : ORIGIN = 0x20000200, LENGTH = 96k - (0x200+0x0)
++  CCMRAM (xrw) : ORIGIN = 0x10000000, LENGTH = 32k
++}
++ENTRY(Reset_Handler)
++SECTIONS
++{
++    .text :
++    {
++        *(.rodata*)
++        *(EXCLUDE_FILE(*board_debug.o *libc.a:* *libstdc++.a:* *libsupc++.a:*
++                       *libserializable_handler.a:* *libcommand_manager.a:*
++                       *libpersistent_config.a:* *libtelemetry_manager.a:*) .text*)
++        *libc.a:*mem*(.text*)
++        *libc.a:*errno*(.text*)
++        __bank1_only_end = .;
++        *(.text*)
++        KEEP(*(.init))
++        KEEP(*(.fini))
++        *crtbegin.o(.ctors)
++        *crtbegin?.o(.ctors)
++        *(EXCLUDE_FILE(*crtend?.o *crtend.o) .ctors)
++        *(SORT(.ctors.*))
++        *(.ctors)
++        *crtbegin.o(.dtors)
++        *crtbegin?.o(.dtors)
++        *(EXCLUDE_FILE(*crtend?.o *crtend.o) .dtors)
++        *(SORT(.dtors.*))
++        *(.dtors)
++        KEEP(*(.eh_frame*))
++    } > FLASH
++    .ARM.extab :
++    {
++        *(.ARM.extab* .gnu.linkonce.armextab.*)
++    } > FLASH
++    __exidx_start = .;
++    .ARM.exidx :
++    {
++        *(.ARM.exidx* .gnu.linkonce.armexidx.*)
++    } > FLASH
++    __exidx_end = .;
++    __etext = .;
++    _sidata = .;
++    .data :
++    {
++        __data_start__ = .;
++        _sdata = .;
++        *(vtable)
++        *(.data*)
++        . = ALIGN(8);
++        PROVIDE_HIDDEN (__preinit_array_start = .);
++        KEEP(*(.preinit_array))
++        PROVIDE_HIDDEN (__preinit_array_end = .);
++        . = ALIGN(8);
++        PROVIDE_HIDDEN (__init_array_start = .);
++        KEEP(*(SORT(.init_array.*)))
++        KEEP(*(.init_array))
++        PROVIDE_HIDDEN (__init_array_end = .);
++        . = ALIGN(8);
++        PROVIDE_HIDDEN (__fini_array_start = .);
++        KEEP(*(SORT(.fini_array.*)))
++        KEEP(*(.fini_array))
++        PROVIDE_HIDDEN (__fini_array_end = .);
++        KEEP(*(.jcr*))
++        . = ALIGN(8);
++        __data_end__ = .;
++        _edata = .;
++    } > RAM AT> FLASH
++    _siccmram = LOADADDR(.ccmram);
++    .ccmram :
++    {
++        . = ALIGN(8);
++        _sccmram = .;
++        *(.ccmram)
++        *(.ccmram*)
++        . = ALIGN(8);
++        _eccmram = .;
++    } >CCMRAM AT> FLASH
++    .bss :
++    {
++        . = ALIGN(8);
++        __bss_start__ = .;
++        _sbss = .;
++        *(.bss*)
++        *(COMMON)
++        . = ALIGN(8);
++        __bss_end__ = .;
++        _ebss = .;
++    } > RAM
++    .heap (COPY):
++    {
++        __end__ = .;
++        end = __end__;
++        *(.heap*)
++        . = ORIGIN(RAM) + LENGTH(RAM) - STACK_SIZE;
++        __HeapLimit = .;
++    } > RAM
++    .stack_dummy (COPY):
++    {
++        *(.stack*)
++    } > RAM
++    __StackTop = ORIGIN(RAM) + LENGTH(RAM);
++    _estack = __StackTop;
++    __StackLimit = __StackTop - STACK_SIZE;
++    PROVIDE(__stack = __StackTop);
++    ASSERT(__StackLimit >= __HeapLimit, "region RAM overflowed with stack")
++}
++ASSERT(__bank1_only_end <= 0x8040000, "code needed during a settings save is in flash bank 2")
+ 
+ /* Keep the stack, and with it everything main() allocates there,
+    within SRAM1.  SRAM2, which is the last 16k of what the mbed script
+diff a/fw/stm32g4_flash.h b/fw/stm32g4_flash.h
+--- a/fw/stm32g4_flash.h
++++ b/fw/stm32g4_flash.h
+@@ -18,6 +18,8 @@
+ 
+ #include "mjlib/micro/flash.h"
+ 
++#include "fw/ext_watchdog.h"
++
+ namespace moteus {
+ 
+ class Stm32G4Flash : public mjlib::micro::FlashInterface {
+@@ -49,6 +51,10 @@
+   }
+ 
+   void Unlock() override {
++    g_ext_watchdog.FlashBusy(true);
++    // ES0430 Rev 10 section 2.2.2: reading one bank while the other is
++    // written can corrupt the data cache.
++    __HAL_FLASH_DATA_CACHE_DISABLE();
+     HAL_FLASH_Unlock();
+   }
+ 
+@@ -57,6 +63,9 @@
+       FlushWord();
+     }
+     HAL_FLASH_Lock();
++    __HAL_FLASH_DATA_CACHE_RESET();
++    __HAL_FLASH_DATA_CACHE_ENABLE();
++    g_ext_watchdog.FlashBusy(false);
+   }
+ 
+   void ProgramByte(char* ptr, uint8_t value) override {

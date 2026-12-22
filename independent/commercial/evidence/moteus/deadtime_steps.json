@@ -1,0 +1,116 @@
+{
+ "c1 implied dead time, base 0.0 A, 5 mA": {
+  "change_ma": [
+   2.9534787298688667,
+   3.0773150458633327,
+   5.358628771333333
+  ],
+  "signs": [
+   27,
+   30,
+   30
+  ],
+  "passed": [
+   false,
+   false,
+   true
+  ]
+ },
+ "c1 implied dead time, base 2.0 A, 5 mA": {
+  "change_ma": [
+   4.995292833333265,
+   5.019003800000036,
+   4.957120033333329
+  ],
+  "signs": [
+   30,
+   30,
+   30
+  ],
+  "passed": [
+   true,
+   true,
+   true
+  ]
+ },
+ "c1 implied dead time, 0.5 A mean error": {
+  "average_ma": 4.212736358333334,
+  "worst_ma": 8.813420800000028
+ },
+ "n1 implied dead time, base 0.0 A, 5 mA": {
+  "change_ma": [
+   3.616106589766666,
+   4.824059969066667,
+   5.303776517999999
+  ],
+  "signs": [
+   30,
+   30,
+   30
+  ],
+  "passed": [
+   false,
+   true,
+   true
+  ]
+ },
+ "n1 implied dead time, base 2.0 A, 5 mA": {
+  "change_ma": [
+   4.548974133333357,
+   5.117017466666692,
+   5.055274266666654
+  ],
+  "signs": [
+   30,
+   30,
+   30
+  ],
+  "passed": [
+   true,
+   true,
+   true
+  ]
+ },
+ "n1 implied dead time, 0.5 A mean error": {
+  "average_ma": 12.635795575000003,
+  "worst_ma": 37.492732799999985
+ },
+ "x1 implied dead time, base 0.0 A, 5 mA": {
+  "change_ma": [
+   2.642904006673334,
+   5.826509321223333,
+   5.109147535
+  ],
+  "signs": [
+   29,
+   30,
+   30
+  ],
+  "passed": [
+   false,
+   true,
+   true
+  ]
+ },
+ "x1 implied dead time, base 2.0 A, 5 mA": {
+  "change_ma": [
+   4.663316900000014,
+   5.480518399999975,
+   4.964642233333298
+  ],
+  "signs": [
+   30,
+   30,
+   30
+  ],
+  "passed": [
+   true,
+   true,
+   true
+  ]
+ },
+ "x1 implied dead time, 0.5 A mean error": {
+  "average_ma": 12.747402800000007,
+  "worst_ma": 38.794015800000025
+ }
+}

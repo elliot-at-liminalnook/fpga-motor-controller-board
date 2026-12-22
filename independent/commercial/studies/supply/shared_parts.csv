@@ -1,0 +1,7 @@
+board|controller chip|gate driver|source
+moteus-c1|STM32G474CEU6|DRV8323SRTAR|vendor/moteus/hw/c1/*.kicad_sch MPN fields
+moteus-r4.x|STM32G474CEU6|DRV8353FSRTAR|vendor/moteus/hw/controller/controller.sch
+moteus-n1|STM32G474CEU6|DRV8353FSRTAR|vendor/moteus/hw/n1/moteus_n1.sch
+moteus-r5|STM32G474CEU6|DRV8353SRTAR|vendor/moteus/hw/r5/*.kicad_sch MPN fields
+moteus-x1|STM32G474CEU6|DRV8353SRTAR|vendor/moteus/hw/x1/*.kicad_sch MPN fields
+project card, Revision C study|STM32G474VET6|DRV8353SRTAR|e77d0b5:revc/reference/interface-prices.csv and stage-prices.csv

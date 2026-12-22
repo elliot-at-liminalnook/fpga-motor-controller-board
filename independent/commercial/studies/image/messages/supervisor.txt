@@ -1,0 +1,8 @@
+New faults: the voltages and currents do not fit the speed the encoder claims (60), the phase
+currents do not add up to zero (61), the encoder does not move when it should (62). An optional
+self test at rest. Off until limits are configured (ext_supervisor.*). Registers 0x1c0 to 0x1c3.
+A joint pressing on a hard stop looks like a frozen encoder unless stuck_A is above the current
+which that takes.
+
+Costs about 460 cycles in every control step, also while it is switched off. Leave this patch out on a drive
+which runs at 30 kHz with all the others (moteus-c1 by default).

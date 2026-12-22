@@ -1,0 +1,192 @@
+{
+ "label": "our simulation: made-up recordings, five runs of 20 s at each gain, job mix. Not a measurement",
+ "command": "studies/firstjoint/fooled.sh",
+ "stream": 2027,
+ "sessions": 224,
+ "wrong": 0,
+ "cases": {
+  "steady tone, 0.3 to 4 Hz": {
+   "group": "review",
+   "quiet": {
+    "right": 0,
+    "unclear though the board is clear": 8,
+    "WRONG": 0
+   },
+   "noisy": {
+    "right": 3,
+    "unclear though the board is clear": 5,
+    "WRONG": 0
+   }
+  },
+  "tone that wanders in pitch": {
+   "group": "review",
+   "quiet": {
+    "right": 2,
+    "unclear though the board is clear": 6,
+    "WRONG": 0
+   },
+   "noisy": {
+    "right": 2,
+    "unclear though the board is clear": 6,
+    "WRONG": 0
+   }
+  },
+  "tone of varying strength": {
+   "group": "review",
+   "quiet": {
+    "right": 3,
+    "unclear though the board is clear": 5,
+    "WRONG": 0
+   },
+   "noisy": {
+    "right": 7,
+    "unclear though the board is clear": 1,
+    "WRONG": 0
+   }
+  },
+  "contact that chatters all the time": {
+   "group": "review",
+   "quiet": {
+    "right": 1,
+    "unclear though the board is clear": 7,
+    "WRONG": 0
+   },
+   "noisy": {
+    "right": 8,
+    "unclear though the board is clear": 0,
+    "WRONG": 0
+   }
+  },
+  "steady tone, 0.31 to 14 kHz": {
+   "group": "review",
+   "quiet": {
+    "right": 5,
+    "unclear though the board is clear": 3,
+    "WRONG": 0
+   },
+   "noisy": {
+    "right": 4,
+    "unclear though the board is clear": 4,
+    "WRONG": 0
+   }
+  },
+  "fan that switches between two speeds": {
+   "group": "fresh",
+   "quiet": {
+    "right": 2,
+    "unclear though the board is clear": 6,
+    "WRONG": 0
+   },
+   "noisy": {
+    "right": 4,
+    "unclear though the board is clear": 4,
+    "WRONG": 0
+   }
+  },
+  "square ripple, 0.15 to 20 Hz": {
+   "group": "fresh",
+   "quiet": {
+    "right": 2,
+    "unclear though the board is clear": 6,
+    "WRONG": 0
+   },
+   "noisy": {
+    "right": 3,
+    "unclear though the board is clear": 5,
+    "WRONG": 0
+   }
+  },
+  "lopsided chatter on one phase": {
+   "group": "fresh",
+   "quiet": {
+    "right": 2,
+    "unclear though the board is clear": 6,
+    "WRONG": 0
+   },
+   "noisy": {
+    "right": 4,
+    "unclear though the board is clear": 4,
+    "WRONG": 0
+   }
+  },
+  "supply that switches in packets": {
+   "group": "fresh",
+   "quiet": {
+    "right": 1,
+    "unclear though the board is clear": 7,
+    "WRONG": 0
+   },
+   "noisy": {
+    "right": 4,
+    "unclear though the board is clear": 4,
+    "WRONG": 0
+   }
+  },
+  "rain of short spikes": {
+   "group": "fresh",
+   "quiet": {
+    "right": 0,
+    "unclear though the board is clear": 8,
+    "WRONG": 0
+   },
+   "noisy": {
+    "right": 0,
+    "unclear though the board is clear": 8,
+    "WRONG": 0
+   }
+  },
+  "rumble between 5 and 40 Hz": {
+   "group": "fresh",
+   "quiet": {
+    "right": 1,
+    "unclear though the board is clear": 7,
+    "WRONG": 0
+   },
+   "noisy": {
+    "right": 4,
+    "unclear though the board is clear": 4,
+    "WRONG": 0
+   }
+  },
+  "pitch that slides through each run": {
+   "group": "last",
+   "quiet": {
+    "right": 1,
+    "unclear though the board is clear": 7,
+    "WRONG": 0
+   },
+   "noisy": {
+    "right": 8,
+    "unclear though the board is clear": 0,
+    "WRONG": 0
+   }
+  },
+  "three fans at once": {
+   "group": "last",
+   "quiet": {
+    "right": 0,
+    "unclear though the board is clear": 8,
+    "WRONG": 0
+   },
+   "noisy": {
+    "right": 2,
+    "unclear though the board is clear": 6,
+    "WRONG": 0
+   }
+  },
+  "four bad contacts on one phase": {
+   "group": "last",
+   "quiet": {
+    "right": 0,
+    "unclear though the board is clear": 8,
+    "WRONG": 0
+   },
+   "noisy": {
+    "right": 8,
+    "unclear though the board is clear": 0,
+    "WRONG": 0
+   }
+  }
+ },
+ "misses": []
+}

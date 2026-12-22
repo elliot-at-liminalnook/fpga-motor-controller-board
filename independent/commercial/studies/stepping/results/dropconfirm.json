@@ -1,0 +1,225 @@
+{
+ "command": "bin/heavy python3 -B -m independent.commercial.studies.stepping.study dropconfirm",
+ "written": "2026-12-22 12:07 UTC",
+ "code": "0982e69a3965",
+ "pin": "no Revision E code run; its numbers read at e77d0b5",
+ "units": "confirmation 1-6",
+ "result": {
+  "hold where it is (10) | carry on": {
+   "robots": 6,
+   "trials": 288,
+   "up": 74,
+   "robots_never_fell": 0,
+   "worst_robot": 0.208,
+   "best_robot": 0.333,
+   "by_robot": {
+    "1": "16/48",
+    "2": "10/48",
+    "3": "12/48",
+    "4": "11/48",
+    "5": "12/48",
+    "6": "13/48"
+   },
+   "by_joint": {
+    "hip_yaw, carrying leg": "24/24",
+    "hip_yaw, lifted leg": "24/24",
+    "hip_roll, carrying leg": "0/24",
+    "hip_roll, lifted leg": "0/24",
+    "hip_pitch, carrying leg": "0/24",
+    "hip_pitch, lifted leg": "0/24",
+    "knee, carrying leg": "7/24",
+    "knee, lifted leg": "4/24",
+    "ankle_pitch, carrying leg": "9/24",
+    "ankle_pitch, lifted leg": "4/24",
+    "ankle_roll, carrying leg": "2/24",
+    "ankle_roll, lifted leg": "0/24"
+   },
+   "by_phase": {
+    "weight shifting": "18/72",
+    "foot rising": "20/72",
+    "foot at the top": "18/72",
+    "foot coming down": "18/72"
+   }
+  },
+  "hold where it is (10) | undo or finish, whichever is nearer": {
+   "robots": 6,
+   "trials": 288,
+   "up": 229,
+   "robots_never_fell": 0,
+   "worst_robot": 0.771,
+   "best_robot": 0.812,
+   "by_robot": {
+    "1": "38/48",
+    "2": "37/48",
+    "3": "39/48",
+    "4": "38/48",
+    "5": "38/48",
+    "6": "39/48"
+   },
+   "by_joint": {
+    "hip_yaw, carrying leg": "24/24",
+    "hip_yaw, lifted leg": "24/24",
+    "hip_roll, carrying leg": "3/24",
+    "hip_roll, lifted leg": "24/24",
+    "hip_pitch, carrying leg": "16/24",
+    "hip_pitch, lifted leg": "19/24",
+    "knee, carrying leg": "24/24",
+    "knee, lifted leg": "18/24",
+    "ankle_pitch, carrying leg": "15/24",
+    "ankle_pitch, lifted leg": "19/24",
+    "ankle_roll, carrying leg": "19/24",
+    "ankle_roll, lifted leg": "24/24"
+   },
+   "by_phase": {
+    "weight shifting": "65/72",
+    "foot rising": "45/72",
+    "foot at the top": "55/72",
+    "foot coming down": "64/72"
+   }
+  },
+  "brake to stop (12) | carry on": {
+   "robots": 6,
+   "trials": 288,
+   "up": 48,
+   "robots_never_fell": 0,
+   "worst_robot": 0.104,
+   "best_robot": 0.208,
+   "by_robot": {
+    "1": "8/48",
+    "2": "8/48",
+    "3": "5/48",
+    "4": "7/48",
+    "5": "10/48",
+    "6": "10/48"
+   },
+   "by_joint": {
+    "hip_yaw, carrying leg": "15/24",
+    "hip_yaw, lifted leg": "24/24",
+    "hip_roll, carrying leg": "0/24",
+    "hip_roll, lifted leg": "0/24",
+    "hip_pitch, carrying leg": "0/24",
+    "hip_pitch, lifted leg": "0/24",
+    "knee, carrying leg": "0/24",
+    "knee, lifted leg": "0/24",
+    "ankle_pitch, carrying leg": "0/24",
+    "ankle_pitch, lifted leg": "0/24",
+    "ankle_roll, carrying leg": "9/24",
+    "ankle_roll, lifted leg": "0/24"
+   },
+   "by_phase": {
+    "weight shifting": "12/72",
+    "foot rising": "11/72",
+    "foot at the top": "13/72",
+    "foot coming down": "12/72"
+   }
+  },
+  "brake to stop (12) | undo or finish, whichever is nearer": {
+   "robots": 6,
+   "trials": 288,
+   "up": 139,
+   "robots_never_fell": 0,
+   "worst_robot": 0.438,
+   "best_robot": 0.5,
+   "by_robot": {
+    "1": "22/48",
+    "2": "24/48",
+    "3": "24/48",
+    "4": "24/48",
+    "5": "24/48",
+    "6": "21/48"
+   },
+   "by_joint": {
+    "hip_yaw, carrying leg": "24/24",
+    "hip_yaw, lifted leg": "24/24",
+    "hip_roll, carrying leg": "0/24",
+    "hip_roll, lifted leg": "8/24",
+    "hip_pitch, carrying leg": "6/24",
+    "hip_pitch, lifted leg": "13/24",
+    "knee, carrying leg": "0/24",
+    "knee, lifted leg": "0/24",
+    "ankle_pitch, carrying leg": "6/24",
+    "ankle_pitch, lifted leg": "12/24",
+    "ankle_roll, carrying leg": "22/24",
+    "ankle_roll, lifted leg": "24/24"
+   },
+   "by_phase": {
+    "weight shifting": "37/72",
+    "foot rising": "33/72",
+    "foot at the top": "25/72",
+    "foot coming down": "44/72"
+   }
+  },
+  "go limp (0) | carry on": {
+   "robots": 6,
+   "trials": 288,
+   "up": 40,
+   "robots_never_fell": 0,
+   "worst_robot": 0.083,
+   "best_robot": 0.208,
+   "by_robot": {
+    "1": "4/48",
+    "2": "6/48",
+    "3": "4/48",
+    "4": "6/48",
+    "5": "10/48",
+    "6": "10/48"
+   },
+   "by_joint": {
+    "hip_yaw, carrying leg": "13/24",
+    "hip_yaw, lifted leg": "17/24",
+    "hip_roll, carrying leg": "0/24",
+    "hip_roll, lifted leg": "0/24",
+    "hip_pitch, carrying leg": "0/24",
+    "hip_pitch, lifted leg": "0/24",
+    "knee, carrying leg": "0/24",
+    "knee, lifted leg": "0/24",
+    "ankle_pitch, carrying leg": "0/24",
+    "ankle_pitch, lifted leg": "0/24",
+    "ankle_roll, carrying leg": "10/24",
+    "ankle_roll, lifted leg": "0/24"
+   },
+   "by_phase": {
+    "weight shifting": "9/72",
+    "foot rising": "9/72",
+    "foot at the top": "11/72",
+    "foot coming down": "11/72"
+   }
+  },
+  "go limp (0) | undo or finish, whichever is nearer": {
+   "robots": 6,
+   "trials": 288,
+   "up": 111,
+   "robots_never_fell": 0,
+   "worst_robot": 0.375,
+   "best_robot": 0.417,
+   "by_robot": {
+    "1": "20/48",
+    "2": "18/48",
+    "3": "18/48",
+    "4": "18/48",
+    "5": "19/48",
+    "6": "18/48"
+   },
+   "by_joint": {
+    "hip_yaw, carrying leg": "24/24",
+    "hip_yaw, lifted leg": "24/24",
+    "hip_roll, carrying leg": "0/24",
+    "hip_roll, lifted leg": "0/24",
+    "hip_pitch, carrying leg": "4/24",
+    "hip_pitch, lifted leg": "0/24",
+    "knee, carrying leg": "0/24",
+    "knee, lifted leg": "0/24",
+    "ankle_pitch, carrying leg": "5/24",
+    "ankle_pitch, lifted leg": "9/24",
+    "ankle_roll, carrying leg": "21/24",
+    "ankle_roll, lifted leg": "24/24"
+   },
+   "by_phase": {
+    "weight shifting": "29/72",
+    "foot rising": "26/72",
+    "foot at the top": "24/72",
+    "foot coming down": "32/72"
+   }
+  }
+ }
+}

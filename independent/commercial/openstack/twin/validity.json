@@ -1,0 +1,8539 @@
+{
+ "label": "level 1: vendor code executed on our simulated motor. level 2: our simulation. No hardware, no measurements",
+ "limits": {
+  "angle_mrad": 1.0,
+  "peak": 0.1,
+  "impulse": 0.05,
+  "fault_time": 0.2
+ },
+ "command": "bin/light python3 -B -m independent.commercial.openstack.twin.study save STREAM UNITS [name ...], then steps, unknown",
+ "model": "e28c26759c53feed608f5909287c05e7188a188eea68d541bee42b6e2726aca4",
+ "confirmation": {
+  "swing": {
+   "why": "slow swing, 0.3 rad",
+   "group": "motion",
+   "held_out": false,
+   "units": [
+    {
+     "angle_mrad": 0.1321,
+     "angle_max_mrad": 0.3015,
+     "torque_nm": 0.01061,
+     "peak1_nm": 2.16,
+     "peak": 0.01167,
+     "mean_nm": 7.358e-05,
+     "iq_a": 0.05215,
+     "iq1_rms_a": 4.369,
+     "warned": {
+      "at_ceiling": 0.01065,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      21.43,
+      0.004172
+     ],
+     "ripple2": [
+      21.43,
+      0.004284
+     ],
+     "passed": true,
+     "unit": 0,
+     "level1_s": 1.069,
+     "level2_s": 0.006383
+    },
+    {
+     "angle_mrad": 0.1445,
+     "angle_max_mrad": 0.3787,
+     "torque_nm": 0.009567,
+     "peak1_nm": 1.777,
+     "peak": 0.02176,
+     "mean_nm": 1.08e-05,
+     "iq_a": 0.05066,
+     "iq1_rms_a": 4.801,
+     "warned": {
+      "at_ceiling": 0.005039,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      21.43,
+      0.006119
+     ],
+     "ripple2": [
+      21.43,
+      0.005832
+     ],
+     "passed": true,
+     "unit": 1,
+     "level1_s": 1.057,
+     "level2_s": 0.005531
+    },
+    {
+     "angle_mrad": 0.1514,
+     "angle_max_mrad": 0.4923,
+     "torque_nm": 0.02403,
+     "peak1_nm": 2.42,
+     "peak": 0.01609,
+     "mean_nm": 0.000249,
+     "iq_a": 0.1024,
+     "iq1_rms_a": 4.195,
+     "warned": {
+      "at_ceiling": 0.01093,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      21.43,
+      0.002726
+     ],
+     "ripple2": [
+      21.43,
+      0.002715
+     ],
+     "passed": true,
+     "unit": 2,
+     "level1_s": 1.077,
+     "level2_s": 0.005498
+    },
+    {
+     "angle_mrad": 0.1303,
+     "angle_max_mrad": 0.2815,
+     "torque_nm": 0.00855,
+     "peak1_nm": 1.89,
+     "peak": 0.01436,
+     "mean_nm": 5.684e-05,
+     "iq_a": 0.04691,
+     "iq1_rms_a": 4.447,
+     "warned": {
+      "at_ceiling": 0.006037,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      21.43,
+      0.00483
+     ],
+     "ripple2": [
+      21.43,
+      0.004692
+     ],
+     "passed": true,
+     "unit": 3,
+     "level1_s": 1.055,
+     "level2_s": 0.005506
+    }
+   ]
+  },
+  "fast_swing": {
+   "why": "3 Hz swing",
+   "group": "motion",
+   "held_out": false,
+   "units": [
+    {
+     "angle_mrad": 0.4371,
+     "angle_max_mrad": 1.545,
+     "torque_nm": 0.1484,
+     "peak1_nm": 9.317,
+     "peak": 0.003923,
+     "mean_nm": 0.001236,
+     "iq_a": 0.5704,
+     "iq1_rms_a": 12.91,
+     "warned": {
+      "at_ceiling": 0.1897,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      24.99,
+      0.0339
+     ],
+     "ripple2": [
+      20.0,
+      0.04104
+     ],
+     "passed": true,
+     "unit": 0,
+     "level1_s": 1.045,
+     "level2_s": 0.006431
+    },
+    {
+     "angle_mrad": 1.007,
+     "angle_max_mrad": 3.343,
+     "torque_nm": 0.2842,
+     "peak1_nm": 9.006,
+     "peak": 0.01646,
+     "mean_nm": 0.002338,
+     "iq_a": 1.301,
+     "iq1_rms_a": 13.09,
+     "warned": {
+      "at_ceiling": 0.1897,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      24.99,
+      0.04057
+     ],
+     "ripple2": [
+      20.0,
+      0.0505
+     ],
+     "passed": false,
+     "unit": 1,
+     "level1_s": 1.048,
+     "level2_s": 0.005837
+    },
+    {
+     "angle_mrad": 0.414,
+     "angle_max_mrad": 1.486,
+     "torque_nm": 0.1589,
+     "peak1_nm": 9.279,
+     "peak": 0.006951,
+     "mean_nm": 0.0007757,
+     "iq_a": 0.6162,
+     "iq1_rms_a": 12.82,
+     "warned": {
+      "at_ceiling": 0.1881,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      24.99,
+      0.0275
+     ],
+     "ripple2": [
+      20.0,
+      0.03372
+     ],
+     "passed": true,
+     "unit": 2,
+     "level1_s": 1.066,
+     "level2_s": 0.005861
+    },
+    {
+     "angle_mrad": 0.8712,
+     "angle_max_mrad": 3.001,
+     "torque_nm": 0.2649,
+     "peak1_nm": 9.376,
+     "peak": 0.008784,
+     "mean_nm": 0.002308,
+     "iq_a": 1.108,
+     "iq1_rms_a": 13.0,
+     "warned": {
+      "at_ceiling": 0.1916,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      24.99,
+      0.04078
+     ],
+     "ripple2": [
+      20.0,
+      0.05053
+     ],
+     "passed": true,
+     "unit": 3,
+     "level1_s": 1.155,
+     "level2_s": 0.005776
+    }
+   ]
+  },
+  "saturated_swing": {
+   "why": "the same with only 4 N.m allowed: the target runs away from the arm",
+   "group": "motion",
+   "held_out": false,
+   "units": [
+    {
+     "angle_mrad": 7.743,
+     "angle_max_mrad": 22.97,
+     "torque_nm": 0.9607,
+     "peak1_nm": 9.778,
+     "peak": 0.003095,
+     "mean_nm": 0.001238,
+     "iq_a": 4.239,
+     "iq1_rms_a": 12.5,
+     "warned": {
+      "at_ceiling": 0.6527,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      29.99,
+      0.03911
+     ],
+     "ripple2": [
+      20.0,
+      0.06581
+     ],
+     "passed": false,
+     "unit": 0,
+     "level1_s": 1.176,
+     "level2_s": 0.0055
+    },
+    {
+     "angle_mrad": 2.839,
+     "angle_max_mrad": 8.229,
+     "torque_nm": 0.5796,
+     "peak1_nm": 10.83,
+     "peak": 0.008372,
+     "mean_nm": 0.009137,
+     "iq_a": 2.363,
+     "iq1_rms_a": 13.92,
+     "warned": {
+      "at_ceiling": 0.7776,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      34.98,
+      0.08002
+     ],
+     "ripple2": [
+      20.0,
+      0.1419
+     ],
+     "passed": false,
+     "unit": 1,
+     "level1_s": 1.161,
+     "level2_s": 0.005491
+    },
+    {
+     "angle_mrad": 4.226,
+     "angle_max_mrad": 14.59,
+     "torque_nm": 0.7814,
+     "peak1_nm": 9.483,
+     "peak": 0.0009792,
+     "mean_nm": 0.0002348,
+     "iq_a": 2.915,
+     "iq1_rms_a": 13.22,
+     "warned": {
+      "at_ceiling": 0.6636,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      24.99,
+      0.1013
+     ],
+     "ripple2": [
+      20.0,
+      0.1769
+     ],
+     "passed": false,
+     "unit": 2,
+     "level1_s": 1.216,
+     "level2_s": 0.005507
+    },
+    {
+     "angle_mrad": 5.207,
+     "angle_max_mrad": 13.2,
+     "torque_nm": 0.7783,
+     "peak1_nm": 11.04,
+     "peak": 0.001642,
+     "mean_nm": 0.001434,
+     "iq_a": 3.188,
+     "iq1_rms_a": 13.03,
+     "warned": {
+      "at_ceiling": 0.6578,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      29.99,
+      0.08447
+     ],
+     "ripple2": [
+      20.0,
+      0.08645
+     ],
+     "passed": false,
+     "unit": 3,
+     "level1_s": 1.177,
+     "level2_s": 0.005714
+    }
+   ]
+  },
+  "free_start": {
+   "why": "slow swing, arm free to fall while the drive switches on",
+   "group": "motion",
+   "held_out": false,
+   "units": [
+    {
+     "angle_mrad": 0.5851,
+     "angle_max_mrad": 3.256,
+     "torque_nm": 0.2234,
+     "peak1_nm": 3.432,
+     "peak": 0.02251,
+     "mean_nm": 0.00986,
+     "iq_a": 1.037,
+     "iq1_rms_a": 4.876,
+     "warned": {
+      "at_ceiling": 0.0579,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      21.43,
+      0.004128
+     ],
+     "ripple2": [
+      21.43,
+      0.004293
+     ],
+     "passed": true,
+     "unit": 0,
+     "level1_s": 1.116,
+     "level2_s": 0.005676
+    },
+    {
+     "angle_mrad": 0.18,
+     "angle_max_mrad": 0.6922,
+     "torque_nm": 0.04822,
+     "peak1_nm": 3.174,
+     "peak": 0.01257,
+     "mean_nm": 0.001456,
+     "iq_a": 0.2445,
+     "iq1_rms_a": 5.123,
+     "warned": {
+      "at_ceiling": 0.0443,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      21.43,
+      0.006114
+     ],
+     "ripple2": [
+      21.43,
+      0.005837
+     ],
+     "passed": true,
+     "unit": 1,
+     "level1_s": 1.139,
+     "level2_s": 0.005717
+    },
+    {
+     "angle_mrad": 0.4314,
+     "angle_max_mrad": 2.835,
+     "torque_nm": 0.1814,
+     "peak1_nm": 3.713,
+     "peak": 0.0315,
+     "mean_nm": 0.007388,
+     "iq_a": 0.7585,
+     "iq1_rms_a": 4.999,
+     "warned": {
+      "at_ceiling": 0.06902,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      21.43,
+      0.002778
+     ],
+     "ripple2": [
+      21.43,
+      0.002704
+     ],
+     "passed": true,
+     "unit": 2,
+     "level1_s": 1.173,
+     "level2_s": 0.005669
+    },
+    {
+     "angle_mrad": 0.441,
+     "angle_max_mrad": 2.506,
+     "torque_nm": 0.1729,
+     "peak1_nm": 3.43,
+     "peak": 0.002536,
+     "mean_nm": 0.006506,
+     "iq_a": 0.8874,
+     "iq1_rms_a": 4.93,
+     "warned": {
+      "at_ceiling": 0.05343,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      21.43,
+      0.004813
+     ],
+     "ripple2": [
+      21.43,
+      0.004693
+     ],
+     "passed": true,
+     "unit": 3,
+     "level1_s": 1.137,
+     "level2_s": 0.005589
+    }
+   ]
+  },
+  "creep": {
+   "why": "10 mrad back and forth inside the friction band",
+   "group": "motion",
+   "held_out": false,
+   "units": [
+    {
+     "angle_mrad": 0.09845,
+     "angle_max_mrad": 0.1345,
+     "torque_nm": 0.007806,
+     "peak1_nm": 1.268,
+     "peak": 0.006636,
+     "mean_nm": 8.808e-05,
+     "iq_a": 0.0707,
+     "iq1_rms_a": 4.349,
+     "warned": {
+      "at_ceiling": 0.0,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      134.3,
+      0.001049
+     ],
+     "ripple2": [
+      132.9,
+      0.0009663
+     ],
+     "passed": true,
+     "unit": 0,
+     "level1_s": 1.175,
+     "level2_s": 0.005476
+    },
+    {
+     "angle_mrad": 0.2863,
+     "angle_max_mrad": 0.4225,
+     "torque_nm": 0.01153,
+     "peak1_nm": 1.458,
+     "peak": 0.006396,
+     "mean_nm": 0.0002096,
+     "iq_a": 0.1032,
+     "iq1_rms_a": 4.684,
+     "warned": {
+      "at_ceiling": 0.0,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      211.4,
+      0.001084
+     ],
+     "ripple2": [
+      227.1,
+      0.001097
+     ],
+     "passed": true,
+     "unit": 1,
+     "level1_s": 1.127,
+     "level2_s": 0.005503
+    },
+    {
+     "angle_mrad": 0.2044,
+     "angle_max_mrad": 0.2582,
+     "torque_nm": 0.009381,
+     "peak1_nm": 1.164,
+     "peak": 0.02072,
+     "mean_nm": 0.000206,
+     "iq_a": 0.06859,
+     "iq1_rms_a": 4.189,
+     "warned": {
+      "at_ceiling": 0.0,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      194.3,
+      0.0009857
+     ],
+     "ripple2": [
+      232.9,
+      0.0009434
+     ],
+     "passed": true,
+     "unit": 2,
+     "level1_s": 1.097,
+     "level2_s": 0.005592
+    },
+    {
+     "angle_mrad": 0.1122,
+     "angle_max_mrad": 0.2043,
+     "torque_nm": 0.01038,
+     "peak1_nm": 1.366,
+     "peak": 0.0009332,
+     "mean_nm": 0.0001014,
+     "iq_a": 0.09501,
+     "iq1_rms_a": 4.429,
+     "warned": {
+      "at_ceiling": 0.0,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      121.4,
+      0.001058
+     ],
+     "ripple2": [
+      157.1,
+      0.000979
+     ],
+     "passed": true,
+     "unit": 3,
+     "level1_s": 1.102,
+     "level2_s": 0.005544
+    }
+   ]
+  },
+  "small_steps": {
+   "why": "20 mrad steps",
+   "group": "motion",
+   "held_out": false,
+   "units": [
+    {
+     "angle_mrad": 0.08474,
+     "angle_max_mrad": 0.138,
+     "torque_nm": 0.01212,
+     "peak1_nm": 5.58,
+     "peak": 0.0009943,
+     "mean_nm": 0.0002711,
+     "iq_a": 0.06725,
+     "iq1_rms_a": 6.3,
+     "warned": {
+      "at_ceiling": 0.06804,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      24.99,
+      0.06767
+     ],
+     "ripple2": [
+      20.0,
+      0.08849
+     ],
+     "passed": true,
+     "unit": 0,
+     "level1_s": 1.142,
+     "level2_s": 0.006272
+    },
+    {
+     "angle_mrad": 0.2716,
+     "angle_max_mrad": 0.4365,
+     "torque_nm": 0.01686,
+     "peak1_nm": 4.253,
+     "peak": 0.003952,
+     "mean_nm": 0.0003517,
+     "iq_a": 0.1197,
+     "iq1_rms_a": 6.005,
+     "warned": {
+      "at_ceiling": 0.06215,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      29.99,
+      0.05975
+     ],
+     "ripple2": [
+      20.0,
+      0.06922
+     ],
+     "passed": true,
+     "unit": 1,
+     "level1_s": 1.124,
+     "level2_s": 0.005437
+    },
+    {
+     "angle_mrad": 0.2096,
+     "angle_max_mrad": 0.2529,
+     "torque_nm": 0.01964,
+     "peak1_nm": 6.494,
+     "peak": 0.002884,
+     "mean_nm": 0.0004171,
+     "iq_a": 0.09785,
+     "iq1_rms_a": 6.615,
+     "warned": {
+      "at_ceiling": 0.07085,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      24.99,
+      0.08139
+     ],
+     "ripple2": [
+      20.0,
+      0.1042
+     ],
+     "passed": true,
+     "unit": 2,
+     "level1_s": 1.089,
+     "level2_s": 0.00551
+    },
+    {
+     "angle_mrad": 0.1218,
+     "angle_max_mrad": 0.2011,
+     "torque_nm": 0.01321,
+     "peak1_nm": 4.726,
+     "peak": 0.0002154,
+     "mean_nm": 3.409e-05,
+     "iq_a": 0.0834,
+     "iq1_rms_a": 6.148,
+     "warned": {
+      "at_ceiling": 0.06396,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      29.99,
+      0.06908
+     ],
+     "ripple2": [
+      20.0,
+      0.08138
+     ],
+     "passed": true,
+     "unit": 3,
+     "level1_s": 1.068,
+     "level2_s": 0.005492
+    }
+   ]
+  },
+  "reach": {
+   "why": "0.9 rad in 0.3 s",
+   "group": "motion",
+   "held_out": false,
+   "units": [
+    {
+     "angle_mrad": 0.175,
+     "angle_max_mrad": 0.3386,
+     "torque_nm": 0.03471,
+     "peak1_nm": 2.292,
+     "peak": 0.003648,
+     "mean_nm": 0.0003518,
+     "iq_a": 0.145,
+     "iq1_rms_a": 6.03,
+     "warned": {
+      "at_ceiling": 0.0,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      29.99,
+      0.01107
+     ],
+     "ripple2": [
+      30.0,
+      0.01163
+     ],
+     "passed": true,
+     "unit": 0,
+     "level1_s": 1.084,
+     "level2_s": 0.005633
+    },
+    {
+     "angle_mrad": 0.2588,
+     "angle_max_mrad": 0.5797,
+     "torque_nm": 0.08841,
+     "peak1_nm": 2.41,
+     "peak": 0.0004149,
+     "mean_nm": 0.0005162,
+     "iq_a": 0.2609,
+     "iq1_rms_a": 6.683,
+     "warned": {
+      "at_ceiling": 0.0,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      29.99,
+      0.01309
+     ],
+     "ripple2": [
+      30.0,
+      0.01259
+     ],
+     "passed": true,
+     "unit": 1,
+     "level1_s": 1.155,
+     "level2_s": 0.005715
+    },
+    {
+     "angle_mrad": 0.1582,
+     "angle_max_mrad": 0.4671,
+     "torque_nm": 0.044,
+     "peak1_nm": 2.294,
+     "peak": 0.0102,
+     "mean_nm": 0.0004151,
+     "iq_a": 0.1752,
+     "iq1_rms_a": 5.663,
+     "warned": {
+      "at_ceiling": 0.0,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      29.99,
+      0.008995
+     ],
+     "ripple2": [
+      30.0,
+      0.009192
+     ],
+     "passed": true,
+     "unit": 2,
+     "level1_s": 1.035,
+     "level2_s": 0.005536
+    },
+    {
+     "angle_mrad": 0.2237,
+     "angle_max_mrad": 0.6828,
+     "torque_nm": 0.08601,
+     "peak1_nm": 2.315,
+     "peak": 0.003954,
+     "mean_nm": 0.0001447,
+     "iq_a": 0.2668,
+     "iq1_rms_a": 6.204,
+     "warned": {
+      "at_ceiling": 0.0,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      29.99,
+      0.01245
+     ],
+     "ripple2": [
+      30.0,
+      0.01523
+     ],
+     "passed": true,
+     "unit": 3,
+     "level1_s": 0.9542,
+     "level2_s": 0.005585
+    }
+   ]
+  },
+  "sprint": {
+   "why": "1.2 rad in 0.12 s: beyond the motor, voltage and torque limits reached",
+   "group": "motion",
+   "held_out": false,
+   "units": [
+    {
+     "angle_mrad": 4.234,
+     "angle_max_mrad": 10.52,
+     "torque_nm": 0.3588,
+     "peak1_nm": 10.97,
+     "peak": 0.007787,
+     "mean_nm": 0.009604,
+     "iq_a": 1.067,
+     "iq1_rms_a": 27.29,
+     "warned": {
+      "at_ceiling": 0.8237,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      24.99,
+      0.1769
+     ],
+     "ripple2": [
+      20.0,
+      0.2122
+     ],
+     "passed": false,
+     "unit": 0,
+     "level1_s": 1.051,
+     "level2_s": 0.005796
+    },
+    {
+     "angle_mrad": 0.9395,
+     "angle_max_mrad": 1.972,
+     "torque_nm": 0.1441,
+     "peak1_nm": 15.03,
+     "peak": 0.002672,
+     "mean_nm": 0.003116,
+     "iq_a": 0.313,
+     "iq1_rms_a": 27.18,
+     "warned": {
+      "at_ceiling": 0.8145,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      24.99,
+      0.2051
+     ],
+     "ripple2": [
+      20.0,
+      0.257
+     ],
+     "passed": true,
+     "unit": 1,
+     "level1_s": 1.073,
+     "level2_s": 0.00584
+    },
+    {
+     "angle_mrad": 2.103,
+     "angle_max_mrad": 4.614,
+     "torque_nm": 0.1615,
+     "peak1_nm": 9.593,
+     "peak": 0.00199,
+     "mean_nm": 0.003426,
+     "iq_a": 0.5966,
+     "iq1_rms_a": 27.22,
+     "warned": {
+      "at_ceiling": 0.8242,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      24.99,
+      0.143
+     ],
+     "ripple2": [
+      20.0,
+      0.1745
+     ],
+     "passed": false,
+     "unit": 2,
+     "level1_s": 1.138,
+     "level2_s": 0.00582
+    },
+    {
+     "angle_mrad": 2.084,
+     "angle_max_mrad": 5.871,
+     "torque_nm": 0.2545,
+     "peak1_nm": 12.92,
+     "peak": 0.001191,
+     "mean_nm": 0.009494,
+     "iq_a": 0.7478,
+     "iq1_rms_a": 27.12,
+     "warned": {
+      "at_ceiling": 0.8176,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      24.99,
+      0.185
+     ],
+     "ripple2": [
+      20.0,
+      0.2265
+     ],
+     "passed": false,
+     "unit": 3,
+     "level1_s": 1.169,
+     "level2_s": 0.005786
+    }
+   ]
+  },
+  "no_friction": {
+   "why": "swing on a friction-free cable gear",
+   "group": "motion",
+   "held_out": false,
+   "units": [
+    {
+     "angle_mrad": 0.1325,
+     "angle_max_mrad": 0.3028,
+     "torque_nm": 0.01298,
+     "peak1_nm": 2.494,
+     "peak": 4.464e-05,
+     "mean_nm": 0.0005119,
+     "iq_a": 0.06523,
+     "iq1_rms_a": 4.063,
+     "warned": {
+      "at_ceiling": 0.01435,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      498.5,
+      0.001247
+     ],
+     "ripple2": [
+      498.6,
+      0.0009797
+     ],
+     "passed": true,
+     "unit": 0,
+     "level1_s": 1.173,
+     "level2_s": 0.005678
+    },
+    {
+     "angle_mrad": 0.155,
+     "angle_max_mrad": 0.5737,
+     "torque_nm": 0.01988,
+     "peak1_nm": 2.377,
+     "peak": 0.03417,
+     "mean_nm": 0.0008894,
+     "iq_a": 0.09584,
+     "iq1_rms_a": 4.064,
+     "warned": {
+      "at_ceiling": 0.01388,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      111.4,
+      0.00185
+     ],
+     "ripple2": [
+      111.4,
+      0.001602
+     ],
+     "passed": true,
+     "unit": 1,
+     "level1_s": 1.145,
+     "level2_s": 0.005515
+    },
+    {
+     "angle_mrad": 0.1446,
+     "angle_max_mrad": 0.3366,
+     "torque_nm": 0.01612,
+     "peak1_nm": 2.531,
+     "peak": 0.01868,
+     "mean_nm": 0.0005363,
+     "iq_a": 0.07725,
+     "iq1_rms_a": 4.063,
+     "warned": {
+      "at_ceiling": 0.01483,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      498.5,
+      0.001087
+     ],
+     "ripple2": [
+      498.6,
+      0.0009957
+     ],
+     "passed": true,
+     "unit": 2,
+     "level1_s": 1.108,
+     "level2_s": 0.005664
+    },
+    {
+     "angle_mrad": 0.1354,
+     "angle_max_mrad": 0.3402,
+     "torque_nm": 0.01431,
+     "peak1_nm": 2.45,
+     "peak": 0.01885,
+     "mean_nm": 0.0006359,
+     "iq_a": 0.06961,
+     "iq1_rms_a": 4.064,
+     "warned": {
+      "at_ceiling": 0.01397,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      111.4,
+      0.001454
+     ],
+     "ripple2": [
+      111.4,
+      0.001346
+     ],
+     "passed": true,
+     "unit": 3,
+     "level1_s": 1.147,
+     "level2_s": 0.005623
+    }
+   ]
+  },
+  "stiff_gear": {
+   "why": "reach, gear 13 times stiffer",
+   "group": "motion",
+   "held_out": false,
+   "units": [
+    {
+     "angle_mrad": 0.1675,
+     "angle_max_mrad": 0.301,
+     "torque_nm": 0.3,
+     "peak1_nm": 3.531,
+     "peak": 0.007579,
+     "mean_nm": 3.53e-05,
+     "iq_a": 0.1245,
+     "iq1_rms_a": 6.049,
+     "warned": {
+      "at_ceiling": 0.0,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      39.98,
+      0.006782
+     ],
+     "ripple2": [
+      45.0,
+      0.006946
+     ],
+     "passed": true,
+     "unit": 0,
+     "level1_s": 1.011,
+     "level2_s": 0.006245
+    },
+    {
+     "angle_mrad": 0.1999,
+     "angle_max_mrad": 0.435,
+     "torque_nm": 0.3876,
+     "peak1_nm": 4.678,
+     "peak": 0.005445,
+     "mean_nm": 8.546e-05,
+     "iq_a": 0.2179,
+     "iq1_rms_a": 6.785,
+     "warned": {
+      "at_ceiling": 0.0,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      39.98,
+      0.01527
+     ],
+     "ripple2": [
+      35.0,
+      0.01635
+     ],
+     "passed": true,
+     "unit": 1,
+     "level1_s": 1.193,
+     "level2_s": 0.005405
+    },
+    {
+     "angle_mrad": 0.1464,
+     "angle_max_mrad": 0.3734,
+     "torque_nm": 0.2564,
+     "peak1_nm": 3.011,
+     "peak": 0.004874,
+     "mean_nm": 0.0001301,
+     "iq_a": 0.1181,
+     "iq1_rms_a": 5.665,
+     "warned": {
+      "at_ceiling": 0.0,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      39.98,
+      0.005782
+     ],
+     "ripple2": [
+      35.0,
+      0.005787
+     ],
+     "passed": true,
+     "unit": 2,
+     "level1_s": 1.075,
+     "level2_s": 0.005548
+    },
+    {
+     "angle_mrad": 0.2057,
+     "angle_max_mrad": 0.9443,
+     "torque_nm": 0.5545,
+     "peak1_nm": 4.728,
+     "peak": 0.01742,
+     "mean_nm": 0.0001203,
+     "iq_a": 0.3215,
+     "iq1_rms_a": 6.278,
+     "warned": {
+      "at_ceiling": 0.0,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      24.99,
+      0.0166
+     ],
+     "ripple2": [
+      25.0,
+      0.01663
+     ],
+     "passed": true,
+     "unit": 3,
+     "level1_s": 1.039,
+     "level2_s": 0.00563
+    }
+   ]
+  },
+  "top_speed": {
+   "why": "light link told to go faster than the motor can",
+   "group": "motion",
+   "held_out": false,
+   "units": [
+    {
+     "angle_mrad": 24.32,
+     "angle_max_mrad": 59.83,
+     "torque_nm": 0.1777,
+     "peak1_nm": 3.324,
+     "peak": 0.001754,
+     "mean_nm": 0.002087,
+     "iq_a": 0.8058,
+     "iq1_rms_a": 8.796,
+     "warned": {
+      "at_ceiling": 0.9193,
+      "out_of_voltage": 0.4573,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      104.0,
+      0.01571
+     ],
+     "ripple2": [
+      20.0,
+      0.001468
+     ],
+     "passed": false,
+     "unit": 0,
+     "level1_s": 1.282,
+     "level2_s": 0.005822
+    },
+    {
+     "angle_mrad": 14.04,
+     "angle_max_mrad": 33.84,
+     "torque_nm": 0.3353,
+     "peak1_nm": 2.898,
+     "peak": 0.00455,
+     "mean_nm": 0.002149,
+     "iq_a": 1.623,
+     "iq1_rms_a": 8.771,
+     "warned": {
+      "at_ceiling": 0.9005,
+      "out_of_voltage": 0.459,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      104.0,
+      0.01301
+     ],
+     "ripple2": [
+      20.0,
+      0.001617
+     ],
+     "passed": false,
+     "unit": 1,
+     "level1_s": 1.28,
+     "level2_s": 0.005804
+    },
+    {
+     "angle_mrad": 21.36,
+     "angle_max_mrad": 53.66,
+     "torque_nm": 0.1647,
+     "peak1_nm": 3.621,
+     "peak": 0.002162,
+     "mean_nm": 0.001492,
+     "iq_a": 0.7974,
+     "iq1_rms_a": 8.81,
+     "warned": {
+      "at_ceiling": 0.8719,
+      "out_of_voltage": 0.4614,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      104.0,
+      0.01619
+     ],
+     "ripple2": [
+      20.0,
+      0.002155
+     ],
+     "passed": false,
+     "unit": 2,
+     "level1_s": 1.284,
+     "level2_s": 0.005831
+    },
+    {
+     "angle_mrad": 20.14,
+     "angle_max_mrad": 49.65,
+     "torque_nm": 0.3059,
+     "peak1_nm": 3.059,
+     "peak": 0.01604,
+     "mean_nm": 0.002276,
+     "iq_a": 1.555,
+     "iq1_rms_a": 8.789,
+     "warned": {
+      "at_ceiling": 0.9086,
+      "out_of_voltage": 0.4611,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      104.0,
+      0.01433
+     ],
+     "ripple2": [
+      20.0,
+      0.001541
+     ],
+     "passed": false,
+     "unit": 3,
+     "level1_s": 1.248,
+     "level2_s": 0.005785
+    }
+   ]
+  },
+  "soft_gear": {
+   "why": "reach, printed-gear stiffness",
+   "group": "motion",
+   "held_out": false,
+   "units": [
+    {
+     "angle_mrad": 0.2105,
+     "angle_max_mrad": 0.5046,
+     "torque_nm": 0.01967,
+     "peak1_nm": 3.002,
+     "peak": 0.004577,
+     "mean_nm": 9.49e-05,
+     "iq_a": 0.1075,
+     "iq1_rms_a": 6.359,
+     "warned": {
+      "at_ceiling": 0.02854,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      24.99,
+      0.002514
+     ],
+     "ripple2": [
+      20.0,
+      0.005041
+     ],
+     "passed": true,
+     "unit": 0,
+     "level1_s": 1.092,
+     "level2_s": 0.006272
+    },
+    {
+     "angle_mrad": 0.3934,
+     "angle_max_mrad": 0.7833,
+     "torque_nm": 0.02965,
+     "peak1_nm": 2.986,
+     "peak": 0.000825,
+     "mean_nm": 0.0009585,
+     "iq_a": 0.1778,
+     "iq1_rms_a": 7.059,
+     "warned": {
+      "at_ceiling": 0.09947,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      29.99,
+      0.002472
+     ],
+     "ripple2": [
+      20.0,
+      0.003029
+     ],
+     "passed": true,
+     "unit": 1,
+     "level1_s": 1.132,
+     "level2_s": 0.005568
+    },
+    {
+     "angle_mrad": 0.2598,
+     "angle_max_mrad": 0.7757,
+     "torque_nm": 0.03213,
+     "peak1_nm": 2.882,
+     "peak": 0.006141,
+     "mean_nm": 3.262e-05,
+     "iq_a": 0.1652,
+     "iq1_rms_a": 5.923,
+     "warned": {
+      "at_ceiling": 0.0,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      29.99,
+      0.001904
+     ],
+     "ripple2": [
+      20.0,
+      0.00447
+     ],
+     "passed": true,
+     "unit": 2,
+     "level1_s": 0.9831,
+     "level2_s": 0.005653
+    },
+    {
+     "angle_mrad": 0.3832,
+     "angle_max_mrad": 0.8912,
+     "torque_nm": 0.04324,
+     "peak1_nm": 3.067,
+     "peak": 0.00132,
+     "mean_nm": 0.00168,
+     "iq_a": 0.1295,
+     "iq1_rms_a": 6.443,
+     "warned": {
+      "at_ceiling": 0.05191,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      39.98,
+      0.004997
+     ],
+     "ripple2": [
+      20.0,
+      0.007455
+     ],
+     "passed": true,
+     "unit": 3,
+     "level1_s": 0.9253,
+     "level2_s": 0.005598
+    }
+   ]
+  },
+  "big_play": {
+   "why": "reach, three times the play",
+   "group": "motion",
+   "held_out": false,
+   "units": [
+    {
+     "angle_mrad": 0.195,
+     "angle_max_mrad": 0.4905,
+     "torque_nm": 0.06234,
+     "peak1_nm": 2.273,
+     "peak": 0.001067,
+     "mean_nm": 3.129e-05,
+     "iq_a": 0.2449,
+     "iq1_rms_a": 6.107,
+     "warned": {
+      "at_ceiling": 0.0,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      29.99,
+      0.01343
+     ],
+     "ripple2": [
+      30.0,
+      0.01493
+     ],
+     "passed": true,
+     "unit": 0,
+     "level1_s": 0.9713,
+     "level2_s": 0.0056
+    },
+    {
+     "angle_mrad": 0.2749,
+     "angle_max_mrad": 0.7004,
+     "torque_nm": 0.06715,
+     "peak1_nm": 3.177,
+     "peak": 0.007887,
+     "mean_nm": 0.0009051,
+     "iq_a": 0.2916,
+     "iq1_rms_a": 6.921,
+     "warned": {
+      "at_ceiling": 0.00145,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      24.99,
+      0.02881
+     ],
+     "ripple2": [
+      20.0,
+      0.03744
+     ],
+     "passed": true,
+     "unit": 1,
+     "level1_s": 1.085,
+     "level2_s": 0.005691
+    },
+    {
+     "angle_mrad": 0.2329,
+     "angle_max_mrad": 0.7427,
+     "torque_nm": 0.08701,
+     "peak1_nm": 2.281,
+     "peak": 0.006419,
+     "mean_nm": 0.0001415,
+     "iq_a": 0.3253,
+     "iq1_rms_a": 5.723,
+     "warned": {
+      "at_ceiling": 0.0,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      29.99,
+      0.01649
+     ],
+     "ripple2": [
+      30.0,
+      0.02054
+     ],
+     "passed": true,
+     "unit": 2,
+     "level1_s": 1.036,
+     "level2_s": 0.005584
+    },
+    {
+     "angle_mrad": 0.2299,
+     "angle_max_mrad": 0.6039,
+     "torque_nm": 0.06742,
+     "peak1_nm": 2.995,
+     "peak": 0.005679,
+     "mean_nm": 0.0004671,
+     "iq_a": 0.3076,
+     "iq1_rms_a": 6.481,
+     "warned": {
+      "at_ceiling": 0.0,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      24.99,
+      0.02987
+     ],
+     "ripple2": [
+      20.0,
+      0.03732
+     ],
+     "passed": true,
+     "unit": 3,
+     "level1_s": 1.012,
+     "level2_s": 0.005611
+    }
+   ]
+  },
+  "cogging": {
+   "why": "slow swing with 10 mN.m of cogging",
+   "group": "motion",
+   "held_out": false,
+   "units": [
+    {
+     "angle_mrad": 0.1335,
+     "angle_max_mrad": 0.3049,
+     "torque_nm": 0.01559,
+     "peak1_nm": 2.135,
+     "peak": 0.01744,
+     "mean_nm": 0.0002729,
+     "iq_a": 0.07183,
+     "iq1_rms_a": 4.365,
+     "warned": {
+      "at_ceiling": 0.01046,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      111.4,
+      0.01368
+     ],
+     "ripple2": [
+      111.4,
+      0.01354
+     ],
+     "passed": true,
+     "unit": 0,
+     "level1_s": 1.13,
+     "level2_s": 0.005671
+    },
+    {
+     "angle_mrad": 0.1452,
+     "angle_max_mrad": 0.3833,
+     "torque_nm": 0.01909,
+     "peak1_nm": 1.773,
+     "peak": 0.01337,
+     "mean_nm": 3.542e-05,
+     "iq_a": 0.09128,
+     "iq1_rms_a": 4.816,
+     "warned": {
+      "at_ceiling": 0.004658,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      110.0,
+      0.02372
+     ],
+     "ripple2": [
+      110.0,
+      0.02367
+     ],
+     "passed": true,
+     "unit": 1,
+     "level1_s": 1.115,
+     "level2_s": 0.005742
+    },
+    {
+     "angle_mrad": 0.1513,
+     "angle_max_mrad": 0.4802,
+     "torque_nm": 0.02337,
+     "peak1_nm": 2.405,
+     "peak": 0.02337,
+     "mean_nm": 0.0002468,
+     "iq_a": 0.1001,
+     "iq1_rms_a": 4.19,
+     "warned": {
+      "at_ceiling": 0.01008,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      110.0,
+      0.00959
+     ],
+     "ripple2": [
+      110.0,
+      0.009482
+     ],
+     "passed": true,
+     "unit": 2,
+     "level1_s": 1.165,
+     "level2_s": 0.00563
+    },
+    {
+     "angle_mrad": 0.1304,
+     "angle_max_mrad": 0.2787,
+     "torque_nm": 0.01081,
+     "peak1_nm": 1.785,
+     "peak": 0.003441,
+     "mean_nm": 5.521e-05,
+     "iq_a": 0.05515,
+     "iq1_rms_a": 4.452,
+     "warned": {
+      "at_ceiling": 0.005514,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      111.4,
+      0.02016
+     ],
+     "ripple2": [
+      111.4,
+      0.02013
+     ],
+     "passed": true,
+     "unit": 3,
+     "level1_s": 1.112,
+     "level2_s": 0.00543
+    }
+   ]
+  },
+  "heavy_load": {
+   "why": "swing with 6 N.m of gravity",
+   "group": "load",
+   "held_out": false,
+   "units": [
+    {
+     "angle_mrad": 26.8,
+     "angle_max_mrad": 66.11,
+     "torque_nm": 2.098,
+     "peak1_nm": 9.384,
+     "peak": 0.00296,
+     "mean_nm": 0.01317,
+     "iq_a": 9.756,
+     "iq1_rms_a": 29.57,
+     "warned": {
+      "at_ceiling": 0.9451,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      21.43,
+      0.08136
+     ],
+     "ripple2": [
+      21.43,
+      0.07245
+     ],
+     "passed": false,
+     "unit": 0,
+     "level1_s": 1.219,
+     "level2_s": 0.005287
+    },
+    {
+     "angle_mrad": 0.5287,
+     "angle_max_mrad": 0.8723,
+     "torque_nm": 0.04458,
+     "peak1_nm": 7.697,
+     "peak": 0.01488,
+     "mean_nm": 0.000267,
+     "iq_a": 0.2538,
+     "iq1_rms_a": 29.6,
+     "warned": {
+      "at_ceiling": 0.9167,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      21.43,
+      0.002883
+     ],
+     "ripple2": [
+      21.43,
+      0.003055
+     ],
+     "passed": true,
+     "unit": 1,
+     "level1_s": 1.151,
+     "level2_s": 0.005101
+    },
+    {
+     "angle_mrad": 12.21,
+     "angle_max_mrad": 29.52,
+     "torque_nm": 2.039,
+     "peak1_nm": 8.267,
+     "peak": 0.01607,
+     "mean_nm": 0.01959,
+     "iq_a": 9.029,
+     "iq1_rms_a": 28.0,
+     "warned": {
+      "at_ceiling": 0.7709,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      21.43,
+      0.07821
+     ],
+     "ripple2": [
+      21.43,
+      0.06495
+     ],
+     "passed": false,
+     "unit": 2,
+     "level1_s": 1.184,
+     "level2_s": 0.005546
+    },
+    {
+     "angle_mrad": 1.468,
+     "angle_max_mrad": 1.669,
+     "torque_nm": 0.06805,
+     "peak1_nm": 7.895,
+     "peak": 0.00239,
+     "mean_nm": 0.002631,
+     "iq_a": 0.3932,
+     "iq1_rms_a": 29.61,
+     "warned": {
+      "at_ceiling": 0.9269,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      21.43,
+      0.003362
+     ],
+     "ripple2": [
+      21.43,
+      0.003689
+     ],
+     "passed": false,
+     "unit": 3,
+     "level1_s": 1.178,
+     "level2_s": 0.005266
+    }
+   ]
+  },
+  "load_step": {
+   "why": "2.5 N.m pushed on while holding",
+   "group": "load",
+   "held_out": false,
+   "units": [
+    {
+     "angle_mrad": 0.09738,
+     "angle_max_mrad": 0.1334,
+     "torque_nm": 0.01044,
+     "peak1_nm": 4.105,
+     "peak": 9.883e-05,
+     "mean_nm": 0.0002331,
+     "iq_a": 0.07926,
+     "iq1_rms_a": 5.362,
+     "warned": {
+      "at_ceiling": 0.0,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      29.99,
+      0.01297
+     ],
+     "ripple2": [
+      30.0,
+      0.01419
+     ],
+     "passed": true,
+     "unit": 0,
+     "level1_s": 1.133,
+     "level2_s": 0.006268
+    },
+    {
+     "angle_mrad": 0.268,
+     "angle_max_mrad": 0.4365,
+     "torque_nm": 0.01148,
+     "peak1_nm": 4.492,
+     "peak": 0.001328,
+     "mean_nm": 0.0003945,
+     "iq_a": 0.08858,
+     "iq1_rms_a": 5.312,
+     "warned": {
+      "at_ceiling": 0.0,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      29.99,
+      0.01665
+     ],
+     "ripple2": [
+      30.0,
+      0.01834
+     ],
+     "passed": true,
+     "unit": 1,
+     "level1_s": 1.189,
+     "level2_s": 0.005591
+    },
+    {
+     "angle_mrad": 0.1895,
+     "angle_max_mrad": 0.2436,
+     "torque_nm": 0.01327,
+     "peak1_nm": 3.955,
+     "peak": 0.002184,
+     "mean_nm": 0.0003451,
+     "iq_a": 0.07914,
+     "iq1_rms_a": 5.46,
+     "warned": {
+      "at_ceiling": 0.0,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      29.99,
+      0.01389
+     ],
+     "ripple2": [
+      30.0,
+      0.01563
+     ],
+     "passed": true,
+     "unit": 2,
+     "level1_s": 1.1,
+     "level2_s": 0.005453
+    },
+    {
+     "angle_mrad": 0.1198,
+     "angle_max_mrad": 0.1905,
+     "torque_nm": 0.01015,
+     "peak1_nm": 4.509,
+     "peak": 0.0001542,
+     "mean_nm": 0.0001043,
+     "iq_a": 0.08037,
+     "iq1_rms_a": 5.512,
+     "warned": {
+      "at_ceiling": 0.00453,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      29.99,
+      0.01883
+     ],
+     "ripple2": [
+      30.0,
+      0.02136
+     ],
+     "passed": true,
+     "unit": 3,
+     "level1_s": 1.083,
+     "level2_s": 0.005506
+    }
+   ]
+  },
+  "overload": {
+   "why": "push beyond the torque limit: the arm gives way",
+   "group": "load",
+   "held_out": false,
+   "units": [
+    {
+     "angle_mrad": 3.243,
+     "angle_max_mrad": 7.419,
+     "torque_nm": 0.5182,
+     "peak1_nm": 8.151,
+     "peak": 0.0009761,
+     "mean_nm": 0.005621,
+     "iq_a": 1.026,
+     "iq1_rms_a": 10.59,
+     "warned": {
+      "at_ceiling": 0.7041,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      29.99,
+      0.09563
+     ],
+     "ripple2": [
+      20.0,
+      0.1215
+     ],
+     "passed": false,
+     "unit": 0,
+     "level1_s": 1.139,
+     "level2_s": 0.005734
+    },
+    {
+     "angle_mrad": 1.03,
+     "angle_max_mrad": 2.303,
+     "torque_nm": 0.2265,
+     "peak1_nm": 8.807,
+     "peak": 0.004085,
+     "mean_nm": 0.001995,
+     "iq_a": 0.6048,
+     "iq1_rms_a": 10.16,
+     "warned": {
+      "at_ceiling": 0.6257,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      24.99,
+      0.1061
+     ],
+     "ripple2": [
+      25.0,
+      0.1077
+     ],
+     "passed": false,
+     "unit": 1,
+     "level1_s": 1.138,
+     "level2_s": 0.005601
+    },
+    {
+     "angle_mrad": 3.339,
+     "angle_max_mrad": 7.365,
+     "torque_nm": 0.4115,
+     "peak1_nm": 7.633,
+     "peak": 0.002644,
+     "mean_nm": 0.006975,
+     "iq_a": 0.8935,
+     "iq1_rms_a": 10.83,
+     "warned": {
+      "at_ceiling": 0.7063,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      24.99,
+      0.09948
+     ],
+     "ripple2": [
+      20.0,
+      0.1171
+     ],
+     "passed": false,
+     "unit": 2,
+     "level1_s": 1.098,
+     "level2_s": 0.005676
+    },
+    {
+     "angle_mrad": 0.5536,
+     "angle_max_mrad": 1.095,
+     "torque_nm": 0.06222,
+     "peak1_nm": 9.196,
+     "peak": 0.0004444,
+     "mean_nm": 0.0005721,
+     "iq_a": 0.1125,
+     "iq1_rms_a": 10.62,
+     "warned": {
+      "at_ceiling": 0.7025,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      24.99,
+      0.1052
+     ],
+     "ripple2": [
+      20.0,
+      0.1304
+     ],
+     "passed": true,
+     "unit": 3,
+     "level1_s": 1.04,
+     "level2_s": 0.00572
+    }
+   ]
+  },
+  "low_supply": {
+   "why": "reach on a sagging 14 V supply",
+   "group": "load",
+   "held_out": false,
+   "units": [
+    {
+     "angle_mrad": 0.1755,
+     "angle_max_mrad": 0.3454,
+     "torque_nm": 0.03524,
+     "peak1_nm": 2.275,
+     "peak": 0.002347,
+     "mean_nm": 0.0003178,
+     "iq_a": 0.1499,
+     "iq1_rms_a": 6.029,
+     "warned": {
+      "at_ceiling": 0.0,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      29.99,
+      0.01097
+     ],
+     "ripple2": [
+      30.0,
+      0.01155
+     ],
+     "passed": true,
+     "unit": 0,
+     "level1_s": 1.001,
+     "level2_s": 0.005662
+    },
+    {
+     "angle_mrad": 0.2729,
+     "angle_max_mrad": 0.6676,
+     "torque_nm": 0.09788,
+     "peak1_nm": 2.419,
+     "peak": 0.004819,
+     "mean_nm": 0.0006207,
+     "iq_a": 0.2691,
+     "iq1_rms_a": 6.685,
+     "warned": {
+      "at_ceiling": 0.0,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      29.99,
+      0.01401
+     ],
+     "ripple2": [
+      30.0,
+      0.01328
+     ],
+     "passed": true,
+     "unit": 1,
+     "level1_s": 1.064,
+     "level2_s": 0.005702
+    },
+    {
+     "angle_mrad": 0.1532,
+     "angle_max_mrad": 0.4359,
+     "torque_nm": 0.04045,
+     "peak1_nm": 2.277,
+     "peak": 0.008125,
+     "mean_nm": 0.0002205,
+     "iq_a": 0.1689,
+     "iq1_rms_a": 5.664,
+     "warned": {
+      "at_ceiling": 0.0,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      29.99,
+      0.008831
+     ],
+     "ripple2": [
+      30.0,
+      0.009049
+     ],
+     "passed": true,
+     "unit": 2,
+     "level1_s": 1.053,
+     "level2_s": 0.005624
+    },
+    {
+     "angle_mrad": 0.2259,
+     "angle_max_mrad": 0.7079,
+     "torque_nm": 0.08853,
+     "peak1_nm": 2.317,
+     "peak": 0.002773,
+     "mean_nm": 4.803e-05,
+     "iq_a": 0.2715,
+     "iq1_rms_a": 6.206,
+     "warned": {
+      "at_ceiling": 0.0,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      29.99,
+      0.01303
+     ],
+     "ripple2": [
+      30.0,
+      0.01607
+     ],
+     "passed": true,
+     "unit": 3,
+     "level1_s": 1.108,
+     "level2_s": 0.005693
+    }
+   ]
+  },
+  "heavy_joint": {
+   "why": "shoulder-size joint on the x1 board",
+   "group": "board",
+   "held_out": false,
+   "units": [
+    {
+     "angle_mrad": 0.1672,
+     "angle_max_mrad": 0.351,
+     "torque_nm": 0.06378,
+     "peak1_nm": 19.96,
+     "peak": 0.008724,
+     "mean_nm": 0.0005127,
+     "iq_a": 0.1948,
+     "iq1_rms_a": 18.61,
+     "warned": {
+      "at_ceiling": 0.0,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      498.5,
+      0.0123
+     ],
+     "ripple2": [
+      498.6,
+      0.0121
+     ],
+     "passed": true,
+     "unit": 0,
+     "level1_s": 1.024,
+     "level2_s": 0.006773
+    },
+    {
+     "angle_mrad": 0.1855,
+     "angle_max_mrad": 0.3503,
+     "torque_nm": 0.07041,
+     "peak1_nm": 20.15,
+     "peak": 0.001449,
+     "mean_nm": 0.002324,
+     "iq_a": 0.209,
+     "iq1_rms_a": 18.82,
+     "warned": {
+      "at_ceiling": 0.0,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      498.5,
+      0.01204
+     ],
+     "ripple2": [
+      498.6,
+      0.0114
+     ],
+     "passed": true,
+     "unit": 1,
+     "level1_s": 1.015,
+     "level2_s": 0.006744
+    },
+    {
+     "angle_mrad": 0.2047,
+     "angle_max_mrad": 0.433,
+     "torque_nm": 0.07539,
+     "peak1_nm": 19.99,
+     "peak": 0.01106,
+     "mean_nm": 0.003753,
+     "iq_a": 0.2062,
+     "iq1_rms_a": 18.53,
+     "warned": {
+      "at_ceiling": 0.0,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      501.4,
+      0.01302
+     ],
+     "ripple2": [
+      498.6,
+      0.01226
+     ],
+     "passed": true,
+     "unit": 2,
+     "level1_s": 1.027,
+     "level2_s": 0.006616
+    },
+    {
+     "angle_mrad": 0.1719,
+     "angle_max_mrad": 0.3511,
+     "torque_nm": 0.05782,
+     "peak1_nm": 20.16,
+     "peak": 0.009896,
+     "mean_nm": 0.00178,
+     "iq_a": 0.1938,
+     "iq1_rms_a": 18.68,
+     "warned": {
+      "at_ceiling": 0.0,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      498.5,
+      0.01202
+     ],
+     "ripple2": [
+      498.6,
+      0.01145
+     ],
+     "passed": true,
+     "unit": 3,
+     "level1_s": 1.019,
+     "level2_s": 0.006618
+    }
+   ]
+  },
+  "c1_board": {
+   "why": "reach on the c1 board",
+   "group": "board",
+   "held_out": false,
+   "units": [
+    {
+     "angle_mrad": 0.2066,
+     "angle_max_mrad": 0.6394,
+     "torque_nm": 0.07675,
+     "peak1_nm": 2.375,
+     "peak": 0.009356,
+     "mean_nm": 0.0002245,
+     "iq_a": 0.2863,
+     "iq1_rms_a": 6.047,
+     "warned": {
+      "at_ceiling": 0.0,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      29.99,
+      0.01252
+     ],
+     "ripple2": [
+      30.0,
+      0.0129
+     ],
+     "passed": true,
+     "unit": 0,
+     "level1_s": 1.744,
+     "level2_s": 0.01024
+    },
+    {
+     "angle_mrad": 0.2226,
+     "angle_max_mrad": 0.5546,
+     "torque_nm": 0.07933,
+     "peak1_nm": 2.383,
+     "peak": 0.001945,
+     "mean_nm": 0.0001621,
+     "iq_a": 0.3676,
+     "iq1_rms_a": 6.726,
+     "warned": {
+      "at_ceiling": 0.0,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      29.99,
+      0.007372
+     ],
+     "ripple2": [
+      30.0,
+      0.007198
+     ],
+     "passed": true,
+     "unit": 1,
+     "level1_s": 1.732,
+     "level2_s": 0.009481
+    },
+    {
+     "angle_mrad": 0.161,
+     "angle_max_mrad": 0.4773,
+     "torque_nm": 0.08489,
+     "peak1_nm": 2.376,
+     "peak": 0.01297,
+     "mean_nm": 0.0003644,
+     "iq_a": 0.3215,
+     "iq1_rms_a": 5.673,
+     "warned": {
+      "at_ceiling": 0.0,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      29.99,
+      0.009541
+     ],
+     "ripple2": [
+      30.0,
+      0.01005
+     ],
+     "passed": true,
+     "unit": 2,
+     "level1_s": 1.854,
+     "level2_s": 0.009867
+    },
+    {
+     "angle_mrad": 0.1685,
+     "angle_max_mrad": 0.4633,
+     "torque_nm": 0.06895,
+     "peak1_nm": 2.326,
+     "peak": 0.006928,
+     "mean_nm": 4.53e-05,
+     "iq_a": 0.3185,
+     "iq1_rms_a": 6.244,
+     "warned": {
+      "at_ceiling": 0.0,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      29.99,
+      0.00646
+     ],
+     "ripple2": [
+      30.0,
+      0.006652
+     ],
+     "passed": true,
+     "unit": 3,
+     "level1_s": 1.709,
+     "level2_s": 0.009828
+    }
+   ]
+  },
+  "fast_loops": {
+   "why": "reach, current loop 600 Hz, speed filter 600 Hz",
+   "group": "settings",
+   "held_out": false,
+   "units": [
+    {
+     "angle_mrad": 0.1712,
+     "angle_max_mrad": 0.3354,
+     "torque_nm": 0.02625,
+     "peak1_nm": 2.263,
+     "peak": 0.0004613,
+     "mean_nm": 0.0003483,
+     "iq_a": 0.1415,
+     "iq1_rms_a": 6.03,
+     "warned": {
+      "at_ceiling": 0.0,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      29.99,
+      0.01067
+     ],
+     "ripple2": [
+      30.0,
+      0.0112
+     ],
+     "passed": true,
+     "unit": 0,
+     "level1_s": 1.047,
+     "level2_s": 0.005712
+    },
+    {
+     "angle_mrad": 0.3269,
+     "angle_max_mrad": 0.9973,
+     "torque_nm": 0.1296,
+     "peak1_nm": 2.408,
+     "peak": 0.0002776,
+     "mean_nm": 0.001135,
+     "iq_a": 0.2813,
+     "iq1_rms_a": 6.685,
+     "warned": {
+      "at_ceiling": 0.0,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      29.99,
+      0.01596
+     ],
+     "ripple2": [
+      30.0,
+      0.0146
+     ],
+     "passed": true,
+     "unit": 1,
+     "level1_s": 1.127,
+     "level2_s": 0.005724
+    },
+    {
+     "angle_mrad": 0.1536,
+     "angle_max_mrad": 0.4378,
+     "torque_nm": 0.02713,
+     "peak1_nm": 2.26,
+     "peak": 0.004527,
+     "mean_nm": 0.0002051,
+     "iq_a": 0.1499,
+     "iq1_rms_a": 5.662,
+     "warned": {
+      "at_ceiling": 0.0,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      29.99,
+      0.008844
+     ],
+     "ripple2": [
+      30.0,
+      0.009131
+     ],
+     "passed": true,
+     "unit": 2,
+     "level1_s": 1.17,
+     "level2_s": 0.005709
+    },
+    {
+     "angle_mrad": 0.2144,
+     "angle_max_mrad": 0.6604,
+     "torque_nm": 0.07671,
+     "peak1_nm": 2.296,
+     "peak": 0.000534,
+     "mean_nm": 6.978e-05,
+     "iq_a": 0.2338,
+     "iq1_rms_a": 6.206,
+     "warned": {
+      "at_ceiling": 0.0,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      29.99,
+      0.01519
+     ],
+     "ripple2": [
+      30.0,
+      0.01842
+     ],
+     "passed": true,
+     "unit": 3,
+     "level1_s": 1.117,
+     "level2_s": 0.005529
+    }
+   ]
+  },
+  "soft_gains": {
+   "why": "reach with a tenth of the stiffness",
+   "group": "settings",
+   "held_out": false,
+   "units": [
+    {
+     "angle_mrad": 0.208,
+     "angle_max_mrad": 0.5162,
+     "torque_nm": 0.02794,
+     "peak1_nm": 2.512,
+     "peak": 0.005282,
+     "mean_nm": 9.547e-05,
+     "iq_a": 0.05532,
+     "iq1_rms_a": 6.18,
+     "warned": {
+      "at_ceiling": 0.0,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      29.99,
+      0.00246
+     ],
+     "ripple2": [
+      30.0,
+      0.002606
+     ],
+     "passed": true,
+     "unit": 0,
+     "level1_s": 1.162,
+     "level2_s": 0.00569
+    },
+    {
+     "angle_mrad": 0.2584,
+     "angle_max_mrad": 0.4815,
+     "torque_nm": 0.03222,
+     "peak1_nm": 2.589,
+     "peak": 0.0006698,
+     "mean_nm": 3.07e-05,
+     "iq_a": 0.06312,
+     "iq1_rms_a": 6.908,
+     "warned": {
+      "at_ceiling": 0.006795,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      29.99,
+      0.003291
+     ],
+     "ripple2": [
+      30.0,
+      0.003523
+     ],
+     "passed": true,
+     "unit": 1,
+     "level1_s": 1.156,
+     "level2_s": 0.005704
+    },
+    {
+     "angle_mrad": 0.219,
+     "angle_max_mrad": 0.5052,
+     "torque_nm": 0.02053,
+     "peak1_nm": 2.441,
+     "peak": 0.004688,
+     "mean_nm": 9.281e-05,
+     "iq_a": 0.05171,
+     "iq1_rms_a": 5.752,
+     "warned": {
+      "at_ceiling": 0.0,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      24.99,
+      0.002226
+     ],
+     "ripple2": [
+      25.0,
+      0.00241
+     ],
+     "passed": true,
+     "unit": 2,
+     "level1_s": 1.067,
+     "level2_s": 0.00551
+    },
+    {
+     "angle_mrad": 0.1727,
+     "angle_max_mrad": 0.3002,
+     "torque_nm": 0.01022,
+     "peak1_nm": 2.536,
+     "peak": 0.001214,
+     "mean_nm": 1.533e-05,
+     "iq_a": 0.03717,
+     "iq1_rms_a": 6.349,
+     "warned": {
+      "at_ceiling": 0.0,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      24.99,
+      0.00345
+     ],
+     "ripple2": [
+      25.0,
+      0.003752
+     ],
+     "passed": true,
+     "unit": 3,
+     "level1_s": 1.056,
+     "level2_s": 0.005465
+    }
+   ]
+  },
+  "ring": {
+   "why": "damping 0.6 with slow loops, no friction or play: the hidden shaking",
+   "group": "settings",
+   "held_out": false,
+   "units": [
+    {
+     "angle_mrad": 0.1407,
+     "angle_max_mrad": 0.3582,
+     "torque_nm": 0.8733,
+     "peak1_nm": 2.538,
+     "peak": 0.0002631,
+     "mean_nm": 0.0008052,
+     "iq_a": 7.079,
+     "iq1_rms_a": 9.17,
+     "warned": {
+      "at_ceiling": 0.2235,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      154.3,
+      0.2263
+     ],
+     "ripple2": [
+      154.3,
+      0.2271
+     ],
+     "passed": true,
+     "unit": 0,
+     "level1_s": 1.154,
+     "level2_s": 0.00489
+    },
+    {
+     "angle_mrad": 0.1587,
+     "angle_max_mrad": 0.4429,
+     "torque_nm": 0.7173,
+     "peak1_nm": 2.389,
+     "peak": 0.008399,
+     "mean_nm": 0.001572,
+     "iq_a": 7.125,
+     "iq1_rms_a": 9.434,
+     "warned": {
+      "at_ceiling": 0.2214,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      152.8,
+      0.2328
+     ],
+     "ripple2": [
+      152.9,
+      0.2374
+     ],
+     "passed": true,
+     "unit": 1,
+     "level1_s": 1.145,
+     "level2_s": 0.004832
+    },
+    {
+     "angle_mrad": 0.1436,
+     "angle_max_mrad": 0.3133,
+     "torque_nm": 0.5093,
+     "peak1_nm": 2.788,
+     "peak": 0.002687,
+     "mean_nm": 0.0009358,
+     "iq_a": 3.403,
+     "iq1_rms_a": 9.459,
+     "warned": {
+      "at_ceiling": 0.2436,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      157.1,
+      0.2326
+     ],
+     "ripple2": [
+      157.1,
+      0.2345
+     ],
+     "passed": true,
+     "unit": 2,
+     "level1_s": 1.139,
+     "level2_s": 0.004878
+    },
+    {
+     "angle_mrad": 0.1386,
+     "angle_max_mrad": 0.313,
+     "torque_nm": 0.2034,
+     "peak1_nm": 2.435,
+     "peak": 0.008801,
+     "mean_nm": 0.0005534,
+     "iq_a": 1.594,
+     "iq1_rms_a": 9.253,
+     "warned": {
+      "at_ceiling": 0.2212,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      152.8,
+      0.2277
+     ],
+     "ripple2": [
+      152.9,
+      0.2302
+     ],
+     "passed": true,
+     "unit": 3,
+     "level1_s": 1.097,
+     "level2_s": 0.00489
+    }
+   ]
+  },
+  "ring_real_gear": {
+   "why": "the same with real friction and play",
+   "group": "settings",
+   "held_out": false,
+   "units": [
+    {
+     "angle_mrad": 0.1539,
+     "angle_max_mrad": 0.4589,
+     "torque_nm": 0.614,
+     "peak1_nm": 3.258,
+     "peak": 0.001851,
+     "mean_nm": 0.002107,
+     "iq_a": 4.901,
+     "iq1_rms_a": 9.839,
+     "warned": {
+      "at_ceiling": 0.5204,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      120.0,
+      0.2498
+     ],
+     "ripple2": [
+      121.4,
+      0.2502
+     ],
+     "passed": true,
+     "unit": 0,
+     "level1_s": 1.125,
+     "level2_s": 0.005772
+    },
+    {
+     "angle_mrad": 0.1866,
+     "angle_max_mrad": 0.4971,
+     "torque_nm": 1.377,
+     "peak1_nm": 2.746,
+     "peak": 0.008474,
+     "mean_nm": 0.0002743,
+     "iq_a": 15.08,
+     "iq1_rms_a": 10.03,
+     "warned": {
+      "at_ceiling": 0.4593,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      122.8,
+      0.2554
+     ],
+     "ripple2": [
+      124.3,
+      0.259
+     ],
+     "passed": true,
+     "unit": 1,
+     "level1_s": 1.214,
+     "level2_s": 0.005519
+    },
+    {
+     "angle_mrad": 0.1823,
+     "angle_max_mrad": 0.5294,
+     "torque_nm": 0.9263,
+     "peak1_nm": 3.739,
+     "peak": 0.02227,
+     "mean_nm": 0.002099,
+     "iq_a": 7.142,
+     "iq1_rms_a": 10.03,
+     "warned": {
+      "at_ceiling": 0.5457,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      122.8,
+      0.2535
+     ],
+     "ripple2": [
+      122.9,
+      0.2546
+     ],
+     "passed": true,
+     "unit": 2,
+     "level1_s": 1.218,
+     "level2_s": 0.005506
+    },
+    {
+     "angle_mrad": 0.1607,
+     "angle_max_mrad": 0.3689,
+     "torque_nm": 0.5878,
+     "peak1_nm": 2.92,
+     "peak": 0.00491,
+     "mean_nm": 0.001883,
+     "iq_a": 5.276,
+     "iq1_rms_a": 9.834,
+     "warned": {
+      "at_ceiling": 0.4942,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      122.8,
+      0.2494
+     ],
+     "ripple2": [
+      122.9,
+      0.251
+     ],
+     "passed": true,
+     "unit": 3,
+     "level1_s": 1.196,
+     "level2_s": 0.005591
+    }
+   ]
+  },
+  "hot": {
+   "why": "swing at 45 C, winding starting at 110 C, magnet weaker by 0.12 %/K",
+   "group": "temperature",
+   "held_out": false,
+   "units": [
+    {
+     "angle_mrad": 0.1412,
+     "angle_max_mrad": 0.3333,
+     "torque_nm": 0.01711,
+     "peak1_nm": 5.558,
+     "peak": 0.001998,
+     "mean_nm": 0.0001419,
+     "iq_a": 0.08643,
+     "iq1_rms_a": 17.73,
+     "warned": {
+      "at_ceiling": 0.0539,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      110.0,
+      0.001688
+     ],
+     "ripple2": [
+      110.0,
+      0.002165
+     ],
+     "passed": true,
+     "unit": 0,
+     "level1_s": 1.249,
+     "level2_s": 0.005684
+    },
+    {
+     "angle_mrad": 0.2489,
+     "angle_max_mrad": 0.6855,
+     "torque_nm": 0.05034,
+     "peak1_nm": 5.247,
+     "peak": 0.001887,
+     "mean_nm": 0.0004476,
+     "iq_a": 0.2815,
+     "iq1_rms_a": 18.27,
+     "warned": {
+      "at_ceiling": 0.1312,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      108.6,
+      0.002819
+     ],
+     "ripple2": [
+      108.6,
+      0.002594
+     ],
+     "passed": true,
+     "unit": 1,
+     "level1_s": 1.253,
+     "level2_s": 0.005212
+    },
+    {
+     "angle_mrad": 0.2829,
+     "angle_max_mrad": 1.203,
+     "torque_nm": 0.06642,
+     "peak1_nm": 5.768,
+     "peak": 0.003383,
+     "mean_nm": 0.001526,
+     "iq_a": 0.349,
+     "iq1_rms_a": 17.47,
+     "warned": {
+      "at_ceiling": 0.04406,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      112.8,
+      0.001252
+     ],
+     "ripple2": [
+      114.3,
+      0.001508
+     ],
+     "passed": true,
+     "unit": 2,
+     "level1_s": 1.235,
+     "level2_s": 0.005091
+    },
+    {
+     "angle_mrad": 0.2682,
+     "angle_max_mrad": 0.865,
+     "torque_nm": 0.0606,
+     "peak1_nm": 5.438,
+     "peak": 0.008362,
+     "mean_nm": 0.0005245,
+     "iq_a": 0.3369,
+     "iq1_rms_a": 17.85,
+     "warned": {
+      "at_ceiling": 0.05281,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      108.6,
+      0.002203
+     ],
+     "ripple2": [
+      110.0,
+      0.002696
+     ],
+     "passed": true,
+     "unit": 3,
+     "level1_s": 1.235,
+     "level2_s": 0.005383
+    }
+   ]
+  },
+  "hot_board": {
+   "why": "the same on a 60 C board: the drive cuts its own current and the arm sinks",
+   "group": "temperature",
+   "held_out": false,
+   "units": [
+    {
+     "angle_mrad": 71.68,
+     "angle_max_mrad": 127.1,
+     "torque_nm": 0.1957,
+     "peak1_nm": 2.766,
+     "peak": 0.05925,
+     "mean_nm": 0.1153,
+     "iq_a": 0.5171,
+     "iq1_rms_a": 8.873,
+     "warned": {
+      "at_ceiling": 1.0,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 1.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      145.7,
+      0.0009397
+     ],
+     "ripple2": [
+      112.9,
+      0.0006425
+     ],
+     "passed": false,
+     "unit": 0,
+     "level1_s": 1.257,
+     "level2_s": 0.005854
+    },
+    {
+     "angle_mrad": 84.37,
+     "angle_max_mrad": 153.8,
+     "torque_nm": 0.314,
+     "peak1_nm": 3.174,
+     "peak": 0.05284,
+     "mean_nm": 0.2043,
+     "iq_a": 0.5654,
+     "iq1_rms_a": 8.778,
+     "warned": {
+      "at_ceiling": 0.9961,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 1.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      24.28,
+      0.0006855
+     ],
+     "ripple2": [
+      54.29,
+      0.0003592
+     ],
+     "passed": false,
+     "unit": 1,
+     "level1_s": 1.276,
+     "level2_s": 0.005625
+    },
+    {
+     "angle_mrad": 68.42,
+     "angle_max_mrad": 121.7,
+     "torque_nm": 0.1593,
+     "peak1_nm": 2.6,
+     "peak": 0.05582,
+     "mean_nm": 0.119,
+     "iq_a": 0.5533,
+     "iq1_rms_a": 8.849,
+     "warned": {
+      "at_ceiling": 1.0,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 1.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      71.42,
+      0.001425
+     ],
+     "ripple2": [
+      184.3,
+      0.0007697
+     ],
+     "passed": false,
+     "unit": 2,
+     "level1_s": 1.28,
+     "level2_s": 0.005663
+    },
+    {
+     "angle_mrad": 73.05,
+     "angle_max_mrad": 129.6,
+     "torque_nm": 0.2256,
+     "peak1_nm": 2.877,
+     "peak": 0.05555,
+     "mean_nm": 0.1026,
+     "iq_a": 0.5267,
+     "iq1_rms_a": 8.864,
+     "warned": {
+      "at_ceiling": 0.9965,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 1.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      118.6,
+      0.0009277
+     ],
+     "ripple2": [
+      77.14,
+      0.0006002
+     ],
+     "passed": false,
+     "unit": 3,
+     "level1_s": 1.186,
+     "level2_s": 0.005623
+    }
+   ]
+  },
+  "heating": {
+   "why": "winding with 50 times less heat capacity: resistance climbs during the run",
+   "group": "temperature",
+   "held_out": false,
+   "units": [
+    {
+     "angle_mrad": 26.91,
+     "angle_max_mrad": 66.54,
+     "torque_nm": 2.094,
+     "peak1_nm": 9.129,
+     "peak": 0.008143,
+     "mean_nm": 0.0127,
+     "iq_a": 9.751,
+     "iq1_rms_a": 29.55,
+     "warned": {
+      "at_ceiling": 0.9451,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      21.43,
+      0.0794
+     ],
+     "ripple2": [
+      21.43,
+      0.06996
+     ],
+     "passed": false,
+     "unit": 0,
+     "level1_s": 1.099,
+     "level2_s": 0.005489
+    },
+    {
+     "angle_mrad": 0.5144,
+     "angle_max_mrad": 0.878,
+     "torque_nm": 0.04456,
+     "peak1_nm": 7.708,
+     "peak": 0.0154,
+     "mean_nm": 0.0002245,
+     "iq_a": 0.2539,
+     "iq1_rms_a": 29.59,
+     "warned": {
+      "at_ceiling": 0.9169,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      21.43,
+      0.002838
+     ],
+     "ripple2": [
+      21.43,
+      0.003007
+     ],
+     "passed": true,
+     "unit": 1,
+     "level1_s": 1.106,
+     "level2_s": 0.005418
+    },
+    {
+     "angle_mrad": 12.7,
+     "angle_max_mrad": 29.59,
+     "torque_nm": 2.056,
+     "peak1_nm": 8.057,
+     "peak": 0.01468,
+     "mean_nm": 0.003494,
+     "iq_a": 9.105,
+     "iq1_rms_a": 27.99,
+     "warned": {
+      "at_ceiling": 0.8068,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      21.43,
+      0.07859
+     ],
+     "ripple2": [
+      22.86,
+      0.07036
+     ],
+     "passed": false,
+     "unit": 2,
+     "level1_s": 1.233,
+     "level2_s": 0.005504
+    },
+    {
+     "angle_mrad": 1.423,
+     "angle_max_mrad": 1.605,
+     "torque_nm": 0.06711,
+     "peak1_nm": 7.893,
+     "peak": 0.001796,
+     "mean_nm": 0.002526,
+     "iq_a": 0.3902,
+     "iq1_rms_a": 29.61,
+     "warned": {
+      "at_ceiling": 0.927,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      21.43,
+      0.003289
+     ],
+     "ripple2": [
+      21.43,
+      0.003616
+     ],
+     "passed": false,
+     "unit": 3,
+     "level1_s": 1.115,
+     "level2_s": 0.005263
+    }
+   ]
+  },
+  "knife_edge": {
+   "why": "8 N.m of gravity against a drive that can hold 8.0",
+   "group": "load",
+   "held_out": false,
+   "units": [
+    {
+     "angle_mrad": 7.36,
+     "angle_max_mrad": 10.04,
+     "torque_nm": 0.02786,
+     "peak1_nm": 7.818,
+     "peak": 0.001901,
+     "mean_nm": 0.01863,
+     "iq_a": 0.0721,
+     "iq1_rms_a": 30.04,
+     "warned": {
+      "at_ceiling": 0.9952,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      30.0,
+      0.0003163
+     ],
+     "ripple2": [
+      35.71,
+      0.0001576
+     ],
+     "passed": false,
+     "unit": 0,
+     "level1_s": 1.213,
+     "level2_s": 0.005296
+    },
+    {
+     "angle_mrad": 0.2649,
+     "angle_max_mrad": 0.6944,
+     "torque_nm": 0.02395,
+     "peak1_nm": 8.43,
+     "peak": 0.006411,
+     "mean_nm": 0.0008369,
+     "iq_a": 0.1173,
+     "iq1_rms_a": 30.0,
+     "warned": {
+      "at_ceiling": 0.9599,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      21.43,
+      0.0007157
+     ],
+     "ripple2": [
+      21.43,
+      0.0008139
+     ],
+     "passed": true,
+     "unit": 1,
+     "level1_s": 1.227,
+     "level2_s": 0.005186
+    },
+    {
+     "angle_mrad": 7.696,
+     "angle_max_mrad": 11.79,
+     "torque_nm": 0.04849,
+     "peak1_nm": 7.475,
+     "peak": 0.002809,
+     "mean_nm": 0.02937,
+     "iq_a": 0.1358,
+     "iq1_rms_a": 29.87,
+     "warned": {
+      "at_ceiling": 0.9957,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      48.56,
+      0.0002743
+     ],
+     "ripple2": [
+      57.14,
+      0.0001056
+     ],
+     "passed": false,
+     "unit": 2,
+     "level1_s": 1.222,
+     "level2_s": 0.005318
+    },
+    {
+     "angle_mrad": 1.92,
+     "angle_max_mrad": 2.861,
+     "torque_nm": 0.02755,
+     "peak1_nm": 7.954,
+     "peak": 0.0003423,
+     "mean_nm": 0.002926,
+     "iq_a": 0.04199,
+     "iq1_rms_a": 30.0,
+     "warned": {
+      "at_ceiling": 0.9908,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      22.85,
+      0.0003028
+     ],
+     "ripple2": [
+      27.14,
+      0.0001571
+     ],
+     "passed": false,
+     "unit": 3,
+     "level1_s": 1.245,
+     "level2_s": 0.005291
+    }
+   ]
+  },
+  "touch": {
+   "why": "soft arrival at a padded wall",
+   "group": "contact",
+   "held_out": false,
+   "units": [
+    {
+     "angle_mrad": 0.06796,
+     "angle_max_mrad": 0.2185,
+     "torque_nm": 0.01035,
+     "peak1_nm": 4.907,
+     "peak": 0.0003159,
+     "mean_nm": 0.002995,
+     "iq_a": 0.04589,
+     "iq1_rms_a": 13.21,
+     "warned": {
+      "at_ceiling": 0.5432,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "impulse": 0.001623,
+     "wall_peak": 0.0004971,
+     "ripple1": [
+      84.96,
+      0.0001221
+     ],
+     "ripple2": [
+      35.0,
+      3.595e-07
+     ],
+     "passed": true,
+     "unit": 0,
+     "level1_s": 1.182,
+     "level2_s": 0.006063
+    },
+    {
+     "angle_mrad": 0.1505,
+     "angle_max_mrad": 0.4365,
+     "torque_nm": 0.01277,
+     "peak1_nm": 5.127,
+     "peak": 0.002697,
+     "mean_nm": 0.006191,
+     "iq_a": 0.06815,
+     "iq1_rms_a": 13.42,
+     "warned": {
+      "at_ceiling": 0.5413,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "impulse": 0.002363,
+     "wall_peak": 0.001597,
+     "ripple1": [
+      69.97,
+      0.0001985
+     ],
+     "ripple2": [
+      35.0,
+      2.551e-07
+     ],
+     "passed": true,
+     "unit": 1,
+     "level1_s": 1.185,
+     "level2_s": 0.005273
+    },
+    {
+     "angle_mrad": 0.1162,
+     "angle_max_mrad": 0.2436,
+     "torque_nm": 0.009866,
+     "peak1_nm": 5.267,
+     "peak": 8.959e-05,
+     "mean_nm": 0.004326,
+     "iq_a": 0.04731,
+     "iq1_rms_a": 13.39,
+     "warned": {
+      "at_ceiling": 0.5438,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "impulse": 0.002074,
+     "wall_peak": 0.001643,
+     "ripple1": [
+      244.9,
+      0.0002416
+     ],
+     "ripple2": [
+      35.0,
+      4.665e-07
+     ],
+     "passed": true,
+     "unit": 2,
+     "level1_s": 1.232,
+     "level2_s": 0.00565
+    },
+    {
+     "angle_mrad": 0.08057,
+     "angle_max_mrad": 0.1905,
+     "torque_nm": 0.01209,
+     "peak1_nm": 4.934,
+     "peak": 1.082e-05,
+     "mean_nm": 0.00574,
+     "iq_a": 0.04064,
+     "iq1_rms_a": 13.26,
+     "warned": {
+      "at_ceiling": 0.5415,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "impulse": 0.003012,
+     "wall_peak": 0.001306,
+     "ripple1": [
+      289.9,
+      0.0003636
+     ],
+     "ripple2": [
+      35.0,
+      3.058e-07
+     ],
+     "passed": true,
+     "unit": 3,
+     "level1_s": 1.166,
+     "level2_s": 0.005067
+    }
+   ]
+  },
+  "hit": {
+   "why": "fast arrival at the same wall",
+   "group": "contact",
+   "held_out": false,
+   "units": [
+    {
+     "angle_mrad": 0.05481,
+     "angle_max_mrad": 0.2341,
+     "torque_nm": 0.009731,
+     "peak1_nm": 6.908,
+     "peak": 0.005107,
+     "mean_nm": 0.002482,
+     "iq_a": 0.04322,
+     "iq1_rms_a": 14.66,
+     "warned": {
+      "at_ceiling": 0.6559,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "impulse": 0.0008032,
+     "wall_peak": 0.001609,
+     "ripple1": [
+      79.96,
+      0.0002607
+     ],
+     "ripple2": [
+      20.0,
+      2.571e-07
+     ],
+     "passed": true,
+     "unit": 0,
+     "level1_s": 1.219,
+     "level2_s": 0.005201
+    },
+    {
+     "angle_mrad": 0.1386,
+     "angle_max_mrad": 0.4365,
+     "torque_nm": 0.01916,
+     "peak1_nm": 7.048,
+     "peak": 0.003466,
+     "mean_nm": 0.01291,
+     "iq_a": 0.07549,
+     "iq1_rms_a": 14.91,
+     "warned": {
+      "at_ceiling": 0.6552,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "impulse": 0.006043,
+     "wall_peak": 0.002016,
+     "ripple1": [
+      134.9,
+      0.000281
+     ],
+     "ripple2": [
+      950.0,
+      1.244e-07
+     ],
+     "passed": true,
+     "unit": 1,
+     "level1_s": 1.254,
+     "level2_s": 0.005294
+    },
+    {
+     "angle_mrad": 0.1021,
+     "angle_max_mrad": 0.2436,
+     "torque_nm": 0.01092,
+     "peak1_nm": 7.117,
+     "peak": 0.0002593,
+     "mean_nm": 0.006923,
+     "iq_a": 0.04518,
+     "iq1_rms_a": 14.86,
+     "warned": {
+      "at_ceiling": 0.6563,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "impulse": 0.00269,
+     "wall_peak": 0.0003983,
+     "ripple1": [
+      274.9,
+      0.0002641
+     ],
+     "ripple2": [
+      20.0,
+      1.737e-07
+     ],
+     "passed": true,
+     "unit": 2,
+     "level1_s": 1.269,
+     "level2_s": 0.00517
+    },
+    {
+     "angle_mrad": 0.06669,
+     "angle_max_mrad": 0.1905,
+     "torque_nm": 0.009643,
+     "peak1_nm": 6.91,
+     "peak": 0.001169,
+     "mean_nm": 0.002569,
+     "iq_a": 0.03965,
+     "iq1_rms_a": 14.74,
+     "warned": {
+      "at_ceiling": 0.6553,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "impulse": 0.0007359,
+     "wall_peak": 0.001164,
+     "ripple1": [
+      144.9,
+      0.0002747
+     ],
+     "ripple2": [
+      20.0,
+      1.847e-07
+     ],
+     "passed": true,
+     "unit": 3,
+     "level1_s": 1.191,
+     "level2_s": 0.005193
+    }
+   ]
+  },
+  "hard_hit": {
+   "why": "fast arrival at a wall ten times stiffer",
+   "group": "contact",
+   "held_out": false,
+   "units": [
+    {
+     "angle_mrad": 0.05399,
+     "angle_max_mrad": 0.2341,
+     "torque_nm": 0.02106,
+     "peak1_nm": 13.68,
+     "peak": 0.001545,
+     "mean_nm": 0.005823,
+     "iq_a": 0.04628,
+     "iq1_rms_a": 14.66,
+     "warned": {
+      "at_ceiling": 0.6579,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "impulse": 0.003308,
+     "wall_peak": 0.002416,
+     "ripple1": [
+      84.96,
+      0.0002401
+     ],
+     "ripple2": [
+      20.0,
+      2.382e-07
+     ],
+     "passed": true,
+     "unit": 0,
+     "level1_s": 1.232,
+     "level2_s": 0.005107
+    },
+    {
+     "angle_mrad": 0.1378,
+     "angle_max_mrad": 0.4365,
+     "torque_nm": 0.03302,
+     "peak1_nm": 12.89,
+     "peak": 0.003439,
+     "mean_nm": 0.02057,
+     "iq_a": 0.07741,
+     "iq1_rms_a": 14.93,
+     "warned": {
+      "at_ceiling": 0.6569,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "impulse": 0.008605,
+     "wall_peak": 0.004907,
+     "ripple1": [
+      69.97,
+      0.0003173
+     ],
+     "ripple2": [
+      950.0,
+      1.19e-07
+     ],
+     "passed": true,
+     "unit": 1,
+     "level1_s": 1.169,
+     "level2_s": 0.005311
+    },
+    {
+     "angle_mrad": 0.1009,
+     "angle_max_mrad": 0.2436,
+     "torque_nm": 0.01703,
+     "peak1_nm": 14.16,
+     "peak": 0.0004085,
+     "mean_nm": 0.008846,
+     "iq_a": 0.06124,
+     "iq1_rms_a": 14.87,
+     "warned": {
+      "at_ceiling": 0.6583,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "impulse": 0.00333,
+     "wall_peak": 0.001323,
+     "ripple1": [
+      44.98,
+      0.0001694
+     ],
+     "ripple2": [
+      20.0,
+      1.913e-07
+     ],
+     "passed": true,
+     "unit": 2,
+     "level1_s": 1.198,
+     "level2_s": 0.005238
+    },
+    {
+     "angle_mrad": 0.07355,
+     "angle_max_mrad": 0.2629,
+     "torque_nm": 0.03113,
+     "peak1_nm": 13.38,
+     "peak": 0.001453,
+     "mean_nm": 0.01188,
+     "iq_a": 0.05051,
+     "iq1_rms_a": 14.78,
+     "warned": {
+      "at_ceiling": 0.6571,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "impulse": 0.004313,
+     "wall_peak": 0.002728,
+     "ripple1": [
+      229.9,
+      0.0003322
+     ],
+     "ripple2": [
+      20.0,
+      1.655e-07
+     ],
+     "passed": true,
+     "unit": 3,
+     "level1_s": 1.183,
+     "level2_s": 0.005735
+    }
+   ]
+  },
+  "late": {
+   "why": "commands 3 ms old plus up to 2 ms of jitter, one in ten lost",
+   "group": "bus",
+   "held_out": false,
+   "units": [
+    {
+     "angle_mrad": 0.1822,
+     "angle_max_mrad": 0.366,
+     "torque_nm": 0.04459,
+     "peak1_nm": 5.049,
+     "peak": 0.009158,
+     "mean_nm": 0.0002059,
+     "iq_a": 0.2032,
+     "iq1_rms_a": 6.941,
+     "warned": {
+      "at_ceiling": 0.05005,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      29.99,
+      0.009918
+     ],
+     "ripple2": [
+      30.0,
+      0.01075
+     ],
+     "passed": true,
+     "unit": 0,
+     "level1_s": 1.228,
+     "level2_s": 0.005531
+    },
+    {
+     "angle_mrad": 0.1998,
+     "angle_max_mrad": 0.4946,
+     "torque_nm": 0.04507,
+     "peak1_nm": 3.722,
+     "peak": 0.0009955,
+     "mean_nm": 0.0005012,
+     "iq_a": 0.2936,
+     "iq1_rms_a": 7.494,
+     "warned": {
+      "at_ceiling": 0.0526,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      24.99,
+      0.01957
+     ],
+     "ripple2": [
+      30.0,
+      0.02128
+     ],
+     "passed": true,
+     "unit": 1,
+     "level1_s": 1.2,
+     "level2_s": 0.005508
+    },
+    {
+     "angle_mrad": 0.1451,
+     "angle_max_mrad": 0.4075,
+     "torque_nm": 0.03281,
+     "peak1_nm": 4.443,
+     "peak": 0.00665,
+     "mean_nm": 0.000603,
+     "iq_a": 0.1511,
+     "iq1_rms_a": 6.756,
+     "warned": {
+      "at_ceiling": 0.0433,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      29.99,
+      0.007184
+     ],
+     "ripple2": [
+      30.0,
+      0.007251
+     ],
+     "passed": true,
+     "unit": 2,
+     "level1_s": 1.146,
+     "level2_s": 0.005522
+    },
+    {
+     "angle_mrad": 0.1827,
+     "angle_max_mrad": 0.4726,
+     "torque_nm": 0.04903,
+     "peak1_nm": 3.678,
+     "peak": 0.002395,
+     "mean_nm": 5.856e-05,
+     "iq_a": 0.2825,
+     "iq1_rms_a": 7.392,
+     "warned": {
+      "at_ceiling": 0.06863,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      29.99,
+      0.01901
+     ],
+     "ripple2": [
+      30.0,
+      0.02113
+     ],
+     "passed": true,
+     "unit": 3,
+     "level1_s": 1.143,
+     "level2_s": 0.00549
+    }
+   ]
+  },
+  "slow_host": {
+   "why": "commands at 100 Hz",
+   "group": "bus",
+   "held_out": false,
+   "units": [
+    {
+     "angle_mrad": 0.1662,
+     "angle_max_mrad": 0.3471,
+     "torque_nm": 0.02953,
+     "peak1_nm": 3.325,
+     "peak": 0.0005646,
+     "mean_nm": 0.0002629,
+     "iq_a": 0.1676,
+     "iq1_rms_a": 6.832,
+     "warned": {
+      "at_ceiling": 0.02818,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      29.99,
+      0.01132
+     ],
+     "ripple2": [
+      30.0,
+      0.01227
+     ],
+     "passed": true,
+     "unit": 0,
+     "level1_s": 1.197,
+     "level2_s": 0.005514
+    },
+    {
+     "angle_mrad": 0.2488,
+     "angle_max_mrad": 0.5901,
+     "torque_nm": 0.09049,
+     "peak1_nm": 3.315,
+     "peak": 0.0004984,
+     "mean_nm": 2.946e-05,
+     "iq_a": 0.3733,
+     "iq1_rms_a": 7.314,
+     "warned": {
+      "at_ceiling": 0.04992,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      29.99,
+      0.01082
+     ],
+     "ripple2": [
+      30.0,
+      0.008947
+     ],
+     "passed": true,
+     "unit": 1,
+     "level1_s": 1.286,
+     "level2_s": 0.005541
+    },
+    {
+     "angle_mrad": 0.1448,
+     "angle_max_mrad": 0.4102,
+     "torque_nm": 0.03552,
+     "peak1_nm": 3.33,
+     "peak": 0.007433,
+     "mean_nm": 0.0003764,
+     "iq_a": 0.1647,
+     "iq1_rms_a": 6.501,
+     "warned": {
+      "at_ceiling": 0.01658,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      29.99,
+      0.01016
+     ],
+     "ripple2": [
+      30.0,
+      0.01081
+     ],
+     "passed": true,
+     "unit": 2,
+     "level1_s": 1.213,
+     "level2_s": 0.005455
+    },
+    {
+     "angle_mrad": 0.1683,
+     "angle_max_mrad": 0.3665,
+     "torque_nm": 0.04238,
+     "peak1_nm": 3.337,
+     "peak": 0.00288,
+     "mean_nm": 0.0001268,
+     "iq_a": 0.207,
+     "iq1_rms_a": 6.902,
+     "warned": {
+      "at_ceiling": 0.03379,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      29.99,
+      0.01322
+     ],
+     "ripple2": [
+      30.0,
+      0.0146
+     ],
+     "passed": true,
+     "unit": 3,
+     "level1_s": 1.037,
+     "level2_s": 0.005545
+    }
+   ]
+  },
+  "enc_jump": {
+   "why": "encoder slips 0.45 rad on the rotor",
+   "group": "fault",
+   "held_out": false,
+   "units": [
+    {
+     "angle_mrad": 0.1375,
+     "angle_max_mrad": 0.2653,
+     "torque_nm": 0.01603,
+     "peak1_nm": 1.733,
+     "peak": 0.002329,
+     "mean_nm": 0.0001899,
+     "iq_a": 0.08195,
+     "iq1_rms_a": 8.425,
+     "warned": {
+      "at_ceiling": 0.5369,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "event1": {
+      "code": 0,
+      "after_ms": null,
+      "ends": "moving",
+      "travel_rad": 8.838
+     },
+     "event2": {
+      "code": 0,
+      "after_ms": null,
+      "ends": "moving",
+      "travel_rad": 8.824
+     },
+     "travel": 0.001591,
+     "same_event": true,
+     "ripple1": [
+      46.65,
+      0.004162
+     ],
+     "ripple2": [
+      500.0,
+      0.0004553
+     ],
+     "passed": true,
+     "unit": 0,
+     "level1_s": 1.164,
+     "level2_s": 0.006204
+    },
+    {
+     "angle_mrad": 0.201,
+     "angle_max_mrad": 0.4256,
+     "torque_nm": 0.02297,
+     "peak1_nm": 1.792,
+     "peak": 0.006865,
+     "mean_nm": 0.001229,
+     "iq_a": 0.1283,
+     "iq1_rms_a": 9.483,
+     "warned": {
+      "at_ceiling": 0.5369,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "event1": {
+      "code": 0,
+      "after_ms": null,
+      "ends": "moving",
+      "travel_rad": 8.242
+     },
+     "event2": {
+      "code": 0,
+      "after_ms": null,
+      "ends": "moving",
+      "travel_rad": 8.257
+     },
+     "travel": 0.001904,
+     "same_event": true,
+     "ripple1": [
+      43.32,
+      0.003579
+     ],
+     "ripple2": [
+      80.0,
+      0.0004853
+     ],
+     "passed": true,
+     "unit": 1,
+     "level1_s": 1.194,
+     "level2_s": 0.005919
+    },
+    {
+     "angle_mrad": 0.1803,
+     "angle_max_mrad": 0.3554,
+     "torque_nm": 0.02265,
+     "peak1_nm": 1.739,
+     "peak": 0.0002038,
+     "mean_nm": 0.0006307,
+     "iq_a": 0.1058,
+     "iq1_rms_a": 7.776,
+     "warned": {
+      "at_ceiling": 0.5369,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "event1": {
+      "code": 0,
+      "after_ms": null,
+      "ends": "moving",
+      "travel_rad": 9.431
+     },
+     "event2": {
+      "code": 0,
+      "after_ms": null,
+      "ends": "moving",
+      "travel_rad": 9.445
+     },
+     "travel": 0.00154,
+     "same_event": true,
+     "ripple1": [
+      49.98,
+      0.004777
+     ],
+     "ripple2": [
+      500.0,
+      0.0004293
+     ],
+     "passed": true,
+     "unit": 2,
+     "level1_s": 1.12,
+     "level2_s": 0.006005
+    },
+    {
+     "angle_mrad": 0.1501,
+     "angle_max_mrad": 0.3299,
+     "torque_nm": 0.01521,
+     "peak1_nm": 1.758,
+     "peak": 0.006812,
+     "mean_nm": 0.0001322,
+     "iq_a": 0.08252,
+     "iq1_rms_a": 8.655,
+     "warned": {
+      "at_ceiling": 0.5369,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "event1": {
+      "code": 0,
+      "after_ms": null,
+      "ends": "moving",
+      "travel_rad": 8.719
+     },
+     "event2": {
+      "code": 0,
+      "after_ms": null,
+      "ends": "moving",
+      "travel_rad": 8.72
+     },
+     "travel": 0.0002167,
+     "same_event": true,
+     "ripple1": [
+      46.65,
+      0.004161
+     ],
+     "ripple2": [
+      500.0,
+      0.0004581
+     ],
+     "passed": true,
+     "unit": 3,
+     "level1_s": 1.109,
+     "level2_s": 0.005926
+    }
+   ]
+  },
+  "enc_jump_guard": {
+   "why": "the same with the speed and position guards on",
+   "group": "fault",
+   "held_out": false,
+   "units": [
+    {
+     "angle_mrad": 0.1375,
+     "angle_max_mrad": 0.2653,
+     "torque_nm": 0.01603,
+     "peak1_nm": 1.733,
+     "peak": 0.002329,
+     "mean_nm": 0.0001899,
+     "iq_a": 0.08195,
+     "iq1_rms_a": 8.425,
+     "warned": {
+      "at_ceiling": 0.0003209,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "event1": {
+      "code": 50,
+      "after_ms": 0.2,
+      "ends": "off",
+      "travel_rad": 0.3289
+     },
+     "event2": {
+      "code": 50,
+      "after_ms": 0.2,
+      "ends": "off",
+      "travel_rad": 0.3285
+     },
+     "travel": 0.001291,
+     "same_event": true,
+     "ripple1": [
+      0.0,
+      0.0
+     ],
+     "ripple2": [
+      0.0,
+      0.0
+     ],
+     "passed": true,
+     "unit": 0,
+     "level1_s": 0.6188,
+     "level2_s": 0.004317
+    },
+    {
+     "angle_mrad": 0.201,
+     "angle_max_mrad": 0.4256,
+     "torque_nm": 0.02297,
+     "peak1_nm": 1.792,
+     "peak": 0.006865,
+     "mean_nm": 0.001229,
+     "iq_a": 0.1283,
+     "iq1_rms_a": 9.483,
+     "warned": {
+      "at_ceiling": 0.0003209,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "event1": {
+      "code": 50,
+      "after_ms": 0.2,
+      "ends": "off",
+      "travel_rad": 0.2581
+     },
+     "event2": {
+      "code": 50,
+      "after_ms": 0.2,
+      "ends": "off",
+      "travel_rad": 0.2595
+     },
+     "travel": 0.005397,
+     "same_event": true,
+     "ripple1": [
+      0.0,
+      0.0
+     ],
+     "ripple2": [
+      0.0,
+      0.0
+     ],
+     "passed": true,
+     "unit": 1,
+     "level1_s": 0.6719,
+     "level2_s": 0.004318
+    },
+    {
+     "angle_mrad": 0.1803,
+     "angle_max_mrad": 0.3554,
+     "torque_nm": 0.02265,
+     "peak1_nm": 1.739,
+     "peak": 0.0002038,
+     "mean_nm": 0.0006307,
+     "iq_a": 0.1058,
+     "iq1_rms_a": 7.776,
+     "warned": {
+      "at_ceiling": 0.0003209,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "event1": {
+      "code": 50,
+      "after_ms": 0.2,
+      "ends": "off",
+      "travel_rad": 0.3981
+     },
+     "event2": {
+      "code": 50,
+      "after_ms": 0.2,
+      "ends": "off",
+      "travel_rad": 0.3954
+     },
+     "travel": 0.006753,
+     "same_event": true,
+     "ripple1": [
+      0.0,
+      0.0
+     ],
+     "ripple2": [
+      0.0,
+      0.0
+     ],
+     "passed": true,
+     "unit": 2,
+     "level1_s": 0.6872,
+     "level2_s": 0.00433
+    },
+    {
+     "angle_mrad": 0.1501,
+     "angle_max_mrad": 0.3299,
+     "torque_nm": 0.01521,
+     "peak1_nm": 1.758,
+     "peak": 0.006812,
+     "mean_nm": 0.0001322,
+     "iq_a": 0.08252,
+     "iq1_rms_a": 8.655,
+     "warned": {
+      "at_ceiling": 0.0003209,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "event1": {
+      "code": 50,
+      "after_ms": 0.2,
+      "ends": "off",
+      "travel_rad": 0.3094
+     },
+     "event2": {
+      "code": 50,
+      "after_ms": 0.2,
+      "ends": "off",
+      "travel_rad": 0.3096
+     },
+     "travel": 0.000456,
+     "same_event": true,
+     "ripple1": [
+      0.0,
+      0.0
+     ],
+     "ripple2": [
+      0.0,
+      0.0
+     ],
+     "passed": true,
+     "unit": 3,
+     "level1_s": 0.6665,
+     "level2_s": 0.004418
+    }
+   ]
+  },
+  "enc_freeze": {
+   "why": "encoder value frozen",
+   "group": "fault",
+   "held_out": false,
+   "units": [
+    {
+     "angle_mrad": 0.1375,
+     "angle_max_mrad": 0.2653,
+     "torque_nm": 0.01603,
+     "peak1_nm": 1.733,
+     "peak": 0.002329,
+     "mean_nm": 0.0001899,
+     "iq_a": 0.08195,
+     "iq1_rms_a": 8.425,
+     "warned": {
+      "at_ceiling": 0.536,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "event1": {
+      "code": 0,
+      "after_ms": null,
+      "ends": "holding",
+      "travel_rad": 0.2542
+     },
+     "event2": {
+      "code": 0,
+      "after_ms": null,
+      "ends": "holding",
+      "travel_rad": 0.2548
+     },
+     "travel": 0.002453,
+     "same_event": true,
+     "ripple1": [
+      29.99,
+      0.01756
+     ],
+     "ripple2": [
+      20.0,
+      0.02264
+     ],
+     "passed": true,
+     "unit": 0,
+     "level1_s": 1.197,
+     "level2_s": 0.005678
+    },
+    {
+     "angle_mrad": 0.201,
+     "angle_max_mrad": 0.4256,
+     "torque_nm": 0.02297,
+     "peak1_nm": 1.792,
+     "peak": 0.006865,
+     "mean_nm": 0.001229,
+     "iq_a": 0.1283,
+     "iq1_rms_a": 9.483,
+     "warned": {
+      "at_ceiling": 0.536,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "event1": {
+      "code": 0,
+      "after_ms": null,
+      "ends": "holding",
+      "travel_rad": 0.1695
+     },
+     "event2": {
+      "code": 0,
+      "after_ms": null,
+      "ends": "holding",
+      "travel_rad": 0.1704
+     },
+     "travel": 0.004772,
+     "same_event": true,
+     "ripple1": [
+      29.99,
+      0.01953
+     ],
+     "ripple2": [
+      20.0,
+      0.0221
+     ],
+     "passed": true,
+     "unit": 1,
+     "level1_s": 1.229,
+     "level2_s": 0.00566
+    },
+    {
+     "angle_mrad": 0.1803,
+     "angle_max_mrad": 0.3554,
+     "torque_nm": 0.02265,
+     "peak1_nm": 1.739,
+     "peak": 0.0002038,
+     "mean_nm": 0.0006307,
+     "iq_a": 0.1058,
+     "iq1_rms_a": 7.776,
+     "warned": {
+      "at_ceiling": 0.536,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "event1": {
+      "code": 0,
+      "after_ms": null,
+      "ends": "holding",
+      "travel_rad": 0.2616
+     },
+     "event2": {
+      "code": 0,
+      "after_ms": null,
+      "ends": "holding",
+      "travel_rad": 0.2623
+     },
+     "travel": 0.002668,
+     "same_event": true,
+     "ripple1": [
+      26.66,
+      0.03963
+     ],
+     "ripple2": [
+      23.33,
+      0.04608
+     ],
+     "passed": true,
+     "unit": 2,
+     "level1_s": 1.237,
+     "level2_s": 0.005705
+    },
+    {
+     "angle_mrad": 0.1501,
+     "angle_max_mrad": 0.3299,
+     "torque_nm": 0.01521,
+     "peak1_nm": 1.758,
+     "peak": 0.006812,
+     "mean_nm": 0.0001322,
+     "iq_a": 0.08252,
+     "iq1_rms_a": 8.655,
+     "warned": {
+      "at_ceiling": 0.536,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "event1": {
+      "code": 0,
+      "after_ms": null,
+      "ends": "holding",
+      "travel_rad": 0.1801
+     },
+     "event2": {
+      "code": 0,
+      "after_ms": null,
+      "ends": "holding",
+      "travel_rad": 0.2508
+     },
+     "travel": 0.3922,
+     "same_event": true,
+     "ripple1": [
+      26.66,
+      0.0464
+     ],
+     "ripple2": [
+      20.0,
+      0.02516
+     ],
+     "passed": true,
+     "unit": 3,
+     "level1_s": 1.193,
+     "level2_s": 0.005532
+    }
+   ]
+  },
+  "enc_freeze_guard": {
+   "why": "the same with the guards on",
+   "group": "fault",
+   "held_out": false,
+   "units": [
+    {
+     "angle_mrad": 0.1375,
+     "angle_max_mrad": 0.2653,
+     "torque_nm": 0.01603,
+     "peak1_nm": 1.733,
+     "peak": 0.002329,
+     "mean_nm": 0.0001899,
+     "iq_a": 0.08195,
+     "iq1_rms_a": 8.425,
+     "warned": {
+      "at_ceiling": 0.03925,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "event1": {
+      "code": 49,
+      "after_ms": 13.4,
+      "ends": "off",
+      "travel_rad": 0.2208
+     },
+     "event2": {
+      "code": 49,
+      "after_ms": 13.4,
+      "ends": "off",
+      "travel_rad": 0.2219
+     },
+     "travel": 0.004878,
+     "same_event": true,
+     "ripple1": [
+      0.0,
+      0.0
+     ],
+     "ripple2": [
+      0.0,
+      0.0
+     ],
+     "passed": true,
+     "unit": 0,
+     "level1_s": 0.7025,
+     "level2_s": 0.004256
+    },
+    {
+     "angle_mrad": 0.201,
+     "angle_max_mrad": 0.4256,
+     "torque_nm": 0.02297,
+     "peak1_nm": 1.792,
+     "peak": 0.006865,
+     "mean_nm": 0.001229,
+     "iq_a": 0.1283,
+     "iq1_rms_a": 9.483,
+     "warned": {
+      "at_ceiling": 0.03911,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "event1": {
+      "code": 49,
+      "after_ms": 13.3,
+      "ends": "off",
+      "travel_rad": 0.173
+     },
+     "event2": {
+      "code": 49,
+      "after_ms": 13.3,
+      "ends": "off",
+      "travel_rad": 0.1761
+     },
+     "travel": 0.01776,
+     "same_event": true,
+     "ripple1": [
+      0.0,
+      0.0
+     ],
+     "ripple2": [
+      0.0,
+      0.0
+     ],
+     "passed": true,
+     "unit": 1,
+     "level1_s": 0.6998,
+     "level2_s": 0.00425
+    },
+    {
+     "angle_mrad": 0.1803,
+     "angle_max_mrad": 0.3554,
+     "torque_nm": 0.02265,
+     "peak1_nm": 1.739,
+     "peak": 0.0002038,
+     "mean_nm": 0.0006307,
+     "iq_a": 0.1058,
+     "iq1_rms_a": 7.776,
+     "warned": {
+      "at_ceiling": 0.03925,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "event1": {
+      "code": 49,
+      "after_ms": 13.4,
+      "ends": "off",
+      "travel_rad": 0.2646
+     },
+     "event2": {
+      "code": 49,
+      "after_ms": 13.4,
+      "ends": "off",
+      "travel_rad": 0.2643
+     },
+     "travel": 0.001062,
+     "same_event": true,
+     "ripple1": [
+      0.0,
+      0.0
+     ],
+     "ripple2": [
+      0.0,
+      0.0
+     ],
+     "passed": true,
+     "unit": 2,
+     "level1_s": 0.6902,
+     "level2_s": 0.004357
+    },
+    {
+     "angle_mrad": 0.1501,
+     "angle_max_mrad": 0.3299,
+     "torque_nm": 0.01521,
+     "peak1_nm": 1.758,
+     "peak": 0.006812,
+     "mean_nm": 0.0001322,
+     "iq_a": 0.08252,
+     "iq1_rms_a": 8.655,
+     "warned": {
+      "at_ceiling": 0.03925,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "event1": {
+      "code": 49,
+      "after_ms": 13.4,
+      "ends": "off",
+      "travel_rad": 0.2016
+     },
+     "event2": {
+      "code": 49,
+      "after_ms": 13.4,
+      "ends": "off",
+      "travel_rad": 0.2031
+     },
+     "travel": 0.007443,
+     "same_event": true,
+     "ripple1": [
+      0.0,
+      0.0
+     ],
+     "ripple2": [
+      0.0,
+      0.0
+     ],
+     "passed": true,
+     "unit": 3,
+     "level1_s": 0.6745,
+     "level2_s": 0.004302
+    }
+   ]
+  },
+  "hang": {
+   "why": "processor frozen, last outputs stay on",
+   "group": "fault",
+   "held_out": false,
+   "units": [
+    {
+     "angle_mrad": 0.1375,
+     "angle_max_mrad": 0.2653,
+     "torque_nm": 0.01603,
+     "peak1_nm": 1.733,
+     "peak": 0.002329,
+     "mean_nm": 0.0001899,
+     "iq_a": 0.08195,
+     "iq1_rms_a": 8.425,
+     "warned": {
+      "at_ceiling": 0.0,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "event1": {
+      "code": 0,
+      "after_ms": null,
+      "ends": "holding",
+      "travel_rad": 0.1468
+     },
+     "event2": {
+      "code": 0,
+      "after_ms": null,
+      "ends": "holding",
+      "travel_rad": 0.1478
+     },
+     "travel": 0.007228,
+     "same_event": true,
+     "ripple1": [
+      23.33,
+      0.02104
+     ],
+     "ripple2": [
+      20.0,
+      0.03217
+     ],
+     "passed": true,
+     "unit": 0,
+     "level1_s": 1.164,
+     "level2_s": 0.004604
+    },
+    {
+     "angle_mrad": 0.201,
+     "angle_max_mrad": 0.4256,
+     "torque_nm": 0.02297,
+     "peak1_nm": 1.792,
+     "peak": 0.006865,
+     "mean_nm": 0.001229,
+     "iq_a": 0.1283,
+     "iq1_rms_a": 9.483,
+     "warned": {
+      "at_ceiling": 0.0,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "event1": {
+      "code": 0,
+      "after_ms": null,
+      "ends": "holding",
+      "travel_rad": 0.08189
+     },
+     "event2": {
+      "code": 0,
+      "after_ms": null,
+      "ends": "holding",
+      "travel_rad": 0.148
+     },
+     "travel": 0.8077,
+     "same_event": true,
+     "ripple1": [
+      23.33,
+      0.02359
+     ],
+     "ripple2": [
+      26.67,
+      0.02781
+     ],
+     "passed": true,
+     "unit": 1,
+     "level1_s": 1.199,
+     "level2_s": 0.004611
+    },
+    {
+     "angle_mrad": 0.1803,
+     "angle_max_mrad": 0.3554,
+     "torque_nm": 0.02265,
+     "peak1_nm": 1.739,
+     "peak": 0.0002038,
+     "mean_nm": 0.0006307,
+     "iq_a": 0.1058,
+     "iq1_rms_a": 7.776,
+     "warned": {
+      "at_ceiling": 0.0,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "event1": {
+      "code": 0,
+      "after_ms": null,
+      "ends": "holding",
+      "travel_rad": 0.1468
+     },
+     "event2": {
+      "code": 0,
+      "after_ms": null,
+      "ends": "holding",
+      "travel_rad": 0.1482
+     },
+     "travel": 0.009354,
+     "same_event": true,
+     "ripple1": [
+      23.33,
+      0.02118
+     ],
+     "ripple2": [
+      20.0,
+      0.03598
+     ],
+     "passed": true,
+     "unit": 2,
+     "level1_s": 1.191,
+     "level2_s": 0.004599
+    },
+    {
+     "angle_mrad": 0.1501,
+     "angle_max_mrad": 0.3299,
+     "torque_nm": 0.01521,
+     "peak1_nm": 1.758,
+     "peak": 0.006812,
+     "mean_nm": 0.0001322,
+     "iq_a": 0.08252,
+     "iq1_rms_a": 8.655,
+     "warned": {
+      "at_ceiling": 0.0,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "event1": {
+      "code": 0,
+      "after_ms": null,
+      "ends": "holding",
+      "travel_rad": 0.1486
+     },
+     "event2": {
+      "code": 0,
+      "after_ms": null,
+      "ends": "holding",
+      "travel_rad": 0.1484
+     },
+     "travel": 0.0009395,
+     "same_event": true,
+     "ripple1": [
+      26.66,
+      0.0254
+     ],
+     "ripple2": [
+      20.0,
+      0.02766
+     ],
+     "passed": true,
+     "unit": 3,
+     "level1_s": 1.132,
+     "level2_s": 0.004594
+    }
+   ]
+  },
+  "gate_off": {
+   "why": "external stop: all transistors off",
+   "group": "fault",
+   "held_out": false,
+   "units": [
+    {
+     "angle_mrad": 0.1375,
+     "angle_max_mrad": 0.2653,
+     "torque_nm": 0.01603,
+     "peak1_nm": 1.733,
+     "peak": 0.002329,
+     "mean_nm": 0.0001899,
+     "iq_a": 0.08195,
+     "iq1_rms_a": 8.425,
+     "warned": {
+      "at_ceiling": 0.5283,
+      "out_of_voltage": 0.5036,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "event1": {
+      "code": 0,
+      "after_ms": null,
+      "ends": "off",
+      "travel_rad": 0.5079
+     },
+     "event2": {
+      "code": 0,
+      "after_ms": null,
+      "ends": "off",
+      "travel_rad": 0.507
+     },
+     "travel": 0.001718,
+     "same_event": true,
+     "ripple1": [
+      0.0,
+      0.0
+     ],
+     "ripple2": [
+      0.0,
+      0.0
+     ],
+     "passed": true,
+     "unit": 0,
+     "level1_s": 0.6357,
+     "level2_s": 0.00497
+    },
+    {
+     "angle_mrad": 0.201,
+     "angle_max_mrad": 0.4256,
+     "torque_nm": 0.02297,
+     "peak1_nm": 1.792,
+     "peak": 0.006865,
+     "mean_nm": 0.001229,
+     "iq_a": 0.1283,
+     "iq1_rms_a": 9.483,
+     "warned": {
+      "at_ceiling": 0.5302,
+      "out_of_voltage": 0.5058,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "event1": {
+      "code": 0,
+      "after_ms": null,
+      "ends": "off",
+      "travel_rad": 0.3854
+     },
+     "event2": {
+      "code": 0,
+      "after_ms": null,
+      "ends": "off",
+      "travel_rad": 0.39
+     },
+     "travel": 0.01205,
+     "same_event": true,
+     "ripple1": [
+      0.0,
+      0.0
+     ],
+     "ripple2": [
+      0.0,
+      0.0
+     ],
+     "passed": true,
+     "unit": 1,
+     "level1_s": 0.6216,
+     "level2_s": 0.005008
+    },
+    {
+     "angle_mrad": 0.1803,
+     "angle_max_mrad": 0.3554,
+     "torque_nm": 0.02265,
+     "peak1_nm": 1.739,
+     "peak": 0.0002038,
+     "mean_nm": 0.0006307,
+     "iq_a": 0.1058,
+     "iq1_rms_a": 7.776,
+     "warned": {
+      "at_ceiling": 0.5265,
+      "out_of_voltage": 0.5051,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "event1": {
+      "code": 0,
+      "after_ms": null,
+      "ends": "off",
+      "travel_rad": 0.6495
+     },
+     "event2": {
+      "code": 0,
+      "after_ms": null,
+      "ends": "off",
+      "travel_rad": 0.6431
+     },
+     "travel": 0.00982,
+     "same_event": true,
+     "ripple1": [
+      0.0,
+      0.0
+     ],
+     "ripple2": [
+      0.0,
+      0.0
+     ],
+     "passed": true,
+     "unit": 2,
+     "level1_s": 0.6153,
+     "level2_s": 0.00512
+    },
+    {
+     "angle_mrad": 0.1501,
+     "angle_max_mrad": 0.3299,
+     "torque_nm": 0.01521,
+     "peak1_nm": 1.758,
+     "peak": 0.006812,
+     "mean_nm": 0.0001322,
+     "iq_a": 0.08252,
+     "iq1_rms_a": 8.655,
+     "warned": {
+      "at_ceiling": 0.529,
+      "out_of_voltage": 0.5041,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "event1": {
+      "code": 0,
+      "after_ms": null,
+      "ends": "off",
+      "travel_rad": 0.4727
+     },
+     "event2": {
+      "code": 0,
+      "after_ms": null,
+      "ends": "off",
+      "travel_rad": 0.4737
+     },
+     "travel": 0.001991,
+     "same_event": true,
+     "ripple1": [
+      0.0,
+      0.0
+     ],
+     "ripple2": [
+      0.0,
+      0.0
+     ],
+     "passed": true,
+     "unit": 3,
+     "level1_s": 0.6101,
+     "level2_s": 0.005066
+    }
+   ]
+  },
+  "supply_cut": {
+   "why": "supply disconnected while moving",
+   "group": "fault",
+   "held_out": false,
+   "units": [
+    {
+     "angle_mrad": 0.1375,
+     "angle_max_mrad": 0.2653,
+     "torque_nm": 0.01603,
+     "peak1_nm": 1.733,
+     "peak": 0.002329,
+     "mean_nm": 0.0001899,
+     "iq_a": 0.08195,
+     "iq1_rms_a": 8.425,
+     "warned": {
+      "at_ceiling": 0.0,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "event1": {
+      "code": 0,
+      "after_ms": null,
+      "ends": "off",
+      "travel_rad": 0.6777
+     },
+     "event2": {
+      "code": 0,
+      "after_ms": null,
+      "ends": "off",
+      "travel_rad": 0.6724
+     },
+     "travel": 0.007759,
+     "same_event": true,
+     "ripple1": [
+      0.0,
+      0.0
+     ],
+     "ripple2": [
+      0.0,
+      0.0
+     ],
+     "passed": true,
+     "unit": 0,
+     "level1_s": 0.6361,
+     "level2_s": 0.004023
+    },
+    {
+     "angle_mrad": 0.201,
+     "angle_max_mrad": 0.4256,
+     "torque_nm": 0.02297,
+     "peak1_nm": 1.792,
+     "peak": 0.006865,
+     "mean_nm": 0.001229,
+     "iq_a": 0.1283,
+     "iq1_rms_a": 9.483,
+     "warned": {
+      "at_ceiling": 0.0,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "event1": {
+      "code": 0,
+      "after_ms": null,
+      "ends": "off",
+      "travel_rad": 0.4877
+     },
+     "event2": {
+      "code": 0,
+      "after_ms": null,
+      "ends": "off",
+      "travel_rad": 0.4907
+     },
+     "travel": 0.006237,
+     "same_event": true,
+     "ripple1": [
+      0.0,
+      0.0
+     ],
+     "ripple2": [
+      0.0,
+      0.0
+     ],
+     "passed": true,
+     "unit": 1,
+     "level1_s": 0.6394,
+     "level2_s": 0.003921
+    },
+    {
+     "angle_mrad": 0.1803,
+     "angle_max_mrad": 0.3554,
+     "torque_nm": 0.02265,
+     "peak1_nm": 1.739,
+     "peak": 0.0002038,
+     "mean_nm": 0.0006307,
+     "iq_a": 0.1058,
+     "iq1_rms_a": 7.776,
+     "warned": {
+      "at_ceiling": 0.0,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "event1": {
+      "code": 0,
+      "after_ms": null,
+      "ends": "off",
+      "travel_rad": 1.01
+     },
+     "event2": {
+      "code": 0,
+      "after_ms": null,
+      "ends": "off",
+      "travel_rad": 0.9917
+     },
+     "travel": 0.01844,
+     "same_event": true,
+     "ripple1": [
+      0.0,
+      0.0
+     ],
+     "ripple2": [
+      0.0,
+      0.0
+     ],
+     "passed": true,
+     "unit": 2,
+     "level1_s": 0.6367,
+     "level2_s": 0.004015
+    },
+    {
+     "angle_mrad": 0.1501,
+     "angle_max_mrad": 0.3299,
+     "torque_nm": 0.01521,
+     "peak1_nm": 1.758,
+     "peak": 0.006812,
+     "mean_nm": 0.0001322,
+     "iq_a": 0.08252,
+     "iq1_rms_a": 8.655,
+     "warned": {
+      "at_ceiling": 0.0,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "event1": {
+      "code": 0,
+      "after_ms": null,
+      "ends": "off",
+      "travel_rad": 0.6161
+     },
+     "event2": {
+      "code": 0,
+      "after_ms": null,
+      "ends": "off",
+      "travel_rad": 0.6142
+     },
+     "travel": 0.003068,
+     "same_event": true,
+     "ripple1": [
+      0.0,
+      0.0
+     ],
+     "ripple2": [
+      0.0,
+      0.0
+     ],
+     "passed": true,
+     "unit": 3,
+     "level1_s": 0.626,
+     "level2_s": 0.00393
+    }
+   ]
+  },
+  "silent": {
+   "why": "robot computer stops, factory time-out (damping only)",
+   "group": "fault",
+   "held_out": false,
+   "units": [
+    {
+     "angle_mrad": 0.1661,
+     "angle_max_mrad": 0.3939,
+     "torque_nm": 0.02628,
+     "peak1_nm": 1.733,
+     "peak": 0.002329,
+     "mean_nm": 0.001265,
+     "iq_a": 0.1457,
+     "iq1_rms_a": 7.479,
+     "warned": {
+      "at_ceiling": 0.01363,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "event1": {
+      "code": 0,
+      "after_ms": null,
+      "ends": "holding",
+      "travel_rad": 0.06965
+     },
+     "event2": {
+      "code": 0,
+      "after_ms": null,
+      "ends": "holding",
+      "travel_rad": 0.0709
+     },
+     "travel": 0.01796,
+     "same_event": true,
+     "ripple1": [
+      22.49,
+      0.01972
+     ],
+     "ripple2": [
+      20.0,
+      0.0221
+     ],
+     "passed": true,
+     "unit": 0,
+     "level1_s": 0.918,
+     "level2_s": 0.005824
+    },
+    {
+     "angle_mrad": 0.1981,
+     "angle_max_mrad": 0.4543,
+     "torque_nm": 0.0306,
+     "peak1_nm": 1.792,
+     "peak": 0.006865,
+     "mean_nm": 0.001259,
+     "iq_a": 0.187,
+     "iq1_rms_a": 8.474,
+     "warned": {
+      "at_ceiling": 0.0127,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "event1": {
+      "code": 0,
+      "after_ms": null,
+      "ends": "holding",
+      "travel_rad": 0.06833
+     },
+     "event2": {
+      "code": 0,
+      "after_ms": null,
+      "ends": "holding",
+      "travel_rad": 0.06936
+     },
+     "travel": 0.01501,
+     "same_event": true,
+     "ripple1": [
+      22.49,
+      0.02117
+     ],
+     "ripple2": [
+      20.0,
+      0.02385
+     ],
+     "passed": true,
+     "unit": 1,
+     "level1_s": 0.9389,
+     "level2_s": 0.005597
+    },
+    {
+     "angle_mrad": 0.1783,
+     "angle_max_mrad": 0.3787,
+     "torque_nm": 0.02855,
+     "peak1_nm": 1.739,
+     "peak": 0.0002038,
+     "mean_nm": 0.001492,
+     "iq_a": 0.1417,
+     "iq1_rms_a": 6.885,
+     "warned": {
+      "at_ceiling": 0.01669,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "event1": {
+      "code": 0,
+      "after_ms": null,
+      "ends": "holding",
+      "travel_rad": 0.07165
+     },
+     "event2": {
+      "code": 0,
+      "after_ms": null,
+      "ends": "holding",
+      "travel_rad": 0.0724
+     },
+     "travel": 0.0105,
+     "same_event": true,
+     "ripple1": [
+      22.49,
+      0.01915
+     ],
+     "ripple2": [
+      20.0,
+      0.02158
+     ],
+     "passed": true,
+     "unit": 2,
+     "level1_s": 0.9398,
+     "level2_s": 0.005615
+    },
+    {
+     "angle_mrad": 0.1768,
+     "angle_max_mrad": 0.4343,
+     "torque_nm": 0.02593,
+     "peak1_nm": 1.758,
+     "peak": 0.006812,
+     "mean_nm": 0.001082,
+     "iq_a": 0.1496,
+     "iq1_rms_a": 7.697,
+     "warned": {
+      "at_ceiling": 0.0131,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "event1": {
+      "code": 0,
+      "after_ms": null,
+      "ends": "holding",
+      "travel_rad": 0.07163
+     },
+     "event2": {
+      "code": 0,
+      "after_ms": null,
+      "ends": "holding",
+      "travel_rad": 0.07292
+     },
+     "travel": 0.01795,
+     "same_event": true,
+     "ripple1": [
+      22.49,
+      0.01995
+     ],
+     "ripple2": [
+      20.0,
+      0.02306
+     ],
+     "passed": true,
+     "unit": 3,
+     "level1_s": 0.9421,
+     "level2_s": 0.005532
+    }
+   ]
+  },
+  "silent_hold": {
+   "why": "robot computer stops, time-out set to hold position",
+   "group": "fault",
+   "held_out": false,
+   "units": [
+    {
+     "angle_mrad": 0.1661,
+     "angle_max_mrad": 0.3939,
+     "torque_nm": 0.02624,
+     "peak1_nm": 1.733,
+     "peak": 0.002329,
+     "mean_nm": 0.001267,
+     "iq_a": 0.1315,
+     "iq1_rms_a": 7.415,
+     "warned": {
+      "at_ceiling": 0.0,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "event1": {
+      "code": 0,
+      "after_ms": null,
+      "ends": "holding",
+      "travel_rad": 0.5281
+     },
+     "event2": {
+      "code": 0,
+      "after_ms": null,
+      "ends": "holding",
+      "travel_rad": 0.5289
+     },
+     "travel": 0.001549,
+     "same_event": true,
+     "ripple1": [
+      22.49,
+      0.01247
+     ],
+     "ripple2": [
+      22.5,
+      0.01562
+     ],
+     "passed": true,
+     "unit": 0,
+     "level1_s": 1.09,
+     "level2_s": 0.005481
+    },
+    {
+     "angle_mrad": 0.1981,
+     "angle_max_mrad": 0.4531,
+     "torque_nm": 0.03085,
+     "peak1_nm": 1.792,
+     "peak": 0.006865,
+     "mean_nm": 0.00106,
+     "iq_a": 0.1734,
+     "iq1_rms_a": 8.415,
+     "warned": {
+      "at_ceiling": 0.0,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "event1": {
+      "code": 0,
+      "after_ms": null,
+      "ends": "holding",
+      "travel_rad": 0.5315
+     },
+     "event2": {
+      "code": 0,
+      "after_ms": null,
+      "ends": "holding",
+      "travel_rad": 0.5328
+     },
+     "travel": 0.002363,
+     "same_event": true,
+     "ripple1": [
+      22.49,
+      0.01992
+     ],
+     "ripple2": [
+      22.5,
+      0.0239
+     ],
+     "passed": true,
+     "unit": 1,
+     "level1_s": 1.099,
+     "level2_s": 0.005467
+    },
+    {
+     "angle_mrad": 0.1783,
+     "angle_max_mrad": 0.3769,
+     "torque_nm": 0.02864,
+     "peak1_nm": 1.739,
+     "peak": 0.0002038,
+     "mean_nm": 0.001346,
+     "iq_a": 0.1312,
+     "iq1_rms_a": 6.808,
+     "warned": {
+      "at_ceiling": 0.0,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "event1": {
+      "code": 0,
+      "after_ms": null,
+      "ends": "holding",
+      "travel_rad": 0.5276
+     },
+     "event2": {
+      "code": 0,
+      "after_ms": null,
+      "ends": "holding",
+      "travel_rad": 0.5278
+     },
+     "travel": 0.0003775,
+     "same_event": true,
+     "ripple1": [
+      22.49,
+      0.01087
+     ],
+     "ripple2": [
+      20.0,
+      0.01386
+     ],
+     "passed": true,
+     "unit": 2,
+     "level1_s": 1.146,
+     "level2_s": 0.005756
+    },
+    {
+     "angle_mrad": 0.1768,
+     "angle_max_mrad": 0.4343,
+     "torque_nm": 0.02591,
+     "peak1_nm": 1.758,
+     "peak": 0.006812,
+     "mean_nm": 0.001064,
+     "iq_a": 0.1354,
+     "iq1_rms_a": 7.634,
+     "warned": {
+      "at_ceiling": 0.0,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "event1": {
+      "code": 0,
+      "after_ms": null,
+      "ends": "holding",
+      "travel_rad": 0.5311
+     },
+     "event2": {
+      "code": 0,
+      "after_ms": null,
+      "ends": "holding",
+      "travel_rad": 0.5321
+     },
+     "travel": 0.001853,
+     "same_event": true,
+     "ripple1": [
+      22.49,
+      0.01942
+     ],
+     "ripple2": [
+      22.5,
+      0.02299
+     ],
+     "passed": true,
+     "unit": 3,
+     "level1_s": 1.112,
+     "level2_s": 0.005575
+    }
+   ]
+  },
+  "silent_brake": {
+   "why": "robot computer stops, time-out set to short the windings",
+   "group": "fault",
+   "held_out": false,
+   "units": [
+    {
+     "angle_mrad": 0.1661,
+     "angle_max_mrad": 0.3939,
+     "torque_nm": 0.02628,
+     "peak1_nm": 1.733,
+     "peak": 0.002329,
+     "mean_nm": 0.001272,
+     "iq_a": 0.1427,
+     "iq1_rms_a": 7.469,
+     "warned": {
+      "at_ceiling": 0.0,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "event1": {
+      "code": 0,
+      "after_ms": null,
+      "ends": "holding",
+      "travel_rad": 0.138
+     },
+     "event2": {
+      "code": 0,
+      "after_ms": null,
+      "ends": "holding",
+      "travel_rad": 0.1393
+     },
+     "travel": 0.009044,
+     "same_event": true,
+     "ripple1": [
+      22.49,
+      0.009718
+     ],
+     "ripple2": [
+      20.0,
+      0.01063
+     ],
+     "passed": true,
+     "unit": 0,
+     "level1_s": 0.712,
+     "level2_s": 0.004874
+    },
+    {
+     "angle_mrad": 0.1981,
+     "angle_max_mrad": 0.4539,
+     "torque_nm": 0.03063,
+     "peak1_nm": 1.792,
+     "peak": 0.006865,
+     "mean_nm": 0.001237,
+     "iq_a": 0.1857,
+     "iq1_rms_a": 8.461,
+     "warned": {
+      "at_ceiling": 0.0,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "event1": {
+      "code": 0,
+      "after_ms": null,
+      "ends": "holding",
+      "travel_rad": 0.1254
+     },
+     "event2": {
+      "code": 0,
+      "after_ms": null,
+      "ends": "holding",
+      "travel_rad": 0.1261
+     },
+     "travel": 0.006306,
+     "same_event": true,
+     "ripple1": [
+      22.49,
+      0.01047
+     ],
+     "ripple2": [
+      22.5,
+      0.01117
+     ],
+     "passed": true,
+     "unit": 1,
+     "level1_s": 0.7082,
+     "level2_s": 0.004904
+    },
+    {
+     "angle_mrad": 0.1783,
+     "angle_max_mrad": 0.3786,
+     "torque_nm": 0.02856,
+     "peak1_nm": 1.739,
+     "peak": 0.0002038,
+     "mean_nm": 0.001487,
+     "iq_a": 0.137,
+     "iq1_rms_a": 6.867,
+     "warned": {
+      "at_ceiling": 0.0,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "event1": {
+      "code": 0,
+      "after_ms": null,
+      "ends": "holding",
+      "travel_rad": 0.1493
+     },
+     "event2": {
+      "code": 0,
+      "after_ms": null,
+      "ends": "holding",
+      "travel_rad": 0.1506
+     },
+     "travel": 0.008215,
+     "same_event": true,
+     "ripple1": [
+      22.49,
+      0.009371
+     ],
+     "ripple2": [
+      20.0,
+      0.01011
+     ],
+     "passed": true,
+     "unit": 2,
+     "level1_s": 0.7145,
+     "level2_s": 0.004905
+    },
+    {
+     "angle_mrad": 0.1768,
+     "angle_max_mrad": 0.4343,
+     "torque_nm": 0.02594,
+     "peak1_nm": 1.758,
+     "peak": 0.006812,
+     "mean_nm": 0.001087,
+     "iq_a": 0.1474,
+     "iq1_rms_a": 7.686,
+     "warned": {
+      "at_ceiling": 0.0,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "event1": {
+      "code": 0,
+      "after_ms": null,
+      "ends": "holding",
+      "travel_rad": 0.1365
+     },
+     "event2": {
+      "code": 0,
+      "after_ms": null,
+      "ends": "holding",
+      "travel_rad": 0.1378
+     },
+     "travel": 0.00987,
+     "same_event": true,
+     "ripple1": [
+      22.49,
+      0.01009
+     ],
+     "ripple2": [
+      20.0,
+      0.01099
+     ],
+     "passed": true,
+     "unit": 3,
+     "level1_s": 0.6997,
+     "level2_s": 0.00486
+    }
+   ]
+  },
+  "finger": {
+   "why": "friction-free tendon finger, 20 mN.m motor, soft gains",
+   "group": "small",
+   "held_out": false,
+   "units": [
+    {
+     "angle_mrad": 0.3328,
+     "angle_max_mrad": 0.6403,
+     "torque_nm": 4.575e-05,
+     "peak1_nm": 0.00592,
+     "peak": 0.006508,
+     "mean_nm": 3.468e-07,
+     "iq_a": 0.003192,
+     "iq1_rms_a": 0.0246,
+     "warned": {
+      "at_ceiling": 0.0,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      154.3,
+      6.568e-05
+     ],
+     "ripple2": [
+      501.4,
+      1.671e-05
+     ],
+     "passed": true,
+     "unit": 0,
+     "level1_s": 1.084,
+     "level2_s": 0.008705
+    },
+    {
+     "angle_mrad": 0.2171,
+     "angle_max_mrad": 0.4933,
+     "torque_nm": 3.59e-05,
+     "peak1_nm": 0.006319,
+     "peak": 0.01686,
+     "mean_nm": 2.918e-07,
+     "iq_a": 0.002913,
+     "iq1_rms_a": 0.0246,
+     "warned": {
+      "at_ceiling": 0.0,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      180.0,
+      5.648e-05
+     ],
+     "ripple2": [
+      498.6,
+      1.351e-05
+     ],
+     "passed": true,
+     "unit": 1,
+     "level1_s": 1.09,
+     "level2_s": 0.008215
+    },
+    {
+     "angle_mrad": 0.1591,
+     "angle_max_mrad": 0.3656,
+     "torque_nm": 4.505e-05,
+     "peak1_nm": 0.006046,
+     "peak": 0.003053,
+     "mean_nm": 4.685e-08,
+     "iq_a": 0.003213,
+     "iq1_rms_a": 0.0246,
+     "warned": {
+      "at_ceiling": 0.0,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      154.3,
+      6.217e-05
+     ],
+     "ripple2": [
+      498.6,
+      1.535e-05
+     ],
+     "passed": true,
+     "unit": 2,
+     "level1_s": 1.106,
+     "level2_s": 0.008082
+    },
+    {
+     "angle_mrad": 0.225,
+     "angle_max_mrad": 0.4114,
+     "torque_nm": 3.789e-05,
+     "peak1_nm": 0.00619,
+     "peak": 0.01117,
+     "mean_nm": 2.164e-07,
+     "iq_a": 0.002933,
+     "iq1_rms_a": 0.0246,
+     "warned": {
+      "at_ceiling": 0.0,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      137.1,
+      5.765e-05
+     ],
+     "ripple2": [
+      498.6,
+      1.546e-05
+     ],
+     "passed": true,
+     "unit": 3,
+     "level1_s": 1.112,
+     "level2_s": 0.007659
+    }
+   ]
+  },
+  "random": {
+   "why": "random motion, six sines up to 6 Hz, different for every unit",
+   "group": "motion",
+   "held_out": true,
+   "units": [
+    {
+     "angle_mrad": 0.1218,
+     "angle_max_mrad": 0.3199,
+     "torque_nm": 0.01879,
+     "peak1_nm": 3.223,
+     "peak": 0.003766,
+     "mean_nm": 3.478e-05,
+     "iq_a": 0.08775,
+     "iq1_rms_a": 6.431,
+     "warned": {
+      "at_ceiling": 0.0,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      21.43,
+      0.01884
+     ],
+     "ripple2": [
+      21.43,
+      0.0191
+     ],
+     "passed": true,
+     "unit": 0,
+     "level1_s": 1.021,
+     "level2_s": 0.005621
+    },
+    {
+     "angle_mrad": 0.1366,
+     "angle_max_mrad": 0.3489,
+     "torque_nm": 0.02336,
+     "peak1_nm": 5.479,
+     "peak": 0.01271,
+     "mean_nm": 0.0005806,
+     "iq_a": 0.1282,
+     "iq1_rms_a": 5.357,
+     "warned": {
+      "at_ceiling": 0.0,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      21.43,
+      0.009569
+     ],
+     "ripple2": [
+      21.43,
+      0.009484
+     ],
+     "passed": true,
+     "unit": 1,
+     "level1_s": 1.048,
+     "level2_s": 0.005534
+    },
+    {
+     "angle_mrad": 0.1437,
+     "angle_max_mrad": 0.2466,
+     "torque_nm": 0.01394,
+     "peak1_nm": 5.897,
+     "peak": 0.001366,
+     "mean_nm": 0.0001069,
+     "iq_a": 0.06361,
+     "iq1_rms_a": 5.052,
+     "warned": {
+      "at_ceiling": 0.01578,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      21.43,
+      0.006383
+     ],
+     "ripple2": [
+      21.43,
+      0.0063
+     ],
+     "passed": true,
+     "unit": 2,
+     "level1_s": 1.129,
+     "level2_s": 0.005666
+    },
+    {
+     "angle_mrad": 0.4573,
+     "angle_max_mrad": 2.209,
+     "torque_nm": 0.1545,
+     "peak1_nm": 8.533,
+     "peak": 0.005788,
+     "mean_nm": 0.001166,
+     "iq_a": 0.702,
+     "iq1_rms_a": 8.496,
+     "warned": {
+      "at_ceiling": 0.09055,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      22.85,
+      0.03588
+     ],
+     "ripple2": [
+      22.86,
+      0.03581
+     ],
+     "passed": true,
+     "unit": 3,
+     "level1_s": 1.077,
+     "level2_s": 0.005722
+    }
+   ]
+  },
+  "random_load": {
+   "why": "random motion with loads pushed on and off",
+   "group": "load",
+   "held_out": true,
+   "units": [
+    {
+     "angle_mrad": 0.1272,
+     "angle_max_mrad": 0.3474,
+     "torque_nm": 0.02661,
+     "peak1_nm": 5.825,
+     "peak": 0.0007839,
+     "mean_nm": 0.0001084,
+     "iq_a": 0.1176,
+     "iq1_rms_a": 9.201,
+     "warned": {
+      "at_ceiling": 0.001854,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      22.85,
+      0.03473
+     ],
+     "ripple2": [
+      22.86,
+      0.03464
+     ],
+     "passed": true,
+     "unit": 0,
+     "level1_s": 1.108,
+     "level2_s": 0.005803
+    },
+    {
+     "angle_mrad": 0.14,
+     "angle_max_mrad": 0.3489,
+     "torque_nm": 0.02629,
+     "peak1_nm": 6.0,
+     "peak": 0.006521,
+     "mean_nm": 0.0005761,
+     "iq_a": 0.1432,
+     "iq1_rms_a": 8.033,
+     "warned": {
+      "at_ceiling": 0.00423,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      21.43,
+      0.03645
+     ],
+     "ripple2": [
+      21.43,
+      0.03639
+     ],
+     "passed": true,
+     "unit": 1,
+     "level1_s": 1.014,
+     "level2_s": 0.005721
+    },
+    {
+     "angle_mrad": 0.1487,
+     "angle_max_mrad": 0.3183,
+     "torque_nm": 0.01883,
+     "peak1_nm": 6.245,
+     "peak": 0.0009137,
+     "mean_nm": 0.0001079,
+     "iq_a": 0.08545,
+     "iq1_rms_a": 8.475,
+     "warned": {
+      "at_ceiling": 0.02923,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      21.43,
+      0.03926
+     ],
+     "ripple2": [
+      21.43,
+      0.03892
+     ],
+     "passed": true,
+     "unit": 2,
+     "level1_s": 1.058,
+     "level2_s": 0.005287
+    },
+    {
+     "angle_mrad": 0.4556,
+     "angle_max_mrad": 2.209,
+     "torque_nm": 0.1555,
+     "peak1_nm": 8.533,
+     "peak": 0.005788,
+     "mean_nm": 0.001165,
+     "iq_a": 0.7068,
+     "iq1_rms_a": 10.35,
+     "warned": {
+      "at_ceiling": 0.09055,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      22.85,
+      0.03581
+     ],
+     "ripple2": [
+      22.86,
+      0.03547
+     ],
+     "passed": true,
+     "unit": 3,
+     "level1_s": 1.164,
+     "level2_s": 0.005702
+    }
+   ]
+  },
+  "big_sag": {
+   "why": "reach on a 0.5 ohm supply lead, as a long thin cable",
+   "group": "load",
+   "held_out": true,
+   "units": [
+    {
+     "angle_mrad": 2.135,
+     "angle_max_mrad": 5.538,
+     "torque_nm": 0.3694,
+     "peak1_nm": 11.91,
+     "peak": 0.005779,
+     "mean_nm": 0.009364,
+     "iq_a": 0.9791,
+     "iq1_rms_a": 28.43,
+     "warned": {
+      "at_ceiling": 0.7702,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      24.99,
+      0.1543
+     ],
+     "ripple2": [
+      20.0,
+      0.192
+     ],
+     "passed": false,
+     "unit": 0,
+     "level1_s": 1.222,
+     "level2_s": 0.00657
+    },
+    {
+     "angle_mrad": 0.3671,
+     "angle_max_mrad": 0.5606,
+     "torque_nm": 0.03684,
+     "peak1_nm": 14.61,
+     "peak": 0.0001498,
+     "mean_nm": 0.001655,
+     "iq_a": 0.1385,
+     "iq1_rms_a": 28.33,
+     "warned": {
+      "at_ceiling": 0.7692,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      24.99,
+      0.159
+     ],
+     "ripple2": [
+      20.0,
+      0.2082
+     ],
+     "passed": true,
+     "unit": 1,
+     "level1_s": 1.184,
+     "level2_s": 0.005766
+    },
+    {
+     "angle_mrad": 5.893,
+     "angle_max_mrad": 18.42,
+     "torque_nm": 0.8735,
+     "peak1_nm": 9.629,
+     "peak": 0.01546,
+     "mean_nm": 0.06055,
+     "iq_a": 3.264,
+     "iq1_rms_a": 28.18,
+     "warned": {
+      "at_ceiling": 0.7514,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      24.99,
+      0.09788
+     ],
+     "ripple2": [
+      20.0,
+      0.1189
+     ],
+     "passed": false,
+     "unit": 2,
+     "level1_s": 1.17,
+     "level2_s": 0.005771
+    },
+    {
+     "angle_mrad": 0.7953,
+     "angle_max_mrad": 1.538,
+     "torque_nm": 0.1439,
+     "peak1_nm": 13.14,
+     "peak": 0.001873,
+     "mean_nm": 7.171e-05,
+     "iq_a": 0.3594,
+     "iq1_rms_a": 28.36,
+     "warned": {
+      "at_ceiling": 0.7666,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      24.99,
+      0.1588
+     ],
+     "ripple2": [
+      20.0,
+      0.2001
+     ],
+     "passed": true,
+     "unit": 3,
+     "level1_s": 1.165,
+     "level2_s": 0.005611
+    }
+   ]
+  },
+  "harmonic": {
+   "why": "ratio 100 strain-wave gear, 1 kg.m2 link",
+   "group": "gear",
+   "held_out": true,
+   "units": [
+    {
+     "angle_mrad": 0.04325,
+     "angle_max_mrad": 0.09632,
+     "torque_nm": 0.1127,
+     "peak1_nm": 24.97,
+     "peak": 0.005032,
+     "mean_nm": 0.004873,
+     "iq_a": 0.04143,
+     "iq1_rms_a": 4.821,
+     "warned": {
+      "at_ceiling": 0.0,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      22.85,
+      0.001272
+     ],
+     "ripple2": [
+      22.86,
+      0.001077
+     ],
+     "passed": true,
+     "unit": 0,
+     "level1_s": 1.078,
+     "level2_s": 0.005535
+    },
+    {
+     "angle_mrad": 0.03271,
+     "angle_max_mrad": 0.09682,
+     "torque_nm": 0.08233,
+     "peak1_nm": 22.77,
+     "peak": 0.004642,
+     "mean_nm": 0.003567,
+     "iq_a": 0.04583,
+     "iq1_rms_a": 5.201,
+     "warned": {
+      "at_ceiling": 0.0,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      21.43,
+      0.001564
+     ],
+     "ripple2": [
+      21.43,
+      0.0009489
+     ],
+     "passed": true,
+     "unit": 1,
+     "level1_s": 1.132,
+     "level2_s": 0.00568
+    },
+    {
+     "angle_mrad": 0.07782,
+     "angle_max_mrad": 0.2699,
+     "torque_nm": 0.1245,
+     "peak1_nm": 26.28,
+     "peak": 0.006869,
+     "mean_nm": 0.007567,
+     "iq_a": 0.05259,
+     "iq1_rms_a": 4.675,
+     "warned": {
+      "at_ceiling": 0.0,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      22.85,
+      0.001207
+     ],
+     "ripple2": [
+      22.86,
+      0.0008833
+     ],
+     "passed": true,
+     "unit": 2,
+     "level1_s": 1.055,
+     "level2_s": 0.005716
+    },
+    {
+     "angle_mrad": 0.04018,
+     "angle_max_mrad": 0.1279,
+     "torque_nm": 0.09397,
+     "peak1_nm": 24.38,
+     "peak": 0.005827,
+     "mean_nm": 0.005067,
+     "iq_a": 0.03319,
+     "iq1_rms_a": 4.89,
+     "warned": {
+      "at_ceiling": 0.0,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      21.43,
+      0.001203
+     ],
+     "ripple2": [
+      21.43,
+      0.0009937
+     ],
+     "passed": true,
+     "unit": 3,
+     "level1_s": 1.042,
+     "level2_s": 0.005722
+    }
+   ]
+  },
+  "hobby_gear": {
+   "why": "hobby-servo gear, ratio 272, half the load lost, 0.02 N.m/A motor on c1",
+   "group": "gear",
+   "held_out": true,
+   "units": [
+    {
+     "angle_mrad": 0.01037,
+     "angle_max_mrad": 0.03577,
+     "torque_nm": 0.003121,
+     "peak1_nm": 0.8548,
+     "peak": 0.0009514,
+     "mean_nm": 4.226e-06,
+     "iq_a": 0.1008,
+     "iq1_rms_a": 0.2721,
+     "warned": {
+      "at_ceiling": 0.06259,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      131.4,
+      0.0006624
+     ],
+     "ripple2": [
+      131.4,
+      0.0006578
+     ],
+     "passed": true,
+     "unit": 0,
+     "level1_s": 1.296,
+     "level2_s": 0.01004
+    },
+    {
+     "angle_mrad": 0.0111,
+     "angle_max_mrad": 0.03463,
+     "torque_nm": 0.004307,
+     "peak1_nm": 0.912,
+     "peak": 0.003095,
+     "mean_nm": 2.478e-06,
+     "iq_a": 0.1713,
+     "iq1_rms_a": 0.173,
+     "warned": {
+      "at_ceiling": 0.02835,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      498.5,
+      0.0001759
+     ],
+     "ripple2": [
+      498.6,
+      0.0001542
+     ],
+     "passed": true,
+     "unit": 1,
+     "level1_s": 1.179,
+     "level2_s": 0.009887
+    },
+    {
+     "angle_mrad": 0.009278,
+     "angle_max_mrad": 0.02922,
+     "torque_nm": 0.004126,
+     "peak1_nm": 0.815,
+     "peak": 0.004813,
+     "mean_nm": 1.211e-05,
+     "iq_a": 0.1233,
+     "iq1_rms_a": 0.3028,
+     "warned": {
+      "at_ceiling": 0.1016,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      130.0,
+      0.0009507
+     ],
+     "ripple2": [
+      131.4,
+      0.0009972
+     ],
+     "passed": true,
+     "unit": 2,
+     "level1_s": 1.341,
+     "level2_s": 0.01004
+    },
+    {
+     "angle_mrad": 0.007246,
+     "angle_max_mrad": 0.02043,
+     "torque_nm": 0.0008679,
+     "peak1_nm": 0.9063,
+     "peak": 0.0003293,
+     "mean_nm": 5.735e-06,
+     "iq_a": 0.02659,
+     "iq1_rms_a": 0.1299,
+     "warned": {
+      "at_ceiling": 0.01211,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      501.4,
+      0.0001205
+     ],
+     "ripple2": [
+      498.6,
+      0.0001143
+     ],
+     "passed": true,
+     "unit": 3,
+     "level1_s": 1.177,
+     "level2_s": 0.009887
+    }
+   ]
+  },
+  "gimbal_motor": {
+   "why": "20 pole-pair motor on x1 with a capstan gear",
+   "group": "board",
+   "held_out": true,
+   "units": [
+    {
+     "angle_mrad": 0.3295,
+     "angle_max_mrad": 0.9482,
+     "torque_nm": 0.1002,
+     "peak1_nm": 7.508,
+     "peak": 0.002681,
+     "mean_nm": 0.0005939,
+     "iq_a": 0.3314,
+     "iq1_rms_a": 8.634,
+     "warned": {
+      "at_ceiling": 0.0,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      24.99,
+      0.004336
+     ],
+     "ripple2": [
+      20.0,
+      0.004821
+     ],
+     "passed": true,
+     "unit": 0,
+     "level1_s": 0.9706,
+     "level2_s": 0.007305
+    },
+    {
+     "angle_mrad": 0.3325,
+     "angle_max_mrad": 0.6436,
+     "torque_nm": 0.08427,
+     "peak1_nm": 7.646,
+     "peak": 0.00057,
+     "mean_nm": 0.001613,
+     "iq_a": 0.3161,
+     "iq1_rms_a": 8.809,
+     "warned": {
+      "at_ceiling": 0.0,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      24.99,
+      0.004031
+     ],
+     "ripple2": [
+      20.0,
+      0.004751
+     ],
+     "passed": true,
+     "unit": 1,
+     "level1_s": 0.9807,
+     "level2_s": 0.006667
+    },
+    {
+     "angle_mrad": 0.3403,
+     "angle_max_mrad": 0.7341,
+     "torque_nm": 0.07988,
+     "peak1_nm": 7.414,
+     "peak": 0.002361,
+     "mean_nm": 0.002932,
+     "iq_a": 0.3209,
+     "iq1_rms_a": 8.53,
+     "warned": {
+      "at_ceiling": 0.0,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      24.99,
+      0.0043
+     ],
+     "ripple2": [
+      20.0,
+      0.004389
+     ],
+     "passed": true,
+     "unit": 2,
+     "level1_s": 1.06,
+     "level2_s": 0.006695
+    },
+    {
+     "angle_mrad": 0.2955,
+     "angle_max_mrad": 0.884,
+     "torque_nm": 0.09873,
+     "peak1_nm": 7.639,
+     "peak": 0.005808,
+     "mean_nm": 0.0007044,
+     "iq_a": 0.3161,
+     "iq1_rms_a": 8.686,
+     "warned": {
+      "at_ceiling": 0.0,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      29.99,
+      0.004035
+     ],
+     "ripple2": [
+      20.0,
+      0.00464
+     ],
+     "passed": true,
+     "unit": 3,
+     "level1_s": 0.9932,
+     "level2_s": 0.00668
+    }
+   ]
+  },
+  "saturating": {
+   "why": "magnet flux halved at 40 A, torque per ampere falling by a quarter at 24 A",
+   "group": "load",
+   "held_out": true,
+   "units": [
+    {
+     "angle_mrad": 2.8,
+     "angle_max_mrad": 6.645,
+     "torque_nm": 0.295,
+     "peak1_nm": 5.878,
+     "peak": 0.002908,
+     "mean_nm": 0.0003304,
+     "iq_a": 1.47,
+     "iq1_rms_a": 29.66,
+     "warned": {
+      "at_ceiling": 0.9478,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      30.0,
+      0.06077
+     ],
+     "ripple2": [
+      30.0,
+      0.05968
+     ],
+     "passed": false,
+     "unit": 0,
+     "level1_s": 1.279,
+     "level2_s": 0.005535
+    },
+    {
+     "angle_mrad": 0.4363,
+     "angle_max_mrad": 0.7359,
+     "torque_nm": 0.02955,
+     "peak1_nm": 5.408,
+     "peak": 0.007873,
+     "mean_nm": 0.0003696,
+     "iq_a": 0.2756,
+     "iq1_rms_a": 29.3,
+     "warned": {
+      "at_ceiling": 0.899,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      21.43,
+      0.001609
+     ],
+     "ripple2": [
+      21.43,
+      0.001709
+     ],
+     "passed": true,
+     "unit": 1,
+     "level1_s": 1.12,
+     "level2_s": 0.005015
+    },
+    {
+     "angle_mrad": 5.768,
+     "angle_max_mrad": 13.99,
+     "torque_nm": 0.875,
+     "peak1_nm": 6.394,
+     "peak": 0.0008616,
+     "mean_nm": 0.001208,
+     "iq_a": 5.023,
+     "iq1_rms_a": 28.28,
+     "warned": {
+      "at_ceiling": 0.8507,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      24.28,
+      0.06209
+     ],
+     "ripple2": [
+      24.29,
+      0.05951
+     ],
+     "passed": false,
+     "unit": 2,
+     "level1_s": 1.233,
+     "level2_s": 0.005507
+    },
+    {
+     "angle_mrad": 4.666,
+     "angle_max_mrad": 8.853,
+     "torque_nm": 0.3378,
+     "peak1_nm": 5.574,
+     "peak": 0.0006019,
+     "mean_nm": 0.0009332,
+     "iq_a": 2.301,
+     "iq1_rms_a": 29.31,
+     "warned": {
+      "at_ceiling": 0.9239,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      21.43,
+      0.009411
+     ],
+     "ripple2": [
+      21.43,
+      0.01147
+     ],
+     "passed": false,
+     "unit": 3,
+     "level1_s": 1.183,
+     "level2_s": 0.00554
+    }
+   ]
+  },
+  "cold": {
+   "why": "-10 C",
+   "group": "temperature",
+   "held_out": true,
+   "units": [
+    {
+     "angle_mrad": 0.181,
+     "angle_max_mrad": 0.3279,
+     "torque_nm": 0.0344,
+     "peak1_nm": 2.299,
+     "peak": 0.003953,
+     "mean_nm": 0.0002731,
+     "iq_a": 0.15,
+     "iq1_rms_a": 6.03,
+     "warned": {
+      "at_ceiling": 0.0,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      29.99,
+      0.01094
+     ],
+     "ripple2": [
+      30.0,
+      0.01141
+     ],
+     "passed": true,
+     "unit": 0,
+     "level1_s": 1.024,
+     "level2_s": 0.006555
+    },
+    {
+     "angle_mrad": 0.262,
+     "angle_max_mrad": 0.5868,
+     "torque_nm": 0.09064,
+     "peak1_nm": 2.402,
+     "peak": 0.002407,
+     "mean_nm": 0.0004704,
+     "iq_a": 0.267,
+     "iq1_rms_a": 6.682,
+     "warned": {
+      "at_ceiling": 0.0,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      29.99,
+      0.01375
+     ],
+     "ripple2": [
+      30.0,
+      0.01316
+     ],
+     "passed": true,
+     "unit": 1,
+     "level1_s": 1.06,
+     "level2_s": 0.005637
+    },
+    {
+     "angle_mrad": 0.1611,
+     "angle_max_mrad": 0.4979,
+     "torque_nm": 0.04848,
+     "peak1_nm": 2.313,
+     "peak": 0.01927,
+     "mean_nm": 0.0003856,
+     "iq_a": 0.2021,
+     "iq1_rms_a": 5.663,
+     "warned": {
+      "at_ceiling": 0.0,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      29.99,
+      0.008849
+     ],
+     "ripple2": [
+      30.0,
+      0.009045
+     ],
+     "passed": true,
+     "unit": 2,
+     "level1_s": 1.051,
+     "level2_s": 0.005685
+    },
+    {
+     "angle_mrad": 0.2216,
+     "angle_max_mrad": 0.6831,
+     "torque_nm": 0.0848,
+     "peak1_nm": 2.304,
+     "peak": 0.005525,
+     "mean_nm": 7.7e-05,
+     "iq_a": 0.2675,
+     "iq1_rms_a": 6.205,
+     "warned": {
+      "at_ceiling": 0.0,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      29.99,
+      0.01328
+     ],
+     "ripple2": [
+      30.0,
+      0.01635
+     ],
+     "passed": true,
+     "unit": 3,
+     "level1_s": 1.045,
+     "level2_s": 0.005696
+    }
+   ]
+  },
+  "slam": {
+   "why": "1.2 rad in 0.12 s into a wall of 40 kN.m/rad",
+   "group": "contact",
+   "held_out": true,
+   "units": [
+    {
+     "angle_mrad": 0.3964,
+     "angle_max_mrad": 2.565,
+     "torque_nm": 0.578,
+     "peak1_nm": 40.41,
+     "peak": 0.001431,
+     "mean_nm": 0.2995,
+     "iq_a": 0.3216,
+     "iq1_rms_a": 28.95,
+     "warned": {
+      "at_ceiling": 0.833,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "impulse": 0.05821,
+     "wall_peak": 0.003991,
+     "ripple1": [
+      99.95,
+      0.0002582
+     ],
+     "ripple2": [
+      950.0,
+      4.264e-07
+     ],
+     "passed": false,
+     "unit": 0,
+     "level1_s": 1.139,
+     "level2_s": 0.005482
+    },
+    {
+     "angle_mrad": 0.136,
+     "angle_max_mrad": 0.5965,
+     "torque_nm": 0.1444,
+     "peak1_nm": 34.88,
+     "peak": 0.003256,
+     "mean_nm": 0.01073,
+     "iq_a": 0.1695,
+     "iq1_rms_a": 28.95,
+     "warned": {
+      "at_ceiling": 0.833,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "impulse": 0.00389,
+     "wall_peak": 0.01161,
+     "ripple1": [
+      134.9,
+      0.0002325
+     ],
+     "ripple2": [
+      950.0,
+      4.222e-07
+     ],
+     "passed": true,
+     "unit": 1,
+     "level1_s": 1.178,
+     "level2_s": 0.005658
+    },
+    {
+     "angle_mrad": 0.7752,
+     "angle_max_mrad": 4.514,
+     "torque_nm": 1.084,
+     "peak1_nm": 44.06,
+     "peak": 0.004538,
+     "mean_nm": 0.1031,
+     "iq_a": 0.7015,
+     "iq1_rms_a": 28.83,
+     "warned": {
+      "at_ceiling": 0.833,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "impulse": 0.01752,
+     "wall_peak": 0.007546,
+     "ripple1": [
+      259.9,
+      0.0002584
+     ],
+     "ripple2": [
+      950.0,
+      4.31e-07
+     ],
+     "passed": true,
+     "unit": 2,
+     "level1_s": 1.176,
+     "level2_s": 0.005469
+    },
+    {
+     "angle_mrad": 0.4225,
+     "angle_max_mrad": 2.763,
+     "torque_nm": 0.4395,
+     "peak1_nm": 37.74,
+     "peak": 0.0005435,
+     "mean_nm": 0.008637,
+     "iq_a": 0.3403,
+     "iq1_rms_a": 28.94,
+     "warned": {
+      "at_ceiling": 0.833,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "impulse": 0.001476,
+     "wall_peak": 0.0004583,
+     "ripple1": [
+      284.9,
+      0.0001554
+     ],
+     "ripple2": [
+      950.0,
+      4.324e-07
+     ],
+     "passed": true,
+     "unit": 3,
+     "level1_s": 1.1,
+     "level2_s": 0.005395
+    }
+   ]
+  },
+  "tiny_current": {
+   "why": "friction-free gear carrying 0.02 N.m: under 0.2 A",
+   "group": "small",
+   "held_out": true,
+   "units": [
+    {
+     "angle_mrad": 0.1234,
+     "angle_max_mrad": 0.2674,
+     "torque_nm": 0.0008622,
+     "peak1_nm": 0.03684,
+     "peak": 0.06023,
+     "mean_nm": 4.941e-06,
+     "iq_a": 0.02633,
+     "iq1_rms_a": 0.1489,
+     "warned": {
+      "at_ceiling": 0.0,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      501.4,
+      0.0006206
+     ],
+     "ripple2": [
+      498.6,
+      0.0004373
+     ],
+     "passed": true,
+     "unit": 0,
+     "level1_s": 0.7037,
+     "level2_s": 0.004715
+    },
+    {
+     "angle_mrad": 0.1497,
+     "angle_max_mrad": 0.3174,
+     "torque_nm": 0.0009414,
+     "peak1_nm": 0.03937,
+     "peak": 0.1066,
+     "mean_nm": 2.161e-06,
+     "iq_a": 0.03335,
+     "iq1_rms_a": 0.1515,
+     "warned": {
+      "at_ceiling": 0.0,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      501.4,
+      0.0005022
+     ],
+     "ripple2": [
+      501.4,
+      0.0004678
+     ],
+     "passed": false,
+     "unit": 1,
+     "level1_s": 0.7255,
+     "level2_s": 0.004851
+    },
+    {
+     "angle_mrad": 0.1269,
+     "angle_max_mrad": 0.241,
+     "torque_nm": 0.0008122,
+     "peak1_nm": 0.03598,
+     "peak": 0.01057,
+     "mean_nm": 2.085e-06,
+     "iq_a": 0.0259,
+     "iq1_rms_a": 0.1517,
+     "warned": {
+      "at_ceiling": 0.0,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      501.4,
+      0.0006986
+     ],
+     "ripple2": [
+      501.4,
+      0.0004517
+     ],
+     "passed": true,
+     "unit": 2,
+     "level1_s": 0.7498,
+     "level2_s": 0.00471
+    },
+    {
+     "angle_mrad": 0.1342,
+     "angle_max_mrad": 0.2466,
+     "torque_nm": 0.0007464,
+     "peak1_nm": 0.03789,
+     "peak": 0.006015,
+     "mean_nm": 2.229e-06,
+     "iq_a": 0.02332,
+     "iq1_rms_a": 0.1499,
+     "warned": {
+      "at_ceiling": 0.0,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      501.4,
+      0.0005426
+     ],
+     "ripple2": [
+      501.4,
+      0.0004019
+     ],
+     "passed": true,
+     "unit": 3,
+     "level1_s": 0.7467,
+     "level2_s": 0.004568
+    }
+   ]
+  },
+  "old_10ms": {
+   "why": "commands 10 ms old",
+   "group": "bus",
+   "held_out": true,
+   "units": [
+    {
+     "angle_mrad": 0.1946,
+     "angle_max_mrad": 0.3929,
+     "torque_nm": 0.04546,
+     "peak1_nm": 2.291,
+     "peak": 0.01129,
+     "mean_nm": 0.0002542,
+     "iq_a": 0.186,
+     "iq1_rms_a": 6.036,
+     "warned": {
+      "at_ceiling": 0.0,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      29.99,
+      0.01429
+     ],
+     "ripple2": [
+      30.0,
+      0.01534
+     ],
+     "passed": true,
+     "unit": 0,
+     "level1_s": 1.021,
+     "level2_s": 0.006096
+    },
+    {
+     "angle_mrad": 0.2628,
+     "angle_max_mrad": 0.5975,
+     "torque_nm": 0.09027,
+     "peak1_nm": 2.282,
+     "peak": 0.00369,
+     "mean_nm": 0.0009685,
+     "iq_a": 0.2617,
+     "iq1_rms_a": 6.687,
+     "warned": {
+      "at_ceiling": 0.0,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      29.99,
+      0.01583
+     ],
+     "ripple2": [
+      30.0,
+      0.0155
+     ],
+     "passed": true,
+     "unit": 1,
+     "level1_s": 1.102,
+     "level2_s": 0.005397
+    },
+    {
+     "angle_mrad": 0.164,
+     "angle_max_mrad": 0.4786,
+     "torque_nm": 0.04778,
+     "peak1_nm": 2.289,
+     "peak": 0.01179,
+     "mean_nm": 0.0005486,
+     "iq_a": 0.1909,
+     "iq1_rms_a": 5.683,
+     "warned": {
+      "at_ceiling": 0.0,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      29.99,
+      0.01191
+     ],
+     "ripple2": [
+      30.0,
+      0.01264
+     ],
+     "passed": true,
+     "unit": 2,
+     "level1_s": 1.037,
+     "level2_s": 0.005403
+    },
+    {
+     "angle_mrad": 0.1831,
+     "angle_max_mrad": 0.4742,
+     "torque_nm": 0.06107,
+     "peak1_nm": 2.31,
+     "peak": 0.007647,
+     "mean_nm": 0.0002474,
+     "iq_a": 0.2134,
+     "iq1_rms_a": 6.23,
+     "warned": {
+      "at_ceiling": 0.0,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      29.99,
+      0.01626
+     ],
+     "ripple2": [
+      30.0,
+      0.01913
+     ],
+     "passed": true,
+     "unit": 3,
+     "level1_s": 0.983,
+     "level2_s": 0.005452
+    }
+   ]
+  },
+  "pause": {
+   "why": "commands pause for 150 ms, longer than the 100 ms time-out, then come back",
+   "group": "bus",
+   "held_out": true,
+   "units": [
+    {
+     "angle_mrad": 0.2886,
+     "angle_max_mrad": 0.6186,
+     "torque_nm": 0.01143,
+     "peak1_nm": 2.811,
+     "peak": 0.003766,
+     "mean_nm": 0.000206,
+     "iq_a": 0.05478,
+     "iq1_rms_a": 4.626,
+     "warned": {
+      "at_ceiling": 0.0149,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      22.49,
+      0.02233
+     ],
+     "ripple2": [
+      20.0,
+      0.0246
+     ],
+     "passed": true,
+     "unit": 0,
+     "level1_s": 1.058,
+     "level2_s": 0.006067
+    },
+    {
+     "angle_mrad": 0.1078,
+     "angle_max_mrad": 0.3787,
+     "torque_nm": 0.009338,
+     "peak1_nm": 1.946,
+     "peak": 0.002856,
+     "mean_nm": 0.000136,
+     "iq_a": 0.0541,
+     "iq1_rms_a": 5.199,
+     "warned": {
+      "at_ceiling": 0.007049,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      22.49,
+      0.0218
+     ],
+     "ripple2": [
+      20.0,
+      0.02423
+     ],
+     "passed": true,
+     "unit": 1,
+     "level1_s": 1.035,
+     "level2_s": 0.005566
+    },
+    {
+     "angle_mrad": 0.3421,
+     "angle_max_mrad": 0.6764,
+     "torque_nm": 0.02882,
+     "peak1_nm": 3.113,
+     "peak": 0.003303,
+     "mean_nm": 0.0005557,
+     "iq_a": 0.1213,
+     "iq1_rms_a": 4.349,
+     "warned": {
+      "at_ceiling": 0.01529,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      22.49,
+      0.02294
+     ],
+     "ripple2": [
+      20.0,
+      0.02501
+     ],
+     "passed": true,
+     "unit": 2,
+     "level1_s": 1.157,
+     "level2_s": 0.005572
+    },
+    {
+     "angle_mrad": 0.1783,
+     "angle_max_mrad": 0.4713,
+     "torque_nm": 0.009681,
+     "peak1_nm": 2.09,
+     "peak": 0.00276,
+     "mean_nm": 0.000117,
+     "iq_a": 0.04779,
+     "iq1_rms_a": 4.742,
+     "warned": {
+      "at_ceiling": 0.008445,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "ripple1": [
+      22.49,
+      0.02191
+     ],
+     "ripple2": [
+      20.0,
+      0.02392
+     ],
+     "passed": true,
+     "unit": 3,
+     "level1_s": 1.14,
+     "level2_s": 0.005611
+    }
+   ]
+  },
+  "small_slip": {
+   "why": "encoder slips 0.1 rad on the rotor",
+   "group": "fault",
+   "held_out": true,
+   "units": [
+    {
+     "angle_mrad": 0.1375,
+     "angle_max_mrad": 0.2653,
+     "torque_nm": 0.01603,
+     "peak1_nm": 1.733,
+     "peak": 0.002329,
+     "mean_nm": 0.0001899,
+     "iq_a": 0.08195,
+     "iq1_rms_a": 8.425,
+     "warned": {
+      "at_ceiling": 0.03597,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "event1": {
+      "code": 0,
+      "after_ms": null,
+      "ends": "holding",
+      "travel_rad": 1.181
+     },
+     "event2": {
+      "code": 0,
+      "after_ms": null,
+      "ends": "holding",
+      "travel_rad": 1.182
+     },
+     "travel": 0.0005414,
+     "same_event": true,
+     "ripple1": [
+      23.33,
+      0.01327
+     ],
+     "ripple2": [
+      20.0,
+      0.02145
+     ],
+     "passed": true,
+     "unit": 0,
+     "level1_s": 1.151,
+     "level2_s": 0.005878
+    },
+    {
+     "angle_mrad": 0.201,
+     "angle_max_mrad": 0.4256,
+     "torque_nm": 0.02297,
+     "peak1_nm": 1.792,
+     "peak": 0.006865,
+     "mean_nm": 0.001229,
+     "iq_a": 0.1283,
+     "iq1_rms_a": 9.483,
+     "warned": {
+      "at_ceiling": 0.0431,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "event1": {
+      "code": 0,
+      "after_ms": null,
+      "ends": "holding",
+      "travel_rad": 1.185
+     },
+     "event2": {
+      "code": 0,
+      "after_ms": null,
+      "ends": "holding",
+      "travel_rad": 1.185
+     },
+     "travel": 0.0005905,
+     "same_event": true,
+     "ripple1": [
+      23.33,
+      0.01994
+     ],
+     "ripple2": [
+      20.0,
+      0.03118
+     ],
+     "passed": true,
+     "unit": 1,
+     "level1_s": 1.091,
+     "level2_s": 0.005738
+    },
+    {
+     "angle_mrad": 0.1803,
+     "angle_max_mrad": 0.3554,
+     "torque_nm": 0.02265,
+     "peak1_nm": 1.739,
+     "peak": 0.0002038,
+     "mean_nm": 0.0006307,
+     "iq_a": 0.1058,
+     "iq1_rms_a": 7.776,
+     "warned": {
+      "at_ceiling": 0.03076,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "event1": {
+      "code": 0,
+      "after_ms": null,
+      "ends": "holding",
+      "travel_rad": 1.18
+     },
+     "event2": {
+      "code": 0,
+      "after_ms": null,
+      "ends": "holding",
+      "travel_rad": 1.18
+     },
+     "travel": 0.0002502,
+     "same_event": true,
+     "ripple1": [
+      23.33,
+      0.01013
+     ],
+     "ripple2": [
+      20.0,
+      0.01629
+     ],
+     "passed": true,
+     "unit": 2,
+     "level1_s": 1.117,
+     "level2_s": 0.005868
+    },
+    {
+     "angle_mrad": 0.1501,
+     "angle_max_mrad": 0.3299,
+     "torque_nm": 0.01521,
+     "peak1_nm": 1.758,
+     "peak": 0.006812,
+     "mean_nm": 0.0001322,
+     "iq_a": 0.08252,
+     "iq1_rms_a": 8.655,
+     "warned": {
+      "at_ceiling": 0.03198,
+      "out_of_voltage": 0.0,
+      "heat_cutback": 0.0,
+      "emf_above_supply": 0
+     },
+     "event1": {
+      "code": 0,
+      "after_ms": null,
+      "ends": "holding",
+      "travel_rad": 1.184
+     },
+     "event2": {
+      "code": 0,
+      "after_ms": null,
+      "ends": "holding",
+      "travel_rad": 1.185
+     },
+     "travel": 0.0005328,
+     "same_event": true,
+     "ripple1": [
+      23.33,
+      0.01794
+     ],
+     "ripple2": [
+      20.0,
+      0.03548
+     ],
+     "passed": true,
+     "unit": 3,
+     "level1_s": 1.012,
+     "level2_s": 0.005868
+    }
+   ]
+  },
+  "overspeed_off": {
+   "why": "all transistors off while a load spins the motor past its no-load speed",
+   "group": "fault",
+   "held_out": true,
+   "units": [
+    {
+     "unit": 0,
+     "passed": false,
+     "no_reference": "diode commutation did not settle"
+    },
+    {
+     "unit": 1,
+     "passed": false,
+     "no_reference": "diode commutation did not settle"
+    },
+    {
+     "unit": 2,
+     "passed": false,
+     "no_reference": "diode commutation did not settle"
+    },
+    {
+     "unit": 3,
+     "passed": false,
+     "no_reference": "diode commutation did not settle"
+    }
+   ]
+  }
+ },
+ "steps_level_switch": {
+  "swing": {
+   "50_us": {
+    "angle_mrad": 0.003392,
+    "peak": 0.01018,
+    "passed": true
+   },
+   "100_us": {
+    "angle_mrad": 0.006839,
+    "peak": 0.0129,
+    "passed": true
+   }
+  },
+  "load_step": {
+   "50_us": {
+    "angle_mrad": 0.004965,
+    "peak": 0.003301,
+    "passed": true
+   },
+   "100_us": {
+    "angle_mrad": 0.01743,
+    "peak": 0.00579,
+    "passed": true
+   }
+  },
+  "hit": {
+   "50_us": {
+    "angle_mrad": 0.00405,
+    "peak": 0.0004364,
+    "impulse": 0.0009882,
+    "passed": true
+   },
+   "100_us": {
+    "angle_mrad": 0.015,
+    "peak": 0.001249,
+    "impulse": 0.001824,
+    "passed": true
+   }
+  }
+ },
+ "steps": {
+  "swing": {
+   "50_us": {
+    "angle_mrad": 0.002209,
+    "peak": 0.0006072,
+    "passed": true
+   },
+   "100_us": {
+    "angle_mrad": 0.006146,
+    "peak": 0.01238,
+    "passed": true
+   }
+  },
+  "fast_swing": {
+   "50_us": {
+    "angle_mrad": 0.07421,
+    "peak": 0.002268,
+    "passed": true
+   },
+   "100_us": {
+    "angle_mrad": 0.217,
+    "peak": 0.003356,
+    "passed": true
+   }
+  },
+  "saturated_swing": {
+   "50_us": {
+    "angle_mrad": 0.1874,
+    "peak": 0.0007282,
+    "passed": true
+   },
+   "100_us": {
+    "angle_mrad": 0.4646,
+    "peak": 0.004738,
+    "passed": true
+   }
+  },
+  "free_start": {
+   "50_us": {
+    "angle_mrad": 0.01311,
+    "peak": 0.001463,
+    "passed": true
+   },
+   "100_us": {
+    "angle_mrad": 0.03555,
+    "peak": 0.002018,
+    "passed": true
+   }
+  },
+  "creep": {
+   "50_us": {
+    "angle_mrad": 0.01165,
+    "peak": 0.002999,
+    "passed": true
+   },
+   "100_us": {
+    "angle_mrad": 0.007687,
+    "peak": 0.00911,
+    "passed": true
+   }
+  },
+  "small_steps": {
+   "50_us": {
+    "angle_mrad": 0.01297,
+    "peak": 0.002058,
+    "passed": true
+   },
+   "100_us": {
+    "angle_mrad": 0.03005,
+    "peak": 0.003891,
+    "passed": true
+   }
+  },
+  "reach": {
+   "50_us": {
+    "angle_mrad": 0.02483,
+    "peak": 0.00187,
+    "passed": true
+   },
+   "100_us": {
+    "angle_mrad": 0.04401,
+    "peak": 0.006828,
+    "passed": true
+   }
+  },
+  "sprint": {
+   "50_us": {
+    "angle_mrad": 1.711,
+    "peak": 0.004177,
+    "passed": false
+   },
+   "100_us": {
+    "angle_mrad": 3.175,
+    "peak": 0.005211,
+    "passed": false
+   }
+  },
+  "no_friction": {
+   "50_us": {
+    "angle_mrad": 0.003851,
+    "peak": 0.006536,
+    "passed": true
+   },
+   "100_us": {
+    "angle_mrad": 0.009836,
+    "peak": 0.01296,
+    "passed": true
+   }
+  },
+  "stiff_gear": {
+   "50_us": {
+    "angle_mrad": 0.0128,
+    "peak": 0.04186,
+    "passed": true
+   },
+   "100_us": {
+    "angle_mrad": 0.03804,
+    "peak": 0.03511,
+    "passed": true
+   }
+  },
+  "top_speed": {
+   "50_us": {
+    "angle_mrad": 18.81,
+    "peak": 0.005903,
+    "passed": false
+   },
+   "100_us": {
+    "angle_mrad": 18.82,
+    "peak": 0.01845,
+    "passed": false
+   }
+  },
+  "soft_gear": {
+   "50_us": {
+    "angle_mrad": 0.01607,
+    "peak": 0.001457,
+    "passed": true
+   },
+   "100_us": {
+    "angle_mrad": 0.04475,
+    "peak": 0.003846,
+    "passed": true
+   }
+  },
+  "big_play": {
+   "50_us": {
+    "angle_mrad": 0.01651,
+    "peak": 0.00273,
+    "passed": true
+   },
+   "100_us": {
+    "angle_mrad": 0.04468,
+    "peak": 0.004185,
+    "passed": true
+   }
+  },
+  "cogging": {
+   "50_us": {
+    "angle_mrad": 0.00229,
+    "peak": 0.0005094,
+    "passed": true
+   },
+   "100_us": {
+    "angle_mrad": 0.005934,
+    "peak": 0.01242,
+    "passed": true
+   }
+  },
+  "heavy_load": {
+   "50_us": {
+    "angle_mrad": 0.01374,
+    "peak": 0.0004338,
+    "passed": true
+   },
+   "100_us": {
+    "angle_mrad": 0.03917,
+    "peak": 0.001569,
+    "passed": true
+   }
+  },
+  "load_step": {
+   "50_us": {
+    "angle_mrad": 0.009608,
+    "peak": 0.001604,
+    "passed": true
+   },
+   "100_us": {
+    "angle_mrad": 0.01383,
+    "peak": 0.00498,
+    "passed": true
+   }
+  },
+  "overload": {
+   "50_us": {
+    "angle_mrad": 0.1071,
+    "peak": 0.002352,
+    "passed": true
+   },
+   "100_us": {
+    "angle_mrad": 0.3454,
+    "peak": 0.004895,
+    "passed": true
+   }
+  },
+  "low_supply": {
+   "50_us": {
+    "angle_mrad": 0.01042,
+    "peak": 0.0007077,
+    "passed": true
+   },
+   "100_us": {
+    "angle_mrad": 0.03326,
+    "peak": 0.003299,
+    "passed": true
+   }
+  },
+  "heavy_joint": {
+   "50_us": {
+    "angle_mrad": 0.002978,
+    "peak": 0.00191,
+    "passed": true
+   },
+   "100_us": {
+    "angle_mrad": 0.009923,
+    "peak": 0.002305,
+    "passed": true
+   }
+  },
+  "c1_board": {
+   "50_us": {
+    "angle_mrad": 0.009738,
+    "peak": 0.0005501,
+    "passed": true
+   },
+   "100_us": {
+    "angle_mrad": 0.03404,
+    "peak": 0.0007993,
+    "passed": true
+   }
+  },
+  "fast_loops": {
+   "50_us": {
+    "angle_mrad": 0.006549,
+    "peak": 0.0007911,
+    "passed": true
+   },
+   "100_us": {
+    "angle_mrad": 0.02029,
+    "peak": 1.415e-05,
+    "passed": true
+   }
+  },
+  "soft_gains": {
+   "50_us": {
+    "angle_mrad": 0.006965,
+    "peak": 0.0003505,
+    "passed": true
+   },
+   "100_us": {
+    "angle_mrad": 0.01936,
+    "peak": 0.0008226,
+    "passed": true
+   }
+  },
+  "ring": {
+   "50_us": {
+    "angle_mrad": 0.065,
+    "peak": 0.002128,
+    "passed": true
+   },
+   "100_us": {
+    "angle_mrad": 0.07679,
+    "peak": 0.005218,
+    "passed": true
+   }
+  },
+  "ring_real_gear": {
+   "50_us": {
+    "angle_mrad": 0.09516,
+    "peak": 0.001664,
+    "passed": true
+   },
+   "100_us": {
+    "angle_mrad": 0.1057,
+    "peak": 0.003636,
+    "passed": true
+   }
+  },
+  "hot": {
+   "50_us": {
+    "angle_mrad": 0.009007,
+    "peak": 0.0004028,
+    "passed": true
+   },
+   "100_us": {
+    "angle_mrad": 0.02372,
+    "peak": 0.0007827,
+    "passed": true
+   }
+  },
+  "hot_board": {
+   "50_us": {
+    "angle_mrad": 0.03984,
+    "peak": 0.000238,
+    "passed": true
+   },
+   "100_us": {
+    "angle_mrad": 0.131,
+    "peak": 0.0004526,
+    "passed": true
+   }
+  },
+  "heating": {
+   "50_us": {
+    "angle_mrad": 0.01453,
+    "peak": 0.0007841,
+    "passed": true
+   },
+   "100_us": {
+    "angle_mrad": 0.03826,
+    "peak": 0.0011,
+    "passed": true
+   }
+  },
+  "knife_edge": {
+   "50_us": {
+    "angle_mrad": 0.05725,
+    "peak": 1.203e-05,
+    "passed": true
+   },
+   "100_us": {
+    "angle_mrad": 0.1438,
+    "peak": 1.862e-05,
+    "passed": true
+   }
+  },
+  "touch": {
+   "50_us": {
+    "angle_mrad": 0.004649,
+    "peak": 0.0001662,
+    "impulse": 0.000409,
+    "passed": true
+   },
+   "100_us": {
+    "angle_mrad": 0.009233,
+    "peak": 0.0003494,
+    "impulse": 0.0009808,
+    "passed": true
+   }
+  },
+  "hit": {
+   "50_us": {
+    "angle_mrad": 0.004951,
+    "peak": 0.0002125,
+    "impulse": 0.0009698,
+    "passed": true
+   },
+   "100_us": {
+    "angle_mrad": 0.01537,
+    "peak": 0.001488,
+    "impulse": 0.001853,
+    "passed": true
+   }
+  },
+  "hard_hit": {
+   "50_us": {
+    "angle_mrad": 0.01884,
+    "peak": 0.001904,
+    "impulse": 0.0005658,
+    "passed": true
+   },
+   "100_us": {
+    "angle_mrad": 0.01068,
+    "peak": 0.0002286,
+    "impulse": 0.001438,
+    "passed": true
+   }
+  },
+  "late": {
+   "50_us": {
+    "angle_mrad": 0.02616,
+    "peak": 0.002965,
+    "passed": true
+   },
+   "100_us": {
+    "angle_mrad": 0.05985,
+    "peak": 0.007585,
+    "passed": true
+   }
+  },
+  "slow_host": {
+   "50_us": {
+    "angle_mrad": 0.02931,
+    "peak": 0.002388,
+    "passed": true
+   },
+   "100_us": {
+    "angle_mrad": 0.06838,
+    "peak": 0.00577,
+    "passed": true
+   }
+  },
+  "enc_jump": {
+   "50_us": {
+    "angle_mrad": 0.003062,
+    "peak": 0.001612,
+    "same_event": true,
+    "passed": true
+   },
+   "100_us": {
+    "angle_mrad": 0.005692,
+    "peak": 0.002207,
+    "same_event": true,
+    "passed": true
+   }
+  },
+  "enc_jump_guard": {
+   "50_us": {
+    "angle_mrad": 0.003062,
+    "peak": 0.001612,
+    "same_event": true,
+    "passed": true
+   },
+   "100_us": {
+    "angle_mrad": 0.005692,
+    "peak": 0.002207,
+    "same_event": true,
+    "passed": true
+   }
+  },
+  "enc_freeze": {
+   "50_us": {
+    "angle_mrad": 0.003062,
+    "peak": 0.001612,
+    "same_event": true,
+    "passed": true
+   },
+   "100_us": {
+    "angle_mrad": 0.005692,
+    "peak": 0.002207,
+    "same_event": true,
+    "passed": true
+   }
+  },
+  "enc_freeze_guard": {
+   "50_us": {
+    "angle_mrad": 0.003062,
+    "peak": 0.001612,
+    "same_event": true,
+    "passed": true
+   },
+   "100_us": {
+    "angle_mrad": 0.005692,
+    "peak": 0.002207,
+    "same_event": true,
+    "passed": true
+   }
+  },
+  "hang": {
+   "50_us": {
+    "angle_mrad": 0.003062,
+    "peak": 0.001612,
+    "same_event": true,
+    "passed": true
+   },
+   "100_us": {
+    "angle_mrad": 0.005692,
+    "peak": 0.002207,
+    "same_event": true,
+    "passed": true
+   }
+  },
+  "gate_off": {
+   "50_us": {
+    "angle_mrad": 0.003062,
+    "peak": 0.001612,
+    "same_event": true,
+    "passed": true
+   },
+   "100_us": {
+    "angle_mrad": 0.005692,
+    "peak": 0.002207,
+    "same_event": true,
+    "passed": true
+   }
+  },
+  "supply_cut": {
+   "50_us": {
+    "angle_mrad": 0.003062,
+    "peak": 0.001612,
+    "same_event": true,
+    "passed": true
+   },
+   "100_us": {
+    "angle_mrad": 0.005692,
+    "peak": 0.002207,
+    "same_event": true,
+    "passed": true
+   }
+  },
+  "silent": {
+   "50_us": {
+    "angle_mrad": 0.002616,
+    "peak": 0.001612,
+    "same_event": true,
+    "passed": true
+   },
+   "100_us": {
+    "angle_mrad": 0.004907,
+    "peak": 0.002207,
+    "same_event": true,
+    "passed": true
+   }
+  },
+  "silent_hold": {
+   "50_us": {
+    "angle_mrad": 0.002616,
+    "peak": 0.001612,
+    "same_event": true,
+    "passed": true
+   },
+   "100_us": {
+    "angle_mrad": 0.004907,
+    "peak": 0.002207,
+    "same_event": true,
+    "passed": true
+   }
+  },
+  "silent_brake": {
+   "50_us": {
+    "angle_mrad": 0.002616,
+    "peak": 0.001612,
+    "same_event": true,
+    "passed": true
+   },
+   "100_us": {
+    "angle_mrad": 0.004907,
+    "peak": 0.002207,
+    "same_event": true,
+    "passed": true
+   }
+  },
+  "finger": {
+   "50_us": {
+    "angle_mrad": 0.002366,
+    "peak": 0.004705,
+    "passed": true
+   },
+   "100_us": {
+    "angle_mrad": 0.005703,
+    "peak": 0.01282,
+    "passed": true
+   }
+  },
+  "random": {
+   "50_us": {
+    "angle_mrad": 0.008314,
+    "peak": 0.005381,
+    "passed": true
+   },
+   "100_us": {
+    "angle_mrad": 0.01966,
+    "peak": 0.01405,
+    "passed": true
+   }
+  },
+  "random_load": {
+   "50_us": {
+    "angle_mrad": 0.01266,
+    "peak": 0.001301,
+    "passed": true
+   },
+   "100_us": {
+    "angle_mrad": 0.03101,
+    "peak": 0.004301,
+    "passed": true
+   }
+  },
+  "big_sag": {
+   "50_us": {
+    "angle_mrad": 0.1969,
+    "peak": 0.0007014,
+    "passed": true
+   },
+   "100_us": {
+    "angle_mrad": 0.4869,
+    "peak": 0.001683,
+    "passed": true
+   }
+  },
+  "harmonic": {
+   "50_us": {
+    "angle_mrad": 0.001586,
+    "peak": 0.0006663,
+    "passed": true
+   },
+   "100_us": {
+    "angle_mrad": 0.004067,
+    "peak": 0.001602,
+    "passed": true
+   }
+  },
+  "hobby_gear": {
+   "50_us": {
+    "angle_mrad": 0.003621,
+    "peak": 0.0003235,
+    "passed": true
+   },
+   "100_us": {
+    "angle_mrad": 0.01038,
+    "peak": 0.001343,
+    "passed": true
+   }
+  },
+  "gimbal_motor": {
+   "50_us": {
+    "angle_mrad": 0.00525,
+    "peak": 0.0005768,
+    "passed": true
+   },
+   "100_us": {
+    "angle_mrad": 0.02282,
+    "peak": 0.0009322,
+    "passed": true
+   }
+  },
+  "saturating": {
+   "50_us": {
+    "angle_mrad": 0.01381,
+    "peak": 0.0006094,
+    "passed": true
+   },
+   "100_us": {
+    "angle_mrad": 0.04373,
+    "peak": 0.00111,
+    "passed": true
+   }
+  },
+  "cold": {
+   "50_us": {
+    "angle_mrad": 0.01113,
+    "peak": 0.0009204,
+    "passed": true
+   },
+   "100_us": {
+    "angle_mrad": 0.03606,
+    "peak": 0.001478,
+    "passed": true
+   }
+  },
+  "slam": {
+   "50_us": {
+    "angle_mrad": 0.2415,
+    "peak": 0.00503,
+    "impulse": 0.01193,
+    "passed": true
+   },
+   "100_us": {
+    "angle_mrad": 0.2271,
+    "peak": 0.007619,
+    "impulse": 0.03756,
+    "passed": true
+   }
+  },
+  "tiny_current": {
+   "50_us": {
+    "angle_mrad": 0.001547,
+    "peak": 0.01287,
+    "passed": true
+   },
+   "100_us": {
+    "angle_mrad": 0.001543,
+    "peak": 0.004151,
+    "passed": true
+   }
+  },
+  "old_10ms": {
+   "50_us": {
+    "angle_mrad": 0.006728,
+    "peak": 0.0008362,
+    "passed": true
+   },
+   "100_us": {
+    "angle_mrad": 0.02545,
+    "peak": 0.002818,
+    "passed": true
+   }
+  },
+  "pause": {
+   "50_us": {
+    "angle_mrad": 0.008288,
+    "peak": 0.001687,
+    "passed": true
+   },
+   "100_us": {
+    "angle_mrad": 0.01056,
+    "peak": 0.005449,
+    "passed": true
+   }
+  },
+  "small_slip": {
+   "50_us": {
+    "angle_mrad": 0.003062,
+    "peak": 0.001612,
+    "same_event": true,
+    "passed": true
+   },
+   "100_us": {
+    "angle_mrad": 0.005692,
+    "peak": 0.002207,
+    "same_event": true,
+    "passed": true
+   }
+  },
+  "overspeed_off": {
+   "50_us": {
+    "angle_mrad": 0.001887,
+    "peak": 0.001269,
+    "same_event": true,
+    "passed": true
+   },
+   "100_us": {
+    "angle_mrad": 0.004641,
+    "peak": 0.0002077,
+    "same_event": true,
+    "passed": true
+   }
+  }
+ },
+ "unknown": {
+  "swing": [
+   {
+    "angle_mrad": 1.153,
+    "peak": 0.1257,
+    "passed": false
+   },
+   {
+    "angle_mrad": 0.8418,
+    "peak": 0.06278,
+    "passed": true
+   },
+   {
+    "angle_mrad": 1.806,
+    "peak": 0.2199,
+    "passed": false
+   },
+   {
+    "angle_mrad": 0.4373,
+    "peak": 0.0006872,
+    "passed": true
+   }
+  ],
+  "reach": [
+   {
+    "angle_mrad": 1.316,
+    "peak": 0.0003207,
+    "passed": false
+   },
+   {
+    "angle_mrad": 1.14,
+    "peak": 0.04925,
+    "passed": false
+   },
+   {
+    "angle_mrad": 1.923,
+    "peak": 0.001235,
+    "passed": false
+   },
+   {
+    "angle_mrad": 0.69,
+    "peak": 0.01019,
+    "passed": true
+   }
+  ],
+  "sprint": [
+   {
+    "angle_mrad": 63.61,
+    "peak": 0.2859,
+    "passed": false
+   },
+   {
+    "angle_mrad": 85.7,
+    "peak": 0.06109,
+    "passed": false
+   },
+   {
+    "angle_mrad": 149.0,
+    "peak": 0.4708,
+    "passed": false
+   },
+   {
+    "angle_mrad": 23.16,
+    "peak": 0.09249,
+    "passed": false
+   }
+  ],
+  "random": [
+   {
+    "angle_mrad": 1.519,
+    "peak": 0.07473,
+    "passed": false
+   },
+   {
+    "angle_mrad": 1.237,
+    "peak": 0.09,
+    "passed": false
+   },
+   {
+    "angle_mrad": 1.717,
+    "peak": 0.2567,
+    "passed": false
+   },
+   {
+    "angle_mrad": 1.281,
+    "peak": 0.1793,
+    "passed": false
+   }
+  ],
+  "hit": [
+   {
+    "angle_mrad": 0.6254,
+    "peak": 0.02566,
+    "impulse": 0.02146,
+    "passed": true
+   },
+   {
+    "angle_mrad": 0.8293,
+    "peak": 0.04502,
+    "impulse": 0.04431,
+    "passed": true
+   },
+   {
+    "angle_mrad": 1.354,
+    "peak": 0.0543,
+    "impulse": 0.1082,
+    "passed": false
+   },
+   {
+    "angle_mrad": 0.3728,
+    "peak": 0.02596,
+    "impulse": 0.008771,
+    "passed": true
+   }
+  ],
+  "hard_hit": [
+   {
+    "angle_mrad": 0.6519,
+    "peak": 0.01199,
+    "impulse": 0.01073,
+    "passed": true
+   },
+   {
+    "angle_mrad": 1.53,
+    "peak": 0.07408,
+    "impulse": 0.07023,
+    "passed": false
+   },
+   {
+    "angle_mrad": 1.03,
+    "peak": 0.02276,
+    "impulse": 0.06883,
+    "passed": false
+   },
+   {
+    "angle_mrad": 0.9362,
+    "peak": 0.03426,
+    "impulse": 0.02773,
+    "passed": true
+   }
+  ],
+  "heavy_load": [
+   {
+    "angle_mrad": 132.9,
+    "peak": 0.168,
+    "passed": false
+   },
+   {
+    "angle_mrad": 2.848,
+    "peak": 0.01438,
+    "passed": false
+   },
+   {
+    "angle_mrad": 297.0,
+    "peak": 0.05559,
+    "passed": false
+   },
+   {
+    "angle_mrad": 0.8868,
+    "peak": 0.01109,
+    "passed": true
+   }
+  ],
+  "ring": [
+   {
+    "angle_mrad": 0.2493,
+    "peak": 0.1855,
+    "passed": false
+   },
+   {
+    "angle_mrad": 0.3809,
+    "peak": 0.2592,
+    "passed": false
+   },
+   {
+    "angle_mrad": 0.1942,
+    "peak": 0.07919,
+    "passed": true
+   },
+   {
+    "angle_mrad": 0.3069,
+    "peak": 0.2355,
+    "passed": false
+   }
+  ],
+  "heavy_joint": [
+   {
+    "angle_mrad": 1.079,
+    "peak": 0.02555,
+    "passed": false
+   },
+   {
+    "angle_mrad": 1.044,
+    "peak": 0.01569,
+    "passed": false
+   },
+   {
+    "angle_mrad": 2.052,
+    "peak": 0.02391,
+    "passed": false
+   },
+   {
+    "angle_mrad": 0.5503,
+    "peak": 0.01548,
+    "passed": true
+   }
+  ],
+  "enc_jump_guard": [
+   {
+    "angle_mrad": 1.202,
+    "peak": 0.01109,
+    "travel": 0.09989,
+    "same_event": true,
+    "passed": false
+   },
+   {
+    "angle_mrad": 1.278,
+    "peak": 0.02248,
+    "travel": 0.1472,
+    "same_event": true,
+    "passed": false
+   },
+   {
+    "angle_mrad": 2.12,
+    "peak": 0.007777,
+    "travel": 0.2563,
+    "same_event": true,
+    "passed": false
+   },
+   {
+    "angle_mrad": 0.5186,
+    "peak": 0.003565,
+    "travel": 0.04321,
+    "same_event": true,
+    "passed": true
+   }
+  ],
+  "gate_off": [
+   {
+    "angle_mrad": 1.202,
+    "peak": 0.01109,
+    "travel": 0.1148,
+    "same_event": true,
+    "passed": false
+   },
+   {
+    "angle_mrad": 1.278,
+    "peak": 0.02248,
+    "travel": 0.1666,
+    "same_event": true,
+    "passed": false
+   },
+   {
+    "angle_mrad": 2.12,
+    "peak": 0.007777,
+    "travel": 0.3078,
+    "same_event": true,
+    "passed": false
+   },
+   {
+    "angle_mrad": 0.5186,
+    "peak": 0.003565,
+    "travel": 0.04899,
+    "same_event": true,
+    "passed": true
+   }
+  ],
+  "silent": [
+   {
+    "angle_mrad": 1.27,
+    "peak": 0.01109,
+    "travel": 0.01669,
+    "same_event": true,
+    "passed": false
+   },
+   {
+    "angle_mrad": 1.195,
+    "peak": 0.02248,
+    "travel": 0.03631,
+    "same_event": true,
+    "passed": false
+   },
+   {
+    "angle_mrad": 2.155,
+    "peak": 0.007777,
+    "travel": 0.01172,
+    "same_event": true,
+    "passed": false
+   },
+   {
+    "angle_mrad": 0.4757,
+    "peak": 0.003565,
+    "travel": 0.01142,
+    "same_event": true,
+    "passed": true
+   }
+  ]
+ }
+}

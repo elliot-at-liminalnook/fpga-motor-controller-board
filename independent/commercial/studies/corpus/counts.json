@@ -1,0 +1,39 @@
+{
+ "items": 480,
+ "quotes_missing": 0,
+ "quotes_repaired": 0,
+ "items_dropped": 0,
+ "quotes_only_at_e77d0b5": 10,
+ "duplicate_groups": 43,
+ "repeats_merged": 65,
+ "distinct_results": 415,
+ "superseded": 10,
+ "qualified": 20,
+ "review_quotes": 58,
+ "corrections": 21,
+ "notes_read": 425,
+ "notes_not_read": 426,
+ "distinct_by_favours": {
+  "bought hardware": 126,
+  "custom hardware": 49,
+  "neither": 96,
+  "small add-on": 144
+ },
+ "distinct_by_kind": {
+  "assumption": 12,
+  "cost": 21,
+  "document inspection": 39,
+  "electrical proxy": 145,
+  "owner decision": 2,
+  "physical outcome simulated": 178,
+  "published measurement": 18
+ },
+ "custom_physical": [
+  "04-03",
+  "06-12",
+  "07-19",
+  "10-03",
+  "10-04",
+  "11-31"
+ ]
+}

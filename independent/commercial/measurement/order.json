@@ -1,0 +1,270 @@
+{
+ "_about": "OUR JUDGMENT turned into an order by measurement/plan.py. Prices estimated unless plan.json names a source.",
+ "order": [
+  {
+   "test": "latency",
+   "doubt_removed_bits": 1.0,
+   "added_usd": 958,
+   "added_hours": 30.0,
+   "total_usd": 958,
+   "total_hours": 30.0,
+   "can_change_the_call": true
+  },
+  {
+   "test": "cut",
+   "doubt_removed_bits": 0.077,
+   "added_usd": 20,
+   "added_hours": 6.0,
+   "total_usd": 978,
+   "total_hours": 36.0,
+   "can_change_the_call": true
+  },
+  {
+   "test": "freeze",
+   "doubt_removed_bits": 0.611,
+   "added_usd": 45,
+   "added_hours": 9.0,
+   "total_usd": 1023,
+   "total_hours": 45.0,
+   "can_change_the_call": true
+  },
+  {
+   "test": "noise",
+   "doubt_removed_bits": 0.118,
+   "added_usd": 25,
+   "added_hours": 7.0,
+   "total_usd": 1048,
+   "total_hours": 52.0,
+   "can_change_the_call": true
+  },
+  {
+   "test": "touch",
+   "doubt_removed_bits": 0.734,
+   "added_usd": 120,
+   "added_hours": 16.5,
+   "total_usd": 1168,
+   "total_hours": 68.5,
+   "can_change_the_call": true
+  },
+  {
+   "test": "steps",
+   "doubt_removed_bits": 0.0,
+   "added_usd": 0,
+   "added_hours": 4.0,
+   "total_usd": 1168,
+   "total_hours": 72.5,
+   "can_change_the_call": false
+  },
+  {
+   "test": "friction",
+   "doubt_removed_bits": 0.0,
+   "added_usd": 320,
+   "added_hours": 14.0,
+   "total_usd": 1488,
+   "total_hours": 86.5,
+   "can_change_the_call": false
+  },
+  {
+   "test": "torque",
+   "doubt_removed_bits": 0.0,
+   "added_usd": 0,
+   "added_hours": 4.0,
+   "total_usd": 1488,
+   "total_hours": 90.5,
+   "can_change_the_call": false
+  },
+  {
+   "test": "heat",
+   "doubt_removed_bits": 0.0,
+   "added_usd": 0,
+   "added_hours": 6.0,
+   "total_usd": 1488,
+   "total_hours": 96.5,
+   "can_change_the_call": false
+  }
+ ],
+ "doubt_at_start_bits": 2.54,
+ "changes_the_call": {
+  "noise.noise": [
+   81,
+   729
+  ],
+  "latency.fast": [
+   486,
+   729
+  ],
+  "latency.reaction": [
+   486,
+   729
+  ],
+  "touch.works": [
+   145,
+   729
+  ],
+  "touch.insensitive": [
+   81,
+   729
+  ],
+  "cut.stops": [
+   243,
+   729
+  ],
+  "freeze.frozen": [
+   261,
+   729
+  ]
+ },
+ "chance_of_each_call": {
+  "A reason for extra hardware stands on this small joint at 24 V: a faster local reaction": 0.383,
+  "No reason for custom hardware found on this small joint at 24 V": 0.184,
+  "Not decided yet": 0.175,
+  "A reason for extra hardware stands on this small joint at 24 V: a faster local reaction, a stop that works when the drive program has frozen": 0.073,
+  "A reason for extra hardware stands on this small joint at 24 V: a stop that works when the drive program has frozen": 0.07,
+  "A reason for extra hardware stands on this small joint at 24 V: finer current sensing, a faster local reaction": 0.045,
+  "A reason for extra hardware stands on this small joint at 24 V: finer current sensing": 0.043,
+  "No reason found for finer sensing or a faster reaction on this small joint at 24 V. Stopping a frozen drive is still open": 0.009,
+  "A reason for extra hardware stands on this small joint at 24 V: finer current sensing, a faster local reaction, a stop that works when the drive program has frozen": 0.009,
+  "A reason for extra hardware stands on this small joint at 24 V: finer current sensing, a stop that works when the drive program has frozen": 0.008
+ },
+ "first_test": {
+  "low": {
+   "equipment_usd": 593,
+   "hours": 30.0,
+   "with_labour_usd": 1943
+  },
+  "likely": {
+   "equipment_usd": 958,
+   "hours": 30.0,
+   "with_labour_usd": 2308
+  },
+  "high": {
+   "equipment_usd": 1725,
+   "hours": 30.0,
+   "with_labour_usd": 3075
+  }
+ },
+ "noise_alone": {
+  "equipment_usd": 378,
+  "hours": 12.0,
+  "with_labour_usd": 918
+ },
+ "noise_first_on_a_c1": {
+  "equipment_usd": 298,
+  "hours": 12.0,
+  "with_labour_usd": 838
+ },
+ "deciding_set_on_a_c1": {
+  "equipment_usd": 1088,
+  "hours": 68.5,
+  "with_labour_usd": 4170
+ },
+ "deciding_set": {
+  "low": {
+   "equipment_usd": 703,
+   "hours": 68.5,
+   "with_labour_usd": 3786
+  },
+  "likely": {
+   "equipment_usd": 1168,
+   "hours": 68.5,
+   "with_labour_usd": 4250
+  },
+  "high": {
+   "equipment_usd": 2125,
+   "hours": 68.5,
+   "with_labour_usd": 5208
+  }
+ },
+ "everything": {
+  "equipment_usd": 1488,
+  "hours": 96.5,
+  "with_labour_usd": 5830
+ },
+ "places_when_judgments_are_shaken": {
+  "noise": {
+   "median": 4.0,
+   "nine_in_ten": [
+    1.0,
+    4.0
+   ]
+  },
+  "latency": {
+   "median": 1.0,
+   "nine_in_ten": [
+    1.0,
+    3.0
+   ]
+  },
+  "touch": {
+   "median": 5.0,
+   "nine_in_ten": [
+    2.0,
+    5.0
+   ]
+  },
+  "cut": {
+   "median": 2.0,
+   "nine_in_ten": [
+    2.0,
+    4.0
+   ]
+  },
+  "freeze": {
+   "median": 3.0,
+   "nine_in_ten": [
+    3.0,
+    5.0
+   ]
+  },
+  "steps": {
+   "median": 6.0,
+   "nine_in_ten": [
+    6.0,
+    6.0
+   ]
+  },
+  "friction": {
+   "median": 7.0,
+   "nine_in_ten": [
+    7.0,
+    9.0
+   ]
+  },
+  "torque": {
+   "median": 8.0,
+   "nine_in_ten": [
+    7.0,
+    9.0
+   ]
+  },
+  "heat": {
+   "median": 9.0,
+   "nine_in_ten": [
+    8.0,
+    9.0
+   ]
+  }
+ },
+ "order_at_low_prices": [
+  "latency",
+  "cut",
+  "freeze",
+  "noise",
+  "touch",
+  "steps",
+  "friction",
+  "torque",
+  "heat"
+ ],
+ "order_at_high_prices": [
+  "latency",
+  "cut",
+  "freeze",
+  "noise",
+  "touch",
+  "steps",
+  "friction",
+  "torque",
+  "heat"
+ ]
+}

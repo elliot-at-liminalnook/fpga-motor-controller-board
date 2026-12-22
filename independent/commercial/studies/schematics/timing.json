@@ -1,0 +1,49 @@
+{
+ "label": "estimate; outside switch, stray capacitance and transistor time are assumed",
+ "moteus": {
+  "reset_pin_s": 1.2039728043259361e-05,
+  "reset_filter_s": 3.5e-07,
+  "all_off_line_s": 1.4170660197866438e-06,
+  "enable_line_s": 4.251198059359932e-06,
+  "driver_s": 2e-07,
+  "transistor_s": 1e-06,
+  "total_s": 1.5006794063046006e-05
+ },
+ "vesc6_mk5": {
+  "reset_pin_s": 1.2039728043259361e-05,
+  "reset_filter_s": 3e-07,
+  "enable_line_s": 1.2882418361696763e-06,
+  "driver_s": 2e-07,
+  "transistor_s": 1e-06,
+  "total_s": 1.4827969879429038e-05
+ },
+ "st_b_g431b_esc1": {
+  "reset_pin_s": 1.2039728043259361e-05,
+  "reset_filter_s": 3.5e-07,
+  "input_line_s": 4.7307441621856203e-05,
+  "driver_s": 1.05e-07,
+  "transistor_s": 1e-06,
+  "total_s": 6.080216966511556e-05
+ },
+ "enable_low_alone_DRV832x_s": [
+  5e-05,
+  0.0004
+ ],
+ "enable_low_alone_DRV835x_max_s": 0.001,
+ "series_resistor_all_off": {
+  "high_V": 2.892199824715162,
+  "fight_mA": 0.7021276595744681,
+  "needs_V": 1.5
+ },
+ "series_resistor_enable": {
+  "high_V": 3.151862464183381,
+  "fight_mA": 0.7021276595744681,
+  "needs_V": 1.5
+ },
+ "speed_added_rad_s": {
+  "moteus_reset": 0.0038897610211415246,
+  "enable_low_alone_400us": 0.10368,
+  "certified_6_3ms": 1.63296,
+  "supply_cut_8ms": 2.0736
+ }
+}

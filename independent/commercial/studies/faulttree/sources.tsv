@@ -1,0 +1,19 @@
+source	url	status on 2026-12-21	sha256 or local folder
+TI SLVAEV7 DRV8703-Q1 failure rates	https://www.ti.com/lit/pdf/slvaev7	stored	cdc38d91e42e8e4af963fe05f8ab6266430897af4b08e647040b2e81c9ef4e7f
+TI SFFS056A DRV8243-Q1 failure rates	https://www.ti.com/lit/pdf/sffs056	stored	a03666dbbc6c5ec8bfc74ca45d1bf31b72ca133eb19372b645754c4d70964d46
+TI SFFS363 TMAG5123-Q1 failure rates	https://www.ti.com/lit/pdf/sffs363	stored	c343b4c6d601475c3a9f40d6dac3c731fba2c5057633cf056b7bc6c093e4334d
+Renesas NP series reliability report APR-22-H0282	https://www.renesas.com/en/document/prr/np-series-usmo4pch-mp25-reliability-report-aec-q101?r=499181	stored	e89607d1b6e834ae9b6770b7583fa3820949d48f48be56bff22bd387c2922bc6
+Novanta Everest S NET torque-off page	https://drives.novantamotion.com/evs-net/safe-torque-off-sto	stored by market study	data/raw/market/nov-evs-sto
+Nanotec N6 STO manual 1.0.7	https://www.nanotec.com/fileadmin/files/Handbuecher/Motorsteuerungen/n6/safe-torque-off/N6_Functional_Description_STO_V1.0.7.pdf	stored by market study	data/raw/market/nt-sto
+MIL-HDBK-217F MOSFET factors in arXiv 1910.03555 Table 3 and its worked table	https://arxiv.org/pdf/1910.03555	read, not stored	572a5206a9cafbc0ac0c539d935d524913d0b0b25450d7bf49b34d590b8f45e3
+Bell and Williams, HEART consolidation, IChemE Hazards 26 paper 59	https://www.icheme.org/media/11796/hazards-26-paper-59-consolidation-of-the-heart-human-reliability-assessment-principles.pdf	read, not stored	7ee20f33d097aff5e32a822f3856f2a6597fcb1f3f2dd201c64878ce6ce38f18
+Atkeson et al., What Happened at the DARPA Robotics Challenge, and Why	http://chenggang-liu.com/publications/jfr-what.pdf	read, not stored	716708ec6c74c6c15ae36130dd8544b8c5dbe788b4ac47402ea3826cfbe9236c
+Carlson, USF thesis 980, abstract	https://digitalcommons.usf.edu/etd/980	page read	
+Layne, robot-related fatalities 1992-2017, abstract	https://stacks.cdc.gov/view/cdc/230667	page read	
+HSE Out of Control cause shares, through FMLink	https://www.fmlink.com/?p=18122	page read, second hand	
+Lifecycle Insights respin count, through I-Connect007	https://iconnect007.com/article/125926/cutting-respins-journey-to-the-singlespin-pcb/125929/design	page read, second hand	
+HEART task type F, 0.003	https://en.wikipedia.org/wiki/Human_error_assessment_and_reduction_technique	page read, second hand	
+Ganssle, latent defects	https://www.ganssle.com/rants/latentdefects.htm	search summary only; page redirected	
+NAVSEA connector failure modes	https://www.navsea.navy.mil/Portals/103/Documents/NSWC_Crane/SD-18/PDFs/Products/Connectors/ConnectorsFailure.pdf	search summary only	
+MIL-HDBK-217F and 338B, FMD-91	navsea.navy.mil, apps.dtic.mil	refused automated reading; not worked around	
+FIDES guide		not looked up; no number from it used	

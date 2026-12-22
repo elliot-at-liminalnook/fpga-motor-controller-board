@@ -1,0 +1,54 @@
+{"firmware": "pinned", "pwm_arg": 0, "kind": "info", "channel": "git", "value": "Object(Object { fields: [('hash', Array([UInt(223), UInt(215), UInt(77), UInt(182), UInt(92), UInt(227), UInt(59), UInt(142), UInt(138), UInt(123), UInt(217), UInt(195), UInt(122), UInt(252), UInt(50), UInt(226), UInt(237), UInt(122), UInt(31), UInt(229)])), ('dirty', Boolean(false)), ('timestamp', UInt(1797889250))] })"}
+{"firmware": "pinned", "pwm_arg": 0, "kind": "info", "channel": "firmware", "value": "Object(Object { fields: [('version', UInt(65792)), ('serial_number', Array([UInt(0), UInt(0), UInt(0)])), ('model', UInt(0)), ('family', UInt(2)), ('hwrev', UInt(0))] })"}
+{"firmware": "pinned", "pwm_arg": 0, "kind": "config", "board": "moteus-c1", "key": "servo.pwm_rate_hz", "value": "30000"}
+{"firmware": "pinned", "pwm_arg": 0, "kind": "config", "board": "moteus-c1", "key": "servo.default_timeout_s", "value": "0.1"}
+{"firmware": "pinned", "pwm_arg": 0, "kind": "config", "board": "moteus-c1", "key": "servo.timeout_mode", "value": "12"}
+{"firmware": "pinned", "pwm_arg": 0, "kind": "config", "board": "moteus-c1", "key": "servo.timeout_max_torque_Nm", "value": "5"}
+{"firmware": "pinned", "pwm_arg": 0, "kind": "config", "board": "moteus-c1", "key": "servo.max_current_A", "value": "20"}
+{"firmware": "pinned", "pwm_arg": 0, "kind": "config", "board": "moteus-c1", "key": "servo.fault_position_error", "value": "nan"}
+{"firmware": "pinned", "pwm_arg": 0, "kind": "config", "board": "moteus-c1", "key": "servo.fault_velocity_error", "value": "nan"}
+{"firmware": "pinned", "pwm_arg": 0, "kind": "config", "board": "moteus-c1", "key": "servo.max_position_slip", "value": "nan"}
+{"firmware": "pinned", "pwm_arg": 0, "kind": "config", "board": "moteus-c1", "key": "servo.fw.enable", "value": "0"}
+{"firmware": "pinned", "pwm_arg": 0, "kind": "config", "board": "moteus-c1", "key": "servo.timing_fault", "value": "0"}
+{"firmware": "pinned", "pwm_arg": 0, "kind": "config", "board": "moteus-c1", "key": "servo.pid_position.kp", "value": "4"}
+{"firmware": "pinned", "pwm_arg": 0, "kind": "config", "board": "moteus-c1", "key": "servo.pid_position.kd", "value": "0.05"}
+{"firmware": "pinned", "pwm_arg": 0, "kind": "config", "board": "moteus-c1", "key": "servo.current_sense_ohm", "value": "0.002"}
+{"firmware": "pinned", "pwm_arg": 0, "kind": "config", "board": "moteus-c1", "key": "drv8323_conf.csa_gain", "value": "20"}
+{"firmware": "pinned", "pwm_arg": 0, "kind": "config", "board": "moteus-c1", "key": "servo.max_voltage", "value": "54"}
+{"firmware": "pinned", "pwm_arg": 0, "kind": "config", "board": "moteus-c1", "key": "drv8323_conf.dead_time_ns", "value": "50"}
+{"firmware": "pinned", "pwm_arg": 0, "kind": "info", "channel": "git", "value": "Object(Object { fields: [('hash', Array([UInt(223), UInt(215), UInt(77), UInt(182), UInt(92), UInt(227), UInt(59), UInt(142), UInt(138), UInt(123), UInt(217), UInt(195), UInt(122), UInt(252), UInt(50), UInt(226), UInt(237), UInt(122), UInt(31), UInt(229)])), ('dirty', Boolean(false)), ('timestamp', UInt(1797889250))] })"}
+{"firmware": "pinned", "pwm_arg": 0, "kind": "info", "channel": "firmware", "value": "Object(Object { fields: [('version', UInt(65792)), ('serial_number', Array([UInt(0), UInt(0), UInt(0)])), ('model', UInt(0)), ('family', UInt(1)), ('hwrev', UInt(1))] })"}
+{"firmware": "pinned", "pwm_arg": 0, "kind": "config", "board": "moteus-n1", "key": "servo.pwm_rate_hz", "value": "20000"}
+{"firmware": "pinned", "pwm_arg": 0, "kind": "config", "board": "moteus-n1", "key": "servo.default_timeout_s", "value": "0.1"}
+{"firmware": "pinned", "pwm_arg": 0, "kind": "config", "board": "moteus-n1", "key": "servo.timeout_mode", "value": "12"}
+{"firmware": "pinned", "pwm_arg": 0, "kind": "config", "board": "moteus-n1", "key": "servo.timeout_max_torque_Nm", "value": "5"}
+{"firmware": "pinned", "pwm_arg": 0, "kind": "config", "board": "moteus-n1", "key": "servo.max_current_A", "value": "100"}
+{"firmware": "pinned", "pwm_arg": 0, "kind": "config", "board": "moteus-n1", "key": "servo.fault_position_error", "value": "nan"}
+{"firmware": "pinned", "pwm_arg": 0, "kind": "config", "board": "moteus-n1", "key": "servo.fault_velocity_error", "value": "nan"}
+{"firmware": "pinned", "pwm_arg": 0, "kind": "config", "board": "moteus-n1", "key": "servo.max_position_slip", "value": "nan"}
+{"firmware": "pinned", "pwm_arg": 0, "kind": "config", "board": "moteus-n1", "key": "servo.fw.enable", "value": "0"}
+{"firmware": "pinned", "pwm_arg": 0, "kind": "config", "board": "moteus-n1", "key": "servo.timing_fault", "value": "0"}
+{"firmware": "pinned", "pwm_arg": 0, "kind": "config", "board": "moteus-n1", "key": "servo.pid_position.kp", "value": "4"}
+{"firmware": "pinned", "pwm_arg": 0, "kind": "config", "board": "moteus-n1", "key": "servo.pid_position.kd", "value": "0.05"}
+{"firmware": "pinned", "pwm_arg": 0, "kind": "config", "board": "moteus-n1", "key": "servo.current_sense_ohm", "value": "0.0005"}
+{"firmware": "pinned", "pwm_arg": 0, "kind": "config", "board": "moteus-n1", "key": "drv8323_conf.csa_gain", "value": "20"}
+{"firmware": "pinned", "pwm_arg": 0, "kind": "config", "board": "moteus-n1", "key": "servo.max_voltage", "value": "56"}
+{"firmware": "pinned", "pwm_arg": 0, "kind": "config", "board": "moteus-n1", "key": "drv8323_conf.dead_time_ns", "value": "50"}
+{"firmware": "pinned", "pwm_arg": 0, "kind": "info", "channel": "git", "value": "Object(Object { fields: [('hash', Array([UInt(223), UInt(215), UInt(77), UInt(182), UInt(92), UInt(227), UInt(59), UInt(142), UInt(138), UInt(123), UInt(217), UInt(195), UInt(122), UInt(252), UInt(50), UInt(226), UInt(237), UInt(122), UInt(31), UInt(229)])), ('dirty', Boolean(false)), ('timestamp', UInt(1797889250))] })"}
+{"firmware": "pinned", "pwm_arg": 0, "kind": "info", "channel": "firmware", "value": "Object(Object { fields: [('version', UInt(65792)), ('serial_number', Array([UInt(0), UInt(0), UInt(0)])), ('model', UInt(0)), ('family', UInt(3)), ('hwrev', UInt(0))] })"}
+{"firmware": "pinned", "pwm_arg": 0, "kind": "config", "board": "moteus-x1", "key": "servo.pwm_rate_hz", "value": "15000"}
+{"firmware": "pinned", "pwm_arg": 0, "kind": "config", "board": "moteus-x1", "key": "servo.default_timeout_s", "value": "0.1"}
+{"firmware": "pinned", "pwm_arg": 0, "kind": "config", "board": "moteus-x1", "key": "servo.timeout_mode", "value": "12"}
+{"firmware": "pinned", "pwm_arg": 0, "kind": "config", "board": "moteus-x1", "key": "servo.timeout_max_torque_Nm", "value": "5"}
+{"firmware": "pinned", "pwm_arg": 0, "kind": "config", "board": "moteus-x1", "key": "servo.max_current_A", "value": "120"}
+{"firmware": "pinned", "pwm_arg": 0, "kind": "config", "board": "moteus-x1", "key": "servo.fault_position_error", "value": "nan"}
+{"firmware": "pinned", "pwm_arg": 0, "kind": "config", "board": "moteus-x1", "key": "servo.fault_velocity_error", "value": "nan"}
+{"firmware": "pinned", "pwm_arg": 0, "kind": "config", "board": "moteus-x1", "key": "servo.max_position_slip", "value": "nan"}
+{"firmware": "pinned", "pwm_arg": 0, "kind": "config", "board": "moteus-x1", "key": "servo.fw.enable", "value": "0"}
+{"firmware": "pinned", "pwm_arg": 0, "kind": "config", "board": "moteus-x1", "key": "servo.timing_fault", "value": "0"}
+{"firmware": "pinned", "pwm_arg": 0, "kind": "config", "board": "moteus-x1", "key": "servo.pid_position.kp", "value": "4"}
+{"firmware": "pinned", "pwm_arg": 0, "kind": "config", "board": "moteus-x1", "key": "servo.pid_position.kd", "value": "0.05"}
+{"firmware": "pinned", "pwm_arg": 0, "kind": "config", "board": "moteus-x1", "key": "servo.current_sense_ohm", "value": "0.0005"}
+{"firmware": "pinned", "pwm_arg": 0, "kind": "config", "board": "moteus-x1", "key": "drv8323_conf.csa_gain", "value": "20"}
+{"firmware": "pinned", "pwm_arg": 0, "kind": "config", "board": "moteus-x1", "key": "servo.max_voltage", "value": "56"}
+{"firmware": "pinned", "pwm_arg": 0, "kind": "config", "board": "moteus-x1", "key": "drv8323_conf.dead_time_ns", "value": "50"}

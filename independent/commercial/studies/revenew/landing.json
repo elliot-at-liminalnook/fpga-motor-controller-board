@@ -1,0 +1,219 @@
+{
+ "pin": "0058b8ec1c68fe114283521ef4935cce0ad97ad7",
+ "label": "our simulation",
+ "result": {
+  "runs": 240,
+  "project_settled": 158,
+  "project_flags": 55,
+  "ours_settled": 159,
+  "ours_flags": 55,
+  "travel_agree": 240,
+  "settled_agree": 239,
+  "peak_error_median": 0.0018086186319959952,
+  "peak_error_max": 0.04776751548503411,
+  "hand_ratio_median": 1.0204038445088774,
+  "hand_ratio_range": [
+   0.6397642563720464,
+   1.1123940550786322
+  ],
+  "slower_drive": {
+   "0.1 ms": 159,
+   "0.5 ms": 152,
+   "1 ms": 128,
+   "2 ms": 93,
+   "5 ms": 12
+  },
+  "M83_no_motor_same_peak": {
+   "8": {
+    "same": 12,
+    "of": 20,
+    "flagged_same": 4,
+    "flagged": 4
+   },
+   "14": {
+    "same": 20,
+    "of": 20,
+    "flagged_same": 13,
+    "flagged": 13
+   }
+  },
+  "M83": {
+   "6": {
+    "project": [
+     20
+    ],
+    "project_worst": [
+     384.8497655496954
+    ],
+    "ours": {
+     "of": 20,
+     "settled": 20,
+     "flagged": 4,
+     "both": 16,
+     "worst_N": 384.4073234298181,
+     "mean_N": 253.83460207608874
+    },
+    "heavier_rotor": {
+     "of": 20,
+     "settled": 20,
+     "flagged": 4,
+     "both": 16,
+     "worst_N": 453.81492116916604,
+     "mean_N": 278.60362222487083
+    }
+   },
+   "8": {
+    "project": [
+     20
+    ],
+    "project_worst": [
+     465.87433652929
+    ],
+    "ours": {
+     "of": 20,
+     "settled": 20,
+     "flagged": 4,
+     "both": 16,
+     "worst_N": 465.7199264884524,
+     "mean_N": 285.8932033501434
+    },
+    "heavier_rotor": {
+     "of": 20,
+     "settled": 20,
+     "flagged": 7,
+     "both": 13,
+     "worst_N": 561.1328699783643,
+     "mean_N": 321.57847031844346
+    }
+   },
+   "8.5": {
+    "project": [],
+    "project_worst": [],
+    "ours": {
+     "of": 20,
+     "settled": 20,
+     "flagged": 4,
+     "both": 16,
+     "worst_N": 486.9764660362853,
+     "mean_N": 294.7431254108638
+    },
+    "heavier_rotor": {
+     "of": 20,
+     "settled": 20,
+     "flagged": 9,
+     "both": 11,
+     "worst_N": 586.6267039321143,
+     "mean_N": 334.6409016221898
+    }
+   },
+   "10": {
+    "project": [],
+    "project_worst": [],
+    "ours": {
+     "of": 20,
+     "settled": 20,
+     "flagged": 7,
+     "both": 13,
+     "worst_N": 549.2106502745725,
+     "mean_N": 319.3786473447083
+    },
+    "heavier_rotor": {
+     "of": 20,
+     "settled": 20,
+     "flagged": 13,
+     "both": 7,
+     "worst_N": 658.962095363041,
+     "mean_N": 373.2674732026281
+    }
+   },
+   "11.25": {
+    "project": [],
+    "project_worst": [],
+    "ours": {
+     "of": 20,
+     "settled": 20,
+     "flagged": 10,
+     "both": 10,
+     "worst_N": 598.7073727648692,
+     "mean_N": 341.97614804171707
+    },
+    "heavier_rotor": {
+     "of": 20,
+     "settled": 20,
+     "flagged": 13,
+     "both": 7,
+     "worst_N": 714.1204571735024,
+     "mean_N": 404.2138139572307
+    }
+   },
+   "12": {
+    "project": [
+     20
+    ],
+    "project_worst": [
+     627.333788541429
+    ],
+    "ours": {
+     "of": 20,
+     "settled": 20,
+     "flagged": 11,
+     "both": 9,
+     "worst_N": 627.1830177092281,
+     "mean_N": 356.6742561150364
+    },
+    "heavier_rotor": {
+     "of": 20,
+     "settled": 20,
+     "flagged": 14,
+     "both": 6,
+     "worst_N": 744.9244162347212,
+     "mean_N": 422.40262258682895
+    }
+   },
+   "14": {
+    "project": [],
+    "project_worst": [],
+    "ours": {
+     "of": 20,
+     "settled": 20,
+     "flagged": 13,
+     "both": 7,
+     "worst_N": 698.2216863037187,
+     "mean_N": 394.8796329302049
+    },
+    "heavier_rotor": {
+     "of": 20,
+     "settled": 20,
+     "flagged": 14,
+     "both": 6,
+     "worst_N": 818.8750961378951,
+     "mean_N": 466.648899870893
+    }
+   },
+   "16": {
+    "project": [
+     20
+    ],
+    "project_worst": [
+     762.0431269943997
+    ],
+    "ours": {
+     "of": 20,
+     "settled": 20,
+     "flagged": 14,
+     "both": 6,
+     "worst_N": 761.9120384394502,
+     "mean_N": 432.49813484459884
+    },
+    "heavier_rotor": {
+     "of": 20,
+     "settled": 20,
+     "flagged": 15,
+     "both": 5,
+     "worst_N": 881.7292098951907,
+     "mean_N": 504.90706103873083
+    }
+   }
+  }
+ }
+}

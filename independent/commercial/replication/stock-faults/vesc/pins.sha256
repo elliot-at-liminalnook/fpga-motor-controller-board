@@ -1,0 +1,4 @@
+85bac9b8d999d9cec4236801fef600bc5f6f6ca854a62f11552d5cd589da5afe  encoder/encoder.c
+3bbde267f0ff5ddf98fffded652b184b8e1e028e6206f52a12938716061ec491  motor/mc_interface.c
+1eb178f2d6d516f264eabce69f1834f38235cdaaa295f33229d5ecaadb5427dd  motor/mcpwm_foc.c
+a65642be4d7213b5c0d2de9f650752c47651cd94e2c1ad2ec143e5f04fe0a5b3  driver/spi_bb.c

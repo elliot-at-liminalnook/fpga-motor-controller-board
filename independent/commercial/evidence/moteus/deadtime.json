@@ -1,0 +1,74 @@
+{
+ "c1 0 ns, 0.0 A, 5 rad/s": {
+  "iq_error_ma": 0.14668397960441446,
+  "iq_ripple_rms_ma": 16.574713400409887
+ },
+ "c1 0 ns, 0.5 A, 5 rad/s": {
+  "iq_error_ma": 0.26685170166140804,
+  "iq_ripple_rms_ma": 16.791279273551837
+ },
+ "c1 50 ns, 0.0 A, 5 rad/s": {
+  "iq_error_ma": -1.2060043762127703,
+  "iq_ripple_rms_ma": 2.4735660371642387
+ },
+ "c1 50 ns, 0.5 A, 5 rad/s": {
+  "iq_error_ma": -0.3170532202959042,
+  "iq_ripple_rms_ma": 20.07110059936312
+ },
+ "c1 231 ns, 0.0 A, 5 rad/s": {
+  "iq_error_ma": -5.637369201710962,
+  "iq_ripple_rms_ma": 11.483843266014873
+ },
+ "c1 231 ns, 0.5 A, 5 rad/s": {
+  "iq_error_ma": -1.3808659409814128,
+  "iq_ripple_rms_ma": 48.86678145048246
+ },
+ "n1 0 ns, 0.0 A, 5 rad/s": {
+  "iq_error_ma": -3.472489774247734,
+  "iq_ripple_rms_ma": 26.436916974244827
+ },
+ "n1 0 ns, 0.5 A, 5 rad/s": {
+  "iq_error_ma": -1.5499976534746884,
+  "iq_ripple_rms_ma": 16.84701214136941
+ },
+ "n1 50 ns, 0.0 A, 5 rad/s": {
+  "iq_error_ma": -39.3709508323003,
+  "iq_ripple_rms_ma": 0.4904767916924244
+ },
+ "n1 50 ns, 0.5 A, 5 rad/s": {
+  "iq_error_ma": 5.127258192417328,
+  "iq_ripple_rms_ma": 19.59898770983651
+ },
+ "n1 118 ns, 0.0 A, 5 rad/s": {
+  "iq_error_ma": -38.77247509239021,
+  "iq_ripple_rms_ma": 0.04563316448790305
+ },
+ "n1 118 ns, 0.5 A, 5 rad/s": {
+  "iq_error_ma": 3.6747090775628433,
+  "iq_ripple_rms_ma": 21.27487522099973
+ },
+ "x1 0 ns, 0.0 A, 5 rad/s": {
+  "iq_error_ma": -2.6255867631118983,
+  "iq_ripple_rms_ma": 16.191414897181218
+ },
+ "x1 0 ns, 0.5 A, 5 rad/s": {
+  "iq_error_ma": 1.00563199232917,
+  "iq_ripple_rms_ma": 15.059739978289766
+ },
+ "x1 50 ns, 0.0 A, 5 rad/s": {
+  "iq_error_ma": -1.8420074250935197,
+  "iq_ripple_rms_ma": 14.113200333055328
+ },
+ "x1 50 ns, 0.5 A, 5 rad/s": {
+  "iq_error_ma": 5.282564509278442,
+  "iq_ripple_rms_ma": 14.250693465621788
+ },
+ "x1 875 ns, 0.0 A, 5 rad/s": {
+  "iq_error_ma": -6.927359943214877,
+  "iq_ripple_rms_ma": 26.174153285184367
+ },
+ "x1 875 ns, 0.5 A, 5 rad/s": {
+  "iq_error_ma": 9.098342987226449,
+  "iq_ripple_rms_ma": 81.39389525897047
+ }
+}

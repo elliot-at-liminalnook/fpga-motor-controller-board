@@ -1,0 +1,407 @@
+{
+ "about": "Published measurements of what gears do to torque. Sizes in bytes. Paths are under independent/commercial/data/raw/mechanics/ (git-ignored; run fetch.sh).",
+ "sources": [
+  {
+   "id": "dxl-bench",
+   "title": "Data for \"How Actuator Model Choice Changes Policy Rankings in Humanoid Locomotion Simulation\" (servo_bench_logs.zip only)",
+   "authors": "Jaesik Jeong; Fernando",
+   "url": "https://doi.org/10.5281/zenodo.25367741",
+   "license": "CC-BY-4.0",
+   "use": "raw data analysed (dxl.py)",
+   "transmission": "metal spur gear servo, 272.5:1 for XM540 per ROBOTIS e-manual; the other two ratios not checked",
+   "instrument": "known mass on a known arm; the servo's own current register, angle and voltage",
+   "conditions": "one unit each of XM430-W350, XM540-W270, XH540-W270; 18-40 C; 12 trajectory types; four position gains",
+   "measured": "motor current vs gravity plus inertia torque",
+   "accessed": "2026-12-21",
+   "files": [
+    {
+     "path": "dxl-bench/README.md",
+     "bytes": 2130,
+     "sha256": "57b55a88bc8f4e0e5ae7bd14f2b249964670a7349801b50139a57fad0b406cf2"
+    },
+    {
+     "path": "dxl-bench/SHA256SUMS",
+     "bytes": 348,
+     "sha256": "e530a5038bc57e209bfe759600d2518cc01b3924300a626b18222818b103649b"
+    },
+    {
+     "path": "dxl-bench/servo_bench_logs.zip",
+     "bytes": 68643587,
+     "sha256": "f65e951e1908727f4880f013ed71243609330ee4dc76bf6fec35a981c1d20d8e"
+    }
+   ],
+   "hash_check": "zip SHA-256 equals the publisher's SHA256SUMS",
+   "limits": "No torque sensor. Mass and length uncertainty not stated by the authors."
+  },
+  {
+   "id": "ergocub",
+   "title": "sensorless-torque-control (10 of the resampled hip files)",
+   "authors": "Italian Institute of Technology AMI lab; paper: Ines Sorrentino et al., arXiv 2410.12685",
+   "url": "https://huggingface.co/datasets/ami-iit/sensorless-torque-control",
+   "license": "bsd (dataset card)",
+   "use": "raw data analysed (ergocub.py)",
+   "transmission": "harmonic drive, 100:1 hip yaw and about 160:1 hip roll",
+   "instrument": "drive current; output torque from the makers' rigid-body model, no torque sensor",
+   "conditions": "left and right hips of one ergoCub humanoid, hung, ramps and sinusoids, October 2024",
+   "measured": "motor current vs modelled joint torque",
+   "accessed": "2026-12-21",
+   "files": [
+    {
+     "path": "ergocub/l_hip_roll_ramp_robot_logger_device_2024_10_10_11_59_11_resampled_parsed.pickle",
+     "bytes": 27252523,
+     "sha256": "b9e3ab2f59e2cde36078deb5497f34b378f7574f2f20fd832612d762ea1c8f1f"
+    },
+    {
+     "path": "ergocub/l_hip_roll_sinusoid_robot_logger_device_2024_10_10_11_18_17_resampled_parsed.pickle",
+     "bytes": 21260299,
+     "sha256": "b12b88bad980db07cc275e7e64ca108b8c994e5ead7c52f3a31a7fef78cf3e9a"
+    },
+    {
+     "path": "ergocub/l_hip_roll_sinusoid_robot_logger_device_2024_10_10_11_35_57_resampled_parsed.pickle",
+     "bytes": 6360811,
+     "sha256": "90882a2d7f4fa9ecf8c06aa0824b5b1b711c983ee2046f38ed6d9683b13c56bf"
+    },
+    {
+     "path": "ergocub/l_hip_yaw_ramp_robot_logger_device_2024_10_07_15_39_31_resampled_parsed.pickle",
+     "bytes": 36341323,
+     "sha256": "2826b92b4a05ecc85cabcba770ff91b8b1011cfd75623c122ec87552fee4c3d1"
+    },
+    {
+     "path": "ergocub/l_hip_yaw_sinusoid_robot_logger_device_2024_10_07_14_48_57_resampled_parsed.pickle",
+     "bytes": 18103243,
+     "sha256": "4134260c5fef245a0fa8a95259e71c5deefc52e5dc46185e173df6b52afbf41c"
+    },
+    {
+     "path": "ergocub/r_hip_roll_ramp_robot_logger_device_2024_10_10_11_49_29_resampled_parsed.pickle",
+     "bytes": 26796907,
+     "sha256": "e10d594d25367b3c11001e61b0caba7a6228d2645a142e39100d057eef28313d"
+    },
+    {
+     "path": "ergocub/r_hip_roll_sinusoid_robot_logger_device_2024_10_10_11_09_47_resampled_parsed.pickle",
+     "bytes": 29305387,
+     "sha256": "233f731834cc85834a48389f2c0eaec997957211670e973e14850e2463b69015"
+    },
+    {
+     "path": "ergocub/r_hip_roll_sinusoid_robot_logger_device_2024_10_10_11_33_37_resampled_parsed.pickle",
+     "bytes": 6359179,
+     "sha256": "28f36ffc5832e19ee483e3ca2f2a68750cdbc20445fcc8d471340c4a8718154b"
+    },
+    {
+     "path": "ergocub/r_hip_yaw_ramp_robot_logger_device_2024_10_07_14_29_52_resampled_parsed.pickle",
+     "bytes": 38347723,
+     "sha256": "87ea502d86cbd041c134080056850d718b76702efe39688538c791d743aa69f7"
+    },
+    {
+     "path": "ergocub/r_hip_yaw_sinusoid_robot_logger_device_2024_10_07_14_57_42_resampled_parsed.pickle",
+     "bytes": 26616427,
+     "sha256": "d6a8d05502e71cde978a4fc081159e3e49c48fec3ecb5f702fa5d70936c63f6f"
+    }
+   ],
+   "hash_check": "SHA-256 prefixes equal the Hugging Face LFS object ids",
+   "limits": "Full set is 189 GB; 236.7 MB taken."
+  },
+  {
+   "id": "lowcost-servo",
+   "title": "SO-101 joint 2 with HX-30HM bus servo, triple IMU",
+   "authors": "Yalan Xu; Jin Tian",
+   "url": "https://doi.org/10.5281/zenodo.23872294",
+   "license": "data CC-BY-4.0, code MIT",
+   "use": "read, one summary used",
+   "transmission": "hobby spur servo, 345:1",
+   "instrument": "three inertial sensors; servo load register",
+   "conditions": "28 stiffness runs",
+   "measured": "stiffness 6.788 N.m/rad, play 0.95 deg",
+   "accessed": "2026-12-21",
+   "files": [
+    {
+     "path": "lowcost-servo/backward_inference_ilc_servo_joint.zip",
+     "bytes": 7679331,
+     "sha256": "bbbf8063b68ce2f37d1135fd76ef78e58fe22f3f2993a1502eceeafa45153df6"
+    }
+   ],
+   "hash_check": "MD5 equals Zenodo",
+   "limits": "Low-speed friction points rejected: load register saturated at 1054 counts and torque scaled from the nameplate."
+  },
+  {
+   "id": "hd-ripple",
+   "title": "eRob70H50I harmonic joint friction and ripple",
+   "authors": "Fenhua Zhang; Xianmin Zhang",
+   "url": "https://doi.org/10.5281/zenodo.23874408",
+   "license": "CC-BY-4.0",
+   "use": "derived files read",
+   "transmission": "harmonic drive, 50:1, unloaded",
+   "instrument": "drive current and output encoder",
+   "conditions": "one unit, 1155 steady samples, 49 breakaway trials, 30-32 C winding",
+   "measured": "unloaded friction current 168-589 mA; breakaway 280 mA",
+   "accessed": "2026-12-21",
+   "files": [
+    {
+     "path": "hd-ripple/05_derived_results.zip",
+     "bytes": 3311919,
+     "sha256": "eefc777a5769629485ec22823bdf6864cab4e1e2f200f966bb6f1cc949968a36"
+    },
+    {
+     "path": "hd-ripple/06_code_metadata_figures.zip",
+     "bytes": 6334532,
+     "sha256": "c3cdd873e43489529229d711966c848967da6f73b4837e13f0d80be6f34e5e8f"
+    },
+    {
+     "path": "hd-ripple/CITATION.cff",
+     "bytes": 740,
+     "sha256": "4ac05838fb81a126153e2b13e353aa5d2b72a778d749c3a81dd6a76cf83a733d"
+    },
+    {
+     "path": "hd-ripple/LICENSE.txt",
+     "bytes": 921,
+     "sha256": "8ecc4aab51ff6f3ae0960917808162f31f0edde555f1a338ca87ab6946537aa0"
+    },
+    {
+     "path": "hd-ripple/MANIFEST.sha256.csv",
+     "bytes": 28905,
+     "sha256": "360141ae3f3ddde2c628a9935160e7208de6f350ae229c28ec7ca317371c041c"
+    },
+    {
+     "path": "hd-ripple/README.md",
+     "bytes": 5269,
+     "sha256": "cd9876f57b4274174185cbda71b26edacce1c9051534ce37edbc6ff38bc1872d"
+    }
+   ],
+   "hash_check": "MD5 of both zips equals Zenodo",
+   "limits": "No load torque. 794 MB of raw parts not downloaded."
+  },
+  {
+   "id": "ak80-9",
+   "title": "Enhancing Voluntary Motion with Modular, Backdrivable, Powered Hip and Knee Orthoses",
+   "authors": "C. Nesler, G. Thomas, N. Divekar, E. J. Rouse, R. D. Gregg",
+   "url": "https://arxiv.org/abs/2110.01562",
+   "license": "copyright of the authors; read, not redistributed",
+   "use": "paper, printed numbers used",
+   "transmission": "planetary 9:1 (CubeMars AK80-9)",
+   "instrument": "rotary load cell",
+   "conditions": "motor against motor, to 20 A q-axis",
+   "measured": "0.37 N.m plus 8.8% friction; motor constant 0.147 to 0.125 N.m/A; 95% of errors under 0.39 N.m after fitting",
+   "accessed": "2026-12-21",
+   "pdf_sha256": "4adc54f17572fe6a39bed146ad08e13059d851d69e63b2234b76837a54d116bb",
+   "limits": "The 0.39 N.m is reported for the regression, after a 2 Hz low-pass filter; the paper names no separate test data for it. The 8.8% multiplies ideal motor-side torque (current x motor constant x gear ratio), not output load."
+  },
+  {
+   "id": "ak10-9",
+   "title": "Human-Exoskeleton Interaction Force Estimation Based on Quasi-Direct Drive Actuators",
+   "authors": "J. Seiler, N. Schaefer, G. Zhao, B. Latsch, M. Grimmer, P. Beckerle, M. Kupnik",
+   "url": "https://tuprints.ulb.tu-darmstadt.de/server/api/core/bitstreams/6720369c-1ee4-45f1-a18c-cf3c1f4a25c6/content",
+   "license": "copyright of the authors; read, not redistributed",
+   "use": "paper, printed numbers used",
+   "transmission": "planetary 9:1 (CubeMars AK10-9 V1.1), two units",
+   "instrument": "slip-ring torque sensor, 0.2 N.m accuracy",
+   "conditions": "252 static conditions",
+   "measured": "catalog motor constant: 3.07 N.m RMS error over the full 50 A range, similar to the fitted constant within +-15 A (static test). Torque-speed grid: 0.63 N.m mean error with a fitted linear constant and Coulomb friction, 0.47 adding motor saturation, 0.42 adding load-dependent friction; 58.95 Hz torque bandwidth; ripple 1.86 N.m peak to peak at zero current",
+   "accessed": "2026-12-21",
+   "pdf_sha256": "21e8c2643a7b46bb65c9803b06dfd9996383c61345c1ebf570cdf3c8200e9103",
+   "limits": "The load-dependent term was fitted on this type of grid test. The paper mentions further data sets for validation but does not say which data gave 0.42. 3.07 is RMS and mostly motor saturation; do not compare it with the mean errors."
+  },
+  {
+   "id": "cycloidal-qdd",
+   "title": "Cycloidal Quasi-Direct Drive Actuator Designs with Learning-based Torque Estimation for Legged Robotics",
+   "authors": "A. Zhu, Y. Tanaka, F. Rafeedi, D. Hong",
+   "url": "https://arxiv.org/abs/2410.16591",
+   "license": "copyright of the authors; read, not redistributed",
+   "use": "paper, printed numbers used",
+   "transmission": "cycloidal 10:1",
+   "instrument": "in-line torque sensor",
+   "conditions": "one prototype",
+   "measured": "back-drive 1.99 N.m still, 1.36 moving; play 7.03 arcmin; 34.3 Hz; learned estimator 0.97 N.m RMS against 2.46 baseline",
+   "accessed": "2026-12-21",
+   "pdf_sha256": "fd9f0a5b0f8359dcf3a4086b65225d3bf7484e2e7ea554938be2ca0bbb4d03b7"
+  },
+  {
+   "id": "printed-planetary",
+   "title": "Design and Characterization of 3D Printed, Open-Source Actuators for Legged Locomotion",
+   "authors": "K. Urs, C. Enninful Adu, E. J. Rouse, T. Y. Moore",
+   "url": "https://arxiv.org/abs/2202.12395",
+   "license": "copyright of the authors; read, not redistributed",
+   "use": "paper, printed numbers used",
+   "transmission": "printed planetary 7.5:1 and 15:1",
+   "instrument": "dynamometer",
+   "conditions": "57 h, 420,000 strides",
+   "measured": "play 56 to 82 mrad for a pair as it wears",
+   "accessed": "2026-12-21",
+   "pdf_sha256": "389be7c89de14af2cd19f1556650a17ddfe342c466b57ef2439dc381a9ace949"
+  },
+  {
+   "id": "compact-planetary",
+   "title": "COMPAct",
+   "authors": "A. Singh, D. Kapa, S. Joshi, S. Kolathaya",
+   "url": "https://arxiv.org/abs/2510.07197",
+   "license": "copyright of the authors; read, not redistributed",
+   "use": "paper, printed numbers used",
+   "transmission": "printed planetary, single and compound",
+   "instrument": "dynamometer",
+   "conditions": "two prototypes",
+   "measured": "efficiency 60-80% and 60% against 96% and 93.8% predicted; play 0.59 and 2.6 deg; stiffness 242.7 and 201.6 N.m/rad",
+   "accessed": "2026-12-21",
+   "pdf_sha256": "d857e9f80d0d33855c06be2e84ac1ecfbdbbe899024333c695a240f20fa900b0"
+  },
+  {
+   "id": "capstan",
+   "title": "Synthetic Fiber Capstan Drives For Highly Efficient, Torque Controlled, Robotic Applications",
+   "authors": "A. Mazumdar et al., Sandia",
+   "url": "https://www.osti.gov/pages/servlets/purl/1340266",
+   "license": "copyright of the authors; read, not redistributed",
+   "use": "paper, printed numbers used",
+   "transmission": "capstan 6:1, synthetic rope",
+   "instrument": "in-line torque sensor",
+   "conditions": "16-32 N.m",
+   "measured": "95-96% transmission efficiency; 28 Hz torque bandwidth, limited by rope stretch",
+   "accessed": "2026-12-21",
+   "pdf_sha256": "630de242beaef72dfe3f1dd5c892acbf89a52406649a7a0159d76c26592cac20"
+  },
+  {
+   "id": "cable-pulley",
+   "title": "Cable-Driven Actuation for Highly Dynamic Robotic Systems (Capler-Leg)",
+   "authors": "J. Hwangbo, V. Tsounis, H. Kolvenbach, M. Hutter",
+   "url": "https://arxiv.org/abs/1806.10632",
+   "license": "copyright of the authors; read, not redistributed",
+   "use": "paper, printed numbers used",
+   "transmission": "single-stage cable pulley",
+   "instrument": "torque sensor on the link pulley",
+   "conditions": "torque steps, up to 12.5 N.m at 30 Hz",
+   "measured": "average steady-state torque error under 0.4%; stiffness 1614 N.m/rad (calculated), about 2 deg stretch at full torque",
+   "accessed": "2026-12-21",
+   "pdf_sha256": "432cf0a278ca8cb4a026a851ca7496f6da7445c4b7d392d51a17b24894c088fb"
+  },
+  {
+   "id": "pact",
+   "title": "PACT: Pose-Robust Actuation Co-Design for Tendon-Driven Robotic Hands",
+   "authors": "P. Kumar, R. Granberry, T. Niehues, A. A. Stanley, G. Pirie",
+   "url": "https://arxiv.org/abs/2611.05302",
+   "license": "copyright of the authors; read, not redistributed",
+   "use": "paper, printed numbers used",
+   "transmission": "tendon-driven finger with quasi-direct-drive motors",
+   "instrument": "six-axis fingertip load cell",
+   "conditions": "one finger, one pose, steady force, limits at 50% of peak torque, 5 repeats",
+   "measured": "cumulative tendon torque loss about 14%, 24% and 32% at the first (MCP), middle (PIP) and last (DIP) joints; fingertip force 24.5% below the frictionless prediction",
+   "accessed": "2026-12-21",
+   "limits": "Tendon tension was estimated from motor current with a calibrated constant, so motor and gear errors are mixed in. The losses also include misalignment and cable stretch. Read from extracted text; no PDF hash kept."
+  },
+  {
+   "id": "dlr-temperature",
+   "title": "Extending a Dynamic Friction Model with Nonlinear Viscous and Thermal Dependency for a Motor and Harmonic Drive Gear",
+   "authors": "S. Wolf, M. Iskandar",
+   "url": "https://elib.dlr.de/120472/1/dynamic_friction_model.pdf",
+   "license": "copyright of the authors; read, not redistributed",
+   "use": "paper, printed numbers used",
+   "transmission": "harmonic drive 80:1, 75 N.m",
+   "instrument": "torque sensors on both sides",
+   "conditions": "24-50 C chamber",
+   "measured": "friction at 275 rad/s motor speed fell to 42% from 24 to 50 C; 18% change within 10 C at 100 rad/s",
+   "accessed": "2026-12-21",
+   "pdf_sha256": "1a00d7c8c27cbc6c6b9831c0516884746a0d6b56bc55b405153eaffe4c29cdf5"
+  },
+  {
+   "id": "dlr-learning",
+   "title": "Learning-based adaption of robotic friction models",
+   "authors": "P. Scholl et al.",
+   "url": "https://arxiv.org/abs/2310.16688",
+   "license": "copyright of the authors; read, not redistributed",
+   "use": "paper, printed numbers used",
+   "transmission": "harmonic drive robot joints",
+   "instrument": "joint torque sensors",
+   "conditions": "warmed up; joints 2 and 4",
+   "measured": "conventional friction model error 2.3-3.1 N.m; learned residual 0.5-0.9 N.m after under a minute of new data",
+   "accessed": "2026-12-21",
+   "pdf_sha256": "72a7671c25a1541f64e2a7c2d22ce465204e6bfb424ab1c7e1c0d636015323ad"
+  },
+  {
+   "id": "neural-actuator",
+   "title": "NeuralActuator",
+   "authors": "Z. Dou et al.",
+   "url": "https://arxiv.org/abs/2607.11734",
+   "license": "copyright of the authors; read, not redistributed",
+   "use": "paper, printed numbers used",
+   "transmission": "OpenManipulator-X and SO-101 hobby servos",
+   "instrument": "force sensor and known payloads",
+   "conditions": "held-out trajectories",
+   "measured": "contact force error 0.66 N best classical against 0.12 N learned; two joints gave a negative fitted motor constant",
+   "accessed": "2026-12-21",
+   "pdf_sha256": "d18e698a507f3ea162a085d6a6c31edbb440f42be0e1bd11cb9765649cf3bc26"
+  },
+  {
+   "id": "bam",
+   "title": "BAM: Better Actuator Models (vendored code and parameters)",
+   "authors": "Marc Duclusaud, Gregoire Passault et al.; paper arXiv 2410.08650",
+   "url": "https://github.com/Rhoban/bam",
+   "license": "Apache-2.0",
+   "use": "vendor code executed (bam_table.py)",
+   "transmission": "hobby spur servos and eRob80 harmonic joints",
+   "instrument": "pendulum, the servo's angle",
+   "conditions": "about 100 six-second logs per servo",
+   "measured": "fitted friction parameters",
+   "accessed": "2026-12-21",
+   "commit": "a3d02daa3d97c0af5736bc9f47b3209537db7141",
+   "limits": "RAW LOGS ARE NOT PUBLISHED: no release assets, no data directory. Rhoban/bam_media holds only media and has no licence. Other branches not inspected."
+  },
+  {
+   "id": "soccer-sysid",
+   "title": "utra-robosoccer/soccer-sysid: RobStride RS03 pendulum logs (96 MB)",
+   "url": "https://github.com/utra-robosoccer/soccer-sysid",
+   "license": "none stated",
+   "use": "not downloaded",
+   "reason": "No licence. The only open RobStride bench data found; worth asking for a licence.",
+   "accessed": "2026-12-21"
+  },
+  {
+   "id": "ergocub-temperature",
+   "title": "ami-iit/parsed_datasets_friction_pinn_estimation (5.6 GB, warmed joints)",
+   "url": "https://huggingface.co/datasets/ami-iit/parsed_datasets_friction_pinn_estimation",
+   "license": "none stated",
+   "use": "not downloaded",
+   "reason": "No licence and over the size limit.",
+   "accessed": "2026-12-21"
+  },
+  {
+   "id": "ergocub-friction",
+   "title": "ami-iit/paper_Sorrentino_Humanoids2024_Friction (62 GB)",
+   "url": "https://huggingface.co/datasets/ami-iit/paper_Sorrentino_Humanoids2024_Friction",
+   "license": "none stated",
+   "use": "not downloaded",
+   "reason": "No licence and over the size limit.",
+   "accessed": "2026-12-21"
+  },
+  {
+   "id": "actuator-net",
+   "title": "ami-iit/actuator_net (21.9 GB, includes a planetary ankle)",
+   "url": "https://huggingface.co/datasets/ami-iit/actuator_net",
+   "license": "bsd-3-clause",
+   "use": "not downloaded",
+   "reason": "Over the size limit; not sampled.",
+   "accessed": "2026-12-21"
+  },
+  {
+   "id": "darus-5015",
+   "title": "Gearbox lubricant temperature set",
+   "url": "https://doi.org/10.18419/darus-5015",
+   "license": "CC-BY",
+   "use": "not downloaded",
+   "reason": "Found, not inspected.",
+   "accessed": "2026-12-21"
+  },
+  {
+   "id": "jpl-harmonic",
+   "title": "Harmonic drive directional-efficiency torque sensing",
+   "url": "https://doi.org/10.48577/jpl.kbmeba",
+   "license": "not checked",
+   "use": "not downloaded",
+   "reason": "Found, not inspected.",
+   "accessed": "2026-12-21"
+  },
+  {
+   "id": "gap",
+   "title": "No open raw data found for: tendon or capstan friction, Damiao, Unitree or CubeMars dynamometer runs, ANYmal actuator net, MIT mini-cheetah actuator",
+   "url": "",
+   "license": "",
+   "use": "not downloaded",
+   "reason": "Searched Zenodo, DataCite (covers IEEE DataPort, Mendeley, Figshare, Dryad), Hugging Face and GitHub on 2026-12-21. Absence from a search is not proof of absence.",
+   "accessed": "2026-12-21"
+  }
+ ]
+}

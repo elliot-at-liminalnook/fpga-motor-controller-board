@@ -1,0 +1,62 @@
+[
+ {
+  "test": "step",
+  "note": "",
+  "why": "",
+  "robot": "robot48",
+  "level": "joint",
+  "unit": "nominal",
+  "extra": {},
+  "joints": 48,
+  "equal": true,
+  "ok": {
+   "messages": true,
+   "numbers": true,
+   "ending": true,
+   "checks": true,
+   "verdict": true,
+   "counts": true,
+   "limits": true
+  },
+  "messages": 57696,
+  "signals": 1016,
+  "numbers": 1220216,
+  "largest_difference": 0.0,
+  "where": "",
+  "verdict": "pass",
+  "ended": "finished",
+  "python_cpu_s": 2.774,
+  "compiled_cpu_s": 0.713,
+  "simulated_s": 1.2
+ },
+ {
+  "test": "slip",
+  "note": "",
+  "why": "left_knee is -0.064 rad from its target",
+  "robot": "robot48",
+  "level": "joint",
+  "unit": "nominal",
+  "extra": {},
+  "joints": 48,
+  "equal": true,
+  "ok": {
+   "messages": true,
+   "numbers": true,
+   "ending": true,
+   "checks": true,
+   "verdict": true,
+   "counts": true,
+   "limits": true
+  },
+  "messages": 43296,
+  "signals": 1016,
+  "numbers": 915416,
+  "largest_difference": 0.0,
+  "where": "",
+  "verdict": "pass",
+  "ended": "aborted",
+  "python_cpu_s": 2.328,
+  "compiled_cpu_s": 0.747,
+  "simulated_s": 0.9
+ }
+]

@@ -1,0 +1,346 @@
+{
+"label": "our simulation",
+"duty_machines": 50,
+"duty_hours": 100,
+"ways": {
+"maker": {
+"way": "maker's calibration, once",
+"limit": [
+150.0,
+0.25,
+1.2
+],
+"machines": 8000,
+"hours_each": 10,
+"stops": 12736,
+"bad_machines": 1513,
+"per_500_arm_h": 79.6,
+"range_95": [
+75.8121875,
+83.51890625
+],
+"wrong_limit_if_hours_were_independent": 80.77001367250058,
+"share_of_machines": 0.189125,
+"share_limit_95": 0.19647256582862935,
+"limit_95_if_a_bad_machine_stops_every_hour": 98.23628291431467,
+"stops_per_hour_on_a_bad_machine": 0.8417713152676802,
+"shape": 0.06974215049759087,
+"closest": 3.0360297895286243,
+"middle": 0.7657185182984502,
+"one_in_100": 1.8906644756396007,
+"by_joint": [
+283,
+1006,
+320
+],
+"if_the_formula_reads_low": {
+"machines": 8000,
+"hours_each": 10,
+"stops": 25871,
+"bad_machines": 2997,
+"per_500_arm_h": 161.69375,
+"range_95": [
+156.85578125,
+166.60671875
+],
+"wrong_limit_if_hours_were_independent": 163.35711440713055,
+"share_of_machines": 0.374625,
+"share_limit_95": 0.38362152323763,
+"limit_95_if_a_bad_machine_stops_every_hour": 191.810761618815,
+"stops_per_hour_on_a_bad_machine": 0.8632298965632298,
+"shape": 0.18119185234656318,
+"closest": 3.1960297895286245,
+"middle": 0.9257185182984502,
+"one_in_100": 2.050664475639601,
+"by_joint": [
+570,
+1946,
+885
+]
+}
+},
+"own": {
+"way": "own slow set-up test",
+"limit": [
+150.0,
+0.25,
+1.2
+],
+"machines": 8000,
+"hours_each": 10,
+"stops": 231,
+"bad_machines": 24,
+"per_500_arm_h": 1.44375,
+"range_95": [
+0.88109375,
+2.0625
+],
+"wrong_limit_if_hours_were_independent": 1.6100572970409162,
+"share_of_machines": 0.003,
+"share_limit_95": 0.004216478038281256,
+"limit_95_if_a_bad_machine_stops_every_hour": 2.108239019140628,
+"stops_per_hour_on_a_bad_machine": 0.9625,
+"shape": 0.0008444429276767558,
+"closest": 1.1953322147147485,
+"middle": 0.4627489400713638,
+"one_in_100": 0.9008913330388424,
+"by_joint": [
+0,
+12,
+12
+],
+"if_the_formula_reads_low": {
+"machines": 8000,
+"hours_each": 10,
+"stops": 1367,
+"bad_machines": 154,
+"per_500_arm_h": 8.54375,
+"range_95": [
+7.1875,
+10.018906249999999
+],
+"wrong_limit_if_hours_were_independent": 8.933753372560576,
+"share_of_machines": 0.01925,
+"share_limit_95": 0.021973440704422486,
+"limit_95_if_a_bad_machine_stops_every_hour": 10.986720352211243,
+"stops_per_hour_on_a_bad_machine": 0.8876623376623376,
+"shape": 0.005685882082379314,
+"closest": 1.3553322147147484,
+"middle": 0.6227489400713638,
+"one_in_100": 1.0608913330388423,
+"by_joint": [
+0,
+74,
+80
+]
+}
+},
+"learned": {
+"way": "own test, then slow learning",
+"limit": [
+150.0,
+0.25,
+1.2
+],
+"machines": 8000,
+"hours_each": 10,
+"stops": 5,
+"bad_machines": 1,
+"per_500_arm_h": 0.03125,
+"range_95": [
+0.0,
+0.1125
+],
+"wrong_limit_if_hours_were_independent": 0.06570646817963459,
+"share_of_machines": 0.000125,
+"share_limit_95": 0.0005928443298618084,
+"limit_95_if_a_bad_machine_stops_every_hour": 0.2964221649309042,
+"stops_per_hour_on_a_bad_machine": 0.5,
+"shape": 0.00012341043755369517,
+"closest": 1.0102154235516736,
+"middle": 0.3461094192188169,
+"one_in_100": 0.5564485110395787,
+"by_joint": [
+0,
+1,
+0
+],
+"if_the_formula_reads_low": {
+"machines": 8000,
+"hours_each": 10,
+"stops": 13,
+"bad_machines": 3,
+"per_500_arm_h": 0.08125,
+"range_95": [
+0.0,
+0.19375
+],
+"wrong_limit_if_hours_were_independent": 0.1291785567232106,
+"share_of_machines": 0.000375,
+"share_limit_95": 0.0009689191449688329,
+"limit_95_if_a_bad_machine_stops_every_hour": 0.48445957248441646,
+"stops_per_hour_on_a_bad_machine": 0.4333333333333333,
+"shape": 0.0001528899767381456,
+"closest": 1.1702154235516735,
+"middle": 0.5061094192188169,
+"one_in_100": 0.7164485110395787,
+"by_joint": [
+0,
+3,
+0
+]
+}
+},
+"own, speed": {
+"way": "own slow set-up test",
+"limit": [
+150.0,
+0.25,
+1.2,
+0.1
+],
+"machines": 8000,
+"hours_each": 10,
+"stops": 22,
+"bad_machines": 3,
+"per_500_arm_h": 0.1375,
+"range_95": [
+0.0,
+0.325
+],
+"wrong_limit_if_hours_were_independent": 0.19634256378565051,
+"share_of_machines": 0.000375,
+"share_limit_95": 0.0009689191449688329,
+"limit_95_if_a_bad_machine_stops_every_hour": 0.48445957248441646,
+"stops_per_hour_on_a_bad_machine": 0.7333333333333333,
+"shape": 0.00012341034117879286,
+"closest": 1.0761144544053471,
+"middle": 0.40937741909647185,
+"one_in_100": 0.7699867333438959,
+"by_joint": [
+0,
+0,
+3
+],
+"if_the_formula_reads_low": {
+"machines": 8000,
+"hours_each": 10,
+"stops": 261,
+"bad_machines": 29,
+"per_500_arm_h": 1.63125,
+"range_95": [
+1.0375,
+2.3064062499999993
+],
+"wrong_limit_if_hours_were_independent": 1.8073784992280215,
+"share_of_machines": 0.003625,
+"share_limit_95": 0.00493936394090149,
+"limit_95_if_a_bad_machine_stops_every_hour": 2.469681970450745,
+"stops_per_hour_on_a_bad_machine": 0.9,
+"shape": 0.0010473949883564944,
+"closest": 1.236114454405347,
+"middle": 0.5693774190964718,
+"one_in_100": 0.9299867333438959,
+"by_joint": [
+0,
+11,
+18
+]
+}
+},
+"learned, speed": {
+"way": "own test, then slow learning",
+"limit": [
+150.0,
+0.25,
+1.2,
+0.1
+],
+"machines": 8000,
+"hours_each": 10,
+"stops": 0,
+"bad_machines": 0,
+"per_500_arm_h": 0.0,
+"range_95": [
+0.0,
+0.18719821517621016
+],
+"wrong_limit_if_hours_were_independent": 0.018723326709712437,
+"share_of_machines": 0.0,
+"share_limit_95": 0.0003743964303524203,
+"limit_95_if_a_bad_machine_stops_every_hour": 0.18719821517621016,
+"stops_per_hour_on_a_bad_machine": null,
+"shape": null,
+"closest": 0.7990484771630044,
+"middle": 0.32557804815491836,
+"one_in_100": 0.49970961639636713,
+"by_joint": [
+0,
+0,
+0
+],
+"if_the_formula_reads_low": {
+"machines": 8000,
+"hours_each": 10,
+"stops": 0,
+"bad_machines": 0,
+"per_500_arm_h": 0.0,
+"range_95": [
+0.0,
+0.18719821517621016
+],
+"wrong_limit_if_hours_were_independent": 0.018723326709712437,
+"share_of_machines": 0.0,
+"share_limit_95": 0.0003743964303524203,
+"limit_95_if_a_bad_machine_stops_every_hour": 0.18719821517621016,
+"stops_per_hour_on_a_bad_machine": null,
+"shape": null,
+"closest": 0.9590484771630045,
+"middle": 0.4855780481549184,
+"one_in_100": 0.6597096163963672,
+"by_joint": [
+0,
+0,
+0
+]
+}
+},
+"maker_learned, speed": {
+"way": "maker's calibration, then slow learning",
+"limit": [
+150.0,
+0.25,
+1.2,
+0.1
+],
+"machines": 8000,
+"hours_each": 10,
+"stops": 1,
+"bad_machines": 1,
+"per_500_arm_h": 0.00625,
+"range_95": [
+0.0,
+0.03125
+],
+"wrong_limit_if_hours_were_independent": 0.02964915323994111,
+"share_of_machines": 0.000125,
+"share_limit_95": 0.0005928443298618084,
+"limit_95_if_a_bad_machine_stops_every_hour": 0.2964221649309042,
+"stops_per_hour_on_a_bad_machine": 0.1,
+"shape": 1096.6151884017454,
+"closest": 1.0183442657608508,
+"middle": 0.33576071684836506,
+"one_in_100": 0.5527225155471738,
+"by_joint": [
+0,
+1,
+0
+],
+"if_the_formula_reads_low": {
+"machines": 8000,
+"hours_each": 10,
+"stops": 24,
+"bad_machines": 5,
+"per_500_arm_h": 0.15,
+"range_95": [
+0.00625,
+0.3375
+],
+"wrong_limit_if_hours_were_independent": 0.21095252046731625,
+"share_of_machines": 0.000625,
+"share_limit_95": 0.001313676602834247,
+"limit_95_if_a_bad_machine_stops_every_hour": 0.6568383014171235,
+"stops_per_hour_on_a_bad_machine": 0.48,
+"shape": 0.00024034322676811247,
+"closest": 1.1783442657608507,
+"middle": 0.49576071684836504,
+"one_in_100": 0.7127225155471738,
+"by_joint": [
+1,
+4,
+0
+]
+}
+}
+}
+}

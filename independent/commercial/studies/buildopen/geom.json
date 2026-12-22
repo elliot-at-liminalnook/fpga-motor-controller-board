@@ -1,0 +1,189 @@
+{
+ "moteus-c1": {
+  "source": "vendor/moteus/hw/c1/moteus_c1.kicad_pcb",
+  "size_mm": [
+   38.1,
+   38.1
+  ],
+  "area_cm2": 14.4,
+  "layers": 4,
+  "min_via_drill_mm": 0.254,
+  "min_track_mm": 0.145,
+  "vias": 290,
+  "vias_in_smd_pads": 41,
+  "smd_pads": 391,
+  "through_pads": 86,
+  "leadless": 8,
+  "sides": 2
+ },
+ "moteus-r5": {
+  "source": "vendor/moteus/hw/r5/moteus_r5.kicad_pcb",
+  "size_mm": [
+   40.1,
+   40.1
+  ],
+  "area_cm2": 15.8,
+  "layers": 4,
+  "min_via_drill_mm": 0.102,
+  "min_track_mm": 0.127,
+  "vias": 692,
+  "vias_in_smd_pads": 311,
+  "smd_pads": 447,
+  "through_pads": 178,
+  "leadless": 10,
+  "sides": 2
+ },
+ "moteus-x1": {
+  "source": "vendor/moteus/hw/x1/moteus_x1.kicad_pcb",
+  "size_mm": [
+   56.1,
+   56.1
+  ],
+  "area_cm2": 31.3,
+  "layers": 6,
+  "min_via_drill_mm": 0.254,
+  "min_track_mm": 0.152,
+  "vias": 1087,
+  "vias_in_smd_pads": 424,
+  "smd_pads": 515,
+  "through_pads": 188,
+  "leadless": 11,
+  "sides": 2
+ },
+ "moteus-n1": {
+  "source": "vendor/moteus/hw/n1/moteus_n1.brd",
+  "size_mm": [
+   46.0,
+   46.0
+  ],
+  "area_cm2": 21.1,
+  "layers": 4,
+  "min_via_drill_mm": 0.254,
+  "min_track_mm": 0.05,
+  "vias": 479,
+  "vias_in_smd_pads": 80,
+  "smd_pads": 548,
+  "through_pads": 86,
+  "leadless": 10,
+  "sides": 2
+ },
+ "moteus-r4.11": {
+  "source": "vendor/moteus/hw/controller/r4.11/controller.brd",
+  "size_mm": [
+   46.0,
+   53.0
+  ],
+  "area_cm2": 23.1,
+  "layers": 4,
+  "min_via_drill_mm": 0.254,
+  "min_track_mm": 0.127,
+  "vias": 353,
+  "vias_in_smd_pads": 4,
+  "smd_pads": 425,
+  "through_pads": 20,
+  "leadless": 9,
+  "sides": 2
+ },
+ "VESC6-open": {
+  "source": "data/raw/buildopen/repos/VESC6_OPEN_HARDWARE/VESC6_OPEN_HARDWARE.kicad_pcb",
+  "size_mm": [
+   110.2,
+   45.2
+  ],
+  "area_cm2": 49.4,
+  "layers": 4,
+  "min_via_drill_mm": 0.3,
+  "min_track_mm": 0.2,
+  "vias": 320,
+  "vias_in_smd_pads": 8,
+  "smd_pads": 482,
+  "through_pads": 0,
+  "leadless": 2,
+  "sides": 1
+ },
+ "CheapFOCer2": {
+  "source": "data/raw/buildopen/repos/Cheap-FOCer-2/source/Cheap FOCer 2 60mm.kicad_pcb",
+  "size_mm": [
+   59.2,
+   100.0
+  ],
+  "area_cm2": 59.0,
+  "layers": 2,
+  "min_via_drill_mm": 0.3,
+  "min_track_mm": 0.178,
+  "vias": 727,
+  "vias_in_smd_pads": 70,
+  "smd_pads": 467,
+  "through_pads": 66,
+  "leadless": 1,
+  "sides": 1
+ },
+ "VESC-4.12": {
+  "source": "data/raw/buildopen/repos/bldc-hardware/design/BLDC_4.kicad_pcb",
+  "size_mm": [
+   38.6,
+   65.2
+  ],
+  "area_cm2": 23.4,
+  "layers": 4,
+  "min_via_drill_mm": 0.5,
+  "min_track_mm": 0.203,
+  "vias": 187,
+  "vias_in_smd_pads": 69,
+  "smd_pads": 392,
+  "through_pads": 26,
+  "leadless": 0,
+  "sides": 2
+ },
+ "MiniCheetah-V4": {
+  "source": "data/raw/buildopen/repos/3phase_integrated/New Version/Cheetah Driver Integrated V4 connector/HKCV4.brd",
+  "size_mm": [
+   49.5,
+   37.0
+  ],
+  "area_cm2": 16.7,
+  "layers": 4,
+  "min_via_drill_mm": 0.3,
+  "min_track_mm": 0.16,
+  "vias": 475,
+  "vias_in_smd_pads": 335,
+  "smd_pads": 320,
+  "through_pads": 11,
+  "leadless": 4,
+  "sides": 2
+ },
+ "uOmodri": {
+  "source": "data/raw/buildopen/repos/open-motor-driver-initiative/hardware/udriver3/omodri_laas.kicad_pcb",
+  "size_mm": [
+   50.0,
+   50.0
+  ],
+  "area_cm2": 25.0,
+  "layers": 8,
+  "min_via_drill_mm": 0.2,
+  "min_track_mm": 0.102,
+  "vias": 1046,
+  "vias_in_smd_pads": 180,
+  "smd_pads": 1369,
+  "through_pads": 32,
+  "leadless": 25,
+  "sides": 2
+ },
+ "RoboMotor-GIM6010-V2": {
+  "source": "data/raw/buildopen/repos/RoboMotor/Hardware/RoboMotor-GIM6010-V2/RoboMotor-GIM6010-V2.kicad_pcb",
+  "size_mm": [
+   53.6,
+   49.2
+  ],
+  "area_cm2": 21.1,
+  "layers": 4,
+  "min_via_drill_mm": 0.3,
+  "min_track_mm": 0.2,
+  "vias": 240,
+  "vias_in_smd_pads": 157,
+  "smd_pads": 370,
+  "through_pads": 6,
+  "leadless": 8,
+  "sides": 2
+ }
+}

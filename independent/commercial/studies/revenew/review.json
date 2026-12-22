@@ -1,0 +1,463 @@
+{
+ "pin": "0058b8ec1c68fe114283521ef4935cce0ad97ad7",
+ "label": "counts: the project's simulation rows. landing, delay and brakes: our simulation",
+ "healthy": {
+  "motions": [
+   "backward",
+   "change",
+   "creep",
+   "delicate",
+   "forward",
+   "light",
+   "quiet",
+   "reversal",
+   "shaking",
+   "silent",
+   "stop"
+  ],
+  "logic": [
+   0,
+   88
+  ],
+  "adjacent": {
+   "baseline": [
+    0,
+    704
+   ],
+   "cheap": [
+    0,
+    704
+   ],
+   "count": [
+    0,
+    704
+   ],
+   "electrical": [
+    0,
+    704
+   ],
+   "index": [
+    0,
+    704
+   ],
+   "one": [
+    0,
+    704
+   ],
+   "shaft": [
+    0,
+    704
+   ]
+  },
+  "alarm": {
+   "flux_0": [
+    0,
+    528
+   ],
+   "flux_1": [
+    0,
+    528
+   ],
+   "flux_2": [
+    0,
+    528
+   ],
+   "flux_3": [
+    0,
+    528
+   ],
+   "hall_0": [
+    0,
+    528
+   ],
+   "hall_1": [
+    0,
+    528
+   ],
+   "hall_2": [
+    0,
+    528
+   ],
+   "hall_3": [
+    0,
+    528
+   ],
+   "none_0": [
+    0,
+    528
+   ],
+   "none_1": [
+    0,
+    528
+   ],
+   "none_2": [
+    0,
+    528
+   ],
+   "none_3": [
+    0,
+    528
+   ],
+   "optical_0": [
+    0,
+    528
+   ],
+   "optical_1": [
+    0,
+    528
+   ],
+   "optical_2": [
+    0,
+    528
+   ],
+   "optical_3": [
+    0,
+    528
+   ],
+   "relative_0": [
+    0,
+    528
+   ],
+   "relative_1": [
+    0,
+    528
+   ],
+   "relative_2": [
+    0,
+    528
+   ],
+   "relative_3": [
+    0,
+    528
+   ],
+   "repeat_0": [
+    9,
+    528
+   ],
+   "repeat_1": [
+    9,
+    528
+   ],
+   "repeat_2": [
+    9,
+    528
+   ],
+   "repeat_3": [
+    9,
+    528
+   ],
+   "repeat_all": [
+    266,
+    528
+   ],
+   "stationary_0": [
+    0,
+    528
+   ],
+   "stationary_1": [
+    0,
+    528
+   ],
+   "stationary_2": [
+    0,
+    528
+   ],
+   "stationary_3": [
+    0,
+    528
+   ]
+  },
+  "newest": [
+   8,
+   704
+  ],
+  "newest_seconds": 30.208,
+  "newest_start_up": 8,
+  "pairs": [
+   2,
+   64
+  ],
+  "pairs_interval": [
+   0.008611957712516593,
+   0.10697493882294248
+  ],
+  "which": [
+   "D50 device 6506, reader poll",
+   "M83 device 6506, reader poll"
+  ],
+  "pooled": [
+   8,
+   2024
+  ],
+  "all_fault_free": [
+   43,
+   1216
+  ],
+  "all_unwanted": 75
+ },
+ "notice": {
+  "cases": 160,
+  "median_us": 63.291666666666664,
+  "over_1ms": 6,
+  "longest_ms": 18.17995833333333
+ },
+ "scale": {
+  "Both measurements upstream of reference": {
+   "hidden": 658,
+   "late": 615
+  },
+  "Same fault also affects the reference": {
+   "hidden": 0,
+   "late": 5
+  },
+  "Backup currents independently scaled": {
+   "hidden": 77,
+   "late": 239
+  },
+  "Independent scaling and 200 µs accumulated comparison": {
+   "hidden": 0,
+   "late": 166
+  }
+ },
+ "ratios": {
+  "14:1 against 8:1": {
+   "worst": 1.499230860848792,
+   "mean": 1.3812137829893845
+  },
+  "14:1 against 10:1": {
+   "worst": 1.2713185477278155,
+   "mean": 1.2363996034587987
+  },
+  "14:1 against 12:1": {
+   "worst": 1.1132662501831725,
+   "mean": 1.1071155996266977
+  }
+ },
+ "delay": {
+  "8:1": {
+   "0.1 ms": 20,
+   "1 ms": 20,
+   "2 ms": 18,
+   "5 ms": 0
+  },
+  "10:1": {
+   "0.1 ms": 20,
+   "1 ms": 20,
+   "2 ms": 20,
+   "5 ms": 0
+  },
+  "12:1": {
+   "0.1 ms": 20,
+   "1 ms": 20,
+   "2 ms": 20,
+   "5 ms": 0
+  },
+  "14:1": {
+   "0.1 ms": 20,
+   "1 ms": 20,
+   "2 ms": 20,
+   "5 ms": 3
+  },
+  "of": 20
+ },
+ "delay_by_motor": {
+  "D50 6:1": {
+   "0.1 ms": 0,
+   "1 ms": 0
+  },
+  "D50 8:1": {
+   "0.1 ms": 0,
+   "1 ms": 0
+  },
+  "D50 12:1": {
+   "0.1 ms": 5,
+   "1 ms": 0
+  },
+  "D50 16:1": {
+   "0.1 ms": 20,
+   "1 ms": 18
+  },
+  "D63 6:1": {
+   "0.1 ms": 0,
+   "1 ms": 0
+  },
+  "D63 8:1": {
+   "0.1 ms": 14,
+   "1 ms": 1
+  },
+  "D63 12:1": {
+   "0.1 ms": 20,
+   "1 ms": 20
+  },
+  "D63 16:1": {
+   "0.1 ms": 20,
+   "1 ms": 20
+  },
+  "M83 6:1": {
+   "0.1 ms": 20,
+   "1 ms": 9
+  },
+  "M83 8:1": {
+   "0.1 ms": 20,
+   "1 ms": 20
+  },
+  "M83 12:1": {
+   "0.1 ms": 20,
+   "1 ms": 20
+  },
+  "M83 16:1": {
+   "0.1 ms": 20,
+   "1 ms": 20
+  }
+ },
+ "brakes": {
+  "4 N·m at 12:1": {
+   "speed": {
+    "1.0 m/s": 9,
+    "1.2 m/s": 4,
+    "1.3 m/s": 0,
+    "1.4 m/s": 0,
+    "1.6 m/s": 0
+   },
+   "torque": {
+    "100%": 4,
+    "90%": 0,
+    "80%": 0,
+    "60%": 0
+   },
+   "cut": {
+    "5 ms": 9,
+    "15 ms": 4,
+    "50 ms": 9
+   }
+  },
+  "4 N·m at 14:1": {
+   "speed": {
+    "1.0 m/s": 9,
+    "1.2 m/s": 9,
+    "1.3 m/s": 8,
+    "1.4 m/s": 1,
+    "1.6 m/s": 0
+   },
+   "torque": {
+    "100%": 9,
+    "90%": 9,
+    "80%": 5,
+    "60%": 0
+   },
+   "cut": {
+    "5 ms": 9,
+    "15 ms": 9,
+    "50 ms": 9
+   }
+  },
+  "9 N·m at 12:1": {
+   "speed": {
+    "1.0 m/s": 9,
+    "1.2 m/s": 9,
+    "1.3 m/s": 9,
+    "1.4 m/s": 2,
+    "1.6 m/s": 0
+   },
+   "torque": {
+    "100%": 9,
+    "90%": 9,
+    "80%": 8,
+    "60%": 0
+   },
+   "cut": {
+    "5 ms": 9,
+    "15 ms": 9,
+    "50 ms": 9
+   }
+  },
+  "9 N·m at 14:1": {
+   "speed": {
+    "1.0 m/s": 9,
+    "1.2 m/s": 9,
+    "1.3 m/s": 9,
+    "1.4 m/s": 9,
+    "1.6 m/s": 0
+   },
+   "torque": {
+    "100%": 9,
+    "90%": 9,
+    "80%": 9,
+    "60%": 8
+   },
+   "cut": {
+    "5 ms": 9,
+    "15 ms": 9,
+    "50 ms": 9
+   }
+  }
+ },
+ "fastest_all_caught_m_s": {
+  "4 N·m at 14:1": 1.28
+ },
+ "slower_processor": {
+  "direct raw 6 optimistic": [
+   190,
+   33
+  ],
+  "integrate raw 6 optimistic": [
+   190,
+   33
+  ],
+  "direct sum 8 optimistic": [
+   279,
+   162
+  ],
+  "integrate sum 8 optimistic": [
+   279,
+   162
+  ]
+ },
+ "later_commits": [
+  [
+   "ba4f725b",
+   "2026-12-22T02:03:05-05:00",
+   "Measure 56.67 million commutation events, reconcile charge and challenge cooling against two EPC inverters"
+  ],
+  [
+   "d54b405a",
+   "2026-12-22T02:26:35-05:00",
+   "Separate voltage admission, overspeed, magnet refresh and passive generation during supply failure"
+  ],
+  [
+   "de2431eb",
+   "2026-12-22T02:47:43-05:00",
+   "Trace all six switch temperatures through repeated effort and challenge a conditional grant"
+  ],
+  [
+   "be20efb9",
+   "2026-12-22T02:51:11-05:00",
+   "Compare per-switch heat sharing with switched loads and replay the timing penalty on Arm"
+  ],
+  [
+   "2ab03982",
+   "2026-12-22T02:51:19-05:00",
+   "Link Revision E voltage, heating and pulse timing evidence to the reproduction sequence"
+  ],
+  [
+   "5188e407",
+   "2026-12-22T03:21:12-05:00",
+   "Simulate the feeder and link at carrier resolution and account for energy on both sides of a break"
+  ],
+  [
+   "0a4d99d9",
+   "2026-12-22T03:26:21-05:00",
+   "Keep fault authority independent of stepped requests and retain the new M83 rejection cases"
+  ],
+  [
+   "d21a6fb5",
+   "2026-12-22T03:33:08-05:00",
+   "Reproduce an inlet resonance and balance motor torque quality against cable current with one static profile"
+  ],
+  [
+   "1a6bb999",
+   "2026-12-22T03:50:05-05:00",
+   "Challenge branch isolation through transistor charge, suppressor placement, driver stress and cable overshoot"
+  ]
+ ]
+}

@@ -1,0 +1,360 @@
+{
+ "label": "our simulation",
+ "used": {
+  "studies/package/supply.py": "03b35a290ac6f17c",
+  "studies/regen/bus.py": "a58189b90e62e4cf",
+  "studies/regen/bus.c": "fe6f977ce75c3da5",
+  "studies/gearing/catalog.py": "0b28e6dbf56bf5ea"
+ },
+ "returned_W": {
+  "leg": 647.373,
+  "arm": 28.414,
+  "pair_branch": 1351.575,
+  "leg_limb_branch": 2646.322
+ },
+ "largest_clamp_ohm": {
+  "pair_branch": 1.232,
+  "leg_limb_branch": 0.629
+ },
+ "revision_e_case": {
+  "2 ohm": {
+   "ours": 48.555,
+   "theirs": 48.758,
+   "hand": 48.466
+  },
+  "1 ohm": {
+   "ours": 44.668,
+   "theirs": 44.656,
+   "hand": 44.35
+  },
+  "2 ohm, neighbour keeps pulling": {
+   "ours": 42.703,
+   "theirs": 42.331
+  }
+ },
+ "one_line_rule": {
+  "runs": 120,
+  "agree": 112,
+  "climbing": 20,
+  "climbing_found": 18,
+  "reads_low_by_up_to_V": 3.892,
+  "false_alarms": 6,
+  "always_saying_holds_scores": 100,
+  "groups": 32,
+  "groups_misjudged": 4,
+  "misses": [
+   {
+    "id": "18",
+    "motor": "H",
+    "run": "opposed",
+    "ohm": 2.0,
+    "hand_V": 48.4658825427,
+    "theirs_V": 42.33101183113538
+   },
+   {
+    "id": "40",
+    "motor": "M",
+    "run": "four",
+    "ohm": 1.0,
+    "hand_V": 41.81562401143555,
+    "theirs_V": 45.70743774014335
+   },
+   {
+    "id": "45",
+    "motor": "M",
+    "run": "opposed",
+    "ohm": 2.0,
+    "hand_V": 52.06847419730022,
+    "theirs_V": 44.7452593922081
+   },
+   {
+    "id": "72",
+    "motor": "B",
+    "run": "opposed",
+    "ohm": 2.0,
+    "hand_V": 50.7252374508426,
+    "theirs_V": 44.76829836568027
+   },
+   {
+    "id": "99",
+    "motor": "H",
+    "run": "opposed",
+    "ohm": 2.0,
+    "hand_V": 48.458632031926015,
+    "theirs_V": 42.33580239956764
+   },
+   {
+    "id": "121",
+    "motor": "M",
+    "run": "four",
+    "ohm": 1.0,
+    "hand_V": 42.40447645569631,
+    "theirs_V": 45.68059594219021
+   },
+   {
+    "id": "126",
+    "motor": "M",
+    "run": "opposed",
+    "ohm": 2.0,
+    "hand_V": 52.51240449517785,
+    "theirs_V": 44.76983531001821
+   },
+   {
+    "id": "153",
+    "motor": "B",
+    "run": "opposed",
+    "ohm": 2.0,
+    "hand_V": 51.1648825519458,
+    "theirs_V": 44.81127812761078
+   }
+  ],
+  "neighbour_stops_2_ohm": {
+   "B, speed screen passed": 51.648,
+   "H, speed screen passed": 48.758,
+   "M, speed screen refused": 52.911
+  }
+ },
+ "cases": {
+  "three branches brake, one pulls, supply refuses current": {
+   "volts": 41.19,
+   "hand": null,
+   "returned_W_per_live_clamp": null,
+   "over_46_V_ms": null,
+   "volts_if_drives_let_go_at_46": 41.19,
+   "drives_let_go_ms": null,
+   "most_J_in_one_clamp": 4.726,
+   "diode_J": 0.0,
+   "balance_J": 0.001,
+   "moved_J": 214.844,
+   "note": ""
+  },
+  "the pulling branch stops ": {
+   "volts": 41.583,
+   "hand": 42.3,
+   "returned_W_per_live_clamp": 1013.681,
+   "over_46_V_ms": null,
+   "volts_if_drives_let_go_at_46": 41.583,
+   "drives_let_go_ms": null,
+   "most_J_in_one_clamp": 20.21,
+   "diode_J": 0.0,
+   "balance_J": -0.015,
+   "moved_J": 89.125,
+   "note": ""
+  },
+  "same, and one braking branch has a dead clamp": {
+   "volts": 41.818,
+   "hand": 42.3,
+   "returned_W_per_live_clamp": 1351.575,
+   "over_46_V_ms": null,
+   "volts_if_drives_let_go_at_46": 41.818,
+   "drives_let_go_ms": null,
+   "most_J_in_one_clamp": 30.26,
+   "diode_J": 0.0,
+   "balance_J": -0.016,
+   "moved_J": 89.125,
+   "note": ""
+  },
+  "all four brake, one clamp dead, branches joined": {
+   "volts": 43.021,
+   "hand": 42.451,
+   "returned_W_per_live_clamp": 1802.1,
+   "over_46_V_ms": null,
+   "volts_if_drives_let_go_at_46": 43.021,
+   "drives_let_go_ms": null,
+   "most_J_in_one_clamp": 35.669,
+   "diode_J": 0.0,
+   "balance_J": -0.025,
+   "moved_J": 113.053,
+   "note": ""
+  },
+  "one braking branch is cut off, its clamp works": {
+   "volts": 42.038,
+   "hand": 42.3,
+   "returned_W_per_live_clamp": 1351.575,
+   "over_46_V_ms": null,
+   "volts_if_drives_let_go_at_46": 42.038,
+   "drives_let_go_ms": null,
+   "most_J_in_one_clamp": 26.078,
+   "diode_J": 0.0,
+   "balance_J": -0.014,
+   "moved_J": 87.994,
+   "note": ""
+  },
+  "one braking branch is cut off, its clamp is dead": {
+   "volts": 52.588,
+   "hand": null,
+   "returned_W_per_live_clamp": null,
+   "over_46_V_ms": 2.068,
+   "volts_if_drives_let_go_at_46": 46.003,
+   "drives_let_go_ms": 2.068,
+   "most_J_in_one_clamp": 19.949,
+   "diode_J": 25.329,
+   "balance_J": -0.009,
+   "moved_J": 88.209,
+   "note": "two faults: diodes only"
+  },
+  "same two faults, but the branch was opened by its transistor switch": {
+   "volts": 42.962,
+   "hand": null,
+   "returned_W_per_live_clamp": null,
+   "over_46_V_ms": null,
+   "volts_if_drives_let_go_at_46": 42.962,
+   "drives_let_go_ms": null,
+   "most_J_in_one_clamp": 30.054,
+   "diode_J": 0.0,
+   "balance_J": -0.016,
+   "moved_J": 88.004,
+   "note": "current still leaves through the transistor's built-in diode"
+  },
+  "only one clamp on the whole robot, neighbour stops": {
+   "volts": 52.304,
+   "hand": 63.677,
+   "returned_W_per_live_clamp": 4054.725,
+   "over_46_V_ms": 2.142,
+   "volts_if_drives_let_go_at_46": 46.588,
+   "drives_let_go_ms": 2.142,
+   "most_J_in_one_clamp": 71.616,
+   "diode_J": 6.064,
+   "balance_J": -0.019,
+   "moved_J": 89.125,
+   "note": "one clamp card instead of four"
+  },
+  "leg branch of four heavy joints is cut off while braking, 1.0 ohm": {
+   "volts": 50.017,
+   "hand": 51.442,
+   "returned_W_per_live_clamp": 2646.322,
+   "over_46_V_ms": 2.193,
+   "volts_if_drives_let_go_at_46": 46.01,
+   "drives_let_go_ms": 2.194,
+   "most_J_in_one_clamp": 53.334,
+   "diode_J": 0.0,
+   "balance_J": -0.016,
+   "moved_J": 117.56,
+   "note": ""
+  },
+  "same, opened by the transistor switch": {
+   "volts": 42.129,
+   "hand": null,
+   "returned_W_per_live_clamp": null,
+   "over_46_V_ms": null,
+   "volts_if_drives_let_go_at_46": 42.129,
+   "drives_let_go_ms": null,
+   "most_J_in_one_clamp": 48.074,
+   "diode_J": 0.0,
+   "balance_J": -0.017,
+   "moved_J": 117.567,
+   "note": ""
+  },
+  "same, branches still joined": {
+   "volts": 41.336,
+   "hand": 42.3,
+   "returned_W_per_live_clamp": 1408.403,
+   "over_46_V_ms": null,
+   "volts_if_drives_let_go_at_46": 41.336,
+   "drives_let_go_ms": null,
+   "most_J_in_one_clamp": 44.84,
+   "diode_J": 0.0,
+   "balance_J": -0.016,
+   "moved_J": 119.949,
+   "note": ""
+  },
+  "leg branch of four heavy joints cut off, 0.5 ohm": {
+   "volts": 42.372,
+   "hand": 42.3,
+   "returned_W_per_live_clamp": 2646.322,
+   "over_46_V_ms": null,
+   "volts_if_drives_let_go_at_46": 42.372,
+   "drives_let_go_ms": null,
+   "most_J_in_one_clamp": 53.91,
+   "diode_J": 0.0,
+   "balance_J": -0.027,
+   "moved_J": 117.574,
+   "note": ""
+  }
+ },
+ "at_1_5_times_job_speed": {
+  "speed": 1.5,
+  "volts": {
+   "1 ohm": {
+    "the pulling branch stops ": 42.203,
+    "same, and one braking branch has a dead clamp": 46.908,
+    "one braking branch is cut off, its clamp works": 46.487,
+    "all four brake, one clamp dead, branches joined": 52.386
+   },
+   "0.75 ohm": {
+    "the pulling branch stops ": 42.618,
+    "same, and one braking branch has a dead clamp": 42.263,
+    "one braking branch is cut off, its clamp works": 42.231,
+    "all four brake, one clamp dead, branches joined": 47.494
+   },
+   "0.5 ohm": {
+    "the pulling branch stops ": 42.791,
+    "same, and one braking branch has a dead clamp": 42.818,
+    "one braking branch is cut off, its clamp works": 42.212,
+    "all four brake, one clamp dead, branches joined": 44.304
+   }
+  },
+  "largest_ohm_under_46_V": {
+   "the pulling branch stops ": 1.0,
+   "same, and one braking branch has a dead clamp": 0.95,
+   "one braking branch is cut off, its clamp works": 0.95,
+   "all four brake, one clamp dead, branches joined": 0.7
+  }
+ },
+ "thresholds": {
+  "every drive at its limit, one clamp 0 V low and three 0 V high": {
+   "volts": 42.308,
+   "most_J_in_one_clamp": 26.806,
+   "all_J": 107.224,
+   "returned_W": 5406.3
+  },
+  "every drive at its limit, one clamp 0.4 V low and three 0.4 V high": {
+   "volts": 41.805,
+   "most_J_in_one_clamp": 56.926,
+   "all_J": 107.016,
+   "returned_W": 5406.3
+  },
+  "every drive at its limit, one clamp 0.8 V low and three 0.8 V high": {
+   "volts": 42.508,
+   "most_J_in_one_clamp": 59.111,
+   "all_J": 106.999,
+   "returned_W": 5406.3
+  },
+  "half current, one clamp 0 V low and three 0 V high": {
+   "volts": 41.877,
+   "most_J_in_one_clamp": 34.502,
+   "all_J": 138.008,
+   "returned_W": 3111.15
+  },
+  "half current, one clamp 0.4 V low and three 0.4 V high": {
+   "volts": 41.81,
+   "most_J_in_one_clamp": 106.13,
+   "all_J": 137.424,
+   "returned_W": 3111.15
+  },
+  "half current, one clamp 0.8 V low and three 0.8 V high": {
+   "volts": 42.09,
+   "most_J_in_one_clamp": 110.817,
+   "all_J": 137.367,
+   "returned_W": 3111.15
+  },
+  "a quarter of the current, one clamp 0 V low and three 0 V high": {
+   "volts": 41.808,
+   "most_J_in_one_clamp": 38.605,
+   "all_J": 154.42,
+   "returned_W": 1657.575
+  },
+  "a quarter of the current, one clamp 0.4 V low and three 0.4 V high": {
+   "volts": 41.399,
+   "most_J_in_one_clamp": 153.506,
+   "all_J": 153.578,
+   "returned_W": 1657.575
+  },
+  "a quarter of the current, one clamp 0.8 V low and three 0.8 V high": {
+   "volts": 40.927,
+   "most_J_in_one_clamp": 153.634,
+   "all_J": 153.634,
+   "returned_W": 1657.575
+  }
+ }
+}

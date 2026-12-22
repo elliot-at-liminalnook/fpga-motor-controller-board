@@ -1,0 +1,20 @@
+design,hw_licence,fw_licence,files_in_repo,missing_or_wrong,volts_amps_claimed,stop_without_processor,change_for_revision_e,can_order_as_is
+"moteus c1, x1, r5, n1, r4.11",Apache-2.0,Apache-2.0,KiCad or Eagle source with maker part numbers,"no fabrication files, placement file or parts list; 16 house part numbers; value text disagrees with part number in places",see studies/needs and docs/rev-e/COMMERCIAL.md at e77d0b5,reset on debug connector pin 2 (VETO.md),"none for stop; second current range and inhibit connector need new layout",no: export the files first
+VESC 4.12,CC BY-SA 4.0,GPL-3.0,"KiCad, Gerbers, placement, parts list",last commit 2016-03-13,not extracted,debug header P2 pin 5 (VETO.md),none for stop,yes but old
+Cheap FOCer 2 v0.9,CC BY-SA 4.0,GPL-3.0,"KiCad, Gerbers, parts list, placement, two guides",author marks it not for commercial use; power transistors fitted by hand; parts missing from lists (issue 52),"50.4 V, 35 A continuous, 70 A peak",enable is pulled up by R25 (VETO.md),remove R25 and use reset,yes
+VESC6_OPEN_HARDWARE,MIT,GPL-3.0 (VESC),"KiCad, Gerbers, parts list with catalogue numbers, placement","three PDFs not covered by the MIT text; one builder's evidence","10-60 V, 70 A continuous, 120 A peak",not traced,trace reset first,yes
+Trampa VESC 6 MK6,no board source found,GPL-3.0,none,everything,see market/market.csv,unknown,cannot be made,no
+ODrive v3.4,MIT,MIT,"Altium source, parts list","no fabrication files; Altium is not open source; v3.5 is schematic PDF only; last commit 2018-11-15",48 V variant,debug header J2 pin 6 on v3.5 (VETO.md),none for stop; stops two motors,no: Altium export needed
+"ODrive v3.6, S1, Pro",no board source found,S1 and Pro closed (not re-read),none,everything,see docs/rev-e/COMMERCIAL.md at e77d0b5,unknown,cannot be made,no
+Tinymovr,MIT text on mechanical drawings,GPL-3.0,"drawings, STEP, STL",schematic and board,not extracted,unknown,cannot be made,no
+Mini Cheetah driver V4,MIT,MIT (GitHub label; file not opened),"Eagle source, Gerbers, placement, parts list",parts list says 9 of a capacitor that lists 17 positions,not extracted,reset on programming connector (VETO.md),none for stop,yes after fixing the parts list
+ODRI micro driver v2,BSD-3-Clause,BSD-3-Clause (repository),"Eagle source, Gerber and assembly archives",issue 60 reports a value mismatch,"5-32 V, two motors",solder one wire (VETO.md),one wire,yes
+ODRI uOmodri,BSD-3-Clause,BSD-3-Clause (repository),"KiCad, Gerbers, placement, parts list","three connectors without a part number; 337-ball processor",not extracted,not traced,not assessed,yes
+SimpleFOC Drive Shield v1.8,MIT,MIT (library; not re-read),"EasyEDA, Gerbers, placement, parts list",wrong catalogue number on two 47 k positions; needs a separate processor board,"30 V, 20 A, 40 A peak",enable on a header,not a joint drive: no bus and no rotor sensor,only after fixing the parts list
+SimpleFOCMini v2,MIT,MIT (library; not re-read),"EasyEDA, Gerbers, placement, parts list",headers missing from the list (issue 4),5-35 V,enable on a header,not a joint drive,yes
+RoboMotor GIM6010-V2,MIT,MIT,KiCad source,"no part numbers, no fabrication files","24 V, 40 A",not traced,not assessed,no
+Dagor,MIT,MIT,"Gerbers, parts list, placement",author calls it alpha,5-24 V,not traced,not assessed,yes
+MESC (Molony),BSD-3-Clause plus a silkscreen notice,BSD-3-Clause,"Gerbers, parts list, placement",last commit 2021-03-28,"about 90 A at 48 V",not traced,not assessed,yes but old
+MP2-ESC,BSD-3-Clause,none of its own,KiCad and assembly guide,"files not cloned; wants added copper bars",100-300 A depending on parts,not traced,not assessed,not checked
+STorM32,TAPR Open Hardware License (README),free of charge; terms not read,not checked,file contents not checked; gimbal controller,not extracted,not traced,wrong power class,not checked
+Spectral Micro,GPL-3.0 repository,GPL-3.0,STEP model,schematic and board,not extracted,unknown,cannot be made,no

@@ -1,0 +1,101 @@
+{
+ "pin": "0058b8ec1c68fe114283521ef4935cce0ad97ad7",
+ "label": "recomputed from the project's simulation rows",
+ "result": {
+  "cases": 160,
+  "by_delay_us": {
+   "0.0": {
+    "reversed": 0,
+    "high": 0,
+    "worst_A": 21.28240680381539
+   },
+   "0.5": {
+    "reversed": 0,
+    "high": 0,
+    "worst_A": 22.113711516630733
+   },
+   "3.375": {
+    "reversed": 0,
+    "high": 0,
+    "worst_A": 24.11671115234223
+   },
+   "5.0": {
+    "reversed": 0,
+    "high": 0,
+    "worst_A": 24.11671115234223
+   },
+   "20.0": {
+    "reversed": 0,
+    "high": 0,
+    "worst_A": 26.650370680773268
+   },
+   "50.0": {
+    "reversed": 1,
+    "high": 0,
+    "worst_A": 42.88289211869228
+   },
+   "100.0": {
+    "reversed": 5,
+    "high": 2,
+    "worst_A": 69.90214012245384
+   },
+   "200.0": {
+    "reversed": 10,
+    "high": 8,
+    "worst_A": 115.34935717080417
+   },
+   "500.0": {
+    "reversed": 27,
+    "high": 23,
+    "worst_A": 235.29283668789327
+   }
+  },
+  "monotone": true,
+  "reset_typical": {
+   "us": 14.9,
+   "reversed": [
+    0,
+    0
+   ],
+   "high": [
+    0,
+    0
+   ]
+  },
+  "reset_worst": {
+   "us": 61.4,
+   "reversed": [
+    1,
+    5
+   ],
+   "high": [
+    0,
+    2
+   ]
+  },
+  "detect_1ms": "beyond the 0.5 ms the project tabulates",
+  "hand_bound_used": 0.07318900498154646,
+  "healthy": {
+   "logic": {
+    "trials": 88,
+    "seconds": 3.776
+   },
+   "adjacent": {
+    "trials": 704,
+    "seconds": 30.208
+   },
+   "alarm": {
+    "trials": 528,
+    "seconds": 22.656
+   }
+  },
+  "healthy_runs": 1320,
+  "healthy_seconds": 56.64,
+  "changed_machines": {
+   "of": 512,
+   "stopped": 35
+  },
+  "upper_false_stops_per_500h": 95338.98305084746,
+  "hours_needed_for_0_6": 2500.0
+ }
+}

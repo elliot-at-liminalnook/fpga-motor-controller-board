@@ -1,0 +1,287 @@
+{
+ "label": "our simulation beside hand calculation. Nothing was measured",
+ "reset": {
+  "typical": {
+   "second_transistor": {
+    "hand_us": 11.25,
+    "sim_us": 11.28,
+    "hand_low_V": 0.008323,
+    "sim_low_V": 0.008302,
+    "counts_as_low_below_V": 0.99
+   },
+   "default_on_path": {
+    "hand_us": 16.26,
+    "sim_us": 17.47,
+    "hand_low_V": 0.008323,
+    "sim_low_V": 0.008302,
+    "counts_as_low_below_V": 0.99
+   },
+   "largest_ground_shift": {
+    "sim_V": 0.9805,
+    "hand_V": 0.9817
+   }
+  },
+  "slow parts": {
+   "second_transistor": {
+    "hand_us": 16.18,
+    "sim_us": 16.35,
+    "hand_low_V": 0.01664,
+    "sim_low_V": 0.01656,
+    "counts_as_low_below_V": 1.08
+   },
+   "default_on_path": {
+    "hand_us": 21.57,
+    "sim_us": 27.67,
+    "hand_low_V": 0.01664,
+    "sim_low_V": 0.01656,
+    "counts_as_low_below_V": 1.08
+   },
+   "largest_ground_shift": {
+    "sim_V": 1.066,
+    "hand_V": 1.065
+   }
+  }
+ },
+ "readback": {
+  "lowest": 0.8559,
+  "highest": 0.9302,
+  "broken_wire": 0.0,
+  "touching_3V3": 1.0,
+  "pin_still_high_V": 2.568,
+  "counts_as_high_above_V": 2.1
+ },
+ "health": {
+  "broken_wire_one_lead": {
+   "hand_V": 0.1646,
+   "sim_V": 0.1504,
+   "wire_V": 17.9,
+   "counted_as_pulse": false
+  },
+  "broken_wire_three_leads_at_once": {
+   "hand_V": 0.4786,
+   "sim_V": 0.4389,
+   "wire_V": 27.58,
+   "counted_as_pulse": false
+  },
+  "planted_no_pull_down_no_filter": {
+   "hand_V": 18.89,
+   "sim_V": 17.99,
+   "wire_V": 18.03,
+   "counted_as_pulse": true
+  },
+  "planted_pull_down_only": {
+   "hand_V": 18.4,
+   "sim_V": 16.96,
+   "wire_V": 17.21,
+   "counted_as_pulse": true
+  },
+  "healthy_30_kHz": {
+   "half_period_us": 33.3,
+   "hand_high_V": 2.186,
+   "sim_high_V": 2.179,
+   "hand_low_V": 0.4811,
+   "sim_low_V": 0.4884,
+   "must_exceed_V": 1.92,
+   "must_fall_below_V": 0.89
+  },
+  "healthy_30_kHz_capacitor_10_percent_high": {
+   "half_period_us": 33.3,
+   "hand_high_V": 2.129,
+   "sim_high_V": 2.122,
+   "hand_low_V": 0.5377,
+   "sim_low_V": 0.545,
+   "must_exceed_V": 1.92,
+   "must_fall_below_V": 0.89
+  },
+  "limit_three_leads": {
+   "sim_pF_per_m": 183.2
+  },
+  "limit_one_lead": {
+   "sim_pF_per_m": 550.0
+  },
+  "first_version_1_nF_limit_three_leads": {
+   "sim_pF_per_m": 84.3
+  },
+  "healthy_15_kHz": {
+   "half_period_us": 66.7,
+   "hand_high_V": 2.544,
+   "sim_high_V": 2.54,
+   "hand_low_V": 0.1227,
+   "sim_low_V": 0.1269,
+   "must_exceed_V": 1.92,
+   "must_fall_below_V": 0.89
+  }
+ },
+ "brake": {
+  "size 50, diode only": {
+   "added_ms": [
+    49.98,
+    49.98
+   ],
+   "grips_ms": [
+    64.98,
+    77.98
+   ],
+   "grips_if_stopped_while_opening_ms": [
+    105.9,
+    234.1
+   ],
+   "clamp_J": 0.03063,
+   "clamp_J_while_opening": 0.1074,
+   "worst_hand_error": 0.0004626
+  },
+  "size 50, 36 V clamp": {
+   "added_ms": [
+    6.126,
+    8.532
+   ],
+   "grips_ms": [
+    21.13,
+    28.24
+   ],
+   "grips_if_stopped_while_opening_ms": [
+    33.39,
+    74.98
+   ],
+   "clamp_J": 0.1754,
+   "clamp_J_while_opening": 1.269,
+   "worst_hand_error": 0.0001353
+  },
+  "size 50, SMCJ58A clamp": {
+   "added_ms": [
+    3.43,
+    4.869
+   ],
+   "grips_ms": [
+    18.43,
+    23.84
+   ],
+   "grips_if_stopped_while_opening_ms": [
+    25.98,
+    52.64
+   ],
+   "clamp_J": 0.1865,
+   "clamp_J_while_opening": 1.471,
+   "worst_hand_error": 8.398e-05
+  },
+  "size 50, 1200 V, as mayr measures": {
+   "added_ms": [
+    0.2073,
+    0.3008
+   ],
+   "grips_ms": [
+    15.21,
+    18.36
+   ],
+   "grips_if_stopped_while_opening_ms": [
+    15.73,
+    20.34
+   ],
+   "clamp_J": 0.2001,
+   "clamp_J_while_opening": 1.785,
+   "worst_hand_error": 7.292e-06
+  },
+  "size 80, diode only": {
+   "added_ms": [
+    69.94,
+    69.94
+   ],
+   "grips_ms": [
+    89.94,
+    107.9
+   ],
+   "grips_if_stopped_while_opening_ms": [
+    136.0,
+    283.4
+   ],
+   "clamp_J": 0.07233,
+   "clamp_J_while_opening": 0.2534,
+   "worst_hand_error": 0.0009652
+  },
+  "size 80, 36 V clamp": {
+   "added_ms": [
+    7.678,
+    11.49
+   ],
+   "grips_ms": [
+    27.68,
+    37.79
+   ],
+   "grips_if_stopped_while_opening_ms": [
+    41.47,
+    90.37
+   ],
+   "clamp_J": 0.4132,
+   "clamp_J_while_opening": 2.988,
+   "worst_hand_error": 0.0002773
+  },
+  "size 80, SMCJ58A clamp": {
+   "added_ms": [
+    4.282,
+    6.54
+   ],
+   "grips_ms": [
+    24.28,
+    31.85
+   ],
+   "grips_if_stopped_while_opening_ms": [
+    32.78,
+    64.24
+   ],
+   "clamp_J": 0.4392,
+   "clamp_J_while_opening": 3.466,
+   "worst_hand_error": 0.0001722
+  },
+  "size 80, 1200 V, as mayr measures": {
+   "added_ms": [
+    0.2576,
+    0.4027
+   ],
+   "grips_ms": [
+    20.26,
+    24.48
+   ],
+   "grips_if_stopped_while_opening_ms": [
+    20.84,
+    26.71
+   ],
+   "clamp_J": 0.4712,
+   "clamp_J_while_opening": 4.204,
+   "worst_hand_error": 1.143e-05
+  },
+  "size 80, plus switch stuck on at 24 V, current fully risen": {
+   "grips_ms": [
+    38.34,
+    81.07
+   ],
+   "worst_hand_error": 0.0002424
+  },
+  "size 80, battery on the plus wire, current fully risen": {
+   "grips_ms": [
+    54.61,
+    137.7
+   ],
+   "worst_hand_error": 0.0003839
+  }
+ },
+ "delays": {
+  "shortest": {
+   "first_ms": 33.88,
+   "gap_ms": 3.238,
+   "hand_first_ms": 35.47,
+   "hand_gap_ms": 3.389
+  },
+  "longest": {
+   "first_ms": 55.97,
+   "gap_ms": 5.339,
+   "hand_first_ms": 59.16,
+   "hand_gap_ms": 5.653
+  },
+  "long first, short second": {
+   "first_ms": 55.97,
+   "gap_ms": 3.229,
+   "hand_first_ms": 59.16,
+   "hand_gap_ms": 3.389
+  }
+ }
+}

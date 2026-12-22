@@ -1,0 +1,12 @@
+{
+ "studies/gearing/front.py": "ccbf98f305ec59f82cb54f59b34fcb0156dbb07a01b7b85b1a4b7af415dd96db",
+ "studies/gearing/catalog.py": "0b28e6dbf56bf5ea2b59882f5d91770a230b7e56c131f333ee29e1b31e767201",
+ "studies/gearing/capacity.csv": "647893632632a2c872b39e238f7d7f79c02c4c1b1ed609168abc24dc8ef0f82a",
+ "studies/regen/bus.py": "a58189b90e62e4cfe88681821e4d5a48cf3ed8eaeb8da576eb70894246d1f17a",
+ "studies/regen/bus.c": "fe6f977ce75c3da51c59860a44c4fba42d3b491d5387cf8fe8c84b9a0f5c96fd",
+ "studies/thermal/drive.py": "81e5956ec4f9759e2a96bc03c860cd903ed82f18f272ed34a2884f10ececebcf",
+ "studies/thermal/parts.py": "e5bc01509a222eec714a520a4164dfabf4e6faf0f4c340a178226c95ed436c78",
+ "studies/faults/joints.py": "7a163d416e5829cc65917d0ece96c298532c0b0adf621beb929dc58b737aea36",
+ "studies/faults/defend.py": "5f7214c55705b89a25772b2344f176e6dcc7c2ba53b951318d736efdf167b5b1",
+ "studies/faults/limits.py": "f9fc4fe5cefbdca4e983dfbc537d2ba5e93c258e936b5b148b5020ea3d6401a9"
+}

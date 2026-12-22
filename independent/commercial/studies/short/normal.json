@@ -1,0 +1,604 @@
+{
+ "label": "our simulation",
+ "hand": [
+  {
+   "case": "c1, leads touch, 0.5 uH, after 2.7 us",
+   "hand_A": 110.82919319042253,
+   "sim_A": 101.1536243356
+  },
+  {
+   "case": "c1, leads touch, 1 uH, after 2.7 us",
+   "hand_A": 59.84087081829462,
+   "sim_A": 57.117260802080004
+  },
+  {
+   "case": "c1, leads touch, 2 uH, after 2.7 us",
+   "hand_A": 31.12458260024176,
+   "sim_A": 30.358137328055
+  },
+  {
+   "case": "c1, leads touch, 0.05 uH, peak",
+   "hand_A": 198.42593440558724,
+   "sim_A": 210.248833
+  }
+ ],
+ "width_at_rest_s": 4.253472222222222e-07,
+ "legs": [
+  {
+   "A": 1.75,
+   "r_mohm": 2.0,
+   "hot": 1.0,
+   "pin_peak_V": 0.440006866,
+   "sense_over_s": 1.6000000000001202e-08,
+   "upper_over_s": 1.5646428000000013e-07,
+   "lower_over_s": 1.3544896999999998e-07,
+   "shortest_delay_s": 1.4e-06
+  },
+  {
+   "A": 1.75,
+   "r_mohm": 2.0,
+   "hot": 2.24,
+   "pin_peak_V": 0.308532943,
+   "sense_over_s": 8.000000000000178e-09,
+   "upper_over_s": 1.6921279000000003e-07,
+   "lower_over_s": 1.2790261000000087e-07,
+   "shortest_delay_s": 1.4e-06
+  },
+  {
+   "A": 3.5,
+   "r_mohm": 2.0,
+   "hot": 1.0,
+   "pin_peak_V": 0.573093233,
+   "sense_over_s": 1.2000000000000055e-08,
+   "upper_over_s": 1.6606424000000029e-07,
+   "lower_over_s": 1.2736687999999997e-07,
+   "shortest_delay_s": 1.4e-06
+  },
+  {
+   "A": 3.5,
+   "r_mohm": 2.0,
+   "hot": 2.24,
+   "pin_peak_V": 0.405584093,
+   "sense_over_s": 1.3458689999999817e-08,
+   "upper_over_s": 2.087051099999999e-07,
+   "lower_over_s": 1.158456400000002e-07,
+   "shortest_delay_s": 1.4e-06
+  },
+  {
+   "A": 5.0,
+   "r_mohm": 2.0,
+   "hot": 1.0,
+   "pin_peak_V": 0.631505313,
+   "sense_over_s": 1.5726729999999887e-08,
+   "upper_over_s": 1.7963546999999965e-07,
+   "lower_over_s": 1.2218651999999967e-07,
+   "shortest_delay_s": 1.4e-06
+  },
+  {
+   "A": 5.0,
+   "r_mohm": 2.0,
+   "hot": 2.24,
+   "pin_peak_V": 0.465544545,
+   "sense_over_s": 1.5279129999999983e-08,
+   "upper_over_s": 2.605468799999997e-07,
+   "lower_over_s": 1.0580677999999951e-07,
+   "shortest_delay_s": 1.4e-06
+  },
+  {
+   "A": -5.0,
+   "r_mohm": 2.0,
+   "hot": 1.0,
+   "pin_peak_V": 0.628927372,
+   "sense_over_s": 1.730920999999998e-08,
+   "upper_over_s": 1.2380786000000012e-07,
+   "lower_over_s": 1.7960247999999962e-07,
+   "shortest_delay_s": 1.4e-06
+  },
+  {
+   "A": -5.0,
+   "r_mohm": 2.0,
+   "hot": 2.24,
+   "pin_peak_V": 0.483951759,
+   "sense_over_s": 1.7281190000000406e-08,
+   "upper_over_s": 1.0599999999999992e-07,
+   "lower_over_s": 2.6007143999999916e-07,
+   "shortest_delay_s": 1.4e-06
+  },
+  {
+   "A": 1.75,
+   "r_mohm": 5.0,
+   "hot": 1.0,
+   "pin_peak_V": 0.450322156,
+   "sense_over_s": 1.799999999999881e-08,
+   "upper_over_s": 1.5464640000000036e-07,
+   "lower_over_s": 1.3661890999999987e-07,
+   "shortest_delay_s": 1.4e-06
+  },
+  {
+   "A": 1.75,
+   "r_mohm": 5.0,
+   "hot": 2.24,
+   "pin_peak_V": 0.336505964,
+   "sense_over_s": 6.000000000000027e-09,
+   "upper_over_s": 1.6947175999999987e-07,
+   "lower_over_s": 1.2883837000000042e-07,
+   "shortest_delay_s": 1.4e-06
+  },
+  {
+   "A": 3.5,
+   "r_mohm": 5.0,
+   "hot": 1.0,
+   "pin_peak_V": 0.603190339,
+   "sense_over_s": 1.535345000000022e-08,
+   "upper_over_s": 1.6614046000000022e-07,
+   "lower_over_s": 1.2823734000000024e-07,
+   "shortest_delay_s": 1.4e-06
+  },
+  {
+   "A": 3.5,
+   "r_mohm": 5.0,
+   "hot": 2.24,
+   "pin_peak_V": 0.423274177,
+   "sense_over_s": 1.1452330000000313e-08,
+   "upper_over_s": 2.0902621999999985e-07,
+   "lower_over_s": 1.1576482000000052e-07,
+   "shortest_delay_s": 1.4e-06
+  },
+  {
+   "A": 5.0,
+   "r_mohm": 5.0,
+   "hot": 1.0,
+   "pin_peak_V": 0.649927254,
+   "sense_over_s": 1.7612020000000032e-08,
+   "upper_over_s": 1.7922424000000017e-07,
+   "lower_over_s": 1.2211517999999965e-07,
+   "shortest_delay_s": 1.4e-06
+  },
+  {
+   "A": 5.0,
+   "r_mohm": 5.0,
+   "hot": 2.24,
+   "pin_peak_V": 0.489442014,
+   "sense_over_s": 1.5287929999999717e-08,
+   "upper_over_s": 2.598623699999999e-07,
+   "lower_over_s": 1.0617904999999911e-07,
+   "shortest_delay_s": 1.4e-06
+  },
+  {
+   "A": -5.0,
+   "r_mohm": 5.0,
+   "hot": 1.0,
+   "pin_peak_V": 0.699376056,
+   "sense_over_s": 1.7322460000001246e-08,
+   "upper_over_s": 1.2151361000000005e-07,
+   "lower_over_s": 1.78754629999999e-07,
+   "shortest_delay_s": 1.4e-06
+  },
+  {
+   "A": -5.0,
+   "r_mohm": 5.0,
+   "hot": 2.24,
+   "pin_peak_V": 0.515090907,
+   "sense_over_s": 1.7579249999999532e-08,
+   "upper_over_s": 1.0577640000000027e-07,
+   "lower_over_s": 2.603840600000003e-07,
+   "shortest_delay_s": 1.4e-06
+  },
+  {
+   "A": 1.75,
+   "r_mohm": 10.0,
+   "hot": 1.0,
+   "pin_peak_V": 0.470241464,
+   "sense_over_s": 2.4216050000000112e-08,
+   "upper_over_s": 1.5642586999999993e-07,
+   "lower_over_s": 1.3644652000000112e-07,
+   "shortest_delay_s": 1.4e-06
+  },
+  {
+   "A": 1.75,
+   "r_mohm": 10.0,
+   "hot": 2.24,
+   "pin_peak_V": 0.362778525,
+   "sense_over_s": 5.999999999999604e-09,
+   "upper_over_s": 1.7027791e-07,
+   "lower_over_s": 1.2880931000000046e-07,
+   "shortest_delay_s": 1.4e-06
+  },
+  {
+   "A": 3.5,
+   "r_mohm": 10.0,
+   "hot": 1.0,
+   "pin_peak_V": 0.620474999,
+   "sense_over_s": 2.477153000000002e-08,
+   "upper_over_s": 1.6890187e-07,
+   "lower_over_s": 1.2804731999999916e-07,
+   "shortest_delay_s": 1.4e-06
+  },
+  {
+   "A": 3.5,
+   "r_mohm": 10.0,
+   "hot": 2.24,
+   "pin_peak_V": 0.453905454,
+   "sense_over_s": 1.1452059999999968e-08,
+   "upper_over_s": 2.0590410999999988e-07,
+   "lower_over_s": 1.1595357000000017e-07,
+   "shortest_delay_s": 1.4e-06
+  },
+  {
+   "A": 5.0,
+   "r_mohm": 10.0,
+   "hot": 1.0,
+   "pin_peak_V": 0.700801114,
+   "sense_over_s": 4.2032819999999813e-08,
+   "upper_over_s": 1.7898199e-07,
+   "lower_over_s": 1.2169429000000114e-07,
+   "shortest_delay_s": 1.4e-06
+  },
+  {
+   "A": 5.0,
+   "r_mohm": 10.0,
+   "hot": 2.24,
+   "pin_peak_V": 0.528475338,
+   "sense_over_s": 1.5308429999999966e-08,
+   "upper_over_s": 2.5983437e-07,
+   "lower_over_s": 1.0614996000000137e-07,
+   "shortest_delay_s": 1.4e-06
+  },
+  {
+   "A": -5.0,
+   "r_mohm": 10.0,
+   "hot": 1.0,
+   "pin_peak_V": 0.786713328,
+   "sense_over_s": 2.2280790000001448e-08,
+   "upper_over_s": 1.1942729000000018e-07,
+   "lower_over_s": 1.8028296999999963e-07,
+   "shortest_delay_s": 1.4e-06
+  },
+  {
+   "A": -5.0,
+   "r_mohm": 10.0,
+   "hot": 2.24,
+   "pin_peak_V": 0.570151979,
+   "sense_over_s": 1.8000000000000505e-08,
+   "upper_over_s": 1.0200000000000004e-07,
+   "lower_over_s": 2.599783200000002e-07,
+   "shortest_delay_s": 1.4e-06
+  },
+  {
+   "A": 1.75,
+   "r_mohm": 20.0,
+   "hot": 1.0,
+   "pin_peak_V": 0.532413857,
+   "sense_over_s": 3.0251930000000274e-08,
+   "upper_over_s": 1.5571460000000007e-07,
+   "lower_over_s": 1.3548668000000061e-07,
+   "shortest_delay_s": 1.4e-06
+  },
+  {
+   "A": 1.75,
+   "r_mohm": 20.0,
+   "hot": 2.24,
+   "pin_peak_V": 0.380206997,
+   "sense_over_s": 1.4000000000000205e-08,
+   "upper_over_s": 1.688996299999999e-07,
+   "lower_over_s": 1.287707099999985e-07,
+   "shortest_delay_s": 1.4e-06
+  },
+  {
+   "A": 3.5,
+   "r_mohm": 20.0,
+   "hot": 1.0,
+   "pin_peak_V": 0.716212128,
+   "sense_over_s": 4.336648000000025e-08,
+   "upper_over_s": 1.6554234000000022e-07,
+   "lower_over_s": 1.2867452000000089e-07,
+   "shortest_delay_s": 1.4e-06
+  },
+  {
+   "A": 3.5,
+   "r_mohm": 20.0,
+   "hot": 2.24,
+   "pin_peak_V": 0.514449842,
+   "sense_over_s": 1.990074999999998e-08,
+   "upper_over_s": 2.0808802999999974e-07,
+   "lower_over_s": 1.1587345000000007e-07,
+   "shortest_delay_s": 1.4e-06
+  },
+  {
+   "A": 5.0,
+   "r_mohm": 20.0,
+   "hot": 1.0,
+   "pin_peak_V": 0.818027519,
+   "sense_over_s": 5.0440429999999886e-08,
+   "upper_over_s": 1.7973575000000003e-07,
+   "lower_over_s": 1.22458019999999e-07,
+   "shortest_delay_s": 1.4e-06
+  },
+  {
+   "A": 5.0,
+   "r_mohm": 20.0,
+   "hot": 2.24,
+   "pin_peak_V": 0.606220498,
+   "sense_over_s": 1.7901959999999773e-08,
+   "upper_over_s": 2.603481300000002e-07,
+   "lower_over_s": 1.0497836999999994e-07,
+   "shortest_delay_s": 1.4e-06
+  },
+  {
+   "A": -5.0,
+   "r_mohm": 20.0,
+   "hot": 1.0,
+   "pin_peak_V": 0.935740931,
+   "sense_over_s": 5.880541999999994e-08,
+   "upper_over_s": 1.1367809000000021e-07,
+   "lower_over_s": 1.7899321999999987e-07,
+   "shortest_delay_s": 1.4e-06
+  },
+  {
+   "A": -5.0,
+   "r_mohm": 20.0,
+   "hot": 2.24,
+   "pin_peak_V": 0.722141128,
+   "sense_over_s": 1.9322429999999382e-08,
+   "upper_over_s": 9.600000000000001e-08,
+   "lower_over_s": 2.602882199999999e-07,
+   "shortest_delay_s": 1.4e-06
+  }
+ ],
+ "levels": [
+  {
+   "r_mohm": 2.0,
+   "transistor_low_A": 6.591623567589495,
+   "transistor_high_A": 21.22448979591837,
+   "sense_low_A": 104.16666666666667,
+   "sense_high_A": 150.0
+  },
+  {
+   "r_mohm": 5.0,
+   "transistor_low_A": 6.591623567589495,
+   "transistor_high_A": 21.22448979591837,
+   "sense_low_A": 41.666666666666664,
+   "sense_high_A": 60.0
+  },
+  {
+   "r_mohm": 10.0,
+   "transistor_low_A": 6.591623567589495,
+   "transistor_high_A": 21.22448979591837,
+   "sense_low_A": 20.833333333333332,
+   "sense_high_A": 30.0
+  },
+  {
+   "r_mohm": 20.0,
+   "transistor_low_A": 6.591623567589495,
+   "transistor_high_A": 21.22448979591837,
+   "sense_low_A": 10.416666666666666,
+   "sense_high_A": 15.0
+  }
+ ],
+ "pulses": [
+  {
+   "lead_uH": 0.049999999999999996,
+   "r_mohm": 2.0,
+   "width_s": 4.253472222222222e-07,
+   "protect": "none",
+   "trips_by": "lower transistor voltage",
+   "trip_after_s": 2.05694633e-06,
+   "pin_max": 0.585989729,
+   "pin_min": -1.06704633,
+   "over_1V_s": 5.999999999999985e-08,
+   "over_08V_s": 1.4855033000000018e-07,
+   "lead_A": 277.533169,
+   "fet_J": 0.0019388397465576043
+  },
+  {
+   "lead_uH": 0.049999999999999996,
+   "r_mohm": 2.0,
+   "width_s": 4.253472222222222e-07,
+   "protect": "rc diode",
+   "trips_by": "lower transistor voltage",
+   "trip_after_s": 2.05411296e-06,
+   "pin_max": 0.45495115,
+   "pin_min": -0.526815602,
+   "over_1V_s": 0.0,
+   "over_08V_s": 0.0,
+   "lead_A": 277.533092,
+   "fet_J": 0.0019388417123825238
+  },
+  {
+   "lead_uH": 0.049999999999999996,
+   "r_mohm": 20.0,
+   "width_s": 4.253472222222222e-07,
+   "protect": "none",
+   "trips_by": "sense",
+   "trip_after_s": 2.0239196800000005e-06,
+   "pin_max": 4.19121436,
+   "pin_min": -3.32670409,
+   "over_1V_s": 2.14015673e-06,
+   "over_08V_s": 2.32162182e-06,
+   "lead_A": 209.136803,
+   "fet_J": 0.0014920074152386562
+  },
+  {
+   "lead_uH": 0.049999999999999996,
+   "r_mohm": 20.0,
+   "width_s": 4.253472222222222e-07,
+   "protect": "rc diode",
+   "trips_by": "sense",
+   "trip_after_s": 2.0203319800000003e-06,
+   "pin_max": 0.646808267,
+   "pin_min": -0.625385167,
+   "over_1V_s": 0.0,
+   "over_08V_s": 0.0,
+   "lead_A": 209.327282,
+   "fet_J": 0.0014916324771526263
+  },
+  {
+   "lead_uH": 0.19999999999999998,
+   "r_mohm": 2.0,
+   "width_s": 4.253472222222222e-07,
+   "protect": "none",
+   "trips_by": "lower transistor voltage",
+   "trip_after_s": 2.1759090799999997e-06,
+   "pin_max": 0.698890986,
+   "pin_min": -1.27993663,
+   "over_1V_s": 3.69279599999998e-08,
+   "over_08V_s": 6.050328999999996e-08,
+   "lead_A": 119.819273,
+   "fet_J": 0.0009569967300965408
+  },
+  {
+   "lead_uH": 0.19999999999999998,
+   "r_mohm": 2.0,
+   "width_s": 4.253472222222222e-07,
+   "protect": "rc diode",
+   "trips_by": "lower transistor voltage",
+   "trip_after_s": 2.17235892e-06,
+   "pin_max": 0.480314148,
+   "pin_min": -0.543548717,
+   "over_1V_s": 0.0,
+   "over_08V_s": 0.0,
+   "lead_A": 119.818313,
+   "fet_J": 0.0009570007631450313
+  },
+  {
+   "lead_uH": 0.19999999999999998,
+   "r_mohm": 20.0,
+   "width_s": 4.253472222222222e-07,
+   "protect": "none",
+   "trips_by": "sense",
+   "trip_after_s": 2.09448939e-06,
+   "pin_max": 2.32417878,
+   "pin_min": -2.79251052,
+   "over_1V_s": 3.2727393899999995e-06,
+   "over_08V_s": 3.98418681e-06,
+   "lead_A": 113.091722,
+   "fet_J": 0.0008659776492110146
+  },
+  {
+   "lead_uH": 0.19999999999999998,
+   "r_mohm": 20.0,
+   "width_s": 4.253472222222222e-07,
+   "protect": "rc diode",
+   "trips_by": "sense",
+   "trip_after_s": 2.10089627e-06,
+   "pin_max": 0.594287427,
+   "pin_min": -0.609947658,
+   "over_1V_s": 0.0,
+   "over_08V_s": 0.0,
+   "lead_A": 113.101267,
+   "fet_J": 0.0008660362484141756
+  },
+  {
+   "lead_uH": 0.5,
+   "r_mohm": 2.0,
+   "width_s": 4.253472222222222e-07,
+   "protect": "none",
+   "trips_by": "lower transistor voltage",
+   "trip_after_s": 2.4069277700000003e-06,
+   "pin_max": 0.914468906,
+   "pin_min": -1.27194758,
+   "over_1V_s": 3.146088000000001e-08,
+   "over_08V_s": 7.999999999999966e-08,
+   "lead_A": 54.963048,
+   "fet_J": 0.0007730549047654168
+  },
+  {
+   "lead_uH": 0.5,
+   "r_mohm": 2.0,
+   "width_s": 4.253472222222222e-07,
+   "protect": "rc diode",
+   "trips_by": "lower transistor voltage",
+   "trip_after_s": 2.40600455e-06,
+   "pin_max": 0.51140133,
+   "pin_min": -0.543011124,
+   "over_1V_s": 0.0,
+   "over_08V_s": 0.0,
+   "lead_A": 54.9624729,
+   "fet_J": 0.0007731312798921587
+  },
+  {
+   "lead_uH": 0.5,
+   "r_mohm": 20.0,
+   "width_s": 4.253472222222222e-07,
+   "protect": "none",
+   "trips_by": "sense",
+   "trip_after_s": 2.2560397499999996e-06,
+   "pin_max": 3.2286918,
+   "pin_min": -1.69164882,
+   "over_1V_s": 8.4733272e-07,
+   "over_08V_s": 2.63268975e-06,
+   "lead_A": 54.1265853,
+   "fet_J": 0.0006631673686725536
+  },
+  {
+   "lead_uH": 0.5,
+   "r_mohm": 20.0,
+   "width_s": 4.253472222222222e-07,
+   "protect": "rc diode",
+   "trips_by": "sense",
+   "trip_after_s": 2.2618928000000005e-06,
+   "pin_max": 0.622692508,
+   "pin_min": -0.567581719,
+   "over_1V_s": 0.0,
+   "over_08V_s": 0.0,
+   "lead_A": 54.1267068,
+   "fet_J": 0.0006633938925363674
+  },
+  {
+   "lead_uH": 2.0,
+   "r_mohm": 2.0,
+   "width_s": 4.253472222222222e-07,
+   "protect": "none",
+   "trips_by": null,
+   "trip_after_s": null,
+   "pin_max": 1.04425506,
+   "pin_min": -1.25439136,
+   "over_1V_s": 4.000000000000004e-08,
+   "over_08V_s": 1.1599999999999982e-07,
+   "lead_A": 14.7926563,
+   "fet_J": 0.0007065157322252536
+  },
+  {
+   "lead_uH": 2.0,
+   "r_mohm": 2.0,
+   "width_s": 4.253472222222222e-07,
+   "protect": "rc diode",
+   "trips_by": null,
+   "trip_after_s": null,
+   "pin_max": 0.524756441,
+   "pin_min": -0.541807329,
+   "over_1V_s": 0.0,
+   "over_08V_s": 0.0,
+   "lead_A": 14.7927599,
+   "fet_J": 0.0007065588151379481
+  },
+  {
+   "lead_uH": 2.0,
+   "r_mohm": 20.0,
+   "width_s": 4.253472222222222e-07,
+   "protect": "none",
+   "trips_by": "sense",
+   "trip_after_s": 3.5227094000000004e-06,
+   "pin_max": 3.81640257,
+   "pin_min": -0.927664,
+   "over_1V_s": 2.2741698000000033e-07,
+   "over_08V_s": 2.3541698000000008e-07,
+   "lead_A": 14.9318174,
+   "fet_J": 0.0005714644576295659
+  },
+  {
+   "lead_uH": 2.0,
+   "r_mohm": 20.0,
+   "width_s": 4.253472222222222e-07,
+   "protect": "rc diode",
+   "trips_by": "sense",
+   "trip_after_s": 3.0642685800000004e-06,
+   "pin_max": 0.637887825,
+   "pin_min": -0.512862284,
+   "over_1V_s": 0.0,
+   "over_08V_s": 0.0,
+   "lead_A": 14.9313643,
+   "fet_J": 0.0005716967321712339
+  }
+ ]
+}

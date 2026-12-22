@@ -1,0 +1,1906 @@
+{
+ "command": "bin/light python3 -B studies/forcesensor/model.py",
+ "label": "our calculation and simulation",
+ "lsb_rms": 0.6543573040884917,
+ "plants": {
+  "finger": {
+   "J": 0.040816326530612235,
+   "k": 2000.0,
+   "fric": 0.08228571428571428,
+   "share": 0.0128,
+   "hold": 0.980665,
+   "push": 5e-05,
+   "unit": 0.00980665,
+   "name": "gf",
+   "src": "bench motor P (0.5 g cm2 rotor estimate, 10:1), 35 mm finger, tendon friction 0.082 N + 1.28% (bench/joints.json); 2 N/mm object from docs/rev-c/force/CUSHION.md b4a9646"
+  },
+  "arm": {
+   "J": 0.0253125,
+   "k": 803.4847542003733,
+   "fric": 0.4057,
+   "share": 0.0965,
+   "hold": 4.0,
+   "push": 0.0025,
+   "unit": 1.0,
+   "name": "N.m",
+   "src": "bench motor H, 9:1 planetary of bench/joints.json; hand contact 10 N/mm at 0.4 m is our estimate"
+  }
+ },
+ "loops": {
+  "inside the drive, analog": {
+   "period": 3.3333333333333335e-05,
+   "wait": 3e-05,
+   "shares": [
+    0.0
+   ],
+   "pll": [
+    1500.0,
+    2500.0
+   ]
+  },
+  "inside the drive, fake encoder": {
+   "period": 3.3333333333333335e-05,
+   "wait": 0.000125,
+   "shares": [
+    0.0
+   ],
+   "pll": [
+    1500.0,
+    2500.0
+   ]
+  },
+  "helper, 4 kHz, split damping": {
+   "period": 0.00025,
+   "wait": 0.00031000000000000005,
+   "shares": [
+    0.2,
+    0.35,
+    0.5,
+    0.75,
+    1.0
+   ],
+   "pll": [
+    600.0,
+    2500.0,
+    6000.0
+   ]
+  },
+  "helper, 2 kHz, split damping": {
+   "period": 0.0005,
+   "wait": 0.00031000000000000005,
+   "shares": [
+    0.2,
+    0.35,
+    0.5,
+    0.75,
+    1.0
+   ],
+   "pll": [
+    600.0,
+    2500.0,
+    6000.0
+   ]
+  },
+  "bus, 1 kHz same cycle, split damping": {
+   "period": 0.001,
+   "wait": 0.00058,
+   "shares": [
+    0.2,
+    0.35,
+    0.5,
+    0.75,
+    1.0
+   ],
+   "pll": [
+    600.0,
+    2500.0,
+    6000.0
+   ]
+  },
+  "bus, 1 kHz one cycle later, split damping": {
+   "period": 0.001,
+   "wait": 0.00128,
+   "shares": [
+    0.2,
+    0.35,
+    0.5,
+    0.75,
+    1.0
+   ],
+   "pll": [
+    600.0,
+    2500.0,
+    6000.0
+   ]
+  },
+  "bus, 200 Hz, split damping": {
+   "period": 0.005,
+   "wait": 0.00128,
+   "shares": [
+    0.2,
+    0.35,
+    0.5,
+    0.75,
+    1.0
+   ],
+   "pll": [
+    600.0,
+    2500.0,
+    6000.0
+   ]
+  },
+  "helper, 4 kHz, force-rate damping only": {
+   "period": 0.00025,
+   "wait": 0.00031000000000000005,
+   "shares": [
+    0.0
+   ],
+   "pll": [
+    600.0,
+    2500.0,
+    6000.0
+   ]
+  },
+  "helper, 4 kHz, speed damping only": {
+   "period": 0.00025,
+   "wait": 0.00031000000000000005,
+   "shares": [
+    1.0
+   ],
+   "pll": [
+    600.0
+   ]
+  },
+  "bus, 1 kHz same cycle, speed damping only": {
+   "period": 0.001,
+   "wait": 0.00058,
+   "shares": [
+    1.0
+   ],
+   "pll": [
+    600.0
+   ]
+  }
+ },
+ "electronics": {
+  "HX711, 10/s": {
+   "noise": 5e-08,
+   "rate": 10,
+   "delay": 0.2,
+   "exc": 3.3,
+   "cm": [
+    1.2,
+    2.0
+   ],
+   "src": "hx711.pdf p3 Table 2: 50 nV rms, settling 400 ms",
+   "est": "delay taken as half the settling time"
+  },
+  "HX711, 80/s": {
+   "noise": 9e-08,
+   "rate": 80,
+   "delay": 0.025,
+   "exc": 3.3,
+   "cm": [
+    1.2,
+    2.0
+   ],
+   "src": "hx711.pdf p3 Table 2: 90 nV rms, settling 50 ms",
+   "est": "delay taken as half the settling time"
+  },
+  "NAU7802, 320/s": {
+   "noise": 2.489684081138327e-07,
+   "rate": 320,
+   "delay": 0.00625,
+   "exc": 3.3,
+   "cm": [
+    1.5,
+    1.8
+   ],
+   "src": "nau7802.pdf p11: ENOB 19.16 at 10/s only; input 1.5 V inside each rail at gain 128",
+   "est": "noise scaled by square root of rate; delay of two samples assumed"
+  },
+  "ADS1220, 1000/s": {
+   "noise": 7e-07,
+   "rate": 1000,
+   "delay": 0.0005,
+   "exc": 3.3,
+   "cm": [
+    0.825,
+    2.4749999999999996
+   ],
+   "drift": 8e-08,
+   "ratio": true,
+   "src": "ads1220.pdf Table 7-1, gain 128; input range equations 12-15",
+   "est": "delay is half the single-cycle conversion"
+  },
+  "ADS131M02, 4000/s": {
+   "exc": 2.7883720930232556,
+   "supply": 3.3,
+   "cm": [
+    -1.3,
+    1.4999999999999998
+   ],
+   "drift": 3e-07,
+   "ratio": false,
+   "vref": 1.2,
+   "noise": {
+    "8": 2.7e-06,
+    "64": 1.2e-06
+   },
+   "rate": 4000,
+   "delay": 0.000375,
+   "src": "ads131m02.pdf Table 7-1; input limit AVDD - 1.8 V at gain 8 and up, section 6.3; drift section 6.5",
+   "est": "sinc3 filter group delay = 1.5 samples"
+  },
+  "ADS131M02, 16000/s": {
+   "exc": 2.7883720930232556,
+   "supply": 3.3,
+   "cm": [
+    -1.3,
+    1.4999999999999998
+   ],
+   "drift": 3e-07,
+   "ratio": false,
+   "vref": 1.2,
+   "noise": {
+    "8": 5.42e-06,
+    "64": 2.39e-06
+   },
+   "rate": 16000,
+   "delay": 9.375e-05,
+   "src": "ads131m02.pdf Table 7-1; input limit AVDD - 1.8 V at gain 8 and up, section 6.3; drift section 6.5",
+   "est": "sinc3 filter group delay = 1.5 samples"
+  },
+  "INA333 into drive converter": {
+   "amp": [
+    5e-08,
+    2e-07
+   ],
+   "rate": 30000,
+   "band": 1500.0,
+   "delay": 0.0001061032953945969,
+   "exc": 3.3,
+   "cm": [
+    0.1,
+    3.2
+   ],
+   "drift": 1e-07,
+   "ratio": true,
+   "src": "ina333.pdf p6: 50 nV/rtHz; stm32g474.pdf Table 68",
+   "est": "200 nV/rtHz output stage; 1500 Hz filter"
+  },
+  "INA818 into drive converter": {
+   "amp": [
+    8e-09,
+    8e-08
+   ],
+   "rate": 30000,
+   "band": 1500.0,
+   "delay": 0.0001061032953945969,
+   "exc": 5.0,
+   "cm": [
+    2.0,
+    3.0
+   ],
+   "drift": 4e-07,
+   "ratio": false,
+   "src": "ina818.pdf p6: 8 and 80 nV/rtHz, input 2 V inside each 5 V rail; stm32g474.pdf Table 68",
+   "est": "1500 Hz filter; bridge on the 5 V rail; output must be clamped to 3.3 V"
+  }
+ },
+ "cells": {
+  "pad, 100 g cell": {
+   "unit": "gf",
+   "ohm": 1000.0,
+   "lag": 0.0,
+   "zero": 0.001,
+   "span": 0.001,
+   "repeat": 0.0005,
+   "size": [
+    47,
+    12,
+    6
+   ],
+   "out": 0.0006,
+   "out_min": 0.00045,
+   "full": 100,
+   "src": "tal221.pdf (data/raw/torquecell): 0.6 mV/V"
+  },
+  "pad, 500 g cell": {
+   "unit": "gf",
+   "ohm": 1000.0,
+   "lag": 0.0,
+   "zero": 0.001,
+   "span": 0.001,
+   "repeat": 0.0005,
+   "size": [
+    47,
+    12,
+    6
+   ],
+   "out": 0.0007,
+   "out_min": 0.00055,
+   "full": 500,
+   "src": "tal221.pdf: 0.7 +/- 0.15 mV/V; drawing 47 x 12 x 6 mm"
+  },
+  "pad, 1000 g cell": {
+   "unit": "gf",
+   "ohm": 1000.0,
+   "lag": 0.0,
+   "zero": 0.001,
+   "span": 0.001,
+   "repeat": 0.0005,
+   "size": [
+    47,
+    12,
+    6
+   ],
+   "out": 0.001,
+   "out_min": 0.00085,
+   "full": 1000,
+   "src": "tal221.pdf: 1.0 mV/V"
+  },
+  "pad, FSS005 button": {
+   "unit": "gf",
+   "out": 0.036,
+   "out_min": 0.033,
+   "full": 509.8581064889641,
+   "ohm": 5000.0,
+   "lag": 4.545454545454545e-05,
+   "zero": 0.0005555555555555556,
+   "span": 0.02,
+   "repeat": 0.002,
+   "size": [
+    9.14,
+    5.59,
+    3.18
+   ],
+   "src": "fss/fss.pdf Table 1 and Figure 2; lag from 0.1 ms typical 10-90% rise (0.5 ms maximum)"
+  },
+  "arm joint, 50 N.m": {
+   "unit": "N.m",
+   "out": 0.001,
+   "out_min": 0.001,
+   "full": 50,
+   "ohm": 1000.0,
+   "lag": 0.0,
+   "zero": null,
+   "span": null,
+   "repeat": null,
+   "size": null,
+   "src": "estimate: a strain-gauged torque arm with 1 mV/V at 50 N.m"
+  }
+ },
+ "noise": [
+  {
+   "cell": "pad, 100 g cell",
+   "electronics": "HX711, 10/s",
+   "unit": "gf",
+   "per_sample": 0.002566749419279032,
+   "at_100hz": 0.002566749419279032,
+   "at_100hz_weakest_cell": 0.0034223325590387096,
+   "rate": 10,
+   "delay_ms": 200.0,
+   "input_room_v": 0.3489110000000001
+  },
+  {
+   "cell": "pad, 100 g cell",
+   "electronics": "HX711, 80/s",
+   "unit": "gf",
+   "per_sample": 0.004727745249629398,
+   "at_100hz": 0.004727745249629398,
+   "at_100hz_weakest_cell": 0.006303660332839196,
+   "rate": 80,
+   "delay_ms": 25.0,
+   "input_room_v": 0.3489110000000001
+  },
+  {
+   "cell": "pad, 100 g cell",
+   "electronics": "NAU7802, 320/s",
+   "unit": "gf",
+   "per_sample": 0.012840218967652833,
+   "at_100hz": 0.012722497585434237,
+   "at_100hz_weakest_cell": 0.016963330113912316,
+   "rate": 320,
+   "delay_ms": 6.25,
+   "input_room_v": 0.14891100000000002
+  },
+  {
+   "cell": "pad, 100 g cell",
+   "electronics": "ADS1220, 1000/s",
+   "unit": "gf",
+   "per_sample": 0.03565112464567105,
+   "at_100hz": 0.019982424049369396,
+   "at_100hz_weakest_cell": 0.026643232065825858,
+   "rate": 1000,
+   "delay_ms": 0.5,
+   "input_room_v": 0.8239109999999997
+  },
+  {
+   "cell": "pad, 100 g cell",
+   "electronics": "ADS131M02, 4000/s",
+   "unit": "gf",
+   "per_sample": 0.07254698713891285,
+   "at_100hz": 0.020331261284487,
+   "at_100hz_weakest_cell": 0.027108348379316,
+   "rate": 4000,
+   "delay_ms": 0.375,
+   "input_room_v": 0.1048937906976743
+  },
+  {
+   "cell": "pad, 100 g cell",
+   "electronics": "ADS131M02, 16000/s",
+   "unit": "gf",
+   "per_sample": 0.14450304232450367,
+   "at_100hz": 0.02024845707429053,
+   "at_100hz_weakest_cell": 0.026997942765720703,
+   "rate": 16000,
+   "delay_ms": 0.09375,
+   "input_room_v": 0.1048937906976743
+  },
+  {
+   "cell": "pad, 100 g cell",
+   "electronics": "INA333 into drive converter",
+   "unit": "gf",
+   "per_sample": 0.12790801996689208,
+   "at_100hz": 0.03195751654971911,
+   "at_100hz_weakest_cell": 0.04261002206629215,
+   "rate": 30000,
+   "delay_ms": 0.1061032953945969,
+   "input_room_v": 1.548911
+  },
+  {
+   "cell": "pad, 100 g cell",
+   "electronics": "INA818 into drive converter",
+   "unit": "gf",
+   "per_sample": 0.03802952080838854,
+   "at_100hz": 0.005196318193030874,
+   "at_100hz_weakest_cell": 0.0069284242573745,
+   "rate": 30000,
+   "delay_ms": 0.1061032953945969,
+   "input_room_v": 0.49834999999999985
+  },
+  {
+   "cell": "pad, 500 g cell",
+   "electronics": "HX711, 10/s",
+   "unit": "gf",
+   "per_sample": 0.011000354654052994,
+   "at_100hz": 0.011000354654052994,
+   "at_100hz_weakest_cell": 0.01400045137788563,
+   "rate": 10,
+   "delay_ms": 200.0,
+   "input_room_v": 0.3487295000000001
+  },
+  {
+   "cell": "pad, 500 g cell",
+   "electronics": "HX711, 80/s",
+   "unit": "gf",
+   "per_sample": 0.02026176535555456,
+   "at_100hz": 0.02026176535555456,
+   "at_100hz_weakest_cell": 0.025787701361614894,
+   "rate": 80,
+   "delay_ms": 25.0,
+   "input_room_v": 0.3487295000000001
+  },
+  {
+   "cell": "pad, 500 g cell",
+   "electronics": "NAU7802, 320/s",
+   "unit": "gf",
+   "per_sample": 0.05502950986136928,
+   "at_100hz": 0.054524989651861006,
+   "at_100hz_weakest_cell": 0.06939544137509583,
+   "rate": 320,
+   "delay_ms": 6.25,
+   "input_room_v": 0.14872949999999996
+  },
+  {
+   "cell": "pad, 500 g cell",
+   "electronics": "ADS1220, 1000/s",
+   "unit": "gf",
+   "per_sample": 0.15279053419573305,
+   "at_100hz": 0.08563896021158311,
+   "at_100hz_weakest_cell": 0.10899504026928761,
+   "rate": 1000,
+   "delay_ms": 0.5,
+   "input_room_v": 0.8237294999999998
+  },
+  {
+   "cell": "pad, 500 g cell",
+   "electronics": "ADS131M02, 4000/s",
+   "unit": "gf",
+   "per_sample": 0.31091565916676933,
+   "at_100hz": 0.08713397693351571,
+   "at_100hz_weakest_cell": 0.11089778882447454,
+   "rate": 4000,
+   "delay_ms": 0.375,
+   "input_room_v": 0.10474043023255801
+  },
+  {
+   "cell": "pad, 500 g cell",
+   "electronics": "ADS131M02, 16000/s",
+   "unit": "gf",
+   "per_sample": 0.6192987528193014,
+   "at_100hz": 0.08677910174695941,
+   "at_100hz_weakest_cell": 0.11044612949613014,
+   "rate": 16000,
+   "delay_ms": 0.09375,
+   "input_room_v": 0.10474043023255801
+  },
+  {
+   "cell": "pad, 500 g cell",
+   "electronics": "INA333 into drive converter",
+   "unit": "gf",
+   "per_sample": 0.5556024175635035,
+   "at_100hz": 0.1372743193064474,
+   "at_100hz_weakest_cell": 0.1747127700263876,
+   "rate": 30000,
+   "delay_ms": 0.1061032953945969,
+   "input_room_v": 1.5487294999999999
+  },
+  {
+   "cell": "pad, 500 g cell",
+   "electronics": "INA818 into drive converter",
+   "unit": "gf",
+   "per_sample": 0.18643259506899332,
+   "at_100hz": 0.024120043141858418,
+   "at_100hz_weakest_cell": 0.03069823672600162,
+   "rate": 30000,
+   "delay_ms": 0.1061032953945969,
+   "input_room_v": 0.498075
+  },
+  {
+   "cell": "pad, 1000 g cell",
+   "electronics": "HX711, 10/s",
+   "unit": "gf",
+   "per_sample": 0.01540049651567419,
+   "at_100hz": 0.01540049651567419,
+   "at_100hz_weakest_cell": 0.018118231194910815,
+   "rate": 10,
+   "delay_ms": 200.0,
+   "input_room_v": 0.3481850000000001
+  },
+  {
+   "cell": "pad, 1000 g cell",
+   "electronics": "HX711, 80/s",
+   "unit": "gf",
+   "per_sample": 0.02836647149777638,
+   "at_100hz": 0.02836647149777638,
+   "at_100hz_weakest_cell": 0.033372319409148685,
+   "rate": 80,
+   "delay_ms": 25.0,
+   "input_room_v": 0.3481850000000001
+  },
+  {
+   "cell": "pad, 1000 g cell",
+   "electronics": "NAU7802, 320/s",
+   "unit": "gf",
+   "per_sample": 0.07704131380591699,
+   "at_100hz": 0.07633498551260541,
+   "at_100hz_weakest_cell": 0.08980586530894755,
+   "rate": 320,
+   "delay_ms": 6.25,
+   "input_room_v": 0.148185
+  },
+  {
+   "cell": "pad, 1000 g cell",
+   "electronics": "ADS1220, 1000/s",
+   "unit": "gf",
+   "per_sample": 0.21390674787402625,
+   "at_100hz": 0.11989454429621635,
+   "at_100hz_weakest_cell": 0.1410524050543722,
+   "rate": 1000,
+   "delay_ms": 0.5,
+   "input_room_v": 0.8231849999999997
+  },
+  {
+   "cell": "pad, 1000 g cell",
+   "electronics": "ADS131M02, 4000/s",
+   "unit": "gf",
+   "per_sample": 0.43528192283347705,
+   "at_100hz": 0.121987567706922,
+   "at_100hz_weakest_cell": 0.1435147855375553,
+   "rate": 4000,
+   "delay_ms": 0.375,
+   "input_room_v": 0.10428034883720919
+  },
+  {
+   "cell": "pad, 1000 g cell",
+   "electronics": "ADS131M02, 16000/s",
+   "unit": "gf",
+   "per_sample": 0.8670182539470218,
+   "at_100hz": 0.12149074244574315,
+   "at_100hz_weakest_cell": 0.1429302852302861,
+   "rate": 16000,
+   "delay_ms": 0.09375,
+   "input_room_v": 0.10428034883720919
+  },
+  {
+   "cell": "pad, 1000 g cell",
+   "electronics": "INA333 into drive converter",
+   "unit": "gf",
+   "per_sample": 0.8173490796847731,
+   "at_100hz": 0.1938964770033768,
+   "at_100hz_weakest_cell": 0.2281135023569139,
+   "rate": 30000,
+   "delay_ms": 0.1061032953945969,
+   "input_room_v": 1.548185
+  },
+  {
+   "cell": "pad, 1000 g cell",
+   "electronics": "INA818 into drive converter",
+   "unit": "gf",
+   "per_sample": 0.36211211363849377,
+   "at_100hz": 0.04242901656257363,
+   "at_100hz_weakest_cell": 0.04991649007361605,
+   "rate": 30000,
+   "delay_ms": 0.1061032953945969,
+   "input_room_v": 0.49725
+  },
+  {
+   "cell": "pad, FSS005 button",
+   "electronics": "ADS131M02, 4000/s",
+   "unit": "gf",
+   "per_sample": 0.0138688250131097,
+   "at_100hz": 0.003886732119011988,
+   "at_100hz_weakest_cell": 0.004240071402558532,
+   "rate": 4000,
+   "delay_ms": 0.42045454545454547,
+   "input_room_v": 0.050604186046511505
+  },
+  {
+   "cell": "pad, FSS005 button",
+   "electronics": "ADS131M02, 16000/s",
+   "unit": "gf",
+   "per_sample": 0.027838103300951763,
+   "at_100hz": 0.0039008081120753203,
+   "at_100hz_weakest_cell": 0.004255427031354894,
+   "rate": 16000,
+   "delay_ms": 0.13920454545454544,
+   "input_room_v": 0.050604186046511505
+  },
+  {
+   "cell": "pad, FSS005 button",
+   "electronics": "INA333 into drive converter",
+   "unit": "gf",
+   "per_sample": 0.17953828502516897,
+   "at_100hz": 0.018559754506155907,
+   "at_100hz_weakest_cell": 0.020247004915806444,
+   "rate": 30000,
+   "delay_ms": 0.15155784084914234,
+   "input_room_v": 1.4846599999999999
+  },
+  {
+   "cell": "pad, FSS005 button",
+   "electronics": "INA818 into drive converter",
+   "unit": "gf",
+   "per_sample": 0.1792080719651581,
+   "at_100hz": 0.01834576168605357,
+   "at_100hz_weakest_cell": 0.02001355820296753,
+   "rate": 30000,
+   "delay_ms": 0.15155784084914234,
+   "input_room_v": 0.4009999999999998
+  },
+  {
+   "cell": "arm joint, 50 N.m",
+   "electronics": "HX711, 10/s",
+   "unit": "N.m",
+   "per_sample": 0.0007700248257837095,
+   "at_100hz": 0.0007700248257837095,
+   "at_100hz_weakest_cell": 0.0007700248257837095,
+   "rate": 10,
+   "delay_ms": 200.0,
+   "input_room_v": 0.3481850000000001
+  },
+  {
+   "cell": "arm joint, 50 N.m",
+   "electronics": "HX711, 80/s",
+   "unit": "N.m",
+   "per_sample": 0.001418323574888819,
+   "at_100hz": 0.001418323574888819,
+   "at_100hz_weakest_cell": 0.001418323574888819,
+   "rate": 80,
+   "delay_ms": 25.0,
+   "input_room_v": 0.3481850000000001
+  },
+  {
+   "cell": "arm joint, 50 N.m",
+   "electronics": "NAU7802, 320/s",
+   "unit": "N.m",
+   "per_sample": 0.003852065690295849,
+   "at_100hz": 0.0038167492756302703,
+   "at_100hz_weakest_cell": 0.0038167492756302703,
+   "rate": 320,
+   "delay_ms": 6.25,
+   "input_room_v": 0.148185
+  },
+  {
+   "cell": "arm joint, 50 N.m",
+   "electronics": "ADS1220, 1000/s",
+   "unit": "N.m",
+   "per_sample": 0.010695337393701312,
+   "at_100hz": 0.005994727214810817,
+   "at_100hz_weakest_cell": 0.005994727214810817,
+   "rate": 1000,
+   "delay_ms": 0.5,
+   "input_room_v": 0.8231849999999997
+  },
+  {
+   "cell": "arm joint, 50 N.m",
+   "electronics": "ADS131M02, 4000/s",
+   "unit": "N.m",
+   "per_sample": 0.021764096141673853,
+   "at_100hz": 0.0060993783853460996,
+   "at_100hz_weakest_cell": 0.0060993783853460996,
+   "rate": 4000,
+   "delay_ms": 0.375,
+   "input_room_v": 0.10428034883720919
+  },
+  {
+   "cell": "arm joint, 50 N.m",
+   "electronics": "ADS131M02, 16000/s",
+   "unit": "N.m",
+   "per_sample": 0.04335091269735109,
+   "at_100hz": 0.0060745371222871575,
+   "at_100hz_weakest_cell": 0.0060745371222871575,
+   "rate": 16000,
+   "delay_ms": 0.09375,
+   "input_room_v": 0.10428034883720919
+  },
+  {
+   "cell": "arm joint, 50 N.m",
+   "electronics": "INA333 into drive converter",
+   "unit": "N.m",
+   "per_sample": 0.040867453984238654,
+   "at_100hz": 0.00969482385016884,
+   "at_100hz_weakest_cell": 0.00969482385016884,
+   "rate": 30000,
+   "delay_ms": 0.1061032953945969,
+   "input_room_v": 1.548185
+  },
+  {
+   "cell": "arm joint, 50 N.m",
+   "electronics": "INA818 into drive converter",
+   "unit": "N.m",
+   "per_sample": 0.01810560568192469,
+   "at_100hz": 0.0021214508281286815,
+   "at_100hz_weakest_cell": 0.0021214508281286815,
+   "rate": 30000,
+   "delay_ms": 0.1061032953945969,
+   "input_room_v": 0.49725
+  }
+ ],
+ "errors": [
+  {
+   "cell": "pad, 500 g cell",
+   "electronics": "ADS131M02, 16000/s",
+   "hold": 100.0,
+   "cell_zero_10c": 0.5,
+   "cell_span_10c": 0.1,
+   "cell_repeat": 0.25,
+   "chip_zero_10c": 0.7684975574883832,
+   "supply": 0.25
+  },
+  {
+   "cell": "pad, 500 g cell",
+   "electronics": "ADS1220, 1000/s",
+   "hold": 100.0,
+   "cell_zero_10c": 0.5,
+   "cell_span_10c": 0.1,
+   "cell_repeat": 0.25,
+   "chip_zero_10c": 0.17316017316017315,
+   "supply": 0.0
+  },
+  {
+   "cell": "pad, 500 g cell",
+   "electronics": "INA818 into drive converter",
+   "hold": 100.0,
+   "cell_zero_10c": 0.5,
+   "cell_span_10c": 0.1,
+   "cell_repeat": 0.25,
+   "chip_zero_10c": 0.5714285714285714,
+   "supply": 0.25
+  },
+  {
+   "cell": "pad, FSS005 button",
+   "electronics": "ADS131M02, 16000/s",
+   "hold": 100.0,
+   "cell_zero_10c": 0.28325450360498006,
+   "cell_span_10c": 2.0,
+   "cell_repeat": 1.0197162129779282,
+   "chip_zero_10c": 0.015237627591760816,
+   "supply": 0.25
+  },
+  {
+   "cell": "pad, FSS005 button",
+   "electronics": "INA818 into drive converter",
+   "hold": 100.0,
+   "cell_zero_10c": 0.28325450360498006,
+   "cell_span_10c": 2.0,
+   "cell_repeat": 1.0197162129779282,
+   "chip_zero_10c": 0.011330180144199202,
+   "supply": 0.25
+  }
+ ],
+ "runs": [
+  {
+   "plant": "finger",
+   "loop": "inside the drive, analog",
+   "cell": "pad, FSS005 button",
+   "electronics": "INA818 into drive converter",
+   "unit": "gf",
+   "design_hz": 44.62588477167394,
+   "zeta": 0.8,
+   "integ": 0.1,
+   "pll": 2500.0,
+   "share": 0.0,
+   "gains": [
+    0.6044911874637589,
+    18.311360229699325,
+    0.0,
+    44.988762182259975
+   ],
+   "rejects_to_hz": 66.13902628774079,
+   "rejects_to_hz_worst": 39.108816901449785,
+   "Ms": 1.823622298146244,
+   "noise_gain": [
+    0.10174832652236501,
+    0.25672339522614945
+   ],
+   "units": 12,
+   "unstable": 0,
+   "noise_linear": 0.018241002883768422,
+   "rms": 0.014467358194448107,
+   "rms_worst": 0.03828488409053908,
+   "pp": 0.07708256105176498,
+   "pp_worst": 0.20101373112271587,
+   "peak": 6.869566446338213,
+   "rigid_peak": 7.092310620139109,
+   "back_ms": 54.175,
+   "back_ms_worst": 399.95000000000005,
+   "lost_contact_rev_s_50ms": 136.44313203871553
+  },
+  {
+   "plant": "finger",
+   "loop": "inside the drive, fake encoder",
+   "cell": "pad, FSS005 button",
+   "electronics": "ADS131M02, 16000/s",
+   "unit": "gf",
+   "design_hz": 51.13243097784371,
+   "zeta": 0.5,
+   "integ": 0.1,
+   "pll": 2500.0,
+   "share": 0.0,
+   "gains": [
+    1.1064761109305508,
+    13.11324649144334,
+    0.0,
+    67.67571415387471
+   ],
+   "rejects_to_hz": 53.21538346636516,
+   "rejects_to_hz_worst": 33.22455917915,
+   "Ms": 1.797422787206269,
+   "noise_gain": [
+    0.13561879164428942,
+    0.0
+   ],
+   "units": 12,
+   "unstable": 0,
+   "noise_linear": 0.003775369931343983,
+   "rms": 0.0033317203479442583,
+   "rms_worst": 0.010105732376629257,
+   "pp": 0.016981647500017162,
+   "pp_worst": 0.05783855673891543,
+   "peak": 6.975643114750438,
+   "rigid_peak": 7.092310620139109,
+   "back_ms": 10.225000000000001,
+   "back_ms_worst": 123.0,
+   "lost_contact_rev_s_50ms": 187.8567719609714
+  },
+  {
+   "plant": "finger",
+   "loop": "helper, 4 kHz, split damping",
+   "cell": "pad, FSS005 button",
+   "electronics": "ADS131M02, 16000/s",
+   "unit": "gf",
+   "design_hz": 44.62588477167394,
+   "zeta": 0.8,
+   "integ": 0.1,
+   "pll": 6000.0,
+   "share": 0.35,
+   "gains": [
+    0.6044911874637589,
+    11.902384149304561,
+    6.408976080394764,
+    44.988762182259975
+   ],
+   "rejects_to_hz": 66.13902628774079,
+   "rejects_to_hz_worst": 39.823833316216295,
+   "Ms": 1.8454377187751805,
+   "noise_gain": [
+    0.20395846551746966,
+    0.0
+   ],
+   "units": 12,
+   "unstable": 0,
+   "noise_linear": 0.005677816832178929,
+   "rms": 0.014304356587671176,
+   "rms_worst": 0.08652261723580039,
+   "pp": 0.09336178217387894,
+   "pp_worst": 0.4304640453794849,
+   "peak": 7.028416513686294,
+   "rigid_peak": 7.092310620139109,
+   "back_ms": 391.45000000000005,
+   "back_ms_worst": 399.95000000000005,
+   "lost_contact_rev_s_50ms": 23.713778182058252
+  },
+  {
+   "plant": "finger",
+   "loop": "helper, 2 kHz, split damping",
+   "cell": "pad, FSS005 button",
+   "electronics": "ADS131M02, 16000/s",
+   "unit": "gf",
+   "design_hz": 44.62588477167394,
+   "zeta": 0.5,
+   "integ": 0.1,
+   "pll": 6000.0,
+   "share": 0.2,
+   "gains": [
+    0.6044911874637589,
+    9.155680114849662,
+    2.2889200287124156,
+    44.988762182259975
+   ],
+   "rejects_to_hz": 51.321628565156004,
+   "rejects_to_hz_worst": 32.62802933236601,
+   "Ms": 1.7465248662595845,
+   "noise_gain": [
+    0.28291948427579827,
+    0.0
+   ],
+   "units": 12,
+   "unstable": 0,
+   "noise_linear": 0.007875941829121672,
+   "rms": 0.009526123116579474,
+   "rms_worst": 0.14766315260772883,
+   "pp": 0.05309172500371925,
+   "pp_worst": 0.48170567522550195,
+   "peak": 7.046363170754626,
+   "rigid_peak": 7.092310620139109,
+   "back_ms": 237.50000000000003,
+   "back_ms_worst": 399.95000000000005,
+   "lost_contact_rev_s_50ms": 54.38500418888727
+  },
+  {
+   "plant": "finger",
+   "loop": "bus, 1 kHz same cycle, split damping",
+   "cell": "pad, FSS005 button",
+   "electronics": "ADS131M02, 16000/s",
+   "unit": "gf",
+   "design_hz": 44.62588477167394,
+   "zeta": 0.5,
+   "integ": 0.1,
+   "pll": 6000.0,
+   "share": 0.5,
+   "gains": [
+    0.6044911874637589,
+    5.722300071781039,
+    5.722300071781039,
+    44.988762182259975
+   ],
+   "rejects_to_hz": 44.396973118593664,
+   "rejects_to_hz_worst": 21.12271028336457,
+   "Ms": 1.9592816532762958,
+   "noise_gain": [
+    0.30419479873296007,
+    0.0
+   ],
+   "units": 12,
+   "unstable": 0,
+   "noise_linear": 0.008468206230740374,
+   "rms": 0.0076339258271252005,
+   "rms_worst": 0.18786866865542284,
+   "pp": 0.04293407721542716,
+   "pp_worst": 0.5962619779108886,
+   "peak": 7.063469697194529,
+   "rigid_peak": 7.092310620139109,
+   "back_ms": 125.1,
+   "back_ms_worst": 399.95000000000005,
+   "lost_contact_rev_s_50ms": 26.011014407351034
+  },
+  {
+   "plant": "finger",
+   "loop": "bus, 1 kHz one cycle later, split damping",
+   "cell": "pad, FSS005 button",
+   "electronics": "ADS131M02, 16000/s",
+   "unit": "gf",
+   "design_hz": 67.12984476959993,
+   "zeta": 1.3,
+   "integ": 0.25,
+   "pll": 2500.0,
+   "share": 1.0,
+   "gains": [
+    2.6307382666921857,
+    0.0,
+    44.7613086227327,
+    382.8515965435073
+   ],
+   "rejects_to_hz": 16.09621970366178,
+   "rejects_to_hz_worst": 10.420359194680712,
+   "Ms": 1.9431215292177222,
+   "noise_gain": [
+    0.39280209698311913,
+    0.0
+   ],
+   "units": 12,
+   "unstable": 0,
+   "noise_linear": 0.010934865352646544,
+   "rms": 0.004665089493312194,
+   "rms_worst": 0.007105633799535439,
+   "pp": 0.021251389787221832,
+   "pp_worst": 0.04029912582996937,
+   "peak": 7.060459476277476,
+   "rigid_peak": 7.092310620139109,
+   "back_ms": 61.550000000000004,
+   "back_ms_worst": 90.60000000000001,
+   "lost_contact_rev_s_50ms": 15.426642831568529
+  },
+  {
+   "plant": "finger",
+   "loop": "bus, 200 Hz, split damping",
+   "cell": "pad, FSS005 button",
+   "electronics": "ADS131M02, 16000/s",
+   "unit": "gf",
+   "design_hz": 38.94728949064921,
+   "zeta": 0.5,
+   "integ": 0.25,
+   "pll": 6000.0,
+   "share": 0.75,
+   "gains": [
+    0.2221320513868077,
+    2.4970718069603772,
+    7.491215420881131,
+    74.76791150256591
+   ],
+   "rejects_to_hz": 9.014375030304995,
+   "rejects_to_hz_worst": 7.798095600050579,
+   "Ms": 1.8908537276416784,
+   "noise_gain": [
+    0.4824145075126537,
+    0.0
+   ],
+   "units": 12,
+   "unstable": 0,
+   "noise_linear": 0.013429504894015024,
+   "rms": 0.0034034403387687272,
+   "rms_worst": 0.005746683817813026,
+   "pp": 0.009419014882342147,
+   "pp_worst": 0.014082975636233014,
+   "peak": 7.059639769094975,
+   "rigid_peak": 7.092310620139109,
+   "back_ms": 35.975,
+   "back_ms_worst": 356.25,
+   "lost_contact_rev_s_50ms": 24.768254940260686
+  },
+  {
+   "plant": "finger",
+   "loop": "helper, 4 kHz, force-rate damping only",
+   "cell": "pad, FSS005 button",
+   "electronics": "ADS131M02, 16000/s",
+   "unit": "gf",
+   "design_hz": 44.62588477167394,
+   "zeta": 0.5,
+   "integ": 0.1,
+   "pll": 6000.0,
+   "share": 0.0,
+   "gains": [
+    0.6044911874637589,
+    11.444600143562077,
+    0.0,
+    44.988762182259975
+   ],
+   "rejects_to_hz": 50.40017515896937,
+   "rejects_to_hz_worst": 31.466908497748364,
+   "Ms": 1.7560072250900698,
+   "noise_gain": [
+    0.2357015486949281,
+    0.0
+   ],
+   "units": 12,
+   "unstable": 0,
+   "noise_linear": 0.006561484060763721,
+   "rms": 0.016355124696982654,
+   "rms_worst": 0.05889128533895488,
+   "pp": 0.09759661235309539,
+   "pp_worst": 0.34900083495347317,
+   "peak": 7.029519534808021,
+   "rigid_peak": 7.092310620139109,
+   "back_ms": 45.875,
+   "back_ms_worst": 399.95000000000005,
+   "lost_contact_rev_s_50ms": 130.0730936067643
+  },
+  {
+   "plant": "finger",
+   "loop": "helper, 4 kHz, speed damping only",
+   "cell": "pad, FSS005 button",
+   "electronics": "ADS131M02, 16000/s",
+   "unit": "gf",
+   "design_hz": 44.62588477167394,
+   "zeta": 0.5,
+   "integ": 0.25,
+   "pll": 600.0,
+   "share": 1.0,
+   "gains": [
+    0.6044911874637589,
+    0.0,
+    11.444600143562077,
+    112.47190545564993
+   ],
+   "rejects_to_hz": 16.69016607299902,
+   "rejects_to_hz_worst": 11.00241038157411,
+   "Ms": 1.922979973317937,
+   "noise_gain": [
+    0.14279257827167355,
+    0.0
+   ],
+   "units": 12,
+   "unstable": 0,
+   "noise_linear": 0.003975074544536089,
+   "rms": 0.0009986998649002584,
+   "rms_worst": 0.002468969983139205,
+   "pp": 0.004649536532586023,
+   "pp_worst": 0.014421007141629093,
+   "peak": 7.055441158902042,
+   "rigid_peak": 7.092310620139109,
+   "back_ms": 24.050000000000004,
+   "back_ms_worst": 42.2,
+   "lost_contact_rev_s_50ms": 26.022021344612217
+  },
+  {
+   "plant": "finger",
+   "loop": "bus, 1 kHz same cycle, speed damping only",
+   "cell": "pad, FSS005 button",
+   "electronics": "ADS131M02, 16000/s",
+   "unit": "gf",
+   "design_hz": 51.13243097784371,
+   "zeta": 0.8,
+   "integ": 0.25,
+   "pll": 600.0,
+   "share": 1.0,
+   "gains": [
+    1.1064761109305508,
+    0.0,
+    20.981194386309348,
+    169.18928538468674
+   ],
+   "rejects_to_hz": 15.80722036970967,
+   "rejects_to_hz_worst": 10.233267012649959,
+   "Ms": 1.963210164115656,
+   "noise_gain": [
+    0.31768727397848,
+    0.0
+   ],
+   "units": 12,
+   "unstable": 0,
+   "noise_linear": 0.008843811150410691,
+   "rms": 0.0031935070892037585,
+   "rms_worst": 0.005655755054844072,
+   "pp": 0.012507637994222977,
+   "pp_worst": 0.02669897623256059,
+   "peak": 7.060131659092557,
+   "rigid_peak": 7.092310620139109,
+   "back_ms": 27.8,
+   "back_ms_worst": 96.30000000000001,
+   "lost_contact_rev_s_50ms": 21.27904938892993
+  },
+  {
+   "plant": "arm",
+   "loop": "inside the drive, analog",
+   "cell": "arm joint, 50 N.m",
+   "electronics": "INA818 into drive converter",
+   "unit": "N.m",
+   "design_hz": 33.99128928041499,
+   "zeta": 1.3,
+   "integ": 0.1,
+   "pll": 2500.0,
+   "share": 0.0,
+   "gains": [
+    0.4369855857556306,
+    14.05581053474191,
+    0.0,
+    30.690214069570775
+   ],
+   "rejects_to_hz": 73.73405138754171,
+   "rejects_to_hz_worst": 43.599848334204424,
+   "Ms": 1.9148786145149104,
+   "noise_gain": [
+    0.10968359341761814,
+    0.2767446965626714
+   ],
+   "units": 12,
+   "unstable": 0,
+   "noise_linear": 0.0022738386738222222,
+   "rms": 0.0018820947379497345,
+   "rms_worst": 0.004347515832659845,
+   "pp": 0.01070759667778387,
+   "pp_worst": 0.026260760907983904,
+   "peak": 1.3387664204034468,
+   "rigid_peak": 1.3970954327315661,
+   "back_ms": 4.65,
+   "back_ms_worst": 76.85000000000001,
+   "lost_contact_rev_s_50ms": 23.435819166069454
+  },
+  {
+   "plant": "arm",
+   "loop": "inside the drive, fake encoder",
+   "cell": "arm joint, 50 N.m",
+   "electronics": "ADS131M02, 16000/s",
+   "unit": "N.m",
+   "design_hz": 44.62588477167394,
+   "zeta": 0.8,
+   "integ": 0.1,
+   "pll": 2500.0,
+   "share": 0.0,
+   "gains": [
+    1.4767992989881416,
+    11.355904492449476,
+    0.0,
+    69.44764515129665
+   ],
+   "rejects_to_hz": 59.32633180969584,
+   "rejects_to_hz_worst": 33.831995227300936,
+   "Ms": 1.987359757410172,
+   "noise_gain": [
+    0.14938986421350647,
+    0.0
+   ],
+   "units": 12,
+   "unstable": 0,
+   "noise_linear": 0.006476186961388853,
+   "rms": 0.004999555698869611,
+   "rms_worst": 0.011087014512582111,
+   "pp": 0.028397972285561845,
+   "pp_worst": 0.06817656642187497,
+   "peak": 1.367831048005851,
+   "rigid_peak": 1.3970954327315661,
+   "back_ms": 9.875,
+   "back_ms_worst": 33.9,
+   "lost_contact_rev_s_50ms": 44.009357868250625
+  },
+  {
+   "plant": "arm",
+   "loop": "helper, 4 kHz, split damping",
+   "cell": "arm joint, 50 N.m",
+   "electronics": "ADS131M02, 16000/s",
+   "unit": "N.m",
+   "design_hz": 38.94728949064921,
+   "zeta": 0.8,
+   "integ": 0.1,
+   "pll": 6000.0,
+   "share": 0.2,
+   "gains": [
+    0.8865643088576676,
+    7.928702401460594,
+    1.9821756003651485,
+    46.1666881671285
+   ],
+   "rejects_to_hz": 56.187841183887656,
+   "rejects_to_hz_worst": 34.45053687208605,
+   "Ms": 1.7862257626009816,
+   "noise_gain": [
+    0.22550351132387256,
+    0.0
+   ],
+   "units": 12,
+   "unstable": 0,
+   "noise_linear": 0.009775783032347322,
+   "rms": 0.04181432648238663,
+   "rms_worst": 0.06175653590342391,
+   "pp": 0.22052094234419872,
+   "pp_worst": 0.3088412924509649,
+   "peak": 1.341974456738694,
+   "rigid_peak": 1.3970954327315661,
+   "back_ms": 19.65,
+   "back_ms_worst": 399.95000000000005,
+   "lost_contact_rev_s_50ms": 9.711583576555666
+  },
+  {
+   "plant": "arm",
+   "loop": "helper, 2 kHz, split damping",
+   "cell": "arm joint, 50 N.m",
+   "electronics": "ADS131M02, 16000/s",
+   "unit": "N.m",
+   "design_hz": 33.99128928041499,
+   "zeta": 0.8,
+   "integ": 0.1,
+   "pll": 6000.0,
+   "share": 0.2,
+   "gains": [
+    0.4369855857556306,
+    6.91978364787294,
+    1.729945911968235,
+    30.690214069570775
+   ],
+   "rejects_to_hz": 53.21538346636516,
+   "rejects_to_hz_worst": 33.831995227300936,
+   "Ms": 1.760390661813406,
+   "noise_gain": [
+    0.2844607800277621,
+    0.0
+   ],
+   "units": 12,
+   "unstable": 0,
+   "noise_linear": 0.012331634440803908,
+   "rms": 0.023984450880930326,
+   "rms_worst": 0.036878214218665724,
+   "pp": 0.11857767703252886,
+   "pp_worst": 0.25186868877662816,
+   "peak": 1.3874592288381153,
+   "rigid_peak": 1.3970954327315661,
+   "back_ms": 34.5,
+   "back_ms_worst": 301.25,
+   "lost_contact_rev_s_50ms": 7.694729889104687
+  },
+  {
+   "plant": "arm",
+   "loop": "bus, 1 kHz same cycle, split damping",
+   "cell": "arm joint, 50 N.m",
+   "electronics": "ADS131M02, 16000/s",
+   "unit": "N.m",
+   "design_hz": 33.99128928041499,
+   "zeta": 0.5,
+   "integ": 0.1,
+   "pll": 6000.0,
+   "share": 0.2,
+   "gains": [
+    0.4369855857556306,
+    4.3248647799205875,
+    1.0812161949801469,
+    30.690214069570775
+   ],
+   "rejects_to_hz": 39.823833316216295,
+   "rejects_to_hz_worst": 25.781124717728705,
+   "Ms": 1.8504635122096833,
+   "noise_gain": [
+    0.3386851093046772,
+    0.0
+   ],
+   "units": 12,
+   "unstable": 0,
+   "noise_linear": 0.014682308605359873,
+   "rms": 0.011157523483309593,
+   "rms_worst": 0.03208348244123309,
+   "pp": 0.056459195957686115,
+   "pp_worst": 0.19675680817484498,
+   "peak": 1.4021368148371152,
+   "rigid_peak": 1.3970954327315661,
+   "back_ms": 12.575000000000001,
+   "back_ms_worst": 342.3,
+   "lost_contact_rev_s_50ms": 10.565494513503836
+  },
+  {
+   "plant": "arm",
+   "loop": "bus, 1 kHz one cycle later, split damping",
+   "cell": "arm joint, 50 N.m",
+   "electronics": "ADS131M02, 16000/s",
+   "unit": "N.m",
+   "design_hz": 88.13224743300908,
+   "zeta": 2.0,
+   "integ": 0.25,
+   "pll": 2500.0,
+   "share": 1.0,
+   "gains": [
+    8.660215767874819,
+    0.0,
+    56.0673132686796,
+    1337.3391202480882
+   ],
+   "rejects_to_hz": 16.39050273791485,
+   "rejects_to_hz_worst": 10.804867770285115,
+   "Ms": 1.991901014660003,
+   "noise_gain": [
+    0.48789887890846806,
+    0.0
+   ],
+   "units": 12,
+   "unstable": 0,
+   "noise_linear": 0.02115086170469647,
+   "rms": 0.017017423457868105,
+   "rms_worst": 0.022818816502011563,
+   "pp": 0.08258833101180363,
+   "pp_worst": 0.15842476955261953,
+   "peak": 1.3915726872096323,
+   "rigid_peak": 1.3970954327315661,
+   "back_ms": 59.22500000000001,
+   "back_ms_worst": 74.8,
+   "lost_contact_rev_s_50ms": 2.2044244180381733
+  },
+  {
+   "plant": "arm",
+   "loop": "bus, 200 Hz, split damping",
+   "cell": "arm joint, 50 N.m",
+   "electronics": "ADS131M02, 16000/s",
+   "unit": "N.m",
+   "design_hz": 44.62588477167394,
+   "zeta": 1.3,
+   "integ": 0.25,
+   "pll": 2500.0,
+   "share": 1.0,
+   "gains": [
+    1.4767992989881416,
+    0.0,
+    18.453344800230393,
+    173.61911287824162
+   ],
+   "rejects_to_hz": 9.86909976817569,
+   "rejects_to_hz_worst": 6.624805076600136,
+   "Ms": 1.990199998171405,
+   "noise_gain": [
+    0.67266756917395,
+    0.0
+   ],
+   "units": 12,
+   "unstable": 0,
+   "noise_linear": 0.029160753065599284,
+   "rms": 0.011228924747502183,
+   "rms_worst": 0.01777119806623597,
+   "pp": 0.027901000259533237,
+   "pp_worst": 0.061955173742645364,
+   "peak": 1.405830990914394,
+   "rigid_peak": 1.3970954327315661,
+   "back_ms": 73.825,
+   "back_ms_worst": 141.85,
+   "lost_contact_rev_s_50ms": 3.180615746848783
+  },
+  {
+   "plant": "arm",
+   "loop": "helper, 4 kHz, force-rate damping only",
+   "cell": "arm joint, 50 N.m",
+   "electronics": "ADS131M02, 16000/s",
+   "unit": "N.m",
+   "design_hz": 33.99128928041499,
+   "zeta": 0.8,
+   "integ": 0.1,
+   "pll": 6000.0,
+   "share": 0.0,
+   "gains": [
+    0.4369855857556306,
+    8.649729559841175,
+    0.0,
+    30.690214069570775
+   ],
+   "rejects_to_hz": 52.25992866636096,
+   "rejects_to_hz_worst": 31.466908497748364,
+   "Ms": 1.8009844891175761,
+   "noise_gain": [
+    0.24267296445416783,
+    0.0
+   ],
+   "units": 12,
+   "unstable": 0,
+   "noise_linear": 0.010520094496060015,
+   "rms": 0.05566385193990732,
+   "rms_worst": 0.08986130487980391,
+   "pp": 0.2676123566889459,
+   "pp_worst": 0.3422459045686983,
+   "peak": 1.3370637927518718,
+   "rigid_peak": 1.3970954327315661,
+   "back_ms": 156.15,
+   "back_ms_worst": 399.95000000000005,
+   "lost_contact_rev_s_50ms": 21.510553835891418
+  },
+  {
+   "plant": "arm",
+   "loop": "helper, 4 kHz, speed damping only",
+   "cell": "arm joint, 50 N.m",
+   "electronics": "ADS131M02, 16000/s",
+   "unit": "N.m",
+   "design_hz": 51.13243097784371,
+   "zeta": 0.8,
+   "integ": 0.1,
+   "pll": 600.0,
+   "share": 1.0,
+   "gains": [
+    2.2516966098985822,
+    0.0,
+    13.01161883113466,
+    104.46873294442746
+   ],
+   "rejects_to_hz": 20.371024708248395,
+   "rejects_to_hz_worst": 9.86909976817569,
+   "Ms": 1.8726344678282034,
+   "noise_gain": [
+    0.1463017835253731,
+    0.0
+   ],
+   "units": 12,
+   "unstable": 0,
+   "noise_linear": 0.006342315845075207,
+   "rms": 0.003232063276309252,
+   "rms_worst": 0.006276625899643389,
+   "pp": 0.014120481458821388,
+   "pp_worst": 0.03380737715191673,
+   "peak": 1.3931515308206142,
+   "rigid_peak": 1.3970954327315661,
+   "back_ms": 14.950000000000001,
+   "back_ms_worst": 21.05,
+   "lost_contact_rev_s_50ms": 3.589040584534178
+  },
+  {
+   "plant": "arm",
+   "loop": "bus, 1 kHz same cycle, speed damping only",
+   "cell": "arm joint, 50 N.m",
+   "electronics": "ADS131M02, 16000/s",
+   "unit": "N.m",
+   "design_hz": 58.58764506476541,
+   "zeta": 1.3,
+   "integ": 0.25,
+   "pll": 600.0,
+   "share": 1.0,
+   "gains": [
+    3.2690301338286076,
+    0.0,
+    24.226702079862847,
+    392.87567415849077
+   ],
+   "rejects_to_hz": 14.702188080708147,
+   "rejects_to_hz_worst": 9.347003151669163,
+   "Ms": 1.8970290129800529,
+   "noise_gain": [
+    0.3560063715279211,
+    0.0
+   ],
+   "units": 12,
+   "unstable": 0,
+   "noise_linear": 0.015433201131807645,
+   "rms": 0.009543178445270735,
+   "rms_worst": 0.014017929727272773,
+   "pp": 0.039731701237081474,
+   "pp_worst": 0.059698704763099464,
+   "peak": 1.399247372594146,
+   "rigid_peak": 1.3970954327315661,
+   "back_ms": 51.875,
+   "back_ms_worst": 65.4,
+   "lost_contact_rev_s_50ms": 3.8081434493538033
+  },
+  {
+   "plant": "finger",
+   "loop": "inside the drive, analog",
+   "cell": "pad, 500 g cell",
+   "electronics": "INA818 into drive converter",
+   "unit": "gf",
+   "design_hz": 51.13243097784371,
+   "zeta": 0.8,
+   "integ": 0.1,
+   "pll": 2500.0,
+   "share": 0.0,
+   "gains": [
+    1.1064761109305508,
+    20.981194386309348,
+    0.0,
+    67.67571415387471
+   ],
+   "rejects_to_hz": 69.8333613899707,
+   "rejects_to_hz_worst": 40.551922191719065,
+   "Ms": 1.9339549473841264,
+   "noise_gain": [
+    0.11371050878082722,
+    0.28690534027291736
+   ],
+   "units": 12,
+   "unstable": 0,
+   "noise_linear": 0.026801769719715693,
+   "rms": 0.021013757792594425,
+   "rms_worst": 0.05086714719929921,
+   "pp": 0.1114879404045434,
+   "pp_worst": 0.2767967690661041,
+   "peak": 6.799382936599017,
+   "rigid_peak": 7.092310620139109,
+   "back_ms": 8.05,
+   "back_ms_worst": 399.95000000000005,
+   "lost_contact_rev_s_50ms": 189.52217587005245
+  },
+  {
+   "plant": "finger",
+   "loop": "helper, 4 kHz, split damping",
+   "cell": "pad, 500 g cell",
+   "electronics": "ADS131M02, 16000/s",
+   "unit": "gf",
+   "design_hz": 44.62588477167394,
+   "zeta": 0.8,
+   "integ": 0.1,
+   "pll": 6000.0,
+   "share": 0.2,
+   "gains": [
+    0.6044911874637589,
+    14.64908818375946,
+    3.662272045939865,
+    44.988762182259975
+   ],
+   "rejects_to_hz": 67.34822905067723,
+   "rejects_to_hz_worst": 42.048277696231615,
+   "Ms": 1.9957566129817021,
+   "noise_gain": [
+    0.24257325469040705,
+    0.0
+   ],
+   "units": 12,
+   "unstable": 0,
+   "noise_linear": 0.15022531409708784,
+   "rms": 0.6069634119363719,
+   "rms_worst": 0.8213435669218292,
+   "pp": 3.123071523918039,
+   "pp_worst": 3.886373807340708,
+   "peak": 6.628451361471349,
+   "rigid_peak": 7.092310620139109,
+   "back_ms": 387.175,
+   "back_ms_worst": 399.95000000000005,
+   "lost_contact_rev_s_50ms": 38.220565621157796
+  },
+  {
+   "plant": "finger",
+   "loop": "helper, 2 kHz, split damping",
+   "cell": "pad, 500 g cell",
+   "electronics": "ADS131M02, 16000/s",
+   "unit": "gf",
+   "design_hz": 44.62588477167394,
+   "zeta": 0.8,
+   "integ": 0.1,
+   "pll": 6000.0,
+   "share": 0.35,
+   "gains": [
+    0.6044911874637589,
+    11.902384149304561,
+    6.408976080394764,
+    44.988762182259975
+   ],
+   "rejects_to_hz": 64.95153413757774,
+   "rejects_to_hz_worst": 39.108816901449785,
+   "Ms": 1.987825153642827,
+   "noise_gain": [
+    0.2929383030767688,
+    0.0
+   ],
+   "units": 12,
+   "unstable": 0,
+   "noise_linear": 0.18141632574844543,
+   "rms": 0.24371336314248648,
+   "rms_worst": 0.5588426261055264,
+   "pp": 1.2843885142878992,
+   "pp_worst": 4.00789938153661,
+   "peak": 6.993696173903172,
+   "rigid_peak": 7.092310620139109,
+   "back_ms": 262.90000000000003,
+   "back_ms_worst": 397.40000000000003,
+   "lost_contact_rev_s_50ms": 23.715296969659963
+  },
+  {
+   "plant": "finger",
+   "loop": "bus, 1 kHz same cycle, split damping",
+   "cell": "pad, 500 g cell",
+   "electronics": "ADS131M02, 16000/s",
+   "unit": "gf",
+   "design_hz": 44.62588477167394,
+   "zeta": 0.5,
+   "integ": 0.1,
+   "pll": 6000.0,
+   "share": 0.5,
+   "gains": [
+    0.6044911874637589,
+    5.722300071781039,
+    5.722300071781039,
+    44.988762182259975
+   ],
+   "rejects_to_hz": 44.396973118593664,
+   "rejects_to_hz_worst": 21.12271028336457,
+   "Ms": 1.9048434586766956,
+   "noise_gain": [
+    0.30240567234606247,
+    0.0
+   ],
+   "units": 12,
+   "unstable": 0,
+   "noise_linear": 0.18727945572939877,
+   "rms": 0.13853456970435232,
+   "rms_worst": 0.2830541576017955,
+   "pp": 0.7050880248881347,
+   "pp_worst": 1.7042484884904152,
+   "peak": 7.191302292892127,
+   "rigid_peak": 7.092310620139109,
+   "back_ms": 186.175,
+   "back_ms_worst": 397.0,
+   "lost_contact_rev_s_50ms": 26.025336781272905
+  },
+  {
+   "plant": "finger",
+   "loop": "helper, 4 kHz, split damping",
+   "cell": "pad, 500 g cell",
+   "electronics": "ADS131M02, 4000/s",
+   "unit": "gf",
+   "design_hz": 44.62588477167394,
+   "zeta": 0.5,
+   "integ": 0.1,
+   "pll": 6000.0,
+   "share": 0.35,
+   "gains": [
+    0.6044911874637589,
+    7.4389900933153505,
+    4.005610050246727,
+    44.988762182259975
+   ],
+   "rejects_to_hz": 49.49526597406937,
+   "rejects_to_hz_worst": 30.347108013153996,
+   "Ms": 1.827490032783084,
+   "noise_gain": [
+    0.1759733789338386,
+    0.0
+   ],
+   "units": 12,
+   "unstable": 0,
+   "noise_linear": 0.05471287910701811,
+   "rms": 0.13509498426951452,
+   "rms_worst": 0.26210751075070543,
+   "pp": 0.8446912293908795,
+   "pp_worst": 1.3124297922305028,
+   "peak": 7.190985164148815,
+   "rigid_peak": 7.092310620139109,
+   "back_ms": 222.82500000000002,
+   "back_ms_worst": 397.40000000000003,
+   "lost_contact_rev_s_50ms": 35.45604327839065
+  },
+  {
+   "plant": "finger",
+   "loop": "helper, 4 kHz, split damping",
+   "cell": "pad, 500 g cell",
+   "electronics": "ADS1220, 1000/s",
+   "unit": "gf",
+   "design_hz": 44.62588477167394,
+   "zeta": 0.5,
+   "integ": 0.25,
+   "pll": 2500.0,
+   "share": 0.75,
+   "gains": [
+    0.6044911874637589,
+    2.8611500358905193,
+    8.583450107671558,
+    112.47190545564993
+   ],
+   "rejects_to_hz": 17.944616928763995,
+   "rejects_to_hz_worst": 12.045636595007839,
+   "Ms": 1.8506488823008553,
+   "noise_gain": [
+    0.2853708867939974,
+    0.0
+   ],
+   "units": 12,
+   "unstable": 0,
+   "noise_linear": 0.04360197023716492,
+   "rms": 0.026136005058557128,
+   "rms_worst": 0.1028956865051495,
+   "pp": 0.10456532251991038,
+   "pp_worst": 0.45089760100906795,
+   "peak": 7.045942986919891,
+   "rigid_peak": 7.092310620139109,
+   "back_ms": 146.275,
+   "back_ms_worst": 288.6,
+   "lost_contact_rev_s_50ms": 33.288909899192724
+  },
+  {
+   "plant": "finger",
+   "loop": "helper, 4 kHz, split damping",
+   "cell": "pad, 500 g cell",
+   "electronics": "NAU7802, 320/s",
+   "unit": "gf",
+   "design_hz": 29.66593470444855,
+   "zeta": 0.5,
+   "integ": 0.25,
+   "pll": 600.0,
+   "share": 0.75,
+   "gains": [
+    0.0,
+    2.258769757263128,
+    6.776309271789383,
+    46.599141264685024
+   ],
+   "rejects_to_hz": 5.140622784173829,
+   "rejects_to_hz_worst": 4.781258264085638,
+   "Ms": 1.9078583480211455,
+   "noise_gain": [
+    0.325662027063298,
+    0.0
+   ],
+   "units": 12,
+   "unstable": 0,
+   "noise_linear": 0.017921021729753267,
+   "rms": 0.006123217771162999,
+   "rms_worst": 0.012041094729124072,
+   "pp": 0.024957928030242126,
+   "pp_worst": 0.03214973096428518,
+   "peak": 7.050851705806318,
+   "rigid_peak": 7.092310620139109,
+   "back_ms": 181.05,
+   "back_ms_worst": 388.0,
+   "lost_contact_rev_s_50ms": 17.276337337148536
+  },
+  {
+   "plant": "finger",
+   "loop": "helper, 4 kHz, split damping",
+   "cell": "pad, 500 g cell",
+   "electronics": "HX711, 80/s",
+   "unit": "gf",
+   "design_hz": 29.66593470444855,
+   "zeta": 0.5,
+   "integ": 0.1,
+   "pll": 600.0,
+   "share": 0.75,
+   "gains": [
+    0.0,
+    2.258769757263128,
+    6.776309271789383,
+    18.63965650587401
+   ],
+   "rejects_to_hz": 1.9678473954505655,
+   "rejects_to_hz_worst": 1.9325157090624112,
+   "Ms": 1.9628020716722685,
+   "noise_gain": [
+    0.456129377295544,
+    0.0
+   ],
+   "units": 12,
+   "unstable": 0,
+   "noise_linear": 0.009241986414537528,
+   "rms": 0.001435189230140696,
+   "rms_worst": 0.004057536894051837,
+   "pp": 0.003688571069421252,
+   "pp_worst": 0.004572246629015643,
+   "peak": 7.059902501287066,
+   "rigid_peak": 7.092310620139109,
+   "back_ms": 399.90000000000003,
+   "back_ms_worst": 399.90000000000003,
+   "lost_contact_rev_s_50ms": 6.9521901168919955
+  }
+ ],
+ "quiet": [
+  {
+   "cell": "pad, 500 g cell",
+   "limit": 0.5,
+   "rows": [
+    {
+     "design_hz": 44.62588477167394,
+     "share": 0.2,
+     "rejects_to_hz": 67.34822905067723,
+     "rejects_to_hz_worst": 42.048277696231615,
+     "pp": 3.123071523918039,
+     "pp_worst": 3.886373807340708,
+     "unstable": 0
+    },
+    {
+     "design_hz": 38.94728949064921,
+     "share": 0.2,
+     "rejects_to_hz": 18.946951434379326,
+     "rejects_to_hz_worst": 17.622430574706023,
+     "pp": 2.4113031380268626,
+     "pp_worst": 4.033170697222382,
+     "unstable": 0
+    },
+    {
+     "design_hz": 22.59637816644209,
+     "share": 0.2,
+     "rejects_to_hz": 10.804867770285115,
+     "rejects_to_hz_worst": 10.610871934831735,
+     "pp": 0.7627901104619649,
+     "pp_worst": 1.2622166148439404,
+     "unstable": 0
+    },
+    {
+     "design_hz": 11.4417071807831,
+     "share": 0.2,
+     "rejects_to_hz": 5.942412614891896,
+     "rejects_to_hz_worst": 5.83571965720434,
+     "pp": 0.842362781302233,
+     "pp_worst": 1.7433050714594585,
+     "unstable": 0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,98 @@
+id,value,unit,what,label,source,where
+home1_lin,1.27,%FS,home-made strain sensor 1 N.m: linearity,published measurement,https://pmc.ncbi.nlm.nih.gov/articles/PMC6021961,Table 6
+home1_meas,1.92,%FS,home-made strain sensor 1 N.m: measurement error,published measurement,https://pmc.ncbi.nlm.nih.gov/articles/PMC6021961,Table 6
+home1_hyst,3.54,%FS,home-made strain sensor 1 N.m: hysteresis,published measurement,https://pmc.ncbi.nlm.nih.gov/articles/PMC6021961,Table 6
+home20_lin,0.61,%FS,home-made strain sensor 20 N.m: linearity,published measurement,https://pmc.ncbi.nlm.nih.gov/articles/PMC6021961,Table 6
+home20_meas,1.0,%FS,home-made strain sensor 20 N.m: measurement error,published measurement,https://pmc.ncbi.nlm.nih.gov/articles/PMC6021961,Table 6
+home20_hyst,4.64,%FS,home-made strain sensor 20 N.m: hysteresis,published measurement,https://pmc.ncbi.nlm.nih.gov/articles/PMC6021961,Table 6
+home_cost,100,EUR,home-made strain sensor total below this,published measurement,https://pmc.ncbi.nlm.nih.gov/articles/PMC6021961,section 3.6
+leg_rmse,0.0317,N.m,second home-made aluminium strain sensor on a geared motor over 0-2 N.m,published measurement,https://arxiv.org/abs/2510.10843,section on static loading
+leg_current_rmse,0.1638,N.m,same test: motor current instead,published measurement,https://arxiv.org/abs/2510.10843,section on static loading
+cell_nonlin,0.05,%FS,bought load cell: non-linearity,documented by vendor,3133 datasheet and TAL220 datasheet (HTC-SENSOR),specification table
+cell_hyst,0.05,%FS,bought load cell: hysteresis,documented by vendor,3133 datasheet and TAL220 datasheet,specification table
+cell_rep,0.05,%FS,bought load cell: repeatability,documented by vendor,3133 datasheet,specification table
+cell_creep,0.1,%FS,Phidgets 3133 load cell: creep in 30 min. The 3134 and 3135 pages give the same share per hour,documented by vendor,3133 datasheet and https://www.phidgets.com/?prodid=224,specification table
+tal_creep3,0.05,%FS/3min,TAL220 and TAL221 load cells: creep in 3 min,documented by vendor,TAL220 and TAL221 datasheets (HTC-SENSOR),specification table
+tal220_comp_max,40,C,TAL220: top of the compensated range; it may operate to 55 C. Phidgets 3133 is the same,documented by vendor,TAL220 datasheet and 3133 datasheet,specification table
+tal221_op_max,40,C,TAL221: top of the operating range. The same sheet lists compensation from -20 to +60 C,documented by vendor,TAL221 datasheet,specification table
+cell_tcz,0.005,%FS/C,bought load cell: zero drift (0.05 per 10 C),documented by vendor,3133 and TAL220 datasheets,specification table
+cell_tcs,0.005,%/C,bought load cell: span drift (0.05 per 10 C),documented by vendor,3133 and TAL220 datasheets,specification table
+mini_tcz,0.01,%FS/C,TAL221 miniature cell: zero drift (0.1 per 10 C),documented by vendor,TAL221 datasheet,specification table
+mini_tcs,0.01,%/C,TAL221 miniature cell: span drift (0.1 per 10 C),documented by vendor,TAL221 datasheet,specification table
+flange_nonlin,0.3,%FS,ATO-DYJN-103 torque flange: non-linearity,documented by vendor,https://www.ato.com/reaction-torque-sensor-flange-to-square-drive-2-to-200-nm,Specification
+flange_hyst,0.1,%FS,ATO-DYJN-103: hysteresis,documented by vendor,same page,Specification
+flange_rep,0.1,%FS,ATO-DYJN-103: repeatability,documented by vendor,same page,Specification
+flange_creep,0.1,%FS,ATO-DYJN-103: creep in 30 min,documented by vendor,same page,Specification
+flange_tcz,0.005,%FS/C,ATO-DYJN-103: zero drift (below 0.05 per 10 C),documented by vendor,same page,Specification
+flange_tcs,0.005,%/C,ATO-DYJN-103: output drift (below 0.05 per 10 C),documented by vendor,same page,Specification
+flange_radial,50,kgf,50 N.m ATO-DYJN-103: sideways (radial) force limit. Vendor says accuracy is not affected below it,documented by vendor,same page,customer question dated 28/08/2023
+flange_axial,120,kgf,50 N.m ATO-DYJN-103: axial force limit. No bending moment limit is given,documented by vendor,same page,customer question dated 28/08/2023
+flange_price,134.92,USD,ATO-DYJN-103 up to 200 N.m with 0-20 mV output,documented by vendor,same page,price seen 2026-12-21
+flange_tx,109.85,USD,transmitter option with 0-5 V output,documented by vendor,same page,price seen 2026-12-21
+dyjn104_zero,0.0442,N.m,CALT DYJN-104 50 N.m flange: 1 h drift RMS at zero torque,published measurement,https://arxiv.org/abs/2603.16040,Table V
+dyjn104_10,0.0314,N.m,CALT DYJN-104 50 N.m flange: 1 h drift RMS at 10 N.m,published measurement,https://arxiv.org/abs/2603.16040,Table V
+prem_nonlin,0.1,%FS,Interface MRT 0.2-20 N.m: nonlinearity,documented by vendor,https://www.interfaceforce.com (MRT page),Specifications
+prem_hyst,0.1,%FS,Interface MRT: hysteresis,documented by vendor,same page,Specifications
+prem_rep,0.05,%FS,Interface MRT: nonrepeatability,documented by vendor,same page,Specifications
+prem_creep,0.1,%FS,Interface MRT: creep in 20 min,documented by vendor,same page,Specifications
+prem_tcz,0.0036,%FS/C,Interface MRT: zero drift (0.002 per F),documented by vendor,same page,Specifications
+prem_tcs,0.0018,%/C,Interface MRT: output drift (0.001 per F),documented by vendor,same page,Specifications
+prem_price,1470,USD,Interface MRT 2-20 N.m,documented by vendor,same page,price seen 2026-12-21
+futek_price,2528,EUR,FUTEK TFF400 1.1-55 N.m from a reseller,documented by vendor,https://shop.elkome.com,price seen 2026-12-21
+loop_sine_current,1.2022,N.m,GIM8108 geared motor (SteadyWin) following 10 N.m at 0.2 Hz on its own current sensor: RMS error,published measurement,https://arxiv.org/abs/2603.16040,Table VII
+loop_sine_sensor,0.1520,N.m,same motor and test with a research torque sensor in an outside 1 kHz loop: RMS error,published measurement,https://arxiv.org/abs/2603.16040,Table VII
+loop_step_current,0.0685,N.m,same motor: 0.2 N.m step on its own current sensor: RMS error,published measurement,https://arxiv.org/abs/2603.16040,Table VI
+loop_step_sensor,0.0025,N.m,same motor: 0.2 N.m step with the torque sensor: RMS error,published measurement,https://arxiv.org/abs/2603.16040,Table VI
+loop_x8_max,30.32,Hz,RMD-X8 V2 with built-in drive and an added spring: highest closed-loop force bandwidth; average 15.86,published measurement,https://arxiv.org/abs/2605.24127,summary bandwidth statistics
+optic_rms,0.0266,N.m,optical research sensor designed for 80 N.m: RMS error,published measurement,https://arxiv.org/abs/2603.16040,Table III
+optic_hyst,0.139,%FS,optical research sensor: hysteresis,published measurement,https://arxiv.org/abs/2603.16040,Table III
+optic_nonlin,0.111,%FS,optical research sensor: nonlinearity,published measurement,https://arxiv.org/abs/2603.16040,Table III
+optic_tcz,0.014,%FS/C,optical research sensor: error change per degree,published measurement,https://arxiv.org/abs/2603.16040,section III-C
+mag_lin,1.34,%FS,magnetoelastic disk 50 N.m: linearity,published measurement,https://arxiv.org/abs/2609.33542,section III-B
+mag_hyst,0.833,%FS,magnetoelastic disk 50 N.m: hysteresis,published measurement,https://arxiv.org/abs/2609.33542,section III-B
+mag_noise,0.0414,N.m,magnetoelastic disk: RMS noise at 500 Hz,published measurement,https://arxiv.org/abs/2609.33542,section III-A
+mag_sens,6.15,uT/N.m,magnetoelastic disk: signal per torque,published measurement,https://arxiv.org/abs/2609.33542,section III-A
+mag_stray,133,uT/mT,magnetoelastic disk: false signal per outside field at the worst angle,published measurement,https://arxiv.org/abs/2609.33542,section III-C
+ncte_acc,2.5,%FS,NCTE e-bike magnetoelastic sensor: accuracy,published measurement,https://arxiv.org/abs/2609.33542,Table I
+aidin_noise,0.00707,N.m,AIDIN 50 N.m capacitive joint sensor: resolution at 500 Hz; price on request,documented by vendor,https://arxiv.org/abs/2609.33542,Table I
+coin_moment,0.00108,N.m,CoinFT capacitive fingertip sensor: moment error,published measurement,https://arxiv.org/abs/2503.19225,abstract
+coin_drift,3,%/10C,CoinFT raw baseline drift upper end,published measurement,https://arxiv.org/abs/2503.19225,robustness section
+coin_cost,11,USD,CoinFT material cost,published measurement,https://arxiv.org/abs/2503.19225,Table II
+sea_hyst,1.8,%FS,steel planar spring: hysteresis loop width at most,published measurement,https://pmc.ncbi.nlm.nih.gov/articles/PMC13861608,spring test
+sea_resid,0.94,N.m,same spring rated 23 N.m: largest misfit; authors blame bearing and seal stiction,published measurement,https://pmc.ncbi.nlm.nih.gov/articles/PMC13861608,spring test
+sea_step,0.213,N.m,same spring with 12-bit encoders at 138.65 N.m/rad: one count,published measurement,https://pmc.ncbi.nlm.nih.gov/articles/PMC13861608,spring test
+sea_rms,0.77,N.m,another spring actuator: RMS error of torque from deflection; best of four rows,published measurement,https://arxiv.org/abs/1902.05338,Table I
+as5047_inl,0.8,deg,AS5047P angle error at 25 C with best magnet placement,documented by vendor,Infineon AS5047P datasheet,electrical characteristics INL_OPT
+as5047_noise,0.068,deg,AS5047P RMS noise,documented by vendor,Infineon AS5047P datasheet,electrical characteristics ONL
+ma600_inl_cal,0.06,deg,MA600 angle error after user calibration (typical; 0.1 max),documented by vendor,MPS MA600 datasheet,electrical characteristics
+ma600_tc,0.0015,deg/C,MA600 temperature drift (typical; 0.0045 max),documented by vendor,MPS MA600 datasheet,electrical characteristics
+ma600_noise,0.015,deg,MA600 RMS noise upper end (0.002 lower end),documented by vendor,MPS MA600 datasheet,electrical characteristics
+ma600_price,24,USD,MA600 breakout board,documented by vendor,https://mjbots.com/products/ma600-breakout,price seen 2026-12-21
+xtalk_moment,0.429,N.m,false torque in a joint torque sensor without a cross-roller bearing under 54.384 N.m of sideways moment,published measurement,https://www.econbiz.de/Record/10013300597,abstract
+xtalk_load,54.384,N.m,the sideways moment applied,published measurement,same record,abstract
+planet_fix,0.37,N.m,AK80-9 friction: fixed part,published measurement,https://arxiv.org/abs/2110.01562,see external/mechanics/library.json
+planet_load,0.088,fraction,AK80-9 friction: share of ideal torque,published measurement,https://arxiv.org/abs/2110.01562,see external/mechanics/library.json
+planet_p95,0.39,N.m,AK80-9: 95% of errors below this after a friction fit,published measurement,https://arxiv.org/abs/2110.01562,see external/mechanics/library.json
+servo_band,0.0838598,N.m,XL330 servo half holding band at 0.14 N.m,vendor code executed,external/mechanics/compare_result.json,finger
+servo_band2,0.143919,N.m,XL330 servo half holding band at 0.259285 N.m,vendor code executed,external/mechanics/bam_result.json,xl330 still
+tendon,0.0046753,N.m,tendon over two small pulleys at 0.14 N.m,estimate,external/mechanics/compare_result.json,finger
+magnet_tc,0.00107,1/K,magnet strength lost per kelvin,published measurement,docs/independent-commercial/EVIDENCE-MOTORS.md,Paderborn bench
+warm_tau,1080,s,median magnet cooling time constant,published measurement,docs/independent-commercial/EVIDENCE-MOTORS.md,Paderborn bench
+ina_tc,0.1,uV/C,INA333 bridge amplifier offset drift,documented by vendor,TI INA333 datasheet SBOS445,electrical characteristics
+ads_noise,0.82,uVrms,ADS1220 at 2000 samples/s and gain 128,documented by vendor,TI ADS1220 datasheet SBAS501D,Table 7-5
+ads_tc,0.3,uV/C,ADS1220 offset drift maximum,documented by vendor,TI ADS1220 datasheet SBAS501D,electrical characteristics
+hx_settle,50,ms,HX711 settling time at its fastest rate of 80 samples/s,documented by vendor,Avia HX711 datasheet,Table 2
+cell_price,7,USD,Phidgets straight-bar load cell; same price for 5 kg (3133) 20 kg (3134) and 50 kg (3135),documented by vendor,https://www.phidgets.com/?prodid=224,price seen 2026-12-21
+tal220_price,12.95,USD,TAL220 load cell 10 kg,documented by vendor,https://www.sparkfun.com/products/13329,price seen 2026-12-21
+tal221_price,14.5,USD,TAL221 miniature load cell 100 g; other sizes assumed equal,documented by vendor,https://www.sparkfun.com/products/14727,price seen 2026-12-21
+gauge_price,0.4,USD,BF350 strain gauge each,documented by vendor,https://www.elecrow.com/bf350-high-precised-resistance-strain-gauge.html,price seen 2026-12-21
+milled_price,62.5,EUR,milled aluminium sensor body,published measurement,https://pmc.ncbi.nlm.nih.gov/articles/PMC6021961,Table 8
+home_tcz,0.02,%FS/C,home-made strain sensor: zero drift. No published value found,estimate,four times the bought-cell limit,-
+earth,0.05,mT,Earth's magnetic field,estimate,textbook value,-
+mount_stick,0.5,%FS,stiction of the extra bearing a lever or spring needs,estimate,ball bearing without a rubbing seal,-
+weigh_err,0.25,%,error of the hanging weight and arm length (0.5 mm in 200 mm),estimate,geometry,-
+side_share,0.3,fraction,sideways moment as a share of joint torque,estimate,-,-
+rotor_j,0.0003125,kg.m2,heavy joint rotor inertia used by the project,estimate,docs/rev-c/GEARBOX.md at b4a9646,output inertia paragraph
+rotor_j_likely,0.00053,kg.m2,M8325s rotor inertia estimated by this team; the similar MAD8318 is published at 0.00059,estimate,docs/independent-commercial/topics/GEARING.md,rotor inertia paragraph
+accel_left,0.2,fraction,share of rotor torque left after subtracting inertia times measured acceleration,estimate,-,-
+sweep_left,0.1,fraction,share of an ordinary encoder's angle error left after an unloaded sweep,estimate,-,-

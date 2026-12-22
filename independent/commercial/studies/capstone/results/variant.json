@@ -1,0 +1,1589 @@
+{
+"label": "our simulation; vendor control code executed in moteus rows, project code in Revision E rows",
+"rows": [
+{
+"variant": "as studied",
+"drive": "ideal",
+"unit": "conf0",
+"err_rms_mm": 2.790405121176881,
+"err_peak_mm": 3.3220783029313252,
+"rest_mm": 2.7501477706206505,
+"shake_mm_s": 1.6766371509043236,
+"speed_m_s": 1.6333933863626313,
+"trip": "",
+"drive_fault": 0,
+"i_peak": [
+0,
+0,
+0
+],
+"vmax": 36
+},
+{
+"variant": "as studied",
+"drive": "ideal",
+"unit": "conf1",
+"err_rms_mm": 3.811329122812657,
+"err_peak_mm": 4.227510614985362,
+"rest_mm": 4.176554581014302,
+"shake_mm_s": 2.9106471062523145,
+"speed_m_s": 1.6362893270908603,
+"trip": "",
+"drive_fault": 0,
+"i_peak": [
+0,
+0,
+0
+],
+"vmax": 36
+},
+{
+"variant": "as studied",
+"drive": "ideal",
+"unit": "conf2",
+"err_rms_mm": 3.1743887507416644,
+"err_peak_mm": 3.6620408555393484,
+"rest_mm": 3.509492730129926,
+"shake_mm_s": 1.357893187023518,
+"speed_m_s": 1.6392732226879516,
+"trip": "",
+"drive_fault": 0,
+"i_peak": [
+0,
+0,
+0
+],
+"vmax": 36
+},
+{
+"variant": "as studied",
+"drive": "ideal",
+"unit": "conf3",
+"err_rms_mm": 1.8267488638018814,
+"err_peak_mm": 2.19056782575524,
+"rest_mm": 1.894780869619406,
+"shake_mm_s": 1.7311897611667808,
+"speed_m_s": 1.6344112388204406,
+"trip": "",
+"drive_fault": 0,
+"i_peak": [
+0,
+0,
+0
+],
+"vmax": 36
+},
+{
+"variant": "as studied",
+"drive": "moteus",
+"unit": "conf0",
+"err_rms_mm": 2.592488097246202,
+"err_peak_mm": 3.639983589903104,
+"rest_mm": 2.5608675737133164,
+"shake_mm_s": 1.3477674201831389,
+"speed_m_s": 1.627747475714726,
+"trip": "",
+"drive_fault": 0,
+"i_peak": [
+25.2845071,
+14.3730356,
+2.0447894
+],
+"vmax": 38.7545897
+},
+{
+"variant": "as studied",
+"drive": "moteus",
+"unit": "conf1",
+"err_rms_mm": 3.8467967765072357,
+"err_peak_mm": 4.267451437722843,
+"rest_mm": 4.027508441305166,
+"shake_mm_s": 2.0941678025907255,
+"speed_m_s": 1.6351339528747684,
+"trip": "",
+"drive_fault": 0,
+"i_peak": [
+25.6683017,
+14.9333436,
+1.70167289
+],
+"vmax": 39.8774753
+},
+{
+"variant": "as studied",
+"drive": "moteus",
+"unit": "conf2",
+"err_rms_mm": 3.1252874348830693,
+"err_peak_mm": 3.5532449263098083,
+"rest_mm": 3.5289457920798077,
+"shake_mm_s": 1.7044803672704918,
+"speed_m_s": 1.6324783810061254,
+"trip": "",
+"drive_fault": 0,
+"i_peak": [
+28.1749373,
+15.9391668,
+1.60570226
+],
+"vmax": 40.1308119
+},
+{
+"variant": "as studied",
+"drive": "moteus",
+"unit": "conf3",
+"err_rms_mm": 1.679921051148876,
+"err_peak_mm": 2.4696090209052355,
+"rest_mm": 1.752628937476837,
+"shake_mm_s": 1.802778785054747,
+"speed_m_s": 1.6295029010450157,
+"trip": "",
+"drive_fault": 0,
+"i_peak": [
+25.1821658,
+15.2404639,
+1.42745927
+],
+"vmax": 40.6514392
+},
+{
+"variant": "as studied",
+"drive": "ideal",
+"unit": "conf0",
+"task": "press",
+"errors_n": [
+-0.9606654764990612,
+-0.9084544087914139,
+-1.0240216543454426
+],
+"worst_n": 1.0240216543454426,
+"ripple_n": 0.010915023782119341,
+"overshoot_n": -0.4689281818857296,
+"slide_mm": 0.9909201203516516,
+"lost": false,
+"trip": "",
+"drive_fault": 0
+},
+{
+"variant": "as studied",
+"drive": "ideal",
+"unit": "conf1",
+"task": "press",
+"errors_n": [
+0.9122319700014412,
+0.9984365537642361,
+0.8269982414733166
+],
+"worst_n": 0.9984365537642361,
+"ripple_n": 0.02598879366669429,
+"overshoot_n": 1.4575763684752125,
+"slide_mm": 0.8115086711984465,
+"lost": false,
+"trip": "",
+"drive_fault": 0
+},
+{
+"variant": "as studied",
+"drive": "ideal",
+"unit": "conf2",
+"task": "press",
+"errors_n": [
+0.5046442212763331,
+0.5665343805224552,
+0.3739950215510284
+],
+"worst_n": 0.5665343805224552,
+"ripple_n": 0.034010978146663116,
+"overshoot_n": 1.574694289577348,
+"slide_mm": 0.7044812516298904,
+"lost": false,
+"trip": "",
+"drive_fault": 0
+},
+{
+"variant": "as studied",
+"drive": "ideal",
+"unit": "conf3",
+"task": "press",
+"errors_n": [
+0.25384862862768287,
+0.31209463213468425,
+0.1550654615901088
+],
+"worst_n": 0.31209463213468425,
+"ripple_n": 0.030891289142261937,
+"overshoot_n": 0.7400609687476347,
+"slide_mm": 0.8457549916679463,
+"lost": false,
+"trip": "",
+"drive_fault": 0
+},
+{
+"variant": "as studied",
+"drive": "moteus",
+"unit": "conf0",
+"task": "press",
+"errors_n": [
+-0.9877328627321411,
+-1.0001883004422893,
+-1.0023233732690877
+],
+"worst_n": 1.0023233732690877,
+"ripple_n": 0.05292303598890387,
+"overshoot_n": 0.32007820809400656,
+"slide_mm": 1.763983582336509,
+"lost": false,
+"trip": "",
+"drive_fault": 0
+},
+{
+"variant": "as studied",
+"drive": "moteus",
+"unit": "conf1",
+"task": "press",
+"errors_n": [
+0.8367072994789595,
+0.8356665620817729,
+0.9674193950077932
+],
+"worst_n": 0.9674193950077932,
+"ripple_n": 0.10508626317358487,
+"overshoot_n": 2.0629466361526667,
+"slide_mm": 1.7514666903428455,
+"lost": false,
+"trip": "",
+"drive_fault": 0
+},
+{
+"variant": "as studied",
+"drive": "moteus",
+"unit": "conf2",
+"task": "press",
+"errors_n": [
+0.3446038033724097,
+0.4234550872320426,
+0.5924127675226405
+],
+"worst_n": 0.5924127675226405,
+"ripple_n": 0.09775447875647902,
+"overshoot_n": 2.0767234213595316,
+"slide_mm": 1.3066927293668984,
+"lost": false,
+"trip": "",
+"drive_fault": 0
+},
+{
+"variant": "as studied",
+"drive": "moteus",
+"unit": "conf3",
+"task": "press",
+"errors_n": [
+0.12646593344028112,
+0.15564745456127937,
+0.28019799513006927
+],
+"worst_n": 0.28019799513006927,
+"ripple_n": 0.03954098037073467,
+"overshoot_n": 1.8437896271112955,
+"slide_mm": 1.71554102527674,
+"lost": false,
+"trip": "",
+"drive_fault": 0
+},
+{
+"variant": "no friction or play",
+"drive": "ideal",
+"unit": "conf0",
+"err_rms_mm": 0.19005595463227634,
+"err_peak_mm": 0.29641464280300145,
+"rest_mm": 0.2656907169898265,
+"shake_mm_s": 0.3123074891789342,
+"speed_m_s": 1.6358696192109956,
+"trip": "",
+"drive_fault": 0,
+"i_peak": [
+0,
+0,
+0
+],
+"vmax": 36
+},
+{
+"variant": "no friction or play",
+"drive": "ideal",
+"unit": "conf1",
+"err_rms_mm": 0.5917802194771914,
+"err_peak_mm": 1.0317006120446928,
+"rest_mm": 0.7265850032614968,
+"shake_mm_s": 0.7911052346313149,
+"speed_m_s": 1.6411386586307635,
+"trip": "",
+"drive_fault": 0,
+"i_peak": [
+0,
+0,
+0
+],
+"vmax": 36
+},
+{
+"variant": "no friction or play",
+"drive": "ideal",
+"unit": "conf2",
+"err_rms_mm": 1.5548944525671706,
+"err_peak_mm": 2.132594334820736,
+"rest_mm": 1.8558324711261072,
+"shake_mm_s": 0.474356543073419,
+"speed_m_s": 1.6420441842882587,
+"trip": "",
+"drive_fault": 0,
+"i_peak": [
+0,
+0,
+0
+],
+"vmax": 36
+},
+{
+"variant": "no friction or play",
+"drive": "ideal",
+"unit": "conf3",
+"err_rms_mm": 0.5296391025590896,
+"err_peak_mm": 0.8853065656460721,
+"rest_mm": 0.4781376337826256,
+"shake_mm_s": 0.5055942045546049,
+"speed_m_s": 1.6401686973155096,
+"trip": "",
+"drive_fault": 0,
+"i_peak": [
+0,
+0,
+0
+],
+"vmax": 36
+},
+{
+"variant": "no friction or play",
+"drive": "moteus",
+"unit": "conf0",
+"err_rms_mm": 0.33245529701944776,
+"err_peak_mm": 0.7369993628888425,
+"rest_mm": 0.3340582296219193,
+"shake_mm_s": 1.489500930946907,
+"speed_m_s": 1.6302265043584696,
+"trip": "",
+"drive_fault": 0,
+"i_peak": [
+29.7584586,
+13.1555973,
+0.720539375
+],
+"vmax": 41.0002482
+},
+{
+"variant": "no friction or play",
+"drive": "moteus",
+"unit": "conf1",
+"err_rms_mm": 0.6329169589593904,
+"err_peak_mm": 1.1944183824995687,
+"rest_mm": 0.610945861513752,
+"shake_mm_s": 1.8513995354190347,
+"speed_m_s": 1.6398724287030173,
+"trip": "",
+"drive_fault": 0,
+"i_peak": [
+30.5036536,
+13.5794395,
+0.717507776
+],
+"vmax": 40.9152096
+},
+{
+"variant": "no friction or play",
+"drive": "moteus",
+"unit": "conf2",
+"err_rms_mm": 1.4834298383245723,
+"err_peak_mm": 1.8694349558869137,
+"rest_mm": 1.807168991399511,
+"shake_mm_s": 0.908123903882627,
+"speed_m_s": 1.6360415561930632,
+"trip": "",
+"drive_fault": 0,
+"i_peak": [
+30.9587319,
+13.1592263,
+0.706188986
+],
+"vmax": 40.7873499
+},
+{
+"variant": "no friction or play",
+"drive": "moteus",
+"unit": "conf3",
+"err_rms_mm": 0.5426073984231633,
+"err_peak_mm": 0.7938115009689255,
+"rest_mm": 0.5636952632758411,
+"shake_mm_s": 1.2365132696824155,
+"speed_m_s": 1.6348396713566713,
+"trip": "",
+"drive_fault": 0,
+"i_peak": [
+30.489747,
+13.4880767,
+0.709969992
+],
+"vmax": 40.8537749
+},
+{
+"variant": "no friction or play",
+"drive": "ideal",
+"unit": "conf0",
+"task": "press",
+"errors_n": [
+-1.068590223656349,
+-1.0649413668759706,
+-1.0921378310015584
+],
+"worst_n": 1.0921378310015584,
+"ripple_n": 0.022362442146759722,
+"overshoot_n": -0.2922701441437958,
+"slide_mm": 0.9776546457939961,
+"lost": false,
+"trip": "",
+"drive_fault": 0
+},
+{
+"variant": "no friction or play",
+"drive": "ideal",
+"unit": "conf1",
+"task": "press",
+"errors_n": [
+0.7484071001647195,
+0.746963451091549,
+0.7319708630993107
+],
+"worst_n": 0.7484071001647195,
+"ripple_n": 0.028305508367370644,
+"overshoot_n": 1.5782151350638998,
+"slide_mm": 0.4206723911828747,
+"lost": false,
+"trip": "",
+"drive_fault": 0
+},
+{
+"variant": "no friction or play",
+"drive": "ideal",
+"unit": "conf2",
+"task": "press",
+"errors_n": [
+0.359987447161668,
+0.3733823797778406,
+0.33272301344188904
+],
+"worst_n": 0.3733823797778406,
+"ripple_n": 0.024513422638165954,
+"overshoot_n": 1.1677235736841496,
+"slide_mm": 0.36143072962210865,
+"lost": false,
+"trip": "",
+"drive_fault": 0
+},
+{
+"variant": "no friction or play",
+"drive": "ideal",
+"unit": "conf3",
+"task": "press",
+"errors_n": [
+0.11545129176228741,
+0.11752042108320282,
+0.1233020728258456
+],
+"worst_n": 0.1233020728258456,
+"ripple_n": 0.021020884022770227,
+"overshoot_n": 0.9325120583825992,
+"slide_mm": 0.24867951226789642,
+"lost": false,
+"trip": "",
+"drive_fault": 0
+},
+{
+"variant": "no friction or play",
+"drive": "moteus",
+"unit": "conf0",
+"task": "press",
+"errors_n": [
+-1.0708058758176673,
+-1.0633560657294225,
+-1.098421901282455
+],
+"worst_n": 1.098421901282455,
+"ripple_n": 0.03911724224788255,
+"overshoot_n": -0.3554090750237755,
+"slide_mm": 0.5263252012894237,
+"lost": false,
+"trip": "",
+"drive_fault": 0
+},
+{
+"variant": "no friction or play",
+"drive": "moteus",
+"unit": "conf1",
+"task": "press",
+"errors_n": [
+0.7298227567267261,
+0.7300772843959855,
+0.7178467541178879
+],
+"worst_n": 0.7300772843959855,
+"ripple_n": 0.04639849427775492,
+"overshoot_n": 1.517378497648032,
+"slide_mm": 0.39796403708158845,
+"lost": false,
+"trip": "",
+"drive_fault": 0
+},
+{
+"variant": "no friction or play",
+"drive": "moteus",
+"unit": "conf2",
+"task": "press",
+"errors_n": [
+0.36884582323873083,
+0.37946410409151454,
+0.3366159164367408
+],
+"worst_n": 0.37946410409151454,
+"ripple_n": 0.04737255117458497,
+"overshoot_n": 1.1191026971096392,
+"slide_mm": 0.41759519389253374,
+"lost": false,
+"trip": "",
+"drive_fault": 0
+},
+{
+"variant": "no friction or play",
+"drive": "moteus",
+"unit": "conf3",
+"task": "press",
+"errors_n": [
+0.11131207631363971,
+0.11359867194166284,
+0.12350356753719005
+],
+"worst_n": 0.12350356753719005,
+"ripple_n": 0.03780017163750235,
+"overshoot_n": 0.8984914603086764,
+"slide_mm": 0.23600445153668104,
+"lost": false,
+"trip": "",
+"drive_fault": 0
+},
+{
+"variant": "all gears 1,614 N.m/rad",
+"drive": "ideal",
+"unit": "conf0",
+"err_rms_mm": 6.831263065551931,
+"err_peak_mm": 10.624150443891004,
+"rest_mm": 7.2862549550633915,
+"shake_mm_s": 19.011285218080577,
+"speed_m_s": 1.668961631431651,
+"trip": "",
+"drive_fault": 0,
+"i_peak": [
+0,
+0,
+0
+],
+"vmax": 36
+},
+{
+"variant": "all gears 1,614 N.m/rad",
+"drive": "ideal",
+"unit": "conf1",
+"err_rms_mm": 7.734427620640104,
+"err_peak_mm": 11.431525191518373,
+"rest_mm": 7.9212135226207625,
+"shake_mm_s": 21.849992213626734,
+"speed_m_s": 1.6702848004710646,
+"trip": "",
+"drive_fault": 0,
+"i_peak": [
+0,
+0,
+0
+],
+"vmax": 36
+},
+{
+"variant": "all gears 1,614 N.m/rad",
+"drive": "ideal",
+"unit": "conf2",
+"err_rms_mm": 7.3100168056991075,
+"err_peak_mm": 11.128893792301113,
+"rest_mm": 7.944168711060394,
+"shake_mm_s": 15.64103710597051,
+"speed_m_s": 1.6750393199157423,
+"trip": "",
+"drive_fault": 0,
+"i_peak": [
+0,
+0,
+0
+],
+"vmax": 36
+},
+{
+"variant": "all gears 1,614 N.m/rad",
+"drive": "ideal",
+"unit": "conf3",
+"err_rms_mm": 6.03702308785131,
+"err_peak_mm": 9.774423825737749,
+"rest_mm": 6.256134255070245,
+"shake_mm_s": 21.242413070595735,
+"speed_m_s": 1.6710218163291577,
+"trip": "",
+"drive_fault": 0,
+"i_peak": [
+0,
+0,
+0
+],
+"vmax": 36
+},
+{
+"variant": "all gears 1,614 N.m/rad",
+"drive": "moteus",
+"unit": "conf0",
+"err_rms_mm": 6.5977282132408765,
+"err_peak_mm": 9.803467498399986,
+"rest_mm": 6.927810455688387,
+"shake_mm_s": 16.831537305406766,
+"speed_m_s": 1.664974945280898,
+"trip": "",
+"drive_fault": 0,
+"i_peak": [
+25.4196114,
+14.8910798,
+2.05715185
+],
+"vmax": 38.5415544
+},
+{
+"variant": "all gears 1,614 N.m/rad",
+"drive": "moteus",
+"unit": "conf1",
+"err_rms_mm": 7.735586950264051,
+"err_peak_mm": 11.417963678807647,
+"rest_mm": 7.973392145255998,
+"shake_mm_s": 19.50641974763876,
+"speed_m_s": 1.6722257569212506,
+"trip": "",
+"drive_fault": 0,
+"i_peak": [
+25.6852528,
+14.8408359,
+1.69687429
+],
+"vmax": 39.4795064
+},
+{
+"variant": "all gears 1,614 N.m/rad",
+"drive": "moteus",
+"unit": "conf2",
+"err_rms_mm": 7.224738406784052,
+"err_peak_mm": 10.652508901543047,
+"rest_mm": 7.924105269352938,
+"shake_mm_s": 14.067645274202121,
+"speed_m_s": 1.6714108482665122,
+"trip": "",
+"drive_fault": 0,
+"i_peak": [
+28.5544899,
+16.192303,
+1.6119483
+],
+"vmax": 39.6351956
+},
+{
+"variant": "all gears 1,614 N.m/rad",
+"drive": "moteus",
+"unit": "conf3",
+"err_rms_mm": 5.806985844357583,
+"err_peak_mm": 9.403568553276049,
+"rest_mm": 6.083624804124776,
+"shake_mm_s": 18.424097059669265,
+"speed_m_s": 1.6641082390202784,
+"trip": "",
+"drive_fault": 0,
+"i_peak": [
+25.2748176,
+15.5368445,
+1.44413741
+],
+"vmax": 40.1238966
+},
+{
+"variant": "all gears 1,614 N.m/rad",
+"drive": "ideal",
+"unit": "conf0",
+"task": "press",
+"errors_n": [
+-0.8200355932752501,
+-0.6548077382933357,
+-0.8342550413106906
+],
+"worst_n": 0.8342550413106906,
+"ripple_n": 0.1042394528770224,
+"overshoot_n": -0.15689785272566326,
+"slide_mm": 1.1354317493308397,
+"lost": false,
+"trip": "",
+"drive_fault": 0
+},
+{
+"variant": "all gears 1,614 N.m/rad",
+"drive": "ideal",
+"unit": "conf1",
+"task": "press",
+"errors_n": [
+1.1921637887553427,
+1.2704509731378408,
+0.9903565524823037
+],
+"worst_n": 1.2704509731378408,
+"ripple_n": 0.046231207153592455,
+"overshoot_n": 1.8042437236880637,
+"slide_mm": 1.1441146105679034,
+"lost": false,
+"trip": "",
+"drive_fault": 0
+},
+{
+"variant": "all gears 1,614 N.m/rad",
+"drive": "ideal",
+"unit": "conf2",
+"task": "press",
+"errors_n": [
+0.6581903577001125,
+0.8009094539150112,
+0.5479276977361218
+],
+"worst_n": 0.8009094539150112,
+"ripple_n": 0.050440876047209544,
+"overshoot_n": 2.101580619189498,
+"slide_mm": 0.9897037492991867,
+"lost": false,
+"trip": "",
+"drive_fault": 0
+},
+{
+"variant": "all gears 1,614 N.m/rad",
+"drive": "ideal",
+"unit": "conf3",
+"task": "press",
+"errors_n": [
+0.4974478843202199,
+0.6081344539237321,
+0.3797042462462539
+],
+"worst_n": 0.6081344539237321,
+"ripple_n": 0.052517551491853776,
+"overshoot_n": 1.1855163726560924,
+"slide_mm": 1.5668830989840343,
+"lost": false,
+"trip": "",
+"drive_fault": 0
+},
+{
+"variant": "all gears 1,614 N.m/rad",
+"drive": "moteus",
+"unit": "conf0",
+"task": "press",
+"errors_n": [
+-0.7726095914937599,
+-0.7862737514306701,
+-0.8155263950821467
+],
+"worst_n": 0.8155263950821467,
+"ripple_n": 0.07954338942389691,
+"overshoot_n": 0.5516561628851875,
+"slide_mm": 3.224091235646487,
+"lost": false,
+"trip": "",
+"drive_fault": 0
+},
+{
+"variant": "all gears 1,614 N.m/rad",
+"drive": "moteus",
+"unit": "conf1",
+"task": "press",
+"errors_n": [
+1.0009677416241942,
+1.010545934703103,
+1.0932324448761648
+],
+"worst_n": 1.0932324448761648,
+"ripple_n": 0.05135084127026191,
+"overshoot_n": 2.7689206498505783,
+"slide_mm": 2.720755214216691,
+"lost": false,
+"trip": "",
+"drive_fault": 0
+},
+{
+"variant": "all gears 1,614 N.m/rad",
+"drive": "moteus",
+"unit": "conf2",
+"task": "press",
+"errors_n": [
+0.586566943385348,
+0.6043323020831544,
+0.7871354385003588
+],
+"worst_n": 0.7871354385003588,
+"ripple_n": 0.06122892737925487,
+"overshoot_n": 2.444455140206731,
+"slide_mm": 1.137974860067753,
+"lost": false,
+"trip": "",
+"drive_fault": 0
+},
+{
+"variant": "all gears 1,614 N.m/rad",
+"drive": "moteus",
+"unit": "conf3",
+"task": "press",
+"errors_n": [
+0.31744945294163784,
+0.35601587166197746,
+0.47416335138532517
+],
+"worst_n": 0.47416335138532517,
+"ripple_n": 0.05175236344460157,
+"overshoot_n": 1.8369458513039802,
+"slide_mm": 2.477934226795653,
+"lost": false,
+"trip": "",
+"drive_fault": 0
+},
+{
+"variant": "host 250 Hz",
+"drive": "ideal",
+"unit": "conf0",
+"err_rms_mm": 2.7890118345031367,
+"err_peak_mm": 3.340124778662138,
+"rest_mm": 2.7488118593818323,
+"shake_mm_s": 1.671154710498103,
+"speed_m_s": 1.6323717509945757,
+"trip": "",
+"drive_fault": 0,
+"i_peak": [
+0,
+0,
+0
+],
+"vmax": 36
+},
+{
+"variant": "host 250 Hz",
+"drive": "ideal",
+"unit": "conf1",
+"err_rms_mm": 3.8107395277088263,
+"err_peak_mm": 4.224660097803162,
+"rest_mm": 4.17817401099837,
+"shake_mm_s": 2.8963474611013447,
+"speed_m_s": 1.6350961380072055,
+"trip": "",
+"drive_fault": 0,
+"i_peak": [
+0,
+0,
+0
+],
+"vmax": 36
+},
+{
+"variant": "host 250 Hz",
+"drive": "ideal",
+"unit": "conf2",
+"err_rms_mm": 3.1740452250219513,
+"err_peak_mm": 3.6498704403375837,
+"rest_mm": 3.5124169262735405,
+"shake_mm_s": 1.3500707064626822,
+"speed_m_s": 1.6384123047916115,
+"trip": "",
+"drive_fault": 0,
+"i_peak": [
+0,
+0,
+0
+],
+"vmax": 36
+},
+{
+"variant": "host 250 Hz",
+"drive": "ideal",
+"unit": "conf3",
+"err_rms_mm": 1.8243485660461574,
+"err_peak_mm": 2.166685489017558,
+"rest_mm": 1.8926245403276731,
+"shake_mm_s": 1.7310323453107699,
+"speed_m_s": 1.6334174394486125,
+"trip": "",
+"drive_fault": 0,
+"i_peak": [
+0,
+0,
+0
+],
+"vmax": 36
+},
+{
+"variant": "host 250 Hz",
+"drive": "moteus",
+"unit": "conf0",
+"err_rms_mm": 2.5730130357015595,
+"err_peak_mm": 3.626660558185201,
+"rest_mm": 2.4687037908774117,
+"shake_mm_s": 1.5055203043826972,
+"speed_m_s": 1.6278594122468941,
+"trip": "",
+"drive_fault": 0,
+"i_peak": [
+25.4900989,
+16.1217829,
+2.08669566
+],
+"vmax": 38.7163842
+},
+{
+"variant": "host 250 Hz",
+"drive": "moteus",
+"unit": "conf1",
+"err_rms_mm": 3.840722691524561,
+"err_peak_mm": 4.272165998595007,
+"rest_mm": 4.007942697355802,
+"shake_mm_s": 2.8749213496962325,
+"speed_m_s": 1.633630291860339,
+"trip": "",
+"drive_fault": 0,
+"i_peak": [
+25.9218872,
+14.8333368,
+1.69981893
+],
+"vmax": 39.8563437
+},
+{
+"variant": "host 250 Hz",
+"drive": "moteus",
+"unit": "conf2",
+"err_rms_mm": 3.1235412117984356,
+"err_peak_mm": 3.5522466971653746,
+"rest_mm": 3.5363640126734603,
+"shake_mm_s": 1.3332498260256382,
+"speed_m_s": 1.6319439765743264,
+"trip": "",
+"drive_fault": 0,
+"i_peak": [
+28.4704588,
+16.7616623,
+1.61992564
+],
+"vmax": 40.0986825
+},
+{
+"variant": "host 250 Hz",
+"drive": "moteus",
+"unit": "conf3",
+"err_rms_mm": 1.6690353939958649,
+"err_peak_mm": 2.478182702410867,
+"rest_mm": 1.6973212481033,
+"shake_mm_s": 2.610564514438329,
+"speed_m_s": 1.6284113748184228,
+"trip": "",
+"drive_fault": 0,
+"i_peak": [
+25.5381613,
+17.0970409,
+1.44166743
+],
+"vmax": 40.599003
+},
+{
+"variant": "host 250 Hz",
+"drive": "ideal",
+"unit": "conf0",
+"task": "press",
+"errors_n": [
+-0.9658449950343204,
+-0.9028503122822862,
+-1.0214715690232201
+],
+"worst_n": 1.0214715690232201,
+"ripple_n": 0.012712312032727912,
+"overshoot_n": -0.3798936533267536,
+"slide_mm": 1.3833406458492181,
+"lost": false,
+"trip": "",
+"drive_fault": 0
+},
+{
+"variant": "host 250 Hz",
+"drive": "ideal",
+"unit": "conf1",
+"task": "press",
+"errors_n": [
+0.9047747245274174,
+0.9978143599084746,
+0.816976636567845
+],
+"worst_n": 0.9978143599084746,
+"ripple_n": 0.031692545745591244,
+"overshoot_n": 1.489411689701992,
+"slide_mm": 0.8215755174419415,
+"lost": false,
+"trip": "",
+"drive_fault": 0
+},
+{
+"variant": "host 250 Hz",
+"drive": "ideal",
+"unit": "conf2",
+"task": "press",
+"errors_n": [
+0.47959840749703986,
+0.5644096195796635,
+0.3910904846934704
+],
+"worst_n": 0.5644096195796635,
+"ripple_n": 0.03452797105001383,
+"overshoot_n": 1.7106810935743404,
+"slide_mm": 0.6376651063962069,
+"lost": false,
+"trip": "",
+"drive_fault": 0
+},
+{
+"variant": "host 250 Hz",
+"drive": "ideal",
+"unit": "conf3",
+"task": "press",
+"errors_n": [
+0.24360185397808998,
+0.3166464439223411,
+0.1511119804768537
+],
+"worst_n": 0.3166464439223411,
+"ripple_n": 0.03764805215590879,
+"overshoot_n": 0.742366485341428,
+"slide_mm": 0.8374879109608879,
+"lost": false,
+"trip": "",
+"drive_fault": 0
+},
+{
+"variant": "host 250 Hz",
+"drive": "moteus",
+"unit": "conf0",
+"task": "press",
+"errors_n": [
+-0.9772357651616019,
+-0.9603768341842276,
+-1.009437879777396
+],
+"worst_n": 1.009437879777396,
+"ripple_n": 0.05307886434539297,
+"overshoot_n": 0.3876666045235311,
+"slide_mm": 1.7505495261466164,
+"lost": false,
+"trip": "",
+"drive_fault": 0
+},
+{
+"variant": "host 250 Hz",
+"drive": "moteus",
+"unit": "conf1",
+"task": "press",
+"errors_n": [
+0.8319983068805872,
+0.8452197781548598,
+0.8910351648063575
+],
+"worst_n": 0.8910351648063575,
+"ripple_n": 0.07029883659098564,
+"overshoot_n": 2.1990884752266915,
+"slide_mm": 1.6880130433511997,
+"lost": false,
+"trip": "",
+"drive_fault": 0
+},
+{
+"variant": "host 250 Hz",
+"drive": "moteus",
+"unit": "conf2",
+"task": "press",
+"errors_n": [
+0.3657857043138488,
+0.3624801800911044,
+0.6439945905432003
+],
+"worst_n": 0.6439945905432003,
+"ripple_n": 0.0690530392193151,
+"overshoot_n": 2.1186187731489525,
+"slide_mm": 1.1215332484635632,
+"lost": false,
+"trip": "",
+"drive_fault": 0
+},
+{
+"variant": "host 250 Hz",
+"drive": "moteus",
+"unit": "conf3",
+"task": "press",
+"errors_n": [
+0.14246601275066695,
+0.18065403448102657,
+0.2520587383285733
+],
+"worst_n": 0.2520587383285733,
+"ripple_n": 0.10814248283614715,
+"overshoot_n": 1.3415819352830454,
+"slide_mm": 1.7801714579611383,
+"lost": false,
+"trip": "",
+"drive_fault": 0
+},
+{
+"variant": "host 1000 Hz, PCIe card",
+"drive": "ideal",
+"unit": "conf0",
+"err_rms_mm": 2.7912996926155382,
+"err_peak_mm": 3.3233794116256656,
+"rest_mm": 2.7519252680963997,
+"shake_mm_s": 1.6803237030794402,
+"speed_m_s": 1.6334474943088961,
+"trip": "",
+"drive_fault": 0,
+"i_peak": [
+0,
+0,
+0
+],
+"vmax": 36
+},
+{
+"variant": "host 1000 Hz, PCIe card",
+"drive": "ideal",
+"unit": "conf1",
+"err_rms_mm": 3.812104561993436,
+"err_peak_mm": 4.232941166377318,
+"rest_mm": 4.176862394852583,
+"shake_mm_s": 2.914627343959911,
+"speed_m_s": 1.6361046988994539,
+"trip": "",
+"drive_fault": 0,
+"i_peak": [
+0,
+0,
+0
+],
+"vmax": 36
+},
+{
+"variant": "host 1000 Hz, PCIe card",
+"drive": "ideal",
+"unit": "conf2",
+"err_rms_mm": 3.1760412101798456,
+"err_peak_mm": 3.679275069063194,
+"rest_mm": 3.5104583800396245,
+"shake_mm_s": 1.3762085589109474,
+"speed_m_s": 1.6393188927365483,
+"trip": "",
+"drive_fault": 0,
+"i_peak": [
+0,
+0,
+0
+],
+"vmax": 36
+},
+{
+"variant": "host 1000 Hz, PCIe card",
+"drive": "ideal",
+"unit": "conf3",
+"err_rms_mm": 1.8268321284479128,
+"err_peak_mm": 2.175204150251201,
+"rest_mm": 1.8955020085357008,
+"shake_mm_s": 1.7339611423317647,
+"speed_m_s": 1.6342263845976703,
+"trip": "",
+"drive_fault": 0,
+"i_peak": [
+0,
+0,
+0
+],
+"vmax": 36
+},
+{
+"variant": "host 1000 Hz, PCIe card",
+"drive": "moteus",
+"unit": "conf0",
+"err_rms_mm": 2.5859020728765434,
+"err_peak_mm": 3.609650222885903,
+"rest_mm": 2.520453482875338,
+"shake_mm_s": 2.206096676679846,
+"speed_m_s": 1.6277997610444845,
+"trip": "",
+"drive_fault": 0,
+"i_peak": [
+25.1215534,
+14.1909873,
+2.01449031
+],
+"vmax": 38.745903
+},
+{
+"variant": "host 1000 Hz, PCIe card",
+"drive": "moteus",
+"unit": "conf1",
+"err_rms_mm": 3.841333515260462,
+"err_peak_mm": 4.281063465294814,
+"rest_mm": 4.019697576341044,
+"shake_mm_s": 2.246298371035514,
+"speed_m_s": 1.6348020735915285,
+"trip": "",
+"drive_fault": 0,
+"i_peak": [
+25.5256281,
+14.6576123,
+1.68037747
+],
+"vmax": 39.8686998
+},
+{
+"variant": "host 1000 Hz, PCIe card",
+"drive": "moteus",
+"unit": "conf2",
+"err_rms_mm": 3.125383176392514,
+"err_peak_mm": 3.5764879035349013,
+"rest_mm": 3.546328217048614,
+"shake_mm_s": 1.4908907592461296,
+"speed_m_s": 1.6326596083377696,
+"trip": "",
+"drive_fault": 0,
+"i_peak": [
+28.0933486,
+15.9074468,
+1.58635381
+],
+"vmax": 40.1188136
+},
+{
+"variant": "host 1000 Hz, PCIe card",
+"drive": "moteus",
+"unit": "conf3",
+"err_rms_mm": 1.6748905283131674,
+"err_peak_mm": 2.4505345213674796,
+"rest_mm": 1.7520654866555787,
+"shake_mm_s": 1.6227746480991747,
+"speed_m_s": 1.6291900751424568,
+"trip": "",
+"drive_fault": 0,
+"i_peak": [
+25.1151207,
+15.1449753,
+1.41938807
+],
+"vmax": 40.6461704
+},
+{
+"variant": "host 1000 Hz, PCIe card",
+"drive": "ideal",
+"unit": "conf0",
+"task": "press",
+"errors_n": [
+-0.9652602533392045,
+-0.9140589886808428,
+-1.0188295693731346
+],
+"worst_n": 1.0188295693731346,
+"ripple_n": 0.013654342271177055,
+"overshoot_n": -0.4100387537842174,
+"slide_mm": 1.160041402895745,
+"lost": false,
+"trip": "",
+"drive_fault": 0
+},
+{
+"variant": "host 1000 Hz, PCIe card",
+"drive": "ideal",
+"unit": "conf1",
+"task": "press",
+"errors_n": [
+0.9196707950772183,
+0.9912277590358265,
+0.835553890787188
+],
+"worst_n": 0.9912277590358265,
+"ripple_n": 0.022545593841693932,
+"overshoot_n": 1.4094227055809547,
+"slide_mm": 0.8279105708705603,
+"lost": false,
+"trip": "",
+"drive_fault": 0
+},
+{
+"variant": "host 1000 Hz, PCIe card",
+"drive": "ideal",
+"unit": "conf2",
+"task": "press",
+"errors_n": [
+0.49959004150738373,
+0.5678512508661449,
+0.36920903398180105
+],
+"worst_n": 0.5678512508661449,
+"ripple_n": 0.03332180182965689,
+"overshoot_n": 1.5212820942997354,
+"slide_mm": 0.6860586514978728,
+"lost": false,
+"trip": "",
+"drive_fault": 0
+},
+{
+"variant": "host 1000 Hz, PCIe card",
+"drive": "ideal",
+"unit": "conf3",
+"task": "press",
+"errors_n": [
+0.26340526566024636,
+0.3026040456725845,
+0.1541643514271014
+],
+"worst_n": 0.3026040456725845,
+"ripple_n": 0.030670343496025605,
+"overshoot_n": 0.7453469193390205,
+"slide_mm": 0.8412173131827627,
+"lost": false,
+"trip": "",
+"drive_fault": 0
+},
+{
+"variant": "host 1000 Hz, PCIe card",
+"drive": "moteus",
+"unit": "conf0",
+"task": "press",
+"errors_n": [
+-0.9737421592892428,
+-0.9845081397079767,
+-0.9827879458368081
+],
+"worst_n": 0.9845081397079767,
+"ripple_n": 0.06038837436145615,
+"overshoot_n": 0.097307520030391,
+"slide_mm": 1.7930139491577346,
+"lost": false,
+"trip": "",
+"drive_fault": 0
+},
+{
+"variant": "host 1000 Hz, PCIe card",
+"drive": "moteus",
+"unit": "conf1",
+"task": "press",
+"errors_n": [
+0.789731319529146,
+0.8670883020951834,
+0.9118230456534997
+],
+"worst_n": 0.9118230456534997,
+"ripple_n": 0.07196374723617742,
+"overshoot_n": 1.9891676728294563,
+"slide_mm": 1.7383358421267925,
+"lost": false,
+"trip": "",
+"drive_fault": 0
+},
+{
+"variant": "host 1000 Hz, PCIe card",
+"drive": "moteus",
+"unit": "conf2",
+"task": "press",
+"errors_n": [
+0.38543847985948787,
+0.4563050715418093,
+0.5753750931501402
+],
+"worst_n": 0.5753750931501402,
+"ripple_n": 0.08843011109323448,
+"overshoot_n": 2.078826005298005,
+"slide_mm": 1.363044339165509,
+"lost": false,
+"trip": "",
+"drive_fault": 0
+},
+{
+"variant": "host 1000 Hz, PCIe card",
+"drive": "moteus",
+"unit": "conf3",
+"task": "press",
+"errors_n": [
+0.1486255831744696,
+0.11244526685145217,
+0.3044149132873297
+],
+"worst_n": 0.3044149132873297,
+"ripple_n": 0.10003267782919323,
+"overshoot_n": 1.8303725537096014,
+"slide_mm": 1.7580715482121145,
+"lost": false,
+"trip": "",
+"drive_fault": 0
+},
+{
+"variant": "transistor charge included",
+"drive": "moteus",
+"unit": "conf0",
+"err_rms_mm": 2.5915617194323137,
+"err_peak_mm": 3.6575231388719818,
+"rest_mm": 2.5408002784509955,
+"shake_mm_s": 1.5152227200589643,
+"speed_m_s": 1.627636493349121,
+"trip": "",
+"drive_fault": 0,
+"i_peak": [
+25.2927897,
+14.4232656,
+2.04216567
+],
+"vmax": 38.0571522
+},
+{
+"variant": "transistor charge included",
+"drive": "moteus",
+"unit": "conf1",
+"err_rms_mm": 3.8471674411222274,
+"err_peak_mm": 4.267379380538089,
+"rest_mm": 4.0333360210969404,
+"shake_mm_s": 2.104845747146871,
+"speed_m_s": 1.6349778171405365,
+"trip": "",
+"drive_fault": 0,
+"i_peak": [
+25.6377943,
+14.8771824,
+1.65492402
+],
+"vmax": 39.0505228
+},
+{
+"variant": "transistor charge included",
+"drive": "moteus",
+"unit": "conf2",
+"err_rms_mm": 3.128885079241415,
+"err_peak_mm": 3.57656930003398,
+"rest_mm": 3.5426470628308713,
+"shake_mm_s": 1.8074668388014314,
+"speed_m_s": 1.6320701539640958,
+"trip": "",
+"drive_fault": 0,
+"i_peak": [
+28.1889087,
+15.9647316,
+1.61247739
+],
+"vmax": 39.2218343
+},
+{
+"variant": "transistor charge included",
+"drive": "moteus",
+"unit": "conf3",
+"err_rms_mm": 1.6838239923316685,
+"err_peak_mm": 2.4710985971369914,
+"rest_mm": 1.7489019415880012,
+"shake_mm_s": 2.187584496431226,
+"speed_m_s": 1.6300595755633285,
+"trip": "",
+"drive_fault": 0,
+"i_peak": [
+25.1585706,
+15.2398887,
+1.42030849
+],
+"vmax": 39.7053217
+},
+{
+"variant": "transistor charge included",
+"drive": "moteus",
+"unit": "conf0",
+"task": "press",
+"errors_n": [
+-1.0111444754341132,
+-0.999168426647632,
+-1.0045385398147442
+],
+"worst_n": 1.0111444754341132,
+"ripple_n": 0.06114828752408279,
+"overshoot_n": 0.14686526109277054,
+"slide_mm": 1.8582677127012004,
+"lost": false,
+"trip": "",
+"drive_fault": 0
+},
+{
+"variant": "transistor charge included",
+"drive": "moteus",
+"unit": "conf1",
+"task": "press",
+"errors_n": [
+0.8179773211223349,
+0.8490726020093575,
+0.9155265556832379
+],
+"worst_n": 0.9155265556832379,
+"ripple_n": 0.04949185724588941,
+"overshoot_n": 2.0714748788762556,
+"slide_mm": 1.5547150975181445,
+"lost": false,
+"trip": "",
+"drive_fault": 0
+},
+{
+"variant": "transistor charge included",
+"drive": "moteus",
+"unit": "conf2",
+"task": "press",
+"errors_n": [
+0.2964466566998123,
+0.47927607050464616,
+0.608005772104546
+],
+"worst_n": 0.608005772104546,
+"ripple_n": 0.11936897454226342,
+"overshoot_n": 1.9232617644976422,
+"slide_mm": 1.2828086322445031,
+"lost": false,
+"trip": "",
+"drive_fault": 0
+},
+{
+"variant": "transistor charge included",
+"drive": "moteus",
+"unit": "conf3",
+"task": "press",
+"errors_n": [
+0.16420339733901734,
+0.12208894197366149,
+0.3121976457849609
+],
+"worst_n": 0.3121976457849609,
+"ripple_n": 0.0650067198723613,
+"overshoot_n": 1.8140992953198527,
+"slide_mm": 1.6835023425888218,
+"lost": false,
+"trip": "",
+"drive_fault": 0
+}
+]
+}

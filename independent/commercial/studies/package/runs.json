@@ -1,0 +1,1884 @@
+{
+"label": "our simulation; moteus control firmware executed. Angles in rad unless named deg, currents peak phase A",
+"burst": {
+"heavy | expected | standing": {
+"asked_a": 33.51733919782845,
+"got_a": 33.537008292969404,
+"i_peak_a": 35.0551979263662,
+"torque_nm": 2.7371863814147455,
+"joint_nm": 34.57812069293792,
+"need_nm": 34.56,
+"code": 0,
+"fet_max_C": 31.153952771438096
+},
+"heavy | expected | top speed, empty battery": {
+"asked_a": 47.07947846117705,
+"got_a": 46.56185746851523,
+"i_peak_a": 55.38383404458428,
+"torque_nm": 3.751661701639139,
+"joint_nm": 47.530837959824844,
+"need_nm": 34.56,
+"code": 0,
+"fet_max_C": 31.401172704678824
+},
+"heavy | bad day | standing": {
+"asked_a": 41.22678203693212,
+"got_a": 41.27071431025091,
+"i_peak_a": 43.76307565803591,
+"torque_nm": 3.0056650233172206,
+"joint_nm": 34.59171024848373,
+"need_nm": 34.56,
+"code": 0,
+"fet_max_C": 34.39707636774569
+},
+"heavy | bad day | top speed, empty battery": {
+"asked_a": 56.90849958893487,
+"got_a": 56.223813586386775,
+"i_peak_a": 65.44889789412862,
+"torque_nm": 4.023936516623725,
+"joint_nm": 46.541249985525695,
+"need_nm": 34.56,
+"code": 0,
+"fet_max_C": 34.368872635047936
+},
+"arm | expected | standing": {
+"asked_a": 12.700804647160075,
+"got_a": 12.709256744313517,
+"i_peak_a": 12.838260369149403,
+"torque_nm": 0.7815511890702203,
+"joint_nm": 9.608770311886078,
+"need_nm": 9.6,
+"code": 0,
+"fet_max_C": 26.435321868939823
+},
+"arm | expected | top speed, empty battery": {
+"asked_a": 13.313970167719475,
+"got_a": 13.289066637184268,
+"i_peak_a": 14.074423556203373,
+"torque_nm": 0.8239422267791325,
+"joint_nm": 10.150014751397952,
+"need_nm": 9.6,
+"code": 0,
+"fet_max_C": 25.821207808122658
+},
+"arm | bad day | standing": {
+"asked_a": 15.831583476764214,
+"got_a": 15.848165143761678,
+"i_peak_a": 16.098118556415997,
+"torque_nm": 0.8769551942542674,
+"joint_nm": 9.6110416760769,
+"need_nm": 9.6,
+"code": 0,
+"fet_max_C": 27.23038904770658
+},
+"arm | bad day | top speed, empty battery": {
+"asked_a": 16.512878499607986,
+"got_a": 16.481378694814115,
+"i_peak_a": 17.324407752299976,
+"torque_nm": 0.9226234846753986,
+"joint_nm": 10.146964614799312,
+"need_nm": 9.6,
+"code": 0,
+"fet_max_C": 26.2587381227014
+}
+},
+"regen": {
+"heavy | nothing | settings as chosen": {
+"vbus_max": 46.1639988,
+"limit_v": 54.0,
+"code": 34,
+"drop_deg": 227.90915021841778,
+"i_peak_a": 32.07617896909153,
+"clamp": null,
+"sink": null
+},
+"heavy | clamp | settings as chosen": {
+"vbus_max": 40.79985823,
+"limit_v": 54.0,
+"code": 0,
+"drop_deg": 2.2235910070027183,
+"i_peak_a": 31.64699162404166,
+"clamp": {
+"energy_j": 11.92291828,
+"on_s": 0.007371543425,
+"peak_w": 1670.551819,
+"count": 196,
+"on_at_end": 0
+},
+"sink": null
+},
+"heavy | clamp dead, warm diodes | settings as chosen": {
+"vbus_max": 46.1639988,
+"limit_v": 54.0,
+"code": 34,
+"drop_deg": 227.90915021841778,
+"i_peak_a": 32.07617896909153,
+"clamp": null,
+"sink": {
+"energy_j": 0,
+"energy2_j": 0,
+"brake_j": 0,
+"peak_w": 0,
+"peak2_w": 0
+}
+},
+"heavy | clamp dead, warm diodes | the drive never trips on voltage": {
+"vbus_max": 52.27288757,
+"limit_v": 54.0,
+"code": 0,
+"drop_deg": 2.2235631710159067,
+"i_peak_a": 31.777465727977276,
+"clamp": null,
+"sink": {
+"energy_j": 11.3220834,
+"energy2_j": 0,
+"brake_j": 0,
+"peak_w": 144.7399375,
+"peak2_w": 0
+}
+},
+"heavy | clamp and diodes | settings as chosen": {
+"vbus_max": 40.79985823,
+"limit_v": 54.0,
+"code": 0,
+"drop_deg": 2.2235910070027183,
+"i_peak_a": 31.64699162404166,
+"clamp": {
+"energy_j": 11.92291828,
+"on_s": 0.007371543425,
+"peak_w": 1670.551819,
+"count": 196,
+"on_at_end": 0
+},
+"sink": {
+"energy_j": 0,
+"energy2_j": 0,
+"brake_j": 0,
+"peak_w": 0,
+"peak2_w": 0
+}
+},
+"arm | nothing | settings as chosen": {
+"vbus_max": 43.51293274,
+"limit_v": 54.0,
+"code": 0,
+"drop_deg": 1.1014825295957595,
+"i_peak_a": 13.916641310645952,
+"clamp": null,
+"sink": null
+},
+"arm | clamp | settings as chosen": {
+"vbus_max": 40.79989671,
+"limit_v": 54.0,
+"code": 0,
+"drop_deg": 1.4138121309433962,
+"i_peak_a": 8.606254794292408,
+"clamp": {
+"energy_j": 1.265847553,
+"on_s": 0.0007875538596,
+"peak_w": 1659.076879,
+"count": 47,
+"on_at_end": 0
+},
+"sink": null
+},
+"arm | clamp dead, warm diodes | settings as chosen": {
+"vbus_max": 43.51293274,
+"limit_v": 54.0,
+"code": 0,
+"drop_deg": 1.1014825295957595,
+"i_peak_a": 13.916641310645952,
+"clamp": null,
+"sink": {
+"energy_j": 0,
+"energy2_j": 0,
+"brake_j": 0,
+"peak_w": 0,
+"peak2_w": 0
+}
+},
+"arm | clamp dead, warm diodes | the drive never trips on voltage": {
+"vbus_max": 52.10045829,
+"limit_v": 54.0,
+"code": 0,
+"drop_deg": 1.4055037558569048,
+"i_peak_a": 8.606253884697844,
+"clamp": null,
+"sink": {
+"energy_j": 1.033269713,
+"energy2_j": 0,
+"brake_j": 0,
+"peak_w": 21.28373355,
+"peak2_w": 0
+}
+},
+"arm | clamp and diodes | settings as chosen": {
+"vbus_max": 40.79989671,
+"limit_v": 54.0,
+"code": 0,
+"drop_deg": 1.4138121309433962,
+"i_peak_a": 8.606254794292408,
+"clamp": {
+"energy_j": 1.265847553,
+"on_s": 0.0007875538596,
+"peak_w": 1659.076879,
+"count": 47,
+"on_at_end": 0
+},
+"sink": {
+"energy_j": 0,
+"energy2_j": 0,
+"brake_j": 0,
+"peak_w": 0,
+"peak2_w": 0
+}
+}
+},
+"normal": {
+"heavy | raising | 37.8 V": {
+"code": 0,
+"error_deg": 6.5048050724563575,
+"i_peak_a": 41.54523602593679,
+"iq_peak_a": 36.27200017153109,
+"speed": 6.478736526016692,
+"vbus_max": 37.80889082994514
+},
+"heavy | lowering | 37.8 V": {
+"code": 0,
+"error_deg": 4.5934918766297965,
+"i_peak_a": 31.62969268299014,
+"iq_peak_a": 31.242118597466348,
+"speed": 6.403436450700698,
+"vbus_max": 37.89661137531024
+},
+"heavy | raising | 24.8 V": {
+"code": 0,
+"error_deg": 6.520706817949456,
+"i_peak_a": 40.96556199476816,
+"iq_peak_a": 36.213841122900725,
+"speed": 6.48324917675196,
+"vbus_max": 24.80859553898982
+},
+"heavy | lowering | 24.8 V": {
+"code": 0,
+"error_deg": 4.612495749392207,
+"i_peak_a": 31.483776022378276,
+"iq_peak_a": 31.227261754640573,
+"speed": 6.407996480015177,
+"vbus_max": 24.941949704810053
+},
+"heavy | varied units with supervisor": {
+"runs": 16,
+"errors": 0,
+"own_faults": 0,
+"false_stops": 0,
+"why": []
+},
+"arm | raising | 37.8 V": {
+"code": 0,
+"error_deg": 2.551163372320982,
+"i_peak_a": 9.760418437065688,
+"iq_peak_a": 9.30096642616998,
+"speed": 4.849925675371232,
+"vbus_max": 37.8
+},
+"arm | lowering | 37.8 V": {
+"code": 0,
+"error_deg": 1.7748328410911127,
+"i_peak_a": 8.606253884697844,
+"iq_peak_a": 8.529072630195278,
+"speed": 4.798196583129811,
+"vbus_max": 37.82009243478912
+},
+"arm | raising | 24.8 V": {
+"code": 0,
+"error_deg": 2.550719554118436,
+"i_peak_a": 9.735495803020937,
+"iq_peak_a": 9.288734454995536,
+"speed": 4.849878057766583,
+"vbus_max": 24.794999999999998
+},
+"arm | lowering | 24.8 V": {
+"code": 0,
+"error_deg": 1.7746100294721725,
+"i_peak_a": 8.633643757659376,
+"iq_peak_a": 8.557702061538322,
+"speed": 4.798231341516568,
+"vbus_max": 24.825649829912678
+},
+"arm | varied units with supervisor": {
+"runs": 16,
+"errors": 0,
+"own_faults": 0,
+"false_stops": 0,
+"why": []
+}
+},
+"limits": {
+"heavy": {
+"units": 9,
+"stream": "development",
+"smallest_clean": {
+"position": 0.25,
+"speed": 7.0
+},
+"limits": [
+0.45,
+6.0
+],
+"factor": [
+1.8,
+0.8571428571428571
+]
+},
+"arm": {
+"units": 9,
+"stream": "development",
+"smallest_clean": {
+"position": 0.1,
+"speed": 3.0
+},
+"limits": [
+0.2,
+5.0
+],
+"factor": [
+2.0,
+1.6666666666666667
+]
+}
+},
+"silence": {
+"heavy | mode 10 | wait 20 ms | silent for good | holding": {
+"error": null,
+"out_rad": 0.03336892372660585,
+"forward_rad": 6.202921448270667e-05,
+"back_rad": 0.033633044628764264,
+"end_speed": 0.00019003999739542984,
+"i_peak_a": 16.541981836563828,
+"code": 0
+},
+"heavy | mode 10 | wait 20 ms | pause 20 ms | holding": {
+"code": 0,
+"end_error_deg": 0.0,
+"peak_error_deg": 0.0
+},
+"heavy | mode 10 | wait 20 ms | pause 30 ms | holding": {
+"code": 0,
+"end_error_deg": 1.953484055716309,
+"peak_error_deg": 1.953484055716309
+},
+"heavy | mode 10 | wait 20 ms | pause 45 ms | holding": {
+"code": 0,
+"end_error_deg": 1.953484055716309,
+"peak_error_deg": 1.953484055716309
+},
+"heavy | mode 10 | wait 20 ms | silent for good | raising": {
+"error": null,
+"out_rad": 0.0,
+"forward_rad": 0.41433953772044596,
+"back_rad": 0.0,
+"end_speed": 0.0022750639134917873,
+"i_peak_a": 29.980722614699708,
+"code": 0
+},
+"heavy | mode 10 | wait 20 ms | pause 20 ms | raising": {
+"code": 0,
+"end_error_deg": 0.002000037739235304,
+"peak_error_deg": 0.1841131228604817
+},
+"heavy | mode 10 | wait 20 ms | pause 30 ms | raising": {
+"code": 0,
+"end_error_deg": 12.664647737611746,
+"peak_error_deg": 12.686707841332849
+},
+"heavy | mode 10 | wait 20 ms | pause 45 ms | raising": {
+"code": 0,
+"end_error_deg": 12.664647737611746,
+"peak_error_deg": 12.686707841332849
+},
+"heavy | mode 10 | wait 20 ms | silent for good | lowering": {
+"error": null,
+"out_rad": 0.0,
+"forward_rad": 0.0,
+"back_rad": 0.48094389701660994,
+"end_speed": 0.0013316509618436926,
+"i_peak_a": 39.234868983989045,
+"code": 0
+},
+"heavy | mode 10 | wait 20 ms | pause 20 ms | lowering": {
+"code": 0,
+"end_error_deg": 0.002582156072037903,
+"peak_error_deg": 0.19766896638417125
+},
+"heavy | mode 10 | wait 20 ms | pause 30 ms | lowering": {
+"code": 0,
+"end_error_deg": 7.588546109520193,
+"peak_error_deg": 7.64359962774433
+},
+"heavy | mode 10 | wait 20 ms | pause 45 ms | lowering": {
+"code": 0,
+"end_error_deg": 7.588546109520193,
+"peak_error_deg": 7.64359962774433
+},
+"heavy | mode 10 | wait 50 ms | silent for good | holding": {
+"error": null,
+"out_rad": 0.03335733376495554,
+"forward_rad": 0.00010676251581602124,
+"back_rad": 0.033621454667113956,
+"end_speed": 0.0017428020113216252,
+"i_peak_a": 16.555418238985727,
+"code": 0
+},
+"heavy | mode 10 | wait 50 ms | pause 20 ms | holding": {
+"code": 0,
+"end_error_deg": 0.0,
+"peak_error_deg": 0.0
+},
+"heavy | mode 10 | wait 50 ms | pause 30 ms | holding": {
+"code": 0,
+"end_error_deg": 0.0,
+"peak_error_deg": 0.0
+},
+"heavy | mode 10 | wait 50 ms | pause 45 ms | holding": {
+"code": 0,
+"end_error_deg": 0.0,
+"peak_error_deg": 0.0
+},
+"heavy | mode 10 | wait 50 ms | silent for good | raising": {
+"error": null,
+"out_rad": 0.0,
+"forward_rad": 0.6041200467317235,
+"back_rad": 0.0,
+"end_speed": 0.0030358489176905974,
+"i_peak_a": 29.980722614699708,
+"code": 0
+},
+"heavy | mode 10 | wait 50 ms | pause 20 ms | raising": {
+"code": 0,
+"end_error_deg": 0.002000037739235304,
+"peak_error_deg": 0.1841131228604817
+},
+"heavy | mode 10 | wait 50 ms | pause 30 ms | raising": {
+"code": 0,
+"end_error_deg": 0.00596429989473732,
+"peak_error_deg": 0.3795506039859
+},
+"heavy | mode 10 | wait 50 ms | pause 45 ms | raising": {
+"code": 0,
+"end_error_deg": 0.014273688412377953,
+"peak_error_deg": 0.5926401246623447
+},
+"heavy | mode 10 | wait 50 ms | silent for good | lowering": {
+"error": null,
+"out_rad": 0.07242801161410228,
+"forward_rad": 0.0,
+"back_rad": 0.6702850049919868,
+"end_speed": 0.0005143694444088057,
+"i_peak_a": 37.175385165424935,
+"code": 0
+},
+"heavy | mode 10 | wait 50 ms | pause 20 ms | lowering": {
+"code": 0,
+"end_error_deg": 0.002582156072037903,
+"peak_error_deg": 0.19766896638417125
+},
+"heavy | mode 10 | wait 50 ms | pause 30 ms | lowering": {
+"code": 0,
+"end_error_deg": 0.007122835525296242,
+"peak_error_deg": 0.4036073699187643
+},
+"heavy | mode 10 | wait 50 ms | pause 45 ms | lowering": {
+"code": 0,
+"end_error_deg": 0.014170609577870884,
+"peak_error_deg": 0.6199032232453063
+},
+"heavy | mode 0 | wait 20 ms | silent for good | holding": {
+"error": null,
+"out_rad": 9.379341435604488,
+"forward_rad": 6.0667289980010416e-05,
+"back_rad": 9.379605556506645,
+"end_speed": 31.941609199567985,
+"i_peak_a": 15.963706665977359,
+"code": 0
+},
+"heavy | mode 0 | wait 20 ms | silent for good | raising": {
+"error": null,
+"out_rad": 5.607480413286876,
+"forward_rad": 0.4692814028150416,
+"back_rad": 6.012841383944093,
+"end_speed": 27.128864236138725,
+"i_peak_a": 29.980722614699708,
+"code": 0
+},
+"heavy | mode 0 | wait 20 ms | silent for good | lowering": {
+"error": null,
+"out_rad": 12.036467714251739,
+"forward_rad": 0.0,
+"back_rad": 12.634324707629624,
+"end_speed": 32.48789387247689,
+"i_peak_a": 24.655149305878556,
+"code": 0
+},
+"heavy | mode 0 | wait 50 ms | silent for good | holding": {
+"error": null,
+"out_rad": 8.128621171342367,
+"forward_rad": 0.00010676251581602124,
+"back_rad": 8.128885292244524,
+"end_speed": 30.386569093074165,
+"i_peak_a": 16.068687515137462,
+"code": 0
+},
+"heavy | mode 0 | wait 50 ms | silent for good | raising": {
+"error": null,
+"out_rad": 4.834961112956858,
+"forward_rad": 0.6027144559139784,
+"back_rad": 5.240322083614076,
+"end_speed": 25.759972567295307,
+"i_peak_a": 29.980722614699708,
+"code": 0
+},
+"heavy | mode 0 | wait 50 ms | silent for good | lowering": {
+"error": null,
+"out_rad": 10.49998452312322,
+"forward_rad": 0.0,
+"back_rad": 11.097841516501106,
+"end_speed": 32.39058016435826,
+"i_peak_a": 26.048872836832366,
+"code": 0
+},
+"heavy | mode 15 | wait 20 ms | silent for good | holding": {
+"error": null,
+"out_rad": 0.2610895506367837,
+"forward_rad": 6.141260767880989e-05,
+"back_rad": 0.26135367153894207,
+"end_speed": 0.46167047692016866,
+"i_peak_a": 15.963706665977359,
+"code": 0
+},
+"heavy | mode 15 | wait 20 ms | silent for good | raising": {
+"error": null,
+"out_rad": 0.0,
+"forward_rad": 0.25782503815685365,
+"back_rad": 0.04039610201763405,
+"end_speed": 0.46200651622816746,
+"i_peak_a": 112.21962332692212,
+"code": 0
+},
+"heavy | mode 15 | wait 20 ms | silent for good | lowering": {
+"error": null,
+"out_rad": 0.0,
+"forward_rad": 0.0,
+"back_rad": 0.4888507719906881,
+"end_speed": 0.4618730819584932,
+"i_peak_a": 114.89499243126843,
+"code": 0
+},
+"heavy | mode 15 | wait 50 ms | silent for good | holding": {
+"error": null,
+"out_rad": 0.24260172111400108,
+"forward_rad": 0.00010676251581602124,
+"back_rad": 0.2428658420161595,
+"end_speed": 0.461677931069267,
+"i_peak_a": 16.068687515137462,
+"code": 0
+},
+"heavy | mode 15 | wait 50 ms | silent for good | raising": {
+"error": null,
+"out_rad": 0.0,
+"forward_rad": 0.4676166484200427,
+"back_rad": 0.0,
+"end_speed": 0.4619388027639125,
+"i_peak_a": 97.63724087096435,
+"code": 0
+},
+"heavy | mode 15 | wait 50 ms | silent for good | lowering": {
+"error": null,
+"out_rad": 0.08208359256872644,
+"forward_rad": 0.0,
+"back_rad": 0.679940585946611,
+"end_speed": 0.4618184442402088,
+"i_peak_a": 101.35852054801204,
+"code": 0
+},
+"arm | mode 10 | wait 20 ms | silent for good | holding": {
+"error": null,
+"out_rad": 0.019358618252987736,
+"forward_rad": 1.644096316585214e-06,
+"back_rad": 0.019543629506730636,
+"end_speed": 5.394554100535363e-05,
+"i_peak_a": 4.088862658527618,
+"code": 0
+},
+"arm | mode 10 | wait 20 ms | pause 20 ms | holding": {
+"code": 0,
+"end_error_deg": 1.1344566866435335,
+"peak_error_deg": 1.13476191624511
+},
+"arm | mode 10 | wait 20 ms | pause 30 ms | holding": {
+"code": 0,
+"end_error_deg": 1.1344566866435335,
+"peak_error_deg": 1.13476191624511
+},
+"arm | mode 10 | wait 20 ms | pause 45 ms | holding": {
+"code": 0,
+"end_error_deg": 1.1344566866435335,
+"peak_error_deg": 1.13476191624511
+},
+"arm | mode 10 | wait 20 ms | silent for good | raising": {
+"error": null,
+"out_rad": 0.0,
+"forward_rad": 0.23692952648834825,
+"back_rad": 0.0,
+"end_speed": 3.425876537286529e-05,
+"i_peak_a": 6.091603476628501,
+"code": 0
+},
+"arm | mode 10 | wait 20 ms | pause 20 ms | raising": {
+"code": 0,
+"end_error_deg": 11.468878268651782,
+"peak_error_deg": 12.172973723761514
+},
+"arm | mode 10 | wait 20 ms | pause 30 ms | raising": {
+"code": 0,
+"end_error_deg": 11.468878268651782,
+"peak_error_deg": 12.172973723761514
+},
+"arm | mode 10 | wait 20 ms | pause 45 ms | raising": {
+"code": 0,
+"end_error_deg": 11.468878268651782,
+"peak_error_deg": 12.172973723761514
+},
+"arm | mode 10 | wait 20 ms | silent for good | lowering": {
+"error": null,
+"out_rad": 0.0,
+"forward_rad": 0.0,
+"back_rad": 0.27270304353468844,
+"end_speed": 0.0008360428221852636,
+"i_peak_a": 12.83907826752388,
+"code": 0
+},
+"arm | mode 10 | wait 20 ms | pause 20 ms | lowering": {
+"code": 0,
+"end_error_deg": 7.786872446139531,
+"peak_error_deg": 8.211835057291404
+},
+"arm | mode 10 | wait 20 ms | pause 30 ms | lowering": {
+"code": 0,
+"end_error_deg": 7.786872446139531,
+"peak_error_deg": 8.211835057291404
+},
+"arm | mode 10 | wait 20 ms | pause 45 ms | lowering": {
+"code": 0,
+"end_error_deg": 7.786872446139531,
+"peak_error_deg": 8.211835057291404
+},
+"arm | mode 10 | wait 50 ms | silent for good | holding": {
+"error": null,
+"out_rad": 0.019417182159300123,
+"forward_rad": 2.5082144657628813e-06,
+"back_rad": 0.019602193413043024,
+"end_speed": 0.0006023123658906248,
+"i_peak_a": 4.089065168169896,
+"code": 0
+},
+"arm | mode 10 | wait 50 ms | pause 20 ms | holding": {
+"code": 0,
+"end_error_deg": 0.0,
+"peak_error_deg": 0.0
+},
+"arm | mode 10 | wait 50 ms | pause 30 ms | holding": {
+"code": 0,
+"end_error_deg": 0.0,
+"peak_error_deg": 0.0
+},
+"arm | mode 10 | wait 50 ms | pause 45 ms | holding": {
+"code": 0,
+"end_error_deg": 0.0,
+"peak_error_deg": 0.0
+},
+"arm | mode 10 | wait 50 ms | silent for good | raising": {
+"error": null,
+"out_rad": 0.0,
+"forward_rad": 0.36916715069870737,
+"back_rad": 0.0,
+"end_speed": 1.5923581800987595e-05,
+"i_peak_a": 6.091603476628501,
+"code": 0
+},
+"arm | mode 10 | wait 50 ms | pause 20 ms | raising": {
+"code": 0,
+"end_error_deg": 0.0018148503313355118,
+"peak_error_deg": 0.09234692125524828
+},
+"arm | mode 10 | wait 50 ms | pause 30 ms | raising": {
+"code": 0,
+"end_error_deg": 0.0015220448033864318,
+"peak_error_deg": 0.21906148069255404
+},
+"arm | mode 10 | wait 50 ms | pause 45 ms | raising": {
+"code": 0,
+"end_error_deg": 0.003243902577545537,
+"peak_error_deg": 0.6831188725105959
+},
+"arm | mode 10 | wait 50 ms | silent for good | lowering": {
+"error": null,
+"out_rad": 0.009491463326263605,
+"forward_rad": 0.0,
+"back_rad": 0.40406118406986635,
+"end_speed": 0.0006792518428244024,
+"i_peak_a": 12.530509201734729,
+"code": 0
+},
+"arm | mode 10 | wait 50 ms | pause 20 ms | lowering": {
+"code": 0,
+"end_error_deg": 0.0005237096181610078,
+"peak_error_deg": 0.09356060224402098
+},
+"arm | mode 10 | wait 50 ms | pause 30 ms | lowering": {
+"code": 0,
+"end_error_deg": 0.0002824653898947679,
+"peak_error_deg": 0.2231928462030544
+},
+"arm | mode 10 | wait 50 ms | pause 45 ms | lowering": {
+"code": 0,
+"end_error_deg": 0.00230534230042788,
+"peak_error_deg": 0.6483364592077236
+},
+"arm | mode 0 | wait 20 ms | silent for good | holding": {
+"error": null,
+"out_rad": 6.754073906930319,
+"forward_rad": 1.6368805256967989e-06,
+"back_rad": 6.754258918184062,
+"end_speed": 23.212031257852125,
+"i_peak_a": 4.088862658527618,
+"code": 0
+},
+"arm | mode 0 | wait 20 ms | silent for good | raising": {
+"error": null,
+"out_rad": 4.22087577454806,
+"forward_rad": 0.3095427973299118,
+"back_rad": 4.547853443214883,
+"end_speed": 19.68118185141548,
+"i_peak_a": 6.091603476628501,
+"code": 0
+},
+"arm | mode 0 | wait 20 ms | silent for good | lowering": {
+"error": null,
+"out_rad": 9.194164862878884,
+"forward_rad": 0.0,
+"back_rad": 9.588734583622486,
+"end_speed": 27.934300196875704,
+"i_peak_a": 3.779840770553916,
+"code": 0
+},
+"arm | mode 0 | wait 50 ms | silent for good | holding": {
+"error": null,
+"out_rad": 6.0751275225995975,
+"forward_rad": 2.498099477091578e-06,
+"back_rad": 6.0753125338533405,
+"end_speed": 22.013551150038992,
+"i_peak_a": 4.089065168169896,
+"code": 0
+},
+"arm | mode 0 | wait 50 ms | silent for good | raising": {
+"error": null,
+"out_rad": 3.613112891992693,
+"forward_rad": 0.4306979160864948,
+"back_rad": 3.9400905606595167,
+"end_speed": 18.66825439777147,
+"i_peak_a": 6.091603476628501,
+"code": 0
+},
+"arm | mode 0 | wait 50 ms | silent for good | lowering": {
+"error": null,
+"out_rad": 8.388104627527161,
+"forward_rad": 0.0,
+"back_rad": 8.782674348270763,
+"end_speed": 26.507393699851026,
+"i_peak_a": 3.9792175908801406,
+"code": 0
+},
+"arm | mode 15 | wait 20 ms | silent for good | holding": {
+"error": null,
+"out_rad": 0.2757214675084331,
+"forward_rad": 1.6447877454438264e-06,
+"back_rad": 0.275906478762176,
+"end_speed": 0.4846395131328157,
+"i_peak_a": 4.088862658527618,
+"code": 0
+},
+"arm | mode 15 | wait 20 ms | silent for good | raising": {
+"error": null,
+"out_rad": 0.0,
+"forward_rad": 0.14861203671363882,
+"back_rad": 0.12233333043458672,
+"end_speed": 0.4847089888927233,
+"i_peak_a": 21.741130581054186,
+"code": 0
+},
+"arm | mode 15 | wait 20 ms | silent for good | lowering": {
+"error": null,
+"out_rad": 0.03837950713596172,
+"forward_rad": 0.0,
+"back_rad": 0.43294922787956447,
+"end_speed": 0.4846661016342707,
+"i_peak_a": 22.52710996603184,
+"code": 0
+},
+"arm | mode 15 | wait 50 ms | silent for good | holding": {
+"error": null,
+"out_rad": 0.26118452211577536,
+"forward_rad": 2.509121749108556e-06,
+"back_rad": 0.26136953336951824,
+"end_speed": 0.4846422244377934,
+"i_peak_a": 4.089065168169896,
+"code": 0
+},
+"arm | mode 15 | wait 50 ms | silent for good | raising": {
+"error": null,
+"out_rad": 0.0,
+"forward_rad": 0.2876565896445304,
+"back_rad": 0.0,
+"end_speed": 0.48470748102099803,
+"i_peak_a": 21.1932507965238,
+"code": 0
+},
+"arm | mode 15 | wait 50 ms | silent for good | lowering": {
+"error": null,
+"out_rad": 0.16067126560851264,
+"forward_rad": 0.0,
+"back_rad": 0.5552409863521154,
+"end_speed": 0.48466304417832784,
+"i_peak_a": 22.11877763949214,
+"code": 0
+}
+},
+"encoder": {
+"heavy | holding | encoder slipped half a turn": {
+"out_rad": 0.19710560850233966,
+"back_rad": 0.19713551502343213,
+"forward_rad": 1.0067501572841309e-05,
+"end_speed": 2.7671402551773175e-14,
+"trip_s": 0.019000000000000017,
+"why": [
+"drive reports a fault"
+],
+"code": 50,
+"i_peak_a": 69.01713602003757,
+"vbus_max": 37.83799543927438,
+"runs": 4,
+"tripped": 4,
+"still_moving": 2.7671402551773175e-14,
+"hot_s": null
+},
+"heavy | holding | encoder frozen": {
+"out_rad": 0.0,
+"back_rad": 0.0,
+"forward_rad": 0.0005157293242668282,
+"end_speed": 0.0011244499104019427,
+"trip_s": null,
+"why": [],
+"code": 0,
+"i_peak_a": 17.46875660775996,
+"vbus_max": 37.79149219350605,
+"runs": 4,
+"tripped": 0,
+"still_moving": 0.0011244499104019427,
+"hot_s": null
+},
+"heavy | holding | encoder dead, flagged": {
+"out_rad": 0.019723237754657924,
+"back_rad": 0.019753536680478204,
+"forward_rad": 0.00039159989922221694,
+"end_speed": 1.9642553568300704e-08,
+"trip_s": 0.268,
+"why": [
+"drive reports a fault"
+],
+"code": 43,
+"i_peak_a": 17.464311150633378,
+"vbus_max": 37.814297982922916,
+"runs": 4,
+"tripped": 4,
+"still_moving": 1.9642553568300704e-08,
+"hot_s": null
+},
+"heavy | holding | frozen processor": {
+"out_rad": 0.004152627382477889,
+"back_rad": 0.0041831341165571995,
+"forward_rad": 0.00019770546913290554,
+"end_speed": 2.767131477157574e-14,
+"trip_s": 0.009000000000000008,
+"why": [
+"no reply"
+],
+"code": 0,
+"i_peak_a": 17.388843521129655,
+"vbus_max": 37.80568849179565,
+"runs": 4,
+"tripped": 4,
+"still_moving": 2.767131477157574e-14,
+"hot_s": null
+},
+"heavy | raising | encoder slipped half a turn": {
+"out_rad": 0.0,
+"back_rad": 0.0123906918209312,
+"forward_rad": 0.17652963016453782,
+"end_speed": 2.771345001382183e-14,
+"trip_s": 0.011999999999999983,
+"why": [
+"drive reports a fault"
+],
+"code": 50,
+"i_peak_a": 94.58424865948886,
+"vbus_max": 38.89349459976225,
+"runs": 3,
+"tripped": 3,
+"still_moving": 2.771345001382183e-14,
+"hot_s": null
+},
+"heavy | raising | encoder frozen": {
+"out_rad": 0.0,
+"back_rad": 0.031058882501487174,
+"forward_rad": 0.15024316471905874,
+"end_speed": 0.13097051602948864,
+"trip_s": 0.026999999999999996,
+"why": [
+"drive reports a fault",
+"position"
+],
+"code": 49,
+"i_peak_a": 162.1007166795931,
+"vbus_max": 37.977659831812566,
+"runs": 3,
+"tripped": 2,
+"still_moving": 0.13097051602948864,
+"hot_s": null
+},
+"heavy | raising | encoder dead, flagged": {
+"out_rad": 0.06360583146250931,
+"back_rad": 0.0,
+"forward_rad": 0.46628627314578386,
+"end_speed": 2.9204358257965716e-14,
+"trip_s": 0.10200000000000004,
+"why": [
+"drive reports a fault",
+"position",
+"too fast for the command"
+],
+"code": 49,
+"i_peak_a": 79.23846881932108,
+"vbus_max": 38.07590074299393,
+"runs": 3,
+"tripped": 3,
+"still_moving": 2.9204358257965716e-14,
+"hot_s": null
+},
+"heavy | raising | frozen processor": {
+"out_rad": 0.0,
+"back_rad": 0.02734818159898511,
+"forward_rad": 0.07938736319227863,
+"end_speed": 2.771356610353332e-14,
+"trip_s": 0.009999999999999981,
+"why": [
+"no reply"
+],
+"code": 0,
+"i_peak_a": 264.09731215580854,
+"vbus_max": 39.72270497852674,
+"runs": 6,
+"tripped": 6,
+"still_moving": 2.771356610353332e-14,
+"hot_s": null
+},
+"heavy | lowering | encoder slipped half a turn": {
+"out_rad": 0.34196298975592665,
+"back_rad": 0.7885186043491046,
+"forward_rad": 0.0,
+"end_speed": 1.6914892412637599e-10,
+"trip_s": 0.030999999999999972,
+"why": [
+"drive reports a fault",
+"position"
+],
+"code": 50,
+"i_peak_a": 132.1722169367639,
+"vbus_max": 37.9934412944865,
+"runs": 6,
+"tripped": 6,
+"still_moving": 1.6914892412637599e-10,
+"hot_s": null
+},
+"heavy | lowering | encoder frozen": {
+"out_rad": 0.16306022358353744,
+"back_rad": 0.3858653135242434,
+"forward_rad": 0.0,
+"end_speed": 2.7713429889979542e-14,
+"trip_s": 0.062,
+"why": [
+"drive reports a fault",
+"too fast for the command"
+],
+"code": 49,
+"i_peak_a": 134.24242623574057,
+"vbus_max": 38.34971701409084,
+"runs": 6,
+"tripped": 6,
+"still_moving": 2.7713429889979542e-14,
+"hot_s": null
+},
+"heavy | lowering | encoder dead, flagged": {
+"out_rad": 0.3317103086091582,
+"back_rad": 1.101518706228477,
+"forward_rad": 0.0,
+"end_speed": 2.4697176213386195e-12,
+"trip_s": 0.08699999999999997,
+"why": [
+"too fast for the command"
+],
+"code": 50,
+"i_peak_a": 82.7556211399691,
+"vbus_max": 38.00404236456889,
+"runs": 6,
+"tripped": 6,
+"still_moving": 2.4697176213386195e-12,
+"hot_s": null
+},
+"heavy | lowering | frozen processor": {
+"out_rad": 0.0058288491086193606,
+"back_rad": 0.11201479858058555,
+"forward_rad": 0.017028730579248363,
+"end_speed": 2.7713540824995347e-14,
+"trip_s": 0.008799999999999975,
+"why": [
+"no reply"
+],
+"code": 0,
+"i_peak_a": 241.21335989546048,
+"vbus_max": 39.5844711683819,
+"runs": 12,
+"tripped": 12,
+"still_moving": 2.7713540824995347e-14,
+"hot_s": null
+},
+"arm | holding | encoder slipped half a turn": {
+"out_rad": 0.01655867524621732,
+"back_rad": 0.01665705251972538,
+"forward_rad": 0.0,
+"end_speed": 2.7326716345070728e-14,
+"trip_s": 0.0020000000000000018,
+"why": [
+"drive reports a fault"
+],
+"code": 50,
+"i_peak_a": 4.533736538776013,
+"vbus_max": 37.80427565111123,
+"runs": 4,
+"tripped": 4,
+"still_moving": 2.7326716345070728e-14,
+"hot_s": null
+},
+"arm | holding | encoder frozen": {
+"out_rad": 0.0,
+"back_rad": 4.30932421204705e-06,
+"forward_rad": 0.00018145243335895844,
+"end_speed": 0.0002056061451946587,
+"trip_s": null,
+"why": [],
+"code": 0,
+"i_peak_a": 4.540322769780865,
+"vbus_max": 37.79645391761702,
+"runs": 4,
+"tripped": 0,
+"still_moving": 0.0002056061451946587,
+"hot_s": null
+},
+"arm | holding | encoder dead, flagged": {
+"out_rad": 0.016513015378779566,
+"back_rad": 0.016643265675174837,
+"forward_rad": 0.0001574026588006816,
+"end_speed": 2.0512723314869043e-13,
+"trip_s": 0.20199999999999999,
+"why": [
+"drive reports a fault"
+],
+"code": 43,
+"i_peak_a": 4.539868695659702,
+"vbus_max": 37.81565791242274,
+"runs": 4,
+"tripped": 4,
+"still_moving": 2.0512723314869043e-13,
+"hot_s": null
+},
+"arm | holding | frozen processor": {
+"out_rad": 0.0017317702164345306,
+"back_rad": 0.0018434464890975943,
+"forward_rad": 0.0001479743806272766,
+"end_speed": 2.62854711812888e-14,
+"trip_s": 0.009000000000000008,
+"why": [
+"no reply"
+],
+"code": 0,
+"i_peak_a": 4.482161003530324,
+"vbus_max": 37.805486126939044,
+"runs": 4,
+"tripped": 4,
+"still_moving": 2.62854711812888e-14,
+"hot_s": null
+},
+"arm | raising | encoder slipped half a turn": {
+"out_rad": 0.0,
+"back_rad": 0.0,
+"forward_rad": 0.13419959575377632,
+"end_speed": 2.662676613240752e-14,
+"trip_s": 0.0020000000000000018,
+"why": [
+"drive reports a fault"
+],
+"code": 50,
+"i_peak_a": 9.286693165927892,
+"vbus_max": 37.83107227897397,
+"runs": 3,
+"tripped": 3,
+"still_moving": 2.662676613240752e-14,
+"hot_s": null
+},
+"arm | raising | encoder frozen": {
+"out_rad": 0.0,
+"back_rad": 0.0,
+"forward_rad": 0.13908420084534467,
+"end_speed": 0.010745616324466009,
+"trip_s": 0.009000000000000008,
+"why": [
+"drive reports a fault"
+],
+"code": 50,
+"i_peak_a": 24.962140644013076,
+"vbus_max": 38.248560547576815,
+"runs": 3,
+"tripped": 2,
+"still_moving": 0.010745616324466009,
+"hot_s": null
+},
+"arm | raising | encoder dead, flagged": {
+"out_rad": 0.02478242793116292,
+"back_rad": 0.0,
+"forward_rad": 0.32477442453660543,
+"end_speed": 2.7254887787717358e-14,
+"trip_s": 0.08600000000000002,
+"why": [
+"drive reports a fault"
+],
+"code": 49,
+"i_peak_a": 20.45387299443076,
+"vbus_max": 38.10162547286091,
+"runs": 3,
+"tripped": 3,
+"still_moving": 2.7254887787717358e-14,
+"hot_s": null
+},
+"arm | raising | frozen processor": {
+"out_rad": 0.0,
+"back_rad": 0.1037558573524987,
+"forward_rad": 0.039918059067015066,
+"end_speed": 2.6743505741249507e-14,
+"trip_s": 0.009550000000000003,
+"why": [
+"no reply"
+],
+"code": 0,
+"i_peak_a": 42.88781862171903,
+"vbus_max": 38.57603135193278,
+"runs": 6,
+"tripped": 6,
+"still_moving": 2.6743505741249507e-14,
+"hot_s": null
+},
+"arm | lowering | encoder slipped half a turn": {
+"out_rad": 0.10804196844368175,
+"back_rad": 0.36008618937534503,
+"forward_rad": 0.0,
+"end_speed": 2.7083560845235183e-14,
+"trip_s": 0.0020000000000000018,
+"why": [
+"drive reports a fault"
+],
+"code": 50,
+"i_peak_a": 8.086980771998174,
+"vbus_max": 37.855597185350355,
+"runs": 6,
+"tripped": 6,
+"still_moving": 2.7083560845235183e-14,
+"hot_s": null
+},
+"arm | lowering | encoder frozen": {
+"out_rad": 0.1889328172984408,
+"back_rad": 0.36690949207285345,
+"forward_rad": 0.0,
+"end_speed": 2.684204704847483e-14,
+"trip_s": 0.05199999999999999,
+"why": [
+"drive reports a fault",
+"too fast for the command"
+],
+"code": 50,
+"i_peak_a": 19.111749303539312,
+"vbus_max": 38.074360724322,
+"runs": 6,
+"tripped": 6,
+"still_moving": 2.684204704847483e-14,
+"hot_s": null
+},
+"arm | lowering | encoder dead, flagged": {
+"out_rad": 0.2819985897609787,
+"back_rad": 0.8128894959476998,
+"forward_rad": 0.0,
+"end_speed": 2.7535285808669523e-14,
+"trip_s": 0.12900000000000006,
+"why": [
+"drive reports a fault",
+"too fast for the command"
+],
+"code": 50,
+"i_peak_a": 17.464223465835037,
+"vbus_max": 37.99298365695911,
+"runs": 6,
+"tripped": 6,
+"still_moving": 2.7535285808669523e-14,
+"hot_s": null
+},
+"arm | lowering | frozen processor": {
+"out_rad": 0.0021995436056931883,
+"back_rad": 0.06581523687414814,
+"forward_rad": 0.0009460908906477883,
+"end_speed": 2.711345095713221e-14,
+"trip_s": 0.009824999999999973,
+"why": [
+"no reply"
+],
+"code": 0,
+"i_peak_a": 46.867674091705325,
+"vbus_max": 38.204475028055654,
+"runs": 11,
+"tripped": 11,
+"still_moving": 2.711345095713221e-14,
+"hot_s": null
+}
+},
+"brake": {
+"heavy | 28.8 N.m | lowering | encoder slipped half a turn": {
+"out_rad": 0.6425408335184932,
+"back_rad": 1.0873551767832392,
+"end_speed": 9.107669622187917e-10,
+"still_moving": 9.107669622187917e-10,
+"runs": 6
+},
+"heavy | 28.8 N.m | lowering | frozen processor": {
+"out_rad": 0.009041133559187786,
+"back_rad": 0.13223194249588938,
+"end_speed": 1.046254930713788e-12,
+"still_moving": 1.046254930713788e-12,
+"runs": 12
+},
+"arm | 5.3 N.m | lowering | encoder slipped half a turn": {
+"out_rad": 0.2254765929270265,
+"back_rad": 0.522371087227961,
+"end_speed": 1.8003225934157869e-13,
+"still_moving": 1.8003225934157869e-13,
+"runs": 6
+},
+"arm | 5.3 N.m | lowering | frozen processor": {
+"out_rad": 0.005406349781845288,
+"back_rad": 0.07094405078011168,
+"end_speed": 8.291867314597738e-14,
+"still_moving": 8.291867314597738e-14,
+"runs": 11
+}
+},
+"coast": {
+"heavy | 50 turns/s2 | raising": {
+"on_deg": 71.2755278868947,
+"beyond_deg": 36.444878030378234,
+"hand_deg": 69.32408540811169,
+"i_peak_a": 29.980722614699708,
+"code": 0
+},
+"heavy | 50 turns/s2 | lowering": {
+"on_deg": 75.83107121425726,
+"beyond_deg": 41.576388741323676,
+"hand_deg": 68.28043380166642,
+"i_peak_a": 26.283140783639023,
+"code": 0
+},
+"heavy | 223 turns/s2 | raising": {
+"on_deg": 34.61352899697382,
+"beyond_deg": 0.0,
+"hand_deg": 29.615906276911478,
+"i_peak_a": 29.980722614699708,
+"code": 0
+},
+"heavy | 223 turns/s2 | lowering": {
+"on_deg": 38.40450185694616,
+"beyond_deg": 4.14981938401257,
+"hand_deg": 29.25957967295601,
+"i_peak_a": 37.175385165424935,
+"code": 0
+},
+"arm | 50 turns/s2 | raising": {
+"on_deg": 37.30565045808312,
+"beyond_deg": 14.28233951353561,
+"hand_deg": 43.51574687719868,
+"i_peak_a": 6.091603476628501,
+"code": 0
+},
+"arm | 50 turns/s2 | lowering": {
+"on_deg": 40.6900384106406,
+"beyond_deg": 18.08285868837667,
+"hand_deg": 42.84247916547485,
+"i_peak_a": 6.126936723165808,
+"code": 0
+},
+"arm | 223 turns/s2 | raising": {
+"on_deg": 21.151719669905972,
+"beyond_deg": 0.0,
+"hand_deg": 20.476162988330312,
+"i_peak_a": 6.091603476628501,
+"code": 0
+},
+"arm | 223 turns/s2 | lowering": {
+"on_deg": 23.151000512262033,
+"beyond_deg": 0.5438207899981065,
+"hand_deg": 20.226262673319965,
+"i_peak_a": 12.530509201734729,
+"code": 0
+}
+},
+"deadclamp": {
+"heavy | lowering at 50%": {
+"vbus_max": 43.75710896299766,
+"out_rad": 0.0,
+"back_rad": 0.5323875968134635,
+"end_speed": 2.767143179974365e-14,
+"trip_s": 0.0050000000000000044,
+"why": [
+"bus voltage"
+],
+"code": 0,
+"i_peak_a": 16.916688575313184
+},
+"heavy | lowering at 70%": {
+"vbus_max": 44.80785642663833,
+"out_rad": 0.1451960557666141,
+"back_rad": 0.377054946844098,
+"end_speed": 2.7671400626238022e-14,
+"trip_s": 0.0030000000000000027,
+"why": [
+"bus voltage"
+],
+"code": 0,
+"i_peak_a": 30.077905156430795
+},
+"arm | lowering at 50%": {
+"vbus_max": 43.696294474660775,
+"out_rad": 0.0019951439279235483,
+"back_rad": 0.39656486455168927,
+"end_speed": 2.691568971235169e-14,
+"trip_s": 0.01100000000000001,
+"why": [
+"bus voltage"
+],
+"code": 0,
+"i_peak_a": 4.076315860033835
+},
+"arm | lowering at 70%": {
+"vbus_max": 43.597947676574655,
+"out_rad": 0.0927000800396135,
+"back_rad": 0.2225791766583297,
+"end_speed": 2.6646424973543942e-14,
+"trip_s": 0.009000000000000008,
+"why": [
+"bus voltage"
+],
+"code": 49,
+"i_peak_a": 6.661820317455859
+}
+},
+"hotstart": {
+"heavy | asked 60 A": {
+"0.05 s": 58.565235932674184,
+"0.1 s": 45.89666209536425,
+"0.2 s": 46.830369006759184,
+"0.5 s": 57.68903203562479,
+"1 s": 60.08848769807713,
+"2 s": 60.09085860337771
+},
+"arm | asked 20 A": {
+"0.05 s": 18.887471406905746,
+"0.1 s": 16.862129201371275,
+"0.2 s": 15.696753205663201,
+"0.5 s": 17.365475297104876,
+"1 s": 19.997879013056664,
+"2 s": 19.998113083478223
+}
+},
+"brakehard": {
+"heavy | 1.5 ohm | 1 x speed": {
+"vbus_max": 44.57925979,
+"vbus_settled": 44.56957533894246,
+"iq_a": -59.217252906267866,
+"id_a": 14.085062399328029,
+"code": 0,
+"clamp_share_ohm": 3.1316739706112493
+},
+"heavy | 1.5 ohm | 1.5 x speed": {
+"vbus_max": 46.15303487,
+"vbus_settled": 39.747081289629406,
+"iq_a": 0.0,
+"id_a": 0.0,
+"code": 34,
+"clamp_share_ohm": 3.1316739706112493
+},
+"heavy | 1 ohm | 1 x speed": {
+"vbus_max": 40.86984343,
+"vbus_settled": 40.36245257741772,
+"iq_a": -59.19698045270609,
+"id_a": 14.07028572976856,
+"code": 0,
+"clamp_share_ohm": 2.087782647074166
+},
+"heavy | 1 ohm | 1.5 x speed": {
+"vbus_max": 46.00483966,
+"vbus_settled": 45.97430970061612,
+"iq_a": -58.48044924277459,
+"id_a": 21.99802715756283,
+"code": 0,
+"clamp_share_ohm": 2.087782647074166
+}
+},
+"rise": {
+"heavy | frozen at 25% of the lift": {
+"out_rad": 0.0,
+"back_rad": 0.031058882501487174,
+"forward_rad": 0.044743585951195174,
+"end_speed": 2.7671463196215757e-14,
+"still_moving": 2.7671463196215757e-14,
+"trip_s": 0.026999999999999996,
+"tripped": 1,
+"runs": 1,
+"why": [
+"position"
+],
+"code": 49,
+"i_peak_a": 77.2709599350006
+},
+"heavy | frozen at 50% of the lift": {
+"out_rad": 0.0,
+"back_rad": 0.0,
+"forward_rad": 0.15024316471905874,
+"end_speed": 2.7713445056214668e-14,
+"still_moving": 2.7713445056214668e-14,
+"trip_s": 0.02200000000000002,
+"tripped": 1,
+"runs": 1,
+"why": [
+"drive reports a fault"
+],
+"code": 49,
+"i_peak_a": 162.1007166795931
+},
+"heavy | frozen at 75% of the lift": {
+"out_rad": 0.0,
+"back_rad": 0.0,
+"forward_rad": 0.0759010720875134,
+"end_speed": 0.13097051602948864,
+"still_moving": 0.13097051602948864,
+"trip_s": null,
+"tripped": 0,
+"runs": 1,
+"why": [],
+"code": 0,
+"i_peak_a": 101.40082687620261
+},
+"heavy | frozen at 85% of the lift": {
+"out_rad": 0.0,
+"back_rad": 0.10611981278784965,
+"forward_rad": 0.03267370771368927,
+"end_speed": 2.7713559067092433e-14,
+"still_moving": 2.7713559067092433e-14,
+"trip_s": 0.034999999999999976,
+"tripped": 1,
+"runs": 1,
+"why": [
+"too fast for the command"
+],
+"code": 0,
+"i_peak_a": 48.235756824169016
+},
+"arm | frozen at 25% of the lift": {
+"out_rad": 0.0,
+"back_rad": 0.0,
+"forward_rad": 0.028368534069741484,
+"end_speed": 2.622285849090215e-14,
+"still_moving": 2.622285849090215e-14,
+"trip_s": 0.009000000000000008,
+"tripped": 1,
+"runs": 1,
+"why": [
+"drive reports a fault"
+],
+"code": 50,
+"i_peak_a": 20.554844813827312
+},
+"arm | frozen at 50% of the lift": {
+"out_rad": 0.0,
+"back_rad": 0.0,
+"forward_rad": 0.13908420084534467,
+"end_speed": 2.663258027195768e-14,
+"still_moving": 2.663258027195768e-14,
+"trip_s": 0.0030000000000000027,
+"tripped": 1,
+"runs": 1,
+"why": [
+"drive reports a fault"
+],
+"code": 50,
+"i_peak_a": 24.962140644013076
+},
+"arm | frozen at 75% of the lift": {
+"out_rad": 0.0,
+"back_rad": 0.0,
+"forward_rad": 0.05628529735759935,
+"end_speed": 0.010745616324466009,
+"still_moving": 0.010745616324466009,
+"trip_s": null,
+"tripped": 0,
+"runs": 1,
+"why": [],
+"code": 0,
+"i_peak_a": 17.515870595769822
+},
+"arm | frozen at 85% of the lift": {
+"out_rad": 0.0,
+"back_rad": 0.14639225185441207,
+"forward_rad": 0.01571979855554706,
+"end_speed": 2.7260043108343748e-14,
+"still_moving": 2.7260043108343748e-14,
+"trip_s": 0.062,
+"tripped": 1,
+"runs": 1,
+"why": [
+"too fast for the command"
+],
+"code": 0,
+"i_peak_a": 6.934443445980205
+}
+},
+"weaken": {
+"heavy | 9 cells | 14:1 | expected | 1 x speed | as delivered": {
+"asked_a": 47.07947846117705,
+"got_a": 46.56224914172149,
+"share": 0.9890136990391243,
+"i_peak_a": 55.39718057555905,
+"torque_nm": 3.751691689240385,
+"code": 0
+},
+"heavy | 9 cells | 14:1 | expected | 1.1 x speed | as delivered": {
+"asked_a": 47.07947846117705,
+"got_a": 46.38816109887822,
+"share": 0.9853159511342314,
+"i_peak_a": 55.214255081022934,
+"torque_nm": 3.740991671913085,
+"code": 0
+},
+"heavy | 9 cells | 14:1 | expected | 1.2 x speed | as delivered": {
+"asked_a": 47.07947846117705,
+"got_a": 42.77397196336522,
+"share": 0.9085481267307951,
+"i_peak_a": 51.21947993913894,
+"torque_nm": 3.466393843064865,
+"code": 0
+},
+"heavy | 9 cells | 14:1 | expected | 1 x speed | field weakening": {
+"asked_a": 47.07947846117705,
+"got_a": 39.85325948492864,
+"share": 0.8465102160762606,
+"i_peak_a": 60.35068886640645,
+"torque_nm": 3.3720004200058185,
+"code": 0
+},
+"heavy | 9 cells | 14:1 | expected | 1.1 x speed | field weakening": {
+"asked_a": 47.07947846117705,
+"got_a": 39.00859092002145,
+"share": 0.8285688838330896,
+"i_peak_a": 60.59268323627589,
+"torque_nm": 3.30937089649531,
+"code": 0
+},
+"heavy | 9 cells | 14:1 | expected | 1.2 x speed | field weakening": {
+"asked_a": 47.07947846117705,
+"got_a": 38.146136322227086,
+"share": 0.8102497642084836,
+"i_peak_a": 61.02392365410701,
+"torque_nm": 3.244796325493089,
+"code": 0
+},
+"heavy | 9 cells | 14:1 | bad day | 1 x speed | as delivered": {
+"asked_a": 56.90849958893487,
+"got_a": 56.22313787781062,
+"share": 0.9879567777032464,
+"i_peak_a": 65.45545015568229,
+"torque_nm": 4.023891559066565,
+"code": 0
+},
+"heavy | 9 cells | 14:1 | bad day | 1.1 x speed | as delivered": {
+"asked_a": 56.90849958893487,
+"got_a": 56.004906373411366,
+"share": 0.9841219989623624,
+"i_peak_a": 65.27184495415733,
+"torque_nm": 4.013178484014697,
+"code": 0
+},
+"heavy | 9 cells | 14:1 | bad day | 1.2 x speed | as delivered": {
+"asked_a": 56.90849958893487,
+"got_a": 55.76131687600073,
+"share": 0.9798416278548802,
+"i_peak_a": 65.12266369020963,
+"torque_nm": 4.001014307821809,
+"code": 0
+},
+"heavy | 9 cells | 14:1 | bad day | 1 x speed | field weakening": {
+"asked_a": 56.90849958893487,
+"got_a": 49.53553409510956,
+"share": 0.8704417521621166,
+"i_peak_a": 68.73459820351894,
+"torque_nm": 3.74047307984167,
+"code": 0
+},
+"heavy | 9 cells | 14:1 | bad day | 1.1 x speed | field weakening": {
+"asked_a": 56.90849958893487,
+"got_a": 48.65246745211405,
+"share": 0.8549244454438911,
+"i_peak_a": 68.95187281166523,
+"torque_nm": 3.6867234345500792,
+"code": 0
+},
+"heavy | 9 cells | 14:1 | bad day | 1.2 x speed | field weakening": {
+"asked_a": 56.90849958893487,
+"got_a": 47.74566956281813,
+"share": 0.8389901316621895,
+"i_peak_a": 69.30765124348447,
+"torque_nm": 3.630774268532213,
+"code": 0
+},
+"heavy | 8 cells | 14:1 | expected | 1 x speed | as delivered": {
+"asked_a": 47.07947846117705,
+"got_a": 46.5181372645422,
+"share": 0.9880767328997124,
+"i_peak_a": 54.255932214439994,
+"torque_nm": 3.7493344862291615,
+"code": 0
+},
+"heavy | 8 cells | 14:1 | expected | 1.1 x speed | as delivered": {
+"asked_a": 47.07947846117705,
+"got_a": 26.569087490703534,
+"share": 0.5643454082146022,
+"i_peak_a": 32.50275815832319,
+"torque_nm": 2.1846207150152606,
+"code": 0
+},
+"heavy | 8 cells | 14:1 | expected | 1.2 x speed | as delivered": {
+"asked_a": 47.07947846117705,
+"got_a": -0.7214366012241388,
+"share": -0.015323801894259598,
+"i_peak_a": 12.277315512834098,
+"torque_nm": -0.05990436405328004,
+"code": 0
+},
+"heavy | 8 cells | 14:1 | expected | 1 x speed | field weakening": {
+"asked_a": 47.07947846117705,
+"got_a": 39.83834842193133,
+"share": 0.8461934950019265,
+"i_peak_a": 60.223468925146555,
+"torque_nm": 3.371290413877885,
+"code": 0
+},
+"heavy | 8 cells | 14:1 | expected | 1.1 x speed | field weakening": {
+"asked_a": 47.07947846117705,
+"got_a": 38.98901445839487,
+"share": 0.8281530665329315,
+"i_peak_a": 60.61477239201042,
+"torque_nm": 3.3083330665745203,
+"code": 0
+},
+"heavy | 8 cells | 14:1 | expected | 1.2 x speed | field weakening": {
+"asked_a": 47.07947846117705,
+"got_a": 27.021728629698433,
+"share": 0.5739598124898782,
+"i_peak_a": 51.42624554825011,
+"torque_nm": 2.3100959329796944,
+"code": 0
+},
+"heavy | 8 cells | 14:1 | bad day | 1 x speed | as delivered": {
+"asked_a": 56.90849958893487,
+"got_a": 56.174808634782195,
+"share": 0.9871075329792154,
+"i_peak_a": 64.39409579674548,
+"torque_nm": 4.021730308341482,
+"code": 0
+},
+"heavy | 8 cells | 14:1 | bad day | 1.1 x speed | as delivered": {
+"asked_a": 56.90849958893487,
+"got_a": 44.44867405087841,
+"share": 0.7810551037532693,
+"i_peak_a": 51.4370749399008,
+"torque_nm": 3.2342806998022304,
+"code": 0
+},
+"heavy | 8 cells | 14:1 | bad day | 1.2 x speed | as delivered": {
+"asked_a": 56.90849958893487,
+"got_a": 25.77018306792036,
+"share": 0.4528353981226917,
+"i_peak_a": 31.49331188093862,
+"torque_nm": 1.9084500977582775,
+"code": 0
+},
+"heavy | 8 cells | 14:1 | bad day | 1 x speed | field weakening": {
+"asked_a": 56.90849958893487,
+"got_a": 49.518244966087934,
+"share": 0.8701379464187476,
+"i_peak_a": 68.37165178458153,
+"torque_nm": 3.7397171198610404,
+"code": 0
+},
+"heavy | 8 cells | 14:1 | bad day | 1.1 x speed | field weakening": {
+"asked_a": 56.90849958893487,
+"got_a": 48.62713368151597,
+"share": 0.8544792787151761,
+"i_peak_a": 68.69005674649304,
+"torque_nm": 3.685421707098116,
+"code": 0
+},
+"heavy | 8 cells | 14:1 | bad day | 1.2 x speed | field weakening": {
+"asked_a": 56.90849958893487,
+"got_a": 40.58549430793451,
+"share": 0.7131710482809116,
+"i_peak_a": 63.11772318916144,
+"torque_nm": 3.1034369928602574,
+"code": 0
+},
+"heavy | 8 cells | 13.5:1 | expected | 1 x speed | as delivered": {
+"asked_a": 48.06599585397535,
+"got_a": 47.55684357577339,
+"share": 0.9894072250214316,
+"i_peak_a": 55.46032875387838,
+"torque_nm": 3.827142021280845,
+"code": 0
+},
+"heavy | 8 cells | 13.5:1 | expected | 1.1 x speed | as delivered": {
+"asked_a": 48.06599585397535,
+"got_a": 37.18660998531948,
+"share": 0.7736573293580044,
+"i_peak_a": 44.130426269248524,
+"torque_nm": 3.0296571716699314,
+"code": 0
+},
+"heavy | 8 cells | 13.5:1 | expected | 1.2 x speed | as delivered": {
+"asked_a": 48.06599585397535,
+"got_a": 10.761012735904503,
+"share": 0.2238799497381994,
+"i_peak_a": 16.41010568881109,
+"torque_nm": 0.8919734158110676,
+"code": 0
+},
+"heavy | 8 cells | 13.5:1 | expected | 1 x speed | field weakening": {
+"asked_a": 48.06599585397535,
+"got_a": 41.111035978936386,
+"share": 0.8553039471777896,
+"i_peak_a": 60.94491035046575,
+"torque_nm": 3.472925590556295,
+"code": 0
+},
+"heavy | 8 cells | 13.5:1 | expected | 1.1 x speed | field weakening": {
+"asked_a": 48.06599585397535,
+"got_a": 40.29618936656739,
+"share": 0.8383512845336096,
+"i_peak_a": 61.46638436162764,
+"torque_nm": 3.4132459190129394,
+"code": 0
+},
+"heavy | 8 cells | 13.5:1 | expected | 1.2 x speed | field weakening": {
+"asked_a": 48.06599585397535,
+"got_a": 34.94638268072338,
+"share": 0.7270500082197527,
+"i_peak_a": 57.76188743116534,
+"torque_nm": 2.9759529673558185,
+"code": 0
+},
+"heavy | 8 cells | 13.5:1 | bad day | 1 x speed | as delivered": {
+"asked_a": 58.21358962658557,
+"got_a": 57.542894924814306,
+"share": 0.9884787262549264,
+"i_peak_a": 65.87096644322119,
+"torque_nm": 4.109951489707402,
+"code": 0
+},
+"heavy | 8 cells | 13.5:1 | bad day | 1.1 x speed | as delivered": {
+"asked_a": 58.21358962658557,
+"got_a": 51.48428725976488,
+"share": 0.8844032396904883,
+"i_peak_a": 59.4004678332813,
+"torque_nm": 3.7122706081703765,
+"code": 0
+},
+"heavy | 8 cells | 13.5:1 | bad day | 1.2 x speed | as delivered": {
+"asked_a": 58.21358962658557,
+"got_a": 33.928289435701764,
+"share": 0.5828242108644516,
+"i_peak_a": 40.05891692058309,
+"torque_nm": 2.496290090350427,
+"code": 0
+},
+"heavy | 8 cells | 13.5:1 | bad day | 1 x speed | field weakening": {
+"asked_a": 58.21358962658557,
+"got_a": 51.11902318089746,
+"share": 0.8781286896891839,
+"i_peak_a": 69.40192284384271,
+"torque_nm": 3.8504350338827593,
+"code": 0
+},
+"heavy | 8 cells | 13.5:1 | bad day | 1.1 x speed | field weakening": {
+"asked_a": 58.21358962658557,
+"got_a": 50.2647907543871,
+"share": 0.8634545829730395,
+"i_peak_a": 69.85742308086984,
+"torque_nm": 3.7994295477062887,
+"code": 0
+},
+"heavy | 8 cells | 13.5:1 | bad day | 1.2 x speed | field weakening": {
+"asked_a": 58.21358962658557,
+"got_a": 45.96504792515349,
+"share": 0.7895930867688961,
+"i_peak_a": 67.21051473088414,
+"torque_nm": 3.497177909140952,
+"code": 0
+}
+},
+"confirm": {
+"heavy | confirmation units": {
+"units": 24,
+"runs": 48,
+"errors": 0,
+"own_faults": 0,
+"false_stops": 0
+},
+"arm | confirmation units": {
+"units": 24,
+"runs": 48,
+"errors": 0,
+"own_faults": 0,
+"false_stops": 0
+}
+}
+}

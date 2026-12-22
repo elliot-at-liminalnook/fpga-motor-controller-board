@@ -1,0 +1,54 @@
+{
+"label": "our simulation; vendor control code executed in moteus rows, project code in Revision E rows",
+"units": 4,
+"rows": [
+{
+"play": "as studied",
+"unit": "conf0",
+"whole_mm": 2.3678855099571,
+"moving_mm": 1.999792533162805
+},
+{
+"play": "as studied",
+"unit": "conf1",
+"whole_mm": 4.064706759383,
+"moving_mm": 3.3147397978072317
+},
+{
+"play": "as studied",
+"unit": "conf2",
+"whole_mm": 2.8781348094230514,
+"moving_mm": 1.8537212073066238
+},
+{
+"play": "as studied",
+"unit": "conf3",
+"whole_mm": 2.0726062661863556,
+"moving_mm": 1.8318067221242904
+},
+{
+"play": "none",
+"unit": "conf0",
+"whole_mm": 0.67947199557288,
+"moving_mm": 0.5912952197483685
+},
+{
+"play": "none",
+"unit": "conf1",
+"whole_mm": 0.731730318150073,
+"moving_mm": 0.6698701540312983
+},
+{
+"play": "none",
+"unit": "conf2",
+"whole_mm": 1.1283124668321243,
+"moving_mm": 0.4663712123549583
+},
+{
+"play": "none",
+"unit": "conf3",
+"whole_mm": 0.966863211805165,
+"moving_mm": 0.7173794936674706
+}
+]
+}

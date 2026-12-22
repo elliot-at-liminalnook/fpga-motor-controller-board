@@ -1,0 +1,31 @@
+"""The strings FALSESTOP.md quotes, worked out from results/*.json. tests/test_falsestop.py checks that each is on the page. SPDX-License-Identifier: MIT"""
+import json
+from independent.commercial.studies.falsestop import rates as Q
+def n(x): return f'{x:,.0f}' if x >= 20 else f'{x:.1f}' if x >= 2 else f'{x:.2f}' if x > 0 else '0'
+def old(x): return json.loads((Q.HERE / 'results/old_arm' / f'{x}.json').read_text())
+
+
+def u8():
+    """The new limit laid over the recordings of a real motor (recorded.py): 1.5 V over its magnet strength, plus a tenth of its electrical speed, 21 pole pairs."""
+    d = Q.load('recorded') if Q.KIT == 'old' else json.loads((Q.HERE / 'results/recorded.json').read_text()); psi = d['set_up']['flux_wb']; return max(x['gap'] / (x['room'] - 150 + Q.CHOSEN[0] / psi + .1 * x['rpm'] * 6.2831853 / 60 * 21) for x in d['rows'])
+def facts():
+    W, S, C, V, K, G, T, N, X = (Q.load(x) for x in 'winding settle currents supply recount glitch windings coverage sensitive'.split()); w = W['ways']; b = lambda v: n(v['per_500_arm_h'] * Q.BRANCH); O = old('winding')['ways']
+    bad = lambda v: f"1 in {v['machines'] / v['bad_machines']:,.0f}" if v['bad_machines'] else f"none of {v['machines']:,}"; rng = lambda v: f"{b(v)} ({n(v['range_95'][0] * Q.BRANCH)} to {n(v['range_95'][1] * Q.BRANCH)})" if v['bad_machines'] else '0'
+    names = [('sheet', 'The data sheet'), ('maker', "The maker's calibration, once"), ('own', 'Own careful set-up test, once'), ('sensor', 'The same, corrected by a temperature sensor'), ('learned', 'The same, then slow learning'), ('maker_learned', "The maker's calibration, then slow learning")]
+    P = T['parts']; c, d = P['confirmation'], P['development']; F = lambda k, z='noticed': (sum(p['faults'][k][z] for p in (c, d)), sum(p['faults'][k]['runs'] for p in (c, d))); of = lambda k, z='noticed': '{} of {}'.format(*F(k, z)); pairs = [y for p in (c, d) for v in p['formula_against_15_khz'].values() for y in v]
+    who = C['who']; m = lambda k, l: (lambda x: f"1 in {who[k]['machines'] / x:,.0f}" if x else 'none')(who[k]['limits'][l]['bad']); q = lambda k: w[f'{k}, volts']['if_the_first_hour_stayed_below']['0.7']; r = lambda k: K['rows'][k]; s = lambda k: X['rows'][k]
+    healthy = sum(p['ways'][k]['asked_for_service'] for p in (c, d) for k in ('2',)), sum(p['ways'][k]['runs'] for p in (c, d) for k in ('2',))
+    return dict(DUTY=f"{W['duty_machines']} arms", OLDLEARN=n(O['learned']['per_500_arm_h'] * Q.BRANCH),
+        WAYS='\n'.join(f"| {t} | {rng(w[k + ', guard'])} | {rng(w[k + ', volts'])} | {b(w[k + ', volts']['if_the_formula_reads_low'])} | {w[k + ', volts']['closest']:.0%} |" for k, t in names), U8=f'{u8():.0%}', MAKERBAD=bad(w['maker, volts']),
+        GATE='\n'.join(f"| {t} | {q(k)['machines_passed']:,} | {q(k)['of_those_stopped_later']} |" for k, t in (('maker', "The maker's calibration"), ('own', 'Own set-up test'), ('learned', 'Own test, then learning'))),
+        ANGLE='\n'.join(f"| {v:g} | {s(f'angle, own, {v}')['degrees_at_the_shaft'][1]:.2f}° | {n(s(f'angle, own, {v}')['per_branch'])}, {n(s(f'angle, own, {v}')['low'])} | {n(s(f'angle, learned, {v}')['per_branch'])}, {n(s(f'angle, learned, {v}')['low'])} |" for v in (.05, .1, .15, .2, .3)),
+        LEFT='\n'.join(f"| {v:.0%} | {n(s(f'left, own, {v}')['per_branch'])}, {n(s(f'left, own, {v}')['low'])} | {n(s(f'left, learned, {v}')['per_branch'])}, {n(s(f'left, learned, {v}')['low'])} |" for v in (.04, .16, .25, .4)),
+        IND='\n'.join(f"| {v:.0%} | {n(s(f'inductance, own, {v}')['per_branch'])}, {n(s(f'inductance, own, {v}')['low'])} | {n(s(f'inductance, learned, {v}')['per_branch'])}, {n(s(f'inductance, learned, {v}')['low'])} |" for v in (.1, .2, .3)),
+        WINDINGS=f"on {len(pairs) // 2} joints for half an hour each. The formula read at most {max(0, max(y - x for _, x, y in pairs)) * 100:.0f} points of the limit too low", LOWADD=f'adds {Q.LOW * 100:.0f} points',
+        DIRECT=f"{sum(p['ways']['old_limit']['stops'] for p in (c, d))} of {sum(p['ways']['old_limit']['runs'] for p in (c, d))} healthy joints stopped within half an hour at GUARD's limit, and {sum(p['ways']['0']['stops'] for p in (c, d))} at the new one",
+        SLIP=f"noticed in {of('slip, learned')} runs with learning, at worst after {max(p['faults']['slip, learned']['longest_s'] or 0 for p in (c, d)):.0f} s", SLOW=f"noticed in {of('slow, fixed')} runs without learning and {of('slow, learned')} with it", HALF=f"noticed in {of('half, fixed')}",
+        EDGE=f"{of('slow, learned', 'asked_for_service')} runs with that fault, but also in {healthy[0]} of {healthy[1]} healthy ones", MISS=f"{max(p['ways']['2']['r_worst_miss'] for p in (c, d)):.0%}",
+        AMPS='\n'.join(f"| {t} | {m(k, '15% of peak')} | {m(k, '20% of peak')} | {m(k, '6 A')} | {m(k, '8 A')} |" for k, t in (('moteus', 'moteus, zeroed once, then up to 50 °C warmer'), ('moteus, twice the typical drift', 'the same, twice the typical drift'), ('moteus, zeroed again when warm', 'moteus, zeroed again when warm (15 °C)'), ('moteus, zeroed again when warm, twice the typical drift', 'the same, twice the typical drift'), ('Revision E', 'Revision E'))), HAND=f"{who['moteus']['sum_by_hand_a'][0]:.1f} A on the shoulder and {who['moteus']['sum_by_hand_a'][1]:.1f} A on the elbow",
+        CLAMP=f"0 of {V['kinds'][Q.SUPPLY[4]]['machines']} arms, highest +{V['kinds'][Q.SUPPLY[4]]['highest_v']:.1f} V", GLITCH=f"1 bad reading in {1 / G['largest_chance_for_0632_per_branch']['revision_e'] / 1e9:,.0f} billion", GTAB='\n'.join(f"| {t} | {n(next(r for r in G['rows'] if r['chance_per_reading'] == p)['revision_e_per_joint_500h'])} | 0 |" for p, t in ((1e-12, '1 in a trillion'), (1e-9, '1 in a billion'), (1e-7, '1 in 10 million'))),
+        COVER=f"{N['cases']['few']['shared_duty_and_warmth_first']:.0%} and {N['cases']['many']['shared_duty_and_warmth_first']:.0%}", COVEROLD=f"{N['cases']['few']['machines_as_if_independent']:.0%} and {N['cases']['many']['machines_as_if_independent']:.0%}", R1=f"{r('arm_loss.01_age1')['drops']} in 200", R0=f"{r('arm_loss.01_age0')['drops']} in 200", HOURS=f"{S['clean_hours_needed_if_all_alike']['0.632']['joint_hours']:,.0f}", BURST=f"{G['share_of_bursts_that_reach_ten_readings']['10']:.0%}")
+if __name__ == '__main__': [print(f'## {k}\n{v}') for k, v in facts().items()]

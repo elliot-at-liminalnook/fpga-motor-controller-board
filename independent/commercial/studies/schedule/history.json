@@ -1,0 +1,199 @@
+{
+ "label": "counted by us from public commit history",
+ "gaps": [
+  {
+   "line": "moteus",
+   "frm": "r1",
+   "to": "r2",
+   "days": 47
+  },
+  {
+   "line": "moteus",
+   "frm": "r2",
+   "to": "r3",
+   "days": 59
+  },
+  {
+   "line": "moteus",
+   "frm": "r3",
+   "to": "r4",
+   "days": 227
+  },
+  {
+   "line": "moteus",
+   "frm": "r4",
+   "to": "r4.1",
+   "days": 35
+  },
+  {
+   "line": "moteus",
+   "frm": "r4.1",
+   "to": "r4.2",
+   "days": 39
+  },
+  {
+   "line": "moteus",
+   "frm": "r4.2",
+   "to": "r4.3",
+   "days": 74
+  },
+  {
+   "line": "moteus",
+   "frm": "r4.3",
+   "to": "r4.4",
+   "days": 45
+  },
+  {
+   "line": "moteus",
+   "frm": "r4.4",
+   "to": "r4.5",
+   "days": 161
+  },
+  {
+   "line": "moteus",
+   "frm": "r4.5",
+   "to": "r4.5b",
+   "days": 216
+  },
+  {
+   "line": "odrivehw",
+   "frm": "v3.1",
+   "to": "v3.2",
+   "days": 77
+  },
+  {
+   "line": "odrivehw",
+   "frm": "v3.2",
+   "to": "v3.3",
+   "days": 59
+  },
+  {
+   "line": "odrivehw",
+   "frm": "v3.3",
+   "to": "v3.4",
+   "days": 140
+  },
+  {
+   "line": "odrivehw",
+   "frm": "v3.4",
+   "to": "v3.4b",
+   "days": 82
+  },
+  {
+   "line": "power_dist",
+   "frm": "r4.1",
+   "to": "r4.2",
+   "days": 19
+  },
+  {
+   "line": "power_dist",
+   "frm": "r4.2",
+   "to": "r4.3",
+   "days": 14
+  },
+  {
+   "line": "power_dist",
+   "frm": "r4.3",
+   "to": "r4.3b",
+   "days": 37
+  },
+  {
+   "line": "pi3hat",
+   "frm": "r1",
+   "to": "r2",
+   "days": 223
+  },
+  {
+   "line": "pi3hat",
+   "frm": "r2",
+   "to": "r3",
+   "days": 68
+  },
+  {
+   "line": "pi3hat",
+   "frm": "r3",
+   "to": "r4",
+   "days": 274
+  },
+  {
+   "line": "pi3hat",
+   "frm": "r4",
+   "to": "r4.1",
+   "days": 54
+  },
+  {
+   "line": "pi3hat",
+   "frm": "r4.1",
+   "to": "r4.3",
+   "days": 239
+  },
+  {
+   "line": "pi3hat",
+   "frm": "r4.3",
+   "to": "r4.4",
+   "days": 52
+  },
+  {
+   "line": "pi3hat",
+   "frm": "r4.4",
+   "to": "r4.4b",
+   "days": 37
+  },
+  {
+   "line": "fdcanusb",
+   "frm": "r1",
+   "to": "r2",
+   "days": 24
+  },
+  {
+   "line": "fdcanusb",
+   "frm": "r2",
+   "to": "r2.2",
+   "days": 44
+  }
+ ],
+ "median_gap_weeks": 8.4,
+ "quartile_gap_weeks": [
+  5.4,
+  21.5
+ ],
+ "first_board_respun": {
+  "all": [
+   6,
+   8
+  ],
+  "new_design": [
+   4,
+   4
+  ],
+  "derived": [
+   2,
+   4
+  ]
+ },
+ "not_counted": [
+  "ODrive v3.0",
+  "moteus r5"
+ ],
+ "moteus_days": {
+  "first_order_to_first_motor_power": 16,
+  "first_order_to_r3_firmware": 111,
+  "first_order_to_r4_3": 481,
+  "boards_ordered_by_r4_3": 7
+ },
+ "project": {
+  "pin": "e77d0b55911ec8ecc0bdb2764d9eac2b570b7374",
+  "first": "2026-11-25",
+  "last": "2026-12-21",
+  "commits": 801,
+  "days_with_commits": 15,
+  "calendar_days": 27,
+  "routed_boards": 2,
+  "routed_boards_held_by_own_review": 2,
+  "boards_built": 0,
+  "release_gates": 10,
+  "release_gates_closed": 0,
+  "gates_needing_hardware": 7,
+  "note": "Gates needing hardware is our reading of VERIFICATION.md V1-V10 at the pin: V1 to V7. V9 (manufacture and compute) is mostly rebuild checks plus a factory acceptance. V8 (recorder) and V10 (reproducibility) are not hardware tests."
+ }
+}

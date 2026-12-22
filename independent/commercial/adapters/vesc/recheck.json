@@ -1,0 +1,410 @@
+{
+ "channel": {
+  "10 A asked, channel x0": {
+   "fault": 0,
+   "fault_after_ms": null,
+   "peak_a": 30.002311597514204,
+   "end_iq_a": 24.971605603683585,
+   "end_reported_iq_a": 10.10472264289856
+  },
+  "30 A asked, channel x0": {
+   "fault": 18,
+   "fault_after_ms": 549.6666667000001,
+   "peak_a": 89.96752454525269,
+   "end_iq_a": 0.0,
+   "end_reported_iq_a": 0.0
+  },
+  "30 A asked, channel x0.5": {
+   "fault": 0,
+   "fault_after_ms": null,
+   "peak_a": 45.0321606749773,
+   "end_iq_a": 41.16665546215408,
+   "end_reported_iq_a": 30.084446144104003
+  }
+ },
+ "delay": {
+  "30 kHz PWM, duty after half a period": {
+   "bw_3db_hz": 1537.9471226457563,
+   "crossover_hz": 1138.4813085548233,
+   "phase_margin_deg": 76.9268883260292,
+   "peak_gain": 0.9973974474969394
+  },
+  "30 kHz PWM, duty after a full period": {
+   "bw_3db_hz": 1951.1765045396376,
+   "crossover_hz": 1146.9532576957706,
+   "phase_margin_deg": 70.16033447544598,
+   "peak_gain": 0.9977893667141934
+  },
+  "15 kHz PWM, duty after half a period": {
+   "bw_3db_hz": 2392.3566153957618,
+   "crossover_hz": 1167.7238506616688,
+   "phase_margin_deg": 63.030488153885855,
+   "peak_gain": 0.9981044071887866
+  },
+  "15 kHz PWM, V0+V7": {
+   "bw_3db_hz": 1954.371195000141,
+   "crossover_hz": 1149.0066453797017,
+   "phase_margin_deg": 69.97559490669394,
+   "peak_gain": 0.998122138559285
+  },
+  "hand model, 2000 Hz step, 30 kHz PWM, duty after half a period": {
+   "t63_us": 68.3369609544484,
+   "overshoot": 0.011147277971469638
+  },
+  "hand model, 2000 Hz step, 30 kHz PWM, duty after a full period": {
+   "t63_us": 81.0827734505271,
+   "overshoot": 0.17467745213825836
+  }
+ },
+ "encoder": {
+  "half-turn slip, 1000 erpm, slip check off": {
+   "fault": 0,
+   "fault_after_ms": null,
+   "peak_a": 17.177643343143234,
+   "end_iq_a": -4.978525885592829,
+   "end_reported_iq_a": 4.9839623832702635
+  },
+  "frozen, 1000 erpm, slip check off": {
+   "fault": 0,
+   "fault_after_ms": null,
+   "peak_a": 5.310791358961918,
+   "end_iq_a": 4.576571420950447,
+   "end_reported_iq_a": 4.8953572940826415
+  },
+  "half-turn slip, 2500 erpm, slip check off": {
+   "fault": 0,
+   "fault_after_ms": null,
+   "peak_a": 31.831045461488138,
+   "end_iq_a": -4.9868830758735,
+   "end_reported_iq_a": 4.985229477882386
+  },
+  "frozen, 2500 erpm, slip check off": {
+   "fault": 0,
+   "fault_after_ms": null,
+   "peak_a": 6.779128537986977,
+   "end_iq_a": -3.1323088121615905,
+   "end_reported_iq_a": 6.289772744178772
+  },
+  "half-turn slip, 5000 erpm, slip check off": {
+   "fault": 0,
+   "fault_after_ms": null,
+   "peak_a": 5.36407673062553,
+   "end_iq_a": 4.973697592513072,
+   "end_reported_iq_a": 4.988314805030822
+  },
+  "frozen, 5000 erpm, slip check off": {
+   "fault": 0,
+   "fault_after_ms": null,
+   "peak_a": 5.36407673062553,
+   "end_iq_a": 4.973697592513072,
+   "end_reported_iq_a": 4.988314805030822
+  },
+  "half-turn slip, 1000 erpm, slip check on": {
+   "fault": 0,
+   "fault_after_ms": null,
+   "peak_a": 17.177643343143234,
+   "end_iq_a": -4.978525885592829,
+   "end_reported_iq_a": 4.9839623832702635
+  },
+  "frozen, 1000 erpm, slip check on": {
+   "fault": 0,
+   "fault_after_ms": null,
+   "peak_a": 5.310791358961918,
+   "end_iq_a": 4.576571420950447,
+   "end_reported_iq_a": 4.8953572940826415
+  },
+  "half-turn slip, 2500 erpm, slip check on": {
+   "fault": 30,
+   "fault_after_ms": 501.66666670000006,
+   "peak_a": 31.831045461488138,
+   "end_iq_a": 0.0,
+   "end_reported_iq_a": 0.0
+  },
+  "frozen, 2500 erpm, slip check on": {
+   "fault": 0,
+   "fault_after_ms": null,
+   "peak_a": 6.779128537986977,
+   "end_iq_a": -3.1323088121615905,
+   "end_reported_iq_a": 6.289772744178772
+  },
+  "half-turn slip, 5000 erpm, slip check on": {
+   "fault": 0,
+   "fault_after_ms": null,
+   "peak_a": 5.36407673062553,
+   "end_iq_a": 4.973697592513072,
+   "end_reported_iq_a": 4.988314805030822
+  },
+  "frozen, 5000 erpm, slip check on": {
+   "fault": 0,
+   "fault_after_ms": null,
+   "peak_a": 5.36407673062553,
+   "end_iq_a": 4.973697592513072,
+   "end_reported_iq_a": 4.988314805030822
+  },
+  "MT6835 line stuck low, 2500 erpm": {
+   "fault": 0,
+   "fault_after_ms": null,
+   "peak_a": 31.818082102564293,
+   "end_iq_a": 2.4300894744937653,
+   "end_reported_iq_a": 3.70684720993042
+  }
+ },
+ "steps": {
+  "motor P, 5 mA around 0 A, 0.6 counts": {
+   "passed": 3,
+   "of": 3,
+   "change_ma": [
+    4.887439689787667,
+    4.983443019346668,
+    4.701962100784667
+   ],
+   "signs": [
+    30,
+    30,
+    30
+   ]
+  },
+  "motor P, 5 mA around 0 A, 2.06 counts": {
+   "passed": 2,
+   "of": 3,
+   "change_ma": [
+    5.664867095209999,
+    5.916853907551666,
+    5.5988291817833336
+   ],
+   "signs": [
+    30,
+    29,
+    28
+   ]
+  },
+  "motor P, 5 mA around 0 A, 2.93 counts": {
+   "passed": 0,
+   "of": 3,
+   "change_ma": [
+    5.757855267799667,
+    6.160845547374333,
+    5.907262821506667
+   ],
+   "signs": [
+    26,
+    27,
+    26
+   ]
+  },
+  "motor P, 5 mA around 0.5 A, 0.6 counts": {
+   "passed": 3,
+   "of": 3,
+   "change_ma": [
+    5.143440333333338,
+    5.24824182333333,
+    5.195291306666658
+   ],
+   "signs": [
+    30,
+    30,
+    30
+   ]
+  },
+  "motor P, 5 mA around 0.5 A, 2.06 counts": {
+   "passed": 1,
+   "of": 3,
+   "change_ma": [
+    5.499218750000002,
+    5.722077640000003,
+    5.380583133333333
+   ],
+   "signs": [
+    29,
+    28,
+    28
+   ]
+  },
+  "motor P, 5 mA around 0.5 A, 2.93 counts": {
+   "passed": 0,
+   "of": 3,
+   "change_ma": [
+    5.88238117333333,
+    6.296781616666658,
+    5.753405926666678
+   ],
+   "signs": [
+    26,
+    27,
+    26
+   ]
+  },
+  "motor H, 50 mA around 0 A, 0.6 counts": {
+   "passed": 1,
+   "of": 3,
+   "change_ma": [
+    37.34483566994215,
+    40.30598635227446,
+    39.3555875768342
+   ],
+   "signs": [
+    30,
+    30,
+    30
+   ]
+  },
+  "motor H, 50 mA around 0 A, 2.06 counts": {
+   "passed": 2,
+   "of": 3,
+   "change_ma": [
+    37.73294605183272,
+    40.725690795121324,
+    40.74389747164698
+   ],
+   "signs": [
+    30,
+    30,
+    30
+   ]
+  },
+  "motor H, 50 mA around 0 A, 2.93 counts": {
+   "passed": 2,
+   "of": 3,
+   "change_ma": [
+    37.45318198714788,
+    40.80725295136869,
+    40.65774973357164
+   ],
+   "signs": [
+    30,
+    30,
+    30
+   ]
+  },
+  "motor H, 50 mA around 5 A, 0.6 counts": {
+   "passed": 3,
+   "of": 3,
+   "change_ma": [
+    50.11385120000001,
+    50.415248933333366,
+    50.11210590000005
+   ],
+   "signs": [
+    30,
+    30,
+    30
+   ]
+  },
+  "motor H, 50 mA around 5 A, 2.06 counts": {
+   "passed": 3,
+   "of": 3,
+   "change_ma": [
+    50.62328199999995,
+    51.082081700000025,
+    50.32198089999999
+   ],
+   "signs": [
+    30,
+    30,
+    30
+   ]
+  },
+  "motor H, 50 mA around 5 A, 2.93 counts": {
+   "passed": 3,
+   "of": 3,
+   "change_ma": [
+    50.74246336666676,
+    51.39879463333328,
+    50.610198666666584
+   ],
+   "signs": [
+    30,
+    30,
+    30
+   ]
+  }
+ },
+ "wander": {
+  "motor P, 0.5 A, 0.6 counts": {
+   "units": 6,
+   "wander_ma": 3.6069481229260005,
+   "worst_error_ma": 3.051270299999964,
+   "hand_ma": 3.058554952914856
+  },
+  "motor P, 0.5 A, 2.06 counts": {
+   "units": 6,
+   "wander_ma": 10.82302492391564,
+   "worst_error_ma": 7.871278199999998,
+   "hand_ma": 10.50103867167434
+  },
+  "motor P, 0.5 A, 2.93 counts": {
+   "units": 6,
+   "wander_ma": 14.882940326323983,
+   "worst_error_ma": 10.757686200000006,
+   "hand_ma": 14.93594335340088
+  },
+  "motor H, 2 A, 0.6 counts": {
+   "units": 6,
+   "wander_ma": 3.4612854261153623,
+   "worst_error_ma": 7.4619099999999605,
+   "hand_ma": 3.058554952914856
+  },
+  "motor H, 2 A, 2.06 counts": {
+   "units": 6,
+   "wander_ma": 10.663070965931599,
+   "worst_error_ma": 12.94605399999993,
+   "hand_ma": 10.50103867167434
+  },
+  "motor H, 2 A, 2.93 counts": {
+   "units": 6,
+   "wander_ma": 14.603243567592191,
+   "worst_error_ma": 14.719846999999842,
+   "hand_ma": 14.93594335340088
+  }
+ },
+ "zero": {
+  "default, on 12 A, 1 nF": {
+   "bw_3db_hz": 157.76697139725763,
+   "crossover_hz": 160.71073224364577,
+   "phase_margin_deg": 87.70163598340325,
+   "peak_gain": 0.938285619750026
+  },
+  "default, on 12 A, 4 nF": {
+   "bw_3db_hz": 155.2561626183656,
+   "crossover_hz": 158.96253608659254,
+   "phase_margin_deg": 87.98681256652907,
+   "peak_gain": 0.936871748757877
+  },
+  "default, on 0 A, 1 nF": {
+   "bw_3db_hz": null,
+   "crossover_hz": null,
+   "phase_margin_deg": null,
+   "peak_gain": 0.14554649644444662
+  },
+  "default, on 0 A, 4 nF": {
+   "bw_3db_hz": null,
+   "crossover_hz": null,
+   "phase_margin_deg": null,
+   "peak_gain": 0.3804206839989438
+  },
+  "1100 Hz, on 12 A, 1 nF": {
+   "bw_3db_hz": 2389.7841787228167,
+   "crossover_hz": 1166.801494792003,
+   "phase_margin_deg": 63.168917058129324,
+   "peak_gain": 0.9976194398636208
+  },
+  "1100 Hz, on 12 A, 4 nF": {
+   "bw_3db_hz": 2384.359464377699,
+   "crossover_hz": 1164.5459294103555,
+   "phase_margin_deg": 63.455937031289615,
+   "peak_gain": 0.9979048973448844
+  },
+  "1100 Hz, on 0 A, 1 nF": {
+   "bw_3db_hz": 124.39687489218628,
+   "crossover_hz": null,
+   "phase_margin_deg": null,
+   "peak_gain": 0.9120941465699478
+  },
+  "1100 Hz, on 0 A, 4 nF": {
+   "bw_3db_hz": 172.7369093301686,
+   "crossover_hz": 173.52395830876645,
+   "phase_margin_deg": 106.957997131324,
+   "peak_gain": 0.9460159724107537
+  }
+ }
+}

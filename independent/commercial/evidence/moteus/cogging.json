@@ -1,0 +1,9 @@
+{
+ "empty_bins": 0,
+ "table_peak_a": 0.454842705641329,
+ "hand_peak_a": 0.4365527749857825,
+ "position-family torque command, no table: shaft torque ripple mNm rms": 7.274689633244122,
+ "position-family torque command, with table: shaft torque ripple mNm rms": 1.0597160719782566,
+ "current command, no table: shaft torque ripple mNm rms": 7.276164891282915,
+ "current command, with table: shaft torque ripple mNm rms": 7.276164891282915
+}

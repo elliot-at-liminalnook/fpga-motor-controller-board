@@ -1,0 +1,4 @@
+Ten values at 1 kHz, 300 samples before and 400 after a fault, a reflex or a request from the
+host, in the 16 kB of memory which the linker script leaves unused. One record: later events are
+only counted until the host gives the record back. Registers 0x190 to 0x194 and 0x1a0 to 0x1bf.
+Always recording; it changes nothing the drive does.

@@ -1,0 +1,122 @@
+{
+ "source_sha256": "b8aab95823735b069fc039c495671537d17a3ae57ccb79d1447145925f6f69d0",
+ "planted": 26,
+ "caught": 26,
+ "failing_tests": {
+  "gear divided instead of multiplied": [
+   "test_extras_beside_a_position_are_refused_or_bounded",
+   "test_move",
+   "test_position_limit",
+   "test_speed_limit_in_position_mode",
+   "test_units_by_hand",
+   "test_vesc_goes_the_long_way_inside_the_limits"
+  ],
+  "direction ignored for speed": [
+   "test_extras_beside_a_position_are_refused_or_bounded",
+   "test_joint_limit_in_velocity_mode",
+   "test_joint_limit_when_the_link_dies",
+   "test_units_by_hand",
+   "test_velocity_direction_and_size"
+  ],
+  "silence not treated as a fault": [
+   "test_lost_link"
+  ],
+  "torque not clamped": [
+   "test_torque_is_clamped_or_refused"
+  ],
+  "position not clamped": [
+   "test_extras_beside_a_position_are_refused_or_bounded",
+   "test_position_limit"
+  ],
+  "joint limit ignored in velocity mode": [
+   "test_joint_limit_in_velocity_mode",
+   "test_joint_limit_when_the_link_dies"
+  ],
+  "outward torque kept at the limit": [
+   "test_torque_mode_can_coast_past"
+  ],
+  "unheld limits not refused": [
+   "test_what_is_refused_by_name"
+  ],
+  "old position reading trusted": [
+   "test_stale_reading_stops_commands"
+  ],
+  "moteus speed limit not sent": [
+   "test_speed_limit_in_position_mode",
+   "test_units_by_hand"
+  ],
+  "moteus radians sent as turns": [
+   "test_extras_beside_a_position_are_refused_or_bounded",
+   "test_move",
+   "test_position_limit",
+   "test_speed_limit_in_position_mode",
+   "test_units_by_hand"
+  ],
+  "moteus torque ceiling not geared": [
+   "test_moteus_torque_frame_by_hand",
+   "test_torque_limit_if_held_still",
+   "test_units_by_hand"
+  ],
+  "VESC target sent in one jump": [
+   "test_speed_limit_in_position_mode",
+   "test_stale_reading_stops_commands",
+   "test_vesc_goes_the_long_way_inside_the_limits"
+  ],
+  "VESC current limit in amperes, not milliamperes": [
+   "test_torque_is_clamped_or_refused",
+   "test_torque_limit_if_held_still",
+   "test_vesc_against_vendor_code"
+  ],
+  "VESC pole pairs forgotten in the reading": [
+   "test_velocity_direction_and_size",
+   "test_vesc_long_reply"
+  ],
+  "VESC brushed sign lost": [
+   "test_vesc_long_reply"
+  ],
+  "Dynamixel speed unit wrong": [
+   "test_settings_too_small_for_the_drive",
+   "test_units_by_hand"
+  ],
+  "Dynamixel link timeout not set": [
+   "test_dynamixel_reports_and_needs_restart_after_timeout",
+   "test_joint_limit_when_the_link_dies",
+   "test_lost_link"
+  ],
+  "Dynamixel enabled before its target is set": [
+   "test_enabling_never_jumps"
+  ],
+  "Dynamixel torque mode claims a true torque": [
+   "test_what_is_refused_by_name"
+  ],
+  "Dynamixel torque share not sent": [
+   "test_torque_limit_if_held_still",
+   "test_units_by_hand"
+  ],
+  "Dynamixel target sent in one jump": [
+   "test_speed_limit_in_position_mode",
+   "test_units_by_hand"
+  ],
+  "Feetech negative numbers as two's complement": [
+   "test_feetech_sign_is_not_twos_complement",
+   "test_joint_limit_in_velocity_mode",
+   "test_units_by_hand",
+   "test_velocity_direction_and_size"
+  ],
+  "Feetech speed unit bit ignored": [
+   "test_joint_limit_in_velocity_mode",
+   "test_joint_limit_when_the_link_dies",
+   "test_move",
+   "test_position_limit",
+   "test_speed_limit_in_position_mode",
+   "test_units_by_hand",
+   "test_velocity_direction_and_size"
+  ],
+  "Feetech speed 0 assumed to mean stop": [
+   "test_feetech_zero_speed_can_mean_full_speed"
+  ],
+  "Feetech checksum ignored": [
+   "test_feetech_published"
+  ]
+ }
+}

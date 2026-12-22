@@ -1,0 +1,73 @@
+Subject: [PATCH] Off before the update program, and off when a debugger halts the processor
+
+1. The restart on the way to the update program passes through the whole start-up. Switch the outputs off again
+   before the update program, which has no guard, takes over. The vendor does so at this point too.
+2. The 200 us gate guard was frozen while a debugger holds the processor. The transistors then kept their last duty with
+   nothing left to stop them. The guard now goes on counting. The two resets stay frozen, so debugging still works.
+3. A save keeps the main loop away for 98 to 128 ms on the emulator. A reset came at 150 ms, in the middle of the save,
+   and could destroy the settings if a save were a little slower. The limit is now 400 ms while a save runs.
+
+Needs image 0001.
+
+For moteus dfd74db (Apache-2.0). This change is offered under the same licence.
+Written by an independent study, not by the maker. Never run on hardware.
+---
+--- a/fw/board_debug.cc
++++ b/fw/board_debug.cc
+@@ -994,6 +994,7 @@
+ 
+   void EnterBootloader() {
+     {
++      MoteusEnsureOff();
+ 
+       // Use indirect call to avoid linker warning about branch to
+       // absolute symbol on Thumb-only CPU (GCC 15+).
+--- a/fw/ext_watchdog.h
++++ b/fw/ext_watchdog.h
+@@ -44,6 +44,7 @@
+   // (0.1 s) still work, so this limit can wait.
+   static constexpr float kMainFaultS = 0.030f;   // turn the motor off, report
+   static constexpr float kMainResetS = 0.150f;   // give up and restart
++  static constexpr float kSaveResetS = 0.400f;   // the same during a save
+ 
+   static constexpr uint32_t kUpdateMagic = 0xb007f1a5;
+ 
+@@ -80,10 +81,10 @@
+ 
+   /// Call once the control interrupt is running.
+   void Start(PinName all_off) {
+-    // Do not reset while a debugger has the processor halted.
++    // Do not reset while a debugger has the processor halted, but let the
++    // gate guard run: a halted processor leaves the transistors as they are.
+     DBGMCU->APB1FZR1 |=
+-        DBGMCU_APB1FZR1_DBG_IWDG_STOP | DBGMCU_APB1FZR1_DBG_WWDG_STOP |
+-        DBGMCU_APB1FZR1_DBG_TIM6_STOP;
++        DBGMCU_APB1FZR1_DBG_IWDG_STOP | DBGMCU_APB1FZR1_DBG_WWDG_STOP;
+ 
+     // DMA2 channels 6 to 8 are not used by the rest of the firmware.
+     __HAL_RCC_DMA2_CLK_ENABLE();
+@@ -132,6 +133,7 @@
+     // Finishing counts as progress.  Otherwise the interrupt would see
+     // the whole wait as a stall before the main loop comes round again.
+     MainProgress();
++    reset_s_ = busy ? kSaveResetS : kMainResetS;
+     flash_busy_ = busy;
+   }
+ 
+@@ -158,7 +160,7 @@
+   /// When the control calculation is complete.
+   __attribute__((always_inline))
+   void ISR_Done() {
+-    if (running_ && age_s_ < kMainResetS) { Feed(); }
++    if (running_ && age_s_ < reset_s_) { Feed(); }
+   }
+ 
+  private:
+@@ -172,6 +174,7 @@
+   volatile uint32_t main_count_ = 0;
+   volatile bool running_ = false;
+   volatile bool flash_busy_ = false;
++  volatile float reset_s_ = kMainResetS;
+   bool update_ = false;
+   volatile bool locked_ = false;
+   uint32_t all_off_value_ = 0;

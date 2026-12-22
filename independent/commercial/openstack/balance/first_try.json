@@ -1,0 +1,292 @@
+{
+ "what": "First set of gains, no steady-push term (k .27, ki 0), confirmation robots 1 to 6 (steady: 1 to 4). Kept because it leaned out of a steady push hardly better than stiff joints.",
+ "climb": {
+  "balance 0": {
+   "mean": 4.042,
+   "least": 3.25,
+   "robots": 6
+  },
+  "balance 135": {
+   "mean": 3.542,
+   "least": 2.5,
+   "robots": 6
+  },
+  "balance 180": {
+   "mean": 2.917,
+   "least": 2.0,
+   "robots": 6
+  },
+  "balance 45": {
+   "mean": 4.375,
+   "least": 3.75,
+   "robots": 6
+  },
+  "balance 90": {
+   "mean": 4.875,
+   "least": 4.0,
+   "robots": 6
+  },
+  "stiff 0": {
+   "mean": 3.458,
+   "least": 2.75,
+   "robots": 6
+  },
+  "stiff 135": {
+   "mean": 2.958,
+   "least": 2.5,
+   "robots": 6
+  },
+  "stiff 180": {
+   "mean": 2.417,
+   "least": 2.0,
+   "robots": 6
+  },
+  "stiff 45": {
+   "mean": 3.917,
+   "least": 3.25,
+   "robots": 6
+  },
+  "stiff 90": {
+   "mean": 5.0,
+   "least": 5.0,
+   "robots": 6
+  }
+ },
+ "steady": {
+  "balance 0": {
+   "mean": 5.75,
+   "least": 5.0,
+   "robots": 4
+  },
+  "balance 180": {
+   "mean": 5.0,
+   "least": 4.0,
+   "robots": 4
+  },
+  "balance 90": {
+   "mean": 7.75,
+   "least": 7.0,
+   "robots": 4
+  },
+  "stiff 0": {
+   "mean": 5.5,
+   "least": 5.0,
+   "robots": 4
+  },
+  "stiff 180": {
+   "mean": 4.0,
+   "least": 4.0,
+   "robots": 4
+  },
+  "stiff 90": {
+   "mean": 9.0,
+   "least": 9.0,
+   "robots": 4
+  }
+ },
+ "second_run": {
+  "what": "Final gains, robots 7 to 12, but shoved 1.2 to 2.1 s in, while the robot still drifted from balance being switched on at 0.6 s. Replaced by results.json: shoves from 3 s, robots 13 to 18, same gains.",
+  "climb": {
+   "balance 0 at 1.2 s": {
+    "mean": 3.542,
+    "least": 3.25,
+    "robots": 6
+   },
+   "balance 0 at 1.5 s": {
+    "mean": 3.625,
+    "least": 3.25,
+    "robots": 6
+   },
+   "balance 0 at 1.8 s": {
+    "mean": 3.5,
+    "least": 3.0,
+    "robots": 6
+   },
+   "balance 0 at 2.1 s": {
+    "mean": 3.417,
+    "least": 2.75,
+    "robots": 6
+   },
+   "balance 135 at 1.2 s": {
+    "mean": 4.167,
+    "least": 3.75,
+    "robots": 6
+   },
+   "balance 135 at 1.5 s": {
+    "mean": 4.167,
+    "least": 3.75,
+    "robots": 6
+   },
+   "balance 135 at 1.8 s": {
+    "mean": 4.208,
+    "least": 3.75,
+    "robots": 6
+   },
+   "balance 135 at 2.1 s": {
+    "mean": 4.333,
+    "least": 3.75,
+    "robots": 6
+   },
+   "balance 180 at 1.2 s": {
+    "mean": 3.583,
+    "least": 3.25,
+    "robots": 6
+   },
+   "balance 180 at 1.5 s": {
+    "mean": 3.542,
+    "least": 3.25,
+    "robots": 6
+   },
+   "balance 180 at 1.8 s": {
+    "mean": 3.583,
+    "least": 3.25,
+    "robots": 6
+   },
+   "balance 180 at 2.1 s": {
+    "mean": 3.667,
+    "least": 3.25,
+    "robots": 6
+   },
+   "balance 45 at 1.2 s": {
+    "mean": 3.792,
+    "least": 3.5,
+    "robots": 6
+   },
+   "balance 45 at 1.5 s": {
+    "mean": 3.833,
+    "least": 3.5,
+    "robots": 6
+   },
+   "balance 45 at 1.8 s": {
+    "mean": 3.792,
+    "least": 3.25,
+    "robots": 6
+   },
+   "balance 45 at 2.1 s": {
+    "mean": 3.667,
+    "least": 3.0,
+    "robots": 6
+   },
+   "balance 90 at 1.2 s": {
+    "mean": 5.458,
+    "least": 5.0,
+    "robots": 6
+   },
+   "balance 90 at 1.5 s": {
+    "mean": 5.417,
+    "least": 5.0,
+    "robots": 6
+   },
+   "balance 90 at 1.8 s": {
+    "mean": 5.375,
+    "least": 5.0,
+    "robots": 6
+   },
+   "balance 90 at 2.1 s": {
+    "mean": 5.417,
+    "least": 5.0,
+    "robots": 6
+   },
+   "stiff 0 at 1.2 s": {
+    "mean": 3.292,
+    "least": 2.5,
+    "robots": 6
+   },
+   "stiff 0 at 1.5 s": {
+    "mean": 3.333,
+    "least": 2.75,
+    "robots": 6
+   },
+   "stiff 0 at 1.8 s": {
+    "mean": 3.458,
+    "least": 3.0,
+    "robots": 6
+   },
+   "stiff 0 at 2.1 s": {
+    "mean": 3.5,
+    "least": 2.75,
+    "robots": 6
+   },
+   "stiff 135 at 1.2 s": {
+    "mean": 2.875,
+    "least": 2.5,
+    "robots": 6
+   },
+   "stiff 135 at 1.5 s": {
+    "mean": 2.792,
+    "least": 2.5,
+    "robots": 6
+   },
+   "stiff 135 at 1.8 s": {
+    "mean": 2.75,
+    "least": 2.5,
+    "robots": 6
+   },
+   "stiff 135 at 2.1 s": {
+    "mean": 2.667,
+    "least": 2.5,
+    "robots": 6
+   },
+   "stiff 180 at 1.2 s": {
+    "mean": 2.333,
+    "least": 2.0,
+    "robots": 6
+   },
+   "stiff 180 at 1.5 s": {
+    "mean": 2.292,
+    "least": 2.0,
+    "robots": 6
+   },
+   "stiff 180 at 1.8 s": {
+    "mean": 2.25,
+    "least": 2.0,
+    "robots": 6
+   },
+   "stiff 180 at 2.1 s": {
+    "mean": 2.167,
+    "least": 2.0,
+    "robots": 6
+   },
+   "stiff 45 at 1.2 s": {
+    "mean": 3.625,
+    "least": 3.0,
+    "robots": 6
+   },
+   "stiff 45 at 1.5 s": {
+    "mean": 3.708,
+    "least": 3.0,
+    "robots": 6
+   },
+   "stiff 45 at 1.8 s": {
+    "mean": 3.75,
+    "least": 3.25,
+    "robots": 6
+   },
+   "stiff 45 at 2.1 s": {
+    "mean": 3.833,
+    "least": 3.25,
+    "robots": 6
+   },
+   "stiff 90 at 1.2 s": {
+    "mean": 4.917,
+    "least": 4.75,
+    "robots": 6
+   },
+   "stiff 90 at 1.5 s": {
+    "mean": 4.958,
+    "least": 4.75,
+    "robots": 6
+   },
+   "stiff 90 at 1.8 s": {
+    "mean": 4.917,
+    "least": 4.5,
+    "robots": 6
+   },
+   "stiff 90 at 2.1 s": {
+    "mean": 4.958,
+    "least": 4.75,
+    "robots": 6
+   }
+  }
+ }
+}

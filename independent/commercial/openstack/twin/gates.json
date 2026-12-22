@@ -1,0 +1,409 @@
+{
+ "label": "levels 0 and 1: vendor code executed on our simulated motor and arm. level joint: our simulation. No hardware",
+ "command": "RTIMEOUT=300 bin/light python3 -B -m independent.commercial.openstack.twin.gates NAME ...",
+ "level0": {
+  "delay": {
+   "chip": {
+    "median_us": 301.3,
+    "min_us": 274.2,
+    "max_us": 514.6,
+    "steps": 40
+   },
+   "reply_us": 110.3,
+   "switch": {
+    "median_us": 194.9,
+    "min_us": 171.3,
+    "max_us": 218.6,
+    "steps": 40
+   },
+   "joint": {
+    "median_us": 194.9,
+    "min_us": 171.3,
+    "max_us": 218.6,
+    "steps": 40
+   },
+   "late_s": 0.0001064
+  },
+  "hold": {
+   "level0_s_per_s": 19.6,
+   "switch": {
+    "angle_mrad": 0.0251,
+    "mean_motor_torque_share": 0.0,
+    "peak_gear_nm": [
+     1.045,
+     1.06
+    ]
+   },
+   "joint": {
+    "angle_mrad": 0.0217,
+    "mean_motor_torque_share": 1e-05,
+    "peak_gear_nm": [
+     1.045,
+     1.05
+    ]
+   }
+  },
+  "swing": {
+   "level0_s_per_s": 18.7,
+   "switch": {
+    "angle_mrad": 0.0712,
+    "mean_motor_torque_share": 0.00025,
+    "peak_gear_nm": [
+     2.232,
+     2.331
+    ],
+    "ring_hz_rms": [
+     [
+      101.6667,
+      0.0212
+     ],
+     [
+      111.6667,
+      0.0065
+     ]
+    ]
+   },
+   "joint": {
+    "angle_mrad": 0.0668,
+    "mean_motor_torque_share": 0.00022,
+    "peak_gear_nm": [
+     2.232,
+     2.323
+    ],
+    "ring_hz_rms": [
+     [
+      101.6667,
+      0.0212
+     ],
+     [
+      111.6667,
+      0.0071
+     ]
+    ]
+   }
+  },
+  "ring": {
+   "level0_s_per_s": 19.0,
+   "switch": {
+    "angle_mrad": 0.1401,
+    "mean_motor_torque_share": 0.00053,
+    "peak_gear_nm": [
+     3.209,
+     2.97
+    ],
+    "ring_hz_rms": [
+     [
+      161.6667,
+      1.4811
+     ],
+     [
+      160.0,
+      1.3513
+     ]
+    ]
+   },
+   "joint": {
+    "angle_mrad": 0.1182,
+    "mean_motor_torque_share": 7e-05,
+    "peak_gear_nm": [
+     3.209,
+     3.007
+    ],
+    "ring_hz_rms": [
+     [
+      161.6667,
+      1.4811
+     ],
+     [
+      160.0,
+      1.3597
+     ]
+    ]
+   }
+  },
+  "quiet": {
+   "level0_s_per_s": 18.9,
+   "switch": {
+    "angle_mrad": 0.0712,
+    "mean_motor_torque_share": 0.00025,
+    "peak_gear_nm": [
+     2.232,
+     2.331
+    ],
+    "ring_hz_rms": [
+     [
+      101.6667,
+      0.0212
+     ],
+     [
+      111.6667,
+      0.0065
+     ]
+    ]
+   },
+   "joint": {
+    "angle_mrad": 0.0668,
+    "mean_motor_torque_share": 0.00022,
+    "peak_gear_nm": [
+     2.232,
+     2.323
+    ],
+    "ring_hz_rms": [
+     [
+      101.6667,
+      0.0212
+     ],
+     [
+      111.6667,
+      0.0071
+     ]
+    ]
+   }
+  },
+  "slip": {
+   "level0_s_per_s": 18.6,
+   "switch": {
+    "angle_mrad": 0.097,
+    "mean_motor_torque_share": 8e-05,
+    "peak_gear_nm": [
+     1.761,
+     1.715
+    ],
+    "event": [
+     {
+      "code": 0,
+      "after_ms": null,
+      "ends": "moving",
+      "travel_rad": 5.727045221537672
+     },
+     {
+      "code": 0,
+      "after_ms": null,
+      "ends": "moving",
+      "travel_rad": 5.660456896377445
+     }
+    ],
+    "same_event": true
+   },
+   "joint": {
+    "angle_mrad": 0.0973,
+    "mean_motor_torque_share": 0.0001,
+    "peak_gear_nm": [
+     1.761,
+     1.71
+    ],
+    "event": [
+     {
+      "code": 0,
+      "after_ms": null,
+      "ends": "moving",
+      "travel_rad": 5.727045221537672
+     },
+     {
+      "code": 0,
+      "after_ms": null,
+      "ends": "moving",
+      "travel_rad": 5.660535219250354
+     }
+    ],
+    "same_event": true
+   }
+  },
+  "freeze": {
+   "level0_s_per_s": 18.5,
+   "switch": {
+    "angle_mrad": 0.097,
+    "mean_motor_torque_share": 8e-05,
+    "peak_gear_nm": [
+     1.761,
+     1.715
+    ],
+    "event": [
+     {
+      "code": 0,
+      "after_ms": null,
+      "ends": "moving",
+      "travel_rad": 0.3562530175302594
+     },
+     {
+      "code": 0,
+      "after_ms": null,
+      "ends": "moving",
+      "travel_rad": 0.3591556711431967
+     }
+    ],
+    "same_event": true
+   },
+   "joint": {
+    "angle_mrad": 0.0973,
+    "mean_motor_torque_share": 0.0001,
+    "peak_gear_nm": [
+     1.761,
+     1.71
+    ],
+    "event": [
+     {
+      "code": 0,
+      "after_ms": null,
+      "ends": "moving",
+      "travel_rad": 0.3562530175302594
+     },
+     {
+      "code": 0,
+      "after_ms": null,
+      "ends": "moving",
+      "travel_rad": 0.35972836156273547
+     }
+    ],
+    "same_event": true
+   }
+  },
+  "slip_guard": {
+   "level0_s_per_s": 19.6,
+   "switch": {
+    "angle_mrad": 0.1759,
+    "mean_motor_torque_share": 5e-05,
+    "peak_gear_nm": [
+     1.7,
+     1.715
+    ],
+    "event": [
+     {
+      "code": 50,
+      "after_ms": 2.15,
+      "ends": "off",
+      "travel_rad": 0.47068644286220407
+     },
+     {
+      "code": 50,
+      "after_ms": 0.15,
+      "ends": "off",
+      "travel_rad": 0.4970472085622635
+     }
+    ],
+    "same_event": true
+   },
+   "joint": {
+    "angle_mrad": 0.1764,
+    "mean_motor_torque_share": 7e-05,
+    "peak_gear_nm": [
+     1.7,
+     1.71
+    ],
+    "event": [
+     {
+      "code": 50,
+      "after_ms": 2.15,
+      "ends": "off",
+      "travel_rad": 0.47068644286220407
+     },
+     {
+      "code": 50,
+      "after_ms": 0.15,
+      "ends": "off",
+      "travel_rad": 0.49676577835541125
+     }
+    ],
+    "same_event": true
+   }
+  },
+  "freeze_guard": {
+   "level0_s_per_s": 19.7,
+   "switch": {
+    "angle_mrad": 0.1759,
+    "mean_motor_torque_share": 5e-05,
+    "peak_gear_nm": [
+     1.7,
+     1.715
+    ],
+    "event": [
+     {
+      "code": 49,
+      "after_ms": 14.15,
+      "ends": "off",
+      "travel_rad": 0.3397604293998385
+     },
+     {
+      "code": 49,
+      "after_ms": 13.5,
+      "ends": "off",
+      "travel_rad": 0.3708842934507188
+     }
+    ],
+    "same_event": true
+   },
+   "joint": {
+    "angle_mrad": 0.1764,
+    "mean_motor_torque_share": 7e-05,
+    "peak_gear_nm": [
+     1.7,
+     1.71
+    ],
+    "event": [
+     {
+      "code": 49,
+      "after_ms": 14.15,
+      "ends": "off",
+      "travel_rad": 0.3397604293998385
+     },
+     {
+      "code": 49,
+      "after_ms": 13.5,
+      "ends": "off",
+      "travel_rad": 0.3739483935771458
+     }
+    ],
+    "same_event": true
+   }
+  },
+  "silent": {
+   "level0_s_per_s": 18.1,
+   "switch": {
+    "angle_mrad": 0.092,
+    "mean_motor_torque_share": 0.00038,
+    "peak_gear_nm": [
+     2.517,
+     2.264
+    ],
+    "event": [
+     {
+      "code": 0,
+      "after_ms": null,
+      "ends": "holding",
+      "travel_rad": 0.07567524371113854
+     },
+     {
+      "code": 0,
+      "after_ms": null,
+      "ends": "holding",
+      "travel_rad": 0.07835748768275108
+     }
+    ],
+    "same_event": true
+   },
+   "joint": {
+    "angle_mrad": 0.0921,
+    "mean_motor_torque_share": 0.00048,
+    "peak_gear_nm": [
+     2.517,
+     2.185
+    ],
+    "event": [
+     {
+      "code": 0,
+      "after_ms": null,
+      "ends": "holding",
+      "travel_rad": 0.07567524371113854
+     },
+     {
+      "code": 0,
+      "after_ms": null,
+      "ends": "holding",
+      "travel_rad": 0.07863855776768491
+     }
+    ],
+    "same_event": true
+   }
+  }
+ }
+}

@@ -1,0 +1,214 @@
+[
+ {
+  "test": "step",
+  "note": "",
+  "why": "",
+  "robot": "leg3",
+  "level": "joint",
+  "unit": "nominal",
+  "extra": {
+   "bus": "mjcanfd"
+  },
+  "joints": 3,
+  "equal": true,
+  "ok": {
+   "messages": true,
+   "numbers": true,
+   "ending": true,
+   "checks": true,
+   "verdict": true,
+   "counts": true,
+   "limits": true
+  },
+  "messages": 3606,
+  "signals": 71,
+  "numbers": 85271,
+  "largest_difference": 0.0,
+  "where": "",
+  "verdict": "pass",
+  "ended": "finished",
+  "python_cpu_s": 0.35,
+  "compiled_cpu_s": 0.05,
+  "simulated_s": 1.2
+ },
+ {
+  "test": "slip",
+  "note": "",
+  "why": "left_knee is -0.060 rad from its target",
+  "robot": "leg3",
+  "level": "joint",
+  "unit": "nominal",
+  "extra": {
+   "bus": "pcie"
+  },
+  "joints": 3,
+  "equal": true,
+  "ok": {
+   "messages": true,
+   "numbers": true,
+   "ending": true,
+   "checks": true,
+   "verdict": true,
+   "counts": true,
+   "limits": true
+  },
+  "messages": 2706,
+  "signals": 71,
+  "numbers": 63971,
+  "largest_difference": 0.0,
+  "where": "",
+  "verdict": "pass",
+  "ended": "aborted",
+  "python_cpu_s": 0.234,
+  "compiled_cpu_s": 0.036,
+  "simulated_s": 0.9
+ },
+ {
+  "test": "slip",
+  "note": "",
+  "why": "left_knee is -0.062 rad from its target",
+  "robot": "robot24",
+  "level": "joint",
+  "unit": "nominal",
+  "extra": {
+   "bus": "mjcanfd"
+  },
+  "joints": 24,
+  "equal": true,
+  "ok": {
+   "messages": true,
+   "numbers": true,
+   "ending": true,
+   "checks": true,
+   "verdict": true,
+   "counts": true,
+   "limits": true
+  },
+  "messages": 21648,
+  "signals": 512,
+  "numbers": 461312,
+  "largest_difference": 0.0,
+  "where": "",
+  "verdict": "pass",
+  "ended": "aborted",
+  "python_cpu_s": 1.052,
+  "compiled_cpu_s": 0.238,
+  "simulated_s": 0.9
+ },
+ {
+  "test": "step",
+  "note": "",
+  "why": "",
+  "robot": "leg3",
+  "level": "joint",
+  "unit": "nominal",
+  "extra": {
+   "fault": [
+    {
+     "t": 0.2,
+     "until": 0.5,
+     "target": "bus:0",
+     "type": "frame_loss",
+     "value": 0.3
+    }
+   ]
+  },
+  "joints": 3,
+  "equal": true,
+  "ok": {
+   "messages": true,
+   "numbers": true,
+   "ending": true,
+   "checks": true,
+   "verdict": true,
+   "counts": true,
+   "limits": true
+  },
+  "messages": 3384,
+  "signals": 71,
+  "numbers": 85271,
+  "largest_difference": 0.0,
+  "where": "",
+  "verdict": "pass",
+  "ended": "finished",
+  "python_cpu_s": 0.421,
+  "compiled_cpu_s": 0.058,
+  "simulated_s": 1.2
+ },
+ {
+  "test": "step",
+  "note": "",
+  "why": "left_knee is +0.106 rad from its target",
+  "robot": "leg3",
+  "level": "joint",
+  "unit": "nominal",
+  "extra": {
+   "fault": [
+    {
+     "t": 0.3,
+     "target": "bus:0",
+     "type": "bus_lost"
+    }
+   ]
+  },
+  "joints": 3,
+  "equal": true,
+  "ok": {
+   "messages": true,
+   "numbers": true,
+   "ending": true,
+   "checks": true,
+   "verdict": true,
+   "counts": true,
+   "limits": true
+  },
+  "messages": 2256,
+  "signals": 71,
+  "numbers": 85271,
+  "largest_difference": 0.0,
+  "where": "",
+  "verdict": "fail",
+  "ended": "aborted",
+  "python_cpu_s": 0.313,
+  "compiled_cpu_s": 0.054,
+  "simulated_s": 1.2
+ },
+ {
+  "test": "step",
+  "note": "",
+  "why": "left_knee is +0.100 rad from its target",
+  "robot": "leg3",
+  "level": "joint",
+  "unit": "nominal",
+  "extra": {
+   "fault": [
+    {
+     "t": 0.3,
+     "target": "left_knee",
+     "type": "gate_off"
+    }
+   ]
+  },
+  "joints": 3,
+  "equal": true,
+  "ok": {
+   "messages": true,
+   "numbers": true,
+   "ending": true,
+   "checks": true,
+   "verdict": true,
+   "counts": true,
+   "limits": true
+  },
+  "messages": 3606,
+  "signals": 71,
+  "numbers": 85271,
+  "largest_difference": 0.0,
+  "where": "",
+  "verdict": "fail",
+  "ended": "aborted",
+  "python_cpu_s": 0.359,
+  "compiled_cpu_s": 0.051,
+  "simulated_s": 1.2
+ }
+]

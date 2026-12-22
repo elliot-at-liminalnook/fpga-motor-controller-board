@@ -1,0 +1,31 @@
+schema = 1
+about = "A smooth swing with weight and inertia sent along as torque."
+robot = "robots/mj5208_arm"
+script = "scripts/swing.py"
+args = { amplitude_rad = 0.3, swing_hz = 1.0, guard_rad = 0.05 }
+duration_s = 1.1
+control_hz = 500
+
+[[check]]
+name = "arm follows"
+signal = "truth/knee/q_rad"
+minus = "seen/knee/ask_rad"
+measure = "rms"
+from_s = 0.1
+limit = 0.004
+why = "design: play is 0.0058 rad in total, so half of it plus 1 mrad"
+[[check]]
+name = "program sees it follow"
+signal = "seen/knee/q_rad"
+minus = "seen/knee/ask_rad"
+measure = "rms"
+from_s = 0.1
+limit = 0.004
+why = "design: the same rule for what a real run can see"
+[[check]]
+name = "no fault"
+signal = "seen/knee/fault"
+measure = "max_abs"
+from_s = 0.02
+limit = 0
+why = "design. The first answers are given 0.02 s to arrive"

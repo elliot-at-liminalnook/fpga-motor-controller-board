@@ -1,0 +1,4717 @@
+{
+ "label": "our calculation. margin 0.10 = the demand on that part could grow 10%",
+ "classes": {
+  "finger": {
+   "expected": {
+    "by_cells": {
+     "6": {
+      "passes": 14,
+      "of": 17,
+      "backup_too": 14,
+      "ratios": [
+       9.5,
+       10.0,
+       10.5,
+       11.0,
+       11.5,
+       12.0,
+       12.5,
+       13.0,
+       13.5,
+       14.0,
+       14.5,
+       15.0,
+       15.5,
+       16.0
+      ],
+      "drives": [
+       "c1"
+      ],
+      "motors": [
+       "project finger"
+      ],
+      "best": {
+       "cls": "finger",
+       "motor": "project finger",
+       "ratio": 16.0,
+       "cells": 6,
+       "board": "c1",
+       "cooling": "none",
+       "pwm": 30000,
+       "hold_A": 1.2,
+       "burst_A": 2.906,
+       "move_A": 2.906,
+       "volts": 1.824,
+       "least": 0.72,
+       "limit": "motor torque",
+       "ok": true,
+       "clamp_room_V": 14.236,
+       "diode_room_V": 16.489,
+       "rotor_inertia": 0.0
+      },
+      "best_margins": {
+       "motor torque": 0.72,
+       "motor heat, standing": 1.085,
+       "drive heat": 1.808,
+       "drive current limit": 5.882,
+       "battery voltage for speed": 3.29,
+       "drive power limit": 32.193,
+       "supply spike": 1.231
+      }
+     },
+     "7": {
+      "passes": 14,
+      "of": 17,
+      "backup_too": 14,
+      "ratios": [
+       9.5,
+       10.0,
+       10.5,
+       11.0,
+       11.5,
+       12.0,
+       12.5,
+       13.0,
+       13.5,
+       14.0,
+       14.5,
+       15.0,
+       15.5,
+       16.0
+      ],
+      "drives": [
+       "c1"
+      ],
+      "motors": [
+       "project finger"
+      ],
+      "best": {
+       "cls": "finger",
+       "motor": "project finger",
+       "ratio": 16.0,
+       "cells": 7,
+       "board": "c1",
+       "cooling": "none",
+       "pwm": 30000,
+       "hold_A": 1.2,
+       "burst_A": 2.906,
+       "move_A": 2.906,
+       "volts": 1.824,
+       "least": 0.72,
+       "limit": "motor torque",
+       "ok": true,
+       "clamp_room_V": 14.236,
+       "diode_room_V": 11.213,
+       "rotor_inertia": 0.0
+      },
+      "best_margins": {
+       "motor torque": 0.72,
+       "motor heat, standing": 1.085,
+       "drive heat": 1.6,
+       "drive current limit": 5.882,
+       "battery voltage for speed": 4.005,
+       "drive power limit": 30.763,
+       "supply spike": 1.933
+      }
+     },
+     "8": {
+      "passes": 14,
+      "of": 17,
+      "backup_too": 14,
+      "ratios": [
+       9.5,
+       10.0,
+       10.5,
+       11.0,
+       11.5,
+       12.0,
+       12.5,
+       13.0,
+       13.5,
+       14.0,
+       14.5,
+       15.0,
+       15.5,
+       16.0
+      ],
+      "drives": [
+       "c1"
+      ],
+      "motors": [
+       "project finger"
+      ],
+      "best": {
+       "cls": "finger",
+       "motor": "project finger",
+       "ratio": 16.0,
+       "cells": 8,
+       "board": "c1",
+       "cooling": "none",
+       "pwm": 30000,
+       "hold_A": 1.2,
+       "burst_A": 2.906,
+       "move_A": 2.906,
+       "volts": 1.824,
+       "least": 0.72,
+       "limit": "motor torque",
+       "ok": true,
+       "clamp_room_V": 12.9,
+       "diode_room_V": 3.267,
+       "rotor_inertia": 0.0
+      },
+      "best_margins": {
+       "motor torque": 0.72,
+       "motor heat, standing": 1.085,
+       "drive heat": 1.4,
+       "drive current limit": 5.882,
+       "battery voltage for speed": 4.72,
+       "drive power limit": 26.474,
+       "supply spike": 2.867
+      }
+     },
+     "9": {
+      "passes": 14,
+      "of": 17,
+      "backup_too": 0,
+      "ratios": [
+       9.5,
+       10.0,
+       10.5,
+       11.0,
+       11.5,
+       12.0,
+       12.5,
+       13.0,
+       13.5,
+       14.0,
+       14.5,
+       15.0,
+       15.5,
+       16.0
+      ],
+      "drives": [
+       "c1"
+      ],
+      "motors": [
+       "project finger"
+      ],
+      "best": {
+       "cls": "finger",
+       "motor": "project finger",
+       "ratio": 16.0,
+       "cells": 9,
+       "board": "c1",
+       "cooling": "none",
+       "pwm": 30000,
+       "hold_A": 1.2,
+       "burst_A": 2.906,
+       "move_A": 2.906,
+       "volts": 1.824,
+       "least": 0.72,
+       "limit": "motor torque",
+       "ok": true,
+       "clamp_room_V": 8.7,
+       "diode_room_V": -2.006,
+       "rotor_inertia": 0.0
+      },
+      "best_margins": {
+       "motor torque": 0.72,
+       "motor heat, standing": 1.085,
+       "drive heat": 1.2,
+       "drive current limit": 5.882,
+       "battery voltage for speed": 5.434,
+       "drive power limit": 22.184,
+       "supply spike": 1.933
+      }
+     },
+     "10": {
+      "passes": 14,
+      "of": 17,
+      "backup_too": 0,
+      "ratios": [
+       9.5,
+       10.0,
+       10.5,
+       11.0,
+       11.5,
+       12.0,
+       12.5,
+       13.0,
+       13.5,
+       14.0,
+       14.5,
+       15.0,
+       15.5,
+       16.0
+      ],
+      "drives": [
+       "c1"
+      ],
+      "motors": [
+       "project finger"
+      ],
+      "best": {
+       "cls": "finger",
+       "motor": "project finger",
+       "ratio": 16.0,
+       "cells": 10,
+       "board": "c1",
+       "cooling": "none",
+       "pwm": 30000,
+       "hold_A": 1.2,
+       "burst_A": 2.906,
+       "move_A": 2.906,
+       "volts": 1.824,
+       "least": 0.72,
+       "limit": "motor torque",
+       "ok": true,
+       "clamp_room_V": 4.5,
+       "diode_room_V": -6.005,
+       "rotor_inertia": 0.0
+      },
+      "best_margins": {
+       "motor torque": 0.72,
+       "motor heat, standing": 1.085,
+       "drive heat": 1.042,
+       "drive current limit": 5.882,
+       "battery voltage for speed": 6.149,
+       "drive power limit": 18.916,
+       "supply spike": 1.0
+      }
+     },
+     "11": {
+      "passes": 0,
+      "of": 17,
+      "backup_too": 0,
+      "ratios": [],
+      "drives": [],
+      "motors": [],
+      "best": {
+       "cls": "finger",
+       "motor": "project finger",
+       "ratio": 9.5,
+       "cells": 11,
+       "board": "c1",
+       "cooling": "none",
+       "pwm": 30000,
+       "hold_A": 2.021,
+       "burst_A": 4.895,
+       "move_A": 4.895,
+       "volts": 2.514,
+       "least": -0.111,
+       "limit": "supply spike",
+       "ok": false,
+       "clamp_room_V": -0.6,
+       "diode_room_V": -12.578,
+       "rotor_inertia": 0.0
+      },
+      "best_margins": {
+       "motor torque": 0.022,
+       "motor heat, standing": 0.238,
+       "drive heat": 0.108,
+       "drive current limit": 3.086,
+       "battery voltage for speed": 4.707,
+       "drive power limit": 7.357,
+       "supply spike": -0.111
+      }
+     },
+     "12": {
+      "passes": 0,
+      "of": 17,
+      "backup_too": 0,
+      "ratios": [],
+      "drives": [],
+      "motors": [],
+      "best": {
+       "cls": "finger",
+       "motor": "project finger",
+       "ratio": 9.5,
+       "cells": 12,
+       "board": "c1",
+       "cooling": "none",
+       "pwm": 30000,
+       "hold_A": 2.021,
+       "burst_A": 4.895,
+       "move_A": 4.895,
+       "volts": 2.514,
+       "least": -0.897,
+       "limit": "supply spike",
+       "ok": false,
+       "clamp_room_V": -5.2,
+       "diode_room_V": -16.692,
+       "rotor_inertia": 0.0
+      },
+      "best_margins": {
+       "motor torque": 0.022,
+       "motor heat, standing": 0.238,
+       "drive heat": 0.064,
+       "drive current limit": 3.086,
+       "battery voltage for speed": 5.226,
+       "drive power limit": 7.357,
+       "supply spike": -0.897
+      }
+     }
+    },
+    "tried": 119,
+    "passed": 70,
+    "passed_with_the_clamp_dead_too": 42,
+    "least_with_backup": 0.720430107526882,
+    "passed_with_the_old_clamp": 70,
+    "stopped_by": {
+     "motor torque": 21,
+     "supply spike": 28
+    }
+   },
+   "bad day": {
+    "by_cells": {
+     "6": {
+      "passes": 7,
+      "of": 17,
+      "backup_too": 7,
+      "ratios": [
+       13.0,
+       13.5,
+       14.0,
+       14.5,
+       15.0,
+       15.5,
+       16.0
+      ],
+      "drives": [
+       "c1"
+      ],
+      "motors": [
+       "project finger"
+      ],
+      "best": {
+       "cls": "finger",
+       "motor": "project finger",
+       "ratio": 16.0,
+       "cells": 6,
+       "board": "c1",
+       "cooling": "none",
+       "pwm": 30000,
+       "hold_A": 1.694,
+       "burst_A": 4.028,
+       "move_A": 4.028,
+       "volts": 2.861,
+       "least": 0.241,
+       "limit": "motor torque",
+       "ok": true,
+       "clamp_room_V": 14.236,
+       "diode_room_V": 16.489,
+       "rotor_inertia": 0.0
+      },
+      "best_margins": {
+       "motor torque": 0.241,
+       "motor heat, standing": 0.295,
+       "drive heat": 0.79,
+       "drive current limit": 3.966,
+       "battery voltage for speed": 1.735,
+       "drive power limit": 14.322,
+       "supply spike": 1.231
+      }
+     },
+     "7": {
+      "passes": 7,
+      "of": 17,
+      "backup_too": 7,
+      "ratios": [
+       13.0,
+       13.5,
+       14.0,
+       14.5,
+       15.0,
+       15.5,
+       16.0
+      ],
+      "drives": [
+       "c1"
+      ],
+      "motors": [
+       "project finger"
+      ],
+      "best": {
+       "cls": "finger",
+       "motor": "project finger",
+       "ratio": 16.0,
+       "cells": 7,
+       "board": "c1",
+       "cooling": "none",
+       "pwm": 30000,
+       "hold_A": 1.694,
+       "burst_A": 4.028,
+       "move_A": 4.028,
+       "volts": 2.861,
+       "least": 0.241,
+       "limit": "motor torque",
+       "ok": true,
+       "clamp_room_V": 14.236,
+       "diode_room_V": 11.213,
+       "rotor_inertia": 0.0
+      },
+      "best_margins": {
+       "motor torque": 0.241,
+       "motor heat, standing": 0.295,
+       "drive heat": 0.657,
+       "drive current limit": 3.966,
+       "battery voltage for speed": 2.191,
+       "drive power limit": 13.662,
+       "supply spike": 1.933
+      }
+     },
+     "8": {
+      "passes": 7,
+      "of": 17,
+      "backup_too": 7,
+      "ratios": [
+       13.0,
+       13.5,
+       14.0,
+       14.5,
+       15.0,
+       15.5,
+       16.0
+      ],
+      "drives": [
+       "c1"
+      ],
+      "motors": [
+       "project finger"
+      ],
+      "best": {
+       "cls": "finger",
+       "motor": "project finger",
+       "ratio": 16.0,
+       "cells": 8,
+       "board": "c1",
+       "cooling": "none",
+       "pwm": 30000,
+       "hold_A": 1.694,
+       "burst_A": 4.028,
+       "move_A": 4.028,
+       "volts": 2.861,
+       "least": 0.241,
+       "limit": "motor torque",
+       "ok": true,
+       "clamp_room_V": 12.9,
+       "diode_room_V": 3.267,
+       "rotor_inertia": 0.0
+      },
+      "best_margins": {
+       "motor torque": 0.241,
+       "motor heat, standing": 0.295,
+       "drive heat": 0.53,
+       "drive current limit": 3.966,
+       "battery voltage for speed": 2.647,
+       "drive power limit": 11.682,
+       "supply spike": 2.867
+      }
+     },
+     "9": {
+      "passes": 7,
+      "of": 17,
+      "backup_too": 0,
+      "ratios": [
+       13.0,
+       13.5,
+       14.0,
+       14.5,
+       15.0,
+       15.5,
+       16.0
+      ],
+      "drives": [
+       "c1"
+      ],
+      "motors": [
+       "project finger"
+      ],
+      "best": {
+       "cls": "finger",
+       "motor": "project finger",
+       "ratio": 16.0,
+       "cells": 9,
+       "board": "c1",
+       "cooling": "none",
+       "pwm": 30000,
+       "hold_A": 1.694,
+       "burst_A": 4.028,
+       "move_A": 4.028,
+       "volts": 2.861,
+       "least": 0.241,
+       "limit": "motor torque",
+       "ok": true,
+       "clamp_room_V": 8.7,
+       "diode_room_V": -2.006,
+       "rotor_inertia": 0.0
+      },
+      "best_margins": {
+       "motor torque": 0.241,
+       "motor heat, standing": 0.295,
+       "drive heat": 0.402,
+       "drive current limit": 3.966,
+       "battery voltage for speed": 3.103,
+       "drive power limit": 9.702,
+       "supply spike": 1.933
+      }
+     },
+     "10": {
+      "passes": 7,
+      "of": 17,
+      "backup_too": 0,
+      "ratios": [
+       13.0,
+       13.5,
+       14.0,
+       14.5,
+       15.0,
+       15.5,
+       16.0
+      ],
+      "drives": [
+       "c1"
+      ],
+      "motors": [
+       "project finger"
+      ],
+      "best": {
+       "cls": "finger",
+       "motor": "project finger",
+       "ratio": 16.0,
+       "cells": 10,
+       "board": "c1",
+       "cooling": "none",
+       "pwm": 30000,
+       "hold_A": 1.694,
+       "burst_A": 4.028,
+       "move_A": 4.028,
+       "volts": 2.861,
+       "least": 0.241,
+       "limit": "motor torque",
+       "ok": true,
+       "clamp_room_V": 4.5,
+       "diode_room_V": -6.005,
+       "rotor_inertia": 0.0
+      },
+      "best_margins": {
+       "motor torque": 0.241,
+       "motor heat, standing": 0.295,
+       "drive heat": 0.301,
+       "drive current limit": 3.966,
+       "battery voltage for speed": 3.559,
+       "drive power limit": 8.193,
+       "supply spike": 1.0
+      }
+     },
+     "11": {
+      "passes": 0,
+      "of": 17,
+      "backup_too": 0,
+      "ratios": [],
+      "drives": [],
+      "motors": [],
+      "best": {
+       "cls": "finger",
+       "motor": "project finger",
+       "ratio": 13.0,
+       "cells": 11,
+       "board": "c1",
+       "cooling": "none",
+       "pwm": 30000,
+       "hold_A": 2.085,
+       "burst_A": 4.957,
+       "move_A": 4.957,
+       "volts": 3.299,
+       "least": -0.111,
+       "limit": "supply spike",
+       "ok": false,
+       "clamp_room_V": -0.6,
+       "diode_room_V": -12.578,
+       "rotor_inertia": 0.0
+      },
+      "best_margins": {
+       "motor torque": 0.009,
+       "motor heat, standing": 0.052,
+       "drive heat": -0.033,
+       "drive current limit": 3.034,
+       "battery voltage for speed": 3.348,
+       "drive power limit": 5.377,
+       "supply spike": -0.111
+      }
+     },
+     "12": {
+      "passes": 0,
+      "of": 17,
+      "backup_too": 0,
+      "ratios": [],
+      "drives": [],
+      "motors": [],
+      "best": {
+       "cls": "finger",
+       "motor": "project finger",
+       "ratio": 13.0,
+       "cells": 12,
+       "board": "c1",
+       "cooling": "none",
+       "pwm": 30000,
+       "hold_A": 2.085,
+       "burst_A": 4.957,
+       "move_A": 4.957,
+       "volts": 3.299,
+       "least": -0.897,
+       "limit": "supply spike",
+       "ok": false,
+       "clamp_room_V": -5.2,
+       "diode_room_V": -16.692,
+       "rotor_inertia": 0.0
+      },
+      "best_margins": {
+       "motor torque": 0.009,
+       "motor heat, standing": 0.052,
+       "drive heat": -0.072,
+       "drive current limit": 3.034,
+       "battery voltage for speed": 3.744,
+       "drive power limit": 5.377,
+       "supply spike": -0.897
+      }
+     }
+    },
+    "tried": 119,
+    "passed": 35,
+    "passed_with_the_clamp_dead_too": 21,
+    "least_with_backup": 0.24137931034482785,
+    "passed_with_the_old_clamp": 35,
+    "stopped_by": {
+     "motor torque": 70,
+     "supply spike": 14
+    }
+   }
+  },
+  "arm": {
+   "expected": {
+    "by_cells": {
+     "6": {
+      "passes": 1215,
+      "of": 1836,
+      "backup_too": 1215,
+      "ratios": [
+       8.0,
+       8.5,
+       9.0,
+       9.5,
+       10.0,
+       10.5,
+       11.0,
+       11.5,
+       12.0,
+       12.5,
+       13.0,
+       13.5,
+       14.0,
+       14.5,
+       15.0,
+       15.5,
+       16.0
+      ],
+      "drives": [
+       "c1",
+       "n1",
+       "r4",
+       "x1"
+      ],
+      "motors": [
+       "D5065",
+       "D6374",
+       "M8325s",
+       "MAD8318",
+       "RI100",
+       "RI80",
+       "RI85-PH",
+       "be8108",
+       "mj5208"
+      ],
+      "best": {
+       "cls": "arm",
+       "motor": "D6374",
+       "ratio": 9.5,
+       "cells": 6,
+       "board": "x1",
+       "cooling": "heatspreader",
+       "pwm": 15000,
+       "hold_A": 7.505,
+       "burst_A": 21.213,
+       "move_A": 25.177,
+       "volts": 3.032,
+       "least": 1.521,
+       "limit": "supply spike",
+       "ok": true,
+       "clamp_room_V": 17.374,
+       "diode_room_V": 19.491,
+       "rotor_inertia": 0.026
+      },
+      "best_margins": {
+       "motor torque": 1.916,
+       "motor heat, standing": 1.609,
+       "drive heat": 1.55,
+       "drive current limit": 3.766,
+       "battery voltage for speed": 1.865,
+       "drive power limit": 7.851,
+       "supply spike": 1.521
+      }
+     },
+     "7": {
+      "passes": 1200,
+      "of": 1836,
+      "backup_too": 1200,
+      "ratios": [
+       8.0,
+       8.5,
+       9.0,
+       9.5,
+       10.0,
+       10.5,
+       11.0,
+       11.5,
+       12.0,
+       12.5,
+       13.0,
+       13.5,
+       14.0,
+       14.5,
+       15.0,
+       15.5,
+       16.0
+      ],
+      "drives": [
+       "c1",
+       "n1",
+       "r4",
+       "x1"
+      ],
+      "motors": [
+       "D5065",
+       "D6374",
+       "M8325s",
+       "MAD8318",
+       "RI100",
+       "RI80",
+       "RI85-PH",
+       "be8108",
+       "mj5208"
+      ],
+      "best": {
+       "cls": "arm",
+       "motor": "D6374",
+       "ratio": 11.5,
+       "cells": 7,
+       "board": "x1",
+       "cooling": "fan_12v",
+       "pwm": 15000,
+       "hold_A": 6.196,
+       "burst_A": 17.446,
+       "move_A": 21.432,
+       "volts": 3.208,
+       "least": 2.159,
+       "limit": "battery voltage for speed",
+       "ok": true,
+       "clamp_room_V": 16.973,
+       "diode_room_V": 14.207,
+       "rotor_inertia": 0.039
+      },
+      "best_margins": {
+       "motor torque": 2.407,
+       "motor heat, standing": 2.16,
+       "drive heat": 3.557,
+       "drive current limit": 4.599,
+       "battery voltage for speed": 2.159,
+       "drive power limit": 8.808,
+       "supply spike": 2.226
+      }
+     },
+     "8": {
+      "passes": 1183,
+      "of": 1836,
+      "backup_too": 659,
+      "ratios": [
+       8.0,
+       8.5,
+       9.0,
+       9.5,
+       10.0,
+       10.5,
+       11.0,
+       11.5,
+       12.0,
+       12.5,
+       13.0,
+       13.5,
+       14.0,
+       14.5,
+       15.0,
+       15.5,
+       16.0
+      ],
+      "drives": [
+       "c1",
+       "n1",
+       "r4",
+       "x1"
+      ],
+      "motors": [
+       "D5065",
+       "D6374",
+       "M8325s",
+       "MAD8318",
+       "RI100",
+       "RI80",
+       "RI85-PH",
+       "be8108",
+       "mj5208"
+      ],
+      "best": {
+       "cls": "arm",
+       "motor": "MAD8318",
+       "ratio": 10.0,
+       "cells": 8,
+       "board": "x1",
+       "cooling": "fan_12v",
+       "pwm": 15000,
+       "hold_A": 5.66,
+       "burst_A": 15.805,
+       "move_A": 17.855,
+       "volts": 2.844,
+       "least": 3.072,
+       "limit": "battery voltage for speed",
+       "ok": true,
+       "clamp_room_V": 15.9,
+       "diode_room_V": 6.25,
+       "rotor_inertia": 0.06
+      },
+      "best_margins": {
+       "motor torque": 4.341,
+       "motor heat, standing": 3.165,
+       "drive heat": 3.871,
+       "drive current limit": 5.721,
+       "battery voltage for speed": 3.072,
+       "drive power limit": 12.235,
+       "supply spike": 3.533
+      }
+     },
+     "9": {
+      "passes": 1162,
+      "of": 1836,
+      "backup_too": 635,
+      "ratios": [
+       8.0,
+       8.5,
+       9.0,
+       9.5,
+       10.0,
+       10.5,
+       11.0,
+       11.5,
+       12.0,
+       12.5,
+       13.0,
+       13.5,
+       14.0,
+       14.5,
+       15.0,
+       15.5,
+       16.0
+      ],
+      "drives": [
+       "c1",
+       "n1",
+       "r4",
+       "x1"
+      ],
+      "motors": [
+       "D5065",
+       "D6374",
+       "M8325s",
+       "MAD8318",
+       "RI100",
+       "RI80",
+       "RI85-PH",
+       "be8108",
+       "mj5208"
+      ],
+      "best": {
+       "cls": "arm",
+       "motor": "D6374",
+       "ratio": 13.5,
+       "cells": 9,
+       "board": "x1",
+       "cooling": "fan_12v",
+       "pwm": 15000,
+       "hold_A": 5.277,
+       "burst_A": 14.823,
+       "move_A": 18.854,
+       "volts": 3.443,
+       "least": 2.6,
+       "limit": "supply spike",
+       "ok": true,
+       "clamp_room_V": 11.7,
+       "diode_room_V": 0.979,
+       "rotor_inertia": 0.053
+      },
+      "best_margins": {
+       "motor torque": 2.861,
+       "motor heat, standing": 2.71,
+       "drive heat": 4.072,
+       "drive current limit": 5.365,
+       "battery voltage for speed": 2.784,
+       "drive power limit": 8.205,
+       "supply spike": 2.6
+      }
+     },
+     "10": {
+      "passes": 622,
+      "of": 1836,
+      "backup_too": 0,
+      "ratios": [
+       8.0,
+       8.5,
+       9.0,
+       9.5,
+       10.0,
+       10.5,
+       11.0,
+       11.5,
+       12.0,
+       12.5,
+       13.0,
+       13.5,
+       14.0,
+       14.5,
+       15.0,
+       15.5,
+       16.0
+      ],
+      "drives": [
+       "c1",
+       "n1",
+       "x1"
+      ],
+      "motors": [
+       "D5065",
+       "D6374",
+       "M8325s",
+       "MAD8318",
+       "RI100",
+       "RI80",
+       "RI85-PH",
+       "be8108",
+       "mj5208"
+      ],
+      "best": {
+       "cls": "arm",
+       "motor": "D6374",
+       "ratio": 15.5,
+       "cells": 10,
+       "board": "n1",
+       "cooling": "fan_5v",
+       "pwm": 20000,
+       "hold_A": 4.595,
+       "burst_A": 12.889,
+       "move_A": 16.978,
+       "volts": 3.758,
+       "least": 1.667,
+       "limit": "supply spike",
+       "ok": true,
+       "clamp_room_V": 7.5,
+       "diode_room_V": -3.027,
+       "rotor_inertia": 0.07
+      },
+      "best_margins": {
+       "motor torque": 3.279,
+       "motor heat, standing": 3.261,
+       "drive heat": 1.683,
+       "drive current limit": 4.89,
+       "battery voltage for speed": 2.725,
+       "drive power limit": 7.782,
+       "supply spike": 1.667
+      }
+     },
+     "11": {
+      "passes": 589,
+      "of": 1836,
+      "backup_too": 0,
+      "ratios": [
+       8.0,
+       8.5,
+       9.0,
+       9.5,
+       10.0,
+       10.5,
+       11.0,
+       11.5,
+       12.0,
+       12.5,
+       13.0,
+       13.5,
+       14.0,
+       14.5,
+       15.0,
+       15.5,
+       16.0
+      ],
+      "drives": [
+       "n1",
+       "x1"
+      ],
+      "motors": [
+       "D5065",
+       "D6374",
+       "M8325s",
+       "MAD8318",
+       "RI100",
+       "RI80",
+       "RI85-PH",
+       "be8108",
+       "mj5208"
+      ],
+      "best": {
+       "cls": "arm",
+       "motor": "be8108",
+       "ratio": 11.0,
+       "cells": 11,
+       "board": "n1",
+       "cooling": "fan_5v",
+       "pwm": 20000,
+       "hold_A": 5.788,
+       "burst_A": 16.165,
+       "move_A": 16.751,
+       "volts": 4.334,
+       "least": 0.444,
+       "limit": "supply spike",
+       "ok": true,
+       "clamp_room_V": 2.4,
+       "diode_room_V": -9.565,
+       "rotor_inertia": 0.015
+      },
+      "best_margins": {
+       "motor torque": 1.581,
+       "motor heat, standing": 0.448,
+       "drive heat": 1.016,
+       "drive current limit": 4.97,
+       "battery voltage for speed": 2.553,
+       "drive power limit": 5.303,
+       "supply spike": 0.444
+      }
+     },
+     "12": {
+      "passes": 0,
+      "of": 1836,
+      "backup_too": 0,
+      "ratios": [],
+      "drives": [],
+      "motors": [],
+      "best": {
+       "cls": "arm",
+       "motor": "mj5208",
+       "ratio": 10.0,
+       "cells": 12,
+       "board": "n1",
+       "cooling": "fan_5v",
+       "pwm": 20000,
+       "hold_A": 14.337,
+       "burst_A": 48.516,
+       "move_A": 49.494,
+       "volts": 4.12,
+       "least": -0.379,
+       "limit": "supply spike",
+       "ok": false,
+       "clamp_room_V": -2.2,
+       "diode_room_V": -13.664,
+       "rotor_inertia": 0.007
+      },
+      "best_margins": {
+       "motor torque": 0.101,
+       "motor heat, standing": -0.369,
+       "drive heat": -0.237,
+       "drive current limit": 1.02,
+       "battery voltage for speed": 3.077,
+       "drive power limit": 1.315,
+       "supply spike": -0.379
+      }
+     }
+    },
+    "tried": 12852,
+    "passed": 5971,
+    "passed_with_the_clamp_dead_too": 3709,
+    "least_with_backup": 3.071682417702098,
+    "passed_with_the_old_clamp": 3871,
+    "stopped_by": {
+     "motor torque": 252,
+     "drive heat": 3728,
+     "supply spike": 2328,
+     "motor heat, standing": 570,
+     "drive power limit": 3
+    }
+   },
+   "bad day": {
+    "by_cells": {
+     "6": {
+      "passes": 1016,
+      "of": 1836,
+      "backup_too": 1016,
+      "ratios": [
+       8.0,
+       8.5,
+       9.0,
+       9.5,
+       10.0,
+       10.5,
+       11.0,
+       11.5,
+       12.0,
+       12.5,
+       13.0,
+       13.5,
+       14.0,
+       14.5,
+       15.0,
+       15.5,
+       16.0
+      ],
+      "drives": [
+       "n1",
+       "r4",
+       "x1"
+      ],
+      "motors": [
+       "D5065",
+       "D6374",
+       "M8325s",
+       "MAD8318",
+       "RI100",
+       "RI80",
+       "RI85-PH",
+       "be8108"
+      ],
+      "best": {
+       "cls": "arm",
+       "motor": "MAD8318",
+       "ratio": 8.5,
+       "cells": 6,
+       "board": "x1",
+       "cooling": "fan_12v",
+       "pwm": 15000,
+       "hold_A": 8.748,
+       "burst_A": 23.178,
+       "move_A": 25.42,
+       "volts": 2.919,
+       "least": 1.355,
+       "limit": "supply spike",
+       "ok": true,
+       "clamp_room_V": 16.572,
+       "diode_room_V": 19.476,
+       "rotor_inertia": 0.043
+      },
+      "best_margins": {
+       "motor torque": 2.751,
+       "motor heat, standing": 1.363,
+       "drive heat": 2.236,
+       "drive current limit": 3.721,
+       "battery voltage for speed": 1.975,
+       "drive power limit": 8.748,
+       "supply spike": 1.355
+      }
+     },
+     "7": {
+      "passes": 1011,
+      "of": 1836,
+      "backup_too": 1011,
+      "ratios": [
+       8.0,
+       8.5,
+       9.0,
+       9.5,
+       10.0,
+       10.5,
+       11.0,
+       11.5,
+       12.0,
+       12.5,
+       13.0,
+       13.5,
+       14.0,
+       14.5,
+       15.0,
+       15.5,
+       16.0
+      ],
+      "drives": [
+       "n1",
+       "r4",
+       "x1"
+      ],
+      "motors": [
+       "D5065",
+       "D6374",
+       "M8325s",
+       "MAD8318",
+       "RI100",
+       "RI80",
+       "RI85-PH",
+       "be8108"
+      ],
+      "best": {
+       "cls": "arm",
+       "motor": "M8325s",
+       "ratio": 9.0,
+       "cells": 7,
+       "board": "x1",
+       "cooling": "fan_12v",
+       "pwm": 15000,
+       "hold_A": 6.89,
+       "burst_A": 18.334,
+       "move_A": 20.819,
+       "volts": 3.359,
+       "least": 1.978,
+       "limit": "supply spike",
+       "ok": true,
+       "clamp_room_V": 16.338,
+       "diode_room_V": 14.193,
+       "rotor_inertia": 0.044
+      },
+      "best_margins": {
+       "motor torque": 2.528,
+       "motor heat, standing": 2.049,
+       "drive heat": 2.977,
+       "drive current limit": 4.764,
+       "battery voltage for speed": 2.016,
+       "drive power limit": 9.361,
+       "supply spike": 1.978
+      }
+     },
+     "8": {
+      "passes": 991,
+      "of": 1836,
+      "backup_too": 543,
+      "ratios": [
+       8.0,
+       8.5,
+       9.0,
+       9.5,
+       10.0,
+       10.5,
+       11.0,
+       11.5,
+       12.0,
+       12.5,
+       13.0,
+       13.5,
+       14.0,
+       14.5,
+       15.0,
+       15.5,
+       16.0
+      ],
+      "drives": [
+       "n1",
+       "r4",
+       "x1"
+      ],
+      "motors": [
+       "D5065",
+       "D6374",
+       "M8325s",
+       "MAD8318",
+       "RI100",
+       "RI80",
+       "RI85-PH",
+       "be8108"
+      ],
+      "best": {
+       "cls": "arm",
+       "motor": "MAD8318",
+       "ratio": 12.0,
+       "cells": 8,
+       "board": "x1",
+       "cooling": "fan_12v",
+       "pwm": 15000,
+       "hold_A": 6.197,
+       "burst_A": 16.418,
+       "move_A": 18.742,
+       "volts": 3.479,
+       "least": 2.328,
+       "limit": "battery voltage for speed",
+       "ok": true,
+       "clamp_room_V": 15.9,
+       "diode_room_V": 6.239,
+       "rotor_inertia": 0.086
+      },
+      "best_margins": {
+       "motor torque": 4.088,
+       "motor heat, standing": 2.337,
+       "drive heat": 3.275,
+       "drive current limit": 5.403,
+       "battery voltage for speed": 2.328,
+       "drive power limit": 10.21,
+       "supply spike": 3.533
+      }
+     },
+     "9": {
+      "passes": 965,
+      "of": 1836,
+      "backup_too": 524,
+      "ratios": [
+       8.0,
+       8.5,
+       9.0,
+       9.5,
+       10.0,
+       10.5,
+       11.0,
+       11.5,
+       12.0,
+       12.5,
+       13.0,
+       13.5,
+       14.0,
+       14.5,
+       15.0,
+       15.5,
+       16.0
+      ],
+      "drives": [
+       "n1",
+       "r4",
+       "x1"
+      ],
+      "motors": [
+       "D5065",
+       "D6374",
+       "M8325s",
+       "MAD8318",
+       "RI100",
+       "RI80",
+       "RI85-PH",
+       "be8108"
+      ],
+      "best": {
+       "cls": "arm",
+       "motor": "M8325s",
+       "ratio": 10.5,
+       "cells": 9,
+       "board": "x1",
+       "cooling": "fan_12v",
+       "pwm": 15000,
+       "hold_A": 5.905,
+       "burst_A": 15.694,
+       "move_A": 18.207,
+       "volts": 3.666,
+       "least": 2.554,
+       "limit": "battery voltage for speed",
+       "ok": true,
+       "clamp_room_V": 11.7,
+       "diode_room_V": 0.963,
+       "rotor_inertia": 0.06
+      },
+      "best_margins": {
+       "motor torque": 3.029,
+       "motor heat, standing": 2.558,
+       "drive heat": 3.337,
+       "drive current limit": 5.591,
+       "battery voltage for speed": 2.554,
+       "drive power limit": 8.68,
+       "supply spike": 2.6
+      }
+     },
+     "10": {
+      "passes": 501,
+      "of": 1836,
+      "backup_too": 0,
+      "ratios": [
+       8.0,
+       8.5,
+       9.0,
+       9.5,
+       10.0,
+       10.5,
+       11.0,
+       11.5,
+       12.0,
+       12.5,
+       13.0,
+       13.5,
+       14.0,
+       14.5,
+       15.0,
+       15.5,
+       16.0
+      ],
+      "drives": [
+       "n1",
+       "x1"
+      ],
+      "motors": [
+       "D5065",
+       "D6374",
+       "M8325s",
+       "MAD8318",
+       "RI100",
+       "RI80",
+       "RI85-PH",
+       "be8108"
+      ],
+      "best": {
+       "cls": "arm",
+       "motor": "D6374",
+       "ratio": 15.0,
+       "cells": 10,
+       "board": "x1",
+       "cooling": "fan_12v",
+       "pwm": 15000,
+       "hold_A": 6.242,
+       "burst_A": 16.659,
+       "move_A": 21.237,
+       "volts": 4.143,
+       "least": 1.667,
+       "limit": "supply spike",
+       "ok": true,
+       "clamp_room_V": 7.5,
+       "diode_room_V": -3.031,
+       "rotor_inertia": 0.066
+      },
+      "best_margins": {
+       "motor torque": 2.438,
+       "motor heat, standing": 1.751,
+       "drive heat": 2.989,
+       "drive current limit": 4.651,
+       "battery voltage for speed": 2.494,
+       "drive power limit": 4.129,
+       "supply spike": 1.667
+      }
+     },
+     "11": {
+      "passes": 479,
+      "of": 1836,
+      "backup_too": 0,
+      "ratios": [
+       8.0,
+       8.5,
+       9.0,
+       9.5,
+       10.0,
+       10.5,
+       11.0,
+       11.5,
+       12.0,
+       12.5,
+       13.0,
+       13.5,
+       14.0,
+       14.5,
+       15.0,
+       15.5,
+       16.0
+      ],
+      "drives": [
+       "n1",
+       "x1"
+      ],
+      "motors": [
+       "D5065",
+       "D6374",
+       "M8325s",
+       "MAD8318",
+       "RI100",
+       "RI80",
+       "RI85-PH",
+       "be8108"
+      ],
+      "best": {
+       "cls": "arm",
+       "motor": "D6374",
+       "ratio": 13.0,
+       "cells": 11,
+       "board": "n1",
+       "cooling": "fan_5v",
+       "pwm": 20000,
+       "hold_A": 7.205,
+       "burst_A": 19.277,
+       "move_A": 23.809,
+       "volts": 4.006,
+       "least": 0.444,
+       "limit": "supply spike",
+       "ok": true,
+       "clamp_room_V": 2.4,
+       "diode_room_V": -9.594,
+       "rotor_inertia": 0.049
+      },
+      "best_margins": {
+       "motor torque": 2.077,
+       "motor heat, standing": 1.383,
+       "drive heat": 0.472,
+       "drive current limit": 3.2,
+       "battery voltage for speed": 2.844,
+       "drive power limit": 4.015,
+       "supply spike": 0.444
+      }
+     },
+     "12": {
+      "passes": 0,
+      "of": 1836,
+      "backup_too": 0,
+      "ratios": [],
+      "drives": [],
+      "motors": [],
+      "best": {
+       "cls": "arm",
+       "motor": "mj5208",
+       "ratio": 15.0,
+       "cells": 12,
+       "board": "n1",
+       "cooling": "fan_5v",
+       "pwm": 20000,
+       "hold_A": 12.559,
+       "burst_A": 36.917,
+       "move_A": 37.851,
+       "volts": 4.502,
+       "least": -0.379,
+       "limit": "supply spike",
+       "ok": false,
+       "clamp_room_V": -2.2,
+       "diode_room_V": -13.664,
+       "rotor_inertia": 0.015
+      },
+      "best_margins": {
+       "motor torque": 0.319,
+       "motor heat, standing": -0.368,
+       "drive heat": -0.212,
+       "drive current limit": 1.642,
+       "battery voltage for speed": 2.731,
+       "drive power limit": 1.834,
+       "supply spike": -0.379
+      }
+     }
+    },
+    "tried": 12852,
+    "passed": 4963,
+    "passed_with_the_clamp_dead_too": 3094,
+    "least_with_backup": 2.5539481551127476,
+    "passed_with_the_old_clamp": 3171,
+    "stopped_by": {
+     "motor torque": 588,
+     "drive heat": 4130,
+     "supply spike": 2128,
+     "motor heat, standing": 1009,
+     "drive power limit": 21,
+     "battery voltage for speed": 13
+    }
+   }
+  },
+  "heavy": {
+   "expected": {
+    "by_cells": {
+     "6": {
+      "passes": 0,
+      "of": 935,
+      "backup_too": 0,
+      "ratios": [],
+      "drives": [],
+      "motors": [],
+      "best": {
+       "cls": "heavy",
+       "motor": "M8325s",
+       "ratio": 10.0,
+       "cells": 6,
+       "board": "x1",
+       "cooling": "fan_12v",
+       "pwm": 15000,
+       "hold_A": 23.511,
+       "burst_A": 47.724,
+       "move_A": 59.133,
+       "volts": 8.691,
+       "least": -0.001,
+       "limit": "battery voltage for speed",
+       "ok": false,
+       "clamp_room_V": 23.76,
+       "diode_room_V": 19.603,
+       "rotor_inertia": 0.054
+      },
+      "best_margins": {
+       "motor torque": 0.299,
+       "motor heat, standing": 0.019,
+       "drive heat": 0.482,
+       "drive current limit": 1.029,
+       "battery voltage for speed": -0.001,
+       "drive power limit": 0.367,
+       "supply spike": 4.714
+      }
+     },
+     "7": {
+      "passes": 23,
+      "of": 935,
+      "backup_too": 23,
+      "ratios": [
+       10.0,
+       10.5,
+       11.0,
+       11.5,
+       12.0,
+       12.5,
+       13.0,
+       13.5,
+       14.0
+      ],
+      "drives": [
+       "x1"
+      ],
+      "motors": [
+       "M8325s",
+       "MAD8318"
+      ],
+      "best": {
+       "cls": "heavy",
+       "motor": "M8325s",
+       "ratio": 11.0,
+       "cells": 7,
+       "board": "x1",
+       "cooling": "fan_12v",
+       "pwm": 15000,
+       "hold_A": 21.342,
+       "burst_A": 43.122,
+       "move_A": 55.0,
+       "volts": 9.218,
+       "least": 0.099,
+       "limit": "battery voltage for speed",
+       "ok": true,
+       "clamp_room_V": 20.1,
+       "diode_room_V": 14.318,
+       "rotor_inertia": 0.066
+      },
+      "best_margins": {
+       "motor torque": 0.387,
+       "motor heat, standing": 0.122,
+       "drive heat": 0.596,
+       "drive current limit": 1.182,
+       "battery voltage for speed": 0.099,
+       "drive power limit": 0.379,
+       "supply spike": 4.467
+      }
+     },
+     "8": {
+      "passes": 47,
+      "of": 935,
+      "backup_too": 47,
+      "ratios": [
+       10.0,
+       10.5,
+       11.0,
+       11.5,
+       12.0,
+       12.5,
+       13.0,
+       13.5,
+       14.0,
+       14.5,
+       15.0,
+       15.5,
+       16.0
+      ],
+      "drives": [
+       "x1"
+      ],
+      "motors": [
+       "M8325s",
+       "MAD8318"
+      ],
+      "best": {
+       "cls": "heavy",
+       "motor": "M8325s",
+       "ratio": 12.0,
+       "cells": 8,
+       "board": "x1",
+       "cooling": "fan_12v",
+       "pwm": 15000,
+       "hold_A": 19.542,
+       "burst_A": 39.349,
+       "move_A": 51.752,
+       "volts": 9.775,
+       "least": 0.185,
+       "limit": "battery voltage for speed",
+       "ok": true,
+       "clamp_room_V": 15.9,
+       "diode_room_V": 6.369,
+       "rotor_inertia": 0.078
+      },
+      "best_margins": {
+       "motor torque": 0.467,
+       "motor heat, standing": 0.226,
+       "drive heat": 0.702,
+       "drive current limit": 1.319,
+       "battery voltage for speed": 0.185,
+       "drive power limit": 0.377,
+       "supply spike": 3.533
+      }
+     },
+     "9": {
+      "passes": 53,
+      "of": 935,
+      "backup_too": 53,
+      "ratios": [
+       10.0,
+       10.5,
+       11.0,
+       11.5,
+       12.0,
+       12.5,
+       13.0,
+       13.5,
+       14.0,
+       14.5,
+       15.0,
+       15.5,
+       16.0
+      ],
+      "drives": [
+       "x1"
+      ],
+      "motors": [
+       "M8325s",
+       "MAD8318"
+      ],
+      "best": {
+       "cls": "heavy",
+       "motor": "M8325s",
+       "ratio": 12.5,
+       "cells": 9,
+       "board": "x1",
+       "cooling": "fan_12v",
+       "pwm": 20000,
+       "hold_A": 18.752,
+       "burst_A": 37.705,
+       "move_A": 50.387,
+       "volts": 10.062,
+       "least": 0.252,
+       "limit": "battery voltage for speed",
+       "ok": true,
+       "clamp_room_V": 11.7,
+       "diode_room_V": 1.093,
+       "rotor_inertia": 0.085
+      },
+      "best_margins": {
+       "motor torque": 0.504,
+       "motor heat, standing": 0.277,
+       "drive heat": 0.523,
+       "drive current limit": 1.382,
+       "battery voltage for speed": 0.252,
+       "drive power limit": 0.623,
+       "supply spike": 2.6
+      }
+     },
+     "10": {
+      "passes": 22,
+      "of": 935,
+      "backup_too": 0,
+      "ratios": [
+       10.0,
+       10.5,
+       11.0,
+       11.5,
+       12.0,
+       12.5,
+       13.0,
+       13.5,
+       14.0,
+       14.5,
+       15.0,
+       15.5,
+       16.0
+      ],
+      "drives": [
+       "x1"
+      ],
+      "motors": [
+       "M8325s",
+       "MAD8318"
+      ],
+      "best": {
+       "cls": "heavy",
+       "motor": "M8325s",
+       "ratio": 11.5,
+       "cells": 10,
+       "board": "x1",
+       "cooling": "fan_12v",
+       "pwm": 20000,
+       "hold_A": 20.403,
+       "burst_A": 41.147,
+       "move_A": 53.282,
+       "volts": 9.494,
+       "least": 0.15,
+       "limit": "drive power limit",
+       "ok": true,
+       "clamp_room_V": 7.5,
+       "diode_room_V": -2.869,
+       "rotor_inertia": 0.072
+      },
+      "best_margins": {
+       "motor torque": 0.428,
+       "motor heat, standing": 0.174,
+       "drive heat": 0.335,
+       "drive current limit": 1.252,
+       "battery voltage for speed": 0.474,
+       "drive power limit": 0.15,
+       "supply spike": 1.667
+      }
+     },
+     "11": {
+      "passes": 0,
+      "of": 935,
+      "backup_too": 0,
+      "ratios": [],
+      "drives": [],
+      "motors": [],
+      "best": {
+       "cls": "heavy",
+       "motor": "RI115-PH",
+       "ratio": 8.0,
+       "cells": 11,
+       "board": "x1",
+       "cooling": "fan_12v",
+       "pwm": 20000,
+       "hold_A": 11.744,
+       "burst_A": 23.5,
+       "move_A": 26.806,
+       "volts": 16.733,
+       "least": -0.08,
+       "limit": "battery voltage for speed",
+       "ok": false,
+       "clamp_room_V": 2.4,
+       "diode_room_V": -9.407,
+       "rotor_inertia": 0.023
+      },
+      "best_margins": {
+       "motor torque": 1.94,
+       "motor heat, standing": 0.339,
+       "drive heat": 1.254,
+       "drive current limit": 3.477,
+       "battery voltage for speed": -0.08,
+       "drive power limit": 0.087,
+       "supply spike": 0.444
+      }
+     },
+     "12": {
+      "passes": 0,
+      "of": 935,
+      "backup_too": 0,
+      "ratios": [],
+      "drives": [],
+      "motors": [],
+      "best": {
+       "cls": "heavy",
+       "motor": "M8325s",
+       "ratio": 12.5,
+       "cells": 12,
+       "board": "n1",
+       "cooling": "fan_5v",
+       "pwm": 20000,
+       "hold_A": 18.752,
+       "burst_A": 37.705,
+       "move_A": 50.387,
+       "volts": 10.192,
+       "least": -0.379,
+       "limit": "supply spike",
+       "ok": false,
+       "clamp_room_V": -2.2,
+       "diode_room_V": -13.556,
+       "rotor_inertia": 0.085
+      },
+      "best_margins": {
+       "motor torque": 0.504,
+       "motor heat, standing": 0.277,
+       "drive heat": -0.368,
+       "drive current limit": 0.985,
+       "battery voltage for speed": 0.648,
+       "drive power limit": -0.098,
+       "supply spike": -0.379
+      }
+     }
+    },
+    "tried": 6545,
+    "passed": 145,
+    "passed_with_the_clamp_dead_too": 123,
+    "least_with_backup": 0.2519354228037005,
+    "passed_with_the_old_clamp": 145,
+    "stopped_by": {
+     "drive heat": 2537,
+     "drive power limit": 906,
+     "battery voltage for speed": 1419,
+     "supply spike": 453,
+     "motor heat, standing": 392,
+     "motor torque": 693
+    }
+   },
+   "bad day": {
+    "by_cells": {
+     "6": {
+      "passes": 0,
+      "of": 935,
+      "backup_too": 0,
+      "ratios": [],
+      "drives": [],
+      "motors": [],
+      "best": {
+       "cls": "heavy",
+       "motor": "M8325s",
+       "ratio": 11.5,
+       "cells": 6,
+       "board": "x1",
+       "cooling": "fan_12v",
+       "pwm": 15000,
+       "hold_A": 25.18,
+       "burst_A": 50.84,
+       "move_A": 65.115,
+       "volts": 10.49,
+       "least": -0.172,
+       "limit": "battery voltage for speed",
+       "ok": false,
+       "clamp_room_V": 20.197,
+       "diode_room_V": 19.543,
+       "rotor_inertia": 0.072
+      },
+      "best_margins": {
+       "motor torque": 0.192,
+       "motor heat, standing": -0.166,
+       "drive heat": 0.286,
+       "drive current limit": 0.843,
+       "battery voltage for speed": -0.172,
+       "drive power limit": 0.117,
+       "supply spike": 2.348
+      }
+     },
+     "7": {
+      "passes": 0,
+      "of": 935,
+      "backup_too": 0,
+      "ratios": [],
+      "drives": [],
+      "motors": [],
+      "best": {
+       "cls": "heavy",
+       "motor": "M8325s",
+       "ratio": 12.5,
+       "cells": 7,
+       "board": "x1",
+       "cooling": "fan_12v",
+       "pwm": 15000,
+       "hold_A": 23.131,
+       "burst_A": 46.486,
+       "move_A": 61.281,
+       "volts": 10.995,
+       "least": -0.092,
+       "limit": "motor heat, standing",
+       "ok": false,
+       "clamp_room_V": 18.904,
+       "diode_room_V": 14.248,
+       "rotor_inertia": 0.085
+      },
+      "best_margins": {
+       "motor torque": 0.258,
+       "motor heat, standing": -0.092,
+       "drive heat": 0.365,
+       "drive current limit": 0.958,
+       "battery voltage for speed": -0.078,
+       "drive power limit": 0.132,
+       "supply spike": 3.319
+      }
+     },
+     "8": {
+      "passes": 0,
+      "of": 935,
+      "backup_too": 0,
+      "ratios": [],
+      "drives": [],
+      "motors": [],
+      "best": {
+       "cls": "heavy",
+       "motor": "M8325s",
+       "ratio": 13.5,
+       "cells": 8,
+       "board": "x1",
+       "cooling": "fan_12v",
+       "pwm": 15000,
+       "hold_A": 21.393,
+       "burst_A": 42.839,
+       "move_A": 58.214,
+       "volts": 11.532,
+       "least": -0.018,
+       "limit": "motor heat, standing",
+       "ok": false,
+       "clamp_room_V": 15.9,
+       "diode_room_V": 6.281,
+       "rotor_inertia": 0.099
+      },
+      "best_margins": {
+       "motor torque": 0.318,
+       "motor heat, standing": -0.018,
+       "drive heat": 0.418,
+       "drive current limit": 1.061,
+       "battery voltage for speed": 0.004,
+       "drive power limit": 0.135,
+       "supply spike": 3.533
+      }
+     },
+     "9": {
+      "passes": 5,
+      "of": 935,
+      "backup_too": 5,
+      "ratios": [
+       14.0,
+       14.5,
+       15.0
+      ],
+      "drives": [
+       "x1"
+      ],
+      "motors": [
+       "M8325s"
+      ],
+      "best": {
+       "cls": "heavy",
+       "motor": "M8325s",
+       "ratio": 14.5,
+       "cells": 9,
+       "board": "x1",
+       "cooling": "fan_12v",
+       "pwm": 20000,
+       "hold_A": 19.899,
+       "burst_A": 39.735,
+       "move_A": 55.732,
+       "volts": 12.094,
+       "least": 0.042,
+       "limit": "battery voltage for speed",
+       "ok": true,
+       "clamp_room_V": 11.7,
+       "diode_room_V": 0.979,
+       "rotor_inertia": 0.114
+      },
+      "best_margins": {
+       "motor torque": 0.371,
+       "motor heat, standing": 0.056,
+       "drive heat": 0.287,
+       "drive current limit": 1.153,
+       "battery voltage for speed": 0.042,
+       "drive power limit": 0.336,
+       "supply spike": 2.6
+      }
+     },
+     "10": {
+      "passes": 0,
+      "of": 935,
+      "backup_too": 0,
+      "ratios": [],
+      "drives": [],
+      "motors": [],
+      "best": {
+       "cls": "heavy",
+       "motor": "M8325s",
+       "ratio": 13.5,
+       "cells": 10,
+       "board": "x1",
+       "cooling": "fan_12v",
+       "pwm": 20000,
+       "hold_A": 21.393,
+       "burst_A": 42.839,
+       "move_A": 58.214,
+       "volts": 11.532,
+       "least": -0.054,
+       "limit": "drive power limit",
+       "ok": false,
+       "clamp_room_V": 7.5,
+       "diode_room_V": -2.989,
+       "rotor_inertia": 0.099
+      },
+      "best_margins": {
+       "motor torque": 0.318,
+       "motor heat, standing": -0.018,
+       "drive heat": 0.157,
+       "drive current limit": 1.061,
+       "battery voltage for speed": 0.214,
+       "drive power limit": -0.054,
+       "supply spike": 1.667
+      }
+     },
+     "11": {
+      "passes": 0,
+      "of": 935,
+      "backup_too": 0,
+      "ratios": [],
+      "drives": [],
+      "motors": [],
+      "best": {
+       "cls": "heavy",
+       "motor": "RI115-PH",
+       "ratio": 8.0,
+       "cells": 11,
+       "board": "x1",
+       "cooling": "fan_12v",
+       "pwm": 20000,
+       "hold_A": 14.475,
+       "burst_A": 28.875,
+       "move_A": 32.693,
+       "volts": 18.471,
+       "least": -0.166,
+       "limit": "battery voltage for speed",
+       "ok": false,
+       "clamp_room_V": 2.4,
+       "diode_room_V": -9.476,
+       "rotor_inertia": 0.023
+      },
+      "best_margins": {
+       "motor torque": 1.433,
+       "motor heat, standing": -0.047,
+       "drive heat": 0.622,
+       "drive current limit": 2.671,
+       "battery voltage for speed": -0.166,
+       "drive power limit": -0.103,
+       "supply spike": 0.444
+      }
+     },
+     "12": {
+      "passes": 0,
+      "of": 935,
+      "backup_too": 0,
+      "ratios": [],
+      "drives": [],
+      "motors": [],
+      "best": {
+       "cls": "heavy",
+       "motor": "M8325s",
+       "ratio": 9.5,
+       "cells": 12,
+       "board": "x1",
+       "cooling": "fan_12v",
+       "pwm": 20000,
+       "hold_A": 30.618,
+       "burst_A": 62.747,
+       "move_A": 76.287,
+       "volts": 9.629,
+       "least": -0.379,
+       "limit": "supply spike",
+       "ok": false,
+       "clamp_room_V": -2.2,
+       "diode_room_V": -13.475,
+       "rotor_inertia": 0.049
+      },
+      "best_margins": {
+       "motor torque": 0.04,
+       "motor heat, standing": -0.314,
+       "drive heat": -0.268,
+       "drive current limit": 0.573,
+       "battery voltage for speed": 0.744,
+       "drive power limit": -0.305,
+       "supply spike": -0.379
+      }
+     }
+    },
+    "tried": 6545,
+    "passed": 5,
+    "passed_with_the_clamp_dead_too": 5,
+    "least_with_backup": 0.041600866419425175,
+    "passed_with_the_old_clamp": 5,
+    "stopped_by": {
+     "motor torque": 1694,
+     "drive heat": 2175,
+     "drive power limit": 791,
+     "battery voltage for speed": 1188,
+     "supply spike": 258,
+     "motor heat, standing": 434
+    }
+   }
+  }
+ },
+ "disputed": {
+  "heat factor 2, 5% loss (used here) | expected": {
+   "tried": 1309,
+   "passed": 85,
+   "points": [
+    [
+     9,
+     12.5,
+     20000,
+     0.252,
+     "battery voltage for speed"
+    ],
+    [
+     9,
+     12.0,
+     20000,
+     0.226,
+     "motor heat, standing"
+    ],
+    [
+     9,
+     12.0,
+     15000,
+     0.222,
+     "drive power limit"
+    ],
+    [
+     9,
+     12.5,
+     15000,
+     0.217,
+     "drive power limit"
+    ],
+    [
+     9,
+     13.0,
+     20000,
+     0.217,
+     "battery voltage for speed"
+    ],
+    [
+     9,
+     13.0,
+     15000,
+     0.211,
+     "drive power limit"
+    ],
+    [
+     9,
+     13.5,
+     15000,
+     0.202,
+     "drive power limit"
+    ],
+    [
+     9,
+     14.0,
+     15000,
+     0.19,
+     "battery voltage for speed"
+    ],
+    [
+     8,
+     12.0,
+     15000,
+     0.185,
+     "battery voltage for speed"
+    ],
+    [
+     9,
+     13.5,
+     20000,
+     0.183,
+     "battery voltage for speed"
+    ],
+    [
+     8,
+     11.5,
+     15000,
+     0.174,
+     "motor heat, standing"
+    ],
+    [
+     9,
+     11.5,
+     15000,
+     0.174,
+     "motor heat, standing"
+    ],
+    [
+     8,
+     11.5,
+     20000,
+     0.174,
+     "motor heat, standing"
+    ],
+    [
+     9,
+     11.5,
+     20000,
+     0.174,
+     "motor heat, standing"
+    ],
+    [
+     9,
+     14.5,
+     15000,
+     0.158,
+     "battery voltage for speed"
+    ],
+    [
+     8,
+     12.5,
+     15000,
+     0.151,
+     "battery voltage for speed"
+    ],
+    [
+     9,
+     14.0,
+     20000,
+     0.15,
+     "battery voltage for speed"
+    ],
+    [
+     10,
+     11.5,
+     20000,
+     0.15,
+     "drive power limit"
+    ],
+    [
+     10,
+     12.0,
+     20000,
+     0.147,
+     "drive power limit"
+    ],
+    [
+     8,
+     12.0,
+     20000,
+     0.146,
+     "battery voltage for speed"
+    ],
+    [
+     10,
+     12.5,
+     20000,
+     0.143,
+     "drive power limit"
+    ],
+    [
+     9,
+     14.5,
+     15000,
+     0.141,
+     "drive heat"
+    ],
+    [
+     10,
+     13.0,
+     20000,
+     0.137,
+     "drive power limit"
+    ],
+    [
+     10,
+     13.5,
+     20000,
+     0.129,
+     "drive power limit"
+    ],
+    [
+     9,
+     15.0,
+     15000,
+     0.127,
+     "battery voltage for speed"
+    ],
+    [
+     9,
+     15.0,
+     15000,
+     0.127,
+     "battery voltage for speed"
+    ],
+    [
+     8,
+     11.0,
+     15000,
+     0.122,
+     "motor heat, standing"
+    ],
+    [
+     9,
+     11.0,
+     15000,
+     0.122,
+     "motor heat, standing"
+    ],
+    [
+     8,
+     11.0,
+     20000,
+     0.122,
+     "motor heat, standing"
+    ],
+    [
+     9,
+     11.0,
+     20000,
+     0.122,
+     "motor heat, standing"
+    ],
+    [
+     10,
+     11.0,
+     20000,
+     0.122,
+     "motor heat, standing"
+    ],
+    [
+     10,
+     14.0,
+     20000,
+     0.12,
+     "drive power limit"
+    ],
+    [
+     9,
+     14.5,
+     20000,
+     0.119,
+     "battery voltage for speed"
+    ],
+    [
+     8,
+     13.0,
+     15000,
+     0.118,
+     "battery voltage for speed"
+    ],
+    [
+     8,
+     12.5,
+     20000,
+     0.113,
+     "battery voltage for speed"
+    ],
+    [
+     10,
+     14.5,
+     20000,
+     0.109,
+     "drive power limit"
+    ],
+    [
+     9,
+     14.0,
+     15000,
+     0.101,
+     "drive heat"
+    ],
+    [
+     7,
+     11.0,
+     15000,
+     0.099,
+     "battery voltage for speed"
+    ],
+    [
+     10,
+     15.0,
+     20000,
+     0.098,
+     "drive power limit"
+    ],
+    [
+     9,
+     15.5,
+     15000,
+     0.097,
+     "battery voltage for speed"
+    ],
+    [
+     9,
+     15.5,
+     15000,
+     0.097,
+     "battery voltage for speed"
+    ],
+    [
+     9,
+     15.0,
+     20000,
+     0.09,
+     "battery voltage for speed"
+    ],
+    [
+     8,
+     13.5,
+     15000,
+     0.087,
+     "battery voltage for speed"
+    ],
+    [
+     8,
+     13.5,
+     15000,
+     0.087,
+     "battery voltage for speed"
+    ],
+    [
+     10,
+     15.5,
+     20000,
+     0.086,
+     "drive power limit"
+    ],
+    [
+     8,
+     13.0,
+     20000,
+     0.081,
+     "battery voltage for speed"
+    ],
+    [
+     10,
+     16.0,
+     20000,
+     0.073,
+     "drive power limit"
+    ],
+    [
+     7,
+     10.5,
+     15000,
+     0.071,
+     "motor heat, standing"
+    ],
+    [
+     8,
+     10.5,
+     15000,
+     0.071,
+     "motor heat, standing"
+    ],
+    [
+     9,
+     10.5,
+     15000,
+     0.071,
+     "motor heat, standing"
+    ],
+    [
+     7,
+     10.5,
+     20000,
+     0.071,
+     "motor heat, standing"
+    ],
+    [
+     8,
+     10.5,
+     20000,
+     0.071,
+     "motor heat, standing"
+    ],
+    [
+     9,
+     10.5,
+     20000,
+     0.071,
+     "motor heat, standing"
+    ],
+    [
+     10,
+     10.5,
+     20000,
+     0.071,
+     "motor heat, standing"
+    ],
+    [
+     9,
+     16.0,
+     15000,
+     0.069,
+     "battery voltage for speed"
+    ],
+    [
+     9,
+     16.0,
+     15000,
+     0.069,
+     "battery voltage for speed"
+    ],
+    [
+     7,
+     11.5,
+     15000,
+     0.067,
+     "battery voltage for speed"
+    ],
+    [
+     7,
+     11.0,
+     20000,
+     0.063,
+     "battery voltage for speed"
+    ],
+    [
+     9,
+     15.5,
+     20000,
+     0.061,
+     "battery voltage for speed"
+    ],
+    [
+     9,
+     13.5,
+     15000,
+     0.061,
+     "drive heat"
+    ],
+    [
+     8,
+     13.0,
+     15000,
+     0.06,
+     "drive heat"
+    ],
+    [
+     8,
+     14.0,
+     15000,
+     0.057,
+     "battery voltage for speed"
+    ],
+    [
+     8,
+     14.0,
+     15000,
+     0.057,
+     "battery voltage for speed"
+    ],
+    [
+     8,
+     13.5,
+     20000,
+     0.051,
+     "battery voltage for speed"
+    ],
+    [
+     7,
+     12.0,
+     15000,
+     0.037,
+     "battery voltage for speed"
+    ],
+    [
+     9,
+     16.0,
+     20000,
+     0.034,
+     "battery voltage for speed"
+    ],
+    [
+     7,
+     11.5,
+     20000,
+     0.032,
+     "battery voltage for speed"
+    ],
+    [
+     8,
+     14.5,
+     15000,
+     0.029,
+     "battery voltage for speed"
+    ],
+    [
+     8,
+     14.5,
+     15000,
+     0.029,
+     "battery voltage for speed"
+    ],
+    [
+     7,
+     12.0,
+     15000,
+     0.025,
+     "drive heat"
+    ],
+    [
+     8,
+     14.0,
+     20000,
+     0.023,
+     "battery voltage for speed"
+    ],
+    [
+     9,
+     13.0,
+     15000,
+     0.021,
+     "drive heat"
+    ],
+    [
+     7,
+     10.0,
+     15000,
+     0.019,
+     "motor heat, standing"
+    ],
+    [
+     8,
+     10.0,
+     15000,
+     0.019,
+     "motor heat, standing"
+    ],
+    [
+     9,
+     10.0,
+     15000,
+     0.019,
+     "motor heat, standing"
+    ],
+    [
+     7,
+     10.0,
+     20000,
+     0.019,
+     "motor heat, standing"
+    ],
+    [
+     8,
+     10.0,
+     20000,
+     0.019,
+     "motor heat, standing"
+    ],
+    [
+     9,
+     10.0,
+     20000,
+     0.019,
+     "motor heat, standing"
+    ],
+    [
+     10,
+     10.0,
+     20000,
+     0.019,
+     "motor heat, standing"
+    ],
+    [
+     8,
+     12.5,
+     15000,
+     0.018,
+     "drive heat"
+    ],
+    [
+     7,
+     12.5,
+     15000,
+     0.007,
+     "battery voltage for speed"
+    ],
+    [
+     7,
+     12.5,
+     15000,
+     0.007,
+     "battery voltage for speed"
+    ],
+    [
+     7,
+     12.0,
+     20000,
+     0.002,
+     "battery voltage for speed"
+    ],
+    [
+     8,
+     15.0,
+     15000,
+     0.002,
+     "battery voltage for speed"
+    ],
+    [
+     8,
+     15.0,
+     15000,
+     0.002,
+     "battery voltage for speed"
+    ]
+   ],
+   "best": [
+    9,
+    12.5,
+    20000,
+    0.252,
+    "battery voltage for speed"
+   ]
+  },
+  "heat factor 2, 5% loss (used here) | bad day": {
+   "tried": 1309,
+   "passed": 5,
+   "points": [
+    [
+     9,
+     14.5,
+     20000,
+     0.042,
+     "battery voltage for speed"
+    ],
+    [
+     9,
+     14.0,
+     20000,
+     0.019,
+     "motor heat, standing"
+    ],
+    [
+     9,
+     15.0,
+     20000,
+     0.017,
+     "battery voltage for speed"
+    ],
+    [
+     9,
+     14.0,
+     15000,
+     0.005,
+     "drive power limit"
+    ],
+    [
+     9,
+     14.5,
+     15000,
+     0.002,
+     "drive power limit"
+    ]
+   ],
+   "best": [
+    9,
+    14.5,
+    20000,
+    0.042,
+    "battery voltage for speed"
+   ]
+  },
+  "heat factor 1.414, 5% loss | expected": {
+   "tried": 1309,
+   "passed": 110,
+   "points": [
+    [
+     9,
+     11.0,
+     20000,
+     0.335,
+     "motor heat, standing"
+    ],
+    [
+     9,
+     11.5,
+     20000,
+     0.327,
+     "battery voltage for speed"
+    ],
+    [
+     9,
+     12.0,
+     20000,
+     0.289,
+     "battery voltage for speed"
+    ],
+    [
+     8,
+     10.5,
+     15000,
+     0.273,
+     "motor heat, standing"
+    ],
+    [
+     9,
+     10.5,
+     20000,
+     0.273,
+     "drive heat"
+    ],
+    [
+     8,
+     11.0,
+     15000,
+     0.256,
+     "battery voltage for speed"
+    ],
+    [
+     9,
+     12.5,
+     20000,
+     0.252,
+     "battery voltage for speed"
+    ],
+    [
+     8,
+     10.5,
+     20000,
+     0.251,
+     "battery voltage for speed"
+    ],
+    [
+     9,
+     11.5,
+     15000,
+     0.224,
+     "drive power limit"
+    ],
+    [
+     9,
+     11.0,
+     15000,
+     0.224,
+     "drive power limit"
+    ],
+    [
+     9,
+     12.0,
+     15000,
+     0.222,
+     "drive power limit"
+    ],
+    [
+     9,
+     10.5,
+     15000,
+     0.221,
+     "drive power limit"
+    ],
+    [
+     8,
+     11.5,
+     15000,
+     0.22,
+     "battery voltage for speed"
+    ],
+    [
+     9,
+     12.5,
+     15000,
+     0.217,
+     "drive power limit"
+    ],
+    [
+     9,
+     13.0,
+     20000,
+     0.217,
+     "battery voltage for speed"
+    ],
+    [
+     8,
+     11.0,
+     20000,
+     0.215,
+     "battery voltage for speed"
+    ],
+    [
+     8,
+     10.0,
+     15000,
+     0.212,
+     "motor heat, standing"
+    ],
+    [
+     9,
+     10.0,
+     15000,
+     0.212,
+     "motor heat, standing"
+    ],
+    [
+     8,
+     10.0,
+     20000,
+     0.212,
+     "motor heat, standing"
+    ],
+    [
+     9,
+     13.0,
+     15000,
+     0.211,
+     "drive power limit"
+    ],
+    [
+     9,
+     10.0,
+     20000,
+     0.21,
+     "drive heat"
+    ],
+    [
+     9,
+     13.5,
+     15000,
+     0.202,
+     "drive power limit"
+    ],
+    [
+     9,
+     14.0,
+     15000,
+     0.19,
+     "battery voltage for speed"
+    ],
+    [
+     8,
+     12.0,
+     15000,
+     0.185,
+     "battery voltage for speed"
+    ],
+    [
+     9,
+     13.5,
+     20000,
+     0.183,
+     "battery voltage for speed"
+    ],
+    [
+     8,
+     11.5,
+     20000,
+     0.179,
+     "battery voltage for speed"
+    ],
+    [
+     7,
+     10.0,
+     15000,
+     0.166,
+     "battery voltage for speed"
+    ],
+    [
+     9,
+     14.5,
+     15000,
+     0.158,
+     "battery voltage for speed"
+    ],
+    [
+     8,
+     12.5,
+     15000,
+     0.151,
+     "battery voltage for speed"
+    ],
+    [
+     9,
+     14.0,
+     20000,
+     0.15,
+     "battery voltage for speed"
+    ],
+    [
+     7,
+     9.5,
+     15000,
+     0.15,
+     "motor heat, standing"
+    ],
+    [
+     8,
+     9.5,
+     15000,
+     0.15,
+     "motor heat, standing"
+    ],
+    [
+     9,
+     9.5,
+     15000,
+     0.15,
+     "motor heat, standing"
+    ],
+    [
+     7,
+     9.5,
+     20000,
+     0.15,
+     "motor heat, standing"
+    ],
+    [
+     8,
+     9.5,
+     20000,
+     0.15,
+     "motor heat, standing"
+    ],
+    [
+     10,
+     11.5,
+     20000,
+     0.15,
+     "drive power limit"
+    ],
+    [
+     10,
+     11.0,
+     20000,
+     0.149,
+     "drive power limit"
+    ],
+    [
+     10,
+     12.0,
+     20000,
+     0.147,
+     "drive power limit"
+    ],
+    [
+     9,
+     9.5,
+     20000,
+     0.147,
+     "drive heat"
+    ],
+    [
+     10,
+     10.5,
+     20000,
+     0.146,
+     "drive power limit"
+    ],
+    [
+     8,
+     12.0,
+     20000,
+     0.146,
+     "battery voltage for speed"
+    ],
+    [
+     10,
+     12.5,
+     20000,
+     0.143,
+     "drive power limit"
+    ],
+    [
+     9,
+     14.5,
+     15000,
+     0.141,
+     "drive heat"
+    ],
+    [
+     10,
+     10.0,
+     20000,
+     0.139,
+     "drive power limit"
+    ],
+    [
+     10,
+     13.0,
+     20000,
+     0.137,
+     "drive power limit"
+    ],
+    [
+     7,
+     10.5,
+     15000,
+     0.132,
+     "battery voltage for speed"
+    ],
+    [
+     10,
+     13.5,
+     20000,
+     0.129,
+     "drive power limit"
+    ],
+    [
+     7,
+     10.0,
+     20000,
+     0.127,
+     "battery voltage for speed"
+    ],
+    [
+     9,
+     15.0,
+     15000,
+     0.127,
+     "battery voltage for speed"
+    ],
+    [
+     9,
+     15.0,
+     15000,
+     0.127,
+     "battery voltage for speed"
+    ],
+    [
+     10,
+     14.0,
+     20000,
+     0.12,
+     "drive power limit"
+    ],
+    [
+     9,
+     14.5,
+     20000,
+     0.119,
+     "battery voltage for speed"
+    ],
+    [
+     8,
+     13.0,
+     15000,
+     0.118,
+     "battery voltage for speed"
+    ],
+    [
+     8,
+     12.5,
+     20000,
+     0.113,
+     "battery voltage for speed"
+    ],
+    [
+     10,
+     14.5,
+     20000,
+     0.109,
+     "drive power limit"
+    ],
+    [
+     9,
+     14.0,
+     15000,
+     0.101,
+     "drive heat"
+    ],
+    [
+     7,
+     11.0,
+     15000,
+     0.099,
+     "battery voltage for speed"
+    ],
+    [
+     10,
+     15.0,
+     20000,
+     0.098,
+     "drive power limit"
+    ],
+    [
+     9,
+     15.5,
+     15000,
+     0.097,
+     "battery voltage for speed"
+    ],
+    [
+     9,
+     15.5,
+     15000,
+     0.097,
+     "battery voltage for speed"
+    ],
+    [
+     10,
+     9.5,
+     20000,
+     0.096,
+     "drive heat"
+    ],
+    [
+     7,
+     10.5,
+     20000,
+     0.095,
+     "battery voltage for speed"
+    ],
+    [
+     9,
+     15.0,
+     20000,
+     0.09,
+     "battery voltage for speed"
+    ],
+    [
+     7,
+     9.0,
+     15000,
+     0.088,
+     "motor heat, standing"
+    ],
+    [
+     8,
+     9.0,
+     15000,
+     0.088,
+     "motor heat, standing"
+    ],
+    [
+     9,
+     9.0,
+     15000,
+     0.088,
+     "motor heat, standing"
+    ],
+    [
+     7,
+     9.0,
+     20000,
+     0.088,
+     "motor heat, standing"
+    ],
+    [
+     8,
+     9.0,
+     20000,
+     0.088,
+     "motor heat, standing"
+    ],
+    [
+     8,
+     13.5,
+     15000,
+     0.087,
+     "battery voltage for speed"
+    ],
+    [
+     8,
+     13.5,
+     15000,
+     0.087,
+     "battery voltage for speed"
+    ],
+    [
+     10,
+     15.5,
+     20000,
+     0.086,
+     "drive power limit"
+    ],
+    [
+     9,
+     9.0,
+     20000,
+     0.084,
+     "drive heat"
+    ],
+    [
+     8,
+     13.0,
+     20000,
+     0.081,
+     "battery voltage for speed"
+    ],
+    [
+     10,
+     16.0,
+     20000,
+     0.073,
+     "drive power limit"
+    ],
+    [
+     9,
+     16.0,
+     15000,
+     0.069,
+     "battery voltage for speed"
+    ],
+    [
+     9,
+     16.0,
+     15000,
+     0.069,
+     "battery voltage for speed"
+    ],
+    [
+     7,
+     11.5,
+     15000,
+     0.067,
+     "battery voltage for speed"
+    ],
+    [
+     7,
+     11.0,
+     20000,
+     0.063,
+     "battery voltage for speed"
+    ],
+    [
+     9,
+     15.5,
+     20000,
+     0.061,
+     "battery voltage for speed"
+    ],
+    [
+     9,
+     13.5,
+     15000,
+     0.061,
+     "drive heat"
+    ],
+    [
+     8,
+     13.0,
+     15000,
+     0.06,
+     "drive heat"
+    ],
+    [
+     6,
+     9.0,
+     15000,
+     0.058,
+     "battery voltage for speed"
+    ],
+    [
+     8,
+     14.0,
+     15000,
+     0.057,
+     "battery voltage for speed"
+    ],
+    [
+     8,
+     14.0,
+     15000,
+     0.057,
+     "battery voltage for speed"
+    ],
+    [
+     8,
+     13.5,
+     20000,
+     0.051,
+     "battery voltage for speed"
+    ],
+    [
+     7,
+     12.0,
+     15000,
+     0.037,
+     "battery voltage for speed"
+    ],
+    [
+     10,
+     9.0,
+     20000,
+     0.035,
+     "drive heat"
+    ],
+    [
+     9,
+     16.0,
+     20000,
+     0.034,
+     "battery voltage for speed"
+    ],
+    [
+     7,
+     11.5,
+     20000,
+     0.032,
+     "battery voltage for speed"
+    ],
+    [
+     8,
+     14.5,
+     15000,
+     0.029,
+     "battery voltage for speed"
+    ],
+    [
+     8,
+     14.5,
+     15000,
+     0.029,
+     "battery voltage for speed"
+    ],
+    [
+     6,
+     9.5,
+     15000,
+     0.029,
+     "battery voltage for speed"
+    ],
+    [
+     6,
+     8.5,
+     15000,
+     0.027,
+     "motor heat, standing"
+    ],
+    [
+     7,
+     8.5,
+     15000,
+     0.027,
+     "motor heat, standing"
+    ],
+    [
+     8,
+     8.5,
+     15000,
+     0.027,
+     "motor heat, standing"
+    ],
+    [
+     9,
+     8.5,
+     15000,
+     0.027,
+     "motor heat, standing"
+    ],
+    [
+     6,
+     8.5,
+     20000,
+     0.027,
+     "motor heat, standing"
+    ],
+    [
+     7,
+     8.5,
+     20000,
+     0.027,
+     "motor heat, standing"
+    ],
+    [
+     8,
+     8.5,
+     20000,
+     0.027,
+     "motor heat, standing"
+    ],
+    [
+     7,
+     12.0,
+     15000,
+     0.025,
+     "drive heat"
+    ],
+    [
+     6,
+     9.0,
+     20000,
+     0.023,
+     "battery voltage for speed"
+    ],
+    [
+     8,
+     14.0,
+     20000,
+     0.023,
+     "battery voltage for speed"
+    ],
+    [
+     9,
+     13.0,
+     15000,
+     0.021,
+     "drive heat"
+    ],
+    [
+     9,
+     8.5,
+     20000,
+     0.02,
+     "drive heat"
+    ],
+    [
+     8,
+     12.5,
+     15000,
+     0.018,
+     "drive heat"
+    ],
+    [
+     7,
+     12.5,
+     15000,
+     0.007,
+     "battery voltage for speed"
+    ],
+    [
+     7,
+     12.5,
+     15000,
+     0.007,
+     "battery voltage for speed"
+    ],
+    [
+     7,
+     12.0,
+     20000,
+     0.002,
+     "battery voltage for speed"
+    ],
+    [
+     8,
+     15.0,
+     15000,
+     0.002,
+     "battery voltage for speed"
+    ],
+    [
+     8,
+     15.0,
+     15000,
+     0.002,
+     "battery voltage for speed"
+    ]
+   ],
+   "best": [
+    9,
+    11.0,
+    20000,
+    0.335,
+    "motor heat, standing"
+   ]
+  },
+  "heat factor 1.414, 5% loss | bad day": {
+   "tried": 1309,
+   "passed": 18,
+   "points": [
+    [
+     9,
+     13.0,
+     20000,
+     0.119,
+     "battery voltage for speed"
+    ],
+    [
+     9,
+     13.5,
+     20000,
+     0.092,
+     "battery voltage for speed"
+    ],
+    [
+     9,
+     12.5,
+     20000,
+     0.08,
+     "motor heat, standing"
+    ],
+    [
+     9,
+     14.0,
+     20000,
+     0.067,
+     "battery voltage for speed"
+    ],
+    [
+     8,
+     12.5,
+     15000,
+     0.053,
+     "battery voltage for speed"
+    ],
+    [
+     9,
+     14.5,
+     20000,
+     0.042,
+     "battery voltage for speed"
+    ],
+    [
+     8,
+     12.0,
+     15000,
+     0.036,
+     "motor heat, standing"
+    ],
+    [
+     8,
+     12.0,
+     20000,
+     0.036,
+     "motor heat, standing"
+    ],
+    [
+     9,
+     12.0,
+     20000,
+     0.036,
+     "motor heat, standing"
+    ],
+    [
+     8,
+     13.0,
+     15000,
+     0.028,
+     "battery voltage for speed"
+    ],
+    [
+     8,
+     12.5,
+     20000,
+     0.018,
+     "battery voltage for speed"
+    ],
+    [
+     9,
+     15.0,
+     20000,
+     0.017,
+     "battery voltage for speed"
+    ],
+    [
+     9,
+     13.5,
+     15000,
+     0.007,
+     "drive power limit"
+    ],
+    [
+     9,
+     13.0,
+     15000,
+     0.007,
+     "drive power limit"
+    ],
+    [
+     9,
+     14.0,
+     15000,
+     0.005,
+     "drive power limit"
+    ],
+    [
+     9,
+     12.5,
+     15000,
+     0.004,
+     "drive power limit"
+    ],
+    [
+     8,
+     13.5,
+     15000,
+     0.004,
+     "battery voltage for speed"
+    ],
+    [
+     9,
+     14.5,
+     15000,
+     0.002,
+     "drive power limit"
+    ]
+   ],
+   "best": [
+    9,
+    13.0,
+    20000,
+    0.119,
+    "battery voltage for speed"
+   ]
+  },
+  "heat factor 2, loss like the small U8 | expected": {
+   "tried": 1309,
+   "passed": 21,
+   "points": [
+    [
+     9,
+     14.5,
+     20000,
+     0.057,
+     "battery voltage for speed"
+    ],
+    [
+     9,
+     15.0,
+     15000,
+     0.054,
+     "drive power limit"
+    ],
+    [
+     9,
+     15.0,
+     15000,
+     0.054,
+     "drive power limit"
+    ],
+    [
+     9,
+     14.0,
+     20000,
+     0.054,
+     "motor torque"
+    ],
+    [
+     9,
+     14.5,
+     15000,
+     0.05,
+     "drive power limit"
+    ],
+    [
+     9,
+     14.5,
+     15000,
+     0.05,
+     "drive power limit"
+    ],
+    [
+     9,
+     15.5,
+     15000,
+     0.049,
+     "battery voltage for speed"
+    ],
+    [
+     9,
+     15.5,
+     15000,
+     0.049,
+     "battery voltage for speed"
+    ],
+    [
+     9,
+     14.0,
+     15000,
+     0.04,
+     "drive power limit"
+    ],
+    [
+     9,
+     14.0,
+     15000,
+     0.04,
+     "drive power limit"
+    ],
+    [
+     9,
+     15.0,
+     20000,
+     0.036,
+     "battery voltage for speed"
+    ],
+    [
+     9,
+     13.5,
+     20000,
+     0.033,
+     "motor torque"
+    ],
+    [
+     9,
+     16.0,
+     15000,
+     0.026,
+     "battery voltage for speed"
+    ],
+    [
+     9,
+     16.0,
+     15000,
+     0.026,
+     "battery voltage for speed"
+    ],
+    [
+     9,
+     13.5,
+     15000,
+     0.022,
+     "drive power limit"
+    ],
+    [
+     9,
+     15.5,
+     20000,
+     0.014,
+     "battery voltage for speed"
+    ],
+    [
+     8,
+     13.0,
+     15000,
+     0.012,
+     "motor torque"
+    ],
+    [
+     9,
+     13.0,
+     20000,
+     0.012,
+     "motor torque"
+    ],
+    [
+     8,
+     13.5,
+     15000,
+     0.007,
+     "battery voltage for speed"
+    ],
+    [
+     8,
+     13.5,
+     15000,
+     0.007,
+     "battery voltage for speed"
+    ],
+    [
+     9,
+     13.5,
+     15000,
+     0.006,
+     "drive heat"
+    ]
+   ],
+   "best": [
+    9,
+    14.5,
+    20000,
+    0.057,
+    "battery voltage for speed"
+   ]
+  },
+  "heat factor 2, loss like the small U8 | bad day": {
+   "tried": 1309,
+   "passed": 0,
+   "points": [],
+   "best": [
+    6,
+    8.0,
+    15000,
+    -1.0,
+    "motor torque"
+   ]
+  },
+  "heat factor 1.414, loss like the small U8 | expected": {
+   "tried": 1309,
+   "passed": 21,
+   "points": [
+    [
+     9,
+     14.5,
+     20000,
+     0.057,
+     "battery voltage for speed"
+    ],
+    [
+     9,
+     15.0,
+     15000,
+     0.054,
+     "drive power limit"
+    ],
+    [
+     9,
+     15.0,
+     15000,
+     0.054,
+     "drive power limit"
+    ],
+    [
+     9,
+     14.0,
+     20000,
+     0.054,
+     "motor torque"
+    ],
+    [
+     9,
+     14.5,
+     15000,
+     0.05,
+     "drive power limit"
+    ],
+    [
+     9,
+     14.5,
+     15000,
+     0.05,
+     "drive power limit"
+    ],
+    [
+     9,
+     15.5,
+     15000,
+     0.049,
+     "battery voltage for speed"
+    ],
+    [
+     9,
+     15.5,
+     15000,
+     0.049,
+     "battery voltage for speed"
+    ],
+    [
+     9,
+     14.0,
+     15000,
+     0.04,
+     "drive power limit"
+    ],
+    [
+     9,
+     14.0,
+     15000,
+     0.04,
+     "drive power limit"
+    ],
+    [
+     9,
+     15.0,
+     20000,
+     0.036,
+     "battery voltage for speed"
+    ],
+    [
+     9,
+     13.5,
+     20000,
+     0.033,
+     "motor torque"
+    ],
+    [
+     9,
+     16.0,
+     15000,
+     0.026,
+     "battery voltage for speed"
+    ],
+    [
+     9,
+     16.0,
+     15000,
+     0.026,
+     "battery voltage for speed"
+    ],
+    [
+     9,
+     13.5,
+     15000,
+     0.022,
+     "drive power limit"
+    ],
+    [
+     9,
+     15.5,
+     20000,
+     0.014,
+     "battery voltage for speed"
+    ],
+    [
+     8,
+     13.0,
+     15000,
+     0.012,
+     "motor torque"
+    ],
+    [
+     9,
+     13.0,
+     20000,
+     0.012,
+     "motor torque"
+    ],
+    [
+     8,
+     13.5,
+     15000,
+     0.007,
+     "battery voltage for speed"
+    ],
+    [
+     8,
+     13.5,
+     15000,
+     0.007,
+     "battery voltage for speed"
+    ],
+    [
+     9,
+     13.5,
+     15000,
+     0.006,
+     "drive heat"
+    ]
+   ],
+   "best": [
+    9,
+    14.5,
+    20000,
+    0.057,
+    "battery voltage for speed"
+   ]
+  },
+  "heat factor 1.414, loss like the small U8 | bad day": {
+   "tried": 1309,
+   "passed": 0,
+   "points": [],
+   "best": [
+    6,
+    8.0,
+    15000,
+    -1.0,
+    "motor torque"
+   ]
+  }
+ },
+ "friction at rest": {
+  "motor pays for all of it (used in the tables) | expected": {
+   "passed": 145,
+   "cells": [
+    7,
+    8,
+    9,
+    10
+   ],
+   "ratios": [
+    10.0,
+    10.5,
+    11.0,
+    11.5,
+    12.0,
+    12.5,
+    13.0,
+    13.5,
+    14.0,
+    14.5,
+    15.0,
+    15.5,
+    16.0
+   ],
+   "best": {
+    "motor": "M8325s",
+    "ratio": 12.5,
+    "cells": 9,
+    "board": "x1",
+    "pwm": 20000,
+    "hold_A": 18.752,
+    "least": 0.252,
+    "limit": "battery voltage for speed"
+   },
+   "best_by_cells": {
+    "8": {
+     "motor": "M8325s",
+     "ratio": 12.0,
+     "cells": 8,
+     "board": "x1",
+     "pwm": 15000,
+     "hold_A": 19.542,
+     "least": 0.185,
+     "limit": "battery voltage for speed"
+    },
+    "9": {
+     "motor": "M8325s",
+     "ratio": 12.5,
+     "cells": 9,
+     "board": "x1",
+     "pwm": 20000,
+     "hold_A": 18.752,
+     "least": 0.252,
+     "limit": "battery voltage for speed"
+    },
+    "10": {
+     "motor": "M8325s",
+     "ratio": 11.5,
+     "cells": 10,
+     "board": "x1",
+     "pwm": 20000,
+     "hold_A": 20.403,
+     "least": 0.15,
+     "limit": "drive power limit"
+    }
+   },
+   "chosen": {
+    "hold_A": 16.725086021384215,
+    "heat_margin": 0.43222026683315984,
+    "least": 0.15037867340842626,
+    "limit": "battery voltage for speed"
+   }
+  },
+  "motor pays for all of it (used in the tables) | bad day": {
+   "passed": 5,
+   "cells": [
+    9
+   ],
+   "ratios": [
+    14.0,
+    14.5,
+    15.0
+   ],
+   "best": {
+    "motor": "M8325s",
+    "ratio": 14.5,
+    "cells": 9,
+    "board": "x1",
+    "pwm": 20000,
+    "hold_A": 19.899,
+    "least": 0.042,
+    "limit": "battery voltage for speed"
+   },
+   "best_by_cells": {
+    "8": {
+     "motor": "M8325s",
+     "ratio": 13.5,
+     "cells": 8,
+     "board": "x1",
+     "pwm": 15000,
+     "hold_A": 21.393,
+     "least": -0.018,
+     "limit": "motor heat, standing"
+    },
+    "9": {
+     "motor": "M8325s",
+     "ratio": 14.5,
+     "cells": 9,
+     "board": "x1",
+     "pwm": 20000,
+     "hold_A": 19.899,
+     "least": 0.042,
+     "limit": "battery voltage for speed"
+    },
+    "10": {
+     "motor": "M8325s",
+     "ratio": 13.5,
+     "cells": 10,
+     "board": "x1",
+     "pwm": 20000,
+     "hold_A": 21.393,
+     "least": -0.054,
+     "limit": "drive power limit"
+    }
+   },
+   "chosen": {
+    "hold_A": 20.618942002366012,
+    "heat_margin": 0.018920082108205394,
+    "least": 0.018920082108205394,
+    "limit": "motor heat, standing"
+   }
+  },
+  "half of it | expected": {
+   "passed": 168,
+   "cells": [
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "ratios": [
+    9.5,
+    10.0,
+    10.5,
+    11.0,
+    11.5,
+    12.0,
+    12.5,
+    13.0,
+    13.5,
+    14.0,
+    14.5,
+    15.0,
+    15.5,
+    16.0
+   ],
+   "best": {
+    "motor": "M8325s",
+    "ratio": 12.0,
+    "cells": 9,
+    "board": "x1",
+    "pwm": 20000,
+    "hold_A": 18.485,
+    "least": 0.289,
+    "limit": "battery voltage for speed"
+   },
+   "best_by_cells": {
+    "8": {
+     "motor": "M8325s",
+     "ratio": 11.5,
+     "cells": 8,
+     "board": "x1",
+     "pwm": 15000,
+     "hold_A": 19.297,
+     "least": 0.22,
+     "limit": "battery voltage for speed"
+    },
+    "9": {
+     "motor": "M8325s",
+     "ratio": 12.0,
+     "cells": 9,
+     "board": "x1",
+     "pwm": 20000,
+     "hold_A": 18.485,
+     "least": 0.289,
+     "limit": "battery voltage for speed"
+    },
+    "10": {
+     "motor": "M8325s",
+     "ratio": 11.5,
+     "cells": 10,
+     "board": "x1",
+     "pwm": 20000,
+     "hold_A": 19.297,
+     "least": 0.15,
+     "limit": "drive power limit"
+    }
+   },
+   "chosen": {
+    "hold_A": 15.82228752485726,
+    "heat_margin": 0.5139408335692315,
+    "least": 0.15037867340842626,
+    "limit": "battery voltage for speed"
+   }
+  },
+  "half of it | bad day": {
+   "passed": 17,
+   "cells": [
+    8,
+    9
+   ],
+   "ratios": [
+    12.5,
+    13.0,
+    13.5,
+    14.0,
+    14.5,
+    15.0,
+    15.5,
+    16.0
+   ],
+   "best": {
+    "motor": "M8325s",
+    "ratio": 13.5,
+    "cells": 9,
+    "board": "x1",
+    "pwm": 20000,
+    "hold_A": 19.298,
+    "least": 0.089,
+    "limit": "motor heat, standing"
+   },
+   "best_by_cells": {
+    "8": {
+     "motor": "M8325s",
+     "ratio": 13.0,
+     "cells": 8,
+     "board": "x1",
+     "pwm": 15000,
+     "hold_A": 20.05,
+     "least": 0.028,
+     "limit": "battery voltage for speed"
+    },
+    "9": {
+     "motor": "M8325s",
+     "ratio": 13.5,
+     "cells": 9,
+     "board": "x1",
+     "pwm": 20000,
+     "hold_A": 19.298,
+     "least": 0.089,
+     "limit": "motor heat, standing"
+    },
+    "10": {
+     "motor": "M8325s",
+     "ratio": 13.5,
+     "cells": 10,
+     "board": "x1",
+     "pwm": 20000,
+     "hold_A": 19.298,
+     "least": -0.054,
+     "limit": "drive power limit"
+    }
+   },
+   "chosen": {
+    "hold_A": 18.601861384939653,
+    "heat_margin": 0.12940601175774535,
+    "least": 0.06663706412807824,
+    "limit": "battery voltage for speed"
+   }
+  },
+  "none: the motor carries the load alone | expected": {
+   "passed": 193,
+   "cells": [
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "ratios": [
+    9.0,
+    9.5,
+    10.0,
+    10.5,
+    11.0,
+    11.5,
+    12.0,
+    12.5,
+    13.0,
+    13.5,
+    14.0,
+    14.5,
+    15.0,
+    15.5,
+    16.0
+   ],
+   "best": {
+    "motor": "M8325s",
+    "ratio": 11.5,
+    "cells": 9,
+    "board": "x1",
+    "pwm": 20000,
+    "hold_A": 18.194,
+    "least": 0.317,
+    "limit": "motor heat, standing"
+   },
+   "best_by_cells": {
+    "8": {
+     "motor": "M8325s",
+     "ratio": 11.0,
+     "cells": 8,
+     "board": "x1",
+     "pwm": 15000,
+     "hold_A": 19.03,
+     "least": 0.256,
+     "limit": "battery voltage for speed"
+    },
+    "9": {
+     "motor": "M8325s",
+     "ratio": 11.5,
+     "cells": 9,
+     "board": "x1",
+     "pwm": 20000,
+     "hold_A": 18.194,
+     "least": 0.317,
+     "limit": "motor heat, standing"
+    },
+    "10": {
+     "motor": "M8325s",
+     "ratio": 11.5,
+     "cells": 10,
+     "board": "x1",
+     "pwm": 20000,
+     "hold_A": 18.194,
+     "least": 0.15,
+     "limit": "drive power limit"
+    }
+   },
+   "chosen": {
+    "hold_A": 14.920648534628285,
+    "heat_margin": 0.6054266749036599,
+    "least": 0.15037867340842626,
+    "limit": "battery voltage for speed"
+   }
+  },
+  "none: the motor carries the load alone | bad day": {
+   "passed": 33,
+   "cells": [
+    8,
+    9
+   ],
+   "ratios": [
+    11.5,
+    12.0,
+    12.5,
+    13.0,
+    13.5,
+    14.0,
+    14.5,
+    15.0,
+    15.5,
+    16.0
+   ],
+   "best": {
+    "motor": "M8325s",
+    "ratio": 12.5,
+    "cells": 9,
+    "board": "x1",
+    "pwm": 20000,
+    "hold_A": 18.602,
+    "least": 0.129,
+    "limit": "motor heat, standing"
+   },
+   "best_by_cells": {
+    "8": {
+     "motor": "M8325s",
+     "ratio": 12.0,
+     "cells": 8,
+     "board": "x1",
+     "pwm": 15000,
+     "hold_A": 19.386,
+     "least": 0.078,
+     "limit": "battery voltage for speed"
+    },
+    "9": {
+     "motor": "M8325s",
+     "ratio": 12.5,
+     "cells": 9,
+     "board": "x1",
+     "pwm": 20000,
+     "hold_A": 18.602,
+     "least": 0.129,
+     "limit": "motor heat, standing"
+    },
+    "10": {
+     "motor": "M8325s",
+     "ratio": 13.5,
+     "cells": 10,
+     "board": "x1",
+     "pwm": 20000,
+     "hold_A": 17.211,
+     "least": -0.054,
+     "limit": "drive power limit"
+    }
+   },
+   "chosen": {
+    "hold_A": 16.59156881707453,
+    "heat_margin": 0.2662487983905717,
+    "least": 0.06663706412807824,
+    "limit": "battery voltage for speed"
+   }
+  },
+  "friction helps as much as it can | expected": {
+   "passed": 272,
+   "cells": [
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "ratios": [
+    8.0,
+    8.5,
+    9.0,
+    9.5,
+    10.0,
+    10.5,
+    11.0,
+    11.5,
+    12.0,
+    12.5,
+    13.0,
+    13.5,
+    14.0,
+    14.5,
+    15.0,
+    15.5,
+    16.0
+   ],
+   "best": {
+    "motor": "M8325s",
+    "ratio": 11.0,
+    "cells": 9,
+    "board": "x1",
+    "pwm": 20000,
+    "hold_A": 16.726,
+    "least": 0.367,
+    "limit": "battery voltage for speed"
+   },
+   "best_by_cells": {
+    "8": {
+     "motor": "M8325s",
+     "ratio": 10.0,
+     "cells": 8,
+     "board": "x1",
+     "pwm": 15000,
+     "hold_A": 18.415,
+     "least": 0.299,
+     "limit": "motor torque"
+    },
+    "9": {
+     "motor": "M8325s",
+     "ratio": 11.0,
+     "cells": 9,
+     "board": "x1",
+     "pwm": 20000,
+     "hold_A": 16.726,
+     "least": 0.367,
+     "limit": "battery voltage for speed"
+    },
+    "10": {
+     "motor": "M8325s",
+     "ratio": 11.5,
+     "cells": 10,
+     "board": "x1",
+     "pwm": 20000,
+     "hold_A": 15.993,
+     "least": 0.15,
+     "limit": "drive power limit"
+    }
+   },
+   "chosen": {
+    "hold_A": 13.120575005452508,
+    "heat_margin": 0.82568272765484,
+    "least": 0.15037867340842626,
+    "limit": "battery voltage for speed"
+   }
+  },
+  "friction helps as much as it can | bad day": {
+   "passed": 83,
+   "cells": [
+    7,
+    8,
+    9
+   ],
+   "ratios": [
+    9.5,
+    10.0,
+    10.5,
+    11.0,
+    11.5,
+    12.0,
+    12.5,
+    13.0,
+    13.5,
+    14.0,
+    14.5,
+    15.0,
+    15.5,
+    16.0
+   ],
+   "best": {
+    "motor": "MAD8318",
+    "ratio": 12.5,
+    "cells": 9,
+    "board": "x1",
+    "pwm": 20000,
+    "hold_A": 16.878,
+    "least": 0.211,
+    "limit": "battery voltage for speed"
+   },
+   "best_by_cells": {
+    "8": {
+     "motor": "MAD8318",
+     "ratio": 11.5,
+     "cells": 8,
+     "board": "x1",
+     "pwm": 20000,
+     "hold_A": 18.346,
+     "least": 0.121,
+     "limit": "battery voltage for speed"
+    },
+    "9": {
+     "motor": "MAD8318",
+     "ratio": 12.5,
+     "cells": 9,
+     "board": "x1",
+     "pwm": 20000,
+     "hold_A": 16.878,
+     "least": 0.211,
+     "limit": "battery voltage for speed"
+    },
+    "10": {
+     "motor": "M8325s",
+     "ratio": 13.5,
+     "cells": 10,
+     "board": "x1",
+     "pwm": 20000,
+     "hold_A": 13.057,
+     "least": -0.054,
+     "limit": "drive power limit"
+    }
+   },
+   "chosen": {
+    "hold_A": 12.588282910268234,
+    "heat_margin": 0.6689372353474885,
+    "least": 0.06663706412807824,
+    "limit": "battery voltage for speed"
+   }
+  }
+ }
+}

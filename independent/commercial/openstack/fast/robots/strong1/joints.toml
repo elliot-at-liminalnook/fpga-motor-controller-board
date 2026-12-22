@@ -1,0 +1,25 @@
+# Written by fast/make.py from demo/robots/knee1. The heavy motor H of bench/motors.json in every joint.
+# Written by demo/make.py. Angles in rad, torque at the gear output in N.m. [conf] keeps the maker's names and units.
+schema = 1
+
+[joint.left_knee]
+bus = 0
+id = 1
+drive = "moteus_n1"
+motor = "H"
+gear = "planetary"
+q0_rad = 0.0
+[joint.left_knee.limits]
+torque_nm = 40.0
+velocity_rad_s = 12.0
+lo_rad = -0.05
+hi_rad = 2.4
+timeout_s = 0.1
+[joint.left_knee.conf]
+"servo.pid_position.kp" = 40.0
+"servo.pid_position.kd" = 0.5
+"servo.pid_position.ki" = 0.0
+# The fastest the maker's set-up tool will choose on this board: 20 kHz / 30 (moteus_tool.py:2476, and :2400 for the filter).
+# Its default, 200, makes these joints shake: stiffness 40 and damping 0.5 are our choice, not the maker's.
+"servo.pid_dq_hz" = 667.0
+"motor_position.sources.0.pll_filter_hz" = 667.0

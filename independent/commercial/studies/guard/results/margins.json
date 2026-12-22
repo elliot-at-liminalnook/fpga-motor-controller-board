@@ -1,0 +1,151 @@
+{
+"label": "our simulation, maker's control code executed, arrangement f armed, healthy arms",
+"machines": 30,
+"motions": 3,
+"limits_v": {
+"check": 44.0,
+"resistor_across_the_supply_from": 41.0
+},
+"conditions": {
+"calm": {
+"runs": 90,
+"errors": 0,
+"stops": 0,
+"stopped_by": {},
+"drive_checks_tripped": 0,
+"winding_share_of_limit": [
+0.564,
+0.548,
+0.492
+],
+"current_sum_share_of_limit": [
+0.101,
+0.154,
+0.061
+],
+"joint_speed_rad_s": [
+3.068,
+8.053,
+7.133
+],
+"torque_gap_nm": [
+2.926,
+0.551,
+0.194
+],
+"highest_drive_v": 38.6196892
+},
+"push 40 N": {
+"runs": 90,
+"errors": 0,
+"stops": 0,
+"stopped_by": {},
+"drive_checks_tripped": 0,
+"winding_share_of_limit": [
+0.557,
+0.547,
+0.501
+],
+"current_sum_share_of_limit": [
+0.105,
+0.17,
+0.076
+],
+"joint_speed_rad_s": [
+3.221,
+8.053,
+7.133
+],
+"torque_gap_nm": [
+3.936,
+0.705,
+0.27
+],
+"highest_drive_v": 38.6196892
+},
+"push 110 N": {
+"runs": 90,
+"errors": 0,
+"stops": 0,
+"stopped_by": {},
+"drive_checks_tripped": 0,
+"winding_share_of_limit": [
+0.529,
+0.566,
+0.455
+],
+"current_sum_share_of_limit": [
+0.114,
+0.154,
+0.101
+],
+"joint_speed_rad_s": [
+6.366,
+11.121,
+7.747
+],
+"torque_gap_nm": [
+11.205,
+2.882,
+0.277
+],
+"highest_drive_v": 38.6196892
+},
+"1 in 100 lost": {
+"runs": 90,
+"errors": 0,
+"stops": 0,
+"stopped_by": {},
+"drive_checks_tripped": 0,
+"winding_share_of_limit": [
+0.56,
+0.53,
+0.493
+],
+"current_sum_share_of_limit": [
+0.097,
+0.169,
+0.061
+],
+"joint_speed_rad_s": [
+3.068,
+8.053,
+7.133
+],
+"torque_gap_nm": [
+2.868,
+1.155,
+0.357
+],
+"highest_drive_v": 38.6184971
+},
+"hot motor": {
+"runs": 90,
+"errors": 0,
+"stops": 0,
+"stopped_by": {},
+"drive_checks_tripped": 0,
+"winding_share_of_limit": [
+0.556,
+0.387,
+0.495
+],
+"current_sum_share_of_limit": [
+0.097,
+0.154,
+0.062
+],
+"joint_speed_rad_s": [
+3.068,
+8.053,
+7.133
+],
+"torque_gap_nm": [
+4.43,
+0.46,
+0.263
+],
+"highest_drive_v": 38.5962158
+}
+}
+}

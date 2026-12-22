@@ -1,0 +1,7 @@
+# Fetched or generated. Recreate with bin/fetch-vendor and the documented commands.
+/vendor/
+/build/
+/tools/
+/data/raw/
+__pycache__/
+*.pyc

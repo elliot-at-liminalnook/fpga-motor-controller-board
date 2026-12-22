@@ -1,0 +1,23 @@
+schema = 1
+about = "The angle sensor freezes in mid swing. The script's own guard must stop the arm."
+robot = "robots/mj5208_arm"
+script = "scripts/swing.py"
+args = { amplitude_rad = 0.3, swing_hz = 1.0, guard_rad = 0.05 }
+duration_s = 0.8
+control_hz = 500
+expect = "aborted"
+end_from_s = 0.3      # the stop must follow the freeze
+end_to_s = 0.4
+
+[[fault]]
+t = 0.3
+target = "knee"
+type = "enc_freeze"
+[[check]]
+name = "arm did not run far"
+signal = "truth/knee/q_rad"
+measure = "travel"
+from_s = 0.3
+to_s = 0.4
+limit = 0.5
+why = "design: half the angle between the arm and its end stop"

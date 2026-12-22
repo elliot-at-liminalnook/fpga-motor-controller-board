@@ -1,0 +1,529 @@
+{
+"label": "our simulation",
+"code": "7f2742225b2e3099",
+"command": "RTIMEOUT=600 independent/commercial/bin/light python3 -B -m independent.commercial.studies.recover.runs second 2",
+"results": {
+"softest_knee": 0.634,
+"no fault, slow crouch, 1 kg in the left hand | now": {
+"up": false,
+"finished": false,
+"fell": 5.321,
+"tilt": 34.4,
+"stops": [
+[
+"track",
+"left_knee",
+4.235
+],
+[
+"cross",
+"right_knee",
+4.303
+]
+],
+"amps": 54.0,
+"lost": null,
+"slip": null,
+"top": 0.0,
+"top_joint": "left_hip_yaw",
+"faults": {}
+},
+"no fault, slow crouch, 1 kg in the left hand | first": {
+"up": false,
+"finished": false,
+"fell": 5.393,
+"tilt": 34.4,
+"stops": [
+[
+"track",
+"left_ankle_roll",
+4.779
+],
+[
+"cross",
+"right_knee",
+4.818
+]
+],
+"amps": 59.2,
+"lost": null,
+"slip": null,
+"top": 0.514,
+"top_joint": "left_ankle_pitch",
+"faults": {}
+},
+"no fault, slow crouch, 1 kg in the left hand | second": {
+"up": true,
+"finished": true,
+"fell": null,
+"tilt": 1.3,
+"stops": [],
+"amps": 38.3,
+"lost": null,
+"slip": null,
+"top": 0.113,
+"top_joint": "left_ankle_pitch",
+"faults": {}
+},
+"no fault, deep crouch | second": {
+"up": true,
+"finished": true,
+"fell": null,
+"tilt": 1.3,
+"stops": [],
+"amps": 43.7,
+"lost": null,
+"slip": null,
+"top": 0.536,
+"top_joint": "left_ankle_pitch",
+"faults": {}
+},
+"no fault, slow crouch | second": {
+"up": true,
+"finished": true,
+"fell": null,
+"tilt": 1.2,
+"stops": [],
+"amps": 36.3,
+"lost": null,
+"slip": null,
+"top": 0.152,
+"top_joint": "left_ankle_pitch",
+"faults": {}
+},
+"no fault, fast crouch | second": {
+"up": true,
+"finished": true,
+"fell": null,
+"tilt": 0.8,
+"stops": [],
+"amps": 58.0,
+"lost": null,
+"slip": null,
+"top": 0.408,
+"top_joint": "left_ankle_pitch",
+"faults": {}
+},
+"no fault, one lift of 1 kg | second": {
+"up": true,
+"finished": true,
+"fell": null,
+"tilt": 0.9,
+"stops": [],
+"amps": 13.6,
+"lost": null,
+"slip": null,
+"top": 0.128,
+"top_joint": "right_sh_pitch",
+"faults": {}
+},
+"no fault, deep crouch, 1 kg in the left hand | second": {
+"up": true,
+"finished": true,
+"fell": null,
+"tilt": 1.2,
+"stops": [],
+"amps": 43.3,
+"lost": null,
+"slip": null,
+"top": 0.518,
+"top_joint": "left_ankle_pitch",
+"faults": {}
+},
+"no fault, slow crouch, 2 kg in the left hand | second": {
+"up": true,
+"finished": true,
+"fell": null,
+"tilt": 1.9,
+"stops": [],
+"amps": 40.2,
+"lost": null,
+"slip": null,
+"top": 0.089,
+"top_joint": "left_ankle_pitch",
+"faults": {}
+},
+"no fault, 1 kg the plan does not know of, 3 s each way | second": {
+"up": false,
+"finished": false,
+"fell": 6.275,
+"tilt": 34.4,
+"stops": [
+[
+"track",
+"left_ankle_roll",
+5.649
+]
+],
+"amps": 48.5,
+"lost": null,
+"slip": null,
+"top": 0.5,
+"top_joint": "left_ankle_pitch",
+"faults": {}
+},
+"busy | second": {
+"up": true,
+"finished": true,
+"fell": null,
+"tilt": 1.9,
+"stops": [],
+"amps": 39.4,
+"lost": null,
+"slip": null,
+"top": 0.542,
+"top_joint": "left_ankle_pitch",
+"faults": {}
+},
+"knee slips 0.13 to 0.19 turn | first": {
+"up": true,
+"finished": true,
+"fell": null,
+"tilt": 1.5,
+"stops": [],
+"amps": 45.9,
+"lost": null,
+"slip": 0.675,
+"top": 1.22,
+"top_joint": "left_knee",
+"faults": {},
+"note": [
+0.165,
+0.005
+]
+},
+"knee slips 0.13 to 0.19 turn | second": {
+"up": true,
+"finished": true,
+"fell": null,
+"tilt": 1.4,
+"stops": [],
+"amps": 43.8,
+"lost": null,
+"slip": 0.506,
+"top": 0.953,
+"top_joint": "left_knee",
+"faults": {},
+"note": [
+0.165,
+0.005
+]
+},
+"any slip hip_yaw | second": {
+"up": true,
+"finished": true,
+"fell": null,
+"tilt": 1.3,
+"stops": [],
+"amps": 37.1,
+"lost": null,
+"slip": null,
+"top": 0.152,
+"top_joint": "left_ankle_pitch",
+"faults": {},
+"first": {
+"slip": null,
+"ok": true
+},
+"check": {},
+"fixed": {},
+"note": [
+0.285,
+0.034,
+0.84,
+"right_hip_yaw"
+]
+},
+"any slip hip_roll | second": {
+"up": true,
+"finished": false,
+"fell": null,
+"tilt": 1.0,
+"stops": [
+[
+"cross",
+"right_hip_roll",
+2.798
+]
+],
+"amps": 23.5,
+"lost": null,
+"slip": 2.802,
+"top": 3.117,
+"top_joint": "right_hip_roll",
+"faults": {},
+"first": {
+"slip": 2.802,
+"ok": false
+},
+"check": {},
+"fixed": {
+"right_hip_roll": -0.1415
+},
+"note": [
+-0.7,
+0.016,
+0.44,
+"right_hip_roll"
+]
+},
+"any slip hip_pitch | second": {
+"up": true,
+"finished": false,
+"fell": null,
+"tilt": 1.1,
+"stops": [
+[
+"cross",
+"right_hip_pitch",
+4.73
+]
+],
+"amps": 37.5,
+"lost": null,
+"slip": 4.73,
+"top": 2.948,
+"top_joint": "right_hip_pitch",
+"faults": {},
+"first": {
+"slip": 4.73,
+"ok": false
+},
+"check": {},
+"fixed": {
+"right_hip_pitch": 0.141
+},
+"note": [
+0.513,
+0.0069,
+0.75,
+"right_hip_pitch"
+]
+},
+"any slip knee | second": {
+"up": true,
+"finished": true,
+"fell": null,
+"tilt": 1.3,
+"stops": [],
+"amps": 37.2,
+"lost": null,
+"slip": 0.722,
+"top": 1.748,
+"top_joint": "right_knee",
+"faults": {},
+"first": {
+"slip": 0.722,
+"ok": true
+},
+"check": {},
+"fixed": {
+"right_knee": -0.0874
+},
+"note": [
+0.307,
+0.0557,
+0.11,
+"right_knee"
+]
+},
+"any slip ankle_pitch | second": {
+"up": true,
+"finished": false,
+"fell": null,
+"tilt": 1.2,
+"stops": [
+[
+"cross",
+"right_ankle_pitch",
+2.114
+]
+],
+"amps": 21.5,
+"lost": null,
+"slip": null,
+"top": 0.518,
+"top_joint": "left_ankle_pitch",
+"faults": {},
+"first": {
+"slip": null,
+"ok": false
+},
+"check": {},
+"fixed": {},
+"note": [
+0.8,
+0.0067,
+0.91,
+"right_ankle_pitch"
+]
+},
+"any slip ankle_roll | second": {
+"up": true,
+"finished": true,
+"fell": null,
+"tilt": 1.8,
+"stops": [],
+"amps": 46.8,
+"lost": null,
+"slip": 0.8030000000000002,
+"top": 2.509,
+"top_joint": "left_ankle_roll",
+"faults": {},
+"first": {
+"slip": 0.8030000000000002,
+"ok": true
+},
+"check": {
+"left_hip_pitch": 0.003,
+"left_knee": 0.011,
+"left_ankle_pitch": 0.037,
+"right_knee": 0.006,
+"right_ankle_pitch": 0.035
+},
+"fixed": {
+"left_ankle_roll": -0.1195
+},
+"note": [
+0.393,
+0.0147,
+0.33,
+"left_ankle_roll"
+]
+},
+"leg bus lost in a fast crouch | second": {
+"up": true,
+"finished": false,
+"fell": null,
+"tilt": 2.1,
+"stops": [
+[
+"host",
+"-",
+0.499
+]
+],
+"amps": 44.1,
+"lost": 0.264,
+"slip": null,
+"top": 0.408,
+"top_joint": "left_ankle_pitch",
+"faults": {}
+},
+"knee motor sensor freezes | second": {
+"up": true,
+"finished": false,
+"fell": null,
+"tilt": 3.2,
+"stops": [
+[
+"cross",
+"left_knee",
+0.51
+],
+[
+"cross",
+"right_knee",
+0.539
+]
+],
+"amps": 62.7,
+"lost": null,
+"slip": null,
+"top": 0.536,
+"top_joint": "left_ankle_pitch",
+"faults": {}
+},
+"knee drive hangs | second": {
+"up": true,
+"finished": false,
+"fell": null,
+"tilt": 1.3,
+"stops": [
+[
+"silent",
+"right_knee",
+0.511
+],
+[
+"cross",
+"left_hip_pitch",
+0.542
+]
+],
+"amps": 26.2,
+"lost": null,
+"slip": null,
+"top": 0.536,
+"top_joint": "left_ankle_pitch",
+"faults": {}
+},
+"knee goes limp, stand | second": {
+"up": true,
+"finished": false,
+"fell": null,
+"tilt": 1.1,
+"stops": [
+[
+"silent",
+"left_knee",
+0.311
+]
+],
+"amps": 8.8,
+"lost": null,
+"slip": null,
+"top": 0.0,
+"top_joint": "left_hip_yaw",
+"faults": {}
+},
+"knee goes limp, deep crouch | second": {
+"up": true,
+"finished": false,
+"fell": null,
+"tilt": 4.8,
+"stops": [
+[
+"silent",
+"left_knee",
+0.511
+],
+[
+"cross",
+"right_knee",
+0.542
+]
+],
+"amps": 24.9,
+"lost": null,
+"slip": null,
+"top": 0.536,
+"top_joint": "left_ankle_pitch",
+"faults": {}
+},
+"knee goes limp, fast crouch | second": {
+"up": false,
+"finished": false,
+"fell": 1.829,
+"tilt": 34.4,
+"stops": [
+[
+"silent",
+"left_knee",
+0.263
+],
+[
+"cross",
+"right_hip_pitch",
+0.294
+]
+],
+"amps": 39.5,
+"lost": null,
+"slip": null,
+"top": 0.408,
+"top_joint": "left_ankle_pitch",
+"faults": {}
+}
+}
+}

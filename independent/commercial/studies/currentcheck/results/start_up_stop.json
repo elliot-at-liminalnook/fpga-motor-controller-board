@@ -1,0 +1,19 @@
+{
+ "label": "vendor code executed with our patches, in the emulator",
+ "what": "image+wire+check before 0005-one-more-settings-group.patch: 17 settings groups, room for 16",
+ "image": "d2f83ab2168ecbc15f05b27967fcdd862db4204a4c9e8c1e8735dd91311647fa",
+ "rows": [
+  {
+   "image": "image+wire+check",
+   "pwm_arg": 0,
+   "RATIO": "1.5",
+   "MAX_A": "60",
+   "kind": "error",
+   "board": "x1",
+   "args": [
+    "latch"
+   ],
+   "stderr": "Error: \"firmware assertion failed: \\\"(iter - begin()) < static_cast<std::ptrdiff_t>(max_size_)\\\" at external/com_github_mjbots_mjlib/mjlib/micro/pool_map.h:82\\n  _ZN5mjlib4base16assertion_failedEPKcS2_i+0x0\\n  main+0x544\""
+  }
+ ]
+}

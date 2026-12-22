@@ -1,0 +1,648 @@
+{
+ "r4.11": {
+  "file": "controller/r4.11/controller.brd",
+  "reset": {
+   "net": "NRST",
+   "pads": [
+    "C3.P$1 0.1uF",
+    "SWD.2 JST-ZH6",
+    "U1.7 STM32G474CEU6"
+   ],
+   "copper_groups": 1,
+   "biggest_group": [
+    "C3.P$1",
+    "SWD.2",
+    "U1.7"
+   ]
+  },
+  "all_off": {
+   "net": "MOTOR_HIZ",
+   "pads": [
+    "U1.45 STM32G474CEU6",
+    "U5.33 DRV8353S",
+    "U5.35 DRV8353S",
+    "U5.37 DRV8353S"
+   ],
+   "copper_groups": 1,
+   "biggest_group": [
+    "U1.45",
+    "U5.33",
+    "U5.35",
+    "U5.37"
+   ]
+  },
+  "enable": {
+   "net": "MOTOR_ENABLE",
+   "pads": [
+    "U1.11 STM32G474CEU6",
+    "U5.31 DRV8353S"
+   ],
+   "copper_groups": 1,
+   "biggest_group": [
+    "U1.11",
+    "U5.31"
+   ]
+  },
+  "pwm_a": {
+   "net": "MOTOR1",
+   "pads": [
+    "MOT1.P$1 PAD24AWG_PAD",
+    "U1.8 STM32G474CEU6",
+    "U5.32 DRV8353S"
+   ],
+   "copper_groups": 1,
+   "biggest_group": [
+    "MOT1.P$1",
+    "U1.8",
+    "U5.32"
+   ]
+  },
+  "pwm_b": {
+   "net": "MOTOR2",
+   "pads": [
+    "MOT2.P$1 PAD24AWG_PAD",
+    "U1.9 STM32G474CEU6",
+    "U5.34 DRV8353S"
+   ],
+   "copper_groups": 1,
+   "biggest_group": [
+    "MOT2.P$1",
+    "U1.9",
+    "U5.34"
+   ]
+  },
+  "pwm_c": {
+   "net": "MOTOR3",
+   "pads": [
+    "MOT3.P$1 PAD24AWG_PAD",
+    "U1.10 STM32G474CEU6",
+    "U5.36 DRV8353S"
+   ],
+   "copper_groups": 1,
+   "biggest_group": [
+    "MOT3.P$1",
+    "U1.10",
+    "U5.36"
+   ]
+  },
+  "swd": {
+   "6": "+3V3",
+   "2": "NRST",
+   "5": "SWCLK",
+   "3": "SWDIO",
+   "4": "GND"
+  },
+  "bulk_capacitors": [
+   "C14 0.1uF 50V",
+   "C15 1uF",
+   "C19 0.47uF 50V",
+   "C22 10uF 50V",
+   "C23 10uF 50V",
+   "C24 10uF 50V",
+   "C25 10uF 50V",
+   "C26 10uF 50V",
+   "C27 10uF 50V",
+   "C28 10uF 50V",
+   "C29 10uF 50V",
+   "C30 10uF 50V",
+   "C31 10uF 50V",
+   "C32 10uF 50V",
+   "C33 10uF 50V",
+   "C34 10uF 50V",
+   "C35 10uF 50V",
+   "C36 10uF 50V",
+   "C37 10uF 50V",
+   "C39 1uF 100V",
+   "C40 DNP",
+   "C41 DNP",
+   "C42 DNP",
+   "C43 DNP",
+   "C44 DNP",
+   "C45 DNP",
+   "C46 DNP",
+   "C47 DNP",
+   "C48 DNP",
+   "C49 DNP",
+   "C50 DNP",
+   "C51 DNP",
+   "C52 DNP",
+   "C53 DNP",
+   "C54 DNP",
+   "C61 0.1uF 50V",
+   "C62 0.1uF 50V",
+   "C63 0.1uF 50V"
+  ]
+ },
+ "n1 r1.3": {
+  "file": "n1/r1.3/moteus_n1.brd",
+  "reset": {
+   "net": "NRST",
+   "pads": [
+    "C9.P$1 0.1uF",
+    "SWD.2 JST-ZH6",
+    "U3.7 STM32G474CEU6"
+   ],
+   "copper_groups": 1,
+   "biggest_group": [
+    "C9.P$1",
+    "SWD.2",
+    "U3.7"
+   ]
+  },
+  "all_off": {
+   "net": "MOTOR_HIZ",
+   "pads": [
+    "U3.4 STM32G474CEU6",
+    "U7.33 DRV8353S",
+    "U7.35 DRV8353S",
+    "U7.37 DRV8353S"
+   ],
+   "copper_groups": 1,
+   "biggest_group": [
+    "U3.4",
+    "U7.33",
+    "U7.35",
+    "U7.37"
+   ]
+  },
+  "enable": {
+   "net": "MOTOR_ENABLE",
+   "pads": [
+    "U3.3 STM32G474CEU6",
+    "U7.31 DRV8353S"
+   ],
+   "copper_groups": 1,
+   "biggest_group": [
+    "U3.3",
+    "U7.31"
+   ]
+  },
+  "pwm_a": {
+   "net": "MOTOR1",
+   "pads": [
+    "U3.8 STM32G474CEU6",
+    "U7.32 DRV8353S"
+   ],
+   "copper_groups": 1,
+   "biggest_group": [
+    "U3.8",
+    "U7.32"
+   ]
+  },
+  "pwm_b": {
+   "net": "MOTOR2",
+   "pads": [
+    "U3.9 STM32G474CEU6",
+    "U7.34 DRV8353S"
+   ],
+   "copper_groups": 1,
+   "biggest_group": [
+    "U3.9",
+    "U7.34"
+   ]
+  },
+  "pwm_c": {
+   "net": "MOTOR3",
+   "pads": [
+    "U3.10 STM32G474CEU6",
+    "U7.36 DRV8353S"
+   ],
+   "copper_groups": 1,
+   "biggest_group": [
+    "U3.10",
+    "U7.36"
+   ]
+  },
+  "swd": {
+   "6": "+3V3",
+   "4": "GND",
+   "2": "NRST",
+   "5": "SWCLK",
+   "3": "SWDIO"
+  },
+  "bulk_capacitors": [
+   "C2 1uF 100V",
+   "C37 0.1uF 100V",
+   "C38 1uF",
+   "C43 0.47uF 100V",
+   "C44 0.1uF 100V",
+   "C45 0.1uF 100V",
+   "C46 0.1uF 100V",
+   "C47 4.7uF 100V",
+   "C48 4.7uF 100V",
+   "C49 4.7uF 100V",
+   "C50 4.7uF 100V",
+   "C51 4.7uF 100V",
+   "C52 4.7uF 100V",
+   "C53 4.7uF 100V",
+   "C54 4.7uF 100V",
+   "C55 4.7uF 100V",
+   "C56 4.7uF 100V",
+   "C57 4.7uF 100V",
+   "C58 4.7uF 100V",
+   "C59 4.7uF 100V",
+   "C60 4.7uF 100V",
+   "C61 4.7uF 100V",
+   "C62 4.7uF 100V",
+   "C63 4.7uF 100V",
+   "C64 4.7uF 100V",
+   "C65 4.7uF 100V",
+   "C66 4.7uF 100V",
+   "C67 4.7uF 100V",
+   "C68 4.7uF 100V",
+   "C69 4.7uF 100V",
+   "C70 4.7uF 100V",
+   "C71 4.7uF 100V",
+   "C72 4.7uF 100V",
+   "C73 4.7uF 100V",
+   "C74 4.7uF 100V",
+   "C75 4.7uF 100V",
+   "C76 4.7uF 100V",
+   "C77 4.7uF 100V",
+   "C78 4.7uF 100V",
+   "C79 4.7uF 100V",
+   "C80 4.7uF 100V",
+   "C81 4.7uF 100V",
+   "C82 4.7uF 100V",
+   "C83 4.7uF 100V",
+   "C84 4.7uF 100V",
+   "C85 4.7uF 100V",
+   "C86 4.7uF 100V"
+  ]
+ },
+ "c1 r1.2": {
+  "file": "c1/r1.2/moteus_c1.kicad_pcb",
+  "reset": {
+   "net": "/stm32g4/NRST",
+   "pads": [
+    "C6.1 0.1uF",
+    "SWD1.2:2 S6B-ZR-SM4A-TF(LF)(SN)",
+    "U3.7:PG10-NRST STM32G474CEU6"
+   ],
+   "copper_groups": 1,
+   "biggest_group": [
+    "C6.1",
+    "SWD1.2:2",
+    "U3.7:PG10-NRST"
+   ],
+   "schematic_agrees": true
+  },
+  "all_off": {
+   "net": "/Gate Driver/MOTOR_HIZ",
+   "pads": [
+    "U3.4:PC15-OSC32_OUT STM32G474CEU6",
+    "U4.35:INLA DRV8323SRTAR",
+    "U4.37:INLB DRV8323SRTAR",
+    "U4.39:INLC DRV8323SRTAR"
+   ],
+   "copper_groups": 1,
+   "biggest_group": [
+    "U3.4:PC15-OSC32_OUT",
+    "U4.35:INLA",
+    "U4.37:INLB",
+    "U4.39:INLC"
+   ],
+   "schematic_agrees": true
+  },
+  "enable": {
+   "net": "/Gate Driver/MOTOR_ENABLE",
+   "pads": [
+    "U3.3:PC14-OSC32_IN STM32G474CEU6",
+    "U4.30:ENABLE DRV8323SRTAR"
+   ],
+   "copper_groups": 1,
+   "biggest_group": [
+    "U3.3:PC14-OSC32_IN",
+    "U4.30:ENABLE"
+   ],
+   "schematic_agrees": true
+  },
+  "pwm_a": {
+   "net": "/Gate Driver/MOTOR1",
+   "pads": [
+    "U3.8:PA0 STM32G474CEU6",
+    "U4.34:INHA DRV8323SRTAR"
+   ],
+   "copper_groups": 1,
+   "biggest_group": [
+    "U3.8:PA0",
+    "U4.34:INHA"
+   ],
+   "schematic_agrees": true
+  },
+  "pwm_b": {
+   "net": "/Gate Driver/MOTOR2",
+   "pads": [
+    "U3.9:PA1 STM32G474CEU6",
+    "U4.36:INHB DRV8323SRTAR"
+   ],
+   "copper_groups": 1,
+   "biggest_group": [
+    "U3.9:PA1",
+    "U4.36:INHB"
+   ],
+   "schematic_agrees": true
+  },
+  "pwm_c": {
+   "net": "/Gate Driver/MOTOR3",
+   "pads": [
+    "U3.10:PA2 STM32G474CEU6",
+    "U4.38:INHC DRV8323SRTAR"
+   ],
+   "copper_groups": 1,
+   "biggest_group": [
+    "U3.10:PA2",
+    "U4.38:INHC"
+   ],
+   "schematic_agrees": true
+  },
+  "swd": {
+   "4": "GND",
+   "6": "+3V",
+   "1": "unconnected-(SWD1-Pad1)",
+   "2": "/stm32g4/NRST",
+   "3": "/stm32g4/SWDIO",
+   "5": "/stm32g4/SWCLK",
+   "SH1": "unconnected-(SWD1-SHIELD-PadSH1)",
+   "SH2": "unconnected-(SWD1-SHIELD-PadSH2)"
+  },
+  "bulk_capacitors": [
+   "C1 1uF 100V",
+   "C14 1uF 25V",
+   "C15 0.1uF 100V",
+   "C19 0.1uF 100V",
+   "C20 0.1uF 100V",
+   "C21 0.1uF 100V",
+   "C38 4.7uF 100V",
+   "C39 4.7uF 100V",
+   "C40 4.7uF 100V",
+   "C41 4.7uF 100V",
+   "C42 4.7uF 100V",
+   "C43 4.7uF 100V",
+   "C44 4.7uF 100V",
+   "C45 4.7uF 100V",
+   "C46 4.7uF 100V",
+   "C47 4.7uF 100V",
+   "C48 4.7uF 100V",
+   "C49 4.7uF 100V"
+  ]
+ },
+ "x1 r1": {
+  "file": "x1/r1/moteus_x1.kicad_pcb",
+  "reset": {
+   "net": "/stm32g4/NRST",
+   "pads": [
+    "C11.1 0.1uF",
+    "SWD1.2:2 S6B-ZR-SM4A-TF(LF)(SN)",
+    "U4.7:PG10-NRST STM32G474CEU6"
+   ],
+   "copper_groups": 1,
+   "biggest_group": [
+    "C11.1",
+    "SWD1.2:2",
+    "U4.7:PG10-NRST"
+   ],
+   "schematic_agrees": true
+  },
+  "all_off": {
+   "net": "/Gate Driver/MOTOR_HIZ",
+   "pads": [
+    "U4.4:PC15-OSC32_OUT STM32G474CEU6",
+    "U5.33:INLA DRV8353SRTAR",
+    "U5.35:INLB DRV8353SRTAR",
+    "U5.37:INLC DRV8353SRTAR"
+   ],
+   "copper_groups": 1,
+   "biggest_group": [
+    "U4.4:PC15-OSC32_OUT",
+    "U5.33:INLA",
+    "U5.35:INLB",
+    "U5.37:INLC"
+   ],
+   "schematic_agrees": true
+  },
+  "enable": {
+   "net": "/Gate Driver/MOTOR_ENABLE",
+   "pads": [
+    "U4.3:PC14-OSC32_IN STM32G474CEU6",
+    "U5.31:ENABLE DRV8353SRTAR"
+   ],
+   "copper_groups": 1,
+   "biggest_group": [
+    "U4.3:PC14-OSC32_IN",
+    "U5.31:ENABLE"
+   ],
+   "schematic_agrees": true
+  },
+  "pwm_a": {
+   "net": "/Gate Driver/MOTOR1",
+   "pads": [
+    "U4.8:PA0 STM32G474CEU6",
+    "U5.32:INHA DRV8353SRTAR"
+   ],
+   "copper_groups": 1,
+   "biggest_group": [
+    "U4.8:PA0",
+    "U5.32:INHA"
+   ],
+   "schematic_agrees": true
+  },
+  "pwm_b": {
+   "net": "/Gate Driver/MOTOR2",
+   "pads": [
+    "U4.9:PA1 STM32G474CEU6",
+    "U5.34:INHB DRV8353SRTAR"
+   ],
+   "copper_groups": 1,
+   "biggest_group": [
+    "U4.9:PA1",
+    "U5.34:INHB"
+   ],
+   "schematic_agrees": true
+  },
+  "pwm_c": {
+   "net": "/Gate Driver/MOTOR3",
+   "pads": [
+    "U4.10:PA2 STM32G474CEU6",
+    "U5.36:INHC DRV8353SRTAR"
+   ],
+   "copper_groups": 1,
+   "biggest_group": [
+    "U4.10:PA2",
+    "U5.36:INHC"
+   ],
+   "schematic_agrees": true
+  },
+  "swd": {
+   "6": "+3V",
+   "4": "GND",
+   "1": "unconnected-(SWD1-Pad1)",
+   "2": "/stm32g4/NRST",
+   "3": "/stm32g4/SWDIO",
+   "5": "/stm32g4/SWCLK",
+   "SH1": "unconnected-(SWD1-SHIELD-PadSH1)",
+   "SH2": "unconnected-(SWD1-SHIELD-PadSH2)"
+  },
+  "bulk_capacitors": [
+   "C1 1uF 100V",
+   "C2 0.1uF 100V",
+   "C21 1uF 25V",
+   "C24 0.1uF 100V",
+   "C25 0.1uF 100V",
+   "C26 0.1uF 100V",
+   "C45 4.7uF 100V",
+   "C46 4.7uF 100V",
+   "C47 4.7uF 100V",
+   "C48 4.7uF 100V",
+   "C49 4.7uF 100V",
+   "C50 4.7uF 100V",
+   "C51 4.7uF 100V",
+   "C52 4.7uF 100V",
+   "C53 4.7uF 100V",
+   "C54 4.7uF 100V",
+   "C55 4.7uF 100V",
+   "C56 4.7uF 100V",
+   "C57 4.7uF 100V",
+   "C58 4.7uF 100V",
+   "C59 4.7uF 100V",
+   "C60 4.7uF 100V",
+   "C61 4.7uF 100V",
+   "C62 4.7uF 100V",
+   "C63 4.7uF 100V",
+   "C64 4.7uF 100V",
+   "C65 4.7uF 100V",
+   "C66 4.7uF 100V",
+   "C67 4.7uF 100V",
+   "C68 4.7uF 100V",
+   "C69 4.7uF 100V",
+   "C70 4.7uF 100V",
+   "C71 4.7uF 100V",
+   "C72 4.7uF 100V",
+   "C73 4.7uF 100V",
+   "C74 4.7uF 100V",
+   "C75 4.7uF 100V",
+   "C76 4.7uF 100V",
+   "C77 4.7uF 100V",
+   "C78 4.7uF 100V",
+   "C79 4.7uF 100V",
+   "C80 4.7uF 100V"
+  ]
+ },
+ "r5": {
+  "file": "r5/moteus_r5.kicad_pcb",
+  "reset": {
+   "net": "/stm32g4/NRST",
+   "pads": [
+    "C8.1 0.1uF",
+    "SWD1.2:2 S6B-ZR-SM4A-TF(LF)(SN)",
+    "U3.7:PG10-NRST STM32G474CEU6"
+   ],
+   "copper_groups": 1,
+   "biggest_group": [
+    "C8.1",
+    "SWD1.2:2",
+    "U3.7:PG10-NRST"
+   ],
+   "schematic_agrees": true
+  },
+  "all_off": {
+   "net": "/Gate Driver/MOTOR_HIZ",
+   "pads": [
+    "U3.4:PC15-OSC32_OUT STM32G474CEU6",
+    "U5.33:INLA DRV8353SRTAR",
+    "U5.35:INLB DRV8353SRTAR",
+    "U5.37:INLC DRV8353SRTAR"
+   ],
+   "copper_groups": 1,
+   "biggest_group": [
+    "U3.4:PC15-OSC32_OUT",
+    "U5.33:INLA",
+    "U5.35:INLB",
+    "U5.37:INLC"
+   ],
+   "schematic_agrees": true
+  },
+  "enable": {
+   "net": "/Gate Driver/MOTOR_ENABLE",
+   "pads": [
+    "U3.3:PC14-OSC32_IN STM32G474CEU6",
+    "U5.31:ENABLE DRV8353SRTAR"
+   ],
+   "copper_groups": 1,
+   "biggest_group": [
+    "U3.3:PC14-OSC32_IN",
+    "U5.31:ENABLE"
+   ],
+   "schematic_agrees": true
+  },
+  "pwm_a": {
+   "net": "/Gate Driver/MOTOR1",
+   "pads": [
+    "U3.8:PA0 STM32G474CEU6",
+    "U5.32:INHA DRV8353SRTAR"
+   ],
+   "copper_groups": 1,
+   "biggest_group": [
+    "U3.8:PA0",
+    "U5.32:INHA"
+   ],
+   "schematic_agrees": true
+  },
+  "pwm_b": {
+   "net": "/Gate Driver/MOTOR2",
+   "pads": [
+    "U3.9:PA1 STM32G474CEU6",
+    "U5.34:INHB DRV8353SRTAR"
+   ],
+   "copper_groups": 1,
+   "biggest_group": [
+    "U3.9:PA1",
+    "U5.34:INHB"
+   ],
+   "schematic_agrees": true
+  },
+  "pwm_c": {
+   "net": "/Gate Driver/MOTOR3",
+   "pads": [
+    "U3.10:PA2 STM32G474CEU6",
+    "U5.36:INHC DRV8353SRTAR"
+   ],
+   "copper_groups": 1,
+   "biggest_group": [
+    "U3.10:PA2",
+    "U5.36:INHC"
+   ],
+   "schematic_agrees": true
+  },
+  "swd": {
+   "4": "GND",
+   "6": "+3V",
+   "1": "unconnected-(SWD1-Pad1)",
+   "2": "/stm32g4/NRST",
+   "3": "/stm32g4/SWDIO",
+   "5": "/stm32g4/SWCLK",
+   "SH1": "unconnected-(SWD1-SHIELD-PadSH1)",
+   "SH2": "unconnected-(SWD1-SHIELD-PadSH2)"
+  },
+  "bulk_capacitors": [
+   "C1 1uF 100V",
+   "C16 0.1uF 100V",
+   "C18 1uF 25V",
+   "C21 0.1uF 100V",
+   "C22 0.1uF 100V",
+   "C23 0.1uF 100V",
+   "C36 10uF 50V",
+   "C37 10uF 50V",
+   "C38 10uF 50V",
+   "C39 10uF 50V",
+   "C40 10uF 50V",
+   "C41 10uF 50V",
+   "C42 10uF 50V",
+   "C43 10uF 50V",
+   "C44 10uF 50V",
+   "C45 10uF 50V",
+   "C46 10uF 50V",
+   "C47 10uF 50V"
+  ]
+ }
+}

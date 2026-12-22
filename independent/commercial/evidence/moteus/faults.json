@@ -1,0 +1,204 @@
+{
+ "host lost, timeout_mode 0 (stopped)": {
+  "code": 0,
+  "code_after_ms": null,
+  "bridge_off_after_ms": 25.93333330000003,
+  "speed_end": 30.22263834,
+  "iq_end": 0.0,
+  "travel_rad": 10.56527728,
+  "i_peak": 1.580895493,
+  "vbus_max": 24.00017795
+ },
+ "host lost, timeout_mode 10 (decelerate, hold)": {
+  "code": 0,
+  "code_after_ms": null,
+  "bridge_off_after_ms": null,
+  "speed_end": 0.04026478115,
+  "iq_end": -0.00021236892036799676,
+  "travel_rad": 3.379196551,
+  "i_peak": 1.580895493,
+  "vbus_max": 24.00092453
+ },
+ "host lost, timeout_mode 12 (zero velocity, default)": {
+  "code": 0,
+  "code_after_ms": null,
+  "bridge_off_after_ms": null,
+  "speed_end": -0.0004243212264,
+  "iq_end": 2.235022492774764e-06,
+  "travel_rad": 1.277988922,
+  "i_peak": 10.42759083,
+  "vbus_max": 24.00155504
+ },
+ "host lost, timeout_mode 15 (brake)": {
+  "code": 0,
+  "code_after_ms": null,
+  "bridge_off_after_ms": null,
+  "speed_end": 1.534077889e-11,
+  "iq_end": -9.970496650524429e-12,
+  "travel_rad": 1.203160764,
+  "i_peak": 11.14103474,
+  "vbus_max": 24.00017795
+ },
+ "host lost in current mode": {
+  "code": 0,
+  "code_after_ms": null,
+  "bridge_off_after_ms": null,
+  "speed_end": 239.5320784,
+  "iq_end": 1.9785380061120945,
+  "travel_rad": 56.88331785,
+  "i_peak": 2.907091005,
+  "vbus_max": 24
+ },
+ "host lost in torque command": {
+  "code": 0,
+  "code_after_ms": null,
+  "bridge_off_after_ms": null,
+  "speed_end": 108.2203941,
+  "iq_end": 0.008487031667680904,
+  "travel_rad": 37.62287046,
+  "i_peak": 2.617645801,
+  "vbus_max": 24.00021529
+ },
+ "encoder lost, frames flagged": {
+  "code": 43,
+  "code_after_ms": 200.0,
+  "bridge_off_after_ms": 206.46666669999996,
+  "speed_end": 27.05853839,
+  "iq_end": 0.0,
+  "travel_rad": 10.94938114,
+  "i_peak": 18.89122363,
+  "vbus_max": 24.1184435
+ },
+ "encoder dead line, onboard driver": {
+  "code": 0,
+  "code_after_ms": null,
+  "bridge_off_after_ms": null,
+  "speed_end": -24.90085882,
+  "iq_end": 1.2439946664510173,
+  "travel_rad": 0.6624231877,
+  "i_peak": 20.94701928,
+  "vbus_max": 24.0070899
+ },
+ "encoder frozen": {
+  "code": 0,
+  "code_after_ms": null,
+  "bridge_off_after_ms": null,
+  "speed_end": -12.26645462,
+  "iq_end": -6.242051504467503,
+  "travel_rad": 0.6524694821,
+  "i_peak": 20.28146026,
+  "vbus_max": 24.00054297
+ },
+ "encoder frozen, fault_velocity_error 3 rev/s set": {
+  "code": 50,
+  "code_after_ms": 0.5999999999999894,
+  "bridge_off_after_ms": 7.066666700000002,
+  "speed_end": 26.57147699,
+  "iq_end": 0.0,
+  "travel_rad": 9.313158816,
+  "i_peak": 5.796746479,
+  "vbus_max": 24.00317979
+ },
+ "encoder jumps 0.2 rad": {
+  "code": 0,
+  "code_after_ms": null,
+  "bridge_off_after_ms": null,
+  "speed_end": 0.07148238379,
+  "iq_end": 0.007293600850082448,
+  "travel_rad": 0.2728325605,
+  "i_peak": 17.83750902,
+  "vbus_max": 24.00000507
+ },
+ "current reading stuck at zero": {
+  "code": 0,
+  "code_after_ms": null,
+  "bridge_off_after_ms": null,
+  "speed_end": 40.0279875,
+  "iq_end": 0.1537250139169177,
+  "travel_rad": 12.00213076,
+  "i_peak": 1.580895493,
+  "vbus_max": 24.00017795
+ },
+ "current reading stuck high": {
+  "code": 51,
+  "code_after_ms": 16.03333330000001,
+  "bridge_off_after_ms": 22.466666700000026,
+  "speed_end": 18.76034193,
+  "iq_end": 0.0,
+  "travel_rad": 6.515967814,
+  "i_peak": 195.7533549,
+  "vbus_max": 24.5295988
+ },
+ "motor phase open": {
+  "code": 0,
+  "code_after_ms": null,
+  "bridge_off_after_ms": null,
+  "speed_end": 39.95461237,
+  "iq_end": 0.12502425823842678,
+  "travel_rad": 11.9992032,
+  "i_peak": 1.580895493,
+  "vbus_max": 24.00017795
+ },
+ "supply lost": {
+  "code": 40,
+  "code_after_ms": 100.2666667,
+  "bridge_off_after_ms": 106.70000000000002,
+  "speed_end": 27.64554322,
+  "iq_end": 0.0,
+  "travel_rad": 10.12743859,
+  "i_peak": 6.122400212,
+  "vbus_max": 24.51550473
+ },
+ "supply refuses braking energy": {
+  "code": 34,
+  "code_after_ms": 3.200000000000036,
+  "bridge_off_after_ms": 9.633333299999991,
+  "speed_end": 207.4323935,
+  "iq_end": 0.0,
+  "travel_rad": 72.68039722,
+  "i_peak": 19.24279374,
+  "vbus_max": 83.03454308
+ },
+ "leads V and W swapped while running": {
+  "code": 0,
+  "code_after_ms": null,
+  "bridge_off_after_ms": null,
+  "speed_end": 21.4755712,
+  "iq_end": 2.3982625601552754,
+  "travel_rad": 8.442459835,
+  "i_peak": 18.60528153,
+  "vbus_max": 24.00277314
+ },
+ "gate driver fault pin": {
+  "mode_before": 9,
+  "code": 33,
+  "code_after_ms": 0.03333333333333333,
+  "bridge_on_end": 0,
+  "note": "code=33 cog=0A imax=20A junc=138C"
+ },
+ "bus above 54 V": {
+  "mode_before": 9,
+  "code": 34,
+  "code_after_ms": 0.03333333333333333,
+  "bridge_on_end": 0,
+  "note": "code=34 cog=0A imax=20A junc=138C"
+ },
+ "bus at 3.5 V": {
+  "mode_before": 9,
+  "code": 40,
+  "code_after_ms": 0.03333333333333333,
+  "bridge_on_end": 0,
+  "note": "code=40 cog=0A imax=20A junc=138C"
+ },
+ "FET sensor 80 C": {
+  "mode_before": 9,
+  "code": 51,
+  "code_after_ms": 7.033333333333334,
+  "bridge_on_end": 0,
+  "note": "code=51 cog=0A imax=20A junc=192C"
+ },
+ "offset 252 codes at enable": {
+  "code": 32,
+  "bridge_on_end": 0
+ }
+}

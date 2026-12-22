@@ -1,0 +1,14 @@
+id,design,maker_of_boards,report,good,bad,date,url,read_how
+F1,Cheap FOCer 2,JLCPCB assembly,3 of 10 boards faulty; gate driver lot suspected,7,3,2020,https://forum.esk8.news/t/13631/812,page read
+F2,Cheap FOCer 2,JLCPCB assembly,2 of 10 bad,8,2,2020,https://forum.esk8.news/t/13631/837,page read
+F3,Cheap FOCer 2,JLCPCB assembly,1 of 3 bad,2,1,2020,https://forum.esk8.news/t/13631/829,page read
+F4,Cheap FOCer 2,JLCPCB assembly,3 dead boards; maker refunded in full,,3,2020,https://forum.esk8.news/t/13631/952,page read
+F5,Cheap FOCer 2,"JLCPCB, power transistors and processor fitted by hand",4 assembled; 3 died and 1 works,1,3,2023-09,https://forum.esk8.news/t/13631/1906,page read
+F6,Cheap FOCer 2,not stated,still losing transistors and gate drivers; writing a repair guide,,,2026-02-26,https://forum.esk8.news/t/13631/1929,page read
+F7,Cheap FOCer 2,JLCPCB,parts missing from the published lists,,,2024,https://github.com/shamansystems/Cheap-FOCer-2/issues/52,API
+F8,Mini Cheetah driver,PCBWay,designer paid about 100 USD each for 10 and about 65 USD in larger lots,,,2021-10-08,https://github.com/bgkatz/3phase_integrated/issues/6,page read
+F9,Mini Cheetah driver,several,a builder was quoted 6000 to 13000 USD for 10 assembled during the chip shortage,,,2021,https://github.com/bgkatz/3phase_integrated/issues/6,page read
+F10,moteus-derived Amulet,PCBWay (part sponsored),own six-layer variant worked on the first try,,,2024,https://hackaday.io/project/195374,page read
+F11,VESC6_OPEN_HARDWARE,JLCPCB,author reports months of e-bike use above 2 kW,,,2025,https://github.com/craigg96/VESC6_OPEN_HARDWARE,file read
+F12,ODRI micro driver,not stated,published parts list disagrees with the schematic (2200 pF against 0.047 uF),,,,https://github.com/open-dynamic-robot-initiative/open_robot_actuator_hardware/issues/60,API
+F13,Mini Cheetah driver,seller on AliExpress,ready-made boards listed at about 60 USD each; no current listing found,,,2021-10-08,https://github.com/bgkatz/3phase_integrated/issues/6,page read

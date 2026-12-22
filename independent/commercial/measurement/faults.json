@@ -1,0 +1,1319 @@
+{
+ "_about": "OUR SIMULATION: faults planted in synthetic recordings. Made by measurement/faults.py.",
+ "planted": 102,
+ "refused": 102,
+ "right_reason": 102,
+ "faults": {
+  "noise": {
+   "units: milliamperes": {
+    "clean": {
+     "noise": "PASS",
+     "zero": "PASS",
+     "drift": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "units: iq_a runs from -198.2 to 196.5, outside -30 to 30"
+    ]
+   },
+   "units: time in ms": {
+    "clean": {
+     "noise": "PASS",
+     "zero": "PASS",
+     "drift": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "units: t_s runs from 1000 to 1.65e+05, outside 0 to 100000.0",
+     "units: a run has time steps of 2 s, which is no rate listed in rates_hz"
+    ]
+   },
+   "clipped": {
+    "clean": {
+     "noise": "FAIL",
+     "zero": "PASS",
+     "drift": "UNCLEAR"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "clipped: many iq_a samples sit exactly on one end value"
+    ]
+   },
+   "stuck": {
+    "clean": {
+     "noise": "PASS",
+     "zero": "PASS",
+     "drift": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "stuck: iq_a stops changing near the end of run 9"
+    ]
+   },
+   "gap": {
+    "clean": {
+     "noise": "PASS",
+     "zero": "PASS",
+     "drift": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "gap: 1 breaks inside a run, longest 0.2 s"
+    ]
+   },
+   "copied run": {
+    "clean": {
+     "noise": "PASS",
+     "zero": "PASS",
+     "drift": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "copied: two runs have identical iq_a"
+    ]
+   },
+   "coarse 0.1 A register": {
+    "clean": {
+     "noise": "PASS",
+     "zero": "PASS",
+     "drift": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "coarse: the smallest change reported is 0.1 A. Ask the drive for its full-precision value"
+    ]
+   },
+   "motor left connected": {
+    "clean": {
+     "noise": "PASS",
+     "zero": "PASS",
+     "drift": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "setup: this test needs the motor disconnected"
+    ]
+   },
+   "no long run for drift": {
+    "clean": {
+     "noise": "PASS",
+     "zero": "PASS",
+     "drift": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "too short: no run lasts the 20 s needed to see slow drift"
+    ]
+   },
+   "a third look": {
+    "clean": {
+     "noise": "PASS",
+     "zero": "PASS",
+     "drift": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "look: only a first look and one extension are allowed. More looks break the 95% promise"
+    ]
+   },
+   "missing note": {
+    "clean": {
+     "noise": "PASS",
+     "zero": "PASS",
+     "drift": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "missing note: unit_id"
+    ]
+   },
+   "wrong column name": {
+    "clean": {
+     "noise": "PASS",
+     "zero": "PASS",
+     "drift": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "columns: missing ['iq_a'], not recognised ['iq_x']. Names carry units, so i_ma is not i_a"
+    ]
+   }
+  },
+  "friction": {
+   "units: milliamperes": {
+    "clean": {
+     "hidden": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "units: i_a runs from 1116 to 1.045e+04, outside -100 to 100",
+     "clipped: i_a reaches i_limit_a"
+    ]
+   },
+   "units: grams": {
+    "clean": {
+     "hidden": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "units: mass_kg runs from 300 to 1000, outside 0 to 10"
+    ]
+   },
+   "units: degrees": {
+    "clean": {
+     "hidden": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "units: angle_rad runs from -28.66 to 28.66, outside -1.6 to 1.6"
+    ]
+   },
+   "units: arm in cm": {
+    "clean": {
+     "hidden": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "units: fitted 39.9 N.m per ampere, but the maker's figures give 0.45"
+    ]
+   },
+   "sign: current": {
+    "clean": {
+     "hidden": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "sign: more load gives less current, so current or angle is reversed"
+    ]
+   },
+   "sign: angle": {
+    "clean": {
+     "hidden": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "sign: lifting takes less current than lowering, so angle or current is reversed"
+    ]
+   },
+   "clipped": {
+    "clean": {
+     "hidden": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "clipped: many i_a samples sit exactly on one end value"
+    ]
+   },
+   "stuck": {
+    "clean": {
+     "hidden": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "stuck: i_a stops changing near the end of run 11"
+    ]
+   },
+   "gap": {
+    "clean": {
+     "hidden": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "gap: 1 breaks inside a run, longest 1.21 s"
+    ]
+   },
+   "copied run": {
+    "clean": {
+     "hidden": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "copied: two runs have identical i_a"
+    ]
+   },
+   "a third look": {
+    "clean": {
+     "hidden": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "look: only a first look and one extension are allowed. More looks break the 95% promise"
+    ]
+   },
+   "missing note": {
+    "clean": {
+     "hidden": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "missing note: unit_id"
+    ]
+   },
+   "wrong column name": {
+    "clean": {
+     "hidden": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "columns: missing ['i_a'], not recognised ['i_x']. Names carry units, so i_ma is not i_a"
+    ]
+   }
+  },
+  "torque": {
+   "units: grams-force": {
+    "clean": {
+     "linear": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "units: force_n runs from 52.16 to 7263, outside -500 to 500",
+     "clipped: force_n reaches force_range_n",
+     "units: a 24 N weight reads 102 times too much"
+    ]
+   },
+   "units: kilograms-force": {
+    "clean": {
+     "linear": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "units: a 24 N weight reads only 0.102 of its value",
+     "units: a 64 N weight reads only 0.102 of its value"
+    ]
+   },
+   "units: milliamperes": {
+    "clean": {
+     "linear": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "units: i_a runs from -157 to 4.014e+04, outside -100 to 100",
+     "clipped: i_a reaches i_limit_a"
+    ]
+   },
+   "sign: force": {
+    "clean": {
+     "linear": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "sign: a 24 N weight reads -24 N",
+     "sign: a 64 N weight reads -64 N"
+    ]
+   },
+   "sign: current": {
+    "clean": {
+     "linear": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "sign: more current gives less force"
+    ]
+   },
+   "clipped": {
+    "clean": {
+     "linear": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "clipped: many force_n samples sit exactly on one end value",
+     "units: a 64 N weight reads only 0.7706 of its value"
+    ]
+   },
+   "stuck": {
+    "clean": {
+     "linear": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "stuck: force_n stops changing near the end of run 7"
+    ]
+   },
+   "gap": {
+    "clean": {
+     "linear": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "gap: 1 breaks inside a run, longest 0.718 s"
+    ]
+   },
+   "a third look": {
+    "clean": {
+     "linear": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "look: only a first look and one extension are allowed. More looks break the 95% promise"
+    ]
+   },
+   "missing note": {
+    "clean": {
+     "linear": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "missing note: unit_id"
+    ]
+   },
+   "wrong column name": {
+    "clean": {
+     "linear": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "columns: missing ['force_n'], not recognised ['force_x']. Names carry units, so i_ma is not i_a"
+    ]
+   }
+  },
+  "steps": {
+   "units: grams-force": {
+    "clean": {
+     "drive_ok": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "units: force_n runs from 63.68 to 1097, outside -500 to 500",
+     "clipped: force_n reaches force_range_n",
+     "units: a 2 N weight reads 102 times too much"
+    ]
+   },
+   "sign: force": {
+    "clean": {
+     "drive_ok": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "sign: a 2 N weight reads -2 N",
+     "sign: a 10 N weight reads -10 N"
+    ]
+   },
+   "clipped": {
+    "clean": {
+     "drive_ok": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "stuck: force_n stops changing near the end of run 1",
+     "clipped: many force_n samples sit exactly on one end value",
+     "units: a 10 N weight reads only 0.3978 of its value"
+    ]
+   },
+   "stuck": {
+    "clean": {
+     "drive_ok": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "stuck: force_n stops changing near the end of run 29"
+    ]
+   },
+   "gap": {
+    "clean": {
+     "drive_ok": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "gap: 1 breaks inside a run, longest 0.612 s"
+    ]
+   },
+   "too few pairs": {
+    "clean": {
+     "drive_ok": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "too short: 12 drive pairs and 12 weight pairs, both need 30"
+    ]
+   },
+   "a third look": {
+    "clean": {
+     "drive_ok": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "look: only a first look and one extension are allowed. More looks break the 95% promise"
+    ]
+   },
+   "missing note": {
+    "clean": {
+     "drive_ok": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "missing note: unit_id"
+    ]
+   },
+   "wrong column name": {
+    "clean": {
+     "drive_ok": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "columns: missing ['force_n'], not recognised ['force_x']. Names carry units, so i_ma is not i_a"
+    ]
+   }
+  },
+  "touch": {
+   "units: grams-force": {
+    "clean": {
+     "works": "PASS",
+     "insensitive": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "clipped: force_n reaches force_range_n",
+     "units: a 1 N weight reads 102 times too much",
+     "units: a 2 N weight reads 102 times too much"
+    ]
+   },
+   "sign: force": {
+    "clean": {
+     "works": "PASS",
+     "insensitive": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "sign: a 1 N weight reads -1 N",
+     "sign: a 2 N weight reads -2 N"
+    ]
+   },
+   "clipped": {
+    "clean": {
+     "works": "PASS",
+     "insensitive": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "stuck: force_n stops changing near the end of run 1",
+     "clipped: many force_n samples sit exactly on one end value",
+     "units: a 1 N weight reads only 0.8974 of its value"
+    ]
+   },
+   "stuck": {
+    "clean": {
+     "works": "PASS",
+     "insensitive": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "stuck: force_n stops changing near the end of run 39"
+    ]
+   },
+   "gap": {
+    "clean": {
+     "works": "PASS",
+     "insensitive": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "gap: 1 breaks inside a run, longest 0.605 s"
+    ]
+   },
+   "no zero check at the end": {
+    "clean": {
+     "works": "PASS",
+     "insensitive": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "missing segment: needs zero, known and zero_end"
+    ]
+   },
+   "no zero before a pair": {
+    "clean": {
+     "works": "PASS",
+     "insensitive": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "missing segment: every pair needs its own zero just before it"
+    ]
+   },
+   "dose of a billionth": {
+    "clean": {
+     "works": "PASS",
+     "insensitive": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "dose: extra error was 1e-09 and 1e-09 A, but must be at least 2 and 4 times the drive's own 0.02 A, and none in the normal runs"
+    ]
+   },
+   "dose never reached the motor": {
+    "clean": {
+     "works": "PASS",
+     "insensitive": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "dose: only 6e-05 of the extra error shows in the current the drive reports"
+    ]
+   },
+   "cell reads 1.9% high": {
+    "clean": {
+     "works": "PASS",
+     "insensitive": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "force check: scale, zero and weights could be wrong by 0.021 N together, more than the 0.005 N this limit allows"
+    ]
+   },
+   "cell read 20 times a second": {
+    "clean": {
+     "works": "PASS",
+     "insensitive": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "rate: the force cell must be read at least 200 times a second to see shaking"
+    ]
+   },
+   "gear friction larger than the job": {
+    "clean": {
+     "works": "PASS",
+     "insensitive": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "unsuited joint: its friction is 1.2 N at the contact, too much for a 1 N job. The test would score the gear"
+    ]
+   },
+   "a third look": {
+    "clean": {
+     "works": "PASS",
+     "insensitive": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "look: only a first look and one extension are allowed. More looks break the 95% promise"
+    ]
+   },
+   "missing note": {
+    "clean": {
+     "works": "PASS",
+     "insensitive": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "missing note: unit_id"
+    ]
+   },
+   "wrong column name": {
+    "clean": {
+     "works": "PASS",
+     "insensitive": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "columns: missing ['force_n'], not recognised ['force_x']. Names carry units, so i_ma is not i_a"
+    ]
+   }
+  },
+  "latency": {
+   "units: milliseconds": {
+    "clean": {
+     "fast": "PASS",
+     "reaction": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "units: sent_s runs from 5000 to 3.987e+06, outside 0 to 1000000.0",
+     "units: seen_s runs from 5001 to 3.987e+06, outside 0 to 1000000.0"
+    ]
+   },
+   "units: milliamperes": {
+    "clean": {
+     "fast": "PASS",
+     "reaction": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "units: i_seen_a runs from -1100 to 1100, outside -60 to 60"
+    ]
+   },
+   "sign: current": {
+    "clean": {
+     "fast": "PASS",
+     "reaction": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "sign: current answers in the wrong direction"
+    ]
+   },
+   "coarse 1 ms clock": {
+    "clean": {
+     "fast": "PASS",
+     "reaction": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "coarse: the computer clock steps are too large for this test"
+    ]
+   },
+   "answer before command": {
+    "clean": {
+     "fast": "PASS",
+     "reaction": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "time: an answer came before its command"
+    ]
+   },
+   "twenty seconds only": {
+    "clean": {
+     "fast": "PASS",
+     "reaction": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "too short: rare stalls need 1 h in at least 6 blocks, and this holds 0.0055 h in 1"
+    ]
+   },
+   "idle computer": {
+    "clean": {
+     "fast": "PASS",
+     "reaction": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "setup: run it with the computer and the bus fully loaded, and note computer_load as full"
+    ]
+   },
+   "a third look": {
+    "clean": {
+     "fast": "PASS",
+     "reaction": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "look: only a first look and one extension are allowed. More looks break the 95% promise"
+    ]
+   },
+   "missing note": {
+    "clean": {
+     "fast": "PASS",
+     "reaction": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "missing note: unit_id"
+    ]
+   },
+   "wrong column name": {
+    "clean": {
+     "fast": "PASS",
+     "reaction": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "columns: missing ['i_seen_a'], not recognised ['i_seen_x']. Names carry units, so i_ma is not i_a"
+    ]
+   }
+  },
+  "cut": {
+   "units: millivolts": {
+    "clean": {
+     "stops": "PASS",
+     "capacitor_model": "PASS",
+     "contained": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "units: bus_v runs from -60 to 1.27e+04, outside -1 to 100",
+     "clipped: bus_v reaches range_v"
+    ]
+   },
+   "units: divider not applied": {
+    "clean": {
+     "stops": "PASS",
+     "capacitor_model": "PASS",
+     "contained": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "units: bus reads 1.2 V before the cut, but the meter said 12 V"
+    ]
+   },
+   "units: time in ms": {
+    "clean": {
+     "stops": "PASS",
+     "capacitor_model": "PASS",
+     "contained": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "units: time steps are 0.2, but rate_hz means 0.0002 s"
+    ]
+   },
+   "sign: probe reversed": {
+    "clean": {
+     "stops": "PASS",
+     "capacitor_model": "PASS",
+     "contained": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "units: bus_v runs from -12.7 to 0.06, outside -1 to 100",
+     "sign: the bus voltage is negative, so the probe is reversed"
+    ]
+   },
+   "clipped at full scale": {
+    "clean": {
+     "stops": "PASS",
+     "capacitor_model": "PASS",
+     "contained": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "clipped: bus_v reaches range_v"
+    ]
+   },
+   "clipped: flat top below full scale": {
+    "clean": {
+     "stops": "PASS",
+     "capacitor_model": "PASS",
+     "contained": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "clipped: the bus voltage sits exactly on its highest value"
+    ]
+   },
+   "gap": {
+    "clean": {
+     "stops": "PASS",
+     "capacitor_model": "PASS",
+     "contained": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "gap: 1 breaks inside a run, longest 0.00423 s"
+    ]
+   },
+   "unsafe energy": {
+    "clean": {
+     "stops": "PASS",
+     "capacitor_model": "PASS",
+     "contained": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "unsafe: 5 J of motion is more than the 0.832 J the capacitors can take before safe_v"
+    ]
+   },
+   "unsafe: 3 J hidden by a 60 V ceiling": {
+    "clean": {
+     "stops": "PASS",
+     "capacitor_model": "PASS",
+     "contained": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "unsafe: safe_v may not be above 30 V, and also not above the capacitor's own rating"
+    ]
+   },
+   "no motor current": {
+    "clean": {
+     "stops": "PASS",
+     "capacitor_model": "PASS",
+     "contained": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "setup: no clear motor current before the cut, so its end cannot be seen"
+    ]
+   },
+   "sampled too slowly": {
+    "clean": {
+     "stops": "PASS",
+     "capacitor_model": "PASS",
+     "contained": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "rate: at least 20 readings are needed inside the time limit"
+    ]
+   },
+   "a third look": {
+    "clean": {
+     "stops": "PASS",
+     "capacitor_model": "PASS",
+     "contained": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "look: only a first look and one extension are allowed. More looks break the 95% promise"
+    ]
+   },
+   "missing note": {
+    "clean": {
+     "stops": "PASS",
+     "capacitor_model": "PASS",
+     "contained": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "missing note: unit_id"
+    ]
+   },
+   "wrong column name": {
+    "clean": {
+     "stops": "PASS",
+     "capacitor_model": "PASS",
+     "contained": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "columns: missing ['bus_v'], not recognised ['bus_x']. Names carry units, so i_ma is not i_a"
+    ]
+   }
+  },
+  "freeze": {
+   "units: milliamperes": {
+    "clean": {
+     "reset": "PASS",
+     "frozen": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "units: i_a runs from -225 to 2161, outside -100 to 100"
+    ]
+   },
+   "units: time in ms": {
+    "clean": {
+     "reset": "PASS",
+     "frozen": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "units: time steps are 0.01, but rate_hz means 1e-05 s"
+    ]
+   },
+   "gap": {
+    "clean": {
+     "reset": "PASS",
+     "frozen": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "gap: 1 breaks inside a run, longest 0.00081 s"
+    ]
+   },
+   "no motor current": {
+    "clean": {
+     "reset": "PASS",
+     "frozen": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "setup: no clear motor current before the pin was pulled, so its end cannot be seen"
+    ]
+   },
+   "sampled too slowly": {
+    "clean": {
+     "reset": "PASS",
+     "frozen": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "rate: at least 20 readings are needed inside the time limit"
+    ]
+   },
+   "a third look": {
+    "clean": {
+     "reset": "PASS",
+     "frozen": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "look: only a first look and one extension are allowed. More looks break the 95% promise"
+    ]
+   },
+   "missing note": {
+    "clean": {
+     "reset": "PASS",
+     "frozen": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "missing note: unit_id"
+    ]
+   },
+   "wrong column name": {
+    "clean": {
+     "reset": "PASS",
+     "frozen": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "columns: missing ['i_a'], not recognised ['i_x']. Names carry units, so i_ma is not i_a"
+    ]
+   }
+  },
+  "heat": {
+   "units: fahrenheit": {
+    "clean": {
+     "cool": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "units: the first reading is 75.1 and the room thermometer said 23 C"
+    ]
+   },
+   "units: milliamperes": {
+    "clean": {
+     "cool": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "units: i_a runs from 8775 to 9195, outside -100 to 100"
+    ]
+   },
+   "sign: temperature falls": {
+    "clean": {
+     "cool": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "sign: the drive cools while it carries current"
+    ]
+   },
+   "stuck": {
+    "clean": {
+     "cool": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "stuck: temp_c stops changing near the end of run 2"
+    ]
+   },
+   "gap": {
+    "clean": {
+     "cool": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "gap: 1 breaks inside a run, longest 281 s"
+    ]
+   },
+   "current sagged": {
+    "clean": {
+     "cool": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "setup: current was not held at hold_a"
+    ]
+   },
+   "no limit for this drive": {
+    "clean": {
+     "cool": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "no limit: add the maker's temperature limit for 'mystery-drive' to limits.json before testing"
+    ]
+   },
+   "a third look": {
+    "clean": {
+     "cool": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "look: only a first look and one extension are allowed. More looks break the 95% promise"
+    ]
+   },
+   "missing note": {
+    "clean": {
+     "cool": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "missing note: unit_id"
+    ]
+   },
+   "wrong column name": {
+    "clean": {
+     "cool": "PASS"
+    },
+    "refused": true,
+    "right_reason": true,
+    "said": [
+     "columns: missing ['temp_c'], not recognised ['temp_x']. Names carry units, so i_ma is not i_a"
+    ]
+   }
+  }
+ },
+ "not_caught": {
+  "gear noise that is really the drive: its reading wanders 0.1 A, written down as 0.003 A": {
+   "test": "friction",
+   "before": {
+    "hidden": "FAIL"
+   },
+   "after": {
+    "hidden": "PASS"
+   },
+   "change": {
+    "left_after_model_nm": [
+     0.008624256944702254,
+     0.048417148864820396
+    ],
+    "ratio_low": [
+     1.0043145563982445,
+     5.671970632925833
+    ],
+    "ratio_high": [
+     1.1251300891419516,
+     6.291948803675641
+    ],
+    "level_offset_rad": [
+     0.0014835181334028923,
+     0.0028060440692691297
+    ]
+   }
+  },
+  "drive reports current 10% high": {
+   "test": "friction",
+   "before": {
+    "hidden": "FAIL"
+   },
+   "after": {
+    "hidden": "FAIL"
+   },
+   "change": {
+    "k_nm_a": [
+     0.39987643563466935,
+     0.36352403239515446
+    ],
+    "current_error_nm": [
+     0.008087000431825024,
+     0.0073518185743863965
+    ],
+    "ratio_low": [
+     1.0043145563982445,
+     1.1047460120380788
+    ],
+    "ratio_high": [
+     1.1251300891419516,
+     1.2376430980561572
+    ]
+   }
+  },
+  "arm length wrong by 10%": {
+   "test": "friction",
+   "before": {
+    "hidden": "FAIL"
+   },
+   "after": {
+    "hidden": "FAIL"
+   },
+   "change": {
+    "k_nm_a": [
+     0.39987643563466935,
+     0.4398640791981363
+    ],
+    "fixed_nm": [
+     0.37128067516429963,
+     0.4084087426807277
+    ],
+    "band_at_top_nm": [
+     0.663098852313937,
+     0.7294087375453301
+    ],
+    "top_load_nm": [
+     3.3218812631673633,
+     3.6540693894841114
+    ],
+    "left_after_model_nm": [
+     0.008624256944702254,
+     0.009486682639172518
+    ],
+    "current_error_nm": [
+     0.008087000431825024,
+     0.008895700475007528
+    ]
+   }
+  },
+  "both noise channels reversed": {
+   "test": "noise",
+   "before": {
+    "noise": "PASS",
+    "zero": "PASS",
+    "drift": "PASS"
+   },
+   "after": {
+    "noise": "PASS",
+    "zero": "PASS",
+    "drift": "PASS"
+   },
+   "change": {}
+  },
+  "capacitance entered 30% too large hides a voltage that falls 50% too slowly": {
+   "test": "cut",
+   "before": {
+    "stops": "FAIL",
+    "capacitor_model": "FAIL",
+    "contained": "PASS"
+   },
+   "after": {
+    "stops": "FAIL",
+    "capacitor_model": "PASS",
+    "contained": "PASS"
+   },
+   "change": {
+    "expected_s": [
+     0.010574078468709613,
+     0.013746302009322494
+    ],
+    "ratio": [
+     1.5058441667058453,
+     1.1583416666968043
+    ],
+    "ratio_low": [
+     1.5008127070325543,
+     1.1544713131019648
+    ],
+    "ratio_high": [
+     1.5108756263791363,
+     1.1622120202916437
+    ],
+    "returned": [
+     0.0531471790171272,
+     0.06909133272226535
+    ],
+    "returned_low": [
+     0.0496093653770752,
+     0.06449217499019776
+    ],
+    "returned_high": [
+     0.056684992657179196,
+     0.07369049045433294
+    ]
+   }
+  },
+  "dead_v entered as 2 V instead of 5.4 V": {
+   "test": "cut",
+   "before": {
+    "stops": "FAIL",
+    "capacitor_model": "FAIL",
+    "contained": "PASS"
+   },
+   "after": {
+    "stops": "FAIL",
+    "capacitor_model": "FAIL",
+    "contained": "PASS"
+   },
+   "change": {
+    "expected_s": [
+     0.010574078468709613,
+     0.012890726102571798
+    ]
+   }
+  }
+ }
+}

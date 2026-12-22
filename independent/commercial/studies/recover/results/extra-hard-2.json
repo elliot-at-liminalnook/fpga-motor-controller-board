@@ -1,0 +1,1520 @@
+{
+"label": "our simulation",
+"command": "RTIMEOUT=600 independent/commercial/bin/light python3 -B -m independent.commercial.studies.recover.extra hard-2",
+"results": {
+"knee slips one whole turn slowly, over 0.3 s, new": {
+"up": 12,
+"finished": 12,
+"of": 12,
+"runs": [
+{
+"up": true,
+"finished": true,
+"tilt": 2.3,
+"stops": []
+},
+{
+"up": true,
+"finished": true,
+"tilt": 0.7,
+"stops": []
+},
+{
+"up": true,
+"finished": true,
+"tilt": 1.2,
+"stops": []
+},
+{
+"up": true,
+"finished": true,
+"tilt": 1.0,
+"stops": []
+},
+{
+"up": true,
+"finished": true,
+"tilt": 1.1,
+"stops": []
+},
+{
+"up": true,
+"finished": true,
+"tilt": 0.8,
+"stops": []
+},
+{
+"up": true,
+"finished": true,
+"tilt": 1.3,
+"stops": []
+},
+{
+"up": true,
+"finished": true,
+"tilt": 1.2,
+"stops": []
+},
+{
+"up": true,
+"finished": true,
+"tilt": 1.5,
+"stops": []
+},
+{
+"up": true,
+"finished": true,
+"tilt": 1.4,
+"stops": []
+},
+{
+"up": true,
+"finished": true,
+"tilt": 0.9,
+"stops": []
+},
+{
+"up": true,
+"finished": true,
+"tilt": 1.4,
+"stops": []
+}
+]
+},
+"knee slips one whole turn slowly, over 0.3 s, now": {
+"up": 9,
+"finished": 0,
+"of": 12,
+"runs": [
+{
+"up": false,
+"finished": false,
+"tilt": 34.4,
+"stops": [
+[
+"cross",
+"left_knee",
+0.478
+],
+[
+"cross",
+"right_knee",
+0.506
+]
+]
+},
+{
+"up": true,
+"finished": false,
+"tilt": 7.3,
+"stops": [
+[
+"cross",
+"left_knee",
+0.486
+],
+[
+"cross",
+"right_hip_pitch",
+0.518
+]
+]
+},
+{
+"up": true,
+"finished": false,
+"tilt": 7.7,
+"stops": [
+[
+"cross",
+"left_knee",
+0.49
+],
+[
+"cross",
+"right_knee",
+0.522
+]
+]
+},
+{
+"up": true,
+"finished": false,
+"tilt": 7.5,
+"stops": [
+[
+"cross",
+"left_knee",
+0.49
+],
+[
+"cross",
+"right_knee",
+0.522
+]
+]
+},
+{
+"up": false,
+"finished": false,
+"tilt": 34.4,
+"stops": [
+[
+"cross",
+"left_knee",
+0.49
+],
+[
+"cross",
+"right_hip_pitch",
+0.522
+],
+[
+"fast",
+"right_wrist_pitch",
+0.677
+]
+]
+},
+{
+"up": true,
+"finished": false,
+"tilt": 7.4,
+"stops": [
+[
+"cross",
+"left_knee",
+0.49
+],
+[
+"cross",
+"right_hip_pitch",
+0.522
+],
+[
+"cross",
+"right_sh_pitch",
+0.682
+]
+]
+},
+{
+"up": true,
+"finished": false,
+"tilt": 7.3,
+"stops": [
+[
+"cross",
+"left_knee",
+0.478
+],
+[
+"cross",
+"right_knee",
+0.511
+]
+]
+},
+{
+"up": true,
+"finished": false,
+"tilt": 6.2,
+"stops": [
+[
+"cross",
+"left_knee",
+0.482
+],
+[
+"cross",
+"right_hip_pitch",
+0.514
+]
+]
+},
+{
+"up": false,
+"finished": false,
+"tilt": 34.4,
+"stops": [
+[
+"cross",
+"left_knee",
+0.474
+],
+[
+"cross",
+"right_knee",
+0.506
+]
+]
+},
+{
+"up": true,
+"finished": false,
+"tilt": 8.3,
+"stops": [
+[
+"cross",
+"left_knee",
+0.487
+],
+[
+"cross",
+"right_knee",
+0.519
+]
+]
+},
+{
+"up": true,
+"finished": false,
+"tilt": 7.6,
+"stops": [
+[
+"cross",
+"left_knee",
+0.487
+],
+[
+"cross",
+"right_hip_pitch",
+0.518
+]
+]
+},
+{
+"up": true,
+"finished": false,
+"tilt": 8.1,
+"stops": [
+[
+"cross",
+"left_knee",
+0.482
+],
+[
+"cross",
+"right_hip_pitch",
+0.514
+],
+[
+"cross",
+"left_sh_pitch",
+0.622
+]
+]
+}
+]
+},
+"both knees slip at once, +0.5, new": {
+"up": 12,
+"finished": 12,
+"of": 12,
+"runs": [
+{
+"up": true,
+"finished": true,
+"tilt": 2.4,
+"stops": []
+},
+{
+"up": true,
+"finished": true,
+"tilt": 0.8,
+"stops": []
+},
+{
+"up": true,
+"finished": true,
+"tilt": 1.3,
+"stops": []
+},
+{
+"up": true,
+"finished": true,
+"tilt": 1.0,
+"stops": []
+},
+{
+"up": true,
+"finished": true,
+"tilt": 1.1,
+"stops": []
+},
+{
+"up": true,
+"finished": true,
+"tilt": 0.8,
+"stops": []
+},
+{
+"up": true,
+"finished": true,
+"tilt": 1.2,
+"stops": []
+},
+{
+"up": true,
+"finished": true,
+"tilt": 1.2,
+"stops": []
+},
+{
+"up": true,
+"finished": true,
+"tilt": 1.6,
+"stops": []
+},
+{
+"up": true,
+"finished": true,
+"tilt": 1.4,
+"stops": []
+},
+{
+"up": true,
+"finished": true,
+"tilt": 0.8,
+"stops": []
+},
+{
+"up": true,
+"finished": true,
+"tilt": 1.4,
+"stops": []
+}
+]
+},
+"both knees slip at once, +0.5, now": {
+"up": 0,
+"finished": 0,
+"of": 12,
+"runs": [
+{
+"up": false,
+"finished": false,
+"tilt": 34.4,
+"stops": [
+[
+"cross",
+"left_knee",
+0.51
+],
+[
+"cross",
+"right_knee",
+0.51
+]
+]
+},
+{
+"up": false,
+"finished": false,
+"tilt": 34.4,
+"stops": [
+[
+"cross",
+"left_knee",
+0.51
+],
+[
+"cross",
+"right_knee",
+0.514
+]
+]
+},
+{
+"up": false,
+"finished": false,
+"tilt": 34.4,
+"stops": [
+[
+"cross",
+"right_knee",
+0.511
+],
+[
+"cross",
+"left_knee",
+0.514
+]
+]
+},
+{
+"up": false,
+"finished": false,
+"tilt": 34.4,
+"stops": [
+[
+"cross",
+"left_knee",
+0.514
+],
+[
+"cross",
+"right_knee",
+0.514
+]
+]
+},
+{
+"up": false,
+"finished": false,
+"tilt": 34.4,
+"stops": [
+[
+"cross",
+"left_knee",
+0.514
+],
+[
+"cross",
+"right_knee",
+0.514
+]
+]
+},
+{
+"up": false,
+"finished": false,
+"tilt": 34.4,
+"stops": [
+[
+"cross",
+"right_knee",
+0.514
+],
+[
+"cross",
+"left_knee",
+0.515
+],
+[
+"cross",
+"right_sh_pitch",
+0.81
+]
+]
+},
+{
+"up": false,
+"finished": false,
+"tilt": 34.4,
+"stops": [
+[
+"cross",
+"left_knee",
+0.51
+],
+[
+"cross",
+"right_knee",
+0.514
+]
+]
+},
+{
+"up": false,
+"finished": false,
+"tilt": 34.4,
+"stops": [
+[
+"cross",
+"right_knee",
+0.51
+],
+[
+"cross",
+"left_knee",
+0.514
+]
+]
+},
+{
+"up": false,
+"finished": false,
+"tilt": 34.4,
+"stops": [
+[
+"cross",
+"left_knee",
+0.51
+],
+[
+"cross",
+"right_knee",
+0.514
+]
+]
+},
+{
+"up": false,
+"finished": false,
+"tilt": 34.4,
+"stops": [
+[
+"cross",
+"left_knee",
+0.514
+],
+[
+"cross",
+"right_knee",
+0.514
+]
+]
+},
+{
+"up": false,
+"finished": false,
+"tilt": 34.4,
+"stops": [
+[
+"cross",
+"left_knee",
+0.514
+],
+[
+"cross",
+"right_knee",
+0.514
+]
+]
+},
+{
+"up": false,
+"finished": false,
+"tilt": 34.4,
+"stops": [
+[
+"cross",
+"left_knee",
+0.51
+],
+[
+"cross",
+"right_knee",
+0.514
+],
+[
+"cross",
+"left_sh_pitch",
+0.638
+]
+]
+}
+]
+},
+"knee drive hangs in a fast crouch, new": {
+"up": 12,
+"finished": 0,
+"of": 12,
+"runs": [
+{
+"up": true,
+"finished": false,
+"tilt": 4.0,
+"stops": [
+[
+"silent",
+"left_knee",
+0.263
+],
+[
+"cross",
+"right_hip_pitch",
+0.294
+]
+]
+},
+{
+"up": true,
+"finished": false,
+"tilt": 4.1,
+"stops": [
+[
+"silent",
+"left_knee",
+0.263
+],
+[
+"cross",
+"right_hip_pitch",
+0.294
+]
+]
+},
+{
+"up": true,
+"finished": false,
+"tilt": 3.5,
+"stops": [
+[
+"silent",
+"left_knee",
+0.263
+],
+[
+"cross",
+"right_hip_pitch",
+0.294
+]
+]
+},
+{
+"up": true,
+"finished": false,
+"tilt": 3.4,
+"stops": [
+[
+"silent",
+"left_knee",
+0.263
+],
+[
+"cross",
+"right_hip_pitch",
+0.294
+]
+]
+},
+{
+"up": true,
+"finished": false,
+"tilt": 4.3,
+"stops": [
+[
+"silent",
+"left_knee",
+0.263
+],
+[
+"cross",
+"right_hip_pitch",
+0.294
+]
+]
+},
+{
+"up": true,
+"finished": false,
+"tilt": 3.5,
+"stops": [
+[
+"silent",
+"left_knee",
+0.263
+],
+[
+"cross",
+"right_hip_pitch",
+0.294
+],
+[
+"cross",
+"right_sh_pitch",
+0.398
+]
+]
+},
+{
+"up": true,
+"finished": false,
+"tilt": 4.1,
+"stops": [
+[
+"silent",
+"left_knee",
+0.263
+],
+[
+"cross",
+"right_hip_pitch",
+0.294
+]
+]
+},
+{
+"up": true,
+"finished": false,
+"tilt": 4.0,
+"stops": [
+[
+"silent",
+"left_knee",
+0.263
+],
+[
+"cross",
+"right_hip_pitch",
+0.294
+]
+]
+},
+{
+"up": true,
+"finished": false,
+"tilt": 4.8,
+"stops": [
+[
+"silent",
+"left_knee",
+0.263
+],
+[
+"cross",
+"right_knee",
+0.294
+]
+]
+},
+{
+"up": true,
+"finished": false,
+"tilt": 4.7,
+"stops": [
+[
+"silent",
+"left_knee",
+0.263
+],
+[
+"cross",
+"right_hip_pitch",
+0.294
+]
+]
+},
+{
+"up": true,
+"finished": false,
+"tilt": 3.4,
+"stops": [
+[
+"silent",
+"left_knee",
+0.263
+],
+[
+"cross",
+"right_hip_pitch",
+0.294
+]
+]
+},
+{
+"up": true,
+"finished": false,
+"tilt": 5.0,
+"stops": [
+[
+"silent",
+"left_knee",
+0.263
+],
+[
+"cross",
+"right_hip_pitch",
+0.294
+],
+[
+"cross",
+"left_sh_pitch",
+0.406
+]
+]
+}
+]
+},
+"knee drive hangs in a fast crouch, now": {
+"up": 12,
+"finished": 0,
+"of": 12,
+"runs": [
+{
+"up": true,
+"finished": false,
+"tilt": 4.7,
+"stops": [
+[
+"silent",
+"left_knee",
+0.263
+],
+[
+"cross",
+"right_hip_pitch",
+0.294
+]
+]
+},
+{
+"up": true,
+"finished": false,
+"tilt": 3.0,
+"stops": [
+[
+"silent",
+"left_knee",
+0.263
+],
+[
+"cross",
+"right_hip_pitch",
+0.294
+],
+[
+"cross",
+"right_elbow",
+0.386
+]
+]
+},
+{
+"up": true,
+"finished": false,
+"tilt": 3.5,
+"stops": [
+[
+"silent",
+"left_knee",
+0.263
+],
+[
+"cross",
+"right_hip_pitch",
+0.294
+]
+]
+},
+{
+"up": true,
+"finished": false,
+"tilt": 2.1,
+"stops": [
+[
+"silent",
+"left_knee",
+0.263
+],
+[
+"cross",
+"right_ankle_pitch",
+0.295
+]
+]
+},
+{
+"up": true,
+"finished": false,
+"tilt": 3.6,
+"stops": [
+[
+"silent",
+"left_knee",
+0.263
+],
+[
+"cross",
+"right_hip_pitch",
+0.294
+],
+[
+"fast",
+"right_wrist_pitch",
+0.521
+]
+]
+},
+{
+"up": true,
+"finished": false,
+"tilt": 2.6,
+"stops": [
+[
+"silent",
+"left_knee",
+0.263
+],
+[
+"cross",
+"right_hip_pitch",
+0.294
+],
+[
+"cross",
+"right_sh_pitch",
+0.398
+]
+]
+},
+{
+"up": true,
+"finished": false,
+"tilt": 2.5,
+"stops": [
+[
+"silent",
+"left_knee",
+0.263
+],
+[
+"cross",
+"right_hip_pitch",
+0.298
+]
+]
+},
+{
+"up": true,
+"finished": false,
+"tilt": 3.3,
+"stops": [
+[
+"silent",
+"left_knee",
+0.263
+],
+[
+"cross",
+"right_hip_pitch",
+0.294
+]
+]
+},
+{
+"up": true,
+"finished": false,
+"tilt": 5.4,
+"stops": [
+[
+"silent",
+"left_knee",
+0.263
+],
+[
+"cross",
+"right_knee",
+0.294
+]
+]
+},
+{
+"up": true,
+"finished": false,
+"tilt": 4.2,
+"stops": [
+[
+"silent",
+"left_knee",
+0.263
+],
+[
+"cross",
+"right_hip_pitch",
+0.298
+]
+]
+},
+{
+"up": true,
+"finished": false,
+"tilt": 1.8,
+"stops": [
+[
+"silent",
+"left_knee",
+0.263
+],
+[
+"cross",
+"right_hip_pitch",
+0.294
+]
+]
+},
+{
+"up": true,
+"finished": false,
+"tilt": 4.8,
+"stops": [
+[
+"silent",
+"left_knee",
+0.263
+],
+[
+"cross",
+"right_hip_pitch",
+0.294
+],
+[
+"cross",
+"left_sh_pitch",
+0.406
+]
+]
+}
+]
+},
+"knee motor sensor freezes in a fast crouch, new": {
+"up": 12,
+"finished": 0,
+"of": 12,
+"runs": [
+{
+"up": true,
+"finished": false,
+"tilt": 6.6,
+"stops": [
+[
+"cross",
+"left_knee",
+0.258
+],
+[
+"cross",
+"right_knee",
+0.286
+]
+]
+},
+{
+"up": true,
+"finished": false,
+"tilt": 6.2,
+"stops": [
+[
+"cross",
+"left_knee",
+0.258
+],
+[
+"cross",
+"right_hip_pitch",
+0.29
+],
+[
+"cross",
+"right_elbow",
+0.378
+]
+]
+},
+{
+"up": true,
+"finished": false,
+"tilt": 5.8,
+"stops": [
+[
+"cross",
+"left_knee",
+0.258
+],
+[
+"cross",
+"right_knee",
+0.286
+]
+]
+},
+{
+"up": true,
+"finished": false,
+"tilt": 6.0,
+"stops": [
+[
+"cross",
+"left_knee",
+0.259
+],
+[
+"cross",
+"right_hip_pitch",
+0.29
+]
+]
+},
+{
+"up": true,
+"finished": false,
+"tilt": 6.6,
+"stops": [
+[
+"cross",
+"left_knee",
+0.258
+],
+[
+"cross",
+"right_hip_pitch",
+0.29
+]
+]
+},
+{
+"up": true,
+"finished": false,
+"tilt": 5.3,
+"stops": [
+[
+"cross",
+"left_knee",
+0.258
+],
+[
+"cross",
+"right_hip_pitch",
+0.29
+],
+[
+"cross",
+"right_sh_pitch",
+0.386
+]
+]
+},
+{
+"up": true,
+"finished": false,
+"tilt": 6.3,
+"stops": [
+[
+"cross",
+"left_knee",
+0.258
+],
+[
+"cross",
+"right_hip_pitch",
+0.29
+]
+]
+},
+{
+"up": true,
+"finished": false,
+"tilt": 6.3,
+"stops": [
+[
+"cross",
+"left_knee",
+0.258
+],
+[
+"cross",
+"right_hip_pitch",
+0.29
+]
+]
+},
+{
+"up": true,
+"finished": false,
+"tilt": 8.2,
+"stops": [
+[
+"cross",
+"left_knee",
+0.259
+],
+[
+"cross",
+"right_hip_pitch",
+0.29
+]
+]
+},
+{
+"up": true,
+"finished": false,
+"tilt": 7.1,
+"stops": [
+[
+"cross",
+"left_knee",
+0.258
+],
+[
+"cross",
+"right_hip_pitch",
+0.29
+]
+]
+},
+{
+"up": true,
+"finished": false,
+"tilt": 4.7,
+"stops": [
+[
+"cross",
+"left_knee",
+0.258
+],
+[
+"cross",
+"right_hip_pitch",
+0.29
+]
+]
+},
+{
+"up": true,
+"finished": false,
+"tilt": 7.7,
+"stops": [
+[
+"cross",
+"left_knee",
+0.258
+],
+[
+"cross",
+"right_hip_pitch",
+0.29
+],
+[
+"cross",
+"left_sh_pitch",
+0.386
+]
+]
+}
+]
+},
+"knee motor sensor freezes in a fast crouch, now": {
+"up": 2,
+"finished": 0,
+"of": 12,
+"runs": [
+{
+"up": false,
+"finished": false,
+"tilt": 34.4,
+"stops": [
+[
+"cross",
+"left_knee",
+0.258
+],
+[
+"cross",
+"right_hip_pitch",
+0.29
+]
+]
+},
+{
+"up": false,
+"finished": false,
+"tilt": 34.4,
+"stops": [
+[
+"cross",
+"left_knee",
+0.258
+],
+[
+"cross",
+"right_hip_pitch",
+0.29
+],
+[
+"fast",
+"right_elbow",
+0.365
+]
+]
+},
+{
+"up": false,
+"finished": false,
+"tilt": 34.4,
+"stops": [
+[
+"cross",
+"left_knee",
+0.258
+],
+[
+"cross",
+"right_hip_pitch",
+0.29
+]
+]
+},
+{
+"up": false,
+"finished": false,
+"tilt": 34.4,
+"stops": [
+[
+"cross",
+"left_knee",
+0.259
+],
+[
+"cross",
+"right_hip_pitch",
+0.29
+]
+]
+},
+{
+"up": false,
+"finished": false,
+"tilt": 34.4,
+"stops": [
+[
+"cross",
+"left_knee",
+0.258
+],
+[
+"cross",
+"right_hip_pitch",
+0.29
+]
+]
+},
+{
+"up": true,
+"finished": false,
+"tilt": 9.6,
+"stops": [
+[
+"cross",
+"left_knee",
+0.258
+],
+[
+"cross",
+"right_hip_pitch",
+0.29
+],
+[
+"cross",
+"right_sh_pitch",
+0.386
+]
+]
+},
+{
+"up": false,
+"finished": false,
+"tilt": 34.4,
+"stops": [
+[
+"cross",
+"left_knee",
+0.258
+],
+[
+"cross",
+"right_hip_pitch",
+0.29
+]
+]
+},
+{
+"up": false,
+"finished": false,
+"tilt": 34.4,
+"stops": [
+[
+"cross",
+"left_knee",
+0.258
+],
+[
+"cross",
+"right_hip_pitch",
+0.29
+]
+]
+},
+{
+"up": false,
+"finished": false,
+"tilt": 34.4,
+"stops": [
+[
+"cross",
+"left_knee",
+0.259
+],
+[
+"cross",
+"right_knee",
+0.29
+]
+]
+},
+{
+"up": false,
+"finished": false,
+"tilt": 34.4,
+"stops": [
+[
+"cross",
+"left_knee",
+0.258
+],
+[
+"cross",
+"right_hip_pitch",
+0.29
+]
+]
+},
+{
+"up": true,
+"finished": false,
+"tilt": 7.0,
+"stops": [
+[
+"cross",
+"left_knee",
+0.258
+],
+[
+"cross",
+"right_hip_pitch",
+0.29
+],
+[
+"cross",
+"left_elbow",
+0.366
+]
+]
+},
+{
+"up": false,
+"finished": false,
+"tilt": 34.4,
+"stops": [
+[
+"cross",
+"left_knee",
+0.258
+],
+[
+"cross",
+"right_hip_pitch",
+0.29
+],
+[
+"cross",
+"left_sh_pitch",
+0.378
+]
+]
+}
+]
+}
+}
+}

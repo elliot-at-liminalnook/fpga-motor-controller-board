@@ -1,0 +1,1089 @@
+{
+"label": "our simulation; heavy joint, torque at the joint before gear friction, against the same machine without the fault",
+"rows": {
+"moteus, 1 readings, 0.04 rad at the shaft": {
+"runs": 30,
+"machines": 6,
+"stopped": 0,
+"stopped_by_own_program": 0,
+"own_codes": [],
+"checks": [
+0
+],
+"wrong_torque_nm": 2.825769673353185,
+"middle_wrong_torque_nm": 1.7962382720882126,
+"impulse_nms": 0.0005064485945092358,
+"highest_a": 41.4414862,
+"moved_deg_if_it_went_on": 0.00973916483190065,
+"hand_mm_if_it_went_on": 0.06799219708444257,
+"moved_deg_if_stopped": null,
+"before": 0.0,
+"by_motion_nm": {
+"lift": 2.489782833359352,
+"lower": 2.825769673353185,
+"move": 2.8079445263805343,
+"hold": 2.62515320855313
+}
+},
+"moteus, 1 readings, 0.0785 rad at the shaft": {
+"runs": 30,
+"machines": 6,
+"stopped": 0,
+"stopped_by_own_program": 0,
+"own_codes": [],
+"checks": [
+0
+],
+"wrong_torque_nm": 4.415537581574423,
+"middle_wrong_torque_nm": 2.59083567791972,
+"impulse_nms": 0.0013392907981986898,
+"highest_a": 41.4414862,
+"moved_deg_if_it_went_on": 0.01189791446166554,
+"hand_mm_if_it_went_on": 0.08306311259068493,
+"moved_deg_if_stopped": null,
+"before": 0.0,
+"by_motion_nm": {
+"lift": 3.562033599435904,
+"lower": 4.217300494513978,
+"move": 3.4501846968851466,
+"hold": 4.415537581574423
+}
+},
+"moteus, 1 readings, 0.157 rad at the shaft": {
+"runs": 30,
+"machines": 6,
+"stopped": 0,
+"stopped_by_own_program": 0,
+"own_codes": [],
+"checks": [
+0
+],
+"wrong_torque_nm": 9.19852133959419,
+"middle_wrong_torque_nm": 3.717899271389331,
+"impulse_nms": 0.0035542824467346156,
+"highest_a": 41.4414862,
+"moved_deg_if_it_went_on": 0.020882032656105658,
+"hand_mm_if_it_went_on": 0.1457840897432082,
+"moved_deg_if_stopped": null,
+"before": 0.0,
+"by_motion_nm": {
+"lift": 9.19852133959419,
+"lower": 5.850259186296425,
+"move": 6.80003135183919,
+"hold": 7.800575074203161
+}
+},
+"moteus, 1 readings, 0.5 rad at the shaft": {
+"runs": 30,
+"machines": 6,
+"stopped": 0,
+"stopped_by_own_program": 0,
+"own_codes": [],
+"checks": [
+0
+],
+"wrong_torque_nm": 53.956110337818764,
+"middle_wrong_torque_nm": 23.235857488202466,
+"impulse_nms": 0.020928842907747176,
+"highest_a": 81.8458399,
+"moved_deg_if_it_went_on": 0.08943317766471538,
+"hand_mm_if_it_went_on": 0.6243613643081347,
+"moved_deg_if_stopped": null,
+"before": 0.0,
+"by_motion_nm": {
+"lift": 53.956110337818764,
+"lower": 28.81369148567227,
+"move": 41.419035705774206,
+"hold": 15.749292843820127
+}
+},
+"moteus, 1 readings, 1.415 rad at the shaft": {
+"runs": 30,
+"machines": 6,
+"stopped": 30,
+"stopped_by_own_program": 30,
+"own_codes": [
+50
+],
+"checks": [
+5
+],
+"wrong_torque_nm": 162.27829173443936,
+"middle_wrong_torque_nm": 117.2473125373551,
+"impulse_nms": 0.573866690277929,
+"highest_a": 129.480729,
+"moved_deg_if_it_went_on": null,
+"hand_mm_if_it_went_on": null,
+"moved_deg_if_stopped": 0.821145579509142,
+"before": 0.0,
+"by_motion_nm": {
+"lift": 162.27829173443936,
+"lower": 120.00511211254933,
+"move": 142.7885792260707,
+"hold": 13.981988215507556
+}
+},
+"moteus, 2 readings, 0.04 rad at the shaft": {
+"runs": 30,
+"machines": 6,
+"stopped": 0,
+"stopped_by_own_program": 0,
+"own_codes": [],
+"checks": [
+0
+],
+"wrong_torque_nm": 4.620772837731947,
+"middle_wrong_torque_nm": 2.644874107530123,
+"impulse_nms": 0.0013056312364227206,
+"highest_a": 41.4414862,
+"moved_deg_if_it_went_on": 0.013372729309079205,
+"hand_mm_if_it_went_on": 0.09335926256855143,
+"moved_deg_if_stopped": null,
+"before": 0.0,
+"by_motion_nm": {
+"lift": 3.900740599496706,
+"lower": 4.255877416278338,
+"move": 3.545873011031397,
+"hold": 4.620772837731947
+}
+},
+"moteus, 2 readings, 0.0785 rad at the shaft": {
+"runs": 30,
+"machines": 6,
+"stopped": 0,
+"stopped_by_own_program": 0,
+"own_codes": [],
+"checks": [
+0
+],
+"wrong_torque_nm": 8.456425463678038,
+"middle_wrong_torque_nm": 3.960945663335817,
+"impulse_nms": 0.003389016659371026,
+"highest_a": 41.4414862,
+"moved_deg_if_it_went_on": 0.023851081757288683,
+"hand_mm_if_it_went_on": 0.16651196273081703,
+"moved_deg_if_stopped": null,
+"before": 0.0,
+"by_motion_nm": {
+"lift": 8.456425463678038,
+"lower": 5.7688342609550105,
+"move": 6.658806192721879,
+"hold": 8.039108336843666
+}
+},
+"moteus, 2 readings, 0.157 rad at the shaft": {
+"runs": 30,
+"machines": 6,
+"stopped": 0,
+"stopped_by_own_program": 0,
+"own_codes": [],
+"checks": [
+0
+],
+"wrong_torque_nm": 20.944713937688565,
+"middle_wrong_torque_nm": 9.302100837629567,
+"impulse_nms": 0.009865683896707618,
+"highest_a": 52.6870843,
+"moved_deg_if_it_went_on": 0.04010670922704601,
+"hand_mm_if_it_went_on": 0.2799976512607772,
+"moved_deg_if_stopped": null,
+"before": 0.0,
+"by_motion_nm": {
+"lift": 20.944713937688565,
+"lower": 9.401484504829208,
+"move": 14.13781521553397,
+"hold": 10.9228241066025
+}
+},
+"moteus, 2 readings, 0.5 rad at the shaft": {
+"runs": 30,
+"machines": 6,
+"stopped": 30,
+"stopped_by_own_program": 30,
+"own_codes": [
+50
+],
+"checks": [
+5
+],
+"wrong_torque_nm": 166.56096091137624,
+"middle_wrong_torque_nm": 117.71710178810781,
+"impulse_nms": 0.5733226153045557,
+"highest_a": 129.25401,
+"moved_deg_if_it_went_on": null,
+"hand_mm_if_it_went_on": null,
+"moved_deg_if_stopped": 0.8265438778432258,
+"before": 0.0,
+"by_motion_nm": {
+"lift": 166.56096091137624,
+"lower": 121.6960258721942,
+"move": 146.21880573168485,
+"hold": 14.318221749177505
+}
+},
+"moteus, 2 readings, 1.415 rad at the shaft": {
+"runs": 30,
+"machines": 6,
+"stopped": 30,
+"stopped_by_own_program": 30,
+"own_codes": [
+50
+],
+"checks": [
+5
+],
+"wrong_torque_nm": 162.27829173443936,
+"middle_wrong_torque_nm": 117.2473125373551,
+"impulse_nms": 0.573866690277929,
+"highest_a": 129.480729,
+"moved_deg_if_it_went_on": null,
+"hand_mm_if_it_went_on": null,
+"moved_deg_if_stopped": 0.821145579509142,
+"before": 0.0,
+"by_motion_nm": {
+"lift": 162.27829173443936,
+"lower": 120.00511211254933,
+"move": 142.7885792260707,
+"hold": 13.981988215507556
+}
+},
+"moteus, 3 readings, 0.04 rad at the shaft": {
+"runs": 30,
+"machines": 6,
+"stopped": 0,
+"stopped_by_own_program": 0,
+"own_codes": [],
+"checks": [
+0
+],
+"wrong_torque_nm": 6.671454747210156,
+"middle_wrong_torque_nm": 3.604314275196678,
+"impulse_nms": 0.00229371711222313,
+"highest_a": 41.4414862,
+"moved_deg_if_it_went_on": 0.017940755535103447,
+"hand_mm_if_it_went_on": 0.1252501017531809,
+"moved_deg_if_stopped": null,
+"before": 0.0,
+"by_motion_nm": {
+"lift": 6.038680240393828,
+"lower": 4.806912479170383,
+"move": 5.78947176687115,
+"hold": 6.671454747210156
+}
+},
+"moteus, 3 readings, 0.0785 rad at the shaft": {
+"runs": 30,
+"machines": 6,
+"stopped": 0,
+"stopped_by_own_program": 0,
+"own_codes": [],
+"checks": [
+0
+],
+"wrong_torque_nm": 12.727518682754408,
+"middle_wrong_torque_nm": 4.8665726671862295,
+"impulse_nms": 0.006277634030646871,
+"highest_a": 41.9692839,
+"moved_deg_if_it_went_on": 0.030239521086463887,
+"hand_mm_if_it_went_on": 0.21111168287401907,
+"moved_deg_if_stopped": null,
+"before": 0.0,
+"by_motion_nm": {
+"lift": 12.727518682754408,
+"lower": 5.194786210961475,
+"move": 8.387152975314015,
+"hold": 9.11930008685976
+}
+},
+"moteus, 3 readings, 0.157 rad at the shaft": {
+"runs": 30,
+"machines": 6,
+"stopped": 0,
+"stopped_by_own_program": 0,
+"own_codes": [],
+"checks": [
+0
+],
+"wrong_torque_nm": 43.5544136900582,
+"middle_wrong_torque_nm": 18.93773867855002,
+"impulse_nms": 0.018497222291904418,
+"highest_a": 74.6478176,
+"moved_deg_if_it_went_on": 0.0784719577857154,
+"hand_mm_if_it_went_on": 0.5478376135386931,
+"moved_deg_if_stopped": null,
+"before": 0.0,
+"by_motion_nm": {
+"lift": 43.5544136900582,
+"lower": 20.121374464566184,
+"move": 33.735316152871164,
+"hold": 15.841777898061247
+}
+},
+"moteus, 3 readings, 0.5 rad at the shaft": {
+"runs": 30,
+"machines": 6,
+"stopped": 30,
+"stopped_by_own_program": 30,
+"own_codes": [
+50
+],
+"checks": [
+5
+],
+"wrong_torque_nm": 166.56096091137624,
+"middle_wrong_torque_nm": 117.71710178810781,
+"impulse_nms": 0.5733226153045557,
+"highest_a": 129.25401,
+"moved_deg_if_it_went_on": null,
+"hand_mm_if_it_went_on": null,
+"moved_deg_if_stopped": 0.8265438778432258,
+"before": 0.0,
+"by_motion_nm": {
+"lift": 166.56096091137624,
+"lower": 121.6960258721942,
+"move": 146.21880573168485,
+"hold": 14.318221749177505
+}
+},
+"moteus, 3 readings, 1.415 rad at the shaft": {
+"runs": 30,
+"machines": 6,
+"stopped": 30,
+"stopped_by_own_program": 30,
+"own_codes": [
+50
+],
+"checks": [
+5
+],
+"wrong_torque_nm": 162.27829173443936,
+"middle_wrong_torque_nm": 117.2473125373551,
+"impulse_nms": 0.573866690277929,
+"highest_a": 129.480729,
+"moved_deg_if_it_went_on": null,
+"hand_mm_if_it_went_on": null,
+"moved_deg_if_stopped": 0.821145579509142,
+"before": 0.0,
+"by_motion_nm": {
+"lift": 162.27829173443936,
+"lower": 120.00511211254933,
+"move": 142.7885792260707,
+"hold": 13.981988215507556
+}
+},
+"moteus, 5 readings, 0.04 rad at the shaft": {
+"runs": 30,
+"machines": 6,
+"stopped": 0,
+"stopped_by_own_program": 0,
+"own_codes": [],
+"checks": [
+0
+],
+"wrong_torque_nm": 9.626128825649163,
+"middle_wrong_torque_nm": 4.4220664464117085,
+"impulse_nms": 0.004425688701944249,
+"highest_a": 41.4414862,
+"moved_deg_if_it_went_on": 0.027492030598292097,
+"hand_mm_if_it_went_on": 0.19193058079968947,
+"moved_deg_if_stopped": null,
+"before": 0.0,
+"by_motion_nm": {
+"lift": 9.626128825649163,
+"lower": 6.365114103332611,
+"move": 6.613753597263969,
+"hold": 8.517261293427602
+}
+},
+"moteus, 5 readings, 0.0785 rad at the shaft": {
+"runs": 30,
+"machines": 6,
+"stopped": 0,
+"stopped_by_own_program": 0,
+"own_codes": [],
+"checks": [
+0
+],
+"wrong_torque_nm": 25.097645142483454,
+"middle_wrong_torque_nm": 11.269204617319847,
+"impulse_nms": 0.013425026227822401,
+"highest_a": 59.8749951,
+"moved_deg_if_it_went_on": 0.05479201541534495,
+"hand_mm_if_it_went_on": 0.3825204291205031,
+"moved_deg_if_stopped": null,
+"before": 0.0,
+"by_motion_nm": {
+"lift": 25.097645142483454,
+"lower": 11.889110710913979,
+"move": 18.756886680346227,
+"hold": 12.006483749082621
+}
+},
+"moteus, 5 readings, 0.157 rad at the shaft": {
+"runs": 30,
+"machines": 6,
+"stopped": 0,
+"stopped_by_own_program": 0,
+"own_codes": [],
+"checks": [
+0
+],
+"wrong_torque_nm": 103.73012029985236,
+"middle_wrong_torque_nm": 46.69319444485842,
+"impulse_nms": 0.04172195965884909,
+"highest_a": 111.090641,
+"moved_deg_if_it_went_on": 0.18271629630139954,
+"hand_mm_if_it_went_on": 1.275600387003584,
+"moved_deg_if_stopped": null,
+"before": 0.0,
+"by_motion_nm": {
+"lift": 103.73012029985236,
+"lower": 60.72820570730823,
+"move": 79.98244147113077,
+"hold": 30.194275670557968
+}
+},
+"moteus, 5 readings, 0.5 rad at the shaft": {
+"runs": 30,
+"machines": 6,
+"stopped": 30,
+"stopped_by_own_program": 30,
+"own_codes": [
+50
+],
+"checks": [
+5
+],
+"wrong_torque_nm": 166.56096091137624,
+"middle_wrong_torque_nm": 117.71710178810781,
+"impulse_nms": 0.5733226153045557,
+"highest_a": 129.25401,
+"moved_deg_if_it_went_on": null,
+"hand_mm_if_it_went_on": null,
+"moved_deg_if_stopped": 0.8265438778432258,
+"before": 0.0,
+"by_motion_nm": {
+"lift": 166.56096091137624,
+"lower": 121.6960258721942,
+"move": 146.21880573168485,
+"hold": 14.318221749177505
+}
+},
+"moteus, 5 readings, 1.415 rad at the shaft": {
+"runs": 30,
+"machines": 6,
+"stopped": 30,
+"stopped_by_own_program": 30,
+"own_codes": [
+50
+],
+"checks": [
+5
+],
+"wrong_torque_nm": 162.27829173443936,
+"middle_wrong_torque_nm": 117.2473125373551,
+"impulse_nms": 0.573866690277929,
+"highest_a": 129.480729,
+"moved_deg_if_it_went_on": null,
+"hand_mm_if_it_went_on": null,
+"moved_deg_if_stopped": 0.821145579509142,
+"before": 0.0,
+"by_motion_nm": {
+"lift": 162.27829173443936,
+"lower": 120.00511211254933,
+"move": 142.7885792260707,
+"hold": 13.981988215507556
+}
+},
+"moteus, 9 readings, 0.04 rad at the shaft": {
+"runs": 30,
+"machines": 6,
+"stopped": 0,
+"stopped_by_own_program": 0,
+"own_codes": [],
+"checks": [
+0
+],
+"wrong_torque_nm": 15.045321492891084,
+"middle_wrong_torque_nm": 7.83020369014155,
+"impulse_nms": 0.009404100993694533,
+"highest_a": 49.8373724,
+"moved_deg_if_it_went_on": 0.03881299895288159,
+"hand_mm_if_it_went_on": 0.2709658497203581,
+"moved_deg_if_stopped": null,
+"before": 0.0,
+"by_motion_nm": {
+"lift": 15.045321492891084,
+"lower": 9.200466835986138,
+"move": 10.604823018685499,
+"hold": 10.391267708283346
+}
+},
+"moteus, 9 readings, 0.0785 rad at the shaft": {
+"runs": 30,
+"machines": 6,
+"stopped": 0,
+"stopped_by_own_program": 0,
+"own_codes": [],
+"checks": [
+0
+],
+"wrong_torque_nm": 59.57154371811699,
+"middle_wrong_torque_nm": 25.170844112095963,
+"impulse_nms": 0.03213082557137416,
+"highest_a": 85.6266782,
+"moved_deg_if_it_went_on": 0.13681429701668094,
+"hand_mm_if_it_went_on": 0.9551439786970151,
+"moved_deg_if_stopped": null,
+"before": 0.0,
+"by_motion_nm": {
+"lift": 59.57154371811699,
+"lower": 27.296736713096905,
+"move": 40.863896035501206,
+"hold": 15.609542516577662
+}
+},
+"moteus, 9 readings, 0.157 rad at the shaft": {
+"runs": 30,
+"machines": 6,
+"stopped": 0,
+"stopped_by_own_program": 0,
+"own_codes": [],
+"checks": [
+0
+],
+"wrong_torque_nm": 180.64398327571365,
+"middle_wrong_torque_nm": 72.77347414853986,
+"impulse_nms": 0.09379474827690493,
+"highest_a": 133.299981,
+"moved_deg_if_it_went_on": 0.42027093719384334,
+"hand_mm_if_it_went_on": 2.9340446417899457,
+"moved_deg_if_stopped": null,
+"before": 0.0,
+"by_motion_nm": {
+"lift": 180.64398327571365,
+"lower": 103.63016625234306,
+"move": 134.30533519475475,
+"hold": 50.79677040762881
+}
+},
+"moteus, 9 readings, 0.5 rad at the shaft": {
+"runs": 30,
+"machines": 6,
+"stopped": 30,
+"stopped_by_own_program": 30,
+"own_codes": [
+50
+],
+"checks": [
+5
+],
+"wrong_torque_nm": 166.56096091137624,
+"middle_wrong_torque_nm": 117.71710178810781,
+"impulse_nms": 0.5733226153045557,
+"highest_a": 129.25401,
+"moved_deg_if_it_went_on": null,
+"hand_mm_if_it_went_on": null,
+"moved_deg_if_stopped": 0.8265438778432258,
+"before": 0.0,
+"by_motion_nm": {
+"lift": 166.56096091137624,
+"lower": 121.6960258721942,
+"move": 146.21880573168485,
+"hold": 14.318221749177505
+}
+},
+"moteus, 9 readings, 1.415 rad at the shaft": {
+"runs": 30,
+"machines": 6,
+"stopped": 30,
+"stopped_by_own_program": 30,
+"own_codes": [
+50
+],
+"checks": [
+5
+],
+"wrong_torque_nm": 162.27829173443936,
+"middle_wrong_torque_nm": 117.2473125373551,
+"impulse_nms": 0.573866690277929,
+"highest_a": 129.480729,
+"moved_deg_if_it_went_on": null,
+"hand_mm_if_it_went_on": null,
+"moved_deg_if_stopped": 0.821145579509142,
+"before": 0.0,
+"by_motion_nm": {
+"lift": 162.27829173443936,
+"lower": 120.00511211254933,
+"move": 142.7885792260707,
+"hold": 13.981988215507556
+}
+},
+"moteus, 12 readings, 0.04 rad at the shaft": {
+"runs": 30,
+"machines": 6,
+"stopped": 0,
+"stopped_by_own_program": 0,
+"own_codes": [],
+"checks": [
+0
+],
+"wrong_torque_nm": 20.91634690846101,
+"middle_wrong_torque_nm": 10.149499507106173,
+"impulse_nms": 0.013455966040482673,
+"highest_a": 53.7025599,
+"moved_deg_if_it_went_on": 0.05294722394474811,
+"hand_mm_if_it_went_on": 0.3696413550506539,
+"moved_deg_if_stopped": null,
+"before": 0.0,
+"by_motion_nm": {
+"lift": 20.91634690846101,
+"lower": 10.731316957013725,
+"move": 14.265748674430439,
+"hold": 11.423558066577101
+}
+},
+"moteus, 12 readings, 0.0785 rad at the shaft": {
+"runs": 30,
+"machines": 6,
+"stopped": 0,
+"stopped_by_own_program": 0,
+"own_codes": [],
+"checks": [
+0
+],
+"wrong_torque_nm": 77.2160835609299,
+"middle_wrong_torque_nm": 30.41575427706301,
+"impulse_nms": 0.047507394484053354,
+"highest_a": 91.1761331,
+"moved_deg_if_it_went_on": 0.20481215066670233,
+"hand_mm_if_it_went_on": 1.429858550889862,
+"moved_deg_if_stopped": null,
+"before": 0.0,
+"by_motion_nm": {
+"lift": 77.2160835609299,
+"lower": 37.237466433885885,
+"move": 50.03763563708213,
+"hold": 21.444209841576566
+}
+},
+"moteus, 12 readings, 0.157 rad at the shaft": {
+"runs": 30,
+"machines": 6,
+"stopped": 0,
+"stopped_by_own_program": 0,
+"own_codes": [],
+"checks": [
+0
+],
+"wrong_torque_nm": 186.48027500427753,
+"middle_wrong_torque_nm": 75.3011962193668,
+"impulse_nms": 0.12876711840065475,
+"highest_a": 133.453186,
+"moved_deg_if_it_went_on": 0.5708065224282188,
+"hand_mm_if_it_went_on": 3.984981283292511,
+"moved_deg_if_stopped": null,
+"before": 0.0,
+"by_motion_nm": {
+"lift": 186.48027500427753,
+"lower": 107.10591165132193,
+"move": 138.76353854164813,
+"hold": 52.588272960339545
+}
+},
+"moteus, 12 readings, 0.5 rad at the shaft": {
+"runs": 30,
+"machines": 6,
+"stopped": 30,
+"stopped_by_own_program": 30,
+"own_codes": [
+50
+],
+"checks": [
+5
+],
+"wrong_torque_nm": 166.56096091137624,
+"middle_wrong_torque_nm": 117.71710178810781,
+"impulse_nms": 0.5733226153045557,
+"highest_a": 129.25401,
+"moved_deg_if_it_went_on": null,
+"hand_mm_if_it_went_on": null,
+"moved_deg_if_stopped": 0.8265438778432258,
+"before": 0.0,
+"by_motion_nm": {
+"lift": 166.56096091137624,
+"lower": 121.6960258721942,
+"move": 146.21880573168485,
+"hold": 14.318221749177505
+}
+},
+"moteus, 12 readings, 1.415 rad at the shaft": {
+"runs": 30,
+"machines": 6,
+"stopped": 30,
+"stopped_by_own_program": 30,
+"own_codes": [
+50
+],
+"checks": [
+5
+],
+"wrong_torque_nm": 162.27829173443936,
+"middle_wrong_torque_nm": 117.2473125373551,
+"impulse_nms": 0.573866690277929,
+"highest_a": 129.480729,
+"moved_deg_if_it_went_on": null,
+"hand_mm_if_it_went_on": null,
+"moved_deg_if_stopped": 0.821145579509142,
+"before": 0.0,
+"by_motion_nm": {
+"lift": 162.27829173443936,
+"lower": 120.00511211254933,
+"move": 142.7885792260707,
+"hold": 13.981988215507556
+}
+},
+"loose, 1 readings, 0.5 rad at the shaft": {
+"runs": 30,
+"machines": 6,
+"stopped": 0,
+"stopped_by_own_program": 0,
+"own_codes": [],
+"checks": [
+0
+],
+"wrong_torque_nm": 53.956110337818764,
+"middle_wrong_torque_nm": 23.235857488202466,
+"impulse_nms": 0.020928842907747176,
+"highest_a": 81.8458399,
+"moved_deg_if_it_went_on": 0.08943317766471538,
+"hand_mm_if_it_went_on": 0.6243613643081347,
+"moved_deg_if_stopped": null,
+"before": 0.0,
+"by_motion_nm": {
+"lift": 53.956110337818764,
+"lower": 28.81369148567227,
+"move": 41.419035705774206,
+"hold": 15.749292843820127
+}
+},
+"loose, 1 readings, 1.415 rad at the shaft": {
+"runs": 30,
+"machines": 6,
+"stopped": 0,
+"stopped_by_own_program": 0,
+"own_codes": [],
+"checks": [
+0
+],
+"wrong_torque_nm": 179.2581208258028,
+"middle_wrong_torque_nm": 94.75914512660924,
+"impulse_nms": 0.07325226185791586,
+"highest_a": 139.236273,
+"moved_deg_if_it_went_on": 0.3405087924002967,
+"hand_mm_if_it_went_on": 2.377199823750009,
+"moved_deg_if_stopped": null,
+"before": 0.0,
+"by_motion_nm": {
+"lift": 179.2581208258028,
+"lower": 105.35819994313216,
+"move": 137.13202257709239,
+"hold": 48.63478803168451
+}
+},
+"loose, 3 readings, 0.5 rad at the shaft": {
+"runs": 30,
+"machines": 6,
+"stopped": 0,
+"stopped_by_own_program": 0,
+"own_codes": [],
+"checks": [
+0
+],
+"wrong_torque_nm": 187.7707500223991,
+"middle_wrong_torque_nm": 98.69767689522118,
+"impulse_nms": 0.08294824246836235,
+"highest_a": 147.935912,
+"moved_deg_if_it_went_on": 0.38775774663363527,
+"hand_mm_if_it_went_on": 2.707059751548358,
+"moved_deg_if_stopped": null,
+"before": 0.0,
+"by_motion_nm": {
+"lift": 187.7707500223991,
+"lower": 113.13737244384998,
+"move": 144.96841841846657,
+"hold": 51.51326595468499
+}
+},
+"loose, 3 readings, 1.415 rad at the shaft": {
+"runs": 30,
+"machines": 6,
+"stopped": 0,
+"stopped_by_own_program": 0,
+"own_codes": [],
+"checks": [
+0
+],
+"wrong_torque_nm": 186.8665721520301,
+"middle_wrong_torque_nm": 93.10058350316694,
+"impulse_nms": 0.10795764177844384,
+"highest_a": 140.483799,
+"moved_deg_if_it_went_on": 0.4985603177401799,
+"hand_mm_if_it_went_on": 3.4806076257420937,
+"moved_deg_if_stopped": null,
+"before": 0.0,
+"by_motion_nm": {
+"lift": 186.8665721520301,
+"lower": 103.37823371271782,
+"move": 130.69285468880992,
+"hold": 51.26501711515233
+}
+},
+"loose, 9 readings, 0.5 rad at the shaft": {
+"runs": 30,
+"machines": 6,
+"stopped": 0,
+"stopped_by_own_program": 0,
+"own_codes": [],
+"checks": [
+0
+],
+"wrong_torque_nm": 194.75228921663913,
+"middle_wrong_torque_nm": 94.03206705016395,
+"impulse_nms": 0.10475317101860998,
+"highest_a": 152.441337,
+"moved_deg_if_it_went_on": 0.4929842591055826,
+"hand_mm_if_it_went_on": 3.4416793927589007,
+"moved_deg_if_stopped": null,
+"before": 0.0,
+"by_motion_nm": {
+"lift": 194.75228921663913,
+"lower": 105.07608265337201,
+"move": 134.89611003545133,
+"hold": 54.09750295248843
+}
+},
+"loose, 9 readings, 1.415 rad at the shaft": {
+"runs": 30,
+"machines": 6,
+"stopped": 7,
+"stopped_by_own_program": 0,
+"own_codes": [],
+"checks": [
+0
+],
+"wrong_torque_nm": 187.05476678908403,
+"middle_wrong_torque_nm": 86.82346316749569,
+"impulse_nms": 0.16124850979048422,
+"highest_a": 147.950863,
+"moved_deg_if_it_went_on": 0.5133101907490597,
+"hand_mm_if_it_went_on": 3.5835811650444924,
+"moved_deg_if_stopped": 1.3002532302740466,
+"before": 0.0,
+"by_motion_nm": {
+"lift": 187.05476678908403,
+"lower": 100.10777457621859,
+"move": 127.26806108045805,
+"hold": 43.55601453913499
+}
+},
+"loose, 12 readings, 0.5 rad at the shaft": {
+"runs": 30,
+"machines": 6,
+"stopped": 30,
+"stopped_by_own_program": 0,
+"own_codes": [],
+"checks": [
+1
+],
+"wrong_torque_nm": 184.67670832528952,
+"middle_wrong_torque_nm": 116.32744743289953,
+"impulse_nms": 0.5710617280416438,
+"highest_a": 133.372303,
+"moved_deg_if_it_went_on": null,
+"hand_mm_if_it_went_on": null,
+"moved_deg_if_stopped": 0.8279171630097284,
+"before": 0.0,
+"by_motion_nm": {
+"lift": 184.67670832528952,
+"lower": 124.45903625379414,
+"move": 157.35959816630353,
+"hold": 36.94796483599739
+}
+},
+"loose, 12 readings, 1.415 rad at the shaft": {
+"runs": 30,
+"machines": 6,
+"stopped": 30,
+"stopped_by_own_program": 0,
+"own_codes": [],
+"checks": [
+1
+],
+"wrong_torque_nm": 158.66097145668303,
+"middle_wrong_torque_nm": 113.189825958514,
+"impulse_nms": 0.5623044727911466,
+"highest_a": 124.468825,
+"moved_deg_if_it_went_on": null,
+"hand_mm_if_it_went_on": null,
+"moved_deg_if_stopped": 0.8276260373009612,
+"before": 0.0,
+"by_motion_nm": {
+"lift": 158.66097145668303,
+"lower": 117.52261095098336,
+"move": 140.61033833768442,
+"hold": 25.542429001762425
+}
+},
+"reve, 1 readings, 0.04 rad at the shaft": {
+"runs": 30,
+"machines": 6,
+"stopped": 0,
+"stopped_by_own_program": 0,
+"own_codes": [],
+"checks": [
+0
+],
+"wrong_torque_nm": 15.648886688758699,
+"middle_wrong_torque_nm": 11.804263680585803,
+"impulse_nms": 0.00034340129217304706,
+"highest_a": 39.6408962,
+"moved_deg_if_it_went_on": 0.012208112636599116,
+"hand_mm_if_it_went_on": 0.08522870438519223,
+"moved_deg_if_stopped": null,
+"before": 0.0,
+"by_motion_nm": {
+"lift": 15.648886688758699,
+"lower": 13.355382730612511,
+"move": 12.306073996850664,
+"hold": 13.408716287821353
+}
+},
+"reve, 1 readings, 0.0785 rad at the shaft": {
+"runs": 30,
+"machines": 6,
+"stopped": 0,
+"stopped_by_own_program": 0,
+"own_codes": [],
+"checks": [
+0
+],
+"wrong_torque_nm": 29.907717668979014,
+"middle_wrong_torque_nm": 19.93621543933045,
+"impulse_nms": 0.001069537259116384,
+"highest_a": 51.4167948,
+"moved_deg_if_it_went_on": 0.02646101261638786,
+"hand_mm_if_it_went_on": 0.18473271742709096,
+"moved_deg_if_stopped": null,
+"before": 0.0,
+"by_motion_nm": {
+"lift": 29.907717668979014,
+"lower": 24.744134464738156,
+"move": 25.23466606999084,
+"hold": 21.06670502509941
+}
+},
+"reve, 1 readings, 0.157 rad at the shaft": {
+"runs": 30,
+"machines": 6,
+"stopped": 0,
+"stopped_by_own_program": 0,
+"own_codes": [],
+"checks": [
+0
+],
+"wrong_torque_nm": 57.80032202207798,
+"middle_wrong_torque_nm": 32.14242844913545,
+"impulse_nms": 0.004061011252875228,
+"highest_a": 90.4004036,
+"moved_deg_if_it_went_on": 0.04746788890281044,
+"hand_mm_if_it_went_on": 0.3313883801299683,
+"moved_deg_if_stopped": null,
+"before": 0.0,
+"by_motion_nm": {
+"lift": 57.80032202207798,
+"lower": 37.00964806160094,
+"move": 47.46756075592782,
+"hold": 33.83203803664909
+}
+},
+"reve, 1 readings, 0.5 rad at the shaft": {
+"runs": 30,
+"machines": 6,
+"stopped": 30,
+"stopped_by_own_program": 30,
+"own_codes": [
+65600
+],
+"checks": [
+5
+],
+"wrong_torque_nm": 167.07818748582918,
+"middle_wrong_torque_nm": 121.9020698399212,
+"impulse_nms": 0.5963417973166467,
+"highest_a": 127.324701,
+"moved_deg_if_it_went_on": null,
+"hand_mm_if_it_went_on": null,
+"moved_deg_if_stopped": 0.8202805066405546,
+"before": 0.0,
+"by_motion_nm": {
+"lift": 167.07818748582918,
+"lower": 123.11116852222275,
+"move": 147.31532139861093,
+"hold": 14.312663683541484
+}
+},
+"reve, 1 readings, 1.415 rad at the shaft": {
+"runs": 30,
+"machines": 6,
+"stopped": 30,
+"stopped_by_own_program": 30,
+"own_codes": [
+65600
+],
+"checks": [
+5
+],
+"wrong_torque_nm": 167.07818748582918,
+"middle_wrong_torque_nm": 121.9020698399212,
+"impulse_nms": 0.5963417973166467,
+"highest_a": 127.324701,
+"moved_deg_if_it_went_on": null,
+"hand_mm_if_it_went_on": null,
+"moved_deg_if_stopped": 0.8202805066405546,
+"before": 0.0,
+"by_motion_nm": {
+"lift": 167.07818748582918,
+"lower": 123.11116852222275,
+"move": 147.31532139861093,
+"hold": 14.312663683541484
+}
+},
+"reve, 9 readings, 0.157 rad at the shaft": {
+"runs": 30,
+"machines": 6,
+"stopped": 30,
+"stopped_by_own_program": 30,
+"own_codes": [
+262144
+],
+"checks": [
+5
+],
+"wrong_torque_nm": 188.81455676213716,
+"middle_wrong_torque_nm": 149.18186246612896,
+"impulse_nms": 0.5885068188951816,
+"highest_a": 174.332912,
+"moved_deg_if_it_went_on": null,
+"hand_mm_if_it_went_on": null,
+"moved_deg_if_stopped": 0.9473221514295438,
+"before": 0.0,
+"by_motion_nm": {
+"lift": 188.81455676213716,
+"lower": 149.14176469681016,
+"move": 169.06884387550113,
+"hold": 176.22599802371195
+}
+}
+}
+}

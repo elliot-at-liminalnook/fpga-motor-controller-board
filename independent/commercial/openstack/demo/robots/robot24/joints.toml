@@ -1,0 +1,530 @@
+# Written by demo/make.py. Angles in rad, torque at the gear output in N.m. [conf] keeps the maker's names and units.
+schema = 1
+
+[joint.left_hip_yaw]
+bus = 0
+id = 1
+drive = "moteus_n1"
+motor = "mj5208"
+gear = "planetary"
+q0_rad = 0.0
+[joint.left_hip_yaw.limits]
+torque_nm = 6.0
+velocity_rad_s = 8.0
+lo_rad = -1.0
+hi_rad = 1.0
+timeout_s = 0.1
+[joint.left_hip_yaw.conf]
+"servo.pid_position.kp" = 40.0
+"servo.pid_position.kd" = 0.5
+"servo.pid_position.ki" = 0.0
+# The fastest the maker's set-up tool will choose on this board: 20 kHz / 30 (moteus_tool.py:2476, and :2400 for the filter).
+# Its default, 200, makes these joints shake: stiffness 40 and damping 0.5 are our choice, not the maker's.
+"servo.pid_dq_hz" = 667.0
+"motor_position.sources.0.pll_filter_hz" = 667.0
+
+[joint.left_hip_roll]
+bus = 0
+id = 2
+drive = "moteus_n1"
+motor = "mj5208"
+gear = "planetary"
+q0_rad = 0.0
+[joint.left_hip_roll.limits]
+torque_nm = 6.0
+velocity_rad_s = 8.0
+lo_rad = -0.8
+hi_rad = 0.8
+timeout_s = 0.1
+[joint.left_hip_roll.conf]
+"servo.pid_position.kp" = 40.0
+"servo.pid_position.kd" = 0.5
+"servo.pid_position.ki" = 0.0
+# The fastest the maker's set-up tool will choose on this board: 20 kHz / 30 (moteus_tool.py:2476, and :2400 for the filter).
+# Its default, 200, makes these joints shake: stiffness 40 and damping 0.5 are our choice, not the maker's.
+"servo.pid_dq_hz" = 667.0
+"motor_position.sources.0.pll_filter_hz" = 667.0
+
+[joint.left_hip_pitch]
+bus = 0
+id = 3
+drive = "moteus_n1"
+motor = "mj5208"
+gear = "planetary"
+q0_rad = 0.0
+[joint.left_hip_pitch.limits]
+torque_nm = 6.0
+velocity_rad_s = 8.0
+lo_rad = -2.0
+hi_rad = 2.0
+timeout_s = 0.1
+[joint.left_hip_pitch.conf]
+"servo.pid_position.kp" = 40.0
+"servo.pid_position.kd" = 0.5
+"servo.pid_position.ki" = 0.0
+# The fastest the maker's set-up tool will choose on this board: 20 kHz / 30 (moteus_tool.py:2476, and :2400 for the filter).
+# Its default, 200, makes these joints shake: stiffness 40 and damping 0.5 are our choice, not the maker's.
+"servo.pid_dq_hz" = 667.0
+"motor_position.sources.0.pll_filter_hz" = 667.0
+
+[joint.left_knee]
+bus = 0
+id = 4
+drive = "moteus_n1"
+motor = "mj5208"
+gear = "planetary"
+q0_rad = 0.0
+[joint.left_knee.limits]
+torque_nm = 6.0
+velocity_rad_s = 8.0
+lo_rad = -0.05
+hi_rad = 2.4
+timeout_s = 0.1
+[joint.left_knee.conf]
+"servo.pid_position.kp" = 40.0
+"servo.pid_position.kd" = 0.5
+"servo.pid_position.ki" = 0.0
+# The fastest the maker's set-up tool will choose on this board: 20 kHz / 30 (moteus_tool.py:2476, and :2400 for the filter).
+# Its default, 200, makes these joints shake: stiffness 40 and damping 0.5 are our choice, not the maker's.
+"servo.pid_dq_hz" = 667.0
+"motor_position.sources.0.pll_filter_hz" = 667.0
+
+[joint.left_ankle_pitch]
+bus = 1
+id = 1
+drive = "moteus_n1"
+motor = "mj5208"
+gear = "planetary"
+q0_rad = 0.0
+[joint.left_ankle_pitch.limits]
+torque_nm = 6.0
+velocity_rad_s = 8.0
+lo_rad = -1.2
+hi_rad = 1.2
+timeout_s = 0.1
+[joint.left_ankle_pitch.conf]
+"servo.pid_position.kp" = 40.0
+"servo.pid_position.kd" = 0.5
+"servo.pid_position.ki" = 0.0
+# The fastest the maker's set-up tool will choose on this board: 20 kHz / 30 (moteus_tool.py:2476, and :2400 for the filter).
+# Its default, 200, makes these joints shake: stiffness 40 and damping 0.5 are our choice, not the maker's.
+"servo.pid_dq_hz" = 667.0
+"motor_position.sources.0.pll_filter_hz" = 667.0
+
+[joint.left_ankle_roll]
+bus = 1
+id = 2
+drive = "moteus_n1"
+motor = "mj5208"
+gear = "planetary"
+q0_rad = 0.0
+[joint.left_ankle_roll.limits]
+torque_nm = 6.0
+velocity_rad_s = 8.0
+lo_rad = -0.6
+hi_rad = 0.6
+timeout_s = 0.1
+[joint.left_ankle_roll.conf]
+"servo.pid_position.kp" = 40.0
+"servo.pid_position.kd" = 0.5
+"servo.pid_position.ki" = 0.0
+# The fastest the maker's set-up tool will choose on this board: 20 kHz / 30 (moteus_tool.py:2476, and :2400 for the filter).
+# Its default, 200, makes these joints shake: stiffness 40 and damping 0.5 are our choice, not the maker's.
+"servo.pid_dq_hz" = 667.0
+"motor_position.sources.0.pll_filter_hz" = 667.0
+
+[joint.right_hip_yaw]
+bus = 1
+id = 3
+drive = "moteus_n1"
+motor = "mj5208"
+gear = "planetary"
+q0_rad = 0.0
+[joint.right_hip_yaw.limits]
+torque_nm = 6.0
+velocity_rad_s = 8.0
+lo_rad = -1.0
+hi_rad = 1.0
+timeout_s = 0.1
+[joint.right_hip_yaw.conf]
+"servo.pid_position.kp" = 40.0
+"servo.pid_position.kd" = 0.5
+"servo.pid_position.ki" = 0.0
+# The fastest the maker's set-up tool will choose on this board: 20 kHz / 30 (moteus_tool.py:2476, and :2400 for the filter).
+# Its default, 200, makes these joints shake: stiffness 40 and damping 0.5 are our choice, not the maker's.
+"servo.pid_dq_hz" = 667.0
+"motor_position.sources.0.pll_filter_hz" = 667.0
+
+[joint.right_hip_roll]
+bus = 1
+id = 4
+drive = "moteus_n1"
+motor = "mj5208"
+gear = "planetary"
+q0_rad = 0.0
+[joint.right_hip_roll.limits]
+torque_nm = 6.0
+velocity_rad_s = 8.0
+lo_rad = -0.8
+hi_rad = 0.8
+timeout_s = 0.1
+[joint.right_hip_roll.conf]
+"servo.pid_position.kp" = 40.0
+"servo.pid_position.kd" = 0.5
+"servo.pid_position.ki" = 0.0
+# The fastest the maker's set-up tool will choose on this board: 20 kHz / 30 (moteus_tool.py:2476, and :2400 for the filter).
+# Its default, 200, makes these joints shake: stiffness 40 and damping 0.5 are our choice, not the maker's.
+"servo.pid_dq_hz" = 667.0
+"motor_position.sources.0.pll_filter_hz" = 667.0
+
+[joint.right_hip_pitch]
+bus = 2
+id = 1
+drive = "moteus_n1"
+motor = "mj5208"
+gear = "planetary"
+q0_rad = 0.0
+[joint.right_hip_pitch.limits]
+torque_nm = 6.0
+velocity_rad_s = 8.0
+lo_rad = -2.0
+hi_rad = 2.0
+timeout_s = 0.1
+[joint.right_hip_pitch.conf]
+"servo.pid_position.kp" = 40.0
+"servo.pid_position.kd" = 0.5
+"servo.pid_position.ki" = 0.0
+# The fastest the maker's set-up tool will choose on this board: 20 kHz / 30 (moteus_tool.py:2476, and :2400 for the filter).
+# Its default, 200, makes these joints shake: stiffness 40 and damping 0.5 are our choice, not the maker's.
+"servo.pid_dq_hz" = 667.0
+"motor_position.sources.0.pll_filter_hz" = 667.0
+
+[joint.right_knee]
+bus = 2
+id = 2
+drive = "moteus_n1"
+motor = "mj5208"
+gear = "planetary"
+q0_rad = 0.0
+[joint.right_knee.limits]
+torque_nm = 6.0
+velocity_rad_s = 8.0
+lo_rad = -0.05
+hi_rad = 2.4
+timeout_s = 0.1
+[joint.right_knee.conf]
+"servo.pid_position.kp" = 40.0
+"servo.pid_position.kd" = 0.5
+"servo.pid_position.ki" = 0.0
+# The fastest the maker's set-up tool will choose on this board: 20 kHz / 30 (moteus_tool.py:2476, and :2400 for the filter).
+# Its default, 200, makes these joints shake: stiffness 40 and damping 0.5 are our choice, not the maker's.
+"servo.pid_dq_hz" = 667.0
+"motor_position.sources.0.pll_filter_hz" = 667.0
+
+[joint.right_ankle_pitch]
+bus = 2
+id = 3
+drive = "moteus_n1"
+motor = "mj5208"
+gear = "planetary"
+q0_rad = 0.0
+[joint.right_ankle_pitch.limits]
+torque_nm = 6.0
+velocity_rad_s = 8.0
+lo_rad = -1.2
+hi_rad = 1.2
+timeout_s = 0.1
+[joint.right_ankle_pitch.conf]
+"servo.pid_position.kp" = 40.0
+"servo.pid_position.kd" = 0.5
+"servo.pid_position.ki" = 0.0
+# The fastest the maker's set-up tool will choose on this board: 20 kHz / 30 (moteus_tool.py:2476, and :2400 for the filter).
+# Its default, 200, makes these joints shake: stiffness 40 and damping 0.5 are our choice, not the maker's.
+"servo.pid_dq_hz" = 667.0
+"motor_position.sources.0.pll_filter_hz" = 667.0
+
+[joint.right_ankle_roll]
+bus = 2
+id = 4
+drive = "moteus_n1"
+motor = "mj5208"
+gear = "planetary"
+q0_rad = 0.0
+[joint.right_ankle_roll.limits]
+torque_nm = 6.0
+velocity_rad_s = 8.0
+lo_rad = -0.6
+hi_rad = 0.6
+timeout_s = 0.1
+[joint.right_ankle_roll.conf]
+"servo.pid_position.kp" = 40.0
+"servo.pid_position.kd" = 0.5
+"servo.pid_position.ki" = 0.0
+# The fastest the maker's set-up tool will choose on this board: 20 kHz / 30 (moteus_tool.py:2476, and :2400 for the filter).
+# Its default, 200, makes these joints shake: stiffness 40 and damping 0.5 are our choice, not the maker's.
+"servo.pid_dq_hz" = 667.0
+"motor_position.sources.0.pll_filter_hz" = 667.0
+
+[joint.left_sh_pitch]
+bus = 3
+id = 1
+drive = "moteus_n1"
+motor = "mj5208"
+gear = "planetary"
+q0_rad = 0.0
+[joint.left_sh_pitch.limits]
+torque_nm = 6.0
+velocity_rad_s = 8.0
+lo_rad = -3.0
+hi_rad = 3.0
+timeout_s = 0.1
+[joint.left_sh_pitch.conf]
+"servo.pid_position.kp" = 40.0
+"servo.pid_position.kd" = 0.5
+"servo.pid_position.ki" = 0.0
+# The fastest the maker's set-up tool will choose on this board: 20 kHz / 30 (moteus_tool.py:2476, and :2400 for the filter).
+# Its default, 200, makes these joints shake: stiffness 40 and damping 0.5 are our choice, not the maker's.
+"servo.pid_dq_hz" = 667.0
+"motor_position.sources.0.pll_filter_hz" = 667.0
+
+[joint.left_sh_roll]
+bus = 3
+id = 2
+drive = "moteus_n1"
+motor = "mj5208"
+gear = "planetary"
+q0_rad = 0.0
+[joint.left_sh_roll.limits]
+torque_nm = 6.0
+velocity_rad_s = 8.0
+lo_rad = -2.5
+hi_rad = 2.5
+timeout_s = 0.1
+[joint.left_sh_roll.conf]
+"servo.pid_position.kp" = 40.0
+"servo.pid_position.kd" = 0.5
+"servo.pid_position.ki" = 0.0
+# The fastest the maker's set-up tool will choose on this board: 20 kHz / 30 (moteus_tool.py:2476, and :2400 for the filter).
+# Its default, 200, makes these joints shake: stiffness 40 and damping 0.5 are our choice, not the maker's.
+"servo.pid_dq_hz" = 667.0
+"motor_position.sources.0.pll_filter_hz" = 667.0
+
+[joint.left_sh_yaw]
+bus = 3
+id = 3
+drive = "moteus_n1"
+motor = "mj5208"
+gear = "planetary"
+q0_rad = 0.0
+[joint.left_sh_yaw.limits]
+torque_nm = 6.0
+velocity_rad_s = 8.0
+lo_rad = -2.0
+hi_rad = 2.0
+timeout_s = 0.1
+[joint.left_sh_yaw.conf]
+"servo.pid_position.kp" = 40.0
+"servo.pid_position.kd" = 0.5
+"servo.pid_position.ki" = 0.0
+# The fastest the maker's set-up tool will choose on this board: 20 kHz / 30 (moteus_tool.py:2476, and :2400 for the filter).
+# Its default, 200, makes these joints shake: stiffness 40 and damping 0.5 are our choice, not the maker's.
+"servo.pid_dq_hz" = 667.0
+"motor_position.sources.0.pll_filter_hz" = 667.0
+
+[joint.left_elbow]
+bus = 3
+id = 4
+drive = "moteus_n1"
+motor = "mj5208"
+gear = "planetary"
+q0_rad = 0.0
+[joint.left_elbow.limits]
+torque_nm = 6.0
+velocity_rad_s = 8.0
+lo_rad = -2.4
+hi_rad = 0.05
+timeout_s = 0.1
+[joint.left_elbow.conf]
+"servo.pid_position.kp" = 40.0
+"servo.pid_position.kd" = 0.5
+"servo.pid_position.ki" = 0.0
+# The fastest the maker's set-up tool will choose on this board: 20 kHz / 30 (moteus_tool.py:2476, and :2400 for the filter).
+# Its default, 200, makes these joints shake: stiffness 40 and damping 0.5 are our choice, not the maker's.
+"servo.pid_dq_hz" = 667.0
+"motor_position.sources.0.pll_filter_hz" = 667.0
+
+[joint.left_wrist_pitch]
+bus = 4
+id = 1
+drive = "moteus_n1"
+motor = "mj5208"
+gear = "planetary"
+q0_rad = 0.0
+[joint.left_wrist_pitch.limits]
+torque_nm = 6.0
+velocity_rad_s = 8.0
+lo_rad = -1.4
+hi_rad = 1.4
+timeout_s = 0.1
+[joint.left_wrist_pitch.conf]
+"servo.pid_position.kp" = 40.0
+"servo.pid_position.kd" = 0.5
+"servo.pid_position.ki" = 0.0
+# The fastest the maker's set-up tool will choose on this board: 20 kHz / 30 (moteus_tool.py:2476, and :2400 for the filter).
+# Its default, 200, makes these joints shake: stiffness 40 and damping 0.5 are our choice, not the maker's.
+"servo.pid_dq_hz" = 667.0
+"motor_position.sources.0.pll_filter_hz" = 667.0
+
+[joint.left_wrist_roll]
+bus = 4
+id = 2
+drive = "moteus_n1"
+motor = "mj5208"
+gear = "planetary"
+q0_rad = 0.0
+[joint.left_wrist_roll.limits]
+torque_nm = 6.0
+velocity_rad_s = 8.0
+lo_rad = -1.4
+hi_rad = 1.4
+timeout_s = 0.1
+[joint.left_wrist_roll.conf]
+"servo.pid_position.kp" = 40.0
+"servo.pid_position.kd" = 0.5
+"servo.pid_position.ki" = 0.0
+# The fastest the maker's set-up tool will choose on this board: 20 kHz / 30 (moteus_tool.py:2476, and :2400 for the filter).
+# Its default, 200, makes these joints shake: stiffness 40 and damping 0.5 are our choice, not the maker's.
+"servo.pid_dq_hz" = 667.0
+"motor_position.sources.0.pll_filter_hz" = 667.0
+
+[joint.right_sh_pitch]
+bus = 4
+id = 3
+drive = "moteus_n1"
+motor = "mj5208"
+gear = "planetary"
+q0_rad = 0.0
+[joint.right_sh_pitch.limits]
+torque_nm = 6.0
+velocity_rad_s = 8.0
+lo_rad = -3.0
+hi_rad = 3.0
+timeout_s = 0.1
+[joint.right_sh_pitch.conf]
+"servo.pid_position.kp" = 40.0
+"servo.pid_position.kd" = 0.5
+"servo.pid_position.ki" = 0.0
+# The fastest the maker's set-up tool will choose on this board: 20 kHz / 30 (moteus_tool.py:2476, and :2400 for the filter).
+# Its default, 200, makes these joints shake: stiffness 40 and damping 0.5 are our choice, not the maker's.
+"servo.pid_dq_hz" = 667.0
+"motor_position.sources.0.pll_filter_hz" = 667.0
+
+[joint.right_sh_roll]
+bus = 4
+id = 4
+drive = "moteus_n1"
+motor = "mj5208"
+gear = "planetary"
+q0_rad = 0.0
+[joint.right_sh_roll.limits]
+torque_nm = 6.0
+velocity_rad_s = 8.0
+lo_rad = -2.5
+hi_rad = 2.5
+timeout_s = 0.1
+[joint.right_sh_roll.conf]
+"servo.pid_position.kp" = 40.0
+"servo.pid_position.kd" = 0.5
+"servo.pid_position.ki" = 0.0
+# The fastest the maker's set-up tool will choose on this board: 20 kHz / 30 (moteus_tool.py:2476, and :2400 for the filter).
+# Its default, 200, makes these joints shake: stiffness 40 and damping 0.5 are our choice, not the maker's.
+"servo.pid_dq_hz" = 667.0
+"motor_position.sources.0.pll_filter_hz" = 667.0
+
+[joint.right_sh_yaw]
+bus = 5
+id = 1
+drive = "moteus_n1"
+motor = "mj5208"
+gear = "planetary"
+q0_rad = 0.0
+[joint.right_sh_yaw.limits]
+torque_nm = 6.0
+velocity_rad_s = 8.0
+lo_rad = -2.0
+hi_rad = 2.0
+timeout_s = 0.1
+[joint.right_sh_yaw.conf]
+"servo.pid_position.kp" = 40.0
+"servo.pid_position.kd" = 0.5
+"servo.pid_position.ki" = 0.0
+# The fastest the maker's set-up tool will choose on this board: 20 kHz / 30 (moteus_tool.py:2476, and :2400 for the filter).
+# Its default, 200, makes these joints shake: stiffness 40 and damping 0.5 are our choice, not the maker's.
+"servo.pid_dq_hz" = 667.0
+"motor_position.sources.0.pll_filter_hz" = 667.0
+
+[joint.right_elbow]
+bus = 5
+id = 2
+drive = "moteus_n1"
+motor = "mj5208"
+gear = "planetary"
+q0_rad = 0.0
+[joint.right_elbow.limits]
+torque_nm = 6.0
+velocity_rad_s = 8.0
+lo_rad = -2.4
+hi_rad = 0.05
+timeout_s = 0.1
+[joint.right_elbow.conf]
+"servo.pid_position.kp" = 40.0
+"servo.pid_position.kd" = 0.5
+"servo.pid_position.ki" = 0.0
+# The fastest the maker's set-up tool will choose on this board: 20 kHz / 30 (moteus_tool.py:2476, and :2400 for the filter).
+# Its default, 200, makes these joints shake: stiffness 40 and damping 0.5 are our choice, not the maker's.
+"servo.pid_dq_hz" = 667.0
+"motor_position.sources.0.pll_filter_hz" = 667.0
+
+[joint.right_wrist_pitch]
+bus = 5
+id = 3
+drive = "moteus_n1"
+motor = "mj5208"
+gear = "planetary"
+q0_rad = 0.0
+[joint.right_wrist_pitch.limits]
+torque_nm = 6.0
+velocity_rad_s = 8.0
+lo_rad = -1.4
+hi_rad = 1.4
+timeout_s = 0.1
+[joint.right_wrist_pitch.conf]
+"servo.pid_position.kp" = 40.0
+"servo.pid_position.kd" = 0.5
+"servo.pid_position.ki" = 0.0
+# The fastest the maker's set-up tool will choose on this board: 20 kHz / 30 (moteus_tool.py:2476, and :2400 for the filter).
+# Its default, 200, makes these joints shake: stiffness 40 and damping 0.5 are our choice, not the maker's.
+"servo.pid_dq_hz" = 667.0
+"motor_position.sources.0.pll_filter_hz" = 667.0
+
+[joint.right_wrist_roll]
+bus = 5
+id = 4
+drive = "moteus_n1"
+motor = "mj5208"
+gear = "planetary"
+q0_rad = 0.0
+[joint.right_wrist_roll.limits]
+torque_nm = 6.0
+velocity_rad_s = 8.0
+lo_rad = -1.4
+hi_rad = 1.4
+timeout_s = 0.1
+[joint.right_wrist_roll.conf]
+"servo.pid_position.kp" = 40.0
+"servo.pid_position.kd" = 0.5
+"servo.pid_position.ki" = 0.0
+# The fastest the maker's set-up tool will choose on this board: 20 kHz / 30 (moteus_tool.py:2476, and :2400 for the filter).
+# Its default, 200, makes these joints shake: stiffness 40 and damping 0.5 are our choice, not the maker's.
+"servo.pid_dq_hz" = 667.0
+"motor_position.sources.0.pll_filter_hz" = 667.0

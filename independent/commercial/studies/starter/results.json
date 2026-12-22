@@ -1,0 +1,483 @@
+{
+ "command": "independent/commercial/studies/starter/try all --save",
+ "label": "our simulation; exercise finger executes the maker's control code",
+ "made_utc": "2026-12-22 12:22 UTC",
+ "exercises": {
+  "friction": {
+   "exercise": "friction",
+   "label": "our simulation",
+   "change": {
+    "times": 3.0
+   },
+   "runs": {
+    "times 1": {
+     "motor_up_nm": 1.5186720620467242,
+     "shin_up_nm": 1.015294751544643,
+     "motor_down_nm": 0.5167059975136793,
+     "shin_down_nm": 1.020749584018646,
+     "lost_up_nm": 0.5033773105020811,
+     "lost_down_nm": -0.5040435865049667,
+     "hand_up_nm": 0.5036759435240581,
+     "hand_down_nm": -0.5042023348577993
+    },
+    "times 3": {
+     "motor_up_nm": 2.5195936966698955,
+     "shin_up_nm": 1.0101758295274803,
+     "motor_down_nm": -0.48787037098433783,
+     "shin_down_nm": 1.0258514247086192,
+     "lost_up_nm": 1.5094178671424152,
+     "lost_down_nm": -1.5137217956929572,
+     "hand_up_nm": 1.5095459026482054,
+     "hand_down_nm": -1.5140839874531453
+    }
+   }
+  },
+  "spring": {
+   "exercise": "spring",
+   "label": "our simulation",
+   "change": {
+    "share": 0.2
+   },
+   "runs": {
+    "times 1": {
+     "torque_nm": 2.4586748118801673,
+     "moved_mrad": 6.294810002891116,
+     "hand_mrad": 6.291339255254271,
+     "drive_k": 515.662015617741,
+     "gear_k": 1614.0
+    },
+    "times 0.2": {
+     "torque_nm": 2.4354607149358447,
+     "moved_mrad": 25.087352091876514,
+     "hand_mrad": 25.12385303887988,
+     "drive_k": 103.1324031235482,
+     "gear_k": 1614.0
+    }
+   }
+  },
+  "play": {
+   "exercise": "play",
+   "label": "our simulation",
+   "change": {
+    "times": 3.0
+   },
+   "runs": {
+    "times 1": {
+     "play_mrad": 5.760000000000001,
+     "joint_mrad": 14.5723871120364,
+     "motor_mrad": 6.667582913225432,
+     "unseen_mrad": 7.904804198810969,
+     "hand_mrad": 7.904807851592239
+    },
+    "times 3": {
+     "play_mrad": 17.28,
+     "joint_mrad": 25.94767779960432,
+     "motor_mrad": 6.546970613545742,
+     "unseen_mrad": 19.40070718605858,
+     "hand_mrad": 19.40072712874919
+    }
+   }
+  },
+  "late": {
+   "exercise": "late",
+   "label": "our simulation",
+   "change": {
+    "late_ms": 20
+   },
+   "runs": {
+    "0 ms": {
+     "first_mrad": 114.04113878890654,
+     "last_mrad": 0.005986939313696205,
+     "hand_limit_ms": 10.097435064320093
+    },
+    "20 ms": {
+     "first_mrad": 616.6631052409699,
+     "last_mrad": 766.7646067380177,
+     "hand_limit_ms": 10.097435064320093
+    }
+   },
+   "inside_the_drive": {
+    "first_mrad": 106.00327090284678,
+    "last_mrad": 0.00758453896287925,
+    "hand_limit_ms": 10.097435064320093
+   }
+  },
+  "supply": {
+   "exercise": "supply",
+   "label": "our simulation",
+   "change": {
+    "kind": "refuses"
+   },
+   "runs": {
+    "supply takes it, 470 \u00b5F": {
+     "highest_v": 24.013412633957557,
+     "kept_j": 0.00015133678724742764,
+     "speed": 5.968687125330633,
+     "moving_j": 0.005891704034863968,
+     "falling_j": 0.1144437937421214,
+     "motor_heat_j": 0.03510050527349123,
+     "switch_heat_j": 0.00648615759599371,
+     "gear_heat_j": 0.030860066267475433,
+     "hand_v": 24.0,
+     "capacitor_uf": 470.0
+    },
+    "supply refuses it, 470 \u00b5F": {
+     "highest_v": 47.05588293829836,
+     "kept_j": 0.38499018798916707,
+     "speed": 5.968687125330633,
+     "moving_j": 0.7210461234565005,
+     "falling_j": 1.080057629538812,
+     "motor_heat_j": 0.8023912345588745,
+     "switch_heat_j": 0.18620417034792894,
+     "gear_heat_j": 0.40197904212115915,
+     "hand_v": 48.19681749744833,
+     "capacitor_uf": 470.0
+    }
+   }
+  },
+  "press": {
+   "exercise": "press",
+   "label": "our simulation",
+   "change": {
+    "times": 0.0
+   },
+   "runs": {
+    "times 1": {
+     "knee1_n": 9.26863885454917,
+     "knee1_hand_n": 9.467635431827507,
+     "leg3_n": 2.8771302114656954,
+     "leg3_hand_n": 3.0553680114216375,
+     "ratio": 0.310415612973588
+    },
+    "times 0": {
+     "knee1_n": 10.645748764176922,
+     "knee1_hand_n": 11.094039619261576,
+     "leg3_n": 5.308993686301496,
+     "leg3_hand_n": 5.5142413739369776,
+     "ratio": 0.49869612780702904
+    }
+   }
+  },
+  "slip": {
+   "exercise": "slip",
+   "label": "our simulation",
+   "change": {
+    "slip_rad": 0.1
+   },
+   "runs": {
+    "0.45 rad": {
+     "noticed": true,
+     "after_ms": 18.000000000000014,
+     "off_mrad": 11.054921829431796,
+     "left_off_mrad": null,
+     "drive_fault": 0.0,
+     "jump_mrad": 50.0,
+     "guard_mrad": 60.0,
+     "push_share": -1.0100566726273434,
+     "hand_share": -0.999964658471342,
+     "swung_on_mrad": 140.6491488913394,
+     "came_to_mrad": 52.77530107566923
+    },
+    "0.1 rad": {
+     "noticed": false,
+     "after_ms": null,
+     "off_mrad": 25.217765428731443,
+     "left_off_mrad": 19.33236237405031,
+     "drive_fault": 0.0,
+     "jump_mrad": 11.11111111111111,
+     "guard_mrad": 60.0,
+     "push_share": 0.7657742820380458,
+     "hand_share": 0.7648421872844884,
+     "swung_on_mrad": null,
+     "came_to_mrad": null
+    }
+   }
+  },
+  "stand": {
+   "exercise": "stand",
+   "label": "our simulation",
+   "change": {
+    "then": "brake"
+   },
+   "runs": {
+    "nothing": {
+     "robots": 4,
+     "fell": 4,
+     "after_s": [
+      1.395,
+      1.436,
+      1.448,
+      1.453
+     ],
+     "drop_m": 0.32759692336738677,
+     "free_fall_s": 0.25843444735856397,
+     "floor_n": 161.41076765625664,
+     "weight_n": 161.41783468174364
+    },
+    "brake": {
+     "robots": 4,
+     "fell": 0,
+     "after_s": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "drop_m": 0.000826053414227923,
+     "free_fall_s": 0.012977306423278061,
+     "floor_n": 161.41076765625664,
+     "weight_n": 161.41783468174364
+    }
+   }
+  },
+  "finger": {
+   "exercise": "finger",
+   "label": "maker's control code executed on our simulated finger",
+   "change": {
+    "ma": 21.0
+   },
+   "runs": {
+    "3 mA": {
+     "noise_ma": 3.0,
+     "gram_passed": 9,
+     "hold_passed": 15,
+     "fingers": 15,
+     "force_wobble_gf": 0.04649801718679382,
+     "hand_uncorrected_gf": 1.4273053738509383,
+     "settings_for_ma": 6.04248046875
+    },
+    "21 mA": {
+     "noise_ma": 21.0,
+     "gram_passed": 0,
+     "hold_passed": 10,
+     "fingers": 15,
+     "force_wobble_gf": 0.5153317024743003,
+     "hand_uncorrected_gf": 9.991137616956568,
+     "settings_for_ma": 21.148681640625
+    }
+   }
+  },
+  "c1": {
+   "exercise": "c1",
+   "label": "our simulation: a made-up recording",
+   "change": {
+    "slow": 15.0
+   },
+   "runs": {
+    "slow 2 mA": {
+     "slow_ma": 2.0,
+     "fast_ma": 14.0,
+     "verdict": "FINE AS IS",
+     "right_answer": "FINE AS IS",
+     "read_low_ma": 2.3391425171307265,
+     "read_high_ma": 3.3938463539886,
+     "hand_low_ma": 2.315667303635209,
+     "hand_high_ma": 3.375131446053731,
+     "fine_below_ma": 5.350329005849192,
+     "change_above_ma": 8.025493508773787
+    },
+    "slow 15 mA": {
+     "slow_ma": 15.0,
+     "fast_ma": 14.0,
+     "verdict": "CHANGE RESISTORS",
+     "right_answer": "CHANGE RESISTORS",
+     "read_low_ma": 13.497417345364278,
+     "read_high_ma": 13.768003025642477,
+     "hand_low_ma": 13.474991218013484,
+     "hand_high_ma": 13.745333496120512,
+     "fine_below_ma": 5.350329005849192,
+     "change_above_ma": 8.025493508773787
+    }
+   }
+  },
+  "supply, bigger capacitor": {
+   "exercise": "supply",
+   "label": "our simulation",
+   "change": {
+    "kind": "refuses",
+    "capacitor_uf": 4700.0
+   },
+   "runs": {
+    "supply takes it, 470 \u00b5F": {
+     "highest_v": 24.013412633957557,
+     "kept_j": 0.00015133678724742764,
+     "speed": 5.968687125330633,
+     "moving_j": 0.005891704034863968,
+     "falling_j": 0.1144437937421214,
+     "motor_heat_j": 0.03510050527349123,
+     "switch_heat_j": 0.00648615759599371,
+     "gear_heat_j": 0.030860066267475433,
+     "hand_v": 24.0,
+     "capacitor_uf": 470.0
+    },
+    "supply refuses it, 470 \u00b5F": {
+     "highest_v": 47.05588293829836,
+     "kept_j": 0.38499018798916707,
+     "speed": 5.968687125330633,
+     "moving_j": 0.7210461234565005,
+     "falling_j": 1.080057629538812,
+     "motor_heat_j": 0.8023912345588745,
+     "switch_heat_j": 0.18620417034792894,
+     "gear_heat_j": 0.40197904212115915,
+     "hand_v": 48.19681749744833,
+     "capacitor_uf": 470.0
+    },
+    "supply refuses it, 4700 \u00b5F": {
+     "highest_v": 27.726251613232222,
+     "kept_j": 0.45295081702261664,
+     "speed": 5.968336756334653,
+     "moving_j": 0.8560638972743502,
+     "falling_j": 1.1428912667195203,
+     "motor_heat_j": 0.93986063785949,
+     "switch_heat_j": 0.14006845331856999,
+     "gear_heat_j": 0.4422250310504255,
+     "hand_v": 27.908673568009206,
+     "capacitor_uf": 4700.0
+    }
+   }
+  },
+  "stand, all limp": {
+   "exercise": "stand",
+   "label": "our simulation",
+   "change": {
+    "then": "limp"
+   },
+   "runs": {
+    "nothing": {
+     "robots": 4,
+     "fell": 4,
+     "after_s": [
+      1.395,
+      1.436,
+      1.448,
+      1.453
+     ],
+     "drop_m": 0.32759692336738677,
+     "free_fall_s": 0.25843444735856397,
+     "floor_n": 161.41076765625664,
+     "weight_n": 161.41783468174364
+    },
+    "limp": {
+     "robots": 4,
+     "fell": 4,
+     "after_s": [
+      0.392,
+      0.4,
+      0.398,
+      0.396
+     ],
+     "drop_m": 0.3008162109944926,
+     "free_fall_s": 0.24764588303296892,
+     "floor_n": 161.41076765625664,
+     "weight_n": 161.41783468174364
+    }
+   }
+  },
+  "c1, in between": {
+   "exercise": "c1",
+   "label": "our simulation: a made-up recording",
+   "change": {
+    "slow": 7.0
+   },
+   "runs": {
+    "slow 2 mA": {
+     "slow_ma": 2.0,
+     "fast_ma": 14.0,
+     "verdict": "FINE AS IS",
+     "right_answer": "FINE AS IS",
+     "read_low_ma": 2.3391425171307265,
+     "read_high_ma": 3.3938463539886,
+     "hand_low_ma": 2.315667303635209,
+     "hand_high_ma": 3.375131446053731,
+     "fine_below_ma": 5.350329005849192,
+     "change_above_ma": 8.025493508773787
+    },
+    "slow 7 mA": {
+     "slow_ma": 7.0,
+     "fast_ma": 14.0,
+     "verdict": "UNCLEAR",
+     "right_answer": "UNCLEAR",
+     "read_low_ma": 6.440965093226757,
+     "read_high_ma": 6.913673533662457,
+     "hand_low_ma": 6.422056142104408,
+     "hand_high_ma": 6.8951241354407955,
+     "fine_below_ma": 5.350329005849192,
+     "change_above_ma": 8.025493508773787
+    }
+   }
+  },
+  "slip, the middle size": {
+   "exercise": "slip",
+   "label": "our simulation",
+   "change": {
+    "slip_rad": 0.2
+   },
+   "runs": {
+    "0.45 rad": {
+     "noticed": true,
+     "after_ms": 18.000000000000014,
+     "off_mrad": 11.054921829431796,
+     "left_off_mrad": null,
+     "drive_fault": 0.0,
+     "jump_mrad": 50.0,
+     "guard_mrad": 60.0,
+     "push_share": -1.0100566726273434,
+     "hand_share": -0.999964658471342,
+     "swung_on_mrad": 140.6491488913394,
+     "came_to_mrad": 52.77530107566923
+    },
+    "0.2 rad": {
+     "noticed": true,
+     "after_ms": 157.99999999999997,
+     "off_mrad": 89.20325657529726,
+     "left_off_mrad": null,
+     "drive_fault": 0.0,
+     "jump_mrad": 22.22222222222222,
+     "guard_mrad": 60.0,
+     "push_share": 0.16678224693037313,
+     "hand_share": 0.16996714290024081,
+     "swung_on_mrad": 5.214236023313945,
+     "came_to_mrad": -10.986701115610428
+    }
+   }
+  },
+  "late, no friction": {
+   "0 ms": {
+    "first_mrad": 234.08134566904135,
+    "last_mrad": 13.308070129463722,
+    "hand_limit_ms": 10.097435064320093
+   },
+   "8 ms": {
+    "first_mrad": 475.38321433896795,
+    "last_mrad": 251.5322798338901,
+    "hand_limit_ms": 10.097435064320093
+   },
+   "14 ms": {
+    "first_mrad": 725.9514086477611,
+    "last_mrad": 1051.621596753836,
+    "hand_limit_ms": 10.097435064320093
+   }
+  },
+  "late, with friction": {
+   "8 ms": {
+    "first_mrad": 143.2399798675989,
+    "last_mrad": 0.002669945608989366,
+    "hand_limit_ms": 10.097435064320093
+   },
+   "12 ms": {
+    "first_mrad": 152.80098862903708,
+    "last_mrad": 0.014046312408144246,
+    "hand_limit_ms": 10.097435064320093
+   },
+   "16 ms": {
+    "first_mrad": 408.97321324627876,
+    "last_mrad": 1.2392917319934966,
+    "hand_limit_ms": 10.097435064320093
+   }
+  },
+  "finger, perfect current source": {
+   "gram_passed": 9,
+   "fingers": 15
+  }
+ }
+}

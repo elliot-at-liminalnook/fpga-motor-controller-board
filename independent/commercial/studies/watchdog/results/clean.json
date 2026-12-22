@@ -1,0 +1,34 @@
+{
+ "command": "python3 studies/watchdog/build.py",
+ "g_ext_watchdog": 536874568,
+ "hook_lines_added": 186,
+ "vendor_lines_removed": 12,
+ "sections_to_flash": [
+  ".isr_vector",
+  ".text",
+  ".ARM.extab",
+  ".ARM.exidx",
+  ".data",
+  ".ccmram"
+ ],
+ "bank1_only_end": 134471776,
+ "control_interrupt_reaches": {
+  "functions_followed": 57,
+  "in_bank2": []
+ },
+ "first_layout_reaches": 9,
+ "first_layout_g_ext_watchdog": 536874508,
+ "header_code_lines": 113,
+ "stock": {
+  "sha256": "425d8948c9fe13edf15ad32a4b2e6b736998e426fdb7873852fb405c01f51e85",
+  "flash": 287712,
+  "ccm": 30568,
+  "static_ram": 5216
+ },
+ "watchdog": {
+  "sha256": "534219285db76777c079830bc50fed0cb5a8a1e24234cb44c952c365565e6827",
+  "flash": 288600,
+  "ccm": 30840,
+  "static_ram": 5240
+ }
+}

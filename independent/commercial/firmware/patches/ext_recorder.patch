@@ -1,0 +1,198 @@
+--- a/fw/ext_recorder.h
++++ b/fw/ext_recorder.h
+@@ -0,0 +1,195 @@
++// Added to moteus by an independent study; not part of the vendor firmware.
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++#pragma once
++
++#include <algorithm>
++#include <cstdint>
++#include <cstring>
++
++#include "mbed.h"
++
++#include "fw/ccm.h"
++
++namespace moteus {
++
++/// (c) What the drive was doing around the first fault: 150 samples
++/// before and 50 from it on, at 2 kHz, 16 bytes each.  Two banks, so that
++/// recording goes on while a frozen one waits to be read.  They are in
++/// SRAM2, 16k which fw/stm32g474.ld leaves unused.
++class ExtRecorder {
++ public:
++  static constexpr int kSamples = 200;
++  static constexpr int kAfter = 50;
++  static constexpr float kRateHz = 2000.0f;
++
++  struct Sample {
++    uint16_t tick;
++    int16_t command_10mA;
++    int16_t q_10mA;
++    int16_t d_10mA;
++    uint16_t position;  // 1/65536 rev, wraps
++    int16_t velocity;   // 0.01 rev/s
++    int16_t bus_10mV;
++    uint8_t mode;
++    uint8_t fault;
++  };
++  static_assert(sizeof(Sample) == 16);
++
++  ExtRecorder() { std::memset(&bank_, 0, sizeof(bank_)); }
++
++  void Update(float rate_hz) { phase_step_ = kRateHz / rate_hz; }
++
++  /// After the control law.  'trigger' is nonzero while there is
++  /// something to record; a rising edge or a change starts a capture.
++  void ISR_Update(float command_A, float q_A, float d_A,
++                  float position, float velocity, float bus_V,
++                  int mode, int fault, int trigger) MOTEUS_CCM_ATTRIBUTE {
++    if (trigger != old_trigger_) {
++      old_trigger_ = trigger;
++      if (trigger) { ISR_Trigger(trigger); }
++    }
++
++    phase_ += phase_step_;
++    if (phase_ < 1.0f) { return; }
++    phase_ -= 1.0f;
++    ISR_Store(command_A, q_A, d_A, position, velocity, bus_V, mode, fault);
++  }
++
++  /// 0 if nothing is frozen, else sequence << 16 | samples << 8 | cause
++  /// of the oldest frozen bank.
++  uint32_t Status() const {
++    const Bank* const bank = Frozen();
++    return !bank ? 0 : (static_cast<uint32_t>(bank->sequence) << 16) |
++        (static_cast<uint32_t>(bank->filled) << 8) |
++        static_cast<uint32_t>(bank->cause & 0xff);
++  }
++
++  int missed() const { return missed_; }
++
++  /// Word 'word' of the sample 'index' places from the oldest.
++  uint32_t Read(uint32_t index, uint32_t word) const {
++    const Bank* const bank = Frozen();
++    index += word / 4;
++    if (!bank || index >= bank->filled) { return 0; }
++    uint32_t at = index + (bank->filled == kSamples ? bank->next : 0);
++    if (at >= kSamples) { at -= kSamples; }
++    uint32_t result;
++    std::memcpy(&result,
++                reinterpret_cast<const char*>(&bank->sample[at]) +
++                4 * (word % 4), 4);
++    return result;
++  }
++
++  /// Give a bank back.  Refused unless the caller names the record it has
++  /// read.
++  void Clear(uint32_t sequence) {
++    Bank* const bank = const_cast<Bank*>(Frozen());
++    if (!bank || bank->sequence != sequence) { return; }
++    __disable_irq();
++    const bool stuck = bank_[active_].cause && remaining_ == 0;
++    bank->cause = 0;
++    bank->filled = 0;
++    bank->next = 0;
++    if (stuck) { active_ = bank - &bank_[0]; }
++    __enable_irq();
++  }
++
++ private:
++  // At 2 kHz, so left in flash: CCM is nearly full.
++  __attribute__((noinline))
++  void ISR_Store(float command_A, float q_A, float d_A,
++                 float position, float velocity, float bus_V,
++                 int mode, int fault) {
++    tick_++;
++    if (bank_[active_].cause && remaining_ == 0) { return; }  // both full
++
++    Bank& bank = bank_[active_];
++    Sample& s = bank.sample[bank.next];
++    s.tick = tick_;
++    s.command_10mA = To16(command_A * 100.0f);
++    s.q_10mA = To16(q_A * 100.0f);
++    s.d_10mA = To16(d_A * 100.0f);
++    s.position = static_cast<uint16_t>(
++        static_cast<int32_t>(position * 65536.0f));
++    s.velocity = To16(velocity * 100.0f);
++    s.bus_10mV = To16(bus_V * 100.0f);
++    s.mode = mode;
++    s.fault = fault;
++
++    bank.next = bank.next == kSamples - 1 ? 0 : bank.next + 1;
++    if (bank.filled < kSamples) { bank.filled++; }
++
++    if (bank.cause && --remaining_ == 0 && !bank_[1 - active_].cause) {
++      active_ = 1 - active_;
++      bank_[active_].next = 0;
++      bank_[active_].filled = 0;
++    }
++  }
++
++  struct Bank {
++    Sample sample[kSamples];
++    uint16_t next;
++    uint16_t filled;
++    uint16_t sequence;
++    int16_t cause;
++  };
++
++  const Bank* Frozen() const {
++    const Bank* result = nullptr;
++    for (const Bank& bank : bank_) {
++      if (!bank.cause) { continue; }
++      if (&bank == &bank_[active_] && remaining_ != 0) { continue; }
++      if (!result || static_cast<int16_t>(
++              bank.sequence - result->sequence) < 0) {
++        result = &bank;
++      }
++    }
++    return result;
++  }
++
++  __attribute__((noinline))
++  void ISR_Trigger(int cause) {
++    Bank& bank = bank_[active_];
++    if (bank.cause) {
++      // Still recording what followed an earlier one, which is kept.
++      missed_++;
++      return;
++    }
++    sequence_++;
++    bank.sequence = sequence_;
++    bank.cause = cause;
++    remaining_ = kAfter;
++  }
++
++  __attribute__((always_inline))
++  static int16_t To16(float value) {
++    // The conversion saturates, and gives 0 for NaN.
++    return static_cast<int16_t>(
++        std::min<int32_t>(32767, std::max<int32_t>(
++            -32768, static_cast<int32_t>(value))));
++  }
++
++  float phase_step_ = 0.0f;
++  float phase_ = 0.0f;
++  int32_t old_trigger_ = 0;
++  int32_t remaining_ = 0;
++  int32_t missed_ = 0;
++  int32_t active_ = 0;
++  uint16_t tick_ = 0;
++  uint16_t sequence_ = 0;
++  Bank (&bank_)[2] = *reinterpret_cast<Bank (*)[2]>(0x20014000);
++};
++
++}

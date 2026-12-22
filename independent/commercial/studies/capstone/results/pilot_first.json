@@ -1,0 +1,63 @@
+{
+ "label": "our simulation; first try of the supervisor windows, margin 1.6 on development units 0-1, checked on selection units 0-2. Kept as a negative result",
+ "window": {
+  "pos_rad": [
+   0.0078,
+   0.0156,
+   0.0152
+  ],
+  "vel_rad_s": [
+   0.5407,
+   0.8768,
+   1.5948
+  ],
+  "over_rad_s": [
+   8.0994,
+   11.781,
+   10.4311
+  ]
+ },
+ "runs": 18,
+ "supervisor_trips": [
+  {
+   "unit": "sele1",
+   "motion": "hard",
+   "hz": 250,
+   "trip_why": "position",
+   "trip_joint": 0
+  },
+  {
+   "unit": "sele1",
+   "motion": "hard",
+   "hz": 500,
+   "trip_why": "position",
+   "trip_joint": 0
+  },
+  {
+   "unit": "sele1",
+   "motion": "hard",
+   "hz": 1000,
+   "trip_why": "position",
+   "trip_joint": 0
+  }
+ ],
+ "closest": {
+  "pos_rad": 1.0443819256410256,
+  "vel_rad_s": 0.8325610819308304,
+  "over_rad_s": 0.6250014322048547
+ },
+ "press_trips": [
+  {
+   "drive": "ideal",
+   "unit": "sele1",
+   "kit": "load cells",
+   "trip": "position"
+  },
+  {
+   "drive": "moteus",
+   "unit": "sele1",
+   "kit": "load cells",
+   "trip": "position"
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+Subject: [PATCH] A stop never waits for a clock
+
+A command with a time (register 0x1d1) was dropped in silence when the drive had no clock or the time was out of
+range. That included a stop. A stop now takes effect at once, whatever time it carries, and a bad timed command
+gives the same fault as a bad plain one. Two clock frames close together can no longer set an absurd clock rate.
+
+Needs image 0005.
+
+For moteus dfd74db (Apache-2.0). This change is offered under the same licence.
+Written by an independent study, not by the maker. Never run on hardware.
+---
+--- a/fw/bldc_servo.cc
++++ b/fw/bldc_servo.cc
+@@ -281,6 +281,10 @@
+   /// Like Command, but it takes effect in the control step nearest to
+   /// 'host_us' on the shared clock.
+   void CommandAt(const CommandData& data, int32_t host_us) {
++    if (data.mode == kStopped) {
++      Command(data);
++      return;
++    }
+     uint32_t due = 0;
+     if (data.mode == kFault ||
+         data.mode == kEnabling ||
+@@ -293,7 +297,14 @@
+     ext_sync_.Cancel();
+     CommandData* const waiting = waiting_data_;
+     *waiting = data;
+-    if (PrepareCommand(waiting) != errc::kSuccess) { return; }
++    const errc err = PrepareCommand(waiting);
++    if (err != errc::kSuccess) {
++      volatile auto* mode_volatile = &status_.mode;
++      volatile auto* fault_volatile = &status_.fault;
++      *fault_volatile = err;
++      *mode_volatile = kFault;
++      return;
++    }
+     ext_sync_.Wait(due);
+   }
+ 
+--- a/fw/ext_sync.h
++++ b/fw/ext_sync.h
+@@ -91,8 +91,16 @@
+       syncs_ = 1;
+       return;
+     }
++    // Too close together: the jitter of an arrival would look like a rate.
++    if (elapsed_us < 500.0f) { return; }
+     // The second frame gives the first idea of the rate.
+     rate_ += (syncs_ == 1 ? 1.0f : kGainRate) * error_us / elapsed_us;
++    // No pair of sound oscillators differs by 5 %.
++    if (!(std::abs(rate_) < 0.05f)) {
++      rate_ = 0.0f;
++      syncs_ = 0;
++      return;
++    }
+     const float correction = kGainOffset * error_us;
+     // host_us - error_us is what the model said it would be.
+     ref_host_us_ = host_us;

@@ -1,0 +1,664 @@
+{
+ "command": "python3 -B studies/patchreview/check.py",
+ "board": "n1",
+ "pwm_hz": 30000,
+ "label": "vendor code with our patches, executed on an emulator; motor and load are our simulation",
+ "programs": {
+  "as shipped": "ce308ee423e148c13f4c0bfe6859931ff076da2f1af95197dbd7fd6922895ba4",
+  "with fixes": "d50e5a8298c7951b7157049b8b668d3565ddf24ff0bfd953054098e2bc267526",
+  "first": "598f8c7b08ebe6fb36e48ce6c9f61027748d06ba6c6620791e3f3ae8290d1c13",
+  "health only": "50163e2eda6cf73dec6d72de1692c5b13f889535c7b2b6c267bd0379c032ec7a",
+  "oversample": "0eddbb237b6611904d0b65ef3755433f74feb62dc0ba69afb37554da09e11c73",
+  "motor and check": "0d6d0a9672d15baa6e9fb0bf0afc0ee2177dde3a3e817235206311168326f7e4",
+  "stock": "319d833c90379d8bbc7d20aa81107fbddb1bddb538470881469ebb0e3d4e6c02",
+  "seventeen groups": "fc55c407099d882d0646c7eeed35808eebf71defd800a971720cb5300bf30912"
+ },
+ "as shipped": {
+  "groups": [
+   {
+    "case": "settings groups",
+    "count": 16,
+    "names": [
+     "uuid",
+     "clock",
+     "aux1",
+     "aux2",
+     "motor_position",
+     "motor",
+     "drv8323_conf",
+     "servo",
+     "servopos",
+     "ext_torque",
+     "ext_reflex",
+     "ext_supervisor",
+     "ext_deadtime",
+     "ext_wire",
+     "id",
+     "can"
+    ],
+    "conf_size": "3115 OK"
+   }
+  ],
+  "stop": [
+   {
+    "case": "stop wire, no change",
+    "at": "before",
+    "mode": 10,
+    "fault": 0,
+    "gates_on": true,
+    "health_changes_in_20ms": 600,
+    "stop_pin_mode": 0
+   },
+   {
+    "case": "stop wire, no change",
+    "at": "100 ms after the stop wire opened",
+    "mode": 1,
+    "fault": 66,
+    "gates_on": false,
+    "health_changes_in_20ms": 0,
+    "stop_pin_mode": 0
+   }
+  ],
+  "stopset": [
+   {
+    "case": "stop wire after a setting change",
+    "at": "before",
+    "mode": 10,
+    "fault": 0,
+    "gates_on": true,
+    "health_changes_in_20ms": 0,
+    "stop_pin_mode": 3
+   },
+   {
+    "case": "stop wire after a setting change",
+    "at": "100 ms after the stop wire opened",
+    "mode": 10,
+    "fault": 0,
+    "gates_on": true,
+    "health_changes_in_20ms": 0,
+    "stop_pin_mode": 3
+   }
+  ],
+  "lease": [
+   {
+    "case": "permission runs out under load",
+    "at": "holding",
+    "mode": 10,
+    "fault": 0,
+    "gates_on": true,
+    "health_changes_in_20ms": 600,
+    "peak_phase_A": 3.330426
+   },
+   {
+    "case": "permission runs out under load",
+    "at": "50 ms after the last permission",
+    "mode": 10,
+    "fault": 0,
+    "gates_on": true,
+    "health_changes_in_20ms": 600,
+    "moved_rev": 0.127459
+   },
+   {
+    "case": "permission runs out under load",
+    "at": "30 ms after permission came back, no stop sent",
+    "mode": 10,
+    "fault": 0,
+    "gates_on": true,
+    "health_changes_in_20ms": 600,
+    "peak_phase_A": 26.784323
+   }
+  ],
+  "trip": [
+   {
+    "case": "reflex trips under load",
+    "at": "50 ms later",
+    "mode": 10,
+    "fault": 0,
+    "gates_on": true,
+    "health_changes_in_20ms": 600,
+    "moved_rev": 0.285778
+   }
+  ],
+  "timed": [
+   {
+    "case": "stop with a time, no clock",
+    "at": "before",
+    "mode": 10,
+    "fault": 0,
+    "gates_on": true,
+    "health_changes_in_20ms": 600
+   },
+   {
+    "case": "stop with a time, no clock",
+    "at": "after 20 such stops in 100 ms",
+    "mode": 10,
+    "fault": 0,
+    "gates_on": true,
+    "health_changes_in_20ms": 600
+   },
+   {
+    "case": "stop with a time, no clock",
+    "at": "after one plain stop",
+    "mode": 0,
+    "fault": 0,
+    "gates_on": false,
+    "health_changes_in_20ms": 0
+   }
+  ],
+  "save 20": [
+   {
+    "case": "save with a permission of 20 ms",
+    "at": "after",
+    "mode": 10,
+    "fault": 0,
+    "gates_on": true,
+    "health_changes_in_20ms": 600,
+    "moved_rev": 0.881039,
+    "longest_unread_frame_ms": 126.001729
+   }
+  ],
+  "save 150": [
+   {
+    "case": "save with a permission of 150 ms",
+    "at": "after",
+    "mode": 10,
+    "fault": 0,
+    "gates_on": true,
+    "health_changes_in_20ms": 600,
+    "moved_rev": 2e-06,
+    "longest_unread_frame_ms": 127.002182
+   }
+  ]
+ },
+ "with fixes": {
+  "groups": [
+   {
+    "case": "settings groups",
+    "count": 15,
+    "names": [
+     "uuid",
+     "clock",
+     "aux1",
+     "aux2",
+     "motor_position",
+     "motor",
+     "drv8323_conf",
+     "servo",
+     "servopos",
+     "ext_torque",
+     "ext_reflex",
+     "ext_deadtime",
+     "ext_wire",
+     "id",
+     "can"
+    ],
+    "conf_size": "3048 OK"
+   }
+  ],
+  "stop": [
+   {
+    "case": "stop wire, no change",
+    "at": "before",
+    "mode": 10,
+    "fault": 0,
+    "gates_on": true,
+    "health_changes_in_20ms": 600,
+    "stop_pin_mode": 0
+   },
+   {
+    "case": "stop wire, no change",
+    "at": "100 ms after the stop wire opened",
+    "mode": 1,
+    "fault": 66,
+    "gates_on": false,
+    "health_changes_in_20ms": 0,
+    "stop_pin_mode": 0
+   }
+  ],
+  "stopset": [
+   {
+    "case": "stop wire after a setting change",
+    "at": "before",
+    "mode": 10,
+    "fault": 0,
+    "gates_on": true,
+    "health_changes_in_20ms": 600,
+    "stop_pin_mode": 0
+   },
+   {
+    "case": "stop wire after a setting change",
+    "at": "100 ms after the stop wire opened",
+    "mode": 1,
+    "fault": 66,
+    "gates_on": false,
+    "health_changes_in_20ms": 0,
+    "stop_pin_mode": 0
+   }
+  ],
+  "lease": [
+   {
+    "case": "permission runs out under load",
+    "at": "holding",
+    "mode": 10,
+    "fault": 0,
+    "gates_on": true,
+    "health_changes_in_20ms": 600,
+    "peak_phase_A": 3.329387
+   },
+   {
+    "case": "permission runs out under load",
+    "at": "50 ms after the last permission",
+    "mode": 1,
+    "fault": 67,
+    "gates_on": false,
+    "health_changes_in_20ms": 0,
+    "moved_rev": 0.144359
+   },
+   {
+    "case": "permission runs out under load",
+    "at": "30 ms after permission came back, no stop sent",
+    "mode": 1,
+    "fault": 67,
+    "gates_on": false,
+    "health_changes_in_20ms": 0,
+    "peak_phase_A": 0.0
+   }
+  ],
+  "trip": [
+   {
+    "case": "reflex trips under load",
+    "at": "50 ms later",
+    "mode": 1,
+    "fault": 67,
+    "gates_on": false,
+    "health_changes_in_20ms": 0,
+    "moved_rev": 0.331002
+   }
+  ],
+  "timed": [
+   {
+    "case": "stop with a time, no clock",
+    "at": "before",
+    "mode": 10,
+    "fault": 0,
+    "gates_on": true,
+    "health_changes_in_20ms": 600
+   },
+   {
+    "case": "stop with a time, no clock",
+    "at": "after 20 such stops in 100 ms",
+    "mode": 0,
+    "fault": 0,
+    "gates_on": false,
+    "health_changes_in_20ms": 0
+   },
+   {
+    "case": "stop with a time, no clock",
+    "at": "after one plain stop",
+    "mode": 0,
+    "fault": 0,
+    "gates_on": false,
+    "health_changes_in_20ms": 0
+   }
+  ],
+  "save 20": [
+   {
+    "case": "save with a permission of 20 ms",
+    "at": "after",
+    "mode": 1,
+    "fault": 67,
+    "gates_on": false,
+    "health_changes_in_20ms": 0,
+    "moved_rev": 2.304073,
+    "longest_unread_frame_ms": 99.001782
+   }
+  ],
+  "save 150": [
+   {
+    "case": "save with a permission of 150 ms",
+    "at": "after",
+    "mode": 10,
+    "fault": 0,
+    "gates_on": true,
+    "health_changes_in_20ms": 600,
+    "moved_rev": -1.3e-05,
+    "longest_unread_frame_ms": 119.001871
+   }
+  ]
+ },
+ "first": {
+  "groups": [
+   {
+    "case": "settings groups",
+    "count": 12,
+    "names": [
+     "uuid",
+     "clock",
+     "aux1",
+     "aux2",
+     "motor_position",
+     "motor",
+     "drv8323_conf",
+     "servo",
+     "servopos",
+     "ext_wire",
+     "id",
+     "can"
+    ],
+    "conf_size": "2867 OK"
+   }
+  ],
+  "stop": [
+   {
+    "case": "stop wire, no change",
+    "at": "before",
+    "mode": 10,
+    "fault": 0,
+    "gates_on": true,
+    "health_changes_in_20ms": 600,
+    "stop_pin_mode": 0
+   },
+   {
+    "case": "stop wire, no change",
+    "at": "100 ms after the stop wire opened",
+    "mode": 1,
+    "fault": 66,
+    "gates_on": false,
+    "health_changes_in_20ms": 0,
+    "stop_pin_mode": 0
+   }
+  ],
+  "stopset": [
+   {
+    "case": "stop wire after a setting change",
+    "at": "before",
+    "mode": 10,
+    "fault": 0,
+    "gates_on": true,
+    "health_changes_in_20ms": 600,
+    "stop_pin_mode": 0
+   },
+   {
+    "case": "stop wire after a setting change",
+    "at": "100 ms after the stop wire opened",
+    "mode": 1,
+    "fault": 66,
+    "gates_on": false,
+    "health_changes_in_20ms": 0,
+    "stop_pin_mode": 0
+   }
+  ]
+ },
+ "motor and check": {
+  "groups": [
+   {
+    "case": "settings groups",
+    "count": 16,
+    "names": [
+     "uuid",
+     "clock",
+     "aux1",
+     "aux2",
+     "motor_position",
+     "motor",
+     "drv8323_conf",
+     "servo",
+     "ext_current",
+     "servopos",
+     "ext_torque",
+     "ext_reflex",
+     "ext_deadtime",
+     "ext_wire",
+     "id",
+     "can"
+    ],
+    "conf_size": "3073 OK"
+   }
+  ],
+  "stop": [
+   {
+    "case": "stop wire, no change",
+    "at": "before",
+    "mode": 10,
+    "fault": 0,
+    "gates_on": true,
+    "health_changes_in_20ms": 600,
+    "stop_pin_mode": 0
+   },
+   {
+    "case": "stop wire, no change",
+    "at": "100 ms after the stop wire opened",
+    "mode": 1,
+    "fault": 66,
+    "gates_on": false,
+    "health_changes_in_20ms": 0,
+    "stop_pin_mode": 0
+   }
+  ],
+  "lease": [
+   {
+    "case": "permission runs out under load",
+    "at": "holding",
+    "mode": 10,
+    "fault": 0,
+    "gates_on": true,
+    "health_changes_in_20ms": 600,
+    "peak_phase_A": 3.318376
+   },
+   {
+    "case": "permission runs out under load",
+    "at": "50 ms after the last permission",
+    "mode": 1,
+    "fault": 67,
+    "gates_on": false,
+    "health_changes_in_20ms": 0,
+    "moved_rev": 0.144466
+   },
+   {
+    "case": "permission runs out under load",
+    "at": "30 ms after permission came back, no stop sent",
+    "mode": 1,
+    "fault": 67,
+    "gates_on": false,
+    "health_changes_in_20ms": 0,
+    "peak_phase_A": 0.0
+   }
+  ],
+  "trip": [
+   {
+    "case": "reflex trips under load",
+    "at": "50 ms later",
+    "mode": 1,
+    "fault": 67,
+    "gates_on": false,
+    "health_changes_in_20ms": 0,
+    "moved_rev": 0.331483
+   }
+  ]
+ },
+ "seventeen groups": {
+  "groups": [
+   {
+    "error": "Error: \"firmware assertion failed: \\\"(iter - begin()) < static_cast<std::ptrdiff_t>(max_size_)\\\" at external/com_github_mjbots_mjlib/mjlib/micro/pool_map.h:82   _ZN5mjlib4base16assertion_failedEPKcS2_i+0x0   main+0x544\""
+   }
+  ]
+ },
+ "settings": [
+  {
+   "old": "stock",
+   "new": "first",
+   "case": "settings after new firmware",
+   "flash_bytes": 2848,
+   "settings": [
+    {
+     "key": "servo.max_current_A",
+     "saved": "5",
+     "after": "5"
+    },
+    {
+     "key": "servo.max_velocity",
+     "saved": "2",
+     "after": "2"
+    },
+    {
+     "key": "servopos.position_max",
+     "saved": "0.25",
+     "after": "0.25"
+    }
+   ]
+  },
+  {
+   "old": "first",
+   "new": "stock",
+   "case": "settings after new firmware",
+   "flash_bytes": 2872,
+   "settings": [
+    {
+     "key": "servo.max_current_A",
+     "saved": "5",
+     "after": "5"
+    },
+    {
+     "key": "servo.max_velocity",
+     "saved": "2",
+     "after": "2"
+    },
+    {
+     "key": "servopos.position_max",
+     "saved": "0.25",
+     "after": "0.25"
+    }
+   ]
+  },
+  {
+   "old": "stock",
+   "new": "oversample",
+   "case": "settings after new firmware",
+   "flash_bytes": 2848,
+   "settings": [
+    {
+     "key": "servo.max_current_A",
+     "saved": "5",
+     "after": "100"
+    },
+    {
+     "key": "servo.max_velocity",
+     "saved": "2",
+     "after": "500"
+    },
+    {
+     "key": "servopos.position_max",
+     "saved": "0.25",
+     "after": "0.25"
+    }
+   ]
+  },
+  {
+   "old": "oversample",
+   "new": "stock",
+   "case": "settings after new firmware",
+   "flash_bytes": 2848,
+   "settings": [
+    {
+     "key": "servo.max_current_A",
+     "saved": "5",
+     "after": "100"
+    },
+    {
+     "key": "servo.max_velocity",
+     "saved": "2",
+     "after": "500"
+    },
+    {
+     "key": "servopos.position_max",
+     "saved": "0.25",
+     "after": "0.25"
+    }
+   ]
+  },
+  {
+   "old": "health only",
+   "new": "first",
+   "case": "settings after new firmware",
+   "flash_bytes": 2864,
+   "settings": [
+    {
+     "key": "ext_wire.health_pin",
+     "saved": "14",
+     "after": "0"
+    }
+   ]
+  },
+  {
+   "old": "first",
+   "new": "with fixes",
+   "case": "settings after new firmware",
+   "flash_bytes": 2872,
+   "settings": [
+    {
+     "key": "servo.max_current_A",
+     "saved": "5",
+     "after": "5"
+    },
+    {
+     "key": "servo.max_velocity",
+     "saved": "2",
+     "after": "2"
+    },
+    {
+     "key": "servopos.position_max",
+     "saved": "0.25",
+     "after": "0.25"
+    },
+    {
+     "key": "ext_wire.health_pin",
+     "saved": "14",
+     "after": "14"
+    },
+    {
+     "key": "ext_wire.stop_pin",
+     "saved": "13",
+     "after": "13"
+    }
+   ]
+  },
+  {
+   "old": "as shipped",
+   "new": "with fixes",
+   "case": "settings after new firmware",
+   "flash_bytes": 3120,
+   "settings": [
+    {
+     "key": "servo.max_current_A",
+     "saved": "5",
+     "after": "5"
+    },
+    {
+     "key": "servo.max_velocity",
+     "saved": "2",
+     "after": "2"
+    },
+    {
+     "key": "servopos.position_max",
+     "saved": "0.25",
+     "after": "0.25"
+    },
+    {
+     "key": "ext_wire.health_pin",
+     "saved": "14",
+     "after": "14"
+    },
+    {
+     "key": "ext_wire.stop_pin",
+     "saved": "13",
+     "after": "13"
+    },
+    {
+     "key": "ext_reflex.require_lease",
+     "saved": "1",
+     "after": "1"
+    }
+   ]
+  }
+ ]
+}

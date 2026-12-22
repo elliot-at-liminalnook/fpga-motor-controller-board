@@ -1,0 +1,4 @@
+A force reading on an aux2 analog pin, or a speed, over a limit cuts the current in the same
+control step, optionally with a short push back. With require_lease the drive makes no current
+unless the host has renewed a permission in the last few milliseconds. Off until configured
+(ext_reflex.*). Registers 0x180 to 0x182.

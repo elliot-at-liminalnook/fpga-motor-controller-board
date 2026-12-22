@@ -1,0 +1,77 @@
+{
+ "command": "python3 -B studies/watchdog/study.py vesc",
+ "data": {
+  "chip 17000": {
+   "runs": 2000,
+   "min_ms": 23.183,
+   "median_ms": 28.316,
+   "max_ms": 33.175
+  },
+  "foc 17000": {
+   "runs": 2000,
+   "min_ms": 33.06,
+   "median_ms": 37.947,
+   "max_ms": 43.038
+  },
+  "can 17000": {
+   "runs": 2000,
+   "min_ms": 29.479,
+   "median_ms": 34.345,
+   "max_ms": 39.356
+  },
+  "flash 17000": {
+   "runs": 20,
+   "min_ms": 60235.804,
+   "median_ms": 60240.738,
+   "max_ms": 60250.196
+  },
+  "chip 32000": {
+   "runs": 2000,
+   "min_ms": 7.644,
+   "median_ms": 12.654,
+   "max_ms": 17.617
+  },
+  "foc 32000": {
+   "runs": 2000,
+   "min_ms": 17.618,
+   "median_ms": 22.543,
+   "max_ms": 27.596
+  },
+  "can 32000": {
+   "runs": 2000,
+   "min_ms": 13.925,
+   "median_ms": 18.982,
+   "max_ms": 23.921
+  },
+  "flash 32000": {
+   "runs": 20,
+   "min_ms": 32001.119,
+   "median_ms": 32004.847,
+   "max_ms": 32007.792
+  },
+  "chip 47000": {
+   "runs": 2000,
+   "min_ms": 2.012,
+   "median_ms": 7.138,
+   "max_ms": 11.998
+  },
+  "foc 47000": {
+   "runs": 2000,
+   "min_ms": 11.969,
+   "median_ms": 16.864,
+   "max_ms": 21.942
+  },
+  "can 47000": {
+   "runs": 2000,
+   "min_ms": 8.3,
+   "median_ms": 13.257,
+   "max_ms": 18.25
+  },
+  "flash 47000": {
+   "runs": 20,
+   "min_ms": 21787.524,
+   "median_ms": 21789.929,
+   "max_ms": 21792.654
+  }
+ }
+}

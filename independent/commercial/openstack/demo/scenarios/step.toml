@@ -1,0 +1,31 @@
+schema = 1
+about = "Normal motion: the left leg lifts and returns. On the full robot the right leg and both arms move too."
+robot = "../robots/knee1"
+script = "../scripts/move.py"
+duration_s = 1.2
+control_hz = 500
+
+[args.moves]
+left_knee = [[0.10, 0.45, 0.8], [0.60, 0.45, 0.0]]
+left_hip_pitch = [[0.10, 0.45, -0.4], [0.60, 0.45, 0.0]]
+left_ankle_pitch = [[0.10, 0.45, -0.3], [0.60, 0.45, 0.0]]
+right_hip_pitch = [[0.10, 0.45, 0.2], [0.60, 0.45, 0.0]]
+left_sh_pitch = [[0.10, 0.45, 0.2], [0.60, 0.45, 0.0]]
+right_sh_pitch = [[0.10, 0.45, -0.2], [0.60, 0.45, 0.0]]
+right_elbow = [[0.10, 0.45, -0.2], [0.60, 0.45, 0.0]]
+
+[[check]]
+name = "knee follows"
+signal = "truth/left_knee/q_rad"
+minus = "seen/left_knee/ask_rad"
+measure = "rms"
+from_s = 0.1
+limit = 0.01
+why = "design: 0.6 degrees. Half the gear play (2.9 mrad), friction held by the drive (0.6 N.m / 516 N.m/rad = 1.2 mrad) and one 2 ms cycle at the mean speed of 1.8 rad/s (3.6 mrad) add to 7.7 mrad"
+[[check]]
+name = "no fault"
+signal = "seen/left_knee/fault"
+measure = "max_abs"
+from_s = 0.02
+limit = 0
+why = "design. The first answers are given 0.02 s to arrive"

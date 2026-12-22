@@ -1,0 +1,2 @@
+A measured table of torque against current in place of the logarithm model, and friction added
+to the torque command. Off until configured (ext_torque.*).

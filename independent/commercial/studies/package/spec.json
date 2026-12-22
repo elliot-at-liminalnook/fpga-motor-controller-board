@@ -1,0 +1,286 @@
+{
+ "cells": 9,
+ "full_V": 37.8,
+ "empty_V": 24.794999999999998,
+ "joints": {
+  "heavy": {
+   "motor": "M8325s",
+   "board": "x1",
+   "cooling": "fan_12v",
+   "pwm": 20000,
+   "ratio": 14.0,
+   "brake_nm": 37.8,
+   "top": 12.0,
+   "i_max": 60.0
+  },
+  "arm": {
+   "motor": "be8108",
+   "board": "n1",
+   "cooling": "fan_5v",
+   "pwm": 20000,
+   "ratio": 14.0,
+   "brake_nm": 7.0,
+   "top": 5.0,
+   "i_max": 20.0
+  },
+  "finger": {
+   "motor": "project finger",
+   "board": "c1",
+   "cooling": "none",
+   "pwm": 30000,
+   "ratio": 13.0,
+   "brake_nm": 0.0,
+   "top": 2.0,
+   "i_max": 5.0
+  }
+ },
+ "hardware": [
+  [
+   "Battery",
+   "9 lithium cells in series: 37.8 V full, 24.8 V at the sagging end",
+   "sweep.json. The best margin at every reading of friction at rest"
+  ],
+  [
+   "Heavy joint",
+   "moteus x1 + 12 V fan, ODrive M8325s, 14:1",
+   "passes.csv"
+  ],
+  [
+   "Arm joint",
+   "moteus n1 + 5 V fan, mjbots be8108, 14:1",
+   "passes.csv"
+  ],
+  [
+   "Arm shoulder holding about 1 kg out in front",
+   "as the heavy joint: moteus x1, M8325s. The be8108 is too weak there",
+   "topics/PACKAGE.md; topics/FALSESTOP.md; topics/ROBOTPACK.md"
+  ],
+  [
+   "Finger",
+   "moteus c1 fits at 13:1 with the example motor. Open: the showdown study decides",
+   "passes.csv"
+  ],
+  [
+   "Clamp",
+   "1.0 ohm, 40.8 V on, 39.8 V off, on the stop card of each branch, switched by its own comparator. Peak 1.8 kW, up to 49 J in one hard stop",
+   "supply.json"
+  ],
+  [
+   "Backup diodes",
+   "8 SMCJ40A at each x1 and n1",
+   "supply.json; Vishay 88394 p.2"
+  ],
+  [
+   "Brake",
+   "37.8 N.m heavy, 7.0 N.m arm, closed 20 ms after the order. ESTIMATES",
+   "studies/faults/limits.py:14"
+  ],
+  [
+   "Stop order",
+   "brake, then reset the drives, then cut the supply 3 ms later",
+   "topics/RESETSTOP.md; PROTECTION.md"
+  ]
+ ],
+ "settings": [
+  {
+   "setting": "servo.pwm_rate_hz",
+   "heavy": 20000,
+   "arm": 20000,
+   "finger": 30000,
+   "runs_used_heavy": 20000,
+   "runs_used_arm": 20000,
+   "reason": "x1: up from 15 kHz. Lifts its power limit by a third, so the bad day keeps 34% instead of 0.5%, for a little more drive heat",
+   "source": "vendor/moteus/fw/bldc_servo_structs.h:505-511; limit scales with rate: bldc_servo.cc:1031-1046"
+  },
+  {
+   "setting": "servo.pid_dq_hz",
+   "heavy": 600.0,
+   "arm": 600.0,
+   "finger": 1000.0,
+   "runs_used_heavy": 600.0,
+   "runs_used_arm": 600.0,
+   "reason": "current loop speed. The maker's tool allows control rate / 30",
+   "source": "adapters/moteus/adapter.cc:162 cites moteus_tool.py:2459-2478"
+  },
+  {
+   "setting": "servo.max_current_A",
+   "heavy": 60.0,
+   "arm": 20.0,
+   "finger": 5.0,
+   "runs_used_heavy": 60.0,
+   "runs_used_arm": 20.0,
+   "reason": "just above the bad-day burst",
+   "source": "vendor/moteus/fw/bldc_servo_structs.h:673"
+  },
+  {
+   "setting": "servo.max_velocity",
+   "heavy": 40.1,
+   "arm": 16.7,
+   "finger": 6.2,
+   "runs_used_heavy": 40.1,
+   "runs_used_arm": 16.7,
+   "reason": "1.5 x joint top speed, motor turns/s",
+   "source": "vendor/moteus/fw/bldc_servo_structs.h:691"
+  },
+  {
+   "setting": "servo.max_voltage",
+   "heavy": 47.8,
+   "arm": 47.8,
+   "finger": "its own supply + 10",
+   "runs_used_heavy": 46.0,
+   "runs_used_arm": 46.0,
+   "reason": "full battery + 10 V (own supply + 10 V for a finger drive). At 46, which the stored runs used, the drive burns energy from 43 V and can hide a cut supply wire from the 45.8 V guard check. PACKAGE.md, Why 47.8 V",
+   "source": "vendor/moteus/fw/bldc_servo_structs.h:518-526, 658; docs/reference/configuration.md:172"
+  },
+  {
+   "setting": "servo.max_regen_power_W",
+   "heavy": "NaN",
+   "arm": "NaN",
+   "finger": "NaN",
+   "runs_used_heavy": "NaN",
+   "runs_used_arm": "NaN",
+   "reason": "as delivered. A limit takes braking torque away just when it is needed",
+   "source": "vendor/moteus/fw/bldc_servo_structs.h:669"
+  },
+  {
+   "setting": "servo.default_timeout_s",
+   "heavy": 0.05,
+   "arm": 0.05,
+   "finger": 0.05,
+   "runs_used_heavy": 0.05,
+   "runs_used_arm": 0.05,
+   "reason": "command lost for 50 ms: act. 20 ms stopped healthy arms when the computer paused (CAPSTONE)",
+   "source": "vendor/moteus/fw/bldc_servo_structs.h:644"
+  },
+  {
+   "setting": "servo.timeout_mode",
+   "heavy": 10,
+   "arm": 10,
+   "finger": 10,
+   "runs_used_heavy": 10,
+   "runs_used_arm": 10,
+   "reason": "then slow down and hold position. 0 drops a loaded limb, 15 lets it sink",
+   "source": "vendor/moteus/fw/bldc_servo_structs.h:654; docs/reference/configuration.md:361-375"
+  },
+  {
+   "setting": "servo.default_accel_limit",
+   "heavy": 223,
+   "arm": 223,
+   "finger": 207,
+   "runs_used_heavy": 223,
+   "runs_used_arm": 223,
+   "reason": "how hard the drive slows down by itself after lost commands: 100 rad/s2 at the joint. The delivered 50 gives only 22 and lets a leg run on 50 degrees. Commands that carry their own path must switch it off",
+   "source": "vendor/moteus/fw/bldc_servo_structs.h:624; docs/reference/configuration.md:361-375"
+  },
+  {
+   "setting": "servo.timeout_max_torque_Nm",
+   "heavy": 5.0,
+   "arm": 5.0,
+   "finger": 5.0,
+   "runs_used_heavy": 5.0,
+   "runs_used_arm": 5.0,
+   "reason": "as delivered. Applies to mode 12 only; not used",
+   "source": "vendor/moteus/fw/bldc_servo_structs.h:645"
+  },
+  {
+   "setting": "servo.cooldown_cycles",
+   "heavy": 64,
+   "arm": 64,
+   "finger": 64,
+   "runs_used_heavy": 64,
+   "runs_used_arm": 64,
+   "reason": "after a fault of its own the drive lets go at once. As delivered it keeps driving for 192 control periods, 9.6 ms at 20 kHz",
+   "source": "vendor/moteus/fw/bldc_servo_structs.h:694-695; bldc_servo_control.h:1565-1574"
+  },
+  {
+   "setting": "servo.fet_junction_hot_start",
+   "heavy": 1,
+   "arm": 1,
+   "finger": 1,
+   "runs_used_heavy": 0,
+   "runs_used_arm": 0,
+   "reason": "as delivered. After power-up or a reset the drive assumes hot transistors and gives less current for a while. The maker calls 0 safe only if a drive is never restarted hot, and our stop resets drives",
+   "source": "vendor/moteus/fw/bldc_servo_structs.h:561-564; docs/reference/configuration.md:240-248"
+  },
+  {
+   "setting": "drv8323_conf.vds_lvl_mv",
+   "heavy": "measure first, factory 700",
+   "arm": "measure first, factory 700",
+   "finger": "measure first, factory 940",
+   "runs_used_heavy": "not modelled",
+   "runs_used_arm": "not modelled",
+   "reason": "short-circuit trip of the driver chip. Leave it as delivered until you have measured your own board. We first said 200, 200 and 260 and WITHDREW that: at 200 an x1 trips at 81-208 A and an n1 at 48-116 A, and healthy simulated machines passed the low end (x1 173 of 200, n1 200 of 200)",
+   "source": "vendor/moteus/fw/drv8323.h:301-309; topics/CURRENTCHECK.md; topics/RESETSTOP.md"
+  },
+  {
+   "setting": "servo.pid_position.kp",
+   "heavy": 12.823,
+   "arm": 3.206,
+   "finger": "not set",
+   "runs_used_heavy": 12.823,
+   "runs_used_arm": 3.206,
+   "reason": "400 N.m/rad at the joint. Used for the hold after lost commands",
+   "source": "vendor/moteus/fw/bldc_servo_structs.h:599, 711-715"
+  },
+  {
+   "setting": "servo.pid_position.kd",
+   "heavy": 0.4787,
+   "arm": 0.1158,
+   "finger": "not set",
+   "runs_used_heavy": 0.4787,
+   "runs_used_arm": 0.1158,
+   "reason": "damping ratio 0.7",
+   "source": "vendor/moteus/fw/bldc_servo_structs.h:711-715"
+  },
+  {
+   "setting": "servo.pid_position.ki",
+   "heavy": 0,
+   "arm": 0,
+   "finger": "not set",
+   "runs_used_heavy": 0,
+   "runs_used_arm": 0,
+   "reason": "no slow build-up of torque against a stop",
+   "source": "vendor/moteus/fw/bldc_servo_structs.h:711-715"
+  },
+  {
+   "setting": "servo.fault_position_error",
+   "heavy": 0.5,
+   "arm": 0.2,
+   "finger": "not set",
+   "runs_used_heavy": 0.5,
+   "runs_used_arm": 0.2,
+   "reason": "motor turns. Twice the smallest value that never stopped a healthy joint",
+   "source": "vendor/moteus/fw/bldc_servo_structs.h:574"
+  },
+  {
+   "setting": "servo.fault_velocity_error",
+   "heavy": 14.0,
+   "arm": 6.0,
+   "finger": "not set",
+   "runs_used_heavy": 14.0,
+   "runs_used_arm": 6.0,
+   "reason": "motor turns/s. Same",
+   "source": "vendor/moteus/fw/bldc_servo_structs.h:575"
+  },
+  {
+   "setting": "servo.enable_motor_temperature",
+   "heavy": 1,
+   "arm": 1,
+   "finger": "not set",
+   "runs_used_heavy": 1,
+   "runs_used_arm": 1,
+   "reason": "winding sensor. The motor, not the drive, limits a long hold",
+   "source": "vendor/moteus/fw/bldc_servo_structs.h:569-572"
+  },
+  {
+   "setting": "servo.motor_fault_temperature",
+   "heavy": 110,
+   "arm": 110,
+   "finger": "not set",
+   "runs_used_heavy": 110,
+   "runs_used_arm": 110,
+   "reason": "our winding limit; starts cutting 20 C earlier",
+   "source": "vendor/moteus/fw/bldc_servo_structs.h:572"
+  }
+ ]
+}

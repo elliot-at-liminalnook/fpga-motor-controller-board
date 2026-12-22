@@ -1,0 +1,362 @@
+Subject: [PATCH 4/8] Keep 700 ms around a fault, at 1 kHz
+
+Ten values at 1 kHz, 300 samples before and 400 after a fault, a reflex or a request from the
+host, in the 16 kB of memory which the linker script leaves unused. One record: later events are
+only counted until the host gives the record back. Registers 0x190 to 0x194 and 0x1a0 to 0x1bf.
+Always recording; it changes nothing the drive does.
+
+For moteus dfd74db (Apache-2.0). This change is offered under the same licence.
+Written by an independent study, not by the maker. Never run on hardware.
+---
+--- a/fw/BUILD
++++ b/fw/BUILD
+@@ -115,6 +115,7 @@
+     "drv8323.h",
+     "drv8323.cc",
+     "error.cc",
++    "ext_recorder.h",
+     "ext_reflex.h",
+     "ext_watchdog.h",
+     "fxl6408.h",
+--- a/fw/bldc_servo.cc
++++ b/fw/bldc_servo.cc
+@@ -27,6 +27,7 @@
+ #include "mjlib/base/windowed_average.h"
+ 
+ #include "fw/ext_reflex.h"
++#include "fw/ext_recorder.h"
+ 
+ #include "fw/bldc_servo_control.h"
+ #include "fw/bldc_servo_position.h"
+@@ -262,6 +263,7 @@
+ 
+   uint32_t ext_control_steps() const { return ext_control_steps_; }
+   ExtReflex* ext_reflex() { return &ext_reflex_; }
++  ExtRecorder* ext_recorder() { return &ext_recorder_; }
+ 
+   const Status& status() const { return status_; }
+   const Config& config() const { return config_; }
+@@ -346,6 +348,7 @@
+     UpdateDerivedMotorConstants();
+     UpdateFieldWeakeningIdChar();
+     ext_reflex_.Update(rate_config_.period_s);
++    ext_recorder_.Update(rate_config_.pwm_rate_hz);
+   }
+ 
+   void PollMillisecond() {
+@@ -846,6 +849,8 @@
+     ISR_DoControl(sin_cos, data);
+     ext_control_steps_ = ext_control_steps_ + 1;
+ 
++    if (ext_recorder_.ISR_Due(ext_trigger())) { ISR_ExtRecord(); }
++
+ #ifdef MOTEUS_PERFORMANCE_MEASURE
+     status_.dwt.control = DWT->CYCCNT;
+ #endif
+@@ -887,6 +892,25 @@
+         status_.cooldown_count = 0;
+       }
+     }
++  }
++
++  // At 1 kHz, so left in flash: CCM is nearly full.
++  __attribute__((noinline))
++  void ISR_ExtRecord() {
++    ext_recorder_.ISR_Update(
++        control_.i_q_A, status_.q_A, status_.d_A, control_.d_V, control_.q_V,
++        status_.position, status_.velocity, status_.bus_V,
++        status_.mode, static_cast<int>(status_.fault), ext_trigger());
++  }
++
++  __attribute__((always_inline))
++  int ext_trigger() const {
++    // Nothing was recorded before a reset, and the record of what comes
++    // later must not be lost to it.
++    if (status_.fault == errc::kExtWatchdogReset) { return 0; }
++    if (status_.mode == kFault) { return static_cast<int>(status_.fault); }
++    if (ext_reflex_.cause()) { return 200 + ext_reflex_.cause(); }
++    return 0;
+   }
+ 
+   __attribute__((always_inline))
+@@ -1488,6 +1512,7 @@
+ 
+   volatile uint32_t ext_control_steps_ = 0;
+   ExtReflex ext_reflex_;
++  ExtRecorder ext_recorder_;
+ 
+   // This copy of CommandData exists solely for telemetry, and should
+   // never be read by an ISR.
+@@ -1583,6 +1608,9 @@
+   return impl_->ext_control_steps();
+ }
+ ExtReflex* BldcServo::ext_reflex() { return impl_->ext_reflex(); }
++ExtRecorder* BldcServo::ext_recorder() {
++  return impl_->ext_recorder();
++}
+ 
+ const BldcServo::Status& BldcServo::status() const {
+   return impl_->status();
+--- a/fw/bldc_servo.h
++++ b/fw/bldc_servo.h
+@@ -38,6 +38,7 @@
+ namespace moteus {
+ 
+ class ExtReflex;
++class ExtRecorder;
+ 
+ /// Implements a closed loop servo around a brushless DC motor.
+ class BldcServo {
+@@ -98,6 +99,7 @@
+   /// Goes up by one at the end of every control step, and only there.
+   uint32_t ext_control_steps() const;
+   ExtReflex* ext_reflex();
++  ExtRecorder* ext_recorder();
+ 
+   const Status& status() const;
+   const Config& config() const;
+--- /dev/null
++++ b/fw/ext_recorder.h
+@@ -0,0 +1,185 @@
++// Added to moteus by an independent study; not part of the vendor firmware.
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++#pragma once
++
++#include <algorithm>
++#include <cstdint>
++#include <cstring>
++
++#include "mbed.h"
++
++#include "fw/ccm.h"
++
++namespace moteus {
++
++/// (c) What the drive was doing around a fault, or around a request from
++/// the host: 300 samples before and 400 from it on, at 1 kHz, 20 bytes each.
++/// They are in SRAM2, 16k which fw/stm32g474.ld leaves unused.  Only one
++/// record fits, so what happens before it is given back is only counted.
++class ExtRecorder {
++ public:
++  static constexpr int kSamples = 700;
++  static constexpr int kAfter = 400;
++  static constexpr float kRateHz = 1000.0f;
++
++  struct Sample {
++    uint16_t tick;
++    int16_t command_10mA;
++    int16_t q_10mA;
++    int16_t d_10mA;
++    int16_t d_10mV;
++    int16_t q_10mV;
++    uint16_t position;  // 1/65536 rev, wraps
++    int16_t velocity;   // 0.01 rev/s
++    int16_t bus_10mV;
++    uint8_t mode;
++    uint8_t fault;
++  };
++  static_assert(sizeof(Sample) == 20);
++
++  // Causes: a fault code, 200 and more for the reflex, or this.
++  static constexpr int kRequested = 199;
++
++  ExtRecorder() { std::memset(&sample_, 0, sizeof(sample_)); }
++
++  void Update(float rate_hz) { phase_step_ = kRateHz / rate_hz; }
++
++  /// Every control step, after the control law.  Returns true when
++  /// ISR_Update has something to do.  'trigger' is nonzero while there is
++  /// something to record; a rising edge or a change starts a capture.
++  __attribute__((always_inline))
++  bool ISR_Due(int trigger) {
++    phase_ += phase_step_;
++    return phase_ >= 1.0f || trigger != old_trigger_;
++  }
++
++  void ISR_Update(float command_A, float q_A, float d_A, float d_V, float q_V,
++                  float position, float velocity, float bus_V,
++                  int mode, int fault, int trigger) {
++    if (trigger != old_trigger_) {
++      old_trigger_ = trigger;
++      if (trigger) { ISR_Trigger(trigger); }
++    }
++    if (phase_ < 1.0f) { return; }
++    phase_ -= 1.0f;
++    ISR_Store(command_A, q_A, d_A, d_V, q_V, position, velocity, bus_V,
++              mode, fault);
++  }
++
++  /// 0 if nothing is frozen, else sequence << 16 | cause.
++  uint32_t Status() const {
++    return !Frozen() ? 0 : (static_cast<uint32_t>(sequence_) << 16) |
++        static_cast<uint32_t>(cause_ & 0xffff);
++  }
++
++  int samples() const { return Frozen() ? filled_ : 0; }
++  int missed() const { return missed_; }
++
++  /// Word 'word' of the sample 'index' places from the oldest.
++  uint32_t Read(uint32_t index, uint32_t word) const {
++    constexpr uint32_t kWords = sizeof(Sample) / 4;
++    index += word / kWords;
++    if (!Frozen() || index >= static_cast<uint32_t>(filled_)) { return 0; }
++    uint32_t at = index + (filled_ == kSamples ? next_ : 0);
++    if (at >= kSamples) { at -= kSamples; }
++    uint32_t result;
++    std::memcpy(&result,
++                reinterpret_cast<const char*>(&sample_[at]) +
++                4 * (word % kWords), 4);
++    return result;
++  }
++
++  /// Start again.  Refused unless the caller names the record it has read.
++  void Clear(uint32_t sequence) {
++    if (!Frozen() || sequence_ != sequence) { return; }
++    __disable_irq();
++    cause_ = 0;
++    filled_ = 0;
++    next_ = 0;
++    __enable_irq();
++  }
++
++  /// Main loop: record what is happening now, for something only the host
++  /// has noticed.
++  void Request() { requested_ = true; }
++
++ private:
++  bool Frozen() const { return cause_ && remaining_ == 0; }
++
++  void ISR_Store(float command_A, float q_A, float d_A, float d_V, float q_V,
++                 float position, float velocity, float bus_V,
++                 int mode, int fault) {
++    tick_++;
++    if (requested_) {
++      requested_ = false;
++      ISR_Trigger(kRequested);
++    }
++    if (Frozen()) { return; }
++
++    Sample& s = sample_[next_];
++    s.tick = tick_;
++    s.command_10mA = To16(command_A * 100.0f);
++    s.q_10mA = To16(q_A * 100.0f);
++    s.d_10mA = To16(d_A * 100.0f);
++    s.d_10mV = To16(d_V * 100.0f);
++    s.q_10mV = To16(q_V * 100.0f);
++    s.position = static_cast<uint16_t>(
++        static_cast<int32_t>(position * 65536.0f));
++    s.velocity = To16(velocity * 100.0f);
++    s.bus_10mV = To16(bus_V * 100.0f);
++    s.mode = mode;
++    s.fault = fault;
++
++    next_ = next_ == kSamples - 1 ? 0 : next_ + 1;
++    if (filled_ < kSamples) { filled_++; }
++    if (cause_) { remaining_--; }
++  }
++
++  __attribute__((noinline))
++  void ISR_Trigger(int cause) {
++    if (cause_) {
++      missed_++;
++      return;
++    }
++    sequence_++;
++    cause_ = cause;
++    remaining_ = kAfter;
++  }
++
++  __attribute__((always_inline))
++  static int16_t To16(float value) {
++    // The conversion saturates, and gives 0 for NaN.
++    return static_cast<int16_t>(
++        std::min<int32_t>(32767, std::max<int32_t>(
++            -32768, static_cast<int32_t>(value))));
++  }
++
++  float phase_step_ = 0.0f;
++  float phase_ = 0.0f;
++  int32_t old_trigger_ = 0;
++  volatile int32_t remaining_ = 0;
++  volatile int32_t cause_ = 0;
++  int32_t next_ = 0;
++  int32_t filled_ = 0;
++  int32_t missed_ = 0;
++  volatile bool requested_ = false;
++  uint16_t tick_ = 0;
++  uint16_t sequence_ = 0;
++  Sample (&sample_)[kSamples] =
++      *reinterpret_cast<Sample (*)[kSamples]>(0x20014000);
++};
++static_assert(sizeof(ExtRecorder::Sample) * ExtRecorder::kSamples <= 16384);
++
++}
+--- a/fw/moteus.cc
++++ b/fw/moteus.cc
+@@ -222,7 +222,8 @@
+   // Turn on our power light.
+   DigitalOut power_led(g_hw_pins.power_led, 0);
+ 
+-  micro::SizedPool<24000> pool;
++  // 24000 bytes are 24 too few for the additions together.
++  micro::SizedPool<26000> pool;
+ 
+   FDCan fdcan([]() {
+       FDCan::Options options;
+--- a/fw/moteus_controller.cc
++++ b/fw/moteus_controller.cc
+@@ -19,6 +19,7 @@
+ #include "fw/aux_port.h"
+ #include "fw/drv8323.h"
+ #include "fw/ext_reflex.h"
++#include "fw/ext_recorder.h"
+ #include "fw/fxl6408.h"
+ #include "fw/math.h"
+ #include "fw/moteus_hw.h"
+@@ -644,6 +645,9 @@
+     [[maybe_unused]] const int32_t v = ExtInt(value);
+     switch (reg) {
+       case 0x180: { bldc_.ext_reflex()->Arm(v); return kSuccess; }
++      case 0x190: { bldc_.ext_recorder()->Clear(v); return kSuccess; }
++      case 0x191: { ext_record_index_ = v; return kSuccess; }
++      case 0x194: { bldc_.ext_recorder()->Request(); return kSuccess; }
+     }
+     return kUnknownRegister;
+   }
+@@ -652,10 +656,16 @@
+       __attribute__((noinline)) {
+     [[maybe_unused]] auto vi32 =
+         [](auto v) { return Value(static_cast<int32_t>(v)); };
++    if (reg >= 0x1a0 && reg < 0x1c0) {
++      return vi32(bldc_.ext_recorder()->Read(ext_record_index_, reg - 0x1a0));
++    }
+     switch (reg) {
+       case 0x180: { return Value(bldc_.ext_reflex()->lease_s()); }
+       case 0x181: { return vi32(bldc_.ext_reflex()->cause()); }
+       case 0x182: { return vi32(bldc_.ext_reflex()->trips()); }
++      case 0x190: { return vi32(bldc_.ext_recorder()->Status()); }
++      case 0x192: { return vi32(bldc_.ext_recorder()->missed()); }
++      case 0x193: { return vi32(bldc_.ext_recorder()->samples()); }
+       // The lowest 8, 16 or 32 bits, as asked for.
+       case 0x1e0: { return IntMapping(bldc_.ext_control_steps(), type); }
+     }
+@@ -1362,6 +1372,7 @@
+   Uuid* const uuid_;
+ 
+   bool command_valid_ = false;
++  uint32_t ext_record_index_ = 0;
+   bool discard_all_ = false;
+   BldcServo::CommandData command_;
+ 

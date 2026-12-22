@@ -1,0 +1,172 @@
+--- a/fw/ext_sync.h
++++ b/fw/ext_sync.h
+@@ -0,0 +1,169 @@
++// Added to moteus by an independent study; not part of the vendor firmware.
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++#pragma once
++
++#include <cmath>
++#include <cstdint>
++
++#include "mbed.h"
++
++#include "fw/ccm.h"
++
++namespace moteus {
++
++/// (f) A shared clock from ordinary CAN frames, and commands which wait
++/// for a time on it.
++///
++/// The host puts its clock, in microseconds, in a broadcast frame.  The
++/// control interrupt or the main loop, whichever is first, notices a frame
++/// in the receive FIFO, so arrival is known to within about a step without a
++/// CAN interrupt.  A frame which had to queue behind another is not used.
++class ExtSync {
++ public:
++  static constexpr float kCyclesPerUs = 170.0f;
++  static constexpr float kGainOffset = 0.2f;
++  static constexpr float kGainRate = 0.02f;
++
++  void Start(FDCAN_GlobalTypeDef* can) { can_ = can; }
++
++  void Update(float period_s) {
++    half_step_ = static_cast<int32_t>(0.5f * period_s * 170e6f);
++  }
++
++  /// Every control step.  Returns true when a waiting command is due.
++  bool ISR_Update() MOTEUS_CCM_ATTRIBUTE {
++    const uint32_t now = DWT->CYCCNT;
++    const bool full = can_ && (can_->RXF0S & 0x7f) != 0;
++    if (full && !was_full_) {
++      stamp_ = now;
++      arrivals_ = arrivals_ + 1;
++    }
++    was_full_ = full;
++    if (!pending_ || static_cast<int32_t>(now - due_) < -half_step_) {
++      return false;
++    }
++    pending_ = false;
++    executed_at_ = now;
++    executed_++;
++    return true;
++  }
++
++  /// Main loop: a frame has just been taken from the FIFO.
++  void FrameRead() {
++    frame_seen_ = !queued_;
++    frame_stamp_ = arrivals_ != used_ ? stamp_ : DWT->CYCCNT;
++    used_ = arrivals_;
++    queued_ = (can_->RXF0S & 0x7f) != 0;
++  }
++
++  /// Main loop: the frame said that it arrived at this host time.
++  void HostTime(int32_t host_us) {
++    if (!frame_seen_) {
++      unseen_++;
++      return;
++    }
++    frame_seen_ = false;
++    const float elapsed_us =
++        static_cast<float>(static_cast<int32_t>(frame_stamp_ - ref_cycles_)) /
++        kCyclesPerUs;
++    const float error_us =
++        static_cast<float>(host_us - ref_host_us_) -
++        (ref_fraction_us_ + elapsed_us + elapsed_us * rate_);
++    if (syncs_ == 0 || std::abs(error_us) > 1000.0f ||
++        !(elapsed_us > 0.0f)) {
++      // Too far off to steer: start again.
++      ref_host_us_ = host_us;
++      ref_fraction_us_ = 0.0f;
++      ref_cycles_ = frame_stamp_;
++      rate_ = 0.0f;
++      syncs_ = 1;
++      return;
++    }
++    // The second frame gives the first idea of the rate.
++    rate_ += (syncs_ == 1 ? 1.0f : kGainRate) * error_us / elapsed_us;
++    const float correction = kGainOffset * error_us;
++    // host_us - error_us is what the model said it would be.
++    ref_host_us_ = host_us;
++    ref_fraction_us_ = syncs_ == 1 ? 0.0f : correction - error_us;
++    ref_cycles_ = frame_stamp_;
++    error_us_ = error_us;
++    syncs_++;
++  }
++
++  /// Main loop.  False if there is no clock, or the time is not within
++  /// 100 ms: the command is then not accepted.
++  bool ToCycles(int32_t host_us, uint32_t* due) {
++    const float ahead_us =
++        (static_cast<float>(host_us - ref_host_us_) - ref_fraction_us_) /
++        (1.0f + rate_);
++    *due = ref_cycles_ + static_cast<int32_t>(ahead_us * kCyclesPerUs);
++    const int32_t from_now = static_cast<int32_t>(*due - DWT->CYCCNT);
++    if (syncs_ < 2 || from_now > 17000000 || from_now < -17000000) {
++      refused_++;
++      return false;
++    }
++    if (from_now < 0) { late_++; }
++    return true;
++  }
++
++  void Cancel() { pending_ = false; }
++
++  void Wait(uint32_t due) {
++    due_ = due;
++    pending_ = true;
++  }
++
++  float error_us() const { return error_us_; }
++  float rate() const { return rate_; }
++  int syncs() const { return syncs_; }
++  int unseen() const { return unseen_; }
++  int refused() const { return refused_; }
++  int late() const { return late_; }
++  int executed() const { return executed_; }
++
++  // Captured in the control step which executes a waiting command.
++  float latched_position = 0.0f;
++
++ private:
++  FDCAN_GlobalTypeDef* can_ = nullptr;
++  int32_t half_step_ = 0;
++
++  // Written by the interrupt.
++  volatile uint32_t stamp_ = 0;
++  volatile uint32_t arrivals_ = 0;
++  bool was_full_ = false;
++  uint32_t executed_at_ = 0;
++  int32_t executed_ = 0;
++
++  uint32_t due_ = 0;
++  volatile bool pending_ = false;
++
++  // Main loop only.
++  uint32_t used_ = 0;
++  uint32_t frame_stamp_ = 0;
++  bool frame_seen_ = false;
++  bool queued_ = false;
++  uint32_t ref_cycles_ = 0;
++  int32_t ref_host_us_ = 0;
++  float ref_fraction_us_ = 0.0f;
++  float rate_ = 0.0f;
++  float error_us_ = 0.0f;
++  int32_t syncs_ = 0;
++  int32_t unseen_ = 0;
++  int32_t refused_ = 0;
++  int32_t late_ = 0;
++};
++
++}

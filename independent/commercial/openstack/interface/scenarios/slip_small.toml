@@ -1,0 +1,30 @@
+schema = 1
+about = "A slip of 0.1 rad. The arm settles in the wrong place and everything the program can read looks right."
+robot = "robots/mj5208_arm"
+script = "scripts/hold.py"
+args = { guard_rad = 0.06 }
+duration_s = 0.6
+control_hz = 500
+
+[[fault]]
+t = 0.2
+target = "knee"
+type = "enc_jump"
+value = 0.1
+[[check]]
+name = "arm really is off"
+signal = "truth/knee/q_rad"
+minus = "seen/knee/ask_rad"
+measure = "mean"
+from_s = 0.4
+limit = -0.004
+at_least = -0.018
+why = "hand: -0.1 rad / 9 = -0.011, give or take 5.8 mrad of play and 1 mrad held by friction"
+[[check]]
+name = "program thinks all is well"
+signal = "seen/knee/q_rad"
+minus = "seen/knee/ask_rad"
+measure = "max_abs"
+from_s = 0.4
+limit = 0.005
+why = "documents the blind spot: only a sensor after the gears would show it"

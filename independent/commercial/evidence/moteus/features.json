@@ -1,0 +1,35 @@
+{
+ "field weakening 0": {
+  "speed_over_base": 0.7067667561967018,
+  "id_end": -0.0124986275044567,
+  "fault": 0
+ },
+ "field weakening 1": {
+  "speed_over_base": 1.2499987859510697,
+  "id_end": -1.2197448460237834,
+  "fault": 0
+ },
+ "trajectory, limits 50 rev/s2 and 5 rev/s": {
+  "accel_rev_s2": 50.08012657818102,
+  "top_rev_s": 5.05684112361102,
+  "end_rad": 6.000158666
+ },
+ "15 A stall on c1, hot-start thermal model 1": {
+  "iq_50_100ms": 8.067039281,
+  "iq_350_400ms": 7.597458079,
+  "fault": 0
+ },
+ "15 A stall on c1, hot-start thermal model 0": {
+  "iq_50_100ms": 14.99972871,
+  "iq_350_400ms": 14.99958103,
+  "fault": 0
+ },
+ "position from motor encoder, 0.05 rad backlash": {
+  "output_error_mrad": -25.060168599999987,
+  "fault": 0
+ },
+ "position from output encoder, 0.05 rad backlash": {
+  "output_error_mrad": -7.4653134000000065,
+  "fault": 0
+ }
+}

@@ -1,0 +1,96 @@
+<?xml version="1.0"?>
+<!-- Made by openstack/robot/make.py. Masses and sizes are estimates. -->
+<robot name="quad12">
+  <link name="trunk">
+    <inertial><origin xyz="0 0 0"/><mass value="6"/><inertia ixx="0.025" ixy="0" ixz="0" iyy="0.085" iyz="0" izz="0.1"/></inertial>
+    <collision><origin xyz="0 0 0"/><geometry><box size="0.4 0.2 0.1"/></geometry></collision>
+  </link>
+  <link name="front_left_hip">
+    <inertial><origin xyz="0 0 0"/><mass value="0.5"/><inertia ixx="0.00032" ixy="0" ixz="0" iyy="0.00032" iyz="0" izz="0.00032"/></inertial>
+  </link>
+  <joint name="front_left_roll" type="revolute">
+    <origin xyz="0.2 0.08 0"/><parent link="trunk"/><child link="front_left_hip"/><axis xyz="1 0 0"/>
+    <limit lower="-0.8" upper="0.8" effort="100" velocity="20"/><dynamics damping="0"/>
+  </joint>
+  <link name="front_left_thigh">
+    <inertial><origin xyz="0 0 -0.0542857143"/><mass value="0.7"/><inertia ixx="0.00237001786" ixy="0" ixz="0" iyy="0.00237001786" iyz="0" izz="0.00028975"/></inertial>
+  </link>
+  <joint name="front_left_pitch" type="revolute">
+    <origin xyz="0 0.05 0"/><parent link="front_left_hip"/><child link="front_left_thigh"/><axis xyz="0 1 0"/>
+    <limit lower="-2" upper="2" effort="100" velocity="20"/><dynamics damping="0"/>
+  </joint>
+  <link name="front_left_shin">
+    <inertial><origin xyz="0 0 -0.1"/><mass value="0.15"/><inertia ixx="0.00050375" ixy="0" ixz="0" iyy="0.00050375" iyz="0" izz="7.5e-06"/></inertial>
+    <collision><origin xyz="0 0 -0.2"/><geometry><sphere radius="0.02"/></geometry></collision>
+  </link>
+  <joint name="front_left_knee" type="revolute">
+    <origin xyz="0 0 -0.2"/><parent link="front_left_thigh"/><child link="front_left_shin"/><axis xyz="0 1 0"/>
+    <limit lower="-2.6" upper="0.05" effort="100" velocity="20"/><dynamics damping="0"/>
+  </joint>
+  <link name="front_right_hip">
+    <inertial><origin xyz="0 0 0"/><mass value="0.5"/><inertia ixx="0.00032" ixy="0" ixz="0" iyy="0.00032" iyz="0" izz="0.00032"/></inertial>
+  </link>
+  <joint name="front_right_roll" type="revolute">
+    <origin xyz="0.2 -0.08 0"/><parent link="trunk"/><child link="front_right_hip"/><axis xyz="1 0 0"/>
+    <limit lower="-0.8" upper="0.8" effort="100" velocity="20"/><dynamics damping="0"/>
+  </joint>
+  <link name="front_right_thigh">
+    <inertial><origin xyz="0 0 -0.0542857143"/><mass value="0.7"/><inertia ixx="0.00237001786" ixy="0" ixz="0" iyy="0.00237001786" iyz="0" izz="0.00028975"/></inertial>
+  </link>
+  <joint name="front_right_pitch" type="revolute">
+    <origin xyz="0 -0.05 0"/><parent link="front_right_hip"/><child link="front_right_thigh"/><axis xyz="0 1 0"/>
+    <limit lower="-2" upper="2" effort="100" velocity="20"/><dynamics damping="0"/>
+  </joint>
+  <link name="front_right_shin">
+    <inertial><origin xyz="0 0 -0.1"/><mass value="0.15"/><inertia ixx="0.00050375" ixy="0" ixz="0" iyy="0.00050375" iyz="0" izz="7.5e-06"/></inertial>
+    <collision><origin xyz="0 0 -0.2"/><geometry><sphere radius="0.02"/></geometry></collision>
+  </link>
+  <joint name="front_right_knee" type="revolute">
+    <origin xyz="0 0 -0.2"/><parent link="front_right_thigh"/><child link="front_right_shin"/><axis xyz="0 1 0"/>
+    <limit lower="-2.6" upper="0.05" effort="100" velocity="20"/><dynamics damping="0"/>
+  </joint>
+  <link name="rear_left_hip">
+    <inertial><origin xyz="0 0 0"/><mass value="0.5"/><inertia ixx="0.00032" ixy="0" ixz="0" iyy="0.00032" iyz="0" izz="0.00032"/></inertial>
+  </link>
+  <joint name="rear_left_roll" type="revolute">
+    <origin xyz="-0.2 0.08 0"/><parent link="trunk"/><child link="rear_left_hip"/><axis xyz="1 0 0"/>
+    <limit lower="-0.8" upper="0.8" effort="100" velocity="20"/><dynamics damping="0"/>
+  </joint>
+  <link name="rear_left_thigh">
+    <inertial><origin xyz="0 0 -0.0542857143"/><mass value="0.7"/><inertia ixx="0.00237001786" ixy="0" ixz="0" iyy="0.00237001786" iyz="0" izz="0.00028975"/></inertial>
+  </link>
+  <joint name="rear_left_pitch" type="revolute">
+    <origin xyz="0 0.05 0"/><parent link="rear_left_hip"/><child link="rear_left_thigh"/><axis xyz="0 1 0"/>
+    <limit lower="-2" upper="2" effort="100" velocity="20"/><dynamics damping="0"/>
+  </joint>
+  <link name="rear_left_shin">
+    <inertial><origin xyz="0 0 -0.1"/><mass value="0.15"/><inertia ixx="0.00050375" ixy="0" ixz="0" iyy="0.00050375" iyz="0" izz="7.5e-06"/></inertial>
+    <collision><origin xyz="0 0 -0.2"/><geometry><sphere radius="0.02"/></geometry></collision>
+  </link>
+  <joint name="rear_left_knee" type="revolute">
+    <origin xyz="0 0 -0.2"/><parent link="rear_left_thigh"/><child link="rear_left_shin"/><axis xyz="0 1 0"/>
+    <limit lower="-2.6" upper="0.05" effort="100" velocity="20"/><dynamics damping="0"/>
+  </joint>
+  <link name="rear_right_hip">
+    <inertial><origin xyz="0 0 0"/><mass value="0.5"/><inertia ixx="0.00032" ixy="0" ixz="0" iyy="0.00032" iyz="0" izz="0.00032"/></inertial>
+  </link>
+  <joint name="rear_right_roll" type="revolute">
+    <origin xyz="-0.2 -0.08 0"/><parent link="trunk"/><child link="rear_right_hip"/><axis xyz="1 0 0"/>
+    <limit lower="-0.8" upper="0.8" effort="100" velocity="20"/><dynamics damping="0"/>
+  </joint>
+  <link name="rear_right_thigh">
+    <inertial><origin xyz="0 0 -0.0542857143"/><mass value="0.7"/><inertia ixx="0.00237001786" ixy="0" ixz="0" iyy="0.00237001786" iyz="0" izz="0.00028975"/></inertial>
+  </link>
+  <joint name="rear_right_pitch" type="revolute">
+    <origin xyz="0 -0.05 0"/><parent link="rear_right_hip"/><child link="rear_right_thigh"/><axis xyz="0 1 0"/>
+    <limit lower="-2" upper="2" effort="100" velocity="20"/><dynamics damping="0"/>
+  </joint>
+  <link name="rear_right_shin">
+    <inertial><origin xyz="0 0 -0.1"/><mass value="0.15"/><inertia ixx="0.00050375" ixy="0" ixz="0" iyy="0.00050375" iyz="0" izz="7.5e-06"/></inertial>
+    <collision><origin xyz="0 0 -0.2"/><geometry><sphere radius="0.02"/></geometry></collision>
+  </link>
+  <joint name="rear_right_knee" type="revolute">
+    <origin xyz="0 0 -0.2"/><parent link="rear_right_thigh"/><child link="rear_right_shin"/><axis xyz="0 1 0"/>
+    <limit lower="-2.6" upper="0.05" effort="100" velocity="20"/><dynamics damping="0"/>
+  </joint>
+</robot>

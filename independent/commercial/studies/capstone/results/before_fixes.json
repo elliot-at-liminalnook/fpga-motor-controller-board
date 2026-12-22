@@ -1,0 +1,455 @@
+{
+"label": "our simulation; negative results kept. Rows made before two of our own mistakes were corrected, so not used in any table",
+"why": [
+"load-cell correction applied to every joint torque: hand slid along the wall, supervisor stopped the arm",
+"Revision E current request reached the controller ceiling exactly and latched a fault (code 128), which looked like detection"
+],
+"press_with_cells": [
+{
+"task": "press",
+"kit": "load cells",
+"drive": "ideal",
+"unit": "conf0",
+"errors_n": [
+-0.2526541931352124,
+-0.07524945384339077,
+0.19739309708927966
+],
+"worst_n": 0.2526541931352124,
+"ripple_n": 0.3860343049655298,
+"overshoot_n": 0.37185080898148115,
+"lost": false,
+"trip": "",
+"drive_fault": 0
+},
+{
+"task": "press",
+"kit": "load cells",
+"drive": "ideal",
+"unit": "conf1",
+"errors_n": [
+0.08818579381479985,
+-0.20876073807902173,
+0.0748117302210769
+],
+"worst_n": 0.20876073807902173,
+"ripple_n": 0.31560683400311523,
+"overshoot_n": 0.5576390641316742,
+"lost": false,
+"trip": "",
+"drive_fault": 0
+},
+{
+"task": "press",
+"kit": "load cells",
+"drive": "ideal",
+"unit": "conf2",
+"errors_n": [
+0.14858537276906958,
+-1.2899412308727634,
+13.52540682499269
+],
+"worst_n": 13.52540682499269,
+"ripple_n": 0.25100772170310526,
+"overshoot_n": -0.483249168397478,
+"lost": false,
+"trip": "position",
+"drive_fault": 1
+},
+{
+"task": "press",
+"kit": "load cells",
+"drive": "ideal",
+"unit": "conf3",
+"errors_n": [
+-0.45655107287541163,
+-1.0793404199058365,
+6.295656859729375
+],
+"worst_n": 6.295656859729375,
+"ripple_n": 0.3474033172405895,
+"overshoot_n": -0.040530838583965334,
+"lost": false,
+"trip": "position",
+"drive_fault": 1
+},
+{
+"task": "press",
+"kit": "load cells",
+"drive": "ideal",
+"unit": "conf4",
+"errors_n": [
+-0.410558272339383,
+-1.1113607001354175,
+-0.6543862738651276
+],
+"worst_n": 1.1113607001354175,
+"ripple_n": 0.2274411475011981,
+"overshoot_n": 1.4163581808148713,
+"lost": false,
+"trip": "",
+"drive_fault": 0
+},
+{
+"task": "press",
+"kit": "load cells",
+"drive": "ideal",
+"unit": "conf5",
+"errors_n": [
+-0.7142182750630042,
+-0.6925090371568849,
+-0.5313672038520254
+],
+"worst_n": 0.7142182750630042,
+"ripple_n": 0.0661794742743319,
+"overshoot_n": -0.03999660190739007,
+"lost": false,
+"trip": "",
+"drive_fault": 0
+},
+{
+"task": "press",
+"kit": "load cells",
+"drive": "ideal",
+"unit": "conf6",
+"errors_n": [
+-0.3314864171959613,
+-0.5382980366852799,
+-0.6263671190632509
+],
+"worst_n": 0.6263671190632509,
+"ripple_n": 0.04990029994190837,
+"overshoot_n": 1.5470720047823754,
+"lost": false,
+"trip": "",
+"drive_fault": 0
+},
+{
+"task": "press",
+"kit": "load cells",
+"drive": "ideal",
+"unit": "conf7",
+"errors_n": [
+-0.48482739251064366,
+-0.37017640654154604,
+-0.49384133309887535
+],
+"worst_n": 0.49384133309887535,
+"ripple_n": 0.0633088739550372,
+"overshoot_n": -0.0019159576862612937,
+"lost": false,
+"trip": "",
+"drive_fault": 0
+},
+{
+"task": "press",
+"kit": "load cells",
+"drive": "moteus",
+"unit": "conf0",
+"errors_n": [
+-0.6515445713360286,
+-0.2897119795802432,
+0.052461813521338385
+],
+"worst_n": 0.6515445713360286,
+"ripple_n": 0.10905130952056036,
+"overshoot_n": 0.42587942359093844,
+"lost": false,
+"trip": "",
+"drive_fault": 0
+},
+{
+"task": "press",
+"kit": "load cells",
+"drive": "moteus",
+"unit": "conf1",
+"errors_n": [
+0.49201046447754493,
+0.09225344651024159,
+0.11231291922538844
+],
+"worst_n": 0.49201046447754493,
+"ripple_n": 0.2621095625099273,
+"overshoot_n": 2.744511584477003,
+"lost": false,
+"trip": "",
+"drive_fault": 0
+},
+{
+"task": "press",
+"kit": "load cells",
+"drive": "moteus",
+"unit": "conf2",
+"errors_n": [
+0.46005550392630923,
+0.14475053656487447,
+-1.0396093675282336
+],
+"worst_n": 1.0396093675282336,
+"ripple_n": 0.22784625799588917,
+"overshoot_n": 1.9058790288405092,
+"lost": false,
+"trip": "position",
+"drive_fault": 0
+},
+{
+"task": "press",
+"kit": "load cells",
+"drive": "moteus",
+"unit": "conf3",
+"errors_n": [
+-0.18009406527132654,
+-0.2375542335291989,
+-0.7252081520405076
+],
+"worst_n": 0.7252081520405076,
+"ripple_n": 0.19671602891324835,
+"overshoot_n": 2.0390858977859345,
+"lost": false,
+"trip": "",
+"drive_fault": 0
+},
+{
+"task": "press",
+"kit": "load cells",
+"drive": "moteus",
+"unit": "conf4",
+"errors_n": [
+-0.10002400574470016,
+-0.7814713650963014,
+-0.7784728207545122
+],
+"worst_n": 0.7814713650963014,
+"ripple_n": 0.2551110924336516,
+"overshoot_n": 1.662945404803576,
+"lost": false,
+"trip": "",
+"drive_fault": 0
+},
+{
+"task": "press",
+"kit": "load cells",
+"drive": "moteus",
+"unit": "conf5",
+"errors_n": [
+0.3501661074226412,
+-0.5589270464136646,
+-0.4114959040263342
+],
+"worst_n": 0.5589270464136646,
+"ripple_n": 0.26268677225181264,
+"overshoot_n": 0.12579844482518254,
+"lost": false,
+"trip": "",
+"drive_fault": 0
+},
+{
+"task": "press",
+"kit": "load cells",
+"drive": "moteus",
+"unit": "conf6",
+"errors_n": [
+-0.090683585737251,
+-0.34223516575679014,
+-0.8102577814081107
+],
+"worst_n": 0.8102577814081107,
+"ripple_n": 0.3141187406681897,
+"overshoot_n": 1.1833693534350758,
+"lost": false,
+"trip": "",
+"drive_fault": 0
+},
+{
+"task": "press",
+"kit": "load cells",
+"drive": "moteus",
+"unit": "conf7",
+"errors_n": [
+0.7651028568432263,
+0.422452896902449,
+-0.30849182839334244
+],
+"worst_n": 0.7651028568432263,
+"ripple_n": 0.17114679952028047,
+"overshoot_n": 0.76063809622379,
+"lost": false,
+"trip": "",
+"drive_fault": 0
+},
+{
+"task": "press",
+"kit": "load cells",
+"drive": "reve",
+"unit": "conf0",
+"errors_n": [
+-0.6916318762632478,
+-0.3393563478873318,
+0.17133193277698577
+],
+"worst_n": 0.6916318762632478,
+"ripple_n": 0.19431013563126487,
+"overshoot_n": -0.005109046357741676,
+"lost": false,
+"trip": "",
+"drive_fault": 0
+},
+{
+"task": "press",
+"kit": "load cells",
+"drive": "reve",
+"unit": "conf1",
+"errors_n": [
+0.47775262354976,
+-0.31120802512921486,
+0.14525708847011298
+],
+"worst_n": 0.47775262354976,
+"ripple_n": 0.1235009259082919,
+"overshoot_n": 2.263614406220853,
+"lost": false,
+"trip": "",
+"drive_fault": 0
+},
+{
+"task": "press",
+"kit": "load cells",
+"drive": "reve",
+"unit": "conf2",
+"errors_n": [
+0.2125711730074542,
+0.004118909095872425,
+-0.20223322127027554
+],
+"worst_n": 0.2125711730074542,
+"ripple_n": 0.24641900265030797,
+"overshoot_n": 2.144660921458321,
+"lost": false,
+"trip": "",
+"drive_fault": 0
+},
+{
+"task": "press",
+"kit": "load cells",
+"drive": "reve",
+"unit": "conf3",
+"errors_n": [
+-0.19870016877614027,
+-0.6755913586784885,
+-0.43156940790023324
+],
+"worst_n": 0.6755913586784885,
+"ripple_n": 0.18112275510619588,
+"overshoot_n": 2.0396451342878734,
+"lost": false,
+"trip": "",
+"drive_fault": 0
+}
+],
+"revision_e_bounds": [
+{
+"fault": "processor frozen",
+"joint": 0,
+"moving": true,
+"unit": "conf0",
+"detect_ms": 3.7083329999999526,
+"why": "no reply"
+},
+{
+"fault": "processor frozen",
+"joint": 0,
+"moving": true,
+"unit": "conf0",
+"detect_ms": 3.124999999999989,
+"why": "no reply"
+},
+{
+"fault": "processor frozen",
+"joint": 0,
+"moving": true,
+"unit": "conf0",
+"detect_ms": 3.8666669999999903,
+"why": "no reply"
+},
+{
+"fault": "processor frozen",
+"joint": 0,
+"moving": true,
+"unit": "conf0",
+"detect_ms": 3.9083329999999306,
+"why": "no reply"
+},
+{
+"fault": "frozen at full voltage",
+"joint": 0,
+"moving": true,
+"unit": "conf0",
+"detect_ms": 3.7083329999999526,
+"why": "no reply"
+},
+{
+"fault": "frozen at full voltage",
+"joint": 0,
+"moving": true,
+"unit": "conf0",
+"detect_ms": 3.7083329999999526,
+"why": "no reply"
+},
+{
+"fault": "motor encoder frozen",
+"joint": 1,
+"moving": true,
+"unit": "conf0",
+"detect_ms": 3.1083330000000187,
+"why": "drive reported a fault"
+},
+{
+"fault": "processor frozen",
+"joint": 2,
+"moving": true,
+"unit": "conf0",
+"detect_ms": 3.0999999999999917,
+"why": "no reply"
+},
+{
+"fault": "processor frozen",
+"joint": 2,
+"moving": true,
+"unit": "conf0",
+"detect_ms": 2.9416670000000367,
+"why": "no reply"
+},
+{
+"fault": "frozen at full voltage",
+"joint": 2,
+"moving": true,
+"unit": "conf0",
+"detect_ms": 3.1916669999999536,
+"why": "no reply"
+},
+{
+"fault": "frozen at full voltage",
+"joint": 2,
+"moving": true,
+"unit": "conf0",
+"detect_ms": 2.9416670000000367,
+"why": "no reply"
+},
+{
+"fault": "frozen at full voltage",
+"joint": 2,
+"moving": true,
+"unit": "conf0",
+"detect_ms": 2.9416670000000367,
+"why": "no reply"
+},
+{
+"fault": "communication cable cut",
+"joint": 2,
+"moving": true,
+"unit": "conf0",
+"detect_ms": 3.2166670000000064,
+"why": "no reply"
+}
+]
+}

@@ -1,0 +1,156 @@
+{
+ "command": "independent/commercial/bin/light python3 -B -m independent.commercial.openstack.fast.mutants",
+ "label": "our simulation",
+ "made_utc": "2026-12-22 09:14 UTC",
+ "safety_runs": 21,
+ "changes": [
+  {
+   "change": "end stop not refused",
+   "file": "engine.cpp",
+   "noticed": true,
+   "by": [
+    "target passes the end stop"
+   ]
+  },
+  {
+   "change": "fast target not refused",
+   "file": "engine.cpp",
+   "noticed": true,
+   "by": [
+    "target moves too fast"
+   ]
+  },
+  {
+   "change": "speed not clamped",
+   "file": "engine.cpp",
+   "noticed": true,
+   "by": [
+    "speed clamped"
+   ]
+  },
+  {
+   "change": "torque not clamped",
+   "file": "engine.cpp",
+   "noticed": true,
+   "by": [
+    "target moves too fast"
+   ]
+  },
+  {
+   "change": "drive's torque limit left out",
+   "file": "engine.cpp",
+   "noticed": true,
+   "by": [
+    "reversed joint"
+   ]
+  },
+  {
+   "change": "reported fault ignored",
+   "file": "engine.cpp",
+   "noticed": true,
+   "by": [
+    "drive reports a fault: overtemperature"
+   ]
+  },
+  {
+   "change": "drive that switched itself off ignored",
+   "file": "engine.cpp",
+   "noticed": true,
+   "by": [
+    "drive switched itself off"
+   ]
+  },
+  {
+   "change": "not-a-number accepted",
+   "file": "engine.cpp",
+   "noticed": true,
+   "by": [
+    "target is not a number"
+   ]
+  },
+  {
+   "change": "negative stiffness accepted",
+   "file": "engine.cpp",
+   "noticed": true,
+   "by": [
+    "negative stiffness"
+   ]
+  },
+  {
+   "change": "sign of the current lost",
+   "file": "engine.cpp",
+   "noticed": true,
+   "by": [
+    "reversed joint"
+   ]
+  },
+  {
+   "change": "sign of the torque lost",
+   "file": "engine.cpp",
+   "noticed": true,
+   "by": [
+    "reversed joint"
+   ]
+  },
+  {
+   "change": "sender's address not checked",
+   "file": "engine.cpp",
+   "noticed": true,
+   "by": [
+    "answers under a wrong address"
+   ]
+  },
+  {
+   "change": "switch-on wait of 5 s",
+   "file": "engine.cpp",
+   "noticed": true,
+   "by": [
+    "drive never switches on"
+   ]
+  },
+  {
+   "change": "position guard removed",
+   "file": "engine.cpp",
+   "noticed": true,
+   "by": [
+    "torque clamped"
+   ]
+  },
+  {
+   "change": "carry_on.py does not notice a drive that switched off",
+   "file": "engine.cpp",
+   "noticed": true,
+   "by": [
+    "carry on without a drive that switched itself off"
+   ]
+  },
+  {
+   "change": "overtemperature read as healthy",
+   "file": "drive.cpp",
+   "noticed": true,
+   "by": [
+    "drive reports a fault: overtemperature"
+   ]
+  },
+  {
+   "change": "overtemperature read as a voltage fault",
+   "file": "drive.cpp",
+   "noticed": true,
+   "by": [
+    "drive reports a fault: overtemperature"
+   ]
+  },
+  {
+   "change": "time-out mode read as healthy",
+   "file": "drive.cpp",
+   "noticed": true,
+   "by": [
+    "drive timed out by itself"
+   ]
+  }
+ ],
+ "left_out": {
+  "late-cycle limit of 10 cycles removed": "simulated time is never late, so no run in either runner reaches it. It matters once the compiled runner has a hardware link, and must be tested then",
+  "address filter in drive.cpp dropped": "a second copy: engine.cpp delivers a message only to the joint with that bus and address, so removing this one changes nothing"
+ }
+}

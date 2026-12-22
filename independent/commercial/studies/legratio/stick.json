@@ -1,0 +1,160 @@
+{
+ "label": "published measurement, our analysis",
+ "servos": {
+  "xm430": {
+   "fit": {
+    "K": 2.5522970727137655,
+    "fixed": 0.050676528402898414,
+    "per_amp": 0.9598435540669858,
+    "start": 0.08089945038453462
+   },
+   "lifting": {
+    "pauses": 179,
+    "recordings": 115,
+    "s_median": 0.7923923315990337,
+    "s_10_90": [
+     0.07367280723619495,
+     1.1780975035518022
+    ],
+    "motor_over_load_median": 1.5356781822321557,
+    "motor_below_load": 13
+   },
+   "lowering": {
+    "pauses": 26,
+    "recordings": 25,
+    "s_median": -0.6717614098229577,
+    "s_10_90": [
+     -1.5573653680714934,
+     0.07468938566631936
+    ],
+    "motor_over_load_median": 0.7157231633358967,
+    "motor_below_load": 21
+   },
+   "held with the motor under 80% of the load": {
+    "pauses": 17,
+    "longest_s": 0.975,
+    "least_share": 0.3674403715405014
+   }
+  },
+  "xm540": {
+   "fit": {
+    "K": 4.10340078441248,
+    "fixed": 0.2103680035807151,
+    "per_amp": 1.6758068516976126,
+    "start": 0.1429448230215269
+   },
+   "lifting": {
+    "pauses": 90,
+    "recordings": 74,
+    "s_median": 0.6724104954840326,
+    "s_10_90": [
+     0.27014543363216575,
+     1.072470816937894
+    ],
+    "motor_over_load_median": 1.5566661195333285,
+    "motor_below_load": 3
+   },
+   "lowering": {
+    "pauses": 2,
+    "recordings": 2,
+    "s_median": -0.8023349538557714,
+    "s_10_90": [
+     -0.8731318243773766,
+     -0.7315380833341663
+    ],
+    "motor_over_load_median": 0.48424051619410025,
+    "motor_below_load": 2
+   },
+   "held with the motor under 80% of the load": {
+    "pauses": 3,
+    "longest_s": 0.675,
+    "least_share": 0.411295861665964
+   }
+  },
+  "xh540": {
+   "fit": {
+    "K": 2.9172785396027043,
+    "fixed": 0.026081420713305152,
+    "per_amp": 0.876539559870914,
+    "start": 0.09530210030708038
+   },
+   "lifting": {
+    "pauses": 120,
+    "recordings": 94,
+    "s_median": 0.7738114834743643,
+    "s_10_90": [
+     0.3580147016656907,
+     1.244132778686574
+    ],
+    "motor_over_load_median": 1.3988689943443684,
+    "motor_below_load": 5
+   },
+   "lowering": {
+    "pauses": 13,
+    "recordings": 13,
+    "s_median": -0.9321461694088751,
+    "s_10_90": [
+     -2.271560427731444,
+     -0.2617975972507221
+    ],
+    "motor_over_load_median": 0.73193573618308,
+    "motor_below_load": 13
+   },
+   "held with the motor under 80% of the load": {
+    "pauses": 10,
+    "longest_s": 0.6900000000000001,
+    "least_share": 0.4875087977257007
+   }
+  }
+ },
+ "bam": {
+  "xl320": {
+   "least_share_that_holds": 0.35885383179915004,
+   "still_over_running": 1.440799406646336
+  },
+  "xl330": {
+   "least_share_that_holds": 0.5715563954721639,
+   "still_over_running": 1.3837700110571607
+  },
+  "mx64": {
+   "least_share_that_holds": 0.6214543280819144,
+   "still_over_running": 2.2464532128206476
+  },
+  "mx106": {
+   "least_share_that_holds": 0.6056164168409066,
+   "still_over_running": 2.798623118967446
+  },
+  "feetech_sts3215_7_4V": {
+   "least_share_that_holds": 0.5263765978080868,
+   "still_over_running": 1.4130640549184492
+  },
+  "feetech_sts3215_12V": {
+   "least_share_that_holds": 0.4336121682324318,
+   "still_over_running": 2.6920873701775796
+  },
+  "waveshare_st3025": {
+   "least_share_that_holds": 0.6858477452318635,
+   "still_over_running": 1.9603614282109396
+  },
+  "erob80_50": {
+   "least_share_that_holds": 0.7960075486450985,
+   "still_over_running": 2.3307085118306943
+  },
+  "erob80_100": {
+   "least_share_that_holds": 0.7372458662806992,
+   "still_over_running": 6.293811317750347
+  },
+  "mangdang_md300_id_1": {
+   "least_share_that_holds": 0.5959819732404327,
+   "still_over_running": 1.3129649026666943
+  },
+  "mangdang_md300_id_2": {
+   "least_share_that_holds": 0.6183656992308673,
+   "still_over_running": 1.4750893714861653
+  },
+  "mangdang_md300_id_3": {
+   "least_share_that_holds": 0.6831728148282755,
+   "still_over_running": 1.5919993871096716
+  }
+ }
+}

@@ -1,0 +1,59 @@
+name|low|likely|high|shape|kind|toward|label|what and why
+codes|0.6|2.5|4.7|tri|measure|high|published measurement for sister boards|random error of one moteus c1 current reading at gain 20, in converter steps. Sister boards show 1.8 to 4.7 (QUIETFW); 0.6 is the older guess
+before|0|0.5|1|tri|measure|high|unknown|share of that noise that enters before the amplifier. 0: gain 40 halves the milliamps. 1: gain 40 does nothing
+slow_share|0.05|0.2|0.7|log|measure|high|unknown|part of one reading's noise that wanders below about 300 Hz (amplitude). Flat noise at 30 kHz would give 0.14
+common|0|0.4|0.9|tri|measure|low|unknown|share of the slow noise power that is the same in all three phases and so cancels
+reve_codes|0.6|1.2|2.4|log|judged|low|project's own stress range|Revision E's noise in its own 4.9 mA steps. No board exists
+loop|0.25|0.3|1|log|measure|high|our simulation|time step of the bought drive's force loop, ms. A helper board gives 0.25 if tuned with real delays (SHOWDOWN)
+read_delay|0.08|0.2|0.64|log|measure|high|estimate from CONTROLLERS|how old the bought drive's current reading is, microseconds
+fine|0.3|1|2.6|log|owner|high|our simulation, by job|how fine the hand's work is. 0.3 holding a grip, 1 our mix of ten jobs, 2.6 one-gram steps
+v_hand|2000|15000|80000|log|owner|high|judged|USD the owner would give for fully working gentle fingertips
+useless_at|25|50|90|tri|owner|low|judged|points lost at which the fingertips are worth nothing. The first 5 points count as a tie, SHOWDOWN's rule
+v_loaded|10000|50000|200000|log|owner|high|judged|USD the owner would give for usable arms, and the same again for legs
+friction|0.5|1|2|log|measure|low|published measurement, one gear|gear friction against 0.37 N.m plus 8.8%
+heat|0.7|1|2|log|measure|high|our estimate|motor heating against the value used in PACKAGE
+inertia|0.00031|0.00045|0.00059|tri|measure|low|estimate|motor rotor inertia, kg m2
+brake_ms|10|28|60|log|measure|18|our simulation from the maker's figures, STOPBOARD|time for the joint brake to grip. STOPBOARD's chosen clamp gives 24 to 32 ms. Was 22 until its review. No brake is chosen
+notice|0.7|1.2|3|log|measure|low|our simulation|time to notice a frozen angle sensor, against GUARD's worst case (11 to 17 ms)
+allow_mm|40|100|250|log|owner|70|judged|how far past its plan the hand may go after a fault. Only the owner can say
+reset_ok|0.6|0.84|0.95|coin|measure|low|judged, SCHEDULE|the reset line, or its backup, stops a bought drive on the bench
+fix_ok|0.6|0.85|0.97|coin|measure|low|judged, SCHEDULE|if not, a smaller fix does
+guard_ok|0.6|0.85|0.97|coin|measure|high|judged; never run on a real drive processor|our checks inside the drive and its fault wire work on real hardware. If not, only the separate card acts. The same for every route, because they are the same checks
+false_stop|0.02|0.5|11|log|measure|low|judged from our simulation|false stops that remove torque, per supply branch in 500 h. GUARD's repaired arrangement had none on 1,400 arms, but allows up to 8.6 per arm, 11 per branch. Until 2026-12-22 we used 0.3, 4.5, 30 from WATCHER. The same for every route
+stop_usd|5|30|300|log|judged|low|judged|cost of one false stop in time and wear, USD
+harm_usd|2000|30000|1000000|log|owner|low|judged|cost of one runaway joint, USD
+powered_h|500|2000|10000|log|owner|low|judged|powered hours the comparison covers
+common_faults|0.2|1|5|log|judged|high|judged, FAULTTREE|set-up, operator and wiring faults against FAULTTREE. The same for every drive
+custom_bugs|0.1|1|4|log|judged|low|judged, FAULTTREE|dangerous bugs in Revision E's new firmware against FAULTTREE
+custom_flaws|0.2|1|3|log|judged|low|judged, FAULTTREE|dangerous design flaws in a first own power board against FAULTTREE
+self_catch|0|0.05|0.3|tri|judged|high|judged|share of faults an own drive's built-in cut catches with no watcher
+sense_ok|0.3|0.6|0.9|coin|measure|high|judged; SHORT found the transistors unproven|a revised c1 with 20 milliohm, 10 ohm, small diodes and a power diode per phase stays quiet and survives. Same range as before: SHORT's new network passes in simulation, but the transistors stay unproven. It now decides the changed copy's fingers too
+sense_h|20|50|150|log|old|high|estimate|hours to design, fit and test that change once
+sense_joint_h|0.5|1.5|4|log|old|high|estimate|hours to rework one c1: new resistors, cut traces, diodes
+sense_usd|50|200|700|log|old|high|estimate|cash for that change, spare boards included
+hours_week|5|15|40|log|owner|high|not stated by the owner|spare hours a week
+hour_usd|0|25|80|tri|owner|low|judged; the project uses 45|what an hour of the owner's design work costs him. 0: he enjoys it or it is free
+month_usd|0|300|1500|tri|owner|low|judged|what each month's wait for a working joint costs him
+learner|1|1.4|2.5|tri|judged|low|estimate, SCHEDULE|a beginner's bench time against an engineer's
+paper|0.4|0.9|1.5|tri|judged|low|estimate, SCHEDULE|design hours after software help
+custom_h|0.4|1|2.5|log|judged|low|estimate, SCHEDULE|Revision E design, firmware and test hours against SCHEDULE's likely 2,310
+fork_h|0.4|1|2.3|log|judged|low|estimate, SCHEDULE|the same for a changed copy of moteus, likely 610
+finger_small|0.5|0.8|1|tri|judged|low|judged|share of the own-board work left if only fingers use it
+custom_first|0.1|0.3|0.5|tri|judged|high|estimate, SCHEDULE|chance that each Revision E board needs no replacement
+fork_first|0.25|0.55|0.75|tri|judged|high|estimate, SCHEDULE|the same for a changed copy
+stop_h|0.6|1|2.3|log|judged|high|estimate, STOPBOARD|stop board hours against STOPBOARD's likely 747 for both boards, expected replacements included. Its own low and high are 0.52 and 2.3 of its likely sum. Until 2026-12-22: against SCHEDULE's likely 260 plus one replacement, for one board
+custom_watch|0.3|0.6|1|tri|judged|low|judged|share of the logic board work left when every loaded joint has our own board with a stop input. It needs the same watcher, and the whole branch board. Now for a changed copy as well as Revision E
+custom_usd|1000|1900|4000|log|judged|low|estimate, SCHEDULE|one order of own Revision E boards, USD
+fork_usd|900|1500|3000|log|judged|low|estimate, SCHEDULE|one order of changed copies, USD
+custom_robot|-500|554|4158|tri|judged|low|estimate, ARCHITECTURE|24 joints with custom cards minus with moteus, USD. Lean card 554, card as costed 4,158
+fork_robot|300|1221|3000|tri|judged|low|estimate, MINCUSTOM|the same for a changed copy
+board_weeks|3|5|10|tri|judged|low|estimate, SCHEDULE|weeks for one board order
+in_stock|0.7|0.9|0.95|coin|measure|low|judged; processor shows a 52-week lead time|moteus boards can be bought when wanted
+out_months|3|6|12|tri|judged|high|judged|wait if they cannot
+same_chip|0.4|0.8|1|tri|judged|low|judged, SUPPLY|share of that wait that an own board suffers too, because it needs the same chips
+w_open|0|15000|60000|tri|owner|high|judged weight on a stated wish|USD for going from a closed drive to one whose every part is the owner's design
+w_sim|0|15000|60000|tri|owner|low|judged weight on a stated wish|USD for going from a drive that cannot be simulated to one simulated faithfully
+sense_scope|0.5|0.75|1|tri|judged|high|estimate|share of a fingers-only changed copy's design and test hours that a revised c1 needs. It has the same protection, but no stop input. Its replacements, boards and delay are those of a changed copy
+addon_h|0.4|1|2.7|log|judged|high|estimate, OPEN-HARDWARE stage 2|hours for our own checks in the open firmware against 150 likely (60 to 400). Charged to bought drives and changed copies on arms and legs. Revision E's own 600 h of fault and limit firmware already include them
+check_ok|0.5|0.8|0.95|coin|measure|low|judged from CURRENTCHECK; never on hardware|our current check in the drive's firmware stops a strong wrong output (70% of full voltage or more) on real hardware, and leaves healthy drives alone. For bought drives and changed copies. Up from 0.4, 0.7, 0.9, because it is now written, was attacked by a reviewer, runs in the maker's code, stopped 60 of 60 planted faults at 70% and at 100%, and stopped 0 of 200 fresh healthy heavy joints. The top stays at 0.95, because nothing ran on a real board and real switching noise near 140 A is unknown. The low end stays at 0.5, because in harsh work near top speed it stopped 188 of 200 machines with the small motors an arm uses. It says nothing about weaker outputs, which count on every route
+own_ok|0.5|0.8|0.95|coin|judged|high|judged; no Revision E board exists|the same for Revision E's own stop, which is its converter's range. Same odds as check_ok, because it too has only run in simulation, stopped 60 of 60 planted faults on the heavy joint at 70% and at 100%, and stopped 77 of 200 healthy heavy joints when torque jumped. On the arm it stopped 44 of 60 at 70%, which is already in the distances we use. A draw of its own, because it is other code on another board. Counted as certain until 2026-12-22

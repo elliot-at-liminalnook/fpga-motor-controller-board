@@ -1,0 +1,29 @@
+schema = 1
+about = "Half lost bus, at rest: the drives stop hearing the program, but messages from the drives would still arrive. The program must notice."
+robot = "../../demo/robots/knee1"
+script = "../../demo/scripts/move.py"
+duration_s = 1.3
+control_hz = 500
+expect = "stale"
+# By hand: an answer is too old 0.1 s after its question left, noticed at the next 2 ms cycle or the one after.
+end_from_s = 0.79
+end_to_s = 0.81
+
+[args.moves]
+left_knee = [[0.10, 0.45, 0.8]]
+left_hip_pitch = [[0.10, 0.45, -0.4]]
+left_ankle_pitch = [[0.10, 0.45, -0.3]]
+
+[[fault]]
+t = 0.7
+target = "host"
+type = "silent"
+[[check]]
+name = "still at its place when the program noticed"
+signal = "truth/left_knee/q_rad"
+measure = "mean"
+from_s = 0.78
+to_s = 0.80
+limit = 0.82
+at_least = 0.78
+why = "design: 0.02 rad. The drives hold their last target until their own 0.1 s runs out at 0.8 s"

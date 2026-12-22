@@ -1,0 +1,15 @@
+{
+ "label": "our simulation; development machines only",
+ "command": "studies/weakout/run_forms.sh tune_hot, then ...forms table",
+ "machines": 0,
+ "note": "how many machines need each value, field weakening left out. error_ohm: our addition to the voltage rule. monitor: one factor on ANG12, ANG48 and RATES. 99: not even the largest value tried (0.8, or 3 times)",
+ "needed": {
+  "cold": {},
+  "winding 51 degrees warmer": {},
+  "winding 102 degrees warmer": {},
+  "30 % less inductance": {},
+  "102 degrees warmer and 30 % less inductance": {},
+  "cold, setting raised by 20 %": {},
+  "102 degrees warmer, setting raised by 20 %": {}
+ }
+}

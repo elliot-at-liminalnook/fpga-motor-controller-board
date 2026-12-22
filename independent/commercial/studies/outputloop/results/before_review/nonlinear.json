@@ -1,0 +1,2042 @@
+[
+{
+"joint": "heavy_stiff",
+"fc": 200,
+"place": "drive30k",
+"sensor": "none",
+"cap": 1000000000.0,
+"damped": false,
+"gains": [
+0.0,
+100.0
+],
+"linear_track": null,
+"linear_correct": null,
+"shakes_as_tuned": false,
+"share_kept": 1.0,
+"reversing_0.05": {
+"bw": 22.59,
+"slow_gain": 0.9608,
+"mean_error": 6.485e-15,
+"residual": 0.716,
+"shakes": false
+},
+"preloaded_0.05": {
+"bw": 113.7,
+"slow_gain": 0.8558,
+"mean_error": -0.03237,
+"residual": 0.01826,
+"shakes": false
+},
+"reversing_0.2": {
+"bw": 36.69,
+"slow_gain": 0.95,
+"mean_error": 2.241e-14,
+"residual": 1.336,
+"shakes": false
+},
+"preloaded_0.2": {
+"bw": 113.7,
+"slow_gain": 0.7962,
+"mean_error": -0.3032,
+"residual": 0.1888,
+"shakes": false
+}
+},
+{
+"joint": "heavy_stiff",
+"fc": 200,
+"place": "drive30k",
+"sensor": "torque",
+"cap": 80,
+"damped": true,
+"gains": [
+6.144e-06,
+1143.0,
+0.0025,
+236000.0
+],
+"linear_track": 66.01,
+"linear_correct": 91.33,
+"shakes_as_tuned": true,
+"share_kept": 0.05,
+"reversing_0.05": {
+"bw": 16.35,
+"slow_gain": 1.018,
+"mean_error": 4.402e-06,
+"residual": 0.7995,
+"shakes": false
+},
+"preloaded_0.05": {
+"bw": 82.33,
+"slow_gain": 1.011,
+"mean_error": -0.0003321,
+"residual": 0.02914,
+"shakes": false
+},
+"reversing_0.2": {
+"bw": 26.56,
+"slow_gain": 1.01,
+"mean_error": -3.809e-06,
+"residual": 1.254,
+"shakes": false
+},
+"preloaded_0.2": {
+"bw": 59.59,
+"slow_gain": 1.037,
+"mean_error": -0.001941,
+"residual": 0.2499,
+"shakes": false
+}
+},
+{
+"joint": "heavy_stiff",
+"fc": 1000,
+"place": "drive30k",
+"sensor": "none",
+"cap": 1000000000.0,
+"damped": false,
+"gains": [
+0.0,
+100.0
+],
+"linear_track": null,
+"linear_correct": null,
+"shakes_as_tuned": false,
+"share_kept": 1.0,
+"reversing_0.05": {
+"bw": 22.59,
+"slow_gain": 0.9609,
+"mean_error": 7.764e-15,
+"residual": 0.716,
+"shakes": false
+},
+"preloaded_0.05": {
+"bw": 113.7,
+"slow_gain": 0.8559,
+"mean_error": -0.03237,
+"residual": 0.01826,
+"shakes": false
+},
+"reversing_0.2": {
+"bw": 36.69,
+"slow_gain": 0.9501,
+"mean_error": -2.424e-14,
+"residual": 1.336,
+"shakes": false
+},
+"preloaded_0.2": {
+"bw": 96.77,
+"slow_gain": 0.7963,
+"mean_error": -0.3032,
+"residual": 0.1888,
+"shakes": false
+}
+},
+{
+"joint": "heavy_stiff",
+"fc": 1000,
+"place": "drive30k",
+"sensor": "torque",
+"cap": 80,
+"damped": true,
+"gains": [
+1.098,
+0.005578,
+0.001577,
+6226.0
+],
+"linear_track": 80.0,
+"linear_correct": 155.8,
+"shakes_as_tuned": false,
+"share_kept": 1.0,
+"reversing_0.05": {
+"bw": 31.22,
+"slow_gain": 0.9903,
+"mean_error": 3.185e-05,
+"residual": 0.2991,
+"shakes": false
+},
+"preloaded_0.05": {
+"bw": 255.2,
+"slow_gain": 0.8677,
+"mean_error": -0.02972,
+"residual": 0.02038,
+"shakes": false
+},
+"reversing_0.2": {
+"bw": 43.13,
+"slow_gain": 0.9616,
+"mean_error": -3.477e-05,
+"residual": 0.5164,
+"shakes": false
+},
+"preloaded_0.2": {
+"bw": 255.2,
+"slow_gain": 0.9065,
+"mean_error": -0.1456,
+"residual": 0.1862,
+"shakes": false
+}
+},
+{
+"joint": "heavy_stiff",
+"fc": 5000,
+"place": "drive30k",
+"sensor": "none",
+"cap": 1000000000.0,
+"damped": false,
+"gains": [
+0.0,
+100.0
+],
+"linear_track": null,
+"linear_correct": null,
+"shakes_as_tuned": false,
+"share_kept": 1.0,
+"reversing_0.05": {
+"bw": 22.59,
+"slow_gain": 0.9608,
+"mean_error": -9.002e-15,
+"residual": 0.7156,
+"shakes": false
+},
+"preloaded_0.05": {
+"bw": 113.7,
+"slow_gain": 0.8559,
+"mean_error": -0.03237,
+"residual": 0.01826,
+"shakes": false
+},
+"reversing_0.2": {
+"bw": 36.69,
+"slow_gain": 0.9501,
+"mean_error": -3.27e-14,
+"residual": 1.336,
+"shakes": false
+},
+"preloaded_0.2": {
+"bw": 96.77,
+"slow_gain": 0.7963,
+"mean_error": -0.3032,
+"residual": 0.1888,
+"shakes": false
+}
+},
+{
+"joint": "heavy_stiff",
+"fc": 5000,
+"place": "drive30k",
+"sensor": "torque",
+"cap": 80,
+"damped": true,
+"gains": [
+1.321,
+2.743e-05,
+0.001339,
+4807.0
+],
+"linear_track": 80.0,
+"linear_correct": 154.2,
+"shakes_as_tuned": false,
+"share_kept": 1.0,
+"reversing_0.05": {
+"bw": 36.69,
+"slow_gain": 0.9829,
+"mean_error": -2.035e-06,
+"residual": 0.2966,
+"shakes": false
+},
+"preloaded_0.05": {
+"bw": 255.2,
+"slow_gain": 0.8797,
+"mean_error": -0.02794,
+"residual": 0.01917,
+"shakes": false
+},
+"reversing_0.2": {
+"bw": 50.69,
+"slow_gain": 0.9641,
+"mean_error": -6.447e-08,
+"residual": 0.5023,
+"shakes": false
+},
+"preloaded_0.2": {
+"bw": 255.2,
+"slow_gain": 0.9163,
+"mean_error": -0.1316,
+"residual": 0.1725,
+"shakes": false
+}
+},
+{
+"joint": "heavy_stiff",
+"fc": 1000,
+"place": "drive4k",
+"sensor": "torque",
+"cap": 80,
+"damped": true,
+"gains": [
+6.144e-06,
+626.3,
+0.001336,
+148800.0
+],
+"linear_track": 58.79,
+"linear_correct": 109.3,
+"shakes_as_tuned": true,
+"share_kept": 0.1,
+"reversing_0.05": {
+"bw": 16.35,
+"slow_gain": 1.016,
+"mean_error": 3.799e-06,
+"residual": 0.8196,
+"shakes": false
+},
+"preloaded_0.05": {
+"bw": 70.04,
+"slow_gain": 1.011,
+"mean_error": -0.0002842,
+"residual": 0.02701,
+"shakes": false
+},
+"reversing_0.2": {
+"bw": 26.56,
+"slow_gain": 1.009,
+"mean_error": -4.762e-06,
+"residual": 1.277,
+"shakes": false
+},
+"preloaded_0.2": {
+"bw": 59.59,
+"slow_gain": 1.034,
+"mean_error": -0.001669,
+"residual": 0.2337,
+"shakes": false
+}
+},
+{
+"joint": "heavy_stiff",
+"fc": 1000,
+"place": "drive2k",
+"sensor": "torque",
+"cap": 80,
+"damped": true,
+"gains": [
+6.144e-06,
+117.5,
+0.0003688,
+1203000.0
+],
+"linear_track": 41.49,
+"linear_correct": 17.15,
+"shakes_as_tuned": true,
+"share_kept": 0.6,
+"reversing_0.05": {
+"bw": 16.35,
+"slow_gain": 1.015,
+"mean_error": 9.355e-05,
+"residual": 0.8236,
+"shakes": false
+},
+"preloaded_0.05": {
+"bw": 82.33,
+"slow_gain": 1.012,
+"mean_error": -0.0003034,
+"residual": 0.02511,
+"shakes": false
+},
+"reversing_0.2": {
+"bw": 26.56,
+"slow_gain": 1.009,
+"mean_error": -6.572e-06,
+"residual": 1.257,
+"shakes": false
+},
+"preloaded_0.2": {
+"bw": 59.59,
+"slow_gain": 1.033,
+"mean_error": -0.00168,
+"residual": 0.2174,
+"shakes": false
+}
+},
+{
+"joint": "heavy_stiff",
+"fc": 1000,
+"place": "host2ms",
+"sensor": "torque",
+"cap": 80,
+"damped": true,
+"gains": [
+0.01435,
+22.23,
+9.038e-05,
+0.9149
+],
+"linear_track": 41.56,
+"linear_correct": 3.459,
+"shakes_as_tuned": false,
+"share_kept": 1.0,
+"reversing_0.05": {
+"bw": 19.22,
+"slow_gain": 1.046,
+"mean_error": -3.22e-05,
+"residual": 0.7176,
+"shakes": false
+},
+"preloaded_0.05": {
+"bw": 70.04,
+"slow_gain": 0.9826,
+"mean_error": -0.0007347,
+"residual": 0.04277,
+"shakes": false
+},
+"reversing_0.2": {
+"bw": 26.56,
+"slow_gain": 1.019,
+"mean_error": 9.137e-06,
+"residual": 1.215,
+"shakes": false
+},
+"preloaded_0.2": {
+"bw": 59.59,
+"slow_gain": 1.052,
+"mean_error": -0.005338,
+"residual": 0.3722,
+"shakes": false
+}
+},
+{
+"joint": "heavy_mid",
+"fc": 200,
+"place": "drive30k",
+"sensor": "none",
+"cap": 1000000000.0,
+"damped": false,
+"gains": [
+0.0,
+100.0
+],
+"linear_track": null,
+"linear_correct": null,
+"shakes_as_tuned": false,
+"share_kept": 1.0,
+"reversing_0.05": {
+"bw": 16.35,
+"slow_gain": 0.9217,
+"mean_error": 2.046e-05,
+"residual": 0.3903,
+"shakes": false
+},
+"preloaded_0.05": {
+"bw": 0.0,
+"slow_gain": 0.6427,
+"mean_error": -0.07237,
+"residual": 0.0863,
+"shakes": false
+},
+"reversing_0.2": {
+"bw": 19.22,
+"slow_gain": 0.9304,
+"mean_error": -2.527e-14,
+"residual": 0.7029,
+"shakes": false
+},
+"preloaded_0.2": {
+"bw": 26.56,
+"slow_gain": 0.8336,
+"mean_error": -0.2773,
+"residual": 0.4761,
+"shakes": false
+}
+},
+{
+"joint": "heavy_mid",
+"fc": 200,
+"place": "drive30k",
+"sensor": "torque",
+"cap": 80,
+"damped": true,
+"gains": [
+0.4035,
+9.706,
+0.005457,
+1006.0
+],
+"linear_track": 110.9,
+"linear_correct": 80.0,
+"shakes_as_tuned": false,
+"share_kept": 1.0,
+"reversing_0.05": {
+"bw": 31.22,
+"slow_gain": 0.9937,
+"mean_error": 2.408e-06,
+"residual": 0.2345,
+"shakes": false
+},
+"preloaded_0.05": {
+"bw": 82.33,
+"slow_gain": 0.9138,
+"mean_error": -0.002808,
+"residual": 0.1001,
+"shakes": false
+},
+"reversing_0.2": {
+"bw": 59.59,
+"slow_gain": 0.9944,
+"mean_error": 1.657e-06,
+"residual": 0.3992,
+"shakes": false
+},
+"preloaded_0.2": {
+"bw": 82.33,
+"slow_gain": 0.9937,
+"mean_error": -0.009139,
+"residual": 0.4223,
+"shakes": false
+}
+},
+{
+"joint": "heavy_mid",
+"fc": 1000,
+"place": "drive30k",
+"sensor": "none",
+"cap": 1000000000.0,
+"damped": false,
+"gains": [
+0.0,
+100.0
+],
+"linear_track": null,
+"linear_correct": null,
+"shakes_as_tuned": false,
+"share_kept": 1.0,
+"reversing_0.05": {
+"bw": 16.35,
+"slow_gain": 0.9218,
+"mean_error": 1.13e-15,
+"residual": 0.3902,
+"shakes": false
+},
+"preloaded_0.05": {
+"bw": 0.0,
+"slow_gain": 0.6427,
+"mean_error": -0.07237,
+"residual": 0.08631,
+"shakes": false
+},
+"reversing_0.2": {
+"bw": 19.22,
+"slow_gain": 0.9304,
+"mean_error": -1.268e-14,
+"residual": 0.7029,
+"shakes": false
+},
+"preloaded_0.2": {
+"bw": 26.56,
+"slow_gain": 0.8336,
+"mean_error": -0.2774,
+"residual": 0.4761,
+"shakes": false
+}
+},
+{
+"joint": "heavy_mid",
+"fc": 1000,
+"place": "drive30k",
+"sensor": "torque",
+"cap": 80,
+"damped": true,
+"gains": [
+0.3248,
+100.2,
+0.007542,
+127.9
+],
+"linear_track": 162.5,
+"linear_correct": 83.13,
+"shakes_as_tuned": false,
+"share_kept": 1.0,
+"reversing_0.05": {
+"bw": 11.84,
+"slow_gain": 1.013,
+"mean_error": -2.509e-06,
+"residual": 0.2308,
+"shakes": false
+},
+"preloaded_0.05": {
+"bw": 133.7,
+"slow_gain": 1.041,
+"mean_error": -0.0003806,
+"residual": 0.07398,
+"shakes": false
+},
+"reversing_0.2": {
+"bw": 82.33,
+"slow_gain": 1.012,
+"mean_error": -2.45e-07,
+"residual": 0.3353,
+"shakes": false
+},
+"preloaded_0.2": {
+"bw": 113.7,
+"slow_gain": 1.031,
+"mean_error": -0.0008491,
+"residual": 0.2733,
+"shakes": false
+}
+},
+{
+"joint": "heavy_mid",
+"fc": 5000,
+"place": "drive30k",
+"sensor": "none",
+"cap": 1000000000.0,
+"damped": false,
+"gains": [
+0.0,
+100.0
+],
+"linear_track": null,
+"linear_correct": null,
+"shakes_as_tuned": false,
+"share_kept": 1.0,
+"reversing_0.05": {
+"bw": 16.35,
+"slow_gain": 0.9218,
+"mean_error": 5.905e-15,
+"residual": 0.3903,
+"shakes": false
+},
+"preloaded_0.05": {
+"bw": 0.0,
+"slow_gain": 0.6427,
+"mean_error": -0.07237,
+"residual": 0.08631,
+"shakes": false
+},
+"reversing_0.2": {
+"bw": 19.22,
+"slow_gain": 0.9304,
+"mean_error": -3.302e-14,
+"residual": 0.7028,
+"shakes": false
+},
+"preloaded_0.2": {
+"bw": 26.56,
+"slow_gain": 0.8336,
+"mean_error": -0.2774,
+"residual": 0.4761,
+"shakes": false
+}
+},
+{
+"joint": "heavy_mid",
+"fc": 5000,
+"place": "drive30k",
+"sensor": "torque",
+"cap": 80,
+"damped": true,
+"gains": [
+13.05,
+0.006437,
+0.001714,
+5722.0
+],
+"linear_track": 80.0,
+"linear_correct": 126.9,
+"shakes_as_tuned": false,
+"share_kept": 1.0,
+"reversing_0.05": {
+"bw": 50.69,
+"slow_gain": 0.9888,
+"mean_error": 1.444e-06,
+"residual": 0.121,
+"shakes": false
+},
+"preloaded_0.05": {
+"bw": 96.77,
+"slow_gain": 0.9823,
+"mean_error": -0.004415,
+"residual": 0.01391,
+"shakes": false
+},
+"reversing_0.2": {
+"bw": 70.04,
+"slow_gain": 0.9967,
+"mean_error": 8.265e-06,
+"residual": 0.1909,
+"shakes": false
+},
+"preloaded_0.2": {
+"bw": 133.7,
+"slow_gain": 0.9935,
+"mean_error": -0.01106,
+"residual": 0.05368,
+"shakes": false
+}
+},
+{
+"joint": "heavy_mid",
+"fc": 1000,
+"place": "drive4k",
+"sensor": "torque",
+"cap": 80,
+"damped": true,
+"gains": [
+4.046,
+6.144e-06,
+0.003671,
+1203000.0
+],
+"linear_track": 47.08,
+"linear_correct": 78.96,
+"shakes_as_tuned": false,
+"share_kept": 1.0,
+"reversing_0.05": {
+"bw": 31.22,
+"slow_gain": 0.9684,
+"mean_error": 1.065e-08,
+"residual": 0.1739,
+"shakes": false
+},
+"preloaded_0.05": {
+"bw": 59.59,
+"slow_gain": 0.9469,
+"mean_error": -0.01312,
+"residual": 0.03464,
+"shakes": false
+},
+"reversing_0.2": {
+"bw": 43.13,
+"slow_gain": 0.9896,
+"mean_error": 1.344e-08,
+"residual": 0.2759,
+"shakes": false
+},
+"preloaded_0.2": {
+"bw": 59.59,
+"slow_gain": 0.9785,
+"mean_error": -0.03865,
+"residual": 0.138,
+"shakes": false
+}
+},
+{
+"joint": "heavy_mid",
+"fc": 1000,
+"place": "drive2k",
+"sensor": "torque",
+"cap": 80,
+"damped": true,
+"gains": [
+0.3995,
+9.614,
+0.005022,
+486.6
+],
+"linear_track": 209.3,
+"linear_correct": 74.09,
+"shakes_as_tuned": false,
+"share_kept": 1.0,
+"reversing_0.05": {
+"bw": 31.22,
+"slow_gain": 1.003,
+"mean_error": 1.514e-05,
+"residual": 0.2459,
+"shakes": false
+},
+"preloaded_0.05": {
+"bw": 133.7,
+"slow_gain": 0.9181,
+"mean_error": -0.00255,
+"residual": 0.09891,
+"shakes": false
+},
+"reversing_0.2": {
+"bw": 59.59,
+"slow_gain": 0.9942,
+"mean_error": 0.0001124,
+"residual": 0.4132,
+"shakes": false
+},
+"preloaded_0.2": {
+"bw": 113.7,
+"slow_gain": 0.9938,
+"mean_error": -0.009247,
+"residual": 0.4221,
+"shakes": false
+}
+},
+{
+"joint": "heavy_mid",
+"fc": 1000,
+"place": "host2ms",
+"sensor": "torque",
+"cap": 80,
+"damped": true,
+"gains": [
+6.144e-06,
+128.7,
+0.001857,
+3272.0
+],
+"linear_track": 16.21,
+"linear_correct": 16.08,
+"shakes_as_tuned": false,
+"share_kept": 1.0,
+"reversing_0.05": {
+"bw": 13.91,
+"slow_gain": 1.016,
+"mean_error": -2.684e-05,
+"residual": 0.5913,
+"shakes": false
+},
+"preloaded_0.05": {
+"bw": 13.91,
+"slow_gain": 1.039,
+"mean_error": -9.21e-05,
+"residual": 0.06604,
+"shakes": false
+},
+"reversing_0.2": {
+"bw": 13.91,
+"slow_gain": 1.012,
+"mean_error": -9.985e-06,
+"residual": 0.7854,
+"shakes": false
+},
+"preloaded_0.2": {
+"bw": 13.91,
+"slow_gain": 1.029,
+"mean_error": -0.0005557,
+"residual": 0.2638,
+"shakes": false
+}
+},
+{
+"joint": "sea",
+"fc": 200,
+"place": "drive30k",
+"sensor": "none",
+"cap": 1000000000.0,
+"damped": false,
+"gains": [
+0.0,
+100.0
+],
+"linear_track": null,
+"linear_correct": null,
+"shakes_as_tuned": false,
+"share_kept": 1.0,
+"reversing_0.05": {
+"bw": 2.763,
+"slow_gain": 1.228,
+"mean_error": 8.081e-07,
+"residual": 0.3582,
+"shakes": false
+},
+"preloaded_0.05": {
+"bw": 2.763,
+"slow_gain": 1.062,
+"mean_error": -0.1283,
+"residual": 0.4957,
+"shakes": false
+},
+"reversing_0.2": {
+"bw": 2.351,
+"slow_gain": 1.25,
+"mean_error": -1.862e-06,
+"residual": 1.321,
+"shakes": false
+},
+"preloaded_0.2": {
+"bw": 2.351,
+"slow_gain": 1.118,
+"mean_error": -0.3735,
+"residual": 2.211,
+"shakes": false
+}
+},
+{
+"joint": "sea",
+"fc": 200,
+"place": "drive30k",
+"sensor": "torque",
+"cap": 80,
+"damped": true,
+"gains": [
+15.34,
+0.0001467,
+0.1864,
+106.1
+],
+"linear_track": 80.0,
+"linear_correct": 80.0,
+"shakes_as_tuned": false,
+"share_kept": 1.0,
+"reversing_0.05": {
+"bw": 31.22,
+"slow_gain": 1.004,
+"mean_error": 3.103e-06,
+"residual": 0.02873,
+"shakes": false
+},
+"preloaded_0.05": {
+"bw": 36.69,
+"slow_gain": 1.001,
+"mean_error": -0.002548,
+"residual": 0.02257,
+"shakes": false
+},
+"reversing_0.2": {
+"bw": 13.91,
+"slow_gain": 1.008,
+"mean_error": 1.59e-07,
+"residual": 0.1431,
+"shakes": false
+},
+"preloaded_0.2": {
+"bw": 13.91,
+"slow_gain": 1.005,
+"mean_error": -0.007405,
+"residual": 0.07468,
+"shakes": false
+}
+},
+{
+"joint": "sea",
+"fc": 1000,
+"place": "drive30k",
+"sensor": "none",
+"cap": 1000000000.0,
+"damped": false,
+"gains": [
+0.0,
+100.0
+],
+"linear_track": null,
+"linear_correct": null,
+"shakes_as_tuned": false,
+"share_kept": 1.0,
+"reversing_0.05": {
+"bw": 2.763,
+"slow_gain": 1.228,
+"mean_error": 9.355e-07,
+"residual": 0.3582,
+"shakes": false
+},
+"preloaded_0.05": {
+"bw": 2.763,
+"slow_gain": 1.062,
+"mean_error": -0.1283,
+"residual": 0.4958,
+"shakes": false
+},
+"reversing_0.2": {
+"bw": 2.351,
+"slow_gain": 1.25,
+"mean_error": 6.05e-08,
+"residual": 1.321,
+"shakes": false
+},
+"preloaded_0.2": {
+"bw": 2.351,
+"slow_gain": 1.118,
+"mean_error": -0.3735,
+"residual": 2.211,
+"shakes": false
+}
+},
+{
+"joint": "sea",
+"fc": 1000,
+"place": "drive30k",
+"sensor": "torque",
+"cap": 80,
+"damped": true,
+"gains": [
+18.79,
+478.3,
+0.2131,
+58.76
+],
+"linear_track": 80.0,
+"linear_correct": 80.01,
+"shakes_as_tuned": false,
+"share_kept": 1.0,
+"reversing_0.05": {
+"bw": 31.22,
+"slow_gain": 1.006,
+"mean_error": 4.366e-07,
+"residual": 0.02678,
+"shakes": false
+},
+"preloaded_0.05": {
+"bw": 36.69,
+"slow_gain": 1.01,
+"mean_error": 0.0002635,
+"residual": 0.02014,
+"shakes": false
+},
+"reversing_0.2": {
+"bw": 16.35,
+"slow_gain": 1.004,
+"mean_error": -1.057e-05,
+"residual": 0.1119,
+"shakes": false
+},
+"preloaded_0.2": {
+"bw": 13.91,
+"slow_gain": 1.008,
+"mean_error": 5.092e-07,
+"residual": 0.06262,
+"shakes": false
+}
+},
+{
+"joint": "sea",
+"fc": 5000,
+"place": "drive30k",
+"sensor": "none",
+"cap": 1000000000.0,
+"damped": false,
+"gains": [
+0.0,
+100.0
+],
+"linear_track": null,
+"linear_correct": null,
+"shakes_as_tuned": false,
+"share_kept": 1.0,
+"reversing_0.05": {
+"bw": 2.763,
+"slow_gain": 1.228,
+"mean_error": 3.548e-06,
+"residual": 0.3582,
+"shakes": false
+},
+"preloaded_0.05": {
+"bw": 2.763,
+"slow_gain": 1.062,
+"mean_error": -0.1283,
+"residual": 0.4958,
+"shakes": false
+},
+"reversing_0.2": {
+"bw": 2.351,
+"slow_gain": 1.25,
+"mean_error": 4.466e-06,
+"residual": 1.321,
+"shakes": false
+},
+"preloaded_0.2": {
+"bw": 2.351,
+"slow_gain": 1.118,
+"mean_error": -0.3735,
+"residual": 2.211,
+"shakes": false
+}
+},
+{
+"joint": "sea",
+"fc": 5000,
+"place": "drive30k",
+"sensor": "torque",
+"cap": 80,
+"damped": true,
+"gains": [
+137.3,
+77750.0,
+0.0006637,
+51.08
+],
+"linear_track": 56.33,
+"linear_correct": 86.56,
+"shakes_as_tuned": false,
+"share_kept": 1.0,
+"reversing_0.05": {
+"bw": 31.22,
+"slow_gain": 1.0,
+"mean_error": 1.635e-05,
+"residual": 0.03677,
+"shakes": false
+},
+"preloaded_0.05": {
+"bw": 36.69,
+"slow_gain": 1.0,
+"mean_error": 7.512e-06,
+"residual": 0.003744,
+"shakes": false
+},
+"reversing_0.2": {
+"bw": 16.35,
+"slow_gain": 1.0,
+"mean_error": 1.298e-05,
+"residual": 0.1425,
+"shakes": false
+},
+"preloaded_0.2": {
+"bw": 13.91,
+"slow_gain": 1.0,
+"mean_error": -6.767e-05,
+"residual": 0.002589,
+"shakes": false
+}
+},
+{
+"joint": "sea",
+"fc": 1000,
+"place": "drive4k",
+"sensor": "torque",
+"cap": 80,
+"damped": true,
+"gains": [
+93.79,
+6.144e-06,
+0.03896,
+179.0
+],
+"linear_track": 236.7,
+"linear_correct": 65.21,
+"shakes_as_tuned": false,
+"share_kept": 1.0,
+"reversing_0.05": {
+"bw": 26.56,
+"slow_gain": 1.001,
+"mean_error": -4.673e-05,
+"residual": 0.02796,
+"shakes": false
+},
+"preloaded_0.05": {
+"bw": 36.69,
+"slow_gain": 1.001,
+"mean_error": -0.0006081,
+"residual": 0.005588,
+"shakes": false
+},
+"reversing_0.2": {
+"bw": 16.35,
+"slow_gain": 1.002,
+"mean_error": 2.073e-05,
+"residual": 0.144,
+"shakes": false
+},
+"preloaded_0.2": {
+"bw": 13.91,
+"slow_gain": 1.001,
+"mean_error": -0.001485,
+"residual": 0.01545,
+"shakes": false
+}
+},
+{
+"joint": "sea",
+"fc": 1000,
+"place": "drive2k",
+"sensor": "torque",
+"cap": 80,
+"damped": true,
+"gains": [
+66.23,
+9187.0,
+0.0317,
+696.9
+],
+"linear_track": 24.82,
+"linear_correct": 38.14,
+"shakes_as_tuned": false,
+"share_kept": 1.0,
+"reversing_0.05": {
+"bw": 31.22,
+"slow_gain": 1.0,
+"mean_error": 0.0001578,
+"residual": 0.0357,
+"shakes": false
+},
+"preloaded_0.05": {
+"bw": 36.69,
+"slow_gain": 1.001,
+"mean_error": 6.153e-05,
+"residual": 0.004564,
+"shakes": false
+},
+"reversing_0.2": {
+"bw": 16.35,
+"slow_gain": 1.0,
+"mean_error": -0.0002033,
+"residual": 0.1693,
+"shakes": false
+},
+"preloaded_0.2": {
+"bw": 13.91,
+"slow_gain": 1.0,
+"mean_error": -7.683e-05,
+"residual": 0.01065,
+"shakes": false
+}
+},
+{
+"joint": "sea",
+"fc": 1000,
+"place": "host2ms",
+"sensor": "torque",
+"cap": 80,
+"damped": true,
+"gains": [
+12.06,
+144.3,
+0.05089,
+197.6
+],
+"linear_track": 8.436,
+"linear_correct": 13.58,
+"shakes_as_tuned": false,
+"share_kept": 1.0,
+"reversing_0.05": {
+"bw": 10.07,
+"slow_gain": 1.015,
+"mean_error": 7.746e-07,
+"residual": 0.04012,
+"shakes": false
+},
+"preloaded_0.05": {
+"bw": 10.07,
+"slow_gain": 1.02,
+"mean_error": 0.0001885,
+"residual": 0.03477,
+"shakes": false
+},
+"reversing_0.2": {
+"bw": 10.07,
+"slow_gain": 1.012,
+"mean_error": 0.0001631,
+"residual": 0.1301,
+"shakes": false
+},
+"preloaded_0.2": {
+"bw": 13.91,
+"slow_gain": 1.018,
+"mean_error": -0.0001634,
+"residual": 0.1162,
+"shakes": false
+}
+},
+{
+"joint": "harmonic",
+"fc": 200,
+"place": "drive30k",
+"sensor": "none",
+"cap": 1000000000.0,
+"damped": false,
+"gains": [
+0.0,
+100.0
+],
+"linear_track": null,
+"linear_correct": null,
+"shakes_as_tuned": false,
+"share_kept": 1.0,
+"reversing_0.05": {
+"bw": 0.0,
+"slow_gain": 0.5107,
+"mean_error": 0.001213,
+"residual": 0.05007,
+"shakes": false
+},
+"preloaded_0.05": {
+"bw": 0.0,
+"slow_gain": 0.4652,
+"mean_error": -0.08951,
+"residual": 0.04994,
+"shakes": false
+},
+"reversing_0.2": {
+"bw": 11.84,
+"slow_gain": 0.7706,
+"mean_error": -6.309e-14,
+"residual": 0.7808,
+"shakes": false
+},
+"preloaded_0.2": {
+"bw": 0.0,
+"slow_gain": 0.6389,
+"mean_error": -0.8035,
+"residual": 0.8558,
+"shakes": false
+}
+},
+{
+"joint": "harmonic",
+"fc": 200,
+"place": "drive30k",
+"sensor": "torque",
+"cap": 80,
+"damped": true,
+"gains": [
+2.244,
+285.8,
+0.04774,
+472.1
+],
+"linear_track": 143.4,
+"linear_correct": 80.17,
+"shakes_as_tuned": false,
+"share_kept": 1.0,
+"reversing_0.05": {
+"bw": 82.33,
+"slow_gain": 1.018,
+"mean_error": -1.585e-05,
+"residual": 0.07324,
+"shakes": false
+},
+"preloaded_0.05": {
+"bw": 82.33,
+"slow_gain": 1.021,
+"mean_error": -0.0006206,
+"residual": 0.08406,
+"shakes": false
+},
+"reversing_0.2": {
+"bw": 43.13,
+"slow_gain": 1.011,
+"mean_error": 2.328e-06,
+"residual": 0.2943,
+"shakes": false
+},
+"preloaded_0.2": {
+"bw": 43.13,
+"slow_gain": 1.018,
+"mean_error": -0.0006978,
+"residual": 0.3665,
+"shakes": false
+}
+},
+{
+"joint": "harmonic",
+"fc": 1000,
+"place": "drive30k",
+"sensor": "none",
+"cap": 1000000000.0,
+"damped": false,
+"gains": [
+0.0,
+100.0
+],
+"linear_track": null,
+"linear_correct": null,
+"shakes_as_tuned": false,
+"share_kept": 1.0,
+"reversing_0.05": {
+"bw": 0.0,
+"slow_gain": 0.5107,
+"mean_error": 0.001211,
+"residual": 0.05008,
+"shakes": false
+},
+"preloaded_0.05": {
+"bw": 0.0,
+"slow_gain": 0.4653,
+"mean_error": -0.08953,
+"residual": 0.04994,
+"shakes": false
+},
+"reversing_0.2": {
+"bw": 11.84,
+"slow_gain": 0.7707,
+"mean_error": -5.492e-15,
+"residual": 0.7808,
+"shakes": false
+},
+"preloaded_0.2": {
+"bw": 0.0,
+"slow_gain": 0.6389,
+"mean_error": -0.8035,
+"residual": 0.8558,
+"shakes": false
+}
+},
+{
+"joint": "harmonic",
+"fc": 1000,
+"place": "drive30k",
+"sensor": "torque",
+"cap": 80,
+"damped": true,
+"gains": [
+4.727,
+6.144e-06,
+0.03902,
+272.9
+],
+"linear_track": 100.6,
+"linear_correct": 80.0,
+"shakes_as_tuned": false,
+"share_kept": 1.0,
+"reversing_0.05": {
+"bw": 96.77,
+"slow_gain": 0.8603,
+"mean_error": 1.857e-05,
+"residual": 0.05399,
+"shakes": false
+},
+"preloaded_0.05": {
+"bw": 70.04,
+"slow_gain": 0.8407,
+"mean_error": -0.03887,
+"residual": 0.06231,
+"shakes": false
+},
+"reversing_0.2": {
+"bw": 50.69,
+"slow_gain": 0.9671,
+"mean_error": 3.295e-05,
+"residual": 0.2587,
+"shakes": false
+},
+"preloaded_0.2": {
+"bw": 43.13,
+"slow_gain": 0.9515,
+"mean_error": -0.119,
+"residual": 0.3418,
+"shakes": false
+}
+},
+{
+"joint": "harmonic",
+"fc": 5000,
+"place": "drive30k",
+"sensor": "none",
+"cap": 1000000000.0,
+"damped": false,
+"gains": [
+0.0,
+100.0
+],
+"linear_track": null,
+"linear_correct": null,
+"shakes_as_tuned": false,
+"share_kept": 1.0,
+"reversing_0.05": {
+"bw": 0.0,
+"slow_gain": 0.5107,
+"mean_error": 0.00121,
+"residual": 0.05008,
+"shakes": false
+},
+"preloaded_0.05": {
+"bw": 0.0,
+"slow_gain": 0.4653,
+"mean_error": -0.08953,
+"residual": 0.04995,
+"shakes": false
+},
+"reversing_0.2": {
+"bw": 11.84,
+"slow_gain": 0.7707,
+"mean_error": 3.941e-14,
+"residual": 0.7808,
+"shakes": false
+},
+"preloaded_0.2": {
+"bw": 0.0,
+"slow_gain": 0.6389,
+"mean_error": -0.8036,
+"residual": 0.8558,
+"shakes": false
+}
+},
+{
+"joint": "harmonic",
+"fc": 5000,
+"place": "drive30k",
+"sensor": "torque",
+"cap": 80,
+"damped": true,
+"gains": [
+5.066,
+6.144e-06,
+0.03853,
+232.2
+],
+"linear_track": 98.38,
+"linear_correct": 80.0,
+"shakes_as_tuned": false,
+"share_kept": 1.0,
+"reversing_0.05": {
+"bw": 82.33,
+"slow_gain": 0.8681,
+"mean_error": -1.513e-05,
+"residual": 0.05192,
+"shakes": false
+},
+"preloaded_0.05": {
+"bw": 70.04,
+"slow_gain": 0.849,
+"mean_error": -0.03473,
+"residual": 0.06094,
+"shakes": false
+},
+"reversing_0.2": {
+"bw": 50.69,
+"slow_gain": 0.9691,
+"mean_error": 8.658e-08,
+"residual": 0.247,
+"shakes": false
+},
+"preloaded_0.2": {
+"bw": 43.13,
+"slow_gain": 0.9547,
+"mean_error": -0.1115,
+"residual": 0.3261,
+"shakes": false
+}
+},
+{
+"joint": "harmonic",
+"fc": 1000,
+"place": "drive4k",
+"sensor": "torque",
+"cap": 80,
+"damped": true,
+"gains": [
+30.93,
+0.0005006,
+0.02545,
+1201.0
+],
+"linear_track": 45.88,
+"linear_correct": 72.1,
+"shakes_as_tuned": false,
+"share_kept": 1.0,
+"reversing_0.05": {
+"bw": 43.13,
+"slow_gain": 0.9757,
+"mean_error": 2.807e-05,
+"residual": 0.02033,
+"shakes": false
+},
+"preloaded_0.05": {
+"bw": 133.7,
+"slow_gain": 0.9725,
+"mean_error": -0.006915,
+"residual": 0.01875,
+"shakes": false
+},
+"reversing_0.2": {
+"bw": 50.69,
+"slow_gain": 0.995,
+"mean_error": -9.167e-06,
+"residual": 0.07195,
+"shakes": false
+},
+"preloaded_0.2": {
+"bw": 50.69,
+"slow_gain": 0.993,
+"mean_error": -0.019,
+"residual": 0.07154,
+"shakes": false
+}
+},
+{
+"joint": "harmonic",
+"fc": 1000,
+"place": "drive2k",
+"sensor": "torque",
+"cap": 80,
+"damped": true,
+"gains": [
+11.99,
+6.144e-06,
+0.02197,
+1203000.0
+],
+"linear_track": 28.18,
+"linear_correct": 44.99,
+"shakes_as_tuned": false,
+"share_kept": 1.0,
+"reversing_0.05": {
+"bw": 36.69,
+"slow_gain": 0.9398,
+"mean_error": 5.078e-05,
+"residual": 0.03414,
+"shakes": false
+},
+"preloaded_0.05": {
+"bw": 113.7,
+"slow_gain": 0.9317,
+"mean_error": -0.01736,
+"residual": 0.03743,
+"shakes": false
+},
+"reversing_0.2": {
+"bw": 31.22,
+"slow_gain": 0.9873,
+"mean_error": -3.999e-05,
+"residual": 0.1334,
+"shakes": false
+},
+"preloaded_0.2": {
+"bw": 50.69,
+"slow_gain": 0.9818,
+"mean_error": -0.04963,
+"residual": 0.1685,
+"shakes": false
+}
+},
+{
+"joint": "harmonic",
+"fc": 1000,
+"place": "host2ms",
+"sensor": "torque",
+"cap": 80,
+"damped": true,
+"gains": [
+6.144e-06,
+0.0001022,
+6.144e-06,
+1203000.0
+],
+"linear_track": 7.052,
+"linear_correct": 0.0,
+"shakes_as_tuned": false,
+"share_kept": 1.0,
+"reversing_0.05": {
+"bw": 0.0,
+"slow_gain": 0.4292,
+"mean_error": 0.0009222,
+"residual": 0.06062,
+"shakes": false
+},
+"preloaded_0.05": {
+"bw": 0.0,
+"slow_gain": 0.3791,
+"mean_error": -0.08985,
+"residual": 0.05458,
+"shakes": false
+},
+"reversing_0.2": {
+"bw": 10.07,
+"slow_gain": 0.7822,
+"mean_error": 1.093e-05,
+"residual": 1.068,
+"shakes": false
+},
+"preloaded_0.2": {
+"bw": 0.0,
+"slow_gain": 0.6592,
+"mean_error": -0.7934,
+"residual": 1.099,
+"shakes": false
+}
+},
+{
+"joint": "finger_tendon",
+"fc": 200,
+"place": "drive30k",
+"sensor": "none",
+"cap": 1000000000.0,
+"damped": false,
+"gains": [
+0.0,
+100.0
+],
+"linear_track": null,
+"linear_correct": null,
+"shakes_as_tuned": false,
+"share_kept": 1.0,
+"reversing_0.05": {
+"bw": 16.35,
+"slow_gain": 0.9761,
+"mean_error": 1.058e-16,
+"residual": 0.001253,
+"shakes": false
+},
+"preloaded_0.05": {
+"bw": 16.35,
+"slow_gain": 0.9679,
+"mean_error": -0.0001804,
+"residual": 0.001417,
+"shakes": false
+},
+"reversing_0.2": {
+"bw": 16.35,
+"slow_gain": 0.9974,
+"mean_error": -5.823e-16,
+"residual": 0.002487,
+"shakes": false
+},
+"preloaded_0.2": {
+"bw": 16.35,
+"slow_gain": 0.9918,
+"mean_error": -0.0005368,
+"residual": 0.00346,
+"shakes": false
+}
+},
+{
+"joint": "finger_tendon",
+"fc": 200,
+"place": "drive30k",
+"sensor": "torque",
+"cap": 80,
+"damped": true,
+"gains": [
+0.3943,
+15.59,
+0.009499,
+967.3
+],
+"linear_track": 81.85,
+"linear_correct": 80.0,
+"shakes_as_tuned": false,
+"share_kept": 1.0,
+"reversing_0.05": {
+"bw": 82.33,
+"slow_gain": 1.023,
+"mean_error": -1.305e-07,
+"residual": 0.000926,
+"shakes": false
+},
+"preloaded_0.05": {
+"bw": 70.04,
+"slow_gain": 1.029,
+"mean_error": 3.644e-06,
+"residual": 0.00104,
+"shakes": false
+},
+"reversing_0.2": {
+"bw": 82.33,
+"slow_gain": 1.013,
+"mean_error": 9.087e-08,
+"residual": 0.001706,
+"shakes": false
+},
+"preloaded_0.2": {
+"bw": 70.04,
+"slow_gain": 1.019,
+"mean_error": -3.899e-06,
+"residual": 0.002413,
+"shakes": false
+}
+},
+{
+"joint": "finger_tendon",
+"fc": 1000,
+"place": "drive30k",
+"sensor": "none",
+"cap": 1000000000.0,
+"damped": false,
+"gains": [
+0.0,
+100.0
+],
+"linear_track": null,
+"linear_correct": null,
+"shakes_as_tuned": false,
+"share_kept": 1.0,
+"reversing_0.05": {
+"bw": 16.35,
+"slow_gain": 0.9761,
+"mean_error": -6.524e-17,
+"residual": 0.001253,
+"shakes": false
+},
+"preloaded_0.05": {
+"bw": 16.35,
+"slow_gain": 0.968,
+"mean_error": -0.0001804,
+"residual": 0.001417,
+"shakes": false
+},
+"reversing_0.2": {
+"bw": 16.35,
+"slow_gain": 0.9974,
+"mean_error": 7.79e-16,
+"residual": 0.002487,
+"shakes": false
+},
+"preloaded_0.2": {
+"bw": 16.35,
+"slow_gain": 0.9918,
+"mean_error": -0.0005368,
+"residual": 0.00346,
+"shakes": false
+}
+},
+{
+"joint": "finger_tendon",
+"fc": 1000,
+"place": "drive30k",
+"sensor": "torque",
+"cap": 80,
+"damped": true,
+"gains": [
+21.39,
+8.054e-05,
+0.003929,
+3128.0
+],
+"linear_track": 80.0,
+"linear_correct": 127.2,
+"shakes_as_tuned": false,
+"share_kept": 1.0,
+"reversing_0.05": {
+"bw": 82.33,
+"slow_gain": 0.9996,
+"mean_error": -1.025e-07,
+"residual": 0.0001137,
+"shakes": false
+},
+"preloaded_0.05": {
+"bw": 96.77,
+"slow_gain": 0.9994,
+"mean_error": -6.734e-06,
+"residual": 0.0001154,
+"shakes": false
+},
+"reversing_0.2": {
+"bw": 96.77,
+"slow_gain": 1.0,
+"mean_error": -4.189e-07,
+"residual": 0.0001939,
+"shakes": false
+},
+"preloaded_0.2": {
+"bw": 96.77,
+"slow_gain": 0.9999,
+"mean_error": -8.194e-06,
+"residual": 0.0001797,
+"shakes": false
+}
+},
+{
+"joint": "finger_tendon",
+"fc": 5000,
+"place": "drive30k",
+"sensor": "none",
+"cap": 1000000000.0,
+"damped": false,
+"gains": [
+0.0,
+100.0
+],
+"linear_track": null,
+"linear_correct": null,
+"shakes_as_tuned": false,
+"share_kept": 1.0,
+"reversing_0.05": {
+"bw": 16.35,
+"slow_gain": 0.9761,
+"mean_error": 4.394e-17,
+"residual": 0.001253,
+"shakes": false
+},
+"preloaded_0.05": {
+"bw": 16.35,
+"slow_gain": 0.968,
+"mean_error": -0.0001804,
+"residual": 0.001417,
+"shakes": false
+},
+"reversing_0.2": {
+"bw": 16.35,
+"slow_gain": 0.9974,
+"mean_error": -1.723e-16,
+"residual": 0.002487,
+"shakes": false
+},
+"preloaded_0.2": {
+"bw": 16.35,
+"slow_gain": 0.9918,
+"mean_error": -0.0005368,
+"residual": 0.00346,
+"shakes": false
+}
+},
+{
+"joint": "finger_tendon",
+"fc": 5000,
+"place": "drive30k",
+"sensor": "torque",
+"cap": 80,
+"damped": true,
+"gains": [
+21.13,
+0.09799,
+0.002,
+3254.0
+],
+"linear_track": 80.0,
+"linear_correct": 127.4,
+"shakes_as_tuned": false,
+"share_kept": 1.0,
+"reversing_0.05": {
+"bw": 82.33,
+"slow_gain": 0.9996,
+"mean_error": 1.007e-07,
+"residual": 0.0001179,
+"shakes": false
+},
+"preloaded_0.05": {
+"bw": 113.7,
+"slow_gain": 0.9994,
+"mean_error": -7.326e-06,
+"residual": 0.0001189,
+"shakes": false
+},
+"reversing_0.2": {
+"bw": 96.77,
+"slow_gain": 1.0,
+"mean_error": 4.332e-08,
+"residual": 0.0001954,
+"shakes": false
+},
+"preloaded_0.2": {
+"bw": 96.77,
+"slow_gain": 0.9999,
+"mean_error": -8.103e-06,
+"residual": 0.0001841,
+"shakes": false
+}
+},
+{
+"joint": "finger_tendon",
+"fc": 1000,
+"place": "drive4k",
+"sensor": "torque",
+"cap": 80,
+"damped": true,
+"gains": [
+0.4086,
+1.263,
+0.01035,
+220.5
+],
+"linear_track": 118.4,
+"linear_correct": 80.0,
+"shakes_as_tuned": false,
+"share_kept": 1.0,
+"reversing_0.05": {
+"bw": 113.7,
+"slow_gain": 0.9873,
+"mean_error": 7.944e-07,
+"residual": 0.0008501,
+"shakes": false
+},
+"preloaded_0.05": {
+"bw": 113.7,
+"slow_gain": 0.9839,
+"mean_error": -2.03e-05,
+"residual": 0.0009529,
+"shakes": false
+},
+"reversing_0.2": {
+"bw": 96.77,
+"slow_gain": 0.9995,
+"mean_error": 4.214e-08,
+"residual": 0.00158,
+"shakes": false
+},
+"preloaded_0.2": {
+"bw": 82.33,
+"slow_gain": 0.9964,
+"mean_error": -7.204e-05,
+"residual": 0.002271,
+"shakes": false
+}
+},
+{
+"joint": "finger_tendon",
+"fc": 1000,
+"place": "drive2k",
+"sensor": "torque",
+"cap": 80,
+"damped": true,
+"gains": [
+0.399,
+6.841,
+0.009212,
+257.8
+],
+"linear_track": 161.1,
+"linear_correct": 68.31,
+"shakes_as_tuned": false,
+"share_kept": 1.0,
+"reversing_0.05": {
+"bw": 157.2,
+"slow_gain": 1.008,
+"mean_error": 3.116e-07,
+"residual": 0.0008762,
+"shakes": false
+},
+"preloaded_0.05": {
+"bw": 133.7,
+"slow_gain": 1.008,
+"mean_error": -5.316e-06,
+"residual": 0.0009916,
+"shakes": false
+},
+"reversing_0.2": {
+"bw": 96.77,
+"slow_gain": 1.007,
+"mean_error": 4.852e-07,
+"residual": 0.001656,
+"shakes": false
+},
+"preloaded_0.2": {
+"bw": 82.33,
+"slow_gain": 1.01,
+"mean_error": -1.958e-05,
+"residual": 0.00236,
+"shakes": false
+}
+},
+{
+"joint": "finger_tendon",
+"fc": 1000,
+"place": "host2ms",
+"sensor": "torque",
+"cap": 80,
+"damped": true,
+"gains": [
+0.00123,
+166.9,
+0.004123,
+2415.0
+],
+"linear_track": 15.37,
+"linear_correct": 19.71,
+"shakes_as_tuned": false,
+"share_kept": 1.0,
+"reversing_0.05": {
+"bw": 16.35,
+"slow_gain": 1.008,
+"mean_error": 4.126e-06,
+"residual": 0.0006835,
+"shakes": false
+},
+"preloaded_0.05": {
+"bw": 16.35,
+"slow_gain": 1.01,
+"mean_error": 8.053e-06,
+"residual": 0.0007826,
+"shakes": false
+},
+"reversing_0.2": {
+"bw": 16.35,
+"slow_gain": 1.005,
+"mean_error": 5.194e-07,
+"residual": 0.001548,
+"shakes": false
+},
+"preloaded_0.2": {
+"bw": 16.35,
+"slow_gain": 1.006,
+"mean_error": -2.614e-06,
+"residual": 0.002106,
+"shakes": false
+}
+}
+]

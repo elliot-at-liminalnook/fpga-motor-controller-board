@@ -1,0 +1,53 @@
+{
+ "moteus": {
+  "c1": "7bc8c887e56f50c802ad5c3ed25332d4a712fb096ef2d16eefe7c12029956464",
+  "n1": "3429c3867451ce0f00f7542e45666b4057a850caa143eca215f2bde502dbc20d",
+  "x1": "8913ddbee52bc0ffc21057bf8cd14379799ed817ec9bb041fa99cb15baf3d08f"
+ },
+ "command": "bin/light python3 -B studies/weakout/build.py",
+ "reve": {
+  "pin": "af219cca010a524380d54a8a75b2994e36319a94",
+  "early": "b4a964611aa18faf94900b588df1fafdd03a2535",
+  "reve_early": "e48fd27837dd50d870577b030977d589b479d0a57495f4576a17e2e2d68f51fa",
+  "reve_now": "9881203fcc0521ca31b53d59d54a08f9f62dea982056b9d99b3727162ddfe2dc",
+  "monitor": {
+   "inspect.h": "d818132530d1b23f155a44245c449d2ced0f69a0a93bd035362ac7ba3d1f8c42",
+   "sender.h": "0c4784fa6f03717d24f0475798ef1abb1e0d6df85a35d36cc23937bd83b14630",
+   "prepared.h": "da2adf82af3e7fcb37cc5a9ad7488b5eb91dd709bb472089caba60fb62fd8181",
+   "advance.h": "4ca6efec7be5455eb390faf8d8069f4da688b2667ef12cff9088dca1cd1225d4"
+  }
+ },
+ "patch": {
+  "sha256": "0e575f2152232e39e4b892705fbafcf76ef1bb4e6ca2463af90f069345df7823",
+  "target": {
+   "check": {
+    "sha256": "b5abe2e9c57cfb3b99aed948288713564c5222632a20e621736afa8576ef1bcb",
+    "program": 288512,
+    "fast_memory": 30592,
+    "fast_memory_left": 2176,
+    "compiled": [
+     "bldc_servo",
+     "board_debug",
+     "error",
+     "moteus",
+     "moteus_controller"
+    ]
+   },
+   "check+asked": {
+    "sha256": "6bf07373e2b77d6adad54540423d6cca8f9332d458d0ef427470fbc5fb0f3cb4",
+    "program": 290136,
+    "fast_memory": 30608,
+    "fast_memory_left": 2160,
+    "compiled": [
+     "bldc_servo",
+     "board_debug",
+     "error",
+     "moteus",
+     "moteus_controller"
+    ]
+   }
+  },
+  "extra_program_bytes": 1624,
+  "extra_fast_memory": 16
+ }
+}

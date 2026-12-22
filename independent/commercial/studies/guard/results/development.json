@@ -1,0 +1,204 @@
+{
+ "label": "our simulation, reduced arm model, development machines only. Kept as history",
+ "command": "independent/commercial/build/guard/count_arm arm=1 stream=21 unit0=FIRST units=MACHINES hours=1 faster=1 only=36 SETTING. Rows with with_todays_code false were made with code since repaired, and cannot be made again from the repository",
+ "runs": {
+  "1 in 100 lost, counter with one order age for all joints": {
+   "machines": 40,
+   "hours": 40,
+   "setting": "loss=.01",
+   "with_todays_code": false,
+   "highest_winding_share": 0.6196,
+   "b": {
+    "removals": 0,
+    "machines": 0,
+    "pauses": 0
+   },
+   "f": {
+    "removals": 22,
+    "machines": 19,
+    "pauses": 0
+   },
+   "first": 1200
+  },
+  "3 in 100 lost, counter with one order age for all joints": {
+   "machines": 20,
+   "hours": 20,
+   "setting": "loss=.03",
+   "with_todays_code": false,
+   "highest_winding_share": 0.4666,
+   "b": {
+    "removals": 0,
+    "machines": 0,
+    "pauses": 0
+   },
+   "f": {
+    "removals": 171,
+    "machines": 20,
+    "pauses": 0
+   },
+   "first": 1200
+  },
+  "1 in 100 lost, repaired counter": {
+   "machines": 40,
+   "hours": 40,
+   "setting": "loss=.01",
+   "with_todays_code": true,
+   "highest_winding_share": 0.5647,
+   "b": {
+    "removals": 0,
+    "machines": 0,
+    "pauses": 0
+   },
+   "f": {
+    "removals": 0,
+    "machines": 0,
+    "pauses": 0
+   },
+   "first": 1200
+  },
+  "3 in 100 lost, repaired counter": {
+   "machines": 20,
+   "hours": 20,
+   "setting": "loss=.03",
+   "with_todays_code": true,
+   "highest_winding_share": 0.5622,
+   "b": {
+    "removals": 0,
+    "machines": 0,
+    "pauses": 0
+   },
+   "f": {
+    "removals": 0,
+    "machines": 0,
+    "pauses": 0
+   },
+   "first": 1200
+  },
+  "10 in 100 lost, repaired counter": {
+   "machines": 20,
+   "hours": 20,
+   "setting": "loss=.1",
+   "with_todays_code": true,
+   "highest_winding_share": 0.5773,
+   "b": {
+    "removals": 0,
+    "machines": 0,
+    "pauses": 0
+   },
+   "f": {
+    "removals": 16,
+    "machines": 10,
+    "pauses": 0
+   },
+   "first": 1200
+  },
+  "3 in 100 lost, repaired counter, card program as reviewed": {
+   "machines": 20,
+   "hours": 20,
+   "setting": "loss=.03",
+   "with_todays_code": false,
+   "highest_winding_share": 0.4665,
+   "b": {
+    "removals": 0,
+    "machines": 0,
+    "pauses": 0
+   },
+   "f": {
+    "removals": 0,
+    "machines": 0,
+    "pauses": 0
+   },
+   "first": 1200
+  },
+  "fault wire opens 20 ms once an hour, card program as reviewed": {
+   "machines": 20,
+   "hours": 20,
+   "setting": "wire_ms=20",
+   "with_todays_code": false,
+   "highest_winding_share": 0.471,
+   "b": {
+    "removals": 20,
+    "machines": 12,
+    "pauses": 46
+   },
+   "f": {
+    "removals": 20,
+    "machines": 12,
+    "pauses": 46
+   },
+   "first": 1200
+  },
+  "fault wire opens 20 ms once an hour, new card": {
+   "machines": 20,
+   "hours": 20,
+   "setting": "wire_ms=20",
+   "with_todays_code": true,
+   "highest_winding_share": 0.5639,
+   "b": {
+    "removals": 0,
+    "machines": 0,
+    "pauses": 66
+   },
+   "f": {
+    "removals": 0,
+    "machines": 0,
+    "pauses": 66
+   },
+   "first": 1200
+  },
+  "winding limit 90 + 25 % resistance": {
+   "machines": 60,
+   "hours": 60,
+   "setting": "emf0=90",
+   "with_todays_code": true,
+   "highest_winding_share": 1.071,
+   "b": {
+    "removals": 465,
+    "machines": 2,
+    "pauses": 0
+   },
+   "f": {
+    "removals": 465,
+    "machines": 2,
+    "pauses": 0
+   },
+   "first": 1000
+  },
+  "winding limit 130 + 25 %": {
+   "machines": 60,
+   "hours": 60,
+   "setting": "emf0=130",
+   "with_todays_code": true,
+   "highest_winding_share": 0.757,
+   "b": {
+    "removals": 0,
+    "machines": 0,
+    "pauses": 0
+   },
+   "f": {
+    "removals": 0,
+    "machines": 0,
+    "pauses": 0
+   },
+   "first": 1000
+  },
+  "winding limit 150 + 25 %, chosen": {
+   "machines": 80,
+   "hours": 80,
+   "setting": "",
+   "with_todays_code": true,
+   "highest_winding_share": 0.5894,
+   "b": {
+    "removals": 0,
+    "machines": 0,
+    "pauses": 0
+   },
+   "f": {
+    "removals": 0,
+    "machines": 0,
+    "pauses": 0
+   },
+   "first": 1060
+  }
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "label": "our choice from development machines (results/tune.json); frozen before any selection or confirmation run",
+ "chosen": {
+  "asked": {
+   "x1": {
+    "ext_asked.error_A": 50,
+    "ext_asked.steps": 12
+   },
+   "n1": {
+    "ext_asked.error_A": 50,
+    "ext_asked.steps": 12
+   },
+   "c1": {
+    "ext_asked.error_A": 25,
+    "ext_asked.steps": 12
+   }
+  },
+  "voltage": {
+   "x1": {
+    "ext_asked.error_V": 1.7,
+    "ext_asked.error_ratio": 0.05,
+    "ext_asked.filter_s": 0.0003
+   },
+   "n1": {
+    "ext_asked.error_V": 2.5,
+    "ext_asked.error_ratio": 0.05,
+    "ext_asked.filter_s": 0.0005
+   },
+   "c1": {
+    "ext_asked.error_V": 2.0,
+    "ext_asked.error_ratio": 0.05,
+    "ext_asked.filter_s": 0.0003
+   }
+  },
+  "outside": {
+   "outside_a": 12,
+   "outside_n": 4
+  }
+ }
+}

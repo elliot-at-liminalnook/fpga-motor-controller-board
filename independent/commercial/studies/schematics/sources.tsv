@@ -1,0 +1,30 @@
+# id	url	file	what	licence as stated upstream
+vesc6	https://web.archive.org/web/20190105072135id_/https://vesc-project.com/sites/default/files/Benjamin%20Posts/VESC_6.pdf	vesc6.pdf	VESC 6 schematic, maker's file, archived copy	see title block
+vesc6plus	https://web.archive.org/web/20201022010709id_/https://vesc-project.com/sites/default/files/Benjamin%20Posts/VESC_6_plus.pdf	vesc6plus.pdf	VESC 6 plus schematic, maker's file, archived copy	see title block
+vesc6mk5	https://web.archive.org/web/20220522170502id_/https://vesc-project.com/sites/default/files/Benjamin%20Posts/VESC_6_mk5.pdf	vesc6mk5.pdf	VESC 6 MK5 schematic, maker's file, archived copy	see title block
+vesc4-net	https://raw.githubusercontent.com/vedderb/bldc-hardware/f1c65014d0caab5d99d888fc3025377861ac6ae2/design/BLDC_4.net	vesc4.net	VESC 4.12 netlist	see repository
+vesc4-pcb	https://raw.githubusercontent.com/vedderb/bldc-hardware/f1c65014d0caab5d99d888fc3025377861ac6ae2/design/BLDC_4.kicad_pcb	vesc4.kicad_pcb	VESC 4.12 board	see repository
+cfoc2-pcb	https://raw.githubusercontent.com/shamansystems/Cheap-FOCer-2/c6852fba7ad925dff2006687ad09305694e4694d/source/Cheap%20FOCer%202%2060mm.kicad_pcb	cfoc2.kicad_pcb	Cheap FOCer 2 board	see repository
+cfoc2-pdf	https://raw.githubusercontent.com/shamansystems/Cheap-FOCer-2/c6852fba7ad925dff2006687ad09305694e4694d/Schematic.pdf	cfoc2.pdf	Cheap FOCer 2 schematic	see repository
+odrive35	https://raw.githubusercontent.com/odriverobotics/ODriveHardware/079f30ac58f193226fcc552e4d6ba24553027ee1/v3/v3.5docs/schematic_v3.5.pdf	odrive35.pdf	ODrive v3.5 schematic	see repository
+tinymovr-r52	https://raw.githubusercontent.com/tinymovr/Tinymovr/52519558b567ea1d2597784d4d3f249dac540668/hardware/R5/TinymovrR5.2.pdf	tinymovr-r52.pdf	Tinymovr R5.2 published drawing	see hardware/LICENSE
+tinymovr-m51	https://raw.githubusercontent.com/tinymovr/Tinymovr/52519558b567ea1d2597784d4d3f249dac540668/hardware/M5/TinymovrM5.1.pdf	tinymovr-m51.pdf	Tinymovr M5.1 published drawing	see hardware/LICENSE
+tinymovr-hwreadme	https://raw.githubusercontent.com/tinymovr/Tinymovr/52519558b567ea1d2597784d4d3f249dac540668/hardware/README.md	tinymovr-readme.txt	Tinymovr hardware readme	see hardware/LICENSE
+st-esc1	https://www.st.com/resource/en/schematic_pack/mb1419-g431cbu6-c01_schematic.pdf	st-esc1.pdf	B-G431B-ESC1 schematic MB1419 C01	ST evaluation licence
+sf-mini	https://raw.githubusercontent.com/simplefoc/SimpleFOCMini/36469954fa6c82073743aabc020a3f2bc2e57a44/Schematic_SimpleFOCMini-v2_2026-08-14.pdf	sf-mini.pdf	SimpleFOCMini v2 schematic	see repository
+sf-shield4	https://raw.githubusercontent.com/simplefoc/Arduino-SimpleFOCShield/2a5743bc06b6fcdaf43618af9f81429b4e2c86b9/SCH_SimpleFOCShield%20v4_2026-11-17.pdf	sf-shield4.pdf	SimpleFOCShield v4 schematic	see repository
+sf-drive	https://raw.githubusercontent.com/simplefoc/SimpleFOC-DriveShield/35659c49a760abe026e26f8aefa257e6ef762c91/Schematic_SimpleFOC-Drive_2026-08-14.pdf	sf-drive.pdf	SimpleFOC Drive Shield schematic	see repository
+hkc4	https://raw.githubusercontent.com/bgkatz/3phase_integrated/c15b16dc92d122c04732fde64bb4a1e36651e8fb/New%20Version/Cheetah%20Driver%20Integrated%20V4%20connector/HKCV4.sch	hkc4.sch	Mini Cheetah driver V4 connector schematic (Eagle)	see repository
+udriver2	https://raw.githubusercontent.com/open-dynamic-robot-initiative/open_robot_actuator_hardware/66af1522b4fba0ec4a1d7790e66f5e4652208d30/electronics/micro_driver_electronics/eagle_design_files/microDriver_v2.sch	udriver2.sch	ODRI micro driver v2 schematic (Eagle)	BSD-3-Clause per repository
+ds-drv8323	https://www.ti.com/lit/ds/symlink/drv8323.pdf	drv8323.pdf	DRV832x data sheet	TI
+ds-drv8353	https://www.ti.com/lit/ds/symlink/drv8353.pdf	drv8353.pdf	DRV835x data sheet	TI
+ds-drv8301	https://www.ti.com/lit/ds/symlink/drv8301.pdf	drv8301.pdf	DRV8301 data sheet	TI
+ds-drv8302	https://www.ti.com/lit/ds/symlink/drv8302.pdf	drv8302.pdf	DRV8302 data sheet	TI
+ds-drv8305	https://www.ti.com/lit/ds/symlink/drv8305.pdf	drv8305.pdf	DRV8305 data sheet	TI
+ds-drv8313	https://www.ti.com/lit/ds/symlink/drv8313.pdf	drv8313.pdf	DRV8313 data sheet	TI
+ds-stm32g474	https://www.st.com/resource/en/datasheet/stm32g474ce.pdf	stm32g474.pdf	STM32G474xB/C/E data sheet	ST
+ds-stm32g431	https://www.st.com/resource/en/datasheet/stm32g431cb.pdf	stm32g431.pdf	STM32G431x6/8/B data sheet	ST
+ds-stm32f405	https://www.st.com/resource/en/datasheet/stm32f405rg.pdf	stm32f405.pdf	STM32F405/407 data sheet	ST
+rm0440	https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf	rm0440.pdf	STM32G4 reference manual	ST
+ds-l6387	https://www.st.com/resource/en/datasheet/l6387e.pdf	l6387e.pdf	L6387E data sheet	ST
+ds-drv8316c	https://www.ti.com/lit/ds/symlink/drv8316c.pdf	drv8316c.pdf	DRV8316C data sheet	TI

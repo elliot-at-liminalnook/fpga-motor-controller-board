@@ -1,0 +1,1608 @@
+{
+"label": "our simulation; vendor control code executed in moteus rows, project code in Revision E rows",
+"rows": {
+"as assumed": {
+"units": 24,
+"hours": 120,
+"simulated_hours": 24,
+"moves": 81631,
+"drops": {
+"count": 2,
+"hours": 120.0,
+"per_500h": 8.333333333333334,
+"upper_95": 26.23247342446662
+},
+"holds": {
+"count": 99,
+"hours": 120.0,
+"per_500h": 412.5,
+"upper_95": 487.4880601923436
+},
+"drops_by": {
+"off command": 1,
+"drive silent": 1
+},
+"holds_by": {
+"off command": 69,
+"too fast": 15,
+"drive silent": 15
+},
+"units_with_a_drop": 1,
+"units_with_a_drop_upper_95": 0.18289246975564633,
+"top": {
+"track": [
+0.14577,
+1.0021,
+0.12211
+],
+"fast": [
+1.2734,
+5.9693,
+2.8061
+],
+"over": [
+5.2155,
+9.5874,
+6.5194
+],
+"cross": [
+0.011288,
+0.026657,
+0.012312
+]
+},
+"amps": 14.8,
+"volts": 50.85,
+"missed": 3,
+"drive_limit_passed": {
+"1x": {
+"count": 46,
+"hours": 120.0,
+"per_500h": 191.66666666666666,
+"upper_95": 245.06593987988657
+},
+"1.5x": {
+"count": 25,
+"hours": 120.0,
+"per_500h": 104.16666666666667,
+"upper_95": 145.4836673746836
+},
+"2x": {
+"count": 20,
+"hours": 120.0,
+"per_500h": 83.33333333333333,
+"upper_95": 121.09174516847506
+},
+"3x": {
+"count": 13,
+"hours": 120.0,
+"per_500h": 54.166666666666664,
+"upper_95": 86.11903781547373
+}
+},
+"during": {
+"off command": [
+5,
+0,
+52,
+10,
+0
+],
+"too fast": [
+1,
+0,
+12,
+4,
+1
+],
+"drive silent": [
+0,
+16,
+0,
+1,
+1
+]
+}
+},
+"no pushes": {
+"units": 24,
+"hours": 120,
+"simulated_hours": 24,
+"moves": 81813,
+"drops": {
+"count": 0,
+"hours": 120.0,
+"per_500h": 0.0,
+"upper_95": 12.482217806474956
+},
+"holds": {
+"count": 39,
+"hours": 120.0,
+"per_500h": 162.5,
+"upper_95": 212.24890409465806
+},
+"drops_by": {},
+"holds_by": {
+"off command": 20,
+"too fast": 7,
+"drive silent": 12
+},
+"units_with_a_drop": 0,
+"units_with_a_drop_upper_95": 0.11734615615494873,
+"top": {
+"track": [
+0.17073,
+0.25394,
+0.11046
+],
+"fast": [
+1.3089,
+5.2252,
+2.1671
+],
+"over": [
+5.2155,
+7.4398,
+6.2893
+],
+"cross": [
+0.010618,
+0.013625,
+0.012012
+]
+},
+"amps": 14.61,
+"volts": 48.51,
+"missed": 3,
+"drive_limit_passed": {
+"1x": {
+"count": 22,
+"hours": 120.0,
+"per_500h": 91.66666666666667,
+"upper_95": 130.89504252376702
+},
+"1.5x": {
+"count": 12,
+"hours": 120.0,
+"per_500h": 50.0,
+"upper_95": 81.0107055413126
+},
+"2x": {
+"count": 7,
+"hours": 120.0,
+"per_500h": 29.166666666666668,
+"upper_95": 54.78380751013381
+},
+"3x": {
+"count": 0,
+"hours": 120.0,
+"per_500h": 0.0,
+"upper_95": 12.482217806474956
+}
+},
+"during": {
+"off command": [
+0,
+0,
+0,
+3,
+0
+],
+"too fast": [
+1,
+0,
+0,
+1,
+0
+],
+"drive silent": [
+0,
+12,
+0,
+1,
+0
+]
+}
+},
+"pushes 5 times as often": {
+"units": 24,
+"hours": 120,
+"simulated_hours": 24,
+"moves": 81134,
+"drops": {
+"count": 3,
+"hours": 120.0,
+"per_500h": 12.5,
+"upper_95": 32.30690219971969
+},
+"holds": {
+"count": 412,
+"hours": 120.0,
+"per_500h": 1716.6666666666667,
+"upper_95": 1862.4423425215748
+},
+"drops_by": {
+"overspeed": 1,
+"angles disagree": 2
+},
+"holds_by": {
+"off command": 306,
+"too fast": 94,
+"drive silent": 12
+},
+"units_with_a_drop": 3,
+"units_with_a_drop_upper_95": 0.29227319650798933,
+"top": {
+"track": [
+0.43572,
+5.541,
+0.14995
+],
+"fast": [
+1.6578,
+12.195,
+2.9168
+],
+"over": [
+5.9058,
+12.195,
+7.3631
+],
+"cross": [
+0.011204,
+6.2795,
+0.012727
+]
+},
+"amps": 15.37,
+"volts": 51.36,
+"missed": 3,
+"drive_limit_passed": {
+"1x": {
+"count": 192,
+"hours": 120.0,
+"per_500h": 800.0,
+"upper_95": 901.6886376123938
+},
+"1.5x": {
+"count": 124,
+"hours": 120.0,
+"per_500h": 516.6666666666666,
+"upper_95": 599.7531260871475
+},
+"2x": {
+"count": 98,
+"hours": 120.0,
+"per_500h": 408.3333333333333,
+"upper_95": 482.97743064693236
+},
+"3x": {
+"count": 66,
+"hours": 120.0,
+"per_500h": 275.0,
+"upper_95": 337.53255815787713
+}
+},
+"during": {
+"off command": [
+2,
+1,
+290,
+19,
+0
+],
+"too fast": [
+2,
+2,
+89,
+8,
+0
+],
+"overspeed": [
+0,
+0,
+1,
+0,
+0
+],
+"angles disagree": [
+0,
+0,
+2,
+0,
+0
+],
+"drive silent": [
+0,
+12,
+0,
+3,
+0
+]
+}
+},
+"pushes twice as hard": {
+"units": 24,
+"hours": 120,
+"simulated_hours": 24,
+"moves": 81631,
+"drops": {
+"count": 28,
+"hours": 120.0,
+"per_500h": 116.66666666666667,
+"upper_95": 159.9537565751281
+},
+"holds": {
+"count": 487,
+"hours": 120.0,
+"per_500h": 2029.1666666666667,
+"upper_95": 2187.064894709026
+},
+"drops_by": {
+"off command": 4,
+"too fast": 3,
+"overspeed": 9,
+"angles disagree": 11,
+"drive silent": 1
+},
+"holds_by": {
+"off command": 278,
+"too fast": 194,
+"drive silent": 15
+},
+"units_with_a_drop": 13,
+"units_with_a_drop_upper_95": 0.7176444734271238,
+"top": {
+"track": [
+0.60376,
+6.3375,
+0.7111
+],
+"fast": [
+7.0404,
+17.509,
+6.8311
+],
+"over": [
+8.3602,
+19.558,
+8.5903
+],
+"cross": [
+0.011288,
+6.2805,
+0.012312
+]
+},
+"amps": 15.17,
+"volts": 50.85,
+"missed": 3,
+"drive_limit_passed": {
+"1x": {
+"count": 203,
+"hours": 120.0,
+"per_500h": 845.8333333333334,
+"upper_95": 950.1993305293679
+},
+"1.5x": {
+"count": 146,
+"hours": 120.0,
+"per_500h": 608.3333333333334,
+"upper_95": 697.8954973372989
+},
+"2x": {
+"count": 121,
+"hours": 120.0,
+"per_500h": 504.1666666666667,
+"upper_95": 586.3271232923647
+},
+"3x": {
+"count": 90,
+"hours": 120.0,
+"per_500h": 375.0,
+"upper_95": 446.8271906888564
+}
+},
+"during": {
+"off command": [
+3,
+0,
+248,
+26,
+0
+],
+"too fast": [
+2,
+0,
+177,
+22,
+3
+],
+"overspeed": [
+0,
+0,
+9,
+0,
+0
+],
+"angles disagree": [
+1,
+0,
+11,
+2,
+0
+],
+"drive silent": [
+0,
+16,
+0,
+1,
+1
+]
+}
+},
+"no messages lost": {
+"units": 24,
+"hours": 120,
+"simulated_hours": 24,
+"moves": 81515,
+"drops": {
+"count": 0,
+"hours": 120.0,
+"per_500h": 0.0,
+"upper_95": 12.482217806474956
+},
+"holds": {
+"count": 76,
+"hours": 120.0,
+"per_500h": 316.6666666666667,
+"upper_95": 383.24710383449263
+},
+"drops_by": {},
+"holds_by": {
+"off command": 55,
+"too fast": 21
+},
+"units_with_a_drop": 0,
+"units_with_a_drop_upper_95": 0.11734615615494873,
+"top": {
+"track": [
+0.24144,
+1.128,
+0.12238
+],
+"fast": [
+1.0928,
+5.7524,
+2.6272
+],
+"over": [
+5.2155,
+8.9738,
+6.4427
+],
+"cross": [
+0.010656,
+0.013197,
+0.011231
+]
+},
+"amps": 13.1,
+"volts": 51.35,
+"missed": 0,
+"drive_limit_passed": {
+"1x": {
+"count": 37,
+"hours": 120.0,
+"per_500h": 154.16666666666666,
+"upper_95": 202.81452162298532
+},
+"1.5x": {
+"count": 24,
+"hours": 120.0,
+"per_500h": 100.0,
+"upper_95": 140.6350136448775
+},
+"2x": {
+"count": 20,
+"hours": 120.0,
+"per_500h": 83.33333333333333,
+"upper_95": 121.09174516847506
+},
+"3x": {
+"count": 13,
+"hours": 120.0,
+"per_500h": 54.166666666666664,
+"upper_95": 86.11903781547373
+}
+},
+"during": {
+"off command": [
+1,
+0,
+46,
+4,
+0
+],
+"too fast": [
+1,
+0,
+20,
+5,
+0
+]
+}
+},
+"1 in 100 messages lost": {
+"units": 24,
+"hours": 120,
+"simulated_hours": 24,
+"moves": 81629,
+"drops": {
+"count": 31,
+"hours": 120.0,
+"per_500h": 129.16666666666666,
+"upper_95": 174.32345988066865
+},
+"holds": {
+"count": 7717,
+"hours": 120.0,
+"per_500h": 32154.166666666668,
+"upper_95": 32762.79250909245
+},
+"drops_by": {
+"too fast": 3,
+"drive silent": 28
+},
+"holds_by": {
+"off command": 82,
+"too fast": 18,
+"drive silent": 7617
+},
+"units_with_a_drop": 19,
+"units_with_a_drop_upper_95": 0.9141145875681924,
+"top": {
+"track": [
+0.1663,
+0.53073,
+0.15511
+],
+"fast": [
+3.6951,
+7.4112,
+4.635
+],
+"over": [
+5.2922,
+7.4398,
+6.366
+],
+"cross": [
+0.011658,
+0.021799,
+0.019712
+]
+},
+"amps": 15.13,
+"volts": 51.46,
+"missed": 3,
+"drive_limit_passed": {
+"1x": {
+"count": 58,
+"hours": 120.0,
+"per_500h": 241.66666666666666,
+"upper_95": 300.7368167674689
+},
+"1.5x": {
+"count": 37,
+"hours": 120.0,
+"per_500h": 154.16666666666666,
+"upper_95": 202.81452162298532
+},
+"2x": {
+"count": 22,
+"hours": 120.0,
+"per_500h": 91.66666666666667,
+"upper_95": 130.89504252376702
+},
+"3x": {
+"count": 12,
+"hours": 120.0,
+"per_500h": 50.0,
+"upper_95": 81.0107055413126
+}
+},
+"during": {
+"off command": [
+0,
+0,
+67,
+10,
+0
+],
+"too fast": [
+2,
+0,
+16,
+1,
+1
+],
+"drive silent": [
+22,
+17,
+181,
+621,
+24
+]
+}
+},
+"bus blocked 20 times an hour": {
+"units": 24,
+"hours": 120,
+"simulated_hours": 24,
+"moves": 81624,
+"drops": {
+"count": 4,
+"hours": 120.0,
+"per_500h": 16.666666666666668,
+"upper_95": 38.139662610989895
+},
+"holds": {
+"count": 351,
+"hours": 120.0,
+"per_500h": 1462.5,
+"upper_95": 1597.575668044328
+},
+"drops_by": {
+"drive silent": 4
+},
+"holds_by": {
+"off command": 82,
+"too fast": 22,
+"drive silent": 247
+},
+"units_with_a_drop": 3,
+"units_with_a_drop_upper_95": 0.29227319650798933,
+"top": {
+"track": [
+0.43592,
+1.0388,
+0.12489
+],
+"fast": [
+5.8667,
+11.077,
+4.8846
+],
+"over": [
+5.8667,
+9.5874,
+6.7683
+],
+"cross": [
+0.010812,
+0.011316,
+0.021096
+]
+},
+"amps": 14.34,
+"volts": 51.45,
+"missed": 3,
+"drive_limit_passed": {
+"1x": {
+"count": 54,
+"hours": 120.0,
+"per_500h": 225.0,
+"upper_95": 282.2503706840823
+},
+"1.5x": {
+"count": 36,
+"hours": 120.0,
+"per_500h": 150.0,
+"upper_95": 198.08638889425674
+},
+"2x": {
+"count": 23,
+"hours": 120.0,
+"per_500h": 95.83333333333333,
+"upper_95": 135.77243521577046
+},
+"3x": {
+"count": 14,
+"hours": 120.0,
+"per_500h": 58.333333333333336,
+"upper_95": 91.19369130362956
+}
+},
+"during": {
+"off command": [
+1,
+0,
+60,
+11,
+0
+],
+"too fast": [
+2,
+0,
+13,
+1,
+1
+],
+"drive silent": [
+1,
+251,
+5,
+26,
+0
+]
+}
+},
+"bus blocks 5 times as long": {
+"units": 24,
+"hours": 120,
+"simulated_hours": 24,
+"moves": 81537,
+"drops": {
+"count": 27,
+"hours": 120.0,
+"per_500h": 112.5,
+"upper_95": 155.14234199856116
+},
+"holds": {
+"count": 121,
+"hours": 120.0,
+"per_500h": 504.1666666666667,
+"upper_95": 586.3271232923647
+},
+"drops_by": {
+"drive silent": 27
+},
+"holds_by": {
+"off command": 61,
+"too fast": 13,
+"drive silent": 47
+},
+"units_with_a_drop": 21,
+"units_with_a_drop_upper_95": 0.9650466651662819,
+"top": {
+"track": [
+0.45741,
+0.85876,
+0.12161
+],
+"fast": [
+3.9845,
+7.2864,
+2.6306
+],
+"over": [
+5.599,
+7.9,
+6.366
+],
+"cross": [
+0.011183,
+0.012703,
+0.012641
+]
+},
+"amps": 14.58,
+"volts": 51.22,
+"missed": 3,
+"drive_limit_passed": {
+"1x": {
+"count": 45,
+"hours": 120.0,
+"per_500h": 187.5,
+"upper_95": 240.39539522555594
+},
+"1.5x": {
+"count": 25,
+"hours": 120.0,
+"per_500h": 104.16666666666667,
+"upper_95": 145.4836673746836
+},
+"2x": {
+"count": 21,
+"hours": 120.0,
+"per_500h": 87.5,
+"upper_95": 126.00184704653427
+},
+"3x": {
+"count": 9,
+"hours": 120.0,
+"per_500h": 37.5,
+"upper_95": 65.43840175881442
+}
+},
+"during": {
+"off command": [
+3,
+1,
+44,
+6,
+0
+],
+"too fast": [
+2,
+0,
+9,
+2,
+0
+],
+"drive silent": [
+0,
+74,
+1,
+5,
+0
+]
+}
+},
+"host pauses 20 times an hour": {
+"units": 24,
+"hours": 120,
+"simulated_hours": 24,
+"moves": 81736,
+"drops": {
+"count": 3,
+"hours": 120.0,
+"per_500h": 12.5,
+"upper_95": 32.30690219971969
+},
+"holds": {
+"count": 116,
+"hours": 120.0,
+"per_500h": 483.3333333333333,
+"upper_95": 563.9247248050075
+},
+"drops_by": {
+"overspeed": 2,
+"drive silent": 1
+},
+"holds_by": {
+"off command": 71,
+"too fast": 32,
+"drive silent": 13
+},
+"units_with_a_drop": 2,
+"units_with_a_drop_upper_95": 0.23980101612880178,
+"top": {
+"track": [
+0.19458,
+1.761,
+0.12096
+],
+"fast": [
+1.508,
+10.201,
+5.7383
+],
+"over": [
+5.2922,
+11.351,
+6.886
+],
+"cross": [
+0.011115,
+0.028579,
+0.032843
+]
+},
+"amps": 14.78,
+"volts": 51.51,
+"missed": 3,
+"drive_limit_passed": {
+"1x": {
+"count": 51,
+"hours": 120.0,
+"per_500h": 212.5,
+"upper_95": 268.3414748483701
+},
+"1.5x": {
+"count": 31,
+"hours": 120.0,
+"per_500h": 129.16666666666666,
+"upper_95": 174.32345988066865
+},
+"2x": {
+"count": 23,
+"hours": 120.0,
+"per_500h": 95.83333333333333,
+"upper_95": 135.77243521577046
+},
+"3x": {
+"count": 13,
+"hours": 120.0,
+"per_500h": 54.166666666666664,
+"upper_95": 86.11903781547373
+}
+},
+"during": {
+"off command": [
+9,
+0,
+57,
+7,
+0
+],
+"too fast": [
+8,
+0,
+22,
+4,
+1
+],
+"overspeed": [
+0,
+0,
+2,
+0,
+0
+],
+"drive silent": [
+1,
+14,
+1,
+2,
+0
+]
+}
+},
+"host pauses 5 times as long": {
+"units": 24,
+"hours": 120,
+"simulated_hours": 24,
+"moves": 81490,
+"drops": {
+"count": 1,
+"hours": 120.0,
+"per_500h": 4.166666666666667,
+"upper_95": 19.766102159960738
+},
+"holds": {
+"count": 149,
+"hours": 120.0,
+"per_500h": 620.8333333333334,
+"upper_95": 711.2398168932682
+},
+"drops_by": {
+"overspeed": 1
+},
+"holds_by": {
+"off command": 79,
+"too fast": 51,
+"drive silent": 15,
+"host silent": 4
+},
+"units_with_a_drop": 1,
+"units_with_a_drop_upper_95": 0.18289246975564633,
+"top": {
+"track": [
+0.10088,
+0.80596,
+0.12216
+],
+"fast": [
+2.6757,
+9.4644,
+7.3402
+],
+"over": [
+5.2155,
+12.118,
+6.5194
+],
+"cross": [
+0.011017,
+0.01469,
+0.013076
+]
+},
+"amps": 14.28,
+"volts": 51.26,
+"missed": 3,
+"drive_limit_passed": {
+"1x": {
+"count": 58,
+"hours": 120.0,
+"per_500h": 241.66666666666666,
+"upper_95": 300.7368167674689
+},
+"1.5x": {
+"count": 39,
+"hours": 120.0,
+"per_500h": 162.5,
+"upper_95": 212.24890409465806
+},
+"2x": {
+"count": 21,
+"hours": 120.0,
+"per_500h": 87.5,
+"upper_95": 126.00184704653427
+},
+"3x": {
+"count": 13,
+"hours": 120.0,
+"per_500h": 54.166666666666664,
+"upper_95": 86.11903781547373
+}
+},
+"during": {
+"off command": [
+7,
+0,
+43,
+2,
+0
+],
+"too fast": [
+25,
+0,
+16,
+2,
+0
+],
+"overspeed": [
+0,
+0,
+1,
+1,
+0
+],
+"drive silent": [
+0,
+15,
+0,
+1,
+0
+],
+"host silent": [
+4,
+0,
+1,
+0,
+0
+]
+}
+},
+"wrong load told half the time": {
+"units": 24,
+"hours": 120,
+"simulated_hours": 24,
+"moves": 81370,
+"drops": {
+"count": 2,
+"hours": 120.0,
+"per_500h": 8.333333333333334,
+"upper_95": 26.23247342446662
+},
+"holds": {
+"count": 297,
+"hours": 120.0,
+"per_500h": 1237.5,
+"upper_95": 1362.2984311678297
+},
+"drops_by": {
+"overspeed": 1,
+"drive silent": 1
+},
+"holds_by": {
+"off command": 223,
+"too fast": 64,
+"drive silent": 10
+},
+"units_with_a_drop": 2,
+"units_with_a_drop_upper_95": 0.23980101612880178,
+"top": {
+"track": [
+0.37956,
+1.3049,
+0.13267
+],
+"fast": [
+4.8247,
+7.2097,
+6.3637
+],
+"over": [
+5.8291,
+12.502,
+7.6364
+],
+"cross": [
+0.012696,
+0.012695,
+0.011611
+]
+},
+"amps": 14.52,
+"volts": 51.48,
+"missed": 3,
+"drive_limit_passed": {
+"1x": {
+"count": 192,
+"hours": 120.0,
+"per_500h": 800.0,
+"upper_95": 901.6886376123938
+},
+"1.5x": {
+"count": 100,
+"hours": 120.0,
+"per_500h": 416.6666666666667,
+"upper_95": 491.9969699254044
+},
+"2x": {
+"count": 59,
+"hours": 120.0,
+"per_500h": 245.83333333333334,
+"upper_95": 305.34866162659887
+},
+"3x": {
+"count": 26,
+"hours": 120.0,
+"per_500h": 108.33333333333333,
+"upper_95": 150.31920034796477
+}
+},
+"during": {
+"off command": [
+1,
+0,
+79,
+26,
+0
+],
+"too fast": [
+2,
+0,
+20,
+4,
+0
+],
+"overspeed": [
+0,
+0,
+1,
+0,
+0
+],
+"drive silent": [
+0,
+11,
+1,
+1,
+0
+]
+}
+},
+"1.5 times the load": {
+"units": 24,
+"hours": 120,
+"simulated_hours": 24,
+"moves": 80428,
+"drops": {
+"count": 2,
+"hours": 120.0,
+"per_500h": 8.333333333333334,
+"upper_95": 26.23247342446662
+},
+"holds": {
+"count": 225,
+"hours": 120.0,
+"per_500h": 937.5,
+"upper_95": 1047.0120929747347
+},
+"drops_by": {
+"off command": 1,
+"angles disagree": 1
+},
+"holds_by": {
+"off command": 171,
+"too fast": 43,
+"drive silent": 11
+},
+"units_with_a_drop": 2,
+"units_with_a_drop_upper_95": 0.23980101612880178,
+"top": {
+"track": [
+0.333,
+4.7617,
+0.26246
+],
+"fast": [
+2.1291,
+10.461,
+2.3107
+],
+"over": [
+5.6757,
+10.661,
+6.9796
+],
+"cross": [
+0.010994,
+0.011615,
+0.012299
+]
+},
+"amps": 15.38,
+"volts": 51.61,
+"missed": 3,
+"drive_limit_passed": {
+"1x": {
+"count": 99,
+"hours": 120.0,
+"per_500h": 412.5,
+"upper_95": 487.4880601923436
+},
+"1.5x": {
+"count": 65,
+"hours": 120.0,
+"per_500h": 270.8333333333333,
+"upper_95": 332.9448892729121
+},
+"2x": {
+"count": 45,
+"hours": 120.0,
+"per_500h": 187.5,
+"upper_95": 240.39539522555594
+},
+"3x": {
+"count": 19,
+"hours": 120.0,
+"per_500h": 79.16666666666667,
+"upper_95": 116.1634984976813
+}
+},
+"during": {
+"off command": [
+3,
+0,
+106,
+9,
+1
+],
+"too fast": [
+0,
+0,
+29,
+4,
+0
+],
+"angles disagree": [
+0,
+0,
+1,
+0,
+0
+],
+"drive silent": [
+0,
+11,
+0,
+0,
+0
+]
+}
+},
+"friction 3 times when cold": {
+"units": 24,
+"hours": 120,
+"simulated_hours": 24,
+"moves": 81631,
+"drops": {
+"count": 4,
+"hours": 120.0,
+"per_500h": 16.666666666666668,
+"upper_95": 38.139662610989895
+},
+"holds": {
+"count": 441,
+"hours": 120.0,
+"per_500h": 1837.5,
+"upper_95": 1988.0840854934281
+},
+"drops_by": {
+"off command": 1,
+"too fast": 2,
+"drive silent": 1
+},
+"holds_by": {
+"off command": 387,
+"too fast": 39,
+"drive silent": 15
+},
+"units_with_a_drop": 3,
+"units_with_a_drop_upper_95": 0.29227319650798933,
+"top": {
+"track": [
+0.32599,
+0.99523,
+0.1411
+],
+"fast": [
+2.2066,
+6.046,
+2.8887
+],
+"over": [
+6.0592,
+9.5107,
+6.9029
+],
+"cross": [
+0.011149,
+0.026807,
+0.012546
+]
+},
+"amps": 14.99,
+"volts": 50.66,
+"missed": 3,
+"drive_limit_passed": {
+"1x": {
+"count": 205,
+"hours": 120.0,
+"per_500h": 854.1666666666666,
+"upper_95": 959.0116228336299
+},
+"1.5x": {
+"count": 118,
+"hours": 120.0,
+"per_500h": 491.6666666666667,
+"upper_95": 572.8896400688103
+},
+"2x": {
+"count": 68,
+"hours": 120.0,
+"per_500h": 283.3333333333333,
+"upper_95": 346.69853947721697
+},
+"3x": {
+"count": 27,
+"hours": 120.0,
+"per_500h": 112.5,
+"upper_95": 155.14234199856116
+}
+},
+"during": {
+"off command": [
+4,
+0,
+102,
+50,
+1
+],
+"too fast": [
+4,
+0,
+15,
+5,
+0
+],
+"drive silent": [
+0,
+16,
+0,
+1,
+1
+]
+}
+},
+"false angle readings 60 an hour": {
+"units": 24,
+"hours": 120,
+"simulated_hours": 24,
+"moves": 81565,
+"drops": {
+"count": 4,
+"hours": 120.0,
+"per_500h": 16.666666666666668,
+"upper_95": 38.139662610989895
+},
+"holds": {
+"count": 112,
+"hours": 120.0,
+"per_500h": 466.6666666666667,
+"upper_95": 545.9784521730518
+},
+"drops_by": {
+"too fast": 3,
+"own sensor": 1
+},
+"holds_by": {
+"off command": 70,
+"too fast": 32,
+"drive silent": 10
+},
+"units_with_a_drop": 3,
+"units_with_a_drop_upper_95": 0.29227319650798933,
+"top": {
+"track": [
+0.24353,
+0.83895,
+0.1224
+],
+"fast": [
+6.1169,
+7.6465,
+7.8311
+],
+"over": [
+7.3184,
+9.4871,
+10.192
+],
+"cross": [
+0.027463,
+0.03849,
+0.037633
+]
+},
+"amps": 14.09,
+"volts": 50.46,
+"missed": 3,
+"drive_limit_passed": {
+"1x": {
+"count": 53,
+"hours": 120.0,
+"per_500h": 220.83333333333334,
+"upper_95": 277.618461878892
+},
+"1.5x": {
+"count": 31,
+"hours": 120.0,
+"per_500h": 129.16666666666666,
+"upper_95": 174.32345988066865
+},
+"2x": {
+"count": 21,
+"hours": 120.0,
+"per_500h": 87.5,
+"upper_95": 126.00184704653427
+},
+"3x": {
+"count": 11,
+"hours": 120.0,
+"per_500h": 45.833333333333336,
+"upper_95": 75.86464271209857
+}
+},
+"during": {
+"off command": [
+3,
+0,
+50,
+6,
+12
+],
+"too fast": [
+0,
+0,
+16,
+4,
+22
+],
+"drive silent": [
+0,
+10,
+0,
+3,
+3
+],
+"own sensor": [
+0,
+0,
+0,
+0,
+1
+]
+}
+},
+"angle noise 10 times": {
+"units": 24,
+"hours": 120,
+"simulated_hours": 24,
+"moves": 81631,
+"drops": {
+"count": 2,
+"hours": 120.0,
+"per_500h": 8.333333333333334,
+"upper_95": 26.23247342446662
+},
+"holds": {
+"count": 107,
+"hours": 120.0,
+"per_500h": 445.8333333333333,
+"upper_95": 523.5132526152968
+},
+"drops_by": {
+"off command": 1,
+"drive silent": 1
+},
+"holds_by": {
+"off command": 64,
+"too fast": 28,
+"drive silent": 15
+},
+"units_with_a_drop": 1,
+"units_with_a_drop_upper_95": 0.18289246975564633,
+"top": {
+"track": [
+0.14135,
+1.0025,
+0.12135
+],
+"fast": [
+1.8408,
+5.9693,
+2.7294
+],
+"over": [
+6.0592,
+9.8942,
+7.133
+],
+"cross": [
+0.012638,
+0.026657,
+0.01245
+]
+},
+"amps": 14.8,
+"volts": 50.85,
+"missed": 3,
+"drive_limit_passed": {
+"1x": {
+"count": 46,
+"hours": 120.0,
+"per_500h": 191.66666666666666,
+"upper_95": 245.06593987988657
+},
+"1.5x": {
+"count": 25,
+"hours": 120.0,
+"per_500h": 104.16666666666667,
+"upper_95": 145.4836673746836
+},
+"2x": {
+"count": 20,
+"hours": 120.0,
+"per_500h": 83.33333333333333,
+"upper_95": 121.09174516847506
+},
+"3x": {
+"count": 13,
+"hours": 120.0,
+"per_500h": 54.166666666666664,
+"upper_95": 86.11903781547373
+}
+},
+"during": {
+"off command": [
+6,
+0,
+46,
+10,
+0
+],
+"too fast": [
+0,
+0,
+21,
+5,
+1
+],
+"drive silent": [
+0,
+16,
+0,
+1,
+1
+]
+}
+}
+}
+}

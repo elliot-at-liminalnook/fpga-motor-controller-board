@@ -1,0 +1,23 @@
+schema = 1
+about = "The first thing to run: one arm goes up 20 degrees and comes back."
+robot = "robots/mj5208_arm"
+script = "scripts/hello.py"
+duration_s = 0.7
+control_hz = 500
+
+[[check]]
+name = "follows the target"
+signal = "seen/knee/q_rad"
+minus = "seen/knee/ask_rad"
+measure = "max_abs"
+from_s = 0.05
+to_s = 0.5
+limit = 0.02
+why = "design: about one degree. No torque is sent along, so the drive's stiffness alone carries the arm's 1 N.m"
+[[check]]
+name = "no fault"
+signal = "seen/knee/fault"
+measure = "max_abs"
+from_s = 0.02
+limit = 0
+why = "design. The first answers are given 0.02 s to arrive"

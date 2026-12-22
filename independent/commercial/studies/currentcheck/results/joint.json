@@ -1,0 +1,562 @@
+{
+ "label": "our simulation; vendor control code with our patch executed in moteus rows, project code (b4a9646) in Revision E rows",
+ "command": "studies/currentcheck/joints.sh",
+ "brake_ms": 20,
+ "joint_ratio": "8:1, as ../watcher; see topics/LEGRATIO.md for the newer 15:1",
+ "heavy": {
+  "machines": 60,
+  "runs": 1320,
+  "errors": [],
+  "faults": {
+   "full voltage": {
+    "error limits off": {
+     "machines": 60,
+     "runs": 60,
+     "worst_extra_mm": 32.7,
+     "median_of_machine_worst_mm": -3.0,
+     "worst_machine": 303,
+     "peak_a": 301,
+     "noticed": 60,
+     "notice_ms": [
+      2.41,
+      3.36
+     ],
+     "codes": [
+      0
+     ],
+     "why": [
+      "supply current"
+     ]
+    },
+    "speed and position limits a third": {
+     "machines": 60,
+     "runs": 60,
+     "worst_extra_mm": 16.8,
+     "median_of_machine_worst_mm": -7.6,
+     "worst_machine": 303,
+     "peak_a": 299,
+     "noticed": 60,
+     "notice_ms": [
+      1.7,
+      3.04
+     ],
+     "codes": [
+      0,
+      50
+     ],
+     "why": [
+      "drive reported a fault",
+      "fault wire",
+      "supply current"
+     ]
+    },
+    "driver trip at 81 A": {
+     "machines": 60,
+     "runs": 60,
+     "worst_extra_mm": 3.6,
+     "median_of_machine_worst_mm": 0.4,
+     "worst_machine": 316,
+     "peak_a": 151,
+     "noticed": 60,
+     "notice_ms": [
+      0.31,
+      1.26
+     ],
+     "codes": [
+      0
+     ],
+     "why": [
+      "fault wire"
+     ]
+    },
+    "current check 1.5, error limits off": {
+     "machines": 60,
+     "runs": 60,
+     "worst_extra_mm": 3.6,
+     "median_of_machine_worst_mm": 0.2,
+     "worst_machine": 320,
+     "peak_a": 231,
+     "noticed": 60,
+     "notice_ms": [
+      0.36,
+      1.31
+     ],
+     "codes": [
+      0,
+      67
+     ],
+     "why": [
+      "drive reported a fault",
+      "fault wire"
+     ]
+    },
+    "Revision E": {
+     "machines": 60,
+     "runs": 60,
+     "worst_extra_mm": 3.6,
+     "median_of_machine_worst_mm": 0.2,
+     "worst_machine": 316,
+     "peak_a": 160,
+     "noticed": 60,
+     "notice_ms": [
+      0.26,
+      1.21
+     ],
+     "codes": [
+      1,
+      4
+     ],
+     "why": [
+      "drive reported a fault",
+      "fault wire"
+     ]
+    },
+    "as sold": {
+     "machines": 60,
+     "runs": 60,
+     "worst_extra_mm": 32.7,
+     "median_of_machine_worst_mm": -3.0,
+     "worst_machine": 303,
+     "peak_a": 301,
+     "noticed": 60,
+     "notice_ms": [
+      2.41,
+      3.36
+     ],
+     "codes": [
+      0
+     ],
+     "why": [
+      "supply current"
+     ]
+    },
+    "current limit halved": {
+     "machines": 60,
+     "runs": 60,
+     "worst_extra_mm": 0.6,
+     "median_of_machine_worst_mm": -38.9,
+     "worst_machine": 353,
+     "peak_a": 301,
+     "noticed": 60,
+     "notice_ms": [
+      -140.33,
+      3.36
+     ],
+     "codes": [
+      0
+     ],
+     "why": [
+      "supply current",
+      "too fast for the command"
+     ]
+    },
+    "driver trip at 208 A": {
+     "machines": 60,
+     "runs": 60,
+     "worst_extra_mm": 9.3,
+     "median_of_machine_worst_mm": 0.4,
+     "worst_machine": 303,
+     "peak_a": 245,
+     "noticed": 60,
+     "notice_ms": [
+      0.42,
+      2.09
+     ],
+     "codes": [
+      0
+     ],
+     "why": [
+      "fault wire"
+     ]
+    },
+    "current check 1.5": {
+     "machines": 60,
+     "runs": 60,
+     "worst_extra_mm": 3.6,
+     "median_of_machine_worst_mm": 0.2,
+     "worst_machine": 320,
+     "peak_a": 231,
+     "noticed": 60,
+     "notice_ms": [
+      0.36,
+      1.31
+     ],
+     "codes": [
+      0,
+      67
+     ],
+     "why": [
+      "drive reported a fault",
+      "fault wire"
+     ]
+    },
+    "current check 2": {
+     "machines": 60,
+     "runs": 60,
+     "worst_extra_mm": 3.6,
+     "median_of_machine_worst_mm": 0.2,
+     "worst_machine": 320,
+     "peak_a": 231,
+     "noticed": 60,
+     "notice_ms": [
+      0.36,
+      1.31
+     ],
+     "codes": [
+      0,
+      67
+     ],
+     "why": [
+      "drive reported a fault",
+      "fault wire"
+     ]
+    }
+   },
+   "full voltage reversed": {
+    "error limits off": {
+     "machines": 60,
+     "runs": 60,
+     "worst_extra_mm": 73.5,
+     "median_of_machine_worst_mm": 36.0,
+     "worst_machine": 340,
+     "peak_a": 305,
+     "noticed": 60,
+     "notice_ms": [
+      2.41,
+      3.44
+     ],
+     "codes": [
+      0
+     ],
+     "why": [
+      "supply current"
+     ]
+    },
+    "speed and position limits a third": {
+     "machines": 60,
+     "runs": 60,
+     "worst_extra_mm": 32.4,
+     "median_of_machine_worst_mm": 17.0,
+     "worst_machine": 301,
+     "peak_a": 293,
+     "noticed": 60,
+     "notice_ms": [
+      1.5,
+      2.7
+     ],
+     "codes": [
+      0,
+      50
+     ],
+     "why": [
+      "drive reported a fault",
+      "fault wire",
+      "supply current"
+     ]
+    },
+    "driver trip at 81 A": {
+     "machines": 60,
+     "runs": 60,
+     "worst_extra_mm": 6.2,
+     "median_of_machine_worst_mm": 1.2,
+     "worst_machine": 316,
+     "peak_a": 136,
+     "noticed": 60,
+     "notice_ms": [
+      0.31,
+      1.26
+     ],
+     "codes": [
+      0
+     ],
+     "why": [
+      "fault wire"
+     ]
+    },
+    "current check 1.5, error limits off": {
+     "machines": 60,
+     "runs": 60,
+     "worst_extra_mm": 7.8,
+     "median_of_machine_worst_mm": 3.0,
+     "worst_machine": 316,
+     "peak_a": 212,
+     "noticed": 60,
+     "notice_ms": [
+      0.36,
+      1.31
+     ],
+     "codes": [
+      0,
+      67
+     ],
+     "why": [
+      "drive reported a fault",
+      "fault wire"
+     ]
+    },
+    "Revision E": {
+     "machines": 60,
+     "runs": 60,
+     "worst_extra_mm": 6.9,
+     "median_of_machine_worst_mm": 1.2,
+     "worst_machine": 316,
+     "peak_a": 165,
+     "noticed": 60,
+     "notice_ms": [
+      0.31,
+      1.26
+     ],
+     "codes": [
+      1,
+      4
+     ],
+     "why": [
+      "drive reported a fault",
+      "fault wire"
+     ]
+    },
+    "as sold": {
+     "machines": 60,
+     "runs": 60,
+     "worst_extra_mm": 73.5,
+     "median_of_machine_worst_mm": 33.4,
+     "worst_machine": 340,
+     "peak_a": 305,
+     "noticed": 60,
+     "notice_ms": [
+      2.41,
+      3.44
+     ],
+     "codes": [
+      0,
+      50
+     ],
+     "why": [
+      "drive reported a fault",
+      "supply current"
+     ]
+    },
+    "current limit halved": {
+     "machines": 60,
+     "runs": 60,
+     "worst_extra_mm": 73.5,
+     "median_of_machine_worst_mm": 33.1,
+     "worst_machine": 340,
+     "peak_a": 279,
+     "noticed": 60,
+     "notice_ms": [
+      -140.33,
+      3.44
+     ],
+     "codes": [
+      0,
+      50
+     ],
+     "why": [
+      "drive reported a fault",
+      "supply current",
+      "too fast for the command"
+     ]
+    },
+    "driver trip at 208 A": {
+     "machines": 60,
+     "runs": 60,
+     "worst_extra_mm": 14.6,
+     "median_of_machine_worst_mm": 4.8,
+     "worst_machine": 340,
+     "peak_a": 241,
+     "noticed": 60,
+     "notice_ms": [
+      0.41,
+      1.53
+     ],
+     "codes": [
+      0
+     ],
+     "why": [
+      "fault wire"
+     ]
+    },
+    "current check 1.5": {
+     "machines": 60,
+     "runs": 60,
+     "worst_extra_mm": 7.8,
+     "median_of_machine_worst_mm": 3.0,
+     "worst_machine": 316,
+     "peak_a": 212,
+     "noticed": 60,
+     "notice_ms": [
+      0.36,
+      1.31
+     ],
+     "codes": [
+      0,
+      67
+     ],
+     "why": [
+      "drive reported a fault",
+      "fault wire"
+     ]
+    },
+    "current check 2": {
+     "machines": 60,
+     "runs": 60,
+     "worst_extra_mm": 8.4,
+     "median_of_machine_worst_mm": 3.7,
+     "worst_machine": 316,
+     "peak_a": 238,
+     "noticed": 60,
+     "notice_ms": [
+      0.41,
+      1.36
+     ],
+     "codes": [
+      0,
+      67
+     ],
+     "why": [
+      "drive reported a fault",
+      "fault wire"
+     ]
+    }
+   }
+  }
+ },
+ "arm": {
+  "machines": 15,
+  "runs": 360,
+  "errors": [],
+  "faults": {
+   "full voltage": {
+    "as sold": {
+     "machines": 15,
+     "runs": 45,
+     "worst_extra_mm": 35.2,
+     "median_of_machine_worst_mm": 21.2,
+     "worst_machine": 305,
+     "peak_a": 253,
+     "noticed": 45,
+     "notice_ms": [
+      2.17,
+      3.69
+     ],
+     "codes": [
+      0,
+      50
+     ],
+     "why": [
+      "drive reported a fault",
+      "fault wire",
+      "supply current"
+     ]
+    },
+    "current check 1.5": {
+     "machines": 15,
+     "runs": 45,
+     "worst_extra_mm": 3.3,
+     "median_of_machine_worst_mm": 1.0,
+     "worst_machine": 305,
+     "peak_a": 189,
+     "noticed": 45,
+     "notice_ms": [
+      0.36,
+      1.45
+     ],
+     "codes": [
+      0,
+      67
+     ],
+     "why": [
+      "drive reported a fault",
+      "fault wire"
+     ]
+    },
+    "Revision E": {
+     "machines": 15,
+     "runs": 45,
+     "worst_extra_mm": 2.5,
+     "median_of_machine_worst_mm": 0.7,
+     "worst_machine": 306,
+     "peak_a": 143,
+     "noticed": 45,
+     "notice_ms": [
+      0.29,
+      2.59
+     ],
+     "codes": [
+      1,
+      4
+     ],
+     "why": [
+      "drive reported a fault",
+      "fault wire"
+     ]
+    }
+   },
+   "full voltage reversed": {
+    "as sold": {
+     "machines": 15,
+     "runs": 45,
+     "worst_extra_mm": 40.5,
+     "median_of_machine_worst_mm": 15.4,
+     "worst_machine": 305,
+     "peak_a": 239,
+     "noticed": 45,
+     "notice_ms": [
+      2.17,
+      3.59
+     ],
+     "codes": [
+      0,
+      50
+     ],
+     "why": [
+      "drive reported a fault",
+      "fault wire",
+      "supply current"
+     ]
+    },
+    "current check 1.5": {
+     "machines": 15,
+     "runs": 45,
+     "worst_extra_mm": 5.4,
+     "median_of_machine_worst_mm": 1.2,
+     "worst_machine": 308,
+     "peak_a": 176,
+     "noticed": 45,
+     "notice_ms": [
+      0.36,
+      1.5
+     ],
+     "codes": [
+      0,
+      67
+     ],
+     "why": [
+      "drive reported a fault",
+      "fault wire"
+     ]
+    },
+    "Revision E": {
+     "machines": 15,
+     "runs": 45,
+     "worst_extra_mm": 11.0,
+     "median_of_machine_worst_mm": 3.5,
+     "worst_machine": 311,
+     "peak_a": 140,
+     "noticed": 45,
+     "notice_ms": [
+      0.29,
+      2.29
+     ],
+     "codes": [
+      1
+     ],
+     "why": [
+      "fault wire"
+     ]
+    }
+   }
+  }
+ }
+}

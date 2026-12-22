@@ -1,0 +1,19 @@
+{"head": {"kind": "vendor or project code executed on our simulated motor and board", "command": "bin/heavy python3 -m studies.faceoff.run held", "stream": "confirmation units 0-1, already open"},
+ "rows": [
+  {"kind":"noise","board":"n1","motor":"M83","key":[0,2.0,0],"old":0.00614,"new":0.005929},
+  {"kind":"noise","board":"n1","motor":"M83","key":[1,4.5,0],"old":0.003578,"new":0.003978},
+  {"kind":"noise","board":"vesc6","motor":"M83","key":[0,2.0,0],"old":0.007781,"new":0.007656},
+  {"kind":"noise","board":"vesc6","motor":"M83","key":[1,4.5,1],"old":0.006956,"new":0.006464},
+  {"kind":"noise","board":"odrive","motor":"mj5208","key":[1,4.5,0],"old":0.004732,"new":0.004449},
+  {"kind":"noise","board":"x1","motor":"P","key":[0,1.0,0],"old":0.00255,"new":0.00255},
+  {"kind":"noise","board":"edu","motor":"mj5208","key":[0,4.5,0],"old":0.00901,"new":0.009001},
+  {"kind":"noise","board":"sfoc","motor":"mj5208","key":[0,4.5,0],"old":0.006571,"new":0.00749},
+  {"kind":"noise","board":"c1","motor":"P","key":[1,4.5,0],"old":0.0009424,"new":0.0009424},
+  {"kind":"fine","board":"n1","motor":"M83","key":[1],"old":1,"new":1},
+  {"kind":"fine","board":"vesc6","motor":"M83","key":[1],"old":1,"new":1},
+  {"kind":"fine","board":"odrive","motor":"mj5208","key":[1],"old":1,"new":1},
+  {"kind":"fine","board":"edu","motor":"P","key":[1],"old":1,"new":1},
+  {"kind":"fine","board":"sfoc","motor":"mj5208","key":[1],"old":0,"new":0},
+  {"kind":"large","board":"n1","motor":"M83","key":[0,0],"old":0.8321,"new":0.8322},
+  {"kind":"large","board":"vesc6","motor":"M83","key":[0,0],"old":0.8317,"new":0.8294}
+]}

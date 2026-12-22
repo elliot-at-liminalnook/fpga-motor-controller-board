@@ -1,0 +1,2323 @@
+{
+"label": "our simulation; vendor control code executed in moteus rows, project code in Revision E rows",
+"rows": [
+{
+"volts": 33.6,
+"load": "stuck at full voltage",
+"kit": "nothing added",
+"delay_ms": -5.0,
+"peak": 33.9184,
+"amps": 292.182
+},
+{
+"volts": 33.6,
+"load": "stuck at full voltage",
+"kit": "nothing added",
+"delay_ms": 0.3,
+"peak": 88.8987,
+"amps": 292.392
+},
+{
+"volts": 33.6,
+"load": "stuck at full voltage",
+"kit": "clamp resistor",
+"delay_ms": -5.0,
+"peak": 33.9183,
+"amps": 292.182
+},
+{
+"volts": 33.6,
+"load": "stuck at full voltage",
+"kit": "clamp resistor",
+"delay_ms": 0.3,
+"peak": 82.9228,
+"amps": 292.392
+},
+{
+"volts": 33.6,
+"load": "stuck at full voltage",
+"kit": "1 mF beside the drives",
+"delay_ms": -5.0,
+"peak": 33.6001,
+"amps": 290.413
+},
+{
+"volts": 33.6,
+"load": "stuck at full voltage",
+"kit": "1 mF beside the drives",
+"delay_ms": 0.3,
+"peak": 40.0378,
+"amps": 290.58
+},
+{
+"volts": 33.6,
+"load": "stuck at full voltage",
+"kit": "diode across the supply switch",
+"delay_ms": -5.0,
+"peak": 33.9184,
+"amps": 292.182
+},
+{
+"volts": 33.6,
+"load": "stuck at full voltage",
+"kit": "diode across the supply switch",
+"delay_ms": 0.3,
+"peak": 88.8804,
+"amps": 292.392
+},
+{
+"volts": 33.6,
+"load": "stuck at full voltage",
+"kit": "diode and 1 mF",
+"delay_ms": -5.0,
+"peak": 33.6001,
+"amps": 290.413
+},
+{
+"volts": 33.6,
+"load": "stuck at full voltage",
+"kit": "diode and 1 mF",
+"delay_ms": 0.3,
+"peak": 40.0378,
+"amps": 290.58
+},
+{
+"volts": 33.6,
+"load": "stuck at full voltage",
+"kit": "diode, 1 mF, battery gone",
+"delay_ms": -5.0,
+"peak": 33.6001,
+"amps": 140.713
+},
+{
+"volts": 33.6,
+"load": "stuck at full voltage",
+"kit": "diode, 1 mF, battery gone",
+"delay_ms": 0.3,
+"peak": 33.6001,
+"amps": 140.713
+},
+{
+"volts": 33.6,
+"load": "working at 60 A",
+"kit": "nothing added",
+"delay_ms": -5.0,
+"peak": 35.2118,
+"amps": 59.1566
+},
+{
+"volts": 33.6,
+"load": "working at 60 A",
+"kit": "nothing added",
+"delay_ms": 0.3,
+"peak": 39.6466,
+"amps": 57.434
+},
+{
+"volts": 33.6,
+"load": "working at 60 A",
+"kit": "clamp resistor",
+"delay_ms": -5.0,
+"peak": 35.2118,
+"amps": 59.1566
+},
+{
+"volts": 33.6,
+"load": "working at 60 A",
+"kit": "clamp resistor",
+"delay_ms": 0.3,
+"peak": 38.5892,
+"amps": 57.434
+},
+{
+"volts": 33.6,
+"load": "working at 60 A",
+"kit": "1 mF beside the drives",
+"delay_ms": -5.0,
+"peak": 33.6275,
+"amps": 81.0561
+},
+{
+"volts": 33.6,
+"load": "working at 60 A",
+"kit": "1 mF beside the drives",
+"delay_ms": 0.3,
+"peak": 34.6068,
+"amps": 56.8507
+},
+{
+"volts": 33.6,
+"load": "working at 60 A",
+"kit": "diode across the supply switch",
+"delay_ms": -5.0,
+"peak": 34.945,
+"amps": 59.1566
+},
+{
+"volts": 33.6,
+"load": "working at 60 A",
+"kit": "diode across the supply switch",
+"delay_ms": 0.3,
+"peak": 39.6466,
+"amps": 57.434
+},
+{
+"volts": 33.6,
+"load": "working at 60 A",
+"kit": "diode and 1 mF",
+"delay_ms": -5.0,
+"peak": 33.6275,
+"amps": 81.0561
+},
+{
+"volts": 33.6,
+"load": "working at 60 A",
+"kit": "diode and 1 mF",
+"delay_ms": 0.3,
+"peak": 34.6068,
+"amps": 56.8507
+},
+{
+"volts": 33.6,
+"load": "working at 60 A",
+"kit": "diode, 1 mF, battery gone",
+"delay_ms": -5.0,
+"peak": 33.6329,
+"amps": 80.9414
+},
+{
+"volts": 33.6,
+"load": "working at 60 A",
+"kit": "diode, 1 mF, battery gone",
+"delay_ms": 0.3,
+"peak": 33.7868,
+"amps": 49.8951
+},
+{
+"volts": 42.0,
+"load": "stuck at full voltage",
+"kit": "nothing added",
+"delay_ms": -5.0,
+"peak": 42.0,
+"amps": 365.326
+},
+{
+"volts": 42.0,
+"load": "stuck at full voltage",
+"kit": "nothing added",
+"delay_ms": 0.3,
+"peak": 111.161,
+"amps": 365.588
+},
+{
+"volts": 42.0,
+"load": "stuck at full voltage",
+"kit": "clamp resistor",
+"delay_ms": -5.0,
+"peak": 42.0,
+"amps": 365.326
+},
+{
+"volts": 42.0,
+"load": "stuck at full voltage",
+"kit": "clamp resistor",
+"delay_ms": 0.3,
+"peak": 103.687,
+"amps": 365.588
+},
+{
+"volts": 42.0,
+"load": "stuck at full voltage",
+"kit": "1 mF beside the drives",
+"delay_ms": -5.0,
+"peak": 42.0,
+"amps": 363.113
+},
+{
+"volts": 42.0,
+"load": "stuck at full voltage",
+"kit": "1 mF beside the drives",
+"delay_ms": 0.3,
+"peak": 50.0673,
+"amps": 363.322
+},
+{
+"volts": 42.0,
+"load": "stuck at full voltage",
+"kit": "diode across the supply switch",
+"delay_ms": -5.0,
+"peak": 42.0,
+"amps": 365.326
+},
+{
+"volts": 42.0,
+"load": "stuck at full voltage",
+"kit": "diode across the supply switch",
+"delay_ms": 0.3,
+"peak": 111.127,
+"amps": 365.588
+},
+{
+"volts": 42.0,
+"load": "stuck at full voltage",
+"kit": "diode and 1 mF",
+"delay_ms": -5.0,
+"peak": 42.0,
+"amps": 363.113
+},
+{
+"volts": 42.0,
+"load": "stuck at full voltage",
+"kit": "diode and 1 mF",
+"delay_ms": 0.3,
+"peak": 50.0673,
+"amps": 363.322
+},
+{
+"volts": 42.0,
+"load": "stuck at full voltage",
+"kit": "diode, 1 mF, battery gone",
+"delay_ms": -5.0,
+"peak": 42.0,
+"amps": 175.903
+},
+{
+"volts": 42.0,
+"load": "stuck at full voltage",
+"kit": "diode, 1 mF, battery gone",
+"delay_ms": 0.3,
+"peak": 42.0,
+"amps": 175.903
+},
+{
+"volts": 42.0,
+"load": "working at 60 A",
+"kit": "nothing added",
+"delay_ms": -5.0,
+"peak": 42.4201,
+"amps": 59.2793
+},
+{
+"volts": 42.0,
+"load": "working at 60 A",
+"kit": "nothing added",
+"delay_ms": 0.3,
+"peak": 47.6425,
+"amps": 57.6228
+},
+{
+"volts": 42.0,
+"load": "working at 60 A",
+"kit": "clamp resistor",
+"delay_ms": -5.0,
+"peak": 42.4201,
+"amps": 59.2792
+},
+{
+"volts": 42.0,
+"load": "working at 60 A",
+"kit": "clamp resistor",
+"delay_ms": 0.3,
+"peak": 46.9413,
+"amps": 57.6228
+},
+{
+"volts": 42.0,
+"load": "working at 60 A",
+"kit": "1 mF beside the drives",
+"delay_ms": -5.0,
+"peak": 42.0247,
+"amps": 86.7453
+},
+{
+"volts": 42.0,
+"load": "working at 60 A",
+"kit": "1 mF beside the drives",
+"delay_ms": 0.3,
+"peak": 42.9989,
+"amps": 57.1999
+},
+{
+"volts": 42.0,
+"load": "working at 60 A",
+"kit": "diode across the supply switch",
+"delay_ms": -5.0,
+"peak": 42.4201,
+"amps": 59.2793
+},
+{
+"volts": 42.0,
+"load": "working at 60 A",
+"kit": "diode across the supply switch",
+"delay_ms": 0.3,
+"peak": 47.6425,
+"amps": 57.6228
+},
+{
+"volts": 42.0,
+"load": "working at 60 A",
+"kit": "diode and 1 mF",
+"delay_ms": -5.0,
+"peak": 42.0247,
+"amps": 86.7453
+},
+{
+"volts": 42.0,
+"load": "working at 60 A",
+"kit": "diode and 1 mF",
+"delay_ms": 0.3,
+"peak": 42.9989,
+"amps": 57.1999
+},
+{
+"volts": 42.0,
+"load": "working at 60 A",
+"kit": "diode, 1 mF, battery gone",
+"delay_ms": -5.0,
+"peak": 42.0291,
+"amps": 86.6488
+},
+{
+"volts": 42.0,
+"load": "working at 60 A",
+"kit": "diode, 1 mF, battery gone",
+"delay_ms": 0.3,
+"peak": 42.2201,
+"amps": 51.971
+},
+{
+"volts": 33.6,
+"load": "stuck at full voltage",
+"kit": "nothing added",
+"delay_ms": -3.0,
+"peak": 35.1679,
+"amps": 292.182
+},
+{
+"volts": 33.6,
+"load": "stuck at full voltage",
+"kit": "nothing added",
+"delay_ms": 1.0,
+"peak": 88.8987,
+"amps": 292.392
+},
+{
+"volts": 33.6,
+"load": "stuck at full voltage",
+"kit": "clamp resistor",
+"delay_ms": -3.0,
+"peak": 35.1679,
+"amps": 292.182
+},
+{
+"volts": 33.6,
+"load": "stuck at full voltage",
+"kit": "clamp resistor",
+"delay_ms": 1.0,
+"peak": 82.9228,
+"amps": 292.392
+},
+{
+"volts": 33.6,
+"load": "stuck at full voltage",
+"kit": "1 mF beside the drives",
+"delay_ms": -3.0,
+"peak": 33.6001,
+"amps": 290.413
+},
+{
+"volts": 33.6,
+"load": "stuck at full voltage",
+"kit": "1 mF beside the drives",
+"delay_ms": 1.0,
+"peak": 40.0378,
+"amps": 290.58
+},
+{
+"volts": 33.6,
+"load": "stuck at full voltage",
+"kit": "diode across the supply switch",
+"delay_ms": -3.0,
+"peak": 34.9176,
+"amps": 292.182
+},
+{
+"volts": 33.6,
+"load": "stuck at full voltage",
+"kit": "diode across the supply switch",
+"delay_ms": 1.0,
+"peak": 88.8804,
+"amps": 292.392
+},
+{
+"volts": 33.6,
+"load": "stuck at full voltage",
+"kit": "diode and 1 mF",
+"delay_ms": -3.0,
+"peak": 33.6001,
+"amps": 290.413
+},
+{
+"volts": 33.6,
+"load": "stuck at full voltage",
+"kit": "diode and 1 mF",
+"delay_ms": 1.0,
+"peak": 40.0378,
+"amps": 290.58
+},
+{
+"volts": 33.6,
+"load": "stuck at full voltage",
+"kit": "diode, 1 mF, battery gone",
+"delay_ms": -3.0,
+"peak": 33.6001,
+"amps": 140.713
+},
+{
+"volts": 33.6,
+"load": "stuck at full voltage",
+"kit": "diode, 1 mF, battery gone",
+"delay_ms": 1.0,
+"peak": 33.6001,
+"amps": 140.713
+},
+{
+"volts": 33.6,
+"load": "working at 60 A",
+"kit": "nothing added",
+"delay_ms": -3.0,
+"peak": 35.8039,
+"amps": 57.3174
+},
+{
+"volts": 33.6,
+"load": "working at 60 A",
+"kit": "nothing added",
+"delay_ms": 1.0,
+"peak": 39.6466,
+"amps": 57.434
+},
+{
+"volts": 33.6,
+"load": "working at 60 A",
+"kit": "clamp resistor",
+"delay_ms": -3.0,
+"peak": 35.8039,
+"amps": 57.3174
+},
+{
+"volts": 33.6,
+"load": "working at 60 A",
+"kit": "clamp resistor",
+"delay_ms": 1.0,
+"peak": 38.5892,
+"amps": 57.434
+},
+{
+"volts": 33.6,
+"load": "working at 60 A",
+"kit": "1 mF beside the drives",
+"delay_ms": -3.0,
+"peak": 33.6275,
+"amps": 74.3211
+},
+{
+"volts": 33.6,
+"load": "working at 60 A",
+"kit": "1 mF beside the drives",
+"delay_ms": 1.0,
+"peak": 34.6068,
+"amps": 56.8507
+},
+{
+"volts": 33.6,
+"load": "working at 60 A",
+"kit": "diode across the supply switch",
+"delay_ms": -3.0,
+"peak": 35.267,
+"amps": 57.3174
+},
+{
+"volts": 33.6,
+"load": "working at 60 A",
+"kit": "diode across the supply switch",
+"delay_ms": 1.0,
+"peak": 39.6466,
+"amps": 57.434
+},
+{
+"volts": 33.6,
+"load": "working at 60 A",
+"kit": "diode and 1 mF",
+"delay_ms": -3.0,
+"peak": 33.6275,
+"amps": 74.3211
+},
+{
+"volts": 33.6,
+"load": "working at 60 A",
+"kit": "diode and 1 mF",
+"delay_ms": 1.0,
+"peak": 34.6068,
+"amps": 56.8507
+},
+{
+"volts": 33.6,
+"load": "working at 60 A",
+"kit": "diode, 1 mF, battery gone",
+"delay_ms": -3.0,
+"peak": 33.6329,
+"amps": 74.1699
+},
+{
+"volts": 33.6,
+"load": "working at 60 A",
+"kit": "diode, 1 mF, battery gone",
+"delay_ms": 1.0,
+"peak": 33.7868,
+"amps": 49.8951
+},
+{
+"volts": 42.0,
+"load": "stuck at full voltage",
+"kit": "nothing added",
+"delay_ms": -3.0,
+"peak": 42.0,
+"amps": 365.326
+},
+{
+"volts": 42.0,
+"load": "stuck at full voltage",
+"kit": "nothing added",
+"delay_ms": 1.0,
+"peak": 111.161,
+"amps": 365.588
+},
+{
+"volts": 42.0,
+"load": "stuck at full voltage",
+"kit": "clamp resistor",
+"delay_ms": -3.0,
+"peak": 42.0,
+"amps": 365.326
+},
+{
+"volts": 42.0,
+"load": "stuck at full voltage",
+"kit": "clamp resistor",
+"delay_ms": 1.0,
+"peak": 103.687,
+"amps": 365.588
+},
+{
+"volts": 42.0,
+"load": "stuck at full voltage",
+"kit": "1 mF beside the drives",
+"delay_ms": -3.0,
+"peak": 42.0,
+"amps": 363.113
+},
+{
+"volts": 42.0,
+"load": "stuck at full voltage",
+"kit": "1 mF beside the drives",
+"delay_ms": 1.0,
+"peak": 50.0673,
+"amps": 363.322
+},
+{
+"volts": 42.0,
+"load": "stuck at full voltage",
+"kit": "diode across the supply switch",
+"delay_ms": -3.0,
+"peak": 42.0,
+"amps": 365.326
+},
+{
+"volts": 42.0,
+"load": "stuck at full voltage",
+"kit": "diode across the supply switch",
+"delay_ms": 1.0,
+"peak": 111.127,
+"amps": 365.588
+},
+{
+"volts": 42.0,
+"load": "stuck at full voltage",
+"kit": "diode and 1 mF",
+"delay_ms": -3.0,
+"peak": 42.0,
+"amps": 363.113
+},
+{
+"volts": 42.0,
+"load": "stuck at full voltage",
+"kit": "diode and 1 mF",
+"delay_ms": 1.0,
+"peak": 50.0673,
+"amps": 363.322
+},
+{
+"volts": 42.0,
+"load": "stuck at full voltage",
+"kit": "diode, 1 mF, battery gone",
+"delay_ms": -3.0,
+"peak": 42.0,
+"amps": 175.903
+},
+{
+"volts": 42.0,
+"load": "stuck at full voltage",
+"kit": "diode, 1 mF, battery gone",
+"delay_ms": 1.0,
+"peak": 42.0,
+"amps": 175.903
+},
+{
+"volts": 42.0,
+"load": "working at 60 A",
+"kit": "nothing added",
+"delay_ms": -3.0,
+"peak": 42.4201,
+"amps": 57.505
+},
+{
+"volts": 42.0,
+"load": "working at 60 A",
+"kit": "nothing added",
+"delay_ms": 1.0,
+"peak": 47.6425,
+"amps": 57.6228
+},
+{
+"volts": 42.0,
+"load": "working at 60 A",
+"kit": "clamp resistor",
+"delay_ms": -3.0,
+"peak": 42.4201,
+"amps": 57.505
+},
+{
+"volts": 42.0,
+"load": "working at 60 A",
+"kit": "clamp resistor",
+"delay_ms": 1.0,
+"peak": 46.9413,
+"amps": 57.6228
+},
+{
+"volts": 42.0,
+"load": "working at 60 A",
+"kit": "1 mF beside the drives",
+"delay_ms": -3.0,
+"peak": 42.0247,
+"amps": 77.1076
+},
+{
+"volts": 42.0,
+"load": "working at 60 A",
+"kit": "1 mF beside the drives",
+"delay_ms": 1.0,
+"peak": 42.9989,
+"amps": 57.1999
+},
+{
+"volts": 42.0,
+"load": "working at 60 A",
+"kit": "diode across the supply switch",
+"delay_ms": -3.0,
+"peak": 42.4201,
+"amps": 57.505
+},
+{
+"volts": 42.0,
+"load": "working at 60 A",
+"kit": "diode across the supply switch",
+"delay_ms": 1.0,
+"peak": 47.6425,
+"amps": 57.6228
+},
+{
+"volts": 42.0,
+"load": "working at 60 A",
+"kit": "diode and 1 mF",
+"delay_ms": -3.0,
+"peak": 42.0247,
+"amps": 77.1076
+},
+{
+"volts": 42.0,
+"load": "working at 60 A",
+"kit": "diode and 1 mF",
+"delay_ms": 1.0,
+"peak": 42.9989,
+"amps": 57.1999
+},
+{
+"volts": 42.0,
+"load": "working at 60 A",
+"kit": "diode, 1 mF, battery gone",
+"delay_ms": -3.0,
+"peak": 42.0291,
+"amps": 76.989
+},
+{
+"volts": 42.0,
+"load": "working at 60 A",
+"kit": "diode, 1 mF, battery gone",
+"delay_ms": 1.0,
+"peak": 42.2201,
+"amps": 51.971
+},
+{
+"volts": 33.6,
+"load": "stuck at full voltage",
+"kit": "nothing added",
+"delay_ms": -1.0,
+"peak": 33.6001,
+"amps": 292.182
+},
+{
+"volts": 33.6,
+"load": "stuck at full voltage",
+"kit": "nothing added",
+"delay_ms": 3.0,
+"peak": 88.8987,
+"amps": 292.392
+},
+{
+"volts": 33.6,
+"load": "stuck at full voltage",
+"kit": "clamp resistor",
+"delay_ms": -1.0,
+"peak": 33.6001,
+"amps": 292.182
+},
+{
+"volts": 33.6,
+"load": "stuck at full voltage",
+"kit": "clamp resistor",
+"delay_ms": 3.0,
+"peak": 82.9228,
+"amps": 292.392
+},
+{
+"volts": 33.6,
+"load": "stuck at full voltage",
+"kit": "1 mF beside the drives",
+"delay_ms": -1.0,
+"peak": 33.6001,
+"amps": 290.413
+},
+{
+"volts": 33.6,
+"load": "stuck at full voltage",
+"kit": "1 mF beside the drives",
+"delay_ms": 3.0,
+"peak": 40.0378,
+"amps": 290.58
+},
+{
+"volts": 33.6,
+"load": "stuck at full voltage",
+"kit": "diode across the supply switch",
+"delay_ms": -1.0,
+"peak": 33.6001,
+"amps": 292.182
+},
+{
+"volts": 33.6,
+"load": "stuck at full voltage",
+"kit": "diode across the supply switch",
+"delay_ms": 3.0,
+"peak": 88.8804,
+"amps": 292.392
+},
+{
+"volts": 33.6,
+"load": "stuck at full voltage",
+"kit": "diode and 1 mF",
+"delay_ms": -1.0,
+"peak": 33.6001,
+"amps": 290.413
+},
+{
+"volts": 33.6,
+"load": "stuck at full voltage",
+"kit": "diode and 1 mF",
+"delay_ms": 3.0,
+"peak": 40.0378,
+"amps": 290.58
+},
+{
+"volts": 33.6,
+"load": "stuck at full voltage",
+"kit": "diode, 1 mF, battery gone",
+"delay_ms": -1.0,
+"peak": 33.6001,
+"amps": 140.713
+},
+{
+"volts": 33.6,
+"load": "stuck at full voltage",
+"kit": "diode, 1 mF, battery gone",
+"delay_ms": 3.0,
+"peak": 33.6001,
+"amps": 140.713
+},
+{
+"volts": 33.6,
+"load": "working at 60 A",
+"kit": "nothing added",
+"delay_ms": -1.0,
+"peak": 34.3691,
+"amps": 57.3174
+},
+{
+"volts": 33.6,
+"load": "working at 60 A",
+"kit": "nothing added",
+"delay_ms": 3.0,
+"peak": 39.6466,
+"amps": 57.434
+},
+{
+"volts": 33.6,
+"load": "working at 60 A",
+"kit": "clamp resistor",
+"delay_ms": -1.0,
+"peak": 34.369,
+"amps": 57.3174
+},
+{
+"volts": 33.6,
+"load": "working at 60 A",
+"kit": "clamp resistor",
+"delay_ms": 3.0,
+"peak": 38.5892,
+"amps": 57.434
+},
+{
+"volts": 33.6,
+"load": "working at 60 A",
+"kit": "1 mF beside the drives",
+"delay_ms": -1.0,
+"peak": 33.6275,
+"amps": 56.7673
+},
+{
+"volts": 33.6,
+"load": "working at 60 A",
+"kit": "1 mF beside the drives",
+"delay_ms": 3.0,
+"peak": 34.6068,
+"amps": 56.8507
+},
+{
+"volts": 33.6,
+"load": "working at 60 A",
+"kit": "diode across the supply switch",
+"delay_ms": -1.0,
+"peak": 34.3448,
+"amps": 57.3174
+},
+{
+"volts": 33.6,
+"load": "working at 60 A",
+"kit": "diode across the supply switch",
+"delay_ms": 3.0,
+"peak": 39.6466,
+"amps": 57.434
+},
+{
+"volts": 33.6,
+"load": "working at 60 A",
+"kit": "diode and 1 mF",
+"delay_ms": -1.0,
+"peak": 33.6275,
+"amps": 56.7668
+},
+{
+"volts": 33.6,
+"load": "working at 60 A",
+"kit": "diode and 1 mF",
+"delay_ms": 3.0,
+"peak": 34.6068,
+"amps": 56.8507
+},
+{
+"volts": 33.6,
+"load": "working at 60 A",
+"kit": "diode, 1 mF, battery gone",
+"delay_ms": -1.0,
+"peak": 33.6329,
+"amps": 49.8951
+},
+{
+"volts": 33.6,
+"load": "working at 60 A",
+"kit": "diode, 1 mF, battery gone",
+"delay_ms": 3.0,
+"peak": 33.7868,
+"amps": 49.8951
+},
+{
+"volts": 42.0,
+"load": "stuck at full voltage",
+"kit": "nothing added",
+"delay_ms": -1.0,
+"peak": 42.0,
+"amps": 365.326
+},
+{
+"volts": 42.0,
+"load": "stuck at full voltage",
+"kit": "nothing added",
+"delay_ms": 3.0,
+"peak": 111.161,
+"amps": 365.588
+},
+{
+"volts": 42.0,
+"load": "stuck at full voltage",
+"kit": "clamp resistor",
+"delay_ms": -1.0,
+"peak": 42.0,
+"amps": 365.326
+},
+{
+"volts": 42.0,
+"load": "stuck at full voltage",
+"kit": "clamp resistor",
+"delay_ms": 3.0,
+"peak": 103.687,
+"amps": 365.588
+},
+{
+"volts": 42.0,
+"load": "stuck at full voltage",
+"kit": "1 mF beside the drives",
+"delay_ms": -1.0,
+"peak": 42.0,
+"amps": 363.113
+},
+{
+"volts": 42.0,
+"load": "stuck at full voltage",
+"kit": "1 mF beside the drives",
+"delay_ms": 3.0,
+"peak": 50.0673,
+"amps": 363.322
+},
+{
+"volts": 42.0,
+"load": "stuck at full voltage",
+"kit": "diode across the supply switch",
+"delay_ms": -1.0,
+"peak": 42.0,
+"amps": 365.326
+},
+{
+"volts": 42.0,
+"load": "stuck at full voltage",
+"kit": "diode across the supply switch",
+"delay_ms": 3.0,
+"peak": 111.127,
+"amps": 365.588
+},
+{
+"volts": 42.0,
+"load": "stuck at full voltage",
+"kit": "diode and 1 mF",
+"delay_ms": -1.0,
+"peak": 42.0,
+"amps": 363.113
+},
+{
+"volts": 42.0,
+"load": "stuck at full voltage",
+"kit": "diode and 1 mF",
+"delay_ms": 3.0,
+"peak": 50.0673,
+"amps": 363.322
+},
+{
+"volts": 42.0,
+"load": "stuck at full voltage",
+"kit": "diode, 1 mF, battery gone",
+"delay_ms": -1.0,
+"peak": 42.0,
+"amps": 175.903
+},
+{
+"volts": 42.0,
+"load": "stuck at full voltage",
+"kit": "diode, 1 mF, battery gone",
+"delay_ms": 3.0,
+"peak": 42.0,
+"amps": 175.903
+},
+{
+"volts": 42.0,
+"load": "working at 60 A",
+"kit": "nothing added",
+"delay_ms": -1.0,
+"peak": 42.4201,
+"amps": 57.505
+},
+{
+"volts": 42.0,
+"load": "working at 60 A",
+"kit": "nothing added",
+"delay_ms": 3.0,
+"peak": 47.6425,
+"amps": 57.6228
+},
+{
+"volts": 42.0,
+"load": "working at 60 A",
+"kit": "clamp resistor",
+"delay_ms": -1.0,
+"peak": 42.4201,
+"amps": 57.505
+},
+{
+"volts": 42.0,
+"load": "working at 60 A",
+"kit": "clamp resistor",
+"delay_ms": 3.0,
+"peak": 46.9413,
+"amps": 57.6228
+},
+{
+"volts": 42.0,
+"load": "working at 60 A",
+"kit": "1 mF beside the drives",
+"delay_ms": -1.0,
+"peak": 42.0247,
+"amps": 57.1394
+},
+{
+"volts": 42.0,
+"load": "working at 60 A",
+"kit": "1 mF beside the drives",
+"delay_ms": 3.0,
+"peak": 42.9989,
+"amps": 57.1999
+},
+{
+"volts": 42.0,
+"load": "working at 60 A",
+"kit": "diode across the supply switch",
+"delay_ms": -1.0,
+"peak": 42.4201,
+"amps": 57.505
+},
+{
+"volts": 42.0,
+"load": "working at 60 A",
+"kit": "diode across the supply switch",
+"delay_ms": 3.0,
+"peak": 47.6425,
+"amps": 57.6228
+},
+{
+"volts": 42.0,
+"load": "working at 60 A",
+"kit": "diode and 1 mF",
+"delay_ms": -1.0,
+"peak": 42.0247,
+"amps": 57.1391
+},
+{
+"volts": 42.0,
+"load": "working at 60 A",
+"kit": "diode and 1 mF",
+"delay_ms": 3.0,
+"peak": 42.9989,
+"amps": 57.1999
+},
+{
+"volts": 42.0,
+"load": "working at 60 A",
+"kit": "diode, 1 mF, battery gone",
+"delay_ms": -1.0,
+"peak": 42.0291,
+"amps": 51.971
+},
+{
+"volts": 42.0,
+"load": "working at 60 A",
+"kit": "diode, 1 mF, battery gone",
+"delay_ms": 3.0,
+"peak": 42.2201,
+"amps": 51.971
+},
+{
+"volts": 33.6,
+"load": "stuck at full voltage",
+"kit": "nothing added",
+"delay_ms": -0.2,
+"peak": 82.4277,
+"amps": 292.182
+},
+{
+"volts": 33.6,
+"load": "stuck at full voltage",
+"kit": "nothing added",
+"delay_ms": 5.0,
+"peak": 88.8987,
+"amps": 292.392
+},
+{
+"volts": 33.6,
+"load": "stuck at full voltage",
+"kit": "clamp resistor",
+"delay_ms": -0.2,
+"peak": 62.0878,
+"amps": 292.182
+},
+{
+"volts": 33.6,
+"load": "stuck at full voltage",
+"kit": "clamp resistor",
+"delay_ms": 5.0,
+"peak": 82.9228,
+"amps": 292.392
+},
+{
+"volts": 33.6,
+"load": "stuck at full voltage",
+"kit": "1 mF beside the drives",
+"delay_ms": -0.2,
+"peak": 33.6001,
+"amps": 290.413
+},
+{
+"volts": 33.6,
+"load": "stuck at full voltage",
+"kit": "1 mF beside the drives",
+"delay_ms": 5.0,
+"peak": 40.0378,
+"amps": 290.58
+},
+{
+"volts": 33.6,
+"load": "stuck at full voltage",
+"kit": "diode across the supply switch",
+"delay_ms": -0.2,
+"peak": 48.1358,
+"amps": 292.182
+},
+{
+"volts": 33.6,
+"load": "stuck at full voltage",
+"kit": "diode across the supply switch",
+"delay_ms": 5.0,
+"peak": 88.8804,
+"amps": 292.392
+},
+{
+"volts": 33.6,
+"load": "stuck at full voltage",
+"kit": "diode and 1 mF",
+"delay_ms": -0.2,
+"peak": 33.6001,
+"amps": 290.413
+},
+{
+"volts": 33.6,
+"load": "stuck at full voltage",
+"kit": "diode and 1 mF",
+"delay_ms": 5.0,
+"peak": 40.0378,
+"amps": 290.58
+},
+{
+"volts": 33.6,
+"load": "stuck at full voltage",
+"kit": "diode, 1 mF, battery gone",
+"delay_ms": -0.2,
+"peak": 33.6001,
+"amps": 140.713
+},
+{
+"volts": 33.6,
+"load": "stuck at full voltage",
+"kit": "diode, 1 mF, battery gone",
+"delay_ms": 5.0,
+"peak": 33.6001,
+"amps": 140.713
+},
+{
+"volts": 33.6,
+"load": "working at 60 A",
+"kit": "nothing added",
+"delay_ms": -0.2,
+"peak": 35.7061,
+"amps": 57.3174
+},
+{
+"volts": 33.6,
+"load": "working at 60 A",
+"kit": "nothing added",
+"delay_ms": 5.0,
+"peak": 39.6466,
+"amps": 57.434
+},
+{
+"volts": 33.6,
+"load": "working at 60 A",
+"kit": "clamp resistor",
+"delay_ms": -0.2,
+"peak": 35.706,
+"amps": 57.3174
+},
+{
+"volts": 33.6,
+"load": "working at 60 A",
+"kit": "clamp resistor",
+"delay_ms": 5.0,
+"peak": 38.5892,
+"amps": 57.434
+},
+{
+"volts": 33.6,
+"load": "working at 60 A",
+"kit": "1 mF beside the drives",
+"delay_ms": -0.2,
+"peak": 33.9068,
+"amps": 56.7673
+},
+{
+"volts": 33.6,
+"load": "working at 60 A",
+"kit": "1 mF beside the drives",
+"delay_ms": 5.0,
+"peak": 34.6068,
+"amps": 56.8507
+},
+{
+"volts": 33.6,
+"load": "working at 60 A",
+"kit": "diode across the supply switch",
+"delay_ms": -0.2,
+"peak": 35.2339,
+"amps": 57.3174
+},
+{
+"volts": 33.6,
+"load": "working at 60 A",
+"kit": "diode across the supply switch",
+"delay_ms": 5.0,
+"peak": 39.6466,
+"amps": 57.434
+},
+{
+"volts": 33.6,
+"load": "working at 60 A",
+"kit": "diode and 1 mF",
+"delay_ms": -0.2,
+"peak": 33.9068,
+"amps": 56.7668
+},
+{
+"volts": 33.6,
+"load": "working at 60 A",
+"kit": "diode and 1 mF",
+"delay_ms": 5.0,
+"peak": 34.6068,
+"amps": 56.8507
+},
+{
+"volts": 33.6,
+"load": "working at 60 A",
+"kit": "diode, 1 mF, battery gone",
+"delay_ms": -0.2,
+"peak": 33.7095,
+"amps": 49.8951
+},
+{
+"volts": 33.6,
+"load": "working at 60 A",
+"kit": "diode, 1 mF, battery gone",
+"delay_ms": 5.0,
+"peak": 33.7868,
+"amps": 49.8951
+},
+{
+"volts": 42.0,
+"load": "stuck at full voltage",
+"kit": "nothing added",
+"delay_ms": -0.2,
+"peak": 104.101,
+"amps": 365.326
+},
+{
+"volts": 42.0,
+"load": "stuck at full voltage",
+"kit": "nothing added",
+"delay_ms": 5.0,
+"peak": 111.161,
+"amps": 365.588
+},
+{
+"volts": 42.0,
+"load": "stuck at full voltage",
+"kit": "clamp resistor",
+"delay_ms": -0.2,
+"peak": 78.2168,
+"amps": 365.326
+},
+{
+"volts": 42.0,
+"load": "stuck at full voltage",
+"kit": "clamp resistor",
+"delay_ms": 5.0,
+"peak": 103.687,
+"amps": 365.588
+},
+{
+"volts": 42.0,
+"load": "stuck at full voltage",
+"kit": "1 mF beside the drives",
+"delay_ms": -0.2,
+"peak": 42.0,
+"amps": 363.113
+},
+{
+"volts": 42.0,
+"load": "stuck at full voltage",
+"kit": "1 mF beside the drives",
+"delay_ms": 5.0,
+"peak": 50.0673,
+"amps": 363.322
+},
+{
+"volts": 42.0,
+"load": "stuck at full voltage",
+"kit": "diode across the supply switch",
+"delay_ms": -0.2,
+"peak": 60.2561,
+"amps": 365.326
+},
+{
+"volts": 42.0,
+"load": "stuck at full voltage",
+"kit": "diode across the supply switch",
+"delay_ms": 5.0,
+"peak": 111.127,
+"amps": 365.588
+},
+{
+"volts": 42.0,
+"load": "stuck at full voltage",
+"kit": "diode and 1 mF",
+"delay_ms": -0.2,
+"peak": 42.0,
+"amps": 363.113
+},
+{
+"volts": 42.0,
+"load": "stuck at full voltage",
+"kit": "diode and 1 mF",
+"delay_ms": 5.0,
+"peak": 50.0673,
+"amps": 363.322
+},
+{
+"volts": 42.0,
+"load": "stuck at full voltage",
+"kit": "diode, 1 mF, battery gone",
+"delay_ms": -0.2,
+"peak": 42.0,
+"amps": 175.903
+},
+{
+"volts": 42.0,
+"load": "stuck at full voltage",
+"kit": "diode, 1 mF, battery gone",
+"delay_ms": 5.0,
+"peak": 42.0,
+"amps": 175.903
+},
+{
+"volts": 42.0,
+"load": "working at 60 A",
+"kit": "nothing added",
+"delay_ms": -0.2,
+"peak": 43.6767,
+"amps": 57.505
+},
+{
+"volts": 42.0,
+"load": "working at 60 A",
+"kit": "nothing added",
+"delay_ms": 5.0,
+"peak": 47.6425,
+"amps": 57.6228
+},
+{
+"volts": 42.0,
+"load": "working at 60 A",
+"kit": "clamp resistor",
+"delay_ms": -0.2,
+"peak": 43.6765,
+"amps": 57.505
+},
+{
+"volts": 42.0,
+"load": "working at 60 A",
+"kit": "clamp resistor",
+"delay_ms": 5.0,
+"peak": 46.9413,
+"amps": 57.6228
+},
+{
+"volts": 42.0,
+"load": "working at 60 A",
+"kit": "1 mF beside the drives",
+"delay_ms": -0.2,
+"peak": 42.3255,
+"amps": 57.1394
+},
+{
+"volts": 42.0,
+"load": "working at 60 A",
+"kit": "1 mF beside the drives",
+"delay_ms": 5.0,
+"peak": 42.9989,
+"amps": 57.1999
+},
+{
+"volts": 42.0,
+"load": "working at 60 A",
+"kit": "diode across the supply switch",
+"delay_ms": -0.2,
+"peak": 43.4038,
+"amps": 57.505
+},
+{
+"volts": 42.0,
+"load": "working at 60 A",
+"kit": "diode across the supply switch",
+"delay_ms": 5.0,
+"peak": 47.6425,
+"amps": 57.6228
+},
+{
+"volts": 42.0,
+"load": "working at 60 A",
+"kit": "diode and 1 mF",
+"delay_ms": -0.2,
+"peak": 42.3255,
+"amps": 57.1391
+},
+{
+"volts": 42.0,
+"load": "working at 60 A",
+"kit": "diode and 1 mF",
+"delay_ms": 5.0,
+"peak": 42.9989,
+"amps": 57.1999
+},
+{
+"volts": 42.0,
+"load": "working at 60 A",
+"kit": "diode, 1 mF, battery gone",
+"delay_ms": -0.2,
+"peak": 42.167,
+"amps": 51.971
+},
+{
+"volts": 42.0,
+"load": "working at 60 A",
+"kit": "diode, 1 mF, battery gone",
+"delay_ms": 5.0,
+"peak": 42.2201,
+"amps": 51.971
+},
+{
+"volts": 33.6,
+"load": "stuck at full voltage",
+"kit": "nothing added",
+"delay_ms": 0.0,
+"peak": 142.39,
+"amps": 292.182
+},
+{
+"volts": 33.6,
+"load": "stuck at full voltage",
+"kit": "nothing added",
+"delay_ms": 10.0,
+"peak": 88.8987,
+"amps": 292.392
+},
+{
+"volts": 33.6,
+"load": "stuck at full voltage",
+"kit": "clamp resistor",
+"delay_ms": 0.0,
+"peak": 105.498,
+"amps": 292.182
+},
+{
+"volts": 33.6,
+"load": "stuck at full voltage",
+"kit": "clamp resistor",
+"delay_ms": 10.0,
+"peak": 82.9228,
+"amps": 292.392
+},
+{
+"volts": 33.6,
+"load": "stuck at full voltage",
+"kit": "1 mF beside the drives",
+"delay_ms": 0.0,
+"peak": 34.2467,
+"amps": 290.413
+},
+{
+"volts": 33.6,
+"load": "stuck at full voltage",
+"kit": "1 mF beside the drives",
+"delay_ms": 10.0,
+"peak": 40.0378,
+"amps": 290.58
+},
+{
+"volts": 33.6,
+"load": "stuck at full voltage",
+"kit": "diode across the supply switch",
+"delay_ms": 0.0,
+"peak": 61.505,
+"amps": 292.182
+},
+{
+"volts": 33.6,
+"load": "stuck at full voltage",
+"kit": "diode across the supply switch",
+"delay_ms": 10.0,
+"peak": 88.8804,
+"amps": 292.392
+},
+{
+"volts": 33.6,
+"load": "stuck at full voltage",
+"kit": "diode and 1 mF",
+"delay_ms": 0.0,
+"peak": 34.0871,
+"amps": 290.413
+},
+{
+"volts": 33.6,
+"load": "stuck at full voltage",
+"kit": "diode and 1 mF",
+"delay_ms": 10.0,
+"peak": 40.0378,
+"amps": 290.58
+},
+{
+"volts": 33.6,
+"load": "stuck at full voltage",
+"kit": "diode, 1 mF, battery gone",
+"delay_ms": 0.0,
+"peak": 33.6001,
+"amps": 140.713
+},
+{
+"volts": 33.6,
+"load": "stuck at full voltage",
+"kit": "diode, 1 mF, battery gone",
+"delay_ms": 10.0,
+"peak": 33.6001,
+"amps": 140.713
+},
+{
+"volts": 33.6,
+"load": "working at 60 A",
+"kit": "nothing added",
+"delay_ms": 0.0,
+"peak": 42.5312,
+"amps": 57.3174
+},
+{
+"volts": 33.6,
+"load": "working at 60 A",
+"kit": "nothing added",
+"delay_ms": 10.0,
+"peak": 39.6466,
+"amps": 57.434
+},
+{
+"volts": 33.6,
+"load": "working at 60 A",
+"kit": "clamp resistor",
+"delay_ms": 0.0,
+"peak": 38.6135,
+"amps": 57.3174
+},
+{
+"volts": 33.6,
+"load": "working at 60 A",
+"kit": "clamp resistor",
+"delay_ms": 10.0,
+"peak": 38.5892,
+"amps": 57.434
+},
+{
+"volts": 33.6,
+"load": "working at 60 A",
+"kit": "1 mF beside the drives",
+"delay_ms": 0.0,
+"peak": 34.1843,
+"amps": 56.7673
+},
+{
+"volts": 33.6,
+"load": "working at 60 A",
+"kit": "1 mF beside the drives",
+"delay_ms": 10.0,
+"peak": 34.6068,
+"amps": 56.8507
+},
+{
+"volts": 33.6,
+"load": "working at 60 A",
+"kit": "diode across the supply switch",
+"delay_ms": 0.0,
+"peak": 37.8814,
+"amps": 57.3174
+},
+{
+"volts": 33.6,
+"load": "working at 60 A",
+"kit": "diode across the supply switch",
+"delay_ms": 10.0,
+"peak": 39.6466,
+"amps": 57.434
+},
+{
+"volts": 33.6,
+"load": "working at 60 A",
+"kit": "diode and 1 mF",
+"delay_ms": 0.0,
+"peak": 34.1807,
+"amps": 56.7668
+},
+{
+"volts": 33.6,
+"load": "working at 60 A",
+"kit": "diode and 1 mF",
+"delay_ms": 10.0,
+"peak": 34.6068,
+"amps": 56.8507
+},
+{
+"volts": 33.6,
+"load": "working at 60 A",
+"kit": "diode, 1 mF, battery gone",
+"delay_ms": 0.0,
+"peak": 33.7906,
+"amps": 49.8951
+},
+{
+"volts": 33.6,
+"load": "working at 60 A",
+"kit": "diode, 1 mF, battery gone",
+"delay_ms": 10.0,
+"peak": 33.7868,
+"amps": 49.8951
+},
+{
+"volts": 42.0,
+"load": "stuck at full voltage",
+"kit": "nothing added",
+"delay_ms": 0.0,
+"peak": 178.588,
+"amps": 365.326
+},
+{
+"volts": 42.0,
+"load": "stuck at full voltage",
+"kit": "nothing added",
+"delay_ms": 10.0,
+"peak": 111.161,
+"amps": 365.588
+},
+{
+"volts": 42.0,
+"load": "stuck at full voltage",
+"kit": "clamp resistor",
+"delay_ms": 0.0,
+"peak": 132.246,
+"amps": 365.326
+},
+{
+"volts": 42.0,
+"load": "stuck at full voltage",
+"kit": "clamp resistor",
+"delay_ms": 10.0,
+"peak": 103.687,
+"amps": 365.588
+},
+{
+"volts": 42.0,
+"load": "stuck at full voltage",
+"kit": "1 mF beside the drives",
+"delay_ms": 0.0,
+"peak": 42.978,
+"amps": 363.113
+},
+{
+"volts": 42.0,
+"load": "stuck at full voltage",
+"kit": "1 mF beside the drives",
+"delay_ms": 10.0,
+"peak": 50.0673,
+"amps": 363.322
+},
+{
+"volts": 42.0,
+"load": "stuck at full voltage",
+"kit": "diode across the supply switch",
+"delay_ms": 0.0,
+"peak": 76.8078,
+"amps": 365.326
+},
+{
+"volts": 42.0,
+"load": "stuck at full voltage",
+"kit": "diode across the supply switch",
+"delay_ms": 10.0,
+"peak": 111.127,
+"amps": 365.588
+},
+{
+"volts": 42.0,
+"load": "stuck at full voltage",
+"kit": "diode and 1 mF",
+"delay_ms": 0.0,
+"peak": 42.7504,
+"amps": 363.113
+},
+{
+"volts": 42.0,
+"load": "stuck at full voltage",
+"kit": "diode and 1 mF",
+"delay_ms": 10.0,
+"peak": 50.0673,
+"amps": 363.322
+},
+{
+"volts": 42.0,
+"load": "stuck at full voltage",
+"kit": "diode, 1 mF, battery gone",
+"delay_ms": 0.0,
+"peak": 42.0,
+"amps": 175.903
+},
+{
+"volts": 42.0,
+"load": "stuck at full voltage",
+"kit": "diode, 1 mF, battery gone",
+"delay_ms": 10.0,
+"peak": 42.0,
+"amps": 175.903
+},
+{
+"volts": 42.0,
+"load": "working at 60 A",
+"kit": "nothing added",
+"delay_ms": 0.0,
+"peak": 49.6713,
+"amps": 57.505
+},
+{
+"volts": 42.0,
+"load": "working at 60 A",
+"kit": "nothing added",
+"delay_ms": 10.0,
+"peak": 47.6425,
+"amps": 57.6228
+},
+{
+"volts": 42.0,
+"load": "working at 60 A",
+"kit": "clamp resistor",
+"delay_ms": 0.0,
+"peak": 46.8592,
+"amps": 57.505
+},
+{
+"volts": 42.0,
+"load": "working at 60 A",
+"kit": "clamp resistor",
+"delay_ms": 10.0,
+"peak": 46.9413,
+"amps": 57.6228
+},
+{
+"volts": 42.0,
+"load": "working at 60 A",
+"kit": "1 mF beside the drives",
+"delay_ms": 0.0,
+"peak": 42.6356,
+"amps": 57.139
+},
+{
+"volts": 42.0,
+"load": "working at 60 A",
+"kit": "1 mF beside the drives",
+"delay_ms": 10.0,
+"peak": 42.9989,
+"amps": 57.1999
+},
+{
+"volts": 42.0,
+"load": "working at 60 A",
+"kit": "diode across the supply switch",
+"delay_ms": 0.0,
+"peak": 46.0671,
+"amps": 57.505
+},
+{
+"volts": 42.0,
+"load": "working at 60 A",
+"kit": "diode across the supply switch",
+"delay_ms": 10.0,
+"peak": 47.6425,
+"amps": 57.6228
+},
+{
+"volts": 42.0,
+"load": "working at 60 A",
+"kit": "diode and 1 mF",
+"delay_ms": 0.0,
+"peak": 42.6074,
+"amps": 57.1388
+},
+{
+"volts": 42.0,
+"load": "working at 60 A",
+"kit": "diode and 1 mF",
+"delay_ms": 10.0,
+"peak": 42.9989,
+"amps": 57.1999
+},
+{
+"volts": 42.0,
+"load": "working at 60 A",
+"kit": "diode, 1 mF, battery gone",
+"delay_ms": 0.0,
+"peak": 42.2235,
+"amps": 51.971
+},
+{
+"volts": 42.0,
+"load": "working at 60 A",
+"kit": "diode, 1 mF, battery gone",
+"delay_ms": 10.0,
+"peak": 42.2201,
+"amps": 51.971
+},
+{
+"volts": 33.6,
+"load": "stuck at full voltage",
+"kit": "nothing added",
+"delay_ms": 0.1,
+"peak": 106.31,
+"amps": 292.392
+},
+{
+"volts": 33.6,
+"load": "stuck at full voltage",
+"kit": "nothing added",
+"delay_ms": 20.0,
+"peak": 88.8987,
+"amps": 292.392
+},
+{
+"volts": 33.6,
+"load": "stuck at full voltage",
+"kit": "clamp resistor",
+"delay_ms": 0.1,
+"peak": 82.9228,
+"amps": 292.392
+},
+{
+"volts": 33.6,
+"load": "stuck at full voltage",
+"kit": "clamp resistor",
+"delay_ms": 20.0,
+"peak": 82.9228,
+"amps": 292.392
+},
+{
+"volts": 33.6,
+"load": "stuck at full voltage",
+"kit": "1 mF beside the drives",
+"delay_ms": 0.1,
+"peak": 46.9256,
+"amps": 290.58
+},
+{
+"volts": 33.6,
+"load": "stuck at full voltage",
+"kit": "1 mF beside the drives",
+"delay_ms": 20.0,
+"peak": 40.0378,
+"amps": 290.58
+},
+{
+"volts": 33.6,
+"load": "stuck at full voltage",
+"kit": "diode across the supply switch",
+"delay_ms": 0.1,
+"peak": 88.8804,
+"amps": 292.392
+},
+{
+"volts": 33.6,
+"load": "stuck at full voltage",
+"kit": "diode across the supply switch",
+"delay_ms": 20.0,
+"peak": 88.8804,
+"amps": 292.392
+},
+{
+"volts": 33.6,
+"load": "stuck at full voltage",
+"kit": "diode and 1 mF",
+"delay_ms": 0.1,
+"peak": 40.0862,
+"amps": 290.58
+},
+{
+"volts": 33.6,
+"load": "stuck at full voltage",
+"kit": "diode and 1 mF",
+"delay_ms": 20.0,
+"peak": 40.0378,
+"amps": 290.58
+},
+{
+"volts": 33.6,
+"load": "stuck at full voltage",
+"kit": "diode, 1 mF, battery gone",
+"delay_ms": 0.1,
+"peak": 33.6001,
+"amps": 140.713
+},
+{
+"volts": 33.6,
+"load": "stuck at full voltage",
+"kit": "diode, 1 mF, battery gone",
+"delay_ms": 20.0,
+"peak": 33.6001,
+"amps": 140.713
+},
+{
+"volts": 33.6,
+"load": "working at 60 A",
+"kit": "nothing added",
+"delay_ms": 0.1,
+"peak": 39.6466,
+"amps": 57.434
+},
+{
+"volts": 33.6,
+"load": "working at 60 A",
+"kit": "nothing added",
+"delay_ms": 20.0,
+"peak": 39.6466,
+"amps": 57.434
+},
+{
+"volts": 33.6,
+"load": "working at 60 A",
+"kit": "clamp resistor",
+"delay_ms": 0.1,
+"peak": 38.5892,
+"amps": 57.434
+},
+{
+"volts": 33.6,
+"load": "working at 60 A",
+"kit": "clamp resistor",
+"delay_ms": 20.0,
+"peak": 38.5892,
+"amps": 57.434
+},
+{
+"volts": 33.6,
+"load": "working at 60 A",
+"kit": "1 mF beside the drives",
+"delay_ms": 0.1,
+"peak": 34.6068,
+"amps": 56.8507
+},
+{
+"volts": 33.6,
+"load": "working at 60 A",
+"kit": "1 mF beside the drives",
+"delay_ms": 20.0,
+"peak": 34.6068,
+"amps": 56.8507
+},
+{
+"volts": 33.6,
+"load": "working at 60 A",
+"kit": "diode across the supply switch",
+"delay_ms": 0.1,
+"peak": 39.6466,
+"amps": 57.434
+},
+{
+"volts": 33.6,
+"load": "working at 60 A",
+"kit": "diode across the supply switch",
+"delay_ms": 20.0,
+"peak": 39.6466,
+"amps": 57.434
+},
+{
+"volts": 33.6,
+"load": "working at 60 A",
+"kit": "diode and 1 mF",
+"delay_ms": 0.1,
+"peak": 34.6068,
+"amps": 56.8507
+},
+{
+"volts": 33.6,
+"load": "working at 60 A",
+"kit": "diode and 1 mF",
+"delay_ms": 20.0,
+"peak": 34.6068,
+"amps": 56.8507
+},
+{
+"volts": 33.6,
+"load": "working at 60 A",
+"kit": "diode, 1 mF, battery gone",
+"delay_ms": 0.1,
+"peak": 33.7868,
+"amps": 49.8951
+},
+{
+"volts": 33.6,
+"load": "working at 60 A",
+"kit": "diode, 1 mF, battery gone",
+"delay_ms": 20.0,
+"peak": 33.7868,
+"amps": 49.8951
+},
+{
+"volts": 42.0,
+"load": "stuck at full voltage",
+"kit": "nothing added",
+"delay_ms": 0.1,
+"peak": 133.544,
+"amps": 365.588
+},
+{
+"volts": 42.0,
+"load": "stuck at full voltage",
+"kit": "nothing added",
+"delay_ms": 20.0,
+"peak": 111.161,
+"amps": 365.588
+},
+{
+"volts": 42.0,
+"load": "stuck at full voltage",
+"kit": "clamp resistor",
+"delay_ms": 0.1,
+"peak": 103.687,
+"amps": 365.588
+},
+{
+"volts": 42.0,
+"load": "stuck at full voltage",
+"kit": "clamp resistor",
+"delay_ms": 20.0,
+"peak": 103.687,
+"amps": 365.588
+},
+{
+"volts": 42.0,
+"load": "stuck at full voltage",
+"kit": "1 mF beside the drives",
+"delay_ms": 0.1,
+"peak": 58.7711,
+"amps": 363.322
+},
+{
+"volts": 42.0,
+"load": "stuck at full voltage",
+"kit": "1 mF beside the drives",
+"delay_ms": 20.0,
+"peak": 50.0673,
+"amps": 363.322
+},
+{
+"volts": 42.0,
+"load": "stuck at full voltage",
+"kit": "diode across the supply switch",
+"delay_ms": 0.1,
+"peak": 111.127,
+"amps": 365.588
+},
+{
+"volts": 42.0,
+"load": "stuck at full voltage",
+"kit": "diode across the supply switch",
+"delay_ms": 20.0,
+"peak": 111.127,
+"amps": 365.588
+},
+{
+"volts": 42.0,
+"load": "stuck at full voltage",
+"kit": "diode and 1 mF",
+"delay_ms": 0.1,
+"peak": 50.1096,
+"amps": 363.322
+},
+{
+"volts": 42.0,
+"load": "stuck at full voltage",
+"kit": "diode and 1 mF",
+"delay_ms": 20.0,
+"peak": 50.0673,
+"amps": 363.322
+},
+{
+"volts": 42.0,
+"load": "stuck at full voltage",
+"kit": "diode, 1 mF, battery gone",
+"delay_ms": 0.1,
+"peak": 42.0,
+"amps": 175.903
+},
+{
+"volts": 42.0,
+"load": "stuck at full voltage",
+"kit": "diode, 1 mF, battery gone",
+"delay_ms": 20.0,
+"peak": 42.0,
+"amps": 175.903
+},
+{
+"volts": 42.0,
+"load": "working at 60 A",
+"kit": "nothing added",
+"delay_ms": 0.1,
+"peak": 47.6425,
+"amps": 57.6228
+},
+{
+"volts": 42.0,
+"load": "working at 60 A",
+"kit": "nothing added",
+"delay_ms": 20.0,
+"peak": 47.6425,
+"amps": 57.6228
+},
+{
+"volts": 42.0,
+"load": "working at 60 A",
+"kit": "clamp resistor",
+"delay_ms": 0.1,
+"peak": 46.9413,
+"amps": 57.6228
+},
+{
+"volts": 42.0,
+"load": "working at 60 A",
+"kit": "clamp resistor",
+"delay_ms": 20.0,
+"peak": 46.9413,
+"amps": 57.6228
+},
+{
+"volts": 42.0,
+"load": "working at 60 A",
+"kit": "1 mF beside the drives",
+"delay_ms": 0.1,
+"peak": 42.9989,
+"amps": 57.1999
+},
+{
+"volts": 42.0,
+"load": "working at 60 A",
+"kit": "1 mF beside the drives",
+"delay_ms": 20.0,
+"peak": 42.9989,
+"amps": 57.1999
+},
+{
+"volts": 42.0,
+"load": "working at 60 A",
+"kit": "diode across the supply switch",
+"delay_ms": 0.1,
+"peak": 47.6425,
+"amps": 57.6228
+},
+{
+"volts": 42.0,
+"load": "working at 60 A",
+"kit": "diode across the supply switch",
+"delay_ms": 20.0,
+"peak": 47.6425,
+"amps": 57.6228
+},
+{
+"volts": 42.0,
+"load": "working at 60 A",
+"kit": "diode and 1 mF",
+"delay_ms": 0.1,
+"peak": 42.9989,
+"amps": 57.1999
+},
+{
+"volts": 42.0,
+"load": "working at 60 A",
+"kit": "diode and 1 mF",
+"delay_ms": 20.0,
+"peak": 42.9989,
+"amps": 57.1999
+},
+{
+"volts": 42.0,
+"load": "working at 60 A",
+"kit": "diode, 1 mF, battery gone",
+"delay_ms": 0.1,
+"peak": 42.2201,
+"amps": 51.971
+},
+{
+"volts": 42.0,
+"load": "working at 60 A",
+"kit": "diode, 1 mF, battery gone",
+"delay_ms": 20.0,
+"peak": 42.2201,
+"amps": 51.971
+}
+],
+"hand": {
+"33.6": {
+"stuck_a": 418.84137710301945,
+"ceramics_alone_v": 251.66943756885686,
+"ceramics_alone_60a_v": 49.04646515989558,
+"with_1mf_v": 71.2204044827815
+},
+"42.0": {
+"stuck_a": 523.5517213787742,
+"ceramics_alone_v": 314.586796961071,
+"ceramics_alone_60a_v": 55.1415972264211,
+"with_1mf_v": 89.02550560347686
+}
+}
+}

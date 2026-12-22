@@ -1,0 +1,602 @@
+{
+"label": "our simulation; vendor control code executed in moteus rows, project code in Revision E rows",
+"drops_list": [
+{
+"unit": 5450,
+"at_s": 1112.322,
+"rule": "off command",
+"began": "pause",
+"cause": "too fast",
+"reset_ms": 20,
+"joint": 0,
+"since_push_s": 104.261
+},
+{
+"unit": 5305,
+"at_s": 518.252,
+"rule": "off command",
+"began": "pause",
+"cause": "still moving after the brakes",
+"reset_ms": 69,
+"joint": 1,
+"since_push_s": 172.397
+},
+{
+"unit": 5906,
+"at_s": 2369.068,
+"rule": "too fast",
+"began": "pause",
+"cause": "still moving after the brakes",
+"reset_ms": 62,
+"joint": 1,
+"since_push_s": -0.257
+},
+{
+"unit": 5758,
+"at_s": 3105.427,
+"rule": "drive silent",
+"began": "brake first",
+"cause": "too fast",
+"reset_ms": 22,
+"joint": 0,
+"since_push_s": 21.924
+},
+{
+"unit": 5209,
+"at_s": 763.659,
+"rule": "off command",
+"began": "pause",
+"cause": "too fast",
+"reset_ms": 23,
+"joint": 1,
+"since_push_s": 69.64
+},
+{
+"unit": 5209,
+"at_s": 774.234,
+"rule": "too fast",
+"began": "pause",
+"cause": "still moving after the brakes",
+"reset_ms": 63,
+"joint": 0,
+"since_push_s": 80.215
+},
+{
+"unit": 5910,
+"at_s": 3032.395,
+"rule": "off command",
+"began": "pause",
+"cause": "still moving after the brakes",
+"reset_ms": 67,
+"joint": 1,
+"since_push_s": -0.025
+},
+{
+"unit": 5910,
+"at_s": 3042.333,
+"rule": "off command",
+"began": "pause",
+"cause": "still moving after the brakes",
+"reset_ms": 174,
+"joint": 1,
+"since_push_s": -0.062
+},
+{
+"unit": 5412,
+"at_s": 2891.774,
+"rule": "too fast",
+"began": "pause",
+"cause": "still moving after the brakes",
+"reset_ms": 74,
+"joint": 1,
+"since_push_s": -0.206
+},
+{
+"unit": 5812,
+"at_s": 174.303,
+"rule": "off command",
+"began": "pause",
+"cause": "too fast",
+"reset_ms": 25,
+"joint": 0,
+"since_push_s": 15.402
+},
+{
+"unit": 5163,
+"at_s": 484.732,
+"rule": "off command",
+"began": "pause",
+"cause": "still moving after the brakes",
+"reset_ms": 375,
+"joint": 1,
+"since_push_s": -0.209
+},
+{
+"unit": 5614,
+"at_s": 3503.452,
+"rule": "off command",
+"began": "pause",
+"cause": "still moving after the brakes",
+"reset_ms": 65,
+"joint": 0,
+"since_push_s": 44.248
+},
+{
+"unit": 5466,
+"at_s": 1569.785,
+"rule": "off command",
+"began": "pause",
+"cause": "still moving after the brakes",
+"reset_ms": 69,
+"joint": 1,
+"since_push_s": 282.631
+},
+{
+"unit": 5319,
+"at_s": 2411.713,
+"rule": "off command",
+"began": "pause",
+"cause": "still moving after the brakes",
+"reset_ms": 61,
+"joint": 1,
+"since_push_s": 243.106
+},
+{
+"unit": 5569,
+"at_s": 1448.63,
+"rule": "off command",
+"began": "pause",
+"cause": "still moving after the brakes",
+"reset_ms": 69,
+"joint": 1,
+"since_push_s": 22.24
+},
+{
+"unit": 5819,
+"at_s": 1672.696,
+"rule": "too fast",
+"began": "pause",
+"cause": "still moving after the brakes",
+"reset_ms": 62,
+"joint": 1,
+"since_push_s": -0.171
+},
+{
+"unit": 5919,
+"at_s": 3315.155,
+"rule": "drive silent",
+"began": "brake first",
+"cause": "drive silent",
+"reset_ms": 20,
+"joint": 0,
+"since_push_s": 158.0
+},
+{
+"unit": 5671,
+"at_s": 1726.537,
+"rule": "off command",
+"began": "pause",
+"cause": "too fast",
+"reset_ms": 12,
+"joint": 2,
+"since_push_s": -0.247
+},
+{
+"unit": 5073,
+"at_s": 749.443,
+"rule": "too fast",
+"began": "pause",
+"cause": "still moving after the brakes",
+"reset_ms": 62,
+"joint": 1,
+"since_push_s": -0.095
+},
+{
+"unit": 5623,
+"at_s": 1028.248,
+"rule": "off command",
+"began": "pause",
+"cause": "still moving after the brakes",
+"reset_ms": 57,
+"joint": 1,
+"since_push_s": 0.51
+},
+{
+"unit": 5374,
+"at_s": 1944.719,
+"rule": "off command",
+"began": "pause",
+"cause": "too fast",
+"reset_ms": 20,
+"joint": 1,
+"since_push_s": -0.119
+},
+{
+"unit": 5775,
+"at_s": 3543.499,
+"rule": "too fast",
+"began": "pause",
+"cause": "still moving after the brakes",
+"reset_ms": 59,
+"joint": 1,
+"since_push_s": -0.125
+},
+{
+"unit": 5828,
+"at_s": 1780.223,
+"rule": "off command",
+"began": "pause",
+"cause": "still moving after the brakes",
+"reset_ms": 67,
+"joint": 1,
+"since_push_s": 130.151
+},
+{
+"unit": 5579,
+"at_s": 3098.672,
+"rule": "off command",
+"began": "pause",
+"cause": "still moving after the brakes",
+"reset_ms": 371,
+"joint": 2,
+"since_push_s": -0.153
+},
+{
+"unit": 5880,
+"at_s": 2872.058,
+"rule": "off command",
+"began": "pause",
+"cause": "still moving after the brakes",
+"reset_ms": 73,
+"joint": 0,
+"since_push_s": 71.847
+},
+{
+"unit": 5231,
+"at_s": 1027.818,
+"rule": "off command",
+"began": "pause",
+"cause": "too fast",
+"reset_ms": 24,
+"joint": 1,
+"since_push_s": 55.926
+},
+{
+"unit": 5281,
+"at_s": 1865.804,
+"rule": "too fast",
+"began": "pause",
+"cause": "still moving after the brakes",
+"reset_ms": 604,
+"joint": 1,
+"since_push_s": -0.128
+},
+{
+"unit": 5632,
+"at_s": 1356.105,
+"rule": "too fast",
+"began": "pause",
+"cause": "still moving after the brakes",
+"reset_ms": 60,
+"joint": 1,
+"since_push_s": -0.155
+},
+{
+"unit": 5033,
+"at_s": 1289.543,
+"rule": "off command",
+"began": "pause",
+"cause": "still moving after the brakes",
+"reset_ms": 66,
+"joint": 1,
+"since_push_s": 179.783
+},
+{
+"unit": 5233,
+"at_s": 2483.203,
+"rule": "drive silent",
+"began": "brake first",
+"cause": "too fast",
+"reset_ms": 14,
+"joint": 0,
+"since_push_s": 70.406
+},
+{
+"unit": 5683,
+"at_s": 2383.203,
+"rule": "off command",
+"began": "pause",
+"cause": "still moving after the brakes",
+"reset_ms": 62,
+"joint": 1,
+"since_push_s": 116.638
+},
+{
+"unit": 5733,
+"at_s": 1057.538,
+"rule": "off command",
+"began": "pause",
+"cause": "too fast",
+"reset_ms": 20,
+"joint": 1,
+"since_push_s": -2.566
+},
+{
+"unit": 5584,
+"at_s": 496.043,
+"rule": "too fast",
+"began": "pause",
+"cause": "still moving after the brakes",
+"reset_ms": 181,
+"joint": 1,
+"since_push_s": -0.044
+},
+{
+"unit": 5185,
+"at_s": 1198.78,
+"rule": "off command",
+"began": "pause",
+"cause": "too fast",
+"reset_ms": 25,
+"joint": 1,
+"since_push_s": 134.32
+},
+{
+"unit": 5185,
+"at_s": 1206.822,
+"rule": "off command",
+"began": "pause",
+"cause": "too fast",
+"reset_ms": 21,
+"joint": 1,
+"since_push_s": 142.362
+},
+{
+"unit": 5185,
+"at_s": 1381.851,
+"rule": "off command",
+"began": "pause",
+"cause": "too fast",
+"reset_ms": 22,
+"joint": 1,
+"since_push_s": -1.966
+},
+{
+"unit": 5286,
+"at_s": 163.731,
+"rule": "too fast",
+"began": "pause",
+"cause": "too fast",
+"reset_ms": 25,
+"joint": 1,
+"since_push_s": -0.189
+},
+{
+"unit": 5336,
+"at_s": 1944.665,
+"rule": "too fast",
+"began": "pause",
+"cause": "still moving after the brakes",
+"reset_ms": 63,
+"joint": 0,
+"since_push_s": 309.008
+},
+{
+"unit": 5287,
+"at_s": 11.726,
+"rule": "off command",
+"began": "pause",
+"cause": "still moving after the brakes",
+"reset_ms": 424,
+"joint": 1,
+"since_push_s": -0.068
+},
+{
+"unit": 5040,
+"at_s": 2498.701,
+"rule": "off command",
+"began": "pause",
+"cause": "too fast",
+"reset_ms": 24,
+"joint": 1,
+"since_push_s": 109.142
+},
+{
+"unit": 5340,
+"at_s": 255.457,
+"rule": "too fast",
+"began": "pause",
+"cause": "still moving after the brakes",
+"reset_ms": 55,
+"joint": 1,
+"since_push_s": -0.08
+},
+{
+"unit": 5242,
+"at_s": 3015.771,
+"rule": "too fast",
+"began": "at once",
+"cause": "too fast",
+"reset_ms": 0,
+"joint": 2,
+"since_push_s": 26.477
+},
+{
+"unit": 5892,
+"at_s": 664.344,
+"rule": "off command",
+"began": "pause",
+"cause": "still moving after the brakes",
+"reset_ms": 80,
+"joint": 1,
+"since_push_s": 75.607
+},
+{
+"unit": 5043,
+"at_s": 781.867,
+"rule": "off command",
+"began": "pause",
+"cause": "still moving after the brakes",
+"reset_ms": 69,
+"joint": 1,
+"since_push_s": 127.808
+},
+{
+"unit": 5693,
+"at_s": 1343.947,
+"rule": "off command",
+"began": "pause",
+"cause": "still moving after the brakes",
+"reset_ms": 79,
+"joint": 1,
+"since_push_s": 864.55
+},
+{
+"unit": 5495,
+"at_s": 2918.159,
+"rule": "off command",
+"began": "pause",
+"cause": "too fast",
+"reset_ms": 18,
+"joint": 1,
+"since_push_s": -0.159
+},
+{
+"unit": 5049,
+"at_s": 1163.468,
+"rule": "off command",
+"began": "pause",
+"cause": "still moving after the brakes",
+"reset_ms": 67,
+"joint": 1,
+"since_push_s": 17.54
+},
+{
+"unit": 5299,
+"at_s": 3386.951,
+"rule": "off command",
+"began": "pause",
+"cause": "still moving after the brakes",
+"reset_ms": 315,
+"joint": 1,
+"since_push_s": -0.17
+}
+],
+"drops_near_a_push": 21,
+"drops_that_began_as_a_pause": 44,
+"planted": [
+0,
+0
+],
+"stopped_share": 6.259944444444444e-05,
+"units": 1000,
+"hours": 1000.0,
+"simulated_hours": 1000,
+"moves": 3399569,
+"drops": {
+"count": 48,
+"hours": 1000.0,
+"per_500h": 24.0,
+"lower_95": 18.600133769855233,
+"upper_95": 30.526933652454854
+},
+"holds": {
+"count": 918,
+"hours": 1000.0,
+"per_500h": 459.0,
+"lower_95": 434.3691672879596,
+"upper_95": 484.71288384766973
+},
+"drops_by": {
+"off command": 32,
+"too fast": 13,
+"drive silent": 3
+},
+"holds_by": {
+"off command": 675,
+"too fast": 152,
+"drive silent": 91
+},
+"units_with_a_drop": 44,
+"units_with_a_drop_upper_95": 0.05621472979086176,
+"top": {
+"track": [
+0.12808,
+0.11684,
+0.12304
+],
+"fast": [
+5.7481,
+6.7656,
+7.483
+],
+"over": [
+5.8291,
+8.4723,
+11.098
+],
+"cross": [
+0.013937,
+0.035078,
+0.013851
+]
+},
+"amps": 16.05,
+"volts": 51.45,
+"missed": 3,
+"drive_limit_passed": {
+"1x": {
+"count": 533,
+"hours": 1000.0,
+"per_500h": 266.5,
+"lower_95": 247.80127993490814,
+"upper_95": 286.28498415014286
+},
+"1.5x": {
+"count": 0,
+"hours": 1000.0,
+"per_500h": 0.0,
+"lower_95": 0.0,
+"upper_95": 1.4978661367769948
+},
+"2x": {
+"count": 0,
+"hours": 1000.0,
+"per_500h": 0.0,
+"lower_95": 0.0,
+"upper_95": 1.4978661367769948
+},
+"3x": {
+"count": 0,
+"hours": 1000.0,
+"per_500h": 0.0,
+"lower_95": 0.0,
+"upper_95": 1.4978661367769948
+}
+},
+"during": {
+"off command": [
+15,
+0,
+271,
+63,
+0
+],
+"too fast": [
+15,
+0,
+68,
+13,
+3
+],
+"drive silent": [
+0,
+94,
+0,
+8,
+0
+]
+},
+"faster": 1.0,
+"first": 5000
+}

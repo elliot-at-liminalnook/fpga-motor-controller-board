@@ -1,0 +1,1863 @@
+{
+ "loop": {
+  "P bw=default": {
+   "ok": true,
+   "bw_3db_hz": 194.6,
+   "bw_90deg_hz": 285.52,
+   "peak_gain": 0.99335,
+   "crossover_hz": 156.22,
+   "phase_margin_deg": 78.364,
+   "step": {
+    "ok": true,
+    "delay50_s": 0.00095247,
+    "rise_s": 0.0024996,
+    "overshoot": 0.0045778,
+    "settle_s": 0.0055625,
+    "i_peak": 1.4887,
+    "fault": 0
+   }
+  },
+  "P bw=440": {
+   "ok": true,
+   "bw_3db_hz": 952.55,
+   "bw_90deg_hz": 488.49,
+   "peak_gain": 1.0041,
+   "crossover_hz": 430.68,
+   "phase_margin_deg": 60.4,
+   "step": {
+    "ok": true,
+    "delay50_s": 0.00044547,
+    "rise_s": 0.00041243,
+    "overshoot": 0.0051461,
+    "settle_s": 0.0031875,
+    "i_peak": 1.4899,
+    "fault": 0
+   }
+  },
+  "P bw=550": {
+   "ok": true,
+   "bw_3db_hz": 1278.4,
+   "bw_90deg_hz": 551.35,
+   "peak_gain": 1.107,
+   "crossover_hz": 539.63,
+   "phase_margin_deg": 53.025,
+   "step": {
+    "ok": true,
+    "delay50_s": 0.00040369,
+    "rise_s": 0.00030212,
+    "overshoot": 0.097545,
+    "settle_s": 0.0019375,
+    "i_peak": 1.6497,
+    "fault": 0
+   }
+  },
+  "P bw=660": {
+   "ok": true,
+   "bw_3db_hz": 1502.5,
+   "bw_90deg_hz": 613.61,
+   "peak_gain": 1.3521,
+   "crossover_hz": 649.49,
+   "phase_margin_deg": 45.766,
+   "step": {
+    "ok": true,
+    "delay50_s": 0.00037719,
+    "rise_s": 0.00025509,
+    "overshoot": 0.22139,
+    "settle_s": 0.0016875,
+    "i_peak": 1.8093,
+    "fault": 0
+   }
+  },
+  "P bw=1100": {
+   "ok": true,
+   "bw_3db_hz": 1959.2,
+   "bw_90deg_hz": 854.31,
+   "peak_gain": 5.4425,
+   "crossover_hz": 1108.0,
+   "phase_margin_deg": 15.195,
+   "step": {
+    "ok": true,
+    "delay50_s": 0.00032522,
+    "rise_s": 0.00016816,
+    "overshoot": 0.7228,
+    "settle_s": 0.0043125,
+    "i_peak": 2.6512,
+    "fault": 0
+   }
+  },
+  "H bw=default": {
+   "ok": true,
+   "bw_3db_hz": 208.08,
+   "bw_90deg_hz": 267.26,
+   "peak_gain": 0.99273,
+   "crossover_hz": 156.83,
+   "phase_margin_deg": 75.304,
+   "step": {
+    "ok": true,
+    "delay50_s": 0.0012796,
+    "rise_s": 0.0018584,
+    "overshoot": 0.0028005,
+    "settle_s": 0.0036875,
+    "i_peak": 18.268,
+    "fault": 0
+   }
+  },
+  "H bw=440": {
+   "ok": true,
+   "bw_3db_hz": 821.61,
+   "bw_90deg_hz": 454.61,
+   "peak_gain": 1.0476,
+   "crossover_hz": 406.97,
+   "phase_margin_deg": 56.542,
+   "step": {
+    "ok": true,
+    "delay50_s": 0.00055115,
+    "rise_s": 0.0005772,
+    "overshoot": 0.027721,
+    "settle_s": 0.0016875,
+    "i_peak": 18.715,
+    "fault": 0
+   }
+  },
+  "H bw=550": {
+   "ok": true,
+   "bw_3db_hz": 1081.1,
+   "bw_90deg_hz": 513.75,
+   "peak_gain": 1.1465,
+   "crossover_hz": 498.93,
+   "phase_margin_deg": 50.397,
+   "step": {
+    "ok": true,
+    "delay50_s": 0.00047737,
+    "rise_s": 0.00041516,
+    "overshoot": 0.062405,
+    "settle_s": 0.0014375,
+    "i_peak": 19.411,
+    "fault": 0
+   }
+  },
+  "H bw=660": {
+   "ok": true,
+   "bw_3db_hz": 1316.2,
+   "bw_90deg_hz": 571.98,
+   "peak_gain": 1.3153,
+   "crossover_hz": 589.35,
+   "phase_margin_deg": 44.566,
+   "step": {
+    "ok": true,
+    "delay50_s": 0.00042696,
+    "rise_s": 0.00032991,
+    "overshoot": 0.12482,
+    "settle_s": 0.0013125,
+    "i_peak": 20.571,
+    "fault": 0
+   }
+  },
+  "H bw=1100": {
+   "ok": true,
+   "bw_3db_hz": 1826.2,
+   "bw_90deg_hz": 793.6,
+   "peak_gain": 2.9826,
+   "crossover_hz": 953.51,
+   "phase_margin_deg": 21.317,
+   "step": {
+    "ok": true,
+    "delay50_s": 0.00034542,
+    "rise_s": 0.00019608,
+    "overshoot": 0.48779,
+    "settle_s": 0.0025625,
+    "i_peak": 28.871,
+    "fault": 0
+   }
+  },
+  "M83 bw=default": {
+   "ok": true,
+   "bw_3db_hz": 210.86,
+   "bw_90deg_hz": 268.2,
+   "peak_gain": 0.99281,
+   "crossover_hz": 155.95,
+   "phase_margin_deg": 75.341,
+   "step": {
+    "ok": true,
+    "delay50_s": 0.0014305,
+    "rise_s": 0.0018253,
+    "overshoot": 0.0064549,
+    "settle_s": 0.0036875,
+    "i_peak": 18.382,
+    "fault": 0
+   }
+  },
+  "M83 bw=440": {
+   "ok": true,
+   "bw_3db_hz": 824.56,
+   "bw_90deg_hz": 454.79,
+   "peak_gain": 1.0513,
+   "crossover_hz": 406.86,
+   "phase_margin_deg": 56.266,
+   "step": {
+    "ok": true,
+    "delay50_s": 0.00060949,
+    "rise_s": 0.00062211,
+    "overshoot": 0.034727,
+    "settle_s": 0.0018125,
+    "i_peak": 18.89,
+    "fault": 0
+   }
+  },
+  "M83 bw=550": {
+   "ok": true,
+   "bw_3db_hz": 1079.7,
+   "bw_90deg_hz": 513.86,
+   "peak_gain": 1.1513,
+   "crossover_hz": 498.04,
+   "phase_margin_deg": 50.092,
+   "step": {
+    "ok": true,
+    "delay50_s": 0.0005145,
+    "rise_s": 0.00046127,
+    "overshoot": 0.049815,
+    "settle_s": 0.0015625,
+    "i_peak": 19.188,
+    "fault": 0
+   }
+  },
+  "M83 bw=660": {
+   "ok": true,
+   "bw_3db_hz": 1304.9,
+   "bw_90deg_hz": 569.51,
+   "peak_gain": 1.3189,
+   "crossover_hz": 589.19,
+   "phase_margin_deg": 44.148,
+   "step": {
+    "ok": true,
+    "delay50_s": 0.00045549,
+    "rise_s": 0.00036315,
+    "overshoot": 0.09934,
+    "settle_s": 0.0013125,
+    "i_peak": 20.155,
+    "fault": 0
+   }
+  },
+  "M83 bw=1100": {
+   "ok": true,
+   "bw_3db_hz": 1814.6,
+   "bw_90deg_hz": 790.47,
+   "peak_gain": 2.9603,
+   "crossover_hz": 943.91,
+   "phase_margin_deg": 21.473,
+   "step": {
+    "ok": true,
+    "delay50_s": 0.00035364,
+    "rise_s": 0.0002061,
+    "overshoot": 0.44864,
+    "settle_s": 0.0025625,
+    "i_peak": 27.63,
+    "fault": 0
+   }
+  },
+  "mj5208 bw=default": {
+   "ok": true,
+   "bw_3db_hz": 204.21,
+   "bw_90deg_hz": 271.81,
+   "peak_gain": 0.99248,
+   "crossover_hz": 154.8,
+   "phase_margin_deg": 76.216,
+   "step": {
+    "ok": true,
+    "delay50_s": 0.0012649,
+    "rise_s": 0.002088,
+    "overshoot": 0.0035208,
+    "settle_s": 0.0038125,
+    "i_peak": 9.0639,
+    "fault": 0
+   }
+  },
+  "mj5208 bw=440": {
+   "ok": true,
+   "bw_3db_hz": 852.62,
+   "bw_90deg_hz": 463.81,
+   "peak_gain": 1.0279,
+   "crossover_hz": 406.97,
+   "phase_margin_deg": 58.97,
+   "step": {
+    "ok": true,
+    "delay50_s": 0.00051388,
+    "rise_s": 0.00059007,
+    "overshoot": 0.0033751,
+    "settle_s": 0.0013125,
+    "i_peak": 9.0596,
+    "fault": 0
+   }
+  },
+  "mj5208 bw=550": {
+   "ok": true,
+   "bw_3db_hz": 1159.9,
+   "bw_90deg_hz": 525.18,
+   "peak_gain": 1.0988,
+   "crossover_hz": 503.03,
+   "phase_margin_deg": 52.986,
+   "step": {
+    "ok": true,
+    "delay50_s": 0.00044653,
+    "rise_s": 0.00039429,
+    "overshoot": 0.023262,
+    "settle_s": 0.0009375,
+    "i_peak": 9.2626,
+    "fault": 0
+   }
+  },
+  "mj5208 bw=660": {
+   "ok": true,
+   "bw_3db_hz": 1405.7,
+   "bw_90deg_hz": 583.42,
+   "peak_gain": 1.2752,
+   "crossover_hz": 599.91,
+   "phase_margin_deg": 47.047,
+   "step": {
+    "ok": true,
+    "delay50_s": 0.00040598,
+    "rise_s": 0.00030051,
+    "overshoot": 0.10778,
+    "settle_s": 0.0015625,
+    "i_peak": 10.221,
+    "fault": 0
+   }
+  },
+  "mj5208 bw=1100": {
+   "ok": true,
+   "bw_3db_hz": 1888.5,
+   "bw_90deg_hz": 806.89,
+   "peak_gain": 3.3598,
+   "crossover_hz": 997.67,
+   "phase_margin_deg": 21.895,
+   "step": {
+    "ok": true,
+    "delay50_s": 0.00033675,
+    "rise_s": 0.00018409,
+    "overshoot": 0.5502,
+    "settle_s": 0.0030625,
+    "i_peak": 15.075,
+    "fault": 0
+   }
+  },
+  "H bw=default R_wL_FF on": {
+   "ok": true,
+   "bw_3db_hz": 819.64,
+   "bw_90deg_hz": 433.56,
+   "peak_gain": 1.306,
+   "crossover_hz": 156.77,
+   "phase_margin_deg": 75.314,
+   "step": {
+    "ok": true,
+    "delay50_s": 0.00049128,
+    "rise_s": 0.00059342,
+    "overshoot": 0.057371,
+    "settle_s": 0.0029375,
+    "i_peak": 19.165,
+    "fault": 0
+   }
+  }
+ },
+ "made_with": {
+  "label": "our simulation; the controller is vendor code executed",
+  "runner.cpp": "f1b93189eb1f00c9",
+  "plant.hpp": "90f48807eea50e0a",
+  "motors.json": "efade49458a89be4",
+  "bm.py": "1200fe6a8153ff95",
+  "library": "63587801cb879e60"
+ },
+ "setup": {
+  "P": {
+   "ok": true,
+   "why": "",
+   "true_r": 0.365,
+   "true_l": 0.0009,
+   "probe": {
+    "R": 0.45719,
+    "phase_offset": -5969.0,
+    "direction": -1,
+    "state": 1,
+    "cog_index": 0,
+    "cog_running": 0,
+    "cog_valid": 0,
+    "p_gain": 1.0337,
+    "i_gain": 457.19,
+    "max_allowed_current": 30.375,
+    "rev_gain": 0.0125,
+    "deadtime_counts": 20,
+    "arr": 3500,
+    "rcr": 2,
+    "ck_div": 0,
+    "ocmode": 7,
+    "misconfigured": 0,
+    "fet_temp": 25.039,
+    "held_s": 13.25,
+    "note": "o0 a0 m0 e0 c0"
+   },
+   "wall_s": 3.5104,
+   "true_offset_rad": 0.72181,
+   "true_direction": -1,
+   "r_ratio": 1.2526,
+   "l_ratio": 1.1485,
+   "angle_error_rad": 0.009792
+  },
+  "H": {
+   "ok": true,
+   "why": "",
+   "true_r": 0.044,
+   "true_l": 1.6e-05,
+   "probe": {
+    "R": 0.057318,
+    "phase_offset": -5969.0,
+    "direction": -1,
+    "state": 1,
+    "cog_index": 0,
+    "cog_running": 0,
+    "cog_valid": 0,
+    "p_gain": 0.016687,
+    "i_gain": 57.318,
+    "max_allowed_current": 60.75,
+    "rev_gain": 0.025,
+    "deadtime_counts": 20,
+    "arr": 3500,
+    "rcr": 2,
+    "ck_div": 0,
+    "ocmode": 7,
+    "misconfigured": 0,
+    "fet_temp": 26.036,
+    "held_s": 13.25,
+    "note": "o0 a0 m0 e0 c0"
+   },
+   "wall_s": 3.5443,
+   "true_offset_rad": 0.72181,
+   "true_direction": -1,
+   "r_ratio": 1.3027,
+   "l_ratio": 1.0429,
+   "angle_error_rad": 0.0097863
+  }
+ },
+ "low": {
+  "P speed=0 iq=0": {
+   "perfect_error_a": 0,
+   "perfect_id_a": 0,
+   "perfect_band_a": 0.0,
+   "unit_errors_a": [
+    -3.3273e-18,
+    -3.3794e-21,
+    9.681e-21,
+    3.3295e-18
+   ],
+   "limit_a": 0.002,
+   "unit_pass": 4,
+   "unit_band_pass": 4,
+   "units": 4
+  },
+  "P speed=0 iq=0.005": {
+   "perfect_error_a": -0.00047312,
+   "perfect_id_a": -0.001619,
+   "perfect_band_a": 0.0046604,
+   "unit_errors_a": [
+    -0.0025235,
+    -0.0026199,
+    -0.0026535,
+    -0.0022703
+   ],
+   "limit_a": 0.002025,
+   "unit_pass": 0,
+   "unit_band_pass": 0,
+   "units": 4
+  },
+  "P speed=0 iq=0.05": {
+   "perfect_error_a": 0.00048964,
+   "perfect_id_a": 0.0026552,
+   "perfect_band_a": 8.7884e-05,
+   "unit_errors_a": [
+    1.5536e-06,
+    -0.00010126,
+    0.00095689,
+    -0.00012824
+   ],
+   "limit_a": 0.00225,
+   "unit_pass": 4,
+   "unit_band_pass": 0,
+   "units": 4
+  },
+  "P speed=0 iq=0.5": {
+   "perfect_error_a": 0.0024196,
+   "perfect_id_a": -0.0063434,
+   "perfect_band_a": 6.8094e-05,
+   "unit_errors_a": [
+    0.0021863,
+    0.00084514,
+    0.0021597,
+    0.00088351
+   ],
+   "limit_a": 0.0045,
+   "unit_pass": 4,
+   "unit_band_pass": 0,
+   "units": 4
+  },
+  "P speed=20 iq=0": {
+   "perfect_error_a": -0.0015743,
+   "perfect_id_a": 3.1192e-05,
+   "perfect_band_a": 9.9231e-05,
+   "unit_errors_a": [
+    -0.00048489,
+    -0.00075998,
+    -0.00033257,
+    -0.0001728
+   ],
+   "limit_a": 0.002,
+   "unit_pass": 4,
+   "unit_band_pass": 4,
+   "units": 4
+  },
+  "P speed=20 iq=0.005": {
+   "perfect_error_a": 7.3452e-05,
+   "perfect_id_a": 0.00022143,
+   "perfect_band_a": 0.0032754,
+   "unit_errors_a": [
+    -0.0024019,
+    -0.0026878,
+    -0.0027381,
+    -0.0022377
+   ],
+   "limit_a": 0.002025,
+   "unit_pass": 0,
+   "unit_band_pass": 2,
+   "units": 4
+  },
+  "P speed=20 iq=0.05": {
+   "perfect_error_a": 0.0015016,
+   "perfect_id_a": 0.0001769,
+   "perfect_band_a": 0.001345,
+   "unit_errors_a": [
+    0.00039979,
+    -0.00035375,
+    0.0001361,
+    -0.00025152
+   ],
+   "limit_a": 0.00225,
+   "unit_pass": 4,
+   "unit_band_pass": 0,
+   "units": 4
+  },
+  "P speed=20 iq=0.5": {
+   "perfect_error_a": 0.00049506,
+   "perfect_id_a": -0.0001366,
+   "perfect_band_a": 0.0018276,
+   "unit_errors_a": [
+    0.0017267,
+    -9.0513e-05,
+    0.00080918,
+    0.00011107
+   ],
+   "limit_a": 0.0045,
+   "unit_pass": 4,
+   "unit_band_pass": 0,
+   "units": 4
+  },
+  "H speed=0 iq=0": {
+   "perfect_error_a": 7.4209e-16,
+   "perfect_id_a": 0,
+   "perfect_band_a": 2.3312e-28,
+   "unit_errors_a": [
+    -1.8531e-16,
+    -1.4819e-15,
+    -1.4256e-18,
+    1.0671e-15
+   ],
+   "limit_a": 0.02,
+   "unit_pass": 4,
+   "unit_band_pass": 4,
+   "units": 4
+  },
+  "H speed=0 iq=0.05": {
+   "perfect_error_a": -0.046213,
+   "perfect_id_a": -0.0014984,
+   "perfect_band_a": 0.011041,
+   "unit_errors_a": [
+    -0.041848,
+    -0.04187,
+    -0.048331,
+    -0.040752
+   ],
+   "limit_a": 0.02025,
+   "unit_pass": 0,
+   "unit_band_pass": 1,
+   "units": 4
+  },
+  "H speed=0 iq=0.5": {
+   "perfect_error_a": 0.0007548,
+   "perfect_id_a": -0.00054953,
+   "perfect_band_a": 0.001583,
+   "unit_errors_a": [
+    0.0033071,
+    0.0030278,
+    0.0075081,
+    0.0014796
+   ],
+   "limit_a": 0.0225,
+   "unit_pass": 4,
+   "unit_band_pass": 4,
+   "units": 4
+  },
+  "H speed=0 iq=6": {
+   "perfect_error_a": 0.0026389,
+   "perfect_id_a": -0.012914,
+   "perfect_band_a": 0.0010621,
+   "unit_errors_a": [
+    0.027847,
+    0.010861,
+    0.01733,
+    0.011032
+   ],
+   "limit_a": 0.05,
+   "unit_pass": 4,
+   "unit_band_pass": 4,
+   "units": 4
+  },
+  "H speed=96 iq=0": {
+   "perfect_error_a": 0.01715,
+   "perfect_id_a": -0.27521,
+   "perfect_band_a": 0.0039924,
+   "unit_errors_a": [
+    -0.010134,
+    -0.013423,
+    -0.016081,
+    -0.016366
+   ],
+   "limit_a": 0.02,
+   "unit_pass": 4,
+   "unit_band_pass": 0,
+   "units": 4
+  },
+  "H speed=96 iq=0.05": {
+   "perfect_error_a": 0.016698,
+   "perfect_id_a": -0.27552,
+   "perfect_band_a": 0.0052013,
+   "unit_errors_a": [
+    -0.0096142,
+    -0.01418,
+    -0.016655,
+    -0.016792
+   ],
+   "limit_a": 0.02025,
+   "unit_pass": 4,
+   "unit_band_pass": 0,
+   "units": 4
+  },
+  "H speed=96 iq=0.5": {
+   "perfect_error_a": 0.016491,
+   "perfect_id_a": -0.27685,
+   "perfect_band_a": 0.0053994,
+   "unit_errors_a": [
+    -0.0091339,
+    -0.014855,
+    -0.01596,
+    -0.015248
+   ],
+   "limit_a": 0.0225,
+   "unit_pass": 4,
+   "unit_band_pass": 0,
+   "units": 4
+  },
+  "H speed=96 iq=6": {
+   "perfect_error_a": -0.023317,
+   "perfect_id_a": -0.28477,
+   "perfect_band_a": 0.008417,
+   "unit_errors_a": [
+    -0.040156,
+    -0.052839,
+    -0.050165,
+    -0.053333
+   ],
+   "limit_a": 0.05,
+   "unit_pass": 1,
+   "unit_band_pass": 0,
+   "units": 4
+  }
+ },
+ "hold": {
+  "P impedance": {
+   "asked_nm_rad": 0.05,
+   "got_nm_rad": 0.049945,
+   "peak_over_final": 1.002,
+   "hold_error_rad": 0.0,
+   "idle_ripple_rad": 0.0,
+   "after_ripple_rad": 0.0022418,
+   "push_nm": 0.03,
+   "inertia": 5e-06,
+   "live": true,
+   "fault": 0
+  },
+  "P position": {
+   "asked_nm_rad": 0.05,
+   "got_nm_rad": 0.049945,
+   "peak_over_final": 1.002,
+   "hold_error_rad": 0.0,
+   "idle_ripple_rad": 0.0,
+   "after_ripple_rad": 0.0022418,
+   "push_nm": 0.03,
+   "inertia": 5e-06,
+   "live": true,
+   "fault": 0
+  },
+  "H impedance": {
+   "asked_nm_rad": 4.0,
+   "got_nm_rad": 4.0,
+   "peak_over_final": 1.0005,
+   "hold_error_rad": 0.0,
+   "idle_ripple_rad": 0.0,
+   "after_ripple_rad": 0.00034555,
+   "push_nm": 1.44,
+   "inertia": 0.0004,
+   "live": true,
+   "fault": 0
+  },
+  "H position": {
+   "asked_nm_rad": 4.0,
+   "got_nm_rad": 4.0,
+   "peak_over_final": 1.0005,
+   "hold_error_rad": 0.0,
+   "idle_ripple_rad": 0.0,
+   "after_ripple_rad": 0.00034555,
+   "push_nm": 1.44,
+   "inertia": 0.0004,
+   "live": true,
+   "fault": 0
+  }
+ },
+ "faults": {
+  "motor": "H",
+  "load_nm": 0.48,
+  "speed_rad_s": 20.0,
+  "host stops talking / holding": {
+   "ok": true,
+   "off_after_s": 0.09975,
+   "i_peak_after_a": 5.9433,
+   "travel_while_driven_rad": 0.00018019,
+   "speed_before": -9.0643e-05,
+   "max_speed_while_driven": 0.079155,
+   "reported_fault": 1,
+   "note": "o0 a800 m0 e0 c0"
+  },
+  "host stops talking / turning": {
+   "ok": true,
+   "off_after_s": 0.09975,
+   "i_peak_after_a": 6.6136,
+   "travel_while_driven_rad": 1.9393,
+   "speed_before": 19.211,
+   "max_speed_while_driven": 19.643,
+   "reported_fault": 1,
+   "note": "o0 a800 m0 e0 c0"
+  },
+  "encoder drops every word / holding": {
+   "ok": true,
+   "off_after_s": 0.0515,
+   "i_peak_after_a": 5.87,
+   "travel_while_driven_rad": 0.00038974,
+   "speed_before": -9.0643e-05,
+   "max_speed_while_driven": 0.013731,
+   "reported_fault": 1,
+   "note": "o0 a340 m110000000 e80 c20"
+  },
+  "encoder drops every word / turning": {
+   "ok": true,
+   "off_after_s": 0.0515,
+   "i_peak_after_a": 27.993,
+   "travel_while_driven_rad": 0.32499,
+   "speed_before": 19.211,
+   "max_speed_while_driven": 24.842,
+   "reported_fault": 1,
+   "note": "o0 a340 m110000000 e80 c20"
+  },
+  "encoder frozen, words still valid / holding": {
+   "ok": true,
+   "off_after_s": null,
+   "i_peak_after_a": 5.87,
+   "travel_while_driven_rad": 0.00039279,
+   "speed_before": -9.0643e-05,
+   "max_speed_while_driven": 0.013731,
+   "reported_fault": 0,
+   "note": "o0 a0 m0 e0 c0"
+  },
+  "encoder frozen, words still valid / turning": {
+   "ok": true,
+   "off_after_s": null,
+   "i_peak_after_a": 54.538,
+   "travel_while_driven_rad": 0.32499,
+   "speed_before": 19.211,
+   "max_speed_while_driven": 24.842,
+   "reported_fault": 0,
+   "note": "o0 a0 m0 e0 c0"
+  },
+  "encoder jumps 0.5 rad / holding": {
+   "ok": true,
+   "off_after_s": 0.000875,
+   "i_peak_after_a": 84.782,
+   "travel_while_driven_rad": 0.0007893,
+   "speed_before": -9.0643e-05,
+   "max_speed_while_driven": 4.0313,
+   "reported_fault": 1,
+   "note": "o0 a240 m10001000 e0 c80"
+  },
+  "encoder jumps 0.5 rad / turning": {
+   "ok": true,
+   "off_after_s": 0.00075,
+   "i_peak_after_a": 119.3,
+   "travel_while_driven_rad": 0.011085,
+   "speed_before": 19.211,
+   "max_speed_while_driven": 19.435,
+   "reported_fault": 1,
+   "note": "o0 a240 m50000400 e0 c80"
+  },
+  "current reading stuck at zero (ch 1) / holding": {
+   "ok": true,
+   "off_after_s": null,
+   "i_peak_after_a": 10.671,
+   "travel_while_driven_rad": 0.039169,
+   "speed_before": -9.0643e-05,
+   "max_speed_while_driven": 3.3338,
+   "reported_fault": 0,
+   "note": "o0 a0 m0 e0 c0"
+  },
+  "current reading stuck at zero (ch 1) / turning": {
+   "ok": true,
+   "off_after_s": 0.04775,
+   "i_peak_after_a": 207.25,
+   "travel_while_driven_rad": 0.86945,
+   "speed_before": 19.211,
+   "max_speed_while_driven": 62.722,
+   "reported_fault": 1,
+   "note": "o0 a40 m1000 e0 c0"
+  },
+  "current reading stuck high (ch 1) / holding": {
+   "ok": true,
+   "off_after_s": 0.00025,
+   "i_peak_after_a": 5.7417,
+   "travel_while_driven_rad": 1.5338e-06,
+   "speed_before": -9.0643e-05,
+   "max_speed_while_driven": 0.011246,
+   "reported_fault": 1,
+   "note": "o0 a40 m40000400 e0 c0"
+  },
+  "current reading stuck high (ch 1) / turning": {
+   "ok": true,
+   "off_after_s": 0.00025,
+   "i_peak_after_a": 6.1677,
+   "travel_while_driven_rad": 0.002429,
+   "speed_before": 19.211,
+   "max_speed_while_driven": 19.435,
+   "reported_fault": 1,
+   "note": "o0 a40 m40000400 e0 c0"
+  },
+  "one motor lead opens / holding": {
+   "ok": true,
+   "off_after_s": 0.24287,
+   "i_peak_after_a": 65.094,
+   "travel_while_driven_rad": 0.18896,
+   "speed_before": -9.0643e-05,
+   "max_speed_while_driven": 23.783,
+   "reported_fault": 1,
+   "note": "o0 a240 m10001000 e0 c80"
+  },
+  "one motor lead opens / turning": {
+   "ok": true,
+   "off_after_s": 0.07225,
+   "i_peak_after_a": 63.299,
+   "travel_while_driven_rad": 1.0921,
+   "speed_before": 19.211,
+   "max_speed_while_driven": 34.477,
+   "reported_fault": 1,
+   "note": "o0 a40 m1000 e0 c0"
+  },
+  "two leads swapped live / holding": {
+   "ok": true,
+   "off_after_s": null,
+   "i_peak_after_a": 52.617,
+   "travel_while_driven_rad": 0.32202,
+   "speed_before": -9.0643e-05,
+   "max_speed_while_driven": 30.672,
+   "reported_fault": 0,
+   "note": "o0 a0 m0 e0 c0"
+  },
+  "two leads swapped live / turning": {
+   "ok": true,
+   "off_after_s": null,
+   "i_peak_after_a": 59.73,
+   "travel_while_driven_rad": 0.18692,
+   "speed_before": 19.211,
+   "max_speed_while_driven": 30.029,
+   "reported_fault": 0,
+   "note": "o0 a0 m0 e0 c0"
+  },
+  "supply disconnects / holding": {
+   "ok": true,
+   "off_after_s": 0.34362,
+   "i_peak_after_a": 6.004,
+   "travel_while_driven_rad": 0.00041277,
+   "speed_before": -9.0643e-05,
+   "max_speed_while_driven": 0.080789,
+   "reported_fault": 1,
+   "note": "o2 a40 m1000000 e0 c0"
+  },
+  "supply disconnects / turning": {
+   "ok": true,
+   "off_after_s": 0.074,
+   "i_peak_after_a": 6.6428,
+   "travel_while_driven_rad": 1.4392,
+   "speed_before": 19.211,
+   "max_speed_while_driven": 19.602,
+   "reported_fault": 1,
+   "note": "o2 a40 m1000000 e0 c0"
+  },
+  "processor hangs, no watchdog / holding": {
+   "ok": true,
+   "off_after_s": null,
+   "i_peak_after_a": 9.3579,
+   "travel_while_driven_rad": 0.90575,
+   "speed_before": -9.0643e-05,
+   "max_speed_while_driven": 14.778,
+   "reported_fault": 0,
+   "note": "o0 a0 m0 e0 c0"
+  },
+  "processor hangs, no watchdog / turning": {
+   "ok": true,
+   "off_after_s": null,
+   "i_peak_after_a": 28.597,
+   "travel_while_driven_rad": 0.23938,
+   "speed_before": 19.211,
+   "max_speed_while_driven": 19.528,
+   "reported_fault": 0,
+   "note": "o0 a0 m0 e0 c0"
+  },
+  "braking, supply refuses energy": {
+   "ok": true,
+   "speed": 192,
+   "vbus_max": 60.878,
+   "off_at_s": 0.0555,
+   "i_peak_a": 22.274,
+   "reported_fault": 1,
+   "note": "o4 a40 m1000000 e0 c0"
+  },
+  "braking gently, shipped -10 mA regeneration limit": {
+   "ok": true,
+   "speed": 20,
+   "vbus_max": 42.0,
+   "off_at_s": 0.05075,
+   "i_peak_a": 1.0922,
+   "reported_fault": 1,
+   "note": "o8 a40 m1000000 e0 c0"
+  },
+  "arming at speed, shipped feed-forward off": {
+   "ok": true,
+   "speed": 96,
+   "vbus_max": 42.666,
+   "off_at_s": 0.012,
+   "i_peak_a": 70.232,
+   "reported_fault": 1,
+   "note": "o0 a40 m1000 e0 c0"
+  }
+ },
+ "cogging": {
+  "bump_nm": 0.05,
+  "speed_rad_s": 0.5,
+  "map": "made by the vendor routine",
+  "no map": {
+   "speed_mean": 0.50007,
+   "speed_rms_dev": 0.11545,
+   "motor_torque_rms": 0.041369,
+   "fault": 0,
+   "held_s": 0.0,
+   "cog_valid": 0,
+   "cog_index": 0,
+   "wall_s": 1.3152,
+   "note": "o0 a0 m0 e0 c0"
+  },
+  "learned map": {
+   "speed_mean": 0.49997,
+   "speed_rms_dev": 0.063848,
+   "motor_torque_rms": 0.041088,
+   "fault": 0,
+   "held_s": 366.03,
+   "cog_valid": 1,
+   "cog_index": 0,
+   "wall_s": 111.95,
+   "note": "o0 a0 m0 e0 c0",
+   "map_order42_nm": 0.048171,
+   "map_order84_nm": 0.011957,
+   "map_mean_nm": 0.0026155
+  }
+ },
+ "steps": {
+  "P speed=0 base=0 step=5mA unit=0": {
+   "ok": true,
+   "live": true,
+   "mean_change_a": 0.0013857,
+   "asked_a": 0.005,
+   "change_error": -0.72286,
+   "ci95_a": 0.0022248,
+   "signs": 11,
+   "absolute_error_a": 0.00070036,
+   "passed": false,
+   "wall_s": 1.329
+  },
+  "P speed=0 base=0 step=5mA unit=1": {
+   "ok": true,
+   "live": true,
+   "mean_change_a": 0.0026518,
+   "asked_a": 0.005,
+   "change_error": -0.46964,
+   "ci95_a": 0.00082666,
+   "signs": 26,
+   "absolute_error_a": -9.5484e-05,
+   "passed": false,
+   "wall_s": 1.9287
+  },
+  "P speed=0 base=0 step=50mA unit=0": {
+   "ok": true,
+   "live": true,
+   "mean_change_a": 0.043853,
+   "asked_a": 0.05,
+   "change_error": -0.12295,
+   "ci95_a": 0.0030425,
+   "signs": 30,
+   "absolute_error_a": -0.00035133,
+   "passed": true,
+   "wall_s": 1.2797
+  },
+  "P speed=0 base=0 step=50mA unit=1": {
+   "ok": true,
+   "live": true,
+   "mean_change_a": 0.049815,
+   "asked_a": 0.05,
+   "change_error": -0.0036956,
+   "ci95_a": 0.00020538,
+   "signs": 30,
+   "absolute_error_a": -0.00010091,
+   "passed": true,
+   "wall_s": 1.9012
+  },
+  "P speed=0 base=0.5 step=5mA unit=0": {
+   "ok": true,
+   "live": true,
+   "mean_change_a": 0.0025455,
+   "asked_a": 0.005,
+   "change_error": -0.49089,
+   "ci95_a": 0.00056238,
+   "signs": 30,
+   "absolute_error_a": 0.0024605,
+   "passed": false,
+   "wall_s": 1.1843
+  },
+  "P speed=0 base=0.5 step=5mA unit=1": {
+   "ok": true,
+   "live": true,
+   "mean_change_a": 0.0050541,
+   "asked_a": 0.005,
+   "change_error": 0.010814,
+   "ci95_a": 0.00024838,
+   "signs": 30,
+   "absolute_error_a": 0.0022235,
+   "passed": true,
+   "wall_s": 1.7417
+  },
+  "P speed=0 base=0.5 step=50mA unit=0": {
+   "ok": true,
+   "live": true,
+   "mean_change_a": 0.050047,
+   "asked_a": 0.05,
+   "change_error": 0.00093522,
+   "ci95_a": 0.0030582,
+   "signs": 30,
+   "absolute_error_a": 0.0024686,
+   "passed": true,
+   "wall_s": 1.1992
+  },
+  "P speed=0 base=0.5 step=50mA unit=1": {
+   "ok": true,
+   "live": true,
+   "mean_change_a": 0.050245,
+   "asked_a": 0.05,
+   "change_error": 0.0049014,
+   "ci95_a": 0.00024398,
+   "signs": 30,
+   "absolute_error_a": 0.0022395,
+   "passed": true,
+   "wall_s": 1.7624
+  },
+  "P speed=20 base=0 step=5mA unit=0": {
+   "ok": true,
+   "live": true,
+   "mean_change_a": 0.0025957,
+   "asked_a": 0.005,
+   "change_error": -0.48086,
+   "ci95_a": 0.00089927,
+   "signs": 25,
+   "absolute_error_a": -9.1919e-05,
+   "passed": false,
+   "wall_s": 2.3321
+  },
+  "P speed=20 base=0 step=5mA unit=1": {
+   "ok": true,
+   "live": true,
+   "mean_change_a": 0.0018918,
+   "asked_a": 0.005,
+   "change_error": -0.62164,
+   "ci95_a": 0.00048974,
+   "signs": 28,
+   "absolute_error_a": -0.00031799,
+   "passed": false,
+   "wall_s": 2.8593
+  },
+  "P speed=20 base=0 step=50mA unit=0": {
+   "ok": true,
+   "live": true,
+   "mean_change_a": 0.049111,
+   "asked_a": 0.05,
+   "change_error": -0.017784,
+   "ci95_a": 0.0012378,
+   "signs": 30,
+   "absolute_error_a": -0.00028285,
+   "passed": true,
+   "wall_s": 1.9332
+  },
+  "P speed=20 base=0 step=50mA unit=1": {
+   "ok": true,
+   "live": true,
+   "mean_change_a": 0.048744,
+   "asked_a": 0.05,
+   "change_error": -0.02511,
+   "ci95_a": 0.00068667,
+   "signs": 30,
+   "absolute_error_a": -0.0007315,
+   "passed": true,
+   "wall_s": 2.5055
+  },
+  "P speed=20 base=0.5 step=5mA unit=0": {
+   "ok": true,
+   "live": true,
+   "mean_change_a": 0.0060547,
+   "asked_a": 0.005,
+   "change_error": 0.21094,
+   "ci95_a": 0.00030327,
+   "signs": 30,
+   "absolute_error_a": 0.00075032,
+   "passed": false,
+   "wall_s": 1.4138
+  },
+  "P speed=20 base=0.5 step=5mA unit=1": {
+   "ok": true,
+   "live": true,
+   "mean_change_a": 0.0048099,
+   "asked_a": 0.005,
+   "change_error": -0.038025,
+   "ci95_a": 0.00027563,
+   "signs": 30,
+   "absolute_error_a": 0.0014884,
+   "passed": true,
+   "wall_s": 1.7942
+  },
+  "P speed=20 base=0.5 step=50mA unit=0": {
+   "ok": true,
+   "live": true,
+   "mean_change_a": 0.051017,
+   "asked_a": 0.05,
+   "change_error": 0.020343,
+   "ci95_a": 0.00039734,
+   "signs": 30,
+   "absolute_error_a": 0.00068156,
+   "passed": true,
+   "wall_s": 1.4144
+  },
+  "P speed=20 base=0.5 step=50mA unit=1": {
+   "ok": true,
+   "live": true,
+   "mean_change_a": 0.050013,
+   "asked_a": 0.05,
+   "change_error": 0.00026919,
+   "ci95_a": 0.00026288,
+   "signs": 30,
+   "absolute_error_a": 0.0014686,
+   "passed": true,
+   "wall_s": 1.7653
+  },
+  "H speed=0 base=0 step=5mA unit=0": {
+   "ok": true,
+   "live": true,
+   "mean_change_a": -1.2987e-19,
+   "asked_a": 0.005,
+   "change_error": -1.0,
+   "ci95_a": 2.4694e-19,
+   "signs": 14,
+   "absolute_error_a": 7.3926e-16,
+   "passed": false,
+   "wall_s": 1.1727
+  },
+  "H speed=0 base=0 step=5mA unit=1": {
+   "ok": true,
+   "live": true,
+   "mean_change_a": 3.3246e-20,
+   "asked_a": 0.005,
+   "change_error": -1.0,
+   "ci95_a": 5.8075e-20,
+   "signs": 17,
+   "absolute_error_a": -1.8453e-16,
+   "passed": false,
+   "wall_s": 1.6854
+  },
+  "H speed=0 base=0 step=50mA unit=0": {
+   "ok": true,
+   "live": true,
+   "mean_change_a": 0.013486,
+   "asked_a": 0.05,
+   "change_error": -0.73029,
+   "ci95_a": 0.006602,
+   "signs": 17,
+   "absolute_error_a": -0.0012115,
+   "passed": false,
+   "wall_s": 1.2625
+  },
+  "H speed=0 base=0 step=50mA unit=1": {
+   "ok": true,
+   "live": true,
+   "mean_change_a": 0.017814,
+   "asked_a": 0.05,
+   "change_error": -0.64372,
+   "ci95_a": 0.0083186,
+   "signs": 23,
+   "absolute_error_a": 0.00092354,
+   "passed": false,
+   "wall_s": 2.3935
+  },
+  "H speed=0 base=6 step=5mA unit=0": {
+   "ok": true,
+   "live": true,
+   "mean_change_a": 0.005602,
+   "asked_a": 0.005,
+   "change_error": 0.12039,
+   "ci95_a": 0.00023188,
+   "signs": 30,
+   "absolute_error_a": -0.00091283,
+   "passed": true,
+   "wall_s": 1.1951
+  },
+  "H speed=0 base=6 step=5mA unit=1": {
+   "ok": true,
+   "live": true,
+   "mean_change_a": 0.0051313,
+   "asked_a": 0.005,
+   "change_error": 0.026257,
+   "ci95_a": 0.000462,
+   "signs": 30,
+   "absolute_error_a": 0.027287,
+   "passed": true,
+   "wall_s": 1.7051
+  },
+  "H speed=0 base=6 step=50mA unit=0": {
+   "ok": true,
+   "live": true,
+   "mean_change_a": 0.052306,
+   "asked_a": 0.05,
+   "change_error": 0.046116,
+   "ci95_a": 0.0010604,
+   "signs": 30,
+   "absolute_error_a": -0.00081897,
+   "passed": true,
+   "wall_s": 1.1959
+  },
+  "H speed=0 base=6 step=50mA unit=1": {
+   "ok": true,
+   "live": true,
+   "mean_change_a": 0.050372,
+   "asked_a": 0.05,
+   "change_error": 0.0074428,
+   "ci95_a": 0.00043974,
+   "signs": 30,
+   "absolute_error_a": 0.027199,
+   "passed": true,
+   "wall_s": 1.7234
+  },
+  "H speed=96 base=0 step=5mA unit=0": {
+   "ok": true,
+   "live": true,
+   "mean_change_a": 0.00506,
+   "asked_a": 0.005,
+   "change_error": 0.011996,
+   "ci95_a": 0.00039436,
+   "signs": 30,
+   "absolute_error_a": 0.016575,
+   "passed": true,
+   "wall_s": 1.3864
+  },
+  "H speed=96 base=0 step=5mA unit=1": {
+   "ok": true,
+   "live": true,
+   "mean_change_a": 0.0051465,
+   "asked_a": 0.005,
+   "change_error": 0.029305,
+   "ci95_a": 0.0010704,
+   "signs": 30,
+   "absolute_error_a": -0.013812,
+   "passed": true,
+   "wall_s": 1.6486
+  },
+  "H speed=96 base=0 step=50mA unit=0": {
+   "ok": true,
+   "live": true,
+   "mean_change_a": 0.050017,
+   "asked_a": 0.05,
+   "change_error": 0.00034445,
+   "ci95_a": 0.00031605,
+   "signs": 30,
+   "absolute_error_a": 0.016509,
+   "passed": true,
+   "wall_s": 1.3689
+  },
+  "H speed=96 base=0 step=50mA unit=1": {
+   "ok": true,
+   "live": true,
+   "mean_change_a": 0.050318,
+   "asked_a": 0.05,
+   "change_error": 0.006368,
+   "ci95_a": 0.0011114,
+   "signs": 30,
+   "absolute_error_a": -0.013882,
+   "passed": true,
+   "wall_s": 1.6446
+  },
+  "H speed=96 base=6 step=5mA unit=0": {
+   "ok": true,
+   "live": true,
+   "mean_change_a": 0.0049033,
+   "asked_a": 0.005,
+   "change_error": -0.019347,
+   "ci95_a": 0.00035669,
+   "signs": 30,
+   "absolute_error_a": -0.024466,
+   "passed": true,
+   "wall_s": 1.3429
+  },
+  "H speed=96 base=6 step=5mA unit=1": {
+   "ok": true,
+   "live": true,
+   "mean_change_a": 0.0052405,
+   "asked_a": 0.005,
+   "change_error": 0.048091,
+   "ci95_a": 0.001315,
+   "signs": 28,
+   "absolute_error_a": -0.041996,
+   "passed": false,
+   "wall_s": 1.682
+  },
+  "H speed=96 base=6 step=50mA unit=0": {
+   "ok": true,
+   "live": true,
+   "mean_change_a": 0.049951,
+   "asked_a": 0.05,
+   "change_error": -0.00098423,
+   "ci95_a": 0.00039476,
+   "signs": 30,
+   "absolute_error_a": -0.0245,
+   "passed": true,
+   "wall_s": 1.356
+  },
+  "H speed=96 base=6 step=50mA unit=1": {
+   "ok": true,
+   "live": true,
+   "mean_change_a": 0.050235,
+   "asked_a": 0.05,
+   "change_error": 0.0047016,
+   "ci95_a": 0.0013824,
+   "signs": 30,
+   "absolute_error_a": -0.042052,
+   "passed": true,
+   "wall_s": 1.6876
+  }
+ },
+ "steps_fast": {
+  "P speed=0 base=0 step=5mA unit=0 bw=440 dead=223ns": {
+   "ok": true,
+   "live": true,
+   "mean_change_a": 0.0034228,
+   "asked_a": 0.005,
+   "change_error": -0.31544,
+   "ci95_a": 0.0025734,
+   "signs": 16,
+   "absolute_error_a": 0.0031523,
+   "passed": false,
+   "wall_s": 1.3733
+  },
+  "P speed=0 base=0 step=5mA unit=1 bw=440 dead=223ns": {
+   "ok": true,
+   "live": true,
+   "mean_change_a": 0.0041729,
+   "asked_a": 0.005,
+   "change_error": -0.16543,
+   "ci95_a": 0.00029809,
+   "signs": 30,
+   "absolute_error_a": -0.00014227,
+   "passed": true,
+   "wall_s": 1.9523
+  },
+  "P speed=0 base=0 step=5mA unit=2 bw=440 dead=223ns": {
+   "ok": true,
+   "live": true,
+   "mean_change_a": 0.0042487,
+   "asked_a": 0.005,
+   "change_error": -0.15026,
+   "ci95_a": 0.00036604,
+   "signs": 30,
+   "absolute_error_a": -4.1886e-05,
+   "passed": true,
+   "wall_s": 1.9289
+  },
+  "P speed=0 base=0 step=5mA unit=3 bw=440 dead=223ns": {
+   "ok": true,
+   "live": true,
+   "mean_change_a": 0.0041134,
+   "asked_a": 0.005,
+   "change_error": -0.17732,
+   "ci95_a": 0.00031338,
+   "signs": 30,
+   "absolute_error_a": 0.0001694,
+   "passed": true,
+   "wall_s": 1.9666
+  },
+  "P speed=0 base=0 step=5mA unit=4 bw=440 dead=223ns": {
+   "ok": true,
+   "live": true,
+   "mean_change_a": 0.0041478,
+   "asked_a": 0.005,
+   "change_error": -0.17044,
+   "ci95_a": 0.00028752,
+   "signs": 30,
+   "absolute_error_a": -4.9008e-05,
+   "passed": true,
+   "wall_s": 1.9687
+  },
+  "P speed=0 base=0 step=5mA unit=5 bw=440 dead=223ns": {
+   "ok": true,
+   "live": true,
+   "mean_change_a": 0.0039711,
+   "asked_a": 0.005,
+   "change_error": -0.20578,
+   "ci95_a": 0.00038602,
+   "signs": 30,
+   "absolute_error_a": -1.2677e-05,
+   "passed": false,
+   "wall_s": 1.9524
+  },
+  "P speed=0 base=0 step=5mA unit=6 bw=440 dead=223ns": {
+   "ok": true,
+   "live": true,
+   "mean_change_a": 0.0044461,
+   "asked_a": 0.005,
+   "change_error": -0.11077,
+   "ci95_a": 0.00033368,
+   "signs": 30,
+   "absolute_error_a": -0.00020853,
+   "passed": true,
+   "wall_s": 1.7563
+  },
+  "P speed=0 base=0 step=5mA unit=1 bw=440 dead=119ns": {
+   "ok": true,
+   "live": true,
+   "mean_change_a": 0.0046587,
+   "asked_a": 0.005,
+   "change_error": -0.068262,
+   "ci95_a": 0.00020055,
+   "signs": 30,
+   "absolute_error_a": -0.00019174,
+   "passed": true,
+   "wall_s": 1.9298
+  },
+  "P speed=0 base=0 step=5mA unit=2 bw=440 dead=119ns": {
+   "ok": true,
+   "live": true,
+   "mean_change_a": 0.0047583,
+   "asked_a": 0.005,
+   "change_error": -0.04834,
+   "ci95_a": 0.00033026,
+   "signs": 30,
+   "absolute_error_a": -1.8637e-05,
+   "passed": true,
+   "wall_s": 1.9003
+  },
+  "P speed=20 base=0 step=5mA unit=0 bw=440 dead=223ns": {
+   "ok": true,
+   "live": true,
+   "mean_change_a": 0.0055309,
+   "asked_a": 0.005,
+   "change_error": 0.10618,
+   "ci95_a": 0.0008457,
+   "signs": 30,
+   "absolute_error_a": -0.00020562,
+   "passed": true,
+   "wall_s": 2.1133
+  },
+  "P speed=20 base=0 step=5mA unit=1 bw=440 dead=223ns": {
+   "ok": true,
+   "live": true,
+   "mean_change_a": 0.0037135,
+   "asked_a": 0.005,
+   "change_error": -0.2573,
+   "ci95_a": 0.00040808,
+   "signs": 30,
+   "absolute_error_a": -0.00036747,
+   "passed": false,
+   "wall_s": 2.7466
+  },
+  "P speed=20 base=0 step=5mA unit=2 bw=440 dead=223ns": {
+   "ok": true,
+   "live": true,
+   "mean_change_a": 0.0036122,
+   "asked_a": 0.005,
+   "change_error": -0.27757,
+   "ci95_a": 0.00043383,
+   "signs": 30,
+   "absolute_error_a": -0.00038028,
+   "passed": false,
+   "wall_s": 2.7751
+  },
+  "P speed=20 base=0 step=5mA unit=3 bw=440 dead=223ns": {
+   "ok": true,
+   "live": true,
+   "mean_change_a": 0.0039246,
+   "asked_a": 0.005,
+   "change_error": -0.21507,
+   "ci95_a": 0.00043818,
+   "signs": 30,
+   "absolute_error_a": -0.00028383,
+   "passed": false,
+   "wall_s": 2.7953
+  },
+  "P speed=20 base=0 step=5mA unit=4 bw=440 dead=223ns": {
+   "ok": true,
+   "live": true,
+   "mean_change_a": 0.0038023,
+   "asked_a": 0.005,
+   "change_error": -0.23954,
+   "ci95_a": 0.00036299,
+   "signs": 30,
+   "absolute_error_a": -0.00022117,
+   "passed": false,
+   "wall_s": 2.7833
+  },
+  "P speed=20 base=0 step=5mA unit=5 bw=440 dead=223ns": {
+   "ok": true,
+   "live": true,
+   "mean_change_a": 0.0036223,
+   "asked_a": 0.005,
+   "change_error": -0.27553,
+   "ci95_a": 0.00048315,
+   "signs": 30,
+   "absolute_error_a": -0.00038064,
+   "passed": false,
+   "wall_s": 2.8338
+  },
+  "P speed=20 base=0 step=5mA unit=6 bw=440 dead=223ns": {
+   "ok": true,
+   "live": true,
+   "mean_change_a": 0.0040172,
+   "asked_a": 0.005,
+   "change_error": -0.19657,
+   "ci95_a": 0.00041732,
+   "signs": 30,
+   "absolute_error_a": -0.00027638,
+   "passed": true,
+   "wall_s": 2.7893
+  },
+  "P speed=20 base=0 step=5mA unit=1 bw=440 dead=119ns": {
+   "ok": true,
+   "live": true,
+   "mean_change_a": 0.0046182,
+   "asked_a": 0.005,
+   "change_error": -0.076353,
+   "ci95_a": 0.00024541,
+   "signs": 30,
+   "absolute_error_a": -0.00016564,
+   "passed": true,
+   "wall_s": 2.2607
+  },
+  "P speed=20 base=0 step=5mA unit=2 bw=440 dead=119ns": {
+   "ok": true,
+   "live": true,
+   "mean_change_a": 0.004449,
+   "asked_a": 0.005,
+   "change_error": -0.1102,
+   "ci95_a": 0.00026533,
+   "signs": 30,
+   "absolute_error_a": -0.0001341,
+   "passed": true,
+   "wall_s": 2.2823
+  },
+  "H speed=0 base=0 step=50mA unit=0 bw=440 dead=223ns": {
+   "ok": true,
+   "live": true,
+   "mean_change_a": 0.027071,
+   "asked_a": 0.05,
+   "change_error": -0.45859,
+   "ci95_a": 0.0050519,
+   "signs": 25,
+   "absolute_error_a": -0.00035547,
+   "passed": false,
+   "wall_s": 1.2741
+  },
+  "H speed=0 base=0 step=50mA unit=1 bw=440 dead=223ns": {
+   "ok": true,
+   "live": true,
+   "mean_change_a": 0.036179,
+   "asked_a": 0.05,
+   "change_error": -0.27643,
+   "ci95_a": 0.0054647,
+   "signs": 30,
+   "absolute_error_a": 0.0014354,
+   "passed": false,
+   "wall_s": 2.6388
+  },
+  "H speed=0 base=0 step=50mA unit=2 bw=440 dead=223ns": {
+   "ok": true,
+   "live": true,
+   "mean_change_a": 0.036749,
+   "asked_a": 0.05,
+   "change_error": -0.26501,
+   "ci95_a": 0.0061723,
+   "signs": 30,
+   "absolute_error_a": 0.00051054,
+   "passed": false,
+   "wall_s": 2.2354
+  },
+  "H speed=0 base=0 step=50mA unit=3 bw=440 dead=223ns": {
+   "ok": true,
+   "live": true,
+   "mean_change_a": 0.033759,
+   "asked_a": 0.05,
+   "change_error": -0.32481,
+   "ci95_a": 0.0069152,
+   "signs": 30,
+   "absolute_error_a": 0.0018562,
+   "passed": false,
+   "wall_s": 2.2906
+  },
+  "H speed=0 base=0 step=50mA unit=4 bw=440 dead=223ns": {
+   "ok": true,
+   "live": true,
+   "mean_change_a": 0.037215,
+   "asked_a": 0.05,
+   "change_error": -0.25569,
+   "ci95_a": 0.005915,
+   "signs": 30,
+   "absolute_error_a": 0.00011514,
+   "passed": false,
+   "wall_s": 2.144
+  },
+  "H speed=0 base=0 step=50mA unit=5 bw=440 dead=223ns": {
+   "ok": true,
+   "live": true,
+   "mean_change_a": 0.034206,
+   "asked_a": 0.05,
+   "change_error": -0.31589,
+   "ci95_a": 0.0068893,
+   "signs": 30,
+   "absolute_error_a": -0.00030621,
+   "passed": false,
+   "wall_s": 2.4041
+  },
+  "H speed=0 base=0 step=50mA unit=6 bw=440 dead=223ns": {
+   "ok": true,
+   "live": true,
+   "mean_change_a": 0.037269,
+   "asked_a": 0.05,
+   "change_error": -0.25462,
+   "ci95_a": 0.0060007,
+   "signs": 30,
+   "absolute_error_a": -0.00046789,
+   "passed": false,
+   "wall_s": 2.0691
+  },
+  "H speed=0 base=0 step=50mA unit=1 bw=440 dead=119ns": {
+   "ok": true,
+   "live": true,
+   "mean_change_a": 0.043627,
+   "asked_a": 0.05,
+   "change_error": -0.12745,
+   "ci95_a": 0.0023255,
+   "signs": 30,
+   "absolute_error_a": 0.0015733,
+   "passed": true,
+   "wall_s": 2.6346
+  },
+  "H speed=0 base=0 step=50mA unit=2 bw=440 dead=119ns": {
+   "ok": true,
+   "live": true,
+   "mean_change_a": 0.044694,
+   "asked_a": 0.05,
+   "change_error": -0.10612,
+   "ci95_a": 0.0030602,
+   "signs": 30,
+   "absolute_error_a": 0.00021431,
+   "passed": true,
+   "wall_s": 2.1866
+  },
+  "H speed=96 base=0 step=50mA unit=0 bw=440 dead=223ns": {
+   "ok": true,
+   "live": true,
+   "mean_change_a": 0.050137,
+   "asked_a": 0.05,
+   "change_error": 0.0027339,
+   "ci95_a": 0.00026045,
+   "signs": 30,
+   "absolute_error_a": 0.016494,
+   "passed": true,
+   "wall_s": 1.3604
+  },
+  "H speed=96 base=0 step=50mA unit=1 bw=440 dead=223ns": {
+   "ok": true,
+   "live": true,
+   "mean_change_a": 0.049686,
+   "asked_a": 0.05,
+   "change_error": -0.0062713,
+   "ci95_a": 0.00068926,
+   "signs": 30,
+   "absolute_error_a": -0.013702,
+   "passed": true,
+   "wall_s": 1.654
+  },
+  "H speed=96 base=0 step=50mA unit=2 bw=440 dead=223ns": {
+   "ok": true,
+   "live": true,
+   "mean_change_a": 0.049877,
+   "asked_a": 0.05,
+   "change_error": -0.0024534,
+   "ci95_a": 0.00074478,
+   "signs": 30,
+   "absolute_error_a": -0.014167,
+   "passed": true,
+   "wall_s": 1.6434
+  },
+  "H speed=96 base=0 step=50mA unit=3 bw=440 dead=223ns": {
+   "ok": true,
+   "live": true,
+   "mean_change_a": 0.049998,
+   "asked_a": 0.05,
+   "change_error": -3.8527e-05,
+   "ci95_a": 0.00090255,
+   "signs": 30,
+   "absolute_error_a": -0.014071,
+   "passed": true,
+   "wall_s": 1.6359
+  },
+  "H speed=96 base=0 step=50mA unit=4 bw=440 dead=223ns": {
+   "ok": true,
+   "live": true,
+   "mean_change_a": 0.049699,
+   "asked_a": 0.05,
+   "change_error": -0.0060144,
+   "ci95_a": 0.00078662,
+   "signs": 30,
+   "absolute_error_a": -0.018013,
+   "passed": true,
+   "wall_s": 1.6472
+  },
+  "H speed=96 base=0 step=50mA unit=5 bw=440 dead=223ns": {
+   "ok": true,
+   "live": true,
+   "mean_change_a": 0.050108,
+   "asked_a": 0.05,
+   "change_error": 0.0021512,
+   "ci95_a": 0.00069494,
+   "signs": 30,
+   "absolute_error_a": -0.01353,
+   "passed": true,
+   "wall_s": 1.6456
+  },
+  "H speed=96 base=0 step=50mA unit=6 bw=440 dead=223ns": {
+   "ok": true,
+   "live": true,
+   "mean_change_a": 0.050985,
+   "asked_a": 0.05,
+   "change_error": 0.019707,
+   "ci95_a": 0.00073731,
+   "signs": 30,
+   "absolute_error_a": -0.014627,
+   "passed": true,
+   "wall_s": 1.6421
+  },
+  "H speed=96 base=0 step=50mA unit=1 bw=440 dead=119ns": {
+   "ok": true,
+   "live": true,
+   "mean_change_a": 0.049608,
+   "asked_a": 0.05,
+   "change_error": -0.0078494,
+   "ci95_a": 0.00068331,
+   "signs": 30,
+   "absolute_error_a": -0.014354,
+   "passed": true,
+   "wall_s": 1.8022
+  },
+  "H speed=96 base=0 step=50mA unit=2 bw=440 dead=119ns": {
+   "ok": true,
+   "live": true,
+   "mean_change_a": 0.049852,
+   "asked_a": 0.05,
+   "change_error": -0.0029525,
+   "ci95_a": 0.00062189,
+   "signs": 30,
+   "absolute_error_a": -0.014769,
+   "passed": true,
+   "wall_s": 1.7425
+  }
+ },
+ "wait": {
+  "P dead=223ns bw=default": {
+   "request_a": 0.005,
+   "half_current_after_s": 0.083875,
+   "hand_s": 0.093863,
+   "error_after_1s_a": -0.00021227
+  },
+  "P dead=223ns bw=440": {
+   "request_a": 0.005,
+   "half_current_after_s": 0.031,
+   "hand_s": 0.033952,
+   "error_after_1s_a": -0.00056808
+  },
+  "P dead=500ns bw=default": {
+   "request_a": 0.005,
+   "half_current_after_s": 0.21212,
+   "hand_s": 0.21041,
+   "error_after_1s_a": -0.00040011
+  },
+  "P dead=500ns bw=440": {
+   "request_a": 0.005,
+   "half_current_after_s": 0.060125,
+   "hand_s": 0.076109,
+   "error_after_1s_a": -0.00067277
+  },
+  "H dead=223ns bw=default": {
+   "request_a": 0.05,
+   "half_current_after_s": 0.14862,
+   "hand_s": 0.13626,
+   "error_after_1s_a": -0.007462
+  },
+  "H dead=223ns bw=440": {
+   "request_a": 0.05,
+   "half_current_after_s": 0.050625,
+   "hand_s": 0.049288,
+   "error_after_1s_a": -0.0076882
+  },
+  "H dead=500ns bw=default": {
+   "request_a": 0.05,
+   "half_current_after_s": 0.33237,
+   "hand_s": 0.30545,
+   "error_after_1s_a": -0.0086141
+  },
+  "H dead=500ns bw=440": {
+   "request_a": 0.05,
+   "half_current_after_s": 0.10912,
+   "hand_s": 0.11049,
+   "error_after_1s_a": -0.0082023
+  }
+ }
+}

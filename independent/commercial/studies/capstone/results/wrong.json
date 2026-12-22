@@ -1,0 +1,20 @@
+{
+"label": "our simulation; vendor control code executed in moteus rows, project code in Revision E rows",
+"rows": [
+{
+"unit": "conf0",
+"trip": "",
+"from_intended_mm": 502.46036552507553
+},
+{
+"unit": "conf1",
+"trip": "",
+"from_intended_mm": 503.55479008061053
+},
+{
+"unit": "conf2",
+"trip": "",
+"from_intended_mm": 503.56042284598544
+}
+]
+}

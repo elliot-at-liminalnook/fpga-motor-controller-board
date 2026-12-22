@@ -1,0 +1,295 @@
+{
+ "pin": "b4a964611aa18faf94900b588df1fafdd03a2535",
+ "note": "friction = extra motor torque needed to move the load up; the same amount helps on the way down",
+ "joints": {
+  "finger": {
+   "load_nm": 0.14,
+   "ideal_nm_per_a": 0.2,
+   "current_limit_a": 0.002,
+   "current_error_nm": 0.0004,
+   "current_error_pct_of_load": 0.285714,
+   "current_error_delivered_nm": 0.00028,
+   "current_error_delivered_pct_of_load": 0.2,
+   "mA_as_pct_of_load": {
+    "2": {
+     "calculated": 0.285714,
+     "delivered": 0.2
+    },
+    "20": {
+     "calculated": 2.85714,
+     "delivered": 2.0
+    },
+    "200": {
+     "calculated": 28.5714,
+     "delivered": 20.0
+    }
+   },
+   "relative_half_pct_nm": 0.0007,
+   "transmissions": {
+    "project assumption, efficiency 0.7": {
+     "friction_nm": 0.06,
+     "pct_of_load": 42.8571,
+     "equiv_ma_on_this_joint": 300.0,
+     "times_current_limit": 150.0,
+     "label": "estimate (project)"
+    },
+    "tendon over two small bearing pulleys": {
+     "friction_nm": 0.0046753,
+     "pct_of_load": 3.3395,
+     "equiv_ma_on_this_joint": 23.3765,
+     "times_current_limit": 11.6883,
+     "label": "estimate from published measurement (Raven)"
+    },
+    "tendon finger, first joint (PACT)": {
+     "friction_nm": 0.0227907,
+     "pct_of_load": 16.2791,
+     "equiv_ma_on_this_joint": 113.953,
+     "times_current_limit": 56.9767,
+     "label": "published measurement at one pose, applied to our load"
+    },
+    "tendon finger, middle joint (PACT)": {
+     "friction_nm": 0.0442105,
+     "pct_of_load": 31.5789,
+     "equiv_ma_on_this_joint": 221.053,
+     "times_current_limit": 110.526,
+     "label": "published measurement at one pose, applied to our load"
+    },
+    "tendon finger, last joint (PACT)": {
+     "friction_nm": 0.0658824,
+     "pct_of_load": 47.0588,
+     "equiv_ma_on_this_joint": 329.412,
+     "times_current_limit": 164.706,
+     "label": "published measurement at one pose, applied to our load"
+    },
+    "spur servo XL320, half holding band": {
+     "friction_nm": 0.0884981,
+     "pct_of_load": 63.2129,
+     "equiv_ma_on_this_joint": 442.49,
+     "times_current_limit": 221.245,
+     "label": "vendor code executed"
+    },
+    "spur servo XL330, half holding band": {
+     "friction_nm": 0.0838598,
+     "pct_of_load": 59.8999,
+     "equiv_ma_on_this_joint": 419.299,
+     "times_current_limit": 209.65,
+     "label": "vendor code executed"
+    }
+   }
+  },
+  "arm": {
+   "load_nm": 1.6,
+   "ideal_nm_per_a": 0.4,
+   "current_limit_a": 0.02,
+   "current_error_nm": 0.008,
+   "current_error_pct_of_load": 0.5,
+   "current_error_delivered_nm": 0.0064,
+   "current_error_delivered_pct_of_load": 0.4,
+   "mA_as_pct_of_load": {
+    "2": {
+     "calculated": 0.05,
+     "delivered": 0.04
+    },
+    "20": {
+     "calculated": 0.5,
+     "delivered": 0.4
+    },
+    "200": {
+     "calculated": 5.0,
+     "delivered": 4.0
+    }
+   },
+   "relative_half_pct_nm": 0.008,
+   "transmissions": {
+    "project assumption, efficiency 0.8": {
+     "friction_nm": 0.4,
+     "pct_of_load": 25.0,
+     "equiv_ma_on_this_joint": 1000.0,
+     "times_current_limit": 50.0,
+     "label": "estimate (project)"
+    },
+    "planetary 9:1 (AK80-9)": {
+     "friction_nm": 0.560088,
+     "pct_of_load": 35.0055,
+     "equiv_ma_on_this_joint": 1400.22,
+     "times_current_limit": 70.011,
+     "label": "published measurement",
+     "left_after_identification_nm": 0.39,
+     "left_times_current_limit": 48.75
+    },
+    "spur servo XM540, mean error with the motor's own constant, over its test loads": {
+     "friction_nm": 0.826573,
+     "pct_of_load": 51.6608,
+     "equiv_ma_on_this_joint": 2066.43,
+     "times_current_limit": 103.322,
+     "label": "published measurement; analysis ours",
+     "left_after_identification_nm": 0.22937,
+     "left_times_current_limit": 28.6712
+    },
+    "spur servo XH540, mean error with the motor's own constant, over its test loads": {
+     "friction_nm": 0.474454,
+     "pct_of_load": 29.6534,
+     "equiv_ma_on_this_joint": 1186.13,
+     "times_current_limit": 59.3067,
+     "label": "published measurement; analysis ours",
+     "left_after_identification_nm": 0.157126,
+     "left_times_current_limit": 19.6407
+    }
+   }
+  },
+  "heavy": {
+   "load_nm": 8.64,
+   "ideal_nm_per_a": 0.64,
+   "current_limit_a": 0.02,
+   "current_error_nm": 0.0128,
+   "current_error_pct_of_load": 0.148148,
+   "current_error_delivered_nm": 0.01152,
+   "current_error_delivered_pct_of_load": 0.133333,
+   "mA_as_pct_of_load": {
+    "2": {
+     "calculated": 0.0148148,
+     "delivered": 0.0133333
+    },
+    "20": {
+     "calculated": 0.148148,
+     "delivered": 0.133333
+    },
+    "200": {
+     "calculated": 1.48148,
+     "delivered": 1.33333
+    }
+   },
+   "relative_half_pct_nm": 0.0432,
+   "transmissions": {
+    "project assumption, efficiency 0.9": {
+     "friction_nm": 0.96,
+     "pct_of_load": 11.1111,
+     "equiv_ma_on_this_joint": 1500.0,
+     "times_current_limit": 75.0,
+     "label": "estimate (project)"
+    },
+    "planetary 9:1 (AK80-9)": {
+     "friction_nm": 1.23939,
+     "pct_of_load": 14.3447,
+     "equiv_ma_on_this_joint": 1936.54,
+     "times_current_limit": 96.827,
+     "label": "published measurement",
+     "left_after_identification_nm": 0.39,
+     "left_times_current_limit": 30.4688
+    },
+    "capstan 6:1, synthetic rope": {
+     "friction_nm": 0.454737,
+     "pct_of_load": 5.26316,
+     "equiv_ma_on_this_joint": 710.526,
+     "times_current_limit": 35.5263,
+     "label": "published measurement, extrapolated below 16 N.m"
+    },
+    "cable pulley, single stage (Capler-Leg), whole torque error": {
+     "friction_nm": 0.03456,
+     "pct_of_load": 0.4,
+     "equiv_ma_on_this_joint": 54.0,
+     "times_current_limit": 2.7,
+     "label": "published measurement, steady state only"
+    },
+    "cycloidal 10:1, static back-drive": {
+     "friction_nm": 1.99,
+     "pct_of_load": 23.0324,
+     "equiv_ma_on_this_joint": 3109.38,
+     "times_current_limit": 155.469,
+     "label": "published measurement"
+    },
+    "harmonic 100:1, unloaded": {
+     "friction_nm": 4.24849,
+     "pct_of_load": 49.1723,
+     "equiv_ma_on_this_joint": 6638.27,
+     "times_current_limit": 331.913,
+     "label": "published measurement; analysis ours",
+     "left_after_identification_nm": 1.30604,
+     "left_times_current_limit": 102.035
+    }
+   }
+  }
+ },
+ "ten_times_worse_current_sensing_heavy_ak80_9": {
+  "now_nm": 0.39021,
+  "ten_times_nm": 0.410468,
+  "increase_pct": 5.19157,
+  "label": "estimate: independent errors added as root sum of squares",
+  "increase_pct_if_residual_is_read_as_rms": 18.6586
+ },
+ "leftover_friction_pct_of_load_below_which_current_adds_10pct": {
+  "finger": {
+   "2": {
+    "calculated": 0.62348,
+    "delivered": 0.436436
+   },
+   "20": {
+    "calculated": 6.2348,
+    "delivered": 4.36436
+   },
+   "200": {
+    "calculated": 62.348,
+    "delivered": 43.6436
+   }
+  },
+  "arm": {
+   "2": {
+    "calculated": 0.109109,
+    "delivered": 0.0872872
+   },
+   "20": {
+    "calculated": 1.09109,
+    "delivered": 0.872872
+   },
+   "200": {
+    "calculated": 10.9109,
+    "delivered": 8.72872
+   }
+  },
+  "heavy": {
+   "2": {
+    "calculated": 0.0323286,
+    "delivered": 0.0290957
+   },
+   "20": {
+    "calculated": 0.323286,
+    "delivered": 0.290957
+   },
+   "200": {
+    "calculated": 3.23286,
+    "delivered": 2.90957
+   }
+  }
+ },
+ "total_error_growth_2_to_20_mA_pct": {
+  "label": "estimate: independent errors added as root sum of squares",
+  "finger_projected_tendon_no_friction_fit": 31.1258,
+  "finger_pact_first_joint_no_friction_fit": 1.51288,
+  "finger_projected_tendon_after_typical_fit": 91.0198,
+  "finger_pact_first_joint_after_typical_fit": 5.5653,
+  "heavy_cable_stage": 6.56531
+ },
+ "friction_share_where_current_error_wins_pct": {
+  "finger": 0.285714,
+  "arm": 0.5,
+  "heavy": 0.148148
+ },
+ "servo_efficiency": {
+  "xm430": {
+   "lifting": 0.627805,
+   "lowering": 0.619927
+  },
+  "xm540": {
+   "lifting": 0.595088,
+   "lowering": 0.581713
+  },
+  "xh540": {
+   "lifting": 0.696803,
+   "lowering": 0.712385
+  }
+ },
+ "resonance_hz_if_stiffness_were": {
+  "1614": 47.6585,
+  "242.7": 18.4809
+ }
+}

@@ -1,0 +1,356 @@
+{
+ "label": "our hand calculation and our simulation",
+ "fuse_source": "Littelfuse 287 ATOF datasheet rev. 08/18/2022 p. 2 (I2t) and p. 3 (200%: 0.15 to 5 s for 3-40 A); sha256 c02ee0e2..., data/raw/faults",
+ "finger": {
+  "stuck_at_full_voltage": {
+   "ideal_a": 36.064619554858815,
+   "with_source_resistance_a": 32.096522127457405,
+   "output_nm": 6.4193044254914815,
+   "supply_a": 26.406583358732096,
+   "winding_w": 564.0272361414037,
+   "normal_peak_a": 5.0
+  },
+  "supply_limit": {
+   "needed_for_normal_work_a": 0.6536458333333334,
+   "stalled_current_at_that_limit_a": 5.3528467226822105,
+   "times_normal_peak": 1.0705693445364421,
+   "output_nm": 1.0705693445364421
+  },
+  "fuse_melt_s": {
+   "10 A": 0.16492003332689623,
+   "15 A": 0.48758966374908447,
+   "20 A": 0.7457253680868351,
+   "30 A": 2.151130869481255
+  },
+  "after_supply_cut": {
+   "stored_j": 0.028800000000000003,
+   "speed_from_rest_at_most_rad_s": 10.233634385069301,
+   "force_on_wall_at_most_n": 37.94733192202055,
+   "lift_at_most_deg": 82.50592249883856,
+   "line_emf_at_top_speed_v": 0.46188021535170065,
+   "drain_through_1.5_ohm_ms": 0.2237482315166575
+  },
+  "held_vector_travel_deg": 2.5714285714285716,
+  "one_low_switch_drag": {
+   "0.5 rad/s": {
+    "output_nm": 0.0,
+    "peak_a": 0.0,
+    "three_switches_nm": -0.03625962137256327
+   },
+   "2 rad/s": {
+    "output_nm": 0.0,
+    "peak_a": 0.0,
+    "three_switches_nm": -0.1305602689899241
+   }
+  },
+  "react_s": {
+   "2 deg, drive at its current limit": {
+    "up": 0.0012701691071140989,
+    "down": null
+   },
+   "2 deg, program wrong, full voltage while still commutating": {
+    "up": 0.00019545539366710624,
+    "down": null
+   },
+   "5 deg, drive at its current limit": {
+    "up": 0.0020083136960314663,
+    "down": null
+   },
+   "5 deg, program wrong, full voltage while still commutating": {
+    "up": 0.0003090421124764531,
+    "down": null
+   },
+   "15 deg, drive at its current limit": {
+    "up": 0.0034785013590629375,
+    "down": null
+   },
+   "15 deg, program wrong, full voltage while still commutating": {
+    "up": 0.0005352766404876323,
+    "down": null
+   }
+  },
+  "steering_runaway_s": {
+   "2 deg": {
+    "up": 0.00099609375,
+    "down": null
+   },
+   "5 deg": {
+    "up": 0.0012792968749999998,
+    "down": null
+   },
+   "15 deg": {
+    "up": 0.0017431640624999997,
+    "down": null
+   },
+   "5 deg, current at once": {
+    "up": 0.00030761718750000006,
+    "down": null
+   }
+  },
+  "contact": {
+   "coasting_impact_n": 7.416198487095663,
+   "push_at_current_limit_n": 13.999999999999998,
+   "push_stuck_full_n": 89.87026195688073,
+   "push_at_supply_limit_n": 14.987970823510187,
+   "quarter_period_ms": 4.6597349369246945
+  },
+  "refused_regeneration": {
+   "power_w": 0.0730593607305936,
+   "to_plus_8V_s": 0.30660000000000004,
+   "most_energy_j": 0.0011,
+   "bus_if_all_stored_v": 24.454038521274967
+  }
+ },
+ "arm": {
+  "stuck_at_full_voltage": {
+   "ideal_a": 197.453792062852,
+   "with_source_resistance_a": 161.10457282027699,
+   "output_nm": 64.4418291281108,
+   "supply_a": 132.54462009178988,
+   "winding_w": 3893.20250754059,
+   "normal_peak_a": 30.0
+  },
+  "supply_limit": {
+   "needed_for_normal_work_a": 5.416666666666668,
+   "stalled_current_at_that_limit_a": 36.0555127546399,
+   "times_normal_peak": 1.2018504251546633,
+   "output_nm": 14.42220510185596
+  },
+  "fuse_melt_s": {
+   "10 A": 0.006545964278399559,
+   "15 A": 0.019353285692659566,
+   "20 A": 0.02959914282406757,
+   "30 A": 0.08538214276173338
+  },
+  "after_supply_cut": {
+   "stored_j": 0.30456,
+   "speed_from_rest_at_most_rad_s": 3.371583071744567,
+   "force_on_wall_at_most_n": null,
+   "lift_at_most_deg": 4.839560309649819,
+   "line_emf_at_top_speed_v": 2.309401076758503,
+   "drain_through_1.5_ohm_ms": 1.3374695893445463
+  },
+  "held_vector_travel_deg": 3.2142857142857144,
+  "turned_off": {
+   "friction_nm": 0.4057,
+   "load_nm": 3.2,
+   "holds": false,
+   "accel_rad_s2": 51.81360024399101,
+   "drop_deg": {
+    "5 ms": 0.03710875769198372,
+    "10 ms": 0.14843503076793488,
+    "20 ms": 0.5937401230717395,
+    "50 ms": 3.7108757691983723,
+    "100 ms": 14.843503076793489
+   },
+   "total_drop_with_brake_deg": {
+    "10 ms": 0.24642396105641545,
+    "20 ms": 0.9856958442256618,
+    "40 ms": 3.9427833769026472,
+    "80 ms": 15.771133507610589
+   }
+  },
+  "windings_shorted": {
+   "sinks_at_output_rad_s": 2.436965611640291,
+   "most_torque_output_nm": 9.523809496513167
+  },
+  "one_low_switch_stuck_on": {
+   "sinks_at_output_rad_s": 7.9304770857617966,
+   "peak_a": 15.14403914154116
+  },
+  "one_low_switch_drag": {
+   "1.25 rad/s": {
+    "output_nm": 0.0,
+    "peak_a": 0.0,
+    "three_switches_nm": -1.326831857232892
+   },
+   "5 rad/s": {
+    "output_nm": -1.222868043350443,
+    "peak_a": 7.753123157744283,
+    "three_switches_nm": -4.945598417408506
+   }
+  },
+  "react_s": {
+   "2 deg, drive at its current limit": {
+    "up": 0.013111973303950124,
+    "down": 0.0018713837608214648
+   },
+   "2 deg, program wrong, full voltage while still commutating": {
+    "up": 0.0020595253989275225,
+    "down": 0.0004258651639614773
+   },
+   "5 deg, drive at its current limit": {
+    "up": 0.020731850129902828,
+    "down": 0.005995446941350987
+   },
+   "5 deg, program wrong, full voltage while still commutating": {
+    "up": 0.003256395579788937,
+    "down": 0.0013971789677579673
+   },
+   "15 deg, drive at its current limit": {
+    "up": 0.03590861775989512,
+    "down": 0.014853250733267927
+   },
+   "15 deg, program wrong, full voltage while still commutating": {
+    "up": 0.005640242593737151,
+    "down": 0.0035409932295930088
+   }
+  },
+  "steering_runaway_s": {
+   "2 deg": {
+    "up": 0.0029736328125,
+    "down": 0.0009912109375000001
+   },
+   "5 deg": {
+    "up": 0.004687500000000001,
+    "down": 0.0021484375
+   },
+   "15 deg": {
+    "up": 0.0087548828125,
+    "down": 0.0044189453125
+   },
+   "5 deg, current at once": {
+    "up": 0.0037890625,
+    "down": 0.0013916015624999998
+   }
+  },
+  "stop_while_lowering": {
+   "speed_rad_s": 4.375,
+   "travel_deg": 16.294918072897275,
+   "top_speed_rad_s": 5.41127200487982,
+   "brake_at_once_deg": 6.986273624096703,
+   "double_brake_deg": 9.61844264547946
+  },
+  "refused_regeneration": {
+   "power_w": 6.666666666666666,
+   "to_plus_8V_s": 0.022560000000000004,
+   "most_energy_j": 0.6698,
+   "bus_if_all_stored_v": 64.39109228734551
+  }
+ },
+ "heavy": {
+  "stuck_at_full_voltage": {
+   "ideal_a": 523.5517213787742,
+   "with_source_resistance_a": 400.3697717256757,
+   "output_nm": 256.23665390443244,
+   "supply_a": 329.39387356072126,
+   "winding_w": 10579.5329713702,
+   "normal_peak_a": 60.0
+  },
+  "supply_limit": {
+   "needed_for_normal_work_a": 16.628571428571426,
+   "stalled_current_at_that_limit_a": 102.86796479865916,
+   "times_normal_peak": 1.7144660799776525,
+   "output_nm": 65.83549747114186
+  },
+  "fuse_melt_s": {
+   "20 A": 0.00479261241921026,
+   "30 A": 0.013824843516952673
+  },
+  "after_supply_cut": {
+   "stored_j": 1.0584,
+   "speed_from_rest_at_most_rad_s": 3.101905572679185,
+   "force_on_wall_at_most_n": null,
+   "lift_at_most_deg": 3.4288636037389715,
+   "line_emf_at_top_speed_v": 8.868100134752652,
+   "drain_through_1.5_ohm_ms": 3.6922871964836514
+  },
+  "held_vector_travel_deg": 3.2142857142857144,
+  "turned_off": {
+   "friction_nm": 0.4057,
+   "load_nm": 17.28,
+   "holds": false,
+   "accel_rad_s2": 76.03433515072321,
+   "drop_deg": {
+    "5 ms": 0.05445558127774553,
+    "10 ms": 0.21782232511098212,
+    "20 ms": 0.8712893004439285,
+    "50 ms": 5.445558127774553,
+    "100 ms": 21.78223251109821
+   },
+   "total_drop_with_brake_deg": {
+    "10 ms": 0.39194479879528443,
+    "20 ms": 1.5677791951811377,
+    "40 ms": 6.271116780724551,
+    "80 ms": 25.084467122898204
+   }
+  },
+  "windings_shorted": {
+   "sinks_at_output_rad_s": 2.4869543613590337,
+   "most_torque_output_nm": 152.38095237071587
+  },
+  "one_low_switch_stuck_on": {
+   "sinks_at_output_rad_s": 7.507240043647038,
+   "peak_a": 57.94196906319415
+  },
+  "one_low_switch_drag": {
+   "3 rad/s": {
+    "output_nm": -4.422490589727619,
+    "peak_a": 16.917613655846978,
+    "three_switches_nm": -18.548955277520303
+   },
+   "12 rad/s": {
+    "output_nm": -26.316719602241527,
+    "peak_a": 101.70940008638863,
+    "three_switches_nm": -70.27627861150445
+   }
+  },
+  "react_s": {
+   "2 deg, drive at its current limit": {
+    "up": 0.021454870406484226,
+    "down": 0.0008587693456260041
+   },
+   "2 deg, program wrong, full voltage while still commutating": {
+    "up": 0.0023424918993920907,
+    "down": 0.0001798790836915823
+   },
+   "5 deg, drive at its current limit": {
+    "up": 0.03392312869411637,
+    "down": 0.005594691725877095
+   },
+   "5 deg, program wrong, full voltage while still commutating": {
+    "up": 0.0037038049012865014,
+    "down": 0.001211779386836035
+   },
+   "15 deg, drive at its current limit": {
+    "up": 0.05875658244990722,
+    "down": 0.01579025000989013
+   },
+   "15 deg, program wrong, full voltage while still commutating": {
+    "up": 0.006415178270350851,
+    "down": 0.003535222646671758
+   }
+  },
+  "steering_runaway_s": {
+   "2 deg": {
+    "up": 0.0027392578124999997,
+    "down": 0.00037109375
+   },
+   "5 deg": {
+    "up": 0.0046533203125000006,
+    "down": 0.0014794921875000001
+   },
+   "15 deg": {
+    "up": 0.009252929687500001,
+    "down": 0.0039013671875
+   },
+   "5 deg, current at once": {
+    "up": 0.0042236328125,
+    "down": 0.0011962890625
+   }
+  },
+  "stop_while_lowering": {
+   "speed_rad_s": 6.25,
+   "travel_deg": 26.219970905658162,
+   "top_speed_rad_s": 7.770686703014464,
+   "brake_at_once_deg": 11.765092809094828,
+   "double_brake_deg": 14.513722934535059
+  },
+  "refused_regeneration": {
+   "power_w": 223.4181818181818,
+   "to_plus_8V_s": 0.0019765625,
+   "most_energy_j": 15.84,
+   "bus_if_all_stored_v": 167.82133356638542
+  }
+ }
+}

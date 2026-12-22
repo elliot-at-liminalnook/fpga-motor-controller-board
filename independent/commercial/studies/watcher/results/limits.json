@@ -1,0 +1,54 @@
+{
+"label": "our simulation; vendor control code executed in moteus rows, project code in Revision E rows",
+"chosen": {
+"arm": {
+"track": [
+0.08,
+0.1,
+0.12
+],
+"fast": [
+1.2,
+2.0,
+2.5
+],
+"over": [
+9.0,
+11.0,
+11.0
+],
+"cross": [
+0.017,
+0.018,
+0.021
+],
+"amps": 30.0,
+"silent_n": {
+"250": 3,
+"500": 4,
+"1000": 6
+}
+},
+"heavy": {
+"track": [
+0.1
+],
+"fast": [
+1.5
+],
+"over": [
+10.0
+],
+"cross": [
+0.02
+],
+"amps": 22.0,
+"silent_n": {
+"250": 3,
+"500": 4,
+"1000": 6
+}
+}
+},
+"note": "our choice from results/dev.json"
+}

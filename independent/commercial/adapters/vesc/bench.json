@@ -1,0 +1,1438 @@
+{
+ "default": {
+  "screens": [
+   {
+    "board": "vesc",
+    "motor": "P",
+    "setup": "default",
+    "current": [
+     {
+      "iq": 0.005,
+      "speed": 0,
+      "err_ma": [
+       -5.0,
+       -5.0,
+       -5.0
+      ],
+      "band_ma": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "mean_pass": 0,
+      "band_pass": 0,
+      "of": 3
+     },
+     {
+      "iq": 0.05,
+      "speed": 0,
+      "err_ma": [
+       1.36,
+       -3.89,
+       1.74
+      ],
+      "band_ma": [
+       4.01,
+       5.39,
+       6.02
+      ],
+      "mean_pass": 2,
+      "band_pass": 0,
+      "of": 3
+     },
+     {
+      "iq": 0.5,
+      "speed": 0,
+      "err_ma": [
+       1.24,
+       0.17,
+       0.9
+      ],
+      "band_ma": [
+       4.22,
+       5.13,
+       6.12
+      ],
+      "mean_pass": 3,
+      "band_pass": 0,
+      "of": 3
+     },
+     {
+      "iq": 0.5,
+      "speed": 20,
+      "err_ma": [
+       -0.86,
+       0.5,
+       1.42
+      ],
+      "band_ma": [
+       3.28,
+       5.77,
+       6.27
+      ],
+      "mean_pass": 3,
+      "band_pass": 0,
+      "of": 3
+     }
+    ],
+    "inc": [
+     {
+      "base": 0.0,
+      "asked_ma": 5.0,
+      "got_ma": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "signs": [
+       0,
+       0,
+       0
+      ],
+      "passed": 0,
+      "of": 3
+     },
+     {
+      "base": 0.5,
+      "asked_ma": 5.0,
+      "got_ma": [
+       5.14,
+       4.89,
+       4.96
+      ],
+      "signs": [
+       30,
+       30,
+       30
+      ],
+      "passed": 3,
+      "of": 3
+     }
+    ]
+   },
+   {
+    "board": "edu",
+    "motor": "P",
+    "setup": "default",
+    "current": [
+     {
+      "iq": 0.005,
+      "speed": 0,
+      "err_ma": [
+       -5.0,
+       -5.0,
+       -5.0
+      ],
+      "band_ma": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "mean_pass": 0,
+      "band_pass": 0,
+      "of": 3
+     },
+     {
+      "iq": 0.05,
+      "speed": 0,
+      "err_ma": [
+       0.52,
+       -1.26,
+       0.59
+      ],
+      "band_ma": [
+       1.72,
+       1.72,
+       2.18
+      ],
+      "mean_pass": 3,
+      "band_pass": 0,
+      "of": 3
+     },
+     {
+      "iq": 0.5,
+      "speed": 0,
+      "err_ma": [
+       1.39,
+       0.23,
+       0.77
+      ],
+      "band_ma": [
+       1.73,
+       1.64,
+       2.61
+      ],
+      "mean_pass": 3,
+      "band_pass": 0,
+      "of": 3
+     },
+     {
+      "iq": 0.5,
+      "speed": 20,
+      "err_ma": [
+       0.08,
+       -0.04,
+       1.09
+      ],
+      "band_ma": [
+       1.5,
+       2.62,
+       2.61
+      ],
+      "mean_pass": 3,
+      "band_pass": 0,
+      "of": 3
+     }
+    ],
+    "inc": [
+     {
+      "base": 0.0,
+      "asked_ma": 5.0,
+      "got_ma": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "signs": [
+       0,
+       0,
+       0
+      ],
+      "passed": 0,
+      "of": 3
+     },
+     {
+      "base": 0.5,
+      "asked_ma": 5.0,
+      "got_ma": [
+       5.09,
+       4.9,
+       4.87
+      ],
+      "signs": [
+       30,
+       30,
+       30
+      ],
+      "passed": 3,
+      "of": 3
+     }
+    ]
+   },
+   {
+    "board": "vesc",
+    "motor": "H",
+    "setup": "default",
+    "current": [
+     {
+      "iq": 0.5,
+      "speed": 0,
+      "err_ma": [
+       3.34,
+       1.51,
+       5.54
+      ],
+      "band_ma": [
+       4.02,
+       5.08,
+       6.29
+      ],
+      "mean_pass": 3,
+      "band_pass": 3,
+      "of": 3
+     },
+     {
+      "iq": 2,
+      "speed": 0,
+      "err_ma": [
+       6.84,
+       5.07,
+       5.05
+      ],
+      "band_ma": [
+       3.87,
+       3.94,
+       6.4
+      ],
+      "mean_pass": 3,
+      "band_pass": 3,
+      "of": 3
+     },
+     {
+      "iq": 10,
+      "speed": 0,
+      "err_ma": [
+       12.3,
+       32.1,
+       -5.8
+      ],
+      "band_ma": [
+       4.0,
+       5.88,
+       5.67
+      ],
+      "mean_pass": 3,
+      "band_pass": 3,
+      "of": 3
+     },
+     {
+      "iq": 10,
+      "speed": 96,
+      "err_ma": [
+       -41.2,
+       -52.28,
+       -54.11
+      ],
+      "band_ma": [
+       6.05,
+       11.12,
+       9.92
+      ],
+      "mean_pass": 3,
+      "band_pass": 2,
+      "of": 3
+     },
+     {
+      "iq": 10,
+      "speed": 192,
+      "err_ma": [
+       -94.83,
+       -99.18,
+       -102.26
+      ],
+      "band_ma": [
+       10.83,
+       8.07,
+       15.71
+      ],
+      "mean_pass": 0,
+      "band_pass": 1,
+      "of": 3
+     }
+    ],
+    "inc": [
+     {
+      "base": 0.0,
+      "asked_ma": 50.0,
+      "got_ma": [
+       7.37,
+       8.18,
+       8.44
+      ],
+      "signs": [
+       9,
+       25,
+       21
+      ],
+      "passed": 0,
+      "of": 3
+     },
+     {
+      "base": 5.0,
+      "asked_ma": 50.0,
+      "got_ma": [
+       49.86,
+       49.86,
+       49.45
+      ],
+      "signs": [
+       30,
+       30,
+       30
+      ],
+      "passed": 3,
+      "of": 3
+     }
+    ]
+   }
+  ],
+  "bandwidth": {
+   "ok": true,
+   "why": null,
+   "bw_3db_hz": 160.16740962121833,
+   "bw_90deg_hz": 696.366568511133,
+   "peak_gain": 0.9380239883418185,
+   "crossover_hz": 161.15485413236453,
+   "phase_margin_deg": 87.65222106838884,
+   "motor": "H",
+   "setup": "default"
+  }
+ },
+ "1100 Hz": {
+  "screens": [
+   {
+    "board": "vesc",
+    "motor": "P",
+    "setup": "1100 Hz",
+    "current": [
+     {
+      "iq": 0.005,
+      "speed": 0,
+      "err_ma": [
+       -5.0,
+       -5.0,
+       -5.0
+      ],
+      "band_ma": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "mean_pass": 0,
+      "band_pass": 0,
+      "of": 3
+     },
+     {
+      "iq": 0.05,
+      "speed": 0,
+      "err_ma": [
+       1.18,
+       -2.71,
+       2.61
+      ],
+      "band_ma": [
+       4.5,
+       4.6,
+       5.7
+      ],
+      "mean_pass": 1,
+      "band_pass": 0,
+      "of": 3
+     },
+     {
+      "iq": 0.5,
+      "speed": 0,
+      "err_ma": [
+       2.89,
+       0.06,
+       1.93
+      ],
+      "band_ma": [
+       4.42,
+       4.29,
+       6.69
+      ],
+      "mean_pass": 3,
+      "band_pass": 0,
+      "of": 3
+     },
+     {
+      "iq": 0.5,
+      "speed": 20,
+      "err_ma": [
+       -1.15,
+       -0.81,
+       1.3
+      ],
+      "band_ma": [
+       4.06,
+       5.94,
+       6.4
+      ],
+      "mean_pass": 3,
+      "band_pass": 0,
+      "of": 3
+     }
+    ],
+    "inc": [
+     {
+      "base": 0.0,
+      "asked_ma": 5.0,
+      "got_ma": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "signs": [
+       0,
+       0,
+       0
+      ],
+      "passed": 0,
+      "of": 3
+     },
+     {
+      "base": 0.5,
+      "asked_ma": 5.0,
+      "got_ma": [
+       5.17,
+       4.67,
+       4.99
+      ],
+      "signs": [
+       30,
+       30,
+       30
+      ],
+      "passed": 3,
+      "of": 3
+     }
+    ]
+   },
+   {
+    "board": "edu",
+    "motor": "P",
+    "setup": "1100 Hz",
+    "current": [
+     {
+      "iq": 0.005,
+      "speed": 0,
+      "err_ma": [
+       -5.0,
+       -5.0,
+       -5.0
+      ],
+      "band_ma": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "mean_pass": 0,
+      "band_pass": 0,
+      "of": 3
+     },
+     {
+      "iq": 0.05,
+      "speed": 0,
+      "err_ma": [
+       0.51,
+       -0.92,
+       1.08
+      ],
+      "band_ma": [
+       2.03,
+       1.83,
+       2.45
+      ],
+      "mean_pass": 3,
+      "band_pass": 0,
+      "of": 3
+     },
+     {
+      "iq": 0.5,
+      "speed": 0,
+      "err_ma": [
+       1.46,
+       0.92,
+       0.56
+      ],
+      "band_ma": [
+       1.85,
+       1.87,
+       2.47
+      ],
+      "mean_pass": 3,
+      "band_pass": 0,
+      "of": 3
+     },
+     {
+      "iq": 0.5,
+      "speed": 20,
+      "err_ma": [
+       0.0,
+       0.34,
+       0.6
+      ],
+      "band_ma": [
+       1.67,
+       2.84,
+       2.44
+      ],
+      "mean_pass": 3,
+      "band_pass": 0,
+      "of": 3
+     }
+    ],
+    "inc": [
+     {
+      "base": 0.0,
+      "asked_ma": 5.0,
+      "got_ma": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "signs": [
+       0,
+       0,
+       0
+      ],
+      "passed": 0,
+      "of": 3
+     },
+     {
+      "base": 0.5,
+      "asked_ma": 5.0,
+      "got_ma": [
+       5.03,
+       4.98,
+       4.92
+      ],
+      "signs": [
+       30,
+       30,
+       30
+      ],
+      "passed": 3,
+      "of": 3
+     }
+    ]
+   },
+   {
+    "board": "vesc",
+    "motor": "H",
+    "setup": "1100 Hz",
+    "current": [
+     {
+      "iq": 0.5,
+      "speed": 0,
+      "err_ma": [
+       4.29,
+       0.56,
+       7.07
+      ],
+      "band_ma": [
+       4.92,
+       4.03,
+       6.41
+      ],
+      "mean_pass": 3,
+      "band_pass": 3,
+      "of": 3
+     },
+     {
+      "iq": 2,
+      "speed": 0,
+      "err_ma": [
+       6.3,
+       5.01,
+       5.19
+      ],
+      "band_ma": [
+       4.05,
+       5.54,
+       6.64
+      ],
+      "mean_pass": 3,
+      "band_pass": 3,
+      "of": 3
+     },
+     {
+      "iq": 10,
+      "speed": 0,
+      "err_ma": [
+       11.36,
+       32.03,
+       -6.61
+      ],
+      "band_ma": [
+       4.61,
+       5.21,
+       5.76
+      ],
+      "mean_pass": 3,
+      "band_pass": 3,
+      "of": 3
+     },
+     {
+      "iq": 10,
+      "speed": 96,
+      "err_ma": [
+       -43.03,
+       -52.91,
+       -55.27
+      ],
+      "band_ma": [
+       5.62,
+       6.48,
+       8.45
+      ],
+      "mean_pass": 3,
+      "band_pass": 3,
+      "of": 3
+     },
+     {
+      "iq": 10,
+      "speed": 192,
+      "err_ma": [
+       -93.17,
+       -102.07,
+       -105.62
+      ],
+      "band_ma": [
+       4.94,
+       5.55,
+       5.88
+      ],
+      "mean_pass": 0,
+      "band_pass": 3,
+      "of": 3
+     }
+    ],
+    "inc": [
+     {
+      "base": 0.0,
+      "asked_ma": 50.0,
+      "got_ma": [
+       48.41,
+       49.31,
+       48.83
+      ],
+      "signs": [
+       30,
+       30,
+       30
+      ],
+      "passed": 0,
+      "of": 3
+     },
+     {
+      "base": 5.0,
+      "asked_ma": 50.0,
+      "got_ma": [
+       50.31,
+       49.86,
+       49.62
+      ],
+      "signs": [
+       30,
+       30,
+       30
+      ],
+      "passed": 3,
+      "of": 3
+     }
+    ]
+   }
+  ],
+  "bandwidth": {
+   "ok": true,
+   "why": null,
+   "bw_3db_hz": 2392.3566153957618,
+   "bw_90deg_hz": 1755.7070682380172,
+   "peak_gain": 0.9981044071887866,
+   "crossover_hz": 1167.7238506616688,
+   "phase_margin_deg": 63.030488153885855,
+   "motor": "H",
+   "setup": "1100 Hz"
+  }
+ },
+ "1100 Hz, V0+V7": {
+  "screens": [
+   {
+    "board": "vesc",
+    "motor": "P",
+    "setup": "1100 Hz, V0+V7",
+    "current": [
+     {
+      "iq": 0.005,
+      "speed": 0,
+      "err_ma": [
+       -5.0,
+       -5.0,
+       -5.0
+      ],
+      "band_ma": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "mean_pass": 0,
+      "band_pass": 0,
+      "of": 3
+     },
+     {
+      "iq": 0.05,
+      "speed": 0,
+      "err_ma": [
+       0.8,
+       -1.15,
+       1.1
+      ],
+      "band_ma": [
+       3.73,
+       3.45,
+       5.21
+      ],
+      "mean_pass": 3,
+      "band_pass": 0,
+      "of": 3
+     },
+     {
+      "iq": 0.5,
+      "speed": 0,
+      "err_ma": [
+       1.21,
+       0.53,
+       0.32
+      ],
+      "band_ma": [
+       3.31,
+       3.61,
+       4.65
+      ],
+      "mean_pass": 3,
+      "band_pass": 0,
+      "of": 3
+     },
+     {
+      "iq": 0.5,
+      "speed": 20,
+      "err_ma": [
+       -1.22,
+       0.51,
+       0.71
+      ],
+      "band_ma": [
+       2.96,
+       3.93,
+       5.3
+      ],
+      "mean_pass": 3,
+      "band_pass": 0,
+      "of": 3
+     }
+    ],
+    "inc": [
+     {
+      "base": 0.0,
+      "asked_ma": 5.0,
+      "got_ma": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "signs": [
+       0,
+       0,
+       0
+      ],
+      "passed": 0,
+      "of": 3
+     },
+     {
+      "base": 0.5,
+      "asked_ma": 5.0,
+      "got_ma": [
+       5.07,
+       5.02,
+       4.93
+      ],
+      "signs": [
+       30,
+       30,
+       30
+      ],
+      "passed": 3,
+      "of": 3
+     }
+    ]
+   },
+   {
+    "board": "edu",
+    "motor": "P",
+    "setup": "1100 Hz, V0+V7",
+    "current": [
+     {
+      "iq": 0.005,
+      "speed": 0,
+      "err_ma": [
+       -5.0,
+       -5.0,
+       -5.0
+      ],
+      "band_ma": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "mean_pass": 0,
+      "band_pass": 0,
+      "of": 3
+     },
+     {
+      "iq": 0.05,
+      "speed": 0,
+      "err_ma": [
+       0.39,
+       -0.48,
+       0.21
+      ],
+      "band_ma": [
+       1.46,
+       1.52,
+       1.96
+      ],
+      "mean_pass": 3,
+      "band_pass": 0,
+      "of": 3
+     },
+     {
+      "iq": 0.5,
+      "speed": 0,
+      "err_ma": [
+       1.19,
+       1.32,
+       0.26
+      ],
+      "band_ma": [
+       1.29,
+       1.4,
+       1.74
+      ],
+      "mean_pass": 3,
+      "band_pass": 0,
+      "of": 3
+     },
+     {
+      "iq": 0.5,
+      "speed": 20,
+      "err_ma": [
+       0.08,
+       0.49,
+       0.45
+      ],
+      "band_ma": [
+       1.39,
+       2.2,
+       1.95
+      ],
+      "mean_pass": 3,
+      "band_pass": 0,
+      "of": 3
+     }
+    ],
+    "inc": [
+     {
+      "base": 0.0,
+      "asked_ma": 5.0,
+      "got_ma": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "signs": [
+       0,
+       0,
+       0
+      ],
+      "passed": 0,
+      "of": 3
+     },
+     {
+      "base": 0.5,
+      "asked_ma": 5.0,
+      "got_ma": [
+       5.06,
+       5.1,
+       4.91
+      ],
+      "signs": [
+       30,
+       30,
+       30
+      ],
+      "passed": 3,
+      "of": 3
+     }
+    ]
+   },
+   {
+    "board": "vesc",
+    "motor": "H",
+    "setup": "1100 Hz, V0+V7",
+    "current": [
+     {
+      "iq": 0.5,
+      "speed": 0,
+      "err_ma": [
+       2.02,
+       0.45,
+       0.33
+      ],
+      "band_ma": [
+       3.14,
+       3.18,
+       4.7
+      ],
+      "mean_pass": 3,
+      "band_pass": 3,
+      "of": 3
+     },
+     {
+      "iq": 2,
+      "speed": 0,
+      "err_ma": [
+       4.21,
+       4.99,
+       -1.63
+      ],
+      "band_ma": [
+       3.72,
+       3.9,
+       4.99
+      ],
+      "mean_pass": 3,
+      "band_pass": 3,
+      "of": 3
+     },
+     {
+      "iq": 10,
+      "speed": 0,
+      "err_ma": [
+       8.52,
+       32.47,
+       -12.47
+      ],
+      "band_ma": [
+       3.1,
+       3.28,
+       4.19
+      ],
+      "mean_pass": 3,
+      "band_pass": 3,
+      "of": 3
+     },
+     {
+      "iq": 10,
+      "speed": 96,
+      "err_ma": [
+       -41.18,
+       -51.55,
+       -51.59
+      ],
+      "band_ma": [
+       5.3,
+       3.77,
+       4.77
+      ],
+      "mean_pass": 3,
+      "band_pass": 3,
+      "of": 3
+     },
+     {
+      "iq": 10,
+      "speed": 192,
+      "err_ma": [
+       -101.17,
+       -110.0,
+       -113.22
+      ],
+      "band_ma": [
+       3.2,
+       3.91,
+       3.65
+      ],
+      "mean_pass": 0,
+      "band_pass": 3,
+      "of": 3
+     }
+    ],
+    "inc": [
+     {
+      "base": 0.0,
+      "asked_ma": 50.0,
+      "got_ma": [
+       48.29,
+       49.21,
+       49.04
+      ],
+      "signs": [
+       30,
+       30,
+       30
+      ],
+      "passed": 0,
+      "of": 3
+     },
+     {
+      "base": 5.0,
+      "asked_ma": 50.0,
+      "got_ma": [
+       50.2,
+       50.12,
+       49.68
+      ],
+      "signs": [
+       30,
+       30,
+       30
+      ],
+      "passed": 3,
+      "of": 3
+     }
+    ]
+   }
+  ],
+  "bandwidth": {
+   "ok": true,
+   "why": null,
+   "bw_3db_hz": 1954.371195000141,
+   "bw_90deg_hz": 2005.6046327027689,
+   "peak_gain": 0.998122138559285,
+   "crossover_hz": 1149.0066453797017,
+   "phase_margin_deg": 69.97559490669394,
+   "motor": "H",
+   "setup": "1100 Hz, V0+V7"
+  }
+ },
+ "1100 Hz, 30 kHz PWM, no cut-off": {
+  "screens": [
+   {
+    "board": "vesc",
+    "motor": "P",
+    "setup": "1100 Hz, 30 kHz PWM, no cut-off",
+    "current": [
+     {
+      "iq": 0.005,
+      "speed": 0,
+      "err_ma": [
+       1.35,
+       -2.92,
+       1.55
+      ],
+      "band_ma": [
+       1.76,
+       1.28,
+       1.99
+      ],
+      "mean_pass": 2,
+      "band_pass": 0,
+      "of": 3
+     },
+     {
+      "iq": 0.05,
+      "speed": 0,
+      "err_ma": [
+       1.0,
+       -1.63,
+       2.02
+      ],
+      "band_ma": [
+       3.01,
+       3.22,
+       3.54
+      ],
+      "mean_pass": 3,
+      "band_pass": 0,
+      "of": 3
+     },
+     {
+      "iq": 0.5,
+      "speed": 0,
+      "err_ma": [
+       2.22,
+       -1.33,
+       2.44
+      ],
+      "band_ma": [
+       2.69,
+       3.31,
+       3.4
+      ],
+      "mean_pass": 3,
+      "band_pass": 0,
+      "of": 3
+     },
+     {
+      "iq": 0.5,
+      "speed": 20,
+      "err_ma": [
+       2.06,
+       0.44,
+       0.6
+      ],
+      "band_ma": [
+       4.06,
+       4.21,
+       3.72
+      ],
+      "mean_pass": 3,
+      "band_pass": 0,
+      "of": 3
+     }
+    ],
+    "inc": [
+     {
+      "base": 0.0,
+      "asked_ma": 5.0,
+      "got_ma": [
+       5.06,
+       5.08,
+       4.87
+      ],
+      "signs": [
+       30,
+       30,
+       30
+      ],
+      "passed": 3,
+      "of": 3
+     },
+     {
+      "base": 0.5,
+      "asked_ma": 5.0,
+      "got_ma": [
+       5.13,
+       5.2,
+       5.32
+      ],
+      "signs": [
+       30,
+       30,
+       30
+      ],
+      "passed": 3,
+      "of": 3
+     }
+    ]
+   },
+   {
+    "board": "edu",
+    "motor": "P",
+    "setup": "1100 Hz, 30 kHz PWM, no cut-off",
+    "current": [
+     {
+      "iq": 0.005,
+      "speed": 0,
+      "err_ma": [
+       0.51,
+       -0.96,
+       0.84
+      ],
+      "band_ma": [
+       1.14,
+       0.96,
+       1.27
+      ],
+      "mean_pass": 3,
+      "band_pass": 1,
+      "of": 3
+     },
+     {
+      "iq": 0.05,
+      "speed": 0,
+      "err_ma": [
+       0.65,
+       -0.79,
+       1.12
+      ],
+      "band_ma": [
+       1.44,
+       1.46,
+       1.37
+      ],
+      "mean_pass": 3,
+      "band_pass": 0,
+      "of": 3
+     },
+     {
+      "iq": 0.5,
+      "speed": 0,
+      "err_ma": [
+       1.69,
+       0.55,
+       0.45
+      ],
+      "band_ma": [
+       1.23,
+       1.36,
+       1.06
+      ],
+      "mean_pass": 3,
+      "band_pass": 0,
+      "of": 3
+     },
+     {
+      "iq": 0.5,
+      "speed": 20,
+      "err_ma": [
+       1.09,
+       0.4,
+       0.08
+      ],
+      "band_ma": [
+       1.52,
+       1.86,
+       1.75
+      ],
+      "mean_pass": 3,
+      "band_pass": 0,
+      "of": 3
+     }
+    ],
+    "inc": [
+     {
+      "base": 0.0,
+      "asked_ma": 5.0,
+      "got_ma": [
+       5.09,
+       5.08,
+       5.04
+      ],
+      "signs": [
+       30,
+       30,
+       30
+      ],
+      "passed": 3,
+      "of": 3
+     },
+     {
+      "base": 0.5,
+      "asked_ma": 5.0,
+      "got_ma": [
+       5.01,
+       5.17,
+       5.07
+      ],
+      "signs": [
+       30,
+       30,
+       30
+      ],
+      "passed": 3,
+      "of": 3
+     }
+    ]
+   },
+   {
+    "board": "vesc",
+    "motor": "H",
+    "setup": "1100 Hz, 30 kHz PWM, no cut-off",
+    "current": [
+     {
+      "iq": 0.5,
+      "speed": 0,
+      "err_ma": [
+       3.59,
+       -0.39,
+       6.75
+      ],
+      "band_ma": [
+       3.5,
+       3.54,
+       3.51
+      ],
+      "mean_pass": 3,
+      "band_pass": 3,
+      "of": 3
+     },
+     {
+      "iq": 2,
+      "speed": 0,
+      "err_ma": [
+       5.77,
+       4.96,
+       5.41
+      ],
+      "band_ma": [
+       3.3,
+       3.3,
+       3.79
+      ],
+      "mean_pass": 3,
+      "band_pass": 3,
+      "of": 3
+     },
+     {
+      "iq": 10,
+      "speed": 0,
+      "err_ma": [
+       8.32,
+       30.77,
+       -8.51
+      ],
+      "band_ma": [
+       3.36,
+       3.11,
+       3.26
+      ],
+      "mean_pass": 3,
+      "band_pass": 3,
+      "of": 3
+     },
+     {
+      "iq": 10,
+      "speed": 96,
+      "err_ma": [
+       -74.04,
+       -82.87,
+       -84.24
+      ],
+      "band_ma": [
+       5.27,
+       5.66,
+       6.53
+      ],
+      "mean_pass": 0,
+      "band_pass": 3,
+      "of": 3
+     },
+     {
+      "iq": 10,
+      "speed": 192,
+      "err_ma": [
+       -143.31,
+       -152.34,
+       -156.54
+      ],
+      "band_ma": [
+       5.97,
+       5.94,
+       6.63
+      ],
+      "mean_pass": 0,
+      "band_pass": 3,
+      "of": 3
+     }
+    ],
+    "inc": [
+     {
+      "base": 0.0,
+      "asked_ma": 50.0,
+      "got_ma": [
+       37.28,
+       40.12,
+       38.98
+      ],
+      "signs": [
+       30,
+       30,
+       30
+      ],
+      "passed": 1,
+      "of": 3
+     },
+     {
+      "base": 5.0,
+      "asked_ma": 50.0,
+      "got_ma": [
+       50.21,
+       50.41,
+       49.95
+      ],
+      "signs": [
+       30,
+       30,
+       30
+      ],
+      "passed": 3,
+      "of": 3
+     }
+    ]
+   }
+  ],
+  "bandwidth": {
+   "ok": true,
+   "why": null,
+   "bw_3db_hz": 1537.9471226457563,
+   "bw_90deg_hz": 2401.364910745505,
+   "peak_gain": 0.9973974474969394,
+   "crossover_hz": 1138.4813085548233,
+   "phase_margin_deg": 76.9268883260292,
+   "motor": "H",
+   "setup": "1100 Hz, 30 kHz PWM, no cut-off"
+  }
+ }
+}

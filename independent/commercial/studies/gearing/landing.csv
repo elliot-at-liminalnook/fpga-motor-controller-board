@@ -1,0 +1,1045 @@
+test,leg,joint,inertia,pad,drop_m,gear_stiffness,foot_spike_N,gear_peak_Nm,hand_low_N,hand_high_N,travel_rad
+drop,pushing,project rotor 8:1,0.02,soft foot,0.02,1614.0,244.8,35.1,250.8,287.9,0.03
+drop,pushing,project rotor 10:1,0.03125,soft foot,0.02,1614.0,248.4,35.5,250.8,304.9,0.032
+drop,pushing,project rotor 10.75:1,0.03611,soft foot,0.02,1614.0,249.9,35.7,250.8,311.6,0.033
+drop,pushing,project rotor 12:1,0.045,soft foot,0.02,1614.0,252.2,36.0,250.8,323.0,0.036
+drop,pushing,M8325s 8.5:1,0.03925,soft foot,0.02,1614.0,250.7,35.8,250.8,315.7,0.034
+drop,pushing,M8325s 10.75:1,0.06278,soft foot,0.02,1614.0,256.0,36.5,250.8,343.2,0.04
+drop,pushing,M8325s 12:1,0.07823,soft foot,0.02,1614.0,258.5,36.9,250.8,358.4,0.042
+drop,pushing,MAD8318 10:1,0.0595,soft foot,0.02,1614.0,255.4,36.4,250.8,339.7,0.039
+drop,pushing,MAD8318 12:1,0.08568,soft foot,0.02,1614.0,259.5,37.1,250.8,365.1,0.043
+drop,pushing,MAD8318 14:1,0.11662,soft foot,0.02,1614.0,262.6,37.6,250.8,389.3,0.044
+drop,pushing,RI115-PH 5.5:1,0.01077,soft foot,0.02,1614.0,241.7,34.7,250.8,272.1,0.028
+drop,pushing,RI115-PH 7.5:1,0.02003,soft foot,0.02,1614.0,244.8,35.1,250.8,287.9,0.03
+drop,pushing,RI85-PH 15.5:1,0.01807,soft foot,0.02,1614.0,244.2,35.0,250.8,284.7,0.03
+drop,pushing,RI85-PH 18:1,0.02436,soft foot,0.02,1614.0,246.3,35.3,250.8,294.7,0.031
+drop,pushing,"RobStride 04, printed inertia",0.04,soft foot,0.02,1614.0,250.9,35.8,250.8,316.7,0.034
+drop,pushing,"RobStride 04, 3.4 x printed",0.136,soft foot,0.02,1614.0,263.9,37.8,250.8,402.2,0.045
+drop,pushing,"RobStride 03, printed inertia",0.02,soft foot,0.02,1614.0,244.8,35.1,250.8,287.9,0.03
+drop,pushing,"RobStride 03, measured inertia",0.0735,soft foot,0.02,1614.0,257.8,36.8,250.8,353.9,0.041
+drop,pushing,project rotor 8:1,0.02,soft foot,0.02,21762.0,268.7,38.5,250.8,287.9,0.025
+drop,pushing,project rotor 10:1,0.03125,soft foot,0.02,21762.0,273.2,39.0,250.8,304.9,0.027
+drop,pushing,project rotor 10.75:1,0.03611,soft foot,0.02,21762.0,275.1,39.2,250.8,311.6,0.028
+drop,pushing,project rotor 12:1,0.045,soft foot,0.02,21762.0,278.5,39.6,250.8,323.0,0.03
+drop,pushing,M8325s 8.5:1,0.03925,soft foot,0.02,21762.0,276.3,39.4,250.8,315.7,0.029
+drop,pushing,M8325s 10.75:1,0.06278,soft foot,0.02,21762.0,284.4,40.4,250.8,343.2,0.034
+drop,pushing,M8325s 12:1,0.07823,soft foot,0.02,21762.0,288.6,41.0,250.8,358.4,0.036
+drop,pushing,MAD8318 10:1,0.0595,soft foot,0.02,21762.0,283.4,40.3,250.8,339.7,0.033
+drop,pushing,MAD8318 12:1,0.08568,soft foot,0.02,21762.0,290.4,41.3,250.8,365.1,0.036
+drop,pushing,MAD8318 14:1,0.11662,soft foot,0.02,21762.0,296.2,42.2,250.8,389.3,0.037
+drop,pushing,RI115-PH 5.5:1,0.01077,soft foot,0.02,21762.0,265.3,38.0,250.8,272.1,0.024
+drop,pushing,RI115-PH 7.5:1,0.02003,soft foot,0.02,21762.0,268.7,38.5,250.8,287.9,0.025
+drop,pushing,RI85-PH 15.5:1,0.01807,soft foot,0.02,21762.0,268.0,38.4,250.8,284.7,0.025
+drop,pushing,RI85-PH 18:1,0.02436,soft foot,0.02,21762.0,270.5,38.7,250.8,294.7,0.026
+drop,pushing,"RobStride 04, printed inertia",0.04,soft foot,0.02,21762.0,276.6,39.4,250.8,316.7,0.029
+drop,pushing,"RobStride 04, 3.4 x printed",0.136,soft foot,0.02,21762.0,298.9,42.6,250.8,402.2,0.038
+drop,pushing,"RobStride 03, printed inertia",0.02,soft foot,0.02,21762.0,268.7,38.5,250.8,287.9,0.025
+drop,pushing,"RobStride 03, measured inertia",0.0735,soft foot,0.02,21762.0,287.4,40.8,250.8,353.9,0.036
+drop,relaxed,project rotor 8:1,0.02,soft foot,0.02,1614.0,184.5,26.5,60.1,110.9,0.226
+drop,relaxed,project rotor 10:1,0.03125,soft foot,0.02,1614.0,188.3,27.0,60.1,130.8,0.227
+drop,relaxed,project rotor 10.75:1,0.03611,soft foot,0.02,1614.0,190.0,27.2,60.1,138.3,0.227
+drop,relaxed,project rotor 12:1,0.045,soft foot,0.02,1614.0,193.3,27.7,60.1,151.0,0.227
+drop,relaxed,M8325s 8.5:1,0.03925,soft foot,0.02,1614.0,191.2,27.4,60.1,143.0,0.227
+drop,relaxed,M8325s 10.75:1,0.06278,soft foot,0.02,1614.0,199.9,28.6,60.1,172.7,0.228
+drop,relaxed,M8325s 12:1,0.07823,soft foot,0.02,1614.0,205.2,29.3,60.1,188.7,0.228
+drop,relaxed,MAD8318 10:1,0.0595,soft foot,0.02,1614.0,198.7,28.4,60.1,169.0,0.228
+drop,relaxed,MAD8318 12:1,0.08568,soft foot,0.02,1614.0,207.6,29.6,60.1,195.7,0.228
+drop,relaxed,MAD8318 14:1,0.11662,soft foot,0.02,1614.0,216.3,30.9,60.1,220.6,0.227
+drop,relaxed,RI115-PH 5.5:1,0.01077,soft foot,0.02,1614.0,181.8,26.1,60.1,91.0,0.225
+drop,relaxed,RI115-PH 7.5:1,0.02003,soft foot,0.02,1614.0,184.5,26.5,60.1,110.9,0.226
+drop,relaxed,RI85-PH 15.5:1,0.01807,soft foot,0.02,1614.0,183.9,26.4,60.1,107.0,0.225
+drop,relaxed,RI85-PH 18:1,0.02436,soft foot,0.02,1614.0,185.9,26.7,60.1,119.0,0.226
+drop,relaxed,"RobStride 04, printed inertia",0.04,soft foot,0.02,1614.0,191.5,27.4,60.1,144.1,0.227
+drop,relaxed,"RobStride 04, 3.4 x printed",0.136,soft foot,0.02,1614.0,220.8,31.5,60.1,233.6,0.228
+drop,relaxed,"RobStride 03, printed inertia",0.02,soft foot,0.02,1614.0,184.5,26.5,60.1,110.9,0.226
+drop,relaxed,"RobStride 03, measured inertia",0.0735,soft foot,0.02,1614.0,203.6,29.1,60.1,184.0,0.228
+drop,relaxed,project rotor 8:1,0.02,soft foot,0.02,21762.0,202.5,29.0,60.1,110.9,0.214
+drop,relaxed,project rotor 10:1,0.03125,soft foot,0.02,21762.0,206.6,29.6,60.1,130.8,0.214
+drop,relaxed,project rotor 10.75:1,0.03611,soft foot,0.02,21762.0,208.5,29.8,60.1,138.3,0.214
+drop,relaxed,project rotor 12:1,0.045,soft foot,0.02,21762.0,212.3,30.3,60.1,151.0,0.214
+drop,relaxed,M8325s 8.5:1,0.03925,soft foot,0.02,21762.0,209.8,30.0,60.1,143.0,0.214
+drop,relaxed,M8325s 10.75:1,0.06278,soft foot,0.02,21762.0,220.3,31.4,60.1,172.7,0.214
+drop,relaxed,M8325s 12:1,0.07823,soft foot,0.02,21762.0,227.0,32.3,60.1,188.7,0.214
+drop,relaxed,MAD8318 10:1,0.0595,soft foot,0.02,21762.0,218.8,31.2,60.1,169.0,0.214
+drop,relaxed,MAD8318 12:1,0.08568,soft foot,0.02,21762.0,230.1,32.7,60.1,195.7,0.214
+drop,relaxed,MAD8318 14:1,0.11662,soft foot,0.02,21762.0,241.6,34.3,60.1,220.6,0.216
+drop,relaxed,RI115-PH 5.5:1,0.01077,soft foot,0.02,21762.0,199.7,28.7,60.1,91.0,0.213
+drop,relaxed,RI115-PH 7.5:1,0.02003,soft foot,0.02,21762.0,202.5,29.0,60.1,110.9,0.214
+drop,relaxed,RI85-PH 15.5:1,0.01807,soft foot,0.02,21762.0,201.9,29.0,60.1,107.0,0.214
+drop,relaxed,RI85-PH 18:1,0.02436,soft foot,0.02,21762.0,204.0,29.3,60.1,119.0,0.214
+drop,relaxed,"RobStride 04, printed inertia",0.04,soft foot,0.02,21762.0,210.2,30.1,60.1,144.1,0.214
+drop,relaxed,"RobStride 04, 3.4 x printed",0.136,soft foot,0.02,21762.0,247.7,35.1,60.1,233.6,0.218
+drop,relaxed,"RobStride 03, printed inertia",0.02,soft foot,0.02,21762.0,202.5,29.0,60.1,110.9,0.214
+drop,relaxed,"RobStride 03, measured inertia",0.0735,soft foot,0.02,21762.0,225.0,32.0,60.1,184.0,0.214
+drop,motor off,project rotor 8:1,0.02,soft foot,0.02,1614.0,96.5,10.6,60.1,110.9,2.794
+drop,motor off,project rotor 10:1,0.03125,soft foot,0.02,1614.0,113.4,13.4,60.1,130.8,2.686
+drop,motor off,project rotor 10.75:1,0.03611,soft foot,0.02,1614.0,119.9,14.7,60.1,138.3,2.636
+drop,motor off,project rotor 12:1,0.045,soft foot,0.02,1614.0,130.9,16.8,60.1,151.0,2.538
+drop,motor off,M8325s 8.5:1,0.03925,soft foot,0.02,1614.0,123.9,15.5,60.1,143.0,2.602
+drop,motor off,M8325s 10.75:1,0.06278,soft foot,0.02,1614.0,150.4,20.0,60.1,172.7,2.388
+drop,motor off,M8325s 12:1,0.07823,soft foot,0.02,1614.0,164.8,22.3,60.1,188.7,2.287
+drop,motor off,MAD8318 10:1,0.0595,soft foot,0.02,1614.0,147.1,19.5,60.1,169.0,2.411
+drop,motor off,MAD8318 12:1,0.08568,soft foot,0.02,1614.0,171.1,23.2,60.1,195.7,2.243
+drop,motor off,MAD8318 14:1,0.11662,soft foot,0.02,1614.0,192.6,26.6,60.1,220.6,2.058
+drop,motor off,RI115-PH 5.5:1,0.01077,soft foot,0.02,1614.0,78.8,8.0,60.1,91.0,2.9
+drop,motor off,RI115-PH 7.5:1,0.02003,soft foot,0.02,1614.0,96.5,10.6,60.1,110.9,2.793
+drop,motor off,RI85-PH 15.5:1,0.01807,soft foot,0.02,1614.0,93.2,10.1,60.1,107.0,2.818
+drop,motor off,RI85-PH 18:1,0.02436,soft foot,0.02,1614.0,103.5,11.5,60.1,119.0,2.746
+drop,motor off,"RobStride 04, printed inertia",0.04,soft foot,0.02,1614.0,124.8,15.7,60.1,144.1,2.593
+drop,motor off,"RobStride 04, 3.4 x printed",0.136,soft foot,0.02,1614.0,202.1,28.1,60.1,233.6,1.95
+drop,motor off,"RobStride 03, printed inertia",0.02,soft foot,0.02,1614.0,96.5,10.6,60.1,110.9,2.794
+drop,motor off,"RobStride 03, measured inertia",0.0735,soft foot,0.02,1614.0,160.7,21.6,60.1,184.0,2.317
+drop,motor off,project rotor 8:1,0.02,soft foot,0.02,21762.0,98.9,10.5,60.1,110.9,2.798
+drop,motor off,project rotor 10:1,0.03125,soft foot,0.02,21762.0,118.4,13.9,60.1,130.8,2.675
+drop,motor off,project rotor 10.75:1,0.03611,soft foot,0.02,21762.0,125.9,15.1,60.1,138.3,2.635
+drop,motor off,project rotor 12:1,0.045,soft foot,0.02,21762.0,138.3,17.2,60.1,151.0,2.555
+drop,motor off,M8325s 8.5:1,0.03925,soft foot,0.02,21762.0,130.5,15.9,60.1,143.0,2.609
+drop,motor off,M8325s 10.75:1,0.06278,soft foot,0.02,21762.0,159.6,20.7,60.1,172.7,2.382
+drop,motor off,M8325s 12:1,0.07823,soft foot,0.02,21762.0,175.3,23.2,60.1,188.7,2.266
+drop,motor off,MAD8318 10:1,0.0595,soft foot,0.02,21762.0,156.0,20.1,60.1,169.0,2.411
+drop,motor off,MAD8318 12:1,0.08568,soft foot,0.02,21762.0,182.1,24.3,60.1,195.7,2.22
+drop,motor off,MAD8318 14:1,0.11662,soft foot,0.02,21762.0,206.3,28.1,60.1,220.6,2.049
+drop,motor off,RI115-PH 5.5:1,0.01077,soft foot,0.02,21762.0,79.5,7.0,60.1,91.0,2.9
+drop,motor off,RI115-PH 7.5:1,0.02003,soft foot,0.02,21762.0,98.9,10.5,60.1,110.9,2.797
+drop,motor off,RI85-PH 15.5:1,0.01807,soft foot,0.02,21762.0,95.1,9.8,60.1,107.0,2.817
+drop,motor off,RI85-PH 18:1,0.02436,soft foot,0.02,21762.0,106.9,11.9,60.1,119.0,2.748
+drop,motor off,"RobStride 04, printed inertia",0.04,soft foot,0.02,21762.0,131.5,16.1,60.1,144.1,2.602
+drop,motor off,"RobStride 04, 3.4 x printed",0.136,soft foot,0.02,21762.0,218.8,30.1,60.1,233.6,1.95
+drop,motor off,"RobStride 03, printed inertia",0.02,soft foot,0.02,21762.0,98.9,10.5,60.1,110.9,2.798
+drop,motor off,"RobStride 03, measured inertia",0.0735,soft foot,0.02,21762.0,170.7,22.5,60.1,184.0,2.298
+drop,pushing,project rotor 8:1,0.02,soft foot,0.05,1614.0,326.0,45.3,267.6,327.9,0.066
+drop,pushing,project rotor 10:1,0.03125,soft foot,0.05,1614.0,334.0,47.1,267.6,353.7,0.063
+drop,pushing,project rotor 10.75:1,0.03611,soft foot,0.05,1614.0,336.8,47.7,267.6,363.7,0.069
+drop,pushing,project rotor 12:1,0.045,soft foot,0.05,1614.0,341.5,48.6,267.6,380.5,0.079
+drop,pushing,M8325s 8.5:1,0.03925,soft foot,0.05,1614.0,338.6,48.0,267.6,369.8,0.073
+drop,pushing,M8325s 10.75:1,0.06278,soft foot,0.05,1614.0,349.2,49.9,267.6,409.6,0.09
+drop,pushing,M8325s 12:1,0.07823,soft foot,0.05,1614.0,354.5,50.7,267.6,431.2,0.095
+drop,pushing,MAD8318 10:1,0.0595,soft foot,0.05,1614.0,347.9,49.7,267.6,404.6,0.089
+drop,pushing,MAD8318 12:1,0.08568,soft foot,0.05,1614.0,356.8,51.1,267.6,440.5,0.097
+drop,pushing,MAD8318 14:1,0.11662,soft foot,0.05,1614.0,364.2,52.2,267.6,474.2,0.103
+drop,pushing,RI115-PH 5.5:1,0.01077,soft foot,0.05,1614.0,316.6,43.1,267.6,303.0,0.068
+drop,pushing,RI115-PH 7.5:1,0.02003,soft foot,0.05,1614.0,326.1,45.3,267.6,327.9,0.066
+drop,pushing,RI85-PH 15.5:1,0.01807,soft foot,0.05,1614.0,324.4,44.9,267.6,323.0,0.067
+drop,pushing,RI85-PH 18:1,0.02436,soft foot,0.05,1614.0,329.4,46.1,267.6,338.4,0.064
+drop,pushing,"RobStride 04, printed inertia",0.04,soft foot,0.05,1614.0,339.0,48.1,267.6,371.3,0.074
+drop,pushing,"RobStride 04, 3.4 x printed",0.136,soft foot,0.05,1614.0,367.8,52.7,267.6,491.7,0.105
+drop,pushing,"RobStride 03, printed inertia",0.02,soft foot,0.05,1614.0,326.0,45.3,267.6,327.9,0.066
+drop,pushing,"RobStride 03, measured inertia",0.0735,soft foot,0.05,1614.0,353.0,50.5,267.6,424.9,0.094
+drop,pushing,project rotor 8:1,0.02,soft foot,0.05,21762.0,338.8,46.3,267.6,327.9,0.061
+drop,pushing,project rotor 10:1,0.03125,soft foot,0.05,21762.0,354.1,48.9,267.6,353.7,0.057
+drop,pushing,project rotor 10.75:1,0.03611,soft foot,0.05,21762.0,359.9,49.8,267.6,363.7,0.056
+drop,pushing,project rotor 12:1,0.045,soft foot,0.05,21762.0,369.0,51.4,267.6,380.5,0.059
+drop,pushing,M8325s 8.5:1,0.03925,soft foot,0.05,21762.0,363.3,50.4,267.6,369.8,0.056
+drop,pushing,M8325s 10.75:1,0.06278,soft foot,0.05,21762.0,383.1,53.8,267.6,409.6,0.07
+drop,pushing,M8325s 12:1,0.07823,soft foot,0.05,21762.0,392.4,55.3,267.6,431.2,0.076
+drop,pushing,MAD8318 10:1,0.0595,soft foot,0.05,21762.0,380.9,53.4,267.6,404.6,0.069
+drop,pushing,MAD8318 12:1,0.08568,soft foot,0.05,21762.0,396.2,55.9,267.6,440.5,0.078
+drop,pushing,MAD8318 14:1,0.11662,soft foot,0.05,21762.0,408.5,58.0,267.6,474.2,0.084
+drop,pushing,RI115-PH 5.5:1,0.01077,soft foot,0.05,21762.0,324.0,43.6,267.6,303.0,0.06
+drop,pushing,RI115-PH 7.5:1,0.02003,soft foot,0.05,21762.0,338.9,46.3,267.6,327.9,0.061
+drop,pushing,RI85-PH 15.5:1,0.01807,soft foot,0.05,21762.0,335.9,45.7,267.6,323.0,0.061
+drop,pushing,RI85-PH 18:1,0.02436,soft foot,0.05,21762.0,345.1,47.3,267.6,338.4,0.059
+drop,pushing,"RobStride 04, printed inertia",0.04,soft foot,0.05,21762.0,364.1,50.5,267.6,371.3,0.056
+drop,pushing,"RobStride 04, 3.4 x printed",0.136,soft foot,0.05,21762.0,414.4,59.0,267.6,491.7,0.085
+drop,pushing,"RobStride 03, printed inertia",0.02,soft foot,0.05,21762.0,338.8,46.3,267.6,327.9,0.061
+drop,pushing,"RobStride 03, measured inertia",0.0735,soft foot,0.05,21762.0,389.8,54.9,267.6,424.9,0.075
+drop,relaxed,project rotor 8:1,0.02,soft foot,0.05,1614.0,268.7,38.7,92.6,167.6,0.246
+drop,relaxed,project rotor 10:1,0.03125,soft foot,0.05,1614.0,274.1,39.4,92.6,196.3,0.25
+drop,relaxed,project rotor 10.75:1,0.03611,soft foot,0.05,1614.0,276.6,39.8,92.6,207.2,0.251
+drop,relaxed,project rotor 12:1,0.045,soft foot,0.05,1614.0,281.3,40.4,92.6,225.2,0.253
+drop,relaxed,M8325s 8.5:1,0.03925,soft foot,0.05,1614.0,278.2,40.0,92.6,213.8,0.252
+drop,relaxed,M8325s 10.75:1,0.06278,soft foot,0.05,1614.0,291.0,41.7,92.6,255.7,0.257
+drop,relaxed,M8325s 12:1,0.07823,soft foot,0.05,1614.0,298.9,42.8,92.6,278.0,0.26
+drop,relaxed,MAD8318 10:1,0.0595,soft foot,0.05,1614.0,289.2,41.5,92.6,250.5,0.257
+drop,relaxed,MAD8318 12:1,0.08568,soft foot,0.05,1614.0,302.5,43.3,92.6,287.7,0.261
+drop,relaxed,MAD8318 14:1,0.11662,soft foot,0.05,1614.0,315.5,45.1,92.6,321.9,0.265
+drop,relaxed,RI115-PH 5.5:1,0.01077,soft foot,0.05,1614.0,264.9,38.2,92.6,138.6,0.242
+drop,relaxed,RI115-PH 7.5:1,0.02003,soft foot,0.05,1614.0,268.7,38.7,92.6,167.7,0.246
+drop,relaxed,RI85-PH 15.5:1,0.01807,soft foot,0.05,1614.0,267.9,38.6,92.6,162.0,0.245
+drop,relaxed,RI85-PH 18:1,0.02436,soft foot,0.05,1614.0,270.7,39.0,92.6,179.4,0.247
+drop,relaxed,"RobStride 04, printed inertia",0.04,soft foot,0.05,1614.0,278.6,40.0,92.6,215.3,0.252
+drop,relaxed,"RobStride 04, 3.4 x printed",0.136,soft foot,0.05,1614.0,322.3,46.1,92.6,339.7,0.268
+drop,relaxed,"RobStride 03, printed inertia",0.02,soft foot,0.05,1614.0,268.7,38.7,92.6,167.6,0.246
+drop,relaxed,"RobStride 03, measured inertia",0.0735,soft foot,0.05,1614.0,296.6,42.5,92.6,271.5,0.259
+drop,relaxed,project rotor 8:1,0.02,soft foot,0.05,21762.0,292.7,41.4,92.6,167.6,0.24
+drop,relaxed,project rotor 10:1,0.03125,soft foot,0.05,21762.0,298.9,42.4,92.6,196.3,0.242
+drop,relaxed,project rotor 10.75:1,0.03611,soft foot,0.05,21762.0,301.9,42.9,92.6,207.2,0.243
+drop,relaxed,project rotor 12:1,0.045,soft foot,0.05,21762.0,307.6,43.8,92.6,225.2,0.245
+drop,relaxed,M8325s 8.5:1,0.03925,soft foot,0.05,21762.0,303.9,43.2,92.6,213.8,0.244
+drop,relaxed,M8325s 10.75:1,0.06278,soft foot,0.05,21762.0,319.4,45.6,92.6,255.7,0.248
+drop,relaxed,M8325s 12:1,0.07823,soft foot,0.05,21762.0,329.4,46.9,92.6,278.0,0.25
+drop,relaxed,MAD8318 10:1,0.0595,soft foot,0.05,21762.0,317.3,45.2,92.6,250.5,0.248
+drop,relaxed,MAD8318 12:1,0.08568,soft foot,0.05,21762.0,334.0,47.5,92.6,287.7,0.251
+drop,relaxed,MAD8318 14:1,0.11662,soft foot,0.05,21762.0,351.2,49.9,92.6,321.9,0.253
+drop,relaxed,RI115-PH 5.5:1,0.01077,soft foot,0.05,21762.0,288.2,40.5,92.6,138.6,0.238
+drop,relaxed,RI115-PH 7.5:1,0.02003,soft foot,0.05,21762.0,292.7,41.4,92.6,167.7,0.24
+drop,relaxed,RI85-PH 15.5:1,0.01807,soft foot,0.05,21762.0,291.7,41.2,92.6,162.0,0.239
+drop,relaxed,RI85-PH 18:1,0.02436,soft foot,0.05,21762.0,295.0,41.8,92.6,179.4,0.241
+drop,relaxed,"RobStride 04, printed inertia",0.04,soft foot,0.05,21762.0,304.4,43.3,92.6,215.3,0.244
+drop,relaxed,"RobStride 04, 3.4 x printed",0.136,soft foot,0.05,21762.0,360.3,51.2,92.6,339.7,0.253
+drop,relaxed,"RobStride 03, printed inertia",0.02,soft foot,0.05,21762.0,292.7,41.4,92.6,167.6,0.24
+drop,relaxed,"RobStride 03, measured inertia",0.0735,soft foot,0.05,21762.0,326.4,46.5,92.6,271.5,0.25
+drop,motor off,project rotor 8:1,0.02,soft foot,0.05,1614.0,144.6,16.1,92.6,167.6,3.34
+drop,motor off,project rotor 10:1,0.03125,soft foot,0.05,1614.0,168.8,19.8,92.6,196.3,3.261
+drop,motor off,project rotor 10.75:1,0.03611,soft foot,0.05,1614.0,177.9,21.7,92.6,207.2,3.216
+drop,motor off,project rotor 12:1,0.045,soft foot,0.05,1614.0,193.2,24.6,92.6,225.2,3.124
+drop,motor off,M8325s 8.5:1,0.03925,soft foot,0.05,1614.0,183.5,22.8,92.6,213.8,3.185
+drop,motor off,M8325s 10.75:1,0.06278,soft foot,0.05,1614.0,220.0,29.3,92.6,255.7,2.923
+drop,motor off,M8325s 12:1,0.07823,soft foot,0.05,1614.0,239.8,32.4,92.6,278.0,2.756
+drop,motor off,MAD8318 10:1,0.0595,soft foot,0.05,1614.0,215.4,28.5,92.6,250.5,2.96
+drop,motor off,MAD8318 12:1,0.08568,soft foot,0.05,1614.0,248.3,33.8,92.6,287.7,2.683
+drop,motor off,MAD8318 14:1,0.11662,soft foot,0.05,1614.0,278.5,38.5,92.6,321.9,2.419
+drop,motor off,RI115-PH 5.5:1,0.01077,soft foot,0.05,1614.0,118.7,12.2,92.6,138.6,3.48
+drop,motor off,RI115-PH 7.5:1,0.02003,soft foot,0.05,1614.0,144.6,16.2,92.6,167.7,3.34
+drop,motor off,RI85-PH 15.5:1,0.01807,soft foot,0.05,1614.0,139.7,15.5,92.6,162.0,3.369
+drop,motor off,RI85-PH 18:1,0.02436,soft foot,0.05,1614.0,154.7,17.4,92.6,179.4,3.311
+drop,motor off,"RobStride 04, printed inertia",0.04,soft foot,0.05,1614.0,184.8,23.0,92.6,215.3,3.177
+drop,motor off,"RobStride 04, 3.4 x printed",0.136,soft foot,0.05,1614.0,293.0,40.8,92.6,339.7,2.282
+drop,motor off,"RobStride 03, printed inertia",0.02,soft foot,0.05,1614.0,144.6,16.1,92.6,167.6,3.34
+drop,motor off,"RobStride 03, measured inertia",0.0735,soft foot,0.05,1614.0,234.0,31.5,92.6,271.5,2.805
+drop,motor off,project rotor 8:1,0.02,soft foot,0.05,21762.0,148.5,15.6,92.6,167.6,3.356
+drop,motor off,project rotor 10:1,0.03125,soft foot,0.05,21762.0,176.7,20.7,92.6,196.3,3.232
+drop,motor off,project rotor 10.75:1,0.03611,soft foot,0.05,21762.0,187.4,22.5,92.6,207.2,3.195
+drop,motor off,project rotor 12:1,0.045,soft foot,0.05,21762.0,205.1,25.5,92.6,225.2,3.115
+drop,motor off,M8325s 8.5:1,0.03925,soft foot,0.05,21762.0,193.9,23.6,92.6,213.8,3.169
+drop,motor off,M8325s 10.75:1,0.06278,soft foot,0.05,21762.0,235.2,30.4,92.6,255.7,2.938
+drop,motor off,M8325s 12:1,0.07823,soft foot,0.05,21762.0,257.0,34.0,92.6,278.0,2.785
+drop,motor off,MAD8318 10:1,0.0595,soft foot,0.05,21762.0,230.1,29.6,92.6,250.5,2.971
+drop,motor off,MAD8318 12:1,0.08568,soft foot,0.05,21762.0,266.4,35.5,92.6,287.7,2.714
+drop,motor off,MAD8318 14:1,0.11662,soft foot,0.05,21762.0,299.7,40.8,92.6,321.9,2.448
+drop,motor off,RI115-PH 5.5:1,0.01077,soft foot,0.05,21762.0,120.2,10.6,92.6,138.6,3.479
+drop,motor off,RI115-PH 7.5:1,0.02003,soft foot,0.05,21762.0,148.6,15.6,92.6,167.7,3.355
+drop,motor off,RI85-PH 15.5:1,0.01807,soft foot,0.05,21762.0,143.1,14.7,92.6,162.0,3.39
+drop,motor off,RI85-PH 18:1,0.02436,soft foot,0.05,21762.0,160.1,17.7,92.6,179.4,3.283
+drop,motor off,"RobStride 04, printed inertia",0.04,soft foot,0.05,21762.0,195.4,23.8,92.6,215.3,3.162
+drop,motor off,"RobStride 04, 3.4 x printed",0.136,soft foot,0.05,21762.0,316.9,43.5,92.6,339.7,2.303
+drop,motor off,"RobStride 03, printed inertia",0.02,soft foot,0.05,21762.0,148.5,15.6,92.6,167.6,3.356
+drop,motor off,"RobStride 03, measured inertia",0.0735,soft foot,0.05,21762.0,250.7,33.0,92.6,271.5,2.831
+drop,pushing,project rotor 8:1,0.02,soft foot,0.1,1614.0,383.9,51.4,292.0,380.8,0.256
+drop,pushing,project rotor 10:1,0.03125,soft foot,0.1,1614.0,406.5,55.4,292.0,417.1,0.255
+drop,pushing,project rotor 10.75:1,0.03611,soft foot,0.1,1614.0,415.0,56.9,292.0,430.9,0.247
+drop,pushing,project rotor 12:1,0.045,soft foot,0.1,1614.0,428.1,59.3,292.0,454.0,0.243
+drop,pushing,M8325s 8.5:1,0.03925,soft foot,0.1,1614.0,420.0,57.8,292.0,439.4,0.244
+drop,pushing,M8325s 10.75:1,0.06278,soft foot,0.1,1614.0,446.7,62.7,292.0,493.5,0.253
+drop,pushing,M8325s 12:1,0.07823,soft foot,0.1,1614.0,458.1,64.7,292.0,522.4,0.254
+drop,pushing,MAD8318 10:1,0.0595,soft foot,0.1,1614.0,443.8,62.1,292.0,486.8,0.251
+drop,pushing,MAD8318 12:1,0.08568,soft foot,0.1,1614.0,462.6,65.5,292.0,534.9,0.253
+drop,pushing,MAD8318 14:1,0.11662,soft foot,0.1,1614.0,476.7,68.0,292.0,579.4,0.242
+drop,pushing,RI115-PH 5.5:1,0.01077,soft foot,0.1,1614.0,360.5,47.1,292.0,345.1,0.24
+drop,pushing,RI115-PH 7.5:1,0.02003,soft foot,0.1,1614.0,383.9,51.4,292.0,380.9,0.256
+drop,pushing,RI85-PH 15.5:1,0.01807,soft foot,0.1,1614.0,379.4,50.6,292.0,373.9,0.248
+drop,pushing,RI85-PH 18:1,0.02436,soft foot,0.1,1614.0,393.2,53.1,292.0,395.7,0.265
+drop,pushing,"RobStride 04, printed inertia",0.04,soft foot,0.1,1614.0,421.2,58.0,292.0,441.4,0.243
+drop,pushing,"RobStride 04, 3.4 x printed",0.136,soft foot,0.1,1614.0,483.2,69.2,292.0,602.5,0.236
+drop,pushing,"RobStride 03, printed inertia",0.02,soft foot,0.1,1614.0,383.9,51.4,292.0,380.8,0.256
+drop,pushing,"RobStride 03, measured inertia",0.0735,soft foot,0.1,1614.0,455.0,64.2,292.0,514.0,0.254
+drop,pushing,project rotor 8:1,0.02,soft foot,0.1,21762.0,396.1,52.3,292.0,380.8,0.221
+drop,pushing,project rotor 10:1,0.03125,soft foot,0.1,21762.0,422.8,56.9,292.0,417.1,0.239
+drop,pushing,project rotor 10.75:1,0.03611,soft foot,0.1,21762.0,432.9,58.6,292.0,430.9,0.233
+drop,pushing,project rotor 12:1,0.045,soft foot,0.1,21762.0,449.4,61.3,292.0,454.0,0.218
+drop,pushing,M8325s 8.5:1,0.03925,soft foot,0.1,21762.0,438.9,59.6,292.0,439.4,0.227
+drop,pushing,M8325s 10.75:1,0.06278,soft foot,0.1,21762.0,476.9,65.9,292.0,493.5,0.219
+drop,pushing,M8325s 12:1,0.07823,soft foot,0.1,21762.0,496.4,69.0,292.0,522.4,0.224
+drop,pushing,MAD8318 10:1,0.0595,soft foot,0.1,21762.0,472.3,65.1,292.0,486.8,0.217
+drop,pushing,MAD8318 12:1,0.08568,soft foot,0.1,21762.0,504.3,70.3,292.0,534.9,0.225
+drop,pushing,MAD8318 14:1,0.11662,soft foot,0.1,21762.0,529.1,74.4,292.0,579.4,0.223
+drop,pushing,RI115-PH 5.5:1,0.01077,soft foot,0.1,21762.0,369.1,47.4,292.0,345.1,0.221
+drop,pushing,RI115-PH 7.5:1,0.02003,soft foot,0.1,21762.0,396.2,52.3,292.0,380.9,0.221
+drop,pushing,RI85-PH 15.5:1,0.01807,soft foot,0.1,21762.0,390.9,51.3,292.0,373.9,0.216
+drop,pushing,RI85-PH 18:1,0.02436,soft foot,0.1,21762.0,407.1,54.2,292.0,395.7,0.234
+drop,pushing,"RobStride 04, printed inertia",0.04,soft foot,0.1,21762.0,440.4,59.8,292.0,441.4,0.226
+drop,pushing,"RobStride 04, 3.4 x printed",0.136,soft foot,0.1,21762.0,540.3,76.3,292.0,602.5,0.218
+drop,pushing,"RobStride 03, printed inertia",0.02,soft foot,0.1,21762.0,396.1,52.3,292.0,380.8,0.221
+drop,pushing,"RobStride 03, measured inertia",0.0735,soft foot,0.1,21762.0,490.8,68.1,292.0,514.0,0.223
+drop,relaxed,project rotor 8:1,0.02,soft foot,0.1,1614.0,346.1,47.2,129.3,231.7,0.366
+drop,relaxed,project rotor 10:1,0.03125,soft foot,0.1,1614.0,360.9,50.0,129.3,270.5,0.379
+drop,relaxed,project rotor 10.75:1,0.03611,soft foot,0.1,1614.0,366.5,51.0,129.3,285.0,0.374
+drop,relaxed,project rotor 12:1,0.045,soft foot,0.1,1614.0,375.8,52.7,129.3,309.1,0.374
+drop,relaxed,M8325s 8.5:1,0.03925,soft foot,0.1,1614.0,369.9,51.6,129.3,293.9,0.374
+drop,relaxed,M8325s 10.75:1,0.06278,soft foot,0.1,1614.0,392.1,55.5,129.3,349.8,0.373
+drop,relaxed,M8325s 12:1,0.07823,soft foot,0.1,1614.0,404.0,57.5,129.3,379.3,0.374
+drop,relaxed,MAD8318 10:1,0.0595,soft foot,0.1,1614.0,389.3,55.1,129.3,342.9,0.372
+drop,relaxed,MAD8318 12:1,0.08568,soft foot,0.1,1614.0,409.2,58.4,129.3,392.1,0.374
+drop,relaxed,MAD8318 14:1,0.11662,soft foot,0.1,1614.0,427.4,61.2,129.3,437.1,0.374
+drop,relaxed,RI115-PH 5.5:1,0.01077,soft foot,0.1,1614.0,331.2,44.5,129.3,192.3,0.36
+drop,relaxed,RI115-PH 7.5:1,0.02003,soft foot,0.1,1614.0,346.2,47.2,129.3,231.8,0.366
+drop,relaxed,RI85-PH 15.5:1,0.01807,soft foot,0.1,1614.0,343.2,46.6,129.3,224.2,0.36
+drop,relaxed,RI85-PH 18:1,0.02436,soft foot,0.1,1614.0,352.3,48.3,129.3,247.7,0.377
+drop,relaxed,"RobStride 04, printed inertia",0.04,soft foot,0.1,1614.0,370.7,51.8,129.3,295.9,0.374
+drop,relaxed,"RobStride 04, 3.4 x printed",0.136,soft foot,0.1,1614.0,436.7,62.5,129.3,460.4,0.373
+drop,relaxed,"RobStride 03, printed inertia",0.02,soft foot,0.1,1614.0,346.1,47.2,129.3,231.7,0.366
+drop,relaxed,"RobStride 03, measured inertia",0.0735,soft foot,0.1,1614.0,400.6,57.0,129.3,370.8,0.374
+drop,relaxed,project rotor 8:1,0.02,soft foot,0.1,21762.0,355.2,48.0,129.3,231.7,0.341
+drop,relaxed,project rotor 10:1,0.03125,soft foot,0.1,21762.0,374.8,51.3,129.3,270.5,0.361
+drop,relaxed,project rotor 10.75:1,0.03611,soft foot,0.1,21762.0,382.7,52.6,129.3,285.0,0.361
+drop,relaxed,project rotor 12:1,0.045,soft foot,0.1,21762.0,396.4,54.8,129.3,309.1,0.355
+drop,relaxed,M8325s 8.5:1,0.03925,soft foot,0.1,21762.0,387.7,53.4,129.3,293.9,0.358
+drop,relaxed,M8325s 10.75:1,0.06278,soft foot,0.1,21762.0,420.9,58.6,129.3,349.8,0.355
+drop,relaxed,M8325s 12:1,0.07823,soft foot,0.1,21762.0,439.3,61.5,129.3,379.3,0.353
+drop,relaxed,MAD8318 10:1,0.0595,soft foot,0.1,21762.0,416.6,58.0,129.3,342.9,0.356
+drop,relaxed,MAD8318 12:1,0.08568,soft foot,0.1,21762.0,447.1,62.7,129.3,392.1,0.354
+drop,relaxed,MAD8318 14:1,0.11662,soft foot,0.1,21762.0,473.8,66.9,129.3,437.1,0.355
+drop,relaxed,RI115-PH 5.5:1,0.01077,soft foot,0.1,21762.0,337.2,44.7,129.3,192.3,0.346
+drop,relaxed,RI115-PH 7.5:1,0.02003,soft foot,0.1,21762.0,355.3,48.0,129.3,231.8,0.341
+drop,relaxed,RI85-PH 15.5:1,0.01807,soft foot,0.1,21762.0,351.7,47.3,129.3,224.2,0.342
+drop,relaxed,RI85-PH 18:1,0.02436,soft foot,0.1,21762.0,363.0,49.3,129.3,247.7,0.35
+drop,relaxed,"RobStride 04, printed inertia",0.04,soft foot,0.1,21762.0,388.8,53.6,129.3,295.9,0.357
+drop,relaxed,"RobStride 04, 3.4 x printed",0.136,soft foot,0.1,21762.0,487.1,69.0,129.3,460.4,0.355
+drop,relaxed,"RobStride 03, printed inertia",0.02,soft foot,0.1,21762.0,355.2,48.0,129.3,231.7,0.341
+drop,relaxed,"RobStride 03, measured inertia",0.0735,soft foot,0.1,21762.0,434.0,60.7,129.3,370.8,0.353
+drop,motor off,project rotor 8:1,0.02,soft foot,0.1,1614.0,198.9,22.4,129.3,231.7,4.076
+drop,motor off,project rotor 10:1,0.03125,soft foot,0.1,1614.0,231.6,27.0,129.3,270.5,3.844
+drop,motor off,project rotor 10.75:1,0.03611,soft foot,0.1,1614.0,243.7,29.5,129.3,285.0,3.746
+drop,motor off,project rotor 12:1,0.045,soft foot,0.1,1614.0,263.9,33.5,129.3,309.1,3.588
+drop,motor off,M8325s 8.5:1,0.03925,soft foot,0.1,1614.0,251.1,31.0,129.3,293.9,3.685
+drop,motor off,M8325s 10.75:1,0.06278,soft foot,0.1,1614.0,299.1,39.8,129.3,349.8,3.393
+drop,motor off,M8325s 12:1,0.07823,soft foot,0.1,1614.0,325.0,44.0,129.3,379.3,3.267
+drop,motor off,MAD8318 10:1,0.0595,soft foot,0.1,1614.0,293.1,38.8,129.3,342.9,3.422
+drop,motor off,MAD8318 12:1,0.08568,soft foot,0.1,1614.0,336.2,45.8,129.3,392.1,3.212
+drop,motor off,MAD8318 14:1,0.11662,soft foot,0.1,1614.0,375.6,52.0,129.3,437.1,2.987
+drop,motor off,RI115-PH 5.5:1,0.01077,soft foot,0.1,1614.0,163.8,16.9,129.3,192.3,4.164
+drop,motor off,RI115-PH 7.5:1,0.02003,soft foot,0.1,1614.0,199.0,22.4,129.3,231.8,4.075
+drop,motor off,RI85-PH 15.5:1,0.01807,soft foot,0.1,1614.0,192.3,21.5,129.3,224.2,4.107
+drop,motor off,RI85-PH 18:1,0.02436,soft foot,0.1,1614.0,212.6,24.2,129.3,247.7,3.992
+drop,motor off,"RobStride 04, printed inertia",0.04,soft foot,0.1,1614.0,252.8,31.4,129.3,295.9,3.671
+drop,motor off,"RobStride 04, 3.4 x printed",0.136,soft foot,0.1,1614.0,395.5,55.1,129.3,460.4,2.855
+drop,motor off,"RobStride 03, printed inertia",0.02,soft foot,0.1,1614.0,198.9,22.4,129.3,231.7,4.076
+drop,motor off,"RobStride 03, measured inertia",0.0735,soft foot,0.1,1614.0,317.5,42.8,129.3,370.8,3.302
+drop,motor off,project rotor 8:1,0.02,soft foot,0.1,21762.0,204.7,21.5,129.3,231.7,4.07
+drop,motor off,project rotor 10:1,0.03125,soft foot,0.1,21762.0,242.8,28.4,129.3,270.5,3.881
+drop,motor off,project rotor 10.75:1,0.03611,soft foot,0.1,21762.0,257.2,30.8,129.3,285.0,3.79
+drop,motor off,project rotor 12:1,0.045,soft foot,0.1,21762.0,280.9,34.8,129.3,309.1,3.625
+drop,motor off,M8325s 8.5:1,0.03925,soft foot,0.1,21762.0,265.9,32.3,129.3,293.9,3.731
+drop,motor off,M8325s 10.75:1,0.06278,soft foot,0.1,21762.0,320.9,41.5,129.3,349.8,3.363
+drop,motor off,M8325s 12:1,0.07823,soft foot,0.1,21762.0,349.9,46.2,129.3,379.3,3.221
+drop,motor off,MAD8318 10:1,0.0595,soft foot,0.1,21762.0,314.2,40.4,129.3,342.9,3.401
+drop,motor off,MAD8318 12:1,0.08568,soft foot,0.1,21762.0,362.3,48.3,129.3,392.1,3.164
+drop,motor off,MAD8318 14:1,0.11662,soft foot,0.1,21762.0,406.1,55.3,129.3,437.1,2.946
+drop,motor off,RI115-PH 5.5:1,0.01077,soft foot,0.1,21762.0,166.1,14.6,129.3,192.3,4.126
+drop,motor off,RI115-PH 7.5:1,0.02003,soft foot,0.1,21762.0,204.8,21.5,129.3,231.8,4.07
+drop,motor off,RI85-PH 15.5:1,0.01807,soft foot,0.1,21762.0,197.3,20.3,129.3,224.2,4.095
+drop,motor off,RI85-PH 18:1,0.02436,soft foot,0.1,21762.0,220.4,24.3,129.3,247.7,4.003
+drop,motor off,"RobStride 04, printed inertia",0.04,soft foot,0.1,21762.0,267.9,32.7,129.3,295.9,3.717
+drop,motor off,"RobStride 04, 3.4 x printed",0.136,soft foot,0.1,21762.0,428.6,58.9,129.3,460.4,2.818
+drop,motor off,"RobStride 03, printed inertia",0.02,soft foot,0.1,21762.0,204.7,21.5,129.3,231.7,4.07
+drop,motor off,"RobStride 03, measured inertia",0.0735,soft foot,0.1,21762.0,341.5,44.9,129.3,370.8,3.26
+drop,pushing,project rotor 8:1,0.02,rubber foot,0.02,1614.0,301.9,43.3,272.8,339.5,0.04
+drop,pushing,project rotor 10:1,0.03125,rubber foot,0.02,1614.0,312.1,44.9,272.8,367.7,0.041
+drop,pushing,project rotor 10.75:1,0.03611,rubber foot,0.02,1614.0,316.5,45.6,272.8,378.6,0.041
+drop,pushing,project rotor 12:1,0.045,rubber foot,0.02,1614.0,324.2,46.8,272.8,396.9,0.041
+drop,pushing,M8325s 8.5:1,0.03925,rubber foot,0.02,1614.0,319.3,46.0,272.8,385.3,0.041
+drop,pushing,M8325s 10.75:1,0.06278,rubber foot,0.02,1614.0,337.7,48.8,272.8,428.4,0.042
+drop,pushing,M8325s 12:1,0.07823,rubber foot,0.02,1614.0,347.6,50.3,272.8,451.6,0.046
+drop,pushing,MAD8318 10:1,0.0595,rubber foot,0.02,1614.0,335.4,48.5,272.8,423.0,0.042
+drop,pushing,MAD8318 12:1,0.08568,rubber foot,0.02,1614.0,351.8,50.9,272.8,461.7,0.048
+drop,pushing,MAD8318 14:1,0.11662,rubber foot,0.02,1614.0,366.6,53.2,272.8,497.8,0.05
+drop,pushing,RI115-PH 5.5:1,0.01077,rubber foot,0.02,1614.0,293.3,41.9,272.8,312.1,0.039
+drop,pushing,RI115-PH 7.5:1,0.02003,rubber foot,0.02,1614.0,301.9,43.3,272.8,339.6,0.04
+drop,pushing,RI85-PH 15.5:1,0.01807,rubber foot,0.02,1614.0,300.1,43.0,272.8,334.1,0.04
+drop,pushing,RI85-PH 18:1,0.02436,rubber foot,0.02,1614.0,305.8,43.9,272.8,351.0,0.04
+drop,pushing,"RobStride 04, printed inertia",0.04,rubber foot,0.02,1614.0,319.9,46.1,272.8,386.9,0.041
+drop,pushing,"RobStride 04, 3.4 x printed",0.136,rubber foot,0.02,1614.0,374.1,54.3,272.8,516.6,0.05
+drop,pushing,"RobStride 03, printed inertia",0.02,rubber foot,0.02,1614.0,301.9,43.3,272.8,339.5,0.04
+drop,pushing,"RobStride 03, measured inertia",0.0735,rubber foot,0.02,1614.0,344.7,49.9,272.8,444.8,0.045
+drop,pushing,project rotor 8:1,0.02,rubber foot,0.02,21762.0,326.2,44.9,272.8,339.5,0.033
+drop,pushing,project rotor 10:1,0.03125,rubber foot,0.02,21762.0,344.7,47.8,272.8,367.7,0.033
+drop,pushing,project rotor 10.75:1,0.03611,rubber foot,0.02,21762.0,351.9,49.0,272.8,378.6,0.034
+drop,pushing,project rotor 12:1,0.045,rubber foot,0.02,21762.0,364.1,50.9,272.8,396.9,0.034
+drop,pushing,M8325s 8.5:1,0.03925,rubber foot,0.02,21762.0,356.4,49.7,272.8,385.3,0.034
+drop,pushing,M8325s 10.75:1,0.06278,rubber foot,0.02,21762.0,384.7,54.1,272.8,428.4,0.034
+drop,pushing,M8325s 12:1,0.07823,rubber foot,0.02,21762.0,399.7,56.4,272.8,451.6,0.034
+drop,pushing,MAD8318 10:1,0.0595,rubber foot,0.02,21762.0,381.2,53.6,272.8,423.0,0.034
+drop,pushing,MAD8318 12:1,0.08568,rubber foot,0.02,21762.0,406.1,57.4,272.8,461.7,0.035
+drop,pushing,MAD8318 14:1,0.11662,rubber foot,0.02,21762.0,428.5,60.8,272.8,497.8,0.035
+drop,pushing,RI115-PH 5.5:1,0.01077,rubber foot,0.02,21762.0,309.5,42.4,272.8,312.1,0.033
+drop,pushing,RI115-PH 7.5:1,0.02003,rubber foot,0.02,21762.0,326.3,44.9,272.8,339.6,0.033
+drop,pushing,RI85-PH 15.5:1,0.01807,rubber foot,0.02,21762.0,322.8,44.4,272.8,334.1,0.033
+drop,pushing,RI85-PH 18:1,0.02436,rubber foot,0.02,21762.0,333.7,46.1,272.8,351.0,0.033
+drop,pushing,"RobStride 04, printed inertia",0.04,rubber foot,0.02,21762.0,357.4,49.8,272.8,386.9,0.034
+drop,pushing,"RobStride 04, 3.4 x printed",0.136,rubber foot,0.02,21762.0,440.1,62.6,272.8,516.6,0.036
+drop,pushing,"RobStride 03, printed inertia",0.02,rubber foot,0.02,21762.0,326.2,44.9,272.8,339.5,0.033
+drop,pushing,"RobStride 03, measured inertia",0.0735,rubber foot,0.02,21762.0,395.3,55.7,272.8,444.8,0.034
+drop,relaxed,project rotor 8:1,0.02,rubber foot,0.02,1614.0,231.8,33.9,101.0,182.4,0.216
+drop,relaxed,project rotor 10:1,0.03125,rubber foot,0.02,1614.0,234.1,34.2,101.0,213.4,0.217
+drop,relaxed,project rotor 10.75:1,0.03611,rubber foot,0.02,1614.0,235.9,34.4,101.0,225.1,0.217
+drop,relaxed,project rotor 12:1,0.045,rubber foot,0.02,1614.0,241.1,35.1,101.0,244.5,0.218
+drop,relaxed,M8325s 8.5:1,0.03925,rubber foot,0.02,1614.0,237.5,34.6,101.0,232.2,0.217
+drop,relaxed,M8325s 10.75:1,0.06278,rubber foot,0.02,1614.0,254.8,36.9,101.0,277.4,0.219
+drop,relaxed,M8325s 12:1,0.07823,rubber foot,0.02,1614.0,266.8,38.6,101.0,301.3,0.22
+drop,relaxed,MAD8318 10:1,0.0595,rubber foot,0.02,1614.0,252.2,36.6,101.0,271.8,0.218
+drop,relaxed,MAD8318 12:1,0.08568,rubber foot,0.02,1614.0,272.3,39.4,101.0,311.7,0.22
+drop,relaxed,MAD8318 14:1,0.11662,rubber foot,0.02,1614.0,292.4,42.3,101.0,348.4,0.222
+drop,relaxed,RI115-PH 5.5:1,0.01077,rubber foot,0.02,1614.0,231.1,33.7,101.0,151.0,0.216
+drop,relaxed,RI115-PH 7.5:1,0.02003,rubber foot,0.02,1614.0,231.8,33.9,101.0,182.5,0.216
+drop,relaxed,RI85-PH 15.5:1,0.01807,rubber foot,0.02,1614.0,231.6,33.8,101.0,176.3,0.216
+drop,relaxed,RI85-PH 18:1,0.02436,rubber foot,0.02,1614.0,232.5,34.0,101.0,195.2,0.216
+drop,relaxed,"RobStride 04, printed inertia",0.04,rubber foot,0.02,1614.0,238.0,34.7,101.0,233.9,0.217
+drop,relaxed,"RobStride 04, 3.4 x printed",0.136,rubber foot,0.02,1614.0,303.1,43.8,101.0,367.5,0.223
+drop,relaxed,"RobStride 03, printed inertia",0.02,rubber foot,0.02,1614.0,231.8,33.9,101.0,182.4,0.216
+drop,relaxed,"RobStride 03, measured inertia",0.0735,rubber foot,0.02,1614.0,263.2,38.1,101.0,294.4,0.219
+drop,relaxed,project rotor 8:1,0.02,rubber foot,0.02,21762.0,240.5,35.0,101.0,182.4,0.203
+drop,relaxed,project rotor 10:1,0.03125,rubber foot,0.02,21762.0,252.3,36.1,101.0,213.4,0.204
+drop,relaxed,project rotor 10.75:1,0.03611,rubber foot,0.02,21762.0,259.2,36.9,101.0,225.1,0.204
+drop,relaxed,project rotor 12:1,0.045,rubber foot,0.02,21762.0,272.0,38.4,101.0,244.5,0.205
+drop,relaxed,M8325s 8.5:1,0.03925,rubber foot,0.02,21762.0,263.7,37.4,101.0,232.2,0.205
+drop,relaxed,M8325s 10.75:1,0.06278,rubber foot,0.02,21762.0,296.1,41.6,101.0,277.4,0.207
+drop,relaxed,M8325s 12:1,0.07823,rubber foot,0.02,21762.0,314.4,44.2,101.0,301.3,0.208
+drop,relaxed,MAD8318 10:1,0.0595,rubber foot,0.02,21762.0,291.9,41.0,101.0,271.8,0.206
+drop,relaxed,MAD8318 12:1,0.08568,rubber foot,0.02,21762.0,322.4,45.3,101.0,311.7,0.208
+drop,relaxed,MAD8318 14:1,0.11662,rubber foot,0.02,21762.0,351.2,49.5,101.0,348.4,0.211
+drop,relaxed,RI115-PH 5.5:1,0.01077,rubber foot,0.02,21762.0,239.1,34.9,101.0,151.0,0.202
+drop,relaxed,RI115-PH 7.5:1,0.02003,rubber foot,0.02,21762.0,240.5,35.0,101.0,182.5,0.203
+drop,relaxed,RI85-PH 15.5:1,0.01807,rubber foot,0.02,21762.0,239.6,34.9,101.0,176.3,0.203
+drop,relaxed,RI85-PH 18:1,0.02436,rubber foot,0.02,21762.0,243.9,35.3,101.0,195.2,0.203
+drop,relaxed,"RobStride 04, printed inertia",0.04,rubber foot,0.02,21762.0,264.8,37.6,101.0,233.9,0.205
+drop,relaxed,"RobStride 04, 3.4 x printed",0.136,rubber foot,0.02,21762.0,366.3,51.7,101.0,367.5,0.212
+drop,relaxed,"RobStride 03, printed inertia",0.02,rubber foot,0.02,21762.0,240.5,35.0,101.0,182.4,0.203
+drop,relaxed,"RobStride 03, measured inertia",0.0735,rubber foot,0.02,21762.0,309.0,43.4,101.0,294.4,0.207
+drop,motor off,project rotor 8:1,0.02,rubber foot,0.02,1614.0,134.7,17.6,101.0,182.4,2.795
+drop,motor off,project rotor 10:1,0.03125,rubber foot,0.02,1614.0,160.4,20.7,101.0,213.4,2.676
+drop,motor off,project rotor 10.75:1,0.03611,rubber foot,0.02,1614.0,169.5,21.8,101.0,225.1,2.63
+drop,motor off,project rotor 12:1,0.045,rubber foot,0.02,1614.0,184.0,23.7,101.0,244.5,2.557
+drop,motor off,M8325s 8.5:1,0.03925,rubber foot,0.02,1614.0,174.9,22.4,101.0,232.2,2.604
+drop,motor off,M8325s 10.75:1,0.06278,rubber foot,0.02,1614.0,207.5,27.8,101.0,277.4,2.402
+drop,motor off,M8325s 12:1,0.07823,rubber foot,0.02,1614.0,224.5,30.8,101.0,301.3,2.279
+drop,motor off,MAD8318 10:1,0.0595,rubber foot,0.02,1614.0,203.5,27.1,101.0,271.8,2.429
+drop,motor off,MAD8318 12:1,0.08568,rubber foot,0.02,1614.0,231.9,32.1,101.0,311.7,2.224
+drop,motor off,MAD8318 14:1,0.11662,rubber foot,0.02,1614.0,258.5,36.5,101.0,348.4,2.03
+drop,motor off,RI115-PH 5.5:1,0.01077,rubber foot,0.02,1614.0,108.0,13.5,101.0,151.0,2.902
+drop,motor off,RI115-PH 7.5:1,0.02003,rubber foot,0.02,1614.0,134.8,17.6,101.0,182.5,2.794
+drop,motor off,RI85-PH 15.5:1,0.01807,rubber foot,0.02,1614.0,129.5,16.9,101.0,176.3,2.817
+drop,motor off,RI85-PH 18:1,0.02436,rubber foot,0.02,1614.0,145.6,18.9,101.0,195.2,2.751
+drop,motor off,"RobStride 04, printed inertia",0.04,rubber foot,0.02,1614.0,176.1,22.6,101.0,233.9,2.598
+drop,motor off,"RobStride 04, 3.4 x printed",0.136,rubber foot,0.02,1614.0,272.5,38.6,101.0,367.5,1.928
+drop,motor off,"RobStride 03, printed inertia",0.02,rubber foot,0.02,1614.0,134.7,17.6,101.0,182.4,2.795
+drop,motor off,"RobStride 03, measured inertia",0.0735,rubber foot,0.02,1614.0,219.5,30.0,101.0,294.4,2.315
+drop,motor off,project rotor 8:1,0.02,rubber foot,0.02,21762.0,160.8,17.5,101.0,182.4,2.798
+drop,motor off,project rotor 10:1,0.03125,rubber foot,0.02,21762.0,190.7,22.2,101.0,213.4,2.683
+drop,motor off,project rotor 10.75:1,0.03611,rubber foot,0.02,21762.0,201.9,24.3,101.0,225.1,2.638
+drop,motor off,project rotor 12:1,0.045,rubber foot,0.02,21762.0,220.6,27.6,101.0,244.5,2.546
+drop,motor off,M8325s 8.5:1,0.03925,rubber foot,0.02,21762.0,208.8,25.5,101.0,232.2,2.605
+drop,motor off,M8325s 10.75:1,0.06278,rubber foot,0.02,21762.0,252.5,32.8,101.0,277.4,2.413
+drop,motor off,M8325s 12:1,0.07823,rubber foot,0.02,21762.0,275.5,36.6,101.0,301.3,2.298
+drop,motor off,MAD8318 10:1,0.0595,rubber foot,0.02,21762.0,247.1,31.9,101.0,271.8,2.437
+drop,motor off,MAD8318 12:1,0.08568,rubber foot,0.02,21762.0,285.5,38.2,101.0,311.7,2.243
+drop,motor off,MAD8318 14:1,0.11662,rubber foot,0.02,21762.0,320.6,43.8,101.0,348.4,2.033
+drop,motor off,RI115-PH 5.5:1,0.01077,rubber foot,0.02,21762.0,130.1,12.1,101.0,151.0,2.903
+drop,motor off,RI115-PH 7.5:1,0.02003,rubber foot,0.02,21762.0,160.9,17.5,101.0,182.5,2.798
+drop,motor off,RI85-PH 15.5:1,0.01807,rubber foot,0.02,21762.0,155.0,16.5,101.0,176.3,2.82
+drop,motor off,RI85-PH 18:1,0.02436,rubber foot,0.02,21762.0,173.2,19.4,101.0,195.2,2.753
+drop,motor off,"RobStride 04, printed inertia",0.04,rubber foot,0.02,21762.0,210.4,25.8,101.0,233.9,2.597
+drop,motor off,"RobStride 04, 3.4 x printed",0.136,rubber foot,0.02,21762.0,338.6,46.6,101.0,367.5,1.921
+drop,motor off,"RobStride 03, printed inertia",0.02,rubber foot,0.02,21762.0,160.8,17.5,101.0,182.4,2.798
+drop,motor off,"RobStride 03, measured inertia",0.0735,rubber foot,0.02,21762.0,268.8,35.5,101.0,294.4,2.333
+drop,pushing,project rotor 8:1,0.02,rubber foot,0.05,1614.0,370.9,51.5,313.4,424.5,0.069
+drop,pushing,project rotor 10:1,0.03125,rubber foot,0.05,1614.0,395.2,55.8,313.4,468.8,0.077
+drop,pushing,project rotor 10.75:1,0.03611,rubber foot,0.05,1614.0,404.6,57.4,313.4,485.6,0.077
+drop,pushing,project rotor 12:1,0.045,rubber foot,0.05,1614.0,420.1,59.9,313.4,513.5,0.077
+drop,pushing,M8325s 8.5:1,0.03925,rubber foot,0.05,1614.0,410.4,58.3,313.4,495.8,0.077
+drop,pushing,M8325s 10.75:1,0.06278,rubber foot,0.05,1614.0,445.8,63.8,313.4,561.0,0.078
+drop,pushing,M8325s 12:1,0.07823,rubber foot,0.05,1614.0,463.7,66.6,313.4,595.5,0.077
+drop,pushing,MAD8318 10:1,0.0595,rubber foot,0.05,1614.0,441.5,63.2,313.4,552.9,0.078
+drop,pushing,MAD8318 12:1,0.08568,rubber foot,0.05,1614.0,471.3,67.7,313.4,610.5,0.077
+drop,pushing,MAD8318 14:1,0.11662,rubber foot,0.05,1614.0,497.0,71.7,313.4,663.4,0.077
+drop,pushing,RI115-PH 5.5:1,0.01077,rubber foot,0.05,1614.0,348.3,46.8,313.4,380.4,0.071
+drop,pushing,RI115-PH 7.5:1,0.02003,rubber foot,0.05,1614.0,371.0,51.6,313.4,424.6,0.069
+drop,pushing,RI85-PH 15.5:1,0.01807,rubber foot,0.05,1614.0,366.3,50.7,313.4,416.0,0.069
+drop,pushing,RI85-PH 18:1,0.02436,rubber foot,0.05,1614.0,380.8,53.4,313.4,442.7,0.074
+drop,pushing,"RobStride 04, printed inertia",0.04,rubber foot,0.05,1614.0,411.7,58.5,313.4,498.2,0.077
+drop,pushing,"RobStride 04, 3.4 x printed",0.136,rubber foot,0.05,1614.0,509.8,73.7,313.4,690.7,0.077
+drop,pushing,"RobStride 03, printed inertia",0.02,rubber foot,0.05,1614.0,370.9,51.5,313.4,424.5,0.069
+drop,pushing,"RobStride 03, measured inertia",0.0735,rubber foot,0.05,1614.0,458.6,65.8,313.4,585.5,0.077
+drop,pushing,project rotor 8:1,0.02,rubber foot,0.05,21762.0,415.2,54.3,313.4,424.5,0.063
+drop,pushing,project rotor 10:1,0.03125,rubber foot,0.05,21762.0,450.6,60.2,313.4,468.8,0.06
+drop,pushing,project rotor 10.75:1,0.03611,rubber foot,0.05,21762.0,463.7,62.4,313.4,485.6,0.06
+drop,pushing,project rotor 12:1,0.045,rubber foot,0.05,21762.0,485.5,66.0,313.4,513.5,0.065
+drop,pushing,M8325s 8.5:1,0.03925,rubber foot,0.05,21762.0,471.8,63.7,313.4,495.8,0.062
+drop,pushing,M8325s 10.75:1,0.06278,rubber foot,0.05,21762.0,521.8,71.8,313.4,561.0,0.067
+drop,pushing,M8325s 12:1,0.07823,rubber foot,0.05,21762.0,547.6,76.0,313.4,595.5,0.069
+drop,pushing,MAD8318 10:1,0.0595,rubber foot,0.05,21762.0,515.8,70.9,313.4,552.9,0.067
+drop,pushing,MAD8318 12:1,0.08568,rubber foot,0.05,21762.0,558.5,77.7,313.4,610.5,0.069
+drop,pushing,MAD8318 14:1,0.11662,rubber foot,0.05,21762.0,596.5,83.8,313.4,663.4,0.072
+drop,pushing,RI115-PH 5.5:1,0.01077,rubber foot,0.05,21762.0,379.8,48.7,313.4,380.4,0.062
+drop,pushing,RI115-PH 7.5:1,0.02003,rubber foot,0.05,21762.0,415.3,54.3,313.4,424.6,0.063
+drop,pushing,RI85-PH 15.5:1,0.01807,rubber foot,0.05,21762.0,408.4,53.2,313.4,416.0,0.064
+drop,pushing,RI85-PH 18:1,0.02436,rubber foot,0.05,21762.0,429.8,56.8,313.4,442.7,0.062
+drop,pushing,"RobStride 04, printed inertia",0.04,rubber foot,0.05,21762.0,473.7,64.0,313.4,498.2,0.063
+drop,pushing,"RobStride 04, 3.4 x printed",0.136,rubber foot,0.05,21762.0,615.7,86.8,313.4,690.7,0.072
+drop,pushing,"RobStride 03, printed inertia",0.02,rubber foot,0.05,21762.0,415.2,54.3,313.4,424.5,0.063
+drop,pushing,"RobStride 03, measured inertia",0.0735,rubber foot,0.05,21762.0,540.2,74.8,313.4,585.5,0.068
+drop,relaxed,project rotor 8:1,0.02,rubber foot,0.05,1614.0,314.8,45.1,157.4,281.0,0.256
+drop,relaxed,project rotor 10:1,0.03125,rubber foot,0.05,1614.0,328.5,47.4,157.4,327.4,0.257
+drop,relaxed,project rotor 10.75:1,0.03611,rubber foot,0.05,1614.0,335.3,48.4,157.4,344.8,0.257
+drop,relaxed,project rotor 12:1,0.045,rubber foot,0.05,1614.0,347.9,50.3,157.4,373.6,0.258
+drop,relaxed,M8325s 8.5:1,0.03925,rubber foot,0.05,1614.0,339.7,49.1,157.4,355.4,0.258
+drop,relaxed,M8325s 10.75:1,0.06278,rubber foot,0.05,1614.0,371.9,53.8,157.4,422.2,0.26
+drop,relaxed,M8325s 12:1,0.07823,rubber foot,0.05,1614.0,390.4,56.5,157.4,457.3,0.263
+drop,relaxed,MAD8318 10:1,0.0595,rubber foot,0.05,1614.0,367.7,53.2,157.4,414.0,0.26
+drop,relaxed,MAD8318 12:1,0.08568,rubber foot,0.05,1614.0,398.5,57.7,157.4,472.4,0.264
+drop,relaxed,MAD8318 14:1,0.11662,rubber foot,0.05,1614.0,427.7,61.9,157.4,525.8,0.266
+drop,relaxed,RI115-PH 5.5:1,0.01077,rubber foot,0.05,1614.0,305.6,43.4,157.4,233.6,0.255
+drop,relaxed,RI115-PH 7.5:1,0.02003,rubber foot,0.05,1614.0,314.8,45.1,157.4,281.1,0.256
+drop,relaxed,RI85-PH 15.5:1,0.01807,rubber foot,0.05,1614.0,312.8,44.7,157.4,271.9,0.256
+drop,relaxed,RI85-PH 18:1,0.02436,rubber foot,0.05,1614.0,319.7,46.0,157.4,300.2,0.256
+drop,relaxed,"RobStride 04, printed inertia",0.04,rubber foot,0.05,1614.0,340.8,49.3,157.4,357.9,0.258
+drop,relaxed,"RobStride 04, 3.4 x printed",0.136,rubber foot,0.05,1614.0,442.8,64.1,157.4,553.2,0.267
+drop,relaxed,"RobStride 03, printed inertia",0.02,rubber foot,0.05,1614.0,314.8,45.1,157.4,281.0,0.256
+drop,relaxed,"RobStride 03, measured inertia",0.0735,rubber foot,0.05,1614.0,384.9,55.7,157.4,447.1,0.262
+drop,relaxed,project rotor 8:1,0.02,rubber foot,0.05,21762.0,344.2,46.8,157.4,281.0,0.249
+drop,relaxed,project rotor 10:1,0.03125,rubber foot,0.05,21762.0,373.8,51.3,157.4,327.4,0.25
+drop,relaxed,project rotor 10.75:1,0.03611,rubber foot,0.05,21762.0,386.0,53.1,157.4,344.8,0.25
+drop,relaxed,project rotor 12:1,0.045,rubber foot,0.05,21762.0,407.0,56.3,157.4,373.6,0.25
+drop,relaxed,M8325s 8.5:1,0.03925,rubber foot,0.05,21762.0,393.6,54.3,157.4,355.4,0.25
+drop,relaxed,M8325s 10.75:1,0.06278,rubber foot,0.05,21762.0,443.7,61.8,157.4,422.2,0.251
+drop,relaxed,M8325s 12:1,0.07823,rubber foot,0.05,21762.0,470.9,65.9,157.4,457.3,0.251
+drop,relaxed,MAD8318 10:1,0.0595,rubber foot,0.05,21762.0,437.5,60.9,157.4,414.0,0.251
+drop,relaxed,MAD8318 12:1,0.08568,rubber foot,0.05,21762.0,482.8,67.7,157.4,472.4,0.251
+drop,relaxed,MAD8318 14:1,0.11662,rubber foot,0.05,21762.0,524.8,73.9,157.4,525.8,0.251
+drop,relaxed,RI115-PH 5.5:1,0.01077,rubber foot,0.05,21762.0,321.2,43.4,157.4,233.6,0.248
+drop,relaxed,RI115-PH 7.5:1,0.02003,rubber foot,0.05,21762.0,344.3,46.8,157.4,281.1,0.249
+drop,relaxed,RI85-PH 15.5:1,0.01807,rubber foot,0.05,21762.0,339.1,46.1,157.4,271.9,0.249
+drop,relaxed,RI85-PH 18:1,0.02436,rubber foot,0.05,21762.0,355.7,48.5,157.4,300.2,0.249
+drop,relaxed,"RobStride 04, printed inertia",0.04,rubber foot,0.05,21762.0,395.4,54.6,157.4,357.9,0.25
+drop,relaxed,"RobStride 04, 3.4 x printed",0.136,rubber foot,0.05,21762.0,546.6,77.1,157.4,553.2,0.252
+drop,relaxed,"RobStride 03, printed inertia",0.02,rubber foot,0.05,21762.0,344.2,46.8,157.4,281.0,0.249
+drop,relaxed,"RobStride 03, measured inertia",0.0735,rubber foot,0.05,21762.0,463.0,64.7,157.4,447.1,0.251
+drop,motor off,project rotor 8:1,0.02,rubber foot,0.05,1614.0,203.8,27.0,157.4,281.0,3.36
+drop,motor off,project rotor 10:1,0.03125,rubber foot,0.05,1614.0,242.1,31.7,157.4,327.4,3.228
+drop,motor off,project rotor 10.75:1,0.03611,rubber foot,0.05,1614.0,255.6,33.3,157.4,344.8,3.196
+drop,motor off,project rotor 12:1,0.045,rubber foot,0.05,1614.0,277.0,36.0,157.4,373.6,3.12
+drop,motor off,M8325s 8.5:1,0.03925,rubber foot,0.05,1614.0,263.6,34.2,157.4,355.4,3.171
+drop,motor off,M8325s 10.75:1,0.06278,rubber foot,0.05,1614.0,311.3,41.7,157.4,422.2,2.949
+drop,motor off,M8325s 12:1,0.07823,rubber foot,0.05,1614.0,335.5,46.0,157.4,457.3,2.806
+drop,motor off,MAD8318 10:1,0.0595,rubber foot,0.05,1614.0,305.6,40.6,157.4,414.0,2.98
+drop,motor off,MAD8318 12:1,0.08568,rubber foot,0.05,1614.0,346.0,47.8,157.4,472.4,2.741
+drop,motor off,MAD8318 14:1,0.11662,rubber foot,0.05,1614.0,383.4,54.1,157.4,525.8,2.495
+drop,motor off,RI115-PH 5.5:1,0.01077,rubber foot,0.05,1614.0,164.3,20.8,157.4,233.6,3.478
+drop,motor off,RI115-PH 7.5:1,0.02003,rubber foot,0.05,1614.0,203.9,27.0,157.4,281.1,3.359
+drop,motor off,RI85-PH 15.5:1,0.01807,rubber foot,0.05,1614.0,195.9,26.0,157.4,271.9,3.392
+drop,motor off,RI85-PH 18:1,0.02436,rubber foot,0.05,1614.0,220.0,29.1,157.4,300.2,3.289
+drop,motor off,"RobStride 04, printed inertia",0.04,rubber foot,0.05,1614.0,265.5,34.5,157.4,357.9,3.165
+drop,motor off,"RobStride 04, 3.4 x printed",0.136,rubber foot,0.05,1614.0,402.9,57.2,157.4,553.2,2.359
+drop,motor off,"RobStride 03, printed inertia",0.02,rubber foot,0.05,1614.0,203.8,27.0,157.4,281.0,3.36
+drop,motor off,"RobStride 03, measured inertia",0.0735,rubber foot,0.05,1614.0,328.5,44.8,157.4,447.1,2.848
+drop,motor off,project rotor 8:1,0.02,rubber foot,0.05,21762.0,246.8,26.9,157.4,281.0,3.376
+drop,motor off,project rotor 10:1,0.03125,rubber foot,0.05,21762.0,291.6,33.9,157.4,327.4,3.206
+drop,motor off,project rotor 10.75:1,0.03611,rubber foot,0.05,21762.0,308.3,37.0,157.4,344.8,3.163
+drop,motor off,project rotor 12:1,0.045,rubber foot,0.05,21762.0,336.0,41.9,157.4,373.6,3.099
+drop,motor off,M8325s 8.5:1,0.03925,rubber foot,0.05,21762.0,318.5,38.8,157.4,355.4,3.142
+drop,motor off,M8325s 10.75:1,0.06278,rubber foot,0.05,21762.0,382.9,49.8,157.4,422.2,2.95
+drop,motor off,M8325s 12:1,0.07823,rubber foot,0.05,21762.0,416.7,55.3,157.4,457.3,2.815
+drop,motor off,MAD8318 10:1,0.0595,rubber foot,0.05,21762.0,375.0,48.5,157.4,414.0,2.978
+drop,motor off,MAD8318 12:1,0.08568,rubber foot,0.05,21762.0,431.3,57.7,157.4,472.4,2.752
+drop,motor off,MAD8318 14:1,0.11662,rubber foot,0.05,21762.0,482.2,65.9,157.4,525.8,2.512
+drop,motor off,RI115-PH 5.5:1,0.01077,rubber foot,0.05,21762.0,200.3,18.5,157.4,233.6,3.482
+drop,motor off,RI115-PH 7.5:1,0.02003,rubber foot,0.05,21762.0,247.0,26.9,157.4,281.1,3.376
+drop,motor off,RI85-PH 15.5:1,0.01807,rubber foot,0.05,21762.0,238.0,25.4,157.4,271.9,3.396
+drop,motor off,RI85-PH 18:1,0.02436,rubber foot,0.05,21762.0,265.4,29.9,157.4,300.2,3.317
+drop,motor off,"RobStride 04, printed inertia",0.04,rubber foot,0.05,21762.0,320.8,39.2,157.4,357.9,3.137
+drop,motor off,"RobStride 04, 3.4 x printed",0.136,rubber foot,0.05,21762.0,508.3,70.0,157.4,553.2,2.379
+drop,motor off,"RobStride 03, printed inertia",0.02,rubber foot,0.05,21762.0,246.8,26.9,157.4,281.0,3.376
+drop,motor off,"RobStride 03, measured inertia",0.0735,rubber foot,0.05,21762.0,407.0,53.7,157.4,447.1,2.856
+drop,pushing,project rotor 8:1,0.02,rubber foot,0.1,1614.0,448.3,58.8,366.7,527.9,0.219
+drop,pushing,project rotor 10:1,0.03125,rubber foot,0.1,1614.0,488.0,66.6,366.7,590.2,0.229
+drop,pushing,project rotor 10.75:1,0.03611,rubber foot,0.1,1614.0,502.2,69.3,366.7,613.6,0.225
+drop,pushing,project rotor 12:1,0.045,rubber foot,0.1,1614.0,525.4,73.5,366.7,652.3,0.22
+drop,pushing,M8325s 8.5:1,0.03925,rubber foot,0.1,1614.0,510.8,70.9,366.7,627.8,0.222
+drop,pushing,M8325s 10.75:1,0.06278,rubber foot,0.1,1614.0,563.9,80.0,366.7,717.8,0.225
+drop,pushing,M8325s 12:1,0.07823,rubber foot,0.1,1614.0,591.0,84.4,366.7,765.1,0.231
+drop,pushing,MAD8318 10:1,0.0595,rubber foot,0.1,1614.0,557.4,79.0,366.7,706.7,0.223
+drop,pushing,MAD8318 12:1,0.08568,rubber foot,0.1,1614.0,602.5,86.2,366.7,785.5,0.231
+drop,pushing,MAD8318 14:1,0.11662,rubber foot,0.1,1614.0,641.7,92.3,366.7,857.4,0.224
+drop,pushing,RI115-PH 5.5:1,0.01077,rubber foot,0.1,1614.0,403.7,52.3,366.7,465.0,0.225
+drop,pushing,RI115-PH 7.5:1,0.02003,rubber foot,0.1,1614.0,448.5,58.8,366.7,528.1,0.219
+drop,pushing,RI85-PH 15.5:1,0.01807,rubber foot,0.1,1614.0,439.9,57.3,366.7,515.8,0.221
+drop,pushing,RI85-PH 18:1,0.02436,rubber foot,0.1,1614.0,465.0,62.1,366.7,553.6,0.237
+drop,pushing,"RobStride 04, printed inertia",0.04,rubber foot,0.1,1614.0,512.8,71.2,366.7,631.1,0.222
+drop,pushing,"RobStride 04, 3.4 x printed",0.136,rubber foot,0.1,1614.0,661.1,95.3,366.7,894.4,0.217
+drop,pushing,"RobStride 03, printed inertia",0.02,rubber foot,0.1,1614.0,448.3,58.8,366.7,527.9,0.219
+drop,pushing,"RobStride 03, measured inertia",0.0735,rubber foot,0.1,1614.0,583.2,83.1,366.7,751.4,0.23
+drop,pushing,project rotor 8:1,0.02,rubber foot,0.1,21762.0,512.0,65.0,366.7,527.9,0.207
+drop,pushing,project rotor 10:1,0.03125,rubber foot,0.1,21762.0,565.8,73.8,366.7,590.2,0.194
+drop,pushing,project rotor 10.75:1,0.03611,rubber foot,0.1,21762.0,585.7,77.1,366.7,613.6,0.2
+drop,pushing,project rotor 12:1,0.045,rubber foot,0.1,21762.0,618.4,82.5,366.7,652.3,0.205
+drop,pushing,M8325s 8.5:1,0.03925,rubber foot,0.1,21762.0,597.9,79.1,366.7,627.8,0.208
+drop,pushing,M8325s 10.75:1,0.06278,rubber foot,0.1,21762.0,672.6,91.4,366.7,717.8,0.196
+drop,pushing,M8325s 12:1,0.07823,rubber foot,0.1,21762.0,710.8,97.6,366.7,765.1,0.191
+drop,pushing,MAD8318 10:1,0.0595,rubber foot,0.1,21762.0,663.6,90.0,366.7,706.7,0.197
+drop,pushing,MAD8318 12:1,0.08568,rubber foot,0.1,21762.0,727.1,100.3,366.7,785.5,0.194
+drop,pushing,MAD8318 14:1,0.11662,rubber foot,0.1,21762.0,783.3,109.3,366.7,857.4,0.195
+drop,pushing,RI115-PH 5.5:1,0.01077,rubber foot,0.1,21762.0,457.2,55.9,366.7,465.0,0.206
+drop,pushing,RI115-PH 7.5:1,0.02003,rubber foot,0.1,21762.0,512.1,65.1,366.7,528.1,0.207
+drop,pushing,RI85-PH 15.5:1,0.01807,rubber foot,0.1,21762.0,501.3,63.3,366.7,515.8,0.206
+drop,pushing,RI85-PH 18:1,0.02436,rubber foot,0.1,21762.0,534.1,68.7,366.7,553.6,0.204
+drop,pushing,"RobStride 04, printed inertia",0.04,rubber foot,0.1,21762.0,600.7,79.6,366.7,631.1,0.209
+drop,pushing,"RobStride 04, 3.4 x printed",0.136,rubber foot,0.1,21762.0,811.6,113.8,366.7,894.4,0.198
+drop,pushing,"RobStride 03, printed inertia",0.02,rubber foot,0.1,21762.0,512.0,65.0,366.7,527.9,0.207
+drop,pushing,"RobStride 03, measured inertia",0.0735,rubber foot,0.1,21762.0,699.9,95.9,366.7,751.4,0.19
+drop,relaxed,project rotor 8:1,0.02,rubber foot,0.1,1614.0,392.0,52.7,221.0,392.2,0.347
+drop,relaxed,project rotor 10:1,0.03125,rubber foot,0.1,1614.0,426.4,59.0,221.0,456.1,0.355
+drop,relaxed,project rotor 10.75:1,0.03611,rubber foot,0.1,1614.0,439.6,61.4,221.0,480.0,0.35
+drop,relaxed,project rotor 12:1,0.045,rubber foot,0.1,1614.0,461.7,65.2,221.0,519.4,0.349
+drop,relaxed,M8325s 8.5:1,0.03925,rubber foot,0.1,1614.0,447.7,62.8,221.0,494.5,0.349
+drop,relaxed,M8325s 10.75:1,0.06278,rubber foot,0.1,1614.0,499.6,71.3,221.0,585.6,0.348
+drop,relaxed,M8325s 12:1,0.07823,rubber foot,0.1,1614.0,527.2,75.6,221.0,633.4,0.352
+drop,relaxed,MAD8318 10:1,0.0595,rubber foot,0.1,1614.0,493.2,70.3,221.0,574.5,0.348
+drop,relaxed,MAD8318 12:1,0.08568,rubber foot,0.1,1614.0,539.0,77.4,221.0,653.9,0.355
+drop,relaxed,MAD8318 14:1,0.11662,rubber foot,0.1,1614.0,580.3,83.7,221.0,726.2,0.362
+drop,relaxed,RI115-PH 5.5:1,0.01077,rubber foot,0.1,1614.0,359.2,47.2,221.0,326.7,0.348
+drop,relaxed,RI115-PH 7.5:1,0.02003,rubber foot,0.1,1614.0,392.1,52.7,221.0,392.4,0.347
+drop,relaxed,RI85-PH 15.5:1,0.01807,rubber foot,0.1,1614.0,385.4,51.5,221.0,379.7,0.349
+drop,relaxed,RI85-PH 18:1,0.02436,rubber foot,0.1,1614.0,406.0,55.3,221.0,418.6,0.353
+drop,relaxed,"RobStride 04, printed inertia",0.04,rubber foot,0.1,1614.0,449.6,63.1,221.0,497.8,0.349
+drop,relaxed,"RobStride 04, 3.4 x printed",0.136,rubber foot,0.1,1614.0,601.3,86.9,221.0,763.3,0.364
+drop,relaxed,"RobStride 03, printed inertia",0.02,rubber foot,0.1,1614.0,392.0,52.7,221.0,392.2,0.347
+drop,relaxed,"RobStride 03, measured inertia",0.0735,rubber foot,0.1,1614.0,519.2,74.4,221.0,619.6,0.35
+drop,relaxed,project rotor 8:1,0.02,rubber foot,0.1,21762.0,448.2,57.7,221.0,392.2,0.335
+drop,relaxed,project rotor 10:1,0.03125,rubber foot,0.1,21762.0,499.2,65.8,221.0,456.1,0.331
+drop,relaxed,project rotor 10.75:1,0.03611,rubber foot,0.1,21762.0,518.7,68.9,221.0,480.0,0.329
+drop,relaxed,project rotor 12:1,0.045,rubber foot,0.1,21762.0,551.0,74.0,221.0,519.4,0.337
+drop,relaxed,M8325s 8.5:1,0.03925,rubber foot,0.1,21762.0,530.6,70.7,221.0,494.5,0.331
+drop,relaxed,M8325s 10.75:1,0.06278,rubber foot,0.1,21762.0,605.5,82.6,221.0,585.6,0.329
+drop,relaxed,M8325s 12:1,0.07823,rubber foot,0.1,21762.0,644.6,88.8,221.0,633.4,0.329
+drop,relaxed,MAD8318 10:1,0.0595,rubber foot,0.1,21762.0,596.3,81.2,221.0,574.5,0.33
+drop,relaxed,MAD8318 12:1,0.08568,rubber foot,0.1,21762.0,661.4,91.4,221.0,653.9,0.33
+drop,relaxed,MAD8318 14:1,0.11662,rubber foot,0.1,21762.0,720.2,100.7,221.0,726.2,0.331
+drop,relaxed,RI115-PH 5.5:1,0.01077,rubber foot,0.1,21762.0,399.5,49.9,221.0,326.7,0.334
+drop,relaxed,RI115-PH 7.5:1,0.02003,rubber foot,0.1,21762.0,448.4,57.7,221.0,392.4,0.335
+drop,relaxed,RI85-PH 15.5:1,0.01807,rubber foot,0.1,21762.0,438.5,56.2,221.0,379.7,0.334
+drop,relaxed,RI85-PH 18:1,0.02436,rubber foot,0.1,21762.0,469.1,61.0,221.0,418.6,0.335
+drop,relaxed,"RobStride 04, printed inertia",0.04,rubber foot,0.1,21762.0,533.3,71.2,221.0,497.8,0.332
+drop,relaxed,"RobStride 04, 3.4 x printed",0.136,rubber foot,0.1,21762.0,750.2,105.4,221.0,763.3,0.334
+drop,relaxed,"RobStride 03, printed inertia",0.02,rubber foot,0.1,21762.0,448.2,57.7,221.0,392.2,0.335
+drop,relaxed,"RobStride 03, measured inertia",0.0735,rubber foot,0.1,21762.0,633.3,87.0,221.0,619.6,0.329
+drop,motor off,project rotor 8:1,0.02,rubber foot,0.1,1614.0,281.7,37.7,221.0,392.2,4.092
+drop,motor off,project rotor 10:1,0.03125,rubber foot,0.1,1614.0,334.4,44.1,221.0,456.1,3.907
+drop,motor off,project rotor 10.75:1,0.03611,rubber foot,0.1,1614.0,352.9,46.3,221.0,480.0,3.825
+drop,motor off,project rotor 12:1,0.045,rubber foot,0.1,1614.0,382.1,49.9,221.0,519.4,3.665
+drop,motor off,M8325s 8.5:1,0.03925,rubber foot,0.1,1614.0,363.8,47.6,221.0,494.5,3.772
+drop,motor off,M8325s 10.75:1,0.06278,rubber foot,0.1,1614.0,428.6,57.3,221.0,585.6,3.403
+drop,motor off,M8325s 12:1,0.07823,rubber foot,0.1,1614.0,461.2,63.2,221.0,633.4,3.23
+drop,motor off,MAD8318 10:1,0.0595,rubber foot,0.1,1614.0,420.9,56.0,221.0,574.5,3.446
+drop,motor off,MAD8318 12:1,0.08568,rubber foot,0.1,1614.0,475.2,65.7,221.0,653.9,3.158
+drop,motor off,MAD8318 14:1,0.11662,rubber foot,0.1,1614.0,525.0,74.1,221.0,726.2,2.895
+drop,motor off,RI115-PH 5.5:1,0.01077,rubber foot,0.1,1614.0,227.9,28.9,221.0,326.7,4.164
+drop,motor off,RI115-PH 7.5:1,0.02003,rubber foot,0.1,1614.0,281.8,37.7,221.0,392.4,4.092
+drop,motor off,RI85-PH 15.5:1,0.01807,rubber foot,0.1,1614.0,271.0,36.2,221.0,379.7,4.116
+drop,motor off,RI85-PH 18:1,0.02436,rubber foot,0.1,1614.0,304.0,40.5,221.0,418.6,4.026
+drop,motor off,"RobStride 04, printed inertia",0.04,rubber foot,0.1,1614.0,366.3,47.9,221.0,497.8,3.758
+drop,motor off,"RobStride 04, 3.4 x printed",0.136,rubber foot,0.1,1614.0,550.8,78.3,221.0,763.3,2.762
+drop,motor off,"RobStride 03, printed inertia",0.02,rubber foot,0.1,1614.0,281.7,37.7,221.0,392.2,4.092
+drop,motor off,"RobStride 03, measured inertia",0.0735,rubber foot,0.1,1614.0,451.8,61.5,221.0,619.6,3.279
+drop,motor off,project rotor 8:1,0.02,rubber foot,0.1,21762.0,343.8,37.5,221.0,392.2,4.08
+drop,motor off,project rotor 10:1,0.03125,rubber foot,0.1,21762.0,405.5,47.3,221.0,456.1,3.931
+drop,motor off,project rotor 10.75:1,0.03611,rubber foot,0.1,21762.0,428.4,51.3,221.0,480.0,3.855
+drop,motor off,project rotor 12:1,0.045,rubber foot,0.1,21762.0,466.3,58.1,221.0,519.4,3.713
+drop,motor off,M8325s 8.5:1,0.03925,rubber foot,0.1,21762.0,442.3,53.8,221.0,494.5,3.805
+drop,motor off,M8325s 10.75:1,0.06278,rubber foot,0.1,21762.0,530.3,68.9,221.0,585.6,3.447
+drop,motor off,M8325s 12:1,0.07823,rubber foot,0.1,21762.0,576.3,76.5,221.0,633.4,3.241
+drop,motor off,MAD8318 10:1,0.0595,rubber foot,0.1,21762.0,519.6,67.2,221.0,574.5,3.494
+drop,motor off,MAD8318 12:1,0.08568,rubber foot,0.1,21762.0,596.0,79.7,221.0,653.9,3.153
+drop,motor off,MAD8318 14:1,0.11662,rubber foot,0.1,21762.0,665.0,90.8,221.0,726.2,2.877
+drop,motor off,RI115-PH 5.5:1,0.01077,rubber foot,0.1,21762.0,279.5,25.8,221.0,326.7,4.138
+drop,motor off,RI115-PH 7.5:1,0.02003,rubber foot,0.1,21762.0,344.0,37.5,221.0,392.4,4.079
+drop,motor off,RI85-PH 15.5:1,0.01807,rubber foot,0.1,21762.0,331.6,35.4,221.0,379.7,4.096
+drop,motor off,RI85-PH 18:1,0.02436,rubber foot,0.1,21762.0,369.5,41.7,221.0,418.6,4.03
+drop,motor off,"RobStride 04, printed inertia",0.04,rubber foot,0.1,21762.0,445.6,54.4,221.0,497.8,3.793
+drop,motor off,"RobStride 04, 3.4 x printed",0.136,rubber foot,0.1,21762.0,700.3,96.5,221.0,763.3,2.745
+drop,motor off,"RobStride 03, printed inertia",0.02,rubber foot,0.1,21762.0,343.8,37.5,221.0,392.2,4.08
+drop,motor off,"RobStride 03, measured inertia",0.0735,rubber foot,0.1,21762.0,563.0,74.3,221.0,619.6,3.302
+drop,pushing,project rotor 8:1,0.02,hard foot,0.02,1614.0,319.3,46.6,366.7,527.9,0.043
+drop,pushing,project rotor 10:1,0.03125,hard foot,0.02,1614.0,338.7,49.4,366.7,590.2,0.043
+drop,pushing,project rotor 10.75:1,0.03611,hard foot,0.02,1614.0,346.2,50.5,366.7,613.6,0.043
+drop,pushing,project rotor 12:1,0.045,hard foot,0.02,1614.0,358.4,52.3,366.7,652.3,0.044
+drop,pushing,M8325s 8.5:1,0.03925,hard foot,0.02,1614.0,350.7,51.1,366.7,627.8,0.043
+drop,pushing,M8325s 10.75:1,0.06278,hard foot,0.02,1614.0,378.0,55.3,366.7,717.8,0.044
+drop,pushing,M8325s 12:1,0.07823,hard foot,0.02,1614.0,391.5,57.4,366.7,765.1,0.044
+drop,pushing,MAD8318 10:1,0.0595,hard foot,0.02,1614.0,374.8,54.8,366.7,706.7,0.044
+drop,pushing,MAD8318 12:1,0.08568,hard foot,0.02,1614.0,397.1,58.2,366.7,785.5,0.044
+drop,pushing,MAD8318 14:1,0.11662,hard foot,0.02,1614.0,416.4,61.2,366.7,857.4,0.044
+drop,pushing,RI115-PH 5.5:1,0.01077,hard foot,0.02,1614.0,302.4,44.2,366.7,465.0,0.042
+drop,pushing,RI115-PH 7.5:1,0.02003,hard foot,0.02,1614.0,319.3,46.6,366.7,528.1,0.043
+drop,pushing,RI85-PH 15.5:1,0.01807,hard foot,0.02,1614.0,315.9,46.1,366.7,515.8,0.043
+drop,pushing,RI85-PH 18:1,0.02436,hard foot,0.02,1614.0,327.1,47.7,366.7,553.6,0.043
+drop,pushing,"RobStride 04, printed inertia",0.04,hard foot,0.02,1614.0,351.7,51.3,366.7,631.1,0.043
+drop,pushing,"RobStride 04, 3.4 x printed",0.136,hard foot,0.02,1614.0,425.9,62.7,366.7,894.4,0.045
+drop,pushing,"RobStride 03, printed inertia",0.02,hard foot,0.02,1614.0,319.3,46.6,366.7,527.9,0.043
+drop,pushing,"RobStride 03, measured inertia",0.0735,hard foot,0.02,1614.0,387.6,56.8,366.7,751.4,0.044
+drop,pushing,project rotor 8:1,0.02,hard foot,0.02,21762.0,440.4,59.9,366.7,527.9,0.035
+drop,pushing,project rotor 10:1,0.03125,hard foot,0.02,21762.0,495.8,68.0,366.7,590.2,0.035
+drop,pushing,project rotor 10.75:1,0.03611,hard foot,0.02,21762.0,516.0,71.1,366.7,613.6,0.035
+drop,pushing,project rotor 12:1,0.045,hard foot,0.02,21762.0,548.4,75.8,366.7,652.3,0.035
+drop,pushing,M8325s 8.5:1,0.03925,hard foot,0.02,21762.0,528.0,72.8,366.7,627.8,0.035
+drop,pushing,M8325s 10.75:1,0.06278,hard foot,0.02,21762.0,601.1,83.7,366.7,717.8,0.037
+drop,pushing,M8325s 12:1,0.07823,hard foot,0.02,21762.0,637.6,89.2,366.7,765.1,0.037
+drop,pushing,MAD8318 10:1,0.0595,hard foot,0.02,21762.0,592.4,82.4,366.7,706.7,0.036
+drop,pushing,MAD8318 12:1,0.08568,hard foot,0.02,21762.0,653.0,91.6,366.7,785.5,0.037
+drop,pushing,MAD8318 14:1,0.11662,hard foot,0.02,21762.0,705.7,99.7,366.7,857.4,0.037
+drop,pushing,RI115-PH 5.5:1,0.01077,hard foot,0.02,21762.0,379.3,52.3,366.7,465.0,0.035
+drop,pushing,RI115-PH 7.5:1,0.02003,hard foot,0.02,21762.0,440.6,60.0,366.7,528.1,0.035
+drop,pushing,RI85-PH 15.5:1,0.01807,hard foot,0.02,21762.0,429.3,58.4,366.7,515.8,0.035
+drop,pushing,RI85-PH 18:1,0.02436,hard foot,0.02,21762.0,463.6,63.3,366.7,553.6,0.035
+drop,pushing,"RobStride 04, printed inertia",0.04,hard foot,0.02,21762.0,530.8,73.2,366.7,631.1,0.035
+drop,pushing,"RobStride 04, 3.4 x printed",0.136,hard foot,0.02,21762.0,732.1,103.8,366.7,894.4,0.037
+drop,pushing,"RobStride 03, printed inertia",0.02,hard foot,0.02,21762.0,440.4,59.9,366.7,527.9,0.035
+drop,pushing,"RobStride 03, measured inertia",0.0735,hard foot,0.02,21762.0,627.1,87.6,366.7,751.4,0.037
+drop,relaxed,project rotor 8:1,0.02,hard foot,0.02,1614.0,236.0,34.7,221.0,392.2,0.213
+drop,relaxed,project rotor 10:1,0.03125,hard foot,0.02,1614.0,245.8,35.8,221.0,456.1,0.214
+drop,relaxed,project rotor 10.75:1,0.03611,hard foot,0.02,1614.0,251.9,36.8,221.0,480.0,0.214
+drop,relaxed,project rotor 12:1,0.045,hard foot,0.02,1614.0,264.2,38.8,221.0,519.4,0.215
+drop,relaxed,M8325s 8.5:1,0.03925,hard foot,0.02,1614.0,256.2,37.5,221.0,494.5,0.215
+drop,relaxed,M8325s 10.75:1,0.06278,hard foot,0.02,1614.0,288.0,42.2,221.0,585.6,0.217
+drop,relaxed,M8325s 12:1,0.07823,hard foot,0.02,1614.0,305.9,44.8,221.0,633.4,0.218
+drop,relaxed,MAD8318 10:1,0.0595,hard foot,0.02,1614.0,283.8,41.6,221.0,574.5,0.216
+drop,relaxed,MAD8318 12:1,0.08568,hard foot,0.02,1614.0,313.7,45.9,221.0,653.9,0.218
+drop,relaxed,MAD8318 14:1,0.11662,hard foot,0.02,1614.0,340.6,49.9,221.0,726.2,0.221
+drop,relaxed,RI115-PH 5.5:1,0.01077,hard foot,0.02,1614.0,237.2,34.9,221.0,326.7,0.212
+drop,relaxed,RI115-PH 7.5:1,0.02003,hard foot,0.02,1614.0,236.1,34.7,221.0,392.4,0.213
+drop,relaxed,RI85-PH 15.5:1,0.01807,hard foot,0.02,1614.0,235.1,34.7,221.0,379.7,0.213
+drop,relaxed,RI85-PH 18:1,0.02436,hard foot,0.02,1614.0,239.0,34.9,221.0,418.6,0.213
+drop,relaxed,"RobStride 04, printed inertia",0.04,hard foot,0.02,1614.0,257.2,37.7,221.0,497.8,0.215
+drop,relaxed,"RobStride 04, 3.4 x printed",0.136,hard foot,0.02,1614.0,354.2,51.9,221.0,763.3,0.222
+drop,relaxed,"RobStride 03, printed inertia",0.02,hard foot,0.02,1614.0,236.0,34.7,221.0,392.2,0.213
+drop,relaxed,"RobStride 03, measured inertia",0.0735,hard foot,0.02,1614.0,300.7,44.0,221.0,619.6,0.217
+drop,relaxed,project rotor 8:1,0.02,hard foot,0.02,21762.0,345.4,45.1,221.0,392.2,0.201
+drop,relaxed,project rotor 10:1,0.03125,hard foot,0.02,21762.0,402.1,53.2,221.0,456.1,0.203
+drop,relaxed,project rotor 10.75:1,0.03611,hard foot,0.02,21762.0,422.7,56.4,221.0,480.0,0.203
+drop,relaxed,project rotor 12:1,0.045,hard foot,0.02,21762.0,456.5,61.8,221.0,519.4,0.204
+drop,relaxed,M8325s 8.5:1,0.03925,hard foot,0.02,21762.0,435.1,58.4,221.0,494.5,0.204
+drop,relaxed,M8325s 10.75:1,0.06278,hard foot,0.02,21762.0,513.3,70.6,221.0,585.6,0.206
+drop,relaxed,M8325s 12:1,0.07823,hard foot,0.02,21762.0,553.7,76.8,221.0,633.4,0.207
+drop,relaxed,MAD8318 10:1,0.0595,hard foot,0.02,21762.0,503.7,69.2,221.0,574.5,0.206
+drop,relaxed,MAD8318 12:1,0.08568,hard foot,0.02,21762.0,571.0,79.4,221.0,653.9,0.208
+drop,relaxed,MAD8318 14:1,0.11662,hard foot,0.02,21762.0,630.6,88.5,221.0,726.2,0.21
+drop,relaxed,RI115-PH 5.5:1,0.01077,hard foot,0.02,21762.0,282.0,39.3,221.0,326.7,0.2
+drop,relaxed,RI115-PH 7.5:1,0.02003,hard foot,0.02,21762.0,345.5,45.1,221.0,392.4,0.201
+drop,relaxed,RI85-PH 15.5:1,0.01807,hard foot,0.02,21762.0,333.7,43.7,221.0,379.7,0.201
+drop,relaxed,RI85-PH 18:1,0.02436,hard foot,0.02,21762.0,369.3,48.3,221.0,418.6,0.202
+drop,relaxed,"RobStride 04, printed inertia",0.04,hard foot,0.02,21762.0,438.0,58.9,221.0,497.8,0.204
+drop,relaxed,"RobStride 04, 3.4 x printed",0.136,hard foot,0.02,21762.0,660.7,93.1,221.0,763.3,0.211
+drop,relaxed,"RobStride 03, printed inertia",0.02,hard foot,0.02,21762.0,345.4,45.1,221.0,392.2,0.201
+drop,relaxed,"RobStride 03, measured inertia",0.0735,hard foot,0.02,21762.0,542.1,75.0,221.0,619.6,0.207
+drop,motor off,project rotor 8:1,0.02,hard foot,0.02,1614.0,187.0,23.0,221.0,392.2,2.793
+drop,motor off,project rotor 10:1,0.03125,hard foot,0.02,1614.0,204.7,26.3,221.0,456.1,2.677
+drop,motor off,project rotor 10.75:1,0.03611,hard foot,0.02,1614.0,215.9,27.7,221.0,480.0,2.629
+drop,motor off,project rotor 12:1,0.045,hard foot,0.02,1614.0,232.5,30.8,221.0,519.4,2.547
+drop,motor off,M8325s 8.5:1,0.03925,hard foot,0.02,1614.0,222.3,28.9,221.0,494.5,2.599
+drop,motor off,M8325s 10.75:1,0.06278,hard foot,0.02,1614.0,257.1,36.0,221.0,585.6,2.397
+drop,motor off,M8325s 12:1,0.07823,hard foot,0.02,1614.0,273.8,39.4,221.0,633.4,2.281
+drop,motor off,MAD8318 10:1,0.0595,hard foot,0.02,1614.0,253.2,35.1,221.0,574.5,2.423
+drop,motor off,MAD8318 12:1,0.08568,hard foot,0.02,1614.0,281.1,40.8,221.0,653.9,2.228
+drop,motor off,MAD8318 14:1,0.11662,hard foot,0.02,1614.0,311.2,45.6,221.0,726.2,2.034
+drop,motor off,RI115-PH 5.5:1,0.01077,hard foot,0.02,1614.0,185.3,18.9,221.0,326.7,2.899
+drop,motor off,RI115-PH 7.5:1,0.02003,hard foot,0.02,1614.0,187.0,23.0,221.0,392.4,2.793
+drop,motor off,RI85-PH 15.5:1,0.01807,hard foot,0.02,1614.0,186.6,22.3,221.0,379.7,2.814
+drop,motor off,RI85-PH 18:1,0.02436,hard foot,0.02,1614.0,187.7,24.4,221.0,418.6,2.747
+drop,motor off,"RobStride 04, printed inertia",0.04,hard foot,0.02,1614.0,223.7,29.1,221.0,497.8,2.592
+drop,motor off,"RobStride 04, 3.4 x printed",0.136,hard foot,0.02,1614.0,328.1,48.1,221.0,763.3,1.929
+drop,motor off,"RobStride 03, printed inertia",0.02,hard foot,0.02,1614.0,187.0,23.0,221.0,392.2,2.793
+drop,motor off,"RobStride 03, measured inertia",0.0735,hard foot,0.02,1614.0,269.0,38.4,221.0,619.6,2.315
+drop,motor off,project rotor 8:1,0.02,hard foot,0.02,21762.0,332.7,38.5,221.0,392.2,2.8
+drop,motor off,project rotor 10:1,0.03125,hard foot,0.02,21762.0,386.4,45.4,221.0,456.1,2.684
+drop,motor off,project rotor 10.75:1,0.03611,hard foot,0.02,21762.0,406.0,48.7,221.0,480.0,2.634
+drop,motor off,project rotor 12:1,0.045,hard foot,0.02,21762.0,438.2,55.3,221.0,519.4,2.556
+drop,motor off,M8325s 8.5:1,0.03925,hard foot,0.02,21762.0,417.8,51.1,221.0,494.5,2.605
+drop,motor off,M8325s 10.75:1,0.06278,hard foot,0.02,21762.0,493.3,65.6,221.0,585.6,2.398
+drop,motor off,M8325s 12:1,0.07823,hard foot,0.02,21762.0,533.9,72.4,221.0,633.4,2.292
+drop,motor off,MAD8318 10:1,0.0595,hard foot,0.02,21762.0,483.8,63.9,221.0,574.5,2.426
+drop,motor off,MAD8318 12:1,0.08568,hard foot,0.02,21762.0,551.5,75.3,221.0,653.9,2.244
+drop,motor off,MAD8318 14:1,0.11662,hard foot,0.02,21762.0,613.2,85.1,221.0,726.2,2.055
+drop,motor off,RI115-PH 5.5:1,0.01077,hard foot,0.02,21762.0,274.4,29.1,221.0,326.7,2.904
+drop,motor off,RI115-PH 7.5:1,0.02003,hard foot,0.02,21762.0,332.8,38.5,221.0,392.4,2.799
+drop,motor off,RI85-PH 15.5:1,0.01807,hard foot,0.02,21762.0,321.8,36.9,221.0,379.7,2.821
+drop,motor off,RI85-PH 18:1,0.02436,hard foot,0.02,21762.0,355.3,41.5,221.0,418.6,2.753
+drop,motor off,"RobStride 04, printed inertia",0.04,hard foot,0.02,21762.0,420.6,51.7,221.0,497.8,2.597
+drop,motor off,"RobStride 04, 3.4 x printed",0.136,hard foot,0.02,21762.0,644.6,90.1,221.0,763.3,1.949
+drop,motor off,"RobStride 03, printed inertia",0.02,hard foot,0.02,21762.0,332.7,38.5,221.0,392.2,2.8
+drop,motor off,"RobStride 03, measured inertia",0.0735,hard foot,0.02,21762.0,522.1,70.5,221.0,619.6,2.322
+drop,pushing,project rotor 8:1,0.02,hard foot,0.05,1614.0,413.9,58.3,482.3,741.3,0.07
+drop,pushing,project rotor 10:1,0.03125,hard foot,0.05,1614.0,439.3,64.4,482.3,838.8,0.073
+drop,pushing,project rotor 10.75:1,0.03611,hard foot,0.05,1614.0,448.6,66.5,482.3,875.2,0.072
+drop,pushing,project rotor 12:1,0.045,hard foot,0.05,1614.0,471.7,69.8,482.3,935.3,0.07
+drop,pushing,M8325s 8.5:1,0.03925,hard foot,0.05,1614.0,456.7,67.7,482.3,897.3,0.071
+drop,pushing,M8325s 10.75:1,0.06278,hard foot,0.05,1614.0,510.0,74.9,482.3,1036.3,0.074
+drop,pushing,M8325s 12:1,0.07823,hard foot,0.05,1614.0,535.2,78.5,482.3,1108.9,0.076
+drop,pushing,MAD8318 10:1,0.0595,hard foot,0.05,1614.0,503.8,74.1,482.3,1019.3,0.073
+drop,pushing,MAD8318 12:1,0.08568,hard foot,0.05,1614.0,545.6,80.0,482.3,1140.2,0.076
+drop,pushing,MAD8318 14:1,0.11662,hard foot,0.05,1614.0,579.9,85.2,482.3,1249.8,0.077
+drop,pushing,RI115-PH 5.5:1,0.01077,hard foot,0.05,1614.0,383.3,51.0,482.3,641.7,0.071
+drop,pushing,RI115-PH 7.5:1,0.02003,hard foot,0.05,1614.0,414.0,58.3,482.3,741.6,0.07
+drop,pushing,RI85-PH 15.5:1,0.01807,hard foot,0.05,1614.0,408.3,56.9,482.3,722.2,0.071
+drop,pushing,RI85-PH 18:1,0.02436,hard foot,0.05,1614.0,424.7,60.9,482.3,781.6,0.074
+drop,pushing,"RobStride 04, printed inertia",0.04,hard foot,0.05,1614.0,458.7,68.0,482.3,902.5,0.071
+drop,pushing,"RobStride 04, 3.4 x printed",0.136,hard foot,0.05,1614.0,596.5,87.7,482.3,1305.9,0.076
+drop,pushing,"RobStride 03, printed inertia",0.02,hard foot,0.05,1614.0,413.9,58.3,482.3,741.3,0.07
+drop,pushing,"RobStride 03, measured inertia",0.0735,hard foot,0.05,1614.0,528.1,77.5,482.3,1087.9,0.076
+drop,pushing,project rotor 8:1,0.02,hard foot,0.05,21762.0,626.4,77.4,482.3,741.3,0.064
+drop,pushing,project rotor 10:1,0.03125,hard foot,0.05,21762.0,710.5,93.2,482.3,838.8,0.063
+drop,pushing,project rotor 10.75:1,0.03611,hard foot,0.05,21762.0,741.0,98.6,482.3,875.2,0.062
+drop,pushing,project rotor 12:1,0.045,hard foot,0.05,21762.0,791.9,107.2,482.3,935.3,0.062
+drop,pushing,M8325s 8.5:1,0.03925,hard foot,0.05,21762.0,759.7,101.8,482.3,897.3,0.061
+drop,pushing,M8325s 10.75:1,0.06278,hard foot,0.05,21762.0,875.4,120.6,482.3,1036.3,0.063
+drop,pushing,M8325s 12:1,0.07823,hard foot,0.05,21762.0,933.7,129.7,482.3,1108.9,0.064
+drop,pushing,MAD8318 10:1,0.0595,hard foot,0.05,21762.0,861.4,118.4,482.3,1019.3,0.063
+drop,pushing,MAD8318 12:1,0.08568,hard foot,0.05,21762.0,958.5,133.5,482.3,1140.2,0.064
+drop,pushing,MAD8318 14:1,0.11662,hard foot,0.05,21762.0,1042.9,146.7,482.3,1249.8,0.069
+drop,pushing,RI115-PH 5.5:1,0.01077,hard foot,0.05,21762.0,532.7,61.7,482.3,641.7,0.064
+drop,pushing,RI115-PH 7.5:1,0.02003,hard foot,0.05,21762.0,626.7,77.5,482.3,741.6,0.064
+drop,pushing,RI85-PH 15.5:1,0.01807,hard foot,0.05,21762.0,609.6,74.3,482.3,722.2,0.064
+drop,pushing,RI85-PH 18:1,0.02436,hard foot,0.05,21762.0,661.3,84.1,482.3,781.6,0.063
+drop,pushing,"RobStride 04, printed inertia",0.04,hard foot,0.05,21762.0,764.0,102.6,482.3,902.5,0.061
+drop,pushing,"RobStride 04, 3.4 x printed",0.136,hard foot,0.05,21762.0,1085.2,153.4,482.3,1305.9,0.07
+drop,pushing,"RobStride 03, printed inertia",0.02,hard foot,0.05,21762.0,626.4,77.4,482.3,741.3,0.064
+drop,pushing,"RobStride 03, measured inertia",0.0735,hard foot,0.05,21762.0,917.0,127.1,482.3,1087.9,0.063
+drop,relaxed,project rotor 8:1,0.02,hard foot,0.05,1614.0,336.9,48.8,347.0,612.9,0.258
+drop,relaxed,project rotor 10:1,0.03125,hard foot,0.05,1614.0,364.6,53.3,347.0,711.4,0.259
+drop,relaxed,project rotor 10.75:1,0.03611,hard foot,0.05,1614.0,375.2,55.1,347.0,748.3,0.259
+drop,relaxed,project rotor 12:1,0.045,hard foot,0.05,1614.0,392.6,58.3,347.0,808.8,0.26
+drop,relaxed,M8325s 8.5:1,0.03925,hard foot,0.05,1614.0,381.6,56.3,347.0,770.5,0.26
+drop,relaxed,M8325s 10.75:1,0.06278,hard foot,0.05,1614.0,429.8,63.6,347.0,910.3,0.261
+drop,relaxed,M8325s 12:1,0.07823,hard foot,0.05,1614.0,457.2,67.5,347.0,983.2,0.261
+drop,relaxed,MAD8318 10:1,0.0595,hard foot,0.05,1614.0,423.3,62.7,347.0,893.2,0.261
+drop,relaxed,MAD8318 12:1,0.08568,hard foot,0.05,1614.0,468.8,69.1,347.0,1014.5,0.26
+drop,relaxed,MAD8318 14:1,0.11662,hard foot,0.05,1614.0,508.8,74.9,347.0,1124.3,0.259
+drop,relaxed,RI115-PH 5.5:1,0.01077,hard foot,0.05,1614.0,316.9,46.1,347.0,511.6,0.258
+drop,relaxed,RI115-PH 7.5:1,0.02003,hard foot,0.05,1614.0,337.0,48.8,347.0,613.2,0.258
+drop,relaxed,RI85-PH 15.5:1,0.01807,hard foot,0.05,1614.0,331.9,48.1,347.0,593.6,0.258
+drop,relaxed,RI85-PH 18:1,0.02436,hard foot,0.05,1614.0,348.1,50.5,347.0,653.7,0.258
+drop,relaxed,"RobStride 04, printed inertia",0.04,hard foot,0.05,1614.0,383.1,56.6,347.0,775.7,0.26
+drop,relaxed,"RobStride 04, 3.4 x printed",0.136,hard foot,0.05,1614.0,528.8,77.8,347.0,1180.6,0.259
+drop,relaxed,"RobStride 03, printed inertia",0.02,hard foot,0.05,1614.0,336.9,48.8,347.0,612.9,0.258
+drop,relaxed,"RobStride 03, measured inertia",0.0735,hard foot,0.05,1614.0,449.3,66.3,347.0,962.1,0.261
+drop,relaxed,project rotor 8:1,0.02,hard foot,0.05,21762.0,538.0,67.7,347.0,612.9,0.25
+drop,relaxed,project rotor 10:1,0.03125,hard foot,0.05,21762.0,625.1,82.0,347.0,711.4,0.25
+drop,relaxed,project rotor 10.75:1,0.03611,hard foot,0.05,21762.0,656.6,87.2,347.0,748.3,0.25
+drop,relaxed,project rotor 12:1,0.045,hard foot,0.05,21762.0,708.0,95.7,347.0,808.8,0.251
+drop,relaxed,M8325s 8.5:1,0.03925,hard foot,0.05,21762.0,675.5,90.3,347.0,770.5,0.251
+drop,relaxed,M8325s 10.75:1,0.06278,hard foot,0.05,21762.0,794.2,109.3,347.0,910.3,0.252
+drop,relaxed,M8325s 12:1,0.07823,hard foot,0.05,21762.0,855.6,118.7,347.0,983.2,0.252
+drop,relaxed,MAD8318 10:1,0.0595,hard foot,0.05,21762.0,779.7,107.0,347.0,893.2,0.252
+drop,relaxed,MAD8318 12:1,0.08568,hard foot,0.05,21762.0,881.7,122.7,347.0,1014.5,0.252
+drop,relaxed,MAD8318 14:1,0.11662,hard foot,0.05,21762.0,972.0,136.5,347.0,1124.3,0.252
+drop,relaxed,RI115-PH 5.5:1,0.01077,hard foot,0.05,21762.0,440.1,55.1,347.0,511.6,0.251
+drop,relaxed,RI115-PH 7.5:1,0.02003,hard foot,0.05,21762.0,538.2,67.7,347.0,613.2,0.25
+drop,relaxed,RI85-PH 15.5:1,0.01807,hard foot,0.05,21762.0,520.0,65.1,347.0,593.6,0.25
+drop,relaxed,RI85-PH 18:1,0.02436,hard foot,0.05,21762.0,574.8,73.7,347.0,653.7,0.25
+drop,relaxed,"RobStride 04, printed inertia",0.04,hard foot,0.05,21762.0,679.9,91.1,347.0,775.7,0.251
+drop,relaxed,"RobStride 04, 3.4 x printed",0.136,hard foot,0.05,21762.0,1017.4,143.5,347.0,1180.6,0.253
+drop,relaxed,"RobStride 03, printed inertia",0.02,hard foot,0.05,21762.0,538.0,67.7,347.0,612.9,0.25
+drop,relaxed,"RobStride 03, measured inertia",0.0735,hard foot,0.05,21762.0,838.0,116.0,347.0,962.1,0.252
+drop,motor off,project rotor 8:1,0.02,hard foot,0.05,1614.0,293.9,35.7,347.0,612.9,3.347
+drop,motor off,project rotor 10:1,0.03125,hard foot,0.05,1614.0,312.2,40.6,347.0,711.4,3.217
+drop,motor off,project rotor 10.75:1,0.03611,hard foot,0.05,1614.0,329.5,42.5,347.0,748.3,3.165
+drop,motor off,project rotor 12:1,0.045,hard foot,0.05,1614.0,354.9,47.0,347.0,808.8,3.054
+drop,motor off,M8325s 8.5:1,0.03925,hard foot,0.05,1614.0,339.2,44.1,347.0,770.5,3.121
+drop,motor off,M8325s 10.75:1,0.06278,hard foot,0.05,1614.0,392.2,54.6,347.0,910.3,2.872
+drop,motor off,M8325s 12:1,0.07823,hard foot,0.05,1614.0,416.9,59.8,347.0,983.2,2.752
+drop,motor off,MAD8318 10:1,0.0595,hard foot,0.05,1614.0,386.2,53.4,347.0,893.2,2.906
+drop,motor off,MAD8318 12:1,0.08568,hard foot,0.05,1614.0,427.4,61.9,347.0,1014.5,2.696
+drop,motor off,MAD8318 14:1,0.11662,hard foot,0.05,1614.0,468.3,69.0,347.0,1124.3,2.473
+drop,motor off,RI115-PH 5.5:1,0.01077,hard foot,0.05,1614.0,291.3,29.3,347.0,511.6,3.474
+drop,motor off,RI115-PH 7.5:1,0.02003,hard foot,0.05,1614.0,293.9,35.7,347.0,613.2,3.347
+drop,motor off,RI85-PH 15.5:1,0.01807,hard foot,0.05,1614.0,293.4,34.6,347.0,593.6,3.373
+drop,motor off,RI85-PH 18:1,0.02436,hard foot,0.05,1614.0,295.0,37.8,347.0,653.7,3.292
+drop,motor off,"RobStride 04, printed inertia",0.04,hard foot,0.05,1614.0,341.4,44.4,347.0,775.7,3.111
+drop,motor off,"RobStride 04, 3.4 x printed",0.136,hard foot,0.05,1614.0,492.3,72.5,347.0,1180.6,2.347
+drop,motor off,"RobStride 03, printed inertia",0.02,hard foot,0.05,1614.0,293.9,35.7,347.0,612.9,3.347
+drop,motor off,"RobStride 03, measured inertia",0.0735,hard foot,0.05,1614.0,409.8,58.3,347.0,962.1,2.788
+drop,motor off,project rotor 8:1,0.02,hard foot,0.05,21762.0,518.4,60.2,347.0,612.9,3.382
+drop,motor off,project rotor 10:1,0.03125,hard foot,0.05,21762.0,601.4,71.1,347.0,711.4,3.226
+drop,motor off,project rotor 10.75:1,0.03611,hard foot,0.05,21762.0,631.5,75.6,347.0,748.3,3.155
+drop,motor off,project rotor 12:1,0.045,hard foot,0.05,21762.0,680.7,85.7,347.0,808.8,3.084
+drop,motor off,M8325s 8.5:1,0.03925,hard foot,0.05,21762.0,649.6,79.3,347.0,770.5,3.125
+drop,motor off,M8325s 10.75:1,0.06278,hard foot,0.05,21762.0,764.5,101.5,347.0,910.3,2.944
+drop,motor off,M8325s 12:1,0.07823,hard foot,0.05,21762.0,826.0,112.1,347.0,983.2,2.816
+drop,motor off,MAD8318 10:1,0.0595,hard foot,0.05,21762.0,750.2,98.9,347.0,893.2,2.971
+drop,motor off,MAD8318 12:1,0.08568,hard foot,0.05,21762.0,852.7,116.5,347.0,1014.5,2.756
+drop,motor off,MAD8318 14:1,0.11662,hard foot,0.05,21762.0,946.0,131.4,347.0,1124.3,2.529
+drop,motor off,RI115-PH 5.5:1,0.01077,hard foot,0.05,21762.0,428.3,45.5,347.0,511.6,3.483
+drop,motor off,RI115-PH 7.5:1,0.02003,hard foot,0.05,21762.0,518.7,60.3,347.0,613.2,3.381
+drop,motor off,RI85-PH 15.5:1,0.01807,hard foot,0.05,21762.0,501.6,57.8,347.0,593.6,3.399
+drop,motor off,RI85-PH 18:1,0.02436,hard foot,0.05,21762.0,553.4,64.9,347.0,653.7,3.327
+drop,motor off,"RobStride 04, printed inertia",0.04,hard foot,0.05,21762.0,653.8,80.2,347.0,775.7,3.12
+drop,motor off,"RobStride 04, 3.4 x printed",0.136,hard foot,0.05,21762.0,993.5,138.9,347.0,1180.6,2.402
+drop,motor off,"RobStride 03, printed inertia",0.02,hard foot,0.05,21762.0,518.4,60.2,347.0,612.9,3.382
+drop,motor off,"RobStride 03, measured inertia",0.0735,hard foot,0.05,21762.0,808.2,109.1,347.0,962.1,2.855
+drop,pushing,project rotor 8:1,0.02,hard foot,0.1,1614.0,529.2,69.7,618.8,986.3,0.217
+drop,pushing,project rotor 10:1,0.03125,hard foot,0.1,1614.0,573.1,80.0,618.8,1123.1,0.217
+drop,pushing,project rotor 10.75:1,0.03611,hard foot,0.1,1614.0,587.5,83.5,618.8,1174.2,0.208
+drop,pushing,project rotor 12:1,0.045,hard foot,0.1,1614.0,610.0,88.7,618.8,1258.3,0.205
+drop,pushing,M8325s 8.5:1,0.03925,hard foot,0.1,1614.0,595.8,85.5,618.8,1205.2,0.206
+drop,pushing,M8325s 10.75:1,0.06278,hard foot,0.1,1614.0,652.9,96.8,618.8,1399.2,0.205
+drop,pushing,M8325s 12:1,0.07823,hard foot,0.1,1614.0,691.5,102.1,618.8,1500.3,0.196
+drop,pushing,MAD8318 10:1,0.0595,hard foot,0.1,1614.0,644.0,95.5,618.8,1375.4,0.206
+drop,pushing,MAD8318 12:1,0.08568,hard foot,0.1,1614.0,707.6,104.4,618.8,1543.6,0.19
+drop,pushing,MAD8318 14:1,0.11662,hard foot,0.1,1614.0,760.9,112.0,618.8,1695.8,0.191
+drop,pushing,RI115-PH 5.5:1,0.01077,hard foot,0.1,1614.0,465.6,58.8,618.8,845.8,0.218
+drop,pushing,RI115-PH 7.5:1,0.02003,hard foot,0.1,1614.0,529.4,69.7,618.8,986.7,0.217
+drop,pushing,RI85-PH 15.5:1,0.01807,hard foot,0.1,1614.0,519.3,67.5,618.8,959.5,0.22
+drop,pushing,RI85-PH 18:1,0.02436,hard foot,0.1,1614.0,548.7,74.2,618.8,1043.0,0.213
+drop,pushing,"RobStride 04, printed inertia",0.04,hard foot,0.1,1614.0,597.7,85.9,618.8,1212.4,0.206
+drop,pushing,"RobStride 04, 3.4 x printed",0.136,hard foot,0.1,1614.0,786.5,115.8,618.8,1773.6,0.188
+drop,pushing,"RobStride 03, printed inertia",0.02,hard foot,0.1,1614.0,529.2,69.7,618.8,986.3,0.217
+drop,pushing,"RobStride 03, measured inertia",0.0735,hard foot,0.1,1614.0,680.5,100.6,618.8,1471.0,0.199
+drop,pushing,project rotor 8:1,0.02,hard foot,0.1,21762.0,836.3,98.4,618.8,986.3,0.203
+drop,pushing,project rotor 10:1,0.03125,hard foot,0.1,21762.0,953.9,120.7,618.8,1123.1,0.197
+drop,pushing,project rotor 10.75:1,0.03611,hard foot,0.1,21762.0,996.0,128.9,618.8,1174.2,0.193
+drop,pushing,project rotor 12:1,0.045,hard foot,0.1,21762.0,1065.8,141.7,618.8,1258.3,0.188
+drop,pushing,M8325s 8.5:1,0.03925,hard foot,0.1,21762.0,1021.6,133.7,618.8,1205.2,0.197
+drop,pushing,M8325s 10.75:1,0.06278,hard foot,0.1,21762.0,1183.1,161.6,618.8,1399.2,0.189
+drop,pushing,M8325s 12:1,0.07823,hard foot,0.1,21762.0,1266.4,174.9,618.8,1500.3,0.191
+drop,pushing,MAD8318 10:1,0.0595,hard foot,0.1,21762.0,1163.5,158.3,618.8,1375.4,0.189
+drop,pushing,MAD8318 12:1,0.08568,hard foot,0.1,21762.0,1301.3,180.4,618.8,1543.6,0.191
+drop,pushing,MAD8318 14:1,0.11662,hard foot,0.1,21762.0,1422.1,199.4,618.8,1695.8,0.187
+drop,pushing,RI115-PH 5.5:1,0.01077,hard foot,0.1,21762.0,705.6,81.1,618.8,845.8,0.208
+drop,pushing,RI115-PH 7.5:1,0.02003,hard foot,0.1,21762.0,836.7,98.4,618.8,986.7,0.203
+drop,pushing,RI85-PH 15.5:1,0.01807,hard foot,0.1,21762.0,812.7,95.5,618.8,959.5,0.204
+drop,pushing,RI85-PH 18:1,0.02436,hard foot,0.1,21762.0,885.5,107.0,618.8,1043.0,0.2
+drop,pushing,"RobStride 04, printed inertia",0.04,hard foot,0.1,21762.0,1027.5,134.8,618.8,1212.4,0.196
+drop,pushing,"RobStride 04, 3.4 x printed",0.136,hard foot,0.1,21762.0,1482.5,208.9,618.8,1773.6,0.189
+drop,pushing,"RobStride 03, printed inertia",0.02,hard foot,0.1,21762.0,836.3,98.4,618.8,986.3,0.203
+drop,pushing,"RobStride 03, measured inertia",0.0735,hard foot,0.1,21762.0,1242.4,171.1,618.8,1471.0,0.191
+drop,relaxed,project rotor 8:1,0.02,hard foot,0.1,1614.0,460.0,60.8,489.2,861.7,0.343
+drop,relaxed,project rotor 10:1,0.03125,hard foot,0.1,1614.0,504.8,70.3,489.2,999.3,0.345
+drop,relaxed,project rotor 10.75:1,0.03611,hard foot,0.1,1614.0,520.3,73.6,489.2,1050.7,0.34
+drop,relaxed,project rotor 12:1,0.045,hard foot,0.1,1614.0,544.8,78.8,489.2,1135.0,0.336
+drop,relaxed,M8325s 8.5:1,0.03925,hard foot,0.1,1614.0,529.4,75.6,489.2,1081.7,0.338
+drop,relaxed,M8325s 10.75:1,0.06278,hard foot,0.1,1614.0,585.7,87.0,489.2,1276.3,0.34
+drop,relaxed,M8325s 12:1,0.07823,hard foot,0.1,1614.0,624.5,92.6,489.2,1377.6,0.333
+drop,relaxed,MAD8318 10:1,0.0595,hard foot,0.1,1614.0,578.6,85.7,489.2,1252.5,0.34
+drop,relaxed,MAD8318 12:1,0.08568,hard foot,0.1,1614.0,641.3,94.9,489.2,1421.0,0.331
+drop,relaxed,MAD8318 14:1,0.11662,hard foot,0.1,1614.0,698.2,103.0,489.2,1573.3,0.327
+drop,relaxed,RI115-PH 5.5:1,0.01077,hard foot,0.1,1614.0,410.7,50.8,489.2,720.0,0.342
+drop,relaxed,RI115-PH 7.5:1,0.02003,hard foot,0.1,1614.0,460.2,60.9,489.2,862.1,0.343
+drop,relaxed,RI85-PH 15.5:1,0.01807,hard foot,0.1,1614.0,450.8,58.9,489.2,834.7,0.344
+drop,relaxed,RI85-PH 18:1,0.02436,hard foot,0.1,1614.0,479.3,64.9,489.2,918.7,0.34
+drop,relaxed,"RobStride 04, printed inertia",0.04,hard foot,0.1,1614.0,531.5,76.0,489.2,1088.9,0.337
+drop,relaxed,"RobStride 04, 3.4 x printed",0.136,hard foot,0.1,1614.0,726.0,107.0,489.2,1651.2,0.325
+drop,relaxed,"RobStride 03, printed inertia",0.02,hard foot,0.1,1614.0,460.0,60.8,489.2,861.7,0.343
+drop,relaxed,"RobStride 03, measured inertia",0.0735,hard foot,0.1,1614.0,613.0,91.0,489.2,1348.3,0.335
+drop,relaxed,project rotor 8:1,0.02,hard foot,0.1,21762.0,754.9,89.6,489.2,861.7,0.328
+drop,relaxed,project rotor 10:1,0.03125,hard foot,0.1,21762.0,876.3,111.7,489.2,999.3,0.325
+drop,relaxed,project rotor 10.75:1,0.03611,hard foot,0.1,21762.0,919.9,119.7,489.2,1050.7,0.323
+drop,relaxed,project rotor 12:1,0.045,hard foot,0.1,21762.0,991.3,132.3,489.2,1135.0,0.322
+drop,relaxed,M8325s 8.5:1,0.03925,hard foot,0.1,21762.0,946.3,124.5,489.2,1081.7,0.322
+drop,relaxed,M8325s 10.75:1,0.06278,hard foot,0.1,21762.0,1110.7,152.1,489.2,1276.3,0.32
+drop,relaxed,M8325s 12:1,0.07823,hard foot,0.1,21762.0,1195.8,165.6,489.2,1377.6,0.321
+drop,relaxed,MAD8318 10:1,0.0595,hard foot,0.1,21762.0,1090.7,148.9,489.2,1252.5,0.321
+drop,relaxed,MAD8318 12:1,0.08568,hard foot,0.1,21762.0,1232.0,171.2,489.2,1421.0,0.323
+drop,relaxed,MAD8318 14:1,0.11662,hard foot,0.1,21762.0,1357.0,190.5,489.2,1573.3,0.329
+drop,relaxed,RI115-PH 5.5:1,0.01077,hard foot,0.1,21762.0,618.4,67.6,489.2,720.0,0.332
+drop,relaxed,RI115-PH 7.5:1,0.02003,hard foot,0.1,21762.0,755.3,89.6,489.2,862.1,0.328
+drop,relaxed,RI85-PH 15.5:1,0.01807,hard foot,0.1,21762.0,730.0,85.5,489.2,834.7,0.329
+drop,relaxed,RI85-PH 18:1,0.02436,hard foot,0.1,21762.0,806.0,98.7,489.2,918.7,0.327
+drop,relaxed,"RobStride 04, printed inertia",0.04,hard foot,0.1,21762.0,952.4,125.6,489.2,1088.9,0.322
+drop,relaxed,"RobStride 04, 3.4 x printed",0.136,hard foot,0.1,21762.0,1419.8,200.2,489.2,1651.2,0.329
+drop,relaxed,"RobStride 03, printed inertia",0.02,hard foot,0.1,21762.0,754.9,89.6,489.2,861.7,0.328
+drop,relaxed,"RobStride 03, measured inertia",0.0735,hard foot,0.1,21762.0,1171.4,161.8,489.2,1348.3,0.32
+drop,motor off,project rotor 8:1,0.02,hard foot,0.1,1614.0,414.5,50.0,489.2,861.7,3.975
+drop,motor off,project rotor 10:1,0.03125,hard foot,0.1,1614.0,433.4,56.7,489.2,999.3,3.868
+drop,motor off,project rotor 10.75:1,0.03611,hard foot,0.1,1614.0,457.5,59.3,489.2,1050.7,3.819
+drop,motor off,project rotor 12:1,0.045,hard foot,0.1,1614.0,492.9,65.2,489.2,1135.0,3.714
+drop,motor off,M8325s 8.5:1,0.03925,hard foot,0.1,1614.0,471.1,61.3,489.2,1081.7,3.784
+drop,motor off,M8325s 10.75:1,0.06278,hard foot,0.1,1614.0,544.5,75.7,489.2,1276.3,3.482
+drop,motor off,M8325s 12:1,0.07823,hard foot,0.1,1614.0,578.3,82.8,489.2,1377.6,3.303
+drop,motor off,MAD8318 10:1,0.0595,hard foot,0.1,1614.0,536.3,74.0,489.2,1252.5,3.524
+drop,motor off,MAD8318 12:1,0.08568,hard foot,0.1,1614.0,592.7,85.7,489.2,1421.0,3.223
+drop,motor off,MAD8318 14:1,0.11662,hard foot,0.1,1614.0,646.4,95.4,489.2,1573.3,2.912
+drop,motor off,RI115-PH 5.5:1,0.01077,hard foot,0.1,1614.0,410.8,41.0,489.2,720.0,4.124
+drop,motor off,RI115-PH 7.5:1,0.02003,hard foot,0.1,1614.0,414.5,50.0,489.2,862.1,3.974
+drop,motor off,RI85-PH 15.5:1,0.01807,hard foot,0.1,1614.0,413.8,48.5,489.2,834.7,4.015
+drop,motor off,RI85-PH 18:1,0.02436,hard foot,0.1,1614.0,415.9,52.9,489.2,918.7,3.911
+drop,motor off,"RobStride 04, printed inertia",0.04,hard foot,0.1,1614.0,474.1,61.8,489.2,1088.9,3.775
+drop,motor off,"RobStride 04, 3.4 x printed",0.136,hard foot,0.1,1614.0,678.3,100.1,489.2,1651.2,2.748
+drop,motor off,"RobStride 03, printed inertia",0.02,hard foot,0.1,1614.0,414.5,50.0,489.2,861.7,3.975
+drop,motor off,"RobStride 03, measured inertia",0.0735,hard foot,0.1,1614.0,568.7,80.8,489.2,1348.3,3.356
+drop,motor off,project rotor 8:1,0.02,hard foot,0.1,21762.0,727.8,84.7,489.2,861.7,4.093
+drop,motor off,project rotor 10:1,0.03125,hard foot,0.1,21762.0,843.8,99.9,489.2,999.3,3.956
+drop,motor off,project rotor 10.75:1,0.03611,hard foot,0.1,21762.0,885.7,105.9,489.2,1050.7,3.885
+drop,motor off,project rotor 12:1,0.045,hard foot,0.1,21762.0,954.1,119.9,489.2,1135.0,3.756
+drop,motor off,M8325s 8.5:1,0.03925,hard foot,0.1,21762.0,910.9,111.1,489.2,1081.7,3.839
+drop,motor off,M8325s 10.75:1,0.06278,hard foot,0.1,21762.0,1070.3,142.1,489.2,1276.3,3.51
+drop,motor off,M8325s 12:1,0.07823,hard foot,0.1,21762.0,1155.5,156.8,489.2,1377.6,3.317
+drop,motor off,MAD8318 10:1,0.0595,hard foot,0.1,21762.0,1050.5,138.5,489.2,1252.5,3.553
+drop,motor off,MAD8318 12:1,0.08568,hard foot,0.1,21762.0,1192.4,162.9,489.2,1421.0,3.229
+drop,motor off,MAD8318 14:1,0.11662,hard foot,0.1,21762.0,1321.4,183.6,489.2,1573.3,2.911
+drop,motor off,RI115-PH 5.5:1,0.01077,hard foot,0.1,21762.0,601.7,64.0,489.2,720.0,4.149
+drop,motor off,RI115-PH 7.5:1,0.02003,hard foot,0.1,21762.0,728.2,84.8,489.2,862.1,4.092
+drop,motor off,RI85-PH 15.5:1,0.01807,hard foot,0.1,21762.0,704.2,81.3,489.2,834.7,4.106
+drop,motor off,RI85-PH 18:1,0.02436,hard foot,0.1,21762.0,776.7,91.4,489.2,918.7,4.049
+drop,motor off,"RobStride 04, printed inertia",0.04,hard foot,0.1,21762.0,916.8,112.3,489.2,1088.9,3.828
+drop,motor off,"RobStride 04, 3.4 x printed",0.136,hard foot,0.1,21762.0,1386.9,194.0,489.2,1651.2,2.75
+drop,motor off,"RobStride 03, printed inertia",0.02,hard foot,0.1,21762.0,727.8,84.7,489.2,861.7,4.093
+drop,motor off,"RobStride 03, measured inertia",0.0735,hard foot,0.1,21762.0,1130.8,152.6,489.2,1348.3,3.374
+strike,,project rotor 8:1,0.02,rubber foot,4.0,1614.0,419.6,21.5,415.7,438.2,
+strike,,project rotor 10:1,0.03125,rubber foot,4.0,1614.0,420.4,30.6,415.7,450.3,
+strike,,project rotor 10.75:1,0.03611,rubber foot,4.0,1614.0,420.7,34.0,415.7,455.5,
+strike,,project rotor 12:1,0.045,rubber foot,4.0,1614.0,421.2,39.6,415.7,464.8,
+strike,,M8325s 8.5:1,0.03925,rubber foot,4.0,1614.0,420.9,36.1,415.7,458.8,
+strike,,M8325s 10.75:1,0.06278,rubber foot,4.0,1614.0,421.9,48.8,415.7,482.8,
+strike,,M8325s 12:1,0.07823,rubber foot,4.0,1614.0,422.4,55.2,415.7,497.9,
+strike,,MAD8318 10:1,0.0595,rubber foot,4.0,1614.0,421.8,47.3,415.7,479.5,
+strike,,MAD8318 12:1,0.08568,rubber foot,4.0,1614.0,422.7,57.9,415.7,505.0,
+strike,,MAD8318 14:1,0.11662,rubber foot,4.0,1614.0,423.5,67.3,415.7,533.6,
+strike,,RI115-PH 5.5:1,0.01077,rubber foot,4.0,1614.0,418.5,12.5,415.7,427.9,
+strike,,RI115-PH 7.5:1,0.02003,rubber foot,4.0,1614.0,419.6,21.5,415.7,438.2,
+strike,,RI85-PH 15.5:1,0.01807,rubber foot,4.0,1614.0,419.4,19.7,415.7,436.1,
+strike,,RI85-PH 18:1,0.02436,rubber foot,4.0,1614.0,420.0,25.3,415.7,442.9,
+strike,,"RobStride 04, printed inertia",0.04,rubber foot,4.0,1614.0,420.9,36.6,415.7,459.6,
+strike,,"RobStride 04, 3.4 x printed",0.136,rubber foot,4.0,1614.0,424.0,72.0,415.7,550.8,
+strike,,"RobStride 03, printed inertia",0.02,rubber foot,4.0,1614.0,419.6,21.5,415.7,438.2,
+strike,,"RobStride 03, measured inertia",0.0735,rubber foot,4.0,1614.0,422.3,53.4,415.7,493.3,
+strike,,project rotor 8:1,0.02,rubber foot,4.0,21762.0,432.8,35.2,415.7,438.2,
+strike,,project rotor 10:1,0.03125,rubber foot,4.0,21762.0,442.3,46.0,415.7,450.3,
+strike,,project rotor 10.75:1,0.03611,rubber foot,4.0,21762.0,446.1,50.1,415.7,455.5,
+strike,,project rotor 12:1,0.045,rubber foot,4.0,21762.0,452.9,57.1,415.7,464.8,
+strike,,M8325s 8.5:1,0.03925,rubber foot,4.0,21762.0,448.6,52.7,415.7,458.8,
+strike,,M8325s 10.75:1,0.06278,rubber foot,4.0,21762.0,465.8,69.4,415.7,482.8,
+strike,,M8325s 12:1,0.07823,rubber foot,4.0,21762.0,476.7,78.6,415.7,497.9,
+strike,,MAD8318 10:1,0.0595,rubber foot,4.0,21762.0,463.5,67.3,415.7,479.5,
+strike,,MAD8318 12:1,0.08568,rubber foot,4.0,21762.0,481.9,82.6,415.7,505.0,
+strike,,MAD8318 14:1,0.11662,rubber foot,4.0,21762.0,503.4,97.1,415.7,533.6,
+strike,,RI115-PH 5.5:1,0.01077,rubber foot,4.0,21762.0,424.5,24.3,415.7,427.9,
+strike,,RI115-PH 7.5:1,0.02003,rubber foot,4.0,21762.0,432.9,35.2,415.7,438.2,
+strike,,RI85-PH 15.5:1,0.01807,rubber foot,4.0,21762.0,431.1,33.1,415.7,436.1,
+strike,,RI85-PH 18:1,0.02436,rubber foot,4.0,21762.0,436.6,39.6,415.7,442.9,
+strike,,"RobStride 04, printed inertia",0.04,rubber foot,4.0,21762.0,449.1,53.3,415.7,459.6,
+strike,,"RobStride 04, 3.4 x printed",0.136,rubber foot,4.0,21762.0,516.7,104.8,415.7,550.8,
+strike,,"RobStride 03, printed inertia",0.02,rubber foot,4.0,21762.0,432.8,35.2,415.7,438.2,
+strike,,"RobStride 03, measured inertia",0.0735,rubber foot,4.0,21762.0,473.4,75.9,415.7,493.3,
+strike,,project rotor 8:1,0.02,rubber foot,12.0,1614.0,1268.9,59.0,1247.1,1314.5,
+strike,,project rotor 10:1,0.03125,rubber foot,12.0,1614.0,1272.6,86.9,1247.1,1351.0,
+strike,,project rotor 10.75:1,0.03611,rubber foot,12.0,1614.0,1273.8,97.4,1247.1,1366.5,
+strike,,project rotor 12:1,0.045,rubber foot,12.0,1614.0,1275.8,114.6,1247.1,1394.3,
+strike,,M8325s 8.5:1,0.03925,rubber foot,12.0,1614.0,1274.6,103.7,1247.1,1376.3,
+strike,,M8325s 10.75:1,0.06278,rubber foot,12.0,1614.0,1279.1,142.9,1247.1,1448.3,
+strike,,M8325s 12:1,0.07823,rubber foot,12.0,1614.0,1281.5,162.8,1247.1,1493.7,
+strike,,MAD8318 10:1,0.0595,rubber foot,12.0,1614.0,1278.6,138.2,1247.1,1438.5,
+strike,,MAD8318 12:1,0.08568,rubber foot,12.0,1614.0,1282.5,171.3,1247.1,1515.1,
+strike,,MAD8318 14:1,0.11662,rubber foot,12.0,1614.0,1286.3,200.3,1247.1,1600.9,
+strike,,RI115-PH 5.5:1,0.01077,rubber foot,12.0,1614.0,1263.9,31.8,1247.1,1283.8,
+strike,,RI115-PH 7.5:1,0.02003,rubber foot,12.0,1614.0,1268.9,59.1,1247.1,1314.6,
+strike,,RI85-PH 15.5:1,0.01807,rubber foot,12.0,1614.0,1268.1,53.6,1247.1,1308.2,
+strike,,RI85-PH 18:1,0.02436,rubber foot,12.0,1614.0,1270.5,70.5,1247.1,1328.8,
+strike,,"RobStride 04, printed inertia",0.04,rubber foot,12.0,1614.0,1274.8,105.2,1247.1,1378.7,
+strike,,"RobStride 04, 3.4 x printed",0.136,rubber foot,12.0,1614.0,1288.4,214.8,1247.1,1652.3,
+strike,,"RobStride 03, printed inertia",0.02,rubber foot,12.0,1614.0,1268.9,59.0,1247.1,1314.5,
+strike,,"RobStride 03, measured inertia",0.0735,rubber foot,12.0,1614.0,1280.8,157.1,1247.1,1479.9,
+strike,,project rotor 8:1,0.02,rubber foot,12.0,21762.0,1304.1,62.7,1247.1,1314.5,
+strike,,project rotor 10:1,0.03125,rubber foot,12.0,21762.0,1337.2,87.7,1247.1,1351.0,
+strike,,project rotor 10.75:1,0.03611,rubber foot,12.0,21762.0,1350.8,97.3,1247.1,1366.5,
+strike,,project rotor 12:1,0.045,rubber foot,12.0,21762.0,1374.7,111.9,1247.1,1394.3,
+strike,,M8325s 8.5:1,0.03925,rubber foot,12.0,21762.0,1359.4,102.7,1247.1,1376.3,
+strike,,M8325s 10.75:1,0.06278,rubber foot,12.0,21762.0,1419.0,142.4,1247.1,1448.3,
+strike,,M8325s 12:1,0.07823,rubber foot,12.0,21762.0,1455.0,166.5,1247.1,1493.7,
+strike,,MAD8318 10:1,0.0595,rubber foot,12.0,21762.0,1411.2,137.0,1247.1,1438.5,
+strike,,MAD8318 12:1,0.08568,rubber foot,12.0,21762.0,1471.7,177.4,1247.1,1515.1,
+strike,,MAD8318 14:1,0.11662,rubber foot,12.0,21762.0,1537.9,218.3,1247.1,1600.9,
+strike,,RI115-PH 5.5:1,0.01077,rubber foot,12.0,21762.0,1277.2,41.3,1247.1,1283.8,
+strike,,RI115-PH 7.5:1,0.02003,rubber foot,12.0,21762.0,1304.2,62.7,1247.1,1314.6,
+strike,,RI85-PH 15.5:1,0.01807,rubber foot,12.0,21762.0,1298.3,58.4,1247.1,1308.2,
+strike,,RI85-PH 18:1,0.02436,rubber foot,12.0,21762.0,1317.1,72.0,1247.1,1328.8,
+strike,,"RobStride 04, printed inertia",0.04,rubber foot,12.0,21762.0,1361.4,103.9,1247.1,1378.7,
+strike,,"RobStride 04, 3.4 x printed",0.136,rubber foot,12.0,21762.0,1577.5,240.8,1247.1,1652.3,
+strike,,"RobStride 03, printed inertia",0.02,rubber foot,12.0,21762.0,1304.1,62.7,1247.1,1314.5,
+strike,,"RobStride 03, measured inertia",0.0735,rubber foot,12.0,21762.0,1444.2,159.3,1247.1,1479.9,

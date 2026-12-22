@@ -1,0 +1,4 @@
+Register 0x1e0 goes up by one at the end of every control step and nowhere else. A host which
+sees it stand still knows that the motor is no longer being controlled, although the drive still
+answers. Ask for it as 8, 16 or 32 bits; it wraps. Also adds the space 0x180 to 0x1ff which later
+patches put their registers in.

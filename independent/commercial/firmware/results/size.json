@@ -1,0 +1,76 @@
+{
+ "command": "python3 firmware/build.py",
+ "ccm_bytes": 32768,
+ "variants": {
+  "off": {
+   "flash": 287712,
+   "ccm": 30568,
+   "static_ram": 5216
+  },
+  "torque": {
+   "flash": 290936,
+   "ccm": 30936,
+   "static_ram": 5216
+  },
+  "reflex": {
+   "flash": 288600,
+   "ccm": 30752,
+   "static_ram": 5216
+  },
+  "recorder": {
+   "flash": 288992,
+   "ccm": 30760,
+   "static_ram": 5216
+  },
+  "supervisor": {
+   "flash": 289432,
+   "ccm": 30720,
+   "static_ram": 5216
+  },
+  "deadtime": {
+   "flash": 290280,
+   "ccm": 31360,
+   "static_ram": 5216
+  },
+  "sync": {
+   "flash": 289800,
+   "ccm": 30736,
+   "static_ram": 5216
+  },
+  "all": {
+   "flash": 296976,
+   "ccm": 32480,
+   "static_ram": 5216
+  }
+ },
+ "lines": {
+  "per_feature": {
+   "TORQUE": {
+    "header": 134,
+    "hooks": 27
+   },
+   "REFLEX": {
+    "header": 137,
+    "hooks": 48
+   },
+   "RECORDER": {
+    "header": 195,
+    "hooks": 46
+   },
+   "SUPERVISOR": {
+    "header": 226,
+    "hooks": 68
+   },
+   "DEADTIME": {
+    "header": 60,
+    "hooks": 24
+   },
+   "SYNC": {
+    "header": 169,
+    "hooks": 102
+   }
+  },
+  "shared_hooks": 113,
+  "vendor_lines_removed": 0
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "label": "our simulation; vendor control code with our patch executed",
+ "command": "bin/light python3 -B -m independent.commercial.studies.currentcheck.stops same",
+ "runs": {
+  "bench": 240,
+  "stopped": 49,
+  "joint": 12
+ },
+ "differ": [],
+ "first": {
+  "c1": "5ce11e0892629e7676132b79a222cdcc26521bc94db1f280b017dfc2eb9095cd",
+  "n1": "b4c7cd291d425638c7c75fd3a113e375de88d88b2cdb46e5f63c0266cd42593a",
+  "x1": "9bcc262af855f74f702d6f52a174efe03b77a5d6ac706a14b48c661f126a10f4"
+ },
+ "repaired": {
+  "c1": "5b44f7954bdb3d16997bfa57fd14fd82852fc26a3c904eb3ace584d90d0341e3",
+  "n1": "0524e4106f8d5832dfc8df2697c832cdde2027b89f56763c01cf5e2e06bde49c",
+  "x1": "34b2e6b15c4f975e53ea04f9387f5e47f12a406bf3612321601647c22c39aa02"
+ }
+}

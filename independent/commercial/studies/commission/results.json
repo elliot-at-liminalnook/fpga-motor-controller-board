@@ -1,0 +1,2491 @@
+{
+ "_about": "OUR SIMULATION. Made by studies/commission/study.py table. Units are independent; repeats are not counted as units.",
+ "selection": {
+  "code": [
+   {
+    "identify.py": "724925a47423",
+    "rig.py": "2dfb04644e10",
+    "study.py": "8379706443bf",
+    "tap.cc": "8e4466bbb338"
+   }
+  ],
+  "crashed": [],
+  "units": 3,
+  "outcome": {
+   "healthy": {
+    "motor side only": {
+     "good": 3,
+     "refused": 0,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ clamped output": {
+     "good": 3,
+     "refused": 0,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ output encoder": {
+     "good": 3,
+     "refused": 0,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ known weight": {
+     "good": 3,
+     "refused": 0,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ encoder, weight, clamp": {
+     "good": 3,
+     "refused": 0,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ all, with load cell": {
+     "good": 3,
+     "refused": 0,
+     "silent": 0,
+     "needless": 0
+    }
+   },
+   "family": {
+    "motor side only": {
+     "good": 1,
+     "refused": 0,
+     "silent": 0,
+     "needless": 2
+    },
+    "+ clamped output": {
+     "good": 1,
+     "refused": 0,
+     "silent": 0,
+     "needless": 2
+    },
+    "+ output encoder": {
+     "good": 1,
+     "refused": 0,
+     "silent": 0,
+     "needless": 2
+    },
+    "+ known weight": {
+     "good": 0,
+     "refused": 0,
+     "silent": 0,
+     "needless": 3
+    },
+    "+ encoder, weight, clamp": {
+     "good": 0,
+     "refused": 0,
+     "silent": 0,
+     "needless": 3
+    },
+    "+ all, with load cell": {
+     "good": 0,
+     "refused": 0,
+     "silent": 0,
+     "needless": 3
+    }
+   },
+   "slip": {
+    "motor side only": {
+     "good": 0,
+     "refused": 0,
+     "silent": 3,
+     "needless": 0
+    },
+    "+ clamped output": {
+     "good": 0,
+     "refused": 3,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ output encoder": {
+     "good": 0,
+     "refused": 2,
+     "silent": 1,
+     "needless": 0
+    },
+    "+ known weight": {
+     "good": 0,
+     "refused": 0,
+     "silent": 3,
+     "needless": 0
+    },
+    "+ encoder, weight, clamp": {
+     "good": 0,
+     "refused": 3,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ all, with load cell": {
+     "good": 0,
+     "refused": 3,
+     "silent": 0,
+     "needless": 0
+    }
+   },
+   "spot": {
+    "motor side only": {
+     "good": 0,
+     "refused": 3,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ clamped output": {
+     "good": 0,
+     "refused": 3,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ output encoder": {
+     "good": 0,
+     "refused": 3,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ known weight": {
+     "good": 0,
+     "refused": 3,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ encoder, weight, clamp": {
+     "good": 0,
+     "refused": 3,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ all, with load cell": {
+     "good": 0,
+     "refused": 3,
+     "silent": 0,
+     "needless": 0
+    }
+   },
+   "deadcell": {
+    "motor side only": {
+     "good": 3,
+     "refused": 0,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ clamped output": {
+     "good": 3,
+     "refused": 0,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ output encoder": {
+     "good": 3,
+     "refused": 0,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ known weight": {
+     "good": 3,
+     "refused": 0,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ encoder, weight, clamp": {
+     "good": 3,
+     "refused": 0,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ all, with load cell": {
+     "good": 0,
+     "refused": 3,
+     "silent": 0,
+     "needless": 0
+    }
+   },
+   "contact": {
+    "motor side only": {
+     "good": 0,
+     "refused": 3,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ clamped output": {
+     "good": 0,
+     "refused": 3,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ output encoder": {
+     "good": 0,
+     "refused": 3,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ known weight": {
+     "good": 0,
+     "refused": 3,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ encoder, weight, clamp": {
+     "good": 0,
+     "refused": 3,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ all, with load cell": {
+     "good": 0,
+     "refused": 3,
+     "silent": 0,
+     "needless": 0
+    }
+   },
+   "twin": {
+    "motor side only": {
+     "good": 0,
+     "refused": 0,
+     "silent": 3,
+     "needless": 0
+    },
+    "+ clamped output": {
+     "good": 0,
+     "refused": 0,
+     "silent": 3,
+     "needless": 0
+    },
+    "+ output encoder": {
+     "good": 0,
+     "refused": 3,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ known weight": {
+     "good": 0,
+     "refused": 3,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ encoder, weight, clamp": {
+     "good": 0,
+     "refused": 3,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ all, with load cell": {
+     "good": 0,
+     "refused": 3,
+     "silent": 0,
+     "needless": 0
+    }
+   }
+  },
+  "after_setup": {
+   "load": {
+    "caught": 3,
+    "units": 3,
+    "d_friction": [
+     -0.002,
+     0.011,
+     0.003
+    ]
+   },
+   "hot": {
+    "caught": 1,
+    "units": 3,
+    "d_friction": [
+     -0.086,
+     -0.163,
+     -0.084
+    ]
+   },
+   "lead": {
+    "caught": 3,
+    "units": 3,
+    "d_friction": [
+     NaN,
+     NaN,
+     NaN
+    ]
+   },
+   "enc": {
+    "caught": 3,
+    "units": 3,
+    "d_friction": [
+     NaN,
+     NaN,
+     NaN
+    ]
+   },
+   "worn": {
+    "caught": 3,
+    "units": 3,
+    "d_friction": [
+     0.126,
+     0.214,
+     0.113
+    ]
+   }
+  },
+  "estimate_errors": {
+   "kt": {
+    "median_abs": 0.005827706139710065,
+    "worst_abs": 0.0085616226300127
+   },
+   "torque_scale": {
+    "median_abs": 0.0057939407555954725,
+    "worst_abs": 0.008488943499244561
+   },
+   "r": {
+    "median_abs": 0.005336871416405264,
+    "worst_abs": 0.010290359888402989
+   },
+   "l": {
+    "median_abs": 0.4152606370719929,
+    "worst_abs": 0.428585719190244
+   },
+   "f0": {
+    "median_abs": 0.010849052407098936,
+    "worst_abs": 0.012782688804289788
+   },
+   "f1": {
+    "median_abs": 0.012974818733396357,
+    "worst_abs": 0.015288807338942334
+   },
+   "f0_bare": {
+    "median_abs": 0.020719295050053377,
+    "worst_abs": 0.022155513984376374
+   },
+   "f1_bare": {
+    "median_abs": 0.04372134563902035,
+    "worst_abs": 0.05486787105668925
+   },
+   "grav": {
+    "median_abs": 0.01504040932136097,
+    "worst_abs": 0.025748945682822155
+   },
+   "k_clamp": {
+    "median_abs": 0.12614153891267899,
+    "worst_abs": 0.22313333810797098
+   },
+   "lash_clamp": {
+    "median_abs": 0.00012072362976595606,
+    "worst_abs": 0.0007851418416690084
+   },
+   "k_enc": {
+    "median_abs": 0.39252150602003,
+    "worst_abs": 0.6411656637732466
+   },
+   "lash_enc": {
+    "median_abs": 0.005689766672368273,
+    "worst_abs": 0.006485432900977233
+   },
+   "sag": {
+    "median_abs": 0.011865447153105835,
+    "worst_abs": 0.055027643626214984
+   },
+   "cog_before": {
+    "median_abs": 0.004965477390938146,
+    "worst_abs": 0.008852420005562417
+   },
+   "cog_after": {
+    "median_abs": 0.0031942507399261868,
+    "worst_abs": 0.005104824489295657
+   },
+   "c_wind": {
+    "median_abs": 1.2089517384177628,
+    "worst_abs": 1.8002992279338872
+   },
+   "ecc1": {
+    "median_abs": 0.007239720603773873,
+    "worst_abs": 0.007296474355979904
+   },
+   "ecc1_true": {
+    "median_abs": 0.014834560038758824,
+    "worst_abs": 0.01793234111941949
+   }
+  },
+  "false_recheck": [
+   0,
+   3
+  ],
+  "seconds": 88.82600000000002,
+  "maker_default_accepts": [
+   3,
+   3
+  ],
+  "angle_error_after_maker_fit": [
+   -0.101,
+   0.114,
+   0.129
+  ],
+  "weight_ratio": [
+   0.988,
+   0.971,
+   0.977
+  ],
+  "track_healthy": {
+   "as set up": {
+    "stock drive": {
+     "median_rms_mrad": 11.213469093175396,
+     "worst_rms_mrad": 13.337475000670517,
+     "failed": 0
+    },
+    "stock drive with integrator": {
+     "median_rms_mrad": 6.327478736576787,
+     "worst_rms_mrad": 6.438549628483435,
+     "failed": 0
+    },
+    "maker cogging table only": {
+     "median_rms_mrad": 11.219017201725997,
+     "worst_rms_mrad": 13.304515952239784,
+     "failed": 0
+    },
+    "least squares": {
+     "median_rms_mrad": 4.131356997248137,
+     "worst_rms_mrad": 4.379434734094674,
+     "failed": 0
+    },
+    "nonlinear": {
+     "median_rms_mrad": 4.131177302068238,
+     "worst_rms_mrad": 4.396071862239601,
+     "failed": 0
+    },
+    "recursive": {
+     "median_rms_mrad": 4.411043590567117,
+     "worst_rms_mrad": 4.990821379519091,
+     "failed": 0
+    },
+    "learned": {
+     "median_rms_mrad": 4.468305589111334,
+     "worst_rms_mrad": 4.807930269545467,
+     "failed": 0
+    }
+   },
+   "load": {
+    "stock drive": {
+     "median_rms_mrad": 14.693792849194898,
+     "worst_rms_mrad": 17.675372409112825,
+     "failed": 0
+    },
+    "stock drive with integrator": {
+     "median_rms_mrad": 7.403364925760262,
+     "worst_rms_mrad": 7.672862373789246,
+     "failed": 0
+    },
+    "least squares": {
+     "median_rms_mrad": 8.178744151365636,
+     "worst_rms_mrad": 8.191807046253507,
+     "failed": 0
+    },
+    "least squares + recheck": {
+     "median_rms_mrad": 4.349891564181528,
+     "worst_rms_mrad": 4.759980843000597,
+     "failed": 0
+    }
+   },
+   "hot": {
+    "stock drive": {
+     "median_rms_mrad": 10.46401964897825,
+     "worst_rms_mrad": 11.3537582467809,
+     "failed": 0
+    },
+    "stock drive with integrator": {
+     "median_rms_mrad": 5.292237732090412,
+     "worst_rms_mrad": 6.021084447699789,
+     "failed": 0
+    },
+    "least squares": {
+     "median_rms_mrad": 4.779093456439926,
+     "worst_rms_mrad": 5.313698631614277,
+     "failed": 0
+    },
+    "least squares + recheck": {
+     "median_rms_mrad": 4.113359412933133,
+     "worst_rms_mrad": 4.281655652613038,
+     "failed": 0
+    }
+   },
+   "worn": {
+    "stock drive": {
+     "median_rms_mrad": 17.56282061400074,
+     "worst_rms_mrad": 21.889601676663272,
+     "failed": 0
+    },
+    "stock drive with integrator": {
+     "median_rms_mrad": 11.238469732274854,
+     "worst_rms_mrad": 12.306823594216517,
+     "failed": 0
+    },
+    "least squares": {
+     "median_rms_mrad": 10.80063071722185,
+     "worst_rms_mrad": 11.590802576660533,
+     "failed": 0
+    },
+    "least squares + recheck": {
+     "median_rms_mrad": 10.457865845319679,
+     "worst_rms_mrad": 10.522223351239019,
+     "failed": 0
+    }
+   }
+  },
+  "predict_healthy": {
+   "as set up": {
+    "least squares": 0.07613536097162099,
+    "nonlinear": 0.0765035673900948,
+    "recursive": 0.1161947323926639,
+    "learned": 0.10643373514170171,
+    "recursive, still learning": 0.10036062471803647
+   },
+   "load": {
+    "least squares": 0.20064063983611966,
+    "nonlinear": 0.20126879589033914,
+    "recursive": 0.2237738971824998,
+    "learned": 0.21679272198378852,
+    "recursive, still learning": 0.18806823581494134
+   },
+   "hot": {
+    "least squares": 0.12760588156337388,
+    "nonlinear": 0.12459529668258763,
+    "recursive": 0.14021104371720727,
+    "learned": 0.1298356073778052,
+    "recursive, still learning": 0.12536482223616677
+   },
+   "worn": {
+    "least squares": 0.16896124028443507,
+    "nonlinear": 0.1729329854679717,
+    "recursive": 0.1893251933007601,
+    "learned": 0.18626499360269871,
+    "recursive, still learning": 0.16779481830959883
+   }
+  },
+  "push_healthy": {
+   "nameplate only": {
+    "median_rms_nm": 0.4170071941825466,
+    "worst_nm": 0.9319279715764166,
+    "failed": 0
+   },
+   "friction model": {
+    "median_rms_nm": 0.14443951859916743,
+    "worst_nm": 0.32499999999999973,
+    "failed": 0
+   },
+   "20 Hz dither": {
+    "median_rms_nm": 0.15893818602137305,
+    "worst_nm": 0.2370000000000001,
+    "failed": 0
+   }
+  },
+  "units_healthy": 3,
+  "track_family": {
+   "as set up": {
+    "stock drive": {
+     "median_rms_mrad": 13.420298248759938,
+     "worst_rms_mrad": 16.418756806328982,
+     "failed": 0
+    },
+    "stock drive with integrator": {
+     "median_rms_mrad": 8.43406974320904,
+     "worst_rms_mrad": 8.5803193651847,
+     "failed": 0
+    },
+    "maker cogging table only": {
+     "median_rms_mrad": 13.402333342808811,
+     "worst_rms_mrad": 16.459645573602664,
+     "failed": 0
+    },
+    "least squares": {
+     "median_rms_mrad": 4.848310438203764,
+     "worst_rms_mrad": 4.972893150741631,
+     "failed": 0
+    },
+    "nonlinear": {
+     "median_rms_mrad": 4.597064304076884,
+     "worst_rms_mrad": 4.655371046864895,
+     "failed": 0
+    },
+    "recursive": {
+     "median_rms_mrad": 5.236843845421086,
+     "worst_rms_mrad": 5.328583542182398,
+     "failed": 0
+    },
+    "learned": {
+     "median_rms_mrad": 4.755178606540638,
+     "worst_rms_mrad": 5.10489248686192,
+     "failed": 0
+    }
+   }
+  },
+  "predict_family": {
+   "as set up": {
+    "least squares": 0.15881854366594234,
+    "nonlinear": 0.1415479067177406,
+    "recursive": 0.1753382653293506,
+    "learned": 0.11651681476434766,
+    "recursive, still learning": 0.15078802154400486
+   }
+  },
+  "push_family": {
+   "nameplate only": {
+    "median_rms_nm": 0.8566864737380381,
+    "worst_nm": 1.6019738197722644,
+    "failed": 0
+   },
+   "friction model": {
+    "median_rms_nm": 0.5317318067275215,
+    "worst_nm": 0.8217609361779181,
+    "failed": 0
+   },
+   "20 Hz dither": {
+    "median_rms_nm": 0.23555618074190762,
+    "worst_nm": 0.360849225698904,
+    "failed": 0
+   }
+  },
+  "units_family": 3,
+  "per_joint": {
+   "0-contact": {
+    "true_cell_gain": 0.991949215262008,
+    "true_drop": 0.12497235637378501,
+    "true_J": 0.032491617025507555,
+    "true_c_wind": 26.43301317649717,
+    "true_r": 0.0534976689599253,
+    "true_fault": {},
+    "cell_gain": null,
+    "sag_at_20a": null,
+    "c_wind": null,
+    "r": 0.05879894636100049,
+    "bare_gravity_error": null
+   },
+   "0-deadcell": {
+    "true_cell_gain": 0.3808684833514348,
+    "true_drop": 0.12497235637378501,
+    "true_J": 0.032491617025507555,
+    "true_c_wind": 26.43301317649717,
+    "true_r": 0.0534976689599253,
+    "true_fault": {},
+    "cell_gain": 0.38378103459517415,
+    "sag_at_20a": 0.4,
+    "c_wind": null,
+    "r": 0.05879894636100049,
+    "bare_gravity_error": 0.025436690119488237
+   },
+   "0-family": {
+    "true_cell_gain": 0.991949215262008,
+    "true_drop": 0.12497235637378501,
+    "true_J": 0.032491617025507555,
+    "true_c_wind": 26.43301317649717,
+    "true_r": 0.0534976689599253,
+    "true_fault": {
+     "fexp": 0.5226397732810238,
+     "asym": 0.17996369807737375,
+     "strib": 0.20596773429788204,
+     "stribw": 3,
+     "wave": 0.25,
+     "wave_k": 7
+    },
+    "cell_gain": 0.867756295492319,
+    "sag_at_20a": 0.17,
+    "c_wind": 32.229568735446584,
+    "r": 0.05878894762184291,
+    "bare_gravity_error": 0.029713165007016595
+   },
+   "0-healthy": {
+    "true_cell_gain": 0.991949215262008,
+    "true_drop": 0.12497235637378501,
+    "true_J": 0.032491617025507555,
+    "true_c_wind": 26.43301317649717,
+    "true_r": 0.0534976689599253,
+    "true_fault": {},
+    "cell_gain": 0.8674030190621896,
+    "sag_at_20a": 0.18,
+    "c_wind": 33.059066968788116,
+    "r": 0.05879894636100049,
+    "bare_gravity_error": 0.025436690119488237
+   },
+   "0-slip": {
+    "true_cell_gain": 0.991949215262008,
+    "true_drop": 0.12497235637378501,
+    "true_J": 0.032491617025507555,
+    "true_c_wind": 26.43301317649717,
+    "true_r": 0.0534976689599253,
+    "true_fault": {
+     "slip": 1.7811181862481904
+    },
+    "cell_gain": null,
+    "sag_at_20a": null,
+    "c_wind": null,
+    "r": 0.05879894636100049,
+    "bare_gravity_error": 0.009426275997258315
+   },
+   "0-spot": {
+    "true_cell_gain": 0.991949215262008,
+    "true_drop": 0.12497235637378501,
+    "true_J": 0.032491617025507555,
+    "true_c_wind": 26.43301317649717,
+    "true_r": 0.0534976689599253,
+    "true_fault": {
+     "spot": 0.49055909312409524,
+     "spot_at": -0.2249092451934344,
+     "spot_w": 0.036716128115745844
+    },
+    "cell_gain": 0.8676984973186428,
+    "sag_at_20a": 0.18,
+    "c_wind": null,
+    "r": 0.05879894636100049,
+    "bare_gravity_error": 0.024432871858260485
+   },
+   "0-twin": {
+    "true_cell_gain": 0.991949215262008,
+    "true_drop": 0.12497235637378501,
+    "true_J": 0.032491617025507555,
+    "true_c_wind": 26.43301317649717,
+    "true_r": 0.0534976689599253,
+    "true_fault": {},
+    "cell_gain": 0.8988455034942515,
+    "sag_at_20a": 0.08,
+    "c_wind": null,
+    "r": 0.05879894636100049,
+    "bare_gravity_error": -0.16012475407900795
+   },
+   "1-contact": {
+    "true_cell_gain": 0.987361833555097,
+    "true_drop": 0.16813455284689416,
+    "true_J": 0.0176089784200829,
+    "true_c_wind": 43.711738269539865,
+    "true_r": 0.05291303632066262,
+    "true_fault": {},
+    "cell_gain": null,
+    "sag_at_20a": null,
+    "c_wind": null,
+    "r": 0.0582221107488396,
+    "bare_gravity_error": null
+   },
+   "1-deadcell": {
+    "true_cell_gain": 0.49934848748004523,
+    "true_drop": 0.16813455284689416,
+    "true_J": 0.0176089784200829,
+    "true_c_wind": 43.711738269539865,
+    "true_r": 0.05291303632066262,
+    "true_fault": {},
+    "cell_gain": 0.5686121935072669,
+    "sag_at_20a": 0.4,
+    "c_wind": null,
+    "r": 0.0582221107488396,
+    "bare_gravity_error": 0.006221230478111961
+   },
+   "1-family": {
+    "true_cell_gain": 0.987361833555097,
+    "true_drop": 0.16813455284689416,
+    "true_J": 0.0176089784200829,
+    "true_c_wind": 43.711738269539865,
+    "true_r": 0.05291303632066262,
+    "true_fault": {
+     "fexp": 0.6038267434894934,
+     "asym": 0.34670359320790767,
+     "strib": 0.2713015776235305,
+     "stribw": 3,
+     "wave": 0.25,
+     "wave_k": 7
+    },
+    "cell_gain": 0.8775618190915263,
+    "sag_at_20a": 0.15,
+    "c_wind": -54.72879391592304,
+    "r": 0.05816128767971241,
+    "bare_gravity_error": 0.014972122002542276
+   },
+   "1-healthy": {
+    "true_cell_gain": 0.987361833555097,
+    "true_drop": 0.16813455284689416,
+    "true_J": 0.0176089784200829,
+    "true_c_wind": 43.711738269539865,
+    "true_r": 0.05291303632066262,
+    "true_fault": {},
+    "cell_gain": 0.911144539433342,
+    "sag_at_20a": 0.18,
+    "c_wind": 96.55712023976233,
+    "r": 0.0582221107488396,
+    "bare_gravity_error": 0.006221230478111961
+   },
+   "1-slip": {
+    "true_cell_gain": 0.987361833555097,
+    "true_drop": 0.16813455284689416,
+    "true_J": 0.0176089784200829,
+    "true_c_wind": 43.711738269539865,
+    "true_r": 0.05291303632066262,
+    "true_fault": {
+     "slip": 2.430613947915947
+    },
+    "cell_gain": null,
+    "sag_at_20a": null,
+    "c_wind": null,
+    "r": 0.0582221107488396,
+    "bare_gravity_error": 0.006221230478111961
+   },
+   "1-spot": {
+    "true_cell_gain": 0.987361833555097,
+    "true_drop": 0.16813455284689416,
+    "true_J": 0.0176089784200829,
+    "true_c_wind": 43.711738269539865,
+    "true_r": 0.05291303632066262,
+    "true_fault": {
+     "spot": 0.8153069739579735,
+     "spot_at": 0.6417589830197691,
+     "spot_w": 0.04455618931482366
+    },
+    "cell_gain": 0.914823239546296,
+    "sag_at_20a": 0.17,
+    "c_wind": null,
+    "r": 0.0582221107488396,
+    "bare_gravity_error": 0.012357072610444275
+   },
+   "1-twin": {
+    "true_cell_gain": 0.987361833555097,
+    "true_drop": 0.16813455284689416,
+    "true_J": 0.0176089784200829,
+    "true_c_wind": 43.711738269539865,
+    "true_r": 0.05291303632066262,
+    "true_fault": {},
+    "cell_gain": 0.8579990739283236,
+    "sag_at_20a": 0.24,
+    "c_wind": null,
+    "r": 0.0582221107488396,
+    "bare_gravity_error": 0.22196122126132378
+   },
+   "2-contact": {
+    "true_cell_gain": 0.9905680736482748,
+    "true_drop": 0.12216280636156807,
+    "true_J": 0.03114589928584087,
+    "true_c_wind": 39.452313485405256,
+    "true_r": 0.04308242995980734,
+    "true_fault": {},
+    "cell_gain": null,
+    "sag_at_20a": null,
+    "c_wind": null,
+    "r": 0.048577215468402685,
+    "bare_gravity_error": null
+   },
+   "2-deadcell": {
+    "true_cell_gain": 0.41708584325606335,
+    "true_drop": 0.12216280636156807,
+    "true_J": 0.03114589928584087,
+    "true_c_wind": 39.452313485405256,
+    "true_r": 0.04308242995980734,
+    "true_fault": {},
+    "cell_gain": 0.4887610940608911,
+    "sag_at_20a": 0.4,
+    "c_wind": null,
+    "r": 0.048577215468402685,
+    "bare_gravity_error": 0.01454466133869059
+   },
+   "2-family": {
+    "true_cell_gain": 0.9905680736482748,
+    "true_drop": 0.12216280636156807,
+    "true_J": 0.03114589928584087,
+    "true_c_wind": 39.452313485405256,
+    "true_r": 0.04308242995980734,
+    "true_fault": {
+     "fexp": 0.547371482655019,
+     "asym": 0.21892597825018778,
+     "strib": 0.2711920534583764,
+     "stribw": 3,
+     "wave": 0.25,
+     "wave_k": 7
+    },
+    "cell_gain": 0.9273773849189216,
+    "sag_at_20a": 0.13,
+    "c_wind": 20.639682433528826,
+    "r": 0.03651896283770755,
+    "bare_gravity_error": 0.03845378737477789
+   },
+   "2-healthy": {
+    "true_cell_gain": 0.9905680736482748,
+    "true_drop": 0.12216280636156807,
+    "true_J": 0.03114589928584087,
+    "true_c_wind": 39.452313485405256,
+    "true_r": 0.04308242995980734,
+    "true_fault": {},
+    "cell_gain": 0.928951025798546,
+    "sag_at_20a": 0.12,
+    "c_wind": 110.47828299338603,
+    "r": 0.048577215468402685,
+    "bare_gravity_error": 0.01454466133869059
+   },
+   "2-slip": {
+    "true_cell_gain": 0.9905680736482748,
+    "true_drop": 0.12216280636156807,
+    "true_J": 0.03114589928584087,
+    "true_c_wind": 39.452313485405256,
+    "true_r": 0.04308242995980734,
+    "true_fault": {
+     "slip": 1.978971861240152
+    },
+    "cell_gain": null,
+    "sag_at_20a": null,
+    "c_wind": null,
+    "r": 0.048577215468402685,
+    "bare_gravity_error": 0.014311907327038575
+   },
+   "2-spot": {
+    "true_cell_gain": 0.9905680736482748,
+    "true_drop": 0.12216280636156807,
+    "true_J": 0.03114589928584087,
+    "true_c_wind": 39.452313485405256,
+    "true_r": 0.04308242995980734,
+    "true_fault": {
+     "spot": 0.5894859306200759,
+     "spot_at": -0.3223149456254695,
+     "spot_w": 0.04454304641500516
+    },
+    "cell_gain": 0.9283826233886885,
+    "sag_at_20a": 0.12,
+    "c_wind": null,
+    "r": 0.048577215468402685,
+    "bare_gravity_error": 0.015138581391332284
+   },
+   "2-twin": {
+    "true_cell_gain": 0.9905680736482748,
+    "true_drop": 0.12216280636156807,
+    "true_J": 0.03114589928584087,
+    "true_c_wind": 39.452313485405256,
+    "true_r": 0.04308242995980734,
+    "true_fault": {},
+    "cell_gain": 0.9384050646813465,
+    "sag_at_20a": 0.02,
+    "c_wind": null,
+    "r": 0.048577215468402685,
+    "bare_gravity_error": -0.16668333438121175
+   }
+  },
+  "refusals": {
+   "0-contact": [
+    "motor: stroke stopped early (position error limit) at +0.30 rad: something is in the way, sticking or miswired"
+   ],
+   "0-deadcell": [
+    "cell: load cell reads 0.38 of what the motor current implies, while the known weight reads 0.99: cell, or a loss the drive cannot see"
+   ],
+   "0-family": [
+    "motor: sticks at +0.60 rad: 0.16 N.m more friction than elsewhere"
+   ],
+   "0-healthy": [
+    "recheck after load: arm load changed by +0.72 N.m since set-up",
+    "recheck after lead: recheck stopped: position error limit",
+    "recheck after enc: recheck stopped: position error limit",
+    "recheck after worn: friction changed by +0.13 N.m since set-up"
+   ],
+   "0-slip": [
+    "clamp: clamped test stopped: speed limit",
+    "encoder: motor and output moved 61 mrad apart between tests: coupling slips",
+    "cell: load-cell test stopped: outside the angle window"
+   ],
+   "0-spot": [
+    "motor: sticks at +0.25 rad: 0.27 N.m more friction than elsewhere"
+   ],
+   "0-twin": [
+    "encoder: output turns 0.905 times as far as the nameplate ratio says",
+    "weight: known weight reads 0.82 of its value: wrong ratio, torque constant or a slipping drive"
+   ],
+   "1-contact": [
+    "motor: encoder sweep: timeout, so the rotor could not make a full turn"
+   ],
+   "1-deadcell": [
+    "cell: load cell reads 0.57 of what the motor current implies, while the known weight reads 0.97: cell, or a loss the drive cannot see"
+   ],
+   "1-family": [
+    "motor: sticks at -0.65 rad: 0.17 N.m more friction than elsewhere"
+   ],
+   "1-healthy": [
+    "recheck after load: arm load changed by +0.70 N.m since set-up",
+    "recheck after hot: friction changed by -0.16 N.m since set-up",
+    "recheck after lead: recheck stopped: position error limit",
+    "recheck after enc: recheck stopped: position error limit",
+    "recheck after worn: friction changed by +0.21 N.m since set-up"
+   ],
+   "1-slip": [
+    "clamp: clamped test stopped: speed limit",
+    "cell: load-cell test stopped: outside the angle window"
+   ],
+   "1-spot": [
+    "motor: sticks at +0.65 rad: 0.69 N.m more friction than elsewhere"
+   ],
+   "1-twin": [
+    "encoder: output turns 1.116 times as far as the nameplate ratio says",
+    "weight: known weight reads 1.19 of its value: wrong ratio, torque constant or a slipping drive"
+   ],
+   "2-contact": [
+    "motor: stroke stopped early (position error limit) at -0.35 rad: something is in the way, sticking or miswired"
+   ],
+   "2-deadcell": [
+    "cell: load cell reads 0.49 of what the motor current implies, while the known weight reads 0.98: cell, or a loss the drive cannot see"
+   ],
+   "2-family": [
+    "weight: known weight reads 1.03 of its value: wrong ratio, torque constant or a slipping drive"
+   ],
+   "2-healthy": [
+    "recheck after load: arm load changed by +0.73 N.m since set-up",
+    "recheck after lead: recheck stopped: position error limit",
+    "recheck after enc: recheck stopped: position error limit",
+    "recheck after worn: friction changed by +0.11 N.m since set-up"
+   ],
+   "2-slip": [
+    "clamp: clamped test stopped: speed limit",
+    "encoder: motor and output moved 21 mrad apart between tests: coupling slips",
+    "cell: load-cell test stopped: outside the angle window"
+   ],
+   "2-spot": [
+    "motor: sticks at -0.35 rad: 0.47 N.m more friction than elsewhere"
+   ],
+   "2-twin": [
+    "encoder: output turns 0.901 times as far as the nameplate ratio says",
+    "weight: known weight reads 0.81 of its value: wrong ratio, torque constant or a slipping drive"
+   ]
+  }
+ },
+ "confirmation": {
+  "code": [
+   {
+    "identify.py": "724925a47423",
+    "rig.py": "2dfb04644e10",
+    "study.py": "8379706443bf",
+    "tap.cc": "8e4466bbb338"
+   }
+  ],
+  "crashed": [],
+  "units": 6,
+  "outcome": {
+   "healthy": {
+    "motor side only": {
+     "good": 5,
+     "refused": 0,
+     "silent": 0,
+     "needless": 1
+    },
+    "+ clamped output": {
+     "good": 5,
+     "refused": 0,
+     "silent": 0,
+     "needless": 1
+    },
+    "+ output encoder": {
+     "good": 5,
+     "refused": 0,
+     "silent": 0,
+     "needless": 1
+    },
+    "+ known weight": {
+     "good": 5,
+     "refused": 0,
+     "silent": 0,
+     "needless": 1
+    },
+    "+ encoder, weight, clamp": {
+     "good": 5,
+     "refused": 0,
+     "silent": 0,
+     "needless": 1
+    },
+    "+ all, with load cell": {
+     "good": 5,
+     "refused": 0,
+     "silent": 0,
+     "needless": 1
+    }
+   },
+   "family": {
+    "motor side only": {
+     "good": 0,
+     "refused": 0,
+     "silent": 0,
+     "needless": 6
+    },
+    "+ clamped output": {
+     "good": 0,
+     "refused": 0,
+     "silent": 0,
+     "needless": 6
+    },
+    "+ output encoder": {
+     "good": 0,
+     "refused": 0,
+     "silent": 0,
+     "needless": 6
+    },
+    "+ known weight": {
+     "good": 0,
+     "refused": 0,
+     "silent": 0,
+     "needless": 6
+    },
+    "+ encoder, weight, clamp": {
+     "good": 0,
+     "refused": 0,
+     "silent": 0,
+     "needless": 6
+    },
+    "+ all, with load cell": {
+     "good": 0,
+     "refused": 0,
+     "silent": 0,
+     "needless": 6
+    }
+   },
+   "slip": {
+    "motor side only": {
+     "good": 0,
+     "refused": 1,
+     "silent": 5,
+     "needless": 0
+    },
+    "+ clamped output": {
+     "good": 0,
+     "refused": 6,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ output encoder": {
+     "good": 0,
+     "refused": 2,
+     "silent": 4,
+     "needless": 0
+    },
+    "+ known weight": {
+     "good": 0,
+     "refused": 2,
+     "silent": 4,
+     "needless": 0
+    },
+    "+ encoder, weight, clamp": {
+     "good": 0,
+     "refused": 6,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ all, with load cell": {
+     "good": 0,
+     "refused": 6,
+     "silent": 0,
+     "needless": 0
+    }
+   },
+   "spot": {
+    "motor side only": {
+     "good": 0,
+     "refused": 6,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ clamped output": {
+     "good": 0,
+     "refused": 6,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ output encoder": {
+     "good": 0,
+     "refused": 6,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ known weight": {
+     "good": 0,
+     "refused": 6,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ encoder, weight, clamp": {
+     "good": 0,
+     "refused": 6,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ all, with load cell": {
+     "good": 0,
+     "refused": 6,
+     "silent": 0,
+     "needless": 0
+    }
+   },
+   "deadcell": {
+    "motor side only": {
+     "good": 5,
+     "refused": 0,
+     "silent": 0,
+     "needless": 1
+    },
+    "+ clamped output": {
+     "good": 5,
+     "refused": 0,
+     "silent": 0,
+     "needless": 1
+    },
+    "+ output encoder": {
+     "good": 5,
+     "refused": 0,
+     "silent": 0,
+     "needless": 1
+    },
+    "+ known weight": {
+     "good": 5,
+     "refused": 0,
+     "silent": 0,
+     "needless": 1
+    },
+    "+ encoder, weight, clamp": {
+     "good": 5,
+     "refused": 0,
+     "silent": 0,
+     "needless": 1
+    },
+    "+ all, with load cell": {
+     "good": 0,
+     "refused": 5,
+     "silent": 1,
+     "needless": 0
+    }
+   },
+   "contact": {
+    "motor side only": {
+     "good": 0,
+     "refused": 6,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ clamped output": {
+     "good": 0,
+     "refused": 6,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ output encoder": {
+     "good": 0,
+     "refused": 6,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ known weight": {
+     "good": 0,
+     "refused": 6,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ encoder, weight, clamp": {
+     "good": 0,
+     "refused": 6,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ all, with load cell": {
+     "good": 0,
+     "refused": 6,
+     "silent": 0,
+     "needless": 0
+    }
+   },
+   "twin": {
+    "motor side only": {
+     "good": 0,
+     "refused": 1,
+     "silent": 5,
+     "needless": 0
+    },
+    "+ clamped output": {
+     "good": 0,
+     "refused": 1,
+     "silent": 5,
+     "needless": 0
+    },
+    "+ output encoder": {
+     "good": 0,
+     "refused": 6,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ known weight": {
+     "good": 0,
+     "refused": 6,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ encoder, weight, clamp": {
+     "good": 0,
+     "refused": 6,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ all, with load cell": {
+     "good": 0,
+     "refused": 6,
+     "silent": 0,
+     "needless": 0
+    }
+   }
+  },
+  "after_setup": {
+   "load": {
+    "caught": 5,
+    "units": 5,
+    "d_friction": [
+     0.009,
+     -0.003,
+     -0.001,
+     -0.005,
+     0.011
+    ]
+   },
+   "hot": {
+    "caught": 5,
+    "units": 5,
+    "d_friction": [
+     -0.196,
+     -0.192,
+     -0.13,
+     -0.187,
+     -0.264
+    ]
+   },
+   "lead": {
+    "caught": 5,
+    "units": 5,
+    "d_friction": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN
+    ]
+   },
+   "enc": {
+    "caught": 5,
+    "units": 5,
+    "d_friction": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN
+    ]
+   },
+   "worn": {
+    "caught": 5,
+    "units": 5,
+    "d_friction": [
+     0.237,
+     0.351,
+     0.218,
+     0.213,
+     0.442
+    ]
+   }
+  },
+  "estimate_errors": {
+   "kt": {
+    "median_abs": 0.004121607094381696,
+    "worst_abs": 0.007970294347980467
+   },
+   "torque_scale": {
+    "median_abs": 0.0041386650455947915,
+    "worst_abs": 0.007907271070062838
+   },
+   "r": {
+    "median_abs": 0.0029435312728656182,
+    "worst_abs": 0.00791933528067612
+   },
+   "l": {
+    "median_abs": 0.4226018403578764,
+    "worst_abs": 0.42542863383016516
+   },
+   "f0": {
+    "median_abs": 0.006232570603137311,
+    "worst_abs": 0.006774985555740687
+   },
+   "f1": {
+    "median_abs": 0.003371030426115182,
+    "worst_abs": 0.006697926231306009
+   },
+   "f0_bare": {
+    "median_abs": 0.016540900542711345,
+    "worst_abs": 0.019542585792202805
+   },
+   "f1_bare": {
+    "median_abs": 0.03023608229083377,
+    "worst_abs": 0.0513032372240904
+   },
+   "grav": {
+    "median_abs": 0.01149611294388242,
+    "worst_abs": 0.02999558874277186
+   },
+   "k_clamp": {
+    "median_abs": 0.1632090143778837,
+    "worst_abs": 0.3300297742345264
+   },
+   "lash_clamp": {
+    "median_abs": 0.0003938420731924956,
+    "worst_abs": 0.0007378144860015964
+   },
+   "k_enc": {
+    "median_abs": 0.6514660349729138,
+    "worst_abs": 15.381417524241538
+   },
+   "lash_enc": {
+    "median_abs": 0.00396629201240567,
+    "worst_abs": 0.008780251750197799
+   },
+   "sag": {
+    "median_abs": 0.030140591063471167,
+    "worst_abs": 0.10822770135031312
+   },
+   "cog_before": {
+    "median_abs": 0.005554973384626558,
+    "worst_abs": 0.009367378247786086
+   },
+   "cog_after": {
+    "median_abs": 0.0035094441539750185,
+    "worst_abs": 0.004174634582713712
+   },
+   "c_wind": {
+    "median_abs": 0.1610856165594916,
+    "worst_abs": 541.1206121428955
+   },
+   "ecc1": {
+    "median_abs": 0.00849929009962111,
+    "worst_abs": 0.014071040014549199
+   },
+   "ecc1_true": {
+    "median_abs": 0.0075156827008023746,
+    "worst_abs": 0.019629523350798584
+   }
+  },
+  "false_recheck": [
+   0,
+   5
+  ],
+  "seconds": 89.253,
+  "maker_default_accepts": [
+   4,
+   5
+  ],
+  "angle_error_after_maker_fit": [
+   -0.116,
+   -0.187,
+   -0.132,
+   -0.21,
+   0.112
+  ],
+  "weight_ratio": [
+   0.974,
+   0.969,
+   0.974,
+   0.952,
+   0.986
+  ],
+  "track_healthy": {
+   "as set up": {
+    "stock drive": {
+     "median_rms_mrad": 18.657758861598648,
+     "worst_rms_mrad": 21.946080079855975,
+     "failed": 0
+    },
+    "stock drive with integrator": {
+     "median_rms_mrad": 9.757506497842504,
+     "worst_rms_mrad": 11.689405151488716,
+     "failed": 0
+    },
+    "maker cogging table only": {
+     "median_rms_mrad": 18.686027621844076,
+     "worst_rms_mrad": 21.8403158384501,
+     "failed": 0
+    },
+    "least squares": {
+     "median_rms_mrad": 3.76381350659259,
+     "worst_rms_mrad": 5.653177918922694,
+     "failed": 0
+    },
+    "nonlinear": {
+     "median_rms_mrad": 3.8148360061867845,
+     "worst_rms_mrad": 5.667842973418705,
+     "failed": 0
+    },
+    "recursive": {
+     "median_rms_mrad": 3.968267694629868,
+     "worst_rms_mrad": 6.067075490441408,
+     "failed": 0
+    },
+    "learned": {
+     "median_rms_mrad": 4.170239496160532,
+     "worst_rms_mrad": 6.283167112294404,
+     "failed": 0
+    }
+   },
+   "load": {
+    "stock drive": {
+     "median_rms_mrad": 22.75356972977475,
+     "worst_rms_mrad": 26.753191112746,
+     "failed": 0
+    },
+    "stock drive with integrator": {
+     "median_rms_mrad": 11.064617538293435,
+     "worst_rms_mrad": 13.325699092092854,
+     "failed": 0
+    },
+    "least squares": {
+     "median_rms_mrad": 8.771678729686933,
+     "worst_rms_mrad": 9.881294878209049,
+     "failed": 0
+    },
+    "least squares + recheck": {
+     "median_rms_mrad": 4.313063398878555,
+     "worst_rms_mrad": 6.049482691249851,
+     "failed": 0
+    }
+   },
+   "hot": {
+    "stock drive": {
+     "median_rms_mrad": 14.255122804884106,
+     "worst_rms_mrad": 18.324690306072693,
+     "failed": 0
+    },
+    "stock drive with integrator": {
+     "median_rms_mrad": 7.807780435515366,
+     "worst_rms_mrad": 8.285395054393335,
+     "failed": 0
+    },
+    "least squares": {
+     "median_rms_mrad": 6.797329466072538,
+     "worst_rms_mrad": 8.450553116347434,
+     "failed": 0
+    },
+    "least squares + recheck": {
+     "median_rms_mrad": 3.6969070041117913,
+     "worst_rms_mrad": 5.705235082311556,
+     "failed": 0
+    }
+   },
+   "worn": {
+    "stock drive": {
+     "median_rms_mrad": 30.342673029762476,
+     "worst_rms_mrad": 34.66409408299715,
+     "failed": 0
+    },
+    "stock drive with integrator": {
+     "median_rms_mrad": 17.39310113827338,
+     "worst_rms_mrad": 19.2109035256154,
+     "failed": 0
+    },
+    "least squares": {
+     "median_rms_mrad": 15.307814495553247,
+     "worst_rms_mrad": 15.789243906127602,
+     "failed": 0
+    },
+    "least squares + recheck": {
+     "median_rms_mrad": 13.792981177064302,
+     "worst_rms_mrad": 14.617868001489397,
+     "failed": 0
+    }
+   }
+  },
+  "predict_healthy": {
+   "as set up": {
+    "least squares": 0.06421446558941094,
+    "nonlinear": 0.06407101369331708,
+    "recursive": 0.0907253091527889,
+    "learned": 0.08415148082912616,
+    "recursive, still learning": 0.08147027161766655
+   },
+   "load": {
+    "least squares": 0.19925605136707264,
+    "nonlinear": 0.1987285205379958,
+    "recursive": 0.20931417456591322,
+    "learned": 0.21192006934210744,
+    "recursive, still learning": 0.18003272458849162
+   },
+   "hot": {
+    "least squares": 0.1992473236844333,
+    "nonlinear": 0.20264867381339471,
+    "recursive": 0.21001839781827675,
+    "learned": 0.2043483670689971,
+    "recursive, still learning": 0.17677162711977396
+   },
+   "worn": {
+    "least squares": 0.2513555922200441,
+    "nonlinear": 0.25239383710170504,
+    "recursive": 0.2600954262357708,
+    "learned": 0.26296584438958454,
+    "recursive, still learning": 0.2175455813619444
+   }
+  },
+  "push_healthy": {
+   "nameplate only": {
+    "median_rms_nm": 0.48352278717169656,
+    "worst_nm": 0.915,
+    "failed": 0
+   },
+   "friction model": {
+    "median_rms_nm": 0.14995284973236475,
+    "worst_nm": 0.7273294915286663,
+    "failed": 0
+   },
+   "20 Hz dither": {
+    "median_rms_nm": 0.1429430456010863,
+    "worst_nm": 0.46313836288010535,
+    "failed": 0
+   }
+  },
+  "units_healthy": 5,
+  "track_family": {
+   "as set up": {
+    "stock drive": {
+     "median_rms_mrad": 20.867125500173962,
+     "worst_rms_mrad": 27.31908444823326,
+     "failed": 0
+    },
+    "stock drive with integrator": {
+     "median_rms_mrad": 12.532702223817408,
+     "worst_rms_mrad": 15.31400255989531,
+     "failed": 0
+    },
+    "maker cogging table only": {
+     "median_rms_mrad": 21.064105641941815,
+     "worst_rms_mrad": 27.275031521861568,
+     "failed": 0
+    },
+    "least squares": {
+     "median_rms_mrad": 5.421669170835322,
+     "worst_rms_mrad": 6.695366383308743,
+     "failed": 0
+    },
+    "nonlinear": {
+     "median_rms_mrad": 4.596839482656156,
+     "worst_rms_mrad": 6.343726740460824,
+     "failed": 0
+    },
+    "recursive": {
+     "median_rms_mrad": 5.569636808393846,
+     "worst_rms_mrad": 6.910640858374828,
+     "failed": 0
+    },
+    "learned": {
+     "median_rms_mrad": 4.252058841293498,
+     "worst_rms_mrad": 6.486393387469802,
+     "failed": 0
+    }
+   }
+  },
+  "predict_family": {
+   "as set up": {
+    "least squares": 0.15131717130635244,
+    "nonlinear": 0.12721024307360945,
+    "recursive": 0.16149160942397514,
+    "learned": 0.10633961746604192,
+    "recursive, still learning": 0.14777596424905046
+   }
+  },
+  "push_family": {
+   "nameplate only": {
+    "median_rms_nm": 0.8243821929178238,
+    "worst_nm": 1.4749999999999996,
+    "failed": 0
+   },
+   "friction model": {
+    "median_rms_nm": 0.5525582063715746,
+    "worst_nm": 1.2800696471967687,
+    "failed": 0
+   },
+   "20 Hz dither": {
+    "median_rms_nm": 0.07382992037688478,
+    "worst_nm": 0.7863252945521864,
+    "failed": 0
+   }
+  },
+  "units_family": 5,
+  "per_joint": {
+   "0-contact": {
+    "true_cell_gain": 0.9914492131635704,
+    "true_drop": 0.14177229864968688,
+    "true_J": 0.016331478054465047,
+    "true_c_wind": 48.962103912927745,
+    "true_r": 0.04408639293696086,
+    "true_fault": {},
+    "cell_gain": null,
+    "sag_at_20a": null,
+    "c_wind": null,
+    "r": 0.04931194127839528,
+    "bare_gravity_error": null
+   },
+   "0-deadcell": {
+    "true_cell_gain": 0.43348899151873754,
+    "true_drop": 0.14177229864968688,
+    "true_J": 0.016331478054465047,
+    "true_c_wind": 48.962103912927745,
+    "true_r": 0.04408639293696086,
+    "true_fault": {},
+    "cell_gain": 0.5435979559289817,
+    "sag_at_20a": 0.4,
+    "c_wind": null,
+    "r": 0.04931194127839528,
+    "bare_gravity_error": -0.0025934992914569133
+   },
+   "0-family": {
+    "true_cell_gain": 0.9914492131635704,
+    "true_drop": 0.14177229864968688,
+    "true_J": 0.016331478054465047,
+    "true_c_wind": 48.962103912927745,
+    "true_r": 0.04408639293696086,
+    "true_fault": {
+     "fexp": 0.5581517545314885,
+     "asym": 0.3470974985662726,
+     "strib": 0.3687946802740315,
+     "stribw": 3,
+     "wave": 0.25,
+     "wave_k": 7
+    },
+    "cell_gain": 1.0286691511332755,
+    "sag_at_20a": 0.2,
+    "c_wind": 17.95554575341771,
+    "r": 0.04932118785611312,
+    "bare_gravity_error": 0.004499441264468107
+   },
+   "0-healthy": {
+    "true_cell_gain": 0.9914492131635704,
+    "true_drop": 0.14177229864968688,
+    "true_J": 0.016331478054465047,
+    "true_c_wind": 48.962103912927745,
+    "true_r": 0.04408639293696086,
+    "true_fault": {},
+    "cell_gain": 1.064808193426011,
+    "sag_at_20a": 0.25,
+    "c_wind": 54.635035561375766,
+    "r": 0.04931194127839528,
+    "bare_gravity_error": -0.0025934992914569133
+   },
+   "0-slip": {
+    "true_cell_gain": 0.9914492131635704,
+    "true_drop": 0.14177229864968688,
+    "true_J": 0.016331478054465047,
+    "true_c_wind": 48.962103912927745,
+    "true_r": 0.04408639293696086,
+    "true_fault": {
+     "slip": 2.065214036251908
+    },
+    "cell_gain": null,
+    "sag_at_20a": null,
+    "c_wind": null,
+    "r": 0.04931194127839528,
+    "bare_gravity_error": -0.0023764374487476037
+   },
+   "0-spot": {
+    "true_cell_gain": 0.9914492131635704,
+    "true_drop": 0.14177229864968688,
+    "true_J": 0.016331478054465047,
+    "true_c_wind": 48.962103912927745,
+    "true_r": 0.04408639293696086,
+    "true_fault": {
+     "spot": 0.6326070181259538,
+     "spot_at": 0.6427437464156814,
+     "spot_w": 0.05625536163288378
+    },
+    "cell_gain": 1.0659860726315573,
+    "sag_at_20a": 0.24,
+    "c_wind": null,
+    "r": 0.04931194127839528,
+    "bare_gravity_error": 0.0019422333484120369
+   },
+   "0-twin": {
+    "true_cell_gain": 0.9914492131635704,
+    "true_drop": 0.14177229864968688,
+    "true_J": 0.016331478054465047,
+    "true_c_wind": 48.962103912927745,
+    "true_r": 0.04408639293696086,
+    "true_fault": {},
+    "cell_gain": 1.0900112219937201,
+    "sag_at_20a": 0.18,
+    "c_wind": null,
+    "r": 0.04931194127839528,
+    "bare_gravity_error": -0.18402967378643076
+   },
+   "1-contact": {
+    "true_cell_gain": 1.0009810313845457,
+    "true_drop": 0.08985940893652883,
+    "true_J": 0.02734329275773721,
+    "true_c_wind": 31.012816783662963,
+    "true_r": 0.044592021128270924,
+    "true_fault": {},
+    "cell_gain": null,
+    "sag_at_20a": null,
+    "c_wind": null,
+    "r": 0.049737996793346596,
+    "bare_gravity_error": null
+   },
+   "1-deadcell": {
+    "true_cell_gain": 0.5745369831417103,
+    "true_drop": 0.08985940893652883,
+    "true_J": 0.02734329275773721,
+    "true_c_wind": 31.012816783662963,
+    "true_r": 0.044592021128270924,
+    "true_fault": {},
+    "cell_gain": 0.9051258954901426,
+    "sag_at_20a": 0.39,
+    "c_wind": null,
+    "r": 0.049737996793346596,
+    "bare_gravity_error": 0.0006426135180712667
+   },
+   "1-family": {
+    "true_cell_gain": 1.0009810313845457,
+    "true_drop": 0.08985940893652883,
+    "true_J": 0.02734329275773721,
+    "true_c_wind": 31.012816783662963,
+    "true_r": 0.044592021128270924,
+    "true_fault": {
+     "fexp": 0.6493159311567355,
+     "asym": 0.23813150550242898,
+     "strib": 0.2738526632585536,
+     "stribw": 3,
+     "wave": 0.25,
+     "wave_k": 7
+    },
+    "cell_gain": 1.0832799326954154,
+    "sag_at_20a": 0.09,
+    "c_wind": 31.786862609992763,
+    "r": 0.04971949005126443,
+    "bare_gravity_error": 0.005034165395119361
+   },
+   "1-healthy": {
+    "true_cell_gain": 1.0009810313845457,
+    "true_drop": 0.08985940893652883,
+    "true_J": 0.02734329275773721,
+    "true_c_wind": 31.012816783662963,
+    "true_r": 0.044592021128270924,
+    "true_fault": {},
+    "cell_gain": 1.10305208198667,
+    "sag_at_20a": 0.12,
+    "c_wind": 39.493104577598615,
+    "r": 0.049737996793346596,
+    "bare_gravity_error": 0.0006426135180712667
+   },
+   "1-slip": {
+    "true_cell_gain": 1.0009810313845457,
+    "true_drop": 0.08985940893652883,
+    "true_J": 0.02734329275773721,
+    "true_c_wind": 31.012816783662963,
+    "true_r": 0.044592021128270924,
+    "true_fault": {
+     "slip": 2.7945274492538834
+    },
+    "cell_gain": null,
+    "sag_at_20a": null,
+    "c_wind": null,
+    "r": 0.049737996793346596,
+    "bare_gravity_error": 0.0006426135180712667
+   },
+   "1-spot": {
+    "true_cell_gain": 1.0009810313845457,
+    "true_drop": 0.08985940893652883,
+    "true_J": 0.02734329275773721,
+    "true_c_wind": 31.012816783662963,
+    "true_r": 0.044592021128270924,
+    "true_fault": {
+     "spot": 0.9972637246269418,
+     "spot_at": 0.3703287637560725,
+     "spot_w": 0.044862319591026434
+    },
+    "cell_gain": 1.088962898789603,
+    "sag_at_20a": 0.11,
+    "c_wind": null,
+    "r": 0.049737996793346596,
+    "bare_gravity_error": 0.0024088398192265714
+   },
+   "1-twin": {
+    "true_cell_gain": 1.0009810313845457,
+    "true_drop": 0.08985940893652883,
+    "true_J": 0.02734329275773721,
+    "true_c_wind": 31.012816783662963,
+    "true_r": 0.044592021128270924,
+    "true_fault": {},
+    "cell_gain": 1.1121083681067852,
+    "sag_at_20a": 0.16,
+    "c_wind": null,
+    "r": 0.049737996793346596,
+    "bare_gravity_error": 0.22392529353954438
+   },
+   "2-contact": {
+    "true_cell_gain": 0.9996858732006879,
+    "true_drop": 0.2246912462910816,
+    "true_J": 0.03873327469604024,
+    "true_c_wind": 46.00636266130162,
+    "true_r": 0.04376811584754411,
+    "true_fault": {},
+    "cell_gain": null,
+    "sag_at_20a": null,
+    "c_wind": null,
+    "r": 0.04910057199315249,
+    "bare_gravity_error": null
+   },
+   "2-deadcell": {
+    "true_cell_gain": 0.5859989034074932,
+    "true_drop": 0.2246912462910816,
+    "true_J": 0.03873327469604024,
+    "true_c_wind": 46.00636266130162,
+    "true_r": 0.04376811584754411,
+    "true_fault": {},
+    "cell_gain": null,
+    "sag_at_20a": null,
+    "c_wind": null,
+    "r": 0.04910057199315249,
+    "bare_gravity_error": null
+   },
+   "2-family": {
+    "true_cell_gain": 0.9996858732006879,
+    "true_drop": 0.2246912462910816,
+    "true_J": 0.03873327469604024,
+    "true_c_wind": 46.00636266130162,
+    "true_r": 0.04376811584754411,
+    "true_fault": {
+     "fexp": 0.6574553594729408,
+     "asym": 0.16464752595824178,
+     "strib": 0.1598380629446927,
+     "stribw": 3,
+     "wave": 0.25,
+     "wave_k": 7
+    },
+    "cell_gain": null,
+    "sag_at_20a": null,
+    "c_wind": null,
+    "r": 0.04911992925195183,
+    "bare_gravity_error": null
+   },
+   "2-healthy": {
+    "true_cell_gain": 0.9996858732006879,
+    "true_drop": 0.2246912462910816,
+    "true_J": 0.03873327469604024,
+    "true_c_wind": 46.00636266130162,
+    "true_r": 0.04376811584754411,
+    "true_fault": {},
+    "cell_gain": null,
+    "sag_at_20a": null,
+    "c_wind": null,
+    "r": 0.04910057199315249,
+    "bare_gravity_error": null
+   },
+   "2-slip": {
+    "true_cell_gain": 0.9996858732006879,
+    "true_drop": 0.2246912462910816,
+    "true_J": 0.03873327469604024,
+    "true_c_wind": 46.00636266130162,
+    "true_r": 0.04376811584754411,
+    "true_fault": {
+     "slip": 2.8596428757835257
+    },
+    "cell_gain": null,
+    "sag_at_20a": null,
+    "c_wind": null,
+    "r": 0.04910057199315249,
+    "bare_gravity_error": null
+   },
+   "2-spot": {
+    "true_cell_gain": 0.9996858732006879,
+    "true_drop": 0.2246912462910816,
+    "true_J": 0.03873327469604024,
+    "true_c_wind": 46.00636266130162,
+    "true_r": 0.04376811584754411,
+    "true_fault": {
+     "spot": 1.029821437891763,
+     "spot_at": -0.18661881489560447,
+     "spot_w": 0.031180567553363122
+    },
+    "cell_gain": null,
+    "sag_at_20a": null,
+    "c_wind": null,
+    "r": 0.04910057199315249,
+    "bare_gravity_error": null
+   },
+   "2-twin": {
+    "true_cell_gain": 0.9996858732006879,
+    "true_drop": 0.2246912462910816,
+    "true_J": 0.03873327469604024,
+    "true_c_wind": 46.00636266130162,
+    "true_r": 0.04376811584754411,
+    "true_fault": {},
+    "cell_gain": null,
+    "sag_at_20a": null,
+    "c_wind": null,
+    "r": 0.04910057199315249,
+    "bare_gravity_error": null
+   },
+   "3-contact": {
+    "true_cell_gain": 1.0052312297746906,
+    "true_drop": 0.16074674906978076,
+    "true_J": 0.029514927174302465,
+    "true_c_wind": 40.12740608099929,
+    "true_r": 0.04601452705332587,
+    "true_fault": {},
+    "cell_gain": null,
+    "sag_at_20a": null,
+    "c_wind": null,
+    "r": 0.05141852819724628,
+    "bare_gravity_error": null
+   },
+   "3-deadcell": {
+    "true_cell_gain": 0.5443672272465432,
+    "true_drop": 0.16074674906978076,
+    "true_J": 0.029514927174302465,
+    "true_c_wind": 40.12740608099929,
+    "true_r": 0.04601452705332587,
+    "true_fault": {},
+    "cell_gain": 0.7516678326913243,
+    "sag_at_20a": 0.4,
+    "c_wind": null,
+    "r": 0.05141852819724628,
+    "bare_gravity_error": 0.013042835513646933
+   },
+   "3-family": {
+    "true_cell_gain": 1.0052312297746906,
+    "true_drop": 0.16074674906978076,
+    "true_J": 0.029514927174302465,
+    "true_c_wind": 40.12740608099929,
+    "true_r": 0.04601452705332587,
+    "true_fault": {
+     "fexp": 0.6276895578002526,
+     "asym": 0.20952598752003687,
+     "strib": 0.34120312938217123,
+     "stribw": 3,
+     "wave": 0.25,
+     "wave_k": 7
+    },
+    "cell_gain": 1.1019525060174822,
+    "sag_at_20a": 0.11,
+    "c_wind": 41.070733488382395,
+    "r": 0.051454305130321655,
+    "bare_gravity_error": 0.013524728090124505
+   },
+   "3-healthy": {
+    "true_cell_gain": 1.0052312297746906,
+    "true_drop": 0.16074674906978076,
+    "true_J": 0.029514927174302465,
+    "true_c_wind": 40.12740608099929,
+    "true_r": 0.04601452705332587,
+    "true_fault": {},
+    "cell_gain": 1.13052569178286,
+    "sag_at_20a": 0.16,
+    "c_wind": 36.192152197351746,
+    "r": 0.05141852819724628,
+    "bare_gravity_error": 0.013042835513646933
+   },
+   "3-slip": {
+    "true_cell_gain": 1.0052312297746906,
+    "true_drop": 0.16074674906978076,
+    "true_J": 0.029514927174302465,
+    "true_c_wind": 40.12740608099929,
+    "true_r": 0.04601452705332587,
+    "true_fault": {
+     "slip": 2.621516462402021
+    },
+    "cell_gain": null,
+    "sag_at_20a": null,
+    "c_wind": null,
+    "r": 0.05141852819724628,
+    "bare_gravity_error": 0.013042835513646933
+   },
+   "3-spot": {
+    "true_cell_gain": 1.0052312297746906,
+    "true_drop": 0.16074674906978076,
+    "true_J": 0.029514927174302465,
+    "true_c_wind": 40.12740608099929,
+    "true_r": 0.04601452705332587,
+    "true_fault": {
+     "spot": 0.9107582312010104,
+     "spot_at": 0.2988149688000922,
+     "spot_w": 0.05294437552586055
+    },
+    "cell_gain": 1.1318429726166834,
+    "sag_at_20a": 0.17,
+    "c_wind": null,
+    "r": 0.05141852819724628,
+    "bare_gravity_error": 0.017722863135016587
+   },
+   "3-twin": {
+    "true_cell_gain": 1.0052312297746906,
+    "true_drop": 0.16074674906978076,
+    "true_J": 0.029514927174302465,
+    "true_c_wind": 40.12740608099929,
+    "true_r": 0.04601452705332587,
+    "true_fault": {},
+    "cell_gain": 1.1257439146538253,
+    "sag_at_20a": 0.03,
+    "c_wind": null,
+    "r": 0.05141852819724628,
+    "bare_gravity_error": -0.16688983824685966
+   },
+   "4-contact": {
+    "true_cell_gain": 0.9917042946125384,
+    "true_drop": 0.043571958416485895,
+    "true_J": 0.02468172967224615,
+    "true_c_wind": 43.39891560190148,
+    "true_r": 0.0452252764397959,
+    "true_fault": {},
+    "cell_gain": null,
+    "sag_at_20a": null,
+    "c_wind": null,
+    "r": 0.0503507007658951,
+    "bare_gravity_error": null
+   },
+   "4-deadcell": {
+    "true_cell_gain": 0.37079224787871506,
+    "true_drop": 0.043571958416485895,
+    "true_J": 0.02468172967224615,
+    "true_c_wind": 43.39891560190148,
+    "true_r": 0.0452252764397959,
+    "true_fault": {},
+    "cell_gain": 0.5396458354655983,
+    "sag_at_20a": 0.4,
+    "c_wind": null,
+    "r": 0.0503507007658951,
+    "bare_gravity_error": 0.01138457807825155
+   },
+   "4-family": {
+    "true_cell_gain": 0.9917042946125384,
+    "true_drop": 0.043571958416485895,
+    "true_J": 0.02468172967224615,
+    "true_c_wind": 43.39891560190148,
+    "true_r": 0.0452252764397959,
+    "true_fault": {
+     "fexp": 0.5159293080225994,
+     "asym": 0.3298002683395772,
+     "strib": 0.34492943649565566,
+     "stribw": 3,
+     "wave": 0.25,
+     "wave_k": 7
+    },
+    "cell_gain": 0.999957214264145,
+    "sag_at_20a": 0.08,
+    "c_wind": 66.956490612707,
+    "r": 0.050400826483399844,
+    "bare_gravity_error": 0.037162508877321754
+   },
+   "4-healthy": {
+    "true_cell_gain": 0.9917042946125384,
+    "true_drop": 0.043571958416485895,
+    "true_J": 0.02468172967224615,
+    "true_c_wind": 43.39891560190148,
+    "true_r": 0.0452252764397959,
+    "true_fault": {},
+    "cell_gain": 0.9864412369955083,
+    "sag_at_20a": 0.12,
+    "c_wind": -23440.64886123689,
+    "r": 0.0503507007658951,
+    "bare_gravity_error": 0.01138457807825155
+   },
+   "4-slip": {
+    "true_cell_gain": 0.9917042946125384,
+    "true_drop": 0.043571958416485895,
+    "true_J": 0.02468172967224615,
+    "true_c_wind": 43.39891560190148,
+    "true_r": 0.0452252764397959,
+    "true_fault": {
+     "slip": 1.7274344641807948
+    },
+    "cell_gain": null,
+    "sag_at_20a": null,
+    "c_wind": null,
+    "r": 0.0503507007658951,
+    "bare_gravity_error": 0.009712599513160614
+   },
+   "4-spot": {
+    "true_cell_gain": 0.9917042946125384,
+    "true_drop": 0.043571958416485895,
+    "true_J": 0.02468172967224615,
+    "true_c_wind": 43.39891560190148,
+    "true_r": 0.0452252764397959,
+    "true_fault": {
+     "spot": 0.46371723209039745,
+     "spot_at": 0.5995006708489429,
+     "spot_w": 0.053391532379478676
+    },
+    "cell_gain": 0.9835796100557411,
+    "sag_at_20a": 0.11,
+    "c_wind": null,
+    "r": 0.0503507007658951,
+    "bare_gravity_error": 0.013042529579676332
+   },
+   "4-twin": {
+    "true_cell_gain": 0.9917042946125384,
+    "true_drop": 0.043571958416485895,
+    "true_J": 0.02468172967224615,
+    "true_c_wind": 43.39891560190148,
+    "true_r": 0.0452252764397959,
+    "true_fault": {},
+    "cell_gain": 0.9895476203379487,
+    "sag_at_20a": 0.2,
+    "c_wind": null,
+    "r": 0.0503507007658951,
+    "bare_gravity_error": 0.26149012481303013
+   },
+   "5-contact": {
+    "true_cell_gain": 0.9858907938039867,
+    "true_drop": 0.1216993734434143,
+    "true_J": 0.017650476686427562,
+    "true_c_wind": 32.18387577037547,
+    "true_r": 0.053448910989938904,
+    "true_fault": {},
+    "cell_gain": null,
+    "sag_at_20a": null,
+    "c_wind": null,
+    "r": 0.058583590722471414,
+    "bare_gravity_error": null
+   },
+   "5-deadcell": {
+    "true_cell_gain": 0.5236016699324897,
+    "true_drop": 0.1216993734434143,
+    "true_J": 0.017650476686427562,
+    "true_c_wind": 32.18387577037547,
+    "true_r": 0.053448910989938904,
+    "true_fault": {},
+    "cell_gain": 0.619965954728161,
+    "sag_at_20a": 0.4,
+    "c_wind": null,
+    "r": 0.058583590722471414,
+    "bare_gravity_error": 0.02952632614805406
+   },
+   "5-family": {
+    "true_cell_gain": 0.9858907938039867,
+    "true_drop": 0.1216993734434143,
+    "true_J": 0.017650476686427562,
+    "true_c_wind": 32.18387577037547,
+    "true_r": 0.053448910989938904,
+    "true_fault": {
+     "fexp": 0.6207299991866316,
+     "asym": 0.2724128509094943,
+     "strib": 0.24268299489765904,
+     "stribw": 3,
+     "wave": 0.25,
+     "wave_k": 7
+    },
+    "cell_gain": 0.9373232563052318,
+    "sag_at_20a": 0.18,
+    "c_wind": 45.00136700415152,
+    "r": 0.058583547184503745,
+    "bare_gravity_error": 0.04508399188335099
+   },
+   "5-healthy": {
+    "true_cell_gain": 0.9858907938039867,
+    "true_drop": 0.1216993734434143,
+    "true_J": 0.017650476686427562,
+    "true_c_wind": 32.18387577037547,
+    "true_r": 0.053448910989938904,
+    "true_fault": {},
+    "cell_gain": 0.9121952660506526,
+    "sag_at_20a": 0.1,
+    "c_wind": 37.36823524212049,
+    "r": 0.058583590722471414,
+    "bare_gravity_error": 0.02952632614805406
+   },
+   "5-slip": {
+    "true_cell_gain": 0.9858907938039867,
+    "true_drop": 0.1216993734434143,
+    "true_J": 0.017650476686427562,
+    "true_c_wind": 32.18387577037547,
+    "true_r": 0.053448910989938904,
+    "true_fault": {
+     "slip": 2.565839993493053
+    },
+    "cell_gain": null,
+    "sag_at_20a": null,
+    "c_wind": null,
+    "r": 0.058583590722471414,
+    "bare_gravity_error": 0.02952632614805406
+   },
+   "5-spot": {
+    "true_cell_gain": 0.9858907938039867,
+    "true_drop": 0.1216993734434143,
+    "true_J": 0.017650476686427562,
+    "true_c_wind": 32.18387577037547,
+    "true_r": 0.053448910989938904,
+    "true_fault": {
+     "spot": 0.8829199967465264,
+     "spot_at": 0.45603212727373565,
+     "spot_w": 0.041121959387719086
+    },
+    "cell_gain": 0.9130518221782472,
+    "sag_at_20a": 0.11,
+    "c_wind": null,
+    "r": 0.058583590722471414,
+    "bare_gravity_error": 0.03556083212733685
+   },
+   "5-twin": {
+    "true_cell_gain": 0.9858907938039867,
+    "true_drop": 0.1216993734434143,
+    "true_J": 0.017650476686427562,
+    "true_c_wind": 32.18387577037547,
+    "true_r": 0.053448910989938904,
+    "true_fault": {},
+    "cell_gain": 0.8724803451056359,
+    "sag_at_20a": 0.17,
+    "c_wind": null,
+    "r": 0.058583590722471414,
+    "bare_gravity_error": 0.2786909801143671
+   }
+  },
+  "refusals": {
+   "0-contact": [
+    "motor: encoder sweep: timeout, so the rotor could not make a full turn"
+   ],
+   "0-deadcell": [
+    "cell: load cell reads 0.54 of what the motor current implies, while the known weight reads 0.97: cell, or a loss the drive cannot see"
+   ],
+   "0-family": [
+    "weight: known weight reads 1.06 of its value: wrong ratio, torque constant or a slipping drive",
+    "motor: sticks at -0.25 rad: 0.20 N.m more friction than elsewhere"
+   ],
+   "0-healthy": [
+    "recheck after load: arm load changed by +0.70 N.m since set-up",
+    "recheck after hot: friction changed by -0.20 N.m since set-up",
+    "recheck after lead: recheck stopped: position error limit",
+    "recheck after enc: recheck stopped: position error limit",
+    "recheck after worn: friction changed by +0.24 N.m since set-up"
+   ],
+   "0-slip": [
+    "clamp: clamped test stopped: speed limit",
+    "cell: load-cell test stopped: outside the angle window"
+   ],
+   "0-spot": [
+    "motor: sticks at -0.65 rad: 0.54 N.m more friction than elsewhere"
+   ],
+   "0-twin": [
+    "encoder: output turns 0.902 times as far as the nameplate ratio says",
+    "weight: known weight reads 0.79 of its value: wrong ratio, torque constant or a slipping drive"
+   ],
+   "1-contact": [
+    "motor: encoder sweep: timeout, so the rotor could not make a full turn"
+   ],
+   "1-family": [
+    "weight: known weight reads 1.03 of its value: wrong ratio, torque constant or a slipping drive",
+    "motor: sticks at -0.20 rad: 0.17 N.m more friction than elsewhere"
+   ],
+   "1-healthy": [
+    "recheck after load: arm load changed by +0.68 N.m since set-up",
+    "recheck after hot: friction changed by -0.19 N.m since set-up",
+    "recheck after lead: recheck stopped: position error limit",
+    "recheck after enc: recheck stopped: position error limit",
+    "recheck after worn: friction changed by +0.35 N.m since set-up",
+    "recheck after worn: motion no longer matches the stored model"
+   ],
+   "1-slip": [
+    "clamp: clamped test stopped: outside the angle window",
+    "cell: load-cell test stopped: speed limit"
+   ],
+   "1-spot": [
+    "motor: sticks at -0.40 rad: 0.64 N.m more friction than elsewhere"
+   ],
+   "1-twin": [
+    "encoder: output turns 1.115 times as far as the nameplate ratio says",
+    "weight: known weight reads 1.18 of its value: wrong ratio, torque constant or a slipping drive"
+   ],
+   "2-contact": [
+    "motor: stroke stopped early (position error limit) at -0.53 rad: something is in the way, sticking or miswired"
+   ],
+   "2-deadcell": [
+    "motor: stroke stopped early (position error limit) at +0.05 rad: something is in the way, sticking or miswired"
+   ],
+   "2-family": [
+    "motor: stroke stopped early (position error limit) at +0.04 rad: something is in the way, sticking or miswired"
+   ],
+   "2-healthy": [
+    "motor: stroke stopped early (position error limit) at +0.05 rad: something is in the way, sticking or miswired"
+   ],
+   "2-slip": [
+    "motor: stroke stopped early (position error limit) at +0.05 rad: something is in the way, sticking or miswired"
+   ],
+   "2-spot": [
+    "motor: stroke stopped early (position error limit) at +0.05 rad: something is in the way, sticking or miswired"
+   ],
+   "2-twin": [
+    "motor: stroke stopped early (position error limit) at +0.04 rad: something is in the way, sticking or miswired"
+   ],
+   "3-contact": [
+    "motor: encoder sweep: timeout, so the rotor could not make a full turn"
+   ],
+   "3-deadcell": [
+    "cell: load cell reads 0.75 of what the motor current implies, while the known weight reads 0.97: cell, or a loss the drive cannot see"
+   ],
+   "3-family": [
+    "motor: sticks at +0.65 rad: 0.18 N.m more friction than elsewhere"
+   ],
+   "3-healthy": [
+    "recheck after load: arm load changed by +0.72 N.m since set-up",
+    "recheck after hot: friction changed by -0.13 N.m since set-up",
+    "recheck after lead: recheck stopped: position error limit",
+    "recheck after enc: recheck stopped: position error limit",
+    "recheck after worn: friction changed by +0.22 N.m since set-up"
+   ],
+   "3-slip": [
+    "clamp: clamped test stopped: speed limit",
+    "cell: load-cell test stopped: outside the angle window"
+   ],
+   "3-spot": [
+    "motor: torque model leaves 0.22 N.m unexplained",
+    "motor: sticks at -0.30 rad: 0.78 N.m more friction than elsewhere"
+   ],
+   "3-twin": [
+    "encoder: output turns 0.903 times as far as the nameplate ratio says",
+    "weight: known weight reads 0.80 of its value: wrong ratio, torque constant or a slipping drive"
+   ],
+   "4-contact": [
+    "motor: stroke stopped early (position error limit) at +0.28 rad: something is in the way, sticking or miswired"
+   ],
+   "4-deadcell": [
+    "cell: load cell reads 0.54 of what the motor current implies, while the known weight reads 0.95: cell, or a loss the drive cannot see"
+   ],
+   "4-family": [
+    "weight: known weight reads 1.19 of its value: wrong ratio, torque constant or a slipping drive",
+    "motor: sticks at -0.70 rad: 0.18 N.m more friction than elsewhere"
+   ],
+   "4-healthy": [
+    "recheck after load: arm load changed by +0.70 N.m since set-up",
+    "recheck after hot: friction changed by -0.19 N.m since set-up",
+    "recheck after lead: recheck stopped: position error limit",
+    "recheck after enc: recheck stopped: position error limit",
+    "recheck after worn: friction changed by +0.21 N.m since set-up"
+   ],
+   "4-slip": [
+    "clamp: clamped test stopped: speed limit",
+    "encoder: output turns 1.120 times as far as the nameplate ratio says",
+    "encoder: motor and output moved 15 mrad apart between tests: coupling slips",
+    "weight: known weight reads 0.57 of its value: wrong ratio, torque constant or a slipping drive",
+    "cell: load-cell test stopped: outside the angle window"
+   ],
+   "4-spot": [
+    "motor: sticks at +0.60 rad: 0.43 N.m more friction than elsewhere"
+   ],
+   "4-twin": [
+    "encoder: output turns 1.127 times as far as the nameplate ratio says",
+    "weight: known weight reads 1.20 of its value: wrong ratio, torque constant or a slipping drive"
+   ],
+   "5-contact": [
+    "motor: stroke stopped early (position error limit) at -0.47 rad: something is in the way, sticking or miswired"
+   ],
+   "5-deadcell": [
+    "cell: load cell reads 0.62 of what the motor current implies, while the known weight reads 0.99: cell, or a loss the drive cannot see"
+   ],
+   "5-family": [
+    "weight: known weight reads 1.12 of its value: wrong ratio, torque constant or a slipping drive",
+    "motor: sticks at +0.65 rad: 0.23 N.m more friction than elsewhere"
+   ],
+   "5-healthy": [
+    "recheck after load: arm load changed by +0.74 N.m since set-up",
+    "recheck after hot: friction changed by -0.26 N.m since set-up",
+    "recheck after lead: recheck stopped: position error limit",
+    "recheck after enc: recheck stopped: position error limit",
+    "recheck after worn: friction changed by +0.44 N.m since set-up",
+    "recheck after worn: motion no longer matches the stored model"
+   ],
+   "5-slip": [
+    "clamp: clamped test stopped: outside the angle window",
+    "cell: load-cell test stopped: speed limit"
+   ],
+   "5-spot": [
+    "motor: sticks at -0.45 rad: 0.73 N.m more friction than elsewhere"
+   ],
+   "5-twin": [
+    "encoder: output turns 1.127 times as far as the nameplate ratio says",
+    "weight: known weight reads 1.23 of its value: wrong ratio, torque constant or a slipping drive"
+   ]
+  }
+ }
+}

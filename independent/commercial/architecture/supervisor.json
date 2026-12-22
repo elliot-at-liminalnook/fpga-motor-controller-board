@@ -1,0 +1,426 @@
+{
+ "label": "our calculation and our simulation from datasheet limits",
+ "facts": {
+  "cut_command_s": {
+   "value": 1e-06,
+   "unit": "s",
+   "source": "TI TPS4811-Q1 SLUSEE5E, INP low to gate pulled down, maximum at 47 nF",
+   "page": 10
+  },
+  "cut_enable_s": {
+   "value": 5e-06,
+   "unit": "s",
+   "source": "TI TPS4811-Q1 SLUSEE5E, EN low to gate pulled down, maximum",
+   "page": 10
+  },
+  "cut_short_s": {
+   "value": 1.6e-06,
+   "unit": "s",
+   "source": "TI TPS48111-Q1 SLUSEE5E, short-circuit propagation, maximum",
+   "page": 10
+  },
+  "driver_supply_A": {
+   "value": 0.0007,
+   "unit": "A",
+   "source": "TI TPS4811-Q1 SLUSEE5E, total quiescent current, maximum",
+   "page": 8
+  },
+  "comparator_s": {
+   "value": 5.5e-08,
+   "unit": "s",
+   "source": "TI TLV3202, propagation delay over temperature, maximum",
+   "page": 5
+  },
+  "clamp_driver_s": {
+   "value": 1.3e-08,
+   "unit": "s",
+   "source": "TI UCC27517, propagation delay, typical",
+   "page": 1
+  },
+  "switch_ohm": {
+   "value": 0.0049,
+   "unit": "ohm",
+   "source": "TI CSD19532Q5B, maximum on-resistance at 10 V, 25 C",
+   "page": 3
+  },
+  "diode_V": {
+   "value": 1.0,
+   "unit": "V",
+   "source": "TI CSD19532Q5B, body diode forward voltage at 17 A, maximum",
+   "page": 3
+  },
+  "gate_driver_dead_V": {
+   "value": 5.4,
+   "unit": "V",
+   "source": "TI DRV832x Rev D, VM undervoltage turns all six transistors off, minimum. Fitted on moteus c1. Kept as the slow case for every branch",
+   "page": 17
+  },
+  "other_driver_dead_V": {
+   "value": 8.0,
+   "unit": "V",
+   "source": "TI DRV8353, same function, minimum. Fitted on moteus x1 and r4.11 (studies/mincustom/nets.json)",
+   "page": 15
+  },
+  "one_shot_s": {
+   "value": 0.001,
+   "unit": "s",
+   "source": "TI SN74LVC1G123, 1 ms design example with 10 kilohm",
+   "page": 15
+  },
+  "cut_after_reset_s": {
+   "value": 0.003,
+   "unit": "s",
+   "source": "our simulation, studies/resetstop/motor.json: a supply cut must follow a reset by 3 ms or a stuck drive pushes the rail over 200 V",
+   "page": null
+  },
+  "contactor_s": {
+   "value": 0.01,
+   "unit": "s",
+   "source": "Sensata GIGAVAC GV21, release time",
+   "page": 2
+  },
+  "regen_clamp_V": {
+   "value": 2.5,
+   "unit": "V",
+   "source": "ODrive Regen Clamp page, turns on when output exceeds input by up to",
+   "page": null
+  },
+  "sto_s": {
+   "value": 0.0063,
+   "unit": "s",
+   "source": "Novanta Everest XCR safe-torque-off page (drives.novantamotion.com/evs-xcr), reaction time, upper limit. This is the version priced. The NET version says 4.8 ms",
+   "page": null
+  },
+  "reset_lead_s": {
+   "value": 4.4e-05,
+   "unit": "s",
+   "source": "our simulation of an isolated lead on the drive reset pin, typical parts: studies/mincustom/spice.json. 90 us with slow parts. About 15 us with a bare switch, 61 us with worst data-sheet leakage, no guaranteed maximum: studies/resetstop/electrical.json",
+   "page": null
+  },
+  "brake_hold_V": {
+   "value": 8.0,
+   "unit": "V",
+   "source": "mayr B.8981.EN, holding voltage of ROBA-servostop sizes 40 to 100",
+   "page": 15
+  },
+  "mayr_brake_s": {
+   "value": 0.02,
+   "unit": "s",
+   "source": "mayr ROBA-servostop size 70 and 80, 90% torque with DC-side switching, project brakes.csv",
+   "page": null
+  }
+ },
+ "branch_A": {
+  "two heavy at 60 A": 54.16,
+  "four arms at 30 A": 31.46,
+  "eight fingers at 5 A": 4.88
+ },
+ "card_rating_A": 60,
+ "cards_24_joints": {
+  "fingers": 1,
+  "arms": 2,
+  "heavy": 4
+ },
+ "clamp": {
+  "no_clamp_time_to_54V_s": 0.001397,
+  "two_joints_no_clamp_time_to_44V_s": 0.0002382,
+  "room_after_clamp_on_s": 8.078e-05,
+  "hand_peak_V": 42.13,
+  "simulated": {
+   "peak_V": 42.17,
+   "dead_s": null,
+   "resistor_J": 9.937,
+   "end_V": 41.81
+  },
+  "simulated_without_clamp_peak_V": 209.8,
+  "sink_W_at_42V": 1176.0,
+  "resistor_A": 28.0,
+  "motion_energy_J_per_heavy_joint": 14.4
+ },
+ "discharge": {
+  "fingers and small": {
+   "hand_s": 0.001372,
+   "simulated": {
+    "peak_V": 37.8,
+    "dead_s": 0.001371,
+    "resistor_J": 0.336,
+    "end_V": 0.2904
+   }
+  },
+  "two loaded drives": {
+   "hand_s": 0.007005,
+   "simulated": {
+    "peak_V": 37.8,
+    "dead_s": 0.007005,
+    "resistor_J": 1.715,
+    "end_V": 0.2913
+   }
+  },
+  "four loaded drives": {
+   "hand_s": 0.01401,
+   "simulated": {
+    "peak_V": 37.8,
+    "dead_s": 0.01401,
+    "resistor_J": 3.429,
+    "end_V": 0.2914
+   }
+  }
+ },
+ "cut_without_discharge_s": {
+  "heavy joint stalled at 30 A": 0.0319,
+  "finger stalled at 2 A": 0.1566
+ },
+ "frozen_drive": {
+  "motor_line_voltage_at_full_speed_V": 8.868,
+  "chain_s": {
+   "permission lapses (one-shot)": 0.001,
+   "cut opens": 1e-06,
+   "rail falls below the gate driver limit": 0.007005
+  },
+  "torque_gone_s": 0.008006,
+  "torque_gone_four_arm_branch_s": 0.01501,
+  "joint_speed_that_keeps_driver_alive_rad_s": 7.307,
+  "certified_drive_s": 0.0063,
+  "with_DRV8353_as_on_x1_and_r4_11_s": {
+   "two heavy": 0.006591,
+   "four arms": 0.01218
+  },
+  "added_joint_speed_rad_s": 2.075,
+  "brake_90pct_s": 0.02801,
+  "arm_added_speed_rad_s": 3.843,
+  "arm_added_travel_deg": 1.653,
+  "travel_until_brake_holds_deg": {
+   "torque simply lost": 2.475,
+   "reset lead after a dead supervisor": 3.295,
+   "certified drive input": 8.774,
+   "branch cut and drain": 11.04
+  }
+ },
+ "lowering": {
+  "watts_at_12_rad_s": 164.7,
+  "hand_rail_V": 15.72,
+  "simulated": {
+   "peak_V": 37.8,
+   "dead_s": null,
+   "resistor_J": 17.89,
+   "end_V": 15.72
+  },
+  "brake_hold_V": 8.0,
+  "travel_until_brake_holds_from_6_25_rad_s_deg": {
+   "torque simply lost": 39.81,
+   "reset lead after a dead supervisor": 42.68,
+   "certified drive input": 58.52,
+   "branch cut": null
+  },
+  "speed_that_keeps_driver_alive_rad_s": {
+   "DRV832x, 5.4 V": 3.593,
+   "DRV8353 on x1 and r4.11, 8.0 V": 4.937
+  }
+ },
+ "cut_as_backup_to_reset": {
+  "torque_gone_s": 0.01101,
+  "added_joint_speed_rad_s": 2.853,
+  "travel_until_brake_holds_deg": 15.6
+ },
+ "joint_stop": {
+  "time_s": 4.4e-05,
+  "with_dead_supervisor_s": 0.001044,
+  "added_joint_speed_rad_s": 0.2706,
+  "needs_the_rail_to_fall": false
+ },
+ "stuck_cut": {
+  "resistor_W_on_battery": 952.6,
+  "energy_J_until_contactor_opens": 19.05
+ },
+ "losses_W": {
+  "standby": {
+   "cut driver": 0.02646,
+   "processor, logic, bus listener (estimate)": 0.25,
+   "comparators and dividers (estimate)": 0.02
+  },
+  "standby_total": 0.2965,
+  "conduction": {
+   "10 A": 0.1725,
+   "30 A": 1.552,
+   "60 A": 6.21
+  },
+  "brake_coil_each": 6.7
+ },
+ "card_cost_USD": {
+  "low": 64.01,
+  "likely": 117.2,
+  "high": 223.3
+ },
+ "card_cost_per_motor_24": 34.19,
+ "modules_only_per_branch_USD": {
+  "contactor": 63.84,
+  "regen_clamp": 89.0,
+  "teensy": 31.5,
+  "relay_logic_and_wiring_estimate": 60.0,
+  "total": 244.3
+ },
+ "per_joint_cards_24": {
+  "cards": 17,
+  "extra_USD": 1172.0
+ },
+ "fault_tree": {
+  "torque stays after a bad drive, branch cut only": {
+   "cut_sets": [
+    [
+     "cut driver stuck on"
+    ],
+    [
+     "cut transistor shorted (any of 4)"
+    ],
+    [
+     "latch or one-shot stuck at run"
+    ],
+    [
+     "output sensor reads plausibly wrong"
+    ],
+    [
+     "supervisor program keeps permission wrongly"
+    ]
+   ],
+   "low": {
+    "never_tested": 0.00026,
+    "tested_every_start": 2.619e-05
+   },
+   "likely": {
+    "never_tested": 0.0013,
+    "tested_every_start": 0.0001309
+   },
+   "high": {
+    "never_tested": 0.009,
+    "tested_every_start": 0.0009065
+   }
+  },
+  "torque stays after a bad drive, main contactor as second cut": {
+   "cut_sets": [
+    [
+     "output sensor reads plausibly wrong"
+    ],
+    [
+     "supervisor program keeps permission wrongly"
+    ],
+    [
+     "cut driver stuck on",
+     "main contactor welded"
+    ],
+    [
+     "cut transistor shorted (any of 4)",
+     "main contactor welded"
+    ],
+    [
+     "latch or one-shot stuck at run",
+     "main contactor welded"
+    ]
+   ],
+   "low": {
+    "never_tested": 0.0002,
+    "tested_every_start": 2.014e-05
+   },
+   "likely": {
+    "never_tested": 0.001,
+    "tested_every_start": 0.0001007
+   },
+   "high": {
+    "never_tested": 0.007508,
+    "tested_every_start": 0.0007562
+   }
+  },
+  "load falls when the branch is cut": {
+   "cut_sets": [
+    [
+     "brake converter or switch stuck released"
+    ],
+    [
+     "brake worn or oily"
+    ]
+   ],
+   "low": {
+    "never_tested": 0.000275,
+    "tested_every_start": 2.77e-05
+   },
+   "likely": {
+    "never_tested": 0.00165,
+    "tested_every_start": 0.0001662
+   },
+   "high": {
+    "never_tested": 0.01575,
+    "tested_every_start": 0.001586
+   }
+  },
+  "rail passes the drive limit when the battery path opens": {
+   "cut_sets": [
+    [
+     "clamp fails open"
+    ]
+   ],
+   "low": {
+    "never_tested": 2.5e-05,
+    "tested_every_start": 2.518e-06
+   },
+   "likely": {
+    "never_tested": 0.00015,
+    "tested_every_start": 1.511e-05
+   },
+   "high": {
+    "never_tested": 0.00075,
+    "tested_every_start": 7.554e-05
+   }
+  }
+ },
+ "false_trips_per_robot_year_low_likely_high": [
+  0.0021,
+  0.007,
+  0.042
+ ],
+ "failures_per_1e9_h_estimates": {
+  "cut transistor shorted (any of 4)": [
+   8,
+   40,
+   200
+  ],
+  "cut driver stuck on": [
+   2,
+   10,
+   50
+  ],
+  "latch or one-shot stuck at run": [
+   2,
+   10,
+   50
+  ],
+  "supervisor program keeps permission wrongly": [
+   20,
+   100,
+   1000
+  ],
+  "output sensor reads plausibly wrong": [
+   20,
+   100,
+   500
+  ],
+  "main contactor welded": [
+   10,
+   100,
+   1000
+  ],
+  "brake converter or switch stuck released": [
+   5,
+   30,
+   150
+  ],
+  "brake worn or oily": [
+   50,
+   300,
+   3000
+  ],
+  "clamp fails open": [
+   5,
+   30,
+   150
+  ]
+ }
+}

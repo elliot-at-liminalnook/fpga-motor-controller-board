@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<!-- The test stand of conform.py: the gear output bolted to something that does not move. Simulated as a wheel of a million kg.m2. -->
+<robot name="clamp">
+  <link name="stand"><inertial><origin xyz="0 0 0" /><mass value="10" /><inertia ixx="1" ixy="0" ixz="0" iyy="1" iyz="0" izz="1" /></inertial></link>
+  <link name="bolted"><inertial><origin xyz="0 0 0" /><mass value="1" /><inertia ixx="1000000" ixy="0" ixz="0" iyy="1000000" iyz="0" izz="1000000" /></inertial></link>
+  <joint name="left_knee" type="revolute">
+    <origin xyz="0 0 0" /><parent link="stand" /><child link="bolted" /><axis xyz="0 1 0" />
+    <limit lower="-0.05" upper="2.4" effort="100" velocity="20" /><dynamics damping="0" />
+  </joint>
+</robot>

@@ -1,0 +1,1045 @@
+{
+ "pins": {
+  "primary": "e77d0b55911ec8ecc0bdb2764d9eac2b570b7374",
+  "earlier": "b4a964611aa18faf94900b588df1fafdd03a2535"
+ },
+ "claims_sha256": "f0ebd38c57279818ed2bc2ec007279a014ee3a0c68b707867aba3ea7891d6f5f",
+ "duplicate_groups": [
+  [
+   "00-00",
+   "01-00",
+   "09-02",
+   "02-05",
+   "11-00",
+   "11-01"
+  ],
+  [
+   "02-06",
+   "01-11",
+   "03-02"
+  ],
+  [
+   "02-08",
+   "11-07"
+  ],
+  [
+   "00-04",
+   "01-12",
+   "03-03"
+  ],
+  [
+   "00-15",
+   "11-29"
+  ],
+  [
+   "00-13",
+   "11-03"
+  ],
+  [
+   "00-03",
+   "01-13",
+   "10-05"
+  ],
+  [
+   "00-30",
+   "03-26",
+   "04-24",
+   "11-28"
+  ],
+  [
+   "04-12",
+   "05-24",
+   "10-07"
+  ],
+  [
+   "01-27",
+   "11-27"
+  ],
+  [
+   "03-09",
+   "01-22",
+   "02-04",
+   "11-32"
+  ],
+  [
+   "01-24",
+   "02-03",
+   "03-10"
+  ],
+  [
+   "04-00",
+   "10-00"
+  ],
+  [
+   "04-01",
+   "05-00"
+  ],
+  [
+   "03-00",
+   "01-26",
+   "09-00"
+  ],
+  [
+   "06-00",
+   "05-02"
+  ],
+  [
+   "04-02",
+   "05-01"
+  ],
+  [
+   "05-16",
+   "10-34"
+  ],
+  [
+   "06-38",
+   "05-26",
+   "09-22",
+   "10-06"
+  ],
+  [
+   "06-29",
+   "05-38"
+  ],
+  [
+   "07-09",
+   "05-37"
+  ],
+  [
+   "03-14",
+   "01-33",
+   "11-16"
+  ],
+  [
+   "03-04",
+   "10-09",
+   "11-17"
+  ],
+  [
+   "02-02",
+   "03-06",
+   "00-06"
+  ],
+  [
+   "01-28",
+   "11-24",
+   "00-21"
+  ],
+  [
+   "03-18",
+   "01-30"
+  ],
+  [
+   "02-10",
+   "11-25"
+  ],
+  [
+   "00-11",
+   "10-10",
+   "09-04"
+  ],
+  [
+   "03-19",
+   "04-05"
+  ],
+  [
+   "04-08",
+   "03-21"
+  ],
+  [
+   "08-20",
+   "09-24"
+  ],
+  [
+   "08-22",
+   "10-32"
+  ],
+  [
+   "01-38",
+   "03-30",
+   "11-35"
+  ],
+  [
+   "11-02",
+   "00-12"
+  ],
+  [
+   "10-33",
+   "11-23"
+  ],
+  [
+   "09-05",
+   "10-26"
+  ],
+  [
+   "02-15",
+   "03-29"
+  ],
+  [
+   "09-10",
+   "11-30"
+  ],
+  [
+   "06-03",
+   "06-04"
+  ],
+  [
+   "02-25",
+   "04-30"
+  ],
+  [
+   "07-04",
+   "11-33"
+  ],
+  [
+   "04-17",
+   "05-34"
+  ],
+  [
+   "05-36",
+   "06-22"
+  ]
+ ],
+ "resolutions": {
+  "00-31": {
+   "status": "superseded",
+   "note": "The size 100 brake margin disappears once transmission twist is included.",
+   "source": {
+    "file": "docs/rev-c/CATCH-PATH.md",
+    "quote": "The larger travel estimate removes the earlier apparent margin."
+   }
+  },
+  "01-16": {
+   "status": "qualified",
+   "note": "A 67 °C board reading hides a hotter junction when the joint is stationary. Normal-load decisions still hold.",
+   "source": {
+    "file": "docs/rev-c/JUNCTION.md",
+    "quote": "The hottest transistor inside it can reach about 107 °C at a stationary angle, versus 73 °C when rotating."
+   }
+  },
+  "01-18": {
+   "status": "qualified",
+   "note": "Same as 01-16; the sensing-time correction also lowers top speed.",
+   "source": {
+    "file": "docs/rev-c/BUYER-MOTION.md",
+    "quote": "the earlier measurement allowance predicted 25.63 rad/s. With the actual default allowance, even the best fixed switching rate within 15–30 kHz gives 23.49 rad/s."
+   }
+  },
+  "01-25": {
+   "status": "superseded",
+   "note": "The matched comparison replaces the early totals.",
+   "source": {
+    "file": "docs/rev-c/DECISION.md",
+    "quote": "| Individual processors at the limb base | $9,913 |"
+   }
+  },
+  "02-35": {
+   "status": "superseded",
+   "note": "The later monitor caught all 66 earlier injections, but its slowest detection took 7.25 ms.",
+   "source": {
+    "file": "docs/rev-c/PULSE-CAPTURE.md",
+    "quote": "The receiver detected all 66 earlier injections."
+   }
+  },
+  "03-34": {
+   "status": "qualified",
+   "note": "The timing error falls with six synchronised samples and returns if one trigger moves by one clock tick.",
+   "source": {
+    "file": "docs/rev-c/TRIGGER.md",
+    "quote": "A 24 ns earlier reading raised it to 27.11 mA."
+   }
+  },
+  "04-03": {
+   "status": "qualified",
+   "note": "With practice, acceleration correction and calibration under motion both controllers reached the same error on a different, moving finger.",
+   "source": {
+    "file": "docs/rev-c/force/COMMON.md",
+    "quote": "the median tracking error fell to about 0.106 gram-force (gf)"
+   }
+  },
+  "04-38": {
+   "status": "qualified",
+   "note": "A slow sensor drift defeats the containment result.",
+   "source": {
+    "file": "docs/rev-c/force/COIL_DRIFT.md",
+    "quote": "Contact reached **0.04346 gf**, with 7.00 ms of affected frames above the 0.0375 gf ceiling."
+   }
+  },
+  "06-03": {
+   "status": "qualified",
+   "note": "Added checks hold the same steady-touch fault to 1.01 gf. A fault before approach still reached 4.41 gf.",
+   "source": {
+    "file": "docs/rev-c/force/LISTEN.md",
+    "quote": "The new checks caught all eight single injected faults at steady touch."
+   }
+  },
+  "06-20": {
+   "status": "qualified",
+   "note": "Practice fixes scheduled 50 Hz motion only. Unplanned motion keeps the earlier result.",
+   "source": {
+    "file": "docs/rev-c/force/OPENING.md",
+    "quote": "Each new finger then practiced the motion in six pairs of positive and negative visits."
+   }
+  },
+  "07-17": {
+   "status": "superseded",
+   "note": "A later trigger and angle fit replaces the fixed fitted delay for fast current channels.",
+   "source": {
+    "file": "docs/rev-c/force/SPIN.md",
+    "quote": "The fixed trigger always assumes the nominal fast channel."
+   }
+  },
+  "08-03": {
+   "status": "qualified",
+   "note": "The 96.2% reproduces for six tasks. All ten tasks on one engine left slip recovery unresolved.",
+   "source": {
+    "file": "docs/rev-c/force/affordable/INTEGRATION.md",
+    "quote": "Do not claim a $150 match or authorize a prototype."
+   }
+  },
+  "08-35": {
+   "status": "superseded",
+   "note": "The later basket charges whole packs and imperfect builds.",
+   "source": {
+    "file": "docs/rev-d/COMMERCIAL.md",
+    "quote": "| 8 | 9 | $1,722 | $828 | $177 | $215 | $223 |"
+   }
+  },
+  "09-10": {
+   "status": "qualified",
+   "note": "The same note finds switching rates between 16.5 and 17.75 kHz that clear both checks at 40 °C.",
+   "source": {
+    "file": "docs/rev-e/COMMERCIAL.md",
+    "quote": "Six sampled settings from 16.5 to 17.75 kHz clear separate steady-hold and moving-power checks."
+   }
+  },
+  "09-33": {
+   "status": "superseded",
+   "note": "The first speed predictor failed its own margin when rechecked; refitted ones pass.",
+   "source": {
+    "file": "docs/rev-e/LOOP.md",
+    "quote": "but only **20.88°** for a change downstream. The provisional minimum is 45°."
+   }
+  },
+  "10-08": {
+   "status": "qualified",
+   "note": "The same note adds gear play and a slower brake, which moves the best counterbalance.",
+   "source": {
+    "file": "revb/RECOVERY.md",
+    "quote": "| 6 N·m | 1.240° | 3.820° | Up |"
+   }
+  },
+  "10-10": {
+   "status": "qualified",
+   "note": "This circuit was replaced. The replacement stayed on engineering hold.",
+   "source": {
+    "file": "revb/RECOVERY.md",
+    "quote": "| 4.7 Ω damped and clamped | 96.04 | 2.27 | 126 | 48.1 |"
+   }
+  },
+  "10-18": {
+   "status": "qualified",
+   "note": "A later angle correction does better at nominal inductance and worse at 52% inductance.",
+   "source": {
+    "file": "docs/rev-e/ORIENT.md",
+    "quote": "| 52% inductance | 42/96 | 26/96 |"
+   }
+  },
+  "10-20": {
+   "status": "qualified",
+   "note": "The 40 misses hold near room temperature. Hot and cold tests added 2,479 failures until voltage and scale were both renewed.",
+   "source": {
+    "file": "docs/rev-e/VOLTAGE.md",
+    "quote": "Carrying that calibration into the cold and hot tests cost 2,479 failures."
+   }
+  },
+  "10-26": {
+   "status": "qualified",
+   "note": "The fast-loop result stands. The shorter observation this plan proposes is not reported at the pin.",
+   "source": {
+    "file": "docs/rev-e/CARRIER.md",
+    "quote": "Giving the computation one additional switching period recovered only 61."
+   }
+  },
+  "10-27": {
+   "status": "qualified",
+   "note": "60 kHz control recovers most of the loss if the answer arrives within a microsecond.",
+   "source": {
+    "file": "docs/rev-e/CARRIER.md",
+    "quote": "The faster case requires a result no later than a microsecond after the final sample midpoint."
+   }
+  },
+  "10-33": {
+   "status": "superseded",
+   "note": "A revised correction cut the peak to 0.220 A but settled worse. It stays experimental.",
+   "source": {
+    "file": "revb/CONTROL.md",
+    "quote": "the zero-offset table reduced the worst early reversal peak from 1.644 A to 0.220 A"
+   }
+  },
+  "11-10": {
+   "status": "superseded",
+   "note": "The routed design uses 200 V switches.",
+   "source": {
+    "file": "revb/RESULT.md",
+    "quote": "uses 200 V devices. The 150 V examples below belong to the earlier circuit."
+   }
+  },
+  "11-11": {
+   "status": "superseded",
+   "note": "The routed design uses 200 V switches.",
+   "source": {
+    "file": "revb/RESULT.md",
+    "quote": "uses 200 V devices. The 150 V examples below belong to the earlier circuit."
+   }
+  },
+  "11-23": {
+   "status": "superseded",
+   "note": "Same result as 10-33.",
+   "source": {
+    "file": "revb/CONTROL.md",
+    "quote": "the zero-offset table reduced the worst early reversal peak from 1.644 A to 0.220 A"
+   }
+  },
+  "11-28": {
+   "status": "qualified",
+   "note": "The project itself moved to nine cells, which removes the conflict.",
+   "source": {
+    "file": "revc/HANDOVER.md",
+    "quote": "for nine cells and 12 to 1"
+   }
+  },
+  "11-35": {
+   "status": "qualified",
+   "note": "A later monitor accepts the recorded short moves. Longer moves need a new design.",
+   "source": {
+    "file": "docs/rev-c/force/PERMISSION.md",
+    "quote": "accepted all 46 joint reversals in the Revision C recordings"
+   }
+  },
+  "11-36": {
+   "status": "qualified",
+   "note": "An added 300 µs allowance removes the overlap.",
+   "source": {
+    "file": "revb/SHARED.md",
+    "quote": "Allowing 300 µs here covers both polling and the assumed fall time."
+   }
+  },
+  "03-19": {
+   "status": "qualified",
+   "note": "A small firmware pulse correction restores the mean while turning and does nothing at rest. The model is open loop.",
+   "source": {
+    "file": "docs/rev-c/TURN-VOLTAGE.md",
+    "quote": "| x1 | 12 rad/s | 27.50 mA | 50.00 mA | 28.67 mA | 51.14 mA |"
+   }
+  },
+  "04-05": {
+   "status": "qualified",
+   "note": "Same as 03-19.",
+   "source": {
+    "file": "docs/rev-c/TURN-VOLTAGE.md",
+    "quote": "| x1 | 12 rad/s | 27.50 mA | 50.00 mA | 28.67 mA | 51.14 mA |"
+   }
+  }
+ },
+ "citation_notes": {
+  "08-07": "The claim's 440 N/s figure is not in the cited note. It appears in the Revision D response notes. The quotation itself is correct."
+ },
+ "corrections": [
+  {
+   "id": "C1",
+   "verdict": "too favourable to buying",
+   "where": "Headline, first sentence",
+   "problem": "It covers every bought drive, but closed bus servos did lose contact tasks. Even with a force sensor, STS3215 kept 0.52 to 0.64 of the reference successes and XL330 0.55 to 0.59. The model used the project's own current loop, so the cause is the servo's gearbox and output encoder, not its electronics.",
+   "replacement": "Limit the claim to open drives with an encoder on the motor shaft.",
+   "items": [
+    "08-01",
+    "08-23"
+   ],
+   "sources": [
+    {
+     "file": "docs/rev-c/force/affordable/team/MOTORS.md",
+     "quote": "Servo firmware, servo current sensing (ROBOTIS: measured at the input supply) and servo position loops are not modelled"
+    },
+    {
+     "file": "docs/rev-c/force/affordable/team/MOTORS.md",
+     "quote": "| XL330 + motor-shaft encoder (hypothetical) | 0.901 |"
+    }
+   ]
+  },
+  {
+   "id": "C2",
+   "verdict": "too favourable to buying",
+   "where": "\"A few milliseconds is enough for the finger\"",
+   "problem": "True for the force reading, which could be 2 ms late with no loss. False for the motor-angle loop. Encoder data 0.8 ms old cut success retention from 0.958 to 0.847, and 1.6 ms old cut it to 0.10. Running the whole outer loop at 1 kHz gave 0.29, or 0.81 after one filter was rescaled.",
+   "replacement": "Say that the angle loop must run on the drive with data under about 0.4 ms old. The force target may arrive milliseconds later.",
+   "items": [
+    "08-08",
+    "08-09",
+    "08-11",
+    "08-12"
+   ],
+   "sources": [
+    {
+     "file": "docs/rev-c/force/affordable/team/EMBEDDED.md",
+     "quote": "| force sample 0.1 / 0.25 / 0.5 / 1 / 2 ms late | 0.958 each |"
+    },
+    {
+     "file": "docs/rev-c/force/affordable/team/EMBEDDED.md",
+     "quote": "| encoder data age 800 µs | 0.847 |"
+    },
+    {
+     "file": "docs/rev-c/force/affordable/team/EMBEDDED.md",
+     "quote": "| encoder data age 1.6 ms | 0.10 |"
+    }
+   ]
+  },
+  {
+   "id": "C3",
+   "verdict": "too favourable to buying",
+   "where": "Section 7, sensor table",
+   "problem": "It quotes only the ±1 gf column. Across all seven jobs, 1 kHz force sampling passed 84 of 192 against 104 at 4 kHz.",
+   "replacement": "Quote the all-seven column: 104 at 4 kHz, 98 at 2 kHz and 84 at 1 kHz.",
+   "items": [
+    "09-15",
+    "09-16",
+    "09-17"
+   ],
+   "sources": [
+    {
+     "file": "docs/rev-d/SENSING.md",
+     "quote": "| 2 kHz force | 101 | 175 | 192 | 98 |"
+    }
+   ]
+  },
+  {
+   "id": "C4",
+   "verdict": "incomplete",
+   "where": "Section 7, encoder resolution",
+   "problem": "Bit count alone does not transfer between joints. Behind an 8:1 finger drive, 0.01° of angle noise passed 16 of 24 strong holds and 0.0025° passed 24.",
+   "replacement": "State the need as movement at the contact per count, plus noise, delay and reversal error.",
+   "items": [
+    "05-05",
+    "05-06",
+    "10-15"
+   ],
+   "sources": []
+  },
+  {
+   "id": "C5",
+   "verdict": "incomplete",
+   "where": "Section 6, host control",
+   "problem": "Closing the damping loop through a delayed 1 kHz host was unstable in 92 of 98 linear cases. Force correction on the host with 20 kHz damping on the drive was unstable in none. This helps buying, but only for drives with local damping.",
+   "replacement": "Add both rows and make local damping a selection rule.",
+   "items": [
+    "01-04",
+    "01-05"
+   ],
+   "sources": [
+    {
+     "file": "docs/rev-c/EFFORT.md",
+     "quote": "Unstable out of 98"
+    }
+   ]
+  },
+  {
+   "id": "C6",
+   "verdict": "incomplete",
+   "where": "Section 1, FPGA",
+   "problem": "With gear friction removed, the FPGA path tracked a small force at 0.312 gf RMS and the Arm path at 1.00 gf. The note says the paths also differ in sensing and pulse generation. A different, moving finger later gave 0.106 gf for both.",
+   "replacement": "Add it as the only Arm-against-FPGA force difference we found, and as unexplained.",
+   "items": [
+    "04-03",
+    "04-01"
+   ],
+   "sources": [
+    {
+     "file": "docs/rev-c/force/CLAMP.md",
+     "quote": "This comparison does not isolate processor type."
+    }
+   ]
+  },
+  {
+   "id": "C7",
+   "verdict": "out of date",
+   "where": "Section 4, switching rate",
+   "problem": "It misses the strongest result for fast control. Updating at 60 kHz passed 958 of 1,008 motor-torque tests against 704 for the stable 20 kHz loop. The score is motor torque under imposed motion, not contact force, and one extra pulse of delay drops it to 765. The result exists only at e77d0b5. CLAIMS itself reports that moteus updates control every second period above 30 kHz, so stock moteus cannot copy it.",
+   "replacement": "Change the status to \"open, with an electrical benefit under sudden motion\".",
+   "items": [
+    "09-05",
+    "09-06",
+    "10-26",
+    "10-27"
+   ],
+   "sources": [
+    {
+     "file": "docs/rev-e/CARRIER.md",
+     "quote": "| Total passes | 821 | 704 | 765 | **958** |"
+    },
+    {
+     "file": "docs/rev-e/CARRIER.md",
+     "quote": "This imposed motion does not show how a mechanism responds to contact."
+    }
+   ]
+  },
+  {
+   "id": "C8",
+   "verdict": "incomplete",
+   "where": "Section 4, current peaks",
+   "problem": "Low switching rates also raise current peaks. Two stressed cases at 15 kHz reached 73.20 A and 76.86 A, over the 72 A comparison level. That level has no hardware qualification, and only 1 of 252 and 5 of 475 cases crossed it.",
+   "replacement": "Add the two peaks with their counts.",
+   "items": [
+    "04-04",
+    "10-29"
+   ],
+   "sources": [
+    {
+     "file": "docs/rev-c/WINDING-CYCLE.md",
+     "quote": "One of the [252 voltage-feasible comparisons]"
+    },
+    {
+     "file": "docs/rev-e/MOTORS.md",
+     "quote": "Five of 475 amplitude-eligible heavy cases exceeded the 72 A example during a burst."
+    }
+   ]
+  },
+  {
+   "id": "C9",
+   "verdict": "wrong",
+   "where": "Section 5, \"No task test exists\"",
+   "problem": "One exists. After a fault in a fast lift, stopping one joint alone let the hand move 133.42 mm. Stopping both within 150 µs held it to 1.96 mm.",
+   "replacement": "Quote the test. Add \"stop all joints of a limb together\" to the list of needs.",
+   "items": [
+    "04-13"
+   ],
+   "sources": [
+    {
+     "file": "docs/rev-c/force/AFTER_TRIP.md",
+     "quote": "fell from 133.42 mm with one axis remaining active to 1.96 mm with a paired cutoff"
+    }
+   ]
+  },
+  {
+   "id": "C10",
+   "verdict": "too favourable to buying",
+   "where": "\"Both can sit outside a bought drive\", and section 9",
+   "problem": "The outside stop is weaker than the text suggests. No published moteus c1, n1 or x1 connector reaches the gate controls. The project says a supply cut cannot guarantee that torque ends. In a frozen-clock test at 50.4 V and low inductance, a gate stop after 1 µs held the peak to 38.01 A. With the existing protection it reached 74.38 A. The current detector ended that case at about 19 µs, before the 147 µs heartbeat limit could act.",
+   "replacement": "Name the n1 too. Call a supply cut a different, weaker function until a bench test measures it.",
+   "items": [
+    "00-00",
+    "09-01",
+    "09-02",
+    "01-01",
+    "00-21"
+   ],
+   "sources": [
+    {
+     "file": "docs/rev-c/CLOCK.md",
+     "quote": "compares the existing 147 µs heartbeat model with a candidate additional veto one microsecond after the clock stops"
+    },
+    {
+     "file": "docs/rev-c/CLOCK.md",
+     "quote": "The current detector acted before the heartbeat watchdog."
+    }
+   ]
+  },
+  {
+   "id": "C11",
+   "verdict": "incomplete",
+   "where": "Section 9, outside checker",
+   "problem": "A separate checker needs the drive's exact reading. One encoder count of difference changed the checked current by a median 2.429 A and would reject 21,416 of 21,876 good decisions.",
+   "replacement": "Say that an outside supervisor should check simple limits, not repeat the control law.",
+   "items": [
+    "06-28",
+    "06-27"
+   ],
+   "sources": []
+  },
+  {
+   "id": "C12",
+   "verdict": "too favourable to custom",
+   "where": "Section 9, halved current reading",
+   "problem": "It lists this fault as a reason for custom protection. The custom two-sensor design missed it too: two agreeing but wrong sensors let a 15 A request reach nearly 30 A.",
+   "replacement": "Move it to \"neither solves this\". An output torque sensor or an independent reference catches it.",
+   "items": [
+    "01-31",
+    "02-25"
+   ],
+   "sources": []
+  },
+  {
+   "id": "C13",
+   "verdict": "wrong",
+   "where": "Headline and cost table, \"$2,124 less per robot\"",
+   "problem": "It compares a bought robot stripped of its adapters with a custom robot that keeps the same functions. ARCHITECTURE.md already says so.",
+   "replacement": "Drop the $2,124 line. Keep the tie price of about $88 per motor and the $218 case.",
+   "items": [
+    "01-24",
+    "01-25",
+    "03-10"
+   ],
+   "sources": []
+  },
+  {
+   "id": "C14",
+   "verdict": "incomplete",
+   "where": "Cost ties",
+   "problem": "Two notes give different ties: $88.49 and $88.80 per motor, with $434 and $5 left after 57 robots. They price different baskets.",
+   "replacement": "Say \"about $88\" and \"roughly 60 robots\".",
+   "items": [
+    "02-03",
+    "03-10",
+    "02-04"
+   ],
+   "sources": [
+    {
+     "file": "docs/rev-c/ROBOT-BILL.md",
+     "quote": "Treat this as roughly 60 robots under these assumptions."
+    }
+   ]
+  },
+  {
+   "id": "C15",
+   "verdict": "too harsh on the project",
+   "where": "\"≤5 µs skew looks arbitrary\"",
+   "problem": "Microsecond timing has a physical basis where torque and acceleration are combined to infer contact. Another 5 µs of shift caused no false contact over 1 N, and 25 µs caused one on all 64 instruments. This is timing between sensors, not between joint commands.",
+   "replacement": "Keep the row for joint commands. Add a derived limit for paired sensors: between 5 and 25 µs.",
+   "items": [
+    "06-11",
+    "06-12"
+   ],
+   "sources": [
+    {
+     "file": "docs/rev-c/force/PERCUSSION.md",
+     "quote": "| Timing changes another 5 µs after fitting | 0.67 N | 0 |"
+    }
+   ]
+  },
+  {
+   "id": "C16",
+   "verdict": "too favourable to buying",
+   "where": "Section 2, \"a gearing choice decides it\"",
+   "problem": "8.5:1 clears one 200 ms pulse. A loaded, accelerating lift under combined stress first passes at 11.25:1. Holding that current for 2 s passes only at 14:1, one of twelve samples. The optional 24 rad/s speed is missed at every gear, with a best of 21.80 rad/s. The 2 s case is not a stated requirement.",
+   "replacement": "Quote 11.25:1 as the stressed ratio, and list the 2 s and 24 rad/s cases as open.",
+   "items": [
+    "10-01",
+    "10-02",
+    "10-03",
+    "10-04"
+   ],
+   "sources": []
+  },
+  {
+   "id": "C17",
+   "verdict": "incomplete",
+   "where": "Section 2, supply voltage",
+   "problem": "It omits the pack limit. The project's ten-cell shutdown budget of 55 V is above the 54 V maximum published for x1. Nine cells avoid this.",
+   "replacement": "Add \"nine cells or fewer\" as a condition of the bought option.",
+   "items": [
+    "00-30",
+    "02-11",
+    "11-28"
+   ],
+   "sources": []
+  },
+  {
+   "id": "C18",
+   "verdict": "too favourable to custom",
+   "where": "Section 2, \"Own boards\"",
+   "problem": "It lists one custom failure. The heavy custom stage has limits of its own in simulation. At 60 A on a frame it warms from 105 to 110 °C in 107 ms. The note fixes no burst length, so this misses no stated target. One missing capacitor raises a switch from 112.80 to 213.65 V, above its 200 V rating.",
+   "replacement": "Compare the two options on the same hold and burst targets.",
+   "items": [
+    "11-05",
+    "11-08",
+    "09-04"
+   ],
+   "sources": [
+    {
+     "file": "board/rev-b/qualification/SWITCHING.md",
+     "quote": "raised the peak from 112.80 to 213.65 V"
+    },
+    {
+     "file": "revb/RESULT.md",
+     "quote": "No fixed boost duration established."
+    }
+   ]
+  },
+  {
+   "id": "C19",
+   "verdict": "incomplete",
+   "where": "Section 6, vendors",
+   "problem": "The moteus register messages carry no execution time, session or separate power permission. Synchronised multi-joint moves on it are unproven, and no arm trial showed that they are needed.",
+   "replacement": "Add this as an open interface question.",
+   "items": [
+    "00-27"
+   ],
+   "sources": []
+  },
+  {
+   "id": "C20",
+   "verdict": "wording",
+   "where": "Section 4, \"74 of 96 motors passed a 0.75 A search level\"",
+   "problem": "\"Passed\" reads as \"met\". They exceeded it.",
+   "replacement": "Write \"exceeded\".",
+   "items": [
+    "08-22"
+   ],
+   "sources": []
+  },
+  {
+   "id": "C21",
+   "verdict": "incomplete",
+   "where": "Section 4, switch timing",
+   "problem": "A short gap between switching one transistor off and the other on can reach the fingertip. A modelled 60 ns gap raised the worst force error from 0.43 to 7.30 gf when damping relied on commanded voltage. A better force controller passed 24 of 24 at the same gap. One common motor chip lists 500 ns typical, which was not tested.",
+   "replacement": "Add switch gap to the settling experiment for finger drives.",
+   "items": [
+    "07-19",
+    "07-20",
+    "07-21"
+   ],
+   "sources": [
+    {
+     "file": "docs/rev-c/force/TOUCH.md",
+     "quote": "No physical dead-time measurement supports this assumed voltage error at low current."
+    }
+   ]
+  }
+ ],
+ "contradictions": [
+  {
+   "id": "K1",
+   "topic": "Processor or logic",
+   "a": "No fingertip difference in 48 lifts or after calibration",
+   "a_items": [
+    "04-00",
+    "04-01"
+   ],
+   "b": "1.00 against 0.312 gf with gear friction removed",
+   "b_items": [
+    "04-03"
+   ],
+   "reading": "Different fingers, and the second test changes sensing and pulses too. A friction-free drive is the open case."
+  },
+  {
+   "id": "K2",
+   "topic": "How late data may be",
+   "a": "An obstacle response tolerated 7 ms",
+   "a_items": [
+    "08-11"
+   ],
+   "b": "Encoder data over about 0.4 ms old fails tasks",
+   "b_items": [
+    "08-08"
+   ],
+   "reading": "Not a conflict. Force data may be late and angle data may not."
+  },
+  {
+   "id": "K3",
+   "topic": "Encoder resolution",
+   "a": "10-, 12- and 14-bit encoders tied",
+   "a_items": [
+    "09-15"
+   ],
+   "b": "A noisier angle failed 8 of 24 strong holds",
+   "b_items": [
+    "05-05"
+   ],
+   "reading": "High gearing hides motor-angle error at the contact. Low gearing exposes it."
+  },
+  {
+   "id": "K4",
+   "topic": "Force calibration",
+   "a": "Worth about 60 points of task success",
+   "a_items": [
+    "08-24"
+   ],
+   "b": "Changed no result with a tight sensor mount",
+   "b_items": [
+    "08-24"
+   ],
+   "reading": "Depends on the mounted sensor error, which nobody has measured."
+  },
+  {
+   "id": "K5",
+   "topic": "Fast current control",
+   "a": "Cut a supply-dip error from 7.73 to 0.71 gf",
+   "a_items": [
+    "06-09"
+   ],
+   "b": "Restoring it on another tuning swung the grip 2,065 gf",
+   "b_items": [],
+   "b_source": {
+    "file": "docs/rev-c/force/PRESLIDE.md",
+    "quote": "produced swings of **2,065 gf** at 40 Hz"
+   },
+   "reading": "Gains must be tuned as a set. The slow setting was extreme, so this does not derive a 1 kHz need."
+  },
+  {
+   "id": "K6",
+   "topic": "Outside checking",
+   "a": "A drive can be confidently wrong about its own current",
+   "a_items": [
+    "02-25"
+   ],
+   "b": "The checker rejected normal moves",
+   "b_items": [
+    "11-35"
+   ],
+   "reading": "Check simple limits outside. Later versions accept short moves only."
+  },
+  {
+   "id": "K7",
+   "topic": "x1 at 60 A",
+   "a": "Passes the maker's board-temperature model",
+   "a_items": [
+    "01-16"
+   ],
+   "b": "Cut back after 156 ms when stationary",
+   "b_items": [
+    "11-07"
+   ],
+   "reading": "The later transistor model governs at standstill."
+  },
+  {
+   "id": "K8",
+   "topic": "Placement of electronics",
+   "a": "Cards at the shoulder used 7.90 J against 14.38 J at the motors",
+   "a_items": [
+    "03-29"
+   ],
+   "b": "Prices are nearly equal in both places",
+   "b_items": [
+    "02-15"
+   ],
+   "reading": "A placement choice, open to bought drives as well."
+  }
+ ],
+ "requirements": [
+  {
+   "id": "Q1",
+   "threshold": "P 5 mA and H 50 mA steps",
+   "status": "no derivation",
+   "note": "The finger example, 0.1 N, is about 25 mA. Friction in the project's own gear model is far larger."
+  },
+  {
+   "id": "Q2",
+   "threshold": "Current noise over 0 to 100 Hz",
+   "status": "no derivation",
+   "note": "The band edge alone decides some passes."
+  },
+  {
+   "id": "Q3",
+   "threshold": "Current bandwidth of at least 1 kHz",
+   "status": "no derivation",
+   "note": "No job fails without it. The finger angle loop runs near 43 Hz."
+  },
+  {
+   "id": "Q4",
+   "threshold": "20 kHz update, jitter of 0.5 µs",
+   "status": "no derivation",
+   "note": "Finger success was unchanged at 10 and 5 kHz current control."
+  },
+  {
+   "id": "Q5",
+   "threshold": "Skew of 5 µs between joints",
+   "status": "partly derived",
+   "note": "Derived only for paired torque and acceleration sensing."
+  },
+  {
+   "id": "Q6",
+   "threshold": "1 kHz network, 48 bytes each way",
+   "status": "no derivation",
+   "note": "Sets 18.432 Mbit/s for 48 joints. No job needs it."
+  },
+  {
+   "id": "Q7",
+   "threshold": "1 ms to first correction, 2 kHz local loop",
+   "status": "partly derived",
+   "note": "Local control is needed. The numbers are called engineering targets."
+  },
+  {
+   "id": "Q8",
+   "threshold": "30 A hold and 60 A burst",
+   "status": "owner goal in amperes",
+   "note": "The joint job is torque and speed. The burst length was never set."
+  },
+  {
+   "id": "Q9",
+   "threshold": "24 rad/s on the heavy joint",
+   "status": "no derivation",
+   "note": "Described as an optional double-speed trial."
+  },
+  {
+   "id": "Q10",
+   "threshold": "72 A trip and 0.75 A finger level",
+   "status": "comparison values",
+   "note": "Neither is a hardware limit."
+  },
+  {
+   "id": "Q11",
+   "threshold": "$100,000 development, $158.41 adapter",
+   "status": "assumed",
+   "note": "No supplier quoted either. They decide the cost case."
+  }
+ ],
+ "requirement_sources": [
+  {
+   "file": "REQUIREMENTS.md",
+   "quote": "P 5 mA, H 50 mA, both polarities. Finger example 0.1 N change."
+  },
+  {
+   "file": "REQUIREMENTS.md",
+   "quote": "No minimum burst duration ratified here"
+  },
+  {
+   "file": "REQUIREMENTS.md",
+   "quote": "Across nodes application and snapshot skew ≤5 µs"
+  },
+  {
+   "file": "docs/rev-e/EVALUATION.md",
+   "quote": "are engineering targets"
+  },
+  {
+   "file": "docs/rev-c/force/affordable/team/EMBEDDED.md",
+   "quote": "| current loop 5 kHz (outer 5 kHz) | 0.958 |"
+  },
+  {
+   "file": "docs/rev-c/force/affordable/team/EMBEDDED.md",
+   "quote": "271 rad/s"
+  },
+  {
+   "file": "docs/rev-c/BUYER-MOTION.md",
+   "quote": "The optional double-speed trial now misses."
+  }
+ ],
+ "later": {
+  "note": "Added 2026-12-22, after the review. Work done since in this repository, with the sentence each number comes from. These are not project notes and are not pinned.",
+  "claims": "CLAIMS.md was corrected after this review. claims_sha256 is the version the review read, kept as a record.",
+  "sources": [
+   {
+    "file": "docs/independent-commercial/topics/RESETSTOP.md",
+    "quote": "in about 15 µs, even with the program frozen"
+   },
+   {
+    "file": "docs/independent-commercial/topics/RESETSTOP.md",
+    "quote": "| Transistor gates empty | **14.9 µs** | 3.2 µs | 34.7 µs | **61.4 µs** |"
+   },
+   {
+    "file": "docs/independent-commercial/TASKS.md",
+    "quote": "it passed 48 of 48 simulated units. moteus passed 35, or 41 with its finer current range"
+   },
+   {
+    "file": "docs/independent-commercial/topics/FASTLOOP.md",
+    "quote": "One case does separate them."
+   },
+   {
+    "file": "docs/independent-commercial/topics/SMOOTHFINGER.md",
+    "quote": "is needed to make its wobble, but it is not the whole cause"
+   },
+   {
+    "file": "independent/commercial/replication/cost/COMPARE.md",
+    "quote": "Using r4.11 arms there gives 88, and equal cooling 120"
+   }
+  ]
+ }
+}

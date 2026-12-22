@@ -1,0 +1,14 @@
+Timer 6 pulls the gate driver's "all off" pin low 200 us after the last completed control
+step, without any instruction having to run. The window watchdog resets the chip after 241 to
+289 us and the independent one within 1.08 ms. The control interrupt restarts all three, and
+only while the main loop still counts milliseconds.
+
+If the main loop alone stops for 30 ms, the control interrupt turns the motor off; after 150 ms
+it lets the chip reset. Printing all settings can keep a healthy main loop away for 16 ms.
+
+While the settings are saved, flash bank 2 cannot be read. The linker script therefore puts all
+constants and the code of the control interrupt in bank 1, and the build fails if they do not
+fit. After a watchdog reset the drive stays off until the host sends a stop.
+
+Cost: always active, there is no setting for it. No code outside bank 1 may be called from the
+control interrupt.

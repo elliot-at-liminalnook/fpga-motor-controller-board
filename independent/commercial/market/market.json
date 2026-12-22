@@ -1,0 +1,4928 @@
+[
+ {
+  "group": "drive with hardware torque-off",
+  "name": "Novanta Everest NET (EVS-NET)",
+  "note": "Certified, SIL 3 / PL e, hardware version B only. The product page still says pending. CORE version (SPI only) USD 616.56. XCR version (wired connectors) USD 797.90, STO under 6.3 ms",
+  "cells": {
+   "price1": {
+    "value": "USD 645.22 each, 1-9",
+    "label": "documented by vendor",
+    "source": "nov-price-eve",
+    "url": "https://novanta.com/robotics-automation/product/everest/",
+    "seen": "stored copy",
+    "quote": "$645.22",
+    "accessed": "2026-12-21"
+   },
+   "price_volume": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "voltage": {
+    "value": "8-80 V DC, 85 V for 100 ms",
+    "label": "documented by vendor",
+    "source": "nov-evs-desc",
+    "url": "https://drives.novantamotion.com/evs-net/product-description",
+    "seen": "stored copy",
+    "quote": "85 VDC (peak 100 ms)",
+    "accessed": "2026-12-21"
+   },
+   "current": {
+    "value": "45 A continuous at 48 V, 20 kHz, case below 60 C. 60 A for 1 s, case below 35 C. Crest values, so 31.8 and 42.4 A rms",
+    "label": "documented by vendor",
+    "source": "nov-evs-desc",
+    "url": "https://drives.novantamotion.com/evs-net/product-description",
+    "seen": "stored copy",
+    "quote": "In order to get 60 A, case temperature should be kept below 35 ºC.",
+    "accessed": "2026-12-21"
+   },
+   "sense": {
+    "value": "3 phase shunts, 16-bit, +/-2 % of full scale. 0.570 mA per count on the lowest range. Noise unknown",
+    "label": "documented by vendor",
+    "source": "nov-evs-desc",
+    "url": "https://drives.novantamotion.com/evs-net/product-description",
+    "seen": "stored copy",
+    "quote": "0.570 mA/count",
+    "accessed": "2026-12-21"
+   },
+   "rates": {
+    "value": "Current loop to 50 kHz, servo loops 25 kHz, PWM 10-100 kHz",
+    "label": "documented by vendor",
+    "source": "nov-evs-desc",
+    "url": "https://drives.novantamotion.com/evs-net/product-description",
+    "seen": "stored copy",
+    "quote": "Up to 50 kHz current loop, 25 kHz servo loops",
+    "accessed": "2026-12-21"
+   },
+   "latency": {
+    "value": "STO reaction under 4.8 ms. Current-loop bandwidth unknown",
+    "label": "documented by vendor",
+    "source": "nov-evs-sto",
+    "url": "https://drives.novantamotion.com/evs-net/safe-torque-off-sto",
+    "seen": "stored copy",
+    "quote": "t < 4.8 ms",
+    "accessed": "2026-12-21"
+   },
+   "encoders": {
+    "value": "Two absolute and two incremental. 2x +/-3.3 V 16-bit inputs for load cells or torque sensors, torque loop closed by the master",
+    "label": "documented by vendor",
+    "source": "nov-evs-desc",
+    "url": "https://drives.novantamotion.com/evs-net/product-description",
+    "seen": "stored copy",
+    "quote": "Can be read by the Master to close a torque loop",
+    "accessed": "2026-12-21"
+   },
+   "bus": {
+    "value": "EtherCAT or CANopen",
+    "label": "documented by vendor",
+    "source": "nov-price-eve",
+    "url": "https://novanta.com/robotics-automation/product/everest/",
+    "seen": "stored copy",
+    "quote": "EtherCAT / CANopen",
+    "accessed": "2026-12-21"
+   },
+   "firmware": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "hw_disable": {
+    "value": "Yes. Pins 33 (STO1) and 34 (STO2). Either low removes the power stage",
+    "label": "documented by vendor",
+    "source": "nov-evs-pin",
+    "url": "https://drives.novantamotion.com/evs-net/pinout",
+    "seen": "stored copy",
+    "quote": "Safe Torque Off input 1 (non-isolated)",
+    "accessed": "2026-12-21"
+   },
+   "timeout": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "logging": {
+    "value": "unknown",
+    "label": "unknown"
+   }
+  },
+  "certificate": {
+   "number": "01/205/5974.00/24",
+   "valid_until": "2029-09-26",
+   "url": "https://distext.ingeniamc.com/products/EVS-XCR-E/certifications/Everest%20S%20Series%20-%20EC-Type%20Examination%20Certificate.pdf",
+   "source": "nov-cert-evs",
+   "quote": "EVEREST S Series",
+   "revision_list": "https://distext.ingeniamc.com/products/EVS-NET-E/certifications/Revision%20List%20(EVS-XCR%20and%20EVS-NET).pdf",
+   "revision_source": "nov-rev-evs",
+   "revision_quote": "EVS-NET Everest S NET Safe Torque OFF B"
+  }
+ },
+ {
+  "group": "drive with hardware torque-off",
+  "name": "Novanta Capitan NET",
+  "note": "Certified, SIL 3 / PL e, according to its manual. We have not opened the certificate. CORE version (SPI only) USD 427.53",
+  "cells": {
+   "price1": {
+    "value": "USD 577.10 each, 1-9",
+    "label": "documented by vendor",
+    "source": "nov-price-cap",
+    "url": "https://novanta.com/robotics-automation/product/capitan/",
+    "seen": "stored copy",
+    "quote": "$577.10",
+    "accessed": "2026-12-21"
+   },
+   "price_volume": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "voltage": {
+    "value": "5-60 V DC",
+    "label": "documented by vendor",
+    "source": "nov-cap-desc",
+    "url": "https://drives.novantamotion.com/cap-net/product-description",
+    "seen": "stored copy",
+    "quote": "60 VDC (continuous)",
+    "accessed": "2026-12-21"
+   },
+   "current": {
+    "value": "10 A continuous at 48 V, 50 kHz, case below 85 C. 20 A for 1 s, case below 60 C. Crest, so 7.1 and 14.1 A rms",
+    "label": "documented by vendor",
+    "source": "nov-cap-desc",
+    "url": "https://drives.novantamotion.com/cap-net/product-description",
+    "seen": "stored copy",
+    "quote": "In order to get 20 A, case temperature should be kept below 60 ºC.",
+    "accessed": "2026-12-21"
+   },
+   "sense": {
+    "value": "3 phase shunts, 16-bit, +/-2 % of full scale, 1.007 mA per count",
+    "label": "documented by vendor",
+    "source": "nov-cap-desc",
+    "url": "https://drives.novantamotion.com/cap-net/product-description",
+    "seen": "stored copy",
+    "quote": "1.007 mA/count",
+    "accessed": "2026-12-21"
+   },
+   "rates": {
+    "value": "Current loop to 50 kHz, servo loops 25 kHz, PWM 20-200 kHz",
+    "label": "documented by vendor",
+    "source": "nov-cap-desc",
+    "url": "https://drives.novantamotion.com/cap-net/product-description",
+    "seen": "stored copy",
+    "quote": "20 kHz ~ 200 kHz PWM frequency",
+    "accessed": "2026-12-21"
+   },
+   "latency": {
+    "value": "STO reaction under 5.1 ms",
+    "label": "documented by vendor",
+    "source": "nov-cap-sto",
+    "url": "https://drives.novantamotion.com/cap-net/safe-torque-off-sto",
+    "seen": "stored copy",
+    "quote": "t < 5.1 ms",
+    "accessed": "2026-12-21"
+   },
+   "encoders": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "bus": {
+    "value": "EtherCAT or CANopen",
+    "label": "documented by vendor",
+    "source": "nov-cap-desc",
+    "url": "https://drives.novantamotion.com/cap-net/product-description",
+    "seen": "stored copy",
+    "quote": "EtherCAT",
+    "accessed": "2026-12-21"
+   },
+   "firmware": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "hw_disable": {
+    "value": "Yes. Pins 33 (STO1) and 34 (STO2)",
+    "label": "documented by vendor",
+    "source": "nov-cap-pin",
+    "url": "https://drives.novantamotion.com/cap-net/pinout",
+    "seen": "stored copy",
+    "quote": "Safe Torque Off input 1 (non-isolated)",
+    "accessed": "2026-12-21"
+   },
+   "timeout": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "logging": {
+    "value": "unknown",
+    "label": "unknown"
+   }
+  }
+ },
+ {
+  "group": "drive with hardware torque-off",
+  "name": "Novanta Denali NET",
+  "note": "Certified, SIL 3 / PL e, hardware version E only. The safety page still says pending",
+  "cells": {
+   "price1": {
+    "value": "USD 479.33 each, 1-9",
+    "label": "documented by vendor",
+    "source": "nov-price-den",
+    "url": "https://novanta.com/robotics-automation/product/denali/",
+    "seen": "stored copy",
+    "quote": "$479.33",
+    "accessed": "2026-12-21"
+   },
+   "price_volume": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "voltage": {
+    "value": "5-60 V DC",
+    "label": "documented by vendor",
+    "source": "nov-den-desc",
+    "url": "https://drives.novantamotion.com/den-net/product-description",
+    "seen": "stored copy",
+    "quote": "60 VDC",
+    "accessed": "2026-12-21"
+   },
+   "current": {
+    "value": "5 A continuous at 48 V. 10 A for 1 s. Crest",
+    "label": "documented by vendor",
+    "source": "nov-den-desc",
+    "url": "https://drives.novantamotion.com/den-net/product-description",
+    "seen": "stored copy",
+    "quote": "10 A @ 1 sec",
+    "accessed": "2026-12-21"
+   },
+   "sense": {
+    "value": "3 phase shunts, 16-bit, +/-2 % of full scale, 0.505 mA per count",
+    "label": "documented by vendor",
+    "source": "nov-den-desc",
+    "url": "https://drives.novantamotion.com/den-net/product-description",
+    "seen": "stored copy",
+    "quote": "0.505 mA/counts",
+    "accessed": "2026-12-21"
+   },
+   "rates": {
+    "value": "Current loop to 50 kHz, servo loops 25 kHz, PWM 20-200 kHz",
+    "label": "documented by vendor",
+    "source": "nov-den-desc",
+    "url": "https://drives.novantamotion.com/den-net/product-description",
+    "seen": "stored copy",
+    "quote": "Up to 50 kHz current loop, 25 kHz servo loops",
+    "accessed": "2026-12-21"
+   },
+   "latency": {
+    "value": "STO reaction 9.5 ms or less",
+    "label": "documented by vendor",
+    "source": "nov-den-sto",
+    "url": "https://drives.novantamotion.com/den-net/safe-torque-off-sto",
+    "seen": "stored copy",
+    "quote": "tSF ≤ 9.5 ms",
+    "accessed": "2026-12-21"
+   },
+   "encoders": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "bus": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "firmware": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "hw_disable": {
+    "value": "Yes. Inputs STOA and STOB",
+    "label": "documented by vendor",
+    "source": "nov-den-pin",
+    "url": "https://drives.novantamotion.com/den-net/pinout",
+    "seen": "stored copy",
+    "quote": "Safe Torque Off input A (non-isolated)",
+    "accessed": "2026-12-21"
+   },
+   "timeout": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "logging": {
+    "value": "unknown",
+    "label": "unknown"
+   }
+  },
+  "certificate": {
+   "number": "01/205/5976.00/24",
+   "valid_until": "2029-09-26",
+   "url": "https://distext.ingeniamc.com/products/DEN-XCR-E/certifications/Denali%20Series%20-%20EC-Type%20Examination%20Certificate.pdf",
+   "source": "nov-cert-den",
+   "quote": "Denali Series",
+   "revision_list": "https://distext.ingeniamc.com/products/DEN-NET-E/certifications/Revision%20List%20(DEN-XCR%20and%20DEN-NET).pdf",
+   "revision_source": "nov-rev-den",
+   "revision_quote": "DEN-NET-XX Denali NET Safe Torque OFF E"
+  }
+ },
+ {
+  "group": "drive with hardware torque-off",
+  "name": "Synapticon SOMANET Circulo 7 / 9",
+  "note": "Ring drive built around the joint. Price needs a quote on the live page",
+  "cells": {
+   "price1": {
+    "value": "About EUR 485 to 758 depending on options. Live page shows only a quote button",
+    "label": "documented, search index only",
+    "source": "syncat",
+    "url": "https://catalog.synapticon.com/shop/somanet-circulo-7-2734",
+    "seen": "index",
+    "accessed": "2026-12-21"
+   },
+   "price_volume": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "voltage": {
+    "value": "48 V class, up to 60 V",
+    "label": "documented by vendor",
+    "source": "syn-circ",
+    "url": "https://www.synapticon.com/en/products/somanet-circulo",
+    "seen": "stored copy",
+    "quote": "up to 60 V and 60 A_rms",
+    "accessed": "2026-12-21"
+   },
+   "current": {
+    "value": "Circulo 7: 8 A rms continuous, 24 A rms peak. Circulo 9: 20 and 60 A rms, so 84.9 A crest peak. Peak time not captured",
+    "label": "documented by vendor",
+    "source": "synsafe",
+    "url": "https://doc.synapticon.com/circulo/technical_specs/circulo_safety_specs.html",
+    "seen": "page",
+    "accessed": "2026-12-21"
+   },
+   "sense": {
+    "value": "Safe current measurement tolerance +/-5 %",
+    "label": "documented, search index only",
+    "source": "synmot",
+    "url": "https://doc.synapticon.com/circulo/technical_specs/circulo_safety_specs.html",
+    "seen": "index",
+    "accessed": "2026-12-21"
+   },
+   "rates": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "latency": {
+    "value": "STO reaction 10 ms",
+    "label": "documented by vendor",
+    "source": "synsafe",
+    "url": "https://doc.synapticon.com/circulo/technical_specs/circulo_safety_specs.html",
+    "seen": "page",
+    "accessed": "2026-12-21"
+   },
+   "encoders": {
+    "value": "Up to two built-in absolute encoders, plus BiSS-C / SSI inputs",
+    "label": "documented by vendor",
+    "source": "syn-circ",
+    "url": "https://www.synapticon.com/en/products/somanet-circulo",
+    "seen": "stored copy",
+    "quote": "up to two integrated absolute en",
+    "accessed": "2026-12-21"
+   },
+   "bus": {
+    "value": "EtherCAT CiA 402, up to 4 kHz",
+    "label": "documented by vendor",
+    "source": "syn-circ",
+    "url": "https://www.synapticon.com/en/products/somanet-circulo",
+    "seen": "stored copy",
+    "quote": "up to 4 kHz",
+    "accessed": "2026-12-21"
+   },
+   "firmware": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "hw_disable": {
+    "value": "Yes. Safe torque-off and safe brake control inputs, SIL 3 / PL e",
+    "label": "documented by vendor",
+    "source": "synsafe",
+    "url": "https://doc.synapticon.com/circulo/technical_specs/circulo_safety_specs.html",
+    "seen": "page",
+    "accessed": "2026-12-21"
+   },
+   "timeout": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "logging": {
+    "value": "unknown",
+    "label": "unknown"
+   }
+  }
+ },
+ {
+  "group": "drive with hardware torque-off",
+  "name": "Nanotec N6-2-2-1-S",
+  "note": "Cheapest drive with hardware STO and a public price in this survey, and the slowest published reaction",
+  "cells": {
+   "price1": {
+    "value": "EUR 316.00",
+    "label": "documented by vendor",
+    "source": "nt-n6can",
+    "url": "https://www.nanotec.com/eu/en/products/13594-n6-2-2-1-s-motor-controller-drive-with-sto-for-canopen",
+    "seen": "stored copy",
+    "quote": "\"price\":\"316.00\"",
+    "accessed": "2026-12-21"
+   },
+   "price_volume": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "voltage": {
+    "value": "12-57.6 V DC",
+    "label": "documented by vendor",
+    "source": "nt-n6can",
+    "url": "https://www.nanotec.com/eu/en/products/13594-n6-2-2-1-s-motor-controller-drive-with-sto-for-canopen",
+    "seen": "stored copy",
+    "quote": "57.6 VDC",
+    "accessed": "2026-12-21"
+   },
+   "current": {
+    "value": "6 A rms rated, 18 A rms peak (8.5 and 25.5 A crest). Peak time not captured",
+    "label": "documented by vendor",
+    "source": "nt-n6can",
+    "url": "https://www.nanotec.com/eu/en/products/13594-n6-2-2-1-s-motor-controller-drive-with-sto-for-canopen",
+    "seen": "stored copy",
+    "quote": "18 A",
+    "accessed": "2026-12-21"
+   },
+   "sense": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "rates": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "latency": {
+    "value": "STO takes up to 50 ms to act and 100 ms to release",
+    "label": "documented by vendor",
+    "source": "nt-sto",
+    "url": "https://www.nanotec.com/fileadmin/files/Handbuecher/Motorsteuerungen/n6/safe-torque-off/N6_Functional_Description_STO_V1.0.7.pdf",
+    "seen": "stored copy",
+    "quote": "max. 50 ms for tSTO_ON",
+    "accessed": "2026-12-21"
+   },
+   "encoders": {
+    "value": "Hall, quadrature, SSI",
+    "label": "documented by vendor",
+    "source": "nt-n6can",
+    "url": "https://www.nanotec.com/eu/en/products/13594-n6-2-2-1-s-motor-controller-drive-with-sto-for-canopen",
+    "seen": "stored copy",
+    "quote": "Hall, QEI, SSI",
+    "accessed": "2026-12-21"
+   },
+   "bus": {
+    "value": "CANopen. Modbus versions sold separately",
+    "label": "documented by vendor",
+    "source": "nt-n6can",
+    "url": "https://www.nanotec.com/eu/en/products/13594-n6-2-2-1-s-motor-controller-drive-with-sto-for-canopen",
+    "seen": "stored copy",
+    "quote": "CANopen",
+    "accessed": "2026-12-21"
+   },
+   "firmware": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "hw_disable": {
+    "value": "Yes. Connector X3 pins 1 (STOA_IN) and 5 (STOB_IN), 15-30 V high. SIL 3 / PL e",
+    "label": "documented by vendor",
+    "source": "nt-sto",
+    "url": "https://www.nanotec.com/fileadmin/files/Handbuecher/Motorsteuerungen/n6/safe-torque-off/N6_Functional_Description_STO_V1.0.7.pdf",
+    "seen": "stored copy",
+    "quote": "STO channel B, gate driver switch",
+    "accessed": "2026-12-21"
+   },
+   "timeout": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "logging": {
+    "value": "unknown",
+    "label": "unknown"
+   }
+  }
+ },
+ {
+  "group": "drive with hardware torque-off",
+  "name": "maxon EPOS4 Module 60/20 STO (894249)",
+  "note": "The plain 60/20 (833716) has no STO. maxon pages disagree about some 60/20 part numbers",
+  "cells": {
+   "price1": {
+    "value": "EUR 453.78 (1-4)",
+    "label": "documented, search index only",
+    "source": "mx6020",
+    "url": "https://www.maxongroup.com/maxon/view/product/control/Positionierung/EPOS-4/894249",
+    "seen": "index",
+    "accessed": "2026-12-21"
+   },
+   "price_volume": {
+    "value": "EUR 424.72 (5-19), 392.83 (20-49)",
+    "label": "documented, search index only",
+    "source": "mx6020",
+    "url": "https://www.maxongroup.com/maxon/view/product/control/Positionierung/EPOS-4/894249",
+    "seen": "index",
+    "accessed": "2026-12-21"
+   },
+   "voltage": {
+    "value": "10-60 V nominal, 9-72 V limits",
+    "label": "documented by vendor",
+    "source": "mx-features",
+    "url": "https://www.maxongroup.com/medias/sys_master/root/9567255691294/EPOS4-Feature-Chart-En.pdf",
+    "seen": "stored copy",
+    "quote": "9 VDC / 72 VDC",
+    "accessed": "2026-12-21"
+   },
+   "current": {
+    "value": "20 A continuous, 40 A for under 15 s. Rms or crest not stated in the chart",
+    "label": "documented by vendor",
+    "source": "mx-features",
+    "url": "https://www.maxongroup.com/medias/sys_master/root/9567255691294/EPOS4-Feature-Chart-En.pdf",
+    "seen": "stored copy",
+    "quote": "20 A / 40 A (<15 s)",
+    "accessed": "2026-12-21"
+   },
+   "sense": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "rates": {
+    "value": "PWM 50 kHz, current loop 25 kHz, speed and position 2.5 kHz",
+    "label": "documented by vendor",
+    "source": "mx-features",
+    "url": "https://www.maxongroup.com/medias/sys_master/root/9567255691294/EPOS4-Feature-Chart-En.pdf",
+    "seen": "stored copy",
+    "quote": "Sampling rate PI current controller",
+    "accessed": "2026-12-21"
+   },
+   "latency": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "encoders": {
+    "value": "Two sensors, dual loop, SSI",
+    "label": "documented by vendor",
+    "source": "mx-features",
+    "url": "https://www.maxongroup.com/medias/sys_master/root/9567255691294/EPOS4-Feature-Chart-En.pdf",
+    "seen": "stored copy",
+    "quote": "SSI absolute encoder (configurable)",
+    "accessed": "2026-12-21"
+   },
+   "bus": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "firmware": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "hw_disable": {
+    "value": "Yes, listed as certified",
+    "label": "documented by vendor",
+    "source": "mx-features",
+    "url": "https://www.maxongroup.com/medias/sys_master/root/9567255691294/EPOS4-Feature-Chart-En.pdf",
+    "seen": "stored copy",
+    "quote": "(certified)",
+    "accessed": "2026-12-21"
+   },
+   "timeout": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "logging": {
+    "value": "unknown",
+    "label": "unknown"
+   }
+  }
+ },
+ {
+  "group": "drive with hardware torque-off",
+  "name": "maxon EPOS4 Module 50/15 (504383)",
+  "note": "Micro 24/1.5 and 24/5 versions have no STO",
+  "cells": {
+   "price1": {
+    "value": "EUR 476.41 (1-4)",
+    "label": "documented by vendor",
+    "source": "mx5015",
+    "url": "https://www.maxongroup.com/maxon/view/product/504383",
+    "seen": "page",
+    "accessed": "2026-12-21"
+   },
+   "price_volume": {
+    "value": "EUR 419.36 (5-19), 360.41 (20-49)",
+    "label": "documented by vendor",
+    "source": "mx5015",
+    "url": "https://www.maxongroup.com/maxon/view/product/504383",
+    "seen": "page",
+    "accessed": "2026-12-21"
+   },
+   "voltage": {
+    "value": "10-50 V nominal, 8-56 V limits",
+    "label": "documented by vendor",
+    "source": "mx-features",
+    "url": "https://www.maxongroup.com/medias/sys_master/root/9567255691294/EPOS4-Feature-Chart-En.pdf",
+    "seen": "stored copy",
+    "quote": "8 VDC / 56 VDC",
+    "accessed": "2026-12-21"
+   },
+   "current": {
+    "value": "15 A continuous, 30 A for under 60 s. Rms or crest not stated",
+    "label": "documented by vendor",
+    "source": "mx-features",
+    "url": "https://www.maxongroup.com/medias/sys_master/root/9567255691294/EPOS4-Feature-Chart-En.pdf",
+    "seen": "stored copy",
+    "quote": "15 A / 30 A (<60 s)",
+    "accessed": "2026-12-21"
+   },
+   "sense": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "rates": {
+    "value": "PWM 50 kHz, current loop 25 kHz, speed and position 2.5 kHz",
+    "label": "documented by vendor",
+    "source": "mx-features",
+    "url": "https://www.maxongroup.com/medias/sys_master/root/9567255691294/EPOS4-Feature-Chart-En.pdf",
+    "seen": "stored copy",
+    "quote": "Pulse width modulation frequency",
+    "accessed": "2026-12-21"
+   },
+   "latency": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "encoders": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "bus": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "firmware": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "hw_disable": {
+    "value": "Two isolated inputs, 4.5-30 V. Marked not certified",
+    "label": "documented by vendor",
+    "source": "mx-features",
+    "url": "https://www.maxongroup.com/medias/sys_master/root/9567255691294/EPOS4-Feature-Chart-En.pdf",
+    "seen": "stored copy",
+    "quote": "(not certified)",
+    "accessed": "2026-12-21"
+   },
+   "timeout": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "logging": {
+    "value": "unknown",
+    "label": "unknown"
+   }
+  }
+ },
+ {
+  "group": "drive with hardware torque-off",
+  "name": "Technosoft iPOS4808 BX-CAT-STO",
+  "note": "Price by quote",
+  "cells": {
+   "price1": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "price_volume": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "voltage": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "current": {
+    "value": "8 A continuous (5.67 A rms), 20 A for 2.5 s. Crest",
+    "label": "documented by vendor",
+    "source": "tech-4808sto",
+    "url": "https://technosoftmotion.com/wp-content/uploads/P091.027.iPOS4808.BX_.CAT_.STO_.UM_.0226.pdf",
+    "seen": "stored copy",
+    "quote": "for PMSM motors with FOC sinusoidal control (sinusoidal effective value)",
+    "accessed": "2026-12-21"
+   },
+   "sense": {
+    "value": "+/-4 % typical, +/-8 % maximum of full scale",
+    "label": "documented by vendor",
+    "source": "tech-4808sto",
+    "url": "https://technosoftmotion.com/wp-content/uploads/P091.027.iPOS4808.BX_.CAT_.STO_.UM_.0226.pdf",
+    "seen": "stored copy",
+    "quote": "Current measurement accuracy (FS = Full Scale)",
+    "accessed": "2026-12-21"
+   },
+   "rates": {
+    "value": "PWM to 100 kHz. At 48 V and 100 kHz: absolute minimum motor inductance 8 uH phase to phase, 60 uH recommended",
+    "label": "documented by vendor",
+    "source": "tech-4808sto",
+    "url": "https://technosoftmotion.com/wp-content/uploads/P091.027.iPOS4808.BX_.CAT_.STO_.UM_.0226.pdf",
+    "seen": "stored copy",
+    "quote": "PWM switching frequency up to 100kHz",
+    "accessed": "2026-12-21"
+   },
+   "latency": {
+    "value": "Fault reaction 30 ms",
+    "label": "documented by vendor",
+    "source": "tech-4808sto",
+    "url": "https://technosoftmotion.com/wp-content/uploads/P091.027.iPOS4808.BX_.CAT_.STO_.UM_.0226.pdf",
+    "seen": "stored copy",
+    "quote": "Fault reaction time",
+    "accessed": "2026-12-21"
+   },
+   "encoders": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "bus": {
+    "value": "EtherCAT",
+    "label": "documented by vendor",
+    "source": "tech-4808sto",
+    "url": "https://technosoftmotion.com/wp-content/uploads/P091.027.iPOS4808.BX_.CAT_.STO_.UM_.0226.pdf",
+    "seen": "stored copy",
+    "quote": "iPOS4808 BX-CAT",
+    "accessed": "2026-12-21"
+   },
+   "firmware": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "hw_disable": {
+    "value": "Yes. STO1+/- and STO2+/-, 18-36 V high. SIL 3 / PL e",
+    "label": "documented by vendor",
+    "source": "tech-4808sto",
+    "url": "https://technosoftmotion.com/wp-content/uploads/P091.027.iPOS4808.BX_.CAT_.STO_.UM_.0226.pdf",
+    "seen": "stored copy",
+    "quote": "Safe Torque OFF (STO1+; STO1-; STO2+; STO2-)",
+    "accessed": "2026-12-21"
+   },
+   "timeout": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "logging": {
+    "value": "Real-time data can be stored in on-board memory",
+    "label": "documented by vendor",
+    "source": "tech-4808sto",
+    "url": "https://technosoftmotion.com/wp-content/uploads/P091.027.iPOS4808.BX_.CAT_.STO_.UM_.0226.pdf",
+    "seen": "stored copy",
+    "quote": "to save real-time data acquisitions",
+    "accessed": "2026-12-21"
+   }
+  }
+ },
+ {
+  "group": "drive with hardware torque-off",
+  "name": "Technosoft iPOS4850 BX-CAT-STO",
+  "note": "Price by quote",
+  "cells": {
+   "price1": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "price_volume": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "voltage": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "current": {
+    "value": "45 A rms continuous (64 A crest) on a heatsink held below 75 C. 64 A rms (90 A crest) for up to 13 s",
+    "label": "documented by vendor",
+    "source": "tech-4850",
+    "url": "https://technosoftmotion.com/wp-content/uploads/P091.029.iPOS4850-BX.CAT_.UM_.0726.pdf",
+    "seen": "stored copy",
+    "quote": "Nominal: 45 / 35.4ARMS (64 / 50A sinusoidal amplitude)",
+    "accessed": "2026-12-21"
+   },
+   "sense": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "rates": {
+    "value": "PWM to 100 kHz",
+    "label": "documented by vendor",
+    "source": "tech-4850",
+    "url": "https://technosoftmotion.com/wp-content/uploads/P091.029.iPOS4850-BX.CAT_.UM_.0726.pdf",
+    "seen": "stored copy",
+    "quote": "PWM switching frequency up to 100kHz",
+    "accessed": "2026-12-21"
+   },
+   "latency": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "encoders": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "bus": {
+    "value": "EtherCAT",
+    "label": "documented by vendor",
+    "source": "tech-4850",
+    "url": "https://technosoftmotion.com/wp-content/uploads/P091.029.iPOS4850-BX.CAT_.UM_.0726.pdf",
+    "seen": "stored copy",
+    "quote": "iPOS4850 BX-CAT-STO",
+    "accessed": "2026-12-21"
+   },
+   "firmware": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "hw_disable": {
+    "value": "STO version sold. STO1+/- and STO2+/-",
+    "label": "documented by vendor",
+    "source": "tech-4850",
+    "url": "https://technosoftmotion.com/wp-content/uploads/P091.029.iPOS4850-BX.CAT_.UM_.0726.pdf",
+    "seen": "stored copy",
+    "quote": "Safe Torque OFF (STO1+; STO1-; STO2+; STO2-) for “–STO” executions",
+    "accessed": "2026-12-21"
+   },
+   "timeout": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "logging": {
+    "value": "unknown",
+    "label": "unknown"
+   }
+  }
+ },
+ {
+  "group": "drive with hardware torque-off",
+  "name": "AMC FlexPro FE060-25-EM",
+  "note": "Price not public",
+  "cells": {
+   "price1": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "price_volume": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "voltage": {
+    "value": "10-55 V DC",
+    "label": "documented by vendor",
+    "source": "amc-fe06025",
+    "url": "https://servo.a-m-c.com/hubfs/Datasheets/Servo-Drives/FlexPro/AMC_Datasheet_FE060-25-EM.pdf",
+    "seen": "stored copy",
+    "quote": "10 – 55",
+    "accessed": "2026-12-21"
+   },
+   "current": {
+    "value": "25 A continuous, 50 A (35.3 A rms) for 2 s",
+    "label": "documented by vendor",
+    "source": "amc-fe06025",
+    "url": "https://servo.a-m-c.com/hubfs/Datasheets/Servo-Drives/FlexPro/AMC_Datasheet_FE060-25-EM.pdf",
+    "seen": "stored copy",
+    "quote": "50 (35.3)",
+    "accessed": "2026-12-21"
+   },
+   "sense": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "rates": {
+    "value": "20 kHz PWM, 50 us current loop, 100 us speed and position",
+    "label": "documented by vendor",
+    "source": "amc-fe06025",
+    "url": "https://servo.a-m-c.com/hubfs/Datasheets/Servo-Drives/FlexPro/AMC_Datasheet_FE060-25-EM.pdf",
+    "seen": "stored copy",
+    "quote": "Current Loop Sample Time",
+    "accessed": "2026-12-21"
+   },
+   "latency": {
+    "value": "Motor inductance at least 150 uH line to line at 48 V, 75 uH at 24 V",
+    "label": "documented by vendor",
+    "source": "amc-fe06025",
+    "url": "https://servo.a-m-c.com/hubfs/Datasheets/Servo-Drives/FlexPro/AMC_Datasheet_FE060-25-EM.pdf",
+    "seen": "stored copy",
+    "quote": "150 (@ 48VDC supply)",
+    "accessed": "2026-12-21"
+   },
+   "encoders": {
+    "value": "BiSS-C or EnDat 2.2 plus a second incremental",
+    "label": "documented by vendor",
+    "source": "amc-fe06025",
+    "url": "https://servo.a-m-c.com/hubfs/Datasheets/Servo-Drives/FlexPro/AMC_Datasheet_FE060-25-EM.pdf",
+    "seen": "stored copy",
+    "quote": "Auxiliary Incremental Encoder",
+    "accessed": "2026-12-21"
+   },
+   "bus": {
+    "value": "EtherCAT",
+    "label": "documented by vendor",
+    "source": "amc-fe06025",
+    "url": "https://servo.a-m-c.com/hubfs/Datasheets/Servo-Drives/FlexPro/AMC_Datasheet_FE060-25-EM.pdf",
+    "seen": "stored copy",
+    "quote": "EtherCAT",
+    "accessed": "2026-12-21"
+   },
+   "firmware": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "hw_disable": {
+    "value": "Yes. Terminals T1 (STO-1), T2 (return), T3 (STO-2), 5 V. PL e / SIL 3",
+    "label": "documented by vendor",
+    "source": "amc-fe06025",
+    "url": "https://servo.a-m-c.com/hubfs/Datasheets/Servo-Drives/FlexPro/AMC_Datasheet_FE060-25-EM.pdf",
+    "seen": "stored copy",
+    "quote": "STO-1 INPUT",
+    "accessed": "2026-12-21"
+   },
+   "timeout": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "logging": {
+    "value": "unknown",
+    "label": "unknown"
+   }
+  }
+ },
+ {
+  "group": "drive with hardware torque-off",
+  "name": "Copley Nano NES-090-70",
+  "note": "Price not public. Rating needs soldering to a mounting board",
+  "cells": {
+   "price1": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "price_volume": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "voltage": {
+    "value": "9-90 V DC",
+    "label": "documented by vendor",
+    "source": "cop-nes-ds",
+    "url": "https://copleycontrols.com/assets/c70ba6fd-b322-4b41-9404-a5deaad3d68d",
+    "seen": "stored copy",
+    "quote": "+9 to +90",
+    "accessed": "2026-12-21"
+   },
+   "current": {
+    "value": "35 A DC continuous (24.8 A rms), 70 A DC (49.5 A rms) for 1 s",
+    "label": "documented by vendor",
+    "source": "cop-nes-ds",
+    "url": "https://copleycontrols.com/assets/c70ba6fd-b322-4b41-9404-a5deaad3d68d",
+    "seen": "stored copy",
+    "quote": "*70 (49.5)",
+    "accessed": "2026-12-21"
+   },
+   "sense": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "rates": {
+    "value": "16 kHz PWM and current loop, 4 kHz speed and position",
+    "label": "documented by vendor",
+    "source": "cop-nes-ds",
+    "url": "https://copleycontrols.com/assets/c70ba6fd-b322-4b41-9404-a5deaad3d68d",
+    "seen": "stored copy",
+    "quote": "16 kHz (62.5 µs)",
+    "accessed": "2026-12-21"
+   },
+   "latency": {
+    "value": "Current loop bandwidth 2.5 kHz typical",
+    "label": "documented by vendor",
+    "source": "cop-nes-ds",
+    "url": "https://copleycontrols.com/assets/c70ba6fd-b322-4b41-9404-a5deaad3d68d",
+    "seen": "stored copy",
+    "quote": "2.5 kHz typical",
+    "accessed": "2026-12-21"
+   },
+   "encoders": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "bus": {
+    "value": "EtherCAT",
+    "label": "documented by vendor",
+    "source": "cop-nano",
+    "url": "https://copleycontrols.com/products/servo-drives/module-drives/nano-nes-nps",
+    "seen": "stored copy",
+    "quote": "EtherCAT",
+    "accessed": "2026-12-21"
+   },
+   "firmware": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "hw_disable": {
+    "value": "Yes. Connector J2. Either input at 0.8 V or less stops PWM. Cannot be overridden by firmware",
+    "label": "documented by vendor",
+    "source": "cop-nes-ds",
+    "url": "https://copleycontrols.com/assets/c70ba6fd-b322-4b41-9404-a5deaad3d68d",
+    "seen": "stored copy",
+    "quote": "STO Active. Drive cannot be enabled to produce torque",
+    "accessed": "2026-12-21"
+   },
+   "timeout": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "logging": {
+    "value": "unknown",
+    "label": "unknown"
+   }
+  }
+ },
+ {
+  "group": "drive with hardware torque-off",
+  "name": "Elmo Gold / Platinum Twitter",
+  "note": "Price not public",
+  "cells": {
+   "price1": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "price_volume": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "voltage": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "current": {
+    "value": "Gold 25/100: 17.7 A rms continuous, peak twice that",
+    "label": "documented by vendor",
+    "source": "elmo-gtwi",
+    "url": "https://www.elmomc.com/product/gold-twitter/",
+    "seen": "stored copy",
+    "quote": "17.7",
+    "accessed": "2026-12-21"
+   },
+   "sense": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "rates": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "latency": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "encoders": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "bus": {
+    "value": "EtherCAT, CANopen",
+    "label": "documented by vendor",
+    "source": "elmo-gtwi",
+    "url": "https://www.elmomc.com/product/gold-twitter/",
+    "seen": "stored copy",
+    "quote": "EtherCAT",
+    "accessed": "2026-12-21"
+   },
+   "firmware": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "hw_disable": {
+    "value": "Yes. Platinum option with hardware-only STO, SIL 3 / PL e / Cat 3. Pin not checked",
+    "label": "documented by vendor",
+    "source": "elmo-ptwi",
+    "url": "https://www.elmomc.com/product/platinum-twitter/",
+    "seen": "stored copy",
+    "quote": "Hardware STO only (SIL3,Ple,CAT3)",
+    "accessed": "2026-12-21"
+   },
+   "timeout": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "logging": {
+    "value": "unknown",
+    "label": "unknown"
+   }
+  }
+ },
+ {
+  "group": "drive without a documented hardware torque-off",
+  "name": "mjbots moteus-r4.11",
+  "note": "c1, n1 and x1 are in COMMERCIAL.md",
+  "cells": {
+   "price1": {
+    "value": "USD 94",
+    "label": "documented, search index only",
+    "source": "mjr4",
+    "url": "https://mjbots.com/products/moteus-r4-11",
+    "seen": "index",
+    "accessed": "2026-12-21"
+   },
+   "price_volume": {
+    "value": "USD 86 (10-99), 78 (100+)",
+    "label": "documented, search index only",
+    "source": "mjr4",
+    "url": "https://mjbots.com/products/moteus-r4-11",
+    "seen": "index",
+    "accessed": "2026-12-21"
+   },
+   "voltage": {
+    "value": "10-44 V",
+    "label": "documented by vendor",
+    "source": "mj-hw",
+    "url": "https://mjbots.github.io/moteus/reference/hardware/",
+    "seen": "stored copy",
+    "quote": "44V (<= 10S)",
+    "accessed": "2026-12-21"
+   },
+   "current": {
+    "value": "100 A peak output. 12 A continuous bare, 32 A with thermal management (index only). Peak time not stated",
+    "label": "documented by vendor",
+    "source": "mj-hw",
+    "url": "https://mjbots.github.io/moteus/reference/hardware/",
+    "seen": "stored copy",
+    "quote": "100A",
+    "accessed": "2026-12-21"
+   },
+   "sense": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "rates": {
+    "value": "30 kHz PWM default. 900 W to 30 V, falling to 400 W at 38 V",
+    "label": "documented by vendor",
+    "source": "mj-hw",
+    "url": "https://mjbots.github.io/moteus/reference/hardware/",
+    "seen": "stored copy",
+    "quote": "<= 30V 900W",
+    "accessed": "2026-12-21"
+   },
+   "latency": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "encoders": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "bus": {
+    "value": "CAN FD 1/5 Mbit/s, over 1 kHz possible",
+    "label": "documented by vendor",
+    "source": "mj-can",
+    "url": "https://mjbots.github.io/moteus/protocol/can/",
+    "seen": "stored copy",
+    "quote": "possible to operate at over 1kHz",
+    "accessed": "2026-12-21"
+   },
+   "firmware": {
+    "value": "Apache 2.0",
+    "label": "documented by vendor",
+    "source": "lic-moteus",
+    "url": "https://raw.githubusercontent.com/mjbots/moteus/main/LICENSE",
+    "seen": "stored copy",
+    "quote": "Apache License",
+    "accessed": "2026-12-21"
+   },
+   "hw_disable": {
+    "value": "Reset line on pin 2 of the debug connector. Holding it low should turn all six transistors off in about 18 us (estimate, untested, not certified). No STO or enable pin",
+    "label": "read from the maker's design file, times are our estimate",
+    "source": "trace:moteus r4.11",
+    "url": "https://github.com/mjbots/moteus/blob/dfd74db65ce33b8e8a7bd9c37afc32e2ed7a1fe5/hw/controller/r4.11/controller.sch",
+    "seen": "design file",
+    "accessed": "2026-12-21"
+   },
+   "timeout": {
+    "value": "Yes, servo.default_timeout_s",
+    "label": "documented by vendor",
+    "source": "mj-conf",
+    "url": "https://mjbots.github.io/moteus/reference/configuration/",
+    "seen": "stored copy",
+    "quote": "watchdog timeout",
+    "accessed": "2026-12-21"
+   },
+   "logging": {
+    "value": "unknown",
+    "label": "unknown"
+   }
+  }
+ },
+ {
+  "group": "drive without a documented hardware torque-off",
+  "name": "mjbots moteus-r5",
+  "note": "New November 2026",
+  "cells": {
+   "price1": {
+    "value": "USD 89",
+    "label": "documented, search index only",
+    "source": "mjr5",
+    "url": "https://mjbots.com/products/moteus-r5",
+    "seen": "index",
+    "accessed": "2026-12-21"
+   },
+   "price_volume": {
+    "value": "USD 79 (10-99), 69 (100+)",
+    "label": "documented, search index only",
+    "source": "mjr5",
+    "url": "https://mjbots.com/products/moteus-r5",
+    "seen": "index",
+    "accessed": "2026-12-21"
+   },
+   "voltage": {
+    "value": "10-34 V",
+    "label": "documented by vendor",
+    "source": "mj-hw",
+    "url": "https://mjbots.github.io/moteus/reference/hardware/",
+    "seen": "stored copy",
+    "quote": "34V (<= 8S)",
+    "accessed": "2026-12-21"
+   },
+   "current": {
+    "value": "100 A peak output. 15 A continuous bare, 42 A with thermal management (index only)",
+    "label": "documented by vendor",
+    "source": "mj-hw",
+    "url": "https://mjbots.github.io/moteus/reference/hardware/",
+    "seen": "stored copy",
+    "quote": "100A",
+    "accessed": "2026-12-21"
+   },
+   "sense": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "rates": {
+    "value": "20 kHz PWM default. 600 W to 26 V, falling to 200 W at 32 V",
+    "label": "documented by vendor",
+    "source": "mj-hw",
+    "url": "https://mjbots.github.io/moteus/reference/hardware/",
+    "seen": "stored copy",
+    "quote": "<= 26V 600W",
+    "accessed": "2026-12-21"
+   },
+   "latency": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "encoders": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "bus": {
+    "value": "CAN FD 1/5 Mbit/s",
+    "label": "documented by vendor",
+    "source": "mj-can",
+    "url": "https://mjbots.github.io/moteus/protocol/can/",
+    "seen": "stored copy",
+    "quote": "5Mbit data bitrate",
+    "accessed": "2026-12-21"
+   },
+   "firmware": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "hw_disable": {
+    "value": "Reset line on pin 2 of the debug connector. Holding it low should turn all six transistors off in about 18 us (estimate, untested, not certified). No STO or enable pin",
+    "label": "read from the maker's design file, times are our estimate",
+    "source": "trace:moteus r5 (repository head)",
+    "url": "https://github.com/mjbots/moteus/blob/dfd74db65ce33b8e8a7bd9c37afc32e2ed7a1fe5/hw/r5/moteus_r5.kicad_pcb",
+    "seen": "design file",
+    "accessed": "2026-12-21"
+   },
+   "timeout": {
+    "value": "Yes, servo.default_timeout_s",
+    "label": "documented by vendor",
+    "source": "mj-conf",
+    "url": "https://mjbots.github.io/moteus/reference/configuration/",
+    "seen": "stored copy",
+    "quote": "watchdog timeout",
+    "accessed": "2026-12-21"
+   },
+   "logging": {
+    "value": "unknown",
+    "label": "unknown"
+   }
+  }
+ },
+ {
+  "group": "drive without a documented hardware torque-off",
+  "name": "Tinymovr R5 / M5",
+  "note": "Shop mostly sold out",
+  "cells": {
+   "price1": {
+    "value": "R5.4 USD 101, M5.2 USD 101",
+    "label": "documented, search index only",
+    "source": "tmshop",
+    "url": "https://tinymovr.com/collections/all",
+    "seen": "index",
+    "accessed": "2026-12-21"
+   },
+   "price_volume": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "voltage": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "current": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "sense": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "rates": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "latency": {
+    "value": "Accepted motors: R5 5 uH to 1 mH, M5 10 uH to 10 mH",
+    "label": "documented by vendor",
+    "source": "tm-guide",
+    "url": "https://tinymovr.readthedocs.io/en/latest/hardware/guide.html",
+    "seen": "stored copy",
+    "quote": "5e-6 to 1e-3",
+    "accessed": "2026-12-21"
+   },
+   "encoders": {
+    "value": "On-board magnetic, plus external SPI sensor. A second sensor needs a compatible geared pair",
+    "label": "documented by vendor",
+    "source": "tm-sens",
+    "url": "https://tinymovr.readthedocs.io/en/latest/sensors/sensors.html",
+    "seen": "stored copy",
+    "quote": "it is not a general substitute for a second",
+    "accessed": "2026-12-21"
+   },
+   "bus": {
+    "value": "CAN",
+    "label": "documented by vendor",
+    "source": "tm-idx",
+    "url": "https://tinymovr.readthedocs.io/en/latest/",
+    "seen": "stored copy",
+    "quote": "CAN",
+    "accessed": "2026-12-21"
+   },
+   "firmware": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "hw_disable": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "timeout": {
+    "value": "Yes, watchdog.timeout",
+    "label": "documented by vendor",
+    "source": "tm-ref",
+    "url": "https://tinymovr.readthedocs.io/en/latest/protocol/reference.html",
+    "seen": "stored copy",
+    "quote": "The watchdog timeout period",
+    "accessed": "2026-12-21"
+   },
+   "logging": {
+    "value": "unknown",
+    "label": "unknown"
+   }
+  }
+ },
+ {
+  "group": "drive without a documented hardware torque-off",
+  "name": "SOLO Pico 16A",
+  "note": "Larger SOLO Uno EUR 209-239, Mega EUR 539",
+  "cells": {
+   "price1": {
+    "value": "EUR 89",
+    "label": "documented by vendor",
+    "source": "solo",
+    "url": "https://www.solomotorcontrollers.com/shop/",
+    "seen": "page",
+    "accessed": "2026-12-21"
+   },
+   "price_volume": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "voltage": {
+    "value": "8-58 V",
+    "label": "documented by vendor",
+    "source": "solopico",
+    "url": "https://www.solomotorcontrollers.com/product/solo-pico-16a/",
+    "seen": "page",
+    "accessed": "2026-12-21"
+   },
+   "current": {
+    "value": "11.5 A rms continuous",
+    "label": "documented by vendor",
+    "source": "solopico",
+    "url": "https://www.solomotorcontrollers.com/product/solo-pico-16a/",
+    "seen": "page",
+    "accessed": "2026-12-21"
+   },
+   "sense": {
+    "value": "8 mA resolution",
+    "label": "documented by vendor",
+    "source": "solopico",
+    "url": "https://www.solomotorcontrollers.com/product/solo-pico-16a/",
+    "seen": "page",
+    "accessed": "2026-12-21"
+   },
+   "rates": {
+    "value": "Current loop every 7 us, PWM 8-80 kHz",
+    "label": "documented by vendor",
+    "source": "solopico",
+    "url": "https://www.solomotorcontrollers.com/product/solo-pico-16a/",
+    "seen": "page",
+    "accessed": "2026-12-21"
+   },
+   "latency": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "encoders": {
+    "value": "One incremental plus Hall",
+    "label": "documented by vendor",
+    "source": "solopico",
+    "url": "https://www.solomotorcontrollers.com/product/solo-pico-16a/",
+    "seen": "page",
+    "accessed": "2026-12-21"
+   },
+   "bus": {
+    "value": "CANopen, not isolated",
+    "label": "documented by vendor",
+    "source": "solopico",
+    "url": "https://www.solomotorcontrollers.com/product/solo-pico-16a/",
+    "seen": "page",
+    "accessed": "2026-12-21"
+   },
+   "firmware": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "hw_disable": {
+    "value": "None mentioned",
+    "label": "documented by vendor",
+    "source": "solopico",
+    "url": "https://www.solomotorcontrollers.com/product/solo-pico-16a/",
+    "seen": "page",
+    "accessed": "2026-12-21"
+   },
+   "timeout": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "logging": {
+    "value": "unknown",
+    "label": "unknown"
+   }
+  }
+ },
+ {
+  "group": "drive without a documented hardware torque-off",
+  "name": "VESC 6/75, VESC 75/300 (TRAMPA)",
+  "note": "MkVI is in COMMERCIAL.md",
+  "cells": {
+   "price1": {
+    "value": "6/75 GBP 210-215, 75/300 GBP 300 before tax",
+    "label": "documented, search index only",
+    "source": "v675",
+    "url": "https://trampaboards.com/vesc-6-75--p-33322.html",
+    "seen": "index",
+    "accessed": "2026-12-21"
+   },
+   "price_volume": {
+    "value": "75/300 GBP 275 at 10",
+    "label": "documented, search index only",
+    "source": "v300",
+    "url": "https://trampaboards.com/the-most-powerful-vesc-yet-a-vesc-with-300a-75v-perfect-for-electric-vehicles-electric-boats-electric-hydrofoils-industrial-applications-p-25831.html",
+    "seen": "index",
+    "accessed": "2026-12-21"
+   },
+   "voltage": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "current": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "sense": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "rates": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "latency": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "encoders": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "bus": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "firmware": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "hw_disable": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "timeout": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "logging": {
+    "value": "unknown",
+    "label": "unknown"
+   }
+  }
+ },
+ {
+  "group": "drive without a documented hardware torque-off",
+  "name": "Holybro Mini FOC ESC (VESC 6 based)",
+  "note": "No CAN port in the listing",
+  "cells": {
+   "price1": {
+    "value": "USD 140.99",
+    "label": "documented, search index only",
+    "source": "holy",
+    "url": "https://holybro.com/products/holybro-mini-foc-esc-based-on-vesc%C2%AE6",
+    "seen": "index",
+    "accessed": "2026-12-21"
+   },
+   "price_volume": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "voltage": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "current": {
+    "value": "20 A continuous, 40 A burst. Convention not stated",
+    "label": "documented, search index only",
+    "source": "holy",
+    "url": "https://holybro.com/products/holybro-mini-foc-esc-based-on-vesc%C2%AE6",
+    "seen": "index",
+    "accessed": "2026-12-21"
+   },
+   "sense": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "rates": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "latency": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "encoders": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "bus": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "firmware": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "hw_disable": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "timeout": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "logging": {
+    "value": "unknown",
+    "label": "unknown"
+   }
+  }
+ },
+ {
+  "group": "drive without a documented hardware torque-off",
+  "name": "Makerbase VESC MINI V6.7 Pro",
+  "note": "",
+  "cells": {
+   "price1": {
+    "value": "USD 92",
+    "label": "documented, search index only",
+    "source": "mks",
+    "url": "https://makerbase3d.com/product/makerbase-vesc-mini-6-7/",
+    "seen": "index",
+    "accessed": "2026-12-21"
+   },
+   "price_volume": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "voltage": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "current": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "sense": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "rates": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "latency": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "encoders": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "bus": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "firmware": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "hw_disable": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "timeout": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "logging": {
+    "value": "unknown",
+    "label": "unknown"
+   }
+  }
+ },
+ {
+  "group": "drive without a documented hardware torque-off",
+  "name": "maxon ESCON2 Micro 60/5 (809631)",
+  "note": "",
+  "cells": {
+   "price1": {
+    "value": "EUR 234.84 (1-4)",
+    "label": "documented by vendor",
+    "source": "mxesc",
+    "url": "https://www.maxongroup.com/maxon/view/product/control/4-Q-Servokontroller/809631",
+    "seen": "page",
+    "accessed": "2026-12-21"
+   },
+   "price_volume": {
+    "value": "EUR 206.73 (5-19), 177.68 (20-49)",
+    "label": "documented by vendor",
+    "source": "mxesc",
+    "url": "https://www.maxongroup.com/maxon/view/product/control/4-Q-Servokontroller/809631",
+    "seen": "page",
+    "accessed": "2026-12-21"
+   },
+   "voltage": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "current": {
+    "value": "5 A continuous, 15 A for 4 s. Convention not stated",
+    "label": "documented by vendor",
+    "source": "mxesc",
+    "url": "https://www.maxongroup.com/maxon/view/product/control/4-Q-Servokontroller/809631",
+    "seen": "page",
+    "accessed": "2026-12-21"
+   },
+   "sense": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "rates": {
+    "value": "50 kHz PWM and current loop, 10 kHz speed and position",
+    "label": "documented by vendor",
+    "source": "mxesc",
+    "url": "https://www.maxongroup.com/maxon/view/product/control/4-Q-Servokontroller/809631",
+    "seen": "page",
+    "accessed": "2026-12-21"
+   },
+   "latency": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "encoders": {
+    "value": "SSI, BiSS-C",
+    "label": "documented by vendor",
+    "source": "mxesc",
+    "url": "https://www.maxongroup.com/maxon/view/product/control/4-Q-Servokontroller/809631",
+    "seen": "page",
+    "accessed": "2026-12-21"
+   },
+   "bus": {
+    "value": "CANopen",
+    "label": "documented by vendor",
+    "source": "mxesc",
+    "url": "https://www.maxongroup.com/maxon/view/product/control/4-Q-Servokontroller/809631",
+    "seen": "page",
+    "accessed": "2026-12-21"
+   },
+   "firmware": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "hw_disable": {
+    "value": "None mentioned",
+    "label": "documented by vendor",
+    "source": "mxesc",
+    "url": "https://www.maxongroup.com/maxon/view/product/control/4-Q-Servokontroller/809631",
+    "seen": "page",
+    "accessed": "2026-12-21"
+   },
+   "timeout": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "logging": {
+    "value": "unknown",
+    "label": "unknown"
+   }
+  }
+ },
+ {
+  "group": "drive without a documented hardware torque-off",
+  "name": "ODrive S1 / Pro ENABLE pin",
+  "note": "Correction in detail to COMMERCIAL.md, which does not discuss this pin",
+  "cells": {
+   "price1": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "price_volume": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "voltage": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "current": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "sense": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "rates": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "latency": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "encoders": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "bus": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "firmware": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "hw_disable": {
+    "value": "Not independent. The maker says it is not an emergency stop and cannot abort calibration",
+    "label": "documented by vendor",
+    "source": "od-enable",
+    "url": "https://docs.odriverobotics.com/v/latest/manual/error-enable.html",
+    "seen": "stored copy",
+    "quote": "The ENABLE input is not intended as an E-Stop",
+    "accessed": "2026-12-21"
+   },
+   "timeout": {
+    "value": "Yes, axis.config.enable_watchdog",
+    "label": "documented by vendor",
+    "source": "od-can",
+    "url": "https://docs.odriverobotics.com/v/latest/manual/can-protocol.html",
+    "seen": "stored copy",
+    "quote": "to disable the motor when CAN communication is disrupted",
+    "accessed": "2026-12-21"
+   },
+   "logging": {
+    "value": "unknown",
+    "label": "unknown"
+   }
+  }
+ },
+ {
+  "group": "evaluation or module",
+  "name": "ST B-G431B-ESC1",
+  "note": "",
+  "cells": {
+   "price1": {
+    "value": "EUR 16.27",
+    "label": "documented, search index only",
+    "source": "bgprice",
+    "url": "https://www.digikey.bg/en/products/detail/stmicroelectronics/B-G431B-ESC1/10321670",
+    "seen": "index",
+    "accessed": "2026-12-21"
+   },
+   "price_volume": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "voltage": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "current": {
+    "value": "40 A peak, tested in propeller airflow. No continuous rating, convention not stated",
+    "label": "documented by vendor",
+    "source": "bg431",
+    "url": "https://www.st.com/resource/en/user_manual/um2516-electronic-speed-controller-discovery-kit-for-drones-with-stm32g431cb-stmicroelectronics.pdf",
+    "seen": "stored copy",
+    "quote": "maximum peak current tested with a propeller",
+    "accessed": "2026-12-21"
+   },
+   "sense": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "rates": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "latency": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "encoders": {
+    "value": "Hall or encoder",
+    "label": "documented by vendor",
+    "source": "bg431",
+    "url": "https://www.st.com/resource/en/user_manual/um2516-electronic-speed-controller-discovery-kit-for-drones-with-stm32g431cb-stmicroelectronics.pdf",
+    "seen": "stored copy",
+    "quote": "Support for motor sensors (Hall or encoder)",
+    "accessed": "2026-12-21"
+   },
+   "bus": {
+    "value": "CAN, UART, PWM",
+    "label": "documented by vendor",
+    "source": "bg431",
+    "url": "https://www.st.com/resource/en/user_manual/um2516-electronic-speed-controller-discovery-kit-for-drones-with-stm32g431cb-stmicroelectronics.pdf",
+    "seen": "stored copy",
+    "quote": "UART, PWM, and CAN are available on-board",
+    "accessed": "2026-12-21"
+   },
+   "firmware": {
+    "value": "ST reference firmware",
+    "label": "documented by vendor",
+    "source": "bg431",
+    "url": "https://www.st.com/resource/en/user_manual/um2516-electronic-speed-controller-discovery-kit-for-drones-with-stm32g431cb-stmicroelectronics.pdf",
+    "seen": "stored copy",
+    "quote": "ST MC Workbench",
+    "accessed": "2026-12-21"
+   },
+   "hw_disable": {
+    "value": "No connector pin. Reset is reachable by soldering one wire, about 60 us (estimate, untested)",
+    "label": "read from the maker's design file, times are our estimate",
+    "source": "trace:ST B-G431B-ESC1 (MB1419 C-01)",
+    "url": "https://www.st.com/resource/en/schematic_pack/mb1419-g431cbu6-c01_schematic.pdf",
+    "seen": "design file",
+    "accessed": "2026-12-21"
+   },
+   "timeout": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "logging": {
+    "value": "unknown",
+    "label": "unknown"
+   }
+  }
+ },
+ {
+  "group": "evaluation or module",
+  "name": "ST EVSPIN32G4",
+  "note": "Price not reached",
+  "cells": {
+   "price1": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "price_volume": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "voltage": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "current": {
+    "value": "20 A rms continuous, 35 A peak with heatsink",
+    "label": "documented by vendor",
+    "source": "st-evg4",
+    "url": "https://www.st.com/resource/en/user_manual/um2850-getting-started-with-the-evspin32g4-stmicroelectronics.pdf",
+    "seen": "stored copy",
+    "quote": "Maximum output current with heatsink",
+    "accessed": "2026-12-21"
+   },
+   "sense": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "rates": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "latency": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "encoders": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "bus": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "firmware": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "hw_disable": {
+    "value": "Not found. The gate-driver wake line is tied to processor pin PE7 inside the chip",
+    "label": "documented by vendor",
+    "source": "st-g4ds",
+    "url": "https://www.st.com/resource/en/datasheet/stspin32g4.pdf",
+    "seen": "stored copy",
+    "quote": "PE7 WAKE Push-pull output",
+    "accessed": "2026-12-21"
+   },
+   "timeout": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "logging": {
+    "value": "unknown",
+    "label": "unknown"
+   }
+  }
+ },
+ {
+  "group": "evaluation or module",
+  "name": "TI DRV8353RS-EVM",
+  "note": "Bench board, not a robot part. Needs a separate controller board",
+  "cells": {
+   "price1": {
+    "value": "USD 140.00",
+    "label": "documented, search index only",
+    "source": "drvprice",
+    "url": "https://www.digikey.com/en/products/detail/texas-instruments/DRV8353RS-EVM/296-50757-ND/9686084",
+    "seen": "index",
+    "accessed": "2026-12-21"
+   },
+   "price_volume": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "voltage": {
+    "value": "9-95 V",
+    "label": "documented by vendor",
+    "source": "ti-8353evm",
+    "url": "https://www.ti.com/tool/DRV8353RS-EVM",
+    "seen": "stored copy",
+    "quote": "9- to 95-V operation",
+    "accessed": "2026-12-21"
+   },
+   "current": {
+    "value": "15 A continuous, 20 A peak. Convention not stated",
+    "label": "documented by vendor",
+    "source": "ti-8353evm",
+    "url": "https://www.ti.com/tool/DRV8353RS-EVM",
+    "seen": "stored copy",
+    "quote": "15 A continuous / 20 A peak H-bridge output current",
+    "accessed": "2026-12-21"
+   },
+   "sense": {
+    "value": "3 low-side shunts",
+    "label": "documented by vendor",
+    "source": "ti-8353evm",
+    "url": "https://www.ti.com/tool/DRV8353RS-EVM",
+    "seen": "stored copy",
+    "quote": "Three individual, internal low-side current shunt amplifiers",
+    "accessed": "2026-12-21"
+   },
+   "rates": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "latency": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "encoders": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "bus": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "firmware": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "hw_disable": {
+    "value": "Reachable. ENABLE is on header pin 10, low puts the gate driver to sleep. Not a certified function",
+    "label": "documented by vendor",
+    "source": "ti-8353ug",
+    "url": "https://www.ti.com/lit/pdf/slvub79",
+    "seen": "stored copy",
+    "quote": "Logic low to enter a low-power sleep mode",
+    "accessed": "2026-12-21"
+   },
+   "timeout": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "logging": {
+    "value": "unknown",
+    "label": "unknown"
+   }
+  }
+ },
+ {
+  "group": "evaluation or module",
+  "name": "SimpleFOCMini v1.1 (DRV8313)",
+  "note": "Owner-made board, about EUR 5 to produce",
+  "cells": {
+   "price1": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "price_volume": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "voltage": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "current": {
+    "value": "2.5 A per phase, 8-35 V",
+    "label": "documented by vendor",
+    "source": "sf-minidoc",
+    "url": "https://docs.simplefoc.com/simplefocmini",
+    "seen": "stored copy",
+    "quote": "2.5",
+    "accessed": "2026-12-21"
+   },
+   "sense": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "rates": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "latency": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "encoders": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "bus": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "firmware": {
+    "value": "Open, MIT",
+    "label": "documented by vendor",
+    "source": "sf-minidoc",
+    "url": "https://docs.simplefoc.com/simplefocmini",
+    "seen": "stored copy",
+    "quote": "MIT",
+    "accessed": "2026-12-21"
+   },
+   "hw_disable": {
+    "value": "Reachable. The ENABLE pin on the header turns off the output stages",
+    "label": "documented by vendor",
+    "source": "ti-8313ds",
+    "url": "https://www.ti.com/lit/ds/symlink/drv8313.pdf",
+    "seen": "stored copy",
+    "quote": "Logic high enables the 1/2-H bridge channel",
+    "accessed": "2026-12-21"
+   },
+   "timeout": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "logging": {
+    "value": "unknown",
+    "label": "unknown"
+   }
+  }
+ },
+ {
+  "group": "evaluation or module",
+  "name": "ADI-Trinamic TMC9660-3PH-EVKIT",
+  "note": "Data sheet not reachable, so DRV_EN behaviour is unverified",
+  "cells": {
+   "price1": {
+    "value": "MYR 875.30",
+    "label": "documented, search index only",
+    "source": "tmcev",
+    "url": "https://my.element14.com/analog-devices/tmc9660-3ph-evkit/eval-kit-smart-gate-driver-motor/dp/4627561",
+    "seen": "index",
+    "accessed": "2026-12-21"
+   },
+   "price_volume": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "voltage": {
+    "value": "8-70 V",
+    "label": "documented, search index only",
+    "source": "tmc9660",
+    "url": "https://www.analog.com/en/products/tmc9660.html",
+    "seen": "index",
+    "accessed": "2026-12-21"
+   },
+   "current": {
+    "value": "10 A rms, 20 A peak",
+    "label": "documented, search index only",
+    "source": "tmcev",
+    "url": "https://my.element14.com/analog-devices/tmc9660-3ph-evkit/eval-kit-smart-gate-driver-motor/dp/4627561",
+    "seen": "index",
+    "accessed": "2026-12-21"
+   },
+   "sense": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "rates": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "latency": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "encoders": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "bus": {
+    "value": "SPI, UART",
+    "label": "documented, search index only",
+    "source": "tmcev",
+    "url": "https://my.element14.com/analog-devices/tmc9660-3ph-evkit/eval-kit-smart-gate-driver-motor/dp/4627561",
+    "seen": "index",
+    "accessed": "2026-12-21"
+   },
+   "firmware": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "hw_disable": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "timeout": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "logging": {
+    "value": "unknown",
+    "label": "unknown"
+   }
+  }
+ },
+ {
+  "group": "actuator",
+  "name": "Damiao DM-J4310-2EC",
+  "note": "",
+  "cells": {
+   "price1": {
+    "value": "USD 120",
+    "label": "documented by vendor",
+    "source": "seeed-dm4310",
+    "url": "https://www.seeedstudio.com/Damiao-4310-Actuator-Motor-p-6823.html",
+    "seen": "stored copy",
+    "quote": "USD$120.00",
+    "accessed": "2026-12-21"
+   },
+   "price_volume": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "voltage": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "current": {
+    "value": "2.5 A rated, 7.5 A peak, 24 V, 3 N·m rated and 7 N·m peak. Convention not stated",
+    "label": "documented by vendor",
+    "source": "seeed-dm4310",
+    "url": "https://www.seeedstudio.com/Damiao-4310-Actuator-Motor-p-6823.html",
+    "seen": "stored copy",
+    "quote": "7.5A",
+    "accessed": "2026-12-21"
+   },
+   "sense": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "rates": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "latency": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "encoders": {
+    "value": "Two, 14-bit, one on the output",
+    "label": "documented by vendor",
+    "source": "seeed-dm4310",
+    "url": "https://www.seeedstudio.com/Damiao-4310-Actuator-Motor-p-6823.html",
+    "seen": "stored copy",
+    "quote": "Number of Encoders",
+    "accessed": "2026-12-21"
+   },
+   "bus": {
+    "value": "CAN 1 Mbit/s",
+    "label": "documented by vendor",
+    "source": "seeed-dm4310",
+    "url": "https://www.seeedstudio.com/Damiao-4310-Actuator-Motor-p-6823.html",
+    "seen": "stored copy",
+    "quote": "CAN@1Mbps",
+    "accessed": "2026-12-21"
+   },
+   "firmware": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "hw_disable": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "timeout": {
+    "value": "Yes, leaves enable mode",
+    "label": "documented by vendor",
+    "source": "seeed-dm4310",
+    "url": "https://www.seeedstudio.com/Damiao-4310-Actuator-Motor-p-6823.html",
+    "seen": "stored copy",
+    "quote": "if no CAN command is received within the set period",
+    "accessed": "2026-12-21"
+   },
+   "logging": {
+    "value": "unknown",
+    "label": "unknown"
+   }
+  }
+ },
+ {
+  "group": "actuator",
+  "name": "Damiao DM-J4340P",
+  "note": "",
+  "cells": {
+   "price1": {
+    "value": "USD 175",
+    "label": "documented by vendor",
+    "source": "seeed-dm4340",
+    "url": "https://www.seeedstudio.com/DM4340P-Actuator-p-6663.html",
+    "seen": "stored copy",
+    "quote": "USD$175.00",
+    "accessed": "2026-12-21"
+   },
+   "price_volume": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "voltage": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "current": {
+    "value": "2.5 A rated, 8 A peak, 24 V, 9 N·m rated and 27 N·m peak",
+    "label": "documented by vendor",
+    "source": "seeed-dm4340",
+    "url": "https://www.seeedstudio.com/DM4340P-Actuator-p-6663.html",
+    "seen": "stored copy",
+    "quote": "27NM",
+    "accessed": "2026-12-21"
+   },
+   "sense": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "rates": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "latency": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "encoders": {
+    "value": "Two, 14-bit",
+    "label": "documented by vendor",
+    "source": "seeed-dm4340",
+    "url": "https://www.seeedstudio.com/DM4340P-Actuator-p-6663.html",
+    "seen": "stored copy",
+    "quote": "Number of Encoders",
+    "accessed": "2026-12-21"
+   },
+   "bus": {
+    "value": "CAN 1 Mbit/s",
+    "label": "documented by vendor",
+    "source": "seeed-dm4340",
+    "url": "https://www.seeedstudio.com/DM4340P-Actuator-p-6663.html",
+    "seen": "stored copy",
+    "quote": "CAN@1Mbps",
+    "accessed": "2026-12-21"
+   },
+   "firmware": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "hw_disable": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "timeout": {
+    "value": "Yes, leaves enable mode",
+    "label": "documented by vendor",
+    "source": "seeed-dm4340",
+    "url": "https://www.seeedstudio.com/DM4340P-Actuator-p-6663.html",
+    "seen": "stored copy",
+    "quote": "if no CAN command is received within the set period",
+    "accessed": "2026-12-21"
+   },
+   "logging": {
+    "value": "unknown",
+    "label": "unknown"
+   }
+  }
+ },
+ {
+  "group": "actuator",
+  "name": "RobStride 01",
+  "note": "One encoder",
+  "cells": {
+   "price1": {
+    "value": "USD 130",
+    "label": "documented by vendor",
+    "source": "seeed-rs01",
+    "url": "https://www.seeedstudio.com/Robostride-01-Actuator-p-6773.html",
+    "seen": "stored copy",
+    "quote": "USD$130.00",
+    "accessed": "2026-12-21"
+   },
+   "price_volume": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "voltage": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "current": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "sense": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "rates": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "latency": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "encoders": {
+    "value": "One, 14-bit",
+    "label": "documented by vendor",
+    "source": "seeed-rs01",
+    "url": "https://www.seeedstudio.com/Robostride-01-Actuator-p-6773.html",
+    "seen": "stored copy",
+    "quote": "14-bit Absolute Magnetic Encoder x 1",
+    "accessed": "2026-12-21"
+   },
+   "bus": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "firmware": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "hw_disable": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "timeout": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "logging": {
+    "value": "unknown",
+    "label": "unknown"
+   }
+  }
+ },
+ {
+  "group": "actuator",
+  "name": "RobStride 00",
+  "note": "Price not captured",
+  "cells": {
+   "price1": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "price_volume": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "voltage": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "current": {
+    "value": "4.7 A crest rated, 15.5 A crest maximum",
+    "label": "documented by vendor",
+    "source": "rs00-man",
+    "url": "https://files.seeedstudio.com/products/RobStride/Product%20Literature/RS00/RS00User%20Manual251112.pdf",
+    "seen": "stored copy",
+    "quote": "15.5Apk",
+    "accessed": "2026-12-21"
+   },
+   "sense": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "rates": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "latency": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "encoders": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "bus": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "firmware": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "hw_disable": {
+    "value": "None. The manual warns that an emergency stop can cause a voltage surge",
+    "label": "documented by vendor",
+    "source": "rs00-man",
+    "url": "https://files.seeedstudio.com/products/RobStride/Product%20Literature/RS00/RS00User%20Manual251112.pdf",
+    "seen": "stored copy",
+    "quote": "Risk of Voltage Surge",
+    "accessed": "2026-12-21"
+   },
+   "timeout": {
+    "value": "CAN_TIMEOUT. 0 disables it",
+    "label": "documented by vendor",
+    "source": "rs00-man",
+    "url": "https://files.seeedstudio.com/products/RobStride/Product%20Literature/RS00/RS00User%20Manual251112.pdf",
+    "seen": "stored copy",
+    "quote": "When the value of CAN_TIMEOUT is 0, this function is disabled",
+    "accessed": "2026-12-21"
+   },
+   "logging": {
+    "value": "unknown",
+    "label": "unknown"
+   }
+  }
+ },
+ {
+  "group": "actuator",
+  "name": "CubeMars AK series",
+  "note": "Series page claims dual encoders, but the AK60-6 V1.1 page lists one. Check each model",
+  "cells": {
+   "price1": {
+    "value": "USD 99.9 to 989.9 across the series",
+    "label": "documented by vendor",
+    "source": "cube-ak",
+    "url": "https://www.cubemars.com/categorys/ak-series-robotic-actuator",
+    "seen": "stored copy",
+    "quote": "$889.9 ~ $989.9",
+    "accessed": "2026-12-21"
+   },
+   "price_volume": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "voltage": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "current": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "sense": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "rates": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "latency": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "encoders": {
+    "value": "AK60-6 V1.1: one",
+    "label": "documented by vendor",
+    "source": "cube-ak60",
+    "url": "https://www.cubemars.com/goods-1142-AK60-6+V11.html",
+    "seen": "stored copy",
+    "quote": "Number of encoder",
+    "accessed": "2026-12-21"
+   },
+   "bus": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "firmware": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "hw_disable": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "timeout": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "logging": {
+    "value": "unknown",
+    "label": "unknown"
+   }
+  }
+ },
+ {
+  "group": "actuator",
+  "name": "MyActuator RMD-X V4",
+  "note": "Reseller prices. The upper price is from RobotShop, the link is OpenELab",
+  "cells": {
+   "price1": {
+    "value": "USD 512.99 to 741.84",
+    "label": "documented, search index only",
+    "source": "mypage",
+    "url": "https://openelab.io/products/myactuator-x4-10-l-actuator",
+    "seen": "index",
+    "accessed": "2026-12-21"
+   },
+   "price_volume": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "voltage": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "current": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "sense": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "rates": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "latency": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "encoders": {
+    "value": "Two absolute",
+    "label": "documented, search index only",
+    "source": "mypage",
+    "url": "https://openelab.io/products/myactuator-x4-10-l-actuator",
+    "seen": "index",
+    "accessed": "2026-12-21"
+   },
+   "bus": {
+    "value": "CAN and EtherCAT",
+    "label": "documented, search index only",
+    "source": "mypage",
+    "url": "https://openelab.io/products/myactuator-x4-10-l-actuator",
+    "seen": "index",
+    "accessed": "2026-12-21"
+   },
+   "firmware": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "hw_disable": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "timeout": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "logging": {
+    "value": "unknown",
+    "label": "unknown"
+   }
+  }
+ },
+ {
+  "group": "actuator",
+  "name": "Encos EC-A4310-P2-36",
+  "note": "Reseller price",
+  "cells": {
+   "price1": {
+    "value": "USD 699",
+    "label": "documented, search index only",
+    "source": "encos",
+    "url": "https://aifitlab.com/products/encos-ec-a4310-p2-36-motor",
+    "seen": "index",
+    "accessed": "2026-12-21"
+   },
+   "price_volume": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "voltage": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "current": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "sense": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "rates": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "latency": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "encoders": {
+    "value": "Two",
+    "label": "documented, search index only",
+    "source": "encos",
+    "url": "https://aifitlab.com/products/encos-ec-a4310-p2-36-motor",
+    "seen": "index",
+    "accessed": "2026-12-21"
+   },
+   "bus": {
+    "value": "CAN, CAN FD",
+    "label": "documented, search index only",
+    "source": "encos",
+    "url": "https://aifitlab.com/products/encos-ec-a4310-p2-36-motor",
+    "seen": "index",
+    "accessed": "2026-12-21"
+   },
+   "firmware": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "hw_disable": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "timeout": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "logging": {
+    "value": "unknown",
+    "label": "unknown"
+   }
+  }
+ },
+ {
+  "group": "actuator",
+  "name": "Unitree GO-M8010-6",
+  "note": "",
+  "cells": {
+   "price1": {
+    "value": "USD 369",
+    "label": "documented, search index only",
+    "source": "unishop",
+    "url": "https://shop.unitree.com/products/go1-motor",
+    "seen": "index",
+    "accessed": "2026-12-21"
+   },
+   "price_volume": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "voltage": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "current": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "sense": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "rates": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "latency": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "encoders": {
+    "value": "Rotor only",
+    "label": "documented by vendor",
+    "source": "uniman",
+    "url": "https://wiki.aifitlab.com/unitree-motor-docs/unitree-go-m8010-6-motor-user-manual",
+    "seen": "page",
+    "accessed": "2026-12-21"
+   },
+   "bus": {
+    "value": "RS-485, 4 Mbit/s",
+    "label": "documented by vendor",
+    "source": "uniman",
+    "url": "https://wiki.aifitlab.com/unitree-motor-docs/unitree-go-m8010-6-motor-user-manual",
+    "seen": "page",
+    "accessed": "2026-12-21"
+   },
+   "firmware": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "hw_disable": {
+    "value": "None mentioned",
+    "label": "documented by vendor",
+    "source": "uniman",
+    "url": "https://wiki.aifitlab.com/unitree-motor-docs/unitree-go-m8010-6-motor-user-manual",
+    "seen": "page",
+    "accessed": "2026-12-21"
+   },
+   "timeout": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "logging": {
+    "value": "unknown",
+    "label": "unknown"
+   }
+  }
+ },
+ {
+  "group": "actuator",
+  "name": "Dynamixel XM430-W350",
+  "note": "Price not captured",
+  "cells": {
+   "price1": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "price_volume": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "voltage": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "current": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "sense": {
+    "value": "2.69 mA per unit",
+    "label": "documented by vendor",
+    "source": "dxl-xm430",
+    "url": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/",
+    "seen": "stored copy",
+    "quote": "about 2.69[mA]",
+    "accessed": "2026-12-21"
+   },
+   "rates": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "latency": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "encoders": {
+    "value": "4096 per turn",
+    "label": "documented by vendor",
+    "source": "dxl-xm430",
+    "url": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/",
+    "seen": "stored copy",
+    "quote": "4096 [pulse/rev]",
+    "accessed": "2026-12-21"
+   },
+   "bus": {
+    "value": "TTL or RS-485, to 4.5 Mbit/s",
+    "label": "documented by vendor",
+    "source": "dxl-xm430",
+    "url": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/",
+    "seen": "stored copy",
+    "quote": "4.5 [Mbps]",
+    "accessed": "2026-12-21"
+   },
+   "firmware": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "hw_disable": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "timeout": {
+    "value": "Bus Watchdog, 20 ms steps",
+    "label": "documented by vendor",
+    "source": "dxl-xm430",
+    "url": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/",
+    "seen": "stored copy",
+    "quote": "Unit: 20 [msec]",
+    "accessed": "2026-12-21"
+   },
+   "logging": {
+    "value": "unknown",
+    "label": "unknown"
+   }
+  }
+ },
+ {
+  "group": "actuator",
+  "name": "Feetech / Waveshare ST3215",
+  "note": "",
+  "cells": {
+   "price1": {
+    "value": "USD 16.99 to 21.99",
+    "label": "documented, search index only",
+    "source": "wsprice",
+    "url": "https://waveshare.com/st3215-servo.htm",
+    "seen": "index",
+    "accessed": "2026-12-21"
+   },
+   "price_volume": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "voltage": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "current": {
+    "value": "2.7 A locked rotor, 6-12.6 V",
+    "label": "documented by vendor",
+    "source": "ws-st3215",
+    "url": "https://www.waveshare.com/wiki/ST3215_Servo",
+    "seen": "stored copy",
+    "quote": "Locked-rotor Current: 2.7 A",
+    "accessed": "2026-12-21"
+   },
+   "sense": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "rates": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "latency": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "encoders": {
+    "value": "4096 per turn",
+    "label": "documented by vendor",
+    "source": "ws-st3215",
+    "url": "https://www.waveshare.com/wiki/ST3215_Servo",
+    "seen": "stored copy",
+    "quote": "360°/4096",
+    "accessed": "2026-12-21"
+   },
+   "bus": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "firmware": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "hw_disable": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "timeout": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "logging": {
+    "value": "unknown",
+    "label": "unknown"
+   }
+  }
+ },
+ {
+  "group": "companion",
+  "name": "Teensy 4.1",
+  "note": "",
+  "cells": {
+   "price1": {
+    "value": "USD 31.50",
+    "label": "documented by vendor",
+    "source": "teensy-sf",
+    "url": "https://www.sparkfun.com/teensy-4-1.html",
+    "seen": "stored copy",
+    "quote": "$31.50",
+    "accessed": "2026-12-21"
+   },
+   "price_volume": {
+    "value": "USD 28.49 (25+), 26.49 (100+)",
+    "label": "documented by vendor",
+    "source": "teensy-sf",
+    "url": "https://www.sparkfun.com/teensy-4-1.html",
+    "seen": "stored copy",
+    "quote": "$26.49",
+    "accessed": "2026-12-21"
+   },
+   "voltage": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "current": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "sense": {
+    "value": "18 analog inputs, up to 12 bits",
+    "label": "documented by vendor",
+    "source": "pjrc-t41",
+    "url": "https://www.pjrc.com/store/teensy41.html",
+    "seen": "stored copy",
+    "quote": "18 analog input pins",
+    "accessed": "2026-12-21"
+   },
+   "rates": {
+    "value": "600 MHz processor",
+    "label": "documented by vendor",
+    "source": "pjrc-t41",
+    "url": "https://www.pjrc.com/store/teensy41.html",
+    "seen": "stored copy",
+    "quote": "ARM Cortex-M7 at 600 MHz",
+    "accessed": "2026-12-21"
+   },
+   "latency": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "encoders": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "bus": {
+    "value": "3 CAN, one with CAN FD. 100 Mbit Ethernet, no EtherCAT device hardware found",
+    "label": "documented by vendor",
+    "source": "pjrc-t41",
+    "url": "https://www.pjrc.com/store/teensy41.html",
+    "seen": "stored copy",
+    "quote": "3 CAN Bus (1 with CAN FD)",
+    "accessed": "2026-12-21"
+   },
+   "firmware": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "hw_disable": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "timeout": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "logging": {
+    "value": "unknown",
+    "label": "unknown"
+   }
+  }
+ },
+ {
+  "group": "companion",
+  "name": "ST NUCLEO-G474RE / NUCLEO-H723ZG",
+  "note": "CAN FD and ADC details not read by us",
+  "cells": {
+   "price1": {
+    "value": "USD 15.56 / USD 29.57",
+    "label": "documented, search index only",
+    "source": "g474",
+    "url": "https://estore.st.com/en/nucleo-g474re-cpn.html",
+    "seen": "index",
+    "accessed": "2026-12-21"
+   },
+   "price_volume": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "voltage": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "current": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "sense": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "rates": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "latency": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "encoders": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "bus": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "firmware": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "hw_disable": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "timeout": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "logging": {
+    "value": "unknown",
+    "label": "unknown"
+   }
+  }
+ },
+ {
+  "group": "companion",
+  "name": "Sipeed Tang Nano 20K",
+  "note": "Price not captured from the maker",
+  "cells": {
+   "price1": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "price_volume": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "voltage": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "current": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "sense": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "rates": {
+    "value": "20,736 logic cells",
+    "label": "documented by vendor",
+    "source": "sipeed-nano20k",
+    "url": "https://wiki.sipeed.com/hardware/en/tang/tang-nano-20k/nano-20k.html",
+    "seen": "stored copy",
+    "quote": "20736 LUT4 logic cells",
+    "accessed": "2026-12-21"
+   },
+   "latency": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "encoders": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "bus": {
+    "value": "No CAN interface found on the page",
+    "label": "not found in source",
+    "source": "sipeed-nano20k",
+    "url": "https://wiki.sipeed.com/hardware/en/tang/tang-nano-20k/nano-20k.html",
+    "seen": "stored copy",
+    "quote": "ABSENT:\\bCAN\\b",
+    "accessed": "2026-12-21"
+   },
+   "firmware": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "hw_disable": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "timeout": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "logging": {
+    "value": "unknown",
+    "label": "unknown"
+   }
+  }
+ },
+ {
+  "group": "companion",
+  "name": "Sipeed Tang Primer 25K",
+  "note": "Price not captured from the maker",
+  "cells": {
+   "price1": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "price_volume": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "voltage": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "current": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "sense": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "rates": {
+    "value": "23,040 logic cells",
+    "label": "documented by vendor",
+    "source": "sipeed-p25k",
+    "url": "https://wiki.sipeed.com/hardware/en/tang/tang-primer-25k/primer-25k.html",
+    "seen": "stored copy",
+    "quote": "23040",
+    "accessed": "2026-12-21"
+   },
+   "latency": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "encoders": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "bus": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "firmware": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "hw_disable": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "timeout": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "logging": {
+    "value": "unknown",
+    "label": "unknown"
+   }
+  }
+ },
+ {
+  "group": "companion",
+  "name": "ULX3S 85F (Lattice ECP5)",
+  "note": "",
+  "cells": {
+   "price1": {
+    "value": "USD 235",
+    "label": "documented, search index only",
+    "source": "ulx3s",
+    "url": "https://crowdsupply.com/radiona/ulx3s",
+    "seen": "index",
+    "accessed": "2026-12-21"
+   },
+   "price_volume": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "voltage": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "current": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "sense": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "rates": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "latency": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "encoders": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "bus": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "firmware": {
+    "value": "Open hardware",
+    "label": "documented, search index only",
+    "source": "ulx3s",
+    "url": "https://crowdsupply.com/radiona/ulx3s",
+    "seen": "index",
+    "accessed": "2026-12-21"
+   },
+   "hw_disable": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "timeout": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "logging": {
+    "value": "unknown",
+    "label": "unknown"
+   }
+  }
+ },
+ {
+  "group": "companion",
+  "name": "Espressif ESP32-P4 (chip)",
+  "note": "TWAI is Espressif's CAN peripheral",
+  "cells": {
+   "price1": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "price_volume": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "voltage": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "current": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "sense": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "rates": {
+    "value": "Two cores to 400 MHz",
+    "label": "documented by vendor",
+    "source": "esp-p4",
+    "url": "https://www.espressif.com/en/products/socs/esp32-p4",
+    "seen": "stored copy",
+    "quote": "400 MHz",
+    "accessed": "2026-12-21"
+   },
+   "latency": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "encoders": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "bus": {
+    "value": "TWAI, Ethernet",
+    "label": "documented by vendor",
+    "source": "esp-p4",
+    "url": "https://www.espressif.com/en/products/socs/esp32-p4",
+    "seen": "stored copy",
+    "quote": "TWAI",
+    "accessed": "2026-12-21"
+   },
+   "firmware": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "hw_disable": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "timeout": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "logging": {
+    "value": "unknown",
+    "label": "unknown"
+   }
+  }
+ },
+ {
+  "group": "sensing",
+  "name": "Adafruit NAU7802 board",
+  "note": "Data sheet not reachable",
+  "cells": {
+   "price1": {
+    "value": "USD 5.95",
+    "label": "documented by vendor",
+    "source": "ada-nau7802",
+    "url": "https://www.adafruit.com/product/4538",
+    "seen": "stored copy",
+    "quote": "itemprop=\"price\" content=\"5.95",
+    "accessed": "2026-12-21"
+   },
+   "price_volume": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "voltage": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "current": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "sense": {
+    "value": "24-bit, I2C",
+    "label": "documented by vendor",
+    "source": "ada-nau7802",
+    "url": "https://www.adafruit.com/product/4538",
+    "seen": "stored copy",
+    "quote": "24-Bit ADC",
+    "accessed": "2026-12-21"
+   },
+   "rates": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "latency": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "encoders": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "bus": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "firmware": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "hw_disable": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "timeout": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "logging": {
+    "value": "unknown",
+    "label": "unknown"
+   }
+  }
+ },
+ {
+  "group": "sensing",
+  "name": "Adafruit HX711 board",
+  "note": "Out of stock on the access date",
+  "cells": {
+   "price1": {
+    "value": "USD 9.95",
+    "label": "documented by vendor",
+    "source": "ada-hx711",
+    "url": "https://www.adafruit.com/product/5974",
+    "seen": "stored copy",
+    "quote": "itemprop=\"price\" content=\"9.95",
+    "accessed": "2026-12-21"
+   },
+   "price_volume": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "voltage": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "current": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "sense": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "rates": {
+    "value": "10 or 80 samples/s, too slow for local force control",
+    "label": "documented by vendor",
+    "source": "ada-hx711",
+    "url": "https://www.adafruit.com/product/5974",
+    "seen": "stored copy",
+    "quote": "Selectable 10SPS or 80SPS output data rate",
+    "accessed": "2026-12-21"
+   },
+   "latency": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "encoders": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "bus": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "firmware": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "hw_disable": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "timeout": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "logging": {
+    "value": "unknown",
+    "label": "unknown"
+   }
+  }
+ },
+ {
+  "group": "sensing",
+  "name": "TI ADS1220 (chip)",
+  "note": "Shorted-input noise, 0.75 s average, single device",
+  "cells": {
+   "price1": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "price_volume": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "voltage": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "current": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "sense": {
+    "value": "0.70 uV rms at 1000 samples/s and gain 128",
+    "label": "documented by vendor",
+    "source": "ti-ads1220",
+    "url": "https://www.ti.com/lit/ds/symlink/ads1220.pdf",
+    "seen": "stored copy",
+    "quote": "0.70 (4.01)",
+    "accessed": "2026-12-21"
+   },
+   "rates": {
+    "value": "Up to 2000 samples/s",
+    "label": "documented by vendor",
+    "source": "ti-ads1220",
+    "url": "https://www.ti.com/lit/ds/symlink/ads1220.pdf",
+    "seen": "stored copy",
+    "quote": "Programmable data rates: Up to 2kSPS",
+    "accessed": "2026-12-21"
+   },
+   "latency": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "encoders": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "bus": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "firmware": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "hw_disable": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "timeout": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "logging": {
+    "value": "unknown",
+    "label": "unknown"
+   }
+  }
+ },
+ {
+  "group": "sensing",
+  "name": "TI ADS131M04 (EVM)",
+  "note": "",
+  "cells": {
+   "price1": {
+    "value": "USD 328.11 for the EVM",
+    "label": "documented, search index only",
+    "source": "adsprice",
+    "url": "https://www.digikey.com/en/products/detail/texas-instruments/ADS131M04EVM/10273255",
+    "seen": "index",
+    "accessed": "2026-12-21"
+   },
+   "price_volume": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "voltage": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "current": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "sense": {
+    "value": "5.35 uV rms at gain 1, 4k samples/s",
+    "label": "documented by vendor",
+    "source": "ti-ads131m04",
+    "url": "https://www.ti.com/lit/ds/symlink/ads131m04.pdf",
+    "seen": "stored copy",
+    "quote": "5.35",
+    "accessed": "2026-12-21"
+   },
+   "rates": {
+    "value": "Four channels sampled together, to 64k samples/s",
+    "label": "documented by vendor",
+    "source": "ti-ads131m04",
+    "url": "https://www.ti.com/lit/ds/symlink/ads131m04.pdf",
+    "seen": "stored copy",
+    "quote": "Programmable data rate up to 64 kSPS",
+    "accessed": "2026-12-21"
+   },
+   "latency": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "encoders": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "bus": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "firmware": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "hw_disable": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "timeout": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "logging": {
+    "value": "unknown",
+    "label": "unknown"
+   }
+  }
+ },
+ {
+  "group": "sensing",
+  "name": "TI AMC1306 isolated modulator (EVM)",
+  "note": "Needs a digital filter in an FPGA or processor",
+  "cells": {
+   "price1": {
+    "value": "USD 59.99 for the EVM",
+    "label": "documented, search index only",
+    "source": "amcprice",
+    "url": "https://www.digikey.com/en/products/detail/texas-instruments/AMC1306EVM/7219052",
+    "seen": "index",
+    "accessed": "2026-12-21"
+   },
+   "price_volume": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "voltage": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "current": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "sense": {
+    "value": "+/-50 mV or +/-250 mV. Offset 50 or 100 uV maximum",
+    "label": "documented by vendor",
+    "source": "ti-amc1306",
+    "url": "https://www.ti.com/lit/ds/symlink/amc1306m25.pdf",
+    "seen": "stored copy",
+    "quote": "Offset error: ±50µV or ±100µV (max)",
+    "accessed": "2026-12-21"
+   },
+   "rates": {
+    "value": "Clock 5-21 MHz",
+    "label": "documented by vendor",
+    "source": "ti-amc1306",
+    "url": "https://www.ti.com/lit/ds/symlink/amc1306m25.pdf",
+    "seen": "stored copy",
+    "quote": "5MHz to 21MHz",
+    "accessed": "2026-12-21"
+   },
+   "latency": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "encoders": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "bus": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "firmware": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "hw_disable": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "timeout": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "logging": {
+    "value": "unknown",
+    "label": "unknown"
+   }
+  }
+ },
+ {
+  "group": "sensing",
+  "name": "TI INA240 in-line phase amplifier (EVM)",
+  "note": "",
+  "cells": {
+   "price1": {
+    "value": "USD 34.38 for the EVM",
+    "label": "documented, search index only",
+    "source": "inaprice",
+    "url": "https://www.digikey.com/en/products/detail/texas-instruments/INA240EVM/6562006",
+    "seen": "index",
+    "accessed": "2026-12-21"
+   },
+   "price_volume": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "voltage": {
+    "value": "-4 to 80 V common mode",
+    "label": "documented by vendor",
+    "source": "ti-ina240ds",
+    "url": "https://www.ti.com/lit/ds/symlink/ina240.pdf",
+    "seen": "stored copy",
+    "quote": "–4 V to 80 V",
+    "accessed": "2026-12-21"
+   },
+   "current": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "sense": {
+    "value": "Offset 25 uV and gain 0.20 % maximum",
+    "label": "documented by vendor",
+    "source": "ti-ina240ds",
+    "url": "https://www.ti.com/lit/ds/symlink/ina240.pdf",
+    "seen": "stored copy",
+    "quote": "Gain Error: 0.20% (Maximum)",
+    "accessed": "2026-12-21"
+   },
+   "rates": {
+    "value": "400 kHz bandwidth, 9.6 us settling",
+    "label": "documented by vendor",
+    "source": "ti-ina240ds",
+    "url": "https://www.ti.com/lit/ds/symlink/ina240.pdf",
+    "seen": "stored copy",
+    "quote": "All gains, –3-dB bandwidth",
+    "accessed": "2026-12-21"
+   },
+   "latency": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "encoders": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "bus": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "firmware": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "hw_disable": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "timeout": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "logging": {
+    "value": "unknown",
+    "label": "unknown"
+   }
+  }
+ },
+ {
+  "group": "sensing",
+  "name": "Pololu current sensor carriers",
+  "note": "Hall and TMR types. Accuracy depends on type",
+  "cells": {
+   "price1": {
+    "value": "USD 4.15 to 14.95",
+    "label": "documented by vendor",
+    "source": "po-acs",
+    "url": "https://www.pololu.com/category/118/current-sensors",
+    "seen": "stored copy",
+    "quote": "$14.95",
+    "accessed": "2026-12-21"
+   },
+   "price_volume": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "voltage": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "current": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "sense": {
+    "value": "+/-20 A to over +/-65 A ranges",
+    "label": "documented by vendor",
+    "source": "po-acs",
+    "url": "https://www.pololu.com/category/118/current-sensors",
+    "seen": "stored copy",
+    "quote": "±20 A / 66 mV/A",
+    "accessed": "2026-12-21"
+   },
+   "rates": {
+    "value": "30 kHz to 10 MHz bandwidth by type",
+    "label": "documented by vendor",
+    "source": "po-acs",
+    "url": "https://www.pololu.com/category/118/current-sensors",
+    "seen": "stored copy",
+    "quote": "10 MHz",
+    "accessed": "2026-12-21"
+   },
+   "latency": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "encoders": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "bus": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "firmware": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "hw_disable": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "timeout": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "logging": {
+    "value": "unknown",
+    "label": "unknown"
+   }
+  }
+ },
+ {
+  "group": "sensing",
+  "name": "OMEGA TQM202 reaction torque sensor",
+  "note": "28 N·m. TQM201, 5.6 N·m, USD 1,274.61",
+  "cells": {
+   "price1": {
+    "value": "USD 1262.77 (1-9)",
+    "label": "documented, search index only",
+    "source": "tqm",
+    "url": "https://omega.com/en-us/p/TQM202",
+    "seen": "index",
+    "accessed": "2026-12-21"
+   },
+   "price_volume": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "voltage": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "current": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "sense": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "rates": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "latency": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "encoders": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "bus": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "firmware": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "hw_disable": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "timeout": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "logging": {
+    "value": "unknown",
+    "label": "unknown"
+   }
+  }
+ },
+ {
+  "group": "sensing",
+  "name": "RLS AksIM-2 ring encoder",
+  "note": "Price needs the configurator",
+  "cells": {
+   "price1": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "price_volume": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "voltage": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "current": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "sense": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "rates": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "latency": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "encoders": {
+    "value": "Off-axis absolute, up to 20 bits",
+    "label": "documented, search index only",
+    "source": "rls",
+    "url": "https://www.rls.si/eng/aksim-2-off-axis-rotary-absolute-encoder",
+    "seen": "index",
+    "accessed": "2026-12-21"
+   },
+   "bus": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "firmware": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "hw_disable": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "timeout": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "logging": {
+    "value": "unknown",
+    "label": "unknown"
+   }
+  }
+ },
+ {
+  "group": "power and safety",
+  "name": "TI TPS48111Q1EVM (electronic high-side switch)",
+  "note": "Cuts the supply only. Not a certified safety function",
+  "cells": {
+   "price1": {
+    "value": "USD 183.75",
+    "label": "documented by vendor",
+    "source": "ti-48111evm",
+    "url": "https://www.ti.com/tool/TPS48111Q1EVM",
+    "seen": "stored copy",
+    "quote": "data-price=\"183.75\"",
+    "accessed": "2026-12-21"
+   },
+   "price_volume": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "voltage": {
+    "value": "3.5-80 V, 100 V absolute",
+    "label": "documented by vendor",
+    "source": "ti-4811ds",
+    "url": "https://www.ti.com/lit/ds/symlink/tps4811-q1.pdf",
+    "seen": "stored copy",
+    "quote": "3.5V to 80V input range (100V absolute maximum)",
+    "accessed": "2026-12-21"
+   },
+   "current": {
+    "value": "Overcurrent set from 5 to 50 A",
+    "label": "documented by vendor",
+    "source": "ti-48111ug",
+    "url": "https://www.ti.com/lit/ug/sluuck8a/sluuck8a.pdf",
+    "seen": "stored copy",
+    "quote": "5-A to 50-A adjustable overcurrent protection",
+    "accessed": "2026-12-21"
+   },
+   "sense": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "rates": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "latency": {
+    "value": "Gate turn-off starts within 1 us of INP falling, 47 nF load",
+    "label": "documented by vendor",
+    "source": "ti-4811ds",
+    "url": "https://www.ti.com/lit/ds/symlink/tps4811-q1.pdf",
+    "seen": "stored copy",
+    "quote": "INP Turn OFF propagation Delay",
+    "accessed": "2026-12-21"
+   },
+   "encoders": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "bus": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "firmware": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "hw_disable": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "timeout": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "logging": {
+    "value": "unknown",
+    "label": "unknown"
+   }
+  }
+ },
+ {
+  "group": "power and safety",
+  "name": "mjbots mjpower-ss",
+  "note": "Precharge and soft switch, no monitoring. Price from the 2024 launch post",
+  "cells": {
+   "price1": {
+    "value": "USD 84",
+    "label": "documented, search index only",
+    "source": "mjpss",
+    "url": "https://blog.mjbots.com/2024/09/19/mjpower-ss/",
+    "seen": "index",
+    "accessed": "2026-12-21"
+   },
+   "price_volume": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "voltage": {
+    "value": "10-54 V",
+    "label": "documented by vendor",
+    "source": "mj-powerss",
+    "url": "https://blog.mjbots.com/2024/09/19/mjpower-ss/",
+    "seen": "stored copy",
+    "quote": "10-54V",
+    "accessed": "2026-12-21"
+   },
+   "current": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "sense": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "rates": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "latency": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "encoders": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "bus": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "firmware": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "hw_disable": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "timeout": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "logging": {
+    "value": "unknown",
+    "label": "unknown"
+   }
+  }
+ },
+ {
+  "group": "power and safety",
+  "name": "Pololu 33 V 4.10 ohm 15 W shunt regulator",
+  "note": "33 V only, so for 8 cells or fewer",
+  "cells": {
+   "price1": {
+    "value": "USD 15.98",
+    "label": "documented by vendor",
+    "source": "po-3777",
+    "url": "https://www.pololu.com/product/3777",
+    "seen": "stored copy",
+    "quote": "15.98",
+    "accessed": "2026-12-21"
+   },
+   "price_volume": {
+    "value": "USD 14.70 (5+)",
+    "label": "documented by vendor",
+    "source": "po-3777",
+    "url": "https://www.pololu.com/product/3777",
+    "seen": "stored copy",
+    "quote": "14.70",
+    "accessed": "2026-12-21"
+   },
+   "voltage": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "current": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "sense": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "rates": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "latency": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "encoders": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "bus": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "firmware": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "hw_disable": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "timeout": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "logging": {
+    "value": "unknown",
+    "label": "unknown"
+   }
+  }
+ },
+ {
+  "group": "power and safety",
+  "name": "maxon DSR 50/5 (309687)",
+  "note": "Threshold 27 or 56 V",
+  "cells": {
+   "price1": {
+    "value": "EUR 145.15 (1-4)",
+    "label": "documented by vendor",
+    "source": "mxdsr",
+    "url": "https://www.maxongroup.com/maxon/view/product/309687",
+    "seen": "page",
+    "accessed": "2026-12-21"
+   },
+   "price_volume": {
+    "value": "EUR 127.26 at the third tier",
+    "label": "documented by vendor",
+    "source": "mxdsr",
+    "url": "https://www.maxongroup.com/maxon/view/product/309687",
+    "seen": "page",
+    "accessed": "2026-12-21"
+   },
+   "voltage": {
+    "value": "12-50 V",
+    "label": "documented by vendor",
+    "source": "mxdsr",
+    "url": "https://www.maxongroup.com/maxon/view/product/309687",
+    "seen": "page",
+    "accessed": "2026-12-21"
+   },
+   "current": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "sense": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "rates": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "latency": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "encoders": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "bus": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "firmware": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "hw_disable": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "timeout": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "logging": {
+    "value": "unknown",
+    "label": "unknown"
+   }
+  }
+ },
+ {
+  "group": "power and safety",
+  "name": "Altran ALEV100 contactor",
+  "note": "Price not captured",
+  "cells": {
+   "price1": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "price_volume": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "voltage": {
+    "value": "12-900 V DC",
+    "label": "documented by vendor",
+    "source": "alev",
+    "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7158/ALEV100_DataSheet_05-Feb-2025.pdf",
+    "seen": "stored copy",
+    "quote": "12-900 VDC",
+    "accessed": "2026-12-21"
+   },
+   "current": {
+    "value": "100 A DC",
+    "label": "documented by vendor",
+    "source": "alev",
+    "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7158/ALEV100_DataSheet_05-Feb-2025.pdf",
+    "seen": "stored copy",
+    "quote": "100A",
+    "accessed": "2026-12-21"
+   },
+   "sense": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "rates": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "latency": {
+    "value": "Release within 10 ms",
+    "label": "documented by vendor",
+    "source": "alev",
+    "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7158/ALEV100_DataSheet_05-Feb-2025.pdf",
+    "seen": "stored copy",
+    "quote": "10ms, Max.",
+    "accessed": "2026-12-21"
+   },
+   "encoders": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "bus": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "firmware": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "hw_disable": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "timeout": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "logging": {
+    "value": "unknown",
+    "label": "unknown"
+   }
+  }
+ },
+ {
+  "group": "power and safety",
+  "name": "Pilz PNOZ s3 safety relay",
+  "note": "PL e",
+  "cells": {
+   "price1": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "price_volume": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "voltage": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "current": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "sense": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "rates": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "latency": {
+    "value": "10 ms typical, 20 ms maximum on an emergency stop",
+    "label": "documented, search index only",
+    "source": "pnoz",
+    "url": "https://docs.rs-online.com/26bc/A700000006534950.pdf",
+    "seen": "index",
+    "accessed": "2026-12-21"
+   },
+   "encoders": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "bus": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "firmware": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "hw_disable": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "timeout": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "logging": {
+    "value": "unknown",
+    "label": "unknown"
+   }
+  }
+ },
+ {
+  "group": "fleet link",
+  "name": "mjbots pi3hat r4.5",
+  "note": "",
+  "cells": {
+   "price1": {
+    "value": "USD 149",
+    "label": "documented, search index only",
+    "source": "mjhat",
+    "url": "https://mjbots.com/products/mjbots-pi3hat-r4-5",
+    "seen": "index",
+    "accessed": "2026-12-21"
+   },
+   "price_volume": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "voltage": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "current": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "sense": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "rates": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "latency": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "encoders": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "bus": {
+    "value": "5 CAN FD ports on a Raspberry Pi",
+    "label": "documented, search index only",
+    "source": "mjhat",
+    "url": "https://mjbots.com/products/mjbots-pi3hat-r4-5",
+    "seen": "index",
+    "accessed": "2026-12-21"
+   },
+   "firmware": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "hw_disable": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "timeout": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "logging": {
+    "value": "unknown",
+    "label": "unknown"
+   }
+  }
+ },
+ {
+  "group": "fleet link",
+  "name": "mjbots mjcanfd-usb-1x",
+  "note": "Replaces the fdcanusb (USD 89, sold out)",
+  "cells": {
+   "price1": {
+    "value": "USD 39",
+    "label": "documented, search index only",
+    "source": "mjcan",
+    "url": "https://mjbots.com/products/mjcanfd-usb-1x",
+    "seen": "index",
+    "accessed": "2026-12-21"
+   },
+   "price_volume": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "voltage": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "current": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "sense": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "rates": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "latency": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "encoders": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "bus": {
+    "value": "1 CAN FD port, USB-C",
+    "label": "documented, search index only",
+    "source": "mjcan",
+    "url": "https://mjbots.com/products/mjcanfd-usb-1x",
+    "seen": "index",
+    "accessed": "2026-12-21"
+   },
+   "firmware": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "hw_disable": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "timeout": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "logging": {
+    "value": "unknown",
+    "label": "unknown"
+   }
+  }
+ },
+ {
+  "group": "fleet link",
+  "name": "PEAK PCAN-M.2 FD four channel",
+  "note": "List valid from 2026-08-21. PCIe version EUR 397",
+  "cells": {
+   "price1": {
+    "value": "EUR 392",
+    "label": "documented by vendor",
+    "source": "peak-price",
+    "url": "https://www.peak-system.com/produktcd/Catalogs/Pricelist.pdf",
+    "seen": "stored copy",
+    "quote": "392,00",
+    "accessed": "2026-12-21"
+   },
+   "price_volume": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "voltage": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "current": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "sense": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "rates": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "latency": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "encoders": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "bus": {
+    "value": "4 isolated CAN FD ports",
+    "label": "documented by vendor",
+    "source": "peak-price",
+    "url": "https://www.peak-system.com/produktcd/Catalogs/Pricelist.pdf",
+    "seen": "stored copy",
+    "quote": "PCAN-M.2 Four Channel CAN FD isolated Version",
+    "accessed": "2026-12-21"
+   },
+   "firmware": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "hw_disable": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "timeout": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "logging": {
+    "value": "unknown",
+    "label": "unknown"
+   }
+  }
+ },
+ {
+  "group": "fleet link",
+  "name": "PEAK PCAN-USB X6",
+  "note": "",
+  "cells": {
+   "price1": {
+    "value": "EUR 849",
+    "label": "documented by vendor",
+    "source": "peak-price",
+    "url": "https://www.peak-system.com/produktcd/Catalogs/Pricelist.pdf",
+    "seen": "stored copy",
+    "quote": "849,00",
+    "accessed": "2026-12-21"
+   },
+   "price_volume": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "voltage": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "current": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "sense": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "rates": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "latency": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "encoders": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "bus": {
+    "value": "6 CAN FD ports",
+    "label": "documented by vendor",
+    "source": "peak-price",
+    "url": "https://www.peak-system.com/produktcd/Catalogs/Pricelist.pdf",
+    "seen": "stored copy",
+    "quote": "PCAN-USB X6",
+    "accessed": "2026-12-21"
+   },
+   "firmware": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "hw_disable": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "timeout": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "logging": {
+    "value": "unknown",
+    "label": "unknown"
+   }
+  }
+ },
+ {
+  "group": "fleet link",
+  "name": "Waveshare 2-CH CAN FD HAT",
+  "note": "",
+  "cells": {
+   "price1": {
+    "value": "USD 46.99",
+    "label": "documented by vendor",
+    "source": "ws-canfd",
+    "url": "https://www.waveshare.com/2-ch-can-fd-hat.htm",
+    "seen": "stored copy",
+    "quote": "$46.99",
+    "accessed": "2026-12-21"
+   },
+   "price_volume": {
+    "value": "USD 45.29 (4+)",
+    "label": "documented by vendor",
+    "source": "ws-canfd",
+    "url": "https://www.waveshare.com/2-ch-can-fd-hat.htm",
+    "seen": "stored copy",
+    "quote": "45.29",
+    "accessed": "2026-12-21"
+   },
+   "voltage": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "current": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "sense": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "rates": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "latency": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "encoders": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "bus": {
+    "value": "2 isolated CAN FD ports",
+    "label": "documented by vendor",
+    "source": "ws-canfd",
+    "url": "https://www.waveshare.com/2-ch-can-fd-hat.htm",
+    "seen": "stored copy",
+    "quote": "2-Channel Isolated CAN FD",
+    "accessed": "2026-12-21"
+   },
+   "firmware": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "hw_disable": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "timeout": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "logging": {
+    "value": "unknown",
+    "label": "unknown"
+   }
+  }
+ },
+ {
+  "group": "fleet link",
+  "name": "EasyCAT EtherCAT shield (LAN9252)",
+  "note": "",
+  "cells": {
+   "price1": {
+    "value": "EUR 59.50 before tax",
+    "label": "documented, search index only",
+    "source": "easycat",
+    "url": "https://www.tinytronics.nl/shop/en/communication/ethernet/easycat-shield-arduino-ethercat-shield",
+    "seen": "index",
+    "accessed": "2026-12-21"
+   },
+   "price_volume": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "voltage": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "current": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "sense": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "rates": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "latency": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "encoders": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "bus": {
+    "value": "EtherCAT device, 100 Mbit/s",
+    "label": "documented, search index only",
+    "source": "easycat",
+    "url": "https://www.tinytronics.nl/shop/en/communication/ethernet/easycat-shield-arduino-ethercat-shield",
+    "seen": "index",
+    "accessed": "2026-12-21"
+   },
+   "firmware": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "hw_disable": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "timeout": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "logging": {
+    "value": "unknown",
+    "label": "unknown"
+   }
+  }
+ },
+ {
+  "group": "fleet link",
+  "name": "Microchip EVB-LAN9252-SPI",
+  "note": "",
+  "cells": {
+   "price1": {
+    "value": "EUR 69.00 before tax",
+    "label": "documented, search index only",
+    "source": "lan9252",
+    "url": "https://www.digikey.fr/en/products/detail/microchip-technology/EVB-LAN9252-SPI/8638998",
+    "seen": "index",
+    "accessed": "2026-12-21"
+   },
+   "price_volume": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "voltage": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "current": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "sense": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "rates": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "latency": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "encoders": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "bus": {
+    "value": "EtherCAT device",
+    "label": "documented, search index only",
+    "source": "lan9252",
+    "url": "https://www.digikey.fr/en/products/detail/microchip-technology/EVB-LAN9252-SPI/8638998",
+    "seen": "index",
+    "accessed": "2026-12-21"
+   },
+   "firmware": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "hw_disable": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "timeout": {
+    "value": "unknown",
+    "label": "unknown"
+   },
+   "logging": {
+    "value": "unknown",
+    "label": "unknown"
+   }
+  }
+ }
+]

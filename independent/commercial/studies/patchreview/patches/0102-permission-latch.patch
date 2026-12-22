@@ -1,0 +1,144 @@
+Subject: [PATCH] No permission, or a trip, ends in a fault and a silent health wire
+
+Before: the current went to zero, but the mode stayed "position", no fault was shown and the health wire went on
+saying "healthy". Brakes stayed open while the joint fell. When permission came back the position law, which had
+been adding up its error all the while, asked for full current at once.
+Now, as with the maker's own command timeout: off until the host sends a stop. Fault 67.
+The health wire is silent from the first step of a trip, also while the current retreats.
+
+Also: a trip in the moment of re-arming is no longer lost, a new number no longer cuts a retreat short but does renew the permission the retreat needs, and a setting which
+cannot work gives no torque: a force pin above 4, a force input without a limit, a retreat without require_lease.
+
+Needs image 0003 and faultwire 0002.
+
+For moteus dfd74db (Apache-2.0). This change is offered under the same licence.
+Written by an independent study, not by the maker. Never run on hardware.
+---
+--- a/fw/bldc_servo.cc
++++ b/fw/bldc_servo.cc
+@@ -907,7 +907,7 @@
+ #endif
+ 
+     ISR_MaybeEmitDebug();
+-    ext_wire_.ISR_Done(status_.mode);
++    ext_wire_.ISR_Done(ext_reflex_.stopped() ? kFault : status_.mode);
+ 
+ #ifdef MOTEUS_PERFORMANCE_MEASURE
+     status_.dwt.done = DWT->CYCCNT;
+--- a/fw/bldc_servo_control.h
++++ b/fw/bldc_servo_control.h
+@@ -1818,6 +1818,10 @@
+ 
+     self().ext_reflex_.ISR_Update(
+         self().ext_analog_inputs(), self().position_.velocity);
++    if (self().ext_reflex_.ended() && current_control()) {
++      self().status_.mode = kFault;
++      self().status_.fault = errc::kExtNoPermission;
++    }
+ 
+     if ((self().status_.mode == kPosition || self().status_.mode == kStayWithinBounds) &&
+         !std::isnan(self().status_.timeout_s) &&
+--- a/fw/error.h
++++ b/fw/error.h
+@@ -63,6 +63,9 @@
+   // fw/ext_wire.h
+   kExtStopInput = 66,
+ 
++  // fw/ext_reflex.h
++  kExtNoPermission = 67,
++
+   // The following are not hard faults, but instead codes that are
+   // presented while in a control mode if some factor is limiting the
+   // total output.
+--- a/fw/ext_reflex.h
++++ b/fw/ext_reflex.h
+@@ -64,6 +64,13 @@
+   void Update(float period_s) {
+     period_s_ = period_s;
+     limit_ = config.force_limit_N / config.force_scale_N;
++    // aux2 has five analog inputs.  A limit which is not a number never trips.
++    // A retreat lasts only as long as the permission: without one it would
++    // never happen, and nobody would know.
++    bad_ = config.force_pin > 4 ||
++        (config.force_pin >= 0 && !(limit_ > 0.0f)) ||
++        (config.retreat_A != 0.0f && config.retreat_s > 0.0f &&
++         !config.require_lease);
+   }
+ 
+   /// Main loop.  The upper 16 bits are a number which must be new after
+@@ -72,11 +79,14 @@
+   void Arm(uint32_t value) {
+     const uint32_t token = value >> 16;
+     const bool fresh = token != token_;
+-    if (cause_ != kNone && !fresh) { return; }
+     __disable_irq();
+-    token_ = token;
+-    cause_ = kNone;
++    // The host is there, so a retreat may go on ...
+     lease_s_ = static_cast<float>(value & 0xffff) * 0.001f;
++    // ... but a trip ends only by a new number, and never during a retreat.
++    if (cause_ == kNone || (fresh && !(retreat_left_s_ > 0.0f))) {
++      token_ = token;
++      cause_ = kNone;
++    }
+     __enable_irq();
+   }
+ 
+@@ -84,30 +94,33 @@
+   void ISR_Update(const float* analog, float velocity) MOTEUS_CCM_ATTRIBUTE {
+     lease_s_ = std::max(0.0f, lease_s_ - period_s_);
+     retreat_left_s_ -= period_s_;
+-    if (cause_ != kNone) { return; }
+-
+-    if (config.force_pin >= 0) {
+-      const float force = analog[config.force_pin] - config.force_zero;
+-      if (std::abs(force) > limit_) { ISR_Trip(kForce, force); }
+-    }
+-    if (std::abs(velocity) > config.velocity_limit) {
+-      ISR_Trip(kVelocity, velocity);
++    if (cause_ == kNone && !bad_) {
++      if (config.force_pin >= 0) {
++        const float force = analog[config.force_pin] - config.force_zero;
++        if (std::abs(force) > limit_) { ISR_Trip(kForce, force); }
++      }
++      if (std::abs(velocity) > config.velocity_limit) {
++        ISR_Trip(kVelocity, velocity);
++      }
+     }
++    const bool lease = lease_s_ > 0.0f;
++    stopped_ = cause_ != kNone || bad_ || (config.require_lease && !lease);
++    ended_ = stopped_ && !(cause_ != kNone && lease && retreat_left_s_ > 0.0f);
+   }
+ 
+   /// The q axis current to use in place of the requested one.
+   float ISR_Current(float requested) const MOTEUS_CCM_ATTRIBUTE {
+-    if (cause_ != kNone) {
+-      return retreat_left_s_ > 0.0f && lease_s_ > 0.0f ? retreat_A_ : 0.0f;
+-    }
+-    if (config.require_lease && lease_s_ <= 0.0f) { return 0.0f; }
+-    return requested;
++    if (!stopped_) { return requested; }
++    return ended_ ? 0.0f : retreat_A_;
+   }
+ 
+   bool stopped() const MOTEUS_CCM_ATTRIBUTE {
+-    return cause_ != kNone || (config.require_lease && lease_s_ <= 0.0f);
++    return stopped_;
+   }
+ 
++  /// Nothing is left to do with the motor on.
++  bool ended() const MOTEUS_CCM_ATTRIBUTE { return ended_; }
++
+   int cause() const { return cause_; }
+   int trips() const { return trips_; }
+   float lease_s() const { return lease_s_; }
+@@ -132,6 +145,9 @@
+   uint32_t token_ = 0;
+   int32_t trips_ = 0;
+   Cause cause_ = kNone;
++  volatile bool bad_ = false;
++  bool stopped_ = false;  // both as of the latest control step
++  bool ended_ = false;
+ };
+ 
+ }

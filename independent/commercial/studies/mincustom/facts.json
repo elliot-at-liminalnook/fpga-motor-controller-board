@@ -1,0 +1,407 @@
+{
+ "label": "documented by the part maker",
+ "facts": [
+  {
+   "fact": "Reset pin low level, at most 0.3 of the supply",
+   "value": "0.3 x VDD",
+   "document": "ST DS12288 Rev 6",
+   "page": 133,
+   "phrase": "NRST input low level",
+   "phrase_on_page": true
+  },
+  {
+   "fact": "Reset pin pull-up",
+   "value": "25 to 55 kohm",
+   "document": "ST DS12288 Rev 6",
+   "page": 133,
+   "phrase": "Weak pull-up equivalent",
+   "phrase_on_page": true
+  },
+  {
+   "fact": "Reset pulse always accepted",
+   "value": "longer than 350 ns",
+   "document": "ST DS12288 Rev 6",
+   "page": 133,
+   "phrase": "NRST input not filtered",
+   "phrase_on_page": true
+  },
+  {
+   "fact": "PC13 to PC15 can sink only",
+   "value": "3 mA",
+   "document": "ST DS12288 Rev 6",
+   "page": 72,
+   "phrase": "limited amount of current (3 mA)",
+   "phrase_on_page": true
+  },
+  {
+   "fact": "A low reset pin resets the whole processor",
+   "value": "",
+   "document": "ST RM0440 Rev 9",
+   "page": 270,
+   "phrase": "A low level on the NRST pin (external reset)",
+   "phrase_on_page": true
+  },
+  {
+   "fact": "An option setting can turn the reset pin into an ordinary pin",
+   "value": "",
+   "document": "ST RM0440 Rev 9",
+   "page": 271,
+   "phrase": "The reset function of the",
+   "phrase_on_page": true
+  },
+  {
+   "fact": "Processor pins float during reset",
+   "value": "analog mode",
+   "document": "ST RM0440 Rev 9",
+   "page": 348,
+   "phrase": "most of the I/O ports",
+   "phrase_on_page": true
+  },
+  {
+   "fact": "Driver input pull-down",
+   "value": "100 kohm typical",
+   "document": "TI SLVSDY6A",
+   "page": 12,
+   "phrase": "Pulldown resistance",
+   "phrase_on_page": true
+  },
+  {
+   "fact": "Driver input counts as low below",
+   "value": "0.8 V",
+   "document": "TI SLVSDY6A",
+   "page": 12,
+   "phrase": "Input logic low voltage",
+   "phrase_on_page": true
+  },
+  {
+   "fact": "Driver input to gate",
+   "value": "200 ns typical",
+   "document": "TI SLVSDY6A",
+   "page": 12,
+   "phrase": "Propagation delay",
+   "phrase_on_page": true
+  },
+  {
+   "fact": "Driver sleep after its enable falls",
+   "value": "1 ms maximum",
+   "document": "TI SLVSDY6A",
+   "page": 12,
+   "phrase": "ENABLE = 0 V to device sleep mode",
+   "phrase_on_page": true
+  },
+  {
+   "fact": "All-off when the shared low-side input is low, 3-input mode",
+   "value": "Hi-Z",
+   "document": "TI SLVSDY6A",
+   "page": 30,
+   "phrase": "3x PWM Mode Truth Table",
+   "phrase_on_page": true
+  },
+  {
+   "fact": "Driver overcurrent filter as moteus sets it",
+   "value": "4 us",
+   "document": "TI SLVSDY6A",
+   "page": 16,
+   "phrase": "overcurrent deglitch time",
+   "phrase_on_page": true
+  },
+  {
+   "fact": "Lowest shunt trip in the driver",
+   "value": "0.25 V",
+   "document": "TI SLVSDY6A",
+   "page": 16,
+   "phrase": "VSENSE overcurrent trip",
+   "phrase_on_page": true
+  },
+  {
+   "fact": "A new PWM edge clears an overcurrent stop in cycle-by-cycle mode",
+   "value": "",
+   "document": "TI SLVSDY6A",
+   "page": 51,
+   "phrase": "PWM inputs will clear an existing overcurrent fault",
+   "phrase_on_page": true
+  },
+  {
+   "fact": "That clearing applies only in automatic-retry mode",
+   "value": "moteus ships latched mode",
+   "document": "TI SLVSDY6A",
+   "page": 61,
+   "phrase": "Active only when OCP_MODE = 01b",
+   "phrase_on_page": true
+  },
+  {
+   "fact": "In latched mode a clear command or enable pulse is needed",
+   "value": "",
+   "document": "TI SLVSDY6A",
+   "page": 51,
+   "phrase": "a clear faults command is issued",
+   "phrase_on_page": true
+  },
+  {
+   "fact": "Shortest overcurrent filter",
+   "value": "1 us",
+   "document": "TI SLVSDY6A",
+   "page": 62,
+   "phrase": "00b = Overcurrent deglitch of 1",
+   "phrase_on_page": true
+  },
+  {
+   "fact": "DRV8323 (moteus c1) input pull-down",
+   "value": "100 kohm typical",
+   "document": "TI DRV832x",
+   "page": 14,
+   "phrase": "Pulldown resistance",
+   "phrase_on_page": true
+  },
+  {
+   "fact": "Open-drain buffer output",
+   "value": "0.4 V at 16 mA",
+   "document": "TI SCES296AG",
+   "page": 6,
+   "phrase": "IOL = 16 mA",
+   "phrase_on_page": true
+  },
+  {
+   "fact": "Open-drain buffer is harmless unpowered",
+   "value": "Ioff",
+   "document": "TI SCES296AG",
+   "page": 9,
+   "phrase": "partial-power-down",
+   "phrase_on_page": true
+  },
+  {
+   "fact": "Opto-emulator storage time, 1.6 mA, 4.7 kohm",
+   "value": "21 us typical",
+   "document": "TI SLLSFS9G",
+   "page": 11,
+   "phrase": "Storage time",
+   "phrase_on_page": true
+  },
+  {
+   "fact": "AND gate delay to 125 C",
+   "value": "5.5 ns maximum",
+   "document": "TI SN74LVC08A",
+   "page": 8,
+   "phrase": "3.3V",
+   "phrase_on_page": true
+  },
+  {
+   "fact": "Branch driver short-circuit trip",
+   "value": "1.6 us maximum",
+   "document": "TI SLUSEE5E",
+   "page": 10,
+   "phrase": "Short-circuit protection propagation",
+   "phrase_on_page": true
+  },
+  {
+   "fact": "Branch driver off on command",
+   "value": "1 us maximum",
+   "document": "TI SLUSEE5E",
+   "page": 10,
+   "phrase": "INP Turn OFF propagation Delay",
+   "phrase_on_page": true
+  },
+  {
+   "fact": "Branch driver source pin",
+   "value": "-30 to 100 V",
+   "document": "TI SLUSEE5E",
+   "page": 7,
+   "phrase": "SRC to GND",
+   "phrase_on_page": true
+  },
+  {
+   "fact": "Branch driver supply pin",
+   "value": "-1 to 100 V",
+   "document": "TI SLUSEE5E",
+   "page": 7,
+   "phrase": "VS, CS+, CS",
+   "phrase_on_page": true
+  },
+  {
+   "fact": "Branch driver can latch off or retry",
+   "value": "",
+   "document": "TI SLUSEE5E",
+   "page": 16,
+   "phrase": "latch-off fault behavior",
+   "phrase_on_page": true
+  },
+  {
+   "fact": "Branch switch avalanche energy",
+   "value": "274 mJ at 74 A",
+   "document": "TI SLPS414B",
+   "page": 1,
+   "phrase": "Avalanche Energy, single pulse",
+   "phrase_on_page": true
+  },
+  {
+   "fact": "Branch switch voltage",
+   "value": "100 V",
+   "document": "TI SLPS414B",
+   "page": 3,
+   "phrase": "Drain-to-Source Voltage",
+   "phrase_on_page": true
+  },
+  {
+   "fact": "Branch switch pulsed current",
+   "value": "400 A for pulses up to 100 us",
+   "document": "TI SLPS414B",
+   "page": 1,
+   "phrase": "Pulse duration",
+   "phrase_on_page": true
+  },
+  {
+   "fact": "Comparator delay over temperature",
+   "value": "55 ns maximum",
+   "document": "TI TLV3202",
+   "page": 5,
+   "phrase": "Propagation delay time",
+   "phrase_on_page": true
+  },
+  {
+   "fact": "Current amplifier bandwidth",
+   "value": "1.1 MHz",
+   "document": "TI INA241A",
+   "page": 6,
+   "phrase": "Bandwidth",
+   "phrase_on_page": true
+  },
+  {
+   "fact": "Current amplifier offset, 20 V/V",
+   "value": "15 uV maximum",
+   "document": "TI INA241A",
+   "page": 5,
+   "phrase": "Offset voltage, input-referred",
+   "phrase_on_page": true
+  },
+  {
+   "fact": "x1 transistor resistance",
+   "value": "1.06 typical, 1.35 maximum, 2.22 mohm maximum at 125 C",
+   "document": "onsemi FDMT80080DC",
+   "page": 2,
+   "phrase": "TJ = 125",
+   "phrase_on_page": true
+  },
+  {
+   "fact": "x1 transistor pulsed current",
+   "value": "1453 A",
+   "document": "onsemi FDMT80080DC",
+   "page": 1,
+   "phrase": "Pulsed (Note 4)",
+   "phrase_on_page": true
+  },
+  {
+   "fact": "Output diode single surge",
+   "value": "180 A for a 10 ms half sine",
+   "document": "Vishay V10P10",
+   "page": 1,
+   "phrase": "10 ms single half sine-wave",
+   "phrase_on_page": true
+  },
+  {
+   "fact": "Angle chip sends its angle as a pulse width",
+   "value": "1 kHz, 12 bits",
+   "document": "MPS MA600 Rev 1.0",
+   "page": 7,
+   "phrase": "PWM resolution",
+   "phrase_on_page": true
+  },
+  {
+   "fact": "Pulse output has its own pin, apart from the SPI pins",
+   "value": "interface setting 001",
+   "document": "MPS MA600 Rev 1.0",
+   "page": 36,
+   "phrase": "IO Matrix",
+   "phrase_on_page": true
+  },
+  {
+   "fact": "Watcher processor has three CAN FD controllers",
+   "value": "3",
+   "document": "ST DS12288 Rev 6",
+   "page": 2,
+   "phrase": "3 x FDCAN controller",
+   "phrase_on_page": true
+  },
+  {
+   "fact": "Input capacitor 150 uF 63 V, series resistance",
+   "value": "15 mohm",
+   "document": "Panasonic EEH-ZS",
+   "page": null,
+   "phrase": "EEHZS1J151V",
+   "phrase_on_page": true
+  },
+  {
+   "fact": "TPS3431 watchdog, shortest capacitor setting",
+   "value": "62.74 ms: too slow here",
+   "document": "TI SNVSB66A",
+   "page": 4,
+   "phrase": "62.74 ms",
+   "phrase_on_page": true
+  }
+ ],
+ "files": {
+  "ST DS12288 Rev 6": {
+   "file": "independent/commercial/data/raw/schematics/stm32g474.pdf",
+   "sha256": "b018e20dbe34b63a43e49365518b186ef0e0e8e899deeabc1c9f53a3a10c1add"
+  },
+  "ST RM0440 Rev 9": {
+   "file": "independent/commercial/data/raw/schematics/rm0440.pdf",
+   "sha256": "7f8c15bc667c46614e2c5ad0341b9eaa20e8d417f21b819b9f2dde7dfe1ae564"
+  },
+  "TI SLVSDY6A": {
+   "file": "independent/commercial/data/raw/schematics/drv8353.pdf",
+   "sha256": "8bb3a1d29ec9ea079d0ef452a2a0c614511f37575756b11a03646d8a82ed758c"
+  },
+  "TI DRV832x": {
+   "file": "docs/datasheets/revc/drv8323.pdf",
+   "sha256": "1f0e4231093b6bc299f814b345c3aa51d705a9518b296b138b90d2649735f484"
+  },
+  "TI SCES296AG": {
+   "file": "independent/commercial/data/raw/mincustom/sn74lvc1g07.pdf",
+   "sha256": "771bc49a138ebfe0adbb87aeffbfab1112cb74a742da38323331dd085cdbc4b1"
+  },
+  "TI SLLSFS9G": {
+   "file": "independent/commercial/data/raw/mincustom/isom8110.pdf",
+   "sha256": "5f53bad7324a3ca019ee48ab911c229df0467d068eb42bb81285c6fcc22383ce"
+  },
+  "TI SN74LVC08A": {
+   "file": "independent/commercial/data/raw/mincustom/sn74lvc08a.pdf",
+   "sha256": "6eb76480237fee3c74493b0e36dcd85ca78e69709a9a5fe4ed0b93dc389decd9"
+  },
+  "TI SLUSEE5E": {
+   "file": "independent/commercial/data/raw/architecture/ti-tps4811/source.pdf",
+   "sha256": "3cfe41fef1407b85abaaee1e27a95ac3cf2cb1bdf218209b8578a835c4c9497f"
+  },
+  "TI SLPS414B": {
+   "file": "independent/commercial/data/raw/architecture/ti-csd19532/source.pdf",
+   "sha256": "353ce937cff0b719e730010829720d25c2ece3637ed92fb7ad8cc370438559d1"
+  },
+  "TI TLV3202": {
+   "file": "independent/commercial/data/raw/architecture/ti-tlv3202/source.pdf",
+   "sha256": "c906e41a02f11b40b9b2f748623dda778bc170d94a3cac9a4d402ee7cb9bfaf2"
+  },
+  "TI INA241A": {
+   "file": "docs/datasheets/revc/ina241a.pdf",
+   "sha256": "e77e8c896e8a2e1e2dbcc1e8fe4bbfe1980673b204de62a26b666ca157c25ead"
+  },
+  "onsemi FDMT80080DC": {
+   "file": "independent/commercial/data/raw/fets/FDMT80080DC-D.pdf",
+   "sha256": "4eef3150f287aa12baf7b7b1217fb235b2a29e7c895afbd9ea605e0a21c8f19e"
+  },
+  "Vishay V10P10": {
+   "file": "docs/datasheets/vishay_v10p10.pdf",
+   "sha256": "a373079249334747de8d3875cb462f4fec43eef91f0d27de223b0170f312cf12"
+  },
+  "Panasonic EEH-ZS": {
+   "file": "docs/datasheets/revc/panazs.pdf",
+   "sha256": "664ae95317e2b6ce36e62a1beae970d34918c436cedf0e52e1c194e81a60aeb9"
+  },
+  "MPS MA600 Rev 1.0": {
+   "file": "independent/commercial/data/raw/torquecell/ma600.pdf",
+   "sha256": "20610b9f0be5e27754f433766552d75b0d49f03ed6db0ed265fdbc3f038b8e14"
+  },
+  "TI SNVSB66A": {
+   "file": "independent/commercial/data/raw/architecture/ti-tps3431/source.pdf",
+   "sha256": "99bf5dbfffe06e8f85d9a86cfb777a0151e85b4a103033bc025f4897a0bdc6f3"
+  }
+ }
+}

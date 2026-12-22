@@ -1,0 +1,452 @@
+{
+ "label": "our simulation",
+ "plain": {
+  "6": {
+   "worst_N": 384,
+   "mean_N": 254,
+   "settled": 20,
+   "under_mark": 16,
+   "of": 20,
+   "gear_Nm": 43.4,
+   "stroke_mm": 56.2
+  },
+  "7": {
+   "worst_N": 424,
+   "mean_N": 268,
+   "settled": 20,
+   "under_mark": 16,
+   "of": 20,
+   "gear_Nm": 48.0,
+   "stroke_mm": 46.3
+  },
+  "8": {
+   "worst_N": 466,
+   "mean_N": 286,
+   "settled": 20,
+   "under_mark": 16,
+   "of": 20,
+   "gear_Nm": 53.6,
+   "stroke_mm": 39.1
+  },
+  "9": {
+   "worst_N": 508,
+   "mean_N": 304,
+   "settled": 20,
+   "under_mark": 15,
+   "of": 20,
+   "gear_Nm": 59.3,
+   "stroke_mm": 34.8
+  },
+  "10": {
+   "worst_N": 549,
+   "mean_N": 319,
+   "settled": 20,
+   "under_mark": 13,
+   "of": 20,
+   "gear_Nm": 65.2,
+   "stroke_mm": 32.2
+  },
+  "11": {
+   "worst_N": 589,
+   "mean_N": 337,
+   "settled": 20,
+   "under_mark": 10,
+   "of": 20,
+   "gear_Nm": 71.1,
+   "stroke_mm": 30.6
+  },
+  "12": {
+   "worst_N": 627,
+   "mean_N": 357,
+   "settled": 20,
+   "under_mark": 9,
+   "of": 20,
+   "gear_Nm": 76.8,
+   "stroke_mm": 30.1
+  },
+  "13": {
+   "worst_N": 664,
+   "mean_N": 376,
+   "settled": 20,
+   "under_mark": 7,
+   "of": 20,
+   "gear_Nm": 82.1,
+   "stroke_mm": 30.0
+  },
+  "14": {
+   "worst_N": 698,
+   "mean_N": 395,
+   "settled": 20,
+   "under_mark": 7,
+   "of": 20,
+   "gear_Nm": 87.3,
+   "stroke_mm": 29.8
+  },
+  "15": {
+   "worst_N": 731,
+   "mean_N": 414,
+   "settled": 20,
+   "under_mark": 7,
+   "of": 20,
+   "gear_Nm": 92.3,
+   "stroke_mm": 29.7
+  },
+  "16": {
+   "worst_N": 762,
+   "mean_N": 432,
+   "settled": 20,
+   "under_mark": 6,
+   "of": 20,
+   "gear_Nm": 97.0,
+   "stroke_mm": 29.5
+  }
+ },
+ "heavier_rotor": {
+  "6": {
+   "worst_N": 455,
+   "mean_N": 279,
+   "settled": 20,
+   "under_mark": 16,
+   "of": 20,
+   "gear_Nm": 54.1,
+   "stroke_mm": 55.1
+  },
+  "7": {
+   "worst_N": 509,
+   "mean_N": 298,
+   "settled": 20,
+   "under_mark": 15,
+   "of": 20,
+   "gear_Nm": 59.5,
+   "stroke_mm": 45.8
+  },
+  "8": {
+   "worst_N": 562,
+   "mean_N": 322,
+   "settled": 20,
+   "under_mark": 13,
+   "of": 20,
+   "gear_Nm": 67.2,
+   "stroke_mm": 39.5
+  },
+  "9": {
+   "worst_N": 613,
+   "mean_N": 348,
+   "settled": 20,
+   "under_mark": 9,
+   "of": 20,
+   "gear_Nm": 74.5,
+   "stroke_mm": 34.8
+  },
+  "10": {
+   "worst_N": 660,
+   "mean_N": 374,
+   "settled": 20,
+   "under_mark": 7,
+   "of": 20,
+   "gear_Nm": 81.7,
+   "stroke_mm": 32.2
+  },
+  "11": {
+   "worst_N": 705,
+   "mean_N": 399,
+   "settled": 20,
+   "under_mark": 7,
+   "of": 20,
+   "gear_Nm": 88.3,
+   "stroke_mm": 31.0
+  },
+  "12": {
+   "worst_N": 746,
+   "mean_N": 423,
+   "settled": 20,
+   "under_mark": 6,
+   "of": 20,
+   "gear_Nm": 94.6,
+   "stroke_mm": 30.4
+  },
+  "13": {
+   "worst_N": 785,
+   "mean_N": 446,
+   "settled": 20,
+   "under_mark": 6,
+   "of": 20,
+   "gear_Nm": 100.4,
+   "stroke_mm": 29.9
+  },
+  "14": {
+   "worst_N": 820,
+   "mean_N": 467,
+   "settled": 20,
+   "under_mark": 6,
+   "of": 20,
+   "gear_Nm": 105.7,
+   "stroke_mm": 29.8
+  },
+  "15": {
+   "worst_N": 853,
+   "mean_N": 487,
+   "settled": 20,
+   "under_mark": 6,
+   "of": 20,
+   "gear_Nm": 110.6,
+   "stroke_mm": 29.8
+  },
+  "16": {
+   "worst_N": 883,
+   "mean_N": 506,
+   "settled": 20,
+   "under_mark": 5,
+   "of": 20,
+   "gear_Nm": 115.1,
+   "stroke_mm": 29.9
+  }
+ },
+ "soft_foot": {
+  "8:1 | 60 kN/m": {
+   "worst_N": 311,
+   "mean_N": 249,
+   "settled": 18,
+   "under_mark": 20,
+   "of": 20,
+   "gear_Nm": 41.9,
+   "stroke_mm": 39.1
+  },
+  "8:1 | 60 kN/m | our rotor": {
+   "worst_N": 320,
+   "mean_N": 243,
+   "settled": 19,
+   "under_mark": 20,
+   "of": 20,
+   "gear_Nm": 42.0,
+   "stroke_mm": 39.9
+  },
+  "12:1 | 60 kN/m": {
+   "worst_N": 357,
+   "mean_N": 257,
+   "settled": 19,
+   "under_mark": 16,
+   "of": 20,
+   "gear_Nm": 46.7,
+   "stroke_mm": 31.0
+  },
+  "12:1 | 60 kN/m | our rotor": {
+   "worst_N": 428,
+   "mean_N": 288,
+   "settled": 20,
+   "under_mark": 12,
+   "of": 20,
+   "gear_Nm": 55.3,
+   "stroke_mm": 30.8
+  },
+  "15:1 | 60 kN/m": {
+   "worst_N": 419,
+   "mean_N": 282,
+   "settled": 20,
+   "under_mark": 13,
+   "of": 20,
+   "gear_Nm": 54.1,
+   "stroke_mm": 30.8
+  },
+  "15:1 | 60 kN/m | our rotor": {
+   "worst_N": 492,
+   "mean_N": 332,
+   "settled": 20,
+   "under_mark": 11,
+   "of": 20,
+   "gear_Nm": 64.0,
+   "stroke_mm": 30.3
+  },
+  "8:1 | 30 kN/m": {
+   "worst_N": 309,
+   "mean_N": 254,
+   "settled": 4,
+   "under_mark": 20,
+   "of": 20,
+   "gear_Nm": 41.7,
+   "stroke_mm": 38.3
+  },
+  "8:1 | 30 kN/m | our rotor": {
+   "worst_N": 300,
+   "mean_N": 240,
+   "settled": 5,
+   "under_mark": 20,
+   "of": 20,
+   "gear_Nm": 40.7,
+   "stroke_mm": 38.8
+  },
+  "12:1 | 30 kN/m": {
+   "worst_N": 312,
+   "mean_N": 243,
+   "settled": 11,
+   "under_mark": 20,
+   "of": 20,
+   "gear_Nm": 42.4,
+   "stroke_mm": 31.6
+  },
+  "12:1 | 30 kN/m | our rotor": {
+   "worst_N": 332,
+   "mean_N": 240,
+   "settled": 15,
+   "under_mark": 18,
+   "of": 20,
+   "gear_Nm": 43.9,
+   "stroke_mm": 31.4
+  },
+  "15:1 | 30 kN/m": {
+   "worst_N": 325,
+   "mean_N": 238,
+   "settled": 14,
+   "under_mark": 20,
+   "of": 20,
+   "gear_Nm": 43.1,
+   "stroke_mm": 31.4
+  },
+  "15:1 | 30 kN/m | our rotor": {
+   "worst_N": 383,
+   "mean_N": 271,
+   "settled": 18,
+   "under_mark": 14,
+   "of": 20,
+   "gear_Nm": 50.1,
+   "stroke_mm": 31.1
+  },
+  "8:1 | 20 kN/m": {
+   "worst_N": 305,
+   "mean_N": 254,
+   "settled": 0,
+   "under_mark": 20,
+   "of": 20,
+   "gear_Nm": 41.3,
+   "stroke_mm": 40.0
+  },
+  "8:1 | 20 kN/m | our rotor": {
+   "worst_N": 298,
+   "mean_N": 243,
+   "settled": 0,
+   "under_mark": 20,
+   "of": 20,
+   "gear_Nm": 40.5,
+   "stroke_mm": 40.1
+  },
+  "12:1 | 20 kN/m": {
+   "worst_N": 307,
+   "mean_N": 243,
+   "settled": 1,
+   "under_mark": 20,
+   "of": 20,
+   "gear_Nm": 41.5,
+   "stroke_mm": 32.5
+  },
+  "12:1 | 20 kN/m | our rotor": {
+   "worst_N": 287,
+   "mean_N": 224,
+   "settled": 5,
+   "under_mark": 20,
+   "of": 20,
+   "gear_Nm": 39.1,
+   "stroke_mm": 32.1
+  },
+  "15:1 | 20 kN/m": {
+   "worst_N": 290,
+   "mean_N": 226,
+   "settled": 5,
+   "under_mark": 20,
+   "of": 20,
+   "gear_Nm": 39.4,
+   "stroke_mm": 32.2
+  },
+  "15:1 | 20 kN/m | our rotor": {
+   "worst_N": 325,
+   "mean_N": 238,
+   "settled": 8,
+   "under_mark": 20,
+   "of": 20,
+   "gear_Nm": 43.0,
+   "stroke_mm": 32.0
+  },
+  "8:1 | 10 kN/m": {
+   "worst_N": 293,
+   "mean_N": 245,
+   "settled": 0,
+   "under_mark": 20,
+   "of": 20,
+   "gear_Nm": 39.7,
+   "stroke_mm": 39.9
+  },
+  "8:1 | 10 kN/m | our rotor": {
+   "worst_N": 287,
+   "mean_N": 239,
+   "settled": 0,
+   "under_mark": 20,
+   "of": 20,
+   "gear_Nm": 38.9,
+   "stroke_mm": 39.3
+  },
+  "12:1 | 10 kN/m": {
+   "worst_N": 289,
+   "mean_N": 236,
+   "settled": 0,
+   "under_mark": 20,
+   "of": 20,
+   "gear_Nm": 38.9,
+   "stroke_mm": 33.3
+  },
+  "12:1 | 10 kN/m | our rotor": {
+   "worst_N": 277,
+   "mean_N": 223,
+   "settled": 0,
+   "under_mark": 20,
+   "of": 20,
+   "gear_Nm": 37.3,
+   "stroke_mm": 33.2
+  },
+  "15:1 | 10 kN/m": {
+   "worst_N": 279,
+   "mean_N": 225,
+   "settled": 0,
+   "under_mark": 20,
+   "of": 20,
+   "gear_Nm": 37.6,
+   "stroke_mm": 33.2
+  },
+  "15:1 | 10 kN/m | our rotor": {
+   "worst_N": 260,
+   "mean_N": 205,
+   "settled": 0,
+   "under_mark": 20,
+   "of": 20,
+   "gear_Nm": 35.3,
+   "stroke_mm": 33.3
+  }
+ },
+ "other_motors": {
+  "MAD8318 at 15:1": {
+   "worst_N": 875,
+   "mean_N": 501,
+   "settled": 20,
+   "under_mark": 5,
+   "of": 20,
+   "gear_Nm": 113.8,
+   "stroke_mm": 29.9
+  },
+  "U13II at 15:1": {
+   "worst_N": 929,
+   "mean_N": 534,
+   "settled": 20,
+   "under_mark": 3,
+   "of": 20,
+   "gear_Nm": 121.8,
+   "stroke_mm": 29.9
+  },
+  "U15II at 10:1": {
+   "worst_N": 1036,
+   "mean_N": 602,
+   "settled": 12,
+   "under_mark": 1,
+   "of": 20,
+   "gear_Nm": 137.6,
+   "stroke_mm": 31.2
+  }
+ }
+}

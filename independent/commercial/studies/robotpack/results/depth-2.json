@@ -1,0 +1,372 @@
+{
+"label": "our simulation",
+"command": "independent/commercial/bin/light python3 -B -m independent.commercial.studies.robotpack.runs depth-2",
+"results": {
+"confirmation 12, half knee angle .5": {
+"up": true,
+"fell_s": null,
+"tilt_deg": 4.1,
+"plan_done": true,
+"volts_top": [
+37.81,
+37.81,
+37.81,
+37.81
+],
+"volts_low": [
+37.64,
+37.64,
+37.66,
+37.66
+],
+"amps_1ms": [
+2.3,
+2.1,
+0.1,
+0.1
+],
+"amps_back_1ms": [
+0.1,
+0.2,
+0.0,
+0.0
+],
+"battery_a": [
+-0.2,
+4.5
+],
+"clamp_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"clamp_w": 0,
+"diode_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"worst_err": [
+"left_knee",
+3.66
+],
+"heavy_nm": 30.9,
+"heavy_a": 34.4,
+"arm_nm": 2.1,
+"arm_a": 1.6,
+"drive_faults": {},
+"stops": [],
+"seen_cross": 0.0322,
+"limits": "wide",
+"planned_heavy_nm": 26.7,
+"planned_arm_nm": 1.4
+},
+"confirmation 13, half knee angle .5": {
+"up": true,
+"fell_s": null,
+"tilt_deg": 5.2,
+"plan_done": true,
+"volts_top": [
+37.81,
+37.81,
+37.81,
+37.81
+],
+"volts_low": [
+37.64,
+37.64,
+37.66,
+37.66
+],
+"amps_1ms": [
+2.0,
+2.4,
+0.1,
+0.1
+],
+"amps_back_1ms": [
+0.1,
+0.2,
+0.0,
+0.0
+],
+"battery_a": [
+-0.2,
+4.4
+],
+"clamp_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"clamp_w": 0,
+"diode_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"worst_err": [
+"right_knee",
+4.03
+],
+"heavy_nm": 34.8,
+"heavy_a": 36.4,
+"arm_nm": 1.8,
+"arm_a": 1.7,
+"drive_faults": {},
+"stops": [],
+"seen_cross": 0.0375,
+"limits": "wide",
+"planned_heavy_nm": 26.7,
+"planned_arm_nm": 1.4
+},
+"confirmation 14, half knee angle .5": {
+"up": true,
+"fell_s": null,
+"tilt_deg": 2.2,
+"plan_done": true,
+"volts_top": [
+37.81,
+37.81,
+37.81,
+37.81
+],
+"volts_low": [
+37.66,
+37.66,
+37.68,
+37.68
+],
+"amps_1ms": [
+1.7,
+2.0,
+0.1,
+0.1
+],
+"amps_back_1ms": [
+0.2,
+0.2,
+0.0,
+0.0
+],
+"battery_a": [
+-0.2,
+3.8
+],
+"clamp_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"clamp_w": 0,
+"diode_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"worst_err": [
+"right_knee",
+2.82
+],
+"heavy_nm": 30.3,
+"heavy_a": 32.3,
+"arm_nm": 2.0,
+"arm_a": 1.6,
+"drive_faults": {},
+"stops": [],
+"seen_cross": 0.0248,
+"limits": "wide",
+"planned_heavy_nm": 26.7,
+"planned_arm_nm": 1.4
+},
+"confirmation 15, half knee angle .5": {
+"up": true,
+"fell_s": null,
+"tilt_deg": 1.9,
+"plan_done": true,
+"volts_top": [
+37.81,
+37.81,
+37.81,
+37.81
+],
+"volts_low": [
+37.66,
+37.66,
+37.68,
+37.68
+],
+"amps_1ms": [
+2.0,
+1.8,
+0.1,
+0.1
+],
+"amps_back_1ms": [
+0.2,
+0.2,
+0.0,
+0.0
+],
+"battery_a": [
+-0.2,
+3.8
+],
+"clamp_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"clamp_w": 0,
+"diode_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"worst_err": [
+"left_knee",
+2.39
+],
+"heavy_nm": 30.9,
+"heavy_a": 32.0,
+"arm_nm": 1.7,
+"arm_a": 1.7,
+"drive_faults": {},
+"stops": [],
+"seen_cross": 0.0176,
+"limits": "wide",
+"planned_heavy_nm": 26.7,
+"planned_arm_nm": 1.4
+},
+"confirmation 16, half knee angle .5": {
+"up": true,
+"fell_s": null,
+"tilt_deg": 2.5,
+"plan_done": true,
+"volts_top": [
+37.81,
+37.81,
+37.81,
+37.81
+],
+"volts_low": [
+37.65,
+37.65,
+37.68,
+37.68
+],
+"amps_1ms": [
+1.9,
+2.1,
+0.1,
+0.1
+],
+"amps_back_1ms": [
+0.2,
+0.2,
+0.0,
+0.0
+],
+"battery_a": [
+-0.2,
+4.1
+],
+"clamp_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"clamp_w": 0,
+"diode_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"worst_err": [
+"right_knee",
+2.84
+],
+"heavy_nm": 31.0,
+"heavy_a": 33.0,
+"arm_nm": 1.8,
+"arm_a": 1.7,
+"drive_faults": {},
+"stops": [],
+"seen_cross": 0.0222,
+"limits": "wide",
+"planned_heavy_nm": 26.7,
+"planned_arm_nm": 1.4
+},
+"confirmation 17, half knee angle .5": {
+"up": true,
+"fell_s": null,
+"tilt_deg": 6.2,
+"plan_done": true,
+"volts_top": [
+37.81,
+37.81,
+37.81,
+37.81
+],
+"volts_low": [
+37.63,
+37.63,
+37.66,
+37.66
+],
+"amps_1ms": [
+2.3,
+2.3,
+0.1,
+0.1
+],
+"amps_back_1ms": [
+0.2,
+0.1,
+0.0,
+0.0
+],
+"battery_a": [
+-0.2,
+4.7
+],
+"clamp_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"clamp_w": 0,
+"diode_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"worst_err": [
+"right_knee",
+4.35
+],
+"heavy_nm": 34.4,
+"heavy_a": 35.7,
+"arm_nm": 2.2,
+"arm_a": 1.7,
+"drive_faults": {},
+"stops": [],
+"seen_cross": 0.04,
+"limits": "wide",
+"planned_heavy_nm": 26.7,
+"planned_arm_nm": 1.4
+}
+}
+}

@@ -1,0 +1,16 @@
+source	sha256 (16)	from	used for (read 2026-12-22)
+TI DRV8323 SLVSDJ3D	1f0e4231093b6bc2	ti.com/lit/ds/symlink/drv8323.pdf	p.12 pin limits; p.14-18 gate currents, delays, trip levels; p.35-39, 49 trip rules
+TI DRV8353 SLVSDY6A	8bb3a1d29ec9ea07	ti.com/lit/ds/symlink/drv8353.pdf	p.10 pin limits; p.14, 16 gate currents, trip levels; p.52 slow turn-off after a fault
+onsemi FDMT80080DC/D	4eef3150f287aa12	onsemi.com	p.1-2 ratings; p.5 safe area and pulse power, read by eye
+Toshiba TPN19008QM product page	web page	toshiba.semicon-storage.com/us/semiconductor/product/mosfets/12v-300v-mosfets/detail.TPN19008QM.html	80 V, 34 A, 57 W, 19 mohm. Data sheet PDF refused (403), copy timed out: pulsed current and breakdown energy UNREAD
+onsemi MBR1H100SF/D	97451f8c64cf8375	onsemi.com	p.2 ratings, p.3 fig 2 and 4
+Vishay V10P10 89006	a373079249334747	vishay.com/docs/89006	p.1 surge 180 A for 10 ms, p.2-3 forward voltage
+TI INA296 SBOSA04D	248f118e429a27da	ti.com	p.4 inputs +-30 V
+Eaton Bussmann JJN 1025, Dec 2016	b7baceb9680d6ab5	cdn.eicom.ru/media/PDF/593846.pdf	p.1 160 V dc, 20 kA dc; p.3 melting curve, read by eye
+Eaton EVM10 ELX1304, Jan 2026	56b340ce6e7f8962	farnell.com/datasheets/4810345.pdf	p.2 500 V dc, 20 kA
+Bel 0ACH	29f48256b5ea3339	belfuse.com	p.1 1000 A dc: rejected
+Littelfuse MIDI 498	f84bc6d25ef11554	littelfuse.com	32 V, 1000 A: rejected
+Sensata GV24	8b8c1da59f30e8ea	assets.rs-online.com/v1678789118/Datasheets/f6335f709bf431fe7393bfa0ceba5ca2.pdf	p.1 breaks 3000 A at 400 V, carries 4000 A for 20 ms; p.2 release 12 ms
+Sensata GV21	dac10afaae9998d4	sensata.com	p.2 switching chart ends near 220 A
+TI TPS4811-Q1 SLUSEE5E	3cfe41fef1407b85	ti.com	p.7 CS+ to CS- at most 0.3 V; p.8-10 trip 35-45 mV, 1.6 us at most
+TI CSD19532Q5B	353ce937cff0b719	ti.com	p.1 100 V, 400 A pulsed, 274 mJ

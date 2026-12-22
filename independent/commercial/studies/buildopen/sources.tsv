@@ -1,0 +1,15 @@
+# name	url	commit	licence file (path in repo)	what it covers
+ODriveHardware	https://github.com/odriverobotics/ODriveHardware	079f30ac58f193226fcc552e4d6ba24553027ee1	LICENSE	ODrive v1-v3.5 board files
+Tinymovr	https://github.com/tinymovr/Tinymovr	52519558b567ea1d2597784d4d3f249dac540668	hardware/LICENSE	Tinymovr R3, R5, M5
+Cheap-FOCer-2	https://github.com/shamansystems/Cheap-FOCer-2	c6852fba7ad925dff2006687ad09305694e4694d	README.md	Cheap FOCer 2, VESC 6 based
+bldc-hardware	https://github.com/vedderb/bldc-hardware	f1c65014d0caab5d99d888fc3025377861ac6ae2	README.md	VESC 4.12
+VESC6_OPEN_HARDWARE	https://github.com/craigg96/VESC6_OPEN_HARDWARE	1a11171913bd54e77269862e8c9f013df70e8481	LICENSE	Community board from the VESC 6 schematics
+3phase_integrated	https://github.com/bgkatz/3phase_integrated	c15b16dc92d122c04732fde64bb4a1e36651e8fb	LICENSE	Mini Cheetah driver (Ben Katz)
+open_robot_actuator_hardware	https://github.com/open-dynamic-robot-initiative/open_robot_actuator_hardware	66af1522b4fba0ec4a1d7790e66f5e4652208d30	LICENSE	ODRI micro driver v2
+open-motor-driver-initiative	https://github.com/open-dynamic-robot-initiative/open-motor-driver-initiative	7c935402ec492b8c63faf8e48f80b26c8638fe5e	LICENSE	uOmodri, successor of the ODRI micro driver
+SimpleFOCMini	https://github.com/simplefoc/SimpleFOCMini	36469954fa6c82073743aabc020a3f2bc2e57a44	LICENSE	SimpleFOCMini v2
+SimpleFOC-DriveShield	https://github.com/simplefoc/SimpleFOC-DriveShield	35659c49a760abe026e26f8aefa257e6ef762c91	LICENSE	SimpleFOC Drive Shield
+RoboMotor	https://github.com/baoqi-zhong/RoboMotor	46ce39f9309144cc8188189de3c590481ae94a43	LICENSE	RoboMotor GIM6010 V2 and M3508
+Dagor-Brushless-Controller	https://github.com/byDagor/Dagor-Brushless-Controller	7ed3c2f8b59181543c62872d1792d43e3d374eac	LICENSE	Dagor Alpha
+MESC_FOC_ESC	https://github.com/davidmolony/MESC_FOC_ESC	0894c6b28ff915d71f7fb4fb8f169e0d44fd1a05	Licence.md	MESC R2.2
+Spectral-Micro-BLDC-controller	https://github.com/PCrnjak/Spectral-Micro-BLDC-controller	810e9e6bf97e3f96c22db74dbec8e8b6d1d9cec3	LICENSE	Spectral Micro

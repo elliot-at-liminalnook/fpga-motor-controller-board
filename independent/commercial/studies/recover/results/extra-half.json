@@ -1,0 +1,198 @@
+{
+"label": "our simulation",
+"command": "RTIMEOUT=600 independent/commercial/bin/light python3 -B -m independent.commercial.studies.recover.extra half",
+"results": {
+"deep crouch, 1 kg in the left hand, trim 0.5": {
+"up": 10,
+"finished": 9,
+"of": 12,
+"runs": [
+{
+"up": false,
+"finished": false,
+"tilt": 34.4,
+"stops": [
+[
+"track",
+"left_knee",
+1.499
+],
+[
+"cross",
+"right_knee",
+1.53
+]
+]
+},
+{
+"up": true,
+"finished": true,
+"tilt": 2.1,
+"stops": []
+},
+{
+"up": true,
+"finished": true,
+"tilt": 1.9,
+"stops": []
+},
+{
+"up": true,
+"finished": true,
+"tilt": 2.7,
+"stops": []
+},
+{
+"up": true,
+"finished": true,
+"tilt": 2.4,
+"stops": []
+},
+{
+"up": true,
+"finished": true,
+"tilt": 1.9,
+"stops": []
+},
+{
+"up": true,
+"finished": false,
+"tilt": 7.0,
+"stops": [
+[
+"cross",
+"left_knee",
+1.442
+]
+]
+},
+{
+"up": true,
+"finished": true,
+"tilt": 3.9,
+"stops": []
+},
+{
+"up": false,
+"finished": false,
+"tilt": 34.4,
+"stops": [
+[
+"track",
+"left_knee",
+1.442
+],
+[
+"cross",
+"right_knee",
+1.514
+]
+]
+},
+{
+"up": true,
+"finished": true,
+"tilt": 2.5,
+"stops": []
+},
+{
+"up": true,
+"finished": true,
+"tilt": 3.4,
+"stops": []
+},
+{
+"up": true,
+"finished": true,
+"tilt": 4.5,
+"stops": []
+}
+]
+},
+"deep crouch, 1 kg in the left hand, trim 1.5": {
+"up": 11,
+"finished": 11,
+"of": 12,
+"runs": [
+{
+"up": false,
+"finished": false,
+"tilt": 34.4,
+"stops": [
+[
+"track",
+"left_ankle_roll",
+2.604
+]
+]
+},
+{
+"up": true,
+"finished": true,
+"tilt": 2.2,
+"stops": []
+},
+{
+"up": true,
+"finished": true,
+"tilt": 5.5,
+"stops": []
+},
+{
+"up": true,
+"finished": true,
+"tilt": 2.4,
+"stops": []
+},
+{
+"up": true,
+"finished": true,
+"tilt": 3.1,
+"stops": []
+},
+{
+"up": true,
+"finished": true,
+"tilt": 3.1,
+"stops": []
+},
+{
+"up": true,
+"finished": true,
+"tilt": 2.5,
+"stops": []
+},
+{
+"up": true,
+"finished": true,
+"tilt": 2.6,
+"stops": []
+},
+{
+"up": true,
+"finished": true,
+"tilt": 1.7,
+"stops": []
+},
+{
+"up": true,
+"finished": true,
+"tilt": 1.4,
+"stops": []
+},
+{
+"up": true,
+"finished": true,
+"tilt": 2.6,
+"stops": []
+},
+{
+"up": true,
+"finished": true,
+"tilt": 1.6,
+"stops": []
+}
+]
+}
+}
+}

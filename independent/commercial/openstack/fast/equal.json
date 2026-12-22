@@ -1,0 +1,2445 @@
+{
+ "command": "independent/commercial/bin/light python3 -B -m independent.commercial.openstack.fast.equal PART, for each of small robot big switch mixed cable units safety, then without PART",
+ "label": "our simulation; level switch also executes the maker's control source",
+ "made_utc": "2026-12-22 09:12 UTC",
+ "tolerance": 1e-09,
+ "library": "fast-a475f6c9fb12.so",
+ "runs": 70,
+ "equal": 70,
+ "messages": 512526,
+ "numbers": 11721264,
+ "largest_difference": 0.0,
+ "all": [
+  {
+   "test": "hello",
+   "note": "",
+   "why": "",
+   "robot": "mj5208_arm",
+   "level": "joint",
+   "unit": "nominal",
+   "extra": {},
+   "joints": 1,
+   "equal": true,
+   "ok": {
+    "messages": true,
+    "numbers": true,
+    "ending": true,
+    "checks": true,
+    "verdict": true,
+    "counts": true,
+    "limits": true
+   },
+   "messages": 702,
+   "signals": 29,
+   "numbers": 20329,
+   "largest_difference": 0.0,
+   "where": "",
+   "verdict": "pass",
+   "ended": "finished",
+   "python_cpu_s": 0.114,
+   "compiled_cpu_s": 0.012,
+   "simulated_s": 0.7000000000000001
+  },
+  {
+   "test": "swing",
+   "note": "",
+   "why": "",
+   "robot": "mj5208_arm",
+   "level": "joint",
+   "unit": "nominal",
+   "extra": {},
+   "joints": 1,
+   "equal": true,
+   "ok": {
+    "messages": true,
+    "numbers": true,
+    "ending": true,
+    "checks": true,
+    "verdict": true,
+    "counts": true,
+    "limits": true
+   },
+   "messages": 1102,
+   "signals": 29,
+   "numbers": 31929,
+   "largest_difference": 0.0,
+   "where": "",
+   "verdict": "pass",
+   "ended": "finished",
+   "python_cpu_s": 0.193,
+   "compiled_cpu_s": 0.018,
+   "simulated_s": 1.1
+  },
+  {
+   "test": "hold",
+   "note": "",
+   "why": "",
+   "robot": "mj5208_arm",
+   "level": "joint",
+   "unit": "nominal",
+   "extra": {},
+   "joints": 1,
+   "equal": true,
+   "ok": {
+    "messages": true,
+    "numbers": true,
+    "ending": true,
+    "checks": true,
+    "verdict": true,
+    "counts": true,
+    "limits": true
+   },
+   "messages": 602,
+   "signals": 29,
+   "numbers": 17429,
+   "largest_difference": 0.0,
+   "where": "",
+   "verdict": "pass",
+   "ended": "finished",
+   "python_cpu_s": 0.105,
+   "compiled_cpu_s": 0.011,
+   "simulated_s": 0.6
+  },
+  {
+   "test": "ring",
+   "note": "",
+   "why": "",
+   "robot": "mj5208_arm_ring",
+   "level": "joint",
+   "unit": "nominal",
+   "extra": {},
+   "joints": 1,
+   "equal": true,
+   "ok": {
+    "messages": true,
+    "numbers": true,
+    "ending": true,
+    "checks": true,
+    "verdict": true,
+    "counts": true,
+    "limits": true
+   },
+   "messages": 1002,
+   "signals": 29,
+   "numbers": 116029,
+   "largest_difference": 0.0,
+   "where": "",
+   "verdict": "pass",
+   "ended": "finished",
+   "python_cpu_s": 0.209,
+   "compiled_cpu_s": 0.019,
+   "simulated_s": 1.0
+  },
+  {
+   "test": "quiet",
+   "note": "",
+   "why": "",
+   "robot": "mj5208_arm_quiet",
+   "level": "joint",
+   "unit": "nominal",
+   "extra": {},
+   "joints": 1,
+   "equal": true,
+   "ok": {
+    "messages": true,
+    "numbers": true,
+    "ending": true,
+    "checks": true,
+    "verdict": true,
+    "counts": true,
+    "limits": true
+   },
+   "messages": 1002,
+   "signals": 29,
+   "numbers": 116029,
+   "largest_difference": 0.0,
+   "where": "",
+   "verdict": "pass",
+   "ended": "finished",
+   "python_cpu_s": 0.209,
+   "compiled_cpu_s": 0.017,
+   "simulated_s": 1.0
+  },
+  {
+   "test": "slip",
+   "note": "",
+   "why": "knee is +0.062 rad from its target",
+   "robot": "mj5208_arm",
+   "level": "joint",
+   "unit": "nominal",
+   "extra": {},
+   "joints": 1,
+   "equal": true,
+   "ok": {
+    "messages": true,
+    "numbers": true,
+    "ending": true,
+    "checks": true,
+    "verdict": true,
+    "counts": true,
+    "limits": true
+   },
+   "messages": 602,
+   "signals": 29,
+   "numbers": 17429,
+   "largest_difference": 0.0,
+   "where": "",
+   "verdict": "pass",
+   "ended": "aborted",
+   "python_cpu_s": 0.094,
+   "compiled_cpu_s": 0.01,
+   "simulated_s": 0.6
+  },
+  {
+   "test": "slip_small",
+   "note": "",
+   "why": "",
+   "robot": "mj5208_arm",
+   "level": "joint",
+   "unit": "nominal",
+   "extra": {},
+   "joints": 1,
+   "equal": true,
+   "ok": {
+    "messages": true,
+    "numbers": true,
+    "ending": true,
+    "checks": true,
+    "verdict": true,
+    "counts": true,
+    "limits": true
+   },
+   "messages": 602,
+   "signals": 29,
+   "numbers": 17429,
+   "largest_difference": 0.0,
+   "where": "",
+   "verdict": "pass",
+   "ended": "finished",
+   "python_cpu_s": 0.106,
+   "compiled_cpu_s": 0.011,
+   "simulated_s": 0.6
+  },
+  {
+   "test": "freeze",
+   "note": "",
+   "why": "knee is +0.052 rad from its target",
+   "robot": "mj5208_arm",
+   "level": "joint",
+   "unit": "nominal",
+   "extra": {},
+   "joints": 1,
+   "equal": true,
+   "ok": {
+    "messages": true,
+    "numbers": true,
+    "ending": true,
+    "checks": true,
+    "verdict": true,
+    "counts": true,
+    "limits": true
+   },
+   "messages": 802,
+   "signals": 29,
+   "numbers": 23229,
+   "largest_difference": 0.0,
+   "where": "",
+   "verdict": "pass",
+   "ended": "aborted",
+   "python_cpu_s": 0.127,
+   "compiled_cpu_s": 0.013,
+   "simulated_s": 0.8
+  },
+  {
+   "test": "silent",
+   "note": "",
+   "why": "knee: last answer is 0.102 s old, too old to read its position",
+   "robot": "mj5208_arm",
+   "level": "joint",
+   "unit": "nominal",
+   "extra": {},
+   "joints": 1,
+   "equal": true,
+   "ok": {
+    "messages": true,
+    "numbers": true,
+    "ending": true,
+    "checks": true,
+    "verdict": true,
+    "counts": true,
+    "limits": true
+   },
+   "messages": 527,
+   "signals": 29,
+   "numbers": 17429,
+   "largest_difference": 0.0,
+   "where": "",
+   "verdict": "pass",
+   "ended": "stale",
+   "python_cpu_s": 0.099,
+   "compiled_cpu_s": 0.011,
+   "simulated_s": 0.6
+  },
+  {
+   "test": "step",
+   "note": "",
+   "why": "",
+   "robot": "knee1",
+   "level": "joint",
+   "unit": "nominal",
+   "extra": {},
+   "joints": 1,
+   "equal": true,
+   "ok": {
+    "messages": true,
+    "numbers": true,
+    "ending": true,
+    "checks": true,
+    "verdict": true,
+    "counts": true,
+    "limits": true
+   },
+   "messages": 1202,
+   "signals": 29,
+   "numbers": 34829,
+   "largest_difference": 0.0,
+   "where": "",
+   "verdict": "pass",
+   "ended": "finished",
+   "python_cpu_s": 0.212,
+   "compiled_cpu_s": 0.021,
+   "simulated_s": 1.2
+  },
+  {
+   "test": "touch",
+   "note": "",
+   "why": "",
+   "robot": "knee1",
+   "level": "joint",
+   "unit": "nominal",
+   "extra": {},
+   "joints": 1,
+   "equal": true,
+   "ok": {
+    "messages": true,
+    "numbers": true,
+    "ending": true,
+    "checks": true,
+    "verdict": true,
+    "counts": true,
+    "limits": true
+   },
+   "messages": 1702,
+   "signals": 29,
+   "numbers": 49329,
+   "largest_difference": 0.0,
+   "where": "",
+   "verdict": "pass",
+   "ended": "finished",
+   "python_cpu_s": 0.453,
+   "compiled_cpu_s": 0.037,
+   "simulated_s": 1.7000000000000002
+  },
+  {
+   "test": "slip",
+   "note": "",
+   "why": "left_knee is -0.063 rad from its target",
+   "robot": "knee1",
+   "level": "joint",
+   "unit": "nominal",
+   "extra": {},
+   "joints": 1,
+   "equal": true,
+   "ok": {
+    "messages": true,
+    "numbers": true,
+    "ending": true,
+    "checks": true,
+    "verdict": true,
+    "counts": true,
+    "limits": true
+   },
+   "messages": 902,
+   "signals": 29,
+   "numbers": 26129,
+   "largest_difference": 0.0,
+   "where": "",
+   "verdict": "pass",
+   "ended": "aborted",
+   "python_cpu_s": 0.148,
+   "compiled_cpu_s": 0.016,
+   "simulated_s": 0.9
+  },
+  {
+   "test": "step",
+   "note": "",
+   "why": "",
+   "robot": "leg3",
+   "level": "joint",
+   "unit": "nominal",
+   "extra": {},
+   "joints": 3,
+   "equal": true,
+   "ok": {
+    "messages": true,
+    "numbers": true,
+    "ending": true,
+    "checks": true,
+    "verdict": true,
+    "counts": true,
+    "limits": true
+   },
+   "messages": 3606,
+   "signals": 71,
+   "numbers": 85271,
+   "largest_difference": 0.0,
+   "where": "",
+   "verdict": "pass",
+   "ended": "finished",
+   "python_cpu_s": 0.333,
+   "compiled_cpu_s": 0.049,
+   "simulated_s": 1.2
+  },
+  {
+   "test": "touch",
+   "note": "",
+   "why": "",
+   "robot": "leg3",
+   "level": "joint",
+   "unit": "nominal",
+   "extra": {},
+   "joints": 3,
+   "equal": true,
+   "ok": {
+    "messages": true,
+    "numbers": true,
+    "ending": true,
+    "checks": true,
+    "verdict": true,
+    "counts": true,
+    "limits": true
+   },
+   "messages": 5106,
+   "signals": 71,
+   "numbers": 120771,
+   "largest_difference": 0.0,
+   "where": "",
+   "verdict": "pass",
+   "ended": "finished",
+   "python_cpu_s": 0.599,
+   "compiled_cpu_s": 0.075,
+   "simulated_s": 1.7000000000000002
+  },
+  {
+   "test": "slip",
+   "note": "",
+   "why": "left_knee is -0.064 rad from its target",
+   "robot": "leg3",
+   "level": "joint",
+   "unit": "nominal",
+   "extra": {},
+   "joints": 3,
+   "equal": true,
+   "ok": {
+    "messages": true,
+    "numbers": true,
+    "ending": true,
+    "checks": true,
+    "verdict": true,
+    "counts": true,
+    "limits": true
+   },
+   "messages": 2706,
+   "signals": 71,
+   "numbers": 63971,
+   "largest_difference": 0.0,
+   "where": "",
+   "verdict": "pass",
+   "ended": "aborted",
+   "python_cpu_s": 0.225,
+   "compiled_cpu_s": 0.034,
+   "simulated_s": 0.9
+  },
+  {
+   "test": "step",
+   "note": "",
+   "why": "",
+   "robot": "robot24",
+   "level": "joint",
+   "unit": "nominal",
+   "extra": {},
+   "joints": 24,
+   "equal": true,
+   "ok": {
+    "messages": true,
+    "numbers": true,
+    "ending": true,
+    "checks": true,
+    "verdict": true,
+    "counts": true,
+    "limits": true
+   },
+   "messages": 28848,
+   "signals": 512,
+   "numbers": 614912,
+   "largest_difference": 0.0,
+   "where": "",
+   "verdict": "pass",
+   "ended": "finished",
+   "python_cpu_s": 1.481,
+   "compiled_cpu_s": 0.344,
+   "simulated_s": 1.2
+  },
+  {
+   "test": "touch",
+   "note": "",
+   "why": "",
+   "robot": "robot24",
+   "level": "joint",
+   "unit": "nominal",
+   "extra": {},
+   "joints": 24,
+   "equal": true,
+   "ok": {
+    "messages": true,
+    "numbers": true,
+    "ending": true,
+    "checks": true,
+    "verdict": true,
+    "counts": true,
+    "limits": true
+   },
+   "messages": 40848,
+   "signals": 512,
+   "numbers": 870912,
+   "largest_difference": 0.0,
+   "where": "",
+   "verdict": "pass",
+   "ended": "finished",
+   "python_cpu_s": 2.219,
+   "compiled_cpu_s": 0.494,
+   "simulated_s": 1.7000000000000002
+  },
+  {
+   "test": "slip",
+   "note": "",
+   "why": "left_knee is -0.064 rad from its target",
+   "robot": "robot24",
+   "level": "joint",
+   "unit": "nominal",
+   "extra": {},
+   "joints": 24,
+   "equal": true,
+   "ok": {
+    "messages": true,
+    "numbers": true,
+    "ending": true,
+    "checks": true,
+    "verdict": true,
+    "counts": true,
+    "limits": true
+   },
+   "messages": 21648,
+   "signals": 512,
+   "numbers": 461312,
+   "largest_difference": 0.0,
+   "where": "",
+   "verdict": "pass",
+   "ended": "aborted",
+   "python_cpu_s": 0.982,
+   "compiled_cpu_s": 0.236,
+   "simulated_s": 0.9
+  },
+  {
+   "test": "stand",
+   "note": "",
+   "why": "",
+   "robot": "stand24",
+   "level": "joint",
+   "unit": "nominal",
+   "extra": {},
+   "joints": 24,
+   "equal": true,
+   "ok": {
+    "messages": true,
+    "numbers": true,
+    "ending": true,
+    "checks": true,
+    "verdict": true,
+    "counts": true,
+    "limits": true
+   },
+   "messages": 38448,
+   "signals": 512,
+   "numbers": 819712,
+   "largest_difference": 0.0,
+   "where": "",
+   "verdict": "pass",
+   "ended": "finished",
+   "python_cpu_s": 2.12,
+   "compiled_cpu_s": 0.489,
+   "simulated_s": 1.6
+  },
+  {
+   "test": "step",
+   "note": "",
+   "why": "",
+   "robot": "robot48",
+   "level": "joint",
+   "unit": "nominal",
+   "extra": {},
+   "joints": 48,
+   "equal": true,
+   "ok": {
+    "messages": true,
+    "numbers": true,
+    "ending": true,
+    "checks": true,
+    "verdict": true,
+    "counts": true,
+    "limits": true
+   },
+   "messages": 57696,
+   "signals": 1016,
+   "numbers": 1220216,
+   "largest_difference": 0.0,
+   "where": "",
+   "verdict": "pass",
+   "ended": "finished",
+   "python_cpu_s": 2.774,
+   "compiled_cpu_s": 0.713,
+   "simulated_s": 1.2
+  },
+  {
+   "test": "slip",
+   "note": "",
+   "why": "left_knee is -0.064 rad from its target",
+   "robot": "robot48",
+   "level": "joint",
+   "unit": "nominal",
+   "extra": {},
+   "joints": 48,
+   "equal": true,
+   "ok": {
+    "messages": true,
+    "numbers": true,
+    "ending": true,
+    "checks": true,
+    "verdict": true,
+    "counts": true,
+    "limits": true
+   },
+   "messages": 43296,
+   "signals": 1016,
+   "numbers": 915416,
+   "largest_difference": 0.0,
+   "where": "",
+   "verdict": "pass",
+   "ended": "aborted",
+   "python_cpu_s": 2.328,
+   "compiled_cpu_s": 0.747,
+   "simulated_s": 0.9
+  },
+  {
+   "test": "hello",
+   "note": "",
+   "why": "",
+   "robot": "mj5208_arm",
+   "level": "switch",
+   "unit": "nominal",
+   "extra": {},
+   "joints": 1,
+   "equal": true,
+   "ok": {
+    "messages": true,
+    "numbers": true,
+    "ending": true,
+    "checks": true,
+    "verdict": true,
+    "counts": true,
+    "limits": true
+   },
+   "messages": 702,
+   "signals": 29,
+   "numbers": 20329,
+   "largest_difference": 0.0,
+   "where": "",
+   "verdict": "pass",
+   "ended": "finished",
+   "python_cpu_s": 0.782,
+   "compiled_cpu_s": 0.457,
+   "simulated_s": 0.7000000000000001
+  },
+  {
+   "test": "swing",
+   "note": "",
+   "why": "",
+   "robot": "mj5208_arm",
+   "level": "switch",
+   "unit": "nominal",
+   "extra": {},
+   "joints": 1,
+   "equal": true,
+   "ok": {
+    "messages": true,
+    "numbers": true,
+    "ending": true,
+    "checks": true,
+    "verdict": true,
+    "counts": true,
+    "limits": true
+   },
+   "messages": 1102,
+   "signals": 29,
+   "numbers": 31929,
+   "largest_difference": 0.0,
+   "where": "",
+   "verdict": "pass",
+   "ended": "finished",
+   "python_cpu_s": 1.122,
+   "compiled_cpu_s": 0.818,
+   "simulated_s": 1.1
+  },
+  {
+   "test": "hold",
+   "note": "",
+   "why": "",
+   "robot": "mj5208_arm",
+   "level": "switch",
+   "unit": "nominal",
+   "extra": {},
+   "joints": 1,
+   "equal": true,
+   "ok": {
+    "messages": true,
+    "numbers": true,
+    "ending": true,
+    "checks": true,
+    "verdict": true,
+    "counts": true,
+    "limits": true
+   },
+   "messages": 602,
+   "signals": 29,
+   "numbers": 17429,
+   "largest_difference": 0.0,
+   "where": "",
+   "verdict": "pass",
+   "ended": "finished",
+   "python_cpu_s": 0.583,
+   "compiled_cpu_s": 0.421,
+   "simulated_s": 0.6
+  },
+  {
+   "test": "ring",
+   "note": "",
+   "why": "",
+   "robot": "mj5208_arm_ring",
+   "level": "switch",
+   "unit": "nominal",
+   "extra": {},
+   "joints": 1,
+   "equal": true,
+   "ok": {
+    "messages": true,
+    "numbers": true,
+    "ending": true,
+    "checks": true,
+    "verdict": true,
+    "counts": true,
+    "limits": true
+   },
+   "messages": 1002,
+   "signals": 29,
+   "numbers": 116029,
+   "largest_difference": 0.0,
+   "where": "",
+   "verdict": "pass",
+   "ended": "finished",
+   "python_cpu_s": 1.458,
+   "compiled_cpu_s": 0.998,
+   "simulated_s": 1.0
+  },
+  {
+   "test": "quiet",
+   "note": "",
+   "why": "",
+   "robot": "mj5208_arm_quiet",
+   "level": "switch",
+   "unit": "nominal",
+   "extra": {},
+   "joints": 1,
+   "equal": true,
+   "ok": {
+    "messages": true,
+    "numbers": true,
+    "ending": true,
+    "checks": true,
+    "verdict": true,
+    "counts": true,
+    "limits": true
+   },
+   "messages": 1002,
+   "signals": 29,
+   "numbers": 116029,
+   "largest_difference": 0.0,
+   "where": "",
+   "verdict": "pass",
+   "ended": "finished",
+   "python_cpu_s": 1.018,
+   "compiled_cpu_s": 0.81,
+   "simulated_s": 1.0
+  },
+  {
+   "test": "slip",
+   "note": "",
+   "why": "knee is +0.062 rad from its target",
+   "robot": "mj5208_arm",
+   "level": "switch",
+   "unit": "nominal",
+   "extra": {},
+   "joints": 1,
+   "equal": true,
+   "ok": {
+    "messages": true,
+    "numbers": true,
+    "ending": true,
+    "checks": true,
+    "verdict": true,
+    "counts": true,
+    "limits": true
+   },
+   "messages": 602,
+   "signals": 29,
+   "numbers": 17429,
+   "largest_difference": 0.0,
+   "where": "",
+   "verdict": "pass",
+   "ended": "aborted",
+   "python_cpu_s": 0.333,
+   "compiled_cpu_s": 0.211,
+   "simulated_s": 0.6
+  },
+  {
+   "test": "slip_small",
+   "note": "",
+   "why": "",
+   "robot": "mj5208_arm",
+   "level": "switch",
+   "unit": "nominal",
+   "extra": {},
+   "joints": 1,
+   "equal": true,
+   "ok": {
+    "messages": true,
+    "numbers": true,
+    "ending": true,
+    "checks": true,
+    "verdict": true,
+    "counts": true,
+    "limits": true
+   },
+   "messages": 602,
+   "signals": 29,
+   "numbers": 17429,
+   "largest_difference": 0.0,
+   "where": "",
+   "verdict": "pass",
+   "ended": "finished",
+   "python_cpu_s": 0.631,
+   "compiled_cpu_s": 0.452,
+   "simulated_s": 0.6
+  },
+  {
+   "test": "freeze",
+   "note": "",
+   "why": "knee is +0.052 rad from its target",
+   "robot": "mj5208_arm",
+   "level": "switch",
+   "unit": "nominal",
+   "extra": {},
+   "joints": 1,
+   "equal": true,
+   "ok": {
+    "messages": true,
+    "numbers": true,
+    "ending": true,
+    "checks": true,
+    "verdict": true,
+    "counts": true,
+    "limits": true
+   },
+   "messages": 802,
+   "signals": 29,
+   "numbers": 23229,
+   "largest_difference": 0.0,
+   "where": "",
+   "verdict": "pass",
+   "ended": "aborted",
+   "python_cpu_s": 0.443,
+   "compiled_cpu_s": 0.288,
+   "simulated_s": 0.8
+  },
+  {
+   "test": "silent",
+   "note": "",
+   "why": "knee: last answer is 0.102 s old, too old to read its position",
+   "robot": "mj5208_arm",
+   "level": "switch",
+   "unit": "nominal",
+   "extra": {},
+   "joints": 1,
+   "equal": true,
+   "ok": {
+    "messages": true,
+    "numbers": true,
+    "ending": true,
+    "checks": true,
+    "verdict": true,
+    "counts": true,
+    "limits": true
+   },
+   "messages": 527,
+   "signals": 29,
+   "numbers": 17429,
+   "largest_difference": 0.0,
+   "where": "",
+   "verdict": "pass",
+   "ended": "stale",
+   "python_cpu_s": 0.538,
+   "compiled_cpu_s": 0.401,
+   "simulated_s": 0.6
+  },
+  {
+   "test": "step",
+   "note": "",
+   "why": "",
+   "robot": "knee1",
+   "level": "switch",
+   "unit": "nominal",
+   "extra": {},
+   "joints": 1,
+   "equal": true,
+   "ok": {
+    "messages": true,
+    "numbers": true,
+    "ending": true,
+    "checks": true,
+    "verdict": true,
+    "counts": true,
+    "limits": true
+   },
+   "messages": 1202,
+   "signals": 29,
+   "numbers": 34829,
+   "largest_difference": 0.0,
+   "where": "",
+   "verdict": "pass",
+   "ended": "finished",
+   "python_cpu_s": 1.096,
+   "compiled_cpu_s": 0.925,
+   "simulated_s": 1.2
+  },
+  {
+   "test": "touch",
+   "note": "",
+   "why": "",
+   "robot": "knee1",
+   "level": "switch",
+   "unit": "nominal",
+   "extra": {},
+   "joints": 1,
+   "equal": true,
+   "ok": {
+    "messages": true,
+    "numbers": true,
+    "ending": true,
+    "checks": true,
+    "verdict": true,
+    "counts": true,
+    "limits": true
+   },
+   "messages": 1702,
+   "signals": 29,
+   "numbers": 49329,
+   "largest_difference": 0.0,
+   "where": "",
+   "verdict": "pass",
+   "ended": "finished",
+   "python_cpu_s": 1.753,
+   "compiled_cpu_s": 1.339,
+   "simulated_s": 1.7000000000000002
+  },
+  {
+   "test": "slip",
+   "note": "",
+   "why": "left_knee is -0.063 rad from its target",
+   "robot": "knee1",
+   "level": "switch",
+   "unit": "nominal",
+   "extra": {},
+   "joints": 1,
+   "equal": true,
+   "ok": {
+    "messages": true,
+    "numbers": true,
+    "ending": true,
+    "checks": true,
+    "verdict": true,
+    "counts": true,
+    "limits": true
+   },
+   "messages": 902,
+   "signals": 29,
+   "numbers": 26129,
+   "largest_difference": 0.0,
+   "where": "",
+   "verdict": "pass",
+   "ended": "aborted",
+   "python_cpu_s": 0.57,
+   "compiled_cpu_s": 0.383,
+   "simulated_s": 0.9
+  },
+  {
+   "test": "slip",
+   "note": "",
+   "why": "left_knee is -0.064 rad from its target",
+   "robot": "leg3",
+   "level": "switch",
+   "unit": "nominal",
+   "extra": {},
+   "joints": 3,
+   "equal": true,
+   "ok": {
+    "messages": true,
+    "numbers": true,
+    "ending": true,
+    "checks": true,
+    "verdict": true,
+    "counts": true,
+    "limits": true
+   },
+   "messages": 2706,
+   "signals": 71,
+   "numbers": 63971,
+   "largest_difference": 0.0,
+   "where": "",
+   "verdict": "pass",
+   "ended": "aborted",
+   "python_cpu_s": 1.328,
+   "compiled_cpu_s": 0.954,
+   "simulated_s": 0.9
+  },
+  {
+   "test": "step",
+   "note": "",
+   "why": "",
+   "robot": "robot24",
+   "level": "mixed",
+   "unit": "nominal",
+   "extra": {},
+   "joints": 24,
+   "equal": true,
+   "ok": {
+    "messages": true,
+    "numbers": true,
+    "ending": true,
+    "checks": true,
+    "verdict": true,
+    "counts": true,
+    "limits": true
+   },
+   "messages": 28848,
+   "signals": 512,
+   "numbers": 614912,
+   "largest_difference": 0.0,
+   "where": "",
+   "verdict": "pass",
+   "ended": "finished",
+   "python_cpu_s": 2.369,
+   "compiled_cpu_s": 1.117,
+   "simulated_s": 1.2
+  },
+  {
+   "test": "touch",
+   "note": "",
+   "why": "",
+   "robot": "robot24",
+   "level": "mixed",
+   "unit": "nominal",
+   "extra": {},
+   "joints": 24,
+   "equal": true,
+   "ok": {
+    "messages": true,
+    "numbers": true,
+    "ending": true,
+    "checks": true,
+    "verdict": true,
+    "counts": true,
+    "limits": true
+   },
+   "messages": 40848,
+   "signals": 512,
+   "numbers": 870912,
+   "largest_difference": 0.0,
+   "where": "",
+   "verdict": "pass",
+   "ended": "finished",
+   "python_cpu_s": 3.6,
+   "compiled_cpu_s": 1.657,
+   "simulated_s": 1.7000000000000002
+  },
+  {
+   "test": "slip",
+   "note": "",
+   "why": "left_knee is -0.064 rad from its target",
+   "robot": "robot24",
+   "level": "mixed",
+   "unit": "nominal",
+   "extra": {},
+   "joints": 24,
+   "equal": true,
+   "ok": {
+    "messages": true,
+    "numbers": true,
+    "ending": true,
+    "checks": true,
+    "verdict": true,
+    "counts": true,
+    "limits": true
+   },
+   "messages": 21648,
+   "signals": 512,
+   "numbers": 461312,
+   "largest_difference": 0.0,
+   "where": "",
+   "verdict": "pass",
+   "ended": "aborted",
+   "python_cpu_s": 1.37,
+   "compiled_cpu_s": 0.567,
+   "simulated_s": 0.9
+  },
+  {
+   "test": "step",
+   "note": "",
+   "why": "",
+   "robot": "leg3",
+   "level": "joint",
+   "unit": "nominal",
+   "extra": {
+    "bus": "mjcanfd"
+   },
+   "joints": 3,
+   "equal": true,
+   "ok": {
+    "messages": true,
+    "numbers": true,
+    "ending": true,
+    "checks": true,
+    "verdict": true,
+    "counts": true,
+    "limits": true
+   },
+   "messages": 3606,
+   "signals": 71,
+   "numbers": 85271,
+   "largest_difference": 0.0,
+   "where": "",
+   "verdict": "pass",
+   "ended": "finished",
+   "python_cpu_s": 0.35,
+   "compiled_cpu_s": 0.05,
+   "simulated_s": 1.2
+  },
+  {
+   "test": "slip",
+   "note": "",
+   "why": "left_knee is -0.060 rad from its target",
+   "robot": "leg3",
+   "level": "joint",
+   "unit": "nominal",
+   "extra": {
+    "bus": "pcie"
+   },
+   "joints": 3,
+   "equal": true,
+   "ok": {
+    "messages": true,
+    "numbers": true,
+    "ending": true,
+    "checks": true,
+    "verdict": true,
+    "counts": true,
+    "limits": true
+   },
+   "messages": 2706,
+   "signals": 71,
+   "numbers": 63971,
+   "largest_difference": 0.0,
+   "where": "",
+   "verdict": "pass",
+   "ended": "aborted",
+   "python_cpu_s": 0.234,
+   "compiled_cpu_s": 0.036,
+   "simulated_s": 0.9
+  },
+  {
+   "test": "slip",
+   "note": "",
+   "why": "left_knee is -0.062 rad from its target",
+   "robot": "robot24",
+   "level": "joint",
+   "unit": "nominal",
+   "extra": {
+    "bus": "mjcanfd"
+   },
+   "joints": 24,
+   "equal": true,
+   "ok": {
+    "messages": true,
+    "numbers": true,
+    "ending": true,
+    "checks": true,
+    "verdict": true,
+    "counts": true,
+    "limits": true
+   },
+   "messages": 21648,
+   "signals": 512,
+   "numbers": 461312,
+   "largest_difference": 0.0,
+   "where": "",
+   "verdict": "pass",
+   "ended": "aborted",
+   "python_cpu_s": 1.052,
+   "compiled_cpu_s": 0.238,
+   "simulated_s": 0.9
+  },
+  {
+   "test": "step",
+   "note": "",
+   "why": "",
+   "robot": "leg3",
+   "level": "joint",
+   "unit": "nominal",
+   "extra": {
+    "fault": [
+     {
+      "t": 0.2,
+      "until": 0.5,
+      "target": "bus:0",
+      "type": "frame_loss",
+      "value": 0.3
+     }
+    ]
+   },
+   "joints": 3,
+   "equal": true,
+   "ok": {
+    "messages": true,
+    "numbers": true,
+    "ending": true,
+    "checks": true,
+    "verdict": true,
+    "counts": true,
+    "limits": true
+   },
+   "messages": 3384,
+   "signals": 71,
+   "numbers": 85271,
+   "largest_difference": 0.0,
+   "where": "",
+   "verdict": "pass",
+   "ended": "finished",
+   "python_cpu_s": 0.421,
+   "compiled_cpu_s": 0.058,
+   "simulated_s": 1.2
+  },
+  {
+   "test": "step",
+   "note": "",
+   "why": "left_knee is +0.106 rad from its target",
+   "robot": "leg3",
+   "level": "joint",
+   "unit": "nominal",
+   "extra": {
+    "fault": [
+     {
+      "t": 0.3,
+      "target": "bus:0",
+      "type": "bus_lost"
+     }
+    ]
+   },
+   "joints": 3,
+   "equal": true,
+   "ok": {
+    "messages": true,
+    "numbers": true,
+    "ending": true,
+    "checks": true,
+    "verdict": true,
+    "counts": true,
+    "limits": true
+   },
+   "messages": 2256,
+   "signals": 71,
+   "numbers": 85271,
+   "largest_difference": 0.0,
+   "where": "",
+   "verdict": "fail",
+   "ended": "aborted",
+   "python_cpu_s": 0.313,
+   "compiled_cpu_s": 0.054,
+   "simulated_s": 1.2
+  },
+  {
+   "test": "step",
+   "note": "",
+   "why": "left_knee is +0.100 rad from its target",
+   "robot": "leg3",
+   "level": "joint",
+   "unit": "nominal",
+   "extra": {
+    "fault": [
+     {
+      "t": 0.3,
+      "target": "left_knee",
+      "type": "gate_off"
+     }
+    ]
+   },
+   "joints": 3,
+   "equal": true,
+   "ok": {
+    "messages": true,
+    "numbers": true,
+    "ending": true,
+    "checks": true,
+    "verdict": true,
+    "counts": true,
+    "limits": true
+   },
+   "messages": 3606,
+   "signals": 71,
+   "numbers": 85271,
+   "largest_difference": 0.0,
+   "where": "",
+   "verdict": "fail",
+   "ended": "aborted",
+   "python_cpu_s": 0.359,
+   "compiled_cpu_s": 0.051,
+   "simulated_s": 1.2
+  },
+  {
+   "test": "step",
+   "note": "",
+   "why": "",
+   "robot": "leg3",
+   "level": "joint",
+   "unit": "development:0",
+   "extra": {},
+   "joints": 3,
+   "equal": true,
+   "ok": {
+    "messages": true,
+    "numbers": true,
+    "ending": true,
+    "checks": true,
+    "verdict": true,
+    "counts": true,
+    "limits": true
+   },
+   "messages": 3606,
+   "signals": 71,
+   "numbers": 85271,
+   "largest_difference": 0.0,
+   "where": "",
+   "verdict": "pass",
+   "ended": "finished",
+   "python_cpu_s": 0.544,
+   "compiled_cpu_s": 0.073,
+   "simulated_s": 1.2
+  },
+  {
+   "test": "step",
+   "note": "",
+   "why": "",
+   "robot": "leg3",
+   "level": "joint",
+   "unit": "development:1",
+   "extra": {},
+   "joints": 3,
+   "equal": true,
+   "ok": {
+    "messages": true,
+    "numbers": true,
+    "ending": true,
+    "checks": true,
+    "verdict": true,
+    "counts": true,
+    "limits": true
+   },
+   "messages": 3606,
+   "signals": 71,
+   "numbers": 85271,
+   "largest_difference": 0.0,
+   "where": "",
+   "verdict": "pass",
+   "ended": "finished",
+   "python_cpu_s": 0.491,
+   "compiled_cpu_s": 0.06,
+   "simulated_s": 1.2
+  },
+  {
+   "test": "touch",
+   "note": "",
+   "why": "",
+   "robot": "leg3",
+   "level": "joint",
+   "unit": "development:0",
+   "extra": {},
+   "joints": 3,
+   "equal": true,
+   "ok": {
+    "messages": true,
+    "numbers": true,
+    "ending": true,
+    "checks": true,
+    "verdict": true,
+    "counts": true,
+    "limits": true
+   },
+   "messages": 5106,
+   "signals": 71,
+   "numbers": 120771,
+   "largest_difference": 0.0,
+   "where": "",
+   "verdict": "pass",
+   "ended": "finished",
+   "python_cpu_s": 0.818,
+   "compiled_cpu_s": 0.103,
+   "simulated_s": 1.7000000000000002
+  },
+  {
+   "test": "touch",
+   "note": "",
+   "why": "",
+   "robot": "leg3",
+   "level": "joint",
+   "unit": "development:1",
+   "extra": {},
+   "joints": 3,
+   "equal": true,
+   "ok": {
+    "messages": true,
+    "numbers": true,
+    "ending": true,
+    "checks": true,
+    "verdict": true,
+    "counts": true,
+    "limits": true
+   },
+   "messages": 5106,
+   "signals": 71,
+   "numbers": 120771,
+   "largest_difference": 0.0,
+   "where": "",
+   "verdict": "pass",
+   "ended": "finished",
+   "python_cpu_s": 0.786,
+   "compiled_cpu_s": 0.096,
+   "simulated_s": 1.7000000000000002
+  },
+  {
+   "test": "stand",
+   "note": "",
+   "why": "",
+   "robot": "stand24",
+   "level": "joint",
+   "unit": "development:0",
+   "extra": {},
+   "joints": 24,
+   "equal": true,
+   "ok": {
+    "messages": true,
+    "numbers": true,
+    "ending": true,
+    "checks": true,
+    "verdict": true,
+    "counts": true,
+    "limits": true
+   },
+   "messages": 38448,
+   "signals": 512,
+   "numbers": 819712,
+   "largest_difference": 0.0,
+   "where": "",
+   "verdict": "pass",
+   "ended": "finished",
+   "python_cpu_s": 2.811,
+   "compiled_cpu_s": 0.588,
+   "simulated_s": 1.6
+  },
+  {
+   "test": "stand",
+   "note": "",
+   "why": "",
+   "robot": "stand24",
+   "level": "joint",
+   "unit": "development:1",
+   "extra": {},
+   "joints": 24,
+   "equal": true,
+   "ok": {
+    "messages": true,
+    "numbers": true,
+    "ending": true,
+    "checks": true,
+    "verdict": true,
+    "counts": true,
+    "limits": true
+   },
+   "messages": 38448,
+   "signals": 512,
+   "numbers": 819712,
+   "largest_difference": 0.0,
+   "where": "",
+   "verdict": "pass",
+   "ended": "finished",
+   "python_cpu_s": 2.676,
+   "compiled_cpu_s": 0.502,
+   "simulated_s": 1.6
+  },
+  {
+   "test": "step",
+   "note": "reversed joint",
+   "why": "",
+   "robot": "knee1",
+   "level": "joint",
+   "unit": "nominal",
+   "extra": {
+    "args": {
+     "moves": {
+      "left_knee": [
+       [
+        0.1,
+        0.5,
+        0.5
+       ]
+      ]
+     }
+    },
+    "check": [],
+    "duration_s": 0.9
+   },
+   "joints": 1,
+   "equal": true,
+   "ok": {
+    "messages": true,
+    "numbers": true,
+    "ending": true,
+    "checks": true,
+    "verdict": true,
+    "counts": true,
+    "limits": true
+   },
+   "messages": 902,
+   "signals": 29,
+   "numbers": 26129,
+   "largest_difference": 0.0,
+   "where": "",
+   "verdict": "pass",
+   "ended": "finished",
+   "python_cpu_s": 0.197,
+   "compiled_cpu_s": 0.017,
+   "simulated_s": 0.9
+  },
+  {
+   "test": "step",
+   "note": "reversed joint",
+   "why": "",
+   "robot": "knee1",
+   "level": "switch",
+   "unit": "nominal",
+   "extra": {
+    "args": {
+     "moves": {
+      "left_knee": [
+       [
+        0.1,
+        0.5,
+        0.5
+       ]
+      ]
+     }
+    },
+    "check": [],
+    "duration_s": 0.9
+   },
+   "joints": 1,
+   "equal": true,
+   "ok": {
+    "messages": true,
+    "numbers": true,
+    "ending": true,
+    "checks": true,
+    "verdict": true,
+    "counts": true,
+    "limits": true
+   },
+   "messages": 902,
+   "signals": 29,
+   "numbers": 26129,
+   "largest_difference": 0.0,
+   "where": "",
+   "verdict": "pass",
+   "ended": "finished",
+   "python_cpu_s": 0.847,
+   "compiled_cpu_s": 0.61,
+   "simulated_s": 0.9
+  },
+  {
+   "test": "step",
+   "note": "target passes the end stop",
+   "why": "left_knee: target 2.404 rad is outside -0.05..2.4. 2.40385 rad is 138 degrees; for 2.40385 degrees write deg(2.40385).",
+   "robot": "knee1",
+   "level": "joint",
+   "unit": "nominal",
+   "extra": {
+    "args": {
+     "moves": {
+      "left_knee": [
+       [
+        0.1,
+        1.4,
+        3.0
+       ]
+      ]
+     }
+    },
+    "check": [],
+    "duration_s": 1.6
+   },
+   "joints": 1,
+   "equal": true,
+   "ok": {
+    "messages": true,
+    "numbers": true,
+    "ending": true,
+    "checks": true,
+    "verdict": true,
+    "counts": true,
+    "limits": true
+   },
+   "messages": 1602,
+   "signals": 29,
+   "numbers": 46429,
+   "largest_difference": 0.0,
+   "where": "",
+   "verdict": "fail",
+   "ended": "refused",
+   "python_cpu_s": 0.264,
+   "compiled_cpu_s": 0.026,
+   "simulated_s": 1.6
+  },
+  {
+   "test": "step",
+   "note": "target moves too fast",
+   "why": "left_knee: target jumps 0.01744 rad in one cycle, the speed limit allows 0.01602.",
+   "robot": "knee1",
+   "level": "joint",
+   "unit": "nominal",
+   "extra": {
+    "args": {
+     "moves": {
+      "left_knee": [
+       [
+        0.1,
+        0.05,
+        1.0
+       ]
+      ]
+     }
+    },
+    "check": [],
+    "duration_s": 0.9
+   },
+   "joints": 1,
+   "equal": true,
+   "ok": {
+    "messages": true,
+    "numbers": true,
+    "ending": true,
+    "checks": true,
+    "verdict": true,
+    "counts": true,
+    "limits": true
+   },
+   "messages": 902,
+   "signals": 29,
+   "numbers": 26129,
+   "largest_difference": 0.0,
+   "where": "",
+   "verdict": "fail",
+   "ended": "refused",
+   "python_cpu_s": 0.133,
+   "compiled_cpu_s": 0.014,
+   "simulated_s": 0.9
+  },
+  {
+   "test": "step",
+   "note": "target far off, in degrees by mistake",
+   "why": "left_knee: target 20 rad is outside -0.05..2.4. 20 rad is 1146 degrees; for 20 degrees write deg(20).",
+   "robot": "knee1",
+   "level": "joint",
+   "unit": "nominal",
+   "extra": {
+    "args": {
+     "moves": {
+      "left_knee": [
+       [
+        0.1,
+        0.0005,
+        20.0
+       ]
+      ]
+     }
+    },
+    "check": [],
+    "duration_s": 0.9
+   },
+   "joints": 1,
+   "equal": true,
+   "ok": {
+    "messages": true,
+    "numbers": true,
+    "ending": true,
+    "checks": true,
+    "verdict": true,
+    "counts": true,
+    "limits": true
+   },
+   "messages": 902,
+   "signals": 29,
+   "numbers": 26129,
+   "largest_difference": 0.0,
+   "where": "",
+   "verdict": "fail",
+   "ended": "refused",
+   "python_cpu_s": 0.133,
+   "compiled_cpu_s": 0.014,
+   "simulated_s": 0.9
+  },
+  {
+   "test": "step",
+   "note": "speed clamped",
+   "why": "",
+   "robot": "knee1",
+   "level": "joint",
+   "unit": "nominal",
+   "extra": {
+    "args": {
+     "moves": {
+      "left_knee": [
+       [
+        0.1,
+        0.5,
+        0.5
+       ]
+      ]
+     }
+    },
+    "check": [],
+    "duration_s": 0.9
+   },
+   "joints": 1,
+   "equal": true,
+   "ok": {
+    "messages": true,
+    "numbers": true,
+    "ending": true,
+    "checks": true,
+    "verdict": true,
+    "counts": true,
+    "limits": true
+   },
+   "messages": 902,
+   "signals": 29,
+   "numbers": 26129,
+   "largest_difference": 0.0,
+   "where": "",
+   "verdict": "pass",
+   "ended": "finished",
+   "python_cpu_s": 0.161,
+   "compiled_cpu_s": 0.016,
+   "simulated_s": 0.9
+  },
+  {
+   "test": "step",
+   "note": "torque clamped",
+   "why": "left_knee is +0.103 rad from its target",
+   "robot": "knee1",
+   "level": "joint",
+   "unit": "nominal",
+   "extra": {
+    "args": {
+     "moves": {
+      "left_knee": [
+       [
+        0.1,
+        0.5,
+        0.5
+       ]
+      ]
+     }
+    },
+    "check": [],
+    "duration_s": 0.9
+   },
+   "joints": 1,
+   "equal": true,
+   "ok": {
+    "messages": true,
+    "numbers": true,
+    "ending": true,
+    "checks": true,
+    "verdict": true,
+    "counts": true,
+    "limits": true
+   },
+   "messages": 902,
+   "signals": 29,
+   "numbers": 26129,
+   "largest_difference": 0.0,
+   "where": "",
+   "verdict": "fail",
+   "ended": "aborted",
+   "python_cpu_s": 0.139,
+   "compiled_cpu_s": 0.015,
+   "simulated_s": 0.9
+  },
+  {
+   "test": "step",
+   "note": "negative stiffness",
+   "why": "left_knee: negative stiffness or damping",
+   "robot": "knee1",
+   "level": "joint",
+   "unit": "nominal",
+   "extra": {
+    "args": {
+     "moves": {
+      "left_knee": [
+       [
+        0.1,
+        0.5,
+        0.5
+       ]
+      ]
+     },
+     "stiffness": {
+      "left_knee": -0.5
+     }
+    },
+    "check": [],
+    "duration_s": 0.9
+   },
+   "joints": 1,
+   "equal": true,
+   "ok": {
+    "messages": true,
+    "numbers": true,
+    "ending": true,
+    "checks": true,
+    "verdict": true,
+    "counts": true,
+    "limits": true
+   },
+   "messages": 902,
+   "signals": 29,
+   "numbers": 26129,
+   "largest_difference": 0.0,
+   "where": "",
+   "verdict": "fail",
+   "ended": "refused",
+   "python_cpu_s": 0.131,
+   "compiled_cpu_s": 0.014,
+   "simulated_s": 0.9
+  },
+  {
+   "test": "step",
+   "note": "target is not a number",
+   "why": "ValueError: left_knee velocity is nan",
+   "robot": "knee1",
+   "level": "joint",
+   "unit": "nominal",
+   "extra": {
+    "args": {
+     "moves": {
+      "left_knee": [
+       [
+        0.1,
+        0.5,
+        NaN
+       ]
+      ]
+     }
+    },
+    "check": [],
+    "duration_s": 0.9
+   },
+   "joints": 1,
+   "equal": true,
+   "ok": {
+    "messages": true,
+    "numbers": true,
+    "ending": true,
+    "checks": true,
+    "verdict": true,
+    "counts": true,
+    "limits": true
+   },
+   "messages": 902,
+   "signals": 29,
+   "numbers": 26129,
+   "largest_difference": 0.0,
+   "where": "",
+   "verdict": "fail",
+   "ended": "error",
+   "python_cpu_s": 0.132,
+   "compiled_cpu_s": 0.014,
+   "simulated_s": 0.9
+  },
+  {
+   "test": "step",
+   "note": "target is infinite",
+   "why": "ValueError: left_knee velocity is nan",
+   "robot": "knee1",
+   "level": "joint",
+   "unit": "nominal",
+   "extra": {
+    "args": {
+     "moves": {
+      "left_knee": [
+       [
+        0.1,
+        0.5,
+        Infinity
+       ]
+      ]
+     }
+    },
+    "check": [],
+    "duration_s": 0.9
+   },
+   "joints": 1,
+   "equal": true,
+   "ok": {
+    "messages": true,
+    "numbers": true,
+    "ending": true,
+    "checks": true,
+    "verdict": true,
+    "counts": true,
+    "limits": true
+   },
+   "messages": 902,
+   "signals": 29,
+   "numbers": 26129,
+   "largest_difference": 0.0,
+   "where": "",
+   "verdict": "fail",
+   "ended": "error",
+   "python_cpu_s": 0.133,
+   "compiled_cpu_s": 0.014,
+   "simulated_s": 0.9
+  },
+  {
+   "test": "step",
+   "note": "drive reports a fault: overtemperature",
+   "why": "left_knee: drive reports overtemp, code 38, mode 1",
+   "robot": "knee1",
+   "level": "joint",
+   "unit": "nominal",
+   "extra": {
+    "args": {
+     "moves": {
+      "left_knee": [
+       [
+        0.1,
+        0.5,
+        0.5
+       ]
+      ]
+     }
+    },
+    "check": [],
+    "duration_s": 0.9
+   },
+   "joints": 1,
+   "equal": true,
+   "ok": {
+    "messages": true,
+    "numbers": true,
+    "ending": true,
+    "checks": true,
+    "verdict": true,
+    "counts": true,
+    "limits": true
+   },
+   "messages": 902,
+   "signals": 29,
+   "numbers": 26129,
+   "largest_difference": 0.0,
+   "where": "",
+   "verdict": "fail",
+   "ended": "fault",
+   "python_cpu_s": 0.146,
+   "compiled_cpu_s": 0.034,
+   "simulated_s": 0.9
+  },
+  {
+   "test": "step",
+   "note": "drive reports a fault: voltage",
+   "why": "left_knee: drive reports voltage, code 40, mode 1",
+   "robot": "knee1",
+   "level": "joint",
+   "unit": "nominal",
+   "extra": {
+    "args": {
+     "moves": {
+      "left_knee": [
+       [
+        0.1,
+        0.5,
+        0.5
+       ]
+      ]
+     }
+    },
+    "check": [],
+    "duration_s": 0.9
+   },
+   "joints": 1,
+   "equal": true,
+   "ok": {
+    "messages": true,
+    "numbers": true,
+    "ending": true,
+    "checks": true,
+    "verdict": true,
+    "counts": true,
+    "limits": true
+   },
+   "messages": 902,
+   "signals": 29,
+   "numbers": 26129,
+   "largest_difference": 0.0,
+   "where": "",
+   "verdict": "fail",
+   "ended": "fault",
+   "python_cpu_s": 0.153,
+   "compiled_cpu_s": 0.036,
+   "simulated_s": 0.9
+  },
+  {
+   "test": "step",
+   "note": "drive reports a fault: encoder",
+   "why": "left_knee: drive reports encoder, code 32, mode 1",
+   "robot": "knee1",
+   "level": "joint",
+   "unit": "nominal",
+   "extra": {
+    "args": {
+     "moves": {
+      "left_knee": [
+       [
+        0.1,
+        0.5,
+        0.5
+       ]
+      ]
+     }
+    },
+    "check": [],
+    "duration_s": 0.9
+   },
+   "joints": 1,
+   "equal": true,
+   "ok": {
+    "messages": true,
+    "numbers": true,
+    "ending": true,
+    "checks": true,
+    "verdict": true,
+    "counts": true,
+    "limits": true
+   },
+   "messages": 902,
+   "signals": 29,
+   "numbers": 26129,
+   "largest_difference": 0.0,
+   "where": "",
+   "verdict": "fail",
+   "ended": "fault",
+   "python_cpu_s": 0.181,
+   "compiled_cpu_s": 0.04,
+   "simulated_s": 0.9
+  },
+  {
+   "test": "step",
+   "note": "drive reports a fault: unknown",
+   "why": "left_knee: drive reports unknown, code 99, mode 1",
+   "robot": "knee1",
+   "level": "joint",
+   "unit": "nominal",
+   "extra": {
+    "args": {
+     "moves": {
+      "left_knee": [
+       [
+        0.1,
+        0.5,
+        0.5
+       ]
+      ]
+     }
+    },
+    "check": [],
+    "duration_s": 0.9
+   },
+   "joints": 1,
+   "equal": true,
+   "ok": {
+    "messages": true,
+    "numbers": true,
+    "ending": true,
+    "checks": true,
+    "verdict": true,
+    "counts": true,
+    "limits": true
+   },
+   "messages": 902,
+   "signals": 29,
+   "numbers": 26129,
+   "largest_difference": 0.0,
+   "where": "",
+   "verdict": "fail",
+   "ended": "fault",
+   "python_cpu_s": 0.161,
+   "compiled_cpu_s": 0.034,
+   "simulated_s": 0.9
+  },
+  {
+   "test": "step",
+   "note": "drive timed out by itself",
+   "why": "left_knee: drive reports timeout, code 0, mode 11",
+   "robot": "knee1",
+   "level": "joint",
+   "unit": "nominal",
+   "extra": {
+    "args": {
+     "moves": {
+      "left_knee": [
+       [
+        0.1,
+        0.5,
+        0.5
+       ]
+      ]
+     }
+    },
+    "check": [],
+    "duration_s": 0.9
+   },
+   "joints": 1,
+   "equal": true,
+   "ok": {
+    "messages": true,
+    "numbers": true,
+    "ending": true,
+    "checks": true,
+    "verdict": true,
+    "counts": true,
+    "limits": true
+   },
+   "messages": 902,
+   "signals": 29,
+   "numbers": 26129,
+   "largest_difference": 0.0,
+   "where": "",
+   "verdict": "fail",
+   "ended": "fault",
+   "python_cpu_s": 0.146,
+   "compiled_cpu_s": 0.034,
+   "simulated_s": 0.9
+  },
+  {
+   "test": "step",
+   "note": "drive switched itself off",
+   "why": "left_knee: drive is switched off although nobody stopped it. Did it restart?",
+   "robot": "knee1",
+   "level": "joint",
+   "unit": "nominal",
+   "extra": {
+    "args": {
+     "moves": {
+      "left_knee": [
+       [
+        0.1,
+        0.5,
+        0.5
+       ]
+      ]
+     }
+    },
+    "check": [],
+    "duration_s": 0.9
+   },
+   "joints": 1,
+   "equal": true,
+   "ok": {
+    "messages": true,
+    "numbers": true,
+    "ending": true,
+    "checks": true,
+    "verdict": true,
+    "counts": true,
+    "limits": true
+   },
+   "messages": 902,
+   "signals": 29,
+   "numbers": 26129,
+   "largest_difference": 0.0,
+   "where": "",
+   "verdict": "fail",
+   "ended": "fault",
+   "python_cpu_s": 0.144,
+   "compiled_cpu_s": 0.033,
+   "simulated_s": 0.9
+  },
+  {
+   "test": "step",
+   "note": "drive never switches on",
+   "why": "did not switch on: left_knee",
+   "robot": "knee1",
+   "level": "joint",
+   "unit": "nominal",
+   "extra": {
+    "args": {
+     "moves": {
+      "left_knee": [
+       [
+        0.1,
+        0.5,
+        0.5
+       ]
+      ]
+     }
+    },
+    "check": [],
+    "duration_s": 0.9
+   },
+   "joints": 1,
+   "equal": true,
+   "ok": {
+    "messages": true,
+    "numbers": true,
+    "ending": true,
+    "checks": true,
+    "verdict": true,
+    "counts": true,
+    "limits": true
+   },
+   "messages": 902,
+   "signals": 29,
+   "numbers": 26129,
+   "largest_difference": 0.0,
+   "where": "",
+   "verdict": "fail",
+   "ended": "fault",
+   "python_cpu_s": 0.142,
+   "compiled_cpu_s": 0.035,
+   "simulated_s": 0.9
+  },
+  {
+   "test": "step",
+   "note": "answers under a wrong address",
+   "why": "left_knee is +0.103 rad from its target",
+   "robot": "knee1",
+   "level": "joint",
+   "unit": "nominal",
+   "extra": {
+    "args": {
+     "moves": {
+      "left_knee": [
+       [
+        0.1,
+        0.5,
+        0.5
+       ]
+      ]
+     }
+    },
+    "check": [],
+    "duration_s": 0.9
+   },
+   "joints": 1,
+   "equal": true,
+   "ok": {
+    "messages": true,
+    "numbers": true,
+    "ending": true,
+    "checks": true,
+    "verdict": true,
+    "counts": true,
+    "limits": true
+   },
+   "messages": 902,
+   "signals": 29,
+   "numbers": 26129,
+   "largest_difference": 0.0,
+   "where": "",
+   "verdict": "fail",
+   "ended": "aborted",
+   "python_cpu_s": 0.138,
+   "compiled_cpu_s": 0.034,
+   "simulated_s": 0.9
+  },
+  {
+   "test": "step",
+   "note": "one joint of three switched itself off",
+   "why": "left_knee: drive is switched off although nobody stopped it. Did it restart?",
+   "robot": "leg3",
+   "level": "joint",
+   "unit": "nominal",
+   "extra": {
+    "args": {
+     "moves": {
+      "left_knee": [
+       [
+        0.1,
+        0.5,
+        0.5
+       ]
+      ]
+     }
+    },
+    "check": [],
+    "duration_s": 0.9
+   },
+   "joints": 3,
+   "equal": true,
+   "ok": {
+    "messages": true,
+    "numbers": true,
+    "ending": true,
+    "checks": true,
+    "verdict": true,
+    "counts": true,
+    "limits": true
+   },
+   "messages": 2706,
+   "signals": 71,
+   "numbers": 63971,
+   "largest_difference": 0.0,
+   "where": "",
+   "verdict": "fail",
+   "ended": "fault",
+   "python_cpu_s": 0.221,
+   "compiled_cpu_s": 0.052,
+   "simulated_s": 0.9
+  },
+  {
+   "test": "step",
+   "note": "carry on without a drive that switched itself off",
+   "why": "",
+   "robot": "leg3",
+   "level": "joint",
+   "unit": "nominal",
+   "extra": {
+    "args": {
+     "moves": {
+      "left_knee": [
+       [
+        0.1,
+        0.5,
+        0.5
+       ]
+      ]
+     }
+    },
+    "check": [],
+    "duration_s": 0.9,
+    "script": "/home/elliot/Projects/fpga-motor-controller-board/independent/commercial/openstack/fast/scripts/carry_on.py"
+   },
+   "joints": 3,
+   "equal": true,
+   "ok": {
+    "messages": true,
+    "numbers": true,
+    "ending": true,
+    "checks": true,
+    "verdict": true,
+    "counts": true,
+    "limits": true
+   },
+   "messages": 2706,
+   "signals": 71,
+   "numbers": 63971,
+   "largest_difference": 0.0,
+   "where": "",
+   "verdict": "pass",
+   "ended": "finished",
+   "python_cpu_s": 0.257,
+   "compiled_cpu_s": 0.056,
+   "simulated_s": 0.9
+  },
+  {
+   "test": "step",
+   "note": "too far from its target",
+   "why": "left_knee is -0.002 rad from its target",
+   "robot": "knee1",
+   "level": "joint",
+   "unit": "nominal",
+   "extra": {
+    "args": {
+     "moves": {
+      "left_knee": [
+       [
+        0.1,
+        0.3,
+        0.8
+       ]
+      ]
+     },
+     "guard_rad": 0.002
+    },
+    "check": [],
+    "duration_s": 0.9
+   },
+   "joints": 1,
+   "equal": true,
+   "ok": {
+    "messages": true,
+    "numbers": true,
+    "ending": true,
+    "checks": true,
+    "verdict": true,
+    "counts": true,
+    "limits": true
+   },
+   "messages": 902,
+   "signals": 29,
+   "numbers": 26129,
+   "largest_difference": 0.0,
+   "where": "",
+   "verdict": "fail",
+   "ended": "aborted",
+   "python_cpu_s": 0.134,
+   "compiled_cpu_s": 0.014,
+   "simulated_s": 0.9
+  }
+ ]
+}

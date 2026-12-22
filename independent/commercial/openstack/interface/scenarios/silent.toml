@@ -1,0 +1,32 @@
+schema = 1
+about = "The computer stops sending. The drive must time out alone, and the script must refuse to carry on with old readings."
+robot = "robots/mj5208_arm"
+script = "scripts/swing.py"
+args = { amplitude_rad = 0.3, swing_hz = 1.0 }
+duration_s = 0.6
+control_hz = 500
+expect = "stale"
+
+[[fault]]
+t = 0.3
+until = 0.45
+target = "host"
+type = "silent"
+[[check]]
+name = "age reached the limit"
+signal = "seen/knee/age_s"
+measure = "max_abs"
+from_s = 0.02
+to_s = 0.45
+limit = 0.152
+at_least = 0.1
+why = "hand: 0.1 s time-out; silence lasts 0.15 s"
+[[check]]
+name = "drive reports its time-out when it can be heard again"
+signal = "seen/knee/fault"
+measure = "first_time_above"
+from_s = 0.3
+above = 0.5
+limit = 0.41
+at_least = 0.4
+why = "hand: last command at 0.300 s plus 0.1 s"

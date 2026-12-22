@@ -1,0 +1,507 @@
+{
+ "label": "our calculation; one need changed at a time",
+ "reach": {
+  "heavy | expected | hold": {
+   "times": 1.435,
+   "value": 24.8,
+   "limit": "motor heat, standing",
+   "example": 17.28,
+   "unit": "N.m held for ever"
+  },
+  "heavy | expected | peak": {
+   "times": 1.949,
+   "value": 67.36,
+   "limit": "drive power limit",
+   "example": 34.56,
+   "unit": "N.m for 200 ms"
+  },
+  "heavy | expected | w": {
+   "times": 1.174,
+   "value": 14.09,
+   "limit": "battery voltage for speed",
+   "example": 12.0,
+   "unit": "rad/s at the peak"
+  },
+  "heavy | expected | acc": {
+   "times": 1.807,
+   "value": 180.74,
+   "limit": "drive power limit",
+   "example": 100.0,
+   "unit": "rad/s2 with the holding load"
+  },
+  "heavy | expected | jl": {
+   "times": 2.243,
+   "value": 0.4,
+   "limit": "drive power limit",
+   "example": 0.18,
+   "unit": "kg m2 of load"
+  },
+  "heavy | bad day | hold": {
+   "times": 1.019,
+   "value": 17.62,
+   "limit": "motor heat, standing",
+   "example": 17.28,
+   "unit": "N.m held for ever"
+  },
+  "heavy | bad day | peak": {
+   "times": 1.621,
+   "value": 56.0,
+   "limit": "drive power limit",
+   "example": 34.56,
+   "unit": "N.m for 200 ms"
+  },
+  "heavy | bad day | w": {
+   "times": 1.083,
+   "value": 12.99,
+   "limit": "battery voltage for speed",
+   "example": 12.0,
+   "unit": "rad/s at the peak"
+  },
+  "heavy | bad day | acc": {
+   "times": 1.438,
+   "value": 143.82,
+   "limit": "drive power limit",
+   "example": 100.0,
+   "unit": "rad/s2 with the holding load"
+  },
+  "heavy | bad day | jl": {
+   "times": 1.656,
+   "value": 0.3,
+   "limit": "drive power limit",
+   "example": 0.18,
+   "unit": "kg m2 of load"
+  },
+  "arm | expected | hold": {
+   "times": 1.941,
+   "value": 6.21,
+   "limit": "motor heat, standing",
+   "example": 3.2,
+   "unit": "N.m held for ever"
+  },
+  "arm | expected | peak": {
+   "times": 3.447,
+   "value": 33.09,
+   "limit": "motor torque",
+   "example": 9.6,
+   "unit": "N.m for 200 ms"
+  },
+  "arm | expected | w": {
+   "times": 3.624,
+   "value": 18.12,
+   "limit": "battery voltage for speed",
+   "example": 5.0,
+   "unit": "rad/s at the peak"
+  },
+  "arm | expected | acc": {
+   "times": 8.0,
+   "value": 400.0,
+   "limit": "not reached",
+   "example": 50.0,
+   "unit": "rad/s2 with the holding load"
+  },
+  "arm | expected | jl": {
+   "times": 8.0,
+   "value": 0.36,
+   "limit": "not reached",
+   "example": 0.045,
+   "unit": "kg m2 of load"
+  },
+  "arm | bad day | hold": {
+   "times": 1.279,
+   "value": 4.09,
+   "limit": "motor heat, standing",
+   "example": 3.2,
+   "unit": "N.m held for ever"
+  },
+  "arm | bad day | peak": {
+   "times": 2.808,
+   "value": 26.95,
+   "limit": "motor torque",
+   "example": 9.6,
+   "unit": "N.m for 200 ms"
+  },
+  "arm | bad day | w": {
+   "times": 3.251,
+   "value": 16.25,
+   "limit": "battery voltage for speed",
+   "example": 5.0,
+   "unit": "rad/s at the peak"
+  },
+  "arm | bad day | acc": {
+   "times": 7.341,
+   "value": 367.03,
+   "limit": "motor torque",
+   "example": 50.0,
+   "unit": "rad/s2 with the holding load"
+  },
+  "arm | bad day | jl": {
+   "times": 8.0,
+   "value": 0.36,
+   "limit": "not reached",
+   "example": 0.045,
+   "unit": "kg m2 of load"
+  }
+ },
+ "changes": {
+  "as chosen": {
+   "expected": {
+    "least": 0.15,
+    "limit": "battery voltage for speed"
+   },
+   "bad day": {
+    "least": 0.019,
+    "limit": "motor heat, standing"
+   }
+  },
+  "gear 10:1": {
+   "expected": {
+    "least": 0.019,
+    "limit": "motor heat, standing"
+   },
+   "bad day": {
+    "least": -0.277,
+    "limit": "motor heat, standing"
+   }
+  },
+  "gear 12:1": {
+   "expected": {
+    "least": 0.226,
+    "limit": "motor heat, standing"
+   },
+   "bad day": {
+    "least": -0.129,
+    "limit": "motor heat, standing"
+   }
+  },
+  "gear 13:1": {
+   "expected": {
+    "least": 0.217,
+    "limit": "battery voltage for speed"
+   },
+   "bad day": {
+    "least": -0.055,
+    "limit": "motor heat, standing"
+   }
+  },
+  "gear 14.5:1": {
+   "expected": {
+    "least": 0.119,
+    "limit": "battery voltage for speed"
+   },
+   "bad day": {
+    "least": 0.042,
+    "limit": "battery voltage for speed"
+   }
+  },
+  "gear 15:1": {
+   "expected": {
+    "least": 0.09,
+    "limit": "battery voltage for speed"
+   },
+   "bad day": {
+    "least": 0.017,
+    "limit": "battery voltage for speed"
+   }
+  },
+  "gear 15.5:1": {
+   "expected": {
+    "least": 0.061,
+    "limit": "battery voltage for speed"
+   },
+   "bad day": {
+    "least": -0.006,
+    "limit": "battery voltage for speed"
+   }
+  },
+  "gear 16:1": {
+   "expected": {
+    "least": 0.034,
+    "limit": "battery voltage for speed"
+   },
+   "bad day": {
+    "least": -0.029,
+    "limit": "battery voltage for speed"
+   }
+  },
+  "8 cells": {
+   "expected": {
+    "least": 0.023,
+    "limit": "battery voltage for speed"
+   },
+   "bad day": {
+    "least": -0.052,
+    "limit": "battery voltage for speed"
+   }
+  },
+  "8 cells, 13.5:1": {
+   "expected": {
+    "least": 0.051,
+    "limit": "battery voltage for speed"
+   },
+   "bad day": {
+    "least": -0.029,
+    "limit": "battery voltage for speed"
+   }
+  },
+  "10 cells": {
+   "expected": {
+    "least": 0.12,
+    "limit": "drive power limit"
+   },
+   "bad day": {
+    "least": -0.056,
+    "limit": "drive power limit"
+   }
+  },
+  "motor loses torque like the small U8": {
+   "expected": {
+    "least": 0.054,
+    "limit": "motor torque"
+   },
+   "bad day": {
+    "least": -1.0,
+    "limit": "motor torque"
+   }
+  },
+  "same, 14.5:1": {
+   "expected": {
+    "least": 0.057,
+    "limit": "battery voltage for speed"
+   },
+   "bad day": {
+    "least": -1.0,
+    "limit": "motor torque"
+   }
+  },
+  "same, 18.5:1": {
+   "expected": {
+    "least": -0.111,
+    "limit": "battery voltage for speed"
+   },
+   "bad day": {
+    "least": -0.209,
+    "limit": "battery voltage for speed"
+   }
+  },
+  "winding cooled 20% better": {
+   "expected": {
+    "least": 0.15,
+    "limit": "battery voltage for speed"
+   },
+   "bad day": {
+    "least": 0.067,
+    "limit": "battery voltage for speed"
+   }
+  },
+  "winding cooled 30% better, 13:1": {
+   "expected": {
+    "least": 0.217,
+    "limit": "battery voltage for speed"
+   },
+   "bad day": {
+    "least": 0.119,
+    "limit": "battery voltage for speed"
+   }
+  },
+  "winding cooled 20% worse": {
+   "expected": {
+    "least": 0.15,
+    "limit": "battery voltage for speed"
+   },
+   "bad day": {
+    "least": -0.07,
+    "limit": "motor heat, standing"
+   }
+  },
+  "heat factor 1.414 instead of 2": {
+   "expected": {
+    "least": 0.15,
+    "limit": "battery voltage for speed"
+   },
+   "bad day": {
+    "least": 0.067,
+    "limit": "battery voltage for speed"
+   }
+  },
+  "motor carries only the load at rest": {
+   "expected": {
+    "least": 0.15,
+    "limit": "battery voltage for speed"
+   },
+   "bad day": {
+    "least": 0.067,
+    "limit": "battery voltage for speed"
+   }
+  },
+  "same, 12.5:1": {
+   "expected": {
+    "least": 0.252,
+    "limit": "battery voltage for speed"
+   },
+   "bad day": {
+    "least": 0.129,
+    "limit": "motor heat, standing"
+   }
+  },
+  "same, 8 cells, 12:1": {
+   "expected": {
+    "least": 0.146,
+    "limit": "battery voltage for speed"
+   },
+   "bad day": {
+    "least": 0.043,
+    "limit": "battery voltage for speed"
+   }
+  },
+  "15 kHz switching, as delivered": {
+   "expected": {
+    "least": 0.19,
+    "limit": "battery voltage for speed"
+   },
+   "bad day": {
+    "least": 0.005,
+    "limit": "drive power limit"
+   }
+  },
+  "finger, c1, 10:1, 6 cells": {
+   "expected": {
+    "least": 0.075,
+    "limit": "motor torque"
+   },
+   "bad day": {
+    "least": -1.0,
+    "limit": "motor torque"
+   }
+  },
+  "finger, c1, 10:1, 9 cells": {
+   "expected": {
+    "least": 0.075,
+    "limit": "motor torque"
+   },
+   "bad day": {
+    "least": -1.0,
+    "limit": "motor torque"
+   }
+  },
+  "finger, c1, 13:1, 6 cells": {
+   "expected": {
+    "least": 0.398,
+    "limit": "motor torque"
+   },
+   "bad day": {
+    "least": 0.009,
+    "limit": "motor torque"
+   }
+  },
+  "finger, c1, 13:1, 9 cells": {
+   "expected": {
+    "least": 0.398,
+    "limit": "motor torque"
+   },
+   "bad day": {
+    "least": 0.009,
+    "limit": "motor torque"
+   }
+  },
+  "finger, c1, 14:1, 6 cells": {
+   "expected": {
+    "least": 0.505,
+    "limit": "motor torque"
+   },
+   "bad day": {
+    "least": 0.086,
+    "limit": "motor torque"
+   }
+  },
+  "finger, c1, 14:1, 9 cells": {
+   "expected": {
+    "least": 0.505,
+    "limit": "motor torque"
+   },
+   "bad day": {
+    "least": 0.086,
+    "limit": "motor torque"
+   }
+  }
+ },
+ "chosen": {
+  "heavy | expected": {
+   "hold_A": 16.725086021384215,
+   "burst_A": 33.51733919782845,
+   "move_A": 47.07947846117705,
+   "least": 0.15037867340842626,
+   "limit": "battery voltage for speed",
+   "margins": {
+    "motor torque": 0.6018243614963925,
+    "motor heat, standing": 0.43222026683315984,
+    "drive heat": 0.710327957244606,
+    "drive current limit": 1.5488812519228543,
+    "battery voltage for speed": 0.15037867340842626,
+    "drive power limit": 0.5900057846745574,
+    "supply spike": 2.6000000000000005
+   },
+   "clamp_room_V": 11.700000000000003,
+   "diode_room_V": 1.056006844626019,
+   "rotor_inertia": 0.10647347199999999
+  },
+  "heavy | bad day": {
+   "hold_A": 20.618942002366012,
+   "burst_A": 41.22678203693212,
+   "move_A": 56.90849958893487,
+   "least": 0.018920082108205394,
+   "limit": "motor heat, standing",
+   "margins": {
+    "motor torque": 0.34485566056692996,
+    "motor heat, standing": 0.018920082108205394,
+    "drive heat": 0.24254678038573085,
+    "drive current limit": 1.1086481082227033,
+    "battery voltage for speed": 0.06663706412807824,
+    "drive power limit": 0.34064944863667224,
+    "supply spike": 2.6000000000000005
+   },
+   "clamp_room_V": 11.700000000000003,
+   "diode_room_V": 0.9936681611553695,
+   "rotor_inertia": 0.10647347199999999
+  },
+  "arm | expected": {
+   "hold_A": 4.547827022375221,
+   "burst_A": 12.700804647160075,
+   "move_A": 13.313970167719475,
+   "least": 0.8433928211202932,
+   "limit": "motor heat, standing",
+   "margins": {
+    "motor torque": 2.2474120184837916,
+    "motor heat, standing": 0.8433928211202932,
+    "drive heat": 1.8523051125593026,
+    "drive current limit": 6.5109076211133505,
+    "battery voltage for speed": 1.7722491591280254,
+    "drive power limit": 12.395684784895003,
+    "supply spike": 2.6000000000000005
+   },
+   "clamp_room_V": 11.700000000000003,
+   "diode_room_V": 0.9910814464598374,
+   "rotor_inertia": 0.02352
+  },
+  "arm | bad day": {
+   "hold_A": 5.975473321858887,
+   "burst_A": 15.831583476764214,
+   "move_A": 16.512878499607986,
+   "least": 0.23048930057467998,
+   "limit": "motor heat, standing",
+   "margins": {
+    "motor torque": 1.6183167724157421,
+    "motor heat, standing": 0.23048930057467998,
+    "drive heat": 0.9768478009875126,
+    "drive current limit": 5.055879355157491,
+    "battery voltage for speed": 1.291303236834013,
+    "drive power limit": 8.446647362641142,
+    "supply spike": 2.6000000000000005
+   },
+   "clamp_room_V": 11.700000000000003,
+   "diode_room_V": 0.9916908897601573,
+   "rotor_inertia": 0.02352
+  }
+ },
+ "loss": {},
+ "eight_cells": {}
+}

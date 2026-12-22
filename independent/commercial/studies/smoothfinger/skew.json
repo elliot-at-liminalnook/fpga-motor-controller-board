@@ -1,0 +1,107 @@
+{
+ "label": "our simulation; pinned project instrument model",
+ "pin": "b4a964611aa18faf94900b588df1fafdd03a2535",
+ "command": "bin/light python3 -B -m studies.smoothfinger.skew",
+ "threshold_n": 1.0,
+ "instruments": 64,
+ "fixed_change_us": {
+  "-10": {
+   "false_contacts": 0,
+   "worst_n": 0.907,
+   "typical_n": 0.651
+  },
+  "-5": {
+   "false_contacts": 0,
+   "worst_n": 0.736,
+   "typical_n": 0.491
+  },
+  "0": {
+   "false_contacts": 0,
+   "worst_n": 0.568,
+   "typical_n": 0.399
+  },
+  "5": {
+   "false_contacts": 0,
+   "worst_n": 0.672,
+   "typical_n": 0.546
+  },
+  "10": {
+   "false_contacts": 0,
+   "worst_n": 0.942,
+   "typical_n": 0.767
+  },
+  "12.5": {
+   "false_contacts": 5,
+   "worst_n": 1.084,
+   "typical_n": 0.884
+  },
+  "15": {
+   "false_contacts": 36,
+   "worst_n": 1.184,
+   "typical_n": 1.011
+  },
+  "17.5": {
+   "false_contacts": 63,
+   "worst_n": 1.293,
+   "typical_n": 1.126
+  },
+  "20": {
+   "false_contacts": 64,
+   "worst_n": 1.445,
+   "typical_n": 1.249
+  },
+  "25": {
+   "false_contacts": 64,
+   "worst_n": 1.718,
+   "typical_n": 1.501
+  },
+  "33.3": {
+   "false_contacts": 64,
+   "worst_n": 2.173,
+   "typical_n": 1.922
+  },
+  "50": {
+   "false_contacts": 64,
+   "worst_n": 2.969,
+   "typical_n": 2.734
+  }
+ },
+ "random_jitter_plus_minus_us": {
+  "1": {
+   "false_contacts": 0,
+   "worst_n": 0.586,
+   "typical_n": 0.403
+  },
+  "5": {
+   "false_contacts": 0,
+   "worst_n": 0.608,
+   "typical_n": 0.436
+  },
+  "10": {
+   "false_contacts": 0,
+   "worst_n": 0.734,
+   "typical_n": 0.486
+  },
+  "25": {
+   "false_contacts": 10,
+   "worst_n": 1.29,
+   "typical_n": 0.827
+  }
+ },
+ "two_free_running_clocks_newest_reading": {
+  "calibration_refused": 0,
+  "false_contacts": 64,
+  "worst_n": 4.11,
+  "typical_n": 1.986
+ },
+ "two_free_running_clocks_time_stamped": {
+  "calibration_refused": 0,
+  "false_contacts": 0,
+  "worst_n": 0.697,
+  "typical_n": 0.417
+ },
+ "hand": {
+  "largest_acceleration_slope_m_s3_over_0.5ms": 52534.602054327435,
+  "n_per_us": 0.05318603111980108
+ }
+}

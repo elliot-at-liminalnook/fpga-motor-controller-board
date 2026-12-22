@@ -1,0 +1,19 @@
+block,part,qty,low,likely,high,job,price_source
+cut,TPS48111LQDGXRQ1,1,2.35,4.50,7.00,"Gate driver with short-circuit trip and precharge output",https://www.digikey.com.mx/en/products/detail/texas-instruments/TPS48111LQDGXRQ1/17748329 (search index)
+cut,CSD19532Q5B,4,1.21,1.66,3.32,"Four in parallel, body diode pointing back to the battery",b4a9646:revc/reference/assembly-prices.csv
+cut,CSS2H-3920R-L500F,1,1.39,1.97,2.95,"0.5 milliohm current sense",b4a9646:revc/reference/interface-prices.csv
+cut,EEH-ZS1J151V at the input,2,1.98,2.15,3.97,"Without it the switch sees 105 V when it opens a short, studies/mincustom/spice.json",b4a9646:revc/reference/interface-prices.csv
+cut,V10P10 from output to ground,2,0.35,0.6,0.9,"Without it the output swings to -70 V, same source",estimate
+cut,Precharge transistor and 15 ohm pulse resistor,1,1.5,2.2,3.0,"Direct connection to empty capacitors draws 808 A, same source",estimate
+clamp,V10P10 across the resistor,1,0.35,0.6,0.9,"Without it the clamp switch sees 106 V, same source",estimate
+clamp,TLV3202AIDGKR,1,1.22,1.51,2.04,"Two comparators: clamp and overvoltage trip",b4a9646:revc/reference/interface-prices.csv
+clamp,UCC27517,1,0.5,1.0,2.0,"Clamp gate driver",estimate
+clamp,CSD19532Q5B,2,1.21,1.66,3.32,"Clamp and discharge switch",b4a9646:revc/reference/assembly-prices.csv
+permit,SN74LVC1G123,1,0.3,0.6,1.2,"One-shot: permission lapses unless retriggered",estimate
+permit,SN74LVC1G74,1,0.3,0.5,1.0,"Trip latch",estimate
+permit,MSPM0G3507SPTR,1,1.83,2.22,3.33,"Reads output sensors and bus, retriggers the one-shot",b4a9646:revc/reference/interface-prices.csv
+permit,TCAN1042HGVDRQ1,1,1.35,1.65,2.23,"Bus listener",b4a9646:revc/reference/interface-prices.csv
+brake,24 V buck converter fed after the cut,1,4,8,15,"Brakes drop when the branch is cut",estimate
+brake,Low-side brake switches,4,0.5,1.0,2.0,"Release one brake at a time",estimate
+common,Connectors small parts and 3.3 V rail,1,10,18,35,"",estimate
+common,Two-layer board assembly and test,1,25,55,110,"Project cost model gives about USD 92 to 124 for the whole card",audit.json supervisor

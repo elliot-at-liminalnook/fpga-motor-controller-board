@@ -1,0 +1,440 @@
+{
+ "pin": "b4a964611aa18faf94900b588df1fafdd03a2535",
+ "label": "project's own cost code executed; every input price is a project estimate or dated listing",
+ "totals": {
+  "region": {
+   "total_USD": 9912.8523,
+   "adapter_USD": 0.0,
+   "lines": {
+    "harness": 1033.7905,
+    "links": 132.0,
+    "infrastructure": 784.0,
+    "mount": 366.0,
+    "installation labour": 468.75,
+    "gateways": 334.2268,
+    "motor cards": 5561.2248,
+    "external adapters": 0.0,
+    "purchased drives and fans": 0.0,
+    "second brake coil cards": 709.6137,
+    "second brake coil services": 523.2,
+    "wire resizing and rerouting": 0.0466
+   },
+   "labour_minutes": 625.0,
+   "cost_kinds": {
+    "material": 2655.934,
+    "unlisted": 1646.0,
+    "laminate": 270.584,
+    "test": 324.75,
+    "assembly": 998.1836
+   },
+   "cards": {
+    "P-m4": 196.6527,
+    "arm-m4": 224.9162,
+    "H-m4": 273.5842,
+    "gateway-spi": 55.7045
+   },
+   "services": {
+    "DC pair": 153.12,
+    "motor pair": 239.52,
+    "main ends": 45.0,
+    "regional ends": 84.0,
+    "signal ends": 264.0,
+    "sensor loom": 58.8,
+    "coil lead": 11.2,
+    "safety pair": 34.8,
+    "motion pair": 14.4,
+    "industrial patch": 25.5,
+    "data ends": 24.0,
+    "logic carrier": 48.0,
+    "switch fixed": 28.0,
+    "switch port": 56.0,
+    "authority port": 96.0,
+    "supply supervision": 120.0,
+    "main control": 180.0,
+    "sink": 180.0,
+    "release converter": 208.0,
+    "attachment": 150.0,
+    "plate P": 32.0,
+    "load P": 480.0,
+    "base P": 560.0,
+    "plate arm": 56.0,
+    "load arm": 760.0,
+    "base arm": 1760.0,
+    "motor brake arm": 800.0,
+    "plate H": 128.0,
+    "load H": 1200.0,
+    "base H": 3040.0,
+    "motor brake H": 1280.0,
+    "position": 1080.0,
+    "battery": 500.0,
+    "host": 300.0,
+    "power conductors": 79.4505
+   },
+   "sensors_USD": 3520.0,
+   "motors_USD": 5360.0
+  },
+  "pair": {
+   "total_USD": 10878.9386,
+   "adapter_USD": 0.0,
+   "lines": {
+    "harness": 1083.2905,
+    "links": 228.0,
+    "infrastructure": 784.0,
+    "mount": 396.0,
+    "installation labour": 495.75,
+    "gateways": 1045.1072,
+    "motor cards": 5613.9307,
+    "external adapters": 0.0,
+    "purchased drives and fans": 0.0,
+    "second brake coil cards": 709.6137,
+    "second brake coil services": 523.2,
+    "wire resizing and rerouting": 0.0466
+   },
+   "labour_minutes": 661.0,
+   "cost_kinds": {
+    "material": 2893.6207,
+    "unlisted": 2009.0,
+    "laminate": 321.184,
+    "test": 381.75,
+    "assembly": 1053.4832
+   },
+   "cards": {
+    "P-ecp": 200.2888,
+    "arm-ecp": 228.5523,
+    "H-ecp": 272.9002,
+    "gateway-pair": 87.0923
+   },
+   "services": {
+    "DC pair": 153.12,
+    "motor pair": 239.52,
+    "main ends": 45.0,
+    "regional ends": 84.0,
+    "signal ends": 264.0,
+    "sensor loom": 58.8,
+    "coil lead": 11.2,
+    "safety pair": 34.8,
+    "motion pair": 14.4,
+    "industrial patch": 51.0,
+    "data ends": 48.0,
+    "logic carrier": 96.0,
+    "switch fixed": 28.0,
+    "switch port": 104.0,
+    "authority port": 96.0,
+    "supply supervision": 120.0,
+    "main control": 180.0,
+    "sink": 180.0,
+    "release converter": 208.0,
+    "attachment": 180.0,
+    "plate P": 32.0,
+    "load P": 480.0,
+    "base P": 560.0,
+    "plate arm": 56.0,
+    "load arm": 760.0,
+    "base arm": 1760.0,
+    "motor brake arm": 800.0,
+    "plate H": 128.0,
+    "load H": 1200.0,
+    "base H": 3040.0,
+    "motor brake H": 1280.0,
+    "position": 1080.0,
+    "battery": 500.0,
+    "host": 300.0,
+    "power conductors": 79.4505
+   },
+   "sensors_USD": 3520.0,
+   "motors_USD": 5360.0
+  },
+  "buy": {
+   "total_USD": 11590.9099,
+   "adapter_USD": 3801.8377,
+   "lines": {
+    "harness": 1024.5726,
+    "links": 132.0,
+    "infrastructure": 784.0,
+    "mount": 270.0,
+    "installation labour": 540.75,
+    "gateways": 357.0424,
+    "motor cards": 0.0,
+    "external adapters": 3801.8377,
+    "purchased drives and fans": 3448.0,
+    "second brake coil cards": 709.6137,
+    "second brake coil services": 515.2,
+    "wire resizing and rerouting": 7.8934
+   },
+   "labour_minutes": 721.0,
+   "cost_kinds": {
+    "material": 1482.1919,
+    "unlisted": 1394.0,
+    "laminate": 207.584,
+    "test": 257.25,
+    "assembly": 817.8543
+   },
+   "cards": {
+    "P-c1": 137.0553,
+    "arm-x1": 163.8069,
+    "H-x1": 174.3675,
+    "gateway-can": 59.5071
+   },
+   "services": {
+    "DC pair": 153.12,
+    "motor pair": 239.52,
+    "main ends": 45.0,
+    "regional ends": 84.0,
+    "signal ends": 264.0,
+    "sensor loom": 16.8,
+    "coil lead": 3.2,
+    "safety pair": 58.8,
+    "motion pair": 38.4,
+    "industrial patch": 25.5,
+    "data ends": 24.0,
+    "logic carrier": 48.0,
+    "switch fixed": 28.0,
+    "switch port": 56.0,
+    "authority port": 96.0,
+    "supply supervision": 120.0,
+    "main control": 180.0,
+    "sink": 180.0,
+    "release converter": 208.0,
+    "attachment": 270.0,
+    "load P": 480.0,
+    "base P": 560.0,
+    "load arm": 760.0,
+    "base arm": 1760.0,
+    "motor brake arm": 800.0,
+    "load H": 1200.0,
+    "base H": 3040.0,
+    "motor brake H": 1280.0,
+    "position": 1080.0,
+    "battery": 500.0,
+    "host": 300.0,
+    "power conductors": 72.2326
+   },
+   "sensors_USD": 3520.0,
+   "motors_USD": 5360.0
+  }
+ },
+ "custom_lean": {
+  "1x24": {
+   "P": 129.1366,
+   "arm": 139.9152,
+   "H": 177.068
+  },
+  "1x48": {
+   "P": 107.3244,
+   "arm": 117.8032,
+   "H": 151.2138
+  },
+  "2x24": {
+   "P": 107.3244,
+   "arm": 117.8032,
+   "H": 151.2138
+  },
+  "2x48": {
+   "P": 98.5608,
+   "arm": 109.5994,
+   "H": 141.5137
+  },
+  "5x24": {
+   "P": 98.723,
+   "arm": 109.8914,
+   "H": 142.1406
+  },
+  "5x48": {
+   "P": 94.8371,
+   "arm": 105.8725,
+   "H": 137.4638
+  },
+  "10x24": {
+   "P": 94.8371,
+   "arm": 105.8725,
+   "H": 137.4638
+  },
+  "10x48": {
+   "P": 92.1667,
+   "arm": 103.1361,
+   "H": 133.8785
+  },
+  "20x24": {
+   "P": 92.1667,
+   "arm": 103.1361,
+   "H": 133.8785
+  },
+  "20x48": {
+   "P": 91.124,
+   "arm": 102.0609,
+   "H": 132.251
+  },
+  "50x24": {
+   "P": 91.2575,
+   "arm": 102.214,
+   "H": 132.4539
+  },
+  "50x48": {
+   "P": 91.1502,
+   "arm": 102.0936,
+   "H": 132.2978
+  },
+  "100x24": {
+   "P": 91.1502,
+   "arm": 102.0936,
+   "H": 132.2978
+  },
+  "100x48": {
+   "P": 91.0965,
+   "arm": 102.0334,
+   "H": 132.2197
+  },
+  "200x24": {
+   "P": 91.0965,
+   "arm": 102.0334,
+   "H": 132.2197
+  },
+  "200x48": {
+   "P": 90.9917,
+   "arm": 101.9254,
+   "H": 132.1008
+  },
+  "500x24": {
+   "P": 91.0019,
+   "arm": 101.935,
+   "H": 132.109
+  },
+  "500x48": {
+   "P": 90.9708,
+   "arm": 101.9038,
+   "H": 132.0771
+  }
+ },
+ "supervisor": {
+  "1x24": 124.2345,
+  "1x48": 104.1926,
+  "2x24": 104.1926,
+  "2x48": 97.4106,
+  "5x24": 95.3008,
+  "5x48": 92.3136,
+  "10x24": 92.3136,
+  "10x48": 87.5931,
+  "20x24": 87.5931,
+  "20x48": 86.9116,
+  "50x24": 86.2194,
+  "50x48": 86.1034,
+  "100x24": 86.1034,
+  "100x48": 85.9461,
+  "200x24": 85.9461,
+  "200x48": 85.9461,
+  "500x24": 85.9776,
+  "500x48": 85.9345
+ },
+ "as_costed": {
+  "1": {
+   "region": 9912.8523,
+   "pair": 10878.9386,
+   "buy": 11590.9099,
+   "adapter_each": 158.4099
+  },
+  "2": {
+   "region": 9083.0968,
+   "pair": 10007.7918,
+   "buy": 10915.1895,
+   "adapter_each": 137.1723
+  },
+  "5": {
+   "region": 8716.0031,
+   "pair": 9596.4086,
+   "buy": 10600.3506,
+   "adapter_each": 127.3561
+  },
+  "10": {
+   "region": 8520.6937,
+   "pair": 9379.2616,
+   "buy": 10282.1193,
+   "adapter_each": 122.6663
+  },
+  "20": {
+   "region": 8415.5384,
+   "pair": 9273.0427,
+   "buy": 10172.8926,
+   "adapter_each": 120.3538
+  },
+  "50": {
+   "region": 8375.9805,
+   "pair": 9226.148,
+   "buy": 10134.9903,
+   "adapter_each": 118.9659
+  },
+  "100": {
+   "region": 8367.6247,
+   "pair": 9220.1749,
+   "buy": 10128.3483,
+   "adapter_each": 118.8257
+  },
+  "200": {
+   "region": 8363.6766,
+   "pair": 9216.041,
+   "buy": 10125.2495,
+   "adapter_each": 118.7557
+  },
+  "500": {
+   "region": 8359.4091,
+   "pair": 9211.2877,
+   "buy": 10121.4359,
+   "adapter_each": 118.6208
+  }
+ },
+ "adapter_by_function_USD_per_motor": {
+  "entry": 29.0715,
+  "watch": 28.4137,
+  "services": 27.6264,
+  "protection": 26.4946,
+  "storage": 15.5639,
+  "feedback": 15.0111,
+  "adapter": 9.2757,
+  "brake": 6.9531
+ },
+ "adapter_USD_per_motor": 158.4099,
+ "products": [
+  {
+   "product": "moteus-c1",
+   "per_robot": 8,
+   "unit_USD": 69.0,
+   "lot_USD": 552.0
+  },
+  {
+   "product": "moteus-x1",
+   "per_robot": 16,
+   "unit_USD": 165.0,
+   "lot_USD": 2640.0
+  },
+  {
+   "product": "x1-12V-fan",
+   "per_robot": 8,
+   "unit_USD": 32.0,
+   "lot_USD": 256.0
+  }
+ ],
+ "marginal_drive_USD": {
+  "P": {
+   "custom": 59.5974,
+   "bought": 69.0
+  },
+  "arm": {
+   "custom": 61.1094,
+   "bought": 165.0
+  },
+  "H": {
+   "custom": 99.2166,
+   "bought": 197.0
+  }
+ },
+ "supervisor_card": {
+  "each_USD": 124.2345,
+  "area_cm2": 32.0,
+  "added_allowance_USD": 31.0
+ },
+ "process": {
+  "assembly_yield": 0.95,
+  "labour_USD_h": 45.0,
+  "spare_kits": 0,
+  "board_USD_cm2": 0.1
+ }
+}

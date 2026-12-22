@@ -1,0 +1,315 @@
+{
+ "label": "our calculation from data sheets; the switch rows are our simulation",
+ "fault_A": {
+  "0.005": 7559.999999999999,
+  "0.01": 3779.9999999999995,
+  "0.02": 1889.9999999999998,
+  "0.045": 840.0
+ },
+ "lowest_resistance_the_fuse_allows_ohm": 0.0018899999999999998,
+ "lowest_resistance_GV24_allows_ohm": 0.012599999999999998,
+ "branches": {
+  "heavy": {
+   "joints": 2,
+   "peak_A_all_joints": 77.10661726187074,
+   "one_joint_A": 38.55330863093537,
+   "hold_current_all_moving_A": 24.466667558953894,
+   "sense_ohm": 0.00025,
+   "switch_trips_A": [
+    140.0,
+    180.0
+   ],
+   "trip_over_peak": 1.8156677723849528,
+   "sense_loss_W": 1.4863576063921558,
+   "fuse": "JJN-60",
+   "fuse_melts_at_peak_after_s": 1000000000.0,
+   "fuse_100ms_current_over_peak": 3.2422638792588443,
+   "burst_i2t": 1189.0860851137247,
+   "melt_i2t_at_200ms": 11574.04725227023,
+   "capacitor_charging_i2t": 31.751999999999995,
+   "melt_i2t": 1600.0,
+   "melts_full_short_after_s": {
+    "0.005": 2.7994736989445993e-05,
+    "0.01": 0.00011197894795778397,
+    "0.02": 0.0004479157918311359,
+    "0.045": 0.0022675736961451248
+   },
+   "melts_weak_short_after_s": 0.11598730285476973,
+   "wire_i2t_limit_mm2_2": 365904.00999999995
+  },
+  "arm": {
+   "joints": 4,
+   "peak_A_all_joints": 23.39092134449856,
+   "one_joint_A": 5.84773033612464,
+   "hold_current_all_moving_A": 11.38446843060464,
+   "sense_ohm": 0.0003,
+   "switch_trips_A": [
+    116.66666666666669,
+    150.0
+   ],
+   "trip_over_peak": 4.987690093451841,
+   "sense_loss_W": 0.16414056040335548,
+   "fuse": "JJN-30",
+   "fuse_melts_at_peak_after_s": 1000000000.0,
+   "fuse_100ms_current_over_peak": 5.557711818417764,
+   "burst_i2t": 109.42704026890368,
+   "melt_i2t_at_200ms": 2886.130514662353,
+   "capacitor_charging_i2t": 31.751999999999995,
+   "melt_i2t": 576.0,
+   "melts_full_short_after_s": {
+    "0.005": 1.0078105316200558e-05,
+    "0.01": 4.031242126480223e-05,
+    "0.02": 0.00016124968505920893,
+    "0.045": 0.0008163265306122448
+   },
+   "melts_weak_short_after_s": 0.0093690219875575,
+   "wire_i2t_limit_mm2_2": 57216.64000000001
+  },
+  "finger": {
+   "joints": 8,
+   "peak_A_all_joints": 4.20052618607081,
+   "one_joint_A": 0.5250657732588513,
+   "hold_current_all_moving_A": 0.7377749003819625,
+   "sense_ohm": 0.0003,
+   "switch_trips_A": [
+    116.66666666666669,
+    150.0
+   ],
+   "trip_over_peak": 27.774298147108368,
+   "sense_loss_W": 0.005293326071959975,
+   "fuse": "JJN-15",
+   "fuse_melts_at_peak_after_s": 1000000000.0,
+   "fuse_100ms_current_over_peak": 15.712317237507017,
+   "burst_i2t": 3.5288840479733175,
+   "melt_i2t_at_200ms": 754.7101987980313,
+   "capacitor_charging_i2t": 31.751999999999995,
+   "melt_i2t": 156.25,
+   "melts_full_short_after_s": {
+    "0.005": 2.7338610341255854e-06,
+    "0.01": 1.0935444136502342e-05,
+    "0.02": 4.374177654600937e-05,
+    "0.045": 0.00022144274376417232
+   },
+   "melts_weak_short_after_s": 0.0025415098707566998,
+   "wire_i2t_limit_mm2_2": 57216.64000000001
+  }
+ },
+ "parts": {
+  "Eaton JJN (class T)": {
+   "0.005": true,
+   "0.01": true,
+   "0.02": true,
+   "0.045": true
+  },
+  "Eaton EVM10": {
+   "0.005": true,
+   "0.01": true,
+   "0.02": true,
+   "0.045": true
+  },
+  "Bel 0ACH": {
+   "0.005": false,
+   "0.01": false,
+   "0.02": false,
+   "0.045": true
+  },
+  "Littelfuse MIDI 498 (old sheet)": {
+   "0.005": false,
+   "0.01": false,
+   "0.02": false,
+   "0.045": false
+  },
+  "Sensata GV24": {
+   "0.005": false,
+   "0.01": false,
+   "0.02": true,
+   "0.045": true
+  },
+  "Sensata GV21": {
+   "0.005": false,
+   "0.01": false,
+   "0.02": false,
+   "0.045": false
+  }
+ },
+ "switch": {
+  "heavy": [
+   {
+    "trip_A": 180.0,
+    "trips": true,
+    "pack_ohm": 0.005,
+    "load_uH": 0.09999999999999999,
+    "off_after_fault_s": 2.03358e-06,
+    "sim_peak_A": 697.961,
+    "hand_peak_A": 704.2451501171672,
+    "sense_pin_V": 0.17449025,
+    "input_peak_V": 40.1594,
+    "input_caps_and_diode": true
+   },
+   {
+    "trip_A": 180.0,
+    "trips": true,
+    "pack_ohm": 0.005,
+    "load_uH": 0.5,
+    "off_after_fault_s": 3.6762199999999998e-06,
+    "sim_peak_A": 292.556,
+    "hand_peak_A": 293.5634306051438,
+    "sense_pin_V": 0.073139,
+    "input_peak_V": 39.7554,
+    "input_caps_and_diode": true
+   },
+   {
+    "trip_A": 180.0,
+    "trips": true,
+    "pack_ohm": 0.045,
+    "load_uH": 0.09999999999999999,
+    "off_after_fault_s": 2.03395e-06,
+    "sim_peak_A": 697.256,
+    "hand_peak_A": 704.2451501171672,
+    "sense_pin_V": 0.174314,
+    "input_peak_V": 38.5014,
+    "input_caps_and_diode": true
+   },
+   {
+    "trip_A": 180.0,
+    "trips": true,
+    "pack_ohm": 0.045,
+    "load_uH": 0.5,
+    "off_after_fault_s": 3.6788800000000003e-06,
+    "sim_peak_A": 292.285,
+    "hand_peak_A": 293.5634306051438,
+    "sense_pin_V": 0.07307125,
+    "input_peak_V": 38.3972,
+    "input_caps_and_diode": true
+   }
+  ],
+  "arm": [
+   {
+    "trip_A": 150.0,
+    "trips": true,
+    "pack_ohm": 0.005,
+    "load_uH": 0.09999999999999999,
+    "off_after_fault_s": 1.9499499999999994e-06,
+    "sim_peak_A": 675.303,
+    "hand_peak_A": 679.7751622492046,
+    "sense_pin_V": 0.2025909,
+    "input_peak_V": 40.0509,
+    "input_caps_and_diode": true
+   },
+   {
+    "trip_A": 150.0,
+    "trips": true,
+    "pack_ohm": 0.005,
+    "load_uH": 0.5,
+    "off_after_fault_s": 3.2541499999999996e-06,
+    "sim_peak_A": 264.628,
+    "hand_peak_A": 264.76135708832044,
+    "sense_pin_V": 0.07938839999999998,
+    "input_peak_V": 39.5808,
+    "input_caps_and_diode": true
+   },
+   {
+    "trip_A": 150.0,
+    "trips": true,
+    "pack_ohm": 0.045,
+    "load_uH": 0.09999999999999999,
+    "off_after_fault_s": 1.9502399999999994e-06,
+    "sim_peak_A": 674.62,
+    "hand_peak_A": 679.7751622492046,
+    "sense_pin_V": 0.20238599999999998,
+    "input_peak_V": 38.4769,
+    "input_caps_and_diode": true
+   },
+   {
+    "trip_A": 150.0,
+    "trips": true,
+    "pack_ohm": 0.045,
+    "load_uH": 0.5,
+    "off_after_fault_s": 3.2561000000000005e-06,
+    "sim_peak_A": 264.391,
+    "hand_peak_A": 264.76135708832044,
+    "sense_pin_V": 0.0793173,
+    "input_peak_V": 38.3767,
+    "input_caps_and_diode": true
+   }
+  ],
+  "finger": [
+   {
+    "trip_A": 150.0,
+    "trips": true,
+    "pack_ohm": 0.005,
+    "load_uH": 0.09999999999999999,
+    "off_after_fault_s": 1.9499499999999994e-06,
+    "sim_peak_A": 675.303,
+    "hand_peak_A": 679.7751622492046,
+    "sense_pin_V": 0.2025909,
+    "input_peak_V": 40.0509,
+    "input_caps_and_diode": true
+   },
+   {
+    "trip_A": 150.0,
+    "trips": true,
+    "pack_ohm": 0.005,
+    "load_uH": 0.5,
+    "off_after_fault_s": 3.2541499999999996e-06,
+    "sim_peak_A": 264.628,
+    "hand_peak_A": 264.76135708832044,
+    "sense_pin_V": 0.07938839999999998,
+    "input_peak_V": 39.5808,
+    "input_caps_and_diode": true
+   },
+   {
+    "trip_A": 150.0,
+    "trips": true,
+    "pack_ohm": 0.045,
+    "load_uH": 0.09999999999999999,
+    "off_after_fault_s": 1.9502399999999994e-06,
+    "sim_peak_A": 674.62,
+    "hand_peak_A": 679.7751622492046,
+    "sense_pin_V": 0.20238599999999998,
+    "input_peak_V": 38.4769,
+    "input_caps_and_diode": true
+   },
+   {
+    "trip_A": 150.0,
+    "trips": true,
+    "pack_ohm": 0.045,
+    "load_uH": 0.5,
+    "off_after_fault_s": 3.2561000000000005e-06,
+    "sim_peak_A": 264.391,
+    "hand_peak_A": 264.76135708832044,
+    "sense_pin_V": 0.0793173,
+    "input_peak_V": 38.3767,
+    "input_caps_and_diode": true
+   }
+  ]
+ },
+ "old_finger_sense": {
+  "trip_A": 45.0,
+  "trips": true,
+  "pack_ohm": 0.005,
+  "load_uH": 0.09999999999999999,
+  "off_after_fault_s": 1.6643899999999998e-06,
+  "sim_peak_A": 595.033,
+  "hand_peak_A": 594.1302047113363,
+  "sense_pin_V": 0.595033,
+  "input_peak_V": 39.7332,
+  "input_caps_and_diode": true
+ },
+ "bare_switch": {
+  "trip_A": 180.0,
+  "trips": true,
+  "pack_ohm": 0.005,
+  "load_uH": 0.5,
+  "off_after_fault_s": 7.74721e-06,
+  "sim_peak_A": 219.449,
+  "hand_peak_A": 218.36981504982305,
+  "sense_pin_V": 0.05486225,
+  "input_peak_V": 83.1782,
+  "input_caps_and_diode": false
+ },
+ "transistor_limit_A": {
+  "four": 1600.0,
+  "one": 400.0
+ }
+}

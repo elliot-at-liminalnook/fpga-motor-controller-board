@@ -1,0 +1,19 @@
+id	value	label	source
+c1	38 x 38 x 9 mm, 8.9 g, 2 mΩ, gain 20, 30 kHz, 10-51 V	documented by vendor	vendor/moteus README.md:17,25; docs/index.md:19-23; fw/bldc_servo_structs.h:505-515; fw/drv8323.h:328
+n1	46 x 46 x 8 mm, 14.6 g, 0.5 mΩ, 20 kHz; noise 1.9-2.2 codes RMS, one channel 4.2-4.7 at zero motor current	documented by vendor; published measurement	same files; docs/independent-commercial/EVIDENCE-DRIVES.md:28-30; external/drives/library.json n1-noise
+x1	56 x 56 x 10 mm, 23.8 g, 0.5 mΩ, 15 kHz; noise 0.36 A RMS	documented by vendor; published measurement	same files; docs/independent-commercial/EVIDENCE-DRIVES.md; external/drives/library.json x1-noise
+r5	40 x 40 x 9 mm, 10.0 g, 10-34 V, 0.5 mΩ, 20 kHz, 100 A peak, 15 A uncooled, 42 A cooled; $89 one, $79 at 10	documented by vendor; price from search index only	vendor/moteus README.md specification table; fw/bldc_servo_structs.h:505-515; market/market.csv:171-174
+gain	current-amplifier gain 5, 10, 20 or 40; settling 1.5 µs at 20, 2.5 µs at 40	documented by vendor	vendor/moteus fw/drv8323.h:58-64,328; fw/bldc_servo.cc:326-328
+power	peak power against supply voltage, five boards	documented by vendor	vendor/moteus docs/reference/hardware.md, Electrical Limits and Power Limits
+heavy	60 A peak, 0.08 N.m/A, 8:1, 12 rad/s, 0.039 Ω, 48 V	project example, synthetic	e77d0b5:revb/profiles.json H
+adc	12-bit, 3.3 V reference: ampere per code = 3.3 / (4096 R G)	documented by vendor	vendor/moteus fw/bldc_servo.cc:326-328
+drift	10 µV/°C current-amplifier drift	documented by vendor	TI DRV8323, SLVSDJ3D, section 7.5 (VDRIFT)
+cards	area, mass and price of P-m4, arm-m4, H-m4	project estimate	e77d0b5:revc/evidence/economics-boards.csv, rows "local"
+finger	kt 0.02 N.m/A, 10:1, 70 %, 35 mm lever; 5 mΩ and 0.5 mΩ sense resistors	project estimate	e77d0b5:revb/profiles.json P and H; docs/rev-c/PRECISION.md
+needs	finger offset 11.2 mA, 0-100 Hz noise 2.08 mA RMS	our derivation	docs/independent-commercial/topics/NEEDS.md A01, A04
+xl330	18 g with motor and gears, 20 x 34 x 26 mm, 1 mA current step, 17 mA standby, 3.7-6 V, 288.4:1, 0.60 N.m stall at 6 V, 1.47 A stall at 5 V; current measured at the supply input; Goal PWM limits every mode; profile velocity in mode 5 contradictory	documented by vendor	ROBOTIS XL330-M288 e-Manual: Specifications, Current Limit(38) note, Goal PWM(100), Profile Velocity(112) against What is the Profile
+st3215	45.22 x 35 x 24.72 mm, 6.5 mA current step; register 18 bit 3 set makes speed 0 mean maximum speed	documented by vendor	Waveshare ST3215 page and memory table (registers 18 and 46)
+xl330 friction	0.0119 N.m at the output	published measurement	vendor/bam bam/params/xl330/m6.json friction_base
+brushed	4 Ω + 0.49 Ω loop, 65/250/650 µH, 0.375 A thermal reference, 0.75 A search peak, 6 V	project estimate	e77d0b5:docs/rev-d/CURRENT.md, DRIVES.md
+reply delay	500 µs default before each Dynamixel reply, adjustable to 0	documented by vendor	ROBOTIS XL330-M288 e-Manual, Return Delay Time(9)
+robots	cost of whole robots by system	estimate	architecture/model.json robots

@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# cargo on the generated crate, single job, everything kept under build/.
+set -euo pipefail
+HERE="$(cd "$(dirname "$0")/.." && pwd)"
+python3 -B "$HERE/emulator/prepare.py" >/dev/null
+export CARGO_HOME="$HERE/build/cargo-home" CARGO_TARGET_DIR="$HERE/build/emu-target"
+export CARGO_BUILD_JOBS=1 MOTEUS_VENDOR="$HERE/vendor/moteus"
+cd "$HERE/build/emu"
+RTIMEOUT="${RTIMEOUT:-600}" exec "$HERE/bin/light" cargo "$@"

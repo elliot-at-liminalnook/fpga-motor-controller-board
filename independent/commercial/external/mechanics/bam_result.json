@@ -1,0 +1,321 @@
+{
+ "label": "vendor code executed; fitted parameters from unpublished logs",
+ "load": "25% of model stall torque",
+ "servos": {
+  "xl320": {
+   "kt_output_nm_per_a": 0.488233,
+   "R_ohm": 7.17779,
+   "vin": 7.5,
+   "model_stall_nm": 0.51015,
+   "load_nm": 0.127538,
+   "ma2_nm": 0.000976466,
+   "ma20_nm": 0.00976466,
+   "still": {
+    "motor_torque_load_wins_nm": 0.0457675,
+    "motor_torque_motor_wins_nm": 0.209333,
+    "half_band_nm": 0.0817828,
+    "half_band_pct_of_load": 64.1245,
+    "half_band_ma": 167.508
+   },
+   "slow_running": {
+    "motor_torque_load_wins_nm": 0.0707756,
+    "motor_torque_motor_wins_nm": 0.1843,
+    "half_band_nm": 0.0567621,
+    "half_band_pct_of_load": 44.5062,
+    "half_band_ma": 116.26
+   }
+  },
+  "xl330": {
+   "kt_output_nm_per_a": 0.345974,
+   "R_ohm": 2.50188,
+   "vin": 7.5,
+   "model_stall_nm": 1.03714,
+   "load_nm": 0.259285,
+   "ma2_nm": 0.000691948,
+   "ma20_nm": 0.00691948,
+   "still": {
+    "motor_torque_load_wins_nm": 0.148196,
+    "motor_torque_motor_wins_nm": 0.436034,
+    "half_band_nm": 0.143919,
+    "half_band_pct_of_load": 55.5059,
+    "half_band_ma": 415.981
+   },
+   "slow_running": {
+    "motor_torque_load_wins_nm": 0.178975,
+    "motor_torque_motor_wins_nm": 0.386984,
+    "half_band_nm": 0.104005,
+    "half_band_pct_of_load": 40.112,
+    "half_band_ma": 300.614
+   }
+  },
+  "mx64": {
+   "kt_output_nm_per_a": 1.60168,
+   "R_ohm": 2.3164,
+   "vin": 15.0,
+   "model_stall_nm": 10.3718,
+   "load_nm": 2.59295,
+   "ma2_nm": 0.00320337,
+   "ma20_nm": 0.0320337,
+   "still": {
+    "motor_torque_load_wins_nm": 1.6114,
+    "motor_torque_motor_wins_nm": 5.62987,
+    "half_band_nm": 2.00923,
+    "half_band_pct_of_load": 77.4884,
+    "half_band_ma": 1254.45
+   },
+   "slow_running": {
+    "motor_torque_load_wins_nm": 1.97713,
+    "motor_torque_motor_wins_nm": 3.76593,
+    "half_band_nm": 0.894401,
+    "half_band_pct_of_load": 34.4936,
+    "half_band_ma": 558.413
+   }
+  },
+  "mx106": {
+   "kt_output_nm_per_a": 2.20983,
+   "R_ohm": 2.03366,
+   "vin": 15.0,
+   "model_stall_nm": 16.2994,
+   "load_nm": 4.07484,
+   "ma2_nm": 0.00441966,
+   "ma20_nm": 0.0441966,
+   "still": {
+    "motor_torque_load_wins_nm": 2.46779,
+    "motor_torque_motor_wins_nm": 7.6956,
+    "half_band_nm": 2.6139,
+    "half_band_pct_of_load": 64.1474,
+    "half_band_ma": 1182.85
+   },
+   "slow_running": {
+    "motor_torque_load_wins_nm": 3.32579,
+    "motor_torque_motor_wins_nm": 5.19378,
+    "half_band_nm": 0.933995,
+    "half_band_pct_of_load": 22.921,
+    "half_band_ma": 422.655
+   }
+  },
+  "feetech_sts3215_7_4V": {
+   "kt_output_nm_per_a": 1.27532,
+   "R_ohm": 2.75342,
+   "vin": 7.4,
+   "model_stall_nm": 3.42751,
+   "load_nm": 0.856877,
+   "ma2_nm": 0.00255064,
+   "ma20_nm": 0.0255064,
+   "still": {
+    "motor_torque_load_wins_nm": 0.45104,
+    "motor_torque_motor_wins_nm": 1.30199,
+    "half_band_nm": 0.425475,
+    "half_band_pct_of_load": 49.6542,
+    "half_band_ma": 333.622
+   },
+   "slow_running": {
+    "motor_torque_load_wins_nm": 0.569298,
+    "motor_torque_motor_wins_nm": 1.1715,
+    "half_band_nm": 0.301101,
+    "half_band_pct_of_load": 35.1394,
+    "half_band_ma": 236.099
+   }
+  },
+  "feetech_sts3215_12V": {
+   "kt_output_nm_per_a": 2.26173,
+   "R_ohm": 4.15813,
+   "vin": 12.0,
+   "model_stall_nm": 6.52715,
+   "load_nm": 1.63179,
+   "ma2_nm": 0.00452345,
+   "ma20_nm": 0.0452345,
+   "still": {
+    "motor_torque_load_wins_nm": 0.707564,
+    "motor_torque_motor_wins_nm": 2.86936,
+    "half_band_nm": 1.0809,
+    "half_band_pct_of_load": 66.2402,
+    "half_band_ma": 477.909
+   },
+   "slow_running": {
+    "motor_torque_load_wins_nm": 1.23028,
+    "motor_torque_motor_wins_nm": 2.0333,
+    "half_band_nm": 0.40151,
+    "half_band_pct_of_load": 24.6055,
+    "half_band_ma": 177.524
+   }
+  },
+  "waveshare_st3025": {
+   "kt_output_nm_per_a": 1.65055,
+   "R_ohm": 3.10048,
+   "vin": 12.0,
+   "model_stall_nm": 6.38822,
+   "load_nm": 1.59706,
+   "ma2_nm": 0.00330109,
+   "ma20_nm": 0.0330109,
+   "still": {
+    "motor_torque_load_wins_nm": 1.09534,
+    "motor_torque_motor_wins_nm": 2.7889,
+    "half_band_nm": 0.846784,
+    "half_band_pct_of_load": 53.0216,
+    "half_band_ma": 513.033
+   },
+   "slow_running": {
+    "motor_torque_load_wins_nm": 1.26277,
+    "motor_torque_motor_wins_nm": 2.12668,
+    "half_band_nm": 0.431953,
+    "half_band_pct_of_load": 27.0468,
+    "half_band_ma": 261.703
+   }
+  },
+  "erob80_50": {
+   "kt_output_nm_per_a": 4.89677,
+   "R_ohm": 1.07349,
+   "vin": 48.0,
+   "model_stall_nm": 218.953,
+   "load_nm": 54.7383,
+   "ma2_nm": 0.00979354,
+   "ma20_nm": 0.0979354,
+   "still": {
+    "motor_torque_load_wins_nm": 43.5721,
+    "motor_torque_motor_wins_nm": 68.1091,
+    "half_band_nm": 12.2685,
+    "half_band_pct_of_load": 22.4131,
+    "half_band_ma": 2505.43
+   },
+   "slow_running": {
+    "motor_torque_load_wins_nm": 49.6621,
+    "motor_torque_motor_wins_nm": 60.1898,
+    "half_band_nm": 5.26385,
+    "half_band_pct_of_load": 9.6164,
+    "half_band_ma": 1074.96
+   }
+  },
+  "erob80_100": {
+   "kt_output_nm_per_a": 9.3963,
+   "R_ohm": 2.0,
+   "vin": 48.0,
+   "model_stall_nm": 225.511,
+   "load_nm": 56.3778,
+   "ma2_nm": 0.0187926,
+   "ma20_nm": 0.187926,
+   "still": {
+    "motor_torque_load_wins_nm": 41.5643,
+    "motor_torque_motor_wins_nm": 76.3474,
+    "half_band_nm": 17.3915,
+    "half_band_pct_of_load": 30.8482,
+    "half_band_ma": 1850.89
+   },
+   "slow_running": {
+    "motor_torque_load_wins_nm": 53.7496,
+    "motor_torque_motor_wins_nm": 59.2761,
+    "half_band_nm": 2.76327,
+    "half_band_pct_of_load": 4.90134,
+    "half_band_ma": 294.081
+   }
+  },
+  "mangdang_md300_id_1": {
+   "kt_output_nm_per_a": 0.712996,
+   "R_ohm": 12.5029,
+   "vin": 12.0,
+   "model_stall_nm": 0.684316,
+   "load_nm": 0.171079,
+   "ma2_nm": 0.00142599,
+   "ma20_nm": 0.0142599,
+   "still": {
+    "motor_torque_load_wins_nm": 0.10196,
+    "motor_torque_motor_wins_nm": 0.329095,
+    "half_band_nm": 0.113567,
+    "half_band_pct_of_load": 66.383,
+    "half_band_ma": 159.282
+   },
+   "slow_running": {
+    "motor_torque_load_wins_nm": 0.11029,
+    "motor_torque_motor_wins_nm": 0.283283,
+    "half_band_nm": 0.0864966,
+    "half_band_pct_of_load": 50.5594,
+    "half_band_ma": 121.314
+   }
+  },
+  "mangdang_md300_id_2": {
+   "kt_output_nm_per_a": 0.716519,
+   "R_ohm": 13.0489,
+   "vin": 12.0,
+   "model_stall_nm": 0.658923,
+   "load_nm": 0.164731,
+   "ma2_nm": 0.00143304,
+   "ma20_nm": 0.0143304,
+   "still": {
+    "motor_torque_load_wins_nm": 0.101864,
+    "motor_torque_motor_wins_nm": 0.289197,
+    "half_band_nm": 0.0936667,
+    "half_band_pct_of_load": 56.8605,
+    "half_band_ma": 130.725
+   },
+   "slow_running": {
+    "motor_torque_load_wins_nm": 0.113499,
+    "motor_torque_motor_wins_nm": 0.240497,
+    "half_band_nm": 0.063499,
+    "half_band_pct_of_load": 38.5471,
+    "half_band_ma": 88.6215
+   }
+  },
+  "mangdang_md300_id_3": {
+   "kt_output_nm_per_a": 0.723252,
+   "R_ohm": 14.0816,
+   "vin": 12.0,
+   "model_stall_nm": 0.616337,
+   "load_nm": 0.154084,
+   "ma2_nm": 0.0014465,
+   "ma20_nm": 0.014465,
+   "still": {
+    "motor_torque_load_wins_nm": 0.105266,
+    "motor_torque_motor_wins_nm": 0.238259,
+    "half_band_nm": 0.0664967,
+    "half_band_pct_of_load": 43.156,
+    "half_band_ma": 91.9411
+   },
+   "slow_running": {
+    "motor_torque_load_wins_nm": 0.117799,
+    "motor_torque_motor_wins_nm": 0.201338,
+    "half_band_nm": 0.0417693,
+    "half_band_pct_of_load": 27.1081,
+    "half_band_ma": 57.752
+   }
+  }
+ },
+ "mangdang_unit_spread": {
+  "kt": [
+   0.712996,
+   0.716519,
+   0.723252
+  ],
+  "kt_spread_pct_of_mean": 1.42927,
+  "load_nm": 0.2,
+  "bands": {
+   "still": [
+    {
+     "load_wins": 0.119878,
+     "motor_wins": 0.383194
+    },
+    {
+     "load_wins": 0.124965,
+     "motor_wins": 0.348554
+    },
+    {
+     "load_wins": 0.13722,
+     "motor_wins": 0.308279
+    }
+   ],
+   "slow_running": [
+    {
+     "load_wins": 0.129664,
+     "motor_wins": 0.329826
+    },
+    {
+     "load_wins": 0.139255,
+     "motor_wins": 0.289836
+    },
+    {
+     "load_wins": 0.153579,
+     "motor_wins": 0.260454
+    }
+   ]
+  }
+ }
+}

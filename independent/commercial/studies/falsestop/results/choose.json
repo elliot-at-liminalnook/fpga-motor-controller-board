@@ -1,0 +1,120 @@
+{
+"label": "our simulation, development arms, false stops per branch in 500 h",
+"limit_volts": {
+"0.3": {
+"learned": 67.73333333333332,
+"learned_low": 159.46666666666664,
+"own": 169.93333333333334,
+"own_low": 360.66666666666663,
+"by_joint_low": [
+69,
+398,
+63
+]
+},
+"0.5": {
+"learned": 10.799999999999999,
+"learned_low": 34.53333333333333,
+"own": 12.466666666666665,
+"own_low": 57.199999999999996,
+"by_joint_low": [
+2,
+112,
+1
+]
+},
+"0.75": {
+"learned": 0.6666666666666666,
+"learned_low": 7.066666666666666,
+"own": 0.0,
+"own_low": 2.1999999999999997,
+"by_joint_low": [
+0,
+23,
+0
+]
+},
+"1.0": {
+"learned": 0.0,
+"learned_low": 0.6666666666666666,
+"own": 0.0,
+"own_low": 0.0,
+"by_joint_low": [
+0,
+2,
+0
+]
+},
+"1.25": {
+"learned": 0.0,
+"learned_low": 0.0,
+"own": 0.0,
+"own_low": 0.0,
+"by_joint_low": [
+0,
+0,
+0
+]
+},
+"1.5": {
+"learned": 0.0,
+"learned_low": 0.0,
+"own": 0.0,
+"own_low": 0.0,
+"by_joint_low": [
+0,
+0,
+0
+]
+},
+"1.75": {
+"learned": 0.0,
+"learned_low": 0.0,
+"own": 0.0,
+"own_low": 0.0,
+"by_joint_low": [
+0,
+0,
+0
+]
+},
+"2.0": {
+"learned": 0.0,
+"learned_low": 0.0,
+"own": 0.0,
+"own_low": 0.0,
+"by_joint_low": [
+0,
+0,
+0
+]
+},
+"2.5": {
+"learned": 0.0,
+"learned_low": 0.0,
+"own": 0.0,
+"own_low": 0.0,
+"by_joint_low": [
+0,
+0,
+0
+]
+},
+"3.0": {
+"learned": 0.0,
+"learned_low": 0.0,
+"own": 0.0,
+"own_low": 0.0,
+"by_joint_low": [
+0,
+0,
+0
+]
+}
+},
+"chosen": [
+1.0,
+1.0,
+1.0
+]
+}

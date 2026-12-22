@@ -1,0 +1,34 @@
+schema = 1
+about = "Fault: the connector of the left knee's drive comes off while the robot stands on its feet. Nothing holds the robot. It must stay up."
+robot = "../robots/stand24"
+script = "../scripts/carry_on.py"
+world = "../../demo/worlds/stand.toml"
+duration_s = 2.6
+control_hz = 500
+
+[args]
+own_weight = false
+
+[[fault]]
+t = 0.6
+target = "left_knee"
+type = "drive_lost"
+[[check]]
+name = "stays upright"
+signal = "truth/body/tilt_rad"
+measure = "max_abs"
+limit = 0.1
+why = "as demo/scenarios/stand.toml: about 6 degrees"
+[[check]]
+name = "hips stay up"
+signal = "truth/body/base_z_m"
+measure = "final"
+at_least = 0.755
+why = "design: 0.05 m below the standing height of 0.805 m"
+[[check]]
+name = "the drive really was lost"
+signal = "seen/left_knee/age_s"
+measure = "final"
+from_s = 0.7
+at_least = 1.9
+why = "the last answer is from 0.6 s, the test ends at 2.6 s"

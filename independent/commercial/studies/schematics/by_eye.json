@@ -1,0 +1,12 @@
+[
+ {"board": "VESC 6.4", "file": "vesc6.pdf", "page": 1, "labels": ["NRST", "SWD", "P7", "EN_GATE"], "read": "NRST goes to pin 1 of the SWD header P7.", "least_change": "reset on a connector"},
+ {"board": "VESC 6.5 (6 plus)", "file": "vesc6plus.pdf", "page": 1, "labels": ["NRST", "SWD", "P7", "EN_GATE"], "read": "NRST goes to pin 1 of the SWD header P7. Sheet 3 shows no resistor on EN_GATE.", "least_change": "reset on a connector"},
+ {"board": "VESC 6 MK5", "file": "vesc6mk5.pdf", "page": 1, "labels": ["NRST", "SWD", "P7", "EN_GATE", "COMM", "MISO_ADC_EXT2"], "read": "NRST goes to pin 1 of the SWD header P7. COMM pin 7 is processor pin PA6.", "least_change": "reset on a connector"},
+ {"board": "VESC 6 MK5", "file": "vesc6mk5.pdf", "page": 4, "labels": ["EN_GATE", "R48", "10k", "DRV8301"], "read": "R48, 10 k, pulls EN_GATE to ground.", "least_change": "reset on a connector"},
+ {"board": "ODrive v3.5", "file": "odrive35.pdf", "page": 1, "labels": ["nRST", "J2", "EN_GATE"], "read": "nRST goes to pin 6 of the debug header J2. One EN_GATE line from PB12 serves both motors. Not on a connector.", "least_change": "reset on a connector"},
+ {"board": "ST B-G431B-ESC1 (MB1419 C-01)", "file": "st-esc1.pdf", "page": 4, "labels": ["NRST", "C21", "SWD-PAD"], "read": "NRST reaches C21 and the break-off daughterboard. The SWD pads J4 carry SWDIO, SWCLK, 3.3 V and ground only.", "least_change": "one wire to reset"},
+ {"board": "ST B-G431B-ESC1 (MB1419 C-01)", "file": "st-esc1.pdf", "page": 5, "labels": ["L6387ED", "U10", "U11", "U13", "TIM1_CH1N"], "read": "Three L6387ED drivers, no enable pin. Their +10 V supply also feeds the processor's regulators.", "least_change": "one wire to reset"},
+ {"board": "SimpleFOCMini v2.2", "file": "sf-mini.pdf", "page": 1, "labels": ["nSLEEP", "DRVOFF", "H1", "nSlp"], "read": "nSLEEP is header H1 pin 3 with a 4.7 k pull-down. DRVOFF is tied to ground. No processor on the board.", "least_change": "enable on a connector"},
+ {"board": "SimpleFOCShield v4.1", "file": "sf-shield4.pdf", "page": 1, "labels": ["nSLEEP", "DRVOFF", "EN"], "read": "nSLEEP goes through a solder jumper to Arduino pin 8 or 7, 4.7 k pull-down. DRVOFF is tied to ground.", "least_change": "enable on a connector"},
+ {"board": "SimpleFOC DriveShield v1.8", "file": "sf-drive.pdf", "page": 1, "labels": ["ENABLE", "DRV8320H", "R11"], "read": "ENABLE and all three INL inputs share one net to an Arduino pin, with 4.7 k to ground.", "least_change": "enable on a connector"}
+]

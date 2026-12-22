@@ -1,0 +1,20 @@
+{
+  "_about": "Pass and fail limits, fixed before any recording exists. score.py stores this file's SHA-256 in every result. Change a limit only before a recording is opened, and keep the old file. Project pin A = b4a964611aa18faf94900b588df1fafdd03a2535, pin B = e77d0b55911ec8ecc0bdb2764d9eac2b570b7374.",
+  "side_risk": {"value": 0.05, "why": "one-sided. PASS and FAIL each need 95% confidence, anything between is UNCLEAR. Convention"},
+  "noise": {"band_a": {"H": 0.010, "P": 0.001}, "zero_a": {"H": 0.020, "P": 0.002}, "band_hz": [10, 100],
+    "why": "reve/reference/contract.json at pin B, band_noise_A and absolute_A. The contract says noise through 100 Hz; the 10 Hz lower edge is the shared bench's"},
+  "friction": {"ratio": 3.12, "i_floor_a": 0.020,
+    "why": "Two independent errors add as squares. If friction left after calibration is 3.12 times the current error, perfect current sensing would shrink the total by 5%: sqrt(1+1/3.12^2)=1.05. The 5% is our choice"},
+  "torque": {"loss": 0.036,
+    "why": "Revision E needs 57.83 A for 34.56 N.m at 8:1 (docs/rev-e/MOTORS.md, pin A) and allows 60 A. 1-57.83/60 = 3.6% is all the lost torque per ampere it can absorb"},
+  "steps": {"error": 0.20, "pairs": 30, "signs": 29,
+    "why": "contract.json at pin B: relative_step_error, paired_repeats, min_correct_signs"},
+  "touch": {"mean_n": 0.02, "band_n": 0.05, "hold_s": 0.8, "target_n": 1.0, "success": 0.75, "shift_n": 0.005,
+    "why": "Job 4 and the 75% family floor in docs/rev-c/force/affordable/PROTOCOL.md at pin A. shift_n is a quarter of the mean limit, our choice"},
+  "latency": {"late_s": 0.00285, "late_share": 0.01, "arm_s": 0.0017,
+    "why": "Half of the 5.7 ms available in job 8 on the stiffest pad (docs/independent-commercial/CLAIMS.md). The other half is left for the force sensor. arm_s is that table's stiff-wall case, reported and not judged"},
+  "cut": {"ratio": 1.25, "returned": 0.10,
+    "why": "Our choices. The safety card in ARCHITECTURE.md is sized with the capacitor formula, so a drive that runs 25% longer than the formula breaks that sizing. Above 10% returned energy the drive's own settings cannot replace a clamp"},
+  "heat": {"max_c": {"moteus-x1": 90, "moteus-r5": 70, "moteus-n1": 50, "moteus-c1": 50, "moteus-r4": 50},
+    "why": "Board temperature where the firmware starts to limit torque: fault_temperature minus temperature_margin, moteus fw/bldc_servo_structs.h:539-545 at dfd74db (105-15, 85-15, 75-25). Board families from fw/bldc_servo_structs.h. For any other actuator, add the maker's own figure here before testing"}
+}

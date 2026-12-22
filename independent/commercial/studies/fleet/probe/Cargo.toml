@@ -1,0 +1,14 @@
+# Our own small program around the emulator library that ../../../emulator/prepare.py generates.
+[package]
+name = "fleet_probe"
+version = "0.0.0"
+edition = "2021"
+license = "Apache-2.0"
+publish = false
+
+[dependencies]
+moteus_emulator = { path = "../../../build/emu" }
+
+[profile.release]
+opt-level = 3
+debug = false

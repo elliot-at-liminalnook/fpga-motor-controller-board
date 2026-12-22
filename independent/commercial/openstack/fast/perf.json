@@ -1,0 +1,175 @@
+{
+ "command": "independent/commercial/bin/light python3 -B -m independent.commercial.openstack.fast.perf",
+ "label": "our simulation, timed on this computer",
+ "cpu": "AMD Ryzen 7 7800X3D 8-Core Processor",
+ "load_average": 6.9072265625,
+ "made_utc": "2026-12-22 09:11 UTC",
+ "compiled": {
+  "1": {
+   "robot": "demo/robots/knee1",
+   "cycle_processor_time": {
+    "median_us": 0.9,
+    "p99_us": 1.5,
+    "p999_us": 3.0,
+    "worst_us": 4.4,
+    "over_2_ms": 0,
+    "cycles": 5804
+   },
+   "cycle_clock_time": {
+    "median_us": 0.3,
+    "p99_us": 0.7,
+    "p999_us": 2.6,
+    "worst_us": 3.5,
+    "over_2_ms": 0,
+    "cycles": 5804
+   },
+   "start_s": 4.745,
+   "compiled": {
+    "processor_s_per_simulated_s": [
+     0.013,
+     0.013,
+     0.014,
+     0.013
+    ],
+    "times_real_time": 75.4
+   },
+   "python": {
+    "processor_s_per_simulated_s": 0.183
+   },
+   "python_script_on_compiled_robot": {
+    "processor_s_per_simulated_s": 0.053
+   }
+  },
+  "3": {
+   "robot": "demo/robots/leg3",
+   "cycle_processor_time": {
+    "median_us": 1.2,
+    "p99_us": 2.4,
+    "p999_us": 5.1,
+    "worst_us": 79.3,
+    "over_2_ms": 0,
+    "cycles": 5804
+   },
+   "cycle_clock_time": {
+    "median_us": 0.7,
+    "p99_us": 1.8,
+    "p999_us": 4.7,
+    "worst_us": 81.1,
+    "over_2_ms": 0,
+    "cycles": 5804
+   },
+   "start_s": 0.004,
+   "compiled": {
+    "processor_s_per_simulated_s": [
+     0.034,
+     0.033,
+     0.032,
+     0.033
+    ],
+    "times_real_time": 30.7
+   },
+   "python": {
+    "processor_s_per_simulated_s": 0.28
+   },
+   "python_script_on_compiled_robot": {
+    "processor_s_per_simulated_s": 0.115
+   }
+  },
+  "24": {
+   "robot": "demo/robots/robot24",
+   "cycle_processor_time": {
+    "median_us": 5.2,
+    "p99_us": 8.6,
+    "p999_us": 55.3,
+    "worst_us": 453.9,
+    "over_2_ms": 0,
+    "cycles": 5804
+   },
+   "cycle_clock_time": {
+    "median_us": 4.7,
+    "p99_us": 8.1,
+    "p999_us": 54.5,
+    "worst_us": 456.5,
+    "over_2_ms": 0,
+    "cycles": 5804
+   },
+   "start_s": 0.014,
+   "compiled": {
+    "processor_s_per_simulated_s": [
+     0.229,
+     0.227,
+     0.226,
+     0.226
+    ],
+    "times_real_time": 4.4
+   },
+   "python": {
+    "processor_s_per_simulated_s": 1.237
+   },
+   "python_script_on_compiled_robot": {
+    "processor_s_per_simulated_s": 0.739
+   }
+  },
+  "48": {
+   "robot": "fast/robots/robot48",
+   "cycle_processor_time": {
+    "median_us": 10.3,
+    "p99_us": 14.3,
+    "p999_us": 108.9,
+    "worst_us": 250.5,
+    "over_2_ms": 0,
+    "cycles": 5804
+   },
+   "cycle_clock_time": {
+    "median_us": 9.7,
+    "p99_us": 14.4,
+    "p999_us": 108.2,
+    "worst_us": 249.7,
+    "over_2_ms": 0,
+    "cycles": 5804
+   },
+   "start_s": 0.025,
+   "compiled": {
+    "processor_s_per_simulated_s": [
+     0.471,
+     0.47,
+     0.469,
+     0.467
+    ],
+    "times_real_time": 2.1
+   },
+   "python": {
+    "processor_s_per_simulated_s": 2.337
+   },
+   "python_script_on_compiled_robot": {
+    "processor_s_per_simulated_s": 1.453
+   }
+  }
+ },
+ "python_cycle_processor_time": {
+  "1": {
+   "median_us": 141.3,
+   "p99_us": 301.9,
+   "p999_us": 363.8,
+   "worst_us": 415.2,
+   "over_2_ms": 0,
+   "cycles": 549
+  },
+  "3": {
+   "median_us": 247.9,
+   "p99_us": 410.5,
+   "p999_us": 447.9,
+   "worst_us": 469.3,
+   "over_2_ms": 0,
+   "cycles": 549
+  },
+  "24": {
+   "median_us": 1254.4,
+   "p99_us": 2052.0,
+   "p999_us": 2353.2,
+   "worst_us": 2579.9,
+   "over_2_ms": 7,
+   "cycles": 549
+  }
+ }
+}

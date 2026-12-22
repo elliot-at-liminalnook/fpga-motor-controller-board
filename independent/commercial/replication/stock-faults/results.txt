@@ -1,0 +1,162 @@
+== defaults read from the running vendor code
+ok   default_timeout_s                                          got     0.1000  hand     0.1000  tol 1e-06
+ok   timeout_mode (12 = zero velocity)                          got    12.0000  hand    12.0000  tol 0
+ok   fault_position_error off (NaN)                             got     1.0000  hand     1.0000  tol 0
+ok   fault_velocity_error off (NaN)                             got     1.0000  hand     1.0000  tol 0
+ok   max_regen_power_W off (NaN)                                got     1.0000  hand     1.0000  tol 0
+ok   cooldown_cycles                                            got   256.0000  hand   256.0000  tol 0
+ok   cooldown_brake                                             got    64.0000  hand    64.0000  tol 0
+== host goes silent (default 0.1 s timeout loaded once, then no commands for 1 s)
+ok   pwm: cycles to leave mode (-1 = never)                     got    -1.0000  hand    -1.0000  tol 0
+ok   voltage: cycles to leave mode (-1 = never)                 got    -1.0000  hand    -1.0000  tol 0
+ok   voltage_foc: cycles to leave mode (-1 = never)             got    -1.0000  hand    -1.0000  tol 0
+ok   voltage_dq: cycles to leave mode (-1 = never)              got    -1.0000  hand    -1.0000  tol 0
+        free motor speed 1 s after last command                     8.7032 rev/s
+ok   current: cycles to leave mode (-1 = never)                 got    -1.0000  hand    -1.0000  tol 0
+        free motor speed 1 s after last command                    28.4132 rev/s
+ok   position: cycles to leave mode (-1 = never)                got  3000.0000  hand  3000.0000  tol 2
+ok      new mode is position_timeout (11)                       got    11.0000  hand    11.0000  tol 0
+ok   zero_velocity: cycles to leave mode (-1 = never)           got    -1.0000  hand    -1.0000  tol 0
+ok   stay_within: cycles to leave mode (-1 = never)             got  3000.0000  hand  3000.0000  tol 2
+ok      new mode is position_timeout (11)                       got    11.0000  hand    11.0000  tol 0
+ok   measure_inductance: cycles to leave mode (-1 = never)      got    -1.0000  hand    -1.0000  tol 0
+ok   brake: cycles to leave mode (-1 = never)                   got    -1.0000  hand    -1.0000  tol 0
+     timeout reached at 10.00 rev/s with last kd_scale 1; 0.5 s later -0.002 rev/s, mode 11
+ok      zero-velocity fallback stops the free rotor             got    -0.0018  hand     0.0000  tol 0.05
+     timeout reached at 27.42 rev/s with last kd_scale 0; 0.5 s later 21.363 rev/s, mode 11
+ok      last kd_scale=0: only friction slows it                 got     0.7792  hand     0.7650  tol 0.02
+== encoder value freezes, each read still 'succeeds'
+ok   moving 5 rev/s before the fault                            got     5.0003  hand     5.0000  tol 0.1
+ok   default, position mode: cycles to any fault in 2 s         got    -1.0000  hand    -1.0000  tol 0
+        true speed                                                  0.0402 rev/s
+        commanded q current still flowing                          18.3132 A
+        reported speed                                             -0.0000 rev/s
+ok   fault_position_error 0.1 rev: ms to fault = 0.1/5          got    19.9667  hand    20.0000  tol 1.5
+ok      fault code                                              got    49.0000  hand    49.0000  tol 0
+     fault_velocity_error 2 rev/s: ms to fault                      1.4000 ms
+ok      fault code                                              got    50.0000  hand    50.0000  tol 0
+ok   current mode, both checks ON: cycles to fault in 2 s       got    -1.0000  hand    -1.0000  tol 0
+        q current still flowing                                     4.6847 A
+ok   at rest then pushed 0.05 Nm, both checks ON: cycles to fault got    -1.0000  hand    -1.0000  tol 0
+        true shaft movement                                         9.7406 rev
+        firmware's reported movement                                0.0000 rev
+== encoder slips half an electrical turn (1170 of 16384 counts at 7 pole pairs)
+     at rest, checks off (default): fault after -1.00 ms (code 98), peak true speed 100.7 rev/s, speed at 1 s 99.3, mode 10
+ok      default: no fault in 1 s                                got    -1.0000  hand    -1.0000  tol 0
+     at rest, checks ON (0.1 rev, 2 rev/s): fault after 0.03 ms (code 50), peak true speed 0.0 rev/s, speed at 1 s 0.0, mode 1
+ok      checks on: faulted                                      got     1.0000  hand     1.0000  tol 0
+     moving 5 rev/s, checks off (default): fault after -1.00 ms (code 98), peak true speed 100.7 rev/s, speed at 1 s 99.3, mode 10
+ok      default: no fault in 1 s                                got    -1.0000  hand    -1.0000  tol 0
+     moving 5 rev/s, checks ON (0.1 rev, 2 rev/s): fault after 0.03 ms (code 50), peak true speed 5.0 rev/s, speed at 1 s 1.9, mode 1
+ok      checks on: faulted                                      got     1.0000  hand     1.0000  tol 0
+     at rest, only position check 0.1 rev: fault after 7.83 ms, true movement by then 0.030 rev, peak speed 9.0 rev/s
+ok      faulted                                                 got     1.0000  hand     1.0000  tol 0
+     at rest, only velocity check 2 rev/s: fault after 0.03 ms, true movement by then 0.000 rev, peak speed 0.0 rev/s
+ok      faulted                                                 got     1.0000  hand     1.0000  tol 0
+ok   current mode: true q current sign after slip (ratio)       got    -1.0000  hand    -1.0000  tol 0.03
+ok      mode still current                                      got     9.0000  hand     9.0000  tol 0
+== encoder line dies
+ok   plain SPI sensor reading all zeros: cycles to fault in 2 s got    -1.0000  hand    -1.0000  tol 0
+        q current                                                  18.3135 A
+     checksum-type sensor stops, mode 10, speed at loss 5.00 rev/s, at fault 6.02
+ok      ms to fault = 200 ms source timeout                     got   200.0000  hand   200.0000  tol 0.2
+        fault code                                                 43.0000 
+ok      cycles after fault with bridge still on                 got   192.0000  hand   192.0000  tol 2
+ok      duty rewritten in that time                             got     0.0000  hand     0.0000  tol 0
+        = ms at 30 kHz                                              6.4000 ms
+        duty left on the bridge, max-min                            0.0458 
+     checksum-type sensor stops, mode 9, speed at loss 3.38 rev/s, at fault 3.68
+ok      ms to fault = 200 ms source timeout                     got   200.0000  hand   200.0000  tol 0.2
+        fault code                                                 42.0000 
+ok      cycles after fault with bridge still on                 got   192.0000  hand   192.0000  tol 2
+ok      duty rewritten in that time                             got     0.0000  hand     0.0000  tol 0
+        = ms at 30 kHz                                              6.4000 ms
+        duty left on the bridge, max-min                            0.0367 
+ok   driver fault, good angle: cycles actively driven to 0 A    got   191.0000  hand   192.0000  tol 2
+ok      all of them rewrote the duty                            got     0.0000  hand     0.0000  tol 0
+     two encoders, commutation one stops, mode 10: before 5.00 rev/s, after 2 s 4.78, q reported 1.55 A
+ok      commutation source marked inactive                      got     0.0000  hand     0.0000  tol 0
+ok      yet theta_valid stays true                              got     1.0000  hand     1.0000  tol 0
+ok      cycles to fault in 2 s                                  got    -1.0000  hand    -1.0000  tol 0
+     two encoders, commutation one stops, mode 9: before 5.38 rev/s, after 2 s -10.42, q reported 2.25 A
+ok      commutation source marked inactive                      got     0.0000  hand     0.0000  tol 0
+ok      yet theta_valid stays true                              got     1.0000  hand     1.0000  tol 0
+ok      cycles to fault in 2 s                                  got    -1.0000  hand    -1.0000  tol 0
+== phase A current channel wrong; locked rotor, current mode, 5 A along phase A (theta = -90 deg)
+     channel gain 1.0: reported q 5.000 A, sum of the three readings 0.00 A
+ok      true current vector                                     got     5.0000  hand     5.0000  tol 0.15
+ok      mode still current, no fault                            got     9.0000  hand     9.0000  tol 0
+     channel gain 0.5: reported q 5.000 A, sum of the three readings -3.75 A
+ok      true current vector                                     got     7.5000  hand     7.5000  tol 0.15
+ok      mode still current, no fault                            got     9.0000  hand     9.0000  tol 0
+     channel gain 0.0: reported q 5.000 A, sum of the three readings -15.00 A
+ok      true current vector                                     got    15.0000  hand    15.0000  tol 0.15
+ok      mode still current, no fault                            got     9.0000  hand     9.0000  tol 0
+     moving 5 rev/s under 0.1 Nm, gain 0.5: true peak phase current 4.7 A, speed 5.15 rev/s
+ok      cycles to fault in 1 s                                  got    -1.0000  hand    -1.0000  tol 0
+     moving 5 rev/s under 0.1 Nm, gain 0.0: true peak phase current 6.8 A, speed 5.15 rev/s
+ok      cycles to fault in 1 s                                  got    -1.0000  hand    -1.0000  tol 0
+== processor hangs with timers still running (no watchdog in moteus): last duty repeats
+     from 2 rev/s, 0.1 Nm load: peak phase current in first 17.6 ms 7.9 A, in 1 s 8.2 A, speed after 1 s -0.00 rev/s
+ok      final current vector = V/R                              got     8.5360  hand     8.5360  tol 0.25608
+     from 10 rev/s, 0.1 Nm load: peak phase current in first 17.6 ms 30.5 A, in 1 s 30.5 A, speed after 1 s -0.00 rev/s
+ok      final current vector = V/R                              got    28.0784  hand    28.0784  tol 0.842352
+== bus voltage rises
+     current loop kp                                                0.0719 ohm
+     speed 4 ms after the fault                                    22.2628 rev/s
+ok   4 ms after a fault: braking current, not zero              got    20.6095  hand    20.8467  tol 2.14173
+ok      integrator holds one cycle only: ki*I_q/30000           got     0.0777  hand     0.0795  tol 0.005
+     max_voltage in this build (family 0)                          46.0000 V
+ok   cycles over max_voltage to fault                           got     1.0000  hand     1.0000  tol 0
+ok      fault code                                              got    34.0000  hand    34.0000  tol 0
+ok   position mode: flux-brake |d current| 0.2 V over = 0.2/0.025 got     8.0002  hand     8.0000  tol 0.3
+ok   current mode: flux-brake |d current|                       got     0.0000  hand     0.0000  tol 0.3
+     hard stop from 29.7 rev/s on 500 uF, supply cannot absorb, limit 30 V, flux braking off: peak bus 45.6 V, fault yes (code 34) at 33.47 ms, speed after 0.5 s 15.8
+ok      peak bus below the all-kinetic-energy bound             got     1.0000  hand     1.0000  tol 0
+        bound                                                      66.8942 V
+     hard stop from 29.7 rev/s on 500 uF, supply cannot absorb, limit 30 V, flux braking on (default): peak bus 27.4 V, fault no (code 104) at -0.03 ms, speed after 0.5 s 4.7
+ok      peak bus below the all-kinetic-energy bound             got     1.0000  hand     1.0000  tol 0
+        bound                                                      66.8942 V
+PASS: 0 failed
+== VESC encoder freezes (well-formed constant value); optional slip check (l_additional_faults bit 0) ON
+ok   2500 ERPM: trip ms (-1 = never in 3.5 s)                       got    -1.000  hand    -1.000  tol 0
+ok      reported ERPM at end (hand 0: the PLL follows the stuck angle) got    -0.005  hand     0.000  tol 1
+ok      still commutating on the stuck encoder                      got     1.000  hand     1.000  tol 0
+ok   5000 ERPM: reported ERPM stays right (sensorless above 3675)   got  5000.234  hand  5000.000  tol 30
+ok      encoder in use                                              got     0.000  hand     0.000  tol 0
+ok      trip ms                                                     got    -1.000  hand    -1.000  tol 0
+ok   5000 slowing to 3000 ERPM: hands back to the stuck encoder     got     1.000  hand     1.000  tol 0
+ok      trip ms                                                     got    -1.000  hand    -1.000  tol 0
+ok      reported ERPM (true value 3000)                             got    -0.010  hand     0.000  tol 1
+== VESC encoder slips half an electrical turn
+ok   2500 ERPM, default settings: trip ms                           got    -1.000  hand    -1.000  tol 0
+ok   2500 ERPM, slip check on: trip ms                              got   501.040  hand   501.000  tol 3
+ok   1000 ERPM, slip check on (under 1650 gate): trip ms            got    -1.000  hand    -1.000  tol 0
+ok   standstill, slip check on: trip ms                             got    -1.000  hand    -1.000  tol 0
+ok   5000 slowing to 3000, slip check on: trip ms                   got  1346.000  hand  1345.700  tol 6
+== VESC AS5047 data line dead (10 kHz reads, 1 ms checks)
+ok   no MOSI wire, line stuck low (0x0000): trip ms in 10 s         got    -1.000  hand    -1.000  tol 0
+ok   no MOSI wire, line stuck high (0xFFFF): trip ms in 10 s        got    -1.000  hand    -1.000  tol 0
+ok      firmware did mark it disconnected                           got     0.000  hand     0.000  tol 0
+ok   with MOSI, stuck low: trip ms                                  got    50.000  hand    50.000  tol 1
+ok   with MOSI, stuck high: trip ms                                 got     1.000  hand     1.000  tol 0.01
+== VESC current channel wrong, three-shunt board
+ok   channel A = 0, full Clarke: seen/true alpha current            got     0.333  hand     0.333  tol 1e-05
+ok   channel A = half: seen/true                                    got     0.667  hand     0.667  tol 1e-05
+ok   channel A = 0, two-sensor Clarke: seen/true (0 = loop is blind) got     0.000  hand     0.000  tol 1e-06
+ok   sum fault, channel 0, steady 600 counts: ms = 1000 ln(1/0.7)   got   357.000  hand   356.675  tol 2
+ok      steady 500 counts (under 512): ms                           got    -1.000  hand    -1.000  tol 0
+ok      rotating, channel 0: least amplitude that trips, counts     got   572.000  hand   574.631  tol 6
+       = 46.1 A peak on a 0.5 mohm, gain 20 board (0.0806 A/count); 3x that on 75_300
+ok      rotating, channel half: least amplitude, counts             got  1143.000  hand  1149.262  tol 10
+== VESC bus over-voltage, limit 57 V: interrupts until the fault is raised
+ok   0.5 V over: ceil past 2.85/0.5                                 got     6.000  hand     6.000  tol 0
+ok   1 V over                                                       got     3.000  hand     3.000  tol 0
+ok   3 V over                                                       got     1.000  hand     1.000  tol 0
+== VESC watchdog window, arithmetic only (timeout.c:51-80: reload 140, prescaler 4)
+       141*4/f: 12.0 ms at 47 kHz, 17.6 ms at 32 kHz, 33.2 ms at 17 kHz
+PASS: 0 failed
+
+real	0m4.088s
+user	0m3.172s
+sys	0m0.125s

@@ -1,0 +1,22 @@
+{
+ "command": "python3 -B studies/watchdog/study.py selftest",
+ "data": {
+  "iwdg_div4_rl0_ms": [
+   0.0005,
+   0.1236
+  ],
+  "iwdg_div4_rl4095_ms": 511.9927,
+  "iwdg_div256_rl4095_ms": 32762.1184,
+  "iwdg_div4_rl7_ms": [
+   0.8755,
+   0.9986
+  ],
+  "wwdg_tb0_t0_pclk": 4096,
+  "wwdg_tb0_t63_pclk": 262144,
+  "wwdg_tb3_t63_pclk": 2097152,
+  "wwdg_tb0_t5_pclk": [
+   20544,
+   24576
+  ]
+ }
+}

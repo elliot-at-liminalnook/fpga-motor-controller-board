@@ -1,0 +1,292 @@
+Subject: [PATCH 3/8] Contact reflex and a torque permission which runs out by itself
+
+A force reading on an aux2 analog pin, or a speed, over a limit cuts the current in the same
+control step, optionally with a short push back. With require_lease the drive makes no current
+unless the host has renewed a permission in the last few milliseconds. Off until configured
+(ext_reflex.*). Registers 0x180 to 0x182.
+
+For moteus dfd74db (Apache-2.0). This change is offered under the same licence.
+Written by an independent study, not by the maker. Never run on hardware.
+---
+--- a/fw/BUILD
++++ b/fw/BUILD
+@@ -115,6 +115,7 @@
+     "drv8323.h",
+     "drv8323.cc",
+     "error.cc",
++    "ext_reflex.h",
+     "ext_watchdog.h",
+     "fxl6408.h",
+     "hardfault.s",
+--- a/fw/bldc_servo.cc
++++ b/fw/bldc_servo.cc
+@@ -25,6 +25,8 @@
+ 
+ #include "mjlib/base/assert.h"
+ #include "mjlib/base/windowed_average.h"
++
++#include "fw/ext_reflex.h"
+ 
+ #include "fw/bldc_servo_control.h"
+ #include "fw/bldc_servo_position.h"
+@@ -184,6 +186,8 @@
+                                 std::bind(&Impl::UpdateConfig, this));
+     persistent_config->Register("servopos", &position_config_,
+                                 std::bind(&Impl::UpdateConfig, this));
++    persistent_config->Register("ext_reflex", &ext_reflex_.config,
++                                std::bind(&Impl::UpdateConfig, this));
+     telemetry_manager->Register("servo_stats", &status_);
+     telemetry_manager->Register("servo_cmd", &telemetry_data_);
+     telemetry_manager->Register("servo_control", &control_);
+@@ -257,6 +261,7 @@
+   }
+ 
+   uint32_t ext_control_steps() const { return ext_control_steps_; }
++  ExtReflex* ext_reflex() { return &ext_reflex_; }
+ 
+   const Status& status() const { return status_; }
+   const Config& config() const { return config_; }
+@@ -340,6 +345,7 @@
+ 
+     UpdateDerivedMotorConstants();
+     UpdateFieldWeakeningIdChar();
++    ext_reflex_.Update(rate_config_.period_s);
+   }
+ 
+   void PollMillisecond() {
+@@ -881,6 +887,11 @@
+         status_.cooldown_count = 0;
+       }
+     }
++  }
++
++  __attribute__((always_inline))
++  const float* ext_analog_inputs() const {
++    return &aux2_port_->status()->analog_inputs[0];
+   }
+ 
+   void ISR_DoSenseCritical() __attribute__((always_inline)) MOTEUS_CCM_ATTRIBUTE {
+@@ -1476,6 +1487,7 @@
+   CommandData* volatile next_data_{&data_buffers_[1]};
+ 
+   volatile uint32_t ext_control_steps_ = 0;
++  ExtReflex ext_reflex_;
+ 
+   // This copy of CommandData exists solely for telemetry, and should
+   // never be read by an ISR.
+@@ -1570,6 +1582,7 @@
+ uint32_t BldcServo::ext_control_steps() const {
+   return impl_->ext_control_steps();
+ }
++ExtReflex* BldcServo::ext_reflex() { return impl_->ext_reflex(); }
+ 
+ const BldcServo::Status& BldcServo::status() const {
+   return impl_->status();
+--- a/fw/bldc_servo.h
++++ b/fw/bldc_servo.h
+@@ -36,6 +36,8 @@
+ #include "fw/simple_pi.h"
+ 
+ namespace moteus {
++
++class ExtReflex;
+ 
+ /// Implements a closed loop servo around a brushless DC motor.
+ class BldcServo {
+@@ -95,6 +97,7 @@
+ 
+   /// Goes up by one at the end of every control step, and only there.
+   uint32_t ext_control_steps() const;
++  ExtReflex* ext_reflex();
+ 
+   const Status& status() const;
+   const Config& config() const;
+--- a/fw/bldc_servo_control.h
++++ b/fw/bldc_servo_control.h
+@@ -941,6 +941,8 @@
+   void ISR_DoCurrent(const SinCos& sin_cos, float i_d_A_in, float i_q_A_in,
+                      float feedforward_velocity_rotor,
+                      bool ignore_position_bounds) MOTEUS_CCM_ATTRIBUTE {
++    i_q_A_in = self().ext_reflex_.ISR_Current(i_q_A_in);
++    if (self().ext_reflex_.stopped()) { i_d_A_in = 0.0f; }
+     if (self().motor_.poles == 0) {
+       self().status_.mode = kFault;
+       self().status_.fault = errc::kMotorNotConfigured;
+@@ -1802,6 +1804,9 @@
+       }
+     }
+ 
++    self().ext_reflex_.ISR_Update(
++        self().ext_analog_inputs(), self().position_.velocity);
++
+     if ((self().status_.mode == kPosition || self().status_.mode == kStayWithinBounds) &&
+         !std::isnan(self().status_.timeout_s) &&
+         self().status_.timeout_s <= 0.0f) {
+--- /dev/null
++++ b/fw/ext_reflex.h
+@@ -0,0 +1,137 @@
++// Added to moteus by an independent study; not part of the vendor firmware.
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++#pragma once
++
++#include <algorithm>
++#include <cmath>
++#include <cstdint>
++#include <limits>
++
++#include "mbed.h"
++
++#include "mjlib/base/visitor.h"
++
++#include "fw/ccm.h"
++
++namespace moteus {
++
++/// (b) A contact reflex which acts in the control step that sees the
++/// contact, and permission to make torque which expires by itself.
++class ExtReflex {
++ public:
++  struct Config {
++    int8_t force_pin = -1;  // aux2 analog input, -1 for none
++    float force_zero = 0.5f;      // reading (0 to 1) at no force
++    float force_scale_N = 100.0f;  // newtons per unit of reading
++    float force_limit_N = std::numeric_limits<float>::quiet_NaN();
++    float velocity_limit = std::numeric_limits<float>::quiet_NaN();
++
++    // What a trip does: current away from the contact for a time, then
++    // zero until armed again.
++    float retreat_A = 0.0f;
++    float retreat_s = 0.0f;
++
++    // Without a lease no current is made at all.
++    bool require_lease = false;
++
++    template <typename Archive>
++    void Serialize(Archive* a) {
++      a->Visit(MJ_NVP(force_pin));
++      a->Visit(MJ_NVP(force_zero));
++      a->Visit(MJ_NVP(force_scale_N));
++      a->Visit(MJ_NVP(force_limit_N));
++      a->Visit(MJ_NVP(velocity_limit));
++      a->Visit(MJ_NVP(retreat_A));
++      a->Visit(MJ_NVP(retreat_s));
++      a->Visit(MJ_NVP(require_lease));
++    }
++  };
++
++  enum Cause { kNone = 0, kForce = 1, kVelocity = 2, };
++
++  void Update(float period_s) {
++    period_s_ = period_s;
++    limit_ = config.force_limit_N / config.force_scale_N;
++  }
++
++  /// Main loop.  The upper 16 bits are a number which must be new after
++  /// a trip, so that a repeated old frame cannot clear it.  The lower 16
++  /// are the lease in milliseconds.
++  void Arm(uint32_t value) {
++    const uint32_t token = value >> 16;
++    const bool fresh = token != token_;
++    if (cause_ != kNone && !fresh) { return; }
++    __disable_irq();
++    token_ = token;
++    cause_ = kNone;
++    lease_s_ = static_cast<float>(value & 0xffff) * 0.001f;
++    __enable_irq();
++  }
++
++  /// Before the control law, after the sensors are read.
++  void ISR_Update(const float* analog, float velocity) MOTEUS_CCM_ATTRIBUTE {
++    lease_s_ = std::max(0.0f, lease_s_ - period_s_);
++    retreat_left_s_ -= period_s_;
++    if (cause_ != kNone) { return; }
++
++    if (config.force_pin >= 0) {
++      const float force = analog[config.force_pin] - config.force_zero;
++      if (std::abs(force) > limit_) { ISR_Trip(kForce, force); }
++    }
++    if (std::abs(velocity) > config.velocity_limit) {
++      ISR_Trip(kVelocity, velocity);
++    }
++  }
++
++  /// The q axis current to use in place of the requested one.
++  float ISR_Current(float requested) const MOTEUS_CCM_ATTRIBUTE {
++    if (cause_ != kNone) {
++      return retreat_left_s_ > 0.0f && lease_s_ > 0.0f ? retreat_A_ : 0.0f;
++    }
++    if (config.require_lease && lease_s_ <= 0.0f) { return 0.0f; }
++    return requested;
++  }
++
++  bool stopped() const MOTEUS_CCM_ATTRIBUTE {
++    return cause_ != kNone || (config.require_lease && lease_s_ <= 0.0f);
++  }
++
++  int cause() const { return cause_; }
++  int trips() const { return trips_; }
++  float lease_s() const { return lease_s_; }
++
++  Config config;
++
++ private:
++  // Rare, so left in flash: CCM is nearly full.
++  __attribute__((noinline))
++  void ISR_Trip(Cause cause, float direction) {
++    cause_ = cause;
++    trips_++;
++    retreat_left_s_ = config.retreat_s;
++    retreat_A_ = -std::copysign(config.retreat_A, direction);
++  }
++
++  float period_s_ = 0.0f;
++  float limit_ = std::numeric_limits<float>::quiet_NaN();
++  float lease_s_ = 0.0f;
++  float retreat_left_s_ = 0.0f;
++  float retreat_A_ = 0.0f;
++  uint32_t token_ = 0;
++  int32_t trips_ = 0;
++  Cause cause_ = kNone;
++};
++
++}
+--- a/fw/moteus_controller.cc
++++ b/fw/moteus_controller.cc
+@@ -18,6 +18,7 @@
+ 
+ #include "fw/aux_port.h"
+ #include "fw/drv8323.h"
++#include "fw/ext_reflex.h"
+ #include "fw/fxl6408.h"
+ #include "fw/math.h"
+ #include "fw/moteus_hw.h"
+@@ -642,6 +643,7 @@
+       __attribute__((noinline)) {
+     [[maybe_unused]] const int32_t v = ExtInt(value);
+     switch (reg) {
++      case 0x180: { bldc_.ext_reflex()->Arm(v); return kSuccess; }
+     }
+     return kUnknownRegister;
+   }
+@@ -651,6 +653,9 @@
+     [[maybe_unused]] auto vi32 =
+         [](auto v) { return Value(static_cast<int32_t>(v)); };
+     switch (reg) {
++      case 0x180: { return Value(bldc_.ext_reflex()->lease_s()); }
++      case 0x181: { return vi32(bldc_.ext_reflex()->cause()); }
++      case 0x182: { return vi32(bldc_.ext_reflex()->trips()); }
+       // The lowest 8, 16 or 32 bits, as asked for.
+       case 0x1e0: { return IntMapping(bldc_.ext_control_steps(), type); }
+     }

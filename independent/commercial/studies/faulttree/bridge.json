@@ -1,0 +1,353 @@
+{
+ "label": "our simulation",
+ "half_electrical_turn_at_joint_deg": 3.214,
+ "two_short_current_hand_A": 402.1,
+ "gates_off_healthy_12": {
+  "moved_deg": 34.38,
+  "min_deg": 0.0,
+  "max_deg": 34.38,
+  "end_speed": 12.0,
+  "peak_A": 1.112,
+  "end_A": 0.04788,
+  "mean_joint_Nm": -0.03275,
+  "mean_loss_W": 0.0001736,
+  "bus_V": 37.8
+ },
+ "one_short_at_rest_loaded": {
+  "moved_deg": 0.897,
+  "min_deg": 0.0,
+  "max_deg": 0.897,
+  "end_speed": 1.547,
+  "peak_A": 5.459,
+  "end_A": 3.268,
+  "mean_joint_Nm": -0.4991,
+  "mean_loss_W": 0.5651,
+  "bus_V": 37.8
+ },
+ "gates_off_at_rest_loaded": {
+  "moved_deg": 0.9,
+  "min_deg": 0.0,
+  "max_deg": 0.9,
+  "end_speed": 1.571,
+  "peak_A": 0.006289,
+  "end_A": 0.006289,
+  "mean_joint_Nm": -0.003237,
+  "mean_loss_W": 1.75e-06,
+  "bus_V": 37.8
+ },
+ "one_short_drag": {
+  "3.0": {
+   "moved_deg": 25.71,
+   "min_deg": 0.0,
+   "max_deg": 25.71,
+   "end_speed": 3.0,
+   "peak_A": 15.63,
+   "end_A": 2.252,
+   "mean_joint_Nm": -3.974,
+   "mean_loss_W": 12.06,
+   "bus_V": 37.8
+  },
+  "6.0": {
+   "moved_deg": 25.71,
+   "min_deg": 0.0,
+   "max_deg": 25.71,
+   "end_speed": 6.0,
+   "peak_A": 42.21,
+   "end_A": 10.38,
+   "mean_joint_Nm": -10.95,
+   "mean_loss_W": 66.03,
+   "bus_V": 37.8
+  },
+  "12.0": {
+   "moved_deg": 25.71,
+   "min_deg": 0.0,
+   "max_deg": 25.71,
+   "end_speed": 12.0,
+   "peak_A": 94.14,
+   "end_A": 21.55,
+   "mean_joint_Nm": -24.28,
+   "mean_loss_W": 292.0,
+   "bus_V": 37.8
+  }
+ },
+ "one_short_drag_after_cut_12": {
+  "moved_deg": 128.6,
+  "min_deg": 0.0,
+  "max_deg": 128.6,
+  "end_speed": 12.0,
+  "peak_A": 94.14,
+  "end_A": 22.36,
+  "mean_joint_Nm": -26.27,
+  "mean_loss_W": 296.8,
+  "bus_V": 5.485
+ },
+ "two_short_from_rest_worst": {
+  "moved_deg": 1.189,
+  "min_deg": 0.0,
+  "max_deg": 4.878,
+  "end_speed": -2.261,
+  "peak_A": 452.2,
+  "end_A": 423.3,
+  "mean_joint_Nm": 21.37,
+  "mean_loss_W": 15310.0,
+  "bus_V": 37.8
+ },
+ "two_short_rotor_held": {
+  "moved_deg": 0.0,
+  "min_deg": 0.0,
+  "max_deg": 0.0,
+  "end_speed": 0.0,
+  "peak_A": 402.1,
+  "end_A": 402.1,
+  "mean_joint_Nm": -148.6,
+  "mean_loss_W": 15200.0,
+  "bus_V": 37.8
+ },
+ "two_short_after_cut": {
+  "moved_deg": -5.833,
+  "min_deg": -5.833,
+  "max_deg": 0.0,
+  "end_speed": -1.477,
+  "peak_A": 398.5,
+  "end_A": 0.5778,
+  "mean_joint_Nm": 0.7188,
+  "mean_loss_W": 0.7476,
+  "bus_V": 0.9227
+ },
+ "frozen_pwm_from_rest": {
+  "moved_deg": 1.626,
+  "min_deg": 0.0,
+  "max_deg": 2.534,
+  "end_speed": -0.022,
+  "peak_A": 64.1,
+  "end_A": 52.06,
+  "mean_joint_Nm": -0.4933,
+  "mean_loss_W": 237.7,
+  "bus_V": 37.8
+ },
+ "frozen_pwm_at_12": {
+  "moved_deg": 14.41,
+  "min_deg": 0.0,
+  "max_deg": 16.96,
+  "end_speed": 0.03556,
+  "peak_A": 257.8,
+  "end_A": 152.8,
+  "mean_joint_Nm": 0.1389,
+  "mean_loss_W": 2051.0,
+  "bus_V": 37.8
+ },
+ "frozen_while_holding": {
+  "held_Nm": 19.2,
+  "friction_Nm": 2.06,
+  "slips_above_with_friction": 1.107,
+  "moved_deg_in_300ms": {
+   "0.8": {
+    "no_friction": 0.6645,
+    "with_friction": 0.5559
+   },
+   "0.95": {
+    "no_friction": 0.3289,
+    "with_friction": 0.0
+   },
+   "1.05": {
+    "no_friction": -33.48,
+    "with_friction": 0.0
+   },
+   "1.15": {
+    "no_friction": -45.35,
+    "with_friction": -31.99
+   },
+   "1.3": {
+    "no_friction": -55.29,
+    "with_friction": -48.35
+   }
+  }
+ },
+ "travel_with_gravity_helping": {
+  "note": "as travel_to_rest, but with 17.28 N.m of gravity pushing the same way as the fault. A 30 N.m brake then has 12.7 N.m to spare. A 17 N.m brake cannot hold this load",
+  "deg": {
+   "from 0 rad/s": {
+    "gate_veto_1ms": 11.51,
+    "reset_lead_44us": 10.8,
+    "certified_6_3ms": 15.63,
+    "power_cut_card_8ms": 17.03,
+    "modules_contactor_42ms": 53.37,
+    "certified_50ms": 64.22
+   },
+   "from 4 rad/s": {
+    "gate_veto_1ms": 40.25,
+    "reset_lead_44us": 38.99,
+    "certified_6_3ms": 47.43,
+    "power_cut_card_8ms": 49.81,
+    "modules_contactor_42ms": 105.8,
+    "certified_50ms": 121.2
+   },
+   "from 12 rad/s": {
+    "gate_veto_1ms": 141.8,
+    "reset_lead_44us": 139.5,
+    "certified_6_3ms": 155.1,
+    "power_cut_card_8ms": 159.5,
+    "modules_contactor_42ms": 254.7,
+    "certified_50ms": 279.4
+   }
+  },
+  "brake_fed_from_the_cut_supply": {
+   "from 0 rad/s": {
+    "power_cut_card_8ms": 22.38,
+    "modules_contactor_42ms": 116.2
+   },
+   "from 4 rad/s": {
+    "power_cut_card_8ms": 59.17,
+    "modules_contactor_42ms": 189.6
+   },
+   "from 12 rad/s": {
+    "power_cut_card_8ms": 176.8,
+    "modules_contactor_42ms": 380.6
+   }
+  },
+  "speed_when_torque_ends_from_rest": {
+   "gate_veto_1ms": 2.542,
+   "reset_lead_44us": 2.32,
+   "certified_6_3ms": 3.767,
+   "power_cut_card_8ms": 4.16,
+   "modules_contactor_42ms": 9.017,
+   "certified_50ms": 9.775
+  },
+  "torque_simply_lost": {
+   "0": 1.856,
+   "4": 19.23,
+   "12": 98.08
+  },
+  "most_torque_the_contactor_keeps_inside_10_deg_Nm": {
+   "gravity_helping": {
+    "brake_dropped_on_notice": 7.835,
+    "brake_fed_from_the_cut_supply": 0.0
+   },
+   "gravity_opposing": {
+    "brake_dropped_on_notice": 34.56,
+    "brake_fed_from_the_cut_supply": 34.56
+   }
+  },
+  "ms_to_10_deg": 38.49
+ },
+ "travel_to_rest": {
+  "note": "LEVEL joint: full wrong torque, 10 ms to notice, then the stop path. Brake 20 ms after notice. 1 N.m friction, no gravity. Brake torques assumed",
+  "deg": {
+   "brake_30Nm from 0 rad/s": {
+    "gate_veto_1ms": 2.827,
+    "reset_lead_44us": 2.566,
+    "certified_6_3ms": 4.287,
+    "power_cut_card_8ms": 4.762,
+    "modules_contactor_42ms": 14.88,
+    "certified_50ms": 17.43
+   },
+   "brake_30Nm from 4 rad/s": {
+    "gate_veto_1ms": 15.55,
+    "reset_lead_44us": 15.04,
+    "certified_6_3ms": 18.36,
+    "power_cut_card_8ms": 19.27,
+    "modules_contactor_42ms": 38.07,
+    "certified_50ms": 42.67
+   },
+   "brake_30Nm from 12 rad/s": {
+    "gate_veto_1ms": 60.51,
+    "reset_lead_44us": 59.51,
+    "certified_6_3ms": 66.03,
+    "power_cut_card_8ms": 67.81,
+    "modules_contactor_42ms": 104.0,
+    "certified_50ms": 112.7
+   },
+   "brake_17Nm from 0 rad/s": {
+    "gate_veto_1ms": 3.2,
+    "reset_lead_44us": 2.871,
+    "certified_6_3ms": 5.151,
+    "power_cut_card_8ms": 5.827,
+    "modules_contactor_42ms": 24.35,
+    "certified_50ms": 30.1
+   },
+   "brake_17Nm from 4 rad/s": {
+    "gate_veto_1ms": 20.14,
+    "reset_lead_44us": 19.39,
+    "certified_6_3ms": 24.43,
+    "power_cut_card_8ms": 25.85,
+    "modules_contactor_42ms": 59.33,
+    "certified_50ms": 68.6
+   },
+   "brake_17Nm from 12 rad/s": {
+    "gate_veto_1ms": 87.64,
+    "reset_lead_44us": 86.04,
+    "certified_6_3ms": 96.59,
+    "power_cut_card_8ms": 99.51,
+    "modules_contactor_42ms": 162.9,
+    "certified_50ms": 179.2
+   },
+   "no_brake from 0 rad/s": {
+    "gate_veto_1ms": 18.31,
+    "reset_lead_44us": 15.25,
+    "certified_6_3ms": 40.18,
+    "power_cut_card_8ms": 48.99,
+    "modules_contactor_42ms": 408.4,
+    "certified_50ms": 543.0
+   },
+   "no_brake from 4 rad/s": {
+    "gate_veto_1ms": 206.4,
+    "reset_lead_44us": 195.7,
+    "certified_6_3ms": 270.2,
+    "power_cut_card_8ms": 292.5,
+    "modules_contactor_42ms": 861.4,
+    "certified_50ms": 1001.0
+   },
+   "no_brake from 12 rad/s": {
+    "gate_veto_1ms": 1052.0,
+    "reset_lead_44us": 1035.0,
+    "certified_6_3ms": 1147.0,
+    "power_cut_card_8ms": 1177.0,
+    "modules_contactor_42ms": 1778.0,
+    "certified_50ms": 1918.0
+   }
+  },
+  "brake_fed_from_the_cut_supply_30Nm": {
+   "from 0 rad/s": {
+    "power_cut_card_8ms": 5.947,
+    "modules_contactor_42ms": 33.36
+   },
+   "from 4 rad/s": {
+    "power_cut_card_8ms": 22.23,
+    "modules_contactor_42ms": 65.86
+   },
+   "from 12 rad/s": {
+    "power_cut_card_8ms": 74.31,
+    "modules_contactor_42ms": 150.4
+   }
+  },
+  "speed_when_torque_ends_from_rest": {
+   "gate_veto_1ms": 1.678,
+   "reset_lead_44us": 1.532,
+   "certified_6_3ms": 2.486,
+   "power_cut_card_8ms": 2.746,
+   "modules_contactor_42ms": 4.934,
+   "certified_50ms": 5.063
+  },
+  "normal_stop_no_fault": {
+   "4": 9.794,
+   "12": 49.13
+  },
+  "most_torque_the_contactor_keeps_inside_10_deg_Nm": {
+   "brake_dropped_on_notice": 28.03,
+   "brake_fed_from_the_cut_supply": 14.16
+  },
+  "full_torque_Nm": 34.56
+ },
+ "full_wrong_torque": {
+  "ms_to_10_deg": 47.14,
+  "deg_moved": {
+   "gate_veto_1ms": 0.5445,
+   "certified_6_3ms": 1.196,
+   "power_cut_card_8ms": 1.458,
+   "modules_contactor": 12.17,
+   "certified_50ms": 16.2,
+   "person_500ms": 1125.0
+  },
+  "note": "level joint, movement before torque ends only; see travel_to_rest and travel_with_gravity_helping. 10 ms to notice (our assumption) plus the stop path. 10 ms contactor plus 32 ms drain for the modules, from supervisor.json"
+ }
+}

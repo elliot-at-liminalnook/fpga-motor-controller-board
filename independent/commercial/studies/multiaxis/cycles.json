@@ -1,0 +1,338 @@
+{
+ "label": "our firmware around vendor and project control code, compiled with Arm GCC 15.2.1 and executed in emulators; no chip was used",
+ "m4_cycles": {
+  "joint step": {
+   "1": 551,
+   "2": 1003,
+   "4": 1908,
+   "8": 3719,
+   "16": 7340
+  },
+  "brushed joint step": {
+   "1": 241,
+   "4": 802,
+   "8": 1550,
+   "16": 3046
+  },
+  "core maths only": {
+   "1": 240,
+   "8": 1486
+  },
+  "Revision E, 2 readings, plain": {
+   "1": 1263
+  },
+  "Revision E, 2 readings, all extras": {
+   "1": 2277
+  },
+  "Revision E, 75 readings, plain": {
+   "1": 8199
+  },
+  "Revision E, 75 readings, all extras": {
+   "1": 9261
+  },
+  "SimpleFOC loopFOC + move": {
+   "1": 1918,
+   "2": 3748,
+   "4": 7500,
+   "8": 15032
+  },
+  "known answer (240)": 236
+ },
+ "m4_instructions": {
+  "joint step": {
+   "1": 334,
+   "2": 639,
+   "4": 1249,
+   "8": 2469,
+   "16": 4909
+  },
+  "brushed joint step": {
+   "1": 151,
+   "4": 544,
+   "8": 1068,
+   "16": 2116
+  },
+  "core maths only": {
+   "1": 138,
+   "8": 950
+  },
+  "Revision E, 2 readings, plain": {
+   "1": 809
+  },
+  "Revision E, 2 readings, all extras": {
+   "1": 1429
+  },
+  "Revision E, 75 readings, plain": {
+   "1": 5992
+  },
+  "Revision E, 75 readings, all extras": {
+   "1": 6639
+  },
+  "SimpleFOC loopFOC + move": {
+   "1": 1092,
+   "2": 2138,
+   "4": 4280,
+   "8": 8587
+  },
+  "known answer (240)": 110
+ },
+ "results": [
+  2926687,
+  1,
+  3801791932,
+  1,
+  58273024,
+  1,
+  4162107683,
+  1,
+  4199808569,
+  1,
+  3302,
+  947,
+  1686,
+  0,
+  1782,
+  537,
+  560,
+  456,
+  439
+ ],
+ "image_bytes": 22980,
+ "g4_cordic_cycles": {
+  "joint step": {
+   "1": 513,
+   "2": 932,
+   "4": 1771,
+   "8": 3450,
+   "16": 6807
+  },
+  "brushed joint step": {
+   "1": 241,
+   "4": 802,
+   "8": 1550,
+   "16": 3046
+  },
+  "core maths only": {
+   "1": 189,
+   "8": 1141
+  },
+  "known answer (240)": 236
+ },
+ "m4_flash_cycles": {
+  "joint step": {
+   "1": 910,
+   "2": 1660,
+   "4": 3159,
+   "8": 6156,
+   "16": 12151
+  },
+  "brushed joint step": {
+   "1": 414,
+   "4": 1378,
+   "8": 2655,
+   "16": 5212
+  },
+  "core maths only": {
+   "1": 388,
+   "8": 2341
+  },
+  "Revision E, 2 readings, plain": {
+   "1": 1986
+  },
+  "Revision E, 2 readings, all extras": {
+   "1": 3546
+  },
+  "Revision E, 75 readings, plain": {
+   "1": 11623
+  },
+  "Revision E, 75 readings, all extras": {
+   "1": 13231
+  },
+  "SimpleFOC loopFOC + move": {
+   "1": 3351,
+   "2": 6578,
+   "4": 13169,
+   "8": 26402
+  },
+  "known answer (240)": 257
+ },
+ "m4_O3_cycles": {
+  "joint step": {
+   "1": 537,
+   "2": 984,
+   "4": 1879,
+   "8": 3670,
+   "16": 7251
+  },
+  "brushed joint step": {
+   "1": 233,
+   "4": 773,
+   "8": 1491,
+   "16": 2931
+  },
+  "core maths only": {
+   "1": 239,
+   "8": 1485
+  },
+  "known answer (240)": 241
+ },
+ "count": {
+  "m4": {
+   "joint step": {
+    "1": 327,
+    "2": 625,
+    "4": 1220,
+    "8": 2411,
+    "16": 4792
+   },
+   "brushed joint step": {
+    "1": 147,
+    "4": 528,
+    "8": 1036,
+    "16": 2052
+   },
+   "core maths only": {
+    "1": 138,
+    "8": 950
+   },
+   "Revision E, 2 readings, plain": {
+    "1": 786
+   },
+   "Revision E, 2 readings, all extras": {
+    "1": 1384
+   },
+   "Revision E, 75 readings, plain": {
+    "1": 5969
+   },
+   "Revision E, 75 readings, all extras": {
+    "1": 6594
+   },
+   "SimpleFOC loopFOC + move": {
+    "1": 1071,
+    "2": 2100,
+    "4": 4204,
+    "8": 8432
+   },
+   "known answer (240)": 110
+  },
+  "m33": {
+   "joint step": {
+    "1": 322,
+    "2": 615,
+    "4": 1201,
+    "8": 2373,
+    "16": 4717
+   },
+   "brushed joint step": {
+    "1": 146,
+    "4": 524,
+    "8": 1028,
+    "16": 2036
+   },
+   "core maths only": {
+    "1": 138,
+    "8": 950
+   },
+   "Revision E, 2 readings, plain": {
+    "1": 788
+   },
+   "Revision E, 2 readings, all extras": {
+    "1": 1362
+   },
+   "Revision E, 75 readings, plain": {
+    "1": 6190
+   },
+   "Revision E, 75 readings, all extras": {
+    "1": 6791
+   },
+   "SimpleFOC loopFOC + move": {
+    "1": 1050,
+    "2": 2058,
+    "4": 4120,
+    "8": 8265
+   },
+   "known answer (240)": 110
+  },
+  "m7": {
+   "joint step": {
+    "1": 321,
+    "2": 613,
+    "4": 1197,
+    "8": 2365,
+    "16": 4701
+   },
+   "brushed joint step": {
+    "1": 145,
+    "4": 520,
+    "8": 1020,
+    "16": 2020
+   },
+   "core maths only": {
+    "1": 141,
+    "8": 974
+   },
+   "Revision E, 2 readings, plain": {
+    "1": 777
+   },
+   "Revision E, 2 readings, all extras": {
+    "1": 1346
+   },
+   "Revision E, 75 readings, plain": {
+    "1": 5960
+   },
+   "Revision E, 75 readings, all extras": {
+    "1": 6556
+   },
+   "SimpleFOC loopFOC + move": {
+    "1": 1066,
+    "2": 2090,
+    "4": 4184,
+    "8": 8393
+   },
+   "known answer (240)": 115
+  }
+ },
+ "count_results_equal": {
+  "m4": true,
+  "m33": true,
+  "m7": true
+ },
+ "host_equal": true,
+ "host": [
+  2926687,
+  1,
+  3801791932,
+  1,
+  58273024,
+  1,
+  4162107683,
+  1,
+  4199808569,
+  1,
+  3302,
+  947,
+  1686,
+  0,
+  1782,
+  537,
+  560,
+  456,
+  439
+ ],
+ "closed_loop": [
+  [
+   5.0,
+   0.000753,
+   0.231445,
+   1.0,
+   1.404292
+  ],
+  [
+   200.0,
+   0.000534,
+   0.301432,
+   1.0,
+   1.66919
+  ]
+ ]
+}

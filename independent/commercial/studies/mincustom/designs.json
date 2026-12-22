@@ -1,0 +1,556 @@
+{
+ "label": "estimate",
+ "board_USD_by_quantity": {
+  "A-hub": {
+   "5": 167.6,
+   "50": 86.66,
+   "500": 59.65
+  },
+  "A-tail": {
+   "5": 21.66,
+   "50": 7.432,
+   "500": 3.973
+  },
+  "S-lead": {
+   "5": 18.84,
+   "50": 5.832,
+   "500": 3.015
+  },
+  "Clamp": {
+   "5": 139.9,
+   "50": 68.19,
+   "500": 46.39
+  },
+  "B": {
+   "5": 265.0,
+   "50": 154.6,
+   "500": 110.2
+  },
+  "C": {
+   "5": 277.5,
+   "50": 157.3,
+   "500": 112.4
+  },
+  "A-set: one hub, eight reset leads, eight angle leads": {
+   "5": 282.9,
+   "50": 146.2,
+   "500": 113.9
+  },
+  "Revision E heavy card as costed, 8 in one robot": {
+   "8": 273.6
+  },
+  "Revision E heavy card without repeated protection": {
+   "8": 177.1,
+   "40": 142.1,
+   "400": 132.5
+  }
+ },
+ "options": {
+  "A": {
+   "risk_removed_points": 48.26,
+   "engineering_hours": [
+    120,
+    260,
+    600
+   ],
+   "upkeep_hours": 60,
+   "engineering_months": 2.0,
+   "prototypes_USD": [
+    1500,
+    4000,
+    9000
+   ],
+   "one_off_USD": [
+    15500.0,
+    36000.0,
+    84000.0
+   ],
+   "added_per_robot_USD": {
+    "1": 1641.0,
+    "10": 989.2,
+    "100": 820.2
+   },
+   "total_program_USD": {
+    "1": 37640.0,
+    "10": 45890.0,
+    "100": 118000.0
+   },
+   "points_per_1000_USD": {
+    "1": 1.282,
+    "10": 1.052,
+    "100": 0.4089
+   },
+   "points_per_engineering_month": 24.13
+  },
+  "A + clamp": {
+   "risk_removed_points": 62.26,
+   "engineering_hours": [
+    170,
+    360,
+    800
+   ],
+   "upkeep_hours": 80,
+   "engineering_months": 2.75,
+   "prototypes_USD": [
+    3000,
+    7000,
+    15000
+   ],
+   "one_off_USD": [
+    23000.0,
+    51000.0,
+    115000.0
+   ],
+   "added_per_robot_USD": {
+    "1": 2577.0,
+    "10": 1468.0,
+    "100": 1156.0
+   },
+   "total_program_USD": {
+    "1": 53580.0,
+    "10": 65680.0,
+    "100": 166600.0
+   },
+   "points_per_1000_USD": {
+    "1": 1.162,
+    "10": 0.9479,
+    "100": 0.3736
+   },
+   "points_per_engineering_month": 22.64
+  },
+  "B": {
+   "risk_removed_points": 63.41,
+   "engineering_hours": [
+    150,
+    350,
+    900
+   ],
+   "upkeep_hours": 80,
+   "engineering_months": 2.688,
+   "prototypes_USD": [
+    2000,
+    6000,
+    15000
+   ],
+   "one_off_USD": [
+    20000.0,
+    49000.0,
+    125000.0
+   ],
+   "added_per_robot_USD": {
+    "1": 2651.0,
+    "10": 1742.0,
+    "100": 1404.0
+   },
+   "total_program_USD": {
+    "1": 51650.0,
+    "10": 66420.0,
+    "100": 189400.0
+   },
+   "points_per_1000_USD": {
+    "1": 1.228,
+    "10": 0.9547,
+    "100": 0.3348
+   },
+   "points_per_engineering_month": 23.59
+  },
+  "A + B": {
+   "risk_removed_points": 72.76,
+   "engineering_hours": [
+    220,
+    500,
+    1250
+   ],
+   "upkeep_hours": 120,
+   "engineering_months": 3.875,
+   "prototypes_USD": [
+    3000,
+    9000,
+    22000
+   ],
+   "one_off_USD": [
+    29000.0,
+    71000.0,
+    177000.0
+   ],
+   "added_per_robot_USD": {
+    "1": 2936.0,
+    "10": 1883.0,
+    "100": 1516.0
+   },
+   "total_program_USD": {
+    "1": 73940.0,
+    "10": 89830.0,
+    "100": 222600.0
+   },
+   "points_per_1000_USD": {
+    "1": 0.9841,
+    "10": 0.81,
+    "100": 0.3268
+   },
+   "points_per_engineering_month": 18.78
+  },
+  "C + hub + clamp": {
+   "risk_removed_points": 63.99,
+   "engineering_hours": [
+    620,
+    1340,
+    3100
+   ],
+   "upkeep_hours": 200,
+   "engineering_months": 9.625,
+   "prototypes_USD": [
+    12000,
+    32000,
+    85000
+   ],
+   "one_off_USD": [
+    81500.0,
+    186000.0,
+    448000.0
+   ],
+   "added_per_robot_USD": {
+    "1": 3798.0,
+    "10": 1542.0,
+    "100": 995.5
+   },
+   "total_program_USD": {
+    "1": 189800.0,
+    "10": 201400.0,
+    "100": 285600.0
+   },
+   "points_per_1000_USD": {
+    "1": 0.3371,
+    "10": 0.3177,
+    "100": 0.2241
+   },
+   "points_per_engineering_month": 6.648
+  },
+  "Revision E as costed": {
+   "risk_removed_points": 78.59,
+   "engineering_hours": [
+    1150,
+    2850,
+    6900
+   ],
+   "upkeep_hours": 300,
+   "engineering_months": 19.69,
+   "prototypes_USD": [
+    17000,
+    56000,
+    155000
+   ],
+   "one_off_USD": [
+    142000.0,
+    371000.0,
+    925000.0
+   ],
+   "added_per_robot_USD": {
+    "1": 5309.0,
+    "10": 3838.0,
+    "100": 3865.0
+   },
+   "total_program_USD": {
+    "1": 376300.0,
+    "10": 409400.0,
+    "100": 757500.0
+   },
+   "points_per_1000_USD": {
+    "1": 0.2088,
+    "10": 0.192,
+    "100": 0.1037
+   },
+   "points_per_engineering_month": 3.992
+  }
+ },
+ "steps": {
+  "A -> A + clamp": {
+   "points": 14.0,
+   "extra_USD_10_robots": 19790.0,
+   "points_per_1000_USD": 0.7075,
+   "points_per_month": 18.67
+  },
+  "A + clamp -> A + B": {
+   "points": 10.5,
+   "extra_USD_10_robots": 24150.0,
+   "points_per_1000_USD": 0.4347,
+   "points_per_month": 9.333
+  },
+  "A + clamp -> C + hub + clamp": {
+   "points": 1.73,
+   "extra_USD_10_robots": 135700.0,
+   "points_per_1000_USD": 0.01274,
+   "points_per_month": 0.2516
+  },
+  "A + clamp -> Revision E as costed": {
+   "points": 16.33,
+   "extra_USD_10_robots": 343700.0,
+   "points_per_1000_USD": 0.04751,
+   "points_per_month": 0.9641
+  },
+  "A + B -> Revision E as costed": {
+   "points": 5.83,
+   "extra_USD_10_robots": 319500.0,
+   "points_per_1000_USD": 0.01824,
+   "points_per_month": 0.3687
+  }
+ },
+ "hazards": {
+  "Drive program or encoder fails and pushes": {
+   "weight": 0.3,
+   "share_removed": {
+    "A": 0.662,
+    "A + clamp": 0.662,
+    "B": 0.537,
+    "A + B": 0.662,
+    "C + hub + clamp": 0.663,
+    "Revision E as costed": 0.663
+   }
+  },
+  "Transistor or driver chip fails": {
+   "weight": 0.08,
+   "share_removed": {
+    "A": 0.1,
+    "A + clamp": 0.1,
+    "B": 0.6,
+    "A + B": 0.6,
+    "C + hub + clamp": 0.1,
+    "Revision E as costed": 0.8
+   }
+  },
+  "Returned energy with the battery path open": {
+   "weight": 0.2,
+   "share_removed": {
+    "A": 0.2,
+    "A + clamp": 0.9,
+    "B": 0.9,
+    "A + B": 0.9,
+    "C + hub + clamp": 0.9,
+    "Revision E as costed": 0.9
+   }
+  },
+  "Hard short in a drive or branch cable": {
+   "weight": 0.08,
+   "share_removed": {
+    "A": 0,
+    "A + clamp": 0,
+    "B": 0.9,
+    "A + B": 0.9,
+    "C + hub + clamp": 0,
+    "Revision E as costed": 0.8
+   }
+  },
+  "Load falls when power goes": {
+   "weight": 0.15,
+   "share_removed": {
+    "A": 0.8,
+    "A + clamp": 0.8,
+    "B": 0.8,
+    "A + B": 0.8,
+    "C + hub + clamp": 0.8,
+    "Revision E as costed": 0.8
+   }
+  },
+  "One bad drive stops its neighbours": {
+   "weight": 0.07,
+   "share_removed": {
+    "A": 0.9,
+    "A + clamp": 0.9,
+    "B": 0.2,
+    "A + B": 0.8,
+    "C + hub + clamp": 0.9,
+    "Revision E as costed": 0.9
+   }
+  },
+  "Very fast overcurrent in the motor wires": {
+   "weight": 0.05,
+   "share_removed": {
+    "A": 0.5,
+    "A + clamp": 0.5,
+    "B": 0.5,
+    "A + B": 0.5,
+    "C + hub + clamp": 0.7,
+    "Revision E as costed": 0.8
+   }
+  },
+  "Force limit must act without waiting for the bus": {
+   "weight": 0.07,
+   "share_removed": {
+    "A": 0.4,
+    "A + clamp": 0.4,
+    "B": 0.2,
+    "A + B": 0.4,
+    "C + hub + clamp": 0.5,
+    "Revision E as costed": 0.8
+   }
+  }
+ },
+ "one_off_with_three_years_upkeep_USD": {
+  "A": 48000.0,
+  "A + clamp": 67000.0,
+  "B": 65000.0,
+  "A + B": 95000.0,
+  "C + hub + clamp": 226000.0,
+  "Revision E as costed": 431000.0
+ },
+ "points_by_time_to_notice": {
+  "2 ms": {
+   "A": 54.11,
+   "A + clamp": 68.11,
+   "B": 68.15,
+   "A + B": 78.61,
+   "C + hub + clamp": 69.84,
+   "Revision E as costed": 84.44
+  },
+  "5 ms": {
+   "A": 52.49,
+   "A + clamp": 66.49,
+   "B": 66.83,
+   "A + B": 76.99,
+   "C + hub + clamp": 68.22,
+   "Revision E as costed": 82.82
+  },
+  "10 ms": {
+   "A": 50.18,
+   "A + clamp": 64.18,
+   "B": 64.94,
+   "A + B": 74.68,
+   "C + hub + clamp": 65.88,
+   "Revision E as costed": 80.48
+  },
+  "15 ms": {
+   "A": 48.26,
+   "A + clamp": 62.26,
+   "B": 63.41,
+   "A + B": 72.76,
+   "C + hub + clamp": 63.99,
+   "Revision E as costed": 78.59
+  },
+  "20 ms": {
+   "A": 46.64,
+   "A + clamp": 60.64,
+   "B": 62.09,
+   "A + B": 71.14,
+   "C + hub + clamp": 62.37,
+   "Revision E as costed": 76.97
+  },
+  "50 ms": {
+   "A": 40.7,
+   "A + clamp": 54.7,
+   "B": 57.26,
+   "A + B": 65.2,
+   "C + hub + clamp": 56.43,
+   "Revision E as costed": 71.03
+  }
+ },
+ "points_when_added_risk_counts": {
+  "as scored: risk removed only": {
+   "A": 48.26,
+   "A + clamp": 62.26,
+   "B": 63.41,
+   "A + B": 72.76,
+   "C + hub + clamp": 63.99,
+   "Revision E as costed": 78.59
+  },
+  "24 joints: runaways, including those an option causes": {
+   "A": 51.53,
+   "A + clamp": 65.53,
+   "B": 70.55,
+   "A + B": 76.03,
+   "C + hub + clamp": 66.44,
+   "Revision E as costed": 79.09
+  },
+  "24 joints: runaways and dropped loads, including those an option causes": {
+   "A": 39.48,
+   "A + clamp": 53.48,
+   "B": 40.03,
+   "A + B": 63.98,
+   "C + hub + clamp": 54.59,
+   "Revision E as costed": 67.12
+  },
+  "1 joint: runaways, including those an option causes": {
+   "A": 48.57,
+   "A + clamp": 62.57,
+   "B": 67.59,
+   "A + B": 73.07,
+   "C + hub + clamp": 59.81,
+   "Revision E as costed": 63.7
+  },
+  "1 joint: runaways and dropped loads, including those an option causes": {
+   "A": 37.22,
+   "A + clamp": 51.22,
+   "B": 56.23,
+   "A + B": 61.72,
+   "C + hub + clamp": 48.32,
+   "Revision E as costed": 51.94
+  }
+ },
+ "most_risk_removed_when_added_risk_counts": {
+  "as scored: risk removed only": {
+   "A": 0.0005,
+   "A + clamp": 0.006,
+   "B": 0.01325,
+   "A + B": 0.1128,
+   "C + hub + clamp": 0.02375,
+   "Revision E as costed": 0.8438
+  },
+  "24 joints: runaways, including those an option causes": {
+   "A": 0.00125,
+   "A + clamp": 0.00825,
+   "B": 0.0275,
+   "A + B": 0.1348,
+   "C + hub + clamp": 0.02875,
+   "Revision E as costed": 0.7995
+  },
+  "24 joints: runaways and dropped loads, including those an option causes": {
+   "A": 0.00025,
+   "A + clamp": 0.00725,
+   "B": 0.0055,
+   "A + B": 0.1363,
+   "C + hub + clamp": 0.02575,
+   "Revision E as costed": 0.825
+  },
+  "1 joint: runaways, including those an option causes": {
+   "A": 0.00525,
+   "A + clamp": 0.01825,
+   "B": 0.05525,
+   "A + B": 0.2675,
+   "C + hub + clamp": 0.03375,
+   "Revision E as costed": 0.62
+  },
+  "1 joint: runaways and dropped loads, including those an option causes": {
+   "A": 0.0035,
+   "A + clamp": 0.01775,
+   "B": 0.0455,
+   "A + B": 0.2805,
+   "C + hub + clamp": 0.03025,
+   "Revision E as costed": 0.6225
+  }
+ },
+ "wins_when_judgments_are_shaken": {
+  "most risk removed": {
+   "A": 0.0005,
+   "A + clamp": 0.006,
+   "B": 0.01325,
+   "A + B": 0.1128,
+   "C + hub + clamp": 0.02375,
+   "Revision E as costed": 0.8438
+  },
+  "points per dollar, 10 robots": {
+   "A": 0.4763,
+   "A + clamp": 0.1573,
+   "B": 0.263,
+   "A + B": 0.1035,
+   "C + hub + clamp": 0.0,
+   "Revision E as costed": 0.0
+  },
+  "points per month": {
+   "A": 0.3922,
+   "A + clamp": 0.184,
+   "B": 0.2995,
+   "A + B": 0.1242,
+   "C + hub + clamp": 0.0,
+   "Revision E as costed": 0.0
+  }
+ }
+}

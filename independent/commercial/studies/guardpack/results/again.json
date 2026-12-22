@@ -1,0 +1,915 @@
+{
+"label": "our simulation; moteus rows execute the maker's control code (dfd74db), Revision E rows the project's (same at b4a9646 and e77d0b5)",
+"margins": {
+"x1": {
+"machines": 16,
+"runs": 144,
+"stopped": 0,
+"largest_share": 0.663618088,
+"middle_machine_share": 0.5108778174999999,
+"largest_sum_a": 2.33872986,
+"dead_ns": 875.0,
+"volts_lost": 0.6615,
+"own_winding": 1.0,
+"own_sum_a": 6.0
+},
+"x1, fitted dead time": {
+"machines": 16,
+"runs": 144,
+"stopped": 0,
+"largest_share": 0.513466775,
+"middle_machine_share": 0.301587358,
+"largest_sum_a": 2.33872986,
+"dead_ns": 412.5,
+"volts_lost": 0.31185,
+"own_winding": 0.7737383659138598,
+"own_sum_a": 6.0
+},
+"x1, loss measured": {
+"machines": 16,
+"runs": 144,
+"stopped": 0,
+"largest_share": 0.664416194,
+"middle_machine_share": 0.533026278,
+"largest_sum_a": 2.33872986,
+"dead_ns": 875.0,
+"volts_lost": 0.6615,
+"own_winding": 1.0012026585990224,
+"own_sum_a": 6.0
+},
+"x1, softer correction": {
+"machines": 4,
+"runs": 36,
+"stopped": 0,
+"largest_share": 0.65922302,
+"middle_machine_share": 0.5718631745,
+"largest_sum_a": 2.17212486,
+"dead_ns": 875.0,
+"volts_lost": 0.6615,
+"own_winding": 0.9933771124092687,
+"own_sum_a": 5.572575688583375
+},
+"Revision E": {
+"machines": 16,
+"runs": 144,
+"stopped": 0,
+"largest_share": 0.546190441,
+"middle_machine_share": 0.25746153299999996,
+"largest_sum_a": 0.782943726,
+"dead_ns": 100.0,
+"volts_lost": 0.22679999999999997,
+"own_winding": 0.8230493575696508,
+"own_sum_a": 2.008638293949862
+},
+"Revision E, 180 ns": {
+"machines": 16,
+"runs": 144,
+"stopped": 0,
+"largest_share": 0.547310352,
+"middle_machine_share": 0.34630869350000004,
+"largest_sum_a": 0.734363556,
+"dead_ns": 180.0,
+"volts_lost": 0.40824,
+"own_winding": 0.824736941166679,
+"own_sum_a": 1.8840061057757223
+},
+"Revision E, 400 ns": {
+"machines": 16,
+"runs": 144,
+"stopped": 0,
+"largest_share": 0.880920708,
+"middle_machine_share": 0.6984187965,
+"largest_sum_a": 0.782943726,
+"dead_ns": 400.0,
+"volts_lost": 0.9071999999999999,
+"own_winding": 1.3274513216704245,
+"own_sum_a": 2.008638293949862
+},
+"Revision E, loss measured": {
+"machines": 16,
+"runs": 144,
+"stopped": 0,
+"largest_share": 0.538707376,
+"middle_machine_share": 0.240693249,
+"largest_sum_a": 0.782943726,
+"dead_ns": 100.0,
+"volts_lost": 0.22679999999999997,
+"own_winding": 0.8117731956697358,
+"own_sum_a": 2.008638293949862
+}
+},
+"score": {
+"x1, shared limits": {
+"machines": 8,
+"healthy_runs": 48,
+"healthy_stopped": 0,
+"largest_healthy_share": 0.658538997,
+"before_the_fault": 0,
+"faulted": 432,
+"stopped": 147,
+"by_machine": [
+22,
+17,
+17,
+20,
+19,
+16,
+18,
+18
+],
+"by_fault": {
+"slip 23": [
+9,
+48
+],
+"slip 46": [
+23,
+48
+],
+"resistance x2.5": [
+0,
+48
+],
+"resistance x4": [
+9,
+48
+],
+"magnets 75%": [
+2,
+48
+],
+"magnets 50%": [
+18,
+48
+],
+"current reads half": [
+44,
+48
+],
+"current offset 3 A": [
+0,
+48
+],
+"angle freezes": [
+42,
+48
+]
+},
+"fast": [
+106,
+216
+],
+"slow": [
+33,
+144
+],
+"hold": [
+8,
+72
+],
+"worst_missed_mm": 25.69289332055235,
+"offset_3a_mm": 8.315049213975811,
+"without_the_3a_offset": [
+22,
+17,
+17,
+20,
+19,
+16,
+18,
+18
+]
+},
+"x1, fitted dead time, own limits": {
+"machines": 8,
+"healthy_runs": 48,
+"healthy_stopped": 0,
+"largest_healthy_share": 0.617910504,
+"before_the_fault": 0,
+"faulted": 432,
+"stopped": 187,
+"by_machine": [
+30,
+19,
+22,
+24,
+24,
+24,
+22,
+22
+],
+"by_fault": {
+"slip 23": [
+19,
+48
+],
+"slip 46": [
+27,
+48
+],
+"resistance x2.5": [
+2,
+48
+],
+"resistance x4": [
+23,
+48
+],
+"magnets 75%": [
+7,
+48
+],
+"magnets 50%": [
+23,
+48
+],
+"current reads half": [
+44,
+48
+],
+"current offset 3 A": [
+0,
+48
+],
+"angle freezes": [
+42,
+48
+]
+},
+"fast": [
+135,
+216
+],
+"slow": [
+42,
+144
+],
+"hold": [
+10,
+72
+],
+"worst_missed_mm": 25.665346732286398,
+"offset_3a_mm": 8.355233266668893,
+"without_the_3a_offset": [
+30,
+19,
+22,
+24,
+24,
+24,
+22,
+22
+]
+},
+"Revision E, shared limits": {
+"machines": 8,
+"healthy_runs": 48,
+"healthy_stopped": 0,
+"largest_healthy_share": 0.443406433,
+"before_the_fault": 0,
+"faulted": 432,
+"stopped": 141,
+"by_machine": [
+20,
+16,
+16,
+19,
+18,
+16,
+17,
+19
+],
+"by_fault": {
+"slip 23": [
+5,
+48
+],
+"slip 46": [
+23,
+48
+],
+"resistance x2.5": [
+0,
+48
+],
+"resistance x4": [
+8,
+48
+],
+"magnets 75%": [
+0,
+48
+],
+"magnets 50%": [
+19,
+48
+],
+"current reads half": [
+45,
+48
+],
+"current offset 3 A": [
+0,
+48
+],
+"angle freezes": [
+41,
+48
+]
+},
+"fast": [
+102,
+216
+],
+"slow": [
+32,
+144
+],
+"hold": [
+7,
+72
+],
+"worst_missed_mm": 25.651472604923903,
+"offset_3a_mm": 7.913618032345138,
+"without_the_3a_offset": [
+20,
+16,
+16,
+19,
+18,
+16,
+17,
+19
+]
+},
+"Revision E, own limits": {
+"machines": 8,
+"healthy_runs": 48,
+"healthy_stopped": 0,
+"largest_healthy_share": 0.538736105,
+"before_the_fault": 0,
+"faulted": 432,
+"stopped": 219,
+"by_machine": [
+35,
+24,
+25,
+27,
+28,
+27,
+26,
+27
+],
+"by_fault": {
+"slip 23": [
+14,
+48
+],
+"slip 46": [
+23,
+48
+],
+"resistance x2.5": [
+2,
+48
+],
+"resistance x4": [
+20,
+48
+],
+"magnets 75%": [
+3,
+48
+],
+"magnets 50%": [
+22,
+48
+],
+"current reads half": [
+46,
+48
+],
+"current offset 3 A": [
+48,
+48
+],
+"angle freezes": [
+41,
+48
+]
+},
+"fast": [
+151,
+216
+],
+"slow": [
+52,
+144
+],
+"hold": [
+16,
+72
+],
+"worst_missed_mm": 25.651472604923903,
+"offset_3a_mm": 11.968336020805328,
+"without_the_3a_offset": [
+29,
+18,
+19,
+21,
+22,
+21,
+20,
+21
+]
+},
+"Revision E, 180 ns, own limits": {
+"machines": 8,
+"healthy_runs": 48,
+"healthy_stopped": 0,
+"largest_healthy_share": 0.613859475,
+"before_the_fault": 0,
+"faulted": 432,
+"stopped": 222,
+"by_machine": [
+37,
+24,
+25,
+27,
+28,
+28,
+26,
+27
+],
+"by_fault": {
+"slip 23": [
+14,
+48
+],
+"slip 46": [
+25,
+48
+],
+"resistance x2.5": [
+2,
+48
+],
+"resistance x4": [
+20,
+48
+],
+"magnets 75%": [
+3,
+48
+],
+"magnets 50%": [
+22,
+48
+],
+"current reads half": [
+46,
+48
+],
+"current offset 3 A": [
+48,
+48
+],
+"angle freezes": [
+42,
+48
+]
+},
+"fast": [
+151,
+216
+],
+"slow": [
+54,
+144
+],
+"hold": [
+17,
+72
+],
+"worst_missed_mm": 25.651412917396353,
+"offset_3a_mm": 11.974370189518366,
+"without_the_3a_offset": [
+31,
+18,
+19,
+21,
+22,
+22,
+20,
+21
+]
+},
+"x1, loss measured, own limits": {
+"machines": 8,
+"healthy_runs": 48,
+"healthy_stopped": 0,
+"largest_healthy_share": 0.661597669,
+"before_the_fault": 0,
+"faulted": 432,
+"stopped": 149,
+"by_machine": [
+22,
+17,
+17,
+19,
+19,
+16,
+20,
+19
+],
+"by_fault": {
+"slip 23": [
+8,
+48
+],
+"slip 46": [
+23,
+48
+],
+"resistance x2.5": [
+0,
+48
+],
+"resistance x4": [
+11,
+48
+],
+"magnets 75%": [
+1,
+48
+],
+"magnets 50%": [
+19,
+48
+],
+"current reads half": [
+44,
+48
+],
+"current offset 3 A": [
+1,
+48
+],
+"angle freezes": [
+42,
+48
+]
+},
+"fast": [
+109,
+216
+],
+"slow": [
+32,
+144
+],
+"hold": [
+8,
+72
+],
+"worst_missed_mm": 25.69289332055235,
+"offset_3a_mm": 8.315049213975811,
+"without_the_3a_offset": [
+21,
+17,
+17,
+19,
+19,
+16,
+20,
+19
+]
+}
+},
+"speed": {
+"machines": 12,
+"runs": 384,
+"bins": [
+{
+"low": 0,
+"high": 1,
+"runs": 131,
+"stopped": 15,
+"machines": 12,
+"missed_mm": 15.33435707706321
+},
+{
+"low": 1,
+"high": 2,
+"runs": 132,
+"stopped": 9,
+"machines": 12,
+"missed_mm": 14.478138383636086
+},
+{
+"low": 2,
+"high": 2.8,
+"runs": 29,
+"stopped": 9,
+"machines": 10,
+"missed_mm": 13.182445990217762
+},
+{
+"low": 2.8,
+"high": 4,
+"runs": 25,
+"stopped": 25,
+"machines": 11,
+"missed_mm": null
+},
+{
+"low": 4,
+"high": 9,
+"runs": 67,
+"stopped": 67,
+"machines": 12,
+"missed_mm": null
+}
+],
+"fast": [
+109,
+144
+],
+"slow": [
+0,
+96
+],
+"slow_missed_mm": 15.33435707706321,
+"by_sign": [
+70,
+55
+]
+},
+"loose": {
+"speed rule was first": {
+"runs": 18,
+"still_stopped": 18,
+"latest_extra_ms": 10.000000000000009,
+"most_more_mm": 10.52938863504335,
+"with_rule_mm": 40.379546796556404,
+"without_mm": 40.39560633899399
+},
+"position rule was first": {
+"runs": 5,
+"still_stopped": 0,
+"latest_extra_ms": null,
+"most_more_mm": 31.873311440000748,
+"with_rule_mm": 132.8329468628723,
+"without_mm": 164.70625830287304
+},
+"fresh arms": {
+"machines": 6,
+"runs": 144,
+"stopped_with": 134,
+"stopped_without": 134,
+"later": 49,
+"later_by_10ms": 12,
+"worst": {
+"unit": 0,
+"motion": "hold",
+"fault": "angle slips 1.57",
+"joint": 1,
+"ms": [
+3.142142093592204,
+68.14214209359216
+],
+"mm": [
+10.719048054046246,
+63.62982682183288
+]
+},
+"more_than_20mm": 6,
+"over_20mm_faults": [
+[
+"angle slips 1.57",
+"hold",
+1
+]
+]
+}
+},
+"brake": {
+"moteus": {
+"20": 53.11721602776398,
+"24": 70.52084345621084,
+"28": 88.0977898469423,
+"32": 105.82482714570949
+},
+"reve": {
+"20": 53.022252529075466,
+"24": 70.39283590023979,
+"28": 87.9314467158041,
+"32": 105.632071964608
+}
+},
+"long": {
+"heavy, joint 0, none": {
+"runs": 3,
+"stopped": 0,
+"ms": [],
+"off_path_mm": 5.301814837128527
+},
+"heavy, joint 0, slip 46": {
+"runs": 6,
+"stopped": 6,
+"ms": [
+4.0000000000000036,
+4.0000000000000036,
+4.0000000000000036,
+4.0000000000000036,
+4.0000000000000036,
+6.000000000000005
+],
+"off_path_mm": 0.0
+},
+"heavy, joint 0, angle freezes": {
+"runs": 3,
+"stopped": 3,
+"ms": [
+4.0000000000000036,
+4.0000000000000036,
+4.0000000000000036
+],
+"off_path_mm": 0.0
+},
+"arm, joint 0, none": {
+"runs": 9,
+"stopped": 0,
+"ms": [],
+"off_path_mm": 14.65917695066576
+},
+"arm, joint 0, slip 46": {
+"runs": 18,
+"stopped": 1,
+"ms": [
+284.00000000000006
+],
+"off_path_mm": 47.75988986176694
+},
+"arm, joint 0, angle freezes": {
+"runs": 9,
+"stopped": 9,
+"ms": [
+120.0,
+124.0,
+128.0,
+144.00000000000003,
+148.00000000000003,
+180.00000000000006,
+219.99999999999997,
+352.0000000000001,
+459.99999999999994
+],
+"off_path_mm": 98.77743227812056
+},
+"arm, joint 1, none": {
+"runs": 9,
+"stopped": 0,
+"ms": [],
+"off_path_mm": 14.65917695066576
+},
+"arm, joint 1, slip 46": {
+"runs": 18,
+"stopped": 18,
+"ms": [
+120.0,
+122.0,
+124.0,
+124.0,
+128.0,
+128.0,
+130.0,
+131.0,
+134.0,
+135.0,
+136.0,
+136.0,
+136.0,
+140.0,
+142.00000000000003,
+146.00000000000003,
+148.00000000000003,
+148.00000000000003
+],
+"off_path_mm": 16.202141238538317
+},
+"arm, joint 1, angle freezes": {
+"runs": 9,
+"stopped": 9,
+"ms": [
+32.00000000000003,
+32.00000000000003,
+32.00000000000003,
+32.00000000000003,
+36.00000000000003,
+36.00000000000003,
+36.00000000000003,
+36.00000000000003,
+40.000000000000036
+],
+"off_path_mm": 8.178383017272747
+}
+},
+"walk": {
+"package, none": {
+"machines": 6,
+"runs": 24,
+"stopped": 0,
+"alone": 0,
+"worst_ms": null,
+"off_path_mm": 8.359095279431283,
+"largest_share": 0.638154924
+},
+"package, angle freezes": {
+"machines": 6,
+"runs": 24,
+"stopped": 20,
+"alone": 18,
+"worst_ms": 274.0,
+"off_path_mm": 43.908994576283305,
+"largest_share": 1.87176466
+},
+"package, angle slips 1.57": {
+"machines": 6,
+"runs": 24,
+"stopped": 24,
+"alone": 24,
+"worst_ms": 52.00000000000004,
+"off_path_mm": 39.202408676569554,
+"largest_share": 3.16435456
+},
+"package, angle slips 3.14": {
+"machines": 6,
+"runs": 24,
+"stopped": 24,
+"alone": 24,
+"worst_ms": 13.00000000000001,
+"off_path_mm": 21.5480706797193,
+"largest_share": 4.4230299
+},
+"walking, none": {
+"machines": 6,
+"runs": 24,
+"stopped": 0,
+"alone": 0,
+"worst_ms": null,
+"off_path_mm": 8.359095279431283,
+"largest_share": 0.638154924
+},
+"walking, angle freezes": {
+"machines": 6,
+"runs": 24,
+"stopped": 20,
+"alone": 6,
+"worst_ms": 274.0,
+"off_path_mm": 43.908994576283305,
+"largest_share": 1.87176466
+},
+"walking, angle slips 1.57": {
+"machines": 6,
+"runs": 24,
+"stopped": 24,
+"alone": 22,
+"worst_ms": 52.00000000000004,
+"off_path_mm": 39.202408676569554,
+"largest_share": 3.16435456
+},
+"walking, angle slips 3.14": {
+"machines": 6,
+"runs": 24,
+"stopped": 24,
+"alone": 24,
+"worst_ms": 13.00000000000001,
+"off_path_mm": 21.5480706797193,
+"largest_share": 4.4230299
+},
+"hot start 1, none": {
+"machines": 6,
+"runs": 24,
+"stopped": 0,
+"alone": 0,
+"worst_ms": null,
+"off_path_mm": 8.359095279431283,
+"largest_share": 0.638154924
+},
+"same time with both limits": [
+96,
+96
+],
+"alone, freeze while lifting or moving": {
+"package": [
+12,
+12
+],
+"walking": [
+0,
+12
+]
+}
+}
+}

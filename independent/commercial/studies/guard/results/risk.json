@@ -1,0 +1,425 @@
+{
+"label": "estimate, from the fault-tree program and its inputs",
+"limits": {
+"bought+reset one": {
+"likely": 1.1443349414612,
+"draws_p5_p25_p50_p75_p95": [
+0.013869964749178225,
+0.360787222027964,
+1.3800154549534485,
+4.75081399687096,
+17.705671467090227
+],
+"share_of_draws_where_watching_never_helps": 0.04275,
+"harm_saved_per_branch_500h": 0.011443349414612
+},
+"bought+reset r24": {
+"likely": 0.6322161511187557,
+"draws_p5_p25_p50_p75_p95": [
+0.02734360968926763,
+0.21845138109155307,
+0.7679651363597828,
+2.5836586364074305,
+9.695150408750491
+],
+"share_of_draws_where_watching_never_helps": 0.02705,
+"harm_saved_per_branch_500h": 0.006322161511187557
+},
+"bought+reset r48": {
+"likely": 0.5671778428409778,
+"draws_p5_p25_p50_p75_p95": [
+0.03998197839200679,
+0.1972591732698742,
+0.6496178277516458,
+2.1622907991560427,
+8.581614874747006
+],
+"share_of_draws_where_watching_never_helps": 0.0101,
+"harm_saved_per_branch_500h": 0.005671778428409778
+},
+"bought+cut one": {
+"likely": 1.1523232556885004,
+"draws_p5_p25_p50_p75_p95": [
+0.017179229408255017,
+0.3694766376255694,
+1.4031421346315078,
+4.826783436220151,
+17.882118772235078
+],
+"share_of_draws_where_watching_never_helps": 0.04165,
+"harm_saved_per_branch_500h": 0.011523232556885001
+},
+"bought+cut r24": {
+"likely": 0.22091059450266673,
+"draws_p5_p25_p50_p75_p95": [
+-0.029488599169124517,
+0.05305753508555161,
+0.25676407975880233,
+0.9456031028342933,
+3.6480993597742826
+],
+"share_of_draws_where_watching_never_helps": 0.10945,
+"harm_saved_per_branch_500h": 0.00589094918673778
+},
+"bought+cut r48": {
+"likely": 0.19701573721100002,
+"draws_p5_p25_p50_p75_p95": [
+-0.024548443178892813,
+0.04724170196729133,
+0.21496713721098254,
+0.7868819194285781,
+3.2359071235748185
+],
+"share_of_draws_where_watching_never_helps": 0.1023,
+"harm_saved_per_branch_500h": 0.005253752992293335
+}
+},
+"hand_limit": 0.6322161511187556,
+"limit_if_one_input_changes": {
+"brake_dead": [
+6.654130656238755,
+0.030024700606755547
+],
+"watch": [
+0.4927437165491557,
+0.6880051249465958
+],
+"defaults": [
+0.6322161511187557,
+0.6322161511187557
+],
+"proc_set": [
+0.3617307904787556,
+1.2633486592787555
+],
+"slip_harm": [
+0.6043884391187556,
+0.7713547111187556
+],
+"flaw_card": [
+0.6677717066743112,
+0.5433272622298668
+],
+"overstress": [
+0.6322161511187557,
+0.6322161511187556
+]
+},
+"bare_drive_self_trips": {
+"per_500h_quoted_from_WATCHER": 266,
+"harm_per_branch": 2.66,
+"times_what_watching_saves": 420.7421773855228,
+"self_trips_that_cancel_the_whole_benefit": 0.6322161511187557
+},
+"clean_hours": {
+"reset_lead": {
+"0": 2369.231051953361,
+"1": 3751.7742231007064,
+"2": 4979.146460218622,
+"5": 8314.430824123918
+},
+"supply_card": {
+"0": 6780.4178434679525,
+"1": 10737.06883336759,
+"2": 14249.641661699456,
+"5": 23794.773022111953
+},
+"reset_lead_pessimistic_5pc": {
+"0": 54779.38552366433,
+"1": 86745.39631562516,
+"2": 115123.67411284195,
+"5": 192239.33906699784
+}
+},
+"chance_of_a_clean_run": {
+"hours": 2369.231051953361,
+"true rate 0.05": 0.7890519596812213,
+"true rate 0.1": 0.6226029950767756,
+"true rate 0.2": 0.38763448947857154,
+"true rate 0.6": 0.05824615121135843
+},
+"pushes_needed": {
+"per_hour_assumed": 20,
+"clean_pushes": 47384.62103906722,
+"hours_at_one_every_5_s": 65.81197366537114
+},
+"robot_hours_with_6_branches": 394.87184199222685,
+"clean_machines": {
+"reset_lead": {
+"1": {
+"share_allowed": 0.0012644323022375115,
+"clean_machines_needed": 2369.231051953362
+},
+"3.3": {
+"share_allowed": 0.0003831613037083368,
+"clean_machines_needed": 7818.462471446095
+},
+"8": {
+"share_allowed": 0.00015805403777968894,
+"clean_machines_needed": 18953.848415626897
+}
+},
+"supply_card": {
+"1": {
+"share_allowed": 0.0004418211890053335,
+"clean_machines_needed": 6780.417843467955
+},
+"3.3": {
+"share_allowed": 0.000133885208789495,
+"clean_machines_needed": 22375.37888344425
+},
+"8": {
+"share_allowed": 5.5227648625666684e-05,
+"clean_machines_needed": 54243.34274774364
+}
+},
+"reset_lead_pessimistic_5pc": {
+"1": {
+"share_allowed": 5.468721937853526e-05,
+"clean_machines_needed": 54779.38552366434
+},
+"3.3": {
+"share_allowed": 1.65718846601622e-05,
+"clean_machines_needed": 180771.97222809235
+},
+"8": {
+"share_allowed": 6.835902422316908e-06,
+"clean_machines_needed": 438235.08418931474
+}
+}
+},
+"arm_hour_to_branch_hour": {
+"watched_joints": 1.3333333333333333,
+"loaded_joints": 0.8888888888888888
+},
+"judge_third_all": {
+"old": {
+"false_removals": {
+"count": 10,
+"hours": 300.0,
+"per_500h": 16.666666666666668,
+"upper_95": 28.27036539286984,
+"machines": 10,
+"worst_machine": 1,
+"share_of_machines_upper_95": 0.05588474051455856
+},
+"harm_per_500h": 8.95,
+"harm_upper": 17.62701976963853,
+"budget": 0.006322161511187557,
+"harm_as_share_of_budget": 1415.655070526477,
+"upper_as_share_of_budget": 2788.1318340960042
+},
+"a": {
+"false_removals": {
+"count": 0,
+"hours": 300.0,
+"per_500h": 0.0,
+"upper_95": 4.992887122589984,
+"machines": 0,
+"worst_machine": 0,
+"share_of_machines_upper_95": 0.009936081944457708
+},
+"harm_per_500h": 1.0166666666666668,
+"harm_upper": 6.291035277735859,
+"budget": 0.006322161511187557,
+"harm_as_share_of_budget": 160.80998007842666,
+"upper_as_share_of_budget": 995.076646903655
+},
+"b": {
+"false_removals": {
+"count": 0,
+"hours": 300.0,
+"per_500h": 0.0,
+"upper_95": 4.992887122589984,
+"machines": 0,
+"worst_machine": 0,
+"share_of_machines_upper_95": 0.009936081944457708
+},
+"harm_per_500h": 0.0,
+"harm_upper": 5.042815993815884,
+"budget": 0.006322161511187557,
+"harm_as_share_of_budget": 0.0,
+"upper_as_share_of_budget": 797.6411208242985
+},
+"c": {
+"false_removals": {
+"count": 0,
+"hours": 300.0,
+"per_500h": 0.0,
+"upper_95": 4.992887122589984,
+"machines": 0,
+"worst_machine": 0,
+"share_of_machines_upper_95": 0.009936081944457708
+},
+"harm_per_500h": 0.0,
+"harm_upper": 5.042815993815884,
+"budget": 0.006322161511187557,
+"harm_as_share_of_budget": 0.0,
+"upper_as_share_of_budget": 797.6411208242985
+},
+"d": {
+"false_removals": {
+"count": 0,
+"hours": 300.0,
+"per_500h": 0.0,
+"upper_95": 4.992887122589984,
+"machines": 0,
+"worst_machine": 0,
+"share_of_machines_upper_95": 0.009936081944457708
+},
+"harm_per_500h": 0.0,
+"harm_upper": 5.042815993815884,
+"budget": 0.006322161511187557,
+"harm_as_share_of_budget": 0.0,
+"upper_as_share_of_budget": 797.6411208242985
+},
+"f": {
+"false_removals": {
+"count": 0,
+"hours": 300.0,
+"per_500h": 0.0,
+"upper_95": 4.992887122589984,
+"machines": 0,
+"worst_machine": 0,
+"share_of_machines_upper_95": 0.009936081944457708
+},
+"harm_per_500h": 0.0,
+"harm_upper": 5.042815993815884,
+"budget": 0.006322161511187557,
+"harm_as_share_of_budget": 0.0,
+"upper_as_share_of_budget": 797.6411208242985
+}
+},
+"judge_third_joint": {
+"old": {
+"false_removals": {
+"count": 1,
+"hours": 200.0,
+"per_500h": 2.5,
+"upper_95": 11.859661295976444,
+"machines": 1,
+"worst_machine": 1,
+"share_of_machines_upper_95": 0.023498470434950704
+},
+"harm_per_500h": 0.05,
+"harm_upper": 7.646725524431773,
+"budget": 0.006322161511187557,
+"harm_as_share_of_budget": 7.908687544840654,
+"upper_as_share_of_budget": 1209.5112582777735
+},
+"a": {
+"false_removals": {
+"count": 0,
+"hours": 200.0,
+"per_500h": 0.0,
+"upper_95": 7.489330683884973,
+"machines": 0,
+"worst_machine": 0,
+"share_of_machines_upper_95": 0.014867039231272054
+},
+"harm_per_500h": 0.0,
+"harm_upper": 7.564223990723823,
+"budget": 0.006322161511187557,
+"harm_as_share_of_budget": 0.0,
+"upper_as_share_of_budget": 1196.4616812364472
+},
+"b": {
+"false_removals": {
+"count": 0,
+"hours": 200.0,
+"per_500h": 0.0,
+"upper_95": 7.489330683884973,
+"machines": 0,
+"worst_machine": 0,
+"share_of_machines_upper_95": 0.014867039231272054
+},
+"harm_per_500h": 0.0,
+"harm_upper": 7.564223990723823,
+"budget": 0.006322161511187557,
+"harm_as_share_of_budget": 0.0,
+"upper_as_share_of_budget": 1196.4616812364472
+},
+"c": {
+"false_removals": {
+"count": 0,
+"hours": 200.0,
+"per_500h": 0.0,
+"upper_95": 7.489330683884973,
+"machines": 0,
+"worst_machine": 0,
+"share_of_machines_upper_95": 0.014867039231272054
+},
+"harm_per_500h": 0.0,
+"harm_upper": 7.564223990723823,
+"budget": 0.006322161511187557,
+"harm_as_share_of_budget": 0.0,
+"upper_as_share_of_budget": 1196.4616812364472
+},
+"d": {
+"false_removals": {
+"count": 0,
+"hours": 200.0,
+"per_500h": 0.0,
+"upper_95": 7.489330683884973,
+"machines": 0,
+"worst_machine": 0,
+"share_of_machines_upper_95": 0.014867039231272054
+},
+"harm_per_500h": 0.0,
+"harm_upper": 7.564223990723823,
+"budget": 0.006322161511187557,
+"harm_as_share_of_budget": 0.0,
+"upper_as_share_of_budget": 1196.4616812364472
+},
+"f": {
+"false_removals": {
+"count": 0,
+"hours": 200.0,
+"per_500h": 0.0,
+"upper_95": 7.489330683884973,
+"machines": 0,
+"worst_machine": 0,
+"share_of_machines_upper_95": 0.014867039231272054
+},
+"harm_per_500h": 0.0,
+"harm_upper": 7.564223990723823,
+"budget": 0.006322161511187557,
+"harm_as_share_of_budget": 0.0,
+"upper_as_share_of_budget": 1196.4616812364472
+}
+},
+"judge_third_sum": {
+"b": {
+"false_removals": {
+"count": 0,
+"hours": 1400.0,
+"per_500h": 0.0,
+"upper_95": 1.0699043834121391,
+"machines": 0,
+"worst_machine": 0,
+"share_of_machines_upper_95": 0.0021375210081246315
+},
+"harm_per_500h": 0.0,
+"harm_upper": 1.0806034272462606,
+"budget": 0.006322161511187557,
+"harm_as_share_of_budget": 0.0,
+"upper_as_share_of_budget": 170.92309731949248
+},
+"f": {
+"false_removals": {
+"count": 0,
+"hours": 1400.0,
+"per_500h": 0.0,
+"upper_95": 1.0699043834121391,
+"machines": 0,
+"worst_machine": 0,
+"share_of_machines_upper_95": 0.0021375210081246315
+},
+"harm_per_500h": 0.0,
+"harm_upper": 1.0806034272462606,
+"budget": 0.006322161511187557,
+"harm_as_share_of_budget": 0.0,
+"upper_as_share_of_budget": 170.92309731949248
+}
+}
+}

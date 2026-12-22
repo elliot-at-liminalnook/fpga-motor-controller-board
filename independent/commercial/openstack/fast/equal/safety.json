@@ -1,0 +1,931 @@
+[
+ {
+  "test": "step",
+  "note": "reversed joint",
+  "why": "",
+  "robot": "knee1",
+  "level": "joint",
+  "unit": "nominal",
+  "extra": {
+   "args": {
+    "moves": {
+     "left_knee": [
+      [
+       0.1,
+       0.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "check": [],
+   "duration_s": 0.9
+  },
+  "joints": 1,
+  "equal": true,
+  "ok": {
+   "messages": true,
+   "numbers": true,
+   "ending": true,
+   "checks": true,
+   "verdict": true,
+   "counts": true,
+   "limits": true
+  },
+  "messages": 902,
+  "signals": 29,
+  "numbers": 26129,
+  "largest_difference": 0.0,
+  "where": "",
+  "verdict": "pass",
+  "ended": "finished",
+  "python_cpu_s": 0.197,
+  "compiled_cpu_s": 0.017,
+  "simulated_s": 0.9
+ },
+ {
+  "test": "step",
+  "note": "reversed joint",
+  "why": "",
+  "robot": "knee1",
+  "level": "switch",
+  "unit": "nominal",
+  "extra": {
+   "args": {
+    "moves": {
+     "left_knee": [
+      [
+       0.1,
+       0.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "check": [],
+   "duration_s": 0.9
+  },
+  "joints": 1,
+  "equal": true,
+  "ok": {
+   "messages": true,
+   "numbers": true,
+   "ending": true,
+   "checks": true,
+   "verdict": true,
+   "counts": true,
+   "limits": true
+  },
+  "messages": 902,
+  "signals": 29,
+  "numbers": 26129,
+  "largest_difference": 0.0,
+  "where": "",
+  "verdict": "pass",
+  "ended": "finished",
+  "python_cpu_s": 0.847,
+  "compiled_cpu_s": 0.61,
+  "simulated_s": 0.9
+ },
+ {
+  "test": "step",
+  "note": "target passes the end stop",
+  "why": "left_knee: target 2.404 rad is outside -0.05..2.4. 2.40385 rad is 138 degrees; for 2.40385 degrees write deg(2.40385).",
+  "robot": "knee1",
+  "level": "joint",
+  "unit": "nominal",
+  "extra": {
+   "args": {
+    "moves": {
+     "left_knee": [
+      [
+       0.1,
+       1.4,
+       3.0
+      ]
+     ]
+    }
+   },
+   "check": [],
+   "duration_s": 1.6
+  },
+  "joints": 1,
+  "equal": true,
+  "ok": {
+   "messages": true,
+   "numbers": true,
+   "ending": true,
+   "checks": true,
+   "verdict": true,
+   "counts": true,
+   "limits": true
+  },
+  "messages": 1602,
+  "signals": 29,
+  "numbers": 46429,
+  "largest_difference": 0.0,
+  "where": "",
+  "verdict": "fail",
+  "ended": "refused",
+  "python_cpu_s": 0.264,
+  "compiled_cpu_s": 0.026,
+  "simulated_s": 1.6
+ },
+ {
+  "test": "step",
+  "note": "target moves too fast",
+  "why": "left_knee: target jumps 0.01744 rad in one cycle, the speed limit allows 0.01602.",
+  "robot": "knee1",
+  "level": "joint",
+  "unit": "nominal",
+  "extra": {
+   "args": {
+    "moves": {
+     "left_knee": [
+      [
+       0.1,
+       0.05,
+       1.0
+      ]
+     ]
+    }
+   },
+   "check": [],
+   "duration_s": 0.9
+  },
+  "joints": 1,
+  "equal": true,
+  "ok": {
+   "messages": true,
+   "numbers": true,
+   "ending": true,
+   "checks": true,
+   "verdict": true,
+   "counts": true,
+   "limits": true
+  },
+  "messages": 902,
+  "signals": 29,
+  "numbers": 26129,
+  "largest_difference": 0.0,
+  "where": "",
+  "verdict": "fail",
+  "ended": "refused",
+  "python_cpu_s": 0.133,
+  "compiled_cpu_s": 0.014,
+  "simulated_s": 0.9
+ },
+ {
+  "test": "step",
+  "note": "target far off, in degrees by mistake",
+  "why": "left_knee: target 20 rad is outside -0.05..2.4. 20 rad is 1146 degrees; for 20 degrees write deg(20).",
+  "robot": "knee1",
+  "level": "joint",
+  "unit": "nominal",
+  "extra": {
+   "args": {
+    "moves": {
+     "left_knee": [
+      [
+       0.1,
+       0.0005,
+       20.0
+      ]
+     ]
+    }
+   },
+   "check": [],
+   "duration_s": 0.9
+  },
+  "joints": 1,
+  "equal": true,
+  "ok": {
+   "messages": true,
+   "numbers": true,
+   "ending": true,
+   "checks": true,
+   "verdict": true,
+   "counts": true,
+   "limits": true
+  },
+  "messages": 902,
+  "signals": 29,
+  "numbers": 26129,
+  "largest_difference": 0.0,
+  "where": "",
+  "verdict": "fail",
+  "ended": "refused",
+  "python_cpu_s": 0.133,
+  "compiled_cpu_s": 0.014,
+  "simulated_s": 0.9
+ },
+ {
+  "test": "step",
+  "note": "speed clamped",
+  "why": "",
+  "robot": "knee1",
+  "level": "joint",
+  "unit": "nominal",
+  "extra": {
+   "args": {
+    "moves": {
+     "left_knee": [
+      [
+       0.1,
+       0.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "check": [],
+   "duration_s": 0.9
+  },
+  "joints": 1,
+  "equal": true,
+  "ok": {
+   "messages": true,
+   "numbers": true,
+   "ending": true,
+   "checks": true,
+   "verdict": true,
+   "counts": true,
+   "limits": true
+  },
+  "messages": 902,
+  "signals": 29,
+  "numbers": 26129,
+  "largest_difference": 0.0,
+  "where": "",
+  "verdict": "pass",
+  "ended": "finished",
+  "python_cpu_s": 0.161,
+  "compiled_cpu_s": 0.016,
+  "simulated_s": 0.9
+ },
+ {
+  "test": "step",
+  "note": "torque clamped",
+  "why": "left_knee is +0.103 rad from its target",
+  "robot": "knee1",
+  "level": "joint",
+  "unit": "nominal",
+  "extra": {
+   "args": {
+    "moves": {
+     "left_knee": [
+      [
+       0.1,
+       0.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "check": [],
+   "duration_s": 0.9
+  },
+  "joints": 1,
+  "equal": true,
+  "ok": {
+   "messages": true,
+   "numbers": true,
+   "ending": true,
+   "checks": true,
+   "verdict": true,
+   "counts": true,
+   "limits": true
+  },
+  "messages": 902,
+  "signals": 29,
+  "numbers": 26129,
+  "largest_difference": 0.0,
+  "where": "",
+  "verdict": "fail",
+  "ended": "aborted",
+  "python_cpu_s": 0.139,
+  "compiled_cpu_s": 0.015,
+  "simulated_s": 0.9
+ },
+ {
+  "test": "step",
+  "note": "negative stiffness",
+  "why": "left_knee: negative stiffness or damping",
+  "robot": "knee1",
+  "level": "joint",
+  "unit": "nominal",
+  "extra": {
+   "args": {
+    "moves": {
+     "left_knee": [
+      [
+       0.1,
+       0.5,
+       0.5
+      ]
+     ]
+    },
+    "stiffness": {
+     "left_knee": -0.5
+    }
+   },
+   "check": [],
+   "duration_s": 0.9
+  },
+  "joints": 1,
+  "equal": true,
+  "ok": {
+   "messages": true,
+   "numbers": true,
+   "ending": true,
+   "checks": true,
+   "verdict": true,
+   "counts": true,
+   "limits": true
+  },
+  "messages": 902,
+  "signals": 29,
+  "numbers": 26129,
+  "largest_difference": 0.0,
+  "where": "",
+  "verdict": "fail",
+  "ended": "refused",
+  "python_cpu_s": 0.131,
+  "compiled_cpu_s": 0.014,
+  "simulated_s": 0.9
+ },
+ {
+  "test": "step",
+  "note": "target is not a number",
+  "why": "ValueError: left_knee velocity is nan",
+  "robot": "knee1",
+  "level": "joint",
+  "unit": "nominal",
+  "extra": {
+   "args": {
+    "moves": {
+     "left_knee": [
+      [
+       0.1,
+       0.5,
+       NaN
+      ]
+     ]
+    }
+   },
+   "check": [],
+   "duration_s": 0.9
+  },
+  "joints": 1,
+  "equal": true,
+  "ok": {
+   "messages": true,
+   "numbers": true,
+   "ending": true,
+   "checks": true,
+   "verdict": true,
+   "counts": true,
+   "limits": true
+  },
+  "messages": 902,
+  "signals": 29,
+  "numbers": 26129,
+  "largest_difference": 0.0,
+  "where": "",
+  "verdict": "fail",
+  "ended": "error",
+  "python_cpu_s": 0.132,
+  "compiled_cpu_s": 0.014,
+  "simulated_s": 0.9
+ },
+ {
+  "test": "step",
+  "note": "target is infinite",
+  "why": "ValueError: left_knee velocity is nan",
+  "robot": "knee1",
+  "level": "joint",
+  "unit": "nominal",
+  "extra": {
+   "args": {
+    "moves": {
+     "left_knee": [
+      [
+       0.1,
+       0.5,
+       Infinity
+      ]
+     ]
+    }
+   },
+   "check": [],
+   "duration_s": 0.9
+  },
+  "joints": 1,
+  "equal": true,
+  "ok": {
+   "messages": true,
+   "numbers": true,
+   "ending": true,
+   "checks": true,
+   "verdict": true,
+   "counts": true,
+   "limits": true
+  },
+  "messages": 902,
+  "signals": 29,
+  "numbers": 26129,
+  "largest_difference": 0.0,
+  "where": "",
+  "verdict": "fail",
+  "ended": "error",
+  "python_cpu_s": 0.133,
+  "compiled_cpu_s": 0.014,
+  "simulated_s": 0.9
+ },
+ {
+  "test": "step",
+  "note": "drive reports a fault: overtemperature",
+  "why": "left_knee: drive reports overtemp, code 38, mode 1",
+  "robot": "knee1",
+  "level": "joint",
+  "unit": "nominal",
+  "extra": {
+   "args": {
+    "moves": {
+     "left_knee": [
+      [
+       0.1,
+       0.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "check": [],
+   "duration_s": 0.9
+  },
+  "joints": 1,
+  "equal": true,
+  "ok": {
+   "messages": true,
+   "numbers": true,
+   "ending": true,
+   "checks": true,
+   "verdict": true,
+   "counts": true,
+   "limits": true
+  },
+  "messages": 902,
+  "signals": 29,
+  "numbers": 26129,
+  "largest_difference": 0.0,
+  "where": "",
+  "verdict": "fail",
+  "ended": "fault",
+  "python_cpu_s": 0.146,
+  "compiled_cpu_s": 0.034,
+  "simulated_s": 0.9
+ },
+ {
+  "test": "step",
+  "note": "drive reports a fault: voltage",
+  "why": "left_knee: drive reports voltage, code 40, mode 1",
+  "robot": "knee1",
+  "level": "joint",
+  "unit": "nominal",
+  "extra": {
+   "args": {
+    "moves": {
+     "left_knee": [
+      [
+       0.1,
+       0.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "check": [],
+   "duration_s": 0.9
+  },
+  "joints": 1,
+  "equal": true,
+  "ok": {
+   "messages": true,
+   "numbers": true,
+   "ending": true,
+   "checks": true,
+   "verdict": true,
+   "counts": true,
+   "limits": true
+  },
+  "messages": 902,
+  "signals": 29,
+  "numbers": 26129,
+  "largest_difference": 0.0,
+  "where": "",
+  "verdict": "fail",
+  "ended": "fault",
+  "python_cpu_s": 0.153,
+  "compiled_cpu_s": 0.036,
+  "simulated_s": 0.9
+ },
+ {
+  "test": "step",
+  "note": "drive reports a fault: encoder",
+  "why": "left_knee: drive reports encoder, code 32, mode 1",
+  "robot": "knee1",
+  "level": "joint",
+  "unit": "nominal",
+  "extra": {
+   "args": {
+    "moves": {
+     "left_knee": [
+      [
+       0.1,
+       0.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "check": [],
+   "duration_s": 0.9
+  },
+  "joints": 1,
+  "equal": true,
+  "ok": {
+   "messages": true,
+   "numbers": true,
+   "ending": true,
+   "checks": true,
+   "verdict": true,
+   "counts": true,
+   "limits": true
+  },
+  "messages": 902,
+  "signals": 29,
+  "numbers": 26129,
+  "largest_difference": 0.0,
+  "where": "",
+  "verdict": "fail",
+  "ended": "fault",
+  "python_cpu_s": 0.181,
+  "compiled_cpu_s": 0.04,
+  "simulated_s": 0.9
+ },
+ {
+  "test": "step",
+  "note": "drive reports a fault: unknown",
+  "why": "left_knee: drive reports unknown, code 99, mode 1",
+  "robot": "knee1",
+  "level": "joint",
+  "unit": "nominal",
+  "extra": {
+   "args": {
+    "moves": {
+     "left_knee": [
+      [
+       0.1,
+       0.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "check": [],
+   "duration_s": 0.9
+  },
+  "joints": 1,
+  "equal": true,
+  "ok": {
+   "messages": true,
+   "numbers": true,
+   "ending": true,
+   "checks": true,
+   "verdict": true,
+   "counts": true,
+   "limits": true
+  },
+  "messages": 902,
+  "signals": 29,
+  "numbers": 26129,
+  "largest_difference": 0.0,
+  "where": "",
+  "verdict": "fail",
+  "ended": "fault",
+  "python_cpu_s": 0.161,
+  "compiled_cpu_s": 0.034,
+  "simulated_s": 0.9
+ },
+ {
+  "test": "step",
+  "note": "drive timed out by itself",
+  "why": "left_knee: drive reports timeout, code 0, mode 11",
+  "robot": "knee1",
+  "level": "joint",
+  "unit": "nominal",
+  "extra": {
+   "args": {
+    "moves": {
+     "left_knee": [
+      [
+       0.1,
+       0.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "check": [],
+   "duration_s": 0.9
+  },
+  "joints": 1,
+  "equal": true,
+  "ok": {
+   "messages": true,
+   "numbers": true,
+   "ending": true,
+   "checks": true,
+   "verdict": true,
+   "counts": true,
+   "limits": true
+  },
+  "messages": 902,
+  "signals": 29,
+  "numbers": 26129,
+  "largest_difference": 0.0,
+  "where": "",
+  "verdict": "fail",
+  "ended": "fault",
+  "python_cpu_s": 0.146,
+  "compiled_cpu_s": 0.034,
+  "simulated_s": 0.9
+ },
+ {
+  "test": "step",
+  "note": "drive switched itself off",
+  "why": "left_knee: drive is switched off although nobody stopped it. Did it restart?",
+  "robot": "knee1",
+  "level": "joint",
+  "unit": "nominal",
+  "extra": {
+   "args": {
+    "moves": {
+     "left_knee": [
+      [
+       0.1,
+       0.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "check": [],
+   "duration_s": 0.9
+  },
+  "joints": 1,
+  "equal": true,
+  "ok": {
+   "messages": true,
+   "numbers": true,
+   "ending": true,
+   "checks": true,
+   "verdict": true,
+   "counts": true,
+   "limits": true
+  },
+  "messages": 902,
+  "signals": 29,
+  "numbers": 26129,
+  "largest_difference": 0.0,
+  "where": "",
+  "verdict": "fail",
+  "ended": "fault",
+  "python_cpu_s": 0.144,
+  "compiled_cpu_s": 0.033,
+  "simulated_s": 0.9
+ },
+ {
+  "test": "step",
+  "note": "drive never switches on",
+  "why": "did not switch on: left_knee",
+  "robot": "knee1",
+  "level": "joint",
+  "unit": "nominal",
+  "extra": {
+   "args": {
+    "moves": {
+     "left_knee": [
+      [
+       0.1,
+       0.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "check": [],
+   "duration_s": 0.9
+  },
+  "joints": 1,
+  "equal": true,
+  "ok": {
+   "messages": true,
+   "numbers": true,
+   "ending": true,
+   "checks": true,
+   "verdict": true,
+   "counts": true,
+   "limits": true
+  },
+  "messages": 902,
+  "signals": 29,
+  "numbers": 26129,
+  "largest_difference": 0.0,
+  "where": "",
+  "verdict": "fail",
+  "ended": "fault",
+  "python_cpu_s": 0.142,
+  "compiled_cpu_s": 0.035,
+  "simulated_s": 0.9
+ },
+ {
+  "test": "step",
+  "note": "answers under a wrong address",
+  "why": "left_knee is +0.103 rad from its target",
+  "robot": "knee1",
+  "level": "joint",
+  "unit": "nominal",
+  "extra": {
+   "args": {
+    "moves": {
+     "left_knee": [
+      [
+       0.1,
+       0.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "check": [],
+   "duration_s": 0.9
+  },
+  "joints": 1,
+  "equal": true,
+  "ok": {
+   "messages": true,
+   "numbers": true,
+   "ending": true,
+   "checks": true,
+   "verdict": true,
+   "counts": true,
+   "limits": true
+  },
+  "messages": 902,
+  "signals": 29,
+  "numbers": 26129,
+  "largest_difference": 0.0,
+  "where": "",
+  "verdict": "fail",
+  "ended": "aborted",
+  "python_cpu_s": 0.138,
+  "compiled_cpu_s": 0.034,
+  "simulated_s": 0.9
+ },
+ {
+  "test": "step",
+  "note": "one joint of three switched itself off",
+  "why": "left_knee: drive is switched off although nobody stopped it. Did it restart?",
+  "robot": "leg3",
+  "level": "joint",
+  "unit": "nominal",
+  "extra": {
+   "args": {
+    "moves": {
+     "left_knee": [
+      [
+       0.1,
+       0.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "check": [],
+   "duration_s": 0.9
+  },
+  "joints": 3,
+  "equal": true,
+  "ok": {
+   "messages": true,
+   "numbers": true,
+   "ending": true,
+   "checks": true,
+   "verdict": true,
+   "counts": true,
+   "limits": true
+  },
+  "messages": 2706,
+  "signals": 71,
+  "numbers": 63971,
+  "largest_difference": 0.0,
+  "where": "",
+  "verdict": "fail",
+  "ended": "fault",
+  "python_cpu_s": 0.221,
+  "compiled_cpu_s": 0.052,
+  "simulated_s": 0.9
+ },
+ {
+  "test": "step",
+  "note": "carry on without a drive that switched itself off",
+  "why": "",
+  "robot": "leg3",
+  "level": "joint",
+  "unit": "nominal",
+  "extra": {
+   "args": {
+    "moves": {
+     "left_knee": [
+      [
+       0.1,
+       0.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "check": [],
+   "duration_s": 0.9,
+   "script": "/home/elliot/Projects/fpga-motor-controller-board/independent/commercial/openstack/fast/scripts/carry_on.py"
+  },
+  "joints": 3,
+  "equal": true,
+  "ok": {
+   "messages": true,
+   "numbers": true,
+   "ending": true,
+   "checks": true,
+   "verdict": true,
+   "counts": true,
+   "limits": true
+  },
+  "messages": 2706,
+  "signals": 71,
+  "numbers": 63971,
+  "largest_difference": 0.0,
+  "where": "",
+  "verdict": "pass",
+  "ended": "finished",
+  "python_cpu_s": 0.257,
+  "compiled_cpu_s": 0.056,
+  "simulated_s": 0.9
+ },
+ {
+  "test": "step",
+  "note": "too far from its target",
+  "why": "left_knee is -0.002 rad from its target",
+  "robot": "knee1",
+  "level": "joint",
+  "unit": "nominal",
+  "extra": {
+   "args": {
+    "moves": {
+     "left_knee": [
+      [
+       0.1,
+       0.3,
+       0.8
+      ]
+     ]
+    },
+    "guard_rad": 0.002
+   },
+   "check": [],
+   "duration_s": 0.9
+  },
+  "joints": 1,
+  "equal": true,
+  "ok": {
+   "messages": true,
+   "numbers": true,
+   "ending": true,
+   "checks": true,
+   "verdict": true,
+   "counts": true,
+   "limits": true
+  },
+  "messages": 902,
+  "signals": 29,
+  "numbers": 26129,
+  "largest_difference": 0.0,
+  "where": "",
+  "verdict": "fail",
+  "ended": "aborted",
+  "python_cpu_s": 0.134,
+  "compiled_cpu_s": 0.014,
+  "simulated_s": 0.9
+ }
+]

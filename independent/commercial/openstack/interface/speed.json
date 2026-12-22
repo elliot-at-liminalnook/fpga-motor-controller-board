@@ -1,0 +1,13 @@
+{
+ "command": "python3 -m independent.commercial.openstack.interface.run speed",
+ "label": "our simulation",
+ "unit": "CPU seconds per simulated second, one joint, start-up included",
+ "values": {
+  "swing/joint/standin": 0.73,
+  "swing/joint/openstack": 0.27,
+  "swing/switch/standin": 1.03,
+  "swing/switch/openstack": 1.38,
+  "swing/real/standin": 0.82,
+  "swing/real/openstack": 0.31
+ }
+}

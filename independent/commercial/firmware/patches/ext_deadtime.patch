@@ -1,0 +1,63 @@
+--- a/fw/ext_deadtime.h
++++ b/fw/ext_deadtime.h
+@@ -0,0 +1,60 @@
++// Added to moteus by an independent study; not part of the vendor firmware.
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++#pragma once
++
++#include <algorithm>
++
++#include "mjlib/base/visitor.h"
++
++#include "fw/ccm.h"
++#include "fw/math.h"
++
++namespace moteus {
++
++/// (e) While both transistors of a leg are off, the current chooses the
++/// output.  Each leg loses time_ns per PWM period in the direction of its
++/// current; add that back.
++class ExtDeadtime {
++ public:
++  struct Config {
++    float time_ns = 0.0f;  // the part that acts: set less turn-off delay
++    float band_A = 0.5f;   // proportional within this, where ripple
++                           // changes the sign within a period
++
++    template <typename Archive>
++    void Serialize(Archive* a) {
++      a->Visit(MJ_NVP(time_ns));
++      a->Visit(MJ_NVP(band_A));
++    }
++  };
++
++  void Update(float pwm_rate_hz) {
++    duty_ = config.time_ns * 1e-9f * pwm_rate_hz;
++    gain_ = config.band_A > 0.0f ? duty_ / config.band_A : 0.0f;
++  }
++
++  __attribute__((always_inline))
++  float ISR_Duty(float current_A) const {
++    return std::min(duty_, std::max(-duty_, current_A * gain_));
++  }
++
++  Config config;
++
++ private:
++  float duty_ = 0.0f;
++  float gain_ = 0.0f;
++};
++
++}

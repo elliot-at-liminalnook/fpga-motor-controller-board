@@ -1,0 +1,18 @@
+{
+ "_about": "Joints for the output-loop study. All values at the joint output. jm reflected rotor inertia (kg m2), k transmission stiffness (N m/rad), zeta damping ratio of the rotor on that spring, ks torque-sensor stiffness used only when a sensor is fitted, jh small inertia between gear and sensor, jl link inertia, fric_fixed/fric_load friction, gap total play (rad), peak torque, wmax no-load speed (rad/s), ratio gear ratio.",
+ "heavy_stiff": {"jm":0.02,"k":21762,"zeta":0.12,"ks":16400,"jh":0.001,"jl":0.18,"fric_fixed":0.4057,"fric_load":0.0965,"gap":0.00576,"peak":38.4,"wmax":65,"ratio":8,
+   "src":"Revision E project joint: docs/rev-c/MOTION.md and GEARBOX.md at e77d0b5. Friction AK80-9 (arXiv 2110.01562) via bench/joints.json","estimate":"stiffness is the project's assumption; ks is the ATI Gamma figure printed in arXiv 2605.24127 table II; jh, zeta and wmax are ours"},
+ "heavy_mid": {"base":"heavy_stiff","k":1614,"src":"same joint, stiffness calculated by the authors of arXiv 1806.10632 for a cable leg"},
+ "heavy_soft": {"base":"heavy_stiff","k":243,"src":"same joint, stiffness measured on a printed planetary, arXiv 2510.07197"},
+ "sea": {"jm":0.225,"k":218.75,"zeta":0.098,"ks":16400,"jh":0.001,"jl":0.1,"fric_fixed":0.4,"fric_load":0.1,"gap":0,"peak":60,"wmax":15,"ratio":168,
+   "src":"UT-SEA table 2, arXiv 1811.11573: 350000 N/m at a 25 mm pulley, reflected motor inertia 0.225 kg m2, damping 1.375 N m s/rad","estimate":"jl, friction, peak, wmax, ratio (motor turns per joint turn from its lead screw and pulley)"},
+ "harmonic": {"jm":0.572,"k":8077,"zeta":0.122,"ks":16400,"jh":0.001,"jl":0.439,"fric_fixed":4.25,"fric_load":0.1,"gap":0,"peak":100,"wmax":4,"ratio":100,
+   "src":"HyQ robot hip joint, table 1 of arXiv 1406.4047: rotor and gearbox 5.72e-5 kg m2, harmonic drive 8077 N m/rad and 16.56 N m s/rad, leg 0.439 kg m2. Friction from ergoCub hip yaw, our earlier analysis","estimate":"ratio 100 is read from the same paper (see OUTPUTLOOP.md); peak, wmax"},
+ "exo_qdd": {"jm":0.005728,"k":500,"zeta":0.15,"ks":16400,"jh":0.0005,"jl":0.05,"fric_fixed":0.4,"fric_load":0.05,"gap":0.003,"peak":42,"wmax":20,"ratio":8,
+   "src":"table II of arXiv 2004.00467: 895 g cm2 rotor, 8:1, 500 N m/rad","estimate":"zeta, jl, friction split, gap, wmax"},
+ "finger_stiff": {"jm":0.00005,"k":54.4,"zeta":0.12,"ks":272,"jh":0.0000025,"jl":0.00045,"fric_fixed":0.00288,"fric_load":0.0128,"gap":0,"peak":1.0,"wmax":60,"ratio":10,
+   "src":"Revision E project finger: 54.4 N m/rad at 175 Hz, 10% of inertia at the motor (docs/rev-c/MOTION.md at e77d0b5)","estimate":"ks, jh, peak, wmax; tendon friction from bench/joints.json"},
+ "finger_tendon": {"base":"finger_stiff","k":2,"src":"same finger with the 2 N m/rad tendon estimate in bench/joints.json"},
+ "direct": {"jm":0.0003125,"k":5000,"zeta":0.05,"ks":5000,"jh":0.00002,"jl":0.003,"fric_fixed":0.0,"fric_load":0.0,"gap":0,"peak":4.8,"wmax":520,"ratio":1,
+   "src":"rotor inertia of the project heavy motor (docs/rev-c/GEARBOX.md) with no gear","estimate":"all else"}
+}

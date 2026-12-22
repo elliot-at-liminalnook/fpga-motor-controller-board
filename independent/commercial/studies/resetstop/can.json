@@ -1,0 +1,36 @@
+{
+ "label": "hand calculation from data sheets; not measured",
+ "low_means_below_V": 0.9899999999999999,
+ "pa9_V": {
+  "12 V battery": 0.5386819484240688,
+  "24 V battery": 1.0773638968481376,
+  "36 V battery": 1.6160458452722064,
+  "42 V battery": 1.8853868194842407,
+  "48 V battery": 2.154727793696275,
+  "54 V battery": 2.4240687679083095
+ },
+ "transmit_line": {
+  "TCAN1057A-Q1 (c1, x1, r5)": {
+   "V_typical": 0.2800332778702163,
+   "V_worst": 0.5162576687116565,
+   "bus_blocked_ms": [
+    1.2,
+    4.0
+   ],
+   "source": "SLLSFM8C p. 8-9"
+  },
+  "TCAN1042HGV (n1)": {
+   "V_typical": 0.0747667703243003,
+   "V_worst": 0.2800332778702163,
+   "bus_blocked_ms": [
+    1.2,
+    3.8
+   ],
+   "source": "SLLSES7D p. 9, 12"
+  }
+ },
+ "frames_lost_at_300us_each": [
+  4,
+  14
+ ]
+}

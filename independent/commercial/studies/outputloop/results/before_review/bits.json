@@ -1,0 +1,534 @@
+[
+{
+"joint": "heavy_stiff",
+"fc": 1000,
+"place": "drive30k",
+"sensor": "encoder",
+"bits": 14,
+"bw": 67.39,
+"b3": 281.9,
+"reject": 33.42,
+"ms": 1.999,
+"noise": 0.02,
+"ok": true,
+"gains": [
+0.0008786,
+230.1,
+0.0003084,
+159.6
+]
+},
+{
+"joint": "heavy_stiff",
+"fc": 1000,
+"place": "drive30k",
+"sensor": "encoder",
+"bits": 17,
+"bw": 113.0,
+"b3": 437.2,
+"reject": 209.4,
+"ms": 1.999,
+"noise": 0.02,
+"ok": true,
+"gains": [
+0.4141,
+0.003463,
+0.0009509,
+358.0
+]
+},
+{
+"joint": "heavy_stiff",
+"fc": 1000,
+"place": "drive30k",
+"sensor": "encoder",
+"bits": 20,
+"bw": 247.5,
+"b3": 950.4,
+"reject": 315.9,
+"ms": 2.0,
+"noise": 0.01996,
+"ok": true,
+"gains": [
+0.3863,
+125.1,
+0.002591,
+1291.0
+]
+},
+{
+"joint": "heavy_stiff",
+"fc": 1000,
+"place": "drive30k",
+"sensor": "torque",
+"bits": 8,
+"bw": 120.6,
+"b3": 519.3,
+"reject": 189.0,
+"ms": 2.0,
+"noise": 0.01999,
+"ok": true,
+"gains": [
+0.4118,
+2.492,
+0.003051,
+445.9
+]
+},
+{
+"joint": "heavy_stiff",
+"fc": 1000,
+"place": "drive30k",
+"sensor": "torque",
+"bits": 10,
+"bw": 816.1,
+"b3": 816.1,
+"reject": 236.0,
+"ms": 2.0,
+"noise": 0.02,
+"ok": true,
+"gains": [
+0.4139,
+0.2178,
+0.003604,
+1689.0
+]
+},
+{
+"joint": "heavy_stiff",
+"fc": 1000,
+"place": "drive30k",
+"sensor": "torque",
+"bits": 12,
+"bw": 127.9,
+"b3": 825.3,
+"reject": 215.7,
+"ms": 2.0,
+"noise": 0.01899,
+"ok": true,
+"gains": [
+4.357,
+6.144e-06,
+0.003099,
+1203000.0
+]
+},
+{
+"joint": "heavy_stiff",
+"fc": 1000,
+"place": "drive30k",
+"sensor": "torque",
+"bits": 16,
+"bw": 934.3,
+"b3": 934.3,
+"reject": 266.4,
+"ms": 2.0,
+"noise": 0.001485,
+"ok": true,
+"gains": [
+0.4145,
+1.209e-05,
+0.003963,
+92810.0
+]
+},
+{
+"joint": "heavy_mid",
+"fc": 1000,
+"place": "drive30k",
+"sensor": "encoder",
+"bits": 14,
+"bw": 42.64,
+"b3": 164.0,
+"reject": 70.08,
+"ms": 2.0,
+"noise": 0.02,
+"ok": true,
+"gains": [
+0.4103,
+0.501,
+0.008266,
+73.9
+]
+},
+{
+"joint": "heavy_mid",
+"fc": 1000,
+"place": "drive30k",
+"sensor": "encoder",
+"bits": 17,
+"bw": 499.6,
+"b3": 499.6,
+"reject": 110.7,
+"ms": 1.371,
+"noise": 0.01999,
+"ok": true,
+"gains": [
+0.3967,
+21.13,
+0.01074,
+511.4
+]
+},
+{
+"joint": "heavy_mid",
+"fc": 1000,
+"place": "drive30k",
+"sensor": "encoder",
+"bits": 20,
+"bw": 164.5,
+"b3": 1188.0,
+"reject": 164.5,
+"ms": 1.28,
+"noise": 0.02,
+"ok": true,
+"gains": [
+0.4071,
+5.059,
+0.01648,
+3122.0
+]
+},
+{
+"joint": "heavy_mid",
+"fc": 1000,
+"place": "drive30k",
+"sensor": "torque",
+"bits": 8,
+"bw": 246.5,
+"b3": 246.5,
+"reject": 103.5,
+"ms": 1.379,
+"noise": 0.02,
+"ok": true,
+"gains": [
+0.4122,
+0.05122,
+0.01422,
+94.15
+]
+},
+{
+"joint": "heavy_mid",
+"fc": 1000,
+"place": "drive30k",
+"sensor": "torque",
+"bits": 10,
+"bw": 702.3,
+"b3": 702.3,
+"reject": 195.7,
+"ms": 2.0,
+"noise": 0.02,
+"ok": true,
+"gains": [
+0.4076,
+3.666,
+0.01113,
+507.8
+]
+},
+{
+"joint": "heavy_mid",
+"fc": 1000,
+"place": "drive30k",
+"sensor": "torque",
+"bits": 12,
+"bw": 708.0,
+"b3": 708.0,
+"reject": 196.7,
+"ms": 2.0,
+"noise": 0.005145,
+"ok": true,
+"gains": [
+0.3363,
+114.5,
+0.01107,
+527.4
+]
+},
+{
+"joint": "heavy_mid",
+"fc": 1000,
+"place": "drive30k",
+"sensor": "torque",
+"bits": 16,
+"bw": 708.0,
+"b3": 708.0,
+"reject": 196.7,
+"ms": 2.0,
+"noise": 0.0003216,
+"ok": true,
+"gains": [
+0.3363,
+114.5,
+0.01107,
+527.4
+]
+},
+{
+"joint": "harmonic",
+"fc": 1000,
+"place": "drive30k",
+"sensor": "encoder",
+"bits": 14,
+"bw": 14.1,
+"b3": 52.7,
+"reject": 25.34,
+"ms": 2.0,
+"noise": 0.02,
+"ok": true,
+"gains": [
+0.4139,
+6.144e-06,
+0.01436,
+20.16
+]
+},
+{
+"joint": "harmonic",
+"fc": 1000,
+"place": "drive30k",
+"sensor": "encoder",
+"bits": 17,
+"bw": 130.4,
+"b3": 130.4,
+"reject": 42.4,
+"ms": 1.369,
+"noise": 0.02,
+"ok": true,
+"gains": [
+0.424,
+6.144e-06,
+0.02383,
+117.1
+]
+},
+{
+"joint": "harmonic",
+"fc": 1000,
+"place": "drive30k",
+"sensor": "encoder",
+"bits": 20,
+"bw": 439.4,
+"b3": 439.4,
+"reject": 66.59,
+"ms": 1.224,
+"noise": 0.01491,
+"ok": true,
+"gains": [
+0.4137,
+6.144e-06,
+0.03601,
+480.9
+]
+},
+{
+"joint": "harmonic",
+"fc": 1000,
+"place": "drive30k",
+"sensor": "torque",
+"bits": 8,
+"bw": 71.57,
+"b3": 71.57,
+"reject": 35.16,
+"ms": 1.309,
+"noise": 0.02,
+"ok": true,
+"gains": [
+0.5633,
+6.144e-06,
+0.03511,
+37.64
+]
+},
+{
+"joint": "harmonic",
+"fc": 1000,
+"place": "drive30k",
+"sensor": "torque",
+"bits": 10,
+"bw": 176.8,
+"b3": 176.8,
+"reject": 75.34,
+"ms": 1.832,
+"noise": 0.02,
+"ok": true,
+"gains": [
+0.05096,
+250.8,
+0.1002,
+55.95
+]
+},
+{
+"joint": "harmonic",
+"fc": 1000,
+"place": "drive30k",
+"sensor": "torque",
+"bits": 12,
+"bw": 466.7,
+"b3": 466.7,
+"reject": 179.9,
+"ms": 1.795,
+"noise": 0.02,
+"ok": true,
+"gains": [
+1.733,
+252.2,
+0.1515,
+145.4
+]
+},
+{
+"joint": "harmonic",
+"fc": 1000,
+"place": "drive30k",
+"sensor": "torque",
+"bits": 16,
+"bw": 1702.0,
+"b3": 1702.0,
+"reject": 529.9,
+"ms": 1.945,
+"noise": 0.02,
+"ok": true,
+"gains": [
+2.421,
+25.03,
+0.1286,
+3339.0
+]
+},
+{
+"joint": "sea",
+"fc": 1000,
+"place": "drive30k",
+"sensor": "encoder",
+"bits": 14,
+"bw": 65.71,
+"b3": 65.71,
+"reject": 16.5,
+"ms": 1.297,
+"noise": 0.02,
+"ok": true,
+"gains": [
+0.7694,
+0.5051,
+0.1465,
+53.09
+]
+},
+{
+"joint": "sea",
+"fc": 1000,
+"place": "drive30k",
+"sensor": "encoder",
+"bits": 17,
+"bw": 338.1,
+"b3": 338.1,
+"reject": 25.88,
+"ms": 1.107,
+"noise": 0.02,
+"ok": true,
+"gains": [
+0.5298,
+0.07075,
+0.1951,
+328.4
+]
+},
+{
+"joint": "sea",
+"fc": 1000,
+"place": "drive30k",
+"sensor": "encoder",
+"bits": 20,
+"bw": 764.5,
+"b3": 764.5,
+"reject": 29.16,
+"ms": 1.043,
+"noise": 0.01994,
+"ok": true,
+"gains": [
+0.3891,
+6.144e-06,
+0.2083,
+2818.0
+]
+},
+{
+"joint": "sea",
+"fc": 1000,
+"place": "drive30k",
+"sensor": "torque",
+"bits": 8,
+"bw": 7.338,
+"b3": 26.02,
+"reject": 11.43,
+"ms": 1.838,
+"noise": 0.02,
+"ok": true,
+"gains": [
+8.844,
+6.144e-06,
+0.00405,
+0.1133
+]
+},
+{
+"joint": "sea",
+"fc": 1000,
+"place": "drive30k",
+"sensor": "torque",
+"bits": 10,
+"bw": 37.2,
+"b3": 37.2,
+"reject": 33.13,
+"ms": 1.061,
+"noise": 0.02,
+"ok": true,
+"gains": [
+0.385,
+0.03427,
+0.2092,
+26.67
+]
+},
+{
+"joint": "sea",
+"fc": 1000,
+"place": "drive30k",
+"sensor": "torque",
+"bits": 12,
+"bw": 188.7,
+"b3": 188.7,
+"reject": 104.4,
+"ms": 1.238,
+"noise": 0.02001,
+"ok": true,
+"gains": [
+52.37,
+6.144e-06,
+0.3101,
+45.47
+]
+},
+{
+"joint": "sea",
+"fc": 1000,
+"place": "drive30k",
+"sensor": "torque",
+"bits": 16,
+"bw": 1562.0,
+"b3": 1562.0,
+"reject": 509.1,
+"ms": 1.942,
+"noise": 0.02,
+"ok": true,
+"gains": [
+180.7,
+6.893,
+0.1896,
+1918.0
+]
+}
+]

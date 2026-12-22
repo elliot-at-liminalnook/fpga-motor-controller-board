@@ -1,0 +1,88 @@
+{
+ "rule": "medians of 10 s before and after differ by over 5 N.m",
+ "label": "published measurement, our analysis",
+ "joint_minutes": 402.8,
+ "events": [
+  {
+   "walk": "2024-11-14-11-17-02",
+   "joint": "LF_KFE",
+   "at_s": 73.0,
+   "jump_nm": 5.8,
+   "drive_error_jump_nm": -0.15,
+   "speed_after": 0.523,
+   "ends_walking": false
+  },
+  {
+   "walk": "2024-11-14-11-17-02",
+   "joint": "LF_KFE",
+   "at_s": 236.0,
+   "jump_nm": -5.8,
+   "drive_error_jump_nm": 0.28,
+   "speed_after": 0.003,
+   "ends_walking": false
+  },
+  {
+   "walk": "2024-11-14-11-17-02",
+   "joint": "LF_KFE",
+   "at_s": 332.0,
+   "jump_nm": -5.4,
+   "drive_error_jump_nm": 0.25,
+   "speed_after": 0.002,
+   "ends_walking": false
+  },
+  {
+   "walk": "2024-11-14-11-17-02",
+   "joint": "RH_KFE",
+   "at_s": 60.0,
+   "jump_nm": 5.4,
+   "drive_error_jump_nm": -0.46,
+   "speed_after": 0.002,
+   "ends_walking": false
+  },
+  {
+   "walk": "2024-11-14-11-17-02",
+   "joint": "RH_KFE",
+   "at_s": 237.0,
+   "jump_nm": 5.7,
+   "drive_error_jump_nm": -0.29,
+   "speed_after": 0.004,
+   "ends_walking": false
+  },
+  {
+   "walk": "2024-11-14-11-17-02",
+   "joint": "RH_KFE",
+   "at_s": 331.0,
+   "jump_nm": 5.3,
+   "drive_error_jump_nm": -0.37,
+   "speed_after": 0.004,
+   "ends_walking": false
+  },
+  {
+   "walk": "2024-11-18-13-48-19",
+   "joint": "LF_HFE",
+   "at_s": 81.0,
+   "jump_nm": 10.4,
+   "drive_error_jump_nm": -0.57,
+   "speed_after": 0.977,
+   "ends_walking": false
+  },
+  {
+   "walk": "2024-11-18-13-48-19",
+   "joint": "LH_HFE",
+   "at_s": 648.0,
+   "jump_nm": -5.2,
+   "drive_error_jump_nm": null,
+   "speed_after": 0.0,
+   "ends_walking": true
+  },
+  {
+   "walk": "2024-12-09-11-53-11",
+   "joint": "RF_HAA",
+   "at_s": 639.0,
+   "jump_nm": -5.1,
+   "drive_error_jump_nm": null,
+   "speed_after": 0.0,
+   "ends_walking": true
+  }
+ ]
+}

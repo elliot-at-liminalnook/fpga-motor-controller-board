@@ -1,0 +1,17 @@
+{
+"label": "our calculation",
+"promised": 0.95,
+"made_up_arms": 4000,
+"duties": 200,
+"sessions": 23,
+"cases": {
+"few": {
+"machines_as_if_independent": 0.8925,
+"shared_duty_and_warmth_first": 0.955
+},
+"many": {
+"machines_as_if_independent": 0.905,
+"shared_duty_and_warmth_first": 1.0
+}
+}
+}

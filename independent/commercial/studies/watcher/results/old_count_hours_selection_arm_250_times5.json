@@ -1,0 +1,102 @@
+{
+"label": "our simulation; vendor control code executed in moteus rows, project code in Revision E rows",
+"units": 40,
+"hours": 200.0,
+"simulated_hours": 40,
+"moves": 136254,
+"drops": {
+"count": 0,
+"hours": 200.0,
+"per_500h": 0.0,
+"upper_95": 7.489330683884974
+},
+"holds": {
+"count": 176,
+"hours": 200.0,
+"per_500h": 440.0,
+"upper_95": 498.5923801203295
+},
+"drops_by": {},
+"holds_by": {
+"off command": 128,
+"too fast": 28,
+"drive silent": 20
+},
+"units_with_a_drop": 0,
+"units_with_a_drop_upper_95": 0.07215752450551455,
+"top": {
+"track": [
+0.15365,
+1.0305,
+0.14955
+],
+"fast": [
+1.4355,
+8.5903,
+3.896
+],
+"over": [
+5.2922,
+8.5903,
+6.4427
+],
+"cross": [
+0.011284,
+0.013845,
+0.013234
+]
+},
+"amps": 14.08,
+"volts": 51.58,
+"missed": 3,
+"drive_limit_passed": {
+"1x": {
+"count": 80,
+"hours": 200.0,
+"per_500h": 200.0,
+"upper_95": 240.87508269128443
+},
+"1.5x": {
+"count": 47,
+"hours": 200.0,
+"per_500h": 117.5,
+"upper_95": 149.83867412320893
+},
+"2x": {
+"count": 30,
+"hours": 200.0,
+"per_500h": 75.0,
+"upper_95": 101.72626898612387
+},
+"3x": {
+"count": 18,
+"hours": 200.0,
+"per_500h": 45.0,
+"upper_95": 66.72942577871169
+}
+},
+"during": {
+"off command": [
+8,
+0,
+102,
+10,
+0
+],
+"too fast": [
+2,
+0,
+18,
+3,
+0
+],
+"drive silent": [
+0,
+20,
+3,
+1,
+0
+]
+},
+"faster": 5.0
+}

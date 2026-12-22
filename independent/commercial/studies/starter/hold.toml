@@ -1,0 +1,13 @@
+schema = 1
+about = "One knee holds still while something pushes on the foot. Used by studies/starter."
+robot = "../../openstack/demo/robots/knee1"
+script = "hold.py"
+duration_s = 1.6
+control_hz = 500
+[[check]]
+name = "no fault"
+signal = "seen/left_knee/fault"
+measure = "max_abs"
+from_s = 0.02
+limit = 0
+why = "design"

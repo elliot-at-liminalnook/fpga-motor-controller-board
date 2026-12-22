@@ -1,0 +1,53 @@
+{
+"label": "our simulation, maker's control code executed, arrangement f, two development machines, heavy joint. Worst travel beyond a planned pause, mm",
+"limits": {
+"50": {
+"bus cable cut": {
+"lift": 13.876415040806364,
+"lower": 58.187377881728565,
+"hold": 1.3589126098941822
+},
+"host stops": {
+"lift": 121.5815515144371,
+"lower": 168.85118423258103,
+"hold": 17.22160177575152
+},
+"peak_current_a": [
+24.3310082,
+63.28664
+]
+},
+"400": {
+"bus cable cut": {
+"lift": 10.413892709976707,
+"lower": 34.368753967549765,
+"hold": 1.3589126098941822
+},
+"host stops": {
+"lift": 19.912596082466507,
+"lower": 60.73223559673397,
+"hold": 17.22160177575152
+},
+"peak_current_a": [
+26.8717527,
+63.28664
+]
+},
+"2000": {
+"bus cable cut": {
+"lift": 6.410015230303998,
+"lower": 20.719220709672413,
+"hold": 1.3589126098941822
+},
+"host stops": {
+"lift": 17.701169358041952,
+"lower": 51.216637555471294,
+"hold": 17.22160177575152
+},
+"peak_current_a": [
+26.8717527,
+68.0903527
+]
+}
+}
+}

@@ -1,0 +1,79 @@
+[
+ {
+  "file": "ads1220.pdf",
+  "url": "https://www.ti.com/lit/ds/symlink/ads1220.pdf",
+  "accessed": "2026-12-21",
+  "bytes": 3370685,
+  "sha256": "04750dca978c823b35872989a1d54cab2111eb0165a7b17cbf2e696ed5b18604"
+ },
+ {
+  "file": "ads131m02.pdf",
+  "url": "https://www.ti.com/lit/ds/symlink/ads131m02.pdf",
+  "accessed": "2026-12-21",
+  "bytes": 3433361,
+  "sha256": "e07ab926af54085ed5b2f853979819602c429b214c4da4905077275016537251"
+ },
+ {
+  "file": "ina333.pdf",
+  "url": "https://www.ti.com/lit/ds/symlink/ina333.pdf",
+  "accessed": "2026-12-21",
+  "bytes": 1453581,
+  "sha256": "446404e162fbb07e0ba30cfc07581208c29f8948d83a00f6e560985a7b5e7602"
+ },
+ {
+  "file": "ina818.pdf",
+  "url": "https://www.ti.com/lit/ds/symlink/ina818.pdf",
+  "accessed": "2026-12-21",
+  "bytes": 1439618,
+  "sha256": "feb8dc20fee5f48ea7473cff8e4bd4fb2f75917f2374f8e3d7eeed365ec8e27b"
+ },
+ {
+  "file": "hx711.pdf",
+  "url": "https://cdn.sparkfun.com/datasheets/Sensors/ForceFlex/hx711_english.pdf",
+  "accessed": "2026-12-21",
+  "bytes": 164280,
+  "sha256": "6050e88a5e938ff9ac3292bfbc9fea2afa0ca73d1a649d5398ae8de5ab7c017e"
+ },
+ {
+  "file": "nau7802.pdf",
+  "url": "https://cdn.sparkfun.com/assets/e/c/8/7/6/NAU7802_Data_Sheet_V1.7.pdf",
+  "accessed": "2026-12-21",
+  "bytes": 1480351,
+  "sha256": "2f4d7085bb244f9195e0d2f5a2e02abe6f26a37035e3788fad236880fa6203c6"
+ },
+ {
+  "file": "mlx90393.pdf",
+  "url": "Adafruit content network copy, exact address not kept",
+  "accessed": "2026-12-21",
+  "bytes": 695193,
+  "sha256": "d9cbe24b2c66daf4a607110103d89f501dd1b88872cc103d6102eca087b5d6f3"
+ },
+ {
+  "file": "magone.pdf",
+  "url": "https://eprints.whiterose.ac.uk/104227/1/sensors-16-01356-v2.pdf",
+  "accessed": "2026-12-21",
+  "bytes": 8163303,
+  "sha256": "658be20e87b97254e0b8846e2fca64ebfd764686b808ca92878cbaad7815fd93"
+ },
+ {
+  "file": "stm32g474.pdf",
+  "url": "st.com, DS12288 Rev 6, exact address not kept",
+  "accessed": "2026-12-21",
+  "bytes": 3062163,
+  "sha256": "b018e20dbe34b63a43e49365518b186ef0e0e8e899deeabc1c9f53a3a10c1add"
+ },
+ {
+  "file": "fss/fss.pdf",
+  "url": "https://static.chipdip.ru/lib/506/DOC011506782.pdf (distributor copy of Honeywell FSS Series sheet)",
+  "accessed": "2026-12-21",
+  "bytes": 324032,
+  "sha256": "985e205dbc337efc21b9bbfff969ac4a47cd93962a46c31b11be62b82e2dad55"
+ },
+ {
+  "file": "../torquecell/tal221.pdf",
+  "url": "kept by the torque cell study",
+  "accessed": "2026-12-21",
+  "bytes": 288908,
+  "sha256": "bcef16365d00b6c8ec4a100403298e289a5f57dcbb6a661b364463ea8949e377"
+ }
+]

@@ -1,0 +1,209 @@
+{
+ "label": "our simulation; peak volts anywhere on the supply, 24 joints, battery opens while 8 leg and 8 arm joints brake at their drives' limit at job speed",
+ "clamp_ohm": 1.0,
+ "per_drive": 8,
+ "returned_W_per_branch": 1351.575,
+ "returned_W_one_leg": 647.373,
+ "old_model": {
+  "first version, old motors, 1.5 ohm": 41.811
+ },
+ "rows": {
+  "6": {
+   "cells": 6,
+   "full_V": 25.2,
+   "diode": "SMCJ26A",
+   "nothing": 73.151,
+   "clamp": 36.167,
+   "clamp, J in one resistor": 26.822,
+   "clamp by hand": 36.764,
+   "clamp 1.5 ohm": 43.93,
+   "diodes, 25 C": 33.206,
+   "diodes, 85 C": 34.338,
+   "diodes by hand": 34.511,
+   "diodes conduct from, coldest and lowest part": 28.9,
+   "room before the clamp acts when the battery is present": 31.435
+  },
+  "7": {
+   "cells": 7,
+   "full_V": 29.4,
+   "diode": "SMCJ30A",
+   "nothing": 73.204,
+   "clamp": 36.289,
+   "clamp, J in one resistor": 26.827,
+   "clamp by hand": 36.764,
+   "clamp 1.5 ohm": 44.049,
+   "diodes, 25 C": 37.308,
+   "diodes, 85 C": 40.057,
+   "diodes by hand": 39.787,
+   "diodes conduct from, coldest and lowest part": 33.3,
+   "room before the clamp acts when the battery is present": 35.068
+  },
+  "8": {
+   "cells": 8,
+   "full_V": 33.6,
+   "diode": "SMCJ36A",
+   "nothing": 73.259,
+   "clamp": 38.033,
+   "clamp, J in one resistor": 26.817,
+   "clamp by hand": 38.1,
+   "clamp 1.5 ohm": 44.189,
+   "diodes, 25 C": 44.948,
+   "diodes, 85 C": 47.453,
+   "diodes by hand": 47.733,
+   "diodes conduct from, coldest and lowest part": 40.0,
+   "room before the clamp acts when the battery is present": 38.808
+  },
+  "9": {
+   "cells": 9,
+   "full_V": 37.8,
+   "diode": "SMCJ40A",
+   "nothing": 73.312,
+   "clamp": 42.308,
+   "clamp, J in one resistor": 26.806,
+   "clamp by hand": 42.3,
+   "clamp 1.5 ohm": 44.384,
+   "diodes, 25 C": 50.076,
+   "diodes, 85 C": 52.93,
+   "diodes by hand": 53.006,
+   "diodes conduct from, coldest and lowest part": 44.4,
+   "room before the clamp acts when the battery is present": 42.635
+  },
+  "10": {
+   "cells": 10,
+   "full_V": 42.0,
+   "diode": "SMCJ43A",
+   "nothing": 73.366,
+   "clamp": 46.102,
+   "clamp, J in one resistor": 26.813,
+   "clamp by hand": 46.5,
+   "clamp 1.5 ohm": 46.297,
+   "diodes, 25 C": 53.785,
+   "diodes, 85 C": 56.806,
+   "diodes by hand": 57.005,
+   "diodes conduct from, coldest and lowest part": 47.8,
+   "room before the clamp acts when the battery is present": 46.537
+  },
+  "11": {
+   "cells": 11,
+   "full_V": 46.2,
+   "diode": "SMCJ48A",
+   "nothing": 73.418,
+   "clamp": 51.548,
+   "clamp, J in one resistor": 26.805,
+   "clamp by hand": 51.6,
+   "clamp 1.5 ohm": 50.691,
+   "diodes, 25 C": 59.847,
+   "diodes, 85 C": 63.22,
+   "diodes by hand": 63.578,
+   "diodes conduct from, coldest and lowest part": 53.3,
+   "room before the clamp acts when the battery is present": 50.527
+  },
+  "12": {
+   "cells": 12,
+   "full_V": 50.4,
+   "diode": "SMCJ51A",
+   "nothing": 73.469,
+   "clamp": 56.108,
+   "clamp, J in one resistor": 26.791,
+   "clamp by hand": 56.2,
+   "clamp 1.5 ohm": 54.6,
+   "diodes, 25 C": 63.57,
+   "diodes, 85 C": 67.151,
+   "diodes by hand": 67.692,
+   "diodes conduct from, coldest and lowest part": 56.7,
+   "room before the clamp acts when the battery is present": 54.573
+  }
+ },
+ "cases": {
+  "legs at the expected peak, 33.5 A": {
+   "returned_W_per_branch": 884.347,
+   "1.5 ohm": 42.025,
+   "1.5 ohm, by hand": 42.3,
+   "1.5 ohm, J in one resistor": 32.842,
+   "1 ohm": 41.901,
+   "1 ohm, by hand": 42.3,
+   "1 ohm, J in one resistor": 32.825,
+   "0.8 ohm": 42.914,
+   "0.8 ohm, by hand": 42.3,
+   "0.8 ohm, J in one resistor": 32.809,
+   "clamp dead, warm diodes": 52.521
+  },
+  "legs at the bad-day peak, 56.9 A": {
+   "returned_W_per_branch": 1306.836,
+   "1.5 ohm": 43.696,
+   "1.5 ohm, by hand": 44.275,
+   "1.5 ohm, J in one resistor": 27.516,
+   "1 ohm": 41.992,
+   "1 ohm, by hand": 42.3,
+   "1 ohm, J in one resistor": 27.533,
+   "0.8 ohm": 41.977,
+   "0.8 ohm, by hand": 42.3,
+   "0.8 ohm, J in one resistor": 27.525,
+   "clamp dead, warm diodes": 52.78
+  },
+  "every drive at its limit": {
+   "returned_W_per_branch": 1351.575,
+   "1.5 ohm": 44.384,
+   "1.5 ohm, by hand": 45.026,
+   "1.5 ohm, J in one resistor": 26.816,
+   "1 ohm": 42.308,
+   "1 ohm, by hand": 42.3,
+   "1 ohm, J in one resistor": 26.806,
+   "0.8 ohm": 41.92,
+   "0.8 ohm, by hand": 42.3,
+   "0.8 ohm, J in one resistor": 26.818,
+   "clamp dead, warm diodes": 52.93
+  },
+  "same, arms at their speed limit, 7.5 rad/s": {
+   "returned_W_per_branch": 1437.649,
+   "1.5 ohm": 45.751,
+   "1.5 ohm, by hand": 46.438,
+   "1.5 ohm, J in one resistor": 27.814,
+   "1 ohm": 42.294,
+   "1 ohm, by hand": 42.3,
+   "1 ohm, J in one resistor": 27.806,
+   "0.8 ohm": 41.886,
+   "0.8 ohm, by hand": 42.3,
+   "0.8 ohm, J in one resistor": 27.8,
+   "clamp dead, warm diodes": 53.007
+  },
+  "same, arms at 12 rad/s": {
+   "returned_W_per_branch": 1592.582,
+   "1.5 ohm": 48.148,
+   "1.5 ohm, by hand": 48.876,
+   "1.5 ohm, J in one resistor": 32.307,
+   "1 ohm": 42.303,
+   "1 ohm, by hand": 42.3,
+   "1 ohm, J in one resistor": 32.312,
+   "0.8 ohm": 42.022,
+   "0.8 ohm, by hand": 42.3,
+   "0.8 ohm, J in one resistor": 32.318,
+   "clamp dead, warm diodes": 52.756
+  },
+  "legs and arms at 1.5 times job speed": {
+   "returned_W_per_branch": 2231.362,
+   "1.5 ohm": 57.102,
+   "1.5 ohm, by hand": 57.854,
+   "1.5 ohm, J in one resistor": 71.773,
+   "1 ohm": 46.86,
+   "1 ohm, by hand": 47.237,
+   "1 ohm, J in one resistor": 71.782,
+   "0.8 ohm": 42.963,
+   "0.8 ohm, by hand": 42.3,
+   "0.8 ohm, J in one resistor": 71.772,
+   "clamp dead, warm diodes": 53.154
+  },
+  "hard landing, legs only": {
+   "1 ohm": 41.992,
+   "1 ohm, J in one resistor": 48.895
+  }
+ },
+ "more_diodes": {
+  "16 per drive, 85 C": 52.838,
+  "24 per drive, 85 C": 52.796
+ },
+ "eight_cells_SMCJ33A": {
+  "diode": "SMCJ33A",
+  "diodes, 85 C": 43.892
+ }
+}

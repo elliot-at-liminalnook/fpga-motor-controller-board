@@ -1,0 +1,833 @@
+group,item,field,value,label,seen,url,quote,note
+drive with hardware torque-off,Novanta Everest NET (EVS-NET),price1,"USD 645.22 each, 1-9",documented by vendor,stored copy,https://novanta.com/robotics-automation/product/everest/,$645.22,"Certified, SIL 3 / PL e, hardware version B only. The product page still says pending. CORE version (SPI only) USD 616.56. XCR version (wired connectors) USD 797.90, STO under 6.3 ms"
+drive with hardware torque-off,Novanta Everest NET (EVS-NET),price_volume,unknown,unknown,,,,"Certified, SIL 3 / PL e, hardware version B only. The product page still says pending. CORE version (SPI only) USD 616.56. XCR version (wired connectors) USD 797.90, STO under 6.3 ms"
+drive with hardware torque-off,Novanta Everest NET (EVS-NET),voltage,"8-80 V DC, 85 V for 100 ms",documented by vendor,stored copy,https://drives.novantamotion.com/evs-net/product-description,85 VDC (peak 100 ms),"Certified, SIL 3 / PL e, hardware version B only. The product page still says pending. CORE version (SPI only) USD 616.56. XCR version (wired connectors) USD 797.90, STO under 6.3 ms"
+drive with hardware torque-off,Novanta Everest NET (EVS-NET),current,"45 A continuous at 48 V, 20 kHz, case below 60 C. 60 A for 1 s, case below 35 C. Crest values, so 31.8 and 42.4 A rms",documented by vendor,stored copy,https://drives.novantamotion.com/evs-net/product-description,"In order to get 60 A, case temperature should be kept below 35 ºC.","Certified, SIL 3 / PL e, hardware version B only. The product page still says pending. CORE version (SPI only) USD 616.56. XCR version (wired connectors) USD 797.90, STO under 6.3 ms"
+drive with hardware torque-off,Novanta Everest NET (EVS-NET),sense,"3 phase shunts, 16-bit, +/-2 % of full scale. 0.570 mA per count on the lowest range. Noise unknown",documented by vendor,stored copy,https://drives.novantamotion.com/evs-net/product-description,0.570 mA/count,"Certified, SIL 3 / PL e, hardware version B only. The product page still says pending. CORE version (SPI only) USD 616.56. XCR version (wired connectors) USD 797.90, STO under 6.3 ms"
+drive with hardware torque-off,Novanta Everest NET (EVS-NET),rates,"Current loop to 50 kHz, servo loops 25 kHz, PWM 10-100 kHz",documented by vendor,stored copy,https://drives.novantamotion.com/evs-net/product-description,"Up to 50 kHz current loop, 25 kHz servo loops","Certified, SIL 3 / PL e, hardware version B only. The product page still says pending. CORE version (SPI only) USD 616.56. XCR version (wired connectors) USD 797.90, STO under 6.3 ms"
+drive with hardware torque-off,Novanta Everest NET (EVS-NET),latency,STO reaction under 4.8 ms. Current-loop bandwidth unknown,documented by vendor,stored copy,https://drives.novantamotion.com/evs-net/safe-torque-off-sto,t < 4.8 ms,"Certified, SIL 3 / PL e, hardware version B only. The product page still says pending. CORE version (SPI only) USD 616.56. XCR version (wired connectors) USD 797.90, STO under 6.3 ms"
+drive with hardware torque-off,Novanta Everest NET (EVS-NET),encoders,"Two absolute and two incremental. 2x +/-3.3 V 16-bit inputs for load cells or torque sensors, torque loop closed by the master",documented by vendor,stored copy,https://drives.novantamotion.com/evs-net/product-description,Can be read by the Master to close a torque loop,"Certified, SIL 3 / PL e, hardware version B only. The product page still says pending. CORE version (SPI only) USD 616.56. XCR version (wired connectors) USD 797.90, STO under 6.3 ms"
+drive with hardware torque-off,Novanta Everest NET (EVS-NET),bus,EtherCAT or CANopen,documented by vendor,stored copy,https://novanta.com/robotics-automation/product/everest/,EtherCAT / CANopen,"Certified, SIL 3 / PL e, hardware version B only. The product page still says pending. CORE version (SPI only) USD 616.56. XCR version (wired connectors) USD 797.90, STO under 6.3 ms"
+drive with hardware torque-off,Novanta Everest NET (EVS-NET),firmware,unknown,unknown,,,,"Certified, SIL 3 / PL e, hardware version B only. The product page still says pending. CORE version (SPI only) USD 616.56. XCR version (wired connectors) USD 797.90, STO under 6.3 ms"
+drive with hardware torque-off,Novanta Everest NET (EVS-NET),hw_disable,Yes. Pins 33 (STO1) and 34 (STO2). Either low removes the power stage,documented by vendor,stored copy,https://drives.novantamotion.com/evs-net/pinout,Safe Torque Off input 1 (non-isolated),"Certified, SIL 3 / PL e, hardware version B only. The product page still says pending. CORE version (SPI only) USD 616.56. XCR version (wired connectors) USD 797.90, STO under 6.3 ms"
+drive with hardware torque-off,Novanta Everest NET (EVS-NET),timeout,unknown,unknown,,,,"Certified, SIL 3 / PL e, hardware version B only. The product page still says pending. CORE version (SPI only) USD 616.56. XCR version (wired connectors) USD 797.90, STO under 6.3 ms"
+drive with hardware torque-off,Novanta Everest NET (EVS-NET),logging,unknown,unknown,,,,"Certified, SIL 3 / PL e, hardware version B only. The product page still says pending. CORE version (SPI only) USD 616.56. XCR version (wired connectors) USD 797.90, STO under 6.3 ms"
+drive with hardware torque-off,Novanta Capitan NET,price1,"USD 577.10 each, 1-9",documented by vendor,stored copy,https://novanta.com/robotics-automation/product/capitan/,$577.10,"Certified, SIL 3 / PL e, according to its manual. We have not opened the certificate. CORE version (SPI only) USD 427.53"
+drive with hardware torque-off,Novanta Capitan NET,price_volume,unknown,unknown,,,,"Certified, SIL 3 / PL e, according to its manual. We have not opened the certificate. CORE version (SPI only) USD 427.53"
+drive with hardware torque-off,Novanta Capitan NET,voltage,5-60 V DC,documented by vendor,stored copy,https://drives.novantamotion.com/cap-net/product-description,60 VDC (continuous),"Certified, SIL 3 / PL e, according to its manual. We have not opened the certificate. CORE version (SPI only) USD 427.53"
+drive with hardware torque-off,Novanta Capitan NET,current,"10 A continuous at 48 V, 50 kHz, case below 85 C. 20 A for 1 s, case below 60 C. Crest, so 7.1 and 14.1 A rms",documented by vendor,stored copy,https://drives.novantamotion.com/cap-net/product-description,"In order to get 20 A, case temperature should be kept below 60 ºC.","Certified, SIL 3 / PL e, according to its manual. We have not opened the certificate. CORE version (SPI only) USD 427.53"
+drive with hardware torque-off,Novanta Capitan NET,sense,"3 phase shunts, 16-bit, +/-2 % of full scale, 1.007 mA per count",documented by vendor,stored copy,https://drives.novantamotion.com/cap-net/product-description,1.007 mA/count,"Certified, SIL 3 / PL e, according to its manual. We have not opened the certificate. CORE version (SPI only) USD 427.53"
+drive with hardware torque-off,Novanta Capitan NET,rates,"Current loop to 50 kHz, servo loops 25 kHz, PWM 20-200 kHz",documented by vendor,stored copy,https://drives.novantamotion.com/cap-net/product-description,20 kHz ~ 200 kHz PWM frequency,"Certified, SIL 3 / PL e, according to its manual. We have not opened the certificate. CORE version (SPI only) USD 427.53"
+drive with hardware torque-off,Novanta Capitan NET,latency,STO reaction under 5.1 ms,documented by vendor,stored copy,https://drives.novantamotion.com/cap-net/safe-torque-off-sto,t < 5.1 ms,"Certified, SIL 3 / PL e, according to its manual. We have not opened the certificate. CORE version (SPI only) USD 427.53"
+drive with hardware torque-off,Novanta Capitan NET,encoders,unknown,unknown,,,,"Certified, SIL 3 / PL e, according to its manual. We have not opened the certificate. CORE version (SPI only) USD 427.53"
+drive with hardware torque-off,Novanta Capitan NET,bus,EtherCAT or CANopen,documented by vendor,stored copy,https://drives.novantamotion.com/cap-net/product-description,EtherCAT,"Certified, SIL 3 / PL e, according to its manual. We have not opened the certificate. CORE version (SPI only) USD 427.53"
+drive with hardware torque-off,Novanta Capitan NET,firmware,unknown,unknown,,,,"Certified, SIL 3 / PL e, according to its manual. We have not opened the certificate. CORE version (SPI only) USD 427.53"
+drive with hardware torque-off,Novanta Capitan NET,hw_disable,Yes. Pins 33 (STO1) and 34 (STO2),documented by vendor,stored copy,https://drives.novantamotion.com/cap-net/pinout,Safe Torque Off input 1 (non-isolated),"Certified, SIL 3 / PL e, according to its manual. We have not opened the certificate. CORE version (SPI only) USD 427.53"
+drive with hardware torque-off,Novanta Capitan NET,timeout,unknown,unknown,,,,"Certified, SIL 3 / PL e, according to its manual. We have not opened the certificate. CORE version (SPI only) USD 427.53"
+drive with hardware torque-off,Novanta Capitan NET,logging,unknown,unknown,,,,"Certified, SIL 3 / PL e, according to its manual. We have not opened the certificate. CORE version (SPI only) USD 427.53"
+drive with hardware torque-off,Novanta Denali NET,price1,"USD 479.33 each, 1-9",documented by vendor,stored copy,https://novanta.com/robotics-automation/product/denali/,$479.33,"Certified, SIL 3 / PL e, hardware version E only. The safety page still says pending"
+drive with hardware torque-off,Novanta Denali NET,price_volume,unknown,unknown,,,,"Certified, SIL 3 / PL e, hardware version E only. The safety page still says pending"
+drive with hardware torque-off,Novanta Denali NET,voltage,5-60 V DC,documented by vendor,stored copy,https://drives.novantamotion.com/den-net/product-description,60 VDC,"Certified, SIL 3 / PL e, hardware version E only. The safety page still says pending"
+drive with hardware torque-off,Novanta Denali NET,current,5 A continuous at 48 V. 10 A for 1 s. Crest,documented by vendor,stored copy,https://drives.novantamotion.com/den-net/product-description,10 A @ 1 sec,"Certified, SIL 3 / PL e, hardware version E only. The safety page still says pending"
+drive with hardware torque-off,Novanta Denali NET,sense,"3 phase shunts, 16-bit, +/-2 % of full scale, 0.505 mA per count",documented by vendor,stored copy,https://drives.novantamotion.com/den-net/product-description,0.505 mA/counts,"Certified, SIL 3 / PL e, hardware version E only. The safety page still says pending"
+drive with hardware torque-off,Novanta Denali NET,rates,"Current loop to 50 kHz, servo loops 25 kHz, PWM 20-200 kHz",documented by vendor,stored copy,https://drives.novantamotion.com/den-net/product-description,"Up to 50 kHz current loop, 25 kHz servo loops","Certified, SIL 3 / PL e, hardware version E only. The safety page still says pending"
+drive with hardware torque-off,Novanta Denali NET,latency,STO reaction 9.5 ms or less,documented by vendor,stored copy,https://drives.novantamotion.com/den-net/safe-torque-off-sto,tSF ≤ 9.5 ms,"Certified, SIL 3 / PL e, hardware version E only. The safety page still says pending"
+drive with hardware torque-off,Novanta Denali NET,encoders,unknown,unknown,,,,"Certified, SIL 3 / PL e, hardware version E only. The safety page still says pending"
+drive with hardware torque-off,Novanta Denali NET,bus,unknown,unknown,,,,"Certified, SIL 3 / PL e, hardware version E only. The safety page still says pending"
+drive with hardware torque-off,Novanta Denali NET,firmware,unknown,unknown,,,,"Certified, SIL 3 / PL e, hardware version E only. The safety page still says pending"
+drive with hardware torque-off,Novanta Denali NET,hw_disable,Yes. Inputs STOA and STOB,documented by vendor,stored copy,https://drives.novantamotion.com/den-net/pinout,Safe Torque Off input A (non-isolated),"Certified, SIL 3 / PL e, hardware version E only. The safety page still says pending"
+drive with hardware torque-off,Novanta Denali NET,timeout,unknown,unknown,,,,"Certified, SIL 3 / PL e, hardware version E only. The safety page still says pending"
+drive with hardware torque-off,Novanta Denali NET,logging,unknown,unknown,,,,"Certified, SIL 3 / PL e, hardware version E only. The safety page still says pending"
+drive with hardware torque-off,Synapticon SOMANET Circulo 7 / 9,price1,About EUR 485 to 758 depending on options. Live page shows only a quote button,"documented, search index only",index,https://catalog.synapticon.com/shop/somanet-circulo-7-2734,,Ring drive built around the joint. Price needs a quote on the live page
+drive with hardware torque-off,Synapticon SOMANET Circulo 7 / 9,price_volume,unknown,unknown,,,,Ring drive built around the joint. Price needs a quote on the live page
+drive with hardware torque-off,Synapticon SOMANET Circulo 7 / 9,voltage,"48 V class, up to 60 V",documented by vendor,stored copy,https://www.synapticon.com/en/products/somanet-circulo,up to 60 V and 60 A_rms,Ring drive built around the joint. Price needs a quote on the live page
+drive with hardware torque-off,Synapticon SOMANET Circulo 7 / 9,current,"Circulo 7: 8 A rms continuous, 24 A rms peak. Circulo 9: 20 and 60 A rms, so 84.9 A crest peak. Peak time not captured",documented by vendor,page,https://doc.synapticon.com/circulo/technical_specs/circulo_safety_specs.html,,Ring drive built around the joint. Price needs a quote on the live page
+drive with hardware torque-off,Synapticon SOMANET Circulo 7 / 9,sense,Safe current measurement tolerance +/-5 %,"documented, search index only",index,https://doc.synapticon.com/circulo/technical_specs/circulo_safety_specs.html,,Ring drive built around the joint. Price needs a quote on the live page
+drive with hardware torque-off,Synapticon SOMANET Circulo 7 / 9,rates,unknown,unknown,,,,Ring drive built around the joint. Price needs a quote on the live page
+drive with hardware torque-off,Synapticon SOMANET Circulo 7 / 9,latency,STO reaction 10 ms,documented by vendor,page,https://doc.synapticon.com/circulo/technical_specs/circulo_safety_specs.html,,Ring drive built around the joint. Price needs a quote on the live page
+drive with hardware torque-off,Synapticon SOMANET Circulo 7 / 9,encoders,"Up to two built-in absolute encoders, plus BiSS-C / SSI inputs",documented by vendor,stored copy,https://www.synapticon.com/en/products/somanet-circulo,up to two integrated absolute en,Ring drive built around the joint. Price needs a quote on the live page
+drive with hardware torque-off,Synapticon SOMANET Circulo 7 / 9,bus,"EtherCAT CiA 402, up to 4 kHz",documented by vendor,stored copy,https://www.synapticon.com/en/products/somanet-circulo,up to 4 kHz,Ring drive built around the joint. Price needs a quote on the live page
+drive with hardware torque-off,Synapticon SOMANET Circulo 7 / 9,firmware,unknown,unknown,,,,Ring drive built around the joint. Price needs a quote on the live page
+drive with hardware torque-off,Synapticon SOMANET Circulo 7 / 9,hw_disable,"Yes. Safe torque-off and safe brake control inputs, SIL 3 / PL e",documented by vendor,page,https://doc.synapticon.com/circulo/technical_specs/circulo_safety_specs.html,,Ring drive built around the joint. Price needs a quote on the live page
+drive with hardware torque-off,Synapticon SOMANET Circulo 7 / 9,timeout,unknown,unknown,,,,Ring drive built around the joint. Price needs a quote on the live page
+drive with hardware torque-off,Synapticon SOMANET Circulo 7 / 9,logging,unknown,unknown,,,,Ring drive built around the joint. Price needs a quote on the live page
+drive with hardware torque-off,Nanotec N6-2-2-1-S,price1,EUR 316.00,documented by vendor,stored copy,https://www.nanotec.com/eu/en/products/13594-n6-2-2-1-s-motor-controller-drive-with-sto-for-canopen,"""price"":""316.00""","Cheapest drive with hardware STO and a public price in this survey, and the slowest published reaction"
+drive with hardware torque-off,Nanotec N6-2-2-1-S,price_volume,unknown,unknown,,,,"Cheapest drive with hardware STO and a public price in this survey, and the slowest published reaction"
+drive with hardware torque-off,Nanotec N6-2-2-1-S,voltage,12-57.6 V DC,documented by vendor,stored copy,https://www.nanotec.com/eu/en/products/13594-n6-2-2-1-s-motor-controller-drive-with-sto-for-canopen,57.6 VDC,"Cheapest drive with hardware STO and a public price in this survey, and the slowest published reaction"
+drive with hardware torque-off,Nanotec N6-2-2-1-S,current,"6 A rms rated, 18 A rms peak (8.5 and 25.5 A crest). Peak time not captured",documented by vendor,stored copy,https://www.nanotec.com/eu/en/products/13594-n6-2-2-1-s-motor-controller-drive-with-sto-for-canopen,18 A,"Cheapest drive with hardware STO and a public price in this survey, and the slowest published reaction"
+drive with hardware torque-off,Nanotec N6-2-2-1-S,sense,unknown,unknown,,,,"Cheapest drive with hardware STO and a public price in this survey, and the slowest published reaction"
+drive with hardware torque-off,Nanotec N6-2-2-1-S,rates,unknown,unknown,,,,"Cheapest drive with hardware STO and a public price in this survey, and the slowest published reaction"
+drive with hardware torque-off,Nanotec N6-2-2-1-S,latency,STO takes up to 50 ms to act and 100 ms to release,documented by vendor,stored copy,https://www.nanotec.com/fileadmin/files/Handbuecher/Motorsteuerungen/n6/safe-torque-off/N6_Functional_Description_STO_V1.0.7.pdf,max. 50 ms for tSTO_ON,"Cheapest drive with hardware STO and a public price in this survey, and the slowest published reaction"
+drive with hardware torque-off,Nanotec N6-2-2-1-S,encoders,"Hall, quadrature, SSI",documented by vendor,stored copy,https://www.nanotec.com/eu/en/products/13594-n6-2-2-1-s-motor-controller-drive-with-sto-for-canopen,"Hall, QEI, SSI","Cheapest drive with hardware STO and a public price in this survey, and the slowest published reaction"
+drive with hardware torque-off,Nanotec N6-2-2-1-S,bus,CANopen. Modbus versions sold separately,documented by vendor,stored copy,https://www.nanotec.com/eu/en/products/13594-n6-2-2-1-s-motor-controller-drive-with-sto-for-canopen,CANopen,"Cheapest drive with hardware STO and a public price in this survey, and the slowest published reaction"
+drive with hardware torque-off,Nanotec N6-2-2-1-S,firmware,unknown,unknown,,,,"Cheapest drive with hardware STO and a public price in this survey, and the slowest published reaction"
+drive with hardware torque-off,Nanotec N6-2-2-1-S,hw_disable,"Yes. Connector X3 pins 1 (STOA_IN) and 5 (STOB_IN), 15-30 V high. SIL 3 / PL e",documented by vendor,stored copy,https://www.nanotec.com/fileadmin/files/Handbuecher/Motorsteuerungen/n6/safe-torque-off/N6_Functional_Description_STO_V1.0.7.pdf,"STO channel B, gate driver switch","Cheapest drive with hardware STO and a public price in this survey, and the slowest published reaction"
+drive with hardware torque-off,Nanotec N6-2-2-1-S,timeout,unknown,unknown,,,,"Cheapest drive with hardware STO and a public price in this survey, and the slowest published reaction"
+drive with hardware torque-off,Nanotec N6-2-2-1-S,logging,unknown,unknown,,,,"Cheapest drive with hardware STO and a public price in this survey, and the slowest published reaction"
+drive with hardware torque-off,maxon EPOS4 Module 60/20 STO (894249),price1,EUR 453.78 (1-4),"documented, search index only",index,https://www.maxongroup.com/maxon/view/product/control/Positionierung/EPOS-4/894249,,The plain 60/20 (833716) has no STO. maxon pages disagree about some 60/20 part numbers
+drive with hardware torque-off,maxon EPOS4 Module 60/20 STO (894249),price_volume,"EUR 424.72 (5-19), 392.83 (20-49)","documented, search index only",index,https://www.maxongroup.com/maxon/view/product/control/Positionierung/EPOS-4/894249,,The plain 60/20 (833716) has no STO. maxon pages disagree about some 60/20 part numbers
+drive with hardware torque-off,maxon EPOS4 Module 60/20 STO (894249),voltage,"10-60 V nominal, 9-72 V limits",documented by vendor,stored copy,https://www.maxongroup.com/medias/sys_master/root/9567255691294/EPOS4-Feature-Chart-En.pdf,9 VDC / 72 VDC,The plain 60/20 (833716) has no STO. maxon pages disagree about some 60/20 part numbers
+drive with hardware torque-off,maxon EPOS4 Module 60/20 STO (894249),current,"20 A continuous, 40 A for under 15 s. Rms or crest not stated in the chart",documented by vendor,stored copy,https://www.maxongroup.com/medias/sys_master/root/9567255691294/EPOS4-Feature-Chart-En.pdf,20 A / 40 A (<15 s),The plain 60/20 (833716) has no STO. maxon pages disagree about some 60/20 part numbers
+drive with hardware torque-off,maxon EPOS4 Module 60/20 STO (894249),sense,unknown,unknown,,,,The plain 60/20 (833716) has no STO. maxon pages disagree about some 60/20 part numbers
+drive with hardware torque-off,maxon EPOS4 Module 60/20 STO (894249),rates,"PWM 50 kHz, current loop 25 kHz, speed and position 2.5 kHz",documented by vendor,stored copy,https://www.maxongroup.com/medias/sys_master/root/9567255691294/EPOS4-Feature-Chart-En.pdf,Sampling rate PI current controller,The plain 60/20 (833716) has no STO. maxon pages disagree about some 60/20 part numbers
+drive with hardware torque-off,maxon EPOS4 Module 60/20 STO (894249),latency,unknown,unknown,,,,The plain 60/20 (833716) has no STO. maxon pages disagree about some 60/20 part numbers
+drive with hardware torque-off,maxon EPOS4 Module 60/20 STO (894249),encoders,"Two sensors, dual loop, SSI",documented by vendor,stored copy,https://www.maxongroup.com/medias/sys_master/root/9567255691294/EPOS4-Feature-Chart-En.pdf,SSI absolute encoder (configurable),The plain 60/20 (833716) has no STO. maxon pages disagree about some 60/20 part numbers
+drive with hardware torque-off,maxon EPOS4 Module 60/20 STO (894249),bus,unknown,unknown,,,,The plain 60/20 (833716) has no STO. maxon pages disagree about some 60/20 part numbers
+drive with hardware torque-off,maxon EPOS4 Module 60/20 STO (894249),firmware,unknown,unknown,,,,The plain 60/20 (833716) has no STO. maxon pages disagree about some 60/20 part numbers
+drive with hardware torque-off,maxon EPOS4 Module 60/20 STO (894249),hw_disable,"Yes, listed as certified",documented by vendor,stored copy,https://www.maxongroup.com/medias/sys_master/root/9567255691294/EPOS4-Feature-Chart-En.pdf,(certified),The plain 60/20 (833716) has no STO. maxon pages disagree about some 60/20 part numbers
+drive with hardware torque-off,maxon EPOS4 Module 60/20 STO (894249),timeout,unknown,unknown,,,,The plain 60/20 (833716) has no STO. maxon pages disagree about some 60/20 part numbers
+drive with hardware torque-off,maxon EPOS4 Module 60/20 STO (894249),logging,unknown,unknown,,,,The plain 60/20 (833716) has no STO. maxon pages disagree about some 60/20 part numbers
+drive with hardware torque-off,maxon EPOS4 Module 50/15 (504383),price1,EUR 476.41 (1-4),documented by vendor,page,https://www.maxongroup.com/maxon/view/product/504383,,Micro 24/1.5 and 24/5 versions have no STO
+drive with hardware torque-off,maxon EPOS4 Module 50/15 (504383),price_volume,"EUR 419.36 (5-19), 360.41 (20-49)",documented by vendor,page,https://www.maxongroup.com/maxon/view/product/504383,,Micro 24/1.5 and 24/5 versions have no STO
+drive with hardware torque-off,maxon EPOS4 Module 50/15 (504383),voltage,"10-50 V nominal, 8-56 V limits",documented by vendor,stored copy,https://www.maxongroup.com/medias/sys_master/root/9567255691294/EPOS4-Feature-Chart-En.pdf,8 VDC / 56 VDC,Micro 24/1.5 and 24/5 versions have no STO
+drive with hardware torque-off,maxon EPOS4 Module 50/15 (504383),current,"15 A continuous, 30 A for under 60 s. Rms or crest not stated",documented by vendor,stored copy,https://www.maxongroup.com/medias/sys_master/root/9567255691294/EPOS4-Feature-Chart-En.pdf,15 A / 30 A (<60 s),Micro 24/1.5 and 24/5 versions have no STO
+drive with hardware torque-off,maxon EPOS4 Module 50/15 (504383),sense,unknown,unknown,,,,Micro 24/1.5 and 24/5 versions have no STO
+drive with hardware torque-off,maxon EPOS4 Module 50/15 (504383),rates,"PWM 50 kHz, current loop 25 kHz, speed and position 2.5 kHz",documented by vendor,stored copy,https://www.maxongroup.com/medias/sys_master/root/9567255691294/EPOS4-Feature-Chart-En.pdf,Pulse width modulation frequency,Micro 24/1.5 and 24/5 versions have no STO
+drive with hardware torque-off,maxon EPOS4 Module 50/15 (504383),latency,unknown,unknown,,,,Micro 24/1.5 and 24/5 versions have no STO
+drive with hardware torque-off,maxon EPOS4 Module 50/15 (504383),encoders,unknown,unknown,,,,Micro 24/1.5 and 24/5 versions have no STO
+drive with hardware torque-off,maxon EPOS4 Module 50/15 (504383),bus,unknown,unknown,,,,Micro 24/1.5 and 24/5 versions have no STO
+drive with hardware torque-off,maxon EPOS4 Module 50/15 (504383),firmware,unknown,unknown,,,,Micro 24/1.5 and 24/5 versions have no STO
+drive with hardware torque-off,maxon EPOS4 Module 50/15 (504383),hw_disable,"Two isolated inputs, 4.5-30 V. Marked not certified",documented by vendor,stored copy,https://www.maxongroup.com/medias/sys_master/root/9567255691294/EPOS4-Feature-Chart-En.pdf,(not certified),Micro 24/1.5 and 24/5 versions have no STO
+drive with hardware torque-off,maxon EPOS4 Module 50/15 (504383),timeout,unknown,unknown,,,,Micro 24/1.5 and 24/5 versions have no STO
+drive with hardware torque-off,maxon EPOS4 Module 50/15 (504383),logging,unknown,unknown,,,,Micro 24/1.5 and 24/5 versions have no STO
+drive with hardware torque-off,Technosoft iPOS4808 BX-CAT-STO,price1,unknown,unknown,,,,Price by quote
+drive with hardware torque-off,Technosoft iPOS4808 BX-CAT-STO,price_volume,unknown,unknown,,,,Price by quote
+drive with hardware torque-off,Technosoft iPOS4808 BX-CAT-STO,voltage,unknown,unknown,,,,Price by quote
+drive with hardware torque-off,Technosoft iPOS4808 BX-CAT-STO,current,"8 A continuous (5.67 A rms), 20 A for 2.5 s. Crest",documented by vendor,stored copy,https://technosoftmotion.com/wp-content/uploads/P091.027.iPOS4808.BX_.CAT_.STO_.UM_.0226.pdf,for PMSM motors with FOC sinusoidal control (sinusoidal effective value),Price by quote
+drive with hardware torque-off,Technosoft iPOS4808 BX-CAT-STO,sense,"+/-4 % typical, +/-8 % maximum of full scale",documented by vendor,stored copy,https://technosoftmotion.com/wp-content/uploads/P091.027.iPOS4808.BX_.CAT_.STO_.UM_.0226.pdf,Current measurement accuracy (FS = Full Scale),Price by quote
+drive with hardware torque-off,Technosoft iPOS4808 BX-CAT-STO,rates,"PWM to 100 kHz. At 48 V and 100 kHz: absolute minimum motor inductance 8 uH phase to phase, 60 uH recommended",documented by vendor,stored copy,https://technosoftmotion.com/wp-content/uploads/P091.027.iPOS4808.BX_.CAT_.STO_.UM_.0226.pdf,PWM switching frequency up to 100kHz,Price by quote
+drive with hardware torque-off,Technosoft iPOS4808 BX-CAT-STO,latency,Fault reaction 30 ms,documented by vendor,stored copy,https://technosoftmotion.com/wp-content/uploads/P091.027.iPOS4808.BX_.CAT_.STO_.UM_.0226.pdf,Fault reaction time,Price by quote
+drive with hardware torque-off,Technosoft iPOS4808 BX-CAT-STO,encoders,unknown,unknown,,,,Price by quote
+drive with hardware torque-off,Technosoft iPOS4808 BX-CAT-STO,bus,EtherCAT,documented by vendor,stored copy,https://technosoftmotion.com/wp-content/uploads/P091.027.iPOS4808.BX_.CAT_.STO_.UM_.0226.pdf,iPOS4808 BX-CAT,Price by quote
+drive with hardware torque-off,Technosoft iPOS4808 BX-CAT-STO,firmware,unknown,unknown,,,,Price by quote
+drive with hardware torque-off,Technosoft iPOS4808 BX-CAT-STO,hw_disable,"Yes. STO1+/- and STO2+/-, 18-36 V high. SIL 3 / PL e",documented by vendor,stored copy,https://technosoftmotion.com/wp-content/uploads/P091.027.iPOS4808.BX_.CAT_.STO_.UM_.0226.pdf,Safe Torque OFF (STO1+; STO1-; STO2+; STO2-),Price by quote
+drive with hardware torque-off,Technosoft iPOS4808 BX-CAT-STO,timeout,unknown,unknown,,,,Price by quote
+drive with hardware torque-off,Technosoft iPOS4808 BX-CAT-STO,logging,Real-time data can be stored in on-board memory,documented by vendor,stored copy,https://technosoftmotion.com/wp-content/uploads/P091.027.iPOS4808.BX_.CAT_.STO_.UM_.0226.pdf,to save real-time data acquisitions,Price by quote
+drive with hardware torque-off,Technosoft iPOS4850 BX-CAT-STO,price1,unknown,unknown,,,,Price by quote
+drive with hardware torque-off,Technosoft iPOS4850 BX-CAT-STO,price_volume,unknown,unknown,,,,Price by quote
+drive with hardware torque-off,Technosoft iPOS4850 BX-CAT-STO,voltage,unknown,unknown,,,,Price by quote
+drive with hardware torque-off,Technosoft iPOS4850 BX-CAT-STO,current,45 A rms continuous (64 A crest) on a heatsink held below 75 C. 64 A rms (90 A crest) for up to 13 s,documented by vendor,stored copy,https://technosoftmotion.com/wp-content/uploads/P091.029.iPOS4850-BX.CAT_.UM_.0726.pdf,Nominal: 45 / 35.4ARMS (64 / 50A sinusoidal amplitude),Price by quote
+drive with hardware torque-off,Technosoft iPOS4850 BX-CAT-STO,sense,unknown,unknown,,,,Price by quote
+drive with hardware torque-off,Technosoft iPOS4850 BX-CAT-STO,rates,PWM to 100 kHz,documented by vendor,stored copy,https://technosoftmotion.com/wp-content/uploads/P091.029.iPOS4850-BX.CAT_.UM_.0726.pdf,PWM switching frequency up to 100kHz,Price by quote
+drive with hardware torque-off,Technosoft iPOS4850 BX-CAT-STO,latency,unknown,unknown,,,,Price by quote
+drive with hardware torque-off,Technosoft iPOS4850 BX-CAT-STO,encoders,unknown,unknown,,,,Price by quote
+drive with hardware torque-off,Technosoft iPOS4850 BX-CAT-STO,bus,EtherCAT,documented by vendor,stored copy,https://technosoftmotion.com/wp-content/uploads/P091.029.iPOS4850-BX.CAT_.UM_.0726.pdf,iPOS4850 BX-CAT-STO,Price by quote
+drive with hardware torque-off,Technosoft iPOS4850 BX-CAT-STO,firmware,unknown,unknown,,,,Price by quote
+drive with hardware torque-off,Technosoft iPOS4850 BX-CAT-STO,hw_disable,STO version sold. STO1+/- and STO2+/-,documented by vendor,stored copy,https://technosoftmotion.com/wp-content/uploads/P091.029.iPOS4850-BX.CAT_.UM_.0726.pdf,Safe Torque OFF (STO1+; STO1-; STO2+; STO2-) for “–STO” executions,Price by quote
+drive with hardware torque-off,Technosoft iPOS4850 BX-CAT-STO,timeout,unknown,unknown,,,,Price by quote
+drive with hardware torque-off,Technosoft iPOS4850 BX-CAT-STO,logging,unknown,unknown,,,,Price by quote
+drive with hardware torque-off,AMC FlexPro FE060-25-EM,price1,unknown,unknown,,,,Price not public
+drive with hardware torque-off,AMC FlexPro FE060-25-EM,price_volume,unknown,unknown,,,,Price not public
+drive with hardware torque-off,AMC FlexPro FE060-25-EM,voltage,10-55 V DC,documented by vendor,stored copy,https://servo.a-m-c.com/hubfs/Datasheets/Servo-Drives/FlexPro/AMC_Datasheet_FE060-25-EM.pdf,10 – 55,Price not public
+drive with hardware torque-off,AMC FlexPro FE060-25-EM,current,"25 A continuous, 50 A (35.3 A rms) for 2 s",documented by vendor,stored copy,https://servo.a-m-c.com/hubfs/Datasheets/Servo-Drives/FlexPro/AMC_Datasheet_FE060-25-EM.pdf,50 (35.3),Price not public
+drive with hardware torque-off,AMC FlexPro FE060-25-EM,sense,unknown,unknown,,,,Price not public
+drive with hardware torque-off,AMC FlexPro FE060-25-EM,rates,"20 kHz PWM, 50 us current loop, 100 us speed and position",documented by vendor,stored copy,https://servo.a-m-c.com/hubfs/Datasheets/Servo-Drives/FlexPro/AMC_Datasheet_FE060-25-EM.pdf,Current Loop Sample Time,Price not public
+drive with hardware torque-off,AMC FlexPro FE060-25-EM,latency,"Motor inductance at least 150 uH line to line at 48 V, 75 uH at 24 V",documented by vendor,stored copy,https://servo.a-m-c.com/hubfs/Datasheets/Servo-Drives/FlexPro/AMC_Datasheet_FE060-25-EM.pdf,150 (@ 48VDC supply),Price not public
+drive with hardware torque-off,AMC FlexPro FE060-25-EM,encoders,BiSS-C or EnDat 2.2 plus a second incremental,documented by vendor,stored copy,https://servo.a-m-c.com/hubfs/Datasheets/Servo-Drives/FlexPro/AMC_Datasheet_FE060-25-EM.pdf,Auxiliary Incremental Encoder,Price not public
+drive with hardware torque-off,AMC FlexPro FE060-25-EM,bus,EtherCAT,documented by vendor,stored copy,https://servo.a-m-c.com/hubfs/Datasheets/Servo-Drives/FlexPro/AMC_Datasheet_FE060-25-EM.pdf,EtherCAT,Price not public
+drive with hardware torque-off,AMC FlexPro FE060-25-EM,firmware,unknown,unknown,,,,Price not public
+drive with hardware torque-off,AMC FlexPro FE060-25-EM,hw_disable,"Yes. Terminals T1 (STO-1), T2 (return), T3 (STO-2), 5 V. PL e / SIL 3",documented by vendor,stored copy,https://servo.a-m-c.com/hubfs/Datasheets/Servo-Drives/FlexPro/AMC_Datasheet_FE060-25-EM.pdf,STO-1 INPUT,Price not public
+drive with hardware torque-off,AMC FlexPro FE060-25-EM,timeout,unknown,unknown,,,,Price not public
+drive with hardware torque-off,AMC FlexPro FE060-25-EM,logging,unknown,unknown,,,,Price not public
+drive with hardware torque-off,Copley Nano NES-090-70,price1,unknown,unknown,,,,Price not public. Rating needs soldering to a mounting board
+drive with hardware torque-off,Copley Nano NES-090-70,price_volume,unknown,unknown,,,,Price not public. Rating needs soldering to a mounting board
+drive with hardware torque-off,Copley Nano NES-090-70,voltage,9-90 V DC,documented by vendor,stored copy,https://copleycontrols.com/assets/c70ba6fd-b322-4b41-9404-a5deaad3d68d,+9 to +90,Price not public. Rating needs soldering to a mounting board
+drive with hardware torque-off,Copley Nano NES-090-70,current,"35 A DC continuous (24.8 A rms), 70 A DC (49.5 A rms) for 1 s",documented by vendor,stored copy,https://copleycontrols.com/assets/c70ba6fd-b322-4b41-9404-a5deaad3d68d,*70 (49.5),Price not public. Rating needs soldering to a mounting board
+drive with hardware torque-off,Copley Nano NES-090-70,sense,unknown,unknown,,,,Price not public. Rating needs soldering to a mounting board
+drive with hardware torque-off,Copley Nano NES-090-70,rates,"16 kHz PWM and current loop, 4 kHz speed and position",documented by vendor,stored copy,https://copleycontrols.com/assets/c70ba6fd-b322-4b41-9404-a5deaad3d68d,16 kHz (62.5 µs),Price not public. Rating needs soldering to a mounting board
+drive with hardware torque-off,Copley Nano NES-090-70,latency,Current loop bandwidth 2.5 kHz typical,documented by vendor,stored copy,https://copleycontrols.com/assets/c70ba6fd-b322-4b41-9404-a5deaad3d68d,2.5 kHz typical,Price not public. Rating needs soldering to a mounting board
+drive with hardware torque-off,Copley Nano NES-090-70,encoders,unknown,unknown,,,,Price not public. Rating needs soldering to a mounting board
+drive with hardware torque-off,Copley Nano NES-090-70,bus,EtherCAT,documented by vendor,stored copy,https://copleycontrols.com/products/servo-drives/module-drives/nano-nes-nps,EtherCAT,Price not public. Rating needs soldering to a mounting board
+drive with hardware torque-off,Copley Nano NES-090-70,firmware,unknown,unknown,,,,Price not public. Rating needs soldering to a mounting board
+drive with hardware torque-off,Copley Nano NES-090-70,hw_disable,Yes. Connector J2. Either input at 0.8 V or less stops PWM. Cannot be overridden by firmware,documented by vendor,stored copy,https://copleycontrols.com/assets/c70ba6fd-b322-4b41-9404-a5deaad3d68d,STO Active. Drive cannot be enabled to produce torque,Price not public. Rating needs soldering to a mounting board
+drive with hardware torque-off,Copley Nano NES-090-70,timeout,unknown,unknown,,,,Price not public. Rating needs soldering to a mounting board
+drive with hardware torque-off,Copley Nano NES-090-70,logging,unknown,unknown,,,,Price not public. Rating needs soldering to a mounting board
+drive with hardware torque-off,Elmo Gold / Platinum Twitter,price1,unknown,unknown,,,,Price not public
+drive with hardware torque-off,Elmo Gold / Platinum Twitter,price_volume,unknown,unknown,,,,Price not public
+drive with hardware torque-off,Elmo Gold / Platinum Twitter,voltage,unknown,unknown,,,,Price not public
+drive with hardware torque-off,Elmo Gold / Platinum Twitter,current,"Gold 25/100: 17.7 A rms continuous, peak twice that",documented by vendor,stored copy,https://www.elmomc.com/product/gold-twitter/,17.7,Price not public
+drive with hardware torque-off,Elmo Gold / Platinum Twitter,sense,unknown,unknown,,,,Price not public
+drive with hardware torque-off,Elmo Gold / Platinum Twitter,rates,unknown,unknown,,,,Price not public
+drive with hardware torque-off,Elmo Gold / Platinum Twitter,latency,unknown,unknown,,,,Price not public
+drive with hardware torque-off,Elmo Gold / Platinum Twitter,encoders,unknown,unknown,,,,Price not public
+drive with hardware torque-off,Elmo Gold / Platinum Twitter,bus,"EtherCAT, CANopen",documented by vendor,stored copy,https://www.elmomc.com/product/gold-twitter/,EtherCAT,Price not public
+drive with hardware torque-off,Elmo Gold / Platinum Twitter,firmware,unknown,unknown,,,,Price not public
+drive with hardware torque-off,Elmo Gold / Platinum Twitter,hw_disable,"Yes. Platinum option with hardware-only STO, SIL 3 / PL e / Cat 3. Pin not checked",documented by vendor,stored copy,https://www.elmomc.com/product/platinum-twitter/,"Hardware STO only (SIL3,Ple,CAT3)",Price not public
+drive with hardware torque-off,Elmo Gold / Platinum Twitter,timeout,unknown,unknown,,,,Price not public
+drive with hardware torque-off,Elmo Gold / Platinum Twitter,logging,unknown,unknown,,,,Price not public
+drive without a documented hardware torque-off,mjbots moteus-r4.11,price1,USD 94,"documented, search index only",index,https://mjbots.com/products/moteus-r4-11,,"c1, n1 and x1 are in COMMERCIAL.md"
+drive without a documented hardware torque-off,mjbots moteus-r4.11,price_volume,"USD 86 (10-99), 78 (100+)","documented, search index only",index,https://mjbots.com/products/moteus-r4-11,,"c1, n1 and x1 are in COMMERCIAL.md"
+drive without a documented hardware torque-off,mjbots moteus-r4.11,voltage,10-44 V,documented by vendor,stored copy,https://mjbots.github.io/moteus/reference/hardware/,44V (<= 10S),"c1, n1 and x1 are in COMMERCIAL.md"
+drive without a documented hardware torque-off,mjbots moteus-r4.11,current,"100 A peak output. 12 A continuous bare, 32 A with thermal management (index only). Peak time not stated",documented by vendor,stored copy,https://mjbots.github.io/moteus/reference/hardware/,100A,"c1, n1 and x1 are in COMMERCIAL.md"
+drive without a documented hardware torque-off,mjbots moteus-r4.11,sense,unknown,unknown,,,,"c1, n1 and x1 are in COMMERCIAL.md"
+drive without a documented hardware torque-off,mjbots moteus-r4.11,rates,"30 kHz PWM default. 900 W to 30 V, falling to 400 W at 38 V",documented by vendor,stored copy,https://mjbots.github.io/moteus/reference/hardware/,<= 30V 900W,"c1, n1 and x1 are in COMMERCIAL.md"
+drive without a documented hardware torque-off,mjbots moteus-r4.11,latency,unknown,unknown,,,,"c1, n1 and x1 are in COMMERCIAL.md"
+drive without a documented hardware torque-off,mjbots moteus-r4.11,encoders,unknown,unknown,,,,"c1, n1 and x1 are in COMMERCIAL.md"
+drive without a documented hardware torque-off,mjbots moteus-r4.11,bus,"CAN FD 1/5 Mbit/s, over 1 kHz possible",documented by vendor,stored copy,https://mjbots.github.io/moteus/protocol/can/,possible to operate at over 1kHz,"c1, n1 and x1 are in COMMERCIAL.md"
+drive without a documented hardware torque-off,mjbots moteus-r4.11,firmware,Apache 2.0,documented by vendor,stored copy,https://raw.githubusercontent.com/mjbots/moteus/main/LICENSE,Apache License,"c1, n1 and x1 are in COMMERCIAL.md"
+drive without a documented hardware torque-off,mjbots moteus-r4.11,hw_disable,"Reset line on pin 2 of the debug connector. Holding it low should turn all six transistors off in about 18 us (estimate, untested, not certified). No STO or enable pin","read from the maker's design file, times are our estimate",design file,https://github.com/mjbots/moteus/blob/dfd74db65ce33b8e8a7bd9c37afc32e2ed7a1fe5/hw/controller/r4.11/controller.sch,,"c1, n1 and x1 are in COMMERCIAL.md"
+drive without a documented hardware torque-off,mjbots moteus-r4.11,timeout,"Yes, servo.default_timeout_s",documented by vendor,stored copy,https://mjbots.github.io/moteus/reference/configuration/,watchdog timeout,"c1, n1 and x1 are in COMMERCIAL.md"
+drive without a documented hardware torque-off,mjbots moteus-r4.11,logging,unknown,unknown,,,,"c1, n1 and x1 are in COMMERCIAL.md"
+drive without a documented hardware torque-off,mjbots moteus-r5,price1,USD 89,"documented, search index only",index,https://mjbots.com/products/moteus-r5,,New November 2026
+drive without a documented hardware torque-off,mjbots moteus-r5,price_volume,"USD 79 (10-99), 69 (100+)","documented, search index only",index,https://mjbots.com/products/moteus-r5,,New November 2026
+drive without a documented hardware torque-off,mjbots moteus-r5,voltage,10-34 V,documented by vendor,stored copy,https://mjbots.github.io/moteus/reference/hardware/,34V (<= 8S),New November 2026
+drive without a documented hardware torque-off,mjbots moteus-r5,current,"100 A peak output. 15 A continuous bare, 42 A with thermal management (index only)",documented by vendor,stored copy,https://mjbots.github.io/moteus/reference/hardware/,100A,New November 2026
+drive without a documented hardware torque-off,mjbots moteus-r5,sense,unknown,unknown,,,,New November 2026
+drive without a documented hardware torque-off,mjbots moteus-r5,rates,"20 kHz PWM default. 600 W to 26 V, falling to 200 W at 32 V",documented by vendor,stored copy,https://mjbots.github.io/moteus/reference/hardware/,<= 26V 600W,New November 2026
+drive without a documented hardware torque-off,mjbots moteus-r5,latency,unknown,unknown,,,,New November 2026
+drive without a documented hardware torque-off,mjbots moteus-r5,encoders,unknown,unknown,,,,New November 2026
+drive without a documented hardware torque-off,mjbots moteus-r5,bus,CAN FD 1/5 Mbit/s,documented by vendor,stored copy,https://mjbots.github.io/moteus/protocol/can/,5Mbit data bitrate,New November 2026
+drive without a documented hardware torque-off,mjbots moteus-r5,firmware,unknown,unknown,,,,New November 2026
+drive without a documented hardware torque-off,mjbots moteus-r5,hw_disable,"Reset line on pin 2 of the debug connector. Holding it low should turn all six transistors off in about 18 us (estimate, untested, not certified). No STO or enable pin","read from the maker's design file, times are our estimate",design file,https://github.com/mjbots/moteus/blob/dfd74db65ce33b8e8a7bd9c37afc32e2ed7a1fe5/hw/r5/moteus_r5.kicad_pcb,,New November 2026
+drive without a documented hardware torque-off,mjbots moteus-r5,timeout,"Yes, servo.default_timeout_s",documented by vendor,stored copy,https://mjbots.github.io/moteus/reference/configuration/,watchdog timeout,New November 2026
+drive without a documented hardware torque-off,mjbots moteus-r5,logging,unknown,unknown,,,,New November 2026
+drive without a documented hardware torque-off,Tinymovr R5 / M5,price1,"R5.4 USD 101, M5.2 USD 101","documented, search index only",index,https://tinymovr.com/collections/all,,Shop mostly sold out
+drive without a documented hardware torque-off,Tinymovr R5 / M5,price_volume,unknown,unknown,,,,Shop mostly sold out
+drive without a documented hardware torque-off,Tinymovr R5 / M5,voltage,unknown,unknown,,,,Shop mostly sold out
+drive without a documented hardware torque-off,Tinymovr R5 / M5,current,unknown,unknown,,,,Shop mostly sold out
+drive without a documented hardware torque-off,Tinymovr R5 / M5,sense,unknown,unknown,,,,Shop mostly sold out
+drive without a documented hardware torque-off,Tinymovr R5 / M5,rates,unknown,unknown,,,,Shop mostly sold out
+drive without a documented hardware torque-off,Tinymovr R5 / M5,latency,"Accepted motors: R5 5 uH to 1 mH, M5 10 uH to 10 mH",documented by vendor,stored copy,https://tinymovr.readthedocs.io/en/latest/hardware/guide.html,5e-6 to 1e-3,Shop mostly sold out
+drive without a documented hardware torque-off,Tinymovr R5 / M5,encoders,"On-board magnetic, plus external SPI sensor. A second sensor needs a compatible geared pair",documented by vendor,stored copy,https://tinymovr.readthedocs.io/en/latest/sensors/sensors.html,it is not a general substitute for a second,Shop mostly sold out
+drive without a documented hardware torque-off,Tinymovr R5 / M5,bus,CAN,documented by vendor,stored copy,https://tinymovr.readthedocs.io/en/latest/,CAN,Shop mostly sold out
+drive without a documented hardware torque-off,Tinymovr R5 / M5,firmware,unknown,unknown,,,,Shop mostly sold out
+drive without a documented hardware torque-off,Tinymovr R5 / M5,hw_disable,unknown,unknown,,,,Shop mostly sold out
+drive without a documented hardware torque-off,Tinymovr R5 / M5,timeout,"Yes, watchdog.timeout",documented by vendor,stored copy,https://tinymovr.readthedocs.io/en/latest/protocol/reference.html,The watchdog timeout period,Shop mostly sold out
+drive without a documented hardware torque-off,Tinymovr R5 / M5,logging,unknown,unknown,,,,Shop mostly sold out
+drive without a documented hardware torque-off,SOLO Pico 16A,price1,EUR 89,documented by vendor,page,https://www.solomotorcontrollers.com/shop/,,"Larger SOLO Uno EUR 209-239, Mega EUR 539"
+drive without a documented hardware torque-off,SOLO Pico 16A,price_volume,unknown,unknown,,,,"Larger SOLO Uno EUR 209-239, Mega EUR 539"
+drive without a documented hardware torque-off,SOLO Pico 16A,voltage,8-58 V,documented by vendor,page,https://www.solomotorcontrollers.com/product/solo-pico-16a/,,"Larger SOLO Uno EUR 209-239, Mega EUR 539"
+drive without a documented hardware torque-off,SOLO Pico 16A,current,11.5 A rms continuous,documented by vendor,page,https://www.solomotorcontrollers.com/product/solo-pico-16a/,,"Larger SOLO Uno EUR 209-239, Mega EUR 539"
+drive without a documented hardware torque-off,SOLO Pico 16A,sense,8 mA resolution,documented by vendor,page,https://www.solomotorcontrollers.com/product/solo-pico-16a/,,"Larger SOLO Uno EUR 209-239, Mega EUR 539"
+drive without a documented hardware torque-off,SOLO Pico 16A,rates,"Current loop every 7 us, PWM 8-80 kHz",documented by vendor,page,https://www.solomotorcontrollers.com/product/solo-pico-16a/,,"Larger SOLO Uno EUR 209-239, Mega EUR 539"
+drive without a documented hardware torque-off,SOLO Pico 16A,latency,unknown,unknown,,,,"Larger SOLO Uno EUR 209-239, Mega EUR 539"
+drive without a documented hardware torque-off,SOLO Pico 16A,encoders,One incremental plus Hall,documented by vendor,page,https://www.solomotorcontrollers.com/product/solo-pico-16a/,,"Larger SOLO Uno EUR 209-239, Mega EUR 539"
+drive without a documented hardware torque-off,SOLO Pico 16A,bus,"CANopen, not isolated",documented by vendor,page,https://www.solomotorcontrollers.com/product/solo-pico-16a/,,"Larger SOLO Uno EUR 209-239, Mega EUR 539"
+drive without a documented hardware torque-off,SOLO Pico 16A,firmware,unknown,unknown,,,,"Larger SOLO Uno EUR 209-239, Mega EUR 539"
+drive without a documented hardware torque-off,SOLO Pico 16A,hw_disable,None mentioned,documented by vendor,page,https://www.solomotorcontrollers.com/product/solo-pico-16a/,,"Larger SOLO Uno EUR 209-239, Mega EUR 539"
+drive without a documented hardware torque-off,SOLO Pico 16A,timeout,unknown,unknown,,,,"Larger SOLO Uno EUR 209-239, Mega EUR 539"
+drive without a documented hardware torque-off,SOLO Pico 16A,logging,unknown,unknown,,,,"Larger SOLO Uno EUR 209-239, Mega EUR 539"
+drive without a documented hardware torque-off,"VESC 6/75, VESC 75/300 (TRAMPA)",price1,"6/75 GBP 210-215, 75/300 GBP 300 before tax","documented, search index only",index,https://trampaboards.com/vesc-6-75--p-33322.html,,MkVI is in COMMERCIAL.md
+drive without a documented hardware torque-off,"VESC 6/75, VESC 75/300 (TRAMPA)",price_volume,75/300 GBP 275 at 10,"documented, search index only",index,https://trampaboards.com/the-most-powerful-vesc-yet-a-vesc-with-300a-75v-perfect-for-electric-vehicles-electric-boats-electric-hydrofoils-industrial-applications-p-25831.html,,MkVI is in COMMERCIAL.md
+drive without a documented hardware torque-off,"VESC 6/75, VESC 75/300 (TRAMPA)",voltage,unknown,unknown,,,,MkVI is in COMMERCIAL.md
+drive without a documented hardware torque-off,"VESC 6/75, VESC 75/300 (TRAMPA)",current,unknown,unknown,,,,MkVI is in COMMERCIAL.md
+drive without a documented hardware torque-off,"VESC 6/75, VESC 75/300 (TRAMPA)",sense,unknown,unknown,,,,MkVI is in COMMERCIAL.md
+drive without a documented hardware torque-off,"VESC 6/75, VESC 75/300 (TRAMPA)",rates,unknown,unknown,,,,MkVI is in COMMERCIAL.md
+drive without a documented hardware torque-off,"VESC 6/75, VESC 75/300 (TRAMPA)",latency,unknown,unknown,,,,MkVI is in COMMERCIAL.md
+drive without a documented hardware torque-off,"VESC 6/75, VESC 75/300 (TRAMPA)",encoders,unknown,unknown,,,,MkVI is in COMMERCIAL.md
+drive without a documented hardware torque-off,"VESC 6/75, VESC 75/300 (TRAMPA)",bus,unknown,unknown,,,,MkVI is in COMMERCIAL.md
+drive without a documented hardware torque-off,"VESC 6/75, VESC 75/300 (TRAMPA)",firmware,unknown,unknown,,,,MkVI is in COMMERCIAL.md
+drive without a documented hardware torque-off,"VESC 6/75, VESC 75/300 (TRAMPA)",hw_disable,unknown,unknown,,,,MkVI is in COMMERCIAL.md
+drive without a documented hardware torque-off,"VESC 6/75, VESC 75/300 (TRAMPA)",timeout,unknown,unknown,,,,MkVI is in COMMERCIAL.md
+drive without a documented hardware torque-off,"VESC 6/75, VESC 75/300 (TRAMPA)",logging,unknown,unknown,,,,MkVI is in COMMERCIAL.md
+drive without a documented hardware torque-off,Holybro Mini FOC ESC (VESC 6 based),price1,USD 140.99,"documented, search index only",index,https://holybro.com/products/holybro-mini-foc-esc-based-on-vesc%C2%AE6,,No CAN port in the listing
+drive without a documented hardware torque-off,Holybro Mini FOC ESC (VESC 6 based),price_volume,unknown,unknown,,,,No CAN port in the listing
+drive without a documented hardware torque-off,Holybro Mini FOC ESC (VESC 6 based),voltage,unknown,unknown,,,,No CAN port in the listing
+drive without a documented hardware torque-off,Holybro Mini FOC ESC (VESC 6 based),current,"20 A continuous, 40 A burst. Convention not stated","documented, search index only",index,https://holybro.com/products/holybro-mini-foc-esc-based-on-vesc%C2%AE6,,No CAN port in the listing
+drive without a documented hardware torque-off,Holybro Mini FOC ESC (VESC 6 based),sense,unknown,unknown,,,,No CAN port in the listing
+drive without a documented hardware torque-off,Holybro Mini FOC ESC (VESC 6 based),rates,unknown,unknown,,,,No CAN port in the listing
+drive without a documented hardware torque-off,Holybro Mini FOC ESC (VESC 6 based),latency,unknown,unknown,,,,No CAN port in the listing
+drive without a documented hardware torque-off,Holybro Mini FOC ESC (VESC 6 based),encoders,unknown,unknown,,,,No CAN port in the listing
+drive without a documented hardware torque-off,Holybro Mini FOC ESC (VESC 6 based),bus,unknown,unknown,,,,No CAN port in the listing
+drive without a documented hardware torque-off,Holybro Mini FOC ESC (VESC 6 based),firmware,unknown,unknown,,,,No CAN port in the listing
+drive without a documented hardware torque-off,Holybro Mini FOC ESC (VESC 6 based),hw_disable,unknown,unknown,,,,No CAN port in the listing
+drive without a documented hardware torque-off,Holybro Mini FOC ESC (VESC 6 based),timeout,unknown,unknown,,,,No CAN port in the listing
+drive without a documented hardware torque-off,Holybro Mini FOC ESC (VESC 6 based),logging,unknown,unknown,,,,No CAN port in the listing
+drive without a documented hardware torque-off,Makerbase VESC MINI V6.7 Pro,price1,USD 92,"documented, search index only",index,https://makerbase3d.com/product/makerbase-vesc-mini-6-7/,,
+drive without a documented hardware torque-off,Makerbase VESC MINI V6.7 Pro,price_volume,unknown,unknown,,,,
+drive without a documented hardware torque-off,Makerbase VESC MINI V6.7 Pro,voltage,unknown,unknown,,,,
+drive without a documented hardware torque-off,Makerbase VESC MINI V6.7 Pro,current,unknown,unknown,,,,
+drive without a documented hardware torque-off,Makerbase VESC MINI V6.7 Pro,sense,unknown,unknown,,,,
+drive without a documented hardware torque-off,Makerbase VESC MINI V6.7 Pro,rates,unknown,unknown,,,,
+drive without a documented hardware torque-off,Makerbase VESC MINI V6.7 Pro,latency,unknown,unknown,,,,
+drive without a documented hardware torque-off,Makerbase VESC MINI V6.7 Pro,encoders,unknown,unknown,,,,
+drive without a documented hardware torque-off,Makerbase VESC MINI V6.7 Pro,bus,unknown,unknown,,,,
+drive without a documented hardware torque-off,Makerbase VESC MINI V6.7 Pro,firmware,unknown,unknown,,,,
+drive without a documented hardware torque-off,Makerbase VESC MINI V6.7 Pro,hw_disable,unknown,unknown,,,,
+drive without a documented hardware torque-off,Makerbase VESC MINI V6.7 Pro,timeout,unknown,unknown,,,,
+drive without a documented hardware torque-off,Makerbase VESC MINI V6.7 Pro,logging,unknown,unknown,,,,
+drive without a documented hardware torque-off,maxon ESCON2 Micro 60/5 (809631),price1,EUR 234.84 (1-4),documented by vendor,page,https://www.maxongroup.com/maxon/view/product/control/4-Q-Servokontroller/809631,,
+drive without a documented hardware torque-off,maxon ESCON2 Micro 60/5 (809631),price_volume,"EUR 206.73 (5-19), 177.68 (20-49)",documented by vendor,page,https://www.maxongroup.com/maxon/view/product/control/4-Q-Servokontroller/809631,,
+drive without a documented hardware torque-off,maxon ESCON2 Micro 60/5 (809631),voltage,unknown,unknown,,,,
+drive without a documented hardware torque-off,maxon ESCON2 Micro 60/5 (809631),current,"5 A continuous, 15 A for 4 s. Convention not stated",documented by vendor,page,https://www.maxongroup.com/maxon/view/product/control/4-Q-Servokontroller/809631,,
+drive without a documented hardware torque-off,maxon ESCON2 Micro 60/5 (809631),sense,unknown,unknown,,,,
+drive without a documented hardware torque-off,maxon ESCON2 Micro 60/5 (809631),rates,"50 kHz PWM and current loop, 10 kHz speed and position",documented by vendor,page,https://www.maxongroup.com/maxon/view/product/control/4-Q-Servokontroller/809631,,
+drive without a documented hardware torque-off,maxon ESCON2 Micro 60/5 (809631),latency,unknown,unknown,,,,
+drive without a documented hardware torque-off,maxon ESCON2 Micro 60/5 (809631),encoders,"SSI, BiSS-C",documented by vendor,page,https://www.maxongroup.com/maxon/view/product/control/4-Q-Servokontroller/809631,,
+drive without a documented hardware torque-off,maxon ESCON2 Micro 60/5 (809631),bus,CANopen,documented by vendor,page,https://www.maxongroup.com/maxon/view/product/control/4-Q-Servokontroller/809631,,
+drive without a documented hardware torque-off,maxon ESCON2 Micro 60/5 (809631),firmware,unknown,unknown,,,,
+drive without a documented hardware torque-off,maxon ESCON2 Micro 60/5 (809631),hw_disable,None mentioned,documented by vendor,page,https://www.maxongroup.com/maxon/view/product/control/4-Q-Servokontroller/809631,,
+drive without a documented hardware torque-off,maxon ESCON2 Micro 60/5 (809631),timeout,unknown,unknown,,,,
+drive without a documented hardware torque-off,maxon ESCON2 Micro 60/5 (809631),logging,unknown,unknown,,,,
+drive without a documented hardware torque-off,ODrive S1 / Pro ENABLE pin,price1,unknown,unknown,,,,"Correction in detail to COMMERCIAL.md, which does not discuss this pin"
+drive without a documented hardware torque-off,ODrive S1 / Pro ENABLE pin,price_volume,unknown,unknown,,,,"Correction in detail to COMMERCIAL.md, which does not discuss this pin"
+drive without a documented hardware torque-off,ODrive S1 / Pro ENABLE pin,voltage,unknown,unknown,,,,"Correction in detail to COMMERCIAL.md, which does not discuss this pin"
+drive without a documented hardware torque-off,ODrive S1 / Pro ENABLE pin,current,unknown,unknown,,,,"Correction in detail to COMMERCIAL.md, which does not discuss this pin"
+drive without a documented hardware torque-off,ODrive S1 / Pro ENABLE pin,sense,unknown,unknown,,,,"Correction in detail to COMMERCIAL.md, which does not discuss this pin"
+drive without a documented hardware torque-off,ODrive S1 / Pro ENABLE pin,rates,unknown,unknown,,,,"Correction in detail to COMMERCIAL.md, which does not discuss this pin"
+drive without a documented hardware torque-off,ODrive S1 / Pro ENABLE pin,latency,unknown,unknown,,,,"Correction in detail to COMMERCIAL.md, which does not discuss this pin"
+drive without a documented hardware torque-off,ODrive S1 / Pro ENABLE pin,encoders,unknown,unknown,,,,"Correction in detail to COMMERCIAL.md, which does not discuss this pin"
+drive without a documented hardware torque-off,ODrive S1 / Pro ENABLE pin,bus,unknown,unknown,,,,"Correction in detail to COMMERCIAL.md, which does not discuss this pin"
+drive without a documented hardware torque-off,ODrive S1 / Pro ENABLE pin,firmware,unknown,unknown,,,,"Correction in detail to COMMERCIAL.md, which does not discuss this pin"
+drive without a documented hardware torque-off,ODrive S1 / Pro ENABLE pin,hw_disable,Not independent. The maker says it is not an emergency stop and cannot abort calibration,documented by vendor,stored copy,https://docs.odriverobotics.com/v/latest/manual/error-enable.html,The ENABLE input is not intended as an E-Stop,"Correction in detail to COMMERCIAL.md, which does not discuss this pin"
+drive without a documented hardware torque-off,ODrive S1 / Pro ENABLE pin,timeout,"Yes, axis.config.enable_watchdog",documented by vendor,stored copy,https://docs.odriverobotics.com/v/latest/manual/can-protocol.html,to disable the motor when CAN communication is disrupted,"Correction in detail to COMMERCIAL.md, which does not discuss this pin"
+drive without a documented hardware torque-off,ODrive S1 / Pro ENABLE pin,logging,unknown,unknown,,,,"Correction in detail to COMMERCIAL.md, which does not discuss this pin"
+evaluation or module,ST B-G431B-ESC1,price1,EUR 16.27,"documented, search index only",index,https://www.digikey.bg/en/products/detail/stmicroelectronics/B-G431B-ESC1/10321670,,
+evaluation or module,ST B-G431B-ESC1,price_volume,unknown,unknown,,,,
+evaluation or module,ST B-G431B-ESC1,voltage,unknown,unknown,,,,
+evaluation or module,ST B-G431B-ESC1,current,"40 A peak, tested in propeller airflow. No continuous rating, convention not stated",documented by vendor,stored copy,https://www.st.com/resource/en/user_manual/um2516-electronic-speed-controller-discovery-kit-for-drones-with-stm32g431cb-stmicroelectronics.pdf,maximum peak current tested with a propeller,
+evaluation or module,ST B-G431B-ESC1,sense,unknown,unknown,,,,
+evaluation or module,ST B-G431B-ESC1,rates,unknown,unknown,,,,
+evaluation or module,ST B-G431B-ESC1,latency,unknown,unknown,,,,
+evaluation or module,ST B-G431B-ESC1,encoders,Hall or encoder,documented by vendor,stored copy,https://www.st.com/resource/en/user_manual/um2516-electronic-speed-controller-discovery-kit-for-drones-with-stm32g431cb-stmicroelectronics.pdf,Support for motor sensors (Hall or encoder),
+evaluation or module,ST B-G431B-ESC1,bus,"CAN, UART, PWM",documented by vendor,stored copy,https://www.st.com/resource/en/user_manual/um2516-electronic-speed-controller-discovery-kit-for-drones-with-stm32g431cb-stmicroelectronics.pdf,"UART, PWM, and CAN are available on-board",
+evaluation or module,ST B-G431B-ESC1,firmware,ST reference firmware,documented by vendor,stored copy,https://www.st.com/resource/en/user_manual/um2516-electronic-speed-controller-discovery-kit-for-drones-with-stm32g431cb-stmicroelectronics.pdf,ST MC Workbench,
+evaluation or module,ST B-G431B-ESC1,hw_disable,"No connector pin. Reset is reachable by soldering one wire, about 60 us (estimate, untested)","read from the maker's design file, times are our estimate",design file,https://www.st.com/resource/en/schematic_pack/mb1419-g431cbu6-c01_schematic.pdf,,
+evaluation or module,ST B-G431B-ESC1,timeout,unknown,unknown,,,,
+evaluation or module,ST B-G431B-ESC1,logging,unknown,unknown,,,,
+evaluation or module,ST EVSPIN32G4,price1,unknown,unknown,,,,Price not reached
+evaluation or module,ST EVSPIN32G4,price_volume,unknown,unknown,,,,Price not reached
+evaluation or module,ST EVSPIN32G4,voltage,unknown,unknown,,,,Price not reached
+evaluation or module,ST EVSPIN32G4,current,"20 A rms continuous, 35 A peak with heatsink",documented by vendor,stored copy,https://www.st.com/resource/en/user_manual/um2850-getting-started-with-the-evspin32g4-stmicroelectronics.pdf,Maximum output current with heatsink,Price not reached
+evaluation or module,ST EVSPIN32G4,sense,unknown,unknown,,,,Price not reached
+evaluation or module,ST EVSPIN32G4,rates,unknown,unknown,,,,Price not reached
+evaluation or module,ST EVSPIN32G4,latency,unknown,unknown,,,,Price not reached
+evaluation or module,ST EVSPIN32G4,encoders,unknown,unknown,,,,Price not reached
+evaluation or module,ST EVSPIN32G4,bus,unknown,unknown,,,,Price not reached
+evaluation or module,ST EVSPIN32G4,firmware,unknown,unknown,,,,Price not reached
+evaluation or module,ST EVSPIN32G4,hw_disable,Not found. The gate-driver wake line is tied to processor pin PE7 inside the chip,documented by vendor,stored copy,https://www.st.com/resource/en/datasheet/stspin32g4.pdf,PE7 WAKE Push-pull output,Price not reached
+evaluation or module,ST EVSPIN32G4,timeout,unknown,unknown,,,,Price not reached
+evaluation or module,ST EVSPIN32G4,logging,unknown,unknown,,,,Price not reached
+evaluation or module,TI DRV8353RS-EVM,price1,USD 140.00,"documented, search index only",index,https://www.digikey.com/en/products/detail/texas-instruments/DRV8353RS-EVM/296-50757-ND/9686084,,"Bench board, not a robot part. Needs a separate controller board"
+evaluation or module,TI DRV8353RS-EVM,price_volume,unknown,unknown,,,,"Bench board, not a robot part. Needs a separate controller board"
+evaluation or module,TI DRV8353RS-EVM,voltage,9-95 V,documented by vendor,stored copy,https://www.ti.com/tool/DRV8353RS-EVM,9- to 95-V operation,"Bench board, not a robot part. Needs a separate controller board"
+evaluation or module,TI DRV8353RS-EVM,current,"15 A continuous, 20 A peak. Convention not stated",documented by vendor,stored copy,https://www.ti.com/tool/DRV8353RS-EVM,15 A continuous / 20 A peak H-bridge output current,"Bench board, not a robot part. Needs a separate controller board"
+evaluation or module,TI DRV8353RS-EVM,sense,3 low-side shunts,documented by vendor,stored copy,https://www.ti.com/tool/DRV8353RS-EVM,"Three individual, internal low-side current shunt amplifiers","Bench board, not a robot part. Needs a separate controller board"
+evaluation or module,TI DRV8353RS-EVM,rates,unknown,unknown,,,,"Bench board, not a robot part. Needs a separate controller board"
+evaluation or module,TI DRV8353RS-EVM,latency,unknown,unknown,,,,"Bench board, not a robot part. Needs a separate controller board"
+evaluation or module,TI DRV8353RS-EVM,encoders,unknown,unknown,,,,"Bench board, not a robot part. Needs a separate controller board"
+evaluation or module,TI DRV8353RS-EVM,bus,unknown,unknown,,,,"Bench board, not a robot part. Needs a separate controller board"
+evaluation or module,TI DRV8353RS-EVM,firmware,unknown,unknown,,,,"Bench board, not a robot part. Needs a separate controller board"
+evaluation or module,TI DRV8353RS-EVM,hw_disable,"Reachable. ENABLE is on header pin 10, low puts the gate driver to sleep. Not a certified function",documented by vendor,stored copy,https://www.ti.com/lit/pdf/slvub79,Logic low to enter a low-power sleep mode,"Bench board, not a robot part. Needs a separate controller board"
+evaluation or module,TI DRV8353RS-EVM,timeout,unknown,unknown,,,,"Bench board, not a robot part. Needs a separate controller board"
+evaluation or module,TI DRV8353RS-EVM,logging,unknown,unknown,,,,"Bench board, not a robot part. Needs a separate controller board"
+evaluation or module,SimpleFOCMini v1.1 (DRV8313),price1,unknown,unknown,,,,"Owner-made board, about EUR 5 to produce"
+evaluation or module,SimpleFOCMini v1.1 (DRV8313),price_volume,unknown,unknown,,,,"Owner-made board, about EUR 5 to produce"
+evaluation or module,SimpleFOCMini v1.1 (DRV8313),voltage,unknown,unknown,,,,"Owner-made board, about EUR 5 to produce"
+evaluation or module,SimpleFOCMini v1.1 (DRV8313),current,"2.5 A per phase, 8-35 V",documented by vendor,stored copy,https://docs.simplefoc.com/simplefocmini,2.5,"Owner-made board, about EUR 5 to produce"
+evaluation or module,SimpleFOCMini v1.1 (DRV8313),sense,unknown,unknown,,,,"Owner-made board, about EUR 5 to produce"
+evaluation or module,SimpleFOCMini v1.1 (DRV8313),rates,unknown,unknown,,,,"Owner-made board, about EUR 5 to produce"
+evaluation or module,SimpleFOCMini v1.1 (DRV8313),latency,unknown,unknown,,,,"Owner-made board, about EUR 5 to produce"
+evaluation or module,SimpleFOCMini v1.1 (DRV8313),encoders,unknown,unknown,,,,"Owner-made board, about EUR 5 to produce"
+evaluation or module,SimpleFOCMini v1.1 (DRV8313),bus,unknown,unknown,,,,"Owner-made board, about EUR 5 to produce"
+evaluation or module,SimpleFOCMini v1.1 (DRV8313),firmware,"Open, MIT",documented by vendor,stored copy,https://docs.simplefoc.com/simplefocmini,MIT,"Owner-made board, about EUR 5 to produce"
+evaluation or module,SimpleFOCMini v1.1 (DRV8313),hw_disable,Reachable. The ENABLE pin on the header turns off the output stages,documented by vendor,stored copy,https://www.ti.com/lit/ds/symlink/drv8313.pdf,Logic high enables the 1/2-H bridge channel,"Owner-made board, about EUR 5 to produce"
+evaluation or module,SimpleFOCMini v1.1 (DRV8313),timeout,unknown,unknown,,,,"Owner-made board, about EUR 5 to produce"
+evaluation or module,SimpleFOCMini v1.1 (DRV8313),logging,unknown,unknown,,,,"Owner-made board, about EUR 5 to produce"
+evaluation or module,ADI-Trinamic TMC9660-3PH-EVKIT,price1,MYR 875.30,"documented, search index only",index,https://my.element14.com/analog-devices/tmc9660-3ph-evkit/eval-kit-smart-gate-driver-motor/dp/4627561,,"Data sheet not reachable, so DRV_EN behaviour is unverified"
+evaluation or module,ADI-Trinamic TMC9660-3PH-EVKIT,price_volume,unknown,unknown,,,,"Data sheet not reachable, so DRV_EN behaviour is unverified"
+evaluation or module,ADI-Trinamic TMC9660-3PH-EVKIT,voltage,8-70 V,"documented, search index only",index,https://www.analog.com/en/products/tmc9660.html,,"Data sheet not reachable, so DRV_EN behaviour is unverified"
+evaluation or module,ADI-Trinamic TMC9660-3PH-EVKIT,current,"10 A rms, 20 A peak","documented, search index only",index,https://my.element14.com/analog-devices/tmc9660-3ph-evkit/eval-kit-smart-gate-driver-motor/dp/4627561,,"Data sheet not reachable, so DRV_EN behaviour is unverified"
+evaluation or module,ADI-Trinamic TMC9660-3PH-EVKIT,sense,unknown,unknown,,,,"Data sheet not reachable, so DRV_EN behaviour is unverified"
+evaluation or module,ADI-Trinamic TMC9660-3PH-EVKIT,rates,unknown,unknown,,,,"Data sheet not reachable, so DRV_EN behaviour is unverified"
+evaluation or module,ADI-Trinamic TMC9660-3PH-EVKIT,latency,unknown,unknown,,,,"Data sheet not reachable, so DRV_EN behaviour is unverified"
+evaluation or module,ADI-Trinamic TMC9660-3PH-EVKIT,encoders,unknown,unknown,,,,"Data sheet not reachable, so DRV_EN behaviour is unverified"
+evaluation or module,ADI-Trinamic TMC9660-3PH-EVKIT,bus,"SPI, UART","documented, search index only",index,https://my.element14.com/analog-devices/tmc9660-3ph-evkit/eval-kit-smart-gate-driver-motor/dp/4627561,,"Data sheet not reachable, so DRV_EN behaviour is unverified"
+evaluation or module,ADI-Trinamic TMC9660-3PH-EVKIT,firmware,unknown,unknown,,,,"Data sheet not reachable, so DRV_EN behaviour is unverified"
+evaluation or module,ADI-Trinamic TMC9660-3PH-EVKIT,hw_disable,unknown,unknown,,,,"Data sheet not reachable, so DRV_EN behaviour is unverified"
+evaluation or module,ADI-Trinamic TMC9660-3PH-EVKIT,timeout,unknown,unknown,,,,"Data sheet not reachable, so DRV_EN behaviour is unverified"
+evaluation or module,ADI-Trinamic TMC9660-3PH-EVKIT,logging,unknown,unknown,,,,"Data sheet not reachable, so DRV_EN behaviour is unverified"
+actuator,Damiao DM-J4310-2EC,price1,USD 120,documented by vendor,stored copy,https://www.seeedstudio.com/Damiao-4310-Actuator-Motor-p-6823.html,USD$120.00,
+actuator,Damiao DM-J4310-2EC,price_volume,unknown,unknown,,,,
+actuator,Damiao DM-J4310-2EC,voltage,unknown,unknown,,,,
+actuator,Damiao DM-J4310-2EC,current,"2.5 A rated, 7.5 A peak, 24 V, 3 N·m rated and 7 N·m peak. Convention not stated",documented by vendor,stored copy,https://www.seeedstudio.com/Damiao-4310-Actuator-Motor-p-6823.html,7.5A,
+actuator,Damiao DM-J4310-2EC,sense,unknown,unknown,,,,
+actuator,Damiao DM-J4310-2EC,rates,unknown,unknown,,,,
+actuator,Damiao DM-J4310-2EC,latency,unknown,unknown,,,,
+actuator,Damiao DM-J4310-2EC,encoders,"Two, 14-bit, one on the output",documented by vendor,stored copy,https://www.seeedstudio.com/Damiao-4310-Actuator-Motor-p-6823.html,Number of Encoders,
+actuator,Damiao DM-J4310-2EC,bus,CAN 1 Mbit/s,documented by vendor,stored copy,https://www.seeedstudio.com/Damiao-4310-Actuator-Motor-p-6823.html,CAN@1Mbps,
+actuator,Damiao DM-J4310-2EC,firmware,unknown,unknown,,,,
+actuator,Damiao DM-J4310-2EC,hw_disable,unknown,unknown,,,,
+actuator,Damiao DM-J4310-2EC,timeout,"Yes, leaves enable mode",documented by vendor,stored copy,https://www.seeedstudio.com/Damiao-4310-Actuator-Motor-p-6823.html,if no CAN command is received within the set period,
+actuator,Damiao DM-J4310-2EC,logging,unknown,unknown,,,,
+actuator,Damiao DM-J4340P,price1,USD 175,documented by vendor,stored copy,https://www.seeedstudio.com/DM4340P-Actuator-p-6663.html,USD$175.00,
+actuator,Damiao DM-J4340P,price_volume,unknown,unknown,,,,
+actuator,Damiao DM-J4340P,voltage,unknown,unknown,,,,
+actuator,Damiao DM-J4340P,current,"2.5 A rated, 8 A peak, 24 V, 9 N·m rated and 27 N·m peak",documented by vendor,stored copy,https://www.seeedstudio.com/DM4340P-Actuator-p-6663.html,27NM,
+actuator,Damiao DM-J4340P,sense,unknown,unknown,,,,
+actuator,Damiao DM-J4340P,rates,unknown,unknown,,,,
+actuator,Damiao DM-J4340P,latency,unknown,unknown,,,,
+actuator,Damiao DM-J4340P,encoders,"Two, 14-bit",documented by vendor,stored copy,https://www.seeedstudio.com/DM4340P-Actuator-p-6663.html,Number of Encoders,
+actuator,Damiao DM-J4340P,bus,CAN 1 Mbit/s,documented by vendor,stored copy,https://www.seeedstudio.com/DM4340P-Actuator-p-6663.html,CAN@1Mbps,
+actuator,Damiao DM-J4340P,firmware,unknown,unknown,,,,
+actuator,Damiao DM-J4340P,hw_disable,unknown,unknown,,,,
+actuator,Damiao DM-J4340P,timeout,"Yes, leaves enable mode",documented by vendor,stored copy,https://www.seeedstudio.com/DM4340P-Actuator-p-6663.html,if no CAN command is received within the set period,
+actuator,Damiao DM-J4340P,logging,unknown,unknown,,,,
+actuator,RobStride 01,price1,USD 130,documented by vendor,stored copy,https://www.seeedstudio.com/Robostride-01-Actuator-p-6773.html,USD$130.00,One encoder
+actuator,RobStride 01,price_volume,unknown,unknown,,,,One encoder
+actuator,RobStride 01,voltage,unknown,unknown,,,,One encoder
+actuator,RobStride 01,current,unknown,unknown,,,,One encoder
+actuator,RobStride 01,sense,unknown,unknown,,,,One encoder
+actuator,RobStride 01,rates,unknown,unknown,,,,One encoder
+actuator,RobStride 01,latency,unknown,unknown,,,,One encoder
+actuator,RobStride 01,encoders,"One, 14-bit",documented by vendor,stored copy,https://www.seeedstudio.com/Robostride-01-Actuator-p-6773.html,14-bit Absolute Magnetic Encoder x 1,One encoder
+actuator,RobStride 01,bus,unknown,unknown,,,,One encoder
+actuator,RobStride 01,firmware,unknown,unknown,,,,One encoder
+actuator,RobStride 01,hw_disable,unknown,unknown,,,,One encoder
+actuator,RobStride 01,timeout,unknown,unknown,,,,One encoder
+actuator,RobStride 01,logging,unknown,unknown,,,,One encoder
+actuator,RobStride 00,price1,unknown,unknown,,,,Price not captured
+actuator,RobStride 00,price_volume,unknown,unknown,,,,Price not captured
+actuator,RobStride 00,voltage,unknown,unknown,,,,Price not captured
+actuator,RobStride 00,current,"4.7 A crest rated, 15.5 A crest maximum",documented by vendor,stored copy,https://files.seeedstudio.com/products/RobStride/Product%20Literature/RS00/RS00User%20Manual251112.pdf,15.5Apk,Price not captured
+actuator,RobStride 00,sense,unknown,unknown,,,,Price not captured
+actuator,RobStride 00,rates,unknown,unknown,,,,Price not captured
+actuator,RobStride 00,latency,unknown,unknown,,,,Price not captured
+actuator,RobStride 00,encoders,unknown,unknown,,,,Price not captured
+actuator,RobStride 00,bus,unknown,unknown,,,,Price not captured
+actuator,RobStride 00,firmware,unknown,unknown,,,,Price not captured
+actuator,RobStride 00,hw_disable,None. The manual warns that an emergency stop can cause a voltage surge,documented by vendor,stored copy,https://files.seeedstudio.com/products/RobStride/Product%20Literature/RS00/RS00User%20Manual251112.pdf,Risk of Voltage Surge,Price not captured
+actuator,RobStride 00,timeout,CAN_TIMEOUT. 0 disables it,documented by vendor,stored copy,https://files.seeedstudio.com/products/RobStride/Product%20Literature/RS00/RS00User%20Manual251112.pdf,"When the value of CAN_TIMEOUT is 0, this function is disabled",Price not captured
+actuator,RobStride 00,logging,unknown,unknown,,,,Price not captured
+actuator,CubeMars AK series,price1,USD 99.9 to 989.9 across the series,documented by vendor,stored copy,https://www.cubemars.com/categorys/ak-series-robotic-actuator,$889.9 ~ $989.9,"Series page claims dual encoders, but the AK60-6 V1.1 page lists one. Check each model"
+actuator,CubeMars AK series,price_volume,unknown,unknown,,,,"Series page claims dual encoders, but the AK60-6 V1.1 page lists one. Check each model"
+actuator,CubeMars AK series,voltage,unknown,unknown,,,,"Series page claims dual encoders, but the AK60-6 V1.1 page lists one. Check each model"
+actuator,CubeMars AK series,current,unknown,unknown,,,,"Series page claims dual encoders, but the AK60-6 V1.1 page lists one. Check each model"
+actuator,CubeMars AK series,sense,unknown,unknown,,,,"Series page claims dual encoders, but the AK60-6 V1.1 page lists one. Check each model"
+actuator,CubeMars AK series,rates,unknown,unknown,,,,"Series page claims dual encoders, but the AK60-6 V1.1 page lists one. Check each model"
+actuator,CubeMars AK series,latency,unknown,unknown,,,,"Series page claims dual encoders, but the AK60-6 V1.1 page lists one. Check each model"
+actuator,CubeMars AK series,encoders,AK60-6 V1.1: one,documented by vendor,stored copy,https://www.cubemars.com/goods-1142-AK60-6+V11.html,Number of encoder,"Series page claims dual encoders, but the AK60-6 V1.1 page lists one. Check each model"
+actuator,CubeMars AK series,bus,unknown,unknown,,,,"Series page claims dual encoders, but the AK60-6 V1.1 page lists one. Check each model"
+actuator,CubeMars AK series,firmware,unknown,unknown,,,,"Series page claims dual encoders, but the AK60-6 V1.1 page lists one. Check each model"
+actuator,CubeMars AK series,hw_disable,unknown,unknown,,,,"Series page claims dual encoders, but the AK60-6 V1.1 page lists one. Check each model"
+actuator,CubeMars AK series,timeout,unknown,unknown,,,,"Series page claims dual encoders, but the AK60-6 V1.1 page lists one. Check each model"
+actuator,CubeMars AK series,logging,unknown,unknown,,,,"Series page claims dual encoders, but the AK60-6 V1.1 page lists one. Check each model"
+actuator,MyActuator RMD-X V4,price1,USD 512.99 to 741.84,"documented, search index only",index,https://openelab.io/products/myactuator-x4-10-l-actuator,,"Reseller prices. The upper price is from RobotShop, the link is OpenELab"
+actuator,MyActuator RMD-X V4,price_volume,unknown,unknown,,,,"Reseller prices. The upper price is from RobotShop, the link is OpenELab"
+actuator,MyActuator RMD-X V4,voltage,unknown,unknown,,,,"Reseller prices. The upper price is from RobotShop, the link is OpenELab"
+actuator,MyActuator RMD-X V4,current,unknown,unknown,,,,"Reseller prices. The upper price is from RobotShop, the link is OpenELab"
+actuator,MyActuator RMD-X V4,sense,unknown,unknown,,,,"Reseller prices. The upper price is from RobotShop, the link is OpenELab"
+actuator,MyActuator RMD-X V4,rates,unknown,unknown,,,,"Reseller prices. The upper price is from RobotShop, the link is OpenELab"
+actuator,MyActuator RMD-X V4,latency,unknown,unknown,,,,"Reseller prices. The upper price is from RobotShop, the link is OpenELab"
+actuator,MyActuator RMD-X V4,encoders,Two absolute,"documented, search index only",index,https://openelab.io/products/myactuator-x4-10-l-actuator,,"Reseller prices. The upper price is from RobotShop, the link is OpenELab"
+actuator,MyActuator RMD-X V4,bus,CAN and EtherCAT,"documented, search index only",index,https://openelab.io/products/myactuator-x4-10-l-actuator,,"Reseller prices. The upper price is from RobotShop, the link is OpenELab"
+actuator,MyActuator RMD-X V4,firmware,unknown,unknown,,,,"Reseller prices. The upper price is from RobotShop, the link is OpenELab"
+actuator,MyActuator RMD-X V4,hw_disable,unknown,unknown,,,,"Reseller prices. The upper price is from RobotShop, the link is OpenELab"
+actuator,MyActuator RMD-X V4,timeout,unknown,unknown,,,,"Reseller prices. The upper price is from RobotShop, the link is OpenELab"
+actuator,MyActuator RMD-X V4,logging,unknown,unknown,,,,"Reseller prices. The upper price is from RobotShop, the link is OpenELab"
+actuator,Encos EC-A4310-P2-36,price1,USD 699,"documented, search index only",index,https://aifitlab.com/products/encos-ec-a4310-p2-36-motor,,Reseller price
+actuator,Encos EC-A4310-P2-36,price_volume,unknown,unknown,,,,Reseller price
+actuator,Encos EC-A4310-P2-36,voltage,unknown,unknown,,,,Reseller price
+actuator,Encos EC-A4310-P2-36,current,unknown,unknown,,,,Reseller price
+actuator,Encos EC-A4310-P2-36,sense,unknown,unknown,,,,Reseller price
+actuator,Encos EC-A4310-P2-36,rates,unknown,unknown,,,,Reseller price
+actuator,Encos EC-A4310-P2-36,latency,unknown,unknown,,,,Reseller price
+actuator,Encos EC-A4310-P2-36,encoders,Two,"documented, search index only",index,https://aifitlab.com/products/encos-ec-a4310-p2-36-motor,,Reseller price
+actuator,Encos EC-A4310-P2-36,bus,"CAN, CAN FD","documented, search index only",index,https://aifitlab.com/products/encos-ec-a4310-p2-36-motor,,Reseller price
+actuator,Encos EC-A4310-P2-36,firmware,unknown,unknown,,,,Reseller price
+actuator,Encos EC-A4310-P2-36,hw_disable,unknown,unknown,,,,Reseller price
+actuator,Encos EC-A4310-P2-36,timeout,unknown,unknown,,,,Reseller price
+actuator,Encos EC-A4310-P2-36,logging,unknown,unknown,,,,Reseller price
+actuator,Unitree GO-M8010-6,price1,USD 369,"documented, search index only",index,https://shop.unitree.com/products/go1-motor,,
+actuator,Unitree GO-M8010-6,price_volume,unknown,unknown,,,,
+actuator,Unitree GO-M8010-6,voltage,unknown,unknown,,,,
+actuator,Unitree GO-M8010-6,current,unknown,unknown,,,,
+actuator,Unitree GO-M8010-6,sense,unknown,unknown,,,,
+actuator,Unitree GO-M8010-6,rates,unknown,unknown,,,,
+actuator,Unitree GO-M8010-6,latency,unknown,unknown,,,,
+actuator,Unitree GO-M8010-6,encoders,Rotor only,documented by vendor,page,https://wiki.aifitlab.com/unitree-motor-docs/unitree-go-m8010-6-motor-user-manual,,
+actuator,Unitree GO-M8010-6,bus,"RS-485, 4 Mbit/s",documented by vendor,page,https://wiki.aifitlab.com/unitree-motor-docs/unitree-go-m8010-6-motor-user-manual,,
+actuator,Unitree GO-M8010-6,firmware,unknown,unknown,,,,
+actuator,Unitree GO-M8010-6,hw_disable,None mentioned,documented by vendor,page,https://wiki.aifitlab.com/unitree-motor-docs/unitree-go-m8010-6-motor-user-manual,,
+actuator,Unitree GO-M8010-6,timeout,unknown,unknown,,,,
+actuator,Unitree GO-M8010-6,logging,unknown,unknown,,,,
+actuator,Dynamixel XM430-W350,price1,unknown,unknown,,,,Price not captured
+actuator,Dynamixel XM430-W350,price_volume,unknown,unknown,,,,Price not captured
+actuator,Dynamixel XM430-W350,voltage,unknown,unknown,,,,Price not captured
+actuator,Dynamixel XM430-W350,current,unknown,unknown,,,,Price not captured
+actuator,Dynamixel XM430-W350,sense,2.69 mA per unit,documented by vendor,stored copy,https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/,about 2.69[mA],Price not captured
+actuator,Dynamixel XM430-W350,rates,unknown,unknown,,,,Price not captured
+actuator,Dynamixel XM430-W350,latency,unknown,unknown,,,,Price not captured
+actuator,Dynamixel XM430-W350,encoders,4096 per turn,documented by vendor,stored copy,https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/,4096 [pulse/rev],Price not captured
+actuator,Dynamixel XM430-W350,bus,"TTL or RS-485, to 4.5 Mbit/s",documented by vendor,stored copy,https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/,4.5 [Mbps],Price not captured
+actuator,Dynamixel XM430-W350,firmware,unknown,unknown,,,,Price not captured
+actuator,Dynamixel XM430-W350,hw_disable,unknown,unknown,,,,Price not captured
+actuator,Dynamixel XM430-W350,timeout,"Bus Watchdog, 20 ms steps",documented by vendor,stored copy,https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/,Unit: 20 [msec],Price not captured
+actuator,Dynamixel XM430-W350,logging,unknown,unknown,,,,Price not captured
+actuator,Feetech / Waveshare ST3215,price1,USD 16.99 to 21.99,"documented, search index only",index,https://waveshare.com/st3215-servo.htm,,
+actuator,Feetech / Waveshare ST3215,price_volume,unknown,unknown,,,,
+actuator,Feetech / Waveshare ST3215,voltage,unknown,unknown,,,,
+actuator,Feetech / Waveshare ST3215,current,"2.7 A locked rotor, 6-12.6 V",documented by vendor,stored copy,https://www.waveshare.com/wiki/ST3215_Servo,Locked-rotor Current: 2.7 A,
+actuator,Feetech / Waveshare ST3215,sense,unknown,unknown,,,,
+actuator,Feetech / Waveshare ST3215,rates,unknown,unknown,,,,
+actuator,Feetech / Waveshare ST3215,latency,unknown,unknown,,,,
+actuator,Feetech / Waveshare ST3215,encoders,4096 per turn,documented by vendor,stored copy,https://www.waveshare.com/wiki/ST3215_Servo,360°/4096,
+actuator,Feetech / Waveshare ST3215,bus,unknown,unknown,,,,
+actuator,Feetech / Waveshare ST3215,firmware,unknown,unknown,,,,
+actuator,Feetech / Waveshare ST3215,hw_disable,unknown,unknown,,,,
+actuator,Feetech / Waveshare ST3215,timeout,unknown,unknown,,,,
+actuator,Feetech / Waveshare ST3215,logging,unknown,unknown,,,,
+companion,Teensy 4.1,price1,USD 31.50,documented by vendor,stored copy,https://www.sparkfun.com/teensy-4-1.html,$31.50,
+companion,Teensy 4.1,price_volume,"USD 28.49 (25+), 26.49 (100+)",documented by vendor,stored copy,https://www.sparkfun.com/teensy-4-1.html,$26.49,
+companion,Teensy 4.1,voltage,unknown,unknown,,,,
+companion,Teensy 4.1,current,unknown,unknown,,,,
+companion,Teensy 4.1,sense,"18 analog inputs, up to 12 bits",documented by vendor,stored copy,https://www.pjrc.com/store/teensy41.html,18 analog input pins,
+companion,Teensy 4.1,rates,600 MHz processor,documented by vendor,stored copy,https://www.pjrc.com/store/teensy41.html,ARM Cortex-M7 at 600 MHz,
+companion,Teensy 4.1,latency,unknown,unknown,,,,
+companion,Teensy 4.1,encoders,unknown,unknown,,,,
+companion,Teensy 4.1,bus,"3 CAN, one with CAN FD. 100 Mbit Ethernet, no EtherCAT device hardware found",documented by vendor,stored copy,https://www.pjrc.com/store/teensy41.html,3 CAN Bus (1 with CAN FD),
+companion,Teensy 4.1,firmware,unknown,unknown,,,,
+companion,Teensy 4.1,hw_disable,unknown,unknown,,,,
+companion,Teensy 4.1,timeout,unknown,unknown,,,,
+companion,Teensy 4.1,logging,unknown,unknown,,,,
+companion,ST NUCLEO-G474RE / NUCLEO-H723ZG,price1,USD 15.56 / USD 29.57,"documented, search index only",index,https://estore.st.com/en/nucleo-g474re-cpn.html,,CAN FD and ADC details not read by us
+companion,ST NUCLEO-G474RE / NUCLEO-H723ZG,price_volume,unknown,unknown,,,,CAN FD and ADC details not read by us
+companion,ST NUCLEO-G474RE / NUCLEO-H723ZG,voltage,unknown,unknown,,,,CAN FD and ADC details not read by us
+companion,ST NUCLEO-G474RE / NUCLEO-H723ZG,current,unknown,unknown,,,,CAN FD and ADC details not read by us
+companion,ST NUCLEO-G474RE / NUCLEO-H723ZG,sense,unknown,unknown,,,,CAN FD and ADC details not read by us
+companion,ST NUCLEO-G474RE / NUCLEO-H723ZG,rates,unknown,unknown,,,,CAN FD and ADC details not read by us
+companion,ST NUCLEO-G474RE / NUCLEO-H723ZG,latency,unknown,unknown,,,,CAN FD and ADC details not read by us
+companion,ST NUCLEO-G474RE / NUCLEO-H723ZG,encoders,unknown,unknown,,,,CAN FD and ADC details not read by us
+companion,ST NUCLEO-G474RE / NUCLEO-H723ZG,bus,unknown,unknown,,,,CAN FD and ADC details not read by us
+companion,ST NUCLEO-G474RE / NUCLEO-H723ZG,firmware,unknown,unknown,,,,CAN FD and ADC details not read by us
+companion,ST NUCLEO-G474RE / NUCLEO-H723ZG,hw_disable,unknown,unknown,,,,CAN FD and ADC details not read by us
+companion,ST NUCLEO-G474RE / NUCLEO-H723ZG,timeout,unknown,unknown,,,,CAN FD and ADC details not read by us
+companion,ST NUCLEO-G474RE / NUCLEO-H723ZG,logging,unknown,unknown,,,,CAN FD and ADC details not read by us
+companion,Sipeed Tang Nano 20K,price1,unknown,unknown,,,,Price not captured from the maker
+companion,Sipeed Tang Nano 20K,price_volume,unknown,unknown,,,,Price not captured from the maker
+companion,Sipeed Tang Nano 20K,voltage,unknown,unknown,,,,Price not captured from the maker
+companion,Sipeed Tang Nano 20K,current,unknown,unknown,,,,Price not captured from the maker
+companion,Sipeed Tang Nano 20K,sense,unknown,unknown,,,,Price not captured from the maker
+companion,Sipeed Tang Nano 20K,rates,"20,736 logic cells",documented by vendor,stored copy,https://wiki.sipeed.com/hardware/en/tang/tang-nano-20k/nano-20k.html,20736 LUT4 logic cells,Price not captured from the maker
+companion,Sipeed Tang Nano 20K,latency,unknown,unknown,,,,Price not captured from the maker
+companion,Sipeed Tang Nano 20K,encoders,unknown,unknown,,,,Price not captured from the maker
+companion,Sipeed Tang Nano 20K,bus,No CAN interface found on the page,not found in source,stored copy,https://wiki.sipeed.com/hardware/en/tang/tang-nano-20k/nano-20k.html,ABSENT:\bCAN\b,Price not captured from the maker
+companion,Sipeed Tang Nano 20K,firmware,unknown,unknown,,,,Price not captured from the maker
+companion,Sipeed Tang Nano 20K,hw_disable,unknown,unknown,,,,Price not captured from the maker
+companion,Sipeed Tang Nano 20K,timeout,unknown,unknown,,,,Price not captured from the maker
+companion,Sipeed Tang Nano 20K,logging,unknown,unknown,,,,Price not captured from the maker
+companion,Sipeed Tang Primer 25K,price1,unknown,unknown,,,,Price not captured from the maker
+companion,Sipeed Tang Primer 25K,price_volume,unknown,unknown,,,,Price not captured from the maker
+companion,Sipeed Tang Primer 25K,voltage,unknown,unknown,,,,Price not captured from the maker
+companion,Sipeed Tang Primer 25K,current,unknown,unknown,,,,Price not captured from the maker
+companion,Sipeed Tang Primer 25K,sense,unknown,unknown,,,,Price not captured from the maker
+companion,Sipeed Tang Primer 25K,rates,"23,040 logic cells",documented by vendor,stored copy,https://wiki.sipeed.com/hardware/en/tang/tang-primer-25k/primer-25k.html,23040,Price not captured from the maker
+companion,Sipeed Tang Primer 25K,latency,unknown,unknown,,,,Price not captured from the maker
+companion,Sipeed Tang Primer 25K,encoders,unknown,unknown,,,,Price not captured from the maker
+companion,Sipeed Tang Primer 25K,bus,unknown,unknown,,,,Price not captured from the maker
+companion,Sipeed Tang Primer 25K,firmware,unknown,unknown,,,,Price not captured from the maker
+companion,Sipeed Tang Primer 25K,hw_disable,unknown,unknown,,,,Price not captured from the maker
+companion,Sipeed Tang Primer 25K,timeout,unknown,unknown,,,,Price not captured from the maker
+companion,Sipeed Tang Primer 25K,logging,unknown,unknown,,,,Price not captured from the maker
+companion,ULX3S 85F (Lattice ECP5),price1,USD 235,"documented, search index only",index,https://crowdsupply.com/radiona/ulx3s,,
+companion,ULX3S 85F (Lattice ECP5),price_volume,unknown,unknown,,,,
+companion,ULX3S 85F (Lattice ECP5),voltage,unknown,unknown,,,,
+companion,ULX3S 85F (Lattice ECP5),current,unknown,unknown,,,,
+companion,ULX3S 85F (Lattice ECP5),sense,unknown,unknown,,,,
+companion,ULX3S 85F (Lattice ECP5),rates,unknown,unknown,,,,
+companion,ULX3S 85F (Lattice ECP5),latency,unknown,unknown,,,,
+companion,ULX3S 85F (Lattice ECP5),encoders,unknown,unknown,,,,
+companion,ULX3S 85F (Lattice ECP5),bus,unknown,unknown,,,,
+companion,ULX3S 85F (Lattice ECP5),firmware,Open hardware,"documented, search index only",index,https://crowdsupply.com/radiona/ulx3s,,
+companion,ULX3S 85F (Lattice ECP5),hw_disable,unknown,unknown,,,,
+companion,ULX3S 85F (Lattice ECP5),timeout,unknown,unknown,,,,
+companion,ULX3S 85F (Lattice ECP5),logging,unknown,unknown,,,,
+companion,Espressif ESP32-P4 (chip),price1,unknown,unknown,,,,TWAI is Espressif's CAN peripheral
+companion,Espressif ESP32-P4 (chip),price_volume,unknown,unknown,,,,TWAI is Espressif's CAN peripheral
+companion,Espressif ESP32-P4 (chip),voltage,unknown,unknown,,,,TWAI is Espressif's CAN peripheral
+companion,Espressif ESP32-P4 (chip),current,unknown,unknown,,,,TWAI is Espressif's CAN peripheral
+companion,Espressif ESP32-P4 (chip),sense,unknown,unknown,,,,TWAI is Espressif's CAN peripheral
+companion,Espressif ESP32-P4 (chip),rates,Two cores to 400 MHz,documented by vendor,stored copy,https://www.espressif.com/en/products/socs/esp32-p4,400 MHz,TWAI is Espressif's CAN peripheral
+companion,Espressif ESP32-P4 (chip),latency,unknown,unknown,,,,TWAI is Espressif's CAN peripheral
+companion,Espressif ESP32-P4 (chip),encoders,unknown,unknown,,,,TWAI is Espressif's CAN peripheral
+companion,Espressif ESP32-P4 (chip),bus,"TWAI, Ethernet",documented by vendor,stored copy,https://www.espressif.com/en/products/socs/esp32-p4,TWAI,TWAI is Espressif's CAN peripheral
+companion,Espressif ESP32-P4 (chip),firmware,unknown,unknown,,,,TWAI is Espressif's CAN peripheral
+companion,Espressif ESP32-P4 (chip),hw_disable,unknown,unknown,,,,TWAI is Espressif's CAN peripheral
+companion,Espressif ESP32-P4 (chip),timeout,unknown,unknown,,,,TWAI is Espressif's CAN peripheral
+companion,Espressif ESP32-P4 (chip),logging,unknown,unknown,,,,TWAI is Espressif's CAN peripheral
+sensing,Adafruit NAU7802 board,price1,USD 5.95,documented by vendor,stored copy,https://www.adafruit.com/product/4538,"itemprop=""price"" content=""5.95",Data sheet not reachable
+sensing,Adafruit NAU7802 board,price_volume,unknown,unknown,,,,Data sheet not reachable
+sensing,Adafruit NAU7802 board,voltage,unknown,unknown,,,,Data sheet not reachable
+sensing,Adafruit NAU7802 board,current,unknown,unknown,,,,Data sheet not reachable
+sensing,Adafruit NAU7802 board,sense,"24-bit, I2C",documented by vendor,stored copy,https://www.adafruit.com/product/4538,24-Bit ADC,Data sheet not reachable
+sensing,Adafruit NAU7802 board,rates,unknown,unknown,,,,Data sheet not reachable
+sensing,Adafruit NAU7802 board,latency,unknown,unknown,,,,Data sheet not reachable
+sensing,Adafruit NAU7802 board,encoders,unknown,unknown,,,,Data sheet not reachable
+sensing,Adafruit NAU7802 board,bus,unknown,unknown,,,,Data sheet not reachable
+sensing,Adafruit NAU7802 board,firmware,unknown,unknown,,,,Data sheet not reachable
+sensing,Adafruit NAU7802 board,hw_disable,unknown,unknown,,,,Data sheet not reachable
+sensing,Adafruit NAU7802 board,timeout,unknown,unknown,,,,Data sheet not reachable
+sensing,Adafruit NAU7802 board,logging,unknown,unknown,,,,Data sheet not reachable
+sensing,Adafruit HX711 board,price1,USD 9.95,documented by vendor,stored copy,https://www.adafruit.com/product/5974,"itemprop=""price"" content=""9.95",Out of stock on the access date
+sensing,Adafruit HX711 board,price_volume,unknown,unknown,,,,Out of stock on the access date
+sensing,Adafruit HX711 board,voltage,unknown,unknown,,,,Out of stock on the access date
+sensing,Adafruit HX711 board,current,unknown,unknown,,,,Out of stock on the access date
+sensing,Adafruit HX711 board,sense,unknown,unknown,,,,Out of stock on the access date
+sensing,Adafruit HX711 board,rates,"10 or 80 samples/s, too slow for local force control",documented by vendor,stored copy,https://www.adafruit.com/product/5974,Selectable 10SPS or 80SPS output data rate,Out of stock on the access date
+sensing,Adafruit HX711 board,latency,unknown,unknown,,,,Out of stock on the access date
+sensing,Adafruit HX711 board,encoders,unknown,unknown,,,,Out of stock on the access date
+sensing,Adafruit HX711 board,bus,unknown,unknown,,,,Out of stock on the access date
+sensing,Adafruit HX711 board,firmware,unknown,unknown,,,,Out of stock on the access date
+sensing,Adafruit HX711 board,hw_disable,unknown,unknown,,,,Out of stock on the access date
+sensing,Adafruit HX711 board,timeout,unknown,unknown,,,,Out of stock on the access date
+sensing,Adafruit HX711 board,logging,unknown,unknown,,,,Out of stock on the access date
+sensing,TI ADS1220 (chip),price1,unknown,unknown,,,,"Shorted-input noise, 0.75 s average, single device"
+sensing,TI ADS1220 (chip),price_volume,unknown,unknown,,,,"Shorted-input noise, 0.75 s average, single device"
+sensing,TI ADS1220 (chip),voltage,unknown,unknown,,,,"Shorted-input noise, 0.75 s average, single device"
+sensing,TI ADS1220 (chip),current,unknown,unknown,,,,"Shorted-input noise, 0.75 s average, single device"
+sensing,TI ADS1220 (chip),sense,0.70 uV rms at 1000 samples/s and gain 128,documented by vendor,stored copy,https://www.ti.com/lit/ds/symlink/ads1220.pdf,0.70 (4.01),"Shorted-input noise, 0.75 s average, single device"
+sensing,TI ADS1220 (chip),rates,Up to 2000 samples/s,documented by vendor,stored copy,https://www.ti.com/lit/ds/symlink/ads1220.pdf,Programmable data rates: Up to 2kSPS,"Shorted-input noise, 0.75 s average, single device"
+sensing,TI ADS1220 (chip),latency,unknown,unknown,,,,"Shorted-input noise, 0.75 s average, single device"
+sensing,TI ADS1220 (chip),encoders,unknown,unknown,,,,"Shorted-input noise, 0.75 s average, single device"
+sensing,TI ADS1220 (chip),bus,unknown,unknown,,,,"Shorted-input noise, 0.75 s average, single device"
+sensing,TI ADS1220 (chip),firmware,unknown,unknown,,,,"Shorted-input noise, 0.75 s average, single device"
+sensing,TI ADS1220 (chip),hw_disable,unknown,unknown,,,,"Shorted-input noise, 0.75 s average, single device"
+sensing,TI ADS1220 (chip),timeout,unknown,unknown,,,,"Shorted-input noise, 0.75 s average, single device"
+sensing,TI ADS1220 (chip),logging,unknown,unknown,,,,"Shorted-input noise, 0.75 s average, single device"
+sensing,TI ADS131M04 (EVM),price1,USD 328.11 for the EVM,"documented, search index only",index,https://www.digikey.com/en/products/detail/texas-instruments/ADS131M04EVM/10273255,,
+sensing,TI ADS131M04 (EVM),price_volume,unknown,unknown,,,,
+sensing,TI ADS131M04 (EVM),voltage,unknown,unknown,,,,
+sensing,TI ADS131M04 (EVM),current,unknown,unknown,,,,
+sensing,TI ADS131M04 (EVM),sense,"5.35 uV rms at gain 1, 4k samples/s",documented by vendor,stored copy,https://www.ti.com/lit/ds/symlink/ads131m04.pdf,5.35,
+sensing,TI ADS131M04 (EVM),rates,"Four channels sampled together, to 64k samples/s",documented by vendor,stored copy,https://www.ti.com/lit/ds/symlink/ads131m04.pdf,Programmable data rate up to 64 kSPS,
+sensing,TI ADS131M04 (EVM),latency,unknown,unknown,,,,
+sensing,TI ADS131M04 (EVM),encoders,unknown,unknown,,,,
+sensing,TI ADS131M04 (EVM),bus,unknown,unknown,,,,
+sensing,TI ADS131M04 (EVM),firmware,unknown,unknown,,,,
+sensing,TI ADS131M04 (EVM),hw_disable,unknown,unknown,,,,
+sensing,TI ADS131M04 (EVM),timeout,unknown,unknown,,,,
+sensing,TI ADS131M04 (EVM),logging,unknown,unknown,,,,
+sensing,TI AMC1306 isolated modulator (EVM),price1,USD 59.99 for the EVM,"documented, search index only",index,https://www.digikey.com/en/products/detail/texas-instruments/AMC1306EVM/7219052,,Needs a digital filter in an FPGA or processor
+sensing,TI AMC1306 isolated modulator (EVM),price_volume,unknown,unknown,,,,Needs a digital filter in an FPGA or processor
+sensing,TI AMC1306 isolated modulator (EVM),voltage,unknown,unknown,,,,Needs a digital filter in an FPGA or processor
+sensing,TI AMC1306 isolated modulator (EVM),current,unknown,unknown,,,,Needs a digital filter in an FPGA or processor
+sensing,TI AMC1306 isolated modulator (EVM),sense,+/-50 mV or +/-250 mV. Offset 50 or 100 uV maximum,documented by vendor,stored copy,https://www.ti.com/lit/ds/symlink/amc1306m25.pdf,Offset error: ±50µV or ±100µV (max),Needs a digital filter in an FPGA or processor
+sensing,TI AMC1306 isolated modulator (EVM),rates,Clock 5-21 MHz,documented by vendor,stored copy,https://www.ti.com/lit/ds/symlink/amc1306m25.pdf,5MHz to 21MHz,Needs a digital filter in an FPGA or processor
+sensing,TI AMC1306 isolated modulator (EVM),latency,unknown,unknown,,,,Needs a digital filter in an FPGA or processor
+sensing,TI AMC1306 isolated modulator (EVM),encoders,unknown,unknown,,,,Needs a digital filter in an FPGA or processor
+sensing,TI AMC1306 isolated modulator (EVM),bus,unknown,unknown,,,,Needs a digital filter in an FPGA or processor
+sensing,TI AMC1306 isolated modulator (EVM),firmware,unknown,unknown,,,,Needs a digital filter in an FPGA or processor
+sensing,TI AMC1306 isolated modulator (EVM),hw_disable,unknown,unknown,,,,Needs a digital filter in an FPGA or processor
+sensing,TI AMC1306 isolated modulator (EVM),timeout,unknown,unknown,,,,Needs a digital filter in an FPGA or processor
+sensing,TI AMC1306 isolated modulator (EVM),logging,unknown,unknown,,,,Needs a digital filter in an FPGA or processor
+sensing,TI INA240 in-line phase amplifier (EVM),price1,USD 34.38 for the EVM,"documented, search index only",index,https://www.digikey.com/en/products/detail/texas-instruments/INA240EVM/6562006,,
+sensing,TI INA240 in-line phase amplifier (EVM),price_volume,unknown,unknown,,,,
+sensing,TI INA240 in-line phase amplifier (EVM),voltage,-4 to 80 V common mode,documented by vendor,stored copy,https://www.ti.com/lit/ds/symlink/ina240.pdf,–4 V to 80 V,
+sensing,TI INA240 in-line phase amplifier (EVM),current,unknown,unknown,,,,
+sensing,TI INA240 in-line phase amplifier (EVM),sense,Offset 25 uV and gain 0.20 % maximum,documented by vendor,stored copy,https://www.ti.com/lit/ds/symlink/ina240.pdf,Gain Error: 0.20% (Maximum),
+sensing,TI INA240 in-line phase amplifier (EVM),rates,"400 kHz bandwidth, 9.6 us settling",documented by vendor,stored copy,https://www.ti.com/lit/ds/symlink/ina240.pdf,"All gains, –3-dB bandwidth",
+sensing,TI INA240 in-line phase amplifier (EVM),latency,unknown,unknown,,,,
+sensing,TI INA240 in-line phase amplifier (EVM),encoders,unknown,unknown,,,,
+sensing,TI INA240 in-line phase amplifier (EVM),bus,unknown,unknown,,,,
+sensing,TI INA240 in-line phase amplifier (EVM),firmware,unknown,unknown,,,,
+sensing,TI INA240 in-line phase amplifier (EVM),hw_disable,unknown,unknown,,,,
+sensing,TI INA240 in-line phase amplifier (EVM),timeout,unknown,unknown,,,,
+sensing,TI INA240 in-line phase amplifier (EVM),logging,unknown,unknown,,,,
+sensing,Pololu current sensor carriers,price1,USD 4.15 to 14.95,documented by vendor,stored copy,https://www.pololu.com/category/118/current-sensors,$14.95,Hall and TMR types. Accuracy depends on type
+sensing,Pololu current sensor carriers,price_volume,unknown,unknown,,,,Hall and TMR types. Accuracy depends on type
+sensing,Pololu current sensor carriers,voltage,unknown,unknown,,,,Hall and TMR types. Accuracy depends on type
+sensing,Pololu current sensor carriers,current,unknown,unknown,,,,Hall and TMR types. Accuracy depends on type
+sensing,Pololu current sensor carriers,sense,+/-20 A to over +/-65 A ranges,documented by vendor,stored copy,https://www.pololu.com/category/118/current-sensors,±20 A / 66 mV/A,Hall and TMR types. Accuracy depends on type
+sensing,Pololu current sensor carriers,rates,30 kHz to 10 MHz bandwidth by type,documented by vendor,stored copy,https://www.pololu.com/category/118/current-sensors,10 MHz,Hall and TMR types. Accuracy depends on type
+sensing,Pololu current sensor carriers,latency,unknown,unknown,,,,Hall and TMR types. Accuracy depends on type
+sensing,Pololu current sensor carriers,encoders,unknown,unknown,,,,Hall and TMR types. Accuracy depends on type
+sensing,Pololu current sensor carriers,bus,unknown,unknown,,,,Hall and TMR types. Accuracy depends on type
+sensing,Pololu current sensor carriers,firmware,unknown,unknown,,,,Hall and TMR types. Accuracy depends on type
+sensing,Pololu current sensor carriers,hw_disable,unknown,unknown,,,,Hall and TMR types. Accuracy depends on type
+sensing,Pololu current sensor carriers,timeout,unknown,unknown,,,,Hall and TMR types. Accuracy depends on type
+sensing,Pololu current sensor carriers,logging,unknown,unknown,,,,Hall and TMR types. Accuracy depends on type
+sensing,OMEGA TQM202 reaction torque sensor,price1,USD 1262.77 (1-9),"documented, search index only",index,https://omega.com/en-us/p/TQM202,,"28 N·m. TQM201, 5.6 N·m, USD 1,274.61"
+sensing,OMEGA TQM202 reaction torque sensor,price_volume,unknown,unknown,,,,"28 N·m. TQM201, 5.6 N·m, USD 1,274.61"
+sensing,OMEGA TQM202 reaction torque sensor,voltage,unknown,unknown,,,,"28 N·m. TQM201, 5.6 N·m, USD 1,274.61"
+sensing,OMEGA TQM202 reaction torque sensor,current,unknown,unknown,,,,"28 N·m. TQM201, 5.6 N·m, USD 1,274.61"
+sensing,OMEGA TQM202 reaction torque sensor,sense,unknown,unknown,,,,"28 N·m. TQM201, 5.6 N·m, USD 1,274.61"
+sensing,OMEGA TQM202 reaction torque sensor,rates,unknown,unknown,,,,"28 N·m. TQM201, 5.6 N·m, USD 1,274.61"
+sensing,OMEGA TQM202 reaction torque sensor,latency,unknown,unknown,,,,"28 N·m. TQM201, 5.6 N·m, USD 1,274.61"
+sensing,OMEGA TQM202 reaction torque sensor,encoders,unknown,unknown,,,,"28 N·m. TQM201, 5.6 N·m, USD 1,274.61"
+sensing,OMEGA TQM202 reaction torque sensor,bus,unknown,unknown,,,,"28 N·m. TQM201, 5.6 N·m, USD 1,274.61"
+sensing,OMEGA TQM202 reaction torque sensor,firmware,unknown,unknown,,,,"28 N·m. TQM201, 5.6 N·m, USD 1,274.61"
+sensing,OMEGA TQM202 reaction torque sensor,hw_disable,unknown,unknown,,,,"28 N·m. TQM201, 5.6 N·m, USD 1,274.61"
+sensing,OMEGA TQM202 reaction torque sensor,timeout,unknown,unknown,,,,"28 N·m. TQM201, 5.6 N·m, USD 1,274.61"
+sensing,OMEGA TQM202 reaction torque sensor,logging,unknown,unknown,,,,"28 N·m. TQM201, 5.6 N·m, USD 1,274.61"
+sensing,RLS AksIM-2 ring encoder,price1,unknown,unknown,,,,Price needs the configurator
+sensing,RLS AksIM-2 ring encoder,price_volume,unknown,unknown,,,,Price needs the configurator
+sensing,RLS AksIM-2 ring encoder,voltage,unknown,unknown,,,,Price needs the configurator
+sensing,RLS AksIM-2 ring encoder,current,unknown,unknown,,,,Price needs the configurator
+sensing,RLS AksIM-2 ring encoder,sense,unknown,unknown,,,,Price needs the configurator
+sensing,RLS AksIM-2 ring encoder,rates,unknown,unknown,,,,Price needs the configurator
+sensing,RLS AksIM-2 ring encoder,latency,unknown,unknown,,,,Price needs the configurator
+sensing,RLS AksIM-2 ring encoder,encoders,"Off-axis absolute, up to 20 bits","documented, search index only",index,https://www.rls.si/eng/aksim-2-off-axis-rotary-absolute-encoder,,Price needs the configurator
+sensing,RLS AksIM-2 ring encoder,bus,unknown,unknown,,,,Price needs the configurator
+sensing,RLS AksIM-2 ring encoder,firmware,unknown,unknown,,,,Price needs the configurator
+sensing,RLS AksIM-2 ring encoder,hw_disable,unknown,unknown,,,,Price needs the configurator
+sensing,RLS AksIM-2 ring encoder,timeout,unknown,unknown,,,,Price needs the configurator
+sensing,RLS AksIM-2 ring encoder,logging,unknown,unknown,,,,Price needs the configurator
+power and safety,TI TPS48111Q1EVM (electronic high-side switch),price1,USD 183.75,documented by vendor,stored copy,https://www.ti.com/tool/TPS48111Q1EVM,"data-price=""183.75""",Cuts the supply only. Not a certified safety function
+power and safety,TI TPS48111Q1EVM (electronic high-side switch),price_volume,unknown,unknown,,,,Cuts the supply only. Not a certified safety function
+power and safety,TI TPS48111Q1EVM (electronic high-side switch),voltage,"3.5-80 V, 100 V absolute",documented by vendor,stored copy,https://www.ti.com/lit/ds/symlink/tps4811-q1.pdf,3.5V to 80V input range (100V absolute maximum),Cuts the supply only. Not a certified safety function
+power and safety,TI TPS48111Q1EVM (electronic high-side switch),current,Overcurrent set from 5 to 50 A,documented by vendor,stored copy,https://www.ti.com/lit/ug/sluuck8a/sluuck8a.pdf,5-A to 50-A adjustable overcurrent protection,Cuts the supply only. Not a certified safety function
+power and safety,TI TPS48111Q1EVM (electronic high-side switch),sense,unknown,unknown,,,,Cuts the supply only. Not a certified safety function
+power and safety,TI TPS48111Q1EVM (electronic high-side switch),rates,unknown,unknown,,,,Cuts the supply only. Not a certified safety function
+power and safety,TI TPS48111Q1EVM (electronic high-side switch),latency,"Gate turn-off starts within 1 us of INP falling, 47 nF load",documented by vendor,stored copy,https://www.ti.com/lit/ds/symlink/tps4811-q1.pdf,INP Turn OFF propagation Delay,Cuts the supply only. Not a certified safety function
+power and safety,TI TPS48111Q1EVM (electronic high-side switch),encoders,unknown,unknown,,,,Cuts the supply only. Not a certified safety function
+power and safety,TI TPS48111Q1EVM (electronic high-side switch),bus,unknown,unknown,,,,Cuts the supply only. Not a certified safety function
+power and safety,TI TPS48111Q1EVM (electronic high-side switch),firmware,unknown,unknown,,,,Cuts the supply only. Not a certified safety function
+power and safety,TI TPS48111Q1EVM (electronic high-side switch),hw_disable,unknown,unknown,,,,Cuts the supply only. Not a certified safety function
+power and safety,TI TPS48111Q1EVM (electronic high-side switch),timeout,unknown,unknown,,,,Cuts the supply only. Not a certified safety function
+power and safety,TI TPS48111Q1EVM (electronic high-side switch),logging,unknown,unknown,,,,Cuts the supply only. Not a certified safety function
+power and safety,mjbots mjpower-ss,price1,USD 84,"documented, search index only",index,https://blog.mjbots.com/2024/09/19/mjpower-ss/,,"Precharge and soft switch, no monitoring. Price from the 2024 launch post"
+power and safety,mjbots mjpower-ss,price_volume,unknown,unknown,,,,"Precharge and soft switch, no monitoring. Price from the 2024 launch post"
+power and safety,mjbots mjpower-ss,voltage,10-54 V,documented by vendor,stored copy,https://blog.mjbots.com/2024/09/19/mjpower-ss/,10-54V,"Precharge and soft switch, no monitoring. Price from the 2024 launch post"
+power and safety,mjbots mjpower-ss,current,unknown,unknown,,,,"Precharge and soft switch, no monitoring. Price from the 2024 launch post"
+power and safety,mjbots mjpower-ss,sense,unknown,unknown,,,,"Precharge and soft switch, no monitoring. Price from the 2024 launch post"
+power and safety,mjbots mjpower-ss,rates,unknown,unknown,,,,"Precharge and soft switch, no monitoring. Price from the 2024 launch post"
+power and safety,mjbots mjpower-ss,latency,unknown,unknown,,,,"Precharge and soft switch, no monitoring. Price from the 2024 launch post"
+power and safety,mjbots mjpower-ss,encoders,unknown,unknown,,,,"Precharge and soft switch, no monitoring. Price from the 2024 launch post"
+power and safety,mjbots mjpower-ss,bus,unknown,unknown,,,,"Precharge and soft switch, no monitoring. Price from the 2024 launch post"
+power and safety,mjbots mjpower-ss,firmware,unknown,unknown,,,,"Precharge and soft switch, no monitoring. Price from the 2024 launch post"
+power and safety,mjbots mjpower-ss,hw_disable,unknown,unknown,,,,"Precharge and soft switch, no monitoring. Price from the 2024 launch post"
+power and safety,mjbots mjpower-ss,timeout,unknown,unknown,,,,"Precharge and soft switch, no monitoring. Price from the 2024 launch post"
+power and safety,mjbots mjpower-ss,logging,unknown,unknown,,,,"Precharge and soft switch, no monitoring. Price from the 2024 launch post"
+power and safety,Pololu 33 V 4.10 ohm 15 W shunt regulator,price1,USD 15.98,documented by vendor,stored copy,https://www.pololu.com/product/3777,15.98,"33 V only, so for 8 cells or fewer"
+power and safety,Pololu 33 V 4.10 ohm 15 W shunt regulator,price_volume,USD 14.70 (5+),documented by vendor,stored copy,https://www.pololu.com/product/3777,14.70,"33 V only, so for 8 cells or fewer"
+power and safety,Pololu 33 V 4.10 ohm 15 W shunt regulator,voltage,unknown,unknown,,,,"33 V only, so for 8 cells or fewer"
+power and safety,Pololu 33 V 4.10 ohm 15 W shunt regulator,current,unknown,unknown,,,,"33 V only, so for 8 cells or fewer"
+power and safety,Pololu 33 V 4.10 ohm 15 W shunt regulator,sense,unknown,unknown,,,,"33 V only, so for 8 cells or fewer"
+power and safety,Pololu 33 V 4.10 ohm 15 W shunt regulator,rates,unknown,unknown,,,,"33 V only, so for 8 cells or fewer"
+power and safety,Pololu 33 V 4.10 ohm 15 W shunt regulator,latency,unknown,unknown,,,,"33 V only, so for 8 cells or fewer"
+power and safety,Pololu 33 V 4.10 ohm 15 W shunt regulator,encoders,unknown,unknown,,,,"33 V only, so for 8 cells or fewer"
+power and safety,Pololu 33 V 4.10 ohm 15 W shunt regulator,bus,unknown,unknown,,,,"33 V only, so for 8 cells or fewer"
+power and safety,Pololu 33 V 4.10 ohm 15 W shunt regulator,firmware,unknown,unknown,,,,"33 V only, so for 8 cells or fewer"
+power and safety,Pololu 33 V 4.10 ohm 15 W shunt regulator,hw_disable,unknown,unknown,,,,"33 V only, so for 8 cells or fewer"
+power and safety,Pololu 33 V 4.10 ohm 15 W shunt regulator,timeout,unknown,unknown,,,,"33 V only, so for 8 cells or fewer"
+power and safety,Pololu 33 V 4.10 ohm 15 W shunt regulator,logging,unknown,unknown,,,,"33 V only, so for 8 cells or fewer"
+power and safety,maxon DSR 50/5 (309687),price1,EUR 145.15 (1-4),documented by vendor,page,https://www.maxongroup.com/maxon/view/product/309687,,Threshold 27 or 56 V
+power and safety,maxon DSR 50/5 (309687),price_volume,EUR 127.26 at the third tier,documented by vendor,page,https://www.maxongroup.com/maxon/view/product/309687,,Threshold 27 or 56 V
+power and safety,maxon DSR 50/5 (309687),voltage,12-50 V,documented by vendor,page,https://www.maxongroup.com/maxon/view/product/309687,,Threshold 27 or 56 V
+power and safety,maxon DSR 50/5 (309687),current,unknown,unknown,,,,Threshold 27 or 56 V
+power and safety,maxon DSR 50/5 (309687),sense,unknown,unknown,,,,Threshold 27 or 56 V
+power and safety,maxon DSR 50/5 (309687),rates,unknown,unknown,,,,Threshold 27 or 56 V
+power and safety,maxon DSR 50/5 (309687),latency,unknown,unknown,,,,Threshold 27 or 56 V
+power and safety,maxon DSR 50/5 (309687),encoders,unknown,unknown,,,,Threshold 27 or 56 V
+power and safety,maxon DSR 50/5 (309687),bus,unknown,unknown,,,,Threshold 27 or 56 V
+power and safety,maxon DSR 50/5 (309687),firmware,unknown,unknown,,,,Threshold 27 or 56 V
+power and safety,maxon DSR 50/5 (309687),hw_disable,unknown,unknown,,,,Threshold 27 or 56 V
+power and safety,maxon DSR 50/5 (309687),timeout,unknown,unknown,,,,Threshold 27 or 56 V
+power and safety,maxon DSR 50/5 (309687),logging,unknown,unknown,,,,Threshold 27 or 56 V
+power and safety,Altran ALEV100 contactor,price1,unknown,unknown,,,,Price not captured
+power and safety,Altran ALEV100 contactor,price_volume,unknown,unknown,,,,Price not captured
+power and safety,Altran ALEV100 contactor,voltage,12-900 V DC,documented by vendor,stored copy,https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7158/ALEV100_DataSheet_05-Feb-2025.pdf,12-900 VDC,Price not captured
+power and safety,Altran ALEV100 contactor,current,100 A DC,documented by vendor,stored copy,https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7158/ALEV100_DataSheet_05-Feb-2025.pdf,100A,Price not captured
+power and safety,Altran ALEV100 contactor,sense,unknown,unknown,,,,Price not captured
+power and safety,Altran ALEV100 contactor,rates,unknown,unknown,,,,Price not captured
+power and safety,Altran ALEV100 contactor,latency,Release within 10 ms,documented by vendor,stored copy,https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7158/ALEV100_DataSheet_05-Feb-2025.pdf,"10ms, Max.",Price not captured
+power and safety,Altran ALEV100 contactor,encoders,unknown,unknown,,,,Price not captured
+power and safety,Altran ALEV100 contactor,bus,unknown,unknown,,,,Price not captured
+power and safety,Altran ALEV100 contactor,firmware,unknown,unknown,,,,Price not captured
+power and safety,Altran ALEV100 contactor,hw_disable,unknown,unknown,,,,Price not captured
+power and safety,Altran ALEV100 contactor,timeout,unknown,unknown,,,,Price not captured
+power and safety,Altran ALEV100 contactor,logging,unknown,unknown,,,,Price not captured
+power and safety,Pilz PNOZ s3 safety relay,price1,unknown,unknown,,,,PL e
+power and safety,Pilz PNOZ s3 safety relay,price_volume,unknown,unknown,,,,PL e
+power and safety,Pilz PNOZ s3 safety relay,voltage,unknown,unknown,,,,PL e
+power and safety,Pilz PNOZ s3 safety relay,current,unknown,unknown,,,,PL e
+power and safety,Pilz PNOZ s3 safety relay,sense,unknown,unknown,,,,PL e
+power and safety,Pilz PNOZ s3 safety relay,rates,unknown,unknown,,,,PL e
+power and safety,Pilz PNOZ s3 safety relay,latency,"10 ms typical, 20 ms maximum on an emergency stop","documented, search index only",index,https://docs.rs-online.com/26bc/A700000006534950.pdf,,PL e
+power and safety,Pilz PNOZ s3 safety relay,encoders,unknown,unknown,,,,PL e
+power and safety,Pilz PNOZ s3 safety relay,bus,unknown,unknown,,,,PL e
+power and safety,Pilz PNOZ s3 safety relay,firmware,unknown,unknown,,,,PL e
+power and safety,Pilz PNOZ s3 safety relay,hw_disable,unknown,unknown,,,,PL e
+power and safety,Pilz PNOZ s3 safety relay,timeout,unknown,unknown,,,,PL e
+power and safety,Pilz PNOZ s3 safety relay,logging,unknown,unknown,,,,PL e
+fleet link,mjbots pi3hat r4.5,price1,USD 149,"documented, search index only",index,https://mjbots.com/products/mjbots-pi3hat-r4-5,,
+fleet link,mjbots pi3hat r4.5,price_volume,unknown,unknown,,,,
+fleet link,mjbots pi3hat r4.5,voltage,unknown,unknown,,,,
+fleet link,mjbots pi3hat r4.5,current,unknown,unknown,,,,
+fleet link,mjbots pi3hat r4.5,sense,unknown,unknown,,,,
+fleet link,mjbots pi3hat r4.5,rates,unknown,unknown,,,,
+fleet link,mjbots pi3hat r4.5,latency,unknown,unknown,,,,
+fleet link,mjbots pi3hat r4.5,encoders,unknown,unknown,,,,
+fleet link,mjbots pi3hat r4.5,bus,5 CAN FD ports on a Raspberry Pi,"documented, search index only",index,https://mjbots.com/products/mjbots-pi3hat-r4-5,,
+fleet link,mjbots pi3hat r4.5,firmware,unknown,unknown,,,,
+fleet link,mjbots pi3hat r4.5,hw_disable,unknown,unknown,,,,
+fleet link,mjbots pi3hat r4.5,timeout,unknown,unknown,,,,
+fleet link,mjbots pi3hat r4.5,logging,unknown,unknown,,,,
+fleet link,mjbots mjcanfd-usb-1x,price1,USD 39,"documented, search index only",index,https://mjbots.com/products/mjcanfd-usb-1x,,"Replaces the fdcanusb (USD 89, sold out)"
+fleet link,mjbots mjcanfd-usb-1x,price_volume,unknown,unknown,,,,"Replaces the fdcanusb (USD 89, sold out)"
+fleet link,mjbots mjcanfd-usb-1x,voltage,unknown,unknown,,,,"Replaces the fdcanusb (USD 89, sold out)"
+fleet link,mjbots mjcanfd-usb-1x,current,unknown,unknown,,,,"Replaces the fdcanusb (USD 89, sold out)"
+fleet link,mjbots mjcanfd-usb-1x,sense,unknown,unknown,,,,"Replaces the fdcanusb (USD 89, sold out)"
+fleet link,mjbots mjcanfd-usb-1x,rates,unknown,unknown,,,,"Replaces the fdcanusb (USD 89, sold out)"
+fleet link,mjbots mjcanfd-usb-1x,latency,unknown,unknown,,,,"Replaces the fdcanusb (USD 89, sold out)"
+fleet link,mjbots mjcanfd-usb-1x,encoders,unknown,unknown,,,,"Replaces the fdcanusb (USD 89, sold out)"
+fleet link,mjbots mjcanfd-usb-1x,bus,"1 CAN FD port, USB-C","documented, search index only",index,https://mjbots.com/products/mjcanfd-usb-1x,,"Replaces the fdcanusb (USD 89, sold out)"
+fleet link,mjbots mjcanfd-usb-1x,firmware,unknown,unknown,,,,"Replaces the fdcanusb (USD 89, sold out)"
+fleet link,mjbots mjcanfd-usb-1x,hw_disable,unknown,unknown,,,,"Replaces the fdcanusb (USD 89, sold out)"
+fleet link,mjbots mjcanfd-usb-1x,timeout,unknown,unknown,,,,"Replaces the fdcanusb (USD 89, sold out)"
+fleet link,mjbots mjcanfd-usb-1x,logging,unknown,unknown,,,,"Replaces the fdcanusb (USD 89, sold out)"
+fleet link,PEAK PCAN-M.2 FD four channel,price1,EUR 392,documented by vendor,stored copy,https://www.peak-system.com/produktcd/Catalogs/Pricelist.pdf,"392,00",List valid from 2026-08-21. PCIe version EUR 397
+fleet link,PEAK PCAN-M.2 FD four channel,price_volume,unknown,unknown,,,,List valid from 2026-08-21. PCIe version EUR 397
+fleet link,PEAK PCAN-M.2 FD four channel,voltage,unknown,unknown,,,,List valid from 2026-08-21. PCIe version EUR 397
+fleet link,PEAK PCAN-M.2 FD four channel,current,unknown,unknown,,,,List valid from 2026-08-21. PCIe version EUR 397
+fleet link,PEAK PCAN-M.2 FD four channel,sense,unknown,unknown,,,,List valid from 2026-08-21. PCIe version EUR 397
+fleet link,PEAK PCAN-M.2 FD four channel,rates,unknown,unknown,,,,List valid from 2026-08-21. PCIe version EUR 397
+fleet link,PEAK PCAN-M.2 FD four channel,latency,unknown,unknown,,,,List valid from 2026-08-21. PCIe version EUR 397
+fleet link,PEAK PCAN-M.2 FD four channel,encoders,unknown,unknown,,,,List valid from 2026-08-21. PCIe version EUR 397
+fleet link,PEAK PCAN-M.2 FD four channel,bus,4 isolated CAN FD ports,documented by vendor,stored copy,https://www.peak-system.com/produktcd/Catalogs/Pricelist.pdf,PCAN-M.2 Four Channel CAN FD isolated Version,List valid from 2026-08-21. PCIe version EUR 397
+fleet link,PEAK PCAN-M.2 FD four channel,firmware,unknown,unknown,,,,List valid from 2026-08-21. PCIe version EUR 397
+fleet link,PEAK PCAN-M.2 FD four channel,hw_disable,unknown,unknown,,,,List valid from 2026-08-21. PCIe version EUR 397
+fleet link,PEAK PCAN-M.2 FD four channel,timeout,unknown,unknown,,,,List valid from 2026-08-21. PCIe version EUR 397
+fleet link,PEAK PCAN-M.2 FD four channel,logging,unknown,unknown,,,,List valid from 2026-08-21. PCIe version EUR 397
+fleet link,PEAK PCAN-USB X6,price1,EUR 849,documented by vendor,stored copy,https://www.peak-system.com/produktcd/Catalogs/Pricelist.pdf,"849,00",
+fleet link,PEAK PCAN-USB X6,price_volume,unknown,unknown,,,,
+fleet link,PEAK PCAN-USB X6,voltage,unknown,unknown,,,,
+fleet link,PEAK PCAN-USB X6,current,unknown,unknown,,,,
+fleet link,PEAK PCAN-USB X6,sense,unknown,unknown,,,,
+fleet link,PEAK PCAN-USB X6,rates,unknown,unknown,,,,
+fleet link,PEAK PCAN-USB X6,latency,unknown,unknown,,,,
+fleet link,PEAK PCAN-USB X6,encoders,unknown,unknown,,,,
+fleet link,PEAK PCAN-USB X6,bus,6 CAN FD ports,documented by vendor,stored copy,https://www.peak-system.com/produktcd/Catalogs/Pricelist.pdf,PCAN-USB X6,
+fleet link,PEAK PCAN-USB X6,firmware,unknown,unknown,,,,
+fleet link,PEAK PCAN-USB X6,hw_disable,unknown,unknown,,,,
+fleet link,PEAK PCAN-USB X6,timeout,unknown,unknown,,,,
+fleet link,PEAK PCAN-USB X6,logging,unknown,unknown,,,,
+fleet link,Waveshare 2-CH CAN FD HAT,price1,USD 46.99,documented by vendor,stored copy,https://www.waveshare.com/2-ch-can-fd-hat.htm,$46.99,
+fleet link,Waveshare 2-CH CAN FD HAT,price_volume,USD 45.29 (4+),documented by vendor,stored copy,https://www.waveshare.com/2-ch-can-fd-hat.htm,45.29,
+fleet link,Waveshare 2-CH CAN FD HAT,voltage,unknown,unknown,,,,
+fleet link,Waveshare 2-CH CAN FD HAT,current,unknown,unknown,,,,
+fleet link,Waveshare 2-CH CAN FD HAT,sense,unknown,unknown,,,,
+fleet link,Waveshare 2-CH CAN FD HAT,rates,unknown,unknown,,,,
+fleet link,Waveshare 2-CH CAN FD HAT,latency,unknown,unknown,,,,
+fleet link,Waveshare 2-CH CAN FD HAT,encoders,unknown,unknown,,,,
+fleet link,Waveshare 2-CH CAN FD HAT,bus,2 isolated CAN FD ports,documented by vendor,stored copy,https://www.waveshare.com/2-ch-can-fd-hat.htm,2-Channel Isolated CAN FD,
+fleet link,Waveshare 2-CH CAN FD HAT,firmware,unknown,unknown,,,,
+fleet link,Waveshare 2-CH CAN FD HAT,hw_disable,unknown,unknown,,,,
+fleet link,Waveshare 2-CH CAN FD HAT,timeout,unknown,unknown,,,,
+fleet link,Waveshare 2-CH CAN FD HAT,logging,unknown,unknown,,,,
+fleet link,EasyCAT EtherCAT shield (LAN9252),price1,EUR 59.50 before tax,"documented, search index only",index,https://www.tinytronics.nl/shop/en/communication/ethernet/easycat-shield-arduino-ethercat-shield,,
+fleet link,EasyCAT EtherCAT shield (LAN9252),price_volume,unknown,unknown,,,,
+fleet link,EasyCAT EtherCAT shield (LAN9252),voltage,unknown,unknown,,,,
+fleet link,EasyCAT EtherCAT shield (LAN9252),current,unknown,unknown,,,,
+fleet link,EasyCAT EtherCAT shield (LAN9252),sense,unknown,unknown,,,,
+fleet link,EasyCAT EtherCAT shield (LAN9252),rates,unknown,unknown,,,,
+fleet link,EasyCAT EtherCAT shield (LAN9252),latency,unknown,unknown,,,,
+fleet link,EasyCAT EtherCAT shield (LAN9252),encoders,unknown,unknown,,,,
+fleet link,EasyCAT EtherCAT shield (LAN9252),bus,"EtherCAT device, 100 Mbit/s","documented, search index only",index,https://www.tinytronics.nl/shop/en/communication/ethernet/easycat-shield-arduino-ethercat-shield,,
+fleet link,EasyCAT EtherCAT shield (LAN9252),firmware,unknown,unknown,,,,
+fleet link,EasyCAT EtherCAT shield (LAN9252),hw_disable,unknown,unknown,,,,
+fleet link,EasyCAT EtherCAT shield (LAN9252),timeout,unknown,unknown,,,,
+fleet link,EasyCAT EtherCAT shield (LAN9252),logging,unknown,unknown,,,,
+fleet link,Microchip EVB-LAN9252-SPI,price1,EUR 69.00 before tax,"documented, search index only",index,https://www.digikey.fr/en/products/detail/microchip-technology/EVB-LAN9252-SPI/8638998,,
+fleet link,Microchip EVB-LAN9252-SPI,price_volume,unknown,unknown,,,,
+fleet link,Microchip EVB-LAN9252-SPI,voltage,unknown,unknown,,,,
+fleet link,Microchip EVB-LAN9252-SPI,current,unknown,unknown,,,,
+fleet link,Microchip EVB-LAN9252-SPI,sense,unknown,unknown,,,,
+fleet link,Microchip EVB-LAN9252-SPI,rates,unknown,unknown,,,,
+fleet link,Microchip EVB-LAN9252-SPI,latency,unknown,unknown,,,,
+fleet link,Microchip EVB-LAN9252-SPI,encoders,unknown,unknown,,,,
+fleet link,Microchip EVB-LAN9252-SPI,bus,EtherCAT device,"documented, search index only",index,https://www.digikey.fr/en/products/detail/microchip-technology/EVB-LAN9252-SPI/8638998,,
+fleet link,Microchip EVB-LAN9252-SPI,firmware,unknown,unknown,,,,
+fleet link,Microchip EVB-LAN9252-SPI,hw_disable,unknown,unknown,,,,
+fleet link,Microchip EVB-LAN9252-SPI,timeout,unknown,unknown,,,,
+fleet link,Microchip EVB-LAN9252-SPI,logging,unknown,unknown,,,,

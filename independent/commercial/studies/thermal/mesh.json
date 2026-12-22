@@ -1,0 +1,67 @@
+{
+ "cells": [
+  {
+   "cell_mm": 1.0,
+   "nodes": 18810,
+   "near_hot_and_thermistor_K": [
+    47.48,
+    29.47
+   ],
+   "far_hot_and_thermistor_K": [
+    49.53,
+    11.82
+   ]
+  },
+  {
+   "cell_mm": 0.5,
+   "nodes": 75108,
+   "near_hot_and_thermistor_K": [
+    50.27,
+    30.83
+   ],
+   "far_hot_and_thermistor_K": [
+    51.34,
+    11.82
+   ]
+  },
+  {
+   "cell_mm": 0.25,
+   "nodes": 300378,
+   "near_hot_and_thermistor_K": [
+    50.43,
+    29.6
+   ],
+   "far_hot_and_thermistor_K": [
+    51.7,
+    11.52
+   ]
+  }
+ ],
+ "sensitivity": [
+  {
+   "case": "base",
+   "near_hot_K": 47.5,
+   "far_hot_K": 49.5
+  },
+  {
+   "case": "laminate 0.2 W/mK through",
+   "near_hot_K": 49.0,
+   "far_hot_K": 51.4
+  },
+  {
+   "case": "laminate 0.5",
+   "near_hot_K": 45.4,
+   "far_hot_K": 46.9
+  },
+  {
+   "case": "20 um hole plating",
+   "near_hot_K": 48.2,
+   "far_hot_K": 50.1
+  },
+  {
+   "case": "copper 350 W/mK",
+   "near_hot_K": 49.4,
+   "far_hot_K": 51.4
+  }
+ ]
+}

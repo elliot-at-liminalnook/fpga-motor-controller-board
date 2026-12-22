@@ -1,0 +1,41 @@
+{
+ "kicad": "10.0.9",
+ "moteus_c1": {
+  "files": 34,
+  "placement_rows": 117,
+  "unconnected": 0,
+  "errors": {
+   "solder_mask_bridge": 7,
+   "courtyards_overlap": 1,
+   "shorting_items": 10
+  },
+  "electrical_errors": 10,
+  "electrical_errors_at_current_sense_ties": 10
+ },
+ "moteus_r5": {
+  "files": 34,
+  "placement_rows": 135,
+  "unconnected": 0,
+  "errors": {
+   "courtyards_overlap": 51,
+   "hole_clearance": 1,
+   "clearance": 9,
+   "shorting_items": 3
+  },
+  "electrical_errors": 13,
+  "electrical_errors_at_current_sense_ties": 13
+ },
+ "moteus_x1": {
+  "files": 36,
+  "placement_rows": 176,
+  "unconnected": 0,
+  "errors": {
+   "courtyards_overlap": 1,
+   "hole_clearance": 4,
+   "shorting_items": 1,
+   "clearance": 2
+  },
+  "electrical_errors": 7,
+  "electrical_errors_at_current_sense_ties": 7
+ }
+}

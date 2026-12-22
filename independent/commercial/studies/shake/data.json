@@ -1,0 +1,2652 @@
+{
+ "label": "copied from our own studies: showdown, watcher, guard, faultwire, currentcheck, short, fresh and arm_weak (our simulation; stop board hours are estimates; moteus rows run vendor code)",
+ "sources": {
+  "showdown/results.json": "3f7b60bce7d5309953f07fbda712090d9de936b81a0a4a92ca2c932c2d55337f",
+  "watcher/results/summary.json": "010440dcbb1320f4725a2e6ddad3698c826c6a3c42a2b5f2581fa568b7ead376",
+  "schedule/params.csv": "3d88e91ecd0023b7389ae46992adeadbe86432cc9f5aa1ae302f92b3f24721f3",
+  "guard/results/third_heavy.json": "e9be56b9b4a47cee2b451431f07118dec93316935641e48c37d6650aeb068b9a",
+  "guard/results/third_arm.json": "8008ed867181740a38365c7a72e084d3574f560a02912c5042b6cf8e12140147",
+  "short/summary.json": "77444d22a31157eae881a5e4c252b252917436a5ad87ad0c6dbb69c39782f66a",
+  "fresh/ranked.json": "25209fe226bdc6f60dabca7c09e3884815f2f77b0424844b66695d83dfb781d8",
+  "faultwire/results/summary.json": "afbf6fb077842853fa83a6d1efb33f724428ba4e3bbc696113d7468b68d12ae7",
+  "faultwire/results/joint_arm.json": "9aa8acdf2007140f0b83faa8498ce9f692e7cdc58db4b774b5df22b230bbd28a",
+  "faultwire/results/live.json": "ecde6fc857f5daa9fbb9b54d9df453f6e05c1182a01726529b3200df80c73360",
+  "faultwire/results/check.json": "2af850f34a791cb5f6d6b55a224df53b4cf7263590458ad081d70568a737f682",
+  "currentcheck/results/partial.json": "8027e735b908f64b630c98373e6af807f925b09c112f3cc1aedf1783b56a49fd",
+  "shake/arm_weak.json": "11f0710334e265b687976d5a3019c64315d09b4d20898fb8c21f0fb674855fc0",
+  "stopspec/hours.csv": "8ed135573ffcb0974887ac2064a548c9a11971e5c4881c45861e37d0f4551d0e"
+ },
+ "showdown": {
+  "perfect None 0 1.0": {
+   "drive": "perfect",
+   "kind": null,
+   "mA": 0,
+   "loop_ms": 1.0,
+   "percent": 66.89,
+   "cells": 30
+  },
+  "perfect None 0 0.25": {
+   "drive": "perfect",
+   "kind": null,
+   "mA": 0,
+   "loop_ms": 0.25,
+   "percent": 81.7,
+   "cells": 30
+  },
+  "moteus slow 1.0 0.25": {
+   "drive": "moteus",
+   "kind": "slow",
+   "mA": 10.1,
+   "loop_ms": 0.25,
+   "percent": 70.44,
+   "cells": 30
+  },
+  "moteus slow 1.0 1.0": {
+   "drive": "moteus",
+   "kind": "slow",
+   "mA": 10.1,
+   "loop_ms": 1.0,
+   "percent": 35.11,
+   "cells": 30
+  },
+  "moteus slow 1.5 0.25": {
+   "drive": "moteus",
+   "kind": "slow",
+   "mA": 15.15,
+   "loop_ms": 0.25,
+   "percent": 55.7,
+   "cells": 30
+  },
+  "moteus slow 1.5 1.0": {
+   "drive": "moteus",
+   "kind": "slow",
+   "mA": 15.15,
+   "loop_ms": 1.0,
+   "percent": 21.93,
+   "cells": 30
+  },
+  "moteus slow 4.7 0.25": {
+   "drive": "moteus",
+   "kind": "slow",
+   "mA": 47.47,
+   "loop_ms": 0.25,
+   "percent": 29.19,
+   "cells": 30
+  },
+  "reve slow 4.7 0.25": {
+   "drive": "reve",
+   "kind": "slow",
+   "mA": 23.03,
+   "loop_ms": 0.25,
+   "percent": 46.81,
+   "cells": 30
+  },
+  "moteus slow 4.7 1.0": {
+   "drive": "moteus",
+   "kind": "slow",
+   "mA": 47.47,
+   "loop_ms": 1.0,
+   "percent": 0.59,
+   "cells": 30
+  },
+  "reve slow 4.7 1.0": {
+   "drive": "reve",
+   "kind": "slow",
+   "mA": 23.03,
+   "loop_ms": 1.0,
+   "percent": 10.15,
+   "cells": 30
+  },
+  "moteus slow 2.1 0.25": {
+   "drive": "moteus",
+   "kind": "slow",
+   "mA": 21.21,
+   "loop_ms": 0.25,
+   "percent": 48.37,
+   "cells": 30
+  },
+  "reve slow 2.1 0.25": {
+   "drive": "reve",
+   "kind": "slow",
+   "mA": 10.29,
+   "loop_ms": 0.25,
+   "percent": 67.19,
+   "cells": 30
+  },
+  "moteus slow 2.1 1.0": {
+   "drive": "moteus",
+   "kind": "slow",
+   "mA": 21.21,
+   "loop_ms": 1.0,
+   "percent": 11.78,
+   "cells": 30
+  },
+  "reve slow 2.1 1.0": {
+   "drive": "reve",
+   "kind": "slow",
+   "mA": 10.29,
+   "loop_ms": 1.0,
+   "percent": 31.19,
+   "cells": 30
+  },
+  "moteus slow 0.6 0.25": {
+   "drive": "moteus",
+   "kind": "slow",
+   "mA": 6.06,
+   "loop_ms": 0.25,
+   "percent": 79.26,
+   "cells": 30
+  },
+  "reve slow 0.6 0.25": {
+   "drive": "reve",
+   "kind": "slow",
+   "mA": 2.94,
+   "loop_ms": 0.25,
+   "percent": 80.67,
+   "cells": 30
+  },
+  "moteus slow 0.6 1.0": {
+   "drive": "moteus",
+   "kind": "slow",
+   "mA": 6.06,
+   "loop_ms": 1.0,
+   "percent": 51.33,
+   "cells": 30
+  },
+  "reve slow 0.6 1.0": {
+   "drive": "reve",
+   "kind": "slow",
+   "mA": 2.94,
+   "loop_ms": 1.0,
+   "percent": 58.81,
+   "cells": 30
+  },
+  "moteus fast 4.7 0.25": {
+   "drive": "moteus",
+   "kind": "fast",
+   "mA": 47.47,
+   "loop_ms": 0.25,
+   "percent": 78.52,
+   "cells": 30
+  },
+  "reve fast 4.7 0.25": {
+   "drive": "reve",
+   "kind": "fast",
+   "mA": 23.03,
+   "loop_ms": 0.25,
+   "percent": 80.67,
+   "cells": 30
+  },
+  "moteus fast 4.7 1.0": {
+   "drive": "moteus",
+   "kind": "fast",
+   "mA": 47.47,
+   "loop_ms": 1.0,
+   "percent": 52.37,
+   "cells": 30
+  },
+  "reve fast 4.7 1.0": {
+   "drive": "reve",
+   "kind": "fast",
+   "mA": 23.03,
+   "loop_ms": 1.0,
+   "percent": 67.04,
+   "cells": 30
+  },
+  "moteus fast 2.1 0.25": {
+   "drive": "moteus",
+   "kind": "fast",
+   "mA": 21.21,
+   "loop_ms": 0.25,
+   "percent": 82.37,
+   "cells": 30
+  },
+  "moteus fast 2.1 1.0": {
+   "drive": "moteus",
+   "kind": "fast",
+   "mA": 21.21,
+   "loop_ms": 1.0,
+   "percent": 64.52,
+   "cells": 30
+  },
+  "moteus fast 0.6 0.25": {
+   "drive": "moteus",
+   "kind": "fast",
+   "mA": 6.06,
+   "loop_ms": 0.25,
+   "percent": 82.15,
+   "cells": 30
+  },
+  "reve fast 0.6 0.25": {
+   "drive": "reve",
+   "kind": "fast",
+   "mA": 2.94,
+   "loop_ms": 0.25,
+   "percent": 81.7,
+   "cells": 30
+  },
+  "moteus fast 0.6 1.0": {
+   "drive": "moteus",
+   "kind": "fast",
+   "mA": 6.06,
+   "loop_ms": 1.0,
+   "percent": 69.11,
+   "cells": 30
+  },
+  "reve fast 0.6 1.0": {
+   "drive": "reve",
+   "kind": "fast",
+   "mA": 2.94,
+   "loop_ms": 1.0,
+   "percent": 67.04,
+   "cells": 30
+  }
+ },
+ "brakes": {
+  "moteus | healthy stop | 0.00031 | 10.0": {
+   "drive": "moteus",
+   "fault": "healthy stop",
+   "inertia": 0.00031,
+   "brake_ms": 10.0,
+   "hand_mm": 11.68,
+   "extra_mm": 0.0,
+   "notice_ms": 0.9
+  },
+  "moteus | processor frozen | 0.00031 | 20.0": {
+   "drive": "moteus",
+   "fault": "processor frozen",
+   "inertia": 0.00031,
+   "brake_ms": 20.0,
+   "hand_mm": 35.16,
+   "extra_mm": 4.66,
+   "notice_ms": 13.9
+  },
+  "moteus | encoder slipped | 0.00031 | 40.0": {
+   "drive": "moteus",
+   "fault": "encoder slipped",
+   "inertia": 0.00031,
+   "brake_ms": 40.0,
+   "hand_mm": 114.85,
+   "extra_mm": 3.89,
+   "notice_ms": 3.9
+  },
+  "moteus | stuck at full voltage, reversed | 0.00031 | 60.0": {
+   "drive": "moteus",
+   "fault": "stuck at full voltage, reversed",
+   "inertia": 0.00031,
+   "brake_ms": 60.0,
+   "hand_mm": 238.89,
+   "extra_mm": 38.98,
+   "notice_ms": 3.3
+  },
+  "moteus | encoder frozen | 0.00045 | 20.0": {
+   "drive": "moteus",
+   "fault": "encoder frozen",
+   "inertia": 0.00045,
+   "brake_ms": 20.0,
+   "hand_mm": 57.16,
+   "extra_mm": 26.13,
+   "notice_ms": 14.5
+  },
+  "moteus | healthy stop | 0.00045 | 40.0": {
+   "drive": "moteus",
+   "fault": "healthy stop",
+   "inertia": 0.00045,
+   "brake_ms": 40.0,
+   "hand_mm": 118.63,
+   "extra_mm": 0.0,
+   "notice_ms": 0.9
+  },
+  "moteus | processor frozen | 0.00045 | 60.0": {
+   "drive": "moteus",
+   "fault": "processor frozen",
+   "inertia": 0.00045,
+   "brake_ms": 60.0,
+   "hand_mm": 155.65,
+   "extra_mm": -3.01,
+   "notice_ms": 13.9
+  },
+  "moteus | encoder slipped | 0.00059 | 20.0": {
+   "drive": "moteus",
+   "fault": "encoder slipped",
+   "inertia": 0.00059,
+   "brake_ms": 20.0,
+   "hand_mm": 31.53,
+   "extra_mm": 4.3,
+   "notice_ms": 3.9
+  },
+  "moteus | stuck at full voltage, reversed | 0.00059 | 28.0": {
+   "drive": "moteus",
+   "fault": "stuck at full voltage, reversed",
+   "inertia": 0.00059,
+   "brake_ms": 28.0,
+   "hand_mm": 96.59,
+   "extra_mm": 37.16,
+   "notice_ms": 3.3
+  },
+  "moteus | encoder frozen | 0.00059 | 60.0": {
+   "drive": "moteus",
+   "fault": "encoder frozen",
+   "inertia": 0.00059,
+   "brake_ms": 60.0,
+   "hand_mm": 233.73,
+   "extra_mm": 35.17,
+   "notice_ms": 14.5
+  },
+  "moteus | healthy stop | 0.00031 | 20.0": {
+   "drive": "moteus",
+   "fault": "healthy stop",
+   "inertia": 0.00031,
+   "brake_ms": 20.0,
+   "hand_mm": 30.5,
+   "extra_mm": 0.0,
+   "notice_ms": 0.9
+  },
+  "moteus | processor frozen | 0.00031 | 28.0": {
+   "drive": "moteus",
+   "fault": "processor frozen",
+   "inertia": 0.00031,
+   "brake_ms": 28.0,
+   "hand_mm": 53.99,
+   "extra_mm": 1.97,
+   "notice_ms": 13.9
+  },
+  "moteus | encoder slipped | 0.00031 | 60.0": {
+   "drive": "moteus",
+   "fault": "encoder slipped",
+   "inertia": 0.00031,
+   "brake_ms": 60.0,
+   "hand_mm": 213.55,
+   "extra_mm": 4.73,
+   "notice_ms": 3.9
+  },
+  "moteus | stuck at full voltage, reversed | 0.00045 | 10.0": {
+   "drive": "moteus",
+   "fault": "stuck at full voltage, reversed",
+   "inertia": 0.00045,
+   "brake_ms": 10.0,
+   "hand_mm": 42.1,
+   "extra_mm": 30.74,
+   "notice_ms": 3.3
+  },
+  "moteus | encoder frozen | 0.00045 | 28.0": {
+   "drive": "moteus",
+   "fault": "encoder frozen",
+   "inertia": 0.00045,
+   "brake_ms": 28.0,
+   "hand_mm": 82.72,
+   "extra_mm": 28.7,
+   "notice_ms": 14.5
+  },
+  "moteus | healthy stop | 0.00045 | 60.0": {
+   "drive": "moteus",
+   "fault": "healthy stop",
+   "inertia": 0.00045,
+   "brake_ms": 60.0,
+   "hand_mm": 216.77,
+   "extra_mm": 0.0,
+   "notice_ms": 0.9
+  },
+  "moteus | processor frozen | 0.00059 | 10.0": {
+   "drive": "moteus",
+   "fault": "processor frozen",
+   "inertia": 0.00059,
+   "brake_ms": 10.0,
+   "hand_mm": 14.88,
+   "extra_mm": 4.26,
+   "notice_ms": 13.9
+  },
+  "moteus | encoder slipped | 0.00059 | 28.0": {
+   "drive": "moteus",
+   "fault": "encoder slipped",
+   "inertia": 0.00059,
+   "brake_ms": 28.0,
+   "hand_mm": 61.03,
+   "extra_mm": 3.81,
+   "notice_ms": 3.9
+  },
+  "moteus | stuck at full voltage, reversed | 0.00059 | 40.0": {
+   "drive": "moteus",
+   "fault": "stuck at full voltage, reversed",
+   "inertia": 0.00059,
+   "brake_ms": 40.0,
+   "hand_mm": 152.99,
+   "extra_mm": 39.31,
+   "notice_ms": 3.3
+  },
+  "moteus | encoder slipped | 0.00031 | 10.0": {
+   "drive": "moteus",
+   "fault": "encoder slipped",
+   "inertia": 0.00031,
+   "brake_ms": 10.0,
+   "hand_mm": 9.5,
+   "extra_mm": 4.69,
+   "notice_ms": 3.9
+  },
+  "moteus | stuck at full voltage, reversed | 0.00031 | 20.0": {
+   "drive": "moteus",
+   "fault": "stuck at full voltage, reversed",
+   "inertia": 0.00031,
+   "brake_ms": 20.0,
+   "hand_mm": 59.28,
+   "extra_mm": 28.79,
+   "notice_ms": 3.3
+  },
+  "moteus | encoder frozen | 0.00031 | 40.0": {
+   "drive": "moteus",
+   "fault": "encoder frozen",
+   "inertia": 0.00031,
+   "brake_ms": 40.0,
+   "hand_mm": 136.96,
+   "extra_mm": 33.16,
+   "notice_ms": 14.5
+  },
+  "moteus | healthy stop | 0.00045 | 10.0": {
+   "drive": "moteus",
+   "fault": "healthy stop",
+   "inertia": 0.00045,
+   "brake_ms": 10.0,
+   "hand_mm": 11.36,
+   "extra_mm": 0.0,
+   "notice_ms": 0.9
+  },
+  "moteus | processor frozen | 0.00045 | 20.0": {
+   "drive": "moteus",
+   "fault": "processor frozen",
+   "inertia": 0.00045,
+   "brake_ms": 20.0,
+   "hand_mm": 34.66,
+   "extra_mm": 3.63,
+   "notice_ms": 13.9
+  },
+  "moteus | encoder slipped | 0.00045 | 40.0": {
+   "drive": "moteus",
+   "fault": "encoder slipped",
+   "inertia": 0.00045,
+   "brake_ms": 40.0,
+   "hand_mm": 115.67,
+   "extra_mm": 4.11,
+   "notice_ms": 3.9
+  },
+  "moteus | stuck at full voltage, reversed | 0.00045 | 60.0": {
+   "drive": "moteus",
+   "fault": "stuck at full voltage, reversed",
+   "inertia": 0.00045,
+   "brake_ms": 60.0,
+   "hand_mm": 244.91,
+   "extra_mm": 41.88,
+   "notice_ms": 3.3
+  },
+  "moteus | encoder frozen | 0.00059 | 20.0": {
+   "drive": "moteus",
+   "fault": "encoder frozen",
+   "inertia": 0.00059,
+   "brake_ms": 20.0,
+   "hand_mm": 56.47,
+   "extra_mm": 25.5,
+   "notice_ms": 14.5
+  },
+  "moteus | healthy stop | 0.00059 | 40.0": {
+   "drive": "moteus",
+   "fault": "healthy stop",
+   "inertia": 0.00059,
+   "brake_ms": 40.0,
+   "hand_mm": 119.47,
+   "extra_mm": 0.0,
+   "notice_ms": 0.9
+  },
+  "moteus | processor frozen | 0.00059 | 60.0": {
+   "drive": "moteus",
+   "fault": "processor frozen",
+   "inertia": 0.00059,
+   "brake_ms": 60.0,
+   "hand_mm": 156.5,
+   "extra_mm": -3.62,
+   "notice_ms": 13.9
+  },
+  "moteus | encoder slipped | 0.00031 | 20.0": {
+   "drive": "moteus",
+   "fault": "encoder slipped",
+   "inertia": 0.00031,
+   "brake_ms": 20.0,
+   "hand_mm": 31.32,
+   "extra_mm": 4.07,
+   "notice_ms": 3.9
+  },
+  "moteus | stuck at full voltage, reversed | 0.00031 | 28.0": {
+   "drive": "moteus",
+   "fault": "stuck at full voltage, reversed",
+   "inertia": 0.00031,
+   "brake_ms": 28.0,
+   "hand_mm": 82.24,
+   "extra_mm": 29.28,
+   "notice_ms": 3.3
+  },
+  "moteus | encoder frozen | 0.00031 | 60.0": {
+   "drive": "moteus",
+   "fault": "encoder frozen",
+   "inertia": 0.00031,
+   "brake_ms": 60.0,
+   "hand_mm": 233.43,
+   "extra_mm": 38.16,
+   "notice_ms": 14.5
+  },
+  "moteus | healthy stop | 0.00045 | 20.0": {
+   "drive": "moteus",
+   "fault": "healthy stop",
+   "inertia": 0.00045,
+   "brake_ms": 20.0,
+   "hand_mm": 31.02,
+   "extra_mm": 0.0,
+   "notice_ms": 0.9
+  },
+  "moteus | processor frozen | 0.00045 | 28.0": {
+   "drive": "moteus",
+   "fault": "processor frozen",
+   "inertia": 0.00045,
+   "brake_ms": 28.0,
+   "hand_mm": 53.03,
+   "extra_mm": 2.52,
+   "notice_ms": 13.9
+  },
+  "moteus | encoder slipped | 0.00045 | 60.0": {
+   "drive": "moteus",
+   "fault": "encoder slipped",
+   "inertia": 0.00045,
+   "brake_ms": 60.0,
+   "hand_mm": 212.88,
+   "extra_mm": 4.82,
+   "notice_ms": 3.9
+  },
+  "moteus | stuck at full voltage, reversed | 0.00059 | 10.0": {
+   "drive": "moteus",
+   "fault": "stuck at full voltage, reversed",
+   "inertia": 0.00059,
+   "brake_ms": 10.0,
+   "hand_mm": 46.52,
+   "extra_mm": 35.9,
+   "notice_ms": 3.3
+  },
+  "moteus | encoder frozen | 0.00059 | 28.0": {
+   "drive": "moteus",
+   "fault": "encoder frozen",
+   "inertia": 0.00059,
+   "brake_ms": 28.0,
+   "hand_mm": 84.68,
+   "extra_mm": 27.92,
+   "notice_ms": 14.5
+  },
+  "moteus | healthy stop | 0.00059 | 60.0": {
+   "drive": "moteus",
+   "fault": "healthy stop",
+   "inertia": 0.00059,
+   "brake_ms": 60.0,
+   "hand_mm": 216.18,
+   "extra_mm": 0.0,
+   "notice_ms": 0.9
+  },
+  "moteus | encoder frozen | 0.00031 | 10.0": {
+   "drive": "moteus",
+   "fault": "encoder frozen",
+   "inertia": 0.00031,
+   "brake_ms": 10.0,
+   "hand_mm": 32.78,
+   "extra_mm": 23.77,
+   "notice_ms": 14.5
+  },
+  "moteus | healthy stop | 0.00031 | 28.0": {
+   "drive": "moteus",
+   "fault": "healthy stop",
+   "inertia": 0.00031,
+   "brake_ms": 28.0,
+   "hand_mm": 60.14,
+   "extra_mm": 0.0,
+   "notice_ms": 0.9
+  },
+  "moteus | processor frozen | 0.00031 | 40.0": {
+   "drive": "moteus",
+   "fault": "processor frozen",
+   "inertia": 0.00031,
+   "brake_ms": 40.0,
+   "hand_mm": 86.21,
+   "extra_mm": 1.37,
+   "notice_ms": 13.9
+  },
+  "moteus | encoder slipped | 0.00045 | 10.0": {
+   "drive": "moteus",
+   "fault": "encoder slipped",
+   "inertia": 0.00045,
+   "brake_ms": 10.0,
+   "hand_mm": 9.84,
+   "extra_mm": 4.82,
+   "notice_ms": 3.9
+  },
+  "moteus | stuck at full voltage, reversed | 0.00045 | 20.0": {
+   "drive": "moteus",
+   "fault": "stuck at full voltage, reversed",
+   "inertia": 0.00045,
+   "brake_ms": 20.0,
+   "hand_mm": 62.05,
+   "extra_mm": 31.03,
+   "notice_ms": 3.3
+  },
+  "moteus | encoder frozen | 0.00045 | 40.0": {
+   "drive": "moteus",
+   "fault": "encoder frozen",
+   "inertia": 0.00045,
+   "brake_ms": 40.0,
+   "hand_mm": 137.85,
+   "extra_mm": 31.8,
+   "notice_ms": 14.5
+  },
+  "moteus | healthy stop | 0.00059 | 10.0": {
+   "drive": "moteus",
+   "fault": "healthy stop",
+   "inertia": 0.00059,
+   "brake_ms": 10.0,
+   "hand_mm": 10.62,
+   "extra_mm": 0.0,
+   "notice_ms": 0.9
+  },
+  "moteus | processor frozen | 0.00059 | 20.0": {
+   "drive": "moteus",
+   "fault": "processor frozen",
+   "inertia": 0.00059,
+   "brake_ms": 20.0,
+   "hand_mm": 34.35,
+   "extra_mm": 3.38,
+   "notice_ms": 13.9
+  },
+  "moteus | encoder slipped | 0.00059 | 40.0": {
+   "drive": "moteus",
+   "fault": "encoder slipped",
+   "inertia": 0.00059,
+   "brake_ms": 40.0,
+   "hand_mm": 116.58,
+   "extra_mm": 4.23,
+   "notice_ms": 3.9
+  },
+  "moteus | stuck at full voltage, reversed | 0.00059 | 60.0": {
+   "drive": "moteus",
+   "fault": "stuck at full voltage, reversed",
+   "inertia": 0.00059,
+   "brake_ms": 60.0,
+   "hand_mm": 249.78,
+   "extra_mm": 42.68,
+   "notice_ms": 3.3
+  },
+  "moteus | encoder frozen | 0.00031 | 20.0": {
+   "drive": "moteus",
+   "fault": "encoder frozen",
+   "inertia": 0.00031,
+   "brake_ms": 20.0,
+   "hand_mm": 58.07,
+   "extra_mm": 27.57,
+   "notice_ms": 14.5
+  },
+  "moteus | healthy stop | 0.00031 | 40.0": {
+   "drive": "moteus",
+   "fault": "healthy stop",
+   "inertia": 0.00031,
+   "brake_ms": 40.0,
+   "hand_mm": 117.91,
+   "extra_mm": 0.0,
+   "notice_ms": 0.9
+  },
+  "moteus | processor frozen | 0.00031 | 60.0": {
+   "drive": "moteus",
+   "fault": "processor frozen",
+   "inertia": 0.00031,
+   "brake_ms": 60.0,
+   "hand_mm": 155.09,
+   "extra_mm": -1.81,
+   "notice_ms": 13.9
+  },
+  "moteus | encoder slipped | 0.00045 | 20.0": {
+   "drive": "moteus",
+   "fault": "encoder slipped",
+   "inertia": 0.00045,
+   "brake_ms": 20.0,
+   "hand_mm": 31.36,
+   "extra_mm": 4.27,
+   "notice_ms": 3.9
+  },
+  "moteus | stuck at full voltage, reversed | 0.00045 | 28.0": {
+   "drive": "moteus",
+   "fault": "stuck at full voltage, reversed",
+   "inertia": 0.00045,
+   "brake_ms": 28.0,
+   "hand_mm": 89.88,
+   "extra_mm": 34.32,
+   "notice_ms": 3.3
+  },
+  "moteus | encoder frozen | 0.00045 | 60.0": {
+   "drive": "moteus",
+   "fault": "encoder frozen",
+   "inertia": 0.00045,
+   "brake_ms": 60.0,
+   "hand_mm": 233.15,
+   "extra_mm": 36.59,
+   "notice_ms": 14.5
+  },
+  "moteus | healthy stop | 0.00059 | 20.0": {
+   "drive": "moteus",
+   "fault": "healthy stop",
+   "inertia": 0.00059,
+   "brake_ms": 20.0,
+   "hand_mm": 30.97,
+   "extra_mm": 0.0,
+   "notice_ms": 0.9
+  },
+  "moteus | processor frozen | 0.00059 | 28.0": {
+   "drive": "moteus",
+   "fault": "processor frozen",
+   "inertia": 0.00059,
+   "brake_ms": 28.0,
+   "hand_mm": 52.5,
+   "extra_mm": 2.22,
+   "notice_ms": 13.9
+  },
+  "moteus | encoder slipped | 0.00059 | 60.0": {
+   "drive": "moteus",
+   "fault": "encoder slipped",
+   "inertia": 0.00059,
+   "brake_ms": 60.0,
+   "hand_mm": 212.4,
+   "extra_mm": 4.9,
+   "notice_ms": 3.9
+  },
+  "moteus | processor frozen | 0.00031 | 10.0": {
+   "drive": "moteus",
+   "fault": "processor frozen",
+   "inertia": 0.00031,
+   "brake_ms": 10.0,
+   "hand_mm": 14.95,
+   "extra_mm": 3.27,
+   "notice_ms": 13.9
+  },
+  "moteus | encoder slipped | 0.00031 | 28.0": {
+   "drive": "moteus",
+   "fault": "encoder slipped",
+   "inertia": 0.00031,
+   "brake_ms": 28.0,
+   "hand_mm": 57.81,
+   "extra_mm": 3.54,
+   "notice_ms": 3.9
+  },
+  "moteus | stuck at full voltage, reversed | 0.00031 | 40.0": {
+   "drive": "moteus",
+   "fault": "stuck at full voltage, reversed",
+   "inertia": 0.00031,
+   "brake_ms": 40.0,
+   "hand_mm": 139.94,
+   "extra_mm": 34.71,
+   "notice_ms": 3.3
+  },
+  "moteus | encoder frozen | 0.00045 | 10.0": {
+   "drive": "moteus",
+   "fault": "encoder frozen",
+   "inertia": 0.00045,
+   "brake_ms": 10.0,
+   "hand_mm": 32.41,
+   "extra_mm": 23.75,
+   "notice_ms": 14.5
+  },
+  "moteus | healthy stop | 0.00045 | 28.0": {
+   "drive": "moteus",
+   "fault": "healthy stop",
+   "inertia": 0.00045,
+   "brake_ms": 28.0,
+   "hand_mm": 61.64,
+   "extra_mm": 0.0,
+   "notice_ms": 0.9
+  },
+  "moteus | processor frozen | 0.00045 | 40.0": {
+   "drive": "moteus",
+   "fault": "processor frozen",
+   "inertia": 0.00045,
+   "brake_ms": 40.0,
+   "hand_mm": 84.47,
+   "extra_mm": 0.08,
+   "notice_ms": 13.9
+  },
+  "moteus | encoder slipped | 0.00059 | 10.0": {
+   "drive": "moteus",
+   "fault": "encoder slipped",
+   "inertia": 0.00059,
+   "brake_ms": 10.0,
+   "hand_mm": 10.31,
+   "extra_mm": 4.89,
+   "notice_ms": 3.9
+  },
+  "moteus | stuck at full voltage, reversed | 0.00059 | 20.0": {
+   "drive": "moteus",
+   "fault": "stuck at full voltage, reversed",
+   "inertia": 0.00059,
+   "brake_ms": 20.0,
+   "hand_mm": 67.3,
+   "extra_mm": 36.34,
+   "notice_ms": 3.3
+  },
+  "moteus | encoder frozen | 0.00059 | 40.0": {
+   "drive": "moteus",
+   "fault": "encoder frozen",
+   "inertia": 0.00059,
+   "brake_ms": 40.0,
+   "hand_mm": 139.76,
+   "extra_mm": 30.64,
+   "notice_ms": 14.5
+  },
+  "moteus | stuck at full voltage, reversed | 0.00031 | 10.0": {
+   "drive": "moteus",
+   "fault": "stuck at full voltage, reversed",
+   "inertia": 0.00031,
+   "brake_ms": 10.0,
+   "hand_mm": 32.59,
+   "extra_mm": 24.65,
+   "notice_ms": 3.3
+  },
+  "moteus | encoder frozen | 0.00031 | 28.0": {
+   "drive": "moteus",
+   "fault": "encoder frozen",
+   "inertia": 0.00031,
+   "brake_ms": 28.0,
+   "hand_mm": 80.69,
+   "extra_mm": 28.99,
+   "notice_ms": 14.5
+  },
+  "moteus | healthy stop | 0.00031 | 60.0": {
+   "drive": "moteus",
+   "fault": "healthy stop",
+   "inertia": 0.00031,
+   "brake_ms": 60.0,
+   "hand_mm": 217.59,
+   "extra_mm": 0.0,
+   "notice_ms": 0.9
+  },
+  "moteus | processor frozen | 0.00045 | 10.0": {
+   "drive": "moteus",
+   "fault": "processor frozen",
+   "inertia": 0.00045,
+   "brake_ms": 10.0,
+   "hand_mm": 14.81,
+   "extra_mm": 3.45,
+   "notice_ms": 13.9
+  },
+  "moteus | encoder slipped | 0.00045 | 28.0": {
+   "drive": "moteus",
+   "fault": "encoder slipped",
+   "inertia": 0.00045,
+   "brake_ms": 28.0,
+   "hand_mm": 59.4,
+   "extra_mm": 3.72,
+   "notice_ms": 3.9
+  },
+  "moteus | stuck at full voltage, reversed | 0.00045 | 40.0": {
+   "drive": "moteus",
+   "fault": "stuck at full voltage, reversed",
+   "inertia": 0.00045,
+   "brake_ms": 40.0,
+   "hand_mm": 146.96,
+   "extra_mm": 36.84,
+   "notice_ms": 3.3
+  },
+  "moteus | encoder frozen | 0.00059 | 10.0": {
+   "drive": "moteus",
+   "fault": "encoder frozen",
+   "inertia": 0.00059,
+   "brake_ms": 10.0,
+   "hand_mm": 32.19,
+   "extra_mm": 23.85,
+   "notice_ms": 14.5
+  },
+  "moteus | healthy stop | 0.00059 | 28.0": {
+   "drive": "moteus",
+   "fault": "healthy stop",
+   "inertia": 0.00059,
+   "brake_ms": 28.0,
+   "hand_mm": 63.2,
+   "extra_mm": 0.0,
+   "notice_ms": 0.9
+  },
+  "moteus | processor frozen | 0.00059 | 40.0": {
+   "drive": "moteus",
+   "fault": "processor frozen",
+   "inertia": 0.00059,
+   "brake_ms": 40.0,
+   "hand_mm": 83.27,
+   "extra_mm": -0.27,
+   "notice_ms": 13.9
+  },
+  "reve | healthy stop | 0.00031 | 10.0": {
+   "drive": "reve",
+   "fault": "healthy stop",
+   "inertia": 0.00031,
+   "brake_ms": 10.0,
+   "hand_mm": 11.32,
+   "extra_mm": 0.0,
+   "notice_ms": 0.7
+  },
+  "reve | processor frozen | 0.00031 | 20.0": {
+   "drive": "reve",
+   "fault": "processor frozen",
+   "inertia": 0.00031,
+   "brake_ms": 20.0,
+   "hand_mm": 76.37,
+   "extra_mm": 59.02,
+   "notice_ms": 11.7
+  },
+  "reve | encoder slipped | 0.00031 | 40.0": {
+   "drive": "reve",
+   "fault": "encoder slipped",
+   "inertia": 0.00031,
+   "brake_ms": 40.0,
+   "hand_mm": 125.57,
+   "extra_mm": 7.67,
+   "notice_ms": 1.7
+  },
+  "reve | stuck at full voltage, reversed | 0.00031 | 60.0": {
+   "drive": "reve",
+   "fault": "stuck at full voltage, reversed",
+   "inertia": 0.00031,
+   "brake_ms": 60.0,
+   "hand_mm": 278.43,
+   "extra_mm": 70.89,
+   "notice_ms": 11.7
+  },
+  "reve | encoder frozen | 0.00045 | 20.0": {
+   "drive": "reve",
+   "fault": "encoder frozen",
+   "inertia": 0.00045,
+   "brake_ms": 20.0,
+   "hand_mm": 59.57,
+   "extra_mm": 28.64,
+   "notice_ms": 13.1
+  },
+  "reve | healthy stop | 0.00045 | 40.0": {
+   "drive": "reve",
+   "fault": "healthy stop",
+   "inertia": 0.00045,
+   "brake_ms": 40.0,
+   "hand_mm": 118.66,
+   "extra_mm": 0.0,
+   "notice_ms": 0.7
+  },
+  "reve | processor frozen | 0.00045 | 60.0": {
+   "drive": "reve",
+   "fault": "processor frozen",
+   "inertia": 0.00045,
+   "brake_ms": 60.0,
+   "hand_mm": 273.64,
+   "extra_mm": 64.89,
+   "notice_ms": 11.7
+  },
+  "reve | encoder slipped | 0.00059 | 20.0": {
+   "drive": "reve",
+   "fault": "encoder slipped",
+   "inertia": 0.00059,
+   "brake_ms": 20.0,
+   "hand_mm": 33.86,
+   "extra_mm": 6.65,
+   "notice_ms": 1.7
+  },
+  "reve | stuck at full voltage, reversed | 0.00059 | 28.0": {
+   "drive": "reve",
+   "fault": "stuck at full voltage, reversed",
+   "inertia": 0.00059,
+   "brake_ms": 28.0,
+   "hand_mm": 119.81,
+   "extra_mm": 64.14,
+   "notice_ms": 11.7
+  },
+  "reve | encoder frozen | 0.00059 | 60.0": {
+   "drive": "reve",
+   "fault": "encoder frozen",
+   "inertia": 0.00059,
+   "brake_ms": 60.0,
+   "hand_mm": 229.76,
+   "extra_mm": 38.22,
+   "notice_ms": 13.1
+  },
+  "reve | encoder slipped | 0.00031 | 10.0": {
+   "drive": "reve",
+   "fault": "encoder slipped",
+   "inertia": 0.00031,
+   "brake_ms": 10.0,
+   "hand_mm": 12.89,
+   "extra_mm": 6.11,
+   "notice_ms": 1.7
+  },
+  "reve | stuck at full voltage, reversed | 0.00031 | 20.0": {
+   "drive": "reve",
+   "fault": "stuck at full voltage, reversed",
+   "inertia": 0.00031,
+   "brake_ms": 20.0,
+   "hand_mm": 78.78,
+   "extra_mm": 62.85,
+   "notice_ms": 11.7
+  },
+  "reve | encoder frozen | 0.00031 | 40.0": {
+   "drive": "reve",
+   "fault": "encoder frozen",
+   "inertia": 0.00031,
+   "brake_ms": 40.0,
+   "hand_mm": 125.77,
+   "extra_mm": 34.97,
+   "notice_ms": 13.1
+  },
+  "reve | healthy stop | 0.00045 | 10.0": {
+   "drive": "reve",
+   "fault": "healthy stop",
+   "inertia": 0.00045,
+   "brake_ms": 10.0,
+   "hand_mm": 11.0,
+   "extra_mm": 0.0,
+   "notice_ms": 0.7
+  },
+  "reve | processor frozen | 0.00045 | 20.0": {
+   "drive": "reve",
+   "fault": "processor frozen",
+   "inertia": 0.00045,
+   "brake_ms": 20.0,
+   "hand_mm": 77.7,
+   "extra_mm": 58.31,
+   "notice_ms": 11.7
+  },
+  "reve | encoder slipped | 0.00045 | 40.0": {
+   "drive": "reve",
+   "fault": "encoder slipped",
+   "inertia": 0.00045,
+   "brake_ms": 40.0,
+   "hand_mm": 126.27,
+   "extra_mm": 7.6,
+   "notice_ms": 1.7
+  },
+  "reve | stuck at full voltage, reversed | 0.00045 | 60.0": {
+   "drive": "reve",
+   "fault": "stuck at full voltage, reversed",
+   "inertia": 0.00045,
+   "brake_ms": 60.0,
+   "hand_mm": 277.07,
+   "extra_mm": 69.53,
+   "notice_ms": 11.7
+  },
+  "reve | encoder frozen | 0.00059 | 20.0": {
+   "drive": "reve",
+   "fault": "encoder frozen",
+   "inertia": 0.00059,
+   "brake_ms": 20.0,
+   "hand_mm": 59.36,
+   "extra_mm": 28.69,
+   "notice_ms": 13.1
+  },
+  "reve | healthy stop | 0.00059 | 40.0": {
+   "drive": "reve",
+   "fault": "healthy stop",
+   "inertia": 0.00059,
+   "brake_ms": 40.0,
+   "hand_mm": 119.52,
+   "extra_mm": 0.0,
+   "notice_ms": 0.7
+  },
+  "reve | processor frozen | 0.00059 | 60.0": {
+   "drive": "reve",
+   "fault": "processor frozen",
+   "inertia": 0.00059,
+   "brake_ms": 60.0,
+   "hand_mm": 272.22,
+   "extra_mm": 63.84,
+   "notice_ms": 11.7
+  },
+  "reve | encoder frozen | 0.00031 | 10.0": {
+   "drive": "reve",
+   "fault": "encoder frozen",
+   "inertia": 0.00031,
+   "brake_ms": 10.0,
+   "hand_mm": 36.95,
+   "extra_mm": 25.63,
+   "notice_ms": 13.1
+  },
+  "reve | healthy stop | 0.00031 | 28.0": {
+   "drive": "reve",
+   "fault": "healthy stop",
+   "inertia": 0.00031,
+   "brake_ms": 28.0,
+   "hand_mm": 60.15,
+   "extra_mm": 0.0,
+   "notice_ms": 0.7
+  },
+  "reve | processor frozen | 0.00031 | 40.0": {
+   "drive": "reve",
+   "fault": "processor frozen",
+   "inertia": 0.00031,
+   "brake_ms": 40.0,
+   "hand_mm": 174.73,
+   "extra_mm": 64.69,
+   "notice_ms": 11.7
+  },
+  "reve | encoder slipped | 0.00045 | 10.0": {
+   "drive": "reve",
+   "fault": "encoder slipped",
+   "inertia": 0.00045,
+   "brake_ms": 10.0,
+   "hand_mm": 13.15,
+   "extra_mm": 6.08,
+   "notice_ms": 1.7
+  },
+  "reve | stuck at full voltage, reversed | 0.00045 | 20.0": {
+   "drive": "reve",
+   "fault": "stuck at full voltage, reversed",
+   "inertia": 0.00045,
+   "brake_ms": 20.0,
+   "hand_mm": 80.39,
+   "extra_mm": 61.95,
+   "notice_ms": 11.7
+  },
+  "reve | encoder frozen | 0.00045 | 40.0": {
+   "drive": "reve",
+   "fault": "encoder frozen",
+   "inertia": 0.00045,
+   "brake_ms": 40.0,
+   "hand_mm": 130.64,
+   "extra_mm": 34.32,
+   "notice_ms": 13.1
+  },
+  "reve | healthy stop | 0.00059 | 10.0": {
+   "drive": "reve",
+   "fault": "healthy stop",
+   "inertia": 0.00059,
+   "brake_ms": 10.0,
+   "hand_mm": 10.33,
+   "extra_mm": 0.0,
+   "notice_ms": 0.7
+  },
+  "reve | processor frozen | 0.00059 | 20.0": {
+   "drive": "reve",
+   "fault": "processor frozen",
+   "inertia": 0.00059,
+   "brake_ms": 20.0,
+   "hand_mm": 79.14,
+   "extra_mm": 57.67,
+   "notice_ms": 11.7
+  },
+  "reve | encoder slipped | 0.00059 | 40.0": {
+   "drive": "reve",
+   "fault": "encoder slipped",
+   "inertia": 0.00059,
+   "brake_ms": 40.0,
+   "hand_mm": 127.04,
+   "extra_mm": 7.52,
+   "notice_ms": 1.7
+  },
+  "reve | stuck at full voltage, reversed | 0.00059 | 60.0": {
+   "drive": "reve",
+   "fault": "stuck at full voltage, reversed",
+   "inertia": 0.00059,
+   "brake_ms": 60.0,
+   "hand_mm": 275.63,
+   "extra_mm": 68.46,
+   "notice_ms": 11.7
+  },
+  "reve | processor frozen | 0.00031 | 10.0": {
+   "drive": "reve",
+   "fault": "processor frozen",
+   "inertia": 0.00031,
+   "brake_ms": 10.0,
+   "hand_mm": 32.4,
+   "extra_mm": 54.51,
+   "notice_ms": 11.7
+  },
+  "reve | encoder slipped | 0.00031 | 28.0": {
+   "drive": "reve",
+   "fault": "encoder slipped",
+   "inertia": 0.00031,
+   "brake_ms": 28.0,
+   "hand_mm": 67.35,
+   "extra_mm": 7.2,
+   "notice_ms": 1.7
+  },
+  "reve | stuck at full voltage, reversed | 0.00031 | 40.0": {
+   "drive": "reve",
+   "fault": "stuck at full voltage, reversed",
+   "inertia": 0.00031,
+   "brake_ms": 40.0,
+   "hand_mm": 177.63,
+   "extra_mm": 69.2,
+   "notice_ms": 11.7
+  },
+  "reve | encoder frozen | 0.00045 | 10.0": {
+   "drive": "reve",
+   "fault": "encoder frozen",
+   "inertia": 0.00045,
+   "brake_ms": 10.0,
+   "hand_mm": 34.22,
+   "extra_mm": 24.6,
+   "notice_ms": 13.1
+  },
+  "reve | healthy stop | 0.00045 | 28.0": {
+   "drive": "reve",
+   "fault": "healthy stop",
+   "inertia": 0.00045,
+   "brake_ms": 28.0,
+   "hand_mm": 61.69,
+   "extra_mm": 0.0,
+   "notice_ms": 0.7
+  },
+  "reve | processor frozen | 0.00045 | 40.0": {
+   "drive": "reve",
+   "fault": "processor frozen",
+   "inertia": 0.00045,
+   "brake_ms": 40.0,
+   "hand_mm": 174.71,
+   "extra_mm": 63.65,
+   "notice_ms": 11.7
+  },
+  "reve | encoder slipped | 0.00059 | 10.0": {
+   "drive": "reve",
+   "fault": "encoder slipped",
+   "inertia": 0.00059,
+   "brake_ms": 10.0,
+   "hand_mm": 12.41,
+   "extra_mm": 6.06,
+   "notice_ms": 1.7
+  },
+  "reve | stuck at full voltage, reversed | 0.00059 | 20.0": {
+   "drive": "reve",
+   "fault": "stuck at full voltage, reversed",
+   "inertia": 0.00059,
+   "brake_ms": 20.0,
+   "hand_mm": 81.82,
+   "extra_mm": 61.32,
+   "notice_ms": 11.7
+  },
+  "reve | encoder frozen | 0.00059 | 40.0": {
+   "drive": "reve",
+   "fault": "encoder frozen",
+   "inertia": 0.00059,
+   "brake_ms": 40.0,
+   "hand_mm": 136.55,
+   "extra_mm": 34.27,
+   "notice_ms": 13.1
+  },
+  "reve | stuck at full voltage, reversed | 0.00031 | 10.0": {
+   "drive": "reve",
+   "fault": "stuck at full voltage, reversed",
+   "inertia": 0.00031,
+   "brake_ms": 10.0,
+   "hand_mm": 34.91,
+   "extra_mm": 57.84,
+   "notice_ms": 11.7
+  },
+  "reve | encoder frozen | 0.00031 | 28.0": {
+   "drive": "reve",
+   "fault": "encoder frozen",
+   "inertia": 0.00031,
+   "brake_ms": 28.0,
+   "hand_mm": 82.21,
+   "extra_mm": 30.33,
+   "notice_ms": 13.1
+  },
+  "reve | healthy stop | 0.00031 | 60.0": {
+   "drive": "reve",
+   "fault": "healthy stop",
+   "inertia": 0.00031,
+   "brake_ms": 60.0,
+   "hand_mm": 217.55,
+   "extra_mm": 0.0,
+   "notice_ms": 0.7
+  },
+  "reve | processor frozen | 0.00045 | 10.0": {
+   "drive": "reve",
+   "fault": "processor frozen",
+   "inertia": 0.00045,
+   "brake_ms": 10.0,
+   "hand_mm": 32.92,
+   "extra_mm": 54.06,
+   "notice_ms": 11.7
+  },
+  "reve | encoder slipped | 0.00045 | 28.0": {
+   "drive": "reve",
+   "fault": "encoder slipped",
+   "inertia": 0.00045,
+   "brake_ms": 28.0,
+   "hand_mm": 68.82,
+   "extra_mm": 7.13,
+   "notice_ms": 1.7
+  },
+  "reve | stuck at full voltage, reversed | 0.00045 | 40.0": {
+   "drive": "reve",
+   "fault": "stuck at full voltage, reversed",
+   "inertia": 0.00045,
+   "brake_ms": 40.0,
+   "hand_mm": 177.86,
+   "extra_mm": 67.92,
+   "notice_ms": 11.7
+  },
+  "reve | encoder frozen | 0.00059 | 10.0": {
+   "drive": "reve",
+   "fault": "encoder frozen",
+   "inertia": 0.00059,
+   "brake_ms": 10.0,
+   "hand_mm": 34.49,
+   "extra_mm": 26.72,
+   "notice_ms": 13.1
+  },
+  "reve | healthy stop | 0.00059 | 28.0": {
+   "drive": "reve",
+   "fault": "healthy stop",
+   "inertia": 0.00059,
+   "brake_ms": 28.0,
+   "hand_mm": 63.27,
+   "extra_mm": 0.0,
+   "notice_ms": 0.7
+  },
+  "reve | processor frozen | 0.00059 | 40.0": {
+   "drive": "reve",
+   "fault": "processor frozen",
+   "inertia": 0.00059,
+   "brake_ms": 40.0,
+   "hand_mm": 174.79,
+   "extra_mm": 62.67,
+   "notice_ms": 11.7
+  },
+  "reve | healthy stop | 0.00031 | 20.0": {
+   "drive": "reve",
+   "fault": "healthy stop",
+   "inertia": 0.00031,
+   "brake_ms": 20.0,
+   "hand_mm": 30.18,
+   "extra_mm": 0.0,
+   "notice_ms": 0.7
+  },
+  "reve | processor frozen | 0.00031 | 28.0": {
+   "drive": "reve",
+   "fault": "processor frozen",
+   "inertia": 0.00031,
+   "brake_ms": 28.0,
+   "hand_mm": 115.15,
+   "extra_mm": 61.89,
+   "notice_ms": 11.7
+  },
+  "reve | encoder slipped | 0.00031 | 60.0": {
+   "drive": "reve",
+   "fault": "encoder slipped",
+   "inertia": 0.00031,
+   "brake_ms": 60.0,
+   "hand_mm": 225.69,
+   "extra_mm": 8.14,
+   "notice_ms": 1.7
+  },
+  "reve | stuck at full voltage, reversed | 0.00045 | 10.0": {
+   "drive": "reve",
+   "fault": "stuck at full voltage, reversed",
+   "inertia": 0.00045,
+   "brake_ms": 10.0,
+   "hand_mm": 33.87,
+   "extra_mm": 57.24,
+   "notice_ms": 11.7
+  },
+  "reve | encoder frozen | 0.00045 | 28.0": {
+   "drive": "reve",
+   "fault": "encoder frozen",
+   "inertia": 0.00045,
+   "brake_ms": 28.0,
+   "hand_mm": 81.43,
+   "extra_mm": 31.18,
+   "notice_ms": 13.1
+  },
+  "reve | healthy stop | 0.00045 | 60.0": {
+   "drive": "reve",
+   "fault": "healthy stop",
+   "inertia": 0.00045,
+   "brake_ms": 60.0,
+   "hand_mm": 216.77,
+   "extra_mm": 0.0,
+   "notice_ms": 0.7
+  },
+  "reve | processor frozen | 0.00059 | 10.0": {
+   "drive": "reve",
+   "fault": "processor frozen",
+   "inertia": 0.00059,
+   "brake_ms": 10.0,
+   "hand_mm": 33.4,
+   "extra_mm": 53.63,
+   "notice_ms": 11.7
+  },
+  "reve | encoder slipped | 0.00059 | 28.0": {
+   "drive": "reve",
+   "fault": "encoder slipped",
+   "inertia": 0.00059,
+   "brake_ms": 28.0,
+   "hand_mm": 70.34,
+   "extra_mm": 7.07,
+   "notice_ms": 1.7
+  },
+  "reve | stuck at full voltage, reversed | 0.00059 | 40.0": {
+   "drive": "reve",
+   "fault": "stuck at full voltage, reversed",
+   "inertia": 0.00059,
+   "brake_ms": 40.0,
+   "hand_mm": 177.93,
+   "extra_mm": 66.95,
+   "notice_ms": 11.7
+  },
+  "reve | encoder slipped | 0.00031 | 20.0": {
+   "drive": "reve",
+   "fault": "encoder slipped",
+   "inertia": 0.00031,
+   "brake_ms": 20.0,
+   "hand_mm": 32.78,
+   "extra_mm": 6.74,
+   "notice_ms": 1.7
+  },
+  "reve | stuck at full voltage, reversed | 0.00031 | 28.0": {
+   "drive": "reve",
+   "fault": "stuck at full voltage, reversed",
+   "inertia": 0.00031,
+   "brake_ms": 28.0,
+   "hand_mm": 117.82,
+   "extra_mm": 66.05,
+   "notice_ms": 11.7
+  },
+  "reve | encoder frozen | 0.00031 | 60.0": {
+   "drive": "reve",
+   "fault": "encoder frozen",
+   "inertia": 0.00031,
+   "brake_ms": 60.0,
+   "hand_mm": 219.37,
+   "extra_mm": 38.6,
+   "notice_ms": 13.1
+  },
+  "reve | healthy stop | 0.00045 | 20.0": {
+   "drive": "reve",
+   "fault": "healthy stop",
+   "inertia": 0.00045,
+   "brake_ms": 20.0,
+   "hand_mm": 30.93,
+   "extra_mm": 0.0,
+   "notice_ms": 0.7
+  },
+  "reve | processor frozen | 0.00045 | 28.0": {
+   "drive": "reve",
+   "fault": "processor frozen",
+   "inertia": 0.00045,
+   "brake_ms": 28.0,
+   "hand_mm": 115.99,
+   "extra_mm": 61.02,
+   "notice_ms": 11.7
+  },
+  "reve | encoder slipped | 0.00045 | 60.0": {
+   "drive": "reve",
+   "fault": "encoder slipped",
+   "inertia": 0.00045,
+   "brake_ms": 60.0,
+   "hand_mm": 224.83,
+   "extra_mm": 8.06,
+   "notice_ms": 1.7
+  },
+  "reve | stuck at full voltage, reversed | 0.00059 | 10.0": {
+   "drive": "reve",
+   "fault": "stuck at full voltage, reversed",
+   "inertia": 0.00059,
+   "brake_ms": 10.0,
+   "hand_mm": 35.81,
+   "extra_mm": 56.81,
+   "notice_ms": 11.7
+  },
+  "reve | encoder frozen | 0.00059 | 28.0": {
+   "drive": "reve",
+   "fault": "encoder frozen",
+   "inertia": 0.00059,
+   "brake_ms": 28.0,
+   "hand_mm": 82.74,
+   "extra_mm": 31.62,
+   "notice_ms": 13.1
+  },
+  "reve | healthy stop | 0.00059 | 60.0": {
+   "drive": "reve",
+   "fault": "healthy stop",
+   "inertia": 0.00059,
+   "brake_ms": 60.0,
+   "hand_mm": 216.21,
+   "extra_mm": 0.0,
+   "notice_ms": 0.7
+  },
+  "reve | encoder frozen | 0.00031 | 20.0": {
+   "drive": "reve",
+   "fault": "encoder frozen",
+   "inertia": 0.00031,
+   "brake_ms": 20.0,
+   "hand_mm": 59.43,
+   "extra_mm": 29.25,
+   "notice_ms": 13.1
+  },
+  "reve | healthy stop | 0.00031 | 40.0": {
+   "drive": "reve",
+   "fault": "healthy stop",
+   "inertia": 0.00031,
+   "brake_ms": 40.0,
+   "hand_mm": 117.9,
+   "extra_mm": 0.0,
+   "notice_ms": 0.7
+  },
+  "reve | processor frozen | 0.00031 | 60.0": {
+   "drive": "reve",
+   "fault": "processor frozen",
+   "inertia": 0.00031,
+   "brake_ms": 60.0,
+   "hand_mm": 275.29,
+   "extra_mm": 66.02,
+   "notice_ms": 11.7
+  },
+  "reve | encoder slipped | 0.00045 | 20.0": {
+   "drive": "reve",
+   "fault": "encoder slipped",
+   "inertia": 0.00045,
+   "brake_ms": 20.0,
+   "hand_mm": 33.27,
+   "extra_mm": 6.7,
+   "notice_ms": 1.7
+  },
+  "reve | stuck at full voltage, reversed | 0.00045 | 28.0": {
+   "drive": "reve",
+   "fault": "stuck at full voltage, reversed",
+   "inertia": 0.00045,
+   "brake_ms": 28.0,
+   "hand_mm": 118.92,
+   "extra_mm": 64.96,
+   "notice_ms": 11.7
+  },
+  "reve | encoder frozen | 0.00045 | 60.0": {
+   "drive": "reve",
+   "fault": "encoder frozen",
+   "inertia": 0.00045,
+   "brake_ms": 60.0,
+   "hand_mm": 223.8,
+   "extra_mm": 38.15,
+   "notice_ms": 13.1
+  },
+  "reve | healthy stop | 0.00059 | 20.0": {
+   "drive": "reve",
+   "fault": "healthy stop",
+   "inertia": 0.00059,
+   "brake_ms": 20.0,
+   "hand_mm": 30.68,
+   "extra_mm": 0.0,
+   "notice_ms": 0.7
+  },
+  "reve | processor frozen | 0.00059 | 28.0": {
+   "drive": "reve",
+   "fault": "processor frozen",
+   "inertia": 0.00059,
+   "brake_ms": 28.0,
+   "hand_mm": 116.89,
+   "extra_mm": 60.18,
+   "notice_ms": 11.7
+  },
+  "reve | encoder slipped | 0.00059 | 60.0": {
+   "drive": "reve",
+   "fault": "encoder slipped",
+   "inertia": 0.00059,
+   "brake_ms": 60.0,
+   "hand_mm": 224.16,
+   "extra_mm": 7.95,
+   "notice_ms": 1.7
+  }
+ },
+ "wire": {
+  "heavy": {
+   "Revision E | processor frozen": {
+    "hand_mm": 88.88,
+    "extra_mm": 74.69
+   },
+   "Revision E with a fault wire | processor frozen": {
+    "hand_mm": 30.29,
+    "extra_mm": 4.07
+   },
+   "moteus | processor frozen": {
+    "hand_mm": 36.04,
+    "extra_mm": 8.62
+   },
+   "Revision E | stuck at full voltage": {
+    "hand_mm": 84.21,
+    "extra_mm": 68.0
+   },
+   "Revision E with a fault wire | stuck at full voltage": {
+    "hand_mm": 28.48,
+    "extra_mm": 1.94
+   },
+   "moteus | stuck at full voltage": {
+    "hand_mm": 7.15,
+    "extra_mm": 17.81
+   },
+   "Revision E | stuck at full voltage, reversed": {
+    "hand_mm": 91.18,
+    "extra_mm": 77.61
+   },
+   "Revision E with a fault wire | stuck at full voltage, reversed": {
+    "hand_mm": 32.41,
+    "extra_mm": 6.31
+   },
+   "moteus | stuck at full voltage, reversed": {
+    "hand_mm": 55.36,
+    "extra_mm": 33.35
+   },
+   "Revision E | healthy stop": {
+    "hand_mm": 28.15,
+    "extra_mm": 0.0
+   },
+   "Revision E with a fault wire | healthy stop": {
+    "hand_mm": 28.15,
+    "extra_mm": 0.0
+   },
+   "moteus | healthy stop": {
+    "hand_mm": 28.39,
+    "extra_mm": 0.0
+   }
+  },
+  "arm": {
+   "Revision E | processor frozen": {
+    "hand_mm": 24.5,
+    "extra_mm": 18.08
+   },
+   "Revision E with a fault wire | processor frozen": {
+    "hand_mm": 15.01,
+    "extra_mm": 0.31
+   },
+   "moteus | processor frozen": {
+    "hand_mm": 19.38,
+    "extra_mm": 9.85
+   },
+   "Revision E | stuck at full voltage": {
+    "hand_mm": 21.04,
+    "extra_mm": 14.61
+   },
+   "Revision E with a fault wire | stuck at full voltage": {
+    "hand_mm": 15.12,
+    "extra_mm": 2.52
+   },
+   "moteus | stuck at full voltage": {
+    "hand_mm": 45.13,
+    "extra_mm": 35.59
+   },
+   "Revision E | stuck at full voltage, reversed": {
+    "hand_mm": 22.9,
+    "extra_mm": 16.47
+   },
+   "Revision E with a fault wire | stuck at full voltage, reversed": {
+    "hand_mm": 15.22,
+    "extra_mm": 4.8
+   },
+   "moteus | stuck at full voltage, reversed": {
+    "hand_mm": 34.73,
+    "extra_mm": 32.01
+   },
+   "Revision E | healthy stop": {
+    "hand_mm": 15.05,
+    "extra_mm": 0.0
+   },
+   "Revision E with a fault wire | healthy stop": {
+    "hand_mm": 15.05,
+    "extra_mm": 0.0
+   },
+   "moteus | healthy stop": {
+    "hand_mm": 14.64,
+    "extra_mm": 0.0
+   }
+  }
+ },
+ "guard": {
+  "leg": {
+   "a": {
+    "motor angle sensor slips": {
+     "mm": 116.45,
+     "off_mm": 59.87,
+     "notice_ms": 8.28
+    },
+    "motor angle sensor freezes": {
+     "mm": 110.32,
+     "off_mm": 57.28,
+     "notice_ms": 13.72
+    },
+    "processor freezes": {
+     "mm": 40.98,
+     "off_mm": 28.05,
+     "notice_ms": 14.28
+    },
+    "stuck at full voltage": {
+     "mm": 35.22,
+     "off_mm": 34.61,
+     "notice_ms": 13.82
+    },
+    "stuck at full voltage, reversed": {
+     "mm": 89.88,
+     "off_mm": 95.94,
+     "notice_ms": 14.28
+    },
+    "program runs but adds wrong torque": {
+     "mm": 21.73,
+     "off_mm": 21.73,
+     "notice_ms": null
+    },
+    "one current reading dead": {
+     "mm": 3.74,
+     "off_mm": 3.74,
+     "notice_ms": null
+    },
+    "drive supply wire cut": {
+     "mm": 365.31,
+     "off_mm": 70.35,
+     "notice_ms": 170.28
+    },
+    "bus cable cut": {
+     "mm": 54.48,
+     "off_mm": 5.02,
+     "notice_ms": 15.84
+    },
+    "host stops": {
+     "mm": 53.85,
+     "off_mm": 18.18,
+     "notice_ms": 251.84
+    },
+    "card's own sensor slips": {
+     "mm": 94.42,
+     "off_mm": 32.21,
+     "notice_ms": 2.9
+    },
+    "card's own sensor freezes": {
+     "mm": 94.42,
+     "off_mm": 31.97,
+     "notice_ms": 3.83
+    },
+    "fault wire breaks": {
+     "mm": 1.96,
+     "off_mm": 1.96,
+     "notice_ms": null
+    }
+   },
+   "b": {
+    "motor angle sensor slips": {
+     "mm": 9.69,
+     "off_mm": 10.71,
+     "notice_ms": 3.53
+    },
+    "motor angle sensor freezes": {
+     "mm": 12.52,
+     "off_mm": 7.23,
+     "notice_ms": 17.72
+    },
+    "processor freezes": {
+     "mm": 104.41,
+     "off_mm": 40.3,
+     "notice_ms": 3.26
+    },
+    "stuck at full voltage": {
+     "mm": 98.45,
+     "off_mm": 37.14,
+     "notice_ms": 3.26
+    },
+    "stuck at full voltage, reversed": {
+     "mm": 108.25,
+     "off_mm": 43.25,
+     "notice_ms": 3.26
+    },
+    "program runs but adds wrong torque": {
+     "mm": 21.73,
+     "off_mm": 21.73,
+     "notice_ms": null
+    },
+    "one current reading dead": {
+     "mm": 18.69,
+     "off_mm": 9.83,
+     "notice_ms": 11.83
+    },
+    "drive supply wire cut": {
+     "mm": 44.84,
+     "off_mm": 36.71,
+     "notice_ms": 17.4
+    },
+    "bus cable cut": {
+     "mm": 22.9,
+     "off_mm": 2.53,
+     "notice_ms": 2.9
+    },
+    "host stops": {
+     "mm": 18.38,
+     "off_mm": 18.38,
+     "notice_ms": null
+    },
+    "card's own sensor slips": {
+     "mm": 1.96,
+     "off_mm": 1.96,
+     "notice_ms": null
+    },
+    "card's own sensor freezes": {
+     "mm": 1.96,
+     "off_mm": 1.96,
+     "notice_ms": null
+    },
+    "fault wire breaks": {
+     "mm": 7.17,
+     "off_mm": 1.02,
+     "notice_ms": 2.9
+    }
+   },
+   "c": {
+    "motor angle sensor slips": {
+     "mm": 116.45,
+     "off_mm": 59.87,
+     "notice_ms": 8.28
+    },
+    "motor angle sensor freezes": {
+     "mm": 110.32,
+     "off_mm": 57.28,
+     "notice_ms": 13.37
+    },
+    "processor freezes": {
+     "mm": 32.86,
+     "off_mm": 21.56,
+     "notice_ms": 14.28
+    },
+    "stuck at full voltage": {
+     "mm": 22.18,
+     "off_mm": 21.4,
+     "notice_ms": 14.28
+    },
+    "stuck at full voltage, reversed": {
+     "mm": 20.92,
+     "off_mm": 21.32,
+     "notice_ms": 14.28
+    },
+    "program runs but adds wrong torque": {
+     "mm": 21.73,
+     "off_mm": 21.73,
+     "notice_ms": null
+    },
+    "one current reading dead": {
+     "mm": 3.74,
+     "off_mm": 3.74,
+     "notice_ms": null
+    },
+    "drive supply wire cut": {
+     "mm": 365.45,
+     "off_mm": 72.99,
+     "notice_ms": 170.28
+    },
+    "bus cable cut": {
+     "mm": 33.22,
+     "off_mm": 4.96,
+     "notice_ms": 15.84
+    },
+    "host stops": {
+     "mm": 18.38,
+     "off_mm": 18.38,
+     "notice_ms": null
+    },
+    "card's own sensor slips": {
+     "mm": 111.03,
+     "off_mm": 30.97,
+     "notice_ms": 9.84
+    },
+    "card's own sensor freezes": {
+     "mm": 115.35,
+     "off_mm": 28.96,
+     "notice_ms": 15.53
+    },
+    "fault wire breaks": {
+     "mm": 1.96,
+     "off_mm": 1.96,
+     "notice_ms": null
+    }
+   },
+   "d": {
+    "motor angle sensor slips": {
+     "mm": 138.54,
+     "off_mm": 72.84,
+     "notice_ms": 8.28
+    },
+    "motor angle sensor freezes": {
+     "mm": 90.82,
+     "off_mm": 40.65,
+     "notice_ms": 13.37
+    },
+    "processor freezes": {
+     "mm": 32.86,
+     "off_mm": 21.56,
+     "notice_ms": 14.28
+    },
+    "stuck at full voltage": {
+     "mm": 22.18,
+     "off_mm": 21.4,
+     "notice_ms": 13.82
+    },
+    "stuck at full voltage, reversed": {
+     "mm": 20.92,
+     "off_mm": 21.32,
+     "notice_ms": 14.28
+    },
+    "program runs but adds wrong torque": {
+     "mm": 96.74,
+     "off_mm": 25.95,
+     "notice_ms": 12.28
+    },
+    "one current reading dead": {
+     "mm": 289.53,
+     "off_mm": 6.2,
+     "notice_ms": 256.28
+    },
+    "drive supply wire cut": {
+     "mm": 365.31,
+     "off_mm": 70.35,
+     "notice_ms": 170.28
+    },
+    "bus cable cut": {
+     "mm": 33.22,
+     "off_mm": 4.96,
+     "notice_ms": 15.84
+    },
+    "host stops": {
+     "mm": 53.85,
+     "off_mm": 18.18,
+     "notice_ms": 251.84
+    },
+    "card's own sensor slips": {
+     "mm": 10.42,
+     "off_mm": 1.33,
+     "notice_ms": 2.9
+    },
+    "card's own sensor freezes": {
+     "mm": 10.42,
+     "off_mm": 1.22,
+     "notice_ms": 3.53
+    },
+    "fault wire breaks": {
+     "mm": 1.96,
+     "off_mm": 1.96,
+     "notice_ms": null
+    }
+   },
+   "f": {
+    "motor angle sensor slips": {
+     "mm": 9.69,
+     "off_mm": 10.71,
+     "notice_ms": 3.53
+    },
+    "motor angle sensor freezes": {
+     "mm": 12.52,
+     "off_mm": 7.23,
+     "notice_ms": 11.1
+    },
+    "processor freezes": {
+     "mm": 104.41,
+     "off_mm": 40.3,
+     "notice_ms": 3.26
+    },
+    "stuck at full voltage": {
+     "mm": 98.45,
+     "off_mm": 37.14,
+     "notice_ms": 3.26
+    },
+    "stuck at full voltage, reversed": {
+     "mm": 108.25,
+     "off_mm": 43.25,
+     "notice_ms": 3.26
+    },
+    "program runs but adds wrong torque": {
+     "mm": 96.74,
+     "off_mm": 25.95,
+     "notice_ms": 12.28
+    },
+    "one current reading dead": {
+     "mm": 18.69,
+     "off_mm": 9.83,
+     "notice_ms": 11.83
+    },
+    "drive supply wire cut": {
+     "mm": 44.84,
+     "off_mm": 36.71,
+     "notice_ms": 17.4
+    },
+    "bus cable cut": {
+     "mm": 22.9,
+     "off_mm": 2.53,
+     "notice_ms": 2.9
+    },
+    "host stops": {
+     "mm": 53.85,
+     "off_mm": 18.0,
+     "notice_ms": 101.84
+    },
+    "card's own sensor slips": {
+     "mm": 5.43,
+     "off_mm": 1.02,
+     "notice_ms": 2.9
+    },
+    "card's own sensor freezes": {
+     "mm": 29.54,
+     "off_mm": 1.76,
+     "notice_ms": 15.53
+    },
+    "fault wire breaks": {
+     "mm": 5.43,
+     "off_mm": 1.02,
+     "notice_ms": 2.9
+    }
+   },
+   "e": {
+    "motor angle sensor slips": {
+     "mm": 9.02,
+     "off_mm": 10.06,
+     "notice_ms": 2.9
+    },
+    "motor angle sensor freezes": {
+     "mm": 18.57,
+     "off_mm": 9.04,
+     "notice_ms": 11.82
+    },
+    "processor freezes": {
+     "mm": 100.64,
+     "off_mm": 40.04,
+     "notice_ms": 3.15
+    },
+    "stuck at full voltage": {
+     "mm": 97.18,
+     "off_mm": 38.49,
+     "notice_ms": 3.15
+    },
+    "stuck at full voltage, reversed": {
+     "mm": 103.92,
+     "off_mm": 41.86,
+     "notice_ms": 3.15
+    },
+    "program runs but adds wrong torque": {
+     "mm": 82.17,
+     "off_mm": 24.84,
+     "notice_ms": 8.28
+    },
+    "one current reading dead": {
+     "mm": 8.96,
+     "off_mm": 10.16,
+     "notice_ms": 6.83
+    },
+    "drive supply wire cut": {
+     "mm": 27.09,
+     "off_mm": 10.58,
+     "notice_ms": 13.83
+    },
+    "bus cable cut": {
+     "mm": 18.95,
+     "off_mm": 1.52,
+     "notice_ms": 2.9
+    },
+    "host stops": {
+     "mm": 47.57,
+     "off_mm": 1.29,
+     "notice_ms": 101.84
+    },
+    "card's own sensor slips": {
+     "mm": 6.36,
+     "off_mm": 1.19,
+     "notice_ms": 2.9
+    },
+    "card's own sensor freezes": {
+     "mm": 29.67,
+     "off_mm": 1.73,
+     "notice_ms": 15.53
+    },
+    "fault wire breaks": {
+     "mm": 6.36,
+     "off_mm": 1.19,
+     "notice_ms": 2.9
+    }
+   }
+  },
+  "arm": {
+   "d": {
+    "motor angle sensor slips": {
+     "mm": 70.1,
+     "off_mm": 22.27,
+     "notice_ms": 8.2
+    },
+    "motor angle sensor freezes": {
+     "mm": 67.22,
+     "off_mm": 16.84,
+     "notice_ms": 16.98
+    },
+    "processor freezes": {
+     "mm": 39.35,
+     "off_mm": 11.98,
+     "notice_ms": 14.2
+    },
+    "stuck at full voltage": {
+     "mm": 28.63,
+     "off_mm": 34.17,
+     "notice_ms": 10.98
+    },
+    "stuck at full voltage, reversed": {
+     "mm": 63.15,
+     "off_mm": 19.91,
+     "notice_ms": 8.2
+    },
+    "program runs but adds wrong torque": {
+     "mm": 52.74,
+     "off_mm": 13.16,
+     "notice_ms": 12.98
+    },
+    "one current reading dead": {
+     "mm": 346.01,
+     "off_mm": 8.47,
+     "notice_ms": 328.02
+    },
+    "drive supply wire cut": {
+     "mm": 358.0,
+     "off_mm": 20.19,
+     "notice_ms": 158.02
+    },
+    "bus cable cut": {
+     "mm": 35.83,
+     "off_mm": 6.86,
+     "notice_ms": 14.98
+    },
+    "host stops": {
+     "mm": 53.69,
+     "off_mm": 25.0,
+     "notice_ms": 249.01
+    },
+    "card's own sensor slips": {
+     "mm": 6.54,
+     "off_mm": 8.06,
+     "notice_ms": 2.98
+    },
+    "card's own sensor freezes": {
+     "mm": 51.37,
+     "off_mm": 8.06,
+     "notice_ms": 32.98
+    },
+    "fault wire breaks": {
+     "mm": 4.78,
+     "off_mm": 4.78,
+     "notice_ms": null
+    }
+   },
+   "f": {
+    "motor angle sensor slips": {
+     "mm": 17.06,
+     "off_mm": 7.66,
+     "notice_ms": 3.2
+    },
+    "motor angle sensor freezes": {
+     "mm": 66.34,
+     "off_mm": 16.57,
+     "notice_ms": 16.98
+    },
+    "processor freezes": {
+     "mm": 44.29,
+     "off_mm": 16.97,
+     "notice_ms": 3.2
+    },
+    "stuck at full voltage": {
+     "mm": 43.51,
+     "off_mm": 16.31,
+     "notice_ms": 3.2
+    },
+    "stuck at full voltage, reversed": {
+     "mm": 47.5,
+     "off_mm": 17.72,
+     "notice_ms": 3.2
+    },
+    "program runs but adds wrong torque": {
+     "mm": 52.74,
+     "off_mm": 13.16,
+     "notice_ms": 12.98
+    },
+    "one current reading dead": {
+     "mm": 149.54,
+     "off_mm": 6.79,
+     "notice_ms": 58.02
+    },
+    "drive supply wire cut": {
+     "mm": 327.84,
+     "off_mm": 14.95,
+     "notice_ms": 146.02
+    },
+    "bus cable cut": {
+     "mm": 19.79,
+     "off_mm": 7.62,
+     "notice_ms": 2.98
+    },
+    "host stops": {
+     "mm": 56.51,
+     "off_mm": 24.64,
+     "notice_ms": 100.98
+    },
+    "card's own sensor slips": {
+     "mm": 3.86,
+     "off_mm": 7.97,
+     "notice_ms": 2.98
+    },
+    "card's own sensor freezes": {
+     "mm": 51.4,
+     "off_mm": 8.45,
+     "notice_ms": 32.98
+    },
+    "fault wire breaks": {
+     "mm": 3.86,
+     "off_mm": 7.97,
+     "notice_ms": 2.98
+    }
+   }
+  }
+ },
+ "faultwire": {
+  "leg": {
+   "alive_bought": {
+    "full voltage reversed, program alive": {
+     "mm": 58.5,
+     "off_mm": 82.7
+    },
+    "full voltage, program alive": {
+     "mm": 31.0,
+     "off_mm": 11.4
+    }
+   },
+   "alive_reve": {
+    "full voltage reversed, program alive": {
+     "mm": 7.1,
+     "off_mm": 37.0
+    },
+    "full voltage, program alive": {
+     "mm": 3.5,
+     "off_mm": 34.1
+    }
+   },
+   "alive_checked": {
+    "full voltage, program alive": {
+     "mm": 2.6,
+     "off_mm": 32.5
+    },
+    "full voltage reversed, program alive": {
+     "mm": 7.5,
+     "off_mm": 37.5
+    }
+   },
+   "reve": {
+    "stuck at full voltage": {
+     "mm": 2.6,
+     "off_mm": 31.6
+    },
+    "processor frozen": {
+     "mm": 5.1,
+     "off_mm": 35.3
+    },
+    "stuck at full voltage, reversed": {
+     "mm": 7.5,
+     "off_mm": 37.8
+    }
+   },
+   "sweep": {
+    "moteus, watchdog and wire": {
+     "10": 16.7,
+     "20": 38.1,
+     "28": 73.8,
+     "40": 129.6,
+     "60": 225.6
+    },
+    "moteus, wire and reset lead, no watchdog": {
+     "10": 14.2,
+     "20": 45.2,
+     "28": 81.3,
+     "40": 137.1,
+     "60": 233.2
+    },
+    "Revision E with its wire": {
+     "10": 16.5,
+     "20": 37.8,
+     "28": 73.5,
+     "40": 129.3,
+     "60": 225.2
+    }
+   }
+  },
+  "arm": {
+   "alive_bought": {
+    "full voltage reversed, program alive": {
+     "mm": 40.2,
+     "off_mm": 43.5
+    },
+    "full voltage, program alive": {
+     "mm": 33.9,
+     "off_mm": 38.3
+    }
+   },
+   "alive_reve": {
+    "full voltage reversed, program alive": {
+     "mm": 11.0,
+     "off_mm": 19.8
+    },
+    "full voltage, program alive": {
+     "mm": 2.6,
+     "off_mm": 15.0
+    }
+   },
+   "alive_checked": {
+    "full voltage reversed, program alive": {
+     "mm": 4.0,
+     "off_mm": 16.8
+    },
+    "full voltage, program alive": {
+     "mm": 3.5,
+     "off_mm": 17.3
+    }
+   },
+   "reve": {
+    "processor frozen": {
+     "mm": 0.5,
+     "off_mm": 16.4
+    },
+    "stuck at full voltage": {
+     "mm": 3.4,
+     "off_mm": 16.5
+    },
+    "stuck at full voltage, reversed": {
+     "mm": 4.3,
+     "off_mm": 17.0
+    }
+   },
+   "sweep": {
+    "moteus, watchdog and wire": {
+     "20": 17.1,
+     "60": 85.7
+    },
+    "moteus, wire and reset lead, no watchdog": {
+     "20": 16.6,
+     "60": 82.9
+    },
+    "Revision E with its wire": {
+     "20": 17.0,
+     "60": 86.2
+    }
+   },
+   "healthy": {
+    "20": 16.9,
+    "60": 82.4
+   }
+  }
+ },
+ "short": {
+  "c1 20 mOhm bare": {
+   "cases": 36,
+   "fails_amplifier": 34,
+   "fails_phase": 6,
+   "fails_limit": 34,
+   "fet_A": 384.863036
+  },
+  "c1 20 mOhm, two small diodes": {
+   "cases": 36,
+   "fails_amplifier": 0,
+   "fails_phase": 5,
+   "fails_limit": 5,
+   "fet_A": 384.86292
+  },
+  "c1 20 mOhm, small diodes and power diode": {
+   "cases": 36,
+   "fails_amplifier": 0,
+   "fails_phase": 0,
+   "fails_limit": 0,
+   "fet_A": 384.857518
+  },
+  "Revision E 20 mOhm in the motor lead": {
+   "cases": 36,
+   "fails_amplifier": 0,
+   "fails_phase": 0,
+   "fails_limit": 0,
+   "fet_A": 296.205397
+  }
+ },
+ "fresh": {
+  "moteus, own task loop": [
+   36,
+   48
+  ],
+  "moteus, finest range": [
+   35,
+   48
+  ],
+  "Revision E, 400 ns": [
+   46,
+   48
+  ],
+  "moteus, newer settings": [
+   47,
+   48
+  ],
+  "moteus, newer settings, coarse range": [
+   48,
+   48
+  ],
+  "Revision E, newer settings": [
+   46,
+   48
+  ]
+ },
+ "weak": {
+  "leg": {
+   "bought": {
+    "0.12": {
+     "mm": 261.5,
+     "off_mm": 111.0
+    },
+    "0.2": {
+     "mm": 141.4,
+     "off_mm": 113.1
+    },
+    "0.25": {
+     "mm": 139.1,
+     "off_mm": 119.4
+    },
+    "0.3": {
+     "mm": 137.1,
+     "off_mm": 128.1
+    },
+    "0.4": {
+     "mm": 115.6,
+     "off_mm": 108.6
+    },
+    "0.5": {
+     "mm": 46.5,
+     "off_mm": 74.6
+    },
+    "0.7": {
+     "mm": 54.8,
+     "off_mm": 68.1
+    },
+    "1": {
+     "mm": 62.0,
+     "off_mm": 74.4
+    }
+   },
+   "checked": {
+    "0.12": {
+     "mm": 261.5,
+     "off_mm": 111.0
+    },
+    "0.2": {
+     "mm": 141.4,
+     "off_mm": 113.1
+    },
+    "0.25": {
+     "mm": 139.1,
+     "off_mm": 119.4
+    },
+    "0.3": {
+     "mm": 137.1,
+     "off_mm": 128.1
+    },
+    "0.4": {
+     "mm": 76.2,
+     "off_mm": 76.4
+    },
+    "0.5": {
+     "mm": 38.1,
+     "off_mm": 68.1
+    },
+    "0.7": {
+     "mm": 9.8,
+     "off_mm": 36.2
+    },
+    "1": {
+     "mm": 10.0,
+     "off_mm": 36.4
+    }
+   },
+   "reve": {
+    "0.12": {
+     "mm": 227.2,
+     "off_mm": 104.8
+    },
+    "0.2": {
+     "mm": 139.9,
+     "off_mm": 121.4
+    },
+    "0.25": {
+     "mm": 131.5,
+     "off_mm": 126.1
+    },
+    "0.3": {
+     "mm": 138.9,
+     "off_mm": 133.9
+    },
+    "0.4": {
+     "mm": 32.6,
+     "off_mm": 62.7
+    },
+    "0.5": {
+     "mm": 8.2,
+     "off_mm": 35.2
+    },
+    "0.7": {
+     "mm": 7.1,
+     "off_mm": 34.8
+    },
+    "1": {
+     "mm": 7.0,
+     "off_mm": 34.7
+    }
+   }
+  },
+  "arm": {
+   "bought": {
+    "0.12": {
+     "mm": 40.6,
+     "off_mm": 49.4
+    },
+    "0.2": {
+     "mm": 39.0,
+     "off_mm": 47.0
+    },
+    "0.25": {
+     "mm": 39.3,
+     "off_mm": 48.1
+    },
+    "0.3": {
+     "mm": 47.2,
+     "off_mm": 56.0
+    },
+    "0.4": {
+     "mm": 37.9,
+     "off_mm": 46.6
+    },
+    "0.5": {
+     "mm": 33.0,
+     "off_mm": 40.2
+    },
+    "0.7": {
+     "mm": 35.9,
+     "off_mm": 38.1
+    },
+    "1": {
+     "mm": 42.1,
+     "off_mm": 44.3
+    }
+   },
+   "checked": {
+    "0.12": {
+     "mm": 40.6,
+     "off_mm": 49.4
+    },
+    "0.2": {
+     "mm": 39.0,
+     "off_mm": 47.0
+    },
+    "0.25": {
+     "mm": 39.3,
+     "off_mm": 48.1
+    },
+    "0.3": {
+     "mm": 47.2,
+     "off_mm": 56.0
+    },
+    "0.4": {
+     "mm": 26.7,
+     "off_mm": 35.5
+    },
+    "0.5": {
+     "mm": 9.8,
+     "off_mm": 19.0
+    },
+    "0.7": {
+     "mm": 6.9,
+     "off_mm": 16.1
+    },
+    "1": {
+     "mm": 4.6,
+     "off_mm": 15.5
+    }
+   },
+   "reve": {
+    "0.12": {
+     "mm": 41.1,
+     "off_mm": 49.8
+    },
+    "0.2": {
+     "mm": 41.2,
+     "off_mm": 48.3
+    },
+    "0.25": {
+     "mm": 39.1,
+     "off_mm": 46.2
+    },
+    "0.3": {
+     "mm": 36.9,
+     "off_mm": 41.8
+    },
+    "0.4": {
+     "mm": 41.3,
+     "off_mm": 46.3
+    },
+    "0.5": {
+     "mm": 39.2,
+     "off_mm": 46.6
+    },
+    "0.7": {
+     "mm": 22.9,
+     "off_mm": 30.3
+    },
+    "1": {
+     "mm": 9.0,
+     "off_mm": 21.4
+    }
+   }
+  }
+ },
+ "stop_boards": {
+  "logic": {
+   "design": 214.0,
+   "bench": 231.0
+  },
+  "branch": {
+   "design": 79.0,
+   "bench": 83.0
+  }
+ }
+}

@@ -1,0 +1,56 @@
+id,item,low,likely,high,unit,basis,date,label,source
+force_F,Force sensor and attachment for a finger joint,30,60,120,joint,qty 8,2026-12-14,project estimate,b4a9646:revc/reference/install-budgets.csv load P
+force_A,Force sensor and attachment for an arm joint,48,95,190,joint,qty 8,2026-12-14,project estimate,b4a9646:revc/reference/install-budgets.csv load arm
+force_H,Force sensor and attachment for a heavy joint,75,150,300,joint,qty 8,2026-12-14,project estimate,b4a9646:revc/reference/install-budgets.csv load H
+motor_F,Bare motor and gearbox for a finger joint,35,70,140,joint,unspecified part,2026-12-14,project estimate,b4a9646:revc/reference/install-budgets.csv base P
+motor_A,Bare motor and gearbox for an arm joint,90,220,330,joint,unspecified part,2026-12-14,project estimate,b4a9646:revc/reference/install-budgets.csv base arm
+motor_H,Bare motor and gearbox for a heavy joint,150,380,570,joint,unspecified part,2026-12-14,project estimate,b4a9646:revc/reference/install-budgets.csv base H
+enc_two,Motor and output position sensors for a custom card,30,45,70,joint,qty 24,2026-12-14,project estimate,b4a9646:revc/reference/install-budgets.csv position
+enc_out,Output position sensor only (moteus carries a rotor sensor),15,24,40,joint,MA600 breakout USD 24,2026-12-21,"reseller listing, search index only",https://reach.dog/shop/mjbots-robotic-systems/products/ma600-breakout
+enc_chip,Rotor sensor chip fitted on the lean custom card,4,8,15,joint,,2026-12-21,estimate,architecture judgment
+servo_rail,12 V or 5 V converter per eight bus servos,20,40,80,converter,ST3215 takes 6 to 12.6 V,2026-12-21,estimate,architecture judgment
+c1,moteus-c1,61,65,69,tier,tiers 1/10/100,2026-12-21,documented by vendor (project snapshot),b4a9646:reve/reference/drives.csv c1
+r4,moteus-r4.11,78,86,94,tier,tiers 1/10/100,2026-12-21,"documented, search index only",market/market.csv moteus-r4.11
+x1,moteus-x1,155,165,175,tier,tiers 1/10/100,2026-12-21,documented by vendor (project snapshot),b4a9646:reve/reference/drives.csv x1
+fan,12 V fan for moteus-x1,25,32,40,joint,qty 1,2026-12-21,documented by vendor (project snapshot),b4a9646:reve/reference/drives.csv x1 option_USD
+everest,Novanta Everest XCR drive with certified torque-off input,645.22,797.90,900,joint,sample price 1-9. Volume price unknown,2026-12-21,documented by vendor,https://novanta.com/robotics-automation/product/everest/
+g431,ST B-G431B-ESC1 drive board (EUR 16.27),17,19,30,joint,qty 1. EUR at an assumed 1.17,2026-12-21,"documented, search index only",market/market.csv ST B-G431B-ESC1
+g431_fw,Own firmware wiring encoder and CAN work per B-G431B board,5,15,40,joint,,2026-12-21,estimate,architecture judgment
+servo_F,"Bus servo with motor, gear, drive and encoder (ST3215 to XC330)",17,27.5,110,joint,"ST3215 16.99-21.99, XL330-M288-T 27.49, XC330 EUR 92",2026-12-21,"documented, search index only",market/market.csv ST3215; https://robotis.us/dynamixel-xl330-m288-t
+rs00,RobStride 00 actuator 5 N.m rated 14 N.m peak,100,125,160,joint,qty 1 before tax,2026-11-18,documented by reseller,https://files.seeedstudio.com/Bazaar/product_pdf/100083284.pdf
+rs02,RobStride 02 actuator 7 N.m rated 17 N.m peak,115,145,195,joint,qty 1 before tax,2026-11-11,documented by reseller,https://files.seeedstudio.com/Bazaar/product_pdf/100064875.pdf
+rs03,RobStride 03 actuator 21 N.m rated 60 N.m peak,160,225,300,joint,qty 1 before tax,2026-11-11,documented by reseller,https://files.seeedstudio.com/Bazaar/product_pdf/100081690.pdf
+brake_motor,One 24 V power-off brake on the motor shaft,33.2,60,160,joint,"4 N.m static USD 38.91, 33.20 discounted",2026-12-21,documented by vendor plus fitting allowance,https://www.omc-stepperonline.com/brake
+brake_arm_out,One 24 V power-off brake on the arm output,39,75,240,joint,4 N.m static against 3.2 N.m rated load,2026-12-21,documented by vendor plus fitting allowance,https://www.omc-stepperonline.com/brake
+brake_heavy_out,One power-off brake on the heavy joint output,175,350,525,joint,30 N.m class. No quote,2026-12-14,project estimate,b4a9646:revc/reference/install-budgets.csv direct brake H
+sup_scale,Supervisor card relative to the project board cost model,0.6,1,1.8,ratio,see audit.json supervisor,2026-12-21,estimate,architecture/audit.py
+card_scale,Custom motor card relative to the project board cost model,0.8,1,1.5,ratio,"unlaid boards, guessed small parts",2026-12-21,estimate,architecture/audit.py
+resistor,Clamp resistor with heat path per supervisor card,10,25,50,card,,2026-12-21,estimate,architecture judgment
+bank,Extra supply capacitors beside each loaded bought drive or actuator,10,20,35,joint,eight Panasonic EEH-ZS1J151V at 1.98 plus a carrier,2026-12-14,project listing plus estimate,b4a9646:revc/reference/interface-prices.csv
+hub,Sensor hub processor per four loaded joints (Teensy 4.1),26.49,31.5,45,hub,tiers 1/25/100,2026-12-21,documented by vendor,https://www.sparkfun.com/teensy-4-1.html
+adc,Bridge amplifier board per force sensor,6,12,30,joint,NAU7802 USD 5.95 is the floor,2026-12-21,documented by vendor plus wiring allowance,https://www.adafruit.com/product/4538
+port,CAN FD port on the robot computer,23.5,39,115,port,"Waveshare 46.99 per two, mjcanfd-usb-1x 39, PEAK EUR 392 per four",2026-12-21,documented by vendor,market/market.csv
+gateway,Custom gateway card per four motors,45,56,80,card,qty 6,2026-12-14,project estimate,architecture/audit.json region gateway-spi
+harness,Wiring and connectors for 24 joints,650,1034,1700,24 joints,,2026-12-14,project estimate,architecture/audit.json region harness
+leads,Motor leads and connectors saved per integrated actuator,6,10,14,joint,two MR60 pairs at 4.99,2026-12-14,project estimate,b4a9646:revc/reference/install-budgets.csv motor pair
+main,"Main contactor, fuse, precharge, meter and network switch for 24 joints",250,432,800,24 joints,main control 180 + supervision 120 + links 132,2026-12-14,project estimate,architecture/audit.json region
+mount,Mounts and heat plates per joint,8,15,35,joint,project total 366 for 24,2026-12-14,project estimate,architecture/audit.json region mount
+labour_rate,Assembly and commissioning labour,30,45,90,hour,,2026-12-14,project estimate,b4a9646:revc/workshop.py labor_hour
+minutes,Fit wire and calibrate one joint,15,26,60,joint,625 min for 24 joints,2026-12-14,project estimate,architecture/audit.json region labour_minutes
+spares,Spares as a share of drives actuators and cards,0.05,0.1,0.2,ratio,project total charges none,2026-12-21,estimate,architecture judgment
+landed,Shipping tariff and handling on all bought parts and boards,1,1.1,1.4,ratio,project total charges none,2026-12-21,estimate,architecture judgment
+rate_eng,Engineering hour,75,100,160,hour,,2026-12-14,project estimate,b4a9646:docs/rev-c/ECONOMICS.md
+h_custom,Extra hours to design lay out debug and validate the motor card and its firmware,1000,2500,6000,hour,maxon says 6 to 12 months from scratch,2026-12-21,estimate,https://www.engineersireland.ie/Engineers-Journal/News/customised-controllers-maximise-your-options-with-maxon-motor
+h_custom_keep,Extra hours over three years to maintain that firmware and replace obsolete parts,300,900,2400,hour,,2026-12-21,estimate,architecture judgment
+proto_custom,Prototype runs respins emissions testing and a production tester for the motor card,15000,50000,140000,program,,2026-12-21,estimate,architecture judgment
+h_super,Hours to design and validate the small supervisor card,150,350,900,hour,,2026-12-21,estimate,architecture judgment
+proto_super,Prototype runs and tester for the supervisor card,2000,6000,15000,program,,2026-12-21,estimate,architecture judgment
+h_g431,Hours to port and validate firmware for a bare B-G431B board,200,500,1500,hour,,2026-12-21,estimate,architecture judgment
+fixture,Calibration and load-test fixture,500,1500,6000,program,same for every option,2026-12-21,estimate,architecture judgment
+rs04,"RobStride 04 actuator 40 N.m rated turning, 28.5 N.m locked, 120 N.m peak",200,255,340,joint,qty 1 before tax,2026-12-21,documented by reseller,https://www.seeedstudio.com (page p-6775); ratings data/raw/gearing/rsspec.pdf
+stop_lead,"Lead from the stop card to one drive: reset pin on moteus and ST, torque-off input on Everest",4,10,22,joint,USD 21.66 at 5 and 7.43 at 50 and 3.97 at 500,2026-12-21,estimate,studies/mincustom/bom.csv A-tail
+stop_solder,Extra work to solder the reset wire on a B-G431B board and check it,2,5,15,joint,about 7 minutes,2026-12-21,estimate,architecture judgment
+stop_card,"Same isolated stop input built into a custom card: receiver, two AND gates, plug and lead",2,5,12,joint,,2026-12-21,estimate,studies/mincustom/bom.csv C veto lines plus plug
+stop_out,One stop output and connector on the branch card,0.5,1.5,4,joint,,2026-12-21,estimate,studies/mincustom/bom.csv A-hub permit lines
+h_stop,Extra hours to design and prove one stop per joint with a start-up test,70,150,350,hour,,2026-12-21,estimate,studies/mincustom/designs.py A + B less B
+proto_stop,Prototypes for the joint stops,1000,3000,7000,program,,2026-12-21,estimate,studies/mincustom/designs.py A + B less B

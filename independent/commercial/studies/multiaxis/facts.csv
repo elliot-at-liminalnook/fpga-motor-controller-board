@@ -1,0 +1,45 @@
+id,value,unit,label,source
+g4_clock,170,MHz,documented by vendor,ST DS12288 Rev 6 p. 14
+g4_pwm_sets,11,three-output groups,documented by vendor,"DS12288 p. 36-37: TIM1 TIM8 TIM20 and TIM2 TIM3 TIM4 TIM5 with 4 channels each (7 groups); p. 1: 12 HRTIM outputs (4 groups). Pin conflicts not checked"
+g4_adc,5,converters,documented by vendor,DS12288 p. 14 (4 Msps each)
+g4_adc_us,0.5,us per reading,estimate,"0.25 us at 4 Msps (DS12288 p. 14), doubled for a longer sampling time"
+g4_ain,42,analog pins,documented by vendor,DS12288 p. 16 (80 pins and up); 26 on the 64-pin part
+h7_clock,480,MHz,documented by vendor,ST STM32H743 datasheet p. 1
+h7_pwm_sets,9,three-output groups,documented by vendor,"STM32H743 datasheet p. 23-24: TIM1 and TIM8 (4 channels), HRTIM (10 outputs), TIM2-5. Pin conflicts not checked"
+h7_adc,3,converters,documented by vendor,STM32H743 datasheet p. 2 (up to 3.6 MSPS)
+h7_adc_us,0.56,us per reading,estimate,0.28 us at 3.6 MSPS doubled for a longer sampling time
+rp_clock,150,MHz,documented by vendor,RP2350 datasheet p. 14 (two Cortex-M33 cores)
+rp_pwm_sets,8,three-output groups,documented by vendor,RP2350 datasheet p. 14: 24 PWM channels
+rp_adc,1,converters,documented by vendor,RP2350 datasheet p. 968
+rp_adc_us,2,us per reading,documented by vendor,RP2350 datasheet p. 968: 96 clocks at 48 MHz
+rp_ain,8,analog pins,documented by vendor,RP2350 datasheet p. 14: 4 on the A part and 8 on the B part
+p4_clock,400,MHz,documented by vendor,ESP32-P4 datasheet v0.7 p. 3
+p4_pwm_sets,2,three-output groups,documented by vendor,ESP32-P4 datasheet p. 82: two motor PWM units with three operators each
+p4_adc,2,converters,documented by vendor,ESP32-P4 datasheet p. 86 (14 pins; speed not found)
+c2_clock,200,MHz,documented by vendor,TI TIDUFG6B p. 1 (F28P65: two C28x cores and one CLA)
+c2_pwm_sets,12,three-output groups,documented by vendor,TI F28P65 datasheet p. 1: 36 PWM channels; TIDUFG6B p. 14 uses 18 modules for six motors at six outputs each
+c2_adc,3,converters,documented by vendor,F28P65 datasheet p. 1 (3.92 MSPS each at 12 bits)
+c2_adc_us,0.51,us per reading,estimate,0.255 us doubled for a longer sampling time
+c2_step_us,7.41,us per motor,published measurement,TIDUFG6B p. 28: speed and current control on a real six-motor board
+c2_period_us,62.5,us,published measurement,TIDUFG6B p. 28
+f379_pwm,24,PWM outputs,documented by vendor,TI TMS320F28379D datasheet p. 1 (four ADCs; two cores and two CLAs)
+f280049_pwm,16,PWM outputs,documented by vendor,TI TMS320F280049C datasheet p. 1 (three 3.45 MSPS ADCs; 100 MHz)
+am263_pwm,32,PWM modules,documented by vendor,TI AM263 datasheet p. 1 and 6 (16 or 32 depending on version; four 400 MHz R5F cores; 3 or 5 ADCs)
+am243_pwm,9,PWM modules,documented by vendor,TI AM243 datasheet p. 2 and 8
+moteus_step,3343,cycles,vendor code executed,independent/commercial/emulator/README.md section 1: c1 position hold longest
+drv8316_lsb,0.67,mA per count,estimate,3.3 V / 4096 / 1.2 V/A (TI SLVSH07 p. 12)
+drv8316_offset,50,mA either way,documented by vendor,TI SLVSH07 p. 13
+drv8311_drift,150,uA per degree C,documented by vendor,TI SLVSFN2B p. 12
+drv8376_offset,20,mA,documented by vendor,DRV8376 datasheet p. 9 (-20 to +10); drift 60 uA per degree C
+g431esc_lsb,29.4,mA per count,estimate,"3.3 V / 4096 / (0.003 ohm x 64/7), gains from vendor/Arduino-FOC B_G431B_ESC1.ino:11"
+tmotor_r,11.15,ohm line to line,documented by vendor,TIDUFG6B p. 4: 12 mm finger motor
+tmotor_l,0.00022,H line to line,documented by vendor,TIDUFG6B p. 4
+tmotor_t,0.0028,N.m,documented by vendor,TIDUFG6B p. 4 at 0.4 A rms
+tmotor_j,1.94e-8,kg m2,documented by vendor,TIDUFG6B p. 4: 0.194 g cm2
+tmotor_gear,16,to 1,documented by vendor,TIDUFG6B p. 4
+need_cont,0.28,N.m at the joint,documented by project,e77d0b5:docs/rev-c/ACTUATOR.md line 13 (synthetic finger job)
+need_peak,0.70,N.m at the joint,documented by project,e77d0b5:docs/rev-c/ACTUATOR.md line 13
+need_speed,2,rad/s,documented by project,e77d0b5:docs/rev-c/ACTUATOR.md line 13
+leap_limit,0.55,A,published by users,LEAP_Hand_API readme: Full hand highest current limit
+ti_ripple_16kHz,1,A peak,published measurement,TIDUFG6B p. 25: unloaded finger motor; 214 mA rms. 250 mA peak and 98 mA rms at 50 kHz
+ti_pwm,64,kHz,documented by vendor,TIDUFG6B p. 17 and 25: switching rate; control runs every fourth cycle and motors are read in turn

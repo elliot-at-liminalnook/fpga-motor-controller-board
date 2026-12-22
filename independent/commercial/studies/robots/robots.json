@@ -1,0 +1,1943 @@
+{
+ "summary": {
+  "robots": 54,
+  "by_class": {
+   "bought": 28,
+   "module": 5,
+   "custom": 7,
+   "maker": 3,
+   "unknown": 11
+  },
+  "by_kind": {
+   "hand": 18,
+   "arm": 9,
+   "balancer": 5,
+   "leg": 22
+  },
+  "cells": 324,
+  "filled": 140,
+  "unknown": 184,
+  "labels": {
+   "documented by vendor": 112,
+   "published measurement": 23,
+   "published, no instrument or method described": 5
+  },
+  "cutoff_known": 9,
+  "sums": {
+   "tello_landing_m_s": 1.832,
+   "solo_landing_m_s": 2.17,
+   "solo_travel_in_28_ms_mm": 60.759,
+   "tello_landing_J": 11.575,
+   "tello_rise_from_275_ms_mm": 92.735,
+   "tello_landing_from_275_ms_m_s": 1.349,
+   "tello_landing_from_275_ms_J": 6.277,
+   "dexwrist_rise_ms": 34.483,
+   "free_fall_in_20_ms_mm": 1.962,
+   "free_fall_in_100_ms_mm": 49.05
+  }
+ },
+ "jobs": [
+  {
+   "job": "Weak-object grip",
+   "status": "grasps shown; force control not measured",
+   "robots": [
+    "FORTE gripper"
+   ],
+   "need": "0.01-0.02 N",
+   "best": "91.9% of 310 grasps; force sensing off by 0.187 N RMS",
+   "meets_reve": "not shown"
+  },
+  {
+   "job": "Slip catch",
+   "status": "partly",
+   "robots": [
+    "FORTE gripper",
+    "Chalmers slip-aware gripper"
+   ],
+   "need": "2 mm slide in 20-30 ms",
+   "best": "slip noticed within 100 ms; separately, force rise 8.6-34.5 ms",
+   "meets_reve": "not shown"
+  },
+  {
+   "job": "Arm contact",
+   "status": "slow contact sensed; regulated force not measured",
+   "robots": [
+    "ToddlerBot",
+    "ARX arm, Minimalist Compliance Control"
+   ],
+   "need": "5 N rise in 1.7 ms at a stiff wall",
+   "best": "force estimate off by 0.69 +/- 0.73 N and 1.05 +/- 1.60 N",
+   "meets_reve": "not tested"
+  },
+  {
+   "job": "Balance",
+   "status": "demonstrated, no method described",
+   "robots": [
+    "WPI wheeled biped",
+    "Ascento"
+   ],
+   "need": "3 degree start",
+   "best": "3.5 degrees listed; separately, about 1 s to recover from a push",
+   "meets_reve": "not shown"
+  },
+  {
+   "job": "Leg landing",
+   "status": "small leg measured",
+   "robots": [
+    "Solo",
+    "Tello leg"
+   ],
+   "need": "34.56 N m bursts",
+   "best": "ten 0.24 m drops (Solo); one hop at 1.35-1.83 m/s (Tello)",
+   "meets_reve": "not tested"
+  }
+ ],
+ "reasons": [
+  {
+   "who": "Blue",
+   "reason": "Less wiring, fewer connector failures, lower cost",
+   "url": "https://arxiv.org/pdf/1904.03815",
+   "snippet": "minimize wiring complexity, connector failure points"
+  },
+  {
+   "who": "Berkeley Humanoid",
+   "reason": "Everything in a small space; low delay",
+   "url": "https://arxiv.org/pdf/2407.21781",
+   "snippet": "enable accurate communication with minimum latency"
+  },
+  {
+   "who": "Solo",
+   "reason": "Smaller and lighter",
+   "url": "https://arxiv.org/pdf/1910.00093",
+   "snippet": "reducing the mass by a factor of six"
+  },
+  {
+   "who": "mjbots quad A0",
+   "reason": "ODrive did not suit the robot (a reporter's account)",
+   "url": "https://hackaday.com/tag/mjbots-quad-a0",
+   "snippet": "off-the-shelf components like an ODrive"
+  },
+  {
+   "who": "Chalmers slip-aware gripper",
+   "reason": "Bought grippers lack fast force control",
+   "url": "https://arxiv.org/pdf/2410.19660",
+   "snippet": "grippers often lack accessible, fast low-level force control"
+  },
+  {
+   "who": "Berkeley Humanoid Lite",
+   "reason": "Cost, openness and parts anyone can buy",
+   "url": "https://arxiv.org/pdf/2504.17249",
+   "snippet": "high-cost, closed-source, and non-transparent"
+  },
+  {
+   "who": "ODRI newer boards",
+   "reason": "Closed drives block custom low-level control; cheap open ones limit performance. Its own page says bought is often easier and cheaper",
+   "url": "https://raw.githubusercontent.com/open-dynamic-robot-initiative/open-motor-driver-initiative/master/README.md",
+   "snippet": "Often off-shelf solutions offer easier and lower cost solution"
+  }
+ ],
+ "rows": [
+  {
+   "name": "FORTE gripper",
+   "kind": "hand",
+   "class": "bought",
+   "drive": {
+    "value": "Dynamixel XM430 servos, current-based position mode",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/2506.18960v1",
+    "accessed": "2026-12-21",
+    "snippet": "employs Dynamixel XM-430 servos"
+   },
+   "rates": {
+    "value": "force estimate 100 Hz, slip detector 500 Hz",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/2506.18960",
+    "accessed": "2026-12-21",
+    "snippet": "slip detection algorithm runs at 500 Hz"
+   },
+   "bus": {
+    "value": "unknown"
+   },
+   "sensing": {
+    "value": "air-pressure channels in soft fingers",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/2506.18960",
+    "accessed": "2026-12-21",
+    "snippet": "grippers with internal air channels"
+   },
+   "cutoff": {
+    "value": "unknown"
+   },
+   "measured": {
+    "value": "force sensing off by 0.2 N RMS over 0-8 N; 91.9% of 310 grasps succeed; slip noticed within 100 ms",
+    "label": "published measurement",
+    "url": "https://arxiv.org/pdf/2506.18960",
+    "accessed": "2026-12-21",
+    "snippet": "91.9% success rate across 310 trials"
+   }
+  },
+  {
+   "name": "MAGPIE gripper",
+   "kind": "hand",
+   "class": "bought",
+   "drive": {
+    "value": "Dynamixel AX-12 servos",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/2403.07832",
+    "accessed": "2026-12-21",
+    "snippet": "Dynamixel AX-12 motors"
+   },
+   "rates": {
+    "value": "unknown"
+   },
+   "bus": {
+    "value": "unknown"
+   },
+   "sensing": {
+    "value": "unknown"
+   },
+   "cutoff": {
+    "value": "unknown"
+   },
+   "measured": {
+    "value": "commanded steps of 0.08 N, from a line fitted to force gauge readings; not an accuracy",
+    "label": "published measurement",
+    "url": "https://arxiv.org/pdf/2402.06018",
+    "accessed": "2026-12-21",
+    "snippet": "controllable in steps of 0.08N"
+   }
+  },
+  {
+   "name": "LEAP Hand",
+   "kind": "hand",
+   "class": "bought",
+   "drive": {
+    "value": "Dynamixel servos with U2D2 adapter",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/2309.06440",
+    "accessed": "2026-12-21",
+    "snippet": "motors [67], U2D2 controller"
+   },
+   "rates": {
+    "value": "policy 20 Hz",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/2309.06440",
+    "accessed": "2026-12-21",
+    "snippet": "target joint angles (16) at 20 Hz"
+   },
+   "bus": {
+    "value": "unknown"
+   },
+   "sensing": {
+    "value": "unknown"
+   },
+   "cutoff": {
+    "value": "unknown"
+   },
+   "measured": {
+    "value": "finger holds 19.5 N before slipping or bending",
+    "label": "published measurement",
+    "url": "https://arxiv.org/pdf/2309.06440",
+    "accessed": "2026-12-21",
+    "snippet": "LEAP Hand 19.5 1.045"
+   }
+  },
+  {
+   "name": "RUKA hand",
+   "kind": "hand",
+   "class": "bought",
+   "drive": {
+    "value": "Dynamixel servos and tendons",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/2504.13165",
+    "accessed": "2026-12-21",
+    "snippet": "The Dynamixel motors [40] allow"
+   },
+   "rates": {
+    "value": "up to 40 Hz",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/2504.13165",
+    "accessed": "2026-12-21",
+    "snippet": "system supports control at 40Hz"
+   },
+   "bus": {
+    "value": "unknown"
+   },
+   "sensing": {
+    "value": "unknown"
+   },
+   "cutoff": {
+    "value": "unknown"
+   },
+   "measured": {
+    "value": "unknown"
+   }
+  },
+  {
+   "name": "ORCA hand",
+   "kind": "hand",
+   "class": "bought",
+   "drive": {
+    "value": "Dynamixel or Feetech servos, named in its software",
+    "label": "documented by vendor",
+    "url": "https://raw.githubusercontent.com/orcahand/orca_core/main/README.md",
+    "accessed": "2026-12-21",
+    "snippet": "motor_type: dynamixel"
+   },
+   "rates": {
+    "value": "unknown"
+   },
+   "bus": {
+    "value": "unknown"
+   },
+   "sensing": {
+    "value": "fingertip pressure resistors",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/2504.04259",
+    "accessed": "2026-12-21",
+    "snippet": "the FSR sensors, each sensor forms"
+   },
+   "cutoff": {
+    "value": "unknown"
+   },
+   "measured": {
+    "value": "over 10,000 cycles, about 20 h",
+    "label": "published measurement",
+    "url": "https://arxiv.org/pdf/2504.04259",
+    "accessed": "2026-12-21",
+    "snippet": "10,000 continuous operation cycles"
+   }
+  },
+  {
+   "name": "MIDAS Hand",
+   "kind": "hand",
+   "class": "bought",
+   "drive": {
+    "value": "Dynamixel XM335 servos",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/2607.14487",
+    "accessed": "2026-12-21",
+    "snippet": "Dynamixel XM335-T323-T servomotors"
+   },
+   "rates": {
+    "value": "unknown"
+   },
+   "bus": {
+    "value": "unknown"
+   },
+   "sensing": {
+    "value": "unknown"
+   },
+   "cutoff": {
+    "value": "unknown"
+   },
+   "measured": {
+    "value": "motor settles at 49 C under load",
+    "label": "published measurement",
+    "url": "https://arxiv.org/pdf/2607.14487",
+    "accessed": "2026-12-21",
+    "snippet": "the system reached thermal equilibrium"
+   }
+  },
+  {
+   "name": "EyeSight Hand",
+   "kind": "hand",
+   "class": "bought",
+   "drive": {
+    "value": "moteus-n1 for main joints; TI DRV8876 chips on small brushed motors",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/2408.06265",
+    "accessed": "2026-12-21",
+    "snippet": "MJBOTS Moteus N1 Brushless Controller"
+   },
+   "rates": {
+    "value": "1 kHz",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/2408.06265",
+    "accessed": "2026-12-21",
+    "snippet": "5MBPS CAN-FD at 1kHz"
+   },
+   "bus": {
+    "value": "CAN FD 5 Mbps",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/2408.06265",
+    "accessed": "2026-12-21",
+    "snippet": "5MBPS CAN-FD"
+   },
+   "sensing": {
+    "value": "unknown"
+   },
+   "cutoff": {
+    "value": "unknown"
+   },
+   "measured": {
+    "value": "unknown"
+   }
+  },
+  {
+   "name": "Berkeley QUAD Hand",
+   "kind": "hand",
+   "class": "unknown",
+   "drive": {
+    "value": "SteadyWin and CubeMars geared motor units (drive electronics not stated in what we read)",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/2609.27240",
+    "accessed": "2026-12-21",
+    "snippet": "GIM3505-08 [8], [9] GL40 [6] AKE60-8"
+   },
+   "rates": {
+    "value": "unknown"
+   },
+   "bus": {
+    "value": "unknown"
+   },
+   "sensing": {
+    "value": "unknown"
+   },
+   "cutoff": {
+    "value": "unknown"
+   },
+   "measured": {
+    "value": "unknown"
+   }
+  },
+  {
+   "name": "ROBEL D'Claw and D'Kitty",
+   "kind": "hand",
+   "class": "bought",
+   "drive": {
+    "value": "Dynamixel servos",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/1909.11639",
+    "accessed": "2026-12-21",
+    "snippet": "Dynamixel smart actuator"
+   },
+   "rates": {
+    "value": "unknown"
+   },
+   "bus": {
+    "value": "unknown"
+   },
+   "sensing": {
+    "value": "unknown"
+   },
+   "cutoff": {
+    "value": "unknown"
+   },
+   "measured": {
+    "value": "unknown"
+   }
+  },
+  {
+   "name": "Allegro Hand",
+   "kind": "hand",
+   "class": "unknown",
+   "drive": {
+    "value": "unknown"
+   },
+   "rates": {
+    "value": "unknown"
+   },
+   "bus": {
+    "value": "unknown"
+   },
+   "sensing": {
+    "value": "unknown"
+   },
+   "cutoff": {
+    "value": "unknown"
+   },
+   "measured": {
+    "value": "finger holds 8.5 N (tested by the LEAP team)",
+    "label": "published measurement",
+    "url": "https://arxiv.org/pdf/2309.06440",
+    "accessed": "2026-12-21",
+    "snippet": "Allegro Hand [20] 8.5 0.35"
+   }
+  },
+  {
+   "name": "MIT reflex gripper",
+   "kind": "hand",
+   "class": "custom",
+   "drive": {
+    "value": "Mini Cheetah style arm; bought Dynamixel XM430 fingers",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/2209.11367",
+    "accessed": "2026-12-21",
+    "snippet": "XM430 actuators"
+   },
+   "rates": {
+    "value": "fingers 500 Hz, reflexes above 300 Hz",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/2209.11367",
+    "accessed": "2026-12-21",
+    "snippet": "controllers for the Dynamixels run at 500 Hz"
+   },
+   "bus": {
+    "value": "own interface board",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/2209.11367",
+    "accessed": "2026-12-21",
+    "snippet": "PCB for the gripper to receive commands"
+   },
+   "sensing": {
+    "value": "fingertip contact force",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/2209.11367",
+    "accessed": "2026-12-21",
+    "snippet": "the contact shear forces"
+   },
+   "cutoff": {
+    "value": "unknown"
+   },
+   "measured": {
+    "value": "unknown"
+   }
+  },
+  {
+   "name": "Chalmers slip-aware gripper",
+   "kind": "hand",
+   "class": "module",
+   "drive": {
+    "value": "DRV8302 board, ESP32",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/2410.19660",
+    "accessed": "2026-12-21",
+    "snippet": "driven by a DRV8302 motor driver"
+   },
+   "rates": {
+    "value": "force loop 500 Hz, slip controller about 120 Hz",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/2410.19660",
+    "accessed": "2026-12-21",
+    "snippet": "the inner loop controller operates at 500 Hz"
+   },
+   "bus": {
+    "value": "unknown"
+   },
+   "sensing": {
+    "value": "fingertip force/torque and sliding speed",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/2410.19660",
+    "accessed": "2026-12-21",
+    "snippet": "equipped with F/T and velocity sensors"
+   },
+   "cutoff": {
+    "value": "unknown"
+   },
+   "measured": {
+    "value": "force rise 8.6-34.5 ms (10-90% of a 5 to 25 N step), settled in 69-100 ms, 1.4-1.9 N overshoot",
+    "label": "published measurement",
+    "url": "https://arxiv.org/pdf/2410.19660",
+    "accessed": "2026-12-21",
+    "snippet": "Wood (0.0086, 0.0010)"
+   }
+  },
+  {
+   "name": "Best and Fakhari two-finger hand",
+   "kind": "hand",
+   "class": "module",
+   "drive": {
+    "value": "DRV8302 boards",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/2405.18730",
+    "accessed": "2026-12-21",
+    "snippet": "connected to a DRV8302"
+   },
+   "rates": {
+    "value": "unknown"
+   },
+   "bus": {
+    "value": "unknown"
+   },
+   "sensing": {
+    "value": "motor current only",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/2405.18730",
+    "accessed": "2026-12-21",
+    "snippet": "(FOC) with current sensing"
+   },
+   "cutoff": {
+    "value": "unknown"
+   },
+   "measured": {
+    "value": "unknown"
+   }
+  },
+  {
+   "name": "Tactile slip-reflex hand",
+   "kind": "hand",
+   "class": "unknown",
+   "drive": {
+    "value": "unknown"
+   },
+   "rates": {
+    "value": "unknown"
+   },
+   "bus": {
+    "value": "unknown"
+   },
+   "sensing": {
+    "value": "piezoelectric and pressure skin",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/html/2602.16127v1",
+    "accessed": "2026-12-21",
+    "snippet": "piezoelectric (PzE) sensing for fast slip cues"
+   },
+   "cutoff": {
+    "value": "unknown"
+   },
+   "measured": {
+    "value": "closed loop: slips stopped after about 3, 19 and 20 mm",
+    "label": "published measurement",
+    "url": "https://arxiv.org/html/2602.16127v1",
+    "accessed": "2026-12-21",
+    "snippet": "stops slip after a 19 mm travel"
+   }
+  },
+  {
+   "name": "DDHand",
+   "kind": "hand",
+   "class": "module",
+   "drive": {
+    "value": "TI LaunchPad and DRV8301 booster boards",
+    "label": "documented by vendor",
+    "url": "https://roboticsproceedings.org/rss15/p53.pdf",
+    "accessed": "2026-12-21",
+    "snippet": "four BOOST-XL DRV8301 booster packs"
+   },
+   "rates": {
+    "value": "1 kHz",
+    "label": "documented by vendor",
+    "url": "https://roboticsproceedings.org/rss15/p53.pdf",
+    "accessed": "2026-12-21",
+    "snippet": "(CAN) bus at 1kHz"
+   },
+   "bus": {
+    "value": "CAN",
+    "label": "documented by vendor",
+    "url": "https://roboticsproceedings.org/rss15/p53.pdf",
+    "accessed": "2026-12-21",
+    "snippet": "Controller Area Networking (CAN) bus"
+   },
+   "sensing": {
+    "value": "unknown"
+   },
+   "cutoff": {
+    "value": "unknown"
+   },
+   "measured": {
+    "value": "unknown"
+   }
+  },
+  {
+   "name": "TriFinger",
+   "kind": "hand",
+   "class": "unknown",
+   "drive": {
+    "value": "electronics based on Solo's; which board version is not stated",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/2008.03596",
+    "accessed": "2026-12-21",
+    "snippet": "favorable properties of the design from Grimminger"
+   },
+   "rates": {
+    "value": "1 kHz",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/2008.03596",
+    "accessed": "2026-12-21",
+    "snippet": "controlled at high frequency (1 kHz)"
+   },
+   "bus": {
+    "value": "CAN",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/2008.03596",
+    "accessed": "2026-12-21",
+    "snippet": "motors through CAN at 1 kHz"
+   },
+   "sensing": {
+    "value": "unknown"
+   },
+   "cutoff": {
+    "value": "unknown"
+   },
+   "measured": {
+    "value": "unknown"
+   }
+  },
+  {
+   "name": "Weiss WSG-50 with gel tactile finger",
+   "kind": "hand",
+   "class": "bought",
+   "drive": {
+    "value": "complete bought gripper",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/1810.13381",
+    "accessed": "2026-12-21",
+    "snippet": "WSG-50 parallel gripper"
+   },
+   "rates": {
+    "value": "tactile reading 24 Hz",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/1810.13381",
+    "accessed": "2026-12-21",
+    "snippet": "of the object at 24 Hz"
+   },
+   "bus": {
+    "value": "unknown"
+   },
+   "sensing": {
+    "value": "camera behind a gel pad",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/1810.13381",
+    "accessed": "2026-12-21",
+    "snippet": "GelSlim"
+   },
+   "cutoff": {
+    "value": "unknown"
+   },
+   "measured": {
+    "value": "slip detected correctly 86.25% of 240 tests",
+    "label": "published measurement",
+    "url": "https://arxiv.org/pdf/1810.13381",
+    "accessed": "2026-12-21",
+    "snippet": "achieve 86.25% detection accuracy"
+   }
+  },
+  {
+   "name": "York per-finger slip hand",
+   "kind": "hand",
+   "class": "unknown",
+   "drive": {
+    "value": "unknown"
+   },
+   "rates": {
+    "value": "unknown"
+   },
+   "bus": {
+    "value": "unknown"
+   },
+   "sensing": {
+    "value": "three-axis fingertip force",
+    "label": "documented by vendor",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12926654/",
+    "accessed": "2026-12-21",
+    "snippet": "tri-axial tactile sensors"
+   },
+   "cutoff": {
+    "value": "unknown"
+   },
+   "measured": {
+    "value": "motor responds 0.02-0.30 s after a slip; slide distance not given",
+    "label": "published measurement",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12926654/",
+    "accessed": "2026-12-21",
+    "snippet": "Response time for motor once slip occur"
+   }
+  },
+  {
+   "name": "ALOHA",
+   "kind": "arm",
+   "class": "bought",
+   "drive": {
+    "value": "ViperX arms with Dynamixel servos",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/2304.13705",
+    "accessed": "2026-12-21",
+    "snippet": "controller inside Dynamixel motors"
+   },
+   "rates": {
+    "value": "50 Hz",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/2304.13705",
+    "accessed": "2026-12-21",
+    "snippet": "data recording happen at 50Hz"
+   },
+   "bus": {
+    "value": "unknown"
+   },
+   "sensing": {
+    "value": "unknown"
+   },
+   "cutoff": {
+    "value": "unknown"
+   },
+   "measured": {
+    "value": "maker's accuracy 5-8 mm, payload 750 g",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/2304.13705",
+    "accessed": "2026-12-21",
+    "snippet": "Accuracy 5-8mm"
+   }
+  },
+  {
+   "name": "OpenArm 2.0",
+   "kind": "arm",
+   "class": "bought",
+   "drive": {
+    "value": "Damiao motors with built-in drives",
+    "label": "documented by vendor",
+    "url": "https://www.cnx-software.com/2026/09/30/openarm-2-0-an-open-source-7-dof-robot-arm-with-qdd-joints-bilateral-force-feedback-in-hand-camera/",
+    "accessed": "2026-12-21",
+    "snippet": "DM-J8009P-2EC"
+   },
+   "rates": {
+    "value": "1 kHz",
+    "label": "documented by vendor",
+    "url": "https://www.cnx-software.com/2026/09/30/openarm-2-0-an-open-source-7-dof-robot-arm-with-qdd-joints-bilateral-force-feedback-in-hand-camera/",
+    "accessed": "2026-12-21",
+    "snippet": "control loop 1 kHz"
+   },
+   "bus": {
+    "value": "CAN FD, 1 and 5 Mbps",
+    "label": "documented by vendor",
+    "url": "https://www.cnx-software.com/2026/09/30/openarm-2-0-an-open-source-7-dof-robot-arm-with-qdd-joints-bilateral-force-feedback-in-hand-camera/",
+    "accessed": "2026-12-21",
+    "snippet": "nominal 1 Mbps, data 5 Mbps"
+   },
+   "sensing": {
+    "value": "unknown"
+   },
+   "cutoff": {
+    "value": "emergency stop is an add-on to the work cell",
+    "label": "documented by vendor",
+    "url": "https://www.cnx-software.com/2026/09/30/openarm-2-0-an-open-source-7-dof-robot-arm-with-qdd-joints-bilateral-force-feedback-in-hand-camera/",
+    "accessed": "2026-12-21",
+    "snippet": "Cell add-on: light curtains"
+   },
+   "measured": {
+    "value": "unknown"
+   }
+  },
+  {
+   "name": "DexWrist",
+   "kind": "arm",
+   "class": "bought",
+   "drive": {
+    "value": "moteus-n1",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/2507.01008",
+    "accessed": "2026-12-21",
+    "snippet": "n1 controller, mounted in the actuator"
+   },
+   "rates": {
+    "value": "1 kHz",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/2507.01008",
+    "accessed": "2026-12-21",
+    "snippet": "1 kHz torque/current loop"
+   },
+   "bus": {
+    "value": "CAN",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/2507.01008",
+    "accessed": "2026-12-21",
+    "snippet": "CAN at 16 V"
+   },
+   "sensing": {
+    "value": "unknown"
+   },
+   "cutoff": {
+    "value": "unknown"
+   },
+   "measured": {
+    "value": "torque bandwidth 10.15 Hz, worked out from rise time at the full 3.75 N m; 0.33 N m to backdrive",
+    "label": "published measurement",
+    "url": "https://arxiv.org/pdf/2507.01008",
+    "accessed": "2026-12-21",
+    "snippet": "10.15 ± 1.34 Hz torque"
+   }
+  },
+  {
+   "name": "ARX arm, Minimalist Compliance Control",
+   "kind": "arm",
+   "class": "bought",
+   "drive": {
+    "value": "bought arm with roughly 10:1 motors",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/2603.00913",
+    "accessed": "2026-12-21",
+    "snippet": "QDD motor (gear ratio"
+   },
+   "rates": {
+    "value": "unknown"
+   },
+   "bus": {
+    "value": "unknown"
+   },
+   "sensing": {
+    "value": "none; force estimated from motor current",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/2603.00913",
+    "accessed": "2026-12-21",
+    "snippet": "No Force Sensor"
+   },
+   "cutoff": {
+    "value": "unknown"
+   },
+   "measured": {
+    "value": "force estimate off by 1.05 +/- 1.60 N against an ATI Mini45, slow contact",
+    "label": "published measurement",
+    "url": "https://arxiv.org/pdf/2603.00913",
+    "accessed": "2026-12-21",
+    "snippet": "1.05 ± 1.60 N for ARX"
+   }
+  },
+  {
+   "name": "TinyARM-X",
+   "kind": "arm",
+   "class": "bought",
+   "drive": {
+    "value": "Dynamixel XL330",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/2611.24554",
+    "accessed": "2026-12-21",
+    "snippet": "current-controlled servos (ROBOTIS"
+   },
+   "rates": {
+    "value": "unknown"
+   },
+   "bus": {
+    "value": "unknown"
+   },
+   "sensing": {
+    "value": "unknown"
+   },
+   "cutoff": {
+    "value": "unknown"
+   },
+   "measured": {
+    "value": "unknown"
+   }
+  },
+  {
+   "name": "FACTR leader arm",
+   "kind": "arm",
+   "class": "bought",
+   "drive": {
+    "value": "Dynamixel XM430 and XC330",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/2502.17432",
+    "accessed": "2026-12-21",
+    "snippet": "Dynamixel XM430-W210-T"
+   },
+   "rates": {
+    "value": "unknown"
+   },
+   "bus": {
+    "value": "unknown"
+   },
+   "sensing": {
+    "value": "unknown"
+   },
+   "cutoff": {
+    "value": "unknown"
+   },
+   "measured": {
+    "value": "unknown"
+   }
+  },
+  {
+   "name": "Blue",
+   "kind": "arm",
+   "class": "custom",
+   "drive": {
+    "value": "own board per servo",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/1904.03815",
+    "accessed": "2026-12-21",
+    "snippet": "Custom motor drivers were developed for Blue"
+   },
+   "rates": {
+    "value": "unknown"
+   },
+   "bus": {
+    "value": "unknown"
+   },
+   "sensing": {
+    "value": "12-bit motor current",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/1904.03815",
+    "accessed": "2026-12-21",
+    "snippet": "12-bit current sensing for closed-loop"
+   },
+   "cutoff": {
+    "value": "unknown"
+   },
+   "measured": {
+    "value": "position bandwidth 7.5 Hz, repeats within 4 mm",
+    "label": "published measurement",
+    "url": "https://arxiv.org/pdf/1904.03815",
+    "accessed": "2026-12-21",
+    "snippet": "bandwidth of 7.5Hz and repeatability within 4mm"
+   }
+  },
+  {
+   "name": "Reachy 2",
+   "kind": "arm",
+   "class": "custom",
+   "drive": {
+    "value": "own Poulpe boards; early version used bought TMC4671 boards",
+    "label": "documented by vendor",
+    "url": "https://raw.githubusercontent.com/pollen-robotics/firmware_Poulpe/develop/README.md",
+    "accessed": "2026-12-21",
+    "snippet": "TMC4671+TMC6100 BOB"
+   },
+   "rates": {
+    "value": "unknown"
+   },
+   "bus": {
+    "value": "EtherCAT",
+    "label": "documented by vendor",
+    "url": "https://docs.pollen-robotics.com/hardware-guide/specifications/motors-actuators/",
+    "accessed": "2026-12-21",
+    "snippet": "Ethercat protocol"
+   },
+   "sensing": {
+    "value": "unknown"
+   },
+   "cutoff": {
+    "value": "quick stop done in software",
+    "label": "documented by vendor",
+    "url": "https://raw.githubusercontent.com/pollen-robotics/firmware_Poulpe/develop/README.md",
+    "accessed": "2026-12-21",
+    "snippet": "a software emergency stop"
+   },
+   "measured": {
+    "value": "unknown"
+   }
+  },
+  {
+   "name": "AR4",
+   "kind": "arm",
+   "class": "unknown",
+   "drive": {
+    "value": "Teensy and Arduino Nano controllers; power stage not found",
+    "label": "documented by vendor",
+    "url": "https://raw.githubusercontent.com/ycheng517/ar4_ros_driver/main/README.md",
+    "accessed": "2026-12-21",
+    "snippet": "Firmware for the Teensy and Arduino Nano"
+   },
+   "rates": {
+    "value": "unknown"
+   },
+   "bus": {
+    "value": "unknown"
+   },
+   "sensing": {
+    "value": "unknown"
+   },
+   "cutoff": {
+    "value": "stop button; what it cuts is not stated",
+    "label": "documented by vendor",
+    "url": "https://raw.githubusercontent.com/ycheng517/ar4_ros_driver/main/README.md",
+    "accessed": "2026-12-21",
+    "snippet": "pressing the E-Stop button on the robot"
+   },
+   "measured": {
+    "value": "unknown"
+   }
+  },
+  {
+   "name": "Upkie",
+   "kind": "balancer",
+   "class": "bought",
+   "drive": {
+    "value": "moteus",
+    "label": "documented by vendor",
+    "url": "https://raw.githubusercontent.com/upkie/upkie/main/README.md",
+    "accessed": "2026-12-21",
+    "snippet": "https://github.com/mjbots/moteus"
+   },
+   "rates": {
+    "value": "unknown"
+   },
+   "bus": {
+    "value": "unknown"
+   },
+   "sensing": {
+    "value": "unknown"
+   },
+   "cutoff": {
+    "value": "gamepad button in software",
+    "label": "documented by vendor",
+    "url": "https://raw.githubusercontent.com/upkie/upkie/main/README.md",
+    "accessed": "2026-12-21",
+    "snippet": "emergency stop"
+   },
+   "measured": {
+    "value": "unknown"
+   }
+  },
+  {
+   "name": "Ascento",
+   "kind": "balancer",
+   "class": "bought",
+   "drive": {
+    "value": "maxon EPOS4 wheels, ANYdrive hips",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/2005.11435",
+    "accessed": "2026-12-21",
+    "snippet": "Maxon EPOS4 Compact"
+   },
+   "rates": {
+    "value": "unknown"
+   },
+   "bus": {
+    "value": "USB to CAN",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/2005.11435",
+    "accessed": "2026-12-21",
+    "snippet": "Wheel Motor USB-to-CAN"
+   },
+   "sensing": {
+    "value": "unknown"
+   },
+   "cutoff": {
+    "value": "unknown"
+   },
+   "measured": {
+    "value": "recovers in about 1 s after a swinging 2 kg weight hits it (newer controller)",
+    "label": "published, no instrument or method described",
+    "url": "https://arxiv.org/pdf/2005.11431",
+    "accessed": "2026-12-21",
+    "snippet": "T90 time of ca. 1 s"
+   }
+  },
+  {
+   "name": "WPI wheeled biped",
+   "kind": "balancer",
+   "class": "bought",
+   "drive": {
+    "value": "VESC-based controller, special firmware build",
+    "label": "documented by vendor",
+    "url": "https://digital.wpi.edu/downloads/zs25xc93c",
+    "accessed": "2026-12-21",
+    "snippet": "custom release of the VESC firmware"
+   },
+   "rates": {
+    "value": "unknown"
+   },
+   "bus": {
+    "value": "unknown"
+   },
+   "sensing": {
+    "value": "unknown"
+   },
+   "cutoff": {
+    "value": "unknown"
+   },
+   "measured": {
+    "value": "3.5 degrees listed as the largest recovered angle, no method given; one fall per 14 min",
+    "label": "published, no instrument or method described",
+    "url": "https://digital.wpi.edu/downloads/zs25xc93c",
+    "accessed": "2026-12-21",
+    "snippet": "Maximum Recoverable Angular Displacement: 3.5 degrees"
+   }
+  },
+  {
+   "name": "DIABLO",
+   "kind": "balancer",
+   "class": "maker",
+   "drive": {
+    "value": "M1502D direct-drive motor, from the company that makes the robot",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/2407.21500",
+    "accessed": "2026-12-21",
+    "snippet": "joints of the DIABLO robot are powered by our advanced"
+   },
+   "rates": {
+    "value": "unknown"
+   },
+   "bus": {
+    "value": "unknown"
+   },
+   "sensing": {
+    "value": "unknown"
+   },
+   "cutoff": {
+    "value": "software watchdog",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/2407.21500",
+    "accessed": "2026-12-21",
+    "snippet": "a Watchdog system is implemented"
+   },
+   "measured": {
+    "value": "unknown"
+   }
+  },
+  {
+   "name": "Six-joint wheeled biped (2511.06397)",
+   "kind": "balancer",
+   "class": "unknown",
+   "drive": {
+    "value": "unknown"
+   },
+   "rates": {
+    "value": "unknown"
+   },
+   "bus": {
+    "value": "unknown"
+   },
+   "sensing": {
+    "value": "unknown"
+   },
+   "cutoff": {
+    "value": "unknown"
+   },
+   "measured": {
+    "value": "pushed 0.41 m, pitched 7.34 degrees, recovered",
+    "label": "published measurement",
+    "url": "https://arxiv.org/pdf/2511.06397",
+    "accessed": "2026-12-21",
+    "snippet": "pushed back 0.41 m"
+   }
+  },
+  {
+   "name": "Stanford Doggo",
+   "kind": "leg",
+   "class": "bought",
+   "drive": {
+    "value": "ODrive",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/1905.04254",
+    "accessed": "2026-12-21",
+    "snippet": "a motor controller (ODrive)"
+   },
+   "rates": {
+    "value": "position 100 Hz, motor loop 10 kHz",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/1905.04254",
+    "accessed": "2026-12-21",
+    "snippet": "motor commutation at 10kHz"
+   },
+   "bus": {
+    "value": "unknown"
+   },
+   "sensing": {
+    "value": "unknown"
+   },
+   "cutoff": {
+    "value": "button and relay remove motor power",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/1905.04254",
+    "accessed": "2026-12-21",
+    "snippet": "serve as an emergency stop to disconnect power"
+   },
+   "measured": {
+    "value": "torque bandwidth 150 Hz (4-12 N m sine, load cell); leg force error 2.8% and 5.3%; jumps 1.14 m",
+    "label": "published measurement",
+    "url": "https://arxiv.org/pdf/1905.04254",
+    "accessed": "2026-12-21",
+    "snippet": "control bandwidth was estimated to be 150Hz"
+   }
+  },
+  {
+   "name": "Stanford Pupper",
+   "kind": "leg",
+   "class": "bought",
+   "drive": {
+    "value": "DJI C610 with M2006 motor",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/2110.00736",
+    "accessed": "2026-12-21",
+    "snippet": "the C610 motor controller"
+   },
+   "rates": {
+    "value": "1 kHz",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/2110.00736",
+    "accessed": "2026-12-21",
+    "snippet": "motor at 1kHz over a CAN connection"
+   },
+   "bus": {
+    "value": "CAN",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/2110.00736",
+    "accessed": "2026-12-21",
+    "snippet": "over a CAN connection"
+   },
+   "sensing": {
+    "value": "unknown"
+   },
+   "cutoff": {
+    "value": "unknown"
+   },
+   "measured": {
+    "value": "torque bandwidth 17 Hz; torque off by up to 28% at standstill",
+    "label": "published measurement",
+    "url": "https://arxiv.org/pdf/2110.00736",
+    "accessed": "2026-12-21",
+    "snippet": "up to 28% torque error"
+   }
+  },
+  {
+   "name": "TROT",
+   "kind": "leg",
+   "class": "bought",
+   "drive": {
+    "value": "moteus r4.5/r4.8",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/2505.12649",
+    "accessed": "2026-12-21",
+    "snippet": "(Moteus r4.5/r4.8"
+   },
+   "rates": {
+    "value": "motor loop 40 kHz",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/2505.12649",
+    "accessed": "2026-12-21",
+    "snippet": "current control at 40 kHz"
+   },
+   "bus": {
+    "value": "unknown"
+   },
+   "sensing": {
+    "value": "unknown"
+   },
+   "cutoff": {
+    "value": "unknown"
+   },
+   "measured": {
+    "value": "vertical foot force error 5.49-11.15 N RMS against a force plate",
+    "label": "published measurement",
+    "url": "https://arxiv.org/pdf/2505.12649",
+    "accessed": "2026-12-21",
+    "snippet": "Front Right 1.83 2.83 11.15"
+   }
+  },
+  {
+   "name": "Tello leg",
+   "kind": "leg",
+   "class": "bought",
+   "drive": {
+    "value": "Advanced Motion Controls FM060-CM-25, analog command",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/2203.00644",
+    "accessed": "2026-12-21",
+    "snippet": "FM060-CM-25) via analog"
+   },
+   "rates": {
+    "value": "1 kHz",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/2203.00644",
+    "accessed": "2026-12-21",
+    "snippet": "control loop runs at 1kHz"
+   },
+   "bus": {
+    "value": "analog",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/2203.00644",
+    "accessed": "2026-12-21",
+    "snippet": "via analog"
+   },
+   "sensing": {
+    "value": "unknown"
+   },
+   "cutoff": {
+    "value": "unknown"
+   },
+   "measured": {
+    "value": "hopped 171 mm (275 ms in the air) and landed on a force plate, which also told the controller when it touched down",
+    "label": "published measurement",
+    "url": "https://arxiv.org/pdf/2203.00644",
+    "accessed": "2026-12-21",
+    "snippet": "successfully jumped 171 mm vertically"
+   }
+  },
+  {
+   "name": "Barkour",
+   "kind": "leg",
+   "class": "bought",
+   "drive": {
+    "value": "Elmo G-SOLTWIR drives",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/2305.14654",
+    "accessed": "2026-12-21",
+    "snippet": "Elmo G-SOLTWIR50/100SE2S motor drivers"
+   },
+   "rates": {
+    "value": "policy 50 Hz, joint loop 1 kHz",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/2305.14654",
+    "accessed": "2026-12-21",
+    "snippet": "position commands at 50 Hz"
+   },
+   "bus": {
+    "value": "unknown"
+   },
+   "sensing": {
+    "value": "unknown"
+   },
+   "cutoff": {
+    "value": "unknown"
+   },
+   "measured": {
+    "value": "unknown"
+   }
+  },
+  {
+   "name": "MEVIUS",
+   "kind": "leg",
+   "class": "bought",
+   "drive": {
+    "value": "T-Motor AK70-10",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/2409.14721",
+    "accessed": "2026-12-21",
+    "snippet": "12 servo motors AK70-10"
+   },
+   "rates": {
+    "value": "150 Hz, policy 50 Hz",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/2409.14721",
+    "accessed": "2026-12-21",
+    "snippet": "overall control cycle is 150Hz"
+   },
+   "bus": {
+    "value": "CAN",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/2409.14721",
+    "accessed": "2026-12-21",
+    "snippet": "ESD CAN-USB/2"
+   },
+   "sensing": {
+    "value": "unknown"
+   },
+   "cutoff": {
+    "value": "wireless stop and power relay",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/2409.14721",
+    "accessed": "2026-12-21",
+    "snippet": "Power Relay OMRON G9EN-1-UVD-DC24"
+   },
+   "measured": {
+    "value": "unknown"
+   }
+  },
+  {
+   "name": "MEVITA",
+   "kind": "leg",
+   "class": "bought",
+   "drive": {
+    "value": "T-Motor AK10-9 and AK70-10",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/2508.17684",
+    "accessed": "2026-12-21",
+    "snippet": "use T-MOTOR AK10-9 actuators"
+   },
+   "rates": {
+    "value": "unknown"
+   },
+   "bus": {
+    "value": "CAN",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/2508.17684",
+    "accessed": "2026-12-21",
+    "snippet": "CAN-USB Interface"
+   },
+   "sensing": {
+    "value": "unknown"
+   },
+   "cutoff": {
+    "value": "wireless stop and power relay",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/2508.17684",
+    "accessed": "2026-12-21",
+    "snippet": "wireless emergency stop, power relay"
+   },
+   "measured": {
+    "value": "unknown"
+   }
+  },
+  {
+   "name": "HASTA hopper",
+   "kind": "leg",
+   "class": "bought",
+   "drive": {
+    "value": "moteus",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/2508.02873",
+    "accessed": "2026-12-21",
+    "snippet": "Moteus brushless motor controller"
+   },
+   "rates": {
+    "value": "unknown"
+   },
+   "bus": {
+    "value": "unknown"
+   },
+   "sensing": {
+    "value": "unknown"
+   },
+   "cutoff": {
+    "value": "unknown"
+   },
+   "measured": {
+    "value": "unknown"
+   }
+  },
+  {
+   "name": "ToddlerBot",
+   "kind": "leg",
+   "class": "bought",
+   "drive": {
+    "value": "Dynamixel servos",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/2502.00893",
+    "accessed": "2026-12-21",
+    "snippet": "motors (Robotis Dynamixel)"
+   },
+   "rates": {
+    "value": "50 Hz",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/2502.00893",
+    "accessed": "2026-12-21",
+    "snippet": "all 30 motors at 50 Hz"
+   },
+   "bus": {
+    "value": "unknown"
+   },
+   "sensing": {
+    "value": "unknown"
+   },
+   "cutoff": {
+    "value": "stop switch cuts motor power",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/2502.00893",
+    "accessed": "2026-12-21",
+    "snippet": "An E-stop terminal block controls motor power"
+   },
+   "measured": {
+    "value": "arm force estimate off by 0.69 +/- 0.73 N against an ATI Mini45, slow contact",
+    "label": "published measurement",
+    "url": "https://arxiv.org/pdf/2603.00913",
+    "accessed": "2026-12-21",
+    "snippet": "0.69 ± 0.73 N for ToddlerBot"
+   }
+  },
+  {
+   "name": "Berkeley Humanoid Lite",
+   "kind": "leg",
+   "class": "module",
+   "drive": {
+    "value": "ST B-G431B-ESC1 boards, $19",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/2504.17249",
+    "accessed": "2026-12-21",
+    "snippet": "B-G431B-ESC1 Motor Driver $19"
+   },
+   "rates": {
+    "value": "unknown"
+   },
+   "bus": {
+    "value": "unknown"
+   },
+   "sensing": {
+    "value": "unknown"
+   },
+   "cutoff": {
+    "value": "unknown"
+   },
+   "measured": {
+    "value": "torque within 0.5 N m of a load cell",
+    "label": "published measurement",
+    "url": "https://arxiv.org/pdf/2504.17249",
+    "accessed": "2026-12-21",
+    "snippet": "torque error remains within ±0.5 N m"
+   }
+  },
+  {
+   "name": "Berkeley Humanoid",
+   "kind": "leg",
+   "class": "custom",
+   "drive": {
+    "value": "own boards",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/2407.21781",
+    "accessed": "2026-12-21",
+    "snippet": "custom EtherCAT clients for both custom motor drivers"
+   },
+   "rates": {
+    "value": "bus 1-4 kHz",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/2407.21781",
+    "accessed": "2026-12-21",
+    "snippet": "ranging from 1 kHz to 4 kHz"
+   },
+   "bus": {
+    "value": "EtherCAT",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/2407.21781",
+    "accessed": "2026-12-21",
+    "snippet": "high-bandwidth EtherCAT protocol"
+   },
+   "sensing": {
+    "value": "unknown"
+   },
+   "cutoff": {
+    "value": "unknown"
+   },
+   "measured": {
+    "value": "unknown"
+   }
+  },
+  {
+   "name": "Duke Humanoid",
+   "kind": "leg",
+   "class": "unknown",
+   "drive": {
+    "value": "Motorevo geared motors (drive electronics not stated)",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/2409.19795",
+    "accessed": "2026-12-21",
+    "snippet": "planetary gearbox from Motorevo"
+   },
+   "rates": {
+    "value": "2 kHz",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/2409.19795",
+    "accessed": "2026-12-21",
+    "snippet": "at 2000 Hz to minimize latency"
+   },
+   "bus": {
+    "value": "EtherCAT",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/2409.19795",
+    "accessed": "2026-12-21",
+    "snippet": "EtherCAT communication"
+   },
+   "sensing": {
+    "value": "load cells in the feet",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/2409.19795",
+    "accessed": "2026-12-21",
+    "snippet": "Two load cells are included at the toes"
+   },
+   "cutoff": {
+    "value": "unknown"
+   },
+   "measured": {
+    "value": "unknown"
+   }
+  },
+  {
+   "name": "MIT Humanoid",
+   "kind": "leg",
+   "class": "custom",
+   "drive": {
+    "value": "stronger version of the Mini Cheetah board",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/2104.09025",
+    "accessed": "2026-12-21",
+    "snippet": "a new version of the Mini-Cheetah motor drivers"
+   },
+   "rates": {
+    "value": "unknown"
+   },
+   "bus": {
+    "value": "unknown"
+   },
+   "sensing": {
+    "value": "no joint torque sensors",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/2104.09025",
+    "accessed": "2026-12-21",
+    "snippet": "there are no torque or force sensors"
+   },
+   "cutoff": {
+    "value": "unknown"
+   },
+   "measured": {
+    "value": "unknown"
+   }
+  },
+  {
+   "name": "Solo",
+   "kind": "leg",
+   "class": "module",
+   "drive": {
+    "value": "TI evaluation boards with booster cards in the paper's tests; the team later shrank them",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/1910.00093",
+    "accessed": "2026-12-21",
+    "snippet": "off-the-shelf TI micro-controller evaluation boards"
+   },
+   "rates": {
+    "value": "motor loop 10 kHz, robot loop 1 kHz",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/1910.00093",
+    "accessed": "2026-12-21",
+    "snippet": "motors are controlled at 10 kHz"
+   },
+   "bus": {
+    "value": "CAN",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/1910.00093",
+    "accessed": "2026-12-21",
+    "snippet": "A CAN bus connects the PC"
+   },
+   "sensing": {
+    "value": "foot contact switch",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/1910.00093",
+    "accessed": "2026-12-21",
+    "snippet": "triggers reliably at 3 N within 3 ms"
+   },
+   "cutoff": {
+    "value": "unknown"
+   },
+   "measured": {
+    "value": "ten 0.24 m drops onto a force sensor; leg jumps 0.65 m; touch seen in 3 ms by switch, 31 ms by motor current",
+    "label": "published measurement",
+    "url": "https://arxiv.org/pdf/1910.00093",
+    "accessed": "2026-12-21",
+    "snippet": "delays of ∼ 31 ms"
+   }
+  },
+  {
+   "name": "Mini Cheetah",
+   "kind": "leg",
+   "class": "custom",
+   "drive": {
+    "value": "own boards",
+    "label": "documented by vendor",
+    "url": "https://raw.githubusercontent.com/bgkatz/3phase_integrated/master/README.md",
+    "accessed": "2026-12-21",
+    "snippet": "HKC_MiniCheetah"
+   },
+   "rates": {
+    "value": "unknown"
+   },
+   "bus": {
+    "value": "unknown"
+   },
+   "sensing": {
+    "value": "unknown"
+   },
+   "cutoff": {
+    "value": "unknown"
+   },
+   "measured": {
+    "value": "ran 3.7 m/s on a treadmill, speed from its own sensors",
+    "label": "published, no instrument or method described",
+    "url": "https://arxiv.org/pdf/1909.06586",
+    "accessed": "2026-12-21",
+    "snippet": "3.7 m/s running speed"
+   }
+  },
+  {
+   "name": "AGILOped",
+   "kind": "leg",
+   "class": "bought",
+   "drive": {
+    "value": "MyActuator RMD X6-40 with built-in drive",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/2509.09364",
+    "accessed": "2026-12-21",
+    "snippet": "actuator has an integrated motor"
+   },
+   "rates": {
+    "value": "up to 800 Hz per motor",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/2509.09364",
+    "accessed": "2026-12-21",
+    "snippet": "rate of 800 Hz per motor"
+   },
+   "bus": {
+    "value": "CAN 1 Mbps",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/2509.09364",
+    "accessed": "2026-12-21",
+    "snippet": "Communication CAN (1Mbit)"
+   },
+   "sensing": {
+    "value": "unknown"
+   },
+   "cutoff": {
+    "value": "unknown"
+   },
+   "measured": {
+    "value": "14.5 kg robot jumps about 10 cm and lands; contact force worked out from joint torque",
+    "label": "published, no instrument or method described",
+    "url": "https://arxiv.org/pdf/2509.09364",
+    "accessed": "2026-12-21",
+    "snippet": "of only about 10 cm"
+   }
+  },
+  {
+   "name": "Symmetric jumping leg",
+   "kind": "leg",
+   "class": "unknown",
+   "drive": {
+    "value": "custom motor and 17.4:1 gear; drive maker not stated",
+    "label": "documented by vendor",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8540637/",
+    "accessed": "2026-12-21",
+    "snippet": "custom motor and two-stage planetary gear"
+   },
+   "rates": {
+    "value": "unknown"
+   },
+   "bus": {
+    "value": "unknown"
+   },
+   "sensing": {
+    "value": "unknown"
+   },
+   "cutoff": {
+    "value": "unknown"
+   },
+   "measured": {
+    "value": "1.8 m jump on a rail; landing peak about 3000 N",
+    "label": "published measurement",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8540637/",
+    "accessed": "2026-12-21",
+    "snippet": "maximum impact force was approximately 3000 N"
+   }
+  },
+  {
+   "name": "mjbots quad A0",
+   "kind": "leg",
+   "class": "custom",
+   "drive": {
+    "value": "moteus, designed for this robot",
+    "label": "documented by vendor",
+    "url": "https://hackaday.com/tag/mjbots-quad-a0",
+    "accessed": "2026-12-21",
+    "snippet": "the custom motor driver designed just for this project"
+   },
+   "rates": {
+    "value": "unknown"
+   },
+   "bus": {
+    "value": "unknown"
+   },
+   "sensing": {
+    "value": "unknown"
+   },
+   "cutoff": {
+    "value": "unknown"
+   },
+   "measured": {
+    "value": "unknown"
+   }
+  },
+  {
+   "name": "Raibo",
+   "kind": "leg",
+   "class": "unknown",
+   "drive": {
+    "value": "robot built in-house; drive not stated",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/2506.02835",
+    "accessed": "2026-12-21",
+    "snippet": "our in-house dynamic quadrupedal robot"
+   },
+   "rates": {
+    "value": "unknown"
+   },
+   "bus": {
+    "value": "unknown"
+   },
+   "sensing": {
+    "value": "unknown"
+   },
+   "cutoff": {
+    "value": "unknown"
+   },
+   "measured": {
+    "value": "unknown"
+   }
+  },
+  {
+   "name": "Unitree Go1",
+   "kind": "leg",
+   "class": "maker",
+   "drive": {
+    "value": "maker's own motor unit",
+    "label": "documented by vendor",
+    "url": "https://www.unitree.com/go1/motor",
+    "accessed": "2026-12-21",
+    "snippet": "built-in FOC control algorithm"
+   },
+   "rates": {
+    "value": "unknown"
+   },
+   "bus": {
+    "value": "RS-485, 4 Mbps",
+    "label": "documented by vendor",
+    "url": "https://www.unitree.com/go1/motor",
+    "accessed": "2026-12-21",
+    "snippet": "Communication Baud Rate 4Mbps"
+   },
+   "sensing": {
+    "value": "unknown"
+   },
+   "cutoff": {
+    "value": "unknown"
+   },
+   "measured": {
+    "value": "outside force estimate off by 3.1 N at 49 N and 5.1 N at 45 N",
+    "label": "published measurement",
+    "url": "https://arxiv.org/pdf/2609.34222",
+    "accessed": "2026-12-21",
+    "snippet": "gravitational reference by 3.1 N (6.3%)"
+   }
+  },
+  {
+   "name": "Unitree A1 landing study",
+   "kind": "leg",
+   "class": "maker",
+   "drive": {
+    "value": "unknown"
+   },
+   "rates": {
+    "value": "unknown"
+   },
+   "bus": {
+    "value": "unknown"
+   },
+   "sensing": {
+    "value": "unknown"
+   },
+   "cutoff": {
+    "value": "unknown"
+   },
+   "measured": {
+    "value": "0.8 m jumps onto uneven ground",
+    "label": "published, no instrument or method described",
+    "url": "https://arxiv.org/pdf/2509.12776",
+    "accessed": "2026-12-21",
+    "snippet": "which were deployed to A1 robot without any"
+   }
+  },
+  {
+   "name": "HECTOR",
+   "kind": "leg",
+   "class": "unknown",
+   "drive": {
+    "value": "unknown"
+   },
+   "rates": {
+    "value": "1 kHz",
+    "label": "documented by vendor",
+    "url": "https://arxiv.org/pdf/2312.11868",
+    "accessed": "2026-12-21",
+    "snippet": "Low-level Control Motor States 1 kHz"
+   },
+   "bus": {
+    "value": "unknown"
+   },
+   "sensing": {
+    "value": "unknown"
+   },
+   "cutoff": {
+    "value": "unknown"
+   },
+   "measured": {
+    "value": "unknown"
+   }
+  }
+ ]
+}

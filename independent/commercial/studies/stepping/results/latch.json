@@ -1,0 +1,23 @@
+{
+ "command": "bin/heavy python3 -B -m independent.commercial.studies.stepping.study latch",
+ "written": "2026-12-22 11:58 UTC",
+ "code": "0982e69a3965",
+ "pin": "no Revision E code run; its numbers read at e77d0b5",
+ "units": "review 1-24",
+ "result": {
+  "one leg drive lets go": {
+   "robots": 24,
+   "up": 8,
+   "survived": [
+    "left_hip_yaw",
+    "right_hip_yaw",
+    "right_ankle_roll",
+    "left_hip_yaw",
+    "left_ankle_pitch",
+    "left_ankle_roll",
+    "right_hip_yaw",
+    "right_ankle_roll"
+   ]
+  }
+ }
+}

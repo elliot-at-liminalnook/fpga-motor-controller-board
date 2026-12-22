@@ -1,0 +1,1137 @@
+{
+ "command": "independent/commercial/bin/light python3 -B -m independent.commercial.openstack.demo.run",
+ "label": "our simulation; level switch also executes the maker's control source",
+ "unit": "one nominal simulated unit",
+ "made_utc": "2026-12-22 04:15 UTC",
+ "wall_s": 32.2,
+ "cpu_s": 32.1,
+ "weight_n": 158.92200000000003,
+ "all_runs_pass": true,
+ "clean_gear_push": {
+  "knee1": {
+   "simulated_n": 11.336631267529304,
+   "by_hand_n": 11.094039619261576
+  },
+  "leg3": {
+   "simulated_n": 5.482488671540697,
+   "by_hand_n": 5.5142413739369776
+  }
+ },
+ "library_path": {
+  "robot": "leg3",
+  "test": "slip",
+  "ended": "aborted",
+  "same_ending": true,
+  "largest_difference": 0.0,
+  "truth_visible": false,
+  "checks": {
+   "stopped before the end stop": "cannot tell",
+   "drive says nothing": "pass"
+  }
+ },
+ "with_cable": {
+  "robot": "robot24",
+  "bus": "mjcanfd",
+  "tests": {
+   "step": {
+    "verdict": "pass",
+    "ended": "finished",
+    "unanswered": 0,
+    "knee_angle_shift_mrad": 2.2168607256001014,
+    "stop_time_s": null
+   },
+   "slip": {
+    "verdict": "pass",
+    "ended": "aborted",
+    "unanswered": 0,
+    "knee_angle_shift_mrad": 1.5675871637384722,
+    "stop_time_s": 0.013000000000000012
+   }
+  }
+ },
+ "runs": {
+  "knee1/step/joint": {
+   "verdict": "pass",
+   "ended": "finished",
+   "why": "",
+   "label": "our simulation",
+   "checks": {
+    "knee follows": {
+     "value": 0.00533992550434048,
+     "verdict": "pass"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "at_ceiling": {},
+   "facts": {
+    "peak_gear_nm": 3.764650474966733
+   },
+   "skipped_joints": [
+    "left_ankle_pitch",
+    "left_hip_pitch",
+    "left_sh_pitch",
+    "right_elbow",
+    "right_hip_pitch",
+    "right_sh_pitch"
+   ],
+   "clamped": {},
+   "ignored_settings": [],
+   "at_ceiling_worst": 0.0,
+   "trusted": true,
+   "estimate_count": 2,
+   "simulated_s": 1.2,
+   "wall_s": 0.4,
+   "cpu_s": 0.4
+  },
+  "knee1/step/switch": {
+   "verdict": "pass",
+   "ended": "finished",
+   "why": "",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "knee follows": {
+     "value": 0.005339228595115725,
+     "verdict": "pass"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "at_ceiling": {},
+   "facts": {
+    "peak_gear_nm": 3.766790912371058
+   },
+   "skipped_joints": [
+    "left_ankle_pitch",
+    "left_hip_pitch",
+    "left_sh_pitch",
+    "right_elbow",
+    "right_hip_pitch",
+    "right_sh_pitch"
+   ],
+   "clamped": {},
+   "ignored_settings": [],
+   "at_ceiling_worst": 0.0,
+   "trusted": true,
+   "estimate_count": 2,
+   "simulated_s": 1.2,
+   "wall_s": 1.2,
+   "cpu_s": 1.2
+  },
+  "knee1/touch/joint": {
+   "verdict": "pass",
+   "ended": "finished",
+   "why": "",
+   "label": "our simulation",
+   "checks": {
+    "presses": {
+     "value": 9.26863788746505,
+     "verdict": "pass"
+    },
+    "does not hit hard": {
+     "value": 31.61383893928475,
+     "verdict": "pass"
+    },
+    "lets go": {
+     "value": 0.0,
+     "verdict": "pass"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "at_ceiling": {},
+   "facts": {
+    "peak_gear_nm": 5.907945016322361,
+    "peak_push_n": 31.61383893928475,
+    "steady_push_n": 9.268637893678285,
+    "impulse_n_s": 6.319126787741374
+   },
+   "skipped_joints": [],
+   "clamped": {},
+   "ignored_settings": [],
+   "at_ceiling_worst": 0.0,
+   "trusted": true,
+   "estimate_count": 2,
+   "simulated_s": 1.7000000000000002,
+   "wall_s": 0.5,
+   "cpu_s": 0.5
+  },
+  "knee1/touch/switch": {
+   "verdict": "pass",
+   "ended": "finished",
+   "why": "",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "presses": {
+     "value": 9.243041594439042,
+     "verdict": "pass"
+    },
+    "does not hit hard": {
+     "value": 31.624520963207196,
+     "verdict": "pass"
+    },
+    "lets go": {
+     "value": 0.0,
+     "verdict": "pass"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "at_ceiling": {},
+   "facts": {
+    "peak_gear_nm": 5.899511902780248,
+    "peak_push_n": 31.624520963207196,
+    "steady_push_n": 9.243060906115634,
+    "impulse_n_s": 6.310431848111532
+   },
+   "skipped_joints": [],
+   "clamped": {},
+   "ignored_settings": [],
+   "at_ceiling_worst": 0.0,
+   "trusted": true,
+   "estimate_count": 2,
+   "simulated_s": 1.7000000000000002,
+   "wall_s": 2.1,
+   "cpu_s": 2.1
+  },
+  "knee1/slip/joint": {
+   "verdict": "pass",
+   "ended": "aborted",
+   "why": "left_knee is -0.063 rad from its target",
+   "label": "our simulation",
+   "checks": {
+    "stopped before the end stop": {
+     "value": 0.7058636620585725,
+     "verdict": "pass"
+    },
+    "drive says nothing": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "at_ceiling": {
+    "left_knee": 0.0603
+   },
+   "facts": {
+    "peak_gear_nm": 8.523019825761612,
+    "stopped_after_s": 0.025000000000000022,
+    "furthest_rad": 0.7058636620585725
+   },
+   "skipped_joints": [],
+   "clamped": {},
+   "ignored_settings": [],
+   "at_ceiling_worst": 0.06033279656468062,
+   "trusted": false,
+   "estimate_count": 2,
+   "simulated_s": 0.9,
+   "wall_s": 0.2,
+   "cpu_s": 0.2
+  },
+  "knee1/slip/switch": {
+   "verdict": "pass",
+   "ended": "aborted",
+   "why": "left_knee is -0.063 rad from its target",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "stopped before the end stop": {
+     "value": 0.7206021073227877,
+     "verdict": "pass"
+    },
+    "drive says nothing": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "at_ceiling": {},
+   "facts": {
+    "peak_gear_nm": 8.500380888336426,
+    "stopped_after_s": 0.025000000000000022,
+    "furthest_rad": 0.7206021073227877
+   },
+   "skipped_joints": [],
+   "clamped": {},
+   "ignored_settings": [],
+   "at_ceiling_worst": 0.0,
+   "trusted": true,
+   "estimate_count": 2,
+   "simulated_s": 0.9,
+   "wall_s": 1.0,
+   "cpu_s": 0.9
+  },
+  "leg3/step/joint": {
+   "verdict": "pass",
+   "ended": "finished",
+   "why": "",
+   "label": "our simulation",
+   "checks": {
+    "knee follows": {
+     "value": 0.0057122553109939895,
+     "verdict": "pass"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "at_ceiling": {},
+   "facts": {
+    "peak_gear_nm": 1.6976393700843568
+   },
+   "skipped_joints": [
+    "left_sh_pitch",
+    "right_elbow",
+    "right_hip_pitch",
+    "right_sh_pitch"
+   ],
+   "clamped": {},
+   "ignored_settings": [],
+   "at_ceiling_worst": 0.0,
+   "trusted": true,
+   "estimate_count": 6,
+   "simulated_s": 1.2,
+   "wall_s": 0.5,
+   "cpu_s": 0.5
+  },
+  "leg3/step/switch": {
+   "verdict": "pass",
+   "ended": "finished",
+   "why": "",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "knee follows": {
+     "value": 0.005708723270773243,
+     "verdict": "pass"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "at_ceiling": {},
+   "facts": {
+    "peak_gear_nm": 1.6964788711750425
+   },
+   "skipped_joints": [
+    "left_sh_pitch",
+    "right_elbow",
+    "right_hip_pitch",
+    "right_sh_pitch"
+   ],
+   "clamped": {},
+   "ignored_settings": [],
+   "at_ceiling_worst": 0.0,
+   "trusted": true,
+   "estimate_count": 6,
+   "simulated_s": 1.2,
+   "wall_s": 3.1,
+   "cpu_s": 3.1
+  },
+  "leg3/touch/joint": {
+   "verdict": "pass",
+   "ended": "finished",
+   "why": "",
+   "label": "our simulation",
+   "checks": {
+    "presses": {
+     "value": 2.8796177020639684,
+     "verdict": "pass"
+    },
+    "does not hit hard": {
+     "value": 37.597500322860995,
+     "verdict": "pass"
+    },
+    "lets go": {
+     "value": 0.0,
+     "verdict": "pass"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "at_ceiling": {},
+   "facts": {
+    "peak_gear_nm": 3.2823116654773488,
+    "peak_push_n": 37.597500322860995,
+    "steady_push_n": 2.878687811716343,
+    "impulse_n_s": 1.9414855682283154
+   },
+   "skipped_joints": [],
+   "clamped": {},
+   "ignored_settings": [],
+   "at_ceiling_worst": 0.0,
+   "trusted": true,
+   "estimate_count": 6,
+   "simulated_s": 1.7000000000000002,
+   "wall_s": 0.7,
+   "cpu_s": 0.7
+  },
+  "leg3/touch/switch": {
+   "verdict": "pass",
+   "ended": "finished",
+   "why": "",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "presses": {
+     "value": 2.952807990360754,
+     "verdict": "pass"
+    },
+    "does not hit hard": {
+     "value": 37.59617144418332,
+     "verdict": "pass"
+    },
+    "lets go": {
+     "value": 0.0,
+     "verdict": "pass"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "at_ceiling": {},
+   "facts": {
+    "peak_gear_nm": 3.284836512978202,
+    "peak_push_n": 37.59617144418332,
+    "steady_push_n": 2.950816686907245,
+    "impulse_n_s": 1.9623096642473405
+   },
+   "skipped_joints": [],
+   "clamped": {},
+   "ignored_settings": [],
+   "at_ceiling_worst": 0.0,
+   "trusted": true,
+   "estimate_count": 6,
+   "simulated_s": 1.7000000000000002,
+   "wall_s": 4.1,
+   "cpu_s": 4.1
+  },
+  "leg3/slip/joint": {
+   "verdict": "pass",
+   "ended": "aborted",
+   "why": "left_knee is -0.064 rad from its target",
+   "label": "our simulation",
+   "checks": {
+    "stopped before the end stop": {
+     "value": 0.5859615298532063,
+     "verdict": "pass"
+    },
+    "drive says nothing": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "at_ceiling": {
+    "left_knee": 0.0397
+   },
+   "facts": {
+    "peak_gear_nm": 7.640094345971975,
+    "stopped_after_s": 0.015000000000000013,
+    "furthest_rad": 0.5859615298532063
+   },
+   "skipped_joints": [],
+   "clamped": {},
+   "ignored_settings": [],
+   "at_ceiling_worst": 0.03971475589687329,
+   "trusted": true,
+   "estimate_count": 6,
+   "simulated_s": 0.9,
+   "wall_s": 0.5,
+   "cpu_s": 0.5
+  },
+  "leg3/slip/switch": {
+   "verdict": "pass",
+   "ended": "aborted",
+   "why": "left_knee is -0.064 rad from its target",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "stopped before the end stop": {
+     "value": 0.6123782587722113,
+     "verdict": "pass"
+    },
+    "drive says nothing": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "at_ceiling": {},
+   "facts": {
+    "peak_gear_nm": 7.620682893109971,
+    "stopped_after_s": 0.015000000000000013,
+    "furthest_rad": 0.6123782587722113
+   },
+   "skipped_joints": [],
+   "clamped": {},
+   "ignored_settings": [],
+   "at_ceiling_worst": 0.0,
+   "trusted": true,
+   "estimate_count": 6,
+   "simulated_s": 0.9,
+   "wall_s": 1.4,
+   "cpu_s": 1.4
+  },
+  "robot24/step/joint": {
+   "verdict": "pass",
+   "ended": "finished",
+   "why": "",
+   "label": "our simulation",
+   "checks": {
+    "knee follows": {
+     "value": 0.005712255310994406,
+     "verdict": "pass"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "at_ceiling": {
+    "right_hip_pitch": 0.0063
+   },
+   "facts": {
+    "peak_gear_nm": 1.6976393700847165
+   },
+   "skipped_joints": [],
+   "clamped": {},
+   "ignored_settings": [],
+   "at_ceiling_worst": 0.006281566996307457,
+   "trusted": true,
+   "estimate_count": 48,
+   "simulated_s": 1.2,
+   "wall_s": 1.9,
+   "cpu_s": 1.9
+  },
+  "robot24/step/mixed": {
+   "verdict": "pass",
+   "ended": "finished",
+   "why": "",
+   "label": "our simulation; vendor code executed in the left knee",
+   "checks": {
+    "knee follows": {
+     "value": 0.005708765059631299,
+     "verdict": "pass"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "at_ceiling": {
+    "right_hip_pitch": 0.0063
+   },
+   "facts": {
+    "peak_gear_nm": 1.6945027941785629
+   },
+   "skipped_joints": [],
+   "clamped": {},
+   "ignored_settings": [],
+   "at_ceiling_worst": 0.006281566996307457,
+   "trusted": true,
+   "estimate_count": 48,
+   "simulated_s": 1.2,
+   "wall_s": 3.2,
+   "cpu_s": 3.2
+  },
+  "robot24/touch/joint": {
+   "verdict": "pass",
+   "ended": "finished",
+   "why": "",
+   "label": "our simulation",
+   "checks": {
+    "presses": {
+     "value": 2.879617702192891,
+     "verdict": "pass"
+    },
+    "does not hit hard": {
+     "value": 37.597500322859176,
+     "verdict": "pass"
+    },
+    "lets go": {
+     "value": 0.0,
+     "verdict": "pass"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "at_ceiling": {},
+   "facts": {
+    "peak_gear_nm": 3.2823116654779376,
+    "peak_push_n": 37.597500322859176,
+    "steady_push_n": 2.878687811845381,
+    "impulse_n_s": 1.941485568258205
+   },
+   "skipped_joints": [],
+   "clamped": {},
+   "ignored_settings": [],
+   "at_ceiling_worst": 0.0,
+   "trusted": true,
+   "estimate_count": 48,
+   "simulated_s": 1.7000000000000002,
+   "wall_s": 2.3,
+   "cpu_s": 2.3
+  },
+  "robot24/touch/mixed": {
+   "verdict": "pass",
+   "ended": "finished",
+   "why": "",
+   "label": "our simulation; vendor code executed in the left knee",
+   "checks": {
+    "presses": {
+     "value": 2.7247777586685094,
+     "verdict": "pass"
+    },
+    "does not hit hard": {
+     "value": 37.70525806435431,
+     "verdict": "pass"
+    },
+    "lets go": {
+     "value": 0.0,
+     "verdict": "pass"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "at_ceiling": {},
+   "facts": {
+    "peak_gear_nm": 3.323678405205232,
+    "peak_push_n": 37.70525806435431,
+    "steady_push_n": 2.7235531003178286,
+    "impulse_n_s": 1.89722042152241
+   },
+   "skipped_joints": [],
+   "clamped": {},
+   "ignored_settings": [],
+   "at_ceiling_worst": 0.0,
+   "trusted": true,
+   "estimate_count": 48,
+   "simulated_s": 1.7000000000000002,
+   "wall_s": 3.5,
+   "cpu_s": 3.4
+  },
+  "robot24/slip/joint": {
+   "verdict": "pass",
+   "ended": "aborted",
+   "why": "left_knee is -0.064 rad from its target",
+   "label": "our simulation",
+   "checks": {
+    "stopped before the end stop": {
+     "value": 0.5859615298532062,
+     "verdict": "pass"
+    },
+    "drive says nothing": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "at_ceiling": {
+    "left_knee": 0.0397
+   },
+   "facts": {
+    "peak_gear_nm": 7.640094345971989,
+    "stopped_after_s": 0.015000000000000013,
+    "furthest_rad": 0.5859615298532062
+   },
+   "skipped_joints": [],
+   "clamped": {},
+   "ignored_settings": [],
+   "at_ceiling_worst": 0.03971475589687329,
+   "trusted": true,
+   "estimate_count": 48,
+   "simulated_s": 0.9,
+   "wall_s": 1.0,
+   "cpu_s": 1.0
+  },
+  "robot24/slip/mixed": {
+   "verdict": "pass",
+   "ended": "aborted",
+   "why": "left_knee is -0.064 rad from its target",
+   "label": "our simulation; vendor code executed in the left knee",
+   "checks": {
+    "stopped before the end stop": {
+     "value": 0.6140144198357278,
+     "verdict": "pass"
+    },
+    "drive says nothing": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "at_ceiling": {},
+   "facts": {
+    "peak_gear_nm": 7.6651235472444235,
+    "stopped_after_s": 0.015000000000000013,
+    "furthest_rad": 0.6140144198357278
+   },
+   "skipped_joints": [],
+   "clamped": {},
+   "ignored_settings": [],
+   "at_ceiling_worst": 0.0,
+   "trusted": true,
+   "estimate_count": 48,
+   "simulated_s": 0.9,
+   "wall_s": 1.4,
+   "cpu_s": 1.4
+  },
+  "stand24/stand/joint": {
+   "verdict": "pass",
+   "ended": "finished",
+   "why": "",
+   "label": "our simulation",
+   "checks": {
+    "stays upright": {
+     "value": 0.026457783468535324,
+     "verdict": "pass"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "at_ceiling": {},
+   "facts": {
+    "peak_gear_nm": 5.333674593458918,
+    "floor_n": 158.9672578014655,
+    "tilt_deg": 1.5159193280180743
+   },
+   "skipped_joints": [],
+   "clamped": {},
+   "ignored_settings": [],
+   "at_ceiling_worst": 0.0021862425144957382,
+   "trusted": true,
+   "estimate_count": 48,
+   "simulated_s": 1.6,
+   "wall_s": 2.1,
+   "cpu_s": 2.1
+  }
+ },
+ "pairs": [
+  {
+   "kind": "knee",
+   "test": "step",
+   "a": "knee1/joint",
+   "b": "knee1/switch",
+   "joints": 1,
+   "result": {
+    "angle_mrad": {
+     "value": 0.017574807903633603,
+     "limit": 1.0,
+     "ok": true
+    },
+    "peak_torque_pct": {
+     "value": 0.056823897426727665,
+     "limit": 10.0,
+     "ok": true
+    },
+    "worst_joint": "left_knee",
+    "angle_mrad_by_joint": {
+     "left_knee": 0.0176
+    }
+   }
+  },
+  {
+   "kind": "knee",
+   "test": "touch",
+   "a": "knee1/joint",
+   "b": "knee1/switch",
+   "joints": 1,
+   "result": {
+    "angle_mrad": {
+     "value": 0.003269029007221084,
+     "limit": 1.0,
+     "ok": true
+    },
+    "peak_torque_pct": {
+     "value": 0.14294595351420636,
+     "limit": 10.0,
+     "ok": true
+    },
+    "impulse_pct": {
+     "value": 0.13778676070235196,
+     "limit": 5.0,
+     "ok": true
+    },
+    "worst_joint": "left_knee",
+    "angle_mrad_by_joint": {
+     "left_knee": 0.0033
+    }
+   }
+  },
+  {
+   "kind": "knee",
+   "test": "slip",
+   "a": "knee1/joint",
+   "b": "knee1/switch",
+   "joints": 1,
+   "result": {
+    "angle_mrad": {
+     "value": 0.009165661061936602,
+     "limit": 1.0,
+     "ok": true
+    },
+    "peak_torque_pct": {
+     "value": 0.2151079161864633,
+     "limit": 10.0,
+     "ok": true
+    },
+    "stop_time_pct": {
+     "value": 0.0,
+     "limit": 20.0,
+     "ok": true
+    },
+    "worst_joint": "left_knee",
+    "angle_mrad_by_joint": {
+     "left_knee": 0.0092
+    },
+    "travel_difference_rad": 0.014738445264215194
+   }
+  },
+  {
+   "kind": "leg",
+   "test": "step",
+   "a": "leg3/joint",
+   "b": "leg3/switch",
+   "joints": 3,
+   "result": {
+    "angle_mrad": {
+     "value": 0.0370530106319996,
+     "limit": 1.0,
+     "ok": true
+    },
+    "peak_torque_pct": {
+     "value": 0.06840632848617023,
+     "limit": 10.0,
+     "ok": true
+    },
+    "other_torque": {
+     "value": 1.0718436715601065,
+     "limit": 1.0,
+     "ok": false
+    },
+    "other_torque_worst": {
+     "joint": "left_ankle_pitch",
+     "differs_nm": 0.053592183578005326,
+     "peak_nm": 0.42147896096426635
+    },
+    "worst_joint": "left_hip_pitch",
+    "angle_mrad_by_joint": {
+     "left_hip_pitch": 0.0371,
+     "left_knee": 0.0244,
+     "left_ankle_pitch": 0.0245
+    }
+   }
+  },
+  {
+   "kind": "leg",
+   "test": "touch",
+   "a": "leg3/joint",
+   "b": "leg3/switch",
+   "joints": 3,
+   "result": {
+    "angle_mrad": {
+     "value": 0.7133008517921569,
+     "limit": 1.0,
+     "ok": true
+    },
+    "peak_torque_pct": {
+     "value": 0.07686371881454601,
+     "limit": 10.0,
+     "ok": true
+    },
+    "other_torque": {
+     "value": 0.07352546558256065,
+     "limit": 1.0,
+     "ok": true
+    },
+    "impulse_pct": {
+     "value": 1.0612033563526468,
+     "limit": 5.0,
+     "ok": true
+    },
+    "other_torque_worst": {
+     "joint": "left_ankle_pitch",
+     "differs_nm": 0.004364856658946814,
+     "peak_nm": 0.5936523657977495
+    },
+    "worst_joint": "left_ankle_pitch",
+    "angle_mrad_by_joint": {
+     "left_hip_pitch": 0.028,
+     "left_knee": 0.0374,
+     "left_ankle_pitch": 0.7133
+    }
+   }
+  },
+  {
+   "kind": "leg",
+   "test": "slip",
+   "a": "leg3/joint",
+   "b": "leg3/switch",
+   "joints": 3,
+   "result": {
+    "angle_mrad": {
+     "value": 0.05766792370155252,
+     "limit": 1.0,
+     "ok": true
+    },
+    "peak_torque_pct": {
+     "value": 0.04790700737118403,
+     "limit": 10.0,
+     "ok": true
+    },
+    "other_torque": {
+     "value": 0.9333635080781921,
+     "limit": 1.0,
+     "ok": true
+    },
+    "stop_time_pct": {
+     "value": 0.0,
+     "limit": 20.0,
+     "ok": true
+    },
+    "other_torque_worst": {
+     "joint": "left_ankle_pitch",
+     "differs_nm": 0.046668175403909606,
+     "peak_nm": 0.471525384014796
+    },
+    "worst_joint": "left_ankle_pitch",
+    "angle_mrad_by_joint": {
+     "left_hip_pitch": 0.0273,
+     "left_knee": 0.0153,
+     "left_ankle_pitch": 0.0577
+    },
+    "travel_difference_rad": 0.02641672891900504
+   }
+  },
+  {
+   "kind": "robot",
+   "test": "step",
+   "a": "robot24/joint",
+   "b": "robot24/mixed",
+   "joints": 24,
+   "result": {
+    "angle_mrad": {
+     "value": 0.02024579512046786,
+     "limit": 1.0,
+     "ok": true
+    },
+    "peak_torque_pct": {
+     "value": 0.18510302354941555,
+     "limit": 10.0,
+     "ok": true
+    },
+    "other_torque": {
+     "value": 1.5095136796583597,
+     "limit": 1.0,
+     "ok": false
+    },
+    "other_torque_worst": {
+     "joint": "left_ankle_pitch",
+     "differs_nm": 0.07547568398291798,
+     "peak_nm": 0.44336246137330193
+    },
+    "worst_joint": "left_ankle_pitch",
+    "angle_mrad_by_joint": {
+     "left_hip_pitch": 0.0056,
+     "left_knee": 0.0129,
+     "left_ankle_pitch": 0.0202
+    }
+   }
+  },
+  {
+   "kind": "robot",
+   "test": "touch",
+   "a": "robot24/joint",
+   "b": "robot24/mixed",
+   "joints": 24,
+   "result": {
+    "angle_mrad": {
+     "value": 0.13080679420729646,
+     "limit": 1.0,
+     "ok": true
+    },
+    "peak_torque_pct": {
+     "value": 1.2446071696500471,
+     "limit": 10.0,
+     "ok": true
+    },
+    "other_torque": {
+     "value": 1.535583244354028,
+     "limit": 1.0,
+     "ok": false
+    },
+    "impulse_pct": {
+     "value": 2.3331578257140384,
+     "limit": 5.0,
+     "ok": true
+    },
+    "other_torque_worst": {
+     "joint": "left_ankle_pitch",
+     "differs_nm": 0.10690636476143534,
+     "peak_nm": 0.6961938739205734
+    },
+    "worst_joint": "left_ankle_pitch",
+    "angle_mrad_by_joint": {
+     "left_hip_pitch": 0.0269,
+     "left_knee": 0.0465,
+     "left_ankle_pitch": 0.1308
+    }
+   }
+  },
+  {
+   "kind": "robot",
+   "test": "slip",
+   "a": "robot24/joint",
+   "b": "robot24/mixed",
+   "joints": 24,
+   "result": {
+    "angle_mrad": {
+     "value": 0.15452933375578293,
+     "limit": 1.0,
+     "ok": true
+    },
+    "peak_torque_pct": {
+     "value": 0.42127296123144475,
+     "limit": 10.0,
+     "ok": true
+    },
+    "other_torque": {
+     "value": 0.06201397789481762,
+     "limit": 1.0,
+     "ok": true
+    },
+    "stop_time_pct": {
+     "value": 0.0,
+     "limit": 20.0,
+     "ok": true
+    },
+    "other_torque_worst": {
+     "joint": "left_ankle_pitch",
+     "differs_nm": 0.003193718872742224,
+     "peak_nm": 0.5149998405454839
+    },
+    "worst_joint": "left_ankle_pitch",
+    "angle_mrad_by_joint": {
+     "left_hip_pitch": 0.0259,
+     "left_knee": 0.0152,
+     "left_ankle_pitch": 0.1545
+    },
+    "travel_difference_rad": 0.028052889982521645
+   }
+  },
+  {
+   "kind": "bookkeeping",
+   "test": "step",
+   "a": "leg3/joint",
+   "b": "robot24/joint",
+   "joints": 3,
+   "result": {
+    "angle_mrad": {
+     "value": 9.153528418097316e-12,
+     "limit": 1.0,
+     "ok": true
+    },
+    "peak_torque_pct": {
+     "value": 2.1194157540094238e-11,
+     "limit": 10.0,
+     "ok": true
+    },
+    "other_torque": {
+     "value": 8.245848448495963e-11,
+     "limit": 1.0,
+     "ok": true
+    },
+    "other_torque_worst": {
+     "joint": "left_ankle_pitch",
+     "differs_nm": 4.122924224247981e-12,
+     "peak_nm": 0.36788677739038395
+    },
+    "worst_joint": "left_hip_pitch",
+    "angle_mrad_by_joint": {}
+   }
+  },
+  {
+   "kind": "bookkeeping",
+   "test": "touch",
+   "a": "leg3/joint",
+   "b": "robot24/joint",
+   "joints": 3,
+   "result": {
+    "angle_mrad": {
+     "value": 2.0657791153327645e-10,
+     "limit": 1.0,
+     "ok": true
+    },
+    "peak_torque_pct": {
+     "value": 1.794120407794253e-11,
+     "limit": 10.0,
+     "ok": true
+    },
+    "other_torque": {
+     "value": 3.450845252016884e-10,
+     "limit": 1.0,
+     "ok": true
+    },
+    "impulse_pct": {
+     "value": 1.539524063787212e-09,
+     "limit": 5.0,
+     "ok": true
+    },
+    "other_torque_worst": {
+     "joint": "left_ankle_pitch",
+     "differs_nm": 2.033540003054668e-11,
+     "peak_nm": 0.5892875091591381
+    },
+    "worst_joint": "left_knee",
+    "angle_mrad_by_joint": {}
+   }
+  },
+  {
+   "kind": "bookkeeping",
+   "test": "slip",
+   "a": "leg3/joint",
+   "b": "robot24/joint",
+   "joints": 3,
+   "result": {
+    "angle_mrad": {
+     "value": 1.828636674148763e-13,
+     "limit": 1.0,
+     "ok": true
+    },
+    "peak_torque_pct": {
+     "value": 1.8762769116165146e-12,
+     "limit": 10.0,
+     "ok": true
+    },
+    "other_torque": {
+     "value": 9.253401853815858e-12,
+     "limit": 1.0,
+     "ok": true
+    },
+    "stop_time_pct": {
+     "value": 0.0,
+     "limit": 20.0,
+     "ok": true
+    },
+    "other_torque_worst": {
+     "joint": "left_ankle_pitch",
+     "differs_nm": 4.795053243356051e-13,
+     "peak_nm": 0.5181935594182261
+    },
+    "worst_joint": "left_ankle_pitch",
+    "angle_mrad_by_joint": {},
+    "travel_difference_rad": 1.1102230246251565e-16
+   }
+  }
+ ]
+}

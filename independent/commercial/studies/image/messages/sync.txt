@@ -1,0 +1,3 @@
+The host puts its clock in a frame (0x1d0) and a time in a command (0x1d1); the command takes
+effect in the nearest control step. Not used unless those registers are written. Registers 0x1d0
+to 0x1d7.

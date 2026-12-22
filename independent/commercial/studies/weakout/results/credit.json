@@ -1,0 +1,350 @@
+{
+ "label": "estimate: our simulations and our judgement. The extra work for either rule is not priced",
+ "draws": 50000,
+ "leg_mm": {
+  "checked": 33.7,
+  "reve": 34.2
+ },
+ "arm_mm": {
+  "checked": 9.6,
+  "reve": 13.6
+ },
+ "cases": {
+  "neither": {
+   "as_drawn": {
+    "share": {
+     "stock": 0.93874,
+     "sense": 0.0133,
+     "fork": 0.041,
+     "custom": 0.006959999999999999
+    },
+    "lowest_average": [
+     "stock",
+     "stock",
+     "stock"
+    ],
+    "average_loss": {
+     "stock": 144548.19477694106,
+     "sense": 205498.19657564617,
+     "fork": 204107.1023577613,
+     "custom": 287330.0961481642
+    },
+    "behind": -31206.84560841706
+   },
+   "free_time": {
+    "share": {
+     "stock": 0.58254,
+     "sense": 0.13664,
+     "fork": 0.06656,
+     "custom": 0.21425999999999998
+    },
+    "lowest_average": [
+     "stock",
+     "stock",
+     "stock"
+    ],
+    "average_loss": {
+     "stock": 89317.67514304048,
+     "sense": 95429.62559176011,
+     "fork": 90789.35814140446,
+     "custom": 96915.98804469367
+    },
+    "behind": -770.869284878805
+   }
+  },
+  "neither, moteus rule certain": {
+   "as_drawn": {
+    "share": {
+     "stock": 0.93874,
+     "sense": 0.0133,
+     "fork": 0.041,
+     "custom": 0.006959999999999999
+    },
+    "lowest_average": [
+     "stock",
+     "stock",
+     "stock"
+    ],
+    "average_loss": {
+     "stock": 144548.19477694106,
+     "sense": 205498.19657564617,
+     "fork": 204107.1023577613,
+     "custom": 287330.0961481642
+    },
+    "behind": -31206.84560841706
+   },
+   "free_time": {
+    "share": {
+     "stock": 0.58254,
+     "sense": 0.13664,
+     "fork": 0.06656,
+     "custom": 0.21425999999999998
+    },
+    "lowest_average": [
+     "stock",
+     "stock",
+     "stock"
+    ],
+    "average_loss": {
+     "stock": 89317.67514304048,
+     "sense": 95429.62559176011,
+     "fork": 90789.35814140446,
+     "custom": 96915.98804469367
+    },
+    "behind": -770.869284878805
+   }
+  },
+  "reve_only": {
+   "as_drawn": {
+    "share": {
+     "stock": 0.88168,
+     "sense": 0.01122,
+     "fork": 0.034499999999999996,
+     "custom": 0.0726
+    },
+    "lowest_average": [
+     "stock",
+     "stock",
+     "stock"
+    ],
+    "average_loss": {
+     "stock": 144548.19477694106,
+     "sense": 205498.19657564617,
+     "fork": 204107.1023577613,
+     "custom": 263274.08724410424
+    },
+    "behind": -31206.84560841706
+   },
+   "free_time": {
+    "share": {
+     "stock": 0.3441,
+     "sense": 0.07962000000000001,
+     "fork": 0.04404,
+     "custom": 0.53224
+    },
+    "lowest_average": [
+     "custom",
+     "custom",
+     "custom"
+    ],
+    "average_loss": {
+     "stock": 89317.67514304048,
+     "sense": 95429.62559176011,
+     "fork": 90789.35814140446,
+     "custom": 72859.9791406337
+    },
+    "behind": 16457.69600240678
+   }
+  },
+  "reve_only, moteus rule certain": {
+   "as_drawn": {
+    "share": {
+     "stock": 0.88168,
+     "sense": 0.01122,
+     "fork": 0.034499999999999996,
+     "custom": 0.0726
+    },
+    "lowest_average": [
+     "stock",
+     "stock",
+     "stock"
+    ],
+    "average_loss": {
+     "stock": 144548.19477694106,
+     "sense": 205498.19657564617,
+     "fork": 204107.1023577613,
+     "custom": 263274.08724410424
+    },
+    "behind": -31206.84560841706
+   },
+   "free_time": {
+    "share": {
+     "stock": 0.3441,
+     "sense": 0.07962000000000001,
+     "fork": 0.04404,
+     "custom": 0.53224
+    },
+    "lowest_average": [
+     "custom",
+     "custom",
+     "custom"
+    ],
+    "average_loss": {
+     "stock": 89317.67514304048,
+     "sense": 95429.62559176011,
+     "fork": 90789.35814140446,
+     "custom": 72859.9791406337
+    },
+    "behind": 16457.69600240678
+   }
+  },
+  "moteus_only": {
+   "as_drawn": {
+    "share": {
+     "stock": 0.93576,
+     "sense": 0.01338,
+     "fork": 0.04796,
+     "custom": 0.0029000000000000007
+    },
+    "lowest_average": [
+     "stock",
+     "stock",
+     "stock"
+    ],
+    "average_loss": {
+     "stock": 120943.73573752656,
+     "sense": 181893.08282025764,
+     "fork": 179467.06344084113,
+     "custom": 287330.0961481642
+    },
+    "behind": -31206.845608417003
+   },
+   "free_time": {
+    "share": {
+     "stock": 0.59436,
+     "sense": 0.13924000000000003,
+     "fork": 0.07393999999999999,
+     "custom": 0.19245999999999996
+    },
+    "lowest_average": [
+     "stock",
+     "stock",
+     "stock"
+    ],
+    "average_loss": {
+     "stock": 65713.21610362595,
+     "sense": 71824.51183637156,
+     "fork": 66149.3192244843,
+     "custom": 96915.98804469367
+    },
+    "behind": -436.1031208583445
+   }
+  },
+  "moteus_only, moteus rule certain": {
+   "as_drawn": {
+    "share": {
+     "stock": 0.93476,
+     "sense": 0.01342,
+     "fork": 0.05004,
+     "custom": 0.0017800000000000001
+    },
+    "lowest_average": [
+     "stock",
+     "stock",
+     "stock"
+    ],
+    "average_loss": {
+     "stock": 112983.02159380021,
+     "sense": 173932.15101680355,
+     "fork": 171107.37664128296,
+     "custom": 287330.0961481642
+    },
+    "behind": -31206.845608417018
+   },
+   "free_time": {
+    "share": {
+     "stock": 0.5981,
+     "sense": 0.14006000000000002,
+     "fork": 0.0769,
+     "custom": 0.18494
+    },
+    "lowest_average": [
+     "stock",
+     "stock",
+     "stock"
+    ],
+    "average_loss": {
+     "stock": 57752.50195989964,
+     "sense": 63863.580032917496,
+     "fork": 57789.63242492611,
+     "custom": 96915.98804469367
+    },
+    "behind": -37.13046502647194
+   }
+  },
+  "both": {
+   "as_drawn": {
+    "share": {
+     "stock": 0.92086,
+     "sense": 0.01298,
+     "fork": 0.04598000000000001,
+     "custom": 0.02018
+    },
+    "lowest_average": [
+     "stock",
+     "stock",
+     "stock"
+    ],
+    "average_loss": {
+     "stock": 120943.73573752656,
+     "sense": 181893.08282025764,
+     "fork": 179467.06344084113,
+     "custom": 263274.08724410424
+    },
+    "behind": -31206.845608417003
+   },
+   "free_time": {
+    "share": {
+     "stock": 0.53224,
+     "sense": 0.12397999999999999,
+     "fork": 0.0658,
+     "custom": 0.27798
+    },
+    "lowest_average": [
+     "stock",
+     "stock",
+     "stock"
+    ],
+    "average_loss": {
+     "stock": 65713.21610362595,
+     "sense": 71824.51183637156,
+     "fork": 66149.3192244843,
+     "custom": 72859.9791406337
+    },
+    "behind": -436.1031208583445
+   }
+  },
+  "both, moteus rule certain": {
+   "as_drawn": {
+    "share": {
+     "stock": 0.93398,
+     "sense": 0.01342,
+     "fork": 0.049580000000000006,
+     "custom": 0.00302
+    },
+    "lowest_average": [
+     "stock",
+     "stock",
+     "stock"
+    ],
+    "average_loss": {
+     "stock": 112983.02159380021,
+     "sense": 173932.15101680355,
+     "fork": 171107.37664128296,
+     "custom": 263274.08724410424
+    },
+    "behind": -31206.845608417018
+   },
+   "free_time": {
+    "share": {
+     "stock": 0.59434,
+     "sense": 0.13918000000000003,
+     "fork": 0.07363999999999998,
+     "custom": 0.19284
+    },
+    "lowest_average": [
+     "stock",
+     "stock",
+     "stock"
+    ],
+    "average_loss": {
+     "stock": 57752.50195989964,
+     "sense": 63863.580032917496,
+     "fork": 57789.63242492611,
+     "custom": 72859.9791406337
+    },
+    "behind": -37.13046502647194
+   }
+  }
+ }
+}

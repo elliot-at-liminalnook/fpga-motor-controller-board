@@ -1,0 +1,160 @@
+# Open actuator designs, read 2026-12-21 and 2026-12-22 (UTC). Nothing here was built or measured by us.
+# reuse:  1 = licence lets you change, make and sell. 0 = no licence, or no commercial use.
+# files:  native (editable CAD), neutral (STEP or STL), bom (parts list).  measured / sim: what a published source gives.
+# 1 = yes, 0.5 = said to exist but not opened by us, or numbers not obtained, 0 = no or not found.
+# Torques in N.m at the output, inertia in kg.m2 at the output. A missing number means we did not find it.
+schema = 1
+
+[[a]]
+id = "BHL 6512"
+what = "printed cycloidal, Berkeley Humanoid Lite"
+licence = "CC-BY-SA-4.0 (assets), MIT (one code repo), NO licence file (low-level repo)"
+reuse = 1
+files = { native = 0.5, neutral = 1, bom = 1 }
+measured = { efficiency = 1, backlash = 1, stiffness = 1, thermal = 0, wear = 1, units = 1 }
+sim = { ratio = 0, motor = 0.5, inertia = 0, loss = 1, stiffness = 1, backlash = 1 }
+numbers = { efficiency = 0.90, backlash_rad = 0.0229, k_nm_rad = 319.0, usd_low = 157, usd_high = 188 }
+source = "arXiv 2504.17249; github HybridRobotics/Berkeley-Humanoid-Lite-Assets fc90fedd. Six units, two printers, 60 h. Actuator CAD is on Onshape, not opened"
+
+[[a]]
+id = "BHL 5010"
+what = "smaller printed cycloidal, same project"
+licence = "as BHL 6512"
+reuse = 1
+files = { native = 0.5, neutral = 1, bom = 1 }
+measured = { efficiency = 0, backlash = 0, stiffness = 0, thermal = 0, wear = 0, units = 0 }
+sim = { ratio = 0, motor = 0.5, inertia = 0, loss = 0, stiffness = 0, backlash = 0 }
+numbers = { usd_low = 94, usd_high = 136 }
+source = "arXiv 2504.17249: the measurements we read are for the 6512"
+
+[[a]]
+id = "COMPAct 7.2"
+what = "printed single-stage planetary from a design tool"
+licence = "MIT"
+reuse = 1
+files = { native = 1, neutral = 1, bom = 0 }
+measured = { efficiency = 1, backlash = 1, stiffness = 1, thermal = 0, wear = 0, units = 0 }
+sim = { ratio = 1, motor = 0.5, inertia = 0, loss = 1, stiffness = 1, backlash = 1 }
+numbers = { ratio = 7.2, efficiency = 0.70, backlash_rad = 0.0103, k_nm_rad = 242.7 }
+source = "arXiv 2510.07197; github singhaman1750/COMPAct 2b1ef02e. Efficiency 60-80%, middle used. Tested to 18 N.m"
+
+[[a]]
+id = "COMPAct 14"
+what = "printed compound planetary, same tool"
+licence = "MIT"
+reuse = 1
+files = { native = 1, neutral = 1, bom = 0 }
+measured = { efficiency = 1, backlash = 1, stiffness = 1, thermal = 0, wear = 0, units = 0 }
+sim = { ratio = 1, motor = 0.5, inertia = 0, loss = 1, stiffness = 1, backlash = 1 }
+numbers = { ratio = 14.0, efficiency = 0.60, backlash_rad = 0.0454, k_nm_rad = 201.6 }
+source = "as COMPAct 7.2"
+
+[[a]]
+id = "Michigan 7.5"
+what = "printed planetary on a moteus drive (Urs and others)"
+licence = "NONE in the file repository. The paper alone is CC BY 4.0"
+reuse = 0
+files = { native = 0, neutral = 1, bom = 1 }
+measured = { efficiency = 1, backlash = 1, stiffness = 0, thermal = 1, wear = 1, units = 1 }
+sim = { ratio = 1, motor = 1, inertia = 1, loss = 1, stiffness = 0, backlash = 1 }
+numbers = { ratio = 7.5, backlash_rad = 0.028, inertia = 6.37e-4, mass_kg = 0.482, cont = 4.4, peak20 = 7.5, peak2 = 19.1, speed = 21.0, km = 0.88, rth = 2.27, r_ohm = 0.705, l_h = 2.559e-3, kt = 0.105, usd_high = 200 }
+source = "arXiv 2202.12395 Tables 2-3, section 4; github EMBiRLab/3DP-Actuator 8404c8fe (STL only). Play 56 mrad across two actuators, halved here. 57 h, 420,000 strides"
+
+[[a]]
+id = "Michigan 15"
+what = "printed Wolfrom stage, same team"
+licence = "NONE in the file repository"
+reuse = 0
+files = { native = 0, neutral = 1, bom = 1 }
+measured = { efficiency = 1, backlash = 0, stiffness = 0, thermal = 1, wear = 0, units = 0 }
+sim = { ratio = 1, motor = 1, inertia = 1, loss = 1, stiffness = 0, backlash = 0 }
+numbers = { ratio = 15.04, inertia = 2.22e-3, mass_kg = 0.536, cont = 8.8, peak20 = 15.0, peak2 = 38.2, speed = 11.0, km = 1.76, rth = 2.27, r_ohm = 0.705, l_h = 2.559e-3, kt = 0.105, usd_high = 200 }
+source = "as Michigan 7.5. The wear test used the 7.5:1 only"
+
+[[a]]
+id = "ODRI / Solo"
+what = "two-stage belt, 9:1"
+licence = "BSD-3-Clause"
+reuse = 1
+files = { native = 1, neutral = 1, bom = 1 }
+measured = { efficiency = 0, backlash = 0, stiffness = 0, thermal = 0, wear = 0.5, units = 0 }
+sim = { ratio = 1, motor = 1, inertia = 0, loss = 0, stiffness = 0, backlash = 0 }
+numbers = { ratio = 9.0, mass_kg = 0.150, peak = 2.7, kt = 0.025 }
+source = "arXiv 1910.00093; github open-dynamic-robot-initiative/open_robot_actuator_hardware 66af152. FreeCAD files. Force and drop tests, no efficiency table found"
+
+[[a]]
+id = "Anti-backlash cycloidal"
+what = "Roozing and Volbeda"
+licence = "CC-BY-SA-4.0"
+reuse = 1
+files = { native = 1, neutral = 1, bom = 1 }
+measured = { efficiency = 0.5, backlash = 0.5, stiffness = 0.5, thermal = 0, wear = 0, units = 0 }
+sim = { ratio = 0, motor = 0, inertia = 0, loss = 0.5, stiffness = 0.5, backlash = 0.5 }
+numbers = {}
+source = "github geez0x1/2025-cycloidal-drive-antibacklash (SolidWorks, STEP, test rig and scripts). The abstract claims 2-3 times less play; we did not obtain the numbers"
+
+[[a]]
+id = "C-QDD"
+what = "10:1 cycloidal, metal"
+licence = "NONE found: we could not locate the files"
+reuse = 0
+files = { native = 0, neutral = 0, bom = 0 }
+measured = { efficiency = 1, backlash = 1, stiffness = 0, thermal = 0.5, wear = 0, units = 0 }
+sim = { ratio = 1, motor = 0, inertia = 0, loss = 1, stiffness = 0, backlash = 1 }
+numbers = { ratio = 10.0, efficiency = 0.823, backlash_rad = 0.00204, cont = 37.5, peak = 89.9 }
+source = "arXiv 2410.16591"
+
+[[a]]
+id = "Doggo"
+what = "Stanford belt drive"
+licence = "MIT"
+reuse = 1
+files = { native = 0.5, neutral = 0.5, bom = 0.5 }
+measured = { efficiency = 0, backlash = 0, stiffness = 0, thermal = 0, wear = 0, units = 0 }
+sim = { ratio = 0.5, motor = 0.5, inertia = 0, loss = 0, stiffness = 0, backlash = 0 }
+numbers = { usd_high = 120 }
+source = "arXiv 1905.04254. Torque bandwidth 150 Hz. File list not checked"
+
+[[a]]
+id = "KRC-Actuator"
+what = "cycloidal with its own open drive"
+licence = "MIT"
+reuse = 1
+files = { native = 0, neutral = 1, bom = 1 }
+measured = { efficiency = 0, backlash = 0, stiffness = 0, thermal = 0, wear = 0, units = 0 }
+sim = { ratio = 0, motor = 0, inertia = 0, loss = 0, stiffness = 0, backlash = 0 }
+numbers = {}
+source = "github KRC-Actuator 5abb8482, changed 2026-11-12. Thermal test scripts but no published results found"
+
+[[a]]
+id = "OpenTorque"
+what = "printed planetary"
+licence = "CC-BY-SA-4.0"
+reuse = 1
+files = { native = 0, neutral = 1, bom = 1 }
+measured = { efficiency = 0, backlash = 0, stiffness = 0, thermal = 0, wear = 0, units = 0 }
+sim = { ratio = 0, motor = 0, inertia = 0, loss = 0, stiffness = 0, backlash = 0 }
+numbers = {}
+source = "github G-Levine/OpenTorque-Actuator 412762e9. No measurement in the repository. Last change 2019"
+
+[[a]]
+id = "SpryDrive"
+what = "7:1"
+licence = "MIT"
+reuse = 1
+files = { native = 0, neutral = 1, bom = 1 }
+measured = { efficiency = 0, backlash = 0.5, stiffness = 0, thermal = 0, wear = 0, units = 0 }
+sim = { ratio = 1, motor = 0, inertia = 0, loss = 0, stiffness = 0, backlash = 0.5 }
+numbers = { ratio = 7.0, backlash_rad = 0.0023 }
+source = "github SpryDrive a5c8745e. Play is the author's statement, method not given"
+
+[[a]]
+id = "RO80-IDSPG-16"
+what = "16:1 design study"
+licence = "CERN-OHL-P-2.0 (CAD), MIT, CC BY 4.0"
+reuse = 1
+files = { native = 0.5, neutral = 1, bom = 0.5 }
+measured = { efficiency = 0, backlash = 0, stiffness = 0, thermal = 0, wear = 0, units = 0 }
+sim = { ratio = 1, motor = 0, inertia = 0, loss = 0, stiffness = 0, backlash = 0 }
+numbers = { ratio = 16.0, mass_kg = 2.87 }
+source = "github RO80-IDSPG-16 1b82deab. Every figure is theoretical"

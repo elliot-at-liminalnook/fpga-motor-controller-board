@@ -1,0 +1,966 @@
+{
+ "pin": "e77d0b55911ec8ecc0bdb2764d9eac2b570b7374",
+ "mode": {
+  "custom/basic": {
+   "fixed": 425528,
+   "fixed_free_labour": 35528,
+   "robots_1": {
+    "electronics": 7714,
+    "with_motor_gear": 13650,
+    "items": {
+     "cards": 3503,
+     "warranty": 175,
+     "heavy_cooling": 232,
+     "spares": 280,
+     "shared": 2900,
+     "install": 624,
+     "motor_gear_encoder": 5936
+    }
+   },
+   "robots_10": {
+    "electronics": 7033,
+    "with_motor_gear": 12969,
+    "items": {
+     "cards": 2900,
+     "warranty": 145,
+     "heavy_cooling": 232,
+     "spares": 232,
+     "shared": 2900,
+     "install": 624,
+     "motor_gear_encoder": 5936
+    }
+   },
+   "robots_100": {
+    "electronics": 6960,
+    "with_motor_gear": 12896,
+    "items": {
+     "cards": 2835,
+     "warranty": 142,
+     "heavy_cooling": 232,
+     "spares": 227,
+     "shared": 2900,
+     "install": 624,
+     "motor_gear_encoder": 5936
+    }
+   }
+  },
+  "moteus/basic": {
+   "fixed": 36500,
+   "fixed_free_labour": 4000,
+   "robots_1": {
+    "electronics": 7513,
+    "with_motor_gear": 13449,
+    "items": {
+     "drives": 2704,
+     "adapters": 774,
+     "heavy_cooling": 232,
+     "spares": 278,
+     "shared": 2900,
+     "install": 624,
+     "motor_gear_encoder": 5936
+    }
+   },
+   "robots_10": {
+    "electronics": 6959,
+    "with_motor_gear": 12895,
+    "items": {
+     "drives": 2440,
+     "adapters": 526,
+     "heavy_cooling": 232,
+     "spares": 237,
+     "shared": 2900,
+     "install": 624,
+     "motor_gear_encoder": 5936
+    }
+   },
+   "robots_100": {
+    "electronics": 6932,
+    "with_motor_gear": 12868,
+    "items": {
+     "drives": 2440,
+     "adapters": 501,
+     "heavy_cooling": 232,
+     "spares": 235,
+     "shared": 2900,
+     "install": 624,
+     "motor_gear_encoder": 5936
+    }
+   }
+  },
+  "smart/basic": {
+   "fixed": 49500,
+   "fixed_free_labour": 4000,
+   "robots_1": {
+    "electronics": 8065,
+    "with_motor_gear": 8065,
+    "items": {
+     "actuators": 4508,
+     "smart_nodes": 774,
+     "spares": 423,
+     "shared": 2000,
+     "install": 360,
+     "motor_gear_encoder": 0
+    }
+   },
+   "robots_10": {
+    "electronics": 7796,
+    "with_motor_gear": 7796,
+    "items": {
+     "actuators": 4508,
+     "smart_nodes": 526,
+     "spares": 403,
+     "shared": 2000,
+     "install": 360,
+     "motor_gear_encoder": 0
+    }
+   },
+   "robots_100": {
+    "electronics": 7770,
+    "with_motor_gear": 7770,
+    "items": {
+     "actuators": 4508,
+     "smart_nodes": 501,
+     "spares": 401,
+     "shared": 2000,
+     "install": 360,
+     "motor_gear_encoder": 0
+    }
+   }
+  },
+  "mix/basic": {
+   "fixed": 36500,
+   "fixed_free_labour": 4000,
+   "robots_1": {
+    "electronics": 8463,
+    "with_motor_gear": 9215,
+    "items": {
+     "drives": 552,
+     "adapters": 212,
+     "actuators": 3956,
+     "smart_nodes": 572,
+     "spares": 423,
+     "shared": 2300,
+     "install": 448,
+     "motor_gear_encoder": 752
+    }
+   },
+   "robots_10": {
+    "electronics": 8120,
+    "with_motor_gear": 8872,
+    "items": {
+     "drives": 488,
+     "adapters": 135,
+     "actuators": 3956,
+     "smart_nodes": 395,
+     "spares": 398,
+     "shared": 2300,
+     "install": 448,
+     "motor_gear_encoder": 752
+    }
+   },
+   "robots_100": {
+    "electronics": 8089,
+    "with_motor_gear": 8841,
+    "items": {
+     "drives": 488,
+     "adapters": 123,
+     "actuators": 3956,
+     "smart_nodes": 378,
+     "spares": 396,
+     "shared": 2300,
+     "install": 448,
+     "motor_gear_encoder": 752
+    }
+   }
+  },
+  "custom/full": {
+   "fixed": 431750,
+   "fixed_free_labour": 41750,
+   "robots_1": {
+    "electronics": 9844,
+    "with_motor_gear": 15780,
+    "items": {
+     "cards": 5387,
+     "warranty": 269,
+     "heavy_cooling": 232,
+     "spares": 431,
+     "shared": 2900,
+     "install": 624,
+     "motor_gear_encoder": 5936
+    }
+   },
+   "robots_10": {
+    "electronics": 8819,
+    "with_motor_gear": 14755,
+    "items": {
+     "cards": 4481,
+     "warranty": 224,
+     "heavy_cooling": 232,
+     "spares": 358,
+     "shared": 2900,
+     "install": 624,
+     "motor_gear_encoder": 5936
+    }
+   },
+   "robots_100": {
+    "electronics": 8711,
+    "with_motor_gear": 14647,
+    "items": {
+     "cards": 4385,
+     "warranty": 219,
+     "heavy_cooling": 232,
+     "spares": 351,
+     "shared": 2900,
+     "install": 624,
+     "motor_gear_encoder": 5936
+    }
+   }
+  },
+  "moteus/full": {
+   "fixed": 180392,
+   "fixed_free_labour": 17892,
+   "robots_1": {
+    "electronics": 10582,
+    "with_motor_gear": 16518,
+    "items": {
+     "drives": 2704,
+     "adapters": 3617,
+     "heavy_cooling": 232,
+     "spares": 506,
+     "shared": 2900,
+     "install": 624,
+     "motor_gear_encoder": 5936
+    }
+   },
+   "robots_10": {
+    "electronics": 9552,
+    "with_motor_gear": 15488,
+    "items": {
+     "drives": 2440,
+     "adapters": 2927,
+     "heavy_cooling": 232,
+     "spares": 429,
+     "shared": 2900,
+     "install": 624,
+     "motor_gear_encoder": 5936
+    }
+   },
+   "robots_100": {
+    "electronics": 9473,
+    "with_motor_gear": 15409,
+    "items": {
+     "drives": 2440,
+     "adapters": 2854,
+     "heavy_cooling": 232,
+     "spares": 424,
+     "shared": 2900,
+     "install": 624,
+     "motor_gear_encoder": 5936
+    }
+   }
+  },
+  "smart/full": {
+   "fixed": 193392,
+   "fixed_free_labour": 17892,
+   "robots_1": {
+    "electronics": 10499,
+    "with_motor_gear": 10499,
+    "items": {
+     "actuators": 4508,
+     "smart_nodes": 3028,
+     "spares": 603,
+     "shared": 2000,
+     "install": 360,
+     "motor_gear_encoder": 0
+    }
+   },
+   "robots_10": {
+    "electronics": 9843,
+    "with_motor_gear": 9843,
+    "items": {
+     "actuators": 4508,
+     "smart_nodes": 2421,
+     "spares": 554,
+     "shared": 2000,
+     "install": 360,
+     "motor_gear_encoder": 0
+    }
+   },
+   "robots_100": {
+    "electronics": 9773,
+    "with_motor_gear": 9773,
+    "items": {
+     "actuators": 4508,
+     "smart_nodes": 2356,
+     "spares": 549,
+     "shared": 2000,
+     "install": 360,
+     "motor_gear_encoder": 0
+    }
+   }
+  },
+  "mix/full": {
+   "fixed": 180392,
+   "fixed_free_labour": 17892,
+   "robots_1": {
+    "electronics": 11157,
+    "with_motor_gear": 11909,
+    "items": {
+     "drives": 552,
+     "adapters": 1098,
+     "actuators": 3956,
+     "smart_nodes": 2180,
+     "spares": 623,
+     "shared": 2300,
+     "install": 448,
+     "motor_gear_encoder": 752
+    }
+   },
+   "robots_10": {
+    "electronics": 10355,
+    "with_motor_gear": 11107,
+    "items": {
+     "drives": 488,
+     "adapters": 864,
+     "actuators": 3956,
+     "smart_nodes": 1736,
+     "spares": 564,
+     "shared": 2300,
+     "install": 448,
+     "motor_gear_encoder": 752
+    }
+   },
+   "robots_100": {
+    "electronics": 10264,
+    "with_motor_gear": 11016,
+    "items": {
+     "drives": 488,
+     "adapters": 824,
+     "actuators": 3956,
+     "smart_nodes": 1691,
+     "spares": 557,
+     "shared": 2300,
+     "install": 448,
+     "motor_gear_encoder": 752
+    }
+   }
+  }
+ },
+ "range": {
+  "custom/basic/10 robots": {
+   "electronics_p5_p50_p95": [
+    6731,
+    7581,
+    8494
+   ],
+   "with_motor_gear_p5_p50_p95": [
+    12581,
+    13815,
+    15083
+   ],
+   "fixed_p5_p50_p95": [
+    359768,
+    637301,
+    1072257
+   ]
+  },
+  "moteus/basic/10 robots": {
+   "electronics_p5_p50_p95": [
+    6548,
+    7269,
+    8056
+   ],
+   "with_motor_gear_p5_p50_p95": [
+    12392,
+    13515,
+    14621
+   ],
+   "fixed_p5_p50_p95": [
+    28153,
+    50934,
+    84530
+   ]
+  },
+  "smart/basic/10 robots": {
+   "electronics_p5_p50_p95": [
+    8279,
+    10701,
+    13692
+   ],
+   "with_motor_gear_p5_p50_p95": [
+    8279,
+    10701,
+    13692
+   ],
+   "fixed_p5_p50_p95": [
+    38901,
+    70878,
+    124120
+   ]
+  },
+  "mix/basic/10 robots": {
+   "electronics_p5_p50_p95": [
+    8541,
+    10966,
+    13953
+   ],
+   "with_motor_gear_p5_p50_p95": [
+    9375,
+    11770,
+    14784
+   ],
+   "fixed_p5_p50_p95": [
+    28153,
+    50934,
+    84530
+   ]
+  },
+  "custom/full/10 robots": {
+   "electronics_p5_p50_p95": [
+    8508,
+    9562,
+    10665
+   ],
+   "with_motor_gear_p5_p50_p95": [
+    14426,
+    15794,
+    17236
+   ],
+   "fixed_p5_p50_p95": [
+    366622,
+    644846,
+    1081077
+   ]
+  },
+  "moteus/full/10 robots": {
+   "electronics_p5_p50_p95": [
+    9226,
+    10155,
+    11114
+   ],
+   "with_motor_gear_p5_p50_p95": [
+    15141,
+    16381,
+    17666
+   ],
+   "fixed_p5_p50_p95": [
+    162113,
+    258428,
+    411565
+   ]
+  },
+  "smart/full/10 robots": {
+   "electronics_p5_p50_p95": [
+    10466,
+    12991,
+    16062
+   ],
+   "with_motor_gear_p5_p50_p95": [
+    10466,
+    12991,
+    16062
+   ],
+   "fixed_p5_p50_p95": [
+    181091,
+    278912,
+    442380
+   ]
+  },
+  "mix/full/10 robots": {
+   "electronics_p5_p50_p95": [
+    10941,
+    13449,
+    16492
+   ],
+   "with_motor_gear_p5_p50_p95": [
+    11751,
+    14267,
+    17313
+   ],
+   "fixed_p5_p50_p95": [
+    162113,
+    258428,
+    411565
+   ]
+  }
+ },
+ "break_even": {
+  "custom vs moteus/basic/paid labour": {
+   "mode": null,
+   "p10_p50_p90": [
+    null,
+    null,
+    null
+   ],
+   "never_by_10000_pct": 93
+  },
+  "custom vs moteus/basic/cash only": {
+   "mode": null,
+   "p10_p50_p90": [
+    1259,
+    null,
+    null
+   ],
+   "never_by_10000_pct": 88
+  },
+  "custom vs smart/basic/paid labour": {
+   "mode": null,
+   "p10_p50_p90": [
+    null,
+    null,
+    null
+   ],
+   "never_by_10000_pct": 95
+  },
+  "custom vs smart/basic/cash only": {
+   "mode": null,
+   "p10_p50_p90": [
+    null,
+    null,
+    null
+   ],
+   "never_by_10000_pct": 95
+  },
+  "custom vs mix/basic/paid labour": {
+   "mode": null,
+   "p10_p50_p90": [
+    1413,
+    null,
+    null
+   ],
+   "never_by_10000_pct": 85
+  },
+  "custom vs mix/basic/cash only": {
+   "mode": null,
+   "p10_p50_p90": [
+    89,
+    null,
+    null
+   ],
+   "never_by_10000_pct": 85
+  },
+  "custom vs moteus/full/paid labour": {
+   "mode": 355,
+   "p10_p50_p90": [
+    251,
+    708,
+    1413
+   ],
+   "never_by_10000_pct": 0
+  },
+  "custom vs moteus/full/cash only": {
+   "mode": 32,
+   "p10_p50_p90": [
+    32,
+    50,
+    100
+   ],
+   "never_by_10000_pct": 0
+  },
+  "custom vs smart/full/paid labour": {
+   "mode": null,
+   "p10_p50_p90": [
+    null,
+    null,
+    null
+   ],
+   "never_by_10000_pct": 91
+  },
+  "custom vs smart/full/cash only": {
+   "mode": null,
+   "p10_p50_p90": [
+    null,
+    null,
+    null
+   ],
+   "never_by_10000_pct": 93
+  },
+  "custom vs mix/full/paid labour": {
+   "mode": null,
+   "p10_p50_p90": [
+    398,
+    null,
+    null
+   ],
+   "never_by_10000_pct": 78
+  },
+  "custom vs mix/full/cash only": {
+   "mode": null,
+   "p10_p50_p90": [
+    35,
+    null,
+    null
+   ],
+   "never_by_10000_pct": 78
+  }
+ },
+ "sensitivity": {
+  "moteus/c1_vol": [
+   355,
+   316
+  ],
+  "moteus/r4_vol": [
+   355,
+   316
+  ],
+  "moteus/x1_vol": [
+   355,
+   316
+  ],
+  "moteus/heavy_cooling": [
+   355,
+   355
+  ],
+  "moteus/misc_scale": [
+   316,
+   501
+  ],
+  "moteus/part_scale": [
+   282,
+   631
+  ],
+  "moteus/yield": [
+   562,
+   316
+  ],
+  "moteus/test_usd_min": [
+   355,
+   398
+  ],
+  "moteus/warranty_custom": [
+   282,
+   562
+  ],
+  "moteus/spare_frac": [
+   355,
+   316
+  ],
+  "moteus/shared": [
+   355,
+   355
+  ],
+  "moteus/install_h_drive": [
+   355,
+   355
+  ],
+  "moteus/install_h_smart": [
+   355,
+   355
+  ],
+  "moteus/shared_smart": [
+   355,
+   355
+  ],
+  "moteus/labor_h": [
+   355,
+   355
+  ],
+  "moteus/motor_P": [
+   355,
+   355
+  ],
+  "moteus/motor_arm": [
+   355,
+   355
+  ],
+  "moteus/motor_H": [
+   355,
+   355
+  ],
+  "moteus/output_encoder": [
+   355,
+   355
+  ],
+  "moteus/smart_P": [
+   355,
+   355
+  ],
+  "moteus/smart_arm": [
+   355,
+   355
+  ],
+  "moteus/smart_H": [
+   355,
+   355
+  ],
+  "moteus/import_smart": [
+   355,
+   355
+  ],
+  "moteus/rate": [
+   282,
+   501
+  ],
+  "moteus/hours_custom": [
+   79,
+   1259
+  ],
+  "moteus/hours_adapter": [
+   447,
+   79
+  ],
+  "moteus/hours_basic": [
+   355,
+   282
+  ],
+  "moteus/hours_smart": [
+   355,
+   355
+  ],
+  "moteus/spins_custom": [
+   355,
+   355
+  ],
+  "moteus/spins_adapter": [
+   355,
+   355
+  ],
+  "moteus/equip_custom": [
+   355,
+   355
+  ],
+  "moteus/equip_buy": [
+   355,
+   355
+  ],
+  "moteus/emc_custom": [
+   355,
+   355
+  ],
+  "moteus/emc_adapter": [
+   355,
+   355
+  ],
+  "moteus/sustain_frac": [
+   316,
+   398
+  ],
+  "smart/c1_vol": [
+   null,
+   null
+  ],
+  "smart/r4_vol": [
+   null,
+   null
+  ],
+  "smart/x1_vol": [
+   null,
+   null
+  ],
+  "smart/heavy_cooling": [
+   null,
+   null
+  ],
+  "smart/misc_scale": [
+   null,
+   null
+  ],
+  "smart/part_scale": [
+   null,
+   null
+  ],
+  "smart/yield": [
+   null,
+   null
+  ],
+  "smart/test_usd_min": [
+   null,
+   null
+  ],
+  "smart/warranty_custom": [
+   null,
+   null
+  ],
+  "smart/spare_frac": [
+   null,
+   null
+  ],
+  "smart/shared": [
+   null,
+   null
+  ],
+  "smart/install_h_drive": [
+   null,
+   null
+  ],
+  "smart/install_h_smart": [
+   null,
+   null
+  ],
+  "smart/shared_smart": [
+   null,
+   null
+  ],
+  "smart/labor_h": [
+   null,
+   null
+  ],
+  "smart/motor_P": [
+   null,
+   null
+  ],
+  "smart/motor_arm": [
+   null,
+   null
+  ],
+  "smart/motor_H": [
+   null,
+   null
+  ],
+  "smart/output_encoder": [
+   null,
+   null
+  ],
+  "smart/smart_P": [
+   null,
+   null
+  ],
+  "smart/smart_arm": [
+   null,
+   null
+  ],
+  "smart/smart_H": [
+   null,
+   447
+  ],
+  "smart/import_smart": [
+   null,
+   null
+  ],
+  "smart/rate": [
+   null,
+   null
+  ],
+  "smart/hours_custom": [
+   null,
+   null
+  ],
+  "smart/hours_adapter": [
+   null,
+   null
+  ],
+  "smart/hours_basic": [
+   null,
+   null
+  ],
+  "smart/hours_smart": [
+   null,
+   null
+  ],
+  "smart/spins_custom": [
+   null,
+   null
+  ],
+  "smart/spins_adapter": [
+   null,
+   null
+  ],
+  "smart/equip_custom": [
+   null,
+   null
+  ],
+  "smart/equip_buy": [
+   null,
+   null
+  ],
+  "smart/emc_custom": [
+   null,
+   null
+  ],
+  "smart/emc_adapter": [
+   null,
+   null
+  ],
+  "smart/sustain_frac": [
+   null,
+   null
+  ]
+ },
+ "scenarios": {
+  "reference": {
+   "custom_saves_vs_moteus_per_robot_at_100": {
+    "basic": -27,
+    "full": 762
+   },
+   "robots_to_repay_a_flat_100000": {
+    "basic": null,
+    "full": 131
+   },
+   "smart_electronics_motor_gear_at_10": {
+    "basic": 7796,
+    "full": 9843
+   },
+   "tie_vs_moteus_full": 355,
+   "tie_vs_smart_full": null,
+   "tie_vs_moteus_basic": null
+  },
+  "x1 instead of r4.11 on the arm": {
+   "custom_saves_vs_moteus_per_robot_at_100": {
+    "basic": 543,
+    "full": 1333
+   },
+   "robots_to_repay_a_flat_100000": {
+    "basic": 184,
+    "full": 75
+   },
+   "smart_electronics_motor_gear_at_10": {
+    "basic": 7796,
+    "full": 9843
+   },
+   "tie_vs_moteus_full": 200,
+   "tie_vs_smart_full": null,
+   "tie_vs_moteus_basic": 794
+  },
+  "half the custom hours": {
+   "custom_saves_vs_moteus_per_robot_at_100": {
+    "basic": -27,
+    "full": 762
+   },
+   "robots_to_repay_a_flat_100000": {
+    "basic": null,
+    "full": 131
+   },
+   "smart_electronics_motor_gear_at_10": {
+    "basic": 7796,
+    "full": 9843
+   },
+   "tie_vs_moteus_full": 79,
+   "tie_vs_smart_full": null,
+   "tie_vs_moteus_basic": null
+  },
+  "cheapest listed actuators, no import cost": {
+   "custom_saves_vs_moteus_per_robot_at_100": {
+    "basic": -27,
+    "full": 762
+   },
+   "robots_to_repay_a_flat_100000": {
+    "basic": null,
+    "full": 131
+   },
+   "smart_electronics_motor_gear_at_10": {
+    "basic": 6168,
+    "full": 8215
+   },
+   "tie_vs_moteus_full": 355,
+   "tie_vs_smart_full": null,
+   "tie_vs_moteus_basic": null
+  },
+  "dear actuators (AK40-10, AK70-10, AK10-9), no import cost": {
+   "custom_saves_vs_moteus_per_robot_at_100": {
+    "basic": -27,
+    "full": 762
+   },
+   "robots_to_repay_a_flat_100000": {
+    "basic": null,
+    "full": 131
+   },
+   "smart_electronics_motor_gear_at_10": {
+    "basic": 14140,
+    "full": 16187
+   },
+   "tie_vs_moteus_full": 355,
+   "tie_vs_smart_full": 178,
+   "tie_vs_moteus_basic": null
+  }
+ }
+}

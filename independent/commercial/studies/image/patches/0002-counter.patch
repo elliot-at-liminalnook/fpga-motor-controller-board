@@ -1,0 +1,115 @@
+Subject: [PATCH 2/8] Report how many control steps have been completed (register 0x1e0)
+
+Register 0x1e0 goes up by one at the end of every control step and nowhere else. A host which
+sees it stand still knows that the motor is no longer being controlled, although the drive still
+answers. Ask for it as 8, 16 or 32 bits; it wraps. Also adds the space 0x180 to 0x1ff which later
+patches put their registers in.
+
+For moteus dfd74db (Apache-2.0). This change is offered under the same licence.
+Written by an independent study, not by the maker. Never run on hardware.
+---
+--- a/fw/bldc_servo.cc
++++ b/fw/bldc_servo.cc
+@@ -256,6 +256,8 @@
+     std::swap(current_data_, next_data_);
+   }
+ 
++  uint32_t ext_control_steps() const { return ext_control_steps_; }
++
+   const Status& status() const { return status_; }
+   const Config& config() const { return config_; }
+   const Control& control() const { return control_; }
+@@ -836,6 +838,7 @@
+     }
+ 
+     ISR_DoControl(sin_cos, data);
++    ext_control_steps_ = ext_control_steps_ + 1;
+ 
+ #ifdef MOTEUS_PERFORMANCE_MEASURE
+     status_.dwt.control = DWT->CYCCNT;
+@@ -1472,6 +1475,8 @@
+   CommandData* volatile current_data_{&data_buffers_[0]};
+   CommandData* volatile next_data_{&data_buffers_[1]};
+ 
++  volatile uint32_t ext_control_steps_ = 0;
++
+   // This copy of CommandData exists solely for telemetry, and should
+   // never be read by an ISR.
+   CommandData telemetry_data_;
+@@ -1562,6 +1567,10 @@
+   impl_->Command(data);
+ }
+ 
++uint32_t BldcServo::ext_control_steps() const {
++  return impl_->ext_control_steps();
++}
++
+ const BldcServo::Status& BldcServo::status() const {
+   return impl_->status();
+ }
+--- a/fw/bldc_servo.h
++++ b/fw/bldc_servo.h
+@@ -93,6 +93,9 @@
+   void Start();
+   void Command(const CommandData&);
+ 
++  /// Goes up by one at the end of every control step, and only there.
++  uint32_t ext_control_steps() const;
++
+   const Status& status() const;
+   const Config& config() const;
+   const Control& control() const;
+--- a/fw/moteus_controller.cc
++++ b/fw/moteus_controller.cc
+@@ -629,10 +629,40 @@
+     return kAccept;
+   }
+ 
++  // Registers of the additions.  Each is a 32 bit integer or a float,
++  // whatever type was asked for, unless it says otherwise.
++  static constexpr uint32_t kExtFirst = 0x180;
++  static constexpr uint32_t kExtLast = 0x200;
++
++  static int32_t ExtInt(const Value& value) {
++    return std::visit([](auto a) { return static_cast<int32_t>(a); }, value);
++  }
++
++  WriteAction ExtWrite(uint32_t reg, const Value& value)
++      __attribute__((noinline)) {
++    [[maybe_unused]] const int32_t v = ExtInt(value);
++    switch (reg) {
++    }
++    return kUnknownRegister;
++  }
++
++  multiplex::MicroServer::ReadResult ExtRead(uint32_t reg, size_t type)
++      __attribute__((noinline)) {
++    [[maybe_unused]] auto vi32 =
++        [](auto v) { return Value(static_cast<int32_t>(v)); };
++    switch (reg) {
++      // The lowest 8, 16 or 32 bits, as asked for.
++      case 0x1e0: { return IntMapping(bldc_.ext_control_steps(), type); }
++    }
++    return static_cast<uint32_t>(1);
++  }
++
+   WriteAction Write(multiplex::MicroServer::Register reg,
+                     const multiplex::MicroServer::Value& value) override
+       __attribute__ ((optimize("O3"))){
+     if (discard_all_) { return kDiscardRemaining; }
++
++    if (reg >= kExtFirst && reg < kExtLast) { return ExtWrite(reg, value); }
+ 
+     switch (static_cast<Register>(reg)) {
+       case Register::kMode: {
+@@ -943,6 +973,10 @@
+ 
+     auto vi32 = [](auto v) { return Value(static_cast<int32_t>(v)); };
+ 
++    if (reg >= kExtFirst && reg < kExtLast) {
++      return const_cast<Impl*>(this)->ExtRead(reg, type);
++    }
++
+     switch (static_cast<Register>(reg)) {
+       case Register::kMode: {
+         return IntMapping(static_cast<int8_t>(bldc_.status().mode), type);

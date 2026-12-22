@@ -1,0 +1,6776 @@
+{
+ "label": "our simulation; vendor code executed in every drive",
+ "command": "independent/commercial/bin/light python3 -B -m independent.commercial.openstack.second.report run|units WAY, and brake",
+ "nominal": {
+  "moteus/knee1/lost": {
+   "verdict": "pass",
+   "ended": "aborted",
+   "why": "left_knee is +0.103 rad from its target",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "knee stays inside its range": {
+     "value": 0.9310665156389444,
+     "verdict": "pass"
+    },
+    "knee ends slow": {
+     "value": 0.2397603148408066,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 1.1,
+   "facts": {
+    "peak_gear_nm": 9.974485947205057,
+    "shake_nm": 0.25659155390791005,
+    "noticed_after_ms": 45.999999999999986,
+    "furthest_rad": 0.9310665156389444,
+    "at_end_rad": 0.8136151127438562,
+    "fastest_after_expiry_rad_s": 0.6120797094307505,
+    "torque_at_90ms_nm": 1.8093929628338792
+   }
+  },
+  "moteus/knee1/oneway": {
+   "verdict": "pass",
+   "ended": "stale",
+   "why": "left_knee: last answer is 0.102 s old, too old to read its position",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "still at its place when the program noticed": {
+     "value": 0.792909393536667,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 1.3,
+   "facts": {
+    "peak_gear_nm": 3.766790912371058,
+    "shake_nm": 0.3771508385287942,
+    "noticed_after_ms": 102.00000000000009,
+    "furthest_rad": 0.7930926938983084,
+    "at_end_rad": 0.695275958006743,
+    "fastest_after_expiry_rad_s": 0.21500495348938753,
+    "torque_at_90ms_nm": 2.0417770415484013
+   }
+  },
+  "moteus/knee1/slip": {
+   "verdict": "pass",
+   "ended": "aborted",
+   "why": "left_knee is -0.063 rad from its target",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "stopped before the end stop": {
+     "value": 0.7206021073227877,
+     "verdict": "pass"
+    },
+    "drive says nothing": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 0.9,
+   "facts": {
+    "peak_gear_nm": 8.500380888336426,
+    "shake_nm": 0.2058763893236948,
+    "noticed_after_ms": 28.000000000000025,
+    "furthest_rad": 0.7206021073227877,
+    "fastest_rad_s": 3.252123593246173
+   }
+  },
+  "moteus/knee1/step": {
+   "verdict": "pass",
+   "ended": "finished",
+   "why": "",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "knee follows": {
+     "value": 0.005339228595115725,
+     "verdict": "pass"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 1.4,
+   "facts": {
+    "peak_gear_nm": 3.766790912371058,
+    "shake_nm": 0.35960685557076605,
+    "error_rms_mrad": 5.341654964833426,
+    "error_peak_mrad": 11.480423987887328,
+    "worst_joint_rms_mrad": 5.341654964833426
+   }
+  },
+  "moteus/knee1/touch": {
+   "verdict": "pass",
+   "ended": "finished",
+   "why": "",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "presses": {
+     "value": 9.243041594439042,
+     "verdict": "pass"
+    },
+    "does not hit hard": {
+     "value": 31.624520963207196,
+     "verdict": "pass"
+    },
+    "lets go": {
+     "value": 0.0,
+     "verdict": "pass"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 2.1,
+   "facts": {
+    "peak_gear_nm": 5.899511902780248,
+    "shake_nm": 0.29546954987708274,
+    "error_rms_mrad": 25.44070473858887,
+    "error_peak_mrad": 39.14795756781897,
+    "steady_push_n": 9.243060906115634,
+    "peak_push_n": 31.624520963207196
+   }
+  },
+  "moteus/leg3/lost": {
+   "verdict": "pass",
+   "ended": "aborted",
+   "why": "left_knee is +0.103 rad from its target",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "knee stays inside its range": {
+     "value": 0.9126851283508878,
+     "verdict": "pass"
+    },
+    "knee ends slow": {
+     "value": 0.09808427829669647,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 3.3,
+   "facts": {
+    "peak_gear_nm": 9.797890835889191,
+    "shake_nm": 0.12332539104125548,
+    "noticed_after_ms": 45.999999999999986,
+    "furthest_rad": 0.9126851283508878,
+    "at_end_rad": 0.8504282028815175,
+    "fastest_after_expiry_rad_s": 0.19135743186537,
+    "torque_at_90ms_nm": 1.0112790575091504
+   }
+  },
+  "moteus/leg3/oneway": {
+   "verdict": "pass",
+   "ended": "stale",
+   "why": "left_hip_pitch: last answer is 0.102 s old, too old to read its position",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "still at its place when the program noticed": {
+     "value": 0.7937345619182695,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 3.6,
+   "facts": {
+    "peak_gear_nm": 1.6964788711750425,
+    "shake_nm": 0.09709953965716893,
+    "noticed_after_ms": 102.00000000000009,
+    "furthest_rad": 0.7937377187226596,
+    "at_end_rad": 0.7527887032603238,
+    "fastest_after_expiry_rad_s": 0.09616451458629834,
+    "torque_at_90ms_nm": 0.8550517248981757
+   }
+  },
+  "moteus/leg3/slip": {
+   "verdict": "pass",
+   "ended": "aborted",
+   "why": "left_knee is -0.064 rad from its target",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "stopped before the end stop": {
+     "value": 0.6123782587722113,
+     "verdict": "pass"
+    },
+    "drive says nothing": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 1.8,
+   "facts": {
+    "peak_gear_nm": 7.620682893109971,
+    "shake_nm": 0.14675595429238944,
+    "noticed_after_ms": 18.000000000000014,
+    "furthest_rad": 0.6123782587722113,
+    "fastest_rad_s": 4.16039804388995
+   }
+  },
+  "moteus/leg3/step": {
+   "verdict": "pass",
+   "ended": "finished",
+   "why": "",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "knee follows": {
+     "value": 0.005708723270773243,
+     "verdict": "pass"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 3.2,
+   "facts": {
+    "peak_gear_nm": 1.6964788711750425,
+    "shake_nm": 0.15260547343656541,
+    "error_rms_mrad": 5.7113175485147085,
+    "error_peak_mrad": 10.100007074182404,
+    "worst_joint_rms_mrad": 5.7113175485147085
+   }
+  },
+  "moteus/leg3/touch": {
+   "verdict": "pass",
+   "ended": "finished",
+   "why": "",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "presses": {
+     "value": 2.952807990360754,
+     "verdict": "pass"
+    },
+    "does not hit hard": {
+     "value": 37.59617144418332,
+     "verdict": "pass"
+    },
+    "lets go": {
+     "value": 0.0,
+     "verdict": "pass"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 6.1,
+   "facts": {
+    "peak_gear_nm": 3.284836512978202,
+    "shake_nm": 0.3072030945207805,
+    "error_rms_mrad": 12.897851494688416,
+    "error_peak_mrad": 22.80750675275156,
+    "steady_push_n": 2.950816686907245,
+    "peak_push_n": 37.59617144418332
+   }
+  },
+  "vesc_host/knee1/lost": {
+   "verdict": "fail",
+   "ended": "aborted",
+   "why": "left_knee is +0.103 rad from its target",
+   "label": "vendor code executed, our simulation; stiffness law ours",
+   "checks": {
+    "knee stays inside its range": {
+     "value": 1.5389936959241777,
+     "verdict": "pass"
+    },
+    "knee ends slow": {
+     "value": 6.292990384076116,
+     "verdict": "fail"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 1.5,
+   "facts": {
+    "peak_gear_nm": 38.26205082286706,
+    "shake_nm": 14.637100497927667,
+    "noticed_after_ms": 41.99999999999998,
+    "furthest_rad": 1.5389936959241777,
+    "at_end_rad": 0.38856963854086246,
+    "fastest_after_expiry_rad_s": 6.292990384076116,
+    "torque_at_90ms_nm": 4.8690076801612205
+   }
+  },
+  "vesc_host/knee1/oneway": {
+   "verdict": "fail",
+   "ended": "aborted",
+   "why": "left_knee is +0.104 rad from its target",
+   "label": "vendor code executed, our simulation; stiffness law ours",
+   "checks": {
+    "still at its place when the program noticed": {
+     "value": 0.5687903800334347,
+     "verdict": "fail"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 2.1,
+   "facts": {
+    "peak_gear_nm": 38.26205082286706,
+    "shake_nm": 10.753540645025513,
+    "noticed_after_ms": 62.00000000000006,
+    "furthest_rad": 0.8089096279125967,
+    "at_end_rad": 0.11591232671645574,
+    "fastest_after_expiry_rad_s": 6.470100050337519,
+    "torque_at_90ms_nm": 3.6689328314079717
+   }
+  },
+  "vesc_host/knee1/slip": {
+   "verdict": "pass",
+   "ended": "aborted",
+   "why": "left_knee is -0.098 rad from its target",
+   "label": "vendor code executed, our simulation; stiffness law ours",
+   "checks": {
+    "stopped before the end stop": {
+     "value": 0.5668520547924727,
+     "verdict": "pass"
+    },
+    "drive says nothing": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 1.4,
+   "facts": {
+    "peak_gear_nm": 38.211676986062365,
+    "shake_nm": 21.887050292260188,
+    "noticed_after_ms": 2.0000000000000018,
+    "furthest_rad": 0.5668520547924727,
+    "fastest_rad_s": 2.6860521125862844
+   }
+  },
+  "vesc_host/knee1/step": {
+   "verdict": "fail",
+   "ended": "finished",
+   "why": "",
+   "label": "vendor code executed, our simulation; stiffness law ours",
+   "checks": {
+    "knee follows": {
+     "value": 0.021773872636228608,
+     "verdict": "fail"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 2.8,
+   "facts": {
+    "peak_gear_nm": 38.26205082286706,
+    "shake_nm": 10.243739460995387,
+    "error_rms_mrad": 21.78375390519568,
+    "error_peak_mrad": 51.77129966050248,
+    "worst_joint_rms_mrad": 21.78375390519568
+   }
+  },
+  "vesc_host/knee1/touch": {
+   "verdict": "pass",
+   "ended": "finished",
+   "why": "",
+   "label": "vendor code executed, our simulation; stiffness law ours",
+   "checks": {
+    "presses": {
+     "value": 8.307811022569714,
+     "verdict": "pass"
+    },
+    "does not hit hard": {
+     "value": 58.29298858503397,
+     "verdict": "pass"
+    },
+    "lets go": {
+     "value": 0.0,
+     "verdict": "pass"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 4.2,
+   "facts": {
+    "peak_gear_nm": 16.990424172248147,
+    "shake_nm": 2.5584695288077244,
+    "error_rms_mrad": 29.221188362152226,
+    "error_peak_mrad": 60.984189968642134,
+    "steady_push_n": 8.30782335999226,
+    "peak_push_n": 58.29298858503397
+   }
+  },
+  "vesc_host/leg3/lost": {
+   "verdict": "fail",
+   "ended": "aborted",
+   "why": "left_ankle_pitch is -0.112 rad from its target; ended at 0.116 s, but it had to be from 0.42 to 0.48 s",
+   "label": "vendor code executed, our simulation; stiffness law ours",
+   "checks": {
+    "knee stays inside its range": {
+     "value": 0.03853249566836144,
+     "verdict": "pass"
+    },
+    "knee ends slow": {
+     "value": 0.010169508233505263,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 1.4
+  },
+  "vesc_host/leg3/oneway": {
+   "verdict": "fail",
+   "ended": "aborted",
+   "why": "left_ankle_pitch is -0.112 rad from its target",
+   "label": "vendor code executed, our simulation; stiffness law ours",
+   "checks": {
+    "still at its place when the program noticed": {
+     "value": -0.0379863714119985,
+     "verdict": "fail"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 1.5
+  },
+  "vesc_host/leg3/slip": {
+   "verdict": "fail",
+   "ended": "aborted",
+   "why": "left_ankle_pitch is -0.068 rad from its target; ended at 0.064 s, but it had to be from 0.45 to 0.5 s",
+   "label": "vendor code executed, our simulation; stiffness law ours",
+   "checks": {
+    "stopped before the end stop": {
+     "value": 0.040542041538724795,
+     "verdict": "pass"
+    },
+    "drive says nothing": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 1.3
+  },
+  "vesc_host/leg3/step": {
+   "verdict": "fail",
+   "ended": "aborted",
+   "why": "left_ankle_pitch is -0.112 rad from its target",
+   "label": "vendor code executed, our simulation; stiffness law ours",
+   "checks": {
+    "knee follows": {
+     "value": 0.038196290516946986,
+     "verdict": "fail"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 1.3
+  },
+  "vesc_host/leg3/touch": {
+   "verdict": "fail",
+   "ended": "fault",
+   "why": "left_ankle_pitch: drive reports overcurrent, code 4, mode 1",
+   "label": "vendor code executed, our simulation; stiffness law ours",
+   "checks": {
+    "presses": {
+     "value": 8.404102685646443,
+     "verdict": "pass"
+    },
+    "does not hit hard": {
+     "value": 129.74873037053624,
+     "verdict": "fail"
+    },
+    "lets go": {
+     "value": 0.0,
+     "verdict": "pass"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 4.2,
+   "facts": {
+    "peak_gear_nm": 25.946381913841556,
+    "shake_nm": 7.04549149230997,
+    "error_rms_mrad": 33.53037737397304,
+    "error_peak_mrad": 97.98482590434129,
+    "steady_push_n": 8.450792145011146,
+    "peak_push_n": 129.74873037053624
+   }
+  },
+  "vesc_host_quiet/knee1/lost": {
+   "verdict": "fail",
+   "ended": "aborted",
+   "why": "left_knee is +0.101 rad from its target",
+   "label": "vendor code executed, our simulation; stiffness law ours",
+   "checks": {
+    "knee stays inside its range": {
+     "value": 0.7430112170793953,
+     "verdict": "pass"
+    },
+    "knee ends slow": {
+     "value": 2.889216811663967,
+     "verdict": "fail"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 1.3,
+   "facts": {
+    "peak_gear_nm": 4.415099175373791,
+    "shake_nm": 0.49538258463470913,
+    "noticed_after_ms": 49.999999999999986,
+    "furthest_rad": 0.7430112170793953,
+    "at_end_rad": -0.00589940032292084,
+    "fastest_after_expiry_rad_s": 2.889216811663967,
+    "torque_at_90ms_nm": 0.7149938854766149
+   }
+  },
+  "vesc_host_quiet/knee1/oneway": {
+   "verdict": "pass",
+   "ended": "stale",
+   "why": "left_knee: last answer is 0.102 s old, too old to read its position",
+   "label": "vendor code executed, our simulation; stiffness law ours",
+   "checks": {
+    "still at its place when the program noticed": {
+     "value": 0.793318262907563,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 1.7,
+   "facts": {
+    "peak_gear_nm": 5.06295443160568,
+    "shake_nm": 0.5336572396318938,
+    "noticed_after_ms": 100.00000000000009,
+    "furthest_rad": 0.7938261964225896,
+    "at_end_rad": -0.00895195566092959,
+    "fastest_after_expiry_rad_s": 3.129083527579718,
+    "torque_at_90ms_nm": 2.0837221638845347
+   }
+  },
+  "vesc_host_quiet/knee1/slip": {
+   "verdict": "fail",
+   "ended": "aborted",
+   "why": "left_knee is +0.061 rad from its target; ended at 0.544 s, but it had to be from 0.45 to 0.5 s",
+   "label": "vendor code executed, our simulation; stiffness law ours",
+   "checks": {
+    "stopped before the end stop": {
+     "value": 0.48445482860564437,
+     "verdict": "pass"
+    },
+    "drive says nothing": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 1.4,
+   "facts": {
+    "peak_gear_nm": 4.448018980385761,
+    "shake_nm": 0.37653093467794885,
+    "noticed_after_ms": 94.00000000000003,
+    "furthest_rad": 0.48445482860564437,
+    "fastest_rad_s": 1.8501150219460274
+   }
+  },
+  "vesc_host_quiet/knee1/step": {
+   "verdict": "fail",
+   "ended": "finished",
+   "why": "",
+   "label": "vendor code executed, our simulation; stiffness law ours",
+   "checks": {
+    "knee follows": {
+     "value": 0.015389757335097601,
+     "verdict": "fail"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 2.5,
+   "facts": {
+    "peak_gear_nm": 3.594893321533906,
+    "shake_nm": 0.5993772285046973,
+    "error_rms_mrad": 15.396750949478331,
+    "error_peak_mrad": 31.37721878526445,
+    "worst_joint_rms_mrad": 15.396750949478331
+   }
+  },
+  "vesc_host_quiet/knee1/touch": {
+   "verdict": "fail",
+   "ended": "finished",
+   "why": "",
+   "label": "vendor code executed, our simulation; stiffness law ours",
+   "checks": {
+    "presses": {
+     "value": 1.213190546253083,
+     "verdict": "fail"
+    },
+    "does not hit hard": {
+     "value": 21.41532424102179,
+     "verdict": "pass"
+    },
+    "lets go": {
+     "value": 0.0,
+     "verdict": "pass"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 3.7,
+   "facts": {
+    "peak_gear_nm": 2.1110069068086403,
+    "shake_nm": 0.22405485502992148,
+    "error_rms_mrad": 35.67528389531122,
+    "error_peak_mrad": 50.73507044821881,
+    "steady_push_n": 1.213195749497321,
+    "peak_push_n": 21.41532424102179
+   }
+  },
+  "vesc_host_quiet/leg3/lost": {
+   "verdict": "fail",
+   "ended": "aborted",
+   "why": "left_knee is +0.101 rad from its target",
+   "label": "vendor code executed, our simulation; stiffness law ours",
+   "checks": {
+    "knee stays inside its range": {
+     "value": 0.7680713847784596,
+     "verdict": "pass"
+    },
+    "knee ends slow": {
+     "value": 4.001022126132818,
+     "verdict": "fail"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 2.3,
+   "facts": {
+    "peak_gear_nm": 4.643519877022785,
+    "shake_nm": 0.5941863097994643,
+    "noticed_after_ms": 43.999999999999986,
+    "furthest_rad": 0.7680713847784596,
+    "at_end_rad": -0.031694489204781025,
+    "fastest_after_expiry_rad_s": 4.001022126132818,
+    "torque_at_90ms_nm": 0.8237523130480313
+   }
+  },
+  "vesc_host_quiet/leg3/oneway": {
+   "verdict": "pass",
+   "ended": "stale",
+   "why": "left_hip_pitch: last answer is 0.102 s old, too old to read its position",
+   "label": "vendor code executed, our simulation; stiffness law ours",
+   "checks": {
+    "still at its place when the program noticed": {
+     "value": 0.7881539654246522,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 3.6,
+   "facts": {
+    "peak_gear_nm": 4.682668715138926,
+    "shake_nm": 0.39591413632367445,
+    "noticed_after_ms": 100.00000000000009,
+    "furthest_rad": 0.7882763476250778,
+    "at_end_rad": -0.02991554565426955,
+    "fastest_after_expiry_rad_s": 4.088410478875913,
+    "torque_at_90ms_nm": 1.0605871926865411
+   }
+  },
+  "vesc_host_quiet/leg3/slip": {
+   "verdict": "fail",
+   "ended": "aborted",
+   "why": "left_knee is +0.066 rad from its target; ended at 0.522 s, but it had to be from 0.45 to 0.5 s",
+   "label": "vendor code executed, our simulation; stiffness law ours",
+   "checks": {
+    "stopped before the end stop": {
+     "value": 0.4534781125391285,
+     "verdict": "pass"
+    },
+    "drive says nothing": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 1.9,
+   "facts": {
+    "peak_gear_nm": 5.45709700630397,
+    "shake_nm": 0.1985967664552836,
+    "noticed_after_ms": 72.00000000000001,
+    "furthest_rad": 0.4534781125391285,
+    "fastest_rad_s": 2.8516452476905343
+   }
+  },
+  "vesc_host_quiet/leg3/step": {
+   "verdict": "fail",
+   "ended": "finished",
+   "why": "",
+   "label": "vendor code executed, our simulation; stiffness law ours",
+   "checks": {
+    "knee follows": {
+     "value": 0.012208942829244599,
+     "verdict": "fail"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 3.6,
+   "facts": {
+    "peak_gear_nm": 3.679822642404368,
+    "shake_nm": 0.6007451870147111,
+    "error_rms_mrad": 12.214490849368708,
+    "error_peak_mrad": 34.593767349980766,
+    "worst_joint_rms_mrad": 12.214490849368708
+   }
+  },
+  "vesc_host_quiet/leg3/touch": {
+   "verdict": "fail",
+   "ended": "finished",
+   "why": "",
+   "label": "vendor code executed, our simulation; stiffness law ours",
+   "checks": {
+    "presses": {
+     "value": 0.44305595335007,
+     "verdict": "fail"
+    },
+    "does not hit hard": {
+     "value": 23.11333984487425,
+     "verdict": "pass"
+    },
+    "lets go": {
+     "value": 0.0,
+     "verdict": "pass"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 5.5,
+   "facts": {
+    "peak_gear_nm": 1.7569738848573606,
+    "shake_nm": 0.2037099185613547,
+    "error_rms_mrad": 32.861119844409686,
+    "error_peak_mrad": 49.26244804209802,
+    "steady_push_n": 0.44551737531312596,
+    "peak_push_n": 23.11333984487425
+   }
+  },
+  "vesc_inside/knee1/lost": {
+   "verdict": "pass",
+   "ended": "aborted",
+   "why": "left_knee is +0.103 rad from its target",
+   "label": "vendor code executed, our simulation; stiffness law ours, inside the drive",
+   "checks": {
+    "knee stays inside its range": {
+     "value": 0.930837306961072,
+     "verdict": "pass"
+    },
+    "knee ends slow": {
+     "value": 0.24000110922312923,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 1.5,
+   "facts": {
+    "peak_gear_nm": 8.387966929755777,
+    "shake_nm": 0.2541582046981402,
+    "noticed_after_ms": 45.999999999999986,
+    "furthest_rad": 0.930837306961072,
+    "at_end_rad": 0.8135017437141376,
+    "fastest_after_expiry_rad_s": 0.6085474245461551,
+    "torque_at_90ms_nm": 1.799803132192687
+   }
+  },
+  "vesc_inside/knee1/oneway": {
+   "verdict": "pass",
+   "ended": "stale",
+   "why": "left_knee: last answer is 0.102 s old, too old to read its position",
+   "label": "vendor code executed, our simulation; stiffness law ours, inside the drive",
+   "checks": {
+    "still at its place when the program noticed": {
+     "value": 0.7929400879715112,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 2.0,
+   "facts": {
+    "peak_gear_nm": 3.744085673102328,
+    "shake_nm": 0.3692177486966751,
+    "noticed_after_ms": 102.00000000000009,
+    "furthest_rad": 0.7930701402625085,
+    "at_end_rad": 0.6953691070515879,
+    "fastest_after_expiry_rad_s": 0.21438611157905754,
+    "torque_at_90ms_nm": 2.0180606143602735
+   }
+  },
+  "vesc_inside/knee1/slip": {
+   "verdict": "pass",
+   "ended": "aborted",
+   "why": "left_knee is -0.061 rad from its target",
+   "label": "vendor code executed, our simulation; stiffness law ours, inside the drive",
+   "checks": {
+    "stopped before the end stop": {
+     "value": 0.7023839347532022,
+     "verdict": "pass"
+    },
+    "drive says nothing": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 0.9,
+   "facts": {
+    "peak_gear_nm": 8.44796531832652,
+    "shake_nm": 0.2041464891513492,
+    "noticed_after_ms": 26.00000000000002,
+    "furthest_rad": 0.7023839347532022,
+    "fastest_rad_s": 3.192971456361173
+   }
+  },
+  "vesc_inside/knee1/step": {
+   "verdict": "pass",
+   "ended": "finished",
+   "why": "",
+   "label": "vendor code executed, our simulation; stiffness law ours, inside the drive",
+   "checks": {
+    "knee follows": {
+     "value": 0.005327680854168226,
+     "verdict": "pass"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 1.8,
+   "facts": {
+    "peak_gear_nm": 3.744085673102328,
+    "shake_nm": 0.3530839037698488,
+    "error_rms_mrad": 5.33010196437579,
+    "error_peak_mrad": 11.569987990479152,
+    "worst_joint_rms_mrad": 5.33010196437579
+   }
+  },
+  "vesc_inside/knee1/touch": {
+   "verdict": "pass",
+   "ended": "finished",
+   "why": "",
+   "label": "vendor code executed, our simulation; stiffness law ours, inside the drive",
+   "checks": {
+    "presses": {
+     "value": 9.100148703410627,
+     "verdict": "pass"
+    },
+    "does not hit hard": {
+     "value": 31.79226052966943,
+     "verdict": "pass"
+    },
+    "lets go": {
+     "value": 0.0,
+     "verdict": "pass"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 2.7,
+   "facts": {
+    "peak_gear_nm": 5.9724569312187805,
+    "shake_nm": 0.2959638925039188,
+    "error_rms_mrad": 25.43661575205392,
+    "error_peak_mrad": 39.15845520285804,
+    "steady_push_n": 9.10016867534921,
+    "peak_push_n": 31.79226052966943
+   }
+  },
+  "vesc_inside/leg3/lost": {
+   "verdict": "pass",
+   "ended": "aborted",
+   "why": "left_knee is +0.103 rad from its target",
+   "label": "vendor code executed, our simulation; stiffness law ours, inside the drive",
+   "checks": {
+    "knee stays inside its range": {
+     "value": 0.9113410762482608,
+     "verdict": "pass"
+    },
+    "knee ends slow": {
+     "value": 0.09837294162584555,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 2.5,
+   "facts": {
+    "peak_gear_nm": 6.659280393633461,
+    "shake_nm": 0.12494156629456084,
+    "noticed_after_ms": 45.999999999999986,
+    "furthest_rad": 0.9113410762482608,
+    "at_end_rad": 0.8489225992877972,
+    "fastest_after_expiry_rad_s": 0.19830451868840793,
+    "torque_at_90ms_nm": 1.0193685259718412
+   }
+  },
+  "vesc_inside/leg3/oneway": {
+   "verdict": "pass",
+   "ended": "stale",
+   "why": "left_hip_pitch: last answer is 0.102 s old, too old to read its position",
+   "label": "vendor code executed, our simulation; stiffness law ours, inside the drive",
+   "checks": {
+    "still at its place when the program noticed": {
+     "value": 0.7937416223138347,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 3.4,
+   "facts": {
+    "peak_gear_nm": 1.648724190013899,
+    "shake_nm": 0.10033634244985792,
+    "noticed_after_ms": 102.00000000000009,
+    "furthest_rad": 0.7937704695208304,
+    "at_end_rad": 0.752867559074751,
+    "fastest_after_expiry_rad_s": 0.09681041291003292,
+    "torque_at_90ms_nm": 0.8606590060234847
+   }
+  },
+  "vesc_inside/leg3/slip": {
+   "verdict": "pass",
+   "ended": "aborted",
+   "why": "left_knee is -0.064 rad from its target",
+   "label": "vendor code executed, our simulation; stiffness law ours, inside the drive",
+   "checks": {
+    "stopped before the end stop": {
+     "value": 0.5972459834501391,
+     "verdict": "pass"
+    },
+    "drive says nothing": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 1.5,
+   "facts": {
+    "peak_gear_nm": 6.890702784991468,
+    "shake_nm": 0.14601639400682825,
+    "noticed_after_ms": 16.000000000000014,
+    "furthest_rad": 0.5972459834501391,
+    "fastest_rad_s": 4.136678868272963
+   }
+  },
+  "vesc_inside/leg3/step": {
+   "verdict": "pass",
+   "ended": "finished",
+   "why": "",
+   "label": "vendor code executed, our simulation; stiffness law ours, inside the drive",
+   "checks": {
+    "knee follows": {
+     "value": 0.005684937094845485,
+     "verdict": "pass"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 2.5,
+   "facts": {
+    "peak_gear_nm": 1.648724190013899,
+    "shake_nm": 0.14975537846167783,
+    "error_rms_mrad": 5.687520548497415,
+    "error_peak_mrad": 9.566362899920799,
+    "worst_joint_rms_mrad": 5.687520548497415
+   }
+  },
+  "vesc_inside/leg3/touch": {
+   "verdict": "pass",
+   "ended": "finished",
+   "why": "",
+   "label": "vendor code executed, our simulation; stiffness law ours, inside the drive",
+   "checks": {
+    "presses": {
+     "value": 3.033376112843653,
+     "verdict": "pass"
+    },
+    "does not hit hard": {
+     "value": 38.01003071197747,
+     "verdict": "pass"
+    },
+    "lets go": {
+     "value": 0.0,
+     "verdict": "pass"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 3.9,
+   "facts": {
+    "peak_gear_nm": 3.3334073705308174,
+    "shake_nm": 0.3052012859543407,
+    "error_rms_mrad": 12.833212154526159,
+    "error_peak_mrad": 22.71180935510425,
+    "steady_push_n": 3.0321779680831353,
+    "peak_push_n": 38.01003071197747
+   }
+  },
+  "vesc_inside_own_speed/knee1/lost": {
+   "verdict": "pass",
+   "ended": "aborted",
+   "why": "left_knee is +0.103 rad from its target",
+   "label": "vendor code executed, our simulation; stiffness law ours, inside the drive",
+   "checks": {
+    "knee stays inside its range": {
+     "value": 0.9310834119877842,
+     "verdict": "pass"
+    },
+    "knee ends slow": {
+     "value": 0.2385796841152331,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 1.9,
+   "facts": {
+    "peak_gear_nm": 6.916695272306191,
+    "shake_nm": 0.2573636254148154,
+    "noticed_after_ms": 45.999999999999986,
+    "furthest_rad": 0.9310834119877842,
+    "at_end_rad": 0.8132330181319819,
+    "fastest_after_expiry_rad_s": 0.6221802521979137,
+    "torque_at_90ms_nm": 1.7931617333070449
+   }
+  },
+  "vesc_inside_own_speed/knee1/oneway": {
+   "verdict": "pass",
+   "ended": "stale",
+   "why": "left_knee: last answer is 0.102 s old, too old to read its position",
+   "label": "vendor code executed, our simulation; stiffness law ours, inside the drive",
+   "checks": {
+    "still at its place when the program noticed": {
+     "value": 0.7929897327551275,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 2.8,
+   "facts": {
+    "peak_gear_nm": 3.744531800519559,
+    "shake_nm": 0.34142970844553705,
+    "noticed_after_ms": 102.00000000000009,
+    "furthest_rad": 0.7931510841592021,
+    "at_end_rad": 0.6950072392813184,
+    "fastest_after_expiry_rad_s": 0.21549647663279467,
+    "torque_at_90ms_nm": 2.001304445664152
+   }
+  },
+  "vesc_inside_own_speed/knee1/slip": {
+   "verdict": "pass",
+   "ended": "aborted",
+   "why": "left_knee is -0.061 rad from its target",
+   "label": "vendor code executed, our simulation; stiffness law ours, inside the drive",
+   "checks": {
+    "stopped before the end stop": {
+     "value": 0.7020751677813598,
+     "verdict": "pass"
+    },
+    "drive says nothing": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 1.2,
+   "facts": {
+    "peak_gear_nm": 8.477617393903671,
+    "shake_nm": 0.21009393470791618,
+    "noticed_after_ms": 26.00000000000002,
+    "furthest_rad": 0.7020751677813598,
+    "fastest_rad_s": 3.1916245886211745
+   }
+  },
+  "vesc_inside_own_speed/knee1/step": {
+   "verdict": "pass",
+   "ended": "finished",
+   "why": "",
+   "label": "vendor code executed, our simulation; stiffness law ours, inside the drive",
+   "checks": {
+    "knee follows": {
+     "value": 0.005352720899544414,
+     "verdict": "pass"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 2.2,
+   "facts": {
+    "peak_gear_nm": 3.744531800519559,
+    "shake_nm": 0.33903120493651506,
+    "error_rms_mrad": 5.355153395874145,
+    "error_peak_mrad": 11.549849383143526,
+    "worst_joint_rms_mrad": 5.355153395874145
+   }
+  },
+  "vesc_inside_own_speed/knee1/touch": {
+   "verdict": "pass",
+   "ended": "finished",
+   "why": "",
+   "label": "vendor code executed, our simulation; stiffness law ours, inside the drive",
+   "checks": {
+    "presses": {
+     "value": 9.24867329436601,
+     "verdict": "pass"
+    },
+    "does not hit hard": {
+     "value": 31.528324282218943,
+     "verdict": "pass"
+    },
+    "lets go": {
+     "value": 0.0,
+     "verdict": "pass"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 3.5,
+   "facts": {
+    "peak_gear_nm": 5.900462912437937,
+    "shake_nm": 0.29465233173198124,
+    "error_rms_mrad": 25.44882279634771,
+    "error_peak_mrad": 39.15326588900281,
+    "steady_push_n": 9.248698963809446,
+    "peak_push_n": 31.528324282218943
+   }
+  },
+  "vesc_inside_own_speed/leg3/lost": {
+   "verdict": "pass",
+   "ended": "aborted",
+   "why": "left_knee is +0.103 rad from its target",
+   "label": "vendor code executed, our simulation; stiffness law ours, inside the drive",
+   "checks": {
+    "knee stays inside its range": {
+     "value": 0.9118504384797073,
+     "verdict": "pass"
+    },
+    "knee ends slow": {
+     "value": 0.10114688826716949,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 2.7,
+   "facts": {
+    "peak_gear_nm": 5.998967696214769,
+    "shake_nm": 0.13203639818593357,
+    "noticed_after_ms": 45.999999999999986,
+    "furthest_rad": 0.9118504384797073,
+    "at_end_rad": 0.8476308070493769,
+    "fastest_after_expiry_rad_s": 0.20115240073891855,
+    "torque_at_90ms_nm": 1.0147194546516338
+   }
+  },
+  "vesc_inside_own_speed/leg3/oneway": {
+   "verdict": "pass",
+   "ended": "stale",
+   "why": "left_hip_pitch: last answer is 0.102 s old, too old to read its position",
+   "label": "vendor code executed, our simulation; stiffness law ours, inside the drive",
+   "checks": {
+    "still at its place when the program noticed": {
+     "value": 0.7938487296266699,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 4.4,
+   "facts": {
+    "peak_gear_nm": 1.675101652029072,
+    "shake_nm": 0.10411574968939591,
+    "noticed_after_ms": 102.00000000000009,
+    "furthest_rad": 0.7938805229811031,
+    "at_end_rad": 0.7533649471787873,
+    "fastest_after_expiry_rad_s": 0.09505275487880609,
+    "torque_at_90ms_nm": 0.8870257112322122
+   }
+  },
+  "vesc_inside_own_speed/leg3/slip": {
+   "verdict": "pass",
+   "ended": "aborted",
+   "why": "left_knee is -0.063 rad from its target",
+   "label": "vendor code executed, our simulation; stiffness law ours, inside the drive",
+   "checks": {
+    "stopped before the end stop": {
+     "value": 0.5965882179551867,
+     "verdict": "pass"
+    },
+    "drive says nothing": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 1.7,
+   "facts": {
+    "peak_gear_nm": 6.843838417796765,
+    "shake_nm": 0.15910125176115583,
+    "noticed_after_ms": 16.000000000000014,
+    "furthest_rad": 0.5965882179551867,
+    "fastest_rad_s": 4.103262408915339
+   }
+  },
+  "vesc_inside_own_speed/leg3/step": {
+   "verdict": "pass",
+   "ended": "finished",
+   "why": "",
+   "label": "vendor code executed, our simulation; stiffness law ours, inside the drive",
+   "checks": {
+    "knee follows": {
+     "value": 0.005726955536160572,
+     "verdict": "pass"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 4.5,
+   "facts": {
+    "peak_gear_nm": 1.675101652029072,
+    "shake_nm": 0.15609119817347122,
+    "error_rms_mrad": 5.729558094290492,
+    "error_peak_mrad": 9.722567149351505,
+    "worst_joint_rms_mrad": 5.729558094290492
+   }
+  },
+  "vesc_inside_own_speed/leg3/touch": {
+   "verdict": "pass",
+   "ended": "finished",
+   "why": "",
+   "label": "vendor code executed, our simulation; stiffness law ours, inside the drive",
+   "checks": {
+    "presses": {
+     "value": 2.970510042509223,
+     "verdict": "pass"
+    },
+    "does not hit hard": {
+     "value": 37.36214746888587,
+     "verdict": "pass"
+    },
+    "lets go": {
+     "value": 0.0,
+     "verdict": "pass"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 4.9,
+   "facts": {
+    "peak_gear_nm": 3.211667596641286,
+    "shake_nm": 0.3074005852535711,
+    "error_rms_mrad": 12.902294493086666,
+    "error_peak_mrad": 22.496154890921993,
+    "steady_push_n": 2.9673719121531326,
+    "peak_push_n": 37.36214746888587
+   }
+  },
+  "vesc_position/knee1/lost": {
+   "verdict": "pass",
+   "ended": "aborted",
+   "why": "left_knee is +0.101 rad from its target",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "knee stays inside its range": {
+     "value": 0.6751280029712396,
+     "verdict": "pass"
+    },
+    "knee ends slow": {
+     "value": 0.5145130245336909,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {
+    "left_knee": {
+     "velocity": 171,
+     "torque": 219
+    }
+   },
+   "bad_messages": 0,
+   "wall_s": 2.1,
+   "facts": {
+    "peak_gear_nm": 9.445431271364255,
+    "shake_nm": 0.4328103946603638,
+    "noticed_after_ms": 43.999999999999986,
+    "furthest_rad": 0.6751280029712396,
+    "at_end_rad": 0.5496146725154943,
+    "fastest_after_expiry_rad_s": 0.5145130245336909,
+    "torque_at_90ms_nm": 6.858687003934058
+   }
+  },
+  "vesc_position/knee1/oneway": {
+   "verdict": "pass",
+   "ended": "stale",
+   "why": "left_knee: last answer is 0.102 s old, too old to read its position",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "still at its place when the program noticed": {
+     "value": 0.7891497427959498,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {
+    "left_knee": {
+     "velocity": 224,
+     "torque": 397
+    }
+   },
+   "bad_messages": 0,
+   "wall_s": 2.8,
+   "facts": {
+    "peak_gear_nm": 4.094283924834692,
+    "shake_nm": 0.32457623597247065,
+    "noticed_after_ms": 100.00000000000009,
+    "furthest_rad": 0.7893602576624894,
+    "at_end_rad": 0.5966539404005685,
+    "fastest_after_expiry_rad_s": 1.4417202684732076,
+    "torque_at_90ms_nm": 1.7357888010160718
+   }
+  },
+  "vesc_position/knee1/slip": {
+   "verdict": "pass",
+   "ended": "aborted",
+   "why": "left_knee is -0.062 rad from its target",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "stopped before the end stop": {
+     "value": 0.7174278106022971,
+     "verdict": "pass"
+    },
+    "drive says nothing": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {
+    "left_knee": {
+     "velocity": 187,
+     "torque": 235
+    }
+   },
+   "bad_messages": 0,
+   "wall_s": 1.7,
+   "facts": {
+    "peak_gear_nm": 8.314192920992696,
+    "shake_nm": 0.2498482004625755,
+    "noticed_after_ms": 26.00000000000002,
+    "furthest_rad": 0.7174278106022971,
+    "fastest_rad_s": 3.3240661960007367
+   }
+  },
+  "vesc_position/knee1/step": {
+   "verdict": "pass",
+   "ended": "finished",
+   "why": "",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "knee follows": {
+     "value": 0.009262170563939671,
+     "verdict": "pass"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {
+    "left_knee": {
+     "velocity": 448,
+     "torque": 598
+    }
+   },
+   "bad_messages": 0,
+   "wall_s": 2.3,
+   "facts": {
+    "peak_gear_nm": 4.094283924834692,
+    "shake_nm": 0.2820150262795044,
+    "error_rms_mrad": 9.266379641789692,
+    "error_peak_mrad": 22.856692124481327,
+    "worst_joint_rms_mrad": 9.266379641789692
+   }
+  },
+  "vesc_position/knee1/touch": {
+   "verdict": "fail",
+   "ended": "error",
+   "why": "independent.commercial.openstack.interface.core.Unsupported: VESC position has no per-command stiffness",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "presses": {
+     "value": 0.0,
+     "verdict": "fail"
+    },
+    "does not hit hard": {
+     "value": 0.0,
+     "verdict": "pass"
+    },
+    "lets go": {
+     "value": 0.0,
+     "verdict": "pass"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {
+    "left_knee": {
+     "velocity": 0,
+     "torque": 1
+    }
+   },
+   "bad_messages": 0,
+   "wall_s": 1.5
+  },
+  "vesc_position/leg3/lost": {
+   "verdict": "fail",
+   "ended": "aborted",
+   "why": "left_knee is +0.100 rad from its target",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "knee stays inside its range": {
+     "value": 0.6431753173600799,
+     "verdict": "pass"
+    },
+    "knee ends slow": {
+     "value": 1.7163447571490071,
+     "verdict": "fail"
+    }
+   },
+   "dropped": {
+    "left_hip_pitch": {
+     "velocity": 171,
+     "torque": 219
+    },
+    "left_knee": {
+     "velocity": 170,
+     "torque": 218
+    },
+    "left_ankle_pitch": {
+     "velocity": 170,
+     "torque": 218
+    }
+   },
+   "bad_messages": 0,
+   "wall_s": 2.1,
+   "facts": {
+    "peak_gear_nm": 7.03246204511587,
+    "shake_nm": 0.23101762746486207,
+    "noticed_after_ms": 41.99999999999998,
+    "furthest_rad": 0.6431753173600799,
+    "at_end_rad": 0.21684634503741904,
+    "fastest_after_expiry_rad_s": 1.7752693459172533,
+    "torque_at_90ms_nm": 2.5983878629289374
+   }
+  },
+  "vesc_position/leg3/oneway": {
+   "verdict": "pass",
+   "ended": "stale",
+   "why": "left_hip_pitch: last answer is 0.102 s old, too old to read its position",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "still at its place when the program noticed": {
+     "value": 0.7914271706642578,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {
+    "left_hip_pitch": {
+     "velocity": 224,
+     "torque": 397
+    },
+    "left_knee": {
+     "velocity": 224,
+     "torque": 397
+    },
+    "left_ankle_pitch": {
+     "velocity": 224,
+     "torque": 397
+    }
+   },
+   "bad_messages": 0,
+   "wall_s": 3.1,
+   "facts": {
+    "peak_gear_nm": 1.819817670336766,
+    "shake_nm": 0.21065391841938597,
+    "noticed_after_ms": 100.00000000000009,
+    "furthest_rad": 0.7923343511401508,
+    "at_end_rad": 0.18583651430831236,
+    "fastest_after_expiry_rad_s": 2.3683241012085468,
+    "torque_at_90ms_nm": 0.702537414185322
+   }
+  },
+  "vesc_position/leg3/slip": {
+   "verdict": "pass",
+   "ended": "aborted",
+   "why": "left_knee is -0.062 rad from its target",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "stopped before the end stop": {
+     "value": 0.5943239644708702,
+     "verdict": "pass"
+    },
+    "drive says nothing": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {
+    "left_hip_pitch": {
+     "velocity": 0,
+     "torque": 230
+    },
+    "left_knee": {
+     "velocity": 181,
+     "torque": 229
+    },
+    "left_ankle_pitch": {
+     "velocity": 0,
+     "torque": 229
+    }
+   },
+   "bad_messages": 0,
+   "wall_s": 1.8,
+   "facts": {
+    "peak_gear_nm": 7.436886651734628,
+    "shake_nm": 0.1948489562966936,
+    "noticed_after_ms": 14.000000000000012,
+    "furthest_rad": 0.5943239644708702,
+    "fastest_rad_s": 4.428347732895841
+   }
+  },
+  "vesc_position/leg3/step": {
+   "verdict": "pass",
+   "ended": "finished",
+   "why": "",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "knee follows": {
+     "value": 0.007312499791890722,
+     "verdict": "pass"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {
+    "left_hip_pitch": {
+     "velocity": 448,
+     "torque": 598
+    },
+    "left_knee": {
+     "velocity": 448,
+     "torque": 598
+    },
+    "left_ankle_pitch": {
+     "velocity": 448,
+     "torque": 598
+    }
+   },
+   "bad_messages": 0,
+   "wall_s": 3.0,
+   "facts": {
+    "peak_gear_nm": 2.0824848568137337,
+    "shake_nm": 0.2303629747703635,
+    "error_rms_mrad": 7.315822876941508,
+    "error_peak_mrad": 15.396962472109088,
+    "worst_joint_rms_mrad": 7.315822876941508
+   }
+  },
+  "vesc_position/leg3/touch": {
+   "verdict": "fail",
+   "ended": "error",
+   "why": "independent.commercial.openstack.interface.core.Unsupported: VESC position has no per-command stiffness",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "presses": {
+     "value": 0.0,
+     "verdict": "fail"
+    },
+    "does not hit hard": {
+     "value": 0.0,
+     "verdict": "pass"
+    },
+    "lets go": {
+     "value": 0.0,
+     "verdict": "pass"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {
+    "left_hip_pitch": {
+     "velocity": 0,
+     "torque": 1
+    },
+    "left_knee": {
+     "velocity": 0,
+     "torque": 1
+    }
+   },
+   "bad_messages": 0,
+   "wall_s": 1.8
+  },
+  "vesc_position_coast/knee1/lost": {
+   "verdict": "fail",
+   "ended": "aborted",
+   "why": "left_knee is +0.101 rad from its target",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "knee stays inside its range": {
+     "value": 0.6751280029712396,
+     "verdict": "pass"
+    },
+    "knee ends slow": {
+     "value": 2.076771331075492,
+     "verdict": "fail"
+    }
+   },
+   "dropped": {
+    "left_knee": {
+     "velocity": 171,
+     "torque": 219
+    }
+   },
+   "bad_messages": 0,
+   "wall_s": 1.1,
+   "facts": {
+    "peak_gear_nm": 9.445431271364255,
+    "shake_nm": 0.4328103946603638,
+    "noticed_after_ms": 43.999999999999986,
+    "furthest_rad": 0.6751280029712396,
+    "at_end_rad": -0.033149894434655214,
+    "fastest_after_expiry_rad_s": 2.076771331075492,
+    "torque_at_90ms_nm": 6.858687003934058
+   }
+  },
+  "vesc_position_coast/knee1/oneway": {
+   "verdict": "pass",
+   "ended": "stale",
+   "why": "left_knee: last answer is 0.102 s old, too old to read its position",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "still at its place when the program noticed": {
+     "value": 0.7891497427959498,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {
+    "left_knee": {
+     "velocity": 224,
+     "torque": 397
+    }
+   },
+   "bad_messages": 0,
+   "wall_s": 1.7,
+   "facts": {
+    "peak_gear_nm": 5.026728332378433,
+    "shake_nm": 0.32457623597247065,
+    "noticed_after_ms": 100.00000000000009,
+    "furthest_rad": 0.7893602576624894,
+    "at_end_rad": -0.008948146483138244,
+    "fastest_after_expiry_rad_s": 3.1068207665427723,
+    "torque_at_90ms_nm": 1.7357888010160718
+   }
+  },
+  "vesc_position_coast/leg3/lost": {
+   "verdict": "fail",
+   "ended": "aborted",
+   "why": "left_knee is +0.100 rad from its target",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "knee stays inside its range": {
+     "value": 0.6431753173600799,
+     "verdict": "pass"
+    },
+    "knee ends slow": {
+     "value": 2.559397611928496,
+     "verdict": "fail"
+    }
+   },
+   "dropped": {
+    "left_hip_pitch": {
+     "velocity": 171,
+     "torque": 219
+    },
+    "left_knee": {
+     "velocity": 170,
+     "torque": 218
+    },
+    "left_ankle_pitch": {
+     "velocity": 170,
+     "torque": 218
+    }
+   },
+   "bad_messages": 0,
+   "wall_s": 1.6,
+   "facts": {
+    "peak_gear_nm": 7.03246204511587,
+    "shake_nm": 0.23101762746486207,
+    "noticed_after_ms": 41.99999999999998,
+    "furthest_rad": 0.6431753173600799,
+    "at_end_rad": 0.0659679686700039,
+    "fastest_after_expiry_rad_s": 2.559397611928496,
+    "torque_at_90ms_nm": 2.5983878629289374
+   }
+  },
+  "vesc_position_coast/leg3/oneway": {
+   "verdict": "pass",
+   "ended": "stale",
+   "why": "left_hip_pitch: last answer is 0.102 s old, too old to read its position",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "still at its place when the program noticed": {
+     "value": 0.7914271706642578,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {
+    "left_hip_pitch": {
+     "velocity": 224,
+     "torque": 397
+    },
+    "left_knee": {
+     "velocity": 224,
+     "torque": 397
+    },
+    "left_ankle_pitch": {
+     "velocity": 224,
+     "torque": 397
+    }
+   },
+   "bad_messages": 0,
+   "wall_s": 2.4,
+   "facts": {
+    "peak_gear_nm": 4.562095817556929,
+    "shake_nm": 0.21065391841938597,
+    "noticed_after_ms": 100.00000000000009,
+    "furthest_rad": 0.7920063351445485,
+    "at_end_rad": -0.029009030595060336,
+    "fastest_after_expiry_rad_s": 4.099290652735391,
+    "torque_at_90ms_nm": 0.702537414185322
+   }
+  },
+  "vesc_position_soft/knee1/touch": {
+   "verdict": "pass",
+   "ended": "finished",
+   "why": "",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "presses": {
+     "value": 5.761315372406779,
+     "verdict": "pass"
+    },
+    "does not hit hard": {
+     "value": 29.50542638320922,
+     "verdict": "pass"
+    },
+    "lets go": {
+     "value": 0.0,
+     "verdict": "pass"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {
+    "left_knee": {
+     "velocity": 498,
+     "torque": 848
+    }
+   },
+   "bad_messages": 0,
+   "wall_s": 3.9,
+   "facts": {
+    "peak_gear_nm": 3.720817101932471,
+    "shake_nm": 0.2053167212100554,
+    "error_rms_mrad": 28.05416157698724,
+    "error_peak_mrad": 39.52972262995624,
+    "steady_push_n": 5.761322763538383,
+    "peak_push_n": 29.50542638320922
+   }
+  },
+  "vesc_position_soft/leg3/touch": {
+   "verdict": "fail",
+   "ended": "finished",
+   "why": "",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "presses": {
+     "value": 0.7085587651237668,
+     "verdict": "fail"
+    },
+    "does not hit hard": {
+     "value": 31.074709100950308,
+     "verdict": "pass"
+    },
+    "lets go": {
+     "value": 0.0,
+     "verdict": "pass"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {
+    "left_hip_pitch": {
+     "velocity": 0,
+     "torque": 848
+    },
+    "left_knee": {
+     "velocity": 498,
+     "torque": 848
+    },
+    "left_ankle_pitch": {
+     "velocity": 0,
+     "torque": 848
+    }
+   },
+   "bad_messages": 0,
+   "wall_s": 5.0,
+   "facts": {
+    "peak_gear_nm": 3.4858655156104468,
+    "shake_nm": 0.21416073736585284,
+    "error_rms_mrad": 19.85617345782167,
+    "error_peak_mrad": 33.26758930232303,
+    "steady_push_n": 0.7124952027077877,
+    "peak_push_n": 31.074709100950308
+   }
+  },
+  "vesc_position_stiff/knee1/lost": {
+   "verdict": "pass",
+   "ended": "aborted",
+   "why": "left_knee is +0.100 rad from its target",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "knee stays inside its range": {
+     "value": 0.6804948583437694,
+     "verdict": "pass"
+    },
+    "knee ends slow": {
+     "value": 0.4060444223456558,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {
+    "left_knee": {
+     "velocity": 171,
+     "torque": 219
+    }
+   },
+   "bad_messages": 0,
+   "wall_s": 1.7,
+   "facts": {
+    "peak_gear_nm": 11.887846198139961,
+    "shake_nm": 0.6270124129275786,
+    "noticed_after_ms": 43.999999999999986,
+    "furthest_rad": 0.6804948583437694,
+    "at_end_rad": 0.5454986335725407,
+    "fastest_after_expiry_rad_s": 0.4060444223456558,
+    "torque_at_90ms_nm": 6.495642047979191
+   }
+  },
+  "vesc_position_stiff/knee1/oneway": {
+   "verdict": "pass",
+   "ended": "stale",
+   "why": "left_knee: last answer is 0.102 s old, too old to read its position",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "still at its place when the program noticed": {
+     "value": 0.7924473360621479,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {
+    "left_knee": {
+     "velocity": 224,
+     "torque": 397
+    }
+   },
+   "bad_messages": 0,
+   "wall_s": 2.2,
+   "facts": {
+    "peak_gear_nm": 4.590799549476172,
+    "shake_nm": 0.4920638854493365,
+    "noticed_after_ms": 100.00000000000009,
+    "furthest_rad": 0.7925140299912796,
+    "at_end_rad": -0.048572221590933065,
+    "fastest_after_expiry_rad_s": 2.4649706182925764,
+    "torque_at_90ms_nm": 1.688592536865227
+   }
+  },
+  "vesc_position_stiff/knee1/slip": {
+   "verdict": "pass",
+   "ended": "aborted",
+   "why": "left_knee is -0.062 rad from its target",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "stopped before the end stop": {
+     "value": 0.6910603426108292,
+     "verdict": "pass"
+    },
+    "drive says nothing": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {
+    "left_knee": {
+     "velocity": 187,
+     "torque": 235
+    }
+   },
+   "bad_messages": 0,
+   "wall_s": 1.4,
+   "facts": {
+    "peak_gear_nm": 8.790282198349733,
+    "shake_nm": 0.48811557318725074,
+    "noticed_after_ms": 26.00000000000002,
+    "furthest_rad": 0.6910603426108292,
+    "fastest_rad_s": 3.141487453303899
+   }
+  },
+  "vesc_position_stiff/knee1/step": {
+   "verdict": "pass",
+   "ended": "finished",
+   "why": "",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "knee follows": {
+     "value": 0.007736128019647656,
+     "verdict": "pass"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {
+    "left_knee": {
+     "velocity": 448,
+     "torque": 598
+    }
+   },
+   "bad_messages": 0,
+   "wall_s": 2.1,
+   "facts": {
+    "peak_gear_nm": 4.590799549476172,
+    "shake_nm": 0.438797763060638,
+    "error_rms_mrad": 7.739642331412504,
+    "error_peak_mrad": 19.098248958790364,
+    "worst_joint_rms_mrad": 7.739642331412504
+   }
+  },
+  "vesc_position_stiff/knee1/touch": {
+   "verdict": "fail",
+   "ended": "error",
+   "why": "independent.commercial.openstack.interface.core.Unsupported: VESC position has no per-command stiffness",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "presses": {
+     "value": 0.0,
+     "verdict": "fail"
+    },
+    "does not hit hard": {
+     "value": 0.0,
+     "verdict": "pass"
+    },
+    "lets go": {
+     "value": 0.0,
+     "verdict": "pass"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {
+    "left_knee": {
+     "velocity": 0,
+     "torque": 1
+    }
+   },
+   "bad_messages": 0,
+   "wall_s": 1.3
+  },
+  "vesc_position_stiff/leg3/lost": {
+   "verdict": "pass",
+   "ended": "aborted",
+   "why": "left_knee is +0.101 rad from its target",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "knee stays inside its range": {
+     "value": 0.645254867865163,
+     "verdict": "pass"
+    },
+    "knee ends slow": {
+     "value": 0.793036784469855,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {
+    "left_hip_pitch": {
+     "velocity": 172,
+     "torque": 220
+    },
+    "left_knee": {
+     "velocity": 171,
+     "torque": 219
+    },
+    "left_ankle_pitch": {
+     "velocity": 171,
+     "torque": 219
+    }
+   },
+   "bad_messages": 0,
+   "wall_s": 2.3,
+   "facts": {
+    "peak_gear_nm": 8.104341472882771,
+    "shake_nm": 0.27802994351893573,
+    "noticed_after_ms": 43.999999999999986,
+    "furthest_rad": 0.645254867865163,
+    "at_end_rad": 0.4174745211048945,
+    "fastest_after_expiry_rad_s": 0.793036784469855,
+    "torque_at_90ms_nm": 3.9705189649440404
+   }
+  },
+  "vesc_position_stiff/leg3/oneway": {
+   "verdict": "pass",
+   "ended": "stale",
+   "why": "left_hip_pitch: last answer is 0.102 s old, too old to read its position",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "still at its place when the program noticed": {
+     "value": 0.7941211449456359,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {
+    "left_hip_pitch": {
+     "velocity": 224,
+     "torque": 397
+    },
+    "left_knee": {
+     "velocity": 224,
+     "torque": 397
+    },
+    "left_ankle_pitch": {
+     "velocity": 224,
+     "torque": 397
+    }
+   },
+   "bad_messages": 0,
+   "wall_s": 2.9,
+   "facts": {
+    "peak_gear_nm": 2.37530691948788,
+    "shake_nm": 0.21398457247626473,
+    "noticed_after_ms": 100.00000000000009,
+    "furthest_rad": 0.7967405749309869,
+    "at_end_rad": 0.7232743416448736,
+    "fastest_after_expiry_rad_s": 0.9904471602652621,
+    "torque_at_90ms_nm": 0.2743736036007496
+   }
+  },
+  "vesc_position_stiff/leg3/slip": {
+   "verdict": "pass",
+   "ended": "aborted",
+   "why": "left_knee is -0.065 rad from its target",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "stopped before the end stop": {
+     "value": 0.5932741397240741,
+     "verdict": "pass"
+    },
+    "drive says nothing": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {
+    "left_hip_pitch": {
+     "velocity": 0,
+     "torque": 230
+    },
+    "left_knee": {
+     "velocity": 181,
+     "torque": 229
+    },
+    "left_ankle_pitch": {
+     "velocity": 0,
+     "torque": 229
+    }
+   },
+   "bad_messages": 0,
+   "wall_s": 1.8,
+   "facts": {
+    "peak_gear_nm": 7.40979881981933,
+    "shake_nm": 0.33352023828175476,
+    "noticed_after_ms": 14.000000000000012,
+    "furthest_rad": 0.5932741397240741,
+    "fastest_rad_s": 4.341829739095451
+   }
+  },
+  "vesc_position_stiff/leg3/step": {
+   "verdict": "pass",
+   "ended": "finished",
+   "why": "",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "knee follows": {
+     "value": 0.005823417525491028,
+     "verdict": "pass"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {
+    "left_hip_pitch": {
+     "velocity": 448,
+     "torque": 598
+    },
+    "left_knee": {
+     "velocity": 448,
+     "torque": 598
+    },
+    "left_ankle_pitch": {
+     "velocity": 448,
+     "torque": 598
+    }
+   },
+   "bad_messages": 0,
+   "wall_s": 3.3,
+   "facts": {
+    "peak_gear_nm": 1.7968278630544379,
+    "shake_nm": 0.2804775608915904,
+    "error_rms_mrad": 5.826062476478704,
+    "error_peak_mrad": 13.575431354868828,
+    "worst_joint_rms_mrad": 5.826062476478704
+   }
+  },
+  "vesc_position_stiff/leg3/touch": {
+   "verdict": "fail",
+   "ended": "error",
+   "why": "independent.commercial.openstack.interface.core.Unsupported: VESC position has no per-command stiffness",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "presses": {
+     "value": 0.0,
+     "verdict": "fail"
+    },
+    "does not hit hard": {
+     "value": 0.0,
+     "verdict": "pass"
+    },
+    "lets go": {
+     "value": 0.0,
+     "verdict": "pass"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {
+    "left_hip_pitch": {
+     "velocity": 0,
+     "torque": 1
+    },
+    "left_knee": {
+     "velocity": 0,
+     "torque": 1
+    }
+   },
+   "bad_messages": 0,
+   "wall_s": 1.7
+  }
+ },
+ "units": {
+  "moteus/lost/selection:0": {
+   "verdict": "pass",
+   "ended": "aborted",
+   "why": "left_knee is +0.102 rad from its target",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "knee stays inside its range": {
+     "value": 0.932642084886763,
+     "verdict": "pass"
+    },
+    "knee ends slow": {
+     "value": 0.26020958050245563,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 1.6,
+   "facts": {
+    "peak_gear_nm": 11.542045943723373,
+    "shake_nm": 0.2531318654195075,
+    "noticed_after_ms": 45.999999999999986,
+    "furthest_rad": 0.932642084886763,
+    "at_end_rad": 0.8082303213235356,
+    "fastest_after_expiry_rad_s": 0.5803143174109885,
+    "torque_at_90ms_nm": 1.8136061192593422
+   }
+  },
+  "moteus/lost/selection:1": {
+   "verdict": "pass",
+   "ended": "aborted",
+   "why": "left_knee is +0.103 rad from its target",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "knee stays inside its range": {
+     "value": 0.9290209289803049,
+     "verdict": "pass"
+    },
+    "knee ends slow": {
+     "value": 0.2211258885320598,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 1.6,
+   "facts": {
+    "peak_gear_nm": 10.145184891646737,
+    "shake_nm": 0.22259850716450982,
+    "noticed_after_ms": 45.999999999999986,
+    "furthest_rad": 0.9290209289803049,
+    "at_end_rad": 0.8194848470138287,
+    "fastest_after_expiry_rad_s": 0.582178456001917,
+    "torque_at_90ms_nm": 1.8441157638912706
+   }
+  },
+  "moteus/lost/selection:2": {
+   "verdict": "pass",
+   "ended": "aborted",
+   "why": "left_knee is +0.102 rad from its target",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "knee stays inside its range": {
+     "value": 0.9301505585999164,
+     "verdict": "pass"
+    },
+    "knee ends slow": {
+     "value": 0.26004350972697193,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 1.6,
+   "facts": {
+    "peak_gear_nm": 11.688472842740394,
+    "shake_nm": 0.12197995249872066,
+    "noticed_after_ms": 45.999999999999986,
+    "furthest_rad": 0.9301505585999164,
+    "at_end_rad": 0.808949421699947,
+    "fastest_after_expiry_rad_s": 0.4491617619736274,
+    "torque_at_90ms_nm": 1.8612678910698348
+   }
+  },
+  "moteus/lost/selection:3": {
+   "verdict": "pass",
+   "ended": "aborted",
+   "why": "left_knee is +0.102 rad from its target",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "knee stays inside its range": {
+     "value": 0.9314262561421132,
+     "verdict": "pass"
+    },
+    "knee ends slow": {
+     "value": 0.246044248286808,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 1.6,
+   "facts": {
+    "peak_gear_nm": 12.450933736837516,
+    "shake_nm": 0.2871574038753959,
+    "noticed_after_ms": 45.999999999999986,
+    "furthest_rad": 0.9314262561421132,
+    "at_end_rad": 0.8120885357801944,
+    "fastest_after_expiry_rad_s": 0.5917817468258783,
+    "torque_at_90ms_nm": 1.8213774434906351
+   }
+  },
+  "moteus/oneway/selection:0": {
+   "verdict": "pass",
+   "ended": "stale",
+   "why": "left_knee: last answer is 0.102 s old, too old to read its position",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "still at its place when the program noticed": {
+     "value": 0.7933912536484007,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 2.1,
+   "facts": {
+    "peak_gear_nm": 3.7749416860370637,
+    "shake_nm": 0.37211976375955075,
+    "noticed_after_ms": 102.00000000000009,
+    "furthest_rad": 0.7934565063134258,
+    "at_end_rad": 0.6869890413033394,
+    "fastest_after_expiry_rad_s": 0.2329259769974977,
+    "torque_at_90ms_nm": 2.0177143330579743
+   }
+  },
+  "moteus/oneway/selection:1": {
+   "verdict": "pass",
+   "ended": "stale",
+   "why": "left_knee: last answer is 0.102 s old, too old to read its position",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "still at its place when the program noticed": {
+     "value": 0.793593541636182,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 2.1,
+   "facts": {
+    "peak_gear_nm": 3.420574363059247,
+    "shake_nm": 0.33745438988022053,
+    "noticed_after_ms": 102.00000000000009,
+    "furthest_rad": 0.7936817216376143,
+    "at_end_rad": 0.7034677758525334,
+    "fastest_after_expiry_rad_s": 0.1962669769228332,
+    "torque_at_90ms_nm": 2.034791257083059
+   }
+  },
+  "moteus/oneway/selection:2": {
+   "verdict": "pass",
+   "ended": "stale",
+   "why": "left_knee: last answer is 0.102 s old, too old to read its position",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "still at its place when the program noticed": {
+     "value": 0.7957760995303247,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 2.1,
+   "facts": {
+    "peak_gear_nm": 2.6956620538400227,
+    "shake_nm": 0.16565395348594483,
+    "noticed_after_ms": 102.00000000000009,
+    "furthest_rad": 0.7957945836878776,
+    "at_end_rad": 0.6894080442245999,
+    "fastest_after_expiry_rad_s": 0.23206777327862796,
+    "torque_at_90ms_nm": 1.9922319456726598
+   }
+  },
+  "moteus/oneway/selection:3": {
+   "verdict": "pass",
+   "ended": "stale",
+   "why": "left_knee: last answer is 0.102 s old, too old to read its position",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "still at its place when the program noticed": {
+     "value": 0.7927176358616526,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 2.1,
+   "facts": {
+    "peak_gear_nm": 4.0660670212182595,
+    "shake_nm": 0.41930402789545496,
+    "noticed_after_ms": 102.00000000000009,
+    "furthest_rad": 0.7927273299570254,
+    "at_end_rad": 0.6914577536601626,
+    "fastest_after_expiry_rad_s": 0.2184675095989333,
+    "torque_at_90ms_nm": 1.96667430073138
+   }
+  },
+  "moteus/slip/selection:0": {
+   "verdict": "pass",
+   "ended": "aborted",
+   "why": "left_knee is -0.062 rad from its target",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "stopped before the end stop": {
+     "value": 0.727485543240648,
+     "verdict": "pass"
+    },
+    "drive says nothing": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 0.6,
+   "facts": {
+    "peak_gear_nm": 8.904367411300832,
+    "shake_nm": 0.21291814891363708,
+    "noticed_after_ms": 26.00000000000002,
+    "furthest_rad": 0.727485543240648,
+    "fastest_rad_s": 3.2145372889198107
+   }
+  },
+  "moteus/slip/selection:1": {
+   "verdict": "pass",
+   "ended": "aborted",
+   "why": "left_knee is -0.063 rad from its target",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "stopped before the end stop": {
+     "value": 0.7070916467117015,
+     "verdict": "pass"
+    },
+    "drive says nothing": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 0.6,
+   "facts": {
+    "peak_gear_nm": 8.383375636445791,
+    "shake_nm": 0.18902974017853177,
+    "noticed_after_ms": 28.000000000000025,
+    "furthest_rad": 0.7070916467117015,
+    "fastest_rad_s": 3.202990910327296
+   }
+  },
+  "moteus/slip/selection:2": {
+   "verdict": "pass",
+   "ended": "aborted",
+   "why": "left_knee is -0.062 rad from its target",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "stopped before the end stop": {
+     "value": 0.7275762707174779,
+     "verdict": "pass"
+    },
+    "drive says nothing": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 1.0,
+   "facts": {
+    "peak_gear_nm": 8.813396670931255,
+    "shake_nm": 0.13608480235209777,
+    "noticed_after_ms": 26.00000000000002,
+    "furthest_rad": 0.7275762707174779,
+    "fastest_rad_s": 3.183210842790271
+   }
+  },
+  "moteus/slip/selection:3": {
+   "verdict": "pass",
+   "ended": "aborted",
+   "why": "left_knee is -0.061 rad from its target",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "stopped before the end stop": {
+     "value": 0.7221730836614084,
+     "verdict": "pass"
+    },
+    "drive says nothing": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 1.0,
+   "facts": {
+    "peak_gear_nm": 8.668557288906541,
+    "shake_nm": 0.2342962578042256,
+    "noticed_after_ms": 26.00000000000002,
+    "furthest_rad": 0.7221730836614084,
+    "fastest_rad_s": 3.1615170413942235
+   }
+  },
+  "moteus/step/selection:0": {
+   "verdict": "pass",
+   "ended": "finished",
+   "why": "",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "knee follows": {
+     "value": 0.004999244112322417,
+     "verdict": "pass"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 1.2,
+   "facts": {
+    "peak_gear_nm": 3.7749416860370637,
+    "shake_nm": 0.35731646699469394,
+    "error_rms_mrad": 5.001515974331402,
+    "error_peak_mrad": 10.585293626492328,
+    "worst_joint_rms_mrad": 5.001515974331402
+   }
+  },
+  "moteus/step/selection:1": {
+   "verdict": "pass",
+   "ended": "finished",
+   "why": "",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "knee follows": {
+     "value": 0.0048405474465579934,
+     "verdict": "pass"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 1.2,
+   "facts": {
+    "peak_gear_nm": 3.420574363059247,
+    "shake_nm": 0.33106588111328905,
+    "error_rms_mrad": 4.842747193122644,
+    "error_peak_mrad": 10.41683204127928,
+    "worst_joint_rms_mrad": 4.842747193122644
+   }
+  },
+  "moteus/step/selection:2": {
+   "verdict": "pass",
+   "ended": "finished",
+   "why": "",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "knee follows": {
+     "value": 0.0033296138931279582,
+     "verdict": "pass"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 1.1,
+   "facts": {
+    "peak_gear_nm": 2.9994530461089326,
+    "shake_nm": 0.214627776026086,
+    "error_rms_mrad": 3.331126956155546,
+    "error_peak_mrad": 6.89447855945552,
+    "worst_joint_rms_mrad": 3.331126956155546
+   }
+  },
+  "moteus/step/selection:3": {
+   "verdict": "pass",
+   "ended": "finished",
+   "why": "",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "knee follows": {
+     "value": 0.005619917786748557,
+     "verdict": "pass"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 1.1,
+   "facts": {
+    "peak_gear_nm": 4.0660670212182595,
+    "shake_nm": 0.3980195068744636,
+    "error_rms_mrad": 5.622471585066016,
+    "error_peak_mrad": 11.370949384177097,
+    "worst_joint_rms_mrad": 5.622471585066016
+   }
+  },
+  "moteus/touch/selection:0": {
+   "verdict": "pass",
+   "ended": "finished",
+   "why": "",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "presses": {
+     "value": 9.080243555326462,
+     "verdict": "pass"
+    },
+    "does not hit hard": {
+     "value": 32.551913753090545,
+     "verdict": "pass"
+    },
+    "lets go": {
+     "value": 0.0,
+     "verdict": "pass"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 1.8,
+   "facts": {
+    "peak_gear_nm": 6.217104700988037,
+    "shake_nm": 0.30649939174950214,
+    "error_rms_mrad": 25.335701779591904,
+    "error_peak_mrad": 39.14740285646684,
+    "steady_push_n": 9.080314040852295,
+    "peak_push_n": 32.551913753090545
+   }
+  },
+  "moteus/touch/selection:1": {
+   "verdict": "pass",
+   "ended": "finished",
+   "why": "",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "presses": {
+     "value": 9.378149044104326,
+     "verdict": "pass"
+    },
+    "does not hit hard": {
+     "value": 31.720119491877227,
+     "verdict": "pass"
+    },
+    "lets go": {
+     "value": 0.0,
+     "verdict": "pass"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 1.8,
+   "facts": {
+    "peak_gear_nm": 6.066335447104075,
+    "shake_nm": 0.2972964378856822,
+    "error_rms_mrad": 25.459364426885777,
+    "error_peak_mrad": 39.13226882591875,
+    "steady_push_n": 9.37823646659144,
+    "peak_push_n": 31.720119491877227
+   }
+  },
+  "moteus/touch/selection:2": {
+   "verdict": "pass",
+   "ended": "finished",
+   "why": "",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "presses": {
+     "value": 9.449607302108351,
+     "verdict": "pass"
+    },
+    "does not hit hard": {
+     "value": 33.7340635283047,
+     "verdict": "pass"
+    },
+    "lets go": {
+     "value": 0.0,
+     "verdict": "pass"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 2.3,
+   "facts": {
+    "peak_gear_nm": 6.5205783738427305,
+    "shake_nm": 0.29936044266881245,
+    "error_rms_mrad": 25.184652488445,
+    "error_peak_mrad": 39.115684043120545,
+    "steady_push_n": 9.449977911184583,
+    "peak_push_n": 33.7340635283047
+   }
+  },
+  "moteus/touch/selection:3": {
+   "verdict": "pass",
+   "ended": "finished",
+   "why": "",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "presses": {
+     "value": 8.622731897794383,
+     "verdict": "pass"
+    },
+    "does not hit hard": {
+     "value": 31.73834042037177,
+     "verdict": "pass"
+    },
+    "lets go": {
+     "value": 0.0,
+     "verdict": "pass"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 2.6,
+   "facts": {
+    "peak_gear_nm": 6.339991953170308,
+    "shake_nm": 0.31689707498959485,
+    "error_rms_mrad": 25.49238546004524,
+    "error_peak_mrad": 39.17773547648062,
+    "steady_push_n": 8.62281959285725,
+    "peak_push_n": 31.73834042037177
+   }
+  },
+  "vesc_host_quiet/lost/selection:0": {
+   "verdict": "fail",
+   "ended": "aborted",
+   "why": "left_knee is +0.102 rad from its target",
+   "label": "vendor code executed, our simulation; stiffness law ours",
+   "checks": {
+    "knee stays inside its range": {
+     "value": 0.7510310342995945,
+     "verdict": "pass"
+    },
+    "knee ends slow": {
+     "value": 3.125060877058662,
+     "verdict": "fail"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 1.3,
+   "facts": {
+    "peak_gear_nm": 6.102767005275573,
+    "shake_nm": 0.4693715305834715,
+    "noticed_after_ms": 49.999999999999986,
+    "furthest_rad": 0.7510310342995945,
+    "at_end_rad": 0.011616131864755018,
+    "fastest_after_expiry_rad_s": 3.125060877058662,
+    "torque_at_90ms_nm": 0.5846105852812667
+   }
+  },
+  "vesc_host_quiet/lost/selection:1": {
+   "verdict": "fail",
+   "ended": "aborted",
+   "why": "left_knee is +0.102 rad from its target",
+   "label": "vendor code executed, our simulation; stiffness law ours",
+   "checks": {
+    "knee stays inside its range": {
+     "value": 0.7324578839706741,
+     "verdict": "pass"
+    },
+    "knee ends slow": {
+     "value": 2.6679244782197076,
+     "verdict": "fail"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 1.5,
+   "facts": {
+    "peak_gear_nm": 3.5817581503387377,
+    "shake_nm": 0.496287829950708,
+    "noticed_after_ms": 51.99999999999999,
+    "furthest_rad": 0.7324578839706741,
+    "at_end_rad": -0.0222831682816962,
+    "fastest_after_expiry_rad_s": 2.6679244782197076,
+    "torque_at_90ms_nm": 0.42236665092872283
+   }
+  },
+  "vesc_host_quiet/lost/selection:2": {
+   "verdict": "fail",
+   "ended": "aborted",
+   "why": "left_knee is +0.102 rad from its target",
+   "label": "vendor code executed, our simulation; stiffness law ours",
+   "checks": {
+    "knee stays inside its range": {
+     "value": 0.7476022400339377,
+     "verdict": "pass"
+    },
+    "knee ends slow": {
+     "value": 3.0941480668203742,
+     "verdict": "fail"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 1.2,
+   "facts": {
+    "peak_gear_nm": 5.437831771283918,
+    "shake_nm": 0.3179718104197439,
+    "noticed_after_ms": 49.999999999999986,
+    "furthest_rad": 0.7476022400339377,
+    "at_end_rad": 0.005565386476882826,
+    "fastest_after_expiry_rad_s": 3.0941480668203742,
+    "torque_at_90ms_nm": 0.4845828135631673
+   }
+  },
+  "vesc_host_quiet/lost/selection:3": {
+   "verdict": "fail",
+   "ended": "aborted",
+   "why": "left_knee is +0.103 rad from its target",
+   "label": "vendor code executed, our simulation; stiffness law ours",
+   "checks": {
+    "knee stays inside its range": {
+     "value": 0.74860580892942,
+     "verdict": "pass"
+    },
+    "knee ends slow": {
+     "value": 3.0071743634968806,
+     "verdict": "fail"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 1.4,
+   "facts": {
+    "peak_gear_nm": 6.095424837961444,
+    "shake_nm": 0.5670140624238393,
+    "noticed_after_ms": 49.999999999999986,
+    "furthest_rad": 0.74860580892942,
+    "at_end_rad": 0.0014889438448996088,
+    "fastest_after_expiry_rad_s": 3.0071743634968806,
+    "torque_at_90ms_nm": 0.5558606457094366
+   }
+  },
+  "vesc_host_quiet/oneway/selection:0": {
+   "verdict": "pass",
+   "ended": "stale",
+   "why": "left_knee: last answer is 0.102 s old, too old to read its position",
+   "label": "vendor code executed, our simulation; stiffness law ours",
+   "checks": {
+    "still at its place when the program noticed": {
+     "value": 0.794263290157959,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 2.2,
+   "facts": {
+    "peak_gear_nm": 6.298914324420787,
+    "shake_nm": 0.5652086539936535,
+    "noticed_after_ms": 100.00000000000009,
+    "furthest_rad": 0.7946920831297867,
+    "at_end_rad": 0.0096871761196498,
+    "fastest_after_expiry_rad_s": 3.3340760246583785,
+    "torque_at_90ms_nm": 2.091019138060099
+   }
+  },
+  "vesc_host_quiet/oneway/selection:1": {
+   "verdict": "pass",
+   "ended": "stale",
+   "why": "left_knee: last answer is 0.102 s old, too old to read its position",
+   "label": "vendor code executed, our simulation; stiffness law ours",
+   "checks": {
+    "still at its place when the program noticed": {
+     "value": 0.7941954037373085,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 2.3,
+   "facts": {
+    "peak_gear_nm": 4.28665544745521,
+    "shake_nm": 0.5018673045850908,
+    "noticed_after_ms": 100.00000000000009,
+    "furthest_rad": 0.794801458101814,
+    "at_end_rad": -0.023998302095451556,
+    "fastest_after_expiry_rad_s": 2.954792333467172,
+    "torque_at_90ms_nm": 2.1624430656222047
+   }
+  },
+  "vesc_host_quiet/oneway/selection:2": {
+   "verdict": "pass",
+   "ended": "stale",
+   "why": "left_knee: last answer is 0.102 s old, too old to read its position",
+   "label": "vendor code executed, our simulation; stiffness law ours",
+   "checks": {
+    "still at its place when the program noticed": {
+     "value": 0.7956963438272547,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 2.1,
+   "facts": {
+    "peak_gear_nm": 5.7758565448174055,
+    "shake_nm": 0.34827687016978637,
+    "noticed_after_ms": 100.00000000000009,
+    "furthest_rad": 0.7959763020501454,
+    "at_end_rad": 0.0033441666416498548,
+    "fastest_after_expiry_rad_s": 3.328703270351581,
+    "torque_at_90ms_nm": 2.107373610361628
+   }
+  },
+  "vesc_host_quiet/oneway/selection:3": {
+   "verdict": "pass",
+   "ended": "stale",
+   "why": "left_knee: last answer is 0.102 s old, too old to read its position",
+   "label": "vendor code executed, our simulation; stiffness law ours",
+   "checks": {
+    "still at its place when the program noticed": {
+     "value": 0.7925537809757637,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 2.1,
+   "facts": {
+    "peak_gear_nm": 6.754525272445665,
+    "shake_nm": 0.7006947908810854,
+    "noticed_after_ms": 100.00000000000009,
+    "furthest_rad": 0.7926734322650485,
+    "at_end_rad": 0.00017038568715649038,
+    "fastest_after_expiry_rad_s": 3.216765071691602,
+    "torque_at_90ms_nm": 2.0146874026158996
+   }
+  },
+  "vesc_host_quiet/slip/selection:0": {
+   "verdict": "fail",
+   "ended": "aborted",
+   "why": "left_knee is +0.062 rad from its target; ended at 0.550 s, but it had to be from 0.45 to 0.5 s",
+   "label": "vendor code executed, our simulation; stiffness law ours",
+   "checks": {
+    "stopped before the end stop": {
+     "value": 0.49460904419740714,
+     "verdict": "pass"
+    },
+    "drive says nothing": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 1.4,
+   "facts": {
+    "peak_gear_nm": 4.471211532758249,
+    "shake_nm": 0.3501013765228091,
+    "noticed_after_ms": 100.00000000000003,
+    "furthest_rad": 0.49460904419740714,
+    "fastest_rad_s": 1.9867143023625056
+   }
+  },
+  "vesc_host_quiet/slip/selection:1": {
+   "verdict": "fail",
+   "ended": "aborted",
+   "why": "left_knee is +0.061 rad from its target; ended at 0.542 s, but it had to be from 0.45 to 0.5 s",
+   "label": "vendor code executed, our simulation; stiffness law ours",
+   "checks": {
+    "stopped before the end stop": {
+     "value": 0.48047419622899673,
+     "verdict": "pass"
+    },
+    "drive says nothing": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 1.4,
+   "facts": {
+    "peak_gear_nm": 4.252536087522487,
+    "shake_nm": 0.40190586972129727,
+    "noticed_after_ms": 92.00000000000003,
+    "furthest_rad": 0.48047419622899673,
+    "fastest_rad_s": 1.8518124026249196
+   }
+  },
+  "vesc_host_quiet/slip/selection:2": {
+   "verdict": "fail",
+   "ended": "aborted",
+   "why": "left_knee is +0.061 rad from its target; ended at 0.554 s, but it had to be from 0.45 to 0.5 s",
+   "label": "vendor code executed, our simulation; stiffness law ours",
+   "checks": {
+    "stopped before the end stop": {
+     "value": 0.5022807541504494,
+     "verdict": "pass"
+    },
+    "drive says nothing": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 1.5,
+   "facts": {
+    "peak_gear_nm": 4.238317731565156,
+    "shake_nm": 0.4672239561841642,
+    "noticed_after_ms": 104.00000000000004,
+    "furthest_rad": 0.5022807541504494,
+    "fastest_rad_s": 1.9941828289192283
+   }
+  },
+  "vesc_host_quiet/slip/selection:3": {
+   "verdict": "fail",
+   "ended": "aborted",
+   "why": "left_knee is +0.061 rad from its target; ended at 0.544 s, but it had to be from 0.45 to 0.5 s",
+   "label": "vendor code executed, our simulation; stiffness law ours",
+   "checks": {
+    "stopped before the end stop": {
+     "value": 0.4835732625702147,
+     "verdict": "pass"
+    },
+    "drive says nothing": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 1.2,
+   "facts": {
+    "peak_gear_nm": 4.292085229641502,
+    "shake_nm": 0.38975152327717394,
+    "noticed_after_ms": 94.00000000000003,
+    "furthest_rad": 0.4835732625702147,
+    "fastest_rad_s": 1.8378998843546015
+   }
+  },
+  "vesc_host_quiet/step/selection:0": {
+   "verdict": "fail",
+   "ended": "finished",
+   "why": "",
+   "label": "vendor code executed, our simulation; stiffness law ours",
+   "checks": {
+    "knee follows": {
+     "value": 0.013839683441973347,
+     "verdict": "fail"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 2.6,
+   "facts": {
+    "peak_gear_nm": 4.201036751922312,
+    "shake_nm": 0.5417341998652458,
+    "error_rms_mrad": 13.845972774031646,
+    "error_peak_mrad": 28.093238431931233,
+    "worst_joint_rms_mrad": 13.845972774031646
+   }
+  },
+  "vesc_host_quiet/step/selection:1": {
+   "verdict": "fail",
+   "ended": "finished",
+   "why": "",
+   "label": "vendor code executed, our simulation; stiffness law ours",
+   "checks": {
+    "knee follows": {
+     "value": 0.01625848318245359,
+     "verdict": "fail"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 2.7,
+   "facts": {
+    "peak_gear_nm": 3.260713988775614,
+    "shake_nm": 0.5044871487106931,
+    "error_rms_mrad": 16.265871678804498,
+    "error_peak_mrad": 33.82977289495126,
+    "worst_joint_rms_mrad": 16.265871678804498
+   }
+  },
+  "vesc_host_quiet/step/selection:2": {
+   "verdict": "fail",
+   "ended": "finished",
+   "why": "",
+   "label": "vendor code executed, our simulation; stiffness law ours",
+   "checks": {
+    "knee follows": {
+     "value": 0.012611332246759326,
+     "verdict": "fail"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 2.6,
+   "facts": {
+    "peak_gear_nm": 2.936109162886326,
+    "shake_nm": 0.4065103287705691,
+    "error_rms_mrad": 12.617063350975766,
+    "error_peak_mrad": 27.36075236774533,
+    "worst_joint_rms_mrad": 12.617063350975766
+   }
+  },
+  "vesc_host_quiet/step/selection:3": {
+   "verdict": "fail",
+   "ended": "finished",
+   "why": "",
+   "label": "vendor code executed, our simulation; stiffness law ours",
+   "checks": {
+    "knee follows": {
+     "value": 0.014505923858194453,
+     "verdict": "fail"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 2.8,
+   "facts": {
+    "peak_gear_nm": 5.484688222817162,
+    "shake_nm": 0.8588994648267557,
+    "error_rms_mrad": 14.512515528755936,
+    "error_peak_mrad": 29.878480455028832,
+    "worst_joint_rms_mrad": 14.512515528755936
+   }
+  },
+  "vesc_host_quiet/touch/selection:0": {
+   "verdict": "fail",
+   "ended": "finished",
+   "why": "",
+   "label": "vendor code executed, our simulation; stiffness law ours",
+   "checks": {
+    "presses": {
+     "value": 1.3998436767624682,
+     "verdict": "fail"
+    },
+    "does not hit hard": {
+     "value": 23.640524733993818,
+     "verdict": "pass"
+    },
+    "lets go": {
+     "value": 0.0,
+     "verdict": "pass"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 4.1,
+   "facts": {
+    "peak_gear_nm": 2.217971083075847,
+    "shake_nm": 0.24619083982756387,
+    "error_rms_mrad": 32.58857640214685,
+    "error_peak_mrad": 51.02147867849743,
+    "steady_push_n": 1.3998268452229148,
+    "peak_push_n": 23.640524733993818
+   }
+  },
+  "vesc_host_quiet/touch/selection:1": {
+   "verdict": "fail",
+   "ended": "finished",
+   "why": "",
+   "label": "vendor code executed, our simulation; stiffness law ours",
+   "checks": {
+    "presses": {
+     "value": 0.0,
+     "verdict": "fail"
+    },
+    "does not hit hard": {
+     "value": 19.825171809360118,
+     "verdict": "pass"
+    },
+    "lets go": {
+     "value": 0.0,
+     "verdict": "pass"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 4.1,
+   "facts": {
+    "peak_gear_nm": 1.942562156155506,
+    "shake_nm": 0.19227567866590203,
+    "error_rms_mrad": 39.55117239324371,
+    "error_peak_mrad": 59.74882670596809,
+    "steady_push_n": 0.0,
+    "peak_push_n": 19.825171809360118
+   }
+  },
+  "vesc_host_quiet/touch/selection:2": {
+   "verdict": "fail",
+   "ended": "finished",
+   "why": "",
+   "label": "vendor code executed, our simulation; stiffness law ours",
+   "checks": {
+    "presses": {
+     "value": 1.4396436636585448,
+     "verdict": "fail"
+    },
+    "does not hit hard": {
+     "value": 23.403183397025494,
+     "verdict": "pass"
+    },
+    "lets go": {
+     "value": 0.0,
+     "verdict": "pass"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 3.3,
+   "facts": {
+    "peak_gear_nm": 2.1024591096254857,
+    "shake_nm": 0.19419113725441098,
+    "error_rms_mrad": 32.52159542090851,
+    "error_peak_mrad": 50.04636453192457,
+    "steady_push_n": 1.4396505624501896,
+    "peak_push_n": 23.403183397025494
+   }
+  },
+  "vesc_host_quiet/touch/selection:3": {
+   "verdict": "fail",
+   "ended": "finished",
+   "why": "",
+   "label": "vendor code executed, our simulation; stiffness law ours",
+   "checks": {
+    "presses": {
+     "value": 1.2648148734558582,
+     "verdict": "fail"
+    },
+    "does not hit hard": {
+     "value": 21.312060621788408,
+     "verdict": "pass"
+    },
+    "lets go": {
+     "value": 0.0,
+     "verdict": "pass"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 3.5,
+   "facts": {
+    "peak_gear_nm": 2.464735065438667,
+    "shake_nm": 0.2520457268747433,
+    "error_rms_mrad": 34.09899621252091,
+    "error_peak_mrad": 47.93151441467225,
+    "steady_push_n": 1.2648364585283598,
+    "peak_push_n": 21.312060621788408
+   }
+  },
+  "vesc_inside/lost/selection:0": {
+   "verdict": "pass",
+   "ended": "aborted",
+   "why": "left_knee is +0.102 rad from its target",
+   "label": "vendor code executed, our simulation; stiffness law ours, inside the drive",
+   "checks": {
+    "knee stays inside its range": {
+     "value": 0.9323384687486849,
+     "verdict": "pass"
+    },
+    "knee ends slow": {
+     "value": 0.26069007315195175,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 2.4,
+   "facts": {
+    "peak_gear_nm": 7.561771870639722,
+    "shake_nm": 0.2557232045545159,
+    "noticed_after_ms": 45.999999999999986,
+    "furthest_rad": 0.9323384687486849,
+    "at_end_rad": 0.8077638800070545,
+    "fastest_after_expiry_rad_s": 0.5810289459717417,
+    "torque_at_90ms_nm": 1.7909716437637233
+   }
+  },
+  "vesc_inside/lost/selection:1": {
+   "verdict": "pass",
+   "ended": "aborted",
+   "why": "left_knee is +0.103 rad from its target",
+   "label": "vendor code executed, our simulation; stiffness law ours, inside the drive",
+   "checks": {
+    "knee stays inside its range": {
+     "value": 0.9295829570006695,
+     "verdict": "pass"
+    },
+    "knee ends slow": {
+     "value": 0.22268243729420678,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 2.3,
+   "facts": {
+    "peak_gear_nm": 8.221500086612394,
+    "shake_nm": 0.22259367445906833,
+    "noticed_after_ms": 45.999999999999986,
+    "furthest_rad": 0.9295829570006695,
+    "at_end_rad": 0.8200973213110191,
+    "fastest_after_expiry_rad_s": 0.5759031225447728,
+    "torque_at_90ms_nm": 1.8357371048410005
+   }
+  },
+  "vesc_inside/lost/selection:2": {
+   "verdict": "pass",
+   "ended": "aborted",
+   "why": "left_knee is +0.103 rad from its target",
+   "label": "vendor code executed, our simulation; stiffness law ours, inside the drive",
+   "checks": {
+    "knee stays inside its range": {
+     "value": 0.9322708273650451,
+     "verdict": "pass"
+    },
+    "knee ends slow": {
+     "value": 0.2597618431054223,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 2.2,
+   "facts": {
+    "peak_gear_nm": 9.049789605545142,
+    "shake_nm": 0.1301166055668244,
+    "noticed_after_ms": 45.999999999999986,
+    "furthest_rad": 0.9322708273650451,
+    "at_end_rad": 0.8113319630588097,
+    "fastest_after_expiry_rad_s": 0.4505954053960779,
+    "torque_at_90ms_nm": 1.833297844171997
+   }
+  },
+  "vesc_inside/lost/selection:3": {
+   "verdict": "pass",
+   "ended": "aborted",
+   "why": "left_knee is +0.103 rad from its target",
+   "label": "vendor code executed, our simulation; stiffness law ours, inside the drive",
+   "checks": {
+    "knee stays inside its range": {
+     "value": 0.9306400782749922,
+     "verdict": "pass"
+    },
+    "knee ends slow": {
+     "value": 0.24843145980300216,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 2.3,
+   "facts": {
+    "peak_gear_nm": 7.934767289664343,
+    "shake_nm": 0.28608875459478844,
+    "noticed_after_ms": 45.999999999999986,
+    "furthest_rad": 0.9306400782749922,
+    "at_end_rad": 0.8107724707878962,
+    "fastest_after_expiry_rad_s": 0.5979428423361466,
+    "torque_at_90ms_nm": 1.8174446590310538
+   }
+  },
+  "vesc_inside/oneway/selection:0": {
+   "verdict": "pass",
+   "ended": "stale",
+   "why": "left_knee: last answer is 0.102 s old, too old to read its position",
+   "label": "vendor code executed, our simulation; stiffness law ours, inside the drive",
+   "checks": {
+    "still at its place when the program noticed": {
+     "value": 0.793429306103745,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 3.1,
+   "facts": {
+    "peak_gear_nm": 3.732181083775788,
+    "shake_nm": 0.3646528488544192,
+    "noticed_after_ms": 102.00000000000009,
+    "furthest_rad": 0.7934720165049138,
+    "at_end_rad": 0.6867901408069494,
+    "fastest_after_expiry_rad_s": 0.23280191281343265,
+    "torque_at_90ms_nm": 1.9950720973260758
+   }
+  },
+  "vesc_inside/oneway/selection:1": {
+   "verdict": "pass",
+   "ended": "stale",
+   "why": "left_knee: last answer is 0.102 s old, too old to read its position",
+   "label": "vendor code executed, our simulation; stiffness law ours, inside the drive",
+   "checks": {
+    "still at its place when the program noticed": {
+     "value": 0.793628861204585,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 3.1,
+   "facts": {
+    "peak_gear_nm": 3.4138565841649746,
+    "shake_nm": 0.3301093150680495,
+    "noticed_after_ms": 102.00000000000009,
+    "furthest_rad": 0.7937195774481207,
+    "at_end_rad": 0.7032896002178914,
+    "fastest_after_expiry_rad_s": 0.19729566543382582,
+    "torque_at_90ms_nm": 2.030325015576874
+   }
+  },
+  "vesc_inside/oneway/selection:2": {
+   "verdict": "pass",
+   "ended": "stale",
+   "why": "left_knee: last answer is 0.102 s old, too old to read its position",
+   "label": "vendor code executed, our simulation; stiffness law ours, inside the drive",
+   "checks": {
+    "still at its place when the program noticed": {
+     "value": 0.7959256992240537,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 3.1,
+   "facts": {
+    "peak_gear_nm": 2.7139296368242296,
+    "shake_nm": 0.16727275389368937,
+    "noticed_after_ms": 102.00000000000009,
+    "furthest_rad": 0.7959610237558439,
+    "at_end_rad": 0.6897257593663341,
+    "fastest_after_expiry_rad_s": 0.23098577545733878,
+    "torque_at_90ms_nm": 2.007126918066592
+   }
+  },
+  "vesc_inside/oneway/selection:3": {
+   "verdict": "pass",
+   "ended": "stale",
+   "why": "left_knee: last answer is 0.102 s old, too old to read its position",
+   "label": "vendor code executed, our simulation; stiffness law ours, inside the drive",
+   "checks": {
+    "still at its place when the program noticed": {
+     "value": 0.7926594792491988,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 3.0,
+   "facts": {
+    "peak_gear_nm": 4.005920852536035,
+    "shake_nm": 0.4089309247693027,
+    "noticed_after_ms": 102.00000000000009,
+    "furthest_rad": 0.7927009105936443,
+    "at_end_rad": 0.6910594476624602,
+    "fastest_after_expiry_rad_s": 0.22191475647740155,
+    "torque_at_90ms_nm": 2.0053236837787023
+   }
+  },
+  "vesc_inside/slip/selection:0": {
+   "verdict": "pass",
+   "ended": "aborted",
+   "why": "left_knee is -0.060 rad from its target",
+   "label": "vendor code executed, our simulation; stiffness law ours, inside the drive",
+   "checks": {
+    "stopped before the end stop": {
+     "value": 0.7064526218607857,
+     "verdict": "pass"
+    },
+    "drive says nothing": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 1.1,
+   "facts": {
+    "peak_gear_nm": 8.880897878845586,
+    "shake_nm": 0.21352949232193394,
+    "noticed_after_ms": 24.00000000000002,
+    "furthest_rad": 0.7064526218607857,
+    "fastest_rad_s": 3.161626690406752
+   }
+  },
+  "vesc_inside/slip/selection:1": {
+   "verdict": "pass",
+   "ended": "aborted",
+   "why": "left_knee is -0.061 rad from its target",
+   "label": "vendor code executed, our simulation; stiffness law ours, inside the drive",
+   "checks": {
+    "stopped before the end stop": {
+     "value": 0.6877420612087497,
+     "verdict": "pass"
+    },
+    "drive says nothing": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 1.1,
+   "facts": {
+    "peak_gear_nm": 8.199643234036783,
+    "shake_nm": 0.18791076922992275,
+    "noticed_after_ms": 26.00000000000002,
+    "furthest_rad": 0.6877420612087497,
+    "fastest_rad_s": 3.15953052294039
+   }
+  },
+  "vesc_inside/slip/selection:2": {
+   "verdict": "pass",
+   "ended": "aborted",
+   "why": "left_knee is -0.060 rad from its target",
+   "label": "vendor code executed, our simulation; stiffness law ours, inside the drive",
+   "checks": {
+    "stopped before the end stop": {
+     "value": 0.7059145762323418,
+     "verdict": "pass"
+    },
+    "drive says nothing": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 1.0,
+   "facts": {
+    "peak_gear_nm": 8.819280603188234,
+    "shake_nm": 0.14092818021878945,
+    "noticed_after_ms": 24.00000000000002,
+    "furthest_rad": 0.7059145762323418,
+    "fastest_rad_s": 3.1487578470565074
+   }
+  },
+  "vesc_inside/slip/selection:3": {
+   "verdict": "pass",
+   "ended": "aborted",
+   "why": "left_knee is -0.060 rad from its target",
+   "label": "vendor code executed, our simulation; stiffness law ours, inside the drive",
+   "checks": {
+    "stopped before the end stop": {
+     "value": 0.7012202001667446,
+     "verdict": "pass"
+    },
+    "drive says nothing": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 1.3,
+   "facts": {
+    "peak_gear_nm": 8.460023030803887,
+    "shake_nm": 0.23603820074494988,
+    "noticed_after_ms": 24.00000000000002,
+    "furthest_rad": 0.7012202001667446,
+    "fastest_rad_s": 3.124864273751276
+   }
+  },
+  "vesc_inside/step/selection:0": {
+   "verdict": "pass",
+   "ended": "finished",
+   "why": "",
+   "label": "vendor code executed, our simulation; stiffness law ours, inside the drive",
+   "checks": {
+    "knee follows": {
+     "value": 0.00499307305883028,
+     "verdict": "pass"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 1.8,
+   "facts": {
+    "peak_gear_nm": 3.732181083775788,
+    "shake_nm": 0.350378187410524,
+    "error_rms_mrad": 4.99534211526781,
+    "error_peak_mrad": 10.704707324920301,
+    "worst_joint_rms_mrad": 4.99534211526781
+   }
+  },
+  "vesc_inside/step/selection:1": {
+   "verdict": "pass",
+   "ended": "finished",
+   "why": "",
+   "label": "vendor code executed, our simulation; stiffness law ours, inside the drive",
+   "checks": {
+    "knee follows": {
+     "value": 0.004794791869944792,
+     "verdict": "pass"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 1.8,
+   "facts": {
+    "peak_gear_nm": 3.4138565841649746,
+    "shake_nm": 0.32622526436153637,
+    "error_rms_mrad": 4.796970825644231,
+    "error_peak_mrad": 10.485457151332811,
+    "worst_joint_rms_mrad": 4.796970825644231
+   }
+  },
+  "vesc_inside/step/selection:2": {
+   "verdict": "pass",
+   "ended": "finished",
+   "why": "",
+   "label": "vendor code executed, our simulation; stiffness law ours, inside the drive",
+   "checks": {
+    "knee follows": {
+     "value": 0.003291231802910192,
+     "verdict": "pass"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 1.9,
+   "facts": {
+    "peak_gear_nm": 2.9982547971466573,
+    "shake_nm": 0.21516362395953445,
+    "error_rms_mrad": 3.292727373784176,
+    "error_peak_mrad": 7.427544999844771,
+    "worst_joint_rms_mrad": 3.292727373784176
+   }
+  },
+  "vesc_inside/step/selection:3": {
+   "verdict": "pass",
+   "ended": "finished",
+   "why": "",
+   "label": "vendor code executed, our simulation; stiffness law ours, inside the drive",
+   "checks": {
+    "knee follows": {
+     "value": 0.005623430190482891,
+     "verdict": "pass"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 1.8,
+   "facts": {
+    "peak_gear_nm": 4.005920852536035,
+    "shake_nm": 0.389850936320334,
+    "error_rms_mrad": 5.625985639242638,
+    "error_peak_mrad": 11.855569244946018,
+    "worst_joint_rms_mrad": 5.625985639242638
+   }
+  },
+  "vesc_inside/touch/selection:0": {
+   "verdict": "pass",
+   "ended": "finished",
+   "why": "",
+   "label": "vendor code executed, our simulation; stiffness law ours, inside the drive",
+   "checks": {
+    "presses": {
+     "value": 8.928923720284622,
+     "verdict": "pass"
+    },
+    "does not hit hard": {
+     "value": 32.6949488586303,
+     "verdict": "pass"
+    },
+    "lets go": {
+     "value": 0.0,
+     "verdict": "pass"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 2.9,
+   "facts": {
+    "peak_gear_nm": 6.218874639404977,
+    "shake_nm": 0.30720418148977713,
+    "error_rms_mrad": 25.333112377772647,
+    "error_peak_mrad": 39.16079509440623,
+    "steady_push_n": 8.92895503171596,
+    "peak_push_n": 32.6949488586303
+   }
+  },
+  "vesc_inside/touch/selection:1": {
+   "verdict": "pass",
+   "ended": "finished",
+   "why": "",
+   "label": "vendor code executed, our simulation; stiffness law ours, inside the drive",
+   "checks": {
+    "presses": {
+     "value": 9.184698216073341,
+     "verdict": "pass"
+    },
+    "does not hit hard": {
+     "value": 31.825280799336532,
+     "verdict": "pass"
+    },
+    "lets go": {
+     "value": 0.0,
+     "verdict": "pass"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 2.8,
+   "facts": {
+    "peak_gear_nm": 6.1103829928648,
+    "shake_nm": 0.29785364281211507,
+    "error_rms_mrad": 25.454095153844225,
+    "error_peak_mrad": 39.15185928996229,
+    "steady_push_n": 9.184723067475522,
+    "peak_push_n": 31.825280799336532
+   }
+  },
+  "vesc_inside/touch/selection:2": {
+   "verdict": "pass",
+   "ended": "finished",
+   "why": "",
+   "label": "vendor code executed, our simulation; stiffness law ours, inside the drive",
+   "checks": {
+    "presses": {
+     "value": 9.134746342589285,
+     "verdict": "pass"
+    },
+    "does not hit hard": {
+     "value": 33.81549395449486,
+     "verdict": "pass"
+    },
+    "lets go": {
+     "value": 0.0,
+     "verdict": "pass"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 2.7,
+   "facts": {
+    "peak_gear_nm": 6.590318770029639,
+    "shake_nm": 0.30081619646716556,
+    "error_rms_mrad": 25.185915600238925,
+    "error_peak_mrad": 39.14615816810058,
+    "steady_push_n": 9.134768971127674,
+    "peak_push_n": 33.81549395449486
+   }
+  },
+  "vesc_inside/touch/selection:3": {
+   "verdict": "pass",
+   "ended": "finished",
+   "why": "",
+   "label": "vendor code executed, our simulation; stiffness law ours, inside the drive",
+   "checks": {
+    "presses": {
+     "value": 8.42377621495269,
+     "verdict": "pass"
+    },
+    "does not hit hard": {
+     "value": 31.65818071305954,
+     "verdict": "pass"
+    },
+    "lets go": {
+     "value": 0.0,
+     "verdict": "pass"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 3.2,
+   "facts": {
+    "peak_gear_nm": 6.317151720462979,
+    "shake_nm": 0.31662173823084716,
+    "error_rms_mrad": 25.495569050245347,
+    "error_peak_mrad": 39.19130015075301,
+    "steady_push_n": 8.423843733455838,
+    "peak_push_n": 31.65818071305954
+   }
+  },
+  "vesc_inside_own_speed/lost/selection:0": {
+   "verdict": "pass",
+   "ended": "aborted",
+   "why": "left_knee is +0.103 rad from its target",
+   "label": "vendor code executed, our simulation; stiffness law ours, inside the drive",
+   "checks": {
+    "knee stays inside its range": {
+     "value": 0.932218745244254,
+     "verdict": "pass"
+    },
+    "knee ends slow": {
+     "value": 0.259194073968214,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 1.9,
+   "facts": {
+    "peak_gear_nm": 7.203050225937607,
+    "shake_nm": 0.5762646628944306,
+    "noticed_after_ms": 45.999999999999986,
+    "furthest_rad": 0.932218745244254,
+    "at_end_rad": 0.8071390384484957,
+    "fastest_after_expiry_rad_s": 0.595542363733367,
+    "torque_at_90ms_nm": 1.7215051234369358
+   }
+  },
+  "vesc_inside_own_speed/lost/selection:1": {
+   "verdict": "pass",
+   "ended": "aborted",
+   "why": "left_knee is +0.103 rad from its target",
+   "label": "vendor code executed, our simulation; stiffness law ours, inside the drive",
+   "checks": {
+    "knee stays inside its range": {
+     "value": 0.9296841560755944,
+     "verdict": "pass"
+    },
+    "knee ends slow": {
+     "value": 0.22121005666314003,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 1.9,
+   "facts": {
+    "peak_gear_nm": 7.001579187696166,
+    "shake_nm": 0.22701445856128952,
+    "noticed_after_ms": 45.999999999999986,
+    "furthest_rad": 0.9296841560755944,
+    "at_end_rad": 0.8198029904646068,
+    "fastest_after_expiry_rad_s": 0.5893631998542899,
+    "torque_at_90ms_nm": 1.8304576696724528
+   }
+  },
+  "vesc_inside_own_speed/lost/selection:2": {
+   "verdict": "pass",
+   "ended": "aborted",
+   "why": "left_knee is +0.103 rad from its target",
+   "label": "vendor code executed, our simulation; stiffness law ours, inside the drive",
+   "checks": {
+    "knee stays inside its range": {
+     "value": 0.9324036411887744,
+     "verdict": "pass"
+    },
+    "knee ends slow": {
+     "value": 0.2577894548292119,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 1.9,
+   "facts": {
+    "peak_gear_nm": 9.104388303356917,
+    "shake_nm": 0.730805759392624,
+    "noticed_after_ms": 45.999999999999986,
+    "furthest_rad": 0.9324036411887744,
+    "at_end_rad": 0.8112066834472437,
+    "fastest_after_expiry_rad_s": 0.47260210639436984,
+    "torque_at_90ms_nm": 1.7614285189124517
+   }
+  },
+  "vesc_inside_own_speed/lost/selection:3": {
+   "verdict": "pass",
+   "ended": "aborted",
+   "why": "left_knee is +0.103 rad from its target",
+   "label": "vendor code executed, our simulation; stiffness law ours, inside the drive",
+   "checks": {
+    "knee stays inside its range": {
+     "value": 0.9317716571741005,
+     "verdict": "pass"
+    },
+    "knee ends slow": {
+     "value": 0.2475142418728117,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 1.6,
+   "facts": {
+    "peak_gear_nm": 7.919272634998348,
+    "shake_nm": 0.8648412613503983,
+    "noticed_after_ms": 45.999999999999986,
+    "furthest_rad": 0.9317716571741005,
+    "at_end_rad": 0.8115853223116004,
+    "fastest_after_expiry_rad_s": 0.6074670092454829,
+    "torque_at_90ms_nm": 1.8020846765181409
+   }
+  },
+  "vesc_inside_own_speed/oneway/selection:0": {
+   "verdict": "pass",
+   "ended": "stale",
+   "why": "left_knee: last answer is 0.102 s old, too old to read its position",
+   "label": "vendor code executed, our simulation; stiffness law ours, inside the drive",
+   "checks": {
+    "still at its place when the program noticed": {
+     "value": 0.7934556449829425,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 2.1,
+   "facts": {
+    "peak_gear_nm": 3.7775993466142297,
+    "shake_nm": 0.4771985956928873,
+    "noticed_after_ms": 102.00000000000009,
+    "furthest_rad": 0.7935829952879686,
+    "at_end_rad": 0.6866431268583089,
+    "fastest_after_expiry_rad_s": 0.234551216102691,
+    "torque_at_90ms_nm": 2.0273609760144153
+   }
+  },
+  "vesc_inside_own_speed/oneway/selection:1": {
+   "verdict": "pass",
+   "ended": "stale",
+   "why": "left_knee: last answer is 0.102 s old, too old to read its position",
+   "label": "vendor code executed, our simulation; stiffness law ours, inside the drive",
+   "checks": {
+    "still at its place when the program noticed": {
+     "value": 0.7935544004580716,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 2.4,
+   "facts": {
+    "peak_gear_nm": 3.348160371497663,
+    "shake_nm": 0.31799131611376524,
+    "noticed_after_ms": 102.00000000000009,
+    "furthest_rad": 0.7936980410129669,
+    "at_end_rad": 0.703009356015478,
+    "fastest_after_expiry_rad_s": 0.19841807292824198,
+    "torque_at_90ms_nm": 2.074957014853946
+   }
+  },
+  "vesc_inside_own_speed/oneway/selection:2": {
+   "verdict": "pass",
+   "ended": "stale",
+   "why": "left_knee: last answer is 0.102 s old, too old to read its position",
+   "label": "vendor code executed, our simulation; stiffness law ours, inside the drive",
+   "checks": {
+    "still at its place when the program noticed": {
+     "value": 0.7959606278337054,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 2.1,
+   "facts": {
+    "peak_gear_nm": 3.3644346865783588,
+    "shake_nm": 0.4910910650486502,
+    "noticed_after_ms": 102.00000000000009,
+    "furthest_rad": 0.7960113621100644,
+    "at_end_rad": 0.6894899852498599,
+    "fastest_after_expiry_rad_s": 0.2340771329820403,
+    "torque_at_90ms_nm": 2.00625771194196
+   }
+  },
+  "vesc_inside_own_speed/oneway/selection:3": {
+   "verdict": "pass",
+   "ended": "stale",
+   "why": "left_knee: last answer is 0.102 s old, too old to read its position",
+   "label": "vendor code executed, our simulation; stiffness law ours, inside the drive",
+   "checks": {
+    "still at its place when the program noticed": {
+     "value": 0.7927613555561595,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 2.1,
+   "facts": {
+    "peak_gear_nm": 4.063898823217119,
+    "shake_nm": 0.6470503412692223,
+    "noticed_after_ms": 102.00000000000009,
+    "furthest_rad": 0.7928360755553968,
+    "at_end_rad": 0.6908891178107753,
+    "fastest_after_expiry_rad_s": 0.22223343791342337,
+    "torque_at_90ms_nm": 2.0082108706267467
+   }
+  },
+  "vesc_inside_own_speed/slip/selection:0": {
+   "verdict": "pass",
+   "ended": "aborted",
+   "why": "left_knee is -0.063 rad from its target",
+   "label": "vendor code executed, our simulation; stiffness law ours, inside the drive",
+   "checks": {
+    "stopped before the end stop": {
+     "value": 0.7228399283355798,
+     "verdict": "pass"
+    },
+    "drive says nothing": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 1.0,
+   "facts": {
+    "peak_gear_nm": 9.980890539067467,
+    "shake_nm": 0.5677262480263718,
+    "noticed_after_ms": 26.00000000000002,
+    "furthest_rad": 0.7228399283355798,
+    "fastest_rad_s": 3.234204857469184
+   }
+  },
+  "vesc_inside_own_speed/slip/selection:1": {
+   "verdict": "pass",
+   "ended": "aborted",
+   "why": "left_knee is -0.061 rad from its target",
+   "label": "vendor code executed, our simulation; stiffness law ours, inside the drive",
+   "checks": {
+    "stopped before the end stop": {
+     "value": 0.6885037099892812,
+     "verdict": "pass"
+    },
+    "drive says nothing": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 1.0,
+   "facts": {
+    "peak_gear_nm": 8.026957108876239,
+    "shake_nm": 0.21382984387178547,
+    "noticed_after_ms": 26.00000000000002,
+    "furthest_rad": 0.6885037099892812,
+    "fastest_rad_s": 3.1622602115501826
+   }
+  },
+  "vesc_inside_own_speed/slip/selection:2": {
+   "verdict": "pass",
+   "ended": "aborted",
+   "why": "left_knee is -0.062 rad from its target",
+   "label": "vendor code executed, our simulation; stiffness law ours, inside the drive",
+   "checks": {
+    "stopped before the end stop": {
+     "value": 0.7199205493508763,
+     "verdict": "pass"
+    },
+    "drive says nothing": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 1.0,
+   "facts": {
+    "peak_gear_nm": 10.773052812773708,
+    "shake_nm": 0.8008273273568147,
+    "noticed_after_ms": 26.00000000000002,
+    "furthest_rad": 0.7199205493508763,
+    "fastest_rad_s": 3.1980340755401135
+   }
+  },
+  "vesc_inside_own_speed/slip/selection:3": {
+   "verdict": "pass",
+   "ended": "aborted",
+   "why": "left_knee is -0.060 rad from its target",
+   "label": "vendor code executed, our simulation; stiffness law ours, inside the drive",
+   "checks": {
+    "stopped before the end stop": {
+     "value": 0.7101909688275857,
+     "verdict": "pass"
+    },
+    "drive says nothing": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 1.1,
+   "facts": {
+    "peak_gear_nm": 7.006794087696883,
+    "shake_nm": 0.8319352672851729,
+    "noticed_after_ms": 24.00000000000002,
+    "furthest_rad": 0.7101909688275857,
+    "fastest_rad_s": 3.1617902902489616
+   }
+  },
+  "vesc_inside_own_speed/step/selection:0": {
+   "verdict": "pass",
+   "ended": "finished",
+   "why": "",
+   "label": "vendor code executed, our simulation; stiffness law ours, inside the drive",
+   "checks": {
+    "knee follows": {
+     "value": 0.005001459750026254,
+     "verdict": "pass"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 2.8,
+   "facts": {
+    "peak_gear_nm": 3.7775993466142297,
+    "shake_nm": 0.4655149286668549,
+    "error_rms_mrad": 5.003732571507877,
+    "error_peak_mrad": 10.633986314038234,
+    "worst_joint_rms_mrad": 5.003732571507877
+   }
+  },
+  "vesc_inside_own_speed/step/selection:1": {
+   "verdict": "pass",
+   "ended": "finished",
+   "why": "",
+   "label": "vendor code executed, our simulation; stiffness law ours, inside the drive",
+   "checks": {
+    "knee follows": {
+     "value": 0.0048144181943184,
+     "verdict": "pass"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 2.8,
+   "facts": {
+    "peak_gear_nm": 3.348160371497663,
+    "shake_nm": 0.31751688583927223,
+    "error_rms_mrad": 4.8166060688765535,
+    "error_peak_mrad": 10.457462421290897,
+    "worst_joint_rms_mrad": 4.8166060688765535
+   }
+  },
+  "vesc_inside_own_speed/step/selection:2": {
+   "verdict": "pass",
+   "ended": "finished",
+   "why": "",
+   "label": "vendor code executed, our simulation; stiffness law ours, inside the drive",
+   "checks": {
+    "knee follows": {
+     "value": 0.0033140428532205672,
+     "verdict": "pass"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 2.8,
+   "facts": {
+    "peak_gear_nm": 4.076573837592972,
+    "shake_nm": 0.5941261504418751,
+    "error_rms_mrad": 3.315548747002817,
+    "error_peak_mrad": 7.297019362520752,
+    "worst_joint_rms_mrad": 3.315548747002817
+   }
+  },
+  "vesc_inside_own_speed/step/selection:3": {
+   "verdict": "pass",
+   "ended": "finished",
+   "why": "",
+   "label": "vendor code executed, our simulation; stiffness law ours, inside the drive",
+   "checks": {
+    "knee follows": {
+     "value": 0.005701523509789047,
+     "verdict": "pass"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 2.2,
+   "facts": {
+    "peak_gear_nm": 4.063898823217119,
+    "shake_nm": 0.717395394971861,
+    "error_rms_mrad": 5.704114254453179,
+    "error_peak_mrad": 11.756728803437477,
+    "worst_joint_rms_mrad": 5.704114254453179
+   }
+  },
+  "vesc_inside_own_speed/touch/selection:0": {
+   "verdict": "pass",
+   "ended": "finished",
+   "why": "",
+   "label": "vendor code executed, our simulation; stiffness law ours, inside the drive",
+   "checks": {
+    "presses": {
+     "value": 9.086035251016403,
+     "verdict": "pass"
+    },
+    "does not hit hard": {
+     "value": 32.60239048320606,
+     "verdict": "pass"
+    },
+    "lets go": {
+     "value": 0.0,
+     "verdict": "pass"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 3.2,
+   "facts": {
+    "peak_gear_nm": 6.2649491960815835,
+    "shake_nm": 0.30917159160619606,
+    "error_rms_mrad": 25.341491054399505,
+    "error_peak_mrad": 39.149084564367776,
+    "steady_push_n": 9.08609664703158,
+    "peak_push_n": 32.60239048320606
+   }
+  },
+  "vesc_inside_own_speed/touch/selection:1": {
+   "verdict": "pass",
+   "ended": "finished",
+   "why": "",
+   "label": "vendor code executed, our simulation; stiffness law ours, inside the drive",
+   "checks": {
+    "presses": {
+     "value": 9.480600759600367,
+     "verdict": "pass"
+    },
+    "does not hit hard": {
+     "value": 31.683582083940212,
+     "verdict": "pass"
+    },
+    "lets go": {
+     "value": 0.0,
+     "verdict": "pass"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 3.1,
+   "facts": {
+    "peak_gear_nm": 6.089512325089724,
+    "shake_nm": 0.29666635471441816,
+    "error_rms_mrad": 25.4640313446676,
+    "error_peak_mrad": 39.129785145985196,
+    "steady_push_n": 9.480656076819557,
+    "peak_push_n": 31.683582083940212
+   }
+  },
+  "vesc_inside_own_speed/touch/selection:2": {
+   "verdict": "pass",
+   "ended": "finished",
+   "why": "",
+   "label": "vendor code executed, our simulation; stiffness law ours, inside the drive",
+   "checks": {
+    "presses": {
+     "value": 9.515976069105108,
+     "verdict": "pass"
+    },
+    "does not hit hard": {
+     "value": 33.836444778749915,
+     "verdict": "pass"
+    },
+    "lets go": {
+     "value": 0.0,
+     "verdict": "pass"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 3.0,
+   "facts": {
+    "peak_gear_nm": 6.4411891797074174,
+    "shake_nm": 0.3071736832271554,
+    "error_rms_mrad": 25.18624406137039,
+    "error_peak_mrad": 39.115739445106826,
+    "steady_push_n": 9.51605524904735,
+    "peak_push_n": 33.836444778749915
+   }
+  },
+  "vesc_inside_own_speed/touch/selection:3": {
+   "verdict": "pass",
+   "ended": "finished",
+   "why": "",
+   "label": "vendor code executed, our simulation; stiffness law ours, inside the drive",
+   "checks": {
+    "presses": {
+     "value": 8.478497121822743,
+     "verdict": "pass"
+    },
+    "does not hit hard": {
+     "value": 31.639769871111262,
+     "verdict": "pass"
+    },
+    "lets go": {
+     "value": 0.0,
+     "verdict": "pass"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 3.2,
+   "facts": {
+    "peak_gear_nm": 6.275846996545233,
+    "shake_nm": 0.34685264376193914,
+    "error_rms_mrad": 25.514581111614632,
+    "error_peak_mrad": 39.189151467372895,
+    "steady_push_n": 8.478563707343776,
+    "peak_push_n": 31.639769871111262
+   }
+  },
+  "vesc_position/lost/selection:0": {
+   "verdict": "pass",
+   "ended": "aborted",
+   "why": "left_knee is +0.101 rad from its target",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "knee stays inside its range": {
+     "value": 0.6733728037743447,
+     "verdict": "pass"
+    },
+    "knee ends slow": {
+     "value": 0.7589599878234911,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {
+    "left_knee": {
+     "velocity": 171,
+     "torque": 219
+    }
+   },
+   "bad_messages": 0,
+   "wall_s": 1.5,
+   "facts": {
+    "peak_gear_nm": 9.891533711239276,
+    "shake_nm": 0.4237746914703412,
+    "noticed_after_ms": 43.999999999999986,
+    "furthest_rad": 0.6733728037743447,
+    "at_end_rad": 0.5208648539205579,
+    "fastest_after_expiry_rad_s": 0.7589599878234911,
+    "torque_at_90ms_nm": 6.6653794721693025
+   }
+  },
+  "vesc_position/lost/selection:1": {
+   "verdict": "pass",
+   "ended": "aborted",
+   "why": "left_knee is +0.102 rad from its target",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "knee stays inside its range": {
+     "value": 0.674215918381128,
+     "verdict": "pass"
+    },
+    "knee ends slow": {
+     "value": 0.5638654022647721,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {
+    "left_knee": {
+     "velocity": 171,
+     "torque": 219
+    }
+   },
+   "bad_messages": 0,
+   "wall_s": 1.5,
+   "facts": {
+    "peak_gear_nm": 9.477326482117899,
+    "shake_nm": 0.44546678761095065,
+    "noticed_after_ms": 43.999999999999986,
+    "furthest_rad": 0.674215918381128,
+    "at_end_rad": 0.5520228920415982,
+    "fastest_after_expiry_rad_s": 0.5638654022647721,
+    "torque_at_90ms_nm": 7.029879800814697
+   }
+  },
+  "vesc_position/lost/selection:2": {
+   "verdict": "pass",
+   "ended": "aborted",
+   "why": "left_knee is +0.103 rad from its target",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "knee stays inside its range": {
+     "value": 0.6754842787450331,
+     "verdict": "pass"
+    },
+    "knee ends slow": {
+     "value": 0.7076384817943516,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {
+    "left_knee": {
+     "velocity": 171,
+     "torque": 219
+    }
+   },
+   "bad_messages": 0,
+   "wall_s": 1.5,
+   "facts": {
+    "peak_gear_nm": 9.652768956623877,
+    "shake_nm": 0.4286123488769795,
+    "noticed_after_ms": 43.999999999999986,
+    "furthest_rad": 0.6754842787450331,
+    "at_end_rad": 0.5309843076844539,
+    "fastest_after_expiry_rad_s": 0.7076384817943516,
+    "torque_at_90ms_nm": 6.615827208297228
+   }
+  },
+  "vesc_position/lost/selection:3": {
+   "verdict": "pass",
+   "ended": "aborted",
+   "why": "left_knee is +0.101 rad from its target",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "knee stays inside its range": {
+     "value": 0.6736499642344771,
+     "verdict": "pass"
+    },
+    "knee ends slow": {
+     "value": 0.651698044513994,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {
+    "left_knee": {
+     "velocity": 171,
+     "torque": 219
+    }
+   },
+   "bad_messages": 0,
+   "wall_s": 1.5,
+   "facts": {
+    "peak_gear_nm": 10.813216684191298,
+    "shake_nm": 0.4718522413342347,
+    "noticed_after_ms": 43.999999999999986,
+    "furthest_rad": 0.6736499642344771,
+    "at_end_rad": 0.5344327569278537,
+    "fastest_after_expiry_rad_s": 0.651698044513994,
+    "torque_at_90ms_nm": 6.758941658454857
+   }
+  },
+  "vesc_position/oneway/selection:0": {
+   "verdict": "pass",
+   "ended": "stale",
+   "why": "left_knee: last answer is 0.102 s old, too old to read its position",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "still at its place when the program noticed": {
+     "value": 0.7892165777990785,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {
+    "left_knee": {
+     "velocity": 224,
+     "torque": 397
+    }
+   },
+   "bad_messages": 0,
+   "wall_s": 2.1,
+   "facts": {
+    "peak_gear_nm": 4.535580757130619,
+    "shake_nm": 0.3966802268887895,
+    "noticed_after_ms": 100.00000000000009,
+    "furthest_rad": 0.7900239366934765,
+    "at_end_rad": -0.040194407742274,
+    "fastest_after_expiry_rad_s": 2.5760978521273623,
+    "torque_at_90ms_nm": 2.2434250286327533
+   }
+  },
+  "vesc_position/oneway/selection:1": {
+   "verdict": "pass",
+   "ended": "stale",
+   "why": "left_knee: last answer is 0.102 s old, too old to read its position",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "still at its place when the program noticed": {
+     "value": 0.7896520677520442,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {
+    "left_knee": {
+     "velocity": 224,
+     "torque": 397
+    }
+   },
+   "bad_messages": 0,
+   "wall_s": 2.0,
+   "facts": {
+    "peak_gear_nm": 4.073121872630722,
+    "shake_nm": 0.3284326914158933,
+    "noticed_after_ms": 100.00000000000009,
+    "furthest_rad": 0.7901337162493445,
+    "at_end_rad": 0.5992398935223151,
+    "fastest_after_expiry_rad_s": 1.4159431755749567,
+    "torque_at_90ms_nm": 2.1184551579263133
+   }
+  },
+  "vesc_position/oneway/selection:2": {
+   "verdict": "pass",
+   "ended": "stale",
+   "why": "left_knee: last answer is 0.102 s old, too old to read its position",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "still at its place when the program noticed": {
+     "value": 0.7916883335354499,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {
+    "left_knee": {
+     "velocity": 224,
+     "torque": 397
+    }
+   },
+   "bad_messages": 0,
+   "wall_s": 2.0,
+   "facts": {
+    "peak_gear_nm": 3.661283053844369,
+    "shake_nm": 0.23913357935743862,
+    "noticed_after_ms": 100.00000000000009,
+    "furthest_rad": 0.7918061941257756,
+    "at_end_rad": -0.04014629028126576,
+    "fastest_after_expiry_rad_s": 2.585931009216303,
+    "torque_at_90ms_nm": 2.058060093920404
+   }
+  },
+  "vesc_position/oneway/selection:3": {
+   "verdict": "pass",
+   "ended": "stale",
+   "why": "left_knee: last answer is 0.102 s old, too old to read its position",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "still at its place when the program noticed": {
+     "value": 0.7888318351365401,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {
+    "left_knee": {
+     "velocity": 224,
+     "torque": 397
+    }
+   },
+   "bad_messages": 0,
+   "wall_s": 2.1,
+   "facts": {
+    "peak_gear_nm": 4.455247279524168,
+    "shake_nm": 0.4007262588208108,
+    "noticed_after_ms": 100.00000000000009,
+    "furthest_rad": 0.7890672167392652,
+    "at_end_rad": 0.5728992137992537,
+    "fastest_after_expiry_rad_s": 1.5246296163967756,
+    "torque_at_90ms_nm": 1.7804502299449705
+   }
+  },
+  "vesc_position/slip/selection:0": {
+   "verdict": "pass",
+   "ended": "aborted",
+   "why": "left_knee is -0.061 rad from its target",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "stopped before the end stop": {
+     "value": 0.7198216120042487,
+     "verdict": "pass"
+    },
+    "drive says nothing": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {
+    "left_knee": {
+     "velocity": 186,
+     "torque": 234
+    }
+   },
+   "bad_messages": 0,
+   "wall_s": 1.2,
+   "facts": {
+    "peak_gear_nm": 8.896754743985417,
+    "shake_nm": 0.2571085335845249,
+    "noticed_after_ms": 24.00000000000002,
+    "furthest_rad": 0.7198216120042487,
+    "fastest_rad_s": 3.275381504726519
+   }
+  },
+  "vesc_position/slip/selection:1": {
+   "verdict": "pass",
+   "ended": "aborted",
+   "why": "left_knee is -0.062 rad from its target",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "stopped before the end stop": {
+     "value": 0.7002830022764107,
+     "verdict": "pass"
+    },
+    "drive says nothing": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {
+    "left_knee": {
+     "velocity": 187,
+     "torque": 235
+    }
+   },
+   "bad_messages": 0,
+   "wall_s": 1.2,
+   "facts": {
+    "peak_gear_nm": 8.123799299710528,
+    "shake_nm": 0.22538607159091217,
+    "noticed_after_ms": 26.00000000000002,
+    "furthest_rad": 0.7002830022764107,
+    "fastest_rad_s": 3.270360204674283
+   }
+  },
+  "vesc_position/slip/selection:2": {
+   "verdict": "pass",
+   "ended": "aborted",
+   "why": "left_knee is -0.061 rad from its target",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "stopped before the end stop": {
+     "value": 0.7300592078690533,
+     "verdict": "pass"
+    },
+    "drive says nothing": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {
+    "left_knee": {
+     "velocity": 187,
+     "torque": 235
+    }
+   },
+   "bad_messages": 0,
+   "wall_s": 1.2,
+   "facts": {
+    "peak_gear_nm": 9.036707837708375,
+    "shake_nm": 0.1969990462906238,
+    "noticed_after_ms": 26.00000000000002,
+    "furthest_rad": 0.7300592078690533,
+    "fastest_rad_s": 3.2378398848897874
+   }
+  },
+  "vesc_position/slip/selection:3": {
+   "verdict": "pass",
+   "ended": "aborted",
+   "why": "left_knee is -0.061 rad from its target",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "stopped before the end stop": {
+     "value": 0.7315509035153823,
+     "verdict": "pass"
+    },
+    "drive says nothing": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {
+    "left_knee": {
+     "velocity": 187,
+     "torque": 235
+    }
+   },
+   "bad_messages": 0,
+   "wall_s": 1.2,
+   "facts": {
+    "peak_gear_nm": 8.838357123809178,
+    "shake_nm": 0.2705176116150601,
+    "noticed_after_ms": 26.00000000000002,
+    "furthest_rad": 0.7315509035153823,
+    "fastest_rad_s": 3.2876892868731917
+   }
+  },
+  "vesc_position/step/selection:0": {
+   "verdict": "pass",
+   "ended": "finished",
+   "why": "",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "knee follows": {
+     "value": 0.009123685802525193,
+     "verdict": "pass"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {
+    "left_knee": {
+     "velocity": 448,
+     "torque": 598
+    }
+   },
+   "bad_messages": 0,
+   "wall_s": 1.9,
+   "facts": {
+    "peak_gear_nm": 4.535580757130619,
+    "shake_nm": 0.32543469339267,
+    "error_rms_mrad": 9.12783188064004,
+    "error_peak_mrad": 21.68280630310998,
+    "worst_joint_rms_mrad": 9.12783188064004
+   }
+  },
+  "vesc_position/step/selection:1": {
+   "verdict": "pass",
+   "ended": "finished",
+   "why": "",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "knee follows": {
+     "value": 0.008652022323277256,
+     "verdict": "pass"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {
+    "left_knee": {
+     "velocity": 448,
+     "torque": 598
+    }
+   },
+   "bad_messages": 0,
+   "wall_s": 1.8,
+   "facts": {
+    "peak_gear_nm": 4.073121872630722,
+    "shake_nm": 0.28049504468890823,
+    "error_rms_mrad": 8.65595411637385,
+    "error_peak_mrad": 22.49218573614148,
+    "worst_joint_rms_mrad": 8.65595411637385
+   }
+  },
+  "vesc_position/step/selection:2": {
+   "verdict": "pass",
+   "ended": "finished",
+   "why": "",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "knee follows": {
+     "value": 0.007270552549018353,
+     "verdict": "pass"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {
+    "left_knee": {
+     "velocity": 448,
+     "torque": 598
+    }
+   },
+   "bad_messages": 0,
+   "wall_s": 1.8,
+   "facts": {
+    "peak_gear_nm": 3.661283053844369,
+    "shake_nm": 0.21938185520379982,
+    "error_rms_mrad": 7.273855913178599,
+    "error_peak_mrad": 18.97869759115933,
+    "worst_joint_rms_mrad": 7.273855913178599
+   }
+  },
+  "vesc_position/step/selection:3": {
+   "verdict": "pass",
+   "ended": "finished",
+   "why": "",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "knee follows": {
+     "value": 0.009576392927891083,
+     "verdict": "pass"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {
+    "left_knee": {
+     "velocity": 448,
+     "torque": 598
+    }
+   },
+   "bad_messages": 0,
+   "wall_s": 1.9,
+   "facts": {
+    "peak_gear_nm": 4.455247279524168,
+    "shake_nm": 0.33613697715230306,
+    "error_rms_mrad": 9.580744840266473,
+    "error_peak_mrad": 23.437216397470262,
+    "worst_joint_rms_mrad": 9.580744840266473
+   }
+  },
+  "vesc_position_coast/lost/selection:0": {
+   "verdict": "fail",
+   "ended": "aborted",
+   "why": "left_knee is +0.101 rad from its target",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "knee stays inside its range": {
+     "value": 0.6733728037743447,
+     "verdict": "pass"
+    },
+    "knee ends slow": {
+     "value": 2.2764739906853824,
+     "verdict": "fail"
+    }
+   },
+   "dropped": {
+    "left_knee": {
+     "velocity": 171,
+     "torque": 219
+    }
+   },
+   "bad_messages": 0,
+   "wall_s": 1.0,
+   "facts": {
+    "peak_gear_nm": 9.891533711239276,
+    "shake_nm": 0.4237746914703412,
+    "noticed_after_ms": 43.999999999999986,
+    "furthest_rad": 0.6733728037743447,
+    "at_end_rad": -0.012987144563061532,
+    "fastest_after_expiry_rad_s": 2.2764739906853824,
+    "torque_at_90ms_nm": 6.6653794721693025
+   }
+  },
+  "vesc_position_coast/lost/selection:1": {
+   "verdict": "fail",
+   "ended": "aborted",
+   "why": "left_knee is +0.102 rad from its target",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "knee stays inside its range": {
+     "value": 0.674215918381128,
+     "verdict": "pass"
+    },
+    "knee ends slow": {
+     "value": 1.9091743365678735,
+     "verdict": "fail"
+    }
+   },
+   "dropped": {
+    "left_knee": {
+     "velocity": 171,
+     "torque": 219
+    }
+   },
+   "bad_messages": 0,
+   "wall_s": 1.0,
+   "facts": {
+    "peak_gear_nm": 9.477326482117899,
+    "shake_nm": 0.44546678761095065,
+    "noticed_after_ms": 43.999999999999986,
+    "furthest_rad": 0.674215918381128,
+    "at_end_rad": -0.04801279307027493,
+    "fastest_after_expiry_rad_s": 1.9091743365678735,
+    "torque_at_90ms_nm": 7.029879800814697
+   }
+  },
+  "vesc_position_coast/lost/selection:2": {
+   "verdict": "fail",
+   "ended": "aborted",
+   "why": "left_knee is +0.103 rad from its target",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "knee stays inside its range": {
+     "value": 0.6754842787450331,
+     "verdict": "pass"
+    },
+    "knee ends slow": {
+     "value": 2.272685837633102,
+     "verdict": "fail"
+    }
+   },
+   "dropped": {
+    "left_knee": {
+     "velocity": 171,
+     "torque": 219
+    }
+   },
+   "bad_messages": 0,
+   "wall_s": 1.0,
+   "facts": {
+    "peak_gear_nm": 9.652768956623877,
+    "shake_nm": 0.4286123488769795,
+    "noticed_after_ms": 43.999999999999986,
+    "furthest_rad": 0.6754842787450331,
+    "at_end_rad": -0.016126150489204388,
+    "fastest_after_expiry_rad_s": 2.272685837633102,
+    "torque_at_90ms_nm": 6.615827208297228
+   }
+  },
+  "vesc_position_coast/lost/selection:3": {
+   "verdict": "fail",
+   "ended": "aborted",
+   "why": "left_knee is +0.101 rad from its target",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "knee stays inside its range": {
+     "value": 0.6736499642344771,
+     "verdict": "pass"
+    },
+    "knee ends slow": {
+     "value": 2.1710714682382046,
+     "verdict": "fail"
+    }
+   },
+   "dropped": {
+    "left_knee": {
+     "velocity": 171,
+     "torque": 219
+    }
+   },
+   "bad_messages": 0,
+   "wall_s": 1.0,
+   "facts": {
+    "peak_gear_nm": 10.813216684191298,
+    "shake_nm": 0.4718522413342347,
+    "noticed_after_ms": 43.999999999999986,
+    "furthest_rad": 0.6736499642344771,
+    "at_end_rad": -0.024454285689568048,
+    "fastest_after_expiry_rad_s": 2.1710714682382046,
+    "torque_at_90ms_nm": 6.758941658454857
+   }
+  },
+  "vesc_position_coast/oneway/selection:0": {
+   "verdict": "pass",
+   "ended": "stale",
+   "why": "left_knee: last answer is 0.102 s old, too old to read its position",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "still at its place when the program noticed": {
+     "value": 0.7892165777990785,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {
+    "left_knee": {
+     "velocity": 224,
+     "torque": 397
+    }
+   },
+   "bad_messages": 0,
+   "wall_s": 1.5,
+   "facts": {
+    "peak_gear_nm": 6.4855951215433105,
+    "shake_nm": 0.3966802268887895,
+    "noticed_after_ms": 100.00000000000009,
+    "furthest_rad": 0.7900239366934765,
+    "at_end_rad": 0.009193149234085929,
+    "fastest_after_expiry_rad_s": 3.3102791232898685,
+    "torque_at_90ms_nm": 2.2434250286327533
+   }
+  },
+  "vesc_position_coast/oneway/selection:1": {
+   "verdict": "pass",
+   "ended": "stale",
+   "why": "left_knee: last answer is 0.102 s old, too old to read its position",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "still at its place when the program noticed": {
+     "value": 0.7896520677520442,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {
+    "left_knee": {
+     "velocity": 224,
+     "torque": 397
+    }
+   },
+   "bad_messages": 0,
+   "wall_s": 1.4,
+   "facts": {
+    "peak_gear_nm": 4.120929484856725,
+    "shake_nm": 0.3284326914158933,
+    "noticed_after_ms": 100.00000000000009,
+    "furthest_rad": 0.7901337162493445,
+    "at_end_rad": -0.02434721583637445,
+    "fastest_after_expiry_rad_s": 2.932575975612081,
+    "torque_at_90ms_nm": 2.1184551579263133
+   }
+  },
+  "vesc_position_coast/oneway/selection:2": {
+   "verdict": "pass",
+   "ended": "stale",
+   "why": "left_knee: last answer is 0.102 s old, too old to read its position",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "still at its place when the program noticed": {
+     "value": 0.7916883335354499,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {
+    "left_knee": {
+     "velocity": 224,
+     "torque": 397
+    }
+   },
+   "bad_messages": 0,
+   "wall_s": 1.5,
+   "facts": {
+    "peak_gear_nm": 5.686035095241673,
+    "shake_nm": 0.23913357935743862,
+    "noticed_after_ms": 100.00000000000009,
+    "furthest_rad": 0.7918061941257756,
+    "at_end_rad": 0.0035111815788049414,
+    "fastest_after_expiry_rad_s": 3.308817865062749,
+    "torque_at_90ms_nm": 2.058060093920404
+   }
+  },
+  "vesc_position_coast/oneway/selection:3": {
+   "verdict": "pass",
+   "ended": "stale",
+   "why": "left_knee: last answer is 0.102 s old, too old to read its position",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "still at its place when the program noticed": {
+     "value": 0.7888318351365401,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {
+    "left_knee": {
+     "velocity": 224,
+     "torque": 397
+    }
+   },
+   "bad_messages": 0,
+   "wall_s": 1.5,
+   "facts": {
+    "peak_gear_nm": 6.702893046063595,
+    "shake_nm": 0.4007262588208108,
+    "noticed_after_ms": 100.00000000000009,
+    "furthest_rad": 0.789009291347838,
+    "at_end_rad": -0.0009326171965157904,
+    "fastest_after_expiry_rad_s": 3.19756292878958,
+    "torque_at_90ms_nm": 1.7804502299449705
+   }
+  },
+  "vesc_position_soft/touch/selection:0": {
+   "verdict": "pass",
+   "ended": "finished",
+   "why": "",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "presses": {
+     "value": 5.940528558560897,
+     "verdict": "pass"
+    },
+    "does not hit hard": {
+     "value": 30.103527524237187,
+     "verdict": "pass"
+    },
+    "lets go": {
+     "value": 0.0,
+     "verdict": "pass"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {
+    "left_knee": {
+     "velocity": 498,
+     "torque": 848
+    }
+   },
+   "bad_messages": 0,
+   "wall_s": 2.9,
+   "facts": {
+    "peak_gear_nm": 3.8236721480226823,
+    "shake_nm": 0.20483145662365115,
+    "error_rms_mrad": 27.82003394954054,
+    "error_peak_mrad": 39.489737302472186,
+    "steady_push_n": 5.940522106958278,
+    "peak_push_n": 30.103527524237187
+   }
+  },
+  "vesc_position_soft/touch/selection:1": {
+   "verdict": "pass",
+   "ended": "finished",
+   "why": "",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "presses": {
+     "value": 5.892449163133321,
+     "verdict": "pass"
+    },
+    "does not hit hard": {
+     "value": 29.779020508386743,
+     "verdict": "pass"
+    },
+    "lets go": {
+     "value": 0.0,
+     "verdict": "pass"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {
+    "left_knee": {
+     "velocity": 498,
+     "torque": 848
+    }
+   },
+   "bad_messages": 0,
+   "wall_s": 2.8,
+   "facts": {
+    "peak_gear_nm": 3.7119412057699734,
+    "shake_nm": 0.22342760411856383,
+    "error_rms_mrad": 27.92486226288527,
+    "error_peak_mrad": 39.51713169902521,
+    "steady_push_n": 5.892426202060569,
+    "peak_push_n": 29.779020508386743
+   }
+  },
+  "vesc_position_soft/touch/selection:2": {
+   "verdict": "pass",
+   "ended": "finished",
+   "why": "",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "presses": {
+     "value": 6.44230976170732,
+     "verdict": "pass"
+    },
+    "does not hit hard": {
+     "value": 31.374733629045444,
+     "verdict": "pass"
+    },
+    "lets go": {
+     "value": 0.0,
+     "verdict": "pass"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {
+    "left_knee": {
+     "velocity": 498,
+     "torque": 848
+    }
+   },
+   "bad_messages": 0,
+   "wall_s": 2.8,
+   "facts": {
+    "peak_gear_nm": 3.8635262041113263,
+    "shake_nm": 0.21293235716799078,
+    "error_rms_mrad": 27.245425687764314,
+    "error_peak_mrad": 39.449980620394065,
+    "steady_push_n": 6.442293355621203,
+    "peak_push_n": 31.374733629045444
+   }
+  },
+  "vesc_position_soft/touch/selection:3": {
+   "verdict": "pass",
+   "ended": "finished",
+   "why": "",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "presses": {
+     "value": 5.65196303847738,
+     "verdict": "pass"
+    },
+    "does not hit hard": {
+     "value": 29.159004020621943,
+     "verdict": "pass"
+    },
+    "lets go": {
+     "value": 0.0,
+     "verdict": "pass"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {
+    "left_knee": {
+     "velocity": 498,
+     "torque": 848
+    }
+   },
+   "bad_messages": 0,
+   "wall_s": 3.0,
+   "facts": {
+    "peak_gear_nm": 3.6535745915104583,
+    "shake_nm": 0.21513384848831518,
+    "error_rms_mrad": 27.9715479804492,
+    "error_peak_mrad": 39.51399735237704,
+    "steady_push_n": 5.651972243494649,
+    "peak_push_n": 29.159004020621943
+   }
+  },
+  "vesc_position_stiff/lost/selection:0": {
+   "verdict": "pass",
+   "ended": "aborted",
+   "why": "left_knee is +0.103 rad from its target",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "knee stays inside its range": {
+     "value": 0.6808226852348768,
+     "verdict": "pass"
+    },
+    "knee ends slow": {
+     "value": 0.5534291318288176,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {
+    "left_knee": {
+     "velocity": 172,
+     "torque": 220
+    }
+   },
+   "bad_messages": 0,
+   "wall_s": 1.6,
+   "facts": {
+    "peak_gear_nm": 12.355144513699596,
+    "shake_nm": 0.7339997038535101,
+    "noticed_after_ms": 45.999999999999986,
+    "furthest_rad": 0.6808226852348768,
+    "at_end_rad": 0.5304954083032609,
+    "fastest_after_expiry_rad_s": 0.5534291318288176,
+    "torque_at_90ms_nm": 6.330710956596058
+   }
+  },
+  "vesc_position_stiff/lost/selection:1": {
+   "verdict": "fail",
+   "ended": "aborted",
+   "why": "left_knee is +0.100 rad from its target",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "knee stays inside its range": {
+     "value": 0.6791204162824993,
+     "verdict": "pass"
+    },
+    "knee ends slow": {
+     "value": 1.631379646920883,
+     "verdict": "fail"
+    }
+   },
+   "dropped": {
+    "left_knee": {
+     "velocity": 171,
+     "torque": 219
+    }
+   },
+   "bad_messages": 0,
+   "wall_s": 1.5,
+   "facts": {
+    "peak_gear_nm": 12.800218835881417,
+    "shake_nm": 0.5882873010689577,
+    "noticed_after_ms": 43.999999999999986,
+    "furthest_rad": 0.6791204162824993,
+    "at_end_rad": 0.039931155687266455,
+    "fastest_after_expiry_rad_s": 1.631379646920883,
+    "torque_at_90ms_nm": 6.674125239462719
+   }
+  },
+  "vesc_position_stiff/lost/selection:2": {
+   "verdict": "fail",
+   "ended": "aborted",
+   "why": "left_knee is +0.103 rad from its target",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "knee stays inside its range": {
+     "value": 0.6775810496771816,
+     "verdict": "pass"
+    },
+    "knee ends slow": {
+     "value": 1.897352459341161,
+     "verdict": "fail"
+    }
+   },
+   "dropped": {
+    "left_knee": {
+     "velocity": 172,
+     "torque": 220
+    }
+   },
+   "bad_messages": 0,
+   "wall_s": 1.5,
+   "facts": {
+    "peak_gear_nm": 11.313113777413754,
+    "shake_nm": 0.643156361160176,
+    "noticed_after_ms": 45.999999999999986,
+    "furthest_rad": 0.6775810496771816,
+    "at_end_rad": -0.045769557089930205,
+    "fastest_after_expiry_rad_s": 1.897352459341161,
+    "torque_at_90ms_nm": 6.668853209896295
+   }
+  },
+  "vesc_position_stiff/lost/selection:3": {
+   "verdict": "pass",
+   "ended": "aborted",
+   "why": "left_knee is +0.103 rad from its target",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "knee stays inside its range": {
+     "value": 0.6801827050006855,
+     "verdict": "pass"
+    },
+    "knee ends slow": {
+     "value": 0.5008534029671445,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {
+    "left_knee": {
+     "velocity": 172,
+     "torque": 220
+    }
+   },
+   "bad_messages": 0,
+   "wall_s": 1.6,
+   "facts": {
+    "peak_gear_nm": 13.139449376223027,
+    "shake_nm": 0.7560579369982366,
+    "noticed_after_ms": 45.999999999999986,
+    "furthest_rad": 0.6801827050006855,
+    "at_end_rad": 0.5383924940607158,
+    "fastest_after_expiry_rad_s": 0.5008534029671445,
+    "torque_at_90ms_nm": 6.551363496804843
+   }
+  },
+  "vesc_position_stiff/oneway/selection:0": {
+   "verdict": "pass",
+   "ended": "stale",
+   "why": "left_knee: last answer is 0.102 s old, too old to read its position",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "still at its place when the program noticed": {
+     "value": 0.7926983370409483,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {
+    "left_knee": {
+     "velocity": 224,
+     "torque": 397
+    }
+   },
+   "bad_messages": 0,
+   "wall_s": 2.0,
+   "facts": {
+    "peak_gear_nm": 4.696063977558913,
+    "shake_nm": 0.44161405379544516,
+    "noticed_after_ms": 100.00000000000009,
+    "furthest_rad": 0.7927542990609326,
+    "at_end_rad": -0.03977698568512178,
+    "fastest_after_expiry_rad_s": 2.584565836341108,
+    "torque_at_90ms_nm": 1.9556847997907956
+   }
+  },
+  "vesc_position_stiff/oneway/selection:1": {
+   "verdict": "pass",
+   "ended": "stale",
+   "why": "left_knee: last answer is 0.102 s old, too old to read its position",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "still at its place when the program noticed": {
+     "value": 0.7929471456784333,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {
+    "left_knee": {
+     "velocity": 224,
+     "torque": 397
+    }
+   },
+   "bad_messages": 0,
+   "wall_s": 2.0,
+   "facts": {
+    "peak_gear_nm": 4.305255623811485,
+    "shake_nm": 0.4504342460393784,
+    "noticed_after_ms": 100.00000000000009,
+    "furthest_rad": 0.7932854784237656,
+    "at_end_rad": -0.05411871585549256,
+    "fastest_after_expiry_rad_s": 2.3830172570224435,
+    "torque_at_90ms_nm": 1.9766538222027965
+   }
+  },
+  "vesc_position_stiff/oneway/selection:2": {
+   "verdict": "pass",
+   "ended": "stale",
+   "why": "left_knee: last answer is 0.102 s old, too old to read its position",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "still at its place when the program noticed": {
+     "value": 0.7950998387555576,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {
+    "left_knee": {
+     "velocity": 224,
+     "torque": 397
+    }
+   },
+   "bad_messages": 0,
+   "wall_s": 2.0,
+   "facts": {
+    "peak_gear_nm": 4.0193540652285185,
+    "shake_nm": 0.45977020796490237,
+    "noticed_after_ms": 100.00000000000009,
+    "furthest_rad": 0.7954566202243952,
+    "at_end_rad": -0.040258582050702305,
+    "fastest_after_expiry_rad_s": 2.5952471158164445,
+    "torque_at_90ms_nm": 2.2329632753577373
+   }
+  },
+  "vesc_position_stiff/oneway/selection:3": {
+   "verdict": "pass",
+   "ended": "stale",
+   "why": "left_knee: last answer is 0.102 s old, too old to read its position",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "still at its place when the program noticed": {
+     "value": 0.7920006328425483,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {
+    "left_knee": {
+     "velocity": 224,
+     "torque": 397
+    }
+   },
+   "bad_messages": 0,
+   "wall_s": 2.0,
+   "facts": {
+    "peak_gear_nm": 4.697802636274247,
+    "shake_nm": 0.4567991101127005,
+    "noticed_after_ms": 100.00000000000009,
+    "furthest_rad": 0.7920539777701909,
+    "at_end_rad": -0.04539470634873075,
+    "fastest_after_expiry_rad_s": 2.5119321210817613,
+    "torque_at_90ms_nm": 1.9878169340661302
+   }
+  },
+  "vesc_position_stiff/slip/selection:0": {
+   "verdict": "pass",
+   "ended": "aborted",
+   "why": "left_knee is -0.060 rad from its target",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "stopped before the end stop": {
+     "value": 0.7220836483614914,
+     "verdict": "pass"
+    },
+    "drive says nothing": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {
+    "left_knee": {
+     "velocity": 188,
+     "torque": 236
+    }
+   },
+   "bad_messages": 0,
+   "wall_s": 1.3,
+   "facts": {
+    "peak_gear_nm": 8.358302672229843,
+    "shake_nm": 0.5093387629097744,
+    "noticed_after_ms": 28.000000000000025,
+    "furthest_rad": 0.7220836483614914,
+    "fastest_rad_s": 3.1677194392811714
+   }
+  },
+  "vesc_position_stiff/slip/selection:1": {
+   "verdict": "pass",
+   "ended": "aborted",
+   "why": "left_knee is -0.061 rad from its target",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "stopped before the end stop": {
+     "value": 0.6890936790938045,
+     "verdict": "pass"
+    },
+    "drive says nothing": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {
+    "left_knee": {
+     "velocity": 188,
+     "torque": 236
+    }
+   },
+   "bad_messages": 0,
+   "wall_s": 1.2,
+   "facts": {
+    "peak_gear_nm": 7.927682096185758,
+    "shake_nm": 0.4553078445374999,
+    "noticed_after_ms": 28.000000000000025,
+    "furthest_rad": 0.6890936790938045,
+    "fastest_rad_s": 3.116537661212817
+   }
+  },
+  "vesc_position_stiff/slip/selection:2": {
+   "verdict": "pass",
+   "ended": "aborted",
+   "why": "left_knee is -0.063 rad from its target",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "stopped before the end stop": {
+     "value": 0.7134344556781614,
+     "verdict": "pass"
+    },
+    "drive says nothing": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {
+    "left_knee": {
+     "velocity": 185,
+     "torque": 233
+    }
+   },
+   "bad_messages": 0,
+   "wall_s": 1.2,
+   "facts": {
+    "peak_gear_nm": 8.810624053414566,
+    "shake_nm": 0.4267758852222378,
+    "noticed_after_ms": 22.00000000000002,
+    "furthest_rad": 0.7134344556781614,
+    "fastest_rad_s": 3.2395461321575914
+   }
+  },
+  "vesc_position_stiff/slip/selection:3": {
+   "verdict": "pass",
+   "ended": "aborted",
+   "why": "left_knee is -0.061 rad from its target",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "stopped before the end stop": {
+     "value": 0.7121878863098896,
+     "verdict": "pass"
+    },
+    "drive says nothing": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {
+    "left_knee": {
+     "velocity": 188,
+     "torque": 236
+    }
+   },
+   "bad_messages": 0,
+   "wall_s": 1.2,
+   "facts": {
+    "peak_gear_nm": 8.86867251969945,
+    "shake_nm": 0.5571424061797354,
+    "noticed_after_ms": 28.000000000000025,
+    "furthest_rad": 0.7121878863098896,
+    "fastest_rad_s": 3.186350215964611
+   }
+  },
+  "vesc_position_stiff/step/selection:0": {
+   "verdict": "pass",
+   "ended": "finished",
+   "why": "",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "knee follows": {
+     "value": 0.00730534661516299,
+     "verdict": "pass"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {
+    "left_knee": {
+     "velocity": 448,
+     "torque": 598
+    }
+   },
+   "bad_messages": 0,
+   "wall_s": 1.8,
+   "facts": {
+    "peak_gear_nm": 4.696063977558913,
+    "shake_nm": 0.41927346931034826,
+    "error_rms_mrad": 7.308664228049573,
+    "error_peak_mrad": 17.868626321584564,
+    "worst_joint_rms_mrad": 7.308664228049573
+   }
+  },
+  "vesc_position_stiff/step/selection:1": {
+   "verdict": "pass",
+   "ended": "finished",
+   "why": "",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "knee follows": {
+     "value": 0.007028158084541895,
+     "verdict": "pass"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {
+    "left_knee": {
+     "velocity": 448,
+     "torque": 598
+    }
+   },
+   "bad_messages": 0,
+   "wall_s": 1.8,
+   "facts": {
+    "peak_gear_nm": 4.305255623811485,
+    "shake_nm": 0.3831119189698139,
+    "error_rms_mrad": 7.031351960903765,
+    "error_peak_mrad": 18.14071065799755,
+    "worst_joint_rms_mrad": 7.031351960903765
+   }
+  },
+  "vesc_position_stiff/step/selection:2": {
+   "verdict": "pass",
+   "ended": "finished",
+   "why": "",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "knee follows": {
+     "value": 0.005324313891566165,
+     "verdict": "pass"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {
+    "left_knee": {
+     "velocity": 448,
+     "torque": 598
+    }
+   },
+   "bad_messages": 0,
+   "wall_s": 1.9,
+   "facts": {
+    "peak_gear_nm": 4.0193540652285185,
+    "shake_nm": 0.4696851928888295,
+    "error_rms_mrad": 5.32672577355777,
+    "error_peak_mrad": 14.565994992191245,
+    "worst_joint_rms_mrad": 5.32672577355777
+   }
+  },
+  "vesc_position_stiff/step/selection:3": {
+   "verdict": "pass",
+   "ended": "finished",
+   "why": "",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "knee follows": {
+     "value": 0.007884134138531172,
+     "verdict": "pass"
+    },
+    "no fault": {
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {
+    "left_knee": {
+     "velocity": 448,
+     "torque": 598
+    }
+   },
+   "bad_messages": 0,
+   "wall_s": 1.8,
+   "facts": {
+    "peak_gear_nm": 4.697802636274247,
+    "shake_nm": 0.4393322868394332,
+    "error_rms_mrad": 7.887716399366368,
+    "error_peak_mrad": 18.830163526357886,
+    "worst_joint_rms_mrad": 7.887716399366368
+   }
+  }
+ },
+ "quiet": {
+  "k": 0.12,
+  "d": 0.06
+ },
+ "made_utc": "2026-12-22 09:42 UTC",
+ "brake": {
+  "0": {
+   "furthest_rad": 0.6751,
+   "at_end_rad": -0.0331,
+   "fastest_after_expiry_rad_s": 2.0768
+  },
+  "10": {
+   "furthest_rad": 0.6751,
+   "at_end_rad": 0.5496,
+   "fastest_after_expiry_rad_s": 0.5145
+  },
+  "15": {
+   "furthest_rad": 0.7904,
+   "at_end_rad": 0.749,
+   "fastest_after_expiry_rad_s": 1.0119
+  },
+  "20": {
+   "furthest_rad": 1.1749,
+   "at_end_rad": 1.1444,
+   "fastest_after_expiry_rad_s": 2.2578
+  },
+  "5": {
+   "furthest_rad": 0.6751,
+   "at_end_rad": 0.4951,
+   "fastest_after_expiry_rad_s": 1.1073
+  }
+ },
+ "legs": {
+  "moteus/lost/selection:0": {
+   "verdict": "pass",
+   "ended": "aborted",
+   "why": "left_knee is +0.103 rad from its target",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "knee stays inside its range": {
+     "value": 0.9139077598724771,
+     "verdict": "pass"
+    },
+    "knee ends slow": {
+     "value": 0.1299882166479223,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 3.7,
+   "facts": {
+    "peak_gear_nm": 9.188889513254596,
+    "shake_nm": 0.09465118748500993,
+    "noticed_after_ms": 45.999999999999986,
+    "furthest_rad": 0.9139077598724771,
+    "at_end_rad": 0.836258727288555,
+    "fastest_after_expiry_rad_s": 0.23677722990651812,
+    "torque_at_90ms_nm": 0.9279874280558654
+   }
+  },
+  "moteus/lost/selection:1": {
+   "verdict": "pass",
+   "ended": "aborted",
+   "why": "left_knee is +0.103 rad from its target",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "knee stays inside its range": {
+     "value": 0.9132693466184112,
+     "verdict": "pass"
+    },
+    "knee ends slow": {
+     "value": 0.11854374095633363,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 3.7,
+   "facts": {
+    "peak_gear_nm": 8.379659785575457,
+    "shake_nm": 0.12900855189126206,
+    "noticed_after_ms": 45.999999999999986,
+    "furthest_rad": 0.9132693466184112,
+    "at_end_rad": 0.8414161136188344,
+    "fastest_after_expiry_rad_s": 0.16808710460473655,
+    "torque_at_90ms_nm": 1.103583221899551
+   }
+  },
+  "moteus/lost/selection:2": {
+   "verdict": "pass",
+   "ended": "aborted",
+   "why": "left_knee is +0.103 rad from its target",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "knee stays inside its range": {
+     "value": 0.9131795932522981,
+     "verdict": "pass"
+    },
+    "knee ends slow": {
+     "value": 0.13363674766860284,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 3.7,
+   "facts": {
+    "peak_gear_nm": 8.62749916656342,
+    "shake_nm": 0.09453122340902419,
+    "noticed_after_ms": 45.999999999999986,
+    "furthest_rad": 0.9131795932522981,
+    "at_end_rad": 0.8349048593886597,
+    "fastest_after_expiry_rad_s": 0.19686340235479488,
+    "torque_at_90ms_nm": 0.9117126048029177
+   }
+  },
+  "moteus/lost/selection:3": {
+   "verdict": "pass",
+   "ended": "aborted",
+   "why": "left_knee is +0.103 rad from its target",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "knee stays inside its range": {
+     "value": 0.9117412730632266,
+     "verdict": "pass"
+    },
+    "knee ends slow": {
+     "value": 0.08689058097904065,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 3.7,
+   "facts": {
+    "peak_gear_nm": 10.060340018854806,
+    "shake_nm": 0.12267173783541449,
+    "noticed_after_ms": 45.999999999999986,
+    "furthest_rad": 0.9117412730632266,
+    "at_end_rad": 0.8542726934870223,
+    "fastest_after_expiry_rad_s": 0.18570815607383095,
+    "torque_at_90ms_nm": 0.9670155230394403
+   }
+  },
+  "vesc_inside/lost/selection:0": {
+   "verdict": "pass",
+   "ended": "aborted",
+   "why": "left_knee is +0.102 rad from its target",
+   "label": "vendor code executed, our simulation; stiffness law ours, inside the drive",
+   "checks": {
+    "knee stays inside its range": {
+     "value": 0.9131779816275671,
+     "verdict": "pass"
+    },
+    "knee ends slow": {
+     "value": 0.12835073322942933,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 2.1,
+   "facts": {
+    "peak_gear_nm": 6.396032441057391,
+    "shake_nm": 0.09743563899266205,
+    "noticed_after_ms": 45.999999999999986,
+    "furthest_rad": 0.9131779816275671,
+    "at_end_rad": 0.8360175954558904,
+    "fastest_after_expiry_rad_s": 0.22872382763933963,
+    "torque_at_90ms_nm": 0.9270294374274973
+   }
+  },
+  "vesc_inside/lost/selection:1": {
+   "verdict": "pass",
+   "ended": "aborted",
+   "why": "left_knee is +0.102 rad from its target",
+   "label": "vendor code executed, our simulation; stiffness law ours, inside the drive",
+   "checks": {
+    "knee stays inside its range": {
+     "value": 0.9118853186586685,
+     "verdict": "pass"
+    },
+    "knee ends slow": {
+     "value": 0.11918133369019528,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 2.1,
+   "facts": {
+    "peak_gear_nm": 6.966724774924095,
+    "shake_nm": 0.12745720977176636,
+    "noticed_after_ms": 45.999999999999986,
+    "furthest_rad": 0.9118853186586685,
+    "at_end_rad": 0.8383354076345968,
+    "fastest_after_expiry_rad_s": 0.1745326945864065,
+    "torque_at_90ms_nm": 1.1181326866003607
+   }
+  },
+  "vesc_inside/lost/selection:2": {
+   "verdict": "pass",
+   "ended": "aborted",
+   "why": "left_knee is +0.102 rad from its target",
+   "label": "vendor code executed, our simulation; stiffness law ours, inside the drive",
+   "checks": {
+    "knee stays inside its range": {
+     "value": 0.9122405131000636,
+     "verdict": "pass"
+    },
+    "knee ends slow": {
+     "value": 0.13312091600867257,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 2.1,
+   "facts": {
+    "peak_gear_nm": 6.1088449640257565,
+    "shake_nm": 0.09576334424076395,
+    "noticed_after_ms": 45.999999999999986,
+    "furthest_rad": 0.9122405131000636,
+    "at_end_rad": 0.8339751699290008,
+    "fastest_after_expiry_rad_s": 0.18897269334045264,
+    "torque_at_90ms_nm": 0.9090657183086732
+   }
+  },
+  "vesc_inside/lost/selection:3": {
+   "verdict": "pass",
+   "ended": "aborted",
+   "why": "left_knee is +0.103 rad from its target",
+   "label": "vendor code executed, our simulation; stiffness law ours, inside the drive",
+   "checks": {
+    "knee stays inside its range": {
+     "value": 0.9099809553735054,
+     "verdict": "pass"
+    },
+    "knee ends slow": {
+     "value": 0.08819947073150923,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 2.2,
+   "facts": {
+    "peak_gear_nm": 7.640836979089524,
+    "shake_nm": 0.125383168021152,
+    "noticed_after_ms": 45.999999999999986,
+    "furthest_rad": 0.9099809553735054,
+    "at_end_rad": 0.8520908806914401,
+    "fastest_after_expiry_rad_s": 0.1766323750953658,
+    "torque_at_90ms_nm": 0.9836966540106675
+   }
+  },
+  "vesc_inside_own_speed/lost/selection:0": {
+   "verdict": "pass",
+   "ended": "aborted",
+   "why": "left_knee is +0.102 rad from its target",
+   "label": "vendor code executed, our simulation; stiffness law ours, inside the drive",
+   "checks": {
+    "knee stays inside its range": {
+     "value": 0.9135683371635227,
+     "verdict": "pass"
+    },
+    "knee ends slow": {
+     "value": 0.12896446429257646,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 2.1,
+   "facts": {
+    "peak_gear_nm": 6.440940141250339,
+    "shake_nm": 0.10303792035819719,
+    "noticed_after_ms": 45.999999999999986,
+    "furthest_rad": 0.9135683371635227,
+    "at_end_rad": 0.8353548297272494,
+    "fastest_after_expiry_rad_s": 0.23202368093286369,
+    "torque_at_90ms_nm": 0.939343226606003
+   }
+  },
+  "vesc_inside_own_speed/lost/selection:1": {
+   "verdict": "pass",
+   "ended": "aborted",
+   "why": "left_knee is +0.103 rad from its target",
+   "label": "vendor code executed, our simulation; stiffness law ours, inside the drive",
+   "checks": {
+    "knee stays inside its range": {
+     "value": 0.9121821267232699,
+     "verdict": "pass"
+    },
+    "knee ends slow": {
+     "value": 0.11924560623049221,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 2.1,
+   "facts": {
+    "peak_gear_nm": 6.084630275020157,
+    "shake_nm": 0.13075176951395584,
+    "noticed_after_ms": 45.999999999999986,
+    "furthest_rad": 0.9121821267232699,
+    "at_end_rad": 0.8372992069379925,
+    "fastest_after_expiry_rad_s": 0.1749639986546306,
+    "torque_at_90ms_nm": 1.122003882000649
+   }
+  },
+  "vesc_inside_own_speed/lost/selection:2": {
+   "verdict": "pass",
+   "ended": "aborted",
+   "why": "left_knee is +0.102 rad from its target",
+   "label": "vendor code executed, our simulation; stiffness law ours, inside the drive",
+   "checks": {
+    "knee stays inside its range": {
+     "value": 0.9127545284177159,
+     "verdict": "pass"
+    },
+    "knee ends slow": {
+     "value": 0.13176278977097022,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 2.1,
+   "facts": {
+    "peak_gear_nm": 5.947633362808447,
+    "shake_nm": 0.09986432145548149,
+    "noticed_after_ms": 45.999999999999986,
+    "furthest_rad": 0.9127545284177159,
+    "at_end_rad": 0.8335597454027138,
+    "fastest_after_expiry_rad_s": 0.18955455693953646,
+    "torque_at_90ms_nm": 0.9432353170102287
+   }
+  },
+  "vesc_inside_own_speed/lost/selection:3": {
+   "verdict": "pass",
+   "ended": "aborted",
+   "why": "left_knee is +0.103 rad from its target",
+   "label": "vendor code executed, our simulation; stiffness law ours, inside the drive",
+   "checks": {
+    "knee stays inside its range": {
+     "value": 0.9102468117560267,
+     "verdict": "pass"
+    },
+    "knee ends slow": {
+     "value": 0.0896283725436716,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {},
+   "bad_messages": 0,
+   "wall_s": 2.2,
+   "facts": {
+    "peak_gear_nm": 6.265114789425065,
+    "shake_nm": 0.12980544028146024,
+    "noticed_after_ms": 45.999999999999986,
+    "furthest_rad": 0.9102468117560267,
+    "at_end_rad": 0.8507340177925466,
+    "fastest_after_expiry_rad_s": 0.16650322835874112,
+    "torque_at_90ms_nm": 1.2238468523137152
+   }
+  },
+  "vesc_position/lost/selection:0": {
+   "verdict": "fail",
+   "ended": "aborted",
+   "why": "left_knee is +0.100 rad from its target",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "knee stays inside its range": {
+     "value": 0.6445800892034776,
+     "verdict": "pass"
+    },
+    "knee ends slow": {
+     "value": 2.1781872663745574,
+     "verdict": "fail"
+    }
+   },
+   "dropped": {
+    "left_hip_pitch": {
+     "velocity": 171,
+     "torque": 219
+    },
+    "left_knee": {
+     "velocity": 170,
+     "torque": 218
+    },
+    "left_ankle_pitch": {
+     "velocity": 170,
+     "torque": 218
+    }
+   },
+   "bad_messages": 0,
+   "wall_s": 2.7,
+   "facts": {
+    "peak_gear_nm": 6.233784347889133,
+    "shake_nm": 0.2402383244266976,
+    "noticed_after_ms": 41.99999999999998,
+    "furthest_rad": 0.6445800892034776,
+    "at_end_rad": 0.09321861181671744,
+    "fastest_after_expiry_rad_s": 2.307270851221523,
+    "torque_at_90ms_nm": 2.661651303273826
+   }
+  },
+  "vesc_position/lost/selection:1": {
+   "verdict": "fail",
+   "ended": "aborted",
+   "why": "left_knee is +0.103 rad from its target",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "knee stays inside its range": {
+     "value": 0.642997094573394,
+     "verdict": "pass"
+    },
+    "knee ends slow": {
+     "value": 1.9544841627620704,
+     "verdict": "fail"
+    }
+   },
+   "dropped": {
+    "left_hip_pitch": {
+     "velocity": 172,
+     "torque": 220
+    },
+    "left_knee": {
+     "velocity": 171,
+     "torque": 219
+    },
+    "left_ankle_pitch": {
+     "velocity": 171,
+     "torque": 219
+    }
+   },
+   "bad_messages": 0,
+   "wall_s": 2.6,
+   "facts": {
+    "peak_gear_nm": 6.176344356778871,
+    "shake_nm": 0.2232069527920019,
+    "noticed_after_ms": 43.999999999999986,
+    "furthest_rad": 0.642997094573394,
+    "at_end_rad": 0.1697241788028945,
+    "fastest_after_expiry_rad_s": 2.1174980486788804,
+    "torque_at_90ms_nm": 2.3929334643824074
+   }
+  },
+  "vesc_position/lost/selection:2": {
+   "verdict": "fail",
+   "ended": "aborted",
+   "why": "left_knee is +0.103 rad from its target",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "knee stays inside its range": {
+     "value": 0.6434868239372717,
+     "verdict": "pass"
+    },
+    "knee ends slow": {
+     "value": 2.337152802024836,
+     "verdict": "fail"
+    }
+   },
+   "dropped": {
+    "left_hip_pitch": {
+     "velocity": 172,
+     "torque": 220
+    },
+    "left_knee": {
+     "velocity": 171,
+     "torque": 219
+    },
+    "left_ankle_pitch": {
+     "velocity": 171,
+     "torque": 219
+    }
+   },
+   "bad_messages": 0,
+   "wall_s": 2.7,
+   "facts": {
+    "peak_gear_nm": 5.988350691909332,
+    "shake_nm": 0.25119992389332,
+    "noticed_after_ms": 43.999999999999986,
+    "furthest_rad": 0.6434868239372717,
+    "at_end_rad": 0.06924841381548612,
+    "fastest_after_expiry_rad_s": 2.337152802024836,
+    "torque_at_90ms_nm": 2.3134216957389646
+   }
+  },
+  "vesc_position/lost/selection:3": {
+   "verdict": "fail",
+   "ended": "aborted",
+   "why": "left_knee is +0.101 rad from its target",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "knee stays inside its range": {
+     "value": 0.6421598916525336,
+     "verdict": "pass"
+    },
+    "knee ends slow": {
+     "value": 1.4141552783463918,
+     "verdict": "fail"
+    }
+   },
+   "dropped": {
+    "left_hip_pitch": {
+     "velocity": 171,
+     "torque": 219
+    },
+    "left_knee": {
+     "velocity": 170,
+     "torque": 218
+    },
+    "left_ankle_pitch": {
+     "velocity": 170,
+     "torque": 218
+    }
+   },
+   "bad_messages": 0,
+   "wall_s": 2.8,
+   "facts": {
+    "peak_gear_nm": 7.477710018339708,
+    "shake_nm": 0.21977413426493067,
+    "noticed_after_ms": 41.99999999999998,
+    "furthest_rad": 0.6421598916525336,
+    "at_end_rad": 0.23193292826538942,
+    "fastest_after_expiry_rad_s": 1.7302344879762053,
+    "torque_at_90ms_nm": 2.383222382042315
+   }
+  },
+  "vesc_position_coast/lost/selection:0": {
+   "verdict": "fail",
+   "ended": "aborted",
+   "why": "left_knee is +0.100 rad from its target",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "knee stays inside its range": {
+     "value": 0.6445800892034776,
+     "verdict": "pass"
+    },
+    "knee ends slow": {
+     "value": 3.713728629426932,
+     "verdict": "fail"
+    }
+   },
+   "dropped": {
+    "left_hip_pitch": {
+     "velocity": 171,
+     "torque": 219
+    },
+    "left_knee": {
+     "velocity": 170,
+     "torque": 218
+    },
+    "left_ankle_pitch": {
+     "velocity": 170,
+     "torque": 218
+    }
+   },
+   "bad_messages": 0,
+   "wall_s": 2.1,
+   "facts": {
+    "peak_gear_nm": 6.233784347889133,
+    "shake_nm": 0.2402383244266976,
+    "noticed_after_ms": 41.99999999999998,
+    "furthest_rad": 0.6445800892034776,
+    "at_end_rad": 0.04441136597923877,
+    "fastest_after_expiry_rad_s": 3.713728629426932,
+    "torque_at_90ms_nm": 2.661651303273826
+   }
+  },
+  "vesc_position_coast/lost/selection:1": {
+   "verdict": "fail",
+   "ended": "aborted",
+   "why": "left_knee is +0.103 rad from its target",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "knee stays inside its range": {
+     "value": 0.642997094573394,
+     "verdict": "pass"
+    },
+    "knee ends slow": {
+     "value": 3.090827403289256,
+     "verdict": "fail"
+    }
+   },
+   "dropped": {
+    "left_hip_pitch": {
+     "velocity": 172,
+     "torque": 220
+    },
+    "left_knee": {
+     "velocity": 171,
+     "torque": 219
+    },
+    "left_ankle_pitch": {
+     "velocity": 171,
+     "torque": 219
+    }
+   },
+   "bad_messages": 0,
+   "wall_s": 1.9,
+   "facts": {
+    "peak_gear_nm": 6.176344356778871,
+    "shake_nm": 0.2232069527920019,
+    "noticed_after_ms": 43.999999999999986,
+    "furthest_rad": 0.642997094573394,
+    "at_end_rad": -0.018155220490098423,
+    "fastest_after_expiry_rad_s": 3.090827403289256,
+    "torque_at_90ms_nm": 2.3929334643824074
+   }
+  },
+  "vesc_position_coast/lost/selection:2": {
+   "verdict": "fail",
+   "ended": "aborted",
+   "why": "left_knee is +0.103 rad from its target",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "knee stays inside its range": {
+     "value": 0.6434868239372717,
+     "verdict": "pass"
+    },
+    "knee ends slow": {
+     "value": 3.8011124672370595,
+     "verdict": "fail"
+    }
+   },
+   "dropped": {
+    "left_hip_pitch": {
+     "velocity": 172,
+     "torque": 220
+    },
+    "left_knee": {
+     "velocity": 171,
+     "torque": 219
+    },
+    "left_ankle_pitch": {
+     "velocity": 171,
+     "torque": 219
+    }
+   },
+   "bad_messages": 0,
+   "wall_s": 1.9,
+   "facts": {
+    "peak_gear_nm": 5.988350691909332,
+    "shake_nm": 0.25119992389332,
+    "noticed_after_ms": 43.999999999999986,
+    "furthest_rad": 0.6434868239372717,
+    "at_end_rad": 0.05955994395321828,
+    "fastest_after_expiry_rad_s": 3.8011124672370595,
+    "torque_at_90ms_nm": 2.3134216957389646
+   }
+  },
+  "vesc_position_coast/lost/selection:3": {
+   "verdict": "fail",
+   "ended": "aborted",
+   "why": "left_knee is +0.101 rad from its target",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "knee stays inside its range": {
+     "value": 0.6421598916525336,
+     "verdict": "pass"
+    },
+    "knee ends slow": {
+     "value": 2.2556557060436546,
+     "verdict": "fail"
+    }
+   },
+   "dropped": {
+    "left_hip_pitch": {
+     "velocity": 171,
+     "torque": 219
+    },
+    "left_knee": {
+     "velocity": 170,
+     "torque": 218
+    },
+    "left_ankle_pitch": {
+     "velocity": 170,
+     "torque": 218
+    }
+   },
+   "bad_messages": 0,
+   "wall_s": 1.9,
+   "facts": {
+    "peak_gear_nm": 7.477710018339708,
+    "shake_nm": 0.21977413426493067,
+    "noticed_after_ms": 41.99999999999998,
+    "furthest_rad": 0.6421598916525336,
+    "at_end_rad": 0.12440366145290548,
+    "fastest_after_expiry_rad_s": 2.2559062141060626,
+    "torque_at_90ms_nm": 2.383222382042315
+   }
+  },
+  "vesc_position_stiff/lost/selection:0": {
+   "verdict": "fail",
+   "ended": "aborted",
+   "why": "left_knee is +0.101 rad from its target",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "knee stays inside its range": {
+     "value": 0.6446634050024156,
+     "verdict": "pass"
+    },
+    "knee ends slow": {
+     "value": 3.8092402048153886,
+     "verdict": "fail"
+    }
+   },
+   "dropped": {
+    "left_hip_pitch": {
+     "velocity": 172,
+     "torque": 220
+    },
+    "left_knee": {
+     "velocity": 171,
+     "torque": 219
+    },
+    "left_ankle_pitch": {
+     "velocity": 171,
+     "torque": 219
+    }
+   },
+   "bad_messages": 0,
+   "wall_s": 2.9,
+   "facts": {
+    "peak_gear_nm": 7.869268999679396,
+    "shake_nm": 0.3168339486834956,
+    "noticed_after_ms": 43.999999999999986,
+    "furthest_rad": 0.6446634050024156,
+    "at_end_rad": 0.043915016700206276,
+    "fastest_after_expiry_rad_s": 4.670325968627809,
+    "torque_at_90ms_nm": 5.036397983926928
+   }
+  },
+  "vesc_position_stiff/lost/selection:1": {
+   "verdict": "fail",
+   "ended": "aborted",
+   "why": "left_knee is +0.101 rad from its target",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "knee stays inside its range": {
+     "value": 0.6416705857722236,
+     "verdict": "pass"
+    },
+    "knee ends slow": {
+     "value": 3.510273103154791,
+     "verdict": "fail"
+    }
+   },
+   "dropped": {
+    "left_hip_pitch": {
+     "velocity": 172,
+     "torque": 220
+    },
+    "left_knee": {
+     "velocity": 171,
+     "torque": 219
+    },
+    "left_ankle_pitch": {
+     "velocity": 171,
+     "torque": 219
+    }
+   },
+   "bad_messages": 0,
+   "wall_s": 2.9,
+   "facts": {
+    "peak_gear_nm": 7.068428730407862,
+    "shake_nm": 0.25283658566524403,
+    "noticed_after_ms": 43.999999999999986,
+    "furthest_rad": 0.6416705857722236,
+    "at_end_rad": -0.0483270061293463,
+    "fastest_after_expiry_rad_s": 4.256667542517186,
+    "torque_at_90ms_nm": 2.0750763865356006
+   }
+  },
+  "vesc_position_stiff/lost/selection:2": {
+   "verdict": "pass",
+   "ended": "aborted",
+   "why": "left_knee is +0.101 rad from its target",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "knee stays inside its range": {
+     "value": 0.6437046261767524,
+     "verdict": "pass"
+    },
+    "knee ends slow": {
+     "value": 0.8439943118573724,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {
+    "left_hip_pitch": {
+     "velocity": 172,
+     "torque": 220
+    },
+    "left_knee": {
+     "velocity": 171,
+     "torque": 219
+    },
+    "left_ankle_pitch": {
+     "velocity": 171,
+     "torque": 219
+    }
+   },
+   "bad_messages": 0,
+   "wall_s": 2.0,
+   "facts": {
+    "peak_gear_nm": 15.667256714901939,
+    "shake_nm": 0.29662369478511996,
+    "noticed_after_ms": 43.999999999999986,
+    "furthest_rad": 0.6437046261767524,
+    "at_end_rad": 0.029108096689075495,
+    "fastest_after_expiry_rad_s": 7.99782729949058,
+    "torque_at_90ms_nm": 4.234981217683339
+   }
+  },
+  "vesc_position_stiff/lost/selection:3": {
+   "verdict": "pass",
+   "ended": "aborted",
+   "why": "left_knee is +0.101 rad from its target",
+   "label": "vendor code executed, our simulation",
+   "checks": {
+    "knee stays inside its range": {
+     "value": 0.6414622900242652,
+     "verdict": "pass"
+    },
+    "knee ends slow": {
+     "value": 0.5953564358732577,
+     "verdict": "pass"
+    }
+   },
+   "dropped": {
+    "left_hip_pitch": {
+     "velocity": 172,
+     "torque": 220
+    },
+    "left_knee": {
+     "velocity": 171,
+     "torque": 219
+    },
+    "left_ankle_pitch": {
+     "velocity": 171,
+     "torque": 219
+    }
+   },
+   "bad_messages": 0,
+   "wall_s": 2.1,
+   "facts": {
+    "peak_gear_nm": 7.782729396626265,
+    "shake_nm": 0.2678631982481565,
+    "noticed_after_ms": 43.999999999999986,
+    "furthest_rad": 0.6414622900242652,
+    "at_end_rad": 0.45846937468668686,
+    "fastest_after_expiry_rad_s": 0.5953564358732577,
+    "torque_at_90ms_nm": 4.0093257938205875
+   }
+  }
+ }
+}

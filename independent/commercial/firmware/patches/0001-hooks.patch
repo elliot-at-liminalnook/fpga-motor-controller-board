@@ -1,0 +1,688 @@
+diff a/fw/bldc_servo.cc b/fw/bldc_servo.cc
+--- a/fw/bldc_servo.cc
++++ b/fw/bldc_servo.cc
+@@ -26,6 +26,26 @@
+ #include "mjlib/base/assert.h"
+ #include "mjlib/base/windowed_average.h"
+ 
++#include "fw/ext_features.h"
++#if MOTEUS_EXT_TORQUE
++#include "fw/ext_torque.h"
++#endif
++#if MOTEUS_EXT_REFLEX
++#include "fw/ext_reflex.h"
++#endif
++#if MOTEUS_EXT_RECORDER
++#include "fw/ext_recorder.h"
++#endif
++#if MOTEUS_EXT_SUPERVISOR
++#include "fw/ext_supervisor.h"
++#endif
++#if MOTEUS_EXT_DEADTIME
++#include "fw/ext_deadtime.h"
++#endif
++#if MOTEUS_EXT_SYNC
++#include "fw/ext_sync.h"
++#endif
++
+ #include "fw/bldc_servo_control.h"
+ #include "fw/bldc_servo_position.h"
+ #include "fw/foc.h"
+@@ -35,6 +55,10 @@
+ #include "fw/thermistor.h"
+ #include "fw/torque_model.h"
+ 
++#if MOTEUS_EXT_SYNC
++extern const PinMap PinMap_CAN_TD[];
++#endif
++
+ #ifdef wait_us
+ #undef wait_us
+ #endif
+@@ -183,6 +207,22 @@
+                                 std::bind(&Impl::UpdateConfig, this));
+     persistent_config->Register("servopos", &position_config_,
+                                 std::bind(&Impl::UpdateConfig, this));
++#if MOTEUS_EXT_TORQUE
++    persistent_config->Register("ext_torque", &ext_torque_.config,
++                                std::bind(&Impl::UpdateConfig, this));
++#endif
++#if MOTEUS_EXT_REFLEX
++    persistent_config->Register("ext_reflex", &ext_reflex_.config,
++                                std::bind(&Impl::UpdateConfig, this));
++#endif
++#if MOTEUS_EXT_SUPERVISOR
++    persistent_config->Register("ext_supervisor", &ext_supervisor_.config,
++                                std::bind(&Impl::UpdateConfig, this));
++#endif
++#if MOTEUS_EXT_DEADTIME
++    persistent_config->Register("ext_deadtime", &ext_deadtime_.config,
++                                std::bind(&Impl::UpdateConfig, this));
++#endif
+     telemetry_manager->Register("servo_stats", &status_);
+     telemetry_manager->Register("servo_cmd", &telemetry_data_);
+     telemetry_manager->Register("servo_control", &control_);
+@@ -206,6 +246,10 @@
+   }
+ 
+   void Start() {
++#if MOTEUS_EXT_SYNC
++    ext_sync_.Start(reinterpret_cast<FDCAN_GlobalTypeDef*>(
++        pinmap_peripheral(g_hw_pins.can_td, PinMap_CAN_TD)));
++#endif
+     ConfigureADC();
+     ConfigureLPTIM1();
+     ConfigureDmaLptimTrigger();
+@@ -250,9 +294,50 @@
+       *mode_volatile = kFault;
+     }
+ 
++#if MOTEUS_EXT_SYNC
++    // An immediate command takes the place of one which is waiting.
++    __disable_irq();
++    ext_sync_.Cancel();
+     std::swap(current_data_, next_data_);
++    __enable_irq();
++#else
++    std::swap(current_data_, next_data_);
++#endif
++  }
++
++#if MOTEUS_EXT_SYNC
++  /// Like Command, but it takes effect in the control step nearest to
++  /// 'host_us' on the shared clock.
++  void CommandAt(const CommandData& data, int32_t host_us) {
++    uint32_t due = 0;
++    if (data.mode == kFault ||
++        data.mode == kEnabling ||
++        data.mode == kCalibrating ||
++        data.mode == kCalibrationComplete ||
++        !ext_sync_.ToCycles(host_us, &due)) {
++      return;
++    }
++    // The interrupt does not touch waiting_data_ while nothing waits.
++    ext_sync_.Cancel();
++    CommandData* const waiting = waiting_data_;
++    *waiting = data;
++    if (PrepareCommand(waiting) != errc::kSuccess) { return; }
++    ext_sync_.Wait(due);
+   }
+ 
++  ExtSync* ext_sync() { return &ext_sync_; }
++
++#endif
++#if MOTEUS_EXT_REFLEX
++  ExtReflex* ext_reflex() { return &ext_reflex_; }
++#endif
++#if MOTEUS_EXT_RECORDER
++  ExtRecorder* ext_recorder() { return &ext_recorder_; }
++#endif
++#if MOTEUS_EXT_SUPERVISOR
++  ExtSupervisor* ext_supervisor() { return &ext_supervisor_; }
++#endif
++
+   const Status& status() const { return status_; }
+   const Config& config() const { return config_; }
+   const Control& control() const { return control_; }
+@@ -335,6 +420,29 @@
+ 
+     UpdateDerivedMotorConstants();
+     UpdateFieldWeakeningIdChar();
++
++#if MOTEUS_EXT_TORQUE
++    ext_torque_.Update(rate_config_.period_s);
++#endif
++#if MOTEUS_EXT_REFLEX
++    ext_reflex_.Update(rate_config_.period_s);
++#endif
++#if MOTEUS_EXT_RECORDER
++    ext_recorder_.Update(rate_config_.pwm_rate_hz);
++#endif
++#if MOTEUS_EXT_SUPERVISOR
++    ext_supervisor_.Update(
++        rate_config_.period_s, motor_.resistance_ohm, motor_.inductance_q_H,
++        v_per_hz_, 0.5f * motor_.poles,
++        motor_position_config()->sources[
++            motor_position_config()->commutation_source].cpr);
++#endif
++#if MOTEUS_EXT_DEADTIME
++    ext_deadtime_.Update(rate_config_.pwm_rate_hz);
++#endif
++#if MOTEUS_EXT_SYNC
++    ext_sync_.Update(rate_config_.period_s);
++#endif
+   }
+ 
+   void PollMillisecond() {
+@@ -809,6 +917,16 @@
+     status_.dwt.sense = DWT->CYCCNT;
+ #endif
+ 
++#if MOTEUS_EXT_SYNC
++    if (ext_sync_.ISR_Update()) {
++      CommandData* const old = current_data_;
++      current_data_ = waiting_data_;
++      waiting_data_ = old;
++      ext_sync_.latched_position = status_.position;
++      status_.timeout_s = current_data_->timeout_s;
++      current_data_->timeout_s = 0.0f;
++    }
++#endif
+     // current_data_ is volatile, so read it out now, and operate on
+     // the pointer for the rest of the routine.
+     CommandData* data = current_data_;
+@@ -829,6 +947,13 @@
+ 
+     ISR_DoControl(sin_cos, data);
+ 
++#if MOTEUS_EXT_RECORDER
++    ext_recorder_.ISR_Update(
++        control_.i_q_A, status_.q_A, status_.d_A,
++        status_.position, status_.velocity, status_.bus_V,
++        status_.mode, static_cast<int>(status_.fault), ext_trigger());
++#endif
++
+ #ifdef MOTEUS_PERFORMANCE_MEASURE
+     status_.dwt.control = DWT->CYCCNT;
+ #endif
+@@ -853,6 +978,24 @@
+     NVIC_EnableIRQ(pwm_irqn_);
+   }
+ 
++#if MOTEUS_EXT_RECORDER
++  __attribute__((always_inline))
++  int ext_trigger() const {
++    if (status_.mode == kFault) { return static_cast<int>(status_.fault); }
++#if MOTEUS_EXT_REFLEX
++    if (ext_reflex_.cause()) { return 200 + ext_reflex_.cause(); }
++#endif
++    return 0;
++  }
++
++#endif
++#if MOTEUS_EXT_REFLEX
++  __attribute__((always_inline))
++  const float* ext_analog_inputs() const {
++    return &aux2_port_->status()->analog_inputs[0];
++  }
++
++#endif
+   void ISR_DoSenseCritical() __attribute__((always_inline)) MOTEUS_CCM_ATTRIBUTE {
+     // ADCs are triggered by hardware: Timer Update -> DMA -> LPTIM1
+     // -> LPTIM1_OUT -> ADCs.  This satisfies STM32G4 errata ES0430
+@@ -1445,6 +1588,27 @@
+   CommandData* volatile current_data_{&data_buffers_[0]};
+   CommandData* volatile next_data_{&data_buffers_[1]};
+ 
++#if MOTEUS_EXT_TORQUE
++  ExtTorque ext_torque_;
++#endif
++#if MOTEUS_EXT_REFLEX
++  ExtReflex ext_reflex_;
++#endif
++#if MOTEUS_EXT_RECORDER
++  ExtRecorder ext_recorder_;
++#endif
++#if MOTEUS_EXT_SUPERVISOR
++  ExtSupervisor ext_supervisor_;
++#endif
++#if MOTEUS_EXT_DEADTIME
++  ExtDeadtime ext_deadtime_;
++#endif
++#if MOTEUS_EXT_SYNC
++  ExtSync ext_sync_;
++  CommandData waiting_buffer_ = {};
++  CommandData* volatile waiting_data_{&waiting_buffer_};
++#endif
++
+   // This copy of CommandData exists solely for telemetry, and should
+   // never be read by an ISR.
+   CommandData telemetry_data_;
+@@ -1535,6 +1699,27 @@
+   impl_->Command(data);
+ }
+ 
++#if MOTEUS_EXT_SYNC
++void BldcServo::CommandAt(const CommandData& data, int32_t host_us) {
++  impl_->CommandAt(data, host_us);
++}
++
++ExtSync* BldcServo::ext_sync() { return impl_->ext_sync(); }
++#endif
++#if MOTEUS_EXT_REFLEX
++ExtReflex* BldcServo::ext_reflex() { return impl_->ext_reflex(); }
++#endif
++#if MOTEUS_EXT_RECORDER
++ExtRecorder* BldcServo::ext_recorder() {
++  return impl_->ext_recorder();
++}
++#endif
++#if MOTEUS_EXT_SUPERVISOR
++ExtSupervisor* BldcServo::ext_supervisor() {
++  return impl_->ext_supervisor();
++}
++#endif
++
+ const BldcServo::Status& BldcServo::status() const {
+   return impl_->status();
+ }
+diff a/fw/bldc_servo_control.h b/fw/bldc_servo_control.h
+--- a/fw/bldc_servo_control.h
++++ b/fw/bldc_servo_control.h
+@@ -25,6 +25,7 @@
+ #include "fw/bldc_servo_structs.h"
+ #include "fw/ccm.h"
+ #include "fw/error.h"
++#include "fw/ext_features.h"
+ #include "fw/fet_thermal_model.h"
+ #include "fw/foc.h"
+ #include "fw/math.h"
+@@ -491,10 +492,20 @@
+   }
+ 
+   float current_to_torque(float current) const MOTEUS_CCM_ATTRIBUTE {
++#if MOTEUS_EXT_TORQUE
++    if (self().ext_torque_.valid()) {
++      return self().ext_torque_.ISR_CurrentToTorque(current);
++    }
++#endif
+     return torque_model_.current_to_torque(current);
+   }
+ 
+   float torque_to_current(float torque) const MOTEUS_CCM_ATTRIBUTE {
++#if MOTEUS_EXT_TORQUE
++    if (self().ext_torque_.valid()) {
++      return self().ext_torque_.ISR_TorqueToCurrent(torque);
++    }
++#endif
+     return torque_model_.torque_to_current(torque);
+   }
+ 
+@@ -879,10 +890,21 @@
+ 
+     const float offset = 0.5f * (pwmmin + pwmmax) - 0.5f;
+ 
++#if MOTEUS_EXT_DEADTIME
++    // The transform's phases b and c are what the status calls 3 and 2.
++    return Vec3{
++        pwm_in.a - offset +
++            self().ext_deadtime_.ISR_Duty(self().status_.cur1_A),
++        pwm_in.b - offset +
++            self().ext_deadtime_.ISR_Duty(self().status_.cur3_A),
++        pwm_in.c - offset +
++            self().ext_deadtime_.ISR_Duty(self().status_.cur2_A)};
++#else
+     return Vec3{
+         pwm_in.a - offset,
+         pwm_in.b - offset,
+         pwm_in.c - offset};
++#endif
+   }
+ 
+   __attribute__((always_inline))
+@@ -941,6 +963,13 @@
+   void ISR_DoCurrent(const SinCos& sin_cos, float i_d_A_in, float i_q_A_in,
+                      float feedforward_velocity_rotor,
+                      bool ignore_position_bounds) MOTEUS_CCM_ATTRIBUTE {
++#if MOTEUS_EXT_SUPERVISOR
++    i_q_A_in += self().ext_supervisor_.ISR_ProbeCurrent();
++#endif
++#if MOTEUS_EXT_REFLEX
++    i_q_A_in = self().ext_reflex_.ISR_Current(i_q_A_in);
++    if (self().ext_reflex_.stopped()) { i_d_A_in = 0.0f; }
++#endif
+     if (self().motor_.poles == 0) {
+       self().status_.mode = kFault;
+       self().status_.fault = errc::kMotorNotConfigured;
+@@ -1360,6 +1389,10 @@
+             self().rate_config_.period_s,
+             pid_options) +
+          feedforward_Nm +
++#if MOTEUS_EXT_TORQUE
++         self().ext_torque_.ISR_Friction(
++             velocity_command, self().position_.velocity, feedforward_Nm) +
++#endif
+          inertia_feedforward_Nm);
+ 
+     if (std::isfinite(self().config_.fault_position_error) &&
+@@ -1760,6 +1793,31 @@
+     }
+   }
+ 
++#if MOTEUS_EXT_SUPERVISOR
++  __attribute__((always_inline))
++  void ISR_ExtSupervise() {
++    ExtSupervisor::Inputs in;
++    in.d_V = old_d_V_;
++    in.q_V = old_q_V_;
++    in.d_A = self().status_.d_A;
++    in.q_A = self().status_.q_A;
++    in.sum_A = self().status_.cur1_A + self().status_.cur2_A +
++        self().status_.cur3_A;
++    in.velocity_rotor = self().position_.velocity * inv_rotor_to_output_ratio_;
++    in.raw = self().position_.sources[
++        self().motor_position_config()->commutation_source].raw;
++    in.active = current_control();
++    const int result = self().ext_supervisor_.ISR_Update(in);
++    if (result != ExtSupervisor::kGood) {
++      self().status_.mode = kFault;
++      self().status_.fault =
++          result == ExtSupervisor::kAngle ? errc::kExtAngleImplausible :
++          result == ExtSupervisor::kSum ? errc::kExtCurrentSum :
++          errc::kExtEncoderStuck;
++    }
++  }
++
++#endif
+   void ISR_DoControl(const SinCos& sin_cos,
+                      CommandData* data) MOTEUS_CCM_ATTRIBUTE {
+     old_d_V_ = self().control_.d_V;
+@@ -1802,6 +1860,14 @@
+       }
+     }
+ 
++#if MOTEUS_EXT_SUPERVISOR
++    ISR_ExtSupervise();
++#endif
++#if MOTEUS_EXT_REFLEX
++    self().ext_reflex_.ISR_Update(
++        self().ext_analog_inputs(), self().position_.velocity);
++#endif
++
+     if ((self().status_.mode == kPosition || self().status_.mode == kStayWithinBounds) &&
+         !std::isnan(self().status_.timeout_s) &&
+         self().status_.timeout_s <= 0.0f) {
+diff a/fw/bldc_servo.h b/fw/bldc_servo.h
+--- a/fw/bldc_servo.h
++++ b/fw/bldc_servo.h
+@@ -38,6 +38,11 @@
+ namespace moteus {
+ 
+ /// Implements a closed loop servo around a brushless DC motor.
++class ExtRecorder;
++class ExtReflex;
++class ExtSupervisor;
++class ExtSync;
++
+ class BldcServo {
+  public:
+   struct Options {
+@@ -93,6 +98,13 @@
+   void Start();
+   void Command(const CommandData&);
+ 
++  // Additions, present when chosen in fw/ext_features.h
++  void CommandAt(const CommandData&, int32_t host_us);
++  ExtSync* ext_sync();
++  ExtReflex* ext_reflex();
++  ExtRecorder* ext_recorder();
++  ExtSupervisor* ext_supervisor();
++
+   const Status& status() const;
+   const Config& config() const;
+   const Control& control() const;
+diff a/fw/BUILD b/fw/BUILD
+--- a/fw/BUILD
++++ b/fw/BUILD
+@@ -36,6 +36,7 @@
+         "aux_common.h",
+         "ccm.h",
+         "error.h",
++        "ext_features.h",
+         "foc.h",
+         "math.h",
+         "measured_hw_rev.h",
+@@ -115,6 +116,12 @@
+     "drv8323.h",
+     "drv8323.cc",
+     "error.cc",
++    "ext_deadtime.h",
++    "ext_recorder.h",
++    "ext_reflex.h",
++    "ext_supervisor.h",
++    "ext_sync.h",
++    "ext_torque.h",
+     "fxl6408.h",
+     "hardfault.s",
+     "firmware_info.h",
+diff a/fw/error.h b/fw/error.h
+--- a/fw/error.h
++++ b/fw/error.h
+@@ -55,6 +55,11 @@
+   kFetJunctionOverTemperature = 51,
+   kMotorOverTemperature = 52,
+ 
++  // Additions: see fw/ext_supervisor.h
++  kExtAngleImplausible = 60,
++  kExtCurrentSum = 61,
++  kExtEncoderStuck = 62,
++
+   // The following are not hard faults, but instead codes that are
+   // presented while in a control mode if some factor is limiting the
+   // total output.
+diff a/fw/ext_features.h b/fw/ext_features.h
+--- a/fw/ext_features.h
++++ b/fw/ext_features.h
+@@ -0,0 +1,27 @@
++// Added to moteus by an independent study; not part of the vendor firmware.
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++#pragma once
++
++// Which additions are compiled in. Written by firmware/build.py.
++#define MOTEUS_EXT_TORQUE 0
++#define MOTEUS_EXT_REFLEX 0
++#define MOTEUS_EXT_RECORDER 0
++#define MOTEUS_EXT_SUPERVISOR 0
++#define MOTEUS_EXT_DEADTIME 0
++#define MOTEUS_EXT_SYNC 0
++
++#define MOTEUS_EXT_ANY                                             \
++  (MOTEUS_EXT_TORQUE || MOTEUS_EXT_REFLEX || MOTEUS_EXT_RECORDER || \
++   MOTEUS_EXT_SUPERVISOR || MOTEUS_EXT_DEADTIME || MOTEUS_EXT_SYNC)
+diff a/fw/moteus.cc b/fw/moteus.cc
+--- a/fw/moteus.cc
++++ b/fw/moteus.cc
+@@ -29,6 +29,7 @@
+ 
+ #include "fw/board_debug.h"
+ #include "fw/clock_manager.h"
++#include "fw/ext_features.h"
+ #include "fw/firmware_info.h"
+ #include "fw/git_info.h"
+ #include "fw/millisecond_timer.h"
+@@ -219,7 +220,13 @@
+   // Turn on our power light.
+   DigitalOut power_led(g_hw_pins.power_led, 0);
+ 
++#if (MOTEUS_EXT_TORQUE + MOTEUS_EXT_REFLEX + MOTEUS_EXT_RECORDER + \
++     MOTEUS_EXT_SUPERVISOR + MOTEUS_EXT_DEADTIME + MOTEUS_EXT_SYNC) > 1
++  // Any one addition fits in what the vendor leaves free.  Together they do not.
++  micro::SizedPool<26000> pool;
++#else
+   micro::SizedPool<24000> pool;
++#endif
+ 
+   FDCan fdcan([]() {
+       FDCan::Options options;
+diff a/fw/moteus_controller.cc b/fw/moteus_controller.cc
+--- a/fw/moteus_controller.cc
++++ b/fw/moteus_controller.cc
+@@ -18,6 +18,19 @@
+ 
+ #include "fw/aux_port.h"
+ #include "fw/drv8323.h"
++#include "fw/ext_features.h"
++#if MOTEUS_EXT_REFLEX
++#include "fw/ext_reflex.h"
++#endif
++#if MOTEUS_EXT_RECORDER
++#include "fw/ext_recorder.h"
++#endif
++#if MOTEUS_EXT_SUPERVISOR
++#include "fw/ext_supervisor.h"
++#endif
++#if MOTEUS_EXT_SYNC
++#include "fw/ext_sync.h"
++#endif
+ #include "fw/fxl6408.h"
+ #include "fw/math.h"
+ #include "fw/moteus_hw.h"
+@@ -602,7 +615,16 @@
+     // Check to see if we have a command to send out.
+     if (command_valid_) {
+       command_valid_ = false;
++#if MOTEUS_EXT_SYNC
++      if (command_at_) {
++        command_at_ = false;
++        bldc_.CommandAt(command_, command_at_us_);
++      } else {
++        bldc_.Command(command_);
++      }
++#else
+       bldc_.Command(command_);
++#endif
+     }
+     aux1_port_.Poll();
+     aux2_port_.Poll();
+@@ -617,6 +639,10 @@
+   }
+ 
+   void StartFrame() override {
++#if MOTEUS_EXT_SYNC
++    command_at_ = false;
++    bldc_.ext_sync()->FrameRead();
++#endif
+     command_valid_ = false;
+     discard_all_ = false;
+   }
+@@ -629,11 +655,91 @@
+     return kAccept;
+   }
+ 
++#if MOTEUS_EXT_ANY
++  // Registers of the additions.  Each is a 32 bit integer or a float,
++  // whatever type was asked for.
++  static constexpr uint32_t kExtFirst = 0x180;
++  static constexpr uint32_t kExtLast = 0x200;
++
++  static int32_t ExtInt(const Value& value) {
++    return std::visit([](auto a) { return static_cast<int32_t>(a); }, value);
++  }
++
++  WriteAction ExtWrite(uint32_t reg, const Value& value)
++      __attribute__((noinline)) {
++    [[maybe_unused]] const int32_t v = ExtInt(value);
++    switch (reg) {
++#if MOTEUS_EXT_REFLEX
++      case 0x180: { bldc_.ext_reflex()->Arm(v); return kSuccess; }
++#endif
++#if MOTEUS_EXT_RECORDER
++      case 0x190: { bldc_.ext_recorder()->Clear(v); return kSuccess; }
++      case 0x191: { ext_record_index_ = v; return kSuccess; }
++#endif
++#if MOTEUS_EXT_SUPERVISOR
++      case 0x1c0: { bldc_.ext_supervisor()->RequestProbe(); return kSuccess; }
++#endif
++#if MOTEUS_EXT_SYNC
++      case 0x1d0: { bldc_.ext_sync()->HostTime(v); return kSuccess; }
++      case 0x1d1: {
++        command_at_ = true;
++        command_at_us_ = v;
++        return kSuccess;
++      }
++#endif
++    }
++    return kUnknownRegister;
++  }
++
++  multiplex::MicroServer::ReadResult ExtRead(uint32_t reg)
++      __attribute__((noinline)) {
++    [[maybe_unused]] auto vi32 =
++        [](auto v) { return Value(static_cast<int32_t>(v)); };
++#if MOTEUS_EXT_RECORDER
++    if (reg >= 0x1a0 && reg < 0x1c0) {
++      return vi32(bldc_.ext_recorder()->Read(ext_record_index_, reg - 0x1a0));
++    }
++#endif
++    switch (reg) {
++#if MOTEUS_EXT_REFLEX
++      case 0x180: { return Value(bldc_.ext_reflex()->lease_s()); }
++      case 0x181: { return vi32(bldc_.ext_reflex()->cause()); }
++      case 0x182: { return vi32(bldc_.ext_reflex()->trips()); }
++#endif
++#if MOTEUS_EXT_RECORDER
++      case 0x190: { return vi32(bldc_.ext_recorder()->Status()); }
++      case 0x192: { return vi32(bldc_.ext_recorder()->missed()); }
++#endif
++#if MOTEUS_EXT_SUPERVISOR
++      case 0x1c0: { return vi32(bldc_.ext_supervisor()->probes()); }
++      case 0x1c1: { return vi32(bldc_.ext_supervisor()->counts()); }
++      case 0x1c2: { return Value(bldc_.ext_supervisor()->peak_V()); }
++      case 0x1c3: { return Value(bldc_.ext_supervisor()->sum_A()); }
++#endif
++#if MOTEUS_EXT_SYNC
++      case 0x1d0: { return vi32(bldc_.ext_sync()->syncs()); }
++      case 0x1d1: { return vi32(bldc_.ext_sync()->executed()); }
++      case 0x1d2: { return Value(bldc_.ext_sync()->error_us()); }
++      case 0x1d3: { return Value(bldc_.ext_sync()->rate()); }
++      case 0x1d4: { return vi32(bldc_.ext_sync()->unseen()); }
++      case 0x1d5: { return vi32(bldc_.ext_sync()->refused()); }
++      case 0x1d6: { return vi32(bldc_.ext_sync()->late()); }
++      case 0x1d7: { return Value(bldc_.ext_sync()->latched_position); }
++#endif
++    }
++    return static_cast<uint32_t>(1);
++  }
++#endif
++
+   WriteAction Write(multiplex::MicroServer::Register reg,
+                     const multiplex::MicroServer::Value& value) override
+       __attribute__ ((optimize("O3"))){
+     if (discard_all_) { return kDiscardRemaining; }
+ 
++#if MOTEUS_EXT_ANY
++    if (reg >= kExtFirst && reg < kExtLast) { return ExtWrite(reg, value); }
++#endif
++
+     switch (static_cast<Register>(reg)) {
+       case Register::kMode: {
+         const auto new_mode_int = ReadIntMapping(value);
+@@ -943,6 +1049,12 @@
+ 
+     auto vi32 = [](auto v) { return Value(static_cast<int32_t>(v)); };
+ 
++#if MOTEUS_EXT_ANY
++    if (reg >= kExtFirst && reg < kExtLast) {
++      return const_cast<Impl*>(this)->ExtRead(reg);
++    }
++#endif
++
+     switch (static_cast<Register>(reg)) {
+       case Register::kMode: {
+         return IntMapping(static_cast<int8_t>(bldc_.status().mode), type);
+@@ -1323,6 +1435,13 @@
+   Uuid* const uuid_;
+ 
+   bool command_valid_ = false;
++#if MOTEUS_EXT_RECORDER
++  uint32_t ext_record_index_ = 0;
++#endif
++#if MOTEUS_EXT_SYNC
++  bool command_at_ = false;
++  int32_t command_at_us_ = 0;
++#endif
+   bool discard_all_ = false;
+   BldcServo::CommandData command_;
+ 

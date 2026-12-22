@@ -1,0 +1,7 @@
+# name url commit license(as stated upstream) inspected-UTC-date
+moteus https://github.com/mjbots/moteus dfd74db65ce33b8e8a7bd9c37afc32e2ed7a1fe5 Apache-2.0 2026-12-21
+bldc https://github.com/vedderb/bldc 87253a999e5a1b48315ca1260bdeacd83d8dc847 GPL-3.0-or-later 2026-12-21
+mjlib https://github.com/mjbots/mjlib b6f70e6042a3e6a06fe13fbc4b0cee880b1a47f8 Apache-2.0 2026-12-21
+Arduino-FOC https://github.com/simplefoc/Arduino-FOC b3d8f3931342ae68a980d0140e24b9048eba098b MIT 2026-12-21
+ODrive https://github.com/odriverobotics/ODrive 3a2e4dd1bfbda9e4c534d5c7d8428a99c361e783 MIT 2026-12-21
+bam https://github.com/Rhoban/bam a3d02daa3d97c0af5736bc9f47b3209537db7141 Apache-2.0 2026-12-21

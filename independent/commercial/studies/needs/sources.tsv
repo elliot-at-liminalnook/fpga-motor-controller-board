@@ -1,0 +1,40 @@
+key	path	what
+BUY	^docs/rev-c/BUYER-INTERFACE.md	Project audit of maker board files
+ARC	@docs/independent-commercial/ARCHITECTURE.md	Our paper design of a branch card
+MKT	@docs/independent-commercial/MARKET.md	Survey of maker pages
+EMU	emulator/README.md	Maker firmware in the maker's emulator
+ADA	adapters/moteus/README.md	Maker control code on our bench, and board constants
+FEAT	evidence/moteus/features.json	Maker control code on our bench
+FAUL	evidence/moteus/faults.json	Maker control code on our bench
+CURR	evidence/moteus/current.json	Maker control code on our bench
+COGG	evidence/moteus/cogging.json	Maker control code on our bench
+IMPE	evidence/moteus/impedance.json	Maker control code on our bench
+CFG	~docs/reference/configuration.md	Maker manual
+REGS	~docs/protocol/registers.md	Maker manual
+DUAL	~docs/guides/dual-encoders.md	Maker manual
+ELEC	~docs/guides/electrical-setup.md	Maker manual
+CAL	~docs/guides/calibration.md	Maker manual
+THEO	~docs/reference/theory.md	Maker manual
+NEED	studies/fleet/results/need.json	Our fleet simulation
+PERM	^docs/rev-c/PERMISSION.md	Project simulation
+BAUD	^docs/rev-b/AUDIT.md	Project simulation of the A and B stages
+REDU	^docs/rev-e/REDUCTION.md	Project thermal model
+INTL	^docs/rev-e/INTERLOCK.md	Project calculation
+SUPP	^docs/rev-c/SUPPORT.md	Project simulation
+POL	^docs/rev-e/POLARITY.md	Project simulation
+STIM	^docs/rev-e/STIMULUS.md	Project simulation
+INCR	^docs/rev-e/INCREMENTS.md	Project simulation
+APER	^docs/rev-e/APERTURE.md	Project simulation
+ANGL	^docs/rev-e/ANGLE.md	Project simulation
+RDET	^reve/evidence/reduction-detail.csv	Project thermal model, every case
+RCHK	^reve/evidence/returns-checks.csv	Project linear loop study, summary
+HIST	^docs/rev-e/HISTORY.md	Project summary of its simulations
+EMBD	^docs/rev-c/force/affordable/team/EMBED2.md	Project simulation
+REAC	^docs/rev-c/REACTION.md	Project simulation
+AUTH	^docs/rev-e/AUTHORITY.md	Project simulation
+CMDS	^docs/rev-c/COMMANDS.md	Project simulation
+SYNC	^docs/rev-c/SYNCHRONY.md	Project simulation
+RECO	^docs/rev-c/RECORDER.md	Project simulation
+BRUS	^docs/rev-d/CURRENT.md	Project simulation
+REQS	^REQUIREMENTS.md	Project state: no released board
+PATC	studies/needs/patched.jsonl	Maker firmware with our patches, in the maker's emulator

@@ -1,0 +1,8 @@
+{
+"label": "our calculation",
+"truth_per_500h": 6.25,
+"promised": 0.95,
+"hours_as_if_independent": 0.7725,
+"by_machine_with_known_repeat_rate": 1.0,
+"redraw_of_machines_then_hours": 0.7725
+}

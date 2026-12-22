@@ -1,0 +1,4625 @@
+{
+ "label": "estimate",
+ "unit": "expected events in 500 powered hours",
+ "inputs": 53,
+ "judgement_inputs": 45,
+ "one_joint": {
+  "bought": {
+   "name": "Bought drive alone",
+   "runaway": {
+    "likely": 0.0294,
+    "p5_p50_p95": [
+     0.0116,
+     0.041,
+     0.144
+    ],
+    "share": {
+     "operator command": 0.368,
+     "firmware bug, all axes": 0.306,
+     "wrong setting": 0.294,
+     "hardware design flaw, all axes": 0.023,
+     "wiring or connector": 0.0062,
+     "frozen processor, load rises": 0.00287,
+     "sensor chip": 3.1e-05
+    }
+   },
+   "drop": {
+    "likely": 0.000389,
+    "p5_p50_p95": [
+     5.89e-05,
+     0.00061,
+     0.00657
+    ],
+    "share": {
+     "drive killed by surge": 0.386,
+     "transistor or driver short": 0.28,
+     "wiring or sensor fault": 0.245,
+     "runaway that was stopped": 0.084,
+     "processor stopped": 0.00563
+    }
+   },
+   "battery_short": {
+    "likely": 0.000163,
+    "p5_p50_p95": [
+     2.18e-05,
+     0.00021,
+     0.00199
+    ],
+    "share": {
+     "transistor, overstressed": 0.689,
+     "design flaw": 0.293,
+     "transistor, random": 0.0182,
+     "gate driver stuck on": 0.000471
+    }
+   },
+   "drives_destroyed": {
+    "likely": 0.0295,
+    "p5_p50_p95": [
+     0.00986,
+     0.0405,
+     0.129
+    ],
+    "share": {
+     "surge": 0.508,
+     "overstress": 0.339,
+     "design flaw": 0.144,
+     "random part failure": 0.00978
+    }
+   },
+   "no_drive": {
+    "likely": 0.0389,
+    "p5_p50_p95": [
+     0.0205,
+     0.0649,
+     0.159
+    ],
+    "share": {
+     "drive killed by surge": 0.386,
+     "transistor or driver short": 0.28,
+     "wiring or sensor fault": 0.245,
+     "runaway that was stopped": 0.084,
+     "processor stopped": 0.00563
+    }
+   },
+   "shorted": {
+    "likely": 0.0109,
+    "p5_p50_p95": [
+     0.00288,
+     0.0128,
+     0.0628
+    ],
+    "share": {
+     "transistor, overstressed": 0.689,
+     "design flaw": 0.293,
+     "transistor, random": 0.0182,
+     "gate driver stuck on": 0.000471
+    }
+   },
+   "several_joints_run_away": {
+    "likely": 0.00968,
+    "p5_p50_p95": [
+     0.00164,
+     0.00953,
+     0.038
+    ],
+    "share": {
+     "shared cause": 1.0
+    }
+   },
+   "chance_fewer_than_bought_alone": {
+    "runaway": 0.0,
+    "runaway plus drop": 0.0
+   },
+   "chance_top_runaway_cause": {
+    "sensor chip": 0.0,
+    "wiring or connector": 0.00195,
+    "frozen processor, load rises": 0.0013,
+    "wrong setting": 0.246,
+    "operator command": 0.456,
+    "firmware bug, all axes": 0.292,
+    "hardware design flaw, all axes": 0.0024
+   }
+  },
+  "bought+cut": {
+   "name": "Bought drive, separate watcher card, supply cut and clamp",
+   "runaway": {
+    "likely": 0.00952,
+    "p5_p50_p95": [
+     0.00303,
+     0.0131,
+     0.0752
+    ],
+    "share": {
+     "operator command": 0.69,
+     "wrong setting": 0.187,
+     "firmware bug, all axes": 0.112,
+     "hardware design flaw, all axes": 0.00837,
+     "wiring or connector": 0.00226,
+     "frozen processor, load rises": 0.00105,
+     "sensor chip": 1.13e-05
+    }
+   },
+   "drop": {
+    "likely": 0.0114,
+    "p5_p50_p95": [
+     0.000835,
+     0.0133,
+     0.24
+    ],
+    "share": {
+     "false stop": 0.874,
+     "flaw in the new card": 0.0874,
+     "runaway that was stopped": 0.0202,
+     "transistor or driver short": 0.00952,
+     "wiring or sensor fault": 0.00831,
+     "drive killed by surge": 0.000655,
+     "processor stopped": 0.000191
+    }
+   },
+   "battery_short": {
+    "likely": 0.00113,
+    "p5_p50_p95": [
+     0.000118,
+     0.00105,
+     0.00795
+    ],
+    "share": {
+     "flaw in the new card": 0.997,
+     "transistor, overstressed": 0.00199,
+     "design flaw": 0.000848,
+     "transistor, random": 5.26e-05,
+     "gate driver stuck on": 1.36e-06
+    }
+   },
+   "drives_destroyed": {
+    "likely": 0.0453,
+    "p5_p50_p95": [
+     0.0165,
+     0.0561,
+     0.153
+    ],
+    "share": {
+     "flaw in the new card": 0.662,
+     "overstress": 0.221,
+     "design flaw": 0.0938,
+     "surge": 0.0166,
+     "random part failure": 0.00638
+    }
+   },
+   "no_drive": {
+    "likely": 1.14,
+    "p5_p50_p95": [
+     0.283,
+     1.22,
+     8.13
+    ],
+    "share": {
+     "false stop": 0.874,
+     "flaw in the new card": 0.0874,
+     "runaway that was stopped": 0.0202,
+     "transistor or driver short": 0.00952,
+     "wiring or sensor fault": 0.00831,
+     "drive killed by surge": 0.000655,
+     "processor stopped": 0.000191
+    }
+   },
+   "shorted": {
+    "likely": 0.0109,
+    "p5_p50_p95": [
+     0.00288,
+     0.0128,
+     0.0628
+    ],
+    "share": {
+     "transistor, overstressed": 0.689,
+     "design flaw": 0.293,
+     "transistor, random": 0.0182,
+     "gate driver stuck on": 0.000471
+    }
+   },
+   "several_joints_run_away": {
+    "likely": 0.00114,
+    "p5_p50_p95": [
+     0.000157,
+     0.00122,
+     0.00736
+    ],
+    "share": {
+     "shared cause": 1.0
+    }
+   },
+   "chance_fewer_than_bought_alone": {
+    "runaway": 1.0,
+    "runaway plus drop": 0.641
+   },
+   "chance_top_runaway_cause": {
+    "sensor chip": 0.0,
+    "wiring or connector": 0.00045,
+    "frozen processor, load rises": 5e-05,
+    "wrong setting": 0.176,
+    "operator command": 0.722,
+    "firmware bug, all axes": 0.101,
+    "hardware design flaw, all axes": 0.00045
+   }
+  },
+  "bought+modules": {
+   "name": "The same from bought modules, with a slow contactor",
+   "runaway": {
+    "likely": 0.0195,
+    "p5_p50_p95": [
+     0.00702,
+     0.0267,
+     0.11
+    ],
+    "share": {
+     "operator command": 0.446,
+     "wrong setting": 0.268,
+     "firmware bug, all axes": 0.259,
+     "hardware design flaw, all axes": 0.0194,
+     "wiring or connector": 0.00524,
+     "frozen processor, load rises": 0.00242,
+     "sensor chip": 2.62e-05
+    }
+   },
+   "drop": {
+    "likely": 0.0103,
+    "p5_p50_p95": [
+     0.000592,
+     0.0112,
+     0.234
+    ],
+    "share": {
+     "false stop": 0.967,
+     "runaway that was stopped": 0.0128,
+     "transistor or driver short": 0.0105,
+     "wiring or sensor fault": 0.00919,
+     "drive killed by surge": 0.000725,
+     "processor stopped": 0.000211
+    }
+   },
+   "battery_short": {
+    "likely": 3.27e-06,
+    "p5_p50_p95": [
+     2.15e-07,
+     3.9e-06,
+     5.83e-05
+    ],
+    "share": {
+     "transistor, overstressed": 0.689,
+     "design flaw": 0.293,
+     "transistor, random": 0.0182,
+     "gate driver stuck on": 0.000471
+    }
+   },
+   "drives_destroyed": {
+    "likely": 0.0153,
+    "p5_p50_p95": [
+     0.00515,
+     0.0195,
+     0.0871
+    ],
+    "share": {
+     "overstress": 0.654,
+     "design flaw": 0.278,
+     "surge": 0.0491,
+     "random part failure": 0.0189
+    }
+   },
+   "no_drive": {
+    "likely": 1.03,
+    "p5_p50_p95": [
+     0.187,
+     1.08,
+     8.0
+    ],
+    "share": {
+     "false stop": 0.967,
+     "runaway that was stopped": 0.0128,
+     "transistor or driver short": 0.0105,
+     "wiring or sensor fault": 0.00919,
+     "drive killed by surge": 0.000725,
+     "processor stopped": 0.000211
+    }
+   },
+   "shorted": {
+    "likely": 0.0109,
+    "p5_p50_p95": [
+     0.00288,
+     0.0128,
+     0.0628
+    ],
+    "share": {
+     "transistor, overstressed": 0.689,
+     "design flaw": 0.293,
+     "transistor, random": 0.0182,
+     "gate driver stuck on": 0.000471
+    }
+   },
+   "several_joints_run_away": {
+    "likely": 0.00541,
+    "p5_p50_p95": [
+     0.000807,
+     0.00508,
+     0.0236
+    ],
+    "share": {
+     "shared cause": 1.0
+    }
+   },
+   "chance_fewer_than_bought_alone": {
+    "runaway": 1.0,
+    "runaway plus drop": 0.529
+   },
+   "chance_top_runaway_cause": {
+    "sensor chip": 0.0,
+    "wiring or connector": 0.0013,
+    "frozen processor, load rises": 0.0007,
+    "wrong setting": 0.224,
+    "operator command": 0.54,
+    "firmware bug, all axes": 0.232,
+    "hardware design flaw, all axes": 0.00155
+   }
+  },
+  "bought+reset": {
+   "name": "Bought drive, separate watcher, a reset lead to each drive, clamp, main contactor as backup",
+   "runaway": {
+    "likely": 0.00963,
+    "p5_p50_p95": [
+     0.00317,
+     0.0135,
+     0.0762
+    ],
+    "share": {
+     "operator command": 0.684,
+     "wrong setting": 0.188,
+     "firmware bug, all axes": 0.114,
+     "hardware design flaw, all axes": 0.0116,
+     "wiring or connector": 0.0023,
+     "frozen processor, load rises": 0.00107,
+     "sensor chip": 1.15e-05
+    }
+   },
+   "drop": {
+    "likely": 0.0114,
+    "p5_p50_p95": [
+     0.000835,
+     0.0133,
+     0.241
+    ],
+    "share": {
+     "false stop": 0.874,
+     "flaw in the new card": 0.0874,
+     "runaway that was stopped": 0.0201,
+     "transistor or driver short": 0.00952,
+     "wiring or sensor fault": 0.00831,
+     "drive killed by surge": 0.000655,
+     "processor stopped": 0.000191
+    }
+   },
+   "battery_short": {
+    "likely": 3.92e-06,
+    "p5_p50_p95": [
+     3.09e-07,
+     5.21e-06,
+     8.83e-05
+    ],
+    "share": {
+     "transistor, overstressed": 0.689,
+     "design flaw": 0.293,
+     "transistor, random": 0.0182,
+     "gate driver stuck on": 0.000471
+    }
+   },
+   "drives_destroyed": {
+    "likely": 0.0153,
+    "p5_p50_p95": [
+     0.00515,
+     0.0195,
+     0.0871
+    ],
+    "share": {
+     "overstress": 0.654,
+     "design flaw": 0.278,
+     "surge": 0.0491,
+     "random part failure": 0.0189
+    }
+   },
+   "no_drive": {
+    "likely": 1.14,
+    "p5_p50_p95": [
+     0.283,
+     1.22,
+     8.12
+    ],
+    "share": {
+     "false stop": 0.874,
+     "flaw in the new card": 0.0874,
+     "runaway that was stopped": 0.0201,
+     "transistor or driver short": 0.00952,
+     "wiring or sensor fault": 0.00831,
+     "drive killed by surge": 0.000655,
+     "processor stopped": 0.000191
+    }
+   },
+   "shorted": {
+    "likely": 0.0109,
+    "p5_p50_p95": [
+     0.00288,
+     0.0128,
+     0.0628
+    ],
+    "share": {
+     "transistor, overstressed": 0.689,
+     "design flaw": 0.293,
+     "transistor, random": 0.0182,
+     "gate driver stuck on": 0.000471
+    }
+   },
+   "several_joints_run_away": {
+    "likely": 0.00121,
+    "p5_p50_p95": [
+     0.000201,
+     0.00138,
+     0.00777
+    ],
+    "share": {
+     "shared cause": 1.0
+    }
+   },
+   "chance_fewer_than_bought_alone": {
+    "runaway": 1.0,
+    "runaway plus drop": 0.638
+   },
+   "chance_top_runaway_cause": {
+    "sensor chip": 0.0,
+    "wiring or connector": 0.00045,
+    "frozen processor, load rises": 0.0001,
+    "wrong setting": 0.177,
+    "operator command": 0.715,
+    "firmware bug, all axes": 0.106,
+    "hardware design flaw, all axes": 0.0009
+   }
+  },
+  "certified": {
+   "name": "Certified torque-off drive, nothing watching",
+   "runaway": {
+    "likely": 0.0294,
+    "p5_p50_p95": [
+     0.0116,
+     0.041,
+     0.144
+    ],
+    "share": {
+     "operator command": 0.368,
+     "firmware bug, all axes": 0.306,
+     "wrong setting": 0.294,
+     "hardware design flaw, all axes": 0.023,
+     "wiring or connector": 0.0062,
+     "frozen processor, load rises": 0.00287,
+     "sensor chip": 3.1e-05
+    }
+   },
+   "drop": {
+    "likely": 0.000389,
+    "p5_p50_p95": [
+     5.89e-05,
+     0.00061,
+     0.00657
+    ],
+    "share": {
+     "drive killed by surge": 0.386,
+     "transistor or driver short": 0.28,
+     "wiring or sensor fault": 0.245,
+     "runaway that was stopped": 0.084,
+     "processor stopped": 0.00563
+    }
+   },
+   "battery_short": {
+    "likely": 0.000163,
+    "p5_p50_p95": [
+     2.18e-05,
+     0.00021,
+     0.00199
+    ],
+    "share": {
+     "transistor, overstressed": 0.689,
+     "design flaw": 0.293,
+     "transistor, random": 0.0182,
+     "gate driver stuck on": 0.000471
+    }
+   },
+   "drives_destroyed": {
+    "likely": 0.0295,
+    "p5_p50_p95": [
+     0.00986,
+     0.0405,
+     0.129
+    ],
+    "share": {
+     "surge": 0.508,
+     "overstress": 0.339,
+     "design flaw": 0.144,
+     "random part failure": 0.00978
+    }
+   },
+   "no_drive": {
+    "likely": 0.0389,
+    "p5_p50_p95": [
+     0.0205,
+     0.0649,
+     0.159
+    ],
+    "share": {
+     "drive killed by surge": 0.386,
+     "transistor or driver short": 0.28,
+     "wiring or sensor fault": 0.245,
+     "runaway that was stopped": 0.084,
+     "processor stopped": 0.00563
+    }
+   },
+   "shorted": {
+    "likely": 0.0109,
+    "p5_p50_p95": [
+     0.00288,
+     0.0128,
+     0.0628
+    ],
+    "share": {
+     "transistor, overstressed": 0.689,
+     "design flaw": 0.293,
+     "transistor, random": 0.0182,
+     "gate driver stuck on": 0.000471
+    }
+   },
+   "several_joints_run_away": {
+    "likely": 0.00968,
+    "p5_p50_p95": [
+     0.00164,
+     0.00953,
+     0.038
+    ],
+    "share": {
+     "shared cause": 1.0
+    }
+   },
+   "chance_fewer_than_bought_alone": {
+    "runaway": 0.0,
+    "runaway plus drop": 0.0
+   },
+   "chance_top_runaway_cause": {
+    "sensor chip": 0.0,
+    "wiring or connector": 0.00195,
+    "frozen processor, load rises": 0.0013,
+    "wrong setting": 0.246,
+    "operator command": 0.456,
+    "firmware bug, all axes": 0.292,
+    "hardware design flaw, all axes": 0.0024
+   }
+  },
+  "certified+watch": {
+   "name": "Certified torque-off drive plus the same watcher",
+   "runaway": {
+    "likely": 0.0094,
+    "p5_p50_p95": [
+     0.00296,
+     0.0129,
+     0.0746
+    ],
+    "share": {
+     "operator command": 0.696,
+     "wrong setting": 0.185,
+     "firmware bug, all axes": 0.108,
+     "hardware design flaw, all axes": 0.00808,
+     "wiring or connector": 0.00218,
+     "frozen processor, load rises": 0.00101,
+     "sensor chip": 1.09e-05
+    }
+   },
+   "drop": {
+    "likely": 0.0106,
+    "p5_p50_p95": [
+     0.000672,
+     0.0119,
+     0.235
+    ],
+    "share": {
+     "false stop": 0.944,
+     "runaway that was stopped": 0.022,
+     "drive killed by surge": 0.0142,
+     "transistor or driver short": 0.0103,
+     "wiring or sensor fault": 0.00898,
+     "processor stopped": 0.000207
+    }
+   },
+   "battery_short": {
+    "likely": 0.000163,
+    "p5_p50_p95": [
+     2.18e-05,
+     0.00021,
+     0.00199
+    ],
+    "share": {
+     "transistor, overstressed": 0.689,
+     "design flaw": 0.293,
+     "transistor, random": 0.0182,
+     "gate driver stuck on": 0.000471
+    }
+   },
+   "drives_destroyed": {
+    "likely": 0.0295,
+    "p5_p50_p95": [
+     0.00986,
+     0.0405,
+     0.129
+    ],
+    "share": {
+     "surge": 0.508,
+     "overstress": 0.339,
+     "design flaw": 0.144,
+     "random part failure": 0.00978
+    }
+   },
+   "no_drive": {
+    "likely": 1.06,
+    "p5_p50_p95": [
+     0.219,
+     1.12,
+     8.03
+    ],
+    "share": {
+     "false stop": 0.944,
+     "runaway that was stopped": 0.022,
+     "drive killed by surge": 0.0142,
+     "transistor or driver short": 0.0103,
+     "wiring or sensor fault": 0.00898,
+     "processor stopped": 0.000207
+    }
+   },
+   "shorted": {
+    "likely": 0.0109,
+    "p5_p50_p95": [
+     0.00288,
+     0.0128,
+     0.0628
+    ],
+    "share": {
+     "transistor, overstressed": 0.689,
+     "design flaw": 0.293,
+     "transistor, random": 0.0182,
+     "gate driver stuck on": 0.000471
+    }
+   },
+   "several_joints_run_away": {
+    "likely": 0.00109,
+    "p5_p50_p95": [
+     0.000149,
+     0.00117,
+     0.00706
+    ],
+    "share": {
+     "shared cause": 1.0
+    }
+   },
+   "chance_fewer_than_bought_alone": {
+    "runaway": 1.0,
+    "runaway plus drop": 0.664
+   },
+   "chance_top_runaway_cause": {
+    "sensor chip": 0.0,
+    "wiring or connector": 0.00045,
+    "frozen processor, load rises": 5e-05,
+    "wrong setting": 0.174,
+    "operator command": 0.728,
+    "firmware bug, all axes": 0.0972,
+    "hardware design flaw, all axes": 0.0004
+   }
+  },
+  "custom": {
+   "name": "Revision E custom drive with its own veto, first build",
+   "runaway": {
+    "likely": 0.0245,
+    "p5_p50_p95": [
+     0.00863,
+     0.0336,
+     0.128
+    ],
+    "share": {
+     "firmware bug, all axes": 0.52,
+     "operator command": 0.268,
+     "hardware design flaw, all axes": 0.137,
+     "wrong setting": 0.0738,
+     "wiring or connector": 0.000904,
+     "frozen processor, load rises": 0.000418,
+     "sensor chip": 4.52e-06
+    }
+   },
+   "drop": {
+    "likely": 0.012,
+    "p5_p50_p95": [
+     0.00095,
+     0.0144,
+     0.244
+    ],
+    "share": {
+     "false stop": 0.832,
+     "transistor or driver short": 0.086,
+     "runaway that was stopped": 0.0728,
+     "wiring or sensor fault": 0.00792,
+     "drive killed by surge": 0.000624,
+     "processor stopped": 0.000182
+    }
+   },
+   "battery_short": {
+    "likely": 0.000107,
+    "p5_p50_p95": [
+     9.95e-06,
+     0.000118,
+     0.00117
+    ],
+    "share": {
+     "design flaw": 0.974,
+     "transistor, overstressed": 0.0252,
+     "transistor, random": 0.000665,
+     "gate driver stuck on": 1.72e-05
+    }
+   },
+   "drives_destroyed": {
+    "likely": 0.139,
+    "p5_p50_p95": [
+     0.0398,
+     0.146,
+     0.398
+    ],
+    "share": {
+     "design flaw": 0.92,
+     "overstress": 0.0722,
+     "surge": 0.00541,
+     "random part failure": 0.00209
+    }
+   },
+   "no_drive": {
+    "likely": 1.2,
+    "p5_p50_p95": [
+     0.326,
+     1.29,
+     8.18
+    ],
+    "share": {
+     "false stop": 0.832,
+     "transistor or driver short": 0.086,
+     "runaway that was stopped": 0.0728,
+     "wiring or sensor fault": 0.00792,
+     "drive killed by surge": 0.000624,
+     "processor stopped": 0.000182
+    }
+   },
+   "shorted": {
+    "likely": 0.103,
+    "p5_p50_p95": [
+     0.0269,
+     0.104,
+     0.304
+    ],
+    "share": {
+     "design flaw": 0.925,
+     "transistor, overstressed": 0.0726,
+     "transistor, random": 0.00192,
+     "gate driver stuck on": 4.96e-05
+    }
+   },
+   "several_joints_run_away": {
+    "likely": 0.0161,
+    "p5_p50_p95": [
+     0.00268,
+     0.0161,
+     0.0829
+    ],
+    "share": {
+     "shared cause": 1.0
+    }
+   },
+   "chance_fewer_than_bought_alone": {
+    "runaway": 0.657,
+    "runaway plus drop": 0.371
+   },
+   "chance_top_runaway_cause": {
+    "sensor chip": 0.0,
+    "wiring or connector": 0.0001,
+    "frozen processor, load rises": 0.0,
+    "wrong setting": 0.0527,
+    "operator command": 0.368,
+    "firmware bug, all axes": 0.445,
+    "hardware design flaw, all axes": 0.134
+   }
+  },
+  "custom port": {
+   "name": "Revision E board, first build, running established open firmware",
+   "runaway": {
+    "likely": 0.014,
+    "p5_p50_p95": [
+     0.00637,
+     0.0221,
+     0.0858
+    ],
+    "share": {
+     "operator command": 0.472,
+     "hardware design flaw, all axes": 0.24,
+     "firmware bug, all axes": 0.156,
+     "wrong setting": 0.13,
+     "wiring or connector": 0.00159,
+     "frozen processor, load rises": 0.000735,
+     "sensor chip": 7.94e-06
+    }
+   },
+   "drop": {
+    "likely": 0.0116,
+    "p5_p50_p95": [
+     0.000883,
+     0.0137,
+     0.241
+    ],
+    "share": {
+     "false stop": 0.859,
+     "transistor or driver short": 0.0888,
+     "runaway that was stopped": 0.0432,
+     "wiring or sensor fault": 0.00817,
+     "drive killed by surge": 0.000644,
+     "processor stopped": 0.000188
+    }
+   },
+   "battery_short": {
+    "likely": 0.000107,
+    "p5_p50_p95": [
+     9.95e-06,
+     0.000118,
+     0.00117
+    ],
+    "share": {
+     "design flaw": 0.974,
+     "transistor, overstressed": 0.0252,
+     "transistor, random": 0.000665,
+     "gate driver stuck on": 1.72e-05
+    }
+   },
+   "drives_destroyed": {
+    "likely": 0.139,
+    "p5_p50_p95": [
+     0.0398,
+     0.146,
+     0.398
+    ],
+    "share": {
+     "design flaw": 0.92,
+     "overstress": 0.0722,
+     "surge": 0.00541,
+     "random part failure": 0.00209
+    }
+   },
+   "no_drive": {
+    "likely": 1.16,
+    "p5_p50_p95": [
+     0.3,
+     1.25,
+     8.14
+    ],
+    "share": {
+     "false stop": 0.859,
+     "transistor or driver short": 0.0888,
+     "runaway that was stopped": 0.0432,
+     "wiring or sensor fault": 0.00817,
+     "drive killed by surge": 0.000644,
+     "processor stopped": 0.000188
+    }
+   },
+   "shorted": {
+    "likely": 0.103,
+    "p5_p50_p95": [
+     0.0269,
+     0.104,
+     0.304
+    ],
+    "share": {
+     "design flaw": 0.925,
+     "transistor, overstressed": 0.0726,
+     "transistor, random": 0.00192,
+     "gate driver stuck on": 4.96e-05
+    }
+   },
+   "several_joints_run_away": {
+    "likely": 0.00552,
+    "p5_p50_p95": [
+     0.00162,
+     0.00764,
+     0.0292
+    ],
+    "share": {
+     "shared cause": 1.0
+    }
+   },
+   "chance_fewer_than_bought_alone": {
+    "runaway": 0.889,
+    "runaway plus drop": 0.515
+   },
+   "chance_top_runaway_cause": {
+    "sensor chip": 0.0,
+    "wiring or connector": 5e-05,
+    "frozen processor, load rises": 0.0,
+    "wrong setting": 0.0969,
+    "operator command": 0.524,
+    "firmware bug, all axes": 0.144,
+    "hardware design flaw, all axes": 0.235
+   }
+  },
+  "custom mature": {
+   "name": "Revision E after its bugs and flaws match a sold drive",
+   "runaway": {
+    "likely": 0.00955,
+    "p5_p50_p95": [
+     0.00308,
+     0.0132,
+     0.0753
+    ],
+    "share": {
+     "operator command": 0.688,
+     "wrong setting": 0.187,
+     "firmware bug, all axes": 0.111,
+     "hardware design flaw, all axes": 0.0115,
+     "wiring or connector": 0.00225,
+     "frozen processor, load rises": 0.00104,
+     "sensor chip": 1.13e-05
+    }
+   },
+   "drop": {
+    "likely": 0.0104,
+    "p5_p50_p95": [
+     0.000622,
+     0.0115,
+     0.235
+    ],
+    "share": {
+     "false stop": 0.957,
+     "runaway that was stopped": 0.0221,
+     "transistor or driver short": 0.0104,
+     "wiring or sensor fault": 0.00911,
+     "drive killed by surge": 0.000718,
+     "processor stopped": 0.000209
+    }
+   },
+   "battery_short": {
+    "likely": 3.27e-06,
+    "p5_p50_p95": [
+     2.15e-07,
+     3.9e-06,
+     5.83e-05
+    ],
+    "share": {
+     "transistor, overstressed": 0.689,
+     "design flaw": 0.293,
+     "transistor, random": 0.0182,
+     "gate driver stuck on": 0.000471
+    }
+   },
+   "drives_destroyed": {
+    "likely": 0.0153,
+    "p5_p50_p95": [
+     0.00515,
+     0.0195,
+     0.0871
+    ],
+    "share": {
+     "overstress": 0.654,
+     "design flaw": 0.278,
+     "surge": 0.0491,
+     "random part failure": 0.0189
+    }
+   },
+   "no_drive": {
+    "likely": 1.04,
+    "p5_p50_p95": [
+     0.2,
+     1.09,
+     8.01
+    ],
+    "share": {
+     "false stop": 0.957,
+     "runaway that was stopped": 0.0221,
+     "transistor or driver short": 0.0104,
+     "wiring or sensor fault": 0.00911,
+     "drive killed by surge": 0.000718,
+     "processor stopped": 0.000209
+    }
+   },
+   "shorted": {
+    "likely": 0.0109,
+    "p5_p50_p95": [
+     0.00288,
+     0.0128,
+     0.0628
+    ],
+    "share": {
+     "transistor, overstressed": 0.689,
+     "design flaw": 0.293,
+     "transistor, random": 0.0182,
+     "gate driver stuck on": 0.000471
+    }
+   },
+   "several_joints_run_away": {
+    "likely": 0.00117,
+    "p5_p50_p95": [
+     0.000188,
+     0.00129,
+     0.00739
+    ],
+    "share": {
+     "shared cause": 1.0
+    }
+   },
+   "chance_fewer_than_bought_alone": {
+    "runaway": 1.0,
+    "runaway plus drop": 0.667
+   },
+   "chance_top_runaway_cause": {
+    "sensor chip": 0.0,
+    "wiring or connector": 0.00045,
+    "frozen processor, load rises": 5e-05,
+    "wrong setting": 0.175,
+    "operator command": 0.722,
+    "firmware bug, all axes": 0.101,
+    "hardware design flaw, all axes": 0.00105
+   }
+  },
+  "compare": {
+   "chance_fewest_runaways_of_the_main_five": {
+    "bought": 0.0,
+    "bought+cut": 0.626,
+    "bought+reset": 0.341,
+    "custom": 0.0259,
+    "custom port": 0.0072
+   },
+   "custom_first_build_over_bought_with_cut": [
+    1.03,
+    2.03,
+    10.5
+   ],
+   "custom_mature_over_bought_with_cut": [
+    1.0,
+    1.0,
+    1.03
+   ],
+   "chance_custom_first_build_beats_bought_with_cut": 0.0335,
+   "chance_custom_first_build_beats_bought_alone": 0.657,
+   "what_moves_that_ratio": {
+    "defects": 0.425,
+    "slip_harm": -0.357,
+    "kloc": 0.336,
+    "bug_harm": 0.312,
+    "slip": -0.309,
+    "flaw_custom": 0.216
+   },
+   "what_moves_bought_with_cut": {
+    "slip_harm": 0.579,
+    "slip": 0.499,
+    "sessions": 0.315,
+    "hep": 0.2,
+    "watch": -0.161,
+    "bug_vendor": 0.159
+   }
+  },
+  "pairs": {
+   "as_found": {
+    "likely": {
+     "bought": {
+      "runaway": 0.0294,
+      "runaway_plus_drop": 0.0298
+     },
+     "bought+cut": {
+      "runaway": 0.00952,
+      "runaway_plus_drop": 0.021
+     },
+     "bought+modules": {
+      "runaway": 0.0195,
+      "runaway_plus_drop": 0.0298
+     },
+     "bought+reset": {
+      "runaway": 0.00963,
+      "runaway_plus_drop": 0.0211
+     },
+     "certified": {
+      "runaway": 0.0294,
+      "runaway_plus_drop": 0.0298
+     },
+     "certified+watch": {
+      "runaway": 0.0094,
+      "runaway_plus_drop": 0.02
+     },
+     "custom": {
+      "runaway": 0.0245,
+      "runaway_plus_drop": 0.0365
+     },
+     "custom port": {
+      "runaway": 0.014,
+      "runaway_plus_drop": 0.0256
+     },
+     "custom mature": {
+      "runaway": 0.00955,
+      "runaway_plus_drop": 0.02
+     },
+     "custom, whole branch": {
+      "runaway": 0.0245,
+      "runaway_plus_drop": 0.0365
+     },
+     "custom port, whole branch": {
+      "runaway": 0.014,
+      "runaway_plus_drop": 0.0256
+     }
+    },
+    "chance": {
+     "bought+cut beats custom": {
+      "runaway": 0.967,
+      "runaway_plus_drop": 0.933
+     },
+     "bought+cut beats custom, whole branch": {
+      "runaway": 0.967,
+      "runaway_plus_drop": 0.933
+     },
+     "bought+cut beats custom port": {
+      "runaway": 0.979,
+      "runaway_plus_drop": 0.902
+     },
+     "bought+modules beats custom": {
+      "runaway": 0.557,
+      "runaway_plus_drop": 0.621
+     },
+     "bought+reset beats custom": {
+      "runaway": 0.955,
+      "runaway_plus_drop": 0.922
+     },
+     "bought+reset beats custom port": {
+      "runaway": 0.953,
+      "runaway_plus_drop": 0.878
+     },
+     "bought+reset beats bought+cut": {
+      "runaway": 0.354,
+      "runaway_plus_drop": 0.354
+     },
+     "custom beats bought": {
+      "runaway": 0.657,
+      "runaway_plus_drop": 0.371
+     },
+     "bought+cut beats bought": {
+      "runaway": 1.0,
+      "runaway_plus_drop": 0.641
+     },
+     "bought+reset beats bought": {
+      "runaway": 1.0,
+      "runaway_plus_drop": 0.638
+     },
+     "bought+modules beats bought": {
+      "runaway": 1.0,
+      "runaway_plus_drop": 0.529
+     }
+    }
+   },
+   "same_cheap_steps": {
+    "likely": {
+     "bought": {
+      "runaway": 0.0174,
+      "runaway_plus_drop": 0.0178
+     },
+     "bought+cut": {
+      "runaway": 0.00489,
+      "runaway_plus_drop": 0.0162
+     },
+     "bought+modules": {
+      "runaway": 0.0111,
+      "runaway_plus_drop": 0.0214
+     },
+     "bought+reset": {
+      "runaway": 0.00497,
+      "runaway_plus_drop": 0.0163
+     },
+     "certified": {
+      "runaway": 0.0174,
+      "runaway_plus_drop": 0.0178
+     },
+     "certified+watch": {
+      "runaway": 0.00481,
+      "runaway_plus_drop": 0.0153
+     },
+     "custom": {
+      "runaway": 0.0199,
+      "runaway_plus_drop": 0.0318
+     },
+     "custom port": {
+      "runaway": 0.00929,
+      "runaway_plus_drop": 0.0208
+     },
+     "custom mature": {
+      "runaway": 0.00492,
+      "runaway_plus_drop": 0.0153
+     },
+     "custom, whole branch": {
+      "runaway": 0.0199,
+      "runaway_plus_drop": 0.0318
+     },
+     "custom port, whole branch": {
+      "runaway": 0.00929,
+      "runaway_plus_drop": 0.0208
+     }
+    },
+    "chance": {
+     "bought+cut beats custom": {
+      "runaway": 0.968,
+      "runaway_plus_drop": 0.933
+     },
+     "bought+cut beats custom, whole branch": {
+      "runaway": 0.968,
+      "runaway_plus_drop": 0.933
+     },
+     "bought+cut beats custom port": {
+      "runaway": 0.989,
+      "runaway_plus_drop": 0.908
+     },
+     "bought+modules beats custom": {
+      "runaway": 0.671,
+      "runaway_plus_drop": 0.732
+     },
+     "bought+reset beats custom": {
+      "runaway": 0.96,
+      "runaway_plus_drop": 0.926
+     },
+     "bought+reset beats custom port": {
+      "runaway": 0.974,
+      "runaway_plus_drop": 0.893
+     },
+     "bought+reset beats bought+cut": {
+      "runaway": 0.335,
+      "runaway_plus_drop": 0.335
+     },
+     "custom beats bought": {
+      "runaway": 0.525,
+      "runaway_plus_drop": 0.254
+     },
+     "bought+cut beats bought": {
+      "runaway": 1.0,
+      "runaway_plus_drop": 0.55
+     },
+     "bought+reset beats bought": {
+      "runaway": 1.0,
+      "runaway_plus_drop": 0.545
+     },
+     "bought+modules beats bought": {
+      "runaway": 1.0,
+      "runaway_plus_drop": 0.443
+     }
+    }
+   }
+  }
+ },
+ "robot_24": {
+  "bought": {
+   "name": "Bought drive alone",
+   "runaway": {
+    "likely": 0.163,
+    "p5_p50_p95": [
+     0.0448,
+     0.167,
+     0.811
+    ],
+    "share": {
+     "wrong setting": 0.848,
+     "operator command": 0.0663,
+     "firmware bug, all axes": 0.0552,
+     "wiring or connector": 0.0179,
+     "frozen processor, load rises": 0.00828,
+     "hardware design flaw, all axes": 0.00414,
+     "sensor chip": 8.95e-05
+    }
+   },
+   "drop": {
+    "likely": 0.00662,
+    "p5_p50_p95": [
+     0.001,
+     0.0107,
+     0.12
+    ],
+    "share": {
+     "runaway that was stopped": 0.438,
+     "wiring or sensor fault": 0.23,
+     "transistor or driver short": 0.191,
+     "drive killed by surge": 0.136,
+     "processor stopped": 0.00529
+    }
+   },
+   "battery_short": {
+    "likely": 0.0019,
+    "p5_p50_p95": [
+     0.00017,
+     0.00215,
+     0.0284
+    ],
+    "share": {
+     "transistor, overstressed": 0.949,
+     "design flaw": 0.0252,
+     "transistor, random": 0.0251,
+     "gate driver stuck on": 0.000649
+    }
+   },
+   "drives_destroyed": {
+    "likely": 0.259,
+    "p5_p50_p95": [
+     0.0681,
+     0.356,
+     1.44
+    ],
+    "share": {
+     "overstress": 0.618,
+     "surge": 0.348,
+     "random part failure": 0.0179,
+     "design flaw": 0.0164
+    }
+   },
+   "no_drive": {
+    "likely": 0.662,
+    "p5_p50_p95": [
+     0.338,
+     1.14,
+     3.12
+    ],
+    "share": {
+     "runaway that was stopped": 0.438,
+     "wiring or sensor fault": 0.23,
+     "transistor or driver short": 0.191,
+     "drive killed by surge": 0.136,
+     "processor stopped": 0.00529
+    }
+   },
+   "shorted": {
+    "likely": 0.126,
+    "p5_p50_p95": [
+     0.0221,
+     0.128,
+     0.943
+    ],
+    "share": {
+     "transistor, overstressed": 0.949,
+     "design flaw": 0.0252,
+     "transistor, random": 0.0251,
+     "gate driver stuck on": 0.000649
+    }
+   },
+   "several_joints_run_away": {
+    "likely": 0.00968,
+    "p5_p50_p95": [
+     0.00164,
+     0.00953,
+     0.038
+    ],
+    "share": {
+     "shared cause": 1.0
+    }
+   },
+   "chance_fewer_than_bought_alone": {
+    "runaway": 0.0,
+    "runaway plus drop": 0.0
+   },
+   "chance_top_runaway_cause": {
+    "sensor chip": 0.0,
+    "wiring or connector": 0.0267,
+    "frozen processor, load rises": 0.0172,
+    "wrong setting": 0.823,
+    "operator command": 0.102,
+    "firmware bug, all axes": 0.0312,
+    "hardware design flaw, all axes": 0.0
+   }
+  },
+  "bought+cut": {
+   "name": "Bought drive, separate watcher card, supply cut and clamp",
+   "runaway": {
+    "likely": 0.0367,
+    "p5_p50_p95": [
+     0.0102,
+     0.0459,
+     0.236
+    ],
+    "share": {
+     "wrong setting": 0.776,
+     "operator command": 0.179,
+     "firmware bug, all axes": 0.0289,
+     "wiring or connector": 0.00937,
+     "frozen processor, load rises": 0.00434,
+     "hardware design flaw, all axes": 0.00217,
+     "sensor chip": 4.69e-05
+    }
+   },
+   "drop": {
+    "likely": 0.174,
+    "p5_p50_p95": [
+     0.0119,
+     0.202,
+     3.82
+    ],
+    "share": {
+     "false stop": 0.92,
+     "runaway that was stopped": 0.036,
+     "transistor or driver short": 0.0194,
+     "flaw in the new card": 0.0153,
+     "wiring or sensor fault": 0.00875,
+     "drive killed by surge": 0.000259,
+     "processor stopped": 0.000201
+    }
+   },
+   "battery_short": {
+    "likely": 0.00116,
+    "p5_p50_p95": [
+     0.000135,
+     0.00116,
+     0.00841
+    ],
+    "share": {
+     "flaw in the new card": 0.967,
+     "transistor, overstressed": 0.031,
+     "design flaw": 0.000822,
+     "transistor, random": 0.000817,
+     "gate driver stuck on": 2.12e-05
+    }
+   },
+   "drives_destroyed": {
+    "likely": 0.253,
+    "p5_p50_p95": [
+     0.0808,
+     0.315,
+     1.4
+    ],
+    "share": {
+     "overstress": 0.631,
+     "flaw in the new card": 0.316,
+     "random part failure": 0.0182,
+     "surge": 0.0178,
+     "design flaw": 0.0168
+    }
+   },
+   "no_drive": {
+    "likely": 17.4,
+    "p5_p50_p95": [
+     3.89,
+     18.8,
+     129.0
+    ],
+    "share": {
+     "false stop": 0.92,
+     "runaway that was stopped": 0.036,
+     "transistor or driver short": 0.0194,
+     "flaw in the new card": 0.0153,
+     "wiring or sensor fault": 0.00875,
+     "drive killed by surge": 0.000259,
+     "processor stopped": 0.000201
+    }
+   },
+   "shorted": {
+    "likely": 0.126,
+    "p5_p50_p95": [
+     0.0221,
+     0.128,
+     0.943
+    ],
+    "share": {
+     "transistor, overstressed": 0.949,
+     "design flaw": 0.0252,
+     "transistor, random": 0.0251,
+     "gate driver stuck on": 0.000649
+    }
+   },
+   "several_joints_run_away": {
+    "likely": 0.00114,
+    "p5_p50_p95": [
+     0.000157,
+     0.00122,
+     0.00736
+    ],
+    "share": {
+     "shared cause": 1.0
+    }
+   },
+   "chance_fewer_than_bought_alone": {
+    "runaway": 1.0,
+    "runaway plus drop": 0.431
+   },
+   "chance_top_runaway_cause": {
+    "sensor chip": 0.0,
+    "wiring or connector": 0.0101,
+    "frozen processor, load rises": 0.00605,
+    "wrong setting": 0.722,
+    "operator command": 0.253,
+    "firmware bug, all axes": 0.00885,
+    "hardware design flaw, all axes": 0.0
+   }
+  },
+  "bought+modules": {
+   "name": "The same from bought modules, with a slow contactor",
+   "runaway": {
+    "likely": 0.0999,
+    "p5_p50_p95": [
+     0.0261,
+     0.105,
+     0.528
+    ],
+    "share": {
+     "wrong setting": 0.835,
+     "operator command": 0.087,
+     "firmware bug, all axes": 0.0504,
+     "wiring or connector": 0.0163,
+     "frozen processor, load rises": 0.00756,
+     "hardware design flaw, all axes": 0.00378,
+     "sensor chip": 8.16e-05
+    }
+   },
+   "drop": {
+    "likely": 0.17,
+    "p5_p50_p95": [
+     0.0109,
+     0.193,
+     3.79
+    ],
+    "share": {
+     "false stop": 0.944,
+     "runaway that was stopped": 0.027,
+     "transistor or driver short": 0.0199,
+     "wiring or sensor fault": 0.00897,
+     "drive killed by surge": 0.000265,
+     "processor stopped": 0.000206
+    }
+   },
+   "battery_short": {
+    "likely": 3.79e-05,
+    "p5_p50_p95": [
+     1.75e-06,
+     3.9e-05,
+     0.000795
+    ],
+    "share": {
+     "transistor, overstressed": 0.949,
+     "design flaw": 0.0252,
+     "transistor, random": 0.0251,
+     "gate driver stuck on": 0.000649
+    }
+   },
+   "drives_destroyed": {
+    "likely": 0.173,
+    "p5_p50_p95": [
+     0.0375,
+     0.191,
+     1.29
+    ],
+    "share": {
+     "overstress": 0.923,
+     "random part failure": 0.0267,
+     "surge": 0.026,
+     "design flaw": 0.0245
+    }
+   },
+   "no_drive": {
+    "likely": 17.0,
+    "p5_p50_p95": [
+     3.46,
+     18.2,
+     129.0
+    ],
+    "share": {
+     "false stop": 0.944,
+     "runaway that was stopped": 0.027,
+     "transistor or driver short": 0.0199,
+     "wiring or sensor fault": 0.00897,
+     "drive killed by surge": 0.000265,
+     "processor stopped": 0.000206
+    }
+   },
+   "shorted": {
+    "likely": 0.126,
+    "p5_p50_p95": [
+     0.0221,
+     0.128,
+     0.943
+    ],
+    "share": {
+     "transistor, overstressed": 0.949,
+     "design flaw": 0.0252,
+     "transistor, random": 0.0251,
+     "gate driver stuck on": 0.000649
+    }
+   },
+   "several_joints_run_away": {
+    "likely": 0.00541,
+    "p5_p50_p95": [
+     0.000807,
+     0.00508,
+     0.0236
+    ],
+    "share": {
+     "shared cause": 1.0
+    }
+   },
+   "chance_fewer_than_bought_alone": {
+    "runaway": 1.0,
+    "runaway plus drop": 0.309
+   },
+   "chance_top_runaway_cause": {
+    "sensor chip": 0.0,
+    "wiring or connector": 0.0216,
+    "frozen processor, load rises": 0.0141,
+    "wrong setting": 0.8,
+    "operator command": 0.14,
+    "firmware bug, all axes": 0.0236,
+    "hardware design flaw, all axes": 0.0
+   }
+  },
+  "bought+reset": {
+   "name": "Bought drive, separate watcher, a reset lead to each drive, clamp, main contactor as backup",
+   "runaway": {
+    "likely": 0.0373,
+    "p5_p50_p95": [
+     0.0106,
+     0.0474,
+     0.244
+    ],
+    "share": {
+     "wrong setting": 0.777,
+     "operator command": 0.177,
+     "firmware bug, all axes": 0.0294,
+     "wiring or connector": 0.00952,
+     "frozen processor, load rises": 0.00441,
+     "hardware design flaw, all axes": 0.003,
+     "sensor chip": 4.76e-05
+    }
+   },
+   "drop": {
+    "likely": 0.0697,
+    "p5_p50_p95": [
+     0.00578,
+     0.0869,
+     1.48
+    ],
+    "share": {
+     "false stop": 0.861,
+     "runaway that was stopped": 0.0596,
+     "flaw in the new card": 0.0383,
+     "wiring or sensor fault": 0.0218,
+     "transistor or driver short": 0.0181,
+     "drive killed by surge": 0.000646,
+     "processor stopped": 0.000502
+    }
+   },
+   "battery_short": {
+    "likely": 4.55e-05,
+    "p5_p50_p95": [
+     2.58e-06,
+     5.22e-05,
+     0.00119
+    ],
+    "share": {
+     "transistor, overstressed": 0.949,
+     "design flaw": 0.0252,
+     "transistor, random": 0.0251,
+     "gate driver stuck on": 0.000649
+    }
+   },
+   "drives_destroyed": {
+    "likely": 0.173,
+    "p5_p50_p95": [
+     0.0375,
+     0.191,
+     1.29
+    ],
+    "share": {
+     "overstress": 0.923,
+     "random part failure": 0.0267,
+     "surge": 0.026,
+     "design flaw": 0.0245
+    }
+   },
+   "no_drive": {
+    "likely": 6.97,
+    "p5_p50_p95": [
+     1.94,
+     7.96,
+     49.3
+    ],
+    "share": {
+     "false stop": 0.861,
+     "runaway that was stopped": 0.0596,
+     "flaw in the new card": 0.0383,
+     "wiring or sensor fault": 0.0218,
+     "transistor or driver short": 0.0181,
+     "drive killed by surge": 0.000646,
+     "processor stopped": 0.000502
+    }
+   },
+   "shorted": {
+    "likely": 0.126,
+    "p5_p50_p95": [
+     0.0221,
+     0.128,
+     0.943
+    ],
+    "share": {
+     "transistor, overstressed": 0.949,
+     "design flaw": 0.0252,
+     "transistor, random": 0.0251,
+     "gate driver stuck on": 0.000649
+    }
+   },
+   "several_joints_run_away": {
+    "likely": 0.00121,
+    "p5_p50_p95": [
+     0.000201,
+     0.00138,
+     0.00777
+    ],
+    "share": {
+     "shared cause": 1.0
+    }
+   },
+   "chance_fewer_than_bought_alone": {
+    "runaway": 1.0,
+    "runaway plus drop": 0.616
+   },
+   "chance_top_runaway_cause": {
+    "sensor chip": 0.0,
+    "wiring or connector": 0.0107,
+    "frozen processor, load rises": 0.00665,
+    "wrong setting": 0.726,
+    "operator command": 0.248,
+    "firmware bug, all axes": 0.0092,
+    "hardware design flaw, all axes": 0.0
+   }
+  },
+  "certified": {
+   "name": "Certified torque-off drive, nothing watching",
+   "runaway": {
+    "likely": 0.163,
+    "p5_p50_p95": [
+     0.0448,
+     0.167,
+     0.811
+    ],
+    "share": {
+     "wrong setting": 0.848,
+     "operator command": 0.0663,
+     "firmware bug, all axes": 0.0552,
+     "wiring or connector": 0.0179,
+     "frozen processor, load rises": 0.00828,
+     "hardware design flaw, all axes": 0.00414,
+     "sensor chip": 8.95e-05
+    }
+   },
+   "drop": {
+    "likely": 0.00662,
+    "p5_p50_p95": [
+     0.001,
+     0.0107,
+     0.12
+    ],
+    "share": {
+     "runaway that was stopped": 0.438,
+     "wiring or sensor fault": 0.23,
+     "transistor or driver short": 0.191,
+     "drive killed by surge": 0.136,
+     "processor stopped": 0.00529
+    }
+   },
+   "battery_short": {
+    "likely": 0.0019,
+    "p5_p50_p95": [
+     0.00017,
+     0.00215,
+     0.0284
+    ],
+    "share": {
+     "transistor, overstressed": 0.949,
+     "design flaw": 0.0252,
+     "transistor, random": 0.0251,
+     "gate driver stuck on": 0.000649
+    }
+   },
+   "drives_destroyed": {
+    "likely": 0.259,
+    "p5_p50_p95": [
+     0.0681,
+     0.356,
+     1.44
+    ],
+    "share": {
+     "overstress": 0.618,
+     "surge": 0.348,
+     "random part failure": 0.0179,
+     "design flaw": 0.0164
+    }
+   },
+   "no_drive": {
+    "likely": 0.662,
+    "p5_p50_p95": [
+     0.338,
+     1.14,
+     3.12
+    ],
+    "share": {
+     "runaway that was stopped": 0.438,
+     "wiring or sensor fault": 0.23,
+     "transistor or driver short": 0.191,
+     "drive killed by surge": 0.136,
+     "processor stopped": 0.00529
+    }
+   },
+   "shorted": {
+    "likely": 0.126,
+    "p5_p50_p95": [
+     0.0221,
+     0.128,
+     0.943
+    ],
+    "share": {
+     "transistor, overstressed": 0.949,
+     "design flaw": 0.0252,
+     "transistor, random": 0.0251,
+     "gate driver stuck on": 0.000649
+    }
+   },
+   "several_joints_run_away": {
+    "likely": 0.00968,
+    "p5_p50_p95": [
+     0.00164,
+     0.00953,
+     0.038
+    ],
+    "share": {
+     "shared cause": 1.0
+    }
+   },
+   "chance_fewer_than_bought_alone": {
+    "runaway": 0.0,
+    "runaway plus drop": 0.0
+   },
+   "chance_top_runaway_cause": {
+    "sensor chip": 0.0,
+    "wiring or connector": 0.0267,
+    "frozen processor, load rises": 0.0172,
+    "wrong setting": 0.823,
+    "operator command": 0.102,
+    "firmware bug, all axes": 0.0312,
+    "hardware design flaw, all axes": 0.0
+   }
+  },
+  "certified+watch": {
+   "name": "Certified torque-off drive plus the same watcher",
+   "runaway": {
+    "likely": 0.0359,
+    "p5_p50_p95": [
+     0.00994,
+     0.045,
+     0.232
+    ],
+    "share": {
+     "wrong setting": 0.774,
+     "operator command": 0.182,
+     "firmware bug, all axes": 0.0282,
+     "wiring or connector": 0.00913,
+     "frozen processor, load rises": 0.00423,
+     "hardware design flaw, all axes": 0.00211,
+     "sensor chip": 4.56e-05
+    }
+   },
+   "drop": {
+    "likely": 0.0679,
+    "p5_p50_p95": [
+     0.00541,
+     0.0842,
+     1.47
+    ],
+    "share": {
+     "false stop": 0.884,
+     "runaway that was stopped": 0.0614,
+     "wiring or sensor fault": 0.0224,
+     "transistor or driver short": 0.0186,
+     "drive killed by surge": 0.0133,
+     "processor stopped": 0.000516
+    }
+   },
+   "battery_short": {
+    "likely": 0.0019,
+    "p5_p50_p95": [
+     0.00017,
+     0.00215,
+     0.0284
+    ],
+    "share": {
+     "transistor, overstressed": 0.949,
+     "design flaw": 0.0252,
+     "transistor, random": 0.0251,
+     "gate driver stuck on": 0.000649
+    }
+   },
+   "drives_destroyed": {
+    "likely": 0.259,
+    "p5_p50_p95": [
+     0.0681,
+     0.356,
+     1.44
+    ],
+    "share": {
+     "overstress": 0.618,
+     "surge": 0.348,
+     "random part failure": 0.0179,
+     "design flaw": 0.0164
+    }
+   },
+   "no_drive": {
+    "likely": 6.79,
+    "p5_p50_p95": [
+     1.78,
+     7.8,
+     49.1
+    ],
+    "share": {
+     "false stop": 0.884,
+     "runaway that was stopped": 0.0614,
+     "wiring or sensor fault": 0.0224,
+     "transistor or driver short": 0.0186,
+     "drive killed by surge": 0.0133,
+     "processor stopped": 0.000516
+    }
+   },
+   "shorted": {
+    "likely": 0.126,
+    "p5_p50_p95": [
+     0.0221,
+     0.128,
+     0.943
+    ],
+    "share": {
+     "transistor, overstressed": 0.949,
+     "design flaw": 0.0252,
+     "transistor, random": 0.0251,
+     "gate driver stuck on": 0.000649
+    }
+   },
+   "several_joints_run_away": {
+    "likely": 0.00109,
+    "p5_p50_p95": [
+     0.000149,
+     0.00117,
+     0.00706
+    ],
+    "share": {
+     "shared cause": 1.0
+    }
+   },
+   "chance_fewer_than_bought_alone": {
+    "runaway": 1.0,
+    "runaway plus drop": 0.626
+   },
+   "chance_top_runaway_cause": {
+    "sensor chip": 0.0,
+    "wiring or connector": 0.0097,
+    "frozen processor, load rises": 0.00605,
+    "wrong setting": 0.718,
+    "operator command": 0.258,
+    "firmware bug, all axes": 0.0082,
+    "hardware design flaw, all axes": 0.0
+   }
+  },
+  "custom": {
+   "name": "Revision E custom drive with its own veto, first build",
+   "runaway": {
+    "likely": 0.0522,
+    "p5_p50_p95": [
+     0.0188,
+     0.0706,
+     0.277
+    ],
+    "share": {
+     "wrong setting": 0.555,
+     "firmware bug, all axes": 0.244,
+     "operator command": 0.126,
+     "hardware design flaw, all axes": 0.0643,
+     "wiring or connector": 0.0068,
+     "frozen processor, load rises": 0.00315,
+     "sensor chip": 3.4e-05
+    }
+   },
+   "drop": {
+    "likely": 0.0698,
+    "p5_p50_p95": [
+     0.00591,
+     0.0874,
+     1.48
+    ],
+    "share": {
+     "false stop": 0.86,
+     "runaway that was stopped": 0.0858,
+     "transistor or driver short": 0.0314,
+     "wiring or sensor fault": 0.0218,
+     "drive killed by surge": 0.000645,
+     "processor stopped": 0.000502
+    }
+   },
+   "battery_short": {
+    "likely": 0.000149,
+    "p5_p50_p95": [
+     1.72e-05,
+     0.000205,
+     0.00201
+    ],
+    "share": {
+     "design flaw": 0.702,
+     "transistor, overstressed": 0.29,
+     "transistor, random": 0.00766,
+     "gate driver stuck on": 0.000198
+    }
+   },
+   "drives_destroyed": {
+    "likely": 0.297,
+    "p5_p50_p95": [
+     0.0975,
+     0.376,
+     1.45
+    ],
+    "share": {
+     "overstress": 0.539,
+     "design flaw": 0.43,
+     "random part failure": 0.0156,
+     "surge": 0.0152
+    }
+   },
+   "no_drive": {
+    "likely": 6.98,
+    "p5_p50_p95": [
+     1.97,
+     8.04,
+     49.4
+    ],
+    "share": {
+     "false stop": 0.86,
+     "runaway that was stopped": 0.0858,
+     "transistor or driver short": 0.0314,
+     "wiring or sensor fault": 0.0218,
+     "drive killed by surge": 0.000645,
+     "processor stopped": 0.000502
+    }
+   },
+   "shorted": {
+    "likely": 0.219,
+    "p5_p50_p95": [
+     0.0615,
+     0.262,
+     1.06
+    ],
+    "share": {
+     "transistor, overstressed": 0.548,
+     "design flaw": 0.437,
+     "transistor, random": 0.0145,
+     "gate driver stuck on": 0.000375
+    }
+   },
+   "several_joints_run_away": {
+    "likely": 0.0161,
+    "p5_p50_p95": [
+     0.00268,
+     0.0161,
+     0.0829
+    ],
+    "share": {
+     "shared cause": 1.0
+    }
+   },
+   "chance_fewer_than_bought_alone": {
+    "runaway": 0.936,
+    "runaway plus drop": 0.545
+   },
+   "chance_top_runaway_cause": {
+    "sensor chip": 0.0,
+    "wiring or connector": 0.00455,
+    "frozen processor, load rises": 0.00255,
+    "wrong setting": 0.562,
+    "operator command": 0.183,
+    "firmware bug, all axes": 0.209,
+    "hardware design flaw, all axes": 0.0391
+   }
+  },
+  "custom port": {
+   "name": "Revision E board, first build, running established open firmware",
+   "runaway": {
+    "likely": 0.0416,
+    "p5_p50_p95": [
+     0.015,
+     0.0557,
+     0.251
+    ],
+    "share": {
+     "wrong setting": 0.696,
+     "operator command": 0.158,
+     "hardware design flaw, all axes": 0.0806,
+     "firmware bug, all axes": 0.0522,
+     "wiring or connector": 0.00853,
+     "frozen processor, load rises": 0.00395,
+     "sensor chip": 4.26e-05
+    }
+   },
+   "drop": {
+    "likely": 0.0687,
+    "p5_p50_p95": [
+     0.0056,
+     0.0854,
+     1.47
+    ],
+    "share": {
+     "false stop": 0.873,
+     "runaway that was stopped": 0.0714,
+     "transistor or driver short": 0.0319,
+     "wiring or sensor fault": 0.0222,
+     "drive killed by surge": 0.000655,
+     "processor stopped": 0.00051
+    }
+   },
+   "battery_short": {
+    "likely": 0.000149,
+    "p5_p50_p95": [
+     1.72e-05,
+     0.000205,
+     0.00201
+    ],
+    "share": {
+     "design flaw": 0.702,
+     "transistor, overstressed": 0.29,
+     "transistor, random": 0.00766,
+     "gate driver stuck on": 0.000198
+    }
+   },
+   "drives_destroyed": {
+    "likely": 0.297,
+    "p5_p50_p95": [
+     0.0975,
+     0.376,
+     1.45
+    ],
+    "share": {
+     "overstress": 0.539,
+     "design flaw": 0.43,
+     "random part failure": 0.0156,
+     "surge": 0.0152
+    }
+   },
+   "no_drive": {
+    "likely": 6.87,
+    "p5_p50_p95": [
+     1.87,
+     7.89,
+     49.2
+    ],
+    "share": {
+     "false stop": 0.873,
+     "runaway that was stopped": 0.0714,
+     "transistor or driver short": 0.0319,
+     "wiring or sensor fault": 0.0222,
+     "drive killed by surge": 0.000655,
+     "processor stopped": 0.00051
+    }
+   },
+   "shorted": {
+    "likely": 0.219,
+    "p5_p50_p95": [
+     0.0615,
+     0.262,
+     1.06
+    ],
+    "share": {
+     "transistor, overstressed": 0.548,
+     "design flaw": 0.437,
+     "transistor, random": 0.0145,
+     "gate driver stuck on": 0.000375
+    }
+   },
+   "several_joints_run_away": {
+    "likely": 0.00552,
+    "p5_p50_p95": [
+     0.00162,
+     0.00764,
+     0.0292
+    ],
+    "share": {
+     "shared cause": 1.0
+    }
+   },
+   "chance_fewer_than_bought_alone": {
+    "runaway": 0.992,
+    "runaway plus drop": 0.596
+   },
+   "chance_top_runaway_cause": {
+    "sensor chip": 0.0,
+    "wiring or connector": 0.0076,
+    "frozen processor, load rises": 0.0045,
+    "wrong setting": 0.673,
+    "operator command": 0.225,
+    "firmware bug, all axes": 0.0273,
+    "hardware design flaw, all axes": 0.0619
+   }
+  },
+  "custom mature": {
+   "name": "Revision E after its bugs and flaws match a sold drive",
+   "runaway": {
+    "likely": 0.0367,
+    "p5_p50_p95": [
+     0.0103,
+     0.046,
+     0.236
+    ],
+    "share": {
+     "wrong setting": 0.776,
+     "operator command": 0.179,
+     "firmware bug, all axes": 0.0289,
+     "wiring or connector": 0.00936,
+     "frozen processor, load rises": 0.00433,
+     "hardware design flaw, all axes": 0.00298,
+     "sensor chip": 4.68e-05
+    }
+   },
+   "drop": {
+    "likely": 0.067,
+    "p5_p50_p95": [
+     0.00515,
+     0.082,
+     1.47
+    ],
+    "share": {
+     "false stop": 0.895,
+     "runaway that was stopped": 0.0621,
+     "wiring or sensor fault": 0.0227,
+     "transistor or driver short": 0.0189,
+     "drive killed by surge": 0.000671,
+     "processor stopped": 0.000522
+    }
+   },
+   "battery_short": {
+    "likely": 3.79e-05,
+    "p5_p50_p95": [
+     1.75e-06,
+     3.9e-05,
+     0.000795
+    ],
+    "share": {
+     "transistor, overstressed": 0.949,
+     "design flaw": 0.0252,
+     "transistor, random": 0.0251,
+     "gate driver stuck on": 0.000649
+    }
+   },
+   "drives_destroyed": {
+    "likely": 0.173,
+    "p5_p50_p95": [
+     0.0375,
+     0.191,
+     1.29
+    ],
+    "share": {
+     "overstress": 0.923,
+     "random part failure": 0.0267,
+     "surge": 0.026,
+     "design flaw": 0.0245
+    }
+   },
+   "no_drive": {
+    "likely": 6.7,
+    "p5_p50_p95": [
+     1.66,
+     7.67,
+     48.9
+    ],
+    "share": {
+     "false stop": 0.895,
+     "runaway that was stopped": 0.0621,
+     "wiring or sensor fault": 0.0227,
+     "transistor or driver short": 0.0189,
+     "drive killed by surge": 0.000671,
+     "processor stopped": 0.000522
+    }
+   },
+   "shorted": {
+    "likely": 0.126,
+    "p5_p50_p95": [
+     0.0221,
+     0.128,
+     0.943
+    ],
+    "share": {
+     "transistor, overstressed": 0.949,
+     "design flaw": 0.0252,
+     "transistor, random": 0.0251,
+     "gate driver stuck on": 0.000649
+    }
+   },
+   "several_joints_run_away": {
+    "likely": 0.00117,
+    "p5_p50_p95": [
+     0.000188,
+     0.00129,
+     0.00739
+    ],
+    "share": {
+     "shared cause": 1.0
+    }
+   },
+   "chance_fewer_than_bought_alone": {
+    "runaway": 1.0,
+    "runaway plus drop": 0.631
+   },
+   "chance_top_runaway_cause": {
+    "sensor chip": 0.0,
+    "wiring or connector": 0.0101,
+    "frozen processor, load rises": 0.00605,
+    "wrong setting": 0.722,
+    "operator command": 0.253,
+    "firmware bug, all axes": 0.00885,
+    "hardware design flaw, all axes": 0.0
+   }
+  },
+  "compare": {
+   "chance_fewest_runaways_of_the_main_five": {
+    "bought": 0.0,
+    "bought+cut": 0.571,
+    "bought+reset": 0.356,
+    "custom": 0.0249,
+    "custom port": 0.0483
+   },
+   "custom_first_build_over_bought_with_cut": [
+    0.976,
+    1.33,
+    3.78
+   ],
+   "custom_mature_over_bought_with_cut": [
+    1.0,
+    1.0,
+    1.01
+   ],
+   "chance_custom_first_build_beats_bought_with_cut": 0.0695,
+   "chance_custom_first_build_beats_bought_alone": 0.936,
+   "what_moves_that_ratio": {
+    "defects": 0.409,
+    "kloc": 0.317,
+    "bug_harm": 0.307,
+    "hep": -0.306,
+    "run_set": -0.239,
+    "veto_dead": 0.212
+   },
+   "what_moves_bought_with_cut": {
+    "hep": 0.533,
+    "run_set": 0.399,
+    "self_set": -0.298,
+    "slip_harm": 0.264,
+    "watch": -0.239,
+    "slip": 0.232
+   }
+  },
+  "pairs": {
+   "as_found": {
+    "likely": {
+     "bought": {
+      "runaway": 0.163,
+      "runaway_plus_drop": 0.17
+     },
+     "bought+cut": {
+      "runaway": 0.0367,
+      "runaway_plus_drop": 0.211
+     },
+     "bought+modules": {
+      "runaway": 0.0999,
+      "runaway_plus_drop": 0.269
+     },
+     "bought+reset": {
+      "runaway": 0.0373,
+      "runaway_plus_drop": 0.107
+     },
+     "certified": {
+      "runaway": 0.163,
+      "runaway_plus_drop": 0.17
+     },
+     "certified+watch": {
+      "runaway": 0.0359,
+      "runaway_plus_drop": 0.104
+     },
+     "custom": {
+      "runaway": 0.0522,
+      "runaway_plus_drop": 0.122
+     },
+     "custom port": {
+      "runaway": 0.0416,
+      "runaway_plus_drop": 0.11
+     },
+     "custom mature": {
+      "runaway": 0.0367,
+      "runaway_plus_drop": 0.104
+     },
+     "custom, whole branch": {
+      "runaway": 0.0522,
+      "runaway_plus_drop": 0.225
+     },
+     "custom port, whole branch": {
+      "runaway": 0.0416,
+      "runaway_plus_drop": 0.213
+     }
+    },
+    "chance": {
+     "bought+cut beats custom": {
+      "runaway": 0.93,
+      "runaway_plus_drop": 0.175
+     },
+     "bought+cut beats custom, whole branch": {
+      "runaway": 0.93,
+      "runaway_plus_drop": 0.74
+     },
+     "bought+cut beats custom port": {
+      "runaway": 0.889,
+      "runaway_plus_drop": 0.0851
+     },
+     "bought+modules beats custom": {
+      "runaway": 0.194,
+      "runaway_plus_drop": 0.0435
+     },
+     "bought+reset beats custom": {
+      "runaway": 0.883,
+      "runaway_plus_drop": 0.812
+     },
+     "bought+reset beats custom port": {
+      "runaway": 0.818,
+      "runaway_plus_drop": 0.694
+     },
+     "bought+reset beats bought+cut": {
+      "runaway": 0.383,
+      "runaway_plus_drop": 0.972
+     },
+     "custom beats bought": {
+      "runaway": 0.936,
+      "runaway_plus_drop": 0.545
+     },
+     "bought+cut beats bought": {
+      "runaway": 1.0,
+      "runaway_plus_drop": 0.431
+     },
+     "bought+reset beats bought": {
+      "runaway": 1.0,
+      "runaway_plus_drop": 0.616
+     },
+     "bought+modules beats bought": {
+      "runaway": 1.0,
+      "runaway_plus_drop": 0.309
+     }
+    }
+   },
+   "same_cheap_steps": {
+    "likely": {
+     "bought": {
+      "runaway": 0.0522,
+      "runaway_plus_drop": 0.0568
+     },
+     "bought+cut": {
+      "runaway": 0.0119,
+      "runaway_plus_drop": 0.181
+     },
+     "bought+modules": {
+      "runaway": 0.032,
+      "runaway_plus_drop": 0.198
+     },
+     "bought+reset": {
+      "runaway": 0.012,
+      "runaway_plus_drop": 0.0789
+     },
+     "certified": {
+      "runaway": 0.0522,
+      "runaway_plus_drop": 0.0568
+     },
+     "certified+watch": {
+      "runaway": 0.0116,
+      "runaway_plus_drop": 0.0767
+     },
+     "custom": {
+      "runaway": 0.0269,
+      "runaway_plus_drop": 0.0939
+     },
+     "custom port": {
+      "runaway": 0.0164,
+      "runaway_plus_drop": 0.0822
+     },
+     "custom mature": {
+      "runaway": 0.0119,
+      "runaway_plus_drop": 0.0761
+     },
+     "custom, whole branch": {
+      "runaway": 0.0269,
+      "runaway_plus_drop": 0.196
+     },
+     "custom port, whole branch": {
+      "runaway": 0.0164,
+      "runaway_plus_drop": 0.183
+     }
+    },
+    "chance": {
+     "bought+cut beats custom": {
+      "runaway": 0.957,
+      "runaway_plus_drop": 0.174
+     },
+     "bought+cut beats custom, whole branch": {
+      "runaway": 0.957,
+      "runaway_plus_drop": 0.745
+     },
+     "bought+cut beats custom port": {
+      "runaway": 0.95,
+      "runaway_plus_drop": 0.0785
+     },
+     "bought+modules beats custom": {
+      "runaway": 0.387,
+      "runaway_plus_drop": 0.083
+     },
+     "bought+reset beats custom": {
+      "runaway": 0.933,
+      "runaway_plus_drop": 0.842
+     },
+     "bought+reset beats custom port": {
+      "runaway": 0.905,
+      "runaway_plus_drop": 0.74
+     },
+     "bought+reset beats bought+cut": {
+      "runaway": 0.37,
+      "runaway_plus_drop": 0.99
+     },
+     "custom beats bought": {
+      "runaway": 0.812,
+      "runaway_plus_drop": 0.328
+     },
+     "bought+cut beats bought": {
+      "runaway": 1.0,
+      "runaway_plus_drop": 0.269
+     },
+     "bought+reset beats bought": {
+      "runaway": 1.0,
+      "runaway_plus_drop": 0.449
+     },
+     "bought+modules beats bought": {
+      "runaway": 1.0,
+      "runaway_plus_drop": 0.175
+     }
+    }
+   }
+  }
+ },
+ "robot_48": {
+  "bought": {
+   "name": "Bought drive alone",
+   "runaway": {
+    "likely": 0.306,
+    "p5_p50_p95": [
+     0.0708,
+     0.291,
+     1.58
+    ],
+    "share": {
+     "wrong setting": 0.905,
+     "operator command": 0.0354,
+     "firmware bug, all axes": 0.0295,
+     "wiring or connector": 0.0191,
+     "frozen processor, load rises": 0.00884,
+     "hardware design flaw, all axes": 0.00221,
+     "sensor chip": 9.54e-05
+    }
+   },
+   "drop": {
+    "likely": 0.0183,
+    "p5_p50_p95": [
+     0.00247,
+     0.0274,
+     0.324
+    ],
+    "share": {
+     "runaway that was stopped": 0.594,
+     "wiring or sensor fault": 0.167,
+     "transistor or driver short": 0.137,
+     "drive killed by surge": 0.0985,
+     "processor stopped": 0.00383
+    }
+   },
+   "battery_short": {
+    "likely": 0.00375,
+    "p5_p50_p95": [
+     0.000324,
+     0.0042,
+     0.0567
+    ],
+    "share": {
+     "transistor, overstressed": 0.961,
+     "transistor, random": 0.0254,
+     "design flaw": 0.0128,
+     "gate driver stuck on": 0.000657
+    }
+   },
+   "drives_destroyed": {
+    "likely": 0.513,
+    "p5_p50_p95": [
+     0.131,
+     0.707,
+     2.88
+    ],
+    "share": {
+     "overstress": 0.623,
+     "surge": 0.351,
+     "random part failure": 0.018,
+     "design flaw": 0.00828
+    }
+   },
+   "no_drive": {
+    "likely": 1.83,
+    "p5_p50_p95": [
+     0.823,
+     2.85,
+     9.93
+    ],
+    "share": {
+     "runaway that was stopped": 0.594,
+     "wiring or sensor fault": 0.167,
+     "transistor or driver short": 0.137,
+     "drive killed by surge": 0.0985,
+     "processor stopped": 0.00383
+    }
+   },
+   "shorted": {
+    "likely": 0.25,
+    "p5_p50_p95": [
+     0.0408,
+     0.252,
+     1.88
+    ],
+    "share": {
+     "transistor, overstressed": 0.961,
+     "transistor, random": 0.0254,
+     "design flaw": 0.0128,
+     "gate driver stuck on": 0.000657
+    }
+   },
+   "several_joints_run_away": {
+    "likely": 0.00968,
+    "p5_p50_p95": [
+     0.00164,
+     0.00953,
+     0.038
+    ],
+    "share": {
+     "shared cause": 1.0
+    }
+   },
+   "chance_fewer_than_bought_alone": {
+    "runaway": 0.0,
+    "runaway plus drop": 0.0
+   },
+   "chance_top_runaway_cause": {
+    "sensor chip": 0.0,
+    "wiring or connector": 0.0321,
+    "frozen processor, load rises": 0.0209,
+    "wrong setting": 0.887,
+    "operator command": 0.0499,
+    "firmware bug, all axes": 0.0096,
+    "hardware design flaw, all axes": 0.0
+   }
+  },
+  "bought+cut": {
+   "name": "Bought drive, separate watcher card, supply cut and clamp",
+   "runaway": {
+    "likely": 0.0657,
+    "p5_p50_p95": [
+     0.0156,
+     0.0753,
+     0.428
+    ],
+    "share": {
+     "wrong setting": 0.867,
+     "operator command": 0.0999,
+     "firmware bug, all axes": 0.0162,
+     "wiring or connector": 0.0105,
+     "frozen processor, load rises": 0.00485,
+     "hardware design flaw, all axes": 0.00121,
+     "sensor chip": 5.23e-05
+    }
+   },
+   "drop": {
+    "likely": 0.35,
+    "p5_p50_p95": [
+     0.0245,
+     0.413,
+     7.69
+    ],
+    "share": {
+     "false stop": 0.915,
+     "runaway that was stopped": 0.0493,
+     "transistor or driver short": 0.019,
+     "wiring or sensor fault": 0.0087,
+     "flaw in the new card": 0.00762,
+     "drive killed by surge": 0.000257,
+     "processor stopped": 0.0002
+    }
+   },
+   "battery_short": {
+    "likely": 0.0012,
+    "p5_p50_p95": [
+     0.000146,
+     0.00126,
+     0.00896
+    ],
+    "share": {
+     "flaw in the new card": 0.938,
+     "transistor, overstressed": 0.06,
+     "transistor, random": 0.00158,
+     "design flaw": 0.000797,
+     "gate driver stuck on": 4.1e-05
+    }
+   },
+   "drives_destroyed": {
+    "likely": 0.422,
+    "p5_p50_p95": [
+     0.123,
+     0.495,
+     2.68
+    ],
+    "share": {
+     "overstress": 0.757,
+     "flaw in the new card": 0.189,
+     "random part failure": 0.0219,
+     "surge": 0.0213,
+     "design flaw": 0.0101
+    }
+   },
+   "no_drive": {
+    "likely": 35.0,
+    "p5_p50_p95": [
+     7.85,
+     38.5,
+     259.0
+    ],
+    "share": {
+     "false stop": 0.915,
+     "runaway that was stopped": 0.0493,
+     "transistor or driver short": 0.019,
+     "wiring or sensor fault": 0.0087,
+     "flaw in the new card": 0.00762,
+     "drive killed by surge": 0.000257,
+     "processor stopped": 0.0002
+    }
+   },
+   "shorted": {
+    "likely": 0.25,
+    "p5_p50_p95": [
+     0.0408,
+     0.252,
+     1.88
+    ],
+    "share": {
+     "transistor, overstressed": 0.961,
+     "transistor, random": 0.0254,
+     "design flaw": 0.0128,
+     "gate driver stuck on": 0.000657
+    }
+   },
+   "several_joints_run_away": {
+    "likely": 0.00114,
+    "p5_p50_p95": [
+     0.000157,
+     0.00122,
+     0.00736
+    ],
+    "share": {
+     "shared cause": 1.0
+    }
+   },
+   "chance_fewer_than_bought_alone": {
+    "runaway": 1.0,
+    "runaway plus drop": 0.416
+   },
+   "chance_top_runaway_cause": {
+    "sensor chip": 0.0,
+    "wiring or connector": 0.0138,
+    "frozen processor, load rises": 0.0085,
+    "wrong setting": 0.822,
+    "operator command": 0.153,
+    "firmware bug, all axes": 0.00265,
+    "hardware design flaw, all axes": 0.0
+   }
+  },
+  "bought+modules": {
+   "name": "The same from bought modules, with a slow contactor",
+   "runaway": {
+    "likely": 0.186,
+    "p5_p50_p95": [
+     0.0408,
+     0.18,
+     1.01
+    ],
+    "share": {
+     "wrong setting": 0.898,
+     "operator command": 0.0468,
+     "firmware bug, all axes": 0.0271,
+     "wiring or connector": 0.0176,
+     "frozen processor, load rises": 0.00813,
+     "hardware design flaw, all axes": 0.00203,
+     "sensor chip": 8.78e-05
+    }
+   },
+   "drop": {
+    "likely": 0.344,
+    "p5_p50_p95": [
+     0.0231,
+     0.401,
+     7.61
+    ],
+    "share": {
+     "false stop": 0.93,
+     "runaway that was stopped": 0.0409,
+     "transistor or driver short": 0.0194,
+     "wiring or sensor fault": 0.00885,
+     "drive killed by surge": 0.000262,
+     "processor stopped": 0.000204
+    }
+   },
+   "battery_short": {
+    "likely": 7.49e-05,
+    "p5_p50_p95": [
+     3.33e-06,
+     7.6e-05,
+     0.00158
+    ],
+    "share": {
+     "transistor, overstressed": 0.961,
+     "transistor, random": 0.0254,
+     "design flaw": 0.0128,
+     "gate driver stuck on": 0.000657
+    }
+   },
+   "drives_destroyed": {
+    "likely": 0.342,
+    "p5_p50_p95": [
+     0.0696,
+     0.376,
+     2.58
+    ],
+    "share": {
+     "overstress": 0.934,
+     "random part failure": 0.027,
+     "surge": 0.0263,
+     "design flaw": 0.0124
+    }
+   },
+   "no_drive": {
+    "likely": 34.4,
+    "p5_p50_p95": [
+     7.33,
+     37.6,
+     258.0
+    ],
+    "share": {
+     "false stop": 0.93,
+     "runaway that was stopped": 0.0409,
+     "transistor or driver short": 0.0194,
+     "wiring or sensor fault": 0.00885,
+     "drive killed by surge": 0.000262,
+     "processor stopped": 0.000204
+    }
+   },
+   "shorted": {
+    "likely": 0.25,
+    "p5_p50_p95": [
+     0.0408,
+     0.252,
+     1.88
+    ],
+    "share": {
+     "transistor, overstressed": 0.961,
+     "transistor, random": 0.0254,
+     "design flaw": 0.0128,
+     "gate driver stuck on": 0.000657
+    }
+   },
+   "several_joints_run_away": {
+    "likely": 0.00541,
+    "p5_p50_p95": [
+     0.000807,
+     0.00508,
+     0.0236
+    ],
+    "share": {
+     "shared cause": 1.0
+    }
+   },
+   "chance_fewer_than_bought_alone": {
+    "runaway": 1.0,
+    "runaway plus drop": 0.293
+   },
+   "chance_top_runaway_cause": {
+    "sensor chip": 0.0,
+    "wiring or connector": 0.0267,
+    "frozen processor, load rises": 0.0178,
+    "wrong setting": 0.874,
+    "operator command": 0.0742,
+    "firmware bug, all axes": 0.0071,
+    "hardware design flaw, all axes": 0.0
+   }
+  },
+  "bought+reset": {
+   "name": "Bought drive, separate watcher, a reset lead to each drive, clamp, main contactor as backup",
+   "runaway": {
+    "likely": 0.0667,
+    "p5_p50_p95": [
+     0.0161,
+     0.0781,
+     0.442
+    ],
+    "share": {
+     "wrong setting": 0.868,
+     "operator command": 0.0987,
+     "firmware bug, all axes": 0.0164,
+     "wiring or connector": 0.0106,
+     "frozen processor, load rises": 0.00492,
+     "hardware design flaw, all axes": 0.00167,
+     "sensor chip": 5.31e-05
+    }
+   },
+   "drop": {
+    "likely": 0.142,
+    "p5_p50_p95": [
+     0.0119,
+     0.18,
+     3.01
+    ],
+    "share": {
+     "false stop": 0.847,
+     "runaway that was stopped": 0.0936,
+     "wiring or sensor fault": 0.0215,
+     "flaw in the new card": 0.0188,
+     "transistor or driver short": 0.0176,
+     "drive killed by surge": 0.000636,
+     "processor stopped": 0.000494
+    }
+   },
+   "battery_short": {
+    "likely": 8.99e-05,
+    "p5_p50_p95": [
+     4.88e-06,
+     0.000102,
+     0.00238
+    ],
+    "share": {
+     "transistor, overstressed": 0.961,
+     "transistor, random": 0.0254,
+     "design flaw": 0.0128,
+     "gate driver stuck on": 0.000657
+    }
+   },
+   "drives_destroyed": {
+    "likely": 0.342,
+    "p5_p50_p95": [
+     0.0696,
+     0.376,
+     2.58
+    ],
+    "share": {
+     "overstress": 0.934,
+     "random part failure": 0.027,
+     "surge": 0.0263,
+     "design flaw": 0.0124
+    }
+   },
+   "no_drive": {
+    "likely": 14.2,
+    "p5_p50_p95": [
+     3.93,
+     17.0,
+     99.1
+    ],
+    "share": {
+     "false stop": 0.847,
+     "runaway that was stopped": 0.0936,
+     "wiring or sensor fault": 0.0215,
+     "flaw in the new card": 0.0188,
+     "transistor or driver short": 0.0176,
+     "drive killed by surge": 0.000636,
+     "processor stopped": 0.000494
+    }
+   },
+   "shorted": {
+    "likely": 0.25,
+    "p5_p50_p95": [
+     0.0408,
+     0.252,
+     1.88
+    ],
+    "share": {
+     "transistor, overstressed": 0.961,
+     "transistor, random": 0.0254,
+     "design flaw": 0.0128,
+     "gate driver stuck on": 0.000657
+    }
+   },
+   "several_joints_run_away": {
+    "likely": 0.00121,
+    "p5_p50_p95": [
+     0.000201,
+     0.00138,
+     0.00777
+    ],
+    "share": {
+     "shared cause": 1.0
+    }
+   },
+   "chance_fewer_than_bought_alone": {
+    "runaway": 1.0,
+    "runaway plus drop": 0.603
+   },
+   "chance_top_runaway_cause": {
+    "sensor chip": 0.0,
+    "wiring or connector": 0.0148,
+    "frozen processor, load rises": 0.009,
+    "wrong setting": 0.823,
+    "operator command": 0.15,
+    "firmware bug, all axes": 0.0027,
+    "hardware design flaw, all axes": 0.0
+   }
+  },
+  "certified": {
+   "name": "Certified torque-off drive, nothing watching",
+   "runaway": {
+    "likely": 0.306,
+    "p5_p50_p95": [
+     0.0708,
+     0.291,
+     1.58
+    ],
+    "share": {
+     "wrong setting": 0.905,
+     "operator command": 0.0354,
+     "firmware bug, all axes": 0.0295,
+     "wiring or connector": 0.0191,
+     "frozen processor, load rises": 0.00884,
+     "hardware design flaw, all axes": 0.00221,
+     "sensor chip": 9.54e-05
+    }
+   },
+   "drop": {
+    "likely": 0.0183,
+    "p5_p50_p95": [
+     0.00247,
+     0.0274,
+     0.324
+    ],
+    "share": {
+     "runaway that was stopped": 0.594,
+     "wiring or sensor fault": 0.167,
+     "transistor or driver short": 0.137,
+     "drive killed by surge": 0.0985,
+     "processor stopped": 0.00383
+    }
+   },
+   "battery_short": {
+    "likely": 0.00375,
+    "p5_p50_p95": [
+     0.000324,
+     0.0042,
+     0.0567
+    ],
+    "share": {
+     "transistor, overstressed": 0.961,
+     "transistor, random": 0.0254,
+     "design flaw": 0.0128,
+     "gate driver stuck on": 0.000657
+    }
+   },
+   "drives_destroyed": {
+    "likely": 0.513,
+    "p5_p50_p95": [
+     0.131,
+     0.707,
+     2.88
+    ],
+    "share": {
+     "overstress": 0.623,
+     "surge": 0.351,
+     "random part failure": 0.018,
+     "design flaw": 0.00828
+    }
+   },
+   "no_drive": {
+    "likely": 1.83,
+    "p5_p50_p95": [
+     0.823,
+     2.85,
+     9.93
+    ],
+    "share": {
+     "runaway that was stopped": 0.594,
+     "wiring or sensor fault": 0.167,
+     "transistor or driver short": 0.137,
+     "drive killed by surge": 0.0985,
+     "processor stopped": 0.00383
+    }
+   },
+   "shorted": {
+    "likely": 0.25,
+    "p5_p50_p95": [
+     0.0408,
+     0.252,
+     1.88
+    ],
+    "share": {
+     "transistor, overstressed": 0.961,
+     "transistor, random": 0.0254,
+     "design flaw": 0.0128,
+     "gate driver stuck on": 0.000657
+    }
+   },
+   "several_joints_run_away": {
+    "likely": 0.00968,
+    "p5_p50_p95": [
+     0.00164,
+     0.00953,
+     0.038
+    ],
+    "share": {
+     "shared cause": 1.0
+    }
+   },
+   "chance_fewer_than_bought_alone": {
+    "runaway": 0.0,
+    "runaway plus drop": 0.0
+   },
+   "chance_top_runaway_cause": {
+    "sensor chip": 0.0,
+    "wiring or connector": 0.0321,
+    "frozen processor, load rises": 0.0209,
+    "wrong setting": 0.887,
+    "operator command": 0.0499,
+    "firmware bug, all axes": 0.0096,
+    "hardware design flaw, all axes": 0.0
+   }
+  },
+  "certified+watch": {
+   "name": "Certified torque-off drive plus the same watcher",
+   "runaway": {
+    "likely": 0.0642,
+    "p5_p50_p95": [
+     0.0151,
+     0.0738,
+     0.418
+    ],
+    "share": {
+     "wrong setting": 0.866,
+     "operator command": 0.102,
+     "firmware bug, all axes": 0.0158,
+     "wiring or connector": 0.0102,
+     "frozen processor, load rises": 0.00473,
+     "hardware design flaw, all axes": 0.00118,
+     "sensor chip": 5.11e-05
+    }
+   },
+   "drop": {
+    "likely": 0.141,
+    "p5_p50_p95": [
+     0.0118,
+     0.18,
+     3.01
+    ],
+    "share": {
+     "false stop": 0.853,
+     "runaway that was stopped": 0.0944,
+     "wiring or sensor fault": 0.0216,
+     "transistor or driver short": 0.0177,
+     "drive killed by surge": 0.0128,
+     "processor stopped": 0.000498
+    }
+   },
+   "battery_short": {
+    "likely": 0.00375,
+    "p5_p50_p95": [
+     0.000324,
+     0.0042,
+     0.0567
+    ],
+    "share": {
+     "transistor, overstressed": 0.961,
+     "transistor, random": 0.0254,
+     "design flaw": 0.0128,
+     "gate driver stuck on": 0.000657
+    }
+   },
+   "drives_destroyed": {
+    "likely": 0.513,
+    "p5_p50_p95": [
+     0.131,
+     0.707,
+     2.88
+    ],
+    "share": {
+     "overstress": 0.623,
+     "surge": 0.351,
+     "random part failure": 0.018,
+     "design flaw": 0.00828
+    }
+   },
+   "no_drive": {
+    "likely": 14.1,
+    "p5_p50_p95": [
+     3.87,
+     16.9,
+     99.1
+    ],
+    "share": {
+     "false stop": 0.853,
+     "runaway that was stopped": 0.0944,
+     "wiring or sensor fault": 0.0216,
+     "transistor or driver short": 0.0177,
+     "drive killed by surge": 0.0128,
+     "processor stopped": 0.000498
+    }
+   },
+   "shorted": {
+    "likely": 0.25,
+    "p5_p50_p95": [
+     0.0408,
+     0.252,
+     1.88
+    ],
+    "share": {
+     "transistor, overstressed": 0.961,
+     "transistor, random": 0.0254,
+     "design flaw": 0.0128,
+     "gate driver stuck on": 0.000657
+    }
+   },
+   "several_joints_run_away": {
+    "likely": 0.00109,
+    "p5_p50_p95": [
+     0.000149,
+     0.00117,
+     0.00706
+    ],
+    "share": {
+     "shared cause": 1.0
+    }
+   },
+   "chance_fewer_than_bought_alone": {
+    "runaway": 1.0,
+    "runaway plus drop": 0.606
+   },
+   "chance_top_runaway_cause": {
+    "sensor chip": 0.0,
+    "wiring or connector": 0.0132,
+    "frozen processor, load rises": 0.0083,
+    "wrong setting": 0.819,
+    "operator command": 0.157,
+    "firmware bug, all axes": 0.0025,
+    "hardware design flaw, all axes": 0.0
+   }
+  },
+  "custom": {
+   "name": "Revision E custom drive with its own veto, first build",
+   "runaway": {
+    "likely": 0.0816,
+    "p5_p50_p95": [
+     0.0259,
+     0.102,
+     0.466
+    ],
+    "share": {
+     "wrong setting": 0.709,
+     "firmware bug, all axes": 0.156,
+     "operator command": 0.0807,
+     "hardware design flaw, all axes": 0.0411,
+     "wiring or connector": 0.00869,
+     "frozen processor, load rises": 0.00402,
+     "sensor chip": 4.34e-05
+    }
+   },
+   "drop": {
+    "likely": 0.143,
+    "p5_p50_p95": [
+     0.0124,
+     0.184,
+     3.02
+    ],
+    "share": {
+     "false stop": 0.839,
+     "runaway that was stopped": 0.114,
+     "transistor or driver short": 0.0239,
+     "wiring or sensor fault": 0.0213,
+     "drive killed by surge": 0.000629,
+     "processor stopped": 0.00049
+    }
+   },
+   "battery_short": {
+    "likely": 0.000193,
+    "p5_p50_p95": [
+     2.24e-05,
+     0.000272,
+     0.0029
+    ],
+    "share": {
+     "design flaw": 0.541,
+     "transistor, overstressed": 0.447,
+     "transistor, random": 0.0118,
+     "gate driver stuck on": 0.000306
+    }
+   },
+   "drives_destroyed": {
+    "likely": 0.466,
+    "p5_p50_p95": [
+     0.145,
+     0.544,
+     2.73
+    ],
+    "share": {
+     "overstress": 0.687,
+     "design flaw": 0.274,
+     "random part failure": 0.0199,
+     "surge": 0.0193
+    }
+   },
+   "no_drive": {
+    "likely": 14.3,
+    "p5_p50_p95": [
+     4.07,
+     17.2,
+     99.4
+    ],
+    "share": {
+     "false stop": 0.839,
+     "runaway that was stopped": 0.114,
+     "transistor or driver short": 0.0239,
+     "wiring or sensor fault": 0.0213,
+     "drive killed by surge": 0.000629,
+     "processor stopped": 0.00049
+    }
+   },
+   "shorted": {
+    "likely": 0.342,
+    "p5_p50_p95": [
+     0.0894,
+     0.381,
+     2.0
+    ],
+    "share": {
+     "transistor, overstressed": 0.701,
+     "design flaw": 0.28,
+     "transistor, random": 0.0185,
+     "gate driver stuck on": 0.000479
+    }
+   },
+   "several_joints_run_away": {
+    "likely": 0.0161,
+    "p5_p50_p95": [
+     0.00268,
+     0.0161,
+     0.0829
+    ],
+    "share": {
+     "shared cause": 1.0
+    }
+   },
+   "chance_fewer_than_bought_alone": {
+    "runaway": 0.973,
+    "runaway plus drop": 0.559
+   },
+   "chance_top_runaway_cause": {
+    "sensor chip": 0.0,
+    "wiring or connector": 0.00925,
+    "frozen processor, load rises": 0.005,
+    "wrong setting": 0.712,
+    "operator command": 0.121,
+    "firmware bug, all axes": 0.133,
+    "hardware design flaw, all axes": 0.0202
+   }
+  },
+  "custom port": {
+   "name": "Revision E board, first build, running established open firmware",
+   "runaway": {
+    "likely": 0.0711,
+    "p5_p50_p95": [
+     0.0212,
+     0.0858,
+     0.446
+    ],
+    "share": {
+     "wrong setting": 0.815,
+     "operator command": 0.0927,
+     "hardware design flaw, all axes": 0.0472,
+     "firmware bug, all axes": 0.0306,
+     "wiring or connector": 0.00998,
+     "frozen processor, load rises": 0.00462,
+     "sensor chip": 4.99e-05
+    }
+   },
+   "drop": {
+    "likely": 0.141,
+    "p5_p50_p95": [
+     0.0118,
+     0.18,
+     3.01
+    ],
+    "share": {
+     "false stop": 0.85,
+     "runaway that was stopped": 0.103,
+     "transistor or driver short": 0.0242,
+     "wiring or sensor fault": 0.0216,
+     "drive killed by surge": 0.000638,
+     "processor stopped": 0.000496
+    }
+   },
+   "battery_short": {
+    "likely": 0.000193,
+    "p5_p50_p95": [
+     2.24e-05,
+     0.000272,
+     0.0029
+    ],
+    "share": {
+     "design flaw": 0.541,
+     "transistor, overstressed": 0.447,
+     "transistor, random": 0.0118,
+     "gate driver stuck on": 0.000306
+    }
+   },
+   "drives_destroyed": {
+    "likely": 0.466,
+    "p5_p50_p95": [
+     0.145,
+     0.544,
+     2.73
+    ],
+    "share": {
+     "overstress": 0.687,
+     "design flaw": 0.274,
+     "random part failure": 0.0199,
+     "surge": 0.0193
+    }
+   },
+   "no_drive": {
+    "likely": 14.1,
+    "p5_p50_p95": [
+     3.91,
+     17.0,
+     99.1
+    ],
+    "share": {
+     "false stop": 0.85,
+     "runaway that was stopped": 0.103,
+     "transistor or driver short": 0.0242,
+     "wiring or sensor fault": 0.0216,
+     "drive killed by surge": 0.000638,
+     "processor stopped": 0.000496
+    }
+   },
+   "shorted": {
+    "likely": 0.342,
+    "p5_p50_p95": [
+     0.0894,
+     0.381,
+     2.0
+    ],
+    "share": {
+     "transistor, overstressed": 0.701,
+     "design flaw": 0.28,
+     "transistor, random": 0.0185,
+     "gate driver stuck on": 0.000479
+    }
+   },
+   "several_joints_run_away": {
+    "likely": 0.00552,
+    "p5_p50_p95": [
+     0.00162,
+     0.00764,
+     0.0292
+    ],
+    "share": {
+     "shared cause": 1.0
+    }
+   },
+   "chance_fewer_than_bought_alone": {
+    "runaway": 0.998,
+    "runaway plus drop": 0.59
+   },
+   "chance_top_runaway_cause": {
+    "sensor chip": 0.0,
+    "wiring or connector": 0.0126,
+    "frozen processor, load rises": 0.0076,
+    "wrong setting": 0.797,
+    "operator command": 0.142,
+    "firmware bug, all axes": 0.0101,
+    "hardware design flaw, all axes": 0.0301
+   }
+  },
+  "custom mature": {
+   "name": "Revision E after its bugs and flaws match a sold drive",
+   "runaway": {
+    "likely": 0.0658,
+    "p5_p50_p95": [
+     0.0156,
+     0.0754,
+     0.428
+    ],
+    "share": {
+     "wrong setting": 0.867,
+     "operator command": 0.0999,
+     "firmware bug, all axes": 0.0162,
+     "wiring or connector": 0.0105,
+     "frozen processor, load rises": 0.00485,
+     "hardware design flaw, all axes": 0.00166,
+     "sensor chip": 5.23e-05
+    }
+   },
+   "drop": {
+    "likely": 0.139,
+    "p5_p50_p95": [
+     0.0113,
+     0.175,
+     2.99
+    ],
+    "share": {
+     "false stop": 0.864,
+     "runaway that was stopped": 0.0954,
+     "wiring or sensor fault": 0.0219,
+     "transistor or driver short": 0.018,
+     "drive killed by surge": 0.000648,
+     "processor stopped": 0.000504
+    }
+   },
+   "battery_short": {
+    "likely": 7.49e-05,
+    "p5_p50_p95": [
+     3.33e-06,
+     7.6e-05,
+     0.00158
+    ],
+    "share": {
+     "transistor, overstressed": 0.961,
+     "transistor, random": 0.0254,
+     "design flaw": 0.0128,
+     "gate driver stuck on": 0.000657
+    }
+   },
+   "drives_destroyed": {
+    "likely": 0.342,
+    "p5_p50_p95": [
+     0.0696,
+     0.376,
+     2.58
+    ],
+    "share": {
+     "overstress": 0.934,
+     "random part failure": 0.027,
+     "surge": 0.0263,
+     "design flaw": 0.0124
+    }
+   },
+   "no_drive": {
+    "likely": 13.9,
+    "p5_p50_p95": [
+     3.63,
+     16.6,
+     98.8
+    ],
+    "share": {
+     "false stop": 0.864,
+     "runaway that was stopped": 0.0954,
+     "wiring or sensor fault": 0.0219,
+     "transistor or driver short": 0.018,
+     "drive killed by surge": 0.000648,
+     "processor stopped": 0.000504
+    }
+   },
+   "shorted": {
+    "likely": 0.25,
+    "p5_p50_p95": [
+     0.0408,
+     0.252,
+     1.88
+    ],
+    "share": {
+     "transistor, overstressed": 0.961,
+     "transistor, random": 0.0254,
+     "design flaw": 0.0128,
+     "gate driver stuck on": 0.000657
+    }
+   },
+   "several_joints_run_away": {
+    "likely": 0.00117,
+    "p5_p50_p95": [
+     0.000188,
+     0.00129,
+     0.00739
+    ],
+    "share": {
+     "shared cause": 1.0
+    }
+   },
+   "chance_fewer_than_bought_alone": {
+    "runaway": 1.0,
+    "runaway plus drop": 0.611
+   },
+   "chance_top_runaway_cause": {
+    "sensor chip": 0.0,
+    "wiring or connector": 0.0138,
+    "frozen processor, load rises": 0.0085,
+    "wrong setting": 0.822,
+    "operator command": 0.153,
+    "firmware bug, all axes": 0.00265,
+    "hardware design flaw, all axes": 0.0
+   }
+  },
+  "compare": {
+   "chance_fewest_runaways_of_the_main_five": {
+    "bought": 0.0,
+    "bought+cut": 0.549,
+    "bought+reset": 0.351,
+    "custom": 0.0266,
+    "custom port": 0.0738
+   },
+   "custom_first_build_over_bought_with_cut": [
+    0.951,
+    1.22,
+    2.8
+   ],
+   "custom_mature_over_bought_with_cut": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "chance_custom_first_build_beats_bought_with_cut": 0.103,
+   "chance_custom_first_build_beats_bought_alone": 0.973,
+   "what_moves_that_ratio": {
+    "defects": 0.373,
+    "hep": -0.322,
+    "kloc": 0.29,
+    "veto_dead": 0.286,
+    "bug_harm": 0.284,
+    "run_set": -0.252
+   },
+   "what_moves_bought_with_cut": {
+    "hep": 0.577,
+    "run_set": 0.437,
+    "self_set": -0.326,
+    "watch": -0.25,
+    "settings": 0.202,
+    "same_hand": 0.199
+   }
+  },
+  "pairs": {
+   "as_found": {
+    "likely": {
+     "bought": {
+      "runaway": 0.306,
+      "runaway_plus_drop": 0.324
+     },
+     "bought+cut": {
+      "runaway": 0.0657,
+      "runaway_plus_drop": 0.416
+     },
+     "bought+modules": {
+      "runaway": 0.186,
+      "runaway_plus_drop": 0.53
+     },
+     "bought+reset": {
+      "runaway": 0.0667,
+      "runaway_plus_drop": 0.208
+     },
+     "certified": {
+      "runaway": 0.306,
+      "runaway_plus_drop": 0.324
+     },
+     "certified+watch": {
+      "runaway": 0.0642,
+      "runaway_plus_drop": 0.205
+     },
+     "custom": {
+      "runaway": 0.0816,
+      "runaway_plus_drop": 0.225
+     },
+     "custom port": {
+      "runaway": 0.0711,
+      "runaway_plus_drop": 0.212
+     },
+     "custom mature": {
+      "runaway": 0.0658,
+      "runaway_plus_drop": 0.205
+     },
+     "custom, whole branch": {
+      "runaway": 0.0816,
+      "runaway_plus_drop": 0.43
+     },
+     "custom port, whole branch": {
+      "runaway": 0.0711,
+      "runaway_plus_drop": 0.417
+     }
+    },
+    "chance": {
+     "bought+cut beats custom": {
+      "runaway": 0.897,
+      "runaway_plus_drop": 0.113
+     },
+     "bought+cut beats custom, whole branch": {
+      "runaway": 0.897,
+      "runaway_plus_drop": 0.683
+     },
+     "bought+cut beats custom port": {
+      "runaway": 0.841,
+      "runaway_plus_drop": 0.0528
+     },
+     "bought+modules beats custom": {
+      "runaway": 0.112,
+      "runaway_plus_drop": 0.0171
+     },
+     "bought+reset beats custom": {
+      "runaway": 0.838,
+      "runaway_plus_drop": 0.798
+     },
+     "bought+reset beats custom port": {
+      "runaway": 0.756,
+      "runaway_plus_drop": 0.686
+     },
+     "bought+reset beats bought+cut": {
+      "runaway": 0.388,
+      "runaway_plus_drop": 0.974
+     },
+     "custom beats bought": {
+      "runaway": 0.973,
+      "runaway_plus_drop": 0.559
+     },
+     "bought+cut beats bought": {
+      "runaway": 1.0,
+      "runaway_plus_drop": 0.416
+     },
+     "bought+reset beats bought": {
+      "runaway": 1.0,
+      "runaway_plus_drop": 0.603
+     },
+     "bought+modules beats bought": {
+      "runaway": 1.0,
+      "runaway_plus_drop": 0.293
+     }
+    }
+   },
+   "same_cheap_steps": {
+    "likely": {
+     "bought": {
+      "runaway": 0.0893,
+      "runaway_plus_drop": 0.0999
+     },
+     "bought+cut": {
+      "runaway": 0.0193,
+      "runaway_plus_drop": 0.357
+     },
+     "bought+modules": {
+      "runaway": 0.0543,
+      "runaway_plus_drop": 0.388
+     },
+     "bought+reset": {
+      "runaway": 0.0196,
+      "runaway_plus_drop": 0.152
+     },
+     "certified": {
+      "runaway": 0.0893,
+      "runaway_plus_drop": 0.0999
+     },
+     "certified+watch": {
+      "runaway": 0.0188,
+      "runaway_plus_drop": 0.15
+     },
+     "custom": {
+      "runaway": 0.0345,
+      "runaway_plus_drop": 0.168
+     },
+     "custom port": {
+      "runaway": 0.0239,
+      "runaway_plus_drop": 0.156
+     },
+     "custom mature": {
+      "runaway": 0.0193,
+      "runaway_plus_drop": 0.149
+     },
+     "custom, whole branch": {
+      "runaway": 0.0345,
+      "runaway_plus_drop": 0.37
+     },
+     "custom port, whole branch": {
+      "runaway": 0.0239,
+      "runaway_plus_drop": 0.357
+     }
+    },
+    "chance": {
+     "bought+cut beats custom": {
+      "runaway": 0.945,
+      "runaway_plus_drop": 0.109
+     },
+     "bought+cut beats custom, whole branch": {
+      "runaway": 0.945,
+      "runaway_plus_drop": 0.693
+     },
+     "bought+cut beats custom port": {
+      "runaway": 0.919,
+      "runaway_plus_drop": 0.0416
+     },
+     "bought+modules beats custom": {
+      "runaway": 0.275,
+      "runaway_plus_drop": 0.0376
+     },
+     "bought+reset beats custom": {
+      "runaway": 0.912,
+      "runaway_plus_drop": 0.845
+     },
+     "bought+reset beats custom port": {
+      "runaway": 0.862,
+      "runaway_plus_drop": 0.746
+     },
+     "bought+reset beats bought+cut": {
+      "runaway": 0.378,
+      "runaway_plus_drop": 0.992
+     },
+     "custom beats bought": {
+      "runaway": 0.89,
+      "runaway_plus_drop": 0.342
+     },
+     "bought+cut beats bought": {
+      "runaway": 1.0,
+      "runaway_plus_drop": 0.245
+     },
+     "bought+reset beats bought": {
+      "runaway": 1.0,
+      "runaway_plus_drop": 0.423
+     },
+     "bought+modules beats bought": {
+      "runaway": 1.0,
+      "runaway_plus_drop": 0.154
+     }
+    }
+   }
+  }
+ },
+ "measures": {
+  "start": {
+   "runaway": 0.0317,
+   "drop": 0.0366
+  },
+  "one_at_a_time": {
+   "turn on the encoder-fault settings": {
+    "USD": 0,
+    "runaway_change": -0.000116,
+    "drop_change": -3.59e-06,
+    "runaway_cut_p5_p50_p95": [
+     6.69e-05,
+     0.00179,
+     0.042
+    ],
+    "chance_it_helps_overall": 1.0,
+    "avoided_per_1000_USD": null
+   },
+   "stand, low limits, written sign and limit test": {
+    "USD": 60,
+    "runaway_change": -0.0128,
+    "drop_change": -0.000396,
+    "runaway_cut_p5_p50_p95": [
+     0.118,
+     0.375,
+     0.645
+    ],
+    "chance_it_helps_overall": 1.0,
+    "avoided_per_1000_USD": 0.22
+   },
+   "stop button and contactor": {
+    "USD": 95,
+    "runaway_change": -0.00229,
+    "drop_change": 0.00229,
+    "runaway_cut_p5_p50_p95": [
+     0.0,
+     0.0582,
+     0.242
+    ],
+    "chance_it_helps_overall": 0.0874,
+    "avoided_per_1000_USD": 0.0
+   },
+   "supply clamp": {
+    "USD": 89,
+    "runaway_change": 0.0,
+    "drop_change": -0.0143,
+    "runaway_cut_p5_p50_p95": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "chance_it_helps_overall": 1.0,
+    "avoided_per_1000_USD": 0.16
+   },
+   "joint brake": {
+    "USD": 350,
+    "runaway_change": 0.0,
+    "drop_change": -0.0362,
+    "runaway_cut_p5_p50_p95": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "chance_it_helps_overall": 1.0,
+    "avoided_per_1000_USD": 0.104
+   },
+   "watcher, sensor and supply cut from modules": {
+    "USD": 268.0,
+    "runaway_change": -0.0107,
+    "drop_change": 0.996,
+    "runaway_cut_p5_p50_p95": [
+     0.114,
+     0.291,
+     0.598
+    ],
+    "chance_it_helps_overall": 0.0015,
+    "avoided_per_1000_USD": -3.67
+   },
+   "watcher card, sensor and fast supply cut, prototypes in": {
+    "USD": 6160.0,
+    "runaway_change": -0.0214,
+    "drop_change": 1.11,
+    "runaway_cut_p5_p50_p95": [
+     0.323,
+     0.65,
+     0.85
+    ],
+    "chance_it_helps_overall": 0.0002,
+    "avoided_per_1000_USD": -0.176
+   },
+   "watcher, sensor and reset lead, prototypes in": {
+    "USD": 3307,
+    "runaway_change": -0.0213,
+    "drop_change": 1.11,
+    "runaway_cut_p5_p50_p95": [
+     0.316,
+     0.639,
+     0.841
+    ],
+    "chance_it_helps_overall": 0.0002,
+    "avoided_per_1000_USD": -0.328
+   },
+   "certified drive instead, nothing watching": {
+    "USD": 601.0,
+    "runaway_change": 0.0,
+    "drop_change": 0.0,
+    "runaway_cut_p5_p50_p95": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "chance_it_helps_overall": 0.0,
+    "avoided_per_1000_USD": 0.0
+   },
+   "certified drive instead, plus watcher": {
+    "USD": 656.0,
+    "runaway_change": -0.0215,
+    "drop_change": 1.02,
+    "runaway_cut_p5_p50_p95": [
+     0.325,
+     0.655,
+     0.855
+    ],
+    "chance_it_helps_overall": 0.0,
+    "avoided_per_1000_USD": -1.52
+   },
+   "custom drive instead, first build, prototypes only": {
+    "USD": 50127,
+    "runaway_change": -0.00524,
+    "drop_change": 1.16,
+    "runaway_cut_p5_p50_p95": [
+     -2.35,
+     0.24,
+     0.734
+    ],
+    "chance_it_helps_overall": 0.00015,
+    "avoided_per_1000_USD": -0.0231
+   }
+  },
+  "best_order": [
+   {
+    "add": "stand, low limits, written sign and limit test",
+    "USD": 60,
+    "runaway": 0.0189,
+    "drop": 0.0362
+   },
+   {
+    "add": "supply clamp",
+    "USD": 89,
+    "runaway": 0.0189,
+    "drop": 0.022
+   },
+   {
+    "add": "turn on the encoder-fault settings",
+    "USD": 0,
+    "runaway": 0.0187,
+    "drop": 0.0219
+   },
+   {
+    "add": "joint brake",
+    "USD": 350,
+    "runaway": 0.0187,
+    "drop": 0.000219
+   },
+   {
+    "add": "stop button and contactor",
+    "USD": 95,
+    "runaway": 0.0174,
+    "drop": 0.000233
+   },
+   {
+    "add": "certified drive instead, plus watcher",
+    "USD": 656.0,
+    "runaway": 0.00481,
+    "drop": 0.0104
+   }
+  ]
+ },
+ "next_step": {
+  "already there": {
+   "runaway": 0.0174,
+   "drop": 0.000233
+  },
+  "bought+reset": {
+   "USD_per_joint": 307,
+   "USD_once": 3000,
+   "runaway": 0.00497,
+   "drop": 0.0114,
+   "runaway_cut_p5_p50_p95": [
+    0.343,
+    0.668,
+    0.868
+   ],
+   "false_stops_allowed": 1.13,
+   "runaways_avoided_per_1000_USD": 0.0405,
+   "same_with_one_off_cost": 0.00376
+  },
+  "bought+modules": {
+   "USD_per_joint": 268.0,
+   "USD_once": 0,
+   "runaway": 0.0111,
+   "drop": 0.0103,
+   "runaway_cut_p5_p50_p95": [
+    0.122,
+    0.306,
+    0.622
+   ],
+   "false_stops_allowed": 0.619,
+   "runaways_avoided_per_1000_USD": 0.0233,
+   "same_with_one_off_cost": 0.0233
+  },
+  "bought+cut": {
+   "USD_per_joint": 158.0,
+   "USD_once": 6000,
+   "runaway": 0.00489,
+   "drop": 0.0114,
+   "runaway_cut_p5_p50_p95": [
+    0.353,
+    0.679,
+    0.878
+   ],
+   "false_stops_allowed": 1.14,
+   "runaways_avoided_per_1000_USD": 0.0792,
+   "same_with_one_off_cost": 0.00203
+  },
+  "certified": {
+   "USD_per_joint": 601.0,
+   "USD_once": 0,
+   "runaway": 0.0174,
+   "drop": 0.000233,
+   "runaway_cut_p5_p50_p95": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "false_stops_allowed": null,
+   "runaways_avoided_per_1000_USD": 0.0,
+   "same_with_one_off_cost": 0.0
+  },
+  "certified+watch": {
+   "USD_per_joint": 656.0,
+   "USD_once": 0,
+   "runaway": 0.00481,
+   "drop": 0.0104,
+   "runaway_cut_p5_p50_p95": [
+    0.355,
+    0.685,
+    0.882
+   ],
+   "false_stops_allowed": 1.25,
+   "runaways_avoided_per_1000_USD": 0.0192,
+   "same_with_one_off_cost": 0.0192
+  },
+  "custom": {
+   "USD_per_joint": 127,
+   "USD_once": 50000,
+   "runaway": 0.0199,
+   "drop": 0.0119,
+   "runaway_cut_p5_p50_p95": [
+    -4.52,
+    0.0504,
+    0.743
+   ],
+   "false_stops_allowed": -0.416,
+   "runaways_avoided_per_1000_USD": -0.0194,
+   "same_with_one_off_cost": -4.92e-05
+  }
+ },
+ "robot_24_value": {
+  "bought+cut": {
+   "extra_USD": 7190.0,
+   "runaways_avoided": 0.126,
+   "per_1000_USD": 0.0176
+  },
+  "bought+modules": {
+   "extra_USD": 1850.0,
+   "runaways_avoided": 0.0631,
+   "per_1000_USD": 0.0341
+  },
+  "bought+reset": {
+   "extra_USD": 4484,
+   "runaways_avoided": 0.126,
+   "per_1000_USD": 0.028
+  },
+  "certified+watch": {
+   "extra_USD": 10100.0,
+   "runaways_avoided": 0.127,
+   "per_1000_USD": 0.0126
+  },
+  "custom": {
+   "extra_USD": 52032,
+   "runaways_avoided": 0.111,
+   "per_1000_USD": 0.00213
+  },
+  "custom port": {
+   "extra_USD": 52032,
+   "runaways_avoided": 0.121,
+   "per_1000_USD": 0.00233
+  },
+  "stop button on bare drives": {
+   "extra_USD": 95,
+   "runaways_avoided": 0.0127,
+   "per_1000_USD": 0.133
+  },
+  "stand, written test and settings, bare drives": {
+   "extra_USD": 60,
+   "runaways_avoided": 0.111,
+   "per_1000_USD": 1.85
+  }
+ },
+ "perfect_veto": {
+  "one": {
+   "custom_perfect_veto": 0.00648,
+   "bought_with_perfect_watcher": 0.00648,
+   "bought_with_cut": 0.00952
+  },
+  "r24": {
+   "custom_perfect_veto": 0.00648,
+   "bought_with_perfect_watcher": 0.00648,
+   "bought_with_cut": 0.0367
+  }
+ },
+ "money_USD": {
+  "label": "estimate, electronics for loaded joints only; brakes, motors, clamp for the certified rows and all labour left out",
+  "one": {
+   "bought": [
+    257,
+    292,
+    365
+   ],
+   "bought+cut": [
+    340.0,
+    450.0,
+    665.0
+   ],
+   "bought+modules": [
+    452,
+    560.0,
+    805
+   ],
+   "certified": [
+    715.0,
+    893.0,
+    1050
+   ],
+   "certified+watch": [
+    757.0,
+    948.0,
+    1135
+   ],
+   "bought+reset": [
+    434.0,
+    688,
+    940
+   ],
+   "custom": [
+    325,
+    419,
+    640
+   ],
+   "custom port": [
+    325,
+    419,
+    640
+   ]
+  },
+  "r24": {
+   "bought": [
+    3062,
+    3247,
+    3590
+   ],
+   "bought+cut": [
+    3710.0,
+    4430.0,
+    5790.0
+   ],
+   "bought+modules": [
+    4382,
+    5100.0,
+    6630
+   ],
+   "certified": [
+    10400.0,
+    12900.0,
+    14550
+   ],
+   "certified+watch": [
+    10700.0,
+    13400.0,
+    15370
+   ],
+   "bought+reset": [
+    3690.0,
+    4731,
+    5880
+   ],
+   "custom": [
+    4150,
+    5279,
+    7990
+   ],
+   "custom port": [
+    4150,
+    5279,
+    7990
+   ]
+  },
+  "r48": {
+   "bought": [
+    6054,
+    6399,
+    7030
+   ],
+   "bought+cut": [
+    7340.0,
+    8770.0,
+    11400.0
+   ],
+   "bought+modules": [
+    8694,
+    10100.0,
+    13110
+   ],
+   "certified": [
+    20700.0,
+    25600.0,
+    28950
+   ],
+   "certified+watch": [
+    21400.0,
+    26600.0,
+    30590
+   ],
+   "bought+reset": [
+    7310.0,
+    9367,
+    11610
+   ],
+   "custom": [
+    8230,
+    10463,
+    15830
+   ],
+   "custom port": [
+    8230,
+    10463,
+    15830
+   ]
+  },
+  "prototypes": {
+   "proto_card": [
+    2000,
+    6000,
+    15000
+   ],
+   "proto_reset": [
+    1000,
+    3000,
+    8000
+   ],
+   "proto_custom": [
+    15000,
+    50000,
+    140000
+   ]
+  }
+ },
+ "break_even_scale": {
+  "one": {
+   "bugs_and_flaws": 0.124,
+   "bugs_only": null,
+   "flaws_only": null
+  },
+  "r24": {
+   "bugs_and_flaws": 0.264,
+   "bugs_only": 0.0746,
+   "flaws_only": null
+  },
+  "r48": {
+   "bugs_and_flaws": 0.414,
+   "bugs_only": 0.261,
+   "flaws_only": null
+  }
+ },
+ "swings_one_joint": {
+  "bought": {
+   "slip_harm": [
+    0.0207,
+    0.0726
+   ],
+   "bug_vendor": [
+    0.0213,
+    0.0654
+   ],
+   "slip": [
+    0.0213,
+    0.0645
+   ],
+   "hep": [
+    0.0229,
+    0.0575
+   ],
+   "sessions": [
+    0.024,
+    0.051
+   ],
+   "run_set": [
+    0.0229,
+    0.0423
+   ]
+  },
+  "bought+cut": {
+   "slip_harm": [
+    0.00427,
+    0.0358
+   ],
+   "slip": [
+    0.0046,
+    0.0309
+   ],
+   "sessions": [
+    0.00624,
+    0.0227
+   ],
+   "hep": [
+    0.00819,
+    0.0153
+   ],
+   "watch_op": [
+    0.0127,
+    0.00635
+   ],
+   "bug_vendor": [
+    0.00857,
+    0.0138
+   ]
+  },
+  "bought+reset": {
+   "slip_harm": [
+    0.00436,
+    0.036
+   ],
+   "slip": [
+    0.00469,
+    0.031
+   ],
+   "sessions": [
+    0.00634,
+    0.0228
+   ],
+   "hep": [
+    0.00827,
+    0.0155
+   ],
+   "watch_op": [
+    0.0128,
+    0.00647
+   ],
+   "bug_vendor": [
+    0.00865,
+    0.014
+   ]
+  },
+  "custom": {
+   "bug_harm": [
+    0.0157,
+    0.0475
+   ],
+   "slip_harm": [
+    0.0193,
+    0.0509
+   ],
+   "kloc": [
+    0.0148,
+    0.0459
+   ],
+   "defects": [
+    0.0131,
+    0.042
+   ],
+   "slip": [
+    0.0196,
+    0.0459
+   ],
+   "watch": [
+    0.0405,
+    0.0181
+   ]
+  },
+  "custom port": {
+   "slip_harm": [
+    0.00868,
+    0.0403
+   ],
+   "slip": [
+    0.00901,
+    0.0353
+   ],
+   "sessions": [
+    0.0107,
+    0.0271
+   ],
+   "watch": [
+    0.0228,
+    0.0104
+   ],
+   "flaw_custom": [
+    0.0113,
+    0.0218
+   ],
+   "run_flaw": [
+    0.0117,
+    0.0195
+   ]
+  }
+ },
+ "dead_stop_break_even_r24": {
+  "bought+cut": {
+   "break_even": 0.14,
+   "assumed": 0.02
+  },
+  "bought+reset": {
+   "break_even": 0.14,
+   "assumed": 0.024
+  }
+ },
+ "reality": {
+  "hours_between_drive_faults": {
+   "r24": {
+    "likely_h": 904.0,
+    "p5_p50_p95_h": [
+     226.0,
+     542.0,
+     1690.0
+    ]
+   },
+   "r48": {
+    "likely_h": 463.0,
+    "p5_p50_p95_h": [
+     114.0,
+     279.0,
+     912.0
+    ]
+   }
+  },
+  "published_field_robots_h": [
+   6,
+   20
+  ],
+  "built_in_share_of_runaway_causes": 0.907,
+  "hse_built_in_share": 0.65
+ },
+ "wiring_case": {
+  "scale": 136.0,
+  "hours_between": 13.0,
+  "wiring_failures_per_joint": 1.36,
+  "runaway": {
+   "bought": 0.733,
+   "bought+cut": 0.104,
+   "bought+modules": 0.419,
+   "bought+reset": 0.107,
+   "certified": 0.733,
+   "certified+watch": 0.1,
+   "custom": 0.121,
+   "custom port": 0.111,
+   "custom mature": 0.104
+  }
+ },
+ "false_stop_limit_per_500h": {
+  "as_found": {
+   "bought+cut": {
+    "one": 1.88,
+    "r24": 0.744,
+    "r48": 0.713
+   },
+   "bought+modules": {
+    "one": 0.997,
+    "r24": 0.376,
+    "r48": 0.357
+   },
+   "bought+reset": {
+    "one": 1.87,
+    "r24": 2.04,
+    "r48": 1.96
+   }
+  },
+  "same_cheap_steps": {
+   "bought+cut": {
+    "one": 1.15,
+    "r24": 0.221,
+    "r48": 0.197
+   },
+   "bought+modules": {
+    "one": 0.633,
+    "r24": 0.115,
+    "r48": 0.0988
+   },
+   "bought+reset": {
+    "one": 1.14,
+    "r24": 0.632,
+    "r48": 0.567
+   }
+  }
+ },
+ "handbook": {
+  "part_failures": 0.000301,
+  "everything": 0.0683,
+  "share": 0.00442
+ },
+ "by_drive_mode": {
+  "one": {
+   "position_mode": {
+    "as_found": 0.0294,
+    "stand_and_written_test": 0.0175,
+    "those_plus_settings": 0.0174,
+    "those_plus_reset_lead": 0.00497
+   },
+   "current_mode": {
+    "as_found": 0.0297,
+    "stand_and_written_test": 0.0178,
+    "those_plus_settings": 0.0178,
+    "those_plus_reset_lead": 0.00502
+   }
+  },
+  "r24": {
+   "position_mode": {
+    "as_found": 0.163,
+    "stand_and_written_test": 0.0539,
+    "those_plus_settings": 0.0522,
+    "those_plus_reset_lead": 0.012
+   },
+   "current_mode": {
+    "as_found": 0.167,
+    "stand_and_written_test": 0.0582,
+    "those_plus_settings": 0.0582,
+    "those_plus_reset_lead": 0.0128
+   }
+  }
+ }
+}

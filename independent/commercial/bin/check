@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Run every fast test suite, at most eight at once. Fails if any fails.
+cd "$(dirname "$0")/.." || exit 2
+export RTIMEOUT=${RTIMEOUT:-280}; mkdir -p build/check
+run() { m=$1; n=${m//[\/.]/_}; ( cd ../.. && independent/commercial/bin/light python3 -B -m unittest "independent.commercial.$m" ) >"build/check/$n.log" 2>&1 \
+  || ( bin/light python3 -B -m unittest "$m" ) >"build/check/$n.log" 2>&1 \
+  || ( b=$PWD; cd "$(dirname "${m//.//}")" && "$b/bin/light" python3 -B -m unittest "${m##*.}" ) >"build/check/$n.log" 2>&1; rc=$?
+  echo "$([ $rc = 0 ] && echo pass || echo FAIL) $m $(grep -E '^Ran' "build/check/$n.log")"; return $rc; }
+export -f run
+{ ls tests/test_*.py; find external studies -name 'test_*.py'; } | sed 's/\.py$//; s,/,.,g' | sort | xargs -P 8 -I{} bash -c 'run {}'

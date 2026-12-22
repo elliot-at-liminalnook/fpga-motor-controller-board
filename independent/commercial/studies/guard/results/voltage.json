@@ -1,0 +1,181 @@
+{
+"label": "our simulation, maker's control code executed, three development machines, heavy joint at 42 V",
+"worst": {
+"10.0": {
+"notice_worst_ms": 21.814010636866886,
+"highest_v": 51.1916963,
+"off_the_plan_mm": 40.99573650281889,
+"beyond_a_planned_pause_mm": 45.47518481584441
+},
+"6.4": {
+"notice_worst_ms": 160.97439849708323,
+"highest_v": 46.6295241,
+"off_the_plan_mm": 42.218467199758926,
+"beyond_a_planned_pause_mm": 331.36441045232067
+}
+},
+"runs": [
+{
+"setting_above_battery_v": 10.0,
+"unit": 0,
+"t": 0.28,
+"notice_ms": 13.099440795379724,
+"volts": 50.3858307,
+"extra_mm": 25.154587496998857,
+"off_path_mm": 0.0
+},
+{
+"setting_above_battery_v": 10.0,
+"unit": 0,
+"t": 0.34,
+"notice_ms": 4.885356331683299,
+"volts": 51.1789732,
+"extra_mm": 2.1796474260009546,
+"off_path_mm": 0.0
+},
+{
+"setting_above_battery_v": 10.0,
+"unit": 0,
+"t": 0.42,
+"notice_ms": 13.559481294527886,
+"volts": 47.0735651,
+"extra_mm": 41.77670847548661,
+"off_path_mm": 35.75570376678936
+},
+{
+"setting_above_battery_v": 10.0,
+"unit": 1,
+"t": 0.28,
+"notice_ms": 12.95130899386404,
+"volts": 50.3846505,
+"extra_mm": 22.067543339518018,
+"off_path_mm": 0.0
+},
+{
+"setting_above_battery_v": 10.0,
+"unit": 1,
+"t": 0.34,
+"notice_ms": 3.535542856162144,
+"volts": 51.1916963,
+"extra_mm": 0.9536844236028372,
+"off_path_mm": 0.0
+},
+{
+"setting_above_battery_v": 10.0,
+"unit": 1,
+"t": 0.42,
+"notice_ms": 13.859929296653029,
+"volts": 47.0688675,
+"extra_mm": 45.47518481584441,
+"off_path_mm": 40.99573650281889
+},
+{
+"setting_above_battery_v": 10.0,
+"unit": 2,
+"t": 0.28,
+"notice_ms": 13.974398497083207,
+"volts": 50.4271151,
+"extra_mm": 24.29892477341803,
+"off_path_mm": 0.0
+},
+{
+"setting_above_battery_v": 10.0,
+"unit": 2,
+"t": 0.34,
+"notice_ms": 4.446948736930967,
+"volts": 50.9848405,
+"extra_mm": 0.0,
+"off_path_mm": 0.0
+},
+{
+"setting_above_battery_v": 10.0,
+"unit": 2,
+"t": 0.42,
+"notice_ms": 21.814010636866886,
+"volts": 47.0729013,
+"extra_mm": 39.00901387754281,
+"off_path_mm": 28.226222680831636
+},
+{
+"setting_above_battery_v": 6.4,
+"unit": 0,
+"t": 0.28,
+"notice_ms": 151.09944079537973,
+"volts": 46.6295241,
+"extra_mm": 331.36441045232067,
+"off_path_mm": 38.386908108578275
+},
+{
+"setting_above_battery_v": 6.4,
+"unit": 0,
+"t": 0.34,
+"notice_ms": 88.88535633168331,
+"volts": 46.3777219,
+"extra_mm": 167.6644818001404,
+"off_path_mm": 38.396341086553235
+},
+{
+"setting_above_battery_v": 6.4,
+"unit": 0,
+"t": 0.42,
+"notice_ms": 13.559481294527886,
+"volts": 46.197699,
+"extra_mm": 42.77017025396886,
+"off_path_mm": 36.73480640441742
+},
+{
+"setting_above_battery_v": 6.4,
+"unit": 1,
+"t": 0.28,
+"notice_ms": 148.95130899386405,
+"volts": 46.3843137,
+"extra_mm": 329.8619765909217,
+"off_path_mm": 42.2009819784217
+},
+{
+"setting_above_battery_v": 6.4,
+"unit": 1,
+"t": 0.34,
+"notice_ms": 87.53554285616217,
+"volts": 46.3915993,
+"extra_mm": 171.5220653640451,
+"off_path_mm": 42.218467199758926
+},
+{
+"setting_above_battery_v": 6.4,
+"unit": 1,
+"t": 0.42,
+"notice_ms": 12.859929296653029,
+"volts": 46.2083498,
+"extra_mm": 44.32027453798686,
+"off_path_mm": 39.88972163877351
+},
+{
+"setting_above_battery_v": 6.4,
+"unit": 2,
+"t": 0.28,
+"notice_ms": 160.97439849708323,
+"volts": 46.3815905,
+"extra_mm": 326.5322074615596,
+"off_path_mm": 29.50540598036153
+},
+{
+"setting_above_battery_v": 6.4,
+"unit": 2,
+"t": 0.34,
+"notice_ms": 97.44694873693099,
+"volts": 46.3907308,
+"extra_mm": 165.2460237443214,
+"off_path_mm": 29.51751950282171
+},
+{
+"setting_above_battery_v": 6.4,
+"unit": 2,
+"t": 0.42,
+"notice_ms": 21.814010636866886,
+"volts": 46.1912551,
+"extra_mm": 40.11511161803755,
+"off_path_mm": 29.31087601282232
+}
+]
+}

@@ -1,0 +1,10 @@
+{
+ "written_utc": "2026-12-22T07:19:22+00:00",
+ "note": "Written after the development and selection walks and the UR5 were scored, before any confirmation walk was opened. Applies to the 3 confirmation walks x 12 joints, for both 'own' and 'moved'.",
+ "C1": "joint model beats the straight line by at least a factor of two in mean torque error, on every joint",
+ "C2": "median peak-torque miss at most 10 %, the peak limit of openstack/SPEC.md G2, on every joint",
+ "C3": "the model with friction beats the same model without it, on every joint",
+ "C4": "fitted drive law: gain within 5 % of the recorded kp, on every joint",
+ "C5": "the 'harmonic' library friction is no worse than the fitted friction, on every joint",
+ "C6": "moving the development walk's numbers to a later day costs at most 25 % more error than a fresh fit, on every joint"
+}

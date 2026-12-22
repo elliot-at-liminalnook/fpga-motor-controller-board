@@ -1,0 +1,77 @@
+{
+ "label": "vendor code executed on our simulated fingers; development units; bare wall, 0.25 ms loop",
+ "rows": [
+  {
+   "ma": 10.1,
+   "corner_hz": 3,
+   "passed": 75,
+   "of": 135
+  },
+  {
+   "ma": 10.1,
+   "corner_hz": 30,
+   "passed": 73,
+   "of": 135
+  },
+  {
+   "ma": 10.1,
+   "corner_hz": 100,
+   "passed": 90,
+   "of": 135
+  },
+  {
+   "ma": 10.1,
+   "corner_hz": 300,
+   "passed": 107,
+   "of": 135
+  },
+  {
+   "ma": 10.1,
+   "corner_hz": 1000,
+   "passed": 118,
+   "of": 135
+  },
+  {
+   "ma": 10.1,
+   "corner_hz": 3000,
+   "passed": 119,
+   "of": 135
+  },
+  {
+   "ma": 21.1,
+   "corner_hz": 3,
+   "passed": 47,
+   "of": 135
+  },
+  {
+   "ma": 21.1,
+   "corner_hz": 30,
+   "passed": 43,
+   "of": 135
+  },
+  {
+   "ma": 21.1,
+   "corner_hz": 100,
+   "passed": 45,
+   "of": 135
+  },
+  {
+   "ma": 21.1,
+   "corner_hz": 300,
+   "passed": 55,
+   "of": 135
+  },
+  {
+   "ma": 21.1,
+   "corner_hz": 1000,
+   "passed": 83,
+   "of": 135
+  },
+  {
+   "ma": 21.1,
+   "corner_hz": 3000,
+   "passed": 108,
+   "of": 135
+  }
+ ]
+}

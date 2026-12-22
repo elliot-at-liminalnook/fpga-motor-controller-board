@@ -1,0 +1,234 @@
+{
+"label": "our simulation; vendor control code executed in moteus rows, project code in Revision E rows",
+"rows": {
+"1": {
+"units": 120,
+"hours": 120,
+"simulated_hours": 120,
+"moves": 407540,
+"drops": {
+"count": 3,
+"hours": 120.0,
+"per_500h": 12.5,
+"upper_95": 32.30690219971969
+},
+"holds": {
+"count": 197,
+"hours": 120.0,
+"per_500h": 820.8333333333334,
+"upper_95": 923.7481732647138
+},
+"drops_by": {
+"angles disagree": 3
+},
+"holds_by": {
+"off command": 154,
+"too fast": 33,
+"drive silent": 10
+},
+"units_with_a_drop": 2,
+"units_with_a_drop_upper_95": 0.05153371368637799,
+"top": {
+"track": [
+0.19267,
+6.6832,
+0.13146
+],
+"fast": [
+2.2158,
+11.592,
+2.587
+],
+"over": [
+5.4456,
+11.812,
+6.4427
+],
+"cross": [
+0.013214,
+6.2851,
+0.012281
+]
+},
+"amps": 14.98,
+"volts": 51.27,
+"missed": 3,
+"drive_limit_passed": {
+"1x": {
+"count": 129,
+"hours": 120.0,
+"per_500h": 537.5,
+"upper_95": 622.105392666362
+},
+"1.5x": {
+"count": 59,
+"hours": 120.0,
+"per_500h": 245.83333333333334,
+"upper_95": 305.34866162659887
+},
+"2x": {
+"count": 37,
+"hours": 120.0,
+"per_500h": 154.16666666666666,
+"upper_95": 202.81452162298532
+},
+"3x": {
+"count": 13,
+"hours": 120.0,
+"per_500h": 54.166666666666664,
+"upper_95": 86.11903781547373
+}
+},
+"during": {
+"off command": [
+3,
+0,
+63,
+23,
+0
+],
+"too fast": [
+0,
+0,
+14,
+0,
+0
+],
+"angles disagree": [
+0,
+0,
+3,
+0,
+0
+],
+"drive silent": [
+0,
+10,
+0,
+1,
+0
+]
+}
+},
+"10": {
+"units": 120,
+"hours": 1200,
+"simulated_hours": 120,
+"moves": 407515,
+"drops": {
+"count": 21,
+"hours": 1200.0,
+"per_500h": 8.75,
+"upper_95": 12.600184704653426
+},
+"holds": {
+"count": 1009,
+"hours": 1200.0,
+"per_500h": 420.4166666666667,
+"upper_95": 442.84857350552903
+},
+"drops_by": {
+"off command": 4,
+"too fast": 6,
+"overspeed": 4,
+"angles disagree": 5,
+"drive silent": 2
+},
+"holds_by": {
+"off command": 712,
+"too fast": 196,
+"drive silent": 101
+},
+"units_with_a_drop": 17,
+"units_with_a_drop_upper_95": 0.20489013449544854,
+"top": {
+"track": [
+0.45203,
+6.7732,
+0.14913
+],
+"fast": [
+5.5742,
+14.369,
+6.233
+],
+"over": [
+6.1359,
+15.723,
+9.2134
+],
+"cross": [
+0.01951,
+6.2794,
+0.020304
+]
+},
+"amps": 15.21,
+"volts": 51.65,
+"missed": 3,
+"drive_limit_passed": {
+"1x": {
+"count": 469,
+"hours": 1200.0,
+"per_500h": 195.41666666666666,
+"upper_95": 210.92457355099305
+},
+"1.5x": {
+"count": 309,
+"hours": 1200.0,
+"per_500h": 128.75,
+"upper_95": 141.4657958399243
+},
+"2x": {
+"count": 224,
+"hours": 1200.0,
+"per_500h": 93.33333333333333,
+"upper_95": 104.26171045554533
+},
+"3x": {
+"count": 129,
+"hours": 1200.0,
+"per_500h": 53.75,
+"upper_95": 62.2105392666362
+}
+},
+"during": {
+"off command": [
+22,
+1,
+610,
+56,
+2
+],
+"too fast": [
+13,
+0,
+163,
+12,
+4
+],
+"overspeed": [
+0,
+0,
+4,
+0,
+0
+],
+"angles disagree": [
+0,
+0,
+5,
+0,
+0
+],
+"drive silent": [
+1,
+103,
+4,
+9,
+0
+]
+}
+}
+}
+}

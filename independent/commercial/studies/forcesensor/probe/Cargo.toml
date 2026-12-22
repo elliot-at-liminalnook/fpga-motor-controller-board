@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: Apache-2.0
+# Runs the unmodified moteus firmware with a force sensor on its aux port.
+[package]
+name = "fsprobe"
+version = "0.0.0"
+edition = "2021"
+publish = false
+[dependencies]
+moteus = { path = "../../../vendor/moteus/lib/rust/moteus", default-features = false }
+moteus_emulator = { path = "../../../build/forcesensor/emu" }
+zmu_cortex_m = { path = "../../../vendor/moteus/fw/emulator/zmu_cortex_m", default-features = false, features = ["armv7em", "has-dsp-ext", "has-fp", "vfp-register-bank-d16", "fpv4-sp-d16"] }
+[profile.release]
+opt-level = 3

@@ -1,0 +1,285 @@
+{
+ "label": "our calculation on vendor-encoded frames",
+ "payloads": {
+  "float32": {
+   "command": 37,
+   "reply": 27
+  },
+  "int16": {
+   "command": 25,
+   "reply": 19
+  }
+ },
+ "rows": [
+  {
+   "traffic": "moteus float32",
+   "command_B": 37,
+   "reply_B": 27,
+   "turn_us": 30.0,
+   "retries": 0,
+   "pair_us": 288.0,
+   "axes_per_bus_1kHz": 3,
+   "axes_per_bus_ask_and_wait": 3,
+   "buses_24": 8,
+   "buses_48": 16
+  },
+  {
+   "traffic": "moteus float32",
+   "command_B": 37,
+   "reply_B": 27,
+   "turn_us": 30.0,
+   "retries": 1,
+   "pair_us": 288.0,
+   "axes_per_bus_1kHz": 2,
+   "axes_per_bus_ask_and_wait": 2,
+   "buses_24": 12,
+   "buses_48": 24
+  },
+  {
+   "traffic": "moteus float32",
+   "command_B": 37,
+   "reply_B": 27,
+   "turn_us": 100.0,
+   "retries": 0,
+   "pair_us": 288.0,
+   "axes_per_bus_1kHz": 3,
+   "axes_per_bus_ask_and_wait": 2,
+   "buses_24": 8,
+   "buses_48": 16
+  },
+  {
+   "traffic": "moteus float32",
+   "command_B": 37,
+   "reply_B": 27,
+   "turn_us": 100.0,
+   "retries": 1,
+   "pair_us": 288.0,
+   "axes_per_bus_1kHz": 2,
+   "axes_per_bus_ask_and_wait": 2,
+   "buses_24": 12,
+   "buses_48": 24
+  },
+  {
+   "traffic": "moteus int16",
+   "command_B": 25,
+   "reply_B": 19,
+   "turn_us": 30.0,
+   "retries": 0,
+   "pair_us": 232.0,
+   "axes_per_bus_1kHz": 4,
+   "axes_per_bus_ask_and_wait": 3,
+   "buses_24": 6,
+   "buses_48": 12
+  },
+  {
+   "traffic": "moteus int16",
+   "command_B": 25,
+   "reply_B": 19,
+   "turn_us": 30.0,
+   "retries": 1,
+   "pair_us": 232.0,
+   "axes_per_bus_1kHz": 3,
+   "axes_per_bus_ask_and_wait": 3,
+   "buses_24": 8,
+   "buses_48": 16
+  },
+  {
+   "traffic": "moteus int16",
+   "command_B": 25,
+   "reply_B": 19,
+   "turn_us": 100.0,
+   "retries": 0,
+   "pair_us": 232.0,
+   "axes_per_bus_1kHz": 3,
+   "axes_per_bus_ask_and_wait": 3,
+   "buses_24": 8,
+   "buses_48": 16
+  },
+  {
+   "traffic": "moteus int16",
+   "command_B": 25,
+   "reply_B": 19,
+   "turn_us": 100.0,
+   "retries": 1,
+   "pair_us": 232.0,
+   "axes_per_bus_1kHz": 3,
+   "axes_per_bus_ask_and_wait": 2,
+   "buses_24": 8,
+   "buses_48": 16
+  },
+  {
+   "traffic": "Rev E contract 48+48 bytes",
+   "command_B": 48,
+   "reply_B": 48,
+   "turn_us": 30.0,
+   "retries": 0,
+   "pair_us": 320.0,
+   "axes_per_bus_1kHz": 3,
+   "axes_per_bus_ask_and_wait": 2,
+   "buses_24": 8,
+   "buses_48": 16
+  },
+  {
+   "traffic": "Rev E contract 48+48 bytes",
+   "command_B": 48,
+   "reply_B": 48,
+   "turn_us": 30.0,
+   "retries": 1,
+   "pair_us": 320.0,
+   "axes_per_bus_1kHz": 2,
+   "axes_per_bus_ask_and_wait": 2,
+   "buses_24": 12,
+   "buses_48": 24
+  },
+  {
+   "traffic": "Rev E contract 48+48 bytes",
+   "command_B": 48,
+   "reply_B": 48,
+   "turn_us": 100.0,
+   "retries": 0,
+   "pair_us": 320.0,
+   "axes_per_bus_1kHz": 2,
+   "axes_per_bus_ask_and_wait": 2,
+   "buses_24": 12,
+   "buses_48": 24
+  },
+  {
+   "traffic": "Rev E contract 48+48 bytes",
+   "command_B": 48,
+   "reply_B": 48,
+   "turn_us": 100.0,
+   "retries": 1,
+   "pair_us": 320.0,
+   "axes_per_bus_1kHz": 2,
+   "axes_per_bus_ask_and_wait": 1,
+   "buses_24": 12,
+   "buses_48": 24
+  },
+  {
+   "traffic": "VESC classic 1 Mb/s, 4-byte command + one 8-byte status",
+   "command_B": 4,
+   "reply_B": 8,
+   "turn_us": 30.0,
+   "retries": 0,
+   "pair_us": 280.0,
+   "axes_per_bus_1kHz": 3,
+   "axes_per_bus_ask_and_wait": 3,
+   "buses_24": 8,
+   "buses_48": 16
+  },
+  {
+   "traffic": "VESC classic 1 Mb/s, 4-byte command + one 8-byte status",
+   "command_B": 4,
+   "reply_B": 8,
+   "turn_us": 30.0,
+   "retries": 1,
+   "pair_us": 280.0,
+   "axes_per_bus_1kHz": 2,
+   "axes_per_bus_ask_and_wait": 2,
+   "buses_24": 12,
+   "buses_48": 24
+  },
+  {
+   "traffic": "VESC classic 1 Mb/s, 4-byte command + one 8-byte status",
+   "command_B": 4,
+   "reply_B": 8,
+   "turn_us": 100.0,
+   "retries": 0,
+   "pair_us": 280.0,
+   "axes_per_bus_1kHz": 3,
+   "axes_per_bus_ask_and_wait": 2,
+   "buses_24": 8,
+   "buses_48": 16
+  },
+  {
+   "traffic": "VESC classic 1 Mb/s, 4-byte command + one 8-byte status",
+   "command_B": 4,
+   "reply_B": 8,
+   "turn_us": 100.0,
+   "retries": 1,
+   "pair_us": 280.0,
+   "axes_per_bus_1kHz": 2,
+   "axes_per_bus_ask_and_wait": 2,
+   "buses_24": 12,
+   "buses_48": 24
+  },
+  {
+   "traffic": "Same at 500 kb/s",
+   "command_B": 4,
+   "reply_B": 8,
+   "turn_us": 30.0,
+   "retries": 0,
+   "pair_us": 560.0,
+   "axes_per_bus_1kHz": 1,
+   "axes_per_bus_ask_and_wait": 1,
+   "buses_24": 24,
+   "buses_48": 48
+  },
+  {
+   "traffic": "Same at 500 kb/s",
+   "command_B": 4,
+   "reply_B": 8,
+   "turn_us": 30.0,
+   "retries": 1,
+   "pair_us": 560.0,
+   "axes_per_bus_1kHz": 1,
+   "axes_per_bus_ask_and_wait": 1,
+   "buses_24": 24,
+   "buses_48": 48
+  },
+  {
+   "traffic": "Same at 500 kb/s",
+   "command_B": 4,
+   "reply_B": 8,
+   "turn_us": 100.0,
+   "retries": 0,
+   "pair_us": 560.0,
+   "axes_per_bus_1kHz": 1,
+   "axes_per_bus_ask_and_wait": 1,
+   "buses_24": 24,
+   "buses_48": 48
+  },
+  {
+   "traffic": "Same at 500 kb/s",
+   "command_B": 4,
+   "reply_B": 8,
+   "turn_us": 100.0,
+   "retries": 1,
+   "pair_us": 560.0,
+   "axes_per_bus_1kHz": 0,
+   "axes_per_bus_ask_and_wait": 0,
+   "buses_24": null,
+   "buses_48": null
+  }
+ ],
+ "skew_example": {
+  "joint_rad_s": 4.0,
+  "reach_m": 0.4,
+  "rows": [
+   {
+    "skew_us": 5,
+    "tip_mm": 0.008
+   },
+   {
+    "skew_us": 20,
+    "tip_mm": 0.032
+   },
+   {
+    "skew_us": 100,
+    "tip_mm": 0.16
+   },
+   {
+    "skew_us": 300,
+    "tip_mm": 0.48
+   },
+   {
+    "skew_us": 1000,
+    "tip_mm": 1.6
+   }
+  ],
+  "compare": {
+   "backlash_0p33deg_mm": 2.304,
+   "encoder_14bit_mm": 0.1534
+  }
+ }
+}

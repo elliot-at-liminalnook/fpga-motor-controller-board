@@ -1,0 +1,494 @@
+{
+"label": "our simulation",
+"command": "independent/commercial/bin/light python3 -B -m independent.commercial.studies.robotpack.runs repeat",
+"results": {
+"crouch five times, as recommended": {
+"up": true,
+"fell_s": null,
+"tilt_deg": 6.2,
+"plan_done": true,
+"volts_top": [
+37.8,
+37.8,
+37.8,
+37.8
+],
+"volts_low": [
+37.34,
+37.33,
+37.41,
+37.41
+],
+"amps_1ms": [
+6.2,
+7.2,
+0.0,
+0.0
+],
+"amps_back_1ms": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"battery_a": [
+0.2,
+12.8
+],
+"clamp_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"clamp_w": 0,
+"diode_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"worst_err": [
+"right_knee",
+5.44
+],
+"heavy_nm": 51.6,
+"heavy_a": 54.9,
+"arm_nm": 3.0,
+"arm_a": 2.2,
+"drive_faults": {},
+"stops": [],
+"seen_cross": 0.0348,
+"limits": "wide",
+"planned_heavy_nm": 38.9,
+"planned_arm_nm": 1.5
+},
+"crouch five times, ankles 600": {
+"up": true,
+"fell_s": null,
+"tilt_deg": 5.0,
+"plan_done": true,
+"volts_top": [
+37.8,
+37.8,
+37.8,
+37.8
+],
+"volts_low": [
+37.37,
+37.37,
+37.44,
+37.44
+],
+"amps_1ms": [
+6.0,
+6.6,
+0.0,
+0.0
+],
+"amps_back_1ms": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"battery_a": [
+0.2,
+11.9
+],
+"clamp_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"clamp_w": 0,
+"diode_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"worst_err": [
+"right_knee",
+4.09
+],
+"heavy_nm": 45.2,
+"heavy_a": 48.1,
+"arm_nm": 2.3,
+"arm_a": 1.8,
+"drive_faults": {},
+"stops": [],
+"seen_cross": 0.0308,
+"limits": "wide",
+"planned_heavy_nm": 38.9,
+"planned_arm_nm": 1.5
+},
+"crouch five times, ankles 800": {
+"up": true,
+"fell_s": null,
+"tilt_deg": 5.7,
+"plan_done": true,
+"volts_top": [
+37.8,
+37.8,
+37.8,
+37.8
+],
+"volts_low": [
+37.37,
+37.37,
+37.44,
+37.44
+],
+"amps_1ms": [
+6.0,
+6.0,
+0.0,
+0.0
+],
+"amps_back_1ms": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"battery_a": [
+0.2,
+11.8
+],
+"clamp_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"clamp_w": 0,
+"diode_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"worst_err": [
+"left_knee",
+3.82
+],
+"heavy_nm": 44.1,
+"heavy_a": 47.0,
+"arm_nm": 2.3,
+"arm_a": 1.8,
+"drive_faults": {},
+"stops": [],
+"seen_cross": 0.0301,
+"limits": "wide",
+"planned_heavy_nm": 38.9,
+"planned_arm_nm": 1.5
+},
+"crouch five times, ankles 1600": {
+"up": true,
+"fell_s": null,
+"tilt_deg": 4.8,
+"plan_done": true,
+"volts_top": [
+37.8,
+37.8,
+37.8,
+37.8
+],
+"volts_low": [
+37.35,
+37.36,
+37.43,
+37.43
+],
+"amps_1ms": [
+6.2,
+6.4,
+0.0,
+0.0
+],
+"amps_back_1ms": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"battery_a": [
+0.2,
+12.2
+],
+"clamp_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"clamp_w": 0,
+"diode_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"worst_err": [
+"right_knee",
+4.3
+],
+"heavy_nm": 46.4,
+"heavy_a": 49.4,
+"arm_nm": 2.2,
+"arm_a": 1.8,
+"drive_faults": {},
+"stops": [],
+"seen_cross": 0.0318,
+"limits": "wide",
+"planned_heavy_nm": 38.9,
+"planned_arm_nm": 1.5
+},
+"lift five times, as recommended": {
+"up": false,
+"fell_s": 5.432,
+"tilt_deg": 34.4,
+"plan_done": true,
+"volts_top": [
+37.75,
+37.75,
+37.76,
+37.76
+],
+"volts_low": [
+37.56,
+37.56,
+37.56,
+37.56
+],
+"amps_1ms": [
+2.3,
+2.4,
+1.8,
+1.8
+],
+"amps_back_1ms": [
+0.0,
+0.0,
+0.1,
+0.1
+],
+"battery_a": [
+1.4,
+7.3
+],
+"clamp_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"clamp_w": 0,
+"diode_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"worst_err": [
+"right_ankle_pitch",
+3.64
+],
+"heavy_nm": 29.0,
+"heavy_a": 21.0,
+"arm_nm": 12.9,
+"arm_a": 16.3,
+"drive_faults": {},
+"stops": [],
+"seen_cross": 0.0213,
+"limits": "wide",
+"planned_heavy_nm": 12.6,
+"planned_arm_nm": 12.5
+},
+"lift five times, ankles 600": {
+"up": true,
+"fell_s": null,
+"tilt_deg": 5.6,
+"plan_done": true,
+"volts_top": [
+37.76,
+37.76,
+37.76,
+37.76
+],
+"volts_low": [
+37.59,
+37.59,
+37.59,
+37.59
+],
+"amps_1ms": [
+1.6,
+1.6,
+1.8,
+1.8
+],
+"amps_back_1ms": [
+0.0,
+0.0,
+0.1,
+0.1
+],
+"battery_a": [
+1.2,
+6.3
+],
+"clamp_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"clamp_w": 0,
+"diode_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"worst_err": [
+"right_ankle_pitch",
+2.15
+],
+"heavy_nm": 19.3,
+"heavy_a": 17.5,
+"arm_nm": 13.0,
+"arm_a": 16.4,
+"drive_faults": {},
+"stops": [],
+"seen_cross": 0.0152,
+"limits": "wide",
+"planned_heavy_nm": 12.6,
+"planned_arm_nm": 12.5
+},
+"lift five times, ankles 800": {
+"up": true,
+"fell_s": null,
+"tilt_deg": 3.9,
+"plan_done": true,
+"volts_top": [
+37.77,
+37.77,
+37.77,
+37.77
+],
+"volts_low": [
+37.6,
+37.6,
+37.6,
+37.6
+],
+"amps_1ms": [
+1.3,
+1.3,
+1.8,
+1.8
+],
+"amps_back_1ms": [
+0.0,
+0.0,
+0.1,
+0.1
+],
+"battery_a": [
+1.0,
+6.0
+],
+"clamp_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"clamp_w": 0,
+"diode_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"worst_err": [
+"right_sh_pitch",
+1.94
+],
+"heavy_nm": 15.8,
+"heavy_a": 16.0,
+"arm_nm": 13.2,
+"arm_a": 16.4,
+"drive_faults": {},
+"stops": [],
+"seen_cross": 0.0131,
+"limits": "wide",
+"planned_heavy_nm": 12.6,
+"planned_arm_nm": 12.5
+},
+"lift five times, ankles 1600": {
+"up": true,
+"fell_s": null,
+"tilt_deg": 1.5,
+"plan_done": true,
+"volts_top": [
+37.76,
+37.76,
+37.77,
+37.77
+],
+"volts_low": [
+37.63,
+37.63,
+37.61,
+37.61
+],
+"amps_1ms": [
+0.9,
+0.9,
+1.9,
+1.9
+],
+"amps_back_1ms": [
+0.0,
+0.0,
+0.1,
+0.1
+],
+"battery_a": [
+1.2,
+5.4
+],
+"clamp_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"clamp_w": 0,
+"diode_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"worst_err": [
+"right_sh_pitch",
+1.89
+],
+"heavy_nm": 13.6,
+"heavy_a": 13.1,
+"arm_nm": 13.3,
+"arm_a": 16.7,
+"drive_faults": {},
+"stops": [],
+"seen_cross": 0.0118,
+"limits": "wide",
+"planned_heavy_nm": 12.6,
+"planned_arm_nm": 12.5
+}
+}
+}

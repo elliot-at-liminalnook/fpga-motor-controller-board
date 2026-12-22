@@ -1,0 +1,87 @@
+{
+ "class": "published measurement (vendor instrumented); digitized by us",
+ "source": "https://blog.mjbots.com/2023/07/24/stm32g4-adc-performance-part-2/",
+ "image_sha256": "bfb3d6b5b22f2b050ec4f1cf938dda708595c7571082fec626ceee8553255831",
+ "resolution_codes": 0.15,
+ "amps_per_code_gain20_0m5": 0.08056640625,
+ "boards": {
+  "r4.11": {
+   "axis_fit_worst_codes": 0.01284019328652164,
+   "axis_fit_worst_counts": 0.14617771276607527,
+   "ch0": {
+    "columns": 202,
+    "quiet": 1.6443084013695781,
+    "hump": 3.6978740355773247,
+    "zero_code": 2025.5,
+    "at_zero": 1.6443084013695781
+   },
+   "ch1": {
+    "columns": 246,
+    "quiet": 1.8385908643977444,
+    "hump": 5.778208883846117,
+    "zero_code": 2038.5,
+    "at_zero": 5.4574365877631195
+   },
+   "ch2": {
+    "columns": 308,
+    "quiet": 1.7632165770223978,
+    "hump": 3.7575975959287367,
+    "zero_code": 2058.5,
+    "at_zero": 1.6986213411638929
+   },
+   "quiet": {
+    "q_codes": 1.4293043516144492,
+    "equal_phase_codes": 1.750533174297477,
+    "band_ma_if_white": 10.924459591027599,
+    "q_ma": 115.15391504706255,
+    "equal_phase_ma": 141.0341668745526
+   },
+   "at_zero": {
+    "q_codes": 2.803675313620699,
+    "equal_phase_codes": 3.433786961404156,
+    "band_ma_if_white": 21.429052276665107,
+    "q_ma": 225.8820443102614,
+    "equal_phase_ma": 276.6478753084403
+   }
+  },
+  "n1": {
+   "axis_fit_worst_codes": 0.019046323379363628,
+   "axis_fit_worst_counts": 0.11061552246792417,
+   "ch0": {
+    "columns": 336,
+    "quiet": 1.865580967455422,
+    "hump": 3.256940621213397,
+    "zero_code": 2036.7,
+    "at_zero": 1.780878424423463
+   },
+   "ch1": {
+    "columns": 203,
+    "quiet": 2.151597311347661,
+    "hump": 4.586399697286827,
+    "zero_code": 2037.3,
+    "at_zero": 4.249119439205394
+   },
+   "ch2": {
+    "columns": 335,
+    "quiet": 2.1441529403109953,
+    "hump": 3.494927305285587,
+    "zero_code": 2070.5,
+    "at_zero": 2.1449232291279543
+   },
+   "quiet": {
+    "q_codes": 1.6804202627633018,
+    "equal_phase_codes": 2.0580860986018603,
+    "band_ma_if_white": 12.843788823399317,
+    "q_ma": 135.38542156051992,
+    "equal_phase_ma": 165.81260071743503
+   },
+   "at_zero": {
+    "q_codes": 2.3957016893716987,
+    "equal_phase_codes": 2.9341233574421537,
+    "band_ma_if_white": 18.310828108887918,
+    "q_ma": 193.0130755597316,
+    "equal_phase_ma": 236.3917744032985
+   }
+  }
+ }
+}

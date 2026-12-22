@@ -1,0 +1,662 @@
+{
+ "label": "our simulation, moteus code executed on a simulated motor; travel is a hand calculation",
+ "off_delay_s": 1.5e-05,
+ "share_of_capacitance_kept": 0.4,
+ "finger": {
+  "board": "moteus_c1",
+  "supply_v": 24.0,
+  "board_capacitance_f": 5.64e-05,
+  "travel": {
+   "no brake": {
+    "deg": 3.151267873219528,
+    "s": 0.05500000000000001,
+    "note": "friction only, no wall"
+   },
+   "free travel in 15 us, deg": 0.0017188733853924698
+  },
+  "restart": {
+   "one_motor_turn_at_output_deg": 36.0,
+   "most_turns_wrong_in_120_deg": 3
+  },
+  "driving, battery connected": {
+   "before_cut_a": 5.001156042661754,
+   "gates_off_us": 28.403265811494105,
+   "peak_a": 5.220234547,
+   "left_after_500us_a": 0,
+   "bus_v": 24.4284161
+  },
+  "driving, supply cut at the same moment": {
+   "before_cut_a": 5.001156042661754,
+   "gates_off_us": 28.403265811494105,
+   "peak_a": 5.220234547,
+   "left_after_500us_a": 0,
+   "bus_v": 43.81748427
+  },
+  "driving, supply cut 1 ms later": {
+   "before_cut_a": 5.001156042661754,
+   "gates_off_us": 28.403265811494105,
+   "peak_a": 5.220234547,
+   "left_after_500us_a": 0,
+   "bus_v": 24.4284161
+  },
+  "driving, supply cut 3 ms later": {
+   "before_cut_a": 5.001156042661754,
+   "gates_off_us": 28.403265811494105,
+   "peak_a": 5.220234547,
+   "left_after_500us_a": 0,
+   "bus_v": 24.4284161
+  },
+  "driving, hand": {
+   "winding_mj": 16.88280419006022,
+   "decay_s": 0.0002813150273997237,
+   "bus_alone_v": 45.25215417487695,
+   "line_emf_at_top_speed_v": 0.46188021535170065,
+   "output_speed_where_diodes_brake": 103.92304845413264,
+   "top_speed": 2.0
+  },
+  "braking, battery connected": {
+   "before_cut_a": 5.00106271779675,
+   "gates_off_us": 28.403265811494105,
+   "peak_a": 5.238169024,
+   "left_after_500us_a": 0,
+   "bus_v": 24.43006447
+  },
+  "braking, supply cut at the same moment": {
+   "before_cut_a": 5.00106271779675,
+   "gates_off_us": 28.403265811494105,
+   "peak_a": 5.238169024,
+   "left_after_500us_a": 0,
+   "bus_v": 44.14741715
+  },
+  "braking, supply cut 1 ms later": {
+   "before_cut_a": 5.00106271779675,
+   "gates_off_us": 28.403265811494105,
+   "peak_a": 5.238169024,
+   "left_after_500us_a": 0,
+   "bus_v": 24.43006447
+  },
+  "braking, supply cut 3 ms later": {
+   "before_cut_a": 5.00106271779675,
+   "gates_off_us": 28.403265811494105,
+   "peak_a": 5.238169024,
+   "left_after_500us_a": 0,
+   "bus_v": 24.43006447
+  },
+  "braking, hand": {
+   "winding_mj": 16.88217410745222,
+   "decay_s": 0.0002813097778760672,
+   "bus_alone_v": 45.79946234848657,
+   "line_emf_at_top_speed_v": 0.46188021535170065,
+   "output_speed_where_diodes_brake": 103.92304845413264,
+   "top_speed": 2.0
+  },
+  "frozen at full voltage for 15 ms, at rest, battery connected": {
+   "before_cut_a": 31.162774389242077,
+   "gates_off_us": 14.999999999987246,
+   "peak_a": 30.86008448,
+   "left_after_500us_a": 16.35168841,
+   "bus_v": 26.91709483
+  },
+  "frozen at full voltage for 15 ms, at rest, supply cut at the same moment": {
+   "before_cut_a": 31.162774389242077,
+   "gates_off_us": 14.999999999987246,
+   "peak_a": 30.86008448,
+   "left_after_500us_a": 0,
+   "bus_v": 229.4812534
+  },
+  "frozen at full voltage for 15 ms, at rest, supply cut 1 ms later": {
+   "before_cut_a": 31.162774389242077,
+   "gates_off_us": 14.999999999987246,
+   "peak_a": 30.86008448,
+   "left_after_500us_a": 16.35168841,
+   "bus_v": 51.20114156
+  },
+  "frozen at full voltage for 15 ms, at rest, supply cut 3 ms later": {
+   "before_cut_a": 31.162774389242077,
+   "gates_off_us": 14.999999999987246,
+   "peak_a": 30.86008448,
+   "left_after_500us_a": 16.35168841,
+   "bus_v": 26.91709483
+  },
+  "frozen at full voltage for 15 ms, at top speed, battery connected": {
+   "before_cut_a": 31.73950393921179,
+   "gates_off_us": 28.403265811494105,
+   "peak_a": 31.82583888,
+   "left_after_500us_a": 10.44354622,
+   "bus_v": 27.01291572
+  },
+  "frozen at full voltage for 15 ms, at top speed, supply cut at the same moment": {
+   "before_cut_a": 31.73950393921179,
+   "gates_off_us": 28.403265811494105,
+   "peak_a": 31.82583888,
+   "left_after_500us_a": 0,
+   "bus_v": 234.6311904
+  },
+  "frozen at full voltage for 15 ms, at top speed, supply cut 1 ms later": {
+   "before_cut_a": 31.73950393921179,
+   "gates_off_us": 28.403265811494105,
+   "peak_a": 31.82583888,
+   "left_after_500us_a": 10.44354622,
+   "bus_v": 54.27144485
+  },
+  "frozen at full voltage for 15 ms, at top speed, supply cut 3 ms later": {
+   "before_cut_a": 31.73950393921179,
+   "gates_off_us": 28.403265811494105,
+   "peak_a": 31.82583888,
+   "left_after_500us_a": 10.44354622,
+   "bus_v": 27.01291572
+  },
+  "share of capacitance where normal current reaches the limit": {
+   "share": 0.26875000000000004
+  },
+  "runaway": {
+   "1.5 ms": {
+    "current limit": {
+     "speed_rad_s": 2.727272727272727,
+     "moved_before_cut_deg": 0.11719591264039564,
+     "energy_j": 0.002045454545454545,
+     "tip_m_s": 0.13636363636363635,
+     "coast_if_nothing_in_the_way_deg": 5.859795632019783
+    },
+    "current limit, bench": {
+     "speed_rad_s": 3.291569182,
+     "moved_before_cut_deg": 0.013145866359475044
+    },
+    "full voltage": {
+     "speed_rad_s": 4.8793346347271225,
+     "moved_before_cut_deg": 0.14756105893256324,
+     "energy_j": 0.006547174281353108,
+     "tip_m_s": 0.24396673173635613,
+     "coast_if_nothing_in_the_way_deg": 18.756272702906543
+    }
+   },
+   "6 ms": {
+    "current limit": {
+     "speed_rad_s": 10.909090909090908,
+     "moved_before_cut_deg": 1.8751346022463302,
+     "energy_j": 0.03272727272727272,
+     "tip_m_s": 0.5454545454545454,
+     "coast_if_nothing_in_the_way_deg": 93.75673011231653
+    },
+    "current limit, bench": {
+     "speed_rad_s": 11.58389085,
+     "moved_before_cut_deg": 1.5944051203062293
+    },
+    "full voltage": {
+     "speed_rad_s": 16.70749840585639,
+     "moved_before_cut_deg": 3.9349843155568487,
+     "energy_j": 0.07676363831996583,
+     "tip_m_s": 0.8353749202928196,
+     "coast_if_nothing_in_the_way_deg": 219.91162479013798
+    }
+   },
+   "15 ms": {
+    "current limit": {
+     "speed_rad_s": 27.27272727272727,
+     "moved_before_cut_deg": 11.719591264039565,
+     "energy_j": 0.2045454545454545,
+     "tip_m_s": 1.3636363636363635,
+     "coast_if_nothing_in_the_way_deg": 585.9795632019783
+    },
+    "current limit, bench": {
+     "speed_rad_s": 27.38426397,
+     "moved_before_cut_deg": 10.9167635632236
+    },
+    "full voltage": {
+     "speed_rad_s": 23.72966437943551,
+     "moved_before_cut_deg": 14.700119873341075,
+     "energy_j": 0.15485166717917886,
+     "tip_m_s": 1.1864832189717756,
+     "coast_if_nothing_in_the_way_deg": 443.617348996572
+    }
+   }
+  },
+  "stuck-drive current gone after, hand, s": 0.0017853470965806632
+ },
+ "arm": {
+  "board": "moteus_n1",
+  "supply_v": 36.0,
+  "board_capacitance_f": 0.000188,
+  "travel": {
+   "no brake": {
+    "up_deg": 10.64334612359945,
+    "down_deg": null,
+    "note": "downward it never stops"
+   },
+   "brake after 10 ms": {
+    "down_deg": 14.12732340738879,
+    "top_speed": 5.51813600243991
+   },
+   "brake after 20 ms": {
+    "down_deg": 19.622565921743703,
+    "top_speed": 6.03627200487982
+   },
+   "brake after 50 ms": {
+    "down_deg": 39.065380997485406,
+    "top_speed": 7.590680012199551
+   },
+   "from rest, brake after 20 ms": {
+    "down_deg": 0.9856958442256618,
+    "top_speed": 1.0362720048798202
+   },
+   "speed gained in 15 us at the current limit, gravity helping, rad/s": 0.00425500149298298,
+   "speed gained in 61 us at the current limit, gravity helping, rad/s": 0.017303672738130785,
+   "speed gained in 15 ms at the current limit, gravity helping, rad/s": 4.25500149298298
+  },
+  "restart": {
+   "one_motor_turn_at_output_deg": 45.0,
+   "most_turns_wrong_in_120_deg": 2
+  },
+  "driving, battery connected": {
+   "before_cut_a": 30.0113600452413,
+   "gates_off_us": 35.03935576895656,
+   "peak_a": 30.49163812,
+   "left_after_500us_a": 0,
+   "bus_v": 36.84279739
+  },
+  "driving, supply cut at the same moment": {
+   "before_cut_a": 30.0113600452413,
+   "gates_off_us": 35.03935576895656,
+   "peak_a": 30.49163812,
+   "left_after_500us_a": 0,
+   "bus_v": 53.60913966
+  },
+  "driving, supply cut 1 ms later": {
+   "before_cut_a": 30.0113600452413,
+   "gates_off_us": 35.03935576895656,
+   "peak_a": 30.49163812,
+   "left_after_500us_a": 0,
+   "bus_v": 36.84279739
+  },
+  "driving, supply cut 3 ms later": {
+   "before_cut_a": 30.0113600452413,
+   "gates_off_us": 35.03935576895656,
+   "peak_a": 30.49163812,
+   "left_after_500us_a": 0,
+   "bus_v": 36.84279739
+  },
+  "driving, hand": {
+   "winding_mj": 67.55112988238295,
+   "decay_s": 0.00012504733352183877,
+   "bus_alone_v": 54.70615152051139,
+   "line_emf_at_top_speed_v": 2.309401076758503,
+   "output_speed_where_diodes_brake": 77.94228634059948,
+   "top_speed": 5.0
+  },
+  "braking, battery connected": {
+   "before_cut_a": 30.01231827103009,
+   "gates_off_us": 35.03935576895656,
+   "peak_a": 30.27188776,
+   "left_after_500us_a": 0,
+   "bus_v": 36.90921718
+  },
+  "braking, supply cut at the same moment": {
+   "before_cut_a": 30.01231827103009,
+   "gates_off_us": 35.03935576895656,
+   "peak_a": 30.27188776,
+   "left_after_500us_a": 0,
+   "bus_v": 54.76330776
+  },
+  "braking, supply cut 1 ms later": {
+   "before_cut_a": 30.01231827103009,
+   "gates_off_us": 35.03935576895656,
+   "peak_a": 30.27188776,
+   "left_after_500us_a": 0,
+   "bus_v": 36.90921718
+  },
+  "braking, supply cut 3 ms later": {
+   "before_cut_a": 30.01231827103009,
+   "gates_off_us": 35.03935576895656,
+   "peak_a": 30.27188776,
+   "left_after_500us_a": 0,
+   "bus_v": 36.90921718
+  },
+  "braking, hand": {
+   "winding_mj": 67.5554436001205,
+   "decay_s": 0.00012505132612929205,
+   "bus_alone_v": 56.502241482586996,
+   "line_emf_at_top_speed_v": 2.309401076758503,
+   "output_speed_where_diodes_brake": 77.94228634059948,
+   "top_speed": 5.0
+  },
+  "frozen at full voltage for 15 ms, at rest, battery connected": {
+   "before_cut_a": 158.1026055943313,
+   "gates_off_us": 14.999999999987246,
+   "peak_a": 157.1255367,
+   "left_after_500us_a": 1.159311803,
+   "bus_v": 42.12436418
+  },
+  "frozen at full voltage for 15 ms, at rest, supply cut at the same moment": {
+   "before_cut_a": 158.1026055943313,
+   "gates_off_us": 14.999999999987246,
+   "peak_a": 157.1255367,
+   "left_after_500us_a": 0,
+   "bus_v": 209.0321377
+  },
+  "frozen at full voltage for 15 ms, at rest, supply cut 1 ms later": {
+   "before_cut_a": 158.1026055943313,
+   "gates_off_us": 14.999999999987246,
+   "peak_a": 157.1255367,
+   "left_after_500us_a": 1.159311803,
+   "bus_v": 42.12436418
+  },
+  "frozen at full voltage for 15 ms, at rest, supply cut 3 ms later": {
+   "before_cut_a": 158.1026055943313,
+   "gates_off_us": 14.999999999987246,
+   "peak_a": 157.1255367,
+   "left_after_500us_a": 1.159311803,
+   "bus_v": 42.12436418
+  },
+  "frozen at full voltage for 15 ms, at top speed, battery connected": {
+   "before_cut_a": 166.4980996067711,
+   "gates_off_us": 35.03935576895656,
+   "peak_a": 169.644637,
+   "left_after_500us_a": 2.88366691,
+   "bus_v": 42.60470755
+  },
+  "frozen at full voltage for 15 ms, at top speed, supply cut at the same moment": {
+   "before_cut_a": 166.4980996067711,
+   "gates_off_us": 35.03935576895656,
+   "peak_a": 169.644637,
+   "left_after_500us_a": 0,
+   "bus_v": 220.4732976
+  },
+  "frozen at full voltage for 15 ms, at top speed, supply cut 1 ms later": {
+   "before_cut_a": 166.4980996067711,
+   "gates_off_us": 35.03935576895656,
+   "peak_a": 169.644637,
+   "left_after_500us_a": 2.88366691,
+   "bus_v": 42.60470755
+  },
+  "frozen at full voltage for 15 ms, at top speed, supply cut 3 ms later": {
+   "before_cut_a": 166.4980996067711,
+   "gates_off_us": 35.03935576895656,
+   "peak_a": 169.644637,
+   "left_after_500us_a": 2.88366691,
+   "bus_v": 42.60470755
+  },
+  "share of capacitance where normal current reaches the limit": {
+   "share": 0.41875000000000007
+  },
+  "runaway": {
+   "1.5 ms": {
+    "current limit": {
+     "speed_rad_s": 0.33592117049865633,
+     "moved_before_cut_deg": 0.01443514898900066,
+     "energy_j": 0.003023290534487907,
+     "tip_m_s": 0.13436846819946255
+    },
+    "current limit, bench": {
+     "speed_rad_s": 0,
+     "moved_before_cut_deg": 0.0
+    },
+    "full voltage": {
+     "speed_rad_s": 1.0631584810278272,
+     "moved_before_cut_deg": 0.033944225556067055,
+     "energy_j": 0.03028315716729518,
+     "tip_m_s": 0.42526339241113087
+    }
+   },
+   "6 ms": {
+    "current limit": {
+     "speed_rad_s": 1.3436846819946253,
+     "moved_before_cut_deg": 0.23096238382401055,
+     "energy_j": 0.048372648551806514,
+     "tip_m_s": 0.5374738727978502
+    },
+    "current limit, bench": {
+     "speed_rad_s": 1.322422277,
+     "moved_before_cut_deg": 0.0693351643890245
+    },
+    "full voltage": {
+     "speed_rad_s": 6.964512767990264,
+     "moved_before_cut_deg": 1.0656766665396056,
+     "energy_j": 1.2995309054546202,
+     "tip_m_s": 2.785805107196106
+    }
+   },
+   "15 ms": {
+    "current limit": {
+     "speed_rad_s": 3.359211704986563,
+     "moved_before_cut_deg": 1.443514898900066,
+     "energy_j": 0.3023290534487907,
+     "tip_m_s": 1.3436846819946253
+    },
+    "current limit, bench": {
+     "speed_rad_s": 3.216745663,
+     "moved_before_cut_deg": 1.1041328129910133
+    },
+    "full voltage": {
+     "speed_rad_s": 15.365575934134506,
+     "moved_before_cut_deg": 7.0423448698280975,
+     "energy_j": 6.325615950118813,
+     "tip_m_s": 6.146230373653803
+    }
+   }
+  },
+  "stuck-drive current gone after, hand, s": 0.0006937420816948795
+ },
+ "heavy": {
+  "board": "moteus_x1",
+  "supply_v": 42.0,
+  "board_capacitance_f": 0.0001692,
+  "travel": {
+   "no brake": {
+    "up_deg": 51.31632604235196,
+    "down_deg": null,
+    "note": "downward it never stops"
+   },
+   "brake after 10 ms": {
+    "down_deg": 56.13439787556937,
+    "top_speed": 12.760343351507233
+   },
+   "brake after 20 ms": {
+    "down_deg": 69.68184721728213,
+    "top_speed": 13.520686703014464
+   },
+   "brake after 50 ms": {
+    "down_deg": 115.02753282796385,
+    "top_speed": 15.80171675753616
+   },
+   "from rest, brake after 20 ms": {
+    "down_deg": 1.5677791951811377,
+    "top_speed": 1.5206867030144642
+   },
+   "speed gained in 15 us at the current limit, gravity helping, rad/s": 0.0037963636363636363,
+   "speed gained in 61 us at the current limit, gravity helping, rad/s": 0.015438545454545455,
+   "speed gained in 15 ms at the current limit, gravity helping, rad/s": 3.7963636363636364
+  },
+  "restart": {
+   "one_motor_turn_at_output_deg": 45.0,
+   "most_turns_wrong_in_120_deg": 2
+  },
+  "driving, battery connected": {
+   "before_cut_a": 55.17179733538176,
+   "gates_off_us": 44.18670895639521,
+   "peak_a": 60.87302995,
+   "left_after_500us_a": 0,
+   "bus_v": 42.12217754
+  },
+  "driving, supply cut at the same moment": {
+   "before_cut_a": 55.17179733538176,
+   "gates_off_us": 44.18670895639521,
+   "peak_a": 60.87302995,
+   "left_after_500us_a": 0,
+   "bus_v": 50.33945904
+  },
+  "driving, supply cut 1 ms later": {
+   "before_cut_a": 55.17179733538176,
+   "gates_off_us": 44.18670895639521,
+   "peak_a": 60.87302995,
+   "left_after_500us_a": 0,
+   "bus_v": 42.12217754
+  },
+  "driving, supply cut 3 ms later": {
+   "before_cut_a": 55.17179733538176,
+   "gates_off_us": 44.18670895639521,
+   "peak_a": 60.87302995,
+   "left_after_500us_a": 0,
+   "bus_v": 42.12217754
+  },
+  "driving, hand": {
+   "winding_mj": 36.527126654597254,
+   "decay_s": 3.1526741334503865e-05,
+   "bus_alone_v": 51.43957202070852,
+   "line_emf_at_top_speed_v": 8.868100134752652,
+   "output_speed_where_diodes_brake": 56.83291712335378,
+   "top_speed": 12.0
+  },
+  "braking, battery connected": {
+   "before_cut_a": 60.00256336781112,
+   "gates_off_us": 44.18670895639521,
+   "peak_a": 62.27106502,
+   "left_after_500us_a": 0,
+   "bus_v": 42.60482907
+  },
+  "braking, supply cut at the same moment": {
+   "before_cut_a": 60.00256336781112,
+   "gates_off_us": 44.18670895639521,
+   "peak_a": 62.27106502,
+   "left_after_500us_a": 0,
+   "bus_v": 57.16883392
+  },
+  "braking, supply cut 1 ms later": {
+   "before_cut_a": 60.00256336781112,
+   "gates_off_us": 44.18670895639521,
+   "peak_a": 62.27106502,
+   "left_after_500us_a": 0,
+   "bus_v": 42.60482907
+  },
+  "braking, supply cut 3 ms later": {
+   "before_cut_a": 60.00256336781112,
+   "gates_off_us": 44.18670895639521,
+   "peak_a": 62.27106502,
+   "left_after_500us_a": 0,
+   "bus_v": 42.60482907
+  },
+  "braking, hand": {
+   "winding_mj": 43.203691328498266,
+   "decay_s": 3.428717906732064e-05,
+   "bus_alone_v": 57.22027108758368,
+   "line_emf_at_top_speed_v": 8.868100134752652,
+   "output_speed_where_diodes_brake": 56.83291712335378,
+   "top_speed": 12.0
+  },
+  "frozen at full voltage for 15 ms, at rest, battery connected": {
+   "before_cut_a": 364.6950984794194,
+   "gates_off_us": 14.999999999987246,
+   "peak_a": 390.9306173,
+   "left_after_500us_a": 0,
+   "bus_v": 46.82563156
+  },
+  "frozen at full voltage for 15 ms, at rest, supply cut at the same moment": {
+   "before_cut_a": 364.6950984794194,
+   "gates_off_us": 14.999999999987246,
+   "peak_a": 390.9306173,
+   "left_after_500us_a": 0,
+   "bus_v": 203.6016
+  },
+  "frozen at full voltage for 15 ms, at rest, supply cut 1 ms later": {
+   "before_cut_a": 364.6950984794194,
+   "gates_off_us": 14.999999999987246,
+   "peak_a": 390.9306173,
+   "left_after_500us_a": 0,
+   "bus_v": 46.82563156
+  },
+  "frozen at full voltage for 15 ms, at rest, supply cut 3 ms later": {
+   "before_cut_a": 364.6950984794194,
+   "gates_off_us": 14.999999999987246,
+   "peak_a": 390.9306173,
+   "left_after_500us_a": 0,
+   "bus_v": 46.82563156
+  },
+  "frozen at full voltage for 15 ms, at top speed, battery connected": {
+   "before_cut_a": 440.036584924328,
+   "gates_off_us": 44.18670895639521,
+   "peak_a": 471.2286153,
+   "left_after_500us_a": 0,
+   "bus_v": 48.75457085
+  },
+  "frozen at full voltage for 15 ms, at top speed, supply cut at the same moment": {
+   "before_cut_a": 440.036584924328,
+   "gates_off_us": 44.18670895639521,
+   "peak_a": 471.2286153,
+   "left_after_500us_a": 0,
+   "bus_v": 248.0099965
+  },
+  "frozen at full voltage for 15 ms, at top speed, supply cut 1 ms later": {
+   "before_cut_a": 440.036584924328,
+   "gates_off_us": 44.18670895639521,
+   "peak_a": 471.2286153,
+   "left_after_500us_a": 0,
+   "bus_v": 48.75457085
+  },
+  "frozen at full voltage for 15 ms, at top speed, supply cut 3 ms later": {
+   "before_cut_a": 440.036584924328,
+   "gates_off_us": 44.18670895639521,
+   "peak_a": 471.2286153,
+   "left_after_500us_a": 0,
+   "bus_v": 48.75457085
+  },
+  "share of capacitance where normal current reaches the limit": {
+   "share": 0.51875
+  },
+  "runaway": {
+   "1.5 ms": {
+    "current limit": {
+     "speed_rad_s": 0.2618181818181818,
+     "moved_before_cut_deg": 0.011250807613477984,
+     "energy_j": 0.007540363636363634,
+     "tip_m_s": 0.10472727272727272
+    },
+    "current limit, bench": {
+     "speed_rad_s": 0,
+     "moved_before_cut_deg": 0.0
+    },
+    "full voltage": {
+     "speed_rad_s": 1.7231504671158786,
+     "moved_before_cut_deg": 0.06168130291132082,
+     "energy_j": 0.3266172285553838,
+     "tip_m_s": 0.6892601868463515
+    }
+   },
+   "6 ms": {
+    "current limit": {
+     "speed_rad_s": 1.0472727272727271,
+     "moved_before_cut_deg": 0.18001292181564774,
+     "energy_j": 0.12064581818181815,
+     "tip_m_s": 0.4189090909090909
+    },
+    "current limit, bench": {
+     "speed_rad_s": 0.09282479688,
+     "moved_before_cut_deg": 0.0014188615541568
+    },
+    "full voltage": {
+     "speed_rad_s": 7.955397498379459,
+     "moved_before_cut_deg": 1.3285488246313004,
+     "energy_j": 6.961718429294438,
+     "tip_m_s": 3.182158999351784
+    }
+   },
+   "15 ms": {
+    "current limit": {
+     "speed_rad_s": 2.6181818181818177,
+     "moved_before_cut_deg": 1.1250807613477982,
+     "energy_j": 0.7540363636363634,
+     "tip_m_s": 1.0472727272727271
+    },
+    "current limit, bench": {
+     "speed_rad_s": 2.178006754,
+     "moved_before_cut_deg": 0.38471179299422037
+    },
+    "full voltage": {
+     "speed_rad_s": 17.766942434821598,
+     "moved_before_cut_deg": 8.10367058632754,
+     "energy_j": 34.723066783049084,
+     "tip_m_s": 7.106776973928639
+    }
+   }
+  },
+  "stuck-drive current gone after, hand, s": 0.000251449477099616
+ }
+}

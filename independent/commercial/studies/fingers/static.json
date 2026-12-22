@@ -1,0 +1,422 @@
+{
+ "label": "vendor-fitted friction (BAM), our XM430 fit, project tendon friction; arithmetic ours",
+ "lever_m": 0.035,
+ "stick_n": {
+  "xl330": {
+   "0.0098": {
+    "lets_go": -0.46030957246444304,
+    "presses": 0.48839575354688247,
+    "half_band": 0.47435266300566276
+   },
+   "0.1": {
+    "lets_go": -0.347645345594054,
+    "presses": 0.6342400849489855,
+    "half_band": 0.4909427152715198
+   },
+   "1.0": {
+    "lets_go": 0.31483218574958005,
+    "presses": 2.089570208146193,
+    "half_band": 0.8873690111983064
+   },
+   "4.0": {
+    "lets_go": 2.1502643092726803,
+    "presses": 6.94225404162929,
+    "half_band": 2.395994866178305
+   },
+   "4.5": {
+    "lets_go": 2.456071399331929,
+    "presses": 7.751271517290579,
+    "half_band": 2.647600058979325
+   }
+  },
+  "sts3215": {
+   "0.0098": {
+    "lets_go": -4.9658606124539535,
+    "presses": 4.994662722558951,
+    "half_band": 4.980261667506452
+   },
+   "0.1": {
+    "lets_go": -4.849624862051945,
+    "presses": 5.14352177264538,
+    "half_band": 4.996573317348663
+   },
+   "1.0": {
+    "lets_go": -3.6898446473977637,
+    "presses": 6.628836764359789,
+    "half_band": 5.159340705878776
+   },
+   "4.0": {
+    "lets_go": -1.6656362786747647,
+    "presses": 11.58021672531969,
+    "half_band": 6.622926501997227
+   },
+   "4.5": {
+    "lets_go": -1.4086827652545968,
+    "presses": 12.405496076079029,
+    "half_band": 6.9070894206668125
+   }
+  },
+  "xm430": {
+   "0.0098": {
+    "lets_go": -3.410133328730045,
+    "presses": 3.44114979009004,
+    "half_band": 3.4256415594100424
+   },
+   "0.1": {
+    "lets_go": -3.26739430757333,
+    "presses": 3.583888811246755,
+    "half_band": 3.4256415594100424
+   },
+   "1.0": {
+    "lets_go": -1.8431690410429211,
+    "presses": 5.008114077777165,
+    "half_band": 3.4256415594100433
+   },
+   "4.0": {
+    "lets_go": 1.3414883356297205,
+    "presses": 9.75553163287853,
+    "half_band": 4.207021648624405
+   },
+   "4.5": {
+    "lets_go": 1.706964708358849,
+    "presses": 10.546767892062089,
+    "half_band": 4.41990159185162
+   }
+  },
+  "gl30_bought": {
+   "0.0098": {
+    "lets_go": -0.07270544000000001,
+    "presses": 0.09230543999999999,
+    "half_band": 0.08250544
+   },
+   "0.1": {
+    "lets_go": 0.01634,
+    "presses": 0.18366000000000002,
+    "half_band": 0.08366000000000001
+   },
+   "1.0": {
+    "lets_go": 0.90482,
+    "presses": 1.09518,
+    "half_band": 0.09518000000000004
+   },
+   "4.0": {
+    "lets_go": 3.8664199999999997,
+    "presses": 4.13358,
+    "half_band": 0.13358000000000025
+   },
+   "4.5": {
+    "lets_go": 4.3600200000000005,
+    "presses": 4.6399799999999995,
+    "half_band": 0.13997999999999955
+   }
+  },
+  "gl30_custom": {
+   "0.0098": {
+    "lets_go": -0.07270544000000001,
+    "presses": 0.09230543999999999,
+    "half_band": 0.08250544
+   },
+   "0.1": {
+    "lets_go": 0.01634,
+    "presses": 0.18366000000000002,
+    "half_band": 0.08366000000000001
+   },
+   "1.0": {
+    "lets_go": 0.90482,
+    "presses": 1.09518,
+    "half_band": 0.09518000000000004
+   },
+   "4.0": {
+    "lets_go": 3.8664199999999997,
+    "presses": 4.13358,
+    "half_band": 0.13358000000000025
+   },
+   "4.5": {
+    "lets_go": 4.3600200000000005,
+    "presses": 4.6399799999999995,
+    "half_band": 0.13997999999999955
+   }
+  }
+ },
+ "heat_w": {
+  "xl330": {
+   "force_n": 4.0,
+   "watts_after_pressing": 1.234004980397849,
+   "watts_ideal": 0.40967163123642564,
+   "watts_lowest_that_holds": 0.11838579675353846
+  },
+  "sts3215": {
+   "force_n": 4.0,
+   "watts_after_pressing": 0.13353252938031548,
+   "watts_ideal": 0.01593212420538653,
+   "watts_lowest_that_holds": 0.0
+  },
+  "xm430": {
+   "force_n": 4.0,
+   "watts_after_pressing": 0.11479942131772058,
+   "watts_ideal": 0.019300021755606554,
+   "watts_lowest_that_holds": 0.0021707590359727066
+  },
+  "gl30_bought": {
+   "force_n": 4.0,
+   "watts_after_pressing": 0.3465230530313208,
+   "watts_ideal": 0.3244885824944998,
+   "watts_lowest_that_holds": 0.3031778681817053
+  },
+  "gl30_custom": {
+   "force_n": 4.0,
+   "watts_after_pressing": 0.3465230530313208,
+   "watts_ideal": 0.3244885824944998,
+   "watts_lowest_that_holds": 0.3031778681817053
+  }
+ },
+ "noise_held_1ms_ma": {
+  "0.6": 1.0954451150103321,
+  "1.65": 3.0124740662784135,
+  "4.7": 8.580986734247602
+ },
+ "codes_per_sample_for_ma": {
+  "6": 3.2863353450309964,
+  "16.5": 9.037422198835241,
+  "47": 25.742960202742807
+ },
+ "pwm_slope": {
+  "140": {
+   "volts_per_ms": 0.27678,
+   "ms_0_to_5v": 18.064889081581036,
+   "newtons_per_ms": 1.0935620725588422,
+   "largest_half_swing_n": {
+    "flip every 2 ms": 1.0935620725588422,
+    "flip every 4 ms": 2.1871241451176844
+   }
+  },
+  "255": {
+   "volts_per_ms": 0.504135,
+   "ms_0_to_5v": 9.917978319299394,
+   "newtons_per_ms": 1.9918452035893197,
+   "largest_half_swing_n": {
+    "flip every 2 ms": 1.9918452035893197,
+    "flip every 4 ms": 3.9836904071786394
+   }
+  }
+ },
+ "rotor_mass_at_pad_kg": {
+  "xl330": 1.2842634105583468,
+  "sts3215": 19.121000654973532,
+  "xm430": 17.48881632653061,
+  "gl30_bought": 0.12643265306122448,
+  "gl30_custom": 0.12643265306122448
+ },
+ "effort_step_n": {
+  "xl330_pwm": 0.02232212151932131,
+  "xl330_current_first_ma": 0.4419030997142355,
+  "xl330_current_at_100ma": 0.02204019157349373,
+  "sts3215_pwm": 0.18648990746600116,
+  "xm430_current": 0.17614119999999997
+ },
+ "bus_ms": {
+  "1 servos": {
+   "dxl_4M_fast": 0.12000000000000001,
+   "dxl_1M_fast": 0.48000000000000004,
+   "dxl_57600_default": 8.159722222222223,
+   "feetech_1M_estimate": 0.3
+  },
+  "4 servos": {
+   "dxl_4M_fast": 0.21000000000000002,
+   "dxl_1M_fast": 0.8400000000000001,
+   "dxl_57600_default": 18.055555555555554,
+   "feetech_1M_estimate": 0.7200000000000001
+  },
+  "7 servos": {
+   "dxl_4M_fast": 0.3,
+   "dxl_1M_fast": 1.2,
+   "dxl_57600_default": 27.95138888888889,
+   "feetech_1M_estimate": 1.14
+  },
+  "16 servos": {
+   "dxl_4M_fast": 0.57,
+   "dxl_1M_fast": 2.28,
+   "dxl_57600_default": 57.63888888888889,
+   "feetech_1M_estimate": 2.4
+  },
+  "20 servos": {
+   "dxl_4M_fast": 0.69,
+   "dxl_1M_fast": 2.76,
+   "dxl_57600_default": 70.83333333333333,
+   "feetech_1M_estimate": 2.96
+  }
+ },
+ "bam_fitted_command_delay_ms": {
+  "xl330": 10.220594809412402,
+  "feetech_sts3215_12V": 5.56530168642302,
+  "feetech_sts3215_7_4V": 4.980752619481652
+ },
+ "xl330_stall_check": {
+  "predicted_nm": 0.5219885195974622,
+  "maker_nm": 0.52
+ },
+ "encoder_step_mm": 0.053689327575997446,
+ "raw_xm430": {
+  "label": "published measurement, our analysis",
+  "logs": 206,
+  "rows": 3843,
+  "load_below_nm": 0.2,
+  "median_hidden_nm": 0.14456135699209569,
+  "p95_hidden_nm": 0.2857632530717686,
+  "median_as_n_at_35mm": 4.1303244854884476,
+  "p95_as_n_at_35mm": 8.164664373479102
+ },
+ "cost_usd_low_likely_high": {
+  "xl330/none": [
+   32.49,
+   35.49,
+   39.49
+  ],
+  "xl330/pad": [
+   117.26,
+   255.22,
+   409.49
+  ],
+  "sts3215/none": [
+   21.99,
+   28,
+   45.97
+  ],
+  "sts3215/pad": [
+   106.76,
+   247.73,
+   415.97
+  ],
+  "xm430/none": [
+   234.9,
+   318.39,
+   322.39
+  ],
+  "xm430/pad": [
+   319.67,
+   538.12,
+   692.39
+  ],
+  "xc330/none": [
+   108.39,
+   111.39,
+   115.39
+  ],
+  "xc330/pad": [
+   193.16,
+   331.12,
+   485.39
+  ],
+  "gl30_bought/none": [
+   124.79,
+   162.49,
+   220.62
+  ],
+  "gl30_bought/pad": [
+   196.79,
+   356.41,
+   520.62
+  ],
+  "gl30_custom/none": [
+   245.79,
+   322.74,
+   483.62
+  ],
+  "gl30_custom/pad": [
+   317.79,
+   516.66,
+   783.62
+  ],
+  "gl30_bought/pad+helper": [
+   209.56,
+   382.22,
+   590.62
+  ]
+ },
+ "prices": {
+  "xl330": [
+   27.49,
+   27.49,
+   27.49,
+   "robotis.us listing, search index"
+  ],
+  "xc330": [
+   103.39,
+   103.39,
+   103.39,
+   "robotis.us listing, search index"
+  ],
+  "sts3215": [
+   16.99,
+   20,
+   33.97,
+   "Waveshare, Seeed, RobotShop listings"
+  ],
+  "hl3915": [
+   40,
+   40,
+   65,
+   "Seeed datasheet; reseller"
+  ],
+  "xm430": [
+   229.9,
+   310.39,
+   310.39,
+   "Sinlinelec; robotis.us (W210 variant)"
+  ],
+  "servo_share": [
+   5,
+   8,
+   12,
+   "estimate: 1/8 of a 40 USD supply converter plus bus adapter share"
+  ],
+  "tip": [
+   72,
+   193.92,
+   300,
+   "studies/forcesensor/prices.csv; mounting left out"
+  ],
+  "helper": [
+   12.77,
+   25.81,
+   70,
+   "NUCLEO-G431KB 17.81 plus 8 for adapter and wire, forcesensor/prices.csv; high: B-G431B-ESC1 with firmware share"
+  ],
+  "gl30": [
+   40.79,
+   50.99,
+   57.62,
+   "DigiKey 100+; CubeMars; RobotShop"
+  ],
+  "gl30_mech": [
+   20,
+   32.5,
+   65,
+   "b4a9646:revc/force/shop.csv capstan 22, bearings 3.5, cable 7"
+  ],
+  "c1": [
+   61,
+   69,
+   69,
+   "architecture/prices.csv"
+  ],
+  "can_share": [
+   3,
+   10,
+   29,
+   "architecture/prices.csv port, four drives a port"
+  ],
+  "custom": [
+   155,
+   194.25,
+   291,
+   "b4a9646:docs/rev-c/force/COST.md P drive share, x0.8 to x1.5"
+  ],
+  "custom_enc": [
+   30,
+   45,
+   70,
+   "architecture/prices.csv enc_two"
+  ]
+ }
+}

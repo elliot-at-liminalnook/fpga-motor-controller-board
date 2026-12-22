@@ -1,0 +1,260 @@
+{
+"label": "our simulation",
+"limit_volts": [
+1.0,
+1.0,
+1.0
+],
+"what": {
+"0": "own test, fixed",
+"1": "winding sensor",
+"2": "slow learning",
+"old_limit": "GUARD's 150 electrical rad/s, own test",
+"low": "stored resistance 45 % high and magnet strength 12 % low, near the worst of the maker calibration",
+"high": "stored resistance 33 % low, magnet strength 12 % high"
+},
+"parts": {
+"development": {
+"ways": {
+"0": {
+"runs": 6,
+"stops": 0,
+"asked_for_service": 0,
+"highest_share": 0.5004,
+"highest_sum_a": 4.584
+},
+"1": {
+"runs": 6,
+"stops": 0,
+"asked_for_service": 0,
+"highest_share": 0.5236,
+"highest_sum_a": 4.584
+},
+"2": {
+"runs": 6,
+"stops": 0,
+"asked_for_service": 2,
+"highest_share": 0.431,
+"highest_sum_a": 4.584,
+"r_worst_miss": 0.3387,
+"psi_worst_miss": 0.02188,
+"r_miss_by_joint": [
+0.05425,
+0.3387,
+0.3018
+]
+},
+"old_limit": {
+"runs": 6,
+"stops": 1,
+"asked_for_service": 0,
+"highest_share": 1.8111,
+"highest_sum_a": 4.207
+},
+"low_fixed": {
+"runs": 6,
+"stops": 0,
+"asked_for_service": 0,
+"highest_share": 0.9221,
+"highest_sum_a": 4.584
+},
+"low_learned": {
+"runs": 6,
+"stops": 0,
+"asked_for_service": 5,
+"highest_share": 0.6748,
+"highest_sum_a": 4.584
+},
+"high_fixed": {
+"runs": 6,
+"stops": 0,
+"asked_for_service": 0,
+"highest_share": 0.67,
+"highest_sum_a": 4.584
+},
+"high_learned": {
+"runs": 6,
+"stops": 0,
+"asked_for_service": 5,
+"highest_share": 0.431,
+"highest_sum_a": 4.584
+}
+},
+"faults": {
+"slip, fixed": {
+"runs": 6,
+"noticed": 6,
+"by_joint": [
+2,
+2,
+2
+],
+"asked_for_service": 0,
+"before_the_fault": 0,
+"middle_s": 4.804000000000087,
+"longest_s": 8.59152999999992
+},
+"slip, learned": {
+"runs": 6,
+"noticed": 6,
+"by_joint": [
+2,
+2,
+2
+],
+"asked_for_service": 3,
+"before_the_fault": 0,
+"middle_s": 4.812529999999924,
+"longest_s": 8.585330000000113
+},
+"slip, oldlimit": {
+"runs": 6,
+"noticed": 5,
+"by_joint": [
+2,
+1,
+2
+],
+"asked_for_service": 1,
+"before_the_fault": 1,
+"middle_s": 0.002199999999902502,
+"longest_s": 0.002199999999902502
+},
+"half, fixed": {
+"runs": 6,
+"noticed": 0,
+"by_joint": [
+0,
+0,
+0
+],
+"asked_for_service": 0,
+"before_the_fault": 0,
+"middle_s": null,
+"longest_s": null
+},
+"half, learned": {
+"runs": 6,
+"noticed": 0,
+"by_joint": [
+0,
+0,
+0
+],
+"asked_for_service": 1,
+"before_the_fault": 0,
+"middle_s": null,
+"longest_s": null
+},
+"slow, fixed": {
+"runs": 6,
+"noticed": 3,
+"by_joint": [
+1,
+2,
+0
+],
+"asked_for_service": 0,
+"before_the_fault": 0,
+"middle_s": 555.8964699999999,
+"longest_s": 826.1034
+},
+"slow, learned": {
+"runs": 6,
+"noticed": 0,
+"by_joint": [
+0,
+0,
+0
+],
+"asked_for_service": 6,
+"before_the_fault": 0,
+"middle_s": null,
+"longest_s": null
+}
+},
+"formula_against_15_khz": {
+"own": [
+[
+0,
+0.3042019750295359,
+0.2295
+],
+[
+1,
+0.5090135340828466,
+0.5004
+],
+[
+2,
+0.3149908013776104,
+0.2572
+],
+[
+0,
+0.22160150610494392,
+0.1536
+],
+[
+1,
+0.3023511550730162,
+0.2708
+],
+[
+2,
+0.19543033852662547,
+0.1541
+]
+],
+"learned": [
+[
+0,
+0.262065537347043,
+0.1994
+],
+[
+1,
+0.3061617345422404,
+0.431
+],
+[
+2,
+0.25927095875238215,
+0.248
+],
+[
+0,
+0.199391308169073,
+0.0967
+],
+[
+1,
+0.27164498034019086,
+0.2363
+],
+[
+2,
+0.1410066748039382,
+0.1325
+]
+]
+},
+"formula_low_by_at_most": {
+"own": -0.008613534082846597,
+"learned": 0.12483826545775961
+}
+},
+"confirmation": {
+"ways": {},
+"faults": {},
+"formula_against_15_khz": {
+"own": [],
+"learned": []
+},
+"formula_low_by_at_most": {
+"own": null,
+"learned": null
+}
+}
+}
+}

@@ -1,0 +1,175 @@
+{
+ "label": "bench and level switch: vendor code executed on our simulated motor; level joint: our simulation. No hardware",
+ "command": "bin/light python3 -B -m independent.commercial.openstack.twin.against_bench",
+ "meaning": "pairs are [full bench, this level]; angle is RMS difference from the full bench",
+ "cases": {
+  "reach": {
+   "switch": {
+    "angle_mrad": 0.1459,
+    "peak_gear_nm": [
+     2.234,
+     2.226
+    ],
+    "iq_rms_a": [
+     3.906,
+     3.91
+    ]
+   },
+   "joint": {
+    "angle_mrad": 0.1469,
+    "peak_gear_nm": [
+     2.234,
+     2.221
+    ],
+    "iq_rms_a": [
+     3.906,
+     3.908
+    ]
+   }
+  },
+  "swing": {
+   "switch": {
+    "angle_mrad": 0.0629,
+    "peak_gear_nm": [
+     0.825,
+     0.82
+    ],
+    "iq_rms_a": [
+     1.987,
+     1.985
+    ]
+   },
+   "joint": {
+    "angle_mrad": 0.0653,
+    "peak_gear_nm": [
+     0.825,
+     0.819
+    ],
+    "iq_rms_a": [
+     1.987,
+     1.985
+    ]
+   }
+  },
+  "small_steps": {
+   "switch": {
+    "angle_mrad": 0.0668,
+    "peak_gear_nm": [
+     6.972,
+     6.931
+    ],
+    "iq_rms_a": [
+     6.139,
+     6.149
+    ]
+   },
+   "joint": {
+    "angle_mrad": 0.0838,
+    "peak_gear_nm": [
+     6.972,
+     6.936
+    ],
+    "iq_rms_a": [
+     6.139,
+     6.167
+    ]
+   }
+  },
+  "hard_hit": {
+   "switch": {
+    "angle_mrad": 0.0694,
+    "peak_gear_nm": [
+     13.273,
+     13.238
+    ],
+    "iq_rms_a": [
+     13.411,
+     13.41
+    ]
+   },
+   "joint": {
+    "angle_mrad": 0.0719,
+    "peak_gear_nm": [
+     13.273,
+     13.264
+    ],
+    "iq_rms_a": [
+     13.411,
+     13.402
+    ]
+   }
+  },
+  "load_step": {
+   "switch": {
+    "angle_mrad": 0.0116,
+    "peak_gear_nm": [
+     5.13,
+     5.116
+    ],
+    "iq_rms_a": [
+     8.769,
+     8.777
+    ]
+   },
+   "joint": {
+    "angle_mrad": 0.0144,
+    "peak_gear_nm": [
+     5.13,
+     5.106
+    ],
+    "iq_rms_a": [
+     8.769,
+     8.771
+    ]
+   }
+  },
+  "c1_reach": {
+   "switch": {
+    "angle_mrad": 0.1513,
+    "peak_gear_nm": [
+     2.738,
+     2.723
+    ],
+    "iq_rms_a": [
+     3.916,
+     3.92
+    ]
+   },
+   "joint": {
+    "angle_mrad": 0.1176,
+    "peak_gear_nm": [
+     2.738,
+     2.715
+    ],
+    "iq_rms_a": [
+     3.916,
+     3.92
+    ]
+   }
+  },
+  "ring": {
+   "switch": {
+    "angle_mrad": 0.075,
+    "peak_gear_nm": [
+     2.309,
+     2.302
+    ],
+    "iq_rms_a": [
+     8.781,
+     8.78
+    ]
+   },
+   "joint": {
+    "angle_mrad": 0.0978,
+    "peak_gear_nm": [
+     2.309,
+     2.336
+    ],
+    "iq_rms_a": [
+     8.781,
+     8.861
+    ]
+   }
+  }
+ }
+}

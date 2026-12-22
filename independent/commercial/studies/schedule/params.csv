@@ -1,0 +1,71 @@
+name|low|likely|high|unit|label|basis
+hours_week|8|15|30|h/week|unknown|owner's free time was never stated. Headline results fix it at 15. This range is used only for the 'hours unknown' result
+learner|1|1.4|2.5|ratio|estimate|a beginner's hands-on time against a practised engineer's, on board bring-up, faults and firmware
+paper|0.4|0.9|1.5|ratio|estimate|design hours after software help (faster) and learning (slower). This project routed two boards in days, then held both
+w_drive|1|2|5|weeks|estimate|delivery of a bought drive, adapter and bench parts
+w_actuator|1|3|8|weeks|estimate|delivery of an actuator from China
+w_mech|1|3|8|weeks|estimate|motors, brakes, gears and printed or cut parts
+w_board|3|5|10|weeks|estimate|parts, bare board and assembly for one board order. The project found several key parts at zero stock
+w_24|3|6|14|weeks|estimate|delivery of a 24-joint set of bought parts
+w_24_board|4|9|18|weeks|estimate|delivery of a 24-joint set of assembled boards and parts
+q_custom|0.5|0.7|0.9|chance|estimate|each new motor board needs replacing. 4 of 4 new open designs did, 2.9 respins is a quoted industry average
+q_fork|0.25|0.45|0.75|chance|estimate|each changed copy needs replacing. At least 2 of 4 derived open boards did, all by experts
+q_stop|0.3|0.5|0.8|chance|estimate|each stop board needs replacing. The nearest open one, mjbots power_dist, needed r2, r3 and r4
+q_card|0.3|0.55|0.8|chance|estimate|same for the 60 A branch card, which carries more current
+b_custom|0.1|0.25|0.5|chance|estimate|a new motor board cannot turn a motor even after hand repair
+b_fork|0.05|0.15|0.35|chance|estimate|same for a changed copy
+h_actuator_on|8|16|40|h|estimate|first motion of an actuator with leads fitted: limits, stop switch, guard, protocol
+h_card|39|98|260|h|estimate|OLDER hours, replaced by h_branch. Branch card design. Design, bring-up, test and expected replacements add up to architecture/prices.csv h_super
+h_card_up|20|39|98|h|estimate|branch card bring-up
+h_card_test|39|91|228|h|estimate|branch card fault tests
+h_stop|65|123|274|h|estimate|OLDER hours, replaced by h_logic and h_branch. Watcher, reset lead and clamp design. The three plus expected replacements add up to 'A + clamp' in studies/mincustom/designs.json, as custom hours do to theirs
+h_stop_up|22|43|94|h|estimate|their bring-up
+h_stop_test|36|94|209|h|estimate|their fault tests
+h_sto|20|50|120|h|estimate|learn a certified torque-off drive and wire its stop
+h_fork|80|200|450|h|estimate|change the open moteus x1, review it, prepare the order
+h_fork_fw|20|60|200|h|estimate|adapt the open firmware
+h_fork_up|20|50|150|h|estimate|bring up the first copy
+h_fork_test|120|300|700|h|estimate|its own fault, heat and current tests
+h_fork_more|100|330|800|h|estimate|arm and heavy versions, production test
+h_custom|150|400|1000|h|estimate|Revision E schematic, layout and outside review. No Revision E board exists
+h_custom_fw|80|220|600|h|estimate|its own firmware or logic, far enough to turn a motor
+h_custom_up|30|90|250|h|estimate|bring up the first board
+h_custom_test|150|400|1000|h|estimate|its own fault, heat and current tests
+h_custom_fw2|200|600|1500|h|estimate|commissioning, limits, faults, records and host software
+h_custom_more|150|500|1400|h|estimate|finger, arm and heavy versions, production test
+h_respin|20|60|160|h|estimate|find the fault, correct and check the board again
+h_respin_up|15|40|100|h|estimate|bring up and retest the replacement
+h_arm|60|120|300|h|estimate|two geared joints from bare motors: mounts, brakes, output sensors, end stops
+h_arm_act|25|60|150|h|estimate|same from finished actuators
+h_soft|40|100|250|h|estimate|two-joint limits, set-up, supply and stop checks
+h_bench|34|48.5|97|h|estimate|rest of tests 1 to 5 in MEASURE.md. Likely value is computed there
+h_joint|3|7|16|h|estimate|fit, wire, calibrate and check one joint of 24 from a bare motor
+h_joint_act|2|4|9|h|estimate|same with a finished actuator
+h_fleet|60|150|400|h|estimate|buses, power branches and bring-up of 24 joints
+h_fix|20|60|150|h|estimate|try the smaller fix that MEASURE.md names first
+w_fix|1|3|6|weeks|estimate|its parts. If the stop itself fails its bench test, this comes before the safe arm
+carry|0.6|0.8|1|ratio|estimate|share of custom hours still needed after learning on a bought drive
+usd_actuator|115|145|195|USD|documented by reseller|RobStride 02, architecture/prices.csv rs02
+usd_custom|1000|1900|4000|USD|estimate|one order of five new motor boards. The project's heavy card is costed at $274 each in a set of eight
+usd_fork|900|1500|3000|USD|estimate|one order of five changed x1 boards. studies/mincustom gives $278 each at five
+usd_stop|400|900|2000|USD|estimate|one order of watcher, leads and clamp. studies/mincustom gives $283 and $140 a set at five
+usd_card|600|1300|3000|USD|estimate|one order of five branch cards. studies/mincustom gives $265 each at five
+usd_sto|645.22|797.90|900|USD|documented by vendor|Novanta Everest, from architecture/prices.csv. NET $645.22 needs a carrier board, XCR $797.90 does not. MARKET.md finds the cheaper certified drives too slow or too small. Fit to the arm motor not checked
+usd_clamp|100|170|300|USD|documented by vendor|maxon DSR 50/5 at EUR 145.15 with euro at 1.17. Speed not published
+usd_frame|100|250|600|USD|estimate|two-joint frame, end stops, guard
+usd_power|150|350|800|USD|estimate|36 to 44 V supply or battery, contactor, fuses, stop button
+usd_fix|50|200|900|USD|estimate|processor board, drain resistor or better sensor. A certified drive is the high end
+usd_fork_robot|300|1221|3000|USD|estimate|fork over bought drives, 24 joints, one robot. Difference in studies/mincustom/designs.json
+usd_test|300|1000|4000|USD|estimate|production test jig and extra instruments for own motor boards
+fix_works|0.6|0.85|0.97|chance|estimate|a smaller fix works when a bench test shows a real need
+later|0.05|0.1|0.25|chance|estimate|a need that appears only on heavy joints at full voltage and that no bought drive or fix meets
+h_practice|20|60|200|h|estimate|step 1: practice in the free test environment before buying. openstack/path/ladder.toml, stage simulate. Charged to every route
+h_addon|60|150|400|h|estimate|our own checks, stop wire and recorder in open drive firmware. ladder.toml, stage firmware. Charged to moteus and to a changed copy. Closed drives cannot take them. Revision E's h_custom_fw2 already holds them
+usd_addon|159|194|265|USD|estimate|a second drive and debug probe for that work. ladder.toml, stage firmware
+custom_watch|0.3|0.6|1|ratio|judged|share of the logic board left when the drive has its own stop input. studies/shake/params.csv. Used for Revision E, a changed copy and certified drives. All of the branch board stays
+h_logic|115|214|483|h|estimate|logic board design. studies/stopspec/hours.csv. Already a beginner's hours, so they are divided by the likely learner and paper before a trial's own are applied
+h_logic_up|46|90|211|h|estimate|its bring-up, same source
+h_logic_test|72|141|310|h|estimate|its fault tests, same source
+h_branch|44|79|184|h|estimate|branch board design, same source
+h_branch_up|16|31|76|h|estimate|its bring-up, same source
+h_branch_test|24|52|123|h|estimate|its fault tests, same source

@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Fetch each pinned upstream commit over HTTPS. Git verifies object hashes against
+# the pinned commit id. No submodules, no hooks, no build step.
+set -euo pipefail
+HERE="$(cd "$(dirname "$0")/.." && pwd)"
+grep -v '^#' "$HERE/vendor.lock" | while read -r name url sha lic day; do
+  d="$HERE/vendor/$name"
+  if [ ! -d "$d/.git" ]; then git init -q "$d"; git -C "$d" remote add origin "$url"; fi
+  if ! git -C "$d" cat-file -e "$sha^{commit}" 2>/dev/null; then
+    git -C "$d" -c core.hooksPath=/dev/null fetch -q --depth 1 origin "$sha"; fi
+  git -C "$d" -c core.hooksPath=/dev/null -c advice.detachedHead=false checkout -q "$sha"
+  test "$(git -C "$d" rev-parse HEAD)" = "$sha"; test -z "$(git -C "$d" status --porcelain | head -1)"
+  echo "$name $sha $lic ok"
+done

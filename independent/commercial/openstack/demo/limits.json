@@ -1,0 +1,231 @@
+{
+ "command": "independent/commercial/bin/light python3 -B -m independent.commercial.openstack.demo.limits",
+ "label": "our simulation, short model, one nominal unit",
+ "made_utc": "2026-12-22 04:09 UTC",
+ "watched_s": 2.0,
+ "slips": [
+  {
+   "robot": "knee1",
+   "slip_rad": 0.1,
+   "noticed": false,
+   "after_s": null,
+   "off_target_rad": 0.026979885294425965,
+   "settled_off_rad": 0.019500257636288033,
+   "torque_left": 0.7648421872844884
+  },
+  {
+   "robot": "leg3",
+   "slip_rad": 0.1,
+   "noticed": false,
+   "after_s": null,
+   "off_target_rad": 0.025217765428731442,
+   "settled_off_rad": 0.01933236237405031,
+   "torque_left": 0.7648421872844884
+  },
+  {
+   "robot": "knee1",
+   "slip_rad": -0.1,
+   "noticed": false,
+   "after_s": null,
+   "off_target_rad": 0.009663276635057505,
+   "settled_off_rad": 0.002475687322796595,
+   "torque_left": 0.7648421872844884
+  },
+  {
+   "robot": "leg3",
+   "slip_rad": -0.1,
+   "noticed": false,
+   "after_s": null,
+   "off_target_rad": 0.008005740357532987,
+   "settled_off_rad": 0.002647063967337473,
+   "torque_left": 0.7648421872844884
+  },
+  {
+   "robot": "knee1",
+   "slip_rad": 0.2,
+   "noticed": true,
+   "after_s": 0.12100000000000005,
+   "off_target_rad": 0.08670348852029164,
+   "settled_off_rad": null,
+   "torque_left": 0.16996714290024081
+  },
+  {
+   "robot": "leg3",
+   "slip_rad": 0.2,
+   "noticed": true,
+   "after_s": 0.15499999999999997,
+   "off_target_rad": 0.08769620625794361,
+   "settled_off_rad": null,
+   "torque_left": 0.16996714290024081
+  },
+  {
+   "robot": "knee1",
+   "slip_rad": -0.2,
+   "noticed": true,
+   "after_s": 0.13700000000000007,
+   "off_target_rad": 0.04389381111505475,
+   "settled_off_rad": null,
+   "torque_left": 0.16996714290024081
+  },
+  {
+   "robot": "leg3",
+   "slip_rad": -0.2,
+   "noticed": true,
+   "after_s": 0.09100000000000003,
+   "off_target_rad": 0.04363667201638999,
+   "settled_off_rad": null,
+   "torque_left": 0.16996714290024081
+  },
+  {
+   "robot": "knee1",
+   "slip_rad": 0.3,
+   "noticed": true,
+   "after_s": 0.065,
+   "off_target_rad": 0.02118429513529685,
+   "settled_off_rad": null,
+   "torque_left": -0.5048461045998576
+  },
+  {
+   "robot": "leg3",
+   "slip_rad": 0.3,
+   "noticed": true,
+   "after_s": 0.04899999999999999,
+   "off_target_rad": 0.020583070630485922,
+   "settled_off_rad": null,
+   "torque_left": -0.5048461045998576
+  },
+  {
+   "robot": "knee1",
+   "slip_rad": 0.45,
+   "noticed": true,
+   "after_s": 0.025000000000000022,
+   "off_target_rad": 0.007601401001478769,
+   "settled_off_rad": null,
+   "torque_left": -0.999964658471342
+  },
+  {
+   "robot": "leg3",
+   "slip_rad": 0.45,
+   "noticed": true,
+   "after_s": 0.015000000000000013,
+   "off_target_rad": 0.008158423978110896,
+   "settled_off_rad": null,
+   "torque_left": -0.999964658471342
+  },
+  {
+   "robot": "knee1",
+   "slip_rad": 0.9,
+   "noticed": true,
+   "after_s": 0.0010000000000000009,
+   "off_target_rad": 0.007581815009793824,
+   "settled_off_rad": null,
+   "torque_left": 0.9998586363834151
+  },
+  {
+   "robot": "leg3",
+   "slip_rad": 0.9,
+   "noticed": true,
+   "after_s": 0.0010000000000000009,
+   "off_target_rad": 0.008005740357532987,
+   "settled_off_rad": null,
+   "torque_left": 0.9998586363834151
+  }
+ ],
+ "pushes": {
+  "play_rad": 0.00576,
+  "gears": {
+   "as built": {
+    "knee1": 9.268637893678285,
+    "leg3": 2.878687811716343
+   },
+   "no friction": {
+    "knee1": 8.85222370469461,
+    "leg3": 3.2524103092593704
+   },
+   "no play": {
+    "knee1": 10.645749322821016,
+    "leg3": 5.310024955389313
+   },
+   "neither": {
+    "knee1": 10.163557327865734,
+    "leg3": 5.808400641636829
+   }
+  },
+  "smooth_pad": {
+   "no play": {
+    "simulated": {
+     "knee1": 11.336616520700366,
+     "leg3": 5.482446116952141
+    },
+    "by_hand": {
+     "knee1": 11.094039619261576,
+     "leg3": 5.5142413739369776
+    }
+   },
+   "with play": {
+    "simulated": {
+     "knee1": 9.71508123122059,
+     "leg3": 3.1774110177888537
+    },
+    "by_hand": {
+     "knee1": 9.467635431827507,
+     "leg3": 3.0553680114216375
+    }
+   }
+  },
+  "stiff_hip": {
+   "times": 5,
+   "leg3": 5.078490002878125
+  },
+  "depth": [
+   {
+    "to_rad": 0.42,
+    "past_pad_mm": 6.611913111970846,
+    "knee1": {
+     "push_n": 3.4372402622495657,
+     "at_ceiling": 0.0
+    },
+    "leg3": {
+     "push_n": 0.0,
+     "at_ceiling": 0.0
+    }
+   },
+   {
+    "to_rad": 0.44,
+    "past_pad_mm": 13.20149116893765,
+    "knee1": {
+     "push_n": 9.268637893678285,
+     "at_ceiling": 0.0
+    },
+    "leg3": {
+     "push_n": 2.878687811716343,
+     "at_ceiling": 0.0
+    }
+   },
+   {
+    "to_rad": 0.46,
+    "past_pad_mm": 19.702911568084236,
+    "knee1": {
+     "push_n": 13.044933727714472,
+     "at_ceiling": 0.3826167277494711
+    },
+    "leg3": {
+     "push_n": 5.639782697003428,
+     "at_ceiling": 0.0
+    }
+   },
+   {
+    "to_rad": 0.48,
+    "past_pad_mm": 26.113573827935387,
+    "knee1": {
+     "push_n": 13.377833768111289,
+     "at_ceiling": 0.41369446679181193
+    },
+    "leg3": {
+     "push_n": 7.1304517007108315,
+     "at_ceiling": 0.35067489049789935
+    }
+   }
+  ]
+ }
+}

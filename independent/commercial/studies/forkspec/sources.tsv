@@ -1,0 +1,16 @@
+# document	where	pages used	for
+TI SLVSDJ3D DRV8323	data/raw/schematics/drv8323.pdf	12, 14, 32, 51, 52, 72	pin limits, enable timing, input truth tables, sleep, unused amplifier pins to ground
+TI SLVSDY6A DRV8353S	data/raw/schematics/drv8353.pdf	12, 30	sleep times and input truth tables for x1
+TI SBOSA04D INA296	docs/datasheets/rev-e/ina296.pdf	1, 4-7	input range, gains, settling, offset, noise, swing, supply current, size
+TI SCES351Y SN74LVC1G17	docs/datasheets/sn74lvc1g17.pdf	1, 4-6	thresholds at 3 V, 5.5 V input, size
+TI SCLS782D SN74HCS74	docs/datasheets/revb/sn74hcs74.pdf	1, 4, 5	latch, slow input edges, 2-6 V
+TI SCLS778D SN74HCS08	docs/datasheets/revb/sn74hcs08.pdf	1, 4-6	gates, slow input edges, 2-6 V
+TI SCES794G SN74LVC1G74	read for the rejected latch	6	needs edges faster than 10 ns/V
+ST DS12288 Rev 6 STM32G474	data/raw/schematics/stm32g474.pdf	49, 72	pinout, slow PC13-PC15 outputs
+ST DS12712 Rev 5 STM32G473	data/raw/openstack-path/stm32g473.pdf	48	pinout
+ST RM0440	reference manual	2095	same device number for G473 and G474
+onsemi BZX84C2V4LT1/D	docs/datasheets/onsemi_bzx84c.pdf	electrical table	BZX84C5V1, 4.8-5.4 V
+onsemi MBR1H100SF/D	docs/datasheets/onsemi_mbr1h100sf.pdf	1, 4	size
+Vishay 89006 V10P10	docs/datasheets/vishay_v10p10.pdf	1, 4	surge, size
+JST GH	docs/datasheets/jst_gh.pdf	3	1 A, four-pin width 8.25 mm
+moteus dfd74db	vendor/moteus/hw, vendor/moteus/fw	file and line in FORK.md	Apache-2.0

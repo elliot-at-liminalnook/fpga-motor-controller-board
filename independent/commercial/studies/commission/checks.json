@@ -1,0 +1,137 @@
+{
+ "_about": "Two side checks on development joints. SPDX-License-Identifier: MIT. OUR SIMULATION; the drive code inside is the maker's.\n    bin/light python3 studies/commission/checks.py 0        # one joint, about 50 s, -> build/commission/checks/0.json\n    bin/light python3 studies/commission/checks.py table    # -> checks.json\nheat:  does winding heat carried from move to move change the torque constant that set-up finds?\nhold:  how long does the drive keep up the current of a 20 A push?",
+ "joints": [
+  {
+   "unit": 0,
+   "code": {
+    "identify.py": "0ae389e97a07",
+    "rig.py": "9e9727293269",
+    "study.py": "485727baf127",
+    "tap.cc": "8e4466bbb338"
+   },
+   "cold start each move": {
+    "kt_error_pct": 0.1135513788866227
+   },
+   "heat carried over": {
+    "kt_error_pct": 0.1155750741547612
+   },
+   "hold": {
+    "50 ms": 19.79767370223999,
+    "200 ms": 19.732647514343263,
+    "500 ms": 15.907845497131348,
+    "1000 ms": 15.33214168548584,
+    "1400 ms": 14.983024549484252
+   }
+  },
+  {
+   "unit": 1,
+   "code": {
+    "identify.py": "0ae389e97a07",
+    "rig.py": "9e9727293269",
+    "study.py": "485727baf127",
+    "tap.cc": "8e4466bbb338"
+   },
+   "cold start each move": {
+    "kt_error_pct": -0.9731921123813825
+   },
+   "heat carried over": {
+    "kt_error_pct": -0.8724003879865605
+   },
+   "hold": {
+    "50 ms": 19.797293615341186,
+    "200 ms": 19.80118932723999,
+    "500 ms": 17.087897491455077,
+    "1000 ms": 16.39754972457886,
+    "1400 ms": 15.956227016448974
+   }
+  },
+  {
+   "unit": 2,
+   "code": {
+    "identify.py": "0ae389e97a07",
+    "rig.py": "9e9727293269",
+    "study.py": "485727baf127",
+    "tap.cc": "8e4466bbb338"
+   },
+   "cold start each move": {
+    "kt_error_pct": -0.5673929326813432
+   },
+   "heat carried over": {
+    "kt_error_pct": -0.3792070983392848
+   },
+   "hold": {
+    "50 ms": 19.79389271736145,
+    "200 ms": 19.79678840637207,
+    "500 ms": 16.263968992233277,
+    "1000 ms": 15.605898642539978,
+    "1400 ms": 15.189735913276673
+   }
+  },
+  {
+   "unit": 3,
+   "code": {
+    "identify.py": "0ae389e97a07",
+    "rig.py": "9e9727293269",
+    "study.py": "485727baf127",
+    "tap.cc": "8e4466bbb338"
+   },
+   "cold start each move": {
+    "kt_error_pct": -1.4262647544965756
+   },
+   "heat carried over": {
+    "kt_error_pct": -1.3984210428891197
+   },
+   "hold": {
+    "50 ms": 19.80121421813965,
+    "200 ms": 16.829439640045166,
+    "500 ms": 15.23160548210144,
+    "1000 ms": 14.657113432884216,
+    "1400 ms": 14.287766003608704
+   }
+  },
+  {
+   "unit": 4,
+   "code": {
+    "identify.py": "0ae389e97a07",
+    "rig.py": "9e9727293269",
+    "study.py": "485727baf127",
+    "tap.cc": "8e4466bbb338"
+   },
+   "cold start each move": {
+    "kt_error_pct": -2.240751103973171
+   },
+   "heat carried over": {
+    "kt_error_pct": -2.045215100051312
+   },
+   "hold": {
+    "50 ms": 19.801048278808594,
+    "200 ms": 15.813961052894593,
+    "500 ms": 14.797573590278626,
+    "1000 ms": 14.186762976646424,
+    "1400 ms": 13.783138203620911
+   }
+  },
+  {
+   "unit": 5,
+   "code": {
+    "identify.py": "0ae389e97a07",
+    "rig.py": "9e9727293269",
+    "study.py": "485727baf127",
+    "tap.cc": "8e4466bbb338"
+   },
+   "cold start each move": {
+    "kt_error_pct": -0.6284004112521169
+   },
+   "heat carried over": {
+    "kt_error_pct": -0.7000650750177084
+   },
+   "hold": {
+    "50 ms": 19.80511131286621,
+    "200 ms": 19.79745602607727,
+    "500 ms": 17.08208746910095,
+    "1000 ms": 16.490964508056642,
+    "1400 ms": 16.158924055099487
+   }
+  }
+ ]
+}

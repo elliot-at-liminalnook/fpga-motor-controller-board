@@ -1,0 +1,104 @@
+assumption,commit,path,needle
+fpga,b4a9646,docs/rev-c/force/CLOCK.md,None of the 48 [lift verdicts](TAKE_WEIGHT.md) changed
+fpga,b4a9646,docs/rev-c/force/FINDINGS.md,0.00183 gf
+fpga,b4a9646,docs/rev-c/force/COMMON.md,changed by up to 0.00197 gf
+fpga,b4a9646,docs/rev-c/SHORTLIST.md,71.53 percentage points
+fpga,b4a9646,docs/rev-c/SHORTLIST.md,falls from $40.25 to $35.52 per motor
+fpga,b4a9646,docs/rev-c/DECISION.md,"$10,879"
+fpga,b4a9646,docs/rev-c/COMPUTE.md,57.63 MHz
+power,b4a9646,docs/rev-c/BUYER-INTERFACE.md,has no direct gate stop on the published x1 or c1
+power,b4a9646,docs/rev-c/BUYER-RATES.md,38.81 A
+power,b4a9646,docs/rev-e/REDUCTION.md,124.34 °C
+power,b4a9646,docs/rev-e/REDUCTION.md,rose to 10.75:1
+power,b4a9646,docs/rev-c/REPEAT-HEAT.md,+34.20 K
+power,b4a9646,docs/rev-e/HISTORY.md,141.5 °C
+power,b4a9646,docs/rev-e/MOTORS.md,57.83
+current,b4a9646,docs/rev-e/READOUT.md,48.83 mA per count
+current,b4a9646,docs/rev-c/SAMPLING.md,−143.3 mA
+current,b4a9646,docs/rev-c/WINDING-CYCLE.md,+27.5 mA on average
+current,b4a9646,docs/rev-e/INCREMENTS.md,850 of 864 H cases
+current,b4a9646,docs/rev-c/force/RECEIVER.md,**7.19 to 2.75 mA**
+current,b4a9646,docs/rev-c/force/RECEIVER.md,All seven models failed the same combinations
+current,b4a9646,docs/rev-c/force/RECEIVER.md,$0.17 more per motor
+current,b4a9646,docs/rev-c/force/FINDINGS.md,less than 0.007%
+current,b4a9646,docs/rev-c/EFFORT.md,reduced the small signal to 0.0044 gain
+current,b4a9646,docs/rev-e/MATCHED.md,None of these rows measures fingertip force
+switching,b4a9646,docs/rev-c/CYCLE-MEAN.md,92.4 mA | 42.2 mA | 31.1 mA | 17.4 mA
+switching,b4a9646,docs/rev-e/MOTION.md,7.80% | 2.37% | 0.592%
+switching,b4a9646,docs/rev-d/CURRENT.md,74 of 96 simulated motors exceeded the 0.75 A search target
+switching,b4a9646,docs/rev-c/BUYER-RATES.md,Starting hold unavailable
+processor,b4a9646,docs/rev-c/PROCESSOR.md,30.063 A for a 15 A request
+protocol,b4a9646,docs/rev-c/REACTION.md,seven of 23 saved withdrawals
+protocol,b4a9646,docs/rev-c/REACTION.md,It cannot predict what force the delayed controller would produce
+protocol,b4a9646,docs/rev-c/FLEET.md,492 µs
+protocol,b4a9646,docs/rev-c/APPROACH.md,from 8.95 to 16.67 N
+protocol,b4a9646,docs/rev-e/EVALUATION.md,18.432 Mbit/s
+sensors,b4a9646,docs/rev-c/INTERACTION.md,"450 µs with the contact sensor and 9,950 µs with the sensor inside the gearbox"
+sensors,b4a9646,docs/rev-d/SENSING.md,| 12-count encoder | 27 |
+sensors,b4a9646,docs/rev-c/force/affordable/INTEGRATION.md,44 of 96 fine adjustments
+encoders,b4a9646,docs/rev-c/FORCE.md,**3.56 N·m of uncertainty**
+encoders,b4a9646,docs/rev-c/SHAFT-WORD.md,The hand missed its target by 136 mm in 73 ms
+trip,b4a9646,docs/rev-c/PRECISION.md,it believed 60.006 A was 30.003 A
+trip,b4a9646,docs/rev-c/BOUNDARIES.md,+9.922 A
+trip,b4a9646,docs/rev-c/force/AFTER_TRIP.md,94.69 mm with slow brakes
+trip,b4a9646,docs/rev-c/COMMAND-FIT.md,"In 20,849, no ramp matched both halves"
+trip,b4a9646,docs/rev-c/INTERACTION.md,200.88 N·m
+trip,b4a9646,docs/rev-e/INTERLOCK.md,88 of 128 conditions allow no warning
+trip,b4a9646,docs/rev-e/INTERLOCK.md,Even a full voltage step would require 19
+cost,b4a9646,docs/rev-c/INSTALLED-CHOICE.md,"$11,591 | 11.34 kg"
+cost,b4a9646,docs/rev-c/ROBOT-BILL.md,averages $158.41 per drive
+cost,b4a9646,docs/rev-c/ECONOMICS.md,$93.62
+power,b4a9646,docs/rev-e/REDUCTION.md,reduced to 48.98 A
+current,b4a9646,docs/rev-e/MATCHED.md,| M8325s | 120 | 0 |
+fpga,b4a9646,docs/rev-e/HISTORY.md,0.31 percentage points
+cost,b4a9646,docs/rev-c/ECONOMICS.md,With a $50 external adapter even $100
+fpga,b4a9646,docs/rev-c/force/CLAMP.md,| Tracking error | 1.00 gf RMS | 0.312 gf RMS |
+fpga,b4a9646,docs/rev-c/force/CLAMP.md,This comparison does not isolate processor type.
+fpga,b4a9646,docs/rev-c/force/COMMON.md,| Also calibrate with moving weights | **0.106 gf** | **0.106 gf** |
+power,b4a9646,docs/rev-e/REDUCTION.md,| 10% | 8.75 | 11.25 at 15 kHz | 59.33 A | 12.41 rad/s |
+power,b4a9646,docs/rev-e/REDUCTION.md,only 14:1 at 15 kHz clears all three screens
+power,b4a9646,docs/rev-e/REDUCTION.md,reached a calculated 21.80 rad/s. It missed the 24 rad/s challenge
+power,b4a9646,docs/rev-c/BUYER-RATES.md,A ten-cell 55 V local budget is higher than the commercial voltage limits
+power,b4a9646,docs/rev-c/RAIL-CHOICE.md,raises this to **49.96 V**
+power,b4a9646,revb/RESULT.md,From 105 °C the worst modeled time to 110 °C at 60 A on the frame is only 107 ms.
+power,b4a9646,board/rev-b/qualification/SWITCHING.md,raised the peak from 112.80 to 213.65 V
+switching,e77d0b5,docs/rev-e/CARRIER.md,| Total passes | 821 | 704 | 765 | **958** |
+switching,e77d0b5,docs/rev-e/CARRIER.md,This imposed motion does not show how a mechanism responds to contact.
+switching,e77d0b5,docs/rev-e/CARRIER.md,it missed all 48 torque tests
+switching,e77d0b5,docs/rev-e/CARRIER.md,Feasibility is open.
+switching,b4a9646,docs/rev-c/WINDING-CYCLE.md,| 15 kHz | 70.74 A | **73.20 A** | 4.03 W |
+switching,b4a9646,docs/rev-e/MOTORS.md,Five of 475 amplitude-eligible heavy cases exceeded the 72 A example during a burst.
+switching,b4a9646,docs/rev-e/MOTORS.md,**76.86 A at 15 kHz**
+switching,b4a9646,docs/rev-c/force/TOUCH.md,the worst mean force error jumped from 0.43 to 7.30 gf
+switching,b4a9646,docs/rev-c/force/TOUCH.md,| Light drag with 60 ns switch gap estimate | 24 | 24 |
+switching,b4a9646,docs/rev-c/force/SOURCES.md,"dead time 500 ns typical, 750 ns maximum"
+processor,b4a9646,docs/rev-c/force/AFTER_TRIP.md,fell from 133.42 mm with one axis remaining active to 1.96 mm with a paired cutoff
+protocol,b4a9646,docs/rev-c/EFFORT.md,| Same inference on a delayed 1 kHz host | Unstable | — | — | 92 | 0 |
+protocol,b4a9646,docs/rev-c/EFFORT.md,| Host force correction with local 20 kHz damping | 1.094 | −49.6° | 1.10 | 0 | 48 |
+protocol,b4a9646,docs/rev-c/EFFORT.md,| Add rotor speed correction at 2 kHz | 0.988 | −23.7° | 19.01 | 44 | 2 |
+protocol,b4a9646,docs/rev-c/BUS-TIMING.md,"These messages omit our future execution time, session and independent allowance."
+sensors,b4a9646,docs/rev-d/SENSING.md,| 1 kHz force | 99 | 169 | 188 | 84 |
+sensors,b4a9646,docs/rev-d/SENSING.md,| 2 kHz force | 101 | 175 | 192 | 98 |
+sensors,b4a9646,docs/rev-c/force/FOLLOW.md,| 15.64 mm | 16/24 | 23/24 | 24/24 | 0.110 gf |
+sensors,b4a9646,docs/rev-c/force/FOLLOW.md,"| 0.06° difference, flat through reversal | 4 | 4 | 2.97 gf |"
+sensors,b4a9646,docs/rev-c/force/PERCUSSION.md,| Timing changes another 5 µs after fitting | 0.67 N | 0 |
+sensors,b4a9646,docs/rev-c/force/PERCUSSION.md,| Timing changes another 25 µs | 1.72 N | 64 |
+sensors,b4a9646,docs/rev-c/force/affordable/team/MOTORS.md,"| 10 | ROBOTIS XL330, stock | 27.49 (sold out) | 0.41 | 2.94 | 0.585 / 0.550 |"
+sensors,b4a9646,docs/rev-c/force/affordable/team/MOTORS.md,"| 11 | Feetech STS3215, stock | 22.00 | 0.97 | 11.5 | 0.521 / 0.636 |"
+sensors,b4a9646,docs/rev-c/force/affordable/team/MOTORS.md,| XL330 + motor-shaft encoder (hypothetical) | 0.901 |
+sensors,b4a9646,docs/rev-c/force/affordable/team/EMBEDDED.md,| force sample 0.1 / 0.25 / 0.5 / 1 / 2 ms late | 0.958 each |
+sensors,b4a9646,docs/rev-c/force/affordable/team/EMBEDDED.md,| encoder data age 200 / 400 µs (default 100) | 0.958 |
+sensors,b4a9646,docs/rev-c/force/affordable/team/EMBEDDED.md,| encoder data age 800 µs | 0.847 |
+sensors,b4a9646,docs/rev-c/force/affordable/team/EMBEDDED.md,| encoder data age 1.6 ms | 0.10 |
+sensors,b4a9646,docs/rev-c/force/affordable/team/EMBEDDED.md,| whole outer law at 1 kHz | 0.29 |
+sensors,b4a9646,docs/rev-c/force/affordable/team/EMBEDDED.md,"| same, rescaled: 1 kHz | 0.81 |"
+trip,b4a9646,docs/rev-c/CLOCK.md,"| 50.4 V, 8.8 µH, late cutoff | +30 A | 74.38 A | 430 | 38.01 A |"
+trip,b4a9646,docs/rev-c/CLOCK.md,The current detector acted before the heartbeat watchdog. A separate 20 µs timer would still be too slow in this case.
+trip,b4a9646,docs/rev-c/ECONOMICS.md,A branch disconnect cannot guarantee that a faulty bridge will cease applying torque.
+trip,b4a9646,docs/rev-e/INTERLOCK.md,The printed chip connections give no direct independent enable input at a connector.
+trip,b4a9646,docs/rev-c/COMBINED.md,A 15 A request still produced nearly 30 A with two agreeing but incorrect sensors.
+trip,b4a9646,docs/rev-c/PRECISION.md,"In all three simulated drives, halving the sensor signal made the controller deliver twice the requested current without a fault."
+trip,b4a9646,docs/rev-c/force/PERMISSION.md,"Adding one count would reject 21,416 of 21,876 active decisions"
+cost,b4a9646,docs/rev-c/ROBOT-BILL.md,less than $88.80 per motor
+cost,b4a9646,docs/rev-c/ROBOT-BILL.md,Treat this as roughly 60 robots under these assumptions.
+cost,b4a9646,docs/rev-c/ECONOMICS.md,custom saves just $218 on the first robot

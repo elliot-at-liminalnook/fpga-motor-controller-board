@@ -1,0 +1,50 @@
+{
+ "n1 noise 2.06 codes, 0.0 A": {
+  "units": 12,
+  "mean_abs_error_ma": 16.552041310575,
+  "worst_ma": 36.451952330000005,
+  "band_rms_ma": 9.235729861431393
+ },
+ "n1 noise 2.06 codes, 0.05 A": {
+  "units": 12,
+  "mean_abs_error_ma": 16.48630214333333,
+  "worst_ma": 35.90822918,
+  "band_rms_ma": 12.397813046005897
+ },
+ "n1 noise 2.06 codes, 0.5 A": {
+  "units": 12,
+  "mean_abs_error_ma": 16.55483541666666,
+  "worst_ma": 36.29272080000001,
+  "band_rms_ma": 13.164553042419573
+ },
+ "n1 noise 2.06 codes, 5.0 A": {
+  "units": 12,
+  "mean_abs_error_ma": 22.35944691666673,
+  "worst_ma": 40.08095300000036,
+  "band_rms_ma": 13.262894218667075
+ },
+ "n1 noise 2.93 codes, 0.0 A": {
+  "units": 12,
+  "mean_abs_error_ma": 16.318554711000004,
+  "worst_ma": 36.51803152,
+  "band_rms_ma": 13.826031559756979
+ },
+ "n1 noise 2.93 codes, 0.05 A": {
+  "units": 12,
+  "mean_abs_error_ma": 16.206764646666667,
+  "worst_ma": 37.69652494,
+  "band_rms_ma": 16.385580144095968
+ },
+ "n1 noise 2.93 codes, 0.5 A": {
+  "units": 12,
+  "mean_abs_error_ma": 16.376209933333328,
+  "worst_ma": 37.18904359999997,
+  "band_rms_ma": 18.76319944960532
+ },
+ "n1 noise 2.93 codes, 5.0 A": {
+  "units": 12,
+  "mean_abs_error_ma": 22.05847508333325,
+  "worst_ma": 41.93185899999996,
+  "band_rms_ma": 18.9547632676486
+ }
+}

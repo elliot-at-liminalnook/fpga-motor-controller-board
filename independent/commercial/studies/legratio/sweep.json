@@ -1,0 +1,2868 @@
+{
+ "label": "our calculation",
+ "kinds": {
+  "one-stage planetary": {
+   "expected | motor pays all": {
+    "passes": 131,
+    "ratios": [
+     6.0,
+     12.0
+    ],
+    "cells": [
+     7,
+     8,
+     9,
+     10
+    ],
+    "motors": [
+     "M8325s",
+     "MAD8318",
+     "U13II",
+     "U15II"
+    ],
+    "best": {
+     "gear": "one-stage planetary",
+     "motor": "U13II",
+     "ratio": 12.0,
+     "cells": 7,
+     "pwm": 15000,
+     "case": "expected",
+     "rest": "motor pays all",
+     "least": 0.336,
+     "limit": "drive power limit",
+     "hold_A": 25.5,
+     "peak_A": 71.7,
+     "inertia": 0.1084
+    }
+   },
+   "expected | load only": {
+    "passes": 170,
+    "ratios": [
+     6.0,
+     12.0
+    ],
+    "cells": [
+     7,
+     8,
+     9,
+     10
+    ],
+    "motors": [
+     "M8325s",
+     "MAD8318",
+     "U13II",
+     "U15II"
+    ],
+    "best": {
+     "gear": "one-stage planetary",
+     "motor": "U15II",
+     "ratio": 8.5,
+     "cells": 8,
+     "pwm": 20000,
+     "case": "expected",
+     "rest": "load only",
+     "least": 0.382,
+     "limit": "battery voltage for speed",
+     "hold_A": 19.7,
+     "peak_A": 74.2,
+     "inertia": 0.2059
+    }
+   },
+   "expected | friction helps half": {
+    "passes": 196,
+    "ratios": [
+     6.0,
+     12.0
+    ],
+    "cells": [
+     7,
+     8,
+     9,
+     10
+    ],
+    "motors": [
+     "M8325s",
+     "MAD8318",
+     "U13II",
+     "U15II"
+    ],
+    "best": {
+     "gear": "one-stage planetary",
+     "motor": "U15II",
+     "ratio": 8.5,
+     "cells": 8,
+     "pwm": 20000,
+     "case": "expected",
+     "rest": "friction helps half",
+     "least": 0.382,
+     "limit": "battery voltage for speed",
+     "hold_A": 18.5,
+     "peak_A": 74.2,
+     "inertia": 0.2059
+    }
+   },
+   "bad day | motor pays all": {
+    "passes": 18,
+    "ratios": [
+     7.5,
+     12.0
+    ],
+    "cells": [
+     7,
+     8,
+     9
+    ],
+    "motors": [
+     "U13II",
+     "U15II"
+    ],
+    "best": {
+     "gear": "one-stage planetary",
+     "motor": "U15II",
+     "ratio": 10.0,
+     "cells": 8,
+     "pwm": 20000,
+     "case": "bad day",
+     "rest": "motor pays all",
+     "least": 0.146,
+     "limit": "battery voltage for speed",
+     "hold_A": 23.1,
+     "peak_A": 84.6,
+     "inertia": 0.2849
+    }
+   },
+   "bad day | load only": {
+    "passes": 41,
+    "ratios": [
+     7.0,
+     12.0
+    ],
+    "cells": [
+     7,
+     8,
+     9
+    ],
+    "motors": [
+     "M8325s",
+     "U13II",
+     "U15II"
+    ],
+    "best": {
+     "gear": "one-stage planetary",
+     "motor": "U15II",
+     "ratio": 9.5,
+     "cells": 8,
+     "pwm": 20000,
+     "case": "bad day",
+     "rest": "load only",
+     "least": 0.195,
+     "limit": "battery voltage for speed",
+     "hold_A": 19.6,
+     "peak_A": 85.5,
+     "inertia": 0.2571
+    }
+   },
+   "bad day | friction helps half": {
+    "passes": 64,
+    "ratios": [
+     6.5,
+     12.0
+    ],
+    "cells": [
+     7,
+     8,
+     9
+    ],
+    "motors": [
+     "M8325s",
+     "MAD8318",
+     "U13II",
+     "U15II"
+    ],
+    "best": {
+     "gear": "one-stage planetary",
+     "motor": "U15II",
+     "ratio": 9.0,
+     "cells": 8,
+     "pwm": 20000,
+     "case": "bad day",
+     "rest": "friction helps half",
+     "least": 0.247,
+     "limit": "battery voltage for speed",
+     "hold_A": 18.2,
+     "peak_A": 86.8,
+     "inertia": 0.2308
+    }
+   }
+  },
+  "two-stage planetary": {
+   "expected | motor pays all": {
+    "passes": 241,
+    "ratios": [
+     6.0,
+     16.0
+    ],
+    "cells": [
+     7,
+     8,
+     9,
+     10
+    ],
+    "motors": [
+     "M8325s",
+     "MAD8318",
+     "U13II",
+     "U15II"
+    ],
+    "best": {
+     "gear": "two-stage planetary",
+     "motor": "U13II",
+     "ratio": 15.5,
+     "cells": 9,
+     "pwm": 20000,
+     "case": "expected",
+     "rest": "motor pays all",
+     "least": 0.406,
+     "limit": "drive power limit",
+     "hold_A": 20.3,
+     "peak_A": 65.1,
+     "inertia": 0.1808
+    }
+   },
+   "expected | load only": {
+    "passes": 298,
+    "ratios": [
+     6.0,
+     16.0
+    ],
+    "cells": [
+     7,
+     8,
+     9,
+     10
+    ],
+    "motors": [
+     "M8325s",
+     "MAD8318",
+     "U13II",
+     "U15II"
+    ],
+    "best": {
+     "gear": "two-stage planetary",
+     "motor": "U13II",
+     "ratio": 14.5,
+     "cells": 9,
+     "pwm": 20000,
+     "case": "expected",
+     "rest": "load only",
+     "least": 0.429,
+     "limit": "drive heat",
+     "hold_A": 18.8,
+     "peak_A": 66.7,
+     "inertia": 0.1582
+    }
+   },
+   "expected | friction helps half": {
+    "passes": 335,
+    "ratios": [
+     6.0,
+     16.0
+    ],
+    "cells": [
+     7,
+     8,
+     9,
+     10
+    ],
+    "motors": [
+     "D6374",
+     "M8325s",
+     "MAD8318",
+     "U13II",
+     "U15II"
+    ],
+    "best": {
+     "gear": "two-stage planetary",
+     "motor": "U13II",
+     "ratio": 14.5,
+     "cells": 9,
+     "pwm": 20000,
+     "case": "expected",
+     "rest": "friction helps half",
+     "least": 0.451,
+     "limit": "drive power limit",
+     "hold_A": 17.3,
+     "peak_A": 66.7,
+     "inertia": 0.1582
+    }
+   },
+   "bad day | motor pays all": {
+    "passes": 33,
+    "ratios": [
+     9.0,
+     16.0
+    ],
+    "cells": [
+     7,
+     8,
+     9
+    ],
+    "motors": [
+     "M8325s",
+     "U13II",
+     "U15II"
+    ],
+    "best": {
+     "gear": "two-stage planetary",
+     "motor": "U15II",
+     "ratio": 10.0,
+     "cells": 8,
+     "pwm": 20000,
+     "case": "bad day",
+     "rest": "motor pays all",
+     "least": 0.104,
+     "limit": "drive heat",
+     "hold_A": 24.4,
+     "peak_A": 87.0,
+     "inertia": 0.2849
+    }
+   },
+   "bad day | load only": {
+    "passes": 87,
+    "ratios": [
+     7.0,
+     16.0
+    ],
+    "cells": [
+     7,
+     8,
+     9
+    ],
+    "motors": [
+     "M8325s",
+     "MAD8318",
+     "U13II",
+     "U15II"
+    ],
+    "best": {
+     "gear": "two-stage planetary",
+     "motor": "U13II",
+     "ratio": 16.0,
+     "cells": 9,
+     "pwm": 20000,
+     "case": "bad day",
+     "rest": "load only",
+     "least": 0.201,
+     "limit": "drive power limit",
+     "hold_A": 18.9,
+     "peak_A": 77.8,
+     "inertia": 0.1926
+    }
+   },
+   "bad day | friction helps half": {
+    "passes": 126,
+    "ratios": [
+     6.5,
+     16.0
+    ],
+    "cells": [
+     7,
+     8,
+     9
+    ],
+    "motors": [
+     "M8325s",
+     "MAD8318",
+     "U13II",
+     "U15II"
+    ],
+    "best": {
+     "gear": "two-stage planetary",
+     "motor": "U15II",
+     "ratio": 9.0,
+     "cells": 8,
+     "pwm": 20000,
+     "case": "bad day",
+     "rest": "friction helps half",
+     "least": 0.24,
+     "limit": "drive heat",
+     "hold_A": 17.5,
+     "peak_A": 89.5,
+     "inertia": 0.2308
+    }
+   }
+  },
+  "cycloidal": {
+   "expected | motor pays all": {
+    "passes": 223,
+    "ratios": [
+     6.0,
+     16.0
+    ],
+    "cells": [
+     7,
+     8,
+     9,
+     10
+    ],
+    "motors": [
+     "M8325s",
+     "MAD8318",
+     "U13II",
+     "U15II"
+    ],
+    "best": {
+     "gear": "cycloidal",
+     "motor": "U13II",
+     "ratio": 15.5,
+     "cells": 9,
+     "pwm": 20000,
+     "case": "expected",
+     "rest": "motor pays all",
+     "least": 0.369,
+     "limit": "drive heat",
+     "hold_A": 20.9,
+     "peak_A": 66.6,
+     "inertia": 0.1904
+    }
+   },
+   "expected | load only": {
+    "passes": 292,
+    "ratios": [
+     6.0,
+     16.0
+    ],
+    "cells": [
+     7,
+     8,
+     9,
+     10
+    ],
+    "motors": [
+     "M8325s",
+     "MAD8318",
+     "U13II",
+     "U15II"
+    ],
+    "best": {
+     "gear": "cycloidal",
+     "motor": "U13II",
+     "ratio": 14.5,
+     "cells": 9,
+     "pwm": 20000,
+     "case": "expected",
+     "rest": "load only",
+     "least": 0.416,
+     "limit": "drive power limit",
+     "hold_A": 18.8,
+     "peak_A": 68.3,
+     "inertia": 0.1666
+    }
+   },
+   "expected | friction helps half": {
+    "passes": 332,
+    "ratios": [
+     6.0,
+     16.0
+    ],
+    "cells": [
+     7,
+     8,
+     9,
+     10
+    ],
+    "motors": [
+     "D6374",
+     "M8325s",
+     "MAD8318",
+     "U13II",
+     "U15II"
+    ],
+    "best": {
+     "gear": "cycloidal",
+     "motor": "U13II",
+     "ratio": 14.0,
+     "cells": 9,
+     "pwm": 20000,
+     "case": "expected",
+     "rest": "friction helps half",
+     "least": 0.429,
+     "limit": "drive heat",
+     "hold_A": 17.6,
+     "peak_A": 69.3,
+     "inertia": 0.1553
+    }
+   },
+   "bad day | motor pays all": {
+    "passes": 16,
+    "ratios": [
+     9.5,
+     16.0
+    ],
+    "cells": [
+     7,
+     8
+    ],
+    "motors": [
+     "U13II",
+     "U15II"
+    ],
+    "best": {
+     "gear": "cycloidal",
+     "motor": "U15II",
+     "ratio": 10.5,
+     "cells": 8,
+     "pwm": 20000,
+     "case": "bad day",
+     "rest": "motor pays all",
+     "least": 0.093,
+     "limit": "battery voltage for speed",
+     "hold_A": 24.5,
+     "peak_A": 87.8,
+     "inertia": 0.3185
+    }
+   },
+   "bad day | load only": {
+    "passes": 76,
+    "ratios": [
+     8.0,
+     16.0
+    ],
+    "cells": [
+     7,
+     8,
+     9
+    ],
+    "motors": [
+     "M8325s",
+     "MAD8318",
+     "U13II",
+     "U15II"
+    ],
+    "best": {
+     "gear": "cycloidal",
+     "motor": "U15II",
+     "ratio": 9.5,
+     "cells": 8,
+     "pwm": 20000,
+     "case": "bad day",
+     "rest": "load only",
+     "least": 0.185,
+     "limit": "battery voltage for speed",
+     "hold_A": 19.6,
+     "peak_A": 89.8,
+     "inertia": 0.2607
+    }
+   },
+   "bad day | friction helps half": {
+    "passes": 113,
+    "ratios": [
+     7.0,
+     16.0
+    ],
+    "cells": [
+     7,
+     8,
+     9
+    ],
+    "motors": [
+     "M8325s",
+     "MAD8318",
+     "U13II",
+     "U15II"
+    ],
+    "best": {
+     "gear": "cycloidal",
+     "motor": "U13II",
+     "ratio": 14.5,
+     "cells": 8,
+     "pwm": 20000,
+     "case": "bad day",
+     "rest": "friction helps half",
+     "least": 0.241,
+     "limit": "battery voltage for speed",
+     "hold_A": 16.9,
+     "peak_A": 83.6,
+     "inertia": 0.1666
+    }
+   }
+  },
+  "planetary then belt": {
+   "expected | motor pays all": {
+    "passes": 220,
+    "ratios": [
+     6.0,
+     16.0
+    ],
+    "cells": [
+     7,
+     8,
+     9,
+     10
+    ],
+    "motors": [
+     "M8325s",
+     "MAD8318",
+     "U13II",
+     "U15II"
+    ],
+    "best": {
+     "gear": "planetary then belt",
+     "motor": "U13II",
+     "ratio": 15.5,
+     "cells": 9,
+     "pwm": 20000,
+     "case": "expected",
+     "rest": "motor pays all",
+     "least": 0.369,
+     "limit": "drive power limit",
+     "hold_A": 20.9,
+     "peak_A": 66.7,
+     "inertia": 0.1832
+    }
+   },
+   "expected | load only": {
+    "passes": 288,
+    "ratios": [
+     6.0,
+     16.0
+    ],
+    "cells": [
+     7,
+     8,
+     9,
+     10
+    ],
+    "motors": [
+     "M8325s",
+     "MAD8318",
+     "U13II",
+     "U15II"
+    ],
+    "best": {
+     "gear": "planetary then belt",
+     "motor": "U13II",
+     "ratio": 14.5,
+     "cells": 9,
+     "pwm": 20000,
+     "case": "expected",
+     "rest": "load only",
+     "least": 0.405,
+     "limit": "drive heat",
+     "hold_A": 18.8,
+     "peak_A": 68.4,
+     "inertia": 0.1603
+    }
+   },
+   "expected | friction helps half": {
+    "passes": 328,
+    "ratios": [
+     6.0,
+     16.0
+    ],
+    "cells": [
+     7,
+     8,
+     9,
+     10
+    ],
+    "motors": [
+     "D6374",
+     "M8325s",
+     "MAD8318",
+     "U13II",
+     "U15II"
+    ],
+    "best": {
+     "gear": "planetary then belt",
+     "motor": "U13II",
+     "ratio": 14.5,
+     "cells": 9,
+     "pwm": 20000,
+     "case": "expected",
+     "rest": "friction helps half",
+     "least": 0.412,
+     "limit": "drive power limit",
+     "hold_A": 17.0,
+     "peak_A": 68.4,
+     "inertia": 0.1603
+    }
+   },
+   "bad day | motor pays all": {
+    "passes": 12,
+    "ratios": [
+     9.5,
+     16.0
+    ],
+    "cells": [
+     7,
+     8
+    ],
+    "motors": [
+     "U13II",
+     "U15II"
+    ],
+    "best": {
+     "gear": "planetary then belt",
+     "motor": "U15II",
+     "ratio": 10.5,
+     "cells": 8,
+     "pwm": 20000,
+     "case": "bad day",
+     "rest": "motor pays all",
+     "least": 0.09,
+     "limit": "battery voltage for speed",
+     "hold_A": 24.5,
+     "peak_A": 89.2,
+     "inertia": 0.3152
+    }
+   },
+   "bad day | load only": {
+    "passes": 62,
+    "ratios": [
+     8.0,
+     16.0
+    ],
+    "cells": [
+     7,
+     8,
+     9
+    ],
+    "motors": [
+     "M8325s",
+     "MAD8318",
+     "U13II",
+     "U15II"
+    ],
+    "best": {
+     "gear": "planetary then belt",
+     "motor": "U13II",
+     "ratio": 15.5,
+     "cells": 8,
+     "pwm": 20000,
+     "case": "bad day",
+     "rest": "load only",
+     "least": 0.177,
+     "limit": "battery voltage for speed",
+     "hold_A": 19.5,
+     "peak_A": 82.3,
+     "inertia": 0.1832
+    }
+   },
+   "bad day | friction helps half": {
+    "passes": 100,
+    "ratios": [
+     7.0,
+     16.0
+    ],
+    "cells": [
+     7,
+     8,
+     9
+    ],
+    "motors": [
+     "M8325s",
+     "MAD8318",
+     "U13II",
+     "U15II"
+    ],
+    "best": {
+     "gear": "planetary then belt",
+     "motor": "U13II",
+     "ratio": 14.0,
+     "cells": 8,
+     "pwm": 20000,
+     "case": "bad day",
+     "rest": "friction helps half",
+     "least": 0.238,
+     "limit": "drive heat",
+     "hold_A": 17.5,
+     "peak_A": 86.4,
+     "inertia": 0.1495
+    }
+   }
+  }
+ },
+ "by_ratio": {
+  "6": {
+   "one-stage planetary": {
+    "expected | motor pays all": {
+     "least": -1.0,
+     "limit": "motor torque",
+     "hold_A": 39.8,
+     "heat": -1.0
+    },
+    "expected | load only": {
+     "least": -1.0,
+     "limit": "motor torque",
+     "hold_A": 35.4,
+     "heat": -1.0
+    },
+    "expected | friction helps half": {
+     "least": -1.0,
+     "limit": "motor torque",
+     "hold_A": 33.2,
+     "heat": -1.0
+    },
+    "bad day | motor pays all": {
+     "least": -1.0,
+     "limit": "motor torque",
+     "hold_A": 49.6,
+     "heat": -1.0
+    },
+    "bad day | load only": {
+     "least": -1.0,
+     "limit": "motor torque",
+     "hold_A": 39.5,
+     "heat": -1.0
+    },
+    "bad day | friction helps half": {
+     "least": -1.0,
+     "limit": "motor torque",
+     "hold_A": 34.5,
+     "heat": -1.0
+    },
+    "backdrive_Nm": 1.4,
+    "efficiency_at_17": 0.893
+   },
+   "two-stage planetary": {
+    "expected | motor pays all": {
+     "least": -1.0,
+     "limit": "motor torque",
+     "hold_A": 41.1,
+     "heat": -1.0
+    },
+    "expected | load only": {
+     "least": -1.0,
+     "limit": "motor torque",
+     "hold_A": 35.4,
+     "heat": -1.0
+    },
+    "expected | friction helps half": {
+     "least": -1.0,
+     "limit": "motor torque",
+     "hold_A": 32.5,
+     "heat": -1.0
+    },
+    "bad day | motor pays all": {
+     "least": -1.0,
+     "limit": "motor torque",
+     "hold_A": 52.5,
+     "heat": -1.0
+    },
+    "bad day | load only": {
+     "least": -1.0,
+     "limit": "motor torque",
+     "hold_A": 39.5,
+     "heat": -1.0
+    },
+    "bad day | friction helps half": {
+     "least": -1.0,
+     "limit": "motor torque",
+     "hold_A": 33.2,
+     "heat": -1.0
+    },
+    "backdrive_Nm": 1.6,
+    "efficiency_at_17": 0.866
+   },
+   "cycloidal": {
+    "expected | motor pays all": {
+     "least": -1.0,
+     "limit": "motor torque",
+     "hold_A": 42.4,
+     "heat": -1.0
+    },
+    "expected | load only": {
+     "least": -1.0,
+     "limit": "motor torque",
+     "hold_A": 35.4,
+     "heat": -1.0
+    },
+    "expected | friction helps half": {
+     "least": -1.0,
+     "limit": "motor torque",
+     "hold_A": 31.9,
+     "heat": -1.0
+    },
+    "bad day | motor pays all": {
+     "least": -1.0,
+     "limit": "motor torque",
+     "hold_A": 55.7,
+     "heat": -1.0
+    },
+    "bad day | load only": {
+     "least": -1.0,
+     "limit": "motor torque",
+     "hold_A": 39.5,
+     "heat": -1.0
+    },
+    "bad day | friction helps half": {
+     "least": -1.0,
+     "limit": "motor torque",
+     "hold_A": 31.7,
+     "heat": -1.0
+    },
+    "backdrive_Nm": 2.35,
+    "efficiency_at_17": 0.841
+   },
+   "planetary then belt": {
+    "expected | motor pays all": {
+     "least": -1.0,
+     "limit": "motor torque",
+     "hold_A": 42.4,
+     "heat": -1.0
+    },
+    "expected | load only": {
+     "least": -1.0,
+     "limit": "motor torque",
+     "hold_A": 35.4,
+     "heat": -1.0
+    },
+    "expected | friction helps half": {
+     "least": -1.0,
+     "limit": "motor torque",
+     "hold_A": 31.9,
+     "heat": -1.0
+    },
+    "bad day | motor pays all": {
+     "least": -1.0,
+     "limit": "motor torque",
+     "hold_A": 55.6,
+     "heat": -1.0
+    },
+    "bad day | load only": {
+     "least": -1.0,
+     "limit": "motor torque",
+     "hold_A": 39.5,
+     "heat": -1.0
+    },
+    "bad day | friction helps half": {
+     "least": -1.0,
+     "limit": "motor torque",
+     "hold_A": 31.7,
+     "heat": -1.0
+    },
+    "backdrive_Nm": 1.6,
+    "efficiency_at_17": 0.841
+   },
+   "reflected_inertia": {
+    "project_rotor": 0.0115,
+    "our_rotor": 0.0192
+   },
+   "landing": {
+    "worst_N": 384,
+    "mean_N": 254,
+    "settled": 20,
+    "under_mark": 16,
+    "of": 20,
+    "gear_Nm": 43.4,
+    "stroke_mm": 56.2
+   },
+   "to_buy": []
+  },
+  "7": {
+   "one-stage planetary": {
+    "expected | motor pays all": {
+     "least": -1.0,
+     "limit": "motor torque",
+     "hold_A": 33.9,
+     "heat": -1.0
+    },
+    "expected | load only": {
+     "least": -1.0,
+     "limit": "motor torque",
+     "hold_A": 30.1,
+     "heat": -1.0
+    },
+    "expected | friction helps half": {
+     "least": -1.0,
+     "limit": "motor torque",
+     "hold_A": 28.3,
+     "heat": -1.0
+    },
+    "bad day | motor pays all": {
+     "least": -1.0,
+     "limit": "motor torque",
+     "hold_A": 42.1,
+     "heat": -1.0
+    },
+    "bad day | load only": {
+     "least": -1.0,
+     "limit": "motor torque",
+     "hold_A": 33.6,
+     "heat": -1.0
+    },
+    "bad day | friction helps half": {
+     "least": -1.0,
+     "limit": "motor torque",
+     "hold_A": 29.5,
+     "heat": -1.0
+    },
+    "backdrive_Nm": 1.56,
+    "efficiency_at_17": 0.893
+   },
+   "two-stage planetary": {
+    "expected | motor pays all": {
+     "least": -1.0,
+     "limit": "motor torque",
+     "hold_A": 35.0,
+     "heat": -1.0
+    },
+    "expected | load only": {
+     "least": -1.0,
+     "limit": "motor torque",
+     "hold_A": 30.1,
+     "heat": -1.0
+    },
+    "expected | friction helps half": {
+     "least": -1.0,
+     "limit": "motor torque",
+     "hold_A": 27.8,
+     "heat": -1.0
+    },
+    "bad day | motor pays all": {
+     "least": -1.0,
+     "limit": "motor torque",
+     "hold_A": 44.5,
+     "heat": -1.0
+    },
+    "bad day | load only": {
+     "least": -1.0,
+     "limit": "motor torque",
+     "hold_A": 33.6,
+     "heat": -1.0
+    },
+    "bad day | friction helps half": {
+     "least": -1.0,
+     "limit": "motor torque",
+     "hold_A": 28.3,
+     "heat": -1.0
+    },
+    "backdrive_Nm": 1.77,
+    "efficiency_at_17": 0.866
+   },
+   "cycloidal": {
+    "expected | motor pays all": {
+     "least": -1.0,
+     "limit": "motor torque",
+     "hold_A": 36.1,
+     "heat": -1.0
+    },
+    "expected | load only": {
+     "least": -1.0,
+     "limit": "motor torque",
+     "hold_A": 30.1,
+     "heat": -1.0
+    },
+    "expected | friction helps half": {
+     "least": -1.0,
+     "limit": "motor torque",
+     "hold_A": 27.2,
+     "heat": -1.0
+    },
+    "bad day | motor pays all": {
+     "least": -1.0,
+     "limit": "motor torque",
+     "hold_A": 47.1,
+     "heat": -1.0
+    },
+    "bad day | load only": {
+     "least": -1.0,
+     "limit": "motor torque",
+     "hold_A": 33.6,
+     "heat": -1.0
+    },
+    "bad day | friction helps half": {
+     "least": -1.0,
+     "limit": "motor torque",
+     "hold_A": 27.1,
+     "heat": -1.0
+    },
+    "backdrive_Nm": 2.52,
+    "efficiency_at_17": 0.841
+   },
+   "planetary then belt": {
+    "expected | motor pays all": {
+     "least": -1.0,
+     "limit": "motor torque",
+     "hold_A": 36.1,
+     "heat": -1.0
+    },
+    "expected | load only": {
+     "least": -1.0,
+     "limit": "motor torque",
+     "hold_A": 30.1,
+     "heat": -1.0
+    },
+    "expected | friction helps half": {
+     "least": -1.0,
+     "limit": "motor torque",
+     "hold_A": 27.2,
+     "heat": -1.0
+    },
+    "bad day | motor pays all": {
+     "least": -1.0,
+     "limit": "motor torque",
+     "hold_A": 47.1,
+     "heat": -1.0
+    },
+    "bad day | load only": {
+     "least": -1.0,
+     "limit": "motor torque",
+     "hold_A": 33.6,
+     "heat": -1.0
+    },
+    "bad day | friction helps half": {
+     "least": -1.0,
+     "limit": "motor torque",
+     "hold_A": 27.1,
+     "heat": -1.0
+    },
+    "backdrive_Nm": 1.77,
+    "efficiency_at_17": 0.841
+   },
+   "reflected_inertia": {
+    "project_rotor": 0.0157,
+    "our_rotor": 0.0261
+   },
+   "landing": {
+    "worst_N": 424,
+    "mean_N": 268,
+    "settled": 20,
+    "under_mark": 16,
+    "of": 20,
+    "gear_Nm": 48.0,
+    "stroke_mm": 46.3
+   },
+   "to_buy": [
+    "Neugart PLE080, one stage"
+   ]
+  },
+  "8": {
+   "one-stage planetary": {
+    "expected | motor pays all": {
+     "least": -0.189,
+     "limit": "motor heat, standing",
+     "hold_A": 29.5,
+     "heat": -0.189
+    },
+    "expected | load only": {
+     "least": -0.089,
+     "limit": "motor heat, standing",
+     "hold_A": 26.3,
+     "heat": -0.089
+    },
+    "expected | friction helps half": {
+     "least": -0.03,
+     "limit": "motor heat, standing",
+     "hold_A": 24.7,
+     "heat": -0.03
+    },
+    "bad day | motor pays all": {
+     "least": -1.0,
+     "limit": "motor torque",
+     "hold_A": 36.6,
+     "heat": -1.0
+    },
+    "bad day | load only": {
+     "least": -1.0,
+     "limit": "motor torque",
+     "hold_A": 29.3,
+     "heat": -1.0
+    },
+    "bad day | friction helps half": {
+     "least": -1.0,
+     "limit": "motor torque",
+     "hold_A": 25.7,
+     "heat": -1.0
+    },
+    "backdrive_Nm": 1.73,
+    "efficiency_at_17": 0.893
+   },
+   "two-stage planetary": {
+    "expected | motor pays all": {
+     "least": -0.213,
+     "limit": "motor heat, standing",
+     "hold_A": 30.5,
+     "heat": -0.213
+    },
+    "expected | load only": {
+     "least": -0.089,
+     "limit": "motor heat, standing",
+     "hold_A": 26.3,
+     "heat": -0.089
+    },
+    "expected | friction helps half": {
+     "least": -0.011,
+     "limit": "motor heat, standing",
+     "hold_A": 24.2,
+     "heat": -0.011
+    },
+    "bad day | motor pays all": {
+     "least": -1.0,
+     "limit": "motor torque",
+     "hold_A": 38.7,
+     "heat": -1.0
+    },
+    "bad day | load only": {
+     "least": -1.0,
+     "limit": "motor torque",
+     "hold_A": 29.3,
+     "heat": -1.0
+    },
+    "bad day | friction helps half": {
+     "least": -1.0,
+     "limit": "motor torque",
+     "hold_A": 24.7,
+     "heat": -1.0
+    },
+    "backdrive_Nm": 1.93,
+    "efficiency_at_17": 0.866
+   },
+   "cycloidal": {
+    "expected | motor pays all": {
+     "least": -0.238,
+     "limit": "motor heat, standing",
+     "hold_A": 31.4,
+     "heat": -0.238
+    },
+    "expected | load only": {
+     "least": -0.089,
+     "limit": "motor heat, standing",
+     "hold_A": 26.3,
+     "heat": -0.089
+    },
+    "expected | friction helps half": {
+     "least": 0.008,
+     "limit": "motor heat, standing",
+     "hold_A": 23.8,
+     "heat": 0.008
+    },
+    "bad day | motor pays all": {
+     "least": -1.0,
+     "limit": "motor torque",
+     "hold_A": 40.9,
+     "heat": -1.0
+    },
+    "bad day | load only": {
+     "least": -1.0,
+     "limit": "motor torque",
+     "hold_A": 29.3,
+     "heat": -1.0
+    },
+    "bad day | friction helps half": {
+     "least": -1.0,
+     "limit": "motor torque",
+     "hold_A": 23.6,
+     "heat": -1.0
+    },
+    "backdrive_Nm": 2.68,
+    "efficiency_at_17": 0.841
+   },
+   "planetary then belt": {
+    "expected | motor pays all": {
+     "least": -0.237,
+     "limit": "motor heat, standing",
+     "hold_A": 31.4,
+     "heat": -0.237
+    },
+    "expected | load only": {
+     "least": -0.089,
+     "limit": "motor heat, standing",
+     "hold_A": 26.3,
+     "heat": -0.089
+    },
+    "expected | friction helps half": {
+     "least": 0.008,
+     "limit": "motor heat, standing",
+     "hold_A": 23.8,
+     "heat": 0.008
+    },
+    "bad day | motor pays all": {
+     "least": -1.0,
+     "limit": "motor torque",
+     "hold_A": 40.9,
+     "heat": -1.0
+    },
+    "bad day | load only": {
+     "least": -1.0,
+     "limit": "motor torque",
+     "hold_A": 29.3,
+     "heat": -1.0
+    },
+    "bad day | friction helps half": {
+     "least": -1.0,
+     "limit": "motor torque",
+     "hold_A": 23.6,
+     "heat": -1.0
+    },
+    "backdrive_Nm": 1.93,
+    "efficiency_at_17": 0.841
+   },
+   "reflected_inertia": {
+    "project_rotor": 0.0205,
+    "our_rotor": 0.0341
+   },
+   "landing": {
+    "worst_N": 466,
+    "mean_N": 286,
+    "settled": 20,
+    "under_mark": 16,
+    "of": 20,
+    "gear_Nm": 53.6,
+    "stroke_mm": 39.1
+   },
+   "to_buy": [
+    "REV MAXPlanetary, 2:1 + 4:1",
+    "Neugart PLE080, one stage"
+   ]
+  },
+  "9": {
+   "one-stage planetary": {
+    "expected | motor pays all": {
+     "least": -0.085,
+     "limit": "motor heat, standing",
+     "hold_A": 26.2,
+     "heat": -0.085
+    },
+    "expected | load only": {
+     "least": 0.027,
+     "limit": "motor heat, standing",
+     "hold_A": 23.3,
+     "heat": 0.027
+    },
+    "expected | friction helps half": {
+     "least": 0.094,
+     "limit": "motor heat, standing",
+     "hold_A": 21.9,
+     "heat": 0.094
+    },
+    "bad day | motor pays all": {
+     "least": -1.0,
+     "limit": "motor torque",
+     "hold_A": 32.4,
+     "heat": -1.0
+    },
+    "bad day | load only": {
+     "least": -1.0,
+     "limit": "motor torque",
+     "hold_A": 26.0,
+     "heat": -1.0
+    },
+    "bad day | friction helps half": {
+     "least": -1.0,
+     "limit": "motor torque",
+     "hold_A": 22.8,
+     "heat": -1.0
+    },
+    "backdrive_Nm": 1.89,
+    "efficiency_at_17": 0.893
+   },
+   "two-stage planetary": {
+    "expected | motor pays all": {
+     "least": -0.112,
+     "limit": "motor heat, standing",
+     "hold_A": 27.0,
+     "heat": -0.112
+    },
+    "expected | load only": {
+     "least": 0.027,
+     "limit": "motor heat, standing",
+     "hold_A": 23.3,
+     "heat": 0.027
+    },
+    "expected | friction helps half": {
+     "least": 0.114,
+     "limit": "motor heat, standing",
+     "hold_A": 21.5,
+     "heat": 0.114
+    },
+    "bad day | motor pays all": {
+     "least": -1.0,
+     "limit": "motor torque",
+     "hold_A": 34.2,
+     "heat": -1.0
+    },
+    "bad day | load only": {
+     "least": -1.0,
+     "limit": "motor torque",
+     "hold_A": 26.0,
+     "heat": -1.0
+    },
+    "bad day | friction helps half": {
+     "least": -1.0,
+     "limit": "motor torque",
+     "hold_A": 21.9,
+     "heat": -1.0
+    },
+    "backdrive_Nm": 2.1,
+    "efficiency_at_17": 0.866
+   },
+   "cycloidal": {
+    "expected | motor pays all": {
+     "least": -0.14,
+     "limit": "motor heat, standing",
+     "hold_A": 27.8,
+     "heat": -0.14
+    },
+    "expected | load only": {
+     "least": 0.027,
+     "limit": "motor heat, standing",
+     "hold_A": 23.3,
+     "heat": 0.027
+    },
+    "expected | friction helps half": {
+     "least": 0.136,
+     "limit": "motor heat, standing",
+     "hold_A": 21.1,
+     "heat": 0.136
+    },
+    "bad day | motor pays all": {
+     "least": -1.0,
+     "limit": "motor torque",
+     "hold_A": 36.2,
+     "heat": -1.0
+    },
+    "bad day | load only": {
+     "least": -1.0,
+     "limit": "motor torque",
+     "hold_A": 26.0,
+     "heat": -1.0
+    },
+    "bad day | friction helps half": {
+     "least": -1.0,
+     "limit": "motor torque",
+     "hold_A": 21.0,
+     "heat": -1.0
+    },
+    "backdrive_Nm": 2.85,
+    "efficiency_at_17": 0.841
+   },
+   "planetary then belt": {
+    "expected | motor pays all": {
+     "least": -0.139,
+     "limit": "motor heat, standing",
+     "hold_A": 27.8,
+     "heat": -0.139
+    },
+    "expected | load only": {
+     "least": 0.027,
+     "limit": "motor heat, standing",
+     "hold_A": 23.3,
+     "heat": 0.027
+    },
+    "expected | friction helps half": {
+     "least": 0.136,
+     "limit": "motor heat, standing",
+     "hold_A": 21.1,
+     "heat": 0.136
+    },
+    "bad day | motor pays all": {
+     "least": -1.0,
+     "limit": "motor torque",
+     "hold_A": 36.1,
+     "heat": -1.0
+    },
+    "bad day | load only": {
+     "least": -1.0,
+     "limit": "motor torque",
+     "hold_A": 26.0,
+     "heat": -1.0
+    },
+    "bad day | friction helps half": {
+     "least": -1.0,
+     "limit": "motor torque",
+     "hold_A": 21.0,
+     "heat": -1.0
+    },
+    "backdrive_Nm": 2.1,
+    "efficiency_at_17": 0.841
+   },
+   "reflected_inertia": {
+    "project_rotor": 0.0259,
+    "our_rotor": 0.0432
+   },
+   "landing": {
+    "worst_N": 508,
+    "mean_N": 304,
+    "settled": 20,
+    "under_mark": 15,
+    "of": 20,
+    "gear_Nm": 59.3,
+    "stroke_mm": 34.8
+   },
+   "to_buy": [
+    "WCP PlanetaryX, same ratios",
+    "Neugart PLE080, two stages",
+    "Neugart PLE060, two stages"
+   ]
+  },
+  "10": {
+   "one-stage planetary": {
+    "expected | motor pays all": {
+     "least": 0.019,
+     "limit": "motor heat, standing",
+     "hold_A": 23.5,
+     "heat": 0.019
+    },
+    "expected | load only": {
+     "least": 0.143,
+     "limit": "motor heat, standing",
+     "hold_A": 21.0,
+     "heat": 0.143
+    },
+    "expected | friction helps half": {
+     "least": 0.217,
+     "limit": "motor heat, standing",
+     "hold_A": 19.7,
+     "heat": 0.217
+    },
+    "bad day | motor pays all": {
+     "least": -0.277,
+     "limit": "motor heat, standing",
+     "hold_A": 29.0,
+     "heat": -0.277
+    },
+    "bad day | load only": {
+     "least": -0.099,
+     "limit": "motor heat, standing",
+     "hold_A": 23.3,
+     "heat": -0.099
+    },
+    "bad day | friction helps half": {
+     "least": 0.026,
+     "limit": "motor heat, standing",
+     "hold_A": 20.5,
+     "heat": 0.026
+    },
+    "backdrive_Nm": 2.06,
+    "efficiency_at_17": 0.893
+   },
+   "two-stage planetary": {
+    "expected | motor pays all": {
+     "least": -0.012,
+     "limit": "motor heat, standing",
+     "hold_A": 24.2,
+     "heat": -0.012
+    },
+    "expected | load only": {
+     "least": 0.143,
+     "limit": "motor heat, standing",
+     "hold_A": 21.0,
+     "heat": 0.143
+    },
+    "expected | friction helps half": {
+     "least": 0.24,
+     "limit": "motor heat, standing",
+     "hold_A": 19.3,
+     "heat": 0.24
+    },
+    "bad day | motor pays all": {
+     "least": -0.315,
+     "limit": "motor heat, standing",
+     "hold_A": 30.7,
+     "heat": -0.315
+    },
+    "bad day | load only": {
+     "least": -0.099,
+     "limit": "motor heat, standing",
+     "hold_A": 23.3,
+     "heat": -0.099
+    },
+    "bad day | friction helps half": {
+     "least": 0.04,
+     "limit": "motor torque",
+     "hold_A": 19.7,
+     "heat": 0.067
+    },
+    "backdrive_Nm": 2.26,
+    "efficiency_at_17": 0.866
+   },
+   "cycloidal": {
+    "expected | motor pays all": {
+     "least": -0.042,
+     "limit": "motor heat, standing",
+     "hold_A": 25.0,
+     "heat": -0.042
+    },
+    "expected | load only": {
+     "least": 0.143,
+     "limit": "motor heat, standing",
+     "hold_A": 21.0,
+     "heat": 0.143
+    },
+    "expected | friction helps half": {
+     "least": 0.249,
+     "limit": "motor torque",
+     "hold_A": 18.9,
+     "heat": 0.264
+    },
+    "bad day | motor pays all": {
+     "least": -0.352,
+     "limit": "motor heat, standing",
+     "hold_A": 32.4,
+     "heat": -0.352
+    },
+    "bad day | load only": {
+     "least": -0.099,
+     "limit": "motor heat, standing",
+     "hold_A": 23.3,
+     "heat": -0.099
+    },
+    "bad day | friction helps half": {
+     "least": 0.014,
+     "limit": "motor torque",
+     "hold_A": 18.8,
+     "heat": 0.115
+    },
+    "backdrive_Nm": 3.01,
+    "efficiency_at_17": 0.841
+   },
+   "planetary then belt": {
+    "expected | motor pays all": {
+     "least": -0.042,
+     "limit": "motor heat, standing",
+     "hold_A": 25.0,
+     "heat": -0.042
+    },
+    "expected | load only": {
+     "least": 0.143,
+     "limit": "motor heat, standing",
+     "hold_A": 21.0,
+     "heat": 0.143
+    },
+    "expected | friction helps half": {
+     "least": 0.237,
+     "limit": "motor torque",
+     "hold_A": 18.9,
+     "heat": 0.264
+    },
+    "bad day | motor pays all": {
+     "least": -1.0,
+     "limit": "motor torque",
+     "hold_A": 32.4,
+     "heat": -1.0
+    },
+    "bad day | load only": {
+     "least": -1.0,
+     "limit": "motor torque",
+     "hold_A": 23.3,
+     "heat": -1.0
+    },
+    "bad day | friction helps half": {
+     "least": -1.0,
+     "limit": "motor torque",
+     "hold_A": 18.9,
+     "heat": -1.0
+    },
+    "backdrive_Nm": 2.26,
+    "efficiency_at_17": 0.841
+   },
+   "reflected_inertia": {
+    "project_rotor": 0.032,
+    "our_rotor": 0.0533
+   },
+   "landing": {
+    "worst_N": 549,
+    "mean_N": 319,
+    "settled": 20,
+    "under_mark": 13,
+    "of": 20,
+    "gear_Nm": 65.2,
+    "stroke_mm": 32.2
+   },
+   "to_buy": [
+    "REV MAXPlanetary, 2:1 + 5:1",
+    "Neugart PLE080, one stage",
+    "StepperOnline TG90-G10",
+    "C-QDD, cycloidal"
+   ]
+  },
+  "11": {
+   "one-stage planetary": {
+    "expected | motor pays all": {
+     "least": 0.122,
+     "limit": "motor heat, standing",
+     "hold_A": 21.3,
+     "heat": 0.122
+    },
+    "expected | load only": {
+     "least": 0.259,
+     "limit": "motor heat, standing",
+     "hold_A": 19.0,
+     "heat": 0.259
+    },
+    "expected | friction helps half": {
+     "least": 0.34,
+     "limit": "motor heat, standing",
+     "hold_A": 17.9,
+     "heat": 0.34
+    },
+    "bad day | motor pays all": {
+     "least": -0.203,
+     "limit": "motor heat, standing",
+     "hold_A": 26.3,
+     "heat": -0.203
+    },
+    "bad day | load only": {
+     "least": -0.008,
+     "limit": "motor heat, standing",
+     "hold_A": 21.2,
+     "heat": -0.008
+    },
+    "bad day | friction helps half": {
+     "least": 0.129,
+     "limit": "motor heat, standing",
+     "hold_A": 18.6,
+     "heat": 0.129
+    },
+    "backdrive_Nm": 2.23,
+    "efficiency_at_17": 0.893
+   },
+   "two-stage planetary": {
+    "expected | motor pays all": {
+     "least": 0.089,
+     "limit": "motor heat, standing",
+     "hold_A": 22.0,
+     "heat": 0.089
+    },
+    "expected | load only": {
+     "least": 0.259,
+     "limit": "motor heat, standing",
+     "hold_A": 19.0,
+     "heat": 0.259
+    },
+    "expected | friction helps half": {
+     "least": 0.359,
+     "limit": "motor torque",
+     "hold_A": 17.5,
+     "heat": 0.365
+    },
+    "bad day | motor pays all": {
+     "least": -0.245,
+     "limit": "motor heat, standing",
+     "hold_A": 27.8,
+     "heat": -0.245
+    },
+    "bad day | load only": {
+     "least": -0.008,
+     "limit": "motor heat, standing",
+     "hold_A": 21.2,
+     "heat": -0.008
+    },
+    "bad day | friction helps half": {
+     "least": 0.114,
+     "limit": "motor torque",
+     "hold_A": 17.9,
+     "heat": 0.175
+    },
+    "backdrive_Nm": 2.43,
+    "efficiency_at_17": 0.866
+   },
+   "cycloidal": {
+    "expected | motor pays all": {
+     "least": 0.056,
+     "limit": "motor heat, standing",
+     "hold_A": 22.7,
+     "heat": 0.056
+    },
+    "expected | load only": {
+     "least": 0.259,
+     "limit": "motor heat, standing",
+     "hold_A": 19.0,
+     "heat": 0.259
+    },
+    "expected | friction helps half": {
+     "least": 0.333,
+     "limit": "motor torque",
+     "hold_A": 17.2,
+     "heat": 0.392
+    },
+    "bad day | motor pays all": {
+     "least": -0.285,
+     "limit": "motor heat, standing",
+     "hold_A": 29.4,
+     "heat": -0.285
+    },
+    "bad day | load only": {
+     "least": -0.008,
+     "limit": "motor heat, standing",
+     "hold_A": 21.2,
+     "heat": -0.008
+    },
+    "bad day | friction helps half": {
+     "least": 0.085,
+     "limit": "motor torque",
+     "hold_A": 17.1,
+     "heat": 0.228
+    },
+    "backdrive_Nm": 3.18,
+    "efficiency_at_17": 0.841
+   },
+   "planetary then belt": {
+    "expected | motor pays all": {
+     "least": 0.056,
+     "limit": "motor heat, standing",
+     "hold_A": 22.7,
+     "heat": 0.056
+    },
+    "expected | load only": {
+     "least": 0.259,
+     "limit": "motor heat, standing",
+     "hold_A": 19.0,
+     "heat": 0.259
+    },
+    "expected | friction helps half": {
+     "least": 0.322,
+     "limit": "motor torque",
+     "hold_A": 17.2,
+     "heat": 0.392
+    },
+    "bad day | motor pays all": {
+     "least": -0.285,
+     "limit": "motor heat, standing",
+     "hold_A": 29.4,
+     "heat": -0.285
+    },
+    "bad day | load only": {
+     "least": -0.008,
+     "limit": "motor heat, standing",
+     "hold_A": 21.2,
+     "heat": -0.008
+    },
+    "bad day | friction helps half": {
+     "least": 0.063,
+     "limit": "motor torque",
+     "hold_A": 17.1,
+     "heat": 0.227
+    },
+    "backdrive_Nm": 2.43,
+    "efficiency_at_17": 0.841
+   },
+   "reflected_inertia": {
+    "project_rotor": 0.0387,
+    "our_rotor": 0.0645
+   },
+   "landing": {
+    "worst_N": 589,
+    "mean_N": 337,
+    "settled": 20,
+    "under_mark": 10,
+    "of": 20,
+    "gear_Nm": 71.1,
+    "stroke_mm": 30.6
+   },
+   "to_buy": []
+  },
+  "12": {
+   "one-stage planetary": {
+    "expected | motor pays all": {
+     "least": 0.226,
+     "limit": "motor heat, standing",
+     "hold_A": 19.5,
+     "heat": 0.226
+    },
+    "expected | load only": {
+     "least": 0.289,
+     "limit": "battery voltage for speed",
+     "hold_A": 17.4,
+     "heat": 0.374
+    },
+    "expected | friction helps half": {
+     "least": 0.289,
+     "limit": "battery voltage for speed",
+     "hold_A": 16.4,
+     "heat": 0.463
+    },
+    "bad day | motor pays all": {
+     "least": -0.129,
+     "limit": "motor heat, standing",
+     "hold_A": 24.1,
+     "heat": -0.129
+    },
+    "bad day | load only": {
+     "least": 0.084,
+     "limit": "motor heat, standing",
+     "hold_A": 19.4,
+     "heat": 0.084
+    },
+    "bad day | friction helps half": {
+     "least": 0.173,
+     "limit": "battery voltage for speed",
+     "hold_A": 17.0,
+     "heat": 0.233
+    },
+    "backdrive_Nm": 2.39,
+    "efficiency_at_17": 0.893
+   },
+   "two-stage planetary": {
+    "expected | motor pays all": {
+     "least": 0.189,
+     "limit": "motor heat, standing",
+     "hold_A": 20.1,
+     "heat": 0.189
+    },
+    "expected | load only": {
+     "least": 0.283,
+     "limit": "battery voltage for speed",
+     "hold_A": 17.4,
+     "heat": 0.374
+    },
+    "expected | friction helps half": {
+     "least": 0.283,
+     "limit": "battery voltage for speed",
+     "hold_A": 16.1,
+     "heat": 0.49
+    },
+    "bad day | motor pays all": {
+     "least": -0.175,
+     "limit": "motor heat, standing",
+     "hold_A": 25.5,
+     "heat": -0.175
+    },
+    "bad day | load only": {
+     "least": 0.084,
+     "limit": "motor heat, standing",
+     "hold_A": 19.4,
+     "heat": 0.084
+    },
+    "bad day | friction helps half": {
+     "least": 0.16,
+     "limit": "battery voltage for speed",
+     "hold_A": 16.4,
+     "heat": 0.283
+    },
+    "backdrive_Nm": 2.59,
+    "efficiency_at_17": 0.866
+   },
+   "cycloidal": {
+    "expected | motor pays all": {
+     "least": 0.153,
+     "limit": "motor heat, standing",
+     "hold_A": 20.8,
+     "heat": 0.153
+    },
+    "expected | load only": {
+     "least": 0.278,
+     "limit": "battery voltage for speed",
+     "hold_A": 17.4,
+     "heat": 0.374
+    },
+    "expected | friction helps half": {
+     "least": 0.278,
+     "limit": "battery voltage for speed",
+     "hold_A": 15.8,
+     "heat": 0.52
+    },
+    "bad day | motor pays all": {
+     "least": -0.218,
+     "limit": "motor heat, standing",
+     "hold_A": 26.9,
+     "heat": -0.218
+    },
+    "bad day | load only": {
+     "least": 0.084,
+     "limit": "motor heat, standing",
+     "hold_A": 19.4,
+     "heat": 0.084
+    },
+    "bad day | friction helps half": {
+     "least": 0.15,
+     "limit": "battery voltage for speed",
+     "hold_A": 15.7,
+     "heat": 0.34
+    },
+    "backdrive_Nm": 3.34,
+    "efficiency_at_17": 0.841
+   },
+   "planetary then belt": {
+    "expected | motor pays all": {
+     "least": 0.153,
+     "limit": "motor heat, standing",
+     "hold_A": 20.8,
+     "heat": 0.153
+    },
+    "expected | load only": {
+     "least": 0.276,
+     "limit": "battery voltage for speed",
+     "hold_A": 17.4,
+     "heat": 0.374
+    },
+    "expected | friction helps half": {
+     "least": 0.276,
+     "limit": "battery voltage for speed",
+     "hold_A": 15.8,
+     "heat": 0.519
+    },
+    "bad day | motor pays all": {
+     "least": -0.218,
+     "limit": "motor heat, standing",
+     "hold_A": 26.9,
+     "heat": -0.218
+    },
+    "bad day | load only": {
+     "least": 0.084,
+     "limit": "motor heat, standing",
+     "hold_A": 19.4,
+     "heat": 0.084
+    },
+    "bad day | friction helps half": {
+     "least": 0.128,
+     "limit": "motor torque",
+     "hold_A": 15.7,
+     "heat": 0.34
+    },
+    "backdrive_Nm": 2.59,
+    "efficiency_at_17": 0.841
+   },
+   "reflected_inertia": {
+    "project_rotor": 0.0461,
+    "our_rotor": 0.0768
+   },
+   "landing": {
+    "worst_N": 627,
+    "mean_N": 357,
+    "settled": 20,
+    "under_mark": 9,
+    "of": 20,
+    "gear_Nm": 76.8,
+    "stroke_mm": 30.1
+   },
+   "to_buy": [
+    "REV MAXPlanetary, 3:1 + 4:1 cartridges",
+    "WCP PlanetaryX, same ratios",
+    "Neugart PLE080, two stages",
+    "Neugart PLE060, two stages"
+   ]
+  },
+  "13": {
+   "one-stage planetary": {
+    "possible": false,
+    "expected | motor pays all": {
+     "least": 0.217,
+     "limit": "battery voltage for speed",
+     "hold_A": 18.0,
+     "heat": 0.329
+    },
+    "expected | load only": {
+     "least": 0.217,
+     "limit": "battery voltage for speed",
+     "hold_A": 16.1,
+     "heat": 0.49
+    },
+    "expected | friction helps half": {
+     "least": 0.217,
+     "limit": "battery voltage for speed",
+     "hold_A": 15.1,
+     "heat": 0.586
+    },
+    "bad day | motor pays all": {
+     "least": -0.055,
+     "limit": "motor heat, standing",
+     "hold_A": 22.2,
+     "heat": -0.055
+    },
+    "bad day | load only": {
+     "least": 0.119,
+     "limit": "battery voltage for speed",
+     "hold_A": 17.9,
+     "heat": 0.175
+    },
+    "bad day | friction helps half": {
+     "least": 0.119,
+     "limit": "battery voltage for speed",
+     "hold_A": 15.7,
+     "heat": 0.337
+    },
+    "backdrive_Nm": 2.56,
+    "efficiency_at_17": 0.893
+   },
+   "two-stage planetary": {
+    "expected | motor pays all": {
+     "least": 0.212,
+     "limit": "battery voltage for speed",
+     "hold_A": 18.6,
+     "heat": 0.289
+    },
+    "expected | load only": {
+     "least": 0.212,
+     "limit": "battery voltage for speed",
+     "hold_A": 16.1,
+     "heat": 0.49
+    },
+    "expected | friction helps half": {
+     "least": 0.212,
+     "limit": "battery voltage for speed",
+     "hold_A": 14.8,
+     "heat": 0.615
+    },
+    "bad day | motor pays all": {
+     "least": -0.105,
+     "limit": "motor heat, standing",
+     "hold_A": 23.5,
+     "heat": -0.105
+    },
+    "bad day | load only": {
+     "least": 0.108,
+     "limit": "battery voltage for speed",
+     "hold_A": 17.9,
+     "heat": 0.175
+    },
+    "bad day | friction helps half": {
+     "least": 0.108,
+     "limit": "battery voltage for speed",
+     "hold_A": 15.1,
+     "heat": 0.391
+    },
+    "backdrive_Nm": 2.76,
+    "efficiency_at_17": 0.866
+   },
+   "cycloidal": {
+    "expected | motor pays all": {
+     "least": 0.207,
+     "limit": "battery voltage for speed",
+     "hold_A": 19.2,
+     "heat": 0.25
+    },
+    "expected | load only": {
+     "least": 0.207,
+     "limit": "battery voltage for speed",
+     "hold_A": 16.1,
+     "heat": 0.49
+    },
+    "expected | friction helps half": {
+     "least": 0.207,
+     "limit": "battery voltage for speed",
+     "hold_A": 14.5,
+     "heat": 0.647
+    },
+    "bad day | motor pays all": {
+     "least": -0.152,
+     "limit": "motor heat, standing",
+     "hold_A": 24.8,
+     "heat": -0.152
+    },
+    "bad day | load only": {
+     "least": 0.099,
+     "limit": "battery voltage for speed",
+     "hold_A": 17.9,
+     "heat": 0.175
+    },
+    "bad day | friction helps half": {
+     "least": 0.099,
+     "limit": "battery voltage for speed",
+     "hold_A": 14.5,
+     "heat": 0.453
+    },
+    "backdrive_Nm": 3.51,
+    "efficiency_at_17": 0.841
+   },
+   "planetary then belt": {
+    "expected | motor pays all": {
+     "least": 0.206,
+     "limit": "battery voltage for speed",
+     "hold_A": 19.2,
+     "heat": 0.251
+    },
+    "expected | load only": {
+     "least": 0.206,
+     "limit": "battery voltage for speed",
+     "hold_A": 16.1,
+     "heat": 0.49
+    },
+    "expected | friction helps half": {
+     "least": 0.206,
+     "limit": "battery voltage for speed",
+     "hold_A": 14.5,
+     "heat": 0.647
+    },
+    "bad day | motor pays all": {
+     "least": -0.152,
+     "limit": "motor heat, standing",
+     "hold_A": 24.8,
+     "heat": -0.152
+    },
+    "bad day | load only": {
+     "least": 0.093,
+     "limit": "battery voltage for speed",
+     "hold_A": 17.9,
+     "heat": 0.175
+    },
+    "bad day | friction helps half": {
+     "least": 0.093,
+     "limit": "battery voltage for speed",
+     "hold_A": 14.5,
+     "heat": 0.452
+    },
+    "backdrive_Nm": 2.76,
+    "efficiency_at_17": 0.841
+   },
+   "reflected_inertia": {
+    "project_rotor": 0.0541,
+    "our_rotor": 0.0901
+   },
+   "landing": {
+    "worst_N": 664,
+    "mean_N": 376,
+    "settled": 20,
+    "under_mark": 7,
+    "of": 20,
+    "gear_Nm": 82.1,
+    "stroke_mm": 30.0
+   },
+   "to_buy": []
+  },
+  "14": {
+   "one-stage planetary": {
+    "possible": false,
+    "expected | motor pays all": {
+     "least": 0.15,
+     "limit": "battery voltage for speed",
+     "hold_A": 16.7,
+     "heat": 0.432
+    },
+    "expected | load only": {
+     "least": 0.15,
+     "limit": "battery voltage for speed",
+     "hold_A": 14.9,
+     "heat": 0.605
+    },
+    "expected | friction helps half": {
+     "least": 0.15,
+     "limit": "battery voltage for speed",
+     "hold_A": 14.0,
+     "heat": 0.709
+    },
+    "bad day | motor pays all": {
+     "least": 0.019,
+     "limit": "motor heat, standing",
+     "hold_A": 20.6,
+     "heat": 0.019
+    },
+    "bad day | load only": {
+     "least": 0.067,
+     "limit": "battery voltage for speed",
+     "hold_A": 16.6,
+     "heat": 0.266
+    },
+    "bad day | friction helps half": {
+     "least": 0.067,
+     "limit": "battery voltage for speed",
+     "hold_A": 14.6,
+     "heat": 0.44
+    },
+    "backdrive_Nm": 2.72,
+    "efficiency_at_17": 0.893
+   },
+   "two-stage planetary": {
+    "expected | motor pays all": {
+     "least": 0.147,
+     "limit": "battery voltage for speed",
+     "hold_A": 17.2,
+     "heat": 0.39
+    },
+    "expected | load only": {
+     "least": 0.147,
+     "limit": "battery voltage for speed",
+     "hold_A": 14.9,
+     "heat": 0.605
+    },
+    "expected | friction helps half": {
+     "least": 0.147,
+     "limit": "battery voltage for speed",
+     "hold_A": 13.8,
+     "heat": 0.74
+    },
+    "bad day | motor pays all": {
+     "least": -0.035,
+     "limit": "motor heat, standing",
+     "hold_A": 21.8,
+     "heat": -0.035
+    },
+    "bad day | load only": {
+     "least": 0.057,
+     "limit": "battery voltage for speed",
+     "hold_A": 16.6,
+     "heat": 0.266
+    },
+    "bad day | friction helps half": {
+     "least": 0.057,
+     "limit": "battery voltage for speed",
+     "hold_A": 14.0,
+     "heat": 0.499
+    },
+    "backdrive_Nm": 2.92,
+    "efficiency_at_17": 0.866
+   },
+   "cycloidal": {
+    "expected | motor pays all": {
+     "least": 0.142,
+     "limit": "battery voltage for speed",
+     "hold_A": 17.8,
+     "heat": 0.348
+    },
+    "expected | load only": {
+     "least": 0.142,
+     "limit": "battery voltage for speed",
+     "hold_A": 14.9,
+     "heat": 0.605
+    },
+    "expected | friction helps half": {
+     "least": 0.142,
+     "limit": "battery voltage for speed",
+     "hold_A": 13.5,
+     "heat": 0.775
+    },
+    "bad day | motor pays all": {
+     "least": -0.085,
+     "limit": "motor heat, standing",
+     "hold_A": 23.0,
+     "heat": -0.085
+    },
+    "bad day | load only": {
+     "least": 0.05,
+     "limit": "battery voltage for speed",
+     "hold_A": 16.6,
+     "heat": 0.266
+    },
+    "bad day | friction helps half": {
+     "least": 0.05,
+     "limit": "battery voltage for speed",
+     "hold_A": 13.4,
+     "heat": 0.565
+    },
+    "backdrive_Nm": 3.68,
+    "efficiency_at_17": 0.841
+   },
+   "planetary then belt": {
+    "expected | motor pays all": {
+     "least": 0.141,
+     "limit": "battery voltage for speed",
+     "hold_A": 17.8,
+     "heat": 0.348
+    },
+    "expected | load only": {
+     "least": 0.141,
+     "limit": "battery voltage for speed",
+     "hold_A": 14.9,
+     "heat": 0.605
+    },
+    "expected | friction helps half": {
+     "least": 0.141,
+     "limit": "battery voltage for speed",
+     "hold_A": 13.5,
+     "heat": 0.774
+    },
+    "bad day | motor pays all": {
+     "least": -0.085,
+     "limit": "motor heat, standing",
+     "hold_A": 23.0,
+     "heat": -0.085
+    },
+    "bad day | load only": {
+     "least": 0.045,
+     "limit": "battery voltage for speed",
+     "hold_A": 16.6,
+     "heat": 0.266
+    },
+    "bad day | friction helps half": {
+     "least": 0.045,
+     "limit": "battery voltage for speed",
+     "hold_A": 13.4,
+     "heat": 0.564
+    },
+    "backdrive_Nm": 2.92,
+    "efficiency_at_17": 0.841
+   },
+   "reflected_inertia": {
+    "project_rotor": 0.0627,
+    "our_rotor": 0.1045
+   },
+   "landing": {
+    "worst_N": 698,
+    "mean_N": 395,
+    "settled": 20,
+    "under_mark": 7,
+    "of": 20,
+    "gear_Nm": 87.3,
+    "stroke_mm": 29.8
+   },
+   "to_buy": []
+  },
+  "15": {
+   "one-stage planetary": {
+    "possible": false,
+    "expected | motor pays all": {
+     "least": 0.09,
+     "limit": "battery voltage for speed",
+     "hold_A": 15.6,
+     "heat": 0.535
+    },
+    "expected | load only": {
+     "least": 0.09,
+     "limit": "battery voltage for speed",
+     "hold_A": 13.9,
+     "heat": 0.721
+    },
+    "expected | friction helps half": {
+     "least": 0.09,
+     "limit": "battery voltage for speed",
+     "hold_A": 13.1,
+     "heat": 0.831
+    },
+    "bad day | motor pays all": {
+     "least": 0.017,
+     "limit": "battery voltage for speed",
+     "hold_A": 19.2,
+     "heat": 0.093
+    },
+    "bad day | load only": {
+     "least": 0.017,
+     "limit": "battery voltage for speed",
+     "hold_A": 15.5,
+     "heat": 0.357
+    },
+    "bad day | friction helps half": {
+     "least": 0.017,
+     "limit": "battery voltage for speed",
+     "hold_A": 13.6,
+     "heat": 0.544
+    },
+    "backdrive_Nm": 2.89,
+    "efficiency_at_17": 0.893
+   },
+   "two-stage planetary": {
+    "expected | motor pays all": {
+     "least": 0.087,
+     "limit": "battery voltage for speed",
+     "hold_A": 16.1,
+     "heat": 0.49
+    },
+    "expected | load only": {
+     "least": 0.087,
+     "limit": "battery voltage for speed",
+     "hold_A": 13.9,
+     "heat": 0.721
+    },
+    "expected | friction helps half": {
+     "least": 0.087,
+     "limit": "battery voltage for speed",
+     "hold_A": 12.8,
+     "heat": 0.865
+    },
+    "bad day | motor pays all": {
+     "least": 0.01,
+     "limit": "battery voltage for speed",
+     "hold_A": 20.3,
+     "heat": 0.035
+    },
+    "bad day | load only": {
+     "least": 0.01,
+     "limit": "battery voltage for speed",
+     "hold_A": 15.5,
+     "heat": 0.357
+    },
+    "bad day | friction helps half": {
+     "least": 0.01,
+     "limit": "battery voltage for speed",
+     "hold_A": 13.1,
+     "heat": 0.606
+    },
+    "backdrive_Nm": 3.09,
+    "efficiency_at_17": 0.866
+   },
+   "cycloidal": {
+    "expected | motor pays all": {
+     "least": 0.082,
+     "limit": "battery voltage for speed",
+     "hold_A": 16.6,
+     "heat": 0.445
+    },
+    "expected | load only": {
+     "least": 0.082,
+     "limit": "battery voltage for speed",
+     "hold_A": 13.9,
+     "heat": 0.721
+    },
+    "expected | friction helps half": {
+     "least": 0.082,
+     "limit": "battery voltage for speed",
+     "hold_A": 12.6,
+     "heat": 0.902
+    },
+    "bad day | motor pays all": {
+     "least": -0.019,
+     "limit": "motor heat, standing",
+     "hold_A": 21.4,
+     "heat": -0.019
+    },
+    "bad day | load only": {
+     "least": 0.002,
+     "limit": "battery voltage for speed",
+     "hold_A": 15.5,
+     "heat": 0.357
+    },
+    "bad day | friction helps half": {
+     "least": 0.002,
+     "limit": "battery voltage for speed",
+     "hold_A": 12.5,
+     "heat": 0.677
+    },
+    "backdrive_Nm": 3.84,
+    "efficiency_at_17": 0.841
+   },
+   "planetary then belt": {
+    "expected | motor pays all": {
+     "least": 0.082,
+     "limit": "battery voltage for speed",
+     "hold_A": 16.6,
+     "heat": 0.445
+    },
+    "expected | load only": {
+     "least": 0.082,
+     "limit": "battery voltage for speed",
+     "hold_A": 13.9,
+     "heat": 0.721
+    },
+    "expected | friction helps half": {
+     "least": 0.082,
+     "limit": "battery voltage for speed",
+     "hold_A": 12.6,
+     "heat": 0.902
+    },
+    "bad day | motor pays all": {
+     "least": -0.019,
+     "limit": "motor heat, standing",
+     "hold_A": 21.4,
+     "heat": -0.019
+    },
+    "bad day | load only": {
+     "least": -0.001,
+     "limit": "battery voltage for speed",
+     "hold_A": 15.5,
+     "heat": 0.357
+    },
+    "bad day | friction helps half": {
+     "least": -0.001,
+     "limit": "battery voltage for speed",
+     "hold_A": 12.5,
+     "heat": 0.677
+    },
+    "backdrive_Nm": 3.09,
+    "efficiency_at_17": 0.841
+   },
+   "reflected_inertia": {
+    "project_rotor": 0.072,
+    "our_rotor": 0.12
+   },
+   "landing": {
+    "worst_N": 731,
+    "mean_N": 414,
+    "settled": 20,
+    "under_mark": 7,
+    "of": 20,
+    "gear_Nm": 92.3,
+    "stroke_mm": 29.7
+   },
+   "to_buy": [
+    "REV MAXPlanetary, 3:1 + 5:1",
+    "WCP PlanetaryX, same ratios",
+    "Neugart PLE080, two stages",
+    "Neugart PLE060, two stages"
+   ]
+  },
+  "16": {
+   "one-stage planetary": {
+    "possible": false,
+    "expected | motor pays all": {
+     "least": 0.034,
+     "limit": "battery voltage for speed",
+     "hold_A": 14.6,
+     "heat": 0.638
+    },
+    "expected | load only": {
+     "least": 0.034,
+     "limit": "battery voltage for speed",
+     "hold_A": 13.0,
+     "heat": 0.836
+    },
+    "expected | friction helps half": {
+     "least": 0.034,
+     "limit": "battery voltage for speed",
+     "hold_A": 12.3,
+     "heat": 0.954
+    },
+    "bad day | motor pays all": {
+     "least": -0.029,
+     "limit": "battery voltage for speed",
+     "hold_A": 18.0,
+     "heat": 0.166
+    },
+    "bad day | load only": {
+     "least": -0.029,
+     "limit": "battery voltage for speed",
+     "hold_A": 14.5,
+     "heat": 0.449
+    },
+    "bad day | friction helps half": {
+     "least": -0.029,
+     "limit": "battery voltage for speed",
+     "hold_A": 12.8,
+     "heat": 0.647
+    },
+    "backdrive_Nm": 3.05,
+    "efficiency_at_17": 0.893
+   },
+   "two-stage planetary": {
+    "expected | motor pays all": {
+     "least": 0.032,
+     "limit": "battery voltage for speed",
+     "hold_A": 15.1,
+     "heat": 0.59
+    },
+    "expected | load only": {
+     "least": 0.032,
+     "limit": "battery voltage for speed",
+     "hold_A": 13.0,
+     "heat": 0.836
+    },
+    "expected | friction helps half": {
+     "least": 0.032,
+     "limit": "battery voltage for speed",
+     "hold_A": 12.0,
+     "heat": 0.99
+    },
+    "bad day | motor pays all": {
+     "least": -0.036,
+     "limit": "battery voltage for speed",
+     "hold_A": 19.0,
+     "heat": 0.105
+    },
+    "bad day | load only": {
+     "least": -0.036,
+     "limit": "battery voltage for speed",
+     "hold_A": 14.5,
+     "heat": 0.449
+    },
+    "bad day | friction helps half": {
+     "least": -0.036,
+     "limit": "battery voltage for speed",
+     "hold_A": 12.3,
+     "heat": 0.714
+    },
+    "backdrive_Nm": 3.25,
+    "efficiency_at_17": 0.866
+   },
+   "cycloidal": {
+    "expected | motor pays all": {
+     "least": 0.028,
+     "limit": "battery voltage for speed",
+     "hold_A": 15.5,
+     "heat": 0.542
+    },
+    "expected | load only": {
+     "least": 0.028,
+     "limit": "battery voltage for speed",
+     "hold_A": 13.0,
+     "heat": 0.836
+    },
+    "expected | friction helps half": {
+     "least": 0.028,
+     "limit": "battery voltage for speed",
+     "hold_A": 11.8,
+     "heat": 1.03
+    },
+    "bad day | motor pays all": {
+     "least": -0.042,
+     "limit": "battery voltage for speed",
+     "hold_A": 20.1,
+     "heat": 0.047
+    },
+    "bad day | load only": {
+     "least": -0.042,
+     "limit": "battery voltage for speed",
+     "hold_A": 14.5,
+     "heat": 0.449
+    },
+    "bad day | friction helps half": {
+     "least": -0.042,
+     "limit": "battery voltage for speed",
+     "hold_A": 11.7,
+     "heat": 0.79
+    },
+    "backdrive_Nm": 4.01,
+    "efficiency_at_17": 0.841
+   },
+   "planetary then belt": {
+    "expected | motor pays all": {
+     "least": 0.028,
+     "limit": "battery voltage for speed",
+     "hold_A": 15.5,
+     "heat": 0.542
+    },
+    "expected | load only": {
+     "least": 0.028,
+     "limit": "battery voltage for speed",
+     "hold_A": 13.0,
+     "heat": 0.836
+    },
+    "expected | friction helps half": {
+     "least": 0.028,
+     "limit": "battery voltage for speed",
+     "hold_A": 11.8,
+     "heat": 1.029
+    },
+    "bad day | motor pays all": {
+     "least": -0.045,
+     "limit": "battery voltage for speed",
+     "hold_A": 20.1,
+     "heat": 0.048
+    },
+    "bad day | load only": {
+     "least": -0.045,
+     "limit": "battery voltage for speed",
+     "hold_A": 14.5,
+     "heat": 0.449
+    },
+    "bad day | friction helps half": {
+     "least": -0.045,
+     "limit": "battery voltage for speed",
+     "hold_A": 11.7,
+     "heat": 0.789
+    },
+    "backdrive_Nm": 3.25,
+    "efficiency_at_17": 0.841
+   },
+   "reflected_inertia": {
+    "project_rotor": 0.0819,
+    "our_rotor": 0.1365
+   },
+   "landing": {
+    "worst_N": 762,
+    "mean_N": 432,
+    "settled": 20,
+    "under_mark": 6,
+    "of": 20,
+    "gear_Nm": 97.0,
+    "stroke_mm": 29.5
+   },
+   "to_buy": [
+    "REV MAXPlanetary, 4:1 + 4:1",
+    "WCP PlanetaryX, same ratios",
+    "Neugart PLE080, two stages",
+    "Neugart PLE060, two stages"
+   ]
+  }
+ },
+ "how close must easing get": {
+  "10:1, 8 cells": {
+   "rest": -0.317,
+   "motor_over_load": 0.902,
+   "friction_Nm": 5.33,
+   "sway_motor_over_load": 1.046,
+   "sway_margin": -0.14,
+   "sway_limit": "motor heat, standing"
+  },
+  "11:1, 8 cells": {
+   "rest": -0.025,
+   "motor_over_load": 0.992,
+   "friction_Nm": 5.33,
+   "sway_motor_over_load": 1.046,
+   "sway_margin": -0.052,
+   "sway_limit": "motor heat, standing"
+  },
+  "11.5:1, 8 cells": {
+   "rest": 0.122,
+   "motor_over_load": 1.038,
+   "friction_Nm": 5.33,
+   "sway_motor_over_load": 1.046,
+   "sway_margin": -0.009,
+   "sway_limit": "motor heat, standing"
+  },
+  "12:1, 8 cells": {
+   "rest": 0.268,
+   "motor_over_load": 1.083,
+   "friction_Nm": 5.33,
+   "sway_motor_over_load": 1.046,
+   "sway_margin": 0.031,
+   "sway_limit": "battery voltage for speed"
+  },
+  "12.5:1, 8 cells": {
+   "rest": 0.415,
+   "motor_over_load": 1.128,
+   "friction_Nm": 5.33,
+   "sway_motor_over_load": 1.046,
+   "sway_margin": 0.008,
+   "sway_limit": "battery voltage for speed"
+  },
+  "13:1, 8 cells": null,
+  "14:1, 8 cells": null,
+  "15:1, 8 cells": null,
+  "16:1, 8 cells": null,
+  "10:1, 9 cells": {
+   "rest": -0.317,
+   "motor_over_load": 0.902,
+   "friction_Nm": 5.33,
+   "sway_motor_over_load": 1.046,
+   "sway_margin": -0.14,
+   "sway_limit": "motor heat, standing"
+  },
+  "11:1, 9 cells": {
+   "rest": -0.025,
+   "motor_over_load": 0.992,
+   "friction_Nm": 5.33,
+   "sway_motor_over_load": 1.046,
+   "sway_margin": -0.052,
+   "sway_limit": "motor heat, standing"
+  },
+  "11.5:1, 9 cells": {
+   "rest": 0.122,
+   "motor_over_load": 1.038,
+   "friction_Nm": 5.33,
+   "sway_motor_over_load": 1.046,
+   "sway_margin": -0.009,
+   "sway_limit": "motor heat, standing"
+  },
+  "12:1, 9 cells": {
+   "rest": 0.268,
+   "motor_over_load": 1.083,
+   "friction_Nm": 5.33,
+   "sway_motor_over_load": 1.046,
+   "sway_margin": 0.035,
+   "sway_limit": "motor heat, standing"
+  },
+  "12.5:1, 9 cells": {
+   "rest": 0.415,
+   "motor_over_load": 1.128,
+   "friction_Nm": 5.33,
+   "sway_motor_over_load": 1.046,
+   "sway_margin": 0.079,
+   "sway_limit": "motor heat, standing"
+  },
+  "13:1, 9 cells": {
+   "rest": 0.561,
+   "motor_over_load": 1.173,
+   "friction_Nm": 5.33,
+   "sway_motor_over_load": 1.046,
+   "sway_margin": 0.108,
+   "sway_limit": "battery voltage for speed"
+  },
+  "14:1, 9 cells": {
+   "rest": 0.854,
+   "motor_over_load": 1.263,
+   "friction_Nm": 5.33,
+   "sway_motor_over_load": 1.046,
+   "sway_margin": 0.057,
+   "sway_limit": "battery voltage for speed"
+  },
+  "15:1, 9 cells": {
+   "rest": 1.0,
+   "motor_over_load": 1.308,
+   "friction_Nm": 5.33,
+   "sway_motor_over_load": 1.046,
+   "sway_margin": 0.01,
+   "sway_limit": "battery voltage for speed"
+  },
+  "16:1, 9 cells": null
+ }
+}

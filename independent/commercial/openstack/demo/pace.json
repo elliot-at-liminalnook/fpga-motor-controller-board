@@ -1,0 +1,69 @@
+{
+ "command": "independent/commercial/bin/light python3 -B -m independent.commercial.openstack.demo.pace",
+ "label": "our simulation, processor time of the test program on this computer",
+ "made_utc": "2026-12-22 04:11 UTC",
+ "load_average": 14.15380859375,
+ "cycle_ms": 2.0,
+ "joints": {
+  "1": [
+   {
+    "median_ms": 0.156,
+    "p99_ms": 0.325,
+    "over_the_cycle": 0.0,
+    "cycles": 549
+   },
+   {
+    "median_ms": 0.165,
+    "p99_ms": 0.339,
+    "over_the_cycle": 0.0,
+    "cycles": 549
+   },
+   {
+    "median_ms": 0.213,
+    "p99_ms": 0.318,
+    "over_the_cycle": 0.0,
+    "cycles": 549
+   }
+  ],
+  "3": [
+   {
+    "median_ms": 0.41,
+    "p99_ms": 0.666,
+    "over_the_cycle": 0.002,
+    "cycles": 549
+   },
+   {
+    "median_ms": 0.408,
+    "p99_ms": 0.67,
+    "over_the_cycle": 0.0,
+    "cycles": 549
+   },
+   {
+    "median_ms": 0.401,
+    "p99_ms": 0.8,
+    "over_the_cycle": 0.0,
+    "cycles": 549
+   }
+  ],
+  "24": [
+   {
+    "median_ms": 2.109,
+    "p99_ms": 2.515,
+    "over_the_cycle": 0.577,
+    "cycles": 549
+   },
+   {
+    "median_ms": 1.41,
+    "p99_ms": 2.334,
+    "over_the_cycle": 0.142,
+    "cycles": 549
+   },
+   {
+    "median_ms": 1.932,
+    "p99_ms": 2.131,
+    "over_the_cycle": 0.239,
+    "cycles": 549
+   }
+  ]
+ }
+}

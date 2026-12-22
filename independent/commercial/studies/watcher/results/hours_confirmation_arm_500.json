@@ -1,0 +1,232 @@
+{
+"label": "our simulation; vendor control code executed in moteus rows, project code in Revision E rows",
+"drops_list": [
+{
+"unit": 7225,
+"at_s": 1521.665,
+"rule": "drive silent",
+"began": "brake first",
+"cause": "too fast",
+"reset_ms": 17,
+"joint": 0,
+"since_push_s": 348.07
+},
+{
+"unit": 7077,
+"at_s": 1756.49,
+"rule": "off command",
+"began": "pause",
+"cause": "still moving after the brakes",
+"reset_ms": 57,
+"joint": 1,
+"since_push_s": 177.949
+},
+{
+"unit": 7079,
+"at_s": 3349.623,
+"rule": "too fast",
+"began": "pause",
+"cause": "still moving after the brakes",
+"reset_ms": 65,
+"joint": 0,
+"since_push_s": 76.955
+},
+{
+"unit": 7260,
+"at_s": 2572.835,
+"rule": "too fast",
+"began": "pause",
+"cause": "still moving after the brakes",
+"reset_ms": 59,
+"joint": 1,
+"since_push_s": -0.193
+},
+{
+"unit": 7161,
+"at_s": 2018.504,
+"rule": "too fast",
+"began": "at once",
+"cause": "too fast",
+"reset_ms": 0,
+"joint": 2,
+"since_push_s": 249.303
+},
+{
+"unit": 7215,
+"at_s": 370.563,
+"rule": "off command",
+"began": "pause",
+"cause": "still moving after the brakes",
+"reset_ms": 63,
+"joint": 1,
+"since_push_s": -0.096
+},
+{
+"unit": 7142,
+"at_s": 1506.937,
+"rule": "off command",
+"began": "pause",
+"cause": "still moving after the brakes",
+"reset_ms": 79,
+"joint": 1,
+"since_push_s": 191.321
+},
+{
+"unit": 7142,
+"at_s": 3156.378,
+"rule": "too fast",
+"began": "pause",
+"cause": "still moving after the brakes",
+"reset_ms": 54,
+"joint": 1,
+"since_push_s": -0.218
+},
+{
+"unit": 7021,
+"at_s": 3473.524,
+"rule": "off command",
+"began": "pause",
+"cause": "still moving after the brakes",
+"reset_ms": 61,
+"joint": 1,
+"since_push_s": -0.148
+},
+{
+"unit": 7048,
+"at_s": 3318.931,
+"rule": "drive silent",
+"began": "brake first",
+"cause": "too fast",
+"reset_ms": 14,
+"joint": 0,
+"since_push_s": 63.75
+},
+{
+"unit": 7099,
+"at_s": 2468.875,
+"rule": "off command",
+"began": "pause",
+"cause": "still moving after the brakes",
+"reset_ms": 70,
+"joint": 1,
+"since_push_s": 401.999
+}
+],
+"drops_near_a_push": 4,
+"drops_that_began_as_a_pause": 8,
+"planted": [
+0,
+0
+],
+"stopped_share": 5.806759259259259e-05,
+"units": 300,
+"hours": 300.0,
+"simulated_hours": 300,
+"moves": 1021193,
+"drops": {
+"count": 11,
+"hours": 300.0,
+"per_500h": 18.333333333333332,
+"lower_95": 10.28167881565887,
+"upper_95": 30.345857084839427
+},
+"holds": {
+"count": 285,
+"hours": 300.0,
+"per_500h": 475.0,
+"lower_95": 429.6861686616924,
+"upper_95": 523.9563435848278
+},
+"drops_by": {
+"off command": 5,
+"too fast": 4,
+"drive silent": 2
+},
+"holds_by": {
+"off command": 191,
+"too fast": 43,
+"drive silent": 51
+},
+"units_with_a_drop": 10,
+"units_with_a_drop_upper_95": 0.05588474051455856,
+"top": {
+"track": [
+0.10803,
+0.10415,
+0.12267
+],
+"fast": [
+6.3971,
+2.6631,
+6.7784
+],
+"over": [
+7.8033,
+7.9,
+8.3415
+],
+"cross": [
+0.021715,
+0.01362,
+0.026725
+]
+},
+"amps": 15.57,
+"volts": 51.56,
+"missed": 4,
+"drive_limit_passed": {
+"1x": {
+"count": 144,
+"hours": 300.0,
+"per_500h": 240.0,
+"lower_95": 208.07733358937273,
+"upper_95": 275.5977925677934
+},
+"1.5x": {
+"count": 0,
+"hours": 300.0,
+"per_500h": 0.0,
+"lower_95": 0.0,
+"upper_95": 4.992887122589983
+},
+"2x": {
+"count": 0,
+"hours": 300.0,
+"per_500h": 0.0,
+"lower_95": 0.0,
+"upper_95": 4.992887122589983
+},
+"3x": {
+"count": 0,
+"hours": 300.0,
+"per_500h": 0.0,
+"lower_95": 0.0,
+"upper_95": 4.992887122589983
+}
+},
+"during": {
+"off command": [
+6,
+0,
+73,
+22,
+0
+],
+"too fast": [
+2,
+0,
+22,
+7,
+2
+],
+"drive silent": [
+0,
+53,
+1,
+1,
+0
+]
+},
+"faster": 1.0,
+"first": 7000
+}

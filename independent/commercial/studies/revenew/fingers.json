@@ -1,0 +1,40 @@
+{
+ "pin": "0058b8ec1c68fe114283521ef4935cce0ad97ad7",
+ "label": "recomputed from the project's simulation rows",
+ "result": {
+  "families": [
+   0.9943,
+   0.9714,
+   0.8883,
+   0.9922,
+   0.9475,
+   0.9923,
+   0.5667,
+   0.9948,
+   0.7892,
+   0.9896
+  ],
+  "mean": 0.9126149405836166,
+  "interval": [
+   0.8995458954722874,
+   0.926070394615319
+  ],
+  "recovered": 34,
+  "of": 60,
+  "recovery_interval": [
+   0.4410321465469486,
+   0.6842779960559936
+  ],
+  "alarms_ms": {
+   "2.0": 59
+  },
+  "lost": 25,
+  "lost_spare_max_N": 0.3188972489330508,
+  "won_spare_min_N": 0.2837720537871977,
+  "split_N": 0.33,
+  "split_right": 58,
+  "split_of": 59,
+  "recovery_needed_for_mean_90": 0.44051726083050013,
+  "hand_mean": 0.9126149405836166
+ }
+}

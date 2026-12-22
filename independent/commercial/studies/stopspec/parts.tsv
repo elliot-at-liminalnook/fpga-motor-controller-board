@@ -1,0 +1,19 @@
+place	part	rating used	document	page	file sha256
+U1 U3 U4 U5 timers	SN74LVC1G123	restarts on every edge. Pulse = factor x R x C, factor only as a typical curve	TI SCES586E	15	7248ef0ff62af4d2da172bb2900f0f1f136a6ae90109a6485228e01269fa1c1d
+U6 receiver	SN74LVC1G17	3 V: rises at 1.48 to 1.92 V, falls at 0.89 to 1.20 V	TI SN74LVC1G17	6	b1c2be84689e790f5063164b7ecae3dacf1e66584ec54912b05d3e791158c08f
+Q1 Q2 Q3 Q4	BSS138	50 V, threshold 0.8 to 1.5 V	onsemi BSS138	2	fb1fe432934ba684a8985f84910047a8f9e160cf85a4cc923395e1827e8c3eac
+Q5 brake plus side	TPS1H200A-Q1	4 to 40 V, so only on the 24 V rail. 2.5 A	TI SLVSEE0E	4	63c6e4bb4861029c21f0e9bd684ac833d0a905ea5586e08cb5d8234eff4dcb57
+Q5 input	TPS1H200A-Q1	low below 0.8 V, high above 1.8 V, own pull-down	TI SLVSEE0E	6	63c6e4bb4861029c21f0e9bd684ac833d0a905ea5586e08cb5d8234eff4dcb57
+Q6 brake minus side	DMN10H120SE	100 V, 122 mohm at 6 V gate, threshold 1.5 to 3 V: drive it from 10 V, not 5 V	Diodes DMN10H120SE	2	f524f5582a34ffc1ab9a11ccb7763aeab3768ad1bc86d18f611d6b58a50cbe53
+U8 gate for Q6, U10 gate for Q8	UCC27517	supply 4.5 to 18 V, input high above 2.4 V at most	TI SLUSAY4D	6	6b7b8c088746010dfbce36367a03de3e971a91bd6fb705adad0c6258d44bf90c
+D6 brake clamp	SMCJ58A	64.4 to 71.2 V, 1500 W for 1 ms	Vishay SMCJ	2	d9b1dafa25c0fa45eeb22fc4258fbdee3cafffb0bd14741e3cd9e35ea98f8e4c
+brake coil	mayr ROBA-servostop size 80	24 V opens it, 8 V holds it, 6.7 W	mayr B.8981.EN	15	2659aa7161921795633809f8bcea0b64e9058699fb420001f98ba9c06af3c078
+brake times	mayr ROBA-servostop size 80	20 ms at up to 1200 V across the coil, 90 ms with a diode	mayr B.8981.EN	18	2659aa7161921795633809f8bcea0b64e9058699fb420001f98ba9c06af3c078
+U9 branch switch driver	TPS48111-Q1	3.5 to 80 V, precharge output, trips in under 1.6 us	TI SLUSEE5E	8	3cfe41fef1407b85abaaee1e27a95ac3cf2cb1bdf218209b8578a835c4c9497f
+Q7 branch switch, Q8 clamp	CSD19532Q5B	100 V, 4 mohm	TI SLPS414B	1	353ce937cff0b719e730010829720d25c2ece3637ed92fb7ad8cc370438559d1
+U10 clamp comparator	TLV3202	two comparators	TI TLV3202	1	c906e41a02f11b40b9b2f748623dda778bc170d94a3cac9a4d402ee7cb9bfaf2
+U13 24 V brake rail	LM5013	6 to 100 V in, 3 to 3.5 A out	TI SNVSCB3	6	72e5debcca4f84d22a3f3f72446ed0080baee3f8b3603ab5620fb9e2ed720ec1
+processor	STM32G474	reset low below 0.3 VDD, pull-up 25 to 55 kohm, 350 ns always accepted	ST DS12288 Rev 6	133	b018e20dbe34b63a43e49365518b186ef0e0e8e899deeabc1c9f53a3a10c1add
+bus chips	TCAN1042HGV-Q1	bus pins survive 70 V	TI TCAN1042HGV-Q1	1	a42c674ec9090e728c30d2055875b42f3838361574a6071a83ba828f47cd152f
+output angle chip	MA600	PWM angle output, 1 kHz, 12 bit	MPS MA600 Rev 1.0	7	20610b9f0be5e27754f433766552d75b0d49f03ed6db0ed265fdbc3f038b8e14
+D5 brake freewheel	ES1D	200 V	Vishay ES1	1	d3afb866a1eab797ee173ea73fc29cb9f1818f402f0ea633c5b6f3ab05be7620

@@ -1,0 +1,8 @@
+{"command": "python3 -B studies/image/study.py counter",
+"images": {"counter": "20a73f42c8566db4f4147a08236b18ae0c203643e18635f415ec48a22950b46e"},
+"program": "0ae03b71d2a2dd078f47fc0441a4f3ae5bc581df52f2d7c56c85fb23305fd42e",
+"rows": [
+{"image": "counter", "on": "", "pwm_arg": 30000, "kind": "counter", "board": "moteus-c1", "period_cycles": 5666, "stops": 20, "steps_between_healthy_replies": {"n": 379, "min": 16.0, "p50": 30.0, "p90": 31.0, "p99": 35.0, "max": 44.0}, "noticed_after_us": {"n": 20, "min": 1067.623529, "p50": 1531.588235, "p90": 1936.958824, "p99": 1962.023529, "max": 1962.023529}, "still": 20, "went_back": 0, "silent": 0, "wrong": 0, "resets": 0},
+{"image": "counter", "on": "", "pwm_arg": 0, "kind": "counter", "board": "moteus-n1", "period_cycles": 8500, "stops": 20, "steps_between_healthy_replies": {"n": 379, "min": 18.0, "p50": 20.0, "p90": 21.0, "p99": 21.0, "max": 22.0}, "noticed_after_us": {"n": 20, "min": 943.229412, "p50": 1656.341176, "p90": 1922.052941, "p99": 1960.752941, "max": 1960.752941}, "still": 20, "went_back": 0, "silent": 0, "wrong": 0, "resets": 0},
+{"image": "counter", "on": "", "pwm_arg": 0, "kind": "counter", "board": "moteus-x1", "period_cycles": 11332, "stops": 20, "steps_between_healthy_replies": {"n": 379, "min": 12.0, "p50": 15.0, "p90": 16.0, "p99": 17.0, "max": 18.0}, "noticed_after_us": {"n": 20, "min": 945.711765, "p50": 1525.970588, "p90": 1822.029412, "p99": 1879.617647, "max": 1879.617647}, "still": 20, "went_back": 0, "silent": 0, "wrong": 0, "resets": 0}
+]}

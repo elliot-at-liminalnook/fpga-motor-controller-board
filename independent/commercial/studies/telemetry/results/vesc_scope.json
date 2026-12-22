@@ -1,0 +1,43 @@
+{
+ "at_2_kHz": {
+  "length": 750,
+  "decimation": 15,
+  "samples": 1000,
+  "before": 750,
+  "after": 250,
+  "spacing_steps": [
+   15.0
+  ],
+  "first_ms": -374.53,
+  "last_ms": 124.97,
+  "bytes_per_sample": 45
+ },
+ "at_30_kHz": {
+  "before": 751,
+  "after": 249,
+  "first_ms": -25.0,
+  "last_ms": 8.3
+ },
+ "fault_100_ms_after_arming": {
+  "done": true,
+  "samples_of_this_event": 450,
+  "left_over_from_an_earlier_capture": 550
+ },
+ "second_fault_2_s_later": {
+  "kept_first": true,
+  "second_recorded": false
+ },
+ "frozen_by_the_computer": {
+  "samples": 1000,
+  "newest_age_ms": 0.13,
+  "oldest_age_ms": 499.6,
+  "breaks_in_order": 1,
+  "note": "the write position is reset, so the reader must find the one break itself"
+ },
+ "read_out": {
+  "can_frames_per_sample": 8,
+  "can_1Mbit_s_per_1000": 1.22,
+  "can_500k_s_per_1000": 2.44,
+  "uart_115200_s_per_1000": 4.34
+ }
+}

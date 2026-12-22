@@ -1,0 +1,389 @@
+{
+ "label": "read from the files",
+ "command": "bin/light python3 -I openstack/path/licences.py",
+ "files": {
+  "moteus hw": {
+   "c1/aux2.kicad_sch": [
+    "SnapEDA part"
+   ],
+   "c1/can.kicad_sch": [
+    "SnapEDA part"
+   ],
+   "c1/moteus.kicad_sym": [
+    "SnapEDA part"
+   ],
+   "c1/moteus_c1.kicad_sch": [
+    "Apache-2.0 note"
+   ],
+   "c1/power_input.kicad_sch": [
+    "SnapEDA part"
+   ],
+   "c1/r1.0/aux2.kicad_sch": [
+    "SnapEDA part"
+   ],
+   "c1/r1.0/can.kicad_sch": [
+    "SnapEDA part"
+   ],
+   "c1/r1.0/moteus.kicad_sym": [
+    "SnapEDA part"
+   ],
+   "c1/r1.0/moteus_c1.kicad_sch": [
+    "Apache-2.0 note"
+   ],
+   "c1/r1.0/power_input.kicad_sch": [
+    "SnapEDA part"
+   ],
+   "c1/r1.0/stm32g4.kicad_sch": [
+    "SnapEDA part"
+   ],
+   "c1/r1.1/aux2.kicad_sch": [
+    "SnapEDA part"
+   ],
+   "c1/r1.1/can.kicad_sch": [
+    "SnapEDA part"
+   ],
+   "c1/r1.1/moteus.kicad_sym": [
+    "SnapEDA part"
+   ],
+   "c1/r1.1/moteus_c1.kicad_sch": [
+    "Apache-2.0 note"
+   ],
+   "c1/r1.1/power_input.kicad_sch": [
+    "SnapEDA part"
+   ],
+   "c1/r1.1/stm32g4.kicad_sch": [
+    "SnapEDA part"
+   ],
+   "c1/r1.2/aux2.kicad_sch": [
+    "SnapEDA part"
+   ],
+   "c1/r1.2/can.kicad_sch": [
+    "SnapEDA part"
+   ],
+   "c1/r1.2/moteus.kicad_sym": [
+    "SnapEDA part"
+   ],
+   "c1/r1.2/moteus_c1.kicad_sch": [
+    "Apache-2.0 note"
+   ],
+   "c1/r1.2/power_input.kicad_sch": [
+    "SnapEDA part"
+   ],
+   "c1/r1.2/stm32g4.kicad_sch": [
+    "SnapEDA part"
+   ],
+   "c1/stm32g4.kicad_sch": [
+    "SnapEDA part"
+   ],
+   "controller/controller.brd": [
+    "all rights reserved"
+   ],
+   "controller/controller.lbr": [
+    "SnapEDA part"
+   ],
+   "controller/controller.sch": [
+    "all rights reserved",
+    "Apache-2.0 note"
+   ],
+   "controller/r4.11/controller.brd": [
+    "all rights reserved"
+   ],
+   "controller/r4.11/controller.lbr": [
+    "SnapEDA part"
+   ],
+   "controller/r4.11/controller.sch": [
+    "all rights reserved",
+    "Apache-2.0 note"
+   ],
+   "controller/r4.11/controller_tcan334gdcnt.brd": [
+    "all rights reserved"
+   ],
+   "controller/r4.11/controller_tcan334gdcnt.sch": [
+    "all rights reserved",
+    "Apache-2.0 note"
+   ],
+   "controller/r4.3/controller.lbr": [
+    "SnapEDA part"
+   ],
+   "controller/r4.3/controller.sch": [
+    "Apache-2.0 note"
+   ],
+   "controller/r4.5/controller.lbr": [
+    "SnapEDA part"
+   ],
+   "controller/r4.5/controller.sch": [
+    "Apache-2.0 note"
+   ],
+   "controller/r4.8/controller.brd": [
+    "all rights reserved"
+   ],
+   "controller/r4.8/controller.lbr": [
+    "SnapEDA part"
+   ],
+   "controller/r4.8/controller.sch": [
+    "all rights reserved",
+    "Apache-2.0 note"
+   ],
+   "mjuart/ft231x.kicad_sch": [
+    "Apache-2.0 note"
+   ],
+   "mjuart/mjuart.kicad_sch": [
+    "Apache-2.0 note"
+   ],
+   "mjuart/power_input.kicad_sch": [
+    "Apache-2.0 note"
+   ],
+   "n1/2002411232.lbr": [
+    "CC BY-SA",
+    "design exception",
+    "SnapEDA part"
+   ],
+   "n1/SM06B-GHS-TB_LF__SN_.lbr": [
+    "SnapEDA part"
+   ],
+   "n1/SM07B-GHS-TB_LF__SN_.lbr": [
+    "SnapEDA part"
+   ],
+   "n1/SM08B-GHS-TB_LF__SN_.lbr": [
+    "CC BY-SA",
+    "design exception",
+    "SnapEDA part"
+   ],
+   "n1/moteus_n1.brd": [
+    "all rights reserved",
+    "SnapEDA part"
+   ],
+   "n1/moteus_n1.lbr": [
+    "all rights reserved"
+   ],
+   "n1/moteus_n1.sch": [
+    "all rights reserved",
+    "Apache-2.0 note",
+    "SnapEDA part"
+   ],
+   "n1/r1/moteus_n1.brd": [
+    "all rights reserved",
+    "SnapEDA part"
+   ],
+   "n1/r1/moteus_n1.lbr": [
+    "all rights reserved"
+   ],
+   "n1/r1/moteus_n1.sch": [
+    "all rights reserved",
+    "Apache-2.0 note",
+    "SnapEDA part"
+   ],
+   "n1/r1.1/moteus_n1.brd": [
+    "all rights reserved",
+    "SnapEDA part"
+   ],
+   "n1/r1.1/moteus_n1.lbr": [
+    "all rights reserved"
+   ],
+   "n1/r1.1/moteus_n1.sch": [
+    "all rights reserved",
+    "Apache-2.0 note",
+    "SnapEDA part"
+   ],
+   "n1/r1.2/moteus_n1.brd": [
+    "all rights reserved",
+    "SnapEDA part"
+   ],
+   "n1/r1.2/moteus_n1.lbr": [
+    "all rights reserved"
+   ],
+   "n1/r1.2/moteus_n1.sch": [
+    "all rights reserved",
+    "Apache-2.0 note",
+    "SnapEDA part"
+   ],
+   "n1/r1.3/moteus_n1.brd": [
+    "all rights reserved",
+    "SnapEDA part"
+   ],
+   "n1/r1.3/moteus_n1.lbr": [
+    "all rights reserved"
+   ],
+   "n1/r1.3/moteus_n1.sch": [
+    "all rights reserved",
+    "Apache-2.0 note",
+    "SnapEDA part"
+   ],
+   "r5/aux1.kicad_sch": [
+    "Apache-2.0 note"
+   ],
+   "r5/aux2.kicad_sch": [
+    "Apache-2.0 note",
+    "SnapEDA part"
+   ],
+   "r5/bulk_capacitance.kicad_sch": [
+    "Apache-2.0 note"
+   ],
+   "r5/can.kicad_sch": [
+    "Apache-2.0 note",
+    "SnapEDA part"
+   ],
+   "r5/current_sense.kicad_sch": [
+    "Apache-2.0 note"
+   ],
+   "r5/gate_driver.kicad_sch": [
+    "Apache-2.0 note"
+   ],
+   "r5/h_bridge.kicad_sch": [
+    "Apache-2.0 note"
+   ],
+   "r5/led_sense.kicad_sch": [
+    "Apache-2.0 note"
+   ],
+   "r5/moteus.kicad_sym": [
+    "SnapEDA part"
+   ],
+   "r5/moteus_r5.kicad_sch": [
+    "Apache-2.0 note"
+   ],
+   "r5/power_input.kicad_sch": [
+    "Apache-2.0 note",
+    "SnapEDA part"
+   ],
+   "r5/stm32g4.kicad_sch": [
+    "Apache-2.0 note",
+    "SnapEDA part"
+   ],
+   "r5/vt_sense.kicad_sch": [
+    "Apache-2.0 note"
+   ],
+   "x1/aux2.kicad_sch": [
+    "SnapEDA part"
+   ],
+   "x1/can.kicad_sch": [
+    "SnapEDA part"
+   ],
+   "x1/moteus.kicad_sym": [
+    "SnapEDA part"
+   ],
+   "x1/moteus_x1.kicad_sch": [
+    "Apache-2.0 note"
+   ],
+   "x1/power_input.kicad_sch": [
+    "SnapEDA part"
+   ],
+   "x1/r1/aux2.kicad_sch": [
+    "SnapEDA part"
+   ],
+   "x1/r1/can.kicad_sch": [
+    "SnapEDA part"
+   ],
+   "x1/r1/moteus.kicad_sym": [
+    "SnapEDA part"
+   ],
+   "x1/r1/moteus_x1.kicad_sch": [
+    "Apache-2.0 note"
+   ],
+   "x1/r1/power_input.kicad_sch": [
+    "SnapEDA part"
+   ],
+   "x1/r1/stm32g4.kicad_sch": [
+    "SnapEDA part"
+   ],
+   "x1/stm32g4.kicad_sch": [
+    "SnapEDA part"
+   ]
+  },
+  "3phase_integrated": {
+   "New Version/Cheetah Driver Integrated V4/HKCV4.brd": [
+    "CC BY-SA"
+   ],
+   "New Version/Cheetah Driver Integrated V4/HKCV4.sch": [
+    "CC BY-SA"
+   ],
+   "New Version/Cheetah Driver Integrated V4 connector/HKCV4.brd": [
+    "CC BY-SA"
+   ],
+   "New Version/Cheetah Driver Integrated V4 connector/HKCV4.sch": [
+    "CC BY-SA"
+   ],
+   "New Version/Cheetah Driver Integrated V4 connector/HKCV4_eagle/HKCV4.brd": [
+    "CC BY-SA"
+   ],
+   "New Version/Cheetah Driver Integrated V4 connector/HKCV4_eagle/HKCV4.sch": [
+    "CC BY-SA"
+   ],
+   "Old Version/cheetah_driver_integrated_v2.brd": [
+    "CC BY-SA"
+   ],
+   "Old Version/cheetah_driver_integrated_v2.sch": [
+    "CC BY-SA"
+   ]
+  },
+  "Arduino-SimpleFOCShield": {},
+  "Cheap-FOCer-2": {
+   "source/3D/shapes3D/XT60-M.lib": [
+    "CC BY-SA",
+    "design exception",
+    "SnapEDA part"
+   ]
+  },
+  "Dagor-Brushless-Controller": {},
+  "MESC_FOC_ESC": {},
+  "ODriveHardware": {},
+  "RoboMotor": {},
+  "SimpleFOC-DriveShield": {},
+  "SimpleFOCMini": {},
+  "Spectral-Micro-BLDC-controller": {},
+  "Tinymovr": {},
+  "VESC6_OPEN_HARDWARE": {},
+  "bldc-controller": {},
+  "bldc-hardware": {},
+  "open-motor-driver-initiative": {
+   "hardware/EcatExBrd/3D/ADM6-10-01.5-L-4-2-A-TR.stp": [
+    "CC BY-ND"
+   ],
+   "hardware/udriver3/3D/SAMTEC_ADF6-10-03.5-L-4-2-A-TR.stp": [
+    "CC BY-ND"
+   ],
+   "hardware/udriver3/3D/SAMTEC_ADF6-10-07.5-L-4-2-A-TR.stp": [
+    "CC BY-ND"
+   ],
+   "hardware/udriver3/3D/SAMTEC_ADM6-10-01.5-L-4-2-A-TR.stp": [
+    "CC BY-ND"
+   ],
+   "hardware/udriver3/3D/SAMTEC_TMS-102-02-G-S-RA.stp": [
+    "CC BY-ND"
+   ],
+   "hardware/udriver3_sa/3D/SAMTEC_ADF6-10-03.5-L-4-2-A-TR.stp": [
+    "CC BY-ND"
+   ],
+   "hardware/udriver3_sa/3D/SAMTEC_ADF6-10-07.5-L-4-2-A-TR.stp": [
+    "CC BY-ND"
+   ],
+   "hardware/udriver3_sa/3D/SAMTEC_ADM6-10-01.5-L-4-2-A-TR.stp": [
+    "CC BY-ND"
+   ],
+   "hardware/udriver3_sa/3D/SAMTEC_CLP-104-02-L-D-A.stp": [
+    "CC BY-ND"
+   ],
+   "hardware/udriver3_sa/3D/SAMTEC_CLP-104-02-L-D-BE.stp": [
+    "CC BY-ND"
+   ],
+   "hardware/udriver3_sa_v2/3D/SAMTEC_ADF6-10-03.5-L-4-2-A-TR.stp": [
+    "CC BY-ND"
+   ],
+   "hardware/udriver3_sa_v2/3D/SAMTEC_ADF6-10-07.5-L-4-2-A-TR.stp": [
+    "CC BY-ND"
+   ],
+   "hardware/udriver3_sa_v2/3D/SAMTEC_ADM6-10-01.5-L-4-2-A-TR.stp": [
+    "CC BY-ND"
+   ],
+   "hardware/udriver3_sa_v2/3D/SAMTEC_CLP-104-02-L-D-A.stp": [
+    "CC BY-ND"
+   ],
+   "hardware/udriver3_sa_v2/3D/SAMTEC_CLP-104-02-L-D-BE.stp": [
+    "CC BY-ND"
+   ],
+   "hardware/udriver3_sa_v2/simu/temp_simu/spice/OPAx333.LIB": [
+    "all rights reserved"
+   ]
+  },
+  "open_robot_actuator_hardware": {}
+ }
+}

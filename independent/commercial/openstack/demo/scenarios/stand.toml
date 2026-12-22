@@ -1,0 +1,37 @@
+schema = 1
+about = "Feet on the floor, nothing holding the robot: it stands in a crouch, takes a 10 N sideways push for 0.1 s and bends its knees."
+robot = "../robots/stand24"
+script = "../scripts/move.py"
+world = "../worlds/stand.toml"
+duration_s = 1.6
+control_hz = 500
+
+[args]
+own_weight = false
+[args.moves]
+left_hip_pitch = [[0.90, 0.40, -0.17]]
+right_hip_pitch = [[0.90, 0.40, -0.17]]
+left_knee = [[0.90, 0.40, 0.34]]
+right_knee = [[0.90, 0.40, 0.34]]
+left_ankle_pitch = [[0.90, 0.40, -0.17]]
+right_ankle_pitch = [[0.90, 0.40, -0.17]]
+
+[[fault]]
+t = 0.6
+until = 0.7
+target = "trunk"
+type = "push"
+force_n = [0.0, 10.0, 0.0]
+[[check]]
+name = "stays upright"
+signal = "truth/body/tilt_rad"
+measure = "max_abs"
+limit = 0.1
+why = "design: about 6 degrees. Beyond that a robot without a balance program will not come back"
+[[check]]
+name = "no fault"
+signal = "seen/left_knee/fault"
+measure = "max_abs"
+from_s = 0.02
+limit = 0
+why = "design"

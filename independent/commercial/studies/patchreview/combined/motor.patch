@@ -1,0 +1,1944 @@
+Subject: [PATCH] Everything that survived the review. Unloaded motor only
+
+Made by hosts.py from:
+  studies/image/patches/0001-watchdog.patch
+  studies/image/patches/0002-counter.patch
+  studies/image/patches/0003-reflex.patch
+  studies/image/patches/0004-recorder.patch
+  studies/image/patches/0005-sync.patch
+  studies/image/patches/0006-deadtime.patch
+  studies/image/patches/0007-torque.patch
+  studies/faultwire/patches/0002-health-wire.patch
+  studies/faultwire/patches/0003-stop-input.patch
+  studies/patchreview/patches/0101-wire-pins.patch
+  studies/patchreview/patches/0102-permission-latch.patch
+  studies/patchreview/patches/0103-timed-stop.patch
+  studies/patchreview/patches/0104-guards.patch
+
+For moteus dfd74db (Apache-2.0). This change is offered under the same licence.
+Written by an independent study, not by the maker. Never run on hardware.
+---
+--- a/fw/bldc_servo.cc
++++ b/fw/bldc_servo.cc
+@@ -26,14 +26,24 @@
+ #include "mjlib/base/assert.h"
+ #include "mjlib/base/windowed_average.h"
+ 
++#include "fw/ext_torque.h"
++#include "fw/ext_reflex.h"
++#include "fw/ext_recorder.h"
++#include "fw/ext_deadtime.h"
++#include "fw/ext_sync.h"
++
+ #include "fw/bldc_servo_control.h"
+ #include "fw/bldc_servo_position.h"
++#include "fw/ext_watchdog.h"
+ #include "fw/foc.h"
+ #include "fw/moteus_hw.h"
+ #include "fw/stm32_dma.h"
+ #include "fw/stm32g4_adc.h"
+ #include "fw/thermistor.h"
+ #include "fw/torque_model.h"
++#include "fw/ext_wire.h"
++
++extern const PinMap PinMap_CAN_TD[];
+ 
+ #ifdef wait_us
+ #undef wait_us
+@@ -183,6 +193,13 @@
+                                 std::bind(&Impl::UpdateConfig, this));
+     persistent_config->Register("servopos", &position_config_,
+                                 std::bind(&Impl::UpdateConfig, this));
++    persistent_config->Register("ext_torque", &ext_torque_.config,
++                                std::bind(&Impl::UpdateConfig, this));
++    persistent_config->Register("ext_reflex", &ext_reflex_.config,
++                                std::bind(&Impl::UpdateConfig, this));
++    persistent_config->Register("ext_deadtime", &ext_deadtime_.config,
++                                std::bind(&Impl::UpdateConfig, this));
++    persistent_config->Register("ext_wire", &ext_wire_.config, []() {});
+     telemetry_manager->Register("servo_stats", &status_);
+     telemetry_manager->Register("servo_cmd", &telemetry_data_);
+     telemetry_manager->Register("servo_control", &control_);
+@@ -206,6 +223,8 @@
+   }
+ 
+   void Start() {
++    ext_sync_.Start(reinterpret_cast<FDCAN_GlobalTypeDef*>(
++        pinmap_peripheral(g_hw_pins.can_td, PinMap_CAN_TD)));
+     ConfigureADC();
+     ConfigureLPTIM1();
+     ConfigureDmaLptimTrigger();
+@@ -233,6 +252,8 @@
+       return;
+     }
+ 
++    if (data.mode == kStopped) { g_ext_watchdog.Acknowledge(); }
++
+     // Actually setting values will happen in the interrupt routine,
+     // so we need to update this atomically.
+     CommandData* next = next_data_;
+@@ -250,9 +271,49 @@
+       *mode_volatile = kFault;
+     }
+ 
++    // An immediate command takes the place of one which is waiting.
++    __disable_irq();
++    ext_sync_.Cancel();
+     std::swap(current_data_, next_data_);
++    __enable_irq();
++  }
++
++  /// Like Command, but it takes effect in the control step nearest to
++  /// 'host_us' on the shared clock.
++  void CommandAt(const CommandData& data, int32_t host_us) {
++    if (data.mode == kStopped) {
++      Command(data);
++      return;
++    }
++    uint32_t due = 0;
++    if (data.mode == kFault ||
++        data.mode == kEnabling ||
++        data.mode == kCalibrating ||
++        data.mode == kCalibrationComplete ||
++        !ext_sync_.ToCycles(host_us, &due)) {
++      return;
++    }
++    // The interrupt does not touch waiting_data_ while nothing waits.
++    ext_sync_.Cancel();
++    CommandData* const waiting = waiting_data_;
++    *waiting = data;
++    const errc err = PrepareCommand(waiting);
++    if (err != errc::kSuccess) {
++      volatile auto* mode_volatile = &status_.mode;
++      volatile auto* fault_volatile = &status_.fault;
++      *fault_volatile = err;
++      *mode_volatile = kFault;
++      return;
++    }
++    ext_sync_.Wait(due);
+   }
+ 
++  ExtSync* ext_sync() { return &ext_sync_; }
++
++  uint32_t ext_control_steps() const { return ext_control_steps_; }
++  ExtReflex* ext_reflex() { return &ext_reflex_; }
++  ExtRecorder* ext_recorder() { return &ext_recorder_; }
++
+   const Status& status() const { return status_; }
+   const Config& config() const { return config_; }
+   const Control& control() const { return control_; }
+@@ -335,10 +396,16 @@
+ 
+     UpdateDerivedMotorConstants();
+     UpdateFieldWeakeningIdChar();
++    ext_torque_.Update(rate_config_.period_s);
++    ext_reflex_.Update(rate_config_.period_s);
++    ext_recorder_.Update(rate_config_.pwm_rate_hz);
++    ext_deadtime_.Update(rate_config_.pwm_rate_hz);
++    ext_sync_.Update(rate_config_.period_s);
+   }
+ 
+   void PollMillisecond() {
+     UpdateFetThermalModel();
++    ext_wire_.Poll(*aux1_port_->config(), *aux2_port_->config());
+ 
+     volatile auto* mode_volatile = &status_.mode;
+     volatile auto* fault_volatile = &status_.fault;
+@@ -805,10 +872,19 @@
+     SCB->ICSR |= SCB_ICSR_PENDSVCLR_Msk;
+ 
+     ISR_DoSense();
++    if (ext_wire_.ISR_MustStop()) { ISR_ExtStop(); }
+ #ifdef MOTEUS_PERFORMANCE_MEASURE
+     status_.dwt.sense = DWT->CYCCNT;
+ #endif
+ 
++    if (ext_sync_.ISR_Update()) {
++      CommandData* const old = current_data_;
++      current_data_ = waiting_data_;
++      waiting_data_ = old;
++      ext_sync_.latched_position = status_.position;
++      status_.timeout_s = current_data_->timeout_s;
++      current_data_->timeout_s = 0.0f;
++    }
+     // current_data_ is volatile, so read it out now, and operate on
+     // the pointer for the rest of the routine.
+     CommandData* data = current_data_;
+@@ -827,13 +903,22 @@
+     status_.dwt.curstate = DWT->CYCCNT;
+ #endif
+ 
++    const auto alive = g_ext_watchdog.ISR_Check(rate_config_.period_s);
++    if (alive != ExtWatchdog::kGood || g_ext_watchdog.locked()) {
++      ISR_ExtNotAlive(alive, data->mode);
++    }
++
+     ISR_DoControl(sin_cos, data);
++    ext_control_steps_ = ext_control_steps_ + 1;
++
++    if (ext_recorder_.ISR_Due(ext_trigger())) { ISR_ExtRecord(); }
+ 
+ #ifdef MOTEUS_PERFORMANCE_MEASURE
+     status_.dwt.control = DWT->CYCCNT;
+ #endif
+ 
+     ISR_MaybeEmitDebug();
++    ext_wire_.ISR_Done(ext_reflex_.stopped() ? kFault : status_.mode);
+ 
+ #ifdef MOTEUS_PERFORMANCE_MEASURE
+     status_.dwt.done = DWT->CYCCNT;
+@@ -850,9 +935,63 @@
+     debug_out_ = 0;
+ #endif
+ 
++    g_ext_watchdog.ISR_Done();
+     NVIC_EnableIRQ(pwm_irqn_);
+   }
+ 
++  // Rare, so left in flash: CCM is nearly full.
++  __attribute__((noinline))
++  void ISR_ExtNotAlive(ExtWatchdog::Result alive, Mode commanded) {
++    if (g_ext_watchdog.locked() && commanded != kStopped) {
++      status_.mode = kFault;
++      status_.fault = errc::kExtWatchdogReset;
++    } else if (alive != ExtWatchdog::kGood &&
++               status_.mode != kStopped && status_.mode != kFault) {
++      status_.mode = kFault;
++      status_.fault = errc::kExtMainStalled;
++      if (alive == ExtWatchdog::kGateGuard) {
++        // The outputs are off already.  Do not turn them on to cool down.
++        status_.fault = errc::kExtGateGuard;
++        status_.cooldown_count = 0;
++      }
++    }
++  }
++
++  // At 1 kHz, so left in flash: CCM is nearly full.
++  __attribute__((noinline))
++  void ISR_ExtRecord() {
++    ext_recorder_.ISR_Update(
++        control_.i_q_A, status_.q_A, status_.d_A, control_.d_V, control_.q_V,
++        status_.position, status_.velocity, status_.bus_V,
++        status_.mode, static_cast<int>(status_.fault), ext_trigger());
++  }
++
++  __attribute__((always_inline))
++  int ext_trigger() const {
++    // Nothing was recorded before a reset, and the record of what comes
++    // later must not be lost to it.
++    if (status_.fault == errc::kExtWatchdogReset) { return 0; }
++    if (status_.mode == kFault) { return static_cast<int>(status_.fault); }
++    if (ext_reflex_.cause()) { return 200 + ext_reflex_.cause(); }
++    return 0;
++  }
++
++  __attribute__((always_inline))
++  const float* ext_analog_inputs() const {
++    return &aux2_port_->status()->analog_inputs[0];
++  }
++
++  // Rare, so left in flash: CCM is nearly full.
++  __attribute__((noinline))
++  void ISR_ExtStop() {
++    if (status_.mode != kStopped && status_.mode != kFault) {
++      status_.mode = kFault;
++      status_.fault = errc::kExtStopInput;
++    }
++    // Off now, without first bringing the current to zero.
++    status_.cooldown_count = 0;
++  }
++
+   void ISR_DoSenseCritical() __attribute__((always_inline)) MOTEUS_CCM_ATTRIBUTE {
+     // ADCs are triggered by hardware: Timer Update -> DMA -> LPTIM1
+     // -> LPTIM1_OUT -> ADCs.  This satisfies STM32G4 errata ES0430
+@@ -1369,6 +1508,7 @@
+   const MotorPosition::Status& position_ = motor_position_->status();
+   Config config_;
+   PositionConfig position_config_;
++  ExtWire ext_wire_;
+ 
+   // Counterpart to isr_motor_position_epoch_ (inherited from
+   // BldcServoControl), only accessed from the main loop.
+@@ -1445,6 +1585,15 @@
+   CommandData* volatile current_data_{&data_buffers_[0]};
+   CommandData* volatile next_data_{&data_buffers_[1]};
+ 
++  volatile uint32_t ext_control_steps_ = 0;
++  ExtTorque ext_torque_;
++  ExtReflex ext_reflex_;
++  ExtRecorder ext_recorder_;
++  ExtDeadtime ext_deadtime_;
++  ExtSync ext_sync_;
++  CommandData waiting_buffer_ = {};
++  CommandData* volatile waiting_data_{&waiting_buffer_};
++
+   // This copy of CommandData exists solely for telemetry, and should
+   // never be read by an ISR.
+   CommandData telemetry_data_;
+@@ -1535,6 +1684,19 @@
+   impl_->Command(data);
+ }
+ 
++void BldcServo::CommandAt(const CommandData& data, int32_t host_us) {
++  impl_->CommandAt(data, host_us);
++}
++
++ExtSync* BldcServo::ext_sync() { return impl_->ext_sync(); }
++uint32_t BldcServo::ext_control_steps() const {
++  return impl_->ext_control_steps();
++}
++ExtReflex* BldcServo::ext_reflex() { return impl_->ext_reflex(); }
++ExtRecorder* BldcServo::ext_recorder() {
++  return impl_->ext_recorder();
++}
++
+ const BldcServo::Status& BldcServo::status() const {
+   return impl_->status();
+ }
+--- a/fw/bldc_servo_control.h
++++ b/fw/bldc_servo_control.h
+@@ -491,10 +491,16 @@
+   }
+ 
+   float current_to_torque(float current) const MOTEUS_CCM_ATTRIBUTE {
++    if (self().ext_torque_.valid()) {
++      return self().ext_torque_.ISR_CurrentToTorque(current);
++    }
+     return torque_model_.current_to_torque(current);
+   }
+ 
+   float torque_to_current(float torque) const MOTEUS_CCM_ATTRIBUTE {
++    if (self().ext_torque_.valid()) {
++      return self().ext_torque_.ISR_TorqueToCurrent(torque);
++    }
+     return torque_model_.torque_to_current(torque);
+   }
+ 
+@@ -879,10 +885,14 @@
+ 
+     const float offset = 0.5f * (pwmmin + pwmmax) - 0.5f;
+ 
++    // The transform's phases b and c are what the status calls 3 and 2.
+     return Vec3{
+-        pwm_in.a - offset,
+-        pwm_in.b - offset,
+-        pwm_in.c - offset};
++        pwm_in.a - offset +
++            self().ext_deadtime_.ISR_Duty(self().status_.cur1_A),
++        pwm_in.b - offset +
++            self().ext_deadtime_.ISR_Duty(self().status_.cur3_A),
++        pwm_in.c - offset +
++            self().ext_deadtime_.ISR_Duty(self().status_.cur2_A)};
+   }
+ 
+   __attribute__((always_inline))
+@@ -941,6 +951,8 @@
+   void ISR_DoCurrent(const SinCos& sin_cos, float i_d_A_in, float i_q_A_in,
+                      float feedforward_velocity_rotor,
+                      bool ignore_position_bounds) MOTEUS_CCM_ATTRIBUTE {
++    i_q_A_in = self().ext_reflex_.ISR_Current(i_q_A_in);
++    if (self().ext_reflex_.stopped()) { i_d_A_in = 0.0f; }
+     if (self().motor_.poles == 0) {
+       self().status_.mode = kFault;
+       self().status_.fault = errc::kMotorNotConfigured;
+@@ -1360,6 +1372,8 @@
+             self().rate_config_.period_s,
+             pid_options) +
+          feedforward_Nm +
++         self().ext_torque_.ISR_Friction(
++             velocity_command, self().position_.velocity, feedforward_Nm) +
+          inertia_feedforward_Nm);
+ 
+     if (std::isfinite(self().config_.fault_position_error) &&
+@@ -1802,6 +1816,13 @@
+       }
+     }
+ 
++    self().ext_reflex_.ISR_Update(
++        self().ext_analog_inputs(), self().position_.velocity);
++    if (self().ext_reflex_.ended() && current_control()) {
++      self().status_.mode = kFault;
++      self().status_.fault = errc::kExtNoPermission;
++    }
++
+     if ((self().status_.mode == kPosition || self().status_.mode == kStayWithinBounds) &&
+         !std::isnan(self().status_.timeout_s) &&
+         self().status_.timeout_s <= 0.0f) {
+--- a/fw/bldc_servo.h
++++ b/fw/bldc_servo.h
+@@ -37,6 +37,10 @@
+ 
+ namespace moteus {
+ 
++class ExtReflex;
++class ExtRecorder;
++class ExtSync;
++
+ /// Implements a closed loop servo around a brushless DC motor.
+ class BldcServo {
+  public:
+@@ -93,6 +97,13 @@
+   void Start();
+   void Command(const CommandData&);
+ 
++  /// Goes up by one at the end of every control step, and only there.
++  uint32_t ext_control_steps() const;
++  ExtReflex* ext_reflex();
++  ExtRecorder* ext_recorder();
++  void CommandAt(const CommandData&, int32_t host_us);
++  ExtSync* ext_sync();
++
+   const Status& status() const;
+   const Config& config() const;
+   const Control& control() const;
+--- a/fw/board_debug.cc
++++ b/fw/board_debug.cc
+@@ -29,6 +29,7 @@
+ #include "fw/bldc_servo.h"
+ #include "fw/bootloader.h"
+ #include "fw/drv8323.h"
++#include "fw/ext_watchdog.h"
+ #include "fw/moteus_hw.h"
+ #include "fw/strtof.h"
+ 
+@@ -984,6 +985,17 @@
+       // Ensure everything is stopped!
+       MoteusEnsureOff();
+ 
++      // Comes back to EnterBootloader below, with no watchdog running.
++      g_ext_watchdog.RestartForUpdate();
++    }
++
++    WriteMessage(response, "ERR unknown command\r\n");
++  }
++
++  void EnterBootloader() {
++    {
++      MoteusEnsureOff();
++
+       // Use indirect call to avoid linker warning about branch to
+       // absolute symbol on Thumb-only CPU (GCC 15+).
+       void (*volatile boot_fn)(uint8_t, USART_TypeDef*, GPIO_TypeDef*, int) =
+@@ -992,8 +1004,6 @@
+       // We should never get here.
+       MJ_ASSERT(false);
+     }
+-
+-    WriteMessage(response, "ERR unknown command\r\n");
+   }
+ 
+   float SampleHistogram(HistogramSource* source, bool x_axis) {
+@@ -1254,4 +1264,6 @@
+ 
+ void BoardDebug::PollMillisecond() { impl_->PollMillisecond(); }
+ 
++void BoardDebug::EnterBootloader() { impl_->EnterBootloader(); }
++
+ }
+--- a/fw/board_debug.h
++++ b/fw/board_debug.h
+@@ -35,6 +35,9 @@
+ 
+   void PollMillisecond();
+ 
++  // Does not return.
++  void EnterBootloader();
++
+  private:
+   class Impl;
+   mjlib::micro::PoolPtr<Impl> impl_;
+--- a/fw/BUILD
++++ b/fw/BUILD
+@@ -115,8 +115,15 @@
+     "drv8323.h",
+     "drv8323.cc",
+     "error.cc",
++    "ext_deadtime.h",
++    "ext_recorder.h",
++    "ext_reflex.h",
++    "ext_sync.h",
++    "ext_torque.h",
++    "ext_watchdog.h",
+     "fxl6408.h",
+     "hardfault.s",
++    "ext_wire.h",
+     "firmware_info.h",
+     "firmware_info.cc",
+     "ic_pz.h",
+--- a/fw/error.h
++++ b/fw/error.h
+@@ -55,6 +55,17 @@
+   kFetJunctionOverTemperature = 51,
+   kMotorOverTemperature = 52,
+ 
++  // fw/ext_watchdog.h
++  kExtWatchdogReset = 63,
++  kExtMainStalled = 64,
++  kExtGateGuard = 65,
++
++  // fw/ext_wire.h
++  kExtStopInput = 66,
++
++  // fw/ext_reflex.h
++  kExtNoPermission = 67,
++
+   // The following are not hard faults, but instead codes that are
+   // presented while in a control mode if some factor is limiting the
+   // total output.
+--- a/fw/ext_deadtime.h
++++ b/fw/ext_deadtime.h
+@@ -0,0 +1,60 @@
++// Added to moteus by an independent study; not part of the vendor firmware.
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++#pragma once
++
++#include <algorithm>
++
++#include "mjlib/base/visitor.h"
++
++#include "fw/ccm.h"
++#include "fw/math.h"
++
++namespace moteus {
++
++/// (e) While both transistors of a leg are off, the current chooses the
++/// output.  Each leg loses time_ns per PWM period in the direction of its
++/// current; add that back.
++class ExtDeadtime {
++ public:
++  struct Config {
++    float time_ns = 0.0f;  // the part that acts: set less turn-off delay
++    float band_A = 0.5f;   // proportional within this, where ripple
++                           // changes the sign within a period
++
++    template <typename Archive>
++    void Serialize(Archive* a) {
++      a->Visit(MJ_NVP(time_ns));
++      a->Visit(MJ_NVP(band_A));
++    }
++  };
++
++  void Update(float pwm_rate_hz) {
++    duty_ = config.time_ns * 1e-9f * pwm_rate_hz;
++    gain_ = config.band_A > 0.0f ? duty_ / config.band_A : 0.0f;
++  }
++
++  __attribute__((always_inline))
++  float ISR_Duty(float current_A) const {
++    return std::min(duty_, std::max(-duty_, current_A * gain_));
++  }
++
++  Config config;
++
++ private:
++  float duty_ = 0.0f;
++  float gain_ = 0.0f;
++};
++
++}
+--- a/fw/ext_recorder.h
++++ b/fw/ext_recorder.h
+@@ -0,0 +1,185 @@
++// Added to moteus by an independent study; not part of the vendor firmware.
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++#pragma once
++
++#include <algorithm>
++#include <cstdint>
++#include <cstring>
++
++#include "mbed.h"
++
++#include "fw/ccm.h"
++
++namespace moteus {
++
++/// (c) What the drive was doing around a fault, or around a request from
++/// the host: 300 samples before and 400 from it on, at 1 kHz, 20 bytes each.
++/// They are in SRAM2, 16k which fw/stm32g474.ld leaves unused.  Only one
++/// record fits, so what happens before it is given back is only counted.
++class ExtRecorder {
++ public:
++  static constexpr int kSamples = 700;
++  static constexpr int kAfter = 400;
++  static constexpr float kRateHz = 1000.0f;
++
++  struct Sample {
++    uint16_t tick;
++    int16_t command_10mA;
++    int16_t q_10mA;
++    int16_t d_10mA;
++    int16_t d_10mV;
++    int16_t q_10mV;
++    uint16_t position;  // 1/65536 rev, wraps
++    int16_t velocity;   // 0.01 rev/s
++    int16_t bus_10mV;
++    uint8_t mode;
++    uint8_t fault;
++  };
++  static_assert(sizeof(Sample) == 20);
++
++  // Causes: a fault code, 200 and more for the reflex, or this.
++  static constexpr int kRequested = 199;
++
++  ExtRecorder() { std::memset(&sample_, 0, sizeof(sample_)); }
++
++  void Update(float rate_hz) { phase_step_ = kRateHz / rate_hz; }
++
++  /// Every control step, after the control law.  Returns true when
++  /// ISR_Update has something to do.  'trigger' is nonzero while there is
++  /// something to record; a rising edge or a change starts a capture.
++  __attribute__((always_inline))
++  bool ISR_Due(int trigger) {
++    phase_ += phase_step_;
++    return phase_ >= 1.0f || trigger != old_trigger_;
++  }
++
++  void ISR_Update(float command_A, float q_A, float d_A, float d_V, float q_V,
++                  float position, float velocity, float bus_V,
++                  int mode, int fault, int trigger) {
++    if (trigger != old_trigger_) {
++      old_trigger_ = trigger;
++      if (trigger) { ISR_Trigger(trigger); }
++    }
++    if (phase_ < 1.0f) { return; }
++    phase_ -= 1.0f;
++    ISR_Store(command_A, q_A, d_A, d_V, q_V, position, velocity, bus_V,
++              mode, fault);
++  }
++
++  /// 0 if nothing is frozen, else sequence << 16 | cause.
++  uint32_t Status() const {
++    return !Frozen() ? 0 : (static_cast<uint32_t>(sequence_) << 16) |
++        static_cast<uint32_t>(cause_ & 0xffff);
++  }
++
++  int samples() const { return Frozen() ? filled_ : 0; }
++  int missed() const { return missed_; }
++
++  /// Word 'word' of the sample 'index' places from the oldest.
++  uint32_t Read(uint32_t index, uint32_t word) const {
++    constexpr uint32_t kWords = sizeof(Sample) / 4;
++    index += word / kWords;
++    if (!Frozen() || index >= static_cast<uint32_t>(filled_)) { return 0; }
++    uint32_t at = index + (filled_ == kSamples ? next_ : 0);
++    if (at >= kSamples) { at -= kSamples; }
++    uint32_t result;
++    std::memcpy(&result,
++                reinterpret_cast<const char*>(&sample_[at]) +
++                4 * (word % kWords), 4);
++    return result;
++  }
++
++  /// Start again.  Refused unless the caller names the record it has read.
++  void Clear(uint32_t sequence) {
++    if (!Frozen() || sequence_ != sequence) { return; }
++    __disable_irq();
++    cause_ = 0;
++    filled_ = 0;
++    next_ = 0;
++    __enable_irq();
++  }
++
++  /// Main loop: record what is happening now, for something only the host
++  /// has noticed.
++  void Request() { requested_ = true; }
++
++ private:
++  bool Frozen() const { return cause_ && remaining_ == 0; }
++
++  void ISR_Store(float command_A, float q_A, float d_A, float d_V, float q_V,
++                 float position, float velocity, float bus_V,
++                 int mode, int fault) {
++    tick_++;
++    if (requested_) {
++      requested_ = false;
++      ISR_Trigger(kRequested);
++    }
++    if (Frozen()) { return; }
++
++    Sample& s = sample_[next_];
++    s.tick = tick_;
++    s.command_10mA = To16(command_A * 100.0f);
++    s.q_10mA = To16(q_A * 100.0f);
++    s.d_10mA = To16(d_A * 100.0f);
++    s.d_10mV = To16(d_V * 100.0f);
++    s.q_10mV = To16(q_V * 100.0f);
++    s.position = static_cast<uint16_t>(
++        static_cast<int32_t>(position * 65536.0f));
++    s.velocity = To16(velocity * 100.0f);
++    s.bus_10mV = To16(bus_V * 100.0f);
++    s.mode = mode;
++    s.fault = fault;
++
++    next_ = next_ == kSamples - 1 ? 0 : next_ + 1;
++    if (filled_ < kSamples) { filled_++; }
++    if (cause_) { remaining_--; }
++  }
++
++  __attribute__((noinline))
++  void ISR_Trigger(int cause) {
++    if (cause_) {
++      missed_++;
++      return;
++    }
++    sequence_++;
++    cause_ = cause;
++    remaining_ = kAfter;
++  }
++
++  __attribute__((always_inline))
++  static int16_t To16(float value) {
++    // The conversion saturates, and gives 0 for NaN.
++    return static_cast<int16_t>(
++        std::min<int32_t>(32767, std::max<int32_t>(
++            -32768, static_cast<int32_t>(value))));
++  }
++
++  float phase_step_ = 0.0f;
++  float phase_ = 0.0f;
++  int32_t old_trigger_ = 0;
++  volatile int32_t remaining_ = 0;
++  volatile int32_t cause_ = 0;
++  int32_t next_ = 0;
++  int32_t filled_ = 0;
++  int32_t missed_ = 0;
++  volatile bool requested_ = false;
++  uint16_t tick_ = 0;
++  uint16_t sequence_ = 0;
++  Sample (&sample_)[kSamples] =
++      *reinterpret_cast<Sample (*)[kSamples]>(0x20014000);
++};
++static_assert(sizeof(ExtRecorder::Sample) * ExtRecorder::kSamples <= 16384);
++
++}
+--- a/fw/ext_reflex.h
++++ b/fw/ext_reflex.h
+@@ -0,0 +1,153 @@
++// Added to moteus by an independent study; not part of the vendor firmware.
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++#pragma once
++
++#include <algorithm>
++#include <cmath>
++#include <cstdint>
++#include <limits>
++
++#include "mbed.h"
++
++#include "mjlib/base/visitor.h"
++
++#include "fw/ccm.h"
++
++namespace moteus {
++
++/// (b) A contact reflex which acts in the control step that sees the
++/// contact, and permission to make torque which expires by itself.
++class ExtReflex {
++ public:
++  struct Config {
++    int8_t force_pin = -1;  // aux2 analog input, -1 for none
++    float force_zero = 0.5f;      // reading (0 to 1) at no force
++    float force_scale_N = 100.0f;  // newtons per unit of reading
++    float force_limit_N = std::numeric_limits<float>::quiet_NaN();
++    float velocity_limit = std::numeric_limits<float>::quiet_NaN();
++
++    // What a trip does: current away from the contact for a time, then
++    // zero until armed again.
++    float retreat_A = 0.0f;
++    float retreat_s = 0.0f;
++
++    // Without a lease no current is made at all.
++    bool require_lease = false;
++
++    template <typename Archive>
++    void Serialize(Archive* a) {
++      a->Visit(MJ_NVP(force_pin));
++      a->Visit(MJ_NVP(force_zero));
++      a->Visit(MJ_NVP(force_scale_N));
++      a->Visit(MJ_NVP(force_limit_N));
++      a->Visit(MJ_NVP(velocity_limit));
++      a->Visit(MJ_NVP(retreat_A));
++      a->Visit(MJ_NVP(retreat_s));
++      a->Visit(MJ_NVP(require_lease));
++    }
++  };
++
++  enum Cause { kNone = 0, kForce = 1, kVelocity = 2, };
++
++  void Update(float period_s) {
++    period_s_ = period_s;
++    limit_ = config.force_limit_N / config.force_scale_N;
++    // aux2 has five analog inputs.  A limit which is not a number never trips.
++    // A retreat lasts only as long as the permission: without one it would
++    // never happen, and nobody would know.
++    bad_ = config.force_pin > 4 ||
++        (config.force_pin >= 0 && !(limit_ > 0.0f)) ||
++        (config.retreat_A != 0.0f && config.retreat_s > 0.0f &&
++         !config.require_lease);
++  }
++
++  /// Main loop.  The upper 16 bits are a number which must be new after
++  /// a trip, so that a repeated old frame cannot clear it.  The lower 16
++  /// are the lease in milliseconds.
++  void Arm(uint32_t value) {
++    const uint32_t token = value >> 16;
++    const bool fresh = token != token_;
++    __disable_irq();
++    // The host is there, so a retreat may go on ...
++    lease_s_ = static_cast<float>(value & 0xffff) * 0.001f;
++    // ... but a trip ends only by a new number, and never during a retreat.
++    if (cause_ == kNone || (fresh && !(retreat_left_s_ > 0.0f))) {
++      token_ = token;
++      cause_ = kNone;
++    }
++    __enable_irq();
++  }
++
++  /// Before the control law, after the sensors are read.
++  void ISR_Update(const float* analog, float velocity) MOTEUS_CCM_ATTRIBUTE {
++    lease_s_ = std::max(0.0f, lease_s_ - period_s_);
++    retreat_left_s_ -= period_s_;
++    if (cause_ == kNone && !bad_) {
++      if (config.force_pin >= 0) {
++        const float force = analog[config.force_pin] - config.force_zero;
++        if (std::abs(force) > limit_) { ISR_Trip(kForce, force); }
++      }
++      if (std::abs(velocity) > config.velocity_limit) {
++        ISR_Trip(kVelocity, velocity);
++      }
++    }
++    const bool lease = lease_s_ > 0.0f;
++    stopped_ = cause_ != kNone || bad_ || (config.require_lease && !lease);
++    ended_ = stopped_ && !(cause_ != kNone && lease && retreat_left_s_ > 0.0f);
++  }
++
++  /// The q axis current to use in place of the requested one.
++  float ISR_Current(float requested) const MOTEUS_CCM_ATTRIBUTE {
++    if (!stopped_) { return requested; }
++    return ended_ ? 0.0f : retreat_A_;
++  }
++
++  bool stopped() const MOTEUS_CCM_ATTRIBUTE {
++    return stopped_;
++  }
++
++  /// Nothing is left to do with the motor on.
++  bool ended() const MOTEUS_CCM_ATTRIBUTE { return ended_; }
++
++  int cause() const { return cause_; }
++  int trips() const { return trips_; }
++  float lease_s() const { return lease_s_; }
++
++  Config config;
++
++ private:
++  // Rare, so left in flash: CCM is nearly full.
++  __attribute__((noinline))
++  void ISR_Trip(Cause cause, float direction) {
++    cause_ = cause;
++    trips_++;
++    retreat_left_s_ = config.retreat_s;
++    retreat_A_ = -std::copysign(config.retreat_A, direction);
++  }
++
++  float period_s_ = 0.0f;
++  float limit_ = std::numeric_limits<float>::quiet_NaN();
++  float lease_s_ = 0.0f;
++  float retreat_left_s_ = 0.0f;
++  float retreat_A_ = 0.0f;
++  uint32_t token_ = 0;
++  int32_t trips_ = 0;
++  Cause cause_ = kNone;
++  volatile bool bad_ = false;
++  bool stopped_ = false;  // both as of the latest control step
++  bool ended_ = false;
++};
++
++}
+--- a/fw/ext_sync.h
++++ b/fw/ext_sync.h
+@@ -0,0 +1,177 @@
++// Added to moteus by an independent study; not part of the vendor firmware.
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++#pragma once
++
++#include <cmath>
++#include <cstdint>
++
++#include "mbed.h"
++
++#include "fw/ccm.h"
++
++namespace moteus {
++
++/// (f) A shared clock from ordinary CAN frames, and commands which wait
++/// for a time on it.
++///
++/// The host puts its clock, in microseconds, in a broadcast frame.  The
++/// control interrupt or the main loop, whichever is first, notices a frame
++/// in the receive FIFO, so arrival is known to within about a step without a
++/// CAN interrupt.  A frame which had to queue behind another is not used.
++class ExtSync {
++ public:
++  static constexpr float kCyclesPerUs = 170.0f;
++  static constexpr float kGainOffset = 0.2f;
++  static constexpr float kGainRate = 0.02f;
++
++  void Start(FDCAN_GlobalTypeDef* can) { can_ = can; }
++
++  void Update(float period_s) {
++    half_step_ = static_cast<int32_t>(0.5f * period_s * 170e6f);
++  }
++
++  /// Every control step.  Returns true when a waiting command is due.
++  bool ISR_Update() MOTEUS_CCM_ATTRIBUTE {
++    const uint32_t now = DWT->CYCCNT;
++    const bool full = can_ && (can_->RXF0S & 0x7f) != 0;
++    if (full && !was_full_) {
++      stamp_ = now;
++      arrivals_ = arrivals_ + 1;
++    }
++    was_full_ = full;
++    if (!pending_ || static_cast<int32_t>(now - due_) < -half_step_) {
++      return false;
++    }
++    pending_ = false;
++    executed_at_ = now;
++    executed_++;
++    return true;
++  }
++
++  /// Main loop: a frame has just been taken from the FIFO.
++  void FrameRead() {
++    frame_seen_ = !queued_;
++    frame_stamp_ = arrivals_ != used_ ? stamp_ : DWT->CYCCNT;
++    used_ = arrivals_;
++    queued_ = (can_->RXF0S & 0x7f) != 0;
++  }
++
++  /// Main loop: the frame said that it arrived at this host time.
++  void HostTime(int32_t host_us) {
++    if (!frame_seen_) {
++      unseen_++;
++      return;
++    }
++    frame_seen_ = false;
++    const float elapsed_us =
++        static_cast<float>(static_cast<int32_t>(frame_stamp_ - ref_cycles_)) /
++        kCyclesPerUs;
++    const float error_us =
++        static_cast<float>(host_us - ref_host_us_) -
++        (ref_fraction_us_ + elapsed_us + elapsed_us * rate_);
++    if (syncs_ == 0 || std::abs(error_us) > 1000.0f ||
++        !(elapsed_us > 0.0f)) {
++      // Too far off to steer: start again.
++      ref_host_us_ = host_us;
++      ref_fraction_us_ = 0.0f;
++      ref_cycles_ = frame_stamp_;
++      rate_ = 0.0f;
++      syncs_ = 1;
++      return;
++    }
++    // Too close together: the jitter of an arrival would look like a rate.
++    if (elapsed_us < 500.0f) { return; }
++    // The second frame gives the first idea of the rate.
++    rate_ += (syncs_ == 1 ? 1.0f : kGainRate) * error_us / elapsed_us;
++    // No pair of sound oscillators differs by 5 %.
++    if (!(std::abs(rate_) < 0.05f)) {
++      rate_ = 0.0f;
++      syncs_ = 0;
++      return;
++    }
++    const float correction = kGainOffset * error_us;
++    // host_us - error_us is what the model said it would be.
++    ref_host_us_ = host_us;
++    ref_fraction_us_ = syncs_ == 1 ? 0.0f : correction - error_us;
++    ref_cycles_ = frame_stamp_;
++    error_us_ = error_us;
++    syncs_++;
++  }
++
++  /// Main loop.  False if there is no clock, or the time is not within
++  /// 100 ms: the command is then not accepted.
++  bool ToCycles(int32_t host_us, uint32_t* due) {
++    const float ahead_us =
++        (static_cast<float>(host_us - ref_host_us_) - ref_fraction_us_) /
++        (1.0f + rate_);
++    *due = ref_cycles_ + static_cast<int32_t>(ahead_us * kCyclesPerUs);
++    const int32_t from_now = static_cast<int32_t>(*due - DWT->CYCCNT);
++    if (syncs_ < 2 || from_now > 17000000 || from_now < -17000000) {
++      refused_++;
++      return false;
++    }
++    if (from_now < 0) { late_++; }
++    return true;
++  }
++
++  void Cancel() { pending_ = false; }
++
++  void Wait(uint32_t due) {
++    due_ = due;
++    pending_ = true;
++  }
++
++  float error_us() const { return error_us_; }
++  float rate() const { return rate_; }
++  int syncs() const { return syncs_; }
++  int unseen() const { return unseen_; }
++  int refused() const { return refused_; }
++  int late() const { return late_; }
++  int executed() const { return executed_; }
++
++  // Captured in the control step which executes a waiting command.
++  float latched_position = 0.0f;
++
++ private:
++  FDCAN_GlobalTypeDef* can_ = nullptr;
++  int32_t half_step_ = 0;
++
++  // Written by the interrupt.
++  volatile uint32_t stamp_ = 0;
++  volatile uint32_t arrivals_ = 0;
++  bool was_full_ = false;
++  uint32_t executed_at_ = 0;
++  int32_t executed_ = 0;
++
++  uint32_t due_ = 0;
++  volatile bool pending_ = false;
++
++  // Main loop only.
++  uint32_t used_ = 0;
++  uint32_t frame_stamp_ = 0;
++  bool frame_seen_ = false;
++  bool queued_ = false;
++  uint32_t ref_cycles_ = 0;
++  int32_t ref_host_us_ = 0;
++  float ref_fraction_us_ = 0.0f;
++  float rate_ = 0.0f;
++  float error_us_ = 0.0f;
++  int32_t syncs_ = 0;
++  int32_t unseen_ = 0;
++  int32_t refused_ = 0;
++  int32_t late_ = 0;
++};
++
++}
+--- a/fw/ext_torque.h
++++ b/fw/ext_torque.h
+@@ -0,0 +1,134 @@
++// Added to moteus by an independent study; not part of the vendor firmware.
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++#pragma once
++
++#include <algorithm>
++#include <array>
++#include <cmath>
++
++#include "mjlib/base/visitor.h"
++
++#include "fw/ccm.h"
++
++namespace moteus {
++
++/// (a) A measured torque curve, and friction compensation whose state
++/// remembers which way the joint was last pushed.
++///
++/// The curve is the rotor torque at evenly spaced phase currents.  The
++/// inverse, which the control interrupt needs, is resampled at evenly
++/// spaced torques whenever the configuration changes, so that neither
++/// direction searches or divides.
++class ExtTorque {
++ public:
++  static constexpr int kPoints = 17;
++
++  struct Config {
++    float max_A = 0.0f;  // current of the last point.  0 disables.
++    std::array<float, kPoints> torque_Nm = {};
++
++    // At the output.  Friction is coulomb + load_coeff * |torque|.
++    float coulomb_Nm = 0.0f;
++    float load_coeff = 0.0f;
++    float viscous = 0.0f;           // Nm per rev/s
++    float presliding_rev = 0.001f;  // travel over which friction reverses
++
++    template <typename Archive>
++    void Serialize(Archive* a) {
++      a->Visit(MJ_NVP(max_A));
++      a->Visit(MJ_NVP(torque_Nm));
++      a->Visit(MJ_NVP(coulomb_Nm));
++      a->Visit(MJ_NVP(load_coeff));
++      a->Visit(MJ_NVP(viscous));
++      a->Visit(MJ_NVP(presliding_rev));
++    }
++  };
++
++  // Main loop, with the control interrupt possibly running: a curve
++  // is only in use while valid_ is set.
++  void Update(float period_s) {
++    valid_ = false;
++    travel_scale_ = config.presliding_rev > 0.0f ?
++        period_s / config.presliding_rev : 0.0f;
++    if (!(config.max_A > 0.0f)) { return; }
++    for (int i = 1; i < kPoints; i++) {
++      if (!(config.torque_Nm[i] > config.torque_Nm[i - 1])) { return; }
++    }
++    constexpr float kLast = static_cast<float>(kPoints - 1);
++    const float step_A = config.max_A / kLast;
++    const float step_Nm = config.torque_Nm[kPoints - 1] / kLast;
++    inv_step_A_ = 1.0f / step_A;
++    inv_step_Nm_ = 1.0f / step_Nm;
++    int left = 0;
++    for (int i = 0; i < kPoints; i++) {
++      const float want = static_cast<float>(i) * step_Nm;
++      while (left < kPoints - 2 && config.torque_Nm[left + 1] < want) {
++        left++;
++      }
++      const float a = config.torque_Nm[left];
++      const float b = config.torque_Nm[left + 1];
++      current_A_[i] =
++          (static_cast<float>(left) + (want - a) / (b - a)) * step_A;
++    }
++    valid_ = true;
++  }
++
++  bool valid() const { return valid_; }
++
++  float ISR_TorqueToCurrent(float torque) const MOTEUS_CCM_ATTRIBUTE {
++    return Sample(current_A_, inv_step_Nm_, torque);
++  }
++
++  float ISR_CurrentToTorque(float current) const MOTEUS_CCM_ATTRIBUTE {
++    return Sample(config.torque_Nm, inv_step_A_, current);
++  }
++
++  /// The torque to add so that the load feels 'torque_Nm'.  Velocity is
++  /// the commanded one when there is one.
++  float ISR_Friction(float command_velocity, float measured_velocity,
++                     float torque_Nm) MOTEUS_CCM_ATTRIBUTE {
++    const float velocity =
++        command_velocity != 0.0f ? command_velocity : measured_velocity;
++    const float travel = velocity * travel_scale_;
++    const float next = state_ + travel - state_ * std::abs(travel);
++    state_ = std::min(1.0f, std::max(-1.0f, next));
++    return state_ * (config.coulomb_Nm +
++                     config.load_coeff * std::abs(torque_Nm)) +
++        velocity * config.viscous;
++  }
++
++  Config config;
++
++ private:
++  static float Sample(const std::array<float, kPoints>& table,
++                      float inv_step, float in)
++      MOTEUS_CCM_NOINLINE_ATTRIBUTE {
++    const float x = std::abs(in) * inv_step;
++    // Beyond the last point the last segment is extended.
++    const int left = std::min(kPoints - 2, static_cast<int>(x));
++    const float a = table[left];
++    return std::copysign(
++        a + (table[left + 1] - a) * (x - static_cast<float>(left)), in);
++  }
++
++  volatile bool valid_ = false;
++  float inv_step_A_ = 0.0f;
++  float inv_step_Nm_ = 0.0f;
++  float travel_scale_ = 0.0f;
++  float state_ = 0.0f;  // -1 to 1
++  std::array<float, kPoints> current_A_ = {};
++};
++
++}
+--- a/fw/ext_watchdog.h
++++ b/fw/ext_watchdog.h
+@@ -0,0 +1,187 @@
++// Added to moteus by an independent study; not part of the vendor firmware.
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++#pragma once
++
++#include "mbed.h"
++
++#include "fw/ccm.h"
++
++namespace moteus {
++
++/// Three independent timers which must be told, by every control
++/// interrupt, that the drive is still working.  Page numbers are
++/// RM0440 Rev 9.
++///
++///  1. Gate guard. TIM6 counts microseconds; the interrupt rewinds it.
++///     If it ever overflows, its DMA request writes the "all off" pin
++///     low.  No instruction has to run, and nothing is reset.
++///  2. WWDG, from the bus clock: resets the chip.
++///  3. IWDG, from its own oscillator: resets the chip even when the
++///     main clock has stopped (p. 1556).
++///
++/// The interrupt only does so while the main loop is making progress.
++class ExtWatchdog {
++ public:
++  // Nominal times.  The control interrupt runs every 33 to 67 us.
++  static constexpr uint32_t kGuardUs = 200;
++  static constexpr uint32_t kWwdgCounts = 6;     // x 4096 / 85 MHz = 241-289 us
++  static constexpr uint32_t kIwdgReload = 7;     // x 4 / 32 kHz = 0.88-1.0 ms
++  // A healthy main loop is away for up to 16 ms while it formats 2 kB
++  // of settings text ("conf enumerate").  5 ms stopped a good motor.
++  // With the main loop stuck, motor control and its own command timeout
++  // (0.1 s) still work, so this limit can wait.
++  static constexpr float kMainFaultS = 0.030f;   // turn the motor off, report
++  static constexpr float kMainResetS = 0.150f;   // give up and restart
++  static constexpr float kSaveResetS = 0.400f;   // the same during a save
++
++  static constexpr uint32_t kUpdateMagic = 0xb007f1a5;
++
++  /// Call first thing.  Notes why we started, and whether that was in
++  /// order to update the firmware.
++  void Boot() {
++    __HAL_RCC_PWR_CLK_ENABLE();
++    __HAL_RCC_RTCAPB_CLK_ENABLE();
++    locked_ = (RCC->CSR & (RCC_CSR_IWDGRSTF | RCC_CSR_WWDGRSTF)) != 0;
++    RCC->CSR |= RCC_CSR_RMVF;
++    update_ = TAMP->BKP0R == kUpdateMagic;
++    if (update_) {
++      PWR->CR1 |= PWR_CR1_DBP;
++      TAMP->BKP0R = 0;
++    }
++  }
++
++  /// After a watchdog reset the drive has forgotten which turn it is on,
++  /// and a host which noticed nothing is still sending positions.  Stay
++  /// off, whatever is commanded, until the host sends a stop.
++  bool locked() const { return locked_; }
++  void Acknowledge() { locked_ = false; }
++
++  bool update() const { return update_; }
++
++  /// The bootloader never feeds a watchdog and none can be stopped
++  /// (p. 1557, 1566), so it has to be entered from a fresh start.
++  void RestartForUpdate() {
++    PWR->CR1 |= PWR_CR1_DBP;
++    TAMP->BKP0R = kUpdateMagic;
++    (void) TAMP->BKP0R;
++    NVIC_SystemReset();
++  }
++
++  /// Call once the control interrupt is running.
++  void Start(PinName all_off) {
++    // Do not reset while a debugger has the processor halted, but let the
++    // gate guard run: a halted processor leaves the transistors as they are.
++    DBGMCU->APB1FZR1 |=
++        DBGMCU_APB1FZR1_DBG_IWDG_STOP | DBGMCU_APB1FZR1_DBG_WWDG_STOP;
++
++    // DMA2 channels 6 to 8 are not used by the rest of the firmware.
++    __HAL_RCC_DMA2_CLK_ENABLE();
++    __HAL_RCC_DMAMUX1_CLK_ENABLE();
++    GPIO_TypeDef* const port = reinterpret_cast<GPIO_TypeDef*>(
++        GPIOA_BASE + (GPIOB_BASE - GPIOA_BASE) * STM_PORT(all_off));
++    all_off_value_ = 1u << (STM_PIN(all_off) + 16);
++    DMA2_Channel8->CCR = 0;
++    DMAMUX1_Channel15->CCR = DMA_REQUEST_TIM6_UP;
++    DMA2_Channel8->CPAR = reinterpret_cast<uint32_t>(&port->BSRR);
++    DMA2_Channel8->CMAR = reinterpret_cast<uint32_t>(&all_off_value_);
++    DMA2_Channel8->CNDTR = 1;
++    DMA2_Channel8->CCR =
++        DMA_CCR_CIRC | DMA_CCR_DIR | (3 << DMA_CCR_PL_Pos) |
++        (2 << DMA_CCR_MSIZE_Pos) | (2 << DMA_CCR_PSIZE_Pos) | DMA_CCR_EN;
++
++    __HAL_RCC_TIM6_CLK_ENABLE();
++    TIM6->CR1 = TIM_CR1_URS;  // only an overflow requests DMA
++    TIM6->PSC = SystemCoreClock / 1000000 - 1;
++    TIM6->ARR = kGuardUs - 1;
++    TIM6->EGR = TIM_EGR_UG;
++    TIM6->SR = 0;
++    TIM6->DIER = TIM_DIER_UDE;
++
++    IWDG->KR = 0xcccc;
++    IWDG->KR = 0x5555;
++    IWDG->PR = 0;
++    IWDG->RLR = kIwdgReload;
++    while (IWDG->SR != 0) {}
++
++    __HAL_RCC_WWDG_CLK_ENABLE();
++    __disable_irq();
++    WWDG->CFR = 0x7f;  // no closed window, divider 1
++    Feed();
++    TIM6->CR1 |= TIM_CR1_CEN;
++    running_ = true;
++    __enable_irq();
++  }
++
++  /// From the main loop, once a millisecond, after everything else.
++  void MainProgress() { main_count_ = main_count_ + 1; }
++
++  /// A flash erase or write stops the main loop for tens of
++  /// milliseconds.  That is only allowed as long as kMainResetS.
++  void FlashBusy(bool busy) {
++    // Finishing counts as progress.  Otherwise the interrupt would see
++    // the whole wait as a stall before the main loop comes round again.
++    MainProgress();
++    reset_s_ = busy ? kSaveResetS : kMainResetS;
++    flash_busy_ = busy;
++  }
++
++  enum Result { kGood, kMainStalled, kGateGuard };
++
++  /// At the start of the control calculation.
++  __attribute__((always_inline))
++  Result ISR_Check(float period_s) {
++    if (!running_) { return kGood; }
++    const uint32_t count = main_count_;
++    if (count != seen_) {
++      seen_ = count;
++      age_s_ = 0.0f;
++    } else {
++      age_s_ += period_s;
++    }
++    if (TIM6->SR & TIM_SR_UIF) {
++      TIM6->SR = 0;
++      return kGateGuard;
++    }
++    return (age_s_ > kMainFaultS && !flash_busy_) ? kMainStalled : kGood;
++  }
++
++  /// When the control calculation is complete.
++  __attribute__((always_inline))
++  void ISR_Done() {
++    if (running_ && age_s_ < reset_s_) { Feed(); }
++  }
++
++ private:
++  __attribute__((always_inline))
++  static void Feed() {
++    TIM6->CNT = 0;
++    IWDG->KR = 0xaaaa;
++    WWDG->CR = WWDG_CR_WDGA | (0x3f + kWwdgCounts);
++  }
++
++  volatile uint32_t main_count_ = 0;
++  volatile bool running_ = false;
++  volatile bool flash_busy_ = false;
++  volatile float reset_s_ = kMainResetS;
++  bool update_ = false;
++  volatile bool locked_ = false;
++  uint32_t all_off_value_ = 0;
++  uint32_t seen_ = 0;
++  float age_s_ = 0.0f;
++};
++
++extern ExtWatchdog g_ext_watchdog;
++
++}
+--- a/fw/ext_wire.h
++++ b/fw/ext_wire.h
+@@ -0,0 +1,165 @@
++// Added to moteus by an independent study; not part of the vendor firmware.
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++#pragma once
++
++#include "mbed.h"
++
++#include "mjlib/base/visitor.h"
++
++#include "fw/aux_common.h"
++#include "fw/bldc_servo_structs.h"
++#include "fw/measured_hw_rev.h"
++
++namespace moteus {
++
++/// A wire to the rest of the robot which does not use the bus.
++///
++/// Health output: the level changes at the end of every control step in
++/// which the drive has no fault and is making commanded torque.  A
++/// receiver which misses edges closes the brakes.  A level could not do
++/// this: a frozen program would leave it as it was.
++///
++/// Stop input: held low by the robot to let the motor run.  When it is high
++/// or open for two control steps in a row the transistors are turned off
++/// and stay off until the host sends a stop and then a new command.  The
++/// health output stops too, so opening this wire once at every power-up
++/// tests both wires and the code between them.
++class ExtWire {
++ public:
++  struct Config {
++    // 0: not used.  10 + n: aux1.pins.n, 20 + n: aux2.pins.n.  That pin
++    // must have mode "nc", or it will not be used.
++    uint32_t health_pin = 0;
++    uint32_t stop_pin = 0;
++
++    template <typename Archive>
++    void Serialize(Archive* a) {
++      a->Visit(MJ_NVP(health_pin));
++      a->Visit(MJ_NVP(stop_pin));
++    }
++  };
++
++  Config config;
++
++  /// From the main loop, once a millisecond.  Cheap unless a setting changed.
++  void Poll(const aux::AuxConfig& aux1, const aux::AuxConfig& aux2) {
++    // Loading an aux setting makes all pins of that connector analog.
++    // There an input reads 0, which would mean "run".
++    if (stop_ != NC && Mode(stop_) != 0) {
++      refuse_ = true;
++      stop_ = NC;
++    }
++    if (health_ != NC && Mode(health_) != 1) {
++      health_mask_ = 0;
++      health_ = NC;
++    }
++
++    const PinName health = Find(config.health_pin, aux1, aux2);
++    if (health != health_) {
++      health_mask_ = 0;
++      health_ = health;
++      if (health != NC) {
++        gpio_t gpio;
++        gpio_init_out(&gpio, health);
++        health_port_ = Port(health);
++        health_mask_ = 1u << STM_PIN(health);
++      }
++    }
++
++    const PinName stop = Find(config.stop_pin, aux1, aux2);
++    // An input which was asked for and cannot be had keeps the motor off.
++    const bool refuse = config.stop_pin != 0 && stop == NC;
++    if (stop != stop_ || refuse != refuse_) {
++      stop_mask_ = 0;
++      stop_ = stop;
++      if (stop != NC) {
++        gpio_t gpio;
++        gpio_init_in_ex(&gpio, stop, PullUp);
++        stop_port_ = Port(stop);
++        stop_mask_ = 1u << STM_PIN(stop);
++      }
++      refuse_ = refuse;
++    }
++  }
++
++  /// Before the control calculation: may the motor run?
++  __attribute__((always_inline))
++  bool ISR_MustStop() {
++    const uint32_t mask = stop_mask_;
++    const bool high = mask && (stop_port_->IDR & mask);
++    const bool stop = (high && was_high_) || refuse_;
++    was_high_ = high;
++    return stop;
++  }
++
++  /// At the very end of a control step.
++  __attribute__((always_inline))
++  void ISR_Done(BldcServoMode mode) {
++    const uint32_t mask = health_mask_;
++    if (mask && ((kHealthy >> mode) & 1)) {
++      health_port_->BSRR = (health_port_->ODR & mask) ? (mask << 16) : mask;
++    }
++  }
++
++ private:
++  // Not among them: stopped, any fault, starting up, calibrating, open loop
++  // modes, brake, and position timeout, in which the host has gone.
++  static constexpr uint32_t kHealthy =
++      (1u << kCurrent) | (1u << kPosition) |
++      (1u << kZeroVelocity) | (1u << kStayWithinBounds);
++
++  static GPIO_TypeDef* Port(PinName pin) {
++    return reinterpret_cast<GPIO_TypeDef*>(
++        GPIOA_BASE + (GPIOB_BASE - GPIOA_BASE) * STM_PORT(pin));
++  }
++
++  // 0: input, 1: output, 2: other function, 3: analog.
++  static uint32_t Mode(PinName pin) {
++    return (Port(pin)->MODER >> (2 * STM_PIN(pin))) & 3;
++  }
++
++  // Pins of n1, c1 and x1 which have no pull-up resistor in use and are
++  // not needed by the onboard encoder: fw/moteus_controller.cc, and the
++  // maker's board files.
++  static PinName Find(uint32_t number,
++                      const aux::AuxConfig& aux1, const aux::AuxConfig& aux2) {
++    if (g_measured_hw_family < 1 || g_measured_hw_family > 3) { return NC; }
++    const auto& port = number < 20 ? aux1 : aux2;
++    if (number < 10 || number % 10 >= port.pins.size() ||
++        port.pins[number % 10].mode != aux::Pin::kNC ||
++        port.rs422) {  // would let the RS422 chip drive aux1 D
++      return NC;
++    }
++    switch (number) {
++      case 13: { return PA_15; }  // aux1 D
++      case 14: { return PB_3; }   // aux1 E
++      case 20: { return PF_1; }   // aux2 A
++      case 23: { return PB_7; }   // aux2 D
++    }
++    return NC;
++  }
++
++  PinName health_ = NC;
++  GPIO_TypeDef* health_port_ = nullptr;
++  volatile uint32_t health_mask_ = 0;
++
++  PinName stop_ = NC;
++  GPIO_TypeDef* stop_port_ = nullptr;
++  volatile uint32_t stop_mask_ = 0;
++  volatile bool refuse_ = false;
++  bool was_high_ = false;
++};
++
++}
+--- a/fw/moteus.cc
++++ b/fw/moteus.cc
+@@ -29,6 +29,7 @@
+ 
+ #include "fw/board_debug.h"
+ #include "fw/clock_manager.h"
++#include "fw/ext_watchdog.h"
+ #include "fw/firmware_info.h"
+ #include "fw/git_info.h"
+ #include "fw/millisecond_timer.h"
+@@ -147,6 +148,7 @@
+ volatile uint8_t g_measured_hw_rev;
+ volatile uint8_t g_measured_hw_pins;
+ MoteusHwPins g_hw_pins;
++ExtWatchdog g_ext_watchdog;
+ }
+ 
+ namespace {
+@@ -178,6 +180,7 @@
+ #endif
+ 
+   SetupClock();
++  g_ext_watchdog.Boot();
+ 
+   // I initially used a Ticker here to enqueue events at 1ms
+   // intervals.  However, it introduced jitter into the current
+@@ -219,7 +222,8 @@
+   // Turn on our power light.
+   DigitalOut power_led(g_hw_pins.power_led, 0);
+ 
+-  micro::SizedPool<24000> pool;
++  // 24000 bytes are 24 too few for the additions together.
++  micro::SizedPool<26000> pool;
+ 
+   FDCan fdcan([]() {
+       FDCan::Options options;
+@@ -361,6 +365,9 @@
+   command_manager.AsyncStart();
+   multiplex_protocol.Start(moteus_controller.multiplex_server());
+ 
++  if (g_ext_watchdog.update()) { board_debug.EnterBootloader(); }
++  g_ext_watchdog.Start(g_hw_pins.drv8323_hiz);
++
+   auto old_time = timer.read_us();
+ 
+   for (;;) {
+@@ -386,6 +393,7 @@
+       board_debug.PollMillisecond();
+       system_info.SetCanResetCount(multi_transport.can_reset_count());
+       timer.AdvanceMsSinceBoot();
++      g_ext_watchdog.MainProgress();
+ 
+       old_time += 1000;
+     }
+--- a/fw/moteus_controller.cc
++++ b/fw/moteus_controller.cc
+@@ -18,6 +18,9 @@
+ 
+ #include "fw/aux_port.h"
+ #include "fw/drv8323.h"
++#include "fw/ext_reflex.h"
++#include "fw/ext_recorder.h"
++#include "fw/ext_sync.h"
+ #include "fw/fxl6408.h"
+ #include "fw/math.h"
+ #include "fw/moteus_hw.h"
+@@ -602,7 +605,12 @@
+     // Check to see if we have a command to send out.
+     if (command_valid_) {
+       command_valid_ = false;
+-      bldc_.Command(command_);
++      if (command_at_) {
++        command_at_ = false;
++        bldc_.CommandAt(command_, command_at_us_);
++      } else {
++        bldc_.Command(command_);
++      }
+     }
+     aux1_port_.Poll();
+     aux2_port_.Poll();
+@@ -617,6 +625,8 @@
+   }
+ 
+   void StartFrame() override {
++    command_at_ = false;
++    bldc_.ext_sync()->FrameRead();
+     command_valid_ = false;
+     discard_all_ = false;
+   }
+@@ -629,11 +639,68 @@
+     return kAccept;
+   }
+ 
++  // Registers of the additions.  Each is a 32 bit integer or a float,
++  // whatever type was asked for, unless it says otherwise.
++  static constexpr uint32_t kExtFirst = 0x180;
++  static constexpr uint32_t kExtLast = 0x200;
++
++  static int32_t ExtInt(const Value& value) {
++    return std::visit([](auto a) { return static_cast<int32_t>(a); }, value);
++  }
++
++  WriteAction ExtWrite(uint32_t reg, const Value& value)
++      __attribute__((noinline)) {
++    [[maybe_unused]] const int32_t v = ExtInt(value);
++    switch (reg) {
++      case 0x180: { bldc_.ext_reflex()->Arm(v); return kSuccess; }
++      case 0x190: { bldc_.ext_recorder()->Clear(v); return kSuccess; }
++      case 0x191: { ext_record_index_ = v; return kSuccess; }
++      case 0x194: { bldc_.ext_recorder()->Request(); return kSuccess; }
++      case 0x1d0: { bldc_.ext_sync()->HostTime(v); return kSuccess; }
++      case 0x1d1: {
++        command_at_ = true;
++        command_at_us_ = v;
++        return kSuccess;
++      }
++    }
++    return kUnknownRegister;
++  }
++
++  multiplex::MicroServer::ReadResult ExtRead(uint32_t reg, size_t type)
++      __attribute__((noinline)) {
++    [[maybe_unused]] auto vi32 =
++        [](auto v) { return Value(static_cast<int32_t>(v)); };
++    if (reg >= 0x1a0 && reg < 0x1c0) {
++      return vi32(bldc_.ext_recorder()->Read(ext_record_index_, reg - 0x1a0));
++    }
++    switch (reg) {
++      case 0x180: { return Value(bldc_.ext_reflex()->lease_s()); }
++      case 0x181: { return vi32(bldc_.ext_reflex()->cause()); }
++      case 0x182: { return vi32(bldc_.ext_reflex()->trips()); }
++      case 0x190: { return vi32(bldc_.ext_recorder()->Status()); }
++      case 0x192: { return vi32(bldc_.ext_recorder()->missed()); }
++      case 0x193: { return vi32(bldc_.ext_recorder()->samples()); }
++      case 0x1d0: { return vi32(bldc_.ext_sync()->syncs()); }
++      case 0x1d1: { return vi32(bldc_.ext_sync()->executed()); }
++      case 0x1d2: { return Value(bldc_.ext_sync()->error_us()); }
++      case 0x1d3: { return Value(bldc_.ext_sync()->rate()); }
++      case 0x1d4: { return vi32(bldc_.ext_sync()->unseen()); }
++      case 0x1d5: { return vi32(bldc_.ext_sync()->refused()); }
++      case 0x1d6: { return vi32(bldc_.ext_sync()->late()); }
++      case 0x1d7: { return Value(bldc_.ext_sync()->latched_position); }
++      // The lowest 8, 16 or 32 bits, as asked for.
++      case 0x1e0: { return IntMapping(bldc_.ext_control_steps(), type); }
++    }
++    return static_cast<uint32_t>(1);
++  }
++
+   WriteAction Write(multiplex::MicroServer::Register reg,
+                     const multiplex::MicroServer::Value& value) override
+       __attribute__ ((optimize("O3"))){
+     if (discard_all_) { return kDiscardRemaining; }
+ 
++    if (reg >= kExtFirst && reg < kExtLast) { return ExtWrite(reg, value); }
++
+     switch (static_cast<Register>(reg)) {
+       case Register::kMode: {
+         const auto new_mode_int = ReadIntMapping(value);
+@@ -943,6 +1010,10 @@
+ 
+     auto vi32 = [](auto v) { return Value(static_cast<int32_t>(v)); };
+ 
++    if (reg >= kExtFirst && reg < kExtLast) {
++      return const_cast<Impl*>(this)->ExtRead(reg, type);
++    }
++
+     switch (static_cast<Register>(reg)) {
+       case Register::kMode: {
+         return IntMapping(static_cast<int8_t>(bldc_.status().mode), type);
+@@ -1323,6 +1394,9 @@
+   Uuid* const uuid_;
+ 
+   bool command_valid_ = false;
++  uint32_t ext_record_index_ = 0;
++  bool command_at_ = false;
++  int32_t command_at_us_ = 0;
+   bool discard_all_ = false;
+   BldcServo::CommandData command_;
+ 
+--- a/fw/moteus_hw.cc
++++ b/fw/moteus_hw.cc
+@@ -750,6 +750,15 @@
+ // window the GPIOs are still in MCU reset state and the on-board
+ // pull-downs hold the driver off, so there is nothing to disable.
+ void MoteusEnsureOff() {
++  // We want to ensure that our primary interrupt is not running.
++  // Which one it is could vary, so just turn them all off.  This has
++  // to come first, or it could turn the outputs back on.
++  NVIC_DisableIRQ(TIM1_UP_TIM16_IRQn);
++  NVIC_DisableIRQ(TIM2_IRQn);
++  NVIC_DisableIRQ(TIM3_IRQn);
++  NVIC_DisableIRQ(TIM4_IRQn);
++  NVIC_DisableIRQ(TIM5_IRQn);
++
+   if (moteus::g_hw_pins.drv8323_enable != NC) {
+     gpio_t power;
+     gpio_init_out(&power, moteus::g_hw_pins.drv8323_hiz);
+@@ -760,14 +769,6 @@
+     gpio_init_out(&enable, moteus::g_hw_pins.drv8323_enable);
+     gpio_write(&enable, 0);
+   }
+-
+-  // We want to ensure that our primary interrupt is not running.
+-  // Which one it is could vary, so just turn them all off.
+-  NVIC_DisableIRQ(TIM1_UP_TIM16_IRQn);
+-  NVIC_DisableIRQ(TIM2_IRQn);
+-  NVIC_DisableIRQ(TIM3_IRQn);
+-  NVIC_DisableIRQ(TIM4_IRQn);
+-  NVIC_DisableIRQ(TIM5_IRQn);
+ }
+ 
+ }
+--- a/fw/stm32g474.ld
++++ b/fw/stm32g474.ld
+@@ -55,8 +55,126 @@
+     } >FLASH_ISR
+ }
+ 
+-/* And now delegate everything else to the regular mbed linker script */
+-INCLUDE external/com_github_ARMmbed_mbed-g4/linker_script.ld
++/* The rest is the script which mbed generates, with one change.
++
++   Settings are saved in bank 2 of the flash, from 0x8040000 on.  While a
++   page there is erased (up to 24.5 ms) or written, any read of bank 2
++   stops the processor (RM0440 Rev 9 p. 103), and the control interrupt
++   with it.  So all constants come first, and then all code but some that
++   never runs during a save: the text console, telemetry, the C library and
++   C++ exceptions.  This is part of .text because moteus_tool only writes
++   sections it knows by name. */
++STACK_SIZE = 0x400;
++MEMORY
++{
++  FLASH (rx) : ORIGIN = 0x8010000, LENGTH = 0x0070000
++  RAM (rwx) : ORIGIN = 0x20000200, LENGTH = 96k - (0x200+0x0)
++  CCMRAM (xrw) : ORIGIN = 0x10000000, LENGTH = 32k
++}
++ENTRY(Reset_Handler)
++SECTIONS
++{
++    .text :
++    {
++        *(.rodata*)
++        *(EXCLUDE_FILE(*board_debug.o *libc.a:* *libstdc++.a:* *libsupc++.a:*
++                       *libserializable_handler.a:* *libcommand_manager.a:*
++                       *libpersistent_config.a:* *libtelemetry_manager.a:*) .text*)
++        *libc.a:*mem*(.text*)
++        *libc.a:*errno*(.text*)
++        __bank1_only_end = .;
++        *(.text*)
++        KEEP(*(.init))
++        KEEP(*(.fini))
++        *crtbegin.o(.ctors)
++        *crtbegin?.o(.ctors)
++        *(EXCLUDE_FILE(*crtend?.o *crtend.o) .ctors)
++        *(SORT(.ctors.*))
++        *(.ctors)
++        *crtbegin.o(.dtors)
++        *crtbegin?.o(.dtors)
++        *(EXCLUDE_FILE(*crtend?.o *crtend.o) .dtors)
++        *(SORT(.dtors.*))
++        *(.dtors)
++        KEEP(*(.eh_frame*))
++    } > FLASH
++    .ARM.extab :
++    {
++        *(.ARM.extab* .gnu.linkonce.armextab.*)
++    } > FLASH
++    __exidx_start = .;
++    .ARM.exidx :
++    {
++        *(.ARM.exidx* .gnu.linkonce.armexidx.*)
++    } > FLASH
++    __exidx_end = .;
++    __etext = .;
++    _sidata = .;
++    .data :
++    {
++        __data_start__ = .;
++        _sdata = .;
++        *(vtable)
++        *(.data*)
++        . = ALIGN(8);
++        PROVIDE_HIDDEN (__preinit_array_start = .);
++        KEEP(*(.preinit_array))
++        PROVIDE_HIDDEN (__preinit_array_end = .);
++        . = ALIGN(8);
++        PROVIDE_HIDDEN (__init_array_start = .);
++        KEEP(*(SORT(.init_array.*)))
++        KEEP(*(.init_array))
++        PROVIDE_HIDDEN (__init_array_end = .);
++        . = ALIGN(8);
++        PROVIDE_HIDDEN (__fini_array_start = .);
++        KEEP(*(SORT(.fini_array.*)))
++        KEEP(*(.fini_array))
++        PROVIDE_HIDDEN (__fini_array_end = .);
++        KEEP(*(.jcr*))
++        . = ALIGN(8);
++        __data_end__ = .;
++        _edata = .;
++    } > RAM AT> FLASH
++    _siccmram = LOADADDR(.ccmram);
++    .ccmram :
++    {
++        . = ALIGN(8);
++        _sccmram = .;
++        *(.ccmram)
++        *(.ccmram*)
++        . = ALIGN(8);
++        _eccmram = .;
++    } >CCMRAM AT> FLASH
++    .bss :
++    {
++        . = ALIGN(8);
++        __bss_start__ = .;
++        _sbss = .;
++        *(.bss*)
++        *(COMMON)
++        . = ALIGN(8);
++        __bss_end__ = .;
++        _ebss = .;
++    } > RAM
++    .heap (COPY):
++    {
++        __end__ = .;
++        end = __end__;
++        *(.heap*)
++        . = ORIGIN(RAM) + LENGTH(RAM) - STACK_SIZE;
++        __HeapLimit = .;
++    } > RAM
++    .stack_dummy (COPY):
++    {
++        *(.stack*)
++    } > RAM
++    __StackTop = ORIGIN(RAM) + LENGTH(RAM);
++    _estack = __StackTop;
++    __StackLimit = __StackTop - STACK_SIZE;
++    PROVIDE(__stack = __StackTop);
++    ASSERT(__StackLimit >= __HeapLimit, "region RAM overflowed with stack")
++}
++ASSERT(__bank1_only_end <= 0x8040000, "code needed during a settings save is in flash bank 2")
+ 
+ /* Keep the stack, and with it everything main() allocates there,
+    within SRAM1.  SRAM2, which is the last 16k of what the mbed script
+--- a/fw/stm32g4_flash.h
++++ b/fw/stm32g4_flash.h
+@@ -18,6 +18,8 @@
+ 
+ #include "mjlib/micro/flash.h"
+ 
++#include "fw/ext_watchdog.h"
++
+ namespace moteus {
+ 
+ class Stm32G4Flash : public mjlib::micro::FlashInterface {
+@@ -49,6 +51,10 @@
+   }
+ 
+   void Unlock() override {
++    g_ext_watchdog.FlashBusy(true);
++    // ES0430 Rev 10 section 2.2.2: reading one bank while the other is
++    // written can corrupt the data cache.
++    __HAL_FLASH_DATA_CACHE_DISABLE();
+     HAL_FLASH_Unlock();
+   }
+ 
+@@ -57,6 +63,9 @@
+       FlushWord();
+     }
+     HAL_FLASH_Lock();
++    __HAL_FLASH_DATA_CACHE_RESET();
++    __HAL_FLASH_DATA_CACHE_ENABLE();
++    g_ext_watchdog.FlashBusy(false);
+   }
+ 
+   void ProgramByte(char* ptr, uint8_t value) override {

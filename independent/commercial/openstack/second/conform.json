@@ -1,0 +1,333 @@
+{
+ "command": "independent/commercial/bin/light python3 -B -m independent.commercial.openstack.second.conform DRIVE --save",
+ "label": "our simulation; vendor code executed except own_board",
+ "want": {
+  "answers": "newest answer at most 3 cycles old",
+  "values": "angle, speed, torque, current, supply and temperature all present",
+  "off": "says it is off before it is switched on",
+  "stiffness": "torque for each radian of error within 15 % of the joint file",
+  "share": "half stiffness gives half, within 15 %",
+  "torque": "an extra 1 N.m arrives, within 0.15",
+  "ceiling": "torque stays within 10 % of a 1.5 N.m limit sent with the command",
+  "velocity": "lags a target moving at 1 rad/s by less than half of damping / stiffness",
+  "expiry": "torque ends within 0.04 s of the 0.1 s time-out",
+  "told": "says that its time ran out",
+  "latched": "a late command does not switch it on again",
+  "restart": "holds again after stop and start",
+  "marks": "every answer carries the right mark",
+  "names": "every fault code has a neutral name",
+  "slip": "notices a slipped position sensor"
+ },
+ "drives": {
+  "moteus": {
+   "answers": {
+    "verdict": "meets",
+    "found": "2.0 ms old at most"
+   },
+   "values": {
+    "verdict": "meets",
+    "found": ""
+   },
+   "off": {
+    "verdict": "meets",
+    "found": ""
+   },
+   "stiffness": {
+    "verdict": "meets",
+    "found": "512 of 516 N.m/rad"
+   },
+   "share": {
+    "verdict": "meets",
+    "found": "257 of 258 N.m/rad"
+   },
+   "torque": {
+    "verdict": "meets",
+    "found": "1.01 N.m"
+   },
+   "ceiling": {
+    "verdict": "meets",
+    "found": "1.63 N.m with a limit of 1.5"
+   },
+   "velocity": {
+    "verdict": "meets",
+    "found": "1.4 mrad; damping / stiffness is 12.5"
+   },
+   "expiry": {
+    "verdict": "meets",
+    "found": "2.34 N.m before, 0.00 after"
+   },
+   "told": {
+    "verdict": "meets",
+    "found": "after 100 ms"
+   },
+   "latched": {
+    "verdict": "meets",
+    "found": "0.00 N.m after a late command"
+   },
+   "restart": {
+    "verdict": "meets",
+    "found": ""
+   },
+   "marks": {
+    "verdict": "meets",
+    "found": "0 wrong, 0 missing"
+   },
+   "names": {
+    "verdict": "meets",
+    "found": "21 codes"
+   },
+   "slip": {
+    "verdict": "declared",
+    "found": ""
+   }
+  },
+  "vesc_position": {
+   "answers": {
+    "verdict": "meets",
+    "found": "1.0 ms old at most"
+   },
+   "values": {
+    "verdict": "meets",
+    "found": ""
+   },
+   "off": {
+    "verdict": "declared",
+    "found": "no message says so"
+   },
+   "stiffness": {
+    "verdict": "meets",
+    "found": "508 of 516 N.m/rad"
+   },
+   "share": {
+    "verdict": "declared",
+    "found": "VESC position has no per-command stiffness"
+   },
+   "torque": {
+    "verdict": "declared",
+    "found": "0.00 N.m"
+   },
+   "ceiling": {
+    "verdict": "declared",
+    "found": "1.60 N.m with a limit of 1.5, set beforehand"
+   },
+   "velocity": {
+    "verdict": "meets",
+    "found": "1.0 mrad; damping / stiffness is 12.5"
+   },
+   "expiry": {
+    "verdict": "BREAKS",
+    "found": "2.16 N.m before, 1.94 after"
+   },
+   "told": {
+    "verdict": "meets",
+    "found": "after 114 ms"
+   },
+   "latched": {
+    "verdict": "declared",
+    "found": "2.16 N.m after a late command"
+   },
+   "restart": {
+    "verdict": "meets",
+    "found": ""
+   },
+   "marks": {
+    "verdict": "declared",
+    "found": "answers carry none"
+   },
+   "names": {
+    "verdict": "meets",
+    "found": "34 codes"
+   },
+   "slip": {
+    "verdict": "declared",
+    "found": ""
+   }
+  },
+  "vesc_host": {
+   "answers": {
+    "verdict": "meets",
+    "found": "1.0 ms old at most"
+   },
+   "values": {
+    "verdict": "meets",
+    "found": ""
+   },
+   "off": {
+    "verdict": "declared",
+    "found": "no message says so"
+   },
+   "stiffness": {
+    "verdict": "BREAKS",
+    "found": "269 of 516 N.m/rad"
+   },
+   "share": {
+    "verdict": "BREAKS",
+    "found": "171 of 258 N.m/rad"
+   },
+   "torque": {
+    "verdict": "BREAKS",
+    "found": "-0.01 N.m"
+   },
+   "ceiling": {
+    "verdict": "declared",
+    "found": "1.67 N.m with a limit of 1.5, held by this computer"
+   },
+   "velocity": {
+    "verdict": "meets",
+    "found": "-0.4 mrad; damping / stiffness is 12.5"
+   },
+   "expiry": {
+    "verdict": "BREAKS",
+    "found": "0.86 N.m before, 0.00 after; could not be judged, it did not hold the 2.3 N.m asked for"
+   },
+   "told": {
+    "verdict": "meets",
+    "found": "after 114 ms"
+   },
+   "latched": {
+    "verdict": "declared",
+    "found": "3.25 N.m after a late command"
+   },
+   "restart": {
+    "verdict": "meets",
+    "found": ""
+   },
+   "marks": {
+    "verdict": "declared",
+    "found": "answers carry none"
+   },
+   "names": {
+    "verdict": "meets",
+    "found": "34 codes"
+   },
+   "slip": {
+    "verdict": "declared",
+    "found": ""
+   }
+  },
+  "vesc_inside": {
+   "answers": {
+    "verdict": "meets",
+    "found": "2.0 ms old at most"
+   },
+   "values": {
+    "verdict": "meets",
+    "found": ""
+   },
+   "off": {
+    "verdict": "meets",
+    "found": ""
+   },
+   "stiffness": {
+    "verdict": "meets",
+    "found": "514 of 516 N.m/rad"
+   },
+   "share": {
+    "verdict": "meets",
+    "found": "257 of 258 N.m/rad"
+   },
+   "torque": {
+    "verdict": "meets",
+    "found": "1.03 N.m"
+   },
+   "ceiling": {
+    "verdict": "meets",
+    "found": "1.51 N.m with a limit of 1.5"
+   },
+   "velocity": {
+    "verdict": "meets",
+    "found": "1.5 mrad; damping / stiffness is 12.5"
+   },
+   "expiry": {
+    "verdict": "meets",
+    "found": "2.37 N.m before, 0.00 after"
+   },
+   "told": {
+    "verdict": "meets",
+    "found": "after 102 ms"
+   },
+   "latched": {
+    "verdict": "meets",
+    "found": "0.00 N.m after a late command"
+   },
+   "restart": {
+    "verdict": "meets",
+    "found": ""
+   },
+   "marks": {
+    "verdict": "meets",
+    "found": "0 wrong, 0 missing"
+   },
+   "names": {
+    "verdict": "meets",
+    "found": "34 codes"
+   },
+   "slip": {
+    "verdict": "declared",
+    "found": ""
+   }
+  },
+  "own_board": {
+   "answers": {
+    "verdict": "meets",
+    "found": "2.0 ms old at most"
+   },
+   "values": {
+    "verdict": "meets",
+    "found": ""
+   },
+   "off": {
+    "verdict": "meets",
+    "found": ""
+   },
+   "stiffness": {
+    "verdict": "meets",
+    "found": "512 of 516 N.m/rad"
+   },
+   "share": {
+    "verdict": "meets",
+    "found": "257 of 258 N.m/rad"
+   },
+   "torque": {
+    "verdict": "meets",
+    "found": "1.02 N.m"
+   },
+   "ceiling": {
+    "verdict": "meets",
+    "found": "1.63 N.m with a limit of 1.5"
+   },
+   "velocity": {
+    "verdict": "meets",
+    "found": "1.5 mrad; damping / stiffness is 12.5"
+   },
+   "expiry": {
+    "verdict": "meets",
+    "found": "2.35 N.m before, 0.00 after"
+   },
+   "told": {
+    "verdict": "meets",
+    "found": "after 100 ms"
+   },
+   "latched": {
+    "verdict": "meets",
+    "found": "0.00 N.m after a late command"
+   },
+   "restart": {
+    "verdict": "meets",
+    "found": ""
+   },
+   "marks": {
+    "verdict": "meets",
+    "found": "0 wrong, 0 missing"
+   },
+   "names": {
+    "verdict": "meets",
+    "found": "34 codes"
+   },
+   "slip": {
+    "verdict": "declared",
+    "found": ""
+   }
+  }
+ }
+}

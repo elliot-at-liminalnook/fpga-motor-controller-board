@@ -1,0 +1,1022 @@
+{
+ "label": "documented by vendor, read from dated archive copies",
+ "rows": [
+  {
+   "product": "moteus-r4.5",
+   "date": "2020-11-07",
+   "price": 84.0,
+   "currency": "USD",
+   "stock": "InStock",
+   "url": "https://web.archive.org/web/20201107145126/https://mjbots.com/products/moteus-r4-5",
+   "sha256": "264e4a5c3e4ded6f55bbc8248c8e36f4b83217dcc565703ecbee4f0fb3384e9b"
+  },
+  {
+   "product": "moteus-r4.5",
+   "date": "2021-01-23",
+   "price": 84.0,
+   "currency": "USD",
+   "stock": "InStock",
+   "url": "https://web.archive.org/web/20210123010615/https://mjbots.com/products/moteus-r4-5",
+   "sha256": "3e857c3c26ed300a48233b5ff035b1b242f55518aac5924d31a06164932888c3"
+  },
+  {
+   "product": "moteus-r4.5",
+   "date": "2021-05-18",
+   "price": 84.0,
+   "currency": "USD",
+   "stock": "InStock",
+   "url": "https://web.archive.org/web/20210518085637/https://mjbots.com/products/moteus-r4-5",
+   "sha256": "8cee6b47795fa0173d8d3c7bfb049eb13b69ed655ed9bea253c0e24bab59dedc"
+  },
+  {
+   "product": "moteus-r4.5",
+   "date": "2021-08-04",
+   "price": 84.0,
+   "currency": "USD",
+   "stock": "InStock",
+   "url": "https://web.archive.org/web/20210804135227/https://mjbots.com/products/moteus-r4-5",
+   "sha256": "6bf835714d5bb417bdfd853371d757e9ddb063124962d7becdf1c63be7285768"
+  },
+  {
+   "product": "moteus-r4.11",
+   "date": "2022-05-20",
+   "price": 104.0,
+   "currency": "USD",
+   "stock": "InStock",
+   "url": "https://web.archive.org/web/20220520111732/https://mjbots.com/products/moteus-r4-11",
+   "sha256": "048a0f682a15d3e01238ba91ae0a5df054d9f03ee60174c566a4876bf5068773"
+  },
+  {
+   "product": "moteus-r4.11",
+   "date": "2022-09-27",
+   "price": 104.0,
+   "currency": "USD",
+   "stock": "InStock",
+   "url": "https://web.archive.org/web/20220927083817/https://mjbots.com/products/moteus-r4-11",
+   "sha256": "8934de5fb7b43d988b56d10a584adb5ccd4b0731dc4b73f7badf39157bdbdc70"
+  },
+  {
+   "product": "moteus-r4.11",
+   "date": "2023-01-31",
+   "price": 104.0,
+   "currency": "USD",
+   "stock": "InStock",
+   "url": "https://web.archive.org/web/20230131235631/https://mjbots.com/products/moteus-r4-11",
+   "sha256": "7594344ca44877e9bea92aba2699c984b0dd134336037f113dad8b21b972e218"
+  },
+  {
+   "product": "moteus-r4.11",
+   "date": "2023-06-03",
+   "price": 104.0,
+   "currency": "USD",
+   "stock": "InStock",
+   "url": "https://web.archive.org/web/20230603051504/https://mjbots.com/products/moteus-r4-11",
+   "sha256": "8ef5ea079691f82cd46f0461a258d907956d64ecc65d2dd3ac661a3b04452130"
+  },
+  {
+   "product": "moteus-r4.11",
+   "date": "2023-12-10",
+   "price": 104.0,
+   "currency": "USD",
+   "stock": "InStock",
+   "url": "https://web.archive.org/web/20231210012032/https://mjbots.com/products/moteus-r4-11",
+   "sha256": "a67575f84f1bdf6727057d24f6d4e34b74f78648af4a7594772e74f0e67ceb8c"
+  },
+  {
+   "product": "moteus-r4.11",
+   "date": "2024-04-22",
+   "price": null,
+   "currency": null,
+   "stock": null,
+   "url": "https://web.archive.org/web/20240422065814/https://mjbots.com/products/moteus-r4-11",
+   "sha256": "e084d527921708642a79724e9f0210da659bbc0905c6ce9a3a1f416e4628091c"
+  },
+  {
+   "product": "moteus-r4.11",
+   "date": "2024-08-14",
+   "price": 79.0,
+   "currency": "USD",
+   "stock": "InStock",
+   "url": "https://web.archive.org/web/20240814204336/https://mjbots.com/products/moteus-r4-11",
+   "sha256": "daf70859bbbcb2e8f4edde69bf190727cadedf81c059b5d3608732b99fc70773"
+  },
+  {
+   "product": "moteus-r4.11",
+   "date": "2024-09-11",
+   "price": 79.0,
+   "currency": "USD",
+   "stock": "InStock",
+   "url": "https://web.archive.org/web/20240911052838/https://mjbots.com/products/moteus-r4-11",
+   "sha256": "d8f5a1543fe7971380fc828aff1d09df158976aecc0fe0107e921f7dca9f5663"
+  },
+  {
+   "product": "moteus-r4.11",
+   "date": "2025-01-18",
+   "price": 59.0,
+   "currency": "USD",
+   "stock": "InStock",
+   "url": "https://web.archive.org/web/20250118010839/https://mjbots.com/products/moteus-r4-11",
+   "sha256": "2fa79a69a1f9d1fef3917303ccf42fbc207eae3c7b07b607e17a07a0e205094d"
+  },
+  {
+   "product": "moteus-r4.11",
+   "date": "2025-06-08",
+   "price": 59.0,
+   "currency": "USD",
+   "stock": "InStock",
+   "url": "https://web.archive.org/web/20250608133141/https://mjbots.com/products/moteus-r4-11",
+   "sha256": "1b14f43007eb8f0f04afc3e9b44da0d58ec689cb4d818e3ba2379f953a4f95fb"
+  },
+  {
+   "product": "moteus-r4.11",
+   "date": "2025-09-13",
+   "price": 59.0,
+   "currency": "USD",
+   "stock": "InStock",
+   "url": "https://web.archive.org/web/20250913134856/https://mjbots.com/products/moteus-r4-11",
+   "sha256": "6f8e6b21fc2a79a21ff675732d76238cf99e219e1b312f51caa00f59da8310a5"
+  },
+  {
+   "product": "moteus-r4.11",
+   "date": "2026-03-06",
+   "price": 59.0,
+   "currency": "USD",
+   "stock": "InStock",
+   "url": "https://web.archive.org/web/20260306062142/https://mjbots.com/products/moteus-r4-11",
+   "sha256": "587166a3d6ae36700506fda419346f3f4ac4e7b448cf2c594c89b8c3cdccd5b7"
+  },
+  {
+   "product": "moteus-r4.11",
+   "date": "2026-09-28",
+   "price": 94.0,
+   "currency": "USD",
+   "stock": "InStock",
+   "url": "https://web.archive.org/web/20260928031333/https://mjbots.com/products/moteus-r4-11",
+   "sha256": "5df584e443e761af945b33a7e12e34934fcabe9a357584cbe4e5082e016e5f98"
+  },
+  {
+   "product": "moteus-r4.11",
+   "date": "2026-11-15",
+   "price": 94.0,
+   "currency": "USD",
+   "stock": "InStock",
+   "url": "https://web.archive.org/web/20261115093635/https://mjbots.com/products/moteus-r4-11",
+   "sha256": "278fb00f60c93757646ab51610224268193fb098a38a7273b096d973ceab4142"
+  },
+  {
+   "product": "moteus-c1",
+   "date": "2024-05-21",
+   "price": null,
+   "currency": null,
+   "stock": null,
+   "url": "https://web.archive.org/web/20240521032527/https://mjbots.com/products/moteus-c1",
+   "sha256": "e084d527921708642a79724e9f0210da659bbc0905c6ce9a3a1f416e4628091c"
+  },
+  {
+   "product": "moteus-c1",
+   "date": "2024-09-11",
+   "price": 69.0,
+   "currency": "USD",
+   "stock": "InStock",
+   "url": "https://web.archive.org/web/20240911073155/https://mjbots.com/products/moteus-c1",
+   "sha256": "ec4b40bdd865258ff1e2135a6d6a5fff9b32c36e284b642e322d505a8e992f21"
+  },
+  {
+   "product": "moteus-c1",
+   "date": "2025-04-28",
+   "price": 69.0,
+   "currency": "USD",
+   "stock": "InStock",
+   "url": "https://web.archive.org/web/20250428150712/https://mjbots.com/products/moteus-c1",
+   "sha256": "92f938dde30d1eacc902602b2fb0268b6034f5ddeb7522e4fc8ce166afafdf1b"
+  },
+  {
+   "product": "moteus-c1",
+   "date": "2025-07-30",
+   "price": 69.0,
+   "currency": "USD",
+   "stock": "InStock",
+   "url": "https://web.archive.org/web/20250730020841/https://mjbots.com/products/moteus-c1",
+   "sha256": "342e9f538172feac8be8a746920e3e203a8391e6db390fe253a7c28611cce231"
+  },
+  {
+   "product": "moteus-c1",
+   "date": "2025-09-18",
+   "price": 69.0,
+   "currency": "USD",
+   "stock": "InStock",
+   "url": "https://web.archive.org/web/20250918042828/https://mjbots.com/products/moteus-c1",
+   "sha256": "4bdb745f32be843e14d41cda773be3c7dfa10010bf9656fc1b07387f733edf77"
+  },
+  {
+   "product": "moteus-c1",
+   "date": "2025-12-09",
+   "price": 69.0,
+   "currency": "USD",
+   "stock": "InStock",
+   "url": "https://web.archive.org/web/20251209160612/https://mjbots.com/products/moteus-c1",
+   "sha256": "f3ff0f6240041fa688fbf1186db77ee004414bc21aac39d5b433032c165e010d"
+  },
+  {
+   "product": "moteus-n1",
+   "date": "2023-03-25",
+   "price": 159.0,
+   "currency": "USD",
+   "stock": "InStock",
+   "url": "https://web.archive.org/web/20230325040327/https://mjbots.com/products/moteus-n1",
+   "sha256": "0d5841abbdaea0573881e78a8fb7a3523f923719c7bc821eb71adb86ba094a7c"
+  },
+  {
+   "product": "moteus-n1",
+   "date": "2023-10-03",
+   "price": null,
+   "currency": null,
+   "stock": null,
+   "url": "https://web.archive.org/web/20231003232238/https://mjbots.com/products/moteus-n1",
+   "sha256": "e084d527921708642a79724e9f0210da659bbc0905c6ce9a3a1f416e4628091c"
+  },
+  {
+   "product": "moteus-n1",
+   "date": "2024-02-25",
+   "price": null,
+   "currency": null,
+   "stock": null,
+   "url": "https://web.archive.org/web/20240225111435/https://mjbots.com/products/moteus-n1",
+   "sha256": "e084d527921708642a79724e9f0210da659bbc0905c6ce9a3a1f416e4628091c"
+  },
+  {
+   "product": "moteus-n1",
+   "date": "2024-05-21",
+   "price": 159.0,
+   "currency": "USD",
+   "stock": "InStock",
+   "url": "https://web.archive.org/web/20240521032447/https://mjbots.com/products/moteus-n1",
+   "sha256": "d2233ee4a505ee1d3873a0b9924ffc097287b48bc3f42789f8e215100a133ae0"
+  },
+  {
+   "product": "moteus-n1",
+   "date": "2024-09-11",
+   "price": 159.0,
+   "currency": "USD",
+   "stock": "InStock",
+   "url": "https://web.archive.org/web/20240911060341/https://mjbots.com/products/moteus-n1",
+   "sha256": "e163a0a7add25e7e8e34549bf26312883ea93b078adeea0f4f2f96bcf981a7b8"
+  },
+  {
+   "product": "moteus-n1",
+   "date": "2025-01-17",
+   "price": 159.0,
+   "currency": "USD",
+   "stock": "InStock",
+   "url": "https://web.archive.org/web/20250117235910/https://mjbots.com/products/moteus-n1",
+   "sha256": "3dd445ff1ab577c74aeea1f86bbc5113c263a4a32e950145d47c451c00b9f024"
+  },
+  {
+   "product": "moteus-n1",
+   "date": "2025-05-16",
+   "price": 149.0,
+   "currency": "USD",
+   "stock": "InStock",
+   "url": "https://web.archive.org/web/20250516232437/https://mjbots.com/products/moteus-n1",
+   "sha256": "3f735ef10b4baefee992437bc0f3e9aad29bec98864ea13c3e6fdc04c59fc6ba"
+  },
+  {
+   "product": "moteus-n1",
+   "date": "2025-09-16",
+   "price": 149.0,
+   "currency": "USD",
+   "stock": "InStock",
+   "url": "https://web.archive.org/web/20250916115355/https://mjbots.com/products/moteus-n1",
+   "sha256": "dbb1ca3aca7d2fa7c32a5a00cb32f0258cfb9c9b94cc555ac3bf29f84b4558a4"
+  },
+  {
+   "product": "moteus-n1",
+   "date": "2026-02-07",
+   "price": 149.0,
+   "currency": "USD",
+   "stock": "InStock",
+   "url": "https://web.archive.org/web/20260207154031/https://mjbots.com/products/moteus-n1",
+   "sha256": "c03edc1abf9a1743fb6c4f23b0cb2108856421ebfe3f0e91f3e3525cbe5165ef"
+  },
+  {
+   "product": "moteus-n1",
+   "date": "2026-11-11",
+   "price": 149.0,
+   "currency": "USD",
+   "stock": "InStock",
+   "url": "https://web.archive.org/web/20261111033202/https://mjbots.com/products/moteus-n1",
+   "sha256": "1571bc1a2fdb3db76f5735adbd4a5b3e9acea09fec251ff866ce82b34001a017"
+  },
+  {
+   "product": "moteus-x1",
+   "date": "2025-05-17",
+   "price": 169.0,
+   "currency": "USD",
+   "stock": "InStock",
+   "url": "https://web.archive.org/web/20250517003643/https://mjbots.com/products/moteus-x1",
+   "sha256": "87ec86ac417dcdb0acbed3eefb2226f5ae90411c47ad60350928e749bd65fa37"
+  },
+  {
+   "product": "moteus-x1",
+   "date": "2025-09-11",
+   "price": 173.0,
+   "currency": "USD",
+   "stock": "InStock",
+   "url": "https://web.archive.org/web/20250911192514/https://mjbots.com/products/moteus-x1",
+   "sha256": "205ceead390a09707ef0fafa5b311e3e846c8966c86cd0dc06241fc5a9f63a91"
+  },
+  {
+   "product": "moteus-x1",
+   "date": "2025-12-13",
+   "price": 175.0,
+   "currency": "USD",
+   "stock": "InStock",
+   "url": "https://web.archive.org/web/20251213073536/https://mjbots.com/products/moteus-x1",
+   "sha256": "de97808a6bf9c927e2666312c48f4ff22eac01fb31c0ef3c36dbc34685e1764f"
+  },
+  {
+   "product": "odrive-v3.6",
+   "date": "2019-08-19",
+   "price": 119.0,
+   "currency": "USD",
+   "stock": null,
+   "url": "https://web.archive.org/web/20190819014208/https://odriverobotics.com/shop/odrive-v36",
+   "sha256": "bc4a37588ba198dde49a69bc0e9d03e1110282c8fd78cf8a33527b97a9c55198"
+  },
+  {
+   "product": "odrive-v3.6",
+   "date": "2019-10-01",
+   "price": 119.0,
+   "currency": "USD",
+   "stock": null,
+   "url": "https://web.archive.org/web/20191001140916/https://odriverobotics.com/shop/odrive-v36",
+   "sha256": "1321c552a1732dde0e4a52ffc40dba27286d70226920b6627ae1b6a7193e32e3"
+  },
+  {
+   "product": "odrive-v3.6",
+   "date": "2020-11-12",
+   "price": 119.0,
+   "currency": "USD",
+   "stock": null,
+   "url": "https://web.archive.org/web/20201112023157/https://odriverobotics.com/shop/odrive-v36",
+   "sha256": "08bebed63d57a3cfd62136211517e759cb226d49d29e93569895280e74145ac4"
+  },
+  {
+   "product": "odrive-v3.6",
+   "date": "2021-02-09",
+   "price": 129.0,
+   "currency": "USD",
+   "stock": null,
+   "url": "https://web.archive.org/web/20210209014228/https://odriverobotics.com/shop/odrive-v36",
+   "sha256": "1dbad6a9d5ea677a2fb4d55a1fba7f152cbeeabe413c674003429cddebc5a7c6"
+  },
+  {
+   "product": "odrive-v3.6",
+   "date": "2021-11-04",
+   "price": 149.0,
+   "currency": "USD",
+   "stock": null,
+   "url": "https://web.archive.org/web/20211104173419/https://odriverobotics.com/shop/odrive-v36",
+   "sha256": "34249331246134b1569749ddd05c648d10b304503dc45806ffcfed49065085ed"
+  },
+  {
+   "product": "odrive-v3.6",
+   "date": "2022-01-19",
+   "price": 169.0,
+   "currency": "USD",
+   "stock": null,
+   "url": "https://web.archive.org/web/20220119142921/https://odriverobotics.com/shop/odrive-v36",
+   "sha256": "72d2c35bdf115fcf27c348509146003476fd676ed8abfa3f439206c37be154ac"
+  },
+  {
+   "product": "odrive-v3.6",
+   "date": "2022-10-07",
+   "price": null,
+   "currency": null,
+   "stock": null,
+   "url": "https://web.archive.org/web/20221007124032/https://odriverobotics.com/shop/odrive-v36",
+   "sha256": "e084d527921708642a79724e9f0210da659bbc0905c6ce9a3a1f416e4628091c"
+  },
+  {
+   "product": "odrive-v3.6",
+   "date": "2023-03-21",
+   "price": 299.0,
+   "currency": "USD",
+   "stock": null,
+   "url": "https://web.archive.org/web/20230321225719/https://odriverobotics.com/shop/odrive-v36",
+   "sha256": "6020686e0f89c9bf22a5b84a64638d370db1f757d7c3e2a4d966718431ebc415"
+  },
+  {
+   "product": "odrive-v3.6",
+   "date": "2023-08-25",
+   "price": 279.0,
+   "currency": "USD",
+   "stock": null,
+   "url": "https://web.archive.org/web/20230825231510/https://odriverobotics.com/shop/odrive-v36",
+   "sha256": "a080d306a2706e1e2d5b23cb1b1606cdd7ed541eb9dcf52dbb5fa08e302da7ba"
+  },
+  {
+   "product": "odrive-v3.6",
+   "date": "2024-09-10",
+   "price": 259.0,
+   "currency": "USD",
+   "stock": "InStock",
+   "url": "https://web.archive.org/web/20240910075136/https://shop.odriverobotics.com/products/odrive-v36",
+   "sha256": "de0e5e73196c3a57602833faf268f6e1f756583314f70c51a0c561358c45e5fd"
+  },
+  {
+   "product": "odrive-v3.6",
+   "date": "2025-01-18",
+   "price": 259.0,
+   "currency": "USD",
+   "stock": null,
+   "url": "https://web.archive.org/web/20250118215410/https://odriverobotics.com/shop/odrive-v36",
+   "sha256": "e7fefd7788c313af14afabf0a861419a55892d964051ef9fd0ef82dd8617355a"
+  },
+  {
+   "product": "odrive-v3.6",
+   "date": "2025-08-14",
+   "price": null,
+   "currency": null,
+   "stock": null,
+   "url": "https://web.archive.org/web/20250814015039/https://shop.odriverobotics.com/products/odrive-v36",
+   "sha256": "e084d527921708642a79724e9f0210da659bbc0905c6ce9a3a1f416e4628091c"
+  },
+  {
+   "product": "odrive-v3.6",
+   "date": "2026-02-07",
+   "price": 259.0,
+   "currency": "USD",
+   "stock": "mixed",
+   "url": "https://web.archive.org/web/20260207221902/https://shop.odriverobotics.com/products/odrive-v36",
+   "sha256": "58d8675e60c2cda28212a3eff77cd3f800bdf2f689b530cfde68dcc64d627166"
+  },
+  {
+   "product": "odrive-v3.6",
+   "date": "2026-09-05",
+   "price": 259.0,
+   "currency": "USD",
+   "stock": "mixed",
+   "url": "https://web.archive.org/web/20260905204551/https://shop.odriverobotics.com/products/odrive-v36",
+   "sha256": "025c1a29e655e41c82b54d3fb10fbbcc8da4d1083d16937b6fb6d7065ee90a80"
+  },
+  {
+   "product": "odrive-v3.6",
+   "date": "2026-11-20",
+   "price": 259.0,
+   "currency": "USD",
+   "stock": "mixed",
+   "url": "https://web.archive.org/web/20261120054927/https://shop.odriverobotics.com/products/odrive-v36",
+   "sha256": "265e5dee6972449ef137299357c105753d086c2a619b7cc6ef588826dcaa2c0a"
+  },
+  {
+   "product": "odrive-pro",
+   "date": "2022-12-08",
+   "price": 229.0,
+   "currency": "USD",
+   "stock": null,
+   "url": "https://web.archive.org/web/20221208045950/https://odriverobotics.com/shop/odrive-pro",
+   "sha256": "5a654298fdd62e315a7d0c326554dd4642754c428c808956ba982d3a9c1dfe30"
+  },
+  {
+   "product": "odrive-pro",
+   "date": "2023-03-21",
+   "price": 229.0,
+   "currency": "USD",
+   "stock": null,
+   "url": "https://web.archive.org/web/20230321225733/https://odriverobotics.com/shop/odrive-pro",
+   "sha256": "41521a815410b67f2e115b9f6af7ec926f9ea5d28ae73da4411b00dcf10d2915"
+  },
+  {
+   "product": "odrive-pro",
+   "date": "2024-05-31",
+   "price": 229.0,
+   "currency": "USD",
+   "stock": null,
+   "url": "https://web.archive.org/web/20240531225930/https://odriverobotics.com/shop/odrive-pro",
+   "sha256": "1da81005284dc874b44c4d18ca6e264af530585fe82a06cb249d84dd11d10c4c"
+  },
+  {
+   "product": "odrive-pro",
+   "date": "2024-09-07",
+   "price": 229.0,
+   "currency": "USD",
+   "stock": "InStock",
+   "url": "https://web.archive.org/web/20240907204330/https://shop.odriverobotics.com/products/odrive-pro",
+   "sha256": "f4e82597df22a91791ddcf413a6ea23fd42bc6b153d755a6e1cd0d6673e486a0"
+  },
+  {
+   "product": "odrive-pro",
+   "date": "2025-01-14",
+   "price": 229.0,
+   "currency": "USD",
+   "stock": "InStock",
+   "url": "https://web.archive.org/web/20250114150818/https://shop.odriverobotics.com/products/odrive-pro",
+   "sha256": "7edaaad0c13e7aba661522cfc3e0925dfcad88e4fb6ca85e99bbe7636430d122"
+  },
+  {
+   "product": "odrive-pro",
+   "date": "2025-07-15",
+   "price": 229.0,
+   "currency": "USD",
+   "stock": "InStock",
+   "url": "https://web.archive.org/web/20250715153352/https://shop.odriverobotics.com/products/odrive-pro",
+   "sha256": "809d6a2b5bcf31c678f95c7a2ad560a5c2f2afe2cff4593a3478b9e02363edcc"
+  },
+  {
+   "product": "odrive-pro",
+   "date": "2025-09-12",
+   "price": 229.0,
+   "currency": "USD",
+   "stock": "InStock",
+   "url": "https://web.archive.org/web/20250912083051/https://shop.odriverobotics.com/products/odrive-pro",
+   "sha256": "682ca43cb358e6e155854c9b171aa54c2e2cca663617abbb166b1d8a849e37cc"
+  },
+  {
+   "product": "odrive-pro",
+   "date": "2026-03-12",
+   "price": 229.0,
+   "currency": "USD",
+   "stock": "mixed",
+   "url": "https://web.archive.org/web/20260312143316/https://shop.odriverobotics.com/products/odrive-pro",
+   "sha256": "5b29986c36a8e6dc0c7f92af53e994aa5ca2b9dfc354a0b1a1724b01dbd56c90"
+  },
+  {
+   "product": "odrive-pro",
+   "date": "2026-05-13",
+   "price": 229.0,
+   "currency": "USD",
+   "stock": "InStock",
+   "url": "https://web.archive.org/web/20260513182105/https://shop.odriverobotics.com/products/odrive-pro",
+   "sha256": "1ef939dc415133da8c4c644e1633f2c6d7b4d1cf43bb801fc90e59a3345926a5"
+  },
+  {
+   "product": "odrive-pro",
+   "date": "2026-09-05",
+   "price": 229.0,
+   "currency": "USD",
+   "stock": "InStock",
+   "url": "https://web.archive.org/web/20260905204705/https://shop.odriverobotics.com/products/odrive-pro",
+   "sha256": "9435ef2982f70f2f3f67c1d77868a8ded0dd92fa84f84d01cdaa6bba219847e1"
+  },
+  {
+   "product": "odrive-pro",
+   "date": "2026-11-20",
+   "price": 229.0,
+   "currency": "USD",
+   "stock": "InStock",
+   "url": "https://web.archive.org/web/20261120054940/https://shop.odriverobotics.com/products/odrive-pro",
+   "sha256": "6139fa616cbd68aa1e217864f9bd6a6579cd5994e5f963746135996a75645d4b"
+  },
+  {
+   "product": "odrive-s1",
+   "date": "2022-11-07",
+   "price": 149.0,
+   "currency": "USD",
+   "stock": null,
+   "url": "https://web.archive.org/web/20221107164507/https://odriverobotics.com/shop/odrive-s1",
+   "sha256": "f0f971ebb1057a41765419fbc139ab29a693d1352c251b14ec88480e14cde6e7"
+  },
+  {
+   "product": "odrive-s1",
+   "date": "2023-03-21",
+   "price": 149.0,
+   "currency": "USD",
+   "stock": null,
+   "url": "https://web.archive.org/web/20230321225733/https://odriverobotics.com/shop/odrive-s1",
+   "sha256": "3165928296fdfc909ffe6860b6f9e616f4e430ec23c42e24cd6d07fa7de25644"
+  },
+  {
+   "product": "odrive-s1",
+   "date": "2023-07-22",
+   "price": 149.0,
+   "currency": "USD",
+   "stock": null,
+   "url": "https://web.archive.org/web/20230722235607/https://odriverobotics.com/shop/odrive-s1",
+   "sha256": "a6ed706898efd2dd6beedc58230154afad7f677a393ef19ad8501c71a624de21"
+  },
+  {
+   "product": "odrive-s1",
+   "date": "2024-09-10",
+   "price": 149.0,
+   "currency": "USD",
+   "stock": "InStock",
+   "url": "https://web.archive.org/web/20240910074448/https://shop.odriverobotics.com/products/odrive-s1",
+   "sha256": "c228a0c46ecb626ceb65d8c7e5d8854dd202ac1a018be5abb0f63695048b52f6"
+  },
+  {
+   "product": "odrive-s1",
+   "date": "2025-01-09",
+   "price": 149.0,
+   "currency": "USD",
+   "stock": "InStock",
+   "url": "https://web.archive.org/web/20250109011638/https://shop.odriverobotics.com/products/odrive-s1",
+   "sha256": "422c023f9671292ed6d0f1e30f17dfbb0a8f1ec0cf8d067246df31ddf83ba599"
+  },
+  {
+   "product": "odrive-s1",
+   "date": "2025-06-21",
+   "price": 149.0,
+   "currency": "USD",
+   "stock": "InStock",
+   "url": "https://web.archive.org/web/20250621055431/https://shop.odriverobotics.com/products/odrive-s1",
+   "sha256": "bd0033f3fc2ed828d7251e6242e14973fc2ff36115333114c2312d715f53d604"
+  },
+  {
+   "product": "odrive-s1",
+   "date": "2025-09-04",
+   "price": 149.0,
+   "currency": "USD",
+   "stock": "InStock",
+   "url": "https://web.archive.org/web/20250904144946/https://shop.odriverobotics.com/products/odrive-s1",
+   "sha256": "766facaa1a53727a6a599222aa7e96204cee629ac13973654ca5a8f412d792e3"
+  },
+  {
+   "product": "odrive-s1",
+   "date": "2026-01-02",
+   "price": 149.0,
+   "currency": "USD",
+   "stock": "InStock",
+   "url": "https://web.archive.org/web/20260102091143/https://shop.odriverobotics.com/products/odrive-s1",
+   "sha256": "7d60aca7a0c424ec1b077b02342b4812a0b5ee02a182ac9b24e88028589bf32d"
+  },
+  {
+   "product": "odrive-s1",
+   "date": "2026-07-24",
+   "price": 149.0,
+   "currency": "USD",
+   "stock": "mixed",
+   "url": "https://web.archive.org/web/20260724002129/https://shop.odriverobotics.com/products/odrive-s1",
+   "sha256": "85c7aba472a7aa17a10cd1add68fabf7849ab2d90207d409c98b174cd897f731"
+  },
+  {
+   "product": "odrive-s1",
+   "date": "2026-10-12",
+   "price": 149.0,
+   "currency": "USD",
+   "stock": "InStock",
+   "url": "https://web.archive.org/web/20261012050710/https://shop.odriverobotics.com/products/odrive-s1",
+   "sha256": "e3d7d4f9980857ba8fb0da621ad6e068394b73e44e582cbf34fc8ec7cb0a37a6"
+  },
+  {
+   "product": "odrive-s1",
+   "date": "2026-11-12",
+   "price": 149.0,
+   "currency": "USD",
+   "stock": "InStock",
+   "url": "https://web.archive.org/web/20261112040532/https://shop.odriverobotics.com/products/odrive-s1",
+   "sha256": "a0a47acc9f538688e5dc5b883c2274ad389596cf405b5fd340e98cb2e71706b9"
+  },
+  {
+   "product": "dynamixel-xl330-m288",
+   "date": "2021-02-18",
+   "price": 19.9,
+   "currency": null,
+   "stock": null,
+   "url": "https://web.archive.org/web/20210218081417/https://www.robotis.us/dynamixel-xl330-m288-t",
+   "sha256": "e0118d70ab94b24a787b50abc1dddab7fda00397dd37fb5019b838c3610eb11d"
+  },
+  {
+   "product": "dynamixel-xl330-m288",
+   "date": "2021-10-21",
+   "price": 21.9,
+   "currency": null,
+   "stock": null,
+   "url": "https://web.archive.org/web/20211021165926/https://www.robotis.us/dynamixel-xl330-m288-t",
+   "sha256": "783495bb1fcad7692ebc8857e90d12c4485aeb3d392c9f711909bb134cabb953"
+  },
+  {
+   "product": "dynamixel-xl330-m288",
+   "date": "2022-06-25",
+   "price": 21.9,
+   "currency": null,
+   "stock": null,
+   "url": "https://web.archive.org/web/20220625190952/https://www.robotis.us/dynamixel-xl330-m288-t",
+   "sha256": "b6503e8fede983f63b5549f8e1464be562ef3552ee2d64f1cd6d0e860c07dcd9"
+  },
+  {
+   "product": "dynamixel-xl330-m288",
+   "date": "2022-10-05",
+   "price": 23.9,
+   "currency": null,
+   "stock": null,
+   "url": "https://web.archive.org/web/20221005235853/https://www.robotis.us/dynamixel-xl330-m288-t",
+   "sha256": "db2148e432fbbcf9043bcb4fc534468ac65a147dd00d4eef3eff871df14d0b52"
+  },
+  {
+   "product": "dynamixel-xl330-m288",
+   "date": "2023-02-04",
+   "price": 23.9,
+   "currency": "USD",
+   "stock": null,
+   "url": "https://web.archive.org/web/20230204111706/https://www.robotis.us/dynamixel-xl330-m288-t",
+   "sha256": "05cb42ff6dd29de44163c831822900fddcb373d194208c8c3347c7faa80d17c9"
+  },
+  {
+   "product": "dynamixel-xl330-m288",
+   "date": "2023-05-29",
+   "price": 23.9,
+   "currency": "USD",
+   "stock": null,
+   "url": "https://web.archive.org/web/20230529210257/https://www.robotis.us/dynamixel-xl330-m288-t",
+   "sha256": "dca92f257ee518f9901eb8c02c71c8e42b18712a099da59d0ecc28bc2504577b"
+  },
+  {
+   "product": "dynamixel-xl330-m288",
+   "date": "2024-02-28",
+   "price": 23.9,
+   "currency": "USD",
+   "stock": null,
+   "url": "https://web.archive.org/web/20240228050034/https://www.robotis.us/dynamixel-xl330-m288-t",
+   "sha256": "06f405beba1a80b1d57a62e8fa1bfcf13c666b67d15665c64ac64b492cbc5918"
+  },
+  {
+   "product": "dynamixel-xl330-m288",
+   "date": "2024-06-22",
+   "price": 23.9,
+   "currency": "USD",
+   "stock": null,
+   "url": "https://web.archive.org/web/20240622114122/https://www.robotis.us/dynamixel-xl330-m288-t",
+   "sha256": "8b93407b18946a74cda85b51521fcaedc702fa218c39dc351ae46cc947da68e6"
+  },
+  {
+   "product": "dynamixel-xl330-m288",
+   "date": "2024-10-04",
+   "price": 23.9,
+   "currency": "USD",
+   "stock": null,
+   "url": "https://web.archive.org/web/20241004104317/https://www.robotis.us/dynamixel-xl330-m288-t",
+   "sha256": "b39286120838564108424f993b580b6677b41f437b814c33698f0349fc692de8"
+  },
+  {
+   "product": "dynamixel-xl330-m288",
+   "date": "2025-02-08",
+   "price": 23.9,
+   "currency": "USD",
+   "stock": "InStock",
+   "url": "https://web.archive.org/web/20250208181532/https://www.robotis.us/dynamixel-xl330-m288-t",
+   "sha256": "881e6b6cb4e1344746f064cf567597c4d5642f65b9f0a72c714614855e13273e"
+  },
+  {
+   "product": "dynamixel-xl330-m288",
+   "date": "2025-06-16",
+   "price": 26.29,
+   "currency": "USD",
+   "stock": "InStock",
+   "url": "https://web.archive.org/web/20250616212212/https://www.robotis.us/dynamixel-xl330-m288-t",
+   "sha256": "67f316ad43bf8a8402af69eaa2f33e05d2ce1958d51be64e19eb5fdfe67e969d"
+  },
+  {
+   "product": "dynamixel-xl330-m288",
+   "date": "2025-09-16",
+   "price": 27.49,
+   "currency": "USD",
+   "stock": "InStock",
+   "url": "https://web.archive.org/web/20250916062859/https://www.robotis.us/dynamixel-xl330-m288-t",
+   "sha256": "5729b92906a3f553cf412654c2cbde3558b2401ffe194ca8c1d954413bc4a01e"
+  },
+  {
+   "product": "dynamixel-xl330-m288",
+   "date": "2026-03-15",
+   "price": 27.49,
+   "currency": "USD",
+   "stock": "InStock",
+   "url": "https://web.archive.org/web/20260315134625/https://www.robotis.us/dynamixel-xl330-m288-t",
+   "sha256": "bea0108c4286d36a967bbe50e101732641012cecc5dc116c437599798eff1588"
+  },
+  {
+   "product": "dynamixel-xl330-m288",
+   "date": "2026-06-12",
+   "price": 27.49,
+   "currency": "USD",
+   "stock": "InStock",
+   "url": "https://web.archive.org/web/20260612103142/https://www.robotis.us/dynamixel-xl330-m288-t",
+   "sha256": "11810867d65937bcce78f9291014e64071b30e186d6690c4b13cc56757cc3935"
+  },
+  {
+   "product": "dynamixel-xm430-w350",
+   "date": "2016-09-01",
+   "price": null,
+   "currency": null,
+   "stock": null,
+   "url": "https://web.archive.org/web/20160901233850/https://www.robotis.us/dynamixel-xm430-w350-r",
+   "sha256": "cbb3b225659f02cf38213ee1c56afb7929848be0a1a09b1aa82e8a3e0b6114b9"
+  },
+  {
+   "product": "dynamixel-xm430-w350",
+   "date": "2017-03-19",
+   "price": null,
+   "currency": null,
+   "stock": null,
+   "url": "https://web.archive.org/web/20170319093911/https://www.robotis.us/dynamixel-xm430-w350-r",
+   "sha256": "82ad956b758c3ac94a721f121568e595ea073eb7bd7477bcb12de6ece9e92b35"
+  },
+  {
+   "product": "dynamixel-xm430-w350",
+   "date": "2017-09-05",
+   "price": null,
+   "currency": null,
+   "stock": null,
+   "url": "https://web.archive.org/web/20170905044049/https://www.robotis.us/dynamixel-xm430-w350-r",
+   "sha256": "a57b11af32838e22e659d73f12767798d1f41432ff6cca2df2bcc12226608587"
+  },
+  {
+   "product": "dynamixel-xm430-w350",
+   "date": "2018-09-05",
+   "price": 239.9,
+   "currency": null,
+   "stock": null,
+   "url": "https://web.archive.org/web/20180905051355/https://www.robotis.us/dynamixel-xm430-w350-r",
+   "sha256": "b1f636b1a96d24bbbdbe2bbc485abbcc3ca19b16153ada37a62ba25dc74370e0"
+  },
+  {
+   "product": "dynamixel-xm430-w350",
+   "date": "2019-05-01",
+   "price": 239.9,
+   "currency": null,
+   "stock": null,
+   "url": "https://web.archive.org/web/20190501171851/https://www.robotis.us/dynamixel-xm430-w350-r",
+   "sha256": "60352bd5f1e760b82c4b69f7a4d76c0ae323c5b73c30c701016940b9168bbf48"
+  },
+  {
+   "product": "dynamixel-xm430-w350",
+   "date": "2020-01-30",
+   "price": 239.9,
+   "currency": null,
+   "stock": null,
+   "url": "https://web.archive.org/web/20200130180501/https://www.robotis.us/dynamixel-xm430-w350-r",
+   "sha256": "36882d354d9a9e52581d2e6ecb0b4249a2304c13376d296a2d286ff1b80ad22a"
+  },
+  {
+   "product": "dynamixel-xm430-w350",
+   "date": "2022-08-13",
+   "price": 289.9,
+   "currency": null,
+   "stock": null,
+   "url": "https://web.archive.org/web/20220813150709/https://www.robotis.us/dynamixel-xm430-w350-r",
+   "sha256": "97dbf681d7aeefc329276f3f7be0fc48cc696e36a4da4bf438dafa9f84a80264"
+  },
+  {
+   "product": "dynamixel-xm430-w350",
+   "date": "2023-10-24",
+   "price": 289.9,
+   "currency": "USD",
+   "stock": null,
+   "url": "https://web.archive.org/web/20231024095330/https://www.robotis.us/dynamixel-xm430-w350-r",
+   "sha256": "e1b4afa563ceaf7f42f2d79bbbd5d561bd091e01e209d69261d393985d6c20c6"
+  },
+  {
+   "product": "dynamixel-xm430-w350",
+   "date": "2024-02-23",
+   "price": 289.9,
+   "currency": "USD",
+   "stock": null,
+   "url": "https://web.archive.org/web/20240223124306/https://www.robotis.us/dynamixel-xm430-w350-r",
+   "sha256": "a61b2af6a29c6ae90754052b5a9e0ca08018b9a7687aaff80b33b83139b8d3fa"
+  },
+  {
+   "product": "dynamixel-xm430-w350",
+   "date": "2025-05-19",
+   "price": 318.89,
+   "currency": "USD",
+   "stock": "InStock",
+   "url": "https://web.archive.org/web/20250519020400/https://www.robotis.us/dynamixel-xm430-w350-r",
+   "sha256": "0de2cf7a1ffc93db8d990b67cb45b235df4aff5ee9f354f82e91c84cb0af127c"
+  },
+  {
+   "product": "dynamixel-xm430-w350",
+   "date": "2025-10-15",
+   "price": 333.39,
+   "currency": "USD",
+   "stock": "InStock",
+   "url": "https://web.archive.org/web/20251015204631/https://www.robotis.us/dynamixel-xm430-w350-r",
+   "sha256": "836824142d1e36105091f006572ce12ccb1c0ae07d23bfae018652842707ca25"
+  },
+  {
+   "product": "dynamixel-xm430-w350",
+   "date": "2026-06-06",
+   "price": 333.39,
+   "currency": "USD",
+   "stock": "InStock",
+   "url": "https://web.archive.org/web/20260606195209/https://www.robotis.us/dynamixel-xm430-w350-r",
+   "sha256": "40ff8bfae74710620cebc3f2e5d2cf1d20ddff6f04915b54ae8c037706840ddd"
+  },
+  {
+   "product": "cubemars-ak80-9",
+   "date": "2021-02-27",
+   "price": 695.88,
+   "currency": "USD",
+   "stock": null,
+   "url": "https://web.archive.org/web/20210227215701/https://store.tmotor.com/goods.php?id=982",
+   "sha256": "a540cba3f3e402f38492ca5c5616c0a39cc02c8b197d45f52833158eb6eb6508"
+  },
+  {
+   "product": "cubemars-ak80-9",
+   "date": "2021-09-21",
+   "price": 695.88,
+   "currency": "USD",
+   "stock": null,
+   "url": "https://web.archive.org/web/20210921024738/https://store.tmotor.com/goods.php?id=982",
+   "sha256": "ec2c10ae64bae45930d3519737dbbd65cc01e72ae0a38ffdf1eb56c8dc13dabd"
+  },
+  {
+   "product": "cubemars-ak80-9",
+   "date": "2023-02-07",
+   "price": 695.88,
+   "currency": "USD",
+   "stock": null,
+   "url": "https://web.archive.org/web/20230207021758/https://store.tmotor.com/goods.php?id=982",
+   "sha256": "0c0de0e339ab39fb057535b40c3463269905e8cbf1c9c1a59db39b2be4ec444d"
+  },
+  {
+   "product": "cubemars-ak80-9",
+   "date": "2023-09-27",
+   "price": 575.88,
+   "currency": "USD",
+   "stock": null,
+   "url": "https://web.archive.org/web/20230927012743/https://www.cubemars.com/goods-982-AK80-9.html",
+   "sha256": "9cc4838c037769af32216fd112de5bb587bb8077bb523efde753340cabb57b80"
+  },
+  {
+   "product": "cubemars-ak80-9",
+   "date": "2024-11-03",
+   "price": null,
+   "currency": null,
+   "stock": null,
+   "url": "https://web.archive.org/web/20241103123405/https://www.cubemars.com/goods-982-AK80-9.html",
+   "sha256": "904946a683155a3a897ca492f13d86c6a6ec585a913a581bcb59c7e68372570c"
+  },
+  {
+   "product": "cubemars-ak80-9",
+   "date": "2025-03-15",
+   "price": 479.9,
+   "currency": "USD",
+   "stock": "InStock",
+   "url": "https://web.archive.org/web/20250315232918/https://www.cubemars.com/goods-982-AK80-9.html",
+   "sha256": "2dfa1076603c1a3a30c9801c32150d1b621284a5bcde713261087d2f8a50312d"
+  },
+  {
+   "product": "st3215",
+   "date": "2023-10-04",
+   "price": null,
+   "currency": null,
+   "stock": null,
+   "url": "https://web.archive.org/web/20231004233446/https://www.waveshare.com/st3215-servo.htm",
+   "sha256": "fa42e15565c72169379c306061877b8fdd57c3d84f6e0a620cd3f0ef82b635c5"
+  },
+  {
+   "product": "st3215",
+   "date": "2024-04-13",
+   "price": null,
+   "currency": null,
+   "stock": "InStock",
+   "url": "https://web.archive.org/web/20240413165330/https://www.waveshare.com/st3215-servo.htm",
+   "sha256": "efdd80128f24e12cd4e9a8edaca29664ca0910eb52023c7f8a7c784178285e6c"
+  },
+  {
+   "product": "st3215",
+   "date": "2024-05-18",
+   "price": null,
+   "currency": null,
+   "stock": "InStock",
+   "url": "https://web.archive.org/web/20240518092518/https://www.waveshare.com/st3215-servo.htm",
+   "sha256": "bc51ecdd83d5162169e93d11fce174fe6807c37d1e78a4666bc72d235564481f"
+  },
+  {
+   "product": "st3215",
+   "date": "2025-07-25",
+   "price": null,
+   "currency": null,
+   "stock": "InStock",
+   "url": "https://web.archive.org/web/20250725224944/https://www.waveshare.com/st3215-servo.htm",
+   "sha256": "0263f9ff42c6e3a47b67e6cedbf0d20b195a7f03c70c6a498ce4573edf485b4a"
+  },
+  {
+   "product": "st3215",
+   "date": "2025-12-20",
+   "price": null,
+   "currency": null,
+   "stock": null,
+   "url": "https://web.archive.org/web/20251220110009/https://www.waveshare.com/st3215-servo.htm",
+   "sha256": "5063c6d579f1e4b55fe62461e8f64680a2c9e5bdadbec892c28258cefc5b8678"
+  },
+  {
+   "product": "st3215",
+   "date": "2026-10-08",
+   "price": null,
+   "currency": null,
+   "stock": null,
+   "url": "https://web.archive.org/web/20261008232552/https://www.waveshare.com/st3215-servo.htm",
+   "sha256": "b60aed94484989c9fdb5e5440ff738fd4def16c85c113d14a6e50af2960f4604"
+  },
+  {
+   "product": "st3215",
+   "date": "2026-12-13",
+   "price": null,
+   "currency": null,
+   "stock": null,
+   "url": "https://web.archive.org/web/20261213144533/https://www.waveshare.com/st3215-servo.htm",
+   "sha256": "7550592c9039f52a55a5bc235574f58d8a6ef157b45c56dfc085ff82dda9f8c9"
+  }
+ ]
+}

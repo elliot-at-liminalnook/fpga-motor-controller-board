@@ -1,0 +1,77 @@
+{
+"label": "this project's code executed; jump check: our code executed",
+"rows": [
+{
+"reve_code": 0,
+"reve_tick": -1,
+"jump_check": 0,
+"kind": "angle",
+"readings": 1,
+"error_rad": 0.1
+},
+{
+"reve_code": 0,
+"reve_tick": -1,
+"jump_check": 0,
+"kind": "angle",
+"readings": 1,
+"error_rad": 0.19
+},
+{
+"reve_code": 64,
+"reve_tick": 0,
+"jump_check": 0,
+"kind": "angle",
+"readings": 1,
+"error_rad": 0.25
+},
+{
+"reve_code": 64,
+"reve_tick": 0,
+"jump_check": 0,
+"kind": "angle",
+"readings": 1,
+"error_rad": 0.5
+},
+{
+"reve_code": 2,
+"reve_tick": 0,
+"jump_check": 0,
+"kind": "parity",
+"readings": 1,
+"error_rad": 0
+},
+{
+"reve_code": 4,
+"reve_tick": 0,
+"jump_check": 0,
+"kind": "flag",
+"readings": 1,
+"error_rad": 0
+},
+{
+"reve_code": 512,
+"reve_tick": 0,
+"jump_check": 0,
+"kind": "missing",
+"readings": 1,
+"error_rad": 0
+},
+{
+"reve_code": 64,
+"reve_tick": 0,
+"jump_check": 0,
+"kind": "angle",
+"readings": 9,
+"error_rad": 0.5
+},
+{
+"reve_code": 64,
+"reve_tick": 0,
+"jump_check": 1,
+"kind": "angle",
+"readings": 10,
+"error_rad": 0.5
+}
+]
+}

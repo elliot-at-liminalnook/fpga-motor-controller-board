@@ -1,0 +1,256 @@
+{
+ "schema": 1,
+ "made_utc": "2026-12-22T08:19:12+00:00",
+ "label": "prediction, made before any hardware exists. Not a measurement",
+ "joint": "openstack/demo/robots/knee1: moteus n1, mj5208, 9:1 planetary. Another motor or gear needs a new prediction",
+ "command": "studies/firstjoint/predict.sh",
+ "blind": {
+  "friction_nm": {
+   "low": 0.37,
+   "likely": 0.6373,
+   "high": 1.96,
+   "unit": "N.m at the output, holding 2.4 N.m",
+   "kind": "published spread",
+   "basis": "AK80-9: 0.37 fixed (arXiv 2110.01562, measured by others). Low: that divided by 1.5, how much three units of one product differed. High: AK10-9, 0.63 misfit, times 1.5",
+   "outside_means": "this gear is unlike every gear we found",
+   "then_change": "gear numbers in joints.toml, then every force result that used them"
+  },
+  "play_rad": {
+   "low": 0.002,
+   "likely": 0.00576,
+   "high": 0.045,
+   "unit": "rad at the output",
+   "kind": "published spread",
+   "basis": "C-QDD 0.002, Berkeley 0.023, COMPAct 14:1 0.045, all measured by others. Likely is a project assumption",
+   "outside_means": "same",
+   "then_change": "gear numbers, then the contact studies"
+  },
+  "stiffness_nm_rad": {
+   "low": 200.0,
+   "likely": 1614.0,
+   "high": 22000.0,
+   "unit": "N.m/rad at the output",
+   "kind": "published spread",
+   "basis": "COMPAct 202 measured, harmonic drives to 22000. Likely is borrowed from a cable stage",
+   "outside_means": "same",
+   "then_change": "gear numbers. Below 500 the drive's own stiffness setting no longer decides: lower the robot's stiffness plans"
+  },
+  "follow_mrad": {
+   "low": 3.14216,
+   "likely": 5.33993,
+   "high": 32.89831,
+   "unit": "mrad",
+   "kind": "our simulation, 150 made-up joints, middle 95 %",
+   "basis": "RMS of outside angle minus target, step test, from 0.1 s",
+   "outside_means": "the inputs or the simulation: the narrow prediction tells which",
+   "then_change": "nothing yet: measure the gear, then use the narrow prediction"
+  },
+  "worst_mrad": {
+   "low": 7.49177,
+   "likely": 11.48145,
+   "high": 65.04789,
+   "unit": "mrad",
+   "kind": "our simulation, 150 made-up joints, middle 95 %",
+   "basis": "largest gap between outside angle and target in the step test, from 0.1 s",
+   "outside_means": "the inputs or the simulation: the narrow prediction tells which",
+   "then_change": "nothing yet: measure the gear, then use the narrow prediction"
+  },
+  "steady_push_n": {
+   "low": 0.0,
+   "likely": 9.26864,
+   "high": 12.89459,
+   "unit": "N",
+   "kind": "our simulation, 150 made-up joints, middle 95 %",
+   "basis": "mean push between 1.00 and 1.18 s, touch test",
+   "outside_means": "the inputs or the simulation: the narrow prediction tells which",
+   "then_change": "nothing yet: measure the gear, then use the narrow prediction"
+  },
+  "peak_push_n": {
+   "low": 0.0,
+   "likely": 31.61384,
+   "high": 56.09481,
+   "unit": "N",
+   "kind": "our simulation, 150 made-up joints, middle 95 %",
+   "basis": "highest push, touch test. Needs a force sensor read at least 5000 times a second",
+   "outside_means": "the inputs or the simulation: the narrow prediction tells which",
+   "then_change": "nothing yet: measure the gear, then use the narrow prediction"
+  },
+  "gentle_push_n": {
+   "low": 0.0,
+   "likely": 2.82215,
+   "high": 5.11356,
+   "unit": "N",
+   "kind": "our simulation, 150 made-up joints, middle 95 %",
+   "basis": "the touch test again with a twentieth of the stiffness, not a fifth: mean push between 1.00 and 1.18 s",
+   "outside_means": "the inputs or the simulation: the narrow prediction tells which",
+   "then_change": "nothing yet: measure the gear, then use the narrow prediction"
+  },
+  "gentle_peak_n": {
+   "low": 0.0,
+   "likely": 24.91384,
+   "high": 43.84973,
+   "unit": "N",
+   "kind": "our simulation, 150 made-up joints, middle 95 %",
+   "basis": "highest push of the gentle touch",
+   "outside_means": "the inputs or the simulation: the narrow prediction tells which",
+   "then_change": "nothing yet: measure the gear, then use the narrow prediction"
+  },
+  "heat_c": {
+   "low": 14.92716,
+   "likely": 32.60931,
+   "high": 72.46116,
+   "unit": "C above air at the winding, 10 A peak held still until steady",
+   "kind": "estimate",
+   "basis": "2.27 K/W measured by others on a 0.48 kg actuator (actuators.toml, micro 7.5). Scaled by surface to a 0.2 kg motor: x1.8. Range: half to double, our judgment",
+   "outside_means": "our guess of the motor's cooling",
+   "then_change": "thermal resistance in the motor library, then every continuous-torque claim"
+  },
+  "reset_stop_us": {
+   "low": 21.075,
+   "likely": 32.775,
+   "high": 79.275,
+   "unit": "us from reset pin low to motor current under a tenth",
+   "kind": "our simulation and hand calculation",
+   "basis": "topics/RESETSTOP.md, our circuit simulation. Then the winding current runs back into the supply: L x I / (2/3 x V)",
+   "outside_means": "our reading of the stop circuit. Above 1000 us it fails MEASURE.md test 3",
+   "then_change": "the stop plan: do not rely on the reset pin until explained"
+  }
+ },
+ "likely_inputs": {
+  "fric_fixed_nm": 0.4057,
+  "fric_load": 0.0965,
+  "backlash_rad": 0.00576,
+  "k_nm_rad": 1614.0,
+  "kt_share": 1.0,
+  "rotor_share": 1.0,
+  "pad_n_m": 20000.0
+ },
+ "spread": {
+  "fric_fixed_nm": {
+   "low": 0.25,
+   "likely": 0.4057,
+   "high": 1.0,
+   "unit": "N.m",
+   "source": "AK80-9: 0.37 fixed (arXiv 2110.01562, measured by others). Low: that divided by 1.5, how much three units of one product differed. High: AK10-9, 0.63 misfit, times 1.5"
+  },
+  "fric_load": {
+   "low": 0.05,
+   "likely": 0.0965,
+   "high": 0.4,
+   "unit": "share of load",
+   "source": "AK80-9 0.088. High: printed gears of 60 to 80 % efficiency (COMPAct); low: 95 %, better than any we found"
+  },
+  "backlash_rad": {
+   "low": 0.002,
+   "likely": 0.00576,
+   "high": 0.045,
+   "unit": "rad",
+   "source": "C-QDD 0.002, Berkeley 0.023, COMPAct 14:1 0.045, all measured by others. Likely is a project assumption"
+  },
+  "k_nm_rad": {
+   "low": 200.0,
+   "likely": 1614.0,
+   "high": 22000.0,
+   "unit": "N.m/rad",
+   "source": "COMPAct 202 measured, harmonic drives to 22000. Likely is borrowed from a cable stage"
+  },
+  "kt_share": {
+   "low": 0.9,
+   "likely": 1.0,
+   "high": 1.1,
+   "unit": "share",
+   "source": "design judgment"
+  },
+  "rotor_share": {
+   "low": 0.8,
+   "likely": 1.0,
+   "high": 1.2,
+   "unit": "share",
+   "source": "design judgment"
+  },
+  "pad_n_m": {
+   "low": 5000.0,
+   "likely": 20000.0,
+   "high": 60000.0,
+   "unit": "N/m per ball",
+   "source": "our choice of pads; the simulator uses 20000"
+  }
+ },
+ "narrow": {
+  "rule": "Give the simulator the measured gear, motor and pad, each with its range. Run 24 draws inside those ranges. The result must fall in the draws' whole span, widened by the margin.",
+  "draws": 24,
+  "margin": {
+   "follow_mrad": 1.5,
+   "worst_mrad": 3.0,
+   "steady_push_n": 1.0,
+   "peak_push_n": 8.0,
+   "gentle_push_n": 0.5,
+   "gentle_peak_n": 4.0
+  },
+  "margin_share": {
+   "follow_mrad": 0.1,
+   "worst_mrad": 0.1,
+   "steady_push_n": 0.1,
+   "peak_push_n": 0.25,
+   "gentle_push_n": 0.1,
+   "gentle_peak_n": 0.15
+  },
+  "heat_share": 0.15,
+  "useless_if_wider_than": {
+   "follow_mrad": 8.0,
+   "worst_mrad": 16.0,
+   "steady_push_n": 6.0,
+   "peak_push_n": 40.0,
+   "gentle_push_n": 4.0,
+   "gentle_peak_n": 30.0
+  },
+  "why": "design choices: what would change a decision in this project, and the simulator's own known error. Fixed now so they cannot be fitted later",
+  "then_change": {
+   "follow_mrad": "drive loop or friction law in openstack/twin/joint.hpp: distrust simulated tracking and force control",
+   "worst_mrad": "rotor and leg inertia, then the friction law",
+   "steady_push_n": "play and friction at standstill: every simulated gentle-force result, including the case for quieter current sensing",
+   "peak_push_n": "contact law in openstack/robot/body.cpp: every simulated impact and grip",
+   "gentle_push_n": "friction at standstill: every simulated gentle-force result",
+   "gentle_peak_n": "friction while moving: the same",
+   "heat_2_c": "the cooling model: size motors from measured holds only"
+  }
+ },
+ "simulator": {
+  "openstack/interface/__init__.py": "6f8ef825ea03db94d6a8ceefd4de4a66b61759cdd4e7ee9343538c96c575806c",
+  "openstack/interface/bot.py": "66fc44a8f8dc39bb53a70c6f99801cf12dd9df4cdacd0774c8a5c0e49a5f5dbd",
+  "openstack/interface/checks.py": "51caa6331f5f04e83b45199159d43d2d6730461445a397a7eefd5a7a25994a8f",
+  "openstack/interface/core.py": "d229f25f0282449d53b73adefcdfd84a228437c7b81ccddeb8873666defedb26",
+  "openstack/interface/drive.py": "e4c28d2c77e4e4d02b639cae92965e6a3139a18dd151e7c4077de1968f4d6f92",
+  "openstack/interface/hello.py": "d2f8c8a5f0c2ee1c963fdade794845e1328bcc2ea76b7eb4d9c0cb2c2749547c",
+  "openstack/interface/live.py": "9666dc9a78f8915274d4e37e57448343a049e9f5f18d6a8e62d2ea0f41a8e2f6",
+  "openstack/interface/load.py": "dd3b9ae5a16c390513cdb07e7fc102666aca0e8e54101fbf6ccb7fbcdfa2a028",
+  "openstack/interface/regs.py": "9f7978807e8f62424099fe88c3b7d9018c99d48feff96cef3b16510d566c47ac",
+  "openstack/interface/run.py": "ce10c0f9190d35b54e24f3edf8e741c73f60f4517a6825462a84ccdc23a7568e",
+  "openstack/interface/scene.py": "1ca0dfa5d7da993bf08d403f2cdc1b2eaaf1af5a7a52d153066e1c4205337b5a",
+  "openstack/interface/standin.py": "b5eecbdb80386d934922e892e26173ad2ddd33ede20202f4fd6f6efde3064eb6",
+  "openstack/interface/units.py": "4a5f8b8d0c74394a382fc8eedc518be3d81979c939641cbf2177e1baa324e1b8",
+  "openstack/interface/world.py": "334aa7c283493bc1b5b9df74d11ab4c3f373dc367ef1eb5a1bf0e0a1bdf6e940",
+  "openstack/robot/__init__.py": "be617546a43400f78c14c14ae076f49574c388ea22301d77af30fa1d1a5f7257",
+  "openstack/robot/urdf.py": "168dee9ac570e1df977ad3d7d19f08d54b510f160ce737a57d1bda3d2a81e2b8",
+  "openstack/robot/body.cpp": "05f9051c4448ecb9b4046c55d5bef3a11fdc6de556e9445ec3f491519dbed787",
+  "openstack/twin/__init__.py": "a3fa37923c70d66e3e6db14dc87b2ee8e58e27813bc765b11add09cff2e8d93c",
+  "openstack/twin/against_bench.py": "c0d99ff10d7a50619ff6089ead486a1d38c081b71857d92153bfb509a38eaee7",
+  "openstack/twin/arm.py": "2aef27e9a1530f6b8824afe12e48418021f7891bfe7546c0791b63822e471cfa",
+  "openstack/twin/fit.py": "770dcb7eec70ac727265801ea9d59cf3f5603130d1b806462fec286674a60525",
+  "openstack/twin/gates.py": "e1ea06d716bdfdd66082f84250ac898831fcece52df61ca3664d87a5151b4acb",
+  "openstack/twin/speed.py": "0cb6f9938b817f5722153f290090351814935a09e2ab591631467acad0b8fd49",
+  "openstack/twin/study.py": "4e62f1ce0424f79eb194057aa9dd0bb2e1483bde50e1310dee0df703cb79b216",
+  "openstack/twin/table.py": "44441109b443ea4fba1c3d16c68185e3981bd772c3f13b3006a95db76c395e4a",
+  "openstack/twin/twin.cpp": "d27983ab806fff8b9534f4269324f9ee9e94a109298cf826436d639dcb308591",
+  "openstack/twin/joint.hpp": "28d3038e63c4b7ecfa38c269e88a36b274f12c8a4960d75e387a73dc5a449ea2",
+  "openstack/demo/scene.py": "e1d083a008c20c530b112e2e142c4418fa2984da50d3ec83126af2b2b02b476a",
+  "openstack/demo/scripts/move.py": "3560168338b715dfba5e7403d4ea13e1a3220ec1332493314d5cdb9a200f91ba",
+  "openstack/demo/scenarios/step.toml": "79c1a4378317527102b5f61e0560c1f09ef6b44f242baf35d3a8c4b0b80a5c87",
+  "openstack/demo/scenarios/touch.toml": "f74d089406d3d3de66c7ba6bb8ecce4f75fc1e56ddc1156578b137b769891c3a",
+  "openstack/demo/worlds/touch.toml": "b1559400b06440de551c6c22465fd14483e457c17a282acd698ded2708659185",
+  "openstack/demo/robots/knee1/joints.toml": "fe1a573bc36d3c913253cbe7b100473bc49881e4a438a244d166b49bf5071026",
+  "openstack/demo/robots/knee1/robot.urdf": "e50c77ac9ba135ce29ddf49816082dff52ef2ac4dc3919289df1a1c6fd720ffa",
+  "studies/firstjoint/predict.py": "cea8ac4a04799997a82ce939057daf731cab777db6aea822b3c0777c7ce91f52"
+ },
+ "sha256": "92a8714ca10fd078d5eca1a62c70ec22f26ddab53ecd432bef5677932c0e8405"
+}

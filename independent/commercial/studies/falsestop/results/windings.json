@@ -1,0 +1,508 @@
+{
+"label": "our simulation",
+"limit_volts": [
+1.5,
+1.5,
+1.5
+],
+"what": {
+"0": "own test, fixed",
+"1": "winding sensor",
+"2": "slow learning",
+"old_limit": "GUARD's 150 electrical rad/s, own test",
+"low": "stored resistance 45 % high and magnet strength 12 % low, near the worst of the maker calibration",
+"high": "stored resistance 33 % low, magnet strength 12 % high"
+},
+"parts": {
+"development": {
+"ways": {
+"0": {
+"runs": 6,
+"stops": 0,
+"asked_for_service": 0,
+"highest_share": 0.3441,
+"highest_sum_a": 4.584
+},
+"1": {
+"runs": 6,
+"stops": 0,
+"asked_for_service": 0,
+"highest_share": 0.3582,
+"highest_sum_a": 4.584
+},
+"2": {
+"runs": 6,
+"stops": 0,
+"asked_for_service": 2,
+"highest_share": 0.2937,
+"highest_sum_a": 4.584,
+"r_worst_miss": 0.3387,
+"psi_worst_miss": 0.02188,
+"r_miss_by_joint": [
+0.05425,
+0.3387,
+0.3018
+]
+},
+"old_limit": {
+"runs": 6,
+"stops": 1,
+"asked_for_service": 0,
+"highest_share": 1.8111,
+"highest_sum_a": 4.207
+},
+"low_fixed": {
+"runs": 6,
+"stops": 0,
+"asked_for_service": 0,
+"highest_share": 0.705,
+"highest_sum_a": 4.584
+},
+"low_learned": {
+"runs": 6,
+"stops": 0,
+"asked_for_service": 5,
+"highest_share": 0.4814,
+"highest_sum_a": 4.584
+},
+"high_fixed": {
+"runs": 6,
+"stops": 0,
+"asked_for_service": 0,
+"highest_share": 0.502,
+"highest_sum_a": 4.584
+},
+"high_learned": {
+"runs": 6,
+"stops": 0,
+"asked_for_service": 5,
+"highest_share": 0.3058,
+"highest_sum_a": 4.584
+}
+},
+"faults": {
+"slip, fixed": {
+"runs": 6,
+"noticed": 6,
+"by_joint": [
+2,
+2,
+2
+],
+"asked_for_service": 0,
+"before_the_fault": 0,
+"middle_s": 11.542999999999893,
+"longest_s": 25.21172999999999
+},
+"slip, learned": {
+"runs": 6,
+"noticed": 6,
+"by_joint": [
+2,
+2,
+2
+],
+"asked_for_service": 6,
+"before_the_fault": 0,
+"middle_s": 6.414669999999887,
+"longest_s": 19.633599999999888
+},
+"slip, oldlimit": {
+"runs": 6,
+"noticed": 5,
+"by_joint": [
+2,
+1,
+2
+],
+"asked_for_service": 1,
+"before_the_fault": 1,
+"middle_s": 0.002199999999902502,
+"longest_s": 0.002199999999902502
+},
+"half, fixed": {
+"runs": 6,
+"noticed": 0,
+"by_joint": [
+0,
+0,
+0
+],
+"asked_for_service": 0,
+"before_the_fault": 0,
+"middle_s": null,
+"longest_s": null
+},
+"half, learned": {
+"runs": 6,
+"noticed": 0,
+"by_joint": [
+0,
+0,
+0
+],
+"asked_for_service": 1,
+"before_the_fault": 0,
+"middle_s": null,
+"longest_s": null
+},
+"slow, fixed": {
+"runs": 6,
+"noticed": 2,
+"by_joint": [
+0,
+2,
+0
+],
+"asked_for_service": 0,
+"before_the_fault": 0,
+"middle_s": 792.6020699999999,
+"longest_s": 792.6020699999999
+},
+"slow, learned": {
+"runs": 6,
+"noticed": 0,
+"by_joint": [
+0,
+0,
+0
+],
+"asked_for_service": 6,
+"before_the_fault": 0,
+"middle_s": null,
+"longest_s": null
+}
+},
+"formula_against_15_khz": {
+"own": [
+[
+0,
+0.22178363350100155,
+0.1701
+],
+[
+1,
+0.36865518205515624,
+0.3441
+],
+[
+2,
+0.22783487572466934,
+0.1881
+],
+[
+0,
+0.16068999565930014,
+0.1126
+],
+[
+1,
+0.2180277738626373,
+0.193
+],
+[
+2,
+0.1390512698188881,
+0.1117
+]
+],
+"learned": [
+[
+0,
+0.1925491110089499,
+0.1467
+],
+[
+1,
+0.22185868423455105,
+0.2937
+],
+[
+2,
+0.18813961446255192,
+0.1802
+],
+[
+0,
+0.1425609569634939,
+0.0692
+],
+[
+1,
+0.19802371289645065,
+0.161
+],
+[
+2,
+0.09700117232904219,
+0.0889
+]
+]
+},
+"formula_low_by_at_most": {
+"own": -0.02455518205515622,
+"learned": 0.07184131576544897
+}
+},
+"confirmation": {
+"ways": {
+"0": {
+"runs": 9,
+"stops": 0,
+"asked_for_service": 0,
+"highest_share": 0.2782,
+"highest_sum_a": 4.545
+},
+"1": {
+"runs": 9,
+"stops": 0,
+"asked_for_service": 0,
+"highest_share": 0.2734,
+"highest_sum_a": 4.545
+},
+"2": {
+"runs": 9,
+"stops": 0,
+"asked_for_service": 2,
+"highest_share": 0.278,
+"highest_sum_a": 4.545,
+"r_worst_miss": 0.3618,
+"psi_worst_miss": 0.01988,
+"r_miss_by_joint": [
+0.08249,
+0.1064,
+0.3618
+]
+},
+"old_limit": {
+"runs": 9,
+"stops": 3,
+"asked_for_service": 0,
+"highest_share": 1.6854,
+"highest_sum_a": 4.545
+},
+"low_fixed": {
+"runs": 9,
+"stops": 0,
+"asked_for_service": 0,
+"highest_share": 0.6029,
+"highest_sum_a": 4.545
+},
+"low_learned": {
+"runs": 9,
+"stops": 0,
+"asked_for_service": 8,
+"highest_share": 0.4014,
+"highest_sum_a": 4.545
+},
+"high_fixed": {
+"runs": 9,
+"stops": 0,
+"asked_for_service": 0,
+"highest_share": 0.4339,
+"highest_sum_a": 4.545
+},
+"high_learned": {
+"runs": 9,
+"stops": 0,
+"asked_for_service": 8,
+"highest_share": 0.2848,
+"highest_sum_a": 4.545
+}
+},
+"faults": {
+"slip, fixed": {
+"runs": 9,
+"noticed": 9,
+"by_joint": [
+3,
+3,
+3
+],
+"asked_for_service": 0,
+"before_the_fault": 0,
+"middle_s": 2.541870000000017,
+"longest_s": 42.35120000000006
+},
+"slip, learned": {
+"runs": 9,
+"noticed": 9,
+"by_joint": [
+3,
+3,
+3
+],
+"asked_for_service": 9,
+"before_the_fault": 0,
+"middle_s": 1.1787300000000869,
+"longest_s": 40.217730000000074
+},
+"slip, oldlimit": {
+"runs": 9,
+"noticed": 6,
+"by_joint": [
+3,
+2,
+1
+],
+"asked_for_service": 2,
+"before_the_fault": 3,
+"middle_s": 0.002070000000003347,
+"longest_s": 0.002199999999902502
+},
+"half, fixed": {
+"runs": 9,
+"noticed": 0,
+"by_joint": [
+0,
+0,
+0
+],
+"asked_for_service": 0,
+"before_the_fault": 0,
+"middle_s": null,
+"longest_s": null
+},
+"half, learned": {
+"runs": 9,
+"noticed": 0,
+"by_joint": [
+0,
+0,
+0
+],
+"asked_for_service": 2,
+"before_the_fault": 0,
+"middle_s": null,
+"longest_s": null
+},
+"slow, fixed": {
+"runs": 9,
+"noticed": 3,
+"by_joint": [
+0,
+3,
+0
+],
+"asked_for_service": 0,
+"before_the_fault": 0,
+"middle_s": 663.7093299999999,
+"longest_s": 849.33033
+},
+"slow, learned": {
+"runs": 9,
+"noticed": 0,
+"by_joint": [
+0,
+0,
+0
+],
+"asked_for_service": 9,
+"before_the_fault": 0,
+"middle_s": null,
+"longest_s": null
+}
+},
+"formula_against_15_khz": {
+"own": [
+[
+0,
+0.2401561268729719,
+0.188
+],
+[
+1,
+0.19702969781416382,
+0.2108
+],
+[
+2,
+0.28483314129576875,
+0.2369
+],
+[
+0,
+0.23503428622336547,
+0.2091
+],
+[
+1,
+0.17667245190653186,
+0.1714
+],
+[
+2,
+0.20121234985490105,
+0.1692
+],
+[
+0,
+0.2519095312846847,
+0.2444
+],
+[
+1,
+0.27805914852429153,
+0.2513
+],
+[
+2,
+0.3136318910802893,
+0.2782
+]
+],
+"learned": [
+[
+0,
+0.21775934473237218,
+0.1708
+],
+[
+1,
+0.1919345179498711,
+0.163
+],
+[
+2,
+0.23688565568336034,
+0.2334
+],
+[
+0,
+0.143780951179653,
+0.1504
+],
+[
+1,
+0.22163892982947236,
+0.1462
+],
+[
+2,
+0.11143650521028003,
+0.1194
+],
+[
+0,
+0.14616894753131698,
+0.1918
+],
+[
+1,
+0.24910543980452543,
+0.2281
+],
+[
+2,
+0.27736076338574883,
+0.278
+]
+]
+},
+"formula_low_by_at_most": {
+"own": 0.013770302185836164,
+"learned": 0.045631052468683014
+}
+}
+}
+}

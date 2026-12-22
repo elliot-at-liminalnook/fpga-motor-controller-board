@@ -1,0 +1,35 @@
+{
+ "_about": "OUR SIMULATION with moteus firmware code executed. Planted gear friction against what the scorer found. Made by measurement/from_bench.py.",
+ "planted": {
+  "k_nm_a": 0.2457236842105263,
+  "fixed_nm": 0.4057,
+  "per_load": 0.0965
+ },
+ "found": {
+  "test": "friction",
+  "drive": "moteus-n1 firmware dfd74db in simulation",
+  "unit_id": "bench",
+  "bus_v": "24",
+  "look": "1",
+  "synthetic": true,
+  "limits_sha256": "126e04f93fc941587d99a9a03f7b54c53f200e0895471e7a11f89a66e3bdfba4",
+  "verdicts": {
+   "hidden": "UNCLEAR"
+  },
+  "problems": [],
+  "numbers": {
+   "k_nm_a": 0.24029345174357644,
+   "fixed_nm": 0.3825009804534952,
+   "per_load": 0.10930892987140681,
+   "band_at_top_nm": 0.7003059048800301,
+   "top_load_nm": 2.90740129649432,
+   "left_after_model_nm": 0.02310076315626293,
+   "current_error_nm": 0.004859634314111977,
+   "ratio_low": 1.3096969629238937,
+   "ratio_high": 6.593795661814901,
+   "level_offset_rad": 0.02935284966855172,
+   "windows": 152,
+   "cycles": 8
+  }
+ }
+}

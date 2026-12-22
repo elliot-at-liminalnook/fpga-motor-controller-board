@@ -1,0 +1,433 @@
+{
+"label": "our simulation",
+"command": "independent/commercial/bin/light python3 -B -m independent.commercial.studies.robotpack.runs nominal",
+"results": {
+"stand": {
+"up": true,
+"fell_s": null,
+"tilt_deg": 0.5,
+"plan_done": true,
+"volts_top": [
+37.78,
+37.78,
+37.79,
+37.79
+],
+"volts_low": [
+37.78,
+37.78,
+37.78,
+37.78
+],
+"amps_1ms": [
+0.2,
+0.2,
+0.0,
+0.0
+],
+"amps_back_1ms": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"battery_a": [
+0.4,
+0.5
+],
+"clamp_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"clamp_w": 0,
+"diode_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"worst_err": [
+"left_knee",
+0.65
+],
+"heavy_nm": 10.0,
+"heavy_a": 8.5,
+"arm_nm": 1.5,
+"arm_a": 1.5,
+"drive_faults": {},
+"stops": [],
+"seen_cross": 0.0058,
+"limits": "first",
+"planned_heavy_nm": 8.8,
+"planned_arm_nm": 1.3
+},
+"crouch 1.0 s": {
+"up": true,
+"fell_s": null,
+"tilt_deg": 4.1,
+"plan_done": true,
+"volts_top": [
+37.84,
+37.84,
+37.83,
+37.83
+],
+"volts_low": [
+37.49,
+37.5,
+37.55,
+37.55
+],
+"amps_1ms": [
+4.2,
+4.1,
+0.1,
+0.1
+],
+"amps_back_1ms": [
+0.6,
+0.6,
+0.0,
+0.0
+],
+"battery_a": [
+-1.0,
+8.4
+],
+"clamp_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"clamp_w": 0,
+"diode_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"worst_err": [
+"left_knee",
+3.94
+],
+"heavy_nm": 44.6,
+"heavy_a": 47.6,
+"arm_nm": 1.9,
+"arm_a": 1.7,
+"drive_faults": {},
+"stops": [],
+"seen_cross": 0.0066,
+"limits": "first",
+"planned_heavy_nm": 38.9,
+"planned_arm_nm": 1.5
+},
+"lift 1.0 s": {
+"up": true,
+"fell_s": null,
+"tilt_deg": 3.3,
+"plan_done": true,
+"volts_top": [
+37.78,
+37.78,
+37.79,
+37.79
+],
+"volts_low": [
+37.68,
+37.68,
+37.66,
+37.66
+],
+"amps_1ms": [
+0.4,
+0.4,
+1.7,
+1.7
+],
+"amps_back_1ms": [
+0.0,
+0.0,
+0.1,
+0.1
+],
+"battery_a": [
+0.4,
+4.0
+],
+"clamp_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"clamp_w": 0,
+"diode_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"worst_err": [
+"right_sh_pitch",
+1.83
+],
+"heavy_nm": 14.5,
+"heavy_a": 14.8,
+"arm_nm": 13.0,
+"arm_a": 16.4,
+"drive_faults": {},
+"stops": [],
+"seen_cross": 0.0067,
+"limits": "first",
+"planned_heavy_nm": 12.6,
+"planned_arm_nm": 12.5
+},
+"folding 0.35 s": {
+"up": true,
+"fell_s": null,
+"tilt_deg": 0.0,
+"plan_done": true,
+"volts_top": [
+38.13,
+38.13,
+38.07,
+38.07
+],
+"volts_low": [
+36.6,
+36.59,
+36.79,
+36.79
+],
+"amps_1ms": [
+15.8,
+15.8,
+0.1,
+0.1
+],
+"amps_back_1ms": [
+4.0,
+4.0,
+0.0,
+0.0
+],
+"battery_a": [
+-7.9,
+31.6
+],
+"clamp_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"clamp_w": 0,
+"diode_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"worst_err": [
+"right_hip_pitch",
+4.18
+],
+"heavy_nm": 49.4,
+"heavy_a": 58.2,
+"arm_nm": 1.5,
+"arm_a": 1.8,
+"drive_faults": {},
+"stops": [],
+"seen_cross": 0.0148,
+"limits": "first",
+"planned_heavy_nm": 48.9,
+"planned_arm_nm": 1.3
+},
+"push 5 N.s from behind": {
+"up": true,
+"fell_s": null,
+"tilt_deg": 4.1,
+"plan_done": true,
+"volts_top": [
+37.79,
+37.79,
+37.79,
+37.79
+],
+"volts_low": [
+37.78,
+37.78,
+37.78,
+37.78
+],
+"amps_1ms": [
+0.3,
+0.3,
+0.1,
+0.1
+],
+"amps_back_1ms": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"battery_a": [
+0.4,
+0.6
+],
+"clamp_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"clamp_w": 0,
+"diode_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"worst_err": [
+"right_ankle_pitch",
+1.77
+],
+"heavy_nm": 20.2,
+"heavy_a": 13.6,
+"arm_nm": 2.1,
+"arm_a": 1.5,
+"drive_faults": {},
+"stops": [],
+"seen_cross": 0.0063,
+"limits": "first",
+"planned_heavy_nm": 8.8,
+"planned_arm_nm": 1.3
+},
+"push 5 N.s from the front": {
+"up": true,
+"fell_s": null,
+"tilt_deg": 4.7,
+"plan_done": true,
+"volts_top": [
+37.79,
+37.79,
+37.79,
+37.79
+],
+"volts_low": [
+37.78,
+37.78,
+37.78,
+37.78
+],
+"amps_1ms": [
+0.2,
+0.2,
+0.1,
+0.1
+],
+"amps_back_1ms": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"battery_a": [
+0.4,
+0.6
+],
+"clamp_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"clamp_w": 0,
+"diode_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"worst_err": [
+"right_knee",
+1.53
+],
+"heavy_nm": 18.3,
+"heavy_a": 12.1,
+"arm_nm": 2.5,
+"arm_a": 1.7,
+"drive_faults": {},
+"stops": [],
+"seen_cross": 0.0058,
+"limits": "first",
+"planned_heavy_nm": 8.8,
+"planned_arm_nm": 1.3
+},
+"push 8 N.s from the side": {
+"up": true,
+"fell_s": null,
+"tilt_deg": 3.1,
+"plan_done": true,
+"volts_top": [
+37.79,
+37.79,
+37.79,
+37.79
+],
+"volts_low": [
+37.77,
+37.78,
+37.78,
+37.78
+],
+"amps_1ms": [
+0.5,
+0.2,
+0.1,
+0.1
+],
+"amps_back_1ms": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"battery_a": [
+0.4,
+0.7
+],
+"clamp_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"clamp_w": 0,
+"diode_j": [
+0.0,
+0.0,
+0.0,
+0.0
+],
+"worst_err": [
+"left_ankle_roll",
+2.19
+],
+"heavy_nm": 17.9,
+"heavy_a": 11.7,
+"arm_nm": 4.6,
+"arm_a": 3.9,
+"drive_faults": {},
+"stops": [],
+"seen_cross": 0.0066,
+"limits": "first",
+"planned_heavy_nm": 8.8,
+"planned_arm_nm": 1.3
+}
+}
+}

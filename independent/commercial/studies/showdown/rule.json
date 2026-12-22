@@ -1,0 +1,17 @@
+{
+ "written_utc": "2026-12-22T04:40:01Z",
+ "note": "Fixed before any final unit was opened.",
+ "job_limits": "PROTOCOL.md at b4a9646 as coded in show.score(); stair limits are TASKS' (2.5 x tolerance at every moment)",
+ "units": "45 final units per finger (135 in all), one object each, same units, objects, sensor noise and seeds for every drive",
+ "score": "mean pass fraction over 7 jobs, then over 3 fingers",
+ "interval": "95% paired bootstrap over units (4000 resamples, unit = finger and object with all its jobs)",
+ "tie": "whole interval of (moteus - Revision E) above -5 points",
+ "revision_e_better": "whole interval below 0 and the difference is -5 points or worse",
+ "otherwise": "unresolved",
+ "useful": "keeps at least 90% of the perfect source's passes on average and 75% in every job (PROTOCOL.md rule)",
+ "flip": "current noise in mA RMS per phase at which moteus at 0.25 ms stops being a tie with Revision E at 0.6 code, by straight line between tested levels",
+ "addition": {
+  "written_utc": "2026-12-22T04:58:56Z",
+  "what": "Second set: stair, gram and wave on TASKS' bare 2,500 N/m wall only, with its own search and 45 fresh units per finger. Same limits, interval and verdicts. Added while the first set was running, before any of its totals or any second-set unit was seen, because development units showed that no setting serves both kinds of object on the tendon."
+ }
+}

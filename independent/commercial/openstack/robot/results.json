@@ -1,0 +1,227 @@
+{
+ "label": "our simulation",
+ "made_by": "bin/light python3 -B -m independent.commercial.openstack.robot.gates",
+ "step_s": 5e-05,
+ "G5_relative_acceleration_error": {
+  "two_link_closed_form": 9.985984597926652e-16,
+  "arm3_capstone": 2.0657261166885355e-15,
+  "mj5208_arm_loose_bodies": 3.0600696059367176e-15,
+  "mj5208_arm_inverse_undoes_forward": 1.8608233221706632e-16,
+  "arm3_loose_bodies": 1.3530056300075831e-14,
+  "arm3_inverse_undoes_forward": 3.608746167619144e-15,
+  "quad12_loose_bodies": 6.471361234666274e-15,
+  "quad12_inverse_undoes_forward": 6.128208518878289e-15,
+  "robot24_loose_bodies": 1.1724587443909267e-14,
+  "robot24_inverse_undoes_forward": 3.793697741869864e-14,
+  "robot48_loose_bodies": 2.7441509903935217e-12,
+  "robot48_inverse_undoes_forward": 2.1663855186967222e-14,
+  "mj5208_arm_bullet": 2.63718711656783e-15,
+  "arm3_bullet": 4.549599837205678e-16,
+  "quad12_bullet": 2.6929422467812622e-08,
+  "robot24_bullet": 7.977436304172544e-06,
+  "robot48_bullet": 5.3513010120378075e-09
+ },
+ "pendulum_order1": {
+  "period_s": 1.2227483235393515,
+  "exact_s": 1.2227483239218804,
+  "error": -3.1284352886018496e-10,
+  "energy_drift_j": 3.461132691562341e-08
+ },
+ "double_pendulum_order1": {
+  "angle_error_rad": 0.004196214216043798,
+  "energy_drift_j": 0.011752320128729066
+ },
+ "G6_fall_order1": {
+  "momentum_error": 0.08288008886631104,
+  "turning_error": 0.06883352991170888,
+  "turning": 2.8016503417560927,
+  "energy_error_j": -22.707451836828596,
+  "exchanged_j": 163.41884337089016,
+  "relative": 0.13895246942418074,
+  "top_joint_speed": 143.76470058119557
+ },
+ "G6_land_order1": {
+  "speed": 2.426012999999998,
+  "exact": 2.4261079942986874,
+  "energy_error_j": 0.960387992967668,
+  "exchanged_j": 147.9611793290838,
+  "relative": 0.00649081061209743,
+  "peak_contact_n": 4143.564127794934
+ },
+ "gear_ring_order1": {
+  "hand_hz": 162.40748751149275,
+  "damping_ratio": 0.012758114121931582,
+  "hand": 0.012755454241352044
+ },
+ "pendulum_order2": {
+  "period_s": 1.2227483235399246,
+  "exact_s": 1.2227483239218804,
+  "error": -3.123747926991882e-10,
+  "energy_drift_j": 3.0073762147253547e-08
+ },
+ "double_pendulum_order2": {
+  "angle_error_rad": 1.7076959106521183e-07,
+  "energy_drift_j": 3.305626001814943e-07
+ },
+ "G6_fall_order2": {
+  "momentum_error": 0.006131411301392831,
+  "turning_error": 0.0028259141325719384,
+  "turning": 2.8016503417560927,
+  "energy_error_j": 0.0035704044662310253,
+  "exchanged_j": 162.11503870062873,
+  "relative": 2.2023894234910227e-05,
+  "top_joint_speed": 140.7963276366202
+ },
+ "G6_land_order2": {
+  "speed": 2.426012999999998,
+  "exact": 2.4261079942986874,
+  "energy_error_j": 9.43881231165733e-05,
+  "exchanged_j": 148.99386611106968,
+  "relative": 6.335034158131736e-07,
+  "peak_contact_n": 4110.415837951933
+ },
+ "gear_ring_order2": {
+  "hand_hz": 162.40748751149275,
+  "damping_ratio": 1.3485864914723084e-08,
+  "hand": 0.0
+ },
+ "G6_land_quad12": {
+  "speed": 2.426012999999998,
+  "exact": 2.4261079942986874,
+  "energy_error_j": 7.445650484783073e-05,
+  "exchanged_j": 51.73597289905876,
+  "relative": 1.4391631330312787e-06,
+  "peak_contact_n": 2217.968188372689
+ },
+ "G6_land_robot48": {
+  "speed": 2.426012999999996,
+  "exact": 2.4261079942986874,
+  "energy_error_j": 0.0003541757814389257,
+  "exchanged_j": 171.79584458517553,
+  "relative": 2.0616085464356335e-06,
+  "peak_contact_n": 3979.435237102569
+ },
+ "G6_land_half_step": {
+  "speed": 2.426013000000037,
+  "exact": 2.4261079942986874,
+  "energy_error_j": 2.873644708500933e-05,
+  "exchanged_j": 148.7903952054009,
+  "relative": 1.9313375063853744e-07,
+  "peak_contact_n": 4121.9171354686
+ },
+ "G6_fall_half_step": {
+  "momentum_error": 0.001305244810959394,
+  "turning_error": 0.0006937978912873177,
+  "turning": 2.8016503417560927,
+  "energy_error_j": 0.0010539775230142823,
+  "exchanged_j": 162.20705408871225,
+  "relative": 6.497729269146668e-06,
+  "top_joint_speed": 140.45002868046538
+ },
+ "bounce": {
+  "speed_out": 0.4877376944314788,
+  "exact": 0.48774125601534846,
+  "error": -7.302199323433456e-06,
+  "peak_n": 146.37213998030958,
+  "stiffness_only_peak_n": 141.4213562373095
+ },
+ "slope_20deg_holds": {
+  "acc": -2.416104720981412e-09,
+  "exact": 0.0,
+  "creep_m_s": -3.057374286467157e-12,
+  "moved_m": 0.0003221018803109518
+ },
+ "slope_35deg_slides": {
+  "acc": 1.605147525866931,
+  "exact": 1.608844063366257,
+  "creep_m_s": 0.6223032960753748,
+  "moved_m": 0.2105142449971699
+ },
+ "step_limit_0.9": 0.4358620976719255,
+ "step_limit_1.1": 10410018.0042291,
+ "limb_arm3": {
+  "open_loop_error_rad": 2.3603254439841237e-07,
+  "energy_error_j": 1.4447507148691429e-11,
+  "exchanged_j": 23.120661347675668
+ },
+ "stand_robot24": {
+  "weight_n": 294.30000000000007,
+  "floor_n": 294.2654799500903,
+  "tilt_deg": 2.212661541851974,
+  "height_change_m": -0.005887179749824778,
+  "sway_m": 0.012301945453533525,
+  "final_xyz": [
+   -0.009070797239473578,
+   0.00045219306108640697,
+   0.7626737069808405
+  ],
+  "wall_s_per_s": 0.5871064038947225
+ },
+ "stand_robot24_half_step": {
+  "weight_n": 294.30000000000007,
+  "floor_n": 294.265384954655,
+  "tilt_deg": 2.212580152428099,
+  "height_change_m": -0.005887244879312248,
+  "sway_m": 0.012301570769216905,
+  "final_xyz": [
+   -0.009071615485950021,
+   0.00045351642498557825,
+   0.762673651048228
+  ],
+  "wall_s_per_s": 1.2203982337960042
+ },
+ "stand_robot24_stiff_floor": {
+  "weight_n": 294.30000000000007,
+  "floor_n": 294.3596905690003,
+  "tilt_deg": 1.4139796917728522,
+  "height_change_m": -0.0036743890997938955,
+  "sway_m": 0.0061141059337475575,
+  "final_xyz": [
+   -0.0006620341928547432,
+   -0.0030598601109817895,
+   0.7648864976308714
+  ],
+  "wall_s_per_s": 0.5930292550280379
+ },
+ "foot_sink_soft": {
+  "mean_sink_m": 0.013824082571618126,
+  "hand_m": 0.01397925
+ },
+ "foot_sink": {
+  "mean_sink_m": 0.001392353333413792,
+  "hand_m": 0.001397925
+ },
+ "stand_robot24_bullet": {
+  "weight_n": 294.30000000000007,
+  "floor_n": 294.36530761701835,
+  "tilt_deg": 1.3849190342194901,
+  "height_change_m": -0.003564774990081787,
+  "sway_m": 0.005187386646866798,
+  "final_xyz": [
+   -0.0008232283871620893,
+   -0.0010065301321446896,
+   0.7649961113929749
+  ],
+  "wall_s_per_s": 4.043508301954716
+ },
+ "foot_sink_soft_bullet": {
+  "mean_sink_m": 1.0038095170455258e-05,
+  "hand_m": 0.01397925
+ },
+ "foot_sink_bullet": {
+  "mean_sink_m": 1.0038095170455258e-05,
+  "hand_m": 0.001397925
+ },
+ "cpu_s_per_simulated_s": {
+  "mj5208_arm_own": 0.07933092400000419,
+  "mj5208_arm_bullet": 0.18079251199999646,
+  "arm3_own": 0.110165147999993,
+  "arm3_bullet": 0.242231395999994,
+  "quad12_own": 0.2788610879999993,
+  "quad12_bullet": 0.6108688639999968,
+  "robot24_own": 0.4698383199999938,
+  "robot24_bullet": 1.1906173879999926,
+  "robot48_own": 0.8906387840000036,
+  "robot48_bullet": 2.5478722000000005
+ }
+}

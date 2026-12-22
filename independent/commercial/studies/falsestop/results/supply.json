@@ -1,0 +1,68 @@
+{
+"label": "our simulation",
+"battery_v": 37.8,
+"capacitor_f": 0.0024,
+"highest_returned_w": 141.4208221435547,
+"kinds": {
+"takes current back": {
+"machines": 200,
+"hours": 400,
+"stops": 0,
+"bad_machines": 0,
+"per_500_branch_h": 0.0,
+"share_limit_95": 0.014867039231272054,
+"highest_v": 1.419882551090268e-06,
+"middle_v": 9.595305527909659e-07
+},
+"refuses it; 0.5 ohm from +2.4 V": {
+"machines": 200,
+"hours": 400,
+"stops": 0,
+"bad_machines": 0,
+"per_500_branch_h": 0.0,
+"share_limit_95": 0.014867039231272054,
+"highest_v": 3.5913286209106445,
+"middle_v": 3.1780831813812256
+},
+"refuses it; 1.5 ohm from +5 V": {
+"machines": 200,
+"hours": 400,
+"stops": 0,
+"bad_machines": 0,
+"per_500_branch_h": 0.0,
+"share_limit_95": 0.014867039231272054,
+"highest_v": 6.161257743835449,
+"middle_v": 5.783298492431641
+},
+"refuses it; nothing fitted": {
+"machines": 200,
+"hours": 400,
+"stops": 400,
+"bad_machines": 200,
+"per_500_branch_h": 500.0,
+"share_limit_95": 1.0,
+"highest_v": 87.58091735839844,
+"middle_v": 76.88179779052734
+},
+"refuses it; 1.0 ohm from +3 V, the package clamp": {
+"machines": 200,
+"hours": 400,
+"stops": 0,
+"bad_machines": 0,
+"per_500_branch_h": 0.0,
+"share_limit_95": 0.014867039231272054,
+"highest_v": 4.226717472076416,
+"middle_v": 3.853004217147827
+},
+"refuses it; 0.5 ohm, two arms": {
+"machines": 200,
+"hours": 400,
+"stops": 0,
+"bad_machines": 0,
+"per_500_branch_h": 0.0,
+"share_limit_95": 0.014867039231272054,
+"highest_v": 3.1447181701660156,
+"middle_v": 2.8751413822174072
+}
+}
+}

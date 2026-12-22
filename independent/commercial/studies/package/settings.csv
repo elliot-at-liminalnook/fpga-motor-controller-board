@@ -1,0 +1,21 @@
+setting,heavy,arm,finger,runs_used_heavy,runs_used_arm,reason,source
+servo.pwm_rate_hz,20000,20000,30000,20000,20000,"x1: up from 15 kHz. Lifts its power limit by a third, so the bad day keeps 34% instead of 0.5%, for a little more drive heat",vendor/moteus/fw/bldc_servo_structs.h:505-511; limit scales with rate: bldc_servo.cc:1031-1046
+servo.pid_dq_hz,600.0,600.0,1000.0,600.0,600.0,current loop speed. The maker's tool allows control rate / 30,adapters/moteus/adapter.cc:162 cites moteus_tool.py:2459-2478
+servo.max_current_A,60.0,20.0,5.0,60.0,20.0,just above the bad-day burst,vendor/moteus/fw/bldc_servo_structs.h:673
+servo.max_velocity,40.1,16.7,6.2,40.1,16.7,"1.5 x joint top speed, motor turns/s",vendor/moteus/fw/bldc_servo_structs.h:691
+servo.max_voltage,47.8,47.8,its own supply + 10,46.0,46.0,"full battery + 10 V (own supply + 10 V for a finger drive). At 46, which the stored runs used, the drive burns energy from 43 V and can hide a cut supply wire from the 45.8 V guard check. PACKAGE.md, Why 47.8 V","vendor/moteus/fw/bldc_servo_structs.h:518-526, 658; docs/reference/configuration.md:172"
+servo.max_regen_power_W,NaN,NaN,NaN,NaN,NaN,as delivered. A limit takes braking torque away just when it is needed,vendor/moteus/fw/bldc_servo_structs.h:669
+servo.default_timeout_s,0.05,0.05,0.05,0.05,0.05,command lost for 50 ms: act. 20 ms stopped healthy arms when the computer paused (CAPSTONE),vendor/moteus/fw/bldc_servo_structs.h:644
+servo.timeout_mode,10,10,10,10,10,"then slow down and hold position. 0 drops a loaded limb, 15 lets it sink",vendor/moteus/fw/bldc_servo_structs.h:654; docs/reference/configuration.md:361-375
+servo.default_accel_limit,223,223,207,223,223,how hard the drive slows down by itself after lost commands: 100 rad/s2 at the joint. The delivered 50 gives only 22 and lets a leg run on 50 degrees. Commands that carry their own path must switch it off,vendor/moteus/fw/bldc_servo_structs.h:624; docs/reference/configuration.md:361-375
+servo.timeout_max_torque_Nm,5.0,5.0,5.0,5.0,5.0,as delivered. Applies to mode 12 only; not used,vendor/moteus/fw/bldc_servo_structs.h:645
+servo.cooldown_cycles,64,64,64,64,64,"after a fault of its own the drive lets go at once. As delivered it keeps driving for 192 control periods, 9.6 ms at 20 kHz",vendor/moteus/fw/bldc_servo_structs.h:694-695; bldc_servo_control.h:1565-1574
+servo.fet_junction_hot_start,1,1,1,0,0,"as delivered. After power-up or a reset the drive assumes hot transistors and gives less current for a while. The maker calls 0 safe only if a drive is never restarted hot, and our stop resets drives",vendor/moteus/fw/bldc_servo_structs.h:561-564; docs/reference/configuration.md:240-248
+drv8323_conf.vds_lvl_mv,"measure first, factory 700","measure first, factory 700","measure first, factory 940",not modelled,not modelled,"short-circuit trip of the driver chip. Leave it as delivered until you have measured your own board. We first said 200, 200 and 260 and WITHDREW that: at 200 an x1 trips at 81-208 A and an n1 at 48-116 A, and healthy simulated machines passed the low end (x1 173 of 200, n1 200 of 200)",vendor/moteus/fw/drv8323.h:301-309; topics/CURRENTCHECK.md; topics/RESETSTOP.md
+servo.pid_position.kp,12.823,3.206,not set,12.823,3.206,400 N.m/rad at the joint. Used for the hold after lost commands,"vendor/moteus/fw/bldc_servo_structs.h:599, 711-715"
+servo.pid_position.kd,0.4787,0.1158,not set,0.4787,0.1158,damping ratio 0.7,vendor/moteus/fw/bldc_servo_structs.h:711-715
+servo.pid_position.ki,0,0,not set,0,0,no slow build-up of torque against a stop,vendor/moteus/fw/bldc_servo_structs.h:711-715
+servo.fault_position_error,0.5,0.2,not set,0.5,0.2,motor turns. Twice the smallest value that never stopped a healthy joint,vendor/moteus/fw/bldc_servo_structs.h:574
+servo.fault_velocity_error,14.0,6.0,not set,14.0,6.0,motor turns/s. Same,vendor/moteus/fw/bldc_servo_structs.h:575
+servo.enable_motor_temperature,1,1,not set,1,1,"winding sensor. The motor, not the drive, limits a long hold",vendor/moteus/fw/bldc_servo_structs.h:569-572
+servo.motor_fault_temperature,110,110,not set,110,110,our winding limit; starts cutting 20 C earlier,vendor/moteus/fw/bldc_servo_structs.h:572

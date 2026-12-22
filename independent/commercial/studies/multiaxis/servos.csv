@@ -1,0 +1,12 @@
+servo,volts,stall_Nm,rated_Nm,rpm,noload_A,stall_A,graph,mass_g,size_mm,torque_command,source
+XL330-M288,5,0.52,,103,,1.47,,18,20 x 34 x 26,current mode,https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/
+XC330-M288,5,0.93,,81,,1.80,xc330-m288,23,20 x 34 x 26,current mode,https://emanual.robotis.com/docs/en/dxl/x/xc330-m288/ (graph voltage not stated; 5 V fits its speed)
+XC330-T288,11.1,0.92,,65,,0.80,xc330-t288,23,20 x 34 x 26,current mode,https://emanual.robotis.com/docs/en/dxl/x/xc330-t288/ (graph voltage not stated; 11.1 V fits its speed)
+XC330-T181,11.1,0.76,,104,,0.80,xc330-t181,23,20 x 34 x 26,current mode,https://emanual.robotis.com/docs/en/dxl/x/xc330-t181/ (as above; 11.1 V)
+XM335-T323,12,1.12,,57,,0.88,xm335-t323,27,19 x 35 x 22,current mode,https://emanual.robotis.com/docs/en/dxl/x/xm335-t323/ (graph voltage not stated; 12 V is the nearest row)
+XM430-W350,12,4.1,,46,,2.3,xm430-w350,82,28.5 x 46.5 x 34,current mode,https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/ (graph voltage not stated; 12 V is the nearest row)
+STS3215 7.4 V,7.4,1.9123,0.4903,52,0.15,2.5,,55,45.2 x 24.7 x 35,none,Feetech STS3215 sheet 2020-04-10 items 5-1 to 5-9 and 7-12 (19.5 and 5 kg.cm)
+HLS3915M-C001,12,1.3925,0.4413,100,0.26,1.5,,35.8,20 x 34 x 23,constant-current mode and target torque,"Feetech HLS3915M-C001 sheet 2025-02-28 items 5-2 to 5-9, 7-12 and 7-14 (14.2 and 4.5 kg.cm), linked from Seeed 100042780"
+ST3215-C046 at 6 V,6,0.9022,0.3040,90,0.42,2.6,,55,45.2 x 24.7 x 35,none,Feetech ST-3215-C046 sheet 2025-04-15 items 5-2 to 5-9 and 7-12 (9.2 and 3.1 kg.cm)
+ST3215-C046 at 7.4 V,7.4,1.4122,0.4707,106,0.50,3.3,,55,45.2 x 24.7 x 35,none,as above (14.4 and 4.8 kg.cm)
+Pololu 3494 gearmotor,12,1.3729,0.4903,55,0.08,1.6,,,20 dia x 46 plus shafts,none: motor only,"https://www.pololu.com/product/3494 (14 kg.cm extrapolated stall; 5 kg.cm is the gearbox limit for continuous load)"

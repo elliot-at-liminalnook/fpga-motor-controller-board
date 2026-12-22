@@ -1,0 +1,227 @@
+{
+ "label": "our simulation, both sides",
+ "command": "bin/light python3 -B -m studies.firstjoint.power",
+ "blind_sha256": "92a8714ca10fd078d5eca1a62c70ec22f26ddab53ecd432bef5677932c0e8405",
+ "spans": {
+  "follow_mrad": {
+   "low": 2.505140366134876,
+   "likely": 5.33992550434048,
+   "high": 8.305432516649617,
+   "useful": true
+  },
+  "worst_mrad": {
+   "low": 5.5944383666594515,
+   "likely": 11.481449961404284,
+   "high": 17.21041850303896,
+   "useful": true
+  },
+  "steady_push_n": {
+   "low": 7.066060514485148,
+   "likely": 9.268637893678285,
+   "high": 11.38779184310214,
+   "useful": true
+  },
+  "peak_push_n": {
+   "low": 19.6064910381102,
+   "likely": 31.61383893928475,
+   "high": 43.741341155199414,
+   "useful": true
+  },
+  "gentle_push_n": {
+   "low": 2.063124894889944,
+   "likely": 2.8221480249227167,
+   "high": 4.152919707533231,
+   "useful": true
+  },
+  "gentle_peak_n": {
+   "low": 17.017893775517013,
+   "likely": 24.91383867343145,
+   "high": 33.89853964677061,
+   "useful": true
+  }
+ },
+ "planted": {
+  "nothing": {
+   "follow_mrad": {
+    "value": 5.33992550434048,
+    "noticed": false
+   },
+   "worst_mrad": {
+    "value": 11.481449961404284,
+    "noticed": false
+   },
+   "steady_push_n": {
+    "value": 9.268637893678285,
+    "noticed": false
+   },
+   "peak_push_n": {
+    "value": 31.61383893928475,
+    "noticed": false
+   },
+   "gentle_push_n": {
+    "value": 2.8221480249227167,
+    "noticed": false
+   },
+   "gentle_peak_n": {
+    "value": 24.91383867343145,
+    "noticed": false
+   }
+  },
+  "friction three times": {
+   "follow_mrad": {
+    "value": 5.969373154929043,
+    "noticed": false
+   },
+   "worst_mrad": {
+    "value": 14.565662761583594,
+    "noticed": false
+   },
+   "steady_push_n": {
+    "value": 8.610989743705849,
+    "noticed": false
+   },
+   "peak_push_n": {
+    "value": 26.167947530174878,
+    "noticed": false
+   },
+   "gentle_push_n": {
+    "value": 0.0,
+    "noticed": true
+   },
+   "gentle_peak_n": {
+    "value": 0.0,
+    "noticed": true
+   }
+  },
+  "play three times": {
+   "follow_mrad": {
+    "value": 14.15130063098311,
+    "noticed": true
+   },
+   "worst_mrad": {
+    "value": 27.367464914617408,
+    "noticed": true
+   },
+   "steady_push_n": {
+    "value": 6.247438390804802,
+    "noticed": true
+   },
+   "peak_push_n": {
+    "value": 23.99813128854096,
+    "noticed": false
+   },
+   "gentle_push_n": {
+    "value": 1.8458409503036348,
+    "noticed": true
+   },
+   "gentle_peak_n": {
+    "value": 15.793400449265397,
+    "noticed": true
+   }
+  },
+  "gear a fifth as stiff": {
+   "follow_mrad": {
+    "value": 8.998102129838728,
+    "noticed": true
+   },
+   "worst_mrad": {
+    "value": 21.798137702113817,
+    "noticed": true
+   },
+   "steady_push_n": {
+    "value": 6.026299421812739,
+    "noticed": true
+   },
+   "peak_push_n": {
+    "value": 30.417712877401392,
+    "noticed": false
+   },
+   "gentle_push_n": {
+    "value": 2.0415211679967267,
+    "noticed": true
+   },
+   "gentle_peak_n": {
+    "value": 23.868420699444126,
+    "noticed": false
+   }
+  },
+  "torque 20 % low": {
+   "follow_mrad": {
+    "value": 5.439613016712726,
+    "noticed": false
+   },
+   "worst_mrad": {
+    "value": 12.058555224733837,
+    "noticed": false
+   },
+   "steady_push_n": {
+    "value": 7.565124303457262,
+    "noticed": false
+   },
+   "peak_push_n": {
+    "value": 31.10128144322946,
+    "noticed": false
+   },
+   "gentle_push_n": {
+    "value": 2.1752107035051096,
+    "noticed": false
+   },
+   "gentle_peak_n": {
+    "value": 22.733185208777233,
+    "noticed": false
+   }
+  },
+  "rotor twice as heavy": {
+   "follow_mrad": {
+    "value": 5.368226427959367,
+    "noticed": false
+   },
+   "worst_mrad": {
+    "value": 11.620867391276583,
+    "noticed": false
+   },
+   "steady_push_n": {
+    "value": 9.1836983645091,
+    "noticed": false
+   },
+   "peak_push_n": {
+    "value": 31.970118528737487,
+    "noticed": false
+   },
+   "gentle_push_n": {
+    "value": 3.1081918724412767,
+    "noticed": false
+   },
+   "gentle_peak_n": {
+    "value": 25.49672030320152,
+    "noticed": false
+   }
+  },
+  "pad three times as stiff": {
+   "follow_mrad": {
+    "value": 5.33992550434048,
+    "noticed": false
+   },
+   "worst_mrad": {
+    "value": 11.481449961404284,
+    "noticed": false
+   },
+   "steady_push_n": {
+    "value": 9.830171681170512,
+    "noticed": false
+   },
+   "peak_push_n": {
+    "value": 57.86506461756145,
+    "noticed": true
+   },
+   "gentle_push_n": {
+    "value": 2.68930575965805,
+    "noticed": false
+   },
+   "gentle_peak_n": {
+    "value": 45.80131562744223,
+    "noticed": true
+   }
+  }
+ }
+}

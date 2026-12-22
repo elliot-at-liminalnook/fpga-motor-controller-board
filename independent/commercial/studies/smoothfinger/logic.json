@@ -1,0 +1,359 @@
+{
+ "label": "our simulation; pinned project logic executed in Verilator",
+ "pin": "b4a964611aa18faf94900b588df1fafdd03a2535",
+ "results": {
+  "as pinned": {
+   "axis_a": {
+    "rms_gf": 0.31152835103168974,
+    "ripple_gf": 0.060165515409477954,
+    "ripple_hz": 150.0,
+    "peak_gf": 2.2813604941201695,
+    "phase_deg": -9.475728904732025,
+    "bias_gf": -0.026107442999726144
+   },
+   "axis_b": {
+    "rms_gf": 0.31819187554586226,
+    "ripple_gf": 0.10581176116738701,
+    "ripple_hz": 150.0,
+    "peak_gf": 2.295675911564616,
+    "phase_deg": -8.903788566442337,
+    "bias_gf": 0.02830652611821146
+   },
+   "command": "bin/light python3 -B -m studies.smoothfinger.logic rerun"
+  },
+  "friction 0.000102969 N.m": {
+   "axis_a": {
+    "rms_gf": 0.5630112978235347,
+    "ripple_gf": 0.25243509260288727,
+    "ripple_hz": 150.0,
+    "peak_gf": 2.174310555865715,
+    "phase_deg": -19.099624638738355,
+    "bias_gf": 0.007442088191198305
+   },
+   "axis_b": {
+    "rms_gf": 0.557859117042785,
+    "ripple_gf": 0.2229777526844971,
+    "ripple_hz": 150.0,
+    "peak_gf": 2.2051039258092437,
+    "phase_deg": -19.106943466823008,
+    "bias_gf": -0.003500753040421502
+   },
+   "command": "bin/light python3 -B -m studies.smoothfinger.logic drag 0.000102969"
+  },
+  "friction 0.000561 N.m": {
+   "axis_a": {
+    "rms_gf": 1.3909271512765649,
+    "ripple_gf": 0.25271627347319403,
+    "ripple_hz": 150.0,
+    "peak_gf": 1.4196217625375294,
+    "phase_deg": -65.15418634882893,
+    "bias_gf": 0.003980562701239005
+   },
+   "axis_b": {
+    "rms_gf": 1.4117243655407035,
+    "ripple_gf": 0.2692378285383589,
+    "ripple_hz": 150.0,
+    "peak_gf": 1.541190178636135,
+    "phase_deg": -64.62844198074248,
+    "bias_gf": -8.736418835746263e-05
+   },
+   "command": "bin/light python3 -B -m studies.smoothfinger.logic drag 0.000561"
+  },
+  "sensor input rounded to 0 codes, held 1 ticks": {
+   "axis_a": {
+    "rms_gf": 0.29762285393496773,
+    "ripple_gf": 0.07143812024073871,
+    "ripple_hz": 150.0,
+    "peak_gf": 2.276028906742443,
+    "phase_deg": -8.865677939424053,
+    "bias_gf": 0.005328579030921152,
+    "sensed_minus_true_ma": 0.13076586044355523
+   },
+   "axis_b": {
+    "rms_gf": 0.3129972908130979,
+    "ripple_gf": 0.09730551000381606,
+    "ripple_hz": 150.0,
+    "peak_gf": 2.28969677337892,
+    "phase_deg": -8.973674883836024,
+    "bias_gf": -0.0051415813922619895,
+    "sensed_minus_true_ma": 0.1310646117694534
+   },
+   "command": "bin/light python3 -B -m studies.smoothfinger.logic reverse 0 1"
+  },
+  "sensor input rounded to 1 codes, held 1 ticks": {
+   "axis_a": {
+    "rms_gf": 0.2764479689398435,
+    "ripple_gf": 0.14174458282692334,
+    "ripple_hz": 150.0,
+    "peak_gf": 2.134262989211425,
+    "phase_deg": -8.849201264510295,
+    "bias_gf": 0.004896545061286783,
+    "sensed_minus_true_ma": 0.389296306857267
+   },
+   "axis_b": {
+    "rms_gf": 0.45236056717423834,
+    "ripple_gf": 0.33629453705729556,
+    "ripple_hz": 150.0,
+    "peak_gf": 2.2660510295316136,
+    "phase_deg": -9.681526950688715,
+    "bias_gf": -0.006170279402218032,
+    "sensed_minus_true_ma": 0.3484743334568132
+   },
+   "command": "bin/light python3 -B -m studies.smoothfinger.logic reverse 1 1"
+  },
+  "sensor input rounded to 1 codes, held 257 ticks": {
+   "axis_a": {
+    "rms_gf": 0.28230366433294174,
+    "ripple_gf": 0.14222236030850147,
+    "ripple_hz": 100.0,
+    "peak_gf": 2.1212461483295377,
+    "phase_deg": -9.238433499768995,
+    "bias_gf": 0.0024892153102223265,
+    "sensed_minus_true_ma": 0.5059013469251692
+   },
+   "axis_b": {
+    "rms_gf": 0.4424166276126193,
+    "ripple_gf": 0.32216711600476744,
+    "ripple_hz": 150.0,
+    "peak_gf": 2.264558498539426,
+    "phase_deg": -9.740093833093345,
+    "bias_gf": -0.005196709410369736,
+    "sensed_minus_true_ma": 0.4707241405781781
+   },
+   "command": "bin/light python3 -B -m studies.smoothfinger.logic reverse 1 257"
+  },
+  "sensor input rounded to 1 codes, held 1800 ticks": {
+   "axis_a": {
+    "rms_gf": 0.33219921593502616,
+    "ripple_gf": 0.2336384685427458,
+    "ripple_hz": 100.0,
+    "peak_gf": 2.082974647773508,
+    "phase_deg": -9.211546346725065,
+    "bias_gf": 0.006181687912621474,
+    "sensed_minus_true_ma": 1.0158073327629744
+   },
+   "axis_b": {
+    "rms_gf": 0.47118413322509606,
+    "ripple_gf": 0.3293037814054176,
+    "ripple_hz": 150.0,
+    "peak_gf": 2.262898771089135,
+    "phase_deg": -11.245099131434445,
+    "bias_gf": 0.002325598873881864,
+    "sensed_minus_true_ma": 0.8887574900947864
+   },
+   "command": "bin/light python3 -B -m studies.smoothfinger.logic reverse 1 1800"
+  },
+  "sensor input rounded to 2 codes, held 257 ticks": {
+   "axis_a": {
+    "rms_gf": 0.425588726689285,
+    "ripple_gf": 0.3521475926824082,
+    "ripple_hz": 100.0,
+    "peak_gf": 1.9705525696097572,
+    "phase_deg": -9.467035368218568,
+    "bias_gf": 0.0033225721594436672,
+    "sensed_minus_true_ma": 1.4350671811015605
+   },
+   "axis_b": {
+    "rms_gf": 0.6098624114788106,
+    "ripple_gf": 0.530127242811831,
+    "ripple_hz": 150.0,
+    "peak_gf": 1.7948580777366707,
+    "phase_deg": -10.466918350982443,
+    "bias_gf": -0.008845611800529833,
+    "sensed_minus_true_ma": 1.2491538644618156
+   },
+   "command": "bin/light python3 -B -m studies.smoothfinger.logic reverse 2 257"
+  },
+  "sensor noise +-0.05 A, friction 0.0 N.m": {
+   "axis_a": {
+    "rms_gf": 0.33070951325857134,
+    "ripple_gf": 0.14376238716405287,
+    "ripple_hz": 150.0,
+    "peak_gf": 2.291171953193839,
+    "phase_deg": -8.949863204218039,
+    "bias_gf": 0.011138253823391862,
+    "sensed_minus_true_ma": 0.7795599921066487
+   },
+   "axis_b": {
+    "rms_gf": 0.3616064896844747,
+    "ripple_gf": 0.1491401508443346,
+    "ripple_hz": 150.0,
+    "peak_gf": 2.320457099104351,
+    "phase_deg": -9.79752107032635,
+    "bias_gf": 0.002827494107538382,
+    "sensed_minus_true_ma": 0.7809384659773249
+   },
+   "command": "bin/light python3 -B -m studies.smoothfinger.logic noise .05"
+  },
+  "sensor noise +-0.15 A, friction 0.0 N.m": {
+   "axis_a": {
+    "rms_gf": 0.5298356637380436,
+    "ripple_gf": 0.4267552141163448,
+    "ripple_hz": 137.5,
+    "peak_gf": 2.342171547749285,
+    "phase_deg": -8.449991406828792,
+    "bias_gf": 0.030444069763852298,
+    "sensed_minus_true_ma": 2.317277711090214
+   },
+   "axis_b": {
+    "rms_gf": 0.5386196815556182,
+    "ripple_gf": 0.3882099533984758,
+    "ripple_hz": 150.0,
+    "peak_gf": 2.3768354826828,
+    "phase_deg": -10.55752325806677,
+    "bias_gf": 0.020601506188300932,
+    "sensed_minus_true_ma": 2.319940017108076
+   },
+   "command": "bin/light python3 -B -m studies.smoothfinger.logic noise .15"
+  },
+  "sensor noise +-0.4 A, friction 0.0 N.m": {
+   "axis_a": {
+    "rms_gf": 1.166058467533859,
+    "ripple_gf": 1.1074602828225073,
+    "ripple_hz": 150.0,
+    "peak_gf": 2.4498803092679093,
+    "phase_deg": -7.711212366570901,
+    "bias_gf": 0.06170908093711145,
+    "sensed_minus_true_ma": 6.180256515382658
+   },
+   "axis_b": {
+    "rms_gf": 1.1373382564820136,
+    "ripple_gf": 1.0223970931606214,
+    "ripple_hz": 150.0,
+    "peak_gf": 2.495548365400802,
+    "phase_deg": -13.484527007289552,
+    "bias_gf": 0.0626014618852281,
+    "sensed_minus_true_ma": 6.190388588468575
+   },
+   "command": "bin/light python3 -B -m studies.smoothfinger.logic noise .4"
+  },
+  "friction 0.0010297 N.m": {
+   "axis_a": {
+    "rms_gf": 1.4411767312128185,
+    "ripple_gf": 0.006392700749595501,
+    "ripple_hz": 12.5,
+    "peak_gf": 0.0022333294754278577,
+    "phase_deg": -50.55632995891249,
+    "bias_gf": 0.01408561174592509,
+    "sensed_minus_true_ma": 0.12680847286843663
+   },
+   "axis_b": {
+    "rms_gf": 1.4466339409751927,
+    "ripple_gf": 0.0014064028354905083,
+    "ripple_hz": 12.5,
+    "peak_gf": 0.000397584398786002,
+    "phase_deg": -49.68541872464834,
+    "bias_gf": -0.11674757709050278,
+    "sensed_minus_true_ma": 0.12670411108185944
+   },
+   "command": "bin/light python3 -B -m studies.smoothfinger.logic drag 0.0010297"
+  },
+  "sensor noise +-0.05 A, friction 0.000561 N.m": {
+   "axis_a": {
+    "rms_gf": 1.3815882667427881,
+    "ripple_gf": 0.26872911124213134,
+    "ripple_hz": 150.0,
+    "peak_gf": 1.4022637402487708,
+    "phase_deg": -64.60835576733541,
+    "bias_gf": 0.0076239796847276525,
+    "sensed_minus_true_ma": 0.7820077391374162
+   },
+   "axis_b": {
+    "rms_gf": 1.420919582292773,
+    "ripple_gf": 0.2869802405781556,
+    "ripple_hz": 150.0,
+    "peak_gf": 1.600820738679986,
+    "phase_deg": -64.13289973651824,
+    "bias_gf": -0.008239000202792949,
+    "sensed_minus_true_ma": 0.7833520665887409
+   },
+   "command": "bin/light python3 -B -m studies.smoothfinger.logic noise .05 0.000561"
+  },
+  "preload +0.7 gf, rounded to 1 codes": {
+   "axis_a": {
+    "rms_gf": 0.31149126679820566,
+    "ripple_gf": 0.15196727373902222,
+    "ripple_hz": 100.0,
+    "peak_gf": 2.1895908156376915,
+    "phase_deg": -9.60306194996728,
+    "bias_gf": 0.009174417576348445,
+    "sensed_minus_true_ma": 0.4844411818296794
+   },
+   "axis_b": {
+    "rms_gf": 0.405019460789827,
+    "ripple_gf": 0.2311329409971526,
+    "ripple_hz": 150.0,
+    "peak_gf": 2.3549590634618465,
+    "phase_deg": -9.122227503993638,
+    "bias_gf": -0.009800216347321481,
+    "sensed_minus_true_ma": 0.4662367180137361
+   },
+   "command": "bin/light python3 -B -m studies.smoothfinger.logic preload 0.7 1"
+  },
+  "preload +1.4 gf, rounded to 1 codes": {
+   "axis_a": {
+    "rms_gf": 0.3266638652791563,
+    "ripple_gf": 0.13741015593519607,
+    "ripple_hz": 150.0,
+    "peak_gf": 2.2847555783771334,
+    "phase_deg": -9.023606134615465,
+    "bias_gf": 0.00823590730716615,
+    "sensed_minus_true_ma": 0.4235823592394364
+   },
+   "axis_b": {
+    "rms_gf": 0.4592104870025439,
+    "ripple_gf": 0.2897292668086417,
+    "ripple_hz": 150.0,
+    "peak_gf": 2.3935253185487313,
+    "phase_deg": -9.305612728106162,
+    "bias_gf": 0.0003054181219955657,
+    "sensed_minus_true_ma": 0.4510131030742717
+   },
+   "command": "bin/light python3 -B -m studies.smoothfinger.logic preload 1.4 1"
+  },
+  "preload +2.1 gf, rounded to 1 codes": {
+   "axis_a": {
+    "rms_gf": 0.3310562834885331,
+    "ripple_gf": 0.10534385533616757,
+    "ripple_hz": 150.0,
+    "peak_gf": 2.320574965404793,
+    "phase_deg": -9.048328441394196,
+    "bias_gf": 0.009347899947305583,
+    "sensed_minus_true_ma": 0.4218155250226373
+   },
+   "axis_b": {
+    "rms_gf": 0.3093614078137507,
+    "ripple_gf": 0.12818451816560386,
+    "ripple_hz": 200.0,
+    "peak_gf": 2.23760122724987,
+    "phase_deg": -9.272915768737109,
+    "bias_gf": -0.0016656843879777786,
+    "sensed_minus_true_ma": 0.4994209928693564
+   },
+   "command": "bin/light python3 -B -m studies.smoothfinger.logic preload 2.1 1"
+  },
+  "preload +1.4 gf, rounded to 0 codes": {
+   "axis_a": {
+    "rms_gf": 0.2977871919951653,
+    "ripple_gf": 0.08225924967009683,
+    "ripple_hz": 150.0,
+    "peak_gf": 2.2659790060931733,
+    "phase_deg": -8.947798997863128,
+    "bias_gf": 0.003114085132496336,
+    "sensed_minus_true_ma": 0.130188038879462
+   },
+   "axis_b": {
+    "rms_gf": 0.3406465174037443,
+    "ripple_gf": 0.08627285495637933,
+    "ripple_hz": 150.0,
+    "peak_gf": 2.3609039934021885,
+    "phase_deg": -8.818865249149535,
+    "bias_gf": 0.0017462795345108515,
+    "sensed_minus_true_ma": 0.12697117227493096
+   },
+   "command": "bin/light python3 -B -m studies.smoothfinger.logic preload 1.4 0"
+  }
+ },
+ "byte_identical_to_recorded_trace": true,
+ "relinked_without_rounding_is_byte_identical": true
+}

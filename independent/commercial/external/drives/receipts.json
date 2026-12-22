@@ -1,0 +1,991 @@
+{
+ "abs/1910.00093.html": {
+  "bytes": 45223,
+  "sha256": "b0c6422e95eec3020c81e1811a525823bde6a687e26ee513cd4f06ad5be413cb",
+  "url": "https://arxiv.org/abs/1910.00093",
+  "utc": "2026-12-21T23:18:53Z"
+ },
+ "abs/2110.00736.html": {
+  "bytes": 40505,
+  "sha256": "a65db61c11043cd202adc9761ac6e03615d2adf08f0a962d59d0dcd70bb7648b",
+  "url": "https://arxiv.org/abs/2110.00736",
+  "utc": "2026-12-21T23:18:53Z"
+ },
+ "abs/2202.12395.html": {
+  "bytes": 41930,
+  "sha256": "5c66c73ea616128859d3ef3bc5c78f469edd9ec2d37423c7162389642e62c815",
+  "url": "https://arxiv.org/abs/2202.12395",
+  "utc": "2026-12-21T23:18:54Z"
+ },
+ "abs/2308.10409.html": {
+  "bytes": 40303,
+  "sha256": "f3a98e225acb8ebdbcf6cebf7940f43ebf673c5fa168b4310549aecb28f59382",
+  "url": "https://arxiv.org/abs/2308.10409",
+  "utc": "2026-12-21T23:18:57Z"
+ },
+ "abs/2404.05039.html": {
+  "bytes": 44389,
+  "sha256": "716a98f9745fbb6e663caaaf7c56b97a2e5842ee0fe0b2a6b950139c26d929d2",
+  "url": "https://arxiv.org/abs/2404.05039",
+  "utc": "2026-12-21T23:18:56Z"
+ },
+ "abs/2410.16591.html": {
+  "bytes": 40331,
+  "sha256": "7885210050dda9dcf5b87e2db3e3c0d9d73d23fdd31e28c15f81a204a84c2a20",
+  "url": "https://arxiv.org/abs/2410.16591",
+  "utc": "2026-12-21T23:18:56Z"
+ },
+ "abs/2504.17249.html": {
+  "bytes": 43905,
+  "sha256": "a029107d9aae7e0913ad65bfb9fa348f3432e04b047cc33d3d67552fbb4c77f6",
+  "url": "https://arxiv.org/abs/2504.17249",
+  "utc": "2026-12-21T23:18:58Z"
+ },
+ "abs/2507.01008.html": {
+  "bytes": 42420,
+  "sha256": "5dc00150115b70deccbfe1cc2dc612bafabcb02c30f2e350a8de1a6966989064",
+  "url": "https://arxiv.org/abs/2507.01008",
+  "utc": "2026-12-21T23:18:55Z"
+ },
+ "abs/2609.19194.html": {
+  "bytes": 47912,
+  "sha256": "8d389bcb9c8194be7539c51beaaf80f8bf91d849bc28c2736a6074737fc2e32c",
+  "url": "https://arxiv.org/abs/2609.19194",
+  "utc": "2026-12-21T23:18:59Z"
+ },
+ "abs/2611.24554.html": {
+  "bytes": 41378,
+  "sha256": "c58ae3ecf224cc1dd42821a78a532247a2720de14614506a36e2dbbb35efd36f",
+  "url": "https://arxiv.org/abs/2611.24554",
+  "utc": "2026-12-21T23:18:59Z"
+ },
+ "abs/2611.29868.html": {
+  "bytes": 42192,
+  "sha256": "7a2f26916c873465ee9d51e6bb3d6cbc25609519e0c7136088e37612ed68a7eb",
+  "url": "https://arxiv.org/abs/2611.29868",
+  "utc": "2026-12-21T23:18:57Z"
+ },
+ "docs/dfki-mjbots.html": {
+  "bytes": 6460,
+  "sha256": "8aa1d592128db518de901b873d715b6ed79a99d5cb0a9f281bcce73a5bf6bb9f",
+  "url": "https://dfki-ric-underactuated-lab.github.io/double_pendulum/hardware.motors.mjbots.html",
+  "utc": "2026-12-21T23:12:49Z"
+ },
+ "docs/dfki-motor-config.md": {
+  "bytes": 5215,
+  "sha256": "f08a2bb2193a70e99ed9cbaa5f2a1e75095712df193099872d96f2ba5244a0e1",
+  "url": "https://raw.githubusercontent.com/dfki-ric-underactuated-lab/torque_limited_simple_pendulum/master/hardware/motor_configuration.md",
+  "utc": "2026-12-21T23:12:48Z"
+ },
+ "docs/dfki-tmotors.html": {
+  "bytes": 27667,
+  "sha256": "f377ca592cd1e0f6e85efd67bcf5b859ccd7dd04dfca94a3c88a3026268dbcd3",
+  "url": "https://dfki-ric-underactuated-lab.github.io/double_pendulum/hardware.motors.tmotors.html",
+  "utc": "2026-12-21T23:12:49Z"
+ },
+ "docs/odrive-changelog.html": {
+  "bytes": 205225,
+  "sha256": "b823a22c67942e1dfcb482ccba126d41dd03052fd51b40770392142bb38b4bb3",
+  "url": "https://docs.odriverobotics.com/v/latest/changelog.html",
+  "utc": "2026-12-21T23:12:51Z"
+ },
+ "docs/odrive-s1-datasheet.html": {
+  "bytes": 108217,
+  "sha256": "62de9f0fe015a9525f31ccf53a772df9cb693bd8913825f4434b2af551371fb1",
+  "url": "https://docs.odriverobotics.com/v/latest/hardware/s1-datasheet.html",
+  "utc": "2026-12-21T23:12:50Z"
+ },
+ "forum/odrive-11235.json": {
+  "bytes": 20484,
+  "sha256": "ef9d4001e7937a4104bde83876d8861e785b7ff821c9959b298b6f65aa53f763",
+  "url": "https://discourse.odriverobotics.com/t/about-torque-control/11235.json",
+  "utc": "2026-12-21T23:09:41Z"
+ },
+ "forum/odrive-11432.json": {
+  "bytes": 72810,
+  "sha256": "ffdc00b6b2713b740334a98f44e53c267a6f7f0fda9d6a01899e2a7c2f694fac",
+  "url": "https://discourse.odriverobotics.com/t/odrive-s1-current-limit-violation-error/11432.json",
+  "utc": "2026-12-21T23:09:39Z"
+ },
+ "forum/odrive-1227.json": {
+  "bytes": 23766,
+  "sha256": "9d71ccf24c8842186623bfdff63974e0e6ae29782b6f9e42896546312398eb0f",
+  "url": "https://discourse.odriverobotics.com/t/low-current-mode/1227.json",
+  "utc": "2026-12-21T23:09:37Z"
+ },
+ "forum/odrive-13093.json": {
+  "bytes": 22658,
+  "sha256": "f98a1f28a9de45d0d9b044b5a1f5fc13faa3f98dea2f6429108cd00b10f78164",
+  "url": "https://discourse.odriverobotics.com/t/can-the-odrive-56v-burn-out-if-it-is-unpowered-but-the-motor-is-moved/13093.json",
+  "utc": "2026-12-21T23:09:45Z"
+ },
+ "forum/odrive-13312.json": {
+  "bytes": 53170,
+  "sha256": "d6a4f71e62d828810afce409f9bdb13ba1bfd04376c5cadc671523c49869b36e",
+  "url": "https://discourse.odriverobotics.com/t/unexpected-overcurrent-error-on-drive-s1-with-d5312s-330kv-motor/13312.json",
+  "utc": "2026-12-21T23:09:46Z"
+ },
+ "forum/odrive-13354.json": {
+  "bytes": 40055,
+  "sha256": "3c6cbcb2f69ad79fe8eab69aca01f92e104220665d594f2cde54770cc30ba6ed",
+  "url": "https://discourse.odriverobotics.com/t/torque-control-performance-tuning/13354.json",
+  "utc": "2026-12-21T23:09:36Z"
+ },
+ "forum/odrive-13539.json": {
+  "bytes": 75928,
+  "sha256": "6a8d75d03a0eb4193b056224d91f401f62a97ca497505c10bf8ba2787f1c6c53",
+  "url": "https://discourse.odriverobotics.com/t/odrive-s1-torque-control-performace-shows-asymmetreic-behaviour-error-code-8-missing-encoder-estimate-error/13539.json",
+  "utc": "2026-12-21T23:09:40Z"
+ },
+ "forum/odrive-13934.json": {
+  "bytes": 26540,
+  "sha256": "56b1f56824f14e4a59125013b7eb207eba15a0c4d222f44ed8cfc37d7e4e26a2",
+  "url": "https://discourse.odriverobotics.com/t/buzzing-whenever-motor-is-enabled-odrive-s1-m8325s-motor-kit/13934.json",
+  "utc": "2026-12-21T23:09:38Z"
+ },
+ "forum/odrive-1836.json": {
+  "bytes": 16359,
+  "sha256": "1d62577b0bccc9654bc7ec3dcbaf94a9523746ba18e778616e4bb419108f113f",
+  "url": "https://discourse.odriverobotics.com/t/blew-up-a-motor-post-mortem/1836.json",
+  "utc": "2026-12-21T23:09:48Z"
+ },
+ "forum/odrive-6778.json": {
+  "bytes": 61482,
+  "sha256": "e1ce60177114bde10eb7317a393b08ab1626373a22180cd4a8503ff3942d284a",
+  "url": "https://discourse.odriverobotics.com/t/information-on-the-current-control-loop-structure/6778.json",
+  "utc": "2026-12-21T23:09:45Z"
+ },
+ "forum/odrive-8400.json": {
+  "bytes": 16021,
+  "sha256": "c93534389cbdc16d12a7db3d158cc45d4a08b61da9643b0be44f2cd3798180b5",
+  "url": "https://discourse.odriverobotics.com/t/dust-encoder-any-experience/8400.json",
+  "utc": "2026-12-21T23:09:43Z"
+ },
+ "forum/odrive-8564.json": {
+  "bytes": 29592,
+  "sha256": "6af1dffc8a470cd94f99a08d505b99cc6a4faa11435116030272573b12f835c0",
+  "url": "https://discourse.odriverobotics.com/t/diagnosis-puzzle-odrive-dead-due-to-regen-current/8564.json",
+  "utc": "2026-12-21T23:09:44Z"
+ },
+ "forum/odrive-9362.json": {
+  "bytes": 15952,
+  "sha256": "263d8494eb47d2285c7bab9ef1a5dcec19a976178d20cbb9172aa056887da98d",
+  "url": "https://discourse.odriverobotics.com/t/low-torque-than-expected/9362.json",
+  "utc": "2026-12-21T23:09:42Z"
+ },
+ "forum/simplefoc-2044.json": {
+  "bytes": 87852,
+  "sha256": "5f90639b34caddab5775d3dbd13c132a5e5d8ae0e17cde5a45b52215e801f253",
+  "url": "https://community.simplefoc.com/t/concerns-and-suggestions-regarding-current-sensing-control-especially-in-b-g431b-esc1/2044.json",
+  "utc": "2026-12-21T23:09:49Z"
+ },
+ "forum/simplefoc-3417.json": {
+  "bytes": 61575,
+  "sha256": "819e983a38052003c42fd1da99f1b787a0955621aba25ee79f307812a19d9fc6",
+  "url": "https://community.simplefoc.com/t/problem-with-b-g431b-esc1-current-sensing/3417.json",
+  "utc": "2026-12-21T23:09:50Z"
+ },
+ "forum/simplefoc-521.json": {
+  "bytes": 82647,
+  "sha256": "78db7c82358a24644c2294c9c761c2995864675c57decf949c0ad2202ccaa71d",
+  "url": "https://community.simplefoc.com/t/b-g431b-esc1-current-control/521.json",
+  "utc": "2026-12-21T23:09:51Z"
+ },
+ "gh/c-ODrive-232.json": {
+  "bytes": 15415,
+  "sha256": "47f50f52beaf1f5c648ff240053cd25b9b69e04a3fa77a0213185fae7d7ba29a",
+  "url": "https://api.github.com/repos/odriverobotics/ODrive/issues/232/comments?per_page=100",
+  "utc": "2026-12-21T23:12:46Z"
+ },
+ "gh/c-ODrive-444.json": {
+  "bytes": 16273,
+  "sha256": "5fa7b6f03f683c7f5bc2561bd9354a3d32d7a5697cc421198dca4440e04465d2",
+  "url": "https://api.github.com/repos/odriverobotics/ODrive/issues/444/comments?per_page=100",
+  "utc": "2026-12-21T23:12:46Z"
+ },
+ "gh/c-Tinymovr-334.json": {
+  "bytes": 7201,
+  "sha256": "947f5eb7c5d30fed045bcc23ab838155572a979ac53851f2ab9f6ad7281ba4c2",
+  "url": "https://api.github.com/repos/tinymovr/Tinymovr/issues/334/comments?per_page=100",
+  "utc": "2026-12-21T23:12:47Z"
+ },
+ "gh/c-bldc-265.json": {
+  "bytes": 7218,
+  "sha256": "6f6ed9daa7670cc27839d82e184710e074d3b79117232a96a5ca79989017170f",
+  "url": "https://api.github.com/repos/vedderb/bldc/issues/265/comments?per_page=100",
+  "utc": "2026-12-21T23:12:45Z"
+ },
+ "gh/c-bldc-366.json": {
+  "bytes": 6638,
+  "sha256": "0a7f28c0b159e592ee7166bf7c9ef04b166890bd723bef70bca68c4cccd7c4ec",
+  "url": "https://api.github.com/repos/vedderb/bldc/issues/366/comments?per_page=100",
+  "utc": "2026-12-21T23:12:43Z"
+ },
+ "gh/c-bldc-519.json": {
+  "bytes": 4861,
+  "sha256": "d7e20e7361db8946280e298e514a600f3ef1886ac04dc9023dd53eab9af47aa3",
+  "url": "https://api.github.com/repos/vedderb/bldc/issues/519/comments?per_page=100",
+  "utc": "2026-12-21T23:12:41Z"
+ },
+ "gh/c-bldc-527.json": {
+  "bytes": 12834,
+  "sha256": "70f6b0bd4bcab51d0a3ee713ef4b1d8a9dc6cac40f593b24cf4621beb3b44eda",
+  "url": "https://api.github.com/repos/vedderb/bldc/issues/527/comments?per_page=100",
+  "utc": "2026-12-21T23:12:42Z"
+ },
+ "gh/c-bldc-829.json": {
+  "bytes": 5,
+  "sha256": "2ba33ca0557f1bb5b7ba88d67f9d0093c7185a36ec51fe2b7bd9372d3e001d6d",
+  "url": "https://api.github.com/repos/vedderb/bldc/issues/829/comments?per_page=100",
+  "utc": "2026-12-21T23:12:41Z"
+ },
+ "gh/c-bldc-974.json": {
+  "bytes": 2287,
+  "sha256": "82c07f688111938357629791fef7c1e7eacfff647840b6605e76b25a53003e2d",
+  "url": "https://api.github.com/repos/vedderb/bldc/issues/974/comments?per_page=100",
+  "utc": "2026-12-21T23:12:43Z"
+ },
+ "gh/c-bldc-976.json": {
+  "bytes": 5,
+  "sha256": "2ba33ca0557f1bb5b7ba88d67f9d0093c7185a36ec51fe2b7bd9372d3e001d6d",
+  "url": "https://api.github.com/repos/vedderb/bldc/issues/976/comments?per_page=100",
+  "utc": "2026-12-21T23:12:44Z"
+ },
+ "gh/c-moteus-114.json": {
+  "bytes": 1954,
+  "sha256": "3af9a7e8087e8792bf0696fee1ef5339a9b146a18c6cb78abc5f1f9eab47cb4e",
+  "url": "https://api.github.com/repos/mjbots/moteus/issues/114/comments?per_page=100",
+  "utc": "2026-12-21T23:12:39Z"
+ },
+ "gh/c-moteus-83.json": {
+  "bytes": 17647,
+  "sha256": "24da3b397036a2668dd23fa46158c78e49e98a835c8c6147d21015c517347814",
+  "url": "https://api.github.com/repos/mjbots/moteus/issues/83/comments?per_page=100",
+  "utc": "2026-12-21T23:12:40Z"
+ },
+ "gh/moteus-issues-1.json": {
+  "bytes": 453843,
+  "sha256": "e72ccadf7830fbf738a3110b8ce193e687d1da188353dd1541b22ea4cb50c160",
+  "url": "https://api.github.com/repos/mjbots/moteus/issues?state=all&per_page=100&page=1",
+  "utc": "2026-12-21T23:08:36Z"
+ },
+ "gh/moteus-issues-2.json": {
+  "bytes": 93298,
+  "sha256": "aef949aaa0502237f92508f42442533604c0d3074f1be3aaa94c6f7df28c64a4",
+  "url": "https://api.github.com/repos/mjbots/moteus/issues?state=all&per_page=100&page=2",
+  "utc": "2026-12-21T23:08:38Z"
+ },
+ "gh/odrive-issues-1.json": {
+  "bytes": 588504,
+  "sha256": "8e4af5fdc6fbe292b822b5586ca49df674e66be9227832095869a90f6c5f6af6",
+  "url": "https://api.github.com/repos/odriverobotics/ODrive/issues?state=all&per_page=100&page=1",
+  "utc": "2026-12-21T23:08:39Z"
+ },
+ "gh/odrive-issues-2.json": {
+  "bytes": 600890,
+  "sha256": "fa045001da3144b8456418a5d0ad56e69f8e04cc34bf2adb71c0e83c5b8a4687",
+  "url": "https://api.github.com/repos/odriverobotics/ODrive/issues?state=all&per_page=100&page=2",
+  "utc": "2026-12-21T23:08:41Z"
+ },
+ "gh/odrive-issues-3.json": {
+  "bytes": 556165,
+  "sha256": "cb00eb411a048fb04613af3f290a5c7ec4f38bdf86d663dffa65f6d5cb3c1684",
+  "url": "https://api.github.com/repos/odriverobotics/ODrive/issues?state=all&per_page=100&page=3",
+  "utc": "2026-12-21T23:08:43Z"
+ },
+ "gh/odrive-issues-4.json": {
+  "bytes": 479350,
+  "sha256": "e826cea448787f025493e974e978f16ff2264ee2603f8fcee3cc97e8311aba68",
+  "url": "https://api.github.com/repos/odriverobotics/ODrive/issues?state=all&per_page=100&page=4",
+  "utc": "2026-12-21T23:08:45Z"
+ },
+ "gh/odrive-issues-5.json": {
+  "bytes": 459568,
+  "sha256": "b3329fb5f245f2a37e8b1dd5511941a6f40114024962fda90b52b080eedfa011",
+  "url": "https://api.github.com/repos/odriverobotics/ODrive/issues?state=all&per_page=100&page=5",
+  "utc": "2026-12-21T23:08:46Z"
+ },
+ "gh/odrive-issues-6.json": {
+  "bytes": 454172,
+  "sha256": "0ea1513e3bb19cfc9178e7a4c254b8b635cc3b9014a3a47527c22bd0eb9497ee",
+  "url": "https://api.github.com/repos/odriverobotics/ODrive/issues?state=all&per_page=100&page=6",
+  "utc": "2026-12-21T23:08:48Z"
+ },
+ "gh/odrive-issues-7.json": {
+  "bytes": 442500,
+  "sha256": "608dc9256abbd93ca6b9c1255925fede9fdd04f9f3b3566b034ae361810eca61",
+  "url": "https://api.github.com/repos/odriverobotics/ODrive/issues?state=all&per_page=100&page=7",
+  "utc": "2026-12-21T23:08:49Z"
+ },
+ "gh/odrive-issues-8.json": {
+  "bytes": 92223,
+  "sha256": "1297bfbe49286c8138a90fb1985f39ca3447ec2737888b1ec137e2a298e16a1a",
+  "url": "https://api.github.com/repos/odriverobotics/ODrive/issues?state=all&per_page=100&page=8",
+  "utc": "2026-12-21T23:08:51Z"
+ },
+ "gh/tinymovr-issues-1.json": {
+  "bytes": 543879,
+  "sha256": "9878640e9fdc83a7dcd3fd12fc9e5ffc06a4cb2b4924a61416221e3fcfb5c0af",
+  "url": "https://api.github.com/repos/tinymovr/Tinymovr/issues?state=all&per_page=100&page=1",
+  "utc": "2026-12-21T23:09:08Z"
+ },
+ "gh/tinymovr-issues-2.json": {
+  "bytes": 499690,
+  "sha256": "7137b5cbad25fa35ccd001ea3b910b34e68984348eaf322c602d8524b4fb9492",
+  "url": "https://api.github.com/repos/tinymovr/Tinymovr/issues?state=all&per_page=100&page=2",
+  "utc": "2026-12-21T23:09:10Z"
+ },
+ "gh/tinymovr-issues-3.json": {
+  "bytes": 500730,
+  "sha256": "961c90e168a91154ee09578dcf672108f5b80ccf1890fcaaf41dd17bf5687c29",
+  "url": "https://api.github.com/repos/tinymovr/Tinymovr/issues?state=all&per_page=100&page=3",
+  "utc": "2026-12-21T23:09:12Z"
+ },
+ "gh/tinymovr-issues-4.json": {
+  "bytes": 303638,
+  "sha256": "0a84f02e04d79d6223d1321c7e065e1ed9daa129656808e12da6100526a18831",
+  "url": "https://api.github.com/repos/tinymovr/Tinymovr/issues?state=all&per_page=100&page=4",
+  "utc": "2026-12-21T23:09:14Z"
+ },
+ "gh/vesc-issues-1.json": {
+  "bytes": 524449,
+  "sha256": "ee997fe472fb3a955cdb0423efcc2ffbdb2bbeceb905b8e0c63e2de184b4b8f7",
+  "url": "https://api.github.com/repos/vedderb/bldc/issues?state=all&per_page=100&page=1",
+  "utc": "2026-12-21T23:08:52Z"
+ },
+ "gh/vesc-issues-2.json": {
+  "bytes": 427066,
+  "sha256": "97df42cdd39d07ee47ef6dfb2c82a4637a66ca0e34d7ac47a5b4a5f34bc01e38",
+  "url": "https://api.github.com/repos/vedderb/bldc/issues?state=all&per_page=100&page=2",
+  "utc": "2026-12-21T23:08:54Z"
+ },
+ "gh/vesc-issues-3.json": {
+  "bytes": 404733,
+  "sha256": "22b5572ccf8f0a8a3a456110ae220b6fde6f6ba5600b3b396c78d0e37d355fd9",
+  "url": "https://api.github.com/repos/vedderb/bldc/issues?state=all&per_page=100&page=3",
+  "utc": "2026-12-21T23:08:56Z"
+ },
+ "gh/vesc-issues-4.json": {
+  "bytes": 438119,
+  "sha256": "02709d49008cbd5b25c9d62a8861c8d512000b7de4a07c25e2c2a8c1df89418e",
+  "url": "https://api.github.com/repos/vedderb/bldc/issues?state=all&per_page=100&page=4",
+  "utc": "2026-12-21T23:08:57Z"
+ },
+ "gh/vesc-issues-5.json": {
+  "bytes": 430071,
+  "sha256": "8e6c7140a09dce7c8a3016b2b9a6c85dfb519c635bf787b36dec7ad0a9030e59",
+  "url": "https://api.github.com/repos/vedderb/bldc/issues?state=all&per_page=100&page=5",
+  "utc": "2026-12-21T23:08:59Z"
+ },
+ "gh/vesc-issues-6.json": {
+  "bytes": 418219,
+  "sha256": "70aee1d04231022dcd2e76feaa1914fa408c7338e3ad0836d8fa64226807250a",
+  "url": "https://api.github.com/repos/vedderb/bldc/issues?state=all&per_page=100&page=6",
+  "utc": "2026-12-21T23:09:01Z"
+ },
+ "gh/vesc-issues-7.json": {
+  "bytes": 499121,
+  "sha256": "4cd6431c9bb6d74ad9dcde98c5973c33bf22d6c21d9e70ff89dd369755a194da",
+  "url": "https://api.github.com/repos/vedderb/bldc/issues?state=all&per_page=100&page=7",
+  "utc": "2026-12-21T23:09:03Z"
+ },
+ "gh/vesc-issues-8.json": {
+  "bytes": 440548,
+  "sha256": "31b8665b0e95089d001a72e5780d04465a04a29167b3e1a2bfeca099c6bee7a4",
+  "url": "https://api.github.com/repos/vedderb/bldc/issues?state=all&per_page=100&page=8",
+  "utc": "2026-12-21T23:09:04Z"
+ },
+ "gh/vesc-issues-9.json": {
+  "bytes": 426583,
+  "sha256": "2dd26764442cc10490bbb2b1ba77ca1f5a435eee6aba2d13e596f3fc23f9846d",
+  "url": "https://api.github.com/repos/vedderb/bldc/issues?state=all&per_page=100&page=9",
+  "utc": "2026-12-21T23:09:06Z"
+ },
+ "mjbots/2020-03-25-ground-truth-torque-testing-for-qdd100.html": {
+  "bytes": 34359,
+  "sha256": "769d50c77ccf31ed9537aec2cd834d43a70418329d50d5c47d2c96f1dbe86906",
+  "url": "https://blog.mjbots.com/2020/03/25/ground-truth-torque-testing-for-qdd100/",
+  "utc": "2026-12-21T23:05:44Z"
+ },
+ "mjbots/2020-07-10-improved-low-speed-step-selection.html": {
+  "bytes": 35111,
+  "sha256": "c6fe79aedbf19fcc7e703a6a31ac96e8564878cc395de71284d3c700512d95c5",
+  "url": "https://blog.mjbots.com/2020/07/10/improved-low-speed-step-selection/",
+  "utc": "2026-12-21T23:05:44Z"
+ },
+ "mjbots/2020-07-31-dealing-with-stator-magnetic-saturation.html": {
+  "bytes": 36165,
+  "sha256": "36c048f0085d2426ed2e5a648793d1586c48f623a3e365885ef44b3f8a171757",
+  "url": "https://blog.mjbots.com/2020/07/31/dealing-with-stator-magnetic-saturation/",
+  "utc": "2026-12-21T23:05:45Z"
+ },
+ "mjbots/2020-08-07-up-rating-the-qdd100-beta-thermal-bounds.html": {
+  "bytes": 32320,
+  "sha256": "a82c3baf69136aaae1f3224175c922b3f9627b3f7459aa7e6b2bfba2387b41bd",
+  "url": "https://blog.mjbots.com/2020/08/07/up-rating-the-qdd100-beta-thermal-bounds/",
+  "utc": "2026-12-21T23:05:45Z"
+ },
+ "mjbots/2020-08-12-torque-transducer.html": {
+  "bytes": 32087,
+  "sha256": "813b7164b42448f1a5288d0eddc80d6f7eed3939e73ca87f3206beefba9e78db",
+  "url": "https://blog.mjbots.com/2020/08/12/torque-transducer/",
+  "utc": "2026-12-21T23:05:46Z"
+ },
+ "mjbots/2020-08-14-measuring-voltage-ripple-on-moteus-r4-3.html": {
+  "bytes": 32094,
+  "sha256": "17ee0f537e34fcfb30b425b6c8baa72271153114e150473b1408dfcaaad15f53",
+  "url": "https://blog.mjbots.com/2020/08/14/measuring-voltage-ripple-on-moteus-r4-3/",
+  "utc": "2026-12-21T23:05:47Z"
+ },
+ "mjbots/2020-08-19-initial-dynamometer-assembly.html": {
+  "bytes": 32283,
+  "sha256": "11630aeb5a4a24abafdb48de9183a797c68baece08f459e506770b35da71ec72",
+  "url": "https://blog.mjbots.com/2020/08/19/initial-dynamometer-assembly/",
+  "utc": "2026-12-21T23:05:47Z"
+ },
+ "mjbots/2020-08-24-stm32g4-adc-and-low-torque-operation.html": {
+  "bytes": 36832,
+  "sha256": "914b2c1d2572cfb57c8c0fc3f47cb9469ad869f58e24f710001fde6d3b77751f",
+  "url": "https://blog.mjbots.com/2020/08/24/stm32g4-adc-and-low-torque-operation/",
+  "utc": "2026-12-21T23:05:48Z"
+ },
+ "mjbots/2020-08-26-measuring-torque-ripple.html": {
+  "bytes": 34652,
+  "sha256": "1e947062f5f489dec98340bad37978fe15d4f195164655138284e25458345bc7",
+  "url": "https://blog.mjbots.com/2020/08/26/measuring-torque-ripple/",
+  "utc": "2026-12-21T23:05:49Z"
+ },
+ "mjbots/2020-08-28-up-rating-the-moteus-phase-current.html": {
+  "bytes": 32309,
+  "sha256": "44b2011df5356cc811a3949570a041a5ba1e0a87f71ebc922bbe4f72c115b859",
+  "url": "https://blog.mjbots.com/2020/08/28/up-rating-the-moteus-phase-current/",
+  "utc": "2026-12-21T23:05:50Z"
+ },
+ "mjbots/2020-09-16-optimizing-moteus-fet-drive-strength.html": {
+  "bytes": 35927,
+  "sha256": "378ba47935fd264f55668ece901a9ff7c12289e587f8ca1e9d368decdb9710b8",
+  "url": "https://blog.mjbots.com/2020/09/16/optimizing-moteus-fet-drive-strength/",
+  "utc": "2026-12-21T23:05:51Z"
+ },
+ "mjbots/2021-03-09-moteus-position-anti-windup.html": {
+  "bytes": 34221,
+  "sha256": "4214fc89d60b1d9824437a97b1ff952d45a00a752f63eab78670425c9f66e97f",
+  "url": "https://blog.mjbots.com/2021/03/09/moteus-position-anti-windup/",
+  "utc": "2026-12-21T23:05:52Z"
+ },
+ "mjbots/2021-04-13-auto-tuning-current-control-loops.html": {
+  "bytes": 38492,
+  "sha256": "b460284543b40541aad3babec336c96645f7f1669dc680fdcb650ab6fc2977c2",
+  "url": "https://blog.mjbots.com/2021/04/13/auto-tuning-current-control-loops/",
+  "utc": "2026-12-21T23:05:52Z"
+ },
+ "mjbots/2021-04-23-new-available-limits-in-moteus-firmware.html": {
+  "bytes": 32078,
+  "sha256": "33d5d8682ba1f4cdc943b8f6dcae1c0c3f3a890d40bc26202622a80cdf192087",
+  "url": "https://blog.mjbots.com/2021/04/23/new-available-limits-in-moteus-firmware/",
+  "utc": "2026-12-21T23:05:53Z"
+ },
+ "mjbots/2021-04-26-auxiliary-encoders-for-moteus.html": {
+  "bytes": 35834,
+  "sha256": "d37d362ca75a922a3267b16b49f205f6237488c750732d62c3d282f93e842a5e",
+  "url": "https://blog.mjbots.com/2021/04/26/auxiliary-encoders-for-moteus/",
+  "utc": "2026-12-21T23:05:54Z"
+ },
+ "mjbots/2021-07-15-gear-testing-fixtures.html": {
+  "bytes": 36509,
+  "sha256": "957451e5ff2f7aab733f39e343db00ca221ecc6a5beb3529bba4947c97dfe8d6",
+  "url": "https://blog.mjbots.com/2021/07/15/gear-testing-fixtures/",
+  "utc": "2026-12-21T23:05:54Z"
+ },
+ "mjbots/2021-09-15-compensating-for-fet-turn-on-time.html": {
+  "bytes": 40383,
+  "sha256": "b6b7e3edc73e670872a49d360f46adbbbf501f58e7d6950fc3c3eefbbf465e60",
+  "url": "https://blog.mjbots.com/2021/09/15/compensating-for-fet-turn-on-time/",
+  "utc": "2026-12-21T23:05:55Z"
+ },
+ "mjbots/2021-11-23-improved-moteus_tool-calibration.html": {
+  "bytes": 35881,
+  "sha256": "1580f6dbede245b1466af88500c8c250f0b8d1c8b1e808fc20991c906be86228",
+  "url": "https://blog.mjbots.com/2021/11/23/improved-moteus_tool-calibration/",
+  "utc": "2026-12-21T23:05:55Z"
+ },
+ "mjbots/2021-12-03-as5600-support-for-moteus-auxiliary-encoders.html": {
+  "bytes": 32563,
+  "sha256": "c0772080581a65bb796edf34dcff0a66a491d5fba31b89376f081038ef0b3de8",
+  "url": "https://blog.mjbots.com/2021/12/03/as5600-support-for-moteus-auxiliary-encoders/",
+  "utc": "2026-12-21T23:05:56Z"
+ },
+ "mjbots/2021-12-06-voltage-mode-control-for-gimbal-motors.html": {
+  "bytes": 34950,
+  "sha256": "13b509819cdf1902db5ce172eb8d4903c7d5e34c5dc5703ab803569ca8a43ee7",
+  "url": "https://blog.mjbots.com/2021/12/06/voltage-mode-control-for-gimbal-motors/",
+  "utc": "2026-12-21T23:05:57Z"
+ },
+ "mjbots/2022-01-04-fixed-voltage-mode-for-moteus.html": {
+  "bytes": 34030,
+  "sha256": "11732192d7c1c35d9c3e288d753dd0d27a46f2857f7693407d041c4ffadf6045",
+  "url": "https://blog.mjbots.com/2022/01/04/fixed-voltage-mode-for-moteus/",
+  "utc": "2026-12-21T23:05:57Z"
+ },
+ "mjbots/2022-03-08-external-primary-encoders-for-moteus.html": {
+  "bytes": 36605,
+  "sha256": "ff52b42dca9b829c1a1a869c76dd049657fe7ce5f3778f542becae631b149a5a",
+  "url": "https://blog.mjbots.com/2022/03/08/external-primary-encoders-for-moteus/",
+  "utc": "2026-12-21T23:05:58Z"
+ },
+ "mjbots/2022-03-12-customizable-pwm-rate-for-moteus.html": {
+  "bytes": 40361,
+  "sha256": "7f3cf2e9f858d29666d48f2879477b392d7ae3220486e23dc58b8c84d8392432",
+  "url": "https://blog.mjbots.com/2022/03/12/customizable-pwm-rate-for-moteus/",
+  "utc": "2026-12-21T23:05:58Z"
+ },
+ "mjbots/2023-03-10-moteus-n1-beta-release.html": {
+  "bytes": 40761,
+  "sha256": "b91c2041688563163ba9895645f75c0bcf08512f624c75f9675bb008f1d1e8ca",
+  "url": "https://blog.mjbots.com/2023/03/10/moteus-n1-beta-release/",
+  "utc": "2026-12-21T23:05:59Z"
+ },
+ "mjbots/2023-07-11-moteus-n1-available-now.html": {
+  "bytes": 30344,
+  "sha256": "a0d2fbd64294f466155d0f799bd1bc52a2b30388fbcf83016f075f13de8be431",
+  "url": "https://blog.mjbots.com/2023/07/11/moteus-n1-available-now/",
+  "utc": "2026-12-21T23:06:00Z"
+ },
+ "mjbots/2023-07-24-stm32g4-adc-performance-part-2.html": {
+  "bytes": 47868,
+  "sha256": "b3539a4b20163bc6ec4f5c7669b8a540b95804c93facbd221213030c45e36b04",
+  "url": "https://blog.mjbots.com/2023/07/24/stm32g4-adc-performance-part-2/",
+  "utc": "2026-12-21T23:06:00Z"
+ },
+ "mjbots/2024-01-16-default-bandwidths-for-moteus.html": {
+  "bytes": 35975,
+  "sha256": "04419a3a0bc8ae82bcbdd9de5f4f1c533ed5d18a494af20e6b8eb86d772ca033",
+  "url": "https://blog.mjbots.com/2024/01/16/default-bandwidths-for-moteus/",
+  "utc": "2026-12-21T23:06:01Z"
+ },
+ "mjbots/2024-04-30-moteus-c1.html": {
+  "bytes": 38021,
+  "sha256": "ab0ce954c5e738af5a9f77b6894722f2c1a93ed2443e825169718c41886995eb",
+  "url": "https://blog.mjbots.com/2024/04/30/moteus-c1/",
+  "utc": "2026-12-21T23:06:02Z"
+ },
+ "mjbots/2024-05-16-optimizing-moteus-command-rate.html": {
+  "bytes": 40282,
+  "sha256": "7d99eab6451523994a4e3d357cd2c951bc480449bf75931fa7bf25114663b187",
+  "url": "https://blog.mjbots.com/2024/05/16/optimizing-moteus-command-rate/",
+  "utc": "2026-12-21T23:06:02Z"
+ },
+ "mjbots/2024-05-23-debugging-moteus-calibration-failures.html": {
+  "bytes": 40648,
+  "sha256": "139768b8e38e431b97c19da1590be0a3b935cf831c559dca4c4f37196bd277a1",
+  "url": "https://blog.mjbots.com/2024/05/23/debugging-moteus-calibration-failures/",
+  "utc": "2026-12-21T23:06:03Z"
+ },
+ "mjbots/2025-01-09-low-cost-off-axis-encoders-for-moteus-a-beginning.html": {
+  "bytes": 36815,
+  "sha256": "950e80a11f558b8ef4fff9df77814d8fef877416d8db6193b8af193a109007b3",
+  "url": "https://blog.mjbots.com/2025/01/09/low-cost-off-axis-encoders-for-moteus-a-beginning/",
+  "utc": "2026-12-21T23:06:04Z"
+ },
+ "mjbots/2025-01-30-characterizing-the-ma600-off-axis-performance-and-tuning-bct.html": {
+  "bytes": 36934,
+  "sha256": "9b7b569ece1ffa35859a7a17f1f7ad54432f1f474228a0a57d9d5415b530bd37",
+  "url": "https://blog.mjbots.com/2025/01/30/characterizing-the-ma600-off-axis-performance-and-tuning-bct/",
+  "utc": "2026-12-21T23:06:04Z"
+ },
+ "mjbots/2025-02-06-nonlinear-encoder-compensation-with-no-reference.html": {
+  "bytes": 38509,
+  "sha256": "119d560572b56e06bebc29368235a3ada20862270a72f4f27f600de6703ccbc3",
+  "url": "https://blog.mjbots.com/2025/02/06/nonlinear-encoder-compensation-with-no-reference/",
+  "utc": "2026-12-21T23:06:05Z"
+ },
+ "mjbots/2025-04-03-rethinking-dead-time-compensation-in-moteus.html": {
+  "bytes": 39129,
+  "sha256": "8045984241e6b53f5352575ae8c75efd73e6304ebcf9677a7f7b9291e9ef0b50",
+  "url": "https://blog.mjbots.com/2025/04/03/rethinking-dead-time-compensation-in-moteus/",
+  "utc": "2026-12-21T23:06:05Z"
+ },
+ "mjbots/2025-04-10-current-mode-commutation-calibration-in-moteus.html": {
+  "bytes": 35168,
+  "sha256": "b2b87d0333833291c42acae84c58ee7d99a20cd7ab904f3af57df0dfd590347c",
+  "url": "https://blog.mjbots.com/2025/04/10/current-mode-commutation-calibration-in-moteus/",
+  "utc": "2026-12-21T23:06:06Z"
+ },
+ "mjbots/2025-04-17-representing-torque-constant-as-kv-in-moteus.html": {
+  "bytes": 34037,
+  "sha256": "d042a984e13e6b7c3670a5a9a1dfe52bcc2b0787793eebace7a7afefa6795876",
+  "url": "https://blog.mjbots.com/2025/04/17/representing-torque-constant-as-kv-in-moteus/",
+  "utc": "2026-12-21T23:06:07Z"
+ },
+ "mjbots/2025-04-24-improving-motor-constant-calibration-in-moteus.html": {
+  "bytes": 42453,
+  "sha256": "fcd250f8f08b07a9368bd499a636c85b42f62dbaf40b74c0d09d729d098635af",
+  "url": "https://blog.mjbots.com/2025/04/24/improving-motor-constant-calibration-in-moteus/",
+  "utc": "2026-12-21T23:06:07Z"
+ },
+ "mjbots/2025-05-01-moteus-x1.html": {
+  "bytes": 37393,
+  "sha256": "a57c50560230aba28cf91cb76f2813259ef6bec615416a1f881138c195b207e8",
+  "url": "https://blog.mjbots.com/2025/05/01/moteus-x1/",
+  "utc": "2026-12-21T23:06:08Z"
+ },
+ "mjbots/2025-06-03-improved-dynamometer.html": {
+  "bytes": 46383,
+  "sha256": "c641f1559850b7bdec9aeb4c5593c4b9aabda5f5f85d13a9c0264a5c3461c705",
+  "url": "https://blog.mjbots.com/2025/06/03/improved-dynamometer/",
+  "utc": "2026-12-21T23:06:08Z"
+ },
+ "mjbots/2025-06-19-thermal-modeling-for-moteus-and-motors-a-beginning.html": {
+  "bytes": 44759,
+  "sha256": "0b5b181949dee6d2d39d78533f6c99ac195ed2b32ff347f81fe278a14511845b",
+  "url": "https://blog.mjbots.com/2025/06/19/thermal-modeling-for-moteus-and-motors-a-beginning/",
+  "utc": "2026-12-21T23:06:09Z"
+ },
+ "mjbots/2025-06-26-measuring-thermal-parameters-empirically.html": {
+  "bytes": 38674,
+  "sha256": "759a24c2d1f43f88442af87fc13bcdd4031909f0c0eafb344d4e06d82f7767e2",
+  "url": "https://blog.mjbots.com/2025/06/26/measuring-thermal-parameters-empirically/",
+  "utc": "2026-12-21T23:06:10Z"
+ },
+ "mjbots/2025-07-03-moteus-performance-analysis-tool.html": {
+  "bytes": 43676,
+  "sha256": "ac183f174fa7419d57116a2c21c6b431bd540fe3bcafe451624acc195a34df0a",
+  "url": "https://blog.mjbots.com/2025/07/03/moteus-performance-analysis-tool/",
+  "utc": "2026-12-21T23:06:10Z"
+ },
+ "mjbots/2025-07-10-automatic-selection-of-voltage-mode-control.html": {
+  "bytes": 34373,
+  "sha256": "eab5fa5001c51903046c2627ba2dc4fa57396b792d89f1eb683dfa3c6710a6fe",
+  "url": "https://blog.mjbots.com/2025/07/10/automatic-selection-of-voltage-mode-control/",
+  "utc": "2026-12-21T23:06:11Z"
+ },
+ "mjbots/2025-07-17-moteus-performance-analysis-tool-v2.html": {
+  "bytes": 40804,
+  "sha256": "8b7a4f77407a1d5331559a14dc60e971ec6f1b7179ac3f5f0aa61b54dca66381",
+  "url": "https://blog.mjbots.com/2025/07/17/moteus-performance-analysis-tool-v2/",
+  "utc": "2026-12-21T23:06:11Z"
+ },
+ "mjbots/2025-07-22-moteus-cooling-fans.html": {
+  "bytes": 35578,
+  "sha256": "179d0c2f78f959d7f3277ca9194d163fd742c3676241df5eb59670ca36b53af4",
+  "url": "https://blog.mjbots.com/2025/07/22/moteus-cooling-fans/",
+  "utc": "2026-12-21T23:06:12Z"
+ },
+ "mjbots/2025-07-24-correcting-the-encoder-filter-frequency.html": {
+  "bytes": 36527,
+  "sha256": "22f2c6d8ef0189dcefa3681f082c04dbba57675914f2bafa2cb956bcbd55779e",
+  "url": "https://blog.mjbots.com/2025/07/24/correcting-the-encoder-filter-frequency/",
+  "utc": "2026-12-21T23:06:13Z"
+ },
+ "mjbots/2025-07-31-improved-hall-performance.html": {
+  "bytes": 46711,
+  "sha256": "399b5b292eb8ef9d83899051c3fee3ff91fc9e702d57bff6f10ef8329896d860",
+  "url": "https://blog.mjbots.com/2025/07/31/improved-hall-performance/",
+  "utc": "2026-12-21T23:06:13Z"
+ },
+ "mjbots/2025-08-07-output-limit-reason-reporting.html": {
+  "bytes": 34847,
+  "sha256": "dc4b2e24d480c7c861ea6fb3dfff439eac1d8eefbaa501ae84ab3e2704966d0c",
+  "url": "https://blog.mjbots.com/2025/08/07/output-limit-reason-reporting/",
+  "utc": "2026-12-21T23:06:14Z"
+ },
+ "mjbots/2025-09-11-updated-moteus-output-specifications.html": {
+  "bytes": 32908,
+  "sha256": "dca504315c6f9da3923cabf6005ba71f370735e4f6c2768f3a5eaef67bfac02c",
+  "url": "https://blog.mjbots.com/2025/09/11/updated-moteus-output-specifications/",
+  "utc": "2026-12-21T23:06:15Z"
+ },
+ "mjbots/2025-12-04-fitting-moteus-motor-saturation-models.html": {
+  "bytes": 35740,
+  "sha256": "bdb64dbdae8d17f2a11b7ff90623e728a4cf3ccf65e1534bda0330873ee8dcb4",
+  "url": "https://blog.mjbots.com/2025/12/04/fitting-moteus-motor-saturation-models/",
+  "utc": "2026-12-21T23:06:15Z"
+ },
+ "mjbots/2026-01-01-capturing-full-rate-debug-data-from-moteus.html": {
+  "bytes": 42323,
+  "sha256": "c7f51394c9abfd6d4bb69b125957c44c4c001f76df069e386285af347ec64338",
+  "url": "https://blog.mjbots.com/2026/01/01/capturing-full-rate-debug-data-from-moteus/",
+  "utc": "2026-12-21T23:06:16Z"
+ },
+ "mjbots/2026-01-08-optimizing-fast-movements.html": {
+  "bytes": 58081,
+  "sha256": "fec7ee0db75a67d2ca6453fc1ed740cbb9bcdc5976151af80efbe3fa2e357513",
+  "url": "https://blog.mjbots.com/2026/01/08/optimizing-fast-movements/",
+  "utc": "2026-12-21T23:06:16Z"
+ },
+ "mjbots/2026-01-29-moteus-hardware-adc-triggering.html": {
+  "bytes": 41567,
+  "sha256": "bd51ece7a533fb011344c3e22f6998fdfd34b86ed9e7f72a1c8bfb56cf96f87e",
+  "url": "https://blog.mjbots.com/2026/01/29/moteus-hardware-adc-triggering/",
+  "utc": "2026-12-21T23:06:17Z"
+ },
+ "mjbots/2026-05-28-moteus-firmware-version-1.0.0.html": {
+  "bytes": 34049,
+  "sha256": "d439e7d8723245eda170568b4338085dc3c1d944fb74bd08d1fbb00c0f4f59db",
+  "url": "https://blog.mjbots.com/2026/05/28/moteus-firmware-version-1.0.0/",
+  "utc": "2026-12-21T23:06:18Z"
+ },
+ "mjbots/2026-06-11-limiting-the-maximum-regen-power-in-moteus.html": {
+  "bytes": 35348,
+  "sha256": "173dd081c6dfeb42bbdba049a40193fb84d44d5aca6860ef0a51701fd2498b7c",
+  "url": "https://blog.mjbots.com/2026/06/11/limiting-the-maximum-regen-power-in-moteus/",
+  "utc": "2026-12-21T23:06:18Z"
+ },
+ "mjbots/2026-06-18-host-side-spmsm-simulation-for-regression-tests.html": {
+  "bytes": 36063,
+  "sha256": "d0f550af1b108f97b5849ea90c27d84f8fe7cc1933827911b38d19e613b18b8c",
+  "url": "https://blog.mjbots.com/2026/06/18/host-side-spmsm-simulation-for-regression-tests/",
+  "utc": "2026-12-21T23:06:19Z"
+ },
+ "mjbots/2026-08-20-moteus-n1-gate-drive-strength-fix.html": {
+  "bytes": 37291,
+  "sha256": "66965b4ad3cf8a7ab5d425c939c9d879799425c360e6ae979644eb561bbb8080",
+  "url": "https://blog.mjbots.com/2026/08/20/moteus-n1-gate-drive-strength-fix/",
+  "utc": "2026-12-21T23:06:19Z"
+ },
+ "mjbots/2026-11-09-moteus-r5.html": {
+  "bytes": 35955,
+  "sha256": "858dbe366c4f60a2437277b877fa7329cebb2090795c6a57be69991c04b5c153",
+  "url": "https://blog.mjbots.com/2026/11/09/moteus-r5/",
+  "utc": "2026-12-21T23:06:20Z"
+ },
+ "mjbots/img/adc1-new.png": {
+  "bytes": 88768,
+  "sha256": "550423c39346f39c4bfcb45baa07b899ecca4d32ab49c375593efe51cf2f1d82",
+  "url": "https://blog.mjbots.com/2020/08/24/stm32g4-adc-and-low-torque-operation/images/20200822-new-fixed-currents.png",
+  "utc": "2026-12-21T23:06:37Z"
+ },
+ "mjbots/img/adc2-2023-05-31-102503_1409x1454.png": {
+  "bytes": 308868,
+  "sha256": "88de76879f4c3f99c698b0ba4ffb432af9f94678b904d65bc8cb452bb55fc424",
+  "url": "https://blog.mjbots.com/2023/07/24/stm32g4-adc-performance-part-2/images/2023-05-31-102503_1409x1454_scrot.png",
+  "utc": "2026-12-21T23:06:33Z"
+ },
+ "mjbots/img/adc2-2023-06-05-204833_2094x876.png": {
+  "bytes": 224448,
+  "sha256": "c19934bd2eb65d45b8fa0acf186b6f41707739becaffcdac62582c0adfc79176",
+  "url": "https://blog.mjbots.com/2023/07/24/stm32g4-adc-performance-part-2/images/2023-06-05-204833_2094x876_scrot.png",
+  "utc": "2026-12-21T23:06:34Z"
+ },
+ "mjbots/img/adc2-2023-06-06-092812_1755x642.png": {
+  "bytes": 239525,
+  "sha256": "312a6c0c305ab84b77a690e048eeac32ded40b17949692457c125d01e3a7eb2a",
+  "url": "https://blog.mjbots.com/2023/07/24/stm32g4-adc-performance-part-2/images/2023-06-06-092812_1755x642_scrot.png",
+  "utc": "2026-12-21T23:06:34Z"
+ },
+ "mjbots/img/adc2-2023-06-06-125125_1147x650.png": {
+  "bytes": 255633,
+  "sha256": "476ade64d5f656e581fb83c42e27246d2107e0fb7cb0c6eecdd9af3666c51e29",
+  "url": "https://blog.mjbots.com/2023/07/24/stm32g4-adc-performance-part-2/images/2023-06-06-125125_1147x650_scrot.png",
+  "utc": "2026-12-21T23:06:35Z"
+ },
+ "mjbots/img/adc2-2023-06-06-135611_1822x705.png": {
+  "bytes": 238299,
+  "sha256": "bfb3d6b5b22f2b050ec4f1cf938dda708595c7571082fec626ceee8553255831",
+  "url": "https://blog.mjbots.com/2023/07/24/stm32g4-adc-performance-part-2/images/2023-06-06-135611_1822x705_scrot.png",
+  "utc": "2026-12-21T23:06:36Z"
+ },
+ "mjbots/img/dt-emf.png": {
+  "bytes": 26235,
+  "sha256": "7503310404c47f646ae2c546d729910c9f00f7d01839bf07404aede05596ba08",
+  "url": "https://blog.mjbots.com/2025/04/03/rethinking-dead-time-compensation-in-moteus/images/20250403-average-current-vs-pwm-back-emf.png",
+  "utc": "2026-12-21T23:06:38Z"
+ },
+ "mjbots/img/dt-pwm.png": {
+  "bytes": 33618,
+  "sha256": "757898c4cde3af4fc7182cc8f6d31db3f026f24bab28e965ebd86fccc357c4f5",
+  "url": "https://blog.mjbots.com/2025/04/03/rethinking-dead-time-compensation-in-moteus/images/20250403-average-current-vs-pwm.png",
+  "utc": "2026-12-21T23:06:38Z"
+ },
+ "mjbots/img/ripple-new.png": {
+  "bytes": 212757,
+  "sha256": "c4d853d059bfba222a4d661a70dacfa27856deb0e0e6b596d91ced31c9fe064a",
+  "url": "https://blog.mjbots.com/2020/08/26/measuring-torque-ripple/images/20200822-new-torque-ripple.png",
+  "utc": "2026-12-21T23:06:37Z"
+ },
+ "papers/1904.03815.pdf": {
+  "bytes": 4551283,
+  "sha256": "84068e884f00fb053bac913facadd5f5d901b5a2b3055d92095c7320a630c2da",
+  "url": "https://arxiv.org/pdf/1904.03815",
+  "utc": "2026-12-21T23:08:02Z"
+ },
+ "papers/1905.04254.pdf": {
+  "bytes": 2231490,
+  "sha256": "a21664a156fb027dbd106d4c7940e23100da4b3268091b3c136ba742044fee08",
+  "url": "https://arxiv.org/pdf/1905.04254",
+  "utc": "2026-12-21T23:12:34Z"
+ },
+ "papers/1910.00093.pdf": {
+  "bytes": 4567486,
+  "sha256": "df0e36070d6e0f9f3444bc8733c7de4439b7ff9216da85c49d7ea2b1a3adf345",
+  "url": "https://arxiv.org/pdf/1910.00093",
+  "utc": "2026-12-21T23:09:53Z"
+ },
+ "papers/2004.00467.pdf": {
+  "bytes": 1015018,
+  "sha256": "e459ea42d70b256f4494399952dc87b72b18b949056441365ed4a824cc448601",
+  "url": "https://arxiv.org/pdf/2004.00467",
+  "utc": "2026-12-21T23:08:14Z"
+ },
+ "papers/2104.09025.pdf": {
+  "bytes": 3437552,
+  "sha256": "9e340a02efb1558bbd4f44eb7448ca9b44e7e149de812a7a2eb4c4a3f3155eda",
+  "url": "https://arxiv.org/pdf/2104.09025",
+  "utc": "2026-12-21T23:11:39Z"
+ },
+ "papers/2110.00736.pdf": {
+  "bytes": 5753112,
+  "sha256": "ae8cfb6ea31affd2178db3f590225c6e8ec1643be74540b3bcdeed05e9d1903e",
+  "url": "https://arxiv.org/pdf/2110.00736",
+  "utc": "2026-12-21T23:12:35Z"
+ },
+ "papers/2110.01562.pdf": {
+  "bytes": 8889746,
+  "sha256": "4adc54f17572fe6a39bed146ad08e13059d851d69e63b2234b76837a54d116bb",
+  "url": "https://arxiv.org/pdf/2110.01562",
+  "utc": "2026-12-21T23:07:49Z"
+ },
+ "papers/2202.12395.pdf": {
+  "bytes": 4253406,
+  "sha256": "389be7c89de14af2cd19f1556650a17ddfe342c466b57ef2439dc381a9ace949",
+  "url": "https://arxiv.org/pdf/2202.12395",
+  "utc": "2026-12-21T23:10:58Z"
+ },
+ "papers/2305.08373.pdf": {
+  "bytes": 11348717,
+  "sha256": "003e3490d3139149d8d8722479df2ac2269e7b6345d53d9c5eba351b7420831e",
+  "url": "https://arxiv.org/pdf/2305.08373",
+  "utc": "2026-12-21T23:11:24Z"
+ },
+ "papers/2308.10409.pdf": {
+  "bytes": 35851751,
+  "sha256": "c4e3165bd659850c1f6a99c27bf3fe2fe26b772c71aa1caf2461281df9aebc18",
+  "url": "https://arxiv.org/pdf/2308.10409",
+  "utc": "2026-12-21T23:07:51Z"
+ },
+ "papers/2404.05039.pdf": {
+  "bytes": 18429664,
+  "sha256": "7b24e386a40a25efd993f9173dddf9256704fe183c419ffbadd4201d67dc5b46",
+  "url": "https://arxiv.org/pdf/2404.05039",
+  "utc": "2026-12-21T23:07:46Z"
+ },
+ "papers/2405.18730.pdf": {
+  "bytes": 16838338,
+  "sha256": "d4720f2b1d4d248b7c4328ce669c4dcdfdab1e750591efa7453d4e6dcaf6569b",
+  "url": "https://arxiv.org/pdf/2405.18730",
+  "utc": "2026-12-21T23:07:57Z"
+ },
+ "papers/2409.05751.pdf": {
+  "bytes": 39302308,
+  "sha256": "f745f3ef1d377bb333eb54a1a9abdd38c7e9f66ba550ab3ddbb5069e58a83580",
+  "url": "https://arxiv.org/pdf/2409.05751",
+  "utc": "2026-12-21T23:11:06Z"
+ },
+ "papers/2410.16591.pdf": {
+  "bytes": 5039167,
+  "sha256": "fd9f0a5b0f8359dcf3a4086b65225d3bf7484e2e7ea554938be2ca0bbb4d03b7",
+  "url": "https://arxiv.org/pdf/2410.16591",
+  "utc": "2026-12-21T23:08:04Z"
+ },
+ "papers/2504.17249.pdf": {
+  "bytes": 29138442,
+  "sha256": "522711d885003aeccf908f3b0ac5f9e9e48a63f97a0467e15f58ada6cde7d18b",
+  "url": "https://arxiv.org/pdf/2504.17249",
+  "utc": "2026-12-21T23:10:41Z"
+ },
+ "papers/2504.20313.pdf": {
+  "bytes": 19548714,
+  "sha256": "9cd8d604478f56d4c62bf6c429c74cdcf786c4cad96eafc6b830519cde7dc21b",
+  "url": "https://arxiv.org/pdf/2504.20313",
+  "utc": "2026-12-21T23:11:31Z"
+ },
+ "papers/2505.08730.pdf": {
+  "bytes": 155889,
+  "sha256": "f52606a1efee6ad44cd2c924c97ea217aecc5f8e44e663b7576bc1fd52350741",
+  "url": "https://arxiv.org/pdf/2505.08730",
+  "utc": "2026-12-21T23:08:15Z"
+ },
+ "papers/2507.01008.pdf": {
+  "bytes": 3608380,
+  "sha256": "74e871f8dff132940ad8a0214a0b52a2a8e8bf3777f5f555ff0dd771807e938d",
+  "url": "https://arxiv.org/pdf/2507.01008",
+  "utc": "2026-12-21T23:08:12Z"
+ },
+ "papers/2509.06342.pdf": {
+  "bytes": 39746967,
+  "sha256": "fa952430f7193d43d8a475b86990a35373b6ec3b2d85943db1599cf4a3b88e31",
+  "url": "https://arxiv.org/pdf/2509.06342",
+  "utc": "2026-12-21T23:08:16Z"
+ },
+ "papers/2511.06796.pdf": {
+  "bytes": 3312995,
+  "sha256": "0a38c3c8f1fa32765cbbc1acb811fb46e486da4f4e18785669ef16de587e0aad",
+  "url": "https://arxiv.org/pdf/2511.06796",
+  "utc": "2026-12-21T23:11:28Z"
+ },
+ "papers/2608.09198.pdf": {
+  "bytes": 2516899,
+  "sha256": "b37ee7e270740b8f47d29faa4575984e705d22af46efce74d14ecb488fc28425",
+  "url": "https://arxiv.org/pdf/2608.09198",
+  "utc": "2026-12-21T23:08:08Z"
+ },
+ "papers/2609.19194.pdf": {
+  "bytes": 14634823,
+  "sha256": "9ce822e1de2a59e09dcfc9557fda83c66a7659d6baf2403c4c3f9d05300e7487",
+  "url": "https://arxiv.org/pdf/2609.19194",
+  "utc": "2026-12-21T23:08:09Z"
+ },
+ "papers/2610.38351.pdf": {
+  "bytes": 3416673,
+  "sha256": "c9d1e14e9b0b7ff2edcaf36079681e2caf7a70d93b96e3c89be1d3dad3579b36",
+  "url": "https://arxiv.org/pdf/2610.38351",
+  "utc": "2026-12-21T23:08:06Z"
+ },
+ "papers/2611.04334.pdf": {
+  "bytes": 5401294,
+  "sha256": "69799c7b480153eeed34cea70b3e1b4d7c9d1ffb4d31cfd35c7d03e8c7a2b9e1",
+  "url": "https://arxiv.org/pdf/2611.04334",
+  "utc": "2026-12-21T23:11:02Z"
+ },
+ "papers/2611.24554.pdf": {
+  "bytes": 12233509,
+  "sha256": "08ceba6d942800831f4dd7a95c1ed72fc2a847822c792b5a50469fe9753b231e",
+  "url": "https://arxiv.org/pdf/2611.24554",
+  "utc": "2026-12-21T23:09:54Z"
+ },
+ "papers/2611.29868.pdf": {
+  "bytes": 13006029,
+  "sha256": "195f2aab0e16c9e08f5d7171d0ac3b111bb0868ccc7ce5a52c51c03e3e08d99d",
+  "url": "https://arxiv.org/pdf/2611.29868",
+  "utc": "2026-12-21T23:10:54Z"
+ },
+ "papers/2612.10060.pdf": {
+  "bytes": 1073979,
+  "sha256": "4d7e3ed8f93fff259515ce69c294ac6a7cc564fc081d21ecbaf5ac3195a99379",
+  "url": "https://arxiv.org/pdf/2612.10060",
+  "utc": "2026-12-21T23:08:15Z"
+ },
+ "papers/calpoly-turbine.pdf": {
+  "error": "HTTPError: HTTP Error 403: Forbidden",
+  "url": "https://digitalcommons.calpoly.edu/cgi/viewcontent.cgi?article=2014&context=mesp",
+  "utc": "2026-12-21T23:08:36Z"
+ },
+ "papers/ddhand.pdf": {
+  "bytes": 3337791,
+  "sha256": "d06a69c6a282bb60f96faa3bbaf8e2d148eaf5e3f79e9122ac6d1a000dfec524",
+  "url": "https://www.ri.cmu.edu/app/uploads/2019/06/0166_FI.pdf",
+  "utc": "2026-12-21T23:08:22Z"
+ },
+ "papers/nesler-gregg-ral2022.pdf": {
+  "bytes": 5443120,
+  "sha256": "3fc22ec1cb45eb71eeddc7f8ee8a13de814a2c264064038b8deea2de4b2212cd",
+  "url": "https://locolab.robotics.umich.edu/documents/NeslerGregg-RAL2022.pdf",
+  "utc": "2026-12-21T23:08:28Z"
+ },
+ "papers/zhu-lv-gregg.pdf": {
+  "bytes": 5398812,
+  "sha256": "7a9202848fe492976eb7e9164b6c2a2000a8b3f677c4de9ddc5a10455171fb02",
+  "url": "https://par.nsf.gov/servlets/purl/10171851",
+  "utc": "2026-12-21T23:12:37Z"
+ }
+}

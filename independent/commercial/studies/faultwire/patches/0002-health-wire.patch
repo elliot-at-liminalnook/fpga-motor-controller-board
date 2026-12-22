@@ -1,0 +1,180 @@
+Subject: [PATCH 1/2] A pin which changes level at every control step while the drive is healthy
+
+A receiver which misses the edges closes the brakes. The pin stops at any fault, stop, command timeout,
+freeze, stopped clock, reset or lost supply. It does not use the bus and needs no reply from the drive.
+
+Setting ext_wire.health_pin: 13 for aux1 pin D, 14 for aux1 E, 20 for aux2 A, 23 for aux2 D, 0 for none.
+The mode of that aux pin must be "nc", and n1 and x1 also need aux1.uart.mode 0 for D and E.
+Boards: c1, n1 and x1. On others the pin stays still, so the brakes stay closed.
+
+Cost: 25 to 38 cycles in each control step, together with patch 2.
+Applies after studies/watchdog/patch, and also without it; see studies/faultwire/README.md.
+
+For moteus dfd74db (Apache-2.0). This change is offered under the same licence.
+Written by an independent study, not by the maker. Never run on hardware.
+---
+--- a/fw/bldc_servo.cc
++++ b/fw/bldc_servo.cc
+@@ -35,6 +35,7 @@
+ #include "fw/stm32g4_adc.h"
+ #include "fw/thermistor.h"
+ #include "fw/torque_model.h"
++#include "fw/ext_wire.h"
+ 
+ #ifdef wait_us
+ #undef wait_us
+@@ -184,6 +185,7 @@
+                                 std::bind(&Impl::UpdateConfig, this));
+     persistent_config->Register("servopos", &position_config_,
+                                 std::bind(&Impl::UpdateConfig, this));
++    persistent_config->Register("ext_wire", &ext_wire_.config, []() {});
+     telemetry_manager->Register("servo_stats", &status_);
+     telemetry_manager->Register("servo_cmd", &telemetry_data_);
+     telemetry_manager->Register("servo_control", &control_);
+@@ -342,6 +344,7 @@
+ 
+   void PollMillisecond() {
+     UpdateFetThermalModel();
++    ext_wire_.Poll(*aux1_port_->config(), *aux2_port_->config());
+ 
+     volatile auto* mode_volatile = &status_.mode;
+     volatile auto* fault_volatile = &status_.fault;
+@@ -842,6 +845,7 @@
+ #endif
+ 
+     ISR_MaybeEmitDebug();
++    ext_wire_.ISR_Done(status_.mode);
+ 
+ #ifdef MOTEUS_PERFORMANCE_MEASURE
+     status_.dwt.done = DWT->CYCCNT;
+@@ -1396,6 +1400,7 @@
+   const MotorPosition::Status& position_ = motor_position_->status();
+   Config config_;
+   PositionConfig position_config_;
++  ExtWire ext_wire_;
+ 
+   // Counterpart to isr_motor_position_epoch_ (inherited from
+   // BldcServoControl), only accessed from the main loop.
+--- a/fw/BUILD
++++ b/fw/BUILD
+@@ -118,6 +118,7 @@
+     "ext_watchdog.h",
+     "fxl6408.h",
+     "hardfault.s",
++    "ext_wire.h",
+     "firmware_info.h",
+     "firmware_info.cc",
+     "ic_pz.h",
+--- a/fw/ext_wire.h
++++ b/fw/ext_wire.h
+@@ -0,0 +1,110 @@
++// Added to moteus by an independent study; not part of the vendor firmware.
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++#pragma once
++
++#include "mbed.h"
++
++#include "mjlib/base/visitor.h"
++
++#include "fw/aux_common.h"
++#include "fw/bldc_servo_structs.h"
++#include "fw/measured_hw_rev.h"
++
++namespace moteus {
++
++/// A wire to the rest of the robot which does not use the bus.
++///
++/// Health output: the level changes at the end of every control step in
++/// which the drive has no fault and is making commanded torque.  A
++/// receiver which misses edges closes the brakes.  A level could not do
++/// this: a frozen program would leave it as it was.
++class ExtWire {
++ public:
++  struct Config {
++    // 0: not used.  10 + n: aux1.pins.n, 20 + n: aux2.pins.n.  That pin
++    // must have mode "nc", or it will not be used.
++    uint32_t health_pin = 0;
++
++    template <typename Archive>
++    void Serialize(Archive* a) {
++      a->Visit(MJ_NVP(health_pin));
++    }
++  };
++
++  Config config;
++
++  /// From the main loop, once a millisecond.  Cheap unless a setting changed.
++  void Poll(const aux::AuxConfig& aux1, const aux::AuxConfig& aux2) {
++    const PinName health = Find(config.health_pin, aux1, aux2);
++    if (health != health_) {
++      health_mask_ = 0;
++      health_ = health;
++      if (health != NC) {
++        gpio_t gpio;
++        gpio_init_out(&gpio, health);
++        health_port_ = Port(health);
++        health_mask_ = 1u << STM_PIN(health);
++      }
++    }
++  }
++
++  /// At the very end of a control step.
++  __attribute__((always_inline))
++  void ISR_Done(BldcServoMode mode) {
++    const uint32_t mask = health_mask_;
++    if (mask && ((kHealthy >> mode) & 1)) {
++      health_port_->BSRR = (health_port_->ODR & mask) ? (mask << 16) : mask;
++    }
++  }
++
++ private:
++  // Not among them: stopped, any fault, starting up, calibrating, open loop
++  // modes, brake, and position timeout, in which the host has gone.
++  static constexpr uint32_t kHealthy =
++      (1u << kCurrent) | (1u << kPosition) |
++      (1u << kZeroVelocity) | (1u << kStayWithinBounds);
++
++  static GPIO_TypeDef* Port(PinName pin) {
++    return reinterpret_cast<GPIO_TypeDef*>(
++        GPIOA_BASE + (GPIOB_BASE - GPIOA_BASE) * STM_PORT(pin));
++  }
++
++  // Pins of n1, c1 and x1 which have no pull-up resistor in use and are
++  // not needed by the onboard encoder: fw/moteus_controller.cc, and the
++  // maker's board files.
++  static PinName Find(uint32_t number,
++                      const aux::AuxConfig& aux1, const aux::AuxConfig& aux2) {
++    if (g_measured_hw_family < 1 || g_measured_hw_family > 3) { return NC; }
++    const auto& port = number < 20 ? aux1 : aux2;
++    if (number < 10 || number % 10 >= port.pins.size() ||
++        port.pins[number % 10].mode != aux::Pin::kNC ||
++        port.rs422) {  // would let the RS422 chip drive aux1 D
++      return NC;
++    }
++    switch (number) {
++      case 13: { return PA_15; }  // aux1 D
++      case 14: { return PB_3; }   // aux1 E
++      case 20: { return PF_1; }   // aux2 A
++      case 23: { return PB_7; }   // aux2 D
++    }
++    return NC;
++  }
++
++  PinName health_ = NC;
++  GPIO_TypeDef* health_port_ = nullptr;
++  volatile uint32_t health_mask_ = 0;
++};
++
++}

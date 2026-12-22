@@ -1,0 +1,127 @@
+[
+ {
+  "id": "ti-tps4811",
+  "url": "https://www.ti.com/lit/ds/symlink/tps4811-q1.pdf",
+  "title": "TPS4811-Q1 SLUSEE5E April 2026",
+  "file": "ti-tps4811/source.pdf",
+  "bytes": 2978681,
+  "sha256": "3cfe41fef1407b85abaaee1e27a95ac3cf2cb1bdf218209b8578a835c4c9497f",
+  "fetched_utc": "2026-12-21T22:49:57+00:00"
+ },
+ {
+  "id": "ti-tlv3202",
+  "url": "https://www.ti.com/lit/ds/symlink/tlv3202.pdf",
+  "title": "TLV3202",
+  "file": "ti-tlv3202/source.pdf",
+  "bytes": 1756010,
+  "sha256": "c906e41a02f11b40b9b2f748623dda778bc170d94a3cac9a4d402ee7cb9bfaf2",
+  "fetched_utc": "2026-12-21T22:49:54+00:00"
+ },
+ {
+  "id": "ti-ucc27517",
+  "url": "https://www.ti.com/lit/ds/symlink/ucc27517.pdf",
+  "title": "UCC27517",
+  "file": "ti-ucc27517/source.pdf",
+  "bytes": 1222591,
+  "sha256": "6b7b8c088746010dfbce36367a03de3e971a91bd6fb705adad0c6258d44bf90c",
+  "fetched_utc": "2026-12-21T22:50:01+00:00"
+ },
+ {
+  "id": "ti-csd19532",
+  "url": "https://www.ti.com/lit/ds/symlink/csd19532q5b.pdf",
+  "title": "CSD19532Q5B SLPS414B",
+  "file": "ti-csd19532/source.pdf",
+  "bytes": 955553,
+  "sha256": "353ce937cff0b719e730010829720d25c2ece3637ed92fb7ad8cc370438559d1",
+  "fetched_utc": "2026-12-21T22:49:56+00:00"
+ },
+ {
+  "id": "ti-drv8353",
+  "url": "https://www.ti.com/lit/ds/symlink/drv8353.pdf",
+  "title": "DRV8353",
+  "file": "ti-drv8353/source.pdf",
+  "bytes": 4871718,
+  "sha256": "8bb3a1d29ec9ea079d0ef452a2a0c614511f37575756b11a03646d8a82ed758c",
+  "fetched_utc": "2026-12-21T22:49:58+00:00"
+ },
+ {
+  "id": "gx21",
+  "url": "https://www.farnell.com/datasheets/4551901.pdf",
+  "title": "GIGAVAC GV21 contactor",
+  "file": "gx21/source.pdf",
+  "bytes": 541541,
+  "sha256": "dac10afaae9998d412ddefcb660f0f84062f8be62bd4dfebed899782cca49e83",
+  "fetched_utc": "2026-12-21T22:50:27+00:00"
+ },
+ {
+  "id": "od-regen",
+  "url": "https://docs.odriverobotics.com/v/latest/hardware/regen-clamp-datasheet.html",
+  "title": "ODrive Regen Clamp",
+  "file": "od-regen/source.html",
+  "bytes": 112110,
+  "sha256": "96fa2d1e68aa943d94f70ecb604dccd699b635373a890f108b4e0330f8c79d5e",
+  "fetched_utc": "2026-12-21T22:49:52+00:00"
+ },
+ {
+  "id": "so-brake",
+  "url": "https://www.omc-stepperonline.com/brake",
+  "title": "StepperOnline brakes and prices",
+  "file": "so-brake/source.html",
+  "bytes": 673326,
+  "sha256": "a270418751f5ab154faefd7f2f0835e10c3d586b226b3ed4e10ebbd0542a03dd",
+  "fetched_utc": "2026-12-21T22:50:29+00:00"
+ },
+ {
+  "id": "seeed-rs03",
+  "url": "https://files.seeedstudio.com/Bazaar/product_pdf/100083284.pdf",
+  "title": "RobStride 00 price sheet (folder name is ours, not the model)",
+  "file": "seeed-rs03/source.pdf",
+  "bytes": 3229426,
+  "sha256": "c8561d70e8a460817d1679139868a9798991f042ca1fcc7574f5072bc5a20d46",
+  "fetched_utc": "2026-12-21T22:50:22+00:00"
+ },
+ {
+  "id": "seeed-rs02",
+  "url": "https://files.seeedstudio.com/Bazaar/product_pdf/100064875.pdf",
+  "title": "RobStride 02 price sheet",
+  "file": "seeed-rs02/source.pdf",
+  "bytes": 678401,
+  "sha256": "9c2e12045a55d68db4adc0e26f231f5904873d787fc039c515c39288bfdbc05b",
+  "fetched_utc": "2026-12-21T22:50:23+00:00"
+ },
+ {
+  "id": "seeed-rs3",
+  "url": "https://files.seeedstudio.com/Bazaar/product_pdf/100081690.pdf",
+  "title": "RobStride 03 price sheet",
+  "file": "seeed-rs3/source.pdf",
+  "bytes": 4369329,
+  "sha256": "206666d28d43a32709a75da590f0437571c90f92d8cb8511a6d22918aea1e9e4",
+  "fetched_utc": "2026-12-21T22:50:25+00:00"
+ },
+ {
+  "id": "seeed-rs4",
+  "url": "https://files.seeedstudio.com/Bazaar/product_pdf/100029452.pdf",
+  "title": "RobStride 01 price sheet (folder name is ours, not the model)",
+  "file": "seeed-rs4/source.pdf",
+  "bytes": 3931495,
+  "sha256": "05d087df18b68be4b91e76efb45943893425ed952a4259b834d4a16da4ff9369",
+  "fetched_utc": "2026-12-21T22:50:26+00:00"
+ },
+ {
+  "id": "dxl-xl330man",
+  "url": "https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/",
+  "title": "Dynamixel XL330-M288 manual",
+  "file": "dxl-xl330man/source.html",
+  "bytes": 359049,
+  "sha256": "a336b9e3333295355870c48ccd99736596d175e61cf9b52f5b4602b0f67806b7",
+  "fetched_utc": "2026-12-21T22:50:29+00:00"
+ },
+ {
+  "id": "sn74lvc1g123",
+  "url": "docs/datasheets/sn74lvc1g123.pdf (project copy)",
+  "title": "SN74LVC1G123",
+  "file": "../../../docs/datasheets/sn74lvc1g123.pdf",
+  "bytes": 1245318,
+  "sha256": "7248ef0ff62af4d2da172bb2900f0f1f136a6ae90109a6485228e01269fa1c1d"
+ }
+]

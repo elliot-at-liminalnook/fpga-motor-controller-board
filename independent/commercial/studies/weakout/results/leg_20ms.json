@@ -1,0 +1,1532 @@
+{
+ "label": "our simulation; vendor control code with our patches executed in moteus rows; project control code and monitor code executed in Revision E rows, sensors ours",
+ "brake_ms": 20,
+ "machines": "2400 to 2459, as currentcheck/partial.py",
+ "note": "The leg part of an unfinished rerun: all 60 machines are in. The arm part was not finished and is left out.",
+ "leg": {
+  "moteus, check at 2": {
+   "healthy stop": {
+    "runs": 60,
+    "off_mm": 30.04,
+    "extra_mm": 0.0,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 0,
+    "never_ended": 0
+   },
+   "-0.05": {
+    "runs": 60,
+    "off_mm": 63.34,
+    "extra_mm": 359.2,
+    "worst": [
+     2422,
+     0,
+     "lower"
+    ],
+    "noticed": 0,
+    "never_ended": 0
+   },
+   "+0.05": {
+    "runs": 60,
+    "off_mm": 56.68,
+    "extra_mm": 44.14,
+    "worst": [
+     2438,
+     0,
+     "hold"
+    ],
+    "noticed": 0,
+    "never_ended": 0
+   },
+   "-0.08": {
+    "runs": 60,
+    "off_mm": 88.01,
+    "extra_mm": 296.31,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 0,
+    "never_ended": 0
+   },
+   "+0.08": {
+    "runs": 60,
+    "off_mm": 3.66,
+    "extra_mm": 41.46,
+    "worst": [
+     2405,
+     0,
+     "hold"
+    ],
+    "noticed": 0,
+    "never_ended": 35
+   },
+   "-0.12": {
+    "runs": 60,
+    "off_mm": 110.98,
+    "extra_mm": 261.53,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 0,
+    "never_ended": 0
+   },
+   "+0.12": {
+    "runs": 60,
+    "off_mm": 57.04,
+    "extra_mm": 84.82,
+    "worst": [
+     2435,
+     0,
+     "hold"
+    ],
+    "noticed": 0,
+    "never_ended": 0
+   },
+   "-0.2": {
+    "runs": 60,
+    "off_mm": 113.14,
+    "extra_mm": 141.36,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 20,
+    "never_ended": 0
+   },
+   "+0.2": {
+    "runs": 60,
+    "off_mm": 19.39,
+    "extra_mm": 289.13,
+    "worst": [
+     2406,
+     0,
+     "lift"
+    ],
+    "noticed": 10,
+    "never_ended": 0
+   },
+   "-0.25": {
+    "runs": 60,
+    "off_mm": 119.38,
+    "extra_mm": 139.12,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 23,
+    "never_ended": 0
+   },
+   "+0.25": {
+    "runs": 60,
+    "off_mm": 25.89,
+    "extra_mm": 229.93,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 17,
+    "never_ended": 0
+   },
+   "-0.3": {
+    "runs": 60,
+    "off_mm": 128.13,
+    "extra_mm": 137.13,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 44,
+    "never_ended": 0
+   },
+   "+0.3": {
+    "runs": 60,
+    "off_mm": 27.47,
+    "extra_mm": 117.45,
+    "worst": [
+     2422,
+     0,
+     "lower"
+    ],
+    "noticed": 24,
+    "never_ended": 0
+   },
+   "-0.4": {
+    "runs": 60,
+    "off_mm": 76.41,
+    "extra_mm": 76.24,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 47,
+    "never_ended": 0
+   },
+   "+0.4": {
+    "runs": 60,
+    "off_mm": 29.89,
+    "extra_mm": 17.52,
+    "worst": [
+     2434,
+     0,
+     "lower"
+    ],
+    "noticed": 41,
+    "never_ended": 0
+   },
+   "-0.5": {
+    "runs": 60,
+    "off_mm": 68.14,
+    "extra_mm": 38.1,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 59,
+    "never_ended": 0
+   },
+   "+0.5": {
+    "runs": 60,
+    "off_mm": 30.42,
+    "extra_mm": 3.18,
+    "worst": [
+     2434,
+     0,
+     "lower"
+    ],
+    "noticed": 60,
+    "never_ended": 0
+   },
+   "-0.7": {
+    "runs": 60,
+    "off_mm": 36.15,
+    "extra_mm": 9.75,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 60,
+    "never_ended": 0
+   },
+   "+0.7": {
+    "runs": 60,
+    "off_mm": 30.54,
+    "extra_mm": 3.24,
+    "worst": [
+     2434,
+     0,
+     "lower"
+    ],
+    "noticed": 60,
+    "never_ended": 0
+   },
+   "-1": {
+    "runs": 60,
+    "off_mm": 36.4,
+    "extra_mm": 10.01,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 60,
+    "never_ended": 0
+   },
+   "+1": {
+    "runs": 60,
+    "off_mm": 30.66,
+    "extra_mm": 3.17,
+    "worst": [
+     2434,
+     0,
+     "lower"
+    ],
+    "noticed": 60,
+    "never_ended": 0
+   }
+  },
+  "moteus, check and both rules, hot": {
+   "healthy stop": {
+    "runs": 60,
+    "off_mm": 30.04,
+    "extra_mm": 0.0,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 0,
+    "never_ended": 0
+   },
+   "-0.05": {
+    "runs": 60,
+    "off_mm": 32.36,
+    "extra_mm": 43.72,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 60,
+    "never_ended": 0
+   },
+   "+0.05": {
+    "runs": 60,
+    "off_mm": 31.87,
+    "extra_mm": 3.77,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 60,
+    "never_ended": 0
+   },
+   "-0.08": {
+    "runs": 60,
+    "off_mm": 32.82,
+    "extra_mm": 8.97,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 60,
+    "never_ended": 0
+   },
+   "+0.08": {
+    "runs": 60,
+    "off_mm": 29.34,
+    "extra_mm": 3.71,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 60,
+    "never_ended": 0
+   },
+   "-0.12": {
+    "runs": 60,
+    "off_mm": 33.08,
+    "extra_mm": 5.59,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 60,
+    "never_ended": 0
+   },
+   "+0.12": {
+    "runs": 60,
+    "off_mm": 30.64,
+    "extra_mm": 3.82,
+    "worst": [
+     2434,
+     0,
+     "lower"
+    ],
+    "noticed": 60,
+    "never_ended": 0
+   },
+   "-0.2": {
+    "runs": 60,
+    "off_mm": 33.3,
+    "extra_mm": 5.34,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 60,
+    "never_ended": 0
+   },
+   "+0.2": {
+    "runs": 60,
+    "off_mm": 30.75,
+    "extra_mm": 3.84,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 60,
+    "never_ended": 0
+   },
+   "-0.25": {
+    "runs": 60,
+    "off_mm": 33.35,
+    "extra_mm": 5.33,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 60,
+    "never_ended": 0
+   },
+   "+0.25": {
+    "runs": 60,
+    "off_mm": 31.16,
+    "extra_mm": 5.63,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 60,
+    "never_ended": 0
+   },
+   "-0.3": {
+    "runs": 60,
+    "off_mm": 33.41,
+    "extra_mm": 5.4,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 60,
+    "never_ended": 0
+   },
+   "+0.3": {
+    "runs": 60,
+    "off_mm": 31.72,
+    "extra_mm": 3.82,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 60,
+    "never_ended": 0
+   },
+   "-0.4": {
+    "runs": 60,
+    "off_mm": 33.53,
+    "extra_mm": 5.55,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 60,
+    "never_ended": 0
+   },
+   "+0.4": {
+    "runs": 60,
+    "off_mm": 31.33,
+    "extra_mm": 4.2,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 60,
+    "never_ended": 0
+   },
+   "-0.5": {
+    "runs": 60,
+    "off_mm": 33.68,
+    "extra_mm": 5.72,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 60,
+    "never_ended": 0
+   },
+   "+0.5": {
+    "runs": 60,
+    "off_mm": 32.05,
+    "extra_mm": 3.98,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 60,
+    "never_ended": 0
+   },
+   "-0.7": {
+    "runs": 60,
+    "off_mm": 33.53,
+    "extra_mm": 5.17,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 60,
+    "never_ended": 0
+   },
+   "+0.7": {
+    "runs": 60,
+    "off_mm": 31.6,
+    "extra_mm": 3.48,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 60,
+    "never_ended": 0
+   },
+   "-1": {
+    "runs": 60,
+    "off_mm": 33.67,
+    "extra_mm": 5.34,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 60,
+    "never_ended": 0
+   },
+   "+1": {
+    "runs": 60,
+    "off_mm": 30.97,
+    "extra_mm": 2.74,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 60,
+    "never_ended": 0
+   }
+  },
+  "Revision E early": {
+   "healthy stop": {
+    "runs": 60,
+    "off_mm": 30.1,
+    "extra_mm": 0.0,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 0,
+    "never_ended": 0
+   },
+   "-0.05": {
+    "runs": 60,
+    "off_mm": 64.35,
+    "extra_mm": 355.92,
+    "worst": [
+     2446,
+     0,
+     "lower"
+    ],
+    "noticed": 0,
+    "never_ended": 0
+   },
+   "+0.05": {
+    "runs": 60,
+    "off_mm": 47.57,
+    "extra_mm": 34.31,
+    "worst": [
+     2432,
+     0,
+     "hold"
+    ],
+    "noticed": 0,
+    "never_ended": 1
+   },
+   "-0.08": {
+    "runs": 60,
+    "off_mm": 69.57,
+    "extra_mm": 343.36,
+    "worst": [
+     2455,
+     0,
+     "lower"
+    ],
+    "noticed": 0,
+    "never_ended": 0
+   },
+   "+0.08": {
+    "runs": 60,
+    "off_mm": 52.65,
+    "extra_mm": 122.74,
+    "worst": [
+     2445,
+     0,
+     "lift"
+    ],
+    "noticed": 0,
+    "never_ended": 2
+   },
+   "-0.12": {
+    "runs": 60,
+    "off_mm": 104.78,
+    "extra_mm": 227.18,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 20,
+    "never_ended": 0
+   },
+   "+0.12": {
+    "runs": 60,
+    "off_mm": 23.96,
+    "extra_mm": 91.46,
+    "worst": [
+     2444,
+     0,
+     "hold"
+    ],
+    "noticed": 10,
+    "never_ended": 0
+   },
+   "-0.2": {
+    "runs": 60,
+    "off_mm": 121.44,
+    "extra_mm": 139.91,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 28,
+    "never_ended": 0
+   },
+   "+0.2": {
+    "runs": 60,
+    "off_mm": 30.29,
+    "extra_mm": 259.96,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 20,
+    "never_ended": 0
+   },
+   "-0.25": {
+    "runs": 60,
+    "off_mm": 126.1,
+    "extra_mm": 131.54,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 47,
+    "never_ended": 0
+   },
+   "+0.25": {
+    "runs": 60,
+    "off_mm": 31.12,
+    "extra_mm": 181.63,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 40,
+    "never_ended": 0
+   },
+   "-0.3": {
+    "runs": 60,
+    "off_mm": 133.85,
+    "extra_mm": 138.94,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 54,
+    "never_ended": 0
+   },
+   "+0.3": {
+    "runs": 60,
+    "off_mm": 31.51,
+    "extra_mm": 98.39,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 40,
+    "never_ended": 0
+   },
+   "-0.4": {
+    "runs": 60,
+    "off_mm": 62.72,
+    "extra_mm": 32.62,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 60,
+    "never_ended": 0
+   },
+   "+0.4": {
+    "runs": 60,
+    "off_mm": 31.86,
+    "extra_mm": 3.11,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 60,
+    "never_ended": 0
+   },
+   "-0.5": {
+    "runs": 60,
+    "off_mm": 35.17,
+    "extra_mm": 8.23,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 60,
+    "never_ended": 0
+   },
+   "+0.5": {
+    "runs": 60,
+    "off_mm": 31.6,
+    "extra_mm": 3.6,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 60,
+    "never_ended": 0
+   },
+   "-0.7": {
+    "runs": 60,
+    "off_mm": 34.77,
+    "extra_mm": 7.09,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 60,
+    "never_ended": 0
+   },
+   "+0.7": {
+    "runs": 60,
+    "off_mm": 32.07,
+    "extra_mm": 3.78,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 60,
+    "never_ended": 0
+   },
+   "-1": {
+    "runs": 60,
+    "off_mm": 34.71,
+    "extra_mm": 6.97,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 60,
+    "never_ended": 0
+   },
+   "+1": {
+    "runs": 60,
+    "off_mm": 31.68,
+    "extra_mm": 3.35,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 60,
+    "never_ended": 0
+   }
+  },
+  "Revision E newest": {
+   "healthy stop": {
+    "runs": 60,
+    "off_mm": 30.06,
+    "extra_mm": 0.0,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 0,
+    "never_ended": 0
+   },
+   "-0.05": {
+    "runs": 60,
+    "off_mm": 64.47,
+    "extra_mm": 362.89,
+    "worst": [
+     2446,
+     0,
+     "lower"
+    ],
+    "noticed": 0,
+    "never_ended": 0
+   },
+   "+0.05": {
+    "runs": 60,
+    "off_mm": 47.62,
+    "extra_mm": 34.74,
+    "worst": [
+     2432,
+     0,
+     "hold"
+    ],
+    "noticed": 0,
+    "never_ended": 1
+   },
+   "-0.08": {
+    "runs": 60,
+    "off_mm": 69.7,
+    "extra_mm": 343.52,
+    "worst": [
+     2455,
+     0,
+     "lower"
+    ],
+    "noticed": 0,
+    "never_ended": 0
+   },
+   "+0.08": {
+    "runs": 60,
+    "off_mm": 52.57,
+    "extra_mm": 122.67,
+    "worst": [
+     2445,
+     0,
+     "lift"
+    ],
+    "noticed": 0,
+    "never_ended": 2
+   },
+   "-0.12": {
+    "runs": 60,
+    "off_mm": 104.9,
+    "extra_mm": 227.4,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 19,
+    "never_ended": 0
+   },
+   "+0.12": {
+    "runs": 60,
+    "off_mm": 24.26,
+    "extra_mm": 90.34,
+    "worst": [
+     2444,
+     0,
+     "hold"
+    ],
+    "noticed": 10,
+    "never_ended": 0
+   },
+   "-0.2": {
+    "runs": 60,
+    "off_mm": 121.7,
+    "extra_mm": 140.38,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 28,
+    "never_ended": 0
+   },
+   "+0.2": {
+    "runs": 60,
+    "off_mm": 30.38,
+    "extra_mm": 260.47,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 20,
+    "never_ended": 0
+   },
+   "-0.25": {
+    "runs": 60,
+    "off_mm": 126.46,
+    "extra_mm": 130.49,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 47,
+    "never_ended": 0
+   },
+   "+0.25": {
+    "runs": 60,
+    "off_mm": 31.2,
+    "extra_mm": 182.0,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 40,
+    "never_ended": 0
+   },
+   "-0.3": {
+    "runs": 60,
+    "off_mm": 134.28,
+    "extra_mm": 139.56,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 54,
+    "never_ended": 0
+   },
+   "+0.3": {
+    "runs": 60,
+    "off_mm": 31.59,
+    "extra_mm": 98.6,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 40,
+    "never_ended": 0
+   },
+   "-0.4": {
+    "runs": 60,
+    "off_mm": 62.96,
+    "extra_mm": 32.9,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 60,
+    "never_ended": 0
+   },
+   "+0.4": {
+    "runs": 60,
+    "off_mm": 31.93,
+    "extra_mm": 3.43,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 60,
+    "never_ended": 0
+   },
+   "-0.5": {
+    "runs": 60,
+    "off_mm": 35.24,
+    "extra_mm": 7.69,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 60,
+    "never_ended": 0
+   },
+   "+0.5": {
+    "runs": 60,
+    "off_mm": 32.19,
+    "extra_mm": 3.66,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 60,
+    "never_ended": 0
+   },
+   "-0.7": {
+    "runs": 60,
+    "off_mm": 34.84,
+    "extra_mm": 6.6,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 60,
+    "never_ended": 0
+   },
+   "+0.7": {
+    "runs": 60,
+    "off_mm": 32.42,
+    "extra_mm": 3.84,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 60,
+    "never_ended": 0
+   },
+   "-1": {
+    "runs": 60,
+    "off_mm": 34.47,
+    "extra_mm": 5.79,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 60,
+    "never_ended": 0
+   },
+   "+1": {
+    "runs": 60,
+    "off_mm": 32.48,
+    "extra_mm": 4.15,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 60,
+    "never_ended": 0
+   }
+  },
+  "Revision E newest, monitor, hot": {
+   "healthy stop": {
+    "runs": 60,
+    "off_mm": 30.1,
+    "extra_mm": 0.0,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 0,
+    "never_ended": 0
+   },
+   "-0.05": {
+    "runs": 60,
+    "off_mm": 64.55,
+    "extra_mm": 159.56,
+    "worst": [
+     2446,
+     0,
+     "lower"
+    ],
+    "noticed": 35,
+    "never_ended": 0
+   },
+   "+0.05": {
+    "runs": 60,
+    "off_mm": 41.32,
+    "extra_mm": 22.47,
+    "worst": [
+     2434,
+     0,
+     "lower"
+    ],
+    "noticed": 32,
+    "never_ended": 0
+   },
+   "-0.08": {
+    "runs": 60,
+    "off_mm": 69.45,
+    "extra_mm": 343.5,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 30,
+    "never_ended": 0
+   },
+   "+0.08": {
+    "runs": 60,
+    "off_mm": 50.66,
+    "extra_mm": 122.64,
+    "worst": [
+     2421,
+     0,
+     "lift"
+    ],
+    "noticed": 29,
+    "never_ended": 0
+   },
+   "-0.12": {
+    "runs": 60,
+    "off_mm": 109.84,
+    "extra_mm": 227.4,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 40,
+    "never_ended": 0
+   },
+   "+0.12": {
+    "runs": 60,
+    "off_mm": 16.06,
+    "extra_mm": 50.38,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 45,
+    "never_ended": 0
+   },
+   "-0.2": {
+    "runs": 60,
+    "off_mm": 121.71,
+    "extra_mm": 140.41,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 40,
+    "never_ended": 0
+   },
+   "+0.2": {
+    "runs": 60,
+    "off_mm": 30.56,
+    "extra_mm": 260.47,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 48,
+    "never_ended": 0
+   },
+   "-0.25": {
+    "runs": 60,
+    "off_mm": 126.47,
+    "extra_mm": 130.53,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 47,
+    "never_ended": 0
+   },
+   "+0.25": {
+    "runs": 60,
+    "off_mm": 31.2,
+    "extra_mm": 182.0,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 40,
+    "never_ended": 0
+   },
+   "-0.3": {
+    "runs": 60,
+    "off_mm": 134.3,
+    "extra_mm": 139.56,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 54,
+    "never_ended": 0
+   },
+   "+0.3": {
+    "runs": 60,
+    "off_mm": 31.59,
+    "extra_mm": 98.61,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 42,
+    "never_ended": 0
+   },
+   "-0.4": {
+    "runs": 60,
+    "off_mm": 62.97,
+    "extra_mm": 32.88,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 60,
+    "never_ended": 0
+   },
+   "+0.4": {
+    "runs": 60,
+    "off_mm": 31.94,
+    "extra_mm": 3.42,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 60,
+    "never_ended": 0
+   },
+   "-0.5": {
+    "runs": 60,
+    "off_mm": 35.26,
+    "extra_mm": 7.69,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 60,
+    "never_ended": 0
+   },
+   "+0.5": {
+    "runs": 60,
+    "off_mm": 32.2,
+    "extra_mm": 3.66,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 60,
+    "never_ended": 0
+   },
+   "-0.7": {
+    "runs": 60,
+    "off_mm": 34.86,
+    "extra_mm": 6.6,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 60,
+    "never_ended": 0
+   },
+   "+0.7": {
+    "runs": 60,
+    "off_mm": 32.44,
+    "extra_mm": 3.84,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 60,
+    "never_ended": 0
+   },
+   "-1": {
+    "runs": 60,
+    "off_mm": 34.48,
+    "extra_mm": 5.79,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 60,
+    "never_ended": 0
+   },
+   "+1": {
+    "runs": 60,
+    "off_mm": 32.49,
+    "extra_mm": 4.15,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 60,
+    "never_ended": 0
+   }
+  },
+  "Revision E newest, monitor": {
+   "healthy stop": {
+    "runs": 60,
+    "off_mm": 30.1,
+    "extra_mm": 0.0,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 0,
+    "never_ended": 0
+   },
+   "-0.05": {
+    "runs": 60,
+    "off_mm": 32.82,
+    "extra_mm": 4.7,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 60,
+    "never_ended": 0
+   },
+   "+0.05": {
+    "runs": 60,
+    "off_mm": 32.24,
+    "extra_mm": 4.59,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 60,
+    "never_ended": 0
+   },
+   "-0.08": {
+    "runs": 60,
+    "off_mm": 33.02,
+    "extra_mm": 5.34,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 60,
+    "never_ended": 0
+   },
+   "+0.08": {
+    "runs": 60,
+    "off_mm": 32.42,
+    "extra_mm": 4.75,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 60,
+    "never_ended": 0
+   },
+   "-0.12": {
+    "runs": 60,
+    "off_mm": 33.09,
+    "extra_mm": 5.12,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 60,
+    "never_ended": 0
+   },
+   "+0.12": {
+    "runs": 60,
+    "off_mm": 32.29,
+    "extra_mm": 4.66,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 60,
+    "never_ended": 0
+   },
+   "-0.2": {
+    "runs": 60,
+    "off_mm": 33.21,
+    "extra_mm": 5.27,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 60,
+    "never_ended": 0
+   },
+   "+0.2": {
+    "runs": 60,
+    "off_mm": 32.01,
+    "extra_mm": 4.48,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 60,
+    "never_ended": 0
+   },
+   "-0.25": {
+    "runs": 60,
+    "off_mm": 33.29,
+    "extra_mm": 5.37,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 60,
+    "never_ended": 0
+   },
+   "+0.25": {
+    "runs": 60,
+    "off_mm": 31.84,
+    "extra_mm": 4.36,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 60,
+    "never_ended": 0
+   },
+   "-0.3": {
+    "runs": 60,
+    "off_mm": 33.36,
+    "extra_mm": 5.48,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 60,
+    "never_ended": 0
+   },
+   "+0.3": {
+    "runs": 60,
+    "off_mm": 31.86,
+    "extra_mm": 4.24,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 60,
+    "never_ended": 0
+   },
+   "-0.4": {
+    "runs": 60,
+    "off_mm": 33.53,
+    "extra_mm": 5.71,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 60,
+    "never_ended": 0
+   },
+   "+0.4": {
+    "runs": 60,
+    "off_mm": 31.94,
+    "extra_mm": 3.99,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 60,
+    "never_ended": 0
+   },
+   "-0.5": {
+    "runs": 60,
+    "off_mm": 33.61,
+    "extra_mm": 5.97,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 60,
+    "never_ended": 0
+   },
+   "+0.5": {
+    "runs": 60,
+    "off_mm": 32.2,
+    "extra_mm": 3.66,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 60,
+    "never_ended": 0
+   },
+   "-0.7": {
+    "runs": 60,
+    "off_mm": 33.94,
+    "extra_mm": 6.28,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 60,
+    "never_ended": 0
+   },
+   "+0.7": {
+    "runs": 60,
+    "off_mm": 32.44,
+    "extra_mm": 3.84,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 60,
+    "never_ended": 0
+   },
+   "-1": {
+    "runs": 60,
+    "off_mm": 34.15,
+    "extra_mm": 5.79,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 60,
+    "never_ended": 0
+   },
+   "+1": {
+    "runs": 60,
+    "off_mm": 32.49,
+    "extra_mm": 4.15,
+    "worst": [
+     2407,
+     0,
+     "lower"
+    ],
+    "noticed": 60,
+    "never_ended": 0
+   }
+  }
+ }
+}

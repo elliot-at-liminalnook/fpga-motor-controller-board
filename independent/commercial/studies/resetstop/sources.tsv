@@ -1,0 +1,4 @@
+# id	url	file (data/raw/resetstop, not tracked)	what	sha256	accessed
+tcan334g	https://www.ti.com/lit/ds/symlink/tcan334g.pdf	tcan334g.pdf	TI SLLSEQ7F, CAN transceiver on moteus r4.11	4a5d57a1f312c389e029f83272f4ad293eda1e3325e089c5d33a1138d368cf87	2026-12-21
+tcan1042hgv	https://www.ti.com/lit/ds/symlink/tcan1042hgv.pdf	tcan1042hgv.pdf	TI SLLSES7D, CAN transceiver on moteus n1	a42c674ec9090e728c30d2055875b42f3838361574a6071a83ba828f47cd152f	2026-12-21
+tcan1057a-q1	https://www.ti.com/lit/ds/symlink/tcan1057a-q1.pdf	tcan1057a-q1.pdf	TI SLLSFM8C, CAN transceiver on moteus c1, x1, r5	a3e276a7879d64c0939cafe1a65784f6f6990fdc97e38426a2e8719c4488f4b5	2026-12-21

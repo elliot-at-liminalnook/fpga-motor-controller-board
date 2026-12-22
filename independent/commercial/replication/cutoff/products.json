@@ -1,0 +1,178 @@
+[
+ {
+  "part": "Everest NET STO",
+  "label": "documented by vendor",
+  "time": "<4.8 ms, input low to transistors off",
+  "where": "Safety Function Reaction Time",
+  "url": "https://drives.novantamotion.com/eve-net/safe-torque-off-sto",
+  "accessed": "2026-12-21",
+  "copy": "cutoff-replication/nov-eve-net/source.bin",
+  "sha256": "fc34e046818c0aadd91fd02e4070b873063b31c0f1ca2f9ad43236b4ab49dd4f",
+  "note": "SIL3/PLe, page says certification pending. Product page: 80 V, 45 A continuous, 60 A peak, 19 uF"
+ },
+ {
+  "part": "Everest XCR STO",
+  "label": "documented by vendor",
+  "time": "<6.3 ms. Internal fault reaction <33 ms",
+  "where": "Safety Function Reaction Time",
+  "url": "https://drives.novantamotion.com/eve-xcr/safe-torque-off-sto",
+  "accessed": "2026-12-21",
+  "copy": "cutoff-replication/nov-eve-xcr/source.bin",
+  "sha256": "c82cceda6e01bb84f2ef6724e0477a9082979097b96bdc402730f52df97831fe",
+  "note": "SIL3/PLe. TUV Rheinland per Novanta news dated 2021-01-28. 49 uF"
+ },
+ {
+  "part": "Capitan NET STO",
+  "label": "documented by vendor",
+  "time": "<5.1 ms",
+  "where": "Safety Function Reaction Time",
+  "url": "https://drives.novantamotion.com/cap-net/safe-torque-off-sto",
+  "accessed": "2026-12-21",
+  "copy": "cutoff-replication/nov-cap-net/source.bin",
+  "sha256": "40576af24f7cf678a0c6fc0505e3fbd682cd1ceed0b5113cc57eefd4bd203e7e",
+  "note": "Revision A issued after STO certification approval. 10 A continuous, 20 A peak, 17 uF"
+ },
+ {
+  "part": "Denali Safe NET",
+  "label": "documented by vendor",
+  "time": "<=25 ms",
+  "where": "Safety Function Reaction Time",
+  "url": "https://drives.novantamotion.com/den-safe-net/product-description",
+  "accessed": "2026-12-21",
+  "copy": "cutoff-replication/nov-den-safe/source.bin",
+  "sha256": "6f5a0575ea4fd2fcd7c518a9d048c90a47fc2acb66838021032c9c88628ef066",
+  "note": "Certification pending"
+ },
+ {
+  "part": "Synapticon Node Safety STO/SBC",
+  "label": "documented by vendor",
+  "time": "10 ms",
+  "where": "Reaction time",
+  "url": "https://doc.synapticon.com/node/hw/node_safety/node_safety_specs.html",
+  "accessed": "2026-12-21",
+  "copy": "cutoff-replication/syn-node/source.bin",
+  "sha256": "9aa9389dabb51bb3d9ff8b55491839deb76f53f115aff8f4d7ce79f354328d01",
+  "note": "SIL 3, PL e cat. 3"
+ },
+ {
+  "part": "Synapticon Circulo safe motion",
+  "label": "documented by vendor",
+  "time": "SDI1 14 ms, SDI2 7 ms, network 10 ms. With brake 16 and 9 ms",
+  "where": "Reaction time",
+  "url": "https://doc.synapticon.com/circulo_safe_motion/technical_specs/circulo_safety_specs.html",
+  "accessed": "2026-12-21",
+  "copy": "cutoff-replication/syn-circ/source.bin",
+  "sha256": "cd419973ad02c6e31180ab3e6b11ba91cb4f17353d57fa27d576c91d78f9deb9",
+  "note": "SIL 3, PL e"
+ },
+ {
+  "part": "Pilz PNOZ s4",
+  "label": "documented by vendor",
+  "time": "10 ms typical, 20 ms maximum after E-STOP. 80 ms maximum on power failure",
+  "where": "1001742-EN-05-2012-03, PDF p. 9",
+  "url": "https://www.farnell.com/datasheets/1679412.pdf",
+  "accessed": "2026-12-21",
+  "copy": "cutoff-replication/pnoz4/source.bin",
+  "sha256": "13b5b867e3b8b43f3aa1c35acf706d43a7ceda7ee5e12a30c7e0290601c75eff",
+  "note": "2012 edition, distributor-hosted copy"
+ },
+ {
+  "part": "TI TPS2663",
+  "label": "documented by vendor",
+  "time": "Shutdown pin to transistor off 1 us typical, 1.5 us maximum",
+  "where": "SLVSE94G p. 8",
+  "url": "https://www.ti.com/lit/ds/symlink/tps2663.pdf",
+  "accessed": "2026-12-21",
+  "copy": "cutoff-replication/tps2663/source.pdf",
+  "sha256": "bb61314ace65ed37684bd07f541fc676081d7cf81cb24020e7c5c2065bfe16b2",
+  "note": "60 V, 6 A. No safety certification claimed in the pages read"
+ },
+ {
+  "part": "TI TPS1685",
+  "label": "documented by vendor",
+  "time": "Fast trip 214 ns fixed, 600 ns scalable. Enable de-glitch 12 us",
+  "where": "timing table p. 11",
+  "url": "https://www.ti.com/lit/gpn/tps1685",
+  "accessed": "2026-12-21",
+  "copy": "cutoff-replication/tps1685/source.pdf",
+  "sha256": "fe9d96bfb8f8e13b5cd69cb8eb19f73c87d5f1945637e00308aff68077f31f0c",
+  "note": "92 V absolute maximum"
+ },
+ {
+  "part": "TI TPS4811-Q1",
+  "label": "documented by vendor",
+  "time": "Enable off 5 us maximum, overvoltage off 4 us maximum, 47 nF load",
+  "where": "SLUSEE5E p. 10",
+  "url": "https://www.ti.com/lit/ds/symlink/tps4811-q1.pdf",
+  "accessed": "2026-12-21",
+  "copy": "architecture/ti-tps4811/source.pdf",
+  "sha256": "3cfe41fef1407b85abaaee1e27a95ac3cf2cb1bdf218209b8578a835c4c9497f",
+  "note": "Drives external transistors. Copy fetched by another investigator, link inferred"
+ },
+ {
+  "part": "TE EV200",
+  "label": "documented by vendor",
+  "time": "Release 12 ms maximum at 2000 A, includes arcing",
+  "where": "p. 1",
+  "url": "https://www.farnell.com/datasheets/3435979.pdf",
+  "accessed": "2026-12-21",
+  "copy": "cutoff-replication/ev200fa/source.bin",
+  "sha256": "8648c6a1e7d5488971d4588cd63531158c103c89078d0462c3cfd0fd1d8c19fc",
+  "note": "Distributor-hosted copy"
+ },
+ {
+  "part": "Sensata GV21",
+  "label": "documented by vendor",
+  "time": "Release 10 ms",
+  "where": "p. 2",
+  "url": "not recorded with the copy read",
+  "accessed": "2026-12-21",
+  "copy": "architecture/gx21/source.pdf",
+  "sha256": "dac10afaae9998d412ddefcb660f0f84062f8be62bd4dfebed899782cca49e83",
+  "note": "Copy fetched by another investigator"
+ },
+ {
+  "part": "Mayr ROBA-servostop Cobot",
+  "label": "documented by vendor",
+  "time": "DC-side t1 15, 20, 30 ms for sizes 60, 80, 100. AC-side 65, 90, 150 ms. Means, typically +/-20%",
+  "where": "B.8981.EN pp. 15, 18",
+  "url": "https://new.mayr.com/produkte/dokumentationen/bremsen/roba-servostop-cobot/b.8981.en_23-11-2023.pdf",
+  "accessed": "2026-12-21",
+  "copy": "docs/datasheets/revc/mayr-8981.pdf",
+  "sha256": "2659aa7161921795633809f8bcea0b64e9058699fb420001f98ba9c06af3c078",
+  "note": "Nominal 1.4, 4, 9 N m, stated as likely but not guaranteed"
+ },
+ {
+  "part": "Ogura MCNB-T",
+  "label": "documented by vendor",
+  "time": "Types 3, 10, 30, 40: pull-in 15, 25, 30, 50 ms, release 30, 50, 60, 70 ms",
+  "where": "p. 1",
+  "url": "https://ogura-clutch.com/files/pdf/MCNB-T%20Spec%2001.pdf",
+  "accessed": "2026-12-21",
+  "copy": "cutoff-replication/ogura-mcnb/source.bin",
+  "sha256": "256ddd237d0b5a833b9c2907778d869d4c14bb740d4748efee693422341e504d",
+  "note": "Sheet does not say which value is brake engagement. Not used"
+ },
+ {
+  "part": "ODrive Regen Clamp",
+  "label": "documented by vendor",
+  "time": "No response time published",
+  "where": "Specifications",
+  "url": "ODrive documentation 0.6.12, Regen Clamp Datasheet",
+  "accessed": "2026-12-21",
+  "copy": "architecture/od-regen/source.html",
+  "sha256": "96fa2d1e68aa943d94f70ecb604dccd699b635373a890f108b4e0330f8c79d5e",
+  "note": "Acts 2.35 V typical, 2.50 V maximum above its input. 80 A peak, 800 uF"
+ },
+ {
+  "part": "Vishay SMCJ58A",
+  "label": "documented by vendor",
+  "time": "Clamping voltage 93.6 V at 16.0 A. Response called very fast, no number",
+  "where": "p. 2",
+  "url": "https://www.vishay.com/docs/88394/smcj.pdf",
+  "accessed": "2026-12-21",
+  "copy": "cutoff-replication/tvs-vishay/source.bin",
+  "sha256": "d9b1dafa25c0fa45eeb22fc4258fbdee3cafffb0bd14741e3cd9e35ea98f8e4c",
+  "note": ""
+ }
+]

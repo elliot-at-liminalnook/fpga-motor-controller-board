@@ -1,0 +1,207 @@
+{
+"label": "our simulation, reduced arm model; arm machines 320 and up",
+"machines": 2500,
+"hours": 2500,
+"faster": 1,
+"moves": 8495823,
+"pushes": 50089,
+"arrangements": {
+"a": {
+"name": "watcher with the known mistakes fixed",
+"torque_removed": {
+"count": 2,
+"hours": 2500.0,
+"per_500h": 0.4,
+"upper_95": 1.2591587243743978
+},
+"of_those_before_the_brake_grips": {
+"count": 0,
+"hours": 2500.0,
+"per_500h": 0.0,
+"upper_95": 0.599146454710798
+},
+"pauses": {
+"count": 2342,
+"hours": 2500.0,
+"per_500h": 468.4,
+"upper_95": 484.63656792594537
+},
+"machines_with_a_removal": 2,
+"removed_by": {
+"drive silent": 2
+},
+"removed_during": {
+"bus blocked": 2
+},
+"paused_by": {
+"off command": 1683,
+"too fast": 409,
+"drive silent": 250
+},
+"paused_during": {
+"nothing near": 1071,
+"host pause": 68,
+"bus blocked": 249,
+"push": 846,
+"new load": 100,
+"card sensor glitch": 8
+},
+"moved_over_10deg_with_good_brakes": {
+"count": 0,
+"hours": 2500.0,
+"per_500h": 0.0,
+"upper_95": 0.599146454710798
+},
+"falls_if_brakes_dead": {
+"count": 459,
+"hours": 2500.0,
+"per_500h": 91.8,
+"upper_95": 99.16749609583486
+},
+"slips_over_10deg_but_held_if_brakes_dead": {
+"count": 62,
+"hours": 2500.0,
+"per_500h": 12.4,
+"upper_95": 15.319790274395622
+},
+"worst_more_deg": 0.29220847551671986
+},
+"b": {
+"name": "checks inside the drive, card on wires only",
+"torque_removed": {
+"count": 0,
+"hours": 2500.0,
+"per_500h": 0.0,
+"upper_95": 0.599146454710798
+},
+"of_those_before_the_brake_grips": {
+"count": 0,
+"hours": 2500.0,
+"per_500h": 0.0,
+"upper_95": 0.599146454710798
+},
+"pauses": {
+"count": 13,
+"hours": 2500.0,
+"per_500h": 2.6,
+"upper_95": 4.133713815142739
+},
+"machines_with_a_removal": 0,
+"removed_by": {},
+"removed_during": {},
+"paused_by": {
+"fault wire": 13
+},
+"paused_during": {
+"fault-wire glitch": 13
+},
+"moved_over_10deg_with_good_brakes": {
+"count": 0,
+"hours": 2500.0,
+"per_500h": 0.0,
+"upper_95": 0.599146454710798
+},
+"falls_if_brakes_dead": {
+"count": 0,
+"hours": 2500.0,
+"per_500h": 0.0,
+"upper_95": 0.599146454710798
+},
+"slips_over_10deg_but_held_if_brakes_dead": {
+"count": 0,
+"hours": 2500.0,
+"per_500h": 0.0,
+"upper_95": 0.599146454710798
+},
+"worst_more_deg": 0.0
+},
+"f": {
+"name": "graded card plus checks inside the drive",
+"torque_removed": {
+"count": 0,
+"hours": 2500.0,
+"per_500h": 0.0,
+"upper_95": 0.599146454710798
+},
+"of_those_before_the_brake_grips": {
+"count": 0,
+"hours": 2500.0,
+"per_500h": 0.0,
+"upper_95": 0.599146454710798
+},
+"pauses": {
+"count": 18,
+"hours": 2500.0,
+"per_500h": 3.6,
+"upper_95": 5.338354062296935
+},
+"machines_with_a_removal": 0,
+"removed_by": {},
+"removed_during": {},
+"paused_by": {
+"overspeed": 5,
+"fault wire": 13
+},
+"paused_during": {
+"push": 5,
+"fault-wire glitch": 13
+},
+"moved_over_10deg_with_good_brakes": {
+"count": 0,
+"hours": 2500.0,
+"per_500h": 0.0,
+"upper_95": 0.599146454710798
+},
+"falls_if_brakes_dead": {
+"count": 0,
+"hours": 2500.0,
+"per_500h": 0.0,
+"upper_95": 0.599146454710798
+},
+"slips_over_10deg_but_held_if_brakes_dead": {
+"count": 5,
+"hours": 2500.0,
+"per_500h": 1.0,
+"upper_95": 2.102606981748307
+},
+"worst_more_deg": 0.0
+}
+},
+"top": {
+"track": [
+0,
+0,
+0
+],
+"fast": [
+0,
+0,
+0
+],
+"over": [
+0,
+0,
+0
+],
+"cross": [
+0,
+0,
+0
+],
+"law": [
+0,
+0,
+0
+],
+"quiet": [
+0,
+0,
+0
+]
+},
+"top_winding_gap": [
+133.2,
+259.5,
+150.7
+]
+}

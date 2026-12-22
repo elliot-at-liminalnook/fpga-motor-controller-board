@@ -1,0 +1,7 @@
+{
+ "cell": "force/tendon/pad",
+ "source": "studies/showdown/settings.json, sha256 c77dce97f9aa327e678aa553346d3eca556f5bcd163fc64d9848d2c8664ae956, read 2026-12-22 08:36 UTC",
+ "rows": "cells [moteus | reve, fast 0.6 code, 1 ms, tendon, stair@bare]: both searches chose tki 235.247, tD 0.0221096, til 0.114, tfv left at 1000",
+ "law": {"ki": 235.24733374558397, "D": 0.022109558339520306, "ilim": 0.114, "fv": 1000.0},
+ "not_copied": "SHOWDOWN's pad noise is 2 mN. This comparison keeps the 6.9 mN of studies/tasks, so it is the harder test"
+}

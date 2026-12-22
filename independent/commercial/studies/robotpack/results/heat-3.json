@@ -1,0 +1,648 @@
+{
+"label": "our simulation",
+"command": "independent/commercial/bin/light python3 -B -m independent.commercial.studies.robotpack.runs heat-3",
+"results": {
+"hold 1 kg in front, heavy parts at shoulder pitch": {
+"up": true,
+"stops": [],
+"battery_w": 60.4,
+"joints": {
+"left_hip_roll": {
+"phase_i2": [
+0.05,
+0.18,
+0.05
+],
+"amps_rms_peak_phase": 0.42,
+"drive_limit": [
+28.63,
+25.62
+],
+"motor": {
+"phases share heat": {
+"watts": 0.0,
+"end_C": 40.0,
+"after_5_min_C": {
+"coil only, 255 J/K/kg": 40.0,
+"whole motor, 857 J/K/kg": 40.0
+},
+"seconds_to_110C": {
+"coil only, 255 J/K/kg": null,
+"whole motor, 857 J/K/kg": null
+}
+},
+"hottest phase alone": {
+"watts": 0.0,
+"end_C": 40.0,
+"after_5_min_C": {
+"coil only, 255 J/K/kg": 40.0,
+"whole motor, 857 J/K/kg": 40.0
+},
+"seconds_to_110C": {
+"coil only, 255 J/K/kg": null,
+"whole motor, 857 J/K/kg": null
+}
+}
+}
+},
+"left_hip_pitch": {
+"phase_i2": [
+95.24,
+2.45,
+67.14
+],
+"amps_rms_peak_phase": 10.48,
+"drive_limit": [
+28.63,
+25.62
+],
+"motor": {
+"phases share heat": {
+"watts": 4.0,
+"end_C": 45.4,
+"after_5_min_C": {
+"coil only, 255 J/K/kg": 43.6,
+"whole motor, 857 J/K/kg": 41.5
+},
+"seconds_to_110C": {
+"coil only, 255 J/K/kg": null,
+"whole motor, 857 J/K/kg": null
+}
+},
+"hottest phase alone": {
+"watts": 6.9,
+"end_C": 49.6,
+"after_5_min_C": {
+"coil only, 255 J/K/kg": 46.3,
+"whole motor, 857 J/K/kg": 42.6
+},
+"seconds_to_110C": {
+"coil only, 255 J/K/kg": null,
+"whole motor, 857 J/K/kg": null
+}
+}
+}
+},
+"left_knee": {
+"phase_i2": [
+0.51,
+1.95,
+4.45
+],
+"amps_rms_peak_phase": 2.15,
+"drive_limit": [
+28.63,
+25.62
+],
+"motor": {
+"phases share heat": {
+"watts": 0.2,
+"end_C": 40.2,
+"after_5_min_C": {
+"coil only, 255 J/K/kg": 40.1,
+"whole motor, 857 J/K/kg": 40.1
+},
+"seconds_to_110C": {
+"coil only, 255 J/K/kg": null,
+"whole motor, 857 J/K/kg": null
+}
+},
+"hottest phase alone": {
+"watts": 0.3,
+"end_C": 40.4,
+"after_5_min_C": {
+"coil only, 255 J/K/kg": 40.3,
+"whole motor, 857 J/K/kg": 40.1
+},
+"seconds_to_110C": {
+"coil only, 255 J/K/kg": null,
+"whole motor, 857 J/K/kg": null
+}
+}
+}
+},
+"left_ankle_pitch": {
+"phase_i2": [
+13.27,
+35.75,
+5.46
+],
+"amps_rms_peak_phase": 6.03,
+"drive_limit": [
+28.63,
+25.62
+],
+"motor": {
+"phases share heat": {
+"watts": 1.3,
+"end_C": 41.8,
+"after_5_min_C": {
+"coil only, 255 J/K/kg": 41.2,
+"whole motor, 857 J/K/kg": 40.5
+},
+"seconds_to_110C": {
+"coil only, 255 J/K/kg": null,
+"whole motor, 857 J/K/kg": null
+}
+},
+"hottest phase alone": {
+"watts": 2.6,
+"end_C": 43.5,
+"after_5_min_C": {
+"coil only, 255 J/K/kg": 42.3,
+"whole motor, 857 J/K/kg": 41.0
+},
+"seconds_to_110C": {
+"coil only, 255 J/K/kg": null,
+"whole motor, 857 J/K/kg": null
+}
+}
+}
+},
+"left_sh_pitch": {
+"phase_i2": [
+66.29,
+118.77,
+7.6
+],
+"amps_rms_peak_phase": 11.33,
+"drive_limit": [
+28.63,
+25.62
+],
+"motor": {
+"phases share heat": {
+"watts": 4.6,
+"end_C": 46.4,
+"after_5_min_C": {
+"coil only, 255 J/K/kg": 44.2,
+"whole motor, 857 J/K/kg": 41.7
+},
+"seconds_to_110C": {
+"coil only, 255 J/K/kg": null,
+"whole motor, 857 J/K/kg": null
+}
+},
+"hottest phase alone": {
+"watts": 8.6,
+"end_C": 52.0,
+"after_5_min_C": {
+"coil only, 255 J/K/kg": 47.8,
+"whole motor, 857 J/K/kg": 43.2
+},
+"seconds_to_110C": {
+"coil only, 255 J/K/kg": null,
+"whole motor, 857 J/K/kg": null
+}
+}
+}
+},
+"left_sh_roll": {
+"phase_i2": [
+1.55,
+0.12,
+0.81
+],
+"amps_rms_peak_phase": 1.28,
+"drive_limit": [
+13.82,
+13.82
+],
+"motor": {
+"phases share heat": {
+"watts": 0.2,
+"end_C": 40.7,
+"after_5_min_C": {
+"coil only, 255 J/K/kg": 40.6,
+"whole motor, 857 J/K/kg": 40.3
+},
+"seconds_to_110C": {
+"coil only, 255 J/K/kg": null,
+"whole motor, 857 J/K/kg": null
+}
+},
+"hottest phase alone": {
+"watts": 0.4,
+"end_C": 41.2,
+"after_5_min_C": {
+"coil only, 255 J/K/kg": 41.0,
+"whole motor, 857 J/K/kg": 40.5
+},
+"seconds_to_110C": {
+"coil only, 255 J/K/kg": null,
+"whole motor, 857 J/K/kg": null
+}
+}
+}
+},
+"left_elbow": {
+"phase_i2": [
+80.12,
+45.67,
+4.82
+],
+"amps_rms_peak_phase": 9.33,
+"drive_limit": [
+13.82,
+13.82
+],
+"motor": {
+"phases share heat": {
+"watts": 11.9,
+"end_C": 79.5,
+"after_5_min_C": {
+"coil only, 255 J/K/kg": 71.8,
+"whole motor, 857 J/K/kg": 55.2
+},
+"seconds_to_110C": {
+"coil only, 255 J/K/kg": null,
+"whole motor, 857 J/K/kg": null
+}
+},
+"hottest phase alone": {
+"watts": 21.9,
+"end_C": 122.8,
+"after_5_min_C": {
+"coil only, 255 J/K/kg": 103.1,
+"whole motor, 857 J/K/kg": 68.7
+},
+"seconds_to_110C": {
+"coil only, 255 J/K/kg": 391,
+"whole motor, 857 J/K/kg": 1316
+}
+}
+}
+},
+"left_wrist_pitch": {
+"phase_i2": [
+0.44,
+1.97,
+0.55
+],
+"amps_rms_peak_phase": 1.4,
+"drive_limit": [
+13.82,
+13.82
+],
+"motor": {
+"phases share heat": {
+"watts": 0.3,
+"end_C": 40.8,
+"after_5_min_C": {
+"coil only, 255 J/K/kg": 40.7,
+"whole motor, 857 J/K/kg": 40.3
+},
+"seconds_to_110C": {
+"coil only, 255 J/K/kg": null,
+"whole motor, 857 J/K/kg": null
+}
+},
+"hottest phase alone": {
+"watts": 0.5,
+"end_C": 41.6,
+"after_5_min_C": {
+"coil only, 255 J/K/kg": 41.3,
+"whole motor, 857 J/K/kg": 40.7
+},
+"seconds_to_110C": {
+"coil only, 255 J/K/kg": null,
+"whole motor, 857 J/K/kg": null
+}
+}
+}
+}
+},
+"planned_nm": {
+"left_hip_roll": 0.0,
+"left_hip_pitch": 12.54,
+"left_knee": 2.41,
+"left_ankle_pitch": 6.55,
+"left_sh_pitch": 12.54,
+"left_sh_roll": 1.11,
+"left_elbow": 7.43,
+"left_wrist_pitch": 1.28
+}
+},
+"lift 1 kg every 3 s, heavy parts at shoulder pitch": {
+"up": true,
+"stops": [],
+"battery_w": 46.9,
+"joints": {
+"left_hip_roll": {
+"phase_i2": [
+1.01,
+4.05,
+1.01
+],
+"amps_rms_peak_phase": 2.01,
+"drive_limit": [
+28.63,
+25.62
+],
+"motor": {
+"phases share heat": {
+"watts": 0.1,
+"end_C": 40.2,
+"after_5_min_C": {
+"coil only, 255 J/K/kg": 40.1,
+"whole motor, 857 J/K/kg": 40.1
+},
+"seconds_to_110C": {
+"coil only, 255 J/K/kg": null,
+"whole motor, 857 J/K/kg": null
+}
+},
+"hottest phase alone": {
+"watts": 0.3,
+"end_C": 40.4,
+"after_5_min_C": {
+"coil only, 255 J/K/kg": 40.3,
+"whole motor, 857 J/K/kg": 40.1
+},
+"seconds_to_110C": {
+"coil only, 255 J/K/kg": null,
+"whole motor, 857 J/K/kg": null
+}
+}
+}
+},
+"left_hip_pitch": {
+"phase_i2": [
+11.72,
+27.37,
+27.89
+],
+"amps_rms_peak_phase": 6.68,
+"drive_limit": [
+28.63,
+25.62
+],
+"motor": {
+"phases share heat": {
+"watts": 1.6,
+"end_C": 42.2,
+"after_5_min_C": {
+"coil only, 255 J/K/kg": 41.5,
+"whole motor, 857 J/K/kg": 40.6
+},
+"seconds_to_110C": {
+"coil only, 255 J/K/kg": null,
+"whole motor, 857 J/K/kg": null
+}
+},
+"hottest phase alone": {
+"watts": 2.0,
+"end_C": 42.7,
+"after_5_min_C": {
+"coil only, 255 J/K/kg": 41.8,
+"whole motor, 857 J/K/kg": 40.8
+},
+"seconds_to_110C": {
+"coil only, 255 J/K/kg": null,
+"whole motor, 857 J/K/kg": null
+}
+}
+}
+},
+"left_knee": {
+"phase_i2": [
+13.81,
+6.48,
+7.69
+],
+"amps_rms_peak_phase": 4.32,
+"drive_limit": [
+28.63,
+25.62
+],
+"motor": {
+"phases share heat": {
+"watts": 0.7,
+"end_C": 40.9,
+"after_5_min_C": {
+"coil only, 255 J/K/kg": 40.6,
+"whole motor, 857 J/K/kg": 40.3
+},
+"seconds_to_110C": {
+"coil only, 255 J/K/kg": null,
+"whole motor, 857 J/K/kg": null
+}
+},
+"hottest phase alone": {
+"watts": 1.0,
+"end_C": 41.3,
+"after_5_min_C": {
+"coil only, 255 J/K/kg": 40.9,
+"whole motor, 857 J/K/kg": 40.4
+},
+"seconds_to_110C": {
+"coil only, 255 J/K/kg": null,
+"whole motor, 857 J/K/kg": null
+}
+}
+}
+},
+"left_ankle_pitch": {
+"phase_i2": [
+45.73,
+32.89,
+20.23
+],
+"amps_rms_peak_phase": 8.12,
+"drive_limit": [
+28.63,
+25.62
+],
+"motor": {
+"phases share heat": {
+"watts": 2.4,
+"end_C": 43.2,
+"after_5_min_C": {
+"coil only, 255 J/K/kg": 42.1,
+"whole motor, 857 J/K/kg": 40.9
+},
+"seconds_to_110C": {
+"coil only, 255 J/K/kg": null,
+"whole motor, 857 J/K/kg": null
+}
+},
+"hottest phase alone": {
+"watts": 3.3,
+"end_C": 44.5,
+"after_5_min_C": {
+"coil only, 255 J/K/kg": 43.0,
+"whole motor, 857 J/K/kg": 41.2
+},
+"seconds_to_110C": {
+"coil only, 255 J/K/kg": null,
+"whole motor, 857 J/K/kg": null
+}
+}
+}
+},
+"left_sh_pitch": {
+"phase_i2": [
+25.48,
+17.21,
+38.91
+],
+"amps_rms_peak_phase": 7.38,
+"drive_limit": [
+28.63,
+25.62
+],
+"motor": {
+"phases share heat": {
+"watts": 2.0,
+"end_C": 42.7,
+"after_5_min_C": {
+"coil only, 255 J/K/kg": 41.8,
+"whole motor, 857 J/K/kg": 40.7
+},
+"seconds_to_110C": {
+"coil only, 255 J/K/kg": null,
+"whole motor, 857 J/K/kg": null
+}
+},
+"hottest phase alone": {
+"watts": 2.8,
+"end_C": 43.8,
+"after_5_min_C": {
+"coil only, 255 J/K/kg": 42.5,
+"whole motor, 857 J/K/kg": 41.1
+},
+"seconds_to_110C": {
+"coil only, 255 J/K/kg": null,
+"whole motor, 857 J/K/kg": null
+}
+}
+}
+},
+"left_sh_roll": {
+"phase_i2": [
+2.61,
+0.0,
+2.47
+],
+"amps_rms_peak_phase": 1.84,
+"drive_limit": [
+13.82,
+13.82
+],
+"motor": {
+"phases share heat": {
+"watts": 0.5,
+"end_C": 41.3,
+"after_5_min_C": {
+"coil only, 255 J/K/kg": 41.1,
+"whole motor, 857 J/K/kg": 40.6
+},
+"seconds_to_110C": {
+"coil only, 255 J/K/kg": null,
+"whole motor, 857 J/K/kg": null
+}
+},
+"hottest phase alone": {
+"watts": 0.7,
+"end_C": 42.1,
+"after_5_min_C": {
+"coil only, 255 J/K/kg": 41.8,
+"whole motor, 857 J/K/kg": 40.9
+},
+"seconds_to_110C": {
+"coil only, 255 J/K/kg": null,
+"whole motor, 857 J/K/kg": null
+}
+}
+}
+},
+"left_elbow": {
+"phase_i2": [
+17.21,
+29.81,
+21.46
+],
+"amps_rms_peak_phase": 6.76,
+"drive_limit": [
+13.82,
+13.82
+],
+"motor": {
+"phases share heat": {
+"watts": 6.2,
+"end_C": 59.4,
+"after_5_min_C": {
+"coil only, 255 J/K/kg": 56.0,
+"whole motor, 857 J/K/kg": 47.8
+},
+"seconds_to_110C": {
+"coil only, 255 J/K/kg": null,
+"whole motor, 857 J/K/kg": null
+}
+},
+"hottest phase alone": {
+"watts": 8.1,
+"end_C": 65.9,
+"after_5_min_C": {
+"coil only, 255 J/K/kg": 61.2,
+"whole motor, 857 J/K/kg": 50.3
+},
+"seconds_to_110C": {
+"coil only, 255 J/K/kg": null,
+"whole motor, 857 J/K/kg": null
+}
+}
+}
+},
+"left_wrist_pitch": {
+"phase_i2": [
+0.68,
+1.21,
+0.07
+],
+"amps_rms_peak_phase": 1.15,
+"drive_limit": [
+13.82,
+13.82
+],
+"motor": {
+"phases share heat": {
+"watts": 0.2,
+"end_C": 40.5,
+"after_5_min_C": {
+"coil only, 255 J/K/kg": 40.4,
+"whole motor, 857 J/K/kg": 40.2
+},
+"seconds_to_110C": {
+"coil only, 255 J/K/kg": null,
+"whole motor, 857 J/K/kg": null
+}
+},
+"hottest phase alone": {
+"watts": 0.3,
+"end_C": 41.0,
+"after_5_min_C": {
+"coil only, 255 J/K/kg": 40.8,
+"whole motor, 857 J/K/kg": 40.4
+},
+"seconds_to_110C": {
+"coil only, 255 J/K/kg": null,
+"whole motor, 857 J/K/kg": null
+}
+}
+}
+}
+},
+"planned_nm": {
+"left_hip_roll": 0.0,
+"left_hip_pitch": 7.65,
+"left_knee": 6.3,
+"left_ankle_pitch": 6.69,
+"left_sh_pitch": 7.43,
+"left_sh_roll": 1.67,
+"left_elbow": 5.53,
+"left_wrist_pitch": 0.95
+}
+}
+}
+}

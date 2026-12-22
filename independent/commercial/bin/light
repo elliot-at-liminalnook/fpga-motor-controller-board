@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Short single-thread job: 3 GB address space, 120 s, low priority.
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+ulimit -v $((3*1024*1024)); exec timeout "${RTIMEOUT:-120}" nice -n 12 "$@"

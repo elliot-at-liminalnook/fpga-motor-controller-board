@@ -1,0 +1,198 @@
+{
+ "ODriveHardware": {
+  "url": "https://github.com/odriverobotics/ODriveHardware",
+  "commit": "079f30ac58f193226fcc552e4d6ba24553027ee1",
+  "commit_ok": true,
+  "commit_date": "2018-11-15",
+  "covers": "ODrive v1-v3.5 board files",
+  "licence_file": "LICENSE",
+  "licence_sha256": "bad8834832a700b9e90d73d4dba3e6012657f1b0df50fb095cc29496de944b1a",
+  "licence_first": [
+   "The MIT License (MIT)",
+   "Copyright (c) 2016 Oskar Weigl (madcowswe)",
+   "Permission is hereby granted, free of charge, to any person obtaining a copy"
+  ]
+ },
+ "Tinymovr": {
+  "url": "https://github.com/tinymovr/Tinymovr",
+  "commit": "52519558b567ea1d2597784d4d3f249dac540668",
+  "commit_ok": true,
+  "commit_date": "2026-11-14",
+  "covers": "Tinymovr R3, R5, M5",
+  "licence_file": "hardware/LICENSE",
+  "licence_sha256": "3adb67e980882b201336a12056b1e54f766554d669da404d16284726000e36e2",
+  "licence_first": [
+   "Copyright 2022-2026 MotionLayer P.C.",
+   "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:",
+   "The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software."
+  ]
+ },
+ "Cheap-FOCer-2": {
+  "url": "https://github.com/shamansystems/Cheap-FOCer-2",
+  "commit": "c6852fba7ad925dff2006687ad09305694e4694d",
+  "commit_ok": true,
+  "commit_date": "2023-12-21",
+  "covers": "Cheap FOCer 2, VESC 6 based",
+  "licence_file": "README.md",
+  "licence_sha256": "8f458a8b9a07a133f4e71a2c7969b9f5bbbe101593a013dbe4b79e68d3599006",
+  "licence_first": [
+   "# Cheap FOCer 2 (v0.9)",
+   "Low-Cost(around $120 for 5 boards and components) Motor Controller based on the VESC 6",
+   "Front and Back:"
+  ]
+ },
+ "bldc-hardware": {
+  "url": "https://github.com/vedderb/bldc-hardware",
+  "commit": "f1c65014d0caab5d99d888fc3025377861ac6ae2",
+  "commit_ok": true,
+  "commit_date": "2016-03-13",
+  "covers": "VESC 4.12",
+  "licence_file": "README.md",
+  "licence_sha256": "0ea7d5666ea18369ee06c629cbf905e308ab239064218d5ad4a976bfee96e390",
+  "licence_first": [
+   "VESC \u2013 Open Source ESC",
+   "=============",
+   "This the Hardware for my open source custom ESC."
+  ]
+ },
+ "VESC6_OPEN_HARDWARE": {
+  "url": "https://github.com/craigg96/VESC6_OPEN_HARDWARE",
+  "commit": "1a11171913bd54e77269862e8c9f013df70e8481",
+  "commit_ok": true,
+  "commit_date": "2026-09-14",
+  "covers": "Community board from the VESC 6 schematics",
+  "licence_file": "LICENSE",
+  "licence_sha256": "993b82058a55a787320a74f0094c1235e7e26548052b135e9e363c8973554bce",
+  "licence_first": [
+   "MIT License",
+   "Copyright (c) 2025 craigg96",
+   "Permission is hereby granted, free of charge, to any person obtaining a copy"
+  ]
+ },
+ "3phase_integrated": {
+  "url": "https://github.com/bgkatz/3phase_integrated",
+  "commit": "c15b16dc92d122c04732fde64bb4a1e36651e8fb",
+  "commit_ok": true,
+  "commit_date": "2021-10-28",
+  "covers": "Mini Cheetah driver (Ben Katz)",
+  "licence_file": "LICENSE",
+  "licence_sha256": "f1a6b2c5a2646cb9ebf9190565d62b05e096a878557a40da436b602df0ea1ec7",
+  "licence_first": [
+   "MIT License",
+   "Copyright (c) 2020 Ben Katz",
+   "Permission is hereby granted, free of charge, to any person obtaining a copy"
+  ]
+ },
+ "open_robot_actuator_hardware": {
+  "url": "https://github.com/open-dynamic-robot-initiative/open_robot_actuator_hardware",
+  "commit": "66af1522b4fba0ec4a1d7790e66f5e4652208d30",
+  "commit_ok": true,
+  "commit_date": "2022-09-06",
+  "covers": "ODRI micro driver v2",
+  "licence_file": "LICENSE",
+  "licence_sha256": "79585c69269a2c116e52a804e705bffa4d7c7f557dbc446d1ff226a8d444b2a7",
+  "licence_first": [
+   "BSD 3-Clause License",
+   "Copyright (c) 2019, New York University and Max Planck Gesellschaft.",
+   "All rights reserved."
+  ]
+ },
+ "open-motor-driver-initiative": {
+  "url": "https://github.com/open-dynamic-robot-initiative/open-motor-driver-initiative",
+  "commit": "7c935402ec492b8c63faf8e48f80b26c8638fe5e",
+  "commit_ok": true,
+  "commit_date": "2025-03-25",
+  "covers": "uOmodri, successor of the ODRI micro driver",
+  "licence_file": "LICENSE",
+  "licence_sha256": "bb63cf8c443019d1c4cc7f6e5f8339baece87edbe74ceeff738c7b470ea38059",
+  "licence_first": [
+   "BSD 3-Clause License",
+   "Copyright (c) 2020, loco-3d",
+   "All rights reserved."
+  ]
+ },
+ "SimpleFOCMini": {
+  "url": "https://github.com/simplefoc/SimpleFOCMini",
+  "commit": "36469954fa6c82073743aabc020a3f2bc2e57a44",
+  "commit_ok": true,
+  "commit_date": "2026-09-23",
+  "covers": "SimpleFOCMini v2",
+  "licence_file": "LICENSE",
+  "licence_sha256": "bf3008c871051b4fa20973c1628c191578541ee69c7478fbb800e30e74c89112",
+  "licence_first": [
+   "MIT License",
+   "Copyright (c) 2022 SimpleFOCproject",
+   "Permission is hereby granted, free of charge, to any person obtaining a copy"
+  ]
+ },
+ "SimpleFOC-DriveShield": {
+  "url": "https://github.com/simplefoc/SimpleFOC-DriveShield",
+  "commit": "35659c49a760abe026e26f8aefa257e6ef762c91",
+  "commit_ok": true,
+  "commit_date": "2026-11-17",
+  "covers": "SimpleFOC Drive Shield",
+  "licence_file": "LICENSE",
+  "licence_sha256": "d85aae7505a6fcbcb23acc33987f23e2c90bdebb610bac3fee7749bb9fc3a8fd",
+  "licence_first": [
+   "MIT License",
+   "Copyright (c) 2024 SimpleFOCproject",
+   "Permission is hereby granted, free of charge, to any person obtaining a copy"
+  ]
+ },
+ "RoboMotor": {
+  "url": "https://github.com/baoqi-zhong/RoboMotor",
+  "commit": "46ce39f9309144cc8188189de3c590481ae94a43",
+  "commit_ok": true,
+  "commit_date": "2026-03-27",
+  "covers": "RoboMotor GIM6010 V2 and M3508",
+  "licence_file": "LICENSE",
+  "licence_sha256": "a9323d754c666e406c7df9e01dbb9b254894d2bca649cad0bd40e8053c811f3c",
+  "licence_first": [
+   "MIT License",
+   "Copyright (c) 2026 baoqi-zhong",
+   "Permission is hereby granted, free of charge, to any person obtaining a copy"
+  ]
+ },
+ "Dagor-Brushless-Controller": {
+  "url": "https://github.com/byDagor/Dagor-Brushless-Controller",
+  "commit": "7ed3c2f8b59181543c62872d1792d43e3d374eac",
+  "commit_ok": true,
+  "commit_date": "2024-06-19",
+  "covers": "Dagor Alpha",
+  "licence_file": "LICENSE",
+  "licence_sha256": "1e73271264f7650583f56c22dabd6738680f966a4fddcd2cca8e1077ca51b436",
+  "licence_first": [
+   "MIT License",
+   "Copyright (c) 2020 David Gonzalez",
+   "Permission is hereby granted, free of charge, to any person obtaining a copy"
+  ]
+ },
+ "MESC_FOC_ESC": {
+  "url": "https://github.com/davidmolony/MESC_FOC_ESC",
+  "commit": "0894c6b28ff915d71f7fb4fb8f169e0d44fd1a05",
+  "commit_ok": true,
+  "commit_date": "2021-03-28",
+  "covers": "MESC R2.2",
+  "licence_file": "Licence.md",
+  "licence_sha256": "12d4e12c62ec8309c689a4eb3a9b806b65646d8b0c1ec95eb3998953dded935e",
+  "licence_first": [
+   "# MESC_FOC_ESC Licence",
+   "This hardware is licenced under the 3 clause BSD, with one extra stipulation, and addition of the term HARDWARE DESIGN:",
+   "Copyright 2020 David Molony"
+  ]
+ },
+ "Spectral-Micro-BLDC-controller": {
+  "url": "https://github.com/PCrnjak/Spectral-Micro-BLDC-controller",
+  "commit": "810e9e6bf97e3f96c22db74dbec8e8b6d1d9cec3",
+  "commit_ok": true,
+  "commit_date": "2026-12-08",
+  "covers": "Spectral Micro",
+  "licence_file": "LICENSE",
+  "licence_sha256": "605e9047a563c5c8396ffb18232aa4304ec56586aee537c45064c6fb425e44ad",
+  "licence_first": [
+   "GNU GENERAL PUBLIC LICENSE",
+   "Version 3, 29 June 2007",
+   "Copyright (C) 2007 Free Software Foundation, Inc. <https://fsf.org/>"
+  ]
+ }
+}

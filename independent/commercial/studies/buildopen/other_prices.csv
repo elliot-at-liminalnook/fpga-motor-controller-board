@@ -1,0 +1,20 @@
+part,usd5,usd50,usd500,label,source
+MA600GQE-0000,9.16,4.51,4.18,listed,DigiKey through search index 2026-12-21 (-0000-Z at 1; -0000-P at 100 and 500; listed as not for new designs)
+TMS320F28388D,34.63,34.63,34.63,listed,DigiKey F28388DZWTS through search index 2026-12-21 (one-unit price used at every quantity)
+XT30PW-M,1.0,0.6,0.4,estimate,no price read
+XT30XT30PW_MALE,1.0,0.6,0.4,estimate,no price read
+LDFM33PUR,2.0,1.2,0.9,estimate,no price read
+MPM3804GG,4.0,3.0,2.5,estimate,no price read
+CL05A105MP5NNNC,0.02,0.01,0.005,estimate,same class as C52923 in the catalogue
+WS2812B,0.2,0.12,0.08,estimate,no price read
+1868076,2.5,2.0,1.5,estimate,no price read
+CGA2B3X7R1H473M050BD,0.05,0.03,0.02,estimate,generic 47 nF
+GRM033C71A104KE14D,0.02,0.01,0.005,estimate,generic 100 nF 0201
+GRM033C81A105ME05D,0.05,0.03,0.02,estimate,generic 1 uF 0201
+C17702750,0.02,0.01,0.005,estimate,generic 100 nF 0603
+Conn_01x03,0.3,0.2,0.1,estimate,plain header
+Conn_01x02,0.3,0.2,0.1,estimate,plain header
+Header 5,0.3,0.2,0.1,estimate,plain header
+Header 18,0.8,0.5,0.3,estimate,plain header
+Header 12,0.6,0.4,0.2,estimate,plain header
+M3 Spade Terminal,0.5,0.35,0.25,estimate,no price read

@@ -1,0 +1,27 @@
+{
+"label": "our simulation, reduced arm model",
+"arrangements": {
+"b": {
+"machines": 95,
+"hours": 190,
+"removals": 0,
+"machines_with_a_removal": 0,
+"pauses": 1,
+"machines_with_a_pause": 1,
+"share_limit_removal_95": 0.03104201186795486,
+"pauses_per_500_h": 2.6315789473684212,
+"shape_of_pauses": 1096.6263018211014
+},
+"f": {
+"machines": 95,
+"hours": 190,
+"removals": 0,
+"machines_with_a_removal": 0,
+"pauses": 3,
+"machines_with_a_pause": 3,
+"share_limit_removal_95": 0.03104201186795486,
+"pauses_per_500_h": 7.894736842105263,
+"shape_of_pauses": 1096.6263161590246
+}
+}
+}

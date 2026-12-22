@@ -1,0 +1,230 @@
+{
+"label": "our simulation",
+"command": "independent/commercial/bin/light python3 -B -m independent.commercial.studies.robotpack.runs supply",
+"results": {
+"one limb a branch, dead clamps [], 0 mF more": {
+"volts_top": [
+41.19,
+41.19,
+41.08,
+41.08
+],
+"clamp_j": [
+66.7,
+66.7,
+36.2,
+36.2
+]
+},
+"one limb a branch, dead clamps [], 1 mF more": {
+"volts_top": [
+41.08,
+41.08,
+40.89,
+40.89
+],
+"clamp_j": [
+66.5,
+66.5,
+36.2,
+36.2
+]
+},
+"one limb a branch, dead clamps [0], 0 mF more": {
+"volts_top": [
+42.15,
+42.12,
+41.19,
+41.19
+],
+"clamp_j": [
+0.0,
+69.4,
+66.9,
+66.9
+]
+},
+"one limb a branch, dead clamps [0], 1 mF more": {
+"volts_top": [
+42.15,
+41.66,
+40.93,
+40.93
+],
+"clamp_j": [
+0.0,
+69.2,
+66.7,
+66.7
+]
+},
+"one limb a branch, dead clamps [0, 1], 0 mF more": {
+"volts_top": [
+51.48,
+51.48,
+50.27,
+50.27
+],
+"clamp_j": [
+0.0,
+0.0,
+100.4,
+100.4
+]
+},
+"one limb a branch, dead clamps [0, 1], 1 mF more": {
+"volts_top": [
+51.48,
+51.48,
+50.27,
+50.27
+],
+"clamp_j": [
+0.0,
+0.0,
+99.2,
+99.2
+]
+},
+"one limb a branch, dead clamps [0, 1, 2, 3], 0 mF more": {
+"volts_top": [
+52.57,
+52.57,
+52.32,
+52.32
+],
+"clamp_j": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+"one limb a branch, dead clamps [0, 1, 2, 3], 1 mF more": {
+"volts_top": [
+52.57,
+52.57,
+52.3,
+52.3
+],
+"clamp_j": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+"mixed branches, dead clamps [], 0 mF more": {
+"volts_top": [
+41.11,
+41.11,
+41.11,
+41.11
+],
+"clamp_j": [
+51.7,
+51.7,
+51.7,
+51.7
+]
+},
+"mixed branches, dead clamps [], 1 mF more": {
+"volts_top": [
+40.92,
+40.92,
+40.92,
+40.92
+],
+"clamp_j": [
+51.6,
+51.6,
+51.6,
+51.6
+]
+},
+"mixed branches, dead clamps [0], 0 mF more": {
+"volts_top": [
+42.46,
+41.48,
+41.48,
+41.48
+],
+"clamp_j": [
+0.0,
+68.7,
+68.7,
+68.7
+]
+},
+"mixed branches, dead clamps [0], 1 mF more": {
+"volts_top": [
+41.97,
+41.48,
+41.48,
+41.48
+],
+"clamp_j": [
+0.0,
+68.5,
+68.5,
+68.5
+]
+},
+"mixed branches, dead clamps [0, 1], 0 mF more": {
+"volts_top": [
+51.33,
+51.33,
+50.72,
+50.72
+],
+"clamp_j": [
+0.0,
+0.0,
+102.2,
+102.2
+]
+},
+"mixed branches, dead clamps [0, 1], 1 mF more": {
+"volts_top": [
+51.33,
+51.33,
+50.72,
+50.72
+],
+"clamp_j": [
+0.0,
+0.0,
+101.0,
+101.0
+]
+},
+"mixed branches, dead clamps [0, 1, 2, 3], 0 mF more": {
+"volts_top": [
+52.42,
+52.42,
+52.42,
+52.42
+],
+"clamp_j": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+"mixed branches, dead clamps [0, 1, 2, 3], 1 mF more": {
+"volts_top": [
+52.42,
+52.42,
+52.42,
+52.42
+],
+"clamp_j": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+}
+}
+}

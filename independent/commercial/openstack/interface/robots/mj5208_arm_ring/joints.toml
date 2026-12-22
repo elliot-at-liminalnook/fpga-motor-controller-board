@@ -1,0 +1,36 @@
+# As mj5208_arm, but with four times the damping, and no gear friction or play. This one shakes (SPEC section 1).
+# The drive's own small motor behind a 9:1 gear. Everything is rad, N.m, s, except [conf], which keeps the maker's names and units.
+schema = 1
+
+[joint.knee]
+bus = 0
+id = 1
+drive = "moteus_n1"
+motor = "mj5208"          # bench/motors.json
+gear = "planetary"        # bench/joints.json: friction, play and stiffness come from there
+sign = 1
+q0_rad = 0.0              # the angle you put the arm at before starting
+
+[joint.knee.limits]
+torque_nm = 4.0
+velocity_rad_s = 6.0
+lo_rad = -1.4
+hi_rad = 1.4
+timeout_s = 0.1
+
+[joint.knee.conf]
+"servo.pid_position.kp" = 40.0
+"servo.pid_position.kd" = 0.6
+"servo.pid_position.ki" = 0.0
+"servo.pid_dq_hz" = 100.0
+"motor_position.sources.0.pll_filter_hz" = 400.0
+
+[joint.knee.set]
+fric_fixed_nm = 0.0
+fric_load = 0.0
+backlash_rad = 0.0
+
+[joint.knee.basis]
+fric_fixed_nm = "design: left out so that the shaking is easy to see and to calculate"
+fric_load = "design: as above"
+backlash_rad = "design: as above"

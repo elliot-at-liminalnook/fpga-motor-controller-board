@@ -1,0 +1,270 @@
+{
+ "label": "our simulation, maker control code executed",
+ "output_drag_vs_steady_push": {
+  "torque_nm": 1.5,
+  "before_reversal": {
+   "ms": 142.1,
+   "difference": {
+    "id": 0.00959,
+    "iq": 0.02925,
+    "pos": 0.00011,
+    "vel": 0.06129,
+    "vbus": 1e-05,
+    "da": 0.00021,
+    "db": 0.00021,
+    "dc": 0.00021
+   },
+   "noise_alone": {
+    "id": 0.05834,
+    "iq": 0.06315,
+    "pos": 0.00011,
+    "vel": 0.05573,
+    "vbus": 1e-05,
+    "da": 0.00048,
+    "db": 0.0005,
+    "dc": 0.00049
+   },
+   "signal": {
+    "id": 0.084,
+    "iq": 3.1685,
+    "pos": 1.5932,
+    "vel": 8.7143,
+    "vbus": 0.0008,
+    "da": 0.0304,
+    "db": 0.0301,
+    "dc": 0.0303
+   },
+   "difference_over_noise": 1.1
+  },
+  "after_reversal": {
+   "ms": 130.0,
+   "difference": {
+    "id": 0.11794,
+    "iq": 13.03224,
+    "pos": 0.23257,
+    "vel": 5.98626,
+    "vbus": 0.00924,
+    "da": 0.04922,
+    "db": 0.0489,
+    "dc": 0.04826
+   },
+   "noise_alone": {
+    "id": 0.05873,
+    "iq": 0.0635,
+    "pos": 0.00054,
+    "vel": 0.05521,
+    "vbus": 1e-05,
+    "da": 0.00052,
+    "db": 0.00053,
+    "dc": 0.00053
+   },
+   "signal": {
+    "id": 0.1093,
+    "iq": 5.1129,
+    "pos": 1.6654,
+    "vel": 18.7494,
+    "vbus": 0.0043,
+    "da": 0.0429,
+    "db": 0.0421,
+    "dc": 0.0425
+   },
+   "difference_over_noise": 434.41
+  }
+ },
+ "drag_at_output_vs_at_motor": {
+  "best_size_ratio": 1.1,
+  "whole": {
+   "ms": 302.1,
+   "difference": {
+    "id": 0.03165,
+    "iq": 0.97599,
+    "pos": 0.01373,
+    "vel": 1.46419,
+    "vbus": 0.0003,
+    "da": 0.00343,
+    "db": 0.00387,
+    "dc": 0.00344
+   },
+   "noise_alone": {
+    "id": 0.05849,
+    "iq": 0.06344,
+    "pos": 0.00037,
+    "vel": 0.05487,
+    "vbus": 1e-05,
+    "da": 0.00049,
+    "db": 0.00051,
+    "dc": 0.00052
+   },
+   "signal": {
+    "id": 0.0929,
+    "iq": 9.8659,
+    "pos": 1.6951,
+    "vel": 37.8722,
+    "vbus": 0.0042,
+    "da": 0.0352,
+    "db": 0.0346,
+    "dc": 0.035
+   },
+   "difference_over_noise": 37.05
+  }
+ },
+ "all_currents_read_10pct_high_vs_everything_scaled": {
+  "whole": {
+   "ms": 827.2,
+   "difference": {
+    "id": 0.01074,
+    "iq": 0.04126,
+    "pos": 9e-05,
+    "vel": 0.0538,
+    "vbus": 0.00013,
+    "da": 0.00029,
+    "db": 0.00029,
+    "dc": 0.00029
+   },
+   "noise_alone": {
+    "id": 0.05804,
+    "iq": 0.06796,
+    "pos": 0.00024,
+    "vel": 0.07235,
+    "vbus": 0.0,
+    "da": 0.00051,
+    "db": 0.00049,
+    "dc": 0.00049
+   },
+   "signal": {
+    "id": 0.0557,
+    "iq": 4.3285,
+    "pos": 1.8982,
+    "vel": 27.3215,
+    "vbus": 0.0006,
+    "da": 0.0194,
+    "db": 0.0193,
+    "dc": 0.0195
+   },
+   "difference_over_noise": 0.74
+  },
+  "control_without_the_disguise": {
+   "ms": 827.2,
+   "difference": {
+    "id": 0.01921,
+    "iq": 0.48456,
+    "pos": 0.00779,
+    "vel": 0.40487,
+    "vbus": 3e-05,
+    "da": 0.00177,
+    "db": 0.00175,
+    "dc": 0.00178
+   },
+   "noise_alone": {
+    "id": 0.05804,
+    "iq": 0.06796,
+    "pos": 0.00024,
+    "vel": 0.07235,
+    "vbus": 0.0,
+    "da": 0.00051,
+    "db": 0.00049,
+    "dc": 0.00049
+   },
+   "signal": {
+    "id": 0.0557,
+    "iq": 4.3285,
+    "pos": 1.8982,
+    "vel": 27.3215,
+    "vbus": 0.0006,
+    "da": 0.0194,
+    "db": 0.0193,
+    "dc": 0.0195
+   },
+   "difference_over_noise": 31.87
+  }
+ },
+ "all_currents_read_10pct_high_vs_payload_and_winding_only": {
+  "plus_10pct": {
+   "ms": 827.2,
+   "difference": {
+    "id": 0.01372,
+    "iq": 0.29577,
+    "pos": 0.00439,
+    "vel": 0.33399,
+    "vbus": 0.00017,
+    "da": 0.001,
+    "db": 0.00098,
+    "dc": 0.00101
+   },
+   "noise_alone": {
+    "id": 0.05804,
+    "iq": 0.06796,
+    "pos": 0.00024,
+    "vel": 0.07235,
+    "vbus": 0.0,
+    "da": 0.00051,
+    "db": 0.00049,
+    "dc": 0.00049
+   },
+   "signal": {
+    "id": 0.0557,
+    "iq": 4.3285,
+    "pos": 1.8982,
+    "vel": 27.3215,
+    "vbus": 0.0006,
+    "da": 0.0194,
+    "db": 0.0193,
+    "dc": 0.0195
+   },
+   "difference_over_noise": 17.98
+  },
+  "closest_of_18": {
+   "difference_over_noise": 17.98,
+   "inertia": 1.1,
+   "load_torque": 1.1
+  }
+ },
+ "one_scale_error_across_joints": {
+  "train_joints": 40,
+  "test_joints": 40,
+  "view": "1 kHz, 700 ms, ten values",
+  "chance": 0.5,
+  "against_nothing_wrong": {
+   "right": 0.75,
+   "ci95": [
+    0.675,
+    0.825
+   ]
+  },
+  "against_nothing_wrong_with_an_earlier_healthy_recording": {
+   "right": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "against_a_new_payload": {
+   "right": 0.775,
+   "ci95": [
+    0.7,
+    0.85
+   ]
+  },
+  "against_a_new_payload_with_an_earlier_healthy_recording": {
+   "right": 0.95,
+   "ci95": [
+    0.9,
+    0.988
+   ]
+  },
+  "against_a_new_payload_and_drifted_friction": {
+   "right": 0.725,
+   "ci95": [
+    0.65,
+    0.8
+   ]
+  },
+  "against_a_new_payload_and_drifted_friction_with_an_earlier_healthy_recording": {
+   "right": 0.975,
+   "ci95": [
+    0.938,
+    1.0
+   ]
+  }
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "label": "estimate",
+ "logic": {
+  "blocks": 11,
+  "first_board": [
+   233.0,
+   445.0,
+   1004.0
+  ],
+  "with_expected_replacement": [
+   264,
+   545,
+   1365
+  ],
+  "average_with_replacement": 695
+ },
+ "branch": {
+  "blocks": 4,
+  "first_board": [
+   84.0,
+   162.0,
+   383.0
+  ],
+  "with_expected_replacement": [
+   95,
+   202,
+   521
+  ],
+  "average_with_replacement": 262
+ },
+ "both": {
+  "first_board": [
+   317.0,
+   607.0,
+   1387.0
+  ],
+  "with_expected_replacement": [
+   359,
+   747,
+   1886
+  ],
+  "average_with_replacement": 957
+ }
+}

@@ -1,0 +1,203 @@
+{
+ "label": "our simulation: made-up recordings, five runs of 20 s at each gain, job mix. Not a measurement",
+ "command": "studies/firstjoint/fooled.sh",
+ "stream": 2026,
+ "sessions": 264,
+ "wrong": 2,
+ "cases": {
+  "steady tone, 0.3 to 4 Hz": {
+   "group": "review",
+   "quiet": {
+    "right": 1,
+    "unclear though the board is clear": 11,
+    "WRONG": 0
+   },
+   "noisy": {
+    "right": 10,
+    "unclear though the board is clear": 2,
+    "WRONG": 0
+   }
+  },
+  "tone that wanders in pitch": {
+   "group": "review",
+   "quiet": {
+    "right": 4,
+    "unclear though the board is clear": 8,
+    "WRONG": 0
+   },
+   "noisy": {
+    "right": 11,
+    "unclear though the board is clear": 1,
+    "WRONG": 0
+   }
+  },
+  "tone of varying strength": {
+   "group": "review",
+   "quiet": {
+    "right": 4,
+    "unclear though the board is clear": 8,
+    "WRONG": 0
+   },
+   "noisy": {
+    "right": 10,
+    "unclear though the board is clear": 2,
+    "WRONG": 0
+   }
+  },
+  "contact that chatters all the time": {
+   "group": "review",
+   "quiet": {
+    "right": 2,
+    "unclear though the board is clear": 10,
+    "WRONG": 0
+   },
+   "noisy": {
+    "right": 7,
+    "unclear though the board is clear": 5,
+    "WRONG": 0
+   }
+  },
+  "steady tone, 0.31 to 14 kHz": {
+   "group": "review",
+   "quiet": {
+    "right": 3,
+    "unclear though the board is clear": 9,
+    "WRONG": 0
+   },
+   "noisy": {
+    "right": 4,
+    "unclear though the board is clear": 8,
+    "WRONG": 0
+   }
+  },
+  "fan that switches between two speeds": {
+   "group": "fresh",
+   "quiet": {
+    "right": 5,
+    "unclear though the board is clear": 7,
+    "WRONG": 0
+   },
+   "noisy": {
+    "right": 8,
+    "unclear though the board is clear": 4,
+    "WRONG": 0
+   }
+  },
+  "square ripple, 0.15 to 20 Hz": {
+   "group": "fresh",
+   "quiet": {
+    "right": 1,
+    "unclear though the board is clear": 11,
+    "WRONG": 0
+   },
+   "noisy": {
+    "right": 7,
+    "unclear though the board is clear": 5,
+    "WRONG": 0
+   }
+  },
+  "lopsided chatter on one phase": {
+   "group": "fresh",
+   "quiet": {
+    "right": 0,
+    "unclear though the board is clear": 11,
+    "WRONG": 1
+   },
+   "noisy": {
+    "right": 8,
+    "unclear though the board is clear": 4,
+    "WRONG": 0
+   }
+  },
+  "supply that switches in packets": {
+   "group": "fresh",
+   "quiet": {
+    "right": 2,
+    "unclear though the board is clear": 10,
+    "WRONG": 0
+   },
+   "noisy": {
+    "right": 9,
+    "unclear though the board is clear": 3,
+    "WRONG": 0
+   }
+  },
+  "rain of short spikes": {
+   "group": "fresh",
+   "quiet": {
+    "right": 1,
+    "unclear though the board is clear": 11,
+    "WRONG": 0
+   },
+   "noisy": {
+    "right": 0,
+    "unclear though the board is clear": 12,
+    "WRONG": 0
+   }
+  },
+  "rumble between 5 and 40 Hz": {
+   "group": "fresh",
+   "quiet": {
+    "right": 1,
+    "unclear though the board is clear": 10,
+    "WRONG": 1
+   },
+   "noisy": {
+    "right": 12,
+    "unclear though the board is clear": 0,
+    "WRONG": 0
+   }
+  }
+ },
+ "misses": [
+  {
+   "case": "rumble between 5 and 40 Hz",
+   "i": 2,
+   "board": "quiet",
+   "made": {
+    "slow": 3.0241896355164943,
+    "fast": 5.396260707691799
+   },
+   "truth": "FINE AS IS",
+   "said": "CHANGE RESISTORS",
+   "found": [
+    [
+     26.18079762600672,
+     25.182971376545996,
+     27.218160799415987
+    ],
+    [
+     26.212359396165564,
+     25.215768719721343,
+     27.248337845690003
+    ]
+   ],
+   "shape": -0.02634129486978054
+  },
+  {
+   "case": "lopsided chatter on one phase",
+   "i": 20,
+   "board": "quiet",
+   "made": {
+    "slow": 2.4348469593774453,
+    "fast": 10.207954974730786
+   },
+   "truth": "FINE AS IS",
+   "said": "CHANGE RESISTORS",
+   "found": [
+    [
+     8.960009956363317,
+     8.719484085048704,
+     9.207170703572807
+    ],
+    [
+     9.183260135715832,
+     8.947428143427201,
+     9.425308073826578
+    ]
+   ],
+   "shape": 0.33157843351364136
+  }
+ ],
+ "note": "the rule after its first repair and before its second. Kept as a record: today's rule answers the two misses with UNCLEAR (tests/test_firstjoint.py)"
+}

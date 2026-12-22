@@ -1,0 +1,126 @@
+Subject: [PATCH 2/2] A stop input which acts in the control step
+
+Setting ext_wire.stop_pin, numbered as health_pin. The robot holds the wire low to let the motor run. High or
+open for two control steps in a row turns all six transistors off and reports fault 66, until the host sends a
+stop and then a new command. A broken wire therefore stops the motor. A wire shorted to ground does not:
+open the wire at every power-up and see the health output stop.
+
+If the chosen pin cannot be used, the motor does not run at all.
+
+This depends on the program. It is not a replacement for the reset pin or a supply switch.
+
+For moteus dfd74db (Apache-2.0). This change is offered under the same licence.
+Written by an independent study, not by the maker. Never run on hardware.
+---
+--- a/fw/bldc_servo.cc
++++ b/fw/bldc_servo.cc
+@@ -811,6 +811,7 @@
+     SCB->ICSR |= SCB_ICSR_PENDSVCLR_Msk;
+ 
+     ISR_DoSense();
++    if (ext_wire_.ISR_MustStop()) { ISR_ExtStop(); }
+ #ifdef MOTEUS_PERFORMANCE_MEASURE
+     status_.dwt.sense = DWT->CYCCNT;
+ #endif
+@@ -884,6 +885,17 @@
+     }
+   }
+ 
++  // Rare, so left in flash: CCM is nearly full.
++  __attribute__((noinline))
++  void ISR_ExtStop() {
++    if (status_.mode != kStopped && status_.mode != kFault) {
++      status_.mode = kFault;
++      status_.fault = errc::kExtStopInput;
++    }
++    // Off now, without first bringing the current to zero.
++    status_.cooldown_count = 0;
++  }
++
+   void ISR_DoSenseCritical() __attribute__((always_inline)) MOTEUS_CCM_ATTRIBUTE {
+     // ADCs are triggered by hardware: Timer Update -> DMA -> LPTIM1
+     // -> LPTIM1_OUT -> ADCs.  This satisfies STM32G4 errata ES0430
+--- a/fw/error.h
++++ b/fw/error.h
+@@ -60,6 +60,9 @@
+   kExtMainStalled = 64,
+   kExtGateGuard = 65,
+ 
++  // fw/ext_wire.h
++  kExtStopInput = 66,
++
+   // The following are not hard faults, but instead codes that are
+   // presented while in a control mode if some factor is limiting the
+   // total output.
+--- a/fw/ext_wire.h
++++ b/fw/ext_wire.h
+@@ -30,16 +30,24 @@
+ /// which the drive has no fault and is making commanded torque.  A
+ /// receiver which misses edges closes the brakes.  A level could not do
+ /// this: a frozen program would leave it as it was.
++///
++/// Stop input: held low by the robot to let the motor run.  When it is high
++/// or open for two control steps in a row the transistors are turned off
++/// and stay off until the host sends a stop and then a new command.  The
++/// health output stops too, so opening this wire once at every power-up
++/// tests both wires and the code between them.
+ class ExtWire {
+  public:
+   struct Config {
+     // 0: not used.  10 + n: aux1.pins.n, 20 + n: aux2.pins.n.  That pin
+     // must have mode "nc", or it will not be used.
+     uint32_t health_pin = 0;
++    uint32_t stop_pin = 0;
+ 
+     template <typename Archive>
+     void Serialize(Archive* a) {
+       a->Visit(MJ_NVP(health_pin));
++      a->Visit(MJ_NVP(stop_pin));
+     }
+   };
+ 
+@@ -58,6 +66,31 @@
+         health_mask_ = 1u << STM_PIN(health);
+       }
+     }
++
++    const PinName stop = Find(config.stop_pin, aux1, aux2);
++    // An input which was asked for and cannot be had keeps the motor off.
++    const bool refuse = config.stop_pin != 0 && stop == NC;
++    if (stop != stop_ || refuse != refuse_) {
++      stop_mask_ = 0;
++      stop_ = stop;
++      if (stop != NC) {
++        gpio_t gpio;
++        gpio_init_in_ex(&gpio, stop, PullUp);
++        stop_port_ = Port(stop);
++        stop_mask_ = 1u << STM_PIN(stop);
++      }
++      refuse_ = refuse;
++    }
++  }
++
++  /// Before the control calculation: may the motor run?
++  __attribute__((always_inline))
++  bool ISR_MustStop() {
++    const uint32_t mask = stop_mask_;
++    const bool high = mask && (stop_port_->IDR & mask);
++    const bool stop = (high && was_high_) || refuse_;
++    was_high_ = high;
++    return stop;
+   }
+ 
+   /// At the very end of a control step.
+@@ -105,6 +138,12 @@
+   PinName health_ = NC;
+   GPIO_TypeDef* health_port_ = nullptr;
+   volatile uint32_t health_mask_ = 0;
++
++  PinName stop_ = NC;
++  GPIO_TypeDef* stop_port_ = nullptr;
++  volatile uint32_t stop_mask_ = 0;
++  volatile bool refuse_ = false;
++  bool was_high_ = false;
+ };
+ 
+ }

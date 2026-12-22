@@ -1,0 +1,587 @@
+{
+ "label": "estimate",
+ "years": 5,
+ "draws": 20000,
+ "robots_per_year_for_spares": 2,
+ "observed_lines": {
+  "dated_lines": 11,
+  "product_years": 56.0,
+  "maker_warnings": 1,
+  "legal_blocks": 1,
+  "sales_ended_in_dated_lines": 0,
+  "discontinued_series_without_dates": 4
+ },
+ "moteus_stock_pages": {
+  "copies": 33,
+  "in_stock": 33,
+  "copies_2026": 5,
+  "products_2026": [
+   "moteus-n1",
+   "moteus-r4.11"
+  ]
+ },
+ "options": {
+  "closed drive, small Western maker": {
+   "likely": {
+    "hours": 217.5,
+    "cash": 975.0,
+    "usd": 22725.0,
+    "weeks": 19.8,
+    "event_usd": 22725.0,
+    "loss5": 0.401,
+    "one_loss": 42000.0,
+    "one_loss_weeks": 16.0
+   },
+   "usd_p5_p50_p95": [
+    0,
+    14182,
+    126772
+   ],
+   "hours_p5_p50_p95": [
+    0,
+    129,
+    1073
+   ],
+   "weeks_p5_p50_p95": [
+    0,
+    37.9,
+    114.6
+   ],
+   "mean_weeks": 45.5,
+   "weeks_to_first_drive": 2,
+   "weeks_blocked_by_one_52_week_shortage": 52,
+   "first_drive_p5_p50_p95": [
+    2,
+    3,
+    7
+   ],
+   "chance_any_loss": 0.455,
+   "chance_cheaper_than_own_card_as_planned": 1.0
+  },
+  "closed actuator, Chinese maker": {
+   "likely": {
+    "hours": 623.7,
+    "cash": 6680.0,
+    "usd": 69050.0,
+    "weeks": 29.368,
+    "event_usd": 69050.0,
+    "loss5": 0.512,
+    "one_loss": 100000.0,
+    "one_loss_weeks": 26.0
+   },
+   "usd_p5_p50_p95": [
+    0,
+    123662,
+    397273
+   ],
+   "hours_p5_p50_p95": [
+    0,
+    1001,
+    3187
+   ],
+   "weeks_p5_p50_p95": [
+    0,
+    54.2,
+    142.2
+   ],
+   "mean_weeks": 61.3,
+   "weeks_to_first_drive": 2,
+   "weeks_blocked_by_one_52_week_shortage": 52,
+   "first_drive_p5_p50_p95": [
+    2,
+    3,
+    7
+   ],
+   "chance_any_loss": 0.59,
+   "chance_cheaper_than_own_card_as_planned": 0.994
+  },
+  "closed drive, large maker": {
+   "likely": {
+    "hours": 141.5,
+    "cash": 595.0,
+    "usd": 14745.0,
+    "weeks": 16.76,
+    "event_usd": 14745.0,
+    "loss5": 0.264,
+    "one_loss": 42000.0,
+    "one_loss_weeks": 16.0
+   },
+   "usd_p5_p50_p95": [
+    0,
+    7564,
+    99077
+   ],
+   "hours_p5_p50_p95": [
+    0,
+    68,
+    828
+   ],
+   "weeks_p5_p50_p95": [
+    0,
+    34.6,
+    110.0
+   ],
+   "mean_weeks": 42.2,
+   "weeks_to_first_drive": 2,
+   "weeks_blocked_by_one_52_week_shortage": 52,
+   "first_drive_p5_p50_p95": [
+    2,
+    3,
+    7
+   ],
+   "chance_any_loss": 0.33,
+   "chance_cheaper_than_own_card_as_planned": 1.0
+  },
+  "open drive, nothing prepared": {
+   "likely": {
+    "hours": 183.375,
+    "cash": 1755.0,
+    "usd": 20092.5,
+    "weeks": 19.41,
+    "event_usd": 20092.5,
+    "loss5": 0.401,
+    "one_loss": 36600.0,
+    "one_loss_weeks": 15.2
+   },
+   "usd_p5_p50_p95": [
+    0,
+    14112,
+    113413
+   ],
+   "hours_p5_p50_p95": [
+    0,
+    125,
+    909
+   ],
+   "weeks_p5_p50_p95": [
+    0,
+    37.8,
+    116.2
+   ],
+   "mean_weeks": 45.7,
+   "weeks_to_first_drive": 2,
+   "weeks_blocked_by_one_52_week_shortage": 52,
+   "first_drive_p5_p50_p95": [
+    2,
+    3,
+    7
+   ],
+   "chance_any_loss": 0.458,
+   "chance_cheaper_than_own_card_as_planned": 1.0
+  },
+  "open drive, 26 weeks of spares": {
+   "likely": {
+    "hours": 183.375,
+    "cash": 6795.0,
+    "usd": 25132.5,
+    "weeks": 0.0,
+    "event_usd": 20092.5,
+    "loss5": 0.401,
+    "one_loss": 36600.0,
+    "one_loss_weeks": 0.0
+   },
+   "usd_p5_p50_p95": [
+    4438,
+    19859,
+    117358
+   ],
+   "hours_p5_p50_p95": [
+    0,
+    122,
+    900
+   ],
+   "weeks_p5_p50_p95": [
+    0,
+    0,
+    32.0
+   ],
+   "mean_weeks": 5.3,
+   "weeks_to_first_drive": 2,
+   "weeks_blocked_by_one_52_week_shortage": 26,
+   "first_drive_p5_p50_p95": [
+    2,
+    3,
+    7
+   ],
+   "chance_any_loss": 0.454,
+   "chance_cheaper_than_own_card_as_planned": 1.0
+  },
+  "open drive, 52 weeks of spares": {
+   "likely": {
+    "hours": 183.375,
+    "cash": 11835.0,
+    "usd": 30172.5,
+    "weeks": 0.0,
+    "event_usd": 20092.5,
+    "loss5": 0.401,
+    "one_loss": 36600.0,
+    "one_loss_weeks": 0.0
+   },
+   "usd_p5_p50_p95": [
+    9263,
+    26284,
+    123634
+   ],
+   "hours_p5_p50_p95": [
+    0,
+    129,
+    916
+   ],
+   "weeks_p5_p50_p95": [
+    0,
+    0,
+    0
+   ],
+   "mean_weeks": 0.0,
+   "weeks_to_first_drive": 2,
+   "weeks_blocked_by_one_52_week_shortage": 0,
+   "first_drive_p5_p50_p95": [
+    2,
+    3,
+    7
+   ],
+   "chance_any_loss": 0.458,
+   "chance_cheaper_than_own_card_as_planned": 1.0
+  },
+  "open drive, interface and spares": {
+   "likely": {
+    "hours": 315.625,
+    "cash": 6015.0,
+    "usd": 37577.5,
+    "weeks": 0.0,
+    "event_usd": 10537.5,
+    "loss5": 0.401,
+    "one_loss": 17000.0,
+    "one_loss_weeks": 0.0
+   },
+   "usd_p5_p50_p95": [
+    29025,
+    51042,
+    95920
+   ],
+   "hours_p5_p50_p95": [
+    227,
+    399,
+    736
+   ],
+   "weeks_p5_p50_p95": [
+    0,
+    0,
+    31.8
+   ],
+   "mean_weeks": 5.1,
+   "weeks_to_first_drive": 2,
+   "weeks_blocked_by_one_52_week_shortage": 26,
+   "first_drive_p5_p50_p95": [
+    2,
+    3,
+    7
+   ],
+   "chance_any_loss": 0.458,
+   "chance_cheaper_than_own_card_as_planned": 1.0
+  },
+  "open drive, interface, spares, second drive": {
+   "likely": {
+    "hours": 567.125,
+    "cash": 5740.0,
+    "usd": 62452.5,
+    "weeks": 0.0,
+    "event_usd": 3712.5,
+    "loss5": 0.401,
+    "one_loss": 3000.0,
+    "one_loss_weeks": 0.0
+   },
+   "usd_p5_p50_p95": [
+    60088,
+    83848,
+    118090
+   ],
+   "hours_p5_p50_p95": [
+    539,
+    703,
+    897
+   ],
+   "weeks_p5_p50_p95": [
+    0,
+    0,
+    0
+   ],
+   "mean_weeks": 0.0,
+   "weeks_to_first_drive": 2,
+   "weeks_blocked_by_one_52_week_shortage": 0,
+   "first_drive_p5_p50_p95": [
+    2,
+    3,
+    7
+   ],
+   "chance_any_loss": 0.457,
+   "chance_cheaper_than_own_card_as_planned": 1.0
+  },
+  "own card as planned": {
+   "likely": {
+    "hours": 4211.899,
+    "cash": 57063.299,
+    "usd": 478253.195,
+    "weeks": 61.353,
+    "event_usd": 28253.195,
+    "loss5": 0.533,
+    "one_loss": 40000.0,
+    "one_loss_weeks": 20.0
+   },
+   "usd_p5_p50_p95": [
+    432466,
+    686738,
+    1040739
+   ],
+   "hours_p5_p50_p95": [
+    3487,
+    5494,
+    7911
+   ],
+   "weeks_p5_p50_p95": [
+    29.5,
+    97.3,
+    197.2
+   ],
+   "mean_weeks": 103.3,
+   "weeks_to_first_drive": 71,
+   "weeks_blocked_by_one_52_week_shortage": 52,
+   "first_drive_p5_p50_p95": [
+    48,
+    91,
+    156
+   ],
+   "chance_any_loss": 0.656,
+   "chance_cheaper_than_own_card_as_planned": 0.0
+  },
+  "own card, alternates and spares": {
+   "likely": {
+    "hours": 4042.38,
+    "cash": 55746.33,
+    "usd": 459984.309,
+    "weeks": 0.0,
+    "event_usd": 4944.309,
+    "loss5": 0.533,
+    "one_loss": 7000.0,
+    "one_loss_weeks": 0.0
+   },
+   "usd_p5_p50_p95": [
+    411076,
+    642705,
+    969874
+   ],
+   "hours_p5_p50_p95": [
+    3295,
+    5177,
+    7502
+   ],
+   "weeks_p5_p50_p95": [
+    0,
+    0,
+    0
+   ],
+   "mean_weeks": 0.0,
+   "weeks_to_first_drive": 71,
+   "weeks_blocked_by_one_52_week_shortage": 0,
+   "first_drive_p5_p50_p95": [
+    48,
+    91,
+    156
+   ],
+   "chance_any_loss": 0.652,
+   "chance_cheaper_than_own_card_as_planned": 0.6472
+  }
+ },
+ "break_even": {
+  "one_unprepared_move_usd": 42000.0,
+  "losses_in_five_years_to_match_own_card": 11.4,
+  "same_p5_p50_p95": [
+   6.9,
+   12.6,
+   24.9
+  ],
+  "same_with_cheapest_own_card_and_dearest_move": 1.8,
+  "cheapest_own_card_usd": 168152,
+  "open_drive": 13.1,
+  "open_drive_if_no_upkeep_followed": 22.8,
+  "closed_chinese_actuator": 4.8,
+  "hours_only": {
+   "own": 4212,
+   "one_move": 400.0,
+   "moves_to_match": 10.5
+  }
+ },
+ "supply_events_only_usd": {
+  "closed drive, small Western maker": 22725,
+  "closed actuator, Chinese maker": 69050,
+  "closed drive, large maker": 14745,
+  "open drive, nothing prepared": 20093,
+  "open drive, 26 weeks of spares": 20093,
+  "open drive, 52 weeks of spares": 20093,
+  "open drive, interface and spares": 10538,
+  "open drive, interface, spares, second drive": 3712,
+  "own card as planned": 28253,
+  "own card, alternates and spares": 4944
+ },
+ "own_card_design_upkeep_and_prototypes_usd": 450000,
+ "open_drive_event_usd_by_yearly_upkeep_after_loss": {
+  "0 h": 12488,
+  "50 h": 17363,
+  "150 h": 20093,
+  "300 h": 20678,
+  "800 h": 20678
+ },
+ "robots_in_five_years_for_own_card_to_pay": {
+  "lean_card_saving_per_robot": {
+   "likely": 369,
+   "p5_p50_p95": [
+    -660.8,
+    395.0,
+    1236.4
+   ],
+   "chance_moteus_is_cheaper": 0.269
+  },
+  "card_as_costed_saving_per_robot": -2537,
+  "card_as_costed": {
+   "neither side holds spares": null,
+   "both hold 26 weeks": null,
+   "only the buyer holds 26 weeks": null,
+   "only the buyer holds spares, with interface and second drive": null
+  },
+  "lean_card_likely_saving": {
+   "neither side holds spares": 1242,
+   "both hold 26 weeks": 1178,
+   "only the buyer holds 26 weeks": 525,
+   "only the buyer holds spares, with interface and second drive": 482
+  },
+  "lean_card_p95_saving": {
+   "neither side holds spares": 371,
+   "both hold 26 weeks": 352,
+   "only the buyer holds 26 weeks": 263,
+   "only the buyer holds spares, with interface and second drive": 242
+  },
+  "lean_card_p5_saving": {
+   "neither side holds spares": null,
+   "both hold 26 weeks": null,
+   "only the buyer holds 26 weeks": null,
+   "only the buyer holds spares, with interface and second drive": null
+  },
+  "architecture_share_never_repaid_by_5000_robots": 0.392
+ },
+ "weeks_blocked_if_buyer_has_the_own_cards_shortages": {
+  "open drive, nothing prepared": 54.6,
+  "open drive, 26 weeks of spares": 0.0,
+  "open drive, 52 weeks of spares": 0.0,
+  "own card as planned": 61.4,
+  "own card, alternates and spares": 0.0
+ },
+ "weeks_blocked_if_a_shared_chip_is_short": {
+  "12 weeks": {
+   "0 weeks of spares": 12,
+   "26 weeks of spares": 0,
+   "52 weeks of spares": 0
+  },
+  "26 weeks": {
+   "0 weeks of spares": 26,
+   "26 weeks of spares": 0,
+   "52 weeks of spares": 0
+  },
+  "52 weeks": {
+   "0 weeks of spares": 52,
+   "26 weeks of spares": 26,
+   "52 weeks of spares": 0
+  }
+ },
+ "hours_an_interface_may_cost_over_five_years": {
+  "closed_drive": 122,
+  "open_drive": 96
+ },
+ "spares_usd_two_robots_a_year": {
+  "26 weeks": {
+   "drives": 24,
+   "buy": 2880,
+   "with_five_years_holding": 5040
+  },
+  "52 weeks": {
+   "drives": 48,
+   "buy": 5760,
+   "with_five_years_holding": 10080
+  }
+ },
+ "own_minus_prepared_open_usd": {
+  "h_custom": [
+   265801,
+   765801
+  ],
+  "h_keep": [
+   315801,
+   665801
+  ],
+  "rate": [
+   324681,
+   634487
+  ],
+  "proto_custom": [
+   380801,
+   505801
+  ],
+  "part_eol": [
+   397349,
+   455731
+  ],
+  "h_respin": [
+   403087,
+   451117
+  ],
+  "h_second": [
+   423801,
+   399801
+  ],
+  "h_second_keep": [
+   423301,
+   400801
+  ]
+ },
+ "seller_loss_without_and_with_preparation": {
+  "closed drive, small Western maker": {
+   "usd": 42000,
+   "weeks": 16.0
+  },
+  "closed actuator, Chinese maker": {
+   "usd": 100000,
+   "weeks": 26.0
+  },
+  "closed drive, large maker": {
+   "usd": 42000,
+   "weeks": 16.0
+  },
+  "open drive, nothing prepared": {
+   "usd": 36600,
+   "weeks": 15.2
+  },
+  "open drive, 26 weeks of spares": {
+   "usd": 36600,
+   "weeks": 0.0
+  },
+  "open drive, 52 weeks of spares": {
+   "usd": 36600,
+   "weeks": 0.0
+  },
+  "open drive, interface and spares": {
+   "usd": 17000,
+   "weeks": 0.0
+  },
+  "open drive, interface, spares, second drive": {
+   "usd": 3000,
+   "weeks": 0.0
+  },
+  "own card as planned": {
+   "usd": 40000,
+   "weeks": 20.0
+  },
+  "own card, alternates and spares": {
+   "usd": 7000,
+   "weeks": 0.0
+  }
+ }
+}

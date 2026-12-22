@@ -1,0 +1,120 @@
+{
+ "command": "bin/heavy python3 -B -m independent.commercial.studies.stepping.study together",
+ "written": "2026-12-22 11:57 UTC",
+ "code": "0982e69a3965",
+ "pin": "no Revision E code run; its numbers read at e77d0b5",
+ "units": "review 1-24",
+ "result": {
+  "moteus": {
+   "robots": 24,
+   "good": 22,
+   "up": 22,
+   "failed": [
+    20,
+    23
+   ],
+   "tilt": 0.0848,
+   "ex": 0.0396,
+   "ey": 0.0284,
+   "foot": 483.0,
+   "impact": 0.661,
+   "back_w": 0.0,
+   "w_mean": 115.15,
+   "w_top": 271.05,
+   "nm": [
+    8.6,
+    53.0,
+    23.6,
+    68.6,
+    39.6,
+    11.8
+   ],
+   "nm_land": [
+    5.3,
+    10.7,
+    20.5,
+    7.8,
+    9.7,
+    3.1
+   ],
+   "amps": [
+    10.7,
+    48.0,
+    24.0,
+    60.4,
+    49.8,
+    14.8
+   ],
+   "rms": [
+    1.6,
+    24.0,
+    5.5,
+    29.6,
+    13.0,
+    4.8
+   ],
+   "one_w_worst": 11.2,
+   "back_w_worst": 0.0,
+   "leg_w_worst": 7.6,
+   "leg_j_worst": 0.24,
+   "back_j_worst": 0.0,
+   "trips": []
+  },
+  "reve": {
+   "robots": 24,
+   "good": 21,
+   "up": 21,
+   "failed": [
+    12,
+    20,
+    23
+   ],
+   "tilt": 0.0851,
+   "ex": 0.0424,
+   "ey": 0.029,
+   "foot": 488.0,
+   "impact": 0.671,
+   "back_w": 0.0,
+   "w_mean": 110.6,
+   "w_top": 266.6,
+   "nm": [
+    8.8,
+    53.7,
+    24.0,
+    69.4,
+    40.7,
+    11.3
+   ],
+   "nm_land": [
+    4.9,
+    10.3,
+    20.0,
+    15.2,
+    10.2,
+    3.4
+   ],
+   "amps": [
+    10.5,
+    48.7,
+    24.1,
+    60.3,
+    49.4,
+    15.2
+   ],
+   "rms": [
+    1.6,
+    23.9,
+    5.4,
+    29.2,
+    12.7,
+    4.8
+   ],
+   "one_w_worst": 11.0,
+   "back_w_worst": 0.0,
+   "leg_w_worst": 7.4,
+   "leg_j_worst": 0.3,
+   "back_j_worst": 0.0,
+   "trips": []
+  }
+ }
+}

@@ -1,0 +1,165 @@
+{
+ "command": "python3 -B studies/currentcheck/build.py",
+ "alone": {
+  "sha256": "14c273405c7381c49bf36fb7602f97ecf06d28e8133e75bb302151ebb60ec817",
+  "program": 288576,
+  "fast_memory": 30592,
+  "fast_memory_left": 2176,
+  "compiled": [
+   "bldc_servo",
+   "board_debug",
+   "error",
+   "moteus",
+   "moteus_controller"
+  ],
+  "patches": [
+   "currentcheck/0004-current-check.patch ea6b1c486cca"
+  ]
+ },
+ "wire": {
+  "sha256": "a5743b54ec2f6d1a2b11061adf61e73c3b3219cae83859ba00529e33d3ab5d66",
+  "program": 289592,
+  "fast_memory": 30864,
+  "fast_memory_left": 1904,
+  "compiled": [
+   "bldc_servo",
+   "board_debug",
+   "error",
+   "moteus",
+   "moteus_controller",
+   "moteus_hw"
+  ],
+  "patches": [
+   "watchdog/0001-watchdog.patch 7a39d876cfb4",
+   "faultwire/0002-health-wire.patch ffdda472c14a",
+   "faultwire/0003-stop-input.patch 666176ef9f76"
+  ],
+  "g_ext_watchdog": 536874480,
+  "bank1_left": 10448,
+  "control_interrupt_reaches_bank2": []
+ },
+ "wire+check": {
+  "sha256": "8d8984d1752c0984a877695654bdf4c0e20bdef5c58a894acd56834982f4e3db",
+  "program": 290472,
+  "fast_memory": 30912,
+  "fast_memory_left": 1856,
+  "compiled": [
+   "bldc_servo",
+   "board_debug",
+   "error",
+   "moteus",
+   "moteus_controller",
+   "moteus_hw"
+  ],
+  "patches": [
+   "watchdog/0001-watchdog.patch 7a39d876cfb4",
+   "faultwire/0002-health-wire.patch ffdda472c14a",
+   "faultwire/0003-stop-input.patch 666176ef9f76",
+   "currentcheck/0004-current-check.patch ea6b1c486cca"
+  ],
+  "g_ext_watchdog": 536874480,
+  "bank1_left": 9600,
+  "control_interrupt_reaches_bank2": []
+ },
+ "image": {
+  "sha256": "1907dadb075471eeeb74b0473e78e11537552e94a580f6dd32ad537a2bd630f9",
+  "program": 297968,
+  "fast_memory": 32584,
+  "fast_memory_left": 184,
+  "compiled": [
+   "bldc_servo",
+   "board_debug",
+   "error",
+   "moteus",
+   "moteus_controller",
+   "moteus_hw"
+  ],
+  "patches": [
+   "image/0001-watchdog.patch b31acdf68e35",
+   "image/0002-counter.patch ceabab961306",
+   "image/0003-reflex.patch 05c0bf139561",
+   "image/0004-recorder.patch dfd75ea2e315",
+   "image/0005-sync.patch ae074551c9a0",
+   "image/0006-deadtime.patch 2747a9e75568",
+   "image/0007-torque.patch 40fa587dda3b",
+   "image/0008-supervisor.patch dd7784fb48b4"
+  ],
+  "g_ext_watchdog": 536874480,
+  "bank1_left": 3808,
+  "control_interrupt_reaches_bank2": []
+ },
+ "image+check": {
+  "sha256": "57ac08d069d010578eb611d5d6785960854b6f41f52a3803a9c70f86f56af59c",
+  "program": 298824,
+  "fast_memory": 32608,
+  "fast_memory_left": 160,
+  "compiled": [
+   "bldc_servo",
+   "board_debug",
+   "error",
+   "moteus",
+   "moteus_controller",
+   "moteus_hw"
+  ],
+  "patches": [
+   "image/0001-watchdog.patch b31acdf68e35",
+   "image/0002-counter.patch ceabab961306",
+   "image/0003-reflex.patch 05c0bf139561",
+   "image/0004-recorder.patch dfd75ea2e315",
+   "image/0005-sync.patch ae074551c9a0",
+   "image/0006-deadtime.patch 2747a9e75568",
+   "image/0007-torque.patch 40fa587dda3b",
+   "image/0008-supervisor.patch dd7784fb48b4",
+   "currentcheck/0004-current-check.patch ea6b1c486cca"
+  ],
+  "g_ext_watchdog": 536874480,
+  "bank1_left": 2960,
+  "control_interrupt_reaches_bank2": []
+ },
+ "image+wire+check": {
+  "sha256": "1095553e38d9cb6f7c04aa6d542ebd840a870b47bb5c4895d8e039b6a34fcb22",
+  "program": 303104,
+  "fast_memory": 32728,
+  "fast_memory_left": 40,
+  "compiled": [
+   "bldc_servo",
+   "board_debug",
+   "error",
+   "moteus",
+   "moteus_controller",
+   "moteus_hw"
+  ],
+  "patches": [
+   "image/0001-watchdog.patch b31acdf68e35",
+   "image/0002-counter.patch ceabab961306",
+   "image/0003-reflex.patch 05c0bf139561",
+   "image/0004-recorder.patch dfd75ea2e315",
+   "image/0005-sync.patch ae074551c9a0",
+   "image/0006-deadtime.patch 2747a9e75568",
+   "image/0007-torque.patch 40fa587dda3b",
+   "image/0008-supervisor.patch dd7784fb48b4",
+   "faultwire/0002-health-wire.patch ffdda472c14a",
+   "faultwire/0003-stop-input.patch 666176ef9f76",
+   "currentcheck/0004-current-check.patch ea6b1c486cca"
+  ],
+  "g_ext_watchdog": 536874480,
+  "bank1_left": 1344,
+  "control_interrupt_reaches_bank2": []
+ },
+ "libraries": {
+  "c1": "5ce11e0892629e7676132b79a222cdcc26521bc94db1f280b017dfc2eb9095cd",
+  "n1": "b4c7cd291d425638c7c75fd3a113e375de88d88b2cdb46e5f63c0266cd42593a",
+  "x1": "9bcc262af855f74f702d6f52a174efe03b77a5d6ac706a14b48c661f126a10f4"
+ },
+ "patch": {
+  "sha256": "ea6b1c486ccae115158732fe6d4ab2289965d01b1866e35b4a3c302af8b91d82",
+  "added": 141,
+  "removed": 0
+ },
+ "seats": {
+  "sha256": "5b7de1a1d943c44532a3e553b339fa3c122a3c253628b94a64d1eb31ee8fda6d",
+  "in": [
+   "image+wire+check"
+  ]
+ }
+}

@@ -1,0 +1,339 @@
+{
+"label": "our simulation",
+"what": {
+"0": "own test, fixed",
+"1": "winding sensor",
+"2": "slow learning",
+"t": "slow learning, tight limit",
+"low": "stored resistance 45 % high and magnet strength 12 % low, near the worst of the maker calibration",
+"high": "stored resistance 33 % low, magnet strength 12 % high"
+},
+"parts": {
+"development": {
+"ways": {
+"0": {
+"runs": 6,
+"stops": 0,
+"asked_for_service": 0,
+"highest_share": 0.7123,
+"highest_sum_share": 0.8526666666666667
+},
+"1": {
+"runs": 6,
+"stops": 0,
+"asked_for_service": 0,
+"highest_share": 0.686,
+"highest_sum_share": 0.8526666666666667
+},
+"2": {
+"runs": 6,
+"stops": 0,
+"asked_for_service": 0,
+"highest_share": 0.6606,
+"highest_sum_share": 0.8526666666666667,
+"r_worst_miss": 0.08346,
+"psi_worst_miss": 0.007815
+},
+"t": {
+"runs": 6,
+"stops": 0,
+"asked_for_service": 0,
+"highest_share": 0.6392,
+"highest_sum_share": 0.8526666666666667,
+"r_worst_miss": 0.08346,
+"psi_worst_miss": 0.007815
+},
+"low_fixed": {
+"runs": 6,
+"stops": 1,
+"asked_for_service": 0,
+"highest_share": 1.3591,
+"highest_sum_share": 0.742
+},
+"low_learned": {
+"runs": 6,
+"stops": 0,
+"asked_for_service": 6,
+"highest_share": 1.0497,
+"highest_sum_share": 0.8526666666666667
+},
+"high_fixed": {
+"runs": 6,
+"stops": 0,
+"asked_for_service": 0,
+"highest_share": 1.0181,
+"highest_sum_share": 0.8526666666666667
+},
+"high_learned": {
+"runs": 6,
+"stops": 0,
+"asked_for_service": 6,
+"highest_share": 0.6266,
+"highest_sum_share": 0.8526666666666667
+}
+},
+"faults": {
+"slip, wide": {
+"runs": 6,
+"noticed": 6,
+"asked_for_service": 0,
+"before_the_fault": 0,
+"middle_s": 14.517399999999952,
+"longest_s": 40.98759999999993
+},
+"slip, learned": {
+"runs": 6,
+"noticed": 6,
+"asked_for_service": 6,
+"before_the_fault": 0,
+"middle_s": 14.50046999999995,
+"longest_s": 40.98933000000011
+},
+"slip, tight": {
+"runs": 6,
+"noticed": 6,
+"asked_for_service": 6,
+"before_the_fault": 0,
+"middle_s": 14.508800000000065,
+"longest_s": 61.39173000000005
+},
+"half, wide": {
+"runs": 6,
+"noticed": 0,
+"asked_for_service": 0,
+"before_the_fault": 0,
+"middle_s": null,
+"longest_s": null
+},
+"half, tight": {
+"runs": 6,
+"noticed": 1,
+"asked_for_service": 0,
+"before_the_fault": 0,
+"middle_s": 11.05340000000001,
+"longest_s": 11.05340000000001
+},
+"slow, wide": {
+"runs": 6,
+"noticed": 6,
+"asked_for_service": 0,
+"before_the_fault": 0,
+"middle_s": 408.15147,
+"longest_s": 929.69487
+},
+"slow, learned": {
+"runs": 6,
+"noticed": 4,
+"asked_for_service": 6,
+"before_the_fault": 0,
+"middle_s": 566.59447,
+"longest_s": 703.18247
+},
+"slow, tight": {
+"runs": 6,
+"noticed": 4,
+"asked_for_service": 6,
+"before_the_fault": 0,
+"middle_s": 491.80306999999993,
+"longest_s": 526.39473
+}
+},
+"formula_against_15_khz": [
+[
+0.23787766684197148,
+0.1806
+],
+[
+0.7186835913139593,
+0.7123
+],
+[
+0.33126829610357417,
+0.2426
+],
+[
+0.19444729401967248,
+0.1591
+],
+[
+0.4015010484604605,
+0.4109
+],
+[
+0.20583230493416163,
+0.148
+]
+],
+"formula_low_by_at_most": 0.009398951539539513
+},
+"confirmation": {
+"ways": {
+"0": {
+"runs": 9,
+"stops": 0,
+"asked_for_service": 0,
+"highest_share": 0.4685,
+"highest_sum_share": 0.8313333333333334
+},
+"1": {
+"runs": 9,
+"stops": 0,
+"asked_for_service": 0,
+"highest_share": 0.3741,
+"highest_sum_share": 0.8313333333333334
+},
+"2": {
+"runs": 9,
+"stops": 0,
+"asked_for_service": 0,
+"highest_share": 0.3671,
+"highest_sum_share": 0.8313333333333334,
+"r_worst_miss": 0.1875,
+"psi_worst_miss": 0.00931
+},
+"t": {
+"runs": 9,
+"stops": 0,
+"asked_for_service": 0,
+"highest_share": 0.3262,
+"highest_sum_share": 0.8313333333333334,
+"r_worst_miss": 0.1875,
+"psi_worst_miss": 0.00931
+},
+"low_fixed": {
+"runs": 9,
+"stops": 3,
+"asked_for_service": 0,
+"highest_share": 1.1811,
+"highest_sum_share": 0.7097777777777777
+},
+"low_learned": {
+"runs": 9,
+"stops": 0,
+"asked_for_service": 8,
+"highest_share": 0.764,
+"highest_sum_share": 0.8313333333333334
+},
+"high_fixed": {
+"runs": 9,
+"stops": 0,
+"asked_for_service": 0,
+"highest_share": 0.9446,
+"highest_sum_share": 0.8313333333333334
+},
+"high_learned": {
+"runs": 9,
+"stops": 0,
+"asked_for_service": 9,
+"highest_share": 0.6806,
+"highest_sum_share": 0.8313333333333334
+}
+},
+"faults": {
+"slip, wide": {
+"runs": 9,
+"noticed": 9,
+"asked_for_service": 0,
+"before_the_fault": 0,
+"middle_s": 14.247730000000047,
+"longest_s": 49.98019999999997
+},
+"slip, learned": {
+"runs": 9,
+"noticed": 9,
+"asked_for_service": 9,
+"before_the_fault": 0,
+"middle_s": 14.258399999999938,
+"longest_s": 49.27586999999994
+},
+"slip, tight": {
+"runs": 9,
+"noticed": 9,
+"asked_for_service": 9,
+"before_the_fault": 0,
+"middle_s": 14.277669999999944,
+"longest_s": 49.96387000000004
+},
+"half, wide": {
+"runs": 9,
+"noticed": 0,
+"asked_for_service": 0,
+"before_the_fault": 0,
+"middle_s": null,
+"longest_s": null
+},
+"half, tight": {
+"runs": 9,
+"noticed": 2,
+"asked_for_service": 0,
+"before_the_fault": 0,
+"middle_s": 74.10933,
+"longest_s": 74.10933
+},
+"slow, wide": {
+"runs": 9,
+"noticed": 9,
+"asked_for_service": 0,
+"before_the_fault": 0,
+"middle_s": 385.11413000000005,
+"longest_s": 890.95533
+},
+"slow, learned": {
+"runs": 9,
+"noticed": 6,
+"asked_for_service": 9,
+"before_the_fault": 0,
+"middle_s": 544.1675299999999,
+"longest_s": 850.5666699999999
+},
+"slow, tight": {
+"runs": 9,
+"noticed": 6,
+"asked_for_service": 9,
+"before_the_fault": 0,
+"middle_s": 439.26306999999997,
+"longest_s": 521.77513
+}
+},
+"formula_against_15_khz": [
+[
+0.23033673972299937,
+0.216
+],
+[
+0.30885923560896156,
+0.4685
+],
+[
+0.422752669869053,
+0.3136
+],
+[
+0.3106885495905871,
+0.3588
+],
+[
+0.25379084788128575,
+0.3794
+],
+[
+0.33239683914600704,
+0.2697
+],
+[
+0.3536934469663094,
+0.4018
+],
+[
+0.39830687339006937,
+0.4039
+],
+[
+0.4210600356705641,
+0.3346
+]
+],
+"formula_low_by_at_most": 0.15964076439103847
+}
+}
+}

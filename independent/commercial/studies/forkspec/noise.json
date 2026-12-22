@@ -1,0 +1,391 @@
+{
+ "rows": [
+  {
+   "case": "as in QUIETHW",
+   "codes": 2.1,
+   "n": 48,
+   "ok": 44,
+   "by_object": {
+    "800 N/m": 12,
+    "2500 N/m": 12,
+    "8000 N/m": 11,
+    "20000 N/m": 9
+   },
+   "swing50_mN": [
+    0.98,
+    2.43,
+    3.68,
+    6.32
+   ]
+  },
+  {
+   "case": "with the amplifier",
+   "codes": 2.639,
+   "n": 48,
+   "ok": 40,
+   "by_object": {
+    "800 N/m": 12,
+    "2500 N/m": 12,
+    "8000 N/m": 11,
+    "20000 N/m": 5
+   },
+   "swing50_mN": [
+    1.35,
+    2.92,
+    4.51,
+    6.86
+   ]
+  },
+  {
+   "case": "with twice the amplifier noise",
+   "codes": 3.826,
+   "n": 48,
+   "ok": 34,
+   "by_object": {
+    "800 N/m": 12,
+    "2500 N/m": 12,
+    "8000 N/m": 7,
+    "20000 N/m": 3
+   },
+   "swing50_mN": [
+    1.5,
+    4.38,
+    6.09,
+    8.27
+   ]
+  }
+ ],
+ "deciding": [
+  {
+   "cell": "repeats in a cycle/c1 copy, 20 mOhm, INA296A2",
+   "object_n_per_m": 800.0,
+   "units": [
+    430,
+    431,
+    432,
+    433,
+    434,
+    435,
+    436,
+    437,
+    438,
+    439,
+    440,
+    441
+   ],
+   "law": {
+    "dgain": 0.5,
+    "fv": 200.0,
+    "igain": 0.12,
+    "kp": 0
+   },
+   "bandwidth_hz": 1100,
+   "ok": 12,
+   "n": 12,
+   "per": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "cell": "repeats in a cycle/c1 copy, 20 mOhm, INA296A2",
+   "object_n_per_m": 2500.0,
+   "units": [
+    430,
+    431,
+    432,
+    433,
+    434,
+    435,
+    436,
+    437,
+    438,
+    439,
+    440,
+    441
+   ],
+   "law": {
+    "dgain": 0.5,
+    "fv": 200.0,
+    "igain": 0.12,
+    "kp": 0
+   },
+   "bandwidth_hz": 1100,
+   "ok": 12,
+   "n": 12,
+   "per": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "cell": "repeats in a cycle/c1 copy, 20 mOhm, INA296A2",
+   "object_n_per_m": 8000.0,
+   "units": [
+    430,
+    431,
+    432,
+    433,
+    434,
+    435,
+    436,
+    437,
+    438,
+    439,
+    440,
+    441
+   ],
+   "law": {
+    "dgain": 0.5,
+    "fv": 200.0,
+    "igain": 0.12,
+    "kp": 0
+   },
+   "bandwidth_hz": 1100,
+   "ok": 12,
+   "n": 12,
+   "per": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "cell": "repeats in a cycle/c1 copy, 20 mOhm, INA296A2",
+   "object_n_per_m": 20000.0,
+   "units": [
+    430,
+    431,
+    432,
+    433,
+    434,
+    435,
+    436,
+    437,
+    438,
+    439,
+    440,
+    441
+   ],
+   "law": {
+    "dgain": 0.5,
+    "fv": 200.0,
+    "igain": 0.12,
+    "kp": 0
+   },
+   "bandwidth_hz": 1100,
+   "ok": 10,
+   "n": 12,
+   "per": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "cell": "new at every reading/c1 copy, 20 mOhm, INA296A2",
+   "object_n_per_m": 800.0,
+   "units": [
+    430,
+    431,
+    432,
+    433,
+    434,
+    435,
+    436,
+    437,
+    438,
+    439,
+    440,
+    441
+   ],
+   "law": {
+    "dgain": 0.5,
+    "fv": 200.0,
+    "igain": 0.3,
+    "kp": 0
+   },
+   "bandwidth_hz": 200,
+   "ok": 10,
+   "n": 12,
+   "per": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1
+   ]
+  },
+  {
+   "cell": "new at every reading/c1 copy, 20 mOhm, INA296A2",
+   "object_n_per_m": 2500.0,
+   "units": [
+    430,
+    431,
+    432,
+    433,
+    434,
+    435,
+    436,
+    437,
+    438,
+    439,
+    440,
+    441
+   ],
+   "law": {
+    "dgain": 0.5,
+    "fv": 200.0,
+    "igain": 0.3,
+    "kp": 0
+   },
+   "bandwidth_hz": 200,
+   "ok": 12,
+   "n": 12,
+   "per": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "cell": "new at every reading/c1 copy, 20 mOhm, INA296A2",
+   "object_n_per_m": 8000.0,
+   "units": [
+    430,
+    431,
+    432,
+    433,
+    434,
+    435,
+    436,
+    437,
+    438,
+    439,
+    440,
+    441
+   ],
+   "law": {
+    "dgain": 0.5,
+    "fv": 200.0,
+    "igain": 0.3,
+    "kp": 0
+   },
+   "bandwidth_hz": 200,
+   "ok": 12,
+   "n": 12,
+   "per": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "cell": "new at every reading/c1 copy, 20 mOhm, INA296A2",
+   "object_n_per_m": 20000.0,
+   "units": [
+    430,
+    431,
+    432,
+    433,
+    434,
+    435,
+    436,
+    437,
+    438,
+    439,
+    440,
+    441
+   ],
+   "law": {
+    "dgain": 0.5,
+    "fv": 200.0,
+    "igain": 0.3,
+    "kp": 0
+   },
+   "bandwidth_hz": 200,
+   "ok": 12,
+   "n": 12,
+   "per": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  }
+ ],
+ "label": "vendor code executed on our simulated finger",
+ "amplifier_mA_per_reading": 3.22,
+ "amplifier_codes": 1.599
+}

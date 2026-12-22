@@ -1,0 +1,93 @@
+[
+ {
+  "file": "data/raw/brushed/feetech-protocol.pdf",
+  "url": "https://mantech.co.za/datasheets/products/Feetech%20Smart%20Servo%20Communication%20Protocol.pdf",
+  "sha256": "80ffa8dd7d89b35b53f07caee6e2ff9b518952c6598ebec6b825723f4d53423d",
+  "read": "2026-12-21",
+  "use": "read only, never run"
+ },
+ {
+  "file": "data/raw/brushed/ws-protocol.html",
+  "url": "https://docs.waveshare.com/Servo_Communication_Protocol",
+  "sha256": "4595cc4102ee9dc4010dd917ef68b129f45b423dc9c1cf17c3cf8d528d6b5ef5",
+  "read": "2026-12-21",
+  "use": "read only, never run"
+ },
+ {
+  "file": "data/raw/brushed/ws-stmap.html",
+  "url": "https://docs.waveshare.com/Memory_Map_Explanation/ST_Servo_Memory_Map_Explanation",
+  "sha256": "866ac39ca00b4737c681071580369e6c0ee470468b93be9bd8bf80db6dfb7986",
+  "read": "2026-12-21",
+  "use": "read only, never run"
+ },
+ {
+  "file": "data/raw/brushed/po-3075.html",
+  "url": "https://www.pololu.com/product/3075",
+  "sha256": "0bf749d2c06eb786ed11589673cc736a03679257776205fcf51668c84fb0491d",
+  "read": "2026-12-21",
+  "use": "read only, never run"
+ },
+ {
+  "file": "data/raw/brushed/po-drv8838.html",
+  "url": "https://www.pololu.com/product/2990",
+  "sha256": "6618df7e1388ac611a00d21b112721f376754632751b2788f168ba3b3611867e",
+  "read": "2026-12-21",
+  "use": "read only, never run"
+ },
+ {
+  "file": "data/raw/brushed/ft_LICENSE.txt",
+  "url": "https://raw.githubusercontent.com/ftservo/FTServo_Python/9e6e342f6011dc727ba7144fc835bca5357b3ca9/LICENSE",
+  "sha256": "79548129370da7abd470cc7085e62629cca9eb930d08f213198701c39ec24431",
+  "read": "2026-12-21",
+  "use": "read only, never run"
+ },
+ {
+  "file": "data/raw/brushed/ft_sms_sts.py.txt",
+  "url": "https://raw.githubusercontent.com/ftservo/FTServo_Python/9e6e342f6011dc727ba7144fc835bca5357b3ca9/scservo_sdk/sms_sts.py",
+  "sha256": "5d148d69b5c0211a8354e5ca376802a2bdb301e92cde3faba57bd37d169d4558",
+  "read": "2026-12-21",
+  "use": "read only, never run"
+ },
+ {
+  "file": "data/raw/brushed/ft_hls.py.txt",
+  "url": "https://raw.githubusercontent.com/ftservo/FTServo_Python/9e6e342f6011dc727ba7144fc835bca5357b3ca9/scservo_sdk/hls.py",
+  "sha256": "d611c5307c0b856a0bee0a1fafe202bb2ef3bcf1fff340eebbb40393559ebd5b",
+  "read": "2026-12-21",
+  "use": "read only, never run"
+ },
+ {
+  "file": "data/raw/brushed/ft_protocol_packet_handler.py.txt",
+  "url": "https://raw.githubusercontent.com/ftservo/FTServo_Python/9e6e342f6011dc727ba7144fc835bca5357b3ca9/scservo_sdk/protocol_packet_handler.py",
+  "sha256": "60ac1bbb56ff94b2ae26ed26746b03da9c9b812459c34488ea6ca12d8919171c",
+  "read": "2026-12-21",
+  "use": "read only, never run"
+ },
+ {
+  "file": "data/raw/brushed/ft_scservo_def.py.txt",
+  "url": "https://raw.githubusercontent.com/ftservo/FTServo_Python/9e6e342f6011dc727ba7144fc835bca5357b3ca9/scservo_sdk/scservo_def.py",
+  "sha256": "4d424845867b1211bce22dfc3ad8b2c17023066d9d18526248c0271430f02398",
+  "read": "2026-12-21",
+  "use": "read only, never run"
+ },
+ {
+  "file": "data/raw/brushed/ft_write.py.txt",
+  "url": "https://raw.githubusercontent.com/ftservo/FTServo_Python/9e6e342f6011dc727ba7144fc835bca5357b3ca9/sms_sts/write.py",
+  "sha256": "ca689bee511e7d06af6aa23ed8a446a341948eda7b98f00dd0c2adf0a41b8aaf",
+  "read": "2026-12-21",
+  "use": "read only, never run"
+ },
+ {
+  "file": "data/raw/fingers/protocol2.html",
+  "url": "ROBOTIS e-Manual page fetched by the finger study",
+  "sha256": "e0b32dde396a855b001bf3ff265410a0d5e40b7c8c16679834f80f0686d3ca4a",
+  "read": "2026-12-21",
+  "use": "read only"
+ },
+ {
+  "file": "data/raw/fingers/xl330-m288.html",
+  "url": "ROBOTIS e-Manual page fetched by the finger study",
+  "sha256": "a336b9e3333295355870c48ccd99736596d175e61cf9b52f5b4602b0f67806b7",
+  "read": "2026-12-21",
+  "use": "read only"
+ }
+]

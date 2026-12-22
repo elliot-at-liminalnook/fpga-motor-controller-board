@@ -1,0 +1,1145 @@
+{
+ "label": "estimates from facts.csv, servos.csv, graphs.csv, cycles.json and prices.csv; frozen-output rows are our simulation",
+ "assumptions": {
+  "share": 0.6,
+  "entry_cycles": 60,
+  "per_motor_cycles": 60
+ },
+ "per_motor_cycles": {
+  "joint step": 453,
+  "SimpleFOC": 1873,
+  "Revision E plain": 1263,
+  "Revision E all extras": 2277,
+  "whole moteus step": 3343
+ },
+ "per_motor_us_at_170MHz": {
+  "joint step": 2.66,
+  "SimpleFOC": 11.02,
+  "Revision E plain": 7.43,
+  "Revision E all extras": 13.39,
+  "whole moteus step": 19.66
+ },
+ "ti_equivalent_cycles": 1482,
+ "ti_four_axis_load": 0.474,
+ "capacity": [
+  {
+   "chip": "STM32G474",
+   "code": "joint step",
+   "kHz": 10.0,
+   "motors": 19
+  },
+  {
+   "chip": "STM32G474",
+   "code": "joint step",
+   "kHz": 16.0,
+   "motors": 12
+  },
+  {
+   "chip": "STM32G474",
+   "code": "joint step",
+   "kHz": 20.0,
+   "motors": 9
+  },
+  {
+   "chip": "STM32G474",
+   "code": "joint step",
+   "kHz": 30.0,
+   "motors": 6
+  },
+  {
+   "chip": "STM32G474",
+   "code": "Revision E plain",
+   "kHz": 10.0,
+   "motors": 7
+  },
+  {
+   "chip": "STM32G474",
+   "code": "Revision E plain",
+   "kHz": 16.0,
+   "motors": 4
+  },
+  {
+   "chip": "STM32G474",
+   "code": "Revision E plain",
+   "kHz": 20.0,
+   "motors": 3
+  },
+  {
+   "chip": "STM32G474",
+   "code": "Revision E plain",
+   "kHz": 30.0,
+   "motors": 2
+  },
+  {
+   "chip": "STM32G474",
+   "code": "Revision E all extras",
+   "kHz": 10.0,
+   "motors": 4
+  },
+  {
+   "chip": "STM32G474",
+   "code": "Revision E all extras",
+   "kHz": 16.0,
+   "motors": 2
+  },
+  {
+   "chip": "STM32G474",
+   "code": "Revision E all extras",
+   "kHz": 20.0,
+   "motors": 2
+  },
+  {
+   "chip": "STM32G474",
+   "code": "Revision E all extras",
+   "kHz": 30.0,
+   "motors": 1
+  },
+  {
+   "chip": "STM32G474",
+   "code": "whole moteus step",
+   "kHz": 10.0,
+   "motors": 2
+  },
+  {
+   "chip": "STM32G474",
+   "code": "whole moteus step",
+   "kHz": 16.0,
+   "motors": 1
+  },
+  {
+   "chip": "STM32G474",
+   "code": "whole moteus step",
+   "kHz": 20.0,
+   "motors": 1
+  },
+  {
+   "chip": "STM32G474",
+   "code": "whole moteus step",
+   "kHz": 30.0,
+   "motors": 0
+  },
+  {
+   "chip": "RP2350, one core",
+   "code": "joint step",
+   "kHz": 10.0,
+   "motors": 17
+  },
+  {
+   "chip": "RP2350, one core",
+   "code": "joint step",
+   "kHz": 16.0,
+   "motors": 10
+  },
+  {
+   "chip": "RP2350, one core",
+   "code": "joint step",
+   "kHz": 20.0,
+   "motors": 8
+  },
+  {
+   "chip": "RP2350, one core",
+   "code": "joint step",
+   "kHz": 30.0,
+   "motors": 5
+  },
+  {
+   "chip": "RP2350, one core",
+   "code": "Revision E plain",
+   "kHz": 10.0,
+   "motors": 6
+  },
+  {
+   "chip": "RP2350, one core",
+   "code": "Revision E plain",
+   "kHz": 16.0,
+   "motors": 4
+  },
+  {
+   "chip": "RP2350, one core",
+   "code": "Revision E plain",
+   "kHz": 20.0,
+   "motors": 3
+  },
+  {
+   "chip": "RP2350, one core",
+   "code": "Revision E plain",
+   "kHz": 30.0,
+   "motors": 2
+  },
+  {
+   "chip": "RP2350, one core",
+   "code": "Revision E all extras",
+   "kHz": 10.0,
+   "motors": 3
+  },
+  {
+   "chip": "RP2350, one core",
+   "code": "Revision E all extras",
+   "kHz": 16.0,
+   "motors": 2
+  },
+  {
+   "chip": "RP2350, one core",
+   "code": "Revision E all extras",
+   "kHz": 20.0,
+   "motors": 1
+  },
+  {
+   "chip": "RP2350, one core",
+   "code": "Revision E all extras",
+   "kHz": 30.0,
+   "motors": 1
+  },
+  {
+   "chip": "RP2350, one core",
+   "code": "whole moteus step",
+   "kHz": 10.0,
+   "motors": 2
+  },
+  {
+   "chip": "RP2350, one core",
+   "code": "whole moteus step",
+   "kHz": 16.0,
+   "motors": 1
+  },
+  {
+   "chip": "RP2350, one core",
+   "code": "whole moteus step",
+   "kHz": 20.0,
+   "motors": 1
+  },
+  {
+   "chip": "RP2350, one core",
+   "code": "whole moteus step",
+   "kHz": 30.0,
+   "motors": 0
+  },
+  {
+   "chip": "STM32H743",
+   "code": "joint step",
+   "kHz": 10.0,
+   "motors": 55
+  },
+  {
+   "chip": "STM32H743",
+   "code": "joint step",
+   "kHz": 16.0,
+   "motors": 34
+  },
+  {
+   "chip": "STM32H743",
+   "code": "joint step",
+   "kHz": 20.0,
+   "motors": 27
+  },
+  {
+   "chip": "STM32H743",
+   "code": "joint step",
+   "kHz": 30.0,
+   "motors": 18
+  },
+  {
+   "chip": "STM32H743",
+   "code": "Revision E plain",
+   "kHz": 10.0,
+   "motors": 21
+  },
+  {
+   "chip": "STM32H743",
+   "code": "Revision E plain",
+   "kHz": 16.0,
+   "motors": 13
+  },
+  {
+   "chip": "STM32H743",
+   "code": "Revision E plain",
+   "kHz": 20.0,
+   "motors": 10
+  },
+  {
+   "chip": "STM32H743",
+   "code": "Revision E plain",
+   "kHz": 30.0,
+   "motors": 7
+  },
+  {
+   "chip": "STM32H743",
+   "code": "Revision E all extras",
+   "kHz": 10.0,
+   "motors": 12
+  },
+  {
+   "chip": "STM32H743",
+   "code": "Revision E all extras",
+   "kHz": 16.0,
+   "motors": 7
+  },
+  {
+   "chip": "STM32H743",
+   "code": "Revision E all extras",
+   "kHz": 20.0,
+   "motors": 6
+  },
+  {
+   "chip": "STM32H743",
+   "code": "Revision E all extras",
+   "kHz": 30.0,
+   "motors": 4
+  },
+  {
+   "chip": "STM32H743",
+   "code": "whole moteus step",
+   "kHz": 10.0,
+   "motors": 8
+  },
+  {
+   "chip": "STM32H743",
+   "code": "whole moteus step",
+   "kHz": 16.0,
+   "motors": 5
+  },
+  {
+   "chip": "STM32H743",
+   "code": "whole moteus step",
+   "kHz": 20.0,
+   "motors": 4
+  },
+  {
+   "chip": "STM32H743",
+   "code": "whole moteus step",
+   "kHz": 30.0,
+   "motors": 2
+  },
+  {
+   "chip": "F28P65, one C28x core",
+   "code": "TI, measured on a real board",
+   "kHz": 10.0,
+   "motors": 8
+  },
+  {
+   "chip": "F28P65, one C28x core",
+   "code": "TI, measured on a real board",
+   "kHz": 16.0,
+   "motors": 5
+  },
+  {
+   "chip": "F28P65, one C28x core",
+   "code": "TI, measured on a real board",
+   "kHz": 20.0,
+   "motors": 4
+  },
+  {
+   "chip": "F28P65, one C28x core",
+   "code": "TI, measured on a real board",
+   "kHz": 30.0,
+   "motors": 2
+  }
+ ],
+ "limits": [
+  {
+   "chip": "STM32G474",
+   "by_timers": 11,
+   "by_analog_pins": 14,
+   "by_converters_90pct": 11,
+   "by_converters_60pct": 61
+  },
+  {
+   "chip": "STM32H743",
+   "by_timers": 9,
+   "by_analog_pins": null,
+   "by_converters_90pct": 6,
+   "by_converters_60pct": 33
+  },
+  {
+   "chip": "RP2350B",
+   "by_timers": 8,
+   "by_analog_pins": 2,
+   "by_converters_90pct": 0,
+   "by_converters_60pct": 3
+  },
+  {
+   "chip": "F28P65",
+   "by_timers": 12,
+   "by_analog_pins": null,
+   "by_converters_90pct": 6,
+   "by_converters_60pct": 36
+  },
+  {
+   "chip": "ESP32-P4",
+   "by_timers": 2,
+   "by_analog_pins": 4,
+   "by_converters_90pct": null,
+   "by_converters_60pct": null
+  }
+ ],
+ "costs": {
+  "XL330 servos": {
+   "total": [
+    500,
+    512,
+    628
+   ],
+   "per_motor": [
+    31.2,
+    32.0,
+    39.2
+   ],
+   "twelve_motors": 402,
+   "includes_motor": true
+  },
+  "XC330 servos": {
+   "total": [
+    1660,
+    1794,
+    1940
+   ],
+   "per_motor": [
+    103.8,
+    112.2,
+    121.2
+   ],
+   "twelve_motors": 1364,
+   "includes_motor": true
+  },
+  "ST3215 servos": {
+   "total": [
+    277,
+    322,
+    372
+   ],
+   "per_motor": [
+    17.3,
+    20.1,
+    23.2
+   ],
+   "twelve_motors": 244,
+   "includes_motor": true
+  },
+  "HLS3915M servos": {
+   "total": [
+    645,
+    650,
+    1060
+   ],
+   "per_motor": [
+    40.3,
+    40.6,
+    66.2
+   ],
+   "twelve_motors": 490,
+   "includes_motor": true
+  },
+  "XM430 servos": {
+   "total": [
+    5026,
+    5038,
+    5396
+   ],
+   "per_motor": [
+    314.1,
+    314.9,
+    337.2
+   ],
+   "twelve_motors": 3797,
+   "includes_motor": true
+  },
+  "Brushed gearmotors": {
+   "total": [
+    785,
+    902,
+    1010
+   ],
+   "per_motor": [
+    49.0,
+    56.4,
+    63.2
+   ],
+   "twelve_motors": 680,
+   "includes_motor": true
+  },
+  "Shared Nucleo and sensing drivers": {
+   "total": [
+    524,
+    650,
+    904
+   ],
+   "per_motor": [
+    32.8,
+    40.6,
+    56.5
+   ],
+   "twelve_motors": 487,
+   "includes_motor": false
+  },
+  "Shared Nucleo and SimpleFOCMini": {
+   "total": [
+    246,
+    330,
+    648
+   ],
+   "per_motor": [
+    15.4,
+    20.6,
+    40.5
+   ],
+   "twelve_motors": 248,
+   "includes_motor": false
+  },
+  "Dual ESP32 boards": {
+   "total": [
+    368,
+    696,
+    1312
+   ],
+   "per_motor": [
+    23.0,
+    43.5,
+    82.0
+   ],
+   "twelve_motors": 522,
+   "includes_motor": false
+  },
+  "One ST ESC board per joint": {
+   "total": [
+    336,
+    424,
+    704
+   ],
+   "per_motor": [
+    21.0,
+    26.5,
+    44.0
+   ],
+   "twelve_motors": 318,
+   "includes_motor": false
+  },
+  "moteus c1 per joint": {
+   "total": [
+    976,
+    1040,
+    1104
+   ],
+   "per_motor": [
+    61.0,
+    65.0,
+    69.0
+   ],
+   "twelve_motors": 780,
+   "includes_motor": false
+  },
+  "Dual VESC": {
+   "total": [
+    1008,
+    1064,
+    1272
+   ],
+   "per_motor": [
+    63.0,
+    66.5,
+    79.5
+   ],
+   "twelve_motors": 798,
+   "includes_motor": false
+  },
+  "ODrive Micro per joint": {
+   "total": [
+    1264,
+    1344,
+    1424
+   ],
+   "per_motor": [
+    79.0,
+    84.0,
+    89.0
+   ],
+   "twelve_motors": 1008,
+   "includes_motor": false
+  },
+  "Own four-motor finger board": {
+   "total": [
+    235,
+    369,
+    657
+   ],
+   "per_motor": [
+    14.7,
+    23.1,
+    41.1
+   ],
+   "twelve_motors": 277,
+   "includes_motor": false
+  },
+  "Project finger card": {
+   "total": [
+    1456,
+    2066,
+    3147
+   ],
+   "per_motor": [
+    91.0,
+    129.1,
+    196.7
+   ],
+   "twelve_motors": 1549,
+   "includes_motor": false
+  },
+  "Project M4 cards as costed": {
+   "total": [
+    3369,
+    3369,
+    3369
+   ],
+   "per_motor": [
+    210.6,
+    210.6,
+    210.6
+   ],
+   "twelve_motors": 2527,
+   "includes_motor": false
+  },
+  "Project paired FPGA as costed": {
+   "total": [
+    3901,
+    3901,
+    3901
+   ],
+   "per_motor": [
+    243.8,
+    243.8,
+    243.8
+   ],
+   "twelve_motors": 2926,
+   "includes_motor": false
+  },
+  "Common to every row": {
+   "total": [
+    60,
+    100,
+    180
+   ],
+   "per_motor": [
+    3.8,
+    6.2,
+    11.2
+   ],
+   "twelve_motors": 100,
+   "includes_motor": false
+  }
+ },
+ "simplefoc": {
+  "rows": [
+   {
+    "sensor": "maths only, no sensor",
+    "wait_us": 0.0,
+    "four_motor_loop_kHz": 21.7,
+    "motors_at_10kHz": 5
+   },
+   {
+    "sensor": "I2C at 400 kHz",
+    "wait_us": 120.0,
+    "four_motor_loop_kHz": 1.9,
+    "motors_at_10kHz": 0
+   },
+   {
+    "sensor": "I2C at 1 MHz",
+    "wait_us": 48.0,
+    "four_motor_loop_kHz": 4.2,
+    "motors_at_10kHz": 1
+   },
+   {
+    "sensor": "SPI at the library default 1 MHz",
+    "wait_us": 33.0,
+    "four_motor_loop_kHz": 5.6,
+    "motors_at_10kHz": 1
+   },
+   {
+    "sensor": "SPI at 10 MHz",
+    "wait_us": 4.2,
+    "four_motor_loop_kHz": 15.9,
+    "motors_at_10kHz": 3
+   }
+  ],
+  "four_motors_at_20kHz_share_of_time": 0.922
+ },
+ "switching": {
+  "rows": [
+   {
+    "kHz": 20.0,
+    "duty": 0.9,
+    "window_us": 3.5,
+    "g4": 11,
+    "h7": 6,
+    "rp": 0,
+    "c2": 6
+   },
+   {
+    "kHz": 20.0,
+    "duty": 0.8,
+    "window_us": 8.5,
+    "g4": 28,
+    "h7": 15,
+    "rp": 1,
+    "c2": 16
+   },
+   {
+    "kHz": 20.0,
+    "duty": 0.6,
+    "window_us": 18.5,
+    "g4": 61,
+    "h7": 33,
+    "rp": 3,
+    "c2": 36
+   },
+   {
+    "kHz": 50.0,
+    "duty": 0.9,
+    "window_us": 0.5,
+    "g4": 1,
+    "h7": 0,
+    "rp": 0,
+    "c2": 0
+   },
+   {
+    "kHz": 50.0,
+    "duty": 0.8,
+    "window_us": 2.5,
+    "g4": 8,
+    "h7": 4,
+    "rp": 0,
+    "c2": 4
+   },
+   {
+    "kHz": 50.0,
+    "duty": 0.6,
+    "window_us": 6.5,
+    "g4": 21,
+    "h7": 11,
+    "rp": 1,
+    "c2": 12
+   },
+   {
+    "kHz": 64.0,
+    "duty": 0.9,
+    "window_us": 0.062,
+    "g4": 0,
+    "h7": 0,
+    "rp": 0,
+    "c2": 0
+   },
+   {
+    "kHz": 64.0,
+    "duty": 0.8,
+    "window_us": 1.625,
+    "g4": 5,
+    "h7": 2,
+    "rp": 0,
+    "c2": 3
+   },
+   {
+    "kHz": 64.0,
+    "duty": 0.6,
+    "window_us": 4.75,
+    "g4": 15,
+    "h7": 8,
+    "rp": 0,
+    "c2": 9
+   }
+  ],
+  "top_duty": {
+   "g4": {
+    "20": 0.96,
+    "50": 0.9,
+    "64": 0.87
+   },
+   "h7": {
+    "20": 0.96,
+    "50": 0.9,
+    "64": 0.87
+   },
+   "rp": {
+    "20": 0.85,
+    "50": 0.62,
+    "64": 0.52
+   },
+   "c2": {
+    "20": 0.96,
+    "50": 0.9,
+    "64": 0.87
+   }
+  }
+ },
+ "containment": [
+  {
+   "layout": "one drive per joint",
+   "processors": 16,
+   "joints_lost": 1,
+   "fingers_touched": 1,
+   "whole_fingers_left": 3,
+   "finger_loss_events_per_processor_failure_rate": 16,
+   "share_of_pairs_of_failures_leaving_two_fingers": 1.0
+  },
+  {
+   "layout": "pairs inside a finger",
+   "processors": 8,
+   "joints_lost": 2,
+   "fingers_touched": 1,
+   "whole_fingers_left": 3,
+   "finger_loss_events_per_processor_failure_rate": 8,
+   "share_of_pairs_of_failures_leaving_two_fingers": 1.0
+  },
+  {
+   "layout": "one processor per finger",
+   "processors": 4,
+   "joints_lost": 4,
+   "fingers_touched": 1,
+   "whole_fingers_left": 3,
+   "finger_loss_events_per_processor_failure_rate": 4,
+   "share_of_pairs_of_failures_leaving_two_fingers": 1.0
+  },
+  {
+   "layout": "six per processor in order",
+   "processors": 3,
+   "joints_lost": 6,
+   "fingers_touched": 2,
+   "whole_fingers_left": 2,
+   "finger_loss_events_per_processor_failure_rate": 5,
+   "share_of_pairs_of_failures_leaving_two_fingers": 0.0
+  },
+  {
+   "layout": "one processor per joint position",
+   "processors": 4,
+   "joints_lost": 4,
+   "fingers_touched": 4,
+   "whole_fingers_left": 0,
+   "finger_loss_events_per_processor_failure_rate": 16,
+   "share_of_pairs_of_failures_leaving_two_fingers": 0.0
+  },
+  {
+   "layout": "one processor for the hand",
+   "processors": 1,
+   "joints_lost": 16,
+   "fingers_touched": 4,
+   "whole_fingers_left": 0,
+   "finger_loss_events_per_processor_failure_rate": 4,
+   "share_of_pairs_of_failures_leaving_two_fingers": null
+  }
+ ],
+ "derate": {
+  "XC330-M288": 0.778,
+  "XC330-T288": 0.812,
+  "XC330-T181": 0.606,
+  "XM335-T323": 0.801,
+  "XM430-W350": 0.925
+ },
+ "servos": {
+  "XL330-M288": {
+   "basis": "straight line",
+   "line_torque": 0.42,
+   "torque_if_like_robotis": [
+    0.26,
+    0.39
+   ],
+   "share_of_line_needed": 1.65,
+   "graphs_reaching_that_share": 0,
+   "peak": "unlikely",
+   "rated": null,
+   "continuous": "unknown",
+   "peak_share_of_stall": 1.35,
+   "peak_share_of_weak_unit": 1.5,
+   "amps_at_peak": null,
+   "amps_at_continuous": null,
+   "torque_command": "current mode",
+   "mass_g": "18"
+  },
+  "XC330-M288": {
+   "basis": "maker graph",
+   "torque_at_needed_speed": 0.55,
+   "graph_ends_at": 0.59,
+   "peak": "fails",
+   "rated": null,
+   "continuous": "unknown",
+   "peak_share_of_stall": 0.75,
+   "peak_share_of_weak_unit": 0.84,
+   "amps_at_peak": null,
+   "amps_at_continuous": 0.75,
+   "torque_command": "current mode",
+   "mass_g": "23",
+   "torque_at_550mA_moving": 0.186
+  },
+  "XC330-T288": {
+   "basis": "maker graph",
+   "torque_at_needed_speed": 0.53,
+   "graph_ends_at": 0.64,
+   "peak": "fails",
+   "rated": null,
+   "continuous": "unknown",
+   "peak_share_of_stall": 0.76,
+   "peak_share_of_weak_unit": 0.85,
+   "amps_at_peak": null,
+   "amps_at_continuous": 0.34,
+   "torque_command": "current mode",
+   "mass_g": "23"
+  },
+  "XC330-T181": {
+   "basis": "maker graph",
+   "torque_at_needed_speed": 0.38,
+   "graph_ends_at": 0.38,
+   "peak": "fails",
+   "rated": null,
+   "continuous": "unknown",
+   "peak_share_of_stall": 0.92,
+   "peak_share_of_weak_unit": 1.02,
+   "amps_at_peak": null,
+   "amps_at_continuous": 0.48,
+   "torque_command": "current mode",
+   "mass_g": "23"
+  },
+  "XM335-T323": {
+   "basis": "maker graph",
+   "torque_at_needed_speed": 0.6,
+   "graph_ends_at": 0.71,
+   "peak": "fails",
+   "rated": null,
+   "continuous": "unknown",
+   "peak_share_of_stall": 0.62,
+   "peak_share_of_weak_unit": 0.69,
+   "amps_at_peak": 0.68,
+   "amps_at_continuous": 0.25,
+   "torque_command": "current mode",
+   "mass_g": "27"
+  },
+  "XM430-W350": {
+   "basis": "maker graph",
+   "torque_at_needed_speed": 2.22,
+   "graph_ends_at": 2.98,
+   "peak": "meets",
+   "rated": null,
+   "continuous": "unknown",
+   "peak_share_of_stall": 0.17,
+   "peak_share_of_weak_unit": 0.19,
+   "amps_at_peak": 0.53,
+   "amps_at_continuous": 0.29,
+   "torque_command": "current mode",
+   "mass_g": "82"
+  },
+  "STS3215 7.4 V": {
+   "basis": "straight line",
+   "line_torque": 1.21,
+   "torque_if_like_robotis": [
+    0.73,
+    1.12
+   ],
+   "share_of_line_needed": 0.58,
+   "graphs_reaching_that_share": 5,
+   "peak": "likely",
+   "rated": 0.4903,
+   "continuous": "meets",
+   "peak_share_of_stall": 0.37,
+   "peak_share_of_weak_unit": 0.41,
+   "amps_at_peak": 1.01,
+   "amps_at_continuous": 0.49,
+   "torque_command": "none",
+   "mass_g": "55"
+  },
+  "HLS3915M-C001": {
+   "basis": "straight line",
+   "line_torque": 1.13,
+   "torque_if_like_robotis": [
+    0.68,
+    1.04
+   ],
+   "share_of_line_needed": 0.62,
+   "graphs_reaching_that_share": 4,
+   "peak": "borderline",
+   "rated": 0.4413,
+   "continuous": "meets",
+   "peak_share_of_stall": 0.5,
+   "peak_share_of_weak_unit": 0.56,
+   "amps_at_peak": 0.88,
+   "amps_at_continuous": 0.51,
+   "torque_command": "constant-current mode and target torque",
+   "mass_g": "35.8"
+  },
+  "ST3215-C046 at 6 V": {
+   "basis": "straight line",
+   "line_torque": 0.71,
+   "torque_if_like_robotis": [
+    0.43,
+    0.66
+   ],
+   "share_of_line_needed": 0.98,
+   "graphs_reaching_that_share": 0,
+   "peak": "unlikely",
+   "rated": 0.304,
+   "continuous": "meets",
+   "peak_share_of_stall": 0.78,
+   "peak_share_of_weak_unit": 0.86,
+   "amps_at_peak": 2.11,
+   "amps_at_continuous": 1.1,
+   "torque_command": "none",
+   "mass_g": "55"
+  },
+  "ST3215-C046 at 7.4 V": {
+   "basis": "straight line",
+   "line_torque": 1.16,
+   "torque_if_like_robotis": [
+    0.7,
+    1.07
+   ],
+   "share_of_line_needed": 0.6,
+   "graphs_reaching_that_share": 5,
+   "peak": "likely",
+   "rated": 0.4707,
+   "continuous": "meets",
+   "peak_share_of_stall": 0.5,
+   "peak_share_of_weak_unit": 0.55,
+   "amps_at_peak": 1.89,
+   "amps_at_continuous": 1.06,
+   "torque_command": "none",
+   "mass_g": "55"
+  },
+  "Pololu 3494 gearmotor": {
+   "basis": "straight line",
+   "line_torque": 0.9,
+   "torque_if_like_robotis": [
+    0.54,
+    0.83
+   ],
+   "share_of_line_needed": 0.78,
+   "graphs_reaching_that_share": 3,
+   "peak": "borderline",
+   "rated": 0.4903,
+   "continuous": "meets",
+   "peak_share_of_stall": 0.51,
+   "peak_share_of_weak_unit": 0.57,
+   "amps_at_peak": 0.86,
+   "amps_at_continuous": 0.39,
+   "torque_command": "none: motor only",
+   "mass_g": ""
+  }
+ },
+ "hang_gear": 100,
+ "ti_joint_torque_Nm": 0.0448,
+ "hang": [
+  {
+   "motor": "brushless",
+   "pole_pairs": 1,
+   "acts_after_ms": null,
+   "action": "none",
+   "from_rest_deg": 2.22,
+   "from_2_rad_s_deg": 2.39
+  },
+  {
+   "motor": "brushless",
+   "pole_pairs": 1,
+   "acts_after_ms": 1.0,
+   "action": "off",
+   "from_rest_deg": 8.14,
+   "from_2_rad_s_deg": 30.96
+  },
+  {
+   "motor": "brushless",
+   "pole_pairs": 1,
+   "acts_after_ms": 1.0,
+   "action": "brake",
+   "from_rest_deg": 0.3,
+   "from_2_rad_s_deg": 1.17
+  },
+  {
+   "motor": "brushless",
+   "pole_pairs": 1,
+   "acts_after_ms": 10.0,
+   "action": "off",
+   "from_rest_deg": 36.91,
+   "from_2_rad_s_deg": 37.54
+  },
+  {
+   "motor": "brushless",
+   "pole_pairs": 1,
+   "acts_after_ms": 10.0,
+   "action": "brake",
+   "from_rest_deg": 2.35,
+   "from_2_rad_s_deg": 2.76
+  },
+  {
+   "motor": "brushless",
+   "pole_pairs": 7,
+   "acts_after_ms": null,
+   "action": "none",
+   "from_rest_deg": 0.38,
+   "from_2_rad_s_deg": 0.57
+  },
+  {
+   "motor": "brushless",
+   "pole_pairs": 7,
+   "acts_after_ms": 1.0,
+   "action": "off",
+   "from_rest_deg": 8.09,
+   "from_2_rad_s_deg": 29.02
+  },
+  {
+   "motor": "brushless",
+   "pole_pairs": 7,
+   "acts_after_ms": 1.0,
+   "action": "brake",
+   "from_rest_deg": 0.29,
+   "from_2_rad_s_deg": 1.09
+  },
+  {
+   "motor": "brushless",
+   "pole_pairs": 7,
+   "acts_after_ms": 10.0,
+   "action": "off",
+   "from_rest_deg": 12.77,
+   "from_2_rad_s_deg": 14.66
+  },
+  {
+   "motor": "brushless",
+   "pole_pairs": 7,
+   "acts_after_ms": 10.0,
+   "action": "brake",
+   "from_rest_deg": 0.36,
+   "from_2_rad_s_deg": 0.88
+  },
+  {
+   "motor": "brushed",
+   "pole_pairs": null,
+   "acts_after_ms": null,
+   "action": "none",
+   "from_rest_deg": 53.56,
+   "from_2_rad_s_deg": 76.47
+  },
+  {
+   "motor": "brushed",
+   "pole_pairs": null,
+   "acts_after_ms": 1.0,
+   "action": "off",
+   "from_rest_deg": 11.11,
+   "from_2_rad_s_deg": 34.03
+  },
+  {
+   "motor": "brushed",
+   "pole_pairs": null,
+   "acts_after_ms": 1.0,
+   "action": "brake",
+   "from_rest_deg": 0.28,
+   "from_2_rad_s_deg": 0.9
+  },
+  {
+   "motor": "brushed",
+   "pole_pairs": null,
+   "acts_after_ms": 10.0,
+   "action": "off",
+   "from_rest_deg": 48.33,
+   "from_2_rad_s_deg": 71.25
+  },
+  {
+   "motor": "brushed",
+   "pole_pairs": null,
+   "acts_after_ms": 10.0,
+   "action": "brake",
+   "from_rest_deg": 2.74,
+   "from_2_rad_s_deg": 4.39
+  }
+ ]
+}

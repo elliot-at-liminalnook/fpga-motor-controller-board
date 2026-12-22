@@ -1,0 +1,863 @@
+{
+ "pin": "e77d0b55911ec8ecc0bdb2764d9eac2b570b7374",
+ "sensing": {
+  "c1": {
+   "mA_per_code": 20.1416015625,
+   "full_scale_A": 34.99999999999999,
+   "tip_N_per_code": 0.08056640624999999,
+   "noise_0_100Hz_mA": [
+    2.5512695312500004,
+    6.31103515625
+   ],
+   "noise_basis": "assumed equal to n1 in codes",
+   "gain40_mA_per_code": 10.07080078125,
+   "gain40_full_scale_A": 17.499999999999996,
+   "drift_mA_30C": 150.0,
+   "sense_heat_W_at_30A": 2.7
+  },
+  "r5": {
+   "mA_per_code": 80.56640625,
+   "full_scale_A": 139.99999999999997,
+   "tip_N_per_code": 0.32226562499999994,
+   "noise_0_100Hz_mA": [
+    12.498617095744244,
+    30.917631763156812
+   ],
+   "noise_basis": "assumed equal to n1 in codes",
+   "gain40_mA_per_code": 40.283203125,
+   "gain40_full_scale_A": 69.99999999999999,
+   "drift_mA_30C": 600.0,
+   "sense_heat_W_at_30A": 0.675
+  },
+  "n1": {
+   "mA_per_code": 80.56640625,
+   "full_scale_A": 139.99999999999997,
+   "tip_N_per_code": 0.32226562499999994,
+   "noise_0_100Hz_mA": [
+    12.498617095744244,
+    30.917631763156812
+   ],
+   "noise_basis": "published",
+   "gain40_mA_per_code": 40.283203125,
+   "gain40_full_scale_A": 69.99999999999999,
+   "drift_mA_30C": 600.0,
+   "sense_heat_W_at_30A": 0.675
+  },
+  "x1": {
+   "mA_per_code": 80.56640625,
+   "full_scale_A": 139.99999999999997,
+   "tip_N_per_code": 0.32226562499999994,
+   "noise_0_100Hz_mA": [
+    33.941296643371295,
+    33.941296643371295
+   ],
+   "noise_basis": "published",
+   "gain40_mA_per_code": 40.283203125,
+   "gain40_full_scale_A": 69.99999999999999,
+   "drift_mA_30C": 600.0,
+   "sense_heat_W_at_30A": 0.675
+  },
+  "project finger card": {
+   "mA_per_code": 0.244140625,
+   "full_scale_A": 8,
+   "tip_N_per_code": 0.0009765624999999998,
+   "drift_mA_30C": 60.0,
+   "sense_heat_W_at_30A": 6.75
+  },
+  "project heavy card": {
+   "mA_per_code": 2.44140625,
+   "full_scale_A": 80,
+   "tip_N_per_code": 0.009765624999999998,
+   "drift_mA_30C": 600.0,
+   "sense_heat_W_at_30A": 0.675
+  },
+  "XL330 servo": {
+   "supply_mA_per_code": 1.0,
+   "friction_tip_N": 0.34057019502007363,
+   "gear": 288.4,
+   "motor_mA_if_supply_reads_100mA_at_stall": 383.40579025361626
+  }
+ },
+ "heavy": {
+  "needed_W": 671.4,
+  "needed_phase_V": 7.46,
+  "needed_A": 60,
+  "peak_A": {
+   "c1": 20,
+   "r4": 100,
+   "r5": 100,
+   "n1": 100,
+   "x1": 120
+  },
+  "max_V": {
+   "c1": 51,
+   "r4": 44,
+   "r5": 34,
+   "n1": 54,
+   "x1": 54
+  },
+  "allowed_W": {
+   "24 V": {
+    "c1": 250.0,
+    "r4": 900.0,
+    "r5": 600.0,
+    "n1": 1333.0,
+    "x1": 1000.0
+   },
+   "36 V": {
+    "c1": 188.46153846153845,
+    "r4": 525.0,
+    "r5": null,
+    "n1": 1333.0,
+    "x1": 1000.0
+   },
+   "48 V": {
+    "c1": 150.0,
+    "r4": null,
+    "r5": null,
+    "n1": 667.0,
+    "x1": 500.0
+   }
+  }
+ },
+ "brushed": [
+  {
+   "case": "6 V bridge, 40 kHz",
+   "L_uH": 65.0,
+   "volts": 6,
+   "peak_A": 0.6242393704876046,
+   "pp_A": 0.4440103076999763,
+   "rms_A": 0.39690790292318745,
+   "heat_ratio": 1.1202551708649415,
+   "on_us": 7.015625,
+   "two_leg": {
+    "peak_A": 0.49724012909825077,
+    "heat_ratio": 1.0316019041468447
+   },
+   "stuck_on_A": 1.3363028953229399,
+   "stuck_on_W": 8.017817371937639,
+   "us_to_1A": 19.97265884099765
+  },
+  {
+   "case": "12 V bridge, 40 kHz",
+   "L_uH": 65.0,
+   "volts": 12,
+   "peak_A": 0.6995008666781195,
+   "pp_A": 0.5410011429288408,
+   "rms_A": 0.406162095382426,
+   "heat_ratio": 1.1731032727142605,
+   "on_us": 3.5078125,
+   "two_leg": {
+    "peak_A": 0.5273247650331669,
+    "heat_ratio": 1.0452226323298057
+   },
+   "stuck_on_A": 2.6726057906458798,
+   "stuck_on_W": 32.071269487750556,
+   "us_to_1A": 6.784772151620759
+  },
+  {
+   "case": "c1-like, 24 V 30 kHz",
+   "L_uH": 65.0,
+   "volts": 24,
+   "peak_A": 0.8859226322232858,
+   "pp_A": 0.781796311491893,
+   "rms_A": 0.4354067553226813,
+   "heat_ratio": 1.348117636128891,
+   "on_us": 2.338541666666667,
+   "two_leg": {
+    "peak_A": 0.6065726022909149,
+    "heat_ratio": 1.0931880694754774
+   },
+   "stuck_on_A": 5.3452115812917596,
+   "stuck_on_W": 128.28507795100222,
+   "us_to_1A": 2.9984930782494827
+  },
+  {
+   "case": "x1-like, 24 V 15 kHz",
+   "L_uH": 65.0,
+   "volts": 24,
+   "peak_A": 1.4906289315585137,
+   "pp_A": 1.4700369092932821,
+   "rms_A": 0.5460493739740299,
+   "heat_ratio": 2.1203194227017237,
+   "on_us": 4.677083333333334,
+   "two_leg": {
+    "peak_A": 0.8859226322232858,
+    "heat_ratio": 1.348117636128891
+   },
+   "stuck_on_A": 5.3452115812917596,
+   "stuck_on_W": 128.28507795100222,
+   "us_to_1A": 2.9984930782494827
+  },
+  {
+   "case": "x1-like, 48 V 15 kHz",
+   "L_uH": 65.0,
+   "volts": 48,
+   "peak_A": 1.6107653484957876,
+   "pp_A": 1.5918329289123925,
+   "rms_A": 0.5600004601721421,
+   "heat_ratio": 2.2300481094614106,
+   "on_us": 2.338541666666667,
+   "two_leg": {
+    "peak_A": 0.9216810167208209,
+    "heat_ratio": 1.3768872294488514
+   },
+   "stuck_on_A": 10.690423162583519,
+   "stuck_on_W": 513.1403118040089,
+   "us_to_1A": 1.421751430154708
+  },
+  {
+   "case": "48 V, 40 kHz",
+   "L_uH": 65.0,
+   "volts": 48,
+   "peak_A": 0.764284849710401,
+   "pp_A": 0.6198837696246925,
+   "rms_A": 0.4141883616998734,
+   "heat_ratio": 1.219925325992001,
+   "on_us": 0.876953125,
+   "two_leg": {
+    "peak_A": 0.5515189662150317,
+    "heat_ratio": 1.0570939954966958
+   },
+   "stuck_on_A": 10.690423162583519,
+   "stuck_on_W": 513.1403118040089,
+   "us_to_1A": 1.421751430154708
+  },
+  {
+   "case": "6 V bridge, 40 kHz",
+   "L_uH": 250.0,
+   "volts": 6,
+   "peak_A": 0.4373357286955262,
+   "pp_A": 0.1207158976516926,
+   "rms_A": 0.37661898891194945,
+   "heat_ratio": 1.0086532466421978,
+   "on_us": 7.015625,
+   "two_leg": {
+    "peak_A": 0.40575199036441395,
+    "heat_ratio": 1.0021709525000582
+   },
+   "stuck_on_A": 1.3363028953229399,
+   "stuck_on_W": 8.017817371937639,
+   "us_to_1A": 76.81791861922173
+  },
+  {
+   "case": "12 V bridge, 40 kHz",
+   "L_uH": 250.0,
+   "volts": 12,
+   "peak_A": 0.45110731778615065,
+   "pp_A": 0.14445776340844863,
+   "rms_A": 0.37731127355220273,
+   "heat_ratio": 1.0123647797303834,
+   "on_us": 3.5078125,
+   "two_leg": {
+    "peak_A": 0.4121420875343642,
+    "heat_ratio": 1.0031008454145975
+   },
+   "stuck_on_A": 2.6726057906458798,
+   "stuck_on_W": 32.071269487750556,
+   "us_to_1A": 26.09527750623369
+  },
+  {
+   "case": "c1-like, 24 V 30 kHz",
+   "L_uH": 250.0,
+   "volts": 24,
+   "peak_A": 0.48806260993434813,
+   "pp_A": 0.2083459286525099,
+   "rms_A": 0.3797789673028217,
+   "heat_ratio": 1.0256502329286945,
+   "on_us": 2.338541666666667,
+   "two_leg": {
+    "peak_A": 0.4293963767369052,
+    "heat_ratio": 1.006444906263562
+   },
+   "stuck_on_A": 5.3452115812917596,
+   "stuck_on_W": 128.28507795100222,
+   "us_to_1A": 11.532665685574935
+  },
+  {
+   "case": "x1-like, 24 V 15 kHz",
+   "L_uH": 250.0,
+   "volts": 24,
+   "peak_A": 0.6169886614984014,
+   "pp_A": 0.41433108687342013,
+   "rms_A": 0.39340966434246777,
+   "heat_ratio": 1.1005949439861558,
+   "on_us": 4.677083333333334,
+   "two_leg": {
+    "peak_A": 0.48806260993434813,
+    "heat_ratio": 1.0256502329286945
+   },
+   "stuck_on_A": 5.3452115812917596,
+   "stuck_on_W": 128.28507795100222,
+   "us_to_1A": 11.532665685574935
+  },
+  {
+   "case": "x1-like, 48 V 15 kHz",
+   "L_uH": 250.0,
+   "volts": 48,
+   "peak_A": 0.6299435833231068,
+   "pp_A": 0.4315412133725113,
+   "rms_A": 0.39481799367687986,
+   "heat_ratio": 1.1084888755984836,
+   "on_us": 2.338541666666667,
+   "two_leg": {
+    "peak_A": 0.4931871044329277,
+    "heat_ratio": 1.0276323669781742
+   },
+   "stuck_on_A": 10.690423162583519,
+   "stuck_on_W": 513.1403118040089,
+   "us_to_1A": 5.468274731364263
+  },
+  {
+   "case": "48 V, 40 kHz",
+   "L_uH": 250.0,
+   "volts": 48,
+   "peak_A": 0.46182006633424866,
+   "pp_A": 0.1623766637962582,
+   "rms_A": 0.37791112707881236,
+   "heat_ratio": 1.0155862753420677,
+   "on_us": 0.876953125,
+   "two_leg": {
+    "peak_A": 0.4170232440343862,
+    "heat_ratio": 1.0039070276381037
+   },
+   "stuck_on_A": 10.690423162583519,
+   "stuck_on_W": 513.1403118040089,
+   "us_to_1A": 5.468274731364263
+  },
+  {
+   "case": "6 V bridge, 40 kHz",
+   "L_uH": 650.0,
+   "volts": 6,
+   "peak_A": 0.3985754612077467,
+   "pp_A": 0.04656309206588061,
+   "rms_A": 0.3752408986014979,
+   "heat_ratio": 1.0012852052142904,
+   "on_us": 7.015625,
+   "two_leg": {
+    "peak_A": 0.38671867431736295,
+    "heat_ratio": 1.00032146940014
+   },
+   "stuck_on_A": 1.3363028953229399,
+   "stuck_on_W": 8.017817371937639,
+   "us_to_1A": 199.72658840997647
+  },
+  {
+   "case": "12 V bridge, 40 kHz",
+   "L_uH": 650.0,
+   "volts": 12,
+   "peak_A": 0.4034041439159095,
+   "pp_A": 0.05565635251493983,
+   "rms_A": 0.37534401723111654,
+   "heat_ratio": 1.0018356001507038,
+   "on_us": 3.5078125,
+   "two_leg": {
+    "peak_A": 0.38906128002148627,
+    "heat_ratio": 1.0004591123177082
+   },
+   "stuck_on_A": 2.6726057906458798,
+   "stuck_on_W": 32.071269487750556,
+   "us_to_1A": 67.84772151620759
+  },
+  {
+   "case": "c1-like, 24 V 30 kHz",
+   "L_uH": 650.0,
+   "volts": 24,
+   "peak_A": 0.4164556744594826,
+   "pp_A": 0.08026531414091248,
+   "rms_A": 0.37571485202056776,
+   "heat_ratio": 1.0038161779828416,
+   "on_us": 2.338541666666667,
+   "two_leg": {
+    "peak_A": 0.3954016782599016,
+    "heat_ratio": 1.0009547588367587
+   },
+   "stuck_on_A": 5.3452115812917596,
+   "stuck_on_W": 128.28507795100222,
+   "us_to_1A": 29.98493078249483
+  },
+  {
+   "case": "x1-like, 24 V 15 kHz",
+   "L_uH": 650.0,
+   "volts": 24,
+   "peak_A": 0.46047162186626245,
+   "pp_A": 0.1603924754539126,
+   "rms_A": 0.3778428264339133,
+   "heat_ratio": 1.0152192105782636,
+   "on_us": 4.677083333333334,
+   "two_leg": {
+    "peak_A": 0.4164556744594826,
+    "heat_ratio": 1.0038161779828416
+   },
+   "stuck_on_A": 5.3452115812917596,
+   "stuck_on_W": 128.28507795100222,
+   "us_to_1A": 29.98493078249483
+  },
+  {
+   "case": "x1-like, 48 V 15 kHz",
+   "L_uH": 650.0,
+   "volts": 48,
+   "peak_A": 0.4641907533085105,
+   "pp_A": 0.1665352823966436,
+   "rms_A": 0.37806115258788703,
+   "heat_ratio": 1.016392782905469,
+   "on_us": 2.338541666666667,
+   "two_leg": {
+    "peak_A": 0.41813751388250275,
+    "heat_ratio": 1.0041097655989062
+   },
+   "stuck_on_A": 10.690423162583519,
+   "stuck_on_W": 513.1403118040089,
+   "us_to_1A": 14.21751430154708
+  },
+  {
+   "case": "48 V, 40 kHz",
+   "L_uH": 650.0,
+   "volts": 48,
+   "peak_A": 0.4070770772860691,
+   "pp_A": 0.06248271587338711,
+   "rms_A": 0.37543338014325206,
+   "heat_ratio": 1.0023126963611562,
+   "on_us": 0.876953125,
+   "two_leg": {
+    "peak_A": 0.3908306794950529,
+    "heat_ratio": 1.0005784041320167
+   },
+   "stuck_on_A": 10.690423162583519,
+   "stuck_on_W": 513.1403118040089,
+   "us_to_1A": 14.21751430154708
+  }
+ ],
+ "cards": {
+  "area_cm2": {
+   "P-m4": 79.08,
+   "arm-m4": 92.04,
+   "H-m4": 104.44
+  },
+  "mass_g": {
+   "P-m4": 64.9552,
+   "arm-m4": 82.2576,
+   "H-m4": 90.9536
+  },
+  "lots": {
+   "P-m4": [
+    9,
+    17,
+    85,
+    169,
+    843,
+    1685
+   ],
+   "arm-m4": [
+    9,
+    17,
+    85,
+    169,
+    843,
+    1685
+   ],
+   "H-m4": [
+    9,
+    17,
+    85,
+    169,
+    843,
+    1685
+   ]
+  },
+  "robots": [
+   {
+    "joints": 24,
+    "mix": [
+     8,
+     8,
+     8
+    ],
+    "robots": 1,
+    "three_sizes_USD": 5506.35616,
+    "one_size_USD": 5509.836851812612,
+    "extra_USD": 3.4806918126114397,
+    "extra_percent": 0.06317232081865311,
+    "extra_percent_other_fit": -1.5311765332026646
+   },
+   {
+    "joints": 24,
+    "mix": [
+     8,
+     8,
+     8
+    ],
+    "robots": 10,
+    "three_sizes_USD": 4366.80848,
+    "one_size_USD": 5021.965559928032,
+    "extra_USD": 655.1570799280325,
+    "extra_percent": 13.045829807272142,
+    "extra_percent_other_fit": 12.961299842484207
+   },
+   {
+    "joints": 24,
+    "mix": [
+     8,
+     8,
+     8
+    ],
+    "robots": 100,
+    "three_sizes_USD": 4243.2964,
+    "one_size_USD": 4996.765439999999,
+    "extra_USD": 753.469039999999,
+    "extra_percent": 15.079135673817005,
+    "extra_percent_other_fit": 15.079135673817005
+   },
+   {
+    "joints": 48,
+    "mix": [
+     16,
+     16,
+     16
+    ],
+    "robots": 1,
+    "three_sizes_USD": 9606.43376,
+    "one_size_USD": 10590.280658802816,
+    "extra_USD": 983.8468988028162,
+    "extra_percent": 9.290092779411152,
+    "extra_percent_other_fit": 7.946184246674614
+   },
+   {
+    "joints": 48,
+    "mix": [
+     16,
+     16,
+     16
+    ],
+    "robots": 10,
+    "three_sizes_USD": 8565.49152,
+    "one_size_USD": 10018.307691116433,
+    "extra_USD": 1452.816171116434,
+    "extra_percent": 14.501612606734911,
+    "extra_percent_other_fit": 14.425179818644299
+   },
+   {
+    "joints": 48,
+    "mix": [
+     16,
+     16,
+     16
+    ],
+    "robots": 100,
+    "three_sizes_USD": 8481.58192,
+    "one_size_USD": 9993.530879999998,
+    "extra_USD": 1511.948959999998,
+    "extra_percent": 15.12927691078489,
+    "extra_percent_other_fit": 15.12927691078489
+   },
+   {
+    "joints": 48,
+    "mix": [
+     24,
+     16,
+     8
+    ],
+    "robots": 1,
+    "three_sizes_USD": 9274.281962858271,
+    "one_size_USD": 10590.280658802816,
+    "extra_USD": 1315.998695944545,
+    "extra_percent": 12.426476109022335,
+    "extra_percent_other_fit": 11.733934132722412
+   },
+   {
+    "joints": 48,
+    "mix": [
+     24,
+     16,
+     8
+    ],
+    "robots": 10,
+    "three_sizes_USD": 8131.766789348806,
+    "one_size_USD": 10018.307691116433,
+    "extra_USD": 1886.5409017676275,
+    "extra_percent": 18.83093392550207,
+    "extra_percent_other_fit": 18.82372335066024
+   },
+   {
+    "joints": 48,
+    "mix": [
+     24,
+     16,
+     8
+    ],
+    "robots": 100,
+    "three_sizes_USD": 8021.42864,
+    "one_size_USD": 9993.530879999998,
+    "extra_USD": 1972.1022399999983,
+    "extra_percent": 19.73378842453728,
+    "extra_percent_other_fit": 19.73378842453728
+   }
+  ]
+ },
+ "hand16": {
+  "x1 board": {
+   "total_g": 380.8,
+   "area_cm2": 501.76,
+   "shoulder_Nm": 2.2413888
+  },
+  "r5 board": {
+   "total_g": 160.0,
+   "area_cm2": 256.0,
+   "shoulder_Nm": 0.94176
+  },
+  "c1 board": {
+   "total_g": 142.4,
+   "area_cm2": 231.04,
+   "shoulder_Nm": 0.8381664
+  },
+  "XL330, motor and gears included": {
+   "total_g": 288.0,
+   "area_cm2": 108.8,
+   "shoulder_Nm": 1.6951679999999998
+  },
+  "project heavy card": {
+   "total_g": 1455.2,
+   "area_cm2": 1671.04,
+   "shoulder_Nm": 8.5653072
+  },
+  "project finger card": {
+   "total_g": 1039.36,
+   "area_cm2": 1265.28,
+   "shoulder_Nm": 6.117672959999999
+  }
+ },
+ "bought": {
+  "r5_over_c1_per_finger_USD": [
+   14,
+   20
+  ],
+  "x1_over_c1_per_finger_USD": [
+   100,
+   106
+  ],
+  "fingers8": [
+   800,
+   848
+  ],
+  "fingers24": [
+   2400,
+   2544
+  ]
+ },
+ "robots": {
+  "24 | 1": {
+   "moteus": 18818.8,
+   "servo+moteus": 17502.9,
+   "servo+smart": 15295.0,
+   "smart": 16237.7,
+   "custom lean": 19191.1,
+   "servo+moteus saves": 1315.8999999999978,
+   "servo+moteus hours at $100": 13.158999999999978,
+   "servo+smart saves": 3523.7999999999993,
+   "servo+smart hours at $100": 35.23799999999999
+  },
+  "24 | 10": {
+   "moteus": 18335.4,
+   "servo+moteus": 17058.3,
+   "servo+smart": 15024.6,
+   "smart": 15967.3,
+   "custom lean": 17875.8,
+   "servo+moteus saves": 1277.1000000000022,
+   "servo+moteus hours at $100": 12.771000000000022,
+   "servo+smart saves": 3310.800000000001,
+   "servo+smart hours at $100": 33.10800000000001
+  },
+  "24 | 100": {
+   "moteus": 18069.9,
+   "servo+moteus": 16831.5,
+   "servo+smart": 14972.0,
+   "smart": 15914.7,
+   "custom lean": 17700.9,
+   "servo+moteus saves": 1238.4000000000015,
+   "servo+moteus hours at $100": 12.384000000000015,
+   "servo+smart saves": 3097.9000000000015,
+   "servo+smart hours at $100": 30.979000000000013
+  },
+  "48 | 1": {
+   "moteus": 36872.1,
+   "servo+moteus": 34275.0,
+   "servo+smart": 30207.6,
+   "smart": 32135.9,
+   "custom lean": 36691.7,
+   "servo+moteus saves": 2597.0999999999985,
+   "servo+moteus hours at $100": 25.970999999999986,
+   "servo+smart saves": 6664.5,
+   "servo+smart hours at $100": 66.645
+  },
+  "48 | 10": {
+   "moteus": 36165.0,
+   "servo+moteus": 33645.3,
+   "servo+smart": 29926.4,
+   "smart": 31854.7,
+   "custom lean": 35497.5,
+   "servo+moteus saves": 2519.699999999997,
+   "servo+moteus hours at $100": 25.19699999999997,
+   "servo+smart saves": 6238.5999999999985,
+   "servo+smart hours at $100": 62.38599999999999
+  },
+  "48 | 100": {
+   "moteus": 36137.1,
+   "servo+moteus": 33617.4,
+   "servo+smart": 29898.5,
+   "smart": 31826.8,
+   "custom lean": 35395.4,
+   "servo+moteus saves": 2519.699999999997,
+   "servo+moteus hours at $100": 25.19699999999997,
+   "servo+smart saves": 6238.5999999999985,
+   "servo+smart hours at $100": 62.38599999999999
+  },
+  "48 hands | 1": {
+   "moteus": 31008.7,
+   "servo+moteus": 27091.6,
+   "servo+smart": 23429.1,
+   "smart": 26343.0,
+   "custom lean": 31468.3,
+   "servo+moteus saves": 3917.100000000002,
+   "servo+moteus hours at $100": 39.17100000000002,
+   "servo+smart saves": 7579.600000000002,
+   "servo+smart hours at $100": 75.79600000000002
+  },
+  "48 hands | 10": {
+   "moteus": 30419.9,
+   "servo+moteus": 26619.0,
+   "servo+smart": 23208.1,
+   "smart": 26122.0,
+   "custom lean": 30355.4,
+   "servo+moteus saves": 3800.9000000000015,
+   "servo+moteus hours at $100": 38.009000000000015,
+   "servo+smart saves": 7211.800000000003,
+   "servo+smart hours at $100": 72.11800000000002
+  },
+  "48 hands | 100": {
+   "moteus": 30301.2,
+   "servo+moteus": 26500.3,
+   "servo+smart": 23186.2,
+   "smart": 26100.1,
+   "custom lean": 30265.0,
+   "servo+moteus saves": 3800.9000000000015,
+   "servo+moteus hours at $100": 38.009000000000015,
+   "servo+smart saves": 7115.0,
+   "servo+smart hours at $100": 71.15
+  }
+ },
+ "spares": [
+  {
+   "failures_per_year": 0.02,
+   "mix": [
+    8,
+    8,
+    8
+   ],
+   "one_type": 2,
+   "one_type_USD": 350,
+   "one_type_r5_USD": 178,
+   "three_types": 3,
+   "three_types_USD": 338
+  },
+  {
+   "failures_per_year": 0.02,
+   "mix": [
+    24,
+    16,
+    8
+   ],
+   "one_type": 3,
+   "one_type_USD": 525,
+   "one_type_r5_USD": 267,
+   "three_types": 5,
+   "three_types_USD": 501
+  },
+  {
+   "failures_per_year": 0.05,
+   "mix": [
+    8,
+    8,
+    8
+   ],
+   "one_type": 3,
+   "one_type_USD": 525,
+   "one_type_r5_USD": 267,
+   "three_types": 6,
+   "three_types_USD": 676
+  },
+  {
+   "failures_per_year": 0.05,
+   "mix": [
+    24,
+    16,
+    8
+   ],
+   "one_type": 5,
+   "one_type_USD": 875,
+   "one_type_r5_USD": 445,
+   "three_types": 9,
+   "three_types_USD": 908
+  },
+  {
+   "failures_per_year": 0.1,
+   "mix": [
+    8,
+    8,
+    8
+   ],
+   "one_type": 5,
+   "one_type_USD": 875,
+   "one_type_r5_USD": 445,
+   "three_types": 9,
+   "three_types_USD": 1014
+  },
+  {
+   "failures_per_year": 0.1,
+   "mix": [
+    24,
+    16,
+    8
+   ],
+   "one_type": 9,
+   "one_type_USD": 1575,
+   "one_type_r5_USD": 801,
+   "three_types": 14,
+   "three_types_USD": 1409
+  }
+ ],
+ "software": {
+  "lines": {
+   "core": 183,
+   "dynamixel_drive": 85,
+   "feetech_drive": 65,
+   "moteus_drive": 70,
+   "vesc_drive": 81
+  },
+  "test_lines": 362,
+  "stand_in_lines": 186,
+  "vendor_moteus_library_raw_lines": 2843,
+  "moteus_settings_documented": 83,
+  "vesc_motor_settings": 180,
+  "vesc_hardware_headers": 326,
+  "moteus_board_families": 5,
+  "moteus_family_tests": 113
+ },
+ "wire": {
+  "Dynamixel XL330": {
+   "bytes": 139,
+   "replies": 4,
+   "baud": 4000000.0,
+   "us_each": 347.5,
+   "max_Hz_16": 179.85611510791367,
+   "max_Hz_16_default_reply_delay": 26.62406815761448
+  },
+  "Feetech ST3215": {
+   "bytes": 49,
+   "replies": 2,
+   "baud": 1000000.0,
+   "us_each": 490.0,
+   "max_Hz_16": 127.55102040816327,
+   "max_Hz_16_default_reply_delay": 127.55102040816327
+  }
+ }
+}

@@ -1,0 +1,370 @@
+{
+"label": "our simulation, reduced arm model",
+"machines": 72,
+"hours": 72,
+"faster": 5,
+"moves": 244476,
+"pushes": 7318,
+"arrangements": {
+"old": {
+"name": "watcher as first tested",
+"torque_removed": {
+"count": 10,
+"hours": 72.0,
+"per_500h": 13.888888888888888,
+"upper_95": 35.92689456379167
+},
+"of_those_before_the_brake_grips": {
+"count": 1,
+"hours": 72.0,
+"per_500h": 1.3888888888888888,
+"upper_95": 22.300644899975584
+},
+"pauses": {
+"count": 182,
+"hours": 72.0,
+"per_500h": 430.5555555555556,
+"upper_95": 511.19323027834395
+},
+"machines_with_a_removal": 8,
+"removed_by": {
+"off command": 4,
+"too fast": 5,
+"drive silent": 1
+},
+"removed_during": {
+"bus blocked": 1,
+"push": 9
+},
+"paused_by": {
+"off command": 117,
+"too fast": 32,
+"drive silent": 33
+},
+"paused_during": {
+"nothing near": 27,
+"host pause": 5,
+"bus blocked": 31,
+"push": 114,
+"new load": 5
+},
+"moved_over_10deg_with_good_brakes": {
+"count": 2,
+"hours": 72.0,
+"per_500h": 2.7777777777777777,
+"upper_95": 23.787839119559113
+},
+"falls_if_brakes_dead": {
+"count": 150,
+"hours": 72.0,
+"per_500h": 375.0,
+"upper_95": 452.7611121435837
+},
+"slips_over_10deg_but_held_if_brakes_dead": {
+"count": 0,
+"hours": 72.0,
+"per_500h": 0.0,
+"upper_95": 20.803696344124926
+},
+"worst_more_deg": 26.8659910136843
+},
+"a": {
+"name": "watcher with the known mistakes fixed",
+"torque_removed": {
+"count": 0,
+"hours": 72.0,
+"per_500h": 0.0,
+"upper_95": 20.803696344124926
+},
+"of_those_before_the_brake_grips": {
+"count": 0,
+"hours": 72.0,
+"per_500h": 0.0,
+"upper_95": 20.803696344124926
+},
+"pauses": {
+"count": 192,
+"hours": 72.0,
+"per_500h": 444.4444444444444,
+"upper_95": 525.4000387075367
+},
+"machines_with_a_removal": 0,
+"removed_by": {},
+"removed_during": {},
+"paused_by": {
+"off command": 121,
+"too fast": 37,
+"drive silent": 34
+},
+"paused_during": {
+"nothing near": 27,
+"host pause": 5,
+"bus blocked": 32,
+"push": 123,
+"new load": 5
+},
+"moved_over_10deg_with_good_brakes": {
+"count": 0,
+"hours": 72.0,
+"per_500h": 0.0,
+"upper_95": 20.803696344124926
+},
+"falls_if_brakes_dead": {
+"count": 60,
+"hours": 72.0,
+"per_500h": 105.55555555555556,
+"upper_95": 144.8958736829169
+},
+"slips_over_10deg_but_held_if_brakes_dead": {
+"count": 10,
+"hours": 72.0,
+"per_500h": 13.888888888888888,
+"upper_95": 35.92689456379167
+},
+"worst_more_deg": 0.0
+},
+"b": {
+"name": "checks inside the drive, card on wires only",
+"torque_removed": {
+"count": 0,
+"hours": 72.0,
+"per_500h": 0.0,
+"upper_95": 20.803696344124926
+},
+"of_those_before_the_brake_grips": {
+"count": 0,
+"hours": 72.0,
+"per_500h": 0.0,
+"upper_95": 20.803696344124926
+},
+"pauses": {
+"count": 1,
+"hours": 72.0,
+"per_500h": 1.3888888888888888,
+"upper_95": 22.300644899975584
+},
+"machines_with_a_removal": 0,
+"removed_by": {},
+"removed_during": {},
+"paused_by": {
+"fault wire": 1
+},
+"paused_during": {
+"fault-wire glitch": 1
+},
+"moved_over_10deg_with_good_brakes": {
+"count": 0,
+"hours": 72.0,
+"per_500h": 0.0,
+"upper_95": 20.803696344124926
+},
+"falls_if_brakes_dead": {
+"count": 0,
+"hours": 72.0,
+"per_500h": 0.0,
+"upper_95": 20.803696344124926
+},
+"slips_over_10deg_but_held_if_brakes_dead": {
+"count": 0,
+"hours": 72.0,
+"per_500h": 0.0,
+"upper_95": 20.803696344124926
+},
+"worst_more_deg": 0.0
+},
+"c": {
+"name": "output angle sensor only",
+"torque_removed": {
+"count": 0,
+"hours": 72.0,
+"per_500h": 0.0,
+"upper_95": 20.803696344124926
+},
+"of_those_before_the_brake_grips": {
+"count": 0,
+"hours": 72.0,
+"per_500h": 0.0,
+"upper_95": 20.803696344124926
+},
+"pauses": {
+"count": 34,
+"hours": 72.0,
+"per_500h": 47.22222222222222,
+"upper_95": 72.82540132273736
+},
+"machines_with_a_removal": 0,
+"removed_by": {},
+"removed_during": {},
+"paused_by": {
+"drive silent": 34
+},
+"paused_during": {
+"bus blocked": 32,
+"push": 2
+},
+"moved_over_10deg_with_good_brakes": {
+"count": 0,
+"hours": 72.0,
+"per_500h": 0.0,
+"upper_95": 20.803696344124926
+},
+"falls_if_brakes_dead": {
+"count": 0,
+"hours": 72.0,
+"per_500h": 0.0,
+"upper_95": 20.803696344124926
+},
+"slips_over_10deg_but_held_if_brakes_dead": {
+"count": 0,
+"hours": 72.0,
+"per_500h": 0.0,
+"upper_95": 20.803696344124926
+},
+"worst_more_deg": 0.0
+},
+"d": {
+"name": "graded card, all rules",
+"torque_removed": {
+"count": 0,
+"hours": 72.0,
+"per_500h": 0.0,
+"upper_95": 20.803696344124926
+},
+"of_those_before_the_brake_grips": {
+"count": 0,
+"hours": 72.0,
+"per_500h": 0.0,
+"upper_95": 20.803696344124926
+},
+"pauses": {
+"count": 194,
+"hours": 72.0,
+"per_500h": 452.77777777777777,
+"upper_95": 534.691936837939
+},
+"machines_with_a_removal": 0,
+"removed_by": {},
+"removed_during": {},
+"paused_by": {
+"off command": 124,
+"too fast": 36,
+"drive silent": 34
+},
+"paused_during": {
+"nothing near": 27,
+"host pause": 5,
+"bus blocked": 32,
+"push": 124,
+"new load": 6
+},
+"moved_over_10deg_with_good_brakes": {
+"count": 0,
+"hours": 72.0,
+"per_500h": 0.0,
+"upper_95": 20.803696344124926
+},
+"falls_if_brakes_dead": {
+"count": 0,
+"hours": 72.0,
+"per_500h": 0.0,
+"upper_95": 20.803696344124926
+},
+"slips_over_10deg_but_held_if_brakes_dead": {
+"count": 52,
+"hours": 72.0,
+"per_500h": 72.22222222222223,
+"upper_95": 100.22193763850532
+},
+"worst_more_deg": 0.0
+},
+"f": {
+"name": "graded card plus checks inside the drive",
+"torque_removed": {
+"count": 0,
+"hours": 72.0,
+"per_500h": 0.0,
+"upper_95": 20.803696344124926
+},
+"of_those_before_the_brake_grips": {
+"count": 0,
+"hours": 72.0,
+"per_500h": 0.0,
+"upper_95": 20.803696344124926
+},
+"pauses": {
+"count": 52,
+"hours": 72.0,
+"per_500h": 88.88888888888889,
+"upper_95": 125.31773072492217
+},
+"machines_with_a_removal": 0,
+"removed_by": {},
+"removed_during": {},
+"paused_by": {
+"off command": 51,
+"fault wire": 1
+},
+"paused_during": {
+"nothing near": 3,
+"push": 48,
+"fault-wire glitch": 1
+},
+"moved_over_10deg_with_good_brakes": {
+"count": 0,
+"hours": 72.0,
+"per_500h": 0.0,
+"upper_95": 20.803696344124926
+},
+"falls_if_brakes_dead": {
+"count": 0,
+"hours": 72.0,
+"per_500h": 0.0,
+"upper_95": 20.803696344124926
+},
+"slips_over_10deg_but_held_if_brakes_dead": {
+"count": 20,
+"hours": 72.0,
+"per_500h": 27.777777777777775,
+"upper_95": 51.33190566902423
+},
+"worst_more_deg": 0.0
+}
+},
+"top": {
+"track": [
+0.07837,
+0.09947,
+0.1194
+],
+"fast": [
+3.315,
+2.885,
+5.544
+],
+"over": [
+5.522,
+7.286,
+6.624
+],
+"cross": [
+0.01203,
+0.01324,
+0.01382
+],
+"law": [
+10.02,
+5.646,
+0.8581
+],
+"quiet": [
+2.0,
+2.0,
+2.0
+]
+},
+"top_winding_gap": [
+119.7,
+189.8,
+88.24
+]
+}

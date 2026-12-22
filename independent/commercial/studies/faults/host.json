@@ -1,0 +1,219 @@
+{
+"label": "our simulation; moteus vendor code executed",
+"finger": {
+"limit_a": [
+0.3529023400203988,
+0.05406665643482836
+],
+"development_units": 8,
+"selection_units": 8,
+"selection_runs": 32,
+"selection_false_alarms": 0,
+"found": {
+"encoder frozen | still": {
+"units": 4,
+"drive_stopped_itself": 0,
+"host_first": 0,
+"slowest_s": null
+},
+"encoder frozen | moving": {
+"units": 4,
+"drive_stopped_itself": 4,
+"host_first": 0,
+"slowest_s": null
+},
+"current sensor stuck | still": {
+"units": 4,
+"drive_stopped_itself": 0,
+"host_first": 3,
+"slowest_s": 0.010000000000000007
+},
+"current sensor stuck | moving": {
+"units": 4,
+"drive_stopped_itself": 0,
+"host_first": 4,
+"slowest_s": 0.052000000000000046
+},
+"current sensor at half gain | still": {
+"units": 4,
+"drive_stopped_itself": 0,
+"host_first": 1,
+"slowest_s": 0.003000000000000001
+},
+"current sensor at half gain | moving": {
+"units": 4,
+"drive_stopped_itself": 0,
+"host_first": 0,
+"slowest_s": null
+},
+"phase open | still": {
+"units": 4,
+"drive_stopped_itself": 0,
+"host_first": 3,
+"slowest_s": 0.003000000000000001
+},
+"phase open | moving": {
+"units": 4,
+"drive_stopped_itself": 0,
+"host_first": 4,
+"slowest_s": 0.026000000000000023
+},
+"encoder slipped half a turn | still": {
+"units": 4,
+"drive_stopped_itself": 4,
+"host_first": 0,
+"slowest_s": null
+},
+"encoder slipped half a turn | moving": {
+"units": 4,
+"drive_stopped_itself": 4,
+"host_first": 0,
+"slowest_s": null
+}
+}
+},
+"arm": {
+"limit_a": [
+2.3838377951982452,
+0.21644401136232527
+],
+"development_units": 8,
+"selection_units": 8,
+"selection_runs": 32,
+"selection_false_alarms": 0,
+"found": {
+"encoder frozen | still": {
+"units": 4,
+"drive_stopped_itself": 0,
+"host_first": 0,
+"slowest_s": null
+},
+"encoder frozen | moving": {
+"units": 4,
+"drive_stopped_itself": 4,
+"host_first": 4,
+"slowest_s": 0.003000000000000001
+},
+"current sensor stuck | still": {
+"units": 4,
+"drive_stopped_itself": 2,
+"host_first": 4,
+"slowest_s": 0.002
+},
+"current sensor stuck | moving": {
+"units": 4,
+"drive_stopped_itself": 2,
+"host_first": 4,
+"slowest_s": 0.006000000000000004
+},
+"current sensor at half gain | still": {
+"units": 4,
+"drive_stopped_itself": 0,
+"host_first": 2,
+"slowest_s": 0.002
+},
+"current sensor at half gain | moving": {
+"units": 4,
+"drive_stopped_itself": 0,
+"host_first": 2,
+"slowest_s": 0.002
+},
+"phase open | still": {
+"units": 4,
+"drive_stopped_itself": 0,
+"host_first": 4,
+"slowest_s": 0.002
+},
+"phase open | moving": {
+"units": 4,
+"drive_stopped_itself": 1,
+"host_first": 4,
+"slowest_s": 0.003000000000000001
+},
+"encoder slipped half a turn | still": {
+"units": 4,
+"drive_stopped_itself": 4,
+"host_first": 0,
+"slowest_s": null
+},
+"encoder slipped half a turn | moving": {
+"units": 4,
+"drive_stopped_itself": 4,
+"host_first": 0,
+"slowest_s": null
+}
+}
+},
+"heavy": {
+"limit_a": [
+6.627088305174487,
+0.6033559031844103
+],
+"development_units": 8,
+"selection_units": 8,
+"selection_runs": 32,
+"selection_false_alarms": 0,
+"found": {
+"encoder frozen | still": {
+"units": 4,
+"drive_stopped_itself": 0,
+"host_first": 0,
+"slowest_s": null
+},
+"encoder frozen | moving": {
+"units": 4,
+"drive_stopped_itself": 4,
+"host_first": 4,
+"slowest_s": 0.003000000000000001
+},
+"current sensor stuck | still": {
+"units": 4,
+"drive_stopped_itself": 1,
+"host_first": 4,
+"slowest_s": 0.002
+},
+"current sensor stuck | moving": {
+"units": 4,
+"drive_stopped_itself": 0,
+"host_first": 4,
+"slowest_s": 0.002
+},
+"current sensor at half gain | still": {
+"units": 4,
+"drive_stopped_itself": 0,
+"host_first": 4,
+"slowest_s": 0.003000000000000001
+},
+"current sensor at half gain | moving": {
+"units": 4,
+"drive_stopped_itself": 0,
+"host_first": 4,
+"slowest_s": 0.002
+},
+"phase open | still": {
+"units": 4,
+"drive_stopped_itself": 2,
+"host_first": 4,
+"slowest_s": 0.002
+},
+"phase open | moving": {
+"units": 4,
+"drive_stopped_itself": 4,
+"host_first": 4,
+"slowest_s": 0.002
+},
+"encoder slipped half a turn | still": {
+"units": 4,
+"drive_stopped_itself": 4,
+"host_first": 0,
+"slowest_s": null
+},
+"encoder slipped half a turn | moving": {
+"units": 4,
+"drive_stopped_itself": 4,
+"host_first": 0,
+"slowest_s": null
+}
+}
+}
+}

@@ -1,0 +1,912 @@
+{
+ "label": "estimate",
+ "date": "2026-12-21",
+ "ranges": {
+  "good": [
+   0.74,
+   0.93,
+   0.98
+  ],
+  "parts": [
+   0.85,
+   1.0,
+   1.4
+  ],
+  "bare": [
+   0.6,
+   1.0,
+   2.0
+  ],
+  "fees": [
+   0.9,
+   1.0,
+   1.5
+  ],
+  "landed": [
+   1.05,
+   1.1,
+   1.4
+  ],
+  "minutes": [
+   8.0,
+   20.0,
+   60.0
+  ],
+  "labour": [
+   30.0,
+   45.0,
+   90.0
+  ]
+ },
+ "designs": {
+  "moteus-c1": {
+   "lines": 39,
+   "parts_per_board": 96,
+   "exact_listed": 26,
+   "swapped_generic": 12,
+   "not_listed": [
+    "XT30PW-M"
+   ],
+   "axes": 1,
+   "at": {
+    "30": {
+     "on_plan": 76.9,
+     "median": 103.1,
+     "free_labour": 60.4,
+     "low": 80.3,
+     "high": 138.4,
+     "per_axis": 76.9,
+     "lines_short": 11,
+     "weak_share": 0.075,
+     "short_both": 8,
+     "median_if_weak_prices_halve": 101.0,
+     "parts": 42.4,
+     "bare": 2.8,
+     "fees": 9.7,
+     "test": 16.5,
+     "starts": 33,
+     "bought": 65,
+     "median_dear_processor": 103.1
+    },
+    "100": {
+     "on_plan": 52.5,
+     "median": 73.3,
+     "free_labour": 36.3,
+     "low": 54.5,
+     "high": 105.6,
+     "per_axis": 52.5,
+     "lines_short": 12,
+     "weak_share": 0.454,
+     "short_both": 10,
+     "median_if_weak_prices_halve": 65.3,
+     "parts": 26.2,
+     "bare": 1.4,
+     "fees": 5.4,
+     "test": 16.2,
+     "starts": 108,
+     "bought": 61,
+     "median_dear_processor": 87.4
+    },
+    "500": {
+     "on_plan": 45.5,
+     "median": 64.5,
+     "free_labour": 29.4,
+     "low": 46.3,
+     "high": 96.7,
+     "per_axis": 45.5,
+     "lines_short": 13,
+     "weak_share": 0.689,
+     "short_both": 12,
+     "median_if_weak_prices_halve": 54.0,
+     "parts": 23.1,
+     "bare": 0.9,
+     "fees": 2.7,
+     "test": 16.1,
+     "starts": 538,
+     "bought": 61,
+     "median_dear_processor": 79.2
+    }
+   }
+  },
+  "moteus-r5": {
+   "lines": 45,
+   "parts_per_board": 116,
+   "exact_listed": 29,
+   "swapped_generic": 14,
+   "not_listed": [
+    "XT30PW-M",
+    "MA600GQE-0000"
+   ],
+   "axes": 1,
+   "at": {
+    "30": {
+     "on_plan": 96.4,
+     "median": 127.4,
+     "free_labour": 79.9,
+     "low": 100.4,
+     "high": 164.1,
+     "per_axis": 96.4,
+     "lines_short": 12,
+     "weak_share": 0.359,
+     "short_both": 10,
+     "median_if_weak_prices_halve": 112.8,
+     "parts": 58.9,
+     "bare": 2.9,
+     "fees": 10.8,
+     "test": 16.5,
+     "starts": 33,
+     "bought": 79,
+     "median_dear_processor": 127.4
+    },
+    "100": {
+     "on_plan": 63.2,
+     "median": 86.4,
+     "free_labour": 47.0,
+     "low": 65.5,
+     "high": 119.8,
+     "per_axis": 63.2,
+     "lines_short": 14,
+     "weak_share": 0.582,
+     "short_both": 11,
+     "median_if_weak_prices_halve": 71.9,
+     "parts": 36.0,
+     "bare": 1.4,
+     "fees": 5.2,
+     "test": 16.2,
+     "starts": 108,
+     "bought": 69,
+     "median_dear_processor": 100.6
+    },
+    "500": {
+     "on_plan": 55.6,
+     "median": 77.2,
+     "free_labour": 39.4,
+     "low": 57.2,
+     "high": 110.2,
+     "per_axis": 55.6,
+     "lines_short": 15,
+     "weak_share": 0.571,
+     "short_both": 12,
+     "median_if_weak_prices_halve": 64.6,
+     "parts": 32.0,
+     "bare": 1.0,
+     "fees": 2.9,
+     "test": 16.1,
+     "starts": 538,
+     "bought": 69,
+     "median_dear_processor": 91.8
+    }
+   }
+  },
+  "moteus-x1": {
+   "lines": 51,
+   "parts_per_board": 153,
+   "exact_listed": 38,
+   "swapped_generic": 11,
+   "not_listed": [
+    "XT30PW-M",
+    "MA600GQE-0000"
+   ],
+   "axes": 1,
+   "at": {
+    "30": {
+     "on_plan": 134.5,
+     "median": 174.4,
+     "free_labour": 118.0,
+     "low": 141.2,
+     "high": 219.6,
+     "per_axis": 134.5,
+     "lines_short": 15,
+     "weak_share": 0.161,
+     "short_both": 11,
+     "median_if_weak_prices_halve": 165.4,
+     "parts": 86.5,
+     "bare": 9.2,
+     "fees": 11.6,
+     "test": 16.5,
+     "starts": 33,
+     "bought": 165,
+     "median_dear_processor": 174.4
+    },
+    "100": {
+     "on_plan": 101.7,
+     "median": 135.2,
+     "free_labour": 85.5,
+     "low": 107.5,
+     "high": 174.2,
+     "per_axis": 101.7,
+     "lines_short": 17,
+     "weak_share": 0.421,
+     "short_both": 13,
+     "median_if_weak_prices_halve": 116.0,
+     "parts": 65.5,
+     "bare": 6.8,
+     "fees": 5.4,
+     "test": 16.2,
+     "starts": 108,
+     "bought": 155,
+     "median_dear_processor": 149.2
+    },
+    "500": {
+     "on_plan": 86.5,
+     "median": 116.3,
+     "free_labour": 70.4,
+     "low": 90.7,
+     "high": 152.3,
+     "per_axis": 86.5,
+     "lines_short": 17,
+     "weak_share": 0.408,
+     "short_both": 13,
+     "median_if_weak_prices_halve": 100.9,
+     "parts": 54.8,
+     "bare": 6.0,
+     "fees": 3.1,
+     "test": 16.1,
+     "starts": 538,
+     "bought": 155,
+     "median_dear_processor": 130.8
+    }
+   }
+  },
+  "moteus-n1": {
+   "lines": 48,
+   "parts_per_board": 155,
+   "exact_listed": 34,
+   "swapped_generic": 13,
+   "not_listed": [
+    "XT30PW-M"
+   ],
+   "axes": 1,
+   "at": {
+    "30": {
+     "on_plan": 110.4,
+     "median": 145.0,
+     "free_labour": 93.9,
+     "low": 115.3,
+     "high": 183.4,
+     "per_axis": 110.4,
+     "lines_short": 13,
+     "weak_share": 0.059,
+     "short_both": 9,
+     "median_if_weak_prices_halve": 142.2,
+     "parts": 70.4,
+     "bare": 3.9,
+     "fees": 11.1,
+     "test": 16.5,
+     "starts": 33,
+     "bought": 139,
+     "median_dear_processor": 145.0
+    },
+    "100": {
+     "on_plan": 83.7,
+     "median": 112.2,
+     "free_labour": 67.5,
+     "low": 87.4,
+     "high": 147.6,
+     "per_axis": 83.7,
+     "lines_short": 16,
+     "weak_share": 0.446,
+     "short_both": 11,
+     "median_if_weak_prices_halve": 96.1,
+     "parts": 53.7,
+     "bare": 2.4,
+     "fees": 5.2,
+     "test": 16.2,
+     "starts": 108,
+     "bought": 129,
+     "median_dear_processor": 126.5
+    },
+    "500": {
+     "on_plan": 73.0,
+     "median": 98.9,
+     "free_labour": 56.8,
+     "low": 75.7,
+     "high": 133.4,
+     "per_axis": 73.0,
+     "lines_short": 16,
+     "weak_share": 0.394,
+     "short_both": 11,
+     "median_if_weak_prices_halve": 86.5,
+     "parts": 46.6,
+     "bare": 2.0,
+     "fees": 3.1,
+     "test": 16.1,
+     "starts": 538,
+     "bought": 129,
+     "median_dear_processor": 113.5
+    }
+   }
+  },
+  "moteus-r4.11": {
+   "lines": 38,
+   "parts_per_board": 102,
+   "exact_listed": 25,
+   "swapped_generic": 12,
+   "not_listed": [
+    "XT30XT30PW_MALE"
+   ],
+   "axes": 1,
+   "at": {
+    "30": {
+     "on_plan": 94.1,
+     "median": 124.5,
+     "free_labour": 77.6,
+     "low": 98.1,
+     "high": 161.3,
+     "per_axis": 94.1,
+     "lines_short": 11,
+     "weak_share": 0.21,
+     "short_both": 10,
+     "median_if_weak_prices_halve": 116.1,
+     "parts": 57.2,
+     "bare": 3.3,
+     "fees": 10.1,
+     "test": 16.5,
+     "starts": 33,
+     "bought": 86,
+     "median_dear_processor": 124.5
+    },
+    "100": {
+     "on_plan": 69.2,
+     "median": 93.2,
+     "free_labour": 53.0,
+     "low": 71.9,
+     "high": 126.4,
+     "per_axis": 69.2,
+     "lines_short": 13,
+     "weak_share": 0.462,
+     "short_both": 11,
+     "median_if_weak_prices_halve": 80.4,
+     "parts": 40.6,
+     "bare": 1.8,
+     "fees": 5.8,
+     "test": 16.2,
+     "starts": 108,
+     "bought": 78,
+     "median_dear_processor": 107.2
+    },
+    "500": {
+     "on_plan": 60.8,
+     "median": 83.7,
+     "free_labour": 44.6,
+     "low": 62.8,
+     "high": 117.1,
+     "per_axis": 60.8,
+     "lines_short": 13,
+     "weak_share": 0.427,
+     "short_both": 11,
+     "median_if_weak_prices_halve": 72.9,
+     "parts": 36.4,
+     "bare": 1.4,
+     "fees": 2.8,
+     "test": 16.1,
+     "starts": 538,
+     "bought": 78,
+     "median_dear_processor": 98.2
+    }
+   }
+  },
+  "VESC6-open": {
+   "lines": 43,
+   "parts_per_board": 115,
+   "exact_listed": 43,
+   "swapped_generic": 0,
+   "not_listed": [],
+   "axes": 1,
+   "at": {
+    "30": {
+     "on_plan": 70.8,
+     "median": 96.1,
+     "free_labour": 54.3,
+     "low": 75.2,
+     "high": 130.3,
+     "per_axis": 70.8,
+     "lines_short": 0,
+     "weak_share": 0.0,
+     "short_both": 0,
+     "median_if_weak_prices_halve": 96.1,
+     "parts": 38.1,
+     "bare": 4.7,
+     "fees": 6.6,
+     "test": 16.5,
+     "starts": 33,
+     "bought": 74
+    },
+    "100": {
+     "on_plan": 61.0,
+     "median": 83.8,
+     "free_labour": 44.8,
+     "low": 63.6,
+     "high": 117.0,
+     "per_axis": 61.0,
+     "lines_short": 0,
+     "weak_share": 0.0,
+     "short_both": 0,
+     "median_if_weak_prices_halve": 83.8,
+     "parts": 34.1,
+     "bare": 3.3,
+     "fees": 3.3,
+     "test": 16.2,
+     "starts": 108,
+     "bought": 74
+    },
+    "500": {
+     "on_plan": 56.1,
+     "median": 78.0,
+     "free_labour": 39.9,
+     "low": 58.2,
+     "high": 110.2,
+     "per_axis": 56.1,
+     "lines_short": 3,
+     "weak_share": 0.545,
+     "short_both": 3,
+     "median_if_weak_prices_halve": 66.2,
+     "parts": 31.5,
+     "bare": 2.8,
+     "fees": 2.0,
+     "test": 16.1,
+     "starts": 538,
+     "bought": 74
+    }
+   }
+  },
+  "CheapFOCer2": {
+   "lines": 52,
+   "parts_per_board": 164,
+   "exact_listed": 52,
+   "swapped_generic": 0,
+   "not_listed": [],
+   "axes": 1,
+   "at": {
+    "30": {
+     "on_plan": 61.4,
+     "median": 84.0,
+     "free_labour": 44.9,
+     "low": 64.2,
+     "high": 116.9,
+     "per_axis": 61.4,
+     "lines_short": 8,
+     "weak_share": 0.461,
+     "short_both": 8,
+     "median_if_weak_prices_halve": 74.6,
+     "parts": 30.0,
+     "bare": 2.6,
+     "fees": 8.2,
+     "test": 16.5,
+     "starts": 33,
+     "bought": null
+    },
+    "100": {
+     "on_plan": 51.9,
+     "median": 72.7,
+     "free_labour": 35.7,
+     "low": 54.0,
+     "high": 104.8,
+     "per_axis": 51.9,
+     "lines_short": 8,
+     "weak_share": 0.467,
+     "short_both": 8,
+     "median_if_weak_prices_halve": 64.5,
+     "parts": 26.1,
+     "bare": 1.9,
+     "fees": 4.5,
+     "test": 16.2,
+     "starts": 108,
+     "bought": null
+    },
+    "500": {
+     "on_plan": 48.0,
+     "median": 67.8,
+     "free_labour": 31.9,
+     "low": 49.1,
+     "high": 100.1,
+     "per_axis": 48.0,
+     "lines_short": 8,
+     "weak_share": 0.475,
+     "short_both": 8,
+     "median_if_weak_prices_halve": 60.1,
+     "parts": 24.5,
+     "bare": 1.6,
+     "fees": 2.8,
+     "test": 16.1,
+     "starts": 538,
+     "bought": null
+    }
+   }
+  },
+  "MiniCheetah-V4": {
+   "lines": 25,
+   "parts_per_board": 56,
+   "exact_listed": 22,
+   "swapped_generic": 0,
+   "not_listed": [
+    "LDFM33PUR",
+    "CL05A105MP5NNNC",
+    "CGA2B3X7R1H473M050BD"
+   ],
+   "axes": 1,
+   "at": {
+    "30": {
+     "on_plan": 70.0,
+     "median": 94.6,
+     "free_labour": 53.5,
+     "low": 73.0,
+     "high": 128.7,
+     "per_axis": 70.0,
+     "lines_short": 9,
+     "weak_share": 0.347,
+     "short_both": 9,
+     "median_if_weak_prices_halve": 85.7,
+     "parts": 37.8,
+     "bare": 2.9,
+     "fees": 7.9,
+     "test": 16.5,
+     "starts": 33,
+     "bought": 60
+    },
+    "100": {
+     "on_plan": 58.2,
+     "median": 80.5,
+     "free_labour": 42.0,
+     "low": 60.3,
+     "high": 113.4,
+     "per_axis": 58.2,
+     "lines_short": 10,
+     "weak_share": 0.358,
+     "short_both": 9,
+     "median_if_weak_prices_halve": 72.3,
+     "parts": 32.5,
+     "bare": 1.5,
+     "fees": 4.2,
+     "test": 16.2,
+     "starts": 108,
+     "bought": 60
+    },
+    "500": {
+     "on_plan": 54.2,
+     "median": 75.4,
+     "free_labour": 38.1,
+     "low": 55.8,
+     "high": 108.5,
+     "per_axis": 54.2,
+     "lines_short": 11,
+     "weak_share": 0.399,
+     "short_both": 10,
+     "median_if_weak_prices_halve": 66.9,
+     "parts": 31.2,
+     "bare": 1.0,
+     "fees": 2.4,
+     "test": 16.1,
+     "starts": 538,
+     "bought": 60
+    }
+   }
+  },
+  "uOmodri": {
+   "lines": 53,
+   "parts_per_board": 224,
+   "exact_listed": 47,
+   "swapped_generic": 0,
+   "not_listed": [
+    "GRM033C71A104KE14D",
+    "GRM033C81A105ME05D",
+    "Conn_01x03",
+    "Conn_01x02",
+    "TMS320F28388D",
+    "MPM3804GG"
+   ],
+   "axes": 2,
+   "at": {
+    "30": {
+     "on_plan": 383.6,
+     "median": 474.3,
+     "free_labour": 367.1,
+     "low": 386.3,
+     "high": 596.2,
+     "per_axis": 191.8,
+     "lines_short": 30,
+     "weak_share": 0.853,
+     "short_both": 30,
+     "median_if_weak_prices_halve": 300.2,
+     "parts": 309.3,
+     "bare": 8.1,
+     "fees": 16.3,
+     "test": 16.5,
+     "starts": 33,
+     "bought": null
+    },
+    "100": {
+     "on_plan": 356.9,
+     "median": 444.9,
+     "free_labour": 340.7,
+     "low": 361.3,
+     "high": 558.6,
+     "per_axis": 178.4,
+     "lines_short": 32,
+     "weak_share": 0.865,
+     "short_both": 32,
+     "median_if_weak_prices_halve": 274.4,
+     "parts": 295.9,
+     "bare": 4.7,
+     "fees": 9.1,
+     "test": 16.2,
+     "starts": 108,
+     "bought": null
+    },
+    "500": {
+     "on_plan": 344.4,
+     "median": 429.6,
+     "free_labour": 328.2,
+     "low": 348.4,
+     "high": 541.0,
+     "per_axis": 172.2,
+     "lines_short": 37,
+     "weak_share": 0.973,
+     "short_both": 37,
+     "median_if_weak_prices_halve": 242.7,
+     "parts": 289.2,
+     "bare": 3.5,
+     "fees": 5.7,
+     "test": 16.1,
+     "starts": 538,
+     "bought": null
+    }
+   }
+  },
+  "SimpleFOC-DriveShield": {
+   "lines": 14,
+   "parts_per_board": 45,
+   "exact_listed": 13,
+   "swapped_generic": 0,
+   "not_listed": [
+    "C17702750"
+   ],
+   "axes": 1,
+   "at": {
+    "30": {
+     "on_plan": 42.7,
+     "median": 61.2,
+     "free_labour": 26.2,
+     "low": 43.8,
+     "high": 92.5,
+     "per_axis": 42.7,
+     "lines_short": 3,
+     "weak_share": 0.219,
+     "short_both": 3,
+     "median_if_weak_prices_halve": 59.3,
+     "parts": 13.3,
+     "bare": 3.6,
+     "fees": 6.9,
+     "test": 16.5,
+     "starts": 33,
+     "bought": null
+    },
+    "100": {
+     "on_plan": 36.6,
+     "median": 54.0,
+     "free_labour": 20.4,
+     "low": 36.8,
+     "high": 85.2,
+     "per_axis": 36.6,
+     "lines_short": 3,
+     "weak_share": 0.236,
+     "short_both": 3,
+     "median_if_weak_prices_halve": 52.1,
+     "parts": 11.9,
+     "bare": 2.2,
+     "fees": 4.4,
+     "test": 16.2,
+     "starts": 108,
+     "bought": null
+    },
+    "500": {
+     "on_plan": 33.0,
+     "median": 49.3,
+     "free_labour": 16.8,
+     "low": 32.3,
+     "high": 80.1,
+     "per_axis": 33.0,
+     "lines_short": 3,
+     "weak_share": 0.252,
+     "short_both": 3,
+     "median_if_weak_prices_halve": 47.5,
+     "parts": 11.1,
+     "bare": 1.7,
+     "fees": 2.5,
+     "test": 16.1,
+     "starts": 538,
+     "bought": null
+    }
+   }
+  },
+  "ODrive-v3.4-48V": {
+   "lines": 39,
+   "parts_per_board": 180,
+   "exact_listed": 35,
+   "swapped_generic": 0,
+   "not_listed": [
+    "Header 5",
+    "Header 18",
+    "Header 12",
+    "M3 Spade Terminal"
+   ],
+   "axes": 2,
+   "at": {
+    "30": {
+     "on_plan": 88.7,
+     "median": 117.4,
+     "free_labour": 72.2,
+     "low": 92.9,
+     "high": 153.7,
+     "per_axis": 44.4,
+     "lines_short": 13,
+     "weak_share": 0.317,
+     "short_both": 13,
+     "median_if_weak_prices_halve": 106.5,
+     "parts": 50.9,
+     "bare": 5.8,
+     "fees": 8.9,
+     "test": 16.5,
+     "starts": 33,
+     "bought": null
+    },
+    "100": {
+     "on_plan": 71.5,
+     "median": 97.5,
+     "free_labour": 55.3,
+     "low": 75.0,
+     "high": 131.6,
+     "per_axis": 35.8,
+     "lines_short": 13,
+     "weak_share": 0.276,
+     "short_both": 13,
+     "median_if_weak_prices_halve": 89.6,
+     "parts": 41.1,
+     "bare": 4.4,
+     "fees": 4.8,
+     "test": 16.2,
+     "starts": 108,
+     "bought": null
+    },
+    "500": {
+     "on_plan": 66.0,
+     "median": 90.7,
+     "free_labour": 49.9,
+     "low": 69.2,
+     "high": 124.6,
+     "per_axis": 33.0,
+     "lines_short": 16,
+     "weak_share": 0.625,
+     "short_both": 16,
+     "median_if_weak_prices_halve": 74.1,
+     "parts": 38.4,
+     "bare": 3.9,
+     "fees": 3.1,
+     "test": 16.1,
+     "starts": 538,
+     "bought": null
+    }
+   }
+  }
+ },
+ "lot_that_repays_copy_unchanged": {
+  "moteus-c1": {
+   "paid_on_plan": 953,
+   "paid_median": null,
+   "paid_median_if_weak_prices_halve": 1757,
+   "paid_median_dear_processor": null,
+   "unpaid_on_plan": 91,
+   "unpaid_median": 131
+  },
+  "moteus-r5": {
+   "paid_on_plan": 987,
+   "paid_median": null,
+   "paid_median_if_weak_prices_halve": 1931,
+   "paid_median_dear_processor": null,
+   "unpaid_on_plan": 112,
+   "unpaid_median": 159
+  },
+  "moteus-r4.11": {
+   "paid_on_plan": 813,
+   "paid_median": null,
+   "paid_median_if_weak_prices_halve": 1841,
+   "paid_median_dear_processor": null,
+   "unpaid_on_plan": 87,
+   "unpaid_median": 137
+  },
+  "moteus-n1": {
+   "paid_on_plan": 290,
+   "paid_median": 520,
+   "paid_median_if_weak_prices_halve": 382,
+   "paid_median_dear_processor": 867,
+   "unpaid_on_plan": 49,
+   "unpaid_median": 72
+  },
+  "moteus-x1": {
+   "paid_on_plan": 255,
+   "paid_median": 443,
+   "paid_median_if_weak_prices_halve": 336,
+   "paid_median_dear_processor": 634,
+   "unpaid_on_plan": 45,
+   "unpaid_median": 66
+  }
+ },
+ "on_plan_at_revision_e_yield_and_no_shipping": {
+  "moteus-c1": 48.3,
+  "moteus-r5": 57.8,
+  "moteus-r4.11": 63.3,
+  "moteus-n1": 76.2,
+  "moteus-x1": 92.2
+ },
+ "oneoff_USD": {
+  "copy unchanged": [
+   7200,
+   15500,
+   37000
+  ],
+  "copy with a stop connector": [
+   14500,
+   30000,
+   75000
+  ],
+  "changed x1 (mincustom C + hub + clamp, less A + clamp)": [
+   59000,
+   123000,
+   300000
+  ]
+ },
+ "revision_e_lean": {
+  "P": {
+   "30": 98.6,
+   "100": 94.8,
+   "500": 91.3
+  },
+  "H": {
+   "30": 141.5,
+   "100": 137.5,
+   "500": 132.5
+  }
+ },
+ "anchors": {
+  "Cheap FOCer 2, 5 boards": {
+   "reported": 24.0,
+   "model": 58.5,
+   "source": "README, about 120 USD for 5 with components, 2020",
+   "input_spread": [
+    57.0,
+    72.9
+   ],
+   "inside": false
+  },
+  "VESC6 open hardware, 5 boards": {
+   "reported": 43.0,
+   "model": 67.2,
+   "source": "README, about 160 GBP for 5, at 1.35 USD",
+   "input_spread": [
+    65.4,
+    84.3
+   ],
+   "inside": false
+  },
+  "Mini Cheetah driver, 10 boards": {
+   "reported": 100.0,
+   "model": 61.0,
+   "source": "designer, 3phase_integrated issue 6",
+   "input_spread": [
+    59.2,
+    76.7
+   ],
+   "inside": false
+  },
+  "Mini Cheetah driver, larger lots (taken as 100)": {
+   "reported": 65.0,
+   "model": 35.5,
+   "source": "designer, 3phase_integrated issue 6",
+   "input_spread": [
+    33.6,
+    45.1
+   ],
+   "inside": false
+  }
+ }
+}

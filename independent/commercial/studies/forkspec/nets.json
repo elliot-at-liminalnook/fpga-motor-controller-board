@@ -1,0 +1,47 @@
+{
+ "c1": {
+  "parts": 125,
+  "unknown_branches": {},
+  "fault_net": [
+   [
+    "R3",
+    "2"
+   ],
+   [
+    "U3",
+    "26"
+   ],
+   [
+    "U4",
+    "25"
+   ]
+  ],
+  "free_top_mm2": 660,
+  "free_bottom_mm2": 996
+ },
+ "x1": {
+  "parts": 187,
+  "unknown_branches": {},
+  "fault_net": [
+   [
+    "R13",
+    "2"
+   ],
+   [
+    "U4",
+    "26"
+   ],
+   [
+    "U5",
+    "26"
+   ]
+  ],
+  "free_top_mm2": 1474,
+  "free_bottom_mm2": 2300
+ },
+ "new_mm2": {
+  "stop": 115.9,
+  "inline": 38.2,
+  "diodes": 175.6
+ }
+}

@@ -1,0 +1,4632 @@
+{
+ "_about": "OUR SIMULATION. Made by studies/commission/study.py table. Units are independent; repeats are not counted as units.",
+ "selection": {
+  "code": [
+   {
+    "identify.py": "0ae389e97a07",
+    "rig.py": "9e9727293269",
+    "study.py": "02629d1bb40d",
+    "tap.cc": "8e4466bbb338"
+   }
+  ],
+  "crashed": [],
+  "units": 3,
+  "outcome": {
+   "healthy": {
+    "motor side only": {
+     "good": 3,
+     "refused": 0,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ push on the end stop": {
+     "good": 3,
+     "refused": 0,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ clamped output": {
+     "good": 3,
+     "refused": 0,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ output encoder": {
+     "good": 3,
+     "refused": 0,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ known weight": {
+     "good": 3,
+     "refused": 0,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ encoder, weight, end stop": {
+     "good": 3,
+     "refused": 0,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ all, with load cell": {
+     "good": 3,
+     "refused": 0,
+     "silent": 0,
+     "needless": 0
+    }
+   },
+   "family": {
+    "motor side only": {
+     "good": 0,
+     "refused": 0,
+     "silent": 0,
+     "needless": 3
+    },
+    "+ push on the end stop": {
+     "good": 0,
+     "refused": 0,
+     "silent": 0,
+     "needless": 3
+    },
+    "+ clamped output": {
+     "good": 0,
+     "refused": 0,
+     "silent": 0,
+     "needless": 3
+    },
+    "+ output encoder": {
+     "good": 0,
+     "refused": 0,
+     "silent": 0,
+     "needless": 3
+    },
+    "+ known weight": {
+     "good": 0,
+     "refused": 0,
+     "silent": 0,
+     "needless": 3
+    },
+    "+ encoder, weight, end stop": {
+     "good": 0,
+     "refused": 0,
+     "silent": 0,
+     "needless": 3
+    },
+    "+ all, with load cell": {
+     "good": 0,
+     "refused": 0,
+     "silent": 0,
+     "needless": 3
+    }
+   },
+   "slip": {
+    "motor side only": {
+     "good": 0,
+     "refused": 0,
+     "silent": 3,
+     "needless": 0
+    },
+    "+ push on the end stop": {
+     "good": 0,
+     "refused": 3,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ clamped output": {
+     "good": 0,
+     "refused": 3,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ output encoder": {
+     "good": 0,
+     "refused": 1,
+     "silent": 2,
+     "needless": 0
+    },
+    "+ known weight": {
+     "good": 0,
+     "refused": 1,
+     "silent": 2,
+     "needless": 0
+    },
+    "+ encoder, weight, end stop": {
+     "good": 0,
+     "refused": 3,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ all, with load cell": {
+     "good": 0,
+     "refused": 3,
+     "silent": 0,
+     "needless": 0
+    }
+   },
+   "spot": {
+    "motor side only": {
+     "good": 0,
+     "refused": 3,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ push on the end stop": {
+     "good": 0,
+     "refused": 3,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ clamped output": {
+     "good": 0,
+     "refused": 3,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ output encoder": {
+     "good": 0,
+     "refused": 3,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ known weight": {
+     "good": 0,
+     "refused": 3,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ encoder, weight, end stop": {
+     "good": 0,
+     "refused": 3,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ all, with load cell": {
+     "good": 0,
+     "refused": 3,
+     "silent": 0,
+     "needless": 0
+    }
+   },
+   "deadcell": {
+    "motor side only": {
+     "good": 3,
+     "refused": 0,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ push on the end stop": {
+     "good": 3,
+     "refused": 0,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ clamped output": {
+     "good": 3,
+     "refused": 0,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ output encoder": {
+     "good": 3,
+     "refused": 0,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ known weight": {
+     "good": 3,
+     "refused": 0,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ encoder, weight, end stop": {
+     "good": 3,
+     "refused": 0,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ all, with load cell": {
+     "good": 0,
+     "refused": 3,
+     "silent": 0,
+     "needless": 0
+    }
+   },
+   "contact": {
+    "motor side only": {
+     "good": 0,
+     "refused": 3,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ push on the end stop": {
+     "good": 0,
+     "refused": 3,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ clamped output": {
+     "good": 0,
+     "refused": 3,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ output encoder": {
+     "good": 0,
+     "refused": 3,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ known weight": {
+     "good": 0,
+     "refused": 3,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ encoder, weight, end stop": {
+     "good": 0,
+     "refused": 3,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ all, with load cell": {
+     "good": 0,
+     "refused": 3,
+     "silent": 0,
+     "needless": 0
+    }
+   },
+   "twin": {
+    "motor side only": {
+     "good": 0,
+     "refused": 0,
+     "silent": 3,
+     "needless": 0
+    },
+    "+ push on the end stop": {
+     "good": 0,
+     "refused": 0,
+     "silent": 3,
+     "needless": 0
+    },
+    "+ clamped output": {
+     "good": 0,
+     "refused": 0,
+     "silent": 3,
+     "needless": 0
+    },
+    "+ output encoder": {
+     "good": 0,
+     "refused": 3,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ known weight": {
+     "good": 0,
+     "refused": 3,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ encoder, weight, end stop": {
+     "good": 0,
+     "refused": 3,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ all, with load cell": {
+     "good": 0,
+     "refused": 3,
+     "silent": 0,
+     "needless": 0
+    }
+   }
+  },
+  "load": {
+   "10": {
+    "can_deliver_nm": 4.13,
+    "push_true_peak_nm": 3.96,
+    "ratio": 10,
+    "stop": 2.78,
+    "clamp": 3.2,
+    "all": 3.2
+   },
+   "11": {
+    "can_deliver_nm": 3.55,
+    "push_true_peak_nm": 3.5,
+    "ratio": 8,
+    "stop": 2.88,
+    "clamp": 2.88,
+    "all": 3.2
+   },
+   "12": {
+    "can_deliver_nm": 3.77,
+    "push_true_peak_nm": 3.77,
+    "ratio": 9,
+    "stop": 2.92,
+    "clamp": 2.92,
+    "all": 3.2
+   }
+  },
+  "slips": {
+   "10": {
+    "limit_nm": 1.85,
+    "proven": {},
+    "refused": [
+     "cell",
+     "clamp",
+     "encoder",
+     "stop",
+     "weight"
+    ]
+   },
+   "11": {
+    "limit_nm": 2.01,
+    "proven": {},
+    "refused": [
+     "cell",
+     "clamp",
+     "stop"
+    ]
+   },
+   "12": {
+    "limit_nm": 2.9,
+    "proven": {},
+    "refused": [
+     "cell",
+     "clamp",
+     "stop"
+    ]
+   }
+  },
+  "stop_creep_mrad": {
+   "10-deadcell": -0.02,
+   "10-family": -0.007,
+   "10-healthy": -0.02,
+   "10-spot": 0.038,
+   "10-twin": -0.015,
+   "11-deadcell": 0.0,
+   "11-family": 0.0,
+   "11-healthy": 0.0,
+   "11-spot": 0.006,
+   "11-twin": -0.0,
+   "12-deadcell": -0.0,
+   "12-family": -0.0,
+   "12-healthy": -0.0,
+   "12-spot": 0.0,
+   "12-twin": 0.0
+  },
+  "wrong_turn_caught": [
+   6,
+   6
+  ],
+  "sweep": {},
+  "after_setup": {
+   "load": {
+    "caught": 3,
+    "units": 3,
+    "d_friction": [
+     0.002,
+     -0.0,
+     0.009
+    ]
+   },
+   "hot": {
+    "caught": 3,
+    "units": 3,
+    "d_friction": [
+     -0.123,
+     -0.142,
+     -0.167
+    ]
+   },
+   "lead": {
+    "caught": 3,
+    "units": 3,
+    "d_friction": [
+     NaN,
+     NaN,
+     NaN
+    ]
+   },
+   "enc": {
+    "caught": 3,
+    "units": 3,
+    "d_friction": [
+     NaN,
+     NaN,
+     NaN
+    ]
+   },
+   "worn": {
+    "caught": 3,
+    "units": 3,
+    "d_friction": [
+     0.218,
+     0.26,
+     0.238
+    ]
+   }
+  },
+  "estimate_errors": {
+   "kt": {
+    "median_abs": 0.002695365239561043,
+    "worst_abs": 0.004496851180211925
+   },
+   "torque_scale": {
+    "median_abs": 0.0027026498680702282,
+    "worst_abs": 0.004517164195354972
+   },
+   "r": {
+    "median_abs": 0.0045267922857203935,
+    "worst_abs": 0.005690151898706697
+   },
+   "l": {
+    "median_abs": 0.4257817824439314,
+    "worst_abs": 0.4266040558171855
+   },
+   "f0": {
+    "median_abs": 0.010528965117042266,
+    "worst_abs": 0.011256204631424738
+   },
+   "f1": {
+    "median_abs": 0.017982858645918864,
+    "worst_abs": 0.019892873840927056
+   },
+   "f0_bare": {
+    "median_abs": 0.02370703566967053,
+    "worst_abs": 0.02416282776846368
+   },
+   "f1_bare": {
+    "median_abs": 0.05158499037164557,
+    "worst_abs": 0.059932571780424146
+   },
+   "grav": {
+    "median_abs": 0.004013087989288122,
+    "worst_abs": 0.007411902864687958
+   },
+   "k_clamp": {
+    "median_abs": 0.13900241776759636,
+    "worst_abs": 0.2812739057142808
+   },
+   "lash_clamp": {
+    "median_abs": 0.0002887321085845423,
+    "worst_abs": 0.000628067499709747
+   },
+   "k_enc": {
+    "median_abs": 0.1307745142496471,
+    "worst_abs": 0.2190204944400087
+   },
+   "lash_enc": {
+    "median_abs": 0.003988994477526073,
+    "worst_abs": 0.013340986913480202
+   },
+   "sag": {
+    "median_abs": 0.01882478416424605,
+    "worst_abs": 0.02977680797937135
+   },
+   "cog_before": {
+    "median_abs": 0.007548349654180675,
+    "worst_abs": 0.0077261205990477215
+   },
+   "cog_after": {
+    "median_abs": 0.0034780260584022847,
+    "worst_abs": 0.0040208342378903195
+   },
+   "c_wind": {
+    "median_abs": null,
+    "worst_abs": null
+   },
+   "ecc1": {
+    "median_abs": 0.00609517171128951,
+    "worst_abs": 0.009943733620338766
+   },
+   "ecc1_true": {
+    "median_abs": 0.013832886638373456,
+    "worst_abs": 0.0163586177778466
+   }
+  },
+  "false_recheck": [
+   0,
+   3
+  ],
+  "seconds": 102.566,
+  "maker_default_accepts": [
+   3,
+   3
+  ],
+  "angle_error_after_maker_fit": [
+   -0.148,
+   -0.111,
+   -0.147
+  ],
+  "weight_ratio": [
+   0.964,
+   0.977,
+   0.955
+  ],
+  "track_healthy": {
+   "hot": {
+    "stock drive": {
+     "median_rms_mrad": 13.137997695056121,
+     "worst_rms_mrad": 17.12053682702354,
+     "failed": 0
+    },
+    "stock drive with integrator": {
+     "median_rms_mrad": 7.091915279718113,
+     "worst_rms_mrad": 9.425481340201237,
+     "failed": 0
+    },
+    "least squares": {
+     "median_rms_mrad": 6.27398233444585,
+     "worst_rms_mrad": 6.729761447612612,
+     "failed": 0
+    },
+    "least squares + recheck": {
+     "median_rms_mrad": 4.529408003161615,
+     "worst_rms_mrad": 4.6248231475847685,
+     "failed": 0
+    }
+   },
+   "hot, stiff": {
+    "stock drive": {
+     "median_rms_mrad": 7.876419428127637,
+     "worst_rms_mrad": 9.067094424300599,
+     "failed": 0
+    },
+    "stock drive with integrator": {
+     "median_rms_mrad": 4.597671349564568,
+     "worst_rms_mrad": 5.277430474280269,
+     "failed": 0
+    },
+    "least squares": {
+     "median_rms_mrad": 4.932605016784456,
+     "worst_rms_mrad": 5.251677045544516,
+     "failed": 0
+    },
+    "least squares + recheck": {
+     "median_rms_mrad": 4.5184160575834005,
+     "worst_rms_mrad": 4.713874058398225,
+     "failed": 0
+    }
+   },
+   "load": {
+    "stock drive": {
+     "median_rms_mrad": 18.765187603532347,
+     "worst_rms_mrad": 24.57702877060897,
+     "failed": 0
+    },
+    "stock drive with integrator": {
+     "median_rms_mrad": 9.577019456485797,
+     "worst_rms_mrad": 12.948040760168519,
+     "failed": 0
+    },
+    "least squares": {
+     "median_rms_mrad": 9.139253423724508,
+     "worst_rms_mrad": 10.28409959739267,
+     "failed": 0
+    },
+    "least squares + recheck": {
+     "median_rms_mrad": 4.803844942910434,
+     "worst_rms_mrad": 5.191874653515293,
+     "failed": 0
+    }
+   },
+   "load, stiff": {
+    "stock drive": {
+     "median_rms_mrad": 10.255243292137518,
+     "worst_rms_mrad": 12.235257119104642,
+     "failed": 0
+    },
+    "stock drive with integrator": {
+     "median_rms_mrad": 4.999490219326562,
+     "worst_rms_mrad": 6.001992086848523,
+     "failed": 0
+    },
+    "least squares": {
+     "median_rms_mrad": 6.493280864670289,
+     "worst_rms_mrad": 7.057314158543175,
+     "failed": 0
+    },
+    "least squares + recheck": {
+     "median_rms_mrad": 4.667679149788563,
+     "worst_rms_mrad": 4.99783592889301,
+     "failed": 0
+    }
+   },
+   "as set up": {
+    "maker calibration": {
+     "median_rms_mrad": 15.03587404324472,
+     "worst_rms_mrad": 18.15108084743732,
+     "failed": 0
+    },
+    "maker calibration with integrator": {
+     "median_rms_mrad": 7.722106286731205,
+     "worst_rms_mrad": 10.059604429669507,
+     "failed": 0
+    },
+    "stock drive": {
+     "median_rms_mrad": 14.479427209445268,
+     "worst_rms_mrad": 19.994548550485916,
+     "failed": 0
+    },
+    "stock drive with integrator": {
+     "median_rms_mrad": 8.172250906318697,
+     "worst_rms_mrad": 11.338123193947501,
+     "failed": 0
+    },
+    "least squares": {
+     "median_rms_mrad": 4.618079351814573,
+     "worst_rms_mrad": 4.780724052506408,
+     "failed": 0
+    },
+    "least squares with integrator": {
+     "median_rms_mrad": 4.749944925066296,
+     "worst_rms_mrad": 4.92355580215423,
+     "failed": 0
+    }
+   },
+   "as set up, stiff": {
+    "maker calibration": {
+     "median_rms_mrad": 8.532825163190317,
+     "worst_rms_mrad": 9.316022408831742,
+     "failed": 0
+    },
+    "maker calibration with integrator": {
+     "median_rms_mrad": 4.634775127486972,
+     "worst_rms_mrad": 5.31784159213161,
+     "failed": 0
+    },
+    "stock drive": {
+     "median_rms_mrad": 8.291235488803283,
+     "worst_rms_mrad": 9.987459573918622,
+     "failed": 0
+    },
+    "stock drive with integrator": {
+     "median_rms_mrad": 4.653134917102128,
+     "worst_rms_mrad": 5.533021153033464,
+     "failed": 0
+    },
+    "least squares": {
+     "median_rms_mrad": 4.561656207365014,
+     "worst_rms_mrad": 4.783470040159749,
+     "failed": 0
+    },
+    "least squares with integrator": {
+     "median_rms_mrad": 4.5794226776799025,
+     "worst_rms_mrad": 4.779969684886461,
+     "failed": 0
+    }
+   },
+   "worn": {
+    "stock drive": {
+     "median_rms_mrad": 26.673385879076182,
+     "worst_rms_mrad": 29.165167357037998,
+     "failed": 0
+    },
+    "stock drive with integrator": {
+     "median_rms_mrad": 16.207129571139426,
+     "worst_rms_mrad": 16.82744905984071,
+     "failed": 0
+    },
+    "least squares": {
+     "median_rms_mrad": 12.280492846403327,
+     "worst_rms_mrad": 16.373897996926345,
+     "failed": 0
+    },
+    "least squares + recheck": {
+     "median_rms_mrad": 9.54928891911186,
+     "worst_rms_mrad": 15.816831723794216,
+     "failed": 0
+    }
+   },
+   "worn, stiff": {
+    "stock drive": {
+     "median_rms_mrad": 15.75972913809532,
+     "worst_rms_mrad": 19.271326219455332,
+     "failed": 0
+    },
+    "stock drive with integrator": {
+     "median_rms_mrad": 9.834961404621023,
+     "worst_rms_mrad": 15.420028782820927,
+     "failed": 0
+    },
+    "least squares": {
+     "median_rms_mrad": 9.945035525403233,
+     "worst_rms_mrad": 15.681051998075901,
+     "failed": 0
+    },
+    "least squares + recheck": {
+     "median_rms_mrad": 9.598570697392333,
+     "worst_rms_mrad": 15.710894454728203,
+     "failed": 0
+    }
+   }
+  },
+  "track_healthy_each": {
+   "hot": {
+    "stock drive": {
+     "10": [
+      13.14,
+      26.79
+     ],
+     "11": [
+      17.12,
+      32.79
+     ],
+     "12": [
+      12.87,
+      25.62
+     ]
+    },
+    "stock drive with integrator": {
+     "10": [
+      7.09,
+      21.11
+     ],
+     "11": [
+      9.43,
+      27.46
+     ],
+     "12": [
+      6.15,
+      13.87
+     ]
+    },
+    "least squares": {
+     "10": [
+      4.04,
+      9.29
+     ],
+     "11": [
+      6.73,
+      12.78
+     ],
+     "12": [
+      6.27,
+      14.52
+     ]
+    },
+    "least squares + recheck": {
+     "10": [
+      3.21,
+      5.83
+     ],
+     "11": [
+      4.62,
+      9.87
+     ],
+     "12": [
+      4.53,
+      7.6
+     ]
+    }
+   },
+   "hot, stiff": {
+    "stock drive": {
+     "10": [
+      7.01,
+      13.94
+     ],
+     "11": [
+      9.07,
+      15.81
+     ],
+     "12": [
+      7.88,
+      14.07
+     ]
+    },
+    "stock drive with integrator": {
+     "10": [
+      3.75,
+      10.62
+     ],
+     "11": [
+      5.28,
+      14.01
+     ],
+     "12": [
+      4.6,
+      9.04
+     ]
+    },
+    "least squares": {
+     "10": [
+      3.41,
+      6.82
+     ],
+     "11": [
+      5.25,
+      8.75
+     ],
+     "12": [
+      4.93,
+      9.63
+     ]
+    },
+    "least squares + recheck": {
+     "10": [
+      3.22,
+      5.84
+     ],
+     "11": [
+      4.71,
+      8.56
+     ],
+     "12": [
+      4.52,
+      7.32
+     ]
+    }
+   },
+   "load": {
+    "stock drive": {
+     "10": [
+      17.7,
+      34.83
+     ],
+     "11": [
+      24.58,
+      48.68
+     ],
+     "12": [
+      18.77,
+      38.52
+     ]
+    },
+    "stock drive with integrator": {
+     "10": [
+      9.58,
+      26.57
+     ],
+     "11": [
+      12.95,
+      34.08
+     ],
+     "12": [
+      8.79,
+      22.05
+     ]
+    },
+    "least squares": {
+     "10": [
+      6.76,
+      12.83
+     ],
+     "11": [
+      10.28,
+      15.91
+     ],
+     "12": [
+      9.14,
+      16.29
+     ]
+    },
+    "least squares + recheck": {
+     "10": [
+      3.39,
+      6.63
+     ],
+     "11": [
+      5.19,
+      10.62
+     ],
+     "12": [
+      4.8,
+      7.89
+     ]
+    }
+   },
+   "load, stiff": {
+    "stock drive": {
+     "10": [
+      8.92,
+      17.67
+     ],
+     "11": [
+      12.24,
+      21.88
+     ],
+     "12": [
+      10.26,
+      19.86
+     ]
+    },
+    "stock drive with integrator": {
+     "10": [
+      4.22,
+      12.17
+     ],
+     "11": [
+      6.0,
+      16.49
+     ],
+     "12": [
+      5.0,
+      10.81
+     ]
+    },
+    "least squares": {
+     "10": [
+      4.71,
+      8.26
+     ],
+     "11": [
+      7.06,
+      10.44
+     ],
+     "12": [
+      6.49,
+      10.29
+     ]
+    },
+    "least squares + recheck": {
+     "10": [
+      3.35,
+      6.06
+     ],
+     "11": [
+      5.0,
+      8.84
+     ],
+     "12": [
+      4.67,
+      7.41
+     ]
+    }
+   },
+   "as set up": {
+    "maker calibration": {
+     "10": [
+      14.13,
+      27.6
+     ],
+     "11": [
+      18.15,
+      33.28
+     ],
+     "12": [
+      15.04,
+      29.45
+     ]
+    },
+    "maker calibration with integrator": {
+     "10": [
+      7.7,
+      23.75
+     ],
+     "11": [
+      10.06,
+      30.52
+     ],
+     "12": [
+      7.72,
+      21.77
+     ]
+    },
+    "stock drive": {
+     "10": [
+      14.45,
+      28.21
+     ],
+     "11": [
+      19.99,
+      36.56
+     ],
+     "12": [
+      14.48,
+      28.47
+     ]
+    },
+    "stock drive with integrator": {
+     "10": [
+      8.17,
+      24.64
+     ],
+     "11": [
+      11.34,
+      34.53
+     ],
+     "12": [
+      7.44,
+      21.2
+     ]
+    },
+    "least squares": {
+     "10": [
+      3.24,
+      6.18
+     ],
+     "11": [
+      4.78,
+      9.65
+     ],
+     "12": [
+      4.62,
+      7.68
+     ]
+    },
+    "least squares with integrator": {
+     "10": [
+      3.47,
+      6.52
+     ],
+     "11": [
+      4.92,
+      10.5
+     ],
+     "12": [
+      4.75,
+      9.44
+     ]
+    }
+   },
+   "as set up, stiff": {
+    "maker calibration": {
+     "10": [
+      7.35,
+      14.62
+     ],
+     "11": [
+      9.32,
+      16.4
+     ],
+     "12": [
+      8.53,
+      16.18
+     ]
+    },
+    "maker calibration with integrator": {
+     "10": [
+      3.85,
+      11.66
+     ],
+     "11": [
+      5.32,
+      15.49
+     ],
+     "12": [
+      4.63,
+      9.62
+     ]
+    },
+    "stock drive": {
+     "10": [
+      7.42,
+      14.77
+     ],
+     "11": [
+      9.99,
+      17.39
+     ],
+     "12": [
+      8.29,
+      15.6
+     ]
+    },
+    "stock drive with integrator": {
+     "10": [
+      3.94,
+      11.72
+     ],
+     "11": [
+      5.53,
+      16.26
+     ],
+     "12": [
+      4.65,
+      9.38
+     ]
+    },
+    "least squares": {
+     "10": [
+      3.24,
+      5.92
+     ],
+     "11": [
+      4.78,
+      8.46
+     ],
+     "12": [
+      4.56,
+      7.55
+     ]
+    },
+    "least squares with integrator": {
+     "10": [
+      3.31,
+      6.15
+     ],
+     "11": [
+      4.78,
+      8.91
+     ],
+     "12": [
+      4.58,
+      7.85
+     ]
+    }
+   },
+   "worn": {
+    "stock drive": {
+     "10": [
+      19.31,
+      35.18
+     ],
+     "11": [
+      29.17,
+      50.65
+     ],
+     "12": [
+      26.67,
+      45.59
+     ]
+    },
+    "stock drive with integrator": {
+     "10": [
+      11.59,
+      31.58
+     ],
+     "11": [
+      16.21,
+      46.19
+     ],
+     "12": [
+      16.83,
+      36.04
+     ]
+    },
+    "least squares": {
+     "10": [
+      6.87,
+      15.44
+     ],
+     "11": [
+      12.28,
+      24.86
+     ],
+     "12": [
+      16.37,
+      27.78
+     ]
+    },
+    "least squares + recheck": {
+     "10": [
+      5.16,
+      8.26
+     ],
+     "11": [
+      9.55,
+      17.25
+     ],
+     "12": [
+      15.82,
+      22.6
+     ]
+    }
+   },
+   "worn, stiff": {
+    "stock drive": {
+     "10": [
+      10.23,
+      18.97
+     ],
+     "11": [
+      15.76,
+      26.37
+     ],
+     "12": [
+      19.27,
+      29.9
+     ]
+    },
+    "stock drive with integrator": {
+     "10": [
+      5.88,
+      16.52
+     ],
+     "11": [
+      9.83,
+      25.62
+     ],
+     "12": [
+      15.42,
+      24.66
+     ]
+    },
+    "least squares": {
+     "10": [
+      5.44,
+      9.92
+     ],
+     "11": [
+      9.95,
+      18.68
+     ],
+     "12": [
+      15.68,
+      22.75
+     ]
+    },
+    "least squares + recheck": {
+     "10": [
+      5.15,
+      8.41
+     ],
+     "11": [
+      9.6,
+      15.37
+     ],
+     "12": [
+      15.71,
+      20.44
+     ]
+    }
+   }
+  },
+  "predict_healthy": {
+   "hot": {
+    "least squares": 0.16091310735805064
+   },
+   "hot, stiff": {
+    "least squares": 0.15045575712994474
+   },
+   "load": {
+    "least squares": 0.20708968585695925
+   },
+   "load, stiff": {
+    "least squares": 0.21305581962266654
+   },
+   "as set up": {
+    "least squares": 0.08401915959910027
+   },
+   "as set up, stiff": {
+    "least squares": 0.06716348574146674
+   },
+   "worn": {
+    "least squares": 0.2542473859074966
+   },
+   "worn, stiff": {
+    "least squares": 0.2583649829126903
+   }
+  },
+  "push_healthy": {
+   "nameplate only": {
+    "median_rms_nm": 0.40554843570756943,
+    "worst_nm": 0.6656135020853791,
+    "failed": 0
+   },
+   "friction model": {
+    "median_rms_nm": 0.13558624510741077,
+    "worst_nm": 0.4309325216206734,
+    "failed": 0
+   },
+   "20 Hz dither": {
+    "median_rms_nm": 0.0763148737879596,
+    "worst_nm": 0.10918242470701678,
+    "failed": 0
+   }
+  },
+  "units_healthy": 3,
+  "per_joint": {
+   "10-contact": {
+    "true_cell_gain": 0.9854115054859474,
+    "true_drop": 0.10449086599086052,
+    "true_J": 0.0381543240595351,
+    "true_c_wind": 24.113594955533895,
+    "true_r": 0.049808280627944165,
+    "true_fault": {},
+    "cell_gain": null,
+    "sag_at_20a": null,
+    "c_wind": null,
+    "r": 0.05512014807002411,
+    "bare_gravity_error": null
+   },
+   "10-deadcell": {
+    "true_cell_gain": 0.3918485807498961,
+    "true_drop": 0.10449086599086052,
+    "true_J": 0.0381543240595351,
+    "true_c_wind": 24.113594955533895,
+    "true_r": 0.049808280627944165,
+    "true_fault": {},
+    "cell_gain": 0.6744508965169719,
+    "sag_at_20a": 0.6,
+    "c_wind": null,
+    "r": 0.05512014807002411,
+    "bare_gravity_error": 0.0037836049210207
+   },
+   "10-family": {
+    "true_cell_gain": 0.9854115054859474,
+    "true_drop": 0.10449086599086052,
+    "true_J": 0.0381543240595351,
+    "true_c_wind": 24.113594955533895,
+    "true_r": 0.049808280627944165,
+    "true_fault": {
+     "fexp": 0.531766460724554,
+     "asym": 0.1501961314278559,
+     "strib": 0.38521736413664137,
+     "stribw": 3,
+     "wave": 0.25,
+     "wave_k": 7
+    },
+    "cell_gain": 1.027781989574527,
+    "sag_at_20a": 0.07,
+    "c_wind": null,
+    "r": 0.05512189695155679,
+    "bare_gravity_error": 0.01875585646114941
+   },
+   "10-healthy": {
+    "true_cell_gain": 0.9854115054859474,
+    "true_drop": 0.10449086599086052,
+    "true_J": 0.0381543240595351,
+    "true_c_wind": 24.113594955533895,
+    "true_r": 0.049808280627944165,
+    "true_fault": {},
+    "cell_gain": 1.0594602855999906,
+    "sag_at_20a": 0.12,
+    "c_wind": null,
+    "r": 0.05512014807002411,
+    "bare_gravity_error": 0.0037836049210207
+   },
+   "10-slip": {
+    "true_cell_gain": 0.9854115054859474,
+    "true_drop": 0.10449086599086052,
+    "true_J": 0.0381543240595351,
+    "true_c_wind": 24.113594955533895,
+    "true_r": 0.049808280627944165,
+    "true_fault": {
+     "slip": 1.8541316857964325
+    },
+    "cell_gain": null,
+    "sag_at_20a": null,
+    "c_wind": null,
+    "r": 0.05512014807002411,
+    "bare_gravity_error": 0.003040802742377835
+   },
+   "10-spot": {
+    "true_cell_gain": 0.9854115054859474,
+    "true_drop": 0.10449086599086052,
+    "true_J": 0.0381543240595351,
+    "true_c_wind": 24.113594955533895,
+    "true_r": 0.049808280627944165,
+    "true_fault": {
+     "spot": 0.5270658428982162,
+     "spot_at": -0.15049032856963976,
+     "spot_w": 0.058226083696396966
+    },
+    "cell_gain": 1.0668785851033444,
+    "sag_at_20a": 0.12,
+    "c_wind": null,
+    "r": 0.05512014807002411,
+    "bare_gravity_error": -0.0014266301299639128
+   },
+   "10-twin": {
+    "true_cell_gain": 0.9854115054859474,
+    "true_drop": 0.10449086599086052,
+    "true_J": 0.0381543240595351,
+    "true_c_wind": 24.113594955533895,
+    "true_r": 0.049808280627944165,
+    "true_fault": {},
+    "cell_gain": 1.058443199393584,
+    "sag_at_20a": 0.02,
+    "c_wind": null,
+    "r": 0.05512014807002411,
+    "bare_gravity_error": -0.1798251679076467
+   },
+   "11-contact": {
+    "true_cell_gain": 1.0156578611875475,
+    "true_drop": 0.12022319202062864,
+    "true_J": 0.022679665398168465,
+    "true_c_wind": 40.33563065421375,
+    "true_r": 0.04022391000274279,
+    "true_fault": {},
+    "cell_gain": null,
+    "sag_at_20a": null,
+    "c_wind": null,
+    "r": 0.04531164117039026,
+    "bare_gravity_error": null
+   },
+   "11-deadcell": {
+    "true_cell_gain": 0.43431642767985873,
+    "true_drop": 0.12022319202062864,
+    "true_J": 0.022679665398168465,
+    "true_c_wind": 40.33563065421375,
+    "true_r": 0.04022391000274279,
+    "true_fault": {},
+    "cell_gain": 0.6480124322088601,
+    "sag_at_20a": 0.6,
+    "c_wind": null,
+    "r": 0.04531164117039026,
+    "bare_gravity_error": 0.0072099416183335485
+   },
+   "11-family": {
+    "true_cell_gain": 1.0156578611875475,
+    "true_drop": 0.12022319202062864,
+    "true_J": 0.022679665398168465,
+    "true_c_wind": 40.33563065421375,
+    "true_r": 0.04022391000274279,
+    "true_fault": {
+     "fexp": 0.5517472003626882,
+     "asym": 0.1835811354845221,
+     "strib": 0.27669559930852167,
+     "stribw": 3,
+     "wave": 0.25,
+     "wave_k": 7
+    },
+    "cell_gain": 0.9975881815681448,
+    "sag_at_20a": 0.13,
+    "c_wind": null,
+    "r": 0.045263454091738715,
+    "bare_gravity_error": 0.00608238402182848
+   },
+   "11-healthy": {
+    "true_cell_gain": 1.0156578611875475,
+    "true_drop": 0.12022319202062864,
+    "true_J": 0.022679665398168465,
+    "true_c_wind": 40.33563065421375,
+    "true_r": 0.04022391000274279,
+    "true_fault": {},
+    "cell_gain": 1.0114406099976598,
+    "sag_at_20a": 0.15,
+    "c_wind": null,
+    "r": 0.04531164117039026,
+    "bare_gravity_error": 0.0072099416183335485
+   },
+   "11-slip": {
+    "true_cell_gain": 1.0156578611875475,
+    "true_drop": 0.12022319202062864,
+    "true_J": 0.022679665398168465,
+    "true_c_wind": 40.33563065421375,
+    "true_r": 0.04022391000274279,
+    "true_fault": {
+     "slip": 2.013977602901506
+    },
+    "cell_gain": null,
+    "sag_at_20a": null,
+    "c_wind": null,
+    "r": 0.04531164117039026,
+    "bare_gravity_error": 0.008018823559584609
+   },
+   "11-spot": {
+    "true_cell_gain": 1.0156578611875475,
+    "true_drop": 0.12022319202062864,
+    "true_J": 0.022679665398168465,
+    "true_c_wind": 40.33563065421375,
+    "true_r": 0.04022391000274279,
+    "true_fault": {
+     "spot": 0.6069888014507531,
+     "spot_at": -0.2339528387113052,
+     "spot_w": 0.0452034719170226
+    },
+    "cell_gain": 1.0080678307131221,
+    "sag_at_20a": 0.14,
+    "c_wind": null,
+    "r": 0.04531164117039026,
+    "bare_gravity_error": 0.008322335074816722
+   },
+   "11-twin": {
+    "true_cell_gain": 1.0156578611875475,
+    "true_drop": 0.12022319202062864,
+    "true_J": 0.022679665398168465,
+    "true_c_wind": 40.33563065421375,
+    "true_r": 0.04022391000274279,
+    "true_fault": {},
+    "cell_gain": 0.9365639233741323,
+    "sag_at_20a": 0.21,
+    "c_wind": null,
+    "r": 0.04531164117039026,
+    "bare_gravity_error": 0.24949058048037331
+   },
+   "12-contact": {
+    "true_cell_gain": 1.0044717528920826,
+    "true_drop": 0.05882478416424605,
+    "true_J": 0.02895775223236985,
+    "true_c_wind": 46.29168874006714,
+    "true_r": 0.044623876469078116,
+    "true_fault": {},
+    "cell_gain": null,
+    "sag_at_20a": null,
+    "c_wind": null,
+    "r": 0.04984851345026588,
+    "bare_gravity_error": null
+   },
+   "12-deadcell": {
+    "true_cell_gain": 0.5971829927864353,
+    "true_drop": 0.05882478416424605,
+    "true_J": 0.02895775223236985,
+    "true_c_wind": 46.29168874006714,
+    "true_r": 0.044623876469078116,
+    "true_fault": {},
+    "cell_gain": 0.7961887353228824,
+    "sag_at_20a": 0.38,
+    "c_wind": null,
+    "r": 0.04984851345026588,
+    "bare_gravity_error": -0.0007991934434655734
+   },
+   "12-family": {
+    "true_cell_gain": 1.0044717528920826,
+    "true_drop": 0.05882478416424605,
+    "true_J": 0.02895775223236985,
+    "true_c_wind": 46.29168874006714,
+    "true_r": 0.044623876469078116,
+    "true_fault": {
+     "fexp": 0.6630162843086571,
+     "asym": 0.33620525231928894,
+     "strib": 0.38693993915759595,
+     "stribw": 3,
+     "wave": 0.25,
+     "wave_k": 7
+    },
+    "cell_gain": 0.989935912459047,
+    "sag_at_20a": 0.0,
+    "c_wind": null,
+    "r": 0.07119299405884881,
+    "bare_gravity_error": -0.0441868647154664
+   },
+   "12-healthy": {
+    "true_cell_gain": 1.0044717528920826,
+    "true_drop": 0.05882478416424605,
+    "true_J": 0.02895775223236985,
+    "true_c_wind": 46.29168874006714,
+    "true_r": 0.044623876469078116,
+    "true_fault": {},
+    "cell_gain": 0.9618984543018118,
+    "sag_at_20a": 0.04,
+    "c_wind": null,
+    "r": 0.04984851345026588,
+    "bare_gravity_error": -0.0007991934434655734
+   },
+   "12-slip": {
+    "true_cell_gain": 1.0044717528920826,
+    "true_drop": 0.05882478416424605,
+    "true_J": 0.02895775223236985,
+    "true_c_wind": 46.29168874006714,
+    "true_r": 0.044623876469078116,
+    "true_fault": {
+     "slip": 2.9041302744692574
+    },
+    "cell_gain": null,
+    "sag_at_20a": null,
+    "c_wind": null,
+    "r": 0.04984851345026588,
+    "bare_gravity_error": -0.0007991934434655734
+   },
+   "12-spot": {
+    "true_cell_gain": 1.0044717528920826,
+    "true_drop": 0.05882478416424605,
+    "true_J": 0.02895775223236985,
+    "true_c_wind": 46.29168874006714,
+    "true_r": 0.044623876469078116,
+    "true_fault": {
+     "spot": 1.0520651372346286,
+     "spot_at": -0.6155131307982223,
+     "spot_w": 0.05843279269891151
+    },
+    "cell_gain": 0.9492091075223631,
+    "sag_at_20a": 0.04,
+    "c_wind": null,
+    "r": 0.04984851345026588,
+    "bare_gravity_error": 0.006941653327895203
+   },
+   "12-twin": {
+    "true_cell_gain": 1.0044717528920826,
+    "true_drop": 0.05882478416424605,
+    "true_J": 0.02895775223236985,
+    "true_c_wind": 46.29168874006714,
+    "true_r": 0.044623876469078116,
+    "true_fault": {},
+    "cell_gain": 1.0296239280731918,
+    "sag_at_20a": 0.0,
+    "c_wind": null,
+    "r": 0.04984851345026588,
+    "bare_gravity_error": -0.2008705240416907
+   }
+  },
+  "refusals": {
+   "10-contact": [
+    "motor: encoder sweep: timeout, so the rotor could not make a full turn"
+   ],
+   "10-deadcell": [
+    "cell: load cell reads 0.67 of what the motor current implies, while the known weight reads 0.96: cell, or a loss the drive cannot see"
+   ],
+   "10-family": [
+    "motor: sticks at -0.65 rad: 0.23 N.m more friction than elsewhere"
+   ],
+   "10-healthy": [
+    "recheck after hot: friction changed by -0.12 N.m since set-up",
+    "recheck after load: arm load changed by +0.71 N.m since set-up",
+    "recheck after lead: recheck stopped: position error limit",
+    "recheck after enc: recheck stopped: position error limit",
+    "recheck after worn: friction changed by +0.22 N.m since set-up"
+   ],
+   "10-slip": [
+    "encoder: output turns 1.160 times as far as the nameplate ratio says",
+    "encoder: motor and output moved 19 mrad apart between tests: coupling slips",
+    "stop: push on the end stop: motor ran on (outside the angle window), so the coupling slips or the stop gave way",
+    "clamp: clamped test stopped: outside the angle window",
+    "weight: known weight reads 0.69 of its value: wrong ratio, torque constant or a slipping drive",
+    "cell: load-cell test stopped: outside the angle window"
+   ],
+   "10-spot": [
+    "motor: sticks at -0.15 rad: 0.42 N.m more friction than elsewhere"
+   ],
+   "10-twin": [
+    "encoder: output turns 0.903 times as far as the nameplate ratio says",
+    "weight: known weight reads 0.78 of its value: wrong ratio, torque constant or a slipping drive"
+   ],
+   "11-contact": [
+    "motor: stroke stopped early (position error limit) at +0.35 rad: something is in the way, sticking or miswired"
+   ],
+   "11-deadcell": [
+    "cell: load cell reads 0.65 of what the motor current implies, while the known weight reads 0.98: cell, or a loss the drive cannot see"
+   ],
+   "11-family": [
+    "weight: known weight reads 1.03 of its value: wrong ratio, torque constant or a slipping drive",
+    "motor: sticks at -0.25 rad: 0.20 N.m more friction than elsewhere"
+   ],
+   "11-healthy": [
+    "recheck after hot: friction changed by -0.14 N.m since set-up",
+    "recheck after load: arm load changed by +0.71 N.m since set-up",
+    "recheck after lead: recheck stopped: position error limit",
+    "recheck after enc: recheck stopped: position error limit",
+    "recheck after worn: friction changed by +0.26 N.m since set-up"
+   ],
+   "11-slip": [
+    "stop: push on the end stop: motor ran on (speed limit), so the coupling slips or the stop gave way",
+    "clamp: clamped test stopped: outside the angle window",
+    "cell: load-cell test stopped: speed limit"
+   ],
+   "11-spot": [
+    "motor: sticks at +0.25 rad: 0.49 N.m more friction than elsewhere"
+   ],
+   "11-twin": [
+    "encoder: output turns 1.132 times as far as the nameplate ratio says",
+    "weight: known weight reads 1.21 of its value: wrong ratio, torque constant or a slipping drive"
+   ],
+   "12-contact": [
+    "motor: encoder sweep: timeout, so the rotor could not make a full turn"
+   ],
+   "12-deadcell": [
+    "cell: load cell reads 0.80 of what the motor current implies, while the known weight reads 0.96: cell, or a loss the drive cannot see"
+   ],
+   "12-family": [
+    "motor: sticks at -0.70 rad: 0.16 N.m more friction than elsewhere"
+   ],
+   "12-healthy": [
+    "recheck after hot: friction changed by -0.17 N.m since set-up",
+    "recheck after load: arm load changed by +0.70 N.m since set-up",
+    "recheck after lead: recheck stopped: position error limit",
+    "recheck after enc: recheck stopped: position error limit",
+    "recheck after worn: friction changed by +0.24 N.m since set-up"
+   ],
+   "12-slip": [
+    "stop: push on the end stop: motor ran on (speed limit), so the coupling slips or the stop gave way",
+    "clamp: clamped test stopped: outside the angle window",
+    "cell: load-cell test stopped: speed limit"
+   ],
+   "12-spot": [
+    "motor: sticks at -0.60 rad: 0.79 N.m more friction than elsewhere"
+   ],
+   "12-twin": [
+    "encoder: output turns 0.893 times as far as the nameplate ratio says",
+    "weight: known weight reads 0.76 of its value: wrong ratio, torque constant or a slipping drive"
+   ]
+  }
+ },
+ "confirmation": {
+  "code": [
+   {
+    "identify.py": "0ae389e97a07",
+    "rig.py": "9e9727293269",
+    "study.py": "485727baf127",
+    "tap.cc": "8e4466bbb338"
+   }
+  ],
+  "crashed": [],
+  "units": 6,
+  "outcome": {
+   "healthy": {
+    "motor side only": {
+     "good": 6,
+     "refused": 0,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ push on the end stop": {
+     "good": 6,
+     "refused": 0,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ clamped output": {
+     "good": 6,
+     "refused": 0,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ output encoder": {
+     "good": 6,
+     "refused": 0,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ known weight": {
+     "good": 6,
+     "refused": 0,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ encoder, weight, end stop": {
+     "good": 6,
+     "refused": 0,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ all, with load cell": {
+     "good": 6,
+     "refused": 0,
+     "silent": 0,
+     "needless": 0
+    }
+   },
+   "family": {
+    "motor side only": {
+     "good": 2,
+     "refused": 0,
+     "silent": 0,
+     "needless": 4
+    },
+    "+ push on the end stop": {
+     "good": 2,
+     "refused": 0,
+     "silent": 0,
+     "needless": 4
+    },
+    "+ clamped output": {
+     "good": 2,
+     "refused": 0,
+     "silent": 0,
+     "needless": 4
+    },
+    "+ output encoder": {
+     "good": 2,
+     "refused": 0,
+     "silent": 0,
+     "needless": 4
+    },
+    "+ known weight": {
+     "good": 2,
+     "refused": 0,
+     "silent": 0,
+     "needless": 4
+    },
+    "+ encoder, weight, end stop": {
+     "good": 2,
+     "refused": 0,
+     "silent": 0,
+     "needless": 4
+    },
+    "+ all, with load cell": {
+     "good": 2,
+     "refused": 0,
+     "silent": 0,
+     "needless": 4
+    }
+   },
+   "slip": {
+    "motor side only": {
+     "good": 0,
+     "refused": 0,
+     "silent": 6,
+     "needless": 0
+    },
+    "+ push on the end stop": {
+     "good": 1,
+     "refused": 5,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ clamped output": {
+     "good": 1,
+     "refused": 5,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ output encoder": {
+     "good": 0,
+     "refused": 0,
+     "silent": 6,
+     "needless": 0
+    },
+    "+ known weight": {
+     "good": 0,
+     "refused": 0,
+     "silent": 6,
+     "needless": 0
+    },
+    "+ encoder, weight, end stop": {
+     "good": 1,
+     "refused": 5,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ all, with load cell": {
+     "good": 1,
+     "refused": 5,
+     "silent": 0,
+     "needless": 0
+    }
+   },
+   "spot": {
+    "motor side only": {
+     "good": 0,
+     "refused": 6,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ push on the end stop": {
+     "good": 0,
+     "refused": 6,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ clamped output": {
+     "good": 0,
+     "refused": 6,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ output encoder": {
+     "good": 0,
+     "refused": 6,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ known weight": {
+     "good": 0,
+     "refused": 6,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ encoder, weight, end stop": {
+     "good": 0,
+     "refused": 6,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ all, with load cell": {
+     "good": 0,
+     "refused": 6,
+     "silent": 0,
+     "needless": 0
+    }
+   },
+   "deadcell": {
+    "motor side only": {
+     "good": 6,
+     "refused": 0,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ push on the end stop": {
+     "good": 6,
+     "refused": 0,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ clamped output": {
+     "good": 6,
+     "refused": 0,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ output encoder": {
+     "good": 6,
+     "refused": 0,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ known weight": {
+     "good": 6,
+     "refused": 0,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ encoder, weight, end stop": {
+     "good": 6,
+     "refused": 0,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ all, with load cell": {
+     "good": 0,
+     "refused": 6,
+     "silent": 0,
+     "needless": 0
+    }
+   },
+   "contact": {
+    "motor side only": {
+     "good": 0,
+     "refused": 6,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ push on the end stop": {
+     "good": 0,
+     "refused": 6,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ clamped output": {
+     "good": 0,
+     "refused": 6,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ output encoder": {
+     "good": 0,
+     "refused": 6,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ known weight": {
+     "good": 0,
+     "refused": 6,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ encoder, weight, end stop": {
+     "good": 0,
+     "refused": 6,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ all, with load cell": {
+     "good": 0,
+     "refused": 6,
+     "silent": 0,
+     "needless": 0
+    }
+   },
+   "twin": {
+    "motor side only": {
+     "good": 0,
+     "refused": 0,
+     "silent": 6,
+     "needless": 0
+    },
+    "+ push on the end stop": {
+     "good": 0,
+     "refused": 0,
+     "silent": 6,
+     "needless": 0
+    },
+    "+ clamped output": {
+     "good": 0,
+     "refused": 0,
+     "silent": 6,
+     "needless": 0
+    },
+    "+ output encoder": {
+     "good": 0,
+     "refused": 6,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ known weight": {
+     "good": 0,
+     "refused": 6,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ encoder, weight, end stop": {
+     "good": 0,
+     "refused": 6,
+     "silent": 0,
+     "needless": 0
+    },
+    "+ all, with load cell": {
+     "good": 0,
+     "refused": 6,
+     "silent": 0,
+     "needless": 0
+    }
+   }
+  },
+  "load": {
+   "10": {
+    "can_deliver_nm": 3.28,
+    "push_true_peak_nm": 3.32,
+    "ratio": 9,
+    "stop": 3.17,
+    "clamp": 3.17,
+    "all": 3.2
+   },
+   "11": {
+    "can_deliver_nm": 3.1,
+    "push_true_peak_nm": 3.15,
+    "ratio": 8,
+    "stop": 2.53,
+    "clamp": 2.53,
+    "all": 3.02
+   },
+   "12": {
+    "can_deliver_nm": 4.06,
+    "push_true_peak_nm": 3.96,
+    "ratio": 9,
+    "stop": 3.2,
+    "clamp": 3.2,
+    "all": 3.2
+   },
+   "13": {
+    "can_deliver_nm": 2.73,
+    "push_true_peak_nm": 2.74,
+    "ratio": 9,
+    "stop": 1.92,
+    "clamp": 2.43,
+    "all": 2.55
+   },
+   "14": {
+    "can_deliver_nm": 3.59,
+    "push_true_peak_nm": 3.39,
+    "ratio": 8,
+    "stop": 2.93,
+    "clamp": 2.91,
+    "all": 3.2
+   },
+   "15": {
+    "can_deliver_nm": 3.57,
+    "push_true_peak_nm": 3.69,
+    "ratio": 10,
+    "stop": 2.94,
+    "clamp": 2.94,
+    "all": 3.2
+   }
+  },
+  "slips": {
+   "10": {
+    "limit_nm": 2.13,
+    "proven": {},
+    "refused": [
+     "cell",
+     "clamp",
+     "stop"
+    ]
+   },
+   "11": {
+    "limit_nm": 2.33,
+    "proven": {},
+    "refused": [
+     "cell",
+     "clamp",
+     "stop"
+    ]
+   },
+   "12": {
+    "limit_nm": 2.73,
+    "proven": {},
+    "refused": [
+     "cell",
+     "clamp",
+     "stop"
+    ]
+   },
+   "13": {
+    "limit_nm": 3.11,
+    "proven": {
+     "stop": 1.92,
+     "clamp": 2.43,
+     "cell": 2.55
+    },
+    "refused": []
+   },
+   "14": {
+    "limit_nm": 1.67,
+    "proven": {},
+    "refused": [
+     "cell",
+     "clamp",
+     "stop"
+    ]
+   },
+   "15": {
+    "limit_nm": 2.59,
+    "proven": {},
+    "refused": [
+     "cell",
+     "clamp",
+     "stop"
+    ]
+   }
+  },
+  "stop_creep_mrad": {
+   "10-deadcell": 0.0,
+   "10-family": 0.0,
+   "10-healthy": 0.0,
+   "10-spot": 0.0,
+   "10-twin": 0.0,
+   "11-deadcell": 0.0,
+   "11-family": -0.001,
+   "11-healthy": 0.0,
+   "11-spot": 0.0,
+   "11-twin": -0.001,
+   "12-deadcell": 0.001,
+   "12-family": 0.002,
+   "12-healthy": 0.001,
+   "12-spot": 0.01,
+   "12-twin": 0.019,
+   "13-deadcell": 0.0,
+   "13-family": 0.0,
+   "13-healthy": 0.0,
+   "13-slip": 0.0,
+   "13-spot": 0.0,
+   "13-twin": 0.0,
+   "14-deadcell": 0.027,
+   "14-family": 0.0,
+   "14-healthy": 0.027,
+   "14-spot": 0.019,
+   "14-twin": 0.0,
+   "15-deadcell": 0.066,
+   "15-family": 0.154,
+   "15-healthy": 0.066,
+   "15-spot": 0.1,
+   "15-twin": 0.066
+  },
+  "wrong_turn_caught": [
+   11,
+   12
+  ],
+  "sweep": {
+   "slip": {
+    "0.9": {
+     "motor": 0,
+     "stop": 4,
+     "clamp": 4,
+     "encoder": 0,
+     "weight": 0,
+     "cell": 0,
+     "joints": 4
+    },
+    "0.98": {
+     "motor": 0,
+     "stop": 4,
+     "clamp": 4,
+     "encoder": 0,
+     "weight": 0,
+     "cell": 0,
+     "joints": 4
+    },
+    "1.1": {
+     "motor": 0,
+     "stop": 3,
+     "clamp": 3,
+     "encoder": 0,
+     "weight": 0,
+     "cell": 0,
+     "joints": 4
+    },
+    "1.3": {
+     "motor": 0,
+     "stop": 0,
+     "clamp": 1,
+     "encoder": 0,
+     "weight": 0,
+     "cell": 0,
+     "joints": 4
+    }
+   },
+   "cell": {
+    "0.9": {
+     "motor": 0,
+     "stop": 0,
+     "clamp": 0,
+     "encoder": 0,
+     "weight": 0,
+     "cell": 1,
+     "joints": 4
+    },
+    "0.8": {
+     "motor": 0,
+     "stop": 0,
+     "clamp": 0,
+     "encoder": 0,
+     "weight": 0,
+     "cell": 2,
+     "joints": 4
+    },
+    "0.7": {
+     "motor": 0,
+     "stop": 0,
+     "clamp": 0,
+     "encoder": 0,
+     "weight": 0,
+     "cell": 4,
+     "joints": 4
+    },
+    "0.6": {
+     "motor": 0,
+     "stop": 0,
+     "clamp": 0,
+     "encoder": 0,
+     "weight": 0,
+     "cell": 4,
+     "joints": 4
+    },
+    "0.5": {
+     "motor": 0,
+     "stop": 0,
+     "clamp": 0,
+     "encoder": 0,
+     "weight": 0,
+     "cell": 4,
+     "joints": 4
+    }
+   },
+   "spot": {
+    "0.1": {
+     "motor": 0,
+     "stop": 0,
+     "clamp": 0,
+     "encoder": 0,
+     "weight": 0,
+     "cell": 0,
+     "joints": 4
+    },
+    "0.2": {
+     "motor": 1,
+     "stop": 0,
+     "clamp": 0,
+     "encoder": 0,
+     "weight": 0,
+     "cell": 0,
+     "joints": 4
+    },
+    "0.3": {
+     "motor": 4,
+     "stop": 0,
+     "clamp": 0,
+     "encoder": 0,
+     "weight": 0,
+     "cell": 0,
+     "joints": 4
+    }
+   },
+   "ratio": {
+    "0.015": {
+     "motor": 0,
+     "stop": 0,
+     "clamp": 0,
+     "encoder": 0,
+     "weight": 2,
+     "cell": 0,
+     "joints": 4
+    },
+    "0.03": {
+     "motor": 0,
+     "stop": 0,
+     "clamp": 0,
+     "encoder": 1,
+     "weight": 4,
+     "cell": 0,
+     "joints": 4
+    },
+    "0.06": {
+     "motor": 0,
+     "stop": 0,
+     "clamp": 0,
+     "encoder": 4,
+     "weight": 4,
+     "cell": 0,
+     "joints": 4
+    }
+   }
+  },
+  "after_setup": {
+   "load": {
+    "caught": 6,
+    "units": 6,
+    "d_friction": [
+     0.002,
+     -0.002,
+     0.004,
+     0.018,
+     0.006,
+     0.013
+    ]
+   },
+   "hot": {
+    "caught": 5,
+    "units": 6,
+    "d_friction": [
+     -0.067,
+     -0.158,
+     -0.106,
+     -0.187,
+     -0.108,
+     -0.28
+    ]
+   },
+   "lead": {
+    "caught": 6,
+    "units": 6,
+    "d_friction": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN
+    ]
+   },
+   "enc": {
+    "caught": 6,
+    "units": 6,
+    "d_friction": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN
+    ]
+   },
+   "worn": {
+    "caught": 6,
+    "units": 6,
+    "d_friction": [
+     0.14,
+     0.272,
+     0.211,
+     0.45,
+     0.109,
+     0.396
+    ]
+   }
+  },
+  "estimate_errors": {
+   "kt": {
+    "median_abs": 0.006822705523980399,
+    "worst_abs": 0.012604297840169698
+   },
+   "torque_scale": {
+    "median_abs": 0.006859357822025902,
+    "worst_abs": 0.012506119801619864
+   },
+   "r": {
+    "median_abs": 0.005471183137376268,
+    "worst_abs": 0.008261018336979342
+   },
+   "l": {
+    "median_abs": 0.4185148390749609,
+    "worst_abs": 0.4245450665118302
+   },
+   "f0": {
+    "median_abs": 0.009787398455858659,
+    "worst_abs": 0.01348232270337063
+   },
+   "f1": {
+    "median_abs": 0.015126752542329265,
+    "worst_abs": 0.048293269774268954
+   },
+   "f0_bare": {
+    "median_abs": 0.016666008088847203,
+    "worst_abs": 0.02558110332080238
+   },
+   "f1_bare": {
+    "median_abs": 0.051020928148294814,
+    "worst_abs": 0.07403396845833274
+   },
+   "grav": {
+    "median_abs": 0.003731330464023963,
+    "worst_abs": 0.028888886399972336
+   },
+   "k_clamp": {
+    "median_abs": 0.20412009843043066,
+    "worst_abs": 0.52848651656764
+   },
+   "lash_clamp": {
+    "median_abs": 0.00039993494756577,
+    "worst_abs": 0.0006992119385338912
+   },
+   "k_enc": {
+    "median_abs": 0.2918436114072316,
+    "worst_abs": 0.8941718215302565
+   },
+   "lash_enc": {
+    "median_abs": 0.005854670096327584,
+    "worst_abs": 0.009773327827727833
+   },
+   "sag": {
+    "median_abs": 0.09219010317076277,
+    "worst_abs": 0.15382207664757672
+   },
+   "cog_before": {
+    "median_abs": 0.006660301494208385,
+    "worst_abs": 0.009299874197666157
+   },
+   "cog_after": {
+    "median_abs": 0.002507314626882076,
+    "worst_abs": 0.005215989943361087
+   },
+   "c_wind": {
+    "median_abs": null,
+    "worst_abs": null
+   },
+   "ecc1": {
+    "median_abs": 0.006218273520951383,
+    "worst_abs": 0.013004974019387577
+   },
+   "ecc1_true": {
+    "median_abs": 0.009335871580954967,
+    "worst_abs": 0.01586269469739609
+   }
+  },
+  "false_recheck": [
+   0,
+   6
+  ],
+  "seconds": 102.13550000000001,
+  "maker_default_accepts": [
+   6,
+   6
+  ],
+  "angle_error_after_maker_fit": [
+   -0.126,
+   0.106,
+   0.075,
+   -0.164,
+   0.13,
+   0.118
+  ],
+  "weight_ratio": [
+   0.996,
+   0.965,
+   0.989,
+   0.963,
+   0.961,
+   0.962
+  ],
+  "track_healthy": {
+   "hot": {
+    "stock drive": {
+     "median_rms_mrad": 13.036187660003435,
+     "worst_rms_mrad": 15.671424017692052,
+     "failed": 0
+    },
+    "stock drive with integrator": {
+     "median_rms_mrad": 6.752854013277767,
+     "worst_rms_mrad": 8.7788296619675,
+     "failed": 0
+    },
+    "least squares": {
+     "median_rms_mrad": 5.773756538905047,
+     "worst_rms_mrad": 6.642253847443087,
+     "failed": 0
+    },
+    "least squares + recheck": {
+     "median_rms_mrad": 4.123887033249877,
+     "worst_rms_mrad": 4.949857518600482,
+     "failed": 0
+    }
+   },
+   "hot, stiff": {
+    "stock drive": {
+     "median_rms_mrad": 7.464581396498328,
+     "worst_rms_mrad": 8.929807228645886,
+     "failed": 0
+    },
+    "stock drive with integrator": {
+     "median_rms_mrad": 4.472723672212845,
+     "worst_rms_mrad": 5.163847400004697,
+     "failed": 0
+    },
+    "least squares": {
+     "median_rms_mrad": 4.6911198860992265,
+     "worst_rms_mrad": 5.35243774745986,
+     "failed": 0
+    },
+    "least squares + recheck": {
+     "median_rms_mrad": 4.182021742338797,
+     "worst_rms_mrad": 4.981869731250559,
+     "failed": 0
+    }
+   },
+   "load": {
+    "stock drive": {
+     "median_rms_mrad": 20.025367953763045,
+     "worst_rms_mrad": 22.153854000575066,
+     "failed": 0
+    },
+    "stock drive with integrator": {
+     "median_rms_mrad": 9.254190139006049,
+     "worst_rms_mrad": 12.620698757021255,
+     "failed": 0
+    },
+    "least squares": {
+     "median_rms_mrad": 9.154387610984644,
+     "worst_rms_mrad": 10.57498128951901,
+     "failed": 0
+    },
+    "least squares + recheck": {
+     "median_rms_mrad": 4.595207148992593,
+     "worst_rms_mrad": 5.406090253790218,
+     "failed": 0
+    }
+   },
+   "load, stiff": {
+    "stock drive": {
+     "median_rms_mrad": 9.87399189451589,
+     "worst_rms_mrad": 11.612736405103673,
+     "failed": 0
+    },
+    "stock drive with integrator": {
+     "median_rms_mrad": 5.403088793246573,
+     "worst_rms_mrad": 5.869699910943007,
+     "failed": 0
+    },
+    "least squares": {
+     "median_rms_mrad": 6.360600597724647,
+     "worst_rms_mrad": 7.27060294301582,
+     "failed": 0
+    },
+    "least squares + recheck": {
+     "median_rms_mrad": 4.4896968711829714,
+     "worst_rms_mrad": 5.202411272099316,
+     "failed": 0
+    }
+   },
+   "as set up": {
+    "maker calibration": {
+     "median_rms_mrad": 16.01839567185249,
+     "worst_rms_mrad": 19.589036824376407,
+     "failed": 0
+    },
+    "maker calibration with integrator": {
+     "median_rms_mrad": 8.03260438655532,
+     "worst_rms_mrad": 12.20563989316234,
+     "failed": 0
+    },
+    "stock drive": {
+     "median_rms_mrad": 16.13179381284224,
+     "worst_rms_mrad": 18.16324732603911,
+     "failed": 0
+    },
+    "stock drive with integrator": {
+     "median_rms_mrad": 8.021930750951764,
+     "worst_rms_mrad": 11.497082289701748,
+     "failed": 0
+    },
+    "least squares": {
+     "median_rms_mrad": 4.214656454730875,
+     "worst_rms_mrad": 4.981488066390746,
+     "failed": 0
+    },
+    "least squares with integrator": {
+     "median_rms_mrad": 4.42519775951719,
+     "worst_rms_mrad": 5.1034498689277905,
+     "failed": 0
+    }
+   },
+   "as set up, stiff": {
+    "maker calibration": {
+     "median_rms_mrad": 8.370521455901727,
+     "worst_rms_mrad": 10.379747150254934,
+     "failed": 0
+    },
+    "maker calibration with integrator": {
+     "median_rms_mrad": 4.83931621634803,
+     "worst_rms_mrad": 5.437309038252414,
+     "failed": 0
+    },
+    "stock drive": {
+     "median_rms_mrad": 8.148444760885818,
+     "worst_rms_mrad": 9.713457466023725,
+     "failed": 0
+    },
+    "stock drive with integrator": {
+     "median_rms_mrad": 4.697232972561228,
+     "worst_rms_mrad": 5.363932393975306,
+     "failed": 0
+    },
+    "least squares": {
+     "median_rms_mrad": 4.240219272522538,
+     "worst_rms_mrad": 4.961015604637805,
+     "failed": 0
+    },
+    "least squares with integrator": {
+     "median_rms_mrad": 4.295225284009171,
+     "worst_rms_mrad": 5.067044333349808,
+     "failed": 0
+    }
+   },
+   "worn": {
+    "stock drive": {
+     "median_rms_mrad": 26.144715488389572,
+     "worst_rms_mrad": 29.731879409437948,
+     "failed": 0
+    },
+    "stock drive with integrator": {
+     "median_rms_mrad": 15.460421080567434,
+     "worst_rms_mrad": 17.990455333599026,
+     "failed": 0
+    },
+    "least squares": {
+     "median_rms_mrad": 13.421653397223581,
+     "worst_rms_mrad": 15.613266664442248,
+     "failed": 0
+    },
+    "least squares + recheck": {
+     "median_rms_mrad": 9.959152033504822,
+     "worst_rms_mrad": 15.126855148803763,
+     "failed": 0
+    }
+   },
+   "worn, stiff": {
+    "stock drive": {
+     "median_rms_mrad": 15.171835985085274,
+     "worst_rms_mrad": 19.1760462395857,
+     "failed": 0
+    },
+    "stock drive with integrator": {
+     "median_rms_mrad": 10.205849545769318,
+     "worst_rms_mrad": 15.44535350910386,
+     "failed": 0
+    },
+    "least squares": {
+     "median_rms_mrad": 10.593062053208712,
+     "worst_rms_mrad": 15.451206084901433,
+     "failed": 0
+    },
+    "least squares + recheck": {
+     "median_rms_mrad": 10.042244573402911,
+     "worst_rms_mrad": 15.466931480639241,
+     "failed": 0
+    }
+   }
+  },
+  "track_healthy_each": {
+   "hot": {
+    "stock drive": {
+     "10": [
+      11.46,
+      19.04
+     ],
+     "11": [
+      12.91,
+      24.92
+     ],
+     "12": [
+      8.99,
+      17.21
+     ],
+     "13": [
+      15.67,
+      30.49
+     ],
+     "14": [
+      14.14,
+      29.89
+     ],
+     "15": [
+      13.16,
+      27.61
+     ]
+    },
+    "stock drive with integrator": {
+     "10": [
+      6.32,
+      15.64
+     ],
+     "11": [
+      8.78,
+      22.38
+     ],
+     "12": [
+      5.55,
+      15.33
+     ],
+     "13": [
+      7.18,
+      19.57
+     ],
+     "14": [
+      7.44,
+      18.69
+     ],
+     "15": [
+      5.54,
+      13.11
+     ]
+    },
+    "least squares": {
+     "10": [
+      5.53,
+      11.09
+     ],
+     "11": [
+      5.75,
+      14.04
+     ],
+     "12": [
+      4.58,
+      10.83
+     ],
+     "13": [
+      6.64,
+      14.51
+     ],
+     "14": [
+      5.79,
+      13.67
+     ],
+     "15": [
+      6.6,
+      14.64
+     ]
+    },
+    "least squares + recheck": {
+     "10": [
+      4.95,
+      10.05
+     ],
+     "11": [
+      3.17,
+      5.96
+     ],
+     "12": [
+      3.78,
+      6.87
+     ],
+     "13": [
+      4.94,
+      8.31
+     ],
+     "14": [
+      4.47,
+      7.41
+     ],
+     "15": [
+      3.75,
+      5.89
+     ]
+    }
+   },
+   "hot, stiff": {
+    "stock drive": {
+     "10": [
+      7.37,
+      11.28
+     ],
+     "11": [
+      6.58,
+      13.06
+     ],
+     "12": [
+      5.66,
+      10.56
+     ],
+     "13": [
+      8.93,
+      15.96
+     ],
+     "14": [
+      8.27,
+      15.61
+     ],
+     "15": [
+      7.56,
+      14.63
+     ]
+    },
+    "stock drive with integrator": {
+     "10": [
+      4.93,
+      9.16
+     ],
+     "11": [
+      4.01,
+      10.47
+     ],
+     "12": [
+      3.72,
+      7.48
+     ],
+     "13": [
+      5.16,
+      11.8
+     ],
+     "14": [
+      5.0,
+      10.61
+     ],
+     "15": [
+      3.89,
+      7.23
+     ]
+    },
+    "least squares": {
+     "10": [
+      5.07,
+      9.26
+     ],
+     "11": [
+      3.51,
+      7.25
+     ],
+     "12": [
+      3.87,
+      7.98
+     ],
+     "13": [
+      5.35,
+      9.85
+     ],
+     "14": [
+      4.92,
+      8.45
+     ],
+     "15": [
+      4.46,
+      8.36
+     ]
+    },
+    "least squares + recheck": {
+     "10": [
+      4.91,
+      8.98
+     ],
+     "11": [
+      2.97,
+      5.01
+     ],
+     "12": [
+      3.71,
+      6.36
+     ],
+     "13": [
+      4.98,
+      7.57
+     ],
+     "14": [
+      4.57,
+      6.96
+     ],
+     "15": [
+      3.79,
+      5.71
+     ]
+    }
+   },
+   "load": {
+    "stock drive": {
+     "10": [
+      16.32,
+      28.91
+     ],
+     "11": [
+      20.27,
+      37.85
+     ],
+     "12": [
+      14.48,
+      30.58
+     ],
+     "13": [
+      22.15,
+      43.89
+     ],
+     "14": [
+      20.75,
+      44.03
+     ],
+     "15": [
+      19.78,
+      41.51
+     ]
+    },
+    "stock drive with integrator": {
+     "10": [
+      8.2,
+      17.5
+     ],
+     "11": [
+      12.62,
+      30.3
+     ],
+     "12": [
+      7.9,
+      17.63
+     ],
+     "13": [
+      9.95,
+      27.68
+     ],
+     "14": [
+      10.63,
+      23.88
+     ],
+     "15": [
+      8.55,
+      22.79
+     ]
+    },
+    "least squares": {
+     "10": [
+      9.45,
+      14.76
+     ],
+     "11": [
+      9.16,
+      17.17
+     ],
+     "12": [
+      8.66,
+      16.66
+     ],
+     "13": [
+      9.15,
+      14.78
+     ],
+     "14": [
+      10.57,
+      21.8
+     ],
+     "15": [
+      7.66,
+      14.88
+     ]
+    },
+    "least squares + recheck": {
+     "10": [
+      5.41,
+      11.48
+     ],
+     "11": [
+      3.34,
+      7.79
+     ],
+     "12": [
+      4.13,
+      8.05
+     ],
+     "13": [
+      5.11,
+      9.23
+     ],
+     "14": [
+      5.06,
+      8.93
+     ],
+     "15": [
+      4.05,
+      7.44
+     ]
+    }
+   },
+   "load, stiff": {
+    "stock drive": {
+     "10": [
+      9.39,
+      15.72
+     ],
+     "11": [
+      9.57,
+      19.19
+     ],
+     "12": [
+      8.08,
+      15.98
+     ],
+     "13": [
+      11.61,
+      23.09
+     ],
+     "14": [
+      11.29,
+      22.71
+     ],
+     "15": [
+      10.17,
+      20.34
+     ]
+    },
+    "stock drive with integrator": {
+     "10": [
+      5.2,
+      9.96
+     ],
+     "11": [
+      5.87,
+      13.99
+     ],
+     "12": [
+      4.28,
+      9.43
+     ],
+     "13": [
+      5.6,
+      15.05
+     ],
+     "14": [
+      5.84,
+      13.37
+     ],
+     "15": [
+      4.41,
+      11.18
+     ]
+    },
+    "least squares": {
+     "10": [
+      6.86,
+      11.21
+     ],
+     "11": [
+      5.56,
+      9.72
+     ],
+     "12": [
+      5.96,
+      11.67
+     ],
+     "13": [
+      6.76,
+      10.71
+     ],
+     "14": [
+      7.27,
+      12.36
+     ],
+     "15": [
+      5.54,
+      9.55
+     ]
+    },
+    "least squares + recheck": {
+     "10": [
+      5.2,
+      10.03
+     ],
+     "11": [
+      3.07,
+      5.26
+     ],
+     "12": [
+      4.05,
+      7.17
+     ],
+     "13": [
+      5.08,
+      7.83
+     ],
+     "14": [
+      4.93,
+      7.48
+     ],
+     "15": [
+      4.01,
+      6.52
+     ]
+    }
+   },
+   "as set up": {
+    "maker calibration": {
+     "10": [
+      12.2,
+      21.18
+     ],
+     "11": [
+      17.57,
+      34.5
+     ],
+     "12": [
+      10.13,
+      18.9
+     ],
+     "13": [
+      19.59,
+      38.81
+     ],
+     "14": [
+      15.11,
+      31.86
+     ],
+     "15": [
+      16.93,
+      33.69
+     ]
+    },
+    "maker calibration with integrator": {
+     "10": [
+      7.29,
+      18.42
+     ],
+     "11": [
+      12.21,
+      30.02
+     ],
+     "12": [
+      6.75,
+      19.84
+     ],
+     "13": [
+      9.25,
+      27.71
+     ],
+     "14": [
+      8.4,
+      21.36
+     ],
+     "15": [
+      7.67,
+      21.43
+     ]
+    },
+    "stock drive": {
+     "10": [
+      12.13,
+      21.09
+     ],
+     "11": [
+      16.54,
+      32.51
+     ],
+     "12": [
+      10.33,
+      19.38
+     ],
+     "13": [
+      18.16,
+      35.91
+     ],
+     "14": [
+      15.87,
+      33.13
+     ],
+     "15": [
+      16.39,
+      32.79
+     ]
+    },
+    "stock drive with integrator": {
+     "10": [
+      7.29,
+      18.22
+     ],
+     "11": [
+      11.5,
+      28.58
+     ],
+     "12": [
+      6.96,
+      19.52
+     ],
+     "13": [
+      8.63,
+      25.69
+     ],
+     "14": [
+      8.71,
+      21.1
+     ],
+     "15": [
+      7.41,
+      21.14
+     ]
+    },
+    "least squares": {
+     "10": [
+      4.98,
+      10.06
+     ],
+     "11": [
+      3.05,
+      5.43
+     ],
+     "12": [
+      3.67,
+      7.28
+     ],
+     "13": [
+      4.86,
+      8.14
+     ],
+     "14": [
+      4.72,
+      7.79
+     ],
+     "15": [
+      3.71,
+      5.71
+     ]
+    },
+    "least squares with integrator": {
+     "10": [
+      5.08,
+      11.2
+     ],
+     "11": [
+      3.5,
+      7.76
+     ],
+     "12": [
+      3.79,
+      7.58
+     ],
+     "13": [
+      5.1,
+      8.86
+     ],
+     "14": [
+      4.95,
+      9.17
+     ],
+     "15": [
+      3.9,
+      6.43
+     ]
+    }
+   },
+   "as set up, stiff": {
+    "maker calibration": {
+     "10": [
+      7.58,
+      12.21
+     ],
+     "11": [
+      8.15,
+      16.11
+     ],
+     "12": [
+      5.91,
+      12.2
+     ],
+     "13": [
+      10.38,
+      19.62
+     ],
+     "14": [
+      8.59,
+      16.5
+     ],
+     "15": [
+      8.82,
+      17.82
+     ]
+    },
+    "maker calibration with integrator": {
+     "10": [
+      5.0,
+      9.99
+     ],
+     "11": [
+      4.68,
+      13.84
+     ],
+     "12": [
+      3.85,
+      8.52
+     ],
+     "13": [
+      5.44,
+      15.29
+     ],
+     "14": [
+      5.13,
+      11.47
+     ],
+     "15": [
+      4.12,
+      10.54
+     ]
+    },
+    "stock drive": {
+     "10": [
+      7.53,
+      11.97
+     ],
+     "11": [
+      7.76,
+      15.33
+     ],
+     "12": [
+      5.97,
+      12.2
+     ],
+     "13": [
+      9.71,
+      18.08
+     ],
+     "14": [
+      8.85,
+      16.99
+     ],
+     "15": [
+      8.54,
+      17.06
+     ]
+    },
+    "stock drive with integrator": {
+     "10": [
+      4.98,
+      9.91
+     ],
+     "11": [
+      4.41,
+      13.18
+     ],
+     "12": [
+      3.83,
+      8.75
+     ],
+     "13": [
+      5.36,
+      14.37
+     ],
+     "14": [
+      5.25,
+      11.68
+     ],
+     "15": [
+      4.09,
+      10.47
+     ]
+    },
+    "least squares": {
+     "10": [
+      4.91,
+      8.92
+     ],
+     "11": [
+      2.91,
+      4.85
+     ],
+     "12": [
+      3.65,
+      6.84
+     ],
+     "13": [
+      4.96,
+      7.67
+     ],
+     "14": [
+      4.7,
+      7.33
+     ],
+     "15": [
+      3.78,
+      5.9
+     ]
+    },
+    "least squares with integrator": {
+     "10": [
+      4.89,
+      9.68
+     ],
+     "11": [
+      3.01,
+      5.88
+     ],
+     "12": [
+      3.69,
+      6.89
+     ],
+     "13": [
+      5.07,
+      7.86
+     ],
+     "14": [
+      4.74,
+      7.49
+     ],
+     "15": [
+      3.85,
+      6.14
+     ]
+    }
+   },
+   "worn": {
+    "stock drive": {
+     "10": [
+      18.5,
+      31.45
+     ],
+     "11": [
+      25.93,
+      47.25
+     ],
+     "12": [
+      17.57,
+      30.88
+     ],
+     "13": [
+      29.73,
+      51.07
+     ],
+     "14": [
+      26.36,
+      48.83
+     ],
+     "15": [
+      28.09,
+      51.09
+     ]
+    },
+    "stock drive with integrator": {
+     "10": [
+      12.04,
+      29.28
+     ],
+     "11": [
+      17.99,
+      43.33
+     ],
+     "12": [
+      11.68,
+      28.9
+     ],
+     "13": [
+      15.12,
+      46.06
+     ],
+     "14": [
+      17.48,
+      36.94
+     ],
+     "15": [
+      15.8,
+      42.18
+     ]
+    },
+    "least squares": {
+     "10": [
+      10.7,
+      21.82
+     ],
+     "11": [
+      12.45,
+      26.65
+     ],
+     "12": [
+      9.89,
+      19.16
+     ],
+     "13": [
+      14.39,
+      26.12
+     ],
+     "14": [
+      15.61,
+      25.85
+     ],
+     "15": [
+      15.26,
+      27.13
+     ]
+    },
+    "least squares + recheck": {
+     "10": [
+      10.15,
+      18.31
+     ],
+     "11": [
+      7.48,
+      12.78
+     ],
+     "12": [
+      8.25,
+      12.51
+     ],
+     "13": [
+      9.77,
+      16.16
+     ],
+     "14": [
+      15.13,
+      25.13
+     ],
+     "15": [
+      13.49,
+      19.47
+     ]
+    }
+   },
+   "worn, stiff": {
+    "stock drive": {
+     "10": [
+      13.02,
+      21.99
+     ],
+     "11": [
+      13.8,
+      25.62
+     ],
+     "12": [
+      11.16,
+      19.36
+     ],
+     "13": [
+      16.54,
+      28.96
+     ],
+     "14": [
+      19.18,
+      30.21
+     ],
+     "15": [
+      18.34,
+      30.19
+     ]
+    },
+    "stock drive with integrator": {
+     "10": [
+      10.2,
+      18.01
+     ],
+     "11": [
+      8.77,
+      23.43
+     ],
+     "12": [
+      8.38,
+      17.68
+     ],
+     "13": [
+      10.21,
+      25.76
+     ],
+     "14": [
+      15.45,
+      25.44
+     ],
+     "15": [
+      13.49,
+      25.07
+     ]
+    },
+    "least squares": {
+     "10": [
+      10.28,
+      18.14
+     ],
+     "11": [
+      8.81,
+      16.1
+     ],
+     "12": [
+      8.74,
+      14.46
+     ],
+     "13": [
+      10.91,
+      18.86
+     ],
+     "14": [
+      15.45,
+      21.99
+     ],
+     "15": [
+      13.85,
+      20.72
+     ]
+    },
+    "least squares + recheck": {
+     "10": [
+      10.2,
+      16.64
+     ],
+     "11": [
+      7.61,
+      11.6
+     ],
+     "12": [
+      8.39,
+      11.98
+     ],
+     "13": [
+      9.88,
+      14.38
+     ],
+     "14": [
+      15.47,
+      22.34
+     ],
+     "15": [
+      13.6,
+      17.43
+     ]
+    }
+   }
+  },
+  "predict_healthy": {
+   "hot": {
+    "least squares": 0.174905825085927
+   },
+   "hot, stiff": {
+    "least squares": 0.15911108173198163
+   },
+   "load": {
+    "least squares": 0.2016549222139114
+   },
+   "load, stiff": {
+    "least squares": 0.21121787889010873
+   },
+   "as set up": {
+    "least squares": 0.07842812312995584
+   },
+   "as set up, stiff": {
+    "least squares": 0.06487409298567953
+   },
+   "worn": {
+    "least squares": 0.30768284826065906
+   },
+   "worn, stiff": {
+    "least squares": 0.2582536937152693
+   }
+  },
+  "push_healthy": {
+   "nameplate only": {
+    "median_rms_nm": 0.3875881824013998,
+    "worst_nm": 1.2675057511118812,
+    "failed": 0
+   },
+   "friction model": {
+    "median_rms_nm": 0.13927264034964915,
+    "worst_nm": 0.7590156520097979,
+    "failed": 0
+   },
+   "20 Hz dither": {
+    "median_rms_nm": 0.1103301633680416,
+    "worst_nm": 0.7331421876215245,
+    "failed": 0
+   }
+  },
+  "units_healthy": 6,
+  "per_joint": {
+   "10-contact": {
+    "true_cell_gain": 1.013020799373888,
+    "true_drop": 0.24202482207377354,
+    "true_J": 0.03681636120168108,
+    "true_c_wind": 23.253883997198376,
+    "true_r": 0.04900610272108198,
+    "true_fault": {},
+    "cell_gain": null,
+    "sag_at_20a": null,
+    "c_wind": null,
+    "r": 0.05426086642930843,
+    "bare_gravity_error": null
+   },
+   "10-deadcell": {
+    "true_cell_gain": 0.4556231302229323,
+    "true_drop": 0.24202482207377354,
+    "true_J": 0.03681636120168108,
+    "true_c_wind": 23.253883997198376,
+    "true_r": 0.04900610272108198,
+    "true_fault": {},
+    "cell_gain": 0.5825996755860534,
+    "sag_at_20a": 0.6,
+    "c_wind": null,
+    "r": 0.05426086642930843,
+    "bare_gravity_error": 0.0016410200548591103
+   },
+   "10-family": {
+    "true_cell_gain": 1.013020799373888,
+    "true_drop": 0.24202482207377354,
+    "true_J": 0.03681636120168108,
+    "true_c_wind": 23.253883997198376,
+    "true_r": 0.04900610272108198,
+    "true_fault": {
+     "fexp": 0.5665112045771332,
+     "asym": 0.17221713201202704,
+     "strib": 0.21151936068175214,
+     "stribw": 3,
+     "wave": 0.25,
+     "wave_k": 7
+    },
+    "cell_gain": 1.0588193943079995,
+    "sag_at_20a": 0.33,
+    "c_wind": null,
+    "r": 0.05427310585476958,
+    "bare_gravity_error": 0.007088810014664437
+   },
+   "10-healthy": {
+    "true_cell_gain": 1.013020799373888,
+    "true_drop": 0.24202482207377354,
+    "true_J": 0.03681636120168108,
+    "true_c_wind": 23.253883997198376,
+    "true_r": 0.04900610272108198,
+    "true_fault": {},
+    "cell_gain": 1.0562481599631006,
+    "sag_at_20a": 0.35000000000000003,
+    "c_wind": null,
+    "r": 0.05426086642930843,
+    "bare_gravity_error": 0.0016410200548591103
+   },
+   "10-slip": {
+    "true_cell_gain": 1.013020799373888,
+    "true_drop": 0.24202482207377354,
+    "true_J": 0.03681636120168108,
+    "true_c_wind": 23.253883997198376,
+    "true_r": 0.04900610272108198,
+    "true_fault": {
+     "slip": 2.1320896366170663
+    },
+    "cell_gain": null,
+    "sag_at_20a": null,
+    "c_wind": null,
+    "r": 0.05426086642930843,
+    "bare_gravity_error": 0.000984796436189761
+   },
+   "10-spot": {
+    "true_cell_gain": 1.013020799373888,
+    "true_drop": 0.24202482207377354,
+    "true_J": 0.03681636120168108,
+    "true_c_wind": 23.253883997198376,
+    "true_r": 0.04900610272108198,
+    "true_fault": {
+     "spot": 0.666044818308533,
+     "spot_at": -0.2055428300300676,
+     "spot_w": 0.03738232328181026
+    },
+    "cell_gain": 1.0589377044584958,
+    "sag_at_20a": 0.35000000000000003,
+    "c_wind": null,
+    "r": 0.05426086642930843,
+    "bare_gravity_error": 0.0017927056705269173
+   },
+   "10-twin": {
+    "true_cell_gain": 1.013020799373888,
+    "true_drop": 0.24202482207377354,
+    "true_J": 0.03681636120168108,
+    "true_c_wind": 23.253883997198376,
+    "true_r": 0.04900610272108198,
+    "true_fault": {},
+    "cell_gain": 1.0777982091562772,
+    "sag_at_20a": 0.24,
+    "c_wind": null,
+    "r": 0.05426086642930843,
+    "bare_gravity_error": -0.2014035076101539
+   },
+   "11-contact": {
+    "true_cell_gain": 0.9878826623685848,
+    "true_drop": 0.09359497158470095,
+    "true_J": 0.037955735952832935,
+    "true_c_wind": 34.88366830449958,
+    "true_r": 0.0496603762796403,
+    "true_fault": {},
+    "cell_gain": null,
+    "sag_at_20a": null,
+    "c_wind": null,
+    "r": 0.054732810617658924,
+    "bare_gravity_error": null
+   },
+   "11-deadcell": {
+    "true_cell_gain": 0.48163207929743157,
+    "true_drop": 0.09359497158470095,
+    "true_J": 0.037955735952832935,
+    "true_c_wind": 34.88366830449958,
+    "true_r": 0.0496603762796403,
+    "true_fault": {},
+    "cell_gain": 0.6989347003245979,
+    "sag_at_20a": 0.6,
+    "c_wind": null,
+    "r": 0.054732810617658924,
+    "bare_gravity_error": 0.028899948530819675
+   },
+   "11-family": {
+    "true_cell_gain": 0.9878826623685848,
+    "true_drop": 0.09359497158470095,
+    "true_J": 0.037955735952832935,
+    "true_c_wind": 34.88366830449958,
+    "true_r": 0.0496603762796403,
+    "true_fault": {
+     "fexp": 0.5916931754780488,
+     "asym": 0.227774659614574,
+     "strib": 0.24638899651736362,
+     "stribw": 3,
+     "wave": 0.25,
+     "wave_k": 7
+    },
+    "cell_gain": 1.0375430803735266,
+    "sag_at_20a": 0.13,
+    "c_wind": null,
+    "r": 0.05432484512185107,
+    "bare_gravity_error": 0.04281752209158052
+   },
+   "11-healthy": {
+    "true_cell_gain": 0.9878826623685848,
+    "true_drop": 0.09359497158470095,
+    "true_J": 0.037955735952832935,
+    "true_c_wind": 34.88366830449958,
+    "true_r": 0.0496603762796403,
+    "true_fault": {},
+    "cell_gain": 1.0499206831362378,
+    "sag_at_20a": 0.17,
+    "c_wind": null,
+    "r": 0.054732810617658924,
+    "bare_gravity_error": 0.028899948530819675
+   },
+   "11-slip": {
+    "true_cell_gain": 0.9878826623685848,
+    "true_drop": 0.09359497158470095,
+    "true_J": 0.037955735952832935,
+    "true_c_wind": 34.88366830449958,
+    "true_r": 0.0496603762796403,
+    "true_fault": {
+     "slip": 2.33354540382439
+    },
+    "cell_gain": null,
+    "sag_at_20a": null,
+    "c_wind": null,
+    "r": 0.054732810617658924,
+    "bare_gravity_error": 0.029190657489352123
+   },
+   "11-spot": {
+    "true_cell_gain": 0.9878826623685848,
+    "true_drop": 0.09359497158470095,
+    "true_J": 0.037955735952832935,
+    "true_c_wind": 34.88366830449958,
+    "true_r": 0.0496603762796403,
+    "true_fault": {
+     "spot": 0.766772701912195,
+     "spot_at": 0.344436649036435,
+     "spot_w": 0.041566679582083634
+    },
+    "cell_gain": 1.0527016264020665,
+    "sag_at_20a": 0.17,
+    "c_wind": null,
+    "r": 0.054732810617658924,
+    "bare_gravity_error": 0.028388186812321914
+   },
+   "11-twin": {
+    "true_cell_gain": 0.9878826623685848,
+    "true_drop": 0.09359497158470095,
+    "true_J": 0.037955735952832935,
+    "true_c_wind": 34.88366830449958,
+    "true_r": 0.0496603762796403,
+    "true_fault": {},
+    "cell_gain": 1.028390355615665,
+    "sag_at_20a": 0.28,
+    "c_wind": null,
+    "r": 0.054732810617658924,
+    "bare_gravity_error": 0.2758311689414781
+   },
+   "12-contact": {
+    "true_cell_gain": 1.0016584722370834,
+    "true_drop": 0.0761779233524233,
+    "true_J": 0.03112961867788269,
+    "true_c_wind": 40.65215402410666,
+    "true_r": 0.046174748746965914,
+    "true_fault": {},
+    "cell_gain": null,
+    "sag_at_20a": null,
+    "c_wind": null,
+    "r": 0.05159750428475491,
+    "bare_gravity_error": null
+   },
+   "12-deadcell": {
+    "true_cell_gain": 0.5632296419092581,
+    "true_drop": 0.0761779233524233,
+    "true_J": 0.03112961867788269,
+    "true_c_wind": 40.65215402410666,
+    "true_r": 0.046174748746965914,
+    "true_fault": {},
+    "cell_gain": 0.7187627024827447,
+    "sag_at_20a": 0.5700000000000001,
+    "c_wind": null,
+    "r": 0.05159750428475491,
+    "bare_gravity_error": 0.0045548511271416015
+   },
+   "12-family": {
+    "true_cell_gain": 1.0016584722370834,
+    "true_drop": 0.0761779233524233,
+    "true_J": 0.03112961867788269,
+    "true_c_wind": 40.65215402410666,
+    "true_r": 0.046174748746965914,
+    "true_fault": {
+     "fexp": 0.6415313918667658,
+     "asym": 0.19939955092657838,
+     "strib": 0.3030050147087733,
+     "stribw": 3,
+     "wave": 0.25,
+     "wave_k": 7
+    },
+    "cell_gain": 1.045682598352596,
+    "sag_at_20a": 0.22,
+    "c_wind": null,
+    "r": 0.0516005766564584,
+    "bare_gravity_error": -0.0023228743095830007
+   },
+   "12-healthy": {
+    "true_cell_gain": 1.0016584722370834,
+    "true_drop": 0.0761779233524233,
+    "true_J": 0.03112961867788269,
+    "true_c_wind": 40.65215402410666,
+    "true_r": 0.046174748746965914,
+    "true_fault": {},
+    "cell_gain": 1.0480179293668679,
+    "sag_at_20a": 0.23,
+    "c_wind": null,
+    "r": 0.05159750428475491,
+    "bare_gravity_error": 0.0045548511271416015
+   },
+   "12-slip": {
+    "true_cell_gain": 1.0016584722370834,
+    "true_drop": 0.0761779233524233,
+    "true_J": 0.03112961867788269,
+    "true_c_wind": 40.65215402410666,
+    "true_r": 0.046174748746965914,
+    "true_fault": {
+     "slip": 2.732251134934126
+    },
+    "cell_gain": null,
+    "sag_at_20a": null,
+    "c_wind": null,
+    "r": 0.05159750428475491,
+    "bare_gravity_error": 0.0045548511271416015
+   },
+   "12-spot": {
+    "true_cell_gain": 1.0016584722370834,
+    "true_drop": 0.0761779233524233,
+    "true_J": 0.03112961867788269,
+    "true_c_wind": 40.65215402410666,
+    "true_r": 0.046174748746965914,
+    "true_fault": {
+     "spot": 0.966125567467063,
+     "spot_at": 0.27349887731644595,
+     "spot_w": 0.04836060176505279
+    },
+    "cell_gain": 1.035302989677191,
+    "sag_at_20a": 0.22,
+    "c_wind": null,
+    "r": 0.05159750428475491,
+    "bare_gravity_error": 0.003562258236448068
+   },
+   "12-twin": {
+    "true_cell_gain": 1.0016584722370834,
+    "true_drop": 0.0761779233524233,
+    "true_J": 0.03112961867788269,
+    "true_c_wind": 40.65215402410666,
+    "true_r": 0.046174748746965914,
+    "true_fault": {},
+    "cell_gain": 1.001844559430953,
+    "sag_at_20a": 0.33,
+    "c_wind": null,
+    "r": 0.05159750428475491,
+    "bare_gravity_error": 0.22785214660468367
+   },
+   "13-contact": {
+    "true_cell_gain": 0.9821718971314553,
+    "true_drop": 0.2301505235375322,
+    "true_J": 0.01512312965293201,
+    "true_c_wind": 24.780350215245832,
+    "true_r": 0.04952256661585682,
+    "true_fault": {},
+    "cell_gain": null,
+    "sag_at_20a": null,
+    "c_wind": null,
+    "r": 0.05479856442599546,
+    "bare_gravity_error": null
+   },
+   "13-deadcell": {
+    "true_cell_gain": 0.6223993280919344,
+    "true_drop": 0.2301505235375322,
+    "true_J": 0.01512312965293201,
+    "true_c_wind": 24.780350215245832,
+    "true_r": 0.04952256661585682,
+    "true_fault": {},
+    "cell_gain": 0.9197210227118349,
+    "sag_at_20a": 0.6,
+    "c_wind": null,
+    "r": 0.05479856442599546,
+    "bare_gravity_error": 0.007444078038603141
+   },
+   "13-family": {
+    "true_cell_gain": 0.9821718971314553,
+    "true_drop": 0.2301505235375322,
+    "true_J": 0.01512312965293201,
+    "true_c_wind": 24.780350215245832,
+    "true_r": 0.04952256661585682,
+    "true_fault": {
+     "fexp": 0.6891312949119685,
+     "asym": 0.17600231299304372,
+     "strib": 0.30056808827362846,
+     "stribw": 3,
+     "wave": 0.25,
+     "wave_k": 7
+    },
+    "cell_gain": 1.0033205617889542,
+    "sag_at_20a": 0.37,
+    "c_wind": null,
+    "r": 0.05480395751078719,
+    "bare_gravity_error": 0.02791325377678211
+   },
+   "13-healthy": {
+    "true_cell_gain": 0.9821718971314553,
+    "true_drop": 0.2301505235375322,
+    "true_J": 0.01512312965293201,
+    "true_c_wind": 24.780350215245832,
+    "true_r": 0.04952256661585682,
+    "true_fault": {},
+    "cell_gain": 0.9847152889549687,
+    "sag_at_20a": 0.34,
+    "c_wind": null,
+    "r": 0.05479856442599546,
+    "bare_gravity_error": 0.007444078038603141
+   },
+   "13-slip": {
+    "true_cell_gain": 0.9821718971314553,
+    "true_drop": 0.2301505235375322,
+    "true_J": 0.01512312965293201,
+    "true_c_wind": 24.780350215245832,
+    "true_r": 0.04952256661585682,
+    "true_fault": {
+     "slip": 3.1130503592957477
+    },
+    "cell_gain": 0.9847107303763231,
+    "sag_at_20a": 0.34,
+    "c_wind": null,
+    "r": 0.05479856442599546,
+    "bare_gravity_error": 0.007444078038603141
+   },
+   "13-spot": {
+    "true_cell_gain": 0.9821718971314553,
+    "true_drop": 0.2301505235375322,
+    "true_J": 0.01512312965293201,
+    "true_c_wind": 24.780350215245832,
+    "true_r": 0.04952256661585682,
+    "true_fault": {
+     "spot": 1.1565251796478737,
+     "spot_at": -0.2150057824826093,
+     "spot_w": 0.04806817059283541
+    },
+    "cell_gain": 0.9781661394553731,
+    "sag_at_20a": 0.3,
+    "c_wind": null,
+    "r": 0.05479856442599546,
+    "bare_gravity_error": 0.011092789199266484
+   },
+   "13-twin": {
+    "true_cell_gain": 0.9821718971314553,
+    "true_drop": 0.2301505235375322,
+    "true_J": 0.01512312965293201,
+    "true_c_wind": 24.780350215245832,
+    "true_r": 0.04952256661585682,
+    "true_fault": {},
+    "cell_gain": 0.9797167963572045,
+    "sag_at_20a": 0.29,
+    "c_wind": null,
+    "r": 0.05479856442599546,
+    "bare_gravity_error": -0.20241972620642112
+   },
+   "14-contact": {
+    "true_cell_gain": 1.0130357457631975,
+    "true_drop": 0.0945822775409107,
+    "true_J": 0.029000658972215786,
+    "true_c_wind": 29.775896918273382,
+    "true_r": 0.054284359303229654,
+    "true_fault": {},
+    "cell_gain": null,
+    "sag_at_20a": null,
+    "c_wind": null,
+    "r": 0.05963296807254864,
+    "bare_gravity_error": null
+   },
+   "14-deadcell": {
+    "true_cell_gain": 0.36769866128103934,
+    "true_drop": 0.0945822775409107,
+    "true_J": 0.029000658972215786,
+    "true_c_wind": 29.775896918273382,
+    "true_r": 0.054284359303229654,
+    "true_fault": {},
+    "cell_gain": 0.49080757732332964,
+    "sag_at_20a": 0.6,
+    "c_wind": null,
+    "r": 0.05963296807254864,
+    "bare_gravity_error": -9.665176369333395e-05
+   },
+   "14-family": {
+    "true_cell_gain": 1.0130357457631975,
+    "true_drop": 0.0945822775409107,
+    "true_J": 0.029000658972215786,
+    "true_c_wind": 29.775896918273382,
+    "true_r": 0.054284359303229654,
+    "true_fault": {
+     "fexp": 0.5086447428394371,
+     "asym": 0.3244658571141673,
+     "strib": 0.2855262658127609,
+     "stribw": 3,
+     "wave": 0.25,
+     "wave_k": 7
+    },
+    "cell_gain": 0.8891562716439603,
+    "sag_at_20a": 0.13,
+    "c_wind": null,
+    "r": 0.059631903146019745,
+    "bare_gravity_error": 0.015946951028720013
+   },
+   "14-healthy": {
+    "true_cell_gain": 1.0130357457631975,
+    "true_drop": 0.0945822775409107,
+    "true_J": 0.029000658972215786,
+    "true_c_wind": 29.775896918273382,
+    "true_r": 0.054284359303229654,
+    "true_fault": {},
+    "cell_gain": 0.8664248562430836,
+    "sag_at_20a": 0.08,
+    "c_wind": null,
+    "r": 0.05963296807254864,
+    "bare_gravity_error": -9.665176369333395e-05
+   },
+   "14-slip": {
+    "true_cell_gain": 1.0130357457631975,
+    "true_drop": 0.0945822775409107,
+    "true_J": 0.029000658972215786,
+    "true_c_wind": 29.775896918273382,
+    "true_r": 0.054284359303229654,
+    "true_fault": {
+     "slip": 1.6691579427154961
+    },
+    "cell_gain": null,
+    "sag_at_20a": null,
+    "c_wind": null,
+    "r": 0.05963296807254864,
+    "bare_gravity_error": 0.0004153276574498932
+   },
+   "14-spot": {
+    "true_cell_gain": 1.0130357457631975,
+    "true_drop": 0.0945822775409107,
+    "true_J": 0.029000658972215786,
+    "true_c_wind": 29.775896918273382,
+    "true_r": 0.054284359303229654,
+    "true_fault": {
+     "spot": 0.4345789713577481,
+     "spot_at": 0.5861646427854182,
+     "spot_w": 0.04626315189753131
+    },
+    "cell_gain": 0.8713350643635734,
+    "sag_at_20a": 0.09,
+    "c_wind": null,
+    "r": 0.05963296807254864,
+    "bare_gravity_error": 0.0020431063187176246
+   },
+   "14-twin": {
+    "true_cell_gain": 1.0130357457631975,
+    "true_drop": 0.0945822775409107,
+    "true_J": 0.029000658972215786,
+    "true_c_wind": 29.775896918273382,
+    "true_r": 0.054284359303229654,
+    "true_fault": {},
+    "cell_gain": 0.8551744103699432,
+    "sag_at_20a": 0.18,
+    "c_wind": null,
+    "r": 0.05963296807254864,
+    "bare_gravity_error": 0.2539250756895606
+   },
+   "15-contact": {
+    "true_cell_gain": 1.005539641556286,
+    "true_drop": 0.15025231309149667,
+    "true_J": 0.018841169312080415,
+    "true_c_wind": 27.635894778993528,
+    "true_r": 0.04721294436450778,
+    "true_fault": {},
+    "cell_gain": null,
+    "sag_at_20a": null,
+    "c_wind": null,
+    "r": 0.05261895267610231,
+    "bare_gravity_error": null
+   },
+   "15-deadcell": {
+    "true_cell_gain": 0.5377736549534163,
+    "true_drop": 0.15025231309149667,
+    "true_J": 0.018841169312080415,
+    "true_c_wind": 27.635894778993528,
+    "true_r": 0.04721294436450778,
+    "true_fault": {},
+    "cell_gain": 0.8228338774379103,
+    "sag_at_20a": 0.48,
+    "c_wind": null,
+    "r": 0.05261895267610231,
+    "bare_gravity_error": 0.0023068516922264415
+   },
+   "15-family": {
+    "true_cell_gain": 1.005539641556286,
+    "true_drop": 0.15025231309149667,
+    "true_J": 0.018841169312080415,
+    "true_c_wind": 27.635894778993528,
+    "true_r": 0.04721294436450778,
+    "true_fault": {
+     "fexp": 0.6232073291651287,
+     "asym": 0.34063375539221097,
+     "strib": 0.2671092019941877,
+     "stribw": 3,
+     "wave": 0.25,
+     "wave_k": 7
+    },
+    "cell_gain": 0.9807293453898962,
+    "sag_at_20a": 0.2,
+    "c_wind": null,
+    "r": 0.05227584657368088,
+    "bare_gravity_error": 0.014024723481159462
+   },
+   "15-healthy": {
+    "true_cell_gain": 1.005539641556286,
+    "true_drop": 0.15025231309149667,
+    "true_J": 0.018841169312080415,
+    "true_c_wind": 27.635894778993528,
+    "true_r": 0.04721294436450778,
+    "true_fault": {},
+    "cell_gain": 0.9227858759513137,
+    "sag_at_20a": 0.1,
+    "c_wind": null,
+    "r": 0.05261895267610231,
+    "bare_gravity_error": 0.0023068516922264415
+   },
+   "15-slip": {
+    "true_cell_gain": 1.005539641556286,
+    "true_drop": 0.15025231309149667,
+    "true_J": 0.018841169312080415,
+    "true_c_wind": 27.635894778993528,
+    "true_r": 0.04721294436450778,
+    "true_fault": {
+     "slip": 2.5856586333210294
+    },
+    "cell_gain": null,
+    "sag_at_20a": null,
+    "c_wind": null,
+    "r": 0.05261895267610231,
+    "bare_gravity_error": 0.0023068516922264415
+   },
+   "15-spot": {
+    "true_cell_gain": 1.005539641556286,
+    "true_drop": 0.15025231309149667,
+    "true_J": 0.018841169312080415,
+    "true_c_wind": 27.635894778993528,
+    "true_r": 0.04721294436450778,
+    "true_fault": {
+     "spot": 0.8928293166605146,
+     "spot_at": -0.6265843884805274,
+     "spot_w": 0.044053104239302525
+    },
+    "cell_gain": 0.9531502196112871,
+    "sag_at_20a": 0.14,
+    "c_wind": null,
+    "r": 0.05261895267610231,
+    "bare_gravity_error": 0.009202380035968183
+   },
+   "15-twin": {
+    "true_cell_gain": 1.005539641556286,
+    "true_drop": 0.15025231309149667,
+    "true_J": 0.018841169312080415,
+    "true_c_wind": 27.635894778993528,
+    "true_r": 0.04721294436450778,
+    "true_fault": {},
+    "cell_gain": 0.9239963997821488,
+    "sag_at_20a": 0.02,
+    "c_wind": null,
+    "r": 0.05261895267610231,
+    "bare_gravity_error": -0.18416709744619808
+   }
+  },
+  "refusals": {
+   "10-contact": [
+    "motor: encoder sweep: timeout, so the rotor could not make a full turn"
+   ],
+   "10-deadcell": [
+    "cell: load cell reads 0.58 of what the motor current implies, while the known weight reads 1.00: cell, or a loss the drive cannot see"
+   ],
+   "10-healthy": [
+    "recheck after load: arm load changed by +0.70 N.m since set-up",
+    "recheck after lead: recheck stopped: position error limit",
+    "recheck after enc: recheck stopped: position error limit",
+    "recheck after worn: friction changed by +0.14 N.m since set-up"
+   ],
+   "10-slip": [
+    "stop: push on the end stop: motor ran on (speed limit), so the coupling slips or the stop gave way",
+    "clamp: clamped test stopped: outside the angle window",
+    "cell: load-cell test stopped: speed limit"
+   ],
+   "10-spot": [
+    "motor: sticks at -0.20 rad: 0.48 N.m more friction than elsewhere"
+   ],
+   "10-twin": [
+    "encoder: output turns 0.899 times as far as the nameplate ratio says",
+    "weight: known weight reads 0.80 of its value: wrong ratio, torque constant or a slipping drive"
+   ],
+   "11-contact": [
+    "motor: encoder sweep: timeout, so the rotor could not make a full turn"
+   ],
+   "11-deadcell": [
+    "cell: load cell reads 0.70 of what the motor current implies, while the known weight reads 0.97: cell, or a loss the drive cannot see"
+   ],
+   "11-family": [
+    "motor: sticks at +0.25 rad: 0.15 N.m more friction than elsewhere"
+   ],
+   "11-healthy": [
+    "recheck after hot: friction changed by -0.16 N.m since set-up",
+    "recheck after load: arm load changed by +0.74 N.m since set-up",
+    "recheck after lead: recheck stopped: position error limit",
+    "recheck after enc: recheck stopped: position error limit",
+    "recheck after worn: friction changed by +0.27 N.m since set-up",
+    "recheck after worn: motion no longer matches the stored model"
+   ],
+   "11-slip": [
+    "stop: push on the end stop: motor ran on (speed limit), so the coupling slips or the stop gave way",
+    "clamp: clamped test stopped: outside the angle window",
+    "cell: load-cell test stopped: speed limit"
+   ],
+   "11-spot": [
+    "motor: sticks at +0.35 rad: 0.62 N.m more friction than elsewhere"
+   ],
+   "11-twin": [
+    "encoder: output turns 1.128 times as far as the nameplate ratio says",
+    "weight: known weight reads 1.18 of its value: wrong ratio, torque constant or a slipping drive"
+   ],
+   "12-contact": [
+    "motor: stroke stopped early (position error limit) at -0.51 rad: something is in the way, sticking or miswired"
+   ],
+   "12-deadcell": [
+    "cell: load cell reads 0.72 of what the motor current implies, while the known weight reads 0.99: cell, or a loss the drive cannot see"
+   ],
+   "12-healthy": [
+    "recheck after hot: friction changed by -0.11 N.m since set-up",
+    "recheck after load: arm load changed by +0.72 N.m since set-up",
+    "recheck after lead: recheck stopped: position error limit",
+    "recheck after enc: recheck stopped: position error limit",
+    "recheck after worn: friction changed by +0.21 N.m since set-up"
+   ],
+   "12-slip": [
+    "stop: push on the end stop: motor ran on (speed limit), so the coupling slips or the stop gave way",
+    "clamp: clamped test stopped: outside the angle window",
+    "cell: load-cell test stopped: speed limit"
+   ],
+   "12-spot": [
+    "motor: torque model leaves 0.23 N.m unexplained",
+    "motor: sticks at -0.30 rad: 0.64 N.m more friction than elsewhere"
+   ],
+   "12-twin": [
+    "encoder: output turns 1.119 times as far as the nameplate ratio says",
+    "weight: known weight reads 1.21 of its value: wrong ratio, torque constant or a slipping drive"
+   ],
+   "13-contact": [
+    "motor: stroke stopped early (position error limit) at +0.59 rad: something is in the way, sticking or miswired"
+   ],
+   "13-deadcell": [
+    "cell: explaining the load cell needs 60% torque loss at 20 A: a weak cell looks the same"
+   ],
+   "13-family": [
+    "weight: known weight reads 1.15 of its value: wrong ratio, torque constant or a slipping drive",
+    "motor: sticks at -0.25 rad: 0.19 N.m more friction than elsewhere"
+   ],
+   "13-healthy": [
+    "recheck after hot: friction changed by -0.19 N.m since set-up",
+    "recheck after load: arm load changed by +0.68 N.m since set-up",
+    "recheck after lead: recheck stopped: position error limit",
+    "recheck after enc: recheck stopped: position error limit",
+    "recheck after worn: friction changed by +0.45 N.m since set-up",
+    "recheck after worn: motion no longer matches the stored model"
+   ],
+   "13-spot": [
+    "motor: torque model leaves 0.28 N.m unexplained",
+    "motor: sticks at +0.20 rad: 0.78 N.m more friction than elsewhere"
+   ],
+   "13-twin": [
+    "encoder: output turns 0.894 times as far as the nameplate ratio says",
+    "weight: known weight reads 0.77 of its value: wrong ratio, torque constant or a slipping drive"
+   ],
+   "14-contact": [
+    "motor: encoder sweep: timeout, so the rotor could not make a full turn"
+   ],
+   "14-deadcell": [
+    "cell: load cell reads 0.49 of what the motor current implies, while the known weight reads 0.96: cell, or a loss the drive cannot see"
+   ],
+   "14-family": [
+    "motor: sticks at -0.65 rad: 0.18 N.m more friction than elsewhere"
+   ],
+   "14-healthy": [
+    "recheck after hot: friction changed by -0.11 N.m since set-up",
+    "recheck after load: arm load changed by +0.71 N.m since set-up",
+    "recheck after lead: recheck stopped: position error limit",
+    "recheck after enc: recheck stopped: position error limit",
+    "recheck after worn: friction changed by +0.11 N.m since set-up"
+   ],
+   "14-slip": [
+    "stop: push on the end stop: motor ran on (speed limit), so the coupling slips or the stop gave way",
+    "clamp: clamped test stopped: outside the angle window",
+    "cell: load-cell test stopped: outside the angle window"
+   ],
+   "14-spot": [
+    "motor: sticks at +0.60 rad: 0.36 N.m more friction than elsewhere"
+   ],
+   "14-twin": [
+    "encoder: output turns 1.131 times as far as the nameplate ratio says",
+    "weight: known weight reads 1.20 of its value: wrong ratio, torque constant or a slipping drive"
+   ],
+   "15-contact": [
+    "motor: encoder sweep: timeout, so the rotor could not make a full turn"
+   ],
+   "15-deadcell": [
+    "cell: load cell reads 0.82 of what the motor current implies, while the known weight reads 0.96: cell, or a loss the drive cannot see"
+   ],
+   "15-family": [
+    "weight: known weight reads 1.13 of its value: wrong ratio, torque constant or a slipping drive",
+    "motor: sticks at +0.65 rad: 0.22 N.m more friction than elsewhere"
+   ],
+   "15-healthy": [
+    "recheck after hot: friction changed by -0.28 N.m since set-up",
+    "recheck after load: arm load changed by +0.70 N.m since set-up",
+    "recheck after lead: recheck stopped: position error limit",
+    "recheck after enc: recheck stopped: position error limit",
+    "recheck after worn: friction changed by +0.40 N.m since set-up",
+    "recheck after worn: motion no longer matches the stored model"
+   ],
+   "15-slip": [
+    "stop: push on the end stop: motor ran on (outside the angle window), so the coupling slips or the stop gave way",
+    "clamp: clamped test stopped: outside the angle window",
+    "cell: load-cell test stopped: outside the angle window"
+   ],
+   "15-spot": [
+    "motor: sticks at +0.65 rad: 0.64 N.m more friction than elsewhere"
+   ],
+   "15-twin": [
+    "encoder: output turns 0.901 times as far as the nameplate ratio says",
+    "weight: known weight reads 0.78 of its value: wrong ratio, torque constant or a slipping drive"
+   ]
+  }
+ },
+ "integrator_tuning": {
+  "0": {
+   "soft": {
+    "2.5": {
+     "rms_mrad": 15.530656637511905,
+     "peak_mrad": 39.70446664241925
+    },
+    "5": {
+     "rms_mrad": 13.689040648864523,
+     "peak_mrad": 34.019844102637585
+    },
+    "10": {
+     "rms_mrad": 19.504514162622606,
+     "peak_mrad": 55.10351854303904
+    },
+    "20": {
+     "rms_mrad": 90.66951419704259,
+     "peak_mrad": 142.71299970080543
+    }
+   },
+   "stiff": {
+    "10": {
+     "rms_mrad": 5.779525320818866,
+     "peak_mrad": 16.89522106230837
+    },
+    "20": {
+     "rms_mrad": 5.02635827157011,
+     "peak_mrad": 14.433934729845
+    },
+    "40": {
+     "rms_mrad": 8.265183062943114,
+     "peak_mrad": 31.173522876740577
+    },
+    "80": {
+     "rms_mrad": 35.70025051201307,
+     "peak_mrad": 61.66618696349516
+    }
+   }
+  },
+  "1": {
+   "soft": {
+    "2.5": {
+     "rms_mrad": 14.160915125678954,
+     "peak_mrad": 34.518591160936666
+    },
+    "5": {
+     "rms_mrad": 11.57713585958373,
+     "peak_mrad": 33.52506227510973
+    },
+    "10": {
+     "rms_mrad": 12.193643827132552,
+     "peak_mrad": 31.023876983804378
+    },
+    "20": {
+     "rms_mrad": 83.4076936024433,
+     "peak_mrad": 154.43592114279585
+    }
+   },
+   "stiff": {
+    "10": {
+     "rms_mrad": 6.838601714139839,
+     "peak_mrad": 18.5101270091671
+    },
+    "20": {
+     "rms_mrad": 6.399120982437871,
+     "peak_mrad": 17.418179625687536
+    },
+    "40": {
+     "rms_mrad": 6.612759618987775,
+     "peak_mrad": 15.939058228932158
+    },
+    "80": {
+     "rms_mrad": 32.746355120198345,
+     "peak_mrad": 63.371477907389675
+    }
+   }
+  },
+  "2": {
+   "soft": {
+    "2.5": {
+     "rms_mrad": 8.180464887744067,
+     "peak_mrad": 19.81618665257126
+    },
+    "5": {
+     "rms_mrad": 6.4144936620025925,
+     "peak_mrad": 21.207539911798857
+    },
+    "10": {
+     "rms_mrad": 5.629768230015853,
+     "peak_mrad": 16.921306198535767
+    },
+    "20": {
+     "rms_mrad": 7.556401845801683,
+     "peak_mrad": 18.926194718458188
+    }
+   },
+   "stiff": {
+    "10": {
+     "rms_mrad": 4.070235364581157,
+     "peak_mrad": 11.812545639903693
+    },
+    "20": {
+     "rms_mrad": 3.8066825590097735,
+     "peak_mrad": 10.794019922800546
+    },
+    "40": {
+     "rms_mrad": 3.7059293283359893,
+     "peak_mrad": 9.663196885742241
+    },
+    "80": {
+     "rms_mrad": 3.913449296516971,
+     "peak_mrad": 9.687348489454738
+    }
+   }
+  },
+  "3": {
+   "soft": {
+    "2.5": {
+     "rms_mrad": 14.324541791787054,
+     "peak_mrad": 33.47665552087936
+    },
+    "5": {
+     "rms_mrad": 11.123343648057599,
+     "peak_mrad": 31.55987885811562
+    },
+    "10": {
+     "rms_mrad": 9.295684567044464,
+     "peak_mrad": 23.854546301742968
+    },
+    "20": {
+     "rms_mrad": 66.97794666540018,
+     "peak_mrad": 124.84825523013116
+    }
+   },
+   "stiff": {
+    "10": {
+     "rms_mrad": 5.084097479072222,
+     "peak_mrad": 14.627091323812541
+    },
+    "20": {
+     "rms_mrad": 4.144028253898516,
+     "peak_mrad": 13.158892638662184
+    },
+    "40": {
+     "rms_mrad": 3.936784054807241,
+     "peak_mrad": 11.145035434763944
+    },
+    "80": {
+     "rms_mrad": 23.734664991528252,
+     "peak_mrad": 45.71728684606587
+    }
+   }
+  }
+ }
+}

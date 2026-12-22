@@ -1,0 +1,1 @@
+{"what":"all nine additions merged as first written: link failed","region":"CCMRAM (fast memory)","overflow_bytes":112,"log":"region `CCMRAM' overflowed by 112 bytes","command":"python3 -B studies/image/build.py full, 2026-12-22 before the rare code was moved to flash"}

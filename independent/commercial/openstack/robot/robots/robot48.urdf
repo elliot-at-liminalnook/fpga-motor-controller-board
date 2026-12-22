@@ -1,0 +1,365 @@
+<?xml version="1.0"?>
+<!-- Made by openstack/robot/make.py. Masses and sizes are estimates. -->
+<robot name="robot48">
+  <link name="pelvis">
+    <inertial><origin xyz="0 0 0"/><mass value="4"/><inertia ixx="0.0256333333" ixy="0" ixz="0" iyy="0.0123" iyz="0" izz="0.0283333333"/></inertial>
+  </link>
+  <link name="waist">
+    <inertial><origin xyz="0 0 0.03"/><mass value="0.8"/><inertia ixx="0.000512" ixy="0" ixz="0" iyy="0.000512" iyz="0" izz="0.000512"/></inertial>
+  </link>
+  <joint name="waist_yaw" type="revolute">
+    <origin xyz="0 0 0.08"/><parent link="pelvis"/><child link="waist"/><axis xyz="0 0 1"/>
+    <limit lower="-1" upper="1" effort="100" velocity="20"/><dynamics damping="0"/>
+  </joint>
+  <link name="trunk">
+    <inertial><origin xyz="0 0 0.2"/><mass value="8"/><inertia ixx="0.133933333" ixy="0" ixz="0" iyy="0.103266667" iyz="0" izz="0.0738666667"/></inertial>
+    <collision><origin xyz="0 0 0.4"/><geometry><sphere radius="0.1"/></geometry></collision>
+  </link>
+  <joint name="waist_pitch" type="revolute">
+    <origin xyz="0 0 0.03"/><parent link="waist"/><child link="trunk"/><axis xyz="0 1 0"/>
+    <limit lower="-0.6" upper="0.6" effort="100" velocity="20"/><dynamics damping="0"/>
+  </joint>
+  <link name="neck">
+    <inertial><origin xyz="0 0 0.03"/><mass value="0.3"/><inertia ixx="0.000192" ixy="0" ixz="0" iyy="0.000192" iyz="0" izz="0.000192"/></inertial>
+  </link>
+  <joint name="neck_yaw" type="revolute">
+    <origin xyz="0 0 0.4"/><parent link="trunk"/><child link="neck"/><axis xyz="0 0 1"/>
+    <limit lower="-1.2" upper="1.2" effort="100" velocity="20"/><dynamics damping="0"/>
+  </joint>
+  <link name="head">
+    <inertial><origin xyz="0 0 0.1"/><mass value="1"/><inertia ixx="0.00256" ixy="0" ixz="0" iyy="0.00256" iyz="0" izz="0.00256"/></inertial>
+    <collision><origin xyz="0 0 0.1"/><geometry><sphere radius="0.08"/></geometry></collision>
+  </link>
+  <joint name="neck_pitch" type="revolute">
+    <origin xyz="0 0 0.06"/><parent link="neck"/><child link="head"/><axis xyz="0 1 0"/>
+    <limit lower="-0.7" upper="0.7" effort="100" velocity="20"/><dynamics damping="0"/>
+  </joint>
+  <link name="left_hip_a">
+    <inertial><origin xyz="0 0 -0.03"/><mass value="0.6"/><inertia ixx="0.000384" ixy="0" ixz="0" iyy="0.000384" iyz="0" izz="0.000384"/></inertial>
+  </link>
+  <joint name="left_hip_yaw" type="revolute">
+    <origin xyz="0 0.09 -0.06"/><parent link="pelvis"/><child link="left_hip_a"/><axis xyz="0 0 1"/>
+    <limit lower="-1" upper="1" effort="100" velocity="20"/><dynamics damping="0"/>
+  </joint>
+  <link name="left_hip_b">
+    <inertial><origin xyz="0 0 0"/><mass value="0.8"/><inertia ixx="0.000512" ixy="0" ixz="0" iyy="0.000512" iyz="0" izz="0.000512"/></inertial>
+  </link>
+  <joint name="left_hip_roll" type="revolute">
+    <origin xyz="0 0 -0.05"/><parent link="left_hip_a"/><child link="left_hip_b"/><axis xyz="1 0 0"/>
+    <limit lower="-0.8" upper="0.8" effort="100" velocity="20"/><dynamics damping="0"/>
+  </joint>
+  <link name="left_thigh">
+    <inertial><origin xyz="0 0 -0.235652174"/><mass value="2.3"/><inertia ixx="0.0283441884" ixy="0" ixz="0" iyy="0.0283441884" iyz="0" izz="0.001206"/></inertial>
+  </link>
+  <joint name="left_hip_pitch" type="revolute">
+    <origin xyz="0 0 0"/><parent link="left_hip_b"/><child link="left_thigh"/><axis xyz="0 1 0"/>
+    <limit lower="-2" upper="2" effort="100" velocity="20"/><dynamics damping="0"/>
+  </joint>
+  <link name="left_shin">
+    <inertial><origin xyz="0 0 -0.216538462"/><mass value="1.3"/><inertia ixx="0.0146929231" ixy="0" ixz="0" iyy="0.0146929231" iyz="0" izz="0.000661"/></inertial>
+  </link>
+  <joint name="left_knee" type="revolute">
+    <origin xyz="0 0 -0.35"/><parent link="left_thigh"/><child link="left_shin"/><axis xyz="0 1 0"/>
+    <limit lower="-0.05" upper="2.4" effort="100" velocity="20"/><dynamics damping="0"/>
+  </joint>
+  <link name="left_ankle">
+    <inertial><origin xyz="0 0 0"/><mass value="0.3"/><inertia ixx="0.000192" ixy="0" ixz="0" iyy="0.000192" iyz="0" izz="0.000192"/></inertial>
+  </link>
+  <joint name="left_ankle_pitch" type="revolute">
+    <origin xyz="0 0 -0.35"/><parent link="left_shin"/><child link="left_ankle"/><axis xyz="0 1 0"/>
+    <limit lower="-1.2" upper="1.2" effort="100" velocity="20"/><dynamics damping="0"/>
+  </joint>
+  <link name="left_foot">
+    <inertial><origin xyz="0.03 0 -0.04"/><mass value="0.5"/><inertia ixx="0.000375" ixy="0" ixz="0" iyy="0.00170416667" iyz="0" izz="0.00200416667"/></inertial>
+    <collision><origin xyz="-0.06 -0.035 -0.04"/><geometry><sphere radius="0.02"/></geometry></collision>
+    <collision><origin xyz="-0.06 0.035 -0.04"/><geometry><sphere radius="0.02"/></geometry></collision>
+    <collision><origin xyz="0.12 -0.035 -0.04"/><geometry><sphere radius="0.02"/></geometry></collision>
+    <collision><origin xyz="0.12 0.035 -0.04"/><geometry><sphere radius="0.02"/></geometry></collision>
+  </link>
+  <joint name="left_ankle_roll" type="revolute">
+    <origin xyz="0 0 0"/><parent link="left_ankle"/><child link="left_foot"/><axis xyz="1 0 0"/>
+    <limit lower="-0.6" upper="0.6" effort="100" velocity="20"/><dynamics damping="0"/>
+  </joint>
+  <link name="right_hip_a">
+    <inertial><origin xyz="0 0 -0.03"/><mass value="0.6"/><inertia ixx="0.000384" ixy="0" ixz="0" iyy="0.000384" iyz="0" izz="0.000384"/></inertial>
+  </link>
+  <joint name="right_hip_yaw" type="revolute">
+    <origin xyz="0 -0.09 -0.06"/><parent link="pelvis"/><child link="right_hip_a"/><axis xyz="0 0 1"/>
+    <limit lower="-1" upper="1" effort="100" velocity="20"/><dynamics damping="0"/>
+  </joint>
+  <link name="right_hip_b">
+    <inertial><origin xyz="0 0 0"/><mass value="0.8"/><inertia ixx="0.000512" ixy="0" ixz="0" iyy="0.000512" iyz="0" izz="0.000512"/></inertial>
+  </link>
+  <joint name="right_hip_roll" type="revolute">
+    <origin xyz="0 0 -0.05"/><parent link="right_hip_a"/><child link="right_hip_b"/><axis xyz="1 0 0"/>
+    <limit lower="-0.8" upper="0.8" effort="100" velocity="20"/><dynamics damping="0"/>
+  </joint>
+  <link name="right_thigh">
+    <inertial><origin xyz="0 0 -0.235652174"/><mass value="2.3"/><inertia ixx="0.0283441884" ixy="0" ixz="0" iyy="0.0283441884" iyz="0" izz="0.001206"/></inertial>
+  </link>
+  <joint name="right_hip_pitch" type="revolute">
+    <origin xyz="0 0 0"/><parent link="right_hip_b"/><child link="right_thigh"/><axis xyz="0 1 0"/>
+    <limit lower="-2" upper="2" effort="100" velocity="20"/><dynamics damping="0"/>
+  </joint>
+  <link name="right_shin">
+    <inertial><origin xyz="0 0 -0.216538462"/><mass value="1.3"/><inertia ixx="0.0146929231" ixy="0" ixz="0" iyy="0.0146929231" iyz="0" izz="0.000661"/></inertial>
+  </link>
+  <joint name="right_knee" type="revolute">
+    <origin xyz="0 0 -0.35"/><parent link="right_thigh"/><child link="right_shin"/><axis xyz="0 1 0"/>
+    <limit lower="-0.05" upper="2.4" effort="100" velocity="20"/><dynamics damping="0"/>
+  </joint>
+  <link name="right_ankle">
+    <inertial><origin xyz="0 0 0"/><mass value="0.3"/><inertia ixx="0.000192" ixy="0" ixz="0" iyy="0.000192" iyz="0" izz="0.000192"/></inertial>
+  </link>
+  <joint name="right_ankle_pitch" type="revolute">
+    <origin xyz="0 0 -0.35"/><parent link="right_shin"/><child link="right_ankle"/><axis xyz="0 1 0"/>
+    <limit lower="-1.2" upper="1.2" effort="100" velocity="20"/><dynamics damping="0"/>
+  </joint>
+  <link name="right_foot">
+    <inertial><origin xyz="0.03 0 -0.04"/><mass value="0.5"/><inertia ixx="0.000375" ixy="0" ixz="0" iyy="0.00170416667" iyz="0" izz="0.00200416667"/></inertial>
+    <collision><origin xyz="-0.06 -0.035 -0.04"/><geometry><sphere radius="0.02"/></geometry></collision>
+    <collision><origin xyz="-0.06 0.035 -0.04"/><geometry><sphere radius="0.02"/></geometry></collision>
+    <collision><origin xyz="0.12 -0.035 -0.04"/><geometry><sphere radius="0.02"/></geometry></collision>
+    <collision><origin xyz="0.12 0.035 -0.04"/><geometry><sphere radius="0.02"/></geometry></collision>
+  </link>
+  <joint name="right_ankle_roll" type="revolute">
+    <origin xyz="0 0 0"/><parent link="right_ankle"/><child link="right_foot"/><axis xyz="1 0 0"/>
+    <limit lower="-0.6" upper="0.6" effort="100" velocity="20"/><dynamics damping="0"/>
+  </joint>
+  <link name="left_sh_a">
+    <inertial><origin xyz="0 0.02 0"/><mass value="0.5"/><inertia ixx="0.00032" ixy="0" ixz="0" iyy="0.00032" iyz="0" izz="0.00032"/></inertial>
+  </link>
+  <joint name="left_sh_pitch" type="revolute">
+    <origin xyz="0 0.16 0.3"/><parent link="trunk"/><child link="left_sh_a"/><axis xyz="0 1 0"/>
+    <limit lower="-3" upper="3" effort="100" velocity="20"/><dynamics damping="0"/>
+  </joint>
+  <link name="left_sh_b">
+    <inertial><origin xyz="0 0 0"/><mass value="0.5"/><inertia ixx="0.00032" ixy="0" ixz="0" iyy="0.00032" iyz="0" izz="0.00032"/></inertial>
+  </link>
+  <joint name="left_sh_roll" type="revolute">
+    <origin xyz="0 0.05 0"/><parent link="left_sh_a"/><child link="left_sh_b"/><axis xyz="1 0 0"/>
+    <limit lower="-2.5" upper="2.5" effort="100" velocity="20"/><dynamics damping="0"/>
+  </joint>
+  <link name="left_upper">
+    <inertial><origin xyz="0 0 -0.187272727"/><mass value="1.1"/><inertia ixx="0.00770681818" ixy="0" ixz="0" iyy="0.00770681818" iyz="0" izz="0.00059"/></inertial>
+  </link>
+  <joint name="left_sh_yaw" type="revolute">
+    <origin xyz="0 0 0"/><parent link="left_sh_b"/><child link="left_upper"/><axis xyz="0 0 1"/>
+    <limit lower="-2" upper="2" effort="100" velocity="20"/><dynamics damping="0"/>
+  </joint>
+  <link name="left_fore">
+    <inertial><origin xyz="0 0 -0.144615385"/><mass value="0.65"/><inertia ixx="0.00310948718" ixy="0" ixz="0" iyy="0.00310948718" iyz="0" izz="0.00034"/></inertial>
+  </link>
+  <joint name="left_elbow" type="revolute">
+    <origin xyz="0 0 -0.27"/><parent link="left_upper"/><child link="left_fore"/><axis xyz="0 1 0"/>
+    <limit lower="-2.4" upper="0.05" effort="100" velocity="20"/><dynamics damping="0"/>
+  </joint>
+  <link name="left_wrist">
+    <inertial><origin xyz="0 0 0"/><mass value="0.15"/><inertia ixx="5.4e-05" ixy="0" ixz="0" iyy="5.4e-05" iyz="0" izz="5.4e-05"/></inertial>
+  </link>
+  <joint name="left_wrist_pitch" type="revolute">
+    <origin xyz="0 0 -0.22"/><parent link="left_fore"/><child link="left_wrist"/><axis xyz="0 1 0"/>
+    <limit lower="-1.4" upper="1.4" effort="100" velocity="20"/><dynamics damping="0"/>
+  </joint>
+  <link name="left_hand">
+    <inertial><origin xyz="0 0 -0.07"/><mass value="0.3"/><inertia ixx="0.00052" ixy="0" ixz="0" iyy="0.0003825" iyz="0" izz="0.0001825"/></inertial>
+    <collision><origin xyz="0 0 -0.12"/><geometry><sphere radius="0.03"/></geometry></collision>
+  </link>
+  <joint name="left_wrist_roll" type="revolute">
+    <origin xyz="0 0 0"/><parent link="left_wrist"/><child link="left_hand"/><axis xyz="1 0 0"/>
+    <limit lower="-1.4" upper="1.4" effort="100" velocity="20"/><dynamics damping="0"/>
+  </joint>
+  <link name="left_f0_a">
+    <inertial><origin xyz="0 0 -0.0283333333"/><mass value="0.03"/><inertia ixx="5.99266667e-06" ixy="0" ixz="0" iyy="5.99266667e-06" iyz="0" izz="8.96e-07"/></inertial>
+  </link>
+  <joint name="left_f0_base" type="revolute">
+    <origin xyz="-0.02 0 -0.12"/><parent link="left_hand"/><child link="left_f0_a"/><axis xyz="0 1 0"/>
+    <limit lower="-1.6" upper="0.3" effort="1" velocity="30"/><dynamics damping="0.002"/>
+  </joint>
+  <link name="left_f0_b">
+    <inertial><origin xyz="0 0 -0.0175"/><mass value="0.015"/><inertia ixx="1.77125e-06" ixy="0" ixz="0" iyy="1.77125e-06" iyz="0" izz="4.8e-07"/></inertial>
+    <collision><origin xyz="0 0 -0.035"/><geometry><sphere radius="0.008"/></geometry></collision>
+  </link>
+  <joint name="left_f0_tip" type="revolute">
+    <origin xyz="0 0 -0.045"/><parent link="left_f0_a"/><child link="left_f0_b"/><axis xyz="0 1 0"/>
+    <limit lower="-1.6" upper="0.1" effort="1" velocity="30"/><dynamics damping="0.002"/>
+  </joint>
+  <link name="left_f1_a">
+    <inertial><origin xyz="0 0 -0.0283333333"/><mass value="0.03"/><inertia ixx="5.99266667e-06" ixy="0" ixz="0" iyy="5.99266667e-06" iyz="0" izz="8.96e-07"/></inertial>
+  </link>
+  <joint name="left_f1_base" type="revolute">
+    <origin xyz="0.01 -0.03 -0.12"/><parent link="left_hand"/><child link="left_f1_a"/><axis xyz="0 1 0"/>
+    <limit lower="-1.6" upper="0.3" effort="1" velocity="30"/><dynamics damping="0.002"/>
+  </joint>
+  <link name="left_f1_b">
+    <inertial><origin xyz="0 0 -0.0175"/><mass value="0.015"/><inertia ixx="1.77125e-06" ixy="0" ixz="0" iyy="1.77125e-06" iyz="0" izz="4.8e-07"/></inertial>
+    <collision><origin xyz="0 0 -0.035"/><geometry><sphere radius="0.008"/></geometry></collision>
+  </link>
+  <joint name="left_f1_tip" type="revolute">
+    <origin xyz="0 0 -0.045"/><parent link="left_f1_a"/><child link="left_f1_b"/><axis xyz="0 1 0"/>
+    <limit lower="-1.6" upper="0.1" effort="1" velocity="30"/><dynamics damping="0.002"/>
+  </joint>
+  <link name="left_f2_a">
+    <inertial><origin xyz="0 0 -0.0283333333"/><mass value="0.03"/><inertia ixx="5.99266667e-06" ixy="0" ixz="0" iyy="5.99266667e-06" iyz="0" izz="8.96e-07"/></inertial>
+  </link>
+  <joint name="left_f2_base" type="revolute">
+    <origin xyz="0.01 -0.01 -0.12"/><parent link="left_hand"/><child link="left_f2_a"/><axis xyz="0 1 0"/>
+    <limit lower="-1.6" upper="0.3" effort="1" velocity="30"/><dynamics damping="0.002"/>
+  </joint>
+  <link name="left_f2_b">
+    <inertial><origin xyz="0 0 -0.0175"/><mass value="0.015"/><inertia ixx="1.77125e-06" ixy="0" ixz="0" iyy="1.77125e-06" iyz="0" izz="4.8e-07"/></inertial>
+    <collision><origin xyz="0 0 -0.035"/><geometry><sphere radius="0.008"/></geometry></collision>
+  </link>
+  <joint name="left_f2_tip" type="revolute">
+    <origin xyz="0 0 -0.045"/><parent link="left_f2_a"/><child link="left_f2_b"/><axis xyz="0 1 0"/>
+    <limit lower="-1.6" upper="0.1" effort="1" velocity="30"/><dynamics damping="0.002"/>
+  </joint>
+  <link name="left_f3_a">
+    <inertial><origin xyz="0 0 -0.0283333333"/><mass value="0.03"/><inertia ixx="5.99266667e-06" ixy="0" ixz="0" iyy="5.99266667e-06" iyz="0" izz="8.96e-07"/></inertial>
+  </link>
+  <joint name="left_f3_base" type="revolute">
+    <origin xyz="0.01 0.01 -0.12"/><parent link="left_hand"/><child link="left_f3_a"/><axis xyz="0 1 0"/>
+    <limit lower="-1.6" upper="0.3" effort="1" velocity="30"/><dynamics damping="0.002"/>
+  </joint>
+  <link name="left_f3_b">
+    <inertial><origin xyz="0 0 -0.0175"/><mass value="0.015"/><inertia ixx="1.77125e-06" ixy="0" ixz="0" iyy="1.77125e-06" iyz="0" izz="4.8e-07"/></inertial>
+    <collision><origin xyz="0 0 -0.035"/><geometry><sphere radius="0.008"/></geometry></collision>
+  </link>
+  <joint name="left_f3_tip" type="revolute">
+    <origin xyz="0 0 -0.045"/><parent link="left_f3_a"/><child link="left_f3_b"/><axis xyz="0 1 0"/>
+    <limit lower="-1.6" upper="0.1" effort="1" velocity="30"/><dynamics damping="0.002"/>
+  </joint>
+  <link name="left_f4_a">
+    <inertial><origin xyz="0 0 -0.0283333333"/><mass value="0.03"/><inertia ixx="5.99266667e-06" ixy="0" ixz="0" iyy="5.99266667e-06" iyz="0" izz="8.96e-07"/></inertial>
+  </link>
+  <joint name="left_f4_base" type="revolute">
+    <origin xyz="0.01 0.03 -0.12"/><parent link="left_hand"/><child link="left_f4_a"/><axis xyz="0 1 0"/>
+    <limit lower="-1.6" upper="0.3" effort="1" velocity="30"/><dynamics damping="0.002"/>
+  </joint>
+  <link name="left_f4_b">
+    <inertial><origin xyz="0 0 -0.0175"/><mass value="0.015"/><inertia ixx="1.77125e-06" ixy="0" ixz="0" iyy="1.77125e-06" iyz="0" izz="4.8e-07"/></inertial>
+    <collision><origin xyz="0 0 -0.035"/><geometry><sphere radius="0.008"/></geometry></collision>
+  </link>
+  <joint name="left_f4_tip" type="revolute">
+    <origin xyz="0 0 -0.045"/><parent link="left_f4_a"/><child link="left_f4_b"/><axis xyz="0 1 0"/>
+    <limit lower="-1.6" upper="0.1" effort="1" velocity="30"/><dynamics damping="0.002"/>
+  </joint>
+  <link name="right_sh_a">
+    <inertial><origin xyz="0 -0.02 0"/><mass value="0.5"/><inertia ixx="0.00032" ixy="0" ixz="0" iyy="0.00032" iyz="0" izz="0.00032"/></inertial>
+  </link>
+  <joint name="right_sh_pitch" type="revolute">
+    <origin xyz="0 -0.16 0.3"/><parent link="trunk"/><child link="right_sh_a"/><axis xyz="0 1 0"/>
+    <limit lower="-3" upper="3" effort="100" velocity="20"/><dynamics damping="0"/>
+  </joint>
+  <link name="right_sh_b">
+    <inertial><origin xyz="0 0 0"/><mass value="0.5"/><inertia ixx="0.00032" ixy="0" ixz="0" iyy="0.00032" iyz="0" izz="0.00032"/></inertial>
+  </link>
+  <joint name="right_sh_roll" type="revolute">
+    <origin xyz="0 -0.05 0"/><parent link="right_sh_a"/><child link="right_sh_b"/><axis xyz="1 0 0"/>
+    <limit lower="-2.5" upper="2.5" effort="100" velocity="20"/><dynamics damping="0"/>
+  </joint>
+  <link name="right_upper">
+    <inertial><origin xyz="0 0 -0.187272727"/><mass value="1.1"/><inertia ixx="0.00770681818" ixy="0" ixz="0" iyy="0.00770681818" iyz="0" izz="0.00059"/></inertial>
+  </link>
+  <joint name="right_sh_yaw" type="revolute">
+    <origin xyz="0 0 0"/><parent link="right_sh_b"/><child link="right_upper"/><axis xyz="0 0 1"/>
+    <limit lower="-2" upper="2" effort="100" velocity="20"/><dynamics damping="0"/>
+  </joint>
+  <link name="right_fore">
+    <inertial><origin xyz="0 0 -0.144615385"/><mass value="0.65"/><inertia ixx="0.00310948718" ixy="0" ixz="0" iyy="0.00310948718" iyz="0" izz="0.00034"/></inertial>
+  </link>
+  <joint name="right_elbow" type="revolute">
+    <origin xyz="0 0 -0.27"/><parent link="right_upper"/><child link="right_fore"/><axis xyz="0 1 0"/>
+    <limit lower="-2.4" upper="0.05" effort="100" velocity="20"/><dynamics damping="0"/>
+  </joint>
+  <link name="right_wrist">
+    <inertial><origin xyz="0 0 0"/><mass value="0.15"/><inertia ixx="5.4e-05" ixy="0" ixz="0" iyy="5.4e-05" iyz="0" izz="5.4e-05"/></inertial>
+  </link>
+  <joint name="right_wrist_pitch" type="revolute">
+    <origin xyz="0 0 -0.22"/><parent link="right_fore"/><child link="right_wrist"/><axis xyz="0 1 0"/>
+    <limit lower="-1.4" upper="1.4" effort="100" velocity="20"/><dynamics damping="0"/>
+  </joint>
+  <link name="right_hand">
+    <inertial><origin xyz="0 0 -0.07"/><mass value="0.3"/><inertia ixx="0.00052" ixy="0" ixz="0" iyy="0.0003825" iyz="0" izz="0.0001825"/></inertial>
+    <collision><origin xyz="0 0 -0.12"/><geometry><sphere radius="0.03"/></geometry></collision>
+  </link>
+  <joint name="right_wrist_roll" type="revolute">
+    <origin xyz="0 0 0"/><parent link="right_wrist"/><child link="right_hand"/><axis xyz="1 0 0"/>
+    <limit lower="-1.4" upper="1.4" effort="100" velocity="20"/><dynamics damping="0"/>
+  </joint>
+  <link name="right_f0_a">
+    <inertial><origin xyz="0 0 -0.0283333333"/><mass value="0.03"/><inertia ixx="5.99266667e-06" ixy="0" ixz="0" iyy="5.99266667e-06" iyz="0" izz="8.96e-07"/></inertial>
+  </link>
+  <joint name="right_f0_base" type="revolute">
+    <origin xyz="-0.02 0 -0.12"/><parent link="right_hand"/><child link="right_f0_a"/><axis xyz="0 1 0"/>
+    <limit lower="-1.6" upper="0.3" effort="1" velocity="30"/><dynamics damping="0.002"/>
+  </joint>
+  <link name="right_f0_b">
+    <inertial><origin xyz="0 0 -0.0175"/><mass value="0.015"/><inertia ixx="1.77125e-06" ixy="0" ixz="0" iyy="1.77125e-06" iyz="0" izz="4.8e-07"/></inertial>
+    <collision><origin xyz="0 0 -0.035"/><geometry><sphere radius="0.008"/></geometry></collision>
+  </link>
+  <joint name="right_f0_tip" type="revolute">
+    <origin xyz="0 0 -0.045"/><parent link="right_f0_a"/><child link="right_f0_b"/><axis xyz="0 1 0"/>
+    <limit lower="-1.6" upper="0.1" effort="1" velocity="30"/><dynamics damping="0.002"/>
+  </joint>
+  <link name="right_f1_a">
+    <inertial><origin xyz="0 0 -0.0283333333"/><mass value="0.03"/><inertia ixx="5.99266667e-06" ixy="0" ixz="0" iyy="5.99266667e-06" iyz="0" izz="8.96e-07"/></inertial>
+  </link>
+  <joint name="right_f1_base" type="revolute">
+    <origin xyz="0.01 -0.03 -0.12"/><parent link="right_hand"/><child link="right_f1_a"/><axis xyz="0 1 0"/>
+    <limit lower="-1.6" upper="0.3" effort="1" velocity="30"/><dynamics damping="0.002"/>
+  </joint>
+  <link name="right_f1_b">
+    <inertial><origin xyz="0 0 -0.0175"/><mass value="0.015"/><inertia ixx="1.77125e-06" ixy="0" ixz="0" iyy="1.77125e-06" iyz="0" izz="4.8e-07"/></inertial>
+    <collision><origin xyz="0 0 -0.035"/><geometry><sphere radius="0.008"/></geometry></collision>
+  </link>
+  <joint name="right_f1_tip" type="revolute">
+    <origin xyz="0 0 -0.045"/><parent link="right_f1_a"/><child link="right_f1_b"/><axis xyz="0 1 0"/>
+    <limit lower="-1.6" upper="0.1" effort="1" velocity="30"/><dynamics damping="0.002"/>
+  </joint>
+  <link name="right_f2_a">
+    <inertial><origin xyz="0 0 -0.0283333333"/><mass value="0.03"/><inertia ixx="5.99266667e-06" ixy="0" ixz="0" iyy="5.99266667e-06" iyz="0" izz="8.96e-07"/></inertial>
+  </link>
+  <joint name="right_f2_base" type="revolute">
+    <origin xyz="0.01 -0.01 -0.12"/><parent link="right_hand"/><child link="right_f2_a"/><axis xyz="0 1 0"/>
+    <limit lower="-1.6" upper="0.3" effort="1" velocity="30"/><dynamics damping="0.002"/>
+  </joint>
+  <link name="right_f2_b">
+    <inertial><origin xyz="0 0 -0.0175"/><mass value="0.015"/><inertia ixx="1.77125e-06" ixy="0" ixz="0" iyy="1.77125e-06" iyz="0" izz="4.8e-07"/></inertial>
+    <collision><origin xyz="0 0 -0.035"/><geometry><sphere radius="0.008"/></geometry></collision>
+  </link>
+  <joint name="right_f2_tip" type="revolute">
+    <origin xyz="0 0 -0.045"/><parent link="right_f2_a"/><child link="right_f2_b"/><axis xyz="0 1 0"/>
+    <limit lower="-1.6" upper="0.1" effort="1" velocity="30"/><dynamics damping="0.002"/>
+  </joint>
+  <link name="right_f3_a">
+    <inertial><origin xyz="0 0 -0.0283333333"/><mass value="0.03"/><inertia ixx="5.99266667e-06" ixy="0" ixz="0" iyy="5.99266667e-06" iyz="0" izz="8.96e-07"/></inertial>
+  </link>
+  <joint name="right_f3_base" type="revolute">
+    <origin xyz="0.01 0.01 -0.12"/><parent link="right_hand"/><child link="right_f3_a"/><axis xyz="0 1 0"/>
+    <limit lower="-1.6" upper="0.3" effort="1" velocity="30"/><dynamics damping="0.002"/>
+  </joint>
+  <link name="right_f3_b">
+    <inertial><origin xyz="0 0 -0.0175"/><mass value="0.015"/><inertia ixx="1.77125e-06" ixy="0" ixz="0" iyy="1.77125e-06" iyz="0" izz="4.8e-07"/></inertial>
+    <collision><origin xyz="0 0 -0.035"/><geometry><sphere radius="0.008"/></geometry></collision>
+  </link>
+  <joint name="right_f3_tip" type="revolute">
+    <origin xyz="0 0 -0.045"/><parent link="right_f3_a"/><child link="right_f3_b"/><axis xyz="0 1 0"/>
+    <limit lower="-1.6" upper="0.1" effort="1" velocity="30"/><dynamics damping="0.002"/>
+  </joint>
+  <link name="right_f4_a">
+    <inertial><origin xyz="0 0 -0.0283333333"/><mass value="0.03"/><inertia ixx="5.99266667e-06" ixy="0" ixz="0" iyy="5.99266667e-06" iyz="0" izz="8.96e-07"/></inertial>
+  </link>
+  <joint name="right_f4_base" type="revolute">
+    <origin xyz="0.01 0.03 -0.12"/><parent link="right_hand"/><child link="right_f4_a"/><axis xyz="0 1 0"/>
+    <limit lower="-1.6" upper="0.3" effort="1" velocity="30"/><dynamics damping="0.002"/>
+  </joint>
+  <link name="right_f4_b">
+    <inertial><origin xyz="0 0 -0.0175"/><mass value="0.015"/><inertia ixx="1.77125e-06" ixy="0" ixz="0" iyy="1.77125e-06" iyz="0" izz="4.8e-07"/></inertial>
+    <collision><origin xyz="0 0 -0.035"/><geometry><sphere radius="0.008"/></geometry></collision>
+  </link>
+  <joint name="right_f4_tip" type="revolute">
+    <origin xyz="0 0 -0.045"/><parent link="right_f4_a"/><child link="right_f4_b"/><axis xyz="0 1 0"/>
+    <limit lower="-1.6" upper="0.1" effort="1" velocity="30"/><dynamics damping="0.002"/>
+  </joint>
+</robot>

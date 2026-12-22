@@ -1,0 +1,364 @@
+{
+ "label": "our simulation and calculation",
+ "used": {
+  "studies/short/branch.py": "793f39d3d10169ea",
+  "studies/package/sweep.py": "e45b5a3443541662",
+  "studies/package/supply.py": "03b35a290ac6f17c"
+ },
+ "shorted_neighbour": {
+  "at_12_rad_s": {
+   "peak_A": 211.60648419250336,
+   "motor_Nm": 14.08554055738177,
+   "joint_Nm": 197.19756780334478,
+   "last_over_120_A_ms": 11.306000000000001,
+   "heat_J": 15.654245197702666,
+   "speed_after": 26.89156949336234
+  },
+  "at_60_A_first": {
+   "peak_A": 211.74335519991718,
+   "motor_Nm": 14.021081182080259,
+   "joint_Nm": 196.29513654912364,
+   "last_over_120_A_ms": 10.874,
+   "heat_J": 15.681687335067261,
+   "speed_after": 26.835788499338676
+  },
+  "at_6_rad_s": {
+   "peak_A": 110.2901605739987,
+   "motor_Nm": 8.670536961508812,
+   "joint_Nm": 121.38751746112337,
+   "last_over_120_A_ms": 0.0,
+   "heat_J": 3.096597899009058,
+   "speed_after": 20.208668336330785
+  },
+  "hand_steady_A": 192.92070784611363,
+  "hand_6_rad_s_A": 114.14399775457754,
+  "healthy_supply_37_8_V": {
+   "peak_A": 1.535729511841644,
+   "motor_Nm": 0.1352565605278151,
+   "joint_Nm": 1.8935918473894113,
+   "last_over_120_A_ms": 0.0,
+   "heat_J": 0.0015715489168747429,
+   "speed_after": 167.22975268602647
+  }
+ },
+ "x1_at_their_point": {
+  "label": "vendor code executed on our simulated motor",
+  "returned_W": 398.03728,
+  "current_A": -29.85315631,
+  "hand_W": 401.4
+ },
+ "shared_wire": {
+  "cells_resting_empty_V": 26.099999999999998,
+  "cases": {
+   "expected": {
+    "needs_V": 21.553772312672972,
+    "margin": 0.15037867340842626,
+    "one_joint_A": 36.09343450174085,
+    "budget_V": 4.5462276873270255,
+    "shared_mohm": {
+     "1": 125.95719277165915,
+     "2": 62.978596385829576,
+     "4": 31.489298192914788,
+     "8": 15.744649096457394
+    }
+   },
+   "bad day": {
+    "needs_V": 23.245957630647926,
+    "margin": 0.06663706412807824,
+    "one_joint_A": 41.1223879305246,
+    "budget_V": 2.8540423693520722,
+    "shared_mohm": {
+     "1": 69.40361474566886,
+     "2": 34.70180737283443,
+     "4": 17.350903686417215,
+     "8": 8.675451843208608
+    }
+   }
+  }
+ },
+ "switch_slew": {
+  "allowed_V_per_us": 60,
+  "source": "TI TPS4811-Q1 SLUSEE5E (revised April 2026) p. 7: VS, CS+, CS-, ISCP; 4 A gate pull-down, p. 1",
+  "note": "3 ohm stands for the 4 A pull-down at 12 V; more ohms is a resistor we could add",
+  "rows": [
+   {
+    "gate_ohm": 3.0,
+    "capacitor_nH": 0.0,
+    "short_uH": 0.5,
+    "peak_A": 298.346191,
+    "sense_pin_V": 0.07458654775,
+    "transistors_mJ": 0.13765623482540998,
+    "pin_peak_V": 36.7048222,
+    "pin_V_per_us": {
+     "1 ns": 310.068999999844,
+     "10 ns": 196.2510300000017,
+     "100 ns": 22.44934099999978
+    },
+    "vs_after_filter_V_per_us": null
+   },
+   {
+    "gate_ohm": 3.0,
+    "capacitor_nH": 0.0,
+    "short_uH": 0.09999999999999999,
+    "peak_A": 718.375002,
+    "sense_pin_V": 0.1795937505,
+    "transistors_mJ": 0.373482522135945,
+    "pin_peak_V": 35.8893568,
+    "pin_V_per_us": {
+     "1 ns": 533.5690000001858,
+     "10 ns": 380.8719000000036,
+     "100 ns": 53.82890700000003
+    },
+    "vs_after_filter_V_per_us": null
+   },
+   {
+    "gate_ohm": 3.0,
+    "capacitor_nH": 5.0,
+    "short_uH": 0.5,
+    "peak_A": 297.303637,
+    "sense_pin_V": 0.07432590925,
+    "transistors_mJ": 0.8045867089744696,
+    "pin_peak_V": 104.444579,
+    "pin_V_per_us": {
+     "1 ns": 25777.203899987144,
+     "10 ns": 10527.2095900001,
+     "100 ns": 1046.8285907529553
+    },
+    "vs_after_filter_V_per_us": null
+   },
+   {
+    "gate_ohm": 3.0,
+    "capacitor_nH": 5.0,
+    "short_uH": 0.09999999999999999,
+    "peak_A": 696.427332,
+    "sense_pin_V": 0.174106833,
+    "transistors_mJ": 2.430390720956985,
+    "pin_peak_V": 104.797836,
+    "pin_V_per_us": {
+     "1 ns": 26545.57199998676,
+     "10 ns": 10573.240468000102,
+     "100 ns": 1062.4289699000012
+    },
+    "vs_after_filter_V_per_us": null
+   },
+   {
+    "gate_ohm": 30.0,
+    "capacitor_nH": 0.0,
+    "short_uH": 0.5,
+    "peak_A": 353.773638,
+    "sense_pin_V": 0.0884434095,
+    "transistors_mJ": 1.4385221000635546,
+    "pin_peak_V": 35.7119027,
+    "pin_V_per_us": {
+     "1 ns": 40.45460000001088,
+     "10 ns": 35.9600799999999,
+     "100 ns": 23.51063800000001
+    },
+    "vs_after_filter_V_per_us": null
+   },
+   {
+    "gate_ohm": 30.0,
+    "capacitor_nH": 0.0,
+    "short_uH": 0.09999999999999999,
+    "peak_A": 897.758376,
+    "sense_pin_V": 0.224439594,
+    "transistors_mJ": 3.8838001760506087,
+    "pin_peak_V": 33.6926254,
+    "pin_V_per_us": {
+     "1 ns": 67.48420000002262,
+     "10 ns": 63.08455999999497,
+     "100 ns": 47.59380600000005
+    },
+    "vs_after_filter_V_per_us": null
+   },
+   {
+    "gate_ohm": 30.0,
+    "capacitor_nH": 5.0,
+    "short_uH": 0.5,
+    "peak_A": 352.290389,
+    "sense_pin_V": 0.08807259725000001,
+    "transistors_mJ": 2.090345223939603,
+    "pin_peak_V": 51.3604185,
+    "pin_V_per_us": {
+     "1 ns": 610.9025999996983,
+     "10 ns": 567.2350500000055,
+     "100 ns": 185.07379199999866
+    },
+    "vs_after_filter_V_per_us": null
+   },
+   {
+    "gate_ohm": 30.0,
+    "capacitor_nH": 5.0,
+    "short_uH": 0.09999999999999999,
+    "peak_A": 872.028703,
+    "sense_pin_V": 0.21800717575,
+    "transistors_mJ": 6.686954743405342,
+    "pin_peak_V": 60.0444152,
+    "pin_V_per_us": {
+     "1 ns": 1040.8733999994834,
+     "10 ns": 919.956580000009,
+     "100 ns": 312.48118300000027
+    },
+    "vs_after_filter_V_per_us": null
+   },
+   {
+    "gate_ohm": 100.0,
+    "capacitor_nH": 0.0,
+    "short_uH": 0.5,
+    "peak_A": 466.185979,
+    "sense_pin_V": 0.11654649475,
+    "transistors_mJ": 1.412845889668973,
+    "pin_peak_V": 34.4601825,
+    "pin_V_per_us": {
+     "1 ns": 1.6709000000025833,
+     "10 ns": 1.6708900000001297,
+     "100 ns": 1.6708230000000217
+    },
+    "vs_after_filter_V_per_us": null
+   },
+   {
+    "gate_ohm": 100.0,
+    "capacitor_nH": 0.0,
+    "short_uH": 0.09999999999999999,
+    "peak_A": 1157.36061,
+    "sense_pin_V": 0.2893401525,
+    "transistors_mJ": 13.287780949834579,
+    "pin_peak_V": 31.0817439,
+    "pin_V_per_us": {
+     "1 ns": 20.017599999989212,
+     "10 ns": 19.88716000000023,
+     "100 ns": 18.97567500000003
+    },
+    "vs_after_filter_V_per_us": null
+   },
+   {
+    "gate_ohm": 100.0,
+    "capacitor_nH": 5.0,
+    "short_uH": 0.5,
+    "peak_A": 463.966661,
+    "sense_pin_V": 0.11599166525,
+    "transistors_mJ": 1.3923494471646058,
+    "pin_peak_V": 34.1713681,
+    "pin_V_per_us": {
+     "1 ns": 1.6010000000000533,
+     "10 ns": 1.598260000000111,
+     "100 ns": 1.5977799999999813
+    },
+    "vs_after_filter_V_per_us": null
+   },
+   {
+    "gate_ohm": 100.0,
+    "capacitor_nH": 5.0,
+    "short_uH": 0.09999999999999999,
+    "peak_A": 1130.92698,
+    "sense_pin_V": 0.282731745,
+    "transistors_mJ": 17.172593192935793,
+    "pin_peak_V": 35.7413579,
+    "pin_V_per_us": {
+     "1 ns": 121.2097999999386,
+     "10 ns": 120.87865000000103,
+     "100 ns": 99.29030000000012
+    },
+    "vs_after_filter_V_per_us": null
+   }
+  ],
+  "filtered": {
+   "peak_A": 297.273747,
+   "sense_pin_V": 0.07431843675000001,
+   "transistors_mJ": 0.5657981026712654,
+   "pin_peak_V": 104.444438,
+   "pin_V_per_us": {
+    "1 ns": 25681.779100008946,
+    "10 ns": 10499.8590064001,
+    "100 ns": 944.509435057349
+   },
+   "vs_after_filter_V_per_us": 6.706859999999956
+  },
+  "ceramic_10_uF_at_the_switch": [
+   {
+    "gate_ohm": 3.0,
+    "capacitor_nH": 5.0,
+    "short_uH": 0.5,
+    "peak_A": 297.865822,
+    "sense_pin_V": 0.0744664555,
+    "transistors_mJ": 0.19217034159725035,
+    "pin_peak_V": 48.3676235,
+    "pin_V_per_us": {
+     "1 ns": 3623.2892999981964,
+     "10 ns": 1468.882269999889,
+     "100 ns": 142.33824000000016
+    },
+    "vs_after_filter_V_per_us": null
+   },
+   {
+    "gate_ohm": 3.0,
+    "capacitor_nH": 5.0,
+    "short_uH": 0.09999999999999999,
+    "peak_A": 701.44846,
+    "sense_pin_V": 0.17536211499999999,
+    "transistors_mJ": 0.5501155562208605,
+    "pin_peak_V": 53.7190509,
+    "pin_V_per_us": {
+     "1 ns": 4969.665900001727,
+     "10 ns": 2487.1100400000237,
+     "100 ns": 239.22736400000028
+    },
+    "vs_after_filter_V_per_us": null
+   },
+   {
+    "gate_ohm": 100.0,
+    "capacitor_nH": 5.0,
+    "short_uH": 0.5,
+    "peak_A": 466.018927,
+    "sense_pin_V": 0.11650473175,
+    "transistors_mJ": 1.4081297269961977,
+    "pin_peak_V": 34.3639779,
+    "pin_V_per_us": {
+     "1 ns": 1.5738999999995653,
+     "10 ns": 1.5735200000001877,
+     "100 ns": 1.5729940000000093
+    },
+    "vs_after_filter_V_per_us": null
+   },
+   {
+    "gate_ohm": 100.0,
+    "capacitor_nH": 5.0,
+    "short_uH": 0.09999999999999999,
+    "peak_A": 1145.64102,
+    "sense_pin_V": 0.286410255,
+    "transistors_mJ": 14.700964458397793,
+    "pin_peak_V": 35.6084015,
+    "pin_V_per_us": {
+     "1 ns": 94.45520000003165,
+     "10 ns": 81.94879000000064,
+     "100 ns": 36.410868000000036
+    },
+    "vs_after_filter_V_per_us": null
+   }
+  ],
+  "capacitor_1_nH": {
+   "peak_A": 298.142396,
+   "sense_pin_V": 0.07453559900000001,
+   "transistors_mJ": 0.2675236256998376,
+   "pin_peak_V": 60.6194293,
+   "pin_V_per_us": {
+    "1 ns": 10451.946399994793,
+    "10 ns": 3426.9977799997414,
+    "100 ns": 317.3496800000004
+   },
+   "vs_after_filter_V_per_us": null
+  },
+  "ceramic_and_filter": {
+   "peak_A": 701.45802,
+   "sense_pin_V": 0.175364505,
+   "transistors_mJ": 0.5428288366498516,
+   "pin_peak_V": 53.7113224,
+   "pin_V_per_us": {
+    "1 ns": 4956.007500001725,
+    "10 ns": 2482.705640000024,
+    "100 ns": 239.14991400000025
+   },
+   "vs_after_filter_V_per_us": 1.5064000000002553
+  }
+ }
+}

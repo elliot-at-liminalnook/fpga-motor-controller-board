@@ -1,0 +1,317 @@
+{
+ "reset_readback": {
+  "what": "read the reset lead's voltage while running",
+  "holes": [],
+  "stop_newly_lost": [],
+  "worse": [
+   "reset lead: open (weaker, at once -> weaker, at the next start)",
+   "reset lead: 3.3 V (weaker, at once -> weaker, at the next start)",
+   "reset lead: battery (kept, at once -> weaker, at once)",
+   "drive 3.3 V lead: open (kept, at once -> kept, at the next start)",
+   "reset pull-down 330 kohm: open (kept, at once -> kept, never)"
+  ]
+ },
+ "second_reset_switch": {
+  "what": "second reset transistor, worked by the processor directly",
+  "holes": [],
+  "stop_newly_lost": [],
+  "worse": [
+   "drive 3.3 V lead: open (kept, at once -> weaker, at once)",
+   "permit gate U12: high (kept, at the next start -> weaker, at the next start)",
+   "reset transistor Q1: off (kept, at the next start -> weaker, at the next start)",
+   "permit transistor Q2: on (kept, at the next start -> weaker, at the next start)",
+   "second reset transistor Q3: on (kept, at once -> kept, never)",
+   "second reset transistor Q3: off (kept, at the next start -> kept, never)"
+  ]
+ },
+ "reset_default_on": {
+  "what": "reset transistor held on by the drive's own 3.3 V",
+  "holes": [],
+  "stop_newly_lost": [],
+  "worse": [
+   "emergency loop: open (kept, at once -> weaker, at once)",
+   "emergency loop: ground (kept, at once -> weaker, at once)",
+   "emergency loop: 3.3 V (kept, at once -> weaker, at once)",
+   "alive timer U1: low (kept, at once -> weaker, at once)",
+   "run latch U2: low (kept, at once -> weaker, at once)",
+   "permit gate U12: high (kept, at the next start -> kept, never)",
+   "permit gate U12: low (kept, at once -> kept, never)",
+   "reset transistor Q1: off (kept, at the next start -> kept, never)",
+   "permit transistor Q2: on (kept, at the next start -> kept, never)",
+   "permit transistor Q2: off (kept, at once -> kept, never)",
+   "second reset transistor Q3: off (kept, at the next start -> weaker, at the next start)",
+   "power watcher U11: low (kept, at once -> weaker, at once)"
+  ]
+ },
+ "brake_high_switch": {
+  "what": "second brake switch, on the plus side",
+  "holes": [],
+  "stop_newly_lost": [
+   "brake minus: ground",
+   "brake minus: 3.3 V",
+   "brake gate U8 minus side: high",
+   "brake switch minus Q6: on",
+   "brake clamp D6: short",
+   "12 V rail: high"
+  ],
+  "worse": [
+   "brake minus: ground (weaker, at once -> lost, at once)",
+   "brake minus: 3.3 V (weaker, at once -> lost, at once)",
+   "brake gate U7 plus side: low (kept, at once -> kept, never)",
+   "brake gate U8 minus side: high (weaker, at the next start -> lost, at the next start)",
+   "brake switch plus Q5: off (kept, at once -> kept, never)",
+   "brake switch minus Q6: on (weaker, at the next start -> lost, at the next start)",
+   "brake clamp D6: short (weaker, at once -> lost, at once)",
+   "12 V rail: high (kept, at once -> lost, at once)"
+  ]
+ },
+ "brake_current": {
+  "what": "measure brake current at the minus switch",
+  "holes": [],
+  "stop_newly_lost": [],
+  "worse": [
+   "brake plus: open (kept, at once -> weaker, never)",
+   "brake plus: ground (kept, at once -> weaker, never)",
+   "brake plus: battery (weaker, at once -> weaker, at the next start)",
+   "brake minus: open (kept, at once -> weaker, never)",
+   "brake minus: ground (weaker, at once -> weaker, at the next start)",
+   "brake minus: 3.3 V (weaker, at once -> weaker, at the next start)",
+   "brake minus: battery (kept, at once -> weaker, at the next start)",
+   "health timer U5: high (kept, at the next start -> kept, never)",
+   "health timer U5: low (kept, at once -> kept, never)",
+   "brake gate U7 plus side: high (weaker, at once -> weaker, at the next start)",
+   "brake gate U7 plus side: low (kept, at once -> weaker, never)",
+   "brake gate U8 minus side: low (kept, at once -> kept, never)",
+   "brake switch plus Q5: on (weaker, at once -> weaker, at the next start)",
+   "brake switch plus Q5: off (kept, at once -> weaker, never)",
+   "brake switch minus Q6: off (kept, at once -> kept, never)",
+   "brake clamp D6: short (weaker, at once -> weaker, at the next start)",
+   "brake freewheel D5: open (kept, at once -> weaker, never)",
+   "brake freewheel D5: short (kept, at once -> weaker, never)",
+   "brake current resistor: open (kept, at once -> kept, never)",
+   "brake current resistor: short (kept, at once -> kept, never)",
+   "24 V brake rail: low (kept, at once -> weaker, at the next start)"
+  ]
+ },
+ "processor_reads_health": {
+  "what": "processor times the health pulses itself, beside the timer chip",
+  "holes": [],
+  "stop_newly_lost": [],
+  "worse": [
+   "reset lead: battery (kept, at once -> weaker, at once)",
+   "health timer U5: high (kept, at the next start -> weaker, at the next start)"
+  ]
+ },
+ "hardware_health": {
+  "what": "timer chip on the health wire",
+  "holes": [],
+  "stop_newly_lost": [],
+  "worse": [
+   "health timer U5: high (kept, at the next start -> kept, never)",
+   "health timer U5: low (kept, at once -> kept, never)"
+  ]
+ },
+ "alive_timer": {
+  "what": "timer chip that watches the processor",
+  "holes": [],
+  "stop_newly_lost": [
+   "processor: frozen, pins stay"
+  ],
+  "worse": [
+   "processor: frozen, pins stay (weaker, at once -> lost, at the next start)"
+  ]
+ },
+ "branch_switch": {
+  "what": "electronic switch for the supply branch",
+  "holes": [],
+  "stop_newly_lost": [
+   "lead ground: 3.3 V",
+   "brake plus: 3.3 V",
+   "drive supply minus: 3.3 V",
+   "contactor loop: ground",
+   "contactor loop: 3.3 V",
+   "contactor loop: battery",
+   "processor: dead, pins let go",
+   "processor: frozen, pins stay",
+   "3.3 V rail: high",
+   "3.3 V rail: low",
+   "12 V rail: low",
+   "rail clamp: short"
+  ],
+  "worse": [
+   "reset lead: battery (kept, at once -> weaker, at once)",
+   "lead ground: 3.3 V (kept, at once -> lost, at once)",
+   "brake plus: 3.3 V (kept, at once -> lost, at once)",
+   "brake minus: battery (kept, at once -> weaker, at once)",
+   "drive supply minus: 3.3 V (kept, at once -> lost, at once)",
+   "contactor loop: ground (kept, at the next start -> lost, at the next start)",
+   "contactor loop: 3.3 V (kept, at the next start -> lost, at the next start)",
+   "contactor loop: battery (kept, at the next start -> lost, at the next start)",
+   "processor: dead, pins let go (kept, at once -> lost, at once)",
+   "processor: frozen, pins stay (weaker, at once -> lost, at once)",
+   "second delay U4: low (kept, at once -> kept, at the next start)",
+   "branch driver U9: low (kept, at once -> kept, at the next start)",
+   "branch transistors Q7: off (kept, at once -> kept, at the next start)",
+   "3.3 V rail: high (kept, at once -> lost, at once)",
+   "3.3 V rail: low (kept, at once -> lost, at once)",
+   "12 V rail: high (kept, at once -> weaker, at once)",
+   "12 V rail: low (kept, at once -> lost, at once)",
+   "rail clamp: short (kept, at once -> lost, at once)",
+   "memory brake_short_A: zero (kept, at once -> weaker, at once)"
+  ]
+ },
+ "switch_readback": {
+  "what": "measure the branch voltage",
+  "holes": [],
+  "stop_newly_lost": [
+   "drive supply plus: battery",
+   "branch driver U9: high",
+   "branch transistors Q7: on",
+   "precharge transistor Q9: on"
+  ],
+  "worse": [
+   "drive supply plus: battery (weaker, at the next start -> lost, at the next start)",
+   "contactor loop: ground (kept, at the next start -> kept, never)",
+   "contactor loop: 3.3 V (kept, at the next start -> kept, never)",
+   "contactor loop: battery (kept, at the next start -> kept, never)",
+   "branch driver U9: high (weaker, at the next start -> lost, at the next start)",
+   "branch transistors Q7: on (weaker, at the next start -> lost, at the next start)",
+   "precharge transistor Q9: on (weaker, at the next start -> lost, at the next start)",
+   "precharge transistor Q9: off (kept, at the next start -> kept, never)"
+  ]
+ },
+ "contactor_loop": {
+  "what": "loop to the main contactor",
+  "holes": [],
+  "stop_newly_lost": [
+   "drive supply plus: battery",
+   "branch driver U9: high",
+   "branch transistors Q7: on",
+   "precharge transistor Q9: on"
+  ],
+  "worse": [
+   "drive supply plus: battery (weaker, at the next start -> lost, at the next start)",
+   "contactor loop: ground (kept, at the next start -> kept, never)",
+   "contactor loop: 3.3 V (kept, at the next start -> kept, never)",
+   "contactor loop: battery (kept, at the next start -> kept, never)",
+   "branch driver U9: high (weaker, at the next start -> lost, at the next start)",
+   "branch transistors Q7: on (weaker, at the next start -> lost, at the next start)",
+   "precharge transistor Q9: on (weaker, at the next start -> lost, at the next start)"
+  ]
+ },
+ "start_test": {
+  "what": "the test at every start",
+  "holes": [
+   "brake: does not grip"
+  ],
+  "stop_newly_lost": [],
+  "worse": [
+   "drive 3.3 V lead: 3.3 V (kept, at the next start -> kept, never)",
+   "stop wire: ground (kept, at the next start -> kept, never)",
+   "drive supply plus: battery (weaker, at the next start -> weaker, never)",
+   "emergency loop: battery (kept, at the next start -> kept, never)",
+   "contactor loop: ground (kept, at the next start -> kept, never)",
+   "contactor loop: 3.3 V (kept, at the next start -> kept, never)",
+   "contactor loop: battery (kept, at the next start -> kept, never)",
+   "alive timer U1: high (kept, at the next start -> kept, never)",
+   "run latch U2: high (kept, at the next start -> kept, never)",
+   "first delay U3: high (kept, at the next start -> kept, never)",
+   "second delay U4: high (kept, at the next start -> kept, never)",
+   "permit gate U12: high (kept, at the next start -> kept, never)",
+   "health timer U5: high (kept, at the next start -> kept, never)",
+   "brake gate U8 minus side: high (weaker, at the next start -> weaker, never)",
+   "brake switch minus Q6: on (weaker, at the next start -> weaker, never)",
+   "brake: does not grip (lost, at the next start -> lost, never)",
+   "brake: does not open (kept, at the next start -> kept, never)",
+   "reset transistor Q1: off (kept, at the next start -> kept, never)",
+   "permit transistor Q2: on (kept, at the next start -> kept, never)",
+   "second reset transistor Q3: off (kept, at the next start -> kept, never)",
+   "reset resistor 100 ohm: open (weaker, at the next start -> weaker, never)",
+   "stop wire transistor Q4: on (kept, at the next start -> kept, never)",
+   "branch driver U9: high (weaker, at the next start -> weaker, never)",
+   "branch transistors Q7: on (weaker, at the next start -> weaker, never)",
+   "precharge transistor Q9: on (weaker, at the next start -> weaker, never)",
+   "precharge transistor Q9: off (kept, at the next start -> kept, never)",
+   "branch current resistor: short (kept, at the next start -> kept, never)",
+   "clamp transistor Q8: off (kept, at the next start -> kept, never)",
+   "clamp comparator U10: low (kept, at the next start -> kept, never)",
+   "power watcher U11: high (kept, at the next start -> kept, never)"
+  ]
+ },
+ "host_question": {
+  "what": "robot computer asks the board a trick question once a second",
+  "holes": [
+   "processor: runs but decides nothing"
+  ],
+  "stop_newly_lost": [],
+  "worse": [
+   "processor: runs but decides nothing (lost, at once -> lost, never)",
+   "memory health_lapse_ms: far too large (weaker, at once -> weaker, at the next start)",
+   "memory health_lapse_ms: zero (kept, at once -> kept, at the next start)",
+   "memory ask_drive_ms: far too large (weaker, at once -> weaker, at the next start)",
+   "memory ask_drive_ms: zero (kept, at once -> kept, at the next start)",
+   "memory notice_wrong_ms: far too large (lost, at once -> lost, at the next start)",
+   "memory notice_wrong_ms: zero (kept, at once -> kept, at the next start)",
+   "memory bus_quiet_ms: far too large (kept, at once -> kept, at the next start)",
+   "memory bus_quiet_ms: zero (kept, at once -> kept, at the next start)",
+   "memory reset_ratio_low: zero (kept, at once -> kept, at the next start)",
+   "memory reset_ratio_high: far too large (kept, at once -> kept, at the next start)",
+   "memory brake_to_reset_ms: far too large (kept, at once -> kept, at the next start)",
+   "memory brake_to_reset_ms: zero (kept, at once -> kept, at the next start)",
+   "memory reset_to_cut_ms: far too large (lost, at once -> lost, at the next start)",
+   "memory reset_to_cut_ms: zero (weaker, at once -> weaker, at the next start)",
+   "memory brake_hot_A: far too large (kept, at once -> kept, at the next start)",
+   "memory brake_short_A: far too large (kept, at once -> kept, at the next start)",
+   "memory clamp_extra_A: far too large (kept, at once -> kept, at the next start)",
+   "memory clamp_extra_A: zero (kept, at once -> kept, at the next start)",
+   "memory clamp_time_ms: far too large (kept, at once -> kept, at the next start)",
+   "memory clamp_time_ms: zero (kept, at once -> kept, at the next start)",
+   "memory clamp_on_V: far too large (kept, at once -> kept, at the next start)",
+   "memory clamp_on_V: zero (kept, at once -> kept, at the next start)"
+  ]
+ },
+ "limits_checksum": {
+  "what": "checksum over the stored limits, in that answer and at every start",
+  "holes": [
+   "memory notice_wrong_ms: far too large",
+   "memory reset_to_cut_ms: far too large"
+  ],
+  "stop_newly_lost": [],
+  "worse": [
+   "memory health_lapse_ms: far too large (weaker, at once -> weaker, never)",
+   "memory health_lapse_ms: zero (kept, at once -> kept, never)",
+   "memory ask_drive_ms: far too large (weaker, at once -> weaker, never)",
+   "memory ask_drive_ms: zero (kept, at once -> kept, never)",
+   "memory notice_wrong_ms: far too large (lost, at once -> lost, never)",
+   "memory notice_wrong_ms: zero (kept, at once -> kept, never)",
+   "memory bus_quiet_ms: far too large (kept, at once -> kept, never)",
+   "memory bus_quiet_ms: zero (kept, at once -> kept, never)",
+   "memory reset_ratio_low: zero (kept, at once -> kept, never)",
+   "memory reset_ratio_high: far too large (kept, at once -> kept, never)",
+   "memory brake_to_reset_ms: far too large (kept, at once -> kept, never)",
+   "memory brake_to_reset_ms: zero (kept, at once -> kept, never)",
+   "memory reset_to_cut_ms: far too large (lost, at once -> lost, never)",
+   "memory reset_to_cut_ms: zero (weaker, at once -> weaker, never)",
+   "memory brake_hot_A: far too large (kept, at once -> kept, never)",
+   "memory brake_short_A: far too large (kept, at once -> kept, never)",
+   "memory clamp_extra_A: far too large (kept, at once -> kept, never)",
+   "memory clamp_extra_A: zero (kept, at once -> kept, never)",
+   "memory clamp_time_ms: far too large (kept, at once -> kept, never)",
+   "memory clamp_time_ms: zero (kept, at once -> kept, never)",
+   "memory clamp_on_V: far too large (kept, at once -> kept, never)",
+   "memory clamp_on_V: zero (kept, at once -> kept, never)"
+  ]
+ },
+ "rail_crowbar": {
+  "what": "fuse and clamp on the 5 V rail",
+  "holes": [],
+  "stop_newly_lost": [
+   "brake plus: 3.3 V",
+   "3.3 V rail: high"
+  ],
+  "worse": [
+   "brake plus: 3.3 V (kept, at once -> lost, at the next start)",
+   "3.3 V rail: high (kept, at once -> lost, at the next start)"
+  ]
+ }
+}

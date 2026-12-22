@@ -1,0 +1,92 @@
+{
+"label": "our simulation",
+"command": "RTIMEOUT=600 independent/commercial/bin/light python3 -B -m independent.commercial.studies.recover.extra steer",
+"results": {
+"three lifts of 1 kg, steer 0": {
+"up": 6,
+"finished": 6,
+"of": 6,
+"runs": [
+{
+"up": true,
+"finished": true,
+"tilt": 3.7,
+"stops": []
+},
+{
+"up": true,
+"finished": true,
+"tilt": 4.2,
+"stops": []
+},
+{
+"up": true,
+"finished": true,
+"tilt": 4.4,
+"stops": []
+},
+{
+"up": true,
+"finished": true,
+"tilt": 4.7,
+"stops": []
+},
+{
+"up": true,
+"finished": true,
+"tilt": 4.4,
+"stops": []
+},
+{
+"up": true,
+"finished": true,
+"tilt": 2.0,
+"stops": []
+}
+]
+},
+"three lifts of 1 kg, steer 5": {
+"up": 0,
+"finished": 0,
+"of": 6,
+"runs": [
+{
+"up": false,
+"finished": false,
+"tilt": 34.4,
+"stops": []
+},
+{
+"up": false,
+"finished": false,
+"tilt": 34.4,
+"stops": []
+},
+{
+"up": false,
+"finished": false,
+"tilt": 34.4,
+"stops": []
+},
+{
+"up": false,
+"finished": false,
+"tilt": 34.4,
+"stops": []
+},
+{
+"up": false,
+"finished": false,
+"tilt": 34.4,
+"stops": []
+},
+{
+"up": false,
+"finished": false,
+"tilt": 34.4,
+"stops": []
+}
+]
+}
+}
+}

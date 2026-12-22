@@ -1,0 +1,30 @@
+schema = 1
+about = "The arm holds still and is pushed up with 2.5 N at 0.4 m (1 N.m) for 0.1 s."
+robot = "robots/mj5208_arm"
+script = "scripts/hold.py"
+duration_s = 0.6
+control_hz = 500
+
+[[fault]]
+t = 0.2
+until = 0.3
+target = "arm"
+type = "push"
+force_n = [0.0, 0.0, 2.5]
+point_m = [0.4, 0.0, 0.0]
+[[check]]
+name = "gives way a little"
+signal = "truth/knee/q_rad"
+minus = "seen/knee/ask_rad"
+measure = "max_abs"
+from_s = 0.2
+limit = 0.012
+why = "hand: 1 N.m / 516 N.m/rad = 1.9 mrad, doubled for a sudden push, plus 5.8 mrad of play, rounded up"
+[[check]]
+name = "comes back"
+signal = "truth/knee/q_rad"
+minus = "seen/knee/ask_rad"
+measure = "max_abs"
+from_s = 0.5
+limit = 0.007
+why = "hand: play 5.8 mrad plus 0.8 mrad held by friction (0.41 N.m / 516)"

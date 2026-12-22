@@ -1,0 +1,142 @@
+{
+ "label": "vendor code executed on our simulated bench",
+ "command": "bin/light python3 -m studies.ripple.vendor",
+ "units": 8,
+ "bench": {
+  "plant.hpp": "1a588228b2f9c431",
+  "runner.cpp": "99e5a325bd69e847"
+ },
+ "failures": [],
+ "rows": [
+  {
+   "drive": "moteus x1",
+   "carrier_hz": 15000,
+   "motor": "M83",
+   "speed_rad_s": 96,
+   "iq_a": 10.0,
+   "ideal_error_ma": -17.368107999999438,
+   "units": 8,
+   "worst_error_ma": 85.04399099999915,
+   "rms_error_ma": 72.65697485455495,
+   "wander_quiet_ma": 40.39989618204828,
+   "wander_noisy_ma": 53.38269281276759
+  },
+  {
+   "drive": "moteus x1",
+   "carrier_hz": 15000,
+   "motor": "H",
+   "speed_rad_s": 96,
+   "iq_a": 10.0,
+   "ideal_error_ma": 21.99300000000015,
+   "units": 8,
+   "worst_error_ma": 28.676687999999118,
+   "rms_error_ma": 18.430583436476418,
+   "wander_quiet_ma": 11.640036297459888,
+   "wander_noisy_ma": 33.13589007339719
+  },
+  {
+   "drive": "moteus x1",
+   "carrier_hz": 30000,
+   "motor": "M83",
+   "speed_rad_s": 96,
+   "iq_a": 10.0,
+   "ideal_error_ma": -24.28156699999917,
+   "units": 8,
+   "worst_error_ma": 94.79396100000059,
+   "rms_error_ma": 82.53362279723466,
+   "wander_quiet_ma": 16.952391337734745,
+   "wander_noisy_ma": 29.412900945382233
+  },
+  {
+   "drive": "moteus x1",
+   "carrier_hz": 30000,
+   "motor": "H",
+   "speed_rad_s": 96,
+   "iq_a": 10.0,
+   "ideal_error_ma": -5.148495000000253,
+   "units": 8,
+   "worst_error_ma": 59.508579999999256,
+   "rms_error_ma": 41.678937629207255,
+   "wander_quiet_ma": 11.224860882262297,
+   "wander_noisy_ma": 27.91863307016772
+  },
+  {
+   "drive": "moteus x1",
+   "carrier_hz": 60000,
+   "motor": "M83",
+   "speed_rad_s": 96,
+   "iq_a": 10.0,
+   "ideal_error_ma": -32.71318000000001,
+   "units": 8,
+   "worst_error_ma": 104.69501500000078,
+   "rms_error_ma": 91.461285667458,
+   "wander_quiet_ma": 16.327845642439012,
+   "wander_noisy_ma": 28.897448216852926
+  },
+  {
+   "drive": "moteus x1",
+   "carrier_hz": 60000,
+   "motor": "H",
+   "speed_rad_s": 96,
+   "iq_a": 10.0,
+   "ideal_error_ma": -11.461936999999978,
+   "units": 8,
+   "worst_error_ma": 67.86372700000065,
+   "rms_error_ma": 49.25337590770247,
+   "wander_quiet_ma": 10.821852310965939,
+   "wander_noisy_ma": 27.763302428958358
+  },
+  {
+   "drive": "VESC 6",
+   "carrier_hz": 15000,
+   "motor": "M83",
+   "speed_rad_s": 96,
+   "iq_a": 10.0,
+   "ideal_error_ma": -25.14953800000086,
+   "units": 8,
+   "worst_error_ma": 106.90359700000052,
+   "rms_error_ma": 84.84909263389189,
+   "wander_quiet_ma": 5.069161970949102,
+   "wander_noisy_ma": 32.56965708826037
+  },
+  {
+   "drive": "VESC 6",
+   "carrier_hz": 15000,
+   "motor": "H",
+   "speed_rad_s": 96,
+   "iq_a": 10.0,
+   "ideal_error_ma": -28.440313000000828,
+   "units": 8,
+   "worst_error_ma": 88.59546599999923,
+   "rms_error_ma": 66.30115456315717,
+   "wander_quiet_ma": 6.653637672567315,
+   "wander_noisy_ma": 33.33536206259212
+  },
+  {
+   "drive": "VESC 6",
+   "carrier_hz": 30000,
+   "motor": "M83",
+   "speed_rad_s": 96,
+   "iq_a": 10.0,
+   "ideal_error_ma": -105.14646200000044,
+   "units": 8,
+   "worst_error_ma": 187.06380100000075,
+   "rms_error_ma": 163.5305939609485,
+   "wander_quiet_ma": 4.0670917044872805,
+   "wander_noisy_ma": 21.935280931904074
+  },
+  {
+   "drive": "VESC 6",
+   "carrier_hz": 30000,
+   "motor": "H",
+   "speed_rad_s": 96,
+   "iq_a": 10.0,
+   "ideal_error_ma": -60.36995200000028,
+   "units": 8,
+   "worst_error_ma": 121.2440430000008,
+   "rms_error_ma": 96.93737175440688,
+   "wander_quiet_ma": 5.637558815796552,
+   "wander_noisy_ma": 24.969862699363386
+  }
+ ]
+}

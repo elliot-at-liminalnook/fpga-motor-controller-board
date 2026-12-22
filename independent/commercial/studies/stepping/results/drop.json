@@ -1,0 +1,144 @@
+{
+ "command": "bin/heavy python3 -B -m independent.commercial.studies.stepping.study drop",
+ "written": "2026-12-22 10:43 UTC",
+ "code": "0b5760c56eca",
+ "pin": "no Revision E code run; its numbers read at e77d0b5",
+ "units": "selection 1-4",
+ "result": {
+  "hold where it is (10) | carry on": {
+   "robots": 4,
+   "trials": 192,
+   "up": 51,
+   "robots_never_fell": 0,
+   "worst_robot": 0.208,
+   "by_joint": {
+    "hip_yaw, carrying leg": "16/16",
+    "hip_yaw, lifted leg": "16/16",
+    "hip_roll, carrying leg": "0/16",
+    "hip_roll, lifted leg": "0/16",
+    "hip_pitch, carrying leg": "0/16",
+    "hip_pitch, lifted leg": "0/16",
+    "knee, carrying leg": "7/16",
+    "knee, lifted leg": "2/16",
+    "ankle_pitch, carrying leg": "6/16",
+    "ankle_pitch, lifted leg": "3/16",
+    "ankle_roll, carrying leg": "1/16",
+    "ankle_roll, lifted leg": "0/16"
+   },
+   "by_phase": {
+    "weight shifting": "13/48",
+    "foot rising": "13/48",
+    "foot at the top": "13/48",
+    "foot coming down": "12/48"
+   }
+  },
+  "hold where it is (10) | freeze every joint": {
+   "robots": 4,
+   "trials": 192,
+   "up": 8,
+   "robots_never_fell": 0,
+   "worst_robot": 0.0,
+   "by_joint": {
+    "hip_yaw, carrying leg": "1/16",
+    "hip_yaw, lifted leg": "1/16",
+    "hip_roll, carrying leg": "0/16",
+    "hip_roll, lifted leg": "1/16",
+    "hip_pitch, carrying leg": "1/16",
+    "hip_pitch, lifted leg": "0/16",
+    "knee, carrying leg": "2/16",
+    "knee, lifted leg": "0/16",
+    "ankle_pitch, carrying leg": "0/16",
+    "ankle_pitch, lifted leg": "1/16",
+    "ankle_roll, carrying leg": "0/16",
+    "ankle_roll, lifted leg": "1/16"
+   },
+   "by_phase": {
+    "weight shifting": "8/48",
+    "foot rising": "0/48",
+    "foot at the top": "0/48",
+    "foot coming down": "0/48"
+   }
+  },
+  "hold where it is (10) | undo or finish, whichever is nearer": {
+   "robots": 4,
+   "trials": 192,
+   "up": 149,
+   "robots_never_fell": 0,
+   "worst_robot": 0.729,
+   "by_joint": {
+    "hip_yaw, carrying leg": "16/16",
+    "hip_yaw, lifted leg": "16/16",
+    "hip_roll, carrying leg": "5/16",
+    "hip_roll, lifted leg": "16/16",
+    "hip_pitch, carrying leg": "6/16",
+    "hip_pitch, lifted leg": "12/16",
+    "knee, carrying leg": "16/16",
+    "knee, lifted leg": "9/16",
+    "ankle_pitch, carrying leg": "11/16",
+    "ankle_pitch, lifted leg": "12/16",
+    "ankle_roll, carrying leg": "14/16",
+    "ankle_roll, lifted leg": "16/16"
+   },
+   "by_phase": {
+    "weight shifting": "41/48",
+    "foot rising": "30/48",
+    "foot at the top": "34/48",
+    "foot coming down": "44/48"
+   }
+  },
+  "hold where it is (10) | always finish": {
+   "robots": 4,
+   "trials": 192,
+   "up": 137,
+   "robots_never_fell": 0,
+   "worst_robot": 0.667,
+   "by_joint": {
+    "hip_yaw, carrying leg": "16/16",
+    "hip_yaw, lifted leg": "16/16",
+    "hip_roll, carrying leg": "5/16",
+    "hip_roll, lifted leg": "16/16",
+    "hip_pitch, carrying leg": "6/16",
+    "hip_pitch, lifted leg": "5/16",
+    "knee, carrying leg": "14/16",
+    "knee, lifted leg": "13/16",
+    "ankle_pitch, carrying leg": "9/16",
+    "ankle_pitch, lifted leg": "8/16",
+    "ankle_roll, carrying leg": "13/16",
+    "ankle_roll, lifted leg": "16/16"
+   },
+   "by_phase": {
+    "weight shifting": "26/48",
+    "foot rising": "33/48",
+    "foot at the top": "34/48",
+    "foot coming down": "44/48"
+   }
+  },
+  "hold where it is (10) | always undo": {
+   "robots": 4,
+   "trials": 192,
+   "up": 108,
+   "robots_never_fell": 0,
+   "worst_robot": 0.5,
+   "by_joint": {
+    "hip_yaw, carrying leg": "13/16",
+    "hip_yaw, lifted leg": "13/16",
+    "hip_roll, carrying leg": "1/16",
+    "hip_roll, lifted leg": "13/16",
+    "hip_pitch, carrying leg": "5/16",
+    "hip_pitch, lifted leg": "8/16",
+    "knee, carrying leg": "11/16",
+    "knee, lifted leg": "5/16",
+    "ankle_pitch, carrying leg": "10/16",
+    "ankle_pitch, lifted leg": "10/16",
+    "ankle_roll, carrying leg": "6/16",
+    "ankle_roll, lifted leg": "13/16"
+   },
+   "by_phase": {
+    "weight shifting": "41/48",
+    "foot rising": "30/48",
+    "foot at the top": "27/48",
+    "foot coming down": "10/48"
+   }
+  }
+ }
+}

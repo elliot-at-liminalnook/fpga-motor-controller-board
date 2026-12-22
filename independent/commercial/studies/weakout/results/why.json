@@ -1,0 +1,203 @@
+{
+ "label": "our simulation; vendor control code with our patches executed in moteus rows; project control code and monitor code executed in Revision E rows, sensors ours",
+ "note": "a look after the scoring at machines of the confirmation set",
+ "command": "bin/light python3 -B -m independent.commercial.studies.weakout.table why",
+ "machines": 17,
+ "still_stopped": 9,
+ "rows": [
+  {
+   "kind": "bench",
+   "machine": 36092,
+   "work": "steps",
+   "told_wrong_by": {
+    "r_err": 0.0271,
+    "l_err": 0.2054,
+    "kt_err": 0.0051
+   },
+   "was": "ANG48",
+   "exact": ""
+  },
+  {
+   "kind": "bench",
+   "machine": 36119,
+   "work": "steps",
+   "told_wrong_by": {
+    "r_err": -0.0544,
+    "l_err": 0.186,
+    "kt_err": 0.0163
+   },
+   "was": "ANG48",
+   "exact": ""
+  },
+  {
+   "kind": "bench",
+   "machine": 36146,
+   "work": "steps, high speed",
+   "told_wrong_by": {
+    "r_err": -0.0004,
+    "l_err": 0.1659,
+    "kt_err": -0.0099
+   },
+   "was": "ANG48",
+   "exact": ""
+  },
+  {
+   "kind": "bench",
+   "machine": 36152,
+   "work": "steps",
+   "told_wrong_by": {
+    "r_err": 0.0284,
+    "l_err": 0.1503,
+    "kt_err": 0.014
+   },
+   "was": "ANG48",
+   "exact": ""
+  },
+  {
+   "kind": "bench",
+   "machine": 36176,
+   "work": "steps",
+   "told_wrong_by": {
+    "r_err": -0.0067,
+    "l_err": 0.2393,
+    "kt_err": 0.0161
+   },
+   "was": "ANG48",
+   "exact": ""
+  },
+  {
+   "kind": "bench",
+   "machine": 36224,
+   "work": "steps",
+   "told_wrong_by": {
+    "r_err": 0.0091,
+    "l_err": 0.2491,
+    "kt_err": -0.0077
+   },
+   "was": "ANG48",
+   "exact": ""
+  },
+  {
+   "kind": "bench",
+   "machine": 36236,
+   "work": "steps",
+   "told_wrong_by": {
+    "r_err": 0.0187,
+    "l_err": 0.1972,
+    "kt_err": -0.0146
+   },
+   "was": "ANG12",
+   "exact": ""
+  },
+  {
+   "kind": "move",
+   "machine": 37020,
+   "told_wrong_by": {
+    "r_err": -0.0208,
+    "l_err": 0.004,
+    "kt_err": -0.0086
+   },
+   "was": "ANG48",
+   "exact": "ANG48"
+  },
+  {
+   "kind": "move",
+   "machine": 37021,
+   "told_wrong_by": {
+    "r_err": 0.0234,
+    "l_err": -0.0439,
+    "kt_err": 0.0045
+   },
+   "was": "ANG48",
+   "exact": "ANG48"
+  },
+  {
+   "kind": "move",
+   "machine": 37081,
+   "told_wrong_by": {
+    "r_err": 0.0177,
+    "l_err": 0.1552,
+    "kt_err": 0.0079
+   },
+   "was": "ANG48",
+   "exact": ""
+  },
+  {
+   "kind": "move",
+   "machine": 37116,
+   "told_wrong_by": {
+    "r_err": -0.0256,
+    "l_err": 0.0398,
+    "kt_err": 0.0147
+   },
+   "was": "ANG48",
+   "exact": "ANG48"
+  },
+  {
+   "kind": "move",
+   "machine": 37134,
+   "told_wrong_by": {
+    "r_err": -0.0072,
+    "l_err": -0.0956,
+    "kt_err": -0.0076
+   },
+   "was": "ANG48",
+   "exact": "ANG48"
+  },
+  {
+   "kind": "move",
+   "machine": 37152,
+   "told_wrong_by": {
+    "r_err": 0.025,
+    "l_err": -0.1432,
+    "kt_err": -0.0123
+   },
+   "was": "ANG48",
+   "exact": "ANG48"
+  },
+  {
+   "kind": "move",
+   "machine": 37177,
+   "told_wrong_by": {
+    "r_err": 0.0313,
+    "l_err": 0.0316,
+    "kt_err": 0.0089
+   },
+   "was": "ANG48",
+   "exact": "ANG48"
+  },
+  {
+   "kind": "move",
+   "machine": 37200,
+   "told_wrong_by": {
+    "r_err": -0.003,
+    "l_err": -0.0622,
+    "kt_err": 0.0017
+   },
+   "was": "ANG48",
+   "exact": "ANG48"
+  },
+  {
+   "kind": "move",
+   "machine": 37224,
+   "told_wrong_by": {
+    "r_err": 0.018,
+    "l_err": 0.141,
+    "kt_err": -0.0005
+   },
+   "was": "ANG48",
+   "exact": "ANG48"
+  },
+  {
+   "kind": "move",
+   "machine": 37225,
+   "told_wrong_by": {
+    "r_err": 0.0045,
+    "l_err": -0.0261,
+    "kt_err": -0.0103
+   },
+   "was": "ANG48",
+   "exact": "ANG48"
+  }
+ ]
+}

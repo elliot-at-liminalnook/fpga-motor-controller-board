@@ -1,0 +1,96 @@
+{
+ "command": "RTIMEOUT=400 independent/commercial/bin/light python3 -B -m independent.commercial.openstack.demo.run chip",
+ "made_utc": "2026-12-22 04:11 UTC",
+ "note": "step on the single knee, no gear friction, one nominal unit",
+ "angle_mrad_rms_against_chip": {
+  "switch": 0.18070307624677412,
+  "joint": 0.18676038047155225
+ },
+ "limit": 1.0,
+ "runs": {
+  "chip": {
+   "verdict": "pass",
+   "label": "vendor code executed, our simulation",
+   "wall_s": 19.5,
+   "ignored_settings": {
+    "left_knee": []
+   },
+   "checks": [
+    {
+     "name": "knee follows",
+     "measure": "rms",
+     "limit": 0.01,
+     "at_least": null,
+     "why": "design: 0.6 degrees. Half the gear play (2.9 mrad), friction held by the drive (0.6 N.m / 516 N.m/rad = 1.2 mrad) and one 2 ms cycle at the mean speed of 1.8 rad/s (3.6 mrad) add to 7.7 mrad",
+     "value": 0.005314048536388377,
+     "verdict": "pass"
+    },
+    {
+     "name": "no fault",
+     "measure": "max_abs",
+     "limit": 0,
+     "at_least": null,
+     "why": "design. The first answers are given 0.02 s to arrive",
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   ]
+  },
+  "switch": {
+   "verdict": "pass",
+   "label": "vendor code executed, our simulation",
+   "wall_s": 1.7,
+   "ignored_settings": {
+    "left_knee": []
+   },
+   "checks": [
+    {
+     "name": "knee follows",
+     "measure": "rms",
+     "limit": 0.01,
+     "at_least": null,
+     "why": "design: 0.6 degrees. Half the gear play (2.9 mrad), friction held by the drive (0.6 N.m / 516 N.m/rad = 1.2 mrad) and one 2 ms cycle at the mean speed of 1.8 rad/s (3.6 mrad) add to 7.7 mrad",
+     "value": 0.005327662242589744,
+     "verdict": "pass"
+    },
+    {
+     "name": "no fault",
+     "measure": "max_abs",
+     "limit": 0,
+     "at_least": null,
+     "why": "design. The first answers are given 0.02 s to arrive",
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   ]
+  },
+  "joint": {
+   "verdict": "pass",
+   "label": "our simulation",
+   "wall_s": 0.5,
+   "ignored_settings": {
+    "left_knee": []
+   },
+   "checks": [
+    {
+     "name": "knee follows",
+     "measure": "rms",
+     "limit": 0.01,
+     "at_least": null,
+     "why": "design: 0.6 degrees. Half the gear play (2.9 mrad), friction held by the drive (0.6 N.m / 516 N.m/rad = 1.2 mrad) and one 2 ms cycle at the mean speed of 1.8 rad/s (3.6 mrad) add to 7.7 mrad",
+     "value": 0.005327992501398267,
+     "verdict": "pass"
+    },
+    {
+     "name": "no fault",
+     "measure": "max_abs",
+     "limit": 0,
+     "at_least": null,
+     "why": "design. The first answers are given 0.02 s to arrive",
+     "value": 0.0,
+     "verdict": "pass"
+    }
+   ]
+  }
+ }
+}

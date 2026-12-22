@@ -1,0 +1,12 @@
+file in data/raw/regen (not tracked),url,accessed,what,sha256
+smdj-vishay.pdf,https://www.vishay.com/docs/88394/smcj.pdf,2026-12-21,"SMCJ diodes, document 88394, 09-Jan-2024",d9b1dafa25c0fa45eeb22fc4258fbdee3cafffb0bd14741e3cd9e35ea98f8e4c
+odrive-clamp-ds.html,https://docs.odriverobotics.com/v/latest/hardware/regen-clamp-datasheet.html,2026-12-21,ODrive Regen Clamp,96fa2d1e68aa943d94f70ecb604dccd699b635373a890f108b4e0330f8c79d5e
+pololu-3777.html,https://www.pololu.com/product/3777,2026-12-21,"33 V 4.1 ohm shunt, price",646e7b51271993fc1b176bf562a008f7f0e67689176ea66decc4db8ca2bf814a
+pololu-3776.html,https://www.pololu.com/product/3776,2026-12-21,shunt regulator,1671797643d3f70844fc7cc460a3d74c64df89685e28ea2b5d0e65f7c0d1f5df
+pololu-3779.html,https://www.pololu.com/product/3779,2026-12-21,adjustable shunt,26f778679d385d78a6687b3bff17eedfe16f86b101fd84b1444f05c41a9758a1
+slpx.pdf,https://www.cde.com/resources/catalogs/SLPX.pdf,2026-12-21,"capacitor, table row SLPX103M063E9P3",763db4c57a0c706d33490d239c31fbdfc43c3799d9b45077f949414f58ac5c5b
+rh50.pdf,https://www.vishay.com/docs/50013/rh.pdf,2026-12-21,"RH50 resistor, overload on p.2-3",a60ad41a08330ecd84d8d696e4c59bc31ec300b799fe89e2e4a0e882d05068f0
+tps2490.pdf,https://www.ti.com/lit/ds/symlink/tps2663.pdf,2026-12-21,TPS2663 eFuse (file name is wrong),bb61314ace65ed37684bd07f541fc676081d7cf81cb24020e7c5c2065bfe16b2
+lm5069.pdf,https://www.ti.com/lit/ds/symlink/lm5069.pdf,2026-12-21,LM5069 hot swap,d60d8106a6e8113900ff8b9576dd959942fa7169742baf0beeb30684d4d64681
+lm74700.pdf,https://www.ti.com/lit/ds/symlink/lm74700-q1.pdf,2026-12-21,LM74700 ideal diode,e16b3a8c0023201fafa5825436f5f2dd6f885b92b84e65602b3f50d741c58b6f
+smbj-87606.pdf,https://www.vishay.com/docs/87606/smbj5cdthrusmbj120cd.pdf,2026-12-22,"SMBJ-D diodes fitted on moteus boards, document 87606, 09-Jan-2024",b93e8a7244e0a1daf19bcb5601b31e649712bfa89d97346cc6a2b1163ec60294

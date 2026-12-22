@@ -1,0 +1,11 @@
+Subject: a planted 17th settings group, only to show what it does
+
+SPDX-License-Identifier: Apache-2.0. Never load this.
+---
+--- a/fw/bldc_servo.cc
++++ b/fw/bldc_servo.cc
+@@ -205,3 +205,4 @@
+     persistent_config->Register("ext_wire", &ext_wire_.config, []() {});
++    persistent_config->Register("ext_planted", &ext_wire_.config, []() {});
+     telemetry_manager->Register("servo_stats", &status_);
+     telemetry_manager->Register("servo_cmd", &telemetry_data_);

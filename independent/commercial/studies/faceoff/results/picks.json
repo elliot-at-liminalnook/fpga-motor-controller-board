@@ -1,0 +1,158 @@
+{
+ "c1": {
+  "P": {
+   "servo.pid_dq_hz": 1500,
+   "csa_gain": 40,
+   "pwm_hz": 30000
+  },
+  "H": {
+   "servo.pid_dq_hz": 1500,
+   "csa_gain": 40,
+   "pwm_hz": 30000
+  },
+  "M83": {
+   "servo.pid_dq_hz": 1500,
+   "csa_gain": 40,
+   "pwm_hz": 30000
+  },
+  "mj5208": {
+   "servo.pid_dq_hz": 1500,
+   "csa_gain": 40,
+   "pwm_hz": 30000
+  }
+ },
+ "n1": {
+  "P": {
+   "servo.pid_dq_hz": 700,
+   "csa_gain": 40,
+   "pwm_hz": 20000
+  },
+  "H": {
+   "servo.pid_dq_hz": 1500,
+   "csa_gain": 40,
+   "pwm_hz": 30000
+  },
+  "M83": {
+   "servo.pid_dq_hz": 1500,
+   "csa_gain": 40,
+   "pwm_hz": 30000
+  },
+  "mj5208": {
+   "servo.pid_dq_hz": 700,
+   "csa_gain": 40,
+   "pwm_hz": 20000
+  }
+ },
+ "x1": {
+  "P": {
+   "servo.pid_dq_hz": 700,
+   "csa_gain": 40,
+   "pwm_hz": 30000
+  },
+  "H": {
+   "servo.pid_dq_hz": 1500,
+   "csa_gain": 40,
+   "pwm_hz": 30000
+  },
+  "M83": {
+   "servo.pid_dq_hz": 1500,
+   "csa_gain": 40,
+   "pwm_hz": 30000
+  },
+  "mj5208": {
+   "servo.pid_dq_hz": 1000,
+   "csa_gain": 40,
+   "pwm_hz": 30000
+  }
+ },
+ "vesc6": {
+  "P": {
+   "tc_us": 144.7,
+   "f_zv": 60000,
+   "cc_min_current": 0,
+   "cc_decoupling": 3
+  },
+  "H": {
+   "tc_us": 144.7,
+   "f_zv": 60000,
+   "cc_min_current": 0,
+   "cc_decoupling": 0
+  },
+  "M83": {
+   "tc_us": 106.1,
+   "f_zv": 60000,
+   "cc_min_current": 0,
+   "cc_decoupling": 3
+  },
+  "mj5208": {
+   "tc_us": 106.1,
+   "f_zv": 60000,
+   "cc_min_current": 0,
+   "cc_decoupling": 3
+  }
+ },
+ "edu": {
+  "P": {
+   "tc_us": 106.1,
+   "f_zv": 60000,
+   "cc_min_current": 0,
+   "cc_decoupling": 0
+  },
+  "mj5208": {
+   "tc_us": 106.1,
+   "f_zv": 60000,
+   "cc_min_current": 0,
+   "cc_decoupling": 0
+  }
+ },
+ "odrive": {
+  "P": {
+   "bEMF_FF_enable": 1,
+   "current_control_bandwidth_rad_s": 3456.0,
+   "csa_gain": 80
+  },
+  "H": {
+   "bEMF_FF_enable": 1,
+   "current_control_bandwidth_rad_s": 3456.0,
+   "csa_gain": 80
+  },
+  "M83": {
+   "bEMF_FF_enable": 1,
+   "current_control_bandwidth_rad_s": 3456.0,
+   "csa_gain": 80
+  },
+  "mj5208": {
+   "bEMF_FF_enable": 1,
+   "current_control_bandwidth_rad_s": 3456.0,
+   "csa_gain": 40
+  }
+ },
+ "sfoc": {
+  "P": {
+   "current_bw_hz": 750
+  },
+  "mj5208": {
+   "current_bw_hz": 750
+  }
+ },
+ "reve": {
+  "P": {
+   "gain_hz": 1400
+  },
+  "H": {
+   "gain_hz": 1400
+  },
+  "M83": {
+   "gain_hz": 1400
+  },
+  "mj5208": {
+   "gain_hz": 1400
+  }
+ },
+ "reve_new": {
+  "P": {},
+  "H": {},
+  "M83": {},
+  "mj5208": {}
+ }
+}

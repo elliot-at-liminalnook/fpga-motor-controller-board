@@ -1,0 +1,13 @@
+{
+ "label": "documented by vendor, not run by us",
+ "odrive_pro_s1_micro": {
+  "source": "https://docs.odriverobotics.com/v/latest/interfaces/odrivetool.html#high-rate-capture and .../guides/python-package.html#odrive.utils.HighRateCapturer",
+  "accessed": "2026-12-21 23:26 UTC",
+  "sha256": {"odrivetool.html": "933d1988e61ce2cb6d3ce775240dc8204cd63bb220330317627e58ffaff9b4e6", "python-package.html": "fc93447cda0412f1889133476d3311416ebed2bedad0fa01f4bab0516f5778ac"},
+  "rate_hz": 8000, "max_variables": 9, "firmware": "0.6.12",
+  "window_ms": {"1": 2048, "2": 1024, "9": 228},
+  "trigger": "by command at any point in the window, or by itself when the drive goes idle",
+  "point_when_drive_goes_idle": 0.98,
+  "note": "The page says the feature needs pre-release firmware. No statement found on download time or on which variables are allowed."
+ }
+}

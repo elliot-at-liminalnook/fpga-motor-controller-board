@@ -1,0 +1,31 @@
+line,rev,date,commit,kind,what,repo
+moteus,r1,2018-11-04,9db815b,sent,r1 as ordered at macrofab,moteus
+moteus,r2,2018-12-21,45b462a,inferred,last design edit before the r2 errata of 2019-01-11,moteus
+moteus,r3,2019-02-18,029dc59,inferred,last design edit before the r3 firmware of 2019-02-23,moteus
+moteus,r4,2019-10-03,4732310,sent,r4 as sent to macrofab,moteus
+moteus,r4.1,2019-11-07,5d39a08,sent,controller r4.1 as sent to macrofab,moteus
+moteus,r4.2,2019-12-16,1ced55f,inferred,Minor tweaks for a r4.2 moteus controller,moteus
+moteus,r4.3,2020-02-28,92bcbab,sent,r4.3 as sent for mfg,moteus
+moteus,r4.4,2020-04-13,bbafff1,sent,r4.4 as sent for mfg,moteus
+moteus,r4.5,2020-09-21,b4d4b47,sent,r4.5 as sent to MF,moteus
+moteus,r4.5b,2021-04-25,4892d55,sent,Capture r4.5b as sent for eval,moteus
+odrivehw,v3.1,2017-02-01,105b666,tag,v3.1,odrivehw
+odrivehw,v3.2,2017-04-19,c093aec,tag,v3.2,odrivehw
+odrivehw,v3.3,2017-06-17,1567884,tag,v3.3,odrivehw
+odrivehw,v3.4,2017-11-04,081523b,tag,v3.4,odrivehw
+odrivehw,v3.4b,2018-01-25,3c5231c,tag,v3.4b,odrivehw
+power_dist,r4.1,2020-12-22,59705fe,sent,Capture remaining r4.1 artifacts,power_dist
+power_dist,r4.2,2021-01-10,5bc33db,sent,Capture r4.2 as sent for mf,power_dist
+power_dist,r4.3,2021-01-24,2ba08bb,sent,Capture r4.3,power_dist
+power_dist,r4.3b,2021-03-02,3effc72,sent,Capture r4.3b,power_dist
+pi3hat,r1,2018-07-13,0103bda,sent,rpi3 hat as sent to macrofab,mjmech
+pi3hat,r2,2019-02-21,ef08995,inferred,Nominally complete pi3 hat,mjmech
+pi3hat,r3,2019-04-30,1e81693,inferred,Make r3 of pi3 hat,mjmech
+pi3hat,r4,2020-01-29,50191b5,sent,Capture r4 as sent off,pi3hat
+pi3hat,r4.1,2020-03-23,19670c6,sent,r4.1 as sent for mfg,pi3hat
+pi3hat,r4.3,2020-11-17,146af4a,sent,r4.3 as sent to osh,pi3hat
+pi3hat,r4.4,2021-01-08,f57c699,sent,r4.4 as sent for mf,pi3hat
+pi3hat,r4.4b,2021-02-14,4b349a0,sent,Capture 4.4b,pi3hat
+fdcanusb,r1,2019-11-17,90fd7e7,sent,Record the r1 version,fdcanusb
+fdcanusb,r2,2019-12-11,3b989de,sent,r2 of fdcanusb board,fdcanusb
+fdcanusb,r2.2,2020-01-24,b669837,sent,Update to r2.2,fdcanusb

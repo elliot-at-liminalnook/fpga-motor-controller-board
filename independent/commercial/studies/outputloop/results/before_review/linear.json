@@ -1,0 +1,3266 @@
+[
+{
+"joint": "heavy_stiff",
+"fc": 200,
+"place": "drive30k",
+"sensor": "none",
+"bits": 17,
+"bw": 269.7,
+"b3": 269.7,
+"reject": 0.0,
+"ms": 2.0,
+"noise": 0.005165,
+"ok": true,
+"gains": [
+24.57,
+771.8
+]
+},
+{
+"joint": "heavy_stiff",
+"fc": 1000,
+"place": "drive30k",
+"sensor": "none",
+"bits": 17,
+"bw": 319.3,
+"b3": 319.3,
+"reject": 0.0,
+"ms": 2.0,
+"noise": 0.002107,
+"ok": true,
+"gains": [
+30.55,
+244.0
+]
+},
+{
+"joint": "heavy_stiff",
+"fc": 5000,
+"place": "drive30k",
+"sensor": "none",
+"bits": 17,
+"bw": 311.0,
+"b3": 311.0,
+"reject": 0.0,
+"ms": 1.813,
+"noise": 0.00155,
+"ok": true,
+"gains": [
+34.25,
+159.4
+]
+},
+{
+"joint": "heavy_stiff",
+"fc": 200,
+"place": "drive30k",
+"sensor": "encoder",
+"bits": 17,
+"bw": 59.23,
+"b3": 278.5,
+"reject": 68.53,
+"ms": 2.0,
+"noise": 0.02,
+"ok": true,
+"gains": [
+3.023e-05,
+701.9,
+0.0007517,
+550.1
+]
+},
+{
+"joint": "heavy_stiff",
+"fc": 1000,
+"place": "drive30k",
+"sensor": "encoder",
+"bits": 17,
+"bw": 113.0,
+"b3": 437.2,
+"reject": 209.4,
+"ms": 1.999,
+"noise": 0.02,
+"ok": true,
+"gains": [
+0.4141,
+0.003463,
+0.0009509,
+358.0
+]
+},
+{
+"joint": "heavy_stiff",
+"fc": 5000,
+"place": "drive30k",
+"sensor": "encoder",
+"bits": 17,
+"bw": 122.2,
+"b3": 480.7,
+"reject": 222.8,
+"ms": 1.999,
+"noise": 0.02,
+"ok": true,
+"gains": [
+0.3956,
+28.89,
+0.001453,
+232.9
+]
+},
+{
+"joint": "heavy_stiff",
+"fc": 100,
+"place": "drive30k",
+"sensor": "torque",
+"bits": 12,
+"bw": 62.81,
+"b3": 242.1,
+"reject": 87.58,
+"ms": 1.902,
+"noise": 0.01999,
+"ok": true,
+"gains": [
+6.144e-06,
+1526.0,
+0.003339,
+1203000.0
+]
+},
+{
+"joint": "heavy_stiff",
+"fc": 200,
+"place": "drive30k",
+"sensor": "torque",
+"bits": 12,
+"bw": 82.47,
+"b3": 446.4,
+"reject": 155.7,
+"ms": 2.0,
+"noise": 0.01986,
+"ok": true,
+"gains": [
+1.357e-05,
+2290.0,
+0.004756,
+7081.0
+]
+},
+{
+"joint": "heavy_stiff",
+"fc": 500,
+"place": "drive30k",
+"sensor": "torque",
+"bits": 12,
+"bw": 729.7,
+"b3": 729.7,
+"reject": 234.5,
+"ms": 1.893,
+"noise": 0.02,
+"ok": true,
+"gains": [
+0.4141,
+0.0007795,
+0.004129,
+9440.0
+]
+},
+{
+"joint": "heavy_stiff",
+"fc": 1000,
+"place": "drive30k",
+"sensor": "torque",
+"bits": 12,
+"bw": 127.9,
+"b3": 825.3,
+"reject": 215.7,
+"ms": 2.0,
+"noise": 0.01899,
+"ok": true,
+"gains": [
+4.357,
+6.144e-06,
+0.003099,
+1203000.0
+]
+},
+{
+"joint": "heavy_stiff",
+"fc": 5000,
+"place": "drive30k",
+"sensor": "torque",
+"bits": 12,
+"bw": 151.6,
+"b3": 965.6,
+"reject": 245.8,
+"ms": 2.0,
+"noise": 0.01634,
+"ok": true,
+"gains": [
+7.509,
+6.144e-06,
+0.0026,
+1203000.0
+]
+},
+{
+"joint": "heavy_mid",
+"fc": 200,
+"place": "drive30k",
+"sensor": "none",
+"bits": 17,
+"bw": 85.73,
+"b3": 85.73,
+"reject": 0.0,
+"ms": 1.998,
+"noise": 0.0001624,
+"ok": true,
+"gains": [
+8.215,
+69.93
+]
+},
+{
+"joint": "heavy_mid",
+"fc": 1000,
+"place": "drive30k",
+"sensor": "none",
+"bits": 17,
+"bw": 83.71,
+"b3": 83.71,
+"reject": 0.0,
+"ms": 1.796,
+"noise": 0.0001032,
+"ok": true,
+"gains": [
+9.733,
+37.45
+]
+},
+{
+"joint": "heavy_mid",
+"fc": 5000,
+"place": "drive30k",
+"sensor": "none",
+"bits": 17,
+"bw": 82.73,
+"b3": 82.73,
+"reject": 0.0,
+"ms": 1.706,
+"noise": 0.0001,
+"ok": true,
+"gains": [
+9.931,
+35.58
+]
+},
+{
+"joint": "heavy_mid",
+"fc": 200,
+"place": "drive30k",
+"sensor": "encoder",
+"bits": 17,
+"bw": 75.37,
+"b3": 283.0,
+"reject": 95.07,
+"ms": 2.0,
+"noise": 0.02,
+"ok": true,
+"gains": [
+0.403,
+11.57,
+0.01198,
+457.6
+]
+},
+{
+"joint": "heavy_mid",
+"fc": 1000,
+"place": "drive30k",
+"sensor": "encoder",
+"bits": 17,
+"bw": 499.6,
+"b3": 499.6,
+"reject": 110.7,
+"ms": 1.371,
+"noise": 0.01999,
+"ok": true,
+"gains": [
+0.3967,
+21.13,
+0.01074,
+511.4
+]
+},
+{
+"joint": "heavy_mid",
+"fc": 5000,
+"place": "drive30k",
+"sensor": "encoder",
+"bits": 17,
+"bw": 67.28,
+"b3": 688.5,
+"reject": 85.02,
+"ms": 2.0,
+"noise": 0.01995,
+"ok": true,
+"gains": [
+2.707,
+6298.0,
+0.01815,
+274.4
+]
+},
+{
+"joint": "heavy_mid",
+"fc": 100,
+"place": "drive30k",
+"sensor": "torque",
+"bits": 12,
+"bw": 459.0,
+"b3": 459.0,
+"reject": 140.3,
+"ms": 1.741,
+"noise": 0.02,
+"ok": true,
+"gains": [
+0.4598,
+1.848,
+0.0248,
+951.4
+]
+},
+{
+"joint": "heavy_mid",
+"fc": 200,
+"place": "drive30k",
+"sensor": "torque",
+"bits": 12,
+"bw": 631.2,
+"b3": 631.2,
+"reject": 181.9,
+"ms": 2.0,
+"noise": 0.01999,
+"ok": true,
+"gains": [
+0.412,
+0.196,
+0.01843,
+1305.0
+]
+},
+{
+"joint": "heavy_mid",
+"fc": 500,
+"place": "drive30k",
+"sensor": "torque",
+"bits": 12,
+"bw": 716.9,
+"b3": 716.9,
+"reject": 202.9,
+"ms": 2.016,
+"noise": 0.01099,
+"ok": true,
+"gains": [
+0.4754,
+0.0002755,
+0.0114,
+1144.0
+]
+},
+{
+"joint": "heavy_mid",
+"fc": 1000,
+"place": "drive30k",
+"sensor": "torque",
+"bits": 12,
+"bw": 708.0,
+"b3": 708.0,
+"reject": 196.7,
+"ms": 2.0,
+"noise": 0.005145,
+"ok": true,
+"gains": [
+0.3363,
+114.5,
+0.01107,
+527.4
+]
+},
+{
+"joint": "heavy_mid",
+"fc": 5000,
+"place": "drive30k",
+"sensor": "torque",
+"bits": 12,
+"bw": 124.1,
+"b3": 864.6,
+"reject": 170.4,
+"ms": 2.0,
+"noise": 0.02,
+"ok": true,
+"gains": [
+20.92,
+20170.0,
+0.005735,
+4377.0
+]
+},
+{
+"joint": "heavy_soft",
+"fc": 200,
+"place": "drive30k",
+"sensor": "none",
+"bits": 17,
+"bw": 32.77,
+"b3": 32.77,
+"reject": 0.0,
+"ms": 1.83,
+"noise": 1.732e-05,
+"ok": true,
+"gains": [
+3.609,
+16.89
+]
+},
+{
+"joint": "heavy_soft",
+"fc": 1000,
+"place": "drive30k",
+"sensor": "none",
+"bits": 17,
+"bw": 32.1,
+"b3": 32.1,
+"reject": 0.0,
+"ms": 1.693,
+"noise": 1.538e-05,
+"ok": true,
+"gains": [
+3.829,
+14.14
+]
+},
+{
+"joint": "heavy_soft",
+"fc": 5000,
+"place": "drive30k",
+"sensor": "none",
+"bits": 17,
+"bw": 31.93,
+"b3": 31.93,
+"reject": 0.0,
+"ms": 1.674,
+"noise": 1.463e-05,
+"ok": true,
+"gains": [
+3.915,
+13.16
+]
+},
+{
+"joint": "heavy_soft",
+"fc": 200,
+"place": "drive30k",
+"sensor": "encoder",
+"bits": 17,
+"bw": 276.6,
+"b3": 276.6,
+"reject": 50.62,
+"ms": 1.285,
+"noise": 0.02,
+"ok": true,
+"gains": [
+0.4059,
+0.5499,
+0.03337,
+1147.0
+]
+},
+{
+"joint": "heavy_soft",
+"fc": 1000,
+"place": "drive30k",
+"sensor": "encoder",
+"bits": 17,
+"bw": 43.83,
+"b3": 670.6,
+"reject": 64.86,
+"ms": 2.0,
+"noise": 0.01995,
+"ok": true,
+"gains": [
+21.54,
+19350.0,
+0.09246,
+355.9
+]
+},
+{
+"joint": "heavy_soft",
+"fc": 5000,
+"place": "drive30k",
+"sensor": "encoder",
+"bits": 17,
+"bw": 39.67,
+"b3": 742.4,
+"reject": 109.9,
+"ms": 2.0,
+"noise": 0.02,
+"ok": true,
+"gains": [
+47.39,
+6.144e-06,
+0.09008,
+317.8
+]
+},
+{
+"joint": "heavy_soft",
+"fc": 100,
+"place": "drive30k",
+"sensor": "torque",
+"bits": 12,
+"bw": 354.0,
+"b3": 354.0,
+"reject": 129.9,
+"ms": 1.831,
+"noise": 0.01998,
+"ok": true,
+"gains": [
+0.3874,
+1.487,
+0.08913,
+252.9
+]
+},
+{
+"joint": "heavy_soft",
+"fc": 200,
+"place": "drive30k",
+"sensor": "torque",
+"bits": 12,
+"bw": 501.5,
+"b3": 501.5,
+"reject": 187.8,
+"ms": 1.943,
+"noise": 0.02,
+"ok": true,
+"gains": [
+0.2103,
+164.7,
+0.07061,
+319.9
+]
+},
+{
+"joint": "heavy_soft",
+"fc": 500,
+"place": "drive30k",
+"sensor": "torque",
+"bits": 12,
+"bw": 718.0,
+"b3": 718.0,
+"reject": 279.2,
+"ms": 2.0,
+"noise": 0.02,
+"ok": true,
+"gains": [
+0.394,
+4.163,
+0.05096,
+443.8
+]
+},
+{
+"joint": "heavy_soft",
+"fc": 1000,
+"place": "drive30k",
+"sensor": "torque",
+"bits": 12,
+"bw": 861.1,
+"b3": 861.1,
+"reject": 317.9,
+"ms": 2.0,
+"noise": 0.01919,
+"ok": true,
+"gains": [
+9.42,
+6.144e-06,
+0.04257,
+474.4
+]
+},
+{
+"joint": "heavy_soft",
+"fc": 5000,
+"place": "drive30k",
+"sensor": "torque",
+"bits": 12,
+"bw": 1073.0,
+"b3": 1073.0,
+"reject": 411.4,
+"ms": 1.926,
+"noise": 0.02,
+"ok": true,
+"gains": [
+8.456,
+3.644,
+0.05435,
+384.7
+]
+},
+{
+"joint": "sea",
+"fc": 200,
+"place": "drive30k",
+"sensor": "none",
+"bits": 17,
+"bw": 9.096,
+"b3": 9.096,
+"reject": 0.0,
+"ms": 1.833,
+"noise": 4.097e-07,
+"ok": true,
+"gains": [
+12.48,
+3.804
+]
+},
+{
+"joint": "sea",
+"fc": 1000,
+"place": "drive30k",
+"sensor": "none",
+"bits": 17,
+"bw": 9.048,
+"b3": 9.048,
+"reject": 0.0,
+"ms": 1.752,
+"noise": 4.196e-07,
+"ok": true,
+"gains": [
+12.56,
+3.873
+]
+},
+{
+"joint": "sea",
+"fc": 5000,
+"place": "drive30k",
+"sensor": "none",
+"bits": 17,
+"bw": 9.034,
+"b3": 9.034,
+"reject": 0.0,
+"ms": 1.775,
+"noise": 4.031e-07,
+"ok": true,
+"gains": [
+12.78,
+3.657
+]
+},
+{
+"joint": "sea",
+"fc": 200,
+"place": "drive30k",
+"sensor": "encoder",
+"bits": 17,
+"bw": 185.5,
+"b3": 185.5,
+"reject": 22.72,
+"ms": 1.184,
+"noise": 0.01999,
+"ok": true,
+"gains": [
+0.3983,
+0.000161,
+0.1803,
+355.9
+]
+},
+{
+"joint": "sea",
+"fc": 1000,
+"place": "drive30k",
+"sensor": "encoder",
+"bits": 17,
+"bw": 338.1,
+"b3": 338.1,
+"reject": 25.88,
+"ms": 1.107,
+"noise": 0.02,
+"ok": true,
+"gains": [
+0.5298,
+0.07075,
+0.1951,
+328.4
+]
+},
+{
+"joint": "sea",
+"fc": 5000,
+"place": "drive30k",
+"sensor": "encoder",
+"bits": 17,
+"bw": 366.3,
+"b3": 366.3,
+"reject": 26.75,
+"ms": 1.088,
+"noise": 0.02,
+"ok": true,
+"gains": [
+0.5239,
+0.02775,
+0.1993,
+321.3
+]
+},
+{
+"joint": "sea",
+"fc": 100,
+"place": "drive30k",
+"sensor": "torque",
+"bits": 12,
+"bw": 150.2,
+"b3": 150.2,
+"reject": 67.23,
+"ms": 1.494,
+"noise": 0.02,
+"ok": true,
+"gains": [
+0.3845,
+159.9,
+0.3989,
+56.3
+]
+},
+{
+"joint": "sea",
+"fc": 200,
+"place": "drive30k",
+"sensor": "torque",
+"bits": 12,
+"bw": 168.9,
+"b3": 168.9,
+"reject": 88.85,
+"ms": 1.564,
+"noise": 0.02,
+"ok": true,
+"gains": [
+0.9396,
+149.8,
+0.3092,
+72.38
+]
+},
+{
+"joint": "sea",
+"fc": 500,
+"place": "drive30k",
+"sensor": "torque",
+"bits": 12,
+"bw": 142.1,
+"b3": 142.1,
+"reject": 111.1,
+"ms": 1.998,
+"noise": 0.02,
+"ok": true,
+"gains": [
+4.872,
+146.5,
+0.3117,
+69.7
+]
+},
+{
+"joint": "sea",
+"fc": 1000,
+"place": "drive30k",
+"sensor": "torque",
+"bits": 12,
+"bw": 188.7,
+"b3": 188.7,
+"reject": 104.4,
+"ms": 1.238,
+"noise": 0.02001,
+"ok": true,
+"gains": [
+52.37,
+6.144e-06,
+0.3101,
+45.47
+]
+},
+{
+"joint": "sea",
+"fc": 5000,
+"place": "drive30k",
+"sensor": "torque",
+"bits": 12,
+"bw": 125.4,
+"b3": 125.4,
+"reject": 125.7,
+"ms": 1.144,
+"noise": 0.02,
+"ok": true,
+"gains": [
+18.75,
+15.81,
+0.3337,
+58.39
+]
+},
+{
+"joint": "harmonic",
+"fc": 200,
+"place": "drive30k",
+"sensor": "none",
+"bits": 17,
+"bw": 35.16,
+"b3": 35.16,
+"reject": 0.0,
+"ms": 1.914,
+"noise": 1.614e-05,
+"ok": true,
+"gains": [
+112.5,
+16.44
+]
+},
+{
+"joint": "harmonic",
+"fc": 1000,
+"place": "drive30k",
+"sensor": "none",
+"bits": 17,
+"bw": 34.54,
+"b3": 34.54,
+"reject": 0.0,
+"ms": 1.718,
+"noise": 1.564e-05,
+"ok": true,
+"gains": [
+117.7,
+15.23
+]
+},
+{
+"joint": "harmonic",
+"fc": 5000,
+"place": "drive30k",
+"sensor": "none",
+"bits": 17,
+"bw": 34.35,
+"b3": 34.35,
+"reject": 0.0,
+"ms": 1.696,
+"noise": 1.494e-05,
+"ok": true,
+"gains": [
+120.2,
+14.24
+]
+},
+{
+"joint": "harmonic",
+"fc": 200,
+"place": "drive30k",
+"sensor": "encoder",
+"bits": 17,
+"bw": 32.61,
+"b3": 122.7,
+"reject": 40.6,
+"ms": 1.739,
+"noise": 0.02,
+"ok": true,
+"gains": [
+0.4137,
+5.586e-05,
+0.02622,
+106.5
+]
+},
+{
+"joint": "harmonic",
+"fc": 1000,
+"place": "drive30k",
+"sensor": "encoder",
+"bits": 17,
+"bw": 130.4,
+"b3": 130.4,
+"reject": 42.4,
+"ms": 1.369,
+"noise": 0.02,
+"ok": true,
+"gains": [
+0.424,
+6.144e-06,
+0.02383,
+117.1
+]
+},
+{
+"joint": "harmonic",
+"fc": 5000,
+"place": "drive30k",
+"sensor": "encoder",
+"bits": 17,
+"bw": 132.4,
+"b3": 132.4,
+"reject": 43.66,
+"ms": 1.346,
+"noise": 0.02,
+"ok": true,
+"gains": [
+0.45,
+6.144e-06,
+0.02496,
+111.6
+]
+},
+{
+"joint": "harmonic",
+"fc": 100,
+"place": "drive30k",
+"sensor": "torque",
+"bits": 12,
+"bw": 211.4,
+"b3": 211.4,
+"reject": 84.54,
+"ms": 1.725,
+"noise": 0.02,
+"ok": true,
+"gains": [
+0.4098,
+6.144e-06,
+0.08595,
+264.3
+]
+},
+{
+"joint": "harmonic",
+"fc": 200,
+"place": "drive30k",
+"sensor": "torque",
+"bits": 12,
+"bw": 294.6,
+"b3": 294.6,
+"reject": 118.3,
+"ms": 1.759,
+"noise": 0.02,
+"ok": true,
+"gains": [
+0.4095,
+6.144e-06,
+0.0931,
+242.7
+]
+},
+{
+"joint": "harmonic",
+"fc": 500,
+"place": "drive30k",
+"sensor": "torque",
+"bits": 12,
+"bw": 410.6,
+"b3": 410.6,
+"reject": 161.8,
+"ms": 1.735,
+"noise": 0.02,
+"ok": true,
+"gains": [
+0.4062,
+6.144e-06,
+0.1189,
+188.2
+]
+},
+{
+"joint": "harmonic",
+"fc": 1000,
+"place": "drive30k",
+"sensor": "torque",
+"bits": 12,
+"bw": 466.7,
+"b3": 466.7,
+"reject": 179.9,
+"ms": 1.795,
+"noise": 0.02,
+"ok": true,
+"gains": [
+1.733,
+252.2,
+0.1515,
+145.4
+]
+},
+{
+"joint": "harmonic",
+"fc": 5000,
+"place": "drive30k",
+"sensor": "torque",
+"bits": 12,
+"bw": 115.1,
+"b3": 507.5,
+"reject": 171.9,
+"ms": 1.894,
+"noise": 0.02,
+"ok": true,
+"gains": [
+114.3,
+4.113,
+0.1549,
+23.84
+]
+},
+{
+"joint": "finger_stiff",
+"fc": 200,
+"place": "drive30k",
+"sensor": "none",
+"bits": 17,
+"bw": 269.8,
+"b3": 269.8,
+"reject": 0.0,
+"ms": 2.0,
+"noise": 0.0004285,
+"ok": true,
+"gains": [
+0.06282,
+817.3
+]
+},
+{
+"joint": "finger_stiff",
+"fc": 1000,
+"place": "drive30k",
+"sensor": "none",
+"bits": 17,
+"bw": 319.3,
+"b3": 319.3,
+"reject": 0.0,
+"ms": 1.999,
+"noise": 0.0001618,
+"ok": true,
+"gains": [
+0.07636,
+244.0
+]
+},
+{
+"joint": "finger_stiff",
+"fc": 5000,
+"place": "drive30k",
+"sensor": "none",
+"bits": 17,
+"bw": 311.0,
+"b3": 311.0,
+"reject": 0.0,
+"ms": 1.813,
+"noise": 0.0001191,
+"ok": true,
+"gains": [
+0.08562,
+159.4
+]
+},
+{
+"joint": "finger_stiff",
+"fc": 200,
+"place": "drive30k",
+"sensor": "encoder",
+"bits": 17,
+"bw": 87.64,
+"b3": 416.7,
+"reject": 120.4,
+"ms": 1.999,
+"noise": 0.0199,
+"ok": true,
+"gains": [
+6.144e-06,
+2054.0,
+0.00213,
+2214.0
+]
+},
+{
+"joint": "finger_stiff",
+"fc": 1000,
+"place": "drive30k",
+"sensor": "encoder",
+"bits": 17,
+"bw": 268.1,
+"b3": 1054.0,
+"reject": 333.2,
+"ms": 1.992,
+"noise": 0.02,
+"ok": true,
+"gains": [
+0.3952,
+96.83,
+0.00281,
+1592.0
+]
+},
+{
+"joint": "finger_stiff",
+"fc": 5000,
+"place": "drive30k",
+"sensor": "encoder",
+"bits": 17,
+"bw": 1560.0,
+"b3": 1560.0,
+"reject": 362.8,
+"ms": 1.436,
+"noise": 0.01999,
+"ok": true,
+"gains": [
+0.3881,
+118.1,
+0.002534,
+1777.0
+]
+},
+{
+"joint": "finger_stiff",
+"fc": 100,
+"place": "drive30k",
+"sensor": "torque",
+"bits": 12,
+"bw": 88.38,
+"b3": 353.4,
+"reject": 125.6,
+"ms": 1.999,
+"noise": 0.01998,
+"ok": true,
+"gains": [
+0.2889,
+2972.0,
+0.003334,
+1203000.0
+]
+},
+{
+"joint": "finger_stiff",
+"fc": 200,
+"place": "drive30k",
+"sensor": "torque",
+"bits": 12,
+"bw": 116.5,
+"b3": 698.1,
+"reject": 144.6,
+"ms": 2.0,
+"noise": 0.01994,
+"ok": true,
+"gains": [
+6.144e-06,
+4420.0,
+0.004808,
+6992.0
+]
+},
+{
+"joint": "finger_stiff",
+"fc": 500,
+"place": "drive30k",
+"sensor": "torque",
+"bits": 12,
+"bw": 441.0,
+"b3": 1319.0,
+"reject": 383.1,
+"ms": 2.0,
+"noise": 0.02,
+"ok": true,
+"gains": [
+0.3875,
+224.5,
+0.004028,
+9988.0
+]
+},
+{
+"joint": "finger_stiff",
+"fc": 1000,
+"place": "drive30k",
+"sensor": "torque",
+"bits": 12,
+"bw": 1625.0,
+"b3": 1625.0,
+"reject": 416.6,
+"ms": 2.0,
+"noise": 0.01822,
+"ok": true,
+"gains": [
+0.4132,
+0.9066,
+0.003034,
+1203000.0
+]
+},
+{
+"joint": "finger_stiff",
+"fc": 5000,
+"place": "drive30k",
+"sensor": "torque",
+"bits": 12,
+"bw": 1755.0,
+"b3": 1755.0,
+"reject": 401.0,
+"ms": 1.984,
+"noise": 0.003778,
+"ok": true,
+"gains": [
+0.4023,
+53.54,
+0.0024,
+1905.0
+]
+},
+{
+"joint": "finger_tendon",
+"fc": 200,
+"place": "drive30k",
+"sensor": "none",
+"bits": 17,
+"bw": 60.29,
+"b3": 60.29,
+"reject": 0.0,
+"ms": 1.962,
+"noise": 4.983e-06,
+"ok": true,
+"gains": [
+0.01548,
+37.08
+]
+},
+{
+"joint": "finger_tendon",
+"fc": 1000,
+"place": "drive30k",
+"sensor": "none",
+"bits": 17,
+"bw": 58.57,
+"b3": 58.57,
+"reject": 0.0,
+"ms": 1.771,
+"noise": 3.738e-06,
+"ok": true,
+"gains": [
+0.01751,
+24.58
+]
+},
+{
+"joint": "finger_tendon",
+"fc": 5000,
+"place": "drive30k",
+"sensor": "none",
+"bits": 17,
+"bw": 58.1,
+"b3": 58.1,
+"reject": 0.0,
+"ms": 1.689,
+"noise": 3.785e-06,
+"ok": true,
+"gains": [
+0.01754,
+24.85
+]
+},
+{
+"joint": "finger_tendon",
+"fc": 200,
+"place": "drive30k",
+"sensor": "encoder",
+"bits": 17,
+"bw": 78.62,
+"b3": 706.0,
+"reject": 133.4,
+"ms": 2.0,
+"noise": 0.01999,
+"ok": true,
+"gains": [
+0.3374,
+227.8,
+0.04579,
+2931.0
+]
+},
+{
+"joint": "finger_tendon",
+"fc": 1000,
+"place": "drive30k",
+"sensor": "encoder",
+"bits": 17,
+"bw": 871.1,
+"b3": 871.1,
+"reject": 111.0,
+"ms": 1.141,
+"noise": 0.01989,
+"ok": true,
+"gains": [
+0.4368,
+2.328,
+0.01994,
+10520.0
+]
+},
+{
+"joint": "finger_tendon",
+"fc": 5000,
+"place": "drive30k",
+"sensor": "encoder",
+"bits": 17,
+"bw": 149.1,
+"b3": 1333.0,
+"reject": 149.0,
+"ms": 1.086,
+"noise": 0.01994,
+"ok": true,
+"gains": [
+0.4119,
+0.1925,
+0.02667,
+6016.0
+]
+},
+{
+"joint": "finger_tendon",
+"fc": 100,
+"place": "drive30k",
+"sensor": "torque",
+"bits": 12,
+"bw": 420.7,
+"b3": 420.7,
+"reject": 155.6,
+"ms": 1.678,
+"noise": 0.02,
+"ok": true,
+"gains": [
+0.3997,
+1.652,
+0.04904,
+465.3
+]
+},
+{
+"joint": "finger_tendon",
+"fc": 200,
+"place": "drive30k",
+"sensor": "torque",
+"bits": 12,
+"bw": 641.5,
+"b3": 641.5,
+"reject": 232.2,
+"ms": 1.838,
+"noise": 0.02,
+"ok": true,
+"gains": [
+0.5525,
+6.144e-06,
+0.04381,
+518.0
+]
+},
+{
+"joint": "finger_tendon",
+"fc": 500,
+"place": "drive30k",
+"sensor": "torque",
+"bits": 12,
+"bw": 1005.0,
+"b3": 1005.0,
+"reject": 363.5,
+"ms": 1.935,
+"noise": 0.02,
+"ok": true,
+"gains": [
+0.3948,
+15.61,
+0.03303,
+688.4
+]
+},
+{
+"joint": "finger_tendon",
+"fc": 1000,
+"place": "drive30k",
+"sensor": "torque",
+"bits": 12,
+"bw": 1326.0,
+"b3": 1326.0,
+"reject": 471.1,
+"ms": 1.95,
+"noise": 0.02,
+"ok": true,
+"gains": [
+0.4164,
+0.37,
+0.0269,
+848.3
+]
+},
+{
+"joint": "finger_tendon",
+"fc": 5000,
+"place": "drive30k",
+"sensor": "torque",
+"bits": 12,
+"bw": 1081.0,
+"b3": 1938.0,
+"reject": 611.5,
+"ms": 2.008,
+"noise": 0.02,
+"ok": true,
+"gains": [
+12.21,
+6.144e-06,
+0.02632,
+770.8
+]
+},
+{
+"joint": "direct",
+"fc": 200,
+"place": "drive30k",
+"sensor": "none",
+"bits": 17,
+"bw": 537.9,
+"b3": 730.6,
+"reject": 0.0,
+"ms": 1.097,
+"noise": 0.008539,
+"ok": true,
+"gains": [
+0.06975,
+172500.0
+]
+},
+{
+"joint": "direct",
+"fc": 1000,
+"place": "drive30k",
+"sensor": "none",
+"bits": 17,
+"bw": 472.2,
+"b3": 984.2,
+"reject": 0.0,
+"ms": 2.0,
+"noise": 0.01991,
+"ok": true,
+"gains": [
+0.5894,
+2075.0
+]
+},
+{
+"joint": "direct",
+"fc": 5000,
+"place": "drive30k",
+"sensor": "none",
+"bits": 17,
+"bw": 616.1,
+"b3": 1144.0,
+"reject": 0.0,
+"ms": 2.0,
+"noise": 0.01999,
+"ok": true,
+"gains": [
+1.012,
+1128.0
+]
+},
+{
+"joint": "direct",
+"fc": 200,
+"place": "drive30k",
+"sensor": "encoder",
+"bits": 17,
+"bw": 91.7,
+"b3": 717.1,
+"reject": 99.54,
+"ms": 2.0,
+"noise": 0.006646,
+"ok": true,
+"gains": [
+6.144e-06,
+1082.0,
+6.144e-06,
+1203000.0
+]
+},
+{
+"joint": "direct",
+"fc": 1000,
+"place": "drive30k",
+"sensor": "encoder",
+"bits": 17,
+"bw": 208.5,
+"b3": 960.7,
+"reject": 137.5,
+"ms": 2.0,
+"noise": 0.0188,
+"ok": true,
+"gains": [
+0.001149,
+1045.0,
+6.858e-05,
+2403.0
+]
+},
+{
+"joint": "direct",
+"fc": 5000,
+"place": "drive30k",
+"sensor": "encoder",
+"bits": 17,
+"bw": 268.0,
+"b3": 1148.0,
+"reject": 183.4,
+"ms": 2.0,
+"noise": 0.01993,
+"ok": true,
+"gains": [
+0.0004908,
+1283.0,
+9.917e-05,
+1683.0
+]
+},
+{
+"joint": "direct",
+"fc": 100,
+"place": "drive30k",
+"sensor": "torque",
+"bits": 12,
+"bw": 55.29,
+"b3": 499.3,
+"reject": 66.54,
+"ms": 2.0,
+"noise": 4.67e-05,
+"ok": true,
+"gains": [
+6.144e-06,
+863.0,
+6.144e-06,
+1203000.0
+]
+},
+{
+"joint": "direct",
+"fc": 200,
+"place": "drive30k",
+"sensor": "torque",
+"bits": 12,
+"bw": 85.39,
+"b3": 552.2,
+"reject": 95.55,
+"ms": 2.0,
+"noise": 0.0005916,
+"ok": true,
+"gains": [
+6.144e-06,
+1055.0,
+9.874e-05,
+561600.0
+]
+},
+{
+"joint": "direct",
+"fc": 500,
+"place": "drive30k",
+"sensor": "torque",
+"bits": 12,
+"bw": 138.2,
+"b3": 673.5,
+"reject": 144.0,
+"ms": 2.0,
+"noise": 0.001067,
+"ok": true,
+"gains": [
+0.001262,
+1359.0,
+0.0001783,
+51060.0
+]
+},
+{
+"joint": "direct",
+"fc": 1000,
+"place": "drive30k",
+"sensor": "torque",
+"bits": 12,
+"bw": 201.0,
+"b3": 913.4,
+"reject": 251.3,
+"ms": 2.0,
+"noise": 0.001969,
+"ok": true,
+"gains": [
+6.904e-06,
+2462.0,
+0.000329,
+1203000.0
+]
+},
+{
+"joint": "direct",
+"fc": 5000,
+"place": "drive30k",
+"sensor": "torque",
+"bits": 12,
+"bw": 288.6,
+"b3": 1960.0,
+"reject": 477.4,
+"ms": 2.0,
+"noise": 0.003302,
+"ok": true,
+"gains": [
+0.1664,
+4660.0,
+0.0005478,
+84590.0
+]
+},
+{
+"joint": "heavy_stiff",
+"fc": 1000,
+"place": "drive15k",
+"sensor": "torque",
+"bits": 12,
+"bw": 836.8,
+"b3": 836.8,
+"reject": 232.3,
+"ms": 2.0,
+"noise": 0.0104,
+"ok": true,
+"gains": [
+0.412,
+3.611,
+0.003456,
+78120.0
+]
+},
+{
+"joint": "heavy_stiff",
+"fc": 1000,
+"place": "drive4k",
+"sensor": "torque",
+"bits": 12,
+"bw": 69.43,
+"b3": 412.9,
+"reject": 113.4,
+"ms": 2.0,
+"noise": 0.001325,
+"ok": true,
+"gains": [
+4.466e-05,
+1035.0,
+0.002013,
+1279.0
+]
+},
+{
+"joint": "heavy_stiff",
+"fc": 1000,
+"place": "drive2k",
+"sensor": "torque",
+"bits": 12,
+"bw": 41.77,
+"b3": 225.5,
+"reject": 33.65,
+"ms": 2.0,
+"noise": 0.0003068,
+"ok": true,
+"gains": [
+6.144e-06,
+253.1,
+0.0007586,
+6041.0
+]
+},
+{
+"joint": "heavy_stiff",
+"fc": 1000,
+"place": "drive1k",
+"sensor": "torque",
+"bits": 12,
+"bw": 39.97,
+"b3": 169.5,
+"reject": 7.758,
+"ms": 2.0,
+"noise": 2.605e-05,
+"ok": true,
+"gains": [
+6.144e-06,
+51.27,
+5.71e-05,
+149100.0
+]
+},
+{
+"joint": "heavy_stiff",
+"fc": 1000,
+"place": "host1ms",
+"sensor": "torque",
+"bits": 12,
+"bw": 38.18,
+"b3": 170.1,
+"reject": 8.035,
+"ms": 2.0,
+"noise": 2.805e-05,
+"ok": true,
+"gains": [
+6.144e-06,
+53.8,
+7.165e-05,
+18890.0
+]
+},
+{
+"joint": "heavy_stiff",
+"fc": 1000,
+"place": "host2ms",
+"sensor": "torque",
+"bits": 12,
+"bw": 26.82,
+"b3": 167.3,
+"reject": 8.283,
+"ms": 2.0,
+"noise": 2.619e-05,
+"ok": true,
+"gains": [
+6.144e-06,
+58.34,
+6.144e-06,
+3398.0
+]
+},
+{
+"joint": "heavy_stiff",
+"fc": 1000,
+"place": "host3ms",
+"sensor": "torque",
+"bits": 12,
+"bw": 15.92,
+"b3": 170.4,
+"reject": 14.68,
+"ms": 2.0,
+"noise": 4.923e-05,
+"ok": true,
+"gains": [
+6.144e-06,
+123.5,
+0.000109,
+1203000.0
+]
+},
+{
+"joint": "heavy_mid",
+"fc": 1000,
+"place": "drive15k",
+"sensor": "torque",
+"bits": 12,
+"bw": 658.2,
+"b3": 658.2,
+"reject": 170.9,
+"ms": 2.0,
+"noise": 0.004317,
+"ok": true,
+"gains": [
+0.4071,
+4.107,
+0.01079,
+455.4
+]
+},
+{
+"joint": "heavy_mid",
+"fc": 1000,
+"place": "drive4k",
+"sensor": "torque",
+"bits": 12,
+"bw": 469.6,
+"b3": 469.6,
+"reject": 115.7,
+"ms": 2.0,
+"noise": 0.002681,
+"ok": true,
+"gains": [
+0.4107,
+0.6351,
+0.009591,
+325.3
+]
+},
+{
+"joint": "heavy_mid",
+"fc": 1000,
+"place": "drive2k",
+"sensor": "torque",
+"bits": 12,
+"bw": 374.5,
+"b3": 374.5,
+"reject": 86.87,
+"ms": 2.0,
+"noise": 0.00254,
+"ok": true,
+"gains": [
+0.3376,
+67.23,
+0.006754,
+745.9
+]
+},
+{
+"joint": "heavy_mid",
+"fc": 1000,
+"place": "drive1k",
+"sensor": "torque",
+"bits": 12,
+"bw": 36.05,
+"b3": 179.1,
+"reject": 62.99,
+"ms": 2.0,
+"noise": 0.0009519,
+"ok": true,
+"gains": [
+0.4124,
+0.2316,
+0.004322,
+1203000.0
+]
+},
+{
+"joint": "heavy_mid",
+"fc": 1000,
+"place": "host1ms",
+"sensor": "torque",
+"bits": 12,
+"bw": 32.67,
+"b3": 158.2,
+"reject": 59.26,
+"ms": 2.0,
+"noise": 0.0008148,
+"ok": true,
+"gains": [
+0.4128,
+0.1507,
+0.003692,
+168400.0
+]
+},
+{
+"joint": "heavy_mid",
+"fc": 1000,
+"place": "host2ms",
+"sensor": "torque",
+"bits": 12,
+"bw": 19.0,
+"b3": 113.8,
+"reject": 24.77,
+"ms": 2.0,
+"noise": 0.0006082,
+"ok": true,
+"gains": [
+6.144e-06,
+219.5,
+0.002993,
+4532.0
+]
+},
+{
+"joint": "heavy_mid",
+"fc": 1000,
+"place": "host3ms",
+"sensor": "torque",
+"bits": 12,
+"bw": 14.6,
+"b3": 89.93,
+"reject": 16.07,
+"ms": 2.0,
+"noise": 0.0004122,
+"ok": true,
+"gains": [
+0.0002868,
+141.2,
+0.002041,
+2808.0
+]
+},
+{
+"joint": "heavy_soft",
+"fc": 1000,
+"place": "drive15k",
+"sensor": "torque",
+"bits": 12,
+"bw": 747.2,
+"b3": 747.2,
+"reject": 256.3,
+"ms": 2.0,
+"noise": 0.01455,
+"ok": true,
+"gains": [
+6.31,
+0.3785,
+0.04126,
+372.6
+]
+},
+{
+"joint": "heavy_soft",
+"fc": 1000,
+"place": "drive4k",
+"sensor": "torque",
+"bits": 12,
+"bw": 484.9,
+"b3": 484.9,
+"reject": 136.0,
+"ms": 2.0,
+"noise": 0.007882,
+"ok": true,
+"gains": [
+0.3737,
+18.08,
+0.0366,
+241.1
+]
+},
+{
+"joint": "heavy_soft",
+"fc": 1000,
+"place": "drive2k",
+"sensor": "torque",
+"bits": 12,
+"bw": 327.3,
+"b3": 327.3,
+"reject": 81.58,
+"ms": 2.0,
+"noise": 0.005246,
+"ok": true,
+"gains": [
+0.3838,
+9.485,
+0.03126,
+192.6
+]
+},
+{
+"joint": "heavy_soft",
+"fc": 1000,
+"place": "drive1k",
+"sensor": "torque",
+"bits": 12,
+"bw": 212.3,
+"b3": 212.3,
+"reject": 49.6,
+"ms": 2.0,
+"noise": 0.00358,
+"ok": true,
+"gains": [
+0.4068,
+0.6175,
+0.02248,
+233.8
+]
+},
+{
+"joint": "heavy_soft",
+"fc": 1000,
+"place": "host1ms",
+"sensor": "torque",
+"bits": 12,
+"bw": 190.6,
+"b3": 190.6,
+"reject": 45.51,
+"ms": 2.0,
+"noise": 0.003297,
+"ok": true,
+"gains": [
+0.4103,
+0.08794,
+0.02108,
+235.3
+]
+},
+{
+"joint": "heavy_soft",
+"fc": 1000,
+"place": "host2ms",
+"sensor": "torque",
+"bits": 12,
+"bw": 17.9,
+"b3": 127.9,
+"reject": 30.6,
+"ms": 2.0,
+"noise": 0.002938,
+"ok": true,
+"gains": [
+3.032,
+6.144e-06,
+0.01259,
+1203000.0
+]
+},
+{
+"joint": "heavy_soft",
+"fc": 1000,
+"place": "host3ms",
+"sensor": "torque",
+"bits": 12,
+"bw": 107.8,
+"b3": 107.8,
+"reject": 29.78,
+"ms": 2.0,
+"noise": 0.002885,
+"ok": true,
+"gains": [
+0.4097,
+0.2396,
+0.01383,
+4361.0
+]
+},
+{
+"joint": "sea",
+"fc": 1000,
+"place": "drive15k",
+"sensor": "torque",
+"bits": 12,
+"bw": 230.9,
+"b3": 230.9,
+"reject": 88.89,
+"ms": 1.319,
+"noise": 0.02,
+"ok": true,
+"gains": [
+125.7,
+4.706,
+0.07103,
+30.25
+]
+},
+{
+"joint": "sea",
+"fc": 1000,
+"place": "drive4k",
+"sensor": "torque",
+"bits": 12,
+"bw": 273.7,
+"b3": 273.7,
+"reject": 75.69,
+"ms": 1.654,
+"noise": 0.02,
+"ok": true,
+"gains": [
+121.9,
+0.1033,
+0.049,
+28.03
+]
+},
+{
+"joint": "sea",
+"fc": 1000,
+"place": "drive2k",
+"sensor": "torque",
+"bits": 12,
+"bw": 40.67,
+"b3": 243.4,
+"reject": 59.26,
+"ms": 2.0,
+"noise": 0.02,
+"ok": true,
+"gains": [
+107.2,
+0.0001091,
+0.007854,
+3173.0
+]
+},
+{
+"joint": "sea",
+"fc": 1000,
+"place": "drive1k",
+"sensor": "torque",
+"bits": 12,
+"bw": 22.76,
+"b3": 195.8,
+"reject": 36.33,
+"ms": 2.0,
+"noise": 0.01723,
+"ok": true,
+"gains": [
+59.34,
+6.144e-06,
+0.04036,
+1203000.0
+]
+},
+{
+"joint": "sea",
+"fc": 1000,
+"place": "host1ms",
+"sensor": "torque",
+"bits": 12,
+"bw": 173.1,
+"b3": 173.1,
+"reject": 48.05,
+"ms": 2.0,
+"noise": 0.01352,
+"ok": true,
+"gains": [
+0.4001,
+0.002011,
+0.163,
+94.12
+]
+},
+{
+"joint": "sea",
+"fc": 1000,
+"place": "host2ms",
+"sensor": "torque",
+"bits": 12,
+"bw": 14.78,
+"b3": 126.9,
+"reject": 23.23,
+"ms": 2.0,
+"noise": 0.01425,
+"ok": true,
+"gains": [
+32.44,
+6.144e-06,
+0.04977,
+2906.0
+]
+},
+{
+"joint": "sea",
+"fc": 1000,
+"place": "host3ms",
+"sensor": "torque",
+"bits": 12,
+"bw": 91.14,
+"b3": 91.14,
+"reject": 21.24,
+"ms": 2.0,
+"noise": 0.006759,
+"ok": true,
+"gains": [
+0.4016,
+0.02661,
+0.1198,
+66.08
+]
+},
+{
+"joint": "harmonic",
+"fc": 1000,
+"place": "drive15k",
+"sensor": "torque",
+"bits": 12,
+"bw": 470.8,
+"b3": 470.8,
+"reject": 173.2,
+"ms": 1.99,
+"noise": 0.02,
+"ok": true,
+"gains": [
+2.098,
+360.0,
+0.137,
+158.5
+]
+},
+{
+"joint": "harmonic",
+"fc": 1000,
+"place": "drive4k",
+"sensor": "torque",
+"bits": 12,
+"bw": 442.4,
+"b3": 442.4,
+"reject": 135.9,
+"ms": 2.0,
+"noise": 0.02,
+"ok": true,
+"gains": [
+0.411,
+0.01109,
+0.07242,
+323.0
+]
+},
+{
+"joint": "harmonic",
+"fc": 1000,
+"place": "drive2k",
+"sensor": "torque",
+"bits": 12,
+"bw": 365.2,
+"b3": 365.2,
+"reject": 87.07,
+"ms": 2.0,
+"noise": 0.01877,
+"ok": true,
+"gains": [
+0.413,
+6.144e-06,
+0.04464,
+4623.0
+]
+},
+{
+"joint": "harmonic",
+"fc": 1000,
+"place": "drive1k",
+"sensor": "torque",
+"bits": 12,
+"bw": 189.7,
+"b3": 189.7,
+"reject": 46.38,
+"ms": 2.0,
+"noise": 0.006556,
+"ok": true,
+"gains": [
+0.4049,
+0.4835,
+0.03091,
+6305.0
+]
+},
+{
+"joint": "harmonic",
+"fc": 1000,
+"place": "host1ms",
+"sensor": "torque",
+"bits": 12,
+"bw": 171.4,
+"b3": 171.4,
+"reject": 42.36,
+"ms": 2.0,
+"noise": 0.006023,
+"ok": true,
+"gains": [
+0.408,
+0.1597,
+0.02863,
+8582.0
+]
+},
+{
+"joint": "harmonic",
+"fc": 1000,
+"place": "host2ms",
+"sensor": "torque",
+"bits": 12,
+"bw": 117.1,
+"b3": 117.1,
+"reject": 31.47,
+"ms": 1.999,
+"noise": 0.00442,
+"ok": true,
+"gains": [
+0.4088,
+0.1804,
+0.02147,
+2644.0
+]
+},
+{
+"joint": "harmonic",
+"fc": 1000,
+"place": "host3ms",
+"sensor": "torque",
+"bits": 12,
+"bw": 86.49,
+"b3": 86.49,
+"reject": 0.0,
+"ms": 2.0,
+"noise": 0.003476,
+"ok": true,
+"gains": [
+3.796e-05,
+6.205e-05,
+0.01719,
+28560.0
+]
+},
+{
+"joint": "finger_stiff",
+"fc": 1000,
+"place": "drive15k",
+"sensor": "torque",
+"bits": 12,
+"bw": 1326.0,
+"b3": 1326.0,
+"reject": 342.1,
+"ms": 2.0,
+"noise": 0.007646,
+"ok": true,
+"gains": [
+0.4125,
+4.066,
+0.002528,
+1203000.0
+]
+},
+{
+"joint": "finger_stiff",
+"fc": 1000,
+"place": "drive4k",
+"sensor": "torque",
+"bits": 12,
+"bw": 85.93,
+"b3": 526.5,
+"reject": 148.4,
+"ms": 2.0,
+"noise": 0.001034,
+"ok": true,
+"gains": [
+0.002731,
+1250.0,
+0.001268,
+6323.0
+]
+},
+{
+"joint": "finger_stiff",
+"fc": 1000,
+"place": "drive2k",
+"sensor": "torque",
+"bits": 12,
+"bw": 49.71,
+"b3": 289.2,
+"reject": 38.05,
+"ms": 2.0,
+"noise": 0.0001642,
+"ok": true,
+"gains": [
+6.144e-06,
+287.2,
+0.0003974,
+1203000.0
+]
+},
+{
+"joint": "finger_stiff",
+"fc": 1000,
+"place": "drive1k",
+"sensor": "torque",
+"bits": 12,
+"bw": 41.15,
+"b3": 229.8,
+"reject": 14.24,
+"ms": 2.0,
+"noise": 3.372e-05,
+"ok": true,
+"gains": [
+6.144e-06,
+98.6,
+6.144e-06,
+1.592e-05
+]
+},
+{
+"joint": "finger_stiff",
+"fc": 1000,
+"place": "host1ms",
+"sensor": "torque",
+"bits": 12,
+"bw": 34.45,
+"b3": 231.5,
+"reject": 15.89,
+"ms": 2.0,
+"noise": 3.72e-05,
+"ok": true,
+"gains": [
+6.144e-06,
+113.7,
+2.436e-05,
+2217.0
+]
+},
+{
+"joint": "finger_stiff",
+"fc": 1000,
+"place": "host2ms",
+"sensor": "torque",
+"bits": 12,
+"bw": 22.2,
+"b3": 235.6,
+"reject": 21.78,
+"ms": 2.0,
+"noise": 5.738e-05,
+"ok": true,
+"gains": [
+6.144e-06,
+185.7,
+7.787e-05,
+1203000.0
+]
+},
+{
+"joint": "finger_stiff",
+"fc": 1000,
+"place": "host3ms",
+"sensor": "torque",
+"bits": 12,
+"bw": 19.2,
+"b3": 274.1,
+"reject": 22.81,
+"ms": 2.0,
+"noise": 8.549e-05,
+"ok": true,
+"gains": [
+2.801e-05,
+226.6,
+0.0003359,
+265.6
+]
+},
+{
+"joint": "finger_tendon",
+"fc": 1000,
+"place": "drive15k",
+"sensor": "torque",
+"bits": 12,
+"bw": 1122.0,
+"b3": 1122.0,
+"reject": 367.8,
+"ms": 2.0,
+"noise": 0.0151,
+"ok": true,
+"gains": [
+0.3715,
+54.39,
+0.02365,
+737.2
+]
+},
+{
+"joint": "finger_tendon",
+"fc": 1000,
+"place": "drive4k",
+"sensor": "torque",
+"bits": 12,
+"bw": 608.5,
+"b3": 608.5,
+"reject": 151.5,
+"ms": 2.0,
+"noise": 0.006479,
+"ok": true,
+"gains": [
+0.402,
+6.501,
+0.01622,
+497.7
+]
+},
+{
+"joint": "finger_tendon",
+"fc": 1000,
+"place": "drive2k",
+"sensor": "torque",
+"bits": 12,
+"bw": 384.3,
+"b3": 384.3,
+"reject": 91.87,
+"ms": 2.0,
+"noise": 0.003858,
+"ok": true,
+"gains": [
+0.409,
+0.9814,
+0.01259,
+454.2
+]
+},
+{
+"joint": "finger_tendon",
+"fc": 1000,
+"place": "drive1k",
+"sensor": "torque",
+"bits": 12,
+"bw": 218.7,
+"b3": 218.7,
+"reject": 59.83,
+"ms": 2.0,
+"noise": 0.001942,
+"ok": true,
+"gains": [
+0.4141,
+6.144e-06,
+0.008795,
+1203000.0
+]
+},
+{
+"joint": "finger_tendon",
+"fc": 1000,
+"place": "host1ms",
+"sensor": "torque",
+"bits": 12,
+"bw": 189.6,
+"b3": 189.6,
+"reject": 55.85,
+"ms": 2.0,
+"noise": 0.001758,
+"ok": true,
+"gains": [
+0.3941,
+9.939,
+0.008125,
+1717.0
+]
+},
+{
+"joint": "finger_tendon",
+"fc": 1000,
+"place": "host2ms",
+"sensor": "torque",
+"bits": 12,
+"bw": 25.05,
+"b3": 116.9,
+"reject": 43.75,
+"ms": 2.0,
+"noise": 0.001084,
+"ok": true,
+"gains": [
+0.4117,
+0.3191,
+0.005111,
+1203000.0
+]
+},
+{
+"joint": "finger_tendon",
+"fc": 1000,
+"place": "host3ms",
+"sensor": "torque",
+"bits": 12,
+"bw": 14.93,
+"b3": 93.83,
+"reject": 20.52,
+"ms": 2.0,
+"noise": 0.0009763,
+"ok": true,
+"gains": [
+0.005588,
+195.9,
+0.004831,
+86450.0
+]
+},
+{
+"joint": "direct",
+"fc": 1000,
+"place": "drive15k",
+"sensor": "torque",
+"bits": 12,
+"bw": 143.3,
+"b3": 712.4,
+"reject": 99.58,
+"ms": 2.0,
+"noise": 0.0002795,
+"ok": true,
+"gains": [
+3.58e-05,
+756.4,
+9.306e-05,
+22540.0
+]
+},
+{
+"joint": "direct",
+"fc": 1000,
+"place": "drive4k",
+"sensor": "torque",
+"bits": 12,
+"bw": 134.8,
+"b3": 664.6,
+"reject": 35.35,
+"ms": 2.0,
+"noise": 2.992e-05,
+"ok": true,
+"gains": [
+0.0001871,
+246.4,
+1.705e-05,
+6223.0
+]
+},
+{
+"joint": "direct",
+"fc": 1000,
+"place": "drive2k",
+"sensor": "torque",
+"bits": 12,
+"bw": 66.53,
+"b3": 644.9,
+"reject": 40.88,
+"ms": 2.0,
+"noise": 4.455e-05,
+"ok": true,
+"gains": [
+6.144e-06,
+306.8,
+6.144e-06,
+3.183e-05
+]
+},
+{
+"joint": "direct",
+"fc": 1000,
+"place": "drive1k",
+"sensor": "torque",
+"bits": 12,
+"bw": 43.48,
+"b3": 499.9,
+"reject": 48.54,
+"ms": 2.0,
+"noise": 8.81e-05,
+"ok": true,
+"gains": [
+6.147e-06,
+425.8,
+0.003017,
+1.594e-05
+]
+},
+{
+"joint": "direct",
+"fc": 1000,
+"place": "host1ms",
+"sensor": "torque",
+"bits": 12,
+"bw": 36.71,
+"b3": 499.9,
+"reject": 21.51,
+"ms": 2.0,
+"noise": 4.527e-05,
+"ok": true,
+"gains": [
+0.002232,
+162.0,
+3.942e-05,
+0.5263
+]
+},
+{
+"joint": "direct",
+"fc": 1000,
+"place": "host2ms",
+"sensor": "torque",
+"bits": 12,
+"bw": 22.06,
+"b3": 499.9,
+"reject": 16.28,
+"ms": 2.102,
+"noise": 4.326e-05,
+"ok": false,
+"gains": [
+0.0003025,
+129.7,
+6.144e-06,
+82.12
+]
+},
+{
+"joint": "direct",
+"fc": 1000,
+"place": "host3ms",
+"sensor": "torque",
+"bits": 12,
+"bw": 265.6,
+"b3": 499.9,
+"reject": 8.025,
+"ms": 2.0,
+"noise": 2.769e-05,
+"ok": true,
+"gains": [
+0.02922,
+57.9,
+1.262e-05,
+1275.0
+]
+},
+{
+"joint": "heavy_stiff",
+"fc": 1000,
+"place": "drive2k",
+"sensor": "none",
+"bits": 17,
+"bw": 111.2,
+"b3": 279.3,
+"reject": 0.0,
+"ms": 2.0,
+"noise": 0.001031,
+"ok": true,
+"gains": [
+7.96,
+12150.0
+]
+},
+{
+"joint": "heavy_stiff",
+"fc": 1000,
+"place": "host2ms",
+"sensor": "none",
+"bits": 17,
+"bw": 86.73,
+"b3": 237.8,
+"reject": 0.0,
+"ms": 2.0,
+"noise": 0.000122,
+"ok": true,
+"gains": [
+4.056,
+128.7
+]
+},
+{
+"joint": "heavy_stiff",
+"fc": 1000,
+"place": "drive2k",
+"sensor": "encoder",
+"bits": 17,
+"bw": 46.57,
+"b3": 289.8,
+"reject": 36.66,
+"ms": 2.0,
+"noise": 0.007113,
+"ok": true,
+"gains": [
+6.144e-06,
+282.4,
+0.000301,
+1203000.0
+]
+},
+{
+"joint": "heavy_stiff",
+"fc": 1000,
+"place": "host2ms",
+"sensor": "encoder",
+"bits": 17,
+"bw": 22.91,
+"b3": 255.3,
+"reject": 25.62,
+"ms": 2.0,
+"noise": 0.004122,
+"ok": true,
+"gains": [
+6.144e-06,
+236.1,
+0.0001542,
+1203000.0
+]
+},
+{
+"joint": "heavy_mid",
+"fc": 1000,
+"place": "drive2k",
+"sensor": "none",
+"bits": 17,
+"bw": 89.37,
+"b3": 89.37,
+"reject": 0.0,
+"ms": 2.0,
+"noise": 0.0001883,
+"ok": true,
+"gains": [
+7.579,
+90.15
+]
+},
+{
+"joint": "heavy_mid",
+"fc": 1000,
+"place": "host2ms",
+"sensor": "none",
+"bits": 17,
+"bw": 37.48,
+"b3": 82.82,
+"reject": 0.0,
+"ms": 2.0,
+"noise": 0.0001991,
+"ok": true,
+"gains": [
+3.101,
+7875.0
+]
+},
+{
+"joint": "heavy_mid",
+"fc": 1000,
+"place": "drive2k",
+"sensor": "encoder",
+"bits": 17,
+"bw": 64.8,
+"b3": 305.8,
+"reject": 79.98,
+"ms": 2.0,
+"noise": 0.0127,
+"ok": true,
+"gains": [
+0.4106,
+1.135,
+0.007426,
+1203000.0
+]
+},
+{
+"joint": "heavy_mid",
+"fc": 1000,
+"place": "host2ms",
+"sensor": "encoder",
+"bits": 17,
+"bw": 15.84,
+"b3": 96.65,
+"reject": 18.57,
+"ms": 2.0,
+"noise": 0.00194,
+"ok": true,
+"gains": [
+6.144e-06,
+168.3,
+0.00232,
+405000.0
+]
+},
+{
+"joint": "heavy_soft",
+"fc": 1000,
+"place": "drive2k",
+"sensor": "none",
+"bits": 17,
+"bw": 33.0,
+"b3": 33.0,
+"reject": 0.0,
+"ms": 1.908,
+"noise": 1.63e-05,
+"ok": true,
+"gains": [
+3.674,
+15.58
+]
+},
+{
+"joint": "heavy_soft",
+"fc": 1000,
+"place": "host2ms",
+"sensor": "none",
+"bits": 17,
+"bw": 34.75,
+"b3": 34.75,
+"reject": 0.0,
+"ms": 1.999,
+"noise": 3.078e-05,
+"ok": true,
+"gains": [
+2.642,
+42.87
+]
+},
+{
+"joint": "heavy_soft",
+"fc": 1000,
+"place": "drive2k",
+"sensor": "encoder",
+"bits": 17,
+"bw": 52.12,
+"b3": 456.3,
+"reject": 52.12,
+"ms": 1.566,
+"noise": 0.009239,
+"ok": true,
+"gains": [
+0.2636,
+109.4,
+0.03669,
+78820.0
+]
+},
+{
+"joint": "heavy_soft",
+"fc": 1000,
+"place": "host2ms",
+"sensor": "encoder",
+"bits": 17,
+"bw": 21.24,
+"b3": 101.2,
+"reject": 28.39,
+"ms": 2.0,
+"noise": 0.002055,
+"ok": true,
+"gains": [
+0.4139,
+6.144e-06,
+0.01613,
+2259.0
+]
+},
+{
+"joint": "sea",
+"fc": 1000,
+"place": "drive2k",
+"sensor": "none",
+"bits": 17,
+"bw": 9.121,
+"b3": 9.121,
+"reject": 0.0,
+"ms": 1.807,
+"noise": 4.353e-07,
+"ok": true,
+"gains": [
+12.32,
+4.089
+]
+},
+{
+"joint": "sea",
+"fc": 1000,
+"place": "host2ms",
+"sensor": "none",
+"bits": 17,
+"bw": 9.339,
+"b3": 9.339,
+"reject": 0.0,
+"ms": 1.925,
+"noise": 4.982e-07,
+"ok": true,
+"gains": [
+11.61,
+4.958
+]
+},
+{
+"joint": "sea",
+"fc": 1000,
+"place": "drive2k",
+"sensor": "encoder",
+"bits": 17,
+"bw": 352.2,
+"b3": 352.2,
+"reject": 22.34,
+"ms": 1.196,
+"noise": 0.01998,
+"ok": true,
+"gains": [
+0.5025,
+6.144e-06,
+0.1747,
+613.1
+]
+},
+{
+"joint": "sea",
+"fc": 1000,
+"place": "host2ms",
+"sensor": "encoder",
+"bits": 17,
+"bw": 18.17,
+"b3": 191.9,
+"reject": 18.17,
+"ms": 1.63,
+"noise": 0.01184,
+"ok": true,
+"gains": [
+0.3964,
+1.746e-05,
+0.1651,
+1308.0
+]
+},
+{
+"joint": "harmonic",
+"fc": 1000,
+"place": "drive2k",
+"sensor": "none",
+"bits": 17,
+"bw": 35.68,
+"b3": 35.68,
+"reject": 0.0,
+"ms": 1.895,
+"noise": 1.829e-05,
+"ok": true,
+"gains": [
+109.6,
+19.1
+]
+},
+{
+"joint": "harmonic",
+"fc": 1000,
+"place": "host2ms",
+"sensor": "none",
+"bits": 17,
+"bw": 37.21,
+"b3": 37.21,
+"reject": 0.0,
+"ms": 2.0,
+"noise": 3.219e-05,
+"ok": true,
+"gains": [
+77.25,
+50.6
+]
+},
+{
+"joint": "harmonic",
+"fc": 1000,
+"place": "drive2k",
+"sensor": "encoder",
+"bits": 17,
+"bw": 122.4,
+"b3": 122.4,
+"reject": 36.37,
+"ms": 1.475,
+"noise": 0.02,
+"ok": true,
+"gains": [
+0.4412,
+6.144e-06,
+0.01837,
+170.9
+]
+},
+{
+"joint": "harmonic",
+"fc": 1000,
+"place": "host2ms",
+"sensor": "encoder",
+"bits": 17,
+"bw": 77.4,
+"b3": 77.4,
+"reject": 0.0,
+"ms": 2.0,
+"noise": 0.01797,
+"ok": true,
+"gains": [
+0.0001831,
+0.3124,
+0.01131,
+1203000.0
+]
+},
+{
+"joint": "finger_stiff",
+"fc": 1000,
+"place": "drive2k",
+"sensor": "none",
+"bits": 17,
+"bw": 111.2,
+"b3": 279.3,
+"reject": 0.0,
+"ms": 2.0,
+"noise": 7.917e-05,
+"ok": true,
+"gains": [
+0.0199,
+8180.0
+]
+},
+{
+"joint": "finger_stiff",
+"fc": 1000,
+"place": "host2ms",
+"sensor": "none",
+"bits": 17,
+"bw": 86.72,
+"b3": 237.8,
+"reject": 0.0,
+"ms": 1.998,
+"noise": 9.354e-06,
+"ok": true,
+"gains": [
+0.01011,
+129.0
+]
+},
+{
+"joint": "finger_stiff",
+"fc": 1000,
+"place": "drive2k",
+"sensor": "encoder",
+"bits": 17,
+"bw": 46.57,
+"b3": 289.8,
+"reject": 36.66,
+"ms": 2.0,
+"noise": 0.0006811,
+"ok": true,
+"gains": [
+6.144e-06,
+282.4,
+0.0003011,
+1203000.0
+]
+},
+{
+"joint": "finger_stiff",
+"fc": 1000,
+"place": "host2ms",
+"sensor": "encoder",
+"bits": 17,
+"bw": 22.91,
+"b3": 255.3,
+"reject": 25.62,
+"ms": 2.0,
+"noise": 0.0003945,
+"ok": true,
+"gains": [
+6.144e-06,
+236.1,
+0.0001542,
+2432.0
+]
+},
+{
+"joint": "finger_tendon",
+"fc": 1000,
+"place": "drive2k",
+"sensor": "none",
+"bits": 17,
+"bw": 62.07,
+"b3": 62.07,
+"reject": 0.0,
+"ms": 1.998,
+"noise": 5.554e-06,
+"ok": true,
+"gains": [
+0.01505,
+42.32
+]
+},
+{
+"joint": "finger_tendon",
+"fc": 1000,
+"place": "host2ms",
+"sensor": "none",
+"bits": 17,
+"bw": 62.88,
+"b3": 62.88,
+"reject": 0.0,
+"ms": 2.0,
+"noise": 1.477e-05,
+"ok": true,
+"gains": [
+0.008847,
+351.8
+]
+},
+{
+"joint": "finger_tendon",
+"fc": 1000,
+"place": "drive2k",
+"sensor": "encoder",
+"bits": 17,
+"bw": 64.66,
+"b3": 449.3,
+"reject": 73.04,
+"ms": 2.0,
+"noise": 0.001266,
+"ok": true,
+"gains": [
+0.4001,
+9.084,
+0.01573,
+1203000.0
+]
+},
+{
+"joint": "finger_tendon",
+"fc": 1000,
+"place": "host2ms",
+"sensor": "encoder",
+"bits": 17,
+"bw": 14.95,
+"b3": 94.21,
+"reject": 21.26,
+"ms": 2.001,
+"noise": 0.0002146,
+"ok": true,
+"gains": [
+6.144e-06,
+211.5,
+0.005418,
+1203000.0
+]
+},
+{
+"joint": "direct",
+"fc": 1000,
+"place": "drive2k",
+"sensor": "none",
+"bits": 17,
+"bw": 350.0,
+"b3": 817.1,
+"reject": 0.0,
+"ms": 2.0,
+"noise": 0.001269,
+"ok": true,
+"gains": [
+0.1497,
+1568.0
+]
+},
+{
+"joint": "direct",
+"fc": 1000,
+"place": "host2ms",
+"sensor": "none",
+"bits": 17,
+"bw": 284.9,
+"b3": 499.9,
+"reject": 0.0,
+"ms": 1.0,
+"noise": 1.774e-15,
+"ok": true,
+"gains": [
+6.144e-06,
+1.594e-05
+]
+},
+{
+"joint": "direct",
+"fc": 1000,
+"place": "drive2k",
+"sensor": "encoder",
+"bits": 17,
+"bw": 78.48,
+"b3": 854.0,
+"reject": 87.38,
+"ms": 2.0,
+"noise": 0.01241,
+"ok": true,
+"gains": [
+0.009164,
+765.4,
+6.144e-06,
+0.007464
+]
+},
+{
+"joint": "direct",
+"fc": 1000,
+"place": "host2ms",
+"sensor": "encoder",
+"bits": 17,
+"bw": 27.02,
+"b3": 499.9,
+"reject": 30.97,
+"ms": 2.044,
+"noise": 0.01127,
+"ok": false,
+"gains": [
+6.144e-06,
+293.6,
+6.144e-06,
+2.306e-05
+]
+}
+]

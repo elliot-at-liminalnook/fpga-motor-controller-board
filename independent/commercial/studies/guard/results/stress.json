@@ -1,0 +1,363 @@
+{
+"label": "our simulation, reduced arm model",
+"conditions": {
+"hard": {
+"machines": 100,
+"hours": 100,
+"arrangements": {
+"a": {
+"torque_removed": {
+"count": 6,
+"hours": 100.0,
+"per_500h": 30.0,
+"upper_95": 59.21197826210144
+},
+"pauses": {
+"count": 191,
+"hours": 100.0,
+"per_500h": 955.0,
+"upper_95": 1076.729795205243
+},
+"removed_by": {
+"too fast": 5,
+"drive silent": 1
+},
+"falls_if_brakes_dead": {
+"count": 93,
+"hours": 100.0,
+"per_500h": 465.0,
+"upper_95": 552.4770540270698
+}
+},
+"b": {
+"torque_removed": {
+"count": 4,
+"hours": 100.0,
+"per_500h": 20.0,
+"upper_95": 45.76759513318787
+},
+"pauses": {
+"count": 0,
+"hours": 100.0,
+"per_500h": 0.0,
+"upper_95": 14.978661367769948
+},
+"removed_by": {
+"fault wire": 4
+},
+"falls_if_brakes_dead": {
+"count": 4,
+"hours": 100.0,
+"per_500h": 20.0,
+"upper_95": 45.76759513318787
+}
+},
+"f": {
+"torque_removed": {
+"count": 0,
+"hours": 100.0,
+"per_500h": 0.0,
+"upper_95": 14.978661367769948
+},
+"pauses": {
+"count": 12,
+"hours": 100.0,
+"per_500h": 60.0,
+"upper_95": 97.21284664957513
+},
+"removed_by": {},
+"falls_if_brakes_dead": {
+"count": 0,
+"hours": 100.0,
+"per_500h": 0.0,
+"upper_95": 14.978661367769948
+}
+}
+}
+},
+"loss": {
+"machines": 100,
+"hours": 100,
+"arrangements": {
+"a": {
+"torque_removed": {
+"count": 0,
+"hours": 100.0,
+"per_500h": 0.0,
+"upper_95": 14.978661367769948
+},
+"pauses": {
+"count": 343,
+"hours": 100.0,
+"per_500h": 1715.0,
+"upper_95": 1875.326689978986
+},
+"removed_by": {},
+"falls_if_brakes_dead": {
+"count": 22,
+"hours": 100.0,
+"per_500h": 110.0,
+"upper_95": 157.07405102852042
+}
+},
+"b": {
+"torque_removed": {
+"count": 0,
+"hours": 100.0,
+"per_500h": 0.0,
+"upper_95": 14.978661367769948
+},
+"pauses": {
+"count": 0,
+"hours": 100.0,
+"per_500h": 0.0,
+"upper_95": 14.978661367769948
+},
+"removed_by": {},
+"falls_if_brakes_dead": {
+"count": 0,
+"hours": 100.0,
+"per_500h": 0.0,
+"upper_95": 14.978661367769948
+}
+},
+"f": {
+"torque_removed": {
+"count": 106,
+"hours": 100.0,
+"per_500h": 530.0,
+"upper_95": 622.8188399941114
+},
+"pauses": {
+"count": 1,
+"hours": 100.0,
+"per_500h": 5.0,
+"upper_95": 23.71932259195289
+},
+"removed_by": {
+"not doing as told": 106
+},
+"falls_if_brakes_dead": {
+"count": 101,
+"hours": 100.0,
+"per_500h": 505.0,
+"upper_95": 595.8050224665668
+}
+}
+}
+},
+"block": {
+"machines": 100,
+"hours": 100,
+"arrangements": {
+"a": {
+"torque_removed": {
+"count": 16,
+"hours": 100.0,
+"per_500h": 80.0,
+"upper_95": 121.50591841823541
+},
+"pauses": {
+"count": 121,
+"hours": 100.0,
+"per_500h": 605.0,
+"upper_95": 703.5925479508376
+},
+"removed_by": {
+"drive silent": 16
+},
+"falls_if_brakes_dead": {
+"count": 41,
+"hours": 100.0,
+"per_500h": 205.0,
+"upper_95": 265.9871006068063
+}
+},
+"b": {
+"torque_removed": {
+"count": 0,
+"hours": 100.0,
+"per_500h": 0.0,
+"upper_95": 14.978661367769948
+},
+"pauses": {
+"count": 7,
+"hours": 100.0,
+"per_500h": 35.0,
+"upper_95": 65.74056901216058
+},
+"removed_by": {},
+"falls_if_brakes_dead": {
+"count": 0,
+"hours": 100.0,
+"per_500h": 0.0,
+"upper_95": 14.978661367769948
+}
+},
+"f": {
+"torque_removed": {
+"count": 0,
+"hours": 100.0,
+"per_500h": 0.0,
+"upper_95": 14.978661367769948
+},
+"pauses": {
+"count": 8,
+"hours": 100.0,
+"per_500h": 40.0,
+"upper_95": 72.17324857598156
+},
+"removed_by": {},
+"falls_if_brakes_dead": {
+"count": 0,
+"hours": 100.0,
+"per_500h": 0.0,
+"upper_95": 14.978661367769948
+}
+}
+}
+},
+"cold": {
+"machines": 100,
+"hours": 100,
+"arrangements": {
+"a": {
+"torque_removed": {
+"count": 1,
+"hours": 100.0,
+"per_500h": 5.0,
+"upper_95": 23.71932259195289
+},
+"pauses": {
+"count": 853,
+"hours": 100.0,
+"per_500h": 4265.0,
+"upper_95": 4513.14890064854
+},
+"removed_by": {
+"drive silent": 1
+},
+"falls_if_brakes_dead": {
+"count": 21,
+"hours": 100.0,
+"per_500h": 105.0,
+"upper_95": 151.20221645584112
+}
+},
+"b": {
+"torque_removed": {
+"count": 0,
+"hours": 100.0,
+"per_500h": 0.0,
+"upper_95": 14.978661367769948
+},
+"pauses": {
+"count": 0,
+"hours": 100.0,
+"per_500h": 0.0,
+"upper_95": 14.978661367769948
+},
+"removed_by": {},
+"falls_if_brakes_dead": {
+"count": 0,
+"hours": 100.0,
+"per_500h": 0.0,
+"upper_95": 14.978661367769948
+}
+},
+"f": {
+"torque_removed": {
+"count": 0,
+"hours": 100.0,
+"per_500h": 0.0,
+"upper_95": 14.978661367769948
+},
+"pauses": {
+"count": 0,
+"hours": 100.0,
+"per_500h": 0.0,
+"upper_95": 14.978661367769948
+},
+"removed_by": {},
+"falls_if_brakes_dead": {
+"count": 0,
+"hours": 100.0,
+"per_500h": 0.0,
+"upper_95": 14.978661367769948
+}
+}
+}
+},
+"brake": {
+"machines": 100,
+"hours": 100,
+"arrangements": {
+"a": {
+"torque_removed": {
+"count": 1,
+"hours": 100.0,
+"per_500h": 5.0,
+"upper_95": 23.71932259195289
+},
+"pauses": {
+"count": 68,
+"hours": 100.0,
+"per_500h": 340.0,
+"upper_95": 416.03824737266035
+},
+"removed_by": {
+"drive silent": 1
+},
+"falls_if_brakes_dead": {
+"count": 17,
+"hours": 100.0,
+"per_500h": 85.0,
+"upper_95": 127.49615041427661
+}
+},
+"b": {
+"torque_removed": {
+"count": 0,
+"hours": 100.0,
+"per_500h": 0.0,
+"upper_95": 14.978661367769948
+},
+"pauses": {
+"count": 0,
+"hours": 100.0,
+"per_500h": 0.0,
+"upper_95": 14.978661367769948
+},
+"removed_by": {},
+"falls_if_brakes_dead": {
+"count": 0,
+"hours": 100.0,
+"per_500h": 0.0,
+"upper_95": 14.978661367769948
+}
+},
+"f": {
+"torque_removed": {
+"count": 0,
+"hours": 100.0,
+"per_500h": 0.0,
+"upper_95": 14.978661367769948
+},
+"pauses": {
+"count": 0,
+"hours": 100.0,
+"per_500h": 0.0,
+"upper_95": 14.978661367769948
+},
+"removed_by": {},
+"falls_if_brakes_dead": {
+"count": 0,
+"hours": 100.0,
+"per_500h": 0.0,
+"upper_95": 14.978661367769948
+}
+}
+}
+}
+}
+}

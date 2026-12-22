@@ -1,0 +1,5314 @@
+{
+ "label": "our simulation; vendor control code with our patches executed in moteus rows; project control code and monitor code executed in Revision E rows, sensors ours",
+ "command": "studies/weakout/run_forms.sh, then bin/light python3 -B -m independent.commercial.studies.weakout.forms table",
+ "note": "Every distance is given twice, against the same drive's healthy emergency stop on the same machine: `past` is how much further the hand ends off its plan, `extra` is how much further the joint turned after the fault, 0.4 m from the axis, along the plan or not. Heavy joint, 32 ms brake, unless a table says otherwise.",
+ "jobs": {
+  "whatmore": [
+   0,
+   80
+  ],
+  "tune_hot": [
+   0,
+   40
+  ],
+  "scan": [
+   0,
+   36
+  ],
+  "forms": [
+   5,
+   36
+  ],
+  "hot": [
+   0,
+   36
+  ],
+  "wide": [
+   0,
+   30
+  ],
+  "warm": [
+   1,
+   60
+  ],
+  "quiet": [
+   1,
+   60
+  ],
+  "warm_moves": [
+   0,
+   60
+  ],
+  "bumps": [
+   1,
+   36
+  ],
+  "long": [
+   0,
+   240
+  ],
+  "whatif": [
+   0,
+   80
+  ]
+ },
+ "scan": {},
+ "forms": {
+  "moteus, check at 2": {
+   "output at half of what was asked": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 0,
+    "never_ended": 5,
+    "notice_ms": [
+     null,
+     null
+    ],
+    "past_mm": [
+     0.0,
+     0.0
+    ],
+    "extra_mm": [
+     67.38,
+     286.4
+    ],
+    "machines_over_10_mm": 4,
+    "worst": {
+     "unit": 41001,
+     "ratio": "15:1",
+     "motion": "lower",
+     "share": 0.5,
+     "own_ms": null,
+     "ended_ms": null,
+     "code": 0,
+     "monitor": null
+    }
+   },
+   "output at a fifth of what was asked": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 0,
+    "never_ended": 4,
+    "notice_ms": [
+     null,
+     null
+    ],
+    "past_mm": [
+     0.0,
+     0.8
+    ],
+    "extra_mm": [
+     53.1,
+     287.3
+    ],
+    "machines_over_10_mm": 4,
+    "worst": {
+     "unit": 41001,
+     "ratio": "15:1",
+     "motion": "lower",
+     "share": 0.2,
+     "own_ms": null,
+     "ended_ms": null,
+     "code": 0,
+     "monitor": null
+    }
+   },
+   "output at 1.5 times what was asked": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 0,
+    "never_ended": 5,
+    "notice_ms": [
+     null,
+     null
+    ],
+    "past_mm": [
+     0.0,
+     0.0
+    ],
+    "extra_mm": [
+     67.4,
+     286.0
+    ],
+    "machines_over_10_mm": 4,
+    "worst": {
+     "unit": 41001,
+     "ratio": "15:1",
+     "motion": "lower",
+     "share": 1.5,
+     "own_ms": null,
+     "ended_ms": null,
+     "code": 0,
+     "monitor": null
+    }
+   },
+   "30 %, turned 60 degrees": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 3,
+    "never_ended": 0,
+    "notice_ms": [
+     0.73,
+     1.42
+    ],
+    "past_mm": [
+     0.0,
+     0.6
+    ],
+    "extra_mm": [
+     1.41,
+     36.1
+    ],
+    "machines_over_10_mm": 1,
+    "worst": {
+     "unit": 41003,
+     "ratio": "15:1",
+     "motion": "lift",
+     "share": 0.3,
+     "own_ms": null,
+     "ended_ms": 24.738,
+     "code": 0,
+     "monitor": null
+    }
+   },
+   "30 %, turned 60 degrees back": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 3,
+    "never_ended": 0,
+    "notice_ms": [
+     0.73,
+     1.89
+    ],
+    "past_mm": [
+     0.0,
+     1.0
+    ],
+    "extra_mm": [
+     -0.21,
+     4.9
+    ],
+    "machines_over_10_mm": 0,
+    "worst": {
+     "unit": 41000,
+     "ratio": "8:1",
+     "motion": "lift",
+     "share": 0.3,
+     "own_ms": null,
+     "ended_ms": 3.728,
+     "code": 0,
+     "monitor": null
+    }
+   },
+   "30 %, along the magnet": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 5,
+    "never_ended": 0,
+    "notice_ms": [
+     0.94,
+     2.19
+    ],
+    "past_mm": [
+     0.0,
+     1.7
+    ],
+    "extra_mm": [
+     -1.61,
+     2.2
+    ],
+    "machines_over_10_mm": 0,
+    "worst": {
+     "unit": 41004,
+     "ratio": "8:1",
+     "motion": "lower",
+     "share": 0.3,
+     "own_ms": 0.74,
+     "ended_ms": 1.54,
+     "code": 0,
+     "monitor": null
+    }
+   },
+   "-100%, goes on after the drive has stopped itself": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 5,
+    "never_ended": 0,
+    "notice_ms": [
+     0.33,
+     0.34
+    ],
+    "past_mm": [
+     0.0,
+     11.3
+    ],
+    "extra_mm": [
+     5.22,
+     19.2
+    ],
+    "machines_over_10_mm": 2,
+    "worst": {
+     "unit": 41001,
+     "ratio": "15:1",
+     "motion": "lower",
+     "share": -1.0,
+     "own_ms": 0.335,
+     "ended_ms": 1.202,
+     "code": 0,
+     "monitor": null
+    }
+   },
+   "-100%, goes on after the drive has stopped itself, no fault wire": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 2,
+    "never_ended": 0,
+    "notice_ms": [
+     0.33,
+     0.34
+    ],
+    "past_mm": [
+     0.0,
+     44.7
+    ],
+    "extra_mm": [
+     25.8,
+     51.2
+    ],
+    "machines_over_10_mm": 3,
+    "worst": {
+     "unit": 41001,
+     "ratio": "15:1",
+     "motion": "lower",
+     "share": -1.0,
+     "own_ms": 0.335,
+     "ended_ms": 3.202,
+     "code": 68,
+     "monitor": null
+    }
+   },
+   "-30%, goes on after the drive has stopped itself": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 3,
+    "never_ended": 0,
+    "notice_ms": [
+     0.66,
+     4.22
+    ],
+    "past_mm": [
+     0.0,
+     61.0
+    ],
+    "extra_mm": [
+     35.82,
+     128.8
+    ],
+    "machines_over_10_mm": 3,
+    "worst": {
+     "unit": 41004,
+     "ratio": "8:1",
+     "motion": "lower",
+     "share": -0.3,
+     "own_ms": 26.673,
+     "ended_ms": 11.54,
+     "code": 0,
+     "monitor": null
+    }
+   },
+   "-30%, goes on after the drive has stopped itself, no fault wire": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 2,
+    "never_ended": 0,
+    "notice_ms": [
+     0.57,
+     0.66
+    ],
+    "past_mm": [
+     0.0,
+     64.4
+    ],
+    "extra_mm": [
+     64.37,
+     128.8
+    ],
+    "machines_over_10_mm": 3,
+    "worst": {
+     "unit": 41004,
+     "ratio": "8:1",
+     "motion": "lower",
+     "share": -0.3,
+     "own_ms": 26.673,
+     "ended_ms": 11.54,
+     "code": 0,
+     "monitor": null
+    }
+   },
+   "-12%, goes on after the drive has stopped itself": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 0,
+    "never_ended": 0,
+    "notice_ms": [
+     null,
+     null
+    ],
+    "past_mm": [
+     58.27,
+     92.3
+    ],
+    "extra_mm": [
+     58.27,
+     375.9
+    ],
+    "machines_over_10_mm": 3,
+    "worst": {
+     "unit": 41001,
+     "ratio": "15:1",
+     "motion": "lower",
+     "share": -0.12,
+     "own_ms": 178.335,
+     "ended_ms": 164.202,
+     "code": 0,
+     "monitor": null
+    }
+   },
+   "-12%, goes on after the drive has stopped itself, no fault wire": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 0,
+    "never_ended": 0,
+    "notice_ms": [
+     null,
+     null
+    ],
+    "past_mm": [
+     58.27,
+     89.8
+    ],
+    "extra_mm": [
+     58.27,
+     371.2
+    ],
+    "machines_over_10_mm": 3,
+    "worst": {
+     "unit": 41001,
+     "ratio": "15:1",
+     "motion": "lower",
+     "share": -0.12,
+     "own_ms": 178.335,
+     "ended_ms": 164.202,
+     "code": 50,
+     "monitor": null
+    }
+   },
+   "+30%, goes on after the drive has stopped itself": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 2,
+    "never_ended": 0,
+    "notice_ms": [
+     0.64,
+     0.67
+    ],
+    "past_mm": [
+     0.0,
+     20.1
+    ],
+    "extra_mm": [
+     -12.04,
+     110.2
+    ],
+    "machines_over_10_mm": 2,
+    "worst": {
+     "unit": 41000,
+     "ratio": "8:1",
+     "motion": "lift",
+     "share": 0.3,
+     "own_ms": null,
+     "ended_ms": 24.728,
+     "code": 0,
+     "monitor": null
+    }
+   },
+   "+30%, goes on after the drive has stopped itself, no fault wire": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 2,
+    "never_ended": 0,
+    "notice_ms": [
+     0.64,
+     0.67
+    ],
+    "past_mm": [
+     0.0,
+     20.1
+    ],
+    "extra_mm": [
+     -12.04,
+     110.2
+    ],
+    "machines_over_10_mm": 2,
+    "worst": {
+     "unit": 41000,
+     "ratio": "8:1",
+     "motion": "lift",
+     "share": 0.3,
+     "own_ms": null,
+     "ended_ms": 24.728,
+     "code": 0,
+     "monitor": null
+    }
+   },
+   "-30 %, no fault wire": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 3,
+    "never_ended": 0,
+    "notice_ms": [
+     0.66,
+     4.22
+    ],
+    "past_mm": [
+     0.0,
+     61.0
+    ],
+    "extra_mm": [
+     42.66,
+     128.8
+    ],
+    "machines_over_10_mm": 3,
+    "worst": {
+     "unit": 41004,
+     "ratio": "8:1",
+     "motion": "lower",
+     "share": -0.3,
+     "own_ms": 26.673,
+     "ended_ms": 11.54,
+     "code": 0,
+     "monitor": null
+    }
+   },
+   "-30 %, program believes it": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 3,
+    "never_ended": 0,
+    "notice_ms": [
+     0.53,
+     4.15
+    ],
+    "past_mm": [
+     0.0,
+     65.0
+    ],
+    "extra_mm": [
+     31.0,
+     132.8
+    ],
+    "machines_over_10_mm": 3,
+    "worst": {
+     "unit": 41004,
+     "ratio": "8:1",
+     "motion": "lower",
+     "share": -0.3,
+     "own_ms": 26.673,
+     "ended_ms": 11.54,
+     "code": 0,
+     "monitor": null
+    }
+   },
+   "-12 %, program believes it": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 0,
+    "never_ended": 0,
+    "notice_ms": [
+     null,
+     null
+    ],
+    "past_mm": [
+     58.88,
+     92.8
+    ],
+    "extra_mm": [
+     58.87,
+     378.9
+    ],
+    "machines_over_10_mm": 3,
+    "worst": {
+     "unit": 41001,
+     "ratio": "15:1",
+     "motion": "lower",
+     "share": -0.12,
+     "own_ms": 174.335,
+     "ended_ms": 163.202,
+     "code": 0,
+     "monitor": null
+    }
+   },
+   "+12 %, program believes it": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 0,
+    "never_ended": 0,
+    "notice_ms": [
+     null,
+     null
+    ],
+    "past_mm": [
+     0.0,
+     15.4
+    ],
+    "extra_mm": [
+     16.25,
+     57.9
+    ],
+    "machines_over_10_mm": 3,
+    "worst": {
+     "unit": 41003,
+     "ratio": "15:1",
+     "motion": "lift",
+     "share": 0.12,
+     "own_ms": null,
+     "ended_ms": 107.738,
+     "code": 0,
+     "monitor": null
+    }
+   },
+   "+30 %, program believes it": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 3,
+    "never_ended": 0,
+    "notice_ms": [
+     0.54,
+     2.75
+    ],
+    "past_mm": [
+     0.0,
+     14.3
+    ],
+    "extra_mm": [
+     -7.62,
+     110.9
+    ],
+    "machines_over_10_mm": 2,
+    "worst": {
+     "unit": 41000,
+     "ratio": "8:1",
+     "motion": "lift",
+     "share": 0.3,
+     "own_ms": null,
+     "ended_ms": 24.728,
+     "code": 0,
+     "monitor": null
+    }
+   },
+   "one current sensor stuck in the middle": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 0,
+    "never_ended": 5,
+    "notice_ms": [
+     null,
+     null
+    ],
+    "past_mm": [
+     0.0,
+     3.2
+    ],
+    "extra_mm": [
+     66.04,
+     278.1
+    ],
+    "machines_over_10_mm": 4,
+    "worst": {
+     "unit": 41001,
+     "ratio": "15:1",
+     "motion": "lower",
+     "share": null,
+     "own_ms": null,
+     "ended_ms": null,
+     "code": 0,
+     "monitor": null
+    }
+   },
+   "angle sensor freezes": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 0,
+    "never_ended": 1,
+    "notice_ms": [
+     null,
+     null
+    ],
+    "past_mm": [
+     0.0,
+     0.0
+    ],
+    "extra_mm": [
+     -1.07,
+     14.1
+    ],
+    "machines_over_10_mm": 1,
+    "worst": {
+     "unit": 41004,
+     "ratio": "8:1",
+     "motion": "lower",
+     "share": null,
+     "own_ms": null,
+     "ended_ms": 11.54,
+     "code": 0,
+     "monitor": null
+    }
+   },
+   "angle sensor jumps 30 degrees": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 0,
+    "never_ended": 5,
+    "notice_ms": [
+     null,
+     null
+    ],
+    "past_mm": [
+     0.0,
+     5.8
+    ],
+    "extra_mm": [
+     73.57,
+     291.8
+    ],
+    "machines_over_10_mm": 4,
+    "worst": {
+     "unit": 41001,
+     "ratio": "15:1",
+     "motion": "lower",
+     "share": null,
+     "own_ms": null,
+     "ended_ms": null,
+     "code": 0,
+     "monitor": null
+    }
+   },
+   "angle sensor jumps 90 degrees": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 0,
+    "never_ended": 0,
+    "notice_ms": [
+     null,
+     null
+    ],
+    "past_mm": [
+     0.0,
+     7.5
+    ],
+    "extra_mm": [
+     -3.01,
+     7.4
+    ],
+    "machines_over_10_mm": 0,
+    "worst": {
+     "unit": 41002,
+     "ratio": "8:1",
+     "motion": "hold",
+     "share": null,
+     "own_ms": null,
+     "ended_ms": 4.686,
+     "code": 50,
+     "monitor": null
+    }
+   },
+   "angle sensor jumps -90 degrees": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 0,
+    "never_ended": 0,
+    "notice_ms": [
+     null,
+     null
+    ],
+    "past_mm": [
+     0.0,
+     6.9
+    ],
+    "extra_mm": [
+     -2.67,
+     6.9
+    ],
+    "machines_over_10_mm": 0,
+    "worst": {
+     "unit": 41002,
+     "ratio": "8:1",
+     "motion": "hold",
+     "share": null,
+     "own_ms": null,
+     "ended_ms": 4.686,
+     "code": 50,
+     "monitor": null
+    }
+   },
+   "angle sensor jumps 150 degrees": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 0,
+    "never_ended": 0,
+    "notice_ms": [
+     null,
+     null
+    ],
+    "past_mm": [
+     0.0,
+     7.5
+    ],
+    "extra_mm": [
+     -3.09,
+     7.5
+    ],
+    "machines_over_10_mm": 0,
+    "worst": {
+     "unit": 41002,
+     "ratio": "8:1",
+     "motion": "hold",
+     "share": null,
+     "own_ms": null,
+     "ended_ms": 4.686,
+     "code": 50,
+     "monitor": null
+    }
+   }
+  },
+  "moteus, check and both rules": {
+   "output at half of what was asked": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 5,
+    "never_ended": 0,
+    "notice_ms": [
+     0.55,
+     99.21
+    ],
+    "past_mm": [
+     0.0,
+     64.8
+    ],
+    "extra_mm": [
+     0.54,
+     132.6
+    ],
+    "machines_over_10_mm": 1,
+    "worst": {
+     "unit": 41004,
+     "ratio": "8:1",
+     "motion": "lower",
+     "share": 0.5,
+     "own_ms": 99.206,
+     "ended_ms": 99.54,
+     "code": 0,
+     "monitor": null
+    }
+   },
+   "output at a fifth of what was asked": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 5,
+    "never_ended": 0,
+    "notice_ms": [
+     0.29,
+     1.27
+    ],
+    "past_mm": [
+     0.0,
+     0.9
+    ],
+    "extra_mm": [
+     0.87,
+     2.4
+    ],
+    "machines_over_10_mm": 0,
+    "worst": {
+     "unit": 41004,
+     "ratio": "8:1",
+     "motion": "lower",
+     "share": 0.2,
+     "own_ms": 1.273,
+     "ended_ms": 1.54,
+     "code": 0,
+     "monitor": null
+    }
+   },
+   "output at 1.5 times what was asked": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 1,
+    "never_ended": 4,
+    "notice_ms": [
+     53.53,
+     53.53
+    ],
+    "past_mm": [
+     0.0,
+     0.0
+    ],
+    "extra_mm": [
+     67.4,
+     250.3
+    ],
+    "machines_over_10_mm": 4,
+    "worst": {
+     "unit": 41000,
+     "ratio": "8:1",
+     "motion": "lift",
+     "share": 1.5,
+     "own_ms": null,
+     "ended_ms": null,
+     "code": 0,
+     "monitor": null
+    }
+   },
+   "30 %, turned 60 degrees": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 5,
+    "never_ended": 0,
+    "notice_ms": [
+     0.21,
+     0.27
+    ],
+    "past_mm": [
+     0.0,
+     0.7
+    ],
+    "extra_mm": [
+     0.24,
+     2.4
+    ],
+    "machines_over_10_mm": 0,
+    "worst": {
+     "unit": 41001,
+     "ratio": "15:1",
+     "motion": "lower",
+     "share": 0.3,
+     "own_ms": 0.202,
+     "ended_ms": 1.202,
+     "code": 0,
+     "monitor": null
+    }
+   },
+   "30 %, turned 60 degrees back": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 5,
+    "never_ended": 0,
+    "notice_ms": [
+     0.2,
+     0.21
+    ],
+    "past_mm": [
+     0.0,
+     0.9
+    ],
+    "extra_mm": [
+     0.2,
+     2.3
+    ],
+    "machines_over_10_mm": 0,
+    "worst": {
+     "unit": 41001,
+     "ratio": "15:1",
+     "motion": "lower",
+     "share": 0.3,
+     "own_ms": 0.202,
+     "ended_ms": 1.202,
+     "code": 0,
+     "monitor": null
+    }
+   },
+   "30 %, along the magnet": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 5,
+    "never_ended": 0,
+    "notice_ms": [
+     0.2,
+     0.21
+    ],
+    "past_mm": [
+     0.0,
+     1.0
+    ],
+    "extra_mm": [
+     0.47,
+     2.5
+    ],
+    "machines_over_10_mm": 0,
+    "worst": {
+     "unit": 41001,
+     "ratio": "15:1",
+     "motion": "lower",
+     "share": 0.3,
+     "own_ms": 0.202,
+     "ended_ms": 1.202,
+     "code": 0,
+     "monitor": null
+    }
+   },
+   "-100%, goes on after the drive has stopped itself": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 5,
+    "never_ended": 0,
+    "notice_ms": [
+     0.14,
+     0.2
+    ],
+    "past_mm": [
+     0.0,
+     11.3
+    ],
+    "extra_mm": [
+     5.22,
+     19.2
+    ],
+    "machines_over_10_mm": 2,
+    "worst": {
+     "unit": 41001,
+     "ratio": "15:1",
+     "motion": "lower",
+     "share": -1.0,
+     "own_ms": 0.202,
+     "ended_ms": 1.202,
+     "code": 0,
+     "monitor": null
+    }
+   },
+   "-100%, goes on after the drive has stopped itself, no fault wire": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 2,
+    "never_ended": 0,
+    "notice_ms": [
+     0.17,
+     0.2
+    ],
+    "past_mm": [
+     0.0,
+     44.7
+    ],
+    "extra_mm": [
+     25.8,
+     51.2
+    ],
+    "machines_over_10_mm": 3,
+    "worst": {
+     "unit": 41001,
+     "ratio": "15:1",
+     "motion": "lower",
+     "share": -1.0,
+     "own_ms": 0.202,
+     "ended_ms": 3.202,
+     "code": 75,
+     "monitor": null
+    }
+   },
+   "-30%, goes on after the drive has stopped itself": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 5,
+    "never_ended": 0,
+    "notice_ms": [
+     0.14,
+     0.34
+    ],
+    "past_mm": [
+     0.0,
+     7.0
+    ],
+    "extra_mm": [
+     3.41,
+     9.1
+    ],
+    "machines_over_10_mm": 0,
+    "worst": {
+     "unit": 41001,
+     "ratio": "15:1",
+     "motion": "lower",
+     "share": -0.3,
+     "own_ms": 0.335,
+     "ended_ms": 1.202,
+     "code": 0,
+     "monitor": null
+    }
+   },
+   "-30%, goes on after the drive has stopped itself, no fault wire": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 5,
+    "never_ended": 0,
+    "notice_ms": [
+     0.14,
+     0.34
+    ],
+    "past_mm": [
+     0.0,
+     58.1
+    ],
+    "extra_mm": [
+     58.12,
+     81.3
+    ],
+    "machines_over_10_mm": 3,
+    "worst": {
+     "unit": 41004,
+     "ratio": "8:1",
+     "motion": "lower",
+     "share": -0.3,
+     "own_ms": 0.206,
+     "ended_ms": 3.54,
+     "code": 75,
+     "monitor": null
+    }
+   },
+   "-12%, goes on after the drive has stopped itself": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 5,
+    "never_ended": 0,
+    "notice_ms": [
+     0.2,
+     7.0
+    ],
+    "past_mm": [
+     0.0,
+     3.1
+    ],
+    "extra_mm": [
+     0.8,
+     21.0
+    ],
+    "machines_over_10_mm": 1,
+    "worst": {
+     "unit": 41001,
+     "ratio": "15:1",
+     "motion": "lower",
+     "share": -0.12,
+     "own_ms": 7.002,
+     "ended_ms": 7.202,
+     "code": 0,
+     "monitor": null
+    }
+   },
+   "-12%, goes on after the drive has stopped itself, no fault wire": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 5,
+    "never_ended": 0,
+    "notice_ms": [
+     0.2,
+     7.0
+    ],
+    "past_mm": [
+     0.0,
+     36.3
+    ],
+    "extra_mm": [
+     18.33,
+     36.3
+    ],
+    "machines_over_10_mm": 3,
+    "worst": {
+     "unit": 41002,
+     "ratio": "8:1",
+     "motion": "hold",
+     "share": -0.12,
+     "own_ms": 0.152,
+     "ended_ms": 4.686,
+     "code": 75,
+     "monitor": null
+    }
+   },
+   "+30%, goes on after the drive has stopped itself": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 5,
+    "never_ended": 0,
+    "notice_ms": [
+     0.22,
+     0.67
+    ],
+    "past_mm": [
+     0.0,
+     0.5
+    ],
+    "extra_mm": [
+     0.06,
+     4.4
+    ],
+    "machines_over_10_mm": 0,
+    "worst": {
+     "unit": 41003,
+     "ratio": "15:1",
+     "motion": "lift",
+     "share": 0.3,
+     "own_ms": 0.672,
+     "ended_ms": 1.738,
+     "code": 0,
+     "monitor": null
+    }
+   },
+   "+30%, goes on after the drive has stopped itself, no fault wire": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 4,
+    "never_ended": 0,
+    "notice_ms": [
+     0.37,
+     0.67
+    ],
+    "past_mm": [
+     0.0,
+     0.0
+    ],
+    "extra_mm": [
+     -12.04,
+     34.8
+    ],
+    "machines_over_10_mm": 2,
+    "worst": {
+     "unit": 41000,
+     "ratio": "8:1",
+     "motion": "lift",
+     "share": 0.3,
+     "own_ms": 0.528,
+     "ended_ms": 1.728,
+     "code": 75,
+     "monitor": null
+    }
+   },
+   "-30 %, no fault wire": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 5,
+    "never_ended": 0,
+    "notice_ms": [
+     0.14,
+     0.34
+    ],
+    "past_mm": [
+     0.0,
+     7.7
+    ],
+    "extra_mm": [
+     7.71,
+     16.4
+    ],
+    "machines_over_10_mm": 1,
+    "worst": {
+     "unit": 41004,
+     "ratio": "8:1",
+     "motion": "lower",
+     "share": -0.3,
+     "own_ms": 0.206,
+     "ended_ms": 3.54,
+     "code": 75,
+     "monitor": null
+    }
+   },
+   "-30 %, program believes it": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 5,
+    "never_ended": 0,
+    "notice_ms": [
+     0.82,
+     1.0
+    ],
+    "past_mm": [
+     0.0,
+     11.4
+    ],
+    "extra_mm": [
+     8.98,
+     11.3
+    ],
+    "machines_over_10_mm": 2,
+    "worst": {
+     "unit": 41002,
+     "ratio": "8:1",
+     "motion": "hold",
+     "share": -0.3,
+     "own_ms": 0.819,
+     "ended_ms": 1.686,
+     "code": 0,
+     "monitor": null
+    }
+   },
+   "-12 %, program believes it": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 4,
+    "never_ended": 0,
+    "notice_ms": [
+     0.97,
+     23.34
+    ],
+    "past_mm": [
+     8.13,
+     92.5
+    ],
+    "extra_mm": [
+     8.13,
+     378.9
+    ],
+    "machines_over_10_mm": 2,
+    "worst": {
+     "unit": 41001,
+     "ratio": "15:1",
+     "motion": "lower",
+     "share": -0.12,
+     "own_ms": 174.335,
+     "ended_ms": 163.202,
+     "code": 0,
+     "monitor": null
+    }
+   },
+   "+12 %, program believes it": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 4,
+    "never_ended": 0,
+    "notice_ms": [
+     1.83,
+     44.29
+    ],
+    "past_mm": [
+     0.0,
+     11.1
+    ],
+    "extra_mm": [
+     -6.5,
+     57.9
+    ],
+    "machines_over_10_mm": 1,
+    "worst": {
+     "unit": 41003,
+     "ratio": "15:1",
+     "motion": "lift",
+     "share": 0.12,
+     "own_ms": 113.205,
+     "ended_ms": 107.738,
+     "code": 0,
+     "monitor": null
+    }
+   },
+   "+30 %, program believes it": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 4,
+    "never_ended": 0,
+    "notice_ms": [
+     0.71,
+     12.73
+    ],
+    "past_mm": [
+     0.0,
+     14.3
+    ],
+    "extra_mm": [
+     -2.44,
+     61.2
+    ],
+    "machines_over_10_mm": 2,
+    "worst": {
+     "unit": 41003,
+     "ratio": "15:1",
+     "motion": "lift",
+     "share": 0.3,
+     "own_ms": 18.872,
+     "ended_ms": 18.738,
+     "code": 0,
+     "monitor": null
+    }
+   },
+   "one current sensor stuck in the middle": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 0,
+    "never_ended": 2,
+    "notice_ms": [
+     null,
+     null
+    ],
+    "past_mm": [
+     3.18,
+     45.5
+    ],
+    "extra_mm": [
+     50.07,
+     332.0
+    ],
+    "machines_over_10_mm": 3,
+    "worst": {
+     "unit": 41001,
+     "ratio": "15:1",
+     "motion": "lower",
+     "share": null,
+     "own_ms": null,
+     "ended_ms": 135.202,
+     "code": 75,
+     "monitor": null
+    }
+   },
+   "angle sensor freezes": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 0,
+    "never_ended": 1,
+    "notice_ms": [
+     null,
+     null
+    ],
+    "past_mm": [
+     0.0,
+     0.0
+    ],
+    "extra_mm": [
+     4.38,
+     15.8
+    ],
+    "machines_over_10_mm": 1,
+    "worst": {
+     "unit": 41004,
+     "ratio": "8:1",
+     "motion": "lower",
+     "share": null,
+     "own_ms": null,
+     "ended_ms": 3.54,
+     "code": 75,
+     "monitor": null
+    }
+   },
+   "angle sensor jumps 30 degrees": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 0,
+    "never_ended": 2,
+    "notice_ms": [
+     null,
+     null
+    ],
+    "past_mm": [
+     0.0,
+     0.0
+    ],
+    "extra_mm": [
+     8.73,
+     245.7
+    ],
+    "machines_over_10_mm": 2,
+    "worst": {
+     "unit": 41000,
+     "ratio": "8:1",
+     "motion": "lift",
+     "share": null,
+     "own_ms": null,
+     "ended_ms": null,
+     "code": 0,
+     "monitor": null
+    }
+   },
+   "angle sensor jumps 90 degrees": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 0,
+    "never_ended": 0,
+    "notice_ms": [
+     null,
+     null
+    ],
+    "past_mm": [
+     0.0,
+     7.5
+    ],
+    "extra_mm": [
+     2.3,
+     8.5
+    ],
+    "machines_over_10_mm": 0,
+    "worst": {
+     "unit": 41001,
+     "ratio": "15:1",
+     "motion": "lower",
+     "share": null,
+     "own_ms": null,
+     "ended_ms": 3.202,
+     "code": 75,
+     "monitor": null
+    }
+   },
+   "angle sensor jumps -90 degrees": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 0,
+    "never_ended": 0,
+    "notice_ms": [
+     null,
+     null
+    ],
+    "past_mm": [
+     0.0,
+     7.4
+    ],
+    "extra_mm": [
+     2.95,
+     15.9
+    ],
+    "machines_over_10_mm": 1,
+    "worst": {
+     "unit": 41004,
+     "ratio": "8:1",
+     "motion": "lower",
+     "share": null,
+     "own_ms": null,
+     "ended_ms": 3.54,
+     "code": 75,
+     "monitor": null
+    }
+   },
+   "angle sensor jumps 150 degrees": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 0,
+    "never_ended": 0,
+    "notice_ms": [
+     null,
+     null
+    ],
+    "past_mm": [
+     0.0,
+     7.5
+    ],
+    "extra_mm": [
+     2.17,
+     8.4
+    ],
+    "machines_over_10_mm": 0,
+    "worst": {
+     "unit": 41001,
+     "ratio": "15:1",
+     "motion": "lower",
+     "share": null,
+     "own_ms": null,
+     "ended_ms": 3.202,
+     "code": 75,
+     "monitor": null
+    }
+   }
+  },
+  "moteus, check and both rules, hot": {
+   "output at half of what was asked": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 5,
+    "never_ended": 0,
+    "notice_ms": [
+     0.95,
+     138.87
+    ],
+    "past_mm": [
+     0.0,
+     40.6
+    ],
+    "extra_mm": [
+     1.52,
+     108.4
+    ],
+    "machines_over_10_mm": 1,
+    "worst": {
+     "unit": 41004,
+     "ratio": "8:1",
+     "motion": "lower",
+     "share": 0.5,
+     "own_ms": 138.873,
+     "ended_ms": 139.54,
+     "code": 0,
+     "monitor": null
+    }
+   },
+   "output at a fifth of what was asked": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 5,
+    "never_ended": 0,
+    "notice_ms": [
+     0.42,
+     1.81
+    ],
+    "past_mm": [
+     0.0,
+     0.8
+    ],
+    "extra_mm": [
+     0.81,
+     6.1
+    ],
+    "machines_over_10_mm": 0,
+    "worst": {
+     "unit": 41004,
+     "ratio": "8:1",
+     "motion": "lower",
+     "share": 0.2,
+     "own_ms": 1.806,
+     "ended_ms": 2.54,
+     "code": 0,
+     "monitor": null
+    }
+   },
+   "output at 1.5 times what was asked": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 0,
+    "never_ended": 5,
+    "notice_ms": [
+     null,
+     null
+    ],
+    "past_mm": [
+     0.0,
+     0.0
+    ],
+    "extra_mm": [
+     67.4,
+     286.0
+    ],
+    "machines_over_10_mm": 4,
+    "worst": {
+     "unit": 41001,
+     "ratio": "15:1",
+     "motion": "lower",
+     "share": 1.5,
+     "own_ms": null,
+     "ended_ms": null,
+     "code": 0,
+     "monitor": null
+    }
+   },
+   "30 %, turned 60 degrees": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 5,
+    "never_ended": 0,
+    "notice_ms": [
+     0.22,
+     0.27
+    ],
+    "past_mm": [
+     0.0,
+     0.7
+    ],
+    "extra_mm": [
+     0.24,
+     2.4
+    ],
+    "machines_over_10_mm": 0,
+    "worst": {
+     "unit": 41001,
+     "ratio": "15:1",
+     "motion": "lower",
+     "share": 0.3,
+     "own_ms": 0.202,
+     "ended_ms": 1.202,
+     "code": 0,
+     "monitor": null
+    }
+   },
+   "30 %, turned 60 degrees back": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 5,
+    "never_ended": 0,
+    "notice_ms": [
+     0.22,
+     0.27
+    ],
+    "past_mm": [
+     0.0,
+     0.7
+    ],
+    "extra_mm": [
+     0.2,
+     2.3
+    ],
+    "machines_over_10_mm": 0,
+    "worst": {
+     "unit": 41001,
+     "ratio": "15:1",
+     "motion": "lower",
+     "share": 0.3,
+     "own_ms": 0.202,
+     "ended_ms": 1.202,
+     "code": 0,
+     "monitor": null
+    }
+   },
+   "30 %, along the magnet": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 5,
+    "never_ended": 0,
+    "notice_ms": [
+     0.2,
+     0.21
+    ],
+    "past_mm": [
+     0.0,
+     1.0
+    ],
+    "extra_mm": [
+     0.47,
+     2.5
+    ],
+    "machines_over_10_mm": 0,
+    "worst": {
+     "unit": 41001,
+     "ratio": "15:1",
+     "motion": "lower",
+     "share": 0.3,
+     "own_ms": 0.202,
+     "ended_ms": 1.202,
+     "code": 0,
+     "monitor": null
+    }
+   },
+   "-100%, goes on after the drive has stopped itself": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 5,
+    "never_ended": 0,
+    "notice_ms": [
+     0.14,
+     0.2
+    ],
+    "past_mm": [
+     0.0,
+     11.3
+    ],
+    "extra_mm": [
+     5.22,
+     19.2
+    ],
+    "machines_over_10_mm": 2,
+    "worst": {
+     "unit": 41001,
+     "ratio": "15:1",
+     "motion": "lower",
+     "share": -1.0,
+     "own_ms": 0.202,
+     "ended_ms": 1.202,
+     "code": 0,
+     "monitor": null
+    }
+   },
+   "-100%, goes on after the drive has stopped itself, no fault wire": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 2,
+    "never_ended": 0,
+    "notice_ms": [
+     0.17,
+     0.2
+    ],
+    "past_mm": [
+     0.0,
+     44.7
+    ],
+    "extra_mm": [
+     25.8,
+     51.2
+    ],
+    "machines_over_10_mm": 3,
+    "worst": {
+     "unit": 41001,
+     "ratio": "15:1",
+     "motion": "lower",
+     "share": -1.0,
+     "own_ms": 0.202,
+     "ended_ms": 3.202,
+     "code": 75,
+     "monitor": null
+    }
+   },
+   "-30%, goes on after the drive has stopped itself": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 5,
+    "never_ended": 0,
+    "notice_ms": [
+     0.2,
+     0.4
+    ],
+    "past_mm": [
+     0.0,
+     7.0
+    ],
+    "extra_mm": [
+     3.41,
+     9.1
+    ],
+    "machines_over_10_mm": 0,
+    "worst": {
+     "unit": 41001,
+     "ratio": "15:1",
+     "motion": "lower",
+     "share": -0.3,
+     "own_ms": 0.402,
+     "ended_ms": 1.202,
+     "code": 0,
+     "monitor": null
+    }
+   },
+   "-30%, goes on after the drive has stopped itself, no fault wire": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 5,
+    "never_ended": 0,
+    "notice_ms": [
+     0.2,
+     0.4
+    ],
+    "past_mm": [
+     0.0,
+     58.1
+    ],
+    "extra_mm": [
+     58.12,
+     81.3
+    ],
+    "machines_over_10_mm": 3,
+    "worst": {
+     "unit": 41004,
+     "ratio": "8:1",
+     "motion": "lower",
+     "share": -0.3,
+     "own_ms": 0.206,
+     "ended_ms": 3.54,
+     "code": 75,
+     "monitor": null
+    }
+   },
+   "-12%, goes on after the drive has stopped itself": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 5,
+    "never_ended": 0,
+    "notice_ms": [
+     0.2,
+     7.07
+    ],
+    "past_mm": [
+     0.0,
+     3.1
+    ],
+    "extra_mm": [
+     0.8,
+     21.0
+    ],
+    "machines_over_10_mm": 1,
+    "worst": {
+     "unit": 41001,
+     "ratio": "15:1",
+     "motion": "lower",
+     "share": -0.12,
+     "own_ms": 7.068,
+     "ended_ms": 7.202,
+     "code": 0,
+     "monitor": null
+    }
+   },
+   "-12%, goes on after the drive has stopped itself, no fault wire": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 5,
+    "never_ended": 0,
+    "notice_ms": [
+     0.2,
+     7.07
+    ],
+    "past_mm": [
+     0.0,
+     36.3
+    ],
+    "extra_mm": [
+     18.33,
+     36.3
+    ],
+    "machines_over_10_mm": 3,
+    "worst": {
+     "unit": 41002,
+     "ratio": "8:1",
+     "motion": "hold",
+     "share": -0.12,
+     "own_ms": 0.152,
+     "ended_ms": 4.686,
+     "code": 75,
+     "monitor": null
+    }
+   },
+   "+30%, goes on after the drive has stopped itself": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 5,
+    "never_ended": 0,
+    "notice_ms": [
+     0.29,
+     0.87
+    ],
+    "past_mm": [
+     0.0,
+     0.5
+    ],
+    "extra_mm": [
+     0.46,
+     4.4
+    ],
+    "machines_over_10_mm": 0,
+    "worst": {
+     "unit": 41000,
+     "ratio": "8:1",
+     "motion": "lift",
+     "share": 0.3,
+     "own_ms": 0.861,
+     "ended_ms": 1.728,
+     "code": 0,
+     "monitor": null
+    }
+   },
+   "+30%, goes on after the drive has stopped itself, no fault wire": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 4,
+    "never_ended": 0,
+    "notice_ms": [
+     0.53,
+     0.87
+    ],
+    "past_mm": [
+     0.0,
+     0.0
+    ],
+    "extra_mm": [
+     -12.04,
+     52.2
+    ],
+    "machines_over_10_mm": 2,
+    "worst": {
+     "unit": 41000,
+     "ratio": "8:1",
+     "motion": "lift",
+     "share": 0.3,
+     "own_ms": 0.861,
+     "ended_ms": 5.728,
+     "code": 75,
+     "monitor": null
+    }
+   },
+   "-30 %, no fault wire": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 5,
+    "never_ended": 0,
+    "notice_ms": [
+     0.2,
+     0.4
+    ],
+    "past_mm": [
+     0.0,
+     7.8
+    ],
+    "extra_mm": [
+     7.83,
+     16.4
+    ],
+    "machines_over_10_mm": 1,
+    "worst": {
+     "unit": 41004,
+     "ratio": "8:1",
+     "motion": "lower",
+     "share": -0.3,
+     "own_ms": 0.206,
+     "ended_ms": 3.54,
+     "code": 75,
+     "monitor": null
+    }
+   },
+   "-30 %, program believes it": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 5,
+    "never_ended": 0,
+    "notice_ms": [
+     0.82,
+     1.0
+    ],
+    "past_mm": [
+     0.0,
+     11.4
+    ],
+    "extra_mm": [
+     8.98,
+     11.3
+    ],
+    "machines_over_10_mm": 2,
+    "worst": {
+     "unit": 41002,
+     "ratio": "8:1",
+     "motion": "hold",
+     "share": -0.3,
+     "own_ms": 0.819,
+     "ended_ms": 1.686,
+     "code": 0,
+     "monitor": null
+    }
+   },
+   "-12 %, program believes it": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 4,
+    "never_ended": 0,
+    "notice_ms": [
+     0.97,
+     23.34
+    ],
+    "past_mm": [
+     8.13,
+     92.5
+    ],
+    "extra_mm": [
+     8.13,
+     378.9
+    ],
+    "machines_over_10_mm": 2,
+    "worst": {
+     "unit": 41001,
+     "ratio": "15:1",
+     "motion": "lower",
+     "share": -0.12,
+     "own_ms": 174.335,
+     "ended_ms": 163.202,
+     "code": 0,
+     "monitor": null
+    }
+   },
+   "+12 %, program believes it": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 4,
+    "never_ended": 0,
+    "notice_ms": [
+     1.83,
+     44.29
+    ],
+    "past_mm": [
+     0.0,
+     11.1
+    ],
+    "extra_mm": [
+     -6.5,
+     57.9
+    ],
+    "machines_over_10_mm": 1,
+    "worst": {
+     "unit": 41003,
+     "ratio": "15:1",
+     "motion": "lift",
+     "share": 0.12,
+     "own_ms": 113.205,
+     "ended_ms": 107.738,
+     "code": 0,
+     "monitor": null
+    }
+   },
+   "+30 %, program believes it": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 4,
+    "never_ended": 0,
+    "notice_ms": [
+     0.71,
+     12.73
+    ],
+    "past_mm": [
+     0.0,
+     14.3
+    ],
+    "extra_mm": [
+     -2.44,
+     61.2
+    ],
+    "machines_over_10_mm": 2,
+    "worst": {
+     "unit": 41003,
+     "ratio": "15:1",
+     "motion": "lift",
+     "share": 0.3,
+     "own_ms": 19.805,
+     "ended_ms": 18.738,
+     "code": 0,
+     "monitor": null
+    }
+   },
+   "one current sensor stuck in the middle": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 0,
+    "never_ended": 2,
+    "notice_ms": [
+     null,
+     null
+    ],
+    "past_mm": [
+     3.18,
+     57.7
+    ],
+    "extra_mm": [
+     50.07,
+     327.6
+    ],
+    "machines_over_10_mm": 3,
+    "worst": {
+     "unit": 41001,
+     "ratio": "15:1",
+     "motion": "lower",
+     "share": null,
+     "own_ms": null,
+     "ended_ms": 155.202,
+     "code": 75,
+     "monitor": null
+    }
+   },
+   "angle sensor freezes": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 0,
+    "never_ended": 1,
+    "notice_ms": [
+     null,
+     null
+    ],
+    "past_mm": [
+     0.0,
+     0.0
+    ],
+    "extra_mm": [
+     6.0,
+     15.8
+    ],
+    "machines_over_10_mm": 2,
+    "worst": {
+     "unit": 41004,
+     "ratio": "8:1",
+     "motion": "lower",
+     "share": null,
+     "own_ms": null,
+     "ended_ms": 3.54,
+     "code": 75,
+     "monitor": null
+    }
+   },
+   "angle sensor jumps 30 degrees": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 0,
+    "never_ended": 2,
+    "notice_ms": [
+     null,
+     null
+    ],
+    "past_mm": [
+     0.0,
+     0.0
+    ],
+    "extra_mm": [
+     8.73,
+     245.7
+    ],
+    "machines_over_10_mm": 2,
+    "worst": {
+     "unit": 41000,
+     "ratio": "8:1",
+     "motion": "lift",
+     "share": null,
+     "own_ms": null,
+     "ended_ms": null,
+     "code": 0,
+     "monitor": null
+    }
+   },
+   "angle sensor jumps 90 degrees": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 0,
+    "never_ended": 0,
+    "notice_ms": [
+     null,
+     null
+    ],
+    "past_mm": [
+     0.0,
+     7.5
+    ],
+    "extra_mm": [
+     2.3,
+     8.5
+    ],
+    "machines_over_10_mm": 0,
+    "worst": {
+     "unit": 41001,
+     "ratio": "15:1",
+     "motion": "lower",
+     "share": null,
+     "own_ms": null,
+     "ended_ms": 3.202,
+     "code": 75,
+     "monitor": null
+    }
+   },
+   "angle sensor jumps -90 degrees": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 0,
+    "never_ended": 0,
+    "notice_ms": [
+     null,
+     null
+    ],
+    "past_mm": [
+     0.0,
+     6.9
+    ],
+    "extra_mm": [
+     -2.67,
+     15.9
+    ],
+    "machines_over_10_mm": 1,
+    "worst": {
+     "unit": 41004,
+     "ratio": "8:1",
+     "motion": "lower",
+     "share": null,
+     "own_ms": null,
+     "ended_ms": 3.54,
+     "code": 75,
+     "monitor": null
+    }
+   },
+   "angle sensor jumps 150 degrees": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 0,
+    "never_ended": 0,
+    "notice_ms": [
+     null,
+     null
+    ],
+    "past_mm": [
+     0.0,
+     7.5
+    ],
+    "extra_mm": [
+     2.17,
+     8.4
+    ],
+    "machines_over_10_mm": 0,
+    "worst": {
+     "unit": 41001,
+     "ratio": "15:1",
+     "motion": "lower",
+     "share": null,
+     "own_ms": null,
+     "ended_ms": 3.202,
+     "code": 75,
+     "monitor": null
+    }
+   }
+  },
+  "moteus, check and outside sensors": {
+   "output at half of what was asked": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 1,
+    "never_ended": 4,
+    "notice_ms": [
+     1.06,
+     1.06
+    ],
+    "past_mm": [
+     0.0,
+     0.0
+    ],
+    "extra_mm": [
+     45.26,
+     286.4
+    ],
+    "machines_over_10_mm": 3,
+    "worst": {
+     "unit": 41001,
+     "ratio": "15:1",
+     "motion": "lower",
+     "share": 0.5,
+     "own_ms": null,
+     "ended_ms": null,
+     "code": 0,
+     "monitor": null
+    }
+   },
+   "output at a fifth of what was asked": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 3,
+    "never_ended": 2,
+    "notice_ms": [
+     1.09,
+     1.21
+    ],
+    "past_mm": [
+     0.0,
+     2.0
+    ],
+    "extra_mm": [
+     1.96,
+     287.3
+    ],
+    "machines_over_10_mm": 2,
+    "worst": {
+     "unit": 41001,
+     "ratio": "15:1",
+     "motion": "lower",
+     "share": 0.2,
+     "own_ms": null,
+     "ended_ms": null,
+     "code": 0,
+     "monitor": null
+    }
+   },
+   "output at 1.5 times what was asked": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 0,
+    "never_ended": 5,
+    "notice_ms": [
+     null,
+     null
+    ],
+    "past_mm": [
+     0.0,
+     0.0
+    ],
+    "extra_mm": [
+     67.4,
+     286.0
+    ],
+    "machines_over_10_mm": 4,
+    "worst": {
+     "unit": 41001,
+     "ratio": "15:1",
+     "motion": "lower",
+     "share": 1.5,
+     "own_ms": null,
+     "ended_ms": null,
+     "code": 0,
+     "monitor": null
+    }
+   },
+   "30 %, turned 60 degrees": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 4,
+    "never_ended": 0,
+    "notice_ms": [
+     0.91,
+     17.2
+    ],
+    "past_mm": [
+     0.0,
+     2.5
+    ],
+    "extra_mm": [
+     2.5,
+     24.5
+    ],
+    "machines_over_10_mm": 1,
+    "worst": {
+     "unit": 41003,
+     "ratio": "15:1",
+     "motion": "lift",
+     "share": 0.3,
+     "own_ms": 17.205,
+     "ended_ms": 17.738,
+     "code": 0,
+     "monitor": null
+    }
+   },
+   "30 %, turned 60 degrees back": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 5,
+    "never_ended": 0,
+    "notice_ms": [
+     1.09,
+     1.33
+    ],
+    "past_mm": [
+     0.0,
+     2.2
+    ],
+    "extra_mm": [
+     -0.21,
+     2.2
+    ],
+    "machines_over_10_mm": 0,
+    "worst": {
+     "unit": 41002,
+     "ratio": "8:1",
+     "motion": "hold",
+     "share": 0.3,
+     "own_ms": 1.086,
+     "ended_ms": 1.686,
+     "code": 0,
+     "monitor": null
+    }
+   },
+   "30 %, along the magnet": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 5,
+    "never_ended": 0,
+    "notice_ms": [
+     0.94,
+     1.09
+    ],
+    "past_mm": [
+     0.0,
+     1.7
+    ],
+    "extra_mm": [
+     -1.61,
+     2.2
+    ],
+    "machines_over_10_mm": 0,
+    "worst": {
+     "unit": 41004,
+     "ratio": "8:1",
+     "motion": "lower",
+     "share": 0.3,
+     "own_ms": 0.74,
+     "ended_ms": 1.54,
+     "code": 0,
+     "monitor": null
+    }
+   },
+   "-100%, goes on after the drive has stopped itself": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 5,
+    "never_ended": 0,
+    "notice_ms": [
+     0.33,
+     0.34
+    ],
+    "past_mm": [
+     0.0,
+     11.3
+    ],
+    "extra_mm": [
+     5.22,
+     15.3
+    ],
+    "machines_over_10_mm": 2,
+    "worst": {
+     "unit": 41001,
+     "ratio": "15:1",
+     "motion": "lower",
+     "share": -1.0,
+     "own_ms": 0.335,
+     "ended_ms": 1.202,
+     "code": 0,
+     "monitor": null
+    }
+   },
+   "-100%, goes on after the drive has stopped itself, no fault wire": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 1,
+    "never_ended": 0,
+    "notice_ms": [
+     0.33,
+     0.33
+    ],
+    "past_mm": [
+     0.0,
+     47.7
+    ],
+    "extra_mm": [
+     47.7,
+     71.0
+    ],
+    "machines_over_10_mm": 3,
+    "worst": {
+     "unit": 41004,
+     "ratio": "8:1",
+     "motion": "lower",
+     "share": -1.0,
+     "own_ms": 0.34,
+     "ended_ms": 13.54,
+     "code": 0,
+     "monitor": null
+    }
+   },
+   "-30%, goes on after the drive has stopped itself": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 5,
+    "never_ended": 0,
+    "notice_ms": [
+     1.01,
+     1.2
+    ],
+    "past_mm": [
+     0.0,
+     11.3
+    ],
+    "extra_mm": [
+     10.62,
+     11.8
+    ],
+    "machines_over_10_mm": 3,
+    "worst": {
+     "unit": 41001,
+     "ratio": "15:1",
+     "motion": "lower",
+     "share": -0.3,
+     "own_ms": 1.202,
+     "ended_ms": 2.202,
+     "code": 0,
+     "monitor": null
+    }
+   },
+   "-30%, goes on after the drive has stopped itself, no fault wire": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 1,
+    "never_ended": 0,
+    "notice_ms": [
+     0.66,
+     0.66
+    ],
+    "past_mm": [
+     0.0,
+     37.0
+    ],
+    "extra_mm": [
+     36.96,
+     74.9
+    ],
+    "machines_over_10_mm": 3,
+    "worst": {
+     "unit": 41004,
+     "ratio": "8:1",
+     "motion": "lower",
+     "share": -0.3,
+     "own_ms": 1.006,
+     "ended_ms": 13.54,
+     "code": 0,
+     "monitor": null
+    }
+   },
+   "-12%, goes on after the drive has stopped itself": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 5,
+    "never_ended": 0,
+    "notice_ms": [
+     1.09,
+     67.07
+    ],
+    "past_mm": [
+     0.0,
+     7.6
+    ],
+    "extra_mm": [
+     5.98,
+     196.4
+    ],
+    "machines_over_10_mm": 1,
+    "worst": {
+     "unit": 41001,
+     "ratio": "15:1",
+     "motion": "lower",
+     "share": -0.12,
+     "own_ms": 67.068,
+     "ended_ms": 67.202,
+     "code": 0,
+     "monitor": null
+    }
+   },
+   "-12%, goes on after the drive has stopped itself, no fault wire": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 0,
+    "never_ended": 0,
+    "notice_ms": [
+     null,
+     null
+    ],
+    "past_mm": [
+     0.0,
+     30.1
+    ],
+    "extra_mm": [
+     30.08,
+     257.0
+    ],
+    "machines_over_10_mm": 3,
+    "worst": {
+     "unit": 41001,
+     "ratio": "15:1",
+     "motion": "lower",
+     "share": -0.12,
+     "own_ms": 67.068,
+     "ended_ms": 81.202,
+     "code": 0,
+     "monitor": null
+    }
+   },
+   "+30%, goes on after the drive has stopped itself": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 5,
+    "never_ended": 0,
+    "notice_ms": [
+     1.06,
+     1.21
+    ],
+    "past_mm": [
+     0.0,
+     0.0
+    ],
+    "extra_mm": [
+     -3.05,
+     2.8
+    ],
+    "machines_over_10_mm": 0,
+    "worst": {
+     "unit": 41003,
+     "ratio": "15:1",
+     "motion": "lift",
+     "share": 0.3,
+     "own_ms": 1.205,
+     "ended_ms": 1.738,
+     "code": 0,
+     "monitor": null
+    }
+   },
+   "+30%, goes on after the drive has stopped itself, no fault wire": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 0,
+    "never_ended": 0,
+    "notice_ms": [
+     null,
+     null
+    ],
+    "past_mm": [
+     0.0,
+     23.8
+    ],
+    "extra_mm": [
+     19.67,
+     43.0
+    ],
+    "machines_over_10_mm": 4,
+    "worst": {
+     "unit": 41004,
+     "ratio": "8:1",
+     "motion": "lower",
+     "share": 0.3,
+     "own_ms": 0.606,
+     "ended_ms": 13.54,
+     "code": 0,
+     "monitor": null
+    }
+   },
+   "-30 %, no fault wire": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 2,
+    "never_ended": 0,
+    "notice_ms": [
+     0.57,
+     0.66
+    ],
+    "past_mm": [
+     0.0,
+     37.0
+    ],
+    "extra_mm": [
+     36.96,
+     74.9
+    ],
+    "machines_over_10_mm": 3,
+    "worst": {
+     "unit": 41004,
+     "ratio": "8:1",
+     "motion": "lower",
+     "share": -0.3,
+     "own_ms": 1.006,
+     "ended_ms": 13.54,
+     "code": 0,
+     "monitor": null
+    }
+   },
+   "-30 %, program believes it": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 5,
+    "never_ended": 0,
+    "notice_ms": [
+     0.74,
+     0.94
+    ],
+    "past_mm": [
+     0.0,
+     10.8
+    ],
+    "extra_mm": [
+     8.62,
+     11.0
+    ],
+    "machines_over_10_mm": 2,
+    "worst": {
+     "unit": 41004,
+     "ratio": "8:1",
+     "motion": "lower",
+     "share": -0.3,
+     "own_ms": 0.74,
+     "ended_ms": 1.54,
+     "code": 0,
+     "monitor": null
+    }
+   },
+   "-12 %, program believes it": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 5,
+    "never_ended": 0,
+    "notice_ms": [
+     1.01,
+     65.2
+    ],
+    "past_mm": [
+     0.0,
+     7.0
+    ],
+    "extra_mm": [
+     6.37,
+     196.1
+    ],
+    "machines_over_10_mm": 1,
+    "worst": {
+     "unit": 41001,
+     "ratio": "15:1",
+     "motion": "lower",
+     "share": -0.12,
+     "own_ms": 65.202,
+     "ended_ms": 66.202,
+     "code": 0,
+     "monitor": null
+    }
+   },
+   "+12 %, program believes it": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 5,
+    "never_ended": 0,
+    "notice_ms": [
+     1.01,
+     1.09
+    ],
+    "past_mm": [
+     0.0,
+     1.8
+    ],
+    "extra_mm": [
+     -0.39,
+     1.8
+    ],
+    "machines_over_10_mm": 0,
+    "worst": {
+     "unit": 41002,
+     "ratio": "8:1",
+     "motion": "hold",
+     "share": 0.12,
+     "own_ms": 1.086,
+     "ended_ms": 1.686,
+     "code": 0,
+     "monitor": null
+    }
+   },
+   "+30 %, program believes it": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 5,
+    "never_ended": 0,
+    "notice_ms": [
+     0.82,
+     1.06
+    ],
+    "past_mm": [
+     0.0,
+     1.4
+    ],
+    "extra_mm": [
+     1.41,
+     2.6
+    ],
+    "machines_over_10_mm": 0,
+    "worst": {
+     "unit": 41003,
+     "ratio": "15:1",
+     "motion": "lift",
+     "share": 0.3,
+     "own_ms": 0.938,
+     "ended_ms": 1.738,
+     "code": 0,
+     "monitor": null
+    }
+   },
+   "one current sensor stuck in the middle": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 4,
+    "never_ended": 1,
+    "notice_ms": [
+     22.04,
+     120.14
+    ],
+    "past_mm": [
+     0.0,
+     29.4
+    ],
+    "extra_mm": [
+     5.49,
+     315.8
+    ],
+    "machines_over_10_mm": 2,
+    "worst": {
+     "unit": 41001,
+     "ratio": "15:1",
+     "motion": "lower",
+     "share": null,
+     "own_ms": 120.135,
+     "ended_ms": 121.202,
+     "code": 0,
+     "monitor": null
+    }
+   },
+   "angle sensor freezes": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 4,
+    "never_ended": 1,
+    "notice_ms": [
+     1.67,
+     3.07
+    ],
+    "past_mm": [
+     0.0,
+     0.0
+    ],
+    "extra_mm": [
+     2.42,
+     8.1
+    ],
+    "machines_over_10_mm": 0,
+    "worst": {
+     "unit": 41001,
+     "ratio": "15:1",
+     "motion": "lower",
+     "share": null,
+     "own_ms": 2.002,
+     "ended_ms": 2.202,
+     "code": 0,
+     "monitor": null
+    }
+   },
+   "angle sensor jumps 30 degrees": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 3,
+    "never_ended": 2,
+    "notice_ms": [
+     1.09,
+     1.33
+    ],
+    "past_mm": [
+     0.0,
+     5.3
+    ],
+    "extra_mm": [
+     6.09,
+     291.8
+    ],
+    "machines_over_10_mm": 2,
+    "worst": {
+     "unit": 41001,
+     "ratio": "15:1",
+     "motion": "lower",
+     "share": null,
+     "own_ms": null,
+     "ended_ms": null,
+     "code": 0,
+     "monitor": null
+    }
+   },
+   "angle sensor jumps 90 degrees": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 4,
+    "never_ended": 0,
+    "notice_ms": [
+     1.15,
+     1.47
+    ],
+    "past_mm": [
+     0.0,
+     2.6
+    ],
+    "extra_mm": [
+     2.3,
+     3.7
+    ],
+    "machines_over_10_mm": 0,
+    "worst": {
+     "unit": 41001,
+     "ratio": "15:1",
+     "motion": "lower",
+     "share": null,
+     "own_ms": 1.468,
+     "ended_ms": 2.202,
+     "code": 0,
+     "monitor": null
+    }
+   },
+   "angle sensor jumps -90 degrees": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 4,
+    "never_ended": 0,
+    "notice_ms": [
+     1.34,
+     1.47
+    ],
+    "past_mm": [
+     0.0,
+     2.2
+    ],
+    "extra_mm": [
+     1.38,
+     3.4
+    ],
+    "machines_over_10_mm": 0,
+    "worst": {
+     "unit": 41001,
+     "ratio": "15:1",
+     "motion": "lower",
+     "share": null,
+     "own_ms": 1.468,
+     "ended_ms": 2.202,
+     "code": 0,
+     "monitor": null
+    }
+   },
+   "angle sensor jumps 150 degrees": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 4,
+    "never_ended": 0,
+    "notice_ms": [
+     1.15,
+     1.47
+    ],
+    "past_mm": [
+     0.0,
+     2.7
+    ],
+    "extra_mm": [
+     2.17,
+     3.5
+    ],
+    "machines_over_10_mm": 0,
+    "worst": {
+     "unit": 41001,
+     "ratio": "15:1",
+     "motion": "lower",
+     "share": null,
+     "own_ms": 1.468,
+     "ended_ms": 2.202,
+     "code": 0,
+     "monitor": null
+    }
+   }
+  },
+  "Revision E early, monitor": {
+   "output at half of what was asked": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 5,
+    "never_ended": 0,
+    "notice_ms": [
+     156.12,
+     218.28
+    ],
+    "past_mm": [
+     1.68,
+     27.8
+    ],
+    "extra_mm": [
+     95.6,
+     303.9
+    ],
+    "machines_over_10_mm": 4,
+    "worst": {
+     "unit": 41001,
+     "ratio": "15:1",
+     "motion": "lower",
+     "share": 0.5,
+     "own_ms": 218.281,
+     "ended_ms": 219.202,
+     "code": 1,
+     "monitor": [
+      "RATES"
+     ]
+    }
+   },
+   "output at a fifth of what was asked": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 5,
+    "never_ended": 0,
+    "notice_ms": [
+     156.27,
+     217.13
+    ],
+    "past_mm": [
+     0.65,
+     27.8
+    ],
+    "extra_mm": [
+     95.52,
+     304.8
+    ],
+    "machines_over_10_mm": 4,
+    "worst": {
+     "unit": 41001,
+     "ratio": "15:1",
+     "motion": "lower",
+     "share": 0.2,
+     "own_ms": 217.131,
+     "ended_ms": 218.202,
+     "code": 1,
+     "monitor": [
+      "RATES"
+     ]
+    }
+   },
+   "output at 1.5 times what was asked": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 0,
+    "never_ended": 5,
+    "notice_ms": [
+     null,
+     null
+    ],
+    "past_mm": [
+     0.0,
+     0.0
+    ],
+    "extra_mm": [
+     67.44,
+     284.5
+    ],
+    "machines_over_10_mm": 4,
+    "worst": {
+     "unit": 41001,
+     "ratio": "15:1",
+     "motion": "lower",
+     "share": 1.5,
+     "own_ms": null,
+     "ended_ms": null,
+     "code": 0,
+     "monitor": null
+    }
+   },
+   "30 %, turned 60 degrees": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 5,
+    "never_ended": 0,
+    "notice_ms": [
+     0.38,
+     0.75
+    ],
+    "past_mm": [
+     0.0,
+     0.1
+    ],
+    "extra_mm": [
+     0.35,
+     1.1
+    ],
+    "machines_over_10_mm": 0,
+    "worst": {
+     "unit": 41001,
+     "ratio": "15:1",
+     "motion": "lower",
+     "share": 0.3,
+     "own_ms": 0.364,
+     "ended_ms": 1.202,
+     "code": 1,
+     "monitor": [
+      "PRIMARY"
+     ]
+    }
+   },
+   "30 %, turned 60 degrees back": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 5,
+    "never_ended": 0,
+    "notice_ms": [
+     0.41,
+     0.77
+    ],
+    "past_mm": [
+     0.0,
+     0.1
+    ],
+    "extra_mm": [
+     -0.1,
+     0.3
+    ],
+    "machines_over_10_mm": 0,
+    "worst": {
+     "unit": 41001,
+     "ratio": "15:1",
+     "motion": "lower",
+     "share": 0.3,
+     "own_ms": 0.414,
+     "ended_ms": 1.202,
+     "code": 1,
+     "monitor": [
+      "PRIMARY",
+      "BACKUP"
+     ]
+    }
+   },
+   "30 %, along the magnet": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 5,
+    "never_ended": 0,
+    "notice_ms": [
+     0.41,
+     0.49
+    ],
+    "past_mm": [
+     0.0,
+     0.7
+    ],
+    "extra_mm": [
+     -0.57,
+     1.4
+    ],
+    "machines_over_10_mm": 0,
+    "worst": {
+     "unit": 41001,
+     "ratio": "15:1",
+     "motion": "lower",
+     "share": 0.3,
+     "own_ms": 0.447,
+     "ended_ms": 1.202,
+     "code": 1,
+     "monitor": [
+      "PRIMARY",
+      "RETURN"
+     ]
+    }
+   },
+   "-100%, goes on after the drive has stopped itself": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 5,
+    "never_ended": 0,
+    "notice_ms": [
+     0.14,
+     0.17
+    ],
+    "past_mm": [
+     0.0,
+     1.1
+    ],
+    "extra_mm": [
+     1.14,
+     4.0
+    ],
+    "machines_over_10_mm": 0,
+    "worst": {
+     "unit": 41001,
+     "ratio": "15:1",
+     "motion": "lower",
+     "share": -1.0,
+     "own_ms": 0.164,
+     "ended_ms": 1.202,
+     "code": 1,
+     "monitor": [
+      "PRIMARY",
+      "RETURN"
+     ]
+    }
+   },
+   "-100%, goes on after the drive has stopped itself, no fault wire": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 5,
+    "never_ended": 0,
+    "notice_ms": [
+     0.14,
+     0.17
+    ],
+    "past_mm": [
+     0.0,
+     7.7
+    ],
+    "extra_mm": [
+     7.75,
+     17.9
+    ],
+    "machines_over_10_mm": 1,
+    "worst": {
+     "unit": 41004,
+     "ratio": "8:1",
+     "motion": "lower",
+     "share": -1.0,
+     "own_ms": 0.168,
+     "ended_ms": 3.54,
+     "code": 1,
+     "monitor": [
+      "PRIMARY",
+      "RETURN",
+      "BACKUP"
+     ]
+    }
+   },
+   "-30%, goes on after the drive has stopped itself": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 4,
+    "never_ended": 0,
+    "notice_ms": [
+     0.31,
+     5.72
+    ],
+    "past_mm": [
+     0.0,
+     1.1
+    ],
+    "extra_mm": [
+     1.11,
+     115.7
+    ],
+    "machines_over_10_mm": 2,
+    "worst": {
+     "unit": 41001,
+     "ratio": "15:1",
+     "motion": "lower",
+     "share": -0.3,
+     "own_ms": null,
+     "ended_ms": 11.202,
+     "code": 1,
+     "monitor": null
+    }
+   },
+   "-30%, goes on after the drive has stopped itself, no fault wire": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 4,
+    "never_ended": 0,
+    "notice_ms": [
+     0.31,
+     5.72
+    ],
+    "past_mm": [
+     0.0,
+     7.7
+    ],
+    "extra_mm": [
+     7.72,
+     115.7
+    ],
+    "machines_over_10_mm": 2,
+    "worst": {
+     "unit": 41001,
+     "ratio": "15:1",
+     "motion": "lower",
+     "share": -0.3,
+     "own_ms": null,
+     "ended_ms": 11.202,
+     "code": 1,
+     "monitor": null
+    }
+   },
+   "-12%, goes on after the drive has stopped itself": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 3,
+    "never_ended": 0,
+    "notice_ms": [
+     0.47,
+     2.16
+    ],
+    "past_mm": [
+     1.03,
+     83.0
+    ],
+    "extra_mm": [
+     1.03,
+     368.2
+    ],
+    "machines_over_10_mm": 2,
+    "worst": {
+     "unit": 41001,
+     "ratio": "15:1",
+     "motion": "lower",
+     "share": -0.12,
+     "own_ms": null,
+     "ended_ms": 186.202,
+     "code": 1,
+     "monitor": null
+    }
+   },
+   "-12%, goes on after the drive has stopped itself, no fault wire": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 3,
+    "never_ended": 0,
+    "notice_ms": [
+     0.47,
+     2.16
+    ],
+    "past_mm": [
+     7.63,
+     83.0
+    ],
+    "extra_mm": [
+     7.63,
+     368.2
+    ],
+    "machines_over_10_mm": 2,
+    "worst": {
+     "unit": 41001,
+     "ratio": "15:1",
+     "motion": "lower",
+     "share": -0.12,
+     "own_ms": null,
+     "ended_ms": 186.202,
+     "code": 1,
+     "monitor": null
+    }
+   },
+   "+30%, goes on after the drive has stopped itself": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 3,
+    "never_ended": 0,
+    "notice_ms": [
+     0.28,
+     0.35
+    ],
+    "past_mm": [
+     0.0,
+     14.1
+    ],
+    "extra_mm": [
+     0.34,
+     94.0
+    ],
+    "machines_over_10_mm": 2,
+    "worst": {
+     "unit": 41000,
+     "ratio": "8:1",
+     "motion": "lift",
+     "share": 0.3,
+     "own_ms": null,
+     "ended_ms": 19.728,
+     "code": 1,
+     "monitor": null
+    }
+   },
+   "+30%, goes on after the drive has stopped itself, no fault wire": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 3,
+    "never_ended": 0,
+    "notice_ms": [
+     0.28,
+     0.35
+    ],
+    "past_mm": [
+     0.0,
+     14.1
+    ],
+    "extra_mm": [
+     13.52,
+     94.0
+    ],
+    "machines_over_10_mm": 3,
+    "worst": {
+     "unit": 41000,
+     "ratio": "8:1",
+     "motion": "lift",
+     "share": 0.3,
+     "own_ms": null,
+     "ended_ms": 19.728,
+     "code": 1,
+     "monitor": null
+    }
+   },
+   "-30 %, no fault wire": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 4,
+    "never_ended": 0,
+    "notice_ms": [
+     0.31,
+     5.72
+    ],
+    "past_mm": [
+     0.0,
+     7.7
+    ],
+    "extra_mm": [
+     7.72,
+     115.7
+    ],
+    "machines_over_10_mm": 2,
+    "worst": {
+     "unit": 41001,
+     "ratio": "15:1",
+     "motion": "lower",
+     "share": -0.3,
+     "own_ms": null,
+     "ended_ms": 11.202,
+     "code": 1,
+     "monitor": null
+    }
+   },
+   "-30 %, program believes it": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 4,
+    "never_ended": 0,
+    "notice_ms": [
+     0.5,
+     5.72
+    ],
+    "past_mm": [
+     0.0,
+     7.0
+    ],
+    "extra_mm": [
+     7.03,
+     115.7
+    ],
+    "machines_over_10_mm": 2,
+    "worst": {
+     "unit": 41001,
+     "ratio": "15:1",
+     "motion": "lower",
+     "share": -0.3,
+     "own_ms": null,
+     "ended_ms": 11.202,
+     "code": 1,
+     "monitor": null
+    }
+   },
+   "-12 %, program believes it": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 2,
+    "never_ended": 0,
+    "notice_ms": [
+     2.87,
+     5.27
+    ],
+    "past_mm": [
+     60.35,
+     83.0
+    ],
+    "extra_mm": [
+     61.05,
+     368.2
+    ],
+    "machines_over_10_mm": 3,
+    "worst": {
+     "unit": 41001,
+     "ratio": "15:1",
+     "motion": "lower",
+     "share": -0.12,
+     "own_ms": null,
+     "ended_ms": 186.202,
+     "code": 1,
+     "monitor": null
+    }
+   },
+   "+12 %, program believes it": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 1,
+    "never_ended": 0,
+    "notice_ms": [
+     4.49,
+     4.49
+    ],
+    "past_mm": [
+     0.0,
+     17.0
+    ],
+    "extra_mm": [
+     -3.92,
+     64.0
+    ],
+    "machines_over_10_mm": 2,
+    "worst": {
+     "unit": 41003,
+     "ratio": "15:1",
+     "motion": "lift",
+     "share": 0.12,
+     "own_ms": null,
+     "ended_ms": 99.738,
+     "code": 1,
+     "monitor": null
+    }
+   },
+   "+30 %, program believes it": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 3,
+    "never_ended": 0,
+    "notice_ms": [
+     0.35,
+     0.46
+    ],
+    "past_mm": [
+     0.0,
+     14.1
+    ],
+    "extra_mm": [
+     1.31,
+     94.0
+    ],
+    "machines_over_10_mm": 2,
+    "worst": {
+     "unit": 41000,
+     "ratio": "8:1",
+     "motion": "lift",
+     "share": 0.3,
+     "own_ms": null,
+     "ended_ms": 19.728,
+     "code": 1,
+     "monitor": null
+    }
+   },
+   "one current sensor stuck in the middle": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 5,
+    "never_ended": 0,
+    "notice_ms": [
+     0.01,
+     0.02
+    ],
+    "past_mm": [
+     0.0,
+     1.1
+    ],
+    "extra_mm": [
+     -0.05,
+     1.1
+    ],
+    "machines_over_10_mm": 0,
+    "worst": {
+     "unit": 41002,
+     "ratio": "8:1",
+     "motion": "hold",
+     "share": null,
+     "own_ms": 0.014,
+     "ended_ms": 0.686,
+     "code": 1,
+     "monitor": [
+      "RETURN",
+      "CURRENT",
+      "JUMP"
+     ]
+    }
+   },
+   "angle sensor freezes": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 4,
+    "never_ended": 1,
+    "notice_ms": [
+     0.39,
+     0.48
+    ],
+    "past_mm": [
+     0.0,
+     0.0
+    ],
+    "extra_mm": [
+     -0.27,
+     5.2
+    ],
+    "machines_over_10_mm": 0,
+    "worst": {
+     "unit": 41004,
+     "ratio": "8:1",
+     "motion": "lower",
+     "share": null,
+     "own_ms": 0.485,
+     "ended_ms": 1.54,
+     "code": 1,
+     "monitor": [
+      "ANG48"
+     ]
+    }
+   },
+   "angle sensor jumps 30 degrees": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 5,
+    "never_ended": 0,
+    "notice_ms": [
+     0.03,
+     0.05
+    ],
+    "past_mm": [
+     0.0,
+     1.1
+    ],
+    "extra_mm": [
+     -0.04,
+     1.1
+    ],
+    "machines_over_10_mm": 0,
+    "worst": {
+     "unit": 41002,
+     "ratio": "8:1",
+     "motion": "hold",
+     "share": null,
+     "own_ms": 0.031,
+     "ended_ms": 0.686,
+     "code": 1,
+     "monitor": [
+      "ANG12",
+      "ANG48"
+     ]
+    }
+   },
+   "angle sensor jumps 90 degrees": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 0,
+    "never_ended": 0,
+    "notice_ms": [
+     null,
+     null
+    ],
+    "past_mm": [
+     0.0,
+     7.7
+    ],
+    "extra_mm": [
+     7.68,
+     16.2
+    ],
+    "machines_over_10_mm": 1,
+    "worst": {
+     "unit": 41004,
+     "ratio": "8:1",
+     "motion": "lower",
+     "share": null,
+     "own_ms": null,
+     "ended_ms": 3.54,
+     "code": 1,
+     "monitor": null
+    }
+   },
+   "angle sensor jumps -90 degrees": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 0,
+    "never_ended": 0,
+    "notice_ms": [
+     null,
+     null
+    ],
+    "past_mm": [
+     0.0,
+     7.7
+    ],
+    "extra_mm": [
+     7.68,
+     16.2
+    ],
+    "machines_over_10_mm": 1,
+    "worst": {
+     "unit": 41004,
+     "ratio": "8:1",
+     "motion": "lower",
+     "share": null,
+     "own_ms": null,
+     "ended_ms": 3.54,
+     "code": 1,
+     "monitor": null
+    }
+   },
+   "angle sensor jumps 150 degrees": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 0,
+    "never_ended": 0,
+    "notice_ms": [
+     null,
+     null
+    ],
+    "past_mm": [
+     0.0,
+     7.7
+    ],
+    "extra_mm": [
+     7.68,
+     16.2
+    ],
+    "machines_over_10_mm": 1,
+    "worst": {
+     "unit": 41004,
+     "ratio": "8:1",
+     "motion": "lower",
+     "share": null,
+     "own_ms": null,
+     "ended_ms": 3.54,
+     "code": 1,
+     "monitor": null
+    }
+   }
+  },
+  "Revision E newest, monitor": {
+   "output at half of what was asked": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 5,
+    "never_ended": 0,
+    "notice_ms": [
+     0.43,
+     136.63
+    ],
+    "past_mm": [
+     0.0,
+     43.0
+    ],
+    "extra_mm": [
+     1.43,
+     110.8
+    ],
+    "machines_over_10_mm": 1,
+    "worst": {
+     "unit": 41004,
+     "ratio": "8:1",
+     "motion": "lower",
+     "share": 0.5,
+     "own_ms": 136.635,
+     "ended_ms": 137.54,
+     "code": 1,
+     "monitor": [
+      "ANG48"
+     ]
+    }
+   },
+   "output at a fifth of what was asked": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 5,
+    "never_ended": 0,
+    "notice_ms": [
+     0.23,
+     0.52
+    ],
+    "past_mm": [
+     0.0,
+     0.7
+    ],
+    "extra_mm": [
+     0.71,
+     5.1
+    ],
+    "machines_over_10_mm": 0,
+    "worst": {
+     "unit": 41004,
+     "ratio": "8:1",
+     "motion": "lower",
+     "share": 0.2,
+     "own_ms": 0.518,
+     "ended_ms": 1.54,
+     "code": 1,
+     "monitor": [
+      "ANG48"
+     ]
+    }
+   },
+   "output at 1.5 times what was asked": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 0,
+    "never_ended": 5,
+    "notice_ms": [
+     null,
+     null
+    ],
+    "past_mm": [
+     0.0,
+     0.0
+    ],
+    "extra_mm": [
+     67.24,
+     284.5
+    ],
+    "machines_over_10_mm": 4,
+    "worst": {
+     "unit": 41001,
+     "ratio": "15:1",
+     "motion": "lower",
+     "share": 1.5,
+     "own_ms": null,
+     "ended_ms": null,
+     "code": 0,
+     "monitor": null
+    }
+   },
+   "30 %, turned 60 degrees": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 5,
+    "never_ended": 0,
+    "notice_ms": [
+     0.22,
+     0.67
+    ],
+    "past_mm": [
+     0.0,
+     0.8
+    ],
+    "extra_mm": [
+     0.29,
+     2.2
+    ],
+    "machines_over_10_mm": 0,
+    "worst": {
+     "unit": 41001,
+     "ratio": "15:1",
+     "motion": "lower",
+     "share": 0.3,
+     "own_ms": 0.181,
+     "ended_ms": 1.202,
+     "code": 1,
+     "monitor": [
+      "ANG12",
+      "ANG48"
+     ]
+    }
+   },
+   "30 %, turned 60 degrees back": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 5,
+    "never_ended": 0,
+    "notice_ms": [
+     0.16,
+     0.17
+    ],
+    "past_mm": [
+     0.0,
+     0.8
+    ],
+    "extra_mm": [
+     0.12,
+     2.5
+    ],
+    "machines_over_10_mm": 0,
+    "worst": {
+     "unit": 41001,
+     "ratio": "15:1",
+     "motion": "lower",
+     "share": 0.3,
+     "own_ms": 0.131,
+     "ended_ms": 1.202,
+     "code": 1,
+     "monitor": [
+      "ANG12",
+      "ANG48"
+     ]
+    }
+   },
+   "30 %, along the magnet": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 5,
+    "never_ended": 0,
+    "notice_ms": [
+     0.15,
+     0.21
+    ],
+    "past_mm": [
+     0.0,
+     0.9
+    ],
+    "extra_mm": [
+     0.44,
+     2.6
+    ],
+    "machines_over_10_mm": 0,
+    "worst": {
+     "unit": 41001,
+     "ratio": "15:1",
+     "motion": "lower",
+     "share": 0.3,
+     "own_ms": 0.147,
+     "ended_ms": 1.202,
+     "code": 1,
+     "monitor": [
+      "ANG12",
+      "ANG48"
+     ]
+    }
+   },
+   "-100%, goes on after the drive has stopped itself": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 5,
+    "never_ended": 0,
+    "notice_ms": [
+     0.12,
+     0.13
+    ],
+    "past_mm": [
+     0.0,
+     1.2
+    ],
+    "extra_mm": [
+     1.16,
+     19.6
+    ],
+    "machines_over_10_mm": 1,
+    "worst": {
+     "unit": 41001,
+     "ratio": "15:1",
+     "motion": "lower",
+     "share": -1.0,
+     "own_ms": 0.131,
+     "ended_ms": 1.202,
+     "code": 1,
+     "monitor": null
+    }
+   },
+   "-100%, goes on after the drive has stopped itself, no fault wire": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 4,
+    "never_ended": 0,
+    "notice_ms": [
+     0.12,
+     0.13
+    ],
+    "past_mm": [
+     0.0,
+     7.8
+    ],
+    "extra_mm": [
+     7.77,
+     51.9
+    ],
+    "machines_over_10_mm": 2,
+    "worst": {
+     "unit": 41001,
+     "ratio": "15:1",
+     "motion": "lower",
+     "share": -1.0,
+     "own_ms": 0.131,
+     "ended_ms": 3.202,
+     "code": 4,
+     "monitor": null
+    }
+   },
+   "-30%, goes on after the drive has stopped itself": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 5,
+    "never_ended": 0,
+    "notice_ms": [
+     0.17,
+     0.18
+    ],
+    "past_mm": [
+     0.0,
+     1.1
+    ],
+    "extra_mm": [
+     1.08,
+     3.2
+    ],
+    "machines_over_10_mm": 0,
+    "worst": {
+     "unit": 41001,
+     "ratio": "15:1",
+     "motion": "lower",
+     "share": -0.3,
+     "own_ms": 0.181,
+     "ended_ms": 1.202,
+     "code": 1,
+     "monitor": [
+      "ANG12",
+      "ANG48"
+     ]
+    }
+   },
+   "-30%, goes on after the drive has stopped itself, no fault wire": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 5,
+    "never_ended": 0,
+    "notice_ms": [
+     0.17,
+     0.18
+    ],
+    "past_mm": [
+     0.0,
+     7.7
+    ],
+    "extra_mm": [
+     7.68,
+     16.5
+    ],
+    "machines_over_10_mm": 1,
+    "worst": {
+     "unit": 41004,
+     "ratio": "8:1",
+     "motion": "lower",
+     "share": -0.3,
+     "own_ms": 0.168,
+     "ended_ms": 3.54,
+     "code": 1,
+     "monitor": [
+      "ANG12",
+      "ANG48"
+     ]
+    }
+   },
+   "-12%, goes on after the drive has stopped itself": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 5,
+    "never_ended": 0,
+    "notice_ms": [
+     0.17,
+     0.55
+    ],
+    "past_mm": [
+     0.0,
+     1.0
+    ],
+    "extra_mm": [
+     0.75,
+     2.8
+    ],
+    "machines_over_10_mm": 0,
+    "worst": {
+     "unit": 41001,
+     "ratio": "15:1",
+     "motion": "lower",
+     "share": -0.12,
+     "own_ms": 0.547,
+     "ended_ms": 1.202,
+     "code": 1,
+     "monitor": [
+      "ANG48"
+     ]
+    }
+   },
+   "-12%, goes on after the drive has stopped itself, no fault wire": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 5,
+    "never_ended": 0,
+    "notice_ms": [
+     0.17,
+     0.55
+    ],
+    "past_mm": [
+     0.0,
+     7.6
+    ],
+    "extra_mm": [
+     7.62,
+     16.1
+    ],
+    "machines_over_10_mm": 1,
+    "worst": {
+     "unit": 41004,
+     "ratio": "8:1",
+     "motion": "lower",
+     "share": -0.12,
+     "own_ms": 0.218,
+     "ended_ms": 3.54,
+     "code": 1,
+     "monitor": [
+      "ANG12",
+      "ANG48"
+     ]
+    }
+   },
+   "+30%, goes on after the drive has stopped itself": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 5,
+    "never_ended": 0,
+    "notice_ms": [
+     0.18,
+     0.22
+    ],
+    "past_mm": [
+     0.0,
+     0.8
+    ],
+    "extra_mm": [
+     -0.11,
+     2.1
+    ],
+    "machines_over_10_mm": 0,
+    "worst": {
+     "unit": 41001,
+     "ratio": "15:1",
+     "motion": "lower",
+     "share": 0.3,
+     "own_ms": 0.147,
+     "ended_ms": 1.202,
+     "code": 1,
+     "monitor": [
+      "ANG48"
+     ]
+    }
+   },
+   "+30%, goes on after the drive has stopped itself, no fault wire": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 5,
+    "never_ended": 0,
+    "notice_ms": [
+     0.18,
+     0.22
+    ],
+    "past_mm": [
+     0.0,
+     7.4
+    ],
+    "extra_mm": [
+     7.39,
+     14.8
+    ],
+    "machines_over_10_mm": 1,
+    "worst": {
+     "unit": 41004,
+     "ratio": "8:1",
+     "motion": "lower",
+     "share": 0.3,
+     "own_ms": 0.185,
+     "ended_ms": 3.54,
+     "code": 1,
+     "monitor": [
+      "ANG48"
+     ]
+    }
+   },
+   "-30 %, no fault wire": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 5,
+    "never_ended": 0,
+    "notice_ms": [
+     0.17,
+     0.18
+    ],
+    "past_mm": [
+     0.0,
+     7.7
+    ],
+    "extra_mm": [
+     7.68,
+     16.5
+    ],
+    "machines_over_10_mm": 1,
+    "worst": {
+     "unit": 41004,
+     "ratio": "8:1",
+     "motion": "lower",
+     "share": -0.3,
+     "own_ms": 0.168,
+     "ended_ms": 3.54,
+     "code": 1,
+     "monitor": [
+      "ANG12",
+      "ANG48"
+     ]
+    }
+   },
+   "-30 %, program believes it": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 4,
+    "never_ended": 0,
+    "notice_ms": [
+     0.49,
+     5.68
+    ],
+    "past_mm": [
+     0.0,
+     7.1
+    ],
+    "extra_mm": [
+     7.08,
+     116.4
+    ],
+    "machines_over_10_mm": 2,
+    "worst": {
+     "unit": 41001,
+     "ratio": "15:1",
+     "motion": "lower",
+     "share": -0.3,
+     "own_ms": null,
+     "ended_ms": 11.202,
+     "code": 1,
+     "monitor": null
+    }
+   },
+   "-12 %, program believes it": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 2,
+    "never_ended": 0,
+    "notice_ms": [
+     2.88,
+     5.29
+    ],
+    "past_mm": [
+     60.61,
+     81.6
+    ],
+    "extra_mm": [
+     61.07,
+     366.8
+    ],
+    "machines_over_10_mm": 3,
+    "worst": {
+     "unit": 41001,
+     "ratio": "15:1",
+     "motion": "lower",
+     "share": -0.12,
+     "own_ms": null,
+     "ended_ms": 185.202,
+     "code": 1,
+     "monitor": null
+    }
+   },
+   "+12 %, program believes it": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 2,
+    "never_ended": 0,
+    "notice_ms": [
+     5.77,
+     7.1
+    ],
+    "past_mm": [
+     0.0,
+     17.2
+    ],
+    "extra_mm": [
+     -2.21,
+     64.3
+    ],
+    "machines_over_10_mm": 2,
+    "worst": {
+     "unit": 41003,
+     "ratio": "15:1",
+     "motion": "lift",
+     "share": 0.12,
+     "own_ms": null,
+     "ended_ms": 99.738,
+     "code": 1,
+     "monitor": null
+    }
+   },
+   "+30 %, program believes it": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 3,
+    "never_ended": 0,
+    "notice_ms": [
+     0.33,
+     0.46
+    ],
+    "past_mm": [
+     0.0,
+     11.2
+    ],
+    "extra_mm": [
+     1.3,
+     94.3
+    ],
+    "machines_over_10_mm": 2,
+    "worst": {
+     "unit": 41000,
+     "ratio": "8:1",
+     "motion": "lift",
+     "share": 0.3,
+     "own_ms": null,
+     "ended_ms": 19.728,
+     "code": 1,
+     "monitor": null
+    }
+   },
+   "one current sensor stuck in the middle": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 5,
+    "never_ended": 0,
+    "notice_ms": [
+     0.01,
+     0.02
+    ],
+    "past_mm": [
+     0.0,
+     1.1
+    ],
+    "extra_mm": [
+     -0.05,
+     1.1
+    ],
+    "machines_over_10_mm": 0,
+    "worst": {
+     "unit": 41002,
+     "ratio": "8:1",
+     "motion": "hold",
+     "share": null,
+     "own_ms": 0.014,
+     "ended_ms": 0.686,
+     "code": 1,
+     "monitor": [
+      "RETURN",
+      "CURRENT",
+      "JUMP"
+     ]
+    }
+   },
+   "angle sensor freezes": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 4,
+    "never_ended": 1,
+    "notice_ms": [
+     0.57,
+     0.58
+    ],
+    "past_mm": [
+     0.0,
+     0.0
+    ],
+    "extra_mm": [
+     0.05,
+     5.5
+    ],
+    "machines_over_10_mm": 0,
+    "worst": {
+     "unit": 41004,
+     "ratio": "8:1",
+     "motion": "lower",
+     "share": null,
+     "own_ms": 0.568,
+     "ended_ms": 1.54,
+     "code": 1,
+     "monitor": [
+      "ANG48",
+      "RATES"
+     ]
+    }
+   },
+   "angle sensor jumps 30 degrees": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 5,
+    "never_ended": 0,
+    "notice_ms": [
+     0.16,
+     0.17
+    ],
+    "past_mm": [
+     0.0,
+     1.0
+    ],
+    "extra_mm": [
+     0.95,
+     2.8
+    ],
+    "machines_over_10_mm": 0,
+    "worst": {
+     "unit": 41001,
+     "ratio": "15:1",
+     "motion": "lower",
+     "share": null,
+     "own_ms": 0.131,
+     "ended_ms": 1.202,
+     "code": 1,
+     "monitor": [
+      "ANG12",
+      "ANG48"
+     ]
+    }
+   },
+   "angle sensor jumps 90 degrees": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 0,
+    "never_ended": 0,
+    "notice_ms": [
+     null,
+     null
+    ],
+    "past_mm": [
+     0.0,
+     7.7
+    ],
+    "extra_mm": [
+     7.67,
+     16.3
+    ],
+    "machines_over_10_mm": 1,
+    "worst": {
+     "unit": 41004,
+     "ratio": "8:1",
+     "motion": "lower",
+     "share": null,
+     "own_ms": null,
+     "ended_ms": 3.54,
+     "code": 64,
+     "monitor": null
+    }
+   },
+   "angle sensor jumps -90 degrees": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 0,
+    "never_ended": 0,
+    "notice_ms": [
+     null,
+     null
+    ],
+    "past_mm": [
+     0.0,
+     7.5
+    ],
+    "extra_mm": [
+     7.53,
+     16.0
+    ],
+    "machines_over_10_mm": 1,
+    "worst": {
+     "unit": 41004,
+     "ratio": "8:1",
+     "motion": "lower",
+     "share": null,
+     "own_ms": null,
+     "ended_ms": 3.54,
+     "code": 64,
+     "monitor": null
+    }
+   },
+   "angle sensor jumps 150 degrees": {
+    "machines": 5,
+    "runs": 5,
+    "errors": 0,
+    "noticed": 0,
+    "never_ended": 0,
+    "notice_ms": [
+     null,
+     null
+    ],
+    "past_mm": [
+     0.0,
+     7.7
+    ],
+    "extra_mm": [
+     7.71,
+     16.4
+    ],
+    "machines_over_10_mm": 1,
+    "worst": {
+     "unit": 41004,
+     "ratio": "8:1",
+     "motion": "lower",
+     "share": null,
+     "own_ms": null,
+     "ended_ms": 3.54,
+     "code": 64,
+     "monitor": null
+    }
+   }
+  }
+ },
+ "hot": {},
+ "wide": {},
+ "warm": {
+  "moteus, check and both rules": {
+   "cold": {
+    "lowest noise": {
+     "machines": 1,
+     "stopped": 0,
+     "upper_95": 0.95,
+     "hours": 0.0002,
+     "by": {}
+    },
+    "mixed noise": {
+     "machines": 1,
+     "stopped": 0,
+     "upper_95": 0.95,
+     "hours": 0.0002,
+     "by": {}
+    }
+   },
+   "winding 51 degrees warmer": {
+    "lowest noise": {
+     "machines": 1,
+     "stopped": 0,
+     "upper_95": 0.95,
+     "hours": 0.0002,
+     "by": {}
+    },
+    "mixed noise": {
+     "machines": 1,
+     "stopped": 0,
+     "upper_95": 0.95,
+     "hours": 0.0002,
+     "by": {}
+    }
+   },
+   "winding 102 degrees warmer": {
+    "lowest noise": {
+     "machines": 1,
+     "stopped": 1,
+     "upper_95": 1.0,
+     "hours": 0.0002,
+     "by": {
+      "fault 75": 1
+     }
+    },
+    "mixed noise": {
+     "machines": 1,
+     "stopped": 1,
+     "upper_95": 1.0,
+     "hours": 0.0002,
+     "by": {
+      "fault 75": 1
+     }
+    }
+   },
+   "30 % less inductance": {
+    "lowest noise": {
+     "machines": 1,
+     "stopped": 0,
+     "upper_95": 0.95,
+     "hours": 0.0002,
+     "by": {}
+    },
+    "mixed noise": {
+     "machines": 1,
+     "stopped": 0,
+     "upper_95": 0.95,
+     "hours": 0.0002,
+     "by": {}
+    }
+   },
+   "102 degrees warmer and 30 % less inductance": {
+    "lowest noise": {
+     "machines": 1,
+     "stopped": 1,
+     "upper_95": 1.0,
+     "hours": 0.0002,
+     "by": {
+      "fault 75": 1
+     }
+    },
+    "mixed noise": {
+     "machines": 1,
+     "stopped": 1,
+     "upper_95": 1.0,
+     "hours": 0.0002,
+     "by": {
+      "fault 75": 1
+     }
+    }
+   },
+   "cold, setting raised by 20 %": {
+    "lowest noise": {
+     "machines": 1,
+     "stopped": 0,
+     "upper_95": 0.95,
+     "hours": 0.0002,
+     "by": {}
+    },
+    "mixed noise": {
+     "machines": 1,
+     "stopped": 0,
+     "upper_95": 0.95,
+     "hours": 0.0002,
+     "by": {}
+    }
+   },
+   "102 degrees warmer, setting raised by 20 %": {
+    "lowest noise": {
+     "machines": 1,
+     "stopped": 0,
+     "upper_95": 0.95,
+     "hours": 0.0002,
+     "by": {}
+    },
+    "mixed noise": {
+     "machines": 1,
+     "stopped": 0,
+     "upper_95": 0.95,
+     "hours": 0.0002,
+     "by": {}
+    }
+   }
+  },
+  "moteus, check and both rules, hot": {
+   "cold": {
+    "lowest noise": {
+     "machines": 1,
+     "stopped": 0,
+     "upper_95": 0.95,
+     "hours": 0.0002,
+     "by": {}
+    },
+    "mixed noise": {
+     "machines": 1,
+     "stopped": 0,
+     "upper_95": 0.95,
+     "hours": 0.0002,
+     "by": {}
+    }
+   },
+   "winding 51 degrees warmer": {
+    "lowest noise": {
+     "machines": 1,
+     "stopped": 0,
+     "upper_95": 0.95,
+     "hours": 0.0002,
+     "by": {}
+    },
+    "mixed noise": {
+     "machines": 1,
+     "stopped": 0,
+     "upper_95": 0.95,
+     "hours": 0.0002,
+     "by": {}
+    }
+   },
+   "winding 102 degrees warmer": {
+    "lowest noise": {
+     "machines": 1,
+     "stopped": 0,
+     "upper_95": 0.95,
+     "hours": 0.0002,
+     "by": {}
+    },
+    "mixed noise": {
+     "machines": 1,
+     "stopped": 0,
+     "upper_95": 0.95,
+     "hours": 0.0002,
+     "by": {}
+    }
+   },
+   "30 % less inductance": {
+    "lowest noise": {
+     "machines": 1,
+     "stopped": 0,
+     "upper_95": 0.95,
+     "hours": 0.0002,
+     "by": {}
+    },
+    "mixed noise": {
+     "machines": 1,
+     "stopped": 0,
+     "upper_95": 0.95,
+     "hours": 0.0002,
+     "by": {}
+    }
+   },
+   "102 degrees warmer and 30 % less inductance": {
+    "lowest noise": {
+     "machines": 1,
+     "stopped": 0,
+     "upper_95": 0.95,
+     "hours": 0.0002,
+     "by": {}
+    },
+    "mixed noise": {
+     "machines": 1,
+     "stopped": 0,
+     "upper_95": 0.95,
+     "hours": 0.0002,
+     "by": {}
+    }
+   },
+   "cold, setting raised by 20 %": {
+    "lowest noise": {
+     "machines": 1,
+     "stopped": 0,
+     "upper_95": 0.95,
+     "hours": 0.0002,
+     "by": {}
+    },
+    "mixed noise": {
+     "machines": 1,
+     "stopped": 0,
+     "upper_95": 0.95,
+     "hours": 0.0002,
+     "by": {}
+    }
+   },
+   "102 degrees warmer, setting raised by 20 %": {
+    "lowest noise": {
+     "machines": 1,
+     "stopped": 0,
+     "upper_95": 0.95,
+     "hours": 0.0002,
+     "by": {}
+    },
+    "mixed noise": {
+     "machines": 1,
+     "stopped": 0,
+     "upper_95": 0.95,
+     "hours": 0.0002,
+     "by": {}
+    }
+   }
+  },
+  "Revision E early, monitor": {
+   "cold": {
+    "lowest noise": {
+     "machines": 1,
+     "stopped": 0,
+     "upper_95": 0.95,
+     "hours": 0.0002,
+     "by": {}
+    }
+   },
+   "winding 51 degrees warmer": {
+    "lowest noise": {
+     "machines": 1,
+     "stopped": 0,
+     "upper_95": 0.95,
+     "hours": 0.0002,
+     "by": {}
+    }
+   },
+   "winding 102 degrees warmer": {
+    "lowest noise": {
+     "machines": 1,
+     "stopped": 0,
+     "upper_95": 0.95,
+     "hours": 0.0002,
+     "by": {}
+    }
+   },
+   "30 % less inductance": {
+    "lowest noise": {
+     "machines": 1,
+     "stopped": 0,
+     "upper_95": 0.95,
+     "hours": 0.0002,
+     "by": {}
+    }
+   },
+   "102 degrees warmer and 30 % less inductance": {
+    "lowest noise": {
+     "machines": 1,
+     "stopped": 1,
+     "upper_95": 1.0,
+     "hours": 0.0002,
+     "by": {
+      "RATES": 1
+     }
+    }
+   },
+   "cold, setting raised by 20 %": {
+    "lowest noise": {
+     "machines": 1,
+     "stopped": 0,
+     "upper_95": 0.95,
+     "hours": 0.0002,
+     "by": {}
+    }
+   },
+   "102 degrees warmer, setting raised by 20 %": {
+    "lowest noise": {
+     "machines": 1,
+     "stopped": 0,
+     "upper_95": 0.95,
+     "hours": 0.0002,
+     "by": {}
+    }
+   }
+  },
+  "Revision E newest, monitor": {
+   "cold": {
+    "lowest noise": {
+     "machines": 1,
+     "stopped": 0,
+     "upper_95": 0.95,
+     "hours": 0.0002,
+     "by": {}
+    }
+   },
+   "winding 51 degrees warmer": {
+    "lowest noise": {
+     "machines": 1,
+     "stopped": 0,
+     "upper_95": 0.95,
+     "hours": 0.0002,
+     "by": {}
+    }
+   },
+   "winding 102 degrees warmer": {
+    "lowest noise": {
+     "machines": 1,
+     "stopped": 1,
+     "upper_95": 1.0,
+     "hours": 0.0002,
+     "by": {
+      "ANG48": 1
+     }
+    }
+   },
+   "30 % less inductance": {
+    "lowest noise": {
+     "machines": 1,
+     "stopped": 1,
+     "upper_95": 1.0,
+     "hours": 0.0002,
+     "by": {
+      "JUMP": 1
+     }
+    }
+   },
+   "102 degrees warmer and 30 % less inductance": {
+    "lowest noise": {
+     "machines": 1,
+     "stopped": 1,
+     "upper_95": 1.0,
+     "hours": 0.0002,
+     "by": {
+      "JUMP": 1
+     }
+    }
+   },
+   "cold, setting raised by 20 %": {
+    "lowest noise": {
+     "machines": 1,
+     "stopped": 0,
+     "upper_95": 0.95,
+     "hours": 0.0002,
+     "by": {}
+    }
+   },
+   "102 degrees warmer, setting raised by 20 %": {
+    "lowest noise": {
+     "machines": 1,
+     "stopped": 0,
+     "upper_95": 0.95,
+     "hours": 0.0002,
+     "by": {}
+    }
+   }
+  },
+  "Revision E newest, monitor, hot": {
+   "cold": {
+    "lowest noise": {
+     "machines": 1,
+     "stopped": 0,
+     "upper_95": 0.95,
+     "hours": 0.0002,
+     "by": {}
+    }
+   },
+   "winding 51 degrees warmer": {
+    "lowest noise": {
+     "machines": 1,
+     "stopped": 0,
+     "upper_95": 0.95,
+     "hours": 0.0002,
+     "by": {}
+    }
+   },
+   "winding 102 degrees warmer": {
+    "lowest noise": {
+     "machines": 1,
+     "stopped": 0,
+     "upper_95": 0.95,
+     "hours": 0.0002,
+     "by": {}
+    }
+   },
+   "30 % less inductance": {
+    "lowest noise": {
+     "machines": 1,
+     "stopped": 1,
+     "upper_95": 1.0,
+     "hours": 0.0002,
+     "by": {
+      "JUMP": 1
+     }
+    }
+   },
+   "102 degrees warmer and 30 % less inductance": {
+    "lowest noise": {
+     "machines": 1,
+     "stopped": 1,
+     "upper_95": 1.0,
+     "hours": 0.0002,
+     "by": {
+      "JUMP": 1
+     }
+    }
+   },
+   "cold, setting raised by 20 %": {
+    "lowest noise": {
+     "machines": 1,
+     "stopped": 0,
+     "upper_95": 0.95,
+     "hours": 0.0002,
+     "by": {}
+    }
+   },
+   "102 degrees warmer, setting raised by 20 %": {
+    "lowest noise": {
+     "machines": 1,
+     "stopped": 0,
+     "upper_95": 0.95,
+     "hours": 0.0002,
+     "by": {}
+    }
+   }
+  }
+ },
+ "warm_moves": {},
+ "quiet": {
+  "Revision E early, monitor": {
+   "0.6": {
+    "machines": 1,
+    "stopped": 0,
+    "upper_95": 0.95,
+    "hours": 0.0002,
+    "by": {},
+    "by_hand": {
+     "sigmas": 20.0,
+     "stops_per_hour": 1.19e-80
+    }
+   },
+   "1.2": {
+    "machines": 1,
+    "stopped": 0,
+    "upper_95": 0.95,
+    "hours": 0.0002,
+    "by": {},
+    "by_hand": {
+     "sigmas": 10.0,
+     "stops_per_hour": 3.29e-15
+    }
+   },
+   "1.6": {
+    "machines": 1,
+    "stopped": 0,
+    "upper_95": 0.95,
+    "hours": 0.0002,
+    "by": {},
+    "by_hand": {
+     "sigmas": 7.5,
+     "stops_per_hour": 1.38e-05
+    }
+   },
+   "2.1": {
+    "machines": 1,
+    "stopped": 0,
+    "upper_95": 0.95,
+    "hours": 0.0002,
+    "by": {},
+    "by_hand": {
+     "sigmas": 5.71,
+     "stops_per_hour": 2.38
+    }
+   },
+   "2.4": {
+    "machines": 1,
+    "stopped": 0,
+    "upper_95": 0.95,
+    "hours": 0.0002,
+    "by": {},
+    "by_hand": {
+     "sigmas": 5.0,
+     "stops_per_hour": 124.0
+    }
+   },
+   "3.0": {
+    "machines": 1,
+    "stopped": 1,
+    "upper_95": 1.0,
+    "hours": 0.0002,
+    "by": {
+     "RETURN": 1
+    },
+    "by_hand": {
+     "sigmas": 4.0,
+     "stops_per_hour": 13700.0
+    }
+   }
+  },
+  "Revision E newest, monitor": {
+   "0.6": {
+    "machines": 1,
+    "stopped": 0,
+    "upper_95": 0.95,
+    "hours": 0.0002,
+    "by": {},
+    "by_hand": {
+     "sigmas": 20.0,
+     "stops_per_hour": 1.19e-80
+    }
+   },
+   "1.2": {
+    "machines": 1,
+    "stopped": 0,
+    "upper_95": 0.95,
+    "hours": 0.0002,
+    "by": {},
+    "by_hand": {
+     "sigmas": 10.0,
+     "stops_per_hour": 3.29e-15
+    }
+   },
+   "1.6": {
+    "machines": 1,
+    "stopped": 0,
+    "upper_95": 0.95,
+    "hours": 0.0002,
+    "by": {},
+    "by_hand": {
+     "sigmas": 7.5,
+     "stops_per_hour": 1.38e-05
+    }
+   },
+   "2.1": {
+    "machines": 1,
+    "stopped": 0,
+    "upper_95": 0.95,
+    "hours": 0.0002,
+    "by": {},
+    "by_hand": {
+     "sigmas": 5.71,
+     "stops_per_hour": 2.38
+    }
+   },
+   "2.4": {
+    "machines": 1,
+    "stopped": 0,
+    "upper_95": 0.95,
+    "hours": 0.0002,
+    "by": {},
+    "by_hand": {
+     "sigmas": 5.0,
+     "stops_per_hour": 124.0
+    }
+   },
+   "3.0": {
+    "machines": 1,
+    "stopped": 1,
+    "upper_95": 1.0,
+    "hours": 0.0002,
+    "by": {
+     "RETURN": 1
+    },
+    "by_hand": {
+     "sigmas": 4.0,
+     "stops_per_hour": 13700.0
+    }
+   }
+  }
+ },
+ "bumps": {
+  "moteus, check and both rules": {
+   "machines": 1,
+   "knocks": 8,
+   "errors": 0,
+   "stopped": 0,
+   "by": {}
+  },
+  "moteus, check and both rules, hot": {
+   "machines": 1,
+   "knocks": 8,
+   "errors": 0,
+   "stopped": 0,
+   "by": {}
+  },
+  "Revision E early, monitor": {
+   "machines": 1,
+   "knocks": 8,
+   "errors": 0,
+   "stopped": 0,
+   "by": {}
+  },
+  "Revision E newest, monitor": {
+   "machines": 1,
+   "knocks": 8,
+   "errors": 0,
+   "stopped": 0,
+   "by": {}
+  },
+  "Revision E newest, monitor, hot": {
+   "machines": 1,
+   "knocks": 8,
+   "errors": 0,
+   "stopped": 0,
+   "by": {}
+  }
+ },
+ "long": {},
+ "hand": {
+  "hidden_shares": {
+   "8:1, holding": [
+    -0.0222,
+    0.1254
+   ],
+   "15:1, lowering at 90 rad/s": [
+    -0.2651,
+    -0.0967
+   ],
+   "8:1, lifting at 90 rad/s": [
+    0.1757,
+    0.3442
+   ]
+  },
+  "noise": {
+   "0.6": {
+    "sigmas": 20.0,
+    "stops_per_hour": 1.19e-80
+   },
+   "1.2": {
+    "sigmas": 10.0,
+    "stops_per_hour": 3.29e-15
+   },
+   "1.6": {
+    "sigmas": 7.5,
+    "stops_per_hour": 1.38e-05
+   },
+   "2.1": {
+    "sigmas": 5.71,
+    "stops_per_hour": 2.38
+   },
+   "2.4": {
+    "sigmas": 5.0,
+    "stops_per_hour": 124.0
+   },
+   "3.0": {
+    "sigmas": 4.0,
+    "stops_per_hour": 13700.0
+   }
+  },
+  "error_ohm_volts_at_60_A": 1.32,
+  "hot_winding_volts_at_60_A": {
+   "+20 %": 0.47,
+   "+40 %": 0.94
+  }
+ }
+}

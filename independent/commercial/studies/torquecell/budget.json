@@ -1,0 +1,637 @@
+{
+ "pin": "b4a964611aa18faf94900b588df1fafdd03a2535",
+ "conditions": "Every percentage comes from sources.csv. Terms are limits, so the root-sum-square (RSS) is read as a \"most of the time\" figure (about 95%) and the plain sum as the worst case. Conditions: calibrated at 25 C, used at 60 C (the hottest case in the pinned contract), load = the joint's rated load. ",
+ "joints": {
+  "finger": {
+   "rated_nm": 0.14,
+   "peak_nm": 0.7,
+   "baselines_nm": {
+    "motor current, no friction model": 0.08386,
+    "milliampere limit alone, perfect gears": 0.0004,
+    "friction model, 95% of errors": 0.08218,
+    "tendon joint without servo gears": 0.00468
+   },
+   "options": {
+    "load cell on a lever": {
+     "rss_nm": 0.00658,
+     "sum_nm": 0.01494,
+     "rss_pct_of_rated": 4.7,
+     "largest_term": "tendon friction after the sensor",
+     "terms_nm": {
+      "straightness": 0.00035,
+      "hysteresis": 0.00035,
+      "repeatability": 0.00035,
+      "creep": 0.00135,
+      "zero drift with heat": 0.00245,
+      "gain drift with heat": 0.00049,
+      "amplifier drift": 0.000742,
+      "mount stiction": 0.0035,
+      "tendon friction after the sensor": 0.004675,
+      "sideways load": 0.000331,
+      "weight and arm length": 0.00035
+     }
+    },
+    "load cell on a lever, stop at 1.5x rated": {
+     "rss_nm": 0.00595,
+     "sum_nm": 0.01102,
+     "rss_pct_of_rated": 4.25,
+     "largest_term": "tendon friction after the sensor",
+     "terms_nm": {
+      "straightness": 0.000105,
+      "hysteresis": 0.000105,
+      "repeatability": 0.000105,
+      "creep": 0.000405,
+      "zero drift with heat": 0.000735,
+      "gain drift with heat": 0.00049,
+      "amplifier drift": 0.000223,
+      "mount stiction": 0.0035,
+      "tendon friction after the sensor": 0.004675,
+      "sideways load": 0.000331,
+      "weight and arm length": 0.00035
+     }
+    },
+    "home-made strain gauges on a spoke": {
+     "rss_nm": 0.02679,
+     "sum_nm": 0.03999,
+     "rss_pct_of_rated": 19.14,
+     "largest_term": "hysteresis",
+     "terms_nm": {
+      "straightness": 0.00889,
+      "hysteresis": 0.02478,
+      "zero drift with heat": 0.0049,
+      "amplifier drift": 0.000742,
+      "sideways load": 0.000331,
+      "weight and arm length": 0.00035
+     }
+    },
+    "bought torque flange, $135 class": {
+     "rss_nm": 0.00932,
+     "sum_nm": 0.02322,
+     "rss_pct_of_rated": 6.66,
+     "largest_term": "straightness",
+     "terms_nm": {
+      "straightness": 0.006,
+      "hysteresis": 0.002,
+      "repeatability": 0.002,
+      "creep": 0.002,
+      "zero drift with heat": 0.0035,
+      "gain drift with heat": 0.000245,
+      "amplifier drift": 0.002121,
+      "tendon friction after the sensor": 0.004675,
+      "sideways load": 0.000331,
+      "weight and arm length": 0.00035
+     }
+    },
+    "premium torque sensor, $1,470 class": {
+     "rss_nm": 0.00678,
+     "sum_nm": 0.01709,
+     "rss_pct_of_rated": 4.84,
+     "largest_term": "tendon friction after the sensor",
+     "terms_nm": {
+      "straightness": 0.002,
+      "hysteresis": 0.002,
+      "repeatability": 0.001,
+      "creep": 0.002,
+      "zero drift with heat": 0.00252,
+      "gain drift with heat": 8.8e-05,
+      "amplifier drift": 0.002121,
+      "tendon friction after the sensor": 0.004675,
+      "sideways load": 0.000331,
+      "weight and arm length": 0.00035
+     }
+    },
+    "one encoder across a spring": {
+     "rss_nm": 0.02488,
+     "sum_nm": 0.04566,
+     "rss_pct_of_rated": 17.77,
+     "largest_term": "angle drift with heat",
+     "terms_nm": {
+      "spring hysteresis": 0.0126,
+      "mount stiction": 0.0035,
+      "angle drift with heat": 0.018375,
+      "angle noise (2 sigma)": 0.0105,
+      "sideways load": 0.000331,
+      "weight and arm length": 0.00035
+     }
+    },
+    "two calibrated encoders, MA600": {
+     "rss_nm": 0.04415,
+     "sum_nm": 0.08732,
+     "rss_pct_of_rated": 31.53,
+     "largest_term": "angle error",
+     "terms_nm": {
+      "spring hysteresis": 0.0126,
+      "mount stiction": 0.0035,
+      "angle error": 0.029698,
+      "angle drift with heat": 0.025986,
+      "angle noise (2 sigma)": 0.014849,
+      "sideways load": 0.000331,
+      "weight and arm length": 0.00035
+     }
+    },
+    "two ordinary encoders, AS5047P": {
+     "rss_nm": 0.40187,
+     "sum_nm": 0.48008,
+     "rss_pct_of_rated": 287.05,
+     "largest_term": "angle error",
+     "terms_nm": {
+      "spring hysteresis": 0.0126,
+      "mount stiction": 0.0035,
+      "angle error": 0.39598,
+      "angle noise (2 sigma)": 0.067317,
+      "sideways load": 0.000331,
+      "weight and arm length": 0.00035
+     }
+    },
+    "two ordinary encoders, AS5047P, after an unloaded sweep": {
+     "rss_nm": 0.07919,
+     "sum_nm": 0.1237,
+     "rss_pct_of_rated": 56.56,
+     "largest_term": "angle noise (2 sigma)",
+     "terms_nm": {
+      "spring hysteresis": 0.0126,
+      "mount stiction": 0.0035,
+      "angle error": 0.039598,
+      "angle noise (2 sigma)": 0.067317,
+      "sideways load": 0.000331,
+      "weight and arm length": 0.00035
+     }
+    }
+   },
+   "spring_nm_per_rad": 20.1
+  },
+  "arm": {
+   "rated_nm": 1.6,
+   "peak_nm": 9.6,
+   "baselines_nm": {
+    "motor current, no friction model": 0.56009,
+    "milliampere limit alone, perfect gears": 0.008,
+    "friction model, 95% of errors": 0.39
+   },
+   "options": {
+    "load cell on a lever": {
+     "rss_nm": 0.05604,
+     "sum_nm": 0.11849,
+     "rss_pct_of_rated": 3.5,
+     "largest_term": "mount stiction",
+     "terms_nm": {
+      "straightness": 0.0048,
+      "hysteresis": 0.0048,
+      "repeatability": 0.0048,
+      "creep": 0.01852,
+      "zero drift with heat": 0.0168,
+      "gain drift with heat": 0.0028,
+      "amplifier drift": 0.010182,
+      "mount stiction": 0.048,
+      "sideways load": 0.003786,
+      "weight and arm length": 0.004
+     }
+    },
+    "load cell on a lever, stop at 1.5x rated": {
+     "rss_nm": 0.04891,
+     "sum_nm": 0.07356,
+     "rss_pct_of_rated": 3.06,
+     "largest_term": "mount stiction",
+     "terms_nm": {
+      "straightness": 0.0012,
+      "hysteresis": 0.0012,
+      "repeatability": 0.0012,
+      "creep": 0.00463,
+      "zero drift with heat": 0.0042,
+      "gain drift with heat": 0.0028,
+      "amplifier drift": 0.002545,
+      "mount stiction": 0.048,
+      "sideways load": 0.003786,
+      "weight and arm length": 0.004
+     }
+    },
+    "home-made strain gauges on a spoke": {
+     "rss_nm": 0.45442,
+     "sum_nm": 0.58917,
+     "rss_pct_of_rated": 28.4,
+     "largest_term": "hysteresis",
+     "terms_nm": {
+      "straightness": 0.05856,
+      "hysteresis": 0.44544,
+      "zero drift with heat": 0.0672,
+      "amplifier drift": 0.010182,
+      "sideways load": 0.003786,
+      "weight and arm length": 0.004
+     }
+    },
+    "bought torque flange, $135 class": {
+     "rss_nm": 0.04071,
+     "sum_nm": 0.09869,
+     "rss_pct_of_rated": 2.54,
+     "largest_term": "straightness",
+     "terms_nm": {
+      "straightness": 0.03,
+      "hysteresis": 0.01,
+      "repeatability": 0.01,
+      "creep": 0.01,
+      "zero drift with heat": 0.0175,
+      "gain drift with heat": 0.0028,
+      "amplifier drift": 0.010606,
+      "sideways load": 0.003786,
+      "weight and arm length": 0.004
+     }
+    },
+    "premium torque sensor, $1,470 class": {
+     "rss_nm": 0.02505,
+     "sum_nm": 0.067,
+     "rss_pct_of_rated": 1.57,
+     "largest_term": "zero drift with heat",
+     "terms_nm": {
+      "straightness": 0.01,
+      "hysteresis": 0.01,
+      "repeatability": 0.005,
+      "creep": 0.01,
+      "zero drift with heat": 0.0126,
+      "gain drift with heat": 0.001008,
+      "amplifier drift": 0.010606,
+      "sideways load": 0.003786,
+      "weight and arm length": 0.004
+     }
+    },
+    "one encoder across a spring": {
+     "rss_nm": 0.34122,
+     "sum_nm": 0.62459,
+     "rss_pct_of_rated": 21.33,
+     "largest_term": "angle drift with heat",
+     "terms_nm": {
+      "spring hysteresis": 0.1728,
+      "mount stiction": 0.048,
+      "angle drift with heat": 0.252,
+      "angle noise (2 sigma)": 0.144,
+      "sideways load": 0.003786,
+      "weight and arm length": 0.004
+     }
+    },
+    "two calibrated encoders, MA600": {
+     "rss_nm": 0.60544,
+     "sum_nm": 1.19591,
+     "rss_pct_of_rated": 37.84,
+     "largest_term": "angle error",
+     "terms_nm": {
+      "spring hysteresis": 0.1728,
+      "mount stiction": 0.048,
+      "angle error": 0.407294,
+      "angle drift with heat": 0.356382,
+      "angle noise (2 sigma)": 0.203647,
+      "sideways load": 0.003786,
+      "weight and arm length": 0.004
+     }
+    },
+    "two ordinary encoders, AS5047P": {
+     "rss_nm": 5.51141,
+     "sum_nm": 6.58237,
+     "rss_pct_of_rated": 344.46,
+     "largest_term": "angle error",
+     "terms_nm": {
+      "spring hysteresis": 0.1728,
+      "mount stiction": 0.048,
+      "angle error": 5.43058,
+      "angle noise (2 sigma)": 0.923199,
+      "sideways load": 0.003786,
+      "weight and arm length": 0.004
+     }
+    },
+    "two ordinary encoders, AS5047P, after an unloaded sweep": {
+     "rss_nm": 1.086,
+     "sum_nm": 1.69484,
+     "rss_pct_of_rated": 67.88,
+     "largest_term": "angle noise (2 sigma)",
+     "terms_nm": {
+      "spring hysteresis": 0.1728,
+      "mount stiction": 0.048,
+      "angle error": 0.543058,
+      "angle noise (2 sigma)": 0.923199,
+      "sideways load": 0.003786,
+      "weight and arm length": 0.004
+     }
+    }
+   },
+   "spring_nm_per_rad": 275.0
+  },
+  "heavy": {
+   "rated_nm": 8.64,
+   "peak_nm": 34.56,
+   "baselines_nm": {
+    "motor current, no friction model": 1.23939,
+    "milliampere limit alone, perfect gears": 0.0128,
+    "friction model, 95% of errors": 0.39
+   },
+   "options": {
+    "load cell on a lever": {
+     "rss_nm": 0.20326,
+     "sum_nm": 0.44561,
+     "rss_pct_of_rated": 2.35,
+     "largest_term": "mount stiction",
+     "terms_nm": {
+      "straightness": 0.01728,
+      "hysteresis": 0.01728,
+      "repeatability": 0.01728,
+      "creep": 0.066671,
+      "zero drift with heat": 0.06048,
+      "gain drift with heat": 0.01512,
+      "amplifier drift": 0.036655,
+      "mount stiction": 0.1728,
+      "sideways load": 0.020447,
+      "weight and arm length": 0.0216
+     }
+    },
+    "load cell on a lever, stop at 1.5x rated": {
+     "rss_nm": 0.18008,
+     "sum_nm": 0.31083,
+     "rss_pct_of_rated": 2.08,
+     "largest_term": "mount stiction",
+     "terms_nm": {
+      "straightness": 0.00648,
+      "hysteresis": 0.00648,
+      "repeatability": 0.00648,
+      "creep": 0.025002,
+      "zero drift with heat": 0.02268,
+      "gain drift with heat": 0.01512,
+      "amplifier drift": 0.013745,
+      "mount stiction": 0.1728,
+      "sideways load": 0.020447,
+      "weight and arm length": 0.0216
+     }
+    },
+    "home-made strain gauges on a spoke": {
+     "rss_nm": 1.63606,
+     "sum_nm": 2.13502,
+     "rss_pct_of_rated": 18.94,
+     "largest_term": "hysteresis",
+     "terms_nm": {
+      "straightness": 0.210816,
+      "hysteresis": 1.603584,
+      "zero drift with heat": 0.24192,
+      "amplifier drift": 0.036655,
+      "sideways load": 0.020447,
+      "weight and arm length": 0.0216
+     }
+    },
+    "bought torque flange, $135 class": {
+     "rss_nm": 0.22225,
+     "sum_nm": 0.5861,
+     "rss_pct_of_rated": 2.57,
+     "largest_term": "straightness",
+     "terms_nm": {
+      "straightness": 0.15,
+      "hysteresis": 0.05,
+      "repeatability": 0.05,
+      "creep": 0.05,
+      "zero drift with heat": 0.0875,
+      "gain drift with heat": 0.01512,
+      "amplifier drift": 0.05303,
+      "slow wander over an hour": 0.0884,
+      "sideways load": 0.020447,
+      "weight and arm length": 0.0216
+     }
+    },
+    "one encoder across a spring": {
+     "rss_nm": 1.22861,
+     "sum_nm": 2.26253,
+     "rss_pct_of_rated": 14.22,
+     "largest_term": "angle drift with heat",
+     "terms_nm": {
+      "spring hysteresis": 0.62208,
+      "mount stiction": 0.1728,
+      "angle drift with heat": 0.9072,
+      "angle noise (2 sigma)": 0.5184,
+      "sideways load": 0.020447,
+      "weight and arm length": 0.0216
+     }
+    },
+    "two calibrated encoders, MA600": {
+     "rss_nm": 2.17971,
+     "sum_nm": 4.31929,
+     "rss_pct_of_rated": 25.23,
+     "largest_term": "angle error",
+     "terms_nm": {
+      "spring hysteresis": 0.62208,
+      "mount stiction": 0.1728,
+      "angle error": 1.466257,
+      "angle drift with heat": 1.282975,
+      "angle noise (2 sigma)": 0.733128,
+      "sideways load": 0.020447,
+      "weight and arm length": 0.0216
+     }
+    },
+    "two ordinary encoders, AS5047P": {
+     "rss_nm": 19.8411,
+     "sum_nm": 23.71053,
+     "rss_pct_of_rated": 229.64,
+     "largest_term": "angle error",
+     "terms_nm": {
+      "spring hysteresis": 0.62208,
+      "mount stiction": 0.1728,
+      "angle error": 19.550088,
+      "angle noise (2 sigma)": 3.323515,
+      "sideways load": 0.020447,
+      "weight and arm length": 0.0216
+     }
+    },
+    "two ordinary encoders, AS5047P, after an unloaded sweep": {
+     "rss_nm": 3.90967,
+     "sum_nm": 6.11545,
+     "rss_pct_of_rated": 45.25,
+     "largest_term": "angle noise (2 sigma)",
+     "terms_nm": {
+      "spring hysteresis": 0.62208,
+      "mount stiction": 0.1728,
+      "angle error": 1.955009,
+      "angle noise (2 sigma)": 3.323515,
+      "sideways load": 0.020447,
+      "weight and arm length": 0.0216
+     }
+    },
+    "magnetoelastic disk (research)": {
+     "rss_nm": 1.34139,
+     "sum_nm": 2.29265,
+     "rss_pct_of_rated": 15.53,
+     "largest_term": "Earth's field",
+     "terms_nm": {
+      "straightness": 0.67,
+      "hysteresis": 0.4165,
+      "noise (2 sigma)": 0.0828,
+      "Earth's field": 1.081301,
+      "sideways load": 0.020447,
+      "weight and arm length": 0.0216
+     }
+    },
+    "optical sensor (research)": {
+     "rss_nm": 0.41809,
+     "sum_nm": 0.63405,
+     "rss_pct_of_rated": 4.84,
+     "largest_term": "zero drift with heat",
+     "terms_nm": {
+      "straightness": 0.0888,
+      "hysteresis": 0.1112,
+      "zero drift with heat": 0.392,
+      "sideways load": 0.020447,
+      "weight and arm length": 0.0216
+     }
+    }
+   },
+   "spring_nm_per_rad": 990.1,
+   "heavy_resonance_hz_with_spring": 37.3
+  }
+ },
+ "cost_usd": {
+  "finger": {
+   "load cell on a lever": {
+    "per_joint": 39.5,
+    "quoted_share": 0.37,
+    "for_1": 160,
+    "for_24": 1068,
+    "for_48": 2016
+   },
+   "home-made strain gauges on a spoke": {
+    "per_joint": 56.6,
+    "quoted_share": 0.03,
+    "for_1": 177,
+    "for_24": 1478,
+    "for_48": 2837
+   },
+   "bought torque flange, $135 class": {
+    "per_joint": 164.92,
+    "quoted_share": 0.82,
+    "for_1": 285,
+    "for_24": 4078,
+    "for_48": 8036
+   },
+   "one encoder across a spring": {
+    "per_joint": 49.0,
+    "quoted_share": 0.49,
+    "for_1": 169,
+    "for_24": 1296,
+    "for_48": 2472
+   },
+   "two calibrated encoders, MA600": {
+    "per_joint": 78.0,
+    "quoted_share": 0.62,
+    "for_1": 198,
+    "for_24": 1992,
+    "for_48": 3864
+   },
+   "premium torque sensor, $1,470 class": {
+    "per_joint": 1500.0,
+    "quoted_share": 0.98,
+    "for_1": 1620,
+    "for_24": 36120,
+    "for_48": 72120
+   }
+  },
+  "arm": {
+   "load cell on a lever": {
+    "per_joint": 52.0,
+    "quoted_share": 0.13,
+    "for_1": 172,
+    "for_24": 1368,
+    "for_48": 2616
+   },
+   "home-made strain gauges on a spoke": {
+    "per_joint": 85.35,
+    "quoted_share": 0.82,
+    "for_1": 205,
+    "for_24": 2168,
+    "for_48": 4217
+   },
+   "bought torque flange, $135 class": {
+    "per_joint": 169.92,
+    "quoted_share": 0.79,
+    "for_1": 290,
+    "for_24": 4198,
+    "for_48": 8276
+   },
+   "one encoder across a spring": {
+    "per_joint": 64.0,
+    "quoted_share": 0.38,
+    "for_1": 184,
+    "for_24": 1656,
+    "for_48": 3192
+   },
+   "two calibrated encoders, MA600": {
+    "per_joint": 93.0,
+    "quoted_share": 0.52,
+    "for_1": 213,
+    "for_24": 2352,
+    "for_48": 4584
+   },
+   "premium torque sensor, $1,470 class": {
+    "per_joint": 1505.0,
+    "quoted_share": 0.98,
+    "for_1": 1625,
+    "for_24": 36240,
+    "for_48": 72360
+   }
+  },
+  "heavy": {
+   "load cell on a lever": {
+    "per_joint": 77.0,
+    "quoted_share": 0.09,
+    "for_1": 197,
+    "for_24": 1968,
+    "for_48": 3816
+   },
+   "home-made strain gauges on a spoke": {
+    "per_joint": 85.35,
+    "quoted_share": 0.82,
+    "for_1": 205,
+    "for_24": 2168,
+    "for_48": 4217
+   },
+   "bought torque flange, $135 class": {
+    "per_joint": 179.92,
+    "quoted_share": 0.75,
+    "for_1": 300,
+    "for_24": 4438,
+    "for_48": 8756
+   },
+   "one encoder across a spring": {
+    "per_joint": 84.0,
+    "quoted_share": 0.29,
+    "for_1": 204,
+    "for_24": 2136,
+    "for_48": 4152
+   },
+   "two calibrated encoders, MA600": {
+    "per_joint": 113.0,
+    "quoted_share": 0.42,
+    "for_1": 233,
+    "for_24": 2832,
+    "for_48": 5544
+   },
+   "premium torque sensor, EUR 2,528 class": {
+    "per_joint": 2825.8,
+    "quoted_share": 0.98,
+    "for_1": 2946,
+    "for_24": 67939,
+    "for_48": 135758
+   }
+  }
+ },
+ "heavy_rotor_nm": {
+  "joint_accel_rad_s2": 100,
+  "gear": 8,
+  "rotor_j": {
+   "false reading of a floating housing": 0.25,
+   "left after subtracting": 0.05,
+   "same term in a torque estimate from current": 2.0,
+   "left in the current estimate": 0.4
+  },
+  "rotor_j_likely": {
+   "false reading of a floating housing": 0.424,
+   "left after subtracting": 0.0848,
+   "same term in a torque estimate from current": 3.392,
+   "left in the current estimate": 0.6784
+  }
+ },
+ "heavy_lever_travel": {
+  "goal_hz": 100.0,
+  "housing_stiffness_nm_per_rad": 10551,
+  "largest_travel_mm": 0.261
+ }
+}

@@ -1,0 +1,3197 @@
+{
+ "label": "estimate",
+ "trials": 2000,
+ "systems": {
+  "moteus": "moteus everywhere, small supervisor per branch",
+  "smart": "RobStride integrated actuators everywhere",
+  "smart rs03": "the same with RobStride 03 on heavy joints, which cannot hold their rated load standing",
+  "sto": "certified torque-off drive on heavy joints, moteus elsewhere",
+  "g431": "bare ST boards on fingers, moteus elsewhere",
+  "servo+smart": "bus servos on fingers, RobStride on arms and heavy joints",
+  "servo+moteus": "bus servos on fingers, moteus on arms and heavy joints",
+  "custom lean": "custom cards with the same small supervisor",
+  "custom as costed": "the project's custom cards, protection on every motor",
+  "custom per motor": "the same with the fan every other separate heavy drive is charged",
+  "moteus per motor": "moteus with the project's protection adapter on every motor",
+  "moteus x1 arms": "moteus with the 54 V x1 on arms instead of the 44 V r4.11"
+ },
+ "robots": {
+  "24 | 1": {
+   "moteus": {
+    "likely": 18818.8,
+    "p5_p50_p95": [
+     18843.1,
+     22014.6,
+     25900.9
+    ],
+    "minus_custom_lean": [
+     -1896.8,
+     -497.3,
+     520.4
+    ],
+    "cheaper_than_custom_lean": 0.77
+   },
+   "smart": {
+    "likely": 16237.7,
+    "p5_p50_p95": [
+     16796.6,
+     19482.7,
+     22594.1
+    ],
+    "minus_custom_lean": [
+     -5656.0,
+     -3132.6,
+     -646.6
+    ],
+    "cheaper_than_custom_lean": 0.978
+   },
+   "smart rs03": {
+    "likely": 15947.3,
+    "p5_p50_p95": [
+     16360.4,
+     19095.1,
+     22298.5
+    ],
+    "minus_custom_lean": [
+     -6101.2,
+     -3520.2,
+     -926.6
+    ],
+    "cheaper_than_custom_lean": 0.989
+   },
+   "sto": {
+    "likely": 24848.4,
+    "p5_p50_p95": [
+     24586.4,
+     28208.9,
+     32937.6
+    ],
+    "minus_custom_lean": [
+     3969.4,
+     5727.9,
+     7434.3
+    ],
+    "cheaper_than_custom_lean": 0.0
+   },
+   "g431": {
+    "likely": 18480.0,
+    "p5_p50_p95": [
+     18587.1,
+     21732.8,
+     25585.5
+    ],
+    "minus_custom_lean": [
+     -2194.4,
+     -773.0,
+     243.3
+    ],
+    "cheaper_than_custom_lean": 0.894
+   },
+   "servo+smart": {
+    "likely": 15295.0,
+    "p5_p50_p95": [
+     16015.4,
+     18647.0,
+     21739.6
+    ],
+    "minus_custom_lean": [
+     -6508.7,
+     -3961.9,
+     -1410.6
+    ],
+    "cheaper_than_custom_lean": 0.995
+   },
+   "servo+moteus": {
+    "likely": 17502.9,
+    "p5_p50_p95": [
+     17692.1,
+     20676.0,
+     24374.6
+    ],
+    "minus_custom_lean": [
+     -3292.1,
+     -1804.2,
+     -726.6
+    ],
+    "cheaper_than_custom_lean": 0.998
+   },
+   "custom lean": {
+    "likely": 19191.1,
+    "p5_p50_p95": [
+     19198.3,
+     22568.7,
+     26540.2
+    ],
+    "minus_custom_lean": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cheaper_than_custom_lean": 0.0
+   },
+   "custom as costed": {
+    "likely": 22476.6,
+    "p5_p50_p95": [
+     22321.0,
+     26172.7,
+     30592.0
+    ],
+    "minus_custom_lean": [
+     2650.1,
+     3576.4,
+     4691.5
+    ],
+    "cheaper_than_custom_lean": 0.0
+   },
+   "custom per motor": {
+    "likely": 22758.2,
+    "p5_p50_p95": [
+     22605.7,
+     26495.6,
+     30909.8
+    ],
+    "minus_custom_lean": [
+     2920.0,
+     3877.8,
+     5010.5
+    ],
+    "cheaper_than_custom_lean": 0.0
+   },
+   "moteus per motor": {
+    "likely": 23320.4,
+    "p5_p50_p95": [
+     23014.3,
+     26461.7,
+     30677.0
+    ],
+    "minus_custom_lean": [
+     2562.0,
+     3928.1,
+     5259.3
+    ],
+    "cheaper_than_custom_lean": 0.0
+   },
+   "moteus x1 arms": {
+    "likely": 19409.2,
+    "p5_p50_p95": [
+     19436.8,
+     22628.1,
+     26555.4
+    ],
+    "minus_custom_lean": [
+     -1260.2,
+     130.8,
+     1170.4
+    ],
+    "cheaper_than_custom_lean": 0.422
+   }
+  },
+  "24 | 10": {
+   "moteus": {
+    "likely": 18335.4,
+    "p5_p50_p95": [
+     18335.2,
+     21438.0,
+     25180.3
+    ],
+    "minus_custom_lean": [
+     -602.8,
+     483.5,
+     1342.2
+    ],
+    "cheaper_than_custom_lean": 0.24
+   },
+   "smart": {
+    "likely": 15967.3,
+    "p5_p50_p95": [
+     16473.3,
+     19140.8,
+     22204.1
+    ],
+    "minus_custom_lean": [
+     -4307.5,
+     -1924.8,
+     513.6
+    ],
+    "cheaper_than_custom_lean": 0.902
+   },
+   "smart rs03": {
+    "likely": 15676.9,
+    "p5_p50_p95": [
+     16037.0,
+     18775.1,
+     21906.7
+    ],
+    "minus_custom_lean": [
+     -4724.9,
+     -2291.2,
+     226.6
+    ],
+    "cheaper_than_custom_lean": 0.935
+   },
+   "sto": {
+    "likely": 24461.9,
+    "p5_p50_p95": [
+     24156.4,
+     27731.0,
+     32463.7
+    ],
+    "minus_custom_lean": [
+     5235.7,
+     6829.3,
+     8487.3
+    ],
+    "cheaper_than_custom_lean": 0.0
+   },
+   "g431": {
+    "likely": 18035.3,
+    "p5_p50_p95": [
+     18123.4,
+     21213.4,
+     24947.9
+    ],
+    "minus_custom_lean": [
+     -845.6,
+     249.9,
+     1104.2
+    ],
+    "cheaper_than_custom_lean": 0.347
+   },
+   "servo+smart": {
+    "likely": 15024.6,
+    "p5_p50_p95": [
+     15754.8,
+     18318.4,
+     21353.1
+    ],
+    "minus_custom_lean": [
+     -5156.9,
+     -2705.6,
+     -250.5
+    ],
+    "cheaper_than_custom_lean": 0.966
+   },
+   "servo+moteus": {
+    "likely": 17058.3,
+    "p5_p50_p95": [
+     17224.6,
+     20172.7,
+     23798.9
+    ],
+    "minus_custom_lean": [
+     -1965.0,
+     -778.5,
+     141.5
+    ],
+    "cheaper_than_custom_lean": 0.916
+   },
+   "custom lean": {
+    "likely": 17875.8,
+    "p5_p50_p95": [
+     17857.9,
+     21020.9,
+     24721.5
+    ],
+    "minus_custom_lean": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cheaper_than_custom_lean": 0.0
+   },
+   "custom as costed": {
+    "likely": 20792.1,
+    "p5_p50_p95": [
+     20636.8,
+     24196.8,
+     28326.5
+    ],
+    "minus_custom_lean": [
+     2365.3,
+     3154.4,
+     4083.0
+    ],
+    "cheaper_than_custom_lean": 0.0
+   },
+   "custom per motor": {
+    "likely": 21073.7,
+    "p5_p50_p95": [
+     20908.9,
+     24492.0,
+     28664.3
+    ],
+    "minus_custom_lean": [
+     2659.8,
+     3457.2,
+     4397.9
+    ],
+    "cheaper_than_custom_lean": 0.0
+   },
+   "moteus per motor": {
+    "likely": 22069.5,
+    "p5_p50_p95": [
+     21777.4,
+     25119.6,
+     29210.0
+    ],
+    "minus_custom_lean": [
+     3030.9,
+     4146.4,
+     5281.2
+    ],
+    "cheaper_than_custom_lean": 0.0
+   },
+   "moteus x1 arms": {
+    "likely": 18906.5,
+    "p5_p50_p95": [
+     18913.4,
+     22067.1,
+     25873.7
+    ],
+    "minus_custom_lean": [
+     6.44,
+     1093.9,
+     1960.7
+    ],
+    "cheaper_than_custom_lean": 0.049
+   }
+  },
+  "24 | 100": {
+   "moteus": {
+    "likely": 18069.9,
+    "p5_p50_p95": [
+     18063.7,
+     21157.7,
+     24833.7
+    ],
+    "minus_custom_lean": [
+     -660.8,
+     395.0,
+     1236.4
+    ],
+    "cheaper_than_custom_lean": 0.269
+   },
+   "smart": {
+    "likely": 15914.7,
+    "p5_p50_p95": [
+     16417.4,
+     19072.2,
+     22141.8
+    ],
+    "minus_custom_lean": [
+     -4158.7,
+     -1785.4,
+     641.3
+    ],
+    "cheaper_than_custom_lean": 0.888
+   },
+   "smart rs03": {
+    "likely": 15624.3,
+    "p5_p50_p95": [
+     15974.8,
+     18713.3,
+     21820.1
+    ],
+    "minus_custom_lean": [
+     -4555.5,
+     -2148.3,
+     361.8
+    ],
+    "cheaper_than_custom_lean": 0.924
+   },
+   "sto": {
+    "likely": 24293.1,
+    "p5_p50_p95": [
+     23982.3,
+     27537.5,
+     32251.0
+    ],
+    "minus_custom_lean": [
+     5280.9,
+     6840.3,
+     8494.2
+    ],
+    "cheaper_than_custom_lean": 0.0
+   },
+   "g431": {
+    "likely": 17808.5,
+    "p5_p50_p95": [
+     17894.4,
+     20965.1,
+     24683.7
+    ],
+    "minus_custom_lean": [
+     -860.2,
+     202.5,
+     1041.3
+    ],
+    "cheaper_than_custom_lean": 0.366
+   },
+   "servo+smart": {
+    "likely": 14972.0,
+    "p5_p50_p95": [
+     15706.9,
+     18252.9,
+     21266.7
+    ],
+    "minus_custom_lean": [
+     -4999.6,
+     -2563.8,
+     -103.2
+    ],
+    "cheaper_than_custom_lean": 0.958
+   },
+   "servo+moteus": {
+    "likely": 16831.5,
+    "p5_p50_p95": [
+     17003.8,
+     19923.3,
+     23515.5
+    ],
+    "minus_custom_lean": [
+     -1981.6,
+     -828.8,
+     80.2
+    ],
+    "cheaper_than_custom_lean": 0.93
+   },
+   "custom lean": {
+    "likely": 17700.9,
+    "p5_p50_p95": [
+     17651.3,
+     20814.1,
+     24483.9
+    ],
+    "minus_custom_lean": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cheaper_than_custom_lean": 0.0
+   },
+   "custom as costed": {
+    "likely": 20606.9,
+    "p5_p50_p95": [
+     20449.8,
+     23962.9,
+     28090.8
+    ],
+    "minus_custom_lean": [
+     2375.1,
+     3150.5,
+     4050.6
+    ],
+    "cheaper_than_custom_lean": 0.0
+   },
+   "custom per motor": {
+    "likely": 20888.5,
+    "p5_p50_p95": [
+     20718.6,
+     24260.0,
+     28435.6
+    ],
+    "minus_custom_lean": [
+     2655.4,
+     3448.5,
+     4374.2
+    ],
+    "cheaper_than_custom_lean": 0.0
+   },
+   "moteus per motor": {
+    "likely": 21745.0,
+    "p5_p50_p95": [
+     21441.5,
+     24775.1,
+     28825.9
+    ],
+    "minus_custom_lean": [
+     2927.8,
+     4002.4,
+     5103.9
+    ],
+    "cheaper_than_custom_lean": 0.0
+   },
+   "moteus x1 arms": {
+    "likely": 18815.2,
+    "p5_p50_p95": [
+     18819.7,
+     21956.9,
+     25743.3
+    ],
+    "minus_custom_lean": [
+     139.3,
+     1192.8,
+     2045.0
+    ],
+    "cheaper_than_custom_lean": 0.029
+   }
+  },
+  "48 | 1": {
+   "moteus": {
+    "likely": 36872.1,
+    "p5_p50_p95": [
+     36903.6,
+     43108.9,
+     50715.9
+    ],
+    "minus_custom_lean": [
+     -2278.2,
+     110.6,
+     1947.3
+    ],
+    "cheaper_than_custom_lean": 0.461
+   },
+   "smart": {
+    "likely": 32135.9,
+    "p5_p50_p95": [
+     33198.8,
+     38534.9,
+     44687.4
+    ],
+    "minus_custom_lean": [
+     -9564.1,
+     -4721.0,
+     241.2
+    ],
+    "cheaper_than_custom_lean": 0.943
+   },
+   "smart rs03": {
+    "likely": 31555.1,
+    "p5_p50_p95": [
+     32299.1,
+     37800.5,
+     44072.4
+    ],
+    "minus_custom_lean": [
+     -10379.3,
+     -5473.0,
+     -403.1
+    ],
+    "cheaper_than_custom_lean": 0.965
+   },
+   "sto": {
+    "likely": 49125.0,
+    "p5_p50_p95": [
+     48543.1,
+     55727.9,
+     65170.3
+    ],
+    "minus_custom_lean": [
+     9524.4,
+     12799.7,
+     16116.7
+    ],
+    "cheaper_than_custom_lean": 0.0
+   },
+   "g431": {
+    "likely": 36271.9,
+    "p5_p50_p95": [
+     36469.8,
+     42678.1,
+     50222.8
+    ],
+    "minus_custom_lean": [
+     -2778.3,
+     -359.5,
+     1455.7
+    ],
+    "cheaper_than_custom_lean": 0.616
+   },
+   "servo+smart": {
+    "likely": 30207.6,
+    "p5_p50_p95": [
+     31672.7,
+     36826.2,
+     42907.3
+    ],
+    "minus_custom_lean": [
+     -11346.2,
+     -6362.3,
+     -1376.1
+    ],
+    "cheaper_than_custom_lean": 0.984
+   },
+   "servo+moteus": {
+    "likely": 34275.0,
+    "p5_p50_p95": [
+     34575.3,
+     40529.8,
+     47811.0
+    ],
+    "minus_custom_lean": [
+     -5097.4,
+     -2470.5,
+     -563.5
+    ],
+    "cheaper_than_custom_lean": 0.982
+   },
+   "custom lean": {
+    "likely": 36691.7,
+    "p5_p50_p95": [
+     36644.0,
+     43138.4,
+     50720.4
+    ],
+    "minus_custom_lean": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cheaper_than_custom_lean": 0.0
+   },
+   "custom as costed": {
+    "likely": 42945.2,
+    "p5_p50_p95": [
+     42629.2,
+     50014.3,
+     58455.8
+    ],
+    "minus_custom_lean": [
+     5088.1,
+     6791.0,
+     8797.3
+    ],
+    "cheaper_than_custom_lean": 0.0
+   },
+   "custom per motor": {
+    "likely": 43508.4,
+    "p5_p50_p95": [
+     43187.4,
+     50627.4,
+     59094.2
+    ],
+    "minus_custom_lean": [
+     5690.2,
+     7387.0,
+     9458.6
+    ],
+    "cheaper_than_custom_lean": 0.0
+   },
+   "moteus per motor": {
+    "likely": 44981.4,
+    "p5_p50_p95": [
+     44434.4,
+     51158.0,
+     59402.2
+    ],
+    "minus_custom_lean": [
+     5685.8,
+     8078.4,
+     10463.2
+    ],
+    "cheaper_than_custom_lean": 0.0
+   },
+   "moteus x1 arms": {
+    "likely": 38401.5,
+    "p5_p50_p95": [
+     38431.9,
+     44780.4,
+     52492.0
+    ],
+    "minus_custom_lean": [
+     -645.1,
+     1744.7,
+     3602.1
+    ],
+    "cheaper_than_custom_lean": 0.124
+   }
+  },
+  "48 | 10": {
+   "moteus": {
+    "likely": 36165.0,
+    "p5_p50_p95": [
+     36147.8,
+     42344.0,
+     49712.1
+    ],
+    "minus_custom_lean": [
+     -1425.9,
+     709.2,
+     2400.3
+    ],
+    "cheaper_than_custom_lean": 0.284
+   },
+   "smart": {
+    "likely": 31854.7,
+    "p5_p50_p95": [
+     32861.4,
+     38171.7,
+     44316.1
+    ],
+    "minus_custom_lean": [
+     -8408.0,
+     -3653.8,
+     1209.9
+    ],
+    "cheaper_than_custom_lean": 0.892
+   },
+   "smart rs03": {
+    "likely": 31273.9,
+    "p5_p50_p95": [
+     31973.3,
+     37455.6,
+     43680.5
+    ],
+    "minus_custom_lean": [
+     -9210.2,
+     -4379.3,
+     649.1
+    ],
+    "cheaper_than_custom_lean": 0.927
+   },
+   "sto": {
+    "likely": 48611.5,
+    "p5_p50_p95": [
+     47987.4,
+     55108.9,
+     64525.5
+    ],
+    "minus_custom_lean": [
+     10470.2,
+     13605.3,
+     16904.9
+    ],
+    "cheaper_than_custom_lean": 0.0
+   },
+   "g431": {
+    "likely": 35642.2,
+    "p5_p50_p95": [
+     35816.3,
+     41959.1,
+     49406.1
+    ],
+    "minus_custom_lean": [
+     -1818.3,
+     325.6,
+     2017.0
+    ],
+    "cheaper_than_custom_lean": 0.387
+   },
+   "servo+smart": {
+    "likely": 29926.4,
+    "p5_p50_p95": [
+     31370.7,
+     36475.4,
+     42509.0
+    ],
+    "minus_custom_lean": [
+     -10156.2,
+     -5278.9,
+     -382.0
+    ],
+    "cheaper_than_custom_lean": 0.962
+   },
+   "servo+moteus": {
+    "likely": 33645.3,
+    "p5_p50_p95": [
+     33942.9,
+     39817.4,
+     46977.3
+    ],
+    "minus_custom_lean": [
+     -4125.3,
+     -1795.4,
+     5.927
+    ],
+    "cheaper_than_custom_lean": 0.95
+   },
+   "custom lean": {
+    "likely": 35497.5,
+    "p5_p50_p95": [
+     35403.5,
+     41738.2,
+     49086.5
+    ],
+    "minus_custom_lean": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cheaper_than_custom_lean": 0.0
+   },
+   "custom as costed": {
+    "likely": 41329.8,
+    "p5_p50_p95": [
+     41020.4,
+     48072.8,
+     56332.9
+    ],
+    "minus_custom_lean": [
+     4765.6,
+     6314.6,
+     8144.3
+    ],
+    "cheaper_than_custom_lean": 0.0
+   },
+   "custom per motor": {
+    "likely": 41893.0,
+    "p5_p50_p95": [
+     41554.3,
+     48663.1,
+     57015.3
+    ],
+    "minus_custom_lean": [
+     5330.5,
+     6920.4,
+     8787.9
+    ],
+    "cheaper_than_custom_lean": 0.0
+   },
+   "moteus per motor": {
+    "likely": 43578.7,
+    "p5_p50_p95": [
+     42967.8,
+     49642.0,
+     57756.2
+    ],
+    "minus_custom_lean": [
+     5822.8,
+     7986.1,
+     10194.7
+    ],
+    "cheaper_than_custom_lean": 0.0
+   },
+   "moteus x1 arms": {
+    "likely": 37655.7,
+    "p5_p50_p95": [
+     37668.0,
+     43944.8,
+     51527.6
+    ],
+    "minus_custom_lean": [
+     183.1,
+     2305.0,
+     4013.2
+    ],
+    "cheaper_than_custom_lean": 0.035
+   }
+  },
+  "48 | 100": {
+   "moteus": {
+    "likely": 36137.1,
+    "p5_p50_p95": [
+     36125.1,
+     42312.5,
+     49662.7
+    ],
+    "minus_custom_lean": [
+     -1315.5,
+     794.2,
+     2476.6
+    ],
+    "cheaper_than_custom_lean": 0.268
+   },
+   "smart": {
+    "likely": 31826.8,
+    "p5_p50_p95": [
+     32832.5,
+     38141.1,
+     44280.2
+    ],
+    "minus_custom_lean": [
+     -8312.5,
+     -3567.1,
+     1287.2
+    ],
+    "cheaper_than_custom_lean": 0.887
+   },
+   "smart rs03": {
+    "likely": 31246.0,
+    "p5_p50_p95": [
+     31947.0,
+     37423.4,
+     43636.9
+    ],
+    "minus_custom_lean": [
+     -9105.8,
+     -4292.2,
+     727.5
+    ],
+    "cheaper_than_custom_lean": 0.923
+   },
+   "sto": {
+    "likely": 48583.6,
+    "p5_p50_p95": [
+     47962.1,
+     55071.9,
+     64499.3
+    ],
+    "minus_custom_lean": [
+     10566.6,
+     13684.6,
+     16992.9
+    ],
+    "cheaper_than_custom_lean": 0.0
+   },
+   "g431": {
+    "likely": 35614.3,
+    "p5_p50_p95": [
+     35784.2,
+     41927.1,
+     49363.2
+    ],
+    "minus_custom_lean": [
+     -1715.3,
+     408.8,
+     2085.5
+    ],
+    "cheaper_than_custom_lean": 0.366
+   },
+   "servo+smart": {
+    "likely": 29898.5,
+    "p5_p50_p95": [
+     31348.5,
+     36436.6,
+     42463.1
+    ],
+    "minus_custom_lean": [
+     -10058.2,
+     -5194.7,
+     -303.3
+    ],
+    "cheaper_than_custom_lean": 0.96
+   },
+   "servo+moteus": {
+    "likely": 33617.4,
+    "p5_p50_p95": [
+     33902.2,
+     39779.7,
+     46932.0
+    ],
+    "minus_custom_lean": [
+     -4015.9,
+     -1713.0,
+     82.8
+    ],
+    "cheaper_than_custom_lean": 0.94
+   },
+   "custom lean": {
+    "likely": 35395.4,
+    "p5_p50_p95": [
+     35295.9,
+     41620.4,
+     48960.2
+    ],
+    "minus_custom_lean": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cheaper_than_custom_lean": 0.0
+   },
+   "custom as costed": {
+    "likely": 41204.2,
+    "p5_p50_p95": [
+     40890.1,
+     47913.7,
+     56169.1
+    ],
+    "minus_custom_lean": [
+     4747.6,
+     6298.2,
+     8095.3
+    ],
+    "cheaper_than_custom_lean": 0.0
+   },
+   "custom per motor": {
+    "likely": 41767.4,
+    "p5_p50_p95": [
+     41427.5,
+     48508.7,
+     56860.6
+    ],
+    "minus_custom_lean": [
+     5308.1,
+     6893.4,
+     8742.8
+    ],
+    "cheaper_than_custom_lean": 0.0
+   },
+   "moteus per motor": {
+    "likely": 43485.9,
+    "p5_p50_p95": [
+     42879.0,
+     49545.9,
+     57647.1
+    ],
+    "minus_custom_lean": [
+     5858.9,
+     8007.7,
+     10210.9
+    ],
+    "cheaper_than_custom_lean": 0.0
+   },
+   "moteus x1 arms": {
+    "likely": 37627.8,
+    "p5_p50_p95": [
+     37637.2,
+     43910.4,
+     51482.3
+    ],
+    "minus_custom_lean": [
+     283.4,
+     2389.8,
+     4093.2
+    ],
+    "cheaper_than_custom_lean": 0.029
+   }
+  },
+  "48 hands | 1": {
+   "moteus": {
+    "likely": 31008.7,
+    "p5_p50_p95": [
+     31677.1,
+     36620.5,
+     42802.4
+    ],
+    "minus_custom_lean": [
+     -2825.4,
+     -562.6,
+     1192.8
+    ],
+    "cheaper_than_custom_lean": 0.69
+   },
+   "smart": {
+    "likely": 26343.0,
+    "p5_p50_p95": [
+     27808.7,
+     32038.2,
+     37192.6
+    ],
+    "minus_custom_lean": [
+     -9223.7,
+     -5309.5,
+     -1466.1
+    ],
+    "cheaper_than_custom_lean": 0.987
+   },
+   "smart rs03": {
+    "likely": 26052.6,
+    "p5_p50_p95": [
+     27481.9,
+     31633.1,
+     37047.1
+    ],
+    "minus_custom_lean": [
+     -9525.2,
+     -5699.5,
+     -1848.1
+    ],
+    "cheaper_than_custom_lean": 0.991
+   },
+   "sto": {
+    "likely": 37038.4,
+    "p5_p50_p95": [
+     37313.0,
+     42840.5,
+     49819.0
+    ],
+    "minus_custom_lean": [
+     3201.1,
+     5674.0,
+     7895.6
+    ],
+    "cheaper_than_custom_lean": 0.0
+   },
+   "g431": {
+    "likely": 30108.5,
+    "p5_p50_p95": [
+     30985.5,
+     35951.9,
+     42031.1
+    ],
+    "minus_custom_lean": [
+     -3630.8,
+     -1257.8,
+     465.9
+    ],
+    "cheaper_than_custom_lean": 0.885
+   },
+   "servo+smart": {
+    "likely": 23429.1,
+    "p5_p50_p95": [
+     25283.9,
+     29442.5,
+     34501.9
+    ],
+    "minus_custom_lean": [
+     -11863.2,
+     -7889.7,
+     -4104.4
+    ],
+    "cheaper_than_custom_lean": 0.999
+   },
+   "servo+moteus": {
+    "likely": 27091.6,
+    "p5_p50_p95": [
+     28048.7,
+     32680.4,
+     38650.0
+    ],
+    "minus_custom_lean": [
+     -7136.0,
+     -4518.0,
+     -2336.2
+    ],
+    "cheaper_than_custom_lean": 1.0
+   },
+   "custom lean": {
+    "likely": 31468.3,
+    "p5_p50_p95": [
+     32054.8,
+     37385.3,
+     43585.7
+    ],
+    "minus_custom_lean": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cheaper_than_custom_lean": 0.0
+   },
+   "custom as costed": {
+    "likely": 38152.5,
+    "p5_p50_p95": [
+     38306.9,
+     44705.5,
+     51863.8
+    ],
+    "minus_custom_lean": [
+     5681.6,
+     7295.5,
+     9254.8
+    ],
+    "cheaper_than_custom_lean": 0.0
+   },
+   "custom per motor": {
+    "likely": 38434.1,
+    "p5_p50_p95": [
+     38577.7,
+     45002.5,
+     52210.3
+    ],
+    "minus_custom_lean": [
+     5970.1,
+     7592.9,
+     9571.8
+    ],
+    "cheaper_than_custom_lean": 0.0
+   },
+   "moteus per motor": {
+    "likely": 39780.6,
+    "p5_p50_p95": [
+     39793.5,
+     45413.0,
+     52462.9
+    ],
+    "minus_custom_lean": [
+     5926.6,
+     8204.2,
+     10511.3
+    ],
+    "cheaper_than_custom_lean": 0.0
+   },
+   "moteus x1 arms": {
+    "likely": 32441.4,
+    "p5_p50_p95": [
+     33069.3,
+     38135.6,
+     44442.9
+    ],
+    "minus_custom_lean": [
+     -1273.6,
+     978.2,
+     2709.8
+    ],
+    "cheaper_than_custom_lean": 0.245
+   }
+  },
+  "48 hands | 10": {
+   "moteus": {
+    "likely": 30419.9,
+    "p5_p50_p95": [
+     31048.7,
+     35957.0,
+     42102.9
+    ],
+    "minus_custom_lean": [
+     -1915.7,
+     91.8,
+     1679.5
+    ],
+    "cheaper_than_custom_lean": 0.468
+   },
+   "smart": {
+    "likely": 26122.0,
+    "p5_p50_p95": [
+     27561.5,
+     31755.6,
+     36886.2
+    ],
+    "minus_custom_lean": [
+     -8028.0,
+     -4271.5,
+     -528.2
+    ],
+    "cheaper_than_custom_lean": 0.97
+   },
+   "smart rs03": {
+    "likely": 25831.6,
+    "p5_p50_p95": [
+     27178.5,
+     31350.3,
+     36730.4
+    ],
+    "minus_custom_lean": [
+     -8382.0,
+     -4619.0,
+     -974.4
+    ],
+    "cheaper_than_custom_lean": 0.977
+   },
+   "sto": {
+    "likely": 36546.4,
+    "p5_p50_p95": [
+     36829.4,
+     42285.4,
+     49151.4
+    ],
+    "minus_custom_lean": [
+     4152.3,
+     6414.9,
+     8574.4
+    ],
+    "cheaper_than_custom_lean": 0.0
+   },
+   "g431": {
+    "likely": 29635.9,
+    "p5_p50_p95": [
+     30497.0,
+     35365.1,
+     41401.9
+    ],
+    "minus_custom_lean": [
+     -2601.2,
+     -506.4,
+     1095.1
+    ],
+    "cheaper_than_custom_lean": 0.689
+   },
+   "servo+smart": {
+    "likely": 23208.1,
+    "p5_p50_p95": [
+     25047.3,
+     29170.0,
+     34179.8
+    ],
+    "minus_custom_lean": [
+     -10727.4,
+     -6849.3,
+     -3136.9
+    ],
+    "cheaper_than_custom_lean": 0.998
+   },
+   "servo+moteus": {
+    "likely": 26619.0,
+    "p5_p50_p95": [
+     27565.3,
+     32153.1,
+     38097.4
+    ],
+    "minus_custom_lean": [
+     -6138.4,
+     -3763.3,
+     -1671.7
+    ],
+    "cheaper_than_custom_lean": 0.999
+   },
+   "custom lean": {
+    "likely": 30355.4,
+    "p5_p50_p95": [
+     30893.0,
+     36058.7,
+     42067.0
+    ],
+    "minus_custom_lean": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cheaper_than_custom_lean": 0.0
+   },
+   "custom as costed": {
+    "likely": 36537.1,
+    "p5_p50_p95": [
+     36749.3,
+     42795.0,
+     49662.6
+    ],
+    "minus_custom_lean": [
+     5231.0,
+     6727.7,
+     8428.6
+    ],
+    "cheaper_than_custom_lean": 0.0
+   },
+   "custom per motor": {
+    "likely": 36818.7,
+    "p5_p50_p95": [
+     37006.8,
+     43073.9,
+     49999.9
+    ],
+    "minus_custom_lean": [
+     5530.9,
+     7018.2,
+     8747.3
+    ],
+    "cheaper_than_custom_lean": 0.0
+   },
+   "moteus per motor": {
+    "likely": 38436.0,
+    "p5_p50_p95": [
+     38437.1,
+     43996.1,
+     50886.6
+    ],
+    "minus_custom_lean": [
+     6018.2,
+     8070.5,
+     10193.1
+    ],
+    "cheaper_than_custom_lean": 0.0
+   },
+   "moteus x1 arms": {
+    "likely": 31813.9,
+    "p5_p50_p95": [
+     32398.3,
+     37424.1,
+     43697.9
+    ],
+    "minus_custom_lean": [
+     -414.7,
+     1562.4,
+     3181.7
+    ],
+    "cheaper_than_custom_lean": 0.103
+   }
+  },
+  "48 hands | 100": {
+   "moteus": {
+    "likely": 30301.2,
+    "p5_p50_p95": [
+     30931.1,
+     35826.3,
+     41944.2
+    ],
+    "minus_custom_lean": [
+     -1919.5,
+     69.5,
+     1648.0
+    ],
+    "cheaper_than_custom_lean": 0.474
+   },
+   "smart": {
+    "likely": 26100.1,
+    "p5_p50_p95": [
+     27539.1,
+     31728.0,
+     36847.5
+    ],
+    "minus_custom_lean": [
+     -7940.1,
+     -4192.7,
+     -449.3
+    ],
+    "cheaper_than_custom_lean": 0.968
+   },
+   "smart rs03": {
+    "likely": 25809.7,
+    "p5_p50_p95": [
+     27147.9,
+     31323.1,
+     36688.6
+    ],
+    "minus_custom_lean": [
+     -8287.6,
+     -4540.4,
+     -903.0
+    ],
+    "cheaper_than_custom_lean": 0.974
+   },
+   "sto": {
+    "likely": 36524.5,
+    "p5_p50_p95": [
+     36798.0,
+     42254.8,
+     49112.5
+    ],
+    "minus_custom_lean": [
+     4250.2,
+     6490.2,
+     8655.9
+    ],
+    "cheaper_than_custom_lean": 0.0
+   },
+   "g431": {
+    "likely": 29517.1,
+    "p5_p50_p95": [
+     30376.5,
+     35229.4,
+     41262.5
+    ],
+    "minus_custom_lean": [
+     -2615.9,
+     -527.4,
+     1058.5
+    ],
+    "cheaper_than_custom_lean": 0.697
+   },
+   "servo+smart": {
+    "likely": 23186.2,
+    "p5_p50_p95": [
+     25026.7,
+     29143.2,
+     34151.7
+    ],
+    "minus_custom_lean": [
+     -10641.0,
+     -6773.3,
+     -3062.7
+    ],
+    "cheaper_than_custom_lean": 0.998
+   },
+   "servo+moteus": {
+    "likely": 26500.3,
+    "p5_p50_p95": [
+     27441.2,
+     32021.1,
+     37949.2
+    ],
+    "minus_custom_lean": [
+     -6147.8,
+     -3785.7,
+     -1700.0
+    ],
+    "cheaper_than_custom_lean": 0.999
+   },
+   "custom lean": {
+    "likely": 30265.0,
+    "p5_p50_p95": [
+     30798.6,
+     35948.5,
+     41931.8
+    ],
+    "minus_custom_lean": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cheaper_than_custom_lean": 0.0
+   },
+   "custom as costed": {
+    "likely": 36411.6,
+    "p5_p50_p95": [
+     36614.3,
+     42638.1,
+     49506.4
+    ],
+    "minus_custom_lean": [
+     5202.6,
+     6685.2,
+     8374.9
+    ],
+    "cheaper_than_custom_lean": 0.0
+   },
+   "custom per motor": {
+    "likely": 36693.2,
+    "p5_p50_p95": [
+     36888.6,
+     42927.2,
+     49844.9
+    ],
+    "minus_custom_lean": [
+     5501.8,
+     6981.1,
+     8689.0
+    ],
+    "cheaper_than_custom_lean": 0.0
+   },
+   "moteus per motor": {
+    "likely": 38246.3,
+    "p5_p50_p95": [
+     38253.6,
+     43791.1,
+     50666.1
+    ],
+    "minus_custom_lean": [
+     5944.6,
+     7971.7,
+     10073.7
+    ],
+    "cheaper_than_custom_lean": 0.0
+   },
+   "moteus x1 arms": {
+    "likely": 31791.9,
+    "p5_p50_p95": [
+     32379.4,
+     37399.5,
+     43666.7
+    ],
+    "minus_custom_lean": [
+     -318.1,
+     1641.3,
+     3253.1
+    ],
+    "cheaper_than_custom_lean": 0.091
+   }
+  }
+ },
+ "with_joint_stops": {
+  "24 | 1": {
+   "moteus": {
+    "likely": 19152.7,
+    "p5_p50_p95": [
+     19241.5,
+     22450.2,
+     26400.4
+    ],
+    "minus_custom_lean": [
+     -1732.8,
+     -313.1,
+     711.5
+    ],
+    "cheaper_than_custom_lean": 0.678
+   },
+   "smart": {
+    "likely": 16237.7,
+    "p5_p50_p95": [
+     16796.6,
+     19482.7,
+     22594.1
+    ],
+    "minus_custom_lean": [
+     -5911.2,
+     -3400.0,
+     -916.3
+    ],
+    "cheaper_than_custom_lean": 0.984
+   },
+   "smart rs03": {
+    "likely": 15947.3,
+    "p5_p50_p95": [
+     16360.4,
+     19095.1,
+     22298.5
+    ],
+    "minus_custom_lean": [
+     -6397.1,
+     -3773.2,
+     -1199.2
+    ],
+    "cheaper_than_custom_lean": 0.994
+   },
+   "sto": {
+    "likely": 25182.4,
+    "p5_p50_p95": [
+     24990.0,
+     28651.0,
+     33403.8
+    ],
+    "minus_custom_lean": [
+     4145.3,
+     5900.2,
+     7642.6
+    ],
+    "cheaper_than_custom_lean": 0.0
+   },
+   "g431": {
+    "likely": 18862.3,
+    "p5_p50_p95": [
+     19044.3,
+     22229.1,
+     26151.5
+    ],
+    "minus_custom_lean": [
+     -1953.8,
+     -525.0,
+     514.4
+    ],
+    "cheaper_than_custom_lean": 0.786
+   },
+   "servo+smart": {
+    "likely": 15295.0,
+    "p5_p50_p95": [
+     16015.4,
+     18647.0,
+     21739.6
+    ],
+    "minus_custom_lean": [
+     -6762.5,
+     -4215.8,
+     -1633.3
+    ],
+    "cheaper_than_custom_lean": 0.997
+   },
+   "servo+moteus": {
+    "likely": 17725.6,
+    "p5_p50_p95": [
+     17947.8,
+     20991.5,
+     24715.8
+    ],
+    "minus_custom_lean": [
+     -3254.2,
+     -1777.5,
+     -684.1
+    ],
+    "cheaper_than_custom_lean": 0.995
+   },
+   "custom lean": {
+    "likely": 19379.8,
+    "p5_p50_p95": [
+     19463.1,
+     22823.0,
+     26805.9
+    ],
+    "minus_custom_lean": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cheaper_than_custom_lean": 0.0
+   },
+   "custom as costed": {
+    "likely": 22476.6,
+    "p5_p50_p95": [
+     22321.0,
+     26172.7,
+     30592.0
+    ],
+    "minus_custom_lean": [
+     2393.8,
+     3311.9,
+     4428.7
+    ],
+    "cheaper_than_custom_lean": 0.0
+   },
+   "custom per motor": {
+    "likely": 22758.2,
+    "p5_p50_p95": [
+     22605.7,
+     26495.6,
+     30909.8
+    ],
+    "minus_custom_lean": [
+     2689.5,
+     3615.7,
+     4733.2
+    ],
+    "cheaper_than_custom_lean": 0.0
+   },
+   "moteus per motor": {
+    "likely": 23320.4,
+    "p5_p50_p95": [
+     23014.3,
+     26461.7,
+     30677.0
+    ],
+    "minus_custom_lean": [
+     2314.2,
+     3671.6,
+     4985.4
+    ],
+    "cheaper_than_custom_lean": 0.0
+   },
+   "moteus x1 arms": {
+    "likely": 19743.2,
+    "p5_p50_p95": [
+     19818.6,
+     23085.1,
+     27097.1
+    ],
+    "minus_custom_lean": [
+     -1093.3,
+     317.5,
+     1354.6
+    ],
+    "cheaper_than_custom_lean": 0.35
+   }
+  },
+  "48 | 1": {
+   "moteus": {
+    "likely": 37452.6,
+    "p5_p50_p95": [
+     37636.7,
+     43881.1,
+     51629.1
+    ],
+    "minus_custom_lean": [
+     -1998.2,
+     422.3,
+     2252.8
+    ],
+    "cheaper_than_custom_lean": 0.38
+   },
+   "smart": {
+    "likely": 32135.9,
+    "p5_p50_p95": [
+     33198.8,
+     38534.9,
+     44687.4
+    ],
+    "minus_custom_lean": [
+     -10027.3,
+     -5185.6,
+     -275.0
+    ],
+    "cheaper_than_custom_lean": 0.955
+   },
+   "smart rs03": {
+    "likely": 31555.1,
+    "p5_p50_p95": [
+     32299.1,
+     37800.5,
+     44072.4
+    ],
+    "minus_custom_lean": [
+     -10889.3,
+     -5911.0,
+     -901.7
+    ],
+    "cheaper_than_custom_lean": 0.974
+   },
+   "sto": {
+    "likely": 49705.5,
+    "p5_p50_p95": [
+     49245.4,
+     56519.2,
+     65946.9
+    ],
+    "minus_custom_lean": [
+     9787.5,
+     13073.6,
+     16507.8
+    ],
+    "cheaper_than_custom_lean": 0.0
+   },
+   "g431": {
+    "likely": 36934.7,
+    "p5_p50_p95": [
+     37278.0,
+     43544.0,
+     51267.5
+    ],
+    "minus_custom_lean": [
+     -2352.1,
+     75.7,
+     1897.1
+    ],
+    "cheaper_than_custom_lean": 0.477
+   },
+   "servo+smart": {
+    "likely": 30207.6,
+    "p5_p50_p95": [
+     31672.7,
+     36826.2,
+     42907.3
+    ],
+    "minus_custom_lean": [
+     -11809.7,
+     -6818.9,
+     -1873.1
+    ],
+    "cheaper_than_custom_lean": 0.989
+   },
+   "servo+moteus": {
+    "likely": 34662.0,
+    "p5_p50_p95": [
+     35038.1,
+     41044.3,
+     48342.4
+    ],
+    "minus_custom_lean": [
+     -4963.7,
+     -2430.9,
+     -486.8
+    ],
+    "cheaper_than_custom_lean": 0.979
+   },
+   "custom lean": {
+    "likely": 37025.5,
+    "p5_p50_p95": [
+     37092.5,
+     43592.3,
+     51258.5
+    ],
+    "minus_custom_lean": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cheaper_than_custom_lean": 0.0
+   },
+   "custom as costed": {
+    "likely": 42945.2,
+    "p5_p50_p95": [
+     42629.2,
+     50014.3,
+     58455.8
+    ],
+    "minus_custom_lean": [
+     4660.2,
+     6335.6,
+     8352.9
+    ],
+    "cheaper_than_custom_lean": 0.0
+   },
+   "custom per motor": {
+    "likely": 43508.4,
+    "p5_p50_p95": [
+     43187.4,
+     50627.4,
+     59094.2
+    ],
+    "minus_custom_lean": [
+     5231.4,
+     6936.1,
+     8957.9
+    ],
+    "cheaper_than_custom_lean": 0.0
+   },
+   "moteus per motor": {
+    "likely": 44981.4,
+    "p5_p50_p95": [
+     44434.4,
+     51158.0,
+     59402.2
+    ],
+    "minus_custom_lean": [
+     5242.6,
+     7620.5,
+     9966.0
+    ],
+    "cheaper_than_custom_lean": 0.0
+   },
+   "moteus x1 arms": {
+    "likely": 38982.0,
+    "p5_p50_p95": [
+     39151.2,
+     45534.6,
+     53427.9
+    ],
+    "minus_custom_lean": [
+     -372.0,
+     2065.3,
+     3934.2
+    ],
+    "cheaper_than_custom_lean": 0.093
+   }
+  },
+  "48 hands | 1": {
+   "moteus": {
+    "likely": 31589.2,
+    "p5_p50_p95": [
+     32354.6,
+     37355.3,
+     43763.2
+    ],
+    "minus_custom_lean": [
+     -2539.7,
+     -253.9,
+     1479.4
+    ],
+    "cheaper_than_custom_lean": 0.588
+   },
+   "smart": {
+    "likely": 26343.0,
+    "p5_p50_p95": [
+     27808.7,
+     32038.2,
+     37192.6
+    ],
+    "minus_custom_lean": [
+     -9651.6,
+     -5776.8,
+     -1957.1
+    ],
+    "cheaper_than_custom_lean": 0.99
+   },
+   "smart rs03": {
+    "likely": 26052.6,
+    "p5_p50_p95": [
+     27481.9,
+     31633.1,
+     37047.1
+    ],
+    "minus_custom_lean": [
+     -9999.1,
+     -6145.9,
+     -2370.1
+    ],
+    "cheaper_than_custom_lean": 0.994
+   },
+   "sto": {
+    "likely": 37618.9,
+    "p5_p50_p95": [
+     38036.7,
+     43549.3,
+     50649.4
+    ],
+    "minus_custom_lean": [
+     3526.6,
+     5941.3,
+     8243.8
+    ],
+    "cheaper_than_custom_lean": 0.0
+   },
+   "g431": {
+    "likely": 30812.3,
+    "p5_p50_p95": [
+     31860.5,
+     36884.7,
+     43001.5
+    ],
+    "minus_custom_lean": [
+     -3104.8,
+     -779.9,
+     987.0
+    ],
+    "cheaper_than_custom_lean": 0.762
+   },
+   "servo+smart": {
+    "likely": 23429.1,
+    "p5_p50_p95": [
+     25283.9,
+     29442.5,
+     34501.9
+    ],
+    "minus_custom_lean": [
+     -12376.3,
+     -8383.6,
+     -4506.1
+    ],
+    "cheaper_than_custom_lean": 0.999
+   },
+   "servo+moteus": {
+    "likely": 27381.9,
+    "p5_p50_p95": [
+     28364.4,
+     33064.0,
+     38996.8
+    ],
+    "minus_custom_lean": [
+     -7221.7,
+     -4594.7,
+     -2398.1
+    ],
+    "cheaper_than_custom_lean": 1.0
+   },
+   "custom lean": {
+    "likely": 31802.1,
+    "p5_p50_p95": [
+     32419.6,
+     37812.6,
+     44050.9
+    ],
+    "minus_custom_lean": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cheaper_than_custom_lean": 0.0
+   },
+   "custom as costed": {
+    "likely": 38152.5,
+    "p5_p50_p95": [
+     38306.9,
+     44705.5,
+     51863.8
+    ],
+    "minus_custom_lean": [
+     5235.0,
+     6829.4,
+     8727.5
+    ],
+    "cheaper_than_custom_lean": 0.0
+   },
+   "custom per motor": {
+    "likely": 38434.1,
+    "p5_p50_p95": [
+     38577.7,
+     45002.5,
+     52210.3
+    ],
+    "minus_custom_lean": [
+     5524.9,
+     7126.9,
+     9056.3
+    ],
+    "cheaper_than_custom_lean": 0.0
+   },
+   "moteus per motor": {
+    "likely": 39780.6,
+    "p5_p50_p95": [
+     39793.5,
+     45413.0,
+     52462.9
+    ],
+    "minus_custom_lean": [
+     5495.5,
+     7746.9,
+     10026.2
+    ],
+    "cheaper_than_custom_lean": 0.0
+   },
+   "moteus x1 arms": {
+    "likely": 33021.9,
+    "p5_p50_p95": [
+     33770.4,
+     38893.7,
+     45365.0
+    ],
+    "minus_custom_lean": [
+     -1004.1,
+     1290.7,
+     3087.6
+    ],
+    "cheaper_than_custom_lean": 0.187
+   }
+  }
+ },
+ "groups": {
+  "24": {
+   "moteus": {
+    "drives and actuators": 2704.0,
+    "motors and gears": 5360.0,
+    "position sensors": 576.0,
+    "force sensors and their electronics": 2917.0,
+    "supervisor cards and clamps": 1364.6,
+    "brakes": 960.0,
+    "wiring, bus and main power": 1778.0,
+    "mounts and fans": 616.0,
+    "labour": 468.0,
+    "spares": 406.9,
+    "landed cost": 1668.3,
+    "total": 18818.8
+   },
+   "smart": {
+    "drives and actuators": 4200.0,
+    "motors and gears": 0.0,
+    "position sensors": 0.0,
+    "force sensors and their electronics": 2917.0,
+    "supervisor cards and clamps": 1364.6,
+    "brakes": 3400.0,
+    "wiring, bus and main power": 1538.0,
+    "mounts and fans": 360.0,
+    "labour": 468.0,
+    "spares": 556.5,
+    "landed cost": 1433.6,
+    "total": 16237.7
+   },
+   "smart rs03": {
+    "drives and actuators": 3960.0,
+    "motors and gears": 0.0,
+    "position sensors": 0.0,
+    "force sensors and their electronics": 2917.0,
+    "supervisor cards and clamps": 1364.6,
+    "brakes": 3400.0,
+    "wiring, bus and main power": 1538.0,
+    "mounts and fans": 360.0,
+    "labour": 468.0,
+    "spares": 532.5,
+    "landed cost": 1407.2,
+    "total": 15947.3
+   },
+   "sto": {
+    "drives and actuators": 7687.2,
+    "motors and gears": 5360.0,
+    "position sensors": 576.0,
+    "force sensors and their electronics": 2917.0,
+    "supervisor cards and clamps": 1364.6,
+    "brakes": 960.0,
+    "wiring, bus and main power": 1778.0,
+    "mounts and fans": 616.0,
+    "labour": 468.0,
+    "spares": 905.2,
+    "landed cost": 2216.4,
+    "total": 24848.4
+   },
+   "g431": {
+    "drives and actuators": 2424.0,
+    "motors and gears": 5360.0,
+    "position sensors": 576.0,
+    "force sensors and their electronics": 2917.0,
+    "supervisor cards and clamps": 1364.6,
+    "brakes": 960.0,
+    "wiring, bus and main power": 1778.0,
+    "mounts and fans": 616.0,
+    "labour": 468.0,
+    "spares": 378.9,
+    "landed cost": 1637.5,
+    "total": 18480.0
+   },
+   "servo+smart": {
+    "drives and actuators": 3420.0,
+    "motors and gears": 0.0,
+    "position sensors": 0.0,
+    "force sensors and their electronics": 2917.0,
+    "supervisor cards and clamps": 1364.6,
+    "brakes": 3400.0,
+    "wiring, bus and main power": 1539.0,
+    "mounts and fans": 360.0,
+    "labour": 468.0,
+    "spares": 478.5,
+    "landed cost": 1347.9,
+    "total": 15295.0
+   },
+   "servo+moteus": {
+    "drives and actuators": 2372.0,
+    "motors and gears": 4800.0,
+    "position sensors": 384.0,
+    "force sensors and their electronics": 2917.0,
+    "supervisor cards and clamps": 1364.6,
+    "brakes": 960.0,
+    "wiring, bus and main power": 1699.0,
+    "mounts and fans": 616.0,
+    "labour": 468.0,
+    "spares": 373.7,
+    "landed cost": 1548.6,
+    "total": 17502.9
+   },
+   "custom lean": {
+    "drives and actuators": 3569.0,
+    "motors and gears": 5360.0,
+    "position sensors": 768.0,
+    "force sensors and their electronics": 2440.0,
+    "supervisor cards and clamps": 1044.6,
+    "brakes": 960.0,
+    "wiring, bus and main power": 1802.0,
+    "mounts and fans": 616.0,
+    "labour": 468.0,
+    "spares": 461.4,
+    "landed cost": 1702.1,
+    "total": 19191.1
+   },
+   "custom as costed": {
+    "drives and actuators": 5561.2,
+    "motors and gears": 5360.0,
+    "position sensors": 1080.0,
+    "force sensors and their electronics": 2440.0,
+    "supervisor cards and clamps": 1716.8,
+    "brakes": 960.0,
+    "wiring, bus and main power": 1802.0,
+    "mounts and fans": 360.0,
+    "labour": 468.0,
+    "spares": 727.8,
+    "landed cost": 2000.8,
+    "total": 22476.6
+   },
+   "custom per motor": {
+    "drives and actuators": 5561.2,
+    "motors and gears": 5360.0,
+    "position sensors": 1080.0,
+    "force sensors and their electronics": 2440.0,
+    "supervisor cards and clamps": 1716.8,
+    "brakes": 960.0,
+    "wiring, bus and main power": 1802.0,
+    "mounts and fans": 616.0,
+    "labour": 468.0,
+    "spares": 727.8,
+    "landed cost": 2026.4,
+    "total": 22758.2
+   },
+   "moteus per motor": {
+    "drives and actuators": 2704.0,
+    "motors and gears": 5360.0,
+    "position sensors": 576.0,
+    "force sensors and their electronics": 2440.0,
+    "supervisor cards and clamps": 5518.7,
+    "brakes": 960.0,
+    "wiring, bus and main power": 1778.0,
+    "mounts and fans": 616.0,
+    "labour": 468.0,
+    "spares": 822.3,
+    "landed cost": 2077.5,
+    "total": 23320.4
+   },
+   "moteus x1 arms": {
+    "drives and actuators": 3192.0,
+    "motors and gears": 5360.0,
+    "position sensors": 576.0,
+    "force sensors and their electronics": 2917.0,
+    "supervisor cards and clamps": 1364.6,
+    "brakes": 960.0,
+    "wiring, bus and main power": 1778.0,
+    "mounts and fans": 616.0,
+    "labour": 468.0,
+    "spares": 455.7,
+    "landed cost": 1721.9,
+    "total": 19409.2
+   }
+  },
+  "48": {
+   "moteus": {
+    "drives and actuators": 5056.0,
+    "motors and gears": 10720.0,
+    "position sensors": 1152.0,
+    "force sensors and their electronics": 5834.0,
+    "supervisor cards and clamps": 2448.7,
+    "brakes": 1920.0,
+    "wiring, bus and main power": 3556.0,
+    "mounts and fans": 1232.0,
+    "labour": 936.0,
+    "spares": 750.5,
+    "landed cost": 3266.9,
+    "total": 36872.1
+   },
+   "smart": {
+    "drives and actuators": 8400.0,
+    "motors and gears": 0.0,
+    "position sensors": 0.0,
+    "force sensors and their electronics": 5834.0,
+    "supervisor cards and clamps": 2448.7,
+    "brakes": 6800.0,
+    "wiring, bus and main power": 3076.0,
+    "mounts and fans": 720.0,
+    "labour": 936.0,
+    "spares": 1084.9,
+    "landed cost": 2836.4,
+    "total": 32135.9
+   },
+   "smart rs03": {
+    "drives and actuators": 7920.0,
+    "motors and gears": 0.0,
+    "position sensors": 0.0,
+    "force sensors and their electronics": 5834.0,
+    "supervisor cards and clamps": 2448.7,
+    "brakes": 6800.0,
+    "wiring, bus and main power": 3076.0,
+    "mounts and fans": 720.0,
+    "labour": 936.0,
+    "spares": 1036.9,
+    "landed cost": 2783.6,
+    "total": 31555.1
+   },
+   "sto": {
+    "drives and actuators": 15182.4,
+    "motors and gears": 10720.0,
+    "position sensors": 1152.0,
+    "force sensors and their electronics": 5834.0,
+    "supervisor cards and clamps": 2448.7,
+    "brakes": 1920.0,
+    "wiring, bus and main power": 3556.0,
+    "mounts and fans": 1232.0,
+    "labour": 936.0,
+    "spares": 1763.1,
+    "landed cost": 4380.8,
+    "total": 49125.0
+   },
+   "g431": {
+    "drives and actuators": 4560.0,
+    "motors and gears": 10720.0,
+    "position sensors": 1152.0,
+    "force sensors and their electronics": 5834.0,
+    "supervisor cards and clamps": 2448.7,
+    "brakes": 1920.0,
+    "wiring, bus and main power": 3556.0,
+    "mounts and fans": 1232.0,
+    "labour": 936.0,
+    "spares": 700.9,
+    "landed cost": 3212.4,
+    "total": 36271.9
+   },
+   "servo+smart": {
+    "drives and actuators": 6840.0,
+    "motors and gears": 0.0,
+    "position sensors": 0.0,
+    "force sensors and their electronics": 5834.0,
+    "supervisor cards and clamps": 2448.7,
+    "brakes": 6800.0,
+    "wiring, bus and main power": 3039.0,
+    "mounts and fans": 720.0,
+    "labour": 936.0,
+    "spares": 928.9,
+    "landed cost": 2661.1,
+    "total": 30207.6
+   },
+   "servo+moteus": {
+    "drives and actuators": 4456.0,
+    "motors and gears": 9600.0,
+    "position sensors": 768.0,
+    "force sensors and their electronics": 5834.0,
+    "supervisor cards and clamps": 2448.7,
+    "brakes": 1920.0,
+    "wiring, bus and main power": 3359.0,
+    "mounts and fans": 1232.0,
+    "labour": 936.0,
+    "spares": 690.5,
+    "landed cost": 3030.8,
+    "total": 34275.0
+   },
+   "custom lean": {
+    "drives and actuators": 6021.5,
+    "motors and gears": 10720.0,
+    "position sensors": 1536.0,
+    "force sensors and their electronics": 4880.0,
+    "supervisor cards and clamps": 1808.7,
+    "brakes": 1920.0,
+    "wiring, bus and main power": 3604.0,
+    "mounts and fans": 1232.0,
+    "labour": 936.0,
+    "spares": 783.0,
+    "landed cost": 3250.5,
+    "total": 36691.7
+   },
+   "custom as costed": {
+    "drives and actuators": 9462.9,
+    "motors and gears": 10720.0,
+    "position sensors": 2160.0,
+    "force sensors and their electronics": 4880.0,
+    "supervisor cards and clamps": 3433.6,
+    "brakes": 1920.0,
+    "wiring, bus and main power": 3604.0,
+    "mounts and fans": 720.0,
+    "labour": 936.0,
+    "spares": 1289.7,
+    "landed cost": 3819.0,
+    "total": 42945.2
+   },
+   "custom per motor": {
+    "drives and actuators": 9462.9,
+    "motors and gears": 10720.0,
+    "position sensors": 2160.0,
+    "force sensors and their electronics": 4880.0,
+    "supervisor cards and clamps": 3433.6,
+    "brakes": 1920.0,
+    "wiring, bus and main power": 3604.0,
+    "mounts and fans": 1232.0,
+    "labour": 936.0,
+    "spares": 1289.7,
+    "landed cost": 3870.2,
+    "total": 43508.4
+   },
+   "moteus per motor": {
+    "drives and actuators": 5056.0,
+    "motors and gears": 10720.0,
+    "position sensors": 1152.0,
+    "force sensors and their electronics": 4880.0,
+    "supervisor cards and clamps": 10017.9,
+    "brakes": 1920.0,
+    "wiring, bus and main power": 3556.0,
+    "mounts and fans": 1232.0,
+    "labour": 936.0,
+    "spares": 1507.4,
+    "landed cost": 4004.1,
+    "total": 44981.4
+   },
+   "moteus x1 arms": {
+    "drives and actuators": 6320.0,
+    "motors and gears": 10720.0,
+    "position sensors": 1152.0,
+    "force sensors and their electronics": 5834.0,
+    "supervisor cards and clamps": 2448.7,
+    "brakes": 1920.0,
+    "wiring, bus and main power": 3556.0,
+    "mounts and fans": 1232.0,
+    "labour": 936.0,
+    "spares": 876.9,
+    "landed cost": 3406.0,
+    "total": 38401.5
+   }
+  },
+  "48 hands": {
+   "moteus": {
+    "drives and actuators": 4336.0,
+    "motors and gears": 8240.0,
+    "position sensors": 1152.0,
+    "force sensors and their electronics": 5114.0,
+    "supervisor cards and clamps": 1901.1,
+    "brakes": 1440.0,
+    "wiring, bus and main power": 3556.0,
+    "mounts and fans": 976.0,
+    "labour": 936.0,
+    "spares": 623.7,
+    "landed cost": 2733.9,
+    "total": 31008.7
+   },
+   "smart": {
+    "drives and actuators": 7360.0,
+    "motors and gears": 0.0,
+    "position sensors": 0.0,
+    "force sensors and their electronics": 5114.0,
+    "supervisor cards and clamps": 1901.1,
+    "brakes": 4000.0,
+    "wiring, bus and main power": 3076.0,
+    "mounts and fans": 720.0,
+    "labour": 936.0,
+    "spares": 926.1,
+    "landed cost": 2309.7,
+    "total": 26343.0
+   },
+   "smart rs03": {
+    "drives and actuators": 7120.0,
+    "motors and gears": 0.0,
+    "position sensors": 0.0,
+    "force sensors and their electronics": 5114.0,
+    "supervisor cards and clamps": 1901.1,
+    "brakes": 4000.0,
+    "wiring, bus and main power": 3076.0,
+    "mounts and fans": 720.0,
+    "labour": 936.0,
+    "spares": 902.1,
+    "landed cost": 2283.3,
+    "total": 26052.6
+   },
+   "sto": {
+    "drives and actuators": 9319.2,
+    "motors and gears": 8240.0,
+    "position sensors": 1152.0,
+    "force sensors and their electronics": 5114.0,
+    "supervisor cards and clamps": 1901.1,
+    "brakes": 1440.0,
+    "wiring, bus and main power": 3556.0,
+    "mounts and fans": 976.0,
+    "labour": 936.0,
+    "spares": 1122.0,
+    "landed cost": 3282.0,
+    "total": 37038.4
+   },
+   "g431": {
+    "drives and actuators": 3592.0,
+    "motors and gears": 8240.0,
+    "position sensors": 1152.0,
+    "force sensors and their electronics": 5114.0,
+    "supervisor cards and clamps": 1901.1,
+    "brakes": 1440.0,
+    "wiring, bus and main power": 3556.0,
+    "mounts and fans": 976.0,
+    "labour": 936.0,
+    "spares": 549.3,
+    "landed cost": 2652.0,
+    "total": 30108.5
+   },
+   "servo+smart": {
+    "drives and actuators": 5020.0,
+    "motors and gears": 0.0,
+    "position sensors": 0.0,
+    "force sensors and their electronics": 5114.0,
+    "supervisor cards and clamps": 1901.1,
+    "brakes": 4000.0,
+    "wiring, bus and main power": 3001.0,
+    "mounts and fans": 720.0,
+    "labour": 936.0,
+    "spares": 692.1,
+    "landed cost": 2044.8,
+    "total": 23429.1
+   },
+   "servo+moteus": {
+    "drives and actuators": 3436.0,
+    "motors and gears": 6560.0,
+    "position sensors": 576.0,
+    "force sensors and their electronics": 5114.0,
+    "supervisor cards and clamps": 1901.1,
+    "brakes": 1440.0,
+    "wiring, bus and main power": 3241.0,
+    "mounts and fans": 976.0,
+    "labour": 936.0,
+    "spares": 533.7,
+    "landed cost": 2377.8,
+    "total": 27091.6
+   },
+   "custom lean": {
+    "drives and actuators": 5670.3,
+    "motors and gears": 8240.0,
+    "position sensors": 1536.0,
+    "force sensors and their electronics": 4160.0,
+    "supervisor cards and clamps": 1421.1,
+    "brakes": 1440.0,
+    "wiring, bus and main power": 3604.0,
+    "mounts and fans": 976.0,
+    "labour": 936.0,
+    "spares": 709.1,
+    "landed cost": 2775.7,
+    "total": 31468.3
+   },
+   "custom as costed": {
+    "drives and actuators": 8847.5,
+    "motors and gears": 8240.0,
+    "position sensors": 2160.0,
+    "force sensors and their electronics": 4160.0,
+    "supervisor cards and clamps": 3433.6,
+    "brakes": 1440.0,
+    "wiring, bus and main power": 3604.0,
+    "mounts and fans": 720.0,
+    "labour": 936.0,
+    "spares": 1228.1,
+    "landed cost": 3383.3,
+    "total": 38152.5
+   },
+   "custom per motor": {
+    "drives and actuators": 8847.5,
+    "motors and gears": 8240.0,
+    "position sensors": 2160.0,
+    "force sensors and their electronics": 4160.0,
+    "supervisor cards and clamps": 3433.6,
+    "brakes": 1440.0,
+    "wiring, bus and main power": 3604.0,
+    "mounts and fans": 976.0,
+    "labour": 936.0,
+    "spares": 1228.1,
+    "landed cost": 3408.9,
+    "total": 38434.1
+   },
+   "moteus per motor": {
+    "drives and actuators": 4336.0,
+    "motors and gears": 8240.0,
+    "position sensors": 1152.0,
+    "force sensors and their electronics": 4160.0,
+    "supervisor cards and clamps": 10017.9,
+    "brakes": 1440.0,
+    "wiring, bus and main power": 3556.0,
+    "mounts and fans": 976.0,
+    "labour": 936.0,
+    "spares": 1435.4,
+    "landed cost": 3531.3,
+    "total": 39780.6
+   },
+   "moteus x1 arms": {
+    "drives and actuators": 5520.0,
+    "motors and gears": 8240.0,
+    "position sensors": 1152.0,
+    "force sensors and their electronics": 5114.0,
+    "supervisor cards and clamps": 1901.1,
+    "brakes": 1440.0,
+    "wiring, bus and main power": 3556.0,
+    "mounts and fans": 976.0,
+    "labour": 936.0,
+    "spares": 742.1,
+    "landed cost": 2864.1,
+    "total": 32441.4
+   }
+  }
+ },
+ "one_off": {
+  "moteus": {
+   "likely": 42500.0,
+   "likely_with_joint_stops": 60500.0,
+   "p5_p50_p95": [
+    35166.9,
+    60266.3,
+    98694.8
+   ]
+  },
+  "smart": {
+   "likely": 42500.0,
+   "likely_with_joint_stops": 42500.0,
+   "p5_p50_p95": [
+    35166.9,
+    60266.3,
+    98694.8
+   ]
+  },
+  "smart rs03": {
+   "likely": 42500.0,
+   "likely_with_joint_stops": 42500.0,
+   "p5_p50_p95": [
+    35166.9,
+    60266.3,
+    98694.8
+   ]
+  },
+  "sto": {
+   "likely": 42500.0,
+   "likely_with_joint_stops": 60500.0,
+   "p5_p50_p95": [
+    35166.9,
+    60266.3,
+    98694.8
+   ]
+  },
+  "g431": {
+   "likely": 92500.0,
+   "likely_with_joint_stops": 110500.0,
+   "p5_p50_p95": [
+    86192.7,
+    141937.2,
+    217878.1
+   ]
+  },
+  "servo+smart": {
+   "likely": 42500.0,
+   "likely_with_joint_stops": 42500.0,
+   "p5_p50_p95": [
+    35166.9,
+    60266.3,
+    98694.8
+   ]
+  },
+  "servo+moteus": {
+   "likely": 42500.0,
+   "likely_with_joint_stops": 60500.0,
+   "p5_p50_p95": [
+    35166.9,
+    60266.3,
+    98694.8
+   ]
+  },
+  "custom lean": {
+   "likely": 432500.0,
+   "likely_with_joint_stops": 450500.0,
+   "p5_p50_p95": [
+    390733.9,
+    594693.0,
+    905642.8
+   ]
+  },
+  "custom as costed": {
+   "likely": 432500.0,
+   "likely_with_joint_stops": 432500.0,
+   "p5_p50_p95": [
+    390733.9,
+    594693.0,
+    905642.8
+   ]
+  },
+  "custom per motor": {
+   "likely": 432500.0,
+   "likely_with_joint_stops": 432500.0,
+   "p5_p50_p95": [
+    390733.9,
+    594693.0,
+    905642.8
+   ]
+  },
+  "moteus per motor": {
+   "likely": 42500.0,
+   "likely_with_joint_stops": 42500.0,
+   "p5_p50_p95": [
+    35166.9,
+    60266.3,
+    98694.8
+   ]
+  },
+  "moteus x1 arms": {
+   "likely": 42500.0,
+   "likely_with_joint_stops": 60500.0,
+   "p5_p50_p95": [
+    35166.9,
+    60266.3,
+    98694.8
+   ]
+  }
+ },
+ "equal_terms_24": {
+  "one card per branch": {
+   "capacitors on both": {
+    "moteus": 18818.8,
+    "custom": 19191.1,
+    "custom_saves_per_robot": {
+     "1": -372.3,
+     "10": 459.7,
+     "100": 369.0
+    },
+    "moteus_cheaper_at_10": 0.24,
+    "robots_to_repay": {
+     "25000": 69,
+     "100000": 270,
+     "251000": 680,
+     "390000": 1100
+    }
+   },
+   "no extra capacitors on moteus": {
+    "moteus": 18431.6,
+    "custom": 19191.1,
+    "custom_saves_per_robot": {
+     "1": -759.5,
+     "10": 72.5,
+     "100": -18.2
+    },
+    "moteus_cheaper_at_10": 0.486,
+    "robots_to_repay": {
+     "25000": null,
+     "100000": null,
+     "251000": null,
+     "390000": null
+    }
+   }
+  },
+  "branch card plus a stop per joint": {
+   "capacitors on both": {
+    "moteus": 19152.7,
+    "custom": 19379.8,
+    "custom_saves_per_robot": {
+     "1": -227.1,
+     "10": 532.3,
+     "100": 427.1
+    },
+    "moteus_cheaper_at_10": 0.201,
+    "robots_to_repay": {
+     "25000": 59,
+     "100000": 240,
+     "251000": 590,
+     "390000": 910
+    }
+   },
+   "no extra capacitors on moteus": {
+    "moteus": 18765.5,
+    "custom": 19379.8,
+    "custom_saves_per_robot": {
+     "1": -614.3,
+     "10": 145.1,
+     "100": 39.9
+    },
+    "moteus_cheaper_at_10": 0.424,
+    "robots_to_repay": {
+     "25000": 560,
+     "100000": 2300,
+     "251000": null,
+     "390000": null
+    }
+   }
+  },
+  "the same, x1 on arms": {
+   "capacitors on both": {
+    "moteus": 19743.2,
+    "custom": 19379.8,
+    "custom_saves_per_robot": {
+     "1": 363.4,
+     "10": 1103.4,
+     "100": 1172.4
+    },
+    "moteus_cheaper_at_10": 0.036,
+    "robots_to_repay": {
+     "25000": 22,
+     "100000": 86,
+     "251000": 220,
+     "390000": 340
+    }
+   },
+   "no extra capacitors on moteus": {
+    "moteus": 19356.0,
+    "custom": 19379.8,
+    "custom_saves_per_robot": {
+     "1": -23.8,
+     "10": 716.2,
+     "100": 785.2
+    },
+    "moteus_cheaper_at_10": 0.139,
+    "robots_to_repay": {
+     "25000": 33,
+     "100000": 130,
+     "251000": 320,
+     "390000": 500
+    }
+   }
+  },
+  "protection on every motor": {
+   "capacitors on both": {
+    "moteus": 23320.4,
+    "custom": 22758.2,
+    "custom_saves_per_robot": {
+     "1": 562.2,
+     "10": 995.7,
+     "100": 856.5
+    },
+    "moteus_cheaper_at_10": 0.228,
+    "robots_to_repay": {
+     "25000": 30,
+     "100000": 120,
+     "251000": 300,
+     "390000": 460
+    }
+   }
+  }
+ },
+ "dear_actuators_24": {
+  "698.9": {
+   "total": 22749.5,
+   "robots_to_repay": 83
+  },
+  "798.9": {
+   "total": 23717.5,
+   "robots_to_repay": 69
+  }
+ },
+ "sensitivity": {
+  "servo+smart total": [
+   {
+    "line": "landed",
+    "at_low": 13947.1,
+    "at_high": 19338.7,
+    "swing": 5391.6
+   },
+   {
+    "line": "brake_heavy_out",
+    "at_low": 13755.0,
+    "at_high": 16835.0,
+    "swing": 3080.0
+   },
+   {
+    "line": "force_H",
+    "at_low": 14635.0,
+    "at_high": 16615.0,
+    "swing": 1980.0
+   },
+   {
+    "line": "brake_arm_out",
+    "at_low": 14978.2,
+    "at_high": 16747.0,
+    "swing": 1768.8
+   },
+   {
+    "line": "rs04",
+    "at_low": 14762.6,
+    "at_high": 16117.8,
+    "swing": 1355.2
+   },
+   {
+    "line": "sup_scale",
+    "at_low": 14874.1,
+    "at_high": 16136.8,
+    "swing": 1262.7
+   },
+   {
+    "line": "force_A",
+    "at_low": 14881.4,
+    "at_high": 16131.0,
+    "swing": 1249.6
+   },
+   {
+    "line": "harness",
+    "at_low": 14872.6,
+    "at_high": 16027.6,
+    "swing": 1155.0
+   },
+   {
+    "line": "servo_F",
+    "at_low": 15193.4,
+    "at_high": 16093.6,
+    "swing": 900.2
+   },
+   {
+    "line": "minutes",
+    "at_low": 15097.0,
+    "at_high": 15907.0,
+    "swing": 810.0
+   }
+  ],
+  "moteus minus custom lean": [
+   {
+    "line": "card_scale",
+    "at_low": 1114.4,
+    "at_high": -1177.1,
+    "swing": 2291.5
+   },
+   {
+    "line": "port",
+    "at_low": 323.3,
+    "at_high": 1128.5,
+    "swing": 805.2
+   },
+   {
+    "line": "adc",
+    "at_low": 301.3,
+    "at_high": 934.9,
+    "swing": 633.6
+   },
+   {
+    "line": "bank",
+    "at_low": 266.1,
+    "at_high": 750.1,
+    "swing": 484.0
+   },
+   {
+    "line": "enc_chip",
+    "at_low": 565.3,
+    "at_high": 274.9,
+    "swing": 290.4
+   },
+   {
+    "line": "gateway",
+    "at_low": 532.3,
+    "at_high": 301.3,
+    "swing": 231.0
+   },
+   {
+    "line": "x1",
+    "at_low": 362.9,
+    "at_high": 556.5,
+    "swing": 193.6
+   },
+   {
+    "line": "landed",
+    "at_low": 417.9,
+    "at_high": 585.0,
+    "swing": 167.1
+   },
+   {
+    "line": "r4",
+    "at_low": 382.2,
+    "at_high": 537.1,
+    "swing": 154.9
+   },
+   {
+    "line": "hub",
+    "at_low": 426.6,
+    "at_high": 548.8,
+    "swing": 122.2
+   }
+  ],
+  "servo+smart minus custom lean": [
+   {
+    "line": "motor_H",
+    "at_low": -827.1,
+    "at_high": -4523.1,
+    "swing": 3696.0
+   },
+   {
+    "line": "brake_heavy_out",
+    "at_low": -4391.1,
+    "at_high": -1311.1,
+    "swing": 3080.0
+   },
+   {
+    "line": "card_scale",
+    "at_low": -2196.4,
+    "at_high": -4487.9,
+    "swing": 2291.5
+   },
+   {
+    "line": "brake_motor",
+    "at_low": -2379.4,
+    "at_high": -4611.1,
+    "swing": 2231.7
+   },
+   {
+    "line": "motor_A",
+    "at_low": -1707.1,
+    "at_high": -3819.1,
+    "swing": 2112.0
+   },
+   {
+    "line": "brake_arm_out",
+    "at_low": -3167.9,
+    "at_high": -1399.1,
+    "swing": 1768.8
+   },
+   {
+    "line": "rs04",
+    "at_low": -3383.5,
+    "at_high": -2028.3,
+    "swing": 1355.2
+   },
+   {
+    "line": "landed",
+    "at_low": -2591.9,
+    "at_high": -3628.7,
+    "swing": 1036.8
+   },
+   {
+    "line": "motor_F",
+    "at_low": -2543.1,
+    "at_high": -3467.1,
+    "swing": 924.0
+   },
+   {
+    "line": "servo_F",
+    "at_low": -2952.8,
+    "at_high": -2052.5,
+    "swing": 900.2
+   }
+  ]
+ },
+ "crossover": {
+  "24": {
+   "moteus": {
+    "likely": 1100,
+    "wins_by_100": 0.0,
+    "wins_by_1000": 0.376,
+    "never_by_5000": 0.392
+   },
+   "sto": {
+    "likely": 60,
+    "wins_by_100": 0.76,
+    "wins_by_1000": 1.0,
+    "never_by_5000": 0.0
+   },
+   "smart": {
+    "likely": null,
+    "wins_by_100": 0.0,
+    "wins_by_1000": 0.096,
+    "never_by_5000": 0.856
+   },
+   "servo+moteus": {
+    "likely": null,
+    "wins_by_100": 0.0,
+    "wins_by_1000": 0.012,
+    "never_by_5000": 0.944
+   },
+   "servo+smart": {
+    "likely": null,
+    "wins_by_100": 0.0,
+    "wins_by_1000": 0.032,
+    "never_by_5000": 0.948
+   }
+  },
+  "48": {
+   "moteus": {
+    "likely": 530,
+    "wins_by_100": 0.004,
+    "wins_by_1000": 0.532,
+    "never_by_5000": 0.356
+   },
+   "sto": {
+    "likely": 30,
+    "wins_by_100": 0.996,
+    "wins_by_1000": 1.0,
+    "never_by_5000": 0.0
+   },
+   "smart": {
+    "likely": null,
+    "wins_by_100": 0.004,
+    "wins_by_1000": 0.128,
+    "never_by_5000": 0.848
+   },
+   "servo+moteus": {
+    "likely": null,
+    "wins_by_100": 0.0,
+    "wins_by_1000": 0.032,
+    "never_by_5000": 0.936
+   },
+   "servo+smart": {
+    "likely": null,
+    "wins_by_100": 0.004,
+    "wins_by_1000": 0.044,
+    "never_by_5000": 0.948
+   }
+  }
+ },
+ "capability": {
+  "heavy_need": {
+   "rated": 17.3,
+   "peak": 34.6,
+   "speed_rpm": 114.6
+  },
+  "rs04": {
+   "rated_at_50rpm": 40,
+   "rated_locked": 28.5,
+   "peak": 120,
+   "no_load_rpm_at_48V": 200,
+   "no_load_rpm_full_battery": 157.5,
+   "no_load_rpm_empty_battery": 108.8,
+   "supply_V_for_12_rad_s_unloaded": 27.5
+  },
+  "rs03": {
+   "rated_at_100rpm": 21,
+   "rated_locked": 13,
+   "peak": 60,
+   "no_load_rpm_at_48V": 195,
+   "no_load_rpm_full_battery": 153.6,
+   "no_load_rpm_empty_battery": 106.0,
+   "supply_V_for_12_rad_s_unloaded": 28.2
+  },
+  "arm_need": {
+   "rated": 3.2,
+   "peak": 9.6
+  },
+  "rs02": {
+   "rated": 7,
+   "peak": 17
+  },
+  "finger_need": {
+   "rated": 0.28,
+   "peak": 0.7
+  },
+  "rs00": {
+   "rated": 5,
+   "peak": 14
+  },
+  "xl330": {
+   "stall_at_5V": 0.52
+  },
+  "xc330": {
+   "stall_at_5V": 0.93
+  }
+ },
+ "stripped_motor_case": {
+  "smart_minus_custom_as_priced": -1908.4,
+  "smart_minus_custom_stripped": 951.6,
+  "uniform_motor_discount_to_tie": 0.324,
+  "robots_to_repay_stripped": 370
+ },
+ "one_off_grid": {
+  "moteus": {
+   "25000": 69,
+   "50000": 140,
+   "100000": 270,
+   "200000": 540,
+   "390000": 1100
+  },
+  "sto": {
+   "25000": 4,
+   "50000": 8,
+   "100000": 16,
+   "200000": 31,
+   "390000": 60
+  },
+  "smart": {
+   "25000": null,
+   "50000": null,
+   "100000": null,
+   "200000": null,
+   "390000": null
+  },
+  "servo+smart": {
+   "25000": null,
+   "50000": null,
+   "100000": null,
+   "200000": null,
+   "390000": null
+  }
+ },
+ "project_adapter_grid": [
+  {
+   "adapter_USD": 0,
+   "50000": null,
+   "100000": null,
+   "300000": null
+  },
+  {
+   "adapter_USD": 25,
+   "50000": null,
+   "100000": null,
+   "300000": null
+  },
+  {
+   "adapter_USD": 50,
+   "50000": null,
+   "100000": null,
+   "300000": null
+  },
+  {
+   "adapter_USD": 75,
+   "50000": 192,
+   "100000": 382,
+   "300000": 1141
+  },
+  {
+   "adapter_USD": 100,
+   "50000": 71,
+   "100000": 141,
+   "300000": 422
+  },
+  {
+   "adapter_USD": 125,
+   "50000": 44,
+   "100000": 87,
+   "300000": 259
+  },
+  {
+   "adapter_USD": 158.4,
+   "50000": 29,
+   "100000": 57,
+   "300000": 171
+  }
+ ]
+}

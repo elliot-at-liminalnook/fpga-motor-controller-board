@@ -1,0 +1,320 @@
+{
+ "bus": {
+  "c1, 5000 rev/s2": {
+   "fault": 34,
+   "fault_after_ms": 3.200000000000036,
+   "bridge_off_after_ms": 9.633333299999991,
+   "peak_a": 18.310323997826714,
+   "end_a": 0.0,
+   "bus_peak_v": 83.03454308
+  },
+  "c1, 50 rev/s2": {
+   "fault": 0,
+   "fault_after_ms": null,
+   "bridge_off_after_ms": null,
+   "peak_a": 5.5071845597907,
+   "end_a": 0.35900285022556166,
+   "bus_peak_v": 51.18611534
+  }
+ },
+ "channel": {
+  "c1, 5 A asked, channel x0": {
+   "fault": 0,
+   "fault_after_ms": null,
+   "bridge_off_after_ms": null,
+   "peak_a": 15.020231837274162,
+   "end_a": 7.638940518160692,
+   "bus_peak_v": 24
+  },
+  "c1, 5 A asked, channel x0.5": {
+   "fault": 0,
+   "fault_after_ms": null,
+   "bridge_off_after_ms": null,
+   "peak_a": 7.519480749918788,
+   "end_a": 5.483542454561654,
+   "bus_peak_v": 24
+  }
+ },
+ "delay": {
+  "c1, 1000 Hz, 1.0 A swing, duty after one half period": {
+   "bw_3db_hz": 1890.1655565744077,
+   "crossover_hz": 1025.4856656190605,
+   "phase_margin_deg": 78.22126825352139
+  },
+  "c1, 1000 Hz, 0.3 A swing, duty after one half period": {
+   "bw_3db_hz": 2005.3144742793424,
+   "crossover_hz": 1027.250330247791,
+   "phase_margin_deg": 76.94727312336057
+  }
+ },
+ "hang": {
+  "c1, from 2 rev/s": {
+   "fault": 0,
+   "fault_after_ms": null,
+   "bridge_off_after_ms": null,
+   "peak_a": 8.577717513750976,
+   "end_a": 7.984467499063835,
+   "bus_peak_v": 24.00019
+  },
+  "c1, from 10 rev/s": {
+   "fault": 0,
+   "fault_after_ms": null,
+   "bridge_off_after_ms": null,
+   "peak_a": 35.203321444472635,
+   "end_a": 25.730390699042445,
+   "bus_peak_v": 24.00019
+  }
+ },
+ "images": {
+  "half period at 30 kHz": 2833.3333333333335,
+  "c1, pinned, current mode": [
+   2795,
+   2813
+  ],
+  "c1, pinned, position mode": [
+   3337,
+   3357
+  ],
+  "c1, release 1.2.1, current mode": [
+   2993,
+   3021
+  ],
+  "c1, release 1.2.1, position mode": [
+   3544,
+   3564
+  ]
+ },
+ "limits": {
+  "c1, frozen, velocity command": {
+   "fault": 50,
+   "fault_after_ms": 0.5999999999999894,
+   "bridge_off_after_ms": 7.066666700000002,
+   "peak_a": 5.333320752053632,
+   "end_a": 0.0,
+   "bus_peak_v": 24.00317979
+  },
+  "c1, frozen, current mode": {
+   "fault": 0,
+   "fault_after_ms": null,
+   "bridge_off_after_ms": null,
+   "peak_a": 8.45200489900521,
+   "end_a": 2.1452977908461603,
+   "bus_peak_v": 24.01258305
+  },
+  "c1, half-turn slip, velocity command": {
+   "fault": 50,
+   "fault_after_ms": 0.03333329999999357,
+   "bridge_off_after_ms": 6.500000000000005,
+   "peak_a": 2.7685679631658258,
+   "end_a": 0.0,
+   "bus_peak_v": 24.0031893
+  },
+  "c1, half-turn slip, current mode": {
+   "fault": 0,
+   "fault_after_ms": null,
+   "bridge_off_after_ms": null,
+   "peak_a": 19.91468112352456,
+   "end_a": 1.9733104862111952,
+   "bus_peak_v": 24.05055494
+  },
+  "c1, frozen at rest, then 0.05 Nm push": {
+   "fault": 0,
+   "fault_after_ms": null,
+   "bridge_off_after_ms": null,
+   "peak_a": 3.346429500154907,
+   "end_a": 3.314873017276866,
+   "bus_peak_v": 24.00263276,
+   "turned_rev": 13.304493823311319
+  },
+  "n1, frozen at rest, then 0.05 Nm push": {
+   "fault": 0,
+   "fault_after_ms": null,
+   "bridge_off_after_ms": null,
+   "peak_a": 3.6297246111859645,
+   "end_a": 3.5970826712628887,
+   "bus_peak_v": 24.00205011,
+   "turned_rev": 11.48983129039729
+  },
+  "x1, frozen at rest, then 0.05 Nm push": {
+   "fault": 0,
+   "fault_after_ms": null,
+   "bridge_off_after_ms": null,
+   "peak_a": 3.837622507044299,
+   "end_a": 3.7985089622832877,
+   "bus_peak_v": 24.00162534,
+   "turned_rev": 10.330129021079712
+  }
+ },
+ "noise": {
+  "n1, 2.06 codes": {
+   "units": 24,
+   "mean_abs_ma": 19.206923812500005,
+   "rms_ma": 23.384849773572764,
+   "worst_ma": 51.386376600000006,
+   "wander_ma": 13.671152886287809
+  },
+  "n1, 2.93 codes": {
+   "units": 24,
+   "mean_abs_ma": 19.084486370833332,
+   "rms_ma": 23.141478912440128,
+   "worst_ma": 51.8160922,
+   "wander_ma": 19.535516077183416
+  },
+  "x1, 4.47 codes": {
+   "units": 24,
+   "mean_abs_ma": 25.433762950000002,
+   "rms_ma": 30.64597134735762,
+   "worst_ma": 61.27905229999997,
+   "wander_ma": 34.79307178663176
+  },
+  "c1, 2.06 codes": {
+   "units": 24,
+   "mean_abs_ma": 4.881170766666663,
+   "rms_ma": 6.0171090761849,
+   "worst_ma": 15.130915199999983,
+   "wander_ma": 2.7351906959805934
+  },
+  "c1, 2.93 codes": {
+   "units": 24,
+   "mean_abs_ma": 5.159133104166657,
+   "rms_ma": 6.329087667694056,
+   "worst_ma": 15.418707799999986,
+   "wander_ma": 4.026459113535844
+  },
+  "c1, 4.47 codes": {
+   "units": 24,
+   "mean_abs_ma": 5.3224435875000005,
+   "rms_ma": 6.777682130736946,
+   "worst_ma": 16.324098899999974,
+   "wander_ma": 5.948598092175595
+  },
+  "n1, 0.60 codes": {
+   "units": 24,
+   "mean_abs_ma": 15.102657895833332,
+   "rms_ma": 18.376805488517558,
+   "worst_ma": 37.17551079999998,
+   "wander_ma": 4.347557216239558
+  },
+  "x1, 0.60 codes": {
+   "units": 24,
+   "mean_abs_ma": 15.421920295833331,
+   "rms_ma": 18.684262963369406,
+   "worst_ma": 37.80458980000001,
+   "wander_ma": 5.248108196352866
+  },
+  "c1, 0.60 codes": {
+   "units": 24,
+   "mean_abs_ma": 4.285907804166674,
+   "rms_ma": 4.979143794573838,
+   "worst_ma": 8.917297799999947,
+   "wander_ma": 0.9390120634088988
+  }
+ },
+ "slew": {
+  "c1, 1.0 A swing on 3 A, limit on": {
+   "bw_3db_hz": 2134.6640019375636,
+   "crossover_hz": 1028.4627507167102,
+   "phase_margin_deg": 72.12197147324096
+  },
+  "c1, 1.0 A swing on 3 A, limit off": {
+   "bw_3db_hz": 2391.329582038069,
+   "crossover_hz": 1028.2517631400021,
+   "phase_margin_deg": 72.11707255295246
+  },
+  "c1, 0.3 A swing on 3 A, limit on": {
+   "bw_3db_hz": 2391.099801316947,
+   "crossover_hz": 1045.6229620274544,
+   "phase_margin_deg": 71.93640628313702
+  },
+  "c1, 0.3 A swing on 3 A, limit off": {
+   "bw_3db_hz": 2391.942333692262,
+   "crossover_hz": 1045.4452848493,
+   "phase_margin_deg": 71.95193768113899
+  },
+  "n1, 5.0 A swing on 6 A, limit on": {
+   "bw_3db_hz": 640.5997976294191,
+   "crossover_hz": 689.2172277206864,
+   "phase_margin_deg": 78.93910564223432
+  },
+  "n1, 5.0 A swing on 6 A, limit off": {
+   "bw_3db_hz": 1530.0607588353835,
+   "crossover_hz": 689.3713633777176,
+   "phase_margin_deg": 78.93260434949866
+  }
+ },
+ "steps": {
+  "c1, 2.06 codes, base 0 A, 5 mA": {
+   "passed": 2,
+   "of": 3,
+   "change_ma": [
+    4.684546935424667,
+    3.474016094173333,
+    4.391598464166668
+   ],
+   "signs": [
+    30,
+    30,
+    30
+   ]
+  },
+  "c1, 2.06 codes, base 2 A, 5 mA": {
+   "passed": 3,
+   "of": 3,
+   "change_ma": [
+    5.083161066666657,
+    5.052054799999986,
+    4.878441999999975
+   ],
+   "signs": [
+    30,
+    30,
+    30
+   ]
+  },
+  "c1, 2.93 codes, base 0 A, 5 mA": {
+   "passed": 2,
+   "of": 3,
+   "change_ma": [
+    4.689081893078667,
+    3.6714655085676666,
+    5.0070813651
+   ],
+   "signs": [
+    30,
+    30,
+    30
+   ]
+  },
+  "c1, 2.93 codes, base 2 A, 5 mA": {
+   "passed": 3,
+   "of": 3,
+   "change_ma": [
+    5.1245945666666435,
+    5.037553033333382,
+    4.813288666666675
+   ],
+   "signs": [
+    30,
+    30,
+    30
+   ]
+  }
+ },
+ "zero": {
+  "c1, 200 Hz, 2.0 A swing on 0 A, 50 ns dead time": {
+   "bw_3db_hz": 451.49432576741094,
+   "crossover_hz": 121.58580542660762,
+   "phase_margin_deg": 97.52967189202917
+  },
+  "c1, 200 Hz, 0.3 A swing on 0 A, 50 ns dead time": {
+   "bw_3db_hz": 207.0903844231067,
+   "crossover_hz": 95.6382543878693,
+   "phase_margin_deg": 104.43285430372357
+  },
+  "c1, 200 Hz, 1.0 A swing on 3 A, 50 ns dead time": {
+   "bw_3db_hz": 642.9418652476702,
+   "crossover_hz": 196.86523726526622,
+   "phase_margin_deg": 88.01435920474283
+  }
+ }
+}

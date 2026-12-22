@@ -1,0 +1,342 @@
+{
+"label": "our simulation; vendor control code executed in moteus rows, project code in Revision E rows",
+"units": 4,
+"rows": [
+{
+"drive": "ideal",
+"unit": "conf0",
+"task": "reach",
+"joint_offset_rad": [
+-0.0014342409205228474,
+-0.004255187024708654,
+-0.0028572040909724864
+],
+"whole_mm": 2.7904051211768808,
+"moving_mm": 0.29807500017264527
+},
+{
+"drive": "ideal",
+"unit": "conf1",
+"task": "reach",
+"joint_offset_rad": [
+-0.0023342538515922482,
+-0.005833898974391856,
+-0.001336402348331821
+],
+"whole_mm": 3.8113291228126576,
+"moving_mm": 0.3185472432427548
+},
+{
+"drive": "ideal",
+"unit": "conf2",
+"task": "reach",
+"joint_offset_rad": [
+-0.004243211124341016,
+-0.0003354515680838588,
+-0.0030732999335773975
+],
+"whole_mm": 3.1743887507416644,
+"moving_mm": 0.3245824589704282
+},
+{
+"drive": "ideal",
+"unit": "conf3",
+"task": "reach",
+"joint_offset_rad": [
+-0.00013748491380037006,
+-0.004095328360408255,
+-0.0017343677421692901
+],
+"whole_mm": 1.8267488638018814,
+"moving_mm": 0.2576408705679504
+},
+{
+"drive": "ideal",
+"unit": "conf0",
+"task": "carry",
+"whole_mm": 3.6395930811282873,
+"moving_mm": 0.45713898722238266,
+"learned_mm": 0.9785401112111316
+},
+{
+"drive": "ideal",
+"unit": "conf1",
+"task": "carry",
+"whole_mm": 5.377495145956442,
+"moving_mm": 0.6799077397587897,
+"learned_mm": 1.733369301365494
+},
+{
+"drive": "ideal",
+"unit": "conf2",
+"task": "carry",
+"whole_mm": 2.9153275326456374,
+"moving_mm": 0.34104598156901983,
+"learned_mm": 0.3983461649329618
+},
+{
+"drive": "ideal",
+"unit": "conf3",
+"task": "carry",
+"whole_mm": 2.3213307518855215,
+"moving_mm": 0.3209632615068751,
+"learned_mm": 0.5835485380971732
+},
+{
+"drive": "ideal",
+"unit": "conf0",
+"task": "hard",
+"whole_mm": 2.608418692813401,
+"moving_mm": 2.1651240854755405,
+"learned_mm": 2.4908146228081067
+},
+{
+"drive": "ideal",
+"unit": "conf1",
+"task": "hard",
+"whole_mm": 3.9302015156031844,
+"moving_mm": 3.173758458715202,
+"learned_mm": 3.4411199775119767
+},
+{
+"drive": "ideal",
+"unit": "conf2",
+"task": "hard",
+"whole_mm": 3.043193783039303,
+"moving_mm": 2.016595015312188,
+"learned_mm": 2.13879207715655
+},
+{
+"drive": "ideal",
+"unit": "conf3",
+"task": "hard",
+"whole_mm": 2.3367266502514137,
+"moving_mm": 2.052052650381334,
+"learned_mm": 2.1694720568485466
+},
+{
+"drive": "moteus",
+"unit": "conf0",
+"task": "reach",
+"joint_offset_rad": [
+-0.0012538615244788395,
+-0.00401431022817659,
+-0.00274777244420518
+],
+"whole_mm": 2.592488097246202,
+"moving_mm": 0.3726398982836437
+},
+{
+"drive": "moteus",
+"unit": "conf1",
+"task": "reach",
+"joint_offset_rad": [
+-0.0021833521751886344,
+-0.006211360580269259,
+-0.0014325291756775997
+],
+"whole_mm": 3.8467967765072357,
+"moving_mm": 0.2910197132762475
+},
+{
+"drive": "moteus",
+"unit": "conf2",
+"task": "reach",
+"joint_offset_rad": [
+-0.0040997108383290385,
+-0.000492153736909669,
+-0.002994420365966748
+],
+"whole_mm": 3.1252874348830693,
+"moving_mm": 0.2438899881055029
+},
+{
+"drive": "moteus",
+"unit": "conf3",
+"task": "reach",
+"joint_offset_rad": [
+0.00013878076950092714,
+-0.004043606688170959,
+-0.0020698927793148265
+],
+"whole_mm": 1.6799210511488762,
+"moving_mm": 0.28433685325988817
+},
+{
+"drive": "moteus",
+"unit": "conf0",
+"task": "carry",
+"whole_mm": 3.362691015167719,
+"moving_mm": 0.38389352127707443,
+"learned_mm": 0.8929374393936647
+},
+{
+"drive": "moteus",
+"unit": "conf1",
+"task": "carry",
+"whole_mm": 5.502319525592587,
+"moving_mm": 0.7055643252592937,
+"learned_mm": 1.8044249261251166
+},
+{
+"drive": "moteus",
+"unit": "conf2",
+"task": "carry",
+"whole_mm": 2.830766399420854,
+"moving_mm": 0.328897994442069,
+"learned_mm": 0.4088976309518758
+},
+{
+"drive": "moteus",
+"unit": "conf3",
+"task": "carry",
+"whole_mm": 1.9989925262764545,
+"moving_mm": 0.3012234744103273,
+"learned_mm": 0.43386870269999644
+},
+{
+"drive": "moteus",
+"unit": "conf0",
+"task": "hard",
+"whole_mm": 2.3678855099571,
+"moving_mm": 1.999792533162805,
+"learned_mm": 2.3351094072847762
+},
+{
+"drive": "moteus",
+"unit": "conf1",
+"task": "hard",
+"whole_mm": 4.064706759383,
+"moving_mm": 3.3147397978072317,
+"learned_mm": 3.5824965763545906
+},
+{
+"drive": "moteus",
+"unit": "conf2",
+"task": "hard",
+"whole_mm": 2.8781348094230514,
+"moving_mm": 1.8537212073066238,
+"learned_mm": 1.9985705742991098
+},
+{
+"drive": "moteus",
+"unit": "conf3",
+"task": "hard",
+"whole_mm": 2.0726062661863556,
+"moving_mm": 1.8318067221242904,
+"learned_mm": 1.9689268577473646
+},
+{
+"drive": "reve",
+"unit": "conf0",
+"task": "reach",
+"joint_offset_rad": [
+-0.001260816906958851,
+-0.004030285680241718,
+-0.0027277819569072907
+],
+"whole_mm": 2.6009833600706154,
+"moving_mm": 0.3900618108118786
+},
+{
+"drive": "reve",
+"unit": "conf1",
+"task": "reach",
+"joint_offset_rad": [
+-0.002197418947640026,
+-0.006051235275455644,
+-0.0014226251136821608
+],
+"whole_mm": 3.7894086252104717,
+"moving_mm": 0.31587116323807346
+},
+{
+"drive": "reve",
+"unit": "conf2",
+"task": "reach",
+"joint_offset_rad": [
+-0.004116247549898845,
+-0.00041248673699531877,
+-0.0029833719621642956
+],
+"whole_mm": 3.115242190876711,
+"moving_mm": 0.2599807610199882
+},
+{
+"drive": "reve",
+"unit": "conf3",
+"task": "reach",
+"joint_offset_rad": [
+0.0001169906746811942,
+-0.003932184774819449,
+-0.0020340441414650927
+],
+"whole_mm": 1.6404084961238954,
+"moving_mm": 0.297245386767589
+},
+{
+"drive": "reve",
+"unit": "conf0",
+"task": "carry",
+"whole_mm": 3.3424528802053395,
+"moving_mm": 0.38599778853880523,
+"learned_mm": 0.8683467428964471
+},
+{
+"drive": "reve",
+"unit": "conf1",
+"task": "carry",
+"whole_mm": 5.547398515166945,
+"moving_mm": 0.6981750316236941,
+"learned_mm": 1.8922729170173742
+},
+{
+"drive": "reve",
+"unit": "conf2",
+"task": "carry",
+"whole_mm": 2.8048100606158886,
+"moving_mm": 0.34619510409419246,
+"learned_mm": 0.4279335583746399
+},
+{
+"drive": "reve",
+"unit": "conf3",
+"task": "carry",
+"whole_mm": 1.9899590303705983,
+"moving_mm": 0.31706614809169176,
+"learned_mm": 0.459865180343933
+},
+{
+"drive": "reve",
+"unit": "conf0",
+"task": "hard",
+"whole_mm": 2.4196728085104646,
+"moving_mm": 2.021098704233539,
+"learned_mm": 2.326015174258569
+},
+{
+"drive": "reve",
+"unit": "conf1",
+"task": "hard",
+"whole_mm": 4.075598869390423,
+"moving_mm": 3.2986858162149417,
+"learned_mm": 3.5334348379604754
+},
+{
+"drive": "reve",
+"unit": "conf2",
+"task": "hard",
+"whole_mm": 2.8663123402179473,
+"moving_mm": 1.83901356766641,
+"learned_mm": 1.9811099514699275
+},
+{
+"drive": "reve",
+"unit": "conf3",
+"task": "hard",
+"whole_mm": 2.092420026757053,
+"moving_mm": 1.825763376853122,
+"learned_mm": 1.9288931212794154
+}
+]
+}

@@ -1,0 +1,916 @@
+{
+ "label": "our simulation",
+ "mean": {
+  "gl30_bought/none": {
+   "points": 5.17578125,
+   "ci95": [
+    3.7109375,
+    6.73828125
+   ],
+   "searches": [
+    5.17578125
+   ]
+  },
+  "gl30_bought/pad": {
+   "points": 90.4296875,
+   "ci95": [
+    88.671875,
+    92.1875
+   ],
+   "searches": [
+    90.4296875
+   ]
+  },
+  "gl30_bought/pad+dither": {
+   "points": 89.794921875,
+   "ci95": [
+    87.0843505859375,
+    92.08984375
+   ],
+   "searches": [
+    90.234375,
+    91.2109375,
+    90.8203125,
+    86.9140625
+   ]
+  },
+  "gl30_bought/pad+dither, 16.5 mA noise": {
+   "points": 82.71484375,
+   "ci95": [
+    80.37109375,
+    84.86328125
+   ],
+   "searches": [
+    82.71484375
+   ]
+  },
+  "gl30_bought/pad+dither, 47 mA noise": {
+   "points": 36.81640625,
+   "ci95": [
+    33.7890625,
+    40.0390625
+   ],
+   "searches": [
+    36.81640625
+   ]
+  },
+  "gl30_bought/pad+dither@0.25ms": {
+   "points": 95.7763671875,
+   "ci95": [
+    94.189453125,
+    97.16796875
+   ],
+   "searches": [
+    97.16796875,
+    95.1171875,
+    94.53125,
+    96.2890625
+   ]
+  },
+  "gl30_bought/pad+dither@0.25ms, 16.5 mA noise": {
+   "points": 96.58203125,
+   "ci95": [
+    95.5078125,
+    97.55859375
+   ],
+   "searches": [
+    96.58203125
+   ]
+  },
+  "gl30_bought/pad+dither@0.25ms, 47 mA noise": {
+   "points": 92.48046875,
+   "ci95": [
+    91.11328125,
+    93.75
+   ],
+   "searches": [
+    92.48046875
+   ]
+  },
+  "gl30_custom/none": {
+   "points": 16.2109375,
+   "ci95": [
+    14.0625,
+    18.359375
+   ],
+   "searches": [
+    16.2109375
+   ]
+  },
+  "gl30_custom/pad": {
+   "points": 90.13671875,
+   "ci95": [
+    88.28125,
+    91.796875
+   ],
+   "searches": [
+    90.13671875
+   ]
+  },
+  "gl30_custom/pad+dither": {
+   "points": 90.380859375,
+   "ci95": [
+    87.6702880859375,
+    92.7734375
+   ],
+   "searches": [
+    90.52734375,
+    92.96875,
+    90.52734375,
+    87.5
+   ]
+  },
+  "gl30_custom/pad+dither@0.1ms": {
+   "points": 93.65234375,
+   "ci95": [
+    91.9921875,
+    95.21484375
+   ],
+   "searches": [
+    93.65234375
+   ]
+  },
+  "gl30_custom/pad+dither@0.25ms": {
+   "points": 95.9716796875,
+   "ci95": [
+    94.43359375,
+    97.216796875
+   ],
+   "searches": [
+    96.77734375,
+    96.38671875,
+    94.62890625,
+    96.09375
+   ]
+  },
+  "sts3215/none": {
+   "points": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "searches": [
+    0.0
+   ]
+  },
+  "sts3215/pad+dither": {
+   "points": 48.2421875,
+   "ci95": [
+    46.484375,
+    50.09765625
+   ],
+   "searches": [
+    48.2421875
+   ]
+  },
+  "xl330/none": {
+   "points": 3.02734375,
+   "ci95": [
+    2.1484375,
+    4.1015625
+   ],
+   "searches": [
+    3.02734375
+   ]
+  },
+  "xl330/pad": {
+   "points": 76.46484375,
+   "ci95": [
+    73.92578125,
+    78.80859375
+   ],
+   "searches": [
+    76.46484375
+   ]
+  },
+  "xl330/pad+dither": {
+   "points": 80.615234375,
+   "ci95": [
+    77.978515625,
+    83.056640625
+   ],
+   "searches": [
+    82.6171875,
+    80.76171875,
+    78.22265625,
+    80.859375
+   ]
+  },
+  "xl330/pad+dither slope 140": {
+   "points": 76.85546875,
+   "ci95": [
+    74.31640625,
+    79.39453125
+   ],
+   "searches": [
+    76.85546875
+   ]
+  },
+  "xl330/pad+dither@10ms": {
+   "points": 37.3046875,
+   "ci95": [
+    35.05859375,
+    39.55078125
+   ],
+   "searches": [
+    37.3046875
+   ]
+  },
+  "xl330/pad+dither@1ms": {
+   "points": 83.0078125,
+   "ci95": [
+    80.95703125,
+    84.9609375
+   ],
+   "searches": [
+    83.0078125
+   ]
+  },
+  "xl330/pad+dither@2ms, 10.2 ms late": {
+   "points": 59.375,
+   "ci95": [
+    56.93359375,
+    61.81640625
+   ],
+   "searches": [
+    59.375
+   ]
+  },
+  "xm430/none": {
+   "points": 0.1953125,
+   "ci95": [
+    0.0,
+    0.48828125
+   ],
+   "searches": [
+    0.1953125
+   ]
+  },
+  "xm430/pad+dither": {
+   "points": 42.3828125,
+   "ci95": [
+    40.625,
+    44.04296875
+   ],
+   "searches": [
+    42.3828125
+   ]
+  }
+ },
+ "gap_points": {
+  "gl30_bought/pad+dither over xl330/pad+dither": {
+   "points": 9.1796875,
+   "ci95": [
+    6.371459960937501,
+    11.962890625
+   ],
+   "ci95_units_only": [
+    7.7880859375,
+    10.595703125
+   ],
+   "searches": [
+    4,
+    4
+   ]
+  },
+  "gl30_custom/pad+dither over xl330/pad+dither": {
+   "points": 9.765625,
+   "ci95": [
+    6.810913085937501,
+    12.7197265625
+   ],
+   "ci95_units_only": [
+    8.447265625,
+    11.1083984375
+   ],
+   "searches": [
+    4,
+    4
+   ]
+  },
+  "gl30_custom/pad+dither over gl30_bought/pad+dither": {
+   "points": 0.5859375,
+   "ci95": [
+    -2.1728515625,
+    3.4423828125
+   ],
+   "ci95_units_only": [
+    -0.146484375,
+    1.2939453125
+   ],
+   "searches": [
+    4,
+    4
+   ]
+  },
+  "gl30_bought/pad+dither@0.25ms over gl30_bought/pad+dither": {
+   "points": 5.9814453125,
+   "ci95": [
+    3.6865234375,
+    8.6669921875
+   ],
+   "ci95_units_only": [
+    4.541015625,
+    7.471313476562502
+   ],
+   "searches": [
+    4,
+    4
+   ]
+  },
+  "gl30_bought/pad+dither@0.25ms over xl330/pad+dither": {
+   "points": 15.1611328125,
+   "ci95": [
+    12.5244140625,
+    18.017578125
+   ],
+   "ci95_units_only": [
+    13.4033203125,
+    17.0166015625
+   ],
+   "searches": [
+    4,
+    4
+   ]
+  },
+  "gl30_custom/pad+dither@0.25ms over gl30_bought/pad+dither@0.25ms": {
+   "points": 0.1953125,
+   "ci95": [
+    -1.3427734375,
+    1.6357421875
+   ],
+   "ci95_units_only": [
+    -0.2685546875,
+    0.6103515625
+   ],
+   "searches": [
+    4,
+    4
+   ]
+  },
+  "gl30_custom/pad+dither@0.25ms over gl30_bought/pad+dither": {
+   "points": 6.1767578125,
+   "ci95": [
+    4.00390625,
+    8.7890625
+   ],
+   "ci95_units_only": [
+    4.833984375,
+    7.6171875
+   ],
+   "searches": [
+    4,
+    4
+   ]
+  },
+  "xl330/pad+dither over xl330/pad": {
+   "points": 4.150390625,
+   "ci95": [
+    1.7083740234375002,
+    6.592407226562502
+   ],
+   "ci95_units_only": [
+    2.4169921875,
+    5.8837890625
+   ],
+   "searches": [
+    4,
+    1
+   ]
+  },
+  "gl30_bought/pad+dither over gl30_bought/pad": {
+   "points": -0.634765625,
+   "ci95": [
+    -2.8076171875,
+    1.26953125
+   ],
+   "ci95_units_only": [
+    -1.806640625,
+    0.537109375
+   ],
+   "searches": [
+    4,
+    1
+   ]
+  },
+  "gl30_custom/none over gl30_bought/none": {
+   "points": 11.03515625,
+   "ci95": [
+    8.49609375,
+    13.479003906250009
+   ],
+   "ci95_units_only": [
+    8.49609375,
+    13.479003906250009
+   ],
+   "searches": [
+    1,
+    1
+   ]
+  },
+  "xl330/pad+dither over xl330/pad+dither slope 140": {
+   "points": 3.759765625,
+   "ci95": [
+    1.1962890625,
+    6.201171875
+   ],
+   "ci95_units_only": [
+    2.05078125,
+    5.4931640625
+   ],
+   "searches": [
+    4,
+    1
+   ]
+  },
+  "xl330/pad+dither@1ms over xl330/pad+dither": {
+   "points": 2.392578125,
+   "ci95": [
+    -0.0244140625,
+    4.98046875
+   ],
+   "ci95_units_only": [
+    0.6341552734375002,
+    4.1015625
+   ],
+   "searches": [
+    1,
+    4
+   ]
+  },
+  "xl330/pad+dither over xl330/pad+dither@2ms, 10.2 ms late": {
+   "points": 21.240234375,
+   "ci95": [
+    18.65234375,
+    23.7060546875
+   ],
+   "ci95_units_only": [
+    19.287109375,
+    23.193359375
+   ],
+   "searches": [
+    4,
+    1
+   ]
+  },
+  "gl30_custom/pad+dither over gl30_bought/pad+dither, 16.5 mA noise": {
+   "points": 7.666015625,
+   "ci95": [
+    4.418334960937501,
+    10.7177734375
+   ],
+   "ci95_units_only": [
+    5.2001953125,
+    10.1318359375
+   ],
+   "searches": [
+    4,
+    1
+   ]
+  },
+  "gl30_custom/pad+dither over gl30_bought/pad+dither, 47 mA noise": {
+   "points": 53.564453125,
+   "ci95": [
+    49.0228271484375,
+    57.7398681640625
+   ],
+   "ci95_units_only": [
+    49.51171875,
+    57.4462890625
+   ],
+   "searches": [
+    4,
+    1
+   ]
+  },
+  "gl30_custom/pad+dither@0.25ms over gl30_bought/pad+dither@0.25ms, 16.5 mA noise": {
+   "points": -0.6103515625,
+   "ci95": [
+    -1.9049072265624998,
+    0.439453125
+   ],
+   "ci95_units_only": [
+    -1.46484375,
+    0.2197265625
+   ],
+   "searches": [
+    4,
+    1
+   ]
+  },
+  "gl30_custom/pad+dither@0.25ms over gl30_bought/pad+dither@0.25ms, 47 mA noise": {
+   "points": 3.4912109375,
+   "ci95": [
+    1.8792724609375002,
+    5.126953125
+   ],
+   "ci95_units_only": [
+    2.1728515625,
+    5.0048828125
+   ],
+   "searches": [
+    4,
+    1
+   ]
+  },
+  "gl30_custom/pad+dither@0.1ms over gl30_custom/pad+dither@0.25ms": {
+   "points": -2.3193359375,
+   "ci95": [
+    -3.759765625,
+    -0.9765625
+   ],
+   "ci95_units_only": [
+    -3.4423828125,
+    -1.26953125
+   ],
+   "searches": [
+    1,
+    4
+   ]
+  }
+ },
+ "one_controller": {
+  "gl30_bought/pad+dither": 77.63671875,
+  "gl30_bought/pad+dither@0.25ms": 92.578125,
+  "xl330/pad+dither": 62.40234375
+ },
+ "rank": [
+  {
+   "option": "XL330 + tip + dither",
+   "variant": "xl330/pad+dither",
+   "points": 80.615234375,
+   "usd": [
+    117.26,
+    255.22,
+    409.49
+   ],
+   "points_per_100usd": 31.586566246767497,
+   "tasks_over_75pct": 6
+  },
+  {
+   "option": "GL30 + bought drive + tip",
+   "variant": "gl30_bought/pad+dither",
+   "points": 89.794921875,
+   "usd": [
+    196.79,
+    356.41,
+    520.62
+   ],
+   "points_per_100usd": 25.194276780954517,
+   "tasks_over_75pct": 7
+  },
+  {
+   "option": "GL30 + bought drive + tip + helper at 0.25 ms",
+   "variant": "gl30_bought/pad+dither@0.25ms",
+   "points": 95.7763671875,
+   "usd": [
+    209.56,
+    382.22,
+    590.62
+   ],
+   "points_per_100usd": 25.057916170660874,
+   "tasks_over_75pct": 8
+  },
+  {
+   "option": "STS3215 + tip + dither",
+   "variant": "sts3215/pad+dither",
+   "points": 48.2421875,
+   "usd": [
+    106.76,
+    247.73,
+    415.97
+   ],
+   "points_per_100usd": 19.47369616114318,
+   "tasks_over_75pct": 3
+  },
+  {
+   "option": "GL30 + custom drive + tip at 0.25 ms",
+   "variant": "gl30_custom/pad+dither@0.25ms",
+   "points": 95.9716796875,
+   "usd": [
+    317.79,
+    516.66,
+    783.62
+   ],
+   "points_per_100usd": 18.57540349310959,
+   "tasks_over_75pct": 8
+  },
+  {
+   "option": "GL30 + custom drive + tip",
+   "variant": "gl30_custom/pad+dither",
+   "points": 90.380859375,
+   "usd": [
+    317.79,
+    516.66,
+    783.62
+   ],
+   "points_per_100usd": 17.493295276390665,
+   "tasks_over_75pct": 7
+  },
+  {
+   "option": "XL330 alone",
+   "variant": "xl330/none",
+   "points": 3.02734375,
+   "usd": [
+    32.49,
+    35.49,
+    39.49
+   ],
+   "points_per_100usd": 8.530131727247111,
+   "tasks_over_75pct": 0
+  },
+  {
+   "option": "XM430 + tip + dither",
+   "variant": "xm430/pad+dither",
+   "points": 42.3828125,
+   "usd": [
+    319.67,
+    538.12,
+    692.39
+   ],
+   "points_per_100usd": 7.876089441016873,
+   "tasks_over_75pct": 2
+  }
+ ],
+ "hand_16_joints_4_tips_usd": {
+  "xl330": 1447,
+  "gl30_bought": 3479,
+  "gl30_custom": 5940
+ },
+ "sensor_zero_error_mN": {
+  "xl330/pad+dither": {
+   "0": {
+    "fragile": 0.875,
+    "one_gram": 0.8541666666666666,
+    "hold": 1.0,
+    "track": 0.9375,
+    "slip": 0.9166666666666666
+   },
+   "2": {
+    "fragile": 0.8541666666666666,
+    "one_gram": 0.8541666666666666,
+    "hold": 1.0,
+    "track": 0.8958333333333334,
+    "slip": 0.9166666666666666
+   },
+   "10": {
+    "fragile": 0.7708333333333334,
+    "one_gram": 0.8541666666666666,
+    "hold": 1.0,
+    "track": 0.8958333333333334,
+    "slip": 0.9166666666666666
+   },
+   "50": {
+    "fragile": 0.1875,
+    "one_gram": 0.8541666666666666,
+    "hold": 0.375,
+    "track": 0.2708333333333333,
+    "slip": 0.9166666666666666
+   }
+  },
+  "gl30_bought/pad+dither@0.25ms": {
+   "0": {
+    "fragile": 1.0,
+    "one_gram": 1.0,
+    "hold": 1.0,
+    "track": 1.0,
+    "slip": 0.9583333333333334
+   },
+   "2": {
+    "fragile": 1.0,
+    "one_gram": 1.0,
+    "hold": 1.0,
+    "track": 1.0,
+    "slip": 0.9583333333333334
+   },
+   "10": {
+    "fragile": 0.7916666666666666,
+    "one_gram": 1.0,
+    "hold": 1.0,
+    "track": 1.0,
+    "slip": 0.9583333333333334
+   },
+   "50": {
+    "fragile": 0.20833333333333334,
+    "one_gram": 1.0,
+    "hold": 0.375,
+    "track": 0.4375,
+    "slip": 0.9375
+   }
+  }
+ },
+ "sensor_noise_mN": {
+  "xl330/pad+dither": {
+   "2": {
+    "fragile": 0.8541666666666666,
+    "one_gram": 0.8541666666666666,
+    "hold": 1.0,
+    "track": 0.8958333333333334,
+    "slip": 0.9166666666666666
+   },
+   "4": {
+    "fragile": 0.8958333333333334,
+    "one_gram": 0.625,
+    "hold": 1.0,
+    "track": 0.9166666666666666,
+    "slip": 0.9166666666666666
+   },
+   "10": {
+    "fragile": 0.8125,
+    "one_gram": 0.20833333333333334,
+    "hold": 1.0,
+    "track": 0.875,
+    "slip": 0.9166666666666666
+   }
+  },
+  "gl30_bought/pad+dither@0.25ms": {
+   "2": {
+    "fragile": 1.0,
+    "one_gram": 1.0,
+    "hold": 1.0,
+    "track": 1.0,
+    "slip": 0.9791666666666666
+   },
+   "4": {
+    "fragile": 1.0,
+    "one_gram": 1.0,
+    "hold": 1.0,
+    "track": 1.0,
+    "slip": 0.9583333333333334
+   },
+   "10": {
+    "fragile": 0.9791666666666666,
+    "one_gram": 0.9166666666666666,
+    "hold": 1.0,
+    "track": 1.0,
+    "slip": 0.9375
+   }
+  }
+ },
+ "friction_scale": {
+  "xl330/pad+dither": {
+   "0.5": {
+    "fragile": 0.7916666666666666,
+    "one_gram": 0.20833333333333334,
+    "hold": 0.8958333333333334,
+    "track": 0.1875,
+    "slip": 0.9166666666666666
+   },
+   "1": {
+    "fragile": 0.8541666666666666,
+    "one_gram": 0.8541666666666666,
+    "hold": 1.0,
+    "track": 0.8958333333333334,
+    "slip": 0.9166666666666666
+   },
+   "1.5": {
+    "fragile": 0.75,
+    "one_gram": 0.0,
+    "hold": 0.9791666666666666,
+    "track": 0.0625,
+    "slip": 0.7916666666666666
+   }
+  },
+  "gl30_bought/pad+dither@0.25ms": {
+   "0.5": {
+    "fragile": 1.0,
+    "one_gram": 1.0,
+    "hold": 1.0,
+    "track": 0.9583333333333334,
+    "slip": 0.9583333333333334
+   },
+   "1": {
+    "fragile": 1.0,
+    "one_gram": 1.0,
+    "hold": 1.0,
+    "track": 1.0,
+    "slip": 0.9583333333333334
+   },
+   "1.5": {
+    "fragile": 0.9791666666666666,
+    "one_gram": 0.9375,
+    "hold": 1.0,
+    "track": 0.8958333333333334,
+    "slip": 0.9583333333333334
+   }
+  }
+ },
+ "later_than_tuned_ms": {
+  "xl330/pad+dither": {
+   "0": {
+    "touch": 0.5625,
+    "fragile": 0.8541666666666666,
+    "one_gram": 0.8541666666666666,
+    "hold": 1.0,
+    "squeeze": 0.6458333333333334,
+    "slip": 0.9166666666666666,
+    "bump": 0.7708333333333334,
+    "track": 0.8958333333333334
+   },
+   "0.5": {
+    "touch": 0.625,
+    "fragile": 0.8541666666666666,
+    "one_gram": 0.8333333333333334,
+    "hold": 0.9791666666666666,
+    "squeeze": 0.6875,
+    "slip": 0.9166666666666666,
+    "bump": 0.7708333333333334,
+    "track": 0.875
+   },
+   "1": {
+    "touch": 0.5833333333333334,
+    "fragile": 0.8541666666666666,
+    "one_gram": 0.8541666666666666,
+    "hold": 0.9583333333333334,
+    "squeeze": 0.5208333333333334,
+    "slip": 0.8958333333333334,
+    "bump": 0.7916666666666666,
+    "track": 0.8958333333333334
+   },
+   "2": {
+    "touch": 0.5416666666666666,
+    "fragile": 0.7708333333333334,
+    "one_gram": 0.8125,
+    "hold": 0.8958333333333334,
+    "squeeze": 0.1875,
+    "slip": 0.8958333333333334,
+    "bump": 0.7916666666666666,
+    "track": 0.8333333333333334
+   }
+  },
+  "gl30_bought/pad+dither@0.25ms": {
+   "0": {
+    "touch": 0.9791666666666666,
+    "fragile": 1.0,
+    "one_gram": 1.0,
+    "hold": 1.0,
+    "squeeze": 1.0,
+    "slip": 0.9583333333333334,
+    "bump": 0.75,
+    "track": 1.0
+   },
+   "0.1": {
+    "touch": 0.9791666666666666,
+    "fragile": 1.0,
+    "one_gram": 1.0,
+    "hold": 1.0,
+    "squeeze": 1.0,
+    "slip": 0.9583333333333334,
+    "bump": 0.75,
+    "track": 1.0
+   },
+   "0.25": {
+    "touch": 0.9583333333333334,
+    "fragile": 1.0,
+    "one_gram": 1.0,
+    "hold": 1.0,
+    "squeeze": 0.7708333333333334,
+    "slip": 0.9583333333333334,
+    "bump": 0.7708333333333334,
+    "track": 1.0
+   },
+   "0.5": {
+    "touch": 0.625,
+    "fragile": 1.0,
+    "one_gram": 0.9166666666666666,
+    "hold": 1.0,
+    "squeeze": 0.75,
+    "slip": 0.8125,
+    "bump": 0.7916666666666666,
+    "track": 1.0
+   }
+  }
+ },
+ "half_time_step": {
+  "xl330/pad+dither": {
+   "5e-5": 81.25,
+   "2.5e-5": 81.25
+  },
+  "gl30_bought/pad+dither@0.25ms": {
+   "5e-5": 96.09375,
+   "2.5e-5": 96.09375
+  }
+ },
+ "skin_unknown_by_half": {
+  "xl330/pad+dither": {
+   "touch": 0.5833333333333334,
+   "fragile": 0.8541666666666666,
+   "one_gram": 0.8333333333333334,
+   "hold": 1.0,
+   "squeeze": 0.6458333333333334,
+   "slip": 0.9166666666666666,
+   "bump": 0.7916666666666666,
+   "track": 0.875
+  },
+  "gl30_bought/pad+dither@0.25ms": {
+   "touch": 0.9583333333333334,
+   "fragile": 1.0,
+   "one_gram": 0.9791666666666666,
+   "hold": 1.0,
+   "squeeze": 0.8125,
+   "slip": 0.9791666666666666,
+   "bump": 0.7708333333333334,
+   "track": 1.0
+  }
+ }
+}

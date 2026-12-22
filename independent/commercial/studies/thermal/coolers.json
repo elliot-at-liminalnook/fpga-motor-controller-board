@@ -1,0 +1,17 @@
+{
+ "plate_predicted": {
+  "plate_W_per_K": 0.05,
+  "ours_K_per_W": 8.63,
+  "maker_K_per_W": 8.6
+ },
+ "finned sink": {
+  "back_h": 21.65,
+  "maker_K_per_W": 6.0,
+  "plate_W_per_K": 0.103
+ },
+ "finned sink with fan": {
+  "back_h": 96.3,
+  "maker_K_per_W": 1.9,
+  "plate_W_per_K": 0.26
+ }
+}

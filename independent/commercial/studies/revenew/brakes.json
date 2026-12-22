@@ -1,0 +1,282 @@
+{
+ "pin": "0058b8ec1c68fe114283521ef4935cce0ad97ad7",
+ "label": "our simulation",
+ "result": {
+  "trials": 112,
+  "static_enough": 73,
+  "captured": 20,
+  "table": [
+   {
+    "size": "40",
+    "motor": "D50",
+    "gear": 16,
+    "project_of_4": 0,
+    "ours": 0,
+    "stroke_mm": 65.0
+   },
+   {
+    "size": "40",
+    "motor": "D63",
+    "gear": 12,
+    "project_of_4": 0,
+    "ours": 0,
+    "stroke_mm": 65.0
+   },
+   {
+    "size": "40",
+    "motor": "M83",
+    "gear": 6,
+    "project_of_4": 0,
+    "ours": 0,
+    "stroke_mm": 65.0
+   },
+   {
+    "size": "40",
+    "motor": "M83",
+    "gear": 8,
+    "project_of_4": 0,
+    "ours": 0,
+    "stroke_mm": 65.0
+   },
+   {
+    "size": "50",
+    "motor": "D50",
+    "gear": 16,
+    "project_of_4": 0,
+    "ours": 0,
+    "stroke_mm": 65.0
+   },
+   {
+    "size": "50",
+    "motor": "D63",
+    "gear": 12,
+    "project_of_4": 0,
+    "ours": 0,
+    "stroke_mm": 65.0
+   },
+   {
+    "size": "50",
+    "motor": "M83",
+    "gear": 6,
+    "project_of_4": 0,
+    "ours": 0,
+    "stroke_mm": 65.0
+   },
+   {
+    "size": "50",
+    "motor": "M83",
+    "gear": 8,
+    "project_of_4": 0,
+    "ours": 0,
+    "stroke_mm": 65.0
+   },
+   {
+    "size": "60",
+    "motor": "D50",
+    "gear": 16,
+    "project_of_4": 0,
+    "ours": 0,
+    "stroke_mm": 65.0
+   },
+   {
+    "size": "60",
+    "motor": "D63",
+    "gear": 12,
+    "project_of_4": 0,
+    "ours": 0,
+    "stroke_mm": 65.0
+   },
+   {
+    "size": "60",
+    "motor": "M83",
+    "gear": 6,
+    "project_of_4": 0,
+    "ours": 0,
+    "stroke_mm": 65.0
+   },
+   {
+    "size": "60",
+    "motor": "M83",
+    "gear": 8,
+    "project_of_4": 0,
+    "ours": 0,
+    "stroke_mm": 65.0
+   },
+   {
+    "size": "70",
+    "motor": "D50",
+    "gear": 16,
+    "project_of_4": 0,
+    "ours": 0,
+    "stroke_mm": 65.0
+   },
+   {
+    "size": "70",
+    "motor": "D63",
+    "gear": 12,
+    "project_of_4": 0,
+    "ours": 0,
+    "stroke_mm": 65.0
+   },
+   {
+    "size": "70",
+    "motor": "M83",
+    "gear": 6,
+    "project_of_4": 0,
+    "ours": 0,
+    "stroke_mm": 65.0
+   },
+   {
+    "size": "70",
+    "motor": "M83",
+    "gear": 8,
+    "project_of_4": 0,
+    "ours": 0,
+    "stroke_mm": 65.0
+   },
+   {
+    "size": "80",
+    "motor": "D50",
+    "gear": 16,
+    "project_of_4": 4,
+    "ours": 1,
+    "stroke_mm": 62.1
+   },
+   {
+    "size": "80",
+    "motor": "D63",
+    "gear": 12,
+    "project_of_4": 2,
+    "ours": 0,
+    "stroke_mm": 65.0
+   },
+   {
+    "size": "80",
+    "motor": "M83",
+    "gear": 6,
+    "project_of_4": 0,
+    "ours": 0,
+    "stroke_mm": 65.0
+   },
+   {
+    "size": "80",
+    "motor": "M83",
+    "gear": 8,
+    "project_of_4": 0,
+    "ours": 0,
+    "stroke_mm": 65.0
+   },
+   {
+    "size": "90",
+    "motor": "D50",
+    "gear": 16,
+    "project_of_4": 2,
+    "ours": 0,
+    "stroke_mm": 65.0
+   },
+   {
+    "size": "90",
+    "motor": "D63",
+    "gear": 12,
+    "project_of_4": 2,
+    "ours": 0,
+    "stroke_mm": 65.0
+   },
+   {
+    "size": "90",
+    "motor": "M83",
+    "gear": 6,
+    "project_of_4": 0,
+    "ours": 0,
+    "stroke_mm": 65.0
+   },
+   {
+    "size": "90",
+    "motor": "M83",
+    "gear": 8,
+    "project_of_4": 0,
+    "ours": 0,
+    "stroke_mm": 65.0
+   },
+   {
+    "size": "100",
+    "motor": "D50",
+    "gear": 16,
+    "project_of_4": 4,
+    "ours": 1,
+    "stroke_mm": 55.6
+   },
+   {
+    "size": "100",
+    "motor": "D63",
+    "gear": 12,
+    "project_of_4": 4,
+    "ours": 1,
+    "stroke_mm": 62.0
+   },
+   {
+    "size": "100",
+    "motor": "M83",
+    "gear": 6,
+    "project_of_4": 0,
+    "ours": 0,
+    "stroke_mm": 65.0
+   },
+   {
+    "size": "100",
+    "motor": "M83",
+    "gear": 8,
+    "project_of_4": 2,
+    "ours": 0,
+    "stroke_mm": 65.0
+   }
+  ],
+  "sharp_cells": 24,
+  "sharp_agree": 24,
+  "at_14_to_1": [
+   {
+    "size": "80",
+    "locked": 1,
+    "stroke_mm": 56.8
+   },
+   {
+    "size": "90",
+    "locked": 1,
+    "stroke_mm": 58.6
+   },
+   {
+    "size": "100",
+    "locked": 1,
+    "stroke_mm": 50.4
+   }
+  ],
+  "M83_of_9": {
+   "80 at 8:1": 0,
+   "80 at 10:1": 0,
+   "80 at 12:1": 4,
+   "80 at 14:1": 9,
+   "90 at 8:1": 0,
+   "90 at 10:1": 0,
+   "90 at 12:1": 1,
+   "90 at 14:1": 9,
+   "100 at 8:1": 0,
+   "100 at 10:1": 5,
+   "100 at 12:1": 9,
+   "100 at 14:1": 9
+  },
+  "instant_brake_locks": 13,
+  "instant_of": 28,
+  "real_locks": 3,
+  "no_support": {
+   "cases": 216,
+   "stayed_in_travel": 0
+  },
+  "hand": {
+   "start_mm": 7.5,
+   "wait_mm": 18.826006666173097,
+   "slide_mm": 44.11306524744176,
+   "total_mm": 70.43907191361485,
+   "travel_mm": 65.0
+  }
+ }
+}

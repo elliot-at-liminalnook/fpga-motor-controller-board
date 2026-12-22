@@ -1,0 +1,84 @@
+{
+ "label": "our simulation, processor time on one core of a shared computer",
+ "cpu": "AMD Ryzen 7 7800X3D 8-Core Processor",
+ "load_average": [
+  32.88427734375,
+  34.77197265625,
+  35.38330078125
+ ],
+ "command": "bin/light python3 -B -m independent.commercial.openstack.twin.speed",
+ "runs": [
+  {
+   "joints": 1,
+   "body": false,
+   "level": "joint",
+   "simulated_s": 0.5,
+   "cpu_s_per_s": 0.2349,
+   "drives_only_cpu_s_per_s": 0.0787,
+   "wall_s_per_s": 0.642,
+   "per_joint_cpu_s_per_s": 0.07872,
+   "worst_joint_error_rad": 0.0045,
+   "all_enabled": true
+  },
+  {
+   "joints": 24,
+   "body": false,
+   "level": "joint",
+   "simulated_s": 0.5,
+   "cpu_s_per_s": 0.4266,
+   "drives_only_cpu_s_per_s": 0.2357,
+   "wall_s_per_s": 0.4796,
+   "per_joint_cpu_s_per_s": 0.00982,
+   "worst_joint_error_rad": 0.0045,
+   "all_enabled": true
+  },
+  {
+   "joints": 48,
+   "body": false,
+   "level": "joint",
+   "simulated_s": 0.5,
+   "cpu_s_per_s": 0.642,
+   "drives_only_cpu_s_per_s": 0.3977,
+   "wall_s_per_s": 0.783,
+   "per_joint_cpu_s_per_s": 0.00829,
+   "worst_joint_error_rad": 0.0045,
+   "all_enabled": true
+  },
+  {
+   "joints": 24,
+   "body": true,
+   "level": "joint",
+   "simulated_s": 0.5,
+   "cpu_s_per_s": 0.8121,
+   "drives_only_cpu_s_per_s": 0.2383,
+   "wall_s_per_s": 1.0023,
+   "per_joint_cpu_s_per_s": 0.00993,
+   "worst_joint_error_rad": 0.0446,
+   "all_enabled": true
+  },
+  {
+   "joints": 48,
+   "body": true,
+   "level": "joint",
+   "simulated_s": 0.5,
+   "cpu_s_per_s": 1.4154,
+   "drives_only_cpu_s_per_s": 0.3835,
+   "wall_s_per_s": 1.9681,
+   "per_joint_cpu_s_per_s": 0.00799,
+   "worst_joint_error_rad": 0.0436,
+   "all_enabled": true
+  },
+  {
+   "joints": 3,
+   "body": false,
+   "level": "switch",
+   "simulated_s": 0.1,
+   "cpu_s_per_s": 3.5496,
+   "drives_only_cpu_s_per_s": 3.3926,
+   "wall_s_per_s": 3.939,
+   "per_joint_cpu_s_per_s": 1.13086,
+   "worst_joint_error_rad": 0.0056,
+   "all_enabled": true
+  }
+ ]
+}

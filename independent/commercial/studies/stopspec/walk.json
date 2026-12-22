@@ -1,0 +1,5725 @@
+{
+ "label": "our simulation of a paper design. One loaded joint, one broken thing, then one drive failure",
+ "nothing_broken": {
+  "program frozen": {
+   "push_ends_ms": 4.0,
+   "by": "reset",
+   "brake_grips_ms": 32.5,
+   "branch_cut": true
+  },
+  "program wrong": {
+   "push_ends_ms": 12.5,
+   "by": "reset",
+   "brake_grips_ms": 44.0,
+   "branch_cut": true
+  },
+  "transistor shorted": {
+   "push_ends_ms": 13.0,
+   "by": "supply cut",
+   "brake_grips_ms": 32.5,
+   "branch_cut": true
+  },
+  "lets go, pulses go on": {
+   "push_ends_ms": 0.5,
+   "by": "nothing pushes",
+   "brake_grips_ms": 44.0,
+   "branch_cut": true
+  }
+ },
+ "broken_things": 154,
+ "holes": 0,
+ "counts": {
+  "weaker": {
+   "at once": 24,
+   "at the next start": 7
+  },
+  "kept": {
+   "at once": 90,
+   "at the next start": 22,
+   "never": 6
+  },
+  "lost": {
+   "at once": 3,
+   "at the next start": 1,
+   "when it next moves": 1
+  }
+ },
+ "lists": {
+  "weaker": {
+   "at once": [
+    "reset lead: open",
+    "reset lead: 3.3 V",
+    "drive 3.3 V lead: battery",
+    "stop wire: battery",
+    "health wire: battery",
+    "brake plus: battery",
+    "brake minus: ground",
+    "brake minus: 3.3 V",
+    "angle signal: open",
+    "angle signal: ground",
+    "angle signal: 3.3 V",
+    "angle signal: battery",
+    "angle supply: open",
+    "angle supply: ground",
+    "angle supply: battery",
+    "contactor loop: open",
+    "processor: frozen, pins stay",
+    "brake gate U7 plus side: high",
+    "brake switch plus Q5: on",
+    "brake clamp D6: short",
+    "angle chip: dead",
+    "memory health_lapse_ms: far too large",
+    "memory ask_drive_ms: far too large",
+    "memory reset_to_cut_ms: zero"
+   ],
+   "at the next start": [
+    "drive supply plus: battery",
+    "brake gate U8 minus side: high",
+    "brake switch minus Q6: on",
+    "reset resistor 100 ohm: open",
+    "branch driver U9: high",
+    "branch transistors Q7: on",
+    "precharge transistor Q9: on"
+   ]
+  },
+  "kept": {
+   "at once": [
+    "reset lead: ground",
+    "reset lead: battery",
+    "drive 3.3 V lead: open",
+    "drive 3.3 V lead: ground",
+    "lead ground: 3.3 V",
+    "lead ground: battery",
+    "stop wire: open",
+    "stop wire: 3.3 V",
+    "health wire: open",
+    "health wire: ground",
+    "health wire: 3.3 V",
+    "brake plus: open",
+    "brake plus: ground",
+    "brake plus: 3.3 V",
+    "brake minus: open",
+    "brake minus: battery",
+    "bus wire: open",
+    "bus wire: ground",
+    "bus wire: 3.3 V",
+    "bus wire: battery",
+    "drive supply plus: open",
+    "drive supply plus: ground",
+    "drive supply plus: 3.3 V",
+    "drive supply minus: open",
+    "drive supply minus: 3.3 V",
+    "drive supply minus: battery",
+    "emergency loop: open",
+    "emergency loop: ground",
+    "emergency loop: 3.3 V",
+    "processor: dead, pins let go",
+    "alive timer U1: low",
+    "run latch U2: low",
+    "first delay U3: low",
+    "second delay U4: low",
+    "permit gate U12: low",
+    "health timer U5: low",
+    "health filter U6: high",
+    "health filter U6: low",
+    "brake gate U7 plus side: low",
+    "brake gate U8 minus side: low",
+    "brake switch plus Q5: off",
+    "brake switch minus Q6: off",
+    "brake freewheel D5: open",
+    "brake freewheel D5: short",
+    "brake current resistor: open",
+    "brake current resistor: short",
+    "reset transistor Q1: on",
+    "permit transistor Q2: off",
+    "second reset transistor Q3: on",
+    "reset pull-down 330 kohm: open",
+    "reset pull-down 330 kohm: short",
+    "stop wire transistor Q4: off",
+    "health pull-down 1 kohm: short",
+    "branch driver U9: low",
+    "branch transistors Q7: off",
+    "branch current resistor: open",
+    "branch output diode: short",
+    "branch fuse: open",
+    "clamp transistor Q8: on",
+    "clamp comparator U10: high",
+    "3.3 V rail: high",
+    "3.3 V rail: low",
+    "12 V rail: high",
+    "12 V rail: low",
+    "24 V brake rail: high",
+    "24 V brake rail: low",
+    "rail clamp: short",
+    "bus chip: dead",
+    "power watcher U11: low",
+    "memory health_lapse_ms: zero",
+    "memory ask_drive_ms: zero",
+    "memory notice_wrong_ms: zero",
+    "memory bus_quiet_ms: far too large",
+    "memory bus_quiet_ms: zero",
+    "memory reset_ratio_low: far too large",
+    "memory reset_ratio_low: zero",
+    "memory reset_ratio_high: far too large",
+    "memory reset_ratio_high: zero",
+    "memory brake_to_reset_ms: far too large",
+    "memory brake_to_reset_ms: zero",
+    "memory brake_hot_A: far too large",
+    "memory brake_hot_A: zero",
+    "memory brake_short_A: far too large",
+    "memory brake_short_A: zero",
+    "memory clamp_extra_A: far too large",
+    "memory clamp_extra_A: zero",
+    "memory clamp_time_ms: far too large",
+    "memory clamp_time_ms: zero",
+    "memory clamp_on_V: far too large",
+    "memory clamp_on_V: zero"
+   ],
+   "at the next start": [
+    "drive 3.3 V lead: 3.3 V",
+    "stop wire: ground",
+    "emergency loop: battery",
+    "contactor loop: ground",
+    "contactor loop: 3.3 V",
+    "contactor loop: battery",
+    "alive timer U1: high",
+    "run latch U2: high",
+    "first delay U3: high",
+    "second delay U4: high",
+    "permit gate U12: high",
+    "health timer U5: high",
+    "brake: does not open",
+    "reset transistor Q1: off",
+    "permit transistor Q2: on",
+    "second reset transistor Q3: off",
+    "stop wire transistor Q4: on",
+    "precharge transistor Q9: off",
+    "branch current resistor: short",
+    "clamp transistor Q8: off",
+    "clamp comparator U10: low",
+    "power watcher U11: high"
+   ],
+   "never": [
+    "lead ground: open",
+    "brake clamp D6: open",
+    "reset resistor 100 ohm: short",
+    "health pull-down 1 kohm: open",
+    "branch output diode: open",
+    "rail clamp: open"
+   ]
+  },
+  "lost": {
+   "at once": [
+    "processor: runs but decides nothing",
+    "memory notice_wrong_ms: far too large",
+    "memory reset_to_cut_ms: far too large"
+   ],
+   "at the next start": [
+    "brake: does not grip"
+   ],
+   "when it next moves": [
+    "angle chip: frozen"
+   ]
+  }
+ },
+ "start_test_passes_when_healthy": true,
+ "wires_and_parts": {
+  "tried": 128,
+  "stop": {
+   "kept": 97,
+   "weaker": 28,
+   "lost": 3
+  },
+  "noticed": {
+   "at once": 91,
+   "when it next moves": 1,
+   "at the next start": 30,
+   "never": 6
+  }
+ },
+ "stored_limits": {
+  "tried": 26,
+  "stop": {
+   "kept": 21,
+   "weaker": 3,
+   "lost": 2
+  },
+  "noticed": {
+   "at once": 26,
+   "when it next moves": 0,
+   "at the next start": 0,
+   "never": 0
+  }
+ },
+ "stored_limits_lost": [
+  "memory notice_wrong_ms: far too large",
+  "memory reset_to_cut_ms: far too large"
+ ],
+ "hidden_pairs": {
+  "tried": 590,
+  "stop_lost": 12,
+  "which": [
+   "drive supply plus: battery + contactor loop: ground",
+   "drive supply plus: battery + contactor loop: 3.3 V",
+   "drive supply plus: battery + contactor loop: battery",
+   "contactor loop: ground + branch driver U9: high",
+   "contactor loop: ground + branch transistors Q7: on",
+   "contactor loop: ground + precharge transistor Q9: on",
+   "contactor loop: 3.3 V + branch driver U9: high",
+   "contactor loop: 3.3 V + branch transistors Q7: on",
+   "contactor loop: 3.3 V + precharge transistor Q9: on",
+   "contactor loop: battery + branch driver U9: high",
+   "contactor loop: battery + branch transistors Q7: on",
+   "contactor loop: battery + precharge transistor Q9: on"
+  ],
+  "found_by_the_start_test": 12,
+  "missed_by_the_start_test": []
+ },
+ "rows": [
+  {
+   "broken": "reset lead",
+   "how": "open",
+   "stop": "weaker",
+   "noticed": "at once",
+   "by": [
+    "reset lead voltage wrong"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "weaker"
+    },
+    "program wrong": {
+     "push_ends_ms": 16.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "weaker"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "reset lead",
+   "how": "ground",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "reset lead voltage wrong",
+    "drive has gone quiet or reports a fault"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 0.5,
+     "by": "reset",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 0.5,
+     "by": "reset",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 3.0,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "reset lead",
+   "how": "3.3 V",
+   "stop": "weaker",
+   "noticed": "at once",
+   "by": [
+    "reset lead voltage wrong"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 8.0,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "weaker"
+    },
+    "program wrong": {
+     "push_ends_ms": 16.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "weaker"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 8.0,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "reset lead",
+   "how": "battery",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "reset lead voltage wrong",
+    "drive's 3.3 V missing at the board",
+    "drive has gone quiet or reports a fault"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 0.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 0.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 0.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "drive 3.3 V lead",
+   "how": "open",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "drive's 3.3 V missing at the board"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "drive 3.3 V lead",
+   "how": "ground",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "reset lead voltage wrong",
+    "drive's 3.3 V missing at the board",
+    "drive has gone quiet or reports a fault"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 0.5,
+     "by": "reset",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 0.5,
+     "by": "reset",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 3.0,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "drive 3.3 V lead",
+   "how": "3.3 V",
+   "stop": "kept",
+   "noticed": "at the next start",
+   "by": [
+    "no 3.3 V from the drive before switch-on"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "drive 3.3 V lead",
+   "how": "battery",
+   "stop": "weaker",
+   "noticed": "at once",
+   "by": [
+    "reset lead voltage wrong",
+    "drive's 3.3 V missing at the board",
+    "drive has gone quiet or reports a fault"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 3.0,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "weaker"
+    },
+    "program wrong": {
+     "push_ends_ms": 3.0,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "weaker"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 3.0,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 3.0,
+     "by": "nothing pushes",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "lead ground",
+   "how": "open",
+   "stop": "kept",
+   "noticed": "never",
+   "by": [],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "lead ground",
+   "how": "3.3 V",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "joint stops by itself"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 0.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 0.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 0.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "lead ground",
+   "how": "battery",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "branch voltage lost",
+    "drive has gone quiet or reports a fault"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 0.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 0.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 0.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "stop wire",
+   "how": "open",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "drive has gone quiet or reports a fault"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 0.5,
+     "by": "reset",
+     "brake_grips_ms": 22.5,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 0.5,
+     "by": "reset",
+     "brake_grips_ms": 22.5,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 3.0,
+     "by": "supply cut",
+     "brake_grips_ms": 22.5,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 22.5,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "stop wire",
+   "how": "ground",
+   "stop": "kept",
+   "noticed": "at the next start",
+   "by": [
+    "opening the stop wire ends the pulses",
+    "and then the timer chip cuts the brake current"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "stop wire",
+   "how": "3.3 V",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "drive has gone quiet or reports a fault"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 0.5,
+     "by": "reset",
+     "brake_grips_ms": 22.5,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 0.5,
+     "by": "reset",
+     "brake_grips_ms": 22.5,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 3.0,
+     "by": "supply cut",
+     "brake_grips_ms": 22.5,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 22.5,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "stop wire",
+   "how": "battery",
+   "stop": "weaker",
+   "noticed": "at once",
+   "by": [
+    "reset lead voltage wrong",
+    "drive's 3.3 V missing at the board",
+    "drive has gone quiet or reports a fault"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 3.0,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "weaker"
+    },
+    "program wrong": {
+     "push_ends_ms": 3.0,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "weaker"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 3.0,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 3.0,
+     "by": "nothing pushes",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "health wire",
+   "how": "open",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "health pulses missing but the drive answers"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 0.5,
+     "by": "reset",
+     "brake_grips_ms": 22.5,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 22.5,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 9.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.5,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 22.5,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "health wire",
+   "how": "ground",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "health pulses missing but the drive answers"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 0.5,
+     "by": "reset",
+     "brake_grips_ms": 22.5,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 22.5,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 9.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.5,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 22.5,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "health wire",
+   "how": "3.3 V",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "health pulses missing but the drive answers"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 0.5,
+     "by": "reset",
+     "brake_grips_ms": 22.5,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 22.5,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 9.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.5,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 22.5,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "health wire",
+   "how": "battery",
+   "stop": "weaker",
+   "noticed": "at once",
+   "by": [
+    "reset lead voltage wrong",
+    "drive's 3.3 V missing at the board",
+    "drive has gone quiet or reports a fault"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 3.0,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "weaker"
+    },
+    "program wrong": {
+     "push_ends_ms": 3.0,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "weaker"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 3.0,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 3.0,
+     "by": "nothing pushes",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "brake plus",
+   "how": "open",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "no brake current"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "brake plus",
+   "how": "ground",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "no brake current"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "brake plus",
+   "how": "3.3 V",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "joint stops by itself"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 0.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 0.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 0.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "brake plus",
+   "how": "battery",
+   "stop": "weaker",
+   "noticed": "at once",
+   "by": [
+    "brake current too high"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 57.0,
+     "verdict": "weaker"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 71.5,
+     "verdict": "weaker"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": 57.0,
+     "verdict": "weaker"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 71.5,
+     "verdict": "weaker"
+    }
+   }
+  },
+  {
+   "broken": "brake minus",
+   "how": "open",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "no brake current"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "brake minus",
+   "how": "ground",
+   "stop": "weaker",
+   "noticed": "at once",
+   "by": [
+    "no brake current",
+    "joint does not do as ordered"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 98.5,
+     "verdict": "weaker"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 98.5,
+     "verdict": "weaker"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": 98.5,
+     "verdict": "weaker"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 98.5,
+     "verdict": "weaker"
+    }
+   }
+  },
+  {
+   "broken": "brake minus",
+   "how": "3.3 V",
+   "stop": "weaker",
+   "noticed": "at once",
+   "by": [
+    "no brake current",
+    "joint does not do as ordered"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 98.5,
+     "verdict": "weaker"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 98.5,
+     "verdict": "weaker"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": 98.5,
+     "verdict": "weaker"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 98.5,
+     "verdict": "weaker"
+    }
+   }
+  },
+  {
+   "broken": "brake minus",
+   "how": "battery",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "brake minus wire carries battery current",
+    "drive has gone quiet or reports a fault"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 0.5,
+     "by": "supply cut",
+     "brake_grips_ms": 23.5,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 0.5,
+     "by": "supply cut",
+     "brake_grips_ms": 23.5,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 0.5,
+     "by": "supply cut",
+     "brake_grips_ms": 23.5,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 23.5,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "angle signal",
+   "how": "open",
+   "stop": "weaker",
+   "noticed": "at once",
+   "by": [
+    "angle signal missing"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 35.5,
+     "by": "reset",
+     "brake_grips_ms": 22.0,
+     "verdict": "weaker"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 35.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "weaker"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "angle signal",
+   "how": "ground",
+   "stop": "weaker",
+   "noticed": "at once",
+   "by": [
+    "angle signal missing"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 35.5,
+     "by": "reset",
+     "brake_grips_ms": 22.0,
+     "verdict": "weaker"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 35.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "weaker"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "angle signal",
+   "how": "3.3 V",
+   "stop": "weaker",
+   "noticed": "at once",
+   "by": [
+    "angle signal missing"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 35.5,
+     "by": "reset",
+     "brake_grips_ms": 22.0,
+     "verdict": "weaker"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 35.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "weaker"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "angle signal",
+   "how": "battery",
+   "stop": "weaker",
+   "noticed": "at once",
+   "by": [
+    "angle signal missing"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 35.5,
+     "by": "reset",
+     "brake_grips_ms": 22.0,
+     "verdict": "weaker"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 35.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "weaker"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "angle supply",
+   "how": "open",
+   "stop": "weaker",
+   "noticed": "at once",
+   "by": [
+    "angle signal missing"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 35.5,
+     "by": "reset",
+     "brake_grips_ms": 22.0,
+     "verdict": "weaker"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 35.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "weaker"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "angle supply",
+   "how": "ground",
+   "stop": "weaker",
+   "noticed": "at once",
+   "by": [
+    "angle signal missing"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 35.5,
+     "by": "reset",
+     "brake_grips_ms": 22.0,
+     "verdict": "weaker"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 35.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "weaker"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "angle supply",
+   "how": "battery",
+   "stop": "weaker",
+   "noticed": "at once",
+   "by": [
+    "angle signal missing"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 35.5,
+     "by": "reset",
+     "brake_grips_ms": 22.0,
+     "verdict": "weaker"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 35.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "weaker"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "bus wire",
+   "how": "open",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "drive silent on the bus, pulses present",
+    "drive has gone quiet or reports a fault"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 30.0,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 30.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": 30.0,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 30.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "bus wire",
+   "how": "ground",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "drive silent on the bus, pulses present",
+    "drive has gone quiet or reports a fault"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 30.0,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 30.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": 30.0,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 30.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "bus wire",
+   "how": "3.3 V",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "drive silent on the bus, pulses present",
+    "drive has gone quiet or reports a fault"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 30.0,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 30.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": 30.0,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 30.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "bus wire",
+   "how": "battery",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "drive silent on the bus, pulses present",
+    "drive has gone quiet or reports a fault"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 30.0,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 30.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": 30.0,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 30.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "drive supply plus",
+   "how": "open",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "reset lead voltage wrong",
+    "drive's 3.3 V missing at the board",
+    "drive has gone quiet or reports a fault"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 0.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 0.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 0.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "drive supply plus",
+   "how": "ground",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "branch voltage lost",
+    "drive has gone quiet or reports a fault"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 0.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 0.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 0.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "drive supply plus",
+   "how": "3.3 V",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "reset lead voltage wrong",
+    "drive's 3.3 V missing at the board",
+    "drive has gone quiet or reports a fault"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 0.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 0.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 0.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "drive supply plus",
+   "how": "battery",
+   "stop": "weaker",
+   "noticed": "at the next start",
+   "by": [
+    "branch voltage is zero before switch-on",
+    "no 3.3 V from the drive before switch-on"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 26.0,
+     "by": "supply cut",
+     "brake_grips_ms": 32.5,
+     "verdict": "weaker"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "drive supply minus",
+   "how": "open",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "reset lead voltage wrong",
+    "drive's 3.3 V missing at the board",
+    "drive has gone quiet or reports a fault"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 0.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 0.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 0.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "drive supply minus",
+   "how": "3.3 V",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "joint stops by itself"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 0.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 0.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 0.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "drive supply minus",
+   "how": "battery",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "branch voltage lost",
+    "drive has gone quiet or reports a fault"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 0.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 0.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 0.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "emergency loop",
+   "how": "open",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "drive has gone quiet or reports a fault",
+    "branch voltage lost"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "emergency loop",
+   "how": "ground",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "drive has gone quiet or reports a fault",
+    "branch voltage lost"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "emergency loop",
+   "how": "3.3 V",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "drive has gone quiet or reports a fault",
+    "branch voltage lost"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "emergency loop",
+   "how": "battery",
+   "stop": "kept",
+   "noticed": "at the next start",
+   "by": [
+    "stop button pressed once a day drops run"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "contactor loop",
+   "how": "open",
+   "stop": "weaker",
+   "noticed": "at once",
+   "by": [
+    "branch voltage lost",
+    "drive has gone quiet or reports a fault"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 2.5,
+     "by": "supply cut",
+     "brake_grips_ms": 32.5,
+     "verdict": "weaker"
+    },
+    "program wrong": {
+     "push_ends_ms": 2.5,
+     "by": "supply cut",
+     "brake_grips_ms": 34.0,
+     "verdict": "weaker"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 2.5,
+     "by": "supply cut",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 34.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "contactor loop",
+   "how": "ground",
+   "stop": "kept",
+   "noticed": "at the next start",
+   "by": [
+    "main contactor drops when asked"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "contactor loop",
+   "how": "3.3 V",
+   "stop": "kept",
+   "noticed": "at the next start",
+   "by": [
+    "main contactor drops when asked"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "contactor loop",
+   "how": "battery",
+   "stop": "kept",
+   "noticed": "at the next start",
+   "by": [
+    "main contactor drops when asked"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "processor",
+   "how": "dead, pins let go",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "joint stops by itself"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 0.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 0.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 0.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "processor",
+   "how": "frozen, pins stay",
+   "stop": "weaker",
+   "noticed": "at once",
+   "by": [
+    "joint stops by itself"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 39.0,
+     "by": "reset",
+     "brake_grips_ms": 25.5,
+     "verdict": "weaker"
+    },
+    "program wrong": {
+     "push_ends_ms": 39.0,
+     "by": "reset",
+     "brake_grips_ms": 25.5,
+     "verdict": "weaker"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 43.0,
+     "by": "supply cut",
+     "brake_grips_ms": 25.5,
+     "verdict": "weaker"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 25.5,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "processor",
+   "how": "runs but decides nothing",
+   "stop": "lost",
+   "noticed": "at once",
+   "by": [
+    "wrong answer to the trick question"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": null,
+     "by": null,
+     "brake_grips_ms": 36.5,
+     "verdict": "lost"
+    },
+    "program wrong": {
+     "push_ends_ms": null,
+     "by": null,
+     "brake_grips_ms": null,
+     "verdict": "lost"
+    },
+    "transistor shorted": {
+     "push_ends_ms": null,
+     "by": null,
+     "brake_grips_ms": 36.5,
+     "verdict": "lost"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": null,
+     "verdict": "lost"
+    }
+   }
+  },
+  {
+   "broken": "alive timer U1",
+   "how": "high",
+   "stop": "kept",
+   "noticed": "at the next start",
+   "by": [
+    "run drops when the processor falls silent",
+    "both delays pass in turn and cut the branch"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "alive timer U1",
+   "how": "low",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "drive has gone quiet or reports a fault",
+    "branch voltage lost"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "run latch U2",
+   "how": "high",
+   "stop": "kept",
+   "noticed": "at the next start",
+   "by": [
+    "run drops when the processor falls silent",
+    "both delays pass in turn and cut the branch"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "run latch U2",
+   "how": "low",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "drive has gone quiet or reports a fault",
+    "branch voltage lost"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "first delay U3",
+   "how": "high",
+   "stop": "kept",
+   "noticed": "at the next start",
+   "by": [
+    "both delays pass in turn and cut the branch",
+    "reset comes with the first delay, before the supply cut"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "first delay U3",
+   "how": "low",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "drive has gone quiet or reports a fault",
+    "branch voltage lost"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 0.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.5,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 0.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.5,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 0.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.5,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 22.5,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "second delay U4",
+   "how": "high",
+   "stop": "kept",
+   "noticed": "at the next start",
+   "by": [
+    "both delays pass in turn and cut the branch"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "second delay U4",
+   "how": "low",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "branch voltage lost",
+    "drive has gone quiet or reports a fault"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 0.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 0.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 0.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "permit gate U12",
+   "how": "high",
+   "stop": "kept",
+   "noticed": "at the next start",
+   "by": [
+    "permit gate alone silences the drive",
+    "reset comes with the first delay, before the supply cut"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "permit gate U12",
+   "how": "low",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "reset lead voltage wrong",
+    "drive has gone quiet or reports a fault"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 0.5,
+     "by": "reset",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 0.5,
+     "by": "reset",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 3.0,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "health timer U5",
+   "how": "high",
+   "stop": "kept",
+   "noticed": "at the next start",
+   "by": [
+    "and then the timer chip cuts the brake current"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "health timer U5",
+   "how": "low",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "no brake current"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "health filter U6",
+   "how": "high",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "health pulses missing but the drive answers"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 0.5,
+     "by": "reset",
+     "brake_grips_ms": 22.5,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 22.5,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 9.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.5,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 22.5,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "health filter U6",
+   "how": "low",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "health pulses missing but the drive answers"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 0.5,
+     "by": "reset",
+     "brake_grips_ms": 22.5,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 22.5,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 9.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.5,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 22.5,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "brake gate U7 plus side",
+   "how": "high",
+   "stop": "weaker",
+   "noticed": "at once",
+   "by": [
+    "brake current too high"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 43.0,
+     "verdict": "weaker"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 60.5,
+     "verdict": "weaker"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": 43.0,
+     "verdict": "weaker"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 60.5,
+     "verdict": "weaker"
+    }
+   }
+  },
+  {
+   "broken": "brake gate U7 plus side",
+   "how": "low",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "no brake current"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "brake gate U8 minus side",
+   "how": "high",
+   "stop": "weaker",
+   "noticed": "at the next start",
+   "by": [
+    "and then the timer chip cuts the brake current",
+    "minus switch alone stops it"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 109.0,
+     "verdict": "weaker"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 120.5,
+     "verdict": "weaker"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": 109.0,
+     "verdict": "weaker"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 120.5,
+     "verdict": "weaker"
+    }
+   }
+  },
+  {
+   "broken": "brake gate U8 minus side",
+   "how": "low",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "no brake current"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "brake switch plus Q5",
+   "how": "on",
+   "stop": "weaker",
+   "noticed": "at once",
+   "by": [
+    "brake current too high"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 43.0,
+     "verdict": "weaker"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 60.5,
+     "verdict": "weaker"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": 43.0,
+     "verdict": "weaker"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 60.5,
+     "verdict": "weaker"
+    }
+   }
+  },
+  {
+   "broken": "brake switch plus Q5",
+   "how": "off",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "no brake current"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "brake switch minus Q6",
+   "how": "on",
+   "stop": "weaker",
+   "noticed": "at the next start",
+   "by": [
+    "and then the timer chip cuts the brake current",
+    "minus switch alone stops it"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 109.0,
+     "verdict": "weaker"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 120.5,
+     "verdict": "weaker"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": 109.0,
+     "verdict": "weaker"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 120.5,
+     "verdict": "weaker"
+    }
+   }
+  },
+  {
+   "broken": "brake switch minus Q6",
+   "how": "off",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "no brake current"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "brake clamp D6",
+   "how": "open",
+   "stop": "kept",
+   "noticed": "never",
+   "by": [],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "brake clamp D6",
+   "how": "short",
+   "stop": "weaker",
+   "noticed": "at once",
+   "by": [
+    "no brake current",
+    "joint does not do as ordered"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 98.5,
+     "verdict": "weaker"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 98.5,
+     "verdict": "weaker"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": 98.5,
+     "verdict": "weaker"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 98.5,
+     "verdict": "weaker"
+    }
+   }
+  },
+  {
+   "broken": "brake freewheel D5",
+   "how": "open",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "no brake current"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "brake freewheel D5",
+   "how": "short",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "no brake current"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "brake current resistor",
+   "how": "open",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "no brake current"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "brake current resistor",
+   "how": "short",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "no brake current"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "brake",
+   "how": "does not grip",
+   "stop": "lost",
+   "noticed": "at the next start",
+   "by": [
+    "brake holds against that motion, let go by either switch alone"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": null,
+     "verdict": "lost"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": null,
+     "verdict": "lost"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": null,
+     "verdict": "lost"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": null,
+     "verdict": "lost"
+    }
+   }
+  },
+  {
+   "broken": "brake",
+   "how": "does not open",
+   "stop": "kept",
+   "noticed": "at the next start",
+   "by": [
+    "a small motion shows at the output angle"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 0.5,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 0.5,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": 0.5,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 0.5,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "reset transistor Q1",
+   "how": "on",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "reset lead voltage wrong",
+    "drive has gone quiet or reports a fault"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 0.5,
+     "by": "reset",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 0.5,
+     "by": "reset",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 3.0,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "reset transistor Q1",
+   "how": "off",
+   "stop": "kept",
+   "noticed": "at the next start",
+   "by": [
+    "permit gate alone silences the drive",
+    "reset comes with the first delay, before the supply cut"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "permit transistor Q2",
+   "how": "on",
+   "stop": "kept",
+   "noticed": "at the next start",
+   "by": [
+    "permit gate alone silences the drive",
+    "reset comes with the first delay, before the supply cut"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "permit transistor Q2",
+   "how": "off",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "reset lead voltage wrong",
+    "drive has gone quiet or reports a fault"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 0.5,
+     "by": "reset",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 0.5,
+     "by": "reset",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 3.0,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "second reset transistor Q3",
+   "how": "on",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "reset lead voltage wrong",
+    "drive has gone quiet or reports a fault"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 0.5,
+     "by": "reset",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 0.5,
+     "by": "reset",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 3.0,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "second reset transistor Q3",
+   "how": "off",
+   "stop": "kept",
+   "noticed": "at the next start",
+   "by": [
+    "second reset transistor silences the drive"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "reset resistor 100 ohm",
+   "how": "open",
+   "stop": "weaker",
+   "noticed": "at the next start",
+   "by": [
+    "second reset transistor silences the drive",
+    "permit gate alone silences the drive"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 8.0,
+     "by": "supply cut",
+     "brake_grips_ms": 32.5,
+     "verdict": "weaker"
+    },
+    "program wrong": {
+     "push_ends_ms": 16.5,
+     "by": "supply cut",
+     "brake_grips_ms": 44.0,
+     "verdict": "weaker"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 8.0,
+     "by": "supply cut",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "reset resistor 100 ohm",
+   "how": "short",
+   "stop": "kept",
+   "noticed": "never",
+   "by": [],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "reset pull-down 330 kohm",
+   "how": "open",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "reset lead voltage wrong"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "reset pull-down 330 kohm",
+   "how": "short",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "reset lead voltage wrong",
+    "drive has gone quiet or reports a fault"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 0.5,
+     "by": "reset",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 0.5,
+     "by": "reset",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 3.0,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "stop wire transistor Q4",
+   "how": "on",
+   "stop": "kept",
+   "noticed": "at the next start",
+   "by": [
+    "opening the stop wire ends the pulses",
+    "and then the timer chip cuts the brake current"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "stop wire transistor Q4",
+   "how": "off",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "drive has gone quiet or reports a fault"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 0.5,
+     "by": "reset",
+     "brake_grips_ms": 22.5,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 0.5,
+     "by": "reset",
+     "brake_grips_ms": 22.5,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 3.0,
+     "by": "supply cut",
+     "brake_grips_ms": 22.5,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 22.5,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "health pull-down 1 kohm",
+   "how": "open",
+   "stop": "kept",
+   "noticed": "never",
+   "by": [],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "health pull-down 1 kohm",
+   "how": "short",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "health pulses missing but the drive answers"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 0.5,
+     "by": "reset",
+     "brake_grips_ms": 22.5,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 22.5,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 9.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.5,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 22.5,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "branch driver U9",
+   "how": "high",
+   "stop": "weaker",
+   "noticed": "at the next start",
+   "by": [
+    "branch voltage is zero before switch-on",
+    "no 3.3 V from the drive before switch-on"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 26.0,
+     "by": "supply cut",
+     "brake_grips_ms": 32.5,
+     "verdict": "weaker"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "branch driver U9",
+   "how": "low",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "branch voltage lost",
+    "drive has gone quiet or reports a fault"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 0.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 0.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 0.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "branch transistors Q7",
+   "how": "on",
+   "stop": "weaker",
+   "noticed": "at the next start",
+   "by": [
+    "branch voltage is zero before switch-on",
+    "no 3.3 V from the drive before switch-on"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 26.0,
+     "by": "supply cut",
+     "brake_grips_ms": 32.5,
+     "verdict": "weaker"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "branch transistors Q7",
+   "how": "off",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "branch voltage lost",
+    "drive has gone quiet or reports a fault"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 0.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 0.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 0.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "precharge transistor Q9",
+   "how": "on",
+   "stop": "weaker",
+   "noticed": "at the next start",
+   "by": [
+    "branch voltage is zero before switch-on",
+    "no 3.3 V from the drive before switch-on"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 26.0,
+     "by": "supply cut",
+     "brake_grips_ms": 32.5,
+     "verdict": "weaker"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "precharge transistor Q9",
+   "how": "off",
+   "stop": "kept",
+   "noticed": "at the next start",
+   "by": [
+    "precharge alone brings the branch up"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "branch current resistor",
+   "how": "open",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "branch voltage lost",
+    "drive has gone quiet or reports a fault"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 0.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 0.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 0.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "branch current resistor",
+   "how": "short",
+   "stop": "kept",
+   "noticed": "at the next start",
+   "by": [
+    "clamp draws its current for 1 ms and stops"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "branch output diode",
+   "how": "open",
+   "stop": "kept",
+   "noticed": "never",
+   "by": [],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "branch output diode",
+   "how": "short",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "branch voltage lost",
+    "drive has gone quiet or reports a fault"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 0.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 0.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 0.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "branch fuse",
+   "how": "open",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "joint stops by itself"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 0.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 0.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 0.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "clamp transistor Q8",
+   "how": "on",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "clamp on without cause"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 10.5,
+     "by": "reset",
+     "brake_grips_ms": 42.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 10.5,
+     "by": "supply cut",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 42.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "clamp transistor Q8",
+   "how": "off",
+   "stop": "kept",
+   "noticed": "at the next start",
+   "by": [
+    "clamp draws its current for 1 ms and stops"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "clamp comparator U10",
+   "how": "high",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "clamp on without cause"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 0.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 0.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 0.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "clamp comparator U10",
+   "how": "low",
+   "stop": "kept",
+   "noticed": "at the next start",
+   "by": [
+    "clamp draws its current for 1 ms and stops"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "3.3 V rail",
+   "how": "high",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "joint stops by itself"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 0.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 0.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 0.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "3.3 V rail",
+   "how": "low",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "joint stops by itself"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 0.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 0.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 0.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "12 V rail",
+   "how": "high",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "12 V rail too high"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 0.5,
+     "by": "supply cut",
+     "brake_grips_ms": 98.5,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 0.5,
+     "by": "supply cut",
+     "brake_grips_ms": 98.5,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 0.5,
+     "by": "supply cut",
+     "brake_grips_ms": 98.5,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 98.5,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "12 V rail",
+   "how": "low",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "joint stops by itself"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 0.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 0.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 0.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "24 V brake rail",
+   "how": "high",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "24 V rail too high"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "24 V brake rail",
+   "how": "low",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "no brake current"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "rail clamp",
+   "how": "open",
+   "stop": "kept",
+   "noticed": "never",
+   "by": [],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "rail clamp",
+   "how": "short",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "joint stops by itself"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 0.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 0.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 0.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "angle chip",
+   "how": "frozen",
+   "stop": "lost",
+   "noticed": "when it next moves",
+   "by": [
+    "a small motion shows at the output angle"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": null,
+     "by": null,
+     "brake_grips_ms": null,
+     "verdict": "lost"
+    },
+    "transistor shorted": {
+     "push_ends_ms": null,
+     "by": null,
+     "brake_grips_ms": 32.5,
+     "verdict": "lost"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "angle chip",
+   "how": "dead",
+   "stop": "weaker",
+   "noticed": "at once",
+   "by": [
+    "angle signal missing"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 35.5,
+     "by": "reset",
+     "brake_grips_ms": 22.0,
+     "verdict": "weaker"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 35.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "weaker"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "bus chip",
+   "how": "dead",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "drive silent on the bus, pulses present",
+    "drive has gone quiet or reports a fault"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 30.0,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 30.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": 30.0,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 30.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "power watcher U11",
+   "how": "high",
+   "stop": "kept",
+   "noticed": "at the next start",
+   "by": [
+    "power watcher drops run when its test input is pulled"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "power watcher U11",
+   "how": "low",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "drive has gone quiet or reports a fault",
+    "branch voltage lost"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "memory health_lapse_ms",
+   "how": "far too large",
+   "stop": "weaker",
+   "noticed": "at once",
+   "by": [
+    "wrong answer to the trick question"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 32.5,
+     "verdict": "weaker"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 21.5,
+     "by": "supply cut",
+     "brake_grips_ms": 32.5,
+     "verdict": "weaker"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "memory health_lapse_ms",
+   "how": "zero",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "wrong answer to the trick question"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "memory ask_drive_ms",
+   "how": "far too large",
+   "stop": "weaker",
+   "noticed": "at once",
+   "by": [
+    "wrong answer to the trick question"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 32.5,
+     "verdict": "weaker"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 21.5,
+     "by": "supply cut",
+     "brake_grips_ms": 32.5,
+     "verdict": "weaker"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "memory ask_drive_ms",
+   "how": "zero",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "wrong answer to the trick question"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 1.0,
+     "by": "reset",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 10.0,
+     "by": "supply cut",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "memory notice_wrong_ms",
+   "how": "far too large",
+   "stop": "lost",
+   "noticed": "at once",
+   "by": [
+    "wrong answer to the trick question"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": null,
+     "by": null,
+     "brake_grips_ms": null,
+     "verdict": "lost"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": null,
+     "verdict": "lost"
+    }
+   }
+  },
+  {
+   "broken": "memory notice_wrong_ms",
+   "how": "zero",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "wrong answer to the trick question"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 0.5,
+     "by": "reset",
+     "brake_grips_ms": 32.0,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 0.5,
+     "by": "reset",
+     "brake_grips_ms": 32.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 9.5,
+     "by": "supply cut",
+     "brake_grips_ms": 32.0,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 32.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "memory bus_quiet_ms",
+   "how": "far too large",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "wrong answer to the trick question"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "memory bus_quiet_ms",
+   "how": "zero",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "wrong answer to the trick question"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 32.0,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "memory reset_ratio_low",
+   "how": "far too large",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "reset lead voltage wrong",
+    "wrong answer to the trick question"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "memory reset_ratio_low",
+   "how": "zero",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "wrong answer to the trick question"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "memory reset_ratio_high",
+   "how": "far too large",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "wrong answer to the trick question"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "memory reset_ratio_high",
+   "how": "zero",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "reset lead voltage wrong",
+    "wrong answer to the trick question"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "memory brake_to_reset_ms",
+   "how": "far too large",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "wrong answer to the trick question"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "memory brake_to_reset_ms",
+   "how": "zero",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "wrong answer to the trick question"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "memory reset_to_cut_ms",
+   "how": "far too large",
+   "stop": "lost",
+   "noticed": "at once",
+   "by": [
+    "wrong answer to the trick question"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": null,
+     "by": null,
+     "brake_grips_ms": 32.5,
+     "verdict": "lost"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "memory reset_to_cut_ms",
+   "how": "zero",
+   "stop": "weaker",
+   "noticed": "at once",
+   "by": [
+    "wrong answer to the trick question"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "supply cut",
+     "brake_grips_ms": 32.5,
+     "verdict": "weaker"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "supply cut",
+     "brake_grips_ms": 44.0,
+     "verdict": "weaker"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 4.0,
+     "by": "supply cut",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "memory brake_hot_A",
+   "how": "far too large",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "wrong answer to the trick question"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "memory brake_hot_A",
+   "how": "zero",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "brake current too high",
+    "wrong answer to the trick question"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "memory brake_short_A",
+   "how": "far too large",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "wrong answer to the trick question"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "memory brake_short_A",
+   "how": "zero",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "brake minus wire carries battery current",
+    "drive has gone quiet or reports a fault",
+    "wrong answer to the trick question"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 0.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 0.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 0.5,
+     "by": "supply cut",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 22.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "memory clamp_extra_A",
+   "how": "far too large",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "wrong answer to the trick question"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "memory clamp_extra_A",
+   "how": "zero",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "wrong answer to the trick question"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "memory clamp_time_ms",
+   "how": "far too large",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "wrong answer to the trick question"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "memory clamp_time_ms",
+   "how": "zero",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "wrong answer to the trick question"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "memory clamp_on_V",
+   "how": "far too large",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "wrong answer to the trick question"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    }
+   }
+  },
+  {
+   "broken": "memory clamp_on_V",
+   "how": "zero",
+   "stop": "kept",
+   "noticed": "at once",
+   "by": [
+    "wrong answer to the trick question"
+   ],
+   "after": {
+    "program frozen": {
+     "push_ends_ms": 4.0,
+     "by": "reset",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "program wrong": {
+     "push_ends_ms": 12.5,
+     "by": "reset",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    },
+    "transistor shorted": {
+     "push_ends_ms": 13.0,
+     "by": "supply cut",
+     "brake_grips_ms": 32.5,
+     "verdict": "kept"
+    },
+    "lets go, pulses go on": {
+     "push_ends_ms": 0.5,
+     "by": "nothing pushes",
+     "brake_grips_ms": 44.0,
+     "verdict": "kept"
+    }
+   }
+  }
+ ]
+}

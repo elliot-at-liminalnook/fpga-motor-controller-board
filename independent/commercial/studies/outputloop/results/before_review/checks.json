@@ -1,0 +1,1621 @@
+{
+ "hand": [
+  {
+   "joint": "heavy_stiff",
+   "natural_hz": 166.0,
+   "current_only_hz": 258.0,
+   "friction_at_quarter_load": 1.332,
+   "smallest_followed": 4.548,
+   "authority_0.02": 1186.0,
+   "play_0.02": 10.44,
+   "authority_0.1": 550.6,
+   "play_0.1": 23.35,
+   "authority_0.25": 371.2,
+   "play_0.25": 36.93
+  },
+  {
+   "joint": "heavy_mid",
+   "natural_hz": 45.21,
+   "current_only_hz": 70.25,
+   "friction_at_quarter_load": 1.332,
+   "smallest_followed": 4.548,
+   "authority_0.02": 322.9,
+   "play_0.02": 10.44,
+   "authority_0.1": 150.0,
+   "play_0.1": 23.35,
+   "authority_0.25": 101.1,
+   "play_0.25": 36.93
+  },
+  {
+   "joint": "heavy_soft",
+   "natural_hz": 17.54,
+   "current_only_hz": 27.26,
+   "friction_at_quarter_load": 1.332,
+   "smallest_followed": 4.548,
+   "authority_0.02": 125.3,
+   "play_0.02": 10.44,
+   "authority_0.1": 58.18,
+   "play_0.1": 23.35,
+   "authority_0.25": 39.23,
+   "play_0.25": 36.93
+  },
+  {
+   "joint": "sea",
+   "natural_hz": 4.963,
+   "current_only_hz": 7.711,
+   "friction_at_quarter_load": 1.9,
+   "smallest_followed": 6.487,
+   "authority_0.02": 35.44,
+   "play_0.02": null,
+   "authority_0.1": 16.46,
+   "play_0.1": null,
+   "authority_0.25": 11.1,
+   "play_0.25": null
+  },
+  {
+   "joint": "harmonic",
+   "natural_hz": 18.91,
+   "current_only_hz": 29.39,
+   "friction_at_quarter_load": 6.75,
+   "smallest_followed": 23.05,
+   "authority_0.02": 135.1,
+   "play_0.02": null,
+   "authority_0.1": 62.73,
+   "play_0.1": null,
+   "authority_0.25": 42.29,
+   "play_0.25": null
+  },
+  {
+   "joint": "exo_qdd",
+   "natural_hz": 47.02,
+   "current_only_hz": 73.06,
+   "friction_at_quarter_load": 0.925,
+   "smallest_followed": 3.158,
+   "authority_0.02": 335.8,
+   "play_0.02": 28.28,
+   "authority_0.1": 156.0,
+   "play_0.1": 63.24,
+   "authority_0.25": 105.1,
+   "play_0.25": 99.99
+  },
+  {
+   "joint": "finger_stiff",
+   "natural_hz": 166.0,
+   "current_only_hz": 257.9,
+   "friction_at_quarter_load": 0.00608,
+   "smallest_followed": 0.02076,
+   "authority_0.02": 1186.0,
+   "play_0.02": null,
+   "authority_0.1": 550.6,
+   "play_0.1": null,
+   "authority_0.25": 371.2,
+   "play_0.25": null
+  },
+  {
+   "joint": "finger_tendon",
+   "natural_hz": 31.83,
+   "current_only_hz": 49.46,
+   "friction_at_quarter_load": 0.00608,
+   "smallest_followed": 0.02076,
+   "authority_0.02": 227.3,
+   "play_0.02": null,
+   "authority_0.1": 105.6,
+   "play_0.1": null,
+   "authority_0.25": 71.18,
+   "play_0.25": null
+  },
+  {
+   "joint": "direct",
+   "natural_hz": 636.6,
+   "current_only_hz": 989.2,
+   "friction_at_quarter_load": 0.0,
+   "smallest_followed": 0.0,
+   "authority_0.02": 4546.0,
+   "play_0.02": null,
+   "authority_0.1": 2111.0,
+   "play_0.1": null,
+   "authority_0.25": 1424.0,
+   "play_0.25": null
+  }
+ ],
+ "published": [
+  {
+   "case": "Hip exoskeleton 8:1, stiffness and inertia published",
+   "measured": "57.8, 59.3, 62.4 Hz at 10, 15, 20 N m",
+   "authors_model": 73.3,
+   "hand": 73.06,
+   "model": 72.67,
+   "url": "https://arxiv.org/abs/2004.00467"
+  },
+  {
+   "case": "MIT Cheetah leg, natural frequency 79.7 Hz published",
+   "measured": "103.7 Hz driver to foot force",
+   "authors_model": null,
+   "hand": 123.8,
+   "url": "https://fab.cba.mit.edu/classes/865.18/motion/papers/mit-cheetah-actuator.pdf"
+  },
+  {
+   "case": "RMD-X8 with a retrofitted 2155 N m/rad spring",
+   "measured": "open loop at best 8.1 Hz at 5 N m; spring feedback at best 30.3 Hz at 1.25 N m; gain unstable above about 1.4",
+   "simulated": {
+    "open_play": {
+     "0.5": 11.83,
+     "1.0": 13.54,
+     "1.25": 14.48,
+     "2.0": 16.57,
+     "5.0": 21.69
+    },
+    "open_no_play": {
+     "0.5": 39.75,
+     "1.0": 37.16,
+     "1.25": 37.16,
+     "2.0": 34.74,
+     "5.0": 34.74
+    },
+    "closed_play": {
+     "0.5": 12.66,
+     "1.0": 16.57,
+     "1.25": 17.72,
+     "2.0": 20.28,
+     "5.0": 24.81
+    },
+    "closed_no_play": {
+     "0.5": 34.74,
+     "1.0": 34.74,
+     "1.25": 34.74,
+     "2.0": 34.74,
+     "5.0": 34.74
+    }
+   },
+   "kp_limit_undamped": 0.1046,
+   "damping_fitted_to_gain_limit": 0.6271,
+   "hand_play": {
+    "0.5": 8.168,
+    "1.0": 11.55,
+    "1.25": 12.92,
+    "2.0": 16.34,
+    "5.0": 25.83
+   },
+   "hand_no_play": 79.11,
+   "assumed": "479 Hz host loop with 2 ms delay, 500 Hz current loop, 7.5 rad/s speed limit at 12 V",
+   "url": "https://arxiv.org/abs/2605.24127"
+  },
+  {
+   "case": "Valkyrie elbow, series elastic",
+   "measured": "13 Hz passive, 70 Hz with torque feedback",
+   "tuned_bandwidth": {
+    "drive30k_100": 418.7,
+    "drive2k_100": 276.7,
+    "drive1k_100": 160.7,
+    "host2ms_100": 12.77,
+    "drive30k_200": 585.6,
+    "drive2k_200": 264.0,
+    "drive1k_200": 160.5,
+    "host2ms_200": 13.86,
+    "drive30k_300": 703.0,
+    "drive2k_300": 277.1,
+    "drive1k_300": 21.12,
+    "host2ms_300": 14.37,
+    "drive30k_500": 867.2,
+    "drive2k_500": 36.22,
+    "drive1k_500": 192.3,
+    "host2ms_500": 122.4,
+    "drive30k_1000": 1100.0,
+    "drive2k_1000": 39.45,
+    "drive1k_1000": 23.56,
+    "host2ms_1000": 128.5
+   },
+   "torque_per_output_at_70Hz": 69.0,
+   "url": "https://sites.utexas.edu/hcrl/wp-content/uploads/sites/3888/2016/01/jfr-valkyrie-actuator-control-final.pdf"
+  },
+  {
+   "case": "ANYdrive, series elastic, 40 N m peak",
+   "measured": "70 Hz at low amplitude, 24 Hz at 10 N m",
+   "implied_natural_hz": 10.73,
+   "amplitude_where_70Hz_runs_out": 0.963,
+   "note": "spring rate not in this source; assumes peak torque is the limit",
+   "url": "https://echord.eu/public/wp-content/uploads/2018/01/D3.3-Integrated-Electronics-MODUL.pdf"
+  },
+  {
+   "case": "UT linear actuator, delay on stiffness or damping",
+   "measured": "15 ms on stiffness is tolerated, 15 ms on damping goes out of control at 12 Hz",
+   "model_stable": {
+    "stiffness 1 ms, damping 1 ms": true,
+    "stiffness 1 ms, damping 15 ms": false,
+    "stiffness 15 ms, damping 1 ms": true,
+    "stiffness 15 ms, damping 15 ms": false
+   },
+   "url": "https://arxiv.org/abs/1811.11573"
+  }
+ ],
+ "contact": [
+  {
+   "joint": "heavy_stiff",
+   "place": "drive30k",
+   "sensor": "none",
+   "need": 0.0,
+   "at_hz": 773.2
+  },
+  {
+   "joint": "heavy_stiff",
+   "place": "drive30k",
+   "sensor": "encoder",
+   "need": 2.044e-05,
+   "at_hz": 0.2,
+   "unstable": 0,
+   "tried": 80,
+   "unstable_full_link": 0,
+   "tried_full_link": 32,
+   "worst": []
+  },
+  {
+   "joint": "heavy_stiff",
+   "place": "drive30k",
+   "sensor": "torque",
+   "need": 0.0,
+   "at_hz": 0.2,
+   "unstable": 0,
+   "tried": 80,
+   "unstable_full_link": 0,
+   "tried_full_link": 32,
+   "worst": []
+  },
+  {
+   "joint": "heavy_mid",
+   "place": "drive30k",
+   "sensor": "none",
+   "need": 0.0,
+   "at_hz": 217.0
+  },
+  {
+   "joint": "heavy_mid",
+   "place": "drive30k",
+   "sensor": "encoder",
+   "need": 0.131,
+   "at_hz": 3.615,
+   "unstable": 9,
+   "tried": 80,
+   "unstable_full_link": 0,
+   "tried_full_link": 32,
+   "worst": [
+    [
+     0.001,
+     0.03
+    ],
+    [
+     0.001,
+     0.1
+    ],
+    [
+     0.002154,
+     0.03
+    ],
+    [
+     0.002154,
+     0.1
+    ],
+    [
+     0.004642,
+     0.03
+    ],
+    [
+     0.004642,
+     0.1
+    ]
+   ]
+  },
+  {
+   "joint": "heavy_mid",
+   "place": "drive30k",
+   "sensor": "torque",
+   "need": 0.5327,
+   "at_hz": 11.19,
+   "unstable": 15,
+   "tried": 80,
+   "unstable_full_link": 0,
+   "tried_full_link": 32,
+   "worst": [
+    [
+     0.001,
+     0.03
+    ],
+    [
+     0.002154,
+     0.03
+    ],
+    [
+     0.004642,
+     0.03
+    ],
+    [
+     0.004642,
+     0.1
+    ],
+    [
+     0.01,
+     0.03
+    ],
+    [
+     0.01,
+     0.1
+    ]
+   ]
+  },
+  {
+   "joint": "heavy_soft",
+   "place": "drive30k",
+   "sensor": "none",
+   "need": 0.0,
+   "at_hz": 86.66
+  },
+  {
+   "joint": "heavy_soft",
+   "place": "drive30k",
+   "sensor": "encoder",
+   "need": 0.9715,
+   "at_hz": 75.25,
+   "unstable": 2,
+   "tried": 80,
+   "unstable_full_link": 0,
+   "tried_full_link": 32,
+   "worst": [
+    [
+     4.642,
+     0.03
+    ],
+    [
+     10.0,
+     0.03
+    ]
+   ]
+  },
+  {
+   "joint": "heavy_soft",
+   "place": "drive30k",
+   "sensor": "torque",
+   "need": 1.599,
+   "at_hz": 506.2,
+   "unstable": 0,
+   "tried": 80,
+   "unstable_full_link": 0,
+   "tried_full_link": 32,
+   "worst": []
+  },
+  {
+   "joint": "sea",
+   "place": "drive30k",
+   "sensor": "none",
+   "need": 0.0,
+   "at_hz": 65.34
+  },
+  {
+   "joint": "sea",
+   "place": "drive30k",
+   "sensor": "encoder",
+   "need": 0.0,
+   "at_hz": 0.2,
+   "unstable": 0,
+   "tried": 80,
+   "unstable_full_link": 0,
+   "tried_full_link": 32,
+   "worst": []
+  },
+  {
+   "joint": "sea",
+   "place": "drive30k",
+   "sensor": "torque",
+   "need": 0.0,
+   "at_hz": 0.2,
+   "unstable": 0,
+   "tried": 80,
+   "unstable_full_link": 0,
+   "tried_full_link": 32,
+   "worst": []
+  },
+  {
+   "joint": "harmonic",
+   "place": "drive30k",
+   "sensor": "none",
+   "need": 0.0,
+   "at_hz": 773.2
+  },
+  {
+   "joint": "harmonic",
+   "place": "drive30k",
+   "sensor": "encoder",
+   "need": 0.0,
+   "at_hz": 0.2,
+   "unstable": 0,
+   "tried": 80,
+   "unstable_full_link": 0,
+   "tried_full_link": 32,
+   "worst": []
+  },
+  {
+   "joint": "harmonic",
+   "place": "drive30k",
+   "sensor": "torque",
+   "need": 3.29,
+   "at_hz": 5.522,
+   "unstable": 19,
+   "tried": 80,
+   "unstable_full_link": 3,
+   "tried_full_link": 32,
+   "worst": [
+    [
+     0.001,
+     0.03
+    ],
+    [
+     0.001,
+     0.1
+    ],
+    [
+     0.002154,
+     0.03
+    ],
+    [
+     0.002154,
+     0.1
+    ],
+    [
+     0.002154,
+     0.3
+    ],
+    [
+     0.004642,
+     0.03
+    ]
+   ]
+  },
+  {
+   "joint": "finger_stiff",
+   "place": "drive30k",
+   "sensor": "none",
+   "need": 0.0,
+   "at_hz": 773.2
+  },
+  {
+   "joint": "finger_stiff",
+   "place": "drive30k",
+   "sensor": "encoder",
+   "need": 0.001497,
+   "at_hz": 15.92,
+   "unstable": 12,
+   "tried": 80,
+   "unstable_full_link": 0,
+   "tried_full_link": 32,
+   "worst": [
+    [
+     0.001,
+     0.03
+    ],
+    [
+     0.001,
+     0.1
+    ],
+    [
+     0.002154,
+     0.03
+    ],
+    [
+     0.002154,
+     0.1
+    ],
+    [
+     0.004642,
+     0.03
+    ],
+    [
+     0.004642,
+     0.1
+    ]
+   ]
+  },
+  {
+   "joint": "finger_stiff",
+   "place": "drive30k",
+   "sensor": "torque",
+   "need": 2.144e-05,
+   "at_hz": 0.6189,
+   "unstable": 0,
+   "tried": 80,
+   "unstable_full_link": 0,
+   "tried_full_link": 32,
+   "worst": []
+  },
+  {
+   "joint": "finger_tendon",
+   "place": "drive30k",
+   "sensor": "none",
+   "need": 0.0,
+   "at_hz": 152.4
+  },
+  {
+   "joint": "finger_tendon",
+   "place": "drive30k",
+   "sensor": "encoder",
+   "need": 4.121e-05,
+   "at_hz": 0.6641,
+   "unstable": 1,
+   "tried": 80,
+   "unstable_full_link": 0,
+   "tried_full_link": 32,
+   "worst": [
+    [
+     0.001,
+     0.03
+    ]
+   ]
+  },
+  {
+   "joint": "finger_tendon",
+   "place": "drive30k",
+   "sensor": "torque",
+   "need": 0.009147,
+   "at_hz": 829.7,
+   "unstable": 0,
+   "tried": 80,
+   "unstable_full_link": 0,
+   "tried_full_link": 32,
+   "worst": []
+  },
+  {
+   "joint": "direct",
+   "place": "drive30k",
+   "sensor": "none",
+   "need": 0.0,
+   "at_hz": 2755.0
+  },
+  {
+   "joint": "direct",
+   "place": "drive30k",
+   "sensor": "encoder",
+   "need": 0.6491,
+   "at_hz": 506.2,
+   "unstable": 30,
+   "tried": 80,
+   "unstable_full_link": 0,
+   "tried_full_link": 32,
+   "worst": [
+    [
+     0.001,
+     0.03
+    ],
+    [
+     0.002154,
+     0.03
+    ],
+    [
+     0.002154,
+     0.1
+    ],
+    [
+     0.004642,
+     0.03
+    ],
+    [
+     0.004642,
+     0.1
+    ],
+    [
+     0.01,
+     0.03
+    ]
+   ]
+  },
+  {
+   "joint": "direct",
+   "place": "drive30k",
+   "sensor": "torque",
+   "need": 2.583,
+   "at_hz": 409.6,
+   "unstable": 29,
+   "tried": 80,
+   "unstable_full_link": 2,
+   "tried_full_link": 32,
+   "worst": [
+    [
+     0.001,
+     0.03
+    ],
+    [
+     0.002154,
+     0.03
+    ],
+    [
+     0.004642,
+     0.03
+    ],
+    [
+     0.01,
+     0.03
+    ],
+    [
+     0.01,
+     0.1
+    ],
+    [
+     0.02154,
+     0.03
+    ]
+   ]
+  },
+  {
+   "joint": "heavy_stiff",
+   "place": "drive2k",
+   "sensor": "torque",
+   "need": 5.763,
+   "at_hz": 68.67,
+   "unstable": 24,
+   "tried": 80,
+   "unstable_full_link": 0,
+   "tried_full_link": 32,
+   "worst": [
+    [
+     0.001,
+     0.03
+    ],
+    [
+     0.002154,
+     0.03
+    ],
+    [
+     0.002154,
+     0.1
+    ],
+    [
+     0.004642,
+     0.03
+    ],
+    [
+     0.004642,
+     0.1
+    ],
+    [
+     0.01,
+     0.03
+    ]
+   ]
+  },
+  {
+   "joint": "heavy_stiff",
+   "place": "host2ms",
+   "sensor": "torque",
+   "need": 1.887,
+   "at_hz": 60.25,
+   "unstable": 25,
+   "tried": 80,
+   "unstable_full_link": 0,
+   "tried_full_link": 32,
+   "worst": [
+    [
+     0.001,
+     0.03
+    ],
+    [
+     0.001,
+     0.1
+    ],
+    [
+     0.002154,
+     0.03
+    ],
+    [
+     0.002154,
+     0.1
+    ],
+    [
+     0.002154,
+     0.3
+    ],
+    [
+     0.004642,
+     0.03
+    ]
+   ]
+  },
+  {
+   "joint": "heavy_mid",
+   "place": "drive2k",
+   "sensor": "torque",
+   "need": 0.4259,
+   "at_hz": 9.462,
+   "unstable": 16,
+   "tried": 80,
+   "unstable_full_link": 0,
+   "tried_full_link": 32,
+   "worst": [
+    [
+     0.001,
+     0.03
+    ],
+    [
+     0.002154,
+     0.03
+    ],
+    [
+     0.002154,
+     0.1
+    ],
+    [
+     0.004642,
+     0.03
+    ],
+    [
+     0.004642,
+     0.1
+    ],
+    [
+     0.01,
+     0.03
+    ]
+   ]
+  },
+  {
+   "joint": "heavy_mid",
+   "place": "host2ms",
+   "sensor": "torque",
+   "need": 7.896,
+   "at_hz": 36.84,
+   "unstable": 27,
+   "tried": 80,
+   "unstable_full_link": 2,
+   "tried_full_link": 32,
+   "worst": [
+    [
+     0.001,
+     0.03
+    ],
+    [
+     0.002154,
+     0.03
+    ],
+    [
+     0.004642,
+     0.03
+    ],
+    [
+     0.01,
+     0.03
+    ],
+    [
+     0.01,
+     0.1
+    ],
+    [
+     0.02154,
+     0.03
+    ]
+   ]
+  },
+  {
+   "joint": "heavy_soft",
+   "place": "drive2k",
+   "sensor": "torque",
+   "need": 0.2351,
+   "at_hz": 190.0,
+   "unstable": 10,
+   "tried": 80,
+   "unstable_full_link": 0,
+   "tried_full_link": 32,
+   "worst": [
+    [
+     0.001,
+     0.03
+    ],
+    [
+     0.001,
+     0.1
+    ],
+    [
+     0.002154,
+     0.03
+    ],
+    [
+     0.002154,
+     0.1
+    ],
+    [
+     0.004642,
+     0.03
+    ],
+    [
+     0.004642,
+     0.1
+    ]
+   ]
+  },
+  {
+   "joint": "heavy_soft",
+   "place": "host2ms",
+   "sensor": "torque",
+   "need": 0.0,
+   "at_hz": 0.2,
+   "unstable": 0,
+   "tried": 80,
+   "unstable_full_link": 0,
+   "tried_full_link": 32,
+   "worst": []
+  },
+  {
+   "joint": "sea",
+   "place": "drive2k",
+   "sensor": "torque",
+   "need": 0.05316,
+   "at_hz": 47.2,
+   "unstable": 0,
+   "tried": 80,
+   "unstable_full_link": 0,
+   "tried_full_link": 32,
+   "worst": []
+  },
+  {
+   "joint": "sea",
+   "place": "host2ms",
+   "sensor": "torque",
+   "need": 0.03111,
+   "at_hz": 12.48,
+   "unstable": 0,
+   "tried": 80,
+   "unstable_full_link": 0,
+   "tried_full_link": 32,
+   "worst": []
+  },
+  {
+   "joint": "harmonic",
+   "place": "drive2k",
+   "sensor": "torque",
+   "need": 0.0,
+   "at_hz": 0.2,
+   "unstable": 0,
+   "tried": 80,
+   "unstable_full_link": 0,
+   "tried_full_link": 32,
+   "worst": []
+  },
+  {
+   "joint": "harmonic",
+   "place": "host2ms",
+   "sensor": "torque",
+   "need": 0.03779,
+   "at_hz": 0.2,
+   "unstable": 0,
+   "tried": 80,
+   "unstable_full_link": 0,
+   "tried_full_link": 32,
+   "worst": []
+  },
+  {
+   "joint": "finger_stiff",
+   "place": "drive2k",
+   "sensor": "torque",
+   "need": 0.01821,
+   "at_hz": 94.69,
+   "unstable": 26,
+   "tried": 80,
+   "unstable_full_link": 0,
+   "tried_full_link": 32,
+   "worst": [
+    [
+     0.001,
+     0.03
+    ],
+    [
+     0.002154,
+     0.03
+    ],
+    [
+     0.002154,
+     0.1
+    ],
+    [
+     0.004642,
+     0.03
+    ],
+    [
+     0.004642,
+     0.1
+    ],
+    [
+     0.01,
+     0.03
+    ]
+   ]
+  },
+  {
+   "joint": "finger_stiff",
+   "place": "host2ms",
+   "sensor": "torque",
+   "need": 0.01797,
+   "at_hz": 63.29,
+   "unstable": 28,
+   "tried": 80,
+   "unstable_full_link": 1,
+   "tried_full_link": 32,
+   "worst": [
+    [
+     0.001,
+     0.03
+    ],
+    [
+     0.001,
+     0.1
+    ],
+    [
+     0.002154,
+     0.03
+    ],
+    [
+     0.002154,
+     0.1
+    ],
+    [
+     0.004642,
+     0.03
+    ],
+    [
+     0.004642,
+     0.1
+    ]
+   ]
+  },
+  {
+   "joint": "finger_tendon",
+   "place": "drive2k",
+   "sensor": "torque",
+   "need": 2.094e-05,
+   "at_hz": 0.4467,
+   "unstable": 0,
+   "tried": 80,
+   "unstable_full_link": 0,
+   "tried_full_link": 32,
+   "worst": []
+  },
+  {
+   "joint": "finger_tendon",
+   "place": "host2ms",
+   "sensor": "torque",
+   "need": 7.474e-06,
+   "at_hz": 0.3436,
+   "unstable": 0,
+   "tried": 80,
+   "unstable_full_link": 0,
+   "tried_full_link": 32,
+   "worst": []
+  },
+  {
+   "joint": "direct",
+   "place": "drive2k",
+   "sensor": "torque",
+   "need": 0.1503,
+   "at_hz": 190.0,
+   "unstable": 25,
+   "tried": 80,
+   "unstable_full_link": 0,
+   "tried_full_link": 32,
+   "worst": [
+    [
+     0.001,
+     0.03
+    ],
+    [
+     0.001,
+     0.1
+    ],
+    [
+     0.002154,
+     0.03
+    ],
+    [
+     0.002154,
+     0.1
+    ],
+    [
+     0.004642,
+     0.03
+    ],
+    [
+     0.004642,
+     0.1
+    ]
+   ]
+  },
+  {
+   "joint": "direct",
+   "place": "host2ms",
+   "sensor": "torque",
+   "need": 1.928,
+   "at_hz": 431.3,
+   "unstable": 27,
+   "tried": 80,
+   "unstable_full_link": 0,
+   "tried_full_link": 32,
+   "worst": [
+    [
+     0.001,
+     0.03
+    ],
+    [
+     0.001,
+     0.1
+    ],
+    [
+     0.001,
+     0.3
+    ],
+    [
+     0.002154,
+     0.03
+    ],
+    [
+     0.002154,
+     0.1
+    ],
+    [
+     0.002154,
+     0.3
+    ]
+   ]
+  },
+  {
+   "joint": "heavy_stiff",
+   "place": "drive2k",
+   "sensor": "none",
+   "need": 0.0,
+   "at_hz": 764.9
+  },
+  {
+   "joint": "heavy_stiff",
+   "place": "host2ms",
+   "sensor": "none",
+   "need": 7.165,
+   "at_hz": 126.0
+  },
+  {
+   "joint": "heavy_stiff",
+   "place": "drive2k",
+   "sensor": "encoder",
+   "need": 7.889,
+   "at_hz": 99.9,
+   "unstable": 27,
+   "tried": 80,
+   "unstable_full_link": 0,
+   "tried_full_link": 32,
+   "worst": [
+    [
+     0.001,
+     0.03
+    ],
+    [
+     0.002154,
+     0.03
+    ],
+    [
+     0.002154,
+     0.1
+    ],
+    [
+     0.004642,
+     0.03
+    ],
+    [
+     0.004642,
+     0.1
+    ],
+    [
+     0.01,
+     0.03
+    ]
+   ]
+  },
+  {
+   "joint": "heavy_stiff",
+   "place": "host2ms",
+   "sensor": "encoder",
+   "need": 9.295,
+   "at_hz": 63.29,
+   "unstable": 27,
+   "tried": 80,
+   "unstable_full_link": 2,
+   "tried_full_link": 32,
+   "worst": [
+    [
+     0.001,
+     0.03
+    ],
+    [
+     0.002154,
+     0.03
+    ],
+    [
+     0.002154,
+     0.1
+    ],
+    [
+     0.004642,
+     0.03
+    ],
+    [
+     0.004642,
+     0.1
+    ],
+    [
+     0.01,
+     0.03
+    ]
+   ]
+  },
+  {
+   "joint": "heavy_mid",
+   "place": "drive2k",
+   "sensor": "none",
+   "need": 0.0,
+   "at_hz": 223.1
+  },
+  {
+   "joint": "heavy_mid",
+   "place": "host2ms",
+   "sensor": "none",
+   "need": 0.0,
+   "at_hz": 206.2
+  },
+  {
+   "joint": "heavy_mid",
+   "place": "drive2k",
+   "sensor": "encoder",
+   "need": 0.009693,
+   "at_hz": 0.5838,
+   "unstable": 0,
+   "tried": 80,
+   "unstable_full_link": 0,
+   "tried_full_link": 32,
+   "worst": []
+  },
+  {
+   "joint": "heavy_mid",
+   "place": "host2ms",
+   "sensor": "encoder",
+   "need": 6.087,
+   "at_hz": 33.38,
+   "unstable": 27,
+   "tried": 80,
+   "unstable_full_link": 2,
+   "tried_full_link": 32,
+   "worst": [
+    [
+     0.001,
+     0.03
+    ],
+    [
+     0.002154,
+     0.03
+    ],
+    [
+     0.004642,
+     0.03
+    ],
+    [
+     0.01,
+     0.03
+    ],
+    [
+     0.01,
+     0.1
+    ],
+    [
+     0.02154,
+     0.03
+    ]
+   ]
+  },
+  {
+   "joint": "heavy_soft",
+   "place": "drive2k",
+   "sensor": "none",
+   "need": 0.0,
+   "at_hz": 85.07
+  },
+  {
+   "joint": "heavy_soft",
+   "place": "host2ms",
+   "sensor": "none",
+   "need": 0.0,
+   "at_hz": 85.03
+  },
+  {
+   "joint": "heavy_soft",
+   "place": "drive2k",
+   "sensor": "encoder",
+   "need": 0.4152,
+   "at_hz": 6.861,
+   "unstable": 14,
+   "tried": 80,
+   "unstable_full_link": 0,
+   "tried_full_link": 32,
+   "worst": [
+    [
+     0.001,
+     0.03
+    ],
+    [
+     0.002154,
+     0.03
+    ],
+    [
+     0.004642,
+     0.03
+    ],
+    [
+     0.01,
+     0.03
+    ],
+    [
+     0.02154,
+     0.03
+    ],
+    [
+     0.02154,
+     0.1
+    ]
+   ]
+  },
+  {
+   "joint": "heavy_soft",
+   "place": "host2ms",
+   "sensor": "encoder",
+   "need": 0.0,
+   "at_hz": 0.2,
+   "unstable": 0,
+   "tried": 80,
+   "unstable_full_link": 0,
+   "tried_full_link": 32,
+   "worst": []
+  },
+  {
+   "joint": "sea",
+   "place": "drive2k",
+   "sensor": "none",
+   "need": 0.0,
+   "at_hz": 65.08
+  },
+  {
+   "joint": "sea",
+   "place": "host2ms",
+   "sensor": "none",
+   "need": 0.0,
+   "at_hz": 63.29
+  },
+  {
+   "joint": "sea",
+   "place": "drive2k",
+   "sensor": "encoder",
+   "need": 0.0,
+   "at_hz": 0.2,
+   "unstable": 0,
+   "tried": 80,
+   "unstable_full_link": 0,
+   "tried_full_link": 32,
+   "worst": []
+  },
+  {
+   "joint": "sea",
+   "place": "host2ms",
+   "sensor": "encoder",
+   "need": 0.0,
+   "at_hz": 0.2,
+   "unstable": 0,
+   "tried": 80,
+   "unstable_full_link": 0,
+   "tried_full_link": 32,
+   "worst": []
+  },
+  {
+   "joint": "harmonic",
+   "place": "drive2k",
+   "sensor": "none",
+   "need": 0.0,
+   "at_hz": 807.0
+  },
+  {
+   "joint": "harmonic",
+   "place": "host2ms",
+   "sensor": "none",
+   "need": 0.0,
+   "at_hz": 499.9
+  },
+  {
+   "joint": "harmonic",
+   "place": "drive2k",
+   "sensor": "encoder",
+   "need": 0.0,
+   "at_hz": 0.2,
+   "unstable": 0,
+   "tried": 80,
+   "unstable_full_link": 0,
+   "tried_full_link": 32,
+   "worst": []
+  },
+  {
+   "joint": "harmonic",
+   "place": "host2ms",
+   "sensor": "encoder",
+   "need": 0.1417,
+   "at_hz": 0.2687,
+   "unstable": 1,
+   "tried": 80,
+   "unstable_full_link": 0,
+   "tried_full_link": 32,
+   "worst": [
+    [
+     0.001,
+     0.03
+    ]
+   ]
+  },
+  {
+   "joint": "finger_stiff",
+   "place": "drive2k",
+   "sensor": "none",
+   "need": 0.0,
+   "at_hz": 764.9
+  },
+  {
+   "joint": "finger_stiff",
+   "place": "host2ms",
+   "sensor": "none",
+   "need": 0.01783,
+   "at_hz": 126.0
+  },
+  {
+   "joint": "finger_stiff",
+   "place": "drive2k",
+   "sensor": "encoder",
+   "need": 0.01972,
+   "at_hz": 99.9,
+   "unstable": 27,
+   "tried": 80,
+   "unstable_full_link": 0,
+   "tried_full_link": 32,
+   "worst": [
+    [
+     0.001,
+     0.03
+    ],
+    [
+     0.002154,
+     0.03
+    ],
+    [
+     0.002154,
+     0.1
+    ],
+    [
+     0.004642,
+     0.03
+    ],
+    [
+     0.004642,
+     0.1
+    ],
+    [
+     0.01,
+     0.03
+    ]
+   ]
+  },
+  {
+   "joint": "finger_stiff",
+   "place": "host2ms",
+   "sensor": "encoder",
+   "need": 0.02324,
+   "at_hz": 63.29,
+   "unstable": 27,
+   "tried": 80,
+   "unstable_full_link": 2,
+   "tried_full_link": 32,
+   "worst": [
+    [
+     0.001,
+     0.03
+    ],
+    [
+     0.002154,
+     0.03
+    ],
+    [
+     0.002154,
+     0.1
+    ],
+    [
+     0.004642,
+     0.03
+    ],
+    [
+     0.004642,
+     0.1
+    ],
+    [
+     0.01,
+     0.03
+    ]
+   ]
+  },
+  {
+   "joint": "finger_tendon",
+   "place": "drive2k",
+   "sensor": "none",
+   "need": 0.0,
+   "at_hz": 153.4
+  },
+  {
+   "joint": "finger_tendon",
+   "place": "host2ms",
+   "sensor": "none",
+   "need": 0.0,
+   "at_hz": 153.5
+  },
+  {
+   "joint": "finger_tendon",
+   "place": "drive2k",
+   "sensor": "encoder",
+   "need": 0.0001507,
+   "at_hz": 1.798,
+   "unstable": 8,
+   "tried": 80,
+   "unstable_full_link": 0,
+   "tried_full_link": 32,
+   "worst": [
+    [
+     0.001,
+     0.03
+    ],
+    [
+     0.001,
+     0.1
+    ],
+    [
+     0.002154,
+     0.03
+    ],
+    [
+     0.002154,
+     0.1
+    ],
+    [
+     0.004642,
+     0.03
+    ],
+    [
+     0.004642,
+     0.1
+    ]
+   ]
+  },
+  {
+   "joint": "finger_tendon",
+   "place": "host2ms",
+   "sensor": "encoder",
+   "need": 0.02082,
+   "at_hz": 27.42,
+   "unstable": 27,
+   "tried": 80,
+   "unstable_full_link": 2,
+   "tried_full_link": 32,
+   "worst": [
+    [
+     0.001,
+     0.03
+    ],
+    [
+     0.002154,
+     0.03
+    ],
+    [
+     0.004642,
+     0.03
+    ],
+    [
+     0.01,
+     0.03
+    ],
+    [
+     0.02154,
+     0.03
+    ],
+    [
+     0.02154,
+     0.1
+    ]
+   ]
+  },
+  {
+   "joint": "direct",
+   "place": "drive2k",
+   "sensor": "none",
+   "need": 0.424,
+   "at_hz": 498.3
+  },
+  {
+   "joint": "direct",
+   "place": "host2ms",
+   "sensor": "none",
+   "need": 1.736e-12,
+   "at_hz": 0.2965
+  },
+  {
+   "joint": "direct",
+   "place": "drive2k",
+   "sensor": "encoder",
+   "need": 0.4839,
+   "at_hz": 248.4,
+   "unstable": 26,
+   "tried": 80,
+   "unstable_full_link": 1,
+   "tried_full_link": 32,
+   "worst": [
+    [
+     0.001,
+     0.03
+    ],
+    [
+     0.002154,
+     0.03
+    ],
+    [
+     0.002154,
+     0.1
+    ],
+    [
+     0.004642,
+     0.03
+    ],
+    [
+     0.004642,
+     0.1
+    ],
+    [
+     0.01,
+     0.03
+    ]
+   ]
+  },
+  {
+   "joint": "direct",
+   "place": "host2ms",
+   "sensor": "encoder",
+   "need": 0.2268,
+   "at_hz": 453.0,
+   "unstable": 22,
+   "tried": 80,
+   "unstable_full_link": 1,
+   "tried_full_link": 32,
+   "worst": [
+    [
+     0.001,
+     0.03
+    ],
+    [
+     0.001,
+     0.1
+    ],
+    [
+     0.002154,
+     0.03
+    ],
+    [
+     0.002154,
+     0.1
+    ],
+    [
+     0.004642,
+     0.03
+    ],
+    [
+     0.004642,
+     0.1
+    ]
+   ]
+  }
+ ]
+}

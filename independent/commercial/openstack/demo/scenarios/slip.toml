@@ -1,0 +1,35 @@
+schema = 1
+about = "Fault: in mid swing the knee motor's angle sensor slips by 0.45 rad. The drive pushes the wrong way and reports nothing. The program's guard must stop the robot."
+robot = "../robots/knee1"
+script = "../scripts/move.py"
+duration_s = 0.9
+control_hz = 500
+expect = "aborted"
+# The stop has to follow the slip. A stop before 0.45 s, or a late one, fails. By hand 26 ms at most (tests/test_openstack_demo.py), doubled.
+end_from_s = 0.45
+end_to_s = 0.50
+
+[args]
+guard_rad = 0.06
+[args.moves]
+left_knee = [[0.10, 0.70, 0.8]]
+
+[[fault]]
+t = 0.45
+target = "left_knee"
+type = "enc_jump"
+value = 0.45
+[[check]]
+name = "stopped before the end stop"
+signal = "truth/left_knee/q_rad"
+measure = "max_abs"
+from_s = 0.45
+limit = 2.3
+why = "the end stop is at 2.4 rad"
+[[check]]
+name = "drive says nothing"
+signal = "seen/left_knee/fault"
+measure = "max_abs"
+from_s = 0.02
+limit = 0
+why = "documents that these settings do not catch a slip"

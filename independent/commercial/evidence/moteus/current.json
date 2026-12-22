@@ -1,0 +1,146 @@
+{
+ "c1 noise 0.6 codes, 0.0 A": {
+  "units": 12,
+  "mean_abs_error_ma": 3.7170121515500285,
+  "worst_ma": 8.996725916,
+  "band_rms_ma": 0.48428157336597005
+ },
+ "c1 noise 0.6 codes, 0.05 A": {
+  "units": 12,
+  "mean_abs_error_ma": 3.9127910341666667,
+  "worst_ma": 8.996297420000001,
+  "band_rms_ma": 0.827715390705773
+ },
+ "c1 noise 0.6 codes, 0.5 A": {
+  "units": 12,
+  "mean_abs_error_ma": 4.262964083333339,
+  "worst_ma": 8.917297799999947,
+  "band_rms_ma": 0.9508985543508608
+ },
+ "c1 noise 0.6 codes, 5.0 A": {
+  "units": 12,
+  "mean_abs_error_ma": 10.011202083333393,
+  "worst_ma": 20.2805899999996,
+  "band_rms_ma": 0.946402409307834
+ },
+ "c1 noise 4.5 codes, 0.0 A": {
+  "units": 12,
+  "mean_abs_error_ma": 4.212554987591666,
+  "worst_ma": 10.884230409999999,
+  "band_rms_ma": 3.2752037384883854
+ },
+ "c1 noise 4.5 codes, 0.05 A": {
+  "units": 12,
+  "mean_abs_error_ma": 4.3372370025,
+  "worst_ma": 10.955373260000005,
+  "band_rms_ma": 5.3875513178607335
+ },
+ "c1 noise 4.5 codes, 0.5 A": {
+  "units": 12,
+  "mean_abs_error_ma": 4.417655316666671,
+  "worst_ma": 9.857179399999971,
+  "band_rms_ma": 5.580092165482867
+ },
+ "c1 noise 4.5 codes, 5.0 A": {
+  "units": 12,
+  "mean_abs_error_ma": 8.230035416666745,
+  "worst_ma": 19.353036000000046,
+  "band_rms_ma": 5.5351333176608675
+ },
+ "n1 noise 0.6 codes, 0.0 A": {
+  "units": 12,
+  "mean_abs_error_ma": 12.766445723916666,
+  "worst_ma": 38.59201726,
+  "band_rms_ma": 2.769419899546219
+ },
+ "n1 noise 0.6 codes, 0.05 A": {
+  "units": 12,
+  "mean_abs_error_ma": 12.78769083916667,
+  "worst_ma": 38.30362301,
+  "band_rms_ma": 3.9944487996503026
+ },
+ "n1 noise 0.6 codes, 0.5 A": {
+  "units": 12,
+  "mean_abs_error_ma": 12.716629199999991,
+  "worst_ma": 37.17551079999998,
+  "band_rms_ma": 4.225388352832229
+ },
+ "n1 noise 0.6 codes, 5.0 A": {
+  "units": 12,
+  "mean_abs_error_ma": 18.612420500000077,
+  "worst_ma": 35.94173499999975,
+  "band_rms_ma": 4.075555977157023
+ },
+ "n1 noise 4.5 codes, 0.0 A": {
+  "units": 12,
+  "mean_abs_error_ma": 23.031507414416662,
+  "worst_ma": 53.32603007,
+  "band_rms_ma": 23.58977648889142
+ },
+ "n1 noise 4.5 codes, 0.05 A": {
+  "units": 12,
+  "mean_abs_error_ma": 22.968069044166665,
+  "worst_ma": 54.286732199999996,
+  "band_rms_ma": 26.208342217382572
+ },
+ "n1 noise 4.5 codes, 0.5 A": {
+  "units": 12,
+  "mean_abs_error_ma": 22.869975616666665,
+  "worst_ma": 53.59345650000002,
+  "band_rms_ma": 28.662765900256627
+ },
+ "n1 noise 4.5 codes, 5.0 A": {
+  "units": 12,
+  "mean_abs_error_ma": 27.83143325000004,
+  "worst_ma": 60.66425599999992,
+  "band_rms_ma": 28.385761603054203
+ },
+ "x1 noise 0.6 codes, 0.0 A": {
+  "units": 12,
+  "mean_abs_error_ma": 12.656234567983335,
+  "worst_ma": 38.86050816,
+  "band_rms_ma": 3.4503063908023224
+ },
+ "x1 noise 0.6 codes, 0.05 A": {
+  "units": 12,
+  "mean_abs_error_ma": 12.654013958333337,
+  "worst_ma": 38.30426984,
+  "band_rms_ma": 4.662045152095783
+ },
+ "x1 noise 0.6 codes, 0.5 A": {
+  "units": 12,
+  "mean_abs_error_ma": 12.88501950833333,
+  "worst_ma": 37.80458980000001,
+  "band_rms_ma": 5.216562052821513
+ },
+ "x1 noise 0.6 codes, 5.0 A": {
+  "units": 12,
+  "mean_abs_error_ma": 19.134436583333322,
+  "worst_ma": 36.80901799999958,
+  "band_rms_ma": 5.030673873094469
+ },
+ "x1 noise 4.5 codes, 0.0 A": {
+  "units": 12,
+  "mean_abs_error_ma": 24.980782769916665,
+  "worst_ma": 60.08569806,
+  "band_rms_ma": 29.0741882579941
+ },
+ "x1 noise 4.5 codes, 0.05 A": {
+  "units": 12,
+  "mean_abs_error_ma": 24.68382314166667,
+  "worst_ma": 60.493594200000004,
+  "band_rms_ma": 30.035446244331748
+ },
+ "x1 noise 4.5 codes, 0.5 A": {
+  "units": 12,
+  "mean_abs_error_ma": 25.630771150000005,
+  "worst_ma": 61.27905229999997,
+  "band_rms_ma": 33.26921864983681
+ },
+ "x1 noise 4.5 codes, 5.0 A": {
+  "units": 12,
+  "mean_abs_error_ma": 32.31589816666669,
+  "worst_ma": 67.41027099999997,
+  "band_rms_ma": 32.75246005472638
+ }
+}

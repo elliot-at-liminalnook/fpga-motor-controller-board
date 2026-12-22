@@ -1,0 +1,157 @@
+{
+ "command": "python3 -B studies/patchreview/build.py",
+ "first": {
+  "sha256": "598f8c7b08ebe6fb36e48ce6c9f61027748d06ba6c6620791e3f3ae8290d1c13",
+  "program": 290480,
+  "fast_memory": 30896,
+  "fast_memory_left": 1872,
+  "compiled": [
+   "bldc_servo",
+   "board_debug",
+   "error",
+   "moteus",
+   "moteus_controller",
+   "moteus_hw"
+  ],
+  "patches": [
+   "image/0001-watchdog.patch b31acdf68e35",
+   "image/0002-counter.patch ceabab961306",
+   "faultwire/0002-health-wire.patch ffdda472c14a",
+   "faultwire/0003-stop-input.patch 666176ef9f76",
+   "patchreview/0101-wire-pins.patch 840b7b329c18",
+   "patchreview/0104-guards.patch b6284b940fbb"
+  ],
+  "g_ext_watchdog": 536871496,
+  "bank1_left": 9632,
+  "control_interrupt_reaches_bank2": [],
+  "order": [
+   "studies/image/patches/0001-watchdog.patch",
+   "studies/image/patches/0002-counter.patch",
+   "studies/faultwire/patches/0002-health-wire.patch",
+   "studies/faultwire/patches/0003-stop-input.patch",
+   "studies/patchreview/patches/0101-wire-pins.patch",
+   "studies/patchreview/patches/0104-guards.patch"
+  ]
+ },
+ "motor": {
+  "sha256": "d50e5a8298c7951b7157049b8b668d3565ddf24ff0bfd953054098e2bc267526",
+  "program": 298592,
+  "fast_memory": 32736,
+  "fast_memory_left": 32,
+  "compiled": [
+   "bldc_servo",
+   "board_debug",
+   "error",
+   "moteus",
+   "moteus_controller",
+   "moteus_hw"
+  ],
+  "patches": [
+   "image/0001-watchdog.patch b31acdf68e35",
+   "image/0002-counter.patch ceabab961306",
+   "image/0003-reflex.patch 05c0bf139561",
+   "image/0004-recorder.patch dfd75ea2e315",
+   "image/0005-sync.patch ae074551c9a0",
+   "image/0006-deadtime.patch 2747a9e75568",
+   "image/0007-torque.patch 40fa587dda3b",
+   "faultwire/0002-health-wire.patch ffdda472c14a",
+   "faultwire/0003-stop-input.patch 666176ef9f76",
+   "patchreview/0101-wire-pins.patch 840b7b329c18",
+   "patchreview/0102-permission-latch.patch a1ff417b388e",
+   "patchreview/0103-timed-stop.patch 87b4bc3c8ab7",
+   "patchreview/0104-guards.patch b6284b940fbb"
+  ],
+  "g_ext_watchdog": 536871496,
+  "bank1_left": 3344,
+  "control_interrupt_reaches_bank2": [],
+  "order": [
+   "studies/image/patches/0001-watchdog.patch",
+   "studies/image/patches/0002-counter.patch",
+   "studies/image/patches/0003-reflex.patch",
+   "studies/image/patches/0004-recorder.patch",
+   "studies/image/patches/0005-sync.patch",
+   "studies/image/patches/0006-deadtime.patch",
+   "studies/image/patches/0007-torque.patch",
+   "studies/faultwire/patches/0002-health-wire.patch",
+   "studies/faultwire/patches/0003-stop-input.patch",
+   "studies/patchreview/patches/0101-wire-pins.patch",
+   "studies/patchreview/patches/0102-permission-latch.patch",
+   "studies/patchreview/patches/0103-timed-stop.patch",
+   "studies/patchreview/patches/0104-guards.patch"
+  ]
+ },
+ "health": {
+  "sha256": "50163e2eda6cf73dec6d72de1692c5b13f889535c7b2b6c267bd0379c032ec7a",
+  "program": 289080,
+  "fast_memory": 30800,
+  "fast_memory_left": 1968,
+  "compiled": [
+   "bldc_servo",
+   "board_debug",
+   "error",
+   "moteus",
+   "moteus_controller",
+   "moteus_hw"
+  ],
+  "patches": [
+   "image/0001-watchdog.patch b31acdf68e35",
+   "faultwire/0002-health-wire.patch ffdda472c14a"
+  ],
+  "g_ext_watchdog": 536874480,
+  "bank1_left": 10880,
+  "control_interrupt_reaches_bank2": [],
+  "order": [
+   "studies/image/patches/0001-watchdog.patch",
+   "studies/faultwire/patches/0002-health-wire.patch"
+  ]
+ },
+ "oversample": {
+  "program": "linked; it has no watchdog, so its address is not reported",
+  "order": [
+   "studies/quietfw/oversample.patch"
+  ]
+ },
+ "seventeen": {
+  "sha256": "fc55c407099d882d0646c7eeed35808eebf71defd800a971720cb5300bf30912",
+  "program": 299088,
+  "fast_memory": 32680,
+  "fast_memory_left": 88,
+  "compiled": [
+   "bldc_servo",
+   "board_debug",
+   "error",
+   "moteus",
+   "moteus_controller",
+   "moteus_hw"
+  ],
+  "patches": [
+   "image/0001-watchdog.patch b31acdf68e35",
+   "image/0002-counter.patch ceabab961306",
+   "image/0003-reflex.patch 05c0bf139561",
+   "image/0004-recorder.patch dfd75ea2e315",
+   "image/0005-sync.patch ae074551c9a0",
+   "image/0006-deadtime.patch 2747a9e75568",
+   "image/0007-torque.patch 40fa587dda3b",
+   "image/0008-supervisor.patch dd7784fb48b4",
+   "faultwire/0002-health-wire.patch ffdda472c14a",
+   "faultwire/0003-stop-input.patch 666176ef9f76",
+   "patchreview/one-more-group.patch ae321434fb36"
+  ],
+  "g_ext_watchdog": 536874480,
+  "bank1_left": 2784,
+  "control_interrupt_reaches_bank2": [],
+  "order": [
+   "studies/image/patches/0001-watchdog.patch",
+   "studies/image/patches/0002-counter.patch",
+   "studies/image/patches/0003-reflex.patch",
+   "studies/image/patches/0004-recorder.patch",
+   "studies/image/patches/0005-sync.patch",
+   "studies/image/patches/0006-deadtime.patch",
+   "studies/image/patches/0007-torque.patch",
+   "studies/image/patches/0008-supervisor.patch",
+   "studies/faultwire/patches/0002-health-wire.patch",
+   "studies/faultwire/patches/0003-stop-input.patch",
+   "studies/patchreview/planted/one-more-group.patch"
+  ]
+ }
+}

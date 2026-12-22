@@ -1,0 +1,149 @@
+--- a/fw/bldc_servo.cc
++++ b/fw/bldc_servo.cc
+@@ -287,7 +287,8 @@
+     // the gate driver's CSA settling time at the configured gain.
+     rate_config_ = MakeRateConfig(
+         config_.pwm_rate_hz,
+-        std::max(kIsrSampleTime, motor_driver_->csa_settling_time()));
++        std::max(std::max(kIsrSampleTime, motor_driver_->csa_settling_time()),
++                 OversampleWindow()));
+     // Update the saved config to match our limits.
+     config_.pwm_rate_hz = rate_config_.pwm_rate_hz;
+ 
+@@ -323,7 +324,7 @@
+         kTorqueFactor / motor_.Kv :
+         kDefaultTorqueConstant;
+ 
+-    adc_scale_ = 3.3f / (4096.0f *
++    adc_scale_ = 3.3f / (4096.0f * RawPerCode() *
+                          config_.current_sense_ohm *
+                          motor_driver_->i_gain());
+ 
+@@ -535,6 +536,22 @@
+     }
+   }
+ 
++  // Read from the setting once, at start.  A later change waits for a restart,
++  // so the converters and the ampere scale can never disagree.
++  int OversampleLog2() const { return oversample_log2_; }
++
++  // Sums of up to 16 fit the 16-bit result; a sum of 32 is halved.
++  int RawPerCode() const { return 1 << std::min(4, OversampleLog2()); }
++
++  float OversampleWindow() const {
++    const int n = 1 << OversampleLog2();
++    if (n == 1) { return 0.0f; }
++    constexpr float kCycles[] = {2.5f, 6.5f, 12.5f, 24.5f, 47.5f, 92.5f, 247.5f, 640.5f};
++    constexpr uint16_t kCycleMap[] = {2, 6, 12, 24, 47, 92, 247, 640};
++    // 0.4 us covers the trigger chain, 0.2 us the gate driver.
++    return 0.6e-6f + n * (kCycles[MapConfig(kCycleMap, config_.adc_cur_cycles)] + 12.5f) / 42.5e6f;
++  }
++
+   void ConfigureADC() {
+     constexpr uint16_t kCycleMap[] = {
+       2, 6, 12, 24, 47, 92, 247, 640,
+@@ -574,14 +591,25 @@
+     // simultaneously by the same timer. We use synchronous AHB/2 mode
+     // and ensure each ADC is started in an exact phase relationship to
+     // the global cycle counter.
++    // Paired converters must share one oversampling setting (RM0440 21.4.29),
++    // but ADC3 reads a current and ADC4 a temperature.  All five already have
++    // the same hardware trigger, so run them unpaired when oversampling.
++    oversample_log2_ = 0;
++    while (oversample_log2_ < 5 && (2 << oversample_log2_) <= config_.adc_cur_oversample) { oversample_log2_++; }
++    UpdateConfig();
++    const int oversample_log2 = oversample_log2_;
++    const uint32_t ckmode = oversample_log2 ? 3 : 2;  // AHB/4 or AHB/2
++    const uint32_t dual = oversample_log2 ? 0 : 1;
+     ADC12_COMMON->CCR =
+-        (2 << ADC_CCR_CKMODE_Pos) |  // synchronous AHB/2
+-        (1 << ADC_CCR_DUAL_Pos); // dual mode, regular + injected
++        (ckmode << ADC_CCR_CKMODE_Pos) | (dual << ADC_CCR_DUAL_Pos);
+     ADC345_COMMON->CCR =
+-        (2 << ADC_CCR_CKMODE_Pos) |  // synchronous AHB/2
+-        (1 << ADC_CCR_DUAL_Pos); // dual mode, regular + injected
+-
+-    constexpr int kAdcPrescale = 2;  // from the CKMODE above
++        (ckmode << ADC_CCR_CKMODE_Pos) | (dual << ADC_CCR_DUAL_Pos);
++
++    const int kAdcPrescale = oversample_log2 ? 4 : 2;  // from the CKMODE above
++    const uint32_t cfgr2 = oversample_log2 == 0 ? 0 :
++        (1 << 0) |                          // ROVSE
++        ((oversample_log2 - 1) << 2) |      // OVSR: 2x ... 32x
++        ((oversample_log2 > 4 ? 1 : 0) << 5);  // OVSS: keep 16 bits
+ 
+     // Enable all ADCs with LPTIM1 external trigger for synchronized sampling.
+     // Per STM32G4 errata ES0430 section 2.7.11, all ADCs must be triggered
+@@ -652,6 +680,26 @@
+     ADC4->SMPR2 = all_aux_cycles;
+     ADC5->SMPR1 = all_aux_cycles;
+     ADC5->SMPR2 = all_aux_cycles;
++
++    adc_setup_bad_ = false;
++    if (oversample_log2) {
++      for (ADC_TypeDef* adc : {ADC1, ADC2, ADC3, ADC4, ADC5}) {
++        const bool current = adc == ADC1 || adc == ADC2 || adc == ADC3;
++        const uint32_t smpr = current ? all_cur_cycles : all_aux_cycles;
++        const uint32_t want = current ? cfgr2 : 0;
++        const bool started = adc->CR & ADC_CR_ADSTART;
++        if (started) {
++          adc->CR |= ADC_CR_ADSTP;
++          for (int i = 0; i < 10000 && (adc->CR & ADC_CR_ADSTART); i++) {}
++          if (adc->CR & ADC_CR_ADSTART) { adc_setup_bad_ = true; continue; }
++        }
++        adc->CFGR2 = want;
++        adc->SMPR1 = smpr;
++        adc->SMPR2 = smpr;
++        if (adc->CFGR2 != want || adc->SMPR1 != smpr || adc->SMPR2 != smpr) { adc_setup_bad_ = true; }
++        if (started) { adc->CR |= ADC_CR_ADSTART; }
++      }
++    }
+   }
+ 
+   // Get the DMAMUX request input number for the given timer's CH4 event.
+@@ -1098,9 +1146,11 @@
+     const uint16_t new_adc2_offset = calibrate_adc2_ / kCalibrateCount;
+     const uint16_t new_adc3_offset = calibrate_adc3_ / kCalibrateCount;
+ 
+-    if (std::abs(static_cast<int>(new_adc1_offset) - 2048) > 200 ||
+-        std::abs(static_cast<int>(new_adc2_offset) - 2048) > 200 ||
+-        std::abs(static_cast<int>(new_adc3_offset) - 2048) > 200) {
++    const int raw = RawPerCode();
++    if (adc_setup_bad_ ||
++        std::abs(static_cast<int>(new_adc1_offset) - 2048 * raw) > 200 * raw ||
++        std::abs(static_cast<int>(new_adc2_offset) - 2048 * raw) > 200 * raw ||
++        std::abs(static_cast<int>(new_adc3_offset) - 2048 * raw) > 200 * raw) {
+       // Error calibrating.  Just fault out.
+       status_.mode = kFault;
+       status_.fault = errc::kCalibrationFault;
+@@ -1469,6 +1519,8 @@
+   uint8_t debug_buf_[7] = {};
+ 
+   float adc_scale_ = 0.0f;
++  int oversample_log2_ = 0;
++  bool adc_setup_bad_ = false;  // a converter setting did not read back
+   float pwm_derate_ = 1.0f;
+ 
+   float vsense_adc_scale_ = 0.0f;
+--- a/fw/bldc_servo_structs.h
++++ b/fw/bldc_servo_structs.h
+@@ -588,6 +588,11 @@
+   // need a larger sampling time.
+   uint16_t adc_aux_cycles = 47;
+ 
++  // Conversions of each phase current averaged by the converter itself per
++  // control cycle: 1, 2, 4, 8, 16 or 32.  Above 1 the converters also run at
++  // AHB/4 = 42.5 MHz, inside the datasheet's 52 MHz limit.
++  uint16_t adc_cur_oversample = 1;
++
+   // Current control loop bandwidth in Hz.  The firmware computes the
+   // actual PI gains from this and the motor inductance/resistance at
+   // config update time.
+@@ -737,6 +742,7 @@
+     a->Visit(MJ_NVP(position_derate));
+     a->Visit(MJ_NVP(adc_cur_cycles));
+     a->Visit(MJ_NVP(adc_aux_cycles));
++    a->Visit(MJ_NVP(adc_cur_oversample));
+     a->Visit(MJ_NVP(pid_dq_hz));
+     a->Visit(MJ_NVP(max_current_desired_rate));
+     a->Visit(MJ_NVP(pid_position));

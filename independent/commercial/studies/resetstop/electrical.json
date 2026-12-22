@@ -1,0 +1,232 @@
+{
+ "label": "our simulation of data-sheet values and stated estimates",
+ "corners": {
+  "typical": {
+   "vdd": 3.3,
+   "r_sw": 100,
+   "c_rst": 1e-07,
+   "r_pu": 40000.0,
+   "trip": 0.3,
+   "filt": 2e-07,
+   "r_pd": 100000.0,
+   "c_line": 3e-11,
+   "leak": 0.0,
+   "low": 0.8,
+   "t_drv": 2e-07,
+   "q": 1.95e-07,
+   "i_sink": 0.2
+  },
+  "fast": {
+   "vdd": 3.0,
+   "r_sw": 90,
+   "c_rst": 8e-08,
+   "r_pu": 55000.0,
+   "trip": 0.7,
+   "filt": 7e-08,
+   "r_pd": 71000.0,
+   "c_line": 1.5e-11,
+   "leak": 0.0,
+   "low": 1.5,
+   "t_drv": 1.5e-07,
+   "q": 1.6e-08,
+   "i_sink": 0.1
+  },
+  "slow": {
+   "vdd": 3.6,
+   "r_sw": 110,
+   "c_rst": 1.2e-07,
+   "r_pu": 25000.0,
+   "trip": 0.3,
+   "filt": 3.5e-07,
+   "r_pd": 150000.0,
+   "c_line": 2e-10,
+   "leak": 4.5e-07,
+   "low": 0.8,
+   "t_drv": 4e-07,
+   "q": 2.73e-07,
+   "i_sink": 0.1
+  },
+  "slow, with data-sheet leakage": {
+   "vdd": 3.6,
+   "r_sw": 110,
+   "c_rst": 1.2e-07,
+   "r_pu": 25000.0,
+   "trip": 0.3,
+   "filt": 3.5e-07,
+   "r_pd": 150000.0,
+   "c_line": 2e-10,
+   "leak": 1.5150000000000002e-05,
+   "low": 0.8,
+   "t_drv": 4e-07,
+   "q": 2.73e-07,
+   "i_sink": 0.1
+  }
+ },
+ "chain": {
+  "typical": {
+   "hand": {
+    "reset_seen_s": 1.2268062024978671e-05,
+    "all_off_low_s": 1.3685128044765316e-05,
+    "enable_low_s": 1.4393661054658637e-05,
+    "gates_off_s": 1.4860128044765315e-05
+   },
+   "spice": {
+    "reset_seen_s": 1.22699e-05,
+    "all_off_low_s": 1.36854e-05,
+    "enable_low_s": 1.43947e-05,
+    "gates_off_s": 1.4850099999999999e-05
+   }
+  },
+  "fast": {
+   "hand": {
+    "reset_seen_s": 2.638907052302392e-06,
+    "all_off_low_s": 2.8849743014011728e-06,
+    "enable_low_s": 3.008007925950563e-06,
+    "gates_off_s": 3.1949743014011728e-06
+   },
+   "spice": {
+    "reset_seen_s": 2.63985e-06,
+    "all_off_low_s": 2.8851800000000002e-06,
+    "enable_low_s": 3.0085800000000006e-06,
+    "gates_off_s": 3.1933000000000004e-06
+   }
+  },
+  "slow": {
+   "hand": {
+    "reset_seen_s": 1.630844432982162e-05,
+    "all_off_low_s": 3.157180300359379e-05,
+    "enable_low_s": 3.920348234047987e-05,
+    "gates_off_s": 3.470180300359379e-05
+   },
+   "spice": {
+    "reset_seen_s": 1.6309899999999998e-05,
+    "all_off_low_s": 3.15632e-05,
+    "enable_low_s": 3.9199900000000004e-05,
+    "gates_off_s": 3.4672600000000004e-05
+   }
+  },
+  "slow, with data-sheet leakage": {
+   "hand": {
+    "reset_seen_s": 1.630844432982162e-05,
+    "all_off_low_s": 5.8337795826764826e-05,
+    "enable_low_s": 7.935247157523647e-05,
+    "gates_off_s": 6.146779582676483e-05
+   },
+   "spice": {
+    "reset_seen_s": 1.6309899999999998e-05,
+    "all_off_low_s": 5.8329200000000004e-05,
+    "enable_low_s": 7.9349e-05,
+    "gates_off_s": 6.143750000000001e-05
+   }
+  }
+ },
+ "noise": {
+  "far | bundled | hub ground 2 V": {
+   "lowest_reset_V": 3.28723,
+   "highest_gate_V": null
+  },
+  "far | bundled | hub ground 10 V": {
+   "lowest_reset_V": 3.28723,
+   "highest_gate_V": null
+  },
+  "far | apart or twisted | hub ground 2 V": {
+   "lowest_reset_V": 3.29058,
+   "highest_gate_V": null
+  },
+  "far | apart or twisted | hub ground 10 V": {
+   "lowest_reset_V": 3.29058,
+   "highest_gate_V": null
+  },
+  "local | bundled | hub ground 2 V": {
+   "lowest_reset_V": -0.213842,
+   "highest_gate_V": 6.1074
+  },
+  "local | bundled | hub ground 10 V": {
+   "lowest_reset_V": -0.597347,
+   "highest_gate_V": 10.0948
+  },
+  "local | apart or twisted | hub ground 2 V": {
+   "lowest_reset_V": -0.00211347,
+   "highest_gate_V": 1.72313
+  },
+  "local | apart or twisted | hub ground 10 V": {
+   "lowest_reset_V": -0.833993,
+   "highest_gate_V": 7.22599
+  },
+  "local + filter | bundled | hub ground 2 V": {
+   "lowest_reset_V": 3.3,
+   "highest_gate_V": 0.69069
+  },
+  "local + filter | bundled | hub ground 10 V": {
+   "lowest_reset_V": 3.3,
+   "highest_gate_V": 0.690167
+  },
+  "local + filter | apart or twisted | hub ground 2 V": {
+   "lowest_reset_V": 3.3,
+   "highest_gate_V": 0.0689628
+  },
+  "local + filter | apart or twisted | hub ground 10 V": {
+   "lowest_reset_V": 3.3,
+   "highest_gate_V": 0.0684629
+  }
+ },
+ "switch_resistor_us": {
+  "22": 5.442173776561151,
+  "47": 8.456985449804469,
+  "100": 14.860128044765315,
+  "150": 20.915522712573924,
+  "330": 42.834264324976395
+ },
+ "held_line_V": {
+  "71k": 0.3585500000000001,
+  "100k": 0.5050000000000001,
+  "150k": 0.7575000000000001,
+  "200k": 1.0100000000000002
+ },
+ "trip_charge_nC": {
+  "could_trip": 99.00000000000003,
+  "sure_to_trip": 231.0,
+  "one_edge_2m_50pF_per_m": 4.2,
+  "esd_8kV_150pF": 1200.0
+ },
+ "no_capacitor_ripple_V": 19.09090909090909,
+ "ground_offset_that_defeats_a_far_switch_V": 0.9705959999999999,
+ "threshold": {
+  "0.5 V": {
+   "lowest_reset_V": 2.17106e-05,
+   "delay_hand_s": 1.8248246203786907e-06,
+   "delay_spice_s": 1.82532e-06,
+   "delay_from_5V_hand_s": 1.1659806109464483e-06
+  },
+  "0.7 V": {
+   "lowest_reset_V": 3.3,
+   "delay_hand_s": 2.660551159413201e-06,
+   "delay_spice_s": 2.6610499999999997e-06,
+   "delay_from_5V_hand_s": 1.673705857031741e-06
+  },
+  "1.0 V": {
+   "lowest_reset_V": 3.3,
+   "delay_hand_s": 4.063270424400249e-06,
+   "delay_spice_s": 4.06377e-06,
+   "delay_from_5V_hand_s": 2.487672344901982e-06
+  },
+  "1.6 V": {
+   "lowest_reset_V": 3.3,
+   "delay_hand_s": 7.65623794890791e-06,
+   "delay_spice_s": 7.65673e-06,
+   "delay_from_5V_hand_s": 4.348617987105319e-06
+  },
+  "2.5 V": {
+   "lowest_reset_V": 3.3,
+   "delay_hand_s": 1.8217184084227413e-05,
+   "delay_spice_s": 1.82177e-05,
+   "delay_from_5V_hand_s": 8.023865734211588e-06
+  }
+ },
+ "pull_down_that_never_reaches_low_ohm": 158415.84158415842,
+ "restart_rise_ms": {
+  "shortest": 0.7133498878774648,
+  "typical": 2.772588722239781,
+  "longest": 7.946220508551177
+ }
+}

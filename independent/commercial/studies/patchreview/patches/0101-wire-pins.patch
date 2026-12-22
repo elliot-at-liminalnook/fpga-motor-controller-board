@@ -1,0 +1,44 @@
+Subject: [PATCH] The wires survive a change of any aux setting
+
+Loading an aux setting puts every pin of that connector in analog mode (aux_port.h, HandleConfigUpdate).
+An analog pin reads 0 (RM0440 Rev 9, 9.3.12), and 0 on the stop input means "run". The stop wire was then
+dead until the next restart, without a word. Now the pins are looked at each millisecond, and until they are
+back the motor may not run.
+
+Needs faultwire 0002 and 0003.
+
+For moteus dfd74db (Apache-2.0). This change is offered under the same licence.
+Written by an independent study, not by the maker. Never run on hardware.
+---
+--- a/fw/ext_wire.h
++++ b/fw/ext_wire.h
+@@ -55,6 +55,17 @@
+ 
+   /// From the main loop, once a millisecond.  Cheap unless a setting changed.
+   void Poll(const aux::AuxConfig& aux1, const aux::AuxConfig& aux2) {
++    // Loading an aux setting makes all pins of that connector analog.
++    // There an input reads 0, which would mean "run".
++    if (stop_ != NC && Mode(stop_) != 0) {
++      refuse_ = true;
++      stop_ = NC;
++    }
++    if (health_ != NC && Mode(health_) != 1) {
++      health_mask_ = 0;
++      health_ = NC;
++    }
++
+     const PinName health = Find(config.health_pin, aux1, aux2);
+     if (health != health_) {
+       health_mask_ = 0;
+@@ -114,6 +125,11 @@
+         GPIOA_BASE + (GPIOB_BASE - GPIOA_BASE) * STM_PORT(pin));
+   }
+ 
++  // 0: input, 1: output, 2: other function, 3: analog.
++  static uint32_t Mode(PinName pin) {
++    return (Port(pin)->MODER >> (2 * STM_PIN(pin))) & 3;
++  }
++
+   // Pins of n1, c1 and x1 which have no pull-up resistor in use and are
+   // not needed by the onboard encoder: fw/moteus_controller.cc, and the
+   // maker's board files.

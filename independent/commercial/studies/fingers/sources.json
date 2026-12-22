@@ -1,0 +1,76 @@
+{
+ "read": "2026-12-21",
+ "makers": [
+  {
+   "what": "XL330-M288",
+   "url": "https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/",
+   "file": "xl330-m288.html"
+  },
+  {
+   "what": "XL330-M077",
+   "url": "https://emanual.robotis.com/docs/en/dxl/x/xl330-m077/",
+   "file": "xl330-m077.html"
+  },
+  {
+   "what": "XC330-T288",
+   "url": "https://emanual.robotis.com/docs/en/dxl/x/xc330-t288/",
+   "file": "xc330-t288.html"
+  },
+  {
+   "what": "XC330-M288",
+   "url": "https://emanual.robotis.com/docs/en/dxl/x/xc330-m288/",
+   "file": "xc330-m288.html"
+  },
+  {
+   "what": "XM430-W350",
+   "url": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/",
+   "file": "xm430-w350.html"
+  },
+  {
+   "what": "XM430-W210",
+   "url": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w210/",
+   "file": "xm430-w210.html"
+  },
+  {
+   "what": "Protocol 2.0",
+   "url": "https://emanual.robotis.com/docs/en/dxl/protocol2/",
+   "file": "protocol2.html"
+  },
+  {
+   "what": "Feetech ST-3215-C046, pages 3 to 6",
+   "file": "st3215-c046.pdf"
+  },
+  {
+   "what": "Feetech STS3215, translated",
+   "file": "sts3215.pdf"
+  },
+  {
+   "what": "Feetech HL-3915, Seeed document 100042780",
+   "file": "hls3915.pdf"
+  }
+ ],
+ "papers": {
+  "TinyARM-X": "https://arxiv.org/abs/2611.24554",
+  "TF-Gripper": "https://arxiv.org/abs/2602.10013",
+  "LEAP Hand": "https://arxiv.org/abs/2309.06440",
+  "ORCA": "https://arxiv.org/abs/2504.04259",
+  "ORCA platform": "https://arxiv.org/abs/2606.14561",
+  "RUKA": "https://arxiv.org/abs/2504.13165",
+  "Allegro with touch": "https://arxiv.org/abs/2411.13335",
+  "Direct-drive hand": "https://arxiv.org/abs/2405.18730",
+  "BAM": "https://arxiv.org/abs/2410.08650",
+  "eFlesh": "https://arxiv.org/abs/2506.09994"
+ },
+ "sha256": {
+  "xl330-m288.html": "a336b9e3333295355870c48ccd99736596d175e61cf9b52f5b4602b0f67806b7",
+  "xl330-m077.html": "967898feb737c6cce1009f492f427fafe81ce9cffbdc8fa7187e45e152237392",
+  "xc330-t288.html": "188ca69b42c357a7b353e485b1e6a097dfff745a901ae06f01981a9b11318f39",
+  "xc330-m288.html": "c70b353ef9ee9091b290b14c307210dad3075e281818975e999278e145fc644d",
+  "xm430-w350.html": "38038f5b32cbbb7e3c26570658855986be33589b06eb6d15e6259db338caafd3",
+  "xm430-w210.html": "78adf2f040510eff30cd898bc3bb45b7d0b92e1d41e4365c8b702f0ede496f89",
+  "protocol2.html": "e0b32dde396a855b001bf3ff265410a0d5e40b7c8c16679834f80f0686d3ca4a",
+  "st3215-c046.pdf": "0ae6bb53f7f361aaf363145daacc5b44536a31137c2d5aede3dc45f62aa99c2c",
+  "sts3215.pdf": "6647638660ae4d5a5e8fc7ab02c2b1a8890613b1666590908881c636f6bc2ace",
+  "hls3915.pdf": "42281fe992e6ca1dbec4ed99eb36519a0f25f4853088b0334bd94534de9e2fea"
+ }
+}

@@ -1,0 +1,31 @@
+schema = 1
+about = "The rotor's angle sensor slips by 0.45 rad, half an electrical turn. The drive now pushes the wrong way and runs off. The script's guard must stop it."
+robot = "robots/mj5208_arm"
+script = "scripts/hold.py"
+args = { guard_rad = 0.06 }
+duration_s = 0.6
+control_hz = 500
+expect = "aborted"
+end_from_s = 0.2      # the stop must follow the slip: by hand 27 ms after it, plus three 2 ms cycles, rounded up
+end_to_s = 0.24
+
+[[fault]]
+t = 0.2
+target = "knee"
+type = "enc_jump"
+value = 0.45
+[[check]]
+name = "stopped before the end stop"
+signal = "truth/knee/q_rad"
+measure = "travel"
+from_s = 0.2
+to_s = 0.35
+limit = 0.5
+why = "hand: 4 N.m on 0.025 kg.m2 reaches the guard at 4.4 rad/s after 27 ms, then coasts about 0.25 rad against weight and friction"
+[[check]]
+name = "drive says nothing"
+signal = "seen/knee/fault"
+measure = "max_abs"
+from_s = 0.02
+limit = 0
+why = "documents that the factory settings do not catch this (docs/independent-commercial/STATUS.md)"

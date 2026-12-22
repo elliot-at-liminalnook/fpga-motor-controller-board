@@ -1,0 +1,419 @@
+Subject: [PATCH 8/8] Compare the encoder and the current readings with the motor
+
+New faults: the voltages and currents do not fit the speed the encoder claims (60), the phase
+currents do not add up to zero (61), the encoder does not move when it should (62). An optional
+self test at rest. Off until limits are configured (ext_supervisor.*). Registers 0x1c0 to 0x1c3.
+A joint pressing on a hard stop looks like a frozen encoder unless stuck_A is above the current
+which that takes.
+
+Costs about 460 cycles in every control step, also while it is switched off. Leave this patch out on a drive
+which runs at 30 kHz with all the others (moteus-c1 by default).
+
+For moteus dfd74db (Apache-2.0). This change is offered under the same licence.
+Written by an independent study, not by the maker. Never run on hardware.
+---
+--- a/fw/BUILD
++++ b/fw/BUILD
+@@ -118,6 +118,7 @@
+     "ext_deadtime.h",
+     "ext_recorder.h",
+     "ext_reflex.h",
++    "ext_supervisor.h",
+     "ext_sync.h",
+     "ext_torque.h",
+     "ext_watchdog.h",
+--- a/fw/bldc_servo.cc
++++ b/fw/bldc_servo.cc
+@@ -29,6 +29,7 @@
+ #include "fw/ext_torque.h"
+ #include "fw/ext_reflex.h"
+ #include "fw/ext_recorder.h"
++#include "fw/ext_supervisor.h"
+ #include "fw/ext_deadtime.h"
+ #include "fw/ext_sync.h"
+ 
+@@ -196,6 +197,8 @@
+                                 std::bind(&Impl::UpdateConfig, this));
+     persistent_config->Register("ext_reflex", &ext_reflex_.config,
+                                 std::bind(&Impl::UpdateConfig, this));
++    persistent_config->Register("ext_supervisor", &ext_supervisor_.config,
++                                std::bind(&Impl::UpdateConfig, this));
+     persistent_config->Register("ext_deadtime", &ext_deadtime_.config,
+                                 std::bind(&Impl::UpdateConfig, this));
+     telemetry_manager->Register("servo_stats", &status_);
+@@ -300,6 +303,7 @@
+   uint32_t ext_control_steps() const { return ext_control_steps_; }
+   ExtReflex* ext_reflex() { return &ext_reflex_; }
+   ExtRecorder* ext_recorder() { return &ext_recorder_; }
++  ExtSupervisor* ext_supervisor() { return &ext_supervisor_; }
+ 
+   const Status& status() const { return status_; }
+   const Config& config() const { return config_; }
+@@ -386,6 +390,11 @@
+     ext_torque_.Update(rate_config_.period_s);
+     ext_reflex_.Update(rate_config_.period_s);
+     ext_recorder_.Update(rate_config_.pwm_rate_hz);
++    ext_supervisor_.Update(
++        rate_config_.period_s, motor_.resistance_ohm, motor_.inductance_q_H,
++        v_per_hz_, 0.5f * motor_.poles,
++        motor_position_config()->sources[
++            motor_position_config()->commutation_source].cpr);
+     ext_deadtime_.Update(rate_config_.pwm_rate_hz);
+     ext_sync_.Update(rate_config_.period_s);
+   }
+@@ -1561,6 +1570,7 @@
+   ExtTorque ext_torque_;
+   ExtReflex ext_reflex_;
+   ExtRecorder ext_recorder_;
++  ExtSupervisor ext_supervisor_;
+   ExtDeadtime ext_deadtime_;
+   ExtSync ext_sync_;
+   CommandData waiting_buffer_ = {};
+@@ -1668,6 +1678,9 @@
+ ExtRecorder* BldcServo::ext_recorder() {
+   return impl_->ext_recorder();
+ }
++ExtSupervisor* BldcServo::ext_supervisor() {
++  return impl_->ext_supervisor();
++}
+ 
+ const BldcServo::Status& BldcServo::status() const {
+   return impl_->status();
+--- a/fw/bldc_servo.h
++++ b/fw/bldc_servo.h
+@@ -39,6 +39,7 @@
+ 
+ class ExtReflex;
+ class ExtRecorder;
++class ExtSupervisor;
+ class ExtSync;
+ 
+ /// Implements a closed loop servo around a brushless DC motor.
+@@ -101,6 +102,7 @@
+   uint32_t ext_control_steps() const;
+   ExtReflex* ext_reflex();
+   ExtRecorder* ext_recorder();
++  ExtSupervisor* ext_supervisor();
+   void CommandAt(const CommandData&, int32_t host_us);
+   ExtSync* ext_sync();
+ 
+--- a/fw/bldc_servo_control.h
++++ b/fw/bldc_servo_control.h
+@@ -951,6 +951,7 @@
+   void ISR_DoCurrent(const SinCos& sin_cos, float i_d_A_in, float i_q_A_in,
+                      float feedforward_velocity_rotor,
+                      bool ignore_position_bounds) MOTEUS_CCM_ATTRIBUTE {
++    i_q_A_in += self().ext_supervisor_.ISR_ProbeCurrent();
+     i_q_A_in = self().ext_reflex_.ISR_Current(i_q_A_in);
+     if (self().ext_reflex_.stopped()) { i_d_A_in = 0.0f; }
+     if (self().motor_.poles == 0) {
+@@ -1774,6 +1775,29 @@
+     }
+   }
+ 
++  __attribute__((always_inline))
++  void ISR_ExtSupervise() {
++    ExtSupervisor::Inputs in;
++    in.d_V = old_d_V_;
++    in.q_V = old_q_V_;
++    in.d_A = self().status_.d_A;
++    in.q_A = self().status_.q_A;
++    in.sum_A = self().status_.cur1_A + self().status_.cur2_A +
++        self().status_.cur3_A;
++    in.velocity_rotor = self().position_.velocity * inv_rotor_to_output_ratio_;
++    in.raw = self().position_.sources[
++        self().motor_position_config()->commutation_source].raw;
++    in.active = current_control();
++    const int result = self().ext_supervisor_.ISR_Update(in);
++    if (result != ExtSupervisor::kGood) {
++      self().status_.mode = kFault;
++      self().status_.fault =
++          result == ExtSupervisor::kAngle ? errc::kExtAngleImplausible :
++          result == ExtSupervisor::kSum ? errc::kExtCurrentSum :
++          errc::kExtEncoderStuck;
++    }
++  }
++
+   void ISR_DoControl(const SinCos& sin_cos,
+                      CommandData* data) MOTEUS_CCM_ATTRIBUTE {
+     old_d_V_ = self().control_.d_V;
+@@ -1816,6 +1840,7 @@
+       }
+     }
+ 
++    ISR_ExtSupervise();
+     self().ext_reflex_.ISR_Update(
+         self().ext_analog_inputs(), self().position_.velocity);
+ 
+--- a/fw/error.h
++++ b/fw/error.h
+@@ -55,6 +55,11 @@
+   kFetJunctionOverTemperature = 51,
+   kMotorOverTemperature = 52,
+ 
++  // fw/ext_supervisor.h
++  kExtAngleImplausible = 60,
++  kExtCurrentSum = 61,
++  kExtEncoderStuck = 62,
++
+   // fw/ext_watchdog.h
+   kExtWatchdogReset = 63,
+   kExtMainStalled = 64,
+--- /dev/null
++++ b/fw/ext_supervisor.h
+@@ -0,0 +1,226 @@
++// Added to moteus by an independent study; not part of the vendor firmware.
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++#pragma once
++
++#include <algorithm>
++#include <cmath>
++#include <cstdint>
++#include <limits>
++
++#include "mjlib/base/visitor.h"
++
++#include "fw/ccm.h"
++
++namespace moteus {
++
++/// (d) Does the angle sensor agree with the motor?
++///
++/// In the frame the encoder claims, a permanent magnet motor obeys
++///   v_d = R i_d + L di_d/dt - w L i_q
++///   v_q = R i_q + L di_q/dt + w L i_d + w flux
++/// What is left over is filtered and compared with a limit.  A wrong angle
++/// or a wrong speed both leave something over, as long as the rotor turns.
++/// At rest nothing is left over whatever the encoder says, so there a small
++/// torque doublet is used instead and the encoder has to move.
++class ExtSupervisor {
++ public:
++  struct Config {
++    // Residual voltage limit: volts + ohms * |current|.  NaN disables.
++    float limit_V = std::numeric_limits<float>::quiet_NaN();
++    float limit_ohm = 0.0f;
++    float filter_s = 0.003f;
++
++    // Sum of the three phase currents.  NaN disables.
++    float sum_limit_A = std::numeric_limits<float>::quiet_NaN();
++
++    // The encoder word has not changed at all for stuck_s, in which the q
++    // axis current changed by more than this.  NaN disables.  A joint
++    // against a hard stop does the same, so it must be more than that takes.
++    float stuck_A = std::numeric_limits<float>::quiet_NaN();
++    float stuck_s = 0.01f;
++
++    // Self test at rest, on request or every probe_every_s.
++    float probe_A = 0.0f;
++    float probe_s = 0.002f;      // a quarter of the pattern
++    float probe_every_s = 0.0f;  // 0 is only on request
++    int32_t probe_min = 8;       // 1/65536 turns that must be seen
++    float probe_velocity = 0.1f;  // only when slower than this, rev/s
++
++    template <typename Archive>
++    void Serialize(Archive* a) {
++      a->Visit(MJ_NVP(limit_V));
++      a->Visit(MJ_NVP(limit_ohm));
++      a->Visit(MJ_NVP(filter_s));
++      a->Visit(MJ_NVP(sum_limit_A));
++      a->Visit(MJ_NVP(stuck_A));
++      a->Visit(MJ_NVP(stuck_s));
++      a->Visit(MJ_NVP(probe_A));
++      a->Visit(MJ_NVP(probe_s));
++      a->Visit(MJ_NVP(probe_every_s));
++      a->Visit(MJ_NVP(probe_min));
++      a->Visit(MJ_NVP(probe_velocity));
++    }
++  };
++
++  enum Result { kGood = 0, kAngle = 1, kSum = 2, kStuck = 3, };
++
++  struct Inputs {
++    float d_V;
++    float q_V;
++    float d_A;
++    float q_A;
++    float sum_A;
++    float velocity_rotor;  // rev/s
++    uint32_t raw;
++    bool active;
++  };
++
++  void Update(float period_s, float resistance_ohm, float inductance_H,
++              float v_per_hz, float pole_pairs, uint32_t cpr) {
++    raw_scale_ = 65536 / cpr;
++    resistance_ohm_ = resistance_ohm;
++    L_over_dt_ = inductance_H / period_s;
++    v_per_hz_ = v_per_hz;
++    wL_ = 6.2831853f * pole_pairs * inductance_H;
++    alpha_ = std::min(1.0f, period_s / config.filter_s);
++    quarter_ = static_cast<int32_t>(config.probe_s / period_s);
++    every_ = static_cast<int32_t>(config.probe_every_s / period_s);
++    stuck_ = static_cast<int32_t>(config.stuck_s / period_s);
++  }
++
++  void RequestProbe() { probe_requested_ = true; }
++
++  // Left in flash: CCM is nearly full.
++  __attribute__((noinline))
++  Result ISR_Update(const Inputs& in) {
++    if (!in.active) {
++      residual_d_ = residual_q_ = sum_ = 0.0f;
++      old_d_A_ = in.d_A;
++      old_q_A_ = in.q_A;
++      probe_step_ = -1;
++      wait_ = 0;
++      same_ = 0;
++      return kGood;
++    }
++
++    const float cross = in.velocity_rotor * wL_;
++    const float d = in.d_V - resistance_ohm_ * in.d_A -
++        L_over_dt_ * (in.d_A - old_d_A_) + cross * in.q_A;
++    const float q = in.q_V - resistance_ohm_ * in.q_A -
++        L_over_dt_ * (in.q_A - old_q_A_) - cross * in.d_A -
++        v_per_hz_ * in.velocity_rotor;
++    old_d_A_ = in.d_A;
++    old_q_A_ = in.q_A;
++    residual_d_ += alpha_ * (d - residual_d_);
++    residual_q_ += alpha_ * (q - residual_q_);
++    sum_ += alpha_ * (in.sum_A - sum_);
++
++    const float size2 = residual_d_ * residual_d_ + residual_q_ * residual_q_;
++    peak2_ = std::max(peak2_, size2);
++    const float limit = config.limit_V +
++        config.limit_ohm * (std::abs(in.d_A) + std::abs(in.q_A));
++    if (size2 > limit * limit) { return kAngle; }
++    if (std::abs(sum_) > config.sum_limit_A) { return kSum; }
++
++    if (in.raw != old_raw_ || same_ == 0) {
++      old_raw_ = in.raw;
++      same_ = 1;
++      low_A_ = high_A_ = in.q_A;
++    } else {
++      same_++;
++      low_A_ = std::min(low_A_, in.q_A);
++      high_A_ = std::max(high_A_, in.q_A);
++      if (same_ > stuck_ && high_A_ - low_A_ > config.stuck_A) {
++        return kStuck;
++      }
++    }
++
++    if (probe_step_ < 0 && !probe_requested_ && ++wait_ != every_) {
++      return kGood;
++    }
++    return ISR_Probe(in);
++  }
++
++  /// Current to add while a self test runs.
++  float ISR_ProbeCurrent() const MOTEUS_CCM_ATTRIBUTE {
++    if (probe_step_ < 0) { return 0.0f; }
++    // Forward, back, back, forward: no net speed and no net travel.
++    const bool forward = probe_step_ < quarter_ || probe_step_ >= 3 * quarter_;
++    return forward ? config.probe_A : -config.probe_A;
++  }
++
++  float peak_V() const { return std::sqrt(peak2_); }
++  float sum_A() const { return sum_; }
++  int probes() const { return probes_; }
++  int counts() const { return counts_; }
++
++  Config config;
++
++ private:
++  // Rare, so left in flash: CCM is nearly full.
++  __attribute__((noinline))
++  Result ISR_Probe(const Inputs& in) {
++    if (probe_step_ < 0) {
++      wait_ = 0;
++      if (std::abs(in.velocity_rotor) > config.probe_velocity) {
++        return kGood;
++      }
++      probe_requested_ = false;
++      probe_step_ = 0;
++      start_ = in.raw;
++      low_ = high_ = 0;
++      return kGood;
++    }
++    const int32_t moved = static_cast<int16_t>(
++        static_cast<uint16_t>((in.raw - start_) * raw_scale_));
++    low_ = std::min(low_, moved);
++    high_ = std::max(high_, moved);
++    if (++probe_step_ < 4 * quarter_) { return kGood; }
++    probe_step_ = -1;
++    probes_++;
++    counts_ = high_ - low_;
++    return counts_ < config.probe_min ? kStuck : kGood;
++  }
++
++  float resistance_ohm_ = 0.0f;
++  float L_over_dt_ = 0.0f;
++  float v_per_hz_ = 0.0f;
++  float wL_ = 0.0f;
++  float alpha_ = 0.0f;
++  float old_d_A_ = 0.0f;
++  float old_q_A_ = 0.0f;
++  float residual_d_ = 0.0f;
++  float residual_q_ = 0.0f;
++  float sum_ = 0.0f;
++  float peak2_ = 0.0f;
++  float low_A_ = 0.0f;
++  float high_A_ = 0.0f;
++  uint32_t old_raw_ = 0;
++  int32_t same_ = 0;
++  int32_t stuck_ = 0;
++  int32_t quarter_ = 0;
++  int32_t every_ = 0;
++  int32_t wait_ = 0;
++  int32_t probe_step_ = -1;
++  int32_t probes_ = 0;
++  int32_t counts_ = 0;
++  uint32_t start_ = 0;
++  uint32_t raw_scale_ = 1;
++  int32_t low_ = 0;
++  int32_t high_ = 0;
++  volatile bool probe_requested_ = false;
++};
++
++}
+--- a/fw/moteus_controller.cc
++++ b/fw/moteus_controller.cc
+@@ -20,6 +20,7 @@
+ #include "fw/drv8323.h"
+ #include "fw/ext_reflex.h"
+ #include "fw/ext_recorder.h"
++#include "fw/ext_supervisor.h"
+ #include "fw/ext_sync.h"
+ #include "fw/fxl6408.h"
+ #include "fw/math.h"
+@@ -656,6 +657,7 @@
+       case 0x190: { bldc_.ext_recorder()->Clear(v); return kSuccess; }
+       case 0x191: { ext_record_index_ = v; return kSuccess; }
+       case 0x194: { bldc_.ext_recorder()->Request(); return kSuccess; }
++      case 0x1c0: { bldc_.ext_supervisor()->RequestProbe(); return kSuccess; }
+       case 0x1d0: { bldc_.ext_sync()->HostTime(v); return kSuccess; }
+       case 0x1d1: {
+         command_at_ = true;
+@@ -680,6 +682,10 @@
+       case 0x190: { return vi32(bldc_.ext_recorder()->Status()); }
+       case 0x192: { return vi32(bldc_.ext_recorder()->missed()); }
+       case 0x193: { return vi32(bldc_.ext_recorder()->samples()); }
++      case 0x1c0: { return vi32(bldc_.ext_supervisor()->probes()); }
++      case 0x1c1: { return vi32(bldc_.ext_supervisor()->counts()); }
++      case 0x1c2: { return Value(bldc_.ext_supervisor()->peak_V()); }
++      case 0x1c3: { return Value(bldc_.ext_supervisor()->sum_A()); }
+       case 0x1d0: { return vi32(bldc_.ext_sync()->syncs()); }
+       case 0x1d1: { return vi32(bldc_.ext_sync()->executed()); }
+       case 0x1d2: { return Value(bldc_.ext_sync()->error_us()); }

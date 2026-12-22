@@ -1,0 +1,39 @@
+key,low,mode,high,label,source
+c1_1,69,69,69,documented by vendor,mjbots products.json captured 2026-12-21 23:04 UTC
+r4_1,94,94,94,documented by vendor,same capture; r4.11 12/32 A continuous 100 A peak 10-44 V
+x1_1,175,175,175,documented by vendor,same capture
+c1_vol,61,61,65,project record,revc/evidence/economics-finished.csv at e77d0b5; vendor page returned 429 so tier not re-verified
+r4_vol,85,89,94,estimate,no tier seen; scaled by the c1 and x1 discounts
+x1_vol,155,155,165,project record,as c1_vol
+heavy_cooling,12,29,32,documented by vendor,x1 spreader 29 and 12 V fan 32; low is a frame mount estimate
+misc_scale,0.7,1.0,1.6,estimate,multiplies the unlisted-parts allowance of each block
+part_scale,0.85,1.0,1.25,estimate,DigiKey and TI prices are project records of 2026-12-15; DigiKey refused re-reading (403)
+yield,0.80,0.93,0.98,estimate,no process yield exists for an undesigned board
+test_usd_min,0.75,1.0,1.7,estimate,45 to 100 USD per hour
+warranty_custom,0.02,0.05,0.12,estimate,share of card cost for field failures and replacement
+spare_frac,0.05,0.08,0.15,estimate,spares held as a share of installed units; same for every option
+shared,2000,2900,4000,estimate,wiring power gateways mounts sink; cross-check in README
+install_h_drive,8,10.4,16,estimate,24-joint separate-drive installation; mode is the project's 625 minutes
+install_h_smart,4,6,10,estimate,no phase leads or encoder alignment
+shared_smart,1300,2000,3000,estimate,same power and network with no phase leads encoder looms or drive mounts
+labor_h,45,60,100,estimate,installation labour
+motor_P,50,70,110,estimate,motor and reduction; mode is project scenario
+motor_arm,180,220,350,estimate,CubeMars RI80 motor alone 132.90 plus reduction
+motor_H,250,380,500,estimate,ODrive M8325s 149 or MAD 8318 198 plus reduction
+output_encoder,10,24,39,documented by vendor,MA600 breakout 24 and ODrive OA1 39; low is a bare sensor estimate
+smart_P,20,60,120,documented by vendor,STS3215 20 (Seeed) to CubeMars AK40-10 99.9 plus margin
+smart_arm,130,175,399,documented by vendor,RS01 130 and DM4340P 175 (Seeed) to CubeMars AK70-10 398.9
+smart_H,225,255,799,documented by vendor,RS03 225 and RS04 255 (Seeed) to CubeMars AK10-9 798.9
+import_smart,0.0,0.15,0.45,estimate,duty and freight on smart actuators; current duty not settled
+rate,80,100,150,estimate,BLS median wage 60.12 per hour (May 2025) times assumed 1.3 to 2.5 loading
+hours_custom,1500,3000,8000,estimate,three power cards gateway firmware test software; no measured record
+hours_adapter,500,1000,2500,estimate,three supervisor cards no power stage or motor firmware
+hours_basic,100,250,600,estimate,integrating bought drives and a simple sensor node
+hours_smart,150,350,900,estimate,integrating actuators with mixed protocols
+spins_custom,2,3,5,estimate,prototype rounds
+spins_adapter,1,2,3,estimate,
+equip_custom,5000,12000,30000,estimate,load stand fixtures instruments
+equip_buy,1000,4000,10000,estimate,
+emc_custom,5000,12000,25000,estimate,Tektronix cost table 5-10k CE plus FCC unintentional; retest added
+emc_adapter,2000,6000,15000,estimate,
+sustain_frac,0.10,0.15,0.30,estimate,yearly upkeep as a share of build hours; two years counted

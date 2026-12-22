@@ -1,0 +1,4 @@
+# A free robot on a level floor. The program is not told where the body is: today's interface has no balance sensor.
+schema = 1
+floor = true
+free = true

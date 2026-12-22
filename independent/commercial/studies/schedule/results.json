@@ -1,0 +1,2010 @@
+{
+ "label": "estimate",
+ "trials": 4000,
+ "percentiles": "10, 50, 90",
+ "hours_week": 15.0,
+ "routes": {
+  "actuators": {
+   "name": "Bought closed actuators and our stop boards",
+   "months_to_first_joint": [
+    1.8,
+    2.6,
+    3.6
+   ],
+   "months_to_tested_arm": [
+    19.5,
+    27.5,
+    44.5
+   ],
+   "months_to_24": [
+    27.4,
+    36.6,
+    54.2
+   ],
+   "cash_before_first_learning": [
+    442.0,
+    490.0,
+    541.0
+   ],
+   "hours_before_first_learning": [
+    66.9,
+    110.4,
+    172.4
+   ],
+   "months_before_first_learning": [
+    1.8,
+    2.6,
+    3.6
+   ],
+   "cash_and_time_at_45_before_first_learning": [
+    3505.0,
+    5469.0,
+    8255.0
+   ],
+   "cash_to_tested_arm": [
+    5290.0,
+    7898.0,
+    14407.0
+   ],
+   "hours_to_tested_arm": [
+    1186.0,
+    1646.0,
+    2606.0
+   ],
+   "months_only_waiting_before_arm": [
+    0.6,
+    1.5,
+    6.2
+   ],
+   "cash_to_24": [
+    24001.0,
+    27775.0,
+    34246.0
+   ],
+   "hours_to_24": [
+    1579.0,
+    2110.0,
+    3101.0
+   ],
+   "chance_any_respin": 0.8,
+   "chance_motor_board_respin": 0.0,
+   "chance_stop_fails_its_bench_test": 0.0,
+   "chance_no_working_stop_without_custom": 0.0,
+   "mean_respins": 2.6
+  },
+  "moteus": {
+   "name": "Bought moteus, our firmware and stop boards",
+   "months_to_first_joint": [
+    2.2,
+    3.0,
+    4.1
+   ],
+   "months_to_tested_arm": [
+    23.8,
+    32.8,
+    53.1
+   ],
+   "months_to_24": [
+    33.1,
+    42.8,
+    63.6
+   ],
+   "cash_before_first_learning": [
+    393.0,
+    433.0,
+    477.0
+   ],
+   "hours_before_first_learning": [
+    59.0,
+    101.2,
+    161.9
+   ],
+   "months_before_first_learning": [
+    1.5,
+    2.2,
+    3.1
+   ],
+   "cash_and_time_at_45_before_first_learning": [
+    3084.0,
+    4987.0,
+    7705.0
+   ],
+   "cash_to_tested_arm": [
+    6119.0,
+    8732.0,
+    15176.0
+   ],
+   "hours_to_tested_arm": [
+    1436.0,
+    1949.0,
+    2910.0
+   ],
+   "months_only_waiting_before_arm": [
+    0.9,
+    2.0,
+    7.3
+   ],
+   "cash_to_24": [
+    27128.0,
+    31332.0,
+    37957.0
+   ],
+   "hours_to_24": [
+    1910.0,
+    2495.0,
+    3499.0
+   ],
+   "chance_any_respin": 0.8,
+   "chance_motor_board_respin": 0.0,
+   "chance_stop_fails_its_bench_test": 0.16,
+   "chance_no_working_stop_without_custom": 0.03,
+   "mean_respins": 2.6
+  },
+  "fork": {
+   "name": "Changed copy of open moteus",
+   "months_to_first_joint": [
+    7.1,
+    9.9,
+    14.2
+   ],
+   "months_to_tested_arm": [
+    34.4,
+    46.0,
+    64.0
+   ],
+   "months_to_24": [
+    54.0,
+    68.3,
+    89.4
+   ],
+   "cash_before_first_learning": [
+    2236.0,
+    2746.0,
+    3420.0
+   ],
+   "hours_before_first_learning": [
+    394.0,
+    542.0,
+    726.0
+   ],
+   "months_before_first_learning": [
+    7.0,
+    9.3,
+    12.1
+   ],
+   "cash_and_time_at_45_before_first_learning": [
+    20510.0,
+    27172.0,
+    35453.0
+   ],
+   "cash_to_tested_arm": [
+    8267.0,
+    12067.0,
+    19834.0
+   ],
+   "hours_to_tested_arm": [
+    2119.0,
+    2813.0,
+    3894.0
+   ],
+   "months_only_waiting_before_arm": [
+    0.7,
+    2.0,
+    6.5
+   ],
+   "cash_to_24": [
+    35851.0,
+    41425.0,
+    49709.0
+   ],
+   "hours_to_24": [
+    3131.0,
+    4022.0,
+    5288.0
+   ],
+   "chance_any_respin": 0.92,
+   "chance_motor_board_respin": 0.57,
+   "chance_stop_fails_its_bench_test": 0.0,
+   "chance_no_working_stop_without_custom": 0.0,
+   "mean_respins": 3.7
+  },
+  "custom": {
+   "name": "Revision E, all custom",
+   "months_to_first_joint": [
+    12.9,
+    18.4,
+    25.6
+   ],
+   "months_to_tested_arm": [
+    51.7,
+    70.3,
+    94.7
+   ],
+   "months_to_24": [
+    76.9,
+    99.3,
+    128.8
+   ],
+   "cash_before_first_learning": [
+    2489.0,
+    3205.0,
+    4199.0
+   ],
+   "hours_before_first_learning": [
+    731.0,
+    1044.0,
+    1462.0
+   ],
+   "months_before_first_learning": [
+    12.3,
+    17.1,
+    23.5
+   ],
+   "cash_and_time_at_45_before_first_learning": [
+    36177.0,
+    50333.0,
+    69142.0
+   ],
+   "cash_to_tested_arm": [
+    9311.0,
+    15129.0,
+    27825.0
+   ],
+   "hours_to_tested_arm": [
+    3216.0,
+    4376.0,
+    5893.0
+   ],
+   "months_only_waiting_before_arm": [
+    0.7,
+    2.2,
+    6.9
+   ],
+   "cash_to_24": [
+    40445.0,
+    48250.0,
+    61247.0
+   ],
+   "hours_to_24": [
+    4586.0,
+    6019.0,
+    7890.0
+   ],
+   "chance_any_respin": 0.96,
+   "chance_motor_board_respin": 0.78,
+   "chance_stop_fails_its_bench_test": 0.0,
+   "chance_no_working_stop_without_custom": 0.0,
+   "mean_respins": 5.0
+  },
+  "hybrid": {
+   "name": "moteus first, custom only if tests demand it",
+   "months_to_first_joint": [
+    2.2,
+    3.0,
+    4.1
+   ],
+   "months_to_tested_arm": [
+    23.8,
+    32.8,
+    52.6
+   ],
+   "months_to_24": [
+    35.1,
+    49.0,
+    112.1
+   ],
+   "cash_before_first_learning": [
+    393.0,
+    433.0,
+    477.0
+   ],
+   "hours_before_first_learning": [
+    59.0,
+    101.2,
+    161.9
+   ],
+   "months_before_first_learning": [
+    1.5,
+    2.2,
+    3.1
+   ],
+   "cash_and_time_at_45_before_first_learning": [
+    3084.0,
+    4987.0,
+    7705.0
+   ],
+   "cash_to_tested_arm": [
+    6128.0,
+    8837.0,
+    15807.0
+   ],
+   "hours_to_tested_arm": [
+    1439.0,
+    1963.0,
+    3060.0
+   ],
+   "months_only_waiting_before_arm": [
+    0.9,
+    2.0,
+    6.5
+   ],
+   "cash_to_24": [
+    27777.0,
+    33351.0,
+    52184.0
+   ],
+   "hours_to_24": [
+    2027.0,
+    2842.0,
+    6528.0
+   ],
+   "chance_any_respin": 0.84,
+   "chance_motor_board_respin": 0.2,
+   "chance_stop_fails_its_bench_test": 0.16,
+   "chance_no_working_stop_without_custom": 0.03,
+   "mean_respins": 3.2
+  },
+  "certified": {
+   "name": "Certified torque-off drives and our stop boards",
+   "months_to_first_joint": [
+    2.2,
+    3.0,
+    4.1
+   ],
+   "months_to_tested_arm": [
+    18.9,
+    25.9,
+    39.6
+   ],
+   "months_to_24": null,
+   "cash_before_first_learning": [
+    393.0,
+    433.0,
+    477.0
+   ],
+   "hours_before_first_learning": [
+    59.0,
+    101.2,
+    161.9
+   ],
+   "months_before_first_learning": [
+    1.5,
+    2.2,
+    3.1
+   ],
+   "cash_and_time_at_45_before_first_learning": [
+    3084.0,
+    4987.0,
+    7705.0
+   ],
+   "cash_to_tested_arm": [
+    7218.0,
+    9876.0,
+    16351.0
+   ],
+   "hours_to_tested_arm": [
+    1131.0,
+    1532.0,
+    2246.0
+   ],
+   "months_only_waiting_before_arm": [
+    0.9,
+    1.8,
+    6.3
+   ],
+   "cash_to_24": null,
+   "hours_to_24": null,
+   "chance_any_respin": 0.8,
+   "chance_motor_board_respin": 0.0,
+   "chance_stop_fails_its_bench_test": 0.0,
+   "chance_no_working_stop_without_custom": 0.0,
+   "mean_respins": 2.6
+  }
+ },
+ "comparison": {
+  "share_of_trials_custom_still_needed": 0.25,
+  "months_saved_if_not_needed": [
+   37.5,
+   55.0,
+   78.5
+  ],
+  "months_lost_if_needed": [
+   -0.4,
+   6.3,
+   15.3
+  ],
+  "chance_of_need_where_starting_custom_now_is_as_quick": 0.9,
+  "same_from_means": 0.89,
+  "moteus_arm_before_custom_arm": 0.97,
+  "hybrid_arm_before_custom_arm": 0.986,
+  "actuator_arm_before_custom_arm": 1.0,
+  "moteus_arm_before_fork_arm": 0.945,
+  "months_custom_arm_minus_moteus_arm": [
+   19.8,
+   35.0,
+   54.6
+  ],
+  "note": "Custom is assumed to work in the end. moteus counts as losing where its stop and the smaller fix both fail"
+ },
+ "by_weekly_hours": {
+  "8": {
+   "months": {
+    "actuators": {
+     "first": [
+      2.8,
+      4.1,
+      5.9
+     ],
+     "arm": [
+      35.2,
+      49.3,
+      78.8
+     ],
+     "all24": [
+      48.5,
+      64.6,
+      94.8
+     ]
+    },
+    "moteus": {
+     "first": [
+      3.3,
+      4.6,
+      6.4
+     ],
+     "arm": [
+      42.9,
+      58.9,
+      93.4
+     ],
+     "all24": [
+      58.6,
+      76.5,
+      112.7
+     ]
+    },
+    "fork": {
+     "first": [
+      12.2,
+      17.2,
+      24.5
+     ],
+     "arm": [
+      62.4,
+      83.2,
+      115.3
+     ],
+     "all24": [
+      95.6,
+      121.7,
+      160.0
+     ]
+    },
+    "custom": {
+     "first": [
+      23.0,
+      33.0,
+      46.0
+     ],
+     "arm": [
+      94.5,
+      128.5,
+      173.6
+     ],
+     "all24": [
+      138.0,
+      179.8,
+      234.0
+     ]
+    },
+    "hybrid": {
+     "first": [
+      3.3,
+      4.6,
+      6.4
+     ],
+     "arm": [
+      42.9,
+      58.9,
+      92.7
+     ],
+     "all24": [
+      62.3,
+      87.0,
+      199.5
+     ]
+    },
+    "certified": {
+     "first": [
+      3.3,
+      4.6,
+      6.4
+     ],
+     "arm": [
+      34.3,
+      46.5,
+      69.4
+     ],
+     "all24": null
+    }
+   },
+   "share_first": {
+    "first": {
+     "actuators": 0.807,
+     "moteus": 0.096,
+     "fork": 0.0,
+     "custom": 0.0,
+     "certified": 0.096
+    },
+    "arm": {
+     "actuators": 0.302,
+     "moteus": 0.0,
+     "fork": 0.0,
+     "custom": 0.0,
+     "certified": 0.698
+    },
+    "arm, open boards only": {
+     "moteus": 0.945,
+     "fork": 0.055,
+     "custom": 0.0
+    },
+    "all24": {
+     "actuators": 1.0,
+     "moteus": 0.0,
+     "fork": 0.001,
+     "custom": 0.0
+    },
+    "all24, open boards only": {
+     "moteus": 0.968,
+     "fork": 0.032,
+     "custom": 0.0
+    }
+   },
+   "moteus_before_custom": {
+    "first": 1.0,
+    "arm": 0.97,
+    "all24": 0.97
+   }
+  },
+  "15": {
+   "months": {
+    "actuators": {
+     "first": [
+      1.8,
+      2.6,
+      3.6
+     ],
+     "arm": [
+      19.5,
+      27.5,
+      44.5
+     ],
+     "all24": [
+      27.4,
+      36.6,
+      54.2
+     ]
+    },
+    "moteus": {
+     "first": [
+      2.2,
+      3.0,
+      4.1
+     ],
+     "arm": [
+      23.8,
+      32.8,
+      53.1
+     ],
+     "all24": [
+      33.1,
+      42.8,
+      63.6
+     ]
+    },
+    "fork": {
+     "first": [
+      7.1,
+      9.9,
+      14.2
+     ],
+     "arm": [
+      34.4,
+      46.0,
+      64.0
+     ],
+     "all24": [
+      54.0,
+      68.3,
+      89.4
+     ]
+    },
+    "custom": {
+     "first": [
+      12.9,
+      18.4,
+      25.6
+     ],
+     "arm": [
+      51.7,
+      70.3,
+      94.7
+     ],
+     "all24": [
+      76.9,
+      99.3,
+      128.8
+     ]
+    },
+    "hybrid": {
+     "first": [
+      2.2,
+      3.0,
+      4.1
+     ],
+     "arm": [
+      23.8,
+      32.8,
+      52.6
+     ],
+     "all24": [
+      35.1,
+      49.0,
+      112.1
+     ]
+    },
+    "certified": {
+     "first": [
+      2.2,
+      3.0,
+      4.1
+     ],
+     "arm": [
+      18.9,
+      25.9,
+      39.6
+     ],
+     "all24": null
+    }
+   },
+   "share_first": {
+    "first": {
+     "actuators": 0.778,
+     "moteus": 0.111,
+     "fork": 0.0,
+     "custom": 0.0,
+     "certified": 0.111
+    },
+    "arm": {
+     "actuators": 0.291,
+     "moteus": 0.0,
+     "fork": 0.0,
+     "custom": 0.0,
+     "certified": 0.709
+    },
+    "arm, open boards only": {
+     "moteus": 0.945,
+     "fork": 0.055,
+     "custom": 0.0
+    },
+    "all24": {
+     "actuators": 1.0,
+     "moteus": 0.0,
+     "fork": 0.0,
+     "custom": 0.0
+    },
+    "all24, open boards only": {
+     "moteus": 0.968,
+     "fork": 0.032,
+     "custom": 0.0
+    }
+   },
+   "moteus_before_custom": {
+    "first": 1.0,
+    "arm": 0.97,
+    "all24": 0.97
+   }
+  },
+  "30": {
+   "months": {
+    "actuators": {
+     "first": [
+      1.2,
+      1.8,
+      2.4
+     ],
+     "arm": [
+      10.6,
+      15.5,
+      26.4
+     ],
+     "all24": [
+      15.5,
+      20.9,
+      31.9
+     ]
+    },
+    "moteus": {
+     "first": [
+      1.5,
+      2.1,
+      2.8
+     ],
+     "arm": [
+      12.9,
+      18.2,
+      30.9
+     ],
+     "all24": [
+      18.4,
+      24.2,
+      37.2
+     ]
+    },
+    "fork": {
+     "first": [
+      4.2,
+      5.7,
+      8.3
+     ],
+     "arm": [
+      18.5,
+      25.0,
+      35.6
+     ],
+     "all24": [
+      30.2,
+      38.2,
+      50.1
+     ]
+    },
+    "custom": {
+     "first": [
+      7.2,
+      10.1,
+      14.0
+     ],
+     "arm": [
+      27.5,
+      37.4,
+      51.2
+     ],
+     "all24": [
+      42.0,
+      53.8,
+      69.8
+     ]
+    },
+    "hybrid": {
+     "first": [
+      1.5,
+      2.1,
+      2.8
+     ],
+     "arm": [
+      12.9,
+      18.2,
+      30.5
+     ],
+     "all24": [
+      19.7,
+      28.0,
+      63.0
+     ]
+    },
+    "certified": {
+     "first": [
+      1.5,
+      2.1,
+      2.8
+     ],
+     "arm": [
+      10.3,
+      14.5,
+      23.7
+     ],
+     "all24": null
+    }
+   },
+   "share_first": {
+    "first": {
+     "actuators": 0.751,
+     "moteus": 0.125,
+     "fork": 0.0,
+     "custom": 0.0,
+     "certified": 0.125
+    },
+    "arm": {
+     "actuators": 0.246,
+     "moteus": 0.0,
+     "fork": 0.0,
+     "custom": 0.0,
+     "certified": 0.754
+    },
+    "arm, open boards only": {
+     "moteus": 0.94,
+     "fork": 0.06,
+     "custom": 0.0
+    },
+    "all24": {
+     "actuators": 0.999,
+     "moteus": 0.001,
+     "fork": 0.0,
+     "custom": 0.0
+    },
+    "all24, open boards only": {
+     "moteus": 0.969,
+     "fork": 0.031,
+     "custom": 0.0
+    }
+   },
+   "moteus_before_custom": {
+    "first": 1.0,
+    "arm": 0.97,
+    "all24": 0.97
+   }
+  }
+ },
+ "what_each_correction_does_months_first_arm_24_hours_to_arm": {
+  "as first published": {
+   "moteus": [
+    1.6,
+    18.7,
+    28.9,
+    1042
+   ],
+   "custom": [
+    17.0,
+    53.4,
+    83.0,
+    3303
+   ],
+   "moteus_arm_first": 0.954
+  },
+  "both stop boards, counted alike": {
+   "moteus": [
+    1.6,
+    28.2,
+    38.5,
+    1656
+   ],
+   "custom": [
+    17.0,
+    68.9,
+    97.7,
+    4281
+   ],
+   "moteus_arm_first": 0.97
+  },
+  "and our firmware": {
+   "moteus": [
+    1.6,
+    31.2,
+    41.4,
+    1853
+   ],
+   "custom": [
+    17.0,
+    68.9,
+    97.7,
+    4281
+   ],
+   "moteus_arm_first": 0.97
+  },
+  "and practice first (now)": {
+   "moteus": [
+    3.0,
+    32.8,
+    42.8,
+    1949
+   ],
+   "custom": [
+    18.4,
+    70.3,
+    99.3,
+    4376
+   ],
+   "moteus_arm_first": 0.97
+  },
+  "the reviewer's sum: both boards at this study's older hours, firmware, no practice": {
+   "moteus": [
+    1.6,
+    31.3,
+    41.6,
+    1883
+   ],
+   "custom": [
+    17.0,
+    71.6,
+    100.9,
+    4476
+   ],
+   "moteus_arm_first": 0.97
+  }
+ },
+ "replaced_2026_12_22": {
+  "routes": {
+   "actuators": {
+    "name": "Bought closed actuators and our stop boards",
+    "months_to_first_joint": [
+     0.8,
+     1.2,
+     1.8
+    ],
+    "months_to_tested_arm": [
+     11.3,
+     16.8,
+     31.0
+    ],
+    "months_to_24": [
+     18.8,
+     25.8,
+     40.3
+    ],
+    "cash_before_first_learning": [
+     442.0,
+     490.0,
+     541.0
+    ],
+    "hours_before_first_learning": [
+     13.1,
+     20.4,
+     31.0
+    ],
+    "months_before_first_learning": [
+     0.8,
+     1.2,
+     1.8
+    ],
+    "cash_and_time_at_45_before_first_learning": [
+     1083.0,
+     1407.0,
+     1881.0
+    ],
+    "cash_to_tested_arm": [
+     3856.0,
+     5339.0,
+     10488.0
+    ],
+    "hours_to_tested_arm": [
+     649.0,
+     948.0,
+     1616.0
+    ],
+    "months_only_waiting_before_arm": [
+     0.8,
+     2.2,
+     6.5
+    ],
+    "cash_to_24": [
+     22289.0,
+     25390.0,
+     30578.0
+    ],
+    "hours_to_24": [
+     1024.0,
+     1411.0,
+     2111.0
+    ],
+    "chance_any_respin": 0.57,
+    "chance_motor_board_respin": 0.0,
+    "chance_stop_fails_its_bench_test": 0.0,
+    "chance_no_working_stop_without_custom": 0.0,
+    "mean_respins": 1.3
+   },
+   "moteus": {
+    "name": "Bought moteus, our firmware and stop boards",
+    "months_to_first_joint": [
+     1.2,
+     1.6,
+     2.2
+    ],
+    "months_to_tested_arm": [
+     12.9,
+     18.7,
+     34.8
+    ],
+    "months_to_24": [
+     21.7,
+     28.9,
+     45.7
+    ],
+    "cash_before_first_learning": [
+     393.0,
+     433.0,
+     477.0
+    ],
+    "hours_before_first_learning": [
+     12.0,
+     12.0,
+     12.0
+    ],
+    "months_before_first_learning": [
+     0.6,
+     0.8,
+     1.1
+    ],
+    "cash_and_time_at_45_before_first_learning": [
+     933.0,
+     973.0,
+     1017.0
+    ],
+    "cash_to_tested_arm": [
+     4036.0,
+     5047.0,
+     8333.0
+    ],
+    "hours_to_tested_arm": [
+     747.0,
+     1042.0,
+     1665.0
+    ],
+    "months_only_waiting_before_arm": [
+     1.0,
+     2.5,
+     7.2
+    ],
+    "cash_to_24": [
+     24515.0,
+     27598.0,
+     31936.0
+    ],
+    "hours_to_24": [
+     1200.0,
+     1594.0,
+     2262.0
+    ],
+    "chance_any_respin": 0.54,
+    "chance_motor_board_respin": 0.0,
+    "chance_stop_fails_its_bench_test": 0.16,
+    "chance_no_working_stop_without_custom": 0.03,
+    "mean_respins": 1.2
+   },
+   "fork": {
+    "name": "Changed copy of open moteus",
+    "months_to_first_joint": [
+     5.8,
+     8.4,
+     12.7
+    ],
+    "months_to_tested_arm": [
+     26.8,
+     37.3,
+     57.8
+    ],
+    "months_to_24": [
+     46.0,
+     59.6,
+     83.8
+    ],
+    "cash_before_first_learning": [
+     2236.0,
+     2746.0,
+     3420.0
+    ],
+    "hours_before_first_learning": [
+     309.0,
+     446.0,
+     623.0
+    ],
+    "months_before_first_learning": [
+     5.7,
+     7.9,
+     10.6
+    ],
+    "cash_and_time_at_45_before_first_learning": [
+     16731.0,
+     22866.0,
+     30689.0
+    ],
+    "cash_to_tested_arm": [
+     5837.0,
+     8192.0,
+     13933.0
+    ],
+    "hours_to_tested_arm": [
+     1627.0,
+     2235.0,
+     3230.0
+    ],
+    "months_only_waiting_before_arm": [
+     0.7,
+     2.1,
+     6.9
+    ],
+    "cash_to_24": [
+     33240.0,
+     37548.0,
+     44156.0
+    ],
+    "hours_to_24": [
+     2621.0,
+     3438.0,
+     4705.0
+    ],
+    "chance_any_respin": 0.8,
+    "chance_motor_board_respin": 0.57,
+    "chance_stop_fails_its_bench_test": 0.16,
+    "chance_no_working_stop_without_custom": 0.03,
+    "mean_respins": 2.3
+   },
+   "custom": {
+    "name": "Revision E, all custom",
+    "months_to_first_joint": [
+     11.5,
+     17.0,
+     24.0
+    ],
+    "months_to_tested_arm": [
+     38.4,
+     53.4,
+     77.2
+    ],
+    "months_to_24": [
+     63.3,
+     83.0,
+     110.5
+    ],
+    "cash_before_first_learning": [
+     2489.0,
+     3205.0,
+     4199.0
+    ],
+    "hours_before_first_learning": [
+     643.0,
+     950.0,
+     1361.0
+    ],
+    "months_before_first_learning": [
+     10.8,
+     15.6,
+     21.9
+    ],
+    "cash_and_time_at_45_before_first_learning": [
+     32239.0,
+     46093.0,
+     64560.0
+    ],
+    "cash_to_tested_arm": [
+     5084.0,
+     8660.0,
+     19900.0
+    ],
+    "hours_to_tested_arm": [
+     2392.0,
+     3303.0,
+     4576.0
+    ],
+    "months_only_waiting_before_arm": [
+     0.7,
+     2.3,
+     8.6
+    ],
+    "cash_to_24": [
+     35717.0,
+     41942.0,
+     53477.0
+    ],
+    "hours_to_24": [
+     3752.0,
+     4963.0,
+     6555.0
+    ],
+    "chance_any_respin": 0.78,
+    "chance_motor_board_respin": 0.78,
+    "chance_stop_fails_its_bench_test": 0.0,
+    "chance_no_working_stop_without_custom": 0.0,
+    "mean_respins": 2.4
+   },
+   "hybrid": {
+    "name": "moteus first, custom only if tests demand it",
+    "months_to_first_joint": [
+     1.2,
+     1.6,
+     2.2
+    ],
+    "months_to_tested_arm": [
+     12.9,
+     18.7,
+     34.4
+    ],
+    "months_to_24": [
+     23.5,
+     33.8,
+     96.3
+    ],
+    "cash_before_first_learning": [
+     393.0,
+     433.0,
+     477.0
+    ],
+    "hours_before_first_learning": [
+     12.0,
+     12.0,
+     12.0
+    ],
+    "months_before_first_learning": [
+     0.6,
+     0.8,
+     1.1
+    ],
+    "cash_and_time_at_45_before_first_learning": [
+     933.0,
+     973.0,
+     1017.0
+    ],
+    "cash_to_tested_arm": [
+     4037.0,
+     5085.0,
+     8754.0
+    ],
+    "hours_to_tested_arm": [
+     748.0,
+     1052.0,
+     1799.0
+    ],
+    "months_only_waiting_before_arm": [
+     1.0,
+     2.5,
+     6.6
+    ],
+    "cash_to_24": [
+     25025.0,
+     29044.0,
+     47380.0
+    ],
+    "hours_to_24": [
+     1290.0,
+     1845.0,
+     5455.0
+    ],
+    "chance_any_respin": 0.63,
+    "chance_motor_board_respin": 0.2,
+    "chance_stop_fails_its_bench_test": 0.16,
+    "chance_no_working_stop_without_custom": 0.03,
+    "mean_respins": 1.8
+   },
+   "certified": {
+    "name": "Certified torque-off drives and our stop boards",
+    "months_to_first_joint": [
+     1.2,
+     1.6,
+     2.2
+    ],
+    "months_to_tested_arm": [
+     13.9,
+     19.1,
+     32.2
+    ],
+    "months_to_24": null,
+    "cash_before_first_learning": [
+     393.0,
+     433.0,
+     477.0
+    ],
+    "hours_before_first_learning": [
+     12.0,
+     12.0,
+     12.0
+    ],
+    "months_before_first_learning": [
+     0.6,
+     0.8,
+     1.1
+    ],
+    "cash_and_time_at_45_before_first_learning": [
+     933.0,
+     973.0,
+     1017.0
+    ],
+    "cash_to_tested_arm": [
+     5379.0,
+     6359.0,
+     9626.0
+    ],
+    "hours_to_tested_arm": [
+     820.0,
+     1123.0,
+     1764.0
+    ],
+    "months_only_waiting_before_arm": [
+     0.8,
+     1.7,
+     5.5
+    ],
+    "cash_to_24": null,
+    "hours_to_24": null,
+    "chance_any_respin": 0.54,
+    "chance_motor_board_respin": 0.0,
+    "chance_stop_fails_its_bench_test": 0.0,
+    "chance_no_working_stop_without_custom": 0.0,
+    "mean_respins": 1.2
+   }
+  },
+  "weekly_hours": {
+   "8": {
+    "moteus": [
+     2.0,
+     32.8,
+     50.4
+    ],
+    "custom": [
+     30.2,
+     97.8,
+     149.6
+    ]
+   },
+   "15": {
+    "moteus": [
+     1.6,
+     18.7,
+     28.9
+    ],
+    "custom": [
+     17.0,
+     53.4,
+     83.0
+    ]
+   },
+   "30": {
+    "moteus": [
+     1.4,
+     10.8,
+     16.9
+    ],
+    "custom": [
+     9.4,
+     28.3,
+     45.2
+    ]
+   },
+   "45": {
+    "moteus": [
+     1.3,
+     8.4,
+     13.0
+    ],
+    "custom": [
+     6.8,
+     20.1,
+     32.6
+    ]
+   }
+  }
+ },
+ "chance_custom_needed_at_likely": 0.204,
+ "chance_each_reason_stands": {
+  "sensing": 0.125,
+  "reaction": 0.51,
+  "stop": 0.16
+ },
+ "sweep_median_months_first_arm_24": {
+  "hours_week": {
+   "8": {
+    "moteus": [
+     4.6,
+     58.9,
+     76.5
+    ],
+    "custom": [
+     33.0,
+     128.5,
+     179.8
+    ],
+    "moteus_arm_first": 0.97
+   },
+   "15": {
+    "moteus": [
+     3.0,
+     32.8,
+     42.8
+    ],
+    "custom": [
+     18.4,
+     70.3,
+     99.3
+    ],
+    "moteus_arm_first": 0.97
+   },
+   "30": {
+    "moteus": [
+     2.1,
+     18.2,
+     24.2
+    ],
+    "custom": [
+     10.1,
+     37.4,
+     53.8
+    ],
+    "moteus_arm_first": 0.97
+   },
+   "45": {
+    "moteus": [
+     1.8,
+     13.6,
+     18.1
+    ],
+    "custom": [
+     7.3,
+     26.6,
+     38.8
+    ],
+    "moteus_arm_first": 0.97
+   }
+  },
+  "learner": {
+   "1": {
+    "moteus": [
+     3.0,
+     27.8,
+     35.6
+    ],
+    "custom": [
+     16.9,
+     57.2,
+     77.9
+    ],
+    "moteus_arm_first": 0.972
+   },
+   "2.5": {
+    "moteus": [
+     3.0,
+     39.9,
+     52.7
+    ],
+    "custom": [
+     20.6,
+     88.3,
+     130.1
+    ],
+    "moteus_arm_first": 0.972
+   }
+  },
+  "paper": {
+   "0.1": {
+    "moteus": [
+     3.0,
+     23.3,
+     33.5
+    ],
+    "custom": [
+     7.8,
+     44.4,
+     73.2
+    ],
+    "moteus_arm_first": 0.972
+   },
+   "0.2": {
+    "moteus": [
+     3.0,
+     24.5,
+     34.6
+    ],
+    "custom": [
+     9.1,
+     47.6,
+     76.3
+    ],
+    "moteus_arm_first": 0.972
+   },
+   "0.4": {
+    "moteus": [
+     3.0,
+     26.8,
+     36.9
+    ],
+    "custom": [
+     11.8,
+     53.6,
+     82.5
+    ],
+    "moteus_arm_first": 0.972
+   },
+   "1.5": {
+    "moteus": [
+     3.0,
+     39.4,
+     49.3
+    ],
+    "custom": [
+     25.7,
+     88.1,
+     117.5
+    ],
+    "moteus_arm_first": 0.972
+   }
+  },
+  "q_custom": {
+   "0.1": {
+    "moteus": [
+     3.0,
+     33.0,
+     42.9
+    ],
+    "custom": [
+     18.5,
+     64.2,
+     94.1
+    ],
+    "moteus_arm_first": 0.972
+   },
+   "0.9": {
+    "moteus": [
+     3.0,
+     33.0,
+     42.9
+    ],
+    "custom": [
+     18.5,
+     81.2,
+     110.4
+    ],
+    "moteus_arm_first": 0.972
+   }
+  },
+  "q_stop": {
+   "0.1": {
+    "moteus": [
+     3.0,
+     29.0,
+     39.3
+    ],
+    "custom": [
+     18.5,
+     68.0,
+     96.7
+    ],
+    "moteus_arm_first": 0.972
+   },
+   "0.8": {
+    "moteus": [
+     3.0,
+     41.5,
+     51.5
+    ],
+    "custom": [
+     18.5,
+     77.3,
+     106.0
+    ],
+    "moteus_arm_first": 0.967
+   }
+  },
+  "w_board": {
+   "3": {
+    "moteus": [
+     3.0,
+     32.0,
+     42.3
+    ],
+    "custom": [
+     17.6,
+     69.2,
+     97.3
+    ],
+    "moteus_arm_first": 0.972
+   },
+   "10": {
+    "moteus": [
+     3.0,
+     34.5,
+     44.9
+    ],
+    "custom": [
+     19.6,
+     73.6,
+     103.6
+    ],
+    "moteus_arm_first": 0.972
+   }
+  },
+  "h_custom": {
+   "150": {
+    "moteus": [
+     3.0,
+     33.0,
+     42.9
+    ],
+    "custom": [
+     13.4,
+     65.7,
+     94.2
+    ],
+    "moteus_arm_first": 0.97
+   },
+   "1000": {
+    "moteus": [
+     3.0,
+     33.0,
+     42.9
+    ],
+    "custom": [
+     25.9,
+     78.0,
+     106.3
+    ],
+    "moteus_arm_first": 0.972
+   }
+  },
+  "h_custom_fw2": {
+   "200": {
+    "moteus": [
+     3.0,
+     33.0,
+     42.9
+    ],
+    "custom": [
+     18.5,
+     62.7,
+     91.7
+    ],
+    "moteus_arm_first": 0.972
+   },
+   "1500": {
+    "moteus": [
+     3.0,
+     33.0,
+     42.9
+    ],
+    "custom": [
+     18.5,
+     81.4,
+     110.5
+    ],
+    "moteus_arm_first": 0.972
+   }
+  },
+  "h_custom_test": {
+   "150": {
+    "moteus": [
+     3.0,
+     33.0,
+     42.9
+    ],
+    "custom": [
+     18.5,
+     61.6,
+     91.3
+    ],
+    "moteus_arm_first": 0.97
+   },
+   "1000": {
+    "moteus": [
+     3.0,
+     33.0,
+     42.9
+    ],
+    "custom": [
+     18.5,
+     83.5,
+     112.3
+    ],
+    "moteus_arm_first": 0.972
+   }
+  },
+  "h_logic": {
+   "115": {
+    "moteus": [
+     3.0,
+     29.9,
+     39.7
+    ],
+    "custom": [
+     18.5,
+     68.7,
+     97.2
+    ],
+    "moteus_arm_first": 0.972
+   },
+   "483": {
+    "moteus": [
+     3.0,
+     37.8,
+     47.7
+    ],
+    "custom": [
+     18.5,
+     74.3,
+     103.4
+    ],
+    "moteus_arm_first": 0.971
+   }
+  },
+  "h_practice": {
+   "0": {
+    "moteus": [
+     1.6,
+     31.5,
+     41.6
+    ],
+    "custom": [
+     17.0,
+     69.4,
+     98.2
+    ],
+    "moteus_arm_first": 0.972
+   },
+   "200": {
+    "moteus": [
+     4.6,
+     34.6,
+     44.7
+    ],
+    "custom": [
+     20.0,
+     72.5,
+     101.3
+    ],
+    "moteus_arm_first": 0.972
+   }
+  },
+  "h_addon": {
+   "60": {
+    "moteus": [
+     3.0,
+     30.6,
+     40.9
+    ],
+    "custom": [
+     18.5,
+     70.8,
+     99.9
+    ],
+    "moteus_arm_first": 0.972
+   },
+   "400": {
+    "moteus": [
+     3.0,
+     35.7,
+     45.9
+    ],
+    "custom": [
+     18.5,
+     70.8,
+     99.9
+    ],
+    "moteus_arm_first": 0.972
+   }
+  },
+  "custom_watch": {
+   "0.3": {
+    "moteus": [
+     3.0,
+     33.0,
+     42.9
+    ],
+    "custom": [
+     18.5,
+     66.1,
+     94.8
+    ],
+    "moteus_arm_first": 0.964
+   },
+   "1": {
+    "moteus": [
+     3.0,
+     33.0,
+     42.9
+    ],
+    "custom": [
+     18.5,
+     75.9,
+     104.8
+    ],
+    "moteus_arm_first": 0.972
+   }
+  }
+ },
+ "certified_without_a_watcher": {
+  "name": "Certified torque-off drives with nothing watching them. Not a tested arm",
+  "months_to_first_joint": [
+   2.2,
+   3.0,
+   4.1
+  ],
+  "months_to_tested_arm": [
+   9.1,
+   11.2,
+   14.0
+  ],
+  "months_to_24": null,
+  "cash_before_first_learning": [
+   393.0,
+   433.0,
+   477.0
+  ],
+  "hours_before_first_learning": [
+   59.0,
+   101.2,
+   161.9
+  ],
+  "months_before_first_learning": [
+   1.5,
+   2.2,
+   3.1
+  ],
+  "cash_and_time_at_45_before_first_learning": [
+   3084.0,
+   4987.0,
+   7705.0
+  ],
+  "cash_to_tested_arm": [
+   4476.0,
+   4817.0,
+   5165.0
+  ],
+  "hours_to_tested_arm": [
+   500.0,
+   638.0,
+   809.0
+  ],
+  "months_only_waiting_before_arm": [
+   0.9,
+   1.4,
+   2.1
+  ],
+  "cash_to_24": null,
+  "hours_to_24": null,
+  "chance_any_respin": 0.0,
+  "chance_motor_board_respin": 0.0,
+  "chance_stop_fails_its_bench_test": 0.0,
+  "chance_no_working_stop_without_custom": 0.0,
+  "mean_respins": 0.0
+ },
+ "if_weekly_hours_drawn_from_8_15_30": {
+  "moteus": {
+   "first": [
+    2.0,
+    2.8,
+    4.1
+   ],
+   "arm": [
+    19.0,
+    30.1,
+    52.7
+   ],
+   "all24": [
+    26.1,
+    39.4,
+    64.8
+   ]
+  },
+  "custom": {
+   "first": [
+    10.4,
+    16.3,
+    25.9
+   ],
+   "arm": [
+    40.5,
+    62.1,
+    97.3
+   ],
+   "all24": [
+    59.9,
+    88.4,
+    134.4
+   ]
+  },
+  "moteus_arm_first": 0.97
+ },
+ "every_input_at_its_likely_value_no_replacements": {
+  "actuators": [
+   1.9,
+   15.0,
+   21.1
+  ],
+  "moteus": [
+   2.3,
+   18.3,
+   25.5
+  ],
+  "fork": [
+   6.8,
+   25.9,
+   42.0
+  ],
+  "custom": [
+   12.6,
+   40.1,
+   59.9
+  ],
+  "hybrid": [
+   2.3,
+   18.3,
+   25.5
+  ],
+  "certified": [
+   2.3,
+   14.6,
+   21.8
+  ]
+ },
+ "own_board_hours": {
+  "custom": {
+   "earlier_estimate": 2500.0,
+   "charged": [
+    2870,
+    4014,
+    5504
+   ],
+   "ratio_at_middle": 1.61
+  },
+  "logic": {
+   "earlier_estimate": 545.0,
+   "charged": [
+    496,
+    793,
+    1677
+   ],
+   "ratio_at_middle": 1.46
+  },
+  "branch": {
+   "earlier_estimate": 202.0,
+   "charged": [
+    185,
+    305,
+    662
+   ],
+   "ratio_at_middle": 1.51
+  }
+ },
+ "moteus_arm_without_own_stop_boards": {
+  "months": [
+   10.0,
+   12.6,
+   16.1
+  ],
+  "share_of_months_removed": 0.62
+ },
+ "custom_at_its_best": {
+  "what": "every custom hour at its lowest, 30% respins, bought route unchanged",
+  "custom_arm": [
+   27.0,
+   35.3,
+   49.5
+  ],
+  "moteus_arm": [
+   24.0,
+   32.4,
+   53.1
+  ],
+  "moteus_first": 0.725
+ },
+ "gates": [
+  {
+   "gate": "G1",
+   "cash": {
+    "low": 288,
+    "likely": 378,
+    "high": 635
+   },
+   "hours": 12.0
+  },
+  {
+   "gate": "G2",
+   "cash": {
+    "low": 703,
+    "likely": 1168,
+    "high": 2125
+   },
+   "hours": 68.5
+  },
+  {
+   "gate": "G3",
+   "added_cash": [
+    1000.0,
+    2200.0,
+    5000.0
+   ],
+   "added_hours": 607.0,
+   "certified_drives": 1595.8,
+   "certified_drives_low": 1290.44
+  }
+ ],
+ "weeks_between_motor_boards": {
+  "practised_40_h_week": 7.5,
+  "beginner_15_h_week": 14.3
+ }
+}

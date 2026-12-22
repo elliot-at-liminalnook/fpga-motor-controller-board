@@ -1,0 +1,230 @@
+{
+ "label": "our simulation",
+ "command": "bin/light python3 -B -m studies.firstjoint.expect",
+ "boards": {
+  "QUIETFW low": {
+   "fast_ma": 14,
+   "equal_ma": [
+    1.4827556339444337,
+    2.8648826561291
+   ],
+   "here": {
+    "grip": "FINE AS IS",
+    "mix": "FINE AS IS",
+    "gram": "UNCLEAR"
+   },
+   "measure_test_4": "not clearly over",
+   "measure_target_ma": 1.0,
+   "measure_band_ma": 0.8987976904194332
+  },
+  "QUIETFW middle": {
+   "fast_ma": 26,
+   "equal_ma": [
+    2.7098960446993643,
+    5.239944968485514
+   ],
+   "here": {
+    "grip": "FINE AS IS",
+    "mix": "FINE AS IS",
+    "gram": "UNCLEAR"
+   },
+   "measure_test_4": "over",
+   "measure_target_ma": 1.0,
+   "measure_band_ma": 1.6413514692800306
+  },
+  "QUIETFW high": {
+   "fast_ma": 48,
+   "equal_ma": [
+    4.9795598984307725,
+    9.629535419793445
+   ],
+   "here": {
+    "grip": "UNCLEAR",
+    "mix": "UNCLEAR",
+    "gram": "UNCLEAR"
+   },
+   "measure_test_4": "over",
+   "measure_target_ma": 1.0,
+   "measure_band_ma": 3.014256854095765
+  },
+  "just past the change limit": {
+   "fast_ma": 85,
+   "equal_ma": [
+    8.814355445990376,
+    17.035543986988323
+   ],
+   "here": {
+    "grip": "UNCLEAR",
+    "mix": "CHANGE RESISTORS",
+    "gram": "CHANGE RESISTORS"
+   },
+   "measure_test_4": "over",
+   "measure_target_ma": 1.0,
+   "measure_band_ma": 5.335541308382425
+  }
+ },
+ "tone_137_hz": {
+  "first_version": "UNCLEAR",
+  "now": "UNCLEAR"
+ },
+ "only_fast_noise": {
+  "fine_below_ma": 26.751645029245957,
+  "change_above_ma": 77.84728703510574
+ },
+ "with_slow_noise": {
+  "command": "bin/light python3 -B -m studies.firstjoint.expect slow",
+  "note": "five runs of 10 s at gain 40, three made-up boards each",
+  "fine_if_slow_below_ma": {
+   "14": 5.071023847246808,
+   "20": 3.931067363583525,
+   "26": 1.2527644470461208,
+   "27": 0.0
+  },
+  "boards": {
+   "14 fast, 0 slow": {
+    "said": [
+     "FINE AS IS",
+     "FINE AS IS",
+     "FINE AS IS"
+    ],
+    "equal_high_ma": [
+     2.8712283489950177,
+     2.8709636270884253,
+     2.8727700254160844
+    ]
+   },
+   "14 fast, 1 slow": {
+    "said": [
+     "FINE AS IS",
+     "FINE AS IS",
+     "FINE AS IS"
+    ],
+    "equal_high_ma": [
+     3.0130315557026877,
+     3.0076187648292,
+     3.0132083978820816
+    ]
+   },
+   "14 fast, 2 slow": {
+    "said": [
+     "FINE AS IS",
+     "FINE AS IS",
+     "FINE AS IS"
+    ],
+    "equal_high_ma": [
+     3.3922812960856343,
+     3.387092260647821,
+     3.3874684951368157
+    ]
+   },
+   "14 fast, 3 slow": {
+    "said": [
+     "FINE AS IS",
+     "FINE AS IS",
+     "FINE AS IS"
+    ],
+    "equal_high_ma": [
+     3.9383319397823557,
+     3.9418700108847684,
+     3.9375779659661188
+    ]
+   },
+   "14 fast, 4 slow": {
+    "said": [
+     "FINE AS IS",
+     "FINE AS IS",
+     "FINE AS IS"
+    ],
+    "equal_high_ma": [
+     4.593718611477677,
+     4.605288918306886,
+     4.591302139671249
+    ]
+   },
+   "14 fast, 6 slow": {
+    "said": [
+     "UNCLEAR",
+     "UNCLEAR",
+     "UNCLEAR"
+    ],
+    "equal_high_ma": [
+     6.111632373692364,
+     6.121429831326926,
+     6.093695049243661
+    ]
+   },
+   "26 fast, 0 slow": {
+    "said": [
+     "FINE AS IS",
+     "FINE AS IS",
+     "FINE AS IS"
+    ],
+    "equal_high_ma": [
+     5.254323543791818,
+     5.258743483649106,
+     5.2558197056521765
+    ]
+   },
+   "26 fast, 1 slow": {
+    "said": [
+     "UNCLEAR",
+     "FINE AS IS",
+     "UNCLEAR"
+    ],
+    "equal_high_ma": [
+     5.331334045278209,
+     5.323391483605311,
+     5.330717526452186
+    ]
+   },
+   "26 fast, 2 slow": {
+    "said": [
+     "UNCLEAR",
+     "UNCLEAR",
+     "UNCLEAR"
+    ],
+    "equal_high_ma": [
+     5.551779579413246,
+     5.551177940842636,
+     5.5523443080255355
+    ]
+   },
+   "26 fast, 3 slow": {
+    "said": [
+     "UNCLEAR",
+     "UNCLEAR",
+     "UNCLEAR"
+    ],
+    "equal_high_ma": [
+     5.902115201481533,
+     5.912059469558735,
+     5.901909115989726
+    ]
+   },
+   "26 fast, 4 slow": {
+    "said": [
+     "UNCLEAR",
+     "UNCLEAR",
+     "UNCLEAR"
+    ],
+    "equal_high_ma": [
+     6.364384177237519,
+     6.37154142334419,
+     6.358133769965883
+    ]
+   },
+   "26 fast, 6 slow": {
+    "said": [
+     "UNCLEAR",
+     "UNCLEAR",
+     "UNCLEAR"
+    ],
+    "equal_high_ma": [
+     7.52245945990426,
+     7.538202389298308,
+     7.517176446063356
+    ]
+   }
+  }
+ }
+}

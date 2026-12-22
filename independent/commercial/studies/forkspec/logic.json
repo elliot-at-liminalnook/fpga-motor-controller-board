@@ -1,0 +1,365 @@
+{
+ "label": "our model, all states",
+ "rows": [
+  {
+   "design": "all-off line only",
+   "stuck_on": null,
+   "run_back": false,
+   "driven_states_of_8": {
+    "three_input": 0,
+    "six_input": 2
+   }
+  },
+  {
+   "design": "all-off line only",
+   "stuck_on": null,
+   "run_back": true,
+   "driven_states_of_8": {
+    "three_input": 2,
+    "six_input": 3
+   }
+  },
+  {
+   "design": "all-off line only",
+   "stuck_on": "RUN wire or buffer",
+   "run_back": false,
+   "driven_states_of_8": {
+    "three_input": 2,
+    "six_input": 3
+   }
+  },
+  {
+   "design": "all-off line only",
+   "stuck_on": "RUN wire or buffer",
+   "run_back": true,
+   "driven_states_of_8": {
+    "three_input": 2,
+    "six_input": 3
+   }
+  },
+  {
+   "design": "all-off line only",
+   "stuck_on": "latch",
+   "run_back": false,
+   "driven_states_of_8": {
+    "three_input": 0,
+    "six_input": 2
+   }
+  },
+  {
+   "design": "all-off line only",
+   "stuck_on": "latch",
+   "run_back": true,
+   "driven_states_of_8": {
+    "three_input": 2,
+    "six_input": 3
+   }
+  },
+  {
+   "design": "all-off line only",
+   "stuck_on": "all-off gate",
+   "run_back": false,
+   "driven_states_of_8": {
+    "three_input": 4,
+    "six_input": 4
+   }
+  },
+  {
+   "design": "all-off line only",
+   "stuck_on": "all-off gate",
+   "run_back": true,
+   "driven_states_of_8": {
+    "three_input": 4,
+    "six_input": 4
+   }
+  },
+  {
+   "design": "all-off line only",
+   "stuck_on": "enable gate",
+   "run_back": false,
+   "driven_states_of_8": {
+    "three_input": 0,
+    "six_input": 4
+   }
+  },
+  {
+   "design": "all-off line only",
+   "stuck_on": "enable gate",
+   "run_back": true,
+   "driven_states_of_8": {
+    "three_input": 4,
+    "six_input": 6
+   }
+  },
+  {
+   "design": "enable line only",
+   "stuck_on": null,
+   "run_back": false,
+   "driven_states_of_8": {
+    "three_input": 0,
+    "six_input": 0
+   }
+  },
+  {
+   "design": "enable line only",
+   "stuck_on": null,
+   "run_back": true,
+   "driven_states_of_8": {
+    "three_input": 2,
+    "six_input": 3
+   }
+  },
+  {
+   "design": "enable line only",
+   "stuck_on": "RUN wire or buffer",
+   "run_back": false,
+   "driven_states_of_8": {
+    "three_input": 2,
+    "six_input": 3
+   }
+  },
+  {
+   "design": "enable line only",
+   "stuck_on": "RUN wire or buffer",
+   "run_back": true,
+   "driven_states_of_8": {
+    "three_input": 2,
+    "six_input": 3
+   }
+  },
+  {
+   "design": "enable line only",
+   "stuck_on": "latch",
+   "run_back": false,
+   "driven_states_of_8": {
+    "three_input": 0,
+    "six_input": 0
+   }
+  },
+  {
+   "design": "enable line only",
+   "stuck_on": "latch",
+   "run_back": true,
+   "driven_states_of_8": {
+    "three_input": 2,
+    "six_input": 3
+   }
+  },
+  {
+   "design": "enable line only",
+   "stuck_on": "all-off gate",
+   "run_back": false,
+   "driven_states_of_8": {
+    "three_input": 0,
+    "six_input": 0
+   }
+  },
+  {
+   "design": "enable line only",
+   "stuck_on": "all-off gate",
+   "run_back": true,
+   "driven_states_of_8": {
+    "three_input": 4,
+    "six_input": 4
+   }
+  },
+  {
+   "design": "enable line only",
+   "stuck_on": "enable gate",
+   "run_back": false,
+   "driven_states_of_8": {
+    "three_input": 4,
+    "six_input": 6
+   }
+  },
+  {
+   "design": "enable line only",
+   "stuck_on": "enable gate",
+   "run_back": true,
+   "driven_states_of_8": {
+    "three_input": 4,
+    "six_input": 6
+   }
+  },
+  {
+   "design": "both lines, both from the latch",
+   "stuck_on": null,
+   "run_back": false,
+   "driven_states_of_8": {
+    "three_input": 0,
+    "six_input": 0
+   }
+  },
+  {
+   "design": "both lines, both from the latch",
+   "stuck_on": null,
+   "run_back": true,
+   "driven_states_of_8": {
+    "three_input": 0,
+    "six_input": 0
+   }
+  },
+  {
+   "design": "both lines, both from the latch",
+   "stuck_on": "RUN wire or buffer",
+   "run_back": false,
+   "driven_states_of_8": {
+    "three_input": 2,
+    "six_input": 3
+   }
+  },
+  {
+   "design": "both lines, both from the latch",
+   "stuck_on": "RUN wire or buffer",
+   "run_back": true,
+   "driven_states_of_8": {
+    "three_input": 2,
+    "six_input": 3
+   }
+  },
+  {
+   "design": "both lines, both from the latch",
+   "stuck_on": "latch",
+   "run_back": false,
+   "driven_states_of_8": {
+    "three_input": 2,
+    "six_input": 3
+   }
+  },
+  {
+   "design": "both lines, both from the latch",
+   "stuck_on": "latch",
+   "run_back": true,
+   "driven_states_of_8": {
+    "three_input": 2,
+    "six_input": 3
+   }
+  },
+  {
+   "design": "both lines, both from the latch",
+   "stuck_on": "all-off gate",
+   "run_back": false,
+   "driven_states_of_8": {
+    "three_input": 0,
+    "six_input": 0
+   }
+  },
+  {
+   "design": "both lines, both from the latch",
+   "stuck_on": "all-off gate",
+   "run_back": true,
+   "driven_states_of_8": {
+    "three_input": 0,
+    "six_input": 0
+   }
+  },
+  {
+   "design": "both lines, both from the latch",
+   "stuck_on": "enable gate",
+   "run_back": false,
+   "driven_states_of_8": {
+    "three_input": 0,
+    "six_input": 4
+   }
+  },
+  {
+   "design": "both lines, both from the latch",
+   "stuck_on": "enable gate",
+   "run_back": true,
+   "driven_states_of_8": {
+    "three_input": 0,
+    "six_input": 4
+   }
+  },
+  {
+   "design": "both lines, one from the latch (chosen)",
+   "stuck_on": null,
+   "run_back": false,
+   "driven_states_of_8": {
+    "three_input": 0,
+    "six_input": 0
+   }
+  },
+  {
+   "design": "both lines, one from the latch (chosen)",
+   "stuck_on": null,
+   "run_back": true,
+   "driven_states_of_8": {
+    "three_input": 0,
+    "six_input": 0
+   }
+  },
+  {
+   "design": "both lines, one from the latch (chosen)",
+   "stuck_on": "RUN wire or buffer",
+   "run_back": false,
+   "driven_states_of_8": {
+    "three_input": 2,
+    "six_input": 3
+   }
+  },
+  {
+   "design": "both lines, one from the latch (chosen)",
+   "stuck_on": "RUN wire or buffer",
+   "run_back": true,
+   "driven_states_of_8": {
+    "three_input": 2,
+    "six_input": 3
+   }
+  },
+  {
+   "design": "both lines, one from the latch (chosen)",
+   "stuck_on": "latch",
+   "run_back": false,
+   "driven_states_of_8": {
+    "three_input": 0,
+    "six_input": 2
+   }
+  },
+  {
+   "design": "both lines, one from the latch (chosen)",
+   "stuck_on": "latch",
+   "run_back": true,
+   "driven_states_of_8": {
+    "three_input": 2,
+    "six_input": 3
+   }
+  },
+  {
+   "design": "both lines, one from the latch (chosen)",
+   "stuck_on": "all-off gate",
+   "run_back": false,
+   "driven_states_of_8": {
+    "three_input": 0,
+    "six_input": 0
+   }
+  },
+  {
+   "design": "both lines, one from the latch (chosen)",
+   "stuck_on": "all-off gate",
+   "run_back": true,
+   "driven_states_of_8": {
+    "three_input": 0,
+    "six_input": 0
+   }
+  },
+  {
+   "design": "both lines, one from the latch (chosen)",
+   "stuck_on": "enable gate",
+   "run_back": false,
+   "driven_states_of_8": {
+    "three_input": 0,
+    "six_input": 4
+   }
+  },
+  {
+   "design": "both lines, one from the latch (chosen)",
+   "stuck_on": "enable gate",
+   "run_back": true,
+   "driven_states_of_8": {
+    "three_input": 4,
+    "six_input": 6
+   }
+  }
+ ]
+}

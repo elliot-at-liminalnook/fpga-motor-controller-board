@@ -1,0 +1,186 @@
+{
+"label": "our simulation",
+"command": "independent/commercial/bin/light python3 -B -m independent.commercial.studies.robotpack.runs twist-0",
+"results": {
+"development 0, twist not taken off, crouch 1.0 s": {
+"up": true,
+"cross_heavy": 0.025,
+"cross_arm": 0.0071,
+"softest_knee": 2173
+},
+"development 0, twist not taken off, crouch 0.5 s": {
+"up": true,
+"cross_heavy": 0.0294,
+"cross_arm": 0.0072,
+"softest_knee": 2173
+},
+"development 0, twist not taken off, three lifts of 1 kg": {
+"up": true,
+"cross_heavy": 0.0193,
+"cross_arm": 0.0115,
+"softest_knee": 2173
+},
+"development 0, twist not taken off, push 5 N.s from behind": {
+"up": true,
+"cross_heavy": 0.0189,
+"cross_arm": 0.0066,
+"softest_knee": 2173
+},
+"development 0, twist not taken off, push 8 N.s from the side": {
+"up": true,
+"cross_heavy": 0.0152,
+"cross_arm": 0.01,
+"softest_knee": 2173
+},
+"development 0, twist catalogue, crouch 1.0 s": {
+"up": true,
+"cross_heavy": 0.0103,
+"cross_arm": 0.0063,
+"softest_knee": 2173
+},
+"development 0, twist catalogue, crouch 0.5 s": {
+"up": true,
+"cross_heavy": 0.0165,
+"cross_arm": 0.0064,
+"softest_knee": 2173
+},
+"development 0, twist catalogue, three lifts of 1 kg": {
+"up": true,
+"cross_heavy": 0.0097,
+"cross_arm": 0.0073,
+"softest_knee": 2173
+},
+"development 0, twist catalogue, push 5 N.s from behind": {
+"up": true,
+"cross_heavy": 0.0095,
+"cross_arm": 0.0058,
+"softest_knee": 2173
+},
+"development 0, twist catalogue, push 8 N.s from the side": {
+"up": true,
+"cross_heavy": 0.0107,
+"cross_arm": 0.008,
+"softest_knee": 2173
+},
+"development 0, twist measured, crouch 1.0 s": {
+"up": true,
+"cross_heavy": 0.0085,
+"cross_arm": 0.0055,
+"softest_knee": 2173
+},
+"development 0, twist measured, crouch 0.5 s": {
+"up": true,
+"cross_heavy": 0.0086,
+"cross_arm": 0.0057,
+"softest_knee": 2173
+},
+"development 0, twist measured, three lifts of 1 kg": {
+"up": true,
+"cross_heavy": 0.0068,
+"cross_arm": 0.0053,
+"softest_knee": 2173
+},
+"development 0, twist measured, push 5 N.s from behind": {
+"up": true,
+"cross_heavy": 0.0065,
+"cross_arm": 0.005,
+"softest_knee": 2173
+},
+"development 0, twist measured, push 8 N.s from the side": {
+"up": true,
+"cross_heavy": 0.0092,
+"cross_arm": 0.0061,
+"softest_knee": 2173
+},
+"development 1, twist not taken off, crouch 1.0 s": {
+"up": true,
+"cross_heavy": 0.0264,
+"cross_arm": 0.0055,
+"softest_knee": 1920
+},
+"development 1, twist not taken off, crouch 0.5 s": {
+"up": true,
+"cross_heavy": 0.0321,
+"cross_arm": 0.0055,
+"softest_knee": 1920
+},
+"development 1, twist not taken off, three lifts of 1 kg": {
+"up": true,
+"cross_heavy": 0.0174,
+"cross_arm": 0.0108,
+"softest_knee": 1920
+},
+"development 1, twist not taken off, push 5 N.s from behind": {
+"up": true,
+"cross_heavy": 0.0182,
+"cross_arm": 0.0055,
+"softest_knee": 1920
+},
+"development 1, twist not taken off, push 8 N.s from the side": {
+"up": true,
+"cross_heavy": 0.0121,
+"cross_arm": 0.0065,
+"softest_knee": 1920
+},
+"development 1, twist catalogue, crouch 1.0 s": {
+"up": true,
+"cross_heavy": 0.0111,
+"cross_arm": 0.0047,
+"softest_knee": 1920
+},
+"development 1, twist catalogue, crouch 0.5 s": {
+"up": true,
+"cross_heavy": 0.0166,
+"cross_arm": 0.0047,
+"softest_knee": 1920
+},
+"development 1, twist catalogue, three lifts of 1 kg": {
+"up": true,
+"cross_heavy": 0.0106,
+"cross_arm": 0.0067,
+"softest_knee": 1920
+},
+"development 1, twist catalogue, push 5 N.s from behind": {
+"up": true,
+"cross_heavy": 0.0094,
+"cross_arm": 0.0047,
+"softest_knee": 1920
+},
+"development 1, twist catalogue, push 8 N.s from the side": {
+"up": true,
+"cross_heavy": 0.0074,
+"cross_arm": 0.0056,
+"softest_knee": 1920
+},
+"development 1, twist measured, crouch 1.0 s": {
+"up": true,
+"cross_heavy": 0.0067,
+"cross_arm": 0.0049,
+"softest_knee": 1920
+},
+"development 1, twist measured, crouch 0.5 s": {
+"up": true,
+"cross_heavy": 0.0073,
+"cross_arm": 0.0049,
+"softest_knee": 1920
+},
+"development 1, twist measured, three lifts of 1 kg": {
+"up": true,
+"cross_heavy": 0.0075,
+"cross_arm": 0.0049,
+"softest_knee": 1920
+},
+"development 1, twist measured, push 5 N.s from behind": {
+"up": true,
+"cross_heavy": 0.0069,
+"cross_arm": 0.0049,
+"softest_knee": 1920
+},
+"development 1, twist measured, push 8 N.s from the side": {
+"up": true,
+"cross_heavy": 0.0065,
+"cross_arm": 0.0056,
+"softest_knee": 1920
+}
+}
+}

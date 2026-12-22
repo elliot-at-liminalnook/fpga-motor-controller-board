@@ -1,0 +1,354 @@
+{
+ "schema": 1,
+ "accessed": "2026-12-21",
+ "labels": "see ../../RULES.md",
+ "raw_root": "independent/commercial/data/raw/motors",
+ "datasets": [
+  {
+   "id": "u8lite-dyno",
+   "title": "T-Motor U8Lite KV100 dynamometer recordings",
+   "authors": [
+    "Tsung-Han Hsieh",
+    "Seong Ho Yeon",
+    "Hugh Herr"
+   ],
+   "year": 2023,
+   "doi": "10.3390/act12080318",
+   "url": "https://github.com/thhsieh/U8-Kv100-Dyno-Data",
+   "version": "757b14bf90d9da3189cc753fb969784d284bc4cd",
+   "licence": "No licence file in the data repository. The paper is CC BY 4.0 and calls the data openly available. Analysed locally, raw files not redistributed.",
+   "redistribute_raw": false,
+   "label": "published measurement",
+   "instrument": "Futek TRS705 5 N m torque; Verivolt I-ZF 100 A current and Entube 100 V voltage at 40 kHz; NTC on one stator coil; Novanta EVEREST XCR-C drive, 100 kHz PWM, 50 kHz current loop; RLS RM44 encoder",
+   "conditions": "24 and 36 V supply, 0 to 50 A peak phase, 100 to 1500 rpm analysed, 3.5 s pulses, one motor",
+   "units": "s, A peak phase, V line-to-line, N m, deg C",
+   "files": {
+    "count": 971,
+    "bytes": 795997888,
+    "list": "sources.tsv rows starting u8-dyno/",
+    "sha256_of_list": "f00de158603a9b01301700c210feb78b6125a560ff5265d1cfdc2d8a7a4dd66d"
+   },
+   "analysis": [
+    "u8.py"
+   ],
+   "used_for": [
+    "torque versus current",
+    "commutation angle",
+    "harmonics",
+    "pulse heating"
+   ]
+  },
+  {
+   "id": "kozovsky-dual-three-phase",
+   "title": "Measurement of interturn short-circuits emulation on dual three-phase PMS motor",
+   "authors": [
+    "Matus Kozovsky"
+   ],
+   "year": 2024,
+   "doi": "10.5281/zenodo.13889418",
+   "url": "https://zenodo.org/records/13889418",
+   "licence": "CC BY 4.0",
+   "redistribute_raw": true,
+   "label": "published measurement",
+   "instrument": "Drive controller log at 10 kHz. Phase voltage is the controller REQUEST, not a voltage probe.",
+   "conditions": "Healthy runs only, 0 to 30 N m, analysed at 8 to 30 rad/s electrical; 200 V supply, 6.5 mohm, 10 pole pairs (paper table I)",
+   "units": "s, A, V, rad/s electrical",
+   "files": {
+    "count": 7,
+    "bytes": 162767858,
+    "list": "sources.tsv rows starting dual3ph-13889418/",
+    "sha256_of_list": "a96c43fd68d3fa36ea3aa96cfda6e7dc0f54d56cc8e43b65ce036ed6491b50e8"
+   },
+   "analysis": [
+    "deadtime.py"
+   ],
+   "used_for": [
+    "drive voltage error against current"
+   ]
+  },
+  {
+   "id": "go2-thermal",
+   "title": "Unitree Go2 Motor Thermal Dataset",
+   "authors": [
+    "Raphaël Ségas",
+    "Balázs Opra",
+    "Léo Ghafari",
+    "Thomas Stewart"
+   ],
+   "year": 2026,
+   "doi": "10.5281/zenodo.24274994",
+   "url": "https://zenodo.org/records/24274994",
+   "licence": "CC BY 4.0",
+   "redistribute_raw": true,
+   "label": "published measurement",
+   "instrument": "Robot-reported motor temperature in 1 deg C steps; Sensirion SHT40 ambient. Joint torque is a current-based estimate.",
+   "conditions": "Two robots, 48 h in total; analysed 5 rests of at least 60 min",
+   "units": "s, deg C",
+   "files": {
+    "count": 2,
+    "bytes": 46275367,
+    "list": "sources.tsv rows starting go2-thermal/",
+    "sha256_of_list": "6874db9cd5661e32c507e3e5ce7594aab335333e25295f788de650370f158a6b"
+   },
+   "analysis": [
+    "thermal.py"
+   ],
+   "used_for": [
+    "cooling of installed joint motors"
+   ]
+  },
+  {
+   "id": "paderborn-temperature",
+   "title": "Electric Motor Temperature",
+   "authors": [
+    "Wilhelm Kirchgässner",
+    "Oliver Wallscheid",
+    "Joachim Böcker"
+   ],
+   "year": 2021,
+   "doi": "10.34740/kaggle/dsv/2161054",
+   "url": "https://www.kaggle.com/datasets/wkirgsn/electric-motor-temperature",
+   "licence": "CC BY-SA 4.0",
+   "redistribute_raw": true,
+   "label": "published measurement",
+   "instrument": "Test-bench log at 2 Hz with magnet, winding, tooth, yoke, coolant and ambient temperatures. Voltages are controller values.",
+   "conditions": "185 h, one liquid-cooled industrial prototype motor",
+   "units": "deg C, V, A, rpm, N m",
+   "files": {
+    "count": 1,
+    "bytes": 122212134,
+    "name": "paderborn-temperature/archive.zip",
+    "sha256": "10e49e6220fa3c8a9d22c8bab8280ffe2d5e1e3380a6a18bcfc64ea2e8b56b92"
+   },
+   "analysis": [
+    "thermal.py"
+   ],
+   "used_for": [
+    "magnet strength against temperature",
+    "magnet cooling lag"
+   ]
+  },
+  {
+   "id": "mjbots-ripple",
+   "title": "Measuring torque ripple (two plots)",
+   "authors": [
+    "mjbots Robotic Systems"
+   ],
+   "year": 2020,
+   "doi": null,
+   "url": "https://blog.mjbots.com/2020/08/26/measuring-torque-ripple/",
+   "licence": "CC BY-NC-SA 1.0 (footer link)",
+   "redistribute_raw": false,
+   "label": "published measurement, digitised from a picture by us",
+   "instrument": "mjbots dynamometer, 0.01 Hz position sweep. Torque transducer model not stated in what we read.",
+   "conditions": "One unnamed motor, drive off and at small torque commands",
+   "units": "N m, 65536 counts per turn",
+   "files": {
+    "count": 2,
+    "bytes": 439873,
+    "list": "sources.tsv rows starting mjbots/",
+    "sha256_of_list": "fc781483dc907867b4a7f30ad103d89eef27864f8fb6cea8e9d7beb15904dbc8"
+   },
+   "analysis": [
+    "cogging.py"
+   ],
+   "used_for": [
+    "cogging size and orders",
+    "ripple a controller can add"
+   ]
+  },
+  {
+   "id": "baldor-flux-map",
+   "title": "Baldor 5.6 kW motor flux map at 400 rpm, in motulator",
+   "authors": [
+    "Aalto Electric Drives"
+   ],
+   "year": null,
+   "doi": null,
+   "url": "https://github.com/Aalto-Electric-Drives/motulator",
+   "version": "4d99d30037293eeda4ca332c4cfcefc70c533d05",
+   "licence": "MIT",
+   "redistribute_raw": true,
+   "label": "published measurement",
+   "instrument": "Constant-speed flux identification; instrument list not read",
+   "conditions": "21 by 27 current grid, one industrial synchronous reluctance motor with magnets",
+   "units": "A peak, V s",
+   "files": {
+    "count": 5,
+    "bytes": 57936,
+    "list": "sources.tsv rows starting motulator/",
+    "sha256_of_list": "a2664f3bc7298af1b57df1a98d0b48481600dc767a461013f452c68ecb44fe12"
+   },
+   "analysis": [
+    "saturation.py"
+   ],
+   "used_for": [
+    "inductance against current"
+   ]
+  },
+  {
+   "id": "brock-ripple",
+   "title": "A Practical Approach to Compensation of Torque Ripple in High-Precision Permanent Magnet Motor Drives",
+   "authors": [
+    "Stefan Brock",
+    "Jan Deskur"
+   ],
+   "year": 2005,
+   "doi": "10.6084/m9.figshare.723450",
+   "url": "https://doi.org/10.6084/m9.figshare.723450",
+   "licence": "CC BY 4.0 (DataCite)",
+   "redistribute_raw": true,
+   "label": "published measurement (paper text, no raw data)",
+   "instrument": "Speed-loop output at very low speed",
+   "conditions": "One 12 pole-pair servo motor",
+   "units": "orders per turn",
+   "files": {
+    "count": 1,
+    "bytes": 73227,
+    "name": "papers/brock2005.pdf",
+    "sha256": "d7decf87a780348f472e9d9c8963f631039a658c7ad124187683dd2460037dcb"
+   },
+   "analysis": [],
+   "used_for": [
+    "cogging and ripple orders and typical share of rated torque"
+   ]
+  },
+  {
+   "id": "bacha-mosfet-fault",
+   "title": "Comprehensive Dataset for Fault Detection and Diagnosis in Inverter-Driven PMSM Systems",
+   "authors": [
+    "Abdelkabir Bacha"
+   ],
+   "year": 2024,
+   "doi": "10.5281/zenodo.14482932",
+   "url": "https://zenodo.org/records/14482932",
+   "licence": "CC BY 4.0",
+   "redistribute_raw": true,
+   "label": "published measurement, not analysed",
+   "instrument": "ACS712 current sensors, NTC, Arduino at 10 Hz",
+   "conditions": "IRF540N bridge",
+   "units": "ADC counts",
+   "files": {
+    "count": 1,
+    "bytes": 1058798,
+    "name": "mosfet-14482932/v3.zip",
+    "sha256": "88d8940ef9606fbb2aaec888e5b08596fe618600e83879fbaf7dfe8763cd6e83"
+   },
+   "analysis": [],
+   "used_for": [],
+   "note": "10 Hz and hobby sensors cannot resolve switching or a transistor thermal step."
+  }
+ ],
+ "not_used": [
+  {
+   "name": "Paderborn inverter dataset (Kaggle, stender) and two sister sets",
+   "reason": "Original authors keep copyright. Two of them are 6.55 GB and 2.14 GB."
+  },
+  {
+   "name": "IEEE DataPort 10.21227/jcvx-jf21 and 10.21227/602f-zt93",
+   "reason": "Not attempted. We expected a login and create no accounts."
+  },
+  {
+   "name": "Mendeley Data jvnmbgfccr, harmonic suppression oscilloscope records",
+   "reason": "Server returned 403."
+  },
+  {
+   "name": "MIT theses by B. Katz",
+   "reason": "Server refused automated access. Nothing from them is used."
+  },
+  {
+   "name": "Zenodo 7240050, collaborative robot",
+   "reason": "788 MB, above our 500 MB limit."
+  },
+  {
+   "name": "Zenodo 21467737",
+   "reason": "Files of 412 and 226 MB. Not downloaded, possible follow-up."
+  },
+  {
+   "name": "Zenodo 23769731, parallel elastic actuator with input and output torque sensors",
+   "reason": "Not downloaded, possible follow-up."
+  },
+  {
+   "name": "Zenodo 19424013, open-switch faults",
+   "reason": "Not relevant to this comparison."
+  },
+  {
+   "name": "Zenodo 7866449, 24289282, 24554692, 15688397",
+   "reason": "Simulation or finite-element results, not measurements."
+  },
+  {
+   "name": "GitHub gchenfc/DEV_data, MattPrig/anticog-project, berkeleyopenarms/experiments",
+   "reason": "No licence found."
+  },
+  {
+   "name": "ODrive community dynamometer or cogging raw files",
+   "reason": "None located with a licence."
+  }
+ ],
+ "bench_values": {
+  "_about": "Settings for bench/runner.cpp that follow from these measurements. Each comes from ONE motor or drive. Use as a stress case, not as the value for M8325s.",
+  "motor": {
+   "flux_half_a": {
+    "value": [
+     91,
+     102
+    ],
+    "source": "u8lite, mj5208, be8108",
+    "fit_error_pct": "2.2 to 2.7",
+    "also_run": "0 (no loss), as mad8318"
+   },
+   "tc_flux": {
+    "value": -0.00107,
+    "source": "paderborn-temperature"
+   },
+   "emf_harm": {
+    "value": [
+     0.028,
+     0.009,
+     0,
+     0
+    ],
+    "source": "u8lite, largest terminal value from 200 to 1500 rpm for orders 5 and 7"
+   }
+  },
+  "encoder": {
+   "latency_s": {
+    "value": 0.000385,
+    "source": "u8lite, whole angle path of a commercial drive"
+   },
+   "mount_rad": {
+    "value": null,
+    "note": "7.3 deg electrical fixed error: divide by pole pairs"
+   }
+  },
+  "mechanics": {
+   "cogging": {
+    "value": [
+     [
+      14,
+      0.0047,
+      0
+     ],
+     [
+      84,
+      0.0015,
+      0
+     ],
+     [
+      28,
+      0.0014,
+      0
+     ]
+    ],
+    "source": "mjbots-ripple, one unnamed motor, phases not recovered"
+   }
+  },
+  "thermal": {
+   "c_wind": {
+    "value": 61,
+    "unit": "J/K at the sensed coil",
+    "source": "u8lite, 3.5 s pulses, 238 g motor"
+   }
+  }
+ }
+}

@@ -1,0 +1,986 @@
+{
+ "pin": "173ec1f66fd700e1ae16ae53c46ef8adc9e7aa80",
+ "label": "recount of stored rows; their simulations were not rerun",
+ "matched": 109,
+ "checked": 116,
+ "by_commit": {
+  "ba4f725b": [
+   18,
+   18
+  ],
+  "d54b405a": [
+   8,
+   8
+  ],
+  "de2431eb": [
+   10,
+   10
+  ],
+  "be20efb9": [
+   3,
+   3
+  ],
+  "5188e407": [
+   6,
+   6
+  ],
+  "0a4d99d9": [
+   6,
+   6
+  ],
+  "d21a6fb5": [
+   12,
+   18
+  ],
+  "1a6bb999": [
+   4,
+   4
+  ],
+  "ce934366": [
+   13,
+   13
+  ],
+  "7d192f31": [
+   10,
+   11
+  ],
+  "4078c949": [
+   14,
+   14
+  ],
+  "173ec1f6": [
+   5,
+   5
+  ]
+ },
+ "claims": [
+  {
+   "commit": "ba4f725b",
+   "doc": "HOT.md",
+   "words": "million commutation events",
+   "said": 56.67,
+   "got": 56.67257,
+   "ok": true
+  },
+  {
+   "commit": "ba4f725b",
+   "doc": "HOT.md",
+   "words": "executions",
+   "said": 329,
+   "got": 329.0,
+   "ok": true
+  },
+  {
+   "commit": "ba4f725b",
+   "doc": "HOT.md",
+   "words": "control intervals",
+   "said": 3148476,
+   "got": 3148476.0,
+   "ok": true
+  },
+  {
+   "commit": "ba4f725b",
+   "doc": "HOT.md",
+   "words": "winding heat 60 A, 8:1, W",
+   "said": 210.6,
+   "got": 210.62353,
+   "ok": true
+  },
+  {
+   "commit": "ba4f725b",
+   "doc": "HOT.md",
+   "words": "winding heat 40 A, 12:1, W",
+   "said": 93.7,
+   "got": 93.65672,
+   "ok": true
+  },
+  {
+   "commit": "ba4f725b",
+   "doc": "HOT.md",
+   "words": "drive subtotal, stage S, 8:1, W",
+   "said": 63.7,
+   "got": 63.69525,
+   "ok": true
+  },
+  {
+   "commit": "ba4f725b",
+   "doc": "HOT.md",
+   "words": "drive subtotal, stage I, 8:1, W",
+   "said": 52.4,
+   "got": 52.40924,
+   "ok": true
+  },
+  {
+   "commit": "ba4f725b",
+   "doc": "HOT.md",
+   "words": "drive subtotal, stage G, 8:1, W",
+   "said": 25.5,
+   "got": 25.49393,
+   "ok": true
+  },
+  {
+   "commit": "ba4f725b",
+   "doc": "HOT.md",
+   "words": "landings that settled, of 27",
+   "said": 18,
+   "got": 18.0,
+   "ok": true
+  },
+  {
+   "commit": "ba4f725b",
+   "doc": "HOT.md",
+   "words": "landings past the impact mark, of 27",
+   "said": 9,
+   "got": 9.0,
+   "ok": true
+  },
+  {
+   "commit": "ba4f725b",
+   "doc": "HOT.md",
+   "words": "joules returned by the 16:1 landing",
+   "said": 5.88,
+   "got": 5.88424,
+   "ok": true
+  },
+  {
+   "commit": "ba4f725b",
+   "doc": "SURFACE.md",
+   "words": "mean error at the held-out frequencies, C",
+   "said": 2.36,
+   "got": 2.35975,
+   "ok": true
+  },
+  {
+   "commit": "ba4f725b",
+   "doc": "SURFACE.md",
+   "words": "mean error with the other board's fit, C",
+   "said": 7.16,
+   "got": 7.16381,
+   "ok": true
+  },
+  {
+   "commit": "ba4f725b",
+   "doc": "SURFACE.md",
+   "words": "worst overestimate, C",
+   "said": 38.52,
+   "got": 38.52108,
+   "ok": true
+  },
+  {
+   "commit": "ba4f725b",
+   "doc": "FLOATING.md",
+   "words": "episodes under 3.8 V, stress, of 122",
+   "said": 29,
+   "got": 29.0,
+   "ok": true
+  },
+  {
+   "commit": "ba4f725b",
+   "doc": "FLOATING.md",
+   "words": "lowest gate supply, stress, V",
+   "said": 3.547,
+   "got": 3.54657,
+   "ok": true
+  },
+  {
+   "commit": "ba4f725b",
+   "doc": "FLOATING.md",
+   "words": "episodes under 3.8 V, typical, of 122",
+   "said": 0,
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "commit": "ba4f725b",
+   "doc": "FLOATING.md",
+   "words": "lowest gate supply, typical, V",
+   "said": 4.375,
+   "got": 4.37509,
+   "ok": true
+  },
+  {
+   "commit": "d54b405a",
+   "doc": "SAG.md",
+   "words": "over 72 A into a dead supply, still connected, of 28",
+   "said": 22,
+   "got": 22.0,
+   "ok": true
+  },
+  {
+   "commit": "d54b405a",
+   "doc": "SAG.md",
+   "words": "same, isolated in 2 us",
+   "said": 0,
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "commit": "d54b405a",
+   "doc": "SAG.md",
+   "words": "same, ordinary sampled stop, isolated",
+   "said": 26,
+   "got": 26.0,
+   "ok": true
+  },
+  {
+   "commit": "d54b405a",
+   "doc": "SAG.md",
+   "words": "closest isolated case, A",
+   "said": 71.63,
+   "got": 71.63231,
+   "ok": true
+  },
+  {
+   "commit": "d54b405a",
+   "doc": "OVERRUN.md",
+   "words": "motions inside the current and tracking limits, of 456",
+   "said": 241,
+   "got": 241.0,
+   "ok": true
+  },
+  {
+   "commit": "d54b405a",
+   "doc": "OVERRUN.md",
+   "words": "crossings of 72 A, of 456",
+   "said": 131,
+   "got": 131.0,
+   "ok": true
+  },
+  {
+   "commit": "d54b405a",
+   "doc": "REBASE.md",
+   "words": "low-demand error before refresh, A",
+   "said": 0.352,
+   "got": 0.35205,
+   "ok": true
+  },
+  {
+   "commit": "d54b405a",
+   "doc": "REBASE.md",
+   "words": "low-demand error after refresh, A",
+   "said": 0.09,
+   "got": 0.08952,
+   "ok": true
+  },
+  {
+   "commit": "de2431eb",
+   "doc": "BURSTS.md",
+   "words": "hottest switch, C: 8 False shared board+5 2.0",
+   "said": 126.2,
+   "got": 126.19787,
+   "ok": true
+  },
+  {
+   "commit": "de2431eb",
+   "doc": "BURSTS.md",
+   "words": "hottest switch, C: 8 True shared board+5 2.0",
+   "said": 127.2,
+   "got": 127.18331,
+   "ok": true
+  },
+  {
+   "commit": "de2431eb",
+   "doc": "BURSTS.md",
+   "words": "hottest switch, C: 12 True shared board+5 2.0",
+   "said": 98.6,
+   "got": 98.62945,
+   "ok": true
+  },
+  {
+   "commit": "de2431eb",
+   "doc": "BURSTS.md",
+   "words": "hottest switch, C: 8 True private board+5 0.5",
+   "said": 153.2,
+   "got": 153.24097,
+   "ok": true
+  },
+  {
+   "commit": "de2431eb",
+   "doc": "THERMOMETER.md",
+   "words": "histories over 125 C, quiet",
+   "said": 64,
+   "got": 64.0,
+   "ok": true
+  },
+  {
+   "commit": "de2431eb",
+   "doc": "THERMOMETER.md",
+   "words": "histories over 125 C, cold",
+   "said": 64,
+   "got": 64.0,
+   "ok": true
+  },
+  {
+   "commit": "de2431eb",
+   "doc": "THERMOMETER.md",
+   "words": "histories over 125 C, slow",
+   "said": 26,
+   "got": 26.0,
+   "ok": true
+  },
+  {
+   "commit": "de2431eb",
+   "doc": "THERMOMETER.md",
+   "words": "histories over 125 C, contact",
+   "said": 16,
+   "got": 16.0,
+   "ok": true
+  },
+  {
+   "commit": "de2431eb",
+   "doc": "THERMOMETER.md",
+   "words": "histories over 125 C, unreported",
+   "said": 19,
+   "got": 19.0,
+   "ok": true
+  },
+  {
+   "commit": "de2431eb",
+   "doc": "THERMOMETER.md",
+   "words": "histories over 125 C, blocked",
+   "said": 0,
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "commit": "be20efb9",
+   "doc": "SHARING.md",
+   "words": "hottest switch, mean loss before, W",
+   "said": 4.502,
+   "got": 4.50226,
+   "ok": true
+  },
+  {
+   "commit": "be20efb9",
+   "doc": "SHARING.md",
+   "words": "hottest switch, mean loss after, W",
+   "said": 3.882,
+   "got": 3.88179,
+   "ok": true
+  },
+  {
+   "commit": "be20efb9",
+   "doc": "SHARING.md",
+   "words": "peak current after, A",
+   "said": 55.2,
+   "got": 55.20169,
+   "ok": true
+  },
+  {
+   "commit": "5188e407",
+   "doc": "BRANCH.md",
+   "words": "highest opening current, near lead, A",
+   "said": 638.8,
+   "got": 638.79505,
+   "ok": true
+  },
+  {
+   "commit": "5188e407",
+   "doc": "BRANCH.md",
+   "words": "highest opening current, bus lead, A",
+   "said": 181.61,
+   "got": 181.61243,
+   "ok": true
+  },
+  {
+   "commit": "5188e407",
+   "doc": "BRANCH.md",
+   "words": "highest opening current, base lead, A",
+   "said": 174.77,
+   "got": 174.7661,
+   "ok": true
+  },
+  {
+   "commit": "5188e407",
+   "doc": "BRANCH.md",
+   "words": "highest opening current, thick lead, A",
+   "said": 82.89,
+   "got": 82.88974,
+   "ok": true
+  },
+  {
+   "commit": "5188e407",
+   "doc": "BRANCH.md",
+   "words": "highest opening current, remote lead, A",
+   "said": 80.26,
+   "got": 80.25777,
+   "ok": true
+  },
+  {
+   "commit": "5188e407",
+   "doc": "BRANCH.md",
+   "words": "worst phase peak in ordinary runs, A",
+   "said": 63.3,
+   "got": 63.29941,
+   "ok": true
+  },
+  {
+   "commit": "0a4d99d9",
+   "doc": "INLET.md",
+   "words": "faults interrupted at 2 us, at or below 100 A, of 144",
+   "said": 144,
+   "got": 144.0,
+   "ok": true
+  },
+  {
+   "commit": "0a4d99d9",
+   "doc": "INLET.md",
+   "words": "largest, 2 us, A",
+   "said": 99.25,
+   "got": 99.24729,
+   "ok": true
+  },
+  {
+   "commit": "0a4d99d9",
+   "doc": "INLET.md",
+   "words": "largest, 3 us, A",
+   "said": 121.68,
+   "got": 121.67853,
+   "ok": true
+  },
+  {
+   "commit": "0a4d99d9",
+   "doc": "INLET.md",
+   "words": "largest, half inductance, A",
+   "said": 126.77,
+   "got": 126.7668,
+   "ok": true
+  },
+  {
+   "commit": "0a4d99d9",
+   "doc": "INLET.md",
+   "words": "M83 at 8:1 inside the electrical limits, of 54",
+   "said": 43,
+   "got": 43.0,
+   "ok": true
+  },
+  {
+   "commit": "0a4d99d9",
+   "doc": "INLET.md",
+   "words": "largest line current, A",
+   "said": 45.62,
+   "got": 45.61754,
+   "ok": true
+  },
+  {
+   "commit": "d21a6fb5",
+   "doc": "BEAT.md",
+   "words": "60 A runs passed, original, of 66",
+   "said": 52,
+   "got": 43.0,
+   "ok": false
+  },
+  {
+   "commit": "d21a6fb5",
+   "doc": "BEAT.md",
+   "words": "60 A runs passed, gentle, of 66",
+   "said": 52,
+   "got": 43.0,
+   "ok": false
+  },
+  {
+   "commit": "d21a6fb5",
+   "doc": "BEAT.md",
+   "words": "60 A runs passed, three, of 66",
+   "said": 54,
+   "got": 43.0,
+   "ok": false
+  },
+  {
+   "commit": "d21a6fb5",
+   "doc": "BEAT.md",
+   "words": "60 A runs passed, five, of 66",
+   "said": 55,
+   "got": 43.0,
+   "ok": false
+  },
+  {
+   "commit": "d21a6fb5",
+   "doc": "BEAT.md",
+   "words": "60 A runs missed with the remote lead, of 66",
+   "said": 48,
+   "got": 54.0,
+   "ok": false
+  },
+  {
+   "commit": "d21a6fb5",
+   "doc": "BEAT.md",
+   "words": "fastest of those runs, rad/s",
+   "said": 27,
+   "got": 32.0,
+   "ok": false
+  },
+  {
+   "commit": "d21a6fb5",
+   "doc": "BEAT.md",
+   "words": "both criteria, program -2, of 264",
+   "said": 170,
+   "got": 170.0,
+   "ok": true
+  },
+  {
+   "commit": "d21a6fb5",
+   "doc": "BEAT.md",
+   "words": "torque ripple, program -2, %",
+   "said": 11.25,
+   "got": 11.25011,
+   "ok": true
+  },
+  {
+   "commit": "d21a6fb5",
+   "doc": "BEAT.md",
+   "words": "peak line, program -2, A",
+   "said": 35.46,
+   "got": 35.4584,
+   "ok": true
+  },
+  {
+   "commit": "d21a6fb5",
+   "doc": "BEAT.md",
+   "words": "both criteria, program -1, of 264",
+   "said": 260,
+   "got": 260.0,
+   "ok": true
+  },
+  {
+   "commit": "d21a6fb5",
+   "doc": "BEAT.md",
+   "words": "torque ripple, program -1, %",
+   "said": 1.69,
+   "got": 1.68936,
+   "ok": true
+  },
+  {
+   "commit": "d21a6fb5",
+   "doc": "BEAT.md",
+   "words": "peak line, program -1, A",
+   "said": 37.83,
+   "got": 37.83057,
+   "ok": true
+  },
+  {
+   "commit": "d21a6fb5",
+   "doc": "BEAT.md",
+   "words": "both criteria, program 25, of 264",
+   "said": 264,
+   "got": 264.0,
+   "ok": true
+  },
+  {
+   "commit": "d21a6fb5",
+   "doc": "BEAT.md",
+   "words": "torque ripple, program 25, %",
+   "said": 2.91,
+   "got": 2.9067,
+   "ok": true
+  },
+  {
+   "commit": "d21a6fb5",
+   "doc": "BEAT.md",
+   "words": "peak line, program 25, A",
+   "said": 35.01,
+   "got": 35.00586,
+   "ok": true
+  },
+  {
+   "commit": "d21a6fb5",
+   "doc": "BEAT.md",
+   "words": "both criteria, program 50, of 264",
+   "said": 264,
+   "got": 264.0,
+   "ok": true
+  },
+  {
+   "commit": "d21a6fb5",
+   "doc": "BEAT.md",
+   "words": "torque ripple, program 50, %",
+   "said": 4.26,
+   "got": 4.26113,
+   "ok": true
+  },
+  {
+   "commit": "d21a6fb5",
+   "doc": "BEAT.md",
+   "words": "peak line, program 50, A",
+   "said": 32.55,
+   "got": 32.54688,
+   "ok": true
+  },
+  {
+   "commit": "1a6bb999",
+   "doc": "INTERRUPT.md",
+   "words": "attempts",
+   "said": 78,
+   "got": 78.0,
+   "ok": true
+  },
+  {
+   "commit": "1a6bb999",
+   "doc": "INTERRUPT.md",
+   "words": "completed",
+   "said": 69,
+   "got": 69.0,
+   "ok": true
+  },
+  {
+   "commit": "1a6bb999",
+   "doc": "INTERRUPT.md",
+   "words": "groups where two programs agree",
+   "said": 23,
+   "got": 23.0,
+   "ok": true
+  },
+  {
+   "commit": "1a6bb999",
+   "doc": "INTERRUPT.md",
+   "words": "bypass runs with every pin slower than the driver allows",
+   "said": 0,
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "commit": "ce934366",
+   "doc": "HUB.md",
+   "words": "three brake while one pulls, V",
+   "said": 42.33,
+   "got": 42.33101,
+   "ok": true
+  },
+  {
+   "commit": "ce934366",
+   "doc": "HUB.md",
+   "words": "the puller stops, 2 ohm, V",
+   "said": 48.76,
+   "got": 48.75764,
+   "ok": true
+  },
+  {
+   "commit": "ce934366",
+   "doc": "HUB.md",
+   "words": "the puller stops, 1 ohm, V",
+   "said": 44.66,
+   "got": 44.65578,
+   "ok": true
+  },
+  {
+   "commit": "ce934366",
+   "doc": "HUB.md",
+   "words": "no brake: time to 47 V, us",
+   "said": 912,
+   "got": 912.0,
+   "ok": true
+  },
+  {
+   "commit": "ce934366",
+   "doc": "HUB.md",
+   "words": "four brake, 2 ohm, V",
+   "said": 56.32,
+   "got": 56.32444,
+   "ok": true
+  },
+  {
+   "commit": "ce934366",
+   "doc": "HUB.md",
+   "words": "four brake, 1 ohm, V",
+   "said": 44.7,
+   "got": 44.69745,
+   "ok": true
+  },
+  {
+   "commit": "ce934366",
+   "doc": "HUB.md",
+   "words": "four push, lowest V",
+   "said": 39.35,
+   "got": 39.35493,
+   "ok": true
+  },
+  {
+   "commit": "ce934366",
+   "doc": "HUB.md",
+   "words": "four push, supply A",
+   "said": 118.02,
+   "got": 118.01876,
+   "ok": true
+  },
+  {
+   "commit": "ce934366",
+   "doc": "HUB.md",
+   "words": "brake energy, 1 ohm, J",
+   "said": 34.92,
+   "got": 34.9155,
+   "ok": true
+  },
+  {
+   "commit": "ce934366",
+   "doc": "HUB.md",
+   "words": "cut-out at 59 ms: time to 47 V after braking starts, us",
+   "said": 6297,
+   "got": 6297.0,
+   "ok": true
+  },
+  {
+   "commit": "ce934366",
+   "doc": "HUB.md",
+   "words": "runs completed, of 228",
+   "said": 178,
+   "got": 178.0,
+   "ok": true
+  },
+  {
+   "commit": "ce934366",
+   "doc": "HUB.md",
+   "words": "base jobs",
+   "said": 162,
+   "got": 162.0,
+   "ok": true
+  },
+  {
+   "commit": "ce934366",
+   "doc": "HUB.md",
+   "words": "base jobs refused by the speed screen",
+   "said": 51,
+   "got": 51.0,
+   "ok": true
+  },
+  {
+   "commit": "7d192f31",
+   "doc": "QUARTET.md",
+   "words": "groups that pass, supply 0.005 ohm, of 8",
+   "said": 8,
+   "got": 8.0,
+   "ok": true
+  },
+  {
+   "commit": "7d192f31",
+   "doc": "QUARTET.md",
+   "words": "lowest V, supply 0.005 ohm",
+   "said": 40.47,
+   "got": 40.47141,
+   "ok": true
+  },
+  {
+   "commit": "7d192f31",
+   "doc": "QUARTET.md",
+   "words": "groups that pass, supply 0.01 ohm, of 8",
+   "said": 8,
+   "got": 8.0,
+   "ok": true
+  },
+  {
+   "commit": "7d192f31",
+   "doc": "QUARTET.md",
+   "words": "lowest V, supply 0.01 ohm",
+   "said": 40.019,
+   "got": 40.01874,
+   "ok": true
+  },
+  {
+   "commit": "7d192f31",
+   "doc": "QUARTET.md",
+   "words": "groups that pass, supply 0.012 ohm, of 8",
+   "said": 0,
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "commit": "7d192f31",
+   "doc": "QUARTET.md",
+   "words": "lowest V, supply 0.012 ohm",
+   "said": 39.85,
+   "got": 39.84459,
+   "ok": false
+  },
+  {
+   "commit": "7d192f31",
+   "doc": "QUARTET.md",
+   "words": "groups that pass, supply 0.015 ohm, of 8",
+   "said": 0,
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "commit": "7d192f31",
+   "doc": "QUARTET.md",
+   "words": "lowest V, supply 0.015 ohm",
+   "said": 39.57,
+   "got": 39.57004,
+   "ok": true
+  },
+  {
+   "commit": "7d192f31",
+   "doc": "QUARTET.md",
+   "words": "worst torque variation corrected, %",
+   "said": 1.85,
+   "got": 1.84725,
+   "ok": true
+  },
+  {
+   "commit": "7d192f31",
+   "doc": "QUARTET.md",
+   "words": "challenges that pass, of 64",
+   "said": 43,
+   "got": 43.0,
+   "ok": true
+  },
+  {
+   "commit": "7d192f31",
+   "doc": "QUARTET.md",
+   "words": "challenges",
+   "said": 64,
+   "got": 64.0,
+   "ok": true
+  },
+  {
+   "commit": "4078c949",
+   "doc": "RETURN.md",
+   "words": "worst V, intact",
+   "said": 44.76,
+   "got": 44.76209,
+   "ok": true
+  },
+  {
+   "commit": "4078c949",
+   "doc": "RETURN.md",
+   "words": "smallest braking kept, intact, %",
+   "said": 97.6,
+   "got": 97.637,
+   "ok": true
+  },
+  {
+   "commit": "4078c949",
+   "doc": "RETURN.md",
+   "words": "largest command movement, intact, A",
+   "said": 66.8,
+   "got": 66.772,
+   "ok": true
+  },
+  {
+   "commit": "4078c949",
+   "doc": "RETURN.md",
+   "words": "worst V, missing",
+   "said": 45.81,
+   "got": 45.81164,
+   "ok": true
+  },
+  {
+   "commit": "4078c949",
+   "doc": "RETURN.md",
+   "words": "smallest braking kept, missing, %",
+   "said": 48.1,
+   "got": 48.12244,
+   "ok": true
+  },
+  {
+   "commit": "4078c949",
+   "doc": "RETURN.md",
+   "words": "largest command movement, missing, A",
+   "said": 144.5,
+   "got": 144.466,
+   "ok": true
+  },
+  {
+   "commit": "4078c949",
+   "doc": "RETURN.md",
+   "words": "worst V, hot",
+   "said": 46.76,
+   "got": 46.7599,
+   "ok": true
+  },
+  {
+   "commit": "4078c949",
+   "doc": "RETURN.md",
+   "words": "smallest braking kept, hot, %",
+   "said": 19.3,
+   "got": 19.29138,
+   "ok": true
+  },
+  {
+   "commit": "4078c949",
+   "doc": "RETURN.md",
+   "words": "largest command movement, hot, A",
+   "said": 117.1,
+   "got": 117.109,
+   "ok": true
+  },
+  {
+   "commit": "4078c949",
+   "doc": "RETURN.md",
+   "words": "worst V, total",
+   "said": 46.74,
+   "got": 46.73592,
+   "ok": true
+  },
+  {
+   "commit": "4078c949",
+   "doc": "RETURN.md",
+   "words": "smallest braking kept, total, %",
+   "said": 1.1,
+   "got": 1.12722,
+   "ok": true
+  },
+  {
+   "commit": "4078c949",
+   "doc": "RETURN.md",
+   "words": "largest command movement, total, A",
+   "said": 125.8,
+   "got": 125.829,
+   "ok": true
+  },
+  {
+   "commit": "4078c949",
+   "doc": "RETURN.md",
+   "words": "one stuck sensor reaches the cutoff, of 16",
+   "said": 8,
+   "got": 8.0,
+   "ok": true
+  },
+  {
+   "commit": "4078c949",
+   "doc": "RETURN.md",
+   "words": "challenge runs",
+   "said": 264,
+   "got": 264.0,
+   "ok": true
+  },
+  {
+   "commit": "173ec1f6",
+   "doc": "PACING.md",
+   "words": "fixed rates that keep running, of 9",
+   "said": 9,
+   "got": 9.0,
+   "ok": true
+  },
+  {
+   "commit": "173ec1f6",
+   "doc": "PACING.md",
+   "words": "uneven schedules that keep running, of 24",
+   "said": 24,
+   "got": 24.0,
+   "ok": true
+  },
+  {
+   "commit": "173ec1f6",
+   "doc": "PACING.md",
+   "words": "old design: rates that lose permission, of 9",
+   "said": 6,
+   "got": 6.0,
+   "ok": true
+  },
+  {
+   "commit": "173ec1f6",
+   "doc": "PACING.md",
+   "words": "placements that meet the clock, of 6",
+   "said": 6,
+   "got": 6.0,
+   "ok": true
+  },
+  {
+   "commit": "173ec1f6",
+   "doc": "PACING.md",
+   "words": "slowest small-chip clock, MHz",
+   "said": 31.69,
+   "got": 31.6897,
+   "ok": true
+  }
+ ]
+}

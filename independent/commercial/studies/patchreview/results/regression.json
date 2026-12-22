@@ -1,0 +1,316 @@
+{
+ "command": "python3 -B studies/patchreview/check.py speed   (the `all` rows are from the review of the patches as shipped)",
+ "label": "vendor code with our patches on the emulator",
+ "timing_cycles": {
+  "all.c1": {
+   "period": 5666,
+   "worst": 5221.0,
+   "where": "jerk limited, field weakening enabled",
+   "faults": [
+    0,
+    102,
+    105
+   ],
+   "rows": 8
+  },
+  "all.n1": {
+   "period": 8500,
+   "worst": 5181.0,
+   "where": "jerk limited, field weakening enabled",
+   "faults": [
+    0,
+    102,
+    105
+   ],
+   "rows": 8
+  },
+  "first.c1": {
+   "period": 5666,
+   "worst": 4047.0,
+   "where": "jerk limited, field weakening enabled",
+   "faults": [
+    0,
+    102,
+    105
+   ],
+   "rows": 8
+  },
+  "first.n1": {
+   "period": 8500,
+   "worst": 4065.0,
+   "where": "jerk limited, field weakening enabled",
+   "faults": [
+    0,
+    102,
+    105
+   ],
+   "rows": 8
+  },
+  "motor.c1": {
+   "period": 5666,
+   "worst": 4762.0,
+   "where": "jerk limited, field weakening enabled",
+   "faults": [
+    0,
+    102,
+    105
+   ],
+   "rows": 8
+  },
+  "motor.n1": {
+   "period": 8500,
+   "worst": 4745.0,
+   "where": "jerk limited, field weakening enabled",
+   "faults": [
+    0,
+    102,
+    105
+   ],
+   "rows": 8
+  },
+  "first+check.c1": {
+   "period": 5666,
+   "worst": 4120.0,
+   "where": "jerk limited, field weakening enabled",
+   "faults": [
+    0,
+    102,
+    105
+   ],
+   "rows": 8
+  },
+  "first+check.n1": {
+   "period": 8500,
+   "worst": 4127.0,
+   "where": "jerk limited, field weakening enabled",
+   "faults": [
+    0,
+    102,
+    105
+   ],
+   "rows": 8
+  },
+  "motor+check.c1": {
+   "period": 5666,
+   "worst": 4844.0,
+   "where": "jerk limited, field weakening enabled",
+   "faults": [
+    0,
+    102,
+    105
+   ],
+   "rows": 8
+  },
+  "motor+check.n1": {
+   "period": 8500,
+   "worst": 4830.0,
+   "where": "jerk limited, field weakening enabled",
+   "faults": [
+    0,
+    102,
+    105
+   ],
+   "rows": 8
+  }
+ },
+ "stops": {
+  "first.c1": {
+   "kind": "stops",
+   "board": "moteus-c1",
+   "times": 6,
+   "period_us": 33.329412,
+   "off_us": [
+    58.641176,
+    69.170588,
+    42.464706,
+    71.076471,
+    61.311765,
+    44.176471
+   ],
+   "last_change_us": [
+    33.070588,
+    43.541176,
+    16.8,
+    45.529412,
+    35.694118,
+    18.511765
+   ],
+   "stayed_off": 6,
+   "ran_again_after_a_stop": 6
+  },
+  "first.n1": {
+   "kind": "stops",
+   "board": "moteus-n1",
+   "times": 6,
+   "period_us": 50.0,
+   "off_us": [
+    73.482353,
+    64.741176,
+    101.682353,
+    87.076471,
+    104.470588,
+    95.882353
+   ],
+   "last_change_us": [
+    31.158824,
+    22.452941,
+    59.382353,
+    44.694118,
+    62.147059,
+    53.582353
+   ],
+   "stayed_off": 6,
+   "ran_again_after_a_stop": 6
+  },
+  "motor.c1": {
+   "kind": "stops",
+   "board": "moteus-c1",
+   "times": 6,
+   "period_us": 33.329412,
+   "off_us": [
+    58.317647,
+    43.794118,
+    42.905882,
+    65.835294,
+    67.047059,
+    39.594118
+   ],
+   "last_change_us": [
+    33.570588,
+    19.094118,
+    18.188235,
+    41.047059,
+    42.317647,
+    14.858824
+   ],
+   "stayed_off": 6,
+   "ran_again_after_a_stop": 6
+  },
+  "motor.n1": {
+   "kind": "stops",
+   "board": "moteus-n1",
+   "times": 6,
+   "period_us": 50.0,
+   "off_us": [
+    83.535294,
+    59.105882,
+    98.729412,
+    104.4,
+    60.029412,
+    55.652941
+   ],
+   "last_change_us": [
+    42.141176,
+    17.817647,
+    60.347059,
+    62.941176,
+    18.670588,
+    14.276471
+   ],
+   "stayed_off": 6,
+   "ran_again_after_a_stop": 6
+  },
+  "first+check.c1": {
+   "kind": "stops",
+   "board": "moteus-c1",
+   "times": 6,
+   "period_us": 33.329412,
+   "off_us": [
+    51.688235,
+    46.164706,
+    69.576471,
+    69.694118,
+    38.182353,
+    44.252941
+   ],
+   "last_change_us": [
+    26.0,
+    20.5,
+    43.9,
+    44.182353,
+    12.529412,
+    18.564706
+   ],
+   "stayed_off": 6,
+   "ran_again_after_a_stop": 6
+  },
+  "first+check.n1": {
+   "kind": "stops",
+   "board": "moteus-n1",
+   "times": 6,
+   "period_us": 50.0,
+   "off_us": [
+    96.594118,
+    100.635294,
+    100.735294,
+    54.988235,
+    59.682353,
+    96.647059
+   ],
+   "last_change_us": [
+    54.247059,
+    58.335294,
+    58.376471,
+    12.688235,
+    17.323529,
+    54.3
+   ],
+   "stayed_off": 6,
+   "ran_again_after_a_stop": 6
+  },
+  "motor+check.c1": {
+   "kind": "stops",
+   "board": "moteus-c1",
+   "times": 6,
+   "period_us": 33.329412,
+   "off_us": [
+    58.170588,
+    39.605882,
+    42.388235,
+    67.723529,
+    68.211765,
+    70.870588
+   ],
+   "last_change_us": [
+    33.405882,
+    14.947059,
+    17.770588,
+    43.011765,
+    43.558824,
+    46.223529
+   ],
+   "stayed_off": 6,
+   "ran_again_after_a_stop": 6
+  },
+  "motor+check.n1": {
+   "kind": "stops",
+   "board": "moteus-n1",
+   "times": 6,
+   "period_us": 50.0,
+   "off_us": [
+    73.376471,
+    60.105882,
+    97.417647,
+    84.623529,
+    99.594118,
+    57.988235
+   ],
+   "last_change_us": [
+    32.0,
+    18.788235,
+    56.058824,
+    43.241176,
+    58.247059,
+    16.729412
+   ],
+   "stayed_off": 6,
+   "ran_again_after_a_stop": 6
+  }
+ },
+ "programs": {
+  "first": "598f8c7b08ebe6fb36e48ce6c9f61027748d06ba6c6620791e3f3ae8290d1c13",
+  "motor": "d50e5a8298c7951b7157049b8b668d3565ddf24ff0bfd953054098e2bc267526",
+  "first+check": "cdb682727486a3916bdb0fc75b98ba40355583c6054e5437639b2ac24bf2a42d",
+  "motor+check": "0d6d0a9672d15baa6e9fb0bf0afc0ee2177dde3a3e817235206311168326f7e4"
+ }
+}

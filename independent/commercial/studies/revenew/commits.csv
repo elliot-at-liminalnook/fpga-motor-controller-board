@@ -1,0 +1,63 @@
+commit,theme,effect_on_us,our_reading,subject
+5b140bcf,timing,answers,First cycle counts for the fast loop. The first version was far too slow for one 168 MHz processor.,Check shortened apertures against work and replay both control rates in Cortex-M4 emulation
+fc34588b,timing,neutral,Plan for the next timing comparison.,Declare the faster C and programmable logic comparison and limits on ADC averaging
+26f86f54,monitor,answers,"Separate scores for missed faults, late catches and needless stops.","Fix shadows, late detections and unnecessary stops as separate tests for independent protection"
+ff757b32,timing,changes,The prepared calculation moves the fast loop from unshown to nearly fitting on paper.,Prepare the fast voltage law and cost each deadline on two emulated Arm cores
+fffd7f55,monitor,supports,Rail faults can stay invisible to a check that shares the rail.,Trade 24 KiB for calibration time and test invisible rail faults
+6bf02a3c,monitor,changes,"Adds independent shaft and current sensing, so an earlier blind spot is partly closed.","Check actual shaft displacement, current sharing and exposure before simulated vetoes"
+7a280750,monitor,supports,Common gain loss is seen late or not at all without a separate scale.,Distinguish early fault detection from effort error under common gain loss
+736b24d7,monitor,answers,The monitor is written as logic and matches its reference decisions.,"Exercise the two-lane veto in programmable logic, prove restart and cross-check a processor"
+57760498,timing,answers,Adds packets and reports to the timing sum. One processor alone then has no shown margin.,"Repair angular rounding, verify paired reporting and budget the full periodic work"
+ce556004,stop,answers,First table of what each extra delay in removing the gates does.,Capture physical states at exact monitor withdrawal and quantify additional delay
+b33a8719,stop,answers,Tests what current and supply do after the gates are removed.,"Test motor current decay, load-driven charge, brake shorts and residual ringing after veto"
+d88987af,monitor,neutral,Chooses a check for repeated encoder words.,Select a position-only repeat check with delayed independent travel evidence
+a573ce9f,monitor,neutral,Records faults the check misses.,Expose fresh position freezes and one-code alternating faults before changing the check
+f5a7d1d1,monitor,supports,Slow encoders leave some late catches and refusals.,"Retain slow-encoder alarm improvements, two late high-speed cases and healthy refusals"
+5065841e,monitor,supports,Light torque and correlated noise still beat the check.,"Verify new-word timing against light-torque misses, preserve correlated noise counterexamples"
+79bb5555,monitor,supports,A third late reversal is reported openly.,"Expose stale-reader tradeoffs, catch a third late reversal and separate unsupported cases"
+2562b760,monitor,answers,Closes the elbow loop around compiled code with the monitor present.,Close the independent elbow check around two compiled arm controllers and preserve 132 decisions
+0c7f2be6,monitor,neutral,Diagnostic readout kept apart from the stop path.,"Isolate live and frozen diagnostic readout, check timing, indications and mapped signal paths"
+749f9838,monitor,neutral,Removes cases beyond the sensors' own speed limits.,Apply absolute and optical speed limits separately to every monitor history
+d266bf4e,contact,neutral,An arm meeting a wall. No bought drive is compared.,"Distinguish approach energy, contact timing and shaft twist across 336 emulated reaches"
+2028fe15,monitor,neutral,Reads real encoder traffic beside the monitor.,Listen to actual encoder traffic alongside the independent veto and flight recorder
+c879adc7,wheel,answers,A wheel must stop when its permission expires.,Enforce expiry before local balance renewal and define physical wheel challenges
+fd256088,contact,neutral,Rules for a small local retreat after contact.,Measure work and residual pressure before accepting a local retreat
+265ea2fa,wheel,neutral,Wheel start-up checks.,Verify wheel startup against passive roll and preserve common polarity failures
+a608393e,wheel,supports,Losing motor authority costs balance whichever drive is used.,Compare four balance estimators and expose the physical cost of losing authority
+8687d0b3,monitor,neutral,Repairs a timing screen and keeps the failure.,Separate serial pin timing from asynchronous eligibility and preserve the failed screen
+3c6b27f1,wheel,supports,A frozen shared sensor is still the hard case.,Keep commutation corrections out of measured speed and challenge shared wheel freezes
+1c0be992,fingers,neutral,Prepares the hand test.,Replay the frozen robotic hand benchmark in isolated build directories
+bd1e47e7,wheel,answers,Wheel balance runs through the real pulse code.,Replay closed-loop wheel balance through actual pulse code and test automatic sensor height inference
+546e2e90,wheel,supports,Eight wrong-torque cases remain.,Drive balanced wheels from their installed channels and retain eight wrong-torque failures
+ed759e73,output,answers,Moves a score from motor current to torque after the gears.,Derive an output tracking floor under both effort checks and add a bounded local torque task
+ecf56bfb,output,answers,Repeats the loaded torque task and keeps the failures.,Reproduce the loaded torque task and preserve wrong compensation and correlated measurement failures
+fe7b9433,wheel,supports,"A wheel warning cried wolf when the robot was held, as our watcher did.",Disqualify a wheel warning on held torque and preserve all 416 live replays
+c64e4157,wheel,neutral,Corrects a scope note.,Verify both rate domains against the frozen wheel overlay and correct its scope note
+b6d6e703,output,supports,"Gear friction, not current sensing, limits small torque changes.","Identify restrained drive intervals and presliding compliance, preserving failed precision proposals"
+6cd1fb1f,output,neutral,Fixes test rules before scoring.,Lock separate pressure qualification using held commands on either side of 50 Hz
+cf32c104,fingers,answers,"6,720 reference hand runs recorded.","Complete the predeclared 6,720 reference pairs and record partial controller decisions"
+060a9d09,wheel,supports,An independent wheel sensor is needed when all motor sensing freezes.,"Retain independent wheel travel under hot restraint, integrated permit and all-channel freeze"
+11ab716e,output,neutral,Fixes margins before scoring.,Lock the amplitude-specific margins and distinguish a reference mass from a torque standard
+1aa17b2c,output,supports,A joint torque standard can hide its own scale error.,"Compare load standards, signed lever measurements and hidden scale errors"
+05de0a28,fingers,neutral,Finds and keeps a one-tick grip instability.,Quantify a one-tick grip instability and cross-check sampled support motion independently
+35d7f5df,fingers,neutral,A local support reflex for the hand.,Bound a local support reflex and replay the two vertical loads independently of the deployed grip controller
+e18bba2b,coil,neutral,A coil in place of a wrist servo.,Check whether a coil can replace a wrist servo and preserve the broken-wire counterexample
+4b7eff01,fingers,changes,Rev D's ten-task hand score recounted at 91 % with weak slip recovery.,"Recount the ten manipulation tasks, distinguish loss of support from an early release and preserve every refusal"
+192e0f38,output,supports,"Torque scale, vibration and useful response are separate things.","Distinguish torque scale, vibration and actual useful response on fresh assemblies"
+b8e0694e,fingers,neutral,Wrist settling is not the same as stopping a fall.,Distinguish wrist settling from actually arresting a fall on the frozen hand panel
+a5933b17,output,supports,Keeps one wrongly admitted joint.,"Test fresh torque grades, preserve the admitted miss and the effects of changing loss"
+048e480a,fingers,supports,"False warnings from floor contact, the same weakness as our watcher.",Measure missing impulse through real detector histories and preserve false warnings due to floor support
+bc5c3fbf,coil,neutral,Tests a moving coil.,"Test a real moving coil against passive support, adverse sensing and travel"
+1a5eaa9a,leg,changes,"First landing task with impact, which we had said was not scored.",Specify an independent landing task and keep assumed motor inertia visible
+39af2fb2,brushed,supports,Swapping in a real motor broke the current target.,"Test brushed drive substitutions, transient current and failed pressure policies on both hands"
+1d8aa626,brushed,supports,"An outside current limiter fixes it, a small part beside the drive.",Compare individual pulse clipping under simultaneous timing and sensing errors and replay known failures
+21f0170c,leg,changes,Shows ground force rising with gear ratio.,Couple the commercial winding controller to heavy pulses and an unrestrained two-mass landing
+3ff28c67,leg,neutral,Test plan.,"Separate motion disagreement, electrical withdrawal and gravity-driven load transfer before testing"
+b1751bf9,leg,neutral,Test plan.,Freeze a passive support comparison after replaying the twelve original travel failures
+65bc565a,leg,neutral,Pins real brake sizes before the test.,Pin emergency-only brake sizes and timing limits separately from a hypothetical support
+757c5ed9,leg,answers,Faults and power loss while a leg is falling.,"Replay the power-off leg through winding decay and independent support, preserving shared sensor failures"
+9a26cf60,leg,supports,Removing the gates does not hold the load.,"Distinguish a motion disagreement, full gate withdrawal and a successful support transfer"
+4533f954,leg,neutral,Test plan.,Specify a separate analytic test for vibration after the shaft stops
+113a4a26,leg,changes,Real brakes catch 20 of 112 falls. Holding torque alone is not enough.,Check seven emergency brake sizes against early and delayed loss under their own weight
+167dcd3d,leg,supports,A locked leg can still bounce.,Separate body rebound from friction failure by analytically tracking 132 captured mechanisms
+0058b8ec,heat,neutral,Test plan only. No heat result yet.,"Freeze the hot winding, real transition and separated power budgets"
