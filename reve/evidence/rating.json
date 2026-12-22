@@ -1,0 +1,32 @@
+{
+  "baseline": "a16aeba982c757b4c649875311ef08153294c5ba",
+  "inputs": {
+    "reve/evidence/logic-groups.csv": "a6849dfe75d70475aab9382c7953942b83597de828ca77ede21f776d402dcd4c",
+    "reve/evidence/logic-streams.csv": "44c3628d250e4564f8bb4984dda8248425adab795653edb5076d09d564e24578",
+    "reve/evidence/logic_sensor.json": "c18b61afec84d097dfce11c24c21037964ba11e043bbadb2d92cee2812cfca98",
+    "reve/evidence/position-sources.json": "d65fff640419d2a2b6acc881cc5d6125f00ecd39c15cbbd006bb69ab1e87b7b0",
+    "reve/evidence/travel-drive.csv.gz": "d5dd28c1cf7638f587ff4bb3687b9446f1654aea54b3125f6c7a0a8e905b7c35",
+    "reve/evidence/travel-events.csv": "e1823ad1311526dda786b744966c3412aa1719251097ff17a8df556844f4cbe3",
+    "reve/evidence/travel-exposed.csv": "b4a30529e970f62a119d600df5bd98837668a9604c859a3f1a8e5b3e77fa4ddf",
+    "reve/evidence/travel_drive.json": "3760cda68a6ba2e1f28de84ecea9361968066b16b332a334307311fac20a2f33",
+    "reve/lab/disagree.py": "b82f1a3a46c54efb945421c60a51d056cc515effaa0d3fbf5f929d5a9bb0b429",
+    "reve/lab/rating.py": "61076579cb2bf8afc55f32f7c5c5aa6d28ba116be1242223e131ad52483e7c50",
+    "reve/lab/records.py": "813b8f5d267c87316b7493c6b4b634cb1a2608b6d07c06f5ec6374179a135a18",
+    "reve/lab/second_angle.py": "1c9431bf4b06c925973145c5533258ddb8f35b06c9e3c810ee8db34b8294a879",
+    "reve/reference/position.tsv": "798641f8fa6c9adc001f0f19cf3f88e0da01534170c03f1f9f022444d3b8c94b"
+  },
+  "outputs": {
+    "reve/evidence/rating-groups.csv": "7984de8691aa6030736f709c83ae93f9af3a0040af6d320be7879c0f91a46145",
+    "reve/evidence/rating-trials.csv.gz": "1ae01f54600cd4de595bc39bbba0d656018ff42554bbab0b662c6242655d6c65"
+  },
+  "python": "3.14.10",
+  "results": {
+    "limits": {
+      "OA": 60000,
+      "core": 28000,
+      "light": 8000,
+      "poll": 4000
+    },
+    "rows": 3096
+  }
+}

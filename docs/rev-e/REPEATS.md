@@ -1,5 +1,7 @@
 # A repeated position can betray a stalled reader before torque reverses
 
+**Updated speed check.** Of the 748 cases below, [712 also satisfy the primary reader speed screen](RATING.md). The original late decision remains in that set.
+
 **Compare new position words against the distance traveled on a second sensor.** The first [FPGA monitor](MONITOR.md) could wait too long for the two estimates to diverge. The proposed software check starts sooner when an absolute reader sends exactly the same angle, or just alternates between two neighboring values. It can withdraw permission. It cannot authorize motion.
 
 ## A small command can conceal a large tracking error

@@ -1,0 +1,11 @@
+group,reader,cases,above_speed,above_optical,premature_all,events,other,premature,optical,speed,inside,initial_late,late
+travel-drive,poll,688,128,12,53,195,493,17,3,36,139,0,0
+travel-drive,light,688,0,12,9,193,495,0,4,0,189,1,0
+travel-drive,core,688,0,12,7,197,491,0,4,0,193,0,0
+travel-drive,OA,688,0,12,6,195,493,0,4,0,191,0,0
+travel-drive,all,2752,128,48,75,780,1972,17,15,36,712,1,0
+logic-streams,poll,86,32,3,1,24,62,0,1,9,14,0,0
+logic-streams,light,86,0,3,0,27,59,0,1,0,26,0,0
+logic-streams,core,86,0,0,0,22,64,0,0,0,22,0,0
+logic-streams,OA,86,0,0,2,23,63,0,0,0,23,0,0
+logic-streams,all,344,32,6,3,96,248,0,2,9,85,0,0

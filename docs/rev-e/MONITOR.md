@@ -1,5 +1,7 @@
 # A small FPGA can independently withdraw a vote in time
 
+**Speed qualification.** Of the 96 hazard simulations below, [85 are within both shaft sensor screens](RATING.md). The others challenge the logic with data outside a sensor assumption.
+
 **Keep the digital veto on trial.** The simulated monitor withdrew permission before the first reversal or excessive peak in all 96 affected histories. One motor had only a single full switching period left after allowing for the vote. A frozen sensor at rest could still look correct. A second implementation running as processor code reached the same decisions. Neither result establishes that the motor or load will stop safely.
 
 [Actual logic](../../reve/controller/rtl/monitor.sv) · [faults by group](../../reve/evidence/logic-groups.csv) · [all 344 histories](../../reve/evidence/logic-streams.csv) · [wire timing and alternatives](WIRETIME.md) · [test contract](LOGIC-TEST.md)
