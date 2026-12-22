@@ -1,0 +1,9 @@
+# Give the supply its own clock
+
+**A 50 µs staircase does not model voltage falling inside a switching cycle.** Recheck [the supply faults](SAG-TEST.md) with a linearly falling supply and arbitrary start within a control interval. Keep artificial steps as fault challenges. Preserve the ordinary drive duties and sampling. Compare three different actions at the same point on each trajectory.
+
+- The ordinary drive receives the previous 50 µs sample of local supply. A separate comparison uses that value against 41.75 V. Count another complete control interval to disable the output. Do not assume the supply crosses the threshold by the first sample.
+- A proposed asynchronous path sees 40 V and removes drive after a combined further 2, 5 or 10 µs. This is an illustrative floor and total latency. Test the trade-off against the faster 41.75 V decision. Fixed comparator thresholds trade delay against nuisance trips. No detector implementation is presumed.
+- A fast stop can still leave the motor feeding a damaged supply. Compare ideal isolation onto the existing 470 µF capacitor against remaining connected to a falling, absorbing rail with 10 mΩ of series resistance. Include a deeper 8 V case. A permanent low voltage at imposed speed can overheat a winding without reaching a single peak limit.
+
+First replay a matched step and verify energy continuity. Refine the integration in both the powered and unpowered intervals. Use fresh paired motions in both directions and separate commands already beyond the approved envelope. Check the consequences of the time of arrival independently of the size of the fault. Score the highest phase current against the same 72 A research screen, keep the additional heat, voltage and current after cutoff, and record refusals and incomplete simulations explicitly. This is an imposed voltage and speed study. It contains no proof of a physical limit on rail slope, current, isolation timing, support or component stress.
