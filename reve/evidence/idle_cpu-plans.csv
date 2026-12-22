@@ -1,0 +1,19 @@
+scope,kind,sender,link,options,stable,passing,plan,cycles,free,control,post,slow,slow_post,screen
+baseline,optimistic,report_clock,wire,46656,46656,46656,10/2 10/2 10/2,12695,6505,1052,2311,887,1921,1
+baseline,optimistic,report_clock,extra,46656,46656,46656,10/2 10/2 10/2,13163,6037,1052,2155,887,1733,1
+baseline,table,report_clock,wire,46656,46656,1843,9/2 9/1 9/1,19091,109,644,1605,250,926,1
+baseline,table,report_clock,extra,46656,46656,24,0/2 0/1 0/1,18971,229,367,1172,32,521,1
+baseline,busy,report_clock,wire,46656,0,0,0/2 0/1 0/2,24298,-5098,,,,,0
+baseline,busy,report_clock,extra,46656,0,0,0/2 0/1 0/2,24766,-5566,,,,,0
+ordinary,optimistic,report_clock,wire,46656,46656,46656,10/2 10/2 10/2,12802,6398,1027,2286,857,1891,1
+ordinary,optimistic,report_clock,extra,46656,46656,46656,10/2 10/2 10/2,13270,5930,1027,2130,857,1703,1
+ordinary,table,report_clock,wire,46656,46656,412,0/2 11/0 11/0,19046,154,339,1300,30,706,1
+ordinary,table,report_clock,extra,46656,46656,0,0/2 0/1 0/1,19122,78,329,1144,-77,412,0
+ordinary,busy,report_clock,wire,46656,0,0,0/2 0/1 0/2,24480,-5280,,,,,0
+ordinary,busy,report_clock,extra,46656,0,0,0/2 0/1 0/2,24948,-5748,,,,,0
+periodic,optimistic,report_clock,wire,46656,46656,46656,10/2 10/2 10/2,12875,6325,1027,2286,857,1891,1
+periodic,optimistic,report_clock,extra,46656,46656,46656,10/2 10/2 10/2,13343,5857,1027,2130,857,1703,1
+periodic,table,report_clock,wire,46656,46656,69,0/2 9/1 11/0,19142,58,339,1300,30,706,1
+periodic,table,report_clock,extra,46656,45981,0,0/2 0/1 0/1,19218,-18,329,1144,-192,297,0
+periodic,busy,report_clock,wire,46656,0,0,0/2 0/1 0/2,24612,-5412,,,,,0
+periodic,busy,report_clock,extra,46656,0,0,0/2 0/1 0/2,25080,-5880,,,,,0

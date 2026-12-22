@@ -1,0 +1,7 @@
+# Keep an optional heat-sharing command confined to a hold
+
+**The first voltage shift cut the hottest parked chip by 0.75 W on average, but increased peak current in motion.** The 144 [initial runs](SHARING-TEST.md) used a separate selection group (9940–9945). Method 5 made the lowest worst local peak with zero gate floor or current comparison failures. Keep it as a comparator. Investigate a lower-cost version that declines when moving.
+
+1. Compare unshifted, method 5 and an additional standstill-only setting. Observe the electrical angular update, never the simulated speed. Suppress a new offset above 0.006 rad per 50 µs update. Test a fixed angle, a rotating H at the two speeds, release, braking and an external acceleration while at high current. Change the commercial M83's magnet strength, resistance, inductance and angle. Preserve setup and voltage refusals. Compare peak current, minima of the bootstrap supply, switched heat, average tracking error and signed bias at small demands.
+2. Test a simpler calculation if appending logic to the critical pulse would lose the [control schedule](DELIVERY.md). Measure actual compiled arithmetic and issue timing. Preserve the same pulse restrictions. A model that needs another clock or a control law that cannot run on time is an incomplete experiment.
+3. Preserve counterexamples, including phase lag, high ripple and manufacturing differences. Reserve further unseen devices before changing the selected setting. Require additional timing, sensor and physical evidence before any deployment.
