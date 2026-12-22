@@ -1,0 +1,104 @@
+{
+  "baseline": "a16aeba982c757b4c649875311ef08153294c5ba",
+  "inputs": {
+    "docs/rev-c/datasheet-log.md": "44a8948e59950beb88a9ad803a91c3e54fcb1d938b812129a34d74e250e5c046",
+    "docs/rev-e/REGION-TEST.md": "f9c25aecf16e7ce93b1c4a45d731ae82f8d2d367925345199e10270dadeef82b",
+    "revc/bus_time.py": "34616aaf6c63ef3bb711bac1653f6f6e191ecaaedd3efe6e72e7a462e6f5ac41",
+    "revc/messages.py": "96b0b49dd29c276f53e7864dbd5cbb040dbc587cd973513b0005750770c38747",
+    "revc/network/message.hpp": "9540eb48e4737a75eb44a0f550aa657d362d4c384a117113da3540dc4d2fa849",
+    "revc/network/route.hpp": "86022b2b281cc6f19f65e30b1c2f17f31c29b4b403d16ec077fb79c2183b8db7",
+    "revc/transport.py": "7818c3f8a3c228796ed8464ed058cd61861c14bd624466fd79a5ecade96d1083",
+    "reve/controller/pace_table.h": "1f4d35f77adb67f1c7cf74edbbc71397efaba8ea4bd3b95281a5c10af7cf3478",
+    "reve/controller/rhythm.h": "e7633b3e7ebde2e6e9f763bf399de8326a564f699d275a8b91e8a3e9b87217e7",
+    "reve/controller/stamp.h": "c28a66634d090614f2710fcf54f6cd2002ec54aa4edb1cb7d129c1d78cb270a2",
+    "reve/controller/standing.h": "7242c254419111bfc21122c93bb283ad092be43ea0117e9056c4b3557b0b640d",
+    "reve/controller/status.py": "84f6695fef6d043bc62b10adae4d46378c42c34cca2fff9d2f3db8ba9d2556e6",
+    "reve/evidence/region-sources.json": "cabe17d1a9a7fb78b06332665430239e09753c1865d2ca76c8367037cbc51e83",
+    "reve/evidence/regions.json": "edff9a0cf03eaef0119c7f8c576308f1ee7dc40ade5d526411c941a02d572bb1",
+    "reve/evidence/scope.json": "d3a25498daaf24ab6fec6af4eeb9781572efe54b2da268053e045bd2d972c701",
+    "reve/evidence/slip_clock.json": "6672d1f8260624183af9663ddf13d8269a8bbbe5de75c2907fc4daff7bc92ae9",
+    "reve/evidence/timer_table.json": "11d5f93fb09ba4f3d53ebb321dfa79174263344a6c90a9cd27186be51482a10b",
+    "reve/lab/array_run.cpp": "c8cdb9014bdc4fff533bbdbf968ffb6bbf7c020f817ed5ead1728606ff59f43c",
+    "reve/lab/array_test.py": "b5d6bf23f91f26e5307f14bcf0b1318f7052f29032389c9b2046886bc83d3869",
+    "reve/lab/coast_compare.py": "8b4c21a44b6e5b837e535f22639ea8b995b81b389f18f7895a7d77a74eef354e",
+    "reve/lab/cohort.py": "ab51de360d624ca16fdd92b45177cb499a31b19ec059e2e0a5970eb012f94179",
+    "reve/lab/compile.py": "ebf690151962c3a329eeb41e6b66eca870655fd8b7a249537c04e7af512ee9a2",
+    "reve/lab/records.py": "813b8f5d267c87316b7493c6b4b634cb1a2608b6d07c06f5ec6374179a135a18",
+    "reve/lab/regions.py": "609e5463e1eca34225d6f36b53d0afca36132d9675a33ebf3aacc08b5755486e",
+    "reve/reference/contract.json": "0ad5c0de1515498ffd78f25226f82ca21d9b455d93ae0e089bb80f8207d42d02"
+  },
+  "outputs": {
+    "reve/evidence/array-messages.csv.gz": "52d1a5a3c69ef2abb49f8f1fc5832eb9237ebde169675e70d0884f45d9e16384",
+    "reve/evidence/array-options.csv": "fa3db41d61d05833214e1ef4d9c0a07c95d42a9d9197eeb47a75b77dabea6e03",
+    "reve/evidence/array-spread.csv": "d8a354d35e0e6ce4f8e3979d71ee138b8581ad2c47051f7c583c28623c0f1cae",
+    "reve/evidence/array-units.csv": "bab0803e7f4ebf8d0518708a3ff70dd23457e97acb5cc79cdf55cf37b872c7b8"
+  },
+  "python": "3.14.10",
+  "results": {
+    "compiler": {
+      "binary_sha256": "f04191f6a7b2cd7d9a62e1745872b8a6088791e5af6955488c69c9b2c4668bc9",
+      "compiler": "16.2.1",
+      "flags": [
+        "-std=c++20",
+        "-O3",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-Wshadow",
+        "-fno-fast-math",
+        "-ffp-contract=off"
+      ]
+    },
+    "runs": {
+      "alternating_24": {
+        "counts": "8c3f1768440e45de9b8732cdddeceef449a411ef5d89e2762c0f4aa1955f99c4",
+        "dist": "5f3fd8e5f8561d06e1c2640cb7e6efe7ab879bbadccc4cd35c1da5e0d79faa39",
+        "in": "84a0fd7a8aaf542717793baeb73c845c46d64a4933b2069263a69a8f61c1dbc7",
+        "log": "dc1ed0968c95faffb192bfe13d65a8a84acafe227725967c0c68aa95732ac297"
+      },
+      "alternating_48": {
+        "counts": "abe3d53cc685f8883539ef0cdebfe173fb8f1df862259527e7333d49d46fa5a4",
+        "dist": "e6a55f6c7d50898dbc7dd1093d19bf73e493dc853947d4e15bca78336c339dfc",
+        "in": "c8a0eba5ba1de5ee751e7643433b5219f5bcdedbb4dd0416f9428c9aef7aa13a",
+        "log": "43ed79067735addec7954fc299c6baec94fb430ec595ef472013909000253293"
+      },
+      "opposed_24": {
+        "counts": "dfa1efff7735af7347eecd01c82994707fc9413667250f0a1ad0506e5bddc6d6",
+        "dist": "76d0c4c8c0b22565c77ee0968849c9f3ec0474f73eef1bfef40d82a2130bef3a",
+        "in": "4d0c8cada273ad684e1feafc3ca73b5d13c559ec20a9a535799a19d4599f28c9",
+        "log": "c59eb7b37291330b4dd9ce069bf49806a403c72f377acc54035712b1a9700526"
+      },
+      "opposed_48": {
+        "counts": "fbfe05e768f761ddb5accf4d0edcdab7bd3fbb27efe44746f62bfe33afd3f2ae",
+        "dist": "2bfacfbe527b52b2f9827c90f640cbf49ff0afb4df82349ead02818cd93c14a0",
+        "in": "91bf503e225063b4a72dbe4dc5833b43f96708fb50d3a14899eb18f5405dc9e0",
+        "log": "6ab78669f8dd43f5c4a67f2fa2643102b5d75c7e1c76816e51e930362b05585a"
+      },
+      "paced_24": {
+        "counts": "b7f4a4c61d5b6383aa82c7462d1cda7625919132a00da649cff26f1f476e49fb",
+        "dist": "bb30c120f9c376bb7ebb98ba9929bdc1b147e434e792640c995426b577512524",
+        "in": "bcc197447a09695a46fe7baae58e93a48b864cf1d616a83f9154635356562fbd",
+        "log": "7ff3c76407f7ba372e502a9bfa785fa29f1a49b91fa9dd2f8ce6bd064de99906"
+      },
+      "paced_48": {
+        "counts": "eedb743ac6eef0aef1d69aefa68263b166a4c30204b23c51bcec14d47dbd29c4",
+        "dist": "8650ad69a3cdfd2b40ef28c2a43b4c87922b9644ab682663194123d1ba183679",
+        "in": "f9933cba2601d46bad585276cc579569f52eab515f88a76c4e3edc37d95eeafa",
+        "log": "2470ba58dd7137a03151f427b02c396ae9c4415062cb4a30a75a0a03fca11c3c"
+      },
+      "undetected_24": {
+        "counts": "102a3d91dcd4342b23184f30c46f6312ec50ff619634cb77aa9aecfdcefb4978",
+        "dist": "2123bfe64ebe2289d3d2fd74183884ea124b0af2e9df72dff2821e294eb76bb9",
+        "in": "aaa36f93526cfe197a84f8c7d35c5f187922df6b53090ac072814cf081cb9ad7",
+        "log": "2ade39ccca1298860d42e9195f2b87970ad527a1b3e10f4b2968ead9be30ae00"
+      },
+      "undetected_48": {
+        "counts": "ec82134446adc73c614ae64ae6b7c6d1e36cba2a4a61e98147c3be42bb221af0",
+        "dist": "824bb2b27e78574584bb3ac81f19a47d5ab5762c70f28cd2d3158fd4c044e12c",
+        "in": "e40226d5ae2839453e3efdc578e28c012d93de6bb256a92771046a87d69a12fd",
+        "log": "5980d7bc560fd37e1c4f563435a481d47deb951344fff5e161c7c4a7b71fdd0e"
+      }
+    }
+  }
+}

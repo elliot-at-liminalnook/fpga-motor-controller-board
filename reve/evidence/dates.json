@@ -1,0 +1,43 @@
+{
+  "baseline": "a16aeba982c757b4c649875311ef08153294c5ba",
+  "inputs": {
+    "docs/rev-e/TIME-EVIDENCE-TEST.md": "e60264c0f4cfb722bb383b243fc8213ffe9815d9e04c47b23a9695da91ffdb53",
+    "reve/controller/time_evidence.h": "801925c3878bbdd15e8438f86b6aef2f9f1d2ab6bfe353c88e3496f3d5cfa943",
+    "reve/evidence/array.json": "c69f4493ea2f5fa12039a05872507ff3cc0bdb51f88c4e661413b2f4a4782a4c",
+    "reve/lab/coast_compare.py": "8b4c21a44b6e5b837e535f22639ea8b995b81b389f18f7895a7d77a74eef354e",
+    "reve/lab/cohort.py": "ab51de360d624ca16fdd92b45177cb499a31b19ec059e2e0a5970eb012f94179",
+    "reve/lab/compile.py": "ebf690151962c3a329eeb41e6b66eca870655fd8b7a249537c04e7af512ee9a2",
+    "reve/lab/records.py": "813b8f5d267c87316b7493c6b4b634cb1a2608b6d07c06f5ec6374179a135a18",
+    "reve/lab/time_evidence.c": "dc5ce5dd074def81efaf9c7550e5febeb0345f9e8422fcd498a2b6ea8af9890d",
+    "reve/lab/time_evidence.py": "dcd79d723461cb93be4ac43452cefa616032317e4caa45c0ce0452cf98e7c330",
+    "reve/reference/contract.json": "0ad5c0de1515498ffd78f25226f82ca21d9b455d93ae0e089bb80f8207d42d02"
+  },
+  "outputs": {
+    "reve/evidence/dates-choices.csv": "cdcb518a1d0f24072a5013f34a3165b31a63357b7091931d15af26e89953eb3b",
+    "reve/evidence/dates-paths.csv.gz": "5f4fdc1e98489bf6b9d18a22f527fca380d7daca27fb7f62642d35402cb9c1d7"
+  },
+  "python": "3.14.10",
+  "results": {
+    "cases": 5200,
+    "compiler": {
+      "binary_sha256": "8aac907d6fbf40394b424b5fa4a2ad1aa291dac7d3a0315c5b415c1f5ace1287",
+      "compiler": "16.2.1",
+      "flags": [
+        "-std=c17",
+        "-O3",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-Wshadow",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-fPIC",
+        "-shared"
+      ]
+    },
+    "epochs": 400,
+    "events": 416000,
+    "paths": 16000
+  }
+}

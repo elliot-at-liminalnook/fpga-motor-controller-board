@@ -1,0 +1,15 @@
+# Which link preserves motion when the host asks for diagnostics?
+
+**Test complete delivery to the last motor, including the local buses.** Use the [existing targets](EVALUATION.md) and the actual [larger recorder](CAPTURE.md). The comparison must distinguish a reserved window from a measured guarantee. No system in this study has physical timing evidence.
+
+## Account for work and data age
+
+- Every millisecond supply a 48-byte command per axis, capture a 48-byte state at the new boundary and return it. The last command must be checked by 945 µs. State must reach the host by 1 ms. Reserve independent time and supply-management traffic. Include framing, priority and nonpreemptible transfers. Count topology and local fanout. Compare single-motor islands, pairs and larger groups at 24 and 48 motors.
+- Use a 16-byte envelope with two 16-byte records for the original comparison. Also test two complete 36-byte replies with a 16-byte envelope (88 bytes). Include no streaming, rotating half groups, full streams, and unsolicited readout pressure. Reserve the last completed pair per axis before the period. Count age explicitly if the readout falls behind. Do not promise streaming of every sample at 60 kHz. Preserve requests and responses under a bounded service and show loss at overload. A stalled reader must not create a control backlog.
+- Rank motion and timing before log completeness. Use independent per-axis scheduling or an isolated regional interface, explicit processor and transfer assumptions, and fixed reservations that do not depend on diagnosis. Compare the earlier [bus calculation](../rev-c/FLEET.md), 1/5 Mbit/s CAN FD, a gigabit trunk with 100 Mbit/s local ports, and 100 Mbit/s EtherCAT. Include realistic frame occupancy, loss of a grant, retransmission or damaged packets, slower processors and a competing packet already in transit. Do not count a second uncosted network as free.
+
+## Measure alignment in physical time
+
+Exercise the new controller's actual [standing permission](STANDING.md) alongside the [existing motion receiver](../rev-c/COMMANDS.md). Keep the two distinct deadlines, interpolation, session binding, local clock and per-axis independent loss response. Inspect every applied epoch as well as the last valid sensor aperture and frame center. Use 24 and 48 motors, at least a million periods each, clock uncertainty up to 1,200 ns per endpoint, clock-rate variation up to ±100 ppm, capture quantization, counter wrap, startup and [timing adjustments](TEMPO.md). Include static opposed errors and packet saturation. Require ≤5 µs separation for both command application and measurements. Keep the latency to the first useful physical response distinct from the execution of a scheduled command.
+
+Compare at least two physical timing routes. Inject loss of quality, slow clock drift or path asymmetry falsely stamped healthy, stale or replayed configuration, packet damage and external stop. Require visible refusal or declared limited behavior. Keep every failure including those caused by optimistic timing reports. A cyclic redundancy check detects accidental damage. It supplies no sender authentication.
