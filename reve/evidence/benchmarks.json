@@ -1,0 +1,20 @@
+{
+  "baseline": "a16aeba982c757b4c649875311ef08153294c5ba",
+  "inputs": {
+    "docs/rev-e/SURFACE-TEST.md": "894595fb94cbf7f74b5b6a7279256f18f01488f734d3a4ae6a76957a42752c6b",
+    "reve/evidence/surface-sources.json": "7a87aaf4a0adaf39ef1e89aa2d4ed33aa8d7039e4a374e21ffc949fc2276adc3",
+    "reve/lab/coast_compare.py": "8b4c21a44b6e5b837e535f22639ea8b995b81b389f18f7895a7d77a74eef354e",
+    "reve/lab/records.py": "813b8f5d267c87316b7493c6b4b634cb1a2608b6d07c06f5ec6374179a135a18",
+    "reve/lab/sources.py": "82687ecdc4b5a65320c7af4d2927996d40ccce9acf11c86c2ae26612d1d96131",
+    "reve/lab/surface_data.py": "aa3378dd6414f4f29ec219e813bf9e63d986288b3d25fb2e0d74e136bb3f3684",
+    "reve/reference/surface.tsv": "cdc11a4c6bcb83ab481af245a6a85df51f7d1ce3f2cde51756d772e876428741"
+  },
+  "outputs": {
+    "reve/evidence/benchmarks-case.csv": "1026e4cc8fd2c0f071a679f3d9febeb4a9fc05f748c7c1ed30e2fe608a8c55fa"
+  },
+  "python": "3.14.10",
+  "results": {
+    "markers": 78,
+    "renderer": "pdftocairo version 26.12.0"
+  }
+}

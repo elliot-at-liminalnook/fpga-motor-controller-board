@@ -1,0 +1,139 @@
+{
+  "baseline": "a16aeba982c757b4c649875311ef08153294c5ba",
+  "inputs": {
+    "docs/rev-e/POWER-TEST.md": "f474ef4d7d316ff5ca1841f8309099fa22641beb167f534e2c0b625e40b4b748",
+    "revc/commutate.py": "0cde58ab46c131a25c103a8c3a0ca5b20997b28823e7948cfdf122d8a22d5ffa",
+    "revc/device_model.py": "2664ae4eaef7e914f95aa087be4bffc39201ab16aaa076f28eec048bb3d1ddbb",
+    "revc/drive_heat.py": "2cfea406678a3808dcaa6111541616e4b1f9f551799ce48f922797f70eadb5f4",
+    "revc/driven.py": "9ca8734bc8e9e24ec50ef993aaa3f66ecbc016f63412630938b575d2a43f8718",
+    "revc/driver_curve.py": "1f51511530dfc01a58b07e677066efb69cf9b68586d88313862824ca7bd93c91",
+    "revc/edge_check.py": "4c3f6d3ac17a3d1e1470b1f964432c223f432f193d47288ce5015dc5feb160b8",
+    "revc/edge_dc.py": "7e0aef4ddf18303c141c177af31315092e4f023c4ae2b860097e7a96b10a3ee9",
+    "revc/edge_map.py": "959771fb90bf45bb629652988834c4261cf0e4109db0f74ca35163f252450837",
+    "revc/edge_settle.py": "9c06034e447fbb92ac4f502ac37c619df03330b7aedfc6dde4efb6c2744c1e4d",
+    "revc/edge_start.py": "6b8031f30b56e2e7f3a933ef6a268258e5036bf2bf08d9db83a70c8782011db6",
+    "revc/edge_trade.py": "5076fb14a09fb63f617125eb8bf76c7b12846b57cf625f29cca9c52fd1a18b12",
+    "revc/event_pair.py": "6a25f3d477b82c1ed2d9cbba1e932075bb832c32758d773f33aa3965ac5e7932",
+    "revc/evidence/driver-curve.json": "70bf6209cf593249288fdc63b77a0f36d0f8331053dc00d65def0da9f317197b",
+    "revc/evidence/pack-edges.csv": "73f7bfb713cf57eec505d7efed648e201467542d1a35e9eeeebea0f31034bdaa",
+    "revc/evidence/pack-edges.json": "76510bea23c8e96a31671c57d85e3b697c606a6e4a4d7001cbd2a9b9a9f58b66",
+    "revc/gate_choices.py": "ad385bd3f10e718b9c41d52eb13efbf4e7114feab601f6e3e56adbfa460944d7",
+    "revc/gate_grid.py": "e6bb115d722802a1d6427db632abf57e304ddc9f0909438909b117b474500006",
+    "revc/heat_map.py": "057eed7844f21dcee8f49425b67eead71c26b8350bf9cefbfdf7e6835248d99b",
+    "revc/pack_edges.py": "7c45b87fe0462ee1b19a315760dd0b11decd5ce22f41c00f2eeccae375e8d34f",
+    "revc/reference/stage-switches.csv": "08642cd88f6bdb3f28cb8a340a0805db735131f5a1f4f6041dfcabc09217713d",
+    "revc/spice.py": "0b939e1735c24ed5a230f0aaa48d1683eb492bb2960f1a5b1d6ea267279e7b5b",
+    "revc/transistor.py": "815faf37b6427d5e64ba2b93071ba32c8fb6de93c4fd97e277e548b07c87d82b",
+    "reve/lab/coast_compare.py": "8b4c21a44b6e5b837e535f22639ea8b995b81b389f18f7895a7d77a74eef354e",
+    "reve/lab/load_line.py": "2694a50b87ef05ff01bc32227eac13ba6fd210b52e9a3e776e89d683d1040fb9",
+    "reve/lab/open_spice.py": "0a0a83cd62ec11d0b1528e38ecfadd98b50aafde8d7598bd1ad777bbb3a276c9",
+    "reve/lab/records.py": "813b8f5d267c87316b7493c6b4b634cb1a2608b6d07c06f5ec6374179a135a18"
+  },
+  "outputs": {
+    "reve/evidence/line-cases.csv.gz": "8721fbdcaed9721f63c69bbc9fe2eeb613768ad2f26c511832748ede678e3555",
+    "reve/evidence/line-check.csv": "cde85c125cdd970e22be5a055f425e148d5e021fc97fe63279bea7291e01c8bc",
+    "reve/evidence/line-replay.csv": "cc2fbee4516f1007a34eefddf264bd1c90eb10f16fa2bcfa43cb258c83ddc7ba"
+  },
+  "python": "3.14.10",
+  "results": {
+    "changed": 0,
+    "discrepancies": 0,
+    "grid": [
+      -72.0,
+      -68.0,
+      -64.0,
+      -60.0,
+      -55.0,
+      -50.0,
+      -45.0,
+      -40.0,
+      -35.0,
+      -30.0,
+      -25.0,
+      -20.0,
+      -15.0,
+      -10.0,
+      -7.0,
+      -5.0,
+      -4.0,
+      -3.0,
+      -2.0,
+      -1.0,
+      -0.5,
+      0.0,
+      0.5,
+      1.0,
+      2.0,
+      3.0,
+      4.0,
+      5.0,
+      7.0,
+      10.0,
+      15.0,
+      20.0,
+      25.0,
+      30.0,
+      35.0,
+      40.0,
+      45.0,
+      50.0,
+      55.0,
+      60.0,
+      64.0,
+      68.0,
+      72.0
+    ],
+    "solves": 128,
+    "sources": {
+      "device": {
+        "changes": "Parameter evaluation and behavioral charge translation. No deck distribution.",
+        "lines_SHA256": "d0a349cb3c8b20eb02b040f5a605a846c1478196a6b38f95a0a779e503398b99",
+        "model": "EPC2361 TSPICE 1.00 (03/07/2024)",
+        "operators": "2664ae4eaef7e914f95aa087be4bffc39201ab16aaa076f28eec048bb3d1ddbb",
+        "origin": "Public model text via EPC product page. Normalized lines, not publisher binary.",
+        "owner": "Efficient Power Conversion Corporation, all rights reserved",
+        "url": "https://epc-co.com/epc/documents/spice-files/TSPICE/EPC2361_V0_TSPICE.sp"
+      },
+      "driver": "70bf6209cf593249288fdc63b77a0f36d0f8331053dc00d65def0da9f317197b",
+      "software": {
+        "commutate.py": "0cde58ab46c131a25c103a8c3a0ca5b20997b28823e7948cfdf122d8a22d5ffa",
+        "driven.py": "9ca8734bc8e9e24ec50ef993aaa3f66ecbc016f63412630938b575d2a43f8718",
+        "driver_curve.py": "1f51511530dfc01a58b07e677066efb69cf9b68586d88313862824ca7bd93c91",
+        "event_pair.py": "6a25f3d477b82c1ed2d9cbba1e932075bb832c32758d773f33aa3965ac5e7932",
+        "gate_grid.py": "e6bb115d722802a1d6427db632abf57e304ddc9f0909438909b117b474500006",
+        "spice.py": "0b939e1735c24ed5a230f0aaa48d1683eb492bb2960f1a5b1d6ea267279e7b5b",
+        "transistor.py": "815faf37b6427d5e64ba2b93071ba32c8fb6de93c4fd97e277e548b07c87d82b"
+      },
+      "solvers": {
+        "exe": "/nix/store/xmcdxf82pwjly2chykywmqw6aryf8jwp-xyce-7.10.0/bin/Xyce",
+        "ngspice": {
+          "contributors": "ngspice team and Berkeley",
+          "license": "Berkeley and component notices in the ngspice distribution",
+          "package": "ngspice 47-1",
+          "sha256": "3e0f126c93dc66ac2b80ac3043eba5c57b0ee545aa323cdc06f59b3d86f6a70e",
+          "upstream": "https://ngspice.sourceforge.io/"
+        },
+        "nix_pins": {
+          "nix_runtime.py": "c5d42eab7a0d5a183e5a2cbe3e7180ca7d6bead853410317a6648fcd3a24ed0c",
+          "provenance.py": "63b5fad11876f3933b48b93360b810c4201a7212dc76c12a1fc45084104afe36",
+          "xyce-runtime.json": "577d9c47ef8d7ce629755296c76c29fe314e5a2cf5b56654a12c1acdd286057a"
+        },
+        "packages": 17,
+        "xyce": {
+          "authors": "National Technology & Engineering Solutions of Sandia, LLC and Xyce contributors",
+          "commit": "a592a42ae7472151d1c8e3bca0ca62d27476f2f3",
+          "git_tree": "36a2f69ed8a0731e879c86636ed5b308b4f3f7ee",
+          "github_verification": "unsigned",
+          "license": "GPL-3.0-or-later",
+          "notices": {
+            "COPYING": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+          },
+          "sha256": "db520c6376f8acda00ea87fae62da9af355b4e62448ef3aa947259a96d5cd882",
+          "url": "https://github.com/Xyce/Xyce",
+          "version": "Release-7.10.0"
+        }
+      }
+    },
+    "warnings": 0
+  }
+}

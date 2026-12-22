@@ -1,0 +1,19 @@
+{
+  "observed_utc": "2026-12-22",
+  "sources": {
+    "epc91124": {
+      "id": "epc91124",
+      "locator": "EPC91124 guide 2026 pp. 3–4, 7–10. Figure 8 steady case rise and Figure 11 ten-minute duty test. Figure 11 peak label conflicts with pp. 8–9.",
+      "sha256": "a69d73a24c5084cd62348a3a496a37e481e423fe8d0badef55970a3ab990738a",
+      "type": "pdf",
+      "url": "https://epc-co.com/epc/portals/0/epc/documents/guides/EPC91124_qsg.pdf"
+    },
+    "epc91202": {
+      "id": "epc91202",
+      "locator": "EPC91202 guide 2026 pp. 3–4, 7–10. Figures 9–11 steady state, ten-second tests and underside sensor.",
+      "sha256": "70e430d545c741f195c27e3456a64c0b7f925fa0cffdc454f0ddd8d34ddedc76",
+      "type": "pdf",
+      "url": "https://epc-co.com/epc/portals/0/epc/documents/guides/EPC91202_qsg.pdf"
+    }
+  }
+}

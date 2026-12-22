@@ -1,0 +1,35 @@
+{
+  "baseline": "a16aeba982c757b4c649875311ef08153294c5ba",
+  "inputs": {
+    "docs/rev-e/SURFACE-TEST.md": "894595fb94cbf7f74b5b6a7279256f18f01488f734d3a4ae6a76957a42752c6b",
+    "revc/edge_final.py": "661651c10bfb64c8fa9e86db453753e218b54d18117cd78f51a630b4c4040db8",
+    "revc/evidence/edge-settle.json": "84a590e2f1a483fd2b8e54a8d1178078c9514ec501f64772fcac25fd586cb72e",
+    "revc/heat_map.py": "057eed7844f21dcee8f49425b67eead71c26b8350bf9cefbfdf7e6835248d99b",
+    "revc/reference/stage-prices.csv": "d99ee19f293591f48ce2bbc52ec88156d5f0975a145e84d8abd38faa3e927e1e",
+    "revc/reference/stage-switches.csv": "08642cd88f6bdb3f28cb8a340a0805db735131f5a1f4f6041dfcabc09217713d",
+    "revc/stage.py": "c33a79664e100bf1a9e82dc70ba074e38a84f720ce103fa9b5cc2a7a8196a20a",
+    "reve/evidence/benchmarks-case.csv": "1026e4cc8fd2c0f071a679f3d9febeb4a9fc05f748c7c1ed30e2fe608a8c55fa",
+    "reve/evidence/benchmarks.json": "44f9d7512dd3b2a107daede0682729f01315dfbfba26eb124e70881f689e6abb",
+    "reve/evidence/surface-sources.json": "7a87aaf4a0adaf39ef1e89aa2d4ed33aa8d7039e4a374e21ffc949fc2276adc3",
+    "reve/lab/coast_compare.py": "8b4c21a44b6e5b837e535f22639ea8b995b81b389f18f7895a7d77a74eef354e",
+    "reve/lab/measured_cooling.py": "31ab551b8aae17b61de04fed8359fd7bc6693af6b9d5209e1b081465f712add4",
+    "reve/lab/records.py": "813b8f5d267c87316b7493c6b4b634cb1a2608b6d07c06f5ec6374179a135a18",
+    "reve/lab/sources.py": "82687ecdc4b5a65320c7af4d2927996d40ccce9acf11c86c2ae26612d1d96131",
+    "reve/lab/surface_data.py": "aa3378dd6414f4f29ec219e813bf9e63d986288b3d25fb2e0d74e136bb3f3684",
+    "reve/reference/surface.tsv": "cdc11a4c6bcb83ab481af245a6a85df51f7d1ce3f2cde51756d772e876428741"
+  },
+  "outputs": {
+    "reve/evidence/cooling-groups.csv": "fa03cd7b754a1d057b832ac78ad21c679655661fc37f0937ee640f766484b3f0",
+    "reve/evidence/cooling-models.csv": "efd9f1d8f4bacde6371aac9fc58c5cf23365ca572d459e66450d1fda873bdd17",
+    "reve/evidence/cooling-ten.csv": "2da27ce4a6b463365c831e81d9913487ef8a3f5639329a4f3ee4f60c89f6fb8a",
+    "reve/evidence/cooling-units.csv": "abc700f60f20fad56b985c2362bce3713ed2bf435ffd67243a269a9491fe246d",
+    "reve/evidence/cooling-values.csv.gz": "c1e652f4d3369a12434f653ffb3753fd35151e478a81831ef7a17dabe8b4777c"
+  },
+  "python": "3.14.10",
+  "results": {
+    "cross": 648,
+    "fits": 48,
+    "predictions": 1296,
+    "withheld": 432
+  }
+}
