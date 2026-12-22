@@ -645,3 +645,21 @@ python3 -Bm reve.lab.joint_theory
 python3 -Bm reve.lab.authority_floor
 python3 -Bm unittest reve.tests.test_effort reve.tests.test_torque_math'
 ```
+
+## Wheel loss, joint dynamics and force qualification
+
+**A good current waveform can still give a poor mechanical result.** See the [overload and gear tests](../docs/rev-e/DELIVERED.md), [spring obstruction](../docs/rev-e/COMMAND-BOUND.md), [calibration](../docs/rev-e/PRESLIDE.md) and [rejected voltage warning](../docs/rev-e/MOVEMENT.md). These require existing movement and angle receipts. The heavy queue also covers new C++ builds. Arbitrary applications do not need the fixture code.
+
+```sh
+python3 -Bm reve.lab.sources friction
+python3 -Bm unittest reve.tests.test_movement reve.tests.test_effort reve.tests.test_torque_math reve.tests.test_stand reve.tests.test_material
+QTHREADS=1 QTIMEOUT=7200 revc/force/affordable/team/q bash -ec '
+    python3 -Bm reve.lab.movement selection --workers 4
+    python3 -Bm reve.lab.movement confirmation --workers 4
+    python3 -Bm reve.lab.joint_theory
+    python3 -Bm reve.lab.authority_floor
+    python3 -Bm reve.lab.joint_cases --workers 4
+    python3 -Bm reve.lab.check_preslip
+    python3 -Bm reve.lab.mesh_cases --workers 4
+'
+```
