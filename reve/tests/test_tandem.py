@@ -82,3 +82,46 @@ class Transfer(unittest.TestCase):
         self.assertEqual(float(winner['K']),4000.)
         self.assertEqual(float(winner['C']),300.)
         self.assertLess(65.-float(winner['max_mm']),.25)
+
+    def test_transient_disagreement_and_coupled_failure(self):
+        tests=rows('arrest-votes')
+        healthy=[u for u in tests if u['case']=='base']
+        self.assertEqual(sum(r['mode']!='0' for r in healthy if r['adversary']=='single'),0)
+        for name,n in [('reverse',468),('unsynced',137),('200um_at_200N',53),
+                        ('500um_at_200N',386),('1mm_at_200N',460)]:
+            group=[r for r in healthy if r['adversary']==name]
+            self.assertEqual(len(group),468)
+            self.assertEqual(sum(r['mode']!='0' for r in group),n)
+        self.assertEqual(sum(u['miss']=='1' for u in tests if u['adversary']=='shared'),280)
+        freezes=[r for r in tests if r['case']=='stuck' and r['adversary']=='single']
+        self.assertEqual(len(freezes),228)
+        self.assertTrue(all(r['caught']=='1' and float(r['latency_ms'])<=4.501 for r in freezes))
+        self.assertEqual(sum(r['miss']=='1' and r['adversary']=='single' for r in tests),8)
+
+    def test_passive_transient_and_no_support(self):
+        data=rows('arrest-runs')
+        self.assertEqual(len(data),3716)
+        self.assertEqual(len(rows('arrest-excluded')),12)
+        for a in data:
+            self.assertLess(float(a['eerr_J']),5.e-15)
+            self.assertLess(float(a['merr_J']),2.e-10)
+            e=47.e-6 if a['path']=='small_link' else 470.e-6
+            self.assertAlmostEqual(float(a['added_J']),.5*e*(float(a['v_steady'])**2-42.**2))
+            if a['captured']=='1':
+                self.assertEqual(a['static_ok'],'1')
+                self.assertEqual(a['stroke'],'0')
+                self.assertEqual(a['end_contact'],'1')
+                self.assertLess(float(a['end_mm_s']),30.)
+        cohort=[a for a in data if a['case']=='stuck' and a['panel']=='fresh']
+        for path,total in [('free',0),('damp',0),('spring',0),('initial',216),
+                           ('selected',212),('ten',147),('slow',71)]:
+            group=[r for r in cohort if r['path']==path]
+            self.assertEqual(len(group),216)
+            self.assertEqual(sum(int(r['captured']) for r in group),total)
+        self.assertEqual(sum(a['path']=='small_link' and float(a['high_V'])>65. for a in cohort),9)
+        self.assertLess(max(float(a['high_V']) for a in cohort if a['path']=='selected'),45.70)
+        baseline={a['id']:a for a in data if a['path']=='selected'}
+        for a in data:
+            if a['path']=='fine':
+                for k,tol in [('high_V',.012),('compression_mm',.0001),('ground_N',.002),('load_N',6.5)]:
+                    self.assertAlmostEqual(float(baseline[a['id']][k]),float(a[k]),delta=tol)

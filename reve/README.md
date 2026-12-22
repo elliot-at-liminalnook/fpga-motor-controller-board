@@ -663,3 +663,76 @@ QTHREADS=1 QTIMEOUT=7200 revc/force/affordable/team/q bash -ec '
     python3 -Bm reve.lab.mesh_cases --workers 4
 '
 ```
+
+## Recheck physical calibration and the small change tests
+
+Use the preserved [qualification](../docs/rev-e/FINE.md), [scale](../docs/rev-e/MOMENT.md), [actual output](../docs/rev-e/LOADED-SCALE.md) and [independent wheel observation](../docs/rev-e/RIM.md). Run the motion and stand steps first. These tests retain the wrong admission and slow calibration cases.
+
+```sh
+QTHREADS=1 QTIMEOUT=10800 revc/force/affordable/team/q bash -ec '
+    python3 -Bm reve.lab.sources moment
+    python3 -Bm reve.lab.rim --workers 4
+    for part in proof fit test
+    do python3 -Bm reve.lab.rim_logic "$part"
+    done
+    for lot in selection challenge confirmation
+    do python3 -Bm reve.lab.qualify_effort "$lot" --workers 4
+    done
+    python3 -Bm reve.lab.moment
+    python3 -Bm reve.lab.scale_work --workers 4
+    python3 -Bm unittest reve.tests.test_grading reve.tests.test_metrology reve.tests.test_scale_work reve.tests.test_ring'
+```
+
+## Follow the ten tasks through grip recovery and current limiting
+
+Complete both hand panel roles above first. The [recount](../docs/rev-e/GRIP.md) includes the difficult shared subset. The [vertical axis](../docs/rev-e/BOUNCE.md), [moving coil](../docs/rev-e/DRIVEN.md) and [fall estimate](../docs/rev-e/FALL.md) remain counterfactuals. Reproduce the [brushed drive](../docs/rev-e/GRIP-DRIVE.md) and [individual pulse checks](../docs/rev-e/CHOP.md) without refreshing the original commercial observations.
+
+```sh
+QTHREADS=1 QTIMEOUT=14400 revc/force/affordable/team/q bash -ec '
+    for name in settle voice brushed
+    do python3 -Bm reve.lab.sources "$name"
+    done
+    python3 -Bm reve.lab.grip_score
+    python3 -Bm reve.lab.settle
+    for stage in challenge confirmation
+    do python3 -Bm reve.lab.bounce "$stage" --workers 4
+    done
+    python3 -Bm reve.lab.coil
+    python3 -Bm reve.lab.driven
+    python3 -Bm reve.lab.suspended --workers 4
+    python3 -Bm reve.lab.descent --workers 4
+    python3 -Bm reve.lab.brush
+    python3 -Bm reve.lab.brush_trials --workers 4
+    for study in brush_catch chop
+    do
+        for stage in selection challenge confirmation
+        do python3 -Bm "reve.lab.$study" "$stage" --workers 4
+        done
+    done
+    python3 -Bm reve.lab.chop_time
+    for study in interrupt series
+    do
+        for stage in selection confirmation
+        do python3 -Bm "reve.lab.$study" "$stage" --workers 4
+        done
+    done
+    python3 -Bm reve.lab.rechop
+    python3 -Bm unittest reve.tests.test_grip_score reve.tests.test_settle reve.tests.test_bounce reve.tests.test_coil reve.tests.test_suspended reve.tests.test_fall reve.tests.test_brush reve.tests.test_chop'
+```
+
+## Exercise a heavy winding under motion, impact and power loss
+
+[Imposed motion](../docs/rev-e/PUSH.md) and [landing](../docs/rev-e/LAND.md) share a drive and different loads. The [disagreement voter](../docs/rev-e/ARREST.md) and [passive support challenge](../docs/rev-e/TRANSFER-TEST.md) extend the original landing evidence without assuming that an unpowered motor holds the falling body.
+
+```sh
+QTHREADS=1 QTIMEOUT=10800 revc/force/affordable/team/q bash -ec '
+    python3 -Bm reve.lab.sources landing
+    python3 -Bm reve.lab.sources arrest
+    python3 -Bm reve.lab.push_trials --workers 4
+    for lot in selection confirmation challenge
+    do python3 -Bm reve.lab.land_trials "$lot" --workers 4
+    done
+    python3 -Bm reve.lab.transfer --workers 4
+    python3 -Bm reve.lab.arrest_cases --workers 4
+    python3 -Bm unittest reve.tests.test_loads reve.tests.test_tandem'
+```
