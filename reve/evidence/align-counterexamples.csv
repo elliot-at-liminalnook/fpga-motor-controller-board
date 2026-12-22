@@ -1,0 +1,7 @@
+rule,index,motor,task,reader,at,moving,future,span,invalid,healthy,freeze,both,jitter,disk,edge,three
+0,5912,D63,slow_colored,OA,1200,1,1200,11,0,-1,1434,-1,1434,-1,-1,-1
+1,5912,D63,slow_colored,OA,1200,1,1200,11,0,-1,1440,-1,1440,-1,-1,-1
+0,6149,D50,colored,OA,1200,1,1200,17,0,-1,1359,-1,1359,-1,-1,-1
+1,6149,D50,colored,OA,1200,1,1200,17,0,-1,1362,-1,1362,-1,-1,-1
+0,6152,MJ,colored,OA,1200,1,1200,17,0,-1,1377,-1,1377,-1,-1,-1
+1,6152,MJ,colored,OA,1200,1,1200,17,0,-1,1383,-1,1383,-1,-1,-1
