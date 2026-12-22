@@ -1,5 +1,11 @@
 # Project state · December 22, 2026 UTC
 
+**10:09 UTC · [One command period across a robot](docs/rev-e/ARRAY.md).** Two million simulated periods with 24 and 48 axes stayed within 3.071 µs of one another under bounded clock error. A lying clock exceeded 30 µs. A [second check](docs/rev-e/DATES.md) still trusts its own timing references. The [recorder](docs/rev-e/JOURNAL.md) returned twenty complete histories with bounded traffic. No hardware or timing qualification.
+
+**09:20 UTC · [Four drives on one supply](docs/rev-e/QUARTET.md).** Supply return, not just positive power, limits motion. The [shared brake](docs/rev-e/HUB.md) exceeded the proposed 47 V threshold after losing a consumer. The [interrupting switch](docs/rev-e/INTERRUPT.md), [drop in bus voltage](docs/rev-e/SAG.md) and [blocked cooling](docs/rev-e/THERMOMETER.md) still prevent release.
+
+**06:34 UTC · [Reference mechanisms](REV-E-PLAN.md).** A [second wheel observation](docs/rev-e/RIM.md) caught 128 paired freezes, while losing every observation defeated it. A [motor brake](docs/rev-e/HOLD.md) failed to guarantee landing support. The [fine joint](docs/rev-e/LOADED-SCALE.md), [contact response](docs/rev-e/PROVISIONAL.md) and [hand](docs/rev-e/GRIP.md) expose different needs for a local controller. No actuator or controller class qualified.
+
 **00:31 UTC · [Source schedule](docs/rev-e/DELIVERY.md).** Corrected two signed boundary errors. The paired reporter reproduced 858,284 fresh drive records. The revised workload fit the middle estimate with extra transfer costs by just 32 stressed clocks. Under heavy contention the model accumulated a backlog. No complete processor fit.
 
 **00:25 UTC · [Permission logic](docs/rev-e/MONITOR.md).** An FPGA model matched all 859,976 simulated alarm decisions. The 96 hazardous histories allowed at least a period between a projected veto and the first wrong or high pulse. Eight stationary freezes and eight creeping freezes remained invisible. The [timing comparison](docs/rev-e/WIRETIME.md) depends on external sources, clock, memory and enable behavior. Charging the drive for the first sender uncovered a time shortfall and a one-code rounding error. Release remains on hold.

@@ -794,3 +794,21 @@ QTHREADS=1 QTIMEOUT=14400 revc/force/affordable/team/q bash -ec '
     done
     python3 -Bm unittest reve.tests.test_feed reve.tests.test_beat reve.tests.test_inlet reve.tests.test_isolation reve.tests.test_hub reve.tests.test_quartet reve.tests.test_coasting'
 ```
+
+## Exercise robot timing, message queues and recorder delivery
+
+Follow [timing](../docs/rev-e/TEMPO.md), [link budgets](../docs/rev-e/REGIONS.md), [clock challenge](../docs/rev-e/DATES.md) and [history retrieval](../docs/rev-e/JOURNAL.md). Use the existing pinned compiler, Verilator and logic tools. Placement creates the scratch reports needed by the pin check. See the source table in [region](reference/region.tsv). The timing harness sends no data outside its own process. `array_test --quick` is a smaller functional check.
+
+```sh
+QTHREADS=1 QTIMEOUT=10800 revc/force/affordable/team/q bash -ec '
+    python3 -Bm reve.lab.sources region --local
+    python3 -Bm reve.lab.clock_manual
+    python3 -Bm reve.lab.pacing --fit
+    python3 -Bm reve.lab.slip_clock
+    python3 -Bm reve.lab.pace_verify
+    python3 -Bm reve.lab.tempo --workers 4
+    for study in timer_table regions array_test time_evidence journal
+    do python3 -Bm "reve.lab.$study"
+    done
+    python3 -Bm unittest reve.tests.test_pacing reve.tests.test_rhythm reve.tests.test_regions reve.tests.test_journal'
+```
