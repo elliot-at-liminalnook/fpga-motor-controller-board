@@ -76,3 +76,34 @@ class TripWindow(unittest.TestCase):
         self.assertGreater(q['spare_ns'],128.)
         self.assertLess(q['last'],71.)
         self.assertGreater(f.threshold('lag')[-1]['last'],72.)
+
+    def test_forced_vectors_and_second_calculation(self):
+        match('forced','crossing')
+        data=rows('forced-cuts')
+        jobs=rows('forced-jobs')
+        self.assertEqual(number(jobs,code=0),32)
+        self.assertEqual(sum(float(z['margin'])<0 for z in jobs),4)
+        exact=rows('crossing-roots')
+        self.assertEqual(len(exact),1920)
+        varied=0
+        for z,w in zip(data,exact,strict=True):
+            self.assertEqual((z['device'],z['mask'],z['case']),(w['device'],w['mask'],w['case']))
+            self.assertAlmostEqual(float(w['rounded']),float(z['peak']),places=7)
+            self.assertTrue(-.002<float(w['age_ns'])<5.002)
+            if z['case']=='expected':
+                self.assertTrue(float(w['crest'])<=float(z['late'])<72.)
+                self.assertEqual((z['covered'],z['crest_allowed']),('1','1'))
+            if z['case']!='thin':
+                self.assertLess(float(z['passive_V']),58.)
+                self.assertLess(float(z['passive_last_A']),.001)
+                if z['fine_passive_A']:
+                    varied+=1
+                    self.assertLess(abs(float(z['fine_passive_V'])-float(z['passive_V'])),.012)
+        self.assertEqual(varied,256)
+        self.assertEqual(number(exact,changed=1),4)
+        self.assertEqual(number(exact,case='lag',over=1),27)
+        self.assertEqual(number(exact,case='thin',over=1),58)
+        normal=chosen(exact,case='expected')
+        self.assertEqual(number(normal,over=1),0)
+        self.assertEqual(sum(float(z['late_A'])>72 for z in normal),163)
+        self.assertEqual(sum(float(z['edge_A'])>72 for z in normal),0)

@@ -879,3 +879,18 @@ QTHREADS=1 QTIMEOUT=3600 revc/force/affordable/team/q bash -ec '
     python3 -Bm reve.lab.replacement --workers 4
     python3 -Bm unittest reve.tests.test_spectrum'
 ```
+
+## Check motion against a separate physical cutoff
+
+[Five capacitors](../docs/rev-e/FIFTH.md), [two phase detectors](../docs/rev-e/CREST.md) and [forced switching states](../docs/rev-e/FORCED.md) follow the replacement test. The final independent check corrects four decisions. Preserve both records.
+
+```sh
+QTHREADS=1 QTIMEOUT=3600 revc/force/affordable/team/q bash -ec '
+    python3 -Bm reve.lab.sources crest
+    python3 -Bm reve.lab.fifth --workers 4
+    python3 -Bm reve.lab.crest_noise
+    python3 -Bm reve.lab.crest
+    python3 -Bm reve.lab.forced --workers 4
+    python3 -Bm reve.lab.crossing
+    python3 -Bm unittest reve.tests.test_crest'
+```
