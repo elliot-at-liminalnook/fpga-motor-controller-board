@@ -52,7 +52,11 @@ struct Sensor {
             double reading=0.;
             for(int i=0;i<36;i++)reading+=weights[i]*samples[std::max(tick-i,0)%64];
             double e=sense.unit();
-            double colored=.90361518*e+.42801688*old+.01676766*older;
+            // At 2 kHz the final average of two 4 kHz conversions
+            // changes the correlation. Match lag one and drop lag two.
+            double colored=port.period==500u ?
+                .9880690906950905*e+.154011272356854*old :
+                .90361518*e+.42801688*old+.01676766*older;
             older=old;old=e;
             if(next>=3) {
                 // The slow link test can queue several complete messages.
