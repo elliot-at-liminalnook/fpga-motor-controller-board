@@ -1,0 +1,33 @@
+{
+  "observed_utc": "2026-12-22",
+  "sources": {
+    "ser222": {
+      "id": "ser222",
+      "locator": "Coilcraft SER2915H-222KL product page quantity and unit price table. No inventory evidence",
+      "sha256": null,
+      "type": "web",
+      "url": "https://www.coilcraft.com/en-us/products/power/shielded-inductors/high-current-flat-wire/ser/ser29xx/ser2915h-222/"
+    },
+    "ser2915": {
+      "id": "ser2915",
+      "locator": "Coilcraft Document 644-1 revised 09/04/26. Bias, spread, DCR, ambient, mass and assembly of SER2915H-222KL and SER2915L-152KL",
+      "sha256": "346c1a3574307a841079713b9b52e42d2946916bdb22943a41fa071ed0be9df2",
+      "type": "pdf",
+      "url": "https://www.coilcraft.com/getmedia/a2805f49-c9b8-42c0-9939-b2d75eed7288/ser2900.pdf"
+    },
+    "we150": {
+      "id": "we150",
+      "locator": "Würth WE-HCF 74436410150 revision 005.000 p.1. Inductance, DC resistance, test currents and performance test conditions. Viewed online",
+      "sha256": null,
+      "type": "web",
+      "url": "https://www.we-online.com/components/products/datasheet/74436410150.pdf"
+    },
+    "we330": {
+      "id": "we330",
+      "locator": "Würth WE-HCF 7443640330 revision 006.000 p.1. Inductance, test copper and current. Viewed online",
+      "sha256": null,
+      "type": "web",
+      "url": "https://www.we-online.com/components/products/datasheet/7443640330.pdf"
+    }
+  }
+}
