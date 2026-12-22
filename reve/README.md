@@ -531,3 +531,19 @@ for study in compliance pad_check retreat thresholds approval; do
 done
 python3 -Bm unittest reve.tests.test_rating reve.tests.test_approach reve.tests.test_force_margin'
 ```
+
+## Independent raw position
+
+[What the listener sees](../docs/rev-e/RAW.md) includes shared freezes and missed messages. The full travel counter uses a separate serial listener. The small variant is generated independently for comparison. Rerun placement before studying individual pin delays.
+
+```sh
+QTHREADS=1 QTIMEOUT=5200 revc/force/affordable/team/q bash -ec '
+python3 -Bm reve.lab.tap_serial
+python3 -Bm reve.lab.tap_motion --workers 3
+python3 -Bm reve.lab.listener_fit
+python3 -Bm reve.lab.narrow
+python3 -Bm reve.lab.narrow --fit
+python3 -Bm reve.lab.listener
+python3 -Bm reve.lab.listener_edges
+python3 -Bm unittest reve.tests.test_listener'
+```

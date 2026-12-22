@@ -1,0 +1,4 @@
+chip,seed,screen_MHz,achieved_MHz,resources,timing,screen,logic,logic_total,ff,ff_total,ram,ram_total,dsp,dsp_total,io,io_total,reg_reg_ns,pin_reg_ns,reg_pin_ns,pin_pin_ns,warnings,spram,spram_total,max_external_ns,room_after_25_ns,setup_proxy,hold
+up5k,1,29,32.0986,1,1,1,4182,5280,0,0,2,30,0,8,30,39,31.154,30.714,28.21,19.405,1,1,4,24.409,-0.591,0,unknown
+up5k,2,29,32.0965,1,1,1,4182,5280,0,0,2,30,0,8,30,39,31.156,25.042,29.573,20.834,1,1,4,28.718,3.718,1,unknown
+up5k,3,29,32.2862,1,1,1,4182,5280,0,0,2,30,0,8,30,39,30.973,26.338,27.722,17.167,1,1,4,29.273,4.273,1,unknown

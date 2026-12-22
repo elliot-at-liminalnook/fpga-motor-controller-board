@@ -1,0 +1,7 @@
+# Is there room for independent encoder checks on a small FPGA?
+
+**The first complete listener needs 4,254 logic cells.** This exceeds our 4,224-cell planning screen by 30. It fits physically. Keep the original 20% reserve as a comparison and measure the cost of moving to a larger chip. The reserve is a proposal for the next hardware iteration.
+
+Test a smaller quadrature accumulator without weakening the motion criterion. Even pathological asynchronous inputs can change the sampled count at most once per clock. One received position spans 1,200 clocks. Compare an unchanging word with its anchor after at most three intervals. This bounds unchecked movement by 3,600 ticks. Once compared, a surviving old word must be within four counts of its anchor. Modulo 4,096 the near-zero band has no alias inside either bound. Prove the arithmetic and exercise an 11-bit counter as a negative control. Keep synchronization, serial integrity, full-rate motion, startup and fault latches.
+
+Try checking the last OA1 byte against the computed check before storage. Reject an incomplete computation. Preserve the original detection deadline. Demonstrate no new passes of known defective messages. Use a secondary range of transmitter rates and phases. Keep the previous counter as a reference. Check three placement seeds, resource use, timing, all safety inputs and absence of diagnostic influence after mapping.
