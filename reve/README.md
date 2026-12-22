@@ -773,3 +773,24 @@ QTHREADS=1 QTIMEOUT=14400 revc/force/affordable/team/q bash -ec '
     python3 -Bm reve.lab.idle_cost
     python3 -Bm unittest reve.tests.test_hot reve.tests.test_overrun reve.tests.test_refresh reve.tests.test_bursts reve.tests.test_sharing'
 ```
+
+## Trace input ripple, interruption and braking across multiple drives
+
+Start from the [branch](../docs/rev-e/BRANCH.md). The [switch study](../docs/rev-e/INTERRUPT.md) needs the locally verified manufacturer file. First use `python3 -Bm reve.lab.ktt --fetch` as documented there if absent. Retain the failed simulations. The [optional braking response](../docs/rev-e/RETURN.md) never replaces an independent path.
+
+```sh
+QTHREADS=1 QTIMEOUT=14400 revc/force/affordable/team/q bash -ec '
+    for page in branch choke
+    do python3 -Bm reve.lab.sources "$page" --local
+    done
+    for study in feed_load feed_bank cable choke rush inlet beat trade weight
+    do python3 -Bm "reve.lab.$study" --workers 4
+    done
+    for study in ktt lead_check interrupt_branch bypass
+    do python3 -Bm "reve.lab.$study"
+    done
+    for study in hub_trials quartet quartet_fresh shed_trials recover brake_trials
+    do python3 -Bm "reve.lab.$study" --workers 4
+    done
+    python3 -Bm unittest reve.tests.test_feed reve.tests.test_beat reve.tests.test_inlet reve.tests.test_isolation reve.tests.test_hub reve.tests.test_quartet reve.tests.test_coasting'
+```
