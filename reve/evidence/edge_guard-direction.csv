@@ -1,0 +1,385 @@
+id,motor,test,expected,derived,refused,why
+11260,M83,base,-1,-1,0,
+11260,M83,swap_leads,-1,1,1,Hold. The rotation records disagree. Verify phase labels and voltage lead order.
+11260,M83,rotate_leads,-1,-1,0,
+11260,M83,wrong_revision,-1,-1,1,"Hold. Confirm both observations belong to this motor, wiring and mount."
+11260,M83,copied,-1,-1,1,Hold. Get an independent marked-direction record with a different signal path.
+11260,M83,shared_reversal,1,1,0,
+11260,MJ,base,-1,-1,0,
+11260,MJ,swap_leads,-1,1,1,Hold. The rotation records disagree. Verify phase labels and voltage lead order.
+11260,MJ,rotate_leads,-1,-1,0,
+11260,MJ,wrong_revision,-1,-1,1,"Hold. Confirm both observations belong to this motor, wiring and mount."
+11260,MJ,copied,-1,-1,1,Hold. Get an independent marked-direction record with a different signal path.
+11260,MJ,shared_reversal,1,1,0,
+11260,BW,base,-1,-1,0,
+11260,BW,swap_leads,-1,1,1,Hold. The rotation records disagree. Verify phase labels and voltage lead order.
+11260,BW,rotate_leads,-1,-1,0,
+11260,BW,wrong_revision,-1,-1,1,"Hold. Confirm both observations belong to this motor, wiring and mount."
+11260,BW,copied,-1,-1,1,Hold. Get an independent marked-direction record with a different signal path.
+11260,BW,shared_reversal,1,1,0,
+11260,GBM,base,-1,-1,0,
+11260,GBM,swap_leads,-1,1,1,Hold. The rotation records disagree. Verify phase labels and voltage lead order.
+11260,GBM,rotate_leads,-1,-1,0,
+11260,GBM,wrong_revision,-1,-1,1,"Hold. Confirm both observations belong to this motor, wiring and mount."
+11260,GBM,copied,-1,-1,1,Hold. Get an independent marked-direction record with a different signal path.
+11260,GBM,shared_reversal,1,1,0,
+11260,D50,base,-1,-1,0,
+11260,D50,swap_leads,-1,1,1,Hold. The rotation records disagree. Verify phase labels and voltage lead order.
+11260,D50,rotate_leads,-1,-1,0,
+11260,D50,wrong_revision,-1,-1,1,"Hold. Confirm both observations belong to this motor, wiring and mount."
+11260,D50,copied,-1,-1,1,Hold. Get an independent marked-direction record with a different signal path.
+11260,D50,shared_reversal,1,1,0,
+11260,D63,base,-1,-1,0,
+11260,D63,swap_leads,-1,1,1,Hold. The rotation records disagree. Verify phase labels and voltage lead order.
+11260,D63,rotate_leads,-1,-1,0,
+11260,D63,wrong_revision,-1,-1,1,"Hold. Confirm both observations belong to this motor, wiring and mount."
+11260,D63,copied,-1,-1,1,Hold. Get an independent marked-direction record with a different signal path.
+11260,D63,shared_reversal,1,1,0,
+11260,N34,base,-1,-1,0,
+11260,N34,swap_leads,-1,1,1,Hold. The rotation records disagree. Verify phase labels and voltage lead order.
+11260,N34,rotate_leads,-1,-1,0,
+11260,N34,wrong_revision,-1,-1,1,"Hold. Confirm both observations belong to this motor, wiring and mount."
+11260,N34,copied,-1,-1,1,Hold. Get an independent marked-direction record with a different signal path.
+11260,N34,shared_reversal,1,1,0,
+11260,MAD,base,-1,-1,0,
+11260,MAD,swap_leads,-1,1,1,Hold. The rotation records disagree. Verify phase labels and voltage lead order.
+11260,MAD,rotate_leads,-1,-1,0,
+11260,MAD,wrong_revision,-1,-1,1,"Hold. Confirm both observations belong to this motor, wiring and mount."
+11260,MAD,copied,-1,-1,1,Hold. Get an independent marked-direction record with a different signal path.
+11260,MAD,shared_reversal,1,1,0,
+11261,M83,base,1,1,0,
+11261,M83,swap_leads,1,-1,1,Hold. The rotation records disagree. Verify phase labels and voltage lead order.
+11261,M83,rotate_leads,1,1,0,
+11261,M83,wrong_revision,1,1,1,"Hold. Confirm both observations belong to this motor, wiring and mount."
+11261,M83,copied,1,1,1,Hold. Get an independent marked-direction record with a different signal path.
+11261,M83,shared_reversal,-1,-1,0,
+11261,MJ,base,1,1,0,
+11261,MJ,swap_leads,1,-1,1,Hold. The rotation records disagree. Verify phase labels and voltage lead order.
+11261,MJ,rotate_leads,1,1,0,
+11261,MJ,wrong_revision,1,1,1,"Hold. Confirm both observations belong to this motor, wiring and mount."
+11261,MJ,copied,1,1,1,Hold. Get an independent marked-direction record with a different signal path.
+11261,MJ,shared_reversal,-1,-1,0,
+11261,BW,base,1,1,0,
+11261,BW,swap_leads,1,-1,1,Hold. The rotation records disagree. Verify phase labels and voltage lead order.
+11261,BW,rotate_leads,1,1,0,
+11261,BW,wrong_revision,1,1,1,"Hold. Confirm both observations belong to this motor, wiring and mount."
+11261,BW,copied,1,1,1,Hold. Get an independent marked-direction record with a different signal path.
+11261,BW,shared_reversal,-1,-1,0,
+11261,GBM,base,1,1,0,
+11261,GBM,swap_leads,1,-1,1,Hold. The rotation records disagree. Verify phase labels and voltage lead order.
+11261,GBM,rotate_leads,1,1,0,
+11261,GBM,wrong_revision,1,1,1,"Hold. Confirm both observations belong to this motor, wiring and mount."
+11261,GBM,copied,1,1,1,Hold. Get an independent marked-direction record with a different signal path.
+11261,GBM,shared_reversal,-1,-1,0,
+11261,D50,base,1,1,0,
+11261,D50,swap_leads,1,-1,1,Hold. The rotation records disagree. Verify phase labels and voltage lead order.
+11261,D50,rotate_leads,1,1,0,
+11261,D50,wrong_revision,1,1,1,"Hold. Confirm both observations belong to this motor, wiring and mount."
+11261,D50,copied,1,1,1,Hold. Get an independent marked-direction record with a different signal path.
+11261,D50,shared_reversal,-1,-1,0,
+11261,D63,base,1,1,0,
+11261,D63,swap_leads,1,-1,1,Hold. The rotation records disagree. Verify phase labels and voltage lead order.
+11261,D63,rotate_leads,1,1,0,
+11261,D63,wrong_revision,1,1,1,"Hold. Confirm both observations belong to this motor, wiring and mount."
+11261,D63,copied,1,1,1,Hold. Get an independent marked-direction record with a different signal path.
+11261,D63,shared_reversal,-1,-1,0,
+11261,N34,base,1,1,0,
+11261,N34,swap_leads,1,-1,1,Hold. The rotation records disagree. Verify phase labels and voltage lead order.
+11261,N34,rotate_leads,1,1,0,
+11261,N34,wrong_revision,1,1,1,"Hold. Confirm both observations belong to this motor, wiring and mount."
+11261,N34,copied,1,1,1,Hold. Get an independent marked-direction record with a different signal path.
+11261,N34,shared_reversal,-1,-1,0,
+11261,MAD,base,1,1,0,
+11261,MAD,swap_leads,1,-1,1,Hold. The rotation records disagree. Verify phase labels and voltage lead order.
+11261,MAD,rotate_leads,1,1,0,
+11261,MAD,wrong_revision,1,1,1,"Hold. Confirm both observations belong to this motor, wiring and mount."
+11261,MAD,copied,1,1,1,Hold. Get an independent marked-direction record with a different signal path.
+11261,MAD,shared_reversal,-1,-1,0,
+11262,M83,base,1,1,0,
+11262,M83,swap_leads,1,-1,1,Hold. The rotation records disagree. Verify phase labels and voltage lead order.
+11262,M83,rotate_leads,1,1,0,
+11262,M83,wrong_revision,1,1,1,"Hold. Confirm both observations belong to this motor, wiring and mount."
+11262,M83,copied,1,1,1,Hold. Get an independent marked-direction record with a different signal path.
+11262,M83,shared_reversal,-1,-1,0,
+11262,MJ,base,1,1,0,
+11262,MJ,swap_leads,1,-1,1,Hold. The rotation records disagree. Verify phase labels and voltage lead order.
+11262,MJ,rotate_leads,1,1,0,
+11262,MJ,wrong_revision,1,1,1,"Hold. Confirm both observations belong to this motor, wiring and mount."
+11262,MJ,copied,1,1,1,Hold. Get an independent marked-direction record with a different signal path.
+11262,MJ,shared_reversal,-1,-1,0,
+11262,BW,base,1,1,0,
+11262,BW,swap_leads,1,-1,1,Hold. The rotation records disagree. Verify phase labels and voltage lead order.
+11262,BW,rotate_leads,1,1,0,
+11262,BW,wrong_revision,1,1,1,"Hold. Confirm both observations belong to this motor, wiring and mount."
+11262,BW,copied,1,1,1,Hold. Get an independent marked-direction record with a different signal path.
+11262,BW,shared_reversal,-1,-1,0,
+11262,GBM,base,1,1,0,
+11262,GBM,swap_leads,1,-1,1,Hold. The rotation records disagree. Verify phase labels and voltage lead order.
+11262,GBM,rotate_leads,1,1,0,
+11262,GBM,wrong_revision,1,1,1,"Hold. Confirm both observations belong to this motor, wiring and mount."
+11262,GBM,copied,1,1,1,Hold. Get an independent marked-direction record with a different signal path.
+11262,GBM,shared_reversal,-1,-1,0,
+11262,D50,base,1,1,0,
+11262,D50,swap_leads,1,-1,1,Hold. The rotation records disagree. Verify phase labels and voltage lead order.
+11262,D50,rotate_leads,1,1,0,
+11262,D50,wrong_revision,1,1,1,"Hold. Confirm both observations belong to this motor, wiring and mount."
+11262,D50,copied,1,1,1,Hold. Get an independent marked-direction record with a different signal path.
+11262,D50,shared_reversal,-1,-1,0,
+11262,D63,base,1,1,0,
+11262,D63,swap_leads,1,-1,1,Hold. The rotation records disagree. Verify phase labels and voltage lead order.
+11262,D63,rotate_leads,1,1,0,
+11262,D63,wrong_revision,1,1,1,"Hold. Confirm both observations belong to this motor, wiring and mount."
+11262,D63,copied,1,1,1,Hold. Get an independent marked-direction record with a different signal path.
+11262,D63,shared_reversal,-1,-1,0,
+11262,N34,base,1,1,0,
+11262,N34,swap_leads,1,-1,1,Hold. The rotation records disagree. Verify phase labels and voltage lead order.
+11262,N34,rotate_leads,1,1,0,
+11262,N34,wrong_revision,1,1,1,"Hold. Confirm both observations belong to this motor, wiring and mount."
+11262,N34,copied,1,1,1,Hold. Get an independent marked-direction record with a different signal path.
+11262,N34,shared_reversal,-1,-1,0,
+11262,MAD,base,1,1,0,
+11262,MAD,swap_leads,1,-1,1,Hold. The rotation records disagree. Verify phase labels and voltage lead order.
+11262,MAD,rotate_leads,1,1,0,
+11262,MAD,wrong_revision,1,1,1,"Hold. Confirm both observations belong to this motor, wiring and mount."
+11262,MAD,copied,1,1,1,Hold. Get an independent marked-direction record with a different signal path.
+11262,MAD,shared_reversal,-1,-1,0,
+11263,M83,base,1,1,0,
+11263,M83,swap_leads,1,-1,1,Hold. The rotation records disagree. Verify phase labels and voltage lead order.
+11263,M83,rotate_leads,1,1,0,
+11263,M83,wrong_revision,1,1,1,"Hold. Confirm both observations belong to this motor, wiring and mount."
+11263,M83,copied,1,1,1,Hold. Get an independent marked-direction record with a different signal path.
+11263,M83,shared_reversal,-1,-1,0,
+11263,MJ,base,1,1,0,
+11263,MJ,swap_leads,1,-1,1,Hold. The rotation records disagree. Verify phase labels and voltage lead order.
+11263,MJ,rotate_leads,1,1,0,
+11263,MJ,wrong_revision,1,1,1,"Hold. Confirm both observations belong to this motor, wiring and mount."
+11263,MJ,copied,1,1,1,Hold. Get an independent marked-direction record with a different signal path.
+11263,MJ,shared_reversal,-1,-1,0,
+11263,BW,base,1,1,0,
+11263,BW,swap_leads,1,-1,1,Hold. The rotation records disagree. Verify phase labels and voltage lead order.
+11263,BW,rotate_leads,1,1,0,
+11263,BW,wrong_revision,1,1,1,"Hold. Confirm both observations belong to this motor, wiring and mount."
+11263,BW,copied,1,1,1,Hold. Get an independent marked-direction record with a different signal path.
+11263,BW,shared_reversal,-1,-1,0,
+11263,GBM,base,1,1,0,
+11263,GBM,swap_leads,1,-1,1,Hold. The rotation records disagree. Verify phase labels and voltage lead order.
+11263,GBM,rotate_leads,1,1,0,
+11263,GBM,wrong_revision,1,1,1,"Hold. Confirm both observations belong to this motor, wiring and mount."
+11263,GBM,copied,1,1,1,Hold. Get an independent marked-direction record with a different signal path.
+11263,GBM,shared_reversal,-1,-1,0,
+11263,D50,base,1,1,0,
+11263,D50,swap_leads,1,-1,1,Hold. The rotation records disagree. Verify phase labels and voltage lead order.
+11263,D50,rotate_leads,1,1,0,
+11263,D50,wrong_revision,1,1,1,"Hold. Confirm both observations belong to this motor, wiring and mount."
+11263,D50,copied,1,1,1,Hold. Get an independent marked-direction record with a different signal path.
+11263,D50,shared_reversal,-1,-1,0,
+11263,D63,base,1,1,0,
+11263,D63,swap_leads,1,-1,1,Hold. The rotation records disagree. Verify phase labels and voltage lead order.
+11263,D63,rotate_leads,1,1,0,
+11263,D63,wrong_revision,1,1,1,"Hold. Confirm both observations belong to this motor, wiring and mount."
+11263,D63,copied,1,1,1,Hold. Get an independent marked-direction record with a different signal path.
+11263,D63,shared_reversal,-1,-1,0,
+11263,N34,base,1,1,0,
+11263,N34,swap_leads,1,-1,1,Hold. The rotation records disagree. Verify phase labels and voltage lead order.
+11263,N34,rotate_leads,1,1,0,
+11263,N34,wrong_revision,1,1,1,"Hold. Confirm both observations belong to this motor, wiring and mount."
+11263,N34,copied,1,1,1,Hold. Get an independent marked-direction record with a different signal path.
+11263,N34,shared_reversal,-1,-1,0,
+11263,MAD,base,1,1,0,
+11263,MAD,swap_leads,1,-1,1,Hold. The rotation records disagree. Verify phase labels and voltage lead order.
+11263,MAD,rotate_leads,1,1,0,
+11263,MAD,wrong_revision,1,1,1,"Hold. Confirm both observations belong to this motor, wiring and mount."
+11263,MAD,copied,1,1,1,Hold. Get an independent marked-direction record with a different signal path.
+11263,MAD,shared_reversal,-1,-1,0,
+11264,M83,base,-1,-1,0,
+11264,M83,swap_leads,-1,1,1,Hold. The rotation records disagree. Verify phase labels and voltage lead order.
+11264,M83,rotate_leads,-1,-1,0,
+11264,M83,wrong_revision,-1,-1,1,"Hold. Confirm both observations belong to this motor, wiring and mount."
+11264,M83,copied,-1,-1,1,Hold. Get an independent marked-direction record with a different signal path.
+11264,M83,shared_reversal,1,1,0,
+11264,MJ,base,-1,-1,0,
+11264,MJ,swap_leads,-1,1,1,Hold. The rotation records disagree. Verify phase labels and voltage lead order.
+11264,MJ,rotate_leads,-1,-1,0,
+11264,MJ,wrong_revision,-1,-1,1,"Hold. Confirm both observations belong to this motor, wiring and mount."
+11264,MJ,copied,-1,-1,1,Hold. Get an independent marked-direction record with a different signal path.
+11264,MJ,shared_reversal,1,1,0,
+11264,BW,base,-1,-1,0,
+11264,BW,swap_leads,-1,1,1,Hold. The rotation records disagree. Verify phase labels and voltage lead order.
+11264,BW,rotate_leads,-1,-1,0,
+11264,BW,wrong_revision,-1,-1,1,"Hold. Confirm both observations belong to this motor, wiring and mount."
+11264,BW,copied,-1,-1,1,Hold. Get an independent marked-direction record with a different signal path.
+11264,BW,shared_reversal,1,1,0,
+11264,GBM,base,-1,-1,0,
+11264,GBM,swap_leads,-1,1,1,Hold. The rotation records disagree. Verify phase labels and voltage lead order.
+11264,GBM,rotate_leads,-1,-1,0,
+11264,GBM,wrong_revision,-1,-1,1,"Hold. Confirm both observations belong to this motor, wiring and mount."
+11264,GBM,copied,-1,-1,1,Hold. Get an independent marked-direction record with a different signal path.
+11264,GBM,shared_reversal,1,1,0,
+11264,D50,base,-1,-1,0,
+11264,D50,swap_leads,-1,1,1,Hold. The rotation records disagree. Verify phase labels and voltage lead order.
+11264,D50,rotate_leads,-1,-1,0,
+11264,D50,wrong_revision,-1,-1,1,"Hold. Confirm both observations belong to this motor, wiring and mount."
+11264,D50,copied,-1,-1,1,Hold. Get an independent marked-direction record with a different signal path.
+11264,D50,shared_reversal,1,1,0,
+11264,D63,base,-1,-1,0,
+11264,D63,swap_leads,-1,1,1,Hold. The rotation records disagree. Verify phase labels and voltage lead order.
+11264,D63,rotate_leads,-1,-1,0,
+11264,D63,wrong_revision,-1,-1,1,"Hold. Confirm both observations belong to this motor, wiring and mount."
+11264,D63,copied,-1,-1,1,Hold. Get an independent marked-direction record with a different signal path.
+11264,D63,shared_reversal,1,1,0,
+11264,N34,base,-1,-1,0,
+11264,N34,swap_leads,-1,1,1,Hold. The rotation records disagree. Verify phase labels and voltage lead order.
+11264,N34,rotate_leads,-1,-1,0,
+11264,N34,wrong_revision,-1,-1,1,"Hold. Confirm both observations belong to this motor, wiring and mount."
+11264,N34,copied,-1,-1,1,Hold. Get an independent marked-direction record with a different signal path.
+11264,N34,shared_reversal,1,1,0,
+11264,MAD,base,-1,-1,0,
+11264,MAD,swap_leads,-1,1,1,Hold. The rotation records disagree. Verify phase labels and voltage lead order.
+11264,MAD,rotate_leads,-1,-1,0,
+11264,MAD,wrong_revision,-1,-1,1,"Hold. Confirm both observations belong to this motor, wiring and mount."
+11264,MAD,copied,-1,-1,1,Hold. Get an independent marked-direction record with a different signal path.
+11264,MAD,shared_reversal,1,1,0,
+11265,M83,base,-1,-1,0,
+11265,M83,swap_leads,-1,1,1,Hold. The rotation records disagree. Verify phase labels and voltage lead order.
+11265,M83,rotate_leads,-1,-1,0,
+11265,M83,wrong_revision,-1,-1,1,"Hold. Confirm both observations belong to this motor, wiring and mount."
+11265,M83,copied,-1,-1,1,Hold. Get an independent marked-direction record with a different signal path.
+11265,M83,shared_reversal,1,1,0,
+11265,MJ,base,-1,-1,0,
+11265,MJ,swap_leads,-1,1,1,Hold. The rotation records disagree. Verify phase labels and voltage lead order.
+11265,MJ,rotate_leads,-1,-1,0,
+11265,MJ,wrong_revision,-1,-1,1,"Hold. Confirm both observations belong to this motor, wiring and mount."
+11265,MJ,copied,-1,-1,1,Hold. Get an independent marked-direction record with a different signal path.
+11265,MJ,shared_reversal,1,1,0,
+11265,BW,base,-1,-1,0,
+11265,BW,swap_leads,-1,1,1,Hold. The rotation records disagree. Verify phase labels and voltage lead order.
+11265,BW,rotate_leads,-1,-1,0,
+11265,BW,wrong_revision,-1,-1,1,"Hold. Confirm both observations belong to this motor, wiring and mount."
+11265,BW,copied,-1,-1,1,Hold. Get an independent marked-direction record with a different signal path.
+11265,BW,shared_reversal,1,1,0,
+11265,GBM,base,-1,-1,0,
+11265,GBM,swap_leads,-1,1,1,Hold. The rotation records disagree. Verify phase labels and voltage lead order.
+11265,GBM,rotate_leads,-1,-1,0,
+11265,GBM,wrong_revision,-1,-1,1,"Hold. Confirm both observations belong to this motor, wiring and mount."
+11265,GBM,copied,-1,-1,1,Hold. Get an independent marked-direction record with a different signal path.
+11265,GBM,shared_reversal,1,1,0,
+11265,D50,base,-1,-1,0,
+11265,D50,swap_leads,-1,1,1,Hold. The rotation records disagree. Verify phase labels and voltage lead order.
+11265,D50,rotate_leads,-1,-1,0,
+11265,D50,wrong_revision,-1,-1,1,"Hold. Confirm both observations belong to this motor, wiring and mount."
+11265,D50,copied,-1,-1,1,Hold. Get an independent marked-direction record with a different signal path.
+11265,D50,shared_reversal,1,1,0,
+11265,D63,base,-1,-1,0,
+11265,D63,swap_leads,-1,1,1,Hold. The rotation records disagree. Verify phase labels and voltage lead order.
+11265,D63,rotate_leads,-1,-1,0,
+11265,D63,wrong_revision,-1,-1,1,"Hold. Confirm both observations belong to this motor, wiring and mount."
+11265,D63,copied,-1,-1,1,Hold. Get an independent marked-direction record with a different signal path.
+11265,D63,shared_reversal,1,1,0,
+11265,N34,base,-1,-1,0,
+11265,N34,swap_leads,-1,1,1,Hold. The rotation records disagree. Verify phase labels and voltage lead order.
+11265,N34,rotate_leads,-1,-1,0,
+11265,N34,wrong_revision,-1,-1,1,"Hold. Confirm both observations belong to this motor, wiring and mount."
+11265,N34,copied,-1,-1,1,Hold. Get an independent marked-direction record with a different signal path.
+11265,N34,shared_reversal,1,1,0,
+11265,MAD,base,-1,-1,0,
+11265,MAD,swap_leads,-1,1,1,Hold. The rotation records disagree. Verify phase labels and voltage lead order.
+11265,MAD,rotate_leads,-1,-1,0,
+11265,MAD,wrong_revision,-1,-1,1,"Hold. Confirm both observations belong to this motor, wiring and mount."
+11265,MAD,copied,-1,-1,1,Hold. Get an independent marked-direction record with a different signal path.
+11265,MAD,shared_reversal,1,1,0,
+11266,M83,base,-1,-1,0,
+11266,M83,swap_leads,-1,1,1,Hold. The rotation records disagree. Verify phase labels and voltage lead order.
+11266,M83,rotate_leads,-1,-1,0,
+11266,M83,wrong_revision,-1,-1,1,"Hold. Confirm both observations belong to this motor, wiring and mount."
+11266,M83,copied,-1,-1,1,Hold. Get an independent marked-direction record with a different signal path.
+11266,M83,shared_reversal,1,1,0,
+11266,MJ,base,-1,-1,0,
+11266,MJ,swap_leads,-1,1,1,Hold. The rotation records disagree. Verify phase labels and voltage lead order.
+11266,MJ,rotate_leads,-1,-1,0,
+11266,MJ,wrong_revision,-1,-1,1,"Hold. Confirm both observations belong to this motor, wiring and mount."
+11266,MJ,copied,-1,-1,1,Hold. Get an independent marked-direction record with a different signal path.
+11266,MJ,shared_reversal,1,1,0,
+11266,BW,base,-1,-1,0,
+11266,BW,swap_leads,-1,1,1,Hold. The rotation records disagree. Verify phase labels and voltage lead order.
+11266,BW,rotate_leads,-1,-1,0,
+11266,BW,wrong_revision,-1,-1,1,"Hold. Confirm both observations belong to this motor, wiring and mount."
+11266,BW,copied,-1,-1,1,Hold. Get an independent marked-direction record with a different signal path.
+11266,BW,shared_reversal,1,1,0,
+11266,GBM,base,-1,-1,0,
+11266,GBM,swap_leads,-1,1,1,Hold. The rotation records disagree. Verify phase labels and voltage lead order.
+11266,GBM,rotate_leads,-1,-1,0,
+11266,GBM,wrong_revision,-1,-1,1,"Hold. Confirm both observations belong to this motor, wiring and mount."
+11266,GBM,copied,-1,-1,1,Hold. Get an independent marked-direction record with a different signal path.
+11266,GBM,shared_reversal,1,1,0,
+11266,D50,base,-1,-1,0,
+11266,D50,swap_leads,-1,1,1,Hold. The rotation records disagree. Verify phase labels and voltage lead order.
+11266,D50,rotate_leads,-1,-1,0,
+11266,D50,wrong_revision,-1,-1,1,"Hold. Confirm both observations belong to this motor, wiring and mount."
+11266,D50,copied,-1,-1,1,Hold. Get an independent marked-direction record with a different signal path.
+11266,D50,shared_reversal,1,1,0,
+11266,D63,base,-1,-1,0,
+11266,D63,swap_leads,-1,1,1,Hold. The rotation records disagree. Verify phase labels and voltage lead order.
+11266,D63,rotate_leads,-1,-1,0,
+11266,D63,wrong_revision,-1,-1,1,"Hold. Confirm both observations belong to this motor, wiring and mount."
+11266,D63,copied,-1,-1,1,Hold. Get an independent marked-direction record with a different signal path.
+11266,D63,shared_reversal,1,1,0,
+11266,N34,base,-1,-1,0,
+11266,N34,swap_leads,-1,1,1,Hold. The rotation records disagree. Verify phase labels and voltage lead order.
+11266,N34,rotate_leads,-1,-1,0,
+11266,N34,wrong_revision,-1,-1,1,"Hold. Confirm both observations belong to this motor, wiring and mount."
+11266,N34,copied,-1,-1,1,Hold. Get an independent marked-direction record with a different signal path.
+11266,N34,shared_reversal,1,1,0,
+11266,MAD,base,-1,-1,0,
+11266,MAD,swap_leads,-1,1,1,Hold. The rotation records disagree. Verify phase labels and voltage lead order.
+11266,MAD,rotate_leads,-1,-1,0,
+11266,MAD,wrong_revision,-1,-1,1,"Hold. Confirm both observations belong to this motor, wiring and mount."
+11266,MAD,copied,-1,-1,1,Hold. Get an independent marked-direction record with a different signal path.
+11266,MAD,shared_reversal,1,1,0,
+11267,M83,base,-1,-1,0,
+11267,M83,swap_leads,-1,1,1,Hold. The rotation records disagree. Verify phase labels and voltage lead order.
+11267,M83,rotate_leads,-1,-1,0,
+11267,M83,wrong_revision,-1,-1,1,"Hold. Confirm both observations belong to this motor, wiring and mount."
+11267,M83,copied,-1,-1,1,Hold. Get an independent marked-direction record with a different signal path.
+11267,M83,shared_reversal,1,1,0,
+11267,MJ,base,-1,-1,0,
+11267,MJ,swap_leads,-1,1,1,Hold. The rotation records disagree. Verify phase labels and voltage lead order.
+11267,MJ,rotate_leads,-1,-1,0,
+11267,MJ,wrong_revision,-1,-1,1,"Hold. Confirm both observations belong to this motor, wiring and mount."
+11267,MJ,copied,-1,-1,1,Hold. Get an independent marked-direction record with a different signal path.
+11267,MJ,shared_reversal,1,1,0,
+11267,BW,base,-1,-1,0,
+11267,BW,swap_leads,-1,1,1,Hold. The rotation records disagree. Verify phase labels and voltage lead order.
+11267,BW,rotate_leads,-1,-1,0,
+11267,BW,wrong_revision,-1,-1,1,"Hold. Confirm both observations belong to this motor, wiring and mount."
+11267,BW,copied,-1,-1,1,Hold. Get an independent marked-direction record with a different signal path.
+11267,BW,shared_reversal,1,1,0,
+11267,GBM,base,-1,-1,0,
+11267,GBM,swap_leads,-1,1,1,Hold. The rotation records disagree. Verify phase labels and voltage lead order.
+11267,GBM,rotate_leads,-1,-1,0,
+11267,GBM,wrong_revision,-1,-1,1,"Hold. Confirm both observations belong to this motor, wiring and mount."
+11267,GBM,copied,-1,-1,1,Hold. Get an independent marked-direction record with a different signal path.
+11267,GBM,shared_reversal,1,1,0,
+11267,D50,base,-1,-1,0,
+11267,D50,swap_leads,-1,1,1,Hold. The rotation records disagree. Verify phase labels and voltage lead order.
+11267,D50,rotate_leads,-1,-1,0,
+11267,D50,wrong_revision,-1,-1,1,"Hold. Confirm both observations belong to this motor, wiring and mount."
+11267,D50,copied,-1,-1,1,Hold. Get an independent marked-direction record with a different signal path.
+11267,D50,shared_reversal,1,1,0,
+11267,D63,base,-1,-1,0,
+11267,D63,swap_leads,-1,1,1,Hold. The rotation records disagree. Verify phase labels and voltage lead order.
+11267,D63,rotate_leads,-1,-1,0,
+11267,D63,wrong_revision,-1,-1,1,"Hold. Confirm both observations belong to this motor, wiring and mount."
+11267,D63,copied,-1,-1,1,Hold. Get an independent marked-direction record with a different signal path.
+11267,D63,shared_reversal,1,1,0,
+11267,N34,base,-1,-1,0,
+11267,N34,swap_leads,-1,1,1,Hold. The rotation records disagree. Verify phase labels and voltage lead order.
+11267,N34,rotate_leads,-1,-1,0,
+11267,N34,wrong_revision,-1,-1,1,"Hold. Confirm both observations belong to this motor, wiring and mount."
+11267,N34,copied,-1,-1,1,Hold. Get an independent marked-direction record with a different signal path.
+11267,N34,shared_reversal,1,1,0,
+11267,MAD,base,-1,-1,0,
+11267,MAD,swap_leads,-1,1,1,Hold. The rotation records disagree. Verify phase labels and voltage lead order.
+11267,MAD,rotate_leads,-1,-1,0,
+11267,MAD,wrong_revision,-1,-1,1,"Hold. Confirm both observations belong to this motor, wiring and mount."
+11267,MAD,copied,-1,-1,1,Hold. Get an independent marked-direction record with a different signal path.
+11267,MAD,shared_reversal,1,1,0,
