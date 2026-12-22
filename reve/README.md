@@ -556,3 +556,12 @@ python3 -Bm unittest reve.tests.test_listener'
 python3 -Bm reve.lab.standing
 python3 -Bm unittest reve.tests.test_standing
 ```
+
+## Check disputed retreats in the arm replay
+
+[Provisional commands](../docs/rev-e/PROVISIONAL.md) compare a 500 µs decline to zero with immediate retreat. Use the same archived Arm tools and offline isolation as [Reaction](../docs/rev-e/REACTION.md).
+
+```sh
+QTHREADS=4 QTIMEOUT=7200 revc/force/affordable/team/q python3 -Bm reve.lab.provisional --workers 4
+python3 -Bm unittest reve.tests.test_provisional
+```
