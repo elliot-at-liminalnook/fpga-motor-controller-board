@@ -634,3 +634,14 @@ python3 -Bm unittest reve.tests.test_coupled_wheel'
 QTIMEOUT=2400 QTHREADS=1 revc/force/affordable/team/q python3 -Bm reve.lab.wheel_closed --workers 4
 python3 -Bm unittest reve.tests.test_wheel_closed
 ```
+
+## Bound attainable output on a specified joint
+
+The [ideal torque study](../docs/rev-e/COMMAND-BOUND.md) checks the historical spring and clamp against an exact state propagator. It tests a separate projected limit independent of the controller algorithm. Keep [the task definitions](../docs/rev-e/JOINT-TEST.md) constant through the comparison.
+
+```sh
+QTHREADS=1 QTIMEOUT=900 revc/force/affordable/team/q bash -ec '
+python3 -Bm reve.lab.joint_theory
+python3 -Bm reve.lab.authority_floor
+python3 -Bm unittest reve.tests.test_effort reve.tests.test_torque_math'
+```
