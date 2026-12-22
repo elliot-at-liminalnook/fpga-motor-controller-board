@@ -1,0 +1,7 @@
+# Does the leg keep moving after the shaft locks?
+
+**Identify the limiting motion before changing brake torque.** In 196 early power interruptions the dry-friction model stopped the shaft inside travel 32 times. None met the 400 ms settling test. Retain that result. Examine every nominal early power case with at least 40 ms of continuous final lock and check whether body and foot continue to move together.
+
+From 360 ms replay the joint as one rigid mass. Gravity, a unilateral floor spring and damping only during compression allow an independent analytical solution. Follow free flight, compression and rebound to the next event. Check peak required friction against the modeled nominal brake force before extrapolating. Compare the 400 ms endpoint with the coupled solution. Keep maximum speed over the last 40 ms and uninterrupted contact for each later deadline at 1, 2, 4 and 8 seconds from release of the falling body. A longer horizon cannot cure travel exhaustion. A locked rotor does not guarantee immobility of the robot.
+
+As a model sensitivity change the ground damping only after confirmed lock. Keep the original impact and brake exposure. Vary damping to half, twice and four times the assumed value. Disallow carrying forward a stuck-shaft solution if the required torque exceeds available static friction. This comparison diagnoses the last part of the motion. It does not tell us how a different floor would affect impact and initial locking.
