@@ -1,5 +1,7 @@
 # Roadmap by evidence gate
 
+**Next engineering question after E.** Can one independently observed local reaction meet the sensing, timing, output and failure limits of a real job at lower installed cost than a configured commercial drive? First connect the actual command, capture, control, independent veto, supply and recorder in a single digital experiment. Challenge it with a lying common input and an error downstream of the observer. Then compare the simplest independently supported demonstration with a purchased-drive model. [Ranked handover](reve/HANDOVER.md#reopen-work-in-this-order-when-authorized) · [Power and support holds](docs/rev-e/VERIFICATION.md). This is a proposed sequence for a future authorized phase.
+
 **[Revision E](REV-E-PLAN.md) prioritizes the controller.** Reconstruct the evidence, compare credible motor and sensor combinations, then execute control and protection logic against independent physics. Measure the whole delay from a physical event to action. Include commissioning refusals, common failures, loss of support, diagnostics and installed costs. The following actuator work remains a way to challenge the controller.
 
 **Next after the [commercial comparison](docs/rev-d/COMMERCIAL.md)** — Establish steel properties and packaging, measure what the station cannot see, then challenge the combined mechanism on new slip, thermal and loss-of-power cases. A physical experiment requires separate authorization. Keep the frozen baselines.

@@ -1,5 +1,7 @@
 # Give ordinary motors precise, predictable control
 
+**Offer a job a builder can understand.** [Revision E results](docs/rev-e/FINDINGS.md) favor one setup and diagnostic interface, several power options and optional measurements close to the mechanism. The [local planner](docs/rev-e/BUILDER.md) should make it clear when a motor needs a better sensor, a slower move or independent support. Enable the same workflow for someone supplying their own actuator.
+
 **[Revision E](REV-E-PLAN.md) · owner direction, December 21, 2026.** A builder should be able to bring a motor and sensors, learn which jobs that combination can do, configure local control and understand a refusal. The universal motor controller is the primary product. Reference mechanisms demonstrate and challenge it. The engineering framework supports all three activities through simulation, verification and sourcing.
 
 Protect people, mechanisms and electronics through independent limits and predictable fault behavior. Then prioritize reliability, responsive physical interaction, useful measurements at low and high effort, broad compatibility, installed value, accessible setup, maintainability, efficiency and finally size. Evaluate added hardware by the physical difference it makes. Keep maximum speed secondary.

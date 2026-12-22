@@ -1,6 +1,8 @@
 # Open robotics actuator controller
 
-**[Revision E explores a universal robotics motor controller](REV-E-PLAN.md).** Bring your own motor and sensors. The aim is predictable local interaction, clear commissioning guidance and a recording of what happened when something went wrong. This is an offline engineering study. All hardware remains on hold.
+**[Explore the Revision E universal motor controller](docs/rev-e/index.html).** [Check a motor](docs/rev-e/BUILDER.md), [compare two landing speeds](docs/rev-e/RESPONSE.md) or [follow a fault through shutdown](docs/rev-e/RACK-STOP.md). Bring your own motor and sensors. The goal is predictable local interaction, clear setup guidance and a useful record when something goes wrong. This is an offline architecture study. All hardware remains on hold.
+
+[Findings](docs/rev-e/FINDINGS.md) · [Controller](reve/controller) · [Reference applications](reve/examples) · [Run the experiments](reve/README.md) · [Evidence and open risks](docs/rev-e/VERIFICATION.md) · [Handover](reve/HANDOVER.md)
 
 **[What could a builder actually buy?](docs/rev-d/commercial.html)** Explore Revision D stock parts, price breaks, motor swaps, spring lengths and failures. The [commercial study](docs/rev-d/COMMERCIAL.md) includes a [supplier audit](docs/rev-d/SOURCING.md) and [replay instructions](revd/market/README.md). The shopping lists are incomplete. All hardware remains held.
 

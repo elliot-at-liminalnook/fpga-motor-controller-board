@@ -1,5 +1,17 @@
 # Project state · December 22, 2026 UTC
 
+**Revision E · controller architecture and executable study delivered, hardware held.** [Open the interactive review](docs/rev-e/index.html), [read the findings](docs/rev-e/FINDINGS.md), [check the evidence](docs/rev-e/VERIFICATION.md) or [resume here](reve/HANDOVER.md). A single setup and telemetry interface supports different electrical profiles. The planner covers 22 motors and nine jobs. No universal operating rating, complete target image or buildable installation has been established.
+
+**16:14 UTC · [Independent observer](docs/rev-e/VETO-TIME.md) and [support timing](docs/rev-e/RACK-STOP.md).** Both Arm replays matched 3,762 calls. One shared sensor loss escaped two correct programs. A separate optical check saw all 160 paired freezes on the holdout. In the next 160 falls, simulated withdrawal without support exhausted travel every time. A revised catch on another population held 160/160 at 5 ms but exceeded the impact limit three times. Temperature, supplier, transfer, installation, supply interruption and mechanical support remain open.
+
+**15:43 UTC · [Check the response locally](docs/rev-e/LAND-CHECK.md).** The same permission called for currents 18.176 A apart at 21.6 ms. A 2 A change was rejected on 32/32 devices. A blanket host prediction cannot distinguish legitimate corrections without more information.
+
+**14:58 UTC · [The whole contact matters](docs/rev-e/RESPONSE.md).** The moving plate and revised response achieved 64/64 ordinary approaches at 1.2 m/s, only 3/64 at 1.5 m/s. An [earlier current limit](docs/rev-e/LEVER.md) worked in one test and failed against a collapsing supply.
+
+**14:20 UTC · [Commissioning](docs/rev-e/INTAKE.md) and [direct force](docs/rev-e/PORT-HAND.md).** Calibration improved tracking but preserved clipping, common scale and late drift failures. Missing a motor's current range or movement deadline must produce a clear refusal or an explicit renegotiation.
+
+**12:47 UTC · [Cost per axis](docs/rev-e/PRICE.md).** At 24 heavy joints the alternate drive estimates $268.62 per axis. With sensing, support and shared power the estimate rises to $1,203.89 before motors, mechanisms, host and fixture. [Driver limits](docs/rev-e/RETURN-PATH.md), [stored energy](docs/rev-e/SHOCK.md), [supply paths](docs/rev-e/PAIRS.md), [parts](docs/rev-e/SOURCING.md) and independent support remain open. The cost comparison cannot establish buildability.
+
 **10:09 UTC · [One command period across a robot](docs/rev-e/ARRAY.md).** Two million simulated periods with 24 and 48 axes stayed within 3.071 µs of one another under bounded clock error. A lying clock exceeded 30 µs. A [second check](docs/rev-e/DATES.md) still trusts its own timing references. The [recorder](docs/rev-e/JOURNAL.md) returned twenty complete histories with bounded traffic. No hardware or timing qualification.
 
 **09:20 UTC · [Four drives on one supply](docs/rev-e/QUARTET.md).** Supply return, not just positive power, limits motion. The [shared brake](docs/rev-e/HUB.md) exceeded the proposed 47 V threshold after losing a consumer. The [interrupting switch](docs/rev-e/INTERRUPT.md), [drop in bus voltage](docs/rev-e/SAG.md) and [blocked cooling](docs/rev-e/THERMOMETER.md) still prevent release.

@@ -1,5 +1,29 @@
 # Universal robotics motor controller
 
+**Revision E recommendation · December 22.** Give the host one job interface and use electrically different stages where the motor requires them. Separate local motion from the right to produce it. A builder may supply their own motor and mechanism. The [planner](docs/rev-e/BUILDER.md) and [engineering report](docs/rev-e/index.html) are usable offline. [All release gates](docs/rev-e/VERIFICATION.md) remain open.
+
+```text
+Host       desired path, maximum effort and time, accepted local behavior
+   │       shared supervisor grants draw and return energy separately
+   ▼
+Axis       timestamp and expiry → local response → rate and current limits
+   │                                                   ↓
+   │       synchronized current and rotor angle ← motor and power stage
+   │                                                   ↓
+   └────── optional output position, strain, load and contact observations
+                                                        │
+Observer   separate time and movement checks ──────→ inhibit only
+Electrical current, voltage, power health, stop ───→ independent gate veto
+Mechanism  passive or separately powered support when the drive releases
+Recorder   bounded acquisition and readout, no write path to motion
+```
+
+The [three project boundaries](reve/HANDOVER.md#use-the-right-entry-point) let control, mechanisms and engineering evaluation evolve independently. Keep a three-phase voltage path for direct and geared brushless drives, a separate reversible low-voltage path for brushed motors and distinct interfaces for other winding configurations or integrated drives. The [catalog](docs/rev-e/MOTORS.md) records the boundary of each claim.
+
+A demanding axis compares a fast Arm processor with optional programmable logic for parallel timing and permission. A separate observer can recognize an [authorized correction](docs/rev-e/LAND-CHECK.md). It cannot make shared false sensor data true. A board-level processor and a second core on the same chip have common failures. Price independent supplies, clocks, [motion references](docs/rev-e/RACK.md) and [load support](docs/rev-e/RACK-STOP.md) with the entire application.
+
+Host, driver and safety logic must agree on the installation, direction, reference plane, units and validity period. Preserve the first fault. On loss of power, a safe outcome may require the mechanism to catch the load without any help from motion software. [Hardware alternatives, evidence and reasons to reverse](docs/rev-e/FINDINGS.md).
+
 **Revision E reopens the hardware partition.** Keep the [controller](reve/controller) separate from [reference mechanisms](reve/examples) and [evaluation](reve/lab). Define each axis by its permitted electrical and mechanical envelope, time-stamped measurements, commands, independent stop and recoverable event history. Evaluate the installed cost and physical outcomes before choosing processors, sensors, power ranges or the number of drives per board.
 
 ## Compare where to make the next voltage decision

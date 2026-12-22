@@ -1,5 +1,7 @@
 # Project rules
 
+Use the [Revision E handover](reve/HANDOVER.md) and [evidence map](docs/rev-e/VERIFICATION.md) to resume research. A motor profile proposes a job. Only fresh independent evidence can establish its limits. Preserve the difference between command, measured winding current, estimated torque and directly sensed output. Review the complete clock, signal, power and support paths before treating any combination as a working drive.
+
 ## Engineering priorities
 
 Engineering conservatism must be traceable to a requirement, physical constraint or credible failure scenario. Every significant cost, complexity or performance penalty should have a documented justification. Prefer measured evidence over speculative margins, and distinguish protection against a fault from continuous operation during that fault.

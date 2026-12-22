@@ -1,5 +1,7 @@
 # Verification and acceptance
 
+**[Revision E evidence against all ten gates](docs/rev-e/VERIFICATION.md) · open.** Check the [interrupted landing](docs/rev-e/RACK-STOP.md) against the same body, shaft, current and capacitor state seen at the actual veto. Preserve simultaneous sensor freezes, corrupt commands after shaping, clock drift, a correct sensor during unsafe motion, hot supply loss and late support. Distinguish a monitored proposal, a modeled withdrawal and a demonstrated physical action. [Reproduce the report and check every local receipt](reve/README.md#check-the-delivered-report-and-evidence).
+
 **Revision E timing tests.** Measure both voltage disturbance paths through the [winding loop](docs/rev-e/EXCITATION.md). Preserve settling, current ceilings, energy and sign at startup, through motion and on a fault. Account for the age of each observation, the last conversion and transfer, calculation, coherent preload and physical edges. Recheck [frozen measurements](docs/rev-e/CARRIER.md) independently even with correct timestamps, plausible current and zero reported controller faults.
 
 **Use the [Revision E comparison rules](docs/rev-e/EVALUATION.md) before tuning the controller.** [Check E independently](reve/README.md). Keep each condition, first fault and unsuccessful installation visible.

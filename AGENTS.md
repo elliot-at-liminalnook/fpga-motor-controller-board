@@ -1,5 +1,7 @@
 # Motor controller engineering
 
+**Revision E checkpoint.** Read the [recommendation](docs/rev-e/FINDINGS.md), [handover](reve/HANDOVER.md) and [unresolved gates](docs/rev-e/VERIFICATION.md). Preserve the three independent responsibilities and the adverse evidence. Use the [reproduction guide](reve/README.md) to check results. The historical research windows grant no continuing authority. Always distinguish warnings observed in a replay from actual simulated interruptions and hardware measurements.
+
 Start with [Revision E](REV-E-PLAN.md), [status](STATUS.md), [vision](PRODUCT-VISION.md) and [requirements](REQUIREMENTS.md). Preserve the [D handover](revd/HANDOVER.md), [Revision C study](REV-C-PLAN.md), [rebuild and evidence](revc/README.md) and [B handover](board/rev-b/HANDOVER.md). Use [verification](VERIFICATION.md) for release gates. The process and tool rules in [CLAUDE.md](CLAUDE.md) also apply.
 
 **The owner authorized Revision E controller research, architecture, digital models, software and offline simulation.** Preserve A through D at `a16aeba`, including C at `f8a0dd4`. Work in this thread in `reve` and `docs/rev-e`. No PCB development, fabrication, purchases, external distribution, programming devices or powered hardware work. Respect the fixed end time in the plan.
