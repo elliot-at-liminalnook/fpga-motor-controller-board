@@ -589,3 +589,12 @@ python3 -Bm reve.lab.balance_trials --workers 4
 python3 -Bm reve.lab.standing_trials --workers 4
 python3 -Bm unittest reve.tests.test_balance'
 ```
+
+## Track magnetic changes during motion
+
+[Relative tracking](../docs/rev-e/WHEEL-CHANGES.md) uses the saved sector calibration. The C regression includes timer wrap and frozen data.
+
+```sh
+python3 -Bm reve.lab.hall_check
+python3 -Bm unittest reve.tests.test_hall
+```
