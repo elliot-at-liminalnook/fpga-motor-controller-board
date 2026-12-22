@@ -1,0 +1,46 @@
+# One drive cannot count on another to absorb braking power
+
+**Budget accelerating and braking separately.** With three drives braking while a fourth pulled, the highest local supply was 42.33 V. When the fourth stopped drawing, the same simulated 2 Ω brake let a drive reach **48.76 V**. Removing the brake altogether sent the shared supply over 47 V in **912 µs**. Keep a local response independent of the next 1 ms command.
+
+[Protocol](HUB-TEST.md) · [all 228 runs](../../reve/evidence/hub-cases.csv) · [per-drive results](../../reve/evidence/hub-axes.csv.gz) · [time histories](../../reve/evidence/hub-return.csv.gz) · [next comparison](QUARTET-TEST.md)
+
+## The upstream battery and the local drive see different voltages
+
+The common supply starts at 42 V. It has 15 mΩ resistance and 800 µF storage in the main examples. Each drive has a 0.5 µH, 20 mΩ lead plus [the proposed 2.2 µH inlet](INLET.md), a local capacitor bank and the independent power stage. Currents into each drive, battery and brake evolve with the voltages. Braking acts when the common supply rises 2.35 V over the source, turns off at +0.75 V and has a 2 µs response in this comparison. The diode and brake are ideal except for that timing. The sensor thresholds, switch limits and capacitor size are **comparisons** to [ODrive's Regen Clamp](https://docs.odriverobotics.com/v/latest/hardware/regen-clamp-datasheet.html). We did not simulate the internal product.
+
+These simulations use separate H motors 10110 onward, 8:1 gearing, 24 rad/s joint speed, 60 A for 10 ms and −30 A for 30 ms. All start together at different electrical angles. The independent 40–47 V, 36 A feeder and 72 A winding comparisons are evaluated offline, so we can see the effect of missing protection. A complete trace can still describe an unacceptable drive.
+
+| Axes | Return path | Lowest at a drive | Highest at a drive | Peak from source | Brake energy | Result |
+|---:|---|---:|---:|---:|---:|---|
+| 1 | 2 Ω | 40.55 V | 44.67 V | 30.18 A | 11.52 J | Inside voltage range |
+| 2 | 2 Ω | 40.18 V | 44.73 V | 59.21 A | 23.21 J | Little input margin |
+| 4 | Fully receptive battery | 39.35 V | 42.89 V | 118.02 A | 0 J | Too low on push |
+| 4 | 2 Ω | 39.35 V | 56.32 V | 118.02 A | 46.38 J | Too low and too high |
+| 4 | 1 Ω | 39.35 V | 44.70 V | 118.02 A | 46.39 J | Too low on push |
+| 4 | ⅔ Ω | 39.35 V | 44.66 V | 118.02 A | 46.37 J | Too low, 15.6 kHz shortest brake cycle |
+| 4 | 1 Ω and four times shared capacitance | 39.36 V | 44.74 V | 117.91 A | 46.39 J | Still too low |
+
+At 118 A the common resistance alone costs 1.77 V. The bus minimum of 40.23 V hides the drop along each lead. Adding capacitance helps brief transitions but cannot restore sustained headroom. During return, 2 Ω takes just 22.5 A at 45 V. Four loads together return too much. The rail keeps rising even while the switch is continuously on. The 1 Ω case removes about the same **energy** yet meets the upper limit because it can absorb more **power**. Simulating a temperature cutout at 59 ms in that case instead crosses 47 V only 297 µs later. We have no evidence for coasting, support or temperature protection from this duty calculation.
+
+## Reserve the full signed demand first
+
+The [C grant protocol](../rev-c/RESERVATIONS.md) keeps capacity booked until the previous user confirms a reduction. Keep two independent accounting totals on the protection side. The operating planner may coordinate movements to recover energy, but it cannot pledge another drive's continued motion to meet a protection limit. The first example in this report uses rows 18 and 21. The three braking drives maintain their requests. Only the positive request changes to zero with the ordinary 8 A per tick slope. In the 1 Ω repeat, the highest drive voltage was 44.66 V and brake energy reached 34.92 J. The loss of the consumer can happen for a benign reason, including a change of plan.
+
+With no braking and a blocking supply, two simultaneous H drives pass 47 V at the **common** source in 1.118 ms. A local drive already exceeds it in the period beginning at 1.05 ms. An earlier [withdrawal](BRANCH.md) needs a working gate and somewhere to put the remaining energy. A group also has to survive loss of its positive source and an absent brake. Only an independent interruption and support design can authorize a group.
+
+## Price and cool the whole return path
+
+The [US clamp listing](https://shop.odriverobotics.com/products/odrive-regeneration-clamp) showed $89 with a 2 Ω 50 W resistor and an unavailable purchase control. The [plate](https://shop.odriverobotics.com/products/heat-spreader-plate-for-odrive-s1) was $12. That is $50.50 per drive for a pair, or $25.25 per drive if one could serve four, before a second load, wiring, protection or cooling integration. [Spare loads](https://shop.odriverobotics.com/products/set-of-8-brake-resistors) were $19 per eight. Parallel elements in this study belong to **one switch**. Never share a single resistor between clamps. Neither the installed resistance nor independent fault handling has been qualified.
+
+- The simulated H pair returns 23.21 J to one resistor per cycle. Every 0.5 s gives 46.43 W average. At the 22.19 A peak, a 2 Ω load sees about **985 W**. At 1 Ω the four-drive case puts up to 44.50 A through one switch and about **990 W per 2 Ω element** with equal sharing. The calibrated M83 8:1 pair (row 59) dissipates 24.59 J. Four of those motors (row 64) give 50.50 J, **50.50 W per element** at the same repeat rate. Off-cycle drive consumption, mount and thermal history matter.
+- [ODrive's limits](https://docs.odriverobotics.com/v/latest/hardware/regen-clamp-datasheet.html#specifications) include 20 A forward in free air, 40 A with spreader, 80 A with active cooling and 120 A for three seconds. Braking reaches 20, 40 or 80 A for three seconds, respectively for free air, spreader or peak. Repeated pulses need their own assessment. Its optional temperature protection can disable the brake. Do not count an absent trip indicator as evidence of brake availability.
+- [Vishay's pulse guide, pp. 2–3](https://www.vishay.com/docs/49076/_wirewound_resistors_pulse_handling_capabilities_vmn_pl0396_1604.pdf#page=2) explains why the short-pulse energy depends on the mass and material of the wire at the specific resistance. The spare listing gives no such data. Do not borrow another manufacturer's energy allowance. Require a guaranteed repetitive train, maximum case temperature, cooling interface and a redundant response to loss of the sink. An instantaneously cold resistor and a complete repetitive braking solution have different costs.
+
+## Separate numerical checks from physical evidence
+
+The [scheduler](../../reve/lab/network_supply.hpp) advances each nonlinear branch to the same 0.5 µs boundary on one host thread per trial. It uses the actual compiled current control and switching cells, imposed motion, delayed angle and delayed local terminal voltage. Each solver predicts a common half-step voltage from prior currents. The common capacitor then receives the integrated signed charge from every line. The [supply corrector](../../reve/lab/supply.hpp) solves capacitor voltage, the braking current and supply current together. The corrected voltage seeds the next step. The numerical work discrepancy is the difference in predicted and corrected voltage times the delivered charge. It stayed below 44 nJ accumulated in any completed trial. No drive sees the next request, another's current or true future rail. Clock skew, common inductance, switching devices in the brake, line-to-ground coupling, pack current limiting, switch energy above the series-loss proxy, motion after release, sensor errors on rail voltage and real battery acceptance remain open.
+
+- [72 independent calculations](../../reve/evidence/hub-exact.csv) compare constant loads against the exact resistance-capacitance response. One 1 µs test missed a 20 µJ absolute source-energy check by 5.93 µJ. At 0.5 µs all passed within 6.45 µJ and 0.192 mV. Retain that original miss.
+- [Six equal-step replays](../../reve/evidence/hub-clones.csv) recovered every previous feeder sample and selected current, torque and power fields bit for bit. Swapping two different motors simply swapped their results. Doubling a motor and scaling the common circuit to match reproduced the single-motor traces. See [the checks](../../reve/lab/hub_checks.py) and [receipt](../../reve/evidence/hub.json).
+- Across [24 refinements](../../reve/evidence/hub-grid.csv) to 0.25 and 0.125 µs, the largest voltage and current differences were 0.0151 V and 0.0226 A. No screening result changed. A coarse 50 µs display can miss instantaneous peaks. Use the within-period extrema for limits.
+- **178 of 228** simulations reached the end. Fifty exceeded the 58 V modeling region (8058) and stop there. This is a numerical boundary, not an implemented trip. Of the 162 base selection jobs, **51** violate the independent speed or commissioning screen. Most are 12:1 M83 drives at 24 rad/s. A plotted result cannot overrule the refusal. The estimated battery path accepts any return and the blocking case accepts none. Use the declared sink requirement in both.
