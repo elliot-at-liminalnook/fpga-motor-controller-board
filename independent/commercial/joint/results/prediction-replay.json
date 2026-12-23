@@ -1,0 +1,22 @@
+{
+ "label": "our simulation, level 1",
+ "made_utc": "2026-12-23 20:03",
+ "prediction": "175229a7ca4cdf613bda7c0e346541d7b2a0e85a1498f7a03a4a25eb3e48d2c4",
+ "rows": [
+  {
+   "machine": 100,
+   "same": true,
+   "changed": {}
+  },
+  {
+   "machine": 101,
+   "same": true,
+   "changed": {}
+  },
+  {
+   "machine": 102,
+   "same": true,
+   "changed": {}
+  }
+ ]
+}

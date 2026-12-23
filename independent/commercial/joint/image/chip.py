@@ -9,6 +9,7 @@ import numpy as np
 from ...openstack import twin
 from ..native import TOP
 from ..parts import Drive, DriveOut, Report
+from ..drives import CODES, split
 from . import prepare, settings
 IMAGES = {'joint': TOP / 'build/joint/image/joint.elf', 'repaired': TOP / 'build/currentcheck-r2/first+check.elf', 'stock': TOP / 'build/firmware/moteus.elf'}; TAU = math.tau
 WIRES = {'aux1.uart.mode': 0, 'aux1.pins.3.mode': 0, 'aux1.pins.4.mode': 0, 'ext_wire.stop_pin': 13, 'ext_wire.health_pin': 14}       # studies/faultwire/wire.rs
@@ -44,6 +45,7 @@ def decode(d):
 
 class ChipDrive(Drive):
     label = "maker's compiled firmware with our repaired additions, executed on the maker's processor model; motor, gear, brake and reset lead: our model"
+    codes = CODES
     reply_s = 0.                                                    # the program takes its own time to answer. Time on the wire is left out
     def __init__(self, j, image='repaired', lead_ohm=.01, settle_steps=2000, seed=None, change=None, permit_ms=settings.PERMIT_MS):
         if not ready(image): raise RuntimeError('level 0 is not built: python3 -B -m independent.commercial.joint.image.prepare')
@@ -80,7 +82,7 @@ class ChipDrive(Drive):
         self._say(' '.join([f'run {t_end * 1e6:.4f} {x.q:.15g} {x.qd:.15g} {x.branch_v:.12g} {x.brake_nm:.9g} {int(x.lead)} {int(x.reset)} {int(x.stop_open or self.cut)}', *(f'{max(t, self.t) * 1e6:.3f}:8001:{d.hex()}' for t, d in sorted(due, key=lambda b: b[0]))])); a, b = self._hear().split('|'); s = self.s = [float(v) for v in a.split()]
         for f in b.split():
             at, _, d = f.split(':'); v = decode(bytes.fromhex(d)); self.count += 1
-            if 0 in v: self.code = float(v[15]); self.said = Report(float(at) * 1e-6, int(v[0]), int(v[15]), v[1] * TAU, v[2] * TAU, v[3], v[4], v[13], self.count)
+            if 0 in v: bad, less = split(int(v[0]), int(v[15])); self.code = float(bad); self.said = Report(float(at) * 1e-6, int(v[0]), bad, v[1] * TAU, v[2] * TAU, v[3], v[4], v[13], self.count, less)
         h = t_end - self.t; self.t = t_end; self.gear = s[0] / h; return DriveOut(s[0] / h, s[1] / h, s[10], s[2] * 1e-6 if self.ours and s[2] >= 0 else -1.)
 
     def inject(self, kind, on=True, value=0.):

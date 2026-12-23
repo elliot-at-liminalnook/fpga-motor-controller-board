@@ -15,11 +15,12 @@ import numpy as np
 from ...bench import bm
 from ...joint import native
 from ...joint.cases import CASES, play
-from ...joint.cases.faults import IGNORES, WEAK, Case, F, Spread
+from ...joint.cases.faults import WEAK, Case, F, Spread
 from . import body as B, rig as R
 HERE = Path(__file__).resolve().parent; OUT = HERE / 'results'; COLS = ('body.z', 'body.tilt', 'toe.x', 'toe.z', 'j0.q', 'j1.q', 'j2.q')
 AFTER = 3.0; SPAN = {'stand': (.30, .9), 'crouch': (.45, 1.40), 'step down': (.50, 1.0), 'swing': (.45, 1.0)}      # s watched after a fault; when it may strike
 HELD_ON = 'weak wrong voltage, output stage ignores off, reset lead broken'      # joint/cases/backups.py: the fault that only the branch cut can end
+IGNORES = F('drive', 'stage_ignores_off', 1.)      # Seen: joint/cases/faults.py plants it with value 0, and joint/cases/more.cpp takes 0 as 'not broken'. The first round of this study therefore never had a stage that ignores off
 ALL = {**CASES, HELD_ON: Case(HELD_ON, 'three', (WEAK, IGNORES, F('drive', 'reset_broken')), 'joint/cases/backups.py')}
 EACH = ('drive program frozen', 'strong wrong voltage', HELD_ON, 'motor angle sensor slipped', 'gear slips', 'brake does not grip')      # one joint at a time, in each of the three
 WHOLE = ('robot computer silent', 'battery lost')                       # hit the whole leg
@@ -36,6 +37,7 @@ def moment(stream, unit, jobs=tuple(R.JOBS)):
     g = np.random.default_rng([bm.SEEDS[stream], unit, 0x1e6]); job = jobs[unit % len(jobs)]; a, b = SPAN[job]; return job, round(float(g.uniform(a, b)), 4)
 
 
+def edge(c): return float(np.minimum(c - R.FOOT[0], R.FOOT[1] - c).min())      # mm. Smallest distance from the centre of mass (path c, from the middle of the sole's joint) to heel or toe. Negative: past it
 def child(rig, set_up, end):
     """Play on in a copy of this process -> dict of the trace from now on, the board's log and what happened."""
     r, w = os.pipe(); pid = os.fork()
@@ -45,7 +47,7 @@ def child(rig, set_up, end):
             try: set_up(rig); rig.run(end, settled=t0 + .25 + (rig.board.inner.wait if math.isfinite(rig.board.inner.wait or 0.) and rig.board.inner.wait else 0.))
             except (B.Fell, RuntimeError, KeyError) as e: out['error'] = f'{type(e).__name__}: {str(e)[-160:]}'
             T = rig.trace.table(); k = np.nonzero(T['t'] >= t0 - 1e-9)[0]; amps = lambda a, b: [float(np.sqrt(np.mean(x[(T['t'] > a) & (T['t'] <= b)] ** 2))) if rig.t >= b - 1e-9 else None for x in iq]; iq = [T[f'j{i}.iq_a'] for i in range(3)]; ohm = [m['joint']['motor']['r_ohm'] for m in rig.m]; c = 1e3 * (T['com.x'] - T['toe.x'])[k]; g = rig.link.g; s = rig.link.sums()
-            out.update(t=T['t'][k], **{c: T[c][k] for c in COLS}, log=[x for x in rig.board.log if x[0] >= t0 - 1e-9 and x[2] != 'started'], fell=rig.fell, end=rig.t, peak_v=float(rig.supply.top), peak_a=float(max(T[f'j{i}.peak_a'][k].max() for i in range(3))), amps_before_cut=amps(t0 + .5, t0 + .95), amps_end=amps(rig.t - .25, rig.t), heat_j=[1.5 * r * float((x[k] ** 2).sum() * 1e-3) for r, x in zip(ohm, iq)], com=s['cx'] - s['sole_x'], floor=g.load[0] + g.load[1], brake=[float(b.now) for b in rig.brakes], gates=[float(d.truth()['gates']) for d in rig.drives], speed=float(max(map(abs, g.v[:]))), reach=rig.reach(), edge=float(np.minimum(c - R.FOOT[0], R.FOOT[1] - c).min()), slid=float(T['toe.x'][k][-1] - T['toe.x'][k][0]))
+            out.update(t=T['t'][k], **{c: T[c][k] for c in COLS}, log=[x for x in rig.board.log if x[0] >= t0 - 1e-9 and x[2] != 'started'], fell=rig.fell, end=rig.t, peak_v=float(rig.supply.top), peak_a=float(max(T[f'j{i}.peak_a'][k].max() for i in range(3))), amps_before_cut=amps(t0 + .5, t0 + .95), amps_end=amps(rig.t - .25, rig.t), heat_j=[1.5 * r * float((x[k] ** 2).sum() * 1e-3) for r, x in zip(ohm, iq)], com=s['cx'] - s['sole_x'], floor=g.load[0] + g.load[1], brake=[float(b.now) for b in rig.brakes], gates=[float(d.truth()['gates']) for d in rig.drives], speed=float(max(map(abs, g.v[:]))), reach=rig.reach(), edge=edge(c), slid=float(T['toe.x'][k][-1] - T['toe.x'][k][0]))
             with os.fdopen(w, 'wb') as f: pickle.dump(out, f)
         except BaseException as e: print('child', repr(e), file=sys.stderr, flush=True)
         finally: os._exit(0)
@@ -123,7 +125,7 @@ def well(a, floor=True):
             r = g.run(end, settled=J.end if drop else math.inf); at = g.board.first
             if at is not None and not J.held or at is not None and not g.link.g.held: r = g.run(max(end, at + WATCH), settled=max(end, at + .25))
             T, log = r.trace, [x for x in r.log if x[2] != 'started']; seen = np.array(r.board.seen()); late = T['t'] > .15; c = 1e3 * (T['com.x'] - T['toe.x'])[T['t'] > (J.lands_at if J.held and math.isfinite(J.lands_at) else 0.)]
-            return [dict(base, stopped=bool(log), why=log[0][2] if log else None, stopped_at=log[0][0] if log else None, seconds=r.steps * STEP, fell=r.fell is not None, fell_ms=None if r.fell is None or not log else 1e3 * (r.fell - log[0][0]), error=None, held=bool(g.link.g.held), reach_mm=0. if g.link.g.held else g.reach(), drift_deg=drift(T), edge_mm=None if g.link.g.held else float(np.minimum(c - R.FOOT[0], R.FOOT[1] - c).min()), most_track=seen[:, 0].max(), most_fast=seen[:, 1].max(), most_cross=seen[:, 3].max(), tilt_deg=float(np.degrees(np.abs(T['body.tilt']).max())), floor_n=float(T['floor'].max()), gear_nm=[float(np.abs(T[f'j{i}.gear'][late]).max()) for i in range(3)], peak_a=[float(T[f'j{i}.peak_a'].max()) for i in range(3)], peak_v=r.peak_v,
+            return [dict(base, stopped=bool(log), why=log[0][2] if log else None, stopped_at=log[0][0] if log else None, seconds=r.steps * STEP, fell=r.fell is not None, fell_ms=None if r.fell is None or not log else 1e3 * (r.fell - log[0][0]), error=None, held=bool(g.link.g.held), reach_mm=0. if g.link.g.held else g.reach(), drift_deg=drift(T), edge_mm=None if g.link.g.held else edge(c), most_track=seen[:, 0].max(), most_fast=seen[:, 1].max(), most_cross=seen[:, 3].max(), tilt_deg=float(np.degrees(np.abs(T['body.tilt']).max())), floor_n=float(T['floor'].max()), gear_nm=[float(np.abs(T[f'j{i}.gear'][late]).max()) for i in range(3)], peak_a=[float(T[f'j{i}.peak_a'].max()) for i in range(3)], peak_v=r.peak_v,
                          off_plan_mrad=[float(1e3 * np.abs(T[f'j{i}.q'] - T[f'j{i}.plan'])[late].max()) for i in range(3)], unexplained=max(abs(r.audit['link']), abs(r.audit['hand_over']), *(abs(x) for x in r.audit['drive'])) / r.audit['moved'])]
     except (B.Fell, RuntimeError) as e: return [dict(base, stopped=True, why='error', error=str(e)[-150:], fell=True, seconds=J.end)]
 
@@ -131,13 +133,13 @@ def well(a, floor=True):
 def stopped_before():
     """The healthy legs of the first round that were stopped for no reason: [(leg, job)]."""
     return [(r['leg'], r['job']) for r in json.loads((OUT / 'well-confirmation.json').read_text())['rows'] if r['stopped']]
-def one_wait(a): u, w = a; R.STOPS['try'] = dict(wait=w); return [dict(r, wait=w) for r in leg(('development', u, [(c, j, 'try') for c in SHORT for j in range(3)]), None)]
+def one_wait(a): u, w = a; R.STOPS['try'] = dict(wait=w); return [dict(r, wait=w) for r in leg(('development', u, [(c, j, 'try') for c in (SHORT[0], HELD_ON) for j in range(3)]), None)]
 def waits(jobs=4):
     """How long to wait with the cut. Development legs only."""
     from .page import ended
-    with mp.Pool(int(jobs), maxtasksperchild=1) as p: rows = [r for x in p.imap_unordered(one_wait, [(u, w) for w in (.3, 1., 2.) for u in (0, 1, 2, 4, 5, 6)]) for r in x]
+    with mp.Pool(int(jobs), maxtasksperchild=1) as p: rows = [r for x in p.imap_unordered(one_wait, [(u, w) for w in (.3, 1., 2.) for u in (0, 1, 2, 5)]) for r in x]
     for w in (.3, 1., 2.):
-        x = [r for r in rows if r['wait'] == w and r['case'] in SHORT]; print(w, 's:', {j: [sum(ended(r) == e for r in x if r['joint'] == j) for e in ('stands', 'rocks')] + [sum(ended(r) not in ('stands', 'rocks') for r in x if r['joint'] == j)] for j in range(3)}, 'least edge', min(r['edge_mm'] for r in x), 'hottest J', max(max(r['heat_j']) for r in x), flush=True)
+        x = [r for r in rows if r['wait'] == w and r['case'] in SHORT]; print(w, 's:', {j: [sum(ended(r) == e for r in x if r['joint'] == j) for e in ('stands', 'rocks')] + [sum(ended(r) not in ('stands', 'rocks') for r in x if r['joint'] == j)] for j in range(3)}, 'least edge', min(r['edge_mm'] for r in x), 'by moment', [(r['leg'], r['case'][:4], r['joint'], ended(r), round(r['drift_deg'], 2), round(r['edge_mm'])) for r in x if ended(r) != 'stands'], flush=True)
     save('waits-development', rows, stream='development')
 
 

@@ -19,10 +19,12 @@ Earlier work used 9:1. REV does list a 9:1 stage, but it broke at 180 N.m; two s
 
 **The 50 N.m flange is too small.** A brake stop at full speed puts 84 N.m on gear and flange in simulation, 105 N.m by hand with the strongest brake. That flange is destroyed at 75 N.m.
 
+**The brake is weaker when hot.** Page 15 of B.8981.EN takes off 10 % above 60 C, 20 % above 80 C and 30 % above 100 C. `heavy()` takes off only the first 10 %, by winding temperature, and the states "hot" in the healthy list leave the brake as it was. How warm the brake gets beside a hot motor is unknown. At its weakest it is 4 x 0.7 x 15 = 42 N.m at the joint against a load of 17.3, so it holds, but a stop takes longer. `test_a_hot_brake_stops_later` says how much. The machines were not drawn anew, because the locked prediction uses them.
+
 ## Estimates that matter
 
 Gear friction, play (2 to 30 mrad) and stiffness (half to one and a half of 1614 N.m/rad); rotor inertia; winding temperature (50 C nominal, 20 to 110 C); cable coupling (20 to 150 pF a metre); what the neighbours on the branch draw; the brake coil's inductance.
-`heavy(unit)` draws all of them anew for each machine.
+`heavy(unit)` draws all of them anew for each machine. One is not used: the busy neighbour drawn for each machine. `cases/play.py` puts a constant 12 W in its place, except in the two states "neighbours brake" and "neighbours work".
 
 ## Limits of the watching board
 
@@ -35,7 +37,7 @@ Found on 20 development machines, looked at once on 20 selection machines. Confi
 | speed, rad/s | 10 | 5.2 | 5.2 |
 | motor and joint angle apart, rad | 0.065 | 0.042 | 0.039 |
 
-These runs open the motion limits wide. No other rule stopped any of the 40 machines, and every reading stayed under its limit. That is far too few hours to promise a rate of false stops.
+These runs open the motion limits wide. No other rule stopped any of the 40 machines, and every reading stayed under its limit. That is far too few hours to promise a rate of false stops. **Nobody pushed on the arm in these runs.** With people pushing, the arm comes close to the first two limits, and two of the three false stops seen came from there. The third was hard work while the neighbours brake. Better limits are the subject of `studies/watchmore`.
 Command: `independent/commercial/bin/light python3 -B -m independent.commercial.joint.outside.tune development 0 10` (also 10 10, and selection). Results: `results/`.
 The motor/joint limit was 0.060 at first and was raised after the first ten development machines.
 

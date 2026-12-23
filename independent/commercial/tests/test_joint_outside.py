@@ -221,6 +221,13 @@ class Together(unittest.TestCase):
             for k in kinds:
                 if part in ('angle', 'force') and k == 'offset' or part != 'force':
                     with self.subTest(part=part, kind=k): r = core.run(replace(SHORT, end=.16), faults=[Fault(k, .14, part, k, value=value.get(k, 0.))]); self.assertTrue(np.isfinite(r.trace['j0.q']).all())
+    def test_a_hot_brake_stops_later(self):
+        """mayr B.8981.EN p. 15, note 2: 30 % less torque above 100 C. Drive frozen at top speed, 4 against 2.8 N.m. By hand from full grip on: energy of arm and rotor = (15 x brake + friction - load) x angle. The arm is still faster than its shaft then, because the gear is springy. The hand value leaves out what the gear itself swallows, so it must come out higher, by at most 25 %. The real temperature of the brake is unknown."""
+        far = []
+        for nm in (4., 2.8):
+            m = data.heavy(); m['brake']['nm'] = nm; r = core.run(LOWER, machines=[m], faults=[replace(FROZEN, t=.75)]); T = r.trace; s = T['j0.rotor_rad'] / data.RATIO; k = int(np.argmax((T['j0.brake'] >= .999 * nm) & (T['t'] > .76))); load = data.G * math.cos(T['j0.q'][k]); joule = .5 * data.J_LINK * T['j0.qd'][k]**2 + .5 * data.J_ROTOR * T['j0.rotor_rad_s'][k]**2; hand = joule / (data.RATIO * nm + data.FRIC[0] + data.FRIC[1] * load - load); self.assertTrue(.75 < abs(s[k] - s[k:].min()) / hand < 1., nm); far.append(400 * (T['j0.q'][np.searchsorted(T['t'], .75)] - T['j0.q'].min()))
+        self.assertAlmostEqual(far[1] - far[0], 29., delta=1.)      # quoted in VIRTUALJOINT.md
+
     def test_an_unknown_kind_is_refused(self):
         for p in ('supply', 'board'):
             with self.assertRaises(KeyError): outside.build([data.heavy()])[p].inject('no such thing')

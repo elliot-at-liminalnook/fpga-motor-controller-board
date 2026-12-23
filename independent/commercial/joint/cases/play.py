@@ -32,6 +32,7 @@ class Around:
 
 
 class Drive(Around):
+    lead_on = property(lambda s: 'lead_cut' not in s.on and s.inner.lead_on)
     OWN = ('health_stuck', 'health_broken', 'stop_broken', 'stop_stuck', 'reset_broken', 'mute', 'reply_stuck', 'order_misread', 'lead_cut', 'gear_slip', 'gear_broken')
     def set_up(self, m): g = m['joint']['gear']; self.N, self.K = g['ratio'], g['k_nm_rad']; self.slid = 0.; self.edge = -1.; self.last = None
     def command(self, t, c): self.inner.command(t, dict(c, pos_rad=c['pos_rad'] + self.on['order_misread']) if 'order_misread' in self.on and 'pos_rad' in c else c)
@@ -89,13 +90,14 @@ class Board(Around):
 
 class Bus(Around):
     """Between the robot computer and everybody who listens."""
-    OWN = ('lost', 'late', 'repeat', 'wrong')
+    OWN = ('lost', 'late', 'repeat', 'wrong', 'drift')
     def set_up(self, ratios): self.N = ratios; self.r = np.random.default_rng(79); self.last = []
     def orders(self, t, said, angles):
         out = self.inner.orders(t, said, angles); o = self.on
         if out and 'repeat' in o and self.last: out = [(i, at, dict(c)) for (i, at, _), (_, _, c) in zip(out, self.last)]
         elif out: self.last = out
         if 'wrong' in o: out = [(i, at, dict(c, pos_rad=c['pos_rad'] + self.N[i] * o['wrong'], joint_rad=c['joint_rad'] + o['wrong'])) for i, at, c in out]
+        if 'drift' in o and out: v = o['drift']; self.since = getattr(self, 'since', t); d = v * (t - self.since); out = [(i, at, dict(c, pos_rad=c['pos_rad'] + self.N[i] * d, vel_rad_s=c['vel_rad_s'] + self.N[i] * v, joint_rad=c['joint_rad'] + d, joint_rad_s=c['joint_rad_s'] + v)) for i, at, c in out]      # position and speed agree with each other, as a planner's would
         if 'late' in o: out = [(i, at + o['late'], c) for i, at, c in out]
         if 'lost' in o and out and self.r.random() < o['lost']: out = []
         return out
@@ -164,6 +166,21 @@ def mixed(stream, n, of=16):
     return out[:n]
 
 
+def moving(stream, n, of=32):
+    """The first n strikes that hit a joint in motion by its plan. For comparing layers: two of the three machines first used for that stood still."""
+    return [s for s in strikes(stream, of) if abs(work.JOBS[s.job].plan(0, s.t)[1]) > .1][:n]
+
+
+def few(stream, n):
+    """For level 0: n of the big table, one still, one slow, one fast, and one more machine at the worst moment."""
+    a = mixed(stream, n); return a + [next(s for s in fastest(stream, 16) if s.unit not in {x.unit for x in a})]
+
+
+def fastest(stream, n):
+    """The same n machines and states as strikes(), all struck at the top speed of the fastest lowering: the worst moment we know, because a joint that is let go already falls."""
+    return [replace(s, job='fast down', t=work.T0 + .15) for s in strikes(stream, n)]
+
+
 def machine(stream, unit, state='as built', conf=None): return work.state(data.heavy((stream, unit), conf=conf), state)
 
 
@@ -195,12 +212,13 @@ class Bay:
         s = self.s if math.isnan(case.at) else replace(self.s, t=case.at); row = dict(case=case.name, group=case.group, machine=s.unit, job=s.job, state=s.state, t=s.t, values=[]); fs = aim(case, s, self.stream); row['values'] = [f.value for f in fs]; ask = 0. if math.isnan(case.ask_stop) else case.ask_stop; asked = not math.isnan(case.ask_stop)
         free, good = self.free(), self.stop(s.t + ask); T = free.trace; v = float(np.interp(s.t, T['t'], T['j0.qd'])); row.update(speed=v, phase='still' if abs(v) < .1 else 'slow' if abs(v) < 1.5 else 'fast')
         if free.stopped_t is not None: return dict(row, outcome='spoiled', why='the undisturbed run was stopped: ' + str([w for _, _, w in free.log][1:2]))
+        if case.before: k = dict(k, stand=[q - fs[0].value for q in work.JOBS[s.job].q0])
         try: r = self.go(faults=fs, **(dict(stop_at=s.t + ask) if asked else {}), **k)
         except KeyError as e: return dict(row, outcome='not tested', why=str(e))
         except RuntimeError as e:      # the motor model gives up, mostly when a falling joint spins the motor far too fast. What the hand did until then is a lower limit
             w = getattr(e, 'rig', None); row['why'] = str(e)[-200:]
             if w is None or w.t < s.t + .01: return dict(row, outcome='error')
-            r = types.SimpleNamespace(trace=w.trace.table(), log=w.board.log, stopped_t=w.board.first, machines=w.m, peak_v=getattr(w.supply, 'top', NAN), job=w.job, t_fault=s.t, recorder=w.rec); row['until_ms'] = 1e3 * (w.t - s.t)
+            r = types.SimpleNamespace(trace=w.trace.table(), log=w.board.log, stopped_t=w.board.first, machines=w.m, peak_v=getattr(w.supply, 'top', NAN), job=w.job, t_fault=s.t, recorder=w.rec, codes=w.drives[0].codes); row['until_ms'] = 1e3 * (w.t - s.t)
         if not np.isfinite(r.trace['j0.q']).all(): return dict(row, outcome='error', why='the run gave numbers that are not finite')
         z = scoring.score(r, good, t0=s.t); did = scoring.new(scoring.acts(r, s.t, any(f.kind in TAKES for f in fs)), scoring.acts(good, s.t) if asked else []); R = r.trace; k = (R['t'] >= s.t) & (R['t'] <= T['t'][-1]); mm = 1e3 * self.m['load']['hand_m']; off = mm * float(np.abs(R['j0.q'][k] - np.interp(R['t'][k], T['t'], T['j0.q'])).max()); rec = r.recorder.rows(); seen = [a for a in did if a[1] != 'fault itself'] or did
         # a fault that harms nothing until somebody sees it: the hand went on with its plan, and all of that would count as 'beyond a healthy stop'. So the wrong part is counted from the moment of the first action
@@ -209,6 +227,7 @@ class Bay:
             early = (R['t'] >= s.t) & (R['t'] <= ta); before = mm * float(np.abs(R['j0.q'][early] - np.interp(R['t'][early], T['t'], T['j0.q'])).max(initial=0.)); row['off_before_mm'] = before
             if before < scoring.SEEN_MM and ta < s.t + AFTER - .01: wrong = scoring.score(r, self.stop(round(ta, 5)), t0=ta)['beyond_healthy_mm']
         how = scoring.outcome(z, did, off, asked) if 'why' not in row else 'not stopped' if z['moved_mm'] > scoring.FELL_MM else 'error'
+        if getattr(r, 'audit', None): au = r.audit; row['unexplained_j'] = [au['supply'], au['drive'][0] or 0., au['hand_over'], au['link']]; row['moved_j'] = au['moved']
         return dict(row, outcome=how, first=seen[0][1] if seen else None, first_text=seen[0][2] if seen else None, noticed_ms=seen[0][0] if seen else None, acts=[[round(a, 3), b, c] for a, b, c in did], past_plan_mm=z['past_plan_mm'], moved_mm=z['moved_mm'], beyond_healthy_mm=z['beyond_healthy_mm'] if did or asked or 'why' in row else None, wrong_mm=wrong if did or asked or 'why' in row else None, off_path_mm=off, held=z['held'],
                     push_ended_ms=z['push_ended_ms'], brake_grips_ms=z['brake_grips_ms'], peak_v=r.peak_v, peak_a=float(R['j0.peak_a'].max()), recorded_before_ms=1e3 * (s.t - float(rec[0, 0])) if r.recorder.trigger is not None else None, seconds=float(R['t'][-1]))
 
@@ -222,4 +241,4 @@ def healthy(stream, unit, shift, drive=level1.image, conf=None, off='nothing', *
     T = r.trace; a = scoring.acts(r, 0.); t = T['t'] > .15; e = 1e3 * m['load']['hand_m'] * np.abs(T['j0.q'] - T['j0.plan'])
     a = [x for x in a if x[0] > 1e3 * j.release or x[1] != 'drive watchdog']      # before the first order the drive has nothing to switch
     au = r.audit; part = max(abs(au['supply']), abs(au['drive'][0] or 0.), abs(au['hand_over']), abs(au['link'])) / max(au['moved'], 1e-9)
-    return dict(row, stopped=r.stopped_t is not None or bool(a), why=a[0][1] + ': ' + a[0][2] if a else None, at_s=a[0][0] / 1e3 if a else None, seconds=float(T['t'][-1]), off_plan_mm=float(e[t].max()), end_off_mm=float(e[-1]), done=bool(e[t].max() < LOST_MM), peak_a=float(T['j0.peak_a'].max()), peak_v=r.peak_v, unexplained_energy=part)
+    return dict(row, stopped=r.stopped_t is not None or bool(a), why=a[0][1] + ': ' + a[0][2] if a else None, at_s=a[0][0] / 1e3 if a else None, seconds=float(T['t'][-1]), active_s=max(0., float(T['t'][-1]) - x) if (x := min([a for a, _, _ in j.moves[0]] + [a for a, _, _ in j.push], default=None)) is not None else 0., off_plan_mm=float(e[t].max()), end_off_mm=float(e[-1]), done=bool(e[t].max() < LOST_MM), peak_a=float(T['j0.peak_a'].max()), peak_v=r.peak_v, unexplained_energy=part)

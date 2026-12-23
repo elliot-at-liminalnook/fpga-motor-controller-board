@@ -31,6 +31,8 @@ class DriveOut:                # what comes back
 @dataclass
 class Report:                  # one answer on the bus, ROTOR side. None instead of a Report: the drive said nothing
     t: float; mode: int; fault: int; pos_rad: float; vel_rad_s: float; torque_nm: float; iq_a: float; bus_v: float; count: int = 0
+    limit: int = 0             # why the drive holds itself back while it goes on working: a current or power limit, say. Never a reason to stop. Many drives send this and `fault` in one register, and then the drive's class takes them apart (drives.split)
+RUNNING = 10                   # the one `mode` that means "makes torque as ordered". Anything else: it does not. A class for another controller translates its own states into these two
 
 
 class Drive:
@@ -38,6 +40,8 @@ class Drive:
     Commands are dicts: mode 'stop' or 'position', pos_rad, vel_rad_s, ff_nm, kp_scale, kd_scale, max_torque_nm. ROTOR side.
     To plug in another controller (Revision E): implement these methods. Nothing else in joint/ knows what is inside."""
     label = 'state what is executed and what is modelled'
+    codes = {}                 # `fault` code -> 'drive watchdog', 'permission' or 'stop wire', for the scorer's table of who acted first. Any other code counts as 'drive error check'
+    lead_on = True             # its supply wire is whole. The supply must know, or a cut drive's capacitor would still feed the branch
     lead_ohm = .01             # between the branch and the drive's own capacitor
     cap_f = 1.2e-3             # that capacitor
     def place(self, q, load_nm): raise NotImplementedError             # rotor resting on the gear so that it carries load_nm
@@ -99,7 +103,8 @@ class BoardIn:                 # everything the watching board can see. One entr
 
 class Board:
     """The watching logic board: BoardIn -> ([Lines per joint], BranchLines). `log` lists (t, joint or None, what it noticed or did)."""
-    def __init__(self): self.log = []
+    def __init__(self): self.log = []; self.first = None
+    def message(self): return self.first                               # time of the stop that the robot computer is told of. None: no stop, or a board that cannot send
     def step(self, h, x): raise NotImplementedError
     def inject(self, kind, on=True, value=0.): raise KeyError(kind)
 

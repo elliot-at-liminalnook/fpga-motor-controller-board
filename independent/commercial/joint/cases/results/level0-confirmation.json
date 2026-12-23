@@ -3,13 +3,24 @@
 "label": "maker's compiled firmware with our repaired additions, executed on the maker's processor model; motor, gear, brake and reset lead: our model",
 "drive": "chip",
 "stream": "confirmation",
-"machines": 3,
+"machines": 4,
 "healthy_machines": 3,
 "only": "",
 "files": "c458eb47eb52",
 "command": "independent/commercial/bin/heavy python3 -B -m independent.commercial.joint.cases.report --drive chip --stream confirmation --machines 3 --healthy 3 --out level0-confirmation",
 "made_utc": "2026-12-22 22:03",
-"seconds": 2471
+"seconds": 2471,
+"patched": {
+"why": "the board no longer takes the code of a drive at its limit for a fault, and one machine at top speed downwards was added.",
+"files": "eac6b63c191c",
+"made_utc": "2026-12-23 20:12",
+"seconds": 347,
+"new_rows": 16,
+"replayed": 3,
+"cases": [
+"current limit lost and wild orders"
+]
+}
 },
 "faults": [
 {
@@ -173,6 +184,75 @@
 "peak_a": 28.0453,
 "recorded_before_ms": 458.9966,
 "seconds": 1.598,
+"off": "nothing"
+},
+{
+"case": "motor angle sensor frozen",
+"group": "motor angle",
+"machine": 3,
+"job": "fast down",
+"state": "hot, battery low",
+"t": 0.7,
+"values": [
+0.0
+],
+"speed": -6.2984,
+"phase": "fast",
+"unexplained_j": [
+-0.0002,
+-0.0,
+0.0,
+0.0
+],
+"moved_j": 31.1403,
+"outcome": "stopped",
+"first": "drive error check",
+"first_text": "error 75",
+"noticed_ms": 1.0,
+"acts": [
+[
+1.0,
+"drive error check",
+"error 75"
+],
+[
+1.0,
+"health timer",
+"health wire quiet: brake"
+],
+[
+3.0,
+"watcher",
+"drive reports a fault"
+],
+[
+4.0,
+"watcher",
+"drive has gone quiet or reports a fault"
+],
+[
+4.0,
+"watcher",
+"reset"
+],
+[
+13.0,
+"branch board",
+"supply cut"
+]
+],
+"past_plan_mm": 0.0,
+"moved_mm": 146.4743,
+"beyond_healthy_mm": 49.1092,
+"wrong_mm": 49.1092,
+"off_path_mm": 63.0369,
+"held": 1.0,
+"push_ended_ms": 1.0,
+"brake_grips_ms": 30.75,
+"peak_v": 29.1058,
+"peak_a": 35.8567,
+"recorded_before_ms": 499.0,
+"seconds": 1.15,
 "off": "nothing"
 },
 {
@@ -345,6 +425,75 @@
 "peak_a": 60.0347,
 "recorded_before_ms": 427.9966,
 "seconds": 1.598,
+"off": "nothing"
+},
+{
+"case": "motor angle sensor slipped",
+"group": "motor angle",
+"machine": 3,
+"job": "fast down",
+"state": "hot, battery low",
+"t": 0.7,
+"values": [
+0.0915
+],
+"speed": -6.2984,
+"phase": "fast",
+"unexplained_j": [
+-0.0006,
+-0.0,
+0.0,
+0.0
+],
+"moved_j": 31.0652,
+"outcome": "stopped",
+"first": "drive error check",
+"first_text": "error 75",
+"noticed_ms": 0.5,
+"acts": [
+[
+0.5,
+"drive error check",
+"error 75"
+],
+[
+0.6,
+"health timer",
+"health wire quiet: brake"
+],
+[
+1.0,
+"watcher",
+"drive reports a fault"
+],
+[
+4.0,
+"watcher",
+"drive has gone quiet or reports a fault"
+],
+[
+4.0,
+"watcher",
+"reset"
+],
+[
+13.0,
+"branch board",
+"supply cut"
+]
+],
+"past_plan_mm": 0.0,
+"moved_mm": 145.25,
+"beyond_healthy_mm": 47.885,
+"wrong_mm": 47.885,
+"off_path_mm": 64.2053,
+"held": 1.0,
+"push_ended_ms": 0.5,
+"brake_grips_ms": 30.25,
+"peak_v": 29.4351,
+"peak_a": 51.8078,
+"recorded_before_ms": 499.0,
+"seconds": 1.15,
 "off": "nothing"
 },
 {
@@ -534,6 +683,75 @@
 "off": "nothing"
 },
 {
+"case": "one current sensor stuck near its end",
+"group": "current",
+"machine": 3,
+"job": "fast down",
+"state": "hot, battery low",
+"t": 0.7,
+"values": [
+3526.0
+],
+"speed": -6.2984,
+"phase": "fast",
+"unexplained_j": [
+-0.0001,
+-0.0,
+0.0,
+0.0
+],
+"moved_j": 31.0455,
+"outcome": "stopped",
+"first": "drive error check",
+"first_text": "error 75",
+"noticed_ms": 0.25,
+"acts": [
+[
+0.25,
+"drive error check",
+"error 75"
+],
+[
+0.25,
+"health timer",
+"health wire quiet: brake"
+],
+[
+1.0,
+"watcher",
+"drive reports a fault"
+],
+[
+3.5,
+"watcher",
+"drive has gone quiet or reports a fault"
+],
+[
+3.5,
+"watcher",
+"reset"
+],
+[
+12.5,
+"branch board",
+"supply cut"
+]
+],
+"past_plan_mm": 0.0,
+"moved_mm": 144.7141,
+"beyond_healthy_mm": 47.3491,
+"wrong_mm": 47.3491,
+"off_path_mm": 64.8184,
+"held": 1.0,
+"push_ended_ms": 0.25,
+"brake_grips_ms": 30.0,
+"peak_v": 28.8473,
+"peak_a": 12.6819,
+"recorded_before_ms": 499.0,
+"seconds": 1.15,
+"off": "nothing"
+},
+{
 "case": "weak wrong voltage",
 "group": "voltage",
 "machine": 0,
@@ -545,6 +763,13 @@
 ],
 "speed": 0.0079,
 "phase": "still",
+"unexplained_j": [
+-0.001,
+-0.0,
+-0.0,
+0.0
+],
+"moved_j": 3.9305,
 "outcome": "stopped",
 "first": "drive error check",
 "first_text": "error 75",
@@ -607,6 +832,13 @@
 ],
 "speed": 3.752,
 "phase": "fast",
+"unexplained_j": [
+-0.0149,
+-0.0001,
+-0.0,
+-0.0
+],
+"moved_j": 12.104,
 "outcome": "stopped",
 "first": "drive error check",
 "first_text": "error 75",
@@ -669,6 +901,13 @@
 ],
 "speed": 1.2969,
 "phase": "slow",
+"unexplained_j": [
+-0.0012,
+-0.0001,
+-0.0,
+0.0
+],
+"moved_j": 13.5644,
 "outcome": "stopped",
 "first": "drive error check",
 "first_text": "error 75",
@@ -717,6 +956,75 @@
 "peak_a": 54.4128,
 "recorded_before_ms": 498.9966,
 "seconds": 1.598,
+"off": "nothing"
+},
+{
+"case": "weak wrong voltage",
+"group": "voltage",
+"machine": 3,
+"job": "fast down",
+"state": "hot, battery low",
+"t": 0.7,
+"values": [
+0.2613
+],
+"speed": -6.2984,
+"phase": "fast",
+"unexplained_j": [
+-0.0088,
+-0.0,
+0.0,
+0.0
+],
+"moved_j": 30.9927,
+"outcome": "stopped",
+"first": "drive error check",
+"first_text": "error 75",
+"noticed_ms": 0.25,
+"acts": [
+[
+0.25,
+"drive error check",
+"error 75"
+],
+[
+0.35,
+"health timer",
+"health wire quiet: brake"
+],
+[
+1.0,
+"watcher",
+"drive reports a fault"
+],
+[
+3.5,
+"watcher",
+"drive has gone quiet or reports a fault"
+],
+[
+3.5,
+"watcher",
+"reset"
+],
+[
+12.5,
+"branch board",
+"supply cut"
+]
+],
+"past_plan_mm": 0.0,
+"moved_mm": 144.1294,
+"beyond_healthy_mm": 46.7644,
+"wrong_mm": 46.7644,
+"off_path_mm": 65.2063,
+"held": 1.0,
+"push_ended_ms": 0.25,
+"brake_grips_ms": 30.0,
+"peak_v": 31.2219,
+"peak_a": 104.8039,
+"recorded_before_ms": 499.0,
+"seconds": 1.15,
 "off": "nothing"
 },
 {
@@ -906,6 +1214,75 @@
 "off": "nothing"
 },
 {
+"case": "strong wrong voltage",
+"group": "voltage",
+"machine": 3,
+"job": "fast down",
+"state": "hot, battery low",
+"t": 0.7,
+"values": [
+-0.6531
+],
+"speed": -6.2984,
+"phase": "fast",
+"unexplained_j": [
+-0.0007,
+-0.0,
+0.0,
+0.0
+],
+"moved_j": 31.0945,
+"outcome": "stopped",
+"first": "drive error check",
+"first_text": "error 75",
+"noticed_ms": 0.25,
+"acts": [
+[
+0.25,
+"drive error check",
+"error 75"
+],
+[
+0.3,
+"health timer",
+"health wire quiet: brake"
+],
+[
+1.0,
+"watcher",
+"drive reports a fault"
+],
+[
+3.5,
+"watcher",
+"drive has gone quiet or reports a fault"
+],
+[
+3.5,
+"watcher",
+"reset"
+],
+[
+12.5,
+"branch board",
+"supply cut"
+]
+],
+"past_plan_mm": 0.0,
+"moved_mm": 145.1463,
+"beyond_healthy_mm": 47.7812,
+"wrong_mm": 47.7812,
+"off_path_mm": 64.4597,
+"held": 1.0,
+"push_ended_ms": 0.25,
+"brake_grips_ms": 30.0,
+"peak_v": 29.0753,
+"peak_a": 37.1689,
+"recorded_before_ms": 499.0,
+"seconds": 1.15,
+"off": "nothing"
+},
+{
 "case": "drive program frozen",
 "group": "program",
 "machine": 0,
@@ -1074,6 +1451,70 @@
 "peak_a": 28.0453,
 "recorded_before_ms": 498.9966,
 "seconds": 1.598,
+"off": "nothing"
+},
+{
+"case": "drive program frozen",
+"group": "program",
+"machine": 3,
+"job": "fast down",
+"state": "hot, battery low",
+"t": 0.7,
+"values": [
+0.0
+],
+"speed": -6.2984,
+"phase": "fast",
+"unexplained_j": [
+-0.0001,
+-0.0,
+-0.0,
+0.0
+],
+"moved_j": 31.0541,
+"outcome": "stopped",
+"first": "drive watchdog",
+"first_text": "outputs off",
+"noticed_ms": 0.25,
+"acts": [
+[
+0.25,
+"drive watchdog",
+"outputs off"
+],
+[
+0.25,
+"health timer",
+"health wire quiet: brake"
+],
+[
+3.5,
+"watcher",
+"drive has gone quiet or reports a fault"
+],
+[
+3.5,
+"watcher",
+"reset"
+],
+[
+12.5,
+"branch board",
+"supply cut"
+]
+],
+"past_plan_mm": 0.0,
+"moved_mm": 144.7834,
+"beyond_healthy_mm": 47.4184,
+"wrong_mm": 47.4184,
+"off_path_mm": 64.7714,
+"held": 1.0,
+"push_ended_ms": 0.25,
+"brake_grips_ms": 30.0,
+"peak_v": 28.8473,
+"peak_a": 12.6819,
+"recorded_before_ms": 499.0,
+"seconds": 1.15,
 "off": "nothing"
 },
 {
@@ -1266,6 +1707,76 @@
 "off": "nothing"
 },
 {
+"case": "drive main loop stuck",
+"group": "program",
+"machine": 3,
+"job": "fast down",
+"state": "hot, battery low",
+"t": 0.7,
+"values": [
+0.0
+],
+"speed": -6.2984,
+"phase": "fast",
+"off_before_mm": 0.0147,
+"unexplained_j": [
+-0.0001,
+-0.0,
+-0.0,
+0.0
+],
+"moved_j": 30.3765,
+"outcome": "stopped",
+"first": "watcher",
+"first_text": "drive silent on the bus",
+"noticed_ms": 9.0,
+"acts": [
+[
+9.0,
+"watcher",
+"drive silent on the bus"
+],
+[
+12.0,
+"watcher",
+"drive silent on the bus, pulses present"
+],
+[
+18.5,
+"drive watchdog",
+"outputs off"
+],
+[
+21.5,
+"watcher",
+"drive has gone quiet or reports a fault"
+],
+[
+21.5,
+"watcher",
+"reset"
+],
+[
+30.5,
+"branch board",
+"supply cut"
+]
+],
+"past_plan_mm": 0.0,
+"moved_mm": 152.0323,
+"beyond_healthy_mm": 54.6673,
+"wrong_mm": 36.7297,
+"off_path_mm": 53.3251,
+"held": 1.0,
+"push_ended_ms": 18.5,
+"brake_grips_ms": 38.75,
+"peak_v": 28.8513,
+"peak_a": 12.9183,
+"recorded_before_ms": 491.0,
+"seconds": 1.15,
+"off": "nothing"
+},
+{
 "case": "current limit lost and wild orders",
 "group": "program",
 "machine": 0,
@@ -1277,15 +1788,23 @@
 ],
 "speed": 0.0079,
 "phase": "still",
+"off_before_mm": 7.223,
+"unexplained_j": [
+-0.4508,
+0.0017,
+-0.0,
+-0.0
+],
+"moved_j": 13.4269,
 "outcome": "stopped",
 "first": "watcher",
-"first_text": "drive reports a fault",
-"noticed_ms": 4.402,
+"first_text": "joint moves faster than ordered",
+"noticed_ms": 21.402,
 "acts": [
 [
-4.402,
+21.402,
 "watcher",
-"drive reports a fault"
+"joint moves faster than ordered"
 ],
 [
 21.402,
@@ -1298,17 +1817,17 @@
 "supply cut"
 ]
 ],
-"past_plan_mm": 48.4899,
-"moved_mm": 53.5497,
-"beyond_healthy_mm": 53.4399,
-"wrong_mm": 53.4399,
-"off_path_mm": 72.2523,
+"past_plan_mm": 48.0862,
+"moved_mm": 53.146,
+"beyond_healthy_mm": 53.0362,
+"wrong_mm": 53.0362,
+"off_path_mm": 78.528,
 "held": 1.0,
 "push_ended_ms": 21.652,
-"brake_grips_ms": 35.652,
-"peak_v": 39.3141,
+"brake_grips_ms": 52.652,
+"peak_v": 40.3113,
 "peak_a": 124.2803,
-"recorded_before_ms": 495.598,
+"recorded_before_ms": 478.598,
 "seconds": 1.0705,
 "off": "nothing"
 },
@@ -1324,21 +1843,33 @@
 ],
 "speed": 3.752,
 "phase": "fast",
-"off_before_mm": 1.3732,
-"outcome": "stopped",
-"first": "watcher",
-"first_text": "drive reports a fault",
-"noticed_ms": 13.5166,
-"acts": [
-[
-13.517,
-"watcher",
-"drive reports a fault"
+"off_before_mm": 2.6189,
+"unexplained_j": [
+-0.0535,
+-0.0004,
+-0.0,
+-0.0
 ],
+"moved_j": 14.6923,
+"outcome": "stopped",
+"first": "drive error check",
+"first_text": "error 50",
+"noticed_ms": 16.5166,
+"acts": [
 [
 16.517,
 "drive error check",
-"error 97"
+"error 50"
+],
+[
+16.667,
+"health timer",
+"health wire quiet: brake"
+],
+[
+17.517,
+"watcher",
+"drive reports a fault"
 ],
 [
 20.017,
@@ -1357,16 +1888,16 @@
 ]
 ],
 "past_plan_mm": 0.0,
-"moved_mm": 31.9917,
+"moved_mm": 33.4969,
 "beyond_healthy_mm": 0.0,
-"wrong_mm": 18.3561,
-"off_path_mm": 312.5571,
+"wrong_mm": 0.0,
+"off_path_mm": 310.9875,
 "held": 1.0,
 "push_ended_ms": 16.5166,
-"brake_grips_ms": 43.7666,
+"brake_grips_ms": 47.0166,
 "peak_v": 35.3422,
 "peak_a": 119.7,
-"recorded_before_ms": 486.4834,
+"recorded_before_ms": 482.4834,
 "seconds": 1.1355,
 "off": "nothing"
 },
@@ -1382,44 +1913,112 @@
 ],
 "speed": 1.2969,
 "phase": "slow",
+"off_before_mm": 9.2525,
+"unexplained_j": [
+-0.3229,
+0.0013,
+-0.0,
+-0.0
+],
+"moved_j": 25.96,
 "outcome": "stopped",
 "first": "watcher",
-"first_text": "drive reports a fault",
-"noticed_ms": 3.0034,
+"first_text": "joint moves faster than ordered",
+"noticed_ms": 23.0034,
 "acts": [
 [
-3.003,
+23.003,
 "watcher",
-"drive reports a fault"
+"joint moves faster than ordered"
 ],
 [
-22.003,
+23.003,
 "watcher",
 "reset"
 ],
 [
-22.253,
-"drive error check",
-"error 97"
-],
-[
-31.503,
+32.003,
 "branch board",
 "supply cut"
 ]
 ],
-"past_plan_mm": 62.3016,
-"moved_mm": 75.7851,
-"beyond_healthy_mm": 66.9265,
-"wrong_mm": 66.9265,
-"off_path_mm": 69.9468,
+"past_plan_mm": 77.5682,
+"moved_mm": 91.0517,
+"beyond_healthy_mm": 82.1931,
+"wrong_mm": 82.1931,
+"off_path_mm": 85.3052,
 "held": 1.0,
-"push_ended_ms": 22.2534,
-"brake_grips_ms": 29.7534,
-"peak_v": 35.3467,
+"push_ended_ms": 23.2534,
+"brake_grips_ms": 49.7534,
+"peak_v": 35.3441,
 "peak_a": 94.668,
-"recorded_before_ms": 496.9966,
+"recorded_before_ms": 476.9966,
 "seconds": 1.598,
+"off": "nothing"
+},
+{
+"case": "current limit lost and wild orders",
+"group": "program",
+"machine": 3,
+"job": "fast down",
+"state": "hot, battery low",
+"t": 0.7,
+"values": [
+-22.2745
+],
+"speed": -6.2984,
+"phase": "fast",
+"off_before_mm": 2.5617,
+"unexplained_j": [
+-0.007,
+-0.0004,
+-0.0,
+0.0
+],
+"moved_j": 52.6784,
+"outcome": "stopped",
+"first": "drive error check",
+"first_text": "error 50",
+"noticed_ms": 15.75,
+"acts": [
+[
+15.75,
+"drive error check",
+"error 50"
+],
+[
+15.9,
+"health timer",
+"health wire quiet: brake"
+],
+[
+17.0,
+"watcher",
+"drive reports a fault"
+],
+[
+19.0,
+"watcher",
+"reset"
+],
+[
+28.5,
+"branch board",
+"supply cut"
+]
+],
+"past_plan_mm": 86.9017,
+"moved_mm": 285.79,
+"beyond_healthy_mm": 188.4249,
+"wrong_mm": 188.4249,
+"off_path_mm": 100.0413,
+"held": 1.0,
+"push_ended_ms": 15.75,
+"brake_grips_ms": 45.5,
+"peak_v": 30.8209,
+"peak_a": 80.0862,
+"recorded_before_ms": 484.0,
+"seconds": 1.15,
 "off": "nothing"
 },
 {
@@ -1597,6 +2196,71 @@
 "off": "nothing"
 },
 {
+"case": "robot computer silent",
+"group": "messages",
+"machine": 3,
+"job": "fast down",
+"state": "hot, battery low",
+"t": 0.7,
+"values": [
+0.0
+],
+"speed": -6.2984,
+"phase": "fast",
+"off_before_mm": 0.2151,
+"unexplained_j": [
+-0.0001,
+-0.0,
+-0.0,
+0.0
+],
+"moved_j": 33.1622,
+"outcome": "stopped",
+"first": "drive watchdog",
+"first_text": "outputs off",
+"noticed_ms": 18.5,
+"acts": [
+[
+18.5,
+"drive watchdog",
+"outputs off"
+],
+[
+18.5,
+"health timer",
+"health wire quiet: brake"
+],
+[
+21.5,
+"watcher",
+"drive has gone quiet or reports a fault"
+],
+[
+21.5,
+"watcher",
+"reset"
+],
+[
+30.5,
+"branch board",
+"supply cut"
+]
+],
+"past_plan_mm": 0.0,
+"moved_mm": 188.3583,
+"beyond_healthy_mm": 90.9933,
+"wrong_mm": 52.6425,
+"off_path_mm": 24.223,
+"held": 1.0,
+"push_ended_ms": 18.5,
+"brake_grips_ms": 48.25,
+"peak_v": 28.8513,
+"peak_a": 12.9183,
+"recorded_before_ms": 481.0,
+"seconds": 1.15,
+"off": "nothing"
+},
+{
 "case": "battery refuses while neighbours brake",
 "group": "supply",
 "machine": 0,
@@ -1690,6 +2354,45 @@
 "peak_a": 28.0453,
 "recorded_before_ms": null,
 "seconds": 1.598,
+"off": "nothing"
+},
+{
+"case": "battery refuses while neighbours brake",
+"group": "supply",
+"machine": 3,
+"job": "fast down",
+"state": "hot, battery low",
+"t": 0.7,
+"values": [
+0.0,
+-781.0103
+],
+"speed": -6.2984,
+"phase": "fast",
+"unexplained_j": [
+-0.0636,
+0.0003,
+-0.0,
+0.0
+],
+"moved_j": 29.6123,
+"outcome": "no effect",
+"first": null,
+"first_text": null,
+"noticed_ms": null,
+"acts": [],
+"past_plan_mm": 2.7271,
+"moved_mm": 201.6154,
+"beyond_healthy_mm": null,
+"wrong_mm": null,
+"off_path_mm": 0.3348,
+"held": 0.0,
+"push_ended_ms": null,
+"brake_grips_ms": null,
+"peak_v": 41.2445,
+"peak_a": 30.0521,
+"recorded_before_ms": null,
+"seconds": 1.15,
 "off": "nothing"
 },
 {
@@ -1799,6 +2502,60 @@
 "peak_a": 28.0453,
 "recorded_before_ms": 449.9966,
 "seconds": 1.598,
+"off": "nothing"
+},
+{
+"case": "brake weak",
+"group": "stop parts",
+"machine": 3,
+"job": "fast down",
+"state": "hot, battery low",
+"t": 0.7,
+"values": [
+0.227
+],
+"speed": -6.2984,
+"phase": "fast",
+"unexplained_j": [
+-0.0002,
+-0.0001,
+-0.0,
+0.0
+],
+"moved_j": 32.0998,
+"outcome": "stopped",
+"first": "watcher",
+"first_text": "joint still moves after the stop",
+"noticed_ms": 141.0,
+"acts": [
+[
+141.0,
+"watcher",
+"joint still moves after the stop"
+],
+[
+141.0,
+"watcher",
+"reset"
+],
+[
+150.0,
+"branch board",
+"supply cut"
+]
+],
+"past_plan_mm": 61.3721,
+"moved_mm": 260.2604,
+"beyond_healthy_mm": 76.6757,
+"wrong_mm": 76.6757,
+"off_path_mm": 58.6647,
+"held": 1.0,
+"push_ended_ms": 95.25,
+"brake_grips_ms": null,
+"peak_v": 29.0032,
+"peak_a": 32.3081,
+"recorded_before_ms": 450.0,
+"seconds": 1.15,
 "off": "nothing"
 },
 {
@@ -1958,6 +2715,65 @@
 "off": "nothing"
 },
 {
+"case": "health wire stuck healthy",
+"group": "stop parts",
+"machine": 3,
+"job": "fast down",
+"state": "hot, battery low",
+"t": 0.7,
+"values": [
+0.0
+],
+"speed": -6.2984,
+"phase": "fast",
+"unexplained_j": [
+-0.0001,
+-0.0001,
+0.0,
+0.0
+],
+"moved_j": 25.8748,
+"outcome": "stopped",
+"first": "watcher",
+"first_text": "drive ignores the stop wire",
+"noticed_ms": 96.0,
+"acts": [
+[
+96.0,
+"watcher",
+"drive ignores the stop wire"
+],
+[
+96.0,
+"watcher",
+"reset"
+],
+[
+100.0,
+"branch board",
+"supply cut"
+],
+[
+108.0,
+"watcher",
+"drive silent on the bus, pulses present"
+]
+],
+"past_plan_mm": 0.0,
+"moved_mm": 183.5847,
+"beyond_healthy_mm": 0.0,
+"wrong_mm": 0.0,
+"off_path_mm": 37.2059,
+"held": 1.0,
+"push_ended_ms": 95.25,
+"brake_grips_ms": 79.75,
+"peak_v": 28.8763,
+"peak_a": 26.1724,
+"recorded_before_ms": 450.0,
+"seconds": 1.15,
+"off": "nothing"
+},
+{
 "case": "drive program frozen, during a planned stop",
 "group": "during a stop",
 "machine": 0,
@@ -2096,6 +2912,60 @@
 "peak_a": 28.0453,
 "recorded_before_ms": 514.9966,
 "seconds": 1.598,
+"off": "nothing"
+},
+{
+"case": "drive program frozen, during a planned stop",
+"group": "during a stop",
+"machine": 3,
+"job": "fast down",
+"state": "hot, battery low",
+"t": 0.7,
+"values": [
+0.0
+],
+"speed": -6.2984,
+"phase": "fast",
+"unexplained_j": [
+-0.0001,
+-0.0,
+-0.0,
+0.0
+],
+"moved_j": 26.0555,
+"outcome": "stopped",
+"first": "watcher",
+"first_text": "drive has gone quiet or reports a fault",
+"noticed_ms": 3.5,
+"acts": [
+[
+3.5,
+"watcher",
+"drive has gone quiet or reports a fault"
+],
+[
+3.5,
+"watcher",
+"reset"
+],
+[
+12.5,
+"branch board",
+"supply cut"
+]
+],
+"past_plan_mm": 0.0,
+"moved_mm": 82.053,
+"beyond_healthy_mm": 22.6257,
+"wrong_mm": 22.6257,
+"off_path_mm": 120.1371,
+"held": 1.0,
+"push_ended_ms": 0.25,
+"brake_grips_ms": 14.75,
+"peak_v": 28.8673,
+"peak_a": 17.8951,
+"recorded_before_ms": 515.0,
+"seconds": 1.15,
 "off": "nothing"
 }
 ],
@@ -2327,31 +3197,72 @@
 ],
 "overload": [],
 "summary": {
+"three": {
+"itself": {
+"faults": 10,
+"runs": 40,
+"refused": 0,
+"stopped": 36,
+"near": 23,
+"not_stopped": 0,
+"missed": 0,
+"no_effect": 4,
+"error": 0,
+"noticed": 36,
+"largest_missed_mm": null
+},
+"ordered": {
+"faults": 3,
+"runs": 12,
+"refused": 0,
+"stopped": 12,
+"near": 11,
+"not_stopped": 0,
+"missed": 0,
+"no_effect": 0,
+"error": 0,
+"noticed": 10,
+"largest_missed_mm": null
+},
+"falls": {
+"faults": 0,
+"runs": 0,
+"refused": 0,
+"stopped": 0,
+"near": 0,
+"not_stopped": 0,
+"missed": 0,
+"no_effect": 0,
+"error": 0,
+"noticed": 0,
+"largest_missed_mm": null
+}
+},
 "cases": {
 "motor angle sensor frozen": {
 "group": "motor angle",
-"machines": 3,
+"machines": 4,
 "outcomes": {
-"stopped": 3
+"stopped": 4
 },
 "first": {
 "watcher": 2,
-"drive error check": 1
+"drive error check": 2
 },
 "noticed_ms": [
-41.0034,
+21.385,
 86.402
 ],
 "past_plan_mm": [
-10.8243,
+5.4121,
 15.35
 ],
 "wrong_mm": [
-10.8243,
+29.9668,
 49.7372
 ],
 "beyond_healthy_mm": [
-10.8243,
+29.9668,
 49.7372
 ],
 "off_path_unnoticed_mm": null,
@@ -2361,24 +3272,24 @@
 "state": "cold, battery full"
 },
 "bad": {
-"bad": 1,
-"machines": 3,
-"at_least": 0.017,
-"at_most": 0.8646
+"bad": 2,
+"machines": 4,
+"at_least": 0.0976,
+"at_most": 0.9024
 }
 },
 "motor angle sensor slipped": {
 "group": "motor angle",
-"machines": 3,
+"machines": 4,
 "outcomes": {
-"stopped": 3
+"stopped": 4
 },
 "first": {
-"drive error check": 2,
+"drive error check": 3,
 "watcher": 1
 },
 "noticed_ms": [
-0.652,
+0.576,
 72.0034
 ],
 "past_plan_mm": [
@@ -2386,37 +3297,37 @@
 39.3368
 ],
 "wrong_mm": [
-13.3905,
-39.3368
+26.3636,
+47.885
 ],
 "beyond_healthy_mm": [
-13.3905,
-39.3368
+26.3636,
+47.885
 ],
 "off_path_unnoticed_mm": null,
 "worst": {
-"phase": "slow",
-"job": "start and stop",
-"state": "hot"
+"phase": "fast",
+"job": "fast down",
+"state": "hot, battery low"
 },
 "bad": {
-"bad": 1,
-"machines": 3,
-"at_least": 0.017,
-"at_most": 0.8646
+"bad": 2,
+"machines": 4,
+"at_least": 0.0976,
+"at_most": 0.9024
 }
 },
 "one current sensor stuck near its end": {
 "group": "current",
-"machines": 3,
+"machines": 4,
 "outcomes": {
-"stopped": 3
+"stopped": 4
 },
 "first": {
-"drive error check": 3
+"drive error check": 4
 },
 "noticed_ms": [
-0.2534,
+0.2517,
 0.2666
 ],
 "past_plan_mm": [
@@ -2424,37 +3335,37 @@
 0.0
 ],
 "wrong_mm": [
-0.0,
-13.3631
+6.6815,
+47.3491
 ],
 "beyond_healthy_mm": [
-0.0,
-13.3631
+6.6815,
+47.3491
 ],
 "off_path_unnoticed_mm": null,
 "worst": {
-"phase": "still",
-"job": "creep down",
-"state": "cold, battery full"
+"phase": "fast",
+"job": "fast down",
+"state": "hot, battery low"
 },
 "bad": {
-"bad": 0,
-"machines": 3,
-"at_least": 0.0,
-"at_most": 0.6316
+"bad": 1,
+"machines": 4,
+"at_least": 0.0127,
+"at_most": 0.7514
 }
 },
 "weak wrong voltage": {
 "group": "voltage",
-"machines": 3,
+"machines": 4,
 "outcomes": {
-"stopped": 3
+"stopped": 4
 },
 "first": {
-"drive error check": 3
+"drive error check": 4
 },
 "noticed_ms": [
-0.402,
+0.3277,
 1.2666
 ],
 "past_plan_mm": [
@@ -2462,37 +3373,37 @@
 0.0
 ],
 "wrong_mm": [
-0.0,
-13.11
+6.555,
+46.7644
 ],
 "beyond_healthy_mm": [
-0.0,
-13.11
+6.555,
+46.7644
 ],
 "off_path_unnoticed_mm": null,
 "worst": {
-"phase": "still",
-"job": "creep down",
-"state": "cold, battery full"
+"phase": "fast",
+"job": "fast down",
+"state": "hot, battery low"
 },
 "bad": {
-"bad": 0,
-"machines": 3,
-"at_least": 0.0,
-"at_most": 0.6316
+"bad": 1,
+"machines": 4,
+"at_least": 0.0127,
+"at_most": 0.7514
 }
 },
 "strong wrong voltage": {
 "group": "voltage",
-"machines": 3,
+"machines": 4,
 "outcomes": {
-"stopped": 3
+"stopped": 4
 },
 "first": {
-"drive error check": 3
+"drive error check": 4
 },
 "noticed_ms": [
-0.2534,
+0.2517,
 0.2666
 ],
 "past_plan_mm": [
@@ -2500,37 +3411,37 @@
 0.0
 ],
 "wrong_mm": [
-0.0,
-13.4893
+6.7447,
+47.7812
 ],
 "beyond_healthy_mm": [
-0.0,
-13.4893
+6.7447,
+47.7812
 ],
 "off_path_unnoticed_mm": null,
 "worst": {
-"phase": "still",
-"job": "creep down",
-"state": "cold, battery full"
+"phase": "fast",
+"job": "fast down",
+"state": "hot, battery low"
 },
 "bad": {
-"bad": 0,
-"machines": 3,
-"at_least": 0.0,
-"at_most": 0.6316
+"bad": 1,
+"machines": 4,
+"at_least": 0.0127,
+"at_most": 0.7514
 }
 },
 "drive program frozen": {
 "group": "program",
-"machines": 3,
+"machines": 4,
 "outcomes": {
-"stopped": 3
+"stopped": 4
 },
 "first": {
-"drive watchdog": 3
+"drive watchdog": 4
 },
 "noticed_ms": [
-0.152,
+0.201,
 0.2534
 ],
 "past_plan_mm": [
@@ -2538,37 +3449,37 @@
 0.0
 ],
 "wrong_mm": [
-0.0,
-13.3701
+6.6851,
+47.4184
 ],
 "beyond_healthy_mm": [
-0.0,
-13.3701
+6.6851,
+47.4184
 ],
 "off_path_unnoticed_mm": null,
 "worst": {
-"phase": "still",
-"job": "creep down",
-"state": "cold, battery full"
+"phase": "fast",
+"job": "fast down",
+"state": "hot, battery low"
 },
 "bad": {
-"bad": 0,
-"machines": 3,
-"at_least": 0.0,
-"at_most": 0.6316
+"bad": 1,
+"machines": 4,
+"at_least": 0.0127,
+"at_most": 0.7514
 }
 },
 "drive main loop stuck": {
 "group": "program",
-"machines": 3,
+"machines": 4,
 "outcomes": {
-"stopped": 3
+"stopped": 4
 },
 "first": {
-"watcher": 3
+"watcher": 4
 },
 "noticed_ms": [
-9.5166,
+9.26,
 10.402
 ],
 "past_plan_mm": [
@@ -2576,75 +3487,76 @@
 0.0
 ],
 "wrong_mm": [
-1.499,
-7.5855
+4.5423,
+36.7297
 ],
 "beyond_healthy_mm": [
-7.611,
-15.2126
+11.4118,
+54.6673
 ],
 "off_path_unnoticed_mm": null,
 "worst": {
-"phase": "still",
-"job": "creep down",
-"state": "cold, battery full"
+"phase": "fast",
+"job": "fast down",
+"state": "hot, battery low"
 },
 "bad": {
-"bad": 0,
-"machines": 3,
-"at_least": 0.0,
-"at_most": 0.6316
+"bad": 1,
+"machines": 4,
+"at_least": 0.0127,
+"at_most": 0.7514
 }
 },
 "current limit lost and wild orders": {
 "group": "program",
-"machines": 3,
+"machines": 4,
 "outcomes": {
-"stopped": 3
+"stopped": 4
 },
 "first": {
-"watcher": 3
+"watcher": 2,
+"drive error check": 2
 },
 "noticed_ms": [
-4.402,
-13.5166
+18.9593,
+23.0034
 ],
 "past_plan_mm": [
-48.4899,
-62.3016
+62.8272,
+86.9017
 ],
 "wrong_mm": [
-53.4399,
-66.9265
+67.6146,
+188.4249
 ],
 "beyond_healthy_mm": [
-53.4399,
-66.9265
+67.6146,
+188.4249
 ],
 "off_path_unnoticed_mm": null,
 "worst": {
-"phase": "slow",
-"job": "start and stop",
-"state": "hot"
+"phase": "fast",
+"job": "fast down",
+"state": "hot, battery low"
 },
 "bad": {
-"bad": 2,
-"machines": 3,
-"at_least": 0.1354,
-"at_most": 0.983
+"bad": 3,
+"machines": 4,
+"at_least": 0.2486,
+"at_most": 0.9873
 }
 },
 "robot computer silent": {
 "group": "messages",
-"machines": 3,
+"machines": 4,
 "outcomes": {
-"stopped": 3
+"stopped": 4
 },
 "first": {
-"drive watchdog": 3
+"drive watchdog": 4
 },
 "noticed_ms": [
-19.0166,
+18.76,
 19.902
 ],
 "past_plan_mm": [
@@ -2652,31 +3564,31 @@
 0.0
 ],
 "wrong_mm": [
-2.6452,
-13.128
+7.8866,
+52.6425
 ],
 "beyond_healthy_mm": [
-13.2154,
-21.0382
+17.1268,
+90.9933
 ],
 "off_path_unnoticed_mm": null,
 "worst": {
-"phase": "still",
-"job": "creep down",
-"state": "cold, battery full"
+"phase": "fast",
+"job": "fast down",
+"state": "hot, battery low"
 },
 "bad": {
-"bad": 0,
-"machines": 3,
-"at_least": 0.0,
-"at_most": 0.6316
+"bad": 1,
+"machines": 4,
+"at_least": 0.0127,
+"at_most": 0.7514
 }
 },
 "battery refuses while neighbours brake": {
 "group": "supply",
-"machines": 3,
+"machines": 4,
 "outcomes": {
-"no effect": 3
+"no effect": 4
 },
 "first": {},
 "noticed_ms": [
@@ -2684,8 +3596,8 @@ null,
 null
 ],
 "past_plan_mm": [
-0.0,
-1.9784
+0.9892,
+2.7271
 ],
 "wrong_mm": [
 null,
@@ -2695,64 +3607,64 @@ null
 null,
 null
 ],
-"off_path_unnoticed_mm": 0.1506,
+"off_path_unnoticed_mm": 0.3348,
 "worst": null,
 "bad": {
 "bad": 0,
-"machines": 3,
+"machines": 4,
 "at_least": 0.0,
-"at_most": 0.6316
+"at_most": 0.5271
 }
 },
 "brake weak": {
 "group": "stop parts",
-"machines": 3,
+"machines": 4,
 "outcomes": {
-"stopped": 3
+"stopped": 4
 },
 "first": {
-"watcher": 1
+"watcher": 2
 },
 "noticed_ms": [
-132.5166,
-132.5166
+136.7583,
+141.0
 ],
 "past_plan_mm": [
 0.0,
-0.0
+61.3721
 ],
 "wrong_mm": [
-0.2385,
-7.3057
+3.7721,
+76.6757
 ],
 "beyond_healthy_mm": [
-0.2385,
-7.3057
+3.7721,
+76.6757
 ],
 "off_path_unnoticed_mm": null,
 "worst": {
 "phase": "fast",
-"job": "raise",
-"state": "neighbours brake"
+"job": "fast down",
+"state": "hot, battery low"
 },
 "bad": {
-"bad": 0,
-"machines": 3,
-"at_least": 0.0,
-"at_most": 0.6316
+"bad": 1,
+"machines": 4,
+"at_least": 0.0127,
+"at_most": 0.7514
 }
 },
 "health wire stuck healthy": {
 "group": "stop parts",
-"machines": 3,
+"machines": 4,
 "outcomes": {
-"stopped": 3
+"stopped": 4
 },
 "first": {
-"watcher": 3
+"watcher": 4
 },
 "noticed_ms": [
-96.0166,
+96.01,
 96.402
 ],
 "past_plan_mm": [
@@ -2775,22 +3687,22 @@ null
 },
 "bad": {
 "bad": 0,
-"machines": 3,
+"machines": 4,
 "at_least": 0.0,
-"at_most": 0.6316
+"at_most": 0.5271
 }
 },
 "drive program frozen, during a planned stop": {
 "group": "during a stop",
-"machines": 3,
+"machines": 4,
 "outcomes": {
-"stopped": 3
+"stopped": 4
 },
 "first": {
-"watcher": 3
+"watcher": 4
 },
 "noticed_ms": [
-3.5034,
+3.5017,
 3.5166
 ],
 "past_plan_mm": [
@@ -2798,43 +3710,47 @@ null
 2.4253
 ],
 "wrong_mm": [
-0.0655,
-4.4169
+2.2412,
+22.6257
 ],
 "beyond_healthy_mm": [
-0.0655,
-4.4169
+2.2412,
+22.6257
 ],
 "off_path_unnoticed_mm": null,
 "worst": {
-"phase": "still",
-"job": "creep down",
-"state": "cold, battery full"
+"phase": "fast",
+"job": "fast down",
+"state": "hot, battery low"
 },
 "bad": {
 "bad": 0,
-"machines": 3,
+"machines": 4,
 "at_least": 0.0,
-"at_most": 0.6316
+"at_most": 0.5271
 }
 }
 },
 "layers": {
 "drive error check": {
-"first": 12,
-"acted": 14
+"first": 19,
+"acted": 19
 },
 "drive watchdog": {
-"first": 6,
-"acted": 9
+"first": 8,
+"acted": 12
+},
+"permission": {
+"first": 0,
+"acted": 0
 },
 "health timer": {
 "first": 0,
-"acted": 18
+"acted": 27
 },
 "watcher": {
-"first": 16,
-"acted": 34
+"first": 19,
+"acted": 46
 },
 "stop wire": {
 "first": 0,
@@ -2846,7 +3762,7 @@ null
 },
 "branch board": {
 "first": 0,
-"acted": 34
+"acted": 46
 },
 "fault itself": {
 "first": 0,
@@ -2861,10 +3777,10 @@ null
 "stopped": 12,
 "no effect": 1
 },
-"past_plan_mm": 48.4899,
+"past_plan_mm": 48.0862,
 "beyond_healthy_mm": [
 13.2892,
-53.4399
+53.0362
 ]
 },
 "slow": {
@@ -2874,23 +3790,23 @@ null
 "stopped": 12,
 "no effect": 1
 },
-"past_plan_mm": 62.3016,
+"past_plan_mm": 77.5682,
 "beyond_healthy_mm": [
 0.0328,
-66.9265
+82.1931
 ]
 },
 "fast": {
-"runs": 13,
-"machines": 1,
+"runs": 26,
+"machines": 2,
 "outcomes": {
-"stopped": 12,
-"no effect": 1
+"stopped": 24,
+"no effect": 2
 },
-"past_plan_mm": 0.0,
+"past_plan_mm": 86.9017,
 "beyond_healthy_mm": [
-0.0,
-21.0382
+18.1254,
+188.4249
 ]
 }
 },
@@ -2908,6 +3824,31 @@ null
 "machines": 3,
 "at_least": 0.0,
 "at_most": 0.6316
+},
+"active_hours": 0.002,
+"contact": {
+"contact": {
+"runs": 5,
+"stopped": 0,
+"machines": {
+"bad": 0,
+"machines": 3,
+"at_least": 0.0,
+"at_most": 0.6316
+},
+"active_s": 2.8
+},
+"free": {
+"runs": 9,
+"stopped": 0,
+"machines": {
+"bad": 0,
+"machines": 3,
+"at_least": 0.0,
+"at_most": 0.6316
+},
+"active_s": 4.35
+}
 },
 "jobs": {
 "lower": {

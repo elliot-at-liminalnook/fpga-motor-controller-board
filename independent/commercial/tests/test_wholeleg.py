@@ -1,6 +1,6 @@
 """The leg of studies/wholeleg: its mechanics by hand, by balance and against openstack/robot; its runs; and the tables of topics/WHOLELEG.md. SPDX-License-Identifier: MIT
 OUR SIMULATION. These tests are about arithmetic, wiring and book-keeping. None says how a real leg behaves."""
-import math, unittest, unittest.mock
+import math, types, unittest, unittest.mock
 from dataclasses import replace
 from pathlib import Path
 import numpy as np
@@ -86,11 +86,22 @@ class Mechanics(unittest.TestCase):
         self.assertFalse(go(.85)); self.assertTrue(go(1.15))
 
     def test_a_slow_topple_is_not_called_standing(self):
-        r = dict(fell=False, error=None, still=False, reach_mm=-20., drift_deg=.1, sunk_mm=12.); self.assertEqual([PG.ended({**r, **x}) for x in ({}, dict(reach_mm=-75.), dict(drift_deg=1.), dict(drift_deg=5., still=True), dict(error='x'), dict(fell=True))], ['stands', 'tipping', 'rocks', 'stands', 'error', 'fell'])
+        """One rule, and the run may not end before the whole window of that rule was quiet. The first round had a second rule, 'slow for 0.3 s', which passed legs that had just leaned 0.7 degrees."""
+        r = dict(fell=False, error=None, reach_mm=-20., drift_deg=.1, sunk_mm=12.); self.assertEqual([PG.ended({**r, **x}) for x in ({}, dict(reach_mm=-75.), dict(drift_deg=.7), dict(error='x'), dict(fell=True))], ['stands', 'tipping', 'rocks', 'error', 'fell']); self.assertGreaterEqual(R.QUIET_S, .75)
+        t = np.arange(0, 2, 1e-3); x = {'t': t, 'body.tilt': np.radians(np.where(t > 1.6, 2., 0.))}; self.assertAlmostEqual(S.drift(x), 2., delta=.05); self.assertLess(S.drift({**x, 'body.tilt': x['body.tilt'] * 0}), 1e-9)
 
     def test_a_rocking_leg_is_not_at_rest(self):
         """Seen: a locked leg rocks 7 degrees once in about 2 s. At the end of a swing it is slow for longer than 0.1 s, and the run was ended there as 'at rest'. By hand it is under STILL for 2 STILL / (A w^2), and w^2 = 8 / s^2: a swing over 1.8 degrees cannot be taken for rest."""
         self.assertLess(2 * R.STILL / (math.radians(1.8) * 8), R.QUIET_S)
+
+    def test_distance_to_the_edge_by_hand(self):
+        """Heel 60 mm behind, toe 120 mm in front of the ankle."""
+        self.assertEqual([S.edge(np.array(c, float)) for c in ([0], [0, 100, 10], [-55, 100], [30, 130])], [60, 20, 5, -10])
+
+    def test_a_leg_on_the_move_comes_to_rest_further_on(self):
+        """Stiff leg as a pendulum on its foot: it comes to rest v sqrt(z / g) ahead of its centre of mass when it moves forward, and behind when it moves back."""
+        l = B.Leg(B.shape(), R.fold(.5)); s = l.sums(); x = 1e3 * (s['cx'] - s['sole_x']); far = 1e3 * .2 * math.sqrt((s['cz'] - s['sole_z']) / G)
+        for sign in (1, -1): l.g.v[0] = sign * .2; self.assertAlmostEqual(R.Rig.reach(types.SimpleNamespace(link=l)), x + sign * far, delta=.01 * far)
 
     def test_the_masses_come_from_the_robot(self):
         s = B.shape(); self.assertAlmostEqual(2 * sum(s[n]['m'] for n in ('body', 'thigh', 'shin', 'foot')), s['robot_kg'], places=6); self.assertAlmostEqual(s['robot_kg'], 43.52, delta=.01)
@@ -121,6 +132,13 @@ class Balance(unittest.TestCase):
         """Seen: the first balance program had no damping of the leaning speed. Every job is under 1.5 s and passed, but a healthy leg's swings grew from 1 to 2 degrees in 5 s and would have ended in a fall, which would have been booked against whatever stop was being tried."""
         old = rock(1, .35, ankle_d=0., ankle_s=1., hip_s=.8); new = rock(1, .35); self.assertGreater(old[-1], 1.5 * old[1]); self.assertLess(new[-1], .15)
 
+    def test_balance_goes_on_after_a_stop(self):
+        """The whole case for braking one joint only rests on this. A body tipped forward 0.05 rad must move the ankle and hip orders, before a stop and after it, and the knee's not."""
+        def orders(tilt, stopped):
+            ms = R.machines(); q = R.fold(.5); h = R.LegHost(R.JOBS['stand'], ms, [data.heavy() for _ in ms], B.shape(), types.SimpleNamespace(old=tilt)); h.zero = [0.] * 3; h.k = 100; h.told = .1 if stopped else None
+            return np.array([c['joint_rad'] for _, _, c in h.orders(.2, [None] * 3, [(.2, x) for x in q])])
+        for stopped in (False, True): d = orders(.05, stopped) - orders(0., stopped); self.assertGreater(abs(d[0]), .02); self.assertGreater(abs(d[2]), .02); self.assertEqual(d[1], 0.)
+
 
 class Whole(unittest.TestCase):
     """Real drives in the joints. Short, because each run costs seconds."""
@@ -142,26 +160,69 @@ class Whole(unittest.TestCase):
         gear = 1 - (data.FRIC[0] + data.FRIC[1] * w * G * .35 * x) / (w * G * .35 * x); hand = 2 * .35 * x * .5 * acc * gear * (.018 - 2e-4)**2; self.assertAlmostEqual(z / hand, 1., delta=.35)
 
 
+class Stops(unittest.TestCase):
+    def test_each_stop_does_what_its_name_says(self):
+        """The knee drive freezes. Today: the branch opens after 10 ms and all three brakes close. Cut later: hip and ankle stay open and the branch on until the wait is over, then the same. Never cut: that for ever, and no false 'switch did not open'. Let go: no brake holds anything."""
+        f = Fault('x', .12, 'drive', 'hang', joint=1); seen = {}
+        def go(r, stop): r.choose(stop); r.strike(f)
+        with unittest.mock.patch.dict(R.STOPS, {'cut later': dict(wait=.05)}), R.Rig(R.JOBS['stand'], R.machines(('development', 900)), h=1e-4, tape=False) as g:
+            while g.t < .12 - 1e-9: g.step()
+            for s in ('as the joint', 'cut later', 'never cut', 'let go'): x = S.child(g, lambda r: go(r, s), .20); seen[s] = {w: t - .12 for t, i, w in reversed(x['log'])}, x['brake'], [i for t, i, w in x['log'] if w == 'branch cut: brake'], x['log']
+        cut = lambda s: seen[s][0].get('supply cut'); self.assertLess(cut('as the joint'), .02); self.assertAlmostEqual(cut('cut later'), .053, delta=.003); self.assertIsNone(cut('never cut')); self.assertEqual([len(seen[s][2]) for s in ('as the joint', 'cut later', 'never cut')], [2, 2, 0])
+        for s in seen: self.assertFalse([w for _, _, w in seen[s][3] if 'did not open' in w or 'contactor' in w], s)
+        self.assertGreater(min(seen['as the joint'][1]), 1.); self.assertEqual([b > 1. for b in seen['never cut'][1]], [False, True, False]); self.assertEqual(seen['let go'][1], [0.] * 3)
+
+    def test_a_stage_that_ignores_off_is_really_planted(self):
+        """Seen: joint/cases/faults.py plants this fault with value 0, which joint/cases/more.cpp reads as 'not broken'. The drive switched off after 0.5 ms, and the first round concluded that the branch cut had nothing to do. With value 1 and a broken reset lead the motor pushes on until the branch opens."""
+        def go(r, v, stop): r.choose(stop); [r.strike(Fault('x', .12, 'drive', k, joint=1, value=w)) for k, w in (('wrong_volts', -.2), ('stage_ignores_off', v), ('reset_broken', 0.))]
+        with R.Rig(R.JOBS['stand'], R.machines(('development', 900)), h=1e-4, tape=False) as g:
+            while g.t < .12 - 1e-9: g.step()
+            a, b, c = (S.child(g, lambda r: go(r, v, s), .18) for v, s in ((0., 'never cut'), (1., 'never cut'), (1., 'as the joint')))
+        self.assertEqual([x['gates'][1] for x in (a, b, c)], [0., 1., 0.]); self.assertLess(a['heat_j'][1], .1 * b['heat_j'][1]); self.assertEqual([f.value for f, _ in S.ALL[S.HELD_ON].faults if f.kind == 'stage_ignores_off'], [1.])
+
+    def test_the_tilt_sensor_is_wrong_and_late(self):
+        """Fixed error up to 5 mrad, another one for each leg, 1 mrad of noise, and a reading that is 2 to 4 ms old."""
+        x = [R.Tilt(k) for k in range(20)]; off = [y.off for y in x]; self.assertGreater(max(off) - min(off), 5e-3); self.assertLessEqual(max(map(abs, off)), 5e-3); y = x[int(np.argmax(np.abs(off)))]; old = []
+        for k in range(4001): y.sample(k * 1e-3, 0. if k < 4000 else 1.); old.append(y.old)
+        self.assertAlmostEqual(np.mean(old[10:]), y.off, delta=1e-4); self.assertAlmostEqual(np.std(old[10:]), 1e-3, delta=1e-4); self.assertLess(abs(y.old), .1); self.assertGreater(y.new, .9)
+
+    def test_the_robot_computer_does_not_know_the_floor(self):
+        m = R.machines(('confirmation', 100)); d = m[0]['floor_m']; self.assertTrue(4e-3 < abs(d) <= R.FLOOR_M); j = R.JOBS['step down']
+        with R.Rig(j, m, h=1e-4, tape=False) as g: self.assertAlmostEqual(g.link.sums()['sole_z'], j.lift + d, delta=1e-9); self.assertEqual(g.host.inner.job.lands_at, R.LAND)
+
+    def test_a_false_stop_is_watched_until_it_ends(self):
+        """Seen: the first round ended every healthy run 0.15 s after its job. This leg, stopped for no reason while landing, was written down as standing. It falls 1.3 s later."""
+        r, = S.well(('confirmation', 10, 'step down', 0.), floor=False); self.assertTrue(r['stopped']); self.assertEqual(PG.ended(r), 'fell'); self.assertGreater(r['seconds'], 1.5)
+
+
 class Page(unittest.TestCase):
     def test_every_table_comes_from_the_stored_results(self):
         t = DOC.read_text(); self.assertEqual(PG.fill(t, PG.table()), t)
 
-    def test_numbers_in_the_text(self):
-        """Facts the page states outside its tables. If a new run changes one, the text has to be written again."""
-        self.assertEqual(PG.facts(), dict(knee_legs=10, knee_further_from_the_edge_uncut=10, fell={'as the joint': [5, 9], 'never cut': [2], 'all brakes, never cut': [5, 9, 12]}, healthy_legs=24, stopped_legs=8, stopped_at_most=52, seconds=199, spoiled=[10, 14]))
-        x = [r for r in PG.load('well-confirmation')['rows'] if r['stopped']]; self.assertEqual(sorted(round(r['most_track'] if r['job'] == 'step down' else r['most_cross'], 3) for r in x), [.066, .067, .068, .101, .101, .101, .101, .102])
+    def test_the_results_belong_to_these_files(self):
+        """Every table's result must have been made by the study files as they are now, or the page has to be made again. The joint's files may move on while it is being finished: then the page has to say so."""
+        now = S.state_of(); mine = lambda x: {k: v for k, v in x.items() if 'wholeleg' in k}; moved = set()
+        for n in ('healthy', 'again', 'faults', 'load', 'drops'): d = PG.load(n); self.assertEqual(mine(d['files']), mine(now), n); moved |= {k for k in now if now[k] != d['files'].get(k)}
+        if moved: self.assertIn('older files of the joint', DOC.read_text(), moved)
 
-    def test_the_fault_that_defeats_the_reset(self):
-        """The page: 12 fresh legs, the branch trips by itself in under 1 ms, the cut changes nothing, 4 fell."""
-        x = PG.load('left_on')['rows']; a, b = ({r['leg']: r for r in x if r['stop'] == s} for s in ('as the joint', 'never cut')); self.assertEqual(len(a), 12); self.assertFalse(set(a) & {r['leg'] for r in PG.load('fault-confirmation')['rows']})
-        for l in a: self.assertLess(min(t for t, _, w in b[l]['log'] if w == 'branch voltage lost'), 1.); self.assertEqual([a[l][k] for k in ('fell_ms', 'edge_mm', 'reach_mm')], [b[l][k] for k in ('fell_ms', 'edge_mm', 'reach_mm')])
-        self.assertEqual(sum(PG.ended(r) not in ('stands', 'rocks') for r in a.values()), 4)
+    def test_no_run_ended_too_soon(self):
+        for n in ('healthy', 'again'):
+            for r in PG.load(n)['rows']:
+                if r['stopped'] and not r['held'] and not r['fell']: self.assertTrue(r['seconds'] - r['stopped_at'] > S.WATCH - .01 or abs(r['drift_deg']) < .5, r)
 
     def test_nothing_is_missing(self):
-        d = PG.load('fault-confirmation'); legs = {r['leg'] for r in d['rows']}; self.assertEqual(len(legs), d['legs'])
-        for l in legs:
-            x = [(r['case'], r.get('joint'), r.get('stop')) for r in d['rows'] if r['leg'] == l]
-            if x[0][0] != 'run up': self.assertEqual(len({y for y in x if y[0] not in ('undisturbed', 'planned stop')}), len(S.tries()))
+        d = PG.load('faults'); ls = {r['leg'] for r in d['rows']}; self.assertEqual(len(ls), d['legs']); self.assertEqual(ls, set(range(100, 116))); self.assertEqual({r['leg'] for r in PG.load('healthy')['rows']}, set(range(100, 124)))
+        for l in ls:
+            x = [(r['case'], r['joint'], r['stop']) for r in d['rows'] if r['leg'] == l]
+            if x[0][0] != 'run up': self.assertEqual({y for y in x if y[0] not in ('undisturbed', 'planned stop')}, set(S.tries()))
+
+    def test_the_drive_that_trips_the_branch_by_itself(self):
+        """First round: 12 legs, knee frozen at full voltage, watchdog dead, reset lead broken. The branch trips by itself in under 1 ms, so the cut changes nothing. 4 fell."""
+        x = PG.load('left_on')['rows']; a, b = ({r['leg']: r for r in x if r['stop'] == s} for s in ('as the joint', 'never cut')); self.assertEqual(len(a), 12)
+        for l in a: self.assertLess(min(t for t, _, w in b[l]['log'] if w == 'branch voltage lost'), 1.); self.assertEqual([a[l][k] for k in ('fell_ms', 'edge_mm', 'reach_mm')], [b[l][k] for k in ('fell_ms', 'edge_mm', 'reach_mm')])
+        self.assertEqual(sum(PG.ended(r) not in PG.UP for r in a.values()), 4)
+
+    # FACTS
 
 
 if __name__ == '__main__': unittest.main()

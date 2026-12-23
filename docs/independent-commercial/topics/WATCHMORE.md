@@ -6,11 +6,11 @@ The [virtual joint](VIRTUALJOINT.md) showed faults that its stop board did not n
 - **Current limit lost, drive makes a wild torque:** 58 / 98 → 11 / 55 mm past the plan (middle / worst).
 - **Cut supply wire:** noticed after 56 / 281 → 20 / 199 ms (middle / worst).
 - **Bad current readings are the gap that stays.** The four rules change nothing there: 11 of 64 runs noticed, as before. A force sensor could warn in 27 more, and 26 of 64 go unnoticed even so.
-- **No false stop** of the four rules on 28 fresh machines in the full joint, now with late messages. In 975 simulated hours of a small model with 1000 machines the torque rule, the only one of the four it tests, stopped nobody.
+- **No false stop** of the four rules on 28 fresh machines in the full joint. In 975 simulated hours of a small model with 1000 machines the torque rule, the only one of the four it tests, stopped nobody.
 - **Today's own board did stop healthy machines: 4 of 28,** mostly with a person pushing. That is a problem of its existing rules, not of the new ones.
-- **The first version of one rule was dangerous.** It took one late message for a wrong order and let a healthy arm go. An independent review found that. The rule is repaired, and everything below was scored again on fresh machines.
+- **The first version of one rule was dangerous.** It took one late message for a wrong order and let a healthy arm go. An independent review found that. The rule is repaired and was scored again on fresh machines, with late messages in the healthy work.
 
-Everything here is **our simulation**. In the full joint the maker's control code is executed. Nothing was built or measured. Written 2026-12-23 20:55 UTC.
+Everything here is **our simulation**. In the full joint the maker's control code is executed. Nothing was built or measured. Written 2026-12-23 20:56 UTC.
 
 ## Words
 

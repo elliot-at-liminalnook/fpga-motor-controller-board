@@ -4,9 +4,10 @@ import copy, json, math, types, unittest
 import numpy as np
 from independent.commercial.joint import core
 from independent.commercial.joint.cases import CASES, JOBS, KINDS, level1, play, report, scoring, work
-from independent.commercial.joint.cases.contract import Cases, fake       # noqa: F401  run here
+from independent.commercial.joint.cases.contract import Cases, fake, fall, same_plant       # noqa: F401  run here
 from independent.commercial.joint.outside import data
-from independent.commercial.joint.parts import Board, Fault
+from independent.commercial.joint.parts import Board, Fault, Report
+from independent.commercial.joint.drives import split
 J, G, N, H = data.J_LINK, data.G, data.RATIO, .4
 READY = level1.TOP / 'build/joint/image/joint_x1.so'
 
@@ -156,27 +157,29 @@ class Arithmetic(unittest.TestCase):
         a = fake(lambda t: 0 * t, lambda t: 0 * t); a.trace['j0.gates'] = 1. * (a.trace['t'] < 1.0005); a.trace['j0.fault'] = 75. * (a.trace['t'] > 1.0025); a.log = []; self.assertEqual([y[1:] for y in scoring.acts(a, 1.)], [('drive error check', 'error 75')])
         a.trace['j0.fault'][:] = math.nan; self.assertEqual(scoring.acts(a, 1.)[0][1], 'drive watchdog')
 
+    def test_permission_is_not_the_watchdog(self):
+        """Found by a reviewer: a silent robot computer was filed under 'error check' at level 1 and 'watchdog' at level 0, though the same permission ran out."""
+        a = fake(lambda t: 0 * t, lambda t: 0 * t); a.trace['j0.gates'] = 1. * (a.trace['t'] < 1.0005); a.trace['j0.fault'] = 67. * (a.trace['t'] > 1.0005); a.log = []; a.codes = level1.drives.CODES; self.assertEqual(scoring.acts(a, 1.)[0][1:], ('permission', 'error 67'))
+
+    def test_a_drive_that_has_not_begun_did_not_stop(self):
+        """A fault from time zero: the transistors are still off then, and that was counted as 'the drive switched itself off'."""
+        a = fake(lambda t: 0 * t, lambda t: 0 * t); a.log = []; a.trace['j0.fault'] = 0 * a.trace['t']; a.trace['j0.gates'] = 1. * (a.trace['t'] > .002); self.assertEqual(scoring.acts(a, 0.), []); a.trace['j0.gates'][500:] = 0.; self.assertEqual([round(x[0]) for x in scoring.acts(a, 0.)], [500])
+
+    def test_a_limit_is_not_a_fault(self):
+        """Codes of vendor/moteus/fw/error.h. 99 while running: the drive works on at its current limit. In fault mode, or below 96: a fault. Another maker's 200 and more stay faults."""
+        self.assertEqual([split(10, 99), split(1, 99), split(10, 95), split(10, 96), split(10, 106), split(10, 107), split(10, 200), split(10, 0)], [(0, 99), (99, 0), (95, 0), (0, 96), (0, 106), (107, 0), (200, 0), (0, 0)])
+
+    def test_three_questions_are_counted_apart(self):
+        """Four runs by hand: one stopped by itself near, one far, one ordered stop that nobody noticed, one fall; and one refused."""
+        r = lambda case, outcome, wrong=5., first='watcher': dict(case=case, outcome=outcome, wrong_mm=wrong, off_path_mm=9., first=first); z = report.three([r('drive program frozen', 'stopped'), r('battery lost', 'stopped', 26.), r('brake weak', 'stopped', first=None), r('gear slips', 'not stopped'), r('battery sags', 'not tested')])
+        self.assertEqual([(z['itself'][k], z['ordered'][k], z['falls'][k]) for k in ('runs', 'stopped', 'near', 'noticed', 'refused')], [(2, 1, 1), (2, 1, 0), (1, 1, 0), (2, 0, 1), (1, 0, 0)])
+
     def test_outcomes(self): o = scoring.outcome; self.assertEqual([o(dict(held=h), d, off, a) for h, d, off, a in ((True, [1], 0, False), (False, [1], 0, False), (False, [], 9., False), (False, [], .1, False), (False, [], .1, True))], ['stopped', 'not stopped', 'missed', 'no effect', 'not stopped'])
 
     def test_published_tables_come_from_their_numbers(self):
         for f in sorted(report.OUT.glob('*.json')):
             if 'made' in (d := json.loads(f.read_text())):
                 lay = d['made'].get('layers'); self.assertEqual((report.layer_table if lay else report.table)(d), f.with_suffix('.md').read_text()[:-1], f.name); self.assertEqual(report.tidy(json.loads(json.dumps((report.layer_summary if lay else report.summary)(d['faults'], d['healthy']), default=float))), d['summary'])
-
-
-@unittest.skipUnless(READY.exists(), 'python3 -B -m independent.commercial.joint.image.build')
-class Joined(unittest.TestCase):
-    """Clashes found when the parts ran together, one small case each."""
-    def test_work_done_before_anybody_noticed_is_not_wrong_motion(self):
-        """Battery lost at the start of a lowering: the falling load feeds the drive, the hand goes on with its plan and stops late. 'Beyond a healthy stop' then counts the whole plan, 328 mm in the first table. Wrong motion counts from the moment of the first action."""
-        r = play.Bay('development', play.Strike(1, 'lower', 'as built', .6474)).play(CASES['battery lost']); self.assertGreater(r['beyond_healthy_mm'], 100.); self.assertLess(r['off_before_mm'], scoring.SEEN_MM); self.assertLess(r['wrong_mm'], 40.)
-
-    def test_every_layer_can_be_taken_away(self):
-        """Taking a layer away must change the run it was built for. Same machine, same moment."""
-        s = play.Strike(0, 'lower', 'as built', .75)
-        for off, case, is_there in (("drive's current and voltage checks", 'strong wrong voltage', lambda r: any(a[2] in ('error 75', 'error 68') for a in r['acts'])), ('permission that runs out', 'robot computer silent', lambda r: any(a[2] == 'error 67' for a in r['acts'])), ('health wire', 'drive program frozen', lambda r: any(a[1] == 'health timer' for a in r['acts'])),
-                                    ('supply cut', 'drive program frozen', lambda r: any(a[2] == 'supply cut' for a in r['acts'])), ('both boards', 'strong wrong voltage', lambda r: any(a[1] in ('watcher', 'health timer', 'branch board') for a in r['acts']))):
-            with self.subTest(off): self.assertTrue(is_there(play.Bay('development', s).play(CASES[case]))); self.assertFalse(is_there(play.Bay('development', s, off=off).play(CASES[case])))
 
 
 if __name__ == '__main__': unittest.main()

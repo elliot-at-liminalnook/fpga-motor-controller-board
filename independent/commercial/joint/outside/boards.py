@@ -8,6 +8,8 @@ One reading differs from walk.py. It takes "branch voltage still there 1 ms afte
 keep a branch at 37 V after a good cut. So here the board counts the branch as live after a cut only while over 0.5 A flow OUT of the battery. `cut_check='volts'` gives the design's own reading, 'both ways' our first version, which took braking current for a switch that did not open and dropped the main contactor.
 After a planned stop or a pause the watcher's "too fast" and "off its path" are not obeyed: the brake itself takes the joint off its path, and the arm then rings on its gear.
 Instead the joint may not get further than 0.05 rad from where it is 60 ms after the stop. A drive nobody asks is not called silent, or an 8 ms gap in the orders would stop the robot.
+A drive that only holds itself back (Report.limit) is not a drive that reports a fault. The real board must know the drive's codes for that: moteus sends 96 to 106 in its fault register while it works on (drives.split).
+`clamp on without cause` uses the neighbour's current as the supply model has it: exact and at once. That is a gift. A real neighbour reports it on the bus, with an error and a delay.
 The force sensor stops nothing, because STOPBOARD.md gives it no rule. A disagreement goes into `advice`, which is not the log.
 Left out: rails and their fuse, precharge, start test, bus chip, plugs. The robot computer's question comes at every whole second.
 """
@@ -46,6 +48,7 @@ class StopBoard(Board):
         self.with_cut, self.off = brake_with_cut, set(off); self.kr = self.kw = 0; self.fed = 0.; self.latch = True; self.run_off = self.d1_off = self.loop_off = None; self.fault = {}; self.d1_on = self.d2_on = True; self.poll = False; self.neigh = 0.
 
     def note(self, t, i, what): self.log.append((t, i, what)); self.first = self.first if self.first is not None or what == 'started' else t
+    def message(self): return None if 'power_lost' in self.fault else self.first                             # a board without power sends nothing
     def start(self, i): c = self.j[i].cmd; c.reset, c.permit, c.stop_ok = False, True, True                  # the drive may run, the brake is still closed
     def release(self, i): self.j[i].cmd.brake_hi = self.j[i].cmd.brake_lo = True; self.j[i].released = 0.
     def close(self, s): s.cmd.brake_hi = s.cmd.brake_lo = False

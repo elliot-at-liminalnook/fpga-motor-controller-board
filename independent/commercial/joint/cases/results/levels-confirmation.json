@@ -1,9 +1,9 @@
 {
 "stream": "confirmation",
-"made_utc": "2026-12-22 22:07",
+"made_utc": "2026-12-23 20:13",
 "files": [
 "c458eb47eb52",
-"c458eb47eb52"
+"eac6b63c191c"
 ],
 "rows": [
 {
@@ -63,6 +63,26 @@
 45.0034,
 15.3391,
 15.3391
+],
+"same_values": true
+},
+{
+"case": "motor angle sensor frozen",
+"machine": 3,
+"phase": "fast",
+"level0": [
+"stopped",
+"drive error check",
+1.0,
+146.4743,
+49.1092
+],
+"level1": [
+"stopped",
+"drive error check",
+1.0,
+147.2563,
+57.9311
 ],
 "same_values": true
 },
@@ -127,6 +147,26 @@
 "same_values": true
 },
 {
+"case": "motor angle sensor slipped",
+"machine": 3,
+"phase": "fast",
+"level0": [
+"stopped",
+"drive error check",
+0.5,
+145.25,
+47.885
+],
+"level1": [
+"stopped",
+"drive error check",
+0.5,
+145.9668,
+56.6416
+],
+"same_values": true
+},
+{
 "case": "one current sensor stuck near its end",
 "machine": 0,
 "phase": "still",
@@ -183,6 +223,26 @@
 0.2034,
 6.5037,
 0.0
+],
+"same_values": true
+},
+{
+"case": "one current sensor stuck near its end",
+"machine": 3,
+"phase": "fast",
+"level0": [
+"stopped",
+"drive error check",
+0.25,
+144.7141,
+47.3491
+],
+"level1": [
+"stopped",
+"drive error check",
+0.45,
+146.6862,
+57.361
 ],
 "same_values": true
 },
@@ -247,6 +307,26 @@
 "same_values": true
 },
 {
+"case": "weak wrong voltage",
+"machine": 3,
+"phase": "fast",
+"level0": [
+"stopped",
+"drive error check",
+0.25,
+144.1294,
+46.7644
+],
+"level1": [
+"stopped",
+"drive error check",
+0.4,
+144.0827,
+54.7575
+],
+"same_values": true
+},
+{
 "case": "strong wrong voltage",
 "machine": 0,
 "phase": "still",
@@ -303,6 +383,26 @@
 0.2534,
 6.8518,
 0.0
+],
+"same_values": true
+},
+{
+"case": "strong wrong voltage",
+"machine": 3,
+"phase": "fast",
+"level0": [
+"stopped",
+"drive error check",
+0.25,
+145.1463,
+47.7812
+],
+"level1": [
+"stopped",
+"drive error check",
+0.25,
+146.0007,
+56.6755
 ],
 "same_values": true
 },
@@ -367,6 +467,26 @@
 "same_values": true
 },
 {
+"case": "drive program frozen",
+"machine": 3,
+"phase": "fast",
+"level0": [
+"stopped",
+"drive watchdog",
+0.25,
+144.7834,
+47.4184
+],
+"level1": [
+"stopped",
+"health timer",
+0.2,
+145.1044,
+55.7792
+],
+"same_values": true
+},
+{
 "case": "drive main loop stuck",
 "machine": 0,
 "phase": "still",
@@ -427,15 +547,35 @@
 "same_values": true
 },
 {
+"case": "drive main loop stuck",
+"machine": 3,
+"phase": "fast",
+"level0": [
+"stopped",
+"watcher",
+9.0,
+152.0323,
+36.7297
+],
+"level1": [
+"stopped",
+"watcher",
+9.0,
+152.1651,
+40.7328
+],
+"same_values": true
+},
+{
 "case": "current limit lost and wild orders",
 "machine": 0,
 "phase": "still",
 "level0": [
 "stopped",
 "watcher",
-4.402,
-53.5497,
-53.4399
+21.402,
+53.146,
+53.0362
 ],
 "level1": [
 "stopped",
@@ -452,10 +592,10 @@
 "phase": "fast",
 "level0": [
 "stopped",
-"watcher",
-13.5166,
-31.9917,
-18.3561
+"drive error check",
+16.5166,
+33.4969,
+0.0
 ],
 "level1": [
 "stopped",
@@ -473,9 +613,9 @@
 "level0": [
 "stopped",
 "watcher",
-3.0034,
-75.7851,
-66.9265
+23.0034,
+91.0517,
+82.1931
 ],
 "level1": [
 "stopped",
@@ -483,6 +623,26 @@
 22.9534,
 96.466,
 87.6529
+],
+"same_values": true
+},
+{
+"case": "current limit lost and wild orders",
+"machine": 3,
+"phase": "fast",
+"level0": [
+"stopped",
+"drive error check",
+15.75,
+285.79,
+188.4249
+],
+"level1": [
+"stopped",
+"drive error check",
+16.7,
+295.694,
+206.3688
 ],
 "same_values": true
 },
@@ -499,7 +659,7 @@
 ],
 "level1": [
 "stopped",
-"drive error check",
+"permission",
 19.852,
 14.6832,
 13.4955
@@ -519,7 +679,7 @@
 ],
 "level1": [
 "stopped",
-"drive error check",
+"permission",
 18.9166,
 81.5958,
 0.0
@@ -539,10 +699,30 @@
 ],
 "level1": [
 "stopped",
-"drive error check",
+"permission",
 18.4534,
 9.4583,
 2.7832
+],
+"same_values": true
+},
+{
+"case": "robot computer silent",
+"machine": 3,
+"phase": "fast",
+"level0": [
+"stopped",
+"drive watchdog",
+18.5,
+188.3583,
+52.6425
+],
+"level1": [
+"stopped",
+"permission",
+18.4,
+188.1015,
+56.3597
 ],
 "same_values": true
 },
@@ -602,6 +782,26 @@ null
 null,
 null,
 7.472,
+null
+],
+"same_values": true
+},
+{
+"case": "battery refuses while neighbours brake",
+"machine": 3,
+"phase": "fast",
+"level0": [
+"no effect",
+null,
+null,
+201.6154,
+null
+],
+"level1": [
+"no effect",
+null,
+null,
+199.9529,
 null
 ],
 "same_values": true
@@ -667,6 +867,26 @@ null,
 "same_values": true
 },
 {
+"case": "brake weak",
+"machine": 3,
+"phase": "fast",
+"level0": [
+"stopped",
+"watcher",
+141.0,
+260.2604,
+76.6757
+],
+"level1": [
+"stopped",
+"watcher",
+154.0,
+243.3801,
+64.0364
+],
+"same_values": true
+},
+{
 "case": "health wire stuck healthy",
 "machine": 0,
 "phase": "still",
@@ -722,6 +942,26 @@ null,
 "watcher",
 96.0034,
 7.4403,
+0.0
+],
+"same_values": true
+},
+{
+"case": "health wire stuck healthy",
+"machine": 3,
+"phase": "fast",
+"level0": [
+"stopped",
+"watcher",
+96.0,
+183.5847,
+0.0
+],
+"level1": [
+"stopped",
+"watcher",
+96.0,
+179.3438,
 0.0
 ],
 "same_values": true
@@ -783,6 +1023,26 @@ null,
 3.5034,
 6.7264,
 0.1562
+],
+"same_values": true
+},
+{
+"case": "drive program frozen, during a planned stop",
+"machine": 3,
+"phase": "fast",
+"level0": [
+"stopped",
+"watcher",
+3.5,
+82.053,
+22.6257
+],
+"level1": [
+"stopped",
+"watcher",
+3.5,
+78.4048,
+26.0891
 ],
 "same_values": true
 }

@@ -38,7 +38,7 @@ def score(r, healthy=None, joint=0, t0=None):
     return z
 
 
-LAYERS = (('drive error check', "the drive's own error checks, its current check among them"), ('drive watchdog', "the drive's own watchdog"), ('health timer', 'timer chip on the health wire'), ('watcher', 'program of the stop board'), ('stop wire', 'the drive let go because its stop wire opened'), ('alive timer', 'timer chip that watches the board\'s own program'), ('branch board', 'supply switch'), ('fault itself', 'the fault took the power or the program away'))
+LAYERS = (('drive error check', "the drive's own error checks, its current check among them"), ('drive watchdog', "the drive's own watchdog, or a switch-off whose error code nobody read any more"), ('permission', 'the permission to move ran out inside the drive'), ('health timer', 'timer chip on the health wire'), ('watcher', 'program of the stop board'), ('stop wire', 'the drive let go because its stop wire opened'), ('alive timer', 'timer chip that watches the board\'s own program'), ('branch board', 'supply switch'), ('fault itself', 'the fault took the power or the program away'))
 
 
 def layer(text):
@@ -48,15 +48,16 @@ def layer(text):
 
 def acts(r, t0, takes_away=False, joint=0):
     """Everything that acted from t0 on: [(ms, layer, text)], in order. Read from the transistors, the drive's error code and the board's log, never from the fault. takes_away: the fault itself ends the drive's output (told by the scorer)."""
-    T, p = r.trace, f'j{joint}.'; t = T['t']; out = [(1e3 * (a - t0), layer(w), w) for a, _, w in r.log if a >= t0 - 1e-9 and w != 'started' and 'planned stop' not in w]; off = np.nonzero((t >= t0 - 1e-9) & (T[p + 'gates'] < .5))[0]
+    codes = getattr(r, 'codes', None) or {}; T, p = r.trace, f'j{joint}.'; t = T['t']; out = [(1e3 * (a - t0), layer(w), w) for a, _, w in r.log if a >= t0 - 1e-9 and w != 'started' and 'planned stop' not in w]; on = T[p + 'gates'] >= .5; now = t >= t0 - 1e-9; first = np.nonzero(now & on)[0]; off = np.nonzero(now & ~on)[0]
+    if len(off) and len(first) and off[0] < first[0] and off[0] == np.nonzero(now)[0][0]: off = off[off > first[0]]      # a fault from the very start: a drive that has not begun yet did not switch itself off
+    def soonest(a): quiet = [x[0] for x in out if x[1] == 'health timer']; ms = 1e3 * (a - t0); return quiet[0] - 1e-6 if quiet and ms - 1. < quiet[0] < ms else ms      # the wire goes quiet BECAUSE the drive stopped itself; the trace, one row in 0.25 ms, shows it a little late
     if len(off):
         a = t[off[0]]; ordered = [x for x, _, w in r.log if w != 'started' and x <= a + 1e-9 and ('reset' in w or 'planned stop' in w or 'cut' in w)]; soon = T[p + 'fault'][off[0]:off[0] + 1 + int(np.searchsorted(t[off[0]:], a + .006))]; soon = soon[np.isfinite(soon) & (soon != 0)]; code = soon[0] if len(soon) else 0.      # level 0 tells its error only in its next answer, up to 2 ms later
         if takes_away: out.append((1e3 * (a - t0), 'fault itself', 'outputs off'))
-        elif code == 66:                                           # the maker's program with our patch reads the stop wire
-            if not ordered: out.append((1e3 * (a - t0), 'stop wire', 'error 66'))
-        elif code in (63, 64, 65): out.append((1e3 * (a - t0), 'drive watchdog', f'error {int(code)}'))
-        elif code == code and code != 0:
-            quiet = [x[0] for x in out if x[1] == 'health timer']; ms = 1e3 * (a - t0); ms = quiet[0] - 1e-6 if quiet and ms - 1. < quiet[0] < ms else ms; out.append((ms, 'drive error check', f'error {int(code)}'))      # the wire goes quiet BECAUSE the drive stopped itself; the trace, one row in 0.25 ms, shows it a little late
+        elif code in codes:                                        # the drive's class says which of its codes mean something else than an error check
+            if codes[code] != 'stop wire': out.append((soonest(a), codes[code], f'error {int(code)}'))
+            elif not ordered: out.append((1e3 * (a - t0), 'stop wire', f'error {int(code)}'))
+        elif code == code and code != 0: out.append((soonest(a), 'drive error check', f'error {int(code)}'))
         elif not ordered: out.append((1e3 * (a - t0), 'drive watchdog', 'outputs off'))
     if 'tripped' in T and T['tripped'].max() > 0: out.append((1e3 * (t[np.argmax(T['tripped'] > 0)] - t0), 'branch board', 'short circuit trip'))
     return sorted(out)

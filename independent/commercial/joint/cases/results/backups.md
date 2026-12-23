@@ -2,7 +2,7 @@
 
 One nominal machine, lowering at top speed, no statistic: it shows what a layer is FOR, not how often it is needed. Level 1, the maker's control source with our additions, EXECUTED. Everything around it is OUR SIMULATION.
 
-Made 2026-12-23 18:53 with joint/ files `0c5d0fc3bc20`.
+Made 2026-12-23 20:41 with joint/ files `eac6b63c191c`.
 
 | Layer | Already broken | With it: motor lets go after, ms | Without it | With it: current 0.2 to 0.4 s later, A | Without it | Hand moved with / without, mm |
 |---|---|---:|---:|---:|---:|---:|

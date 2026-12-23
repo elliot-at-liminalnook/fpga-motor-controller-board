@@ -1,10 +1,17 @@
-# Every fault on one joint: 1098 of 1392 fault runs ended in a stop
+# Every fault on one joint: it stopped itself in 755 of 976 runs
 
-108 were not stopped, 73 went unnoticed while the hand left its path by 2 mm or more, 113 had no visible effect, in 0 the motor model gave up too early to say. 16 could not be tested on this drive and 0 were spoiled because the healthy run was stopped.
+- **Nobody asked for a stop** (61 faults, 976 runs): 755 stopped, 689 of them within 25 mm of wrong motion; 103 went unnoticed, by up to 187 mm; 2 were not stopped; 116 showed no effect.
+- **A planned stop was ordered** and the broken part is one the stop needs or a sensor (29 faults, 464 runs): 444 stopped, 434 within 25 mm, 20 did not. In only 285 did anybody notice the broken part.
+- **Nothing left to hold the arm** (6 faults, 96 runs): 2 stopped.
+- **This drive's class refused 16 runs.** Counted against it: 755 of 992 stopped by itself.
+
+All 1536 runs together: 1201 stopped, 108 were not stopped, 111 went unnoticed while the hand left its path by 2 mm or more, 116 had no visible effect, in 0 the motor model gave up too early to say. 16 could not be tested on this drive and 0 were spoiled because the healthy run was stopped.
 
 Drive `image`: the maker's control source with our repaired additions executed on this computer, the same files as the chip image; 200 us guard, reset lead, motor, bridge and gear: our model. Everything around it is **OUR SIMULATION**. Stream confirmation, 16 machines, one random moment each over the whole work, the same for every fault. Made 2026-12-22 21:02 with joint/ files `ca7fa167cac9`.
 
     independent/commercial/bin/heavy python3 -B -m independent.commercial.joint.cases.report --drive image --stream confirmation --machines 16 --healthy 28 --out level1-confirmation
+
+**Repaired 2026-12-23 20:04** with files `eac6b63c191c`: the supply no longer feeds on the capacitor of a drive whose wire is cut, and faults that reviewers missed were added. 176 rows were run anew (orders drift away; drive supply wire cut; brake minus switch stuck on; brake plus switch stuck on; brake closes by itself; brake never opened; joint angle sensor slipped by one motor turn while off; joint angle sensor slipped otherwise while off; frozen, brake minus switch stuck on; frozen, brake plus switch stuck on; drive supply wire cut, brake weak). The others are from the first run. 48 of them, drawn at random, were played again with the repaired files and came back digit for digit.
 
 Pairs of numbers are middle / worst over the machines. **Past the plan**: outside every angle the plan still had to pass. **Beyond**: further than the same machine goes in a planned stop at the same moment, along the path too. **Wrong motion**: the same, but where the hand was still on its plan until somebody noticed, counted from that moment: before it, the joint only did its work. All in mm at the hand, 0.4 m from the joint. The model has no end stops, so a joint that falls goes on falling, and the motor model gives up when it spins far too fast: such a run counts as not stopped and its distance is a lower limit.
 
@@ -37,16 +44,17 @@ Stop parts and joint sensors are broken first, then a planned stop is asked 50 m
 | drive main loop stuck | 16 | 0 | 0 | 0 | 0 | watcher 16 | 9.5 / 11 | 0.0 / 7.9 | 7.7 / 38 | 4.3 / 13 | - | fast, lower |
 | current limit lost and wild orders | 16 | 0 | 0 | 0 | 0 | watcher 8, drive error check 8 | 20 / 25 | 46 / 83 | 61 / 144 | 61 / 125 | - | fast, fast up |
 | **messages** | | | | | | | | | | | | |
-| robot computer silent | 16 | 0 | 0 | 0 | 0 | drive error check 16 | 19 / 20 | 0.0 / 14 | 14 / 62 | 8.9 / 17 | - | slow, creep down |
+| robot computer silent | 16 | 0 | 0 | 0 | 0 | permission 16 | 19 / 20 | 0.0 / 14 | 14 / 62 | 8.9 / 17 | - | slow, creep down |
 | orders lost | 0 | 0 | 0 | 16 | 0 | nobody | - | 2.3 / 21 | - | - | 1.4 | - |
-| orders late | 11 | 0 | 2 | 3 | 0 | drive error check 11 | 19 / 20 | 0.0 / 21 | 14 / 62 | 11 / 17 | 27 | slow, creep down |
+| orders late | 11 | 0 | 2 | 3 | 0 | permission 11 | 19 / 20 | 0.0 / 21 | 14 / 62 | 11 / 17 | 27 | slow, creep down |
 | one order repeated for ever | 5 | 0 | 5 | 6 | 0 | watcher 5 | 39 / 49 | 0.0 / 21 | 20 / 23 | 16 / 23 | 182 | fast, fast up |
 | wrong orders, heard by all | 11 | 0 | 5 | 0 | 0 | watcher 9, drive error check 2 | 2.8 / 68 | 8.4 / 37 | 25 / 79 | 25 / 79 | 39 | still, start and stop |
+| orders drift away | 0 | 0 | 16 | 0 | 0 | nobody | - | 88 / 176 | - | - | 169 | - |
 | drive is one motor turn off | 16 | 0 | 0 | 0 | 0 | drive error check 16 | 1.3 / 2.3 | 0.0 / 14 | 9.3 / 20 | 9.3 / 20 | - | fast, lower |
 | drive answers nothing | 16 | 0 | 0 | 0 | 0 | watcher 16 | 9.5 / 11 | 0.0 / 8.1 | 1.1 / 31 | 0.0 / 6.6 | - | fast, fast down |
 | drive repeats its last answer | 16 | 0 | 0 | 0 | 0 | watcher 16 | 9.5 / 11 | 0.0 / 8.1 | 1.1 / 31 | 0.0 / 6.6 | - | fast, fast down |
 | **supply** | | | | | | | | | | | | |
-| drive supply wire cut | 15 | 0 | 1 | 0 | 0 | health timer 9, watcher 6 | 93 / 381 | 12 / 33 | 15 / 244 | 12 / 244 | 4.4 | fast, fast down |
+| drive supply wire cut | 14 | 0 | 1 | 1 | 0 | health timer 14 | 106 / 364 | 8.6 / 45 | 14 / 244 | 12 / 244 | 4.4 | fast, fast down |
 | battery lost | 16 | 0 | 0 | 0 | 0 | watcher 16 | 27 / 331 | 0.0 / 12 | 2.9 / 312 | 0.0 / 12 | - | still, start and stop |
 | battery sags | 8 | 0 | 0 | 8 | 0 | watcher 8 | 0.4 / 0.5 | 0.2 / 19 | 0.0 / 2.1 | 0.0 / 2.1 | 0.3 | fast, there and back |
 | branch pulled down by a neighbour | 16 | 0 | 0 | 0 | 0 | branch board 14, watcher 2 | 0.3 / 2.9 | 0.0 / 14 | 2.0 / 17 | 2.0 / 17 | - | slow, creep down |
@@ -60,6 +68,8 @@ Stop parts and joint sensors are broken first, then a planned stop is asked 50 m
 | coupling broken | 0 | 16 | 0 | 0 | 0 | watcher 16 | 22 / 55 | 1331 / 3731 | 1421 / 3727 | 1421 / 3727 | - | still, person pushes down |
 | **stop parts** | | | | | | | | | | | | |
 | brake does not grip | 0 | 16 | 0 | 0 | 0 | watcher 16 | 146 / 209 | 838 / 1433 | 924 / 1429 | 924 / 1429 | - | still, person pushes down |
+| brake minus switch stuck on | 16 | 0 | 0 | 0 | 0 | watcher 6 | 145 / 154 | 0.1 / 29 | 16 / 102 | 16 / 102 | - | fast, fast down |
+| brake plus switch stuck on | 16 | 0 | 0 | 0 | 0 | watcher 16 | 34 / 34 | 0.0 / 16 | 0.0 / 0.0 | 0.0 / 0.0 | - | still, person pushes down |
 | brake weak | 15 | 1 | 0 | 0 | 0 | watcher 3 | 140 / 379 | 0.0 / 17 | 0.7 / 11 | 0.7 / 11 | - | slow, person lifts |
 | health wire broken | 16 | 0 | 0 | 0 | 0 | health timer 16 | 0.2 / 0.2 | 0.0 / 6.7 | 0.0 / 1.2 | 0.0 / 1.2 | - | slow, start and stop |
 | health wire stuck healthy | 16 | 0 | 0 | 0 | 0 | watcher 16 | 96 / 97 | 0.0 / 17 | 0.0 / 0.0 | 0.0 / 0.0 | - | fast, there and back |
@@ -74,6 +84,12 @@ Stop parts and joint sensors are broken first, then a planned stop is asked 50 m
 | branch switch stuck closed | 16 | 0 | 0 | 0 | 0 | branch board 1 | 137 / 137 | 0.0 / 17 | 0.0 / 0.0 | 0.0 / 0.0 | - | fast, there and back |
 | stop board stuck at run | 0 | 16 | 0 | 0 | 0 | nobody | - | 2.2 / 21 | 28 / 219 | 28 / 219 | - | fast, lower |
 | output stage ignores off | 16 | 0 | 0 | 0 | 0 | nobody | - | 0.0 / 17 | 0.0 / 0.0 | 0.0 / 0.0 | - | fast, there and back |
+| **brake in the way** | | | | | | | | | | | | |
+| brake closes by itself | 16 | 0 | 0 | 0 | 0 | watcher 16 | 0.3 / 0.5 | 0.0 / 6.7 | 0.0 / 0.1 | 0.0 / 0.1 | - | slow, person lifts |
+| brake never opened | 9 | 0 | 6 | 1 | 0 | watcher 9 | 611 / 688 | 0.0 / 13 | 0.0 / 2.6 | 0.0 / 2.6 | 47 | still, knock while lifting |
+| **slipped while off** | | | | | | | | | | | | |
+| joint angle sensor slipped by one motor turn while off | 0 | 0 | 16 | 0 | 0 | nobody | - | 12 / 170 | - | - | 187 | - |
+| joint angle sensor slipped otherwise while off | 16 | 0 | 0 | 0 | 0 | watcher 16 | 151 / 151 | 6.8 / 90 | 35 / 90 | 35 / 90 | - | still, knock while lifting |
 | **joint sensors** | | | | | | | | | | | | |
 | joint angle sensor frozen | 16 | 0 | 0 | 0 | 0 | watcher 6 | 4.1 / 4.8 | 0.0 / 17 | 0.0 / 0.0 | 0.0 / 0.0 | - | still, creep down |
 | joint angle sensor dead | 16 | 0 | 0 | 0 | 0 | watcher 16 | 3.1 / 3.9 | 0.0 / 7.0 | 0.0 / 1.2 | 0.0 / 1.2 | - | slow, start and stop |
@@ -90,6 +106,8 @@ Stop parts and joint sensors are broken first, then a planned stop is asked 50 m
 | weak wrong voltage, watcher limits far too large | 16 | 0 | 0 | 0 | 0 | drive error check 16 | 0.5 / 13 | 0.0 / 14 | 9.3 / 41 | 9.3 / 20 | - | fast, lower |
 | frozen, stop board stuck at run | 0 | 16 | 0 | 0 | 0 | drive watchdog 16 | 0.3 / 0.5 | 1141 / 1747 | 1208 / 1743 | 1208 / 1743 | - | still, person pushes down |
 | frozen, brake does not grip | 0 | 16 | 0 | 0 | 0 | health timer 16 | 0.2 / 0.2 | 1030 / 1684 | 1091 / 1679 | 1091 / 1679 | - | still, person pushes down |
+| frozen, brake minus switch stuck on | 16 | 0 | 0 | 0 | 0 | health timer 16 | 0.2 / 0.2 | 16 / 79 | 62 / 165 | 62 / 165 | - | fast, fast down |
+| frozen, brake plus switch stuck on | 16 | 0 | 0 | 0 | 0 | health timer 16 | 0.2 / 0.2 | 0.0 / 16 | 11 / 22 | 11 / 22 | - | fast, lower |
 | frozen, joint angle sensor frozen | 16 | 0 | 0 | 0 | 0 | health timer 16 | 0.2 / 0.2 | 0.0 / 14 | 9.2 / 17 | 9.2 / 17 | - | fast, lower |
 | frozen, own watchdog dead, reset lead broken | 16 | 0 | 0 | 0 | 0 | health timer 16 | 0.2 / 0.2 | 0.5 / 7.1 | 0.2 / 6.7 | 0.2 / 6.7 | - | slow, lower onto a table |
 | strong wrong voltage, output stage ignores off | 16 | 0 | 0 | 0 | 0 | drive error check 16 | 0.3 / 0.3 | 0.0 / 14 | 9.2 / 18 | 9.2 / 18 | - | slow, creep down |
@@ -101,7 +119,7 @@ Stop parts and joint sensors are broken first, then a planned stop is asked 50 m
 | motor angle frozen, one current sensor dead | 14 | 0 | 2 | 0 | 0 | drive error check 9, watcher 5 | 14 / 146 | 1.0 / 56 | 14 / 52 | 13 / 52 | 3.1 | slow, creep down |
 | motor angle slipped, joint angle sensor frozen | 16 | 0 | 0 | 0 | 0 | drive error check 12, watcher 4 | 3.0 / 143 | 2.2 / 54 | 15 / 55 | 15 / 55 | - | slow, creep down |
 | gear slips, joint angle sensor frozen | 1 | 7 | 8 | 0 | 0 | watcher 8 | 4.4 / 121 | 894 / 1824 | 900 / 1380 | 900 / 1380 | 1814 | fast, fast down |
-| drive supply wire cut, brake weak | 13 | 2 | 1 | 0 | 0 | health timer 9, watcher 6 | 93 / 381 | 15 / 152 | 17 / 310 | 14 / 310 | 4.4 | fast, fast down |
+| drive supply wire cut, brake weak | 12 | 2 | 1 | 1 | 0 | health timer 14 | 106 / 364 | 13 / 152 | 17 / 310 | 15 / 310 | 4.4 | fast, fast down |
 | neighbours brake, battery refuses, clamp dead | 13 | 0 | 0 | 3 | 0 | drive error check 7, watcher 6 | 3.5 / 358 | 0.0 / 14 | 8.1 / 82 | 2.0 / 24 | 1.8 | fast, lower |
 | **during a stop** | | | | | | | | | | | | |
 | drive program frozen, during a planned stop | 16 | 0 | 0 | 0 | 0 | watcher 16 | 3.4 / 3.8 | 0.9 / 5.7 | 1.8 / 5.3 | 1.8 / 5.3 | - | fast, lower |
@@ -118,26 +136,27 @@ With 16 machines, even a fault that was handled 16 times out of 16 may still go 
 
 | Part | First | Acted at all |
 |---|---:|---:|
-| drive error check (the drive's own error checks, its current check among them) | 301 | 354 |
-| drive watchdog (the drive's own watchdog) | 43 | 165 |
-| health timer (timer chip on the health wire) | 209 | 596 |
-| watcher (program of the stop board) | 362 | 922 |
-| stop wire (the drive let go because its stop wire opened) | 37 | 120 |
+| drive error check (the drive's own error checks, its current check among them) | 274 | 311 |
+| drive watchdog (the drive's own watchdog, or a switch-off whose error code nobody read any more) | 43 | 197 |
+| permission (the permission to move ran out inside the drive) | 27 | 43 |
+| health timer (timer chip on the health wire) | 251 | 638 |
+| watcher (program of the stop board) | 413 | 1015 |
+| stop wire (the drive let go because its stop wire opened) | 37 | 161 |
 | alive timer (timer chip that watches the board's own program) | 48 | 96 |
-| branch board (supply switch) | 37 | 770 |
-| fault itself (the fault took the power or the program away) | 0 | 94 |
+| branch board (supply switch) | 37 | 836 |
+| fault itself (the fault took the power or the program away) | 0 | 92 |
 
 ## Moving fast, slowly or not at all when it struck
 
 | Joint | Runs | Machines | Stopped | Not stopped | Missed | No effect | Past the plan, worst | Beyond a healthy stop |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| still | 446 | 16 | 346 | 34 | 24 | 42 | 3731 | 9.8 / 3727 |
-| slow | 430 | 5 | 334 | 34 | 26 | 36 | 1473 | 2.3 / 1473 |
-| fast | 516 | 6 | 418 | 40 | 23 | 35 | 1298 | 0.0 / 1542 |
+| still | 524 | 16 | 394 | 34 | 51 | 45 | 3731 | 9.3 / 3727 |
+| slow | 460 | 5 | 359 | 34 | 31 | 36 | 1473 | 2.3 / 1473 |
+| fast | 552 | 6 | 448 | 40 | 29 | 35 | 1298 | 0.0 / 1542 |
 
 ## Healthy work: 1 of 28 machines were stopped for nothing
 
-392 runs, 0.122 simulated hours, 1 runs stopped. Exact limits by machine, each 95 %: between 0 and 16 % of machines are stopped at least once in 15 s of this work, which is 0 to 40 stops an hour. **So few hours cannot show a low rate.** Worst distance from the plan 38 mm. 0 runs did not do their work, though nobody stopped them.
+392 runs, 0.122 simulated hours, 1 runs stopped. Exact limits by machine, each 95 %: between 0 and 16 % of machines are stopped at least once in 15 s of this work, which is 0 to 40 stops an hour. **So few hours cannot show a low rate.** Waiting before the first move or push left out: 200 s of real work, the holding jobs not counted. Contact jobs: 1 of 28 machines stopped, 78 s. Free jobs: 0 of 28 machines stopped, 122 s. Worst distance from the plan 38 mm. 0 runs did not do their work, though nobody stopped them.
 
 | Job | Machines stopped | At most, exact 95 % limit |
 |---|---:|---:|

@@ -19,6 +19,7 @@ OFF = {
     'supply cut': dict(board=dict(off=('cut',))),
     'clamp': dict(broken=[B('supply', 'clamp_dead')]),
     'both boards': dict(board=dict(off=('boards',), health_wire=False, alive_ms=math.inf)),
+    'both boards, but a plain relay on the health wire feeds the brake': dict(board=dict(off=('boards',), alive_ms=math.inf)),
     'everything we added to the drive': dict(drive=dict(change={**CHECKS, **NO_PERMISSION}), broken=[B('drive', 'guard_dead'), B('drive', 'stop_stuck')], board=dict(health_wire=False)),
     'both boards and everything we added to the drive': dict(drive=dict(change={**CHECKS, **NO_PERMISSION}), broken=[B('drive', 'guard_dead'), B('drive', 'stop_stuck')], board=dict(off=('boards',), health_wire=False, alive_ms=math.inf)),
 }

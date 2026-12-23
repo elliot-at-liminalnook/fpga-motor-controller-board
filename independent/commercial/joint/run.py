@@ -1,7 +1,7 @@
 """The virtual joint from the command line, from the repository root:
 
     independent/commercial/bin/light python3 -B -m independent.commercial.joint.run smoke        under 60 s: one fault, one healthy stop, healthy work, energy, recording, and the prediction's checksum
-    python3 -B -m independent.commercial.joint.run all [--stream confirmation]                   everything: builds what is missing, all faults and healthy work at level 1, the level 0 subset, their comparison, layers taken away, three joints on one branch, prediction. Queues itself, about an hour
+    python3 -B -m independent.commercial.joint.run all [--stream confirmation]                   everything: builds what is missing, all faults and healthy work at level 1, the level 0 subset, their comparison, layers taken away, three joints on one branch, prediction. Queues itself, two hours or more
     ... run one FAULT [JOB [SECONDS]]     ... run steps (does half the step change the answer?)     ... run chip (short motion, maker's compiled firmware)
 SPDX-License-Identifier: MIT"""
 import json, os, subprocess as sp, sys, time
@@ -32,7 +32,7 @@ ME = 'independent.commercial.joint'
 
 def go(module, *a, heavy=True, minutes=50):
     """One part of `all`, behind the workstation's queue."""
-    c = [str(native.TOP / 'bin' / ('heavy' if heavy else 'light')), sys.executable, '-B', '-m', f'{ME}.{module}', *map(str, a)]; t = time.time(); print('...', module, *a, flush=True); r = sp.run(c, cwd=native.TOP.parents[1], env={**os.environ, 'QTIMEOUT': str(60 * minutes), 'RTIMEOUT': '300'}); print(f'    {time.time() - t:.0f} s, ' + ('done' if r.returncode == 0 else f'FAILED with {r.returncode}'), flush=True); return r.returncode
+    c = [str(native.TOP / 'bin' / ('heavy' if heavy else 'light')), sys.executable, '-B', '-m', f'{ME}.{module}', *map(str, a)]; t = time.time(); print('...', module, *a, flush=True); r = sp.run(c, cwd=native.TOP.parents[1], env={**os.environ, 'QTIMEOUT': str(60 * minutes), 'RTIMEOUT': '900'}); print(f'    {time.time() - t:.0f} s, ' + ('done' if r.returncode == 0 else f'FAILED with {r.returncode}'), flush=True); return r.returncode
 
 
 def everything(stream='confirmation'):
@@ -41,8 +41,8 @@ def everything(stream='confirmation'):
     bad = 0; R = native.HERE / 'cases/results'
     if not (level1.library('x1').exists() and (level1.WORK / 'joint.elf').exists()): bad += go('image.build') != 0
     if not prepare.EXE.exists(): bad += go('image.prepare') != 0
-    for a in (('cases.report', '--drive', 'image', '--stream', stream, '--machines', 16, '--healthy', 28, '--out', f'level1-{stream}'), ('cases.report', '--drive', 'host', '--stream', stream, '--machines', 16, '--healthy', 0, '--only', 'believes', '--out', f'believed-{stream}'), ('cases.report', '--drive', 'chip', '--stream', stream, '--machines', 3, '--healthy', 3, '--out', f'level0-{stream}'), ('cases.report', 'twin', stream), ('cases.report', 'layers', '--stream', 'selection', '--machines', 3, '--healthy', 1), ('leg',), ('image.levels',)): bad += go(*a) != 0
-    bad += go('cases.backups', heavy=False) != 0
+    for a in (('cases.report', '--drive', 'image', '--stream', stream, '--machines', 16, '--healthy', 28, '--out', f'level1-{stream}'), ('cases.report', '--drive', 'host', '--stream', stream, '--machines', 16, '--healthy', 0, '--only', 'believes', '--out', f'believed-{stream}'), ('cases.report', '--drive', 'image', '--stream', stream, '--machines', 16, '--healthy', 0, '--when', 'fastest', '--only', 'main', '--out', f'fastest-{stream}'), ('cases.report', '--drive', 'chip', '--stream', stream, '--machines', 3, '--healthy', 3, '--out', f'level0-{stream}'), ('cases.report', 'twin', stream), ('cases.report', 'layers', '--stream', 'selection', '--machines', 8, '--healthy', 0, '--out', 'layers-moving-selection'), ('leg',), ('image.levels',)): bad += go(*a) != 0
+    bad += go('cases.backups', heavy=False) != 0; bad += go('image.limit', heavy=False) != 0
     bad += go('predict', 'check', heavy=False) != 0; print('all parts ran' if not bad else f'{bad} parts FAILED'); print('Tables:', *sorted(str(p.relative_to(native.TOP.parents[1])) for p in R.glob('*.md')), sep='\n  '); sys.exit(1 if bad else 0)
 
 

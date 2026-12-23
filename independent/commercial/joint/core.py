@@ -28,16 +28,16 @@ def felt(d, h): return h / (d.cap_f * -math.expm1(-h / (d.lead_ohm * d.cap_f))) 
 
 @dataclass
 class Result:
-    job: object; trace: dict; recorder: object; log: list; audit: dict; t_fault: float; board: object; stopped_t: float; label: str; steps: int; machines: list; peak_v: float; faults: list
+    job: object; trace: dict; recorder: object; log: list; audit: dict; t_fault: float; board: object; stopped_t: float; label: str; steps: int; machines: list; peak_v: float; faults: list; codes: dict = None
 
 
 class Rig:
-    def __init__(self, job, machines=None, drive=joint_drive, faults=(), h=H, stop_at=None, nominal=None, neighbour_w=None, parts=None):
-        """machines: one dict a joint, as outside.data.heavy(). drive: machine -> parts.Drive. stop_at: a planned stop ordered from outside, the healthy stop that faults are compared with."""
+    def __init__(self, job, machines=None, drive=joint_drive, faults=(), h=H, stop_at=None, nominal=None, neighbour_w=None, parts=None, stand=None):
+        """machines: one dict a joint, as outside.data.heavy(). drive: machine -> parts.Drive. stop_at: a planned stop ordered from outside, the healthy stop that faults are compared with. stand: where the joints really are at the start, rad, when that is not where the job begins (a joint sensor that slipped while the power was off)."""
         self.job, self.h = job, h; self.m = machines or [data.heavy() for _ in job.q0]; self.n = n = len(self.m); o = {**outside.build(self.m, neighbour_w), **(parts or {})}; self.supply, self.board, self.brakes, self.angles, self.forces = (o[k] for k in ('supply', 'board', 'brakes', 'angles', 'forces'))
-        self.host = Host(job, self.m, nominal or [data.heavy() for _ in self.m]); self.link = Link([x['load'] for x in self.m], job.q0); self.drives = []
+        self.host = Host(job, self.m, nominal or [data.heavy() for _ in self.m]); at = stand or job.q0; self.link = Link([x['load'] for x in self.m], at); self.drives = []
         try:
-            for i, x in enumerate(self.m): d = drive(x); self.drives.append(d); d.place(job.q0[i], -self.link.gravity(i))
+            for i, x in enumerate(self.m): d = drive(x); self.drives.append(d); d.place(at[i], -self.link.gravity(i))
         except BaseException: self.close(); raise
         self.out = [DriveOut(cap_v=self.supply.v) for _ in range(n)]; self.t = 0.; self.k = 0; self.faults = list(faults); self.stop_at = stop_at; self.rec, self.trace = Recorder(), Trace(); self.wire = []; self.lines, self.branch = None, BranchLines(); self.start = self.stored(); self.steps = 0; self.ask = set(); self.said = [None] * n
         ev = [(0., 0, lambda: [self.board.start(i) for i in range(n)]), (ASK_AT, 0, lambda: self.ask.update(range(n))), (job.release, 1, lambda: [self.board.release(i) for i in range(n)])]
@@ -60,7 +60,7 @@ class Rig:
         for i in range(self.n):                                                                                   # 2 sensors
             s = dict(q=L.q[i], qd=L.qd[i], gear_nm=self.out[i].gear_nm); self.angles[i].sample(t, s); self.forces[i].sample(t, s)
         angles = [a.read(t) for a in self.angles]; due = [w for w in self.wire if w[0] <= t + 1e-12]; self.wire = [w for w in self.wire if w[0] > t + 1e-12]
-        replies = [w[2] for w in due if w[1] == 'reply']; heard = [(w[0], w[2]) for w in due if w[1] == 'order']; self.host.hear(t, self.board.first, replies)              # 3 bus and robot computer
+        replies = [w[2] for w in due if w[1] == 'reply']; heard = [(w[0], w[2]) for w in due if w[1] == 'order']; self.host.hear(t, getattr(self.board, 'message', lambda: self.board.first)(), replies)              # 3 bus and robot computer
         for _, c in heard: self.ask.add(c['joint'])                                                              # a drive answers each order once, when it has one ready
         for i in sorted(self.ask):
             r = self.drives[i].report()
@@ -68,7 +68,7 @@ class Rig:
         for i, at, c in self.host.orders(t, self.said, angles): self.drives[i].command(at, c); self.wire.append((at, 'order', c))
         x = BoardIn(t, [o.edge_t for o in self.out], angles, [f.read(t) for f in self.forces], heard, replies, self.supply.v, getattr(self.supply, 'batt_a', math.nan), self.stop_at is not None and t >= self.stop_at - 1e-12)
         self.lines, self.branch = self.board.step(h, x); self.rec.hear(heard, replies); self.rec.step(x, self.lines, self.branch, self.board.first)                       # 4 boards and recorder
-        v = self.supply.solve(t, h, [(o.cap_v, felt(d, h), True) for o, d in zip(self.out, self.drives)], self.branch)                                                 # 5 branch voltage
+        v = self.supply.solve(t, h, [(o.cap_v, felt(d, h), d.lead_on) for o, d in zip(self.out, self.drives)], self.branch)                                                 # 5 branch voltage
         for i, (d, l) in enumerate(zip(self.drives, self.lines)):                                                 # 6 brake, 7 drive, motor and gear
             self.out[i] = d.advance(tn, DriveIn(L.q[i], L.qd[i] + .5 * h * L.qdd[i], v, self.brakes[i].torque(t, h, l.coil), l.reset, l.stop_open))
         self.supply.settle(h, [o.branch_a for o in self.out]); L.step(h, [o.gear_nm for o in self.out]); self.t = tn; self.steps += 1                                    # 8 link
@@ -93,7 +93,7 @@ class Rig:
         end = end or self.job.end
         while self.t < end - 1e-12: self.step()
         t0 = min([f.t for f in self.faults] + ([self.stop_at] if self.stop_at is not None else []), default=math.nan)
-        return Result(self.job, self.trace.table(), self.rec, self.board.log, self.audit(), t0, self.board, self.board.first, self.drives[0].label, self.steps, self.m, getattr(self.supply, 'top', math.nan), self.faults)
+        return Result(self.job, self.trace.table(), self.rec, self.board.log, self.audit(), t0, self.board, self.board.first, self.drives[0].label, self.steps, self.m, getattr(self.supply, 'top', math.nan), self.faults, self.drives[0].codes)
 
     def close(self):
         for d in self.drives: d.close()

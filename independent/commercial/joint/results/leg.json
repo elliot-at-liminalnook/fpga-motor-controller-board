@@ -1,8 +1,8 @@
 {
  "what": "Three copies of the joint on one branch and one stop board: does one joint's stop hurt the other two? SPDX-License-Identifier: MIT",
  "label": "level 1: vendor control source executed with our additions; everything else our simulation; nominal machines, no statistic",
- "files": "0c5d0fc3bc20",
- "made_utc": "2026-12-23 18:33",
+ "files": "eac6b63c191c",
+ "made_utc": "2026-12-23 20:41",
  "rows": [
   {
    "board": "first version",

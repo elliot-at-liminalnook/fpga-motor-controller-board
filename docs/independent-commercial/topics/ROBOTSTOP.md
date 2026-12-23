@@ -1,14 +1,14 @@
-# When one joint stops: put the foot down, stand, and do not crouch. Cut only the bad joint's supply
+# When one joint stops: put the foot down and stand. Cut only the bad joint's supply
 
-**With a foot down and the plan stopped, few robots fell.** We stopped one joint at a random moment. With our rule and a cut that takes only the bad joint, 1 of 38 stepping robots fell. With a cut that takes the whole leg, 12 of 38 fell, under the same rule.
+@@HEAD
 
 **So the wiring matters as much as the program.** A supply cut that also takes healthy joints did more harm than the stopped joint itself.
 
-**Braking everything while stepping is wrong:** 25 of 38 fell. Standing on two feet it is fine: 0 of 40.
+**Braking everything while stepping is wrong:** @@BRAKE. This replaces the shared brake wire of [ROBOTPACK](ROBOTPACK.md), [PACKAGE](PACKAGE.md) and [RECOVER](RECOVER.md) **for a robot that steps**. A wire that closes every brake cannot follow the rule below. It was tested there for standing, crouching and lifting, not for stepping.
 
-**Do not sink into a crouch.** It sounds gentle. It felled all 40 standing robots when the leg was cut, and 18 of 40 when only one joint was stopped.
+**Crouching depends on which joint stopped.** With a knee or ankle-pitch joint stopped, or a whole leg cut, a crouch fells the robot. With any other single joint stopped it did not.
 
-Everything here is **our simulation**. Nothing was measured, and no board or motor exists. Written 2026-12-23 19:38 UTC.
+Everything here is **our simulation**. Nothing was measured, and no board or motor exists. First written 2026-12-23 19:38 UTC, corrected after review @@DATE.
 
 ## Terms
 
@@ -22,19 +22,20 @@ Everything here is **our simulation**. Nothing was measured, and no board or mot
 
 A small program can follow this. "Settle" is our name for steps 2 and 3.
 
-1. **Know which joint stopped,** within 2 ms of the board noticing, and keep reading its angle from the stop board, which has its own sensor.
+1. **Know which joint stopped.** News within 100 ms did as well as within 2 ms ([below](#how-soon-must-the-program-know)).
 2. **A foot in the air?** Put it down the shortest way, ahead or back, at the normal pace. **Weight moving over one foot?** Bring it back between the feet.
 3. **Both feet down?** Stop the plan. Keep balancing with the joints that still work. Stop the arms where they are.
-4. **Do not crouch or step again.** Call for a person. Lower the hands only if nothing but the bad joint lost its supply: that added no falls. With a whole limb cut it felled 11 of 40 lifting robots.
-5. **Closing all brakes** is right only when both feet carry the body. Then falls were about as rare as with step 3 (2 of 120 against 1), and the hands stopped sooner. With a person within reach of the arms, prefer it. **Never do it while the robot steps.**
+4. **Do not step again, and call for a person. Do not crouch if a whole leg was cut, or if the stopped joint is a knee or an ankle pitch.** With only a hip, ankle-roll or arm joint stopped, a slow crouch straight down is allowed.
+5. **Lower the hands only if nothing but the bad joint lost its supply.** That added no falls. With a whole limb cut it felled @@LOWER lifting robots.
+6. **Close all brakes only if the plan was not stepping, or after it has stopped and the body is still.** Both feet touching the floor during a walk is not enough: @@BOTHBRAKE of those fell. On a robot that was not stepping, falls were about as rare as with step 3 (@@TWOFEET), and the hands stopped sooner. We suggest it when a person is within reach of the arms. Closed brakes cannot catch a hard push ([below](#after-the-robot-stands)).
 
 We chose steps 2 and 3 on separate robots before scoring. Hurrying the foot 1.5 or 2 times did not help there, and made the hands faster. Always finishing the step fell a little less with only the bad joint cut (1 of 24 against 2) and a little more otherwise (7 against 5, 21 against 19). That is too close to call.
 
-Step 5 is a suggestion from the scored runs themselves, not a rule we tested apart.
+Step 6 is a suggestion from the scored runs themselves, not a rule we tested apart. The split by joint in step 4 was found after scoring, first by our reviewer. We then tested it on 24 fresh robots, see the crouch table.
 
 ## What the healthy joints should do
 
-40 fresh robots per task. Each robot got one leg or arm joint and one moment, drawn by lot, and a frozen program. Every rule met the same robots, joints and moments. In the first four columns the cut takes the whole limb.
+80 fresh robots per task: 40 scored first, and 40 others added after the review with the rules unchanged. Each robot got one leg or arm joint and one moment, drawn by lot, and a frozen program. Every rule met the same robots, joints and moments. In the first four columns the cut takes the whole limb.
 
 <!-- table rules -->
 | What the healthy joints do | Standing | Slow crouch | Lifting | Stepping | Stepping, only the bad joint cut |
@@ -47,11 +48,15 @@ Step 5 is a suggestion from the scored runs themselves, not a rule we tested apa
 | foot down, then lower the hands | 0 of 40 | 1 of 40 | 11 of 40 | 12 of 38 | 1 of 38 |
 <!-- end -->
 
-Two of the 40 stepping robots fell before any joint was stopped, so 38 count. With 1 of 38, the true share could be 0.1 to 14%. With 12 of 38 it is 17 to 49%.
+@@COUNTS
 
 - **Standing still, every rule worked except crouching.** The brakes hold the pose.
-- **Crouching is the trap.** A cut leg has all six joints locked, so it keeps its length. The other leg folds and tips the robot over. With one locked joint, 18 of 40 still fell.
 - **Braking everything while stepping makes a statue on one foot.** See the hand sums below.
+
+<!-- table phases -->
+<!-- end -->
+
+A walking robot has both feet on the floor for much of each step. Its weight is still moving then, and brakes freeze it wherever it is.
 
 <!-- table hands -->
 | What the healthy joints do | Lifting: fastest the hands go down | Lifting: farthest they go down | Stepping: hand speed, 95% of runs below | Stepping: energy healthy joints push in, 95% of runs below |
@@ -65,6 +70,18 @@ Two of the 40 stepping robots fell before any joint was stopped, so 38 count. Wi
 <!-- end -->
 
 A healthy robot lowers its hands at up to 1.1 m/s in this task. So a stopped arm joint did not drop its load under rules 1 to 4. When the robot falls, the load falls with it.
+
+## When a crouch is safe
+
+24 more fresh robots, standing. Every leg joint of one side was stopped in turn. Then the robot sank 0.12 m straight down in 2 s. The last column is from the scored robots above.
+
+<!-- table crouch -->
+<!-- end -->
+
+- **A stopped knee or ankle pitch keeps the leg long.** The other leg folds and tips the robot over. A cut leg has all six joints locked, so it always does this.
+- **The other joints do not set the leg's length,** so the crouch works.
+- In the last column some robots with a stopped knee stood, mostly because they were already low.
+- Only this one crouch was tried, on a flat floor.
 
 ## Which joints should share a branch
 
@@ -106,6 +123,15 @@ One switch per joint need not mean 24 cables. It could be a switch at each drive
 
 Four robots fell before the stop, so 36 count. A planned stop or a false alarm cuts nothing, so both columns are the same runs. With a frozen or limp drive, the whole-leg cut turns 0 or 1 falls into 16 or 18.
 
+## How soon must the program know?
+
+40 more robots, stopped with a foot in the air, rule "foot down, then stand". @@NEWSOUT
+
+<!-- table news -->
+<!-- end -->
+
+**2 ms is what we simulated first, not a limit we found.** Up to 100 ms we saw no difference, and the angle of the stopped joint did not matter. At 300 ms a few more robots fell, which may be chance. So a fast report path is not worth paying for on this evidence. A wrong joint name was not tried.
+
 ## After the robot stands
 
 40 robots standing. Two seconds after the stop somebody bumps the body with 3 N·s, as much as a 3 kg ball at 1 m/s that stops dead.
@@ -118,7 +144,14 @@ Four robots fell before the stop, so 36 count. A planned stop or a false alarm c
 | everything brakes at once | 0 of 40 | 0 of 40 | 0.17 m/s |
 <!-- end -->
 
-No robot fell, and closing the brakes after standing made no difference to that. With 0 of 40, up to 9% could still fall. Closed brakes save the motors' heat. Balancing joints moved the hands a little less. A harder push was not tried.
+No robot fell, and closing the brakes after standing made no difference to that. With 0 of 40, up to 9% could still fall. Closed brakes save the motors' heat. Balancing joints moved the hands a little less.
+
+**Harder bumps.** @@BUMPN fresh robots, each bumped from all four sides. The table counts robots that fell from at least one side.
+
+<!-- table bumps -->
+<!-- end -->
+
+@@BUMPTEXT
 
 ## By hand: how long can it stand?
 
@@ -133,27 +166,34 @@ The robot weighs 45.5 kg with 1 kg in each hand. Its weight centre is 0.71 m up.
 - **On one foot with nothing correcting:** a weight centre 10 mm off the middle of the sole passes its edge after 0.34 s. At 5 mm it takes 0.52 s, at 20 mm 0.15 s.
 - **The lean of a locked robot grows by a factor e every 0.36 s.** The simulation gives 0.33 s.
 - **Two feet need a firm floor.** On rubber four times softer than ours the sum drops to 249 N·m/rad, less than gravity's 317. The simulated robot fell there too.
+- **A bump from the front or back of more than 10.6 N·s** moves the weight centre past the soles, whatever the joints do, unless the robot steps. From the side it takes 14.7.
 - **Before the brake grips** nobody holds the joint for up to 29 ms. Free fall in that time is 4 mm. If the drive went limp unseen it is 44 ms and 10 mm.
 - **A cut leg's healthy drives** live on their capacitors for about 0.2 s, longer than the 45 ms they must hold until their brakes grip.
 
 ## Where nothing works
 
-- **A whole leg cut while the other foot is in the air.** No rule we tried saved most of these robots. Of 39, 23 fell with our best one.
+- **A whole leg cut with a foot in the air: @@AIR.** @@AIRTEXT
 - **Both legs cut while stepping:** 32 of 39 fell.
-- **Getting down.** We found no safe way for a robot with a stopped leg joint to crouch. We tried one crouch, straight down. It has to stand and wait to be held.
+- **Getting down with a stopped knee or ankle pitch, or with a cut leg.** We found no safe crouch. The robot has to stand and wait to be held.
 - **A soft floor with all brakes closed,** by the hand sums above.
 - Even with single switches and our rule, 5 of 39 fell when a foot was in the air.
 
 ## What a person nearby should assume
 
-- **It may fall, whatever the program does.** In our runs the first part to reach the floor moved at up to 4 m/s, and the head point at up to 7 m/s. The first falls came 1.1 s after the stop, 1.5 s under our rule. Keep a body height plus an arm's length away while it steps.
+- **It may fall, whatever the program does.** @@SPEED Keep a body height plus an arm's length away while it steps.
 - **The hands do not stop at once.** Under our rule they went on for up to 0.2 m down in a lift. With all brakes closed it was 0.05 m.
 - **A robot standing still after a stop is not safe to touch.** Its healthy joints still push to balance. Hold it from above or support it before switching it off.
-- **Do not ask it to sit down or walk away.** That is the move that fells it.
+- **Do not ask it to walk away. Do not ask it to sit down** unless you know that only a hip, ankle-roll or arm joint has stopped.
 
 ## Repeat it
 
     independent/commercial/bin/heavy python3 -B -m independent.commercial.studies.robotstop.study final confirmation 1 40
+    independent/commercial/bin/heavy python3 -B -m independent.commercial.studies.robotstop.study final repeat 1 40
+    independent/commercial/bin/heavy python3 -B -m independent.commercial.studies.robotstop.study control confirmation 1 40
+    independent/commercial/bin/heavy python3 -B -m independent.commercial.studies.robotstop.study control repeat 1 40
+    independent/commercial/bin/heavy python3 -B -m independent.commercial.studies.robotstop.study crouching crouching 1 24
+    independent/commercial/bin/heavy python3 -B -m independent.commercial.studies.robotstop.study news news 1 40
+    independent/commercial/bin/heavy python3 -B -m independent.commercial.studies.robotstop.study bumps bumps 1 24
     independent/commercial/bin/heavy python3 -B -m independent.commercial.studies.robotstop.study wires wiring 1 40
     independent/commercial/bin/heavy python3 -B -m independent.commercial.studies.robotstop.study kinds extra 1 40
     independent/commercial/bin/heavy python3 -B -m independent.commercial.studies.robotstop.study after extra 101 40
@@ -168,8 +208,8 @@ Results are in `independent/commercial/studies/robotstop/results/`.
 - **The drive is our short copy of moteus's control law**, not the vendor's code. We did not compare it with Revision E here.
 - **Stop times come from our virtual joint** ([VIRTUALJOINT](VIRTUALJOINT.md)), which takes brake times from the maker's data sheet (mayr ROBA-servostop, B.8981.EN pp. 15 and 18). We gave the smaller arm brakes the same times. That is a guess.
 - **One joint stops, once.** Two faults, a brake that does not grip, a lost bus or a dead battery are not here.
-- **The robot always knows which joint stopped**, 2 ms later. A false or missing report was not tried.
+- **The robot always knows which joint stopped.** A false or missing report was not tried.
 - **One walk, one crouch, one lift**, flat floor, slow steps. No running, stairs, slopes or obstacles under the foot.
 - **No person was simulated.** We give speeds, not injuries, and this is not a safety assessment.
-- **After a fall the drive model sometimes broke down** while the robot thrashed on the floor. It did so in 267 of 413 falls on the scored robots, always after the fall, never before. So hit speeds are incomplete and could be higher. We have not found the cause.
+- **After some falls our balance program crashes.** With the robot on its back and its feet up, it took the root of a negative height and sent "not a number" to every drive. Earlier this cut 267 of 413 fallen runs short, and we wrongly blamed the drive model. Now the program counts as crashed and sends nothing more. All falls and all scores up to the fall stayed the same. **A real program needs such a check too.**
 - **The rule is not firmware.** It ran inside our simulated robot computer.

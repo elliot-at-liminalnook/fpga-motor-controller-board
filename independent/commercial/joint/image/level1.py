@@ -7,8 +7,8 @@ from pathlib import Path
 import numpy as np
 from ...openstack import twin
 from .. import native
-from ..drives import GUARD_S, HostDrive
-from ..parts import DriveOut
+from ..drives import GUARD_S, HostDrive, register, split
+from ..parts import RUNNING, DriveOut
 from . import settings
 WORK = native.TOP / 'build/joint/image'
 
@@ -34,7 +34,10 @@ class ImageDrive(HostDrive):
         d.joint_permit.argtypes = [C.c_double]; d.joint_wrong.argtypes = [C.c_int, C.c_double]; d.joint_limit.argtypes = [C.c_double]; d.joint_changes.restype = C.c_long; d.joint_near.argtypes = [C.c_void_p]
         d.joint_permit(permit_ms); self.permit_ms = permit_ms; self.ff = None; self.cut = self.main = False; self.changes = 0; self.edge = -1.; self.L.jc_watch(self.h, GUARD_S); self.i, self.o = np.zeros(5), np.zeros(8); self.pi, self.po = self.i.ctypes.data, self.o.ctypes.data; self.out = DriveOut(cap_v=j['bus_supply']['v'])
 
-    def report(self): return None if self.main else super().report()                              # the main loop is what answers on the bus, and what takes orders
+    def report(self):                                               # the main loop is what answers on the bus, and what takes orders
+        r = None if self.main else super().report()
+        if r is not None and not r.fault: r.fault, r.limit = split(r.mode, register(self.door)) if r.mode == RUNNING else (r.fault, 0)
+        return r
 
     def command(self, t, c):
         if not self.main: super().command(t, c if self.ff is None else dict(c, ff_nm=self.ff))

@@ -28,7 +28,7 @@ ADDED = {c.name: c for c in (_g('second holder does not close', F('board', 'hold
 WINDOW = {n: CASES[n].faults for n in ('drive program frozen', 'program frozen at full voltage', 'strong wrong voltage', 'weak wrong voltage', 'motor angle sensor frozen', 'motor angle sensor slipped', 'current limit lost and wild orders', 'one current sensor stuck near its end', 'current sensors read too little', 'drive main loop stuck', 'drive answers nothing', 'robot computer silent')}
 ARM = {'coupling broken': CASES['coupling broken'].faults, 'gear slips': CASES['gear slips'].faults, 'brake lets go': CASES['brake does not grip'].faults}      # the holding part breaks while the stop is under way
 LATER = 'brake lets go after the handover'
-STOP_S, LATER_S = (0., .28), (.30, .50)                            # s after the order: the fault comes at one random moment in here. The handover takes 0.25 to 0.29 s
+STOP_S, LATER_S, WATCH_S = (0., .28), (.30, .50), .70                            # s after the order: the fault comes at one random moment in here. The handover takes 0.25 to 0.29 s. Each run is watched until WATCH_S at least: with less, an arm that was still settling 0.1 s after the drive let go was called fallen
 
 
 def sha():
@@ -105,7 +105,7 @@ def during(b, name, case, group):
     c = Case(f'{case}, during a planned stop', group, f, 'studies/holdarm'); fs = play.aim(c, replace(s, t=s.t + into), b.stream); row = dict(way=name, case=case, group=group, into_ms=1e3 * into, machine=s.unit, job=s.job, state=s.state, t=s.t, values=[x.value for x in fs])
     if b.old().spoiled: return dict(row, outcome='spoiled')
     if group.endswith('dead'): fs = [Fault('no_grip', s.t - .01, 'brake', 'no_grip'), *fs]
-    try: r = b.go(name, fs, s.t, end=s.t + into + .3); T, log, state, err = r.trace, r.log, r.states[0], None
+    try: r = b.go(name, fs, s.t, end=s.t + max(into + .3, WATCH_S)); T, log, state, err = r.trace, r.log, r.states[0], None
     except RuntimeError as e: T, log, state, err = e.rig.trace.table(), e.rig.sb.log, e.rig.sb.state[0], str(e)[-160:]
     if early(log, s.t): return dict(row, outcome='stopped early', why=early(log, s.t))
     m = measure(T, b.old().trace, b.old(s.t).trace, s.t + into, log, err); m['outcome'] = 'held' if m['outcome'] == 'works on' else m['outcome']; return dict(row, why=err, **m, held_by=state)

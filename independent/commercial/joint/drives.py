@@ -3,19 +3,37 @@
 Level 1, `HostDrive`: VENDOR CODE EXECUTED on this computer (moteus dfd74db control source) + our switched motor and gear model.
 Level 0 is in image/chip.py: the maker's compiled firmware with our repaired additions, in the maker's processor model.
 """
-import json, math, shutil, tempfile
+import ctypes as C, json, math, shutil, tempfile
 from pathlib import Path
 import numpy as np
 from ..openstack import built, twin
 from . import native
-from .parts import Drive, DriveOut, Report
+from .parts import RUNNING, Drive, DriveOut, Report
 CHECKED = native.TOP / 'build/currentcheck-r2'                    # the same source with our current check compiled in, made by studies/currentcheck/build.py
 RESET_S = 11.28e-6                                                # reset order to reset accepted: studies/stopspec/limits.json reset_acts_ms. OUR SIMULATION
 GUARD_S = 200e-6                                                  # program frozen to transistors off, repaired image: studies/faultwire/results/frozen.json. Vendor code with our patch, emulator
 STOP_STEPS = 2                                                    # stop wire open to off: ext_wire.h needs two control steps in a row
 
 
+CODES = {63: 'drive watchdog', 64: 'drive watchdog', 65: 'drive watchdog', 66: 'stop wire', 67: 'permission'}      # image/settings.py FAULT
+RAW = [('abi', C.c_uint32), *((n, C.c_char_p) for n in ('name', 'code_status', 'source_commit', 'license')), *((n, C.c_void_p) for n in ('board', 'init', 'command', 'step')), ('telemetry', C.CFUNCTYPE(None, C.c_void_p)), ('set_option', C.c_void_p)]      # bench/bm_api.h bm_api
+class Tele(C.Structure): _fields_ = [('x', C.c_double * 6), ('mode', C.c_int), ('fault', C.c_int), ('note', C.c_char * 64)]      # bm_tele there
+class Api(C.Structure): _fields_ = RAW
+
+
+def split(mode, code):
+    """The maker's one fault register -> (fault, limit). Codes 96 to 106 are "not hard faults, but ... presented while in a control mode if some factor is limiting" (vendor/moteus/fw/error.h:57-71): the drive goes on working."""
+    return (0, code) if mode == RUNNING and 96 <= code <= 106 else (code, 0)
+
+
+def register(door):
+    """Fault register of the program in this copy of the library, whatever its mode. adapters/moteus/adapter.cc hides it from `fault` while the drive runs, but writes it in its note."""
+    if not hasattr(door, 'api'): door.bm_get_api.restype = C.POINTER(Api); door.api = door.bm_get_api().contents
+    z = Tele(); door.api.telemetry(C.addressof(z)); return int(z.note.split(b'code=')[1].split()[0])
+
+
 class HostDrive(Drive):
+    codes = CODES
     label = 'vendor control code executed on the host; reset, stop wire, health wire and frozen-program guard: our model of the repaired image'
     def __init__(self, j, seed=1, image='repaired', lead_ohm=.01):
         """j: one joint in the form of twin.example(). image: 'stock' (no guard, no health or stop wire) or 'repaired'."""

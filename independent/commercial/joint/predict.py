@@ -2,6 +2,7 @@
 
     QTIMEOUT=900 independent/commercial/bin/heavy python3 -B -m independent.commercial.joint.predict make     once; never overwrites a prediction
     independent/commercial/bin/light python3 -B -m independent.commercial.joint.predict check                 is the file unchanged, and are the inputs still the same?
+    independent/commercial/bin/light python3 -B -m independent.commercial.joint.predict replay 100 101 102    plays some of its machines again with today's programs -> results/prediction-replay.json
 
 Each number can be read on a bench from the drive's own answers, the joint angle sensor, the health wire and a voltmeter. The range is the middle 90 % of machines drawn from outside/data.py heavy().
 The checksum shows that the file was not changed. It does not prove when it was made: only a commit or somebody else's copy does."""
@@ -52,7 +53,14 @@ def check(say=print):
     d = json.loads(FILE.read_text()); same = total(d) == d['checksum']; now = inputs(); diff = sorted(k for k in {*now, *d['inputs']} if now.get(k) != d['inputs'].get(k)); say('unchanged' if same else 'REFUSED: the file was edited'); say('inputs the same' if not diff else f'inputs changed since: {diff}'); return same, diff
 
 
+def replay(units):
+    """Do today's programs still give the locked numbers? Digit for digit, for these machines."""
+    old = {r['machine']: r for r in json.loads(FILE.read_text())['rows']}; rows = [dict(machine=i, same=(n := json.loads(json.dumps(machine(i), default=float))) == old[i], changed={k: [old[i].get(k), n[k]] for k in n if n[k] != old[i].get(k)}) for i in units]
+    d = dict(label='our simulation, level 1', made_utc=time.strftime('%Y-%m-%d %H:%M', time.gmtime()), prediction=json.loads(FILE.read_text())['checksum'], rows=rows); (native.HERE / 'results/prediction-replay.json').write_text(json.dumps(d, indent=1) + '\n'); print(json.dumps(rows)); return d
+
+
 if __name__ == '__main__':
     if sys.argv[1:] == ['make']: make()
+    elif sys.argv[1:2] == ['replay'] and sys.argv[2:]: replay([int(x) for x in sys.argv[2:]])
     elif sys.argv[1:] == ['check']: show(json.loads(FILE.read_text())); sys.exit(0 if check()[0] else 1)
     else: sys.exit(__doc__)

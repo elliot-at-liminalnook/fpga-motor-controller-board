@@ -1,0 +1,101 @@
+{
+ "files": "eac6b63c191c",
+ "rows": [
+  {
+   "level": 1,
+   "limit_a": 43.0,
+   "old": true,
+   "stopped": true,
+   "why": "drive reports a fault",
+   "codes": [
+    99
+   ],
+   "faults": [],
+   "off_plan_mm": 381.0
+  },
+  {
+   "level": 1,
+   "limit_a": 43.0,
+   "old": false,
+   "stopped": false,
+   "why": null,
+   "codes": [
+    99
+   ],
+   "faults": [],
+   "off_plan_mm": 36.4
+  },
+  {
+   "level": 1,
+   "limit_a": 45.0,
+   "old": true,
+   "stopped": true,
+   "why": "drive reports a fault",
+   "codes": [
+    99
+   ],
+   "faults": [],
+   "off_plan_mm": 365.6
+  },
+  {
+   "level": 1,
+   "limit_a": 45.0,
+   "old": false,
+   "stopped": false,
+   "why": null,
+   "codes": [
+    99
+   ],
+   "faults": [],
+   "off_plan_mm": 33.4
+  },
+  {
+   "level": 0,
+   "limit_a": 43.0,
+   "old": true,
+   "stopped": true,
+   "why": "drive reports a fault",
+   "codes": [
+    99
+   ],
+   "faults": [],
+   "off_plan_mm": 382.2
+  },
+  {
+   "level": 0,
+   "limit_a": 43.0,
+   "old": false,
+   "stopped": false,
+   "why": null,
+   "codes": [
+    99
+   ],
+   "faults": [],
+   "off_plan_mm": 36.0
+  },
+  {
+   "level": 0,
+   "limit_a": 45.0,
+   "old": true,
+   "stopped": true,
+   "why": "drive reports a fault",
+   "codes": [
+    99
+   ],
+   "faults": [],
+   "off_plan_mm": 307.7
+  },
+  {
+   "level": 0,
+   "limit_a": 45.0,
+   "old": false,
+   "stopped": false,
+   "why": null,
+   "codes": [
+    99
+   ],
+   "faults": [],
+   "off_plan_mm": 34.2
+  }
+ ]
+}

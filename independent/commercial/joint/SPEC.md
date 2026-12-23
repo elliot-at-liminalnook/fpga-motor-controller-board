@@ -5,10 +5,10 @@ How the virtual joint is put together, for somebody who wants to change it or pl
 Run from the repository root:
 
     independent/commercial/bin/light python3 -B -m independent.commercial.joint.run smoke     # under 60 s
-    python3 -B -m independent.commercial.joint.run all                                        # everything, about an hour, queues itself
+    python3 -B -m independent.commercial.joint.run all                                        # everything, two hours or more, queues itself
     ... run one 'drive program frozen' lower 0.62      ... run steps      ... run chip     (level 0, about 12 s)
     python3 -B -m independent.commercial.joint.cases.report --drive my.module:my_drive        # another controller through the same lists
-    for t in core outside image cases all; do independent/commercial/bin/light python3 -B -m unittest independent.commercial.tests.test_joint_$t; done
+    for t in core outside image cases repairs all; do independent/commercial/bin/light python3 -B -m unittest independent.commercial.tests.test_joint_$t; done
 
 ## Words
 
@@ -52,7 +52,15 @@ SI throughout. q = 0 is level, positive q lifts, so gravity's torque is `-G cos 
 
 `inject()` and `truth()` are for the fault player and the scorer. `test_nobody_sees_the_fault_coming` compares a faulted run with a healthy one bit for bit up to the fault.
 
-**Another controller** (Revision E): write one `Drive` class and pass `drive=` to `core.run`. **A leg**: pass three machines; replace `load.Link`, which has independent links today. Three copies on one branch and one board already run.
+**Another controller** (Revision E): write one `Drive` class and pass `drive=` to `core.run`. Four rules keep the contest fair:
+
+- **States.** `Report.mode` 10 means "makes torque as ordered", anything else means it does not. `fault` is a reason to stop. `limit` is a drive that holds itself back and works on. `codes` tells the scorer which of your fault codes mean watchdog, permission or stop wire.
+- **Same motor and gear.** The class brings its own motor model, because the motor must be solved together with the bridge. Run `cases/contract.py same_plant(yours, level1.image, machine)` first. It compares inertia, gear, play and friction. It does not compare the winding.
+- **A refused fault counts against you.** It is printed beside the score.
+- **The class is handed the machine with its true values**, because it builds the motor from them. Nothing stops a program inside from reading them. Give the controller only what `config` says it was set up with.
+
+Two things are not neutral. The board's motion limits were tuned with the moteus drive, and `layers.py` takes layers away by moteus settings. 
+**A leg**: pass three machines; replace `load.Link`, which has independent links today. Three copies on one branch and one board already run.
 
 ## Why the step can be trusted
 
@@ -63,6 +71,8 @@ Lowering, program frozen at 0.75 s, `run steps`:
 | 100 us | 103.01 mm | 62.87 mm | under 0.00001 J of 24.5 J |
 | 50 us | 102.86 mm | 62.87 mm | under 0.00001 J |
 | 25 us | 102.86 mm | 62.87 mm | under 0.00001 J |
+
+**A cut supply wire** must be cut for the supply too: `Drive.lead_on`. Until 2026-12-23 the supply went on as if the cut drive's capacitor were connected, and up to 1.4 J of its account did not add up. Nobody looked, because only healthy rows stored that number. Now every row does.
 
 **Energy**: four accounts are kept, one per hand-over: supply, inside each drive, gear to link, link. Each must close to 0.01 % of the energy moved (0.1 % for the supply while the clamp chops). A planted booking error is caught. This checks arithmetic. It does not check that friction or loss values are right.
 
@@ -91,6 +101,7 @@ Level 0 needs 13 to 28 s for a simulated second, its start-up included, level 1 
 
 - **Boards**: rails, precharge and the start test are missing. They trust a joint after 20 ms of health pulses. A drive that dies before that is braked and reported.
 - **Reset** is final at level 1. At level 0 the chip restarts, but the board holds it in reset.
+- **The neighbour's current** reaches the board exactly and at once. The rule "clamp on without cause" needs it: with that reading taken away, a reviewer saw 2 of 4 healthy jobs stopped. With it 2 or 10 ms late, none.
 - **Start-up** is squeezed: the brake opens at 0.03 s, and moves start at 0.55 s because the drive's speed ceiling climbs slowly after power-up.
 - **Motor solver**: our copy carries a cure for a defect in `bench/plant.hpp` (outside/PARTS.md).
 - **Level 0** has no bridge losses, ripple or dead time, and no bus time for frames. It takes the drive's processor as dead under 8 V: assumed.
