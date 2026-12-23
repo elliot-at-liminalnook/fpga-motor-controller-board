@@ -18,14 +18,14 @@ Read the [32-slide test](docs/rev-d/COMMERCIAL.md) or the [46-slide test](docs/r
 
 ## Check our numbers
 
-You need Python 3.9 or later and nothing else. The first command downloads only the latest version of the files.
+You need Git and Python 3.9 or later. The whole project is over 600 MB, so this downloads only the few files the check uses.
 
 ```bash
-git clone --depth 1 https://github.com/elliot-at-liminalnook/fpga-motor-controller-board
-```
-
-```bash
-python3 fpga-motor-controller-board/site/check_claims.py
+git clone --depth 1 --filter=blob:none --no-checkout https://github.com/elliot-at-liminalnook/fpga-motor-controller-board robots
+cd robots
+git sparse-checkout set --no-cone /site/check_claims.py /site/public/data/ /revd/evidence/market_gears.jsonl.gz /revc/force/affordable/evidence/joint/slides.jsonl
+git checkout
+python3 site/check_claims.py
 ```
 
 It recounts these results from the recorded trials:
@@ -39,7 +39,7 @@ It recounts these results from the recorded trials:
 | Slides an earlier design noticed | 40 of 46 |
 | Slides that design fully recovered | 0 of 46 |
 
-This shows that our counts match our records. It doesn't rerun the simulations or show how a real hand would behave. To go further, [run the experiments](reve/README.md).
+This shows that our counts match our records. It doesn't rerun the simulations or show how a real hand would behave. To go further, run `git sparse-checkout disable` to download everything, then [run the experiments](reve/README.md).
 
 ## Current work
 
