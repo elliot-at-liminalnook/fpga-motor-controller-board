@@ -66,7 +66,7 @@ class Bay:
             w = getattr(e, 'rig', None); err = str(e)[-160:]
             if w is None or w.t < t0 + .01: return dict(row, outcome='error', why=err)
             T, log, link, states, told = w.trace.table(), w.sb.log, w.link, w.sb.state, w.hc.told
-        if early(log, t0): return dict(row, outcome='stopped early', why=early(log, t0))
+        if stopped_before(log, t0): return dict(row, outcome='stopped early', why=stopped_before(log, t0))
         z = measure(T, free.trace, good.trace, t0, log, err); ta = z['seen_ms'] and t0 + 1e-3 * z['seen_ms']; k = (T['t'] >= t0) & (T['t'] <= (ta or t0)); early = 1e3 * parts.HAND * float(np.abs(T['j0.q'][k] - np.interp(T['t'][k], free.trace['t'], free.trace['j0.q'])).max(initial=0.))
         if ask is None and z['seen_ms'] and z['seen_ms'] > 5. and early < 20. and z['beyond_mm'] > 20.:                          # the idea of joint/cases/play.py: the hand was within 20 mm of its plan until somebody noticed, so its way counts from then, and never less than what it was off before
             z2 = measure(T, free.trace, self.old(round(ta, 3)).trace, ta, log, err); row['beyond_from_fault_mm'] = z['beyond_mm']; z['beyond_mm'] = max(early, z2['beyond_mm']); z['outcome'] = z2['outcome'] if z['outcome'] == 'falls' else z['outcome']
@@ -89,7 +89,7 @@ def measure(T, free, good, t0, log, err=None):
     return dict(outcome=how, powered=bool(gates[-1]), beyond_mm=beyond, swing_mm=swing, off_path_mm=off, moved_mm=mm * float(np.abs(q[k] - q0).max()), seen_ms=next((m for m, w in x if 'planned' not in w and 'the drive lets go' not in w), None), off_ms=1e3 * float(t[k][out[0]] - t0) if len(out) else None, gear_peak_nm=float(np.abs(T['j0.gear'][k]).max()), log=[[round(m, 2), w] for m, w in x][:12])
 
 
-def early(log, t):
+def stopped_before(log, t):
     """What stopped the arm before the moment that was to be tested, or None. Such a run says nothing about the fault: it is a false stop. One of these was once counted as 'held'."""
     return next((w for u, _, w in log if u < t - 1e-9 and w != 'started'), None)
 
@@ -107,7 +107,7 @@ def during(b, name, case, group):
     if group.endswith('dead'): fs = [Fault('no_grip', s.t - .01, 'brake', 'no_grip'), *fs]
     try: r = b.go(name, fs, s.t, end=s.t + max(into + .3, WATCH_S)); T, log, state, err = r.trace, r.log, r.states[0], None
     except RuntimeError as e: T, log, state, err = e.rig.trace.table(), e.rig.sb.log, e.rig.sb.state[0], str(e)[-160:]
-    if early(log, s.t): return dict(row, outcome='stopped early', why=early(log, s.t))
+    if stopped_before(log, s.t): return dict(row, outcome="stopped early", why=stopped_before(log, s.t))
     m = measure(T, b.old().trace, b.old(s.t).trace, s.t + into, log, err); m['outcome'] = 'held' if m['outcome'] == 'works on' else m['outcome']; return dict(row, why=err, **m, held_by=state)
 
 
@@ -116,7 +116,7 @@ def stops(b, names):
     out = []
     for n in names:
         r = b.go(n, stop=b.s.t); m = measure(r.trace, b.old().trace, b.old(b.s.t).trace, b.s.t, r.log); out.append(dict(way=n, machine=b.s.unit, job=b.s.job, state=b.s.state, t=b.s.t, **m, held_by=r.states[0]))
-        if early(r.log, b.s.t): out[-1].update(outcome='stopped early', why=early(r.log, b.s.t))
+        if stopped_before(r.log, b.s.t): out[-1].update(outcome='stopped early', why=stopped_before(r.log, b.s.t))
     return out
 
 

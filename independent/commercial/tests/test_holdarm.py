@@ -50,7 +50,7 @@ class Sums(unittest.TestCase):
 
     def test_stopped_before_its_order(self):
         """Confirmation machine 307 of the first round was stopped before the planned stop was even ordered, and its row said 'held'."""
-        self.assertEqual(study.early([(.1, 0, 'started'), (.6, 0, 'joint off its path')], .9), 'joint off its path'); self.assertIsNone(study.early([(.1, 0, 'started'), (.9, 0, 'planned stop: brake')], .9))
+        self.assertEqual(study.stopped_before([(.1, 0, 'started'), (.6, 0, 'joint off its path')], .9), 'joint off its path'); self.assertIsNone(study.stopped_before([(.1, 0, 'started'), (.9, 0, 'planned stop: brake')], .9))
 
     def test_settling_is_not_falling(self):
         """Development machine 44: the drive let go 0.25 s after the order, the arm sank 4 mm onto the second holder, and a run cut off 0.1 s later called that a fall."""
@@ -123,6 +123,15 @@ class Handover(unittest.TestCase):
                 r.run(T0 + .10); b = r.sb; s = b.j[0]; self.assertEqual(b.state, ['closed']); s.reply = copy.copy(s.reply); x = types.SimpleNamespace(angle=[None if what == 'angle' else (r.t, r.link.q[0])])
                 if what == 'fault': object.__setattr__(s.reply, 'fault', 33)
                 b.watch(r.t, 0, s, x); self.assertEqual(b.state, ['closed' if what == 'nothing' else 'gave up']); self.assertEqual(s.cmd.reset, what != 'nothing'); self.assertEqual(any({'fault': 'drive reports a fault', 'angle': 'angle sensor'}.get(what, '-') in w for _, _, w in b.log), what != 'nothing')
+
+    def test_more_torque_than_allowed(self):
+        """Late in the ramp the drive says it still gives 2 N.m at the motor, 30 at the joint, while the motor stands still. After 10 ms the handover ends."""
+        with hold.Rig(work.JOBS['hold'], [data.heavy()], stop_at=T0) as r:
+            r.run(T0 + .25); b = r.sb; s = b.j[0]; self.assertEqual(b.state, ['ramp']); seen = []
+            for k in range(30):
+                s.reply = copy.copy(s.reply); object.__setattr__(s.reply, 'torque_nm', 2.); s.pulse = t = r.t + 1e-3 * k; b.watch(t, 0, s, types.SimpleNamespace(angle=[(t, r.link.q[0])])); seen.append(b.state[0])
+                if seen[-1] != 'ramp': break
+            self.assertEqual(seen[-1], 'gave up'); self.assertIn('more torque than it may', b.log[-1][2] + b.log[-2][2]); self.assertAlmostEqual(len(seen), 1e3 * hold.SET['excess_s'] + 2, delta=2)
 
     def test_a_drive_that_pushes_is_seen(self):
         """The motor moves the way its torque grew: the drive is the cause. The other way round somebody else pushes."""
