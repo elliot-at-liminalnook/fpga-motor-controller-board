@@ -1,0 +1,725 @@
+{
+ "command": "python3 -B -m independent.commercial.studies.fresh2.every join, after its parts",
+ "label": "maker's control source with our repairs executed; everything around it our simulation",
+ "job": "lower",
+ "at_s": 0.75,
+ "stream": "confirmation",
+ "faults": {
+  "battery lost": {
+   "ending": "stopped",
+   "off_plan_mm": 3.7,
+   "moved_mm": 200.0,
+   "acted": [
+    "branch voltage lost",
+    "drive has gone quiet or reports a fault",
+    "reset",
+    "supply cut"
+   ]
+  },
+  "battery sags": {
+   "ending": "stopped",
+   "off_plan_mm": 2.1,
+   "moved_mm": 199.5,
+   "acted": [
+    "branch voltage lost"
+   ]
+  },
+  "brake does not grip": {
+   "ending": "finished",
+   "off_plan_mm": 3.7,
+   "moved_mm": 199.9,
+   "acted": []
+  },
+  "brake weak": {
+   "ending": "finished",
+   "off_plan_mm": 3.7,
+   "moved_mm": 199.9,
+   "acted": []
+  },
+  "branch pulled down by a neighbour": {
+   "ending": "stopped",
+   "off_plan_mm": 160.3,
+   "moved_mm": 46.4,
+   "acted": [
+    "branch voltage lost",
+    "drive has gone quiet or reports a fault",
+    "reset",
+    "supply cut"
+   ]
+  },
+  "branch switch stuck closed": {
+   "ending": "finished",
+   "off_plan_mm": 3.7,
+   "moved_mm": 199.9,
+   "acted": []
+  },
+  "clamp stuck on": {
+   "ending": "stopped",
+   "off_plan_mm": 113.6,
+   "moved_mm": 92.4,
+   "acted": [
+    "clamp on without cause",
+    "reset",
+    "supply cut"
+   ]
+  },
+  "coupling broken": {
+   "ending": "fell",
+   "off_plan_mm": 1096.9,
+   "moved_mm": 1295.6,
+   "acted": [
+    "joint moves faster than ordered",
+    "reset",
+    "supply cut"
+   ]
+  },
+  "current limit lost and wild orders": {
+   "ending": "stopped",
+   "off_plan_mm": 151.2,
+   "moved_mm": 61.6,
+   "acted": [
+    "joint moves faster than ordered",
+    "reset",
+    "supply cut"
+   ]
+  },
+  "current sensors read too little": {
+   "ending": "finished",
+   "off_plan_mm": 2.9,
+   "moved_mm": 193.4,
+   "acted": []
+  },
+  "drive answers nothing": {
+   "ending": "stopped",
+   "off_plan_mm": 123.3,
+   "moved_mm": 88.5,
+   "acted": [
+    "drive silent on the bus",
+    "drive silent on the bus, pulses present",
+    "reset",
+    "supply cut"
+   ]
+  },
+  "drive clock stopped": {
+   "ending": "stopped",
+   "off_plan_mm": 110.6,
+   "moved_mm": 95.5,
+   "acted": [
+    "health wire quiet: brake",
+    "drive has gone quiet or reports a fault",
+    "reset",
+    "supply cut"
+   ]
+  },
+  "drive crashes in motion": {
+   "ending": "stopped",
+   "off_plan_mm": 99.1,
+   "moved_mm": 103.3,
+   "acted": [
+    "health wire quiet: brake",
+    "drive has gone quiet or reports a fault",
+    "reset",
+    "supply cut"
+   ]
+  },
+  "drive is one motor turn off": {
+   "ending": "stopped",
+   "off_plan_mm": 100.5,
+   "moved_mm": 102.2,
+   "acted": [
+    "health wire quiet: brake",
+    "drive reports a fault",
+    "drive has gone quiet or reports a fault",
+    "reset",
+    "supply cut"
+   ]
+  },
+  "drive main loop stuck": {
+   "ending": "stopped",
+   "off_plan_mm": 99.0,
+   "moved_mm": 108.3,
+   "acted": [
+    "drive silent on the bus",
+    "drive silent on the bus, pulses present",
+    "drive has gone quiet or reports a fault",
+    "reset",
+    "supply cut"
+   ]
+  },
+  "drive program frozen": {
+   "ending": "stopped",
+   "off_plan_mm": 101.1,
+   "moved_mm": 101.7,
+   "acted": [
+    "health wire quiet: brake",
+    "drive has gone quiet or reports a fault",
+    "reset",
+    "supply cut"
+   ]
+  },
+  "drive repeats its last answer": {
+   "ending": "stopped",
+   "off_plan_mm": 123.3,
+   "moved_mm": 88.5,
+   "acted": [
+    "drive silent on the bus",
+    "reset",
+    "supply cut"
+   ]
+  },
+  "drive supply wire cut": {
+   "ending": "stopped",
+   "off_plan_mm": 86.4,
+   "moved_mm": 116.7,
+   "acted": [
+    "health wire quiet: brake",
+    "drive reports a fault",
+    "drive has gone quiet or reports a fault",
+    "reset",
+    "supply cut"
+   ]
+  },
+  "gear slips": {
+   "ending": "fell",
+   "off_plan_mm": 723.7,
+   "moved_mm": 943.6,
+   "acted": [
+    "joint moves faster than ordered",
+    "reset",
+    "supply cut"
+   ]
+  },
+  "health wire broken": {
+   "ending": "stopped",
+   "off_plan_mm": 150.9,
+   "moved_mm": 65.4,
+   "acted": [
+    "health wire quiet: brake",
+    "health pulses missing but the drive answers"
+   ]
+  },
+  "health wire stuck healthy": {
+   "ending": "finished",
+   "off_plan_mm": 3.7,
+   "moved_mm": 199.9,
+   "acted": []
+  },
+  "joint angle sensor dead": {
+   "ending": "stopped",
+   "off_plan_mm": 144.8,
+   "moved_mm": 69.3,
+   "acted": [
+    "angle signal missing",
+    "angle sensor bad",
+    "reset",
+    "supply cut"
+   ]
+  },
+  "joint angle sensor frozen": {
+   "ending": "stopped",
+   "off_plan_mm": 96.1,
+   "moved_mm": 106.8,
+   "acted": [
+    "joint moves faster than ordered",
+    "reset"
+   ]
+  },
+  "joint angle sensor noisy": {
+   "ending": "stopped",
+   "off_plan_mm": 90.2,
+   "moved_mm": 115.0,
+   "acted": [
+    "joint moves faster than ordered",
+    "reset",
+    "supply cut"
+   ]
+  },
+  "joint angle sensor slipped": {
+   "ending": "stopped",
+   "off_plan_mm": 96.1,
+   "moved_mm": 106.8,
+   "acted": [
+    "joint too fast",
+    "reset",
+    "supply cut"
+   ]
+  },
+  "joint force sensor dead": {
+   "ending": "finished",
+   "off_plan_mm": 3.7,
+   "moved_mm": 199.9,
+   "acted": []
+  },
+  "joint force sensor frozen": {
+   "ending": "finished",
+   "off_plan_mm": 3.7,
+   "moved_mm": 199.9,
+   "acted": []
+  },
+  "motor angle sensor frozen": {
+   "ending": "stopped",
+   "off_plan_mm": 98.7,
+   "moved_mm": 104.1,
+   "acted": [
+    "health wire quiet: brake",
+    "drive reports a fault",
+    "drive has gone quiet or reports a fault",
+    "reset",
+    "supply cut"
+   ]
+  },
+  "motor angle sensor noisy": {
+   "ending": "finished",
+   "off_plan_mm": 4.1,
+   "moved_mm": 200.4,
+   "acted": []
+  },
+  "motor angle sensor slipped": {
+   "ending": "stopped",
+   "off_plan_mm": 100.2,
+   "moved_mm": 102.7,
+   "acted": [
+    "health wire quiet: brake",
+    "drive reports a fault",
+    "drive has gone quiet or reports a fault",
+    "reset",
+    "supply cut"
+   ]
+  },
+  "motor angle sensor wrong by one magnet pair": {
+   "ending": "stopped",
+   "off_plan_mm": 102.2,
+   "moved_mm": 101.2,
+   "acted": [
+    "health wire quiet: brake",
+    "drive reports a fault",
+    "drive has gone quiet or reports a fault",
+    "reset",
+    "supply cut"
+   ]
+  },
+  "one current sensor dead": {
+   "ending": "finished",
+   "off_plan_mm": 4.8,
+   "moved_mm": 194.1,
+   "acted": []
+  },
+  "one current sensor drifts": {
+   "ending": "finished",
+   "off_plan_mm": 3.2,
+   "moved_mm": 200.2,
+   "acted": []
+  },
+  "one current sensor stuck": {
+   "ending": "stopped",
+   "off_plan_mm": 19.9,
+   "moved_mm": 198.3,
+   "acted": [
+    "health wire quiet: brake",
+    "drive reports a fault",
+    "drive has gone quiet or reports a fault",
+    "reset",
+    "supply cut"
+   ]
+  },
+  "one current sensor stuck near its end": {
+   "ending": "stopped",
+   "off_plan_mm": 100.9,
+   "moved_mm": 101.8,
+   "acted": [
+    "health wire quiet: brake",
+    "drive reports a fault",
+    "drive has gone quiet or reports a fault",
+    "reset",
+    "supply cut"
+   ]
+  },
+  "one order repeated for ever": {
+   "ending": "stopped",
+   "off_plan_mm": 135.9,
+   "moved_mm": 71.1,
+   "acted": [
+    "joint off its path",
+    "reset",
+    "supply cut"
+   ]
+  },
+  "orders late": {
+   "ending": "stopped",
+   "off_plan_mm": 67.9,
+   "moved_mm": 135.2,
+   "acted": [
+    "health wire quiet: brake",
+    "drive reports a fault",
+    "drive has gone quiet or reports a fault",
+    "reset",
+    "supply cut"
+   ]
+  },
+  "orders lost": {
+   "ending": "finished",
+   "off_plan_mm": 3.9,
+   "moved_mm": 200.2,
+   "acted": []
+  },
+  "output stage ignores off": {
+   "ending": "finished",
+   "off_plan_mm": 3.7,
+   "moved_mm": 199.9,
+   "acted": []
+  },
+  "program frozen at full voltage": {
+   "ending": "stopped",
+   "off_plan_mm": 105.6,
+   "moved_mm": 98.7,
+   "acted": [
+    "health wire quiet: brake",
+    "drive has gone quiet or reports a fault",
+    "reset",
+    "supply cut"
+   ]
+  },
+  "reset lead broken": {
+   "ending": "finished",
+   "off_plan_mm": 3.7,
+   "moved_mm": 199.9,
+   "acted": []
+  },
+  "robot computer silent": {
+   "ending": "stopped",
+   "off_plan_mm": 67.9,
+   "moved_mm": 135.2,
+   "acted": [
+    "health wire quiet: brake",
+    "drive has gone quiet or reports a fault",
+    "reset",
+    "supply cut"
+   ]
+  },
+  "short circuit on the branch": {
+   "ending": "stopped",
+   "off_plan_mm": 152.9,
+   "moved_mm": 59.3,
+   "acted": [
+    "branch voltage lost",
+    "drive has gone quiet or reports a fault",
+    "reset",
+    "supply cut"
+   ]
+  },
+  "stop board loses power": {
+   "ending": "stopped",
+   "off_plan_mm": 101.5,
+   "moved_mm": 101.3,
+   "acted": [
+    "board has no power",
+    "health wire quiet: brake",
+    "processor silent: brakes, then reset, then cut"
+   ]
+  },
+  "stop board stuck at run": {
+   "ending": "finished",
+   "off_plan_mm": 3.7,
+   "moved_mm": 199.9,
+   "acted": []
+  },
+  "stop wire broken": {
+   "ending": "stopped",
+   "off_plan_mm": 100.7,
+   "moved_mm": 102.0,
+   "acted": [
+    "health wire quiet: brake",
+    "drive reports a fault",
+    "drive has gone quiet or reports a fault",
+    "reset",
+    "supply cut"
+   ]
+  },
+  "stop wire stuck at run": {
+   "ending": "finished",
+   "off_plan_mm": 3.7,
+   "moved_mm": 199.9,
+   "acted": []
+  },
+  "strong wrong voltage": {
+   "ending": "stopped",
+   "off_plan_mm": 102.7,
+   "moved_mm": 100.7,
+   "acted": [
+    "health wire quiet: brake",
+    "drive reports a fault",
+    "drive has gone quiet or reports a fault",
+    "reset",
+    "supply cut"
+   ]
+  },
+  "watcher dead": {
+   "ending": "stopped",
+   "off_plan_mm": 101.5,
+   "moved_mm": 101.3,
+   "acted": [
+    "health wire quiet: brake",
+    "processor silent: brakes, then reset, then cut"
+   ]
+  },
+  "watcher decides nothing": {
+   "ending": "stopped",
+   "off_plan_mm": 3.7,
+   "moved_mm": 199.9,
+   "acted": [
+    "wrong answer to the robot computer: everything stops",
+    "health wire quiet: brake"
+   ]
+  },
+  "watcher limits far too large": {
+   "ending": "finished",
+   "off_plan_mm": 3.7,
+   "moved_mm": 199.9,
+   "acted": []
+  },
+  "watcher program frozen": {
+   "ending": "stopped",
+   "off_plan_mm": 147.2,
+   "moved_mm": 69.3,
+   "acted": [
+    "processor silent: brakes, then reset, then cut",
+    "health wire quiet: brake"
+   ]
+  },
+  "weak wrong voltage": {
+   "ending": "stopped",
+   "off_plan_mm": 101.9,
+   "moved_mm": 101.3,
+   "acted": [
+    "health wire quiet: brake",
+    "drive reports a fault",
+    "drive has gone quiet or reports a fault",
+    "reset",
+    "supply cut"
+   ]
+  },
+  "winding hot": {
+   "ending": "finished",
+   "off_plan_mm": 3.7,
+   "moved_mm": 199.9,
+   "acted": []
+  },
+  "wrong orders, heard by all": {
+   "ending": "stopped",
+   "off_plan_mm": 176.3,
+   "moved_mm": 36.8,
+   "acted": [
+    "joint off its path",
+    "reset",
+    "supply cut"
+   ]
+  },
+  "wrong share of the voltage asked for": {
+   "ending": "stopped",
+   "off_plan_mm": 101.3,
+   "moved_mm": 102.6,
+   "acted": [
+    "health wire quiet: brake",
+    "drive reports a fault",
+    "drive has gone quiet or reports a fault",
+    "reset",
+    "supply cut"
+   ]
+  },
+  "wrong voltage that the program believes": {
+   "ending": "refused"
+  }
+ },
+ "moments": {
+  "0.3": {
+   "ending": "stopped",
+   "moved_mm": 13.4,
+   "planned_mm": 0.0,
+   "past_plan_mm": 0.0
+  },
+  "0.5": {
+   "ending": "stopped",
+   "moved_mm": 13.4,
+   "planned_mm": 0.0,
+   "past_plan_mm": 0.0
+  },
+  "0.6": {
+   "ending": "stopped",
+   "moved_mm": 26.2,
+   "planned_mm": 10.7,
+   "past_plan_mm": 0.0
+  },
+  "0.7": {
+   "ending": "stopped",
+   "moved_mm": 89.4,
+   "planned_mm": 55.7,
+   "past_plan_mm": 0.0
+  },
+  "0.75": {
+   "ending": "stopped",
+   "moved_mm": 101.7,
+   "planned_mm": 63.2,
+   "past_plan_mm": 0.0
+  },
+  "0.8": {
+   "ending": "stopped",
+   "moved_mm": 87.6,
+   "planned_mm": 51.8,
+   "past_plan_mm": 0.0
+  },
+  "0.9": {
+   "ending": "stopped",
+   "moved_mm": 27.4,
+   "planned_mm": 6.0,
+   "past_plan_mm": 25.2
+  },
+  "1.0": {
+   "ending": "stopped",
+   "moved_mm": 13.8,
+   "planned_mm": 0.2,
+   "past_plan_mm": 13.8
+  }
+ },
+ "machines": {
+  "96000": {
+   "ending": "stopped",
+   "moved_mm": 89.4,
+   "by_hand_mm": 90.8
+  },
+  "96001": {
+   "ending": "stopped",
+   "moved_mm": 91.1,
+   "by_hand_mm": 97.4
+  },
+  "96002": {
+   "ending": "stopped",
+   "moved_mm": 88.1,
+   "by_hand_mm": 89.1
+  },
+  "96003": {
+   "ending": "stopped",
+   "moved_mm": 96.5,
+   "by_hand_mm": 97.2
+  },
+  "96004": {
+   "ending": "stopped",
+   "moved_mm": 94.7,
+   "by_hand_mm": 96.1
+  },
+  "96005": {
+   "ending": "stopped",
+   "moved_mm": 101.7,
+   "by_hand_mm": 110.2
+  },
+  "96006": {
+   "ending": "stopped",
+   "moved_mm": 87.5,
+   "by_hand_mm": 90.0
+  },
+  "96007": {
+   "ending": "stopped",
+   "moved_mm": 111.7,
+   "by_hand_mm": 119.9
+  },
+  "96008": {
+   "ending": "stopped",
+   "moved_mm": 89.7,
+   "by_hand_mm": 92.1
+  },
+  "96009": {
+   "ending": "stopped",
+   "moved_mm": 81.9,
+   "by_hand_mm": 85.0
+  },
+  "96010": {
+   "ending": "stopped",
+   "moved_mm": 104.1,
+   "by_hand_mm": 109.6
+  },
+  "96011": {
+   "ending": "stopped",
+   "moved_mm": 84.1,
+   "by_hand_mm": 85.8
+  },
+  "96012": {
+   "ending": "stopped",
+   "moved_mm": 92.5,
+   "by_hand_mm": 96.7
+  },
+  "96013": {
+   "ending": "stopped",
+   "moved_mm": 88.0,
+   "by_hand_mm": 89.4
+  },
+  "96014": {
+   "ending": "stopped",
+   "moved_mm": 104.6,
+   "by_hand_mm": 110.0
+  },
+  "96015": {
+   "ending": "stopped",
+   "moved_mm": 96.6,
+   "by_hand_mm": 98.4
+  },
+  "96016": {
+   "ending": "stopped",
+   "moved_mm": 98.1,
+   "by_hand_mm": 100.2
+  },
+  "96017": {
+   "ending": "stopped",
+   "moved_mm": 95.7,
+   "by_hand_mm": 103.3
+  },
+  "96018": {
+   "ending": "stopped",
+   "moved_mm": 93.6,
+   "by_hand_mm": 95.2
+  },
+  "96019": {
+   "ending": "stopped",
+   "moved_mm": 83.4,
+   "by_hand_mm": 85.5
+  },
+  "96020": {
+   "ending": "stopped",
+   "moved_mm": 105.7,
+   "by_hand_mm": 111.6
+  },
+  "96021": {
+   "ending": "stopped",
+   "moved_mm": 108.7,
+   "by_hand_mm": 116.1
+  },
+  "96022": {
+   "ending": "stopped",
+   "moved_mm": 108.4,
+   "by_hand_mm": 113.0
+  },
+  "96023": {
+   "ending": "stopped",
+   "moved_mm": 101.7,
+   "by_hand_mm": 103.1
+  },
+  "96024": {
+   "ending": "stopped",
+   "moved_mm": 98.6,
+   "by_hand_mm": 100.5
+  },
+  "96025": {
+   "ending": "stopped",
+   "moved_mm": 110.7,
+   "by_hand_mm": 114.9
+  },
+  "96026": {
+   "ending": "stopped",
+   "moved_mm": 103.2,
+   "by_hand_mm": 110.7
+  },
+  "96027": {
+   "ending": "stopped",
+   "moved_mm": 107.4,
+   "by_hand_mm": 108.2
+  }
+ }
+}

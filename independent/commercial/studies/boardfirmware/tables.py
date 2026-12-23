@@ -1,7 +1,7 @@
 """The page's tables from the stored results. `python3 -B -m independent.commercial.studies.boardfirmware.tables` writes them into the page between their marks; the test compares. SPDX-License-Identifier: MIT"""
 import json, re
-from .board import HERE, bm
-PAGE = bm.TOP.parents[1] / 'docs/independent-commercial/topics/BOARDFIRMWARE.md'
+from .board import HERE
+PAGE = HERE.parents[3] / 'docs/independent-commercial/topics/BOARDFIRMWARE.md'
 load = lambda n: json.loads((HERE / f'results/{n}.json').read_text())
 def md(head, rows): return '\n'.join('| ' + ' | '.join(map(str, r)) + ' |' for r in (head, ['---'] * len(head), *rows))
 n0 = lambda x: f'{x:,.0f}'
@@ -10,14 +10,19 @@ LOADS = {'answers': 'plain answers', 'one register at a time': 'one register at 
 
 def found():
     p, f, s = load('proof')['planted'], load('flips'), load('search')['planted']; bits = f['before_the_repair']; n = max(x['drive_let_go'] for x in bits); m = max(x['bits'] for x in bits); now = max(x['drive_let_go'] for x in f['sets'] if 'drive_let_go' in x)
+    old = f['loose_before_the_repair']; few = f['limits_before_the_repair']; assert p['SB_OLD_LOOP'] and s['SB_OLD_LOOP'] and old['woke'] and not f['loose']['woke'] and p['SB_OLD_BLIND'] and s['SB_OLD_BLIND'] and few['drive_missed'] and not f['limits']['drive_missed']
     assert p['SB_OLD_GO'] and p['SB_OLD_ON'] and s['SB_OLD_READY'] and s['SB_OLD_WARM'] and s['SB_OLD_PUSH'] and p['SB_OLD_PUSH']
     return md(['What failed', 'Found by', 'Repair'], [
+        ['**A loose contact undid a stop.** The stop button wire open for 105 ms, then closed, passed for a person. So did a supply of that wire that came 115 ms late', 'review', 'A start button of its own with two contacts. One must go high and the other low'],
         [f'One wrong memory bit undid a stop with nobody at the button: {n} of {n0(m)} bits', 'turning every bit, with a robot computer that keeps asking', f'The two notes that can wake a joint are now 8 bit code words. {now} of {n0(m)} bits'],
         ['A joint ran on with its branch switched off by damaged memory', 'solver', 'Branch not on: brake'],
         ['In "ready", a drive could push its joint through the closed brake for 10 s and nobody looked', 'writing the rule down, then search and solver', 'More than 0.05 rad, or a serious word from the watcher: reset'],
         ['In "ready", a drive stayed awake for ever if nobody asked for its brake', 'search', 'Back to reset after 10 s'],
         ['A brake could open before the motion watcher had warmed up', 'search', 'The order waits for watcher and angle'],
-        ['The watcher never saw the angle if its pulses always came in the other half millisecond. The brake then never opened', 'four-joint recording for the emulator', 'A pulse from the last 2 ms counts']])
+        ['The watcher never saw the angle if its pulses always came in the other half millisecond. The brake then never opened', 'four-joint recording for the emulator', 'A pulse from the last 2 ms counts'],
+        ['In "ready", a missing joint angle blinded the rule against pushing. The drive stayed awake for 10 s', 'review', 'No angle for 20 ms, or a watcher word that asks for more than a closed brake: reset'],
+        [f'{few["drive_missed"]} of {few["bits"]} bits in the stored limits, the number of joints, left four drives awake with no rule looking at them', 'review', 'A joint that runs but is not in the list counts as damage. All drives are reset once the brakes had their time'],
+        ['One of the two brake switches could open up to 5 ms late, because its timer took a new order only at the end of its period', 'review, in the reference manual', 'The order counts at once. The emulator now copies this timer rule and catches the old setting']])
 
 
 def emulator():
@@ -39,6 +44,24 @@ def bits():
     return md(['Moment', 'Wrong bits tried, one at a time', 'Brake ordered open', 'Stop missed', 'Stopped for nothing'], rows)
 
 
+def cover():
+    m = load('mutants'); r = load('proof')['rules']; kind = lambda k: sum(x['rule'].startswith(k) for x in r); u = load('unnoticed')['rows']; bits = sum('rong bit' in x['rule'] for x in r); same = sum(x['result'] == 'no difference' for x in u); assert len(u) == len(m['not_noticed'])
+    return md(['Solver', 'Number'], [['Rules: a stop must follow', kind('duty')], ['Rules: a healthy joint may work', kind('work')], ['Rules: timers count what they should', kind('counts')], ['Rules: what must never happen', len(r) - bits - kind('duty') - kind('work') - kind('counts')], ['Checks with wrong bits', bits], ['**Mistakes planted by a script, one at a time**', m['changes']], ['Noticed by at least one check', m['noticed']], ['Not noticed, and the solver shows that nothing the board does would change', same], ['Not noticed, and something would change', len(u) - same]])
+
+
+def tried():
+    r = load('search'); return md(['Joints', 'States reached', 'Rules checked', 'Rules broken'], [[k, n0(r[k]['states']), len(r[k]['properties']), sum(x['broken'] > 0 for x in r[k]['properties'])] for k in ('one', 'two')] + [['old or planted mistakes, each alone', '', f'{len(r["planted"])} mistakes', f'{sum(bool(v) for v in r["planted"].values())} found']])
+
+
+def wires():
+    f = load('flips'); a, b, c, d = f['loose'], f['loose_before_the_repair'], f['limits'], f['restarts']
+    return md(['Trouble, with nobody at the button', 'Tried', 'A drive woke', 'With the old rule'], [['One wire gives way or shorts for 1 ms to 2 s, then recovers, after a planned stop of four joints', a['tried'], len(a['woke']), len(b['woke'])], ['A supply of the button wires comes 5 to 500 ms late at power-up', a['late'], len(a['late_woke']), len(b['late_woke'])], ['The processor restarts', d['moments'], d['drive_let_go'], 'not tried']])
+
+
+def stored():
+    c = load('flips')['limits']; return md(['One wrong bit in the stored limits, four joints running', 'Slowest found', 'By hand, at most'], [['Every brake ordered closed', f'{c["brake_closed_ms"]:.1f} ms', f'{c["hand_ms"]:.1f} ms'], ['Every drive told to let go', f'{c["drive_let_go_ms"]:.1f} ms', f'{c["hand_let_go_ms"]:.1f} ms'], ['Bits missed', f'{c["brake_missed"] + c["drive_missed"]} of {c["bits"]}', '']])
+
+
 def joint():
     r = load('injoint'); d = {}
     for x in r['confirmation']: d.setdefault(x['case'], {}).setdefault(x['machine'], {})[x['board']] = x
@@ -56,7 +79,7 @@ def leg():
     return md(['Freeze at', 'Board', 'Frozen joint, beyond a planned stop', 'Other joints, beyond a planned stop', 'Supply cut after'], [[f'{x["t"]:.2f} s', x['board'], f'{x["frozen_beyond_mm"]:.1f} mm', f'{x["healthy_beyond_mm"]:.1f} mm', 'never' if x['cut_ms'] is None else f'{x["cut_ms"]:.0f} ms'] for x in load('injoint')['leg']])
 
 
-def all(): return dict(found=found(), emulator=emulator(), cost=cost(), bits=bits(), joint=joint(), leg=leg())
+def all(): return dict(found=found(), cover=cover(), tried=tried(), wires=wires(), stored=stored(), emulator=emulator(), cost=cost(), bits=bits(), joint=joint(), leg=leg())
 
 
 if __name__ == '__main__':

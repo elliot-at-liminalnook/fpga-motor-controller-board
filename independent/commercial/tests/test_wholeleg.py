@@ -151,6 +151,12 @@ class Page(unittest.TestCase):
         self.assertEqual(PG.facts(), dict(knee_legs=10, knee_further_from_the_edge_uncut=10, fell={'as the joint': [5, 9], 'never cut': [2], 'all brakes, never cut': [5, 9, 12]}, healthy_legs=24, stopped_legs=8, stopped_at_most=52, seconds=199, spoiled=[10, 14]))
         x = [r for r in PG.load('well-confirmation')['rows'] if r['stopped']]; self.assertEqual(sorted(round(r['most_track'] if r['job'] == 'step down' else r['most_cross'], 3) for r in x), [.066, .067, .068, .101, .101, .101, .101, .102])
 
+    def test_the_fault_that_defeats_the_reset(self):
+        """The page: 12 fresh legs, the branch trips by itself in under 1 ms, the cut changes nothing, 4 fell."""
+        x = PG.load('left_on')['rows']; a, b = ({r['leg']: r for r in x if r['stop'] == s} for s in ('as the joint', 'never cut')); self.assertEqual(len(a), 12); self.assertFalse(set(a) & {r['leg'] for r in PG.load('fault-confirmation')['rows']})
+        for l in a: self.assertLess(min(t for t, _, w in b[l]['log'] if w == 'branch voltage lost'), 1.); self.assertEqual([a[l][k] for k in ('fell_ms', 'edge_mm', 'reach_mm')], [b[l][k] for k in ('fell_ms', 'edge_mm', 'reach_mm')])
+        self.assertEqual(sum(PG.ended(r) not in ('stands', 'rocks') for r in a.values()), 4)
+
     def test_nothing_is_missing(self):
         d = PG.load('fault-confirmation'); legs = {r['leg'] for r in d['rows']}; self.assertEqual(len(legs), d['legs'])
         for l in legs:

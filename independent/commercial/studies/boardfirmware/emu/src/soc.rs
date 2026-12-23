@@ -50,11 +50,11 @@ pub struct Done { pub out: Vec<u8>, pub cycles: u64, pub answer: Option<(u32, Ve
 pub struct Soc {
     pub cycles: u64, pub code_written: bool, pub stall_cycles: u64, pub pwm_count_read: Option<u32>, pub can_tx: Vec<CanFrame>,
     pub tape: Vec<Record>, pub at: usize, pub done: Vec<Done>, pub in_step: bool, begun: u64, pub faults: Vec<String>, pub fed: u64, pub freeze_timer: bool,
-    regs: HashMap<u32, u32>, conv: [Option<(u64, u32)>; 3], fifo: [VecDeque<(u32, u32, Vec<u8>)>; 3], waiting: VecDeque<(u32, u32, Vec<u8>)>, bus: usize, stamp: Option<u32>, get: [u32; 3], sent: Option<(u32, Vec<u8>)>, ticks: u64, t6: Option<u64>, watchdog: bool,
+    regs: HashMap<u32, u32>, conv: [Option<(u64, u32)>; 3], fifo: [VecDeque<(u32, u32, Vec<u8>)>; 3], waiting: VecDeque<(u32, u32, Vec<u8>)>, bus: usize, stamp: Option<u32>, get: [u32; 3], sent: Option<(u32, Vec<u8>)>, ticks: u64, t6: Option<u64>, watchdog: bool, coil_start: HashMap<u32, u64>, held: HashMap<(u32, u32), (u64, u32)>,
 }
 impl Soc {
     pub fn new(_: Board) -> Self {
-        Soc { cycles: 0, code_written: false, stall_cycles: 0, pwm_count_read: None, can_tx: vec![], tape: vec![], at: 0, done: vec![], in_step: false, begun: 0, faults: vec![], fed: 0, freeze_timer: false, regs: HashMap::new(), conv: [None; 3], fifo: Default::default(), waiting: VecDeque::new(), bus: 0, stamp: None, get: [0; 3], sent: None, ticks: 0, t6: None, watchdog: false }
+        Soc { cycles: 0, code_written: false, stall_cycles: 0, pwm_count_read: None, can_tx: vec![], tape: vec![], at: 0, done: vec![], in_step: false, begun: 0, faults: vec![], fed: 0, freeze_timer: false, regs: HashMap::new(), conv: [None; 3], fifo: Default::default(), waiting: VecDeque::new(), bus: 0, stamp: None, get: [0; 3], sent: None, ticks: 0, t6: None, watchdog: false, coil_start: HashMap::new(), held: HashMap::new() }
     }
     pub fn set_bus_voltage(&mut self, _: f32) {}
     pub fn attach_motor(&mut self, _: f32) {}
@@ -96,10 +96,16 @@ impl Soc {
     fn look_out(&self) -> Vec<u8> {
         let level = |port: usize, n: u32| u8::from(self.pin(port, n).0 == 1 && self.reg(GPIO[port] + 0x14) >> n & 1 == 1);
         let mut o: Vec<u8> = COILS.iter().map(|&(t, ch, port, n, af)| {
-            let (arr, ccr) = (self.reg(t + 0x2c) + 1, self.reg(t + 0x34 + 4 * ch)); let on = self.pin(port, n) == (2, af) && self.clocked(t) && self.reg(t + 0x44) >> 15 & 1 == 1 && self.reg(t + 0x20) >> (4 * ch) & 1 == 1 && self.reg(t + 0x18) >> (8 * ch) & 0x73 == 0x60;
+            let (arr, ccr) = (self.reg(t + 0x2c) + 1, self.compare(t, ch)); let on = self.pin(port, n) == (2, af) && self.clocked(t) && self.reg(t + 0x44) >> 15 & 1 == 1 && self.reg(t + 0x20) >> (4 * ch) & 1 == 1 && self.reg(t + 0x18) >> (8 * ch) & 0x73 == 0x60;
             if !on || ccr == 0 { 0 } else if ccr >= arr { 2 } else if (ccr * 3).abs_diff(arr) < 30 { 1 } else { 9 } }).collect();
         for first in [12, 0, 4, 8] { for i in 0..4 { o.push(level(3, first + i)); } }
         for n in 0..5 { o.push(level(4, n)); } o
+    }
+    /// The compare value the timer works with. With preload (OCxPE, bit 3) a new one waits for the end of the period: RM 31.7.7, 31.8.6.
+    fn compare(&self, t: u32, ch: u32) -> u32 {
+        let new = self.reg(t + 0x34 + 4 * ch); if self.reg(t + 0x18) >> (8 * ch) & 8 == 0 { return new; }
+        let period = u64::from(self.reg(t + 0x28) + 1) * u64::from(self.reg(t + 0x2c) + 1); let turn = |c: u64| c.saturating_sub(self.coil_start.get(&t).copied().unwrap_or(0)) / period;
+        match self.held.get(&(t, ch)) { Some(&(at, old)) if turn(at) == turn(self.cycles) => old, _ => new }
     }
     fn finish(&mut self) {
         if !self.waiting.is_empty() || self.fifo.iter().any(|f| !f.is_empty()) { self.fault("frames left when the step began".into()); }
@@ -120,6 +126,7 @@ impl Soc {
             _ if a == TIM2 + 0x10 => rec.map_or(0, |r| (0..4).filter(|&i| self.edge_ok(i)).map(|i| r.edge[i].0 << (i + 1)).sum()),
             _ if (TIM2 + 0x34..TIM2 + 0x44).contains(&a) => { let i = ((a - TIM2 - 0x34) / 4) as usize; if self.edge_ok(i) { rec.map_or(0, |r| r.edge[i].1) } else { 0 } }
             _ if a == GPIO[2] + 0x10 => rec.map_or(0, |r| (0..5).filter(|n| self.pin(2, 7 + n).0 == 0).map(|n| (r.pins >> n & 1) << (7 + n)).sum()),
+            _ if a == GPIO[4] + 0x10 => rec.map_or(0, |r| (5..7).filter(|n| self.pin(4, *n).0 == 0).map(|n| (r.pins >> n & 1) << n).sum()),
             _ if a == RCC => stored | (stored >> 16 & 1) << 17 | (stored >> 24 & 1) << 25 | 0x500,
             _ if a == RCC + 8 => (stored & !0xc) | (stored & 3) << 2,
             _ if CAN.iter().any(|c| a == c + 0x18) => stored,
@@ -146,6 +153,7 @@ impl Soc {
             if a == ADC[k] + 8 { if v & 4 != 0 && self.reg(a) & 1 != 0 && self.reg(ADC[0] + 0x308) >> 16 & 3 == 3 { self.conv[k] = Some((self.cycles, 0)); } self.regs.insert(a, v & !(1 << 31 | 4)); return; }
         }
         if a == TIM6 + 0x10 { if self.timer6() == 1 { self.ticks += 1; if self.at < self.tape.len() && self.full_speed() { self.in_step = true; self.begun = self.cycles; } } return; }
+        for (t, ch, ..) in COILS { if a == t && v & 1 == 1 && self.reg(a) & 1 == 0 { self.coil_start.insert(t, self.cycles); } if a == t + 0x34 + 4 * ch && v != self.reg(a) { let old = self.compare(t, ch); self.held.insert((t, ch), (self.cycles, old)); } }
         if a == TIM6 && v & 1 == 1 && self.reg(a) & 1 == 0 { self.t6 = Some(self.cycles); }
         if a == IWDG && v == 0xaaaa { self.fed = self.cycles; if self.in_step { self.finish(); } }
         if a == IWDG && v == 0xcccc { self.watchdog = true; self.fed = self.cycles; }

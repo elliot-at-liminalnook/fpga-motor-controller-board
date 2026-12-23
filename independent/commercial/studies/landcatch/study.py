@@ -13,8 +13,13 @@ def at(j): return lambda m: -.010 + .160 * (j + m['late']) / MOMENTS
 
 def worst(stream, units, v, kind, concept, tweak=None):
     """Worst outcome of each machine over the moments, and the paired peaks."""
-    units = list(units); o = M.go([p for j in range(MOMENTS) for p in M.lanes(stream, units, v, kind, concept, tweak, at(j))]); rank = np.array([ORDER.index(x) for x in M.verdict(o)]).reshape(MOMENTS, -1); q = lambda k: o[k].reshape(MOMENTS, -1).max(0)
-    return dict(v=v, kind=kind, concept=concept if isinstance(concept, str) else '', n=len(units), worst=rank.max(0).tolist(), runs_held=int((rank == 0).sum()), runs=rank.size, vstop=[round(float(x), 3) for x in q('O_VSTOP')], ground=[round(float(max(a, b))) for a, b in zip(q('O_GPEAK'), q('O_GPRE'))], leg=[round(float(x)) for x in q('O_JPEAK')], gear=[round(float(x)) for x in q('O_GEARPK')],
+    return gather([M.lanes(stream, units, v, kind, concept, tweak, at(j)) for j in range(MOMENTS)], units, v, kind, concept)
+
+
+def gather(sets, units, v, kind, concept):
+    """One set of runs per moment, the machines in the same order in each."""
+    units = list(units); o = M.go([p for s in sets for p in s]); rank = np.array([ORDER.index(x) for x in M.verdict(o)]).reshape(MOMENTS, -1); q = lambda k: o[k].reshape(MOMENTS, -1).max(0)
+    return dict(v=v, kind=kind, concept=concept if isinstance(concept, str) else '', n=len(units), worst=rank.max(0).tolist(), hits=[u for u, x in zip(units, rank.max(0)) if x == 4], runs_held=int((rank == 0).sum()), runs=rank.size, vstop=[round(float(x), 3) for x in q('O_VSTOP')], ground=[round(float(max(a, b))) for a, b in zip(q('O_GPEAK'), q('O_GPRE'))], leg=[round(float(x)) for x in q('O_JPEAK')], gear=[round(float(x)) for x in q('O_GEARPK')], plate=round(1e3 * float(q('O_PLATE').max()), 1),
                 fold=round(1e3 * float(q('O_SMAXF').max()), 1), brake_J=round(float(q('O_BWORK').max()), 2), brake_rad_s=round(float(q('O_BSPEED').max()) * M.N / M.REACH), amps=round(float(q('O_IPEAK').max())), winding_J=round(float(q('O_WHEAT').max()), 1), block_J=round(float(q('O_AWORK').max()), 1), friction_J=round(float(q('O_UWORK').max()), 1), err=float(o['O_ERR'].max()))
 
 
@@ -48,7 +53,7 @@ def tune(which):
     for name in which:
         for size, f in TUNE[name]:
             for v in (1.2, 1.8):
-                rs = [worst('tune', range(24), v, k, f) for k in (1, 3)]; out.append(dict(concept=name, size=size, v=v, gone=count(rs[0]), wrong=count(rs[1]), ground=float(np.median(rs[0]['ground'] + rs[1]['ground'])), leg=max(rs[0]['leg'] + rs[1]['leg']), vstop=max(rs[0]['vstop'] + rs[1]['vstop'])))
+                rs = [worst('tune', range(24), v, k, f, lambda p, m: p.update(H=4e-5)) for k in (1, 3)]; out.append(dict(concept=name, size=size, v=v, gone=count(rs[0]), wrong=count(rs[1]), ground=float(np.median(rs[0]['ground'] + rs[1]['ground'])), leg=max(rs[0]['leg'] + rs[1]['leg']), vstop=max(rs[0]['vstop'] + rs[1]['vstop'])))
                 print(name, size, v, 'gone', count(rs[0]), 'wrong', count(rs[1]), 'ground', out[-1]['ground'], 'leg', out[-1]['leg'], 'vstop', out[-1]['vstop'], flush=True)
     (M.OUT / 'parts').mkdir(parents=True, exist_ok=True); (M.OUT / 'parts' / f"tune-{'-'.join(which).replace(' ', '_')}.json").write_text(json.dumps(out))
 
@@ -61,7 +66,7 @@ def limits(bad, n, conf=.95):
 
 def merge(name, *patterns, skip=lambda f, r: False):
     """Joins the parts of one table. Parts with the same speed, fault and concept hold different machines."""
-    rows = {}; sums = ('n', 'runs', 'runs_held'); lists = ('worst', 'vstop', 'ground', 'leg', 'gear')
+    rows = {}; sums = ('n', 'runs', 'runs_held'); lists = ('hits', 'worst', 'vstop', 'ground', 'leg', 'gear')
     for f in sorted(x for p in patterns for x in (M.OUT / 'parts').glob(p)):
         for r in json.loads(f.read_text()):
             k = (r['concept'], r['v'], r['kind'])
@@ -77,7 +82,7 @@ def merge(name, *patterns, skip=lambda f, r: False):
 if __name__ == '__main__':
     a = sys.argv[1:]
     if a[0] == 'tune': tune(a[1].split(','))
-    elif a[0] == 'pick': cs = list(M.CONCEPTS); i = int(a[1]); table('pick', range(24), cs[i // 4 * 5:i // 4 * 5 + 5], (SPEEDS[i % 4],), (1, 2, 3, 4), f'pick-{i:02d}.json')
+    elif a[0] == 'pick': cs = list(M.CONCEPTS); i = int(a[1]); table('pick', range(24), cs[i // 4 * 5:i // 4 * 5 + 5], (SPEEDS[i % 4],), (1, 2, 3, 4), f'pick-{i:02d}.json', 4e-5)
     elif a[0] == 'part': stream, lo, hi, v, kinds, out, *cs = a[1:]; table(stream, range(int(lo), int(hi)), cs, [float(x) for x in v.split(',')], [int(k) for k in kinds.split(',')], out, 4e-5)      # twice the step: step.py measures what that changes
     elif a[0] == 'healthy': rows = [healthy(a[1], range(int(a[2])), v, c) for c in a[4:] or ['nothing'] for v in SPEEDS]; (M.HERE / 'results' / a[3]).write_text(json.dumps(rows)); [print(r['concept'], r['v'], r['hit'], np.median(r['fold']), max(r['fold']), np.median(r['ground']), max(r['ground']), r['block_J']) for r in rows]
     elif a[0] == 'tuned': rows = [r for f in sorted((M.OUT / 'parts').glob('tune-*.json')) for r in json.loads(f.read_text())]; (M.HERE / 'results/tune.json').write_text('[\n' + ',\n'.join(json.dumps(r) for r in rows) + '\n]\n'); print(len(rows))

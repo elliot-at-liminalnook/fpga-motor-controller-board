@@ -31,6 +31,7 @@ static void pins(void) {
   GPIOD->ODR = 0; GPIOE->ODR = 0;                                                           /* every order low: brakes closed, drives in reset, supply off. Outside pull-downs say the same until here */
   EACH(n, 16) { pin(GPIOD, n, 1, 0, 0); }                                                   /* PD0-3 second reset, 4-7 permit, 8-11 stop wire, 12-15 brake minus */
   EACH(n, 5) { pin(GPIOE, n, 1, 0, 0); }                                                    /* PE0 alive, 1 start, 2 precharge, 3 branch, 4 contactor */
+  pin(GPIOE, 5, 0, 0, 2); pin(GPIOE, 6, 0, 0, 2);                                            /* start button: PE5 high while pressed, PE6 high while not */
   for (uint32_t n = 7; n < 12; ++n) { pin(GPIOC, n, 0, 0, 2); }                              /* PC7 run, 8 and 9 delays, 10 button loop, 11 clamp gate. Pulled low: a broken wire reads "not running" and "pressed" */
   EACH(n, 4) { pin(GPIOA, n, 2, 1, 2); }                                                    /* PA0-3 health pulses, TIM2 */
   pin(GPIOC, 6, 2, 2, 2); pin(GPIOB, 6, 2, 2, 2); pin(GPIOA, 8, 2, 6, 2); pin(GPIOA, 15, 2, 2, 2);                           /* angles: TIM3, TIM4, TIM1, TIM8 */
@@ -39,11 +40,17 @@ static void pins(void) {
   EACH(n, 6) { pin(GPIOC, n, 3, 0, 0); } pin(GPIOB, 0, 3, 0, 0); pin(GPIOB, 1, 3, 0, 0); pin(GPIOB, 2, 3, 0, 0); pin(GPIOB, 11, 3, 0, 0); pin(GPIOA, 4, 3, 0, 0); pin(GPIOA, 5, 3, 0, 0);
   for (uint32_t n = 7; n < 11; ++n) { pin(GPIOE, n, 3, 0, 0); }
 }
+/* PWM mode 1, and the compare register takes effect at once. With preload (bit 3) an order to close a brake waited for the end of the 5 ms period. RM 31.7.7 and 31.8.6, OC1PE */
+#ifdef SB_OLD_PRELOAD
+#define COIL_MODE 0x68u
+#else
+#define COIL_MODE 0x60u
+#endif
 static void timers(void) {
   TIM2->PSC = 170 - 1; TIM2->ARR = 0xffffffffu; TIM2->CCMR1 = 0x3131; TIM2->CCMR2 = 0x3131; TIM2->CCER = 0xbbbb; TIM2->EGR = 1; TIM2->SR = 0; TIM2->CR1 = 1;     /* 1 MHz, four captures on both edges, filter 8 clocks. RM 30.4.6 */
   EACH(i, SB_JOINTS) { TIM_TypeDef *t = ANGLE[i]; t->PSC = 4 - 1; t->ARR = 0xffff; t->CCMR1 = 0x3231; t->CCER = 0x0031; t->SMCR = 5u << 4 | 4u; t->EGR = 1; t->SR = 0; t->CR1 = 1; }      /* 42.5 MHz, pulse measurement: RM 30.4.8 */
   TIM_TypeDef *const coil[3] = {TIM15, TIM16, TIM17};
-  EACH(i, 3) { TIM_TypeDef *t = coil[i]; t->PSC = 170 - 1; t->ARR = 5000 - 1; t->CCMR1 = i ? 0x0068 : 0x6868; t->CCER = i ? 1 : 0x11; t->CCR1 = 0; if (!i) { t->CCR2 = 0; } t->BDTR = TIM_BDTR_MOE; t->EGR = 1; t->CR1 = 1; }      /* 200 Hz */
+  EACH(i, 3) { TIM_TypeDef *t = coil[i]; t->PSC = 170 - 1; t->ARR = 5000 - 1; t->CCMR1 = i ? COIL_MODE : COIL_MODE << 8 | COIL_MODE; t->CCER = i ? 1 : 0x11; t->CCR1 = 0; if (!i) { t->CCR2 = 0; } t->BDTR = TIM_BDTR_MOE; t->EGR = 1; t->CR1 = 1; }      /* 200 Hz */
   TIM6->PSC = 170 - 1; TIM6->ARR = 500 - 1; TIM6->EGR = 1; TIM6->SR = 0; TIM6->CR1 = 1;      /* the step: 0.5 ms */
 }
 static int converters(void) {
@@ -89,7 +96,7 @@ static void look(void) {
   uint16_t v[3][6]; uint32_t n[3] = {0, 0, 0}; static const uint8_t want[3] = {6, 6, 4}; EACH(k, 3) EACH(i, 6) { v[k][i] = 0; }      /* a converter that says nothing reads 0 V everywhere, and that stops the joint */
   EACH(k, 3) { ADCS[k]->CR |= ADC_CR_ADSTART; }
   raw.now_us = TIM2->CNT; const uint32_t seen = TIM2->SR; TIM2->SR = ~(seen & 0x1eu); const uint32_t in = GPIOC->IDR >> 7;
-  raw.pins = (uint8_t)(in & 31u);
+  raw.pins = (uint8_t)((in & 31u) | (GPIOE->IDR >> 5 & 3u) << 5);
   volatile const uint32_t *const cap = &TIM2->CCR1;
   EACH(i, SB_JOINTS) {
     sb_raw_joint *j = &raw.j[i]; j->edge_new = (uint16_t)(seen >> (i + 1) & 1u); j->edge_us = cap[i];

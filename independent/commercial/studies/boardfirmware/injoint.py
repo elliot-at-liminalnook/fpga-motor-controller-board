@@ -10,7 +10,7 @@ from ...joint.cases import faults, play, report, scoring, work
 from . import board
 from .board import HERE, WORK, bm
 CASES = ('drive program frozen', 'strong wrong voltage', 'motor angle sensor slipped', 'robot computer silent', 'health wire stuck healthy', 'watcher program frozen', 'joint angle sensor dead', 'drive answers nothing', 'output stage ignores off', 'drive repeats its last answer')
-KEEP = 'case machine job state phase outcome first_text noticed_ms moved_mm beyond_healthy_mm wrong_mm off_path_mm held peak_v why'.split(); PIECES = WORK / 'pieces'; N = dict(development=3, confirmation=6)
+KEEP = 'case machine job state phase outcome first_text noticed_ms moved_mm beyond_healthy_mm wrong_mm off_path_mm held peak_v why'.split(); PIECES = WORK / 'pieces'; N = dict(development=3, confirmation=7); FIRST = dict(development=0, confirmation=9100)      # confirmation: machines nobody had opened, drawn after the last change of a rule. The six of the version before (0 to 5 of another draw) are not used again
 
 
 class Bay(play.Bay):
@@ -27,10 +27,10 @@ class Bay(play.Bay):
 
 
 def piece(stream, unit):
-    s = play.strikes(stream, N[stream])[unit]; rows = []
+    s = play.strikes(stream, N[stream])[unit]; s = replace(s, unit=FIRST[stream] + unit); rows = []
     for program in (False, True):
         b = Bay(stream, s); b.program = program; free = b.free(); plan = b.stop(s.t); z = scoring.score(plan, None, t0=s.t)
-        rows.append(dict(board='program' if program else 'model', case='nothing wrong', machine=unit, job=s.job, state=s.state, stopped=free.stopped_t is not None, planned_stop_mm=z['moved_mm']))
+        rows.append(dict(board='program' if program else 'model', case='nothing wrong', machine=s.unit, job=s.job, state=s.state, stopped=free.stopped_t is not None, planned_stop_mm=z['moved_mm']))
         for c in CASES: r = b.play(faults.CASES[c]); rows.append(dict(board=rows[-1]['board'], **{k: r.get(k) for k in KEEP})); print(rows[-1], flush=True)
     PIECES.mkdir(parents=True, exist_ok=True); rows.insert(0, dict(program_sha256=board.source())); (PIECES / f'{stream}-{unit}.json').write_text(json.dumps(report.tidy(json.loads(json.dumps(rows, default=float)))))
 
@@ -39,10 +39,10 @@ MOMENTS = (.65, .75, .85)
 def legs(moment):
     rows = []
     for t in (moment,):
-        for name in ('model', 'program', 'program, old cut rule'):
+        for name in ('model', 'program', 'program, later cut'):
             def go(**k):
                 r = core.Rig(leg.THREE, machines=leg.machines({}), **k)
-                if name != 'model': board.fit(r, defines=('SB_OLD_CUT',) if 'old' in name else ())
+                if name != 'model': board.fit(r, defines=('SB_LATE_CUT',) if 'later' in name else ())
                 try: return r.run(t + .45)
                 finally: r.close()
             good = go(stop_at=t); r = go(faults=[replace(leg.FROZEN, t=t, joint=1)]); z = [scoring.score(r, good, joint=i, t0=t) for i in range(3)]

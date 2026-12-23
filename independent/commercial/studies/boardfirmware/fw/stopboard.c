@@ -161,10 +161,16 @@ void sb_step(sb *s, const sb_raw *in, sb_out *out) {
   if (s->volts <= 5) { extra = 0; }
   s->n_extra = extra > c->clamp_extra_a ? (uint16_t)(s->n_extra < 0xffff ? s->n_extra + 1 : 0xffff) : 0;
   b.run = in->pins & PIN_RUN; b.d1 = (in->pins & PIN_D1) != 0; b.loop = (in->pins & PIN_LOOP) != 0; b.live = s->volts >= 20; b.flow = amps > .5f; const int whole = (s->g.stage ^ s->g.guard) == ~0u; b.on = s->g.stage == B_ON && whole; b.go = GONE(s->g.go); b.cutting = s->g.cutting || !whole;
-  b.clamp = s->n_extra > 40 || ((in->pins & PIN_CLAMP) && s->volts < c->clamp_on_v - 1.5f); b.rail = volts_of(in->v24, 40.f) > 28 || volts_of(in->v12, 20.f) > 14; b.start_ask = s->start_ask; b.stop_ask = s->stop_ask; b.sound = s->sound; b.full = s->g.n_step > c->charge;
+  b.clamp = s->n_extra > 40 || ((in->pins & PIN_CLAMP) && s->volts < c->clamp_on_v - 1.5f); b.rail = volts_of(in->v24, 40.f) > 28 || volts_of(in->v12, 20.f) > 14; b.start_ask = s->start_ask; b.stop_ask = s->stop_ask; b.sound = s->sound; b.no = (in->pins & PIN_NO) != 0; b.nc = (in->pins & PIN_NC) != 0; b.full = s->g.n_step > c->charge;
   uint8_t idle = 1, cut = 0;
   EACH(i) {
+#ifdef SB_OLD_COUNT
     if (i >= joints) { ++done; continue; }
+#else
+    const uint32_t a = s->d[i].stage; const int off = a == S_OFF || a == S_RESET || (a ^ s->d[i].guard) != 0xffffffffu;      /* sb_wires: brake closed, drive in reset */
+    if (i >= joints && off) { ++done; continue; }                                            /* no such joint */
+    if (i >= joints) { s->sound = b.sound = 0; }                                             /* found in review: one wrong bit in the number of joints left running drives awake with no rule looking at them */
+#endif
     const sb_raw_joint *x = &in->j[i]; sb_watch *w = &s->w[i]; sb_dj *d = &s->d[i];
     /* health wire. A 32 bit microsecond counter: the age is right across its wrap, and `old` remembers an edge that is so old that the counter has gone round */
     uint32_t age = in->now_us - x->edge_us; if (age > 0xfffffc00u) { age = 0; }                /* an edge just after the clock was read */

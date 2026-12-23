@@ -9,10 +9,16 @@ from .board import HERE, Raw
 
 
 def ask(raw, joints=1):
-    """The same readings with a robot computer that keeps asking for a start and for open brakes, in every step."""
-    x = Raw.from_buffer_copy(raw); k = min(x.n, board.NF - 2)
+    """The same readings with a robot computer that keeps asking for a start and for open brakes, in every step. The branch has its voltage and the run latch is set, so that nothing but the program stands in the way: a recording shows a branch that went dead after the stop."""
+    x = Raw.from_buffer_copy(raw); x.branch = board.adc(37.8, 66.); x.pins |= board.RUN; k = min(x.n, board.NF - 2)
     for f, (i, d) in zip(list(x.f)[k:k + 2], (board.told(board.START), board.told(board.OPEN | (1 << joints) - 1))): f.id, f.us, f.len = i, x.now_us, len(d); f.d[:len(d)] = d
     x.n = k + 2; return bytes(x)
+
+
+def tick(raw, n):
+    """A new step counter in each drive's answer. Without it the board takes them for the same answer, sent again."""
+    for f in raw.f[:raw.n]:
+        if f.id >> 8 & 127 and not f.id & 127 and f.len > 4: f.d[f.len - 4:f.len] = list((n & 0xffffffff).to_bytes(4, 'little'))
 
 
 def sweep(p, tape, k, n, modes=(0, 1, 2), asking=False):
@@ -35,14 +41,55 @@ def where(bit):
     return f'watcher or the rest, byte {b - ct.sizeof(board.Db)}'
 
 
-def limits(p, tape, k):
-    """One wrong bit in the stored limits while the joint runs: how long until the checksum closes the brake?"""
-    q = board.Program(p.cfg); raws = [Raw.from_buffer_copy(raw) for raw, _, _ in tape[:k + 80]]; n = ct.sizeof(board.Cfg); cfg = q.cfg = board.Cfg.from_buffer_copy(p.cfg); q.L.sb_init(q.s, cfg)
+def safe(o, i): return not (o.brake_hi[i] and o.brake_lo[i]), bool(o.reset[i] or not o.permit[i] or not o.stop_ok[i])      # brake closed, drive told to let go
+
+
+def limits(defines=()):
+    """One wrong bit in the stored limits while FOUR joints run and everything else is healthy: how long until every brake is closed, and until every drive is told to let go? The first version asked only for the brake, and only with one joint."""
+    from .emulate import crowd
+    t, cfg0, _ = crowd('calm', 200); k = 1100; raws = [Raw.from_buffer_copy(raw) for raw, _, _ in t]; n = ct.sizeof(board.Cfg); cfg = board.Cfg.from_buffer_copy(cfg0); q = board.Program(cfg, defines)
     for x in raws[:k]: q.step(x)
-    keep, good = bytes(q.s), bytes(cfg); late = []; missed = 0
+    keep, good = bytes(q.s), bytes(cfg); late = [[], []]; missed = [0, 0]; bits = []
     for b in range(8 * n):
-        ct.memmove(q.s, keep, len(keep)); d = bytearray(good); d[b // 8] ^= 1 << b % 8; ct.memmove(ct.byref(cfg), bytes(d), n); at = next((i for i, x in enumerate(raws[k:]) if not (lambda o: o.brake_hi[0] and o.brake_lo[0])(q.step(x))), None); missed += at is None; late.append(.5 * at if at is not None else 0)
-    return dict(bits=8 * n, missed=missed, longest_ms=max(late), hand_ms=.5 * (2 * ((n + 3) // 4)), bytes=n)
+        ct.memmove(q.s, keep, len(keep)); d = bytearray(good); d[b // 8] ^= 1 << b % 8; ct.memmove(ct.byref(cfg), bytes(d), n); at = [None, None]
+        for i, x in enumerate(raws[k:]):
+            o = q.step(x); s = [safe(o, v) for v in range(4)]
+            for m in (0, 1):
+                if not all(y[m] for y in s): at[m] = None                       # it must also stay so
+                elif at[m] is None: at[m] = i
+        for m in (0, 1): missed[m] += at[m] is None; late[m].append(.5 * (at[m] or 0))
+        if None in at: bits.append(f'{next(f for f, _ in reversed(board.Cfg._fields_) if getattr(board.Cfg, f).offset <= b // 8)} bit {b - 8 * next(getattr(board.Cfg, f).offset for f, _ in reversed(board.Cfg._fields_) if getattr(board.Cfg, f).offset <= b // 8)}')
+    hand = .5 * (2 * ((n + 3) // 4)); return dict(bits=8 * n, joints=4, brake_missed=missed[0], drive_missed=missed[1], which=bits[:12], brake_closed_ms=max(late[0]), hand_ms=hand, drive_let_go_ms=max(late[1]), hand_let_go_ms=hand + 45.5, bytes=n)
+
+
+def loose(defines=(), joints=4, length=5000):
+    """A planned stop, then ONE wire on the readback pins or the start button gives way and comes back, once, for 1 ms to 2 s, while the robot computer asks for a start in every step. The run latch follows the program and the loop as the chip would. Nobody is at the button, so no drive may wake.
+    `late`: the same at power-up, where one supply comes later than the processor."""
+    from .emulate import crowd
+    t, cfg, _ = crowd('calm', 8); base = 1106; good = [Raw.from_buffer_copy(flips) for flips in (ask(t[base][0], joints), ask(t[base + 1][0], joints))]; stop = Raw.from_buffer_copy(t[base][0]); i, d = board.told(board.STOP); stop.n = 1; stop.f[0].id, stop.f[0].len = i, 8; stop.f[0].d[:8] = d
+    names = {1: 'run latch', 2: 'first delay', 4: 'second delay', 8: 'stop button loop', 16: 'clamp gate', board.NO: 'start button, pressed contact', board.NC: 'start button, released contact', board.NO | board.NC: 'start button, common wire'}; rows = []
+    def go(pins_at, power=True):
+        p = board.Program(cfg, defines); latch = power; woke = opened = None
+        if power:
+            for raw, _, _ in t[:base]: p.step(Raw.from_buffer_copy(raw))
+            p.step(stop)
+        for k in range(length):
+            x = good[k % 2]; x.now_us = 1000 + 500 * (base + 1 + k)
+            for q in x.j: q.edge_us = x.now_us - 100
+            tick(x, base + 1 + k)
+            pins = pins_at(k, 6 | 8 | board.NC); latch = (latch or bool(p.out.start)) and bool(pins & 8); x.pins = pins & 254 | (0 if pins & 256 else 1 if pins & 512 else latch); o = p.step(x)
+            if k > 300 or not power:
+                if woke is None and any(not o.reset[v] and o.stop_ok[v] for v in range(joints)): woke = .5 * k
+                if opened is None and any(o.brake_hi[v] and o.brake_lo[v] for v in range(joints)): opened = .5 * k
+        return woke, opened
+    for bit, name in names.items():
+        for ms in (1, 20, 50, 90, 105, 150, 500, 2000):
+            for level in (0, 1):
+                f = lambda k, pins: ((pins & ~bit if level == 0 else pins | bit) | (256 << level if bit == 1 else 0)) if 400 <= k < 400 + 2 * ms else pins
+                w, o = go(f); rows.append(dict(wire=name, level=level, ms=ms, drive_woke=w is not None, brake_opened=o is not None))
+    late = [dict(supply=n, ms=ms, drive_woke=(r := go(lambda k, pins: pins & ~b if k < 2 * ms else pins, False))[0] is not None, brake_opened=r[1] is not None) for n, b in (('stop button loop', 8), ('start button', board.NC), ('both', 8 | board.NC)) for ms in (5, 50, 115, 500)]
+    press = go(lambda k, pins: pins & ~board.NC | board.NO if 400 <= k < 800 else pins)                                       # a real press must work, else "never starts" would pass
+    return dict(tried=len(rows), woke=[f'{x["wire"]} at {x["level"]} for {x["ms"]} ms' for x in rows if x['drive_woke']], opened=sum(x['brake_opened'] for x in rows), late=len(late), late_woke=[f'{x["supply"]} {x["ms"]} ms late' for x in late if x['drive_woke']], a_real_press_starts=press[0] is not None and press[1] is not None)
 
 
 def one(defines=()):
@@ -59,7 +106,7 @@ def one(defines=()):
             else:
                 late = [x for x in rows if x[2] < 0]; row.update(false_stop=sum(0 <= x[2] < 20 for x in rows), stop_missed=len(late), latest_ms=max([(x[2] - 20) * .5 for x in rows if x[2] >= 20], default=None), usual_ms=sorted((x[2] - 20) * .5 for x in rows if x[2] >= 20)[0] if any(x[2] >= 20 for x in rows) else None, no_reset=sum(x[4] < 0 for x in rows), which=[where(x[0]) if m == 0 else f'reading bit {x[0]}' for x in late][:40])
             row['alive_pin_stopped'] = sum(not x[1] for x in rows); r['sets'].append(row); print(json.dumps(row)[:700], flush=True)
-    if not defines: r['limits'] = limits(p, t, fault - 200); print(r['limits'])
+    if not defines: r['limits'] = limits(); print(r['limits'])
     return r
 
 
@@ -72,7 +119,7 @@ def restarts(every=5, n=700):
 
 
 def main():
-    r = one(); r['program_sha256'] = board.source(); r['restarts'] = restarts(); print(r['restarts']); r['before_the_repair'] = one(('SB_OLD_GO',))['sets']; (HERE / 'results/flips.json').write_text(json.dumps(r, indent=1) + '\n'); return r
+    r = one(); r['program_sha256'] = board.source(); r['restarts'] = restarts(); print(r['restarts']); r['before_the_repair'] = one(('SB_OLD_GO',))['sets']; r['loose'] = loose(); r['loose_before_the_repair'] = loose(('SB_OLD_LOOP',)); r['limits_before_the_repair'] = limits(('SB_OLD_COUNT',)); [print(k, r[k]) for k in ('loose', 'loose_before_the_repair', 'limits_before_the_repair')]; (HERE / 'results/flips.json').write_text(json.dumps(r, indent=1) + '\n'); return r
 
 
 if __name__ == '__main__': main()

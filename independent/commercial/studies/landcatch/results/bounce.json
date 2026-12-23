@@ -1,0 +1,12 @@
+[
+{"concept": "windings + 25 mm block", "v": 1.8, "kind": 1, "n": 48, "count": {"held": 48, "hops": 0, "sinks": 0, "soft": 0, "hit": 0}, "leg": 481},
+{"concept": "windings + 25 mm block", "v": 1.8, "kind": 3, "n": 48, "count": {"held": 25, "hops": 23, "sinks": 0, "soft": 0, "hit": 0}, "leg": 482},
+{"concept": "windings + TR76-46", "v": 1.8, "kind": 1, "n": 48, "count": {"held": 48, "hops": 0, "sinks": 0, "soft": 0, "hit": 0}, "leg": 481},
+{"concept": "windings + TR76-46", "v": 1.8, "kind": 3, "n": 48, "count": {"held": 24, "hops": 24, "sinks": 0, "soft": 0, "hit": 0}, "leg": 565},
+{"concept": "brake + windings + 25 mm block", "v": 1.8, "kind": 1, "n": 48, "count": {"held": 0, "hops": 47, "sinks": 1, "soft": 0, "hit": 0}, "leg": 584},
+{"concept": "brake + windings + 25 mm block", "v": 1.8, "kind": 3, "n": 48, "count": {"held": 1, "hops": 47, "sinks": 0, "soft": 0, "hit": 0}, "leg": 555},
+{"concept": "brake + windings + TR76-46", "v": 1.8, "kind": 1, "n": 48, "count": {"held": 0, "hops": 47, "sinks": 1, "soft": 0, "hit": 0}, "leg": 584},
+{"concept": "brake + windings + TR76-46", "v": 1.8, "kind": 3, "n": 48, "count": {"held": 1, "hops": 47, "sinks": 0, "soft": 0, "hit": 0}, "leg": 555},
+{"concept": "brake 300 ms later + windings + TR76-46", "v": 1.8, "kind": 1, "n": 48, "count": {"held": 48, "hops": 0, "sinks": 0, "soft": 0, "hit": 0}, "leg": 484},
+{"concept": "brake 300 ms later + windings + TR76-46", "v": 1.8, "kind": 3, "n": 48, "count": {"held": 28, "hops": 20, "sinks": 0, "soft": 0, "hit": 0}, "leg": 460}
+]

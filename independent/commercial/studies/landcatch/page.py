@@ -20,8 +20,8 @@ def three(d, c, v): return f"{max(d[c, v, k]['count']['hit'] for k in (1, 2))} /
 def score():
     d = index(load('score.json')); b = index(load('built.json')); vs = sorted({k[1] for k in d}); out = []
     for c, n in list(NAME.items()) + [('brake + windings + TR76-46', 'Planned brake + tied windings + bought block')]:
-        q = d if c in NAME else b; out.append([n] + [three(q, c, v) for v in vs] + [max(q[c, v, k]['leg'][1] for k in (1, 2, 3, 4)) for v in (1.8, 3.0)])
-    return grid(['Concept'] + [f'{v} m/s ({drop(v)} mm)' for v in vs] + ['Largest leg force at 1.8, N', 'at 3.0, N'], out)
+        q = d if c in NAME else b; out.append([n] + [three(q, c, v) for v in vs] + [max(q[c, v, k]['leg'][1] for k in (1, 2, 3, 4)) for v in (1.8, 2.4, 3.0)])
+    return grid(['Concept'] + [f'{v} m/s ({drop(v)} mm)' for v in vs] + ['Largest leg force at 1.8, N', 'at 2.4, N', 'at 3.0, N'], out)
 
 
 def exact():
@@ -64,7 +64,33 @@ def sums(): return grid(['Pencil sum', 'By hand', 'Simulated', 'Allowed gap'], [
 def reve(): r = load('reve_check.json'); return grid(['Catch starts after'] + [f'{d} ms' for d in r['delay_ms']], [['Revision E'] + r['theirs'], ['Our leg'] + r['ours']])
 
 
-TABLES = dict(reve=reve, score=score, exact=exact, first=first, healthy=healthy, gait=gait, joint=joint, walk=walk, fail=fail, sums=sums)
+FULL = 'brake + windings + TR76-46'; SHORT = {'planned brake + rubber block': 'Brake + 25 mm block', 'windings + rubber block': 'Windings + 25 mm block', 'windings + spring + rubber block': 'Windings + spring + 25 mm block', 'damper + rubber block': 'Damper + 25 mm block', FULL: 'Full set, 46 mm block'}
+
+
+WORSE = {k: v for k, v in SHORT.items() if k != FULL} | {'only TR76-46': '46 mm block alone', 'windings + TR76-46': 'Windings + 46 mm block', FULL: 'Full set'}
+
+
+def rough():
+    d = index(load('rough.json')); cases = list(dict.fromkeys(k[0].split(' | ')[0] for k in d)); vs = sorted({k[1] for k in d}); f = lambda n, c, v, x: max(x(d[k]) for k in d if k[0] == f'{n} | {c}' and k[1] == v)
+    return grid(['Assumption made worse', *WORSE.values(), 'Full set: largest leg force at 1.8, N'], [[n[0].upper() + n[1:]] + [' / '.join(str(f(n, c, v, lambda r: r['count']['hit'])) for v in vs) for c in WORSE] + [f(n, FULL, 1.8, lambda r: r['leg'][1])] for n in cases])
+
+
+def held():
+    d = index(load('score.json')) | index(load('built.json')); return grid(['Held still, of 200 at 1.8 m/s', 'Torque gone', 'Torque stuck', 'Wrong way', 'Gear broken'], [[n] + [d[c, 1.8, k]['count']['held'] for k in (1, 2, 3, 4)] for c, n in SHORT.items()])
+
+
+def bounce(): r = load('bounce.json'); d = index(r); return grid(['Held still, of 48 at 1.8 m/s', 'Torque gone', 'Wrong way'], [[c[0].upper() + c[1:]] + [d[c, 1.8, k]['count']['held'] for k in (1, 3)] for c in dict.fromkeys(x['concept'] for x in r)])
+
+
+def amps():
+    d = index(load('score.json')) | index(load('built.json')); vs = sorted({k[1] for k in d if k[0] == FULL}); return grid(['Largest current in the tied windings, A', *(f'{v} m/s' for v in vs)], [[SHORT[c]] + [max(d[c, v, k]['amps'] for k in (1, 2, 3, 4)) for v in vs] for c in ('windings + rubber block', FULL)])
+
+
+def adds():
+    d = index(load('rough.json')); return grid(['100 machines at 1.8 m/s, nothing made worse', 'Largest leg force, torque gone, N', 'Wrong way, N', 'Gear broken, N', 'Held still, torque gone', 'Wrong way', 'Gear broken'], [[WORSE[c]] + [d['as scored | ' + c, 1.8, k]['leg'][1] for k in (1, 3, 4)] + [d['as scored | ' + c, 1.8, k]['count']['held'] for k in (1, 3, 4)] for c in ('only TR76-46', 'windings + TR76-46', FULL)])
+
+
+TABLES = dict(adds=adds, rough=rough, held=held, bounce=bounce, amps=amps, reve=reve, score=score, exact=exact, first=first, healthy=healthy, gait=gait, joint=joint, walk=walk, fail=fail, sums=sums)
 
 
 def fill(text):

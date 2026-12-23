@@ -1,0 +1,109 @@
+{
+ "what": "changes in decide.h that no rule of prove.py notices, each with our reason. unnoticed.py asks the solver whether they change anything: results/unnoticed.json",
+ "why": {
+  "sb_joint | (((((((s != off) && (s != ready)) && (s != opening)) && (s != run)) && (s != braked)) && (s != limp)) && (s != reset)) | right side gone": "the stage is already reset; only the reason in the log would differ",
+  "sb_joint | (d->n_open < 65535) | always": "the count ends at 10 s, long before its stop",
+  "sb_joint | (d->n_open < 65535) | one step off": "the count ends at 10 s, long before its stop",
+  "sb_joint | (d->n_silent < 65535) | always": "the count ends at 20 ms, long before its stop",
+  "sb_joint | (d->n_silent < 65535) | one step off": "the count ends at 20 ms, long before its stop",
+  "sb_joint | !closed | always": "nothing reads this time while the brake is closed, and a start sets it to 0",
+  "sb_joint | (!d->ran && (d->n_open > 40)) | never": "without pulses the pulse rule closes the brake, without the run latch the latch rule does",
+  "sb_joint | close = 1 | assignment gone": "without pulses the pulse rule closes the brake, without the run latch the latch rule does",
+  "sb_joint | (b->live && b->d1) | left side gone": "a branch without voltage closes the brake anyway",
+  "sb_joint | (b->live && f->logic_odd) | left side gone": "a branch without voltage closes the brake anyway",
+  "sb_joint | (b->on && !b->live) | left side gone": "a branch that is off closes the brake anyway",
+  "sb_branch | ((((s != off) && (s != charge)) && (s != on)) && (s != cut)) | right side gone": "the stage is already cut",
+  "sb_branch | ((d->ack == 166) && !pressed) | left side gone": "the count starts again at the next press, before it is used",
+  "sb_branch | (d->n_ack < 65535) | always": "the press is forgotten at 10 s, long before the stop of the count",
+  "sb_branch | (d->n_ack < 65535) | one step off": "the press is forgotten at 10 s, long before the stop of the count",
+  "sb_branch | ((b->start_ask && (d->ack == 166)) && b->loop) | right side gone": "an open loop has wiped the press a few lines before",
+  "sb_branch | (b->start_ask && (d->ack == 166)) | right side gone": "a real difference: a start asked for in the very step in which the press runs out is still accepted, 0.5 ms after the 10 s"
+ },
+ "changes": [
+  [
+   "sb_joint",
+   "(((((((s != off) && (s != ready)) && (s != opening)) && (s != run)) && (s != braked)) && (s != limp)) && (s != reset))",
+   "right side gone"
+  ],
+  [
+   "sb_joint",
+   "(d->n_open < 65535)",
+   "always"
+  ],
+  [
+   "sb_joint",
+   "(d->n_open < 65535)",
+   "one step off"
+  ],
+  [
+   "sb_joint",
+   "(d->n_silent < 65535)",
+   "always"
+  ],
+  [
+   "sb_joint",
+   "(d->n_silent < 65535)",
+   "one step off"
+  ],
+  [
+   "sb_joint",
+   "!closed",
+   "always"
+  ],
+  [
+   "sb_joint",
+   "(!d->ran && (d->n_open > 40))",
+   "never"
+  ],
+  [
+   "sb_joint",
+   "close = 1",
+   "assignment gone"
+  ],
+  [
+   "sb_joint",
+   "(b->live && b->d1)",
+   "left side gone"
+  ],
+  [
+   "sb_joint",
+   "(b->live && f->logic_odd)",
+   "left side gone"
+  ],
+  [
+   "sb_joint",
+   "(b->on && !b->live)",
+   "left side gone"
+  ],
+  [
+   "sb_branch",
+   "((((s != off) && (s != charge)) && (s != on)) && (s != cut))",
+   "right side gone"
+  ],
+  [
+   "sb_branch",
+   "((d->ack == 166) && !pressed)",
+   "left side gone"
+  ],
+  [
+   "sb_branch",
+   "(d->n_ack < 65535)",
+   "always"
+  ],
+  [
+   "sb_branch",
+   "(d->n_ack < 65535)",
+   "one step off"
+  ],
+  [
+   "sb_branch",
+   "((b->start_ask && (d->ack == 166)) && b->loop)",
+   "right side gone"
+  ],
+  [
+   "sb_branch",
+   "(b->start_ask && (d->ack == 166))",
+   "right side gone"
+  ]
+ ]
+}

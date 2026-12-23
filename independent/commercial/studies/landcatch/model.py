@@ -1,15 +1,16 @@
 """Machines and concepts for the landing-leg study. OUR SIMULATION; every number has its source in SRC. SPDX-License-Identifier: MIT
 
 machine(stream, i)       one leg with its hidden differences. Streams: 'tune' chose the sizes, 'pick' ranked the concepts, 'score' is read once.
+                         RETIRED seeds belong to the first round, scored before the foot plate had an end to its stroke; never use them again.
 CONCEPTS[name](m, g, p)  writes one way of catching into the parameters p; g is this machine's own random source for the part's tolerance.
 """
 import ctypes as C, hashlib, math, os, re, subprocess as sp, zlib
 from pathlib import Path
 import numpy as np
 HERE = Path(__file__).resolve().parent; TOP = HERE.parents[1]; OUT = TOP / 'build/landcatch'
-SEED = {'tune': 71201, 'pick': 71202, 'score': 71203, 'again': 71204}
+SEED = {'tune': 71201, 'pick': 71202, 'score': 71205, 'again': 71206}; RETIRED = {'score, first round': 71203, 'again, first round': 71204}
 SRC = {
-    'leg': '[Rev E] 8 kg body, 12:1, 0.14 m lever, 65 mm of fold, ranges of foot, floor, lever, drag: reve/lab/landing.py bench(); sprung plate 50 g, 28 kN/m, 240 N s/m: docs/rev-e/TOE.md',
+    'leg': '[Rev E] 8 kg body, 12:1, 0.14 m lever, 65 mm of fold, ranges of foot, floor, lever, drag: reve/lab/landing.py bench(); sprung plate 50 g, 28 kN/m, 240 N s/m, 22 mm of stroke: docs/rev-e/TOE.md; [est] 1 MN/m at the end of that stroke',
     'motor': '[doc] ODrive M8325s: 0.083 N.m/A peak, 24 mohm and 9.9 uH per phase, 20 pole pairs (joint/outside/data.py, maker page read 2026-12-22)',
     'rotor': '[est] 0.30 m r^2 = 5.33e-4 kg m2, 0.18 to 0.43. Revision E uses 3.2e-4 for this motor. Not published', 'gear': '[est] friction, play and stiffness as joint/outside/data.py: 1614 N.m/rad +-50 %, 2 to 30 mrad',
     'winding': '[est] 20 to 110 C', 'stop': '[est] rubber-faced stop, 300 kN/m and 300 N s/m', 'notice': '[calc] health wire to brake order 0.17 to 0.29 ms (STOPBOARD.md); a drive that lies is noticed after 2 to 17 ms (Rev E RACK-STOP: 16 to 17 ms after the first freeze, later ones faster)',
@@ -32,7 +33,7 @@ def lib(_c=[]):
 
 def nominal(v=1.2, **kw):
     nr = N / REACH
-    p = dict.fromkeys(P, 0.) | dict(MASS=8., FOOT=.35, PLATE=.05, MROT=(J_M + 1e-5) * nr**2, V0=v, GAP=.002, KGND=6e4, CGND=45., KPL=28e3, CPL=240., KGEAR=1614 / REACH**2, CGEAR=300., PLAY=.010 * REACH, FFIX=.6 / REACH, FLOAD=.12, DRAG=8.,
+    p = dict.fromkeys(P, 0.) | dict(MASS=8., FOOT=.35, PLATE=.05, MROT=(J_M + 1e-5) * nr**2, V0=v, GAP=.002, KGND=6e4, CGND=45., KPL=28e3, CPL=240., KGEAR=1614 / REACH**2, CGEAR=300., PLAY=.010 * REACH, FFIX=.6 / REACH, FLOAD=.12, DRAG=8., P_MAX=.022, P_STOP=1e6,
                                     TRAVEL=.065, KSTOP=3e5, CSTOP=300., WN=32., ZETA=.8, SREF=.025, FMAX=42 * KT * nr, LAG=1e-3, MNOM=8., TFAULT=9., TDET=2.5e-4, B_T0=.02, B_T1=.028, PSI=KT / 1.5 / PP, LQ=L, NR=nr, PP=PP, A_S=1., TEND=.6, H=2e-5)
     p.update(kw); return p
 

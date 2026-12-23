@@ -11,7 +11,7 @@ from .. import stepping as S
 from ..stepping import G, HEAVY, LEG, ARM, NAMES, kind, rb, rm, twin, spec
 HERE = Path(__file__).resolve().parent; WORK = S.TOP / 'build/robotstop'
 RATIO = 15.                                                                         # the virtual joint's gear (joint/outside/PARTS.md)
-SEEDS = dict(development=9101, selection=9102, confirmation=9103, wiring=9104, extra=9105)      # robots of this study only
+SEEDS = dict(development=9101, selection=9102, confirmation=9103, wiring=9104, extra=9105, repeat=9106, crouching=9107, news=9108, bumps=9109)      # robots of this study only. The last four: the repair after review
 KINDS = dict(gentle=0, frozen=1, limp=2); POLICIES = dict(carry=0, brake=1, hold=2, settle=3); STEPPING = dict(nearest=2, finish=3, undo=4)
 # How a stop runs, s after the failure. joint/ and topics/STOPBOARD.md, "How a stop runs". frozen: brake coil off .2 ms, reset 3.5, supply branch cut 13 (joint/results/leg.json).
 # limp: the drive lets go but keeps its health pulses; noticed after 12 ms. gentle: a planned stop or a false alarm: brake first, the drive holds for 45 ms more. These numbers are in plant.cpp, strike()
@@ -107,7 +107,7 @@ def lib():
     _lib.append(L); return L
 
 
-STATE = 't fell tilt tilt_max s rate heard out trips hand_v hand_down hand_sink body_v body_down foot_v work_j reach hit_v hit_t head_v leg_nm slipped low cx cy cz speed hand_v_late dead_branches gaveup lands_l lands_r t0 z'.split()
+STATE = 't fell tilt tilt_max s rate heard out trips hand_v hand_down hand_sink body_v body_down foot_v work_j reach hit_v hit_t head_v leg_nm slipped low cx cy cz speed hand_v_late dead_branches gaveup lands_l lands_r t0 z mute'.split()
 ROWS = 't s roll pitch x y z cx cy cz v fl fr lz rz hl hr cut'.split()
 
 

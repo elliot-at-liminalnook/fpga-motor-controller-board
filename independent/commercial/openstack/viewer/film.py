@@ -110,7 +110,7 @@ def typical(case, machine=None, rows=None, here=None):
     mine = next((x for x in rows if x['machine'] == machine), None); quiet = mine in unseen if mine else not seen; group, key, words = (unseen, 'off_path_mm', OFF) if quiet else (seen, 'beyond_healthy_mm', BEYOND); v = sorted((x[key] for x in group), reverse=True); mid = statistics.median(v); rest = len(seen + unseen) - len(group)
     more = '' if not rest else f' On {rest} more the arm was stopped.' if quiet else f' On {rest} more nobody noticed the fault.'; who = f'{len(group)} machines with this fault' + (' that nobody stopped' if quiet else ''); tail = f'{more} Each machine has its own job and moment.'
     if not mine: return f'The nominal machine. On {who} the middle is {mid:.1f} mm {words}, the worst {v[0]:.1f} mm.' + (' This film goes further than all of them.' if here is not None and not quiet and here > v[0] else '') + tail
-    place = 1 + sum(x > mine[key] for x in v); return (f'The worst of {who}.' if place == 1 else f'Place {place} of {who}, 1 is the worst.') + f' The middle is {mid:.1f} mm {words}, the worst {v[0]:.1f} mm.' + tail
+    place = 1 + sum(x > mine[key] for x in v); return (f'The worst of {who}.' if place == 1 else f'Place {place} of {who}, 1 is the worst.') + f' The middle is {mid:.1f} mm {words}' + ('.' if place == 1 else f', the worst {v[0]:.1f} mm.') + tail
 
 
 NEAR = Path(__file__).resolve().parent / 'neighbours.json'

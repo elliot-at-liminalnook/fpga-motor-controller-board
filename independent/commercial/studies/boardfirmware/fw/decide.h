@@ -16,8 +16,9 @@
 #define T_CUT 8u                             /* 4 ms: reset_to_cut_ms */
 #define T_MOVE 18u                           /* 9 ms */
 #define T_TRUST 40u                          /* 20 ms of good pulses */
+#define T_SEE 40u                            /* 20 ms: OUR CHOICE. That long an awake drive may be without an angle while its brake is closed: 20 angle pulses */
 #define T_READY 20000u                       /* 10 s: OUR CHOICE. A drive with nobody asking it to move does not stay awake against a closed brake */
-#define T_PRESS 200u                         /* 100 ms: a person's press, not a loose contact. OUR CHOICE */
+#define T_PRESS 200u                         /* 100 ms: the start button held on purpose. OUR CHOICE */
 #define T_LOOSE 40u                          /* 20 ms released */
 #define T_ACK 20000u                         /* 10 s: a press is forgotten. OUR CHOICE */
 #define T_LATCH 6u                           /* 3 ms for the run latch to answer the start pulse. OUR CHOICE */
@@ -44,12 +45,17 @@ void sb_joint(sb_dj *d, const sb_fact *f, const sb_bfact *b) {
     next = S_READY; d->n_health = 0u; d->n_silent = 0u; d->n_closed = 0u; d->n_reset = 0u; d->n_good = 0u; d->n_open = 0u; d->ran = 0u; d->kind = 0u; d->why = 0u; d->cut = 0u;
   } else if (s == S_READY) {
     COUNT(d->n_open, 1u);
+    COUNT(d->n_silent, !f->angle);
     if (!b->run || !b->on || b->stop_ask || b->cutting || b->clamp || !b->sound) { next = S_RESET; SAY(W_LATCH); }
 #ifndef SB_OLD_READY
     else if (d->n_open > T_READY) { next = S_RESET; SAY(W_TIME); }
 #endif
 #ifndef SB_OLD_PUSH
     else if (f->drift || f->watch == K_NOW) { next = S_RESET; SAY(f->drift ? W_DRIFT : f->why); }      /* the drive is awake and the joint moves although its brake is closed. The first version did not look */
+#endif
+#ifndef SB_OLD_BLIND
+    else if (d->n_silent > T_SEE) { next = S_RESET; SAY(W_ANGLE); }       /* found in review: without an angle nobody sees that movement. The drive stayed awake for 10 s */
+    else if (f->watch == K_GRIP) { next = S_RESET; SAY(f->why); }         /* angle nonsense, drive silent or faulty. K_HOLD asks for a closed brake, and it is closed */
 #endif
 #ifdef SB_OLD_WARM
     else if (f->open_ask) { next = S_OPENING; d->n_open = 0u; }
@@ -102,6 +108,9 @@ void sb_joint(sb_dj *d, const sb_fact *f, const sb_bfact *b) {
     if (d->n_closed > T_HOLD) { limp = 1u; }
     if (d->n_closed > T_HOLD + T_OBEY && f->pulse_now && s == S_LIMP) { reset = 1u; SAY(W_IGNORES); }
     if (d->n_closed > T_HOLD && !f->angle) { reset = 1u; SAY(W_BLIND); }
+#ifndef SB_OLD_COUNT
+    if (d->n_closed > T_HOLD && !b->sound) { reset = 1u; SAY(W_MEMORY); } /* with damaged limits nobody can judge a drive that is only told to let go */
+#endif
 #ifdef SB_PLANT_REOPEN
     if (s == S_BRAKED && f->pulses && f->says == SAYS_RUNNING && b->run && !close && d->n_closed > T_ASK) { next = S_RUN; d->n_closed = 0u; } else
 #endif
@@ -110,17 +119,16 @@ void sb_joint(sb_dj *d, const sb_fact *f, const sb_bfact *b) {
     else if (close && !closed) { next = S_BRAKED; }
     else if (s == S_OPENING && d->n_good > T_TRUST) { next = S_RUN; }
   } else if (s == S_RESET) {
-    /* did the reset work? Before its brake grips a joint may still be falling, and an arm rings on its gear after that. Neither is a reason to take the supply from its neighbours.
-     * `drift`: further than half the path limit from where it was once the brake had time to grip */
+    /* did the reset work? A joint that still turns 9 ms later may be pushed by its drive or may only be falling: the board cannot tell, and cuts the supply of the whole branch. Its neighbours are braked one step earlier, but they lose their hold with the supply */
     COUNT(d->n_reset, 1u); COUNT(d->n_closed, 1u);
     if (!b->on) { d->cut = 0u; }                                          /* it is cut, and the branch remembers that by itself */
     if (d->n_reset > T_CUT && b->on) {
       if (f->reset_high || f->pulse_now) { d->cut = 1u; }
       if (!f->angle && d->n_closed > T_HOLD) { d->cut = 1u; }
-#ifdef SB_OLD_CUT
-      if (f->turning && d->n_reset > T_MOVE) { d->cut = 1u; }
-#else
+#ifdef SB_LATE_CUT                                                       /* tried, not used: neighbours moved up to 3.7 mm farther, the supply peak was 0.8 V lower */
       if (f->drift) { d->cut = 1u; }
+#else
+      if (f->turning && d->n_reset > T_MOVE) { d->cut = 1u; }             /* as in the modelled board and studies/stopspec */
 #endif
     }
   }
@@ -129,14 +137,28 @@ void sb_joint(sb_dj *d, const sb_fact *f, const sb_bfact *b) {
 
 void sb_branch(sb_db *d, const sb_bfact *b, uint8_t idle, uint8_t cut) {
   uint32_t s = d->stage; uint32_t next; uint8_t asked;
+#ifndef SB_OLD_LOOP
+  uint8_t pressed;
+#endif
   if ((s ^ d->guard) != 0xffffffffu) { s = B_CUT; }
   if (s != B_OFF && s != B_CHARGE && s != B_ON && s != B_CUT && s != B_DROP) { s = B_CUT; }
   next = s; d->go = 0u;
-  /* a person: the stop button pressed for a while, then released. Used once, forgotten after a while */
+#ifdef SB_OLD_LOOP                                                       /* found in review: the stop loop open for 100 ms and closed again was taken for a person. One loose contact in that wire does the same */
   COUNT(d->n_press, !b->loop);
   if (!b->loop) { d->n_ack = 0u; if (d->n_press > T_PRESS) { d->ack = ACK_YES; } }
   else { if (d->ack != ACK_YES) { d->ack = 0u; } COUNT(d->n_ack, d->ack == ACK_YES); if (d->n_ack > T_ACK) { d->ack = 0u; } }
   asked = (b->start_ask && d->ack == ACK_YES && b->loop && d->n_ack > T_LOOSE && idle && b->sound) ? 1u : 0u;
+#else
+  /* a person: the START button held for a while and let go, while the stop loop is closed. It is a changeover contact on two pins, and only "one high, the other low" counts. A single wire, broken, shorted or loose, changes one of the two only.
+   * Used once, forgotten after a while, wiped by an open stop loop */
+  pressed = (b->loop && b->no && !b->nc) ? 1u : 0u;
+  COUNT(d->n_press, pressed);
+  if (d->n_press > T_PRESS) { d->ack = ACK_YES; }
+  if (!b->loop || d->ack != ACK_YES) { d->ack = 0u; }
+  COUNT(d->n_ack, d->ack == ACK_YES && !pressed);
+  if (d->n_ack > T_ACK) { d->ack = 0u; }
+  asked = (b->start_ask && d->ack == ACK_YES && b->loop && !b->no && b->nc && d->n_ack > T_LOOSE && idle && b->sound) ? 1u : 0u;
+#endif
 #ifdef SB_PLANT_NOPERSON
   asked = (b->start_ask && b->loop && idle && b->sound) ? 1u : 0u;
 #endif

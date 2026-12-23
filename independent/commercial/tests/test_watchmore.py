@@ -145,14 +145,38 @@ class Stored(unittest.TestCase):
         for name, table in page.tables().items(): self.assertIn(table, text, name)
 
     def test_machines_for_tuning_and_scoring_are_apart(self):
-        """Development and confirmation use different random streams, and different machine numbers as well."""
-        d = json.loads((study.RESULTS / 'score.json').read_text()); self.assertTrue(all(r['machine'] >= 7000 for r in d['faults'] + d['healthy'])); self.assertEqual(d['rules'], numbers.chosen()); self.assertEqual(json.loads((study.RESULTS / 'hours.json').read_text())['rules'], numbers.chosen())
+        """Development and confirmation use different random streams and machine numbers. The machines of the first scoring and of the reviewer are not used again after the order rule was changed."""
+        d = json.loads((study.RESULTS / 'score.json').read_text()); used = {r['machine'] for r in page.load('first-score')['faults']} | set(range(7600, 7607)) | set(range(8000, 8028)); self.assertTrue(all(r['machine'] >= 7700 and r['machine'] not in used for r in d['faults'] + d['healthy'])); self.assertEqual(d['rules'], numbers.chosen()); self.assertEqual(json.loads((study.RESULTS / 'hours.json').read_text())['rules'], numbers.chosen())
 
     def test_numbers_in_the_text(self):
-        t, q, h = page.totals(), page.quiet(), page.load('hours')['any']; text = page.PAGE.read_text()
-        for x in (f"{t['missed'][0]} → {t['missed'][1]} of {t['runs']} runs", f"noticed in {q['more']} of {q['runs']} runs instead of {q['today']}", f"on {h['machines']} fresh machines"): self.assertIn(x, text)
-        self.assertEqual(t['before_the_fault'], 0); self.assertEqual({r['case'] for r in page.load('score')['faults'] if r['more']['outcome'] == 'missed'} - set(page.QUIET), set()); self.assertEqual([w[:2] for w in page.worse()], [('wrong orders, heard by all', 7004)])
+        """Every count in the lead comes from the stored rows. "Nobody noticed" and "nobody noticed and the hand left its path" are two numbers, and both are said."""
+        t, q, w = page.totals(), page.quiet(), page.worse(); text = page.PAGE.read_text(); s = page.load('score')
+        for x in (f"{t['silent'][0]} → {t['silent'][1]} of {t['runs']}", f"{t['missed'][0]} → {t['missed'][1]}", f"{q['stops']} of {q['runs']} instead of {q['today']}", f"{q['left']} of {q['runs']} go unnoticed even so", f"{s['by_arrival']['stopped']} of {s['by_arrival']['machines']} healthy machines"): self.assertIn(x, text)
+        self.assertEqual((t['before_the_fault'], t['not_played']), (0, 0)); self.assertGreater(t['silent'][1], t['missed'][1])
+        for case, unit, a, b in w['past'] + w['wrong']: self.assertIn(str(unit), text, (case, a, b))
         for name in page.unchanged(): self.assertIn(name, text)
+
+    def test_unnoticed_is_counted_both_ways_by_hand(self):
+        rows = page.load('score')['faults']; self.assertEqual(page.totals()['silent'][0], sum(r['today']['noticed_ms'] is None for r in rows)); self.assertEqual(page.totals()['missed'][0], sum(r['today']['noticed_ms'] is None and r['today']['off_path_mm'] >= 2. for r in rows))
+
+    def test_the_scored_board_is_the_recommended_one(self):
+        """The force rule never stops a joint in the scoring: no run is repeated because of it alone, and without a stop rule both sides are the same."""
+        self.assertEqual(R.WARNS, (RULE['force and motor torque disagree'],))
+        for r in page.load('score')['faults']:
+            self.assertEqual(r['repeated'], bool(set(r['early']) - set(runs.WARN)))
+            if not r['repeated']: self.assertEqual(r['today'], r['more'])
+
+    def test_a_small_torque_of_its_own_is_left_to_the_motion_rules(self):
+        """The rule compares with 60 N.m. The drive's own torque takes the place of the order's 17 N.m, so by hand +30 to +60 can never reach the limit alone."""
+        for r in page.load('wild')['runs']:
+            if 0 < r['nm'] <= 60: self.assertEqual(r['today'], r['more'], r['nm'])
+
+    def test_voltage_in_half_volt_steps(self):
+        z = page.load('dev')['volts_in_half_steps']; self.assertLess(z['half']['nearest_healthy'], .5); self.assertLess(max(abs(a - b) for a, b in zip(z['fine']['found_ms'], z['half']['found_ms'])), 4.1)
+
+    def test_friction_by_hand(self):
+        """Nominal 0.61 N.m + 11.9 % of the load. The limit starts at 2.5 N.m + 30 % and the wrong side has half of it: 1.25 + 15 %. At rest under 17.3 N.m friction may hide 0.61 + 2.05 = 2.7 N.m x its multiple, against 1.25 + 2.6 = 3.8 on that side: no warning can come below 1.4 times nominal, and the sums over time and the moves put it higher."""
+        z = page.load('sweep')['total_friction']; self.assertGreater(z['lowest_warned'], 1.4); self.assertAlmostEqual(z['nominal_nm'], .6086, places=3); self.assertAlmostEqual(z['nominal_share'], .1189, places=3)
 
     def test_the_small_model_comes_as_close_as_the_big_one(self):
         for x in page.load('agree')['limits']: self.assertGreater(x['correlation'], .95); self.assertLess(abs(x['big_99'] - x['small_99']), .1); self.assertLess(abs(x['torque_big'] - x['torque_small']), .05)
@@ -161,7 +185,7 @@ class Stored(unittest.TestCase):
         r = page.load('score')['replay']; self.assertEqual(r['machines'], 28); self.assertAlmostEqual(r['hours'], page.load('score')['healthy_summary']['hours'] * r['draws'], delta=.2)
 
     def test_counts_by_hand(self):
-        d = json.loads((study.RESULTS / 'score.json').read_text()); h = d['healthy_summary']; self.assertEqual(h['new']['bad'], len({r['machine'] for r in d['healthy'] if r['new']})); self.assertAlmostEqual(h['hours'], sum(r['seconds'] for r in d['healthy']) / 3600, places=6)
+        d = json.loads((study.RESULTS / 'score.json').read_text()); h = d['healthy_summary']; self.assertEqual(h['new']['bad'], len({r['machine'] for r in d['healthy'] if set(r['new']) - set(runs.WARN)})); self.assertEqual(h['warned']['bad'], len({r['machine'] for r in d['healthy'] if set(r['new']) & set(runs.WARN)})); self.assertAlmostEqual(h['hours'], sum(r['seconds'] for r in d['healthy']) / 3600, places=6)
 
 
 if __name__ == '__main__': unittest.main()

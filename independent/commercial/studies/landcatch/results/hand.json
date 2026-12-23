@@ -62,5 +62,21 @@
   "off_percent": 1.15,
   "allowed_percent": 4,
   "unit": "mm"
+ },
+ {
+  "name": "Catalogue block, curve by points: squeezed by",
+  "hand": 18.5133,
+  "sim": 18.2681,
+  "off_percent": 1.32,
+  "allowed_percent": 4,
+  "unit": "mm"
+ },
+ {
+  "name": "Sprung foot driven past its 22 mm: pushed in by",
+  "hand": 25.5925,
+  "sim": 25.4814,
+  "off_percent": 0.43,
+  "allowed_percent": 2,
+  "unit": "mm"
  }
 ]

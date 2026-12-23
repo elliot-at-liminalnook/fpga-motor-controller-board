@@ -1,0 +1,127 @@
+{
+ "what": "changes that no rule noticed, against the function as it is",
+ "label": "proof over our source",
+ "program_sha256": "b668f408971d76e4e712e7cb8427fc046a5fae7ffdff3afbe1f00d32fe2e208a",
+ "rules_sha256": "f404659d234b3a17d43ff24ae8d4bffe7317d4c587a6d688425235fd84ee23a4",
+ "rows": [
+  {
+   "at": 5,
+   "function": "sb_joint",
+   "place": "(((((((s != off) && (s != ready)) && (s != opening)) && (s != run)) && (s != braked)) && (s != limp)) && (s != reset))",
+   "change": "right side gone",
+   "result": "no difference"
+  },
+  {
+   "at": 41,
+   "function": "sb_joint",
+   "place": "(d->n_open < 65535)",
+   "change": "always",
+   "result": "no difference"
+  },
+  {
+   "at": 42,
+   "function": "sb_joint",
+   "place": "(d->n_open < 65535)",
+   "change": "one step off",
+   "result": "no difference"
+  },
+  {
+   "at": 48,
+   "function": "sb_joint",
+   "place": "(d->n_silent < 65535)",
+   "change": "always",
+   "result": "no difference"
+  },
+  {
+   "at": 49,
+   "function": "sb_joint",
+   "place": "(d->n_silent < 65535)",
+   "change": "one step off",
+   "result": "no difference"
+  },
+  {
+   "at": 110,
+   "function": "sb_joint",
+   "place": "!closed",
+   "change": "always",
+   "result": "no difference"
+  },
+  {
+   "at": 151,
+   "function": "sb_joint",
+   "place": "(!d->ran && (d->n_open > 40))",
+   "change": "never",
+   "result": "no difference"
+  },
+  {
+   "at": 157,
+   "function": "sb_joint",
+   "place": "close = 1",
+   "change": "assignment gone",
+   "result": "no difference"
+  },
+  {
+   "at": 176,
+   "function": "sb_joint",
+   "place": "(b->live && b->d1)",
+   "change": "left side gone",
+   "result": "no difference"
+  },
+  {
+   "at": 181,
+   "function": "sb_joint",
+   "place": "(b->live && f->logic_odd)",
+   "change": "left side gone",
+   "result": "no difference"
+  },
+  {
+   "at": 204,
+   "function": "sb_joint",
+   "place": "(b->on && !b->live)",
+   "change": "left side gone",
+   "result": "no difference"
+  },
+  {
+   "at": 372,
+   "function": "sb_branch",
+   "place": "((((s != off) && (s != charge)) && (s != on)) && (s != cut))",
+   "change": "right side gone",
+   "result": "no difference"
+  },
+  {
+   "at": 409,
+   "function": "sb_branch",
+   "place": "((d->ack == 166) && !pressed)",
+   "change": "left side gone",
+   "result": "no difference"
+  },
+  {
+   "at": 412,
+   "function": "sb_branch",
+   "place": "(d->n_ack < 65535)",
+   "change": "always",
+   "result": "no difference"
+  },
+  {
+   "at": 413,
+   "function": "sb_branch",
+   "place": "(d->n_ack < 65535)",
+   "change": "one step off",
+   "result": "no difference"
+  },
+  {
+   "at": 433,
+   "function": "sb_branch",
+   "place": "((b->start_ask && (d->ack == 166)) && b->loop)",
+   "change": "right side gone",
+   "result": "no difference"
+  },
+  {
+   "at": 435,
+   "function": "sb_branch",
+   "place": "(b->start_ask && (d->ack == 166))",
+   "change": "right side gone",
+   "result": "difference"
+  }
+ ]
+}

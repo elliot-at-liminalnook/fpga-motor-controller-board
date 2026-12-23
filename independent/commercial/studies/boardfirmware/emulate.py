@@ -61,19 +61,19 @@ def pieces(R):
 
 
 def crowd(kind, steps=120, joints=4):
-    """A made-up tape: four joints running and as many frames as a step will look at, 12 of 64 bytes. For the longest step and the deepest stack only."""
+    """A made-up tape: four joints running and as many frames as a step will look at, 12 of 64 bytes. For the longest step and the deepest stack only. 'calm': the normal traffic goes on instead."""
     import math, random
-    R = random.Random(kind); t = []; p = board.Program(board.config(joints=joints, settle=0), tape=t); B = {'answers': [0x2c, 4, 1] + [0] * 16, 'one register at a time': [0x21, 0, 10], 'padding': [0x50], 'full': [0x2f, 1] + [0] * 60, 'half words': [0x25, 1, 0, 0], 'words': [0x29, 1, 0, 0, 0, 0], 'orders': None, 'anything': None}
+    R = random.Random(kind); t = []; p = board.Program(board.config(joints=joints, settle=0), tape=t); B = {'answers': [0x2c, 4, 1] + [0] * 16, 'one register at a time': [0x21, 0, 10], 'padding': [0x50], 'full': [0x2f, 1] + [0] * 60, 'half words': [0x25, 1, 0, 0], 'words': [0x29, 1, 0, 0, 0, 0], 'orders': None, 'anything': None, 'calm': None}
     for k in range(700 + 400 + steps):
-        r = board.Raw(); us = r.now_us = 1000 + 500 * k; loop = not 40 <= k < 300; r.branch = board.adc(37.8 if k > 420 else 0, 66.); r.amps = board.adc(165., 330.); r.v24, r.v12 = board.adc(24, 40), board.adc(12, 20); r.pins = 6 + 8 * loop + (k > 362); f = []
+        r = board.Raw(); us = r.now_us = 1000 + 500 * k; r.branch = board.adc(37.8 if k > 420 else 0, 66.); r.amps = board.adc(165., 330.); r.v24, r.v12 = board.adc(24, 40), board.adc(12, 20); r.pins = 6 + 8 + (board.NO if 40 <= k < 300 else board.NC) + (k > 362); f = []
         for i in range(joints):
             j = r.j[i]; j.edge_new = 1; j.edge_us = us - 100; j.ang_new = k % 2; j.ang_period = 42500; j.ang_high = round((2000 + 16) * 42500 / 4119); j.brake = board.adc(.84, 6.6) if k > 1000 else 0; j.reset = board.adc(3.3 * .89, 6.6) if k > 420 else 0; j.logic = board.adc(3.3, 6.6) if k > 420 else 0
         if k == 360: f = [board.told(board.START)]
-        if 700 < k <= 1100 and k % 2 == 0:
+        if k > 700 and (k <= 1100 or kind == 'calm') and k % 2 == 0:
             import types
             for i in range(joints): q = (2000 / 4096) * math.tau; a = types.SimpleNamespace(pos_rad=q * p.cfg.ratio[i], vel_rad_s=0., torque_nm=0., iq_a=.1, bus_v=37.8, mode=10, fault=0, count=k); f += [board.order(p.cfg.drive_id[i], dict(pos_rad=q * p.cfg.ratio[i], vel_rad_s=0., ff_nm=0.)), board.answer(p.cfg.drive_id[i], a)]
             if k in (1012, 1040): f.append(board.told(board.OPEN | 15 if k == 1012 else board.ASK | 0x123456))
-        if k > 1100:
+        if k > 1100 and kind != 'calm':
             made = pieces(R) if kind == 'random pieces' else None
             for q in range(12):
                 b = B.get(kind); i = p.cfg.drive_id[q % joints]; d = made if made else bytes(R.randrange(256) for _ in range(64)) if kind == 'anything' else board.order(i, dict(pos_rad=1., vel_rad_s=0., ff_nm=0.))[1].ljust(64, b'\x50') if kind == 'orders' else bytes((b * 64)[:64]); f.append((0x8000 | i if kind == 'orders' else i << 8, d))

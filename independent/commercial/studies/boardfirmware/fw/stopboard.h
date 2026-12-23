@@ -29,7 +29,7 @@ enum { W_OK, W_TRACK, W_FAST, W_OVER, W_CROSS, W_SILENT, W_DRIVE, W_VOLTS, W_AMP
 enum { K_NONE, K_HOLD, K_GRIP, K_NOW };
 enum { SAYS_NOTHING, SAYS_RUNNING, SAYS_STOPPED, SAYS_FAULT };
 enum { COIL_OK, COIL_NONE, COIL_HOT, COIL_SHORT };
-enum { PIN_RUN = 1, PIN_D1 = 2, PIN_D2 = 4, PIN_LOOP = 8, PIN_CLAMP = 16 };            /* readback pins, active high after the pin layer: run latch, both delays, stop button loop closed, clamp gate */
+enum { PIN_RUN = 1, PIN_D1 = 2, PIN_D2 = 4, PIN_LOOP = 8, PIN_CLAMP = 16, PIN_NO = 32, PIN_NC = 64 };            /* readback pins, active high after the pin layer: run latch, both delays, stop button loop closed, clamp gate, and the two contacts of the start button: NO is high while it is pressed, NC while it is not */
 
 typedef struct {                             /* in flash, checked all the time. Times in steps of 0.5 ms unless the name says otherwise */
   float track, fast, over, cross, volts, amps, ratio[SB_JOINTS], r_ohm[SB_JOINTS];                                      /* rad, rad/s, V, A; gear ratio; winding and lead */
@@ -51,7 +51,7 @@ typedef struct {
 
 /* What the readings mean, one step's worth. The two decide functions see nothing else, so that every combination can be tried. */
 typedef struct { uint8_t pulses, pulse_now, angle, turning, says, reset_high, reset_odd, logic_odd, coil, watch, why, pull, drift, open_ask, warm; } sb_fact;
-typedef struct { uint8_t run, d1, loop, live, flow, on, go, cutting, clamp, rail, start_ask, stop_ask, sound, full; } sb_bfact;                  /* live: branch has voltage; flow: it still gets current from the battery. sound: limits undamaged */
+typedef struct { uint8_t run, d1, loop, live, flow, on, go, cutting, clamp, rail, start_ask, stop_ask, sound, full, no, nc; } sb_bfact;                  /* live: branch has voltage; flow: it still gets current from the battery. sound: limits undamaged */
 typedef struct { uint32_t stage, guard; uint16_t n_health, n_silent, n_closed, n_reset, n_good, n_open; uint8_t ran, kind, why, cut; } sb_dj;
 typedef struct { uint32_t stage, guard; uint16_t n_press, n_ack, n_step; uint8_t ack, keep, go, cutting; } sb_db;
 

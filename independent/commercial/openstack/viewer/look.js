@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Reads what the page really shows: every text, lamp mark, arm position and a few points of every curve. tests/test_viewer.py runs it on standin.js and compares each reading with the recording.
-// In a real browser: open gallery.html, paste this file into the console, then `await proof()`. The answer goes into seen.json. The test then repeats the same readings and needs the same hash, letter by letter.
+// In a real browser: open gallery.html, paste this file into the console, then `proof()`. The answer goes into seen.json. The test then repeats the same readings and needs the same hash, letter by letter.
 function screen_() {
   const $ = id => document.getElementById(id), all = (q, e = document) => [...e.querySelectorAll(q)], text = id => $(id).textContent, A = (e, ...ks) => ks.map(k => Number(e.getAttribute(k)).toFixed(4)), seen = e => e.style.display !== 'none';
   const texts = (a, x) => Object.fromEntries(all(`[${a}]`).map(e => [e.getAttribute(a), x(e)]));
@@ -24,9 +24,18 @@ function look(n) {      // the whole tour through run n
   [...document.querySelectorAll('#joints button')].forEach((x, i) => { x.click(); note('arm ' + i); });
   return out;
 }
-async function proof() {
-  const sha = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map(x => x.toString(16).padStart(2, '0')).join(''), films = [], n = document.querySelectorAll('#gallery button').length, script = [...document.querySelectorAll('script:not([data-recording])')].pop().textContent;
-  document.getElementById('pick').open = true; let readings = 0, wide = new Set();
-  for (let i = 0; i < n; i++) { const r = look(i); readings += r.length; document.querySelectorAll('#plots section').forEach(c => wide.add(c.clientWidth)); films.push(await sha(JSON.stringify(r))); }
-  return JSON.stringify({ browser: navigator.userAgent.split(' ').filter(x => /^(Chrome|Firefox|Version)\//.test(x)).join(' '), window: innerWidth, card: [...wide], script: await sha(script), recordings: await sha([...document.querySelectorAll('script[data-recording]')].map(e => e.textContent).join('\n')), readings, films });
+function sha(s) {      // SHA-256, FIPS 180-4. Written out, because a page opened from a file may not have crypto.subtle. The test compares it with Python's
+  const P = []; for (let n = 2; P.length < 64; n++) if (P.every(p => n % p)) P.push(n); const part = x => Math.floor((x - Math.floor(x)) * 2 ** 32), K = P.map(p => part(Math.cbrt(p))), H = P.slice(0, 8).map(p => part(Math.sqrt(p))), r = (x, n) => x >>> n | x << 32 - n, u = unescape(encodeURIComponent(s)), n = u.length, W = new Uint32Array((n + 72 >> 6) * 16);
+  for (let i = 0; i < n; i++) W[i >> 2] |= u.charCodeAt(i) << 24 - i % 4 * 8; W[n >> 2] |= 128 << 24 - n % 4 * 8; W[W.length - 2] = Math.floor(n / 2 ** 29); W[W.length - 1] = n * 8;
+  for (let b = 0; b < W.length; b += 16) {
+    const w = [...W.subarray(b, b + 16)]; for (let i = 16; i < 64; i++) { const x = w[i - 15], y = w[i - 2]; w[i] = w[i - 16] + (r(x, 7) ^ r(x, 18) ^ x >>> 3) + w[i - 7] + (r(y, 17) ^ r(y, 19) ^ y >>> 10) >>> 0; }
+    let [A, B, C, D, E, F, G, I] = H; for (let i = 0; i < 64; i++) { const t = I + (r(E, 6) ^ r(E, 11) ^ r(E, 25)) + (E & F ^ ~E & G) + K[i] + w[i], v = (r(A, 2) ^ r(A, 13) ^ r(A, 22)) + (A & B ^ A & C ^ B & C); I = G; G = F; F = E; E = D + t >>> 0; D = C; C = B; B = A; A = t + v >>> 0; }
+    [A, B, C, D, E, F, G, I].forEach((x, i) => { H[i] = H[i] + x >>> 0; });
+  }
+  return H.map(x => x.toString(16).padStart(8, '0')).join('');
+}
+function proof() {
+  const films = [], n = document.querySelectorAll('#gallery button').length, script = [...document.querySelectorAll('script:not([data-recording])')].pop().textContent; let readings = 0; const wide = new Set(); document.getElementById('pick').open = true;
+  for (let i = 0; i < n; i++) { const r = look(i); readings += r.length; document.querySelectorAll('#plots section').forEach(c => wide.add(c.clientWidth)); films.push(sha(JSON.stringify(r))); }
+  return JSON.stringify({ browser: navigator.userAgent.split(' ').filter(x => /^(Chrome|Firefox|Version)\//.test(x)).join(' '), window: innerWidth, card: [...wide], script: sha(script), recordings: sha([...document.querySelectorAll('script[data-recording]')].map(e => e.textContent).join('\n')), readings, films });
 }

@@ -33,20 +33,17 @@ ENGINE = start()
 raw = lambda f: json.loads(gzip.decompress(Path(f).read_bytes())); raw_once = functools.cache(raw); tail = lambda k: k if k.startswith('branch.') else k.split('.', 1)[1]
 
 
-def stored(rec, run, key, t, _kept={}):
+def stored(rec, run, key, t):
     """The last stored value at or before t (a Fraction, ms), as a Fraction. None: no value. 'absent': no such channel."""
     if key not in run['data']: return 'absent'
-    k = id(run['data'][key]), sum(x or 0 for x in run['data'][key])
-    if k not in _kept:
-        step = Fraction(str(rec['channels'][tail(key)]['step'])); now = v = Fraction(0); times, values = [], []
-        for dt, dv in zip(run['t'], run['data'][key]): now += Fraction(dt, 10000); v += dv or 0; times.append(now); values.append(None if dv is None else v * step)
-        _kept[k] = run, times, values                              # the run is kept too, so that its id stays its own
-    _, times, values = _kept[k]; i = bisect(times, t); return None if not i or t > times[-1] else values[i - 1]
+    T = rows_of(run); now = t * 10000; i = bisect(T, now); return None if not i or now > T[-1] else values_of(rec, run, key)[i - 1]
 
 
-def stale(run, t):
+def stale(run, t, _kept={}):
     """A hole in the rows: more than five times the distance that nine of ten rows keep."""
-    gaps = sorted(run['t'][1:]); now = max((x for x in rows_of(run) if x <= t * 10000), default=None); return now is not None and t * 10000 <= sum(run['t']) and t * 10000 - now > 5 * gaps[int(.9 * (len(gaps) - 1))]
+    T = rows_of(run); k = id(run['t'])
+    if k not in _kept: gaps = sorted(run['t'][1:]); _kept[k] = 5 * gaps[int(.9 * (len(gaps) - 1))]
+    now = t * 10000; i = bisect(T, now); return bool(i) and now <= T[-1] and now - T[i - 1] > _kept[k]
 
 
 def rows_of(run, _kept={}):
@@ -74,7 +71,7 @@ def lamp(rec, run, key, t):
     """(text, mark, class) of a lamp."""
     L = rec['lamps'][tail(key)]; v = state(run, key, t); quiet = lambda text: (text, '', 'lamp none')
     if v == 'absent': return quiet('not recorded')
-    if t > Fraction(sum(run['t']), 10000): return quiet('film has ended')
+    if t * 10000 > rows_of(run)[-1]: return quiet('film has ended')
     if v is None: return quiet('no value')
     text = L['on' if v else 'off']
     if stale(run, t): return quiet(text + ' (old)')
@@ -117,7 +114,7 @@ def faults_on_screen(rec, r):
     bad = []; same = lambda what, shown, want: shown == want or bad.append((r['did'], what, shown, want)); near = lambda what, shown, want, by: abs(shown - want) <= by or bad.append((r['did'], what, shown, want)); main = rec['runs'][0]; other = rec['runs'][r['beside']] if r['beside'] else None; runs = [main, other]; j = max(0, r['arm'])
     first = min(rows_of(x)[0] for x in rec['runs']); end = max(rows_of(x)[-1] for x in rec['runs']); marks = {k for x in rec['runs'] for k in rows_of(x)} | {round(a * 10000) for x in rec['runs'] for v in x['lamps'].values() for a, _ in v} | {round(e['t'] * 10000) for x in rec['runs'] for e in x['events'] if e['t'] is not None}; marks = sorted(k for k in marks if first <= k <= end); t = Fraction(marks[r['slider']], 10000)
     lo, hi = {'close': (-10000, 50000), 'view': [round(x * 10000) for x in rec['view'] or (first / 10000, end / 10000)], 'all': (first, end)}[r['window']]; lo, hi = max(lo, first), min(hi, end); same('part of the film', r['of'], [max(0, bisect(marks, x) - 1) for x in (lo, hi)]); same('clock', r['clock'], clock(t) + ' ms')
-    if r['did'] == 'open': same('the run beside at the start', other and other['role'], rec['beside'] or (rec['runs'][1]['role'] if len(rec['runs']) > 1 else None)); same('the arm at the start', j, rec['made'].get('joint') or 0); same('part at the start', r['window'], 'view' if rec['view'] else 'all')
+    if r['did'] == 'open': same('the run beside at the start', other and other['role'], rec.get('beside') or (rec['runs'][1]['role'] if len(rec['runs']) > 1 else None)); same('the arm at the start', j, rec['made'].get('joint') or 0); same('part at the start', r['window'], 'view' if rec['view'] else 'all')
     if r['did'].startswith('event'): e = main['events'][int(r['did'].split()[1])]['t']; same('time of the event', t, Fraction(hi, 10000) if e is None else Fraction(str(e)))
     # the head
     h, say = r['head'], [f"{text2(x['value'], x['unit'], x['digits'])} {x['name']}. " for x in main['numbers']]; same('banner', (h['kind'], h['kindtext']), SIM if rec['kind'] == 'simulation' else REAL); same('tab', h['tab'], rec['title'] + (' (simulation)' if rec['kind'] == 'simulation' else ' (measured)'))
@@ -151,7 +148,7 @@ def faults_on_screen(rec, r):
         want = {ink: (n, full(k)) for ink, (n, k) in PLOTS[p['title']].items() if runs[n] and full(k) in runs[n]['data']}
         if not any(n == 0 for n, _ in want.values()): same(p['title'], p.get('says'), 'not recorded'); continue
         own = lambda ink, n, k: rec['channels'][tail(k)]['name'] + (', ' + runs[n]['name'].lower() if other and ink in 'ab' else ''); same('legend of ' + p['title'], p['legend'], [[f'border-color:var(--{ink})', own(ink, n, k), f'{n}|{k}'] for ink, (n, k) in want.items()]); same('lines of ' + p['title'], sorted(c['ink'] for c in p['curves']), sorted(f'var(--{ink})' for ink in want))
-        ys = [(number(a), y - 4) for a, x, y, how in p['axes'] if x == 38]; xs = [(number(a), x) for a, x, y, how in p['axes'] if x != 38]; line = lambda q: (lambda v: q[0][1] + (v - q[0][0]) * (q[-1][1] - q[0][1]) / (q[-1][0] - q[0][0])); assert len(xs) > 1 and len(ys) > 1, p['title']; X, Y = line(xs), line(ys)
+        ys = [(number(a), y - 4) for a, x, y, how in p['axes'] if x == 38]; xs = [(number(a), x) for a, x, y, how in p['axes'] if x != 38]; line = lambda q: (lambda v: q[0][1] + (v - q[0][0]) * (q[-1][1] - q[0][1]) / (q[-1][0] - q[0][0])); same('numbers on both axes of ' + p['title'], len(xs) > 1 and len(ys) > 1, True); X, Y = line(xs), line(ys)
         if lo <= t * 10000 <= hi: near('cursor of ' + p['title'], float(p['cursor'] or 'nan'), X(float(t)), .01)
         for c in p['curves']:
             n, k = want.get(c['ink'][6:-1], (0, None))
@@ -271,6 +268,10 @@ class WholePage(unittest.TestCase):
         for name, change in BUGS.items():
             with self.subTest(name): self.assertGreater(len([b for r in Stand([rec], plant=change).look() for b in faults_on_screen(rec, r)]), 0)
 
+    def test_the_hash_in_look_js(self):
+        e = Stand([raw(FILES[0])])
+        for x in ('', 'abc', 'x' * 55, 'y' * 56, 'z' * 64, 'N·m −●▲ü' * 999): self.assertEqual(e.run(f'sha({json.dumps(x)})'), hashlib.sha256(x.encode()).hexdigest())
+
     def test_keys_and_playing(self):
         rec = raw(FILES[1]); e = Stand([rec]); seen = [e.key('0')]; self.assertEqual(seen[-1]['clock'], '0.00 ms'); seen.append(e.key('ArrowRight')); self.assertEqual(seen[-1]['slider'], seen[-2]['slider'] + 1); seen.append(e.key('n')); self.assertEqual(seen[-1]['clock'], '+0.20 ms'); seen.append(e.key('p')); self.assertEqual(seen[-1]['clock'], '0.00 ms'); e.key(' ')
         for i in range(12): e.run(f'frames({i * 1000}, 80, 12)'); seen.append(e.now())
@@ -358,7 +359,7 @@ class Story(unittest.TestCase):
         for f in FILES:
             r = raw(f); said = r['typical']; case = (r['made'].get('row') or {}).get('case') or r['made'].get('case'); nums = [float(x) for x in re.findall(r'\d+\.\d', said)]
             if case is None or r['made']['job'].startswith('three'): self.assertEqual(nums, []); continue
-            rows = own[case] if case in own else [x for x in self.TABLE['faults'] if x['case'] == case and x['off'] == 'nothing']; self.assertEqual(sorted(x['machine'] for x in rows), list(range(16))); here = r['runs'][0]['numbers'][0]; quiet = here['name'] == OFF; v = sorted((x['off_path_mm'] if quiet else x['beyond_healthy_mm'] for x in rows if (x['outcome'] in ('missed', 'no effect')) == quiet), reverse=True); mid = (v[(len(v) - 1) // 2] + v[len(v) // 2]) / 2; self.assertEqual(nums, [float(f'{mid:.1f}'), float(f'{v[0]:.1f}')], f.name); self.assertIn(f'{len(v)} machines', said)
+            rows = own[case] if case in own else [x for x in self.TABLE['faults'] if x['case'] == case and x['off'] == 'nothing']; self.assertEqual(sorted(x['machine'] for x in rows), list(range(16))); here = r['runs'][0]['numbers'][0]; quiet = here['name'] == OFF; v = sorted((x['off_path_mm'] if quiet else x['beyond_healthy_mm'] for x in rows if (x['outcome'] in ('missed', 'no effect')) == quiet), reverse=True); mid = (v[(len(v) - 1) // 2] + v[len(v) // 2]) / 2; self.assertEqual(nums, [float(f'{mid:.1f}')] + ([] if said.startswith('The worst') else [float(f'{v[0]:.1f}')]), f.name); self.assertIn(f'{len(v)} machines', said)
             if r['made'].get('row'): place = [abs(x - here['value']) < .01 for x in v].index(True) + 1; self.assertTrue(said.startswith('The worst of' if place == 1 else f'Place {place} of'), said)
             else: self.assertEqual('goes further than all' in said, here['value'] > v[0])
         healthy = [x for x in self.TABLE['healthy'] if x['off'] == 'nothing']; self.assertIn(f'of {len(healthy)} healthy runs of the study, {sum(x["stopped"] for x in healthy)} was', raw(FILES[7])['typical'])

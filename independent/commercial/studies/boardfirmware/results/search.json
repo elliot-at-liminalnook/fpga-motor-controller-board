@@ -1,11 +1,11 @@
 {
  "what": "every order of inputs, waiting times cut to 1 to 3 steps",
  "label": "our program executed",
- "program_sha256": "eb887d1ef8158c2322518e034ff1b6f42562373d8ccab3cfbd43286c5eb4bea4",
+ "program_sha256": "b668f408971d76e4e712e7cb8427fc046a5fae7ffdff3afbe1f00d32fe2e208a",
  "one": {
   "joints": 1,
-  "states": 355285,
-  "steps": 89663488,
+  "states": 1362887,
+  "steps": 594450812,
   "properties": [
    {
     "name": "a stop never becomes weaker without a new start",
@@ -13,7 +13,7 @@
     "first": ""
    },
    {
-    "name": "no start without a press and release of the button since the last one",
+    "name": "no start without a hand that held the start button and let go since the last one",
     "broken": 0,
     "first": ""
    },
@@ -76,29 +76,34 @@
     "name": "a drive that moves its joint against the closed brake is in reset in the same step",
     "broken": 0,
     "first": ""
+   },
+   {
+    "name": "no drive stays awake against its closed brake without an angle",
+    "broken": 0,
+    "first": ""
    }
   ],
   "states_by_stage": [
-   57,
-   20,
-   298,
-   148,
-   3090,
-   8629,
-   343043
+   220,
+   408,
+   1468,
+   588,
+   12740,
+   31683,
+   1315780
   ],
   "states_by_branch": [
-   89204,
-   16790,
-   132881,
-   81050,
-   35360
+   346640,
+   41189,
+   534744,
+   307034,
+   133280
   ]
  },
  "two": {
   "joints": 2,
-  "states": 1831985,
-  "steps": 224598896,
+  "states": 3258197,
+  "steps": 291305440,
   "properties": [
    {
     "name": "a stop never becomes weaker without a new start",
@@ -106,7 +111,7 @@
     "first": ""
    },
    {
-    "name": "no start without a press and release of the button since the last one",
+    "name": "no start without a hand that held the start button and let go since the last one",
     "broken": 0,
     "first": ""
    },
@@ -169,32 +174,43 @@
     "name": "a drive that moves its joint against the closed brake is in reset in the same step",
     "broken": 0,
     "first": ""
+   },
+   {
+    "name": "no drive stays awake against its closed brake without an angle",
+    "broken": 0,
+    "first": ""
    }
   ],
   "states_by_stage": [
-   44,
-   22,
-   320,
-   3722,
-   10488,
-   131264,
-   1686125
+   79,
+   120,
+   946,
+   6596,
+   19652,
+   232932,
+   2997872
   ],
   "states_by_branch": [
-   525939,
-   74683,
-   786491,
-   337072,
-   107800
+   943512,
+   142266,
+   1415647,
+   573512,
+   183260
   ]
  },
  "planted": {
+  "SB_OLD_LOOP": [
+   "no start without a hand that held the start button and let go since the last one"
+  ],
+  "SB_OLD_BLIND": [
+   "no drive stays awake against its closed brake without an angle"
+  ],
   "SB_PLANT_REOPEN": [
    "a stop never becomes weaker without a new start",
    "no brake opens unless the watcher is warm, sees the angle, and somebody asked"
   ],
   "SB_PLANT_NOPERSON": [
-   "no start without a press and release of the button since the last one"
+   "no start without a hand that held the start button and let go since the last one"
   ],
   "SB_PLANT_CUTFIRST": [
    "stops do not fight: supply is cut only after every joint has been told to brake"

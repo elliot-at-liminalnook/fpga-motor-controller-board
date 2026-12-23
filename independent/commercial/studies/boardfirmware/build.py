@@ -16,12 +16,13 @@ def tools():
     return None
 
 
-def main():
+def main(*defines):
+    """defines: SB_OLD_... or SB_PLANT_..., only for the tests. They get files of their own."""
     t = tools()
     if t is None: raise SystemExit('no Arm compiler here: build moteus first (emulator/README.md)')
-    g, inc = t; WORK.mkdir(parents=True, exist_ok=True); elf = WORK / 'stopboard.elf'; objs = []; stack = {}
+    g, inc = t; WORK.mkdir(parents=True, exist_ok=True); tag = ''.join('-' + d for d in defines); elf = WORK / f'stopboard{tag}.elf'; objs = []; stack = {}
     for f in ('stopboard.c', 'board_g474.c'):
-        o = WORK / (f[:-2] + '.o'); sp.run([str(g / 'arm-none-eabi-gcc'), *FLAGS, *(x for i in inc for x in ('-isystem', str(i))), '-c', str(HERE / 'fw' / f), '-o', str(o)], check=True); objs.append(str(o))
+        o = WORK / (f[:-2] + tag + '.o'); sp.run([str(g / 'arm-none-eabi-gcc'), *FLAGS, *(f'-D{d}' for d in defines), *(x for i in inc for x in ('-isystem', str(i))), '-c', str(HERE / 'fw' / f), '-o', str(o)], check=True); objs.append(str(o))
         for l in (o.with_suffix('.su')).read_text().splitlines(): a, n, kind = l.split('\t'); stack[a.split(':')[-1]] = [int(n), kind]
     sp.run([str(g / 'arm-none-eabi-gcc'), *FLAGS[1:5], '-nostdlib', '-Wl,--gc-sections', '-Wl,--fatal-warnings', '-T', str(HERE / 'fw/g474.ld'), *objs, '-lgcc', '-o', str(elf)], check=True)
     size = sp.run([str(g / 'arm-none-eabi-size'), str(elf)], capture_output=True, text=True, check=True).stdout.split('\n')[1].split(); dis = sp.run([str(g / 'arm-none-eabi-objdump'), '-d', str(elf)], capture_output=True, text=True, check=True).stdout

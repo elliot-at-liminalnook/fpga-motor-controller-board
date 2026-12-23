@@ -3,7 +3,7 @@
     bin/light python3 -B -m independent.commercial.studies.boardfirmware.search      -> results/search.json   (about a minute)"""
 import json, subprocess as sp, tempfile
 from .board import HERE, WORK, source
-PLANTS = ('SB_PLANT_REOPEN', 'SB_PLANT_NOPERSON', 'SB_PLANT_CUTFIRST', 'SB_OLD_READY', 'SB_OLD_WARM', 'SB_OLD_PUSH')
+PLANTS = ('SB_OLD_LOOP', 'SB_OLD_BLIND', 'SB_PLANT_REOPEN', 'SB_PLANT_NOPERSON', 'SB_PLANT_CUTFIRST', 'SB_OLD_READY', 'SB_OLD_WARM', 'SB_OLD_PUSH')
 
 
 def run(*defines):
@@ -16,7 +16,7 @@ def run(*defines):
 
 def main():
     r = dict(what='every order of inputs, waiting times cut to 1 to 3 steps', label='our program executed', program_sha256=source(), one=run(), two=run('TWO'), planted={})
-    for p in PLANTS: r['planted'][p] = [x['name'] for x in run(p, *(['TWO'] if p == 'SB_PLANT_CUTFIRST' else []))['properties'] if x['broken']]
+    for p in PLANTS: r['planted'][p] = [x['name'] for x in run(p, 'FIRST', *(['TWO'] if p == 'SB_PLANT_CUTFIRST' else []))['properties'] if x['broken']]
     (HERE / 'results/search.json').write_text(json.dumps(r, indent=1) + '\n'); return r
 
 

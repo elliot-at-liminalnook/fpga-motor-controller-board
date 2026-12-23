@@ -11,7 +11,8 @@ from . import ARM, HERE, WORK, LEG, NAMES, REST0, WIRING, Bot, task, SEEDS
 from . import version
 OUT = HERE / 'results'; AFTER = 4.; LATER = 1.2                                      # s watched after the stop, and after a fall
 RULES = {'carry on': dict(policy='carry'), 'all brake': dict(policy='brake'), 'hold still': dict(policy='hold'), 'settle': dict(policy='settle'), 'settle, crouch': dict(policy='settle', then='sink'), 'settle, lower hands': dict(policy='settle', then='lower'),
-         'settle, brake': dict(policy='settle', lock=1.), 'settle fast': dict(policy='settle', haste=1.5), 'settle very fast': dict(policy='settle', haste=2.), 'settle x3': dict(policy='settle', haste=3.), 'settle fast, wide': dict(policy='settle', haste=2., place=1.), 'settle, finish step': dict(policy='settle', how='finish'), 'settle, undo step': dict(policy='settle', how='undo')}
+         'settle, brake': dict(policy='settle', lock=1.), 'settle fast': dict(policy='settle', haste=1.5), 'settle very fast': dict(policy='settle', haste=2.), 'settle x3': dict(policy='settle', haste=3.), 'settle fast, wide': dict(policy='settle', haste=2., place=1.), 'settle, finish step': dict(policy='settle', how='finish'), 'settle, undo step': dict(policy='settle', how='undo'),
+         'news 20 ms': dict(policy='settle', news=.02), 'news 100 ms': dict(policy='settle', news=.1), 'news 300 ms': dict(policy='settle', news=.3), 'no angle': dict(policy='settle', reports=False)}
 TASKS = ('stand', 'crouch', 'lift:a', 'lift:b', 'step:a', 'step:b')
 
 
@@ -20,11 +21,12 @@ def joints(u, what):
     """Which joints stop. Stepping: every leg joint, both sides. Else one side, drawn by lot."""
     if what == 'step': return [n for n in NAMES[:12]]
     s = ('left', 'right')[pick(u, what, 1).integers(2)]; return [f'{s}_{j}' for j in LEG + (list(ARM) if what == 'lift' else [])]
-def one(b, t0, joint, sort, rule, shove=None, **k):
-    b.back(); shove and b.push(t0 + 2., shove[0], shove[1]); b.strike(t0, joint, sort, **{**RULES[rule], **k})
+def one(b, t0, joint, sort, rule, shove=None, watch=AFTER, **k):
+    """sort 'none': nothing stops, the healthy robot is only watched."""
+    b.back(); shove and b.push(t0 + 2., shove[0], shove[1]); sort != 'none' and b.strike(t0, joint, sort, **{**RULES[rule], **k})
     try:
-        while b.t < t0 + AFTER - 1e-9:
-            b.go(min(t0 + AFTER, b.t + .25)); z = b.state()
+        while b.t < t0 + watch - 1e-9:
+            b.go(min(t0 + watch, b.t + .25)); z = b.state()
             if z['fell'] >= 0 and b.t > z['fell'] + LATER: break
         err = None
     except RuntimeError as e: z = b.state(); err = str(e)
@@ -51,7 +53,8 @@ def robot(a):
     for j in js:
         for s in sorts:
             for w in wirings:
-                for r in rules: out.append(dict(u=u[1], task=what, t0=round(t0, 3), phase=phase(what, t0), role=role(what, t0, j), joint=j, sort=s, wiring=w, rule=r, **one(b, t0, j, s, r, wiring=w, **(dict(shove=(more['shove'], (0, 90, 180, 270)[u[1] % 4])) if 'shove' in more else {}), **more.get('strike', {}))))
+                for r in rules:
+                    for js_, way in more.get('bumps') or [(more.get('shove'), (0, 90, 180, 270)[u[1] % 4])]: out.append(dict(u=u[1], task=what, t0=round(t0, 3), phase=phase(what, t0), role=role(what, t0, j), joint=j, sort=s, wiring=w, rule=r, **(dict(bump=js_, way=way) if 'bumps' in more else {}), **one(b, t0, j, s, r, wiring=w, shove=(js_, way) if js_ else None, watch=more.get('watch', AFTER), **more.get('strike', {}))))
     return out
 
 
@@ -96,6 +99,10 @@ PARTS = dict(
     wires=dict(sorts=('frozen',), rules=('settle',), wirings=tuple(WIRING), tasks=('step',), more=dict(lot=True, phase='air'), show=(('wiring',), ('role', 'wiring'))),
     kinds=dict(sorts=('gentle', 'frozen', 'limp'), rules=('settle',), wirings=('one per limb', 'a switch per joint'), tasks=('step',), more=dict(lot=True, phase='air'), show=(('wiring', 'sort'),)),
     after=dict(sorts=('frozen',), rules=('all brake', 'settle', 'settle, brake'), wirings=('one per limb', 'a switch per joint'), tasks=('stand',), more=dict(lot=True, shove=3.), show=(('wiring', 'rule'),)),
+    control=dict(sorts=('none',), rules=('carry on',), wirings=('one per limb',), tasks=('stand', 'crouch', 'lift', 'step'), more=dict(lot=True), show=(('task',),)),      # the robots and moments of `final`, and nothing stops
+    crouching=dict(sorts=('frozen',), rules=('settle, crouch',), wirings=('one per limb', 'a switch per joint'), tasks=('stand',), show=(('wiring', 'part'),)),      # every leg joint of one side
+    news=dict(sorts=('frozen',), rules=('settle', 'news 20 ms', 'news 100 ms', 'news 300 ms', 'no angle'), wirings=('one per limb', 'a switch per joint'), tasks=('step',), more=dict(lot=True, phase='air'), show=(('wiring', 'rule'),)),
+    bumps=dict(sorts=('frozen',), rules=('all brake', 'settle'), wirings=('one per limb', 'a switch per joint'), tasks=('stand',), more=dict(lot=True, watch=6., bumps=[(x, y) for x in (5., 10., 15.) for y in (0, 90, 180, 270)]), show=(('wiring', 'rule', 'bump'), ('rule', 'bump', 'way'))),
     shove=dict(sorts=('frozen',), rules=('all brake', 'settle', 'settle, brake'), wirings=('one per limb',), tasks=('stand',), more=dict(shove=3.), show=(('rule',),)),
     )
 
@@ -107,7 +114,7 @@ def piece(a):
 def key(part): return hashlib.sha256(json.dumps([PARTS[part], RULES, AFTER, LATER], sort_keys=True, default=str).encode()).hexdigest()[:8]
 def main(part, stream, first, count, *what, pool=None, save=True):
     p = PARTS[part]; t = time.time(); us = [(stream, i) for i in range(int(first), int(first) + int(count))]; jobs = [(part, u, w) for w in (what or p.get('tasks', TASKS)) for u in us]; rows = [r for z in (pool.imap_unordered if pool else map)(piece, jobs) for r in z]
-    rows.sort(key=lambda r: (r['task'], r['u'], r.get('joint', ''), r.get('wiring', ''), r.get('rule', '')))
+    rows.sort(key=lambda r: (r['task'], r['u'], r.get('joint', ''), r.get('wiring', ''), r.get('rule', ''))); [r.update(part=r['joint'].split('_', 1)[1]) for r in rows if 'joint' in r]
     if save:
         OUT.mkdir(exist_ok=True); head = dict(what=__doc__.split('\n')[0], command=f'independent/commercial/bin/heavy python3 -B -m independent.commercial.studies.robotstop.study {part} {stream} {first} {count} {" ".join(what)}'.strip(), written=time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime()), code=version(), label='our simulation')
         cols = sorted({k for r in rows for k in r}); (OUT / f'{part}-{stream}.json').write_text('{' + ',\n'.join(f'{json.dumps(k)}: {json.dumps(v)}' for k, v in head.items()) + f',\n"columns": {json.dumps(cols)},\n"rows": [\n' + ',\n'.join(json.dumps([r.get(c) for c in cols], separators=(',', ':')) for r in rows) + '\n]}\n')

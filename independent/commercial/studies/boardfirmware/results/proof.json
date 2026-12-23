@@ -1,5 +1,5 @@
 {
- "program_sha256": "eb887d1ef8158c2322518e034ff1b6f42562373d8ccab3cfbd43286c5eb4bea4",
+ "program_sha256": "b668f408971d76e4e712e7cb8427fc046a5fae7ffdff3afbe1f00d32fe2e208a",
  "solver": "z3 4.16.0",
  "translation": {
   "states": 400,
@@ -27,7 +27,15 @@
    "result": "proved"
   },
   {
+   "rule": "kept: a press is forgotten after 10 s",
+   "result": "proved"
+  },
+  {
    "rule": "kept: a paused joint is not yet late",
+   "result": "proved"
+  },
+  {
+   "rule": "kept: a joint in ready has clean notes",
    "result": "proved"
   },
   {
@@ -39,7 +47,7 @@
    "result": "proved"
   },
   {
-   "rule": "a new start needs a press and release by a person since the last start",
+   "rule": "a new start needs a hand that held the start button and let go since the last start",
    "result": "proved"
   },
   {
@@ -103,11 +111,295 @@
    "result": "proved"
   },
   {
+   "rule": "duty: no pulses: brake",
+   "result": "proved"
+  },
+  {
+   "rule": "duty: no angle: brake",
+   "result": "proved"
+  },
+  {
+   "rule": "duty: planned stop: brake",
+   "result": "proved"
+  },
+  {
+   "rule": "duty: run latch lost: brake",
+   "result": "proved"
+  },
+  {
+   "rule": "duty: branch about to be cut: brake",
+   "result": "proved"
+  },
+  {
+   "rule": "duty: branch not on: brake",
+   "result": "proved"
+  },
+  {
+   "rule": "duty: branch voltage lost: brake",
+   "result": "proved"
+  },
+  {
+   "rule": "duty: limits damaged: brake",
+   "result": "proved"
+  },
+  {
+   "rule": "duty: 24 V or 12 V too high: brake",
+   "result": "proved"
+  },
+  {
+   "rule": "duty: reset lead odd: brake",
+   "result": "proved"
+  },
+  {
+   "rule": "duty: drive's 3.3 V odd: brake",
+   "result": "proved"
+  },
+  {
+   "rule": "duty: coil current missing or too high: brake",
+   "result": "proved"
+  },
+  {
+   "rule": "duty: bus silent for 8 ms: brake",
+   "result": "proved"
+  },
+  {
+   "rule": "duty: the motion watcher says anything: brake",
+   "result": "proved"
+  },
+  {
+   "rule": "duty: shorted coil: brake and cut",
+   "result": "proved"
+  },
+  {
+   "rule": "duty: clamp fault: reset and cut",
+   "result": "proved"
+  },
+  {
+   "rule": "duty: the watcher wants the drive off: reset",
+   "result": "proved"
+  },
+  {
+   "rule": "duty: the joint moves on behind its closed brake: reset",
+   "result": "proved"
+  },
+  {
+   "rule": "duty: a drive that pulses on after it was told to let go: reset",
+   "result": "proved"
+  },
+  {
+   "rule": "duty: no angle once the hold is over: reset",
+   "result": "proved"
+  },
+  {
+   "rule": "duty: limits damaged once the hold is over: reset",
+   "result": "proved"
+  },
+  {
+   "rule": "duty: no pulses for 3 ms and no word that it runs: reset",
+   "result": "proved"
+  },
+  {
+   "rule": "duty: the hold ends after 45 ms",
+   "result": "proved"
+  },
+  {
+   "rule": "duty: ready, no angle for 20 ms: reset",
+   "result": "proved"
+  },
+  {
+   "rule": "duty: ready, and the watcher wants more than a closed brake: reset",
+   "result": "proved"
+  },
+  {
+   "rule": "duty: ready, nobody asks for 10 s: reset",
+   "result": "proved"
+  },
+  {
+   "rule": "duty: ready, and the board stops: reset",
+   "result": "proved"
+  },
+  {
+   "rule": "duty: reset did not work, the drive still pulses or its lead is high after 4 ms: cut",
+   "result": "proved"
+  },
+  {
+   "rule": "duty: reset, no angle after 45 ms: cut",
+   "result": "proved"
+  },
+  {
+   "rule": "duty: reset, the joint still turns after 9 ms: cut",
+   "result": "proved"
+  },
+  {
+   "rule": "duty: a joint asks for a cut only for a shorted coil, the clamp or a reset that did not work",
+   "result": "proved"
+  },
+  {
+   "rule": "duty: a reset only for a reason on this list",
+   "result": "proved"
+  },
+  {
+   "rule": "duty: ready ends in reset only for a reason on this list",
+   "result": "proved"
+  },
+  {
+   "rule": "duty: a brake closes only for a reason on this list",
+   "result": "proved"
+  },
+  {
+   "rule": "duty: a cut stays asked for until the branch is off",
+   "result": "proved"
+  },
+  {
+   "rule": "duty: after the cut the joint stops asking for it",
+   "result": "proved"
+  },
+  {
+   "rule": "duty: a stop has a reason",
+   "result": "proved"
+  },
+  {
+   "rule": "duty: a cut is carried out one step after the brakes were told",
+   "result": "proved"
+  },
+  {
+   "rule": "duty: the supply of a branch goes off only when a joint asked for a cut or for a new start",
+   "result": "proved"
+  },
+  {
+   "rule": "duty: current after a cut: main contactor",
+   "result": "proved"
+  },
+  {
+   "rule": "duty: main contactor only for that",
+   "result": "proved"
+  },
+  {
+   "rule": "duty: an open stop loop ends a start and wipes a press",
+   "result": "proved"
+  },
+  {
+   "rule": "duty: a start with damaged limits, no run latch or no voltage ends in off",
+   "result": "proved"
+  },
+  {
+   "rule": "work: a healthy joint runs on",
+   "result": "proved"
+  },
+  {
+   "rule": "work: an opening brake is trusted after 20 ms of pulses",
+   "result": "proved"
+  },
+  {
+   "rule": "work: ready waits, and opens on an order",
+   "result": "proved"
+  },
+  {
+   "rule": "work: a drive just let go has 20 ms for its first pulse",
+   "result": "proved"
+  },
+  {
+   "rule": "work: a stopped drive that only answers \"stopped\" stays let go",
+   "result": "proved"
+  },
+  {
+   "rule": "work: what we caused ourselves is no reason for a reset",
+   "result": "proved"
+  },
+  {
+   "rule": "work: the drive may answer late or not at all while its brake is closed",
+   "result": "proved"
+  },
+  {
+   "rule": "work: a new start wakes the joint with clean notes",
+   "result": "proved"
+  },
+  {
+   "rule": "work: a person and an order start the branch",
+   "result": "proved"
+  },
+  {
+   "rule": "work: a charged branch goes on",
+   "result": "proved"
+  },
+  {
+   "rule": "work: a charge waits until it is full",
+   "result": "proved"
+  },
+  {
+   "rule": "work: the note to wake lasts one step",
+   "result": "proved"
+  },
+  {
+   "rule": "work: a press is remembered",
+   "result": "proved"
+  },
+  {
+   "rule": "work: a press of 100 ms counts",
+   "result": "proved"
+  },
+  {
+   "rule": "counts: pulses missing",
+   "result": "proved"
+  },
+  {
+   "rule": "counts: bus silent",
+   "result": "proved"
+  },
+  {
+   "rule": "counts: brake closed",
+   "result": "proved"
+  },
+  {
+   "rule": "counts: brake open",
+   "result": "proved"
+  },
+  {
+   "rule": "counts: good pulses",
+   "result": "proved"
+  },
+  {
+   "rule": "counts: in reset",
+   "result": "proved"
+  },
+  {
+   "rule": "counts: ready without an angle",
+   "result": "proved"
+  },
+  {
+   "rule": "counts: the first pulse is noted",
+   "result": "proved"
+  },
+  {
+   "rule": "counts: branch steps",
+   "result": "proved"
+  },
+  {
+   "rule": "counts: the button",
+   "result": "proved"
+  },
+  {
    "rule": "ANY wrong bits in the stored stage: the joint is in reset one step later",
    "result": "proved"
   },
   {
    "rule": "ANY wrong bits in its copy: the same",
+   "result": "proved"
+  },
+  {
+   "rule": "ANY wrong bits in the stage of the branch: it is cut one step later, unless a person starts it",
+   "result": "proved"
+  },
+  {
+   "rule": "ANY wrong bits in the guard of the branch: it is cut one step later, unless a person starts it",
+   "result": "proved"
+  },
+  {
+   "rule": "an unknown stage with a fitting copy: reset one step later",
+   "result": "proved"
+  },
+  {
+   "rule": "an unknown stage of the branch with a fitting copy: cut one step later, unless a person starts it",
    "result": "proved"
   },
   {
@@ -232,19 +524,56 @@
   }
  ],
  "planted": {
+  "SB_OLD_LOOP": [
+   "kept: a remembered press was a real one",
+   "a new start needs a hand that held the start button and let go since the last start",
+   "duty: an open stop loop ends a start and wipes a press",
+   "work: a person and an order start the branch",
+   "work: a press of 100 ms counts",
+   "counts: the button",
+   "one wrong bit in branch ack: no new start without a person"
+  ],
+  "SB_OLD_BLIND": [
+   "kept: an unanswered silence is not yet late",
+   "duty: ready, no angle for 20 ms: reset",
+   "duty: ready, and the watcher wants more than a closed brake: reset"
+  ],
+  "SB_OLD_COUNT": [
+   "duty: limits damaged once the hold is over: reset"
+  ],
   "SB_OLD_GO": [
    "one wrong bit in branch ack: no new start without a person",
    "one wrong bit in branch go: no stopped joint wakes, no brake opens without an order"
   ],
   "SB_OLD_PUSH": [
-   "a drive that moves its joint against the closed brake is in reset in the same step"
+   "a drive that moves its joint against the closed brake is in reset in the same step",
+   "duty: ready, and the watcher wants more than a closed brake: reset"
   ],
   "SB_PLANT_WRAP": [
-   "kept: a remembered press was a real one",
    "kept: a paused joint is not yet late",
    "a drive that never pulses gets its brake closed within 20.5 ms",
    "a silent drive without pulses is in reset within 3.5 ms",
-   "no timer ever goes round"
+   "duty: bus silent for 8 ms: brake",
+   "duty: a drive that pulses on after it was told to let go: reset",
+   "duty: no angle once the hold is over: reset",
+   "duty: limits damaged once the hold is over: reset",
+   "duty: no pulses for 3 ms and no word that it runs: reset",
+   "duty: reset did not work, the drive still pulses or its lead is high after 4 ms: cut",
+   "duty: reset, no angle after 45 ms: cut",
+   "duty: reset, the joint still turns after 9 ms: cut",
+   "duty: current after a cut: main contactor",
+   "duty: a start with damaged limits, no run latch or no voltage ends in off",
+   "work: an opening brake is trusted after 20 ms of pulses",
+   "work: a charged branch goes on",
+   "work: a press of 100 ms counts",
+   "counts: pulses missing",
+   "counts: bus silent",
+   "counts: brake closed",
+   "counts: brake open",
+   "counts: good pulses",
+   "counts: in reset",
+   "counts: branch steps",
+   "counts: the button"
   ],
   "SB_PLANT_GUARD": [
    "ANY wrong bits in the stored stage: the joint is in reset one step later",
@@ -254,6 +583,9 @@
    "a stop never becomes weaker without a new start",
    "a brake opens only for an order, with the watcher warm and the angle seen",
    "a drive that is fine holds the load until the brake had its 45 ms",
+   "duty: the joint moves on behind its closed brake: reset",
+   "duty: the hold ends after 45 ms",
+   "counts: brake closed",
    "one wrong bit in joint n_health: no stopped joint wakes, no brake opens without an order",
    "one wrong bit in joint n_silent: no stopped joint wakes, no brake opens without an order",
    "one wrong bit in joint n_closed: no stopped joint wakes, no brake opens without an order",
@@ -273,7 +605,12 @@
    "one wrong bit in branch cutting: no stopped joint wakes, no brake opens without an order"
   ],
   "SB_PLANT_NOPERSON": [
-   "a new start needs a press and release by a person since the last start",
+   "a new start needs a hand that held the start button and let go since the last start",
+   "work: a person and an order start the branch",
+   "work: a press of 100 ms counts",
+   "ANY wrong bits in the stage of the branch: it is cut one step later, unless a person starts it",
+   "ANY wrong bits in the guard of the branch: it is cut one step later, unless a person starts it",
+   "an unknown stage of the branch with a fitting copy: cut one step later, unless a person starts it",
    "one wrong bit in branch stage: no new start without a person",
    "one wrong bit in branch guard: no new start without a person",
    "one wrong bit in branch n_press: no new start without a person",
@@ -285,17 +622,22 @@
    "one wrong bit in branch cutting: no new start without a person"
   ],
   "SB_PLANT_CUTFIRST": [
-   "the branch is cut only when this joint has been told to brake"
+   "the branch is cut only when this joint has been told to brake",
+   "duty: a cut is carried out one step after the brakes were told"
   ],
   "SB_OLD_READY": [
    "kept: an unanswered silence is not yet late",
-   "nobody asks: the drive is off after 10 s"
+   "nobody asks: the drive is off after 10 s",
+   "duty: ready, nobody asks for 10 s: reset"
   ],
   "SB_OLD_WARM": [
-   "a brake opens only for an order, with the watcher warm and the angle seen"
+   "a brake opens only for an order, with the watcher warm and the angle seen",
+   "work: ready waits, and opens on an order"
   ],
   "SB_OLD_ON": [
-   "an open brake stays open only with branch, run latch, angle, limits and branch volts good"
+   "an open brake stays open only with branch, run latch, angle, limits and branch volts good",
+   "duty: branch not on: brake",
+   "duty: branch voltage lost: brake"
   ]
  }
 }

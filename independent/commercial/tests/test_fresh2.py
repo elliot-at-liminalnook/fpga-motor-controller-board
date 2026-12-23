@@ -77,7 +77,7 @@ class Watch(unittest.TestCase):
         """'Not stopped' is not 'fell': the first version said that for 17 faults whose arm had just finished its move."""
         plan = lambda t: -.5; e = lambda q, held=False: watch.ending(self.run_of(q, plan), dict(held=held))
         self.assertEqual(e(lambda t: -.51)[0], 'finished'); self.assertAlmostEqual(e(lambda t: -.51)[1], 4); self.assertEqual(e(lambda t: -.55)[0], 'fell'); self.assertEqual(e(lambda t: -.45)[0], 'left'); self.assertEqual(e(lambda t: -.55, True)[0], 'stopped')
-        self.assertEqual(e(lambda t: -.5 - .5 * (t - .98) * (t > .95))[0], 'fell')                                    # close to the plan, but on its way past it
+        self.assertEqual(e(lambda t: -.5 - .4 * (t - .95))[0], 'fell')                                    # close to the plan, but on its way past it
 
     def test_words_that_the_user_reads(self):
         z = dict(moved_mm=102., swings_mm=[90., 110.]); w = lambda how, ev=(), asked=False: watch.verdict(dict(ending=how, events=ev, stop_ordered=asked, off_plan_mm=700., frozen=z, planned_stop=dict(moved_mm=63., swings_mm=[40., 60.])))
@@ -215,6 +215,13 @@ class Numbers(unittest.TestCase):
         for key, bad in (('verdict', 'holds'), ('verdict', 'page changed'), ('remark', 'x'), ('stored', 1)):
             new = json.loads(json.dumps(NUM['rows'])); k = next(i for i, r in enumerate(new) if r['verdict'] == published.NOT); new[k][key] = bad
             with self.subTest(bad), self.assertRaises(AssertionError): self.same(NUM['rows'], new)
+
+    def test_an_edited_page_stops_the_tests(self):
+        """The coordinator will correct these pages. Then USEIT.md must not go on quoting the old sentences."""
+        import unittest.mock as mock
+        with tempfile.TemporaryDirectory() as d:
+            for p in (published.R, published.W): (Path(d) / p).write_text((DOC / p).read_text().replace('86 mm further along', '102 mm further along'))
+            with mock.patch.object(published, 'DOC', Path(d)), self.assertRaisesRegex(AssertionError, 'no longer says'): self.same(NUM['rows'], published.work())
 
     def test_one_rule_for_brake_times(self):
         """Two sentences of one table row, from one file with one brake, once had different verdicts."""

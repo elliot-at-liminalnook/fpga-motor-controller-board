@@ -5,6 +5,9 @@
  "fault": "drive program frozen",
  "job": "lower",
  "at_s": 0.75,
+ "ending": "stopped",
+ "off_plan_mm": 101.1,
+ "stop_ordered": false,
  "frozen": {
   "past_plan_mm": 0.0,
   "moved_mm": 101.689,
@@ -15,7 +18,11 @@
   "peak_a": 15.733,
   "push_ended_ms": 0.25,
   "brake_grips_ms": 28.25,
-  "beyond_healthy_mm": 38.514
+  "beyond_healthy_mm": 38.514,
+  "swings_mm": [
+   95.1,
+   100.0
+  ]
  },
  "planned_stop": {
   "past_plan_mm": 0.0,
@@ -26,7 +33,11 @@
   "peak_v": 37.845,
   "peak_a": 29.936,
   "push_ended_ms": 45.25,
-  "brake_grips_ms": 28.25
+  "brake_grips_ms": 28.25,
+  "swings_mm": [
+   40.4,
+   57.0
+  ]
  },
  "events": [
   [
@@ -46,5 +57,5 @@
    "supply cut"
   ]
  ],
- "by_hand_mm": 102.7
+ "by_hand_mm": 109.1
 }

@@ -2,19 +2,19 @@
 
 Firmware(old) takes the place of joint/outside/boards.py's StopBoard. The timer chips, the run latch and the wires are modelled as there. Everything the processor does is fw/stopboard.c, compiled for
 this computer and fed with RAW readings: timer captures, 12 bit converter counts and moteus bus frames, exactly what fw/board_g474.c reads from the chip. `tape` keeps every reading and every answer, so that emulate.py can give
-the same readings to the compiled machine code. Differences to the StopBoard in what surrounds the program: a person presses the button and asks for a start before time zero, and the order to open the brake is repeated until it is obeyed."""
+the same readings to the compiled machine code. Differences to the StopBoard in what surrounds the program: a person presses the start button and the robot computer asks for a start before time zero, and the order to open the brake is repeated until it is obeyed."""
 import ctypes as ct, hashlib, math, os, subprocess as sp
 from pathlib import Path
 from ...bench import bm
 from ...joint.outside.boards import StopBoard, T
 from ...joint.parts import BranchLines, Lines
-HERE = Path(__file__).resolve().parent; WORK = bm.TOP / 'build/boardfirmware'; TAU = math.tau; TICK = 5e-4; _lib = {}
+HERE = Path(__file__).resolve().parent; WORK = Path(os.environ.get('BOARDFIRMWARE_WORK', bm.TOP / 'build/boardfirmware')); TAU = math.tau; TICK = 5e-4; _lib = {}
 J, NF, OWN = 4, 12, 0x60; FLAGS = ['-std=c99', '-O2', '-Wall', '-Wextra', '-Wconversion', '-Werror', '-ffp-contract=off']
 WHY = ('', 'joint off its path', 'joint moves faster than ordered', 'joint too fast', 'motor and joint angle disagree', 'drive silent on the bus', 'drive reports a fault', 'branch voltage too high', 'branch current too high', 'angle sensor bad', 'joint outside its range', 'robot computer silent',
        'health wire quiet: brake', 'health wire never started: brake stays closed', 'drive has gone quiet or reports a fault', 'angle signal missing', 'reset lead voltage wrong', "drive's 3.3 V missing at the board", 'brake minus wire carries battery current', 'brake current too high', 'no brake current', 'rail too high', 'branch voltage lost',
        'drive silent on the bus, pulses present', 'clamp on without cause', 'drive ignores the stop wire', 'joint still moves after the stop', 'planned stop: brake', 'processor silent: brakes, then reset, then cut', 'branch cut: brake', 'stored limits damaged', 'angle signal missing', 'nobody asked for a brake: drive off')
 STAGE = {0x3c5a96f0: 'off', 0x5a3cf096: 'ready', 0x96f03c5a: 'opening', 0xf0965a3c: 'run', 0xa5c30f69: 'braked', 0xc3a5690f: 'limp', 0x0f69a5c3: 'reset'}; BRANCH = {0x695ac30f: 'off', 0xb42d871e: 'charge', 0x2db41e87: 'on', 0x871eb42d: 'cut', 0x1e872db4: 'drop'}
-START, OPEN, STOP, ASK = 0x5354a11f, 0x4f50e200, 0x504c3300, 0x51000000
+START, OPEN, STOP, ASK = 0x5354a11f, 0x4f50e200, 0x504c3300, 0x51000000; RUN, LOOP, NO, NC = 1, 8, 32, 64      # orders; bits of Raw.pins
 u8, u16, u32, f32 = ct.c_uint8, ct.c_uint16, ct.c_uint32, ct.c_float
 
 
@@ -70,23 +70,24 @@ class Program:
 
 class Firmware(StopBoard):
     """`old`: the StopBoard whose parts, readings and tolerances are taken over."""
-    def __init__(self, old, defines=(), tape=None, clock0=0, settle=0, **cfg):
+    def __init__(self, old, defines=(), tape=None, clock0=0, settle=0, start=None, **cfg):
         self.__dict__.update(old.__dict__); n = len(old.j); L = lib(*defines); lim = old.lim; self.log, self.first, self.clock0 = [], None, clock0
         r = [x['ratio'] for x in self.said]; self.p = Program(config(L, joints=n, ratio=(r + [1.] * J)[:J], r_ohm=([x['r'] for x in self.said] + [0.] * J)[:J], settle=settle, track=lim['track'], fast=lim['fast'], over=lim['over'], cross=lim['cross'], volts=lim['volts'], amps=lim['amps'], **cfg), defines, tape)
         self.box = []; self.k = 0; self.want = [False] * n; self.asked = self.stopped = False; self.was = [('run', 0)] * n; self.edge = [None] * n; self.ang = [None] * n; self.o = Out(); self.pulse = [-1.] * n; self.trusted = [False] * n; self.held = None; self.bwas = 'on'; self.before = []
-        for q in range(700):                                                           # before time zero: the board wakes, a person presses and releases the button, the robot computer asks for a start, the branch is charged
-            loop = not 40 <= q < 300; raw = self.raw(None, -.35 + q * TICK, run=q > 362, loop=loop, volts=37.8 if q > 420 else 0.); f = [told(START)] if q == 360 else []; self.fill(raw, f); self.p.step(raw)
+        self.rest = start or [0.] * n                                                  # the angle chips pulse before time zero too: the resting joint's angle, without sensor noise
+        for q in range(700):                                                           # before time zero: the board wakes, a person presses and releases the start button, the robot computer asks for a start, the branch is charged
+            self.odd = q % 2; raw = self.raw(None, -.35 + q * TICK, run=q > 362, pressed=40 <= q < 300, volts=37.8 if q > 420 else 0.); f = [told(START)] if q == 360 else []; self.fill(raw, f); self.p.step(raw)
         assert self.p.stage() == 'ready', self.p.stage(); self.o = Out.from_buffer_copy(self.p.out)
 
     def us(self, t): return (round(t * 1e6) + 400000 + self.clock0) & 0xffffffff
     def fill(self, raw, frames):
         raw.n = min(len(frames), NF); raw.lost = min(255, max(0, len(frames) - NF))
         for f, x in zip(raw.f, frames): f.id, d = x[:2]; f.len = len(d); f.us = x[2] if len(x) > 2 else raw.now_us; f.d[:len(d)] = d
-    def raw(self, x, t, run=True, loop=True, volts=0.):
+    def raw(self, x, t, run=True, loop=True, volts=0., pressed=False):
         r = Raw(); r.now_us = self.us(t); F = self.fault; pin = self.pins() if self.pins and x else {}; amps = x.branch_a * (1 + self.err[0]) if x else 0.; volts = x.branch_v * (1 + self.err[1]) if x else volts
-        r.branch, r.amps, r.v24, r.v12 = adc(volts, 66.), adc((0. if amps != amps else amps) + 165., 330.), adc(24., 40.), adc(12., 20.); r.pins = run | 2 * self.d1_on | 4 * self.d2_on | 8 * loop | 16 * bool(pin.get('clamp_gate', False))
+        r.branch, r.amps, r.v24, r.v12 = adc(volts, 66.), adc((0. if amps != amps else amps) + 165., 330.), adc(24., 40.), adc(12., 20.); r.pins = run | 2 * self.d1_on | 4 * self.d2_on | 8 * loop | 16 * bool(pin.get('clamp_gate', False)) | (NO if pressed else NC)
         for i in range(len(self.j)):
-            j = r.j[i]; e = self.pulse[i]; j.edge_new = e >= 0 and e != self.edge[i]; self.edge[i] = e; j.edge_us = self.us(max(e, -.3)); a = x.angle[i] if x else None
+            j = r.j[i]; e = self.pulse[i]; j.edge_new = e >= 0 and e != self.edge[i]; self.edge[i] = e; j.edge_us = self.us(max(e, -.3)); a = x.angle[i] if x else (t, self.rest[i]) if self.odd else None
             if a and a[0] != self.ang[i]: self.ang[i] = a[0]; j.ang_new = 1; j.ang_period = 42500; j.ang_high = round((round(a[1] / TAU * 4096) % 4096 + 16) * 42500 / 4119)
             l = self.lines[i]; j.brake = adc(self.brakes[i]()['brake_a'] if self.brakes and l.coil else .84 * l.coil, 6.6); j.reset = adc(0. if l.reset or F.get('reset_open') == i else 3.3 * self.pull, 6.6) if volts > 8 else 0; j.logic = adc(3.3, 6.6) if volts > 8 else 0
         return r
@@ -147,7 +148,7 @@ class Firmware(StopBoard):
 
 def fit(rig, **k):
     """Puts the program into a joint that is ready to run: the plain one of core.py or the one of cases/play.py, whose board sits inside a wrapper."""
-    new = Firmware(getattr(rig.board, 'inner', rig.board), **k)
+    new = Firmware(getattr(rig.board, 'inner', rig.board), **{'start': list(rig.job.q0), **k})
     if hasattr(rig.board, 'inner'): rig.board.inner = new
     else: rig.board = new
     return new

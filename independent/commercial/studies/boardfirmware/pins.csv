@@ -42,4 +42,10 @@ contactor loop out,,PE4,GPIO,output,no reference: design decision
 run readback in,,PC7,GPIO,input pulled down,no reference: design decision
 both delays readback in,,PC8 PC9,GPIO,input pulled down,no reference: design decision
 stop button loop in,,PC10,GPIO,input pulled down,no reference: design decision
+start button pressed contact in,,PE5,GPIO,input pulled down,DS12288 Rev 6 table 12 p. 57; choice of pin: design decision
+start button released contact in,,PE6,GPIO,input pulled down,DS12288 Rev 6 table 12 p. 57; choice of pin: design decision
 clamp gate in,,PC11,GPIO,input pulled down,no reference: design decision
+start-up choice,,PB8,BOOT0,resistor to ground on the board,DS12288 Rev 6 section 3.7 p. 21 and table 12 p. 71; RM0440 Rev 9 table 5
+processor reset,,PG10,NRST,capacitor to ground and test point,DS12288 Rev 6 table 12 p. 58 and section 5.3.15 p. 133
+crystal 24 MHz,,PF0 PF1,OSC_IN OSC_OUT,crystal,DS12288 Rev 6 table 12 p. 58
+debug plug,,PA13 PA14,SWDIO SWCLK,debug after reset,DS12288 Rev 6 table 12 p. 67

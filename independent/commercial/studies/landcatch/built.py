@@ -1,6 +1,6 @@
 """The set one would really fit: planned brake + tied windings + the catalogue block ACE TUBUS TR76-46. OUR SIMULATION. SPDX-License-Identifier: MIT
 
-Written down before its only run: sizes as in frozen.json, block from fail.py, 200 machines nobody has used ('again' 1000 to 1199), 8 moments, a hit counted as in model.verdict().
+Written down before its only run in the second round: sizes as in frozen.json, block from fail.py, 200 machines nobody has used ('again' 1000 to 1199 of the new seed), 8 moments, a hit counted as in model.verdict().
 
     python3 -B -m independent.commercial.studies.landcatch.built SPEED ...      one part per speed;  ... built join"""
 import json, sys

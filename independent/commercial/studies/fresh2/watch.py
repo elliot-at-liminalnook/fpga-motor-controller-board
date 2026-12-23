@@ -16,6 +16,7 @@ from ...bench import bm
 OUT = bm.TOP / 'build/fresh2'; STORED = bm.TOP / 'studies/fresh2/results/watch.json'; FAULT, JOB, AT = 'drive program frozen', 'lower', .75
 NEAR_MM, NEAR_MM_S = 10., 100.                                     # OUR CHOICE, for the word only: this near to the plan, and drifting away from it no faster, counts as having finished the move
 
+PLANNED = {}                                                       # (job, moment) -> the planned stop: it does not depend on the fault, so one is enough
 
 def by_hand(m, w0, q0):
     """The frozen run without a computer: fall freely until the brake holds, slow down evenly, and add what the gear twists more while it slows the link. -> mm at the hand.
@@ -57,7 +58,7 @@ def play(fault=FAULT, job=JOB, at=AT, then_stop=False):
     if job not in JOBS: raise SystemExit(f'no job called {job!r}. Try --list')
     if not 0 < at < JOBS[job].end: raise SystemExit(f'The job {job!r} lasts {JOBS[job].end:g} s. Give a moment inside it with --at')
     f = replace(FAULTS[fault], t=float(at)); go = lambda **k: player.run(JOBS[job], [data.heavy() for _ in JOBS[job].q0], **k)          # cases/play.py, not core.py: only it can do every fault
-    a = go(faults=[f], stop_at=f.t if then_stop else None); b = go(stop_at=f.t); return a, b, score(a, b), score(b)
+    a = go(faults=[f], stop_at=f.t if then_stop else None); b = PLANNED.get((job, f.t)) or PLANNED.setdefault((job, f.t), go(stop_at=f.t)); return a, b, score(a, b), score(b)
 
 def numbers(a, b, x, y, fault, job, then_stop=False):
     keep = lambda z: {k: (bool(v) if isinstance(v, np.bool_) else round(float(v), 3) if isinstance(v, (float, np.floating)) else v) for k, v in z.items()}; t0 = a.t_fault; k = int(np.searchsorted(a.trace['t'], t0)); q0, w0 = float(a.trace['j0.q'][k]), abs(float(a.trace['j0.qd'][k]))

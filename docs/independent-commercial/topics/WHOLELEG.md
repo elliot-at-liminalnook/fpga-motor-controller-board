@@ -3,9 +3,9 @@
 We joined three complete virtual joints into one leg that carries 14.8 kg and stands on one foot, and broke its parts on fresh simulated legs.
 
 - **Brake only the faulty joint and let the others balance.** With a failed knee drive, 10 of 10 legs stayed up that way. When our boards also cut the supply branch, which locks all three joints, 2 of 10 fell and 7 more rocked. A locked leg cannot shift its weight, so it rolls over its heel.
-- **The branch cut did not help a standing leg in any fault we tried, and it hurt with a failed knee.** All 10 legs then ended nearer to the edge of the foot. Do not remove the cut: delay it until the weight is off the leg.
+- **The branch cut did not help a standing leg in any fault we tried, and it hurt with a failed knee.** The weight then came nearer to the edge of the foot on all 10 legs. Do not remove the cut: delay it until the weight is off the leg.
 - **The body sinks little.** 7 to 8 mm in the middle and 22 mm at worst after a failed knee drive, as long as something can hold the knee.
-- **Nothing helps when the knee's gear or brake fails.** 10 of 10 legs fell in both cases. Switching the drives off without brakes also drops every leg, in about 0.3 s.
+- **With today's boards the leg always falls when the knee's gear slips or its brake does not grip.** 10 of 10 legs in both cases. Switching the drives off without brakes also drops every leg, in about 0.3 s.
 - **Our boards still stop healthy legs too often.** 8 of 24 were stopped for no reason, in 199 simulated seconds. All were landing or swinging.
 
 Everything here is **our simulation** around the maker's drive program, which really runs in each of the three joints (level 1, with our repairs). No leg was built or measured. Written 2026-12-23.
@@ -116,11 +116,11 @@ The same legs and moments, four ways of stopping. **A leg counts once,** by its 
 
 The three faults: program frozen, strong wrong voltage, and the same with an output stage that ignores "off". "No brake" was tried with the frozen program only.
 
-**Ten legs cannot separate 0 falls from 2.** The distance to the edge can: with a failed knee it was larger without the cut on 10 of 10 legs.
+**Ten legs cannot separate these numbers of falls.** Over all three joints, 2 legs fell at least once with the cut, 1 without it and 3 with the shared wire. The distance to the edge says more: with a failed knee it was larger without the cut on 10 of 10 legs.
 
 **Does one joint's stop hurt the others?** The branch cut does: it takes two healthy joints that were keeping the leg up. The one fall without the cut has a similar cause. The hip failed during a landing, the ankle worked harder to balance, and the watcher locked it for being "off its path". So the first cure is a wider path limit while balancing.
 
-**Is there a fault that needs the cut?** LEFTON
+**Is there a fault that needs the cut?** We looked for one and did not find it. The output stage that ignores "off" is already ended by the drive's reset. The harder case is a knee drive frozen at full voltage with its own watchdog dead and its reset lead broken. It draws so much current that the branch switch's own overcurrent trip (160 A in our model) opens in under 1 ms, before the board could cut. On 12 more fresh legs the result was the same with and without the cut, and 4 fell. So one bad drive can take its two healthy neighbours down with it. **A fuse or trip for each drive, not only for the branch, might prevent that. We have not tried it.** ([runs](../../../independent/commercial/studies/wholeleg/results/left_on.json))
 
 **What we suggest for a leg that carries weight, not yet built into the boards:**
 
@@ -152,7 +152,7 @@ Drive faults end within a few centimetres. A slipping gear or a brake that does 
 
 ## How hard may it land?
 
-**Up to 20 mm the single joint's path limit just holds. From 30 mm it stops a healthy leg.** No leg fell, even from 50 mm, but the drives are then at their 60 A limit. By hand, 20 mm ends at 0.63 m/s.
+**A 20 mm drop is already at the edge of the watcher's path limit.** These four legs just passed, but 5 of the 24 fresh legs above did not. From 30 mm most are stopped. No leg fell, even from 50 mm, but the drives are then at their 60 A limit. By hand, 20 mm ends at 0.63 m/s.
 
 <!-- drops -->
 | Falls from, mm | Legs | Fell | Passed a watcher limit | A joint furthest from its plan, rad | Hardest gear load, N·m | Highest current, A | Floor pushes with, N |
@@ -199,7 +199,7 @@ The leg already runs on `openstack/robot`, which takes any robot file: pass `bod
     python3 -B -m independent.commercial.studies.wholeleg.page                     # writes the tables above
     independent/commercial/bin/light python3 -B -m unittest independent.commercial.tests.test_wholeleg
 
-Same for `well` and `drop`. Results: [faults](../../../independent/commercial/studies/wholeleg/results/fault-confirmation.json), [healthy work](../../../independent/commercial/studies/wholeleg/results/well-confirmation.json), [landings](../../../independent/commercial/studies/wholeleg/results/drop-development.json).
+Same for `well` and `drop`; `left_on UNIT STOP` for the fault that needs the cut. Results: [faults](../../../independent/commercial/studies/wholeleg/results/fault-confirmation.json), [healthy work](../../../independent/commercial/studies/wholeleg/results/well-confirmation.json), [landings](../../../independent/commercial/studies/wholeleg/results/drop-development.json).
 
 ## What this does not show
 
@@ -207,6 +207,6 @@ Same for `well` and `drop`. Results: [faults](../../../independent/commercial/st
 - **How a real locked leg calms down.** Our gears have little damping. More damping would mean less rocking and perhaps fewer falls. This is the number that could most change the result.
 - **A robot on two feet, or sideways falls.** Hip roll, hip yaw and ankle roll are locked, and the body is one stiff piece.
 - **A good balance program.** Ours is the simplest that stands. It reads a tilt sensor with an estimated error of up to 5 mrad.
-- **All 88 faults.** We ran 8 kinds, mostly one at a time, one moment per leg. Weak brakes, wrong current readings and pushes are missing.
+- **All 88 faults.** We ran 9 kinds, mostly one at a time, one moment per leg. Weak brakes, wrong current readings and pushes are missing.
 - **Heat.** We did not work out how warm a motor gets when the branch stays on.
 - **Final numbers of the joint.** The single joint was still under review when this ran. Every result holds the checksums of its files, so the runs can be repeated.

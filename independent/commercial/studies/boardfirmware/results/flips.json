@@ -192,12 +192,17 @@
  ],
  "limits": {
   "bits": 864,
-  "missed": 0,
-  "longest_ms": 25.5,
+  "joints": 4,
+  "brake_missed": 0,
+  "drive_missed": 0,
+  "which": [],
+  "brake_closed_ms": 16.5,
   "hand_ms": 27.0,
+  "drive_let_go_ms": 61.5,
+  "hand_let_go_ms": 72.5,
   "bytes": 108
  },
- "program_sha256": "eb887d1ef8158c2322518e034ff1b6f42562373d8ccab3cfbd43286c5eb4bea4",
+ "program_sha256": "b668f408971d76e4e712e7cb8427fc046a5fae7ffdff3afbe1f00d32fe2e208a",
  "restarts": {
   "moments": 392,
   "steps": 700,
@@ -250,5 +255,45 @@
    ],
    "alive_pin_stopped": 0
   }
- ]
+ ],
+ "loose": {
+  "tried": 128,
+  "woke": [],
+  "opened": 0,
+  "late": 12,
+  "late_woke": [],
+  "a_real_press_starts": true
+ },
+ "loose_before_the_repair": {
+  "tried": 128,
+  "woke": [
+   "stop button loop at 0 for 105 ms",
+   "stop button loop at 0 for 150 ms",
+   "stop button loop at 0 for 500 ms",
+   "stop button loop at 0 for 2000 ms"
+  ],
+  "opened": 4,
+  "late": 12,
+  "late_woke": [
+   "stop button loop 115 ms late",
+   "stop button loop 500 ms late",
+   "both 115 ms late",
+   "both 500 ms late"
+  ],
+  "a_real_press_starts": false
+ },
+ "limits_before_the_repair": {
+  "bits": 864,
+  "joints": 4,
+  "brake_missed": 0,
+  "drive_missed": 1,
+  "which": [
+   "joints bit 2"
+  ],
+  "brake_closed_ms": 16.5,
+  "hand_ms": 27.0,
+  "drive_let_go_ms": 61.5,
+  "hand_let_go_ms": 72.5,
+  "bytes": 108
+ }
 }

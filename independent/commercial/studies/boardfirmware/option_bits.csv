@@ -1,0 +1,5 @@
+option,value,why,source
+nSWBOOT0,0,start from flash whatever the pin PB8-BOOT0 reads. The resistor on that pin is the second safeguard,RM0440 Rev 9 table 5
+nBOOT0,1,start from flash,RM0440 Rev 9 table 5
+BOR_LEV,100,hold the processor in reset under about 2.8 V instead of 1.7 V. OUR CHOICE,RM0440 Rev 9 FLASH_OPTR bits 10:8
+SRAM_PE,1 for now,0 would check the first 32 KB of memory by hardware and end in our fault handler at a wrong bit: every order off. Not tried: the emulator has no such check,RM0440 Rev 9 section 2.4.1
