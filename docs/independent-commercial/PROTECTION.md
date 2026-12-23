@@ -4,7 +4,7 @@
 
 **Caught while lowering its load, the heavy joint travels much further.** After a slipped encoder it turned 25° before stopping, 6° of that outside its normal range. The worst fault turned it 57°. Our first version tested only holding and raising, and its "9.7° and 4.3°" headline was wrong.
 
-**The brake sets that distance, not the electronics.** By hand, even a perfect cut with a brake that grips after 20 ms takes 26°. A brake that gripped at once would take 12°. Custom motor electronics would not change this.
+**The brake sets that distance, not the electronics.** By hand, even a perfect cut with a brake that grips after 20 ms takes 26°. A brake that gripped at once would take 12°. The brake on our [stop board](topics/STOPBOARD.md) needs 24 to 32 ms, which gives 30 to 36°. Custom motor electronics would not change this.
 
 **A weaker brake makes it worse.** We assume 37.8 N·m at the heavy joint and 7 N·m at the arm. With the 28.8 N·m brake in [Architecture](ARCHITECTURE.md), the same perfect cut takes 40°.
 
@@ -12,7 +12,7 @@
 
 **Whether the card pays off is open. A simple version does not.** It helps only if it rarely stops a healthy joint: below about 0.2 false stops per supply branch in 500 hours, or 0.6 with a reset lead to each drive ([fault tree](topics/FAULTTREE.md)). Corrected on 2026-12-22: a [simulated count](topics/WATCHER.md) ([code](../../independent/commercial/studies/watcher)) gave a simple card **24 false drops** per 500 hours on a healthy arm (18.6 to 30.5), and 4.5 (2.3 to 7.9) with a calmer rule. A mere pause can become a drop: 44 of its 48 drops began as one. A newer design with checks inside the drive took no torque from 1,400 simulated arms ([guard](topics/GUARD.md)). Those arms had older motors. On the ones we now recommend, one of its checks stops healthy arms and needs [a new limit](topics/FALSESTOP.md). That neither proves nor rules out that it meets the mark.
 
-**One hazard is only partly closed:** a wrong program that steers correctly with no current limit. A lowered trip setting in the bought drive holds the heavy joint inside 5°, but not always the finger or arm. *Added on 2026-12-22:* **do not lower it before you have measured where your board trips.** At the lowest setting it would stop many healthy joints in hard work ([current check](topics/CURRENTCHECK.md)).
+**One hazard is only partly closed:** a wrong program that steers correctly with no current limit. A lowered trip setting in the bought drive holds a heavy joint that is standing still inside 5° when the wrong output is at full voltage. It does not always do so for the finger or arm, and a weaker wrong output may never trip it. *Added on 2026-12-22:* **do not lower it before you have measured where your board trips.** At the lowest setting it would stop many healthy joints in hard work ([current check](topics/CURRENTCHECK.md)).
 
 This is simulation and hand calculation. Nothing was measured. The makers' own control code ran inside the moteus, VESC and ODrive cases. This is not a safety assessment, and nobody has decided how far each joint may move.
 
@@ -73,7 +73,7 @@ All 624 rows cover fifteen faults, three joints, three motions and five controll
 This keeps the rules in [Reset stop](topics/RESETSTOP.md) and adds when to reset. Use this one sequence for both:
 
 1. **Order the brake at once.**
-2. **Reset the drive.** Do it at once if the supervisor's own sensors saw the fault. If the drive went silent or says it has already stopped, wait until the brake grips, about 20 ms.
+2. **Reset the drive.** Do it at once if the supervisor's own sensors saw the fault. If the drive went silent or says it has already stopped, wait until the brake grips. The brake we chose needs 24 to 32 ms. The table below used 20 ms. Our [stop board](topics/STOPBOARD.md) does not wait here yet: it resets a silent drive after about 4 ms.
 3. **Cut the supply 3 ms after the reset.** Never before it, and never together.
 4. Forget the joint's position. The drive loses count of turns.
 
@@ -139,8 +139,8 @@ We planted such a program in the simulator with the joint holding still. Two dev
 | Plus maker's trip level | 23.0° | 6.8° | 3.1–9.3° |
 | Plus lowered trip level | 1.3–23.0° | 1.8–6.8° | 2.1–2.6° |
 
-- **The lowered setting closes this hazard on the heavy joint.** It is one saved setting, described in [Reset stop](topics/RESETSTOP.md). **Measure first:** in harsh healthy work 173 of 200 simulated heavy drives passed 81 A, its earliest trip ([current check](topics/CURRENTCHECK.md)). Real switching noise is untested.
-- **It does not close it on the finger or arm.** At the high end of its tolerance it acts too late or never. A trip that measures current directly would be tighter. That is the only case here for hardware inside the drive.
+- **At full wrong voltage, with the joint holding still, the lowered setting kept the heavy joint within 2.6°. It does not close the hazard.** By hand, the trip needs 81 to 208 A, which is 15 to 40% of the voltage this supply can give. A weaker wrong output may never reach it, and can do more harm ([current check](topics/CURRENTCHECK.md)). A moving joint was not tested. It is one saved setting, described in [Reset stop](topics/RESETSTOP.md). **Measure first:** in harsh healthy work 173 of 200 simulated heavy drives passed 81 A, its earliest trip ([current check](topics/CURRENTCHECK.md)). Real switching noise is untested.
+- **It does less on the finger or arm.** At the high end of its tolerance it acts too late or never. A trip that measures current directly would be tighter. That is the only case here for hardware inside the drive.
 - **Try the cheap option on fingers first.** Normal work needs about 0.65 A from the supply. A supply limited to that can hold a stalled motor at only 1.07 times its normal peak. This is hand calculation only.
 
 ## Drive settings
@@ -195,7 +195,7 @@ A set-up moteus burns the energy in the motor. That stops when its processor doe
 - **An encoder frozen at rest.** Nothing changes until the joint moves. Command a tiny test motion before each lowering.
 - **A dead or half-gain current sensor, or an open motor wire, on a joint at rest.** The host can look for ripple in the reported currents. It caught a dead sensor in 23 of 24 cases, but only while holding and raising, on units that also set the limits. [Results](../../independent/commercial/studies/faults/host.json).
 - **An encoder reading all ones, near motor angle zero.** The true reading there is almost the same. The set-up drive missed it only within 0.1 rad of zero. Our first version met this by accident, because its test held at exactly zero. It is not evidence for the output sensor.
-- **One transistor stuck on.** The heavy joint then sinks at 7.5 rad/s even with power gone. Only a brake holds it.
+- **One transistor stuck on.** The heavy joint then sinks at 7.5 rad/s even with power gone. Only a brake holds it. **We modelled the brake after the gears. The one we recommend sits on the motor, so it cannot hold the load if a gear slips or a coupling breaks** ([virtual joint](topics/VIRTUALJOINT.md)). That needs end stops, a counterweight or a brake after the gears.
 - **Its own output encoder reading wrongly but plausibly.** Compare it with the drive's encoder. Not simulated.
 
 ## Is custom hardware justified?
@@ -209,9 +209,10 @@ Revision E's current loop at commit `b4a9646` does not solve them either. Its ne
 Twelve objections. We accepted ten in full and two in part.
 
 - **Headline:** replaced. We added lowering, total travel, varied units, real messages and the planted program.
-- **Current trip, accepted in part.** The lowered setting does remove the case for custom work on the heavy joint. It does not on the finger and arm.
+- **Current trip, accepted in part.** The lowered setting weakens the case for custom work on the heavy joint, at full wrong voltage only. It does not on the finger and arm.
 - **Stop order, accepted in part.** Our order was wrong. The suggested replacement, supply first and gates 3 ms later, is rejected: a stuck drive then reaches 137 V, or 97 V with a clamp.
 - **All results** were rerun with one version of the code, except the host ripple check.
+- **Corrected 2026-12-23:** the lowered trip does not close the wrong-program hazard, the chosen brake is slower than 20 ms, and it sits on the motor side.
 
 ## Repeat it
 

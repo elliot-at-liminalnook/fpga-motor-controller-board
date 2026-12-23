@@ -1,4 +1,4 @@
-# The stop board as one design: of the breaks we listed, none both removes the stop and stays hidden, but five still remove it for a while
+# The stop board as one design: five of the breaks we listed remove the stop for a while, and a brake that does not grip stays hidden until the next start
 
 **We broke 128 wires and parts on paper, one at a time.** 97 keep the full stop, 28 leave a slower or weaker one, and 3 take it away. 91 are noticed within about a second, 1 when the joint next moves, and 30 at the next start. 6 are never noticed. None of those 6 weakens the stop by itself.
 
@@ -6,7 +6,7 @@
 
 **The breaks that take the stop away:**
 
-- The brake does not grip. Only the test at the next start finds it.
+- The brake does not grip. Only the test at the next start finds it. Until then even a planned stop can drop the load (rule 3 in [how a stop runs](#how-a-stop-runs)).
 - The output angle chip freezes. It looks like a joint at rest until the joint moves.
 - The processor runs but decides nothing, or one of two stored limits is far too large. For up to one second, until the robot computer's question gets a wrong answer, nobody stops some bad drives.
 
@@ -14,7 +14,7 @@
 
 **The logic board matches the plan.** It adds up to 445 hours, or 545 with an expected replacement, against the plan's 360 to 550. The plan left out the branch board, which adds 162 to 202 hours. [SCHEDULE](SCHEDULE.md) now charges every route for both boards, using these hours.
 
-Written 2026-12-22 10:01 UTC. Corrected after review 2026-12-22 11:41 UTC. This is a **PROPOSAL** on paper. Nothing was drawn, bought, built or measured. Moteus version `b4a9646`, plus the two-wire firmware patch from [FAULTWIRE](FAULTWIRE.md).
+Written 2026-12-22 10:01 UTC. Corrected after review 2026-12-22 11:41 UTC. Corrected again 2026-12-23: the title, stop rules 3 to 5 and the brake test. This is a **PROPOSAL** on paper. Nothing was drawn, bought, built or measured. Moteus version `b4a9646`, plus the two-wire firmware patch from [FAULTWIRE](FAULTWIRE.md).
 
 ## Terms
 
@@ -41,7 +41,7 @@ stop button ----------->   |        |
                     brakes close   every drive reset, stop wires open
 ```
 
-**The right-hand chain needs no program.** If the processor dies, timer chips close the brakes, then reset the drives, then cut the supply.
+**The right-hand chain needs no program if the processor freezes with its pins held.** Timer chips then close the brakes, reset the drives about 45 ms later and cut the supply 4 ms after that. **If the processor lets go of its pins, or the board loses power, all three come at once.** A loaded joint then falls until the brake grips, 24 to 32 ms later. Not solved yet.
 
 | Block | What it does | Failure that needs it |
 |---|---|---|
@@ -173,11 +173,13 @@ Simulated, with nothing broken on the board. Times start when the drive fails.
 
 1. **Pulses missing:** the brake closes at once. The board asks the drive on the bus for 3 ms. If it answers that it is well, only the wire is broken: the joint pauses. If not, reset.
 2. **Joint does not do as ordered for 12 ms,** pushed or falling: brake and reset together.
-3. **Planned stop or pause:** brake first. After 45 ms open the stop wire. If pulses go on, reset.
-4. **Still moving 9 ms after a reset, or the reset lead did not go low:** cut the branch. If its voltage stays up, drop the contactor, which opens 12 ms later.
-5. **Board dead:** brake now, reset 34–56 ms later, supply cut 3.2–5.3 ms after that.
+3. **Planned stop or pause:** brake first. After 45 ms, lower the drive's torque slowly and watch the joint angle. If the joint sinks, keep the drive holding and report a bad brake. Open the stop wire only when the brake carries the load alone. If pulses then go on, reset. **Not built yet:** our simulated board opens the stop wire after 45 ms without looking. With a brake that did not grip, the arm fell on 16 of 16 simulated machines ([VIRTUALJOINT](VIRTUALJOINT.md)).
+4. **Still moving 9 ms after a reset, or the reset lead did not go low:** cut the branch. Drop the contactor, which opens 12 ms later, only if current still flows *out of the battery* into that branch 1 ms after the cut.
+5. **Board frozen, pins held:** brake now, reset 34–56 ms later, supply cut 3.2–5.3 ms after that. Pins let go, or no power: all at once.
 
-Between reset and brake grip the joint is free. That gap is about 28 ms here for a frozen program.
+**Do not judge the cut by the branch voltage.** *Corrected on 2026-12-23.* Our first rule 4 did, and it would cut power to the whole robot at most fault stops of a loaded joint. The capacitors at the drives keep a branch near 37 V after a good cut: by hand, draining 1 mF to the 20 V limit within 1 ms takes about 500 W. Our break-by-break walk still uses the voltage and lets it vanish at once, so its contactor results are not reliable. The current rule ran only in [VIRTUALJOINT](VIRTUALJOINT.md). It misses a stuck switch while nothing draws current.
+
+Between reset and brake grip the joint is free. That gap is about 28 ms here for a frozen program. [PROTECTION](../PROTECTION.md) would wait for the brake before that reset. The two are not reconciled yet.
 
 ## Brake drive
 
@@ -250,13 +252,13 @@ Unchanged from [SHORT](SHORT.md) and [PACKAGE](PACKAGE.md).
 - [ ] Pulses arrive at chip and processor. Opening the stop wire ends them at both.
 - [ ] The processor stops toggling: "run" drops, reset comes, then the cut, in that order.
 - [ ] Brake current flows. Each switch alone stops it, and it stops quickly.
-- [ ] Brake holds against a small push from the drive. Then a small motion is seen by both angle sensors.
+- [ ] Brake carries at least the largest load it must hold, 17.3 N·m at the heavy joint. Raise the drive's push slowly, with the arm supported or close to a stop, and count gravity in. A small push proves only that the brake closed. Then a small motion is seen by both angle sensors.
 - [ ] Clamp draws current for 1 ms and stops.
 - [ ] Rails in range, power watcher trips on its test input.
 - [ ] The processor answers a trick question and gives the right checksum of its limits.
 - [ ] Once a day: press and release the stop button.
 
-Our model now runs every check above from pin readings. In the first version, 8 breaks rested on checks we had only listed.
+Our model now runs every check above from pin readings, but its brake either grips fully or not at all. So a weak brake was never tried. In the first version, 8 breaks rested on checks we had only listed.
 
 ## All limits and times
 
@@ -354,9 +356,9 @@ We left out one at a time and walked all breaks again.
 
 **A mistake this found.** With the angle wire broken, our first rules closed the brake but left the drive pushing against it. A pause now opens the stop wire and resets the drive if it does not obey. Those breaks moved from "lost" to "weaker".
 
-## Left unsolved: 16
+## Left unsolved: 19
 
-1. A brake that no longer grips is found only at the next start.
+1. A brake that no longer grips is found only at the next start. The careful planned stop in rule 3 is not built.
 2. A frozen angle chip on a joint at rest.
 3. A confused processor, or a wrong stored limit, for up to one second.
 4. The supply cut does not stop a heavy joint already falling faster than about 4.9 rad/s.
@@ -372,6 +374,9 @@ We left out one at a time and walked all breaks again.
 14. Processor pin numbers and package.
 15. How fast a falling joint is noticed, and whether drive power reports are good enough to find a stuck clamp.
 16. The 24 V that a shorted brake wire pushes into the 3.3 V rail.
+17. A gear that slips or a coupling that breaks. The brake sits on the motor side and cannot hold the load then ([VIRTUALJOINT](VIRTUALJOINT.md)).
+18. A processor that lets go of its pins, or a board without power: reset and cut come together, before the brake grips. Pull-ups that hold the permit and branch orders until the timers act might cure the first. Not designed.
+19. The start test also reads the branch voltage after a cut. It must first drain the capacitors, for example through the clamp.
 
 ## Hours
 

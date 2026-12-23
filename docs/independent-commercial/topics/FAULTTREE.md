@@ -2,7 +2,7 @@
 
 **In our model a bought drive needs two additions to match a proven Revision E on runaway joints: something separate that watches it, and a way to stop it.** The best way to stop it is a lead to each drive's reset pin. With that, a 24-joint robot has fewer runaways than Revision E's first build in 88% of trials, and fewer runaways and dropped loads together in 81%.
 
-**It also needs a watcher that rarely stops a healthy joint.** Counting drops and runaways as equal harm, the reset lead pays off only below about 0.6 false stops per branch in 500 hours, and the card below 0.2. We assumed 1, so on that count bare drives come out ahead. The exact marks are 0.632 and 0.221, for 24 joints with the cheap steps already done. Under other assumptions they run from 0.6 to 2.0 and from 0.2 to 0.7.
+**It also needs a watcher that rarely stops a healthy joint.** Counting drops and runaways as equal harm, the reset lead pays off only below about 0.6 false stops per branch in 500 hours, and the card below 0.2. We assumed 1, so on that count bare drives come out ahead. The exact marks are 0.632 and 0.221, for 24 joints with the cheap steps already done. Under other assumptions they run from 0.6 to 2.0 and from 0.2 to 0.7 for 24 to 48 joints. For a single joint both run from 1.1 to 1.9.
 
 **A simple watcher fails that test on an arm.** A [simulated count](WATCHER.md) ([code](../../../independent/commercial/studies/watcher)) gave 24 false drops per 500 hours (18.6 to 30.5), and 4.5 (2.3 to 7.9) with a calmer rule. A [better design](GUARD.md) took no torque from 1,400 simulated arms. Those arms had older motors. On the ones we now recommend, one of its checks stops healthy arms and needs [a new limit](FALSESTOP.md). That neither proves nor rules out that it meets the mark, so this stays open. *Added on 2026-12-22.*
 
@@ -86,7 +86,7 @@ Published part failure rates explain under 1% of the trouble. TI's reports set e
 
 ## How far the joint moves
 
-**With gravity helping, no stop path keeps the heavy joint inside our 10 degrees.** Full wrong torque from rest, until the joint has stopped. **Our calculation.** We assume 10 ms to notice and a 30 N·m brake landing 20 ms after that. 10 ms is near the best case for a watcher alone, which needed 9 to 65 ms in [Protection](../PROTECTION.md). A drive that reports its own fault takes about 1 to 3 ms. Our first version left gravity out.
+**With gravity helping, no stop path keeps the heavy joint inside our 10 degrees.** Full wrong torque from rest, until the joint has stopped. **Our calculation.** We assume 10 ms to notice and a 30 N·m brake landing 20 ms after that. **The brake on our [stop board](STOPBOARD.md) needs 24 to 32 ms. The first column then becomes 13–17° for the reset lead, 14–18° for the veto, 20–32° for the card and 59–137° for the contactor.** The order stays the same. 10 ms is near the best case for a watcher alone, which needed 9 to 65 ms in [Protection](../PROTECTION.md). A drive that reports its own fault takes about 1 to 3 ms. Our first version left gravity out.
 
 | Stop path | 17.28 N·m of gravity helping | Level joint |
 |---|---:|---:|
@@ -128,7 +128,7 @@ An independent reviewer raised eleven objections. We checked each against the co
 | 93% compared unequal set-ups | Valid. 81% with equal steps on 24 joints |
 | Reset lead missing | Valid. Added |
 
-**Corrected 2026-12-22 04:36 UTC:** gravity added to the movement table, 6.3 ms instead of 4.8 ms for the certified drive we priced, and $283 instead of $217 for the watcher board and its leads. No chance or ranking in this report changed.
+**Corrected 2026-12-22 04:36 UTC:** gravity added to the movement table, 6.3 ms instead of 4.8 ms for the certified drive we priced, and $283 instead of $217 for the watcher board and its leads. No chance or ranking in this report changed. **Corrected 2026-12-23:** single-joint marks and the slower brake added.
 
 We accepted two points only in part. The reviewer's ported-firmware figure assumed no porting bugs; ours assumes 1,000 changed lines. The 7.3 rad/s warning shows that the gates stay alive, not that the joint keeps accelerating.
 

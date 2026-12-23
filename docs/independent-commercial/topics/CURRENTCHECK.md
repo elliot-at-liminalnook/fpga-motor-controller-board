@@ -6,13 +6,13 @@
 
 **Corrected: this page said that both drives share that hole. They need not.** [Weak wrong voltage](WEAKOUT.md) ran newer rules on the same 60 machines. At 30%, the worst extra travel fell to 5 mm on Revision E's newest loop with its monitor, and to 5 mm on moteus with a new firmware rule beside this check. Neither has run on hardware, and each has gaps of its own: hot motors, a wrong voltage that the program believes, and wrong sensor readings. Revision E's second sensors cover some wrong readings that no firmware rule can.
 
-**Set the limit at 2 times the current limit on the heavy joints (x1), not 1.5.** At 1.5 times, harsh but healthy work stopped 99 of 200 simulated machines. At 2 times it stopped 1. We chose 2 after seeing those scores, so we ran 200 fresh machines: none stopped. That does not cover field weakening, a jumping supply, or top speed with the recommended kind of motor.
+**Set the limit at 2 times the current limit on the heavy joints (x1), not 1.5.** At 1.5 times, harsh but healthy work stopped 99 of 200 simulated machines. At 2 times it stopped 1. We chose 2 after seeing those scores, so we ran 200 fresh machines: none stopped. That does not cover field weakening, a jumping supply, or top speed with the recommended kind of motor. **Nor does it cover x1 at 20 kHz, the rate in our [parts list](PACKAGE.md).** Every x1 number here is at the delivered 15 kHz. At 20 kHz two control steps last 0.10 ms instead of 0.13, and we have not counted false stops or tested the top-speed limit there.
 
 **The motor decides whether the check stops healthy work, not the board.** On small arm and finger motors near top speed, no limit we tried is free of false stops, on any moteus. The heavy motor nearest to the recommended one is fine up to 79% of its top speed. From about 86% the drive itself can lose control in our simulation, check or not.
 
 **Do not simply lower the driver chip's own trip as well.** At its lowest level some parts trip at 81 A. In harsh healthy work 173 of 200 machines passed that.
 
-Written 2026-12-22 11:17 UTC. Corrected 2026-12-22 12:17 UTC after an independent review, and 18:11 after the falling-joint test of newer rules. Nothing was bought, powered or measured. The patch is a proposal, not an owner decision.
+Written 2026-12-22 11:17 UTC. Corrected 2026-12-22 12:17 UTC after an independent review, and 18:11 after the falling-joint test of newer rules. The 20 kHz gap was added on 2026-12-23. Nothing was bought, powered or measured. The patch is a proposal, not an owner decision.
 
 ## Terms
 
@@ -77,7 +77,7 @@ Hand calculation for x1: 90 A takes 0.24 to 0.28 ms, then one to two steps of 0.
 
 - **81 to 208 A is one setting.** That is how far apart real parts may trip at 200 mV ([Reset](RESETSTOP.md)). The maker's own setting, 284 to 726 A, may never act.
 - **The earlier 58 mm became 74 mm** because 60 machines find a worse case than 4. A second set of 60 gave 62 mm, 10 mm with the check at 2, and 7 mm for Revision E.
-- **Revision E does not stop because of its angle check,** as [Fault wire](FAULTWIRE.md) says. In all 24 runs we looked into, its current reading left the 100 A range and it refused the sample. So its limit is fixed by its converter, at 1.7 times this joint's limit.
+- **Revision E stops because its current reading leaves the 100 A range, not because of its angle check.** We saw that in all 24 runs we looked into. An early version of [Fault wire](FAULTWIRE.md) credited the angle check; that page is corrected. So its limit is fixed by its converter, at 1.7 times this joint's limit.
 
 **On the three-joint arm the check at 1.5 did as well as Revision E.** Worst extra travel over 15 fresh arms, each with one fault in each joint: 41 mm without the check, 5 mm with it, 11 mm for Revision E. *(our simulation)*
 

@@ -35,6 +35,23 @@ class Sums(unittest.TestCase):
     def test_weights_and_energy(self):
         w = parts.counterweight(.8, .15); self.assertAlmostEqual(w['kg'] * 9.81 * .15, .8 * parts.G, 6); self.assertAlmostEqual(w['kg'], 9.39, 1); self.assertAlmostEqual(parts.stop_energy(.5, -.62), 17.28 * (math.sin(.5) + math.sin(.62)), 6); self.assertAlmostEqual(parts.knock(5., 3000.), 116.2, delta=.1)
 
+    def test_moments_belong_to_the_key(self):
+        """joint/ draws other jobs and moments when the number of machines changes. Rows were once kept by machine number only, and two sizes of set got mixed."""
+        a, b = (study.strikes('development', n, 0) for n in (4, 8)); self.assertTrue(any((x.job, x.t) != (y.job, y.t) for x, y in zip(a, b)))
+        for f in report.R.glob('hold-*.jsonl'): self.assertTrue(all(len(json.loads(l)['key']) == 4 for l in f.read_text().splitlines()), f.name)
+
+    def test_at_rest(self):
+        """An arm that still rings about its place stays. One that sinks slowly, or falls, does not. A limit on speed once called 109 of 300 ringing arms fallen."""
+        t = np.arange(0, .6, 1e-3); ring = -.05 * (1 - np.exp(-t / .1) * np.cos(80 * t)); self.assertTrue(study.at_rest(t, ring, 0.)); self.assertFalse(study.at_rest(t, -.05 * t, 0.)); self.assertFalse(study.at_rest(t, -48 * t * t, 0.))      # 0.05 rad/s sinks 2 mm in 0.1 s
+
+    def test_a_stop_nobody_obeys_is_not_a_fall(self):
+        """Ordered stop, stop board stuck at 'run', old board: the arm carries on. That is neither held nor fallen."""
+        self.assertIn('carries on', report.BAD); self.assertNotIn('works on', report.BAD)
+
+    def test_sink_onto_a_good_holder(self):
+        """Play and give of a good holder let the arm sink a little when it takes over. The first version took that for a failure and cut the branch."""
+        w = parts.WAYS; self.assertAlmostEqual(parts.sink(w['second gear with its own brake']), .030 + 1.3 * 17.28 / 807, 4); self.assertAlmostEqual(parts.sink(w['brake on a 5:1 belt, mayr Lean 80']), 1.3 * 17.28 / 4800, 5)
+
     def test_never_exactly_no_limit(self):
         """The bench's adapter takes a torque limit of 0 as 'none given': the drive then pushed again at the end of the ramp."""
         from independent.commercial.joint.host import Host
@@ -53,6 +70,11 @@ class Handover(unittest.TestCase):
         r = go([('no_grip', 'brake', .1, 0.)]); self.assertEqual(r.states, ['keep']); self.assertLess(mm(r), 12.); self.assertEqual(r.trace['j0.gates'][-1], 1.); seen = next(t for t, _, w in r.log if 'sinks' in w) - T0 - hold.SET['wait_s']
         load = parts.G * math.cos(.3); jt = parts.J + data.J_ROTOR * 225; t = (6 * hold.SET['motor'] * jt * hold.SET['ramp_s'] / load) ** (1 / 3); rub = data.FRIC[0] + data.FRIC[1] * load; low, high = t + .0023, t + .0023 + hold.SET['ramp_s'] * rub / load + .004
         self.assertTrue(low <= seen <= high, (low, seen, high))      # without and with the gear's friction, order and answer 2.3 ms, a few ms of reading
+
+    def test_the_second_holder_takes_over(self):
+        """The motor's brake is dead. The arm sinks a little, the drive takes it back, the holder after the gears closes and gets the arm. Nothing is cut."""
+        for n in ('second gear with its own brake', 'brake on a 5:1 belt, mayr Lean 80'):
+            w = parts.WAYS[n]; r = go([('no_grip', 'brake', .1, 0.)], end=.68, way=w, unit=hold.draw(w, 'development', 0)); self.assertEqual(r.states, ['let go'], words(r)); self.assertEqual(r.trace['j0.gates'][-1], 0.); self.assertLess(mm(r), 400 * (hold.SET['arm'] + parts.sink(w)) + 8.); self.assertNotIn('cut', words(r))
 
     def test_other_stops_are_untouched(self):
         a, b = (go([('hang', 'drive', T0, 0.)], stop=False, end=.32, handover=h) for h in (False, True)); self.assertTrue(np.array_equal(a.trace['j0.q'], b.trace['j0.q'])); self.assertEqual(a.log, b.log)

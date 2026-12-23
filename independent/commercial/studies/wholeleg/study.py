@@ -1,7 +1,8 @@
 """The leg's runs. SPDX-License-Identifier: MIT
 
-    independent/commercial/bin/heavy python3 -B -m independent.commercial.studies.wholeleg.study faults confirmation 12       every fault on fresh legs -> results/faults-confirmation.json
-    ... study heights       how hard may a healthy leg land -> results/heights.json          ... study healthy STREAM N        ... study table      prints the tables of topics/WHOLELEG.md
+    LEG_BITS=mine independent/commercial/bin/heavy python3 -B -m independent.commercial.studies.wholeleg.study parts fault confirmation 0 16      every fault on 16 fresh legs, in parts of about a minute
+    LEG_BITS=mine python3 -B -m independent.commercial.studies.wholeleg.study gather fault confirmation                                             joins them -> results/fault-confirmation.json
+    ... parts well STREAM FIRST N    healthy jobs        ... parts drop development 0 4    how hard may a healthy leg land        ... show    prints the tables of topics/WHOLELEG.md
 
 One leg does one job. At a random moment the whole process is copied (fork), so every fault and every way of stopping starts from exactly the same leg, and the run up to there is done once.
 OUR SIMULATION around level 1 drives (vendor control source executed with our additions)."""
@@ -100,14 +101,6 @@ def save(name, rows, **more):
     OUT.mkdir(exist_ok=True); d = dict(what='one leg of three joints, studies/wholeleg', label='level 1: vendor control source executed with our additions; everything else our simulation', made_utc=time.strftime('%Y-%m-%d %H:%M', time.gmtime()), joint_ready=(native.TOP / 'build/JOINT_READY').exists(), step_s=STEP, files=state_of(), **more, rows=tidy(rows)); (OUT / f'{name}.json').write_text(json.dumps(d, indent=None, separators=(',', ':')).replace('{"leg"', '\n{"leg"') + '\n'); print('saved', name, len(rows))
 
 
-def many(f, xs, jobs=4):
-    with mp.Pool(min(jobs, len(xs)), maxtasksperchild=1) as p: return [r for q in p.imap_unordered(f, xs, chunksize=1) for r in q]
-
-
-def faults(stream='development', first=0, n=4, name=None):
-    first, n = int(first), int(n); rows = many(leg, [(stream, u, tries()) for u in range(first, first + n)]); save(name or f'faults-{stream}-{first}', sorted(rows, key=lambda r: r['leg']), stream=stream, legs=n)
-
-
 def well(a):
     """A leg with nothing broken does its job: is it stopped, and how near does it come to the watcher's limits?"""
     stream, unit, job, drop = a; J = R.JOBS[job]; ms = R.machines((stream, unit)) if unit is not None else R.machines()
@@ -120,12 +113,21 @@ def well(a):
                  off_plan_mrad=[float(1e3 * np.abs(T[f'j{i}.q'] - T[f'j{i}.plan'])[late].max()) for i in range(3)], hold_nm=[float(T[f'j{i}.gear'][-1]) for i in range(3)], unexplained=max(abs(r.audit['link']), abs(r.audit['hand_over']), *(abs(x) for x in r.audit['drive'])) / r.audit['moved'])]
 
 
+def share_of(x, i, n): return x[i * len(x) // n:(i + 1) * len(x) // n]      # neighbours in the list share their way of stopping, so each part needs few planned stops
+PARTS = 7
+def parts(kind, stream, first=0, n=4, jobs=4):
+    """Many legs through bit(), each part in a process of its own, for bin/heavy. A part that is there already is not run again, so a stopped job goes on where it was."""
+    first, n = int(first), int(n); us = range(first, first + n); xs = [(kind, stream, u, d, 0) for d in (1, 5, 10, 20, 30, 50) for u in us] if kind == 'drop' else [(kind, stream, u, i, k) for k in [PARTS if kind == 'fault' else 2] for i in range(k) for u in us]
+    with mp.Pool(int(jobs), maxtasksperchild=1) as p: [p.apply_async(bit, x, error_callback=lambda e, x=x: print('part failed', x, repr(e), flush=True)) for x in xs]; p.close(); p.join()
+    print('missing', [x for x in xs if not (BITS / f'{x[0]}-{x[1]}-{x[2]}-{x[3]}of{x[4]}.json').exists()])
+
+
 BITS = B.WORK / os.environ.get('LEG_BITS', 'bits')              # a new folder for each round, so nothing old is overwritten
 def bit(kind, stream, unit, i=0, n=1):
     """A part that fits into about a minute, for bin/light: every n-th try of one leg, one healthy leg's jobs, or one landing from i mm. gather() joins them."""
     unit, i, n = int(unit), int(i), int(n); f = BITS / f'{kind}-{stream}-{unit}-{i}of{n}.json'
     if f.exists(): return
-    rows = leg((stream, unit, tries()[i::n]), None) if kind == 'fault' else well((stream, unit, 'step down', 1e-3 * i)) if kind == 'drop' else [r for j in list(R.JOBS)[i::n] for r in well((stream, unit, j, 0.))]; BITS.mkdir(parents=True, exist_ok=True); t = f.with_suffix(f'.{os.getpid()}'); t.write_text(json.dumps(dict(files=state_of(), rows=tidy(rows)))); t.rename(f)
+    rows = leg((stream, unit, share_of(tries(), i, n)), None) if kind == 'fault' else well((stream, unit, 'step down', 1e-3 * i)) if kind == 'drop' else [r for j in list(R.JOBS)[i::n] for r in well((stream, unit, j, 0.))]; BITS.mkdir(parents=True, exist_ok=True); t = f.with_suffix(f'.{os.getpid()}'); t.write_text(json.dumps(dict(files=state_of(), rows=tidy(rows)))); t.rename(f)
 def gather(kind, stream, name=None):
     """Joins the parts. They must all come from the same files as now."""
     now = state_of(); rows, bad, joint = [], [], set()
@@ -134,8 +136,6 @@ def gather(kind, stream, name=None):
     seen = {}; [seen.setdefault((r['leg'], r['job'], r.get('drop_mm'), r.get('case'), r.get('joint'), r.get('stop')), r) for r in rows]; save(name or f'{kind}-{stream}', sorted(seen.values(), key=lambda r: r['leg']), stream=stream, legs=len({r['leg'] for r in rows}), versions_of_the_joint=len(joint))
 
 
-def healthy(stream='development', first=0, n=4): first, n = int(first), int(n); save(f'healthy-{stream}-{first}', many(well, [(stream, u, j, 0.) for u in range(first, first + n) for j in R.JOBS]), stream=stream, legs=n)
-def heights(first=0, n=3): first, n = int(first), int(n); save('heights', many(well, [('development', u, 'step down', d) for d in (.001, .005, .01, .02, .03, .05) for u in range(first, first + n)]), legs=n)
 
 
 def load(name): return json.loads((OUT / f'{name}.json').read_text())
@@ -146,7 +146,7 @@ NICE = {'drive program frozen': 'Drive program frozen', 'strong wrong voltage': 
 SAY = {'as the joint': 'Faulty joint brakes, 10 ms later the branch is cut and all brake', 'never cut': 'Only the faulty joint brakes, the others keep balance', 'all brakes, never cut': 'One wire closes all three brakes', 'let go': 'No brake, only switched off'}
 
 
-def table(name='faults-confirmation', sound='healthy-confirmation'):
+def table(name='fault-confirmation', sound='well-confirmation'):
     """The tables of topics/WHOLELEG.md, from the stored results only -> {marker: text}."""
     R_ = load(name)['rows']; up = [r for r in R_ if r['job'] != 'swing' and r['case'] != 'run up']; out = {}; J = B.JOINTS; legs = lambda x: len({r['leg'] for r in x}); say = lambda x: [str(sum(ended(r) == k for r in x)) for k in ('stands', 'unsettled', 'fell')]
     t = ['| Fault | Joint | Legs | Stands | Unsettled | Fell | Hip sinks, mm | Body leans, degrees |', '|---|---|---:|---:|---:|---:|---:|---:|']

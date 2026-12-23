@@ -34,8 +34,9 @@ Written 2026-12-22 09:51 UTC. Corrected after review 2026-12-22 11:42 UTC. We re
 | 40% | 0.37 ms | 0.2 ms | 0.5 ms | 0 of 80 |
 | 70% | 0.20 ms | 0.1 ms | 0.3 ms | 0 of 80 |
 
-- **None of the 80 healthy runs was stopped.** "Noticed" means by the monitor or by the drive itself, whichever came first. At 30% and more with the shaft still, it was mostly the drive: the current left its 100 A range (60 A on one motor).
-- **On the M8325s, the motor we recommend, every fault was noticed,** the slowest after 6.4 ms. All 20 misses were on two smaller motors, D50 and D63.
+- **None of the 80 healthy runs was stopped here. Later tests were less kind.** *Added on 2026-12-23:* on other machines, Revision E's newest loop with this monitor stopped 17 of 154 healthy ones at the lowest reading noise, and all 326 at noise above its design range. It also missed about half the faults in which the program believes its own wrong voltage ([weak wrong voltage](WEAKOUT.md)).
+- "Noticed" means by the monitor or by the drive itself, whichever came first. At 30% and more with the shaft still, it was mostly the drive: the current left its 100 A range (60 A on one motor).
+- **On M83, the simulated stand-in for the M8325s we recommend, every fault was noticed,** the slowest after 6.4 ms, on five simulated devices. No real M8325s was measured. All 20 misses were on two smaller motors, D50 and D63.
 - **It works indirectly.** None of the monitor's twelve alarms compares the current with the request. By our reading of the code, the drive estimates movement from the voltage it believes it sent. When that voltage is wrong, the estimate no longer fits the shaft sensors.
 - **For comparison,** our outside watcher took up to 20 ms at 20% and 60 ms at 12%, on a different bench.
 

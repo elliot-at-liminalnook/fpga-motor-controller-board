@@ -6,7 +6,7 @@
 
 **A frozen drive is the worst case, and the brake decides it.** The hand of a lowering joint goes 53 mm past the end of its path with a brake that grips in 20 ms. With the 24 to 32 ms that our own [stop board](STOPBOARD.md) expects, it goes 71 to 106 mm.
 
-**Whether all checks together meet our false-stop mark is not known.** In two hours each, 3 of 400 healthy arms were stopped. That fits anything from 0.5 to 7.3 stops per branch in 500 hours, and the mark is 0.632. All three stops came from noise on the fault wire, and we made up how much noise there is. Our guess alone predicts three. So the count mostly tells us about our guess. [Details](#false-stops-of-everything-together)
+**Whether all checks together meet our false-stop mark is not known.** In two hours each, 3 of 400 healthy arms were stopped. *Corrected on 2026-12-23:* all three were **pauses**. The brake closed and the drive kept its torque. No arm lost its torque. That fits anything from 0.5 to 7.3 pauses per branch in 500 hours. The mark, 0.632, counts stops that take torque. So these count against it only if the board lets the drive go after a pause, as our [stop board](STOPBOARD.md) does today after 45 ms. All three came from noise on the fault wire, and we made up how much noise there is. Our guess alone predicts three. So the count mostly tells us about our guess. [Details](#false-stops-of-everything-together)
 
 **moteus, set up as we recommend, also stops on one badly wrong angle reading.** We had said it needs ten. A maker's rule that we switched on ourselves gets there first. [Details](#bad-angle-readings)
 
@@ -276,14 +276,15 @@ For comparison, a stop of this kind lets the hand run up to 5.8 mm further than 
 
 | | Result |
 |---|---:|
-| Arms stopped | 3 of 400 |
-| Per branch in 500 hours | 2.5. The true value may be 0.5 to 7.3, 95% range |
+| Arms paused | 3 of 400 |
+| Arms that lost torque | 0 of 400 |
+| Pauses per branch in 500 hours | 2.5. The true value may be 0.5 to 7.3, 95% range |
 | The mark | 0.632 |
-| Stops expected here if the mark were just met | 0.8, with a 4% chance of this many or more |
+| Expected here if pauses counted and the mark were just met | 0.8, with a 4% chance of this many or more |
 | Stops from the winding, current and supply checks | 0 |
 | Closest any arm came to those limits | 56%, 3.3 A of 6 A, 5.1 V of 8 V |
 
-**So these runs do not settle it.** Taken alone they lean towards missing the mark, but the next point explains why that is weak evidence.
+**So these runs do not settle it.** If the board lets the drive go after a pause, they lean towards missing the mark, but the next point explains why that is weak evidence. If it keeps the drive holding, they say little about the mark.
 
 - **All 3 stops came from noise on the fault wire, and we made up how much noise there is.** Our model guesses one burst an hour on each wire. Most last 1 ms, and about 1 in 800 lasts the 3 ms after which the card pauses. By hand that guess alone gives 3.1 stops in these 2,400 joint-hours, and we counted 3. It means 2.5 stops per branch in 500 hours, four times the mark. Waiting 4 ms gives 0.09. We did not test that. When we made the same bursts shorter, none of the three arms stopped. The guess matters more than the simulation, so the real wire must be measured.
 - **We repaired a flaw in our fast model and counted again.** It let a gear untwist in 1 ms, which would need about 300 N·m from a motor that makes 5. The jump check saw that and stopped one of the first 200 arms. The motor now turns no faster than its own inertia allows. The count above is those 200 arms again plus 200 new ones.

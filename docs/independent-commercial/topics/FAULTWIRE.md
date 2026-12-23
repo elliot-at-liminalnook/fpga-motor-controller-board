@@ -1,6 +1,8 @@
 # With firmware alone a bought moteus can tell the brakes when it freezes, and when it pushes hard in error. A weak wrong push still goes unreported
 
-**If the drive freezes, a bought moteus with a health wire falls about as short a way as Revision E.** In simulation, with a 20 ms brake on the heavy joint, the hand went at most 9 mm further than in a healthy stop, against 8 mm for Revision E. If the processor clock stops, it is 27 mm. Let the wire's receiver pull the drive's reset lead, and it is 12 mm either way.
+**If the drive freezes, a bought moteus with a health wire falls about as short a way as Revision E.** In simulation, with a brake that grips after 28 ms on the heavy joint, the hand ended up to 74 mm past its planned path on either drive. **The brake sets most of that:** a healthy stop already ends up to 70 mm past it. The fault itself adds at most 10 mm on moteus and 8 mm on Revision E. If the processor clock stops, it adds 27 mm (20 ms brake). Let the wire's receiver pull the drive's reset lead, and it is 12 mm either way.
+
+**Do not load the two patches on this page as they are.** A later [safety review](PATCHREVIEW.md) found that after any change of an AUX setting the stop wire goes dead without a word: the motor runs on with the wire open. Use the repaired `studies/patchreview/combined/first.patch`, on a bare board first. After every AUX change, switch the power off and on and test the stop wire again.
 
 **Those worst cases need two failures in the same instant:** the output jumps to full voltage and the program freezes. A plain freeze is much milder. On the heavy joint the bare drive then brakes itself, and usually falls *less* than any wired drive, Revision E included.
 
@@ -14,7 +16,7 @@
 
 **So these wires are no reason to copy the open board or build our own.** Two spare pins on moteus c1, n1 and x1 can do both jobs, with 170 added lines of code. This rests on an emulator. No real drive was tested.
 
-Written 2026-12-22 09:14 UTC. Corrected after review 2026-12-22 10:10 UTC.
+Written 2026-12-22 09:14 UTC. Corrected after review 2026-12-22 10:10 UTC, and on 2026-12-23: the warning about the patches, the order of a planned stop, and the brake time in the headline.
 
 ## Terms
 
@@ -44,7 +46,7 @@ Written 2026-12-22 09:14 UTC. Corrected after review 2026-12-22 10:10 UTC.
 
 **Stop acts inside the control step.** If the wire reads open or high twice in a row, all six transistors go off and the drive reports fault 66. It stays off until the host sends stop and then a new command. A broken wire therefore stops the motor. One wrong reading does not.
 
-**The two check each other.** Opening the stop wire also ends the pulse. Do it once at every power-up and both wires and the code between them are proven. If the settings are lost, the motor can run but there is no pulse, so the brakes stay shut. If the stop pin cannot be used, the motor does not run.
+**The two check each other.** Opening the stop wire also ends the pulse. Do it once at every power-up and both wires and the code between them are proven. If the settings are lost, the motor can run but there is no pulse, so the brakes stay shut. If the drive refuses the stop pin at start-up, the motor does not run. A later change of an AUX setting is the exception, see the warning at the top.
 
 ## How fast
 
@@ -90,7 +92,7 @@ Our simulation. The three faults of the watcher study, lifting, lowering and hol
 
 **In the "stuck" columns the output jumps to 95% voltage and the program freezes, both at once.** They show the worst a frozen drive can do, not the usual freeze.
 
-Worst extra travel, 20 ms brake:
+Worst extra travel, 20 ms brake. The brake on our [stop board](STOPBOARD.md) takes 24 to 32 ms, and 90 ms or more if its coil has only a plain diode, so the 28 ms column further down is nearer to it.
 
 | Drive | Heavy: program freezes | stuck at full voltage | stuck, reversed | Highest current | Arm: freezes | stuck | stuck, reversed |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -149,6 +151,8 @@ Our simulation, added after review: the same machines and moments, 1,302 runs wi
 | Stop wire shorted to ground | Reads as "run" | Power-up test. The reset lead while running |
 | Broken health wire beside a motor cable | Switching noise might look like pulses. **Untested** | Receiver that checks the rate, and a pull-down |
 
+**Every answer here only takes the torque away. A loaded joint then hangs on its brake alone, and falls freely until the brake grips,** 24 to 32 ms on our stop board. A brake on the motor side cannot help if the gear slips or a coupling breaks. In the [virtual joint](VIRTUALJOINT.md), 102 of 112 runs in which the only holding part broke were not stopped. Keep people out of reach.
+
 ## Against the smallest board change
 
 **The smallest useful change is one logic gate.** On c1, n1 and x1 the all-off line is a bare trace from processor pin PC15 to the three driver inputs INLA, INLB and INLC (maker's board files). Cut it and add a two-input AND gate, with the stop wire as its second input.
@@ -168,7 +172,7 @@ The gate wins one row outright: a damaged all-off pin. It has a trap of its own.
 
 1. Fit the health wire, the stop wire and the reset lead.
 2. If the pulse stops, close the brakes and pull the reset lead. We ran this one on the simulated joints. Do the same when the drive stops answering the bus.
-3. To stop on purpose, close the brakes and open the stop wire. If the pulse has not ended 0.3 ms later, pull the reset lead. Ordinary stops then keep the turn count, and a wrong program is still stopped.
+3. To stop on purpose, **close the brakes first and let the healthy drive go on holding.** Open the stop wire only once the brakes have had time to grip: 45 ms on our [stop board](STOPBOARD.md). Opening it at the same moment would drop the load for about 30 ms. If the pulse has not ended 0.3 ms after the wire opened, pull the reset lead. Ordinary stops then keep the turn count, and a wrong program is still stopped.
 4. Add the [current check](CURRENTCHECK.md), which is now written and ends the pulse when it trips. Set it to 2 times the current limit on heavy joints, not 1.5. Bare board first, then an unloaded motor. Keep the outside watcher for weak outputs.
 5. **The watchdog patch is optional here.** Without it the joint falls no further in any case we ran, and there is less code to trust. The price: never save settings on a holding joint, and if the reset lead is broken, a frozen drive stays on.
 

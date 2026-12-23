@@ -24,10 +24,11 @@
  },
  "locked": {"outside_allowed": 1, "why": "each range is the middle 90 % of simulated machines, so one of six may fall outside by chance; two or more mean that an estimate or the model is wrong",
   "instrument_note": "a reading counts as outside only beyond the range by more than this error of the bench", "instrument": {"holding_current_a": 0.2, "behind_plan_mm": 0.8, "planned_stop_mm": 1.0, "silent_off_ms": 0.6, "silent_mm": 1.0, "peak_v": 0.15}},
+ "arm_weight": {"share": 0.06, "text": "flange against the arm's own weight x distance. Our simulated arms differ by 3 % (one sigma) from their label; an arm you weighed allows less"},
  "overturn": [
   {"id": "never lets go", "when": "robot computer silent and the drive's outputs still on after 60 ms", "means": "ADVICE OVERTURNED: this drive cannot be told to let go by silence. Buy no more of them before that is explained"},
   {"id": "drive trips on healthy work", "when": "two or more of the six readings end in a drive error although every part passed", "means": "ADVICE OVERTURNED for this joint: the bought drive does not do the job. Compare another drive on the same bench before a custom one"},
-  {"id": "drive reads current wrong", "when": "beta off by more than 10 % although a hung weight agrees with the flange within 3 %, magnets pass, ratio passes", "means": "ADVICE OVERTURNED until explained: torque from this drive cannot be trusted. Needs the weight, which this kit does not hang up by itself"},
+  {"id": "drive reads current wrong", "when": "drive and flange disagree by more than 7 % although the flange weighs the arm right within 6 %, and magnets and ratio pass", "means": "ADVICE OVERTURNED until explained: torque from this drive cannot be trusted. Swap in a second drive of the same type first: one bad board is not a bad design"},
   {"id": "cannot follow", "when": "more than 25 mm behind the plan although every part passed", "means": "ADVICE IN DOUBT: control loop or simulation is wrong. Buy nothing more until a second drive was tried on the same bench"}
  ],
  "does_not_overturn": "A weak or slow brake, wide play, another gear, weak magnets, a bent flange or a bad supply: change that part. A custom drive has the same brake, gear and motor."

@@ -19,7 +19,8 @@ MS = 1e-3; COLS = 't mode fault pos vel iq id vq vd volt power ta angle tf force
 class BenchDrive(level1.ImageDrive):
     """ImageDrive that also gives the voltage answers, with the planted troubles around it."""
     def __init__(self, m, more):
-        super().__init__(m['joint'], seed=m['seed']); self.more = more; self.door.bd_volts.argtypes = [C.c_void_p]; self.v5 = np.zeros(6); self.door.bd_swap(int(more.get('swap', 0))); g = m['joint']['gear']; self.N, self.K = g['ratio'], g['k_nm_rad']; self.slid = 0.; self.g = 0.; self.w = 0.; self.fast = 0
+        super().__init__(m['joint'], seed=m['seed']); self.more = more; self.door.bd_volts.argtypes = [C.c_void_p]; self.v5 = np.zeros(6); self.door.bd_swap(int(more.get('swap', 0))); self.door.bd_gain.argtypes = [C.c_double]; self.door.bd_gain(more.get('reads', 1.)); more.get('deaf') and self.door.joint_permit(1e4); g = m['joint']['gear']; self.N, self.K = g['ratio'], g['k_nm_rad']; self.slid = 0.; self.g = 0.; self.w = 0.; self.fast = 0
+    # deaf: the drive holds on to an order for 10 s instead of our 20 ms
     def report(self):
         r = super().report()
         if r is not None: self.door.bd_volts(self.v5.ctypes.data); r.vd, r.vq, r.power, r.id_a, _, r.raw_v = self.v5.tolist()

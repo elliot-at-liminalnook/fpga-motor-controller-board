@@ -1,0 +1,149 @@
+{
+"made_utc": "2026-12-23 18:31",
+"joint_files": "d3d3c55db638",
+"rules": {
+"order jumps": {
+"limit": {
+"jump": 0.02
+},
+"sooner": 5,
+"unseen_until_now": 2,
+"alone_or_5ms_sooner": 5,
+"faults": {
+"wrong orders, heard by all": 5
+},
+"before_the_fault": 0,
+"nearest_healthy": 0.00011000770267222126
+},
+"order number stands still": {
+"limit": {
+"same": 2
+},
+"sooner": 8,
+"unseen_until_now": 8,
+"alone_or_5ms_sooner": 8,
+"faults": {
+"one order repeated for ever": 8
+},
+"before_the_fault": 0,
+"nearest_healthy": 0.0
+},
+"torque far from the plan": {
+"limit": {
+"torque": 60.0
+},
+"sooner": 8,
+"unseen_until_now": 0,
+"alone_or_5ms_sooner": 8,
+"faults": {
+"current limit lost and wild orders": 8
+},
+"before_the_fault": 0,
+"nearest_healthy": 0.525575801730156
+},
+"drive volts are not the board volts": {
+"limit": {
+"volts": 2.5
+},
+"sooner": 8,
+"unseen_until_now": 0,
+"alone_or_5ms_sooner": 8,
+"faults": {
+"drive supply wire cut": 8
+},
+"before_the_fault": 0,
+"nearest_healthy": 0.18987655639648438
+},
+"force far from the plan": {
+"limit": {
+"force": 45.0
+},
+"sooner": 2,
+"unseen_until_now": 0,
+"alone_or_5ms_sooner": 0,
+"faults": {},
+"before_the_fault": 0,
+"nearest_healthy": 0.7004748927222357
+},
+"force and motor torque disagree": {
+"limit": {
+"gap": 2.5
+},
+"sooner": 22,
+"unseen_until_now": 13,
+"alone_or_5ms_sooner": 22,
+"faults": {
+"one current sensor dead": 5,
+"current sensors read too little": 4,
+"motor angle sensor frozen": 6,
+"one current sensor stuck": 3,
+"motor angle sensor slipped": 3,
+"one current sensor drifts": 1
+},
+"before_the_fault": 0,
+"nearest_healthy": 0.0
+},
+"supply power unexplained": {
+"limit": {
+"power": 60.0
+},
+"sooner": 2,
+"unseen_until_now": 2,
+"alone_or_5ms_sooner": 0,
+"faults": {},
+"before_the_fault": 0,
+"nearest_healthy": 0.5055232874524432
+}
+},
+"directory": "dev2-d3d3c55db638",
+"tried": {
+"force": 45.0,
+"power": 60.0
+},
+"fault_runs": 128,
+"fault_machines": 8,
+"healthy_runs": 112,
+"healthy_machines": 8,
+"sum_of_currents": {
+"one current sensor dead": [
+0.028600000000045256,
+2.2252999999999856,
+0.010600000000082765,
+0.09700000000001374,
+0.1772000000000995,
+5.9419,
+0.0708000000000375,
+0.0656000000000545
+],
+"one current sensor stuck": [
+84.77859999999998,
+6.225299999999989,
+7.510600000000034,
+154.09699999999998,
+null,
+null,
+14.570800000000105,
+102.31560000000006
+],
+"current sensors read too little": [
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+],
+"one current sensor drifts": [
+46.02860000000003,
+62.22530000000004,
+41.51060000000007,
+90.59699999999998,
+49.92720000000006,
+48.19190000000001,
+87.82080000000003,
+55.815600000000074
+]
+}
+}

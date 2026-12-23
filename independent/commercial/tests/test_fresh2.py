@@ -2,12 +2,12 @@
 
 It does not download or compile anything: that was done by hand in a closed-off copy, and results/clean.json holds the log. The two tests that run the
 joint are skipped when the drive program is not built. Hand calculation and simulation must agree within 10%."""
-import json, math, re, subprocess as sp, sys, unittest
+import json, re, subprocess as sp, sys, tempfile, unittest
 from pathlib import Path
 TOP = Path(__file__).resolve().parents[1]; ROOT = TOP.parents[1]; sys.path.insert(0, str(ROOT))
-from independent.commercial.studies.fresh2 import licences, numbers, start, watch
+from independent.commercial.studies.fresh2 import again, fix_paths, licences, published, start, watch
 HERE = TOP / 'studies/fresh2'; DOC = ROOT / 'docs/independent-commercial'; PAGE = DOC / 'topics/USEIT.md'; LIB = TOP / 'build/joint/image/joint_x1.so'
-STORED = json.loads((HERE / 'results/watch.json').read_text()); CLEAN = json.loads((HERE / 'results/clean.json').read_text()); NUM = json.loads((HERE / 'results/numbers.json').read_text())
+STORED = json.loads((HERE / 'results/watch.json').read_text()); CLEAN = json.loads((HERE / 'results/clean.json').read_text()); NUM = json.loads((HERE / 'results/numbers.json').read_text()); AGAIN = json.loads((HERE / 'results/again.json').read_text())
 MINE = [*HERE.glob('*.py'), *HERE.glob('results/*'), TOP / 'README.md', TOP / 'NOTICE.md', PAGE, Path(__file__)]
 
 
@@ -73,9 +73,49 @@ class Pages(unittest.TestCase):
         for f in MINE: self.assertIsNone(bad.search(f.read_text()), f.name)
 
 
+class Folder(unittest.TestCase):
+    def test_no_file_hides_one_of_pythons_own_modules(self):
+        """numbers.py in this folder stopped NumPy from loading in any script that was started from here."""
+        self.assertEqual([f.stem for f in HERE.glob('*.py') if f.stem in sys.stdlib_module_names], [])
+
+
+class Paths(unittest.TestCase):
+    H = '/ho' + 'me/somebody/'
+
+    def copy(self, d):
+        """The lines that hold a folder name, as they were on 2026-12-22, with another name in them."""
+        h, inc = self.H, self.H + '.local/opt/arch-build/usr/include'; sh = f'BOOST="${{BOOST_INCLUDE:-{inc}}}"\n'; ask = "boost = re.search(r'BOOST_INCLUDE:-([^}]+)}', (a / 'build.sh').read_text())[1]"
+        old = {'adapters/moteus/build.sh': sh, 'adapters/moteus/build_vendor_tests.sh': sh, 'studies/quietfw/build.sh': sh, 'studies/commission/build.py': f"x = ['-isystem', '{inc}']\n", 'studies/currentcheck/build.py': f"boost = '{inc}'; text = (a / 'build.sh').read_text(); assert boost in text\n",
+               'studies/benchday/build.py': ask.replace('(a / ', '(TOP / ').replace("'build.sh'", "'adapters/moteus/build.sh'") + '\n', 'joint/image/build.py': ask + '; flags = []\n', 'tests/test_currentcheck.py': "boost = re.search(r'/\\S*arch-build/usr/include', (BASE / 'adapters/moteus/build.sh').read_text())[0]\n",
+               'openstack/robot/README.md': f'cd {h}Projects/x\nnext\n', 'openstack/fast/equal.json': f'{{"script": "{h}p/independent/commercial/a.py"}}', 'openstack/fast/equal/safety.json': f'{{"script": "{h}p/independent/commercial/a.py"}}', 'openstack/fast/equal.py': 'write_text(json.dumps(out, indent=1) + "\\n")', 'studies/fresh/audit.json': f'["build.sh:7 {h}"]'}
+        self.assertEqual(set(old), set(fix_paths.FIX))
+        for f, x in old.items(): q = Path(d) / f; q.parent.mkdir(parents=True, exist_ok=True); q.write_text(x)
+        (Path(d) / 'bin').mkdir(); return Path(d)
+
+    def test_every_rule_changes_its_file_once(self):
+        with tempfile.TemporaryDirectory() as d:
+            c = self.copy(d); self.assertEqual({s for _, s in fix_paths.fix(c)}, {'to change'}); self.assertEqual({s for _, s in fix_paths.fix(c, True)}, {'changed'}); self.assertEqual({s for _, s in fix_paths.fix(c, True)}, {'clean'})
+            for f in fix_paths.FIX: self.assertNotIn(self.H, (c / f).read_text(), f); self.assertNotIn('BOOST_INCLUDE', (c / f).read_text(), f)
+            for f in fix_paths.FIX:
+                if f.endswith('.py') and 'equal' not in f: compile((c / f).read_text(), f, 'exec')
+            for f in ('openstack/fast/equal.json', 'openstack/fast/equal/safety.json'): self.assertEqual(json.loads((c / f).read_text())['script'], 'independent/commercial/a.py')
+
+    def test_boost_finder(self):
+        with tempfile.TemporaryDirectory() as d:
+            c = self.copy(d); fix_paths.fix(c, True); (c / 'mine/boost').mkdir(parents=True); (c / 'mine/boost/version.hpp').write_text('')
+            r = sp.run([c / 'bin/boost-include'], env={'PATH': '/usr/bin', 'HOME': d, 'BOOST_INCLUDE': str(c / 'mine')}, capture_output=True, text=True); self.assertEqual(r.stdout.strip(), str(c / 'build/inc'), r.stderr); self.assertTrue((c / 'build/inc/boost/version.hpp').exists())
+            if not Path('/usr/include/boost/version.hpp').exists(): self.assertEqual(sp.run([c / 'bin/boost-include'], env={'PATH': '/usr/bin', 'HOME': d}, capture_output=True).returncode, 1)
+
+
 class Numbers(unittest.TestCase):
+    def test_new_random_numbers_do_not_move_the_guesses(self):
+        r = AGAIN['rows']; self.assertEqual([x for x in r if not x['within']], []); self.assertEqual({x['what']: x['published'] for x in r}, again.PUBLISHED); self.assertEqual(AGAIN['moved'], 0)
+        new = again.odds(20000, 5); self.assertLess(max(abs(new[x['what']] - x['again']) for x in r if x['what'] in new), 1.5)
+
+    def test_a_moved_number_would_show(self): self.assertGreater(abs(40 - 33), again.allowed(33)); self.assertLessEqual(abs(33.9 - 33), again.allowed(33))
+
     def test_work_again(self):
-        self.assertEqual(len(numbers.ROWS), 25); again = numbers.work()
+        self.assertEqual(len(published.ROWS), 25); again = published.work()
         for old, new in zip(NUM['rows'], again):
             with self.subTest(old['published'][:40]):
                 if new['verdict'] == 'no source in this copy': continue
@@ -83,9 +123,9 @@ class Numbers(unittest.TestCase):
         self.assertEqual(sum(NUM['count'].values()), 25)
 
     def test_a_changed_page_is_noticed(self):
-        keep = numbers.ROWS[:]
-        try: numbers.ROWS[:] = [(numbers.R, 'a sentence that is not there', lambda: 1, numbers.HOLDS, '')]; self.assertEqual(numbers.work()[0]['verdict'], 'page changed')
-        finally: numbers.ROWS[:] = keep
+        keep = published.ROWS[:]
+        try: published.ROWS[:] = [(published.R, 'a sentence that is not there', lambda: 1, published.HOLDS, '')]; self.assertEqual(published.work()[0]['verdict'], 'page changed')
+        finally: published.ROWS[:] = keep
 
 
 class Notice(unittest.TestCase):

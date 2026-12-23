@@ -53,7 +53,7 @@ We traced the moteus, VESC 4.12, Cheap FOCer, Mini Cheetah and ODRI nets by scri
 
 | Firmware | Hardware watchdog | Timer stop input |
 |---|---|---|
-| moteus | None as shipped. Our firmware patch adds one that acts within 0.2–1.1 ms, [in emulation only](topics/WATCHDOG.md) | None possible. Its PWM pins share only general-purpose timers, which lack one |
+| moteus | None as shipped. Our firmware patch adds one that acts within 0.2–1.1 ms, [in emulation only](topics/WATCHDOG.md) | None possible. The pins that switch the motor's transistors on and off (PWM, very fast on-off pulses) share only general-purpose timers. Those have no input that can force the pins off without the program |
 | VESC | Yes. Resets 8–18 ms after a freeze, or 2–33 ms over the chip's clock range | Off on Trampa VESC 6 builds (`mcpwm_foc.c:245-262`) |
 | ODrive v0.5.6 | None found in its own source | Off (`tim.c:141, 349`) |
 
@@ -95,7 +95,7 @@ Use a transistor that pulls to ground, mounted close to the drive. **Give it a f
 | Program has turned the reset pin into an ordinary pin (STM32G4 only) | No | Yes |
 | Program has started the 32 kHz clock on the moteus enable pins (c1, n1, x1, r5) | Uncertain | Yes |
 
-We found no code in moteus that does either of the last two. **Use both methods:** reset first, then the shared supply cut 3 ms later for failed parts.
+We found no code in moteus that does either of the last two. **Use both methods, and order the brake first on any joint that carries a load.** Brake, then reset, then the shared supply cut 3 ms after the reset for failed parts. A reset or a cut lets the load fall until the brake holds. [Protection](PROTECTION.md#the-stop-sequence) says when to wait for the brake before the reset.
 
 **A loaded joint that is lowering needs a brake above all.** If the motor is returning power, the drive stays awake after a supply cut: from about 4.9 rad/s on the heavy joint with an x1. A reset works at any speed, but the joint then falls until the brake holds ([Architecture](ARCHITECTURE.md), [Protection](PROTECTION.md)).
 
@@ -130,4 +130,4 @@ bin/light python3 -B studies/schematics/timing.py     # timing.json
 bin/light python3 -B -m unittest tests.test_schematics
 ```
 
-Addresses and hashes are in [receipts.json](../../independent/commercial/studies/schematics/receipts.json). Drawings read by eye are listed in [by_eye.json](../../independent/commercial/studies/schematics/by_eye.json). The tests confirm that their labels are on the named page, not that we followed the wires correctly. moteus files are from commit `dfd74db`. Written 2026-12-21 23:15 UTC, corrected 2026-12-22 04:36 UTC. The first version left out gravity, the noise filter and the order of reset and supply cut.
+Addresses and hashes are in [receipts.json](../../independent/commercial/studies/schematics/receipts.json). Drawings read by eye are listed in [by_eye.json](../../independent/commercial/studies/schematics/by_eye.json). The tests confirm that their labels are on the named page, not that we followed the wires correctly. moteus files are from commit `dfd74db`. Written 2026-12-21 23:15 UTC, corrected 2026-12-22 04:36 UTC and 2026-12-23. The first version left out gravity, the noise filter and the order of reset and supply cut. The second left the brake out of that order.

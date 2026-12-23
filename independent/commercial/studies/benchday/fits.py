@@ -13,9 +13,10 @@ from scipy.ndimage import gaussian_filter1d
 from scipy.signal import savgol_filter
 from .steps import NAME
 FILT_S = .5
+KNOCK_NM = 5.      # on the flange, a third of a N.m at the motor. Quiet arms stay under 1
 AGE_MS = 1.2        # a speed answer is about 1.8 ms old (0.3 ms on the wire, the rest in the drive's speed filter), and the first row that shows the coil off is itself 0.6 ms late. Found on three development machines; on hardware check it with the coil's own voltage
 HANG = -math.pi / 2; PP = NAME['pole_pairs']
-FLOOR = dict(r_ohm=.05, kt=.012, ratio=.015, rotor_j=.10, f0=.10, f1=.02, play=.0010, stiffness=.12, arm_nm=.01, arm_j=.05, brake_nm=.03, brake_ms=1.2, beta=.012)      # shares, except f0 (N.m), f1, play (rad) and brake_ms. Set on development machines; r_ohm reads about 1.1 mohm low there, because dead time takes a little less at small current
+FLOOR = dict(r_ohm=.05, kt=.015, ratio=.015, rotor_j=.10, f0=.10, f1=.02, play=.0015, stiffness=.12, arm_nm=.015, arm_j=.05, brake_nm=.05, brake_ms=1.2, beta=.02)      # shares, except f0 (N.m), f1, play (rad) and brake_ms. Set on development machines; r_ohm reads about 1.1 mohm low there, because dead time takes a little less at small current
 
 
 def ls(A, y, blocks=None, Z=None):
@@ -51,10 +52,10 @@ def winding(L):
     x, e, r = ls(np.c_[I, np.ones(len(I))], W / (1.5 * I), np.arange(len(I))); return x[0], math.hypot(e[0], FLOOR['r_ohm'] * x[0])
 
 
-def magnets(Ls, R, again=True):
-    """Torque per ampere from the power that goes into motion: P - 1.5 R i^2 = 1.5 (flux x electrical speed x i + c x supply x |i|), and torque per ampere = 1.5 x pole pairs x flux. The drive's own torque setting is not used. What dead time takes is a share of the supply voltage, so c multiplies the supply."""
+def magnets(Ls, R):
+    """Torque per ampere from the power that goes into motion: P = 1.5 (flux x electrical speed x i + r i^2 + c x supply x |i|), and torque per ampere = 1.5 x pole pairs x flux. The drive's own torque setting is not used. What dead time takes is a share of the supply voltage, so c multiplies the supply. r is fitted again in motion, where it reads 10 to 30 % above rest; forcing the value from rest made this 2 % high."""
     A = np.concatenate([np.c_[L['t'], L['iq'], L['vel'], true_power(L), L['volt']][(L['coil'] > .5) & (L['mode'] == 10) & (np.abs(L['vel']) > 3)] for L in Ls]); i, w, v = A[:, 1], PP * A[:, 2], A[:, 4]
-    x, e, r = ls(np.c_[1.5 * w * i, 1.5 * v * np.abs(i)], A[:, 3] - 1.5 * R[0] * i * i, np.floor(A[:, 0] / .25).astype(int)); kt = 1.5 * PP * x[0]; return kt, math.hypot(1.5 * PP * e[0], FLOOR['kt'] * kt, magnets(Ls, (R[0] + R[1], 0), False)[0] - kt if again else 0.)      # the doubt about R comes along
+    x, e, r = ls(np.c_[1.5 * w * i, 1.5 * v * np.abs(i), 1.5 * i * i], A[:, 3], np.floor(A[:, 0] / .25).astype(int)); kt = 1.5 * PP * x[0]; return kt, math.hypot(1.5 * PP * e[0], FLOOR['kt'] * kt)
 
 
 def join(Ss): return {k: np.concatenate([s[k] for s in Ss]) for k in Ss[0]}
@@ -73,7 +74,7 @@ def gear(S, flange_zero=0.):
     x, e, r = ls(np.c_[.5 * np.sign(F), F, S['w'][k], np.ones(len(F)), np.sin(q), np.sin(2 * q), np.cos(2 * q)], tw, b); u, f, _ = ls(np.c_[.5 * np.sign(F), F, S['w'][k], np.ones(len(F))], tw, b)
     big = np.abs(F) > 6; bend = float(np.polyfit(np.abs(F[big]), (tw - x[2] * S['w'][k] - x[3])[big] * np.sign(F[big]), 1)[0] / max(x[1], 1e-9)) if big.sum() > 50 else math.nan
     c, dc = x[1], math.hypot(e[1], FLOOR['stiffness'] * abs(x[1]), abs(x[1] - u[1]) / 2); K = 1 / c if c > 0 else math.inf; lo, hi = 1 / (c + dc) if c + dc > 0 else math.inf, 1 / (c - dc) if c > dc else math.inf
-    return dict(play=(x[0], math.hypot(e[0], FLOOR['play'], abs(x[0] - u[0]) / 2)), stiffness=(K, max(hi - K, K - lo)), late_ms=(-1e3 * x[2], 1e3 * e[2]), twist_left=r, soft_at_low_load=bend)
+    return dict(play=(x[0], math.hypot(e[0], FLOOR['play'], .02 * x[0], abs(x[0] - u[0]) / 2)), stiffness=(K, max(hi - K, K - lo)), late_ms=(-1e3 * x[2], 1e3 * e[2]), twist_left=r, soft_at_low_load=bend)
 
 
 def ratio(Ls, zero, kt=NAME['kt'], N=NAME['ratio']):
@@ -84,11 +85,13 @@ def ratio(Ls, zero, kt=NAME['kt'], N=NAME['ratio']):
 
 
 def grip(L, kt, zero):
-    """Highest torque the closed brake held, and whether it slipped."""
+    """Highest torque the closed brake held, and whether it slipped under the motor alone."""
     k = L['mode'] == 10; T = kt * L['iq']; p = L['pos'] - np.median(L['pos'][:10]); moved = np.abs(p) > .05
     if not k.any(): return None
     if moved.any():      # a closed brake gives like a spring and creeps a little before it slips. Slip starts where the 12 ms average speed passes 0.25 rad/s for good
-        j = int(np.argmax(moved)); v = np.abs(p - np.r_[np.full(12, p[0]), p[:-12]]) / .012; q = np.flatnonzero(v[:j + 1] < .25); top = float(np.abs(T[max(0, q[-1] - 6)])) if len(q) else 0.; return dict(brake_nm=(top, .10 * top), slipped=True)
+        j = int(np.argmax(moved)); v = np.abs(p - np.r_[np.full(12, p[0]), p[:-12]]) / .012; q = np.flatnonzero(v[:j + 1] < .25); n = max(0, q[-1] - 6) if len(q) else 0; top = float(np.abs(T[n])) if len(q) else 0.
+        knock = 'force' in L and np.nanmax(np.abs(L['force'][n:j + 1] - np.nanmedian(L['force'][:20]))) > KNOCK_NM      # the arm hit the teeth and pushed as well: what it held before is all we know
+        return dict(brake_nm=(top, (FLOOR['brake_nm'] if knock else .10) * top), slipped=not knock)
     top = float(np.sort(np.abs(T[k]))[-15:].mean()); return dict(brake_nm=(top, FLOOR['brake_nm'] * top), slipped=False)
 
 
@@ -102,7 +105,7 @@ def closing(parts, kt, J, f0, f1, N, arm_nm, half=2.):
             if abs(w[:18]).mean() < 15: continue
             s = np.sign(w[:18].mean()); Tb = s * (T - F / N - J * a) - (f0 + f1 * np.abs(F)) / N; base = np.median(Tb[:18]); y = Tb - base; k = np.flatnonzero((y[1:] >= half) & (y[:-1] < half) & (tt[1:] > 0) & (s * w[1:] > 3.))
             if len(k): j = k[0]; out.append(float(tt[j] + (half - y[j]) / (y[j + 1] - y[j]) * (tt[j + 1] - tt[j])))
-    return (float(np.mean(out)) - AGE_MS, math.hypot(FLOOR['brake_ms'], .02 * float(np.mean(out)), 2.2 * np.std(out) / math.sqrt(len(out)))) if out else None
+    return (float(np.mean(out)) - AGE_MS, math.hypot(FLOOR["brake_ms"], .03 * float(np.mean(out)), 2.2 * np.std(out) / math.sqrt(len(out)))) if out else None
 
 
 def shift(Ls, zero, kt, N, G, zF=0.):

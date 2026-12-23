@@ -113,6 +113,15 @@ From the maker's `docs/reference/firmware.md` and `moteus_tool.py`. We ran none 
 4. Save the settings: `python3 -m moteus.moteus_tool --target 1 --dump-config > before.cfg`. Keep the file.
 5. Practise once with the maker's own file, so that the first try is not with ours.
 
+**Build the file first**
+
+This page offers patches, not a finished program. *Added on 2026-12-23.* You make `first.elf` yourself, from `independent/commercial`:
+
+1. Fetch the maker's source with `bin/fetch-vendor`. Then make the maker's own build with `emulator/vendor-bazel build //fw/emulator:emulator` ([details](../../../independent/commercial/emulator/README.md)).
+2. Run `PATCHREVIEW_WORK=/some/empty/folder python3 -B studies/patchreview/build.py first`. It writes `first.elf` into that folder.
+
+This is our quick development build, not the maker's official one. It has never been on a real board.
+
 **Update**
 
 1. `python3 -m moteus.moteus_tool --target 1 --flash first.elf`. The tool reads the settings, loads and checks the program, restarts, and writes the settings back.

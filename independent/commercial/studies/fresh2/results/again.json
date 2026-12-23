@@ -1,0 +1,142 @@
+{
+ "command": "bin/light python3 -B studies/fresh2/again.py",
+ "label": "estimate: our guesses drawn again with new random numbers",
+ "draws": 100000,
+ "trials": 4000,
+ "seed": 77001,
+ "moved": 0,
+ "rows": [
+  {
+   "what": "bought drives best, time costs money, %",
+   "published": 94,
+   "again": 94.0,
+   "within": true
+  },
+  {
+   "what": "bought drives best, time is free, %",
+   "published": 59,
+   "again": 58.4,
+   "within": true
+  },
+  {
+   "what": "Revision E best, time costs money, %",
+   "published": 1,
+   "again": 0.6,
+   "within": true
+  },
+  {
+   "what": "Revision E best, time is free, %",
+   "published": 21,
+   "again": 21.1,
+   "within": true
+  },
+  {
+   "what": "bought drives best if both fixes work, time is free, %",
+   "published": 53,
+   "again": 53.1,
+   "within": true
+  },
+  {
+   "what": "Revision E best if both fixes work, time is free, %",
+   "published": 28,
+   "again": 27.5,
+   "within": true
+  },
+  {
+   "what": "leg moves further than allowed, lowest route, %",
+   "published": 83,
+   "again": 82.5,
+   "within": true
+  },
+  {
+   "what": "leg moves further than allowed, highest route, %",
+   "published": 85,
+   "again": 84.4,
+   "within": true
+  },
+  {
+   "what": "moteus, months to arm, 10 of 100 trials",
+   "published": 24,
+   "again": 24.1,
+   "within": true
+  },
+  {
+   "what": "moteus, months to arm, 50 of 100 trials",
+   "published": 33,
+   "again": 32.8,
+   "within": true
+  },
+  {
+   "what": "moteus, months to arm, 90 of 100 trials",
+   "published": 53,
+   "again": 52.2,
+   "within": true
+  },
+  {
+   "what": "Revision E, months to arm, 10 of 100 trials",
+   "published": 52,
+   "again": 52.1,
+   "within": true
+  },
+  {
+   "what": "Revision E, months to arm, 50 of 100 trials",
+   "published": 70,
+   "again": 70.8,
+   "within": true
+  },
+  {
+   "what": "Revision E, months to arm, 90 of 100 trials",
+   "published": 95,
+   "again": 96.0,
+   "within": true
+  },
+  {
+   "what": "moteus, months to arm at 8 h",
+   "published": 59,
+   "again": 58.9,
+   "within": true
+  },
+  {
+   "what": "moteus, months to first joint at 8 h",
+   "published": 5,
+   "again": 4.6,
+   "within": true
+  },
+  {
+   "what": "Revision E, months to arm at 8 h",
+   "published": 128,
+   "again": 129.2,
+   "within": true
+  },
+  {
+   "what": "Revision E, months to first joint at 8 h",
+   "published": 33,
+   "again": 33.3,
+   "within": true
+  },
+  {
+   "what": "moteus, months to 24 joints",
+   "published": 43,
+   "again": 43.1,
+   "within": true
+  },
+  {
+   "what": "Revision E, months to 24 joints",
+   "published": 99,
+   "again": 100.0,
+   "within": true
+  },
+  {
+   "what": "moteus, cash to 24 joints, $1000",
+   "published": 31,
+   "again": 31.1,
+   "within": true
+  },
+  {
+   "what": "Revision E, cash to 24 joints, $1000",
+   "published": 48,
+   "again": 48.3,
+   "within": true
+  }
+ ]
+}

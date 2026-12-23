@@ -13,16 +13,19 @@ from ...joint.cases.faults import F, Case, Spread
 from ...joint.parts import Fault
 from . import hold, parts
 HERE = Path(__file__).resolve().parent; OUT = HERE / 'results'; AFTER = .62      # s watched after the fault
+FELL_MM = scoring.FELL_MM                                          # 100 mm at the hand, as joint/cases/scoring.py
 OLD = 'old board'                                                  # no handover, nothing after the gears
 NEW = 'handover only'
+PICK = 'second gear with its own brake'
 NAMES = {OLD: ('nothing after the gears', False), NEW: ('nothing after the gears', True), **{k: (k, True) for k in parts.WAYS if k != 'nothing after the gears' and not k.startswith('counter')}}
 HOLDING = ['brake does not grip', 'brake weak', 'gear slips', 'coupling broken', 'stop board stuck at run', 'frozen, stop board stuck at run', 'frozen, brake does not grip', 'gear slips, joint angle sensor frozen', 'drive supply wire cut, brake weak']
 _g = lambda n, *f, ask=play.NAN: Case(n, 'what we added', f, 'studies/holdarm', ask)
 ADDED = {c.name: c for c in (_g('second holder does not close', F('board', 'holder_dead'), ask=.05), _g('second holder closes by itself', F('board', 'holder_shut')), _g('spring breaks', F('board', 'spring_breaks')), _g('board and robot computer cannot talk', F('board', 'radio_dead'), ask=.05), _g("robot computer's permission stuck", F('board', 'permit_stuck'), ask=.05),
                              _g('coupling broken, second holder does not close', F('drive', 'gear_broken'), F('board', 'holder_dead')), _g('brake and second holder do not close', F('brake', 'no_grip'), F('board', 'holder_dead'), ask=.05))}
 WINDOW = {n: CASES[n].faults for n in ('drive program frozen', 'program frozen at full voltage', 'strong wrong voltage', 'weak wrong voltage', 'motor angle sensor frozen', 'motor angle sensor slipped', 'current limit lost and wild orders', 'one current sensor stuck near its end', 'current sensors read too little', 'drive main loop stuck', 'drive answers nothing', 'robot computer silent')}
-WHEN = (.07, .15)                                                  # s after the planned stop: waiting, and in the ramp. Before 45 ms both boards do the same, and after 45 ms the old board's drive is already off, so its yardstick is the healthy stop
-sha = lambda: hashlib.sha256(b''.join(p.read_bytes() for p in sorted((native.HERE).rglob('*')) if p.suffix in ('.py', '.cpp', '.c') and 'results' not in p.parts)).hexdigest()[:12]
+WHEN = (.07, .15, .30)                                                  # s after the planned stop: waiting, in the ramp, and (with a brake that does not grip) while the drive keeps the arm. Before 45 ms both boards do the same, and after 45 ms the old board's drive is already off, so its yardstick is the healthy stop
+NOT_RUN = ('report.py', 'run.py', 'predict.py', 'leg.py', 'contract.py', 'levels.py', 'layers.py', 'tune.py')      # files of joint/ that cannot change one of our runs
+sha = lambda: hashlib.sha256(b''.join(p.read_bytes() for p in sorted((native.HERE).rglob('*')) if p.suffix in ('.py', '.cpp', '.c') and 'results' not in p.parts and p.name not in NOT_RUN)).hexdigest()[:12]
 mine = lambda: hashlib.sha256(b''.join((HERE / f).read_bytes() for f in ('hold.py', 'parts.py'))).hexdigest()[:12]
 
 
@@ -48,22 +51,29 @@ class Bay:
         s = self.s; t0 = s.t if np.isnan(case.at) else case.at; ask = None if np.isnan(case.ask_stop) else t0 + case.ask_stop; row = dict(way=name, case=case.name, group=case.group, machine=s.unit, job=s.job, state=s.state, t=t0)
         fs = play.aim(case, replace(s, t=t0), self.stream); row['values'] = [f.value for f in fs]; free, good = self.old(), self.old(ask if ask else t0); err = None
         if free.spoiled: return dict(row, outcome='spoiled', why='the old board stopped the healthy run')
-        try: r = self.go(name, fs, ask); T, log, link, states = r.trace, r.log, r.link, r.states
+        try: r = self.go(name, fs, ask); T, log, link, states, told = r.trace, r.log, r.link, r.states, r.told
         except KeyError as e: return dict(row, outcome='not possible', why=str(e))
         except RuntimeError as e:
             w = getattr(e, 'rig', None); err = str(e)[-160:]
             if w is None or w.t < t0 + .01: return dict(row, outcome='error', why=err)
-            T, log, link, states = w.trace.table(), w.sb.log, w.link, w.sb.state
-        return dict(row, why=err, **measure(T, free.trace, good.trace, t0, log, err), held_by=states[0], holder_peak_nm=link.top, holder_broken='holder' in link.broken, holder_work_j=-link.worked)
+            T, log, link, states, told = w.trace.table(), w.sb.log, w.link, w.sb.state, w.hc.told
+        z = measure(T, free.trace, good.trace, t0, log, err)
+        if ask and told is None and z['outcome'] != 'falls': z['outcome'] = 'carries on'            # a stop was ordered and the arm went on with its work: nothing fell, nothing stopped
+        return dict(row, why=err, **z, held_by=states[0], holder_peak_nm=link.top, holder_broken='holder' in link.broken, holder_work_j=-link.worked)
+
+
+def at_rest(t, q, t0):
+    """In its last 0.1 s the hand goes no lower and no higher than it had been before. An arm that still rings on its gear passes, one that sinks slowly does not."""
+    b = t > t[-1] - .1; a = (t >= t0 - 1e-9) & ~b; mm = 1e3 * parts.HAND; return bool(a.any() and mm * (q[a].min() - q[b].min()) < 1. and mm * (q[b].max() - q[a].max()) < 1.)
 
 
 def measure(T, free, good, t0, log, err=None):
-    """falls: at the end the arm is still going somewhere, or the motor model gave up on a falling arm. works on: it followed its plan as if nobody had asked. held: still, or ringing about a fixed place."""
-    mm = 1e3 * parts.HAND; t, q = T['t'], T['j0.q']; k = t >= t0 - 1e-9; q0 = float(np.interp(t0, t, q)); g = good['j0.q'][good['t'] >= t0 - 1e-9]; end = t[-1]; a, b = q[(t > end - .2) & (t <= end - .1)], q[t > end - .1]
-    beyond = mm * float(max(0., min(g.min(), q0) - q[k].min(), q[k].max() - max(g.max(), q0))); off = mm * float(np.abs(q[k] - np.interp(t[k], free['t'], free['j0.q'])).max()); further = mm * float(max(a.min() - b.min(), b.max() - a.max())); swing = mm * float(np.ptp(b))
+    """falls: further than FELL_MM beyond a healthy stop, or at the end still going somewhere, or the motor model gave up on a falling arm. works on: nobody noticed and it followed its plan. held: the rest."""
+    mm = 1e3 * parts.HAND; t, q = T['t'], T['j0.q']; k = t >= t0 - 1e-9; q0 = float(np.interp(t0, t, q)); g = good['j0.q'][good['t'] >= t0 - 1e-9]; end = t[-1]; b = q[t > end - .1]
+    beyond = mm * float(max(0., min(g.min(), q0) - q[k].min(), q[k].max() - max(g.max(), q0))); off = mm * float(np.abs(q[k] - np.interp(t[k], free['t'], free['j0.q'])).max()); swing = mm * float(np.ptp(b))
     x = [(1e3 * (u - t0), w) for u, _, w in log if u >= t0 - 1e-9 and w != 'started']; gates = T['j0.gates'][k] > .5; out = np.nonzero(~gates)[0]
-    still = err is None and further < 2. and swing < 40.; how = 'falls' if not still and off >= 5. else 'works on' if off < 5. and not any('handover' in w or 'planned' in w for _, w in x) and gates[-1] else 'held' if still else 'falls'
-    return dict(outcome=how, powered=bool(gates[-1]), beyond_mm=beyond, off_path_mm=off, moved_mm=mm * float(np.abs(q[k] - q0).max()), seen_ms=next((m for m, w in x if 'planned' not in w and 'handover: the arm stays' not in w), None), off_ms=1e3 * float(t[k][out[0]] - t0) if len(out) else None, gear_peak_nm=float(np.abs(T['j0.gear'][k]).max()), log=[[round(m, 2), w] for m, w in x][:12])
+    calm = err is None and at_rest(t, q, t0); how = 'works on' if off < 5. and not x and gates[-1] else 'held' if calm and beyond <= FELL_MM else 'falls'
+    return dict(outcome=how, powered=bool(gates[-1]), beyond_mm=beyond, swing_mm=swing, off_path_mm=off, moved_mm=mm * float(np.abs(q[k] - q0).max()), seen_ms=next((m for m, w in x if 'planned' not in w and 'handover: the arm stays' not in w), None), off_ms=1e3 * float(t[k][out[0]] - t0) if len(out) else None, gear_peak_nm=float(np.abs(T['j0.gear'][k]).max()), log=[[round(m, 2), w] for m, w in x][:12])
 
 
 def window(b, names=(), only=None):
@@ -73,7 +83,8 @@ def window(b, names=(), only=None):
         f = WINDOW[n]
         if True:
             c = Case(f'{n}, {1e3 * w:.0f} ms into a planned stop', 'inside a handover', f, 'studies/holdarm', -w); fs = play.aim(c, replace(b.s, t=ts + w), b.stream); row = dict(case=n, into_ms=round(1e3 * w), machine=b.s.unit, job=b.s.job, state=b.s.state, t=ts, values=[x.value for x in fs]); free = b.old()
-            for name in (NEW,):
+            keeps = w > .2; fs = fs + ([Fault('no_grip', ts - .01, 'brake', 'no_grip')] if keeps else [])
+            for name in ((NEW, PICK) if keeps else (NEW,)):
                 good = b.old(ts)
                 try: r = b.go(name, fs, ts, end=ts + w + .3); T, log, err = r.trace, r.log, None
                 except RuntimeError as e: T, log, err = e.rig.trace.table(), e.rig.sb.log, str(e)[-160:]
@@ -120,14 +131,15 @@ def main():
         if a.what in ('hold', 'all'):
             cs = [c for c in a.cases.split(';') if c] or ([*HOLDING, *ADDED] if a.what == 'hold' else list(CASES))
             for w in names:
-                c = [x for x in cs if (w, s.unit, x) not in done]
+                c = [x for x in cs if (w, s.unit, x, s.t) not in done]
                 jobs += [(a.what, a.stream, s, [w], [x]) for x in c]
-        elif a.what == 'window': jobs += [(a.what, a.stream, s, None, (x, w)) for k, (x, w) in enumerate((x, w) for x in WINDOW for w in WHEN) if k % 3 == s.unit % 3 and (x, round(1e3 * w), s.unit) not in done]
-        elif a.what == 'stops': jobs += [(a.what, a.stream, s, [w], None) for w in names if (w, s.unit, 0) not in done]
-        elif a.what == 'work': jobs += [(a.what, a.stream, s, [w], x.job) for w in names for x in work.shifts(s.unit)[s.unit % 3::3] if (w, s.unit, x.job) not in done]
+        elif a.what == 'window': jobs += [(a.what, a.stream, s, None, (x, w)) for k, (x, w) in enumerate((x, w) for x in WINDOW for w in WHEN) if k % 3 == s.unit % 3 and (x, round(1e3 * w), s.unit, s.t) not in done]
+        elif a.what == 'stops': jobs += [(a.what, a.stream, s, [w], None) for w in names if (w, s.unit, 0, s.t) not in done]
+        elif a.what == 'work': jobs += [(a.what, a.stream, s, [w], x.job) for w in names for x in work.shifts(s.unit)[s.unit % 3::3] if (w, s.unit, x.job, 0) not in done]
         elif (a.what, s.unit, 0) not in done: jobs.append((a.what, a.stream, s, names, None))
     jobs = [j for j in jobs if (j[2].unit + (len(j[4]) if a.what == 'work' else 0)) % n == i]; t = time.time(); print(len(jobs), 'pieces', stamp, flush=True)
     key = lambda r: [r.get('way'), r['machine'], r['case']] if a.what in ('hold', 'all') else [r['case'], r.get('into_ms'), r['machine']] if a.what == 'window' else [r['way'], r['machine'], r.get('job') if a.what == 'work' else 0]
+    at = {s.unit: s.t for s in strikes(a.stream, a.machines, a.first)}; short = key; key = lambda r: [*short(r), 0 if a.what == 'work' else at[r['machine']]]      # the moment belongs to the key: joint/ draws other moments when the number of machines changes
     def save(rows):
         with f.open('a') as o: o.write(''.join(json.dumps(dict(key=key(r), **r, **stamp), default=float) + '\n' for r in rows))
     k = 0

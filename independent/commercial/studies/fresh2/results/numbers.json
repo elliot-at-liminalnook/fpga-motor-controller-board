@@ -1,9 +1,9 @@
 {
- "command": "bin/light python3 -B studies/fresh2/numbers.py",
+ "command": "bin/light python3 -B studies/fresh2/published.py",
  "label": "stored results read again; no simulation was repeated",
  "count": {
-  "holds": 15,
-  "condition missing": 8,
+  "holds": 14,
+  "condition missing": 9,
   "does not hold": 2
  },
  "rows": [
@@ -143,13 +143,20 @@
   {
    "page": "RECOMMENDATION.md",
    "published": "Each noticed all 960 faults on a falling joint",
-   "stored": [
-    960,
-    960,
-    960
-   ],
-   "verdict": "holds",
-   "remark": "Only a third of the 960 runs lower the joint. The others hold or lift it"
+   "stored": {
+    "noticed": [
+     960,
+     960
+    ],
+    "runs": 960,
+    "lowering": 320,
+    "machines": [
+     60,
+     60
+    ]
+   },
+   "verdict": "condition missing",
+   "remark": "Only 320 of the 960 runs lower the load. The others hold or lift it. They come from 60 machines, and from one form of the fault: with half the asked output instead, the same page has Revision E miss 3 of 18"
   },
   {
    "page": "WHERE-CUSTOM.md",
@@ -263,7 +270,7 @@
     ]
    },
    "verdict": "condition missing",
-   "remark": "Only with limits fitted to each drive. With one shared set, Revision E also sees 0 of 48. A tighter limit on moteus was not tried. 48 runs are 8 machines"
+   "remark": "Only with limits fitted to each drive. With one shared set, Revision E also sees 0 of 48. With its best limits moteus saw 1 of 48. 48 runs are 8 machines"
   },
   {
    "page": "RECOMMENDATION.md",

@@ -119,7 +119,7 @@ We assume 17%, with a mean error of 7%, from the maker's published test. So the 
 | the same, no clamp | **Every arm, every hour** | The same |
 | Angle jumps | Our check needs 10 bad readings in a row. **The maker's speed-error rule needs 1,** if it is wrong by about 0.82 rad or more (0.35 at the elbow) | **Needs 1,** wrong by 0.2 rad or more |
 | Lost messages | None: the checks in the drive do not use messages | The same |
-| Card's rules (GUARD's f) | 0 removals on 95 arms of the first kind, 190 h. On the new arm: 3 stops in 400 arms, 800 h, all from noise we assumed on the fault wire ([GUARDPACK](GUARDPACK.md#false-stops-of-everything-together)) | Not run |
+| Card's rules (GUARD's f) | 0 removals on 95 arms of the first kind, 190 h. On the new arm: 0 removals and 3 pauses in 400 arms, 800 h, all from noise we assumed on the fault wire ([GUARDPACK](GUARDPACK.md#false-stops-of-everything-together)) | Not run |
 
 Our simulation. A clean 200 arms only shows that fewer than 1 in 67 is bad.
 

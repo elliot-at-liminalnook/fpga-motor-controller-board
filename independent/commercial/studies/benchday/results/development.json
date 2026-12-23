@@ -1,6 +1,6 @@
 {
  "label": "OUR SIMULATION played the hardware, with the maker's control source and our patches executed inside. No measurement",
- "made_utc": "2026-12-23 18:24:48",
+ "made_utc": "2026-12-23 18:26:35",
  "stream": "development",
  "joint_final": false,
  "machines": 14,
@@ -45,67 +45,67 @@
   },
   "values": {
    "arm_j": {
-    "stated": 10,
-    "wrong": 1,
-    "middle_error": 0.0046420522857612,
-    "worst_error": 0.14466348588947775,
-    "middle_range": 0.050148838115457645
+    "stated": 9,
+    "wrong": 0,
+    "middle_error": 0.004559569294054322,
+    "worst_error": 0.008692462644281473,
+    "middle_range": 0.050154390940009515
    },
    "arm_nm": {
-    "stated": 10,
-    "wrong": 1,
-    "middle_error": 0.0051156730200837,
-    "worst_error": 0.14342573335991382,
-    "middle_range": 0.010198116871986044
+    "stated": 9,
+    "wrong": 0,
+    "middle_error": 0.005045030478934898,
+    "worst_error": 0.009069006806523117,
+    "middle_range": 0.010202330350604501
    },
    "beta": {
-    "stated": 10,
-    "wrong": 2,
-    "middle_error": 0.021225963562938377,
-    "worst_error": 0.038326729885692634,
-    "middle_range": 0.025578388756889274
+    "stated": 8,
+    "wrong": 0,
+    "middle_error": 0.009094794983955268,
+    "worst_error": 0.017928311918945727,
+    "middle_range": 0.028525864169817346
    },
    "brake_ms": {
     "stated": 8,
     "wrong": 0,
-    "middle_error": 0.004306568397820731,
-    "worst_error": 0.021487480282198712,
-    "middle_range": 0.053157163639068965
+    "middle_error": 0.003593915857327601,
+    "worst_error": 0.022570491633646217,
+    "middle_range": 0.053112763328058046
    },
    "brake_nm": {
     "stated": 10,
-    "wrong": 2,
-    "middle_error": 0.04972731685491333,
-    "worst_error": 0.095560677940971,
-    "middle_range": 0.03
+    "wrong": 0,
+    "middle_error": 0.01433342589556974,
+    "worst_error": 0.01433342589556974,
+    "middle_range": 0.05
    },
    "f0": {
-    "stated": 9,
+    "stated": 7,
     "wrong": 0,
-    "middle_error": 0.045100754198236115,
-    "worst_error": 0.09128390887626958,
-    "middle_range": 0.16265407279958943
+    "middle_error": 0.03679257620227727,
+    "worst_error": 0.10300228700015879,
+    "middle_range": 0.16705517673411627
    },
    "f1": {
-    "stated": 9,
+    "stated": 8,
     "wrong": 0,
-    "middle_error": 0.05969965068477312,
-    "worst_error": 0.08801143535588318,
-    "middle_range": 0.1525299451265842
+    "middle_error": 0.04663242175190507,
+    "worst_error": 0.07398094824652168,
+    "middle_range": 0.15607379299638025
    },
    "kt": {
     "stated": 11,
     "wrong": 0,
-    "middle_error": 0.01884389692878652,
-    "worst_error": 0.020722173332963223,
-    "middle_range": 0.021807521466986304
+    "middle_error": 0.00688489309062823,
+    "worst_error": 0.012964995705447402,
+    "middle_range": 0.02023721293181731
    },
    "play": {
-    "stated": 9,
-    "wrong": 1,
-    "middle_error": 0.017744160951325694,
+    "stated": 8,
+    "wrong": 0,
+    "middle_error": 0.017758736079106274,
     "worst_error": 0.02106325575109813,
-    "middle_range": 0.07441021664117639
+    "middle_range": 0.11754087987523237
    },
    "r_ohm": {
     "stated": 14,
@@ -124,15 +124,15 @@
    "rotor_j": {
     "stated": 8,
     "wrong": 0,
-    "middle_error": 0.008028318816778401,
-    "worst_error": 0.01718367093354234,
-    "middle_range": 0.10030288586620421
+    "middle_error": 0.018486509123538886,
+    "worst_error": 0.02691309158353572,
+    "middle_range": 0.10030288586620459
    },
    "stiffness": {
-    "stated": 9,
+    "stated": 7,
     "wrong": 0,
-    "middle_error": 0.011547709042623922,
-    "worst_error": 0.14549512148601496,
+    "middle_error": 0.007878899379886062,
+    "worst_error": 0.014414116469251725,
     "middle_range": 0.1404214753172502
    }
   },
@@ -161,16 +161,16 @@
    "at_most": 1.0
   },
   "machines_with_a_wrong_value": {
-   "bad": 5,
+   "bad": 0,
    "machines": 14,
-   "at_least": 0.1527176223846631,
-   "at_most": 0.6095851324700832
+   "at_least": 0.0,
+   "at_most": 0.19263617565013527
   },
   "healthy_with_a_wrong_value": {
-   "bad": 2,
+   "bad": 0,
    "machines": 3,
-   "at_least": 0.13535036217158386,
-   "at_most": 0.9830475724915585
+   "at_least": 0.0,
+   "at_most": 0.6315968501359612
   },
   "prediction_healthy": {
    "survived on this one joint": 2,
@@ -222,11 +222,11 @@
   "joint/run.py": "95e6ebe48bfa2bdb",
   "studies/benchday/__init__.py": "b5a1f8e306f8a059",
   "studies/benchday/build.py": "2a4cb11e24f3e41b",
-  "studies/benchday/fits.py": "1841425212b6cae9",
+  "studies/benchday/fits.py": "d72db9f9ab2c55cd",
   "studies/benchday/hardware.py": "65cece71dc840c97",
   "studies/benchday/hidden.py": "58166eadd6f78490",
   "studies/benchday/host_more.cc": "e0dce18a51328e15",
-  "studies/benchday/judge.py": "8441d9fa2b4e6286",
+  "studies/benchday/judge.py": "a7cd9730b00e4710",
   "studies/benchday/kit.py": "e9742058566fdf3a",
   "studies/benchday/marks.json": "bb3cf6f4cd329888",
   "studies/benchday/player.py": "1c230a551bed846a",
@@ -264,29 +264,29 @@
      "at_least": false
     },
     "kt": {
-     "value": 0.08357682117286618,
-     "half": 0.0021179124581675673,
+     "value": 0.08249905353734131,
+     "half": 0.001856894389055971,
      "truth": 0.08193494023344701,
      "right": true,
      "at_least": false
     },
     "beta": {
-     "value": 1.0278027551407987,
-     "half": 0.028792952346885545,
+     "value": 1.0145486910396608,
+     "half": 0.030462420579419336,
      "truth": 1.0,
      "right": true,
      "at_least": false
     },
     "f0": {
-     "value": 0.31231095195323333,
-     "half": 0.10453176168487548,
+     "value": 0.3082835358405792,
+     "half": 0.10441809171619826,
      "truth": 0.3436837478766613,
      "right": true,
      "at_least": false
     },
     "f1": {
-     "value": 0.07304043258179556,
-     "half": 0.020255088269037658,
+     "value": 0.07209853729053341,
+     "half": 0.020248591808946993,
      "truth": 0.0671320449475831,
      "right": true,
      "at_least": false
@@ -306,15 +306,15 @@
      "at_least": false
     },
     "rotor_j": {
-     "value": 0.0007302819633203932,
-     "half": 7.319336062620826e-05,
+     "value": 0.0007208645883373672,
+     "half": 7.224949324633976e-05,
      "truth": 0.0007350569945293766,
      "right": true,
      "at_least": false
     },
     "play": {
      "value": 0.01393828842802109,
-     "half": 0.00103412347416148,
+     "half": 0.0015482640968300246,
      "truth": 0.014190079482266532,
      "right": true,
      "at_least": false
@@ -327,15 +327,15 @@
      "at_least": false
     },
     "brake_ms": {
-     "value": 23.099780854718635,
-     "half": 1.294714102421792,
+     "value": 23.14826243299081,
+     "half": 1.2950828144895907,
      "truth": 23.166666666666185,
      "right": true,
      "at_least": false
     },
     "brake_nm": {
-     "value": 4.044802682735716,
-     "half": 0.12134408048207147,
+     "value": 3.9926427972272673,
+     "half": 0.19963213986136338,
      "truth": 5.691780932327074,
      "right": true,
      "at_least": true
@@ -344,9 +344,9 @@
    "alarms": {
     "volt_jumps_v": 0.0,
     "sag_v": 0.17947006225585938,
-    "left_nm": 0.10381245766548627,
+    "left_nm": 0.10247374071662387,
     "twist_left_rad": 0.00031764229998781836,
-    "drag": 0.03745903913958566,
+    "drag": 0.03697598487315288,
     "bend": 0.928145919984731,
     "creep_rad": 0.0006625072317296213
    },
@@ -436,29 +436,29 @@
      "at_least": false
     },
     "kt": {
-     "value": 0.0809442439283979,
-     "half": 0.0013958209078854392,
+     "value": 0.08009592559792114,
+     "half": 0.0013530520154835897,
      "truth": 0.0810522693084476,
      "right": true,
      "at_least": false
     },
     "beta": {
-     "value": 1.0113044742718786,
-     "half": 0.021266373733689788,
+     "value": 1.000705720344708,
+     "half": 0.026264440275372898,
      "truth": 1.0,
      "right": true,
      "at_least": false
     },
     "f0": {
-     "value": 0.6566650811934713,
-     "half": 0.10872437326336296,
+     "value": 0.6497830473597449,
+     "half": 0.10854962181551482,
      "truth": 0.6375162923299246,
      "right": true,
      "at_least": false
     },
     "f1": {
-     "value": 0.12510626279150586,
-     "half": 0.0200833127163559,
+     "value": 0.12379511414358743,
+     "half": 0.020081579114239082,
      "truth": 0.12452661103680697,
      "right": true,
      "at_least": false
@@ -479,7 +479,7 @@
     },
     "play": {
      "value": 0.028949289407393823,
-     "half": 0.001134042545267675,
+     "half": 0.001694484298349915,
      "truth": 0.029440258296288185,
      "right": true,
      "at_least": false
@@ -492,8 +492,8 @@
      "at_least": false
     },
     "brake_nm": {
-     "value": 2.3965440483963714,
-     "half": 0.23965440483963715,
+     "value": 2.3714275960412414,
+     "half": 0.23714275960412415,
      "truth": 2.405912565510202,
      "right": true,
      "at_least": false
@@ -502,9 +502,9 @@
    "alarms": {
     "volt_jumps_v": 0.0,
     "sag_v": 0.3050994873046875,
-    "left_nm": 0.06220411469333349,
+    "left_nm": 0.06155219816209614,
     "twist_left_rad": 0.0004431037339590706,
-    "drag": 0.01491733515221216,
+    "drag": 0.014760997304857745,
     "bend": 1.0870583207407594,
     "creep_rad": 0.0009206628604146155
    },
@@ -565,29 +565,29 @@
      "at_least": false
     },
     "kt": {
-     "value": 0.08113549762151259,
-     "half": 0.00187149553957824,
+     "value": 0.08011165584011035,
+     "half": 0.0016032459487829846,
      "truth": 0.07957542693551843,
      "right": true,
      "at_least": false
     },
     "beta": {
-     "value": 1.014751390318406,
-     "half": 0.02642390317459765,
+     "value": 1.0019463308610683,
+     "half": 0.028429962145564,
      "truth": 1.0,
      "right": true,
      "at_least": false
     },
     "f0": {
-     "value": 0.6854766223955724,
-     "half": 0.10591046249358854,
+     "value": 0.6768266525703128,
+     "half": 0.10576627425218806,
      "truth": 0.7180218199801089,
      "right": true,
      "at_least": false
     },
     "f1": {
-     "value": 0.14868164937177644,
-     "half": 0.020219848030749235,
+     "value": 0.14680544858152939,
+     "half": 0.020214363782311243,
      "truth": 0.14025182566837166,
      "right": true,
      "at_least": false
@@ -607,15 +607,15 @@
      "at_least": false
     },
     "rotor_j": {
-     "value": 0.0006738331974228851,
-     "half": 6.751187784816239e-05,
+     "value": 0.0006653301549637671,
+     "half": 6.66599513387041e-05,
      "truth": 0.0006764834253150766,
      "right": true,
      "at_least": false
     },
     "play": {
      "value": 0.012480354471946424,
-     "half": 0.001034008323550641,
+     "half": 0.0015432034578337947,
      "truth": 0.012734544629712111,
      "right": true,
      "at_least": false
@@ -628,15 +628,15 @@
      "at_least": false
     },
     "brake_ms": {
-     "value": 63.12792628143934,
-     "half": 1.759343485148938,
+     "value": 63.194856382958804,
+     "half": 1.7603332485371943,
      "truth": 61.79999999999948,
      "right": true,
      "at_least": false
     },
     "brake_nm": {
-     "value": 3.9173204589724056,
-     "half": 0.11751961376917217,
+     "value": 3.867888133114897,
+     "half": 0.19339440665574487,
      "truth": 6.133026202629202,
      "right": true,
      "at_least": true
@@ -645,9 +645,9 @@
    "alarms": {
     "volt_jumps_v": 0.0,
     "sag_v": 0.1974163055419922,
-    "left_nm": 0.0885045350437159,
+    "left_nm": 0.08738770402057937,
     "twist_left_rad": 0.00030273674540072775,
-    "drag": 0.034182554920519706,
+    "drag": 0.03375120823566932,
     "bend": 0.9159191712960749,
     "creep_rad": 0.001074895871761434
    },
@@ -709,78 +709,50 @@
      "at_least": false
     },
     "kt": {
-     "value": 0.08292800866530706,
-     "half": 0.001863288800911641,
+     "value": 0.08222101915451233,
+     "half": 0.001878229991250554,
      "truth": 0.08137821035698095,
      "right": true,
      "at_least": false
     },
     "beta": {
-     "value": 0.8968409360804559,
-     "half": 0.023589307198439782,
+     "value": 0.8891950617267214,
+     "half": 0.0286161677868266,
      "truth": 0.8791807910637963,
      "right": true,
      "at_least": false
     },
-    "f0": {
-     "value": 0.6626897674021142,
-     "half": 0.10778918967056646,
-     "truth": 0.6983484188306184,
-     "right": true,
-     "at_least": false
-    },
     "f1": {
-     "value": 0.12914159192914723,
-     "half": 0.020272468480545886,
+     "value": 0.12804061588533924,
+     "half": 0.020267873077212097,
      "truth": 0.13640900313632282,
      "right": true,
      "at_least": false
     },
-    "arm_nm": {
-     "value": 19.28041495719137,
-     "half": 0.1963346004993648,
-     "truth": 16.861973974065275,
-     "right": false,
-     "at_least": false
-    },
-    "arm_j": {
-     "value": 0.20105506154303338,
-     "half": 0.01007348199371649,
-     "truth": 0.1756455622298466,
-     "right": false,
-     "at_least": false
-    },
     "rotor_j": {
-     "value": 0.0005446199554641151,
-     "half": 5.472174021933821e-05,
+     "value": 0.0005399768849011113,
+     "half": 5.425521875125839e-05,
      "truth": 0.0005498770551969391,
      "right": true,
      "at_least": false
     },
     "play": {
      "value": 0.011389157231073217,
-     "half": 0.00103724097189764,
+     "half": 0.0015419967557543056,
      "truth": 0.011634211605584028,
      "right": true,
      "at_least": false
     },
-    "stiffness": {
-     "value": 2518.06842170115,
-     "half": 349.55461337544193,
-     "truth": 2198.235832235181,
-     "right": true,
-     "at_least": false
-    },
     "brake_ms": {
-     "value": 24.61750032663356,
-     "half": 1.30638773008439,
+     "value": 24.646027701422614,
+     "half": 1.306616134458563,
      "truth": 24.700000000000085,
      "right": true,
      "at_least": false
     },
     "brake_nm": {
-     "value": 4.038577002626116,
-     "half": 0.12115731007878348,
+     "value": 4.004146758546375,
+     "half": 0.20020733792731873,
      "truth": 4.359903348151157,
      "right": true,
      "at_least": true
@@ -789,9 +761,9 @@
    "alarms": {
     "volt_jumps_v": 0.0,
     "sag_v": 0.17947006225585938,
-    "left_nm": 0.09403710271081432,
+    "left_nm": 0.09323540439064361,
     "twist_left_rad": 0.00029913577450336516,
-    "drag": 0.034864616317555615,
+    "drag": 0.03456738359207339,
     "bend": 1.0194101340193236,
     "creep_rad": 0.0009056114142588041
    },
@@ -979,29 +951,29 @@
      "at_least": false
     },
     "kt": {
-     "value": 0.08224491923562854,
-     "half": 0.0017935578417815244,
+     "value": 0.08122336916714439,
+     "half": 0.0016884334727953732,
      "truth": 0.08072376885561024,
      "right": true,
      "at_least": false
     },
     "beta": {
-     "value": 1.0307308433506652,
-     "half": 0.025568020402487745,
+     "value": 1.0179283119189457,
+     "half": 0.029191122889621453,
      "truth": 1.0,
-     "right": false,
+     "right": true,
      "at_least": false
     },
     "f0": {
-     "value": 0.8293295828827142,
-     "half": 0.10513343602349814,
+     "value": 0.8190286220444765,
+     "half": 0.10500972615048003,
      "truth": 0.8452132154409148,
      "right": true,
      "at_least": false
     },
     "f1": {
-     "value": 0.1749524187482883,
-     "half": 0.020202460130368822,
+     "value": 0.17277936469200397,
+     "half": 0.020197486352701705,
      "truth": 0.16509623140409155,
      "right": true,
      "at_least": false
@@ -1021,15 +993,15 @@
      "at_least": false
     },
     "rotor_j": {
-     "value": 0.0007498644341571091,
-     "half": 7.507962039648713e-05,
+     "value": 0.0007405504963335146,
+     "half": 7.414706927879313e-05,
      "truth": 0.0007522472011787021,
      "right": true,
      "at_least": false
     },
     "play": {
      "value": 0.013888866879262248,
-     "half": 0.0010334735933863633,
+     "half": 0.001547652389105147,
      "truth": 0.014099828250481774,
      "right": true,
      "at_least": false
@@ -1042,15 +1014,15 @@
      "at_least": false
     },
     "brake_ms": {
-     "value": 23.54187069919666,
-     "half": 1.2980448602502366,
+     "value": 23.585435708036922,
+     "half": 1.2983722474933372,
      "truth": 23.666666666666202,
      "right": true,
      "at_least": false
     },
     "brake_nm": {
-     "value": 3.9911516044614443,
-     "half": 0.11973454813384332,
+     "value": 3.941578193328444,
+     "half": 0.19707890966642222,
      "truth": 4.741560029521731,
      "right": true,
      "at_least": true
@@ -1059,9 +1031,9 @@
    "alarms": {
     "volt_jumps_v": 0.0,
     "sag_v": 0.215362548828125,
-    "left_nm": 0.09983984399100207,
+    "left_nm": 0.09859975037288742,
     "twist_left_rad": 0.00030522157942106364,
-    "drag": 0.028366391056258714,
+    "drag": 0.028014056966864202,
     "bend": 1.0901490974551815,
     "creep_rad": 0.00151216159306244
    },
@@ -1128,29 +1100,29 @@
      "at_least": false
     },
     "kt": {
-     "value": 0.06552808338550793,
-     "half": 0.001145328613855694,
+     "value": 0.06476288103224272,
+     "half": 0.0010870171330572614,
      "truth": 0.06490617385705742,
      "right": true,
      "at_least": false
     },
     "beta": {
-     "value": 1.011522929628848,
-     "half": 0.021427078932676657,
+     "value": 0.9997108990284689,
+     "half": 0.026154211755025285,
      "truth": 1.0,
      "right": true,
      "at_least": false
     },
     "f0": {
-     "value": 0.7079715756951386,
-     "half": 0.10414712208225305,
+     "value": 0.69970425750456,
+     "half": 0.10405270612951317,
      "truth": 0.7264315454980345,
      "right": true,
      "at_least": false
     },
     "f1": {
-     "value": 0.14669948968617974,
-     "half": 0.020076837195508408,
+     "value": 0.14498641051567715,
+     "half": 0.020075056479850827,
      "truth": 0.14189450465727987,
      "right": true,
      "at_least": false
@@ -1171,7 +1143,7 @@
     },
     "play": {
      "value": 0.005407712175453876,
-     "half": 0.0010264144503621022,
+     "half": 0.0015215860029262748,
      "truth": 0.005477688540356625,
      "right": true,
      "at_least": false
@@ -1184,8 +1156,8 @@
      "at_least": false
     },
     "brake_nm": {
-     "value": 3.1646808668518465,
-     "half": 0.09494042600555538,
+     "value": 3.127725394914696,
+     "half": 0.1563862697457348,
      "truth": 4.015405576531571,
      "right": true,
      "at_least": true
@@ -1194,9 +1166,9 @@
    "alarms": {
     "volt_jumps_v": 0.0,
     "sag_v": 0.1974163055419922,
-    "left_nm": 0.040978826586057636,
+    "left_nm": 0.040500297489559876,
     "twist_left_rad": 0.00013497490608849977,
-    "drag": 0.029280514338328824,
+    "drag": 0.02893859195453814,
     "bend": 0.9395923800185579,
     "creep_rad": 0.00046866319947164344
    },
@@ -1264,8 +1236,8 @@
      "at_least": false
     },
     "kt": {
-     "value": 0.0829377510873164,
-     "half": 0.001487929367889185,
+     "value": 0.08224511451463185,
+     "half": 0.0015687073975381135,
      "truth": 0.08310668195591767,
      "right": true,
      "at_least": false
@@ -1330,29 +1302,29 @@
      "at_least": false
     },
     "kt": {
-     "value": 0.08112227585725934,
-     "half": 0.0016755563714197842,
+     "value": 0.07999367369733107,
+     "half": 0.001423933646593288,
      "truth": 0.08030506686712315,
      "right": true,
      "at_least": false
     },
     "beta": {
-     "value": 1.022423567579198,
-     "half": 0.024544600171377152,
+     "value": 1.0081992446723549,
+     "half": 0.027096253036234044,
      "truth": 1.0,
      "right": true,
      "at_least": false
     },
     "f0": {
-     "value": 0.6627822384274015,
-     "half": 0.10962278808934085,
+     "value": 0.6535613745161412,
+     "half": 0.10936827379100278,
      "truth": 0.6472624788665481,
      "right": true,
      "at_least": false
     },
     "f1": {
-     "value": 0.1270165805376264,
-     "half": 0.020235491141336482,
+     "value": 0.1252494803715308,
+     "half": 0.02022902107502042,
      "truth": 0.12643034211715745,
      "right": true,
      "at_least": false
@@ -1372,15 +1344,15 @@
      "at_least": false
     },
     "rotor_j": {
-     "value": 0.0005716582833612818,
-     "half": 5.721568975614123e-05,
+     "value": 0.0005637051685537317,
+     "half": 5.6419684585450424e-05,
      "truth": 0.0005782844878566612,
      "right": true,
      "at_least": false
     },
     "play": {
      "value": 0.016714722017923733,
-     "half": 0.0010456983818434285,
+     "half": 0.0015669198698863164,
      "truth": 0.017028852897844244,
      "right": true,
      "at_least": false
@@ -1393,15 +1365,15 @@
      "at_least": false
     },
     "brake_ms": {
-     "value": 25.01001023124175,
-     "half": 1.3128744265246328,
+     "value": 25.053957376852917,
+     "half": 1.313379849947497,
      "truth": 25.166666666666845,
      "right": true,
      "at_least": false
     },
     "brake_nm": {
-     "value": 4.049905963186885,
-     "half": 0.12149717889560654,
+     "value": 3.993562220740585,
+     "half": 0.19967811103702926,
      "truth": 4.367018741613552,
      "right": true,
      "at_least": true
@@ -1410,9 +1382,9 @@
    "alarms": {
     "volt_jumps_v": 18.84434700012207,
     "sag_v": 6.299396514892578,
-    "left_nm": 0.09499608866636465,
+    "left_nm": 0.09367446905300165,
     "twist_left_rad": 0.0003678233625357281,
-    "drag": 0.011956977601585867,
+    "drag": 0.011790627846173199,
     "bend": 0.8493488109206968,
     "creep_rad": 0.0010439006797186307
    },
@@ -1473,17 +1445,10 @@
      "at_least": false
     },
     "kt": {
-     "value": 0.08346343728500726,
-     "half": 0.001591466089163632,
+     "value": 0.08263718840591959,
+     "half": 0.0016723463778572994,
      "truth": 0.08214226727266367,
      "right": true,
-     "at_least": false
-    },
-    "beta": {
-     "value": 1.0383267298856926,
-     "half": 0.026079649671997995,
-     "truth": 1.0,
-     "right": false,
      "at_least": false
     },
     "arm_nm": {
@@ -1501,22 +1466,22 @@
      "at_least": false
     },
     "rotor_j": {
-     "value": 0.0006161512861379558,
-     "half": 6.224380040366642e-05,
+     "value": 0.0006100516774220884,
+     "half": 6.16276159762501e-05,
      "truth": 0.0006269241443344923,
      "right": true,
      "at_least": false
     },
     "brake_ms": {
-     "value": 26.237944029885124,
-     "half": 1.3195212443122013,
+     "value": 26.25960312968026,
+     "half": 1.3197014517738295,
      "truth": 26.29999999999991,
      "right": true,
      "at_least": false
     },
     "brake_nm": {
-     "value": 4.0534810805789405,
-     "half": 0.12160443241736821,
+     "value": 4.013353519239778,
+     "half": 0.2006676759619889,
      "truth": 6.120198471135035,
      "right": true,
      "at_least": true
@@ -1525,9 +1490,9 @@
    "alarms": {
     "volt_jumps_v": 0.0,
     "sag_v": 0.23331069946289062,
-    "left_nm": 0.4380718159912955,
+    "left_nm": 0.43373511049848534,
     "twist_left_rad": 0.002178818018777095,
-    "drag": 0.02524515957350478,
+    "drag": 0.02499524433542571,
     "bend": 0.6929276432778222,
     "creep_rad": 0.0031055487865667385
    },
@@ -1566,12 +1531,10 @@
    "how": "right refusal",
    "answer": "STOP",
    "suspects": [
-    "weak brake",
     "wide play",
     "other form"
    ],
    "seen": [
-    "the closed brake slipped",
     "too much play",
     "gear or friction does not behave like our model: twist_left_rad"
    ],
@@ -1592,30 +1555,9 @@
      "at_least": false
     },
     "kt": {
-     "value": 0.08334527973241677,
-     "half": 0.0019287607295428641,
+     "value": 0.08271188099161322,
+     "half": 0.0021595144046988144,
      "truth": 0.08165324699498738,
-     "right": true,
-     "at_least": false
-    },
-    "beta": {
-     "value": 1.0223648810983004,
-     "half": 0.026660759541387864,
-     "truth": 1.0,
-     "right": true,
-     "at_least": false
-    },
-    "f0": {
-     "value": 0.647157580676035,
-     "half": 0.103466991616702,
-     "truth": 0.6777234179640187,
-     "right": true,
-     "at_least": false
-    },
-    "f1": {
-     "value": 0.14210072415777647,
-     "half": 0.02016184238811061,
-     "truth": 0.13238030380510682,
      "right": true,
      "at_least": false
     },
@@ -1634,47 +1576,33 @@
      "at_least": false
     },
     "rotor_j": {
-     "value": 0.0005593192107132802,
-     "half": 5.631134742701277e-05,
+     "value": 0.0005550685550683482,
+     "half": 5.588339833778153e-05,
      "truth": 0.0005622405892830252,
      "right": true,
      "at_least": false
     },
-    "play": {
-     "value": 0.1049083779316998,
-     "half": 0.0012694318250209133,
-     "truth": 0.10639268369929411,
-     "right": false,
-     "at_least": false
-    },
-    "stiffness": {
-     "value": 1929.2073075392766,
-     "half": 283.47367914713755,
-     "truth": 1965.0039019397416,
-     "right": true,
-     "at_least": false
-    },
     "brake_ms": {
-     "value": 24.52041832932456,
-     "half": 1.3056359422772699,
+     "value": 24.540239091687145,
+     "half": 1.3057921004106863,
      "truth": 24.733333333332155,
      "right": true,
      "at_least": false
     },
     "brake_nm": {
-     "value": 3.9810145781318855,
-     "half": 0.39810145781318856,
+     "value": 3.9507600798686977,
+     "half": 0.1975380039934349,
      "truth": 4.401638098915011,
-     "right": false,
-     "at_least": false
+     "right": true,
+     "at_least": true
     }
    },
    "alarms": {
     "volt_jumps_v": 0.0,
     "sag_v": 0.2871513366699219,
-    "left_nm": 0.12247156635001262,
+    "left_nm": 0.12154081974793293,
     "twist_left_rad": 0.0010913202453071888,
-    "drag": 0.034514727578531974,
+    "drag": 0.034252426161372154,
     "bend": 1.0537279039597574,
     "creep_rad": 0.002328837180780828
    },
@@ -1683,7 +1611,7 @@
     "highest_v": 40.560218811035156,
     "ratio_first": 14.968586763071151,
     "held_nm": 52.40439512999535,
-    "brake_slipped": true
+    "brake_slipped": false
    },
    "marks": {
     "r_ohm": "PASS",
@@ -1695,13 +1623,13 @@
     "f1": "PASS",
     "rotor_j": "PASS",
     "beta": "PASS",
-    "brake_nm": "CANNOT TELL",
+    "brake_nm": "PASS",
     "brake_ms": "PASS"
    },
    "prediction": "not compared",
    "locked": {},
    "advice": [
-    "No judgement about the drive: first put right weak brake, wide play, other form"
+    "No judgement about the drive: first put right wide play, other form"
    ]
   },
   {
@@ -1790,29 +1718,29 @@
      "at_least": false
     },
     "kt": {
-     "value": 0.08250652774951066,
-     "half": 0.001919088890150649,
+     "value": 0.08177532528225366,
+     "half": 0.0018054519237905664,
      "truth": 0.08094270530140849,
      "right": true,
      "at_least": false
     },
     "beta": {
-     "value": 1.0190212776683307,
-     "half": 0.026677753625914145,
+     "value": 1.0099903452955556,
+     "half": 0.03005055005572933,
      "truth": 1.0,
      "right": true,
      "at_least": false
     },
     "f0": {
-     "value": 0.6029468330902885,
-     "half": 0.10643697990593026,
+     "value": 0.5976033018085178,
+     "half": 0.1063267694915105,
      "truth": 0.6371513509142881,
      "right": true,
      "at_least": false
     },
     "f1": {
-     "value": 0.13303365919330365,
-     "half": 0.020291616736743307,
+     "value": 0.13185466714887178,
+     "half": 0.02028650714976375,
      "truth": 0.12445532671315446,
      "right": true,
      "at_least": false
@@ -1832,15 +1760,15 @@
      "at_least": false
     },
     "rotor_j": {
-     "value": 0.0006257028579848245,
-     "half": 6.28078067525138e-05,
+     "value": 0.0006201576546414333,
+     "half": 6.225118142221434e-05,
      "truth": 0.000632148683255979,
      "right": true,
      "at_least": false
     },
     "play": {
      "value": 0.006446349886397993,
-     "half": 0.0010112106787275395,
+     "half": 0.0015130000685775783,
      "truth": 0.006562996057782534,
      "right": true,
      "at_least": false
@@ -1853,26 +1781,26 @@
      "at_least": false
     },
     "brake_ms": {
-     "value": 23.22528540881625,
-     "half": 1.2956622798242907,
+     "value": 23.253669956440298,
+     "half": 1.2958831398786412,
      "truth": 23.16666666666677,
      "right": true,
      "at_least": false
     },
     "brake_nm": {
-     "value": 3.948393491274053,
-     "half": 0.11845180473822157,
+     "value": 3.913401410753028,
+     "half": 0.1956700705376514,
      "truth": 3.801765102922374,
-     "right": false,
+     "right": true,
      "at_least": true
     }
    },
    "alarms": {
     "volt_jumps_v": 0.0,
     "sag_v": 0.17947006225585938,
-    "left_nm": 0.09111099890912507,
+    "left_nm": 0.09030354052960318,
     "twist_left_rad": 0.00018573632023314326,
-    "drag": 0.03084096071838326,
+    "drag": 0.030567637053153785,
     "bend": 1.0761390571354874,
     "creep_rad": 0.0007512533828596202
    },

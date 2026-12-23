@@ -1,30 +1,43 @@
 /* Tries EVERY order of inputs on the compiled decide functions of stopboard.c, for two joints on one branch. SPDX-License-Identifier: MIT
  * The waiting times are cut to 1 to 3 steps, their order kept, so that every state can be visited. prove.py covers the real times. Prints one line a property.
- *   cc search.c [-DSB_PLANT_x | -DSB_OLD_x] && ./a.out
+ *   ../search.py compiles and runs it: with -DTWO for two joints, where the waiting times are shorter still, and with -DSB_PLANT_x or -DSB_OLD_x for a planted mistake.
  * Each state holds both joints and the branch. From each state every combination of the listed facts is tried, so no order of events is left out for these facts. */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #define T_ASK 1u
 #define T_MUTE 1u
+#ifdef TWO                                   /* two joints: 1.8 million states */
+#define T_HOLD 1u
+#define T_TRUST 1u
+#define T_READY 1u
+#define T_ACK 2u
+#define SB_TOP 3u                            /* counters above every limit are alike, so they stop here in the search */
+#else
 #define T_HOLD 2u
+#define T_TRUST 2u
+#define T_READY 2u
+#define T_ACK 3u
+#define SB_TOP 5u
+#endif
 #define T_OBEY 1u
 #define T_CUT 1u
 #define T_MOVE 2u
-#define T_TRUST 2u
-#define T_READY 2u
 #define T_PRESS 1u
 #define T_LOOSE 1u
-#define T_ACK 3u
 #define T_LATCH 1u
 #define T_BACK 1u
-#define SB_TOP 5u                            /* counters above every limit are alike, so they stop here in the search */
 #include "stopboard.c"
 #define CAP SB_TOP
 /* the world around the program: what the searches must keep themselves. `person`: pressed long enough and released since the last start */
 typedef struct { uint32_t a[2]; uint8_t c[2][6], ran[2], kind[2], cut[2]; uint32_t b; uint8_t press, ack_n, step, ack, keep, go, cutting, person, held; } node;
 #define BITS 23
-static int joints = 2; static node *table, *queue; static uint8_t *used; static uint64_t count, tried, head;
+#ifdef TWO
+enum { joints = 2 };
+#else
+enum { joints = 1 };
+#endif
+static uint64_t at_stage[7], at_branch[5]; static node *table, *queue; static uint8_t *used; static uint64_t count, tried, head;
 static const char *NAME[] = {"a stop never becomes weaker without a new start", "no start without a press and release of the button since the last one", "a brake is ordered open only while the drive is being watched", "no brake opens unless the watcher is warm, sees the angle, and somebody asked", "a lost run latch closes both brakes in the same step",
   "missing pulses close the brake in the same step", "stops do not fight: supply is cut only after every joint has been told to brake", "stops do not fight: a planned stop keeps the drive holding until the brake had time to grip", "one joint's reset does not end another joint's hold, unless the supply is cut", "nothing leaves a drive awake for ever with nobody asking",
   "damaged limits close every brake in the same step", "a dead angle sensor closes the brake in the same step", "an open brake has its drive awake"};
@@ -45,7 +58,7 @@ static void fail(int p, const node *n, const sb_dj d[2], uint32_t in) { if (!bro
 /* one step, in the order of sb_step: joints, then branch */
 static void step(const node *n, uint32_t in) {
   sb_dj d[2]; sb_db g; unfold(n, d, &g); sb_bfact b; memset(&b, 0, sizeof b); sb_fact f[2]; memset(f, 0, sizeof f); node m = *n;
-  b.run = in & 1; b.d1 = 1; b.loop = !(in >> 1 & 1); b.live = !(in >> 2 & 1); b.start_ask = in >> 3 & 1; b.stop_ask = in >> 4 & 1; b.sound = !(in >> 5 & 1); b.flow = b.live; b.full = n->step > 1; b.on = n->b == B_ON; b.go = n->go; b.cutting = n->cutting;
+  b.run = in & 1; b.d1 = 1; b.loop = !(in >> 1 & 1); b.live = !(in >> 2 & 1); b.start_ask = in >> 3 & 1; b.stop_ask = in >> 4 & 1; b.sound = !(in >> 5 & 1); b.flow = b.live; b.full = n->step > 1; b.on = n->b == B_ON; b.go = n->go == GO_YES; b.cutting = n->cutting;
   for (int i = 0; i < 2; ++i) { const uint32_t v = in >> (6 + 6 * i);      /* joint 0 gets every fact, joint 1 the ones that matter to its neighbour: main() */
     f[i].pulses = !(v & 1); f[i].pulse_now = f[i].pulses; f[i].angle = !(v >> 1 & 1); f[i].says = v >> 2 & 1 ? SAYS_NOTHING : SAYS_RUNNING; f[i].pull = v >> 3 & 1; f[i].watch = f[i].pull ? K_NOW : K_NONE; f[i].why = f[i].pull ? W_CROSS : 0; f[i].open_ask = v >> 4 & 1; f[i].warm = !(v >> 5 & 1); f[i].drift = f[i].pull; f[i].turning = 1; }
   for (int i = 0; i < joints; ++i) { sb_joint(&d[i], &f[i], &b); d[i].why = 0; }
@@ -68,18 +81,18 @@ static void step(const node *n, uint32_t in) {
     if (open && was == S_RUN && !f[i].angle) fail(11, n, d, in);
     if (open && (o.reset[0] || !o.permit[0] || !o.stop_ok[0])) fail(12, n, d, in); }
   fold(&m, d, &g); add(&m); }
-int main(int argc, char **argv) {
-  joints = argc > 1 && argv[1][0] == '1' ? 1 : 2;
+int main(void) {
+  static const uint32_t ss[7] = {S_OFF, S_READY, S_OPENING, S_RUN, S_BRAKED, S_LIMP, S_RESET}, bs[5] = {B_OFF, B_CHARGE, B_ON, B_CUT, B_DROP};
   /* one joint: every fact. Two joints: the run latch, the button, both orders; pulses, a wrong drive and the order to open for each joint */
   const uint32_t all = joints == 1 ? 0xfffu : 0x1bu | 1u << 6 | 1u << 9 | 1u << 10 | 1u << 12 | 1u << 15 | 1u << 16;
   table = malloc(sizeof(node) << BITS); queue = malloc(sizeof(node) << BITS); used = calloc(1u << BITS, 1); if (!table || !queue || !used) return 2;
   node n; memset(&n, 0, sizeof n); n.a[0] = n.a[1] = S_OFF; n.b = B_OFF; add(&n);
-  for (; head < count; ++head) { n = queue[head]; if (!(head & 0x3ffff)) fprintf(stderr, "%llu of %llu\n", (unsigned long long)head, (unsigned long long)count);
+  for (; head < count; ++head) { n = queue[head]; for (int k = 0; k < 7; ++k) at_stage[k] += n.a[0] == ss[k]; for (int k = 0; k < 5; ++k) at_branch[k] += n.b == bs[k];
     uint32_t skip = 0;                    /* facts that the functions do not look at in this state */
     for (int i = 0; i < 2; ++i) { const uint32_t a = n.a[i]; skip |= (a == S_OFF ? 63u : a == S_READY ? 13u : a == S_RESET ? (n.b == B_ON ? 52u : 63u) : 48u) << (6 + 6 * i); }
     const uint32_t mask = all & ~skip; uint32_t in = 0;
     do { step(&n, in); in = (in - mask) & mask; } while (in); }
 
-  printf("{\"joints\": %d, \"states\": %llu, \"steps\": %llu, \"properties\": [", joints, (unsigned long long)count, (unsigned long long)tried); int bad = 0;
+  printf("{\"joints\": %d, \"states\": %llu, \"steps\": %llu, \"properties\": [", (int)joints, (unsigned long long)count, (unsigned long long)tried); int bad = 0;
   for (int p = 0; p < NP; ++p) { printf("%s\n {\"name\": \"%s\", \"broken\": %llu, \"first\": \"%s\"}", p ? "," : "", NAME[p], (unsigned long long)broken[p], first[p]); bad += broken[p] != 0; }
-  puts("]}"); return bad != 0; }
+  printf("],\n \"states_by_stage\": ["); for (int k = 0; k < 7; ++k) printf("%s%llu", k ? ", " : "", (unsigned long long)at_stage[k]); printf("], \"states_by_branch\": ["); for (int k = 0; k < 5; ++k) printf("%s%llu", k ? ", " : "", (unsigned long long)at_branch[k]); puts("]}"); return bad != 0; }

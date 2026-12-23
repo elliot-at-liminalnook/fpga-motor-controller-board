@@ -54,6 +54,8 @@ One clock steps everything every 50 µs. The board, the drive and the robot comp
 
 **The 312 mm is not a wild swing.** The battery was lost, the falling load powered the drive, and the arm finished its planned move before anybody noticed. The full table also gives *wrong motion*, which counts from the moment somebody noticed if the hand was on its plan until then. For that run it is at most 12 mm.
 
+**The recording** starts 0.5 s before the first part acts. In 37 of 1,171 recordings that was less than 0.4 s before the fault, because the fault was noticed late.
+
 **One fault per machine and moment is little evidence.** Even 16 good machines out of 16 still allow 17 % bad ones (exact limit, 95 %).
 
 Every fault with who noticed it and when: [all faults](../../../independent/commercial/joint/cases/results/level1-confirmation.md), [the one that needs another library](../../../independent/commercial/joint/cases/results/believed-confirmation.md).
@@ -66,7 +68,8 @@ Every fault with who noticed it and when: [all faults](../../../independent/comm
 | Gear slips, coupling breaks | Noticed after about 50 and 20 ms, but nothing can hold the arm | End stops, a counterweight, or a brake after the gears |
 | Current limit lost, wild orders | Always stopped, but 46 mm past the plan in the middle and 83 mm at worst | A tighter torque limit in the watching rules |
 | Current reading too small, dead or drifting | Mostly unnoticed, hand up to 20 mm off | Compare the force sensor with the drive's torque. Today that only advises |
-| Drive's supply wire cut | Hidden while a falling load feeds the drive: up to 381 ms | STOPBOARD's own rule, "drive reports 2.5 V more than the board", is not in our board program yet |
+| Drive's supply wire cut | Hidden while a falling load feeds the drive: up to 381 ms. On the worst machine the arm was running ahead of its plan before anybody noticed: 244 mm of wrong motion, 310 mm with a weak brake as well | STOPBOARD proposes the rule "the drive reports over 2.5 V more than the board measures". It is not in our board program yet |
+| The watching program runs but decides nothing | A planned stop we asked for was ignored until the robot computer's test question got a wrong answer. It comes **once a second**: up to 219 mm too far, and 3 of 16 runs ended before it came. A less lucky moment would be worse | Ask 20 times a second instead. That costs a few bus messages. Not tried yet |
 
 ## Healthy work
 
@@ -98,7 +101,19 @@ LAYERS
 
 ## Does the fast version tell the truth?
 
-LEVELS
+The same 13 faults, moments and fault values on 3 machines at both levels, plus 14 healthy runs ([all rows](../../../independent/commercial/joint/cases/results/levels-confirmation.md)):
+
+| Compared | Result |
+|---|---|
+| Same outcome | 39 of 39 fault runs |
+| Same part acted first | 29 of 39 |
+| Hand movement differs by | 0.6 mm in the middle, 21 mm at most |
+| Healthy runs stopped | 0 at both |
+
+- **Six of the ten differences are a tie.** A frozen program or a silent robot computer is seen by two parts within 0.2 ms of each other, and either may win.
+- **Trust the fast version least for "current limit lost, wild orders".** It has the biggest gap, 76 against 96 mm. The current is far outside its normal range there, and small differences decide which rule acts first.
+- **Both levels share our motor, gear and friction model.** Their agreement says nothing about whether that model is right.
+- The healthy runs at level 0 add up to 15 simulated seconds. That is a check that nothing is broken, not a false-stop rate.
 
 ## Three joints on one branch
 
@@ -108,6 +123,8 @@ Three copies lowered together, and one froze. One moment at top speed, nominal m
 |---|---:|---:|---:|---|
 | First version | 39 mm | 14 mm | 46.4 V | dropped |
 | Corrected | 39 mm | 10 mm | 38.7 V | stays |
+
+With a dead clamp **and** a battery that takes nothing back, the branch reached 46.8 V. We set the drive to stop itself at 47.8 V, so only 1 V was left.
 
 This tests the shared supply and board. It is not yet a leg: the three arms do not push on each other.
 
@@ -127,7 +144,7 @@ For the joint in [PARTS](../../../independent/commercial/joint/outside/PARTS.md)
 | Robot computer silent: hand moves, mm | 115 | 131 | 148 |
 | Highest voltage, supply takes nothing back, V | 40.4 | 40.8 | 41.1 |
 
-Made 2026-12-22 20:48:20 UTC, checksum `175229a7ca4c…`, with the hash of every input: [the file](../../../independent/commercial/joint/predictions/first-heavy-joint.json). **The checksum shows that the file was not changed. It does not prove when it was made.** Commit it before ordering. Friction, play, stiffness and brake pull are estimates, so measure those first and make a second prediction under a new name.
+Made 2026-12-22 20:48:20 UTC, checksum `175229a7ca4c…`, with the hash of every input: [the file](../../../independent/commercial/joint/predictions/first-heavy-joint.json). **The checksum shows that the file was not changed. It does not prove when it was made.** Commit it before ordering. One input file, `play.py`, has gained a function since. Three of the 40 machines were run again on 2026-12-23 and gave the same digits. Friction, play, stiffness and brake pull are estimates, so measure those first and make a second prediction under a new name.
 
 ## Run it
 

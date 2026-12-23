@@ -80,14 +80,14 @@ def close(n=2):
 
 
 LIST = [
-    Step('look', 'Read only: does everything answer?', False, ['Two people. Goggles. A padded stop below and above the arm, bolted, not held', OFF, 'Arm hanging, brake coil plugged into its own switch, bench supply set to 24 V with a fuse. The values below do not depend on the voltage; full voltage comes in the last step only', CLAMP, 'Drive set up by the maker\'s own tool on the bare motor, settings of joint/outside/data.py loaded and read back'], (), lambda: still(60), dict(turn=.05), 'answers, supply, both angle sensors, flange at zero'),
+    Step('look', 'Read only: does everything answer?', False, ['Two people. Goggles. A padded stop below and above the arm, bolted, not held', OFF, 'Arm hanging, brake coil plugged into its own switch, bench supply set to 24 V with a fuse. The values below do not depend on the voltage; full voltage comes in the last step only', CLAMP, 'Arm weighed, and its balance point measured: weight x distance is the torque in NAME, arm_nm. It decides later which instrument is wrong', 'Drive set up by the maker\'s own tool on the bare motor, settings of joint/outside/data.py loaded and read back'], (), lambda: still(60), dict(turn=.05), 'answers, supply, both angle sensors, flange at zero'),
     Step('winding', 'Currents against the closed brake', True, ['Brake closed: turn the motor shaft by hand with the supply OFF. It must not turn', NOBODY], ('look',), winding, dict(turn=.6, speed=25.), 'resistance'),
     Step('first', 'First move, 7 degrees each way', True, [NOBODY, 'Arm hanging and still'], ('winding',), first, dict(turn=4., speed=25., joint=.35, behind=1.2, force=30.), 'direction, gear ratio, brake opens'),
     Step('slow', 'Slow strokes, up to 70 degrees from hanging', True, [NOBODY, 'Nothing in the way over 80 degrees up and 30 degrees the other way'], ('first',), slow, dict(turn=20., speed=55., joint=1.35, behind=2., force=45.), 'friction, play, stiffness, arm weight, magnets'),
     Step('grip', 'How hard does the brake hold?', True, [NOBODY, 'Arm hanging and still'], ('slow',), grip, dict(turn=.8, speed=60., joint=.2), 'brake torque, up to 4 N.m'),
-    Step('fast', 'Quick strokes', True, [NOBODY, 'Slow strokes passed'], ('slow', 'grip'), fast, dict(turn=20., speed=110., joint=1.45, behind=2.5, force=60.), 'rotor inertia, inductance, supply'),
+    Step('fast', 'Quick strokes', True, [NOBODY, 'Slow strokes passed'], ('slow', 'grip'), fast, dict(turn=20., speed=110., joint=1.45, behind=2.5, force=60.), 'rotor inertia, supply under load'),
     Step('close', 'Brake closed while turning, twice', True, [NOBODY, 'The brake held in the step before'], ('grip', 'fast'), close, dict(turn=20., speed=80., joint=1.5, force=95.), 'brake delay'),
-    Step('locked', 'The four readings of the locked prediction', True, [NOBODY, 'The stop board is built and tested on its own', 'The arm is lifted by the drive, never by hand. Padded stops within 10 degrees below the lowest point of the work', 'Every step before this one passed'], ('close',), None, {}, 'compare with the prediction that was locked before buying')]
+    Step('locked', 'The readings of the locked prediction', True, [NOBODY, 'The stop board is built and tested on its own', 'The arm is lifted by the drive, never by hand. Padded stops within 10 degrees below the lowest point of the work', 'Every step before this one passed'], ('close',), None, {}, 'compare with the prediction that was locked before buying')]
 BY = {s.id: s for s in LIST}
 
 

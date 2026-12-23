@@ -9,13 +9,16 @@ R = Path(__file__).resolve().parent / 'results'; PAGE = Path(__file__).resolve()
 SHORT = {study.OLD: 'Old board', study.NEW: 'Handover only', PICK: 'Handover + second gear with brake'}
 
 
+BAD = ('falls', 'error', 'carries on')                             # what a stop must never end in
+
+
 def rows(what, stream='confirmation'):
     f = R / f'{what}-{stream}.jsonl'; return [json.loads(l) for l in f.read_text().splitlines()] if f.exists() else []
 
 
 mid = lambda v: '-' if not v else f'{st.median(v):.0f} / {max(v):.0f}'
 def count(v):
-    c = [r['outcome'] for r in v if r['outcome'] != 'spoiled']; f = c.count('falls') + c.count('error'); return f'{f} of {len(c)}' if c else '-'
+    c = [r['outcome'] for r in v if r['outcome'] != 'spoiled']; f = c.count('falls') + c.count('error'); on = c.count('carries on'); return (f'{f} of {len(c)}' + (f' ({on} went on working)' if on else '')) if c else '-'
 
 
 def holding():
@@ -60,7 +63,7 @@ def tables(): return dict(holding=holding(), inside=inside(), ways=ways(), whole
 
 def limits():
     """Exact limits by machine for the sentence in the page: machines on which at least one holding fault let the arm fall."""
-    v = rows('hold'); return {w: exact(sum(any(r['outcome'] in ('falls', 'error') for r in v if r['way'] == w and r['machine'] == m) for m in {r['machine'] for r in v if r['way'] == w}), len({r['machine'] for r in v if r['way'] == w})) for w in SHORT if any(r['way'] == w for r in v)}
+    v = rows('hold'); return {w: exact(sum(any(r['outcome'] in BAD for r in v if r['way'] == w and r['machine'] == m) for m in {r['machine'] for r in v if r['way'] == w}), len({r['machine'] for r in v if r['way'] == w})) for w in SHORT if any(r['way'] == w for r in v)}
 
 
 def main():

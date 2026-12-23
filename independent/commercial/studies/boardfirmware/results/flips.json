@@ -4,33 +4,39 @@
  "steps_ms": 0.5,
  "sets": [
   {
-   "moment": "before the first start",
+   "moment": "before the first start, the robot computer keeps asking",
    "step": 20,
    "steps": 300,
    "change": "memory bit turned once",
    "bits": 8032,
    "brake_ordered_open": 0,
    "which": [],
+   "drive_let_go": 0,
+   "let_go": [],
    "alive_pin_stopped": 0
   },
   {
-   "moment": "before the first start",
+   "moment": "before the first start, the robot computer keeps asking",
    "step": 20,
    "steps": 300,
    "change": "reading bit stuck at 0",
-   "bits": 288,
+   "bits": 8064,
    "brake_ordered_open": 0,
    "which": [],
+   "drive_let_go": 0,
+   "let_go": [],
    "alive_pin_stopped": 0
   },
   {
-   "moment": "before the first start",
+   "moment": "before the first start, the robot computer keeps asking",
    "step": 20,
    "steps": 300,
    "change": "reading bit stuck at 1",
-   "bits": 288,
+   "bits": 8064,
    "brake_ordered_open": 0,
    "which": [],
+   "drive_let_go": 0,
+   "let_go": [],
    "alive_pin_stopped": 0
   },
   {
@@ -64,33 +70,39 @@
    "alive_pin_stopped": 0
   },
   {
-   "moment": "after the stop, drive in reset",
+   "moment": "after the stop, the robot computer keeps asking",
    "step": 2212,
-   "steps": 300,
+   "steps": 700,
    "change": "memory bit turned once",
    "bits": 8032,
    "brake_ordered_open": 0,
    "which": [],
+   "drive_let_go": 0,
+   "let_go": [],
    "alive_pin_stopped": 0
   },
   {
-   "moment": "after the stop, drive in reset",
+   "moment": "after the stop, the robot computer keeps asking",
    "step": 2212,
-   "steps": 300,
+   "steps": 700,
    "change": "reading bit stuck at 0",
-   "bits": 288,
+   "bits": 8064,
    "brake_ordered_open": 0,
    "which": [],
+   "drive_let_go": 0,
+   "let_go": [],
    "alive_pin_stopped": 0
   },
   {
-   "moment": "after the stop, drive in reset",
+   "moment": "after the stop, the robot computer keeps asking",
    "step": 2212,
-   "steps": 300,
+   "steps": 700,
    "change": "reading bit stuck at 1",
-   "bits": 288,
+   "bits": 8064,
    "brake_ordered_open": 0,
    "which": [],
+   "drive_let_go": 0,
+   "let_go": [],
    "alive_pin_stopped": 0
   },
   {
@@ -134,6 +146,48 @@
    "no_reset": 0,
    "which": [],
    "alive_pin_stopped": 0
+  },
+  {
+   "moment": "running, then the motor angle jumps 10 ms later",
+   "step": 2180,
+   "steps": 120,
+   "change": "memory bit turned once",
+   "bits": 8032,
+   "false_stop": 272,
+   "stop_missed": 0,
+   "latest_ms": 1.0,
+   "usual_ms": 1.0,
+   "no_reset": 0,
+   "which": [],
+   "alive_pin_stopped": 0
+  },
+  {
+   "moment": "running, then the motor angle jumps 10 ms later",
+   "step": 2180,
+   "steps": 120,
+   "change": "reading bit stuck at 0",
+   "bits": 288,
+   "false_stop": 30,
+   "stop_missed": 0,
+   "latest_ms": 1.0,
+   "usual_ms": 0.0,
+   "no_reset": 0,
+   "which": [],
+   "alive_pin_stopped": 0
+  },
+  {
+   "moment": "running, then the motor angle jumps 10 ms later",
+   "step": 2180,
+   "steps": 120,
+   "change": "reading bit stuck at 1",
+   "bits": 288,
+   "false_stop": 66,
+   "stop_missed": 0,
+   "latest_ms": 1.0,
+   "usual_ms": 1.0,
+   "no_reset": 0,
+   "which": [],
+   "alive_pin_stopped": 0
   }
  ],
  "limits": {
@@ -142,5 +196,39 @@
   "longest_ms": 25.5,
   "hand_ms": 27.0,
   "bytes": 108
- }
+ },
+ "before_the_repair": [
+  {
+   "moment": "before the first start, the robot computer keeps asking",
+   "step": 20,
+   "steps": 300,
+   "change": "memory bit turned once",
+   "bits": 8032,
+   "brake_ordered_open": 0,
+   "which": [],
+   "drive_let_go": 1,
+   "let_go": [
+    "branch go bit 0"
+   ],
+   "alive_pin_stopped": 0
+  },
+  {
+   "moment": "after the stop, the robot computer keeps asking",
+   "step": 2212,
+   "steps": 700,
+   "change": "memory bit turned once",
+   "bits": 8032,
+   "brake_ordered_open": 2,
+   "which": [
+    "branch ack",
+    "branch go"
+   ],
+   "drive_let_go": 2,
+   "let_go": [
+    "branch ack bit 0",
+    "branch go bit 0"
+   ],
+   "alive_pin_stopped": 0
+  }
+ ]
 }

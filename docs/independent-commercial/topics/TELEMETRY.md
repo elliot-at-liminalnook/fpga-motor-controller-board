@@ -93,7 +93,7 @@ Suppose 1 in 20 recordings holds a real fault. Then 1,000 recordings give about 
 
 ## Switch the drive's own tracking limit on
 
-moteus can stop with fault 49 when tracking error passes a limit, `servo.fault_position_error`. It is off as shipped. Our [protection study](../PROTECTION.md) recommends it. The first version of this report left it off and called the fault code nearly useless.
+moteus can switch itself off with fault 49 when tracking error passes a limit, `servo.fault_position_error`. **The motor then lets go. It does not hold, so a loaded joint without a working brake falls.** The limit is off as shipped. Our [protection study](../PROTECTION.md) recommends it. The first version of this report left it off and called the fault code nearly useless.
 
 With the limit at 1.3 times each joint's own healthy error, on the same 40 new joints:
 
@@ -122,7 +122,7 @@ New joints, 40 recordings of each cause:
 | Drag at the motor | 48% | 75% | 63% |
 | Nothing wrong | 75% | 95% | 93% |
 
-**Bad current sensing is quiet.** A simple alarm on tracking error, current and supply voltage noticed 1 of 80. We recorded these at a known time, which a real robot could not do. Raw phase currents identified all 80 with a 400 ms or longer window, even at 1 kHz. They did not help much elsewhere. The cheap fix would be a check in the drive's firmware that the three currents add to zero. Nobody has written it.
+**Bad current sensing is quiet.** A simple alarm on tracking error, current and supply voltage noticed 1 of 80. We recorded these at a known time, which a real robot could not do. Raw phase currents identified all 80 with a 400 ms or longer window, even at 1 kHz. They did not help much elsewhere. The cheap fix is a check in the drive's firmware that the three currents add to zero. We have written one, as part of the [encoder and current checks](../FIRMWARE.md) (fault 61, off until `sum_limit_A` is set). It has run only in an emulator, and the [safety review](PATCHREVIEW.md) says to leave that patch out until another fault in it is repaired. *Corrected on 2026-12-23:* we had said that nobody had written it.
 
 **Where the drag is** remains the main mix-up: 15 of 80 swapped. A 14-bit encoder on the output did not help (−1.0 points, range −2.7 to +0.6).
 
@@ -156,11 +156,11 @@ If the reading was wrong from the first day, there is no good earlier recording.
 | Log every reply on the computer, always, and keep at least 700 ms around any event | $0 | Longer windows helped most |
 | One mjcanfd USB adapter per bus | $39 | Price from the fleet study |
 | Ask for the two current and two voltage parts, not only the default set | $0 | About +5 points |
-| Set `servo.fault_position_error` for each joint | $0 | Drive notices 68% of the faults instead of 9%, in position control only |
+| Set `servo.fault_position_error` for each joint, **once the joint has a working brake or carries no load** | $0 | Drive notices 68% of the faults instead of 9%, in position control only. When it trips, the motor lets go |
 | Save one healthy recording per joint | $0 | Exposes a wrong current scale. May help with drag, untested |
 | Move the joint both ways after an odd event | $0 | Separates a steady push from drag |
 | 3.3 V USB serial cable for bench work, such as FTDI C232HD-DDHSP-0 | about $26 | Old catalogue price seen in a search index. Check the speed before buying |
-| Add the firmware recorder and phase-current check to moteus | Your time | The recorder exists in our emulator only. A [current check](CURRENTCHECK.md) is written, but it looks for too much current, not for three phases that do not add up |
+| Add the firmware recorder and phase-current check to moteus | Your time | Both are written and have run in our emulator only. Leave the phase-current check out until its patch is repaired ([review](PATCHREVIEW.md)). The separate [current check](CURRENTCHECK.md) looks for too much current, not for three phases that do not add up |
 
 A moteus-r4.11 is about $94 for one, from the market study's search-index price.
 

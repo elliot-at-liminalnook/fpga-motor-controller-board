@@ -3,6 +3,11 @@
 #include "stopboard.h"
 #include "decide.h"
 #define TAU_F 6.2831853f
+#ifdef SB_OLD_GO
+#define GONE(x) ((x) != 0u)
+#else
+#define GONE(x) ((x) == GO_YES)
+#endif
 #define BIG 1.0e5f                            /* rad or V or N.m: anything larger is not believed */
 #define EACH(i) for (uint32_t i = 0; i < SB_JOINTS; ++i)
 
@@ -155,7 +160,7 @@ void sb_step(sb *s, const sb_raw *in, sb_out *out) {
   float extra = amps - (s->other_age && s->other_age < 20 ? s->other_a : 0); EACH(i) { const sb_watch *w = &s->w[i]; if (i < joints && w->rep_age && w->rep_age < 20 && s->volts > 5) { extra -= w->power / s->volts; } }
   if (s->volts <= 5) { extra = 0; }
   s->n_extra = extra > c->clamp_extra_a ? (uint16_t)(s->n_extra < 0xffff ? s->n_extra + 1 : 0xffff) : 0;
-  b.run = in->pins & PIN_RUN; b.d1 = (in->pins & PIN_D1) != 0; b.loop = (in->pins & PIN_LOOP) != 0; b.live = s->volts >= 20; b.flow = amps > .5f; const int whole = (s->g.stage ^ s->g.guard) == ~0u; b.on = s->g.stage == B_ON && whole; b.go = s->g.go; b.cutting = s->g.cutting || !whole;
+  b.run = in->pins & PIN_RUN; b.d1 = (in->pins & PIN_D1) != 0; b.loop = (in->pins & PIN_LOOP) != 0; b.live = s->volts >= 20; b.flow = amps > .5f; const int whole = (s->g.stage ^ s->g.guard) == ~0u; b.on = s->g.stage == B_ON && whole; b.go = GONE(s->g.go); b.cutting = s->g.cutting || !whole;
   b.clamp = s->n_extra > 40 || ((in->pins & PIN_CLAMP) && s->volts < c->clamp_on_v - 1.5f); b.rail = volts_of(in->v24, 40.f) > 28 || volts_of(in->v12, 20.f) > 14; b.start_ask = s->start_ask; b.stop_ask = s->stop_ask; b.sound = s->sound; b.full = s->g.n_step > c->charge;
   uint8_t idle = 1, cut = 0;
   EACH(i) {
@@ -189,7 +194,7 @@ void sb_step(sb *s, const sb_raw *in, sb_out *out) {
     f.angle = (uint8_t)alive; f.turning = mag(v) > .15f;
     { const float lead = volts_of(x->reset, 6.6f), v3 = volts_of(x->logic, 6.6f); f.reset_high = lead > .99f; f.reset_odd = lead < c->ratio_low * 3.3f || lead > c->ratio_high * 3.3f; f.logic_odd = v3 < 2.9f || v3 > 3.6f; }
     { const float a = volts_of(x->brake, 6.6f); f.coil = d->n_open < c->settle || d->stage != S_RUN ? COIL_OK : a > c->short_a ? COIL_SHORT : a > c->hot_a ? COIL_HOT : a < .4f ? COIL_NONE : COIL_OK; }
-    f.watch = w->kind; f.why = w->why; f.pull = w->pulled; f.open_ask = s->open_ask[i]; f.warm = w->armed;
+    f.watch = w->kind; f.why = w->why; f.pull = w->pulled; f.open_ask = s->open_ask[i]; f.warm = w->armed && w->warm > 150;
     /* after a stop: how far does it get? A loaded arm rings on its gear for a while, so not how fast. 60 ms after a pause, 45 ms after a reset */
     const uint32_t calm = d->stage == S_RESET ? T_HOLD : 120u; f.drift = 0; if (d->n_closed > calm && alive && w->n_ang) { if (!w->rested) { w->rest = w->a_vel[0]; w->rested = 1; } f.drift = mag(w->a_vel[0] - w->rest) > .5f * c->track; } else if (d->n_closed <= calm) { w->rested = 0; }
     sb_joint(d, &f, &b);

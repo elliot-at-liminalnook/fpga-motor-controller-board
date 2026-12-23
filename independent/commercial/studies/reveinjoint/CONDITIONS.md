@@ -1,6 +1,6 @@
 # Who gets what, decided before scoring
 
-Written after the first runs on the nominal machine and before any scoring machine was opened. `test_conditions` compares the table in `conditions.json` with the program.
+Written after the first runs on the nominal machine and before any scoring machine was opened. `test_conditions` compares the main numbers here with the program.
 
 **Two comparisons.**
 
@@ -30,7 +30,7 @@ A third run, *monitor without a cutoff*, shows what is left when the circuit tha
 
 **What nobody has built:** both stop boards, the health and stop wiring, Revision E's power stage, its monitor chip, its cutoff, its second sensors. moteus can be bought; our repairs to its program have never run on a real one.
 
-**Machines.** Development: units 47000 up of the `development` stream. Scoring: units 47000 up of the `confirmation` stream, used by no other study, once. Nothing in either drive or in the boards was tuned here. Six machines are planned for the faults and six others for healthy work. The computer is shared and slow, so the clock may end the run earlier. Machines are run whole and in a fixed order, so the clock, not a result, decides how many count.
+**Machines.** Development: units 47000 up of the `development` stream. Scoring: units 47000 up of the `confirmation` stream, used by no other study, once. Nothing in either drive or in the boards was tuned here. Eight machines are planned for the faults and fourteen others for healthy work. The computer is shared, so the clock may end the run earlier. Machines are run whole and in a fixed order, so the clock, not a result, decides how many count.
 
 **Moments.** One random moment a machine, spread over all work by `joint/cases/play.py`, the same for each drive. The size of every fault is the same too.
 

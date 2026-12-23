@@ -8,13 +8,20 @@ from . import board, tapes
 from .board import HERE, Raw
 
 
-def sweep(p, tape, k, n, modes=(0, 1, 2)):
-    """From the state before step k, n steps on. Returns {mode: [(bit, ran, closed, opened, reset)]}."""
-    L = p.L; L.sbh_flip.argtypes = [ct.c_void_p, ct.c_void_p, ct.c_int, ct.c_int, ct.c_uint32, ct.POINTER(ct.c_int)]; q = board.Program(p.cfg)
+def ask(raw, joints=1):
+    """The same readings with a robot computer that keeps asking for a start and for open brakes, in every step."""
+    x = Raw.from_buffer_copy(raw); k = min(x.n, board.NF - 2)
+    for f, (i, d) in zip(list(x.f)[k:k + 2], (board.told(board.START), board.told(board.OPEN | (1 << joints) - 1))): f.id, f.us, f.len = i, x.now_us, len(d); f.d[:len(d)] = d
+    x.n = k + 2; return bytes(x)
+
+
+def sweep(p, tape, k, n, modes=(0, 1, 2), asking=False):
+    """From the state before step k, n steps on. Returns {mode: [(bit, ran, closed, opened, reset, let go)]}."""
+    L = p.L; joints = p.cfg.joints; L.sbh_flip.argtypes = [ct.c_void_p, ct.c_void_p, ct.c_int, ct.c_int, ct.c_uint32, ct.POINTER(ct.c_int)]; q = board.Program(p.cfg, p.defines)
     for raw, _, _ in tape[:k]: q.step(Raw.from_buffer_copy(raw))
-    raws = (Raw * n).from_buffer_copy(b''.join(raw for raw, _, _ in tape[k:k + n])); at = (ct.c_int * 3)(); out = {}
-    # the readings: everything but joints 1 to 3 (this board watches one) and the frames that are not there
-    used = 8 * 36; bits = {0: range(8 * L.sbh_hashed()), 1: range(used), 2: range(used)}
+    raws = (Raw * n).from_buffer_copy(b''.join(ask(raw, joints) if asking else raw for raw, _, _ in tape[k:k + n])); at = (ct.c_int * 4)(); out = {}
+    # the readings: everything but joints 1 to 3 (this board watches one). Bits of the bus frames only while somebody asks
+    used = 8 * (ct.sizeof(Raw) if asking else 36); bits = {0: range(8 * L.sbh_hashed()), 1: range(used), 2: range(used)}
     for m in modes: out[m] = [(b, L.sbh_flip(q.s, raws, n, m, b, at), *at) for b in bits[m]]
     return out
 
@@ -38,19 +45,26 @@ def limits(p, tape, k):
     return dict(bits=8 * n, missed=missed, longest_ms=max(late), hand_ms=.5 * (2 * ((n + 3) // 4)), bytes=n)
 
 
-def main():
-    r = dict(what='one wrong bit', label='our simulation of our compiled program', steps_ms=.5, sets=[]); names = ['memory bit turned once', 'reading bit stuck at 0', 'reading bit stuck at 1']
-    t = []; _, b = tapes.run('drive program stops', tape=t); p = b.p; stage = []; q = board.Program(p.cfg)
+def one(defines=()):
+    r = dict(what='one wrong bit, before the repair' if defines else 'one wrong bit', label='our simulation of our compiled program', steps_ms=.5, sets=[]); names = ['memory bit turned once', 'reading bit stuck at 0', 'reading bit stuck at 1']
+    t = []; _, b = tapes.run('drive program stops', defines, tape=t); p = b.p; stage = []; q = board.Program(p.cfg, defines)
     for raw, _, _ in t: q.step(Raw.from_buffer_copy(raw)); stage.append(q.stage())
     first = lambda s: stage.index(s); fault = 700 + 1500
-    for title, k, n, kind in (('before the first start', 20, 300, 'closed'), ('ready, brake closed, no order to open', first('ready') + 20, 40, 'closed'), ('after the stop, drive in reset', first('reset') + 5, 300, 'closed'), ('running, then the drive program stops 10 ms later', fault - 20, 120, 'stops')):
-        for m, rows in sweep(p, t, k, n).items():
+    t2 = []; _, b2 = tapes.run('motor angle jumps', defines, tape=t2)
+    for title, k, n, kind in (('before the first start, the robot computer keeps asking', 20, 300, 'asleep'), ('ready, brake closed, no order to open', first('ready') + 20, 40, 'closed'), ('after the stop, the robot computer keeps asking', first('reset') + 5, 700, 'asleep'), ('running, then the drive program stops 10 ms later', fault - 20, 120, 'stops'), ('running, then the motor angle jumps 10 ms later', fault - 20, 120, 'jumps')):
+        if defines and kind != 'asleep': continue
+        for m, rows in sweep(b2.p if kind == 'jumps' else p, t2 if kind == 'jumps' else t, k, n, (0,) if defines else (0, 1, 2), kind == 'asleep').items():
             row = dict(moment=title, step=k, steps=n, change=names[m], bits=len(rows))
-            if kind == 'closed': row.update(brake_ordered_open=sum(o >= 0 for _, _, _, o, _ in rows), which=sorted({where(x[0]) if m == 0 else f'reading bit {x[0]}' for x in rows if x[3] >= 0})[:12])
+            if kind in ('closed', 'asleep'): row.update(brake_ordered_open=sum(x[3] >= 0 for x in rows), which=sorted({where(x[0]) if m == 0 else f'reading bit {x[0]}' for x in rows if x[3] >= 0})[:12]); row.update(dict(drive_let_go=sum(x[5] >= 0 for x in rows), let_go=sorted({where(x[0]) + f' bit {x[0] % 8}' if m == 0 else f'reading bit {x[0]}' for x in rows if x[5] >= 0})) if kind == 'asleep' else {})
             else:
                 late = [x for x in rows if x[2] < 0]; row.update(false_stop=sum(0 <= x[2] < 20 for x in rows), stop_missed=len(late), latest_ms=max([(x[2] - 20) * .5 for x in rows if x[2] >= 20], default=None), usual_ms=sorted((x[2] - 20) * .5 for x in rows if x[2] >= 20)[0] if any(x[2] >= 20 for x in rows) else None, no_reset=sum(x[4] < 0 for x in rows), which=[where(x[0]) if m == 0 else f'reading bit {x[0]}' for x in late][:40])
             row['alive_pin_stopped'] = sum(not x[1] for x in rows); r['sets'].append(row); print(json.dumps(row)[:700], flush=True)
-    r['limits'] = limits(p, t, fault - 200); print(r['limits']); (HERE / 'results/flips.json').write_text(json.dumps(r, indent=1) + '\n'); return r
+    if not defines: r['limits'] = limits(p, t, fault - 200); print(r['limits'])
+    return r
+
+
+def main():
+    r = one(); r['before_the_repair'] = one(('SB_OLD_GO',))['sets']; (HERE / 'results/flips.json').write_text(json.dumps(r, indent=1) + '\n'); return r
 
 
 if __name__ == '__main__': main()

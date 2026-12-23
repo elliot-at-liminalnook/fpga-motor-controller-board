@@ -83,7 +83,7 @@ The ranges are wide. Only large differences mean something. Stiff cold friction,
 
 **A few machines may cause many stops.** The ranges treat every stop as independent. In the first row above, 48 drops came from 44 of 1,000 machines, so there is little bunching there. The guard study met a stronger case: 10 stops from 3 of 320 machines.
 
-**The drive's own error limit is worse than the watcher.** [PROTECTION](../PROTECTION.md) suggests that moteus switch itself off at 0.12 motor turns of error. The healthy arm passed that 266 times per 500 hours. Without the drive's limits, a slipped sensor on the heavy joint was noticed 4 ms later and cost about 15 mm more hand travel. Leave that limit wide on joints that get pushed, and let the watcher pause instead.
+**The drive's own error limit is worse than the watcher.** Here we let moteus switch itself off at 0.12 motor turns of error in the shoulder and elbow, tighter than the 0.16 in [PROTECTION](../PROTECTION.md). The healthy arm passed our limits 266 times per 500 hours. Without the drive's limits, a slipped sensor on the heavy joint was noticed 4 ms later and cost about 15 mm more hand travel. So make that limit wide on joints that get pushed, and let the watcher pause first. **Do not switch it off:** in [GUARDPACK](GUARDPACK.md) nothing else stopped 5 faulted runs within half a second. [PACKAGE](PACKAGE.md) gives values for our working parts: 0.5 turns on the heavy motor and 0.2 on the arm's, wider for walking. *Corrected on 2026-12-23.*
 
 **Do not ask a joint for more than it has.** A fast lift with 1 kg needs more than the elbow's 30 A. On 6 of 6 machines the drive switched itself off mid-lift. Our hours assume a planner that never does this.
 
@@ -146,9 +146,9 @@ NEEDS allows 50 mm extra with this load. moteus stays under that at every brake 
 ## A stop order that works when the supervisor dies
 
 1. The supervisor toggles one wire every millisecond. If it stops, a timer closes the brakes. They close by spring, so losing power closes them too.
-2. A second timer resets every drive 27 to 47 ms later, once the brakes grip. That spread comes from the loose parts we assumed.
+2. A second timer resets every drive once the brakes grip. *Corrected on 2026-12-23:* ours acted 27 to 47 ms later, a spread that comes from the loose parts we assumed. That is too early for a brake that needs up to 32 ms. The [stop board](STOPBOARD.md) now uses 45 ms, 34 to 56 with part spread.
 3. A third timer cuts the supply. **It must start from the reset line itself, not run beside the second timer.** Started together, 29% of boards would cut less than 1 ms after the reset, or before it. That is the worst moment. Chained, the gap is never under 3.7 ms.
-4. Put **a diode across the supply switch, pointing back to the battery, and at least 1 mF next to the drives.** Then no order is harmful while the battery is connected.
+4. Put **a diode across the supply switch, pointing back to the battery, and at least 1 mF next to the drives.** Then, while the battery is connected, no order we tried took the supply above about 50 V. That is under the limit of the x1, n1 and c1. **It is above the 44 V limit of the r4.11, so do not use an r4.11 on a 42 V battery.**
 
 Highest rail in ngspice from a 42 V battery, supply cut 5 ms before to 20 ms after the reset:
 

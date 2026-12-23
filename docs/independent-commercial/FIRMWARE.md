@@ -2,6 +2,8 @@
 
 **All six features fit together in moteus, an open drive, on its stock processor.** They are saturation and friction correction, a contact reflex, a fault recorder, encoder checking, dead-time correction and timed commands. Together they add at most 1,175 processor cycles (6.9 µs) to a control step. We removed none of the maker's code.
 
+**This page shows that the features fit, not that they are safe. Do not load the patches linked here, or the combined build.** *Added on 2026-12-23.* A later [safety review](topics/PATCHREVIEW.md) found faults in the reflex, the lease and the timed commands that could hurt someone on a loaded joint. It names the repaired files, and says to leave the encoder check out until it is repaired too. Nothing is cleared for a loaded joint.
+
 **Run them at 20 kHz or slower.** At moteus n1's default 20 kHz, all 500 test queries, one a millisecond, were answered on time. At 30 kHz the control step still fits, but 3–7% of replies are late. **That matters for the small c1, whose default is 30 kHz:** 34 of 500 were late.
 
 **The separate [watchdog patch](topics/WATCHDOG.md) is not in this build.** A later [combined build](topics/IMAGE.md) holds both. In the emulator it works on n1, x1 and c1. *Corrected on 2026-12-22:* its first version stopped a healthy motor when all settings were listed, and that is repaired. We also said a c1 must run at 25 kHz. That holds only in one mode, field weakening with jerk limits, where 998 of 1,000 replies were late at 30 kHz. When holding, following torque or following a path, none was late at 1,000 messages a second. At 2,000 or more a second, use 25 kHz or less.

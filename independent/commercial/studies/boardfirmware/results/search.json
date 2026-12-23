@@ -1,0 +1,196 @@
+{
+ "what": "every order of inputs, waiting times cut to 1 to 3 steps",
+ "label": "our program executed",
+ "one": {
+  "joints": 1,
+  "states": 355285,
+  "steps": 89653248,
+  "properties": [
+   {
+    "name": "a stop never becomes weaker without a new start",
+    "broken": 0,
+    "first": ""
+   },
+   {
+    "name": "no start without a press and release of the button since the last one",
+    "broken": 0,
+    "first": ""
+   },
+   {
+    "name": "a brake is ordered open only while the drive is being watched",
+    "broken": 0,
+    "first": ""
+   },
+   {
+    "name": "no brake opens unless the watcher is warm, sees the angle, and somebody asked",
+    "broken": 0,
+    "first": ""
+   },
+   {
+    "name": "a lost run latch closes both brakes in the same step",
+    "broken": 0,
+    "first": ""
+   },
+   {
+    "name": "missing pulses close the brake in the same step",
+    "broken": 0,
+    "first": ""
+   },
+   {
+    "name": "stops do not fight: supply is cut only after every joint has been told to brake",
+    "broken": 0,
+    "first": ""
+   },
+   {
+    "name": "stops do not fight: a planned stop keeps the drive holding until the brake had time to grip",
+    "broken": 0,
+    "first": ""
+   },
+   {
+    "name": "one joint's reset does not end another joint's hold, unless the supply is cut",
+    "broken": 0,
+    "first": ""
+   },
+   {
+    "name": "nothing leaves a drive awake for ever with nobody asking",
+    "broken": 0,
+    "first": ""
+   },
+   {
+    "name": "damaged limits close every brake in the same step",
+    "broken": 0,
+    "first": ""
+   },
+   {
+    "name": "a dead angle sensor closes the brake in the same step",
+    "broken": 0,
+    "first": ""
+   },
+   {
+    "name": "an open brake has its drive awake",
+    "broken": 0,
+    "first": ""
+   }
+  ],
+  "states_by_stage": [
+   57,
+   20,
+   298,
+   148,
+   3090,
+   8629,
+   343043
+  ],
+  "states_by_branch": [
+   89204,
+   16790,
+   132881,
+   81050,
+   35360
+  ]
+ },
+ "two": {
+  "joints": 2,
+  "states": 1772201,
+  "steps": 218008112,
+  "properties": [
+   {
+    "name": "a stop never becomes weaker without a new start",
+    "broken": 0,
+    "first": ""
+   },
+   {
+    "name": "no start without a press and release of the button since the last one",
+    "broken": 0,
+    "first": ""
+   },
+   {
+    "name": "a brake is ordered open only while the drive is being watched",
+    "broken": 0,
+    "first": ""
+   },
+   {
+    "name": "no brake opens unless the watcher is warm, sees the angle, and somebody asked",
+    "broken": 0,
+    "first": ""
+   },
+   {
+    "name": "a lost run latch closes both brakes in the same step",
+    "broken": 0,
+    "first": ""
+   },
+   {
+    "name": "missing pulses close the brake in the same step",
+    "broken": 0,
+    "first": ""
+   },
+   {
+    "name": "stops do not fight: supply is cut only after every joint has been told to brake",
+    "broken": 0,
+    "first": ""
+   },
+   {
+    "name": "stops do not fight: a planned stop keeps the drive holding until the brake had time to grip",
+    "broken": 0,
+    "first": ""
+   },
+   {
+    "name": "one joint's reset does not end another joint's hold, unless the supply is cut",
+    "broken": 0,
+    "first": ""
+   },
+   {
+    "name": "nothing leaves a drive awake for ever with nobody asking",
+    "broken": 0,
+    "first": ""
+   },
+   {
+    "name": "damaged limits close every brake in the same step",
+    "broken": 0,
+    "first": ""
+   },
+   {
+    "name": "a dead angle sensor closes the brake in the same step",
+    "broken": 0,
+    "first": ""
+   },
+   {
+    "name": "an open brake has its drive awake",
+    "broken": 0,
+    "first": ""
+   }
+  ],
+  "states_by_stage": [
+   44,
+   16,
+   266,
+   3654,
+   10084,
+   127654,
+   1630483
+  ],
+  "states_by_branch": [
+   514045,
+   72833,
+   763883,
+   319040,
+   102400
+  ]
+ },
+ "planted": {
+  "SB_PLANT_REOPEN": [
+   "a stop never becomes weaker without a new start",
+   "no brake opens unless the watcher is warm, sees the angle, and somebody asked"
+  ],
+  "SB_PLANT_NOPERSON": [
+   "no start without a press and release of the button since the last one"
+  ],
+  "SB_PLANT_CUTFIRST": [],
+  "SB_OLD_READY": [
+   "nothing leaves a drive awake for ever with nobody asking"
+  ],
+  "SB_OLD_WARM": [
+   "no brake opens unless the watcher is warm, sees the angle, and somebody asked"
+  ]
+ }
+}

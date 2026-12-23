@@ -52,6 +52,9 @@ def drop(nm, grip_s, seen_s, v0=0., extra=0., share=0., delay=.75):
     return x + y + .5 * v * v / ((nm - net) / J)
 
 
+def sink(way): return max(way['play']) + 1.3 * G / min(way['k'])         # rad: how far the arm may sink onto a holder that is good: its play, and its give under the load with 1.3 to spare
+
+
 def counterweight(share=.8, arm_m=.15): m = share * G / 9.81 / arm_m; return dict(kg=m, j=m * arm_m**2)
 
 

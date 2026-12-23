@@ -1,5 +1,5 @@
 """The published numbers of the joined joint: tables come from their stored runs, the prediction is unchanged, an edited one is refused. SPDX-License-Identifier: MIT"""
-import copy, json, unittest
+import collections, copy, json, re, unittest
 from independent.commercial.joint import predict
 from independent.commercial.joint.cases import layers, report
 from independent.commercial.joint.cases.faults import CASES, LEVEL0
@@ -8,6 +8,18 @@ from independent.commercial.joint.cases.faults import CASES, LEVEL0
 class Published(unittest.TestCase):
     def test_level_tables_come_from_their_numbers(self):
         for f in report.OUT.glob('levels-*.json'): d = json.loads(f.read_text()); self.assertEqual(report.levels_table(d) + '\n', f.with_suffix('.md').read_text(), f.name); self.assertTrue(all(r['same_values'] for r in d['rows']), 'both levels must get the same faults')
+
+    def test_the_page_quotes_the_stored_runs(self):
+        """Headline counts and the table by kind in VIRTUALJOINT.md, counted again from the runs."""
+        page = (report.TOP.parents[1] / 'docs/independent-commercial/topics/VIRTUALJOINT.md').read_text(); F = [r for f in ('level1', 'believed') for r in json.loads((report.OUT / f'{f}-confirmation.json').read_text())['faults'] if r['outcome'] != 'not tested']
+        alone = {'gear slips', 'coupling broken', 'brake does not grip', 'stop board stuck at run', 'frozen, stop board stuck at run', 'frozen, brake does not grip', 'gear slips, joint angle sensor frozen'}; self.assertLessEqual(alone, {r['case'] for r in F}); n = lambda v: [collections.Counter(r['outcome'] for r in v)[k] for k in ('stopped', 'not stopped', 'missed', 'no effect')]
+        rest = [r for r in F if r['case'] not in alone]; a, b, c, d = n(rest); self.assertIn(f'{a:,} of {len(rest):,} fault runs ended in a stop. {b} did not. In {c} nobody noticed although the hand left its path, and {d} had no visible effect', page); x = [r for r in F if r['case'] in alone]; self.assertIn(f'{n(x)[1]} of {len(x)} such runs were not stopped', page)
+        rows = [[int(z) for z in q.groups()] for q in re.finditer(r'^\| [^|]+ \| (\d+) \| (\d+) \| (\d+) \| (\d+) \| (\d+) \| (\d+) \|', page, re.M)]; self.assertEqual(len(rows), 12, 'eleven kinds and the holding parts')
+        for g, row in zip(dict.fromkeys(r['group'] for r in F), rows): v = [r for r in rest if r['group'] == g]; self.assertEqual(row, [len({r['case'] for r in v}), len(v), *n(v)], g)
+
+    def test_the_page_has_no_holes(self):
+        page = (report.TOP.parents[1] / 'docs/independent-commercial/topics/VIRTUALJOINT.md').read_text()
+        for hole in ('LASTDATE', 'LAYERS\n', 'LEVELS\n'): self.assertFalse(hole in page, hole)
 
     def test_chosen_lists_name_real_faults(self): self.assertLessEqual({*LEVEL0, *layers.CASES}, set(CASES))
 

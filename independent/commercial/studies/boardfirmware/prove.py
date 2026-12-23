@@ -128,9 +128,9 @@ def same(c, defines=(), n=400, seed=7):
 
 
 def prove(defines=(), ms=60000):
-    c = C(defines); V = lambda n: z3.BitVec(n, 32); code = {v: BV(k) for k, v in board.STAGE.items()}; B = {v: BV(k) for k, v in board.BRANCH.items()}; T = lambda n: BV({'ASK': 6, 'MUTE': 16, 'HOLD': 90, 'OBEY': 2, 'CUT': 8, 'TRUST': 40, 'READY': 20000, 'PRESS': 200, 'LOOSE': 40}[n])
+    c = C(defines); GO, ACK = (BV(1), BV(1)) if 'SB_OLD_GO' in defines else (BV(0x5a), BV(0xa6)); V = lambda n: z3.BitVec(n, 32); code = {v: BV(k) for k, v in board.STAGE.items()}; B = {v: BV(k) for k, v in board.BRANCH.items()}; T = lambda n: BV({'ASK': 6, 'MUTE': 16, 'HOLD': 90, 'OBEY': 2, 'CUT': 8, 'TRUST': 40, 'READY': 20000, 'PRESS': 200, 'LOOSE': 40}[n])
     j = {a: V('j.' + a) for a in DJ}; g = {a: V('g.' + a) for a in DB}; f = {a: V('f.' + a) for a in FACT}; b = {a: V('b.' + a) for a in BFACT}; idle_o, cut_o, person, held = V('others idle'), V('others cut'), V('person'), V('held')
-    lim = {'says': 3, 'coil': 3, 'watch': 3, 'why': 11}; world = [z3.ULE(v, lim.get(a, 1)) for a, v in f.items()] + [z3.ULE(v, 1) for v in (*b.values(), idle_o, cut_o)] + [b['on'] == z3.If(g['stage'] == B['on'], BV(1), BV(0)), b['go'] == g['go'], b['cutting'] == g['cutting']]
+    lim = {'says': 3, 'coil': 3, 'watch': 3, 'why': 11}; world = [z3.ULE(v, lim.get(a, 1)) for a, v in f.items()] + [z3.ULE(v, 1) for v in (*b.values(), idle_o, cut_o)] + [b['on'] == z3.If(g['stage'] == B['on'], BV(1), BV(0)), b['go'] == z3.If(g['go'] == GO, BV(1), BV(0)), b['cutting'] == g['cutting']]
     IN = lambda x, *n: z3.Or([x == (code | {'b.' + k: v for k, v in B.items()})[k] for k in n])
     def step(j, g):
         m = c.run('sb_joint', {('d', k): v for k, v in j.items()} | {('f', k): v for k, v in f.items()} | {('b', k): v for k, v in b.items()}); j2 = {a: m['d', a] for a in DJ}; mine = z3.If(IN(j2['stage'], 'off', 'limp', 'reset'), BV(1), BV(0))
@@ -139,15 +139,15 @@ def prove(defines=(), ms=60000):
         return j2, g2, z3.If(starts, BV(0), z3.If(z3.And(b['loop'] == 0, z3.UGT(h2, T('PRESS'))), BV(1), person)), h2
     def inv(j, g, person, held):
         return {'codes are whole': z3.And(j['guard'] == ~j['stage'], g['guard'] == ~g['stage'], IN(j['stage'], *code), IN(g['stage'], *('b.' + k for k in B))), 'timers fit': z3.And([z3.ULE(v, 0xffff) for a, v in {**j, **{'g' + k: x for k, x in g.items()}}.items() if a.lstrip('g') in W16 or a in W16] + [z3.ULE(held, 0xffff)]),
-                'flags are 0 or 1': z3.And([z3.ULE(x, 1) for x in (j['ran'], j['cut'], g['ack'], g['keep'], g['go'], g['cutting'], person)]), 'a remembered press was a real one': z3.And(z3.Implies(g['ack'] == 1, person == 1), g['n_press'] == held),
+                'flags are 0 or 1': z3.And([z3.ULE(x, 1) for x in (j['ran'], j['cut'], g['keep'], g['cutting'], person)] + [z3.Or(g['go'] == 0, g['go'] == GO), z3.Or(g['ack'] == 0, g['ack'] == ACK)]), 'a remembered press was a real one': z3.And(z3.Implies(g['ack'] == ACK, person == 1), g['n_press'] == held),
                 'a paused joint is not yet late': z3.Implies(j['stage'] == code['braked'], z3.And(z3.ULE(j['n_closed'], T('HOLD')), z3.UGE(j['n_closed'], 1))), 'an unanswered silence is not yet late': z3.Implies(IN(j['stage'], 'ready'), z3.ULE(j['n_open'], T('READY')))}
     j2, g2, p2, h2 = step(j, g); before = inv(j, g, person, held); after = inv(j2, g2, p2, h2); s, n = j['stage'], j2['stage']; opened, opens = IN(s, 'opening', 'run'), IN(n, 'opening', 'run'); idle = lambda x: IN(x, 'off', 'limp', 'reset')
     hold = z3.And(list(before.values())); rank = lambda x: z3.If(x == code['ready'], BV(5), z3.If(x == code['opening'], BV(4), z3.If(x == code['run'], BV(3), z3.If(x == code['braked'], BV(2), z3.If(x == code['limp'], BV(1), BV(0))))))
     counters = [(j[a], j2[a]) for a in DJ if a in W16] + [(g[a], g2[a]) for a in DB if a in W16]
     rules = {f'kept: {k}': v for k, v in after.items()} | {
-        'a stop never becomes weaker without a new start': z3.Or(z3.ULE(rank(n), rank(s)), z3.And(g['go'] == 1, idle(s), n == code['ready'])),
+        'a stop never becomes weaker without a new start': z3.Or(z3.ULE(rank(n), rank(s)), z3.And(g['go'] == GO, idle(s), n == code['ready'])),
         'a new start needs a press and release by a person since the last start': z3.Implies(z3.And(g['stage'] != B['charge'], g2['stage'] == B['charge']), z3.And(person == 1, b['loop'] == 1)),
-        'a joint is let go again only at the end of such a start': z3.Implies(g2['go'] == 1, z3.And(g['stage'] == B['charge'], g2['stage'] == B['on'])),
+        'a joint is let go again only at the end of such a start': z3.Implies(g2['go'] == GO, z3.And(g['stage'] == B['charge'], g2['stage'] == B['on'])),
         'no new start while any joint is not at rest': z3.Implies(z3.And(g['stage'] != B['charge'], g2['stage'] == B['charge']), z3.And(idle(n), idle_o == 1)),
         'a brake opens only for an order, with the watcher warm and the angle seen': z3.Implies(z3.And(opens, z3.Not(opened)), z3.And(s == code['ready'], f['open_ask'] == 1, f['warm'] == 1, f['angle'] == 1, b['run'] == 1, b['sound'] == 1)),
         'an open brake stays open only with branch, run latch, angle, limits and branch volts good': z3.Implies(z3.And(opens, opened), z3.And(b['on'] == 1, b['run'] == 1, f['angle'] == 1, b['sound'] == 1, b['live'] == 1, b['stop_ask'] == 0)),
@@ -172,10 +172,21 @@ def prove(defines=(), ms=60000):
     # damage: any wrong bits in one of the two words of a joint, before the step
     hurt = V('hurt'); jd = dict(j, stage=j['stage'] ^ hurt); m = c.run('sb_joint', {('d', k): v for k, v in jd.items()} | {('f', k): v for k, v in f.items()} | {('b', k): v for k, v in b.items() if k != 'go'} | {('b', 'go'): BV(0)}); ask('ANY wrong bits in the stored stage: the joint is in reset one step later', [*world, hold, hurt != 0], m['d', 'stage'] == code['reset'])
     m = c.run('sb_joint', {('d', k): v for k, v in dict(j, guard=j['guard'] ^ hurt).items()} | {('f', k): v for k, v in f.items()} | {('b', k): v for k, v in b.items() if k != 'go'} | {('b', 'go'): BV(0)}); ask('ANY wrong bits in its copy: the same', [*world, hold, hurt != 0], m['d', 'stage'] == code['reset'])
+    # one wrong bit in any number the two functions keep, then one step with any inputs
+    one = [hurt != 0, hurt & (hurt - 1) == 0]; awake = lambda x: IN(x, 'ready', 'opening', 'run', 'braked')
+    def damaged(j1, g1):
+        g1w = [b['on'] == z3.If(z3.And(g1['stage'] == B['on'], g1['guard'] == ~g1['stage']), BV(1), BV(0)), b['go'] == z3.If(g1['go'] == GO, BV(1), BV(0)), z3.Implies(z3.Or(g1['cutting'] != 0, g1['guard'] != ~g1['stage']), b['cutting'] != 0)]
+        m = c.run('sb_joint', {('d', k): v for k, v in j1.items()} | {('f', k): v for k, v in f.items()} | {('b', k): v for k, v in b.items()}); jj = {a: m['d', a] for a in DJ}; mine = z3.If(IN(jj['stage'], 'off', 'limp', 'reset'), BV(1), BV(0))
+        m = c.run('sb_branch', {('d', k): v for k, v in g1.items()} | {('b', k): v for k, v in b.items()} | {'idle': mine & idle_o, 'cut': jj['cut'] | cut_o}); return jj, {a: m['d', a] for a in DB}, g1w
+    free = world[:-3]; size = lambda a: 32 if a in W32 else 16 if a in W16 else 8
+    for who, a in [('joint', a) for a in DJ] + [('branch', a) for a in DB]:
+        jj, gg, w = damaged(dict(j, **{a: j[a] ^ hurt}) if who == 'joint' else j, dict(g, **{a: g[a] ^ hurt}) if who == 'branch' else g); quiet = [*free, *w, hold, *one, z3.ULE(hurt, (1 << size(a)) - 1)]
+        ask(f'one wrong bit in {who} {a}: no stopped joint wakes, no brake opens without an order', [*quiet, g['go'] == 0], z3.And(z3.Implies(z3.Not(awake(s)), z3.Not(awake(jj['stage']))), z3.Implies(z3.Not(opened), z3.Or(z3.Not(IN(jj['stage'], 'opening', 'run')), f['open_ask'] == 1))))
+        if who == 'branch': ask(f'one wrong bit in branch {a}: no new start without a person', quiet, z3.Implies(z3.And(gg['stage'] == B['charge'], g['stage'] != B['charge']), person == 1))
     return out
 
 
-PLANTS = ('SB_PLANT_WRAP', 'SB_PLANT_GUARD', 'SB_PLANT_REOPEN', 'SB_PLANT_NOPERSON', 'SB_PLANT_CUTFIRST', 'SB_OLD_READY', 'SB_OLD_WARM', 'SB_OLD_ON')
+PLANTS = ('SB_OLD_GO', 'SB_PLANT_WRAP', 'SB_PLANT_GUARD', 'SB_PLANT_REOPEN', 'SB_PLANT_NOPERSON', 'SB_PLANT_CUTFIRST', 'SB_OLD_READY', 'SB_OLD_WARM', 'SB_OLD_ON')
 def main():
     r = dict(solver='z3 ' + z3.get_version_string(), translation=same(C()), rules=prove(), planted={})
     for p in PLANTS: r['planted'][p] = [x['rule'] for x in prove((p,)) if x['result'] != 'proved']

@@ -18,7 +18,7 @@ sha = lambda b: hashlib.sha256(b).hexdigest()
 
 def sources():
     """{name: bytes} of their files at the pin."""
-    names = sorted(x for x in sp.run(['git', '-C', str(ROOT), 'ls-tree', '--name-only', PIN, 'reve/controller/'], check=True, capture_output=True, text=True).stdout.split() if x.endswith('.h')); return {**{'controller/' + Path(n).name: show(n) for n in names}, 'lab/short_case.h': show('reve/lab/short_case.h')}
+    names = sorted(x for x in sp.run(['git', '-C', str(ROOT), 'ls-tree', '--full-tree', '--name-only', PIN, 'reve/controller/'], check=True, capture_output=True, text=True).stdout.split() if x.endswith('.h')); return {**{'controller/' + Path(n).name: show(n) for n in names}, 'lab/short_case.h': show('reve/lab/short_case.h')}
 
 
 def text():

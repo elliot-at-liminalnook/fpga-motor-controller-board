@@ -1,9 +1,11 @@
 """Runs the board's machine code in the maker's processor model and compares it with the same source on this computer. SPDX-License-Identifier: MIT
 
     python3 -B -m independent.commercial.studies.boardfirmware.emulate prepare       (once, about a minute, no network)
+    ... emulate part NAME       one of TAPES, KINDS, hang, blank, dirty
+    ... emulate                 puts the parts together -> results/emulator.json
 
 Processor and its clock-by-clock times: moteus fw/emulator (Apache-2.0), used unchanged; the folder build/faultwire/emu only lends its Cargo files. Peripherals: emu/src/soc.rs, OUR MODEL."""
-import ctypes as ct, json, os, re, shutil, struct, subprocess as sp, sys, tempfile
+import ctypes as ct, hashlib, json, os, re, shutil, struct, subprocess as sp, sys, tempfile
 from pathlib import Path
 from . import board, build
 from .board import HERE, WORK, Frame, Out, Raw, bm
@@ -71,15 +73,32 @@ def crowd(kind, steps=120, joints=4):
 
 
 KINDS = ('answers', 'one register at a time', 'padding', 'full', 'half words', 'words', 'orders', 'anything')
-def main():
+TAPES = {'healthy': 0, 'planned stop': 0, 'drive program stops': 2 ** 32 - 1_150_000, 'motor angle jumps': 0}      # clock at the start, us. The third goes round 3.7 ms before the stop
+PARTS = WORK / 'emu-parts'; KEY = lambda elf, made: made['elf_sha256'] + '-' + hashlib.sha256(EXE.read_bytes()).hexdigest()[:12]
+
+
+def part(name):
+    """One recording or one kind of crowd, under a minute each. Kept with the hash of the machine code and of the emulator, so that no old part gets into the result."""
     from . import tapes
-    elf, made = build.main(); r = dict(what='the compiled machine code of the stop board in the maker\'s processor model, against the same source compiled for this computer', label='our program executed; processor and its times: the maker\'s model (fitted by its maker to an STM32G474); peripherals: our model', build=made, clock_hz=170_000_000, tapes=[], longest=[])
-    for n, clock in (('healthy', 0), ('planned stop', 0), ('drive program stops', 2 ** 32 - 1_150_000), ('motor angle jumps', 0)):      # the third: the microsecond counter goes round 3.7 ms before the stop
-        t = []; a, b = tapes.run(n, tape=t, clock0=clock); r['tapes'].append(dict(tape=n, clock_starts_at_us=clock, brake_ms=[round(1e3 * x, 1) for x, _, w in a.log if w != 'started'][:1], **replay(t, elf, cfg=b.p.cfg))); print(json.dumps(r['tapes'][-1])[:400], flush=True)
-    for k in KINDS: t, c, ran = crowd(k); r['longest'].append(dict(frames=k, joints_running=ran.count('run'), **replay(t, elf, cfg=c))); print(json.dumps(r['longest'][-1])[:400], flush=True)
-    t = crowd('answers', 20)[0]; r['hang'] = replay(t, elf, ('hang', 1090), cfg=crowd('answers', 20)[1]); r['hang']['hand_ms'] = 41 * 4 / 32.; r['blank'] = replay(t[:200], elf, ('blank',)); print(r['hang'], r['blank'])
-    s = r['build']['stack_frames']; r['worst_step_us'] = max(x['worst_cycles'] for x in r['tapes'] + r['longest']) / 170; r['stack_bytes'] = max(x['stack_bytes'] for x in r['tapes'] + r['longest'])
+    elf, made = build.main(); t = []
+    if name in TAPES: a, b = tapes.run(name, tape=t, clock0=TAPES[name]); r = dict(tape=name, clock_starts_at_us=TAPES[name], brake_ms=[round(1e3 * x, 1) for x, _, w in a.log if w != 'started'][:1], **replay(t, elf, cfg=b.p.cfg))
+    elif name in KINDS: t, c, ran = crowd(name); r = dict(frames=name, joints_running=ran.count('run'), **replay(t, elf, cfg=c))
+    elif name == 'hang': t, c, _ = crowd('answers', 20); r = dict(replay(t, elf, ('hang', 1090), cfg=c), hand_ms=41 * 4 / 32.)
+    elif name == 'blank': t, c, _ = crowd('answers', 20); r = replay(t[:200], elf, ('blank',), cfg=c)
+    elif name == 'dirty': t, c, _ = crowd('answers', 20); r = [replay(t, elf, ('dirty', k), cfg=c) for k in (1, 2, 3)]
+    PARTS.mkdir(parents=True, exist_ok=True); (PARTS / f'{name}.json').write_text(json.dumps(dict(key=KEY(elf, made), row=r))); print(name, json.dumps(r)[:600]); return r
+
+
+def main():
+    elf, made = build.main(); r = dict(what='the compiled machine code of the stop board in the maker\'s processor model, against the same source compiled for this computer', label='our program executed; processor and its times: the maker\'s model (fitted by its maker to an STM32G474); peripherals: our model', build=made, clock_hz=170_000_000)
+    def got(n): x = json.loads((PARTS / f'{n}.json').read_text()); assert x['key'] == KEY(elf, made), f'{n} was run with other machine code'; return x['row']
+    r['tapes'], r['longest'] = [got(n) for n in TAPES], [got(n) for n in KINDS]; r.update({n: got(n) for n in ('hang', 'blank', 'dirty')})
+    r['worst_step_us'] = max(x['worst_cycles'] for x in r['tapes'] + r['longest']) / 170; r['stack_bytes'] = max(x['stack_bytes'] for x in r['tapes'] + r['longest'])
     (HERE / 'results/emulator.json').write_text(json.dumps(r, indent=1) + '\n'); return r
 
 
-if __name__ == '__main__': prepare() if sys.argv[1:] == ['prepare'] else main()
+if __name__ == '__main__':
+    a = sys.argv[1:]
+    if a == ['prepare']: prepare()
+    elif a[:1] == ['part']: part(a[1])
+    else: main()

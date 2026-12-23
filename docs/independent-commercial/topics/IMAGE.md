@@ -1,6 +1,8 @@
 # One moteus image holds everything, but the first one stopped healthy motors, and the finger board needs a slower rate
 
-**All eight additions fit in one moteus image and do their jobs in the emulator.** The image holds the watchdog, a control-step counter, a contact reflex, a 700 ms fault recorder, timed commands, dead-time correction, torque correction and encoder checking. It leaves 184 bytes of the processor's fast memory, so nothing more fits without taking something out.
+**Do not load this image.** *Added on 2026-12-23.* A later [safety review](PATCHREVIEW.md) found faults in these patches that could hurt someone on a loaded joint. A stop command can be thrown away, torque can come back as a jolt, and an expired lease drops the load without reporting a fault. The image also has no health wire, and its watchdog without that wire makes a loaded joint fall further ([fault wire](FAULTWIRE.md)). Use the repaired files named in the review, on a bare board first.
+
+**All eight additions fit in one moteus image and pass the tests below in the emulator.** The image holds the watchdog, a control-step counter, a contact reflex, a 700 ms fault recorder, timed commands, dead-time correction, torque correction and encoder checking. It leaves 184 bytes of the processor's fast memory, so nothing more fits without taking something out.
 
 **The first version was not safe to use, and we said it worked.** Listing all the settings, which the maker's own `moteus_tool --dump-config` does, made our watchdog stop a healthy holding motor on every board and rate we tried. Our test had read the first 3 kB of a 78 kB list. A reviewer read to the end. The patch is changed, the image rebuilt and every test repeated. The new limit costs something: a drive whose main loop is stuck is now switched off after 35 to 42 ms instead of 10 to 17.
 
@@ -119,9 +121,9 @@ Vendor code executed, with all additions on. c1 at 30 kHz except where stated, n
 | Program error caught by the processor, 10 runs on c1 | Off in 4–30 µs |
 | Processor clock stopped, 11 runs | Off in 0.81–1.02 ms |
 | Main loop alone frozen, 3 runs | Off in 35–42 ms |
-| Settings saved while holding, all boards | Kept holding, no fault, settings still there. Stock c1 dropped the motor with fault 37 |
+| Settings saved while holding, all boards | Kept holding, no fault, settings still there. Stock c1 dropped the motor with fault 37. **With a 20 ms lease the load falls during the save** ([review](PATCHREVIEW.md), hazard 8). Never save while holding |
 | Contact reflex, 60 per board | 60 of 60. New output within 49 µs (c1), 66 µs (n1), 78 µs (x1) |
-| Lease of 20 ms | Torque gone after 20.0–20.1 ms |
+| Lease of 20 ms | Torque gone after 20.0–20.1 ms, but no fault is reported |
 | Recorder | 700 of 700 samples, 300 of them before the fault, read in 234 messages. Speed within 0.10 turns/s and current within 0.12 A of the simulated motor |
 | Timed commands, two drives, 120 each | None missed. Both acted within 35 µs of each other on c1 at 25 kHz, 50 on n1 and 75 on x1, about one control step |
 | Friction correction, 0.03 Nm of simulated friction | Tracking error falls to a third, 0.019 to 0.006 of a turn. With the friction guessed 20% wrong, to about a half |
@@ -155,7 +157,7 @@ We checked the value written to the driver chip, and that it survives a save and
 
 ## The patches
 
-They apply in order to moteus `dfd74db`, are under its Apache-2.0 licence, and say that they never ran on hardware. We have not offered them to the maker. That is the owner's decision.
+**For the record, not for loading:** the repaired files are in [patch review](PATCHREVIEW.md#what-to-load). They apply in order to moteus `dfd74db`, are under its Apache-2.0 licence, and say that they never ran on hardware. We have not offered them to the maker. That is the owner's decision.
 
 | Patch | Lines added |
 |---|---:|
@@ -166,7 +168,7 @@ They apply in order to moteus `dfd74db`, are under its Apache-2.0 licence, and s
 | 5 Timed commands | 246 |
 | 6 Dead-time correction | 73 |
 | 7 Torque and friction correction | 148 |
-| 8 Encoder check: **leave out for c1 at 30 kHz** | 278 |
+| 8 Encoder check: **leave out on every board until repaired** | 278 |
 
 The counter is the smallest and is useful alone. We would offer it first, then the watchdog. Files, hand checks and commands are in [studies/image](../../../independent/commercial/studies/image/README.md).
 

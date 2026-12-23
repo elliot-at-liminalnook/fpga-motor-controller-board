@@ -59,7 +59,9 @@ A healthy stop alone ends up to 57 mm past the plan. That is most of the 59 mm. 
 
 ## The two moteus rules
 
-Both are in one patch, `studies/weakout/patches/0006-asked-and-voltage.patch`. It needs no new part. It builds for the real chip and adds 1,624 bytes of program and 16 bytes of fast memory. In the simulation the maker's firmware code ran with these rules, compiled for an ordinary computer.
+Both are in one patch, `studies/weakout/patches/0006-asked-and-voltage.patch`. It needs no new part. It builds for the real chip and adds 1,624 bytes of program and 16 bytes of fast memory. Both rules are off until you set `ext_asked.error_V` and `ext_asked.error_A`. In the simulation the maker's firmware code ran with these rules, compiled for an ordinary computer.
+
+**Do not put it on top of `motor-and-check.patch`.** *Added on 2026-12-23.* It adds a group of settings. That file already holds the 16 groups the maker's library allows, and a 17th stops the board at start-up, before the bus works ([patch review](PATCHREVIEW.md), hazard 7). By count it fits on `first-and-check.patch`, but nobody has built or started that pair. The patch has not had the safety review either.
 
 - **Voltage rule.** The voltage the program believes it puts out must explain the current and its change. Limit on x1: 1.7 V plus 5% of the magnet's voltage, smoothed over 0.3 ms.
 - **"Asked" rule.** The maker's current loop is run a second time on a motor model. The measured current must stay within 50 A of it. The limit is wide because fast healthy steps need it: 12 steps in a row, 0.8 ms.
@@ -138,6 +140,7 @@ The full list is in `studies/weakout/README.md`.
 ## What this does not show
 
 - **No hardware.** Every number is simulated, with our motor and gear models.
+- **x1 at 20 kHz.** Every x1 run used the delivered 15 kHz. Our [parts list](PACKAGE.md) sets 20 kHz, where a limit counted in control steps lasts a quarter less time.
 - **How often this fault happens,** or which of the two kinds is more common.
 - **The patch on the real chip.** We compiled it for the chip but did not run it, even in the emulator. Its time per control step is unknown.
 - **The monitor's own chip, wiring and link,** or a fault in them.

@@ -65,9 +65,9 @@ class HoldBoard(StopBoard):
             return
         up, down = q - h['hi'], h['lo'] - q; turned = m - h['m'] if h['tried'] == 0 or st == 'keep' and h['tried'] > 1 else 0.      # with the second holder closed the motor may turn: the gear unwinds
         if st == 'ramp':
-            if up > c['arm'] or turned > c['motor']: return self.doubt(t, i, s, 'arm is pushed up')          # nothing but the drive can do that against the load
-            if down > c['arm'] or turned < -c['motor']:
-                return self.keep(t, i, h['m'])
+            arm = c['arm'] + (self.sink2 if h['tried'] else 0.)                                  # the second holder has play and gives way a little: the arm sinks onto it
+            if up > arm or turned > c['motor']: return self.doubt(t, i, s, 'arm is pushed up')          # nothing but the drive can do that against the load
+            if down > arm or turned < -c['motor']: return self.keep(t, i, h['m'])
             asked = s.order[1].get('max_torque_nm', math.inf) if s.order else math.inf; weak = asked * N < c['small'] * parts.G and abs(r.torque_nm) * N < c['small'] * parts.G
             h['passed'] = (t if h['passed'] is None else h['passed']) if weak else None
             if h['passed'] is not None and t - h['passed'] >= c['sure_s']: self.note(t, i, 'handover: the arm stays, the drive lets go'); self.close2[i] = self.second; self.finish(t, i, s, 'let go'); return
@@ -86,7 +86,7 @@ class HoldBoard(StopBoard):
         """The drive may be at fault: what the old board does now, and a reset with it."""
         self.note(t, i, 'handover ended: ' + why); self.finish(t, i, s, 'gave up'); self.radio.append((t, i, 'back')); self.close2[i] = self.second
         if s.mem.reset is None: s.mem.t = 1e3 * t; self.reset(s); s.reset = t if s.reset is None else s.reset
-    grip2 = 0.
+    grip2 = sink2 = 0.
 
 
 class HoldHost(Host):
@@ -164,7 +164,7 @@ class Rig(play.Rig):
             for m in machines: m['load']['j'] += way['j']
         super().__init__(job, machines, faults=[f for f in faults if f.kind not in OWN], stop_at=stop_at, nominal=nominal, **k); self.faults = list(faults)
         self.sb = HoldBoard.dress(self.board.inner, conf, handover, way['kind'] in ('brake', 'ratchet')); self.hc = HoldHost.dress(self.host.inner, self.sb.radio, stop_at if handover else None, conf); self.hc.board_first = lambda: self.sb.first
-        if way['kind'] == 'brake': self.brake2 = PowerOffBrake(nm=unit['nm'], grip_s=unit['grip_s']); self.sb.grip2 = unit['grip_s']
+        if way['kind'] == 'brake': self.brake2 = PowerOffBrake(nm=unit['nm'], grip_s=unit['grip_s']); self.sb.grip2 = max(way['grip_s']); self.sb.sink2 = parts.sink(way)      # what a builder knows from the maker's sheet, not this machine's own values
         if way['kind'] == 'stop': unit = dict(unit, at=min([*job.q0, *(m[2] for m in job.moves[0])]) - way['below'])
         HeldLink.dress(self.link, self, way, unit)
         for f in mine: self.events.append((f.t, 3, lambda f=f: self.own(f.kind)))
@@ -195,4 +195,4 @@ def run(job, machines, end, **k):
     with Rig(job, machines, **k) as r:
         try: a = r.run(end)
         except RuntimeError as e: e.rig = r; raise
-        a.link = r.link; a.states = r.sb.state; return a
+        a.link = r.link; a.states = r.sb.state; a.told = r.hc.told; return a

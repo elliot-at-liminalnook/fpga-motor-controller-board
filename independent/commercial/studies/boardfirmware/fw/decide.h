@@ -23,6 +23,14 @@
 #define T_LATCH 6u                           /* 3 ms for the run latch to answer the start pulse. OUR CHOICE */
 #define T_BACK 2u                            /* 1 ms: cut to looking whether it worked */
 #endif
+/* The two notes that can wake a stopped joint are words, not flags: found by flips.py, one wrong bit in `go` or in `ack` undid a stop without a person. These differ from 0 and from each other in 4 bits or more */
+#ifdef SB_OLD_GO
+#define GO_YES 1u
+#define ACK_YES 1u
+#else
+#define GO_YES 0x5au
+#define ACK_YES 0xa6u
+#endif
 #define SAY(x) do { if (d->why == 0u) { d->why = (x); } } while (0)
 
 void sb_joint(sb_dj *d, const sb_fact *f, const sb_bfact *b) {
@@ -123,9 +131,9 @@ void sb_branch(sb_db *d, const sb_bfact *b, uint8_t idle, uint8_t cut) {
   next = s; d->go = 0u;
   /* a person: the stop button pressed for a while, then released. Used once, forgotten after a while */
   COUNT(d->n_press, !b->loop);
-  if (!b->loop) { d->n_ack = 0u; if (d->n_press > T_PRESS) { d->ack = 1u; } }
-  else { COUNT(d->n_ack, d->ack == 1u); if (d->n_ack > T_ACK) { d->ack = 0u; } }
-  asked = (b->start_ask && d->ack == 1u && b->loop && d->n_ack > T_LOOSE && idle && b->sound) ? 1u : 0u;
+  if (!b->loop) { d->n_ack = 0u; if (d->n_press > T_PRESS) { d->ack = ACK_YES; } }
+  else { if (d->ack != ACK_YES) { d->ack = 0u; } COUNT(d->n_ack, d->ack == ACK_YES); if (d->n_ack > T_ACK) { d->ack = 0u; } }
+  asked = (b->start_ask && d->ack == ACK_YES && b->loop && d->n_ack > T_LOOSE && idle && b->sound) ? 1u : 0u;
 #ifdef SB_PLANT_NOPERSON
   asked = (b->start_ask && b->loop && idle && b->sound) ? 1u : 0u;
 #endif
@@ -140,7 +148,7 @@ void sb_branch(sb_db *d, const sb_bfact *b, uint8_t idle, uint8_t cut) {
   } else if (s == B_CHARGE) {
     COUNT(d->n_step, 1u);
     if (!b->loop || !b->sound || (d->n_step > T_LATCH && !b->run)) { next = B_OFF; }
-    else if (d->n_step > T_LATCH && b->full) { if (b->live) { next = B_ON; d->go = 1u; } else { next = B_OFF; } }
+    else if (d->n_step > T_LATCH && b->full) { if (b->live) { next = B_ON; d->go = GO_YES; } else { next = B_OFF; } }
   } else if (s == B_CUT) {
     COUNT(d->n_step, 1u);
     if (d->n_step > T_BACK && b->flow) { next = B_DROP; }

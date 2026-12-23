@@ -33,12 +33,22 @@ class ByHand(unittest.TestCase):
         """The second stroke starts 8 mrad further on: the creep must read 8 mrad within 1.5."""
         L = made_up(); L[1]['pos'] = L[1]['pos'] + N * .008; S = fits.join([fits.smooth(x, (0., 0.), .08, N) for x in made_up()]); self.assertAlmostEqual(fits.shift(L, (0., 0.), .08, N, fits.gear(S)), .008, delta=1.5e-3)
     def test_brake_slip(self):
-        i = np.linspace(0, 45, 300); p = np.where(i < 30, 0., (i - 30) * .1); a = fits.grip(dict(mode=0 * i + 10, iq=i, pos=p), .08, None); self.assertTrue(a['slipped']); self.near(a['brake_nm'][0], .08 * 30.5, .03)
+        """Slips all at once at 30 A x 0.08 = 2.4 N.m. The rule takes the moment 6 ms before the motion is sure, and the push grows 0.012 N.m a ms, so it reads 0.07 low: 4 % allowed, 10 % is stated."""
+        i = np.linspace(0, 45, 300); p = np.where(i < 30, 0., (i - 30) * .1); a = fits.grip(dict(mode=0 * i + 10, iq=i, pos=p), .08, None); self.assertTrue(a['slipped']); self.near(a['brake_nm'][0], 2.4, .04)
 
     def test_brake_that_gives_before_it_slips(self):
         """Development machine 5042: a closed brake gives like a spring (900 N.m/rad) and creeps before it slips at 2.4 N.m. A fixed "still at rest" limit of 3 mrad read 1.9 N.m."""
         T = np.linspace(0, 4, 260); rate = np.where(T < 2.4, .36 * (T / 2.4)**12, .36 + 8 * (T - 2.4)); p = T / 900 + np.cumsum(rate) * 1e-3; self.assertLess(T[np.flatnonzero(p < .003)[-1]], 2.2)      # the old rule's mistake
         a = fits.grip(dict(mode=0 * T + 10, iq=T / .08, pos=p), .08, None); self.assertTrue(a['slipped']); self.near(a['brake_nm'][0], 2.4, .06)
+
+    def test_a_knock_is_not_a_weak_brake(self):
+        """Development machine 5055: in wide play the arm swung into the teeth while the motor pushed 3.95 N.m on a 4.4 N.m brake. 16 N.m on the flange are 1.1 N.m more on the motor shaft, and it slipped. That is no proof of a weak brake: it held 3.95."""
+        T = np.linspace(0, 3.95, 260); F = np.zeros(260); p = T / 900; F[-20:] = -16.; p[-20:] += np.linspace(0, .08, 20); a = fits.grip(dict(mode=0 * T + 10, iq=T / .08, pos=p, force=F), .08, None); self.assertFalse(a['slipped']); self.near(a['brake_nm'][0], 3.65, .05)
+        b = fits.grip(dict(mode=0 * T + 10, iq=T / .08, pos=p, force=0 * F), .08, None); self.assertTrue(b['slipped'])
+
+    def test_magnets_when_the_winding_reads_low_at_rest(self):
+        """Development machines: in motion the winding loses about 20 % more than at rest, and torque per ampere read 2 % high because the value from rest was forced on it. 36 against 30 mohm here; the answer must stay within 0.3 %."""
+        self.near(fits.magnets(made_up(R=.036), (.030, .001))[0], .080, .003)
 
     def test_power_while_the_supply_climbs(self):
         """The drive divides by a supply value smoothed over 0.5 s, and the message gives the raw one. By hand: supply climbing k V/s from 24 V, smoothed value lags by k x 0.5 x (1 - exp(-t / 0.5)). True power 100 W must come back within 0.5 %."""
@@ -101,6 +111,22 @@ class Judging(unittest.TestCase):
     def test_named_sign_before_a_stopped_step(self):
         """The same machine: 'torque per ampere is off' must be named before the vague 'step fast ended'."""
         out = judge.suspects(dict(why=dict(fast='fault')), {}, {}, {}, dict(kt='OUTSIDE')); self.assertEqual(out[0][1][0], 'weak magnets')
+    def test_values_from_a_bad_instrument_are_withheld(self):
+        """Development machines 5044 and 5054: with a bent flange the arm weight, and with another gear form play and friction, were stated with a range and were wrong."""
+        v = dict.fromkeys('r_ohm kt arm_nm arm_j stiffness play f0 f1 beta rotor_j'.split(), (1., .1)); self.assertEqual(set(judge.withhold(v, dict(beta='OUTSIDE'), {})), {'arm_nm', 'arm_j', 'stiffness', 'f0', 'f1'}); self.assertEqual(set(judge.withhold(v, {}, dict(twist_left_rad=.002))), {'play', 'stiffness', 'f0', 'f1', 'beta'}); self.assertEqual(judge.withhold(v, {}, dict(twist_left_rad=.0002)), {})
+    def test_noise_on_the_supply_withholds_the_resistance(self):
+        """Selection machine 5130: the supply jumped, and the resistance was stated 21 % low."""
+        v = dict(r_ohm=(.028, .003), kt=(.08, .001)); self.assertEqual(set(judge.withhold(v, {}, dict(volt_jumps_v=8.))), {'r_ohm'}); self.assertEqual(set(judge.withhold(v, {}, dict(sag_v=.2))), set())
+    def test_which_instrument_is_wrong(self):
+        """The arm is 17.28 N.m by weight. Flange says 17.3: the flange is right, so the drive misreads its current, and that overturns the advice. Flange says 19.7: the flange is bent, and the drive is not judged."""
+        for arm, want, hit in ((17.3, 'drive misreads', True), (19.7, 'bent flange', False)):
+            m = dict(beta='OUTSIDE', kt='PASS', ratio='PASS'); s = judge.suspects(dict(why={}), dict(arm_nm=(arm, .2), beta=(1.14, .03)), {}, {}, m); self.assertEqual(s[0][1][0], want)
+            a = judge.advice(dict(answer='STOP', marks=m, seen=s, suspects=s[0][1]), {}, []); self.assertEqual('OVERTURNED' in a[0], hit)
+    def test_what_overturns_the_advice(self):
+        """By hand from marks.json: silence over 60 ms, two trips on healthy work, more than 25 mm behind. The last two only when all parts passed."""
+        ok, bad = (dict(answer=x, marks={}, seen=[], suspects=['weak brake']) for x in ('PASS', 'STOP')); f = lambda o, r, t=(): judge.advice(o, r, list(t))[0][:17]
+        self.assertEqual([f(ok, dict(silent_off_ms=18.5, behind_plan_mm=7.)), f(ok, dict(silent_off_ms=61.)), f(bad, dict(silent_off_ms=math.inf)), f(ok, dict(silent_off_ms=18.5), ('hold',)), f(ok, dict(silent_off_ms=18.5), ('hold', 'plan')), f(bad, dict(silent_off_ms=18.5), ('hold', 'plan')), f(ok, dict(behind_plan_mm=26.)), f(bad, dict(behind_plan_mm=26.))],
+                         ['The advice to buy', 'ADVICE OVERTURNED', 'ADVICE OVERTURNED', 'The advice to buy', 'ADVICE OVERTURNED', 'No judgement abou', 'ADVICE IN DOUBT: ', 'No judgement abou'])
     def test_draws_differ_and_repeat(self): a, b = (hidden.draw('development', 7, 'weak brake') for _ in (0, 1)); self.assertEqual(a, b); self.assertLess(a['value'], 3.6)
 
 

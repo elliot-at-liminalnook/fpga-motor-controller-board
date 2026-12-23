@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 //! Gives recorded readings to the compiled machine code of the stop board. usage: board firmware.elf tape state_address state_offset state_size [mode]
-//! tape: u32 count, then each time `sb_raw` and `sb_out` as bytes and the 32 bit hash of the state (../../board.py). mode: "hang n" stops TIM6 after step n; "blank" gives no readings; "state n file" writes the state after step n.
+//! tape: u32 count, then each time `sb_raw` and `sb_out` as bytes and the 32 bit hash of the state (../../board.py). mode: "hang n" stops TIM6 after step n; "blank" gives no readings; "state n file" writes the state after step n; "dirty seed" fills the whole RAM with random bytes before power-up, as a short brown-out may leave it.
 //! Prints one JSON object.
 use moteus_emulator::soc::Record;
 use moteus_emulator::{Board, Machine};
@@ -17,6 +17,7 @@ fn main() {
         recs.push(x); let o = r + raw; want.push((tape[o..o + out].to_vec(), u32_at(o + out))); }
     let mode = a.get(6).cloned().unwrap_or_default(); let hang: usize = if mode == "hang" { num(7) as usize } else { usize::MAX };
     let mut m = Machine::new(&std::fs::read(&a[1]).unwrap(), Board::Stop).unwrap(); let top = m.cpu.msp; const FILL: u32 = 0xdead_5a5a; const DEEP: u32 = 16384; for i in (0..DEEP).step_by(4) { m.cpu.write32(top - DEEP + i, FILL).unwrap(); }
+    if mode == "dirty" { let mut x = u64::from(num(7)) | 1; for i in (0..80 * 1024).step_by(4) { x ^= x << 13; x ^= x >> 7; x ^= x << 17; m.cpu.write32(0x2000_0000 + i, x as u32).unwrap(); } }
     if mode != "blank" { m.soc.borrow_mut().load(recs); }
     let (mut seen, mut bad_out, mut bad_state, mut first, mut worst, mut total, mut worst_at, mut high_before, mut answers, mut bad_answers) = (0usize, 0u32, 0u32, -1i64, 0u64, 0u64, 0usize, 0u32, 0u32, 0u32); let mut start_cycles = 0u64; let limit = 170_000_000u64 / 1000 * (n as u64 / 2 + 60); let mut ended = "done";
     loop {

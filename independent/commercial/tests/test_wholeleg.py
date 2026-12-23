@@ -29,8 +29,8 @@ class Mechanics(unittest.TestCase):
         m, c, I = s['thigh']['m'], -s['thigh']['c'][1], s['thigh']['I']; self.assertAlmostEqual((cross[2] - cross[0]) / (2 * math.pi / a * math.sqrt((I + m * c * c) / (m * G * c))), 1., delta=1e-5)
 
     def test_energy_and_momentum(self):
-        """In the air, joints pushing: what the joints put in is what the leg gains, sideways momentum stays, downward momentum grows by weight x time, turning momentum about the centre of mass stays."""
-        l, g = fly(lift=4.); a = l.sums(); T = .2; tau = g.uniform(-15, 15, 3) * [1, .3, .02]
+        """In the air, end stops taken away, joints pushing: what the joints put in is what the leg gains, sideways momentum stays, downward momentum grows by weight x time, turning momentum about the centre of mass stays."""
+        l, g = fly(lift=4.); l.g.lo[:], l.g.hi[:] = [-99.] * 4, [99.] * 4; a = l.sums(); T = .2; tau = g.uniform(-15, 15, 3) * [1, .3, .02]
         for _ in range(4000): l.step(5e-5, tau)
         b = l.sums(); M = a['mass']; spin = lambda x: x['turning'] - (x['cz'] * x['px'] - x['cx'] * x['pz']); moved = abs(l.work) + a['kinetic']; self.assertEqual(list(l.g.work)[1:3], [0., 0.])      # neither floor nor end stop was touched
         self.assertLess(abs(l.work - l.lost - (l.stored() - l.e0)) / moved, 1e-6); self.assertAlmostEqual(a['px'], b['px'], delta=1e-6 * M); self.assertAlmostEqual(b['pz'] - a['pz'], -M * G * T, delta=1e-6 * M); self.assertAlmostEqual(spin(a), spin(b), delta=1e-5)

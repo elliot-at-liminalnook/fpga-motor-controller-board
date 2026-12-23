@@ -70,7 +70,7 @@ Currents are peak phase. "Stuck at full voltage" means the drive has failed that
 
 **The normal-current rows are borderline.** They assume the capacitors keep 40% of their marked value at working voltage, which is a guess. The arm passes above about 42% and the heavy joint above about 52%.
 
-**Order the brake first.** [Protection](../PROTECTION.md) gives the full sequence: brake, reset, then supply 3 ms later. If the drive has only gone silent, it waits about 20 ms for the brake before the reset, because a frozen motor still holds some of the load.
+**Order the brake first.** [Protection](../PROTECTION.md) gives the full sequence: brake, reset, then supply 3 ms later. If the drive has only gone silent, it waits until the brake grips before the reset, because a frozen motor still holds some of the load. The brake we chose needs 24 to 32 ms.
 
 We assumed no neighbour shares the cut branch. For the stuck finger, 1 ms was too short: 54 V. A relay is usually slow enough to obey this rule by accident. A fast electronic supply switch is not.
 
@@ -131,7 +131,7 @@ ST does not say how high is high. **We do not know if it happens.** If it does, 
 | Reset during a settings save | Stops, but may corrupt the settings (RM0440 p. 102) | Never reset while saving |
 | Gravity | **No** | Brake |
 
-The heavy joint shows why the brake matters. Already moving down at top speed, with a brake that grips after 20 ms, it travels another 70° (by hand). Starting from rest, 1.6°. That is with a 37.8 N·m brake. A weaker one takes longer.
+The heavy joint shows why the brake matters. Already moving down at top speed, it travels another 75 to 87° (by hand) with the 24 to 32 ms brake of our [stop board](STOPBOARD.md). Starting from rest, 2.3 to 4.0°. With a 20 ms brake it is 70° and 1.6°. That is with a 37.8 N·m brake. A weaker one takes longer.
 
 **The supply cut is a poor backup while lowering.** A heavy joint moving down faster than about 4.9 rad/s feeds the drive by itself, so a cut may not end torque ([Architecture](../ARCHITECTURE.md)). Reset does not have this problem.
 
@@ -189,7 +189,7 @@ Results are in `studies/resetstop/*.json`. Changes to the maker's emulator are l
 
 ## What the review changed
 
-Nine objections, eight valid in full. We withdrew the current-trip claim and added the leakage case, the runaway table, the transistor range, the capacitor crossover points and matching loads for 15 µs and 15 ms. The 440 A figure was an average; the peak is 471 A. The short-pulse and frozen-program results are now called assumptions.
+Nine objections, eight valid in full. We withdrew the current-trip claim and added the leakage case, the runaway table, the transistor range, the capacitor crossover points and matching loads for 15 µs and 15 ms. The 440 A figure was an average; the peak is 471 A. The short-pulse and frozen-program results are now called assumptions. On 2026-12-23 we replaced the 20 ms brake with the slower one we chose.
 
 Rejected, with reasons:
 

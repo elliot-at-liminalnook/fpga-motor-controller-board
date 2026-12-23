@@ -53,7 +53,7 @@ def told(a): import struct; return OWN, struct.pack('<II', a, a ^ 0xffffffff)
 
 class Program:
     """The compiled program and nothing else: raw readings in, orders out."""
-    def __init__(self, cfg=None, defines=(), tape=None): self.L = lib(*defines); self.cfg = cfg or config(self.L); self.s = ct.create_string_buffer(self.L.sbh_size()); self.L.sb_init(self.s, self.cfg); self.out = Out(); self.tape = tape
+    def __init__(self, cfg=None, defines=(), tape=None): self.defines = tuple(defines); self.L = lib(*defines); self.cfg = cfg or config(self.L); self.s = ct.create_string_buffer(self.L.sbh_size()); self.L.sb_init(self.s, self.cfg); self.out = Out(); self.tape = tape
     def step(self, raw):
         self.L.sb_step(self.s, raw, self.out)
         if self.tape is not None: self.tape.append((bytes(raw), bytes(self.out), self.L.sbh_hash(self.s)))

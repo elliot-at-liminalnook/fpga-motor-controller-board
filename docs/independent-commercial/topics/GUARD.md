@@ -204,7 +204,7 @@ Arm, one fresh machine, 8 runs per box (4 for the host):
 **Only as a rough guide.** We reran the [fault tree](FAULTTREE.md) unchanged (**estimate**). It gives 0.632 per 500 hours with a reset lead and 0.221 with a supply-cut card. By hand: watching saves 0.0063 harms per branch, and a brake fails 1 time in 100, so 0.0063 / 0.01 = 0.63.
 
 - **It is mostly a guess about brakes.** If 1 brake in 1,000 fails the mark is 6.7. If 1 in 10 fails it is 0.030. No joint brake has been chosen or tested.
-- **It counts the wrong thing.** A removal harms only if the load then falls. d and f keep the drive holding when a brake is dead, so a pause costs almost nothing there. a does not: 102 of its stops per 500 hours would end in a fall if every brake were dead.
+- **It counts the wrong thing.** A removal harms only if the load then falls. d and f keep the drive holding when a brake is dead, so a pause costs almost nothing there. **Our [stop board](STOPBOARD.md) does not pause this way today.** It lets the drive go after 45 ms, so with a dead brake each pause would drop the load. The column "Load falls if every brake were dead" holds only for a board that keeps the drive holding. *Added on 2026-12-23.* Arrangement a is worse even here: 102 of its stops per 500 hours would end in a fall if every brake were dead.
 - **It charges nothing for pauses.** One an hour would make a robot useless long before it became unsafe.
 
 ## What would prove it
