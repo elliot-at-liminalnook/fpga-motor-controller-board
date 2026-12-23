@@ -1,5 +1,7 @@
 // Serves the site, emails answers from the form, and runs the business phone line.
-// The phone code and /api/visit are carried over unchanged in behavior from the earlier site.
+// Mail forwarding is in forward.js. The phone code and /api/visit are carried over unchanged in behavior from the earlier site.
+import { handleMailIn } from './forward.js'
+
 const json = (status, body) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } })
 const clean = (v, max) => String(v ?? '').replace(/[\u0000-\u0008\u000b-\u001f]/g, '').trim().slice(0, max)
 const EMAIL = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/
@@ -87,7 +89,7 @@ async function handleTwilio(request, env, url) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url)
     const isLocal = url.hostname === 'localhost' || url.hostname === '127.0.0.1'
     if (!isLocal && (url.protocol === 'http:' || url.hostname === 'www.getairunning.com')) {
@@ -97,6 +99,7 @@ export default {
     }
     if (url.pathname === '/api/need') return handleNeed(request, env)
     if (url.pathname === '/api/visit') return handleVisit(request, env)
+    if (url.pathname === '/api/mail-in') return handleMailIn(request, env, ctx)
     if (url.pathname.startsWith('/twilio/')) return handleTwilio(request, env, url)
     return env.ASSETS.fetch(request)
   },

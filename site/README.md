@@ -33,12 +33,13 @@ Put live 2026-12-23 as version `a1990e14-25bd-49c4-8f84-0ef2274d1028` of the Clo
 
 - `/api/need` emails form answers to `hello@getairunning.com`, which is a Resend inbox.
 - `/twilio/…` answers the business phone line, records voicemail and forwards texts by email. The greetings are in `static/assets/audio/`. Without them callers hear nothing.
+- `/api/mail-in` forwards mail for one Resend inbox to a private address. Resend calls it when mail arrives. The code and its five settings are in `forward.js`. Mail that Resend files as spam is not forwarded. If forwarding stops, check Resend for a disabled webhook and for the destination on the suppression list. Marking a forwarded message as spam can put it there.
 - `/api/visit` is the old visit form's route, kept for anyone with an old page open.
 
 Mail settings, keys and the phone token live in Cloudflare. `--keep-vars` stops an update from erasing them.
 
 ```bash
-node --test test/worker.test.mjs
+node --test test/worker.test.mjs test/forward.test.mjs
 ```
 
 To update, build, run the checks and the test above, then use Wrangler from this folder:
