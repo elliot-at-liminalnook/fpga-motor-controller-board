@@ -75,7 +75,7 @@ $W "drive program frozen" --at 0.3          # another moment
 $W "brake does not grip" --then-stop        # this one is not caught: the arm falls
 ```
 
-Run the last one. Only the brake can hold this arm when the drive lets go, so no electronics can save it. [One complete virtual joint](VIRTUALJOINT.md) runs every fault on many machines.
+The list has 57 faults. All but one play from the small copy, and that one says so. Run the last line above. Only the brake can hold this arm when the drive lets go, so no electronics can save it. [One complete virtual joint](VIRTUALJOINT.md) runs every fault on many machines.
 
 ## The rest of the environment
 

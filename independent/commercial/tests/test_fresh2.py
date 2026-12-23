@@ -59,6 +59,10 @@ class Watch(unittest.TestCase):
         self.assertTrue(x['held']); self.assertLess(abs(d['by_hand_mm'] / x['moved_mm'] - 1), .10); self.assertAlmostEqual(x['moved_mm'], STORED['frozen']['moved_mm'], delta=1, msg='the joint has changed: run watch --save and write USEIT.md again')
         self.assertEqual([e[1] for e in d['events']], [e[1] for e in STORED['events']])
 
+    def test_a_moment_after_the_job_is_refused(self):
+        """`--job short` at the usual 0.75 s once ended in a NumPy error: that job is over by then."""
+        with self.assertRaisesRegex(SystemExit, 'lasts'): watch.play(job='short')
+
     @unittest.skipUnless(LIB.exists(), 'the drive program is not built: studies/fresh2/start.py')
     def test_faults_that_once_crashed_the_guide(self):
         """The first version drove the joint through core.py, which cannot do 29 of the 57 faults that --list offers. One of each kind of refusal."""

@@ -1,7 +1,7 @@
 """Tables of topics/HOLDARM.md, from the stored rows. SPDX-License-Identifier: MIT
 
     python3 -B -m independent.commercial.studies.holdarm.report          writes the tables into the page, between its <!-- name --> marks"""
-import json, re, statistics as st
+import json, math, re, statistics as st
 from pathlib import Path
 from ...joint.cases.scoring import exact
 from . import parts, study
@@ -24,11 +24,11 @@ def count(v):
 def holding():
     """One line a fault: how many arms fell, and how far the held ones went."""
     v = rows('hold'); L = ['| What breaks | Old board: arms that fell | Handover only: fell | Hand moved further than a healthy stop, mm | With the second gear and brake: fell | Hand moved further, mm |', '|---|---:|---:|---:|---:|---:|']
-    same = lambda c: c in ('gear slips', 'coupling broken')
+    same = lambda c: math.isnan((study.ADDED | study.CASES)[c].ask_stop)      # nobody ordered a stop, so there is no handover: the program is the old one, bit for bit (test_other_stops_are_untouched)
     for c in [*study.HOLDING, *study.ADDED]:
         g = {w: [r for r in v if r['case'] == c and r['way'] == w and r['outcome'] != 'not possible'] for w in SHORT}
         if not any(g.values()): continue
-        far = lambda w: mid([r['beyond_mm'] for r in g[w] if r['outcome'] in ('held', 'works on')]); L.append(f"| {c[0].upper() + c[1:]} | {count(g[study.OLD])} | {'as old' if same(c) and not g[study.NEW] else count(g[study.NEW])} | {far(study.NEW)} | {count(g[PICK])} | {far(PICK)} |")
+        far = lambda w: mid([r['beyond_mm'] for r in g[w] if r['outcome'] in ('held', 'works on')]); L.append(f"| {c[0].upper() + c[1:]} | {count(g[study.OLD])} | {('as old' if c in study.HOLDING else '-') if same(c) and not g[study.NEW] else count(g[study.NEW])} | {far(study.NEW)} | {count(g[PICK])} | {far(PICK)} |")
     return '\n'.join(L)
 
 
@@ -54,11 +54,30 @@ def whole():
     if not v: return 'Not run yet.'
     g = {}
     for r in v: g.setdefault(r['group'], []).append(r)
-    L = ['| Kind of fault | Runs | Faults | Arm fell | Went on as if nothing had happened | Hand moved further than a healthy stop, mm: middle / worst |', '|---|---:|---:|---:|---:|---:|'] + [f"| {k[0].upper() + k[1:]} | {len(x)} | {len({r['case'] for r in x})} | {sum(r['outcome'] in ('falls', 'error') for r in x)} | {sum(r['outcome'] == 'works on' for r in x)} | {mid([r['beyond_mm'] for r in x if r['outcome'] == 'held'])} |" for k, x in g.items()]
+    L = ['| Kind of fault | Runs | Faults | Arm fell | Went on as if nothing had happened | Hand moved further than a healthy stop, mm: middle / worst |', '|---|---:|---:|---:|---:|---:|'] + [f"| {k[0].upper() + k[1:]} | {len(x)} | {len({r['case'] for r in x})} | {sum(r['outcome'] in BAD for r in x)} | {sum(r['outcome'] == 'works on' for r in x)} | {mid([r['beyond_mm'] for r in x if r['outcome'] == 'held'])} |" for k, x in g.items()]
     return '\n'.join(L)
 
 
-def tables(): return dict(holding=holding(), inside=inside(), ways=ways(), whole=whole())
+def short():
+    """The sentences with numbers at the top of the page."""
+    v = rows('hold'); of = lambda w, cs: [r for r in v if r['way'] == w and r['case'] in cs and r['outcome'] not in ('spoiled', 'not possible')]; bad = lambda g: sum(r['outcome'] in BAD for r in g); L = []
+    if not v: return 'Not run yet.'
+    c = ('brake does not grip',); o, n = of(study.OLD, c), of(study.NEW, c); h = [r['beyond_mm'] for r in n if r['outcome'] == 'held']
+    L.append(f"- **A brake that does not grip:** the arm fell on {bad(o)} of {len(o)} machines with the old board and on {bad(n)} of {len(n)} with the careful handover. The hand sank {mid(h)} mm (middle / worst), then the drive had it again.")
+    c = [x for x in study.HOLDING if 'sensor frozen' not in x]; o, p = of(study.OLD, c), of(PICK, c); L.append(f"- **Any one holding part broken, with a second gear and brake on the arm's side:** {bad(p)} of {len(p)} runs were not held within 100 mm. With the old board: {bad(o)} of {len(o)}.")
+    c = ('gear slips, joint angle sensor frozen',); p = of(PICK, c); L.append(f"- **Still open:** a slipping gear while the arm's angle sensor is frozen. Nobody sees the arm sink: {bad(p)} of {len(p)} fell even with the second holder.")
+    s = [r for r in rows('stops') if r['way'] == study.NEW]; g = [r for r in s if r['held_by'] == 'let go']; L.append(f"- **Healthy planned stops:** the handover ended well on {len(g)} of {len(s)} machines. The hand went at most {max(r['beyond_mm'] for r in s):.1f} mm further. The drive stays on for {mid([r['off_ms'] for r in g])} ms (middle / worst) instead of 45.")
+    k = [r for r in rows('work') if r.get('seconds')]
+    if k: L.append(f"- **Healthy work with the second brake fitted:** {sum(r['stopped'] for r in k)} of {len(k)} runs were stopped, on {len({r['machine'] for r in k if r['stopped']})} of {len({r['machine'] for r in k})} machines, in {sum(r['seconds'] for r in k):.0f} simulated seconds. That is far too little to promise a low rate.")
+    w = [r[study.NEW] for r in rows('window')]; t = [x for x in w if x['off_ms'] is not None]; L.append(f"- **It does not protect a broken drive:** {len(w)} drive faults were planted inside a handover. The drive was off within {max(x['off_ms'] for x in t):.0f} ms in {len(t)} of them. In the other {len(w) - len(t)} it was still holding up an arm whose brake was dead, with a fault that did it no harm yet.")
+    return '\n'.join(L)
+
+
+def cost():
+    w, a = parts.WAYS[PICK], parts.WAYS['second gear, ATO 3.2 N.m brake']; return '\n'.join(['| Extra part for one joint | Mass, kg | Price |', '|---|---:|---|', '| Second REV gear kit, 15:1 | 0.58 | $100 |', '| mayr ROBA-servostop Cobot size 80: 4 N·m, grips in 20 ms (catalogue pp. 8 and 10) | 0.52 | ask the maker |', f"| **Sum** | **{w['kg']:.2f}** | **$100 + the brake** |", f"| The same with a cheaper, slower brake (ATO, 3.2 N·m) | {a['kg']:.2f} | ${a['usd']:.0f} |"])
+
+
+def tables(): return dict(short=short(), holding=holding(), inside=inside(), ways=ways(), cost=cost(), whole=whole())
 
 
 def limits():

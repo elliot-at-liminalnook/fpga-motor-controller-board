@@ -29,6 +29,7 @@ def play(fault=FAULT, job=JOB, at=AT, then_stop=False):
     from ...joint.cases import FAULTS, JOBS, play as player, score
     if fault not in FAULTS: raise SystemExit(f'no fault called {fault!r}. Try --list')
     if job not in JOBS: raise SystemExit(f'no job called {job!r}. Try --list')
+    if not 0 < at < JOBS[job].end: raise SystemExit(f'The job {job!r} lasts {JOBS[job].end:g} s. Give a moment inside it with --at')
     f = replace(FAULTS[fault], t=float(at)); go = lambda **k: player.run(JOBS[job], [data.heavy() for _ in JOBS[job].q0], **k)          # cases/play.py, not core.py: only it can do every fault
     a = go(faults=[f], stop_at=f.t if then_stop else None); b = go(stop_at=f.t); return a, b, score(a, b), score(b)
 

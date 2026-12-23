@@ -13,6 +13,7 @@ from ...joint.host import BUS_S, EVERY, SLOW, Job, Host
 from ...joint.outside import boards, data
 from . import body as B
 T0 = .55; FOOT = (-60., 120.); EDGE = 10.      # mm, heel and toe. EDGE: OUR CHOICE
+QUIET_S = .4                                                          # s. A locked leg rocks once in about 2 s and is slow at each end of the swing: 0.1 s took that for rest
 FELL_M, FELL_RAD, STILL = .20, .6, .05; LOWEST = .06 + .7 * math.cos(.65)      # OUR CHOICE: hip this far under the lowest height any job plans, or body tilted this far, is a fall and ends the run. STILL: rad/s and m/s
 SWING_Z = .78                                                        # hip height while the other leg carries the body in a swing; the foot then clears the floor by 40 mm or more (test)
 
@@ -147,9 +148,9 @@ class Rig(play.Rig):
         s = self.link.sums(); return 1e3 * (s['cx'] - s['sole_x'] + s['px'] / s['mass'] * math.sqrt(max(0., s['cz'] - s['sole_z']) / B.G))
     def safe(self): return bool(self.link.g.held) or FOOT[0] + EDGE < self.reach() < FOOT[1] - EDGE
     def run(self, end=None, settled=math.inf):
-        """settled: from here on, stop as soon as nothing has moved for 0.1 s and the leg cannot tip any more."""
+        """settled: from here on, stop as soon as nothing has moved for QUIET_S and the leg cannot tip any more."""
         end = end or self.job.end
-        while self.t < end - 1e-12 and self.fell is None and not (self.t > settled and self.t - self.quiet > .1): self.step()
+        while self.t < end - 1e-12 and self.fell is None and not (self.t > settled and self.t - self.quiet > QUIET_S): self.step()
         r = super().run(self.t); r.fell = self.fell; return r
 
 

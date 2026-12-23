@@ -33,7 +33,7 @@ class ByHand(unittest.TestCase):
         """The second stroke starts 8 mrad further on: the creep must read 8 mrad within 1.5."""
         L = made_up(); L[1]['pos'] = L[1]['pos'] + N * .008; S = fits.join([fits.smooth(x, (0., 0.), .08, N) for x in made_up()]); self.assertAlmostEqual(fits.shift(L, (0., 0.), .08, N, fits.gear(S)), .008, delta=1.5e-3)
     def test_brake_slip(self):
-        """Slips all at once at 30 A x 0.08 = 2.4 N.m. The rule takes the moment 6 ms before the motion is sure, and the push grows 0.012 N.m a ms, so it reads 0.07 low: 4 % allowed, 10 % is stated."""
+        """Slips all at once at 30 A x 0.08 = 2.4 N.m. The rule takes the moment 6 ms before the motion is sure, and the push grows 0.012 N.m a ms, so it reads 0.07 low: 4 % allowed, 5 % is stated."""
         i = np.linspace(0, 45, 300); p = np.where(i < 30, 0., (i - 30) * .1); a = fits.grip(dict(mode=0 * i + 10, iq=i, pos=p), .08, None); self.assertTrue(a['slipped']); self.near(a['brake_nm'][0], 2.4, .04)
 
     def test_brake_that_gives_before_it_slips(self):
@@ -162,6 +162,9 @@ class Judging(unittest.TestCase):
         """First confirmation set, 6047: a brake of 1.0 N.m let the arm swing 0.05 rad, and the kit suspected the wiring. The winding step pushes in levels: 0.75 N.m held, 1.08 slipped, so the brake is between them."""
         i = np.repeat([5, -5, 9, -9, 13.], 40); p = np.r_[np.zeros(163), np.linspace(0, .8, 37)]; a = fits.grip(dict(mode=0 * i + 10, iq=i, pos=p), .083, None, levels=True); self.assertTrue(a['slipped']); x, e = a['brake_nm']; self.assertTrue(x - e <= .75 and x + e >= 1.07); self.assertLess(x + e, 1.3)
         self.assertIn('joint', judge.WEAK_FIRST)
+    def test_a_good_brake_that_slips_at_its_label(self):
+        """Development machine 5074: nothing wrong, the brake slips at 3.7 N.m where 3.6 is allowed. That is "cannot tell" at worst, not "weak brake"."""
+        k = judge.brake_mark((3.7, .185), True); self.assertEqual(k, 'CANNOT TELL'); self.assertEqual(judge.suspects(dict(why={}), {}, {}, dict(brake_slipped=True), dict(brake_nm=k)), [])
     def test_draws_differ_and_repeat(self): a, b = (hidden.draw('development', 7, 'weak brake') for _ in (0, 1)); self.assertEqual(a, b); self.assertLess(a['value'], 3.6)
 
 
@@ -176,7 +179,8 @@ class Published(unittest.TestCase):
         import hashlib; [self.assertEqual(hashlib.sha256((HERE / n).read_bytes()).hexdigest(), h, f'{n} changed after the confirmation machines were drawn: draw new ones') for n, h in self.frozen['rules'].items()]
     def test_every_listed_machine_is_scored_once(self):
         want = [x.split(' ', 1) for x in self.frozen['machines']]; self.assertEqual(sorted((int(n), k) for n, k in want), sorted((x['unit'], x['kind']) for x in self.r['rows'])); self.assertTrue(all(x['sha_as_announced'] for x in self.r['rows']))
-    def test_sets_are_apart(self): u = [{x['unit'] for x in r['rows']} for r in (self.dev, self.sel, self.r)]; self.assertFalse(u[0] & u[1] or u[0] & u[2] or u[1] & u[2])
+    def test_sets_are_apart(self):
+        old = json.loads((HERE / 'results/confirmation-first.json').read_text()); u = [x['unit'] for r in (self.dev, self.sel, old, self.r) for x in r['rows']]; self.assertEqual(len(u), len(set(u)))
     def test_counts_again_by_hand(self):
         """Right means |value - truth| within the stated half width, counted again here from the rows."""
         bad = {x['unit'] for x in self.r['rows'] for v in x['values'].values() if (v['truth'] < v['value'] - v['half'] if v['at_least'] else abs(v['value'] - v['truth']) > v['half'])}; self.assertEqual(len(bad), self.r['summary']['machines_with_a_wrong_value']['bad'])

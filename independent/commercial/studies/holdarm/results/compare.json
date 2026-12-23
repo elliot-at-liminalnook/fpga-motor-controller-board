@@ -27,7 +27,8 @@
     "seen_ms": 36.9
    },
    "kg": 0.0,
-   "usd": 0.0
+   "usd": 0.0,
+   "price": null
   },
   "brake on the joint, mayr Classic 120": {
    "coupling broken": {
@@ -51,7 +52,8 @@
     "seen_ms": 36.95
    },
    "kg": 2.66,
-   "usd": null
+   "usd": null,
+   "price": null
   },
   "brake on the joint, Kendrion BFK458-12": {
    "coupling broken": {
@@ -75,7 +77,8 @@
     "seen_ms": 36.9
    },
    "kg": 3.5,
-   "usd": null
+   "usd": null,
+   "price": null
   },
   "brake on the joint, ATO 30 N.m": {
    "coupling broken": {
@@ -99,7 +102,8 @@
     "seen_ms": 36.9
    },
    "kg": 1.8,
-   "usd": 150.0
+   "usd": 150.0,
+   "price": null
   },
   "brake on a 5:1 belt, mayr Lean 80": {
    "coupling broken": {
@@ -123,7 +127,8 @@
     "seen_ms": 37.1
    },
    "kg": 1.02,
-   "usd": null
+   "usd": null,
+   "price": null
   },
   "brake on a 5:1 belt, mayr Lean 90": {
    "coupling broken": {
@@ -147,7 +152,8 @@
     "seen_ms": 37.349999999999994
    },
    "kg": 1.21,
-   "usd": null
+   "usd": null,
+   "price": null
   },
   "brake on a 5:1 belt, ATO 8 N.m": {
    "coupling broken": {
@@ -171,7 +177,8 @@
     "seen_ms": 36.9
    },
    "kg": 1.65,
-   "usd": 244.0
+   "usd": 244.0,
+   "price": null
   },
   "second gear with its own brake": {
    "coupling broken": {
@@ -195,7 +202,8 @@
     "seen_ms": 39.89999999999999
    },
    "kg": 1.101,
-   "usd": null
+   "usd": null,
+   "price": null
   },
   "second gear, ATO 3.2 N.m brake": {
    "coupling broken": {
@@ -219,7 +227,8 @@
     "seen_ms": 39.95
    },
    "kg": 1.091,
-   "usd": 233.0
+   "usd": 233.0,
+   "price": null
   },
   "ratchet and pawl, KHK SRT3-50": {
    "coupling broken": {
@@ -243,7 +252,8 @@
     "seen_ms": 36.9
    },
    "kg": 3.07,
-   "usd": null
+   "usd": null,
+   "price": null
   },
   "spring takes 80 % of the load": {
    "coupling broken": {
@@ -267,7 +277,8 @@
     "seen_ms": Infinity
    },
    "kg": 0.6,
-   "usd": null
+   "usd": null,
+   "price": "EUR 41 + fittings"
   },
   "counterweight takes 80 %": {
    "coupling broken": {
@@ -291,7 +302,8 @@
     "seen_ms": Infinity
    },
    "kg": 9.394495412844037,
-   "usd": null
+   "usd": null,
+   "price": null
   },
   "end stops with dampers, ACE MC600": {
    "coupling broken": {
@@ -315,7 +327,8 @@
     "seen_ms": 36.9
    },
    "kg": 0.5,
-   "usd": null
+   "usd": null,
+   "price": null
   },
   "spring 80 % and mayr Lean 80 on a belt": {
    "coupling broken": {
@@ -338,8 +351,9 @@
     "broken": 0,
     "seen_ms": Infinity
    },
-   "kg": 1.02,
-   "usd": null
+   "kg": 1.62,
+   "usd": null,
+   "price": null
   }
  }
 }

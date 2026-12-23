@@ -22,11 +22,23 @@ class ByHand(unittest.TestCase):
         """Nothing can fall faster than g x the time without torque."""
         b = R.Bot('crouch', None); t = 5.2; b.go(t); before = b.state(); b.strike(t, 'left_knee', 'frozen', 'carry'); b.go(t + .035); z = b.state(); g = H.gap(t1=.028); self.assertLess(z['body_down'], g['speed'] + .08); self.assertLess(before['z'] - z['z'], g['sinks'] + .08 * .035)
     def test_energy_on_a_cut_branch(self):
-        """1/2 C V^2 of six drives down to 8 V is 4.9 J. At the watts really drawn that lasts as long as the simulation says, within 5 %."""
-        self.assertAlmostEqual(H.branch(1.), 6 * .5 * 1.2e-3 * (37.8**2 - 64), delta=.01)
+        """The bent knee pushes 34 N.m through 15:1 with 0.083 N.m/A and 0.024 ohm (openstack's motor list): 27 A, 27 W of copper heat. With small capacitors, 0.1 mF a drive, six drives store 0.41 J down to 8 V and die after 15 ms. Within 15 %."""
+        keep, R.CAP = R.CAP, 1e-4
+        try:
+            b = R.Bot('crouch', None); b.go(5.4); b.trace(1); b.strike(5.4, 'left_hip_yaw', 'frozen', 'carry'); b.go(5.405); nm = b.rows()['nm'][-1][:6]; m = R.S.MOTORS['M8325s']; watts = sum(1.5 * m['r'] * (x / R.RATIO / m['kt'])**2 for x in nm); t = 5.413
+            while not b.state()['dead_branches'] and t < 5.45: t += 2e-4; b.go(t)
+        finally: R.CAP = keep
+        hand = 6 * .5 * 1e-4 * (37.8**2 - 64) / watts; self.assertAlmostEqual((t - 5.413) / hand, 1, delta=.15); self.assertGreater(H.branch(watts), .045)      # with the real 1.2 mF they outlive the 45 ms they must hold
     def test_exact_limits(self):
         """Clopper and Pearson, from tables: 0 of 10 allows 30.8 %, 10 of 10 at least 69.2 %, 22 of 24 is 73.0 to 99.0 %."""
         self.assertAlmostEqual(T.bound(0, 10)[1], .3085, 3); self.assertAlmostEqual(T.bound(10, 10)[0], .6915, 3); lo, hi = T.bound(22, 24); self.assertAlmostEqual(lo, .730, 2); self.assertAlmostEqual(hi, .990, 2)
+
+
+    def test_a_falling_robot_cannot_hit_harder_than_its_height_allows(self):
+        """Tipped over like a rigid pole its spin is at most sqrt(2 m g h / I) = 4.6 per s. 1.45 m up (the head point) that is 6.7 m/s. Every saved fall must stay under it, and a real fall must come near half of it."""
+        b = H.body(); top = math.sqrt(2 * b['m'] * H.G * b['h'] / b['forward']) * 1.45
+        for r in T.load('final', 'confirmation'):
+            if r['fell'] is not None: self.assertLess(r['head'], top); self.assertGreater(r['head'], .2 * top)
 
 
 class Timing(unittest.TestCase):
@@ -52,7 +64,17 @@ class Kept(unittest.TestCase):
     """Failures found on the way, cut down."""
     def test_a_locked_leg_cannot_crouch(self):
         """The idea 'sink into a crouch' fells a robot that has one locked leg, because that leg keeps its length."""
-        b = R.Bot('stand', None); b.go(3.); b.strike(3., 'left_knee', 'frozen', 'settle', then='sink'); b.go(9.); self.assertGreater(b.state()['fell'], 0)
+        b = R.Bot('stand', None); b.go(3.); b.strike(3., 'left_knee', 'frozen', 'settle', then='sink'); b.go(9., stop=True); self.assertGreater(b.state()['fell'], 0)
     def test_braking_on_one_foot(self):
         b = R.Bot('step', None); t = air(b); b.go(t); b.strike(t, 'left_knee', 'frozen', 'brake'); self.assertFalse(b.go(t + 3, stop=True))
+class Page(unittest.TestCase):
+    def test_tables_are_the_saved_results(self): self.assertEqual(DOC.read_text(), T.fill(DOC.read_text()))
+    def test_fresh_robots(self):
+        for part, stream, n in (('final', 'confirmation', 40), ('wires', 'wiring', 40), ('kinds', 'extra', 40), ('after', 'extra', 40)): r = T.load(part, stream); self.assertEqual(len({x['u'] for x in r}), n); self.assertFalse([x for x in r if 'error' in x])
+    def test_finding_first_limits_last_no_private_paths(self):
+        t = DOC.read_text(); self.assertTrue(re.findall(r'^## (.*)', t, re.M)[-1].startswith('What this does not show'))
+        for f in [DOC, *Path(R.__file__).parent.rglob('*.*')]:
+            if f.suffix in ('.md', '.py', '.cpp', '.json'): self.assertNotIn('/ho' + 'me/', f.read_text(), f)
+
+
 if __name__ == '__main__': unittest.main()

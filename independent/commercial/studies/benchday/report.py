@@ -25,7 +25,13 @@ def counts(r):
     s = r['summary']; h = s['kinds'].get('healthy', {}); f = lambda x: f"{x['bad']} of {x['machines']}. The true share may be {share(x)}"
     return '\n'.join([f"- **Healthy machines: {sum(h.values())}.** Passed {h.get('right pass', 0)}, \"cannot tell\" {h.get('cannot tell', 0)}, stopped for nothing {h.get('needless stop', 0)}. Not passed: {f(s['healthy_not_passed'])}.",
         f"- **Trouble that passed unnoticed:** {f(s['trouble_passed'])}.", f"- **Machines with at least one value outside its stated range:** {f(s['machines_with_a_wrong_value'])}. Among the healthy ones {f(s['healthy_with_a_wrong_value'])}.",
-        f"- **Advice to buy overturned although the drive was good:** {f(s['overturned_for_nothing'])}."])
+        f"- **Arm lifted in step 7 although a part was bad:** {f(s['lifted_with_trouble'])}.", f"- **Advice to buy overturned although the drive was good:** {f(s['overturned_for_nothing'])}."])
+
+
+def first(r=None):
+    """The set before, and what it got wrong."""
+    rows = load('confirmation-first')['rows']; bad = [x for x in rows if x['kind'] not in ('healthy', *DRIVE)]; row = lambda name, x: f"| {name} | {len(x)} |"; W = lambda h: [x for x in bad if x['how'] == h]
+    return '\n'.join(['| In the first 95 | Machines |', '|---|---:|', row('Trouble passed unnoticed', W('silent')), row('Trouble answered with "cannot tell"', W('cannot tell')), row('Trouble stopped with the wrong suspect', W('stopped, wrong suspect')), row('Arm lifted although a part was bad', [x for x in bad if x['locked']]), row('A value outside its stated range', [x for x in rows if any(not v['right'] for v in x['values'].values())]), row('Healthy, but "cannot tell"', [x for x in rows if x['kind'] == 'healthy' and x['how'] == 'cannot tell'])])
 
 
 def values(r):
@@ -56,7 +62,7 @@ def marks(r=None):
 def overturn(r=None): return '\n'.join(['| If the bench shows | Then |', '|---|---|'] + [f"| {x['when'][0].upper() + x['when'][1:]} | {x['means']} |" for x in json.loads((HERE / 'marks.json').read_text())['overturn']])
 
 
-def tables(stream='confirmation'): r = load(stream); return {f.__name__: f(r) for f in (kinds, counts, values, locked, plan, marks, overturn)}
+def tables(stream='confirmation'): r = load(stream); return {f.__name__: f(r) for f in (kinds, counts, first, values, locked, plan, marks, overturn)}
 def place(text, t):
     for k, v in t.items():
         text, n = re.subn(rf'(<!-- {k} -->\n).*?(\n<!-- end {k} -->)', lambda m: m[1] + v + m[2], text, flags=re.S)

@@ -58,7 +58,15 @@ A value passes only if its whole range is inside. If the range straddles a mark,
 
 ## The blind rehearsal
 
-A separate program drew each machine and sealed it with a checksum. The kit ran in another process and got only what a bench shows. Rules were set on development and selection machines and then [frozen with checksums](../../../independent/commercial/studies/benchday/results/frozen.json). The 95 machines below were new, and each was run once.
+A separate program drew each machine and sealed it with a checksum. The kit ran in another process and got only what a bench shows. Rules were set on development and selection machines and then [frozen with checksums](../../../independent/commercial/studies/benchday/results/frozen.json).
+
+**We needed two rounds.** The first 95 new machines showed real mistakes:
+
+<!-- first -->
+
+<!-- end first -->
+
+The worst: a brake so slow that it never gripped while we watched gave "cannot tell", and the kit then lifted the arm. Now nothing is lifted before ratio, magnets, torque agreement, brake torque and brake delay were each measured and passed. We changed the rules, froze them again and drew 95 **other** machines. Only these count:
 
 <!-- kinds -->
 
@@ -90,7 +98,7 @@ LOCKNOTES
 
 Each became a small test before or with its fix.
 
-| Found while tuning | Now |
+| Found | Now |
 |---|---|
 | The drive ignored a silent robot computer, our stop board stopped the joint after 52 ms, and the kit said "the advice stands" | The drive alone must let go within 25 ms |
 | With a bent flange or an unusual gear the kit still stated arm weight, play and friction, wrongly | Values that rest on an instrument or model just found wrong are not stated |
@@ -98,6 +106,9 @@ Each became a small test before or with its fix.
 | Weak magnets pushed too little to test the brake, and the kit called the brake weak | "Cannot tell" |
 | The drive divides by a smoothed supply reading, so its power was off by some percent while the supply climbed | Corrected from the raw reading, register 0x00d |
 | Flange and drive disagreed, and the kit could not say which was wrong | The weighed arm decides |
+| *First 95:* a very slow brake gave "cannot tell", and the arm was lifted | "Not gripped after so many ms" is a finding. No lifting on "cannot tell" |
+| *First 95:* the brake test pushed before a slow brake had closed, and read 0 N·m | It waits 0.4 s |
+| *First 95:* a brake of 1 N·m was blamed on the wiring | A shaft that turns in step 1 means a weak brake |
 
 ## Run it
 
@@ -114,6 +125,7 @@ The link to a real drive is [hardware.py](../../../independent/commercial/studie
 
 ## What this does not show
 
+- **That the coupling holds a brake stop.** The day loads it to the "highest flange torque seen" that the kit prints. A planned stop can put [84 N·m](../../../independent/commercial/joint/outside/PARTS.md) on it. In the first round a coupling that gave way at 36 N·m passed steps 0 to 6. Only step 7 showed it, by a stop that was too long.
 - **Real hardware.** The hidden machines come from the same kind of model as the fits, except the "other form" ones. The small errors above are therefore a best case.
 - **Trouble we did not think of.** We chose the thirteen kinds and their sizes. Two troubles at once were not played.
 - **That a pass means safe.** A pass says that the parts match their labels within the marks, on this one joint, on one day.

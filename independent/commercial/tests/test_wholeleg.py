@@ -8,7 +8,7 @@ from independent.commercial.joint.host import EVERY
 from independent.commercial.joint.outside import data
 from independent.commercial.joint.parts import Fault
 from independent.commercial.openstack import robot as rb
-from independent.commercial.studies.wholeleg import body as B, rig as R, study as S
+from independent.commercial.studies.wholeleg import body as B, page as PG, rig as R, study as S
 G = 9.81; TOP = Path(S.HERE).parents[1]; DOC = TOP.parents[1] / 'docs/independent-commercial/topics/WHOLELEG.md'
 
 
@@ -86,7 +86,11 @@ class Mechanics(unittest.TestCase):
         self.assertFalse(go(.85)); self.assertTrue(go(1.15))
 
     def test_a_slow_topple_is_not_called_standing(self):
-        r = dict(fell=False, error=None, still=False, reach_mm=-20., drift_deg=.1, sunk_mm=12.); self.assertEqual(S.ended(r), 'stands'); self.assertEqual(S.ended({**r, 'reach_mm': -75.}), 'tipping'); self.assertEqual(S.ended({**r, 'drift_deg': 1.}), 'tipping')
+        r = dict(fell=False, error=None, still=False, reach_mm=-20., drift_deg=.1, sunk_mm=12.); self.assertEqual([PG.ended({**r, **x}) for x in ({}, dict(reach_mm=-75.), dict(drift_deg=1.), dict(drift_deg=5., still=True), dict(error='x'), dict(fell=True))], ['stands', 'tipping', 'rocks', 'stands', 'error', 'fell'])
+
+    def test_a_rocking_leg_is_not_at_rest(self):
+        """Seen: a locked leg rocks 7 degrees once in about 2 s. At the end of a swing it is slow for longer than 0.1 s, and the run was ended there as 'at rest'. By hand it is under STILL for 2 STILL / (A w^2), and w^2 = 8 / s^2: a swing over 1.8 degrees cannot be taken for rest."""
+        self.assertLess(2 * R.STILL / (math.radians(1.8) * 8), R.QUIET_S)
 
     def test_the_masses_come_from_the_robot(self):
         s = B.shape(); self.assertAlmostEqual(2 * sum(s[n]['m'] for n in ('body', 'thigh', 'shin', 'foot')), s['robot_kg'], places=6); self.assertAlmostEqual(s['robot_kg'], 43.52, delta=.01)
@@ -140,10 +144,10 @@ class Whole(unittest.TestCase):
 
 class Page(unittest.TestCase):
     def test_every_table_comes_from_the_stored_results(self):
-        t = DOC.read_text(); self.assertEqual(S.fill(t, S.table()), t)
+        t = DOC.read_text(); self.assertEqual(PG.fill(t, PG.table()), t)
 
     def test_nothing_is_missing(self):
-        d = S.load('fault-confirmation'); legs = {r['leg'] for r in d['rows']}; self.assertEqual(len(legs), d['legs'])
+        d = PG.load('fault-confirmation'); legs = {r['leg'] for r in d['rows']}; self.assertEqual(len(legs), d['legs'])
         for l in legs:
             x = [(r['case'], r['joint'], r['stop']) for r in d['rows'] if r['leg'] == l]
             if x[0][0] != 'run up': self.assertEqual(len({y for y in x if y[0] not in ('undisturbed', 'planned stop')}), len(S.tries()))

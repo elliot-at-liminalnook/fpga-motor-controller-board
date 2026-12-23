@@ -1,6 +1,6 @@
 {
  "label": "OUR SIMULATION played the hardware, with the maker's control source and our patches executed inside. No measurement",
- "made_utc": "2026-12-23 18:47:03",
+ "made_utc": "2026-12-23 19:18:42",
  "stream": "selection",
  "joint_final": false,
  "machines": 32,
@@ -90,7 +90,7 @@
     "wrong": 0,
     "middle_error": 0.011031893276478688,
     "worst_error": 0.011460217088748115,
-    "middle_range": 0.1
+    "middle_range": 0.05
    },
    "f0": {
     "stated": 17,
@@ -186,8 +186,8 @@
    "at_most": 0.39303776899708265
   },
   "prediction_healthy": {
-   "repeat the reading outside": 1,
-   "survived on this one joint": 5
+   "survived on this one joint": 5,
+   "repeat the reading outside": 1
   },
   "overturned": {
    "bad": 5,
@@ -241,26 +241,26 @@
   "joint/outside/supply.py": "52ce82108081a08d",
   "joint/outside/tune.py": "0d11e58568ecf329",
   "joint/parts.py": "41e783d510aecad5",
-  "joint/predict.py": "c635710de9803272",
+  "joint/predict.py": "c69e5ca402972d33",
   "joint/predictions/first-heavy-joint.json": "071f558083b79e64",
   "joint/recorder.py": "c13e738619e44943",
-  "joint/run.py": "95e6ebe48bfa2bdb",
+  "joint/run.py": "d33f2ae5f5c72f97",
   "studies/benchday/__init__.py": "b5a1f8e306f8a059",
   "studies/benchday/build.py": "2a4cb11e24f3e41b",
-  "studies/benchday/fits.py": "faf7279b759978a0",
+  "studies/benchday/fits.py": "81e60f4744cacfeb",
   "studies/benchday/hardware.py": "65cece71dc840c97",
   "studies/benchday/hidden.py": "201d442e4e657894",
   "studies/benchday/host_more.cc": "6216ed0e64c65816",
   "studies/benchday/inductance.py": "d387fb172d3cfee0",
-  "studies/benchday/judge.py": "46753f5c1cc7180e",
+  "studies/benchday/judge.py": "b02be5307f3c077b",
   "studies/benchday/kit.py": "e9742058566fdf3a",
-  "studies/benchday/marks.json": "524ec6236933a5d7",
+  "studies/benchday/marks.json": "95f8d110c5ccfc1f",
   "studies/benchday/player.py": "1c230a551bed846a",
-  "studies/benchday/record.py": "7891ae820c99818e",
+  "studies/benchday/record.py": "b5b823179597be3c",
   "studies/benchday/report.py": "8304c35ae94181b9",
   "studies/benchday/rig.py": "75b47f74b84cfd8b",
-  "studies/benchday/score.py": "72fbd8803a720e6a",
-  "studies/benchday/steps.py": "1478ab317fb263f1"
+  "studies/benchday/score.py": "15df28b3845551f1",
+  "studies/benchday/steps.py": "e6fd2e281f64d785"
  },
  "rows": [
   {
@@ -649,7 +649,7 @@
     },
     "brake_nm": {
      "value": 2.5038881130716018,
-     "half": 0.2503888113071602,
+     "half": 0.1251944056535801,
      "truth": 2.5307228081626127,
      "right": true,
      "at_least": false
@@ -2954,7 +2954,7 @@
     },
     "brake_nm": {
      "value": 2.2403816514073562,
-     "half": 0.22403816514073563,
+     "half": 0.11201908257036781,
      "truth": 2.2663545667422986,
      "right": true,
      "at_least": false

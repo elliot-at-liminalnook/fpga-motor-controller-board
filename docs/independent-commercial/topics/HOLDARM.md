@@ -1,6 +1,11 @@
-# Holding the arm when the one holding part breaks
+# A careful handover saves the arm from a dead brake. A broken gear needs a second brake on the arm's side
 
-HEADLINE
+Our own stop board used to tell a healthy drive to let go although the brake did not hold. We changed the order: the drive now gives up the load slowly and takes it back if the arm sinks. That is only software. It cannot help when a gear slips or a coupling breaks, because then the drive and its brake are both cut off from the arm. For that the arm needs something that holds **after** the gears.
+
+<!-- short -->
+<!-- /short -->
+
+**Advice for a heavy arm joint:** build in the handover, add a second gear with its own small brake on the arm's side, and keep padded end stops as the last resort.
 
 Everything here is **our simulation** around the maker's drive program, which was really executed. Nothing was built or measured. The virtual joint was still under review when these runs were made.
 
@@ -18,7 +23,7 @@ Everything here is **our simulation** around the maker's drive program, which wa
 The old stop board closed the brake and switched the drive off 45 ms later, whether the brake held or not. The new program, in the board and the robot computer:
 
 1. Close the brake. The drive goes on holding.
-2. After about 95 ms, once the motor is still, lower the drive's torque limit to nothing over 100 ms.
+2. After 180 ms, once the motor is still and the arm has finished one whole swing on its gear, lower the drive's torque limit to nothing over 100 ms.
 3. Watch the arm **after the gears** and the motor angle.
 4. The arm stays: the brake has it, the drive lets go.
 5. The arm sinks: the drive takes the load back and the board calls for help. If there is a second holder it closes now, and step 2 is tried once more.
@@ -27,7 +32,7 @@ The old stop board closed the brake and switched the drive off 45 ms later, whet
 
 ## What breaks, and what then happens
 
-HOLDTEXT
+Sixteen machines never used before, one random moment each. "As old" means that nobody ordered a stop, so the handover plays no part.
 
 <!-- holding -->
 <!-- /holding -->
@@ -36,25 +41,38 @@ HOLDTEXT
 
 ## A drive that breaks during the handover
 
-INSIDETEXT
+Twelve kinds of drive fault, planted while the board waits, while the torque goes down, and while the drive keeps an arm whose brake is dead. With the old board the drive was already off at all three moments, so this is the price of the handover.
 
 <!-- inside -->
 <!-- /inside -->
 
 ## Ways to hold the arm after the gears
 
-WAYSTEXT
+The same broken coupling and the same slipping gear on 300 machines, in a small model of the arm alone. "Middle" is the middle machine. The brake must catch an arm that is already falling, so **speed matters more than torque**: a strong but slow brake on the joint itself lets the hand drop further than a small fast one behind a gear.
 
 <!-- ways -->
 <!-- /ways -->
 
 Masses and torques are makers' numbers, except: 0.45 kg for belt and pulleys, 0.6 kg for the spring and 0.5 kg for the dampers are estimates. "Ask" means the maker publishes no price. Sources: [parts.py](../../../independent/commercial/studies/holdarm/parts.py).
 
-ADVICE
+**What each one is good for**
+
+- **Second gear with a small brake** (our choice): the shortest drop of the brakes. It is a path of its own: gear, coupling and brake. The price is about 0.6 N·m of extra friction, and play: the arm can sink by up to 2 cm at the hand when it takes over. It is the same kind of gear as the first, so a design flaw in that gear would hit both.
+- **Brake on a toothed belt:** nearly as good, no play, a different kind of part. The belt needs room, and we have not checked its teeth.
+- **Ratchet** (a toothed wheel and a hook that falls in): short drop, but it only holds one way, it hits hard, and it must be lifted before the arm can go down again. No price found that we could check.
+- **Spring or counterweight:** carries most of the load all the time, so a slipping gear hardly matters and the motor stays cooler. It does not stop an arm that has come loose. The counterweight for this arm weighs over 9 kg.
+- **End stops with dampers:** the arm still falls, but not into the robot. Cheap, needs no signal, and works when everything else has failed. Build them in anyway.
+
+**What the advice costs, for one joint**
+
+<!-- cost -->
+<!-- /cost -->
+
+The second brake needs its own switch with two keys: it stays open only while the stop board **and** the robot computer both allow it. That is why it also helps when the stop board is stuck at "run".
 
 ## The whole fault list with the recommended arrangement
 
-WHOLETEXT
+The joint's 88 faults on 8 of the same new machines, with the handover and the second gear and brake.
 
 <!-- whole -->
 <!-- /whole -->
@@ -67,4 +85,11 @@ WHOLETEXT
 
 ## What this does not show
 
-LIMITS
+- **Real parts.** Friction, play, stiffness, belt and gear strength are estimates. The makers' times were measured on their test benches, not on a falling arm.
+- **A safe rate.** Sixteen good machines out of sixteen still allow 17 % bad ones (exact limit, 95 %).
+- **What happens while the drive keeps the arm.** It gets warm, and somebody must support the arm. We watched for less than a second, not for minutes.
+- **Two holders dead at once and then a broken drive.** The arm falls.
+- **A stop board stuck at "run":** the arm is held, but the drive stays powered until somebody pulls the plug.
+- **An arm that is lifted or pushed by a person** during the handover was tested only where the random moments happened to hit it.
+- **A low rate of false closings of the second brake.** Healthy work was played for seconds, not hours.
+- **The final joint.** The joint's code was still under review. Every stored row carries the hash of the code it used, so the run can be repeated.

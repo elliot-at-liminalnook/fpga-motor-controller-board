@@ -105,6 +105,10 @@ class Page(unittest.TestCase):
         page = report.PAGE.read_text()
         for name, text in report.tables().items(): self.assertIn(text, page, f'table {name}: python3 -B -m independent.commercial.studies.holdarm.report')
 
+    def test_small_model_against_the_full_joint(self):
+        """compare.py has no drive and no gear. Its middle drop for a broken coupling must be within 35 % of the full joint's."""
+        d = json.loads((report.R / 'compare.json').read_text())['ways'][study.PICK]['coupling broken']['middle_mm']; v = [r['beyond_mm'] for r in report.rows('hold') if r['way'] == study.PICK and r['case'] == 'coupling broken']; self.assertGreaterEqual(len(v), 8); self.assertLess(abs(d / float(np.median(v)) - 1), .35, (d, np.median(v)))
+
     def test_scoring_machines_are_new(self):
         rows = report.rows('hold', 'confirmation'); self.assertTrue(rows); self.assertGreaterEqual(min(r['machine'] for r in rows), 300)      # joint/ used 0 to 27
         self.assertEqual(len({(r['joint'], r['ours']) for r in rows}), 1, 'rows of different programs in one table')

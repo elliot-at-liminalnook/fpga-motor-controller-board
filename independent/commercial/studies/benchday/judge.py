@@ -53,7 +53,7 @@ def suspects(d, v, a, fact, marks):
     why = d['why']; out = []; P = MARKS['alarms']; bad = lambda k: marks.get(k) == 'OUTSIDE'
     if a.get('volt_jumps_v', 0) > P['volt_jumps_v']['most'] or a.get('sag_v', 0) > P['sag_v']['most']: out.append(('the supply voltage moves', ['noisy supply']))
     if why.get('look') is not None: out.append(('no proper answer: ' + str(why['look']), ['wiring']))
-    weak = fact.get('brake_slipped') and marks.get('brake_nm') != 'PASS'
+    weak = fact.get('brake_slipped') and marks.get('brake_nm') == 'OUTSIDE'
     if weak: out.append(('the closed brake slipped', ['weak brake']))
     elif why.get('winding') is not None and 'not done' not in why['winding']: out.append(('winding step ended: ' + why['winding'], ['wiring', 'swapped lead']))
     stopped = lambda s: why.get(s) is not None and 'not done' not in why[s]
