@@ -2,9 +2,9 @@
  "command": "bin/light python3 -B studies/fresh2/published.py",
  "label": "stored results read again; no simulation was repeated",
  "count": {
-  "holds": 14,
-  "condition missing": 9,
-  "does not hold": 2
+  "holds": 11,
+  "condition missing": 13,
+  "does not hold": 1
  },
  "rows": [
   {
@@ -106,7 +106,7 @@
     3858
    ],
    "verdict": "holds",
-   "remark": ""
+   "remark": "Better written as $2,900 to $3,900"
   },
   {
    "page": "RECOMMENDATION.md",
@@ -166,7 +166,7 @@
     6.8
    ],
    "verdict": "does not hold",
-   "remark": "Our own stored runs hold a worse one: 102 mm on moteus. The 86 and 8 come from a reviewer whose runs are not in the table"
+   "remark": "Our own stored runs hold a worse one: 102 mm on moteus, once in 960 runs. There Revision E reached 7 mm. The 86 and 8 come from a reviewer whose runs are not in the table. Over both sets the worst are 102 and 8"
   },
   {
    "page": "RECOMMENDATION.md",
@@ -183,32 +183,49 @@
     "Revision E newest, monitor": [
      118,
      240
-    ]
+    ],
+    "both_rules_late": {
+     "after_2_ms": 45,
+     "slowest_ms": 94,
+     "worst_past_plan_mm": 103
+    }
    },
    "verdict": "condition missing",
-   "remark": "True for the voltage rule alone. With both of our rules, as in the virtual joint, moteus noticed 197 of 240 and missed 18%"
+   "remark": "True for the voltage rule alone. With both of our rules, as in the virtual joint, moteus noticed 197 of 240 and missed 18%. That does not make the 197 safe: 45 were noticed after more than 2 ms, and the worst hand ended 103 mm past its plan"
   },
   {
    "page": "WHERE-CUSTOM.md",
    "published": "52 mm on moteus as sold, 19 mm with our check, 17 mm on Revision E",
-   "stored": [
-    52.0,
-    19.0,
-    16.5
-   ],
+   "stored": {
+    "brake_20_ms": [
+     52.0,
+     19.0,
+     16.5
+    ],
+    "brake_32_ms": [
+     49.8,
+     46.4
+    ]
+   },
    "verdict": "condition missing",
-   "remark": "The row does not say that this too is a 20 ms brake"
+   "remark": "Also with a 20 ms brake. With 32 ms the last two become 50 and 46 mm in the later study, on other machines"
   },
   {
    "page": "WHERE-CUSTOM.md",
    "published": "At half voltage: 45, 39 and 17 mm",
-   "stored": [
-    45.3,
-    39.1,
-    17.1
-   ],
-   "verdict": "holds",
-   "remark": ""
+   "stored": {
+    "brake_20_ms": [
+     45.3,
+     39.1,
+     17.1
+    ],
+    "brake_32_ms": [
+     92.3,
+     52.5
+    ]
+   },
+   "verdict": "condition missing",
+   "remark": "Also with a 20 ms brake. With 32 ms the last two become 92 and 53 mm in the later study"
   },
   {
    "page": "WHERE-CUSTOM.md",
@@ -237,8 +254,8 @@
     106,
     53
    ],
-   "verdict": "holds",
-   "remark": "Six machines. The virtual joint gives other numbers because it counts from a planned stop"
+   "verdict": "condition missing",
+   "remark": "The page does not say that these are six moteus machines and four of Revision E"
   },
   {
    "page": "RECOMMENDATION.md",
@@ -281,17 +298,25 @@
     18.17995833333333
    ],
    "verdict": "holds",
-   "remark": ""
+   "remark": "Our store does not say how many different machines the 160 cases come from"
   },
   {
    "page": "RECOMMENDATION.md",
    "published": "Our outside board takes 9 to 65 ms",
-   "stored": [
-    84.12,
-    367.16
-   ],
-   "verdict": "does not hold",
-   "remark": "That range is for a slipped angle sensor in an early study. For weak wrong voltages the outside board took up to 367 ms, and missed one of 960"
+   "stored": {
+    "stop_board_slowest_ms": {
+     "8:1": 59.502,
+     "15:1": 85.799
+    },
+    "watcher_with_sensors": {
+     "noticed": 959,
+     "runs": 960,
+     "half_within_ms": 0.84,
+     "slowest_ms": 367
+    }
+   },
+   "verdict": "condition missing",
+   "remark": "That range is for a slipped angle sensor. For a weak wrong voltage the same kind of board, which has no current sensors, took up to 86 ms. A watcher with its own current and shaft sensors, not designed yet, noticed half within 0.8 ms, but took 367 ms at worst and missed 1 of 960"
   },
   {
    "page": "RECOMMENDATION.md",
@@ -311,10 +336,13 @@
     "wait10": 159,
     "wait20": 98,
     "wait30": 17,
-    "corner110_80_10": 111
+    "corner90_80_10": 114,
+    "corner90_120_10": 159,
+    "corner110_80_10": 111,
+    "corner110_120_10": 160
    },
    "verdict": "condition missing",
-   "remark": "For the nominal spring and damper. With 10% more stiffness and 20% less damping it caught 111 of 160 at 10 ms"
+   "remark": "For the nominal spring and damper. With 20% less damping it caught only 111 to 114 of 160 at 10 ms, with a stiffer or a softer spring"
   },
   {
    "page": "RECOMMENDATION.md",
@@ -341,11 +369,13 @@
    "published": "It passed 46 of 48 simulated fingers in one noise test and 40 of 48 in another",
    "stored": [
     46,
-    46,
-    40
+    40,
+    {
+     "different_fingers": 12
+    }
    ],
-   "verdict": "holds",
-   "remark": ""
+   "verdict": "condition missing",
+   "remark": "It is 12 different simulated fingers, each on four objects, not 48 fingers"
   }
  ]
 }

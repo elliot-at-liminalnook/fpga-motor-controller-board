@@ -2,13 +2,17 @@
 
 It does not download or compile anything: that was done by hand in a closed-off copy, and results/clean.json holds the log. The two tests that run the
 joint are skipped when the drive program is not built. Hand calculation and simulation must agree within 10%."""
-import json, re, subprocess as sp, sys, tempfile, unittest
+import json, math, re, subprocess as sp, sys, tempfile, unittest
 from pathlib import Path
 TOP = Path(__file__).resolve().parents[1]; ROOT = TOP.parents[1]; sys.path.insert(0, str(ROOT))
-from independent.commercial.studies.fresh2 import again, fix_paths, licences, published, start, watch
+from independent.commercial.studies.fresh2 import again, every, fix_paths, licences, published, start, tables, watch
 HERE = TOP / 'studies/fresh2'; DOC = ROOT / 'docs/independent-commercial'; PAGE = DOC / 'topics/USEIT.md'; LIB = TOP / 'build/joint/image/joint_x1.so'
-STORED = json.loads((HERE / 'results/watch.json').read_text()); CLEAN = json.loads((HERE / 'results/clean.json').read_text()); NUM = json.loads((HERE / 'results/numbers.json').read_text()); AGAIN = json.loads((HERE / 'results/again.json').read_text())
+STORED = json.loads((HERE / 'results/watch.json').read_text()); CLEAN = json.loads((HERE / 'results/clean.json').read_text()); EVERY = json.loads((HERE / 'results/every.json').read_text()); NUM = json.loads((HERE / 'results/numbers.json').read_text()); AGAIN = json.loads((HERE / 'results/again.json').read_text())
 MINE = [*HERE.glob('*.py'), *HERE.glob('results/*'), TOP / 'README.md', TOP / 'NOTICE.md', PAGE, Path(__file__)]
+
+
+def hand_words(r): lo, hi = (round(100 * v) for v in (min(r), max(r))); return f'between {abs(lo)}% {"low" if lo < 0 else "high"} and {hi}% high'
+def spread_words(a, here): return f'{sum(round(v) < round(here) for v in a)} got less far than {here:.0f} mm and {sum(round(v) > round(here) for v in a)} got further. The range is {min(a):.0f} to {max(a):.0f} mm.'
 
 
 def table(name): return re.search(rf'<!-- table {name} -->\n(.*?)<!-- end -->', PAGE.read_text(), re.S)[1]
@@ -38,20 +42,65 @@ class Start(unittest.TestCase):
         for t in pages: self.assertIn(f"{c['total_s']} seconds", t); self.assertIn(f"{b['minutes_shown']} minutes", t)
         s = CLEAN['every_suite']; self.assertEqual(s['passed'] + s['passed_with_skips'] + s['failed'], s['suites']); self.assertEqual(sum(map(len, s['failed_because'].values())), s['failed'])
         self.assertIn(f"{s['suites'] - s['failed']} of {s['suites']} suites had no failure. {s['passed_with_skips']} of those skipped", pages[1]); self.assertIn(f"{CLEAN['faults_played_from_the_small_copy']['listed']} faults", pages[0])
+        self.log_adds_up(CLEAN)
         self.assertIn(f"{c['git_mb'] + c['files_mb']} MB in all", pages[0]); self.assertIn(f"{c['git_mb_when_the_server_ignores_the_filter'] + c['files_mb']} MB", pages[0]); self.assertIn(f"about {c['later_runs_s']} s", pages[0])
 
 
+    def log_adds_up(self, c):
+        """Numbers typed in by hand must at least agree with each other. 2,100 s of compiling once passed beside a total of 34 s."""
+        for x in (c['small_copy'], c['busy_day']): self.assertLessEqual(x['fetch_s'] + x['compile_s'], x['total_s'])
+        p = c['faults_played_from_the_small_copy']; self.assertEqual(p['played'] + len(p['refused_with_a_message']), p['listed']); h = c['home_paths']; self.assertLessEqual(h['in_the_two_folders'], h['files']); self.assertIn(f"{h['files']} files on this branch hold the home folder of one person, {h['in_the_two_folders']} of them", PAGE.read_text())
+
+    def test_planted_errors_in_the_log_are_caught(self):
+        for where, key, bad in (('small_copy', 'compile_s', 2100), ('faults_played_from_the_small_copy', 'played', 12)):
+            c = json.loads(json.dumps(CLEAN)); c[where][key] = bad
+            with self.subTest(key), self.assertRaises(AssertionError): self.log_adds_up(c)
+
+    def test_page_says_where_boost_came_from(self): self.assertIn('no Boost package installed', PAGE.read_text()); self.assertIn('no Boost package installed', (TOP / 'README.md').read_text()); self.assertNotIn('only Arch packages', PAGE.read_text())
+
+
 class Watch(unittest.TestCase):
+    @staticmethod
+    def run_of(q, plan, end=1.):
+        """A made-up run: q and plan are functions of time, the fault strikes at 0.5 s."""
+        import numpy as np
+        t = np.arange(0, end, .001)
+        class A: t_fault = .5; trace = {'t': t, 'j0.q': np.array([q(x) for x in t]), 'j0.plan': np.array([plan(x) for x in t]), 'j0.qd': np.ones(len(t))}; log = [(.5, 0, 'x')]; label = ''; machines = [dict(load=dict(hand_m=.4))]
+        return A
+
     def test_numpy_true_can_be_stored(self):
         """--save failed on NumPy's own kind of true."""
         import numpy as np
-        class A: t_fault = 0.; trace = {'t': np.arange(2.), 'j0.q': np.zeros(2), 'j0.qd': np.ones(2)}; log = [(0., 0, 'x')]; label = ''
-        json.dumps(watch.numbers(A, A, {'held': np.bool_(True), 'mm': np.float64(1)}, {}, 'other', 'lower'))
+        a = self.run_of(lambda t: 0., lambda t: 0.); json.dumps(watch.numbers(a, a, {'held': np.bool_(True), 'mm': np.float64(1)}, {}, 'other', 'lower'))
+
+    def test_ending_on_known_answers(self):
+        """'Not stopped' is not 'fell': the first version said that for 17 faults whose arm had just finished its move."""
+        plan = lambda t: -.5; e = lambda q, held=False: watch.ending(self.run_of(q, plan), dict(held=held))
+        self.assertEqual(e(lambda t: -.51)[0], 'finished'); self.assertAlmostEqual(e(lambda t: -.51)[1], 4); self.assertEqual(e(lambda t: -.55)[0], 'fell'); self.assertEqual(e(lambda t: -.45)[0], 'left'); self.assertEqual(e(lambda t: -.55, True)[0], 'stopped')
+        self.assertEqual(e(lambda t: -.5 - .5 * (t - .98) * (t > .95))[0], 'fell')                                    # close to the plan, but on its way past it
+
+    def test_words_that_the_user_reads(self):
+        z = dict(moved_mm=102., swings_mm=[90., 110.]); w = lambda how, ev=(), asked=False: watch.verdict(dict(ending=how, events=ev, stop_ordered=asked, off_plan_mm=700., frozen=z, planned_stop=dict(moved_mm=63., swings_mm=[40., 60.])))
+        for how, ev, asked, has, not_ in (('stopped', [[0, 'x']], False, 'STOPPED. The furthest', 'FELL'), ('finished', [], False, 'NOBODY NOTICED', 'FELL'), ('finished', [[1, 'x']], False, 'NOT STOPPED', 'NOBODY'), ('finished', [], True, 'DID NOT WORK', 'NOBODY'), ('fell', [], False, 'FELL', 'arm STOPPED'), ('left', [], False, 'above its plan', 'FELL')):
+            with self.subTest(how=how, ev=ev, asked=asked): self.assertIn(has, w(how, ev, asked)); self.assertNotIn(not_, w(how, ev, asked))
+        self.assertIn('around 100 mm, and around 50 mm', w('stopped'))
+
+    def said(self, *argv):
+        import contextlib, io, unittest.mock as mock
+        o = io.StringIO()
+        with mock.patch.object(sys, 'argv', ['watch', *argv]), contextlib.redirect_stdout(o): watch.main()
+        return o.getvalue()
+
+    @unittest.skipUnless(LIB.exists(), 'the drive program is not built: studies/fresh2/start.py')
+    def test_guide_says_the_right_thing_for_one_of_each(self):
+        for argv, has, not_ in (([watch.FAULT], 'The arm STOPPED', 'FELL'), (['winding hot'], 'NOBODY NOTICED', 'FELL'), (['gear slips'], 'It FELL', 'The arm STOPPED'), (['brake does not grip', '--then-stop'], 'It FELL', 'The arm STOPPED')):
+            with self.subTest(argv): o = self.said(*argv); self.assertIn(has, o); self.assertNotIn(not_, o)
 
     def test_hand_calculation_against_an_exact_case(self):
         """No gravity, no friction, instant grip: v squared over twice the slowing. 10 rad/s, 100 rad/s2, 0.4 m gives 200 mm."""
-        m = dict(joint=dict(gear=dict(ratio=1, fric_fixed_nm=0, fric_load=0), motor=dict(rotor_j=0)), load=dict(j=1, gravity_nm=0, hand_m=.4), brake=dict(grip_s=0, nm=100)); self.assertAlmostEqual(watch.by_hand(m, 10, 0), 200)
+        m = dict(joint=dict(gear=dict(ratio=1, fric_fixed_nm=0, fric_load=0, k_nm_rad=math.inf), motor=dict(rotor_j=0)), load=dict(j=1, gravity_nm=0, hand_m=.4), brake=dict(grip_s=0, nm=100)); self.assertAlmostEqual(watch.by_hand(m, 10, 0), 200)
         m['brake']['grip_s'] = .01 / .88; self.assertAlmostEqual(watch.by_hand(m, 10, 0), 240)
+        m['joint']['gear']['k_nm_rad'] = 1000; self.assertAlmostEqual(watch.by_hand(m, 10, 0), 280)                   # 1 kg.m2 slowed at 100 rad/s2 twists 1000 N.m/rad by 0.1 rad: 40 mm
 
     def test_stored_run_agrees_with_the_hand_calculation(self): self.assertLess(abs(STORED['by_hand_mm'] / STORED['frozen']['moved_mm'] - 1), .10)
 
@@ -60,6 +109,22 @@ class Watch(unittest.TestCase):
         a, b, x, y = watch.play(); d = watch.numbers(a, b, x, y, watch.FAULT, watch.JOB)
         self.assertTrue(x['held']); self.assertLess(abs(d['by_hand_mm'] / x['moved_mm'] - 1), .10); self.assertAlmostEqual(x['moved_mm'], STORED['frozen']['moved_mm'], delta=1, msg='the joint has changed: run watch --save and write USEIT.md again')
         self.assertEqual([e[1] for e in d['events']], [e[1] for e in STORED['events']])
+
+    def test_hand_calculation_on_machines_that_chose_nothing(self):
+        """One machine was not enough: without the gear's twist the hand value fitted the nominal machine within 1% and read up to 16% low on others."""
+        m = EVERY['machines']; self.assertEqual(sorted(m), sorted(str(u[1]) for u in every.MACHINES)); r = [v['by_hand_mm'] / v['moved_mm'] - 1 for v in m.values()]; self.assertLess(max(map(abs, r)), .10); t = PAGE.read_text()
+        self.assertEqual({v['ending'] for v in m.values()}, {'stopped'}); a = [v['moved_mm'] for v in m.values()]; here = STORED['frozen']['moved_mm']
+        self.assertIn(hand_words(r), t); self.assertIn(spread_words(a, here), t)
+
+    @unittest.skipUnless(LIB.exists(), 'the drive program is not built: studies/fresh2/start.py')
+    def test_one_stored_machine_again(self):
+        u = every.MACHINES[0]; r, score = every.one((watch.FAULT, watch.AT), u); self.assertAlmostEqual(score(r)['moved_mm'], EVERY['machines'][str(u[1])]['moved_mm'], delta=1)
+
+    def test_every_listed_fault_has_a_stored_ending(self):
+        """The guide's words for all 57 come from this file, and the page counts them."""
+        from independent.commercial.joint.cases import FAULTS
+        e = EVERY['faults']; self.assertEqual(sorted(e), sorted(FAULTS)); p = CLEAN['faults_played_from_the_small_copy']; self.assertEqual([len(e), sum(v['ending'] != 'refused' for v in e.values())], [p['listed'], p['played']]); self.assertEqual(sorted(k for k, v in e.items() if v['ending'] == 'refused'), p['refused_with_a_message'])
+        self.assertIn(f"{p['listed']} faults", PAGE.read_text()); self.assertIn(f"{p['played']} play", PAGE.read_text()); n = sum(v['ending'] == 'finished' for v in e.values()); self.assertIn(f'For {n} faults the guide said that the arm fell', PAGE.read_text())
 
     def test_a_moment_after_the_job_is_refused(self):
         """`--job short` at the usual 0.75 s once ended in a NumPy error: that job is over by then."""
@@ -83,7 +148,6 @@ class Watch(unittest.TestCase):
 
 class Pages(unittest.TestCase):
     def test_event_and_stop_tables(self):
-        from independent.commercial.studies.fresh2 import tables
         for n, t in tables.made().items():
             with self.subTest(n): self.assertEqual(table(n), t)
 
@@ -137,12 +201,26 @@ class Numbers(unittest.TestCase):
     def test_a_moved_number_would_show(self): self.assertGreater(abs(40 - 33), again.allowed(33)); self.assertLessEqual(abs(33.9 - 33), again.allowed(33))
 
     def test_work_again(self):
-        self.assertEqual(len(published.ROWS), 25); again = published.work()
-        for old, new in zip(NUM['rows'], again):
-            with self.subTest(old['published'][:40]):
-                if new['verdict'] == 'no source in this copy': continue
-                self.assertEqual(json.loads(json.dumps(new['stored'])), old['stored'])
-        self.assertEqual(sum(NUM['count'].values()), 25)
+        self.assertEqual(len(published.ROWS), 25); self.same(NUM['rows'], published.work()); self.assertEqual(sum(NUM['count'].values()), 25); self.assertEqual({v: sum(r['verdict'] == v for r in NUM['rows']) for v in NUM['count']}, NUM['count'])
+
+    def same(self, old, new):
+        """Value, sentence, verdict and remark. The first version compared only the value, so a turned verdict and a changed page both passed."""
+        self.assertEqual(len(old), len(new))
+        for a, b in zip(old, new):
+            if b['verdict'] == 'no source in this copy': continue
+            self.assertNotEqual(b['verdict'], 'page changed', f"{b['page']} no longer says '{b['published'][:60]}'. Read the new sentence, change its row in published.py, then run published.py and tables")
+            self.assertEqual(json.loads(json.dumps(b)), a, 'run published.py and tables again')
+
+    def test_planted_errors_in_the_verdicts_are_caught(self):
+        for key, bad in (('verdict', 'holds'), ('verdict', 'page changed'), ('remark', 'x'), ('stored', 1)):
+            new = json.loads(json.dumps(NUM['rows'])); k = next(i for i, r in enumerate(new) if r['verdict'] == published.NOT); new[k][key] = bad
+            with self.subTest(bad), self.assertRaises(AssertionError): self.same(NUM['rows'], new)
+
+    def test_one_rule_for_brake_times(self):
+        """Two sentences of one table row, from one file with one brake, once had different verdicts."""
+        for r in NUM['rows']:
+            if isinstance(r['stored'], dict) and 'brake_32_ms' in r['stored']: self.assertEqual(r['verdict'], published.COND, r['published'])
+        self.assertEqual(sum('brake_32_ms' in r['stored'] for r in NUM['rows'] if isinstance(r['stored'], dict)), 4)
 
     def test_a_changed_page_is_noticed(self):
         keep = published.ROWS[:]

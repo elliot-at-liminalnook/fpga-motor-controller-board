@@ -12,7 +12,7 @@ git sparse-checkout set independent docs/independent-commercial
 python3 -B independent/commercial/studies/fresh2/start.py
 ```
 
-**It took 34 seconds here, and 6 minutes on a day when the computer was very busy.** Your connection adds to that. The hand moves 102 mm after the program freezes, and the brake holds it. The motor maker's control source, with our repairs, really runs. The motor, gear, brake and safety boards are our models. What you see and why, more faults to try, and a tour: [From a fresh copy to a stopped arm](../../docs/independent-commercial/topics/USEIT.md).
+**It took 34 seconds here, and 6 minutes on a day when the computer was very busy.** Your connection adds to that. The hand gets 102 mm further after the program freezes, and then the brake holds the arm. The motor maker's control source, with our repairs, really runs. The motor, gear, brake and safety boards are our models. What you see and why, more faults to try, and a tour: [From a fresh copy to a stopped arm](../../docs/independent-commercial/topics/USEIT.md).
 
 ## Compare two drives on one task
 
@@ -98,5 +98,5 @@ If you hand out a patched moteus or anything built with VESC, include the matchi
 
 - Nothing here was run on a real motor. A stop in the simulation does not make a real arm safe.
 - The safety boards and the repairs to the maker's program are ours. Neither has been built or tried on hardware.
-- Other Linux distributions were not tried. The small clone was tried from a copy on the same computer, not over the public address.
+- Other Linux distributions were not tried. The small clone was tried from a copy on the same computer, not over the public address. That computer has no Boost package installed, so we laid the files of Arch's own package beside the system by hand.
 - What broke on a fresh copy, and what still does: [FRESH.md](../../docs/independent-commercial/topics/FRESH.md).

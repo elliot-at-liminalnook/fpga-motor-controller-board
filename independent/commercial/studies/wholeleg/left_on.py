@@ -9,7 +9,7 @@ from dataclasses import replace
 import numpy as np
 from ...joint.cases import CASES, play
 from . import body as B, rig as R, study as S
-CASE = 'program frozen at full voltage, own watchdog dead, reset lead broken'; UNITS = [u for u in range(24, 40) if u % 4 != 3]; WAYS = ('as the joint', 'never cut', 'all brakes, never cut'); PARTS = B.WORK / 'left_on'; READ = (.5, 1.)      # s after the fault between which the current is averaged
+CASE = 'program frozen at full voltage, own watchdog dead, reset lead broken'; UNITS = [u for u in range(24, 40) if u % 4 != 3]; WAYS = ('as the joint', 'never cut'); PARTS = B.WORK / 'left_on'; READ = (.5, 1.)      # s after the fault between which the current is averaged
 
 
 def one(unit, stop):
@@ -34,6 +34,6 @@ if __name__ == '__main__':
         PARTS.mkdir(parents=True, exist_ok=True); f = PARTS / f'{sys.argv[1]}-{WAYS.index(sys.argv[2])}.json'
         if not f.exists(): r = S.tidy(one(int(sys.argv[1]), sys.argv[2])); f.write_text(json.dumps(dict(files=S.state_of(), row=r)))
     else:
-        d = [json.loads((PARTS / f'{u}-{k}.json').read_text()) for u in UNITS for k in range(3)]
+        d = [json.loads((PARTS / f'{u}-{k}.json').read_text()) for u in UNITS for k in range(len(WAYS))]
         if any(x['files'] != S.state_of() for x in d): raise SystemExit('made by other versions of the files')
         S.save('left_on', [x['row'] for x in d], stream='confirmation', legs=len(UNITS))

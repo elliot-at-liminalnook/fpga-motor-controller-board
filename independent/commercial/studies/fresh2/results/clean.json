@@ -1,5 +1,5 @@
 {
- "label": "trials by hand in a closed-off folder: empty home, only Arch Linux packages, network for the locked sources. Copies were made from the same computer, not over the public address",
+ "label": "trials by hand in a closed-off folder: empty home, the system's own Arch Linux packages plus the Boost headers (see boost), network for the locked sources. Copies were made from the same computer, not over the public address",
  "computer": "16 threads. The compiler ran at the lowest priority on one thread",
  "broke": [
   {
@@ -15,12 +15,16 @@
    "now": "`start.py` allows 1,800 s. For the old script, set `RTIMEOUT=1800`. It still gives no message"
   },
   {
-   "what": "Nine files hold one person's folder names. Two builds read the place of a library from there",
-   "now": "`start.py` goes around it. `fix_paths.py` repairs them. It was tried on a copy and is not yet applied"
+   "what": "25 files on this branch hold the home folder of one person, 9 of them in the two folders of this guide. Two builds read the place of a library from there",
+   "now": "`start.py` goes around it. `fix_paths.py` repairs the 9. It was tried on a copy and is not yet applied. The other 16 belong to older studies that are kept as they were, so the owner decides"
   },
   {
    "what": "The guide offered 57 faults, and 29 of them crashed: our script used the wrong part of the joint",
    "now": "Repaired, with a test. 56 play, and the last one says that it cannot"
+  },
+  {
+   "what": "For 17 faults the guide said that the arm fell. It had finished its move: nobody had noticed the fault",
+   "now": "Repaired, with tests. The guide now says stopped, not noticed, or fell"
   },
   {
    "what": "The suite `joint_cases` fails: the old setup script does not build a library that it needs, and that build holds a private folder name",
@@ -122,5 +126,14 @@
   "jobs_too_short_for_the_usual_moment": [
    "short"
   ]
+ },
+ "boost": "This computer has no Boost development package installed. Its headers came from Arch's own package 1.92.0-2, unpacked beside the system and laid over /usr/include in the closed-off folder",
+ "home_paths": {
+  "command": "git grep -l for the owner's home folder on the branch independent-commercial, and on origin/main",
+  "when": "2026-12-23",
+  "branch": "50de26f5",
+  "files": 25,
+  "in_the_two_folders": 9,
+  "main": 19
  }
 }

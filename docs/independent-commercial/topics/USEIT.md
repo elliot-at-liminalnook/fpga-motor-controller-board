@@ -1,6 +1,6 @@
 # From a fresh copy to a stopped arm
 
-**You can freeze a robot drive's program and watch the arm stop, without owning a motor. From a small copy it took 34 seconds, and 6 minutes on a day when the computer was very busy.** The hand moved 102 mm after the freeze. A planned stop from the same moment takes 63 mm. The brake decides most of that, not the electronics.
+**You can freeze a robot drive's program and watch the arm stop, without owning a motor. From a small copy it took 34 seconds, and 6 minutes on a day when the computer was very busy.** The hand got 102 mm further after the freeze. In a planned stop from the same moment it gets 63 mm further. The brake decides most of that, not the electronics.
 
 **It is a simulation.** The motor maker's control program really runs, with our repairs. The motor, gear, brake, supply and safety boards around it are our models. Nothing was measured, and it does not show that a real arm would be safe.
 
@@ -28,6 +28,8 @@ sudo pacman -S --needed git gcc patch diffutils fmt boost python-numpy python-sc
 git clone --depth 1 --filter=blob:none --sparse --branch independent-commercial <address> joint && cd joint
 git sparse-checkout set independent docs/independent-commercial
 ```
+
+Our own computer has no Boost package installed. In our trials the Boost files came from Arch's own package, unpacked by hand and laid beside the system. So step 1 itself was not tried word for word.
 
 This leaves out the other boards and all history: 60 MB in all. If the server ignores `--filter`, it is about 440 MB and still works. It is enough for the virtual joint. It is **not** enough for the drive comparisons, which read old commits ([README](../../../independent/commercial/README.md)).
 
@@ -62,20 +64,42 @@ An arm lowers 17.3 N·m of weight at its top speed. At 0.75 s its drive program 
 | Planned stop from the same moment | 63 |
 <!-- end -->
 
-**Why so far?** The program freezes, but the weight does not. Until the brake grips, the arm keeps moving and gravity speeds it up. Then the brake slows it. By hand that gives 103 mm. The simulation gives 102 mm. Noticing takes a fraction of a millisecond, so faster electronics would barely help. **A faster brake would.**
+Both distances are the furthest point of a swing, not where the hand rests. The held arm swings on its springy gear. Our gear model damps that too little, so a real arm would probably calm down sooner.
+
+**Why so far?** The program freezes, but the weight does not. Until the brake grips, the arm keeps moving and gravity speeds it up. Then the brake slows it, and the gear twists. By hand that gives 109 mm. The simulation gives 102 mm. The hand calculation has no damping, so it reads a little high. On 28 other simulated machines it was @@HAND@@.
+
+Noticing takes a fraction of a millisecond, so faster electronics would barely help. **A faster brake would.**
 
 Open `independent/commercial/build/fresh2/watch.html` for a moving picture, ten times slowed.
+
+## Other machines and other moments
+
+**The machine above is near the bad end, but not the worst.** We drew 28 others, with different gears, brakes, motors and temperatures, and froze each at the same moment. All 28 were stopped. @@SPREAD@@ 28 machines are far too few to call it safe.
+
+The moment matters too. On the first machine:
+
+<!-- table moments -->
+<!-- end -->
+
+A freeze in the middle of the move gives the longest distance, but the arm was going that way anyway. **A freeze later in the move carries the hand past the end of its plan,** and that is what hits a table.
 
 ## Break something else
 
 ```sh
 W="python3 -B -m independent.commercial.studies.fresh2.watch"
 $W --list                                   # every fault and job
-$W "drive program frozen" --at 0.3          # another moment
-$W "brake does not grip" --then-stop        # this one is not caught: the arm falls
+$W "drive program frozen" --at 0.9          # another moment
+$W "gear slips"                             # this one falls
+$W "winding hot"                            # nobody notices this one
+$W "brake does not grip" --then-stop        # the board orders a stop, and the arm falls
 ```
 
-The list has 57 faults. All but one play from the small copy, and that one says so. Run the last line above. Only the brake can hold this arm when the drive lets go, so no electronics can save it. [One complete virtual joint](VIRTUALJOINT.md) runs every fault on many machines.
+The list has 57 faults. All but one play from the small copy. At the usual moment they end like this:
+
+<!-- table every -->
+<!-- end -->
+
+**A fault that nobody notices is not harmless.** A brake that cannot grip does nothing until you need it. That is why the last line above also orders a stop. Only the brake can hold this arm when the drive lets go, so no electronics can save it. [One complete virtual joint](VIRTUALJOINT.md) runs every fault on many machines.
 
 ## The rest of the environment
 
@@ -91,7 +115,7 @@ The list has 57 faults. All but one play from the small copy, and that one says 
 
 ## What broke on a fresh copy
 
-We followed the guides as a stranger, in a closed-off folder with only Arch packages. On 2026-12-23 every command in the [README](../../../independent/commercial/README.md) up to the robot test worked from the published branch, with nothing added.
+We followed the guides as a stranger, in a closed-off folder with an empty home. On 2026-12-23 every command in the [README](../../../independent/commercial/README.md) up to the robot test worked from the published branch, with nothing added.
 
 <!-- table broke -->
 | Trouble | Now |
@@ -119,6 +143,12 @@ Eight of the 25 come from two models of our own guesses. We ran both again with 
 | Does not hold | 2 |
 <!-- end -->
 
+We used one rule for all 25:
+
+- **Does not hold:** our own stored results contradict the sentence.
+- **Condition missing:** the number is stored, but the page leaves out the brake time, or that fewer than 30 machines were run, or another stored result that changes how you would read it.
+- **Holds:** everything else, to within one unit of the last digit shown.
+
 The ones that did not pass:
 
 <!-- table wrong -->
@@ -137,13 +167,11 @@ The ones that did not pass:
 | Recommendation | Without one, even a perfect drive passed 0 of 24 gentle-force tests | Condition missing | For a cable finger with friction. A finger without friction passed 22 of 24 without a force sensor |
 <!-- end -->
 
-"Condition missing" means that the number is stored, but the page leaves out something that changes how you would read it.
-
 ## What this does not show
 
 - **Nothing about a real arm.** No motor turned. A real brake, gear or processor can fail in ways that we did not model.
-- **One nominal machine at one moment.** Other machines, loads and moments stop later. See the spread in [One complete virtual joint](VIRTUALJOINT.md).
-- **The virtual joint is still being checked** by another part of this project, so its numbers may change slightly.
+- **A safe limit.** One load, one move and 29 machines are a demonstration. See the wider spread in [One complete virtual joint](VIRTUALJOINT.md).
+- **The virtual joint is still being checked** by another part of this project, so every distance here is provisional.
 - **The safety boards exist on paper only.** The 200 µs guard timer on the drive is our model too.
 - **The download was tested against a copy on the same computer,** not over the public address. A slow connection adds time.
 - **Reading a stored result again** shows that a page quotes it correctly. It does not show that the simulation was right.

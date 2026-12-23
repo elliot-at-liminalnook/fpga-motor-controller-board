@@ -4,10 +4,11 @@ Our own stop board used to tell a healthy drive to let go although the brake did
 
 <!-- short -->
 - **A brake that does not grip:** the arm fell on 16 of 16 machines with the old board and on 0 of 16 with the careful handover. The hand sank 4 / 26 mm (middle / worst), then the drive had it again.
-- **Any one holding part broken, with a second gear and brake on the arm's side:** 1 of 128 runs were not held within 100 mm. With the old board: 99 of 128.
+- **Eight ways to break the holding part, with a second gear and brake on the arm's side:** the arm fell in 1 of 128 runs. With the old board it fell, or ignored the stop, in 99 of 128. By machine: 1 of 16 let the arm fall at least once, so between 0.3 and 26 % of such machines may (exact limits, 95 %).
 - **Still open:** a slipping gear while the arm's angle sensor is frozen. Nobody sees the arm sink: 9 of 16 fell even with the second holder.
 - **Healthy planned stops:** the handover ended well on 24 of 24 machines. The hand went at most 0.1 mm further. The drive stays on for 286 / 288 ms (middle / worst) instead of 45.
-- **It does not protect a broken drive:** 136 drive faults were planted inside a handover. The drive was off within 193 ms in 131 of them. In the other 5 it was still holding up an arm whose brake was dead, with a fault that did it no harm yet.
+- **Healthy work with the second brake fitted:** 1 of 42 runs were stopped, on 1 of 9 machines, in 47 simulated seconds. That is far too little to promise a low rate.
+- **It does not protect a broken drive:** 192 runs had a drive fault planted inside a handover. Eight of the twelve kinds stop the drive's pulses or answers, and there it was off within 9 ms, every time. A lost current limit was caught where it pushed, otherwise the drive let go as planned: off within 117 ms. Three kinds show nothing while the arm stands still. There the drive was off when the handover ended, 211 ms at the latest, or it went on holding an arm whose brake was dead (6 runs).
 <!-- /short -->
 
 **Advice for a heavy arm joint:** build in the handover, add a second gear with its own small brake on the arm's side, and keep padded end stops as the last resort.
@@ -68,46 +69,46 @@ A stop board stuck at "run" did not make the arm fall. The arm went on with its 
 Twelve kinds of drive fault, planted while the board waits, while the torque goes down, and while the drive keeps an arm whose brake is dead. With the old board the drive was already off at all three moments. **So this is the price of the handover: a drive that breaks after an ordered stop can stay on for up to about a quarter of a second longer**, if its fault shows nothing. With a good brake the hand did not suffer.
 
 <!-- inside -->
-| Drive fault, planted 100, 230 or 320 ms after the stop was ordered | Runs | Arm fell | Drive off after, ms: middle / worst | Never switched off | Hand moved further than a healthy stop, mm: middle / worst |
-|---|---:|---:|---:|---:|---:|
-| Drive program frozen | 12 | 4 | 0 / 0 | 0 | 0 / 794 |
-| Program frozen at full voltage | 12 | 4 | 0 / 0 | 0 | 0 / 794 |
-| Strong wrong voltage | 12 | 4 | 0 / 0 | 0 | 0 / 795 |
-| Weak wrong voltage | 12 | 4 | 0 / 2 | 0 | 0 / 794 |
-| Motor angle sensor frozen | 12 | 2 | 76 / 193 | 2 | 0 / 564 |
-| Motor angle sensor slipped | 12 | 3 | 1 / 193 | 1 | 0 / 785 |
-| Current limit lost and wild orders | 11 | 3 | 20 / 58 | 0 | 3 / 898 |
-| One current sensor stuck near its end | 11 | 3 | 0 / 0 | 0 | 0 / 794 |
-| Current sensors read too little | 11 | 1 | 57 / 190 | 2 | 0 / 76 |
-| Drive main loop stuck | 11 | 3 | 8 / 9 | 0 | 0 / 760 |
-| Drive answers nothing | 10 | 3 | 8 / 9 | 0 | 0 / 760 |
-| Robot computer silent | 10 | 3 | 8 / 9 | 0 | 0 / 760 |
+| Drive fault inside a handover | Good brake: arm fell | Drive off after, ms: middle / worst | Hand further, mm: worst | Brake dead, drive keeps the arm: drive off after, ms, both arrangements | Fell, handover only | Fell, with the second gear and brake |
+|---|---:|---:|---:|---:|---:|---:|
+| Drive program frozen | 0 of 8 | 0 / 0 | 0 | 0 / 0 | 4 of 4 | 0 of 4 |
+| Program frozen at full voltage | 0 of 8 | 0 / 0 | 0 | 0 / 0 | 4 of 4 | 0 of 4 |
+| Strong wrong voltage | 0 of 8 | 0 / 0 | 0 | 0 / 0 | 4 of 4 | 0 of 4 |
+| Weak wrong voltage | 0 of 8 | 0 / 2 | 0 | 1 / 1 | 4 of 4 | 0 of 4 |
+| Motor angle sensor frozen | 0 of 8 | 115 / 193 | 0 | 76 / 111, 2 stay on | 2 of 4 | 0 of 4 |
+| Motor angle sensor slipped | 0 of 8 | 30 / 193 | 0 | 1 / 116, 1 stay on | 3 of 4 | 0 of 4 |
+| Current limit lost and wild orders | 0 of 8 | 40 / 58 | 5 | 16 / 117 | 4 of 4 | 0 of 4 |
+| One current sensor stuck near its end | 0 of 8 | 0 / 0 | 0 | 0 / 0 | 4 of 4 | 0 of 4 |
+| Current sensors read too little | 0 of 8 | 57 / 190 | 0 | 12 / 211, 3 stay on | 1 of 4 | 0 of 4 |
+| Drive main loop stuck | 0 of 8 | 8 / 9 | 0 | 8 / 8 | 4 of 4 | 0 of 4 |
+| Drive answers nothing | 0 of 8 | 8 / 9 | 0 | 8 / 8 | 4 of 4 | 0 of 4 |
+| Robot computer silent | 0 of 8 | 8 / 9 | 0 | 8 / 9 | 4 of 4 | 0 of 4 |
 <!-- /inside -->
 
 ## Ways to hold the arm after the gears
 
-The same broken coupling and the same slipping gear on 300 machines, in a small model of the arm alone. "Middle" is the middle machine. The brake must catch an arm that is already falling, so **speed matters more than torque**: a strong but slow brake on the joint itself lets the hand drop further than a small fast one behind a gear.
+The same broken coupling and the same slipping gear on 300 machines, in a small model of the arm alone. "Middle" is the middle machine, and "held within 100 mm" is our line between a bad jolt and a fall. The brake must catch an arm that is already falling, so **speed matters more than torque**: a strong but slow brake on the joint itself lets the hand drop further than a small fast one behind a gear.
 
 <!-- ways -->
 | After the gears | Mass, kg | Published price | Torque at the joint, N·m | Grips after, ms | Coupling breaks: hand drops, mm, middle / 9 in 10 / worst | Held within 100 mm, coupling breaks | Held within 100 mm, gear slips | Peak on the holder, N·m |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Nothing after the gears | 0.0 | 0 | - | - | falls | 0 of 300 | 20 of 300 | 0 |
-| Brake on the joint, mayr Classic 120 | 2.7 | ask | 30 | 97 to 127 | falls | 12 of 300 | 52 of 300 | 51 |
+| Nothing after the gears | 0.0 | 0 | - | - | never stops | 0 of 300 | 20 of 300 | 0 |
+| Brake on the joint, mayr Classic 120 | 2.7 | ask | 30 | 97 to 127 | 406 / 526 / 663 | 12 of 300 | 52 of 300 | 51 |
 | Brake on the joint, Kendrion BFK458-12 | 3.5 | ask | 32 | 53 to 64 | 171 / 224 / 381 | 56 of 300 | 189 of 300 | 41 |
-| Brake on the joint, ATO 30 N.m | 1.8 | $150 | 30 | 60 to 140 | falls | 28 of 300 | 72 of 300 | 38 |
+| Brake on the joint, ATO 30 N.m | 1.8 | $150 | 30 | 60 to 140 | 364 / 589 / 760 | 28 of 300 | 72 of 300 | 38 |
 | Brake on a 5:1 belt, mayr Lean 80 | 1.0 | ask | 28 | 24 to 32 | 66 / 96 / 277 | 273 of 300 | 281 of 300 | 47 |
 | Brake on a 5:1 belt, mayr Lean 90 | 1.2 | ask | 40 | 36 to 48 | 85 / 113 / 212 | 234 of 300 | 272 of 300 | 68 |
 | Brake on a 5:1 belt, ATO 8 N.m | 1.6 | $244 | 40 | 40 to 80 | 139 / 226 / 427 | 76 of 300 | 203 of 300 | 51 |
 | Second gear with its own brake | 1.1 | ask | 60 | 24 to 32 | 51 / 70 / 110 | 279 of 300 | 289 of 300 | 88 |
 | Second gear, ATO 3.2 N.m brake | 1.1 | $233 | 48 | 40 to 60 | 108 / 138 / 250 | 129 of 300 | 264 of 300 | 62 |
 | Ratchet and pawl, KHK SRT3-50 | 3.1 | ask | 229 | - | 59 / 86 / 105 | 297 of 300 | 286 of 300 | 165 |
-| Spring takes 80 % of the load | 0.6 | EUR 41 + fittings | - | - | falls | 9 of 300 | 295 of 300 | 0 |
-| Counterweight takes 80 % | 9.4 | ask | - | - | falls | 28 of 300 | 287 of 300 | 0 |
+| Spring takes 80 % of the load | 0.6 | EUR 41 + fittings | - | - | never stops | 9 of 300 | 295 of 300 | 0 |
+| Counterweight takes 80 % | 9.4 | ask | - | - | never stops | 28 of 300 | 287 of 300 | 0 |
 | End stops with dampers, ACE MC600 | 0.5 | ask | - | - | 64 / 507 / 539 | 173 of 300 | 188 of 300 | 100 |
 | Spring 80 % and mayr Lean 80 on a belt | 1.6 | ask | - | - | 51 / 120 / 282 | 256 of 300 | 298 of 300 | 47 |
 <!-- /ways -->
 
-Masses and torques are makers' numbers, except: 0.45 kg for belt and pulleys, 0.6 kg for the spring and 0.5 kg for the dampers are estimates. "Ask" means the maker publishes no price. Sources: [parts.py](../../../independent/commercial/studies/holdarm/parts.py).
+Masses and torques are makers' numbers, except: 0.45 kg for belt and pulleys, 0.6 kg for the spring and 0.5 kg for the dampers are estimates. "Ask" means that we found no published price for the maker's part. Sources: [parts.py](../../../independent/commercial/studies/holdarm/parts.py).
 
 **What each one is good for**
 

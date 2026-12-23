@@ -13,7 +13,7 @@ GAP = dict(gap=2., gap_share=.3, gap_acc=.1, gap_sum=.05)
 
 def still(ms, tau=G, force=G, volts=37.8, drive=37.8, ff=G):
     """Readings of a joint that stands still: an order and an answer every 2 ms. tau, force, ff: N.m at the joint."""
-    x = np.zeros((ms, len(R.IN))); t = np.arange(ms) * 1e-3; x[:, K['t']] = t; x[:, K['armed']] = 1; x[:, K['volts']] = volts; x[:, K['force']] = force; x[:, K['force_age']] = 1e-3; x[::2, K['order_new']] = 1; x[:, K['order_t']] = t; x[:, K['order_ff']] = ff / N; x[:, K['order_n']] = np.arange(ms); x[1::2, K['reply_new']] = 1; x[:, K['mode']] = 10; x[:, K['tau']] = np.broadcast_to(tau, ms) / N; x[:, K['drive_v']] = drive
+    x = np.zeros((ms, len(R.IN))); t = np.arange(ms) * 1e-3; x[:, K['t']] = t; x[:, K['armed']] = 1; x[:, K['volts']] = volts; x[:, K['force']] = force; x[:, K['force_age']] = 1e-3; x[::2, K['order_new']] = 1; x[:, K['order_t']] = t; x[:, K['order_ff']] = ff / N; x[:, K['order_n']] = np.arange(ms) // 2; x[1::2, K['reply_new']] = 1; x[:, K['mode']] = 10; x[:, K['tau']] = np.broadcast_to(tau, ms) / N; x[:, K['drive_v']] = drive
     return x
 
 
@@ -47,6 +47,21 @@ class Rules(unittest.TestCase):
         """An order 0.05 rad away from where the last one led is caught in the same millisecond. A move at 4.7 rad/s and 40 rad/s2 is not: over 2 ms the mean of two speeds is exact to 40 x 0.002^2 = 0.0002 rad."""
         c = dict(jump=.004, same=2); x = still(200); x[100:, K['order_q']] = .05; self.assertEqual(when(x, 'order jumps', c), 100); x = still(100); t = x[:, 0]; x[:, K['order_q']] = 20 * t * t; x[:, K['order_v']] = 40 * t; self.assertEqual(R.over(x, c)[0].max(), -1)
         x = still(200); x[100:, K['order_n']] = 7; self.assertTrue(102 <= when(x, 'order number stands still', c) <= 104)
+
+    def test_a_late_order_is_no_jump(self):
+        """The reviewer's failure: the arm turns at 6.3 rad/s and one order comes 8 ms late, with four more queued behind it. By arrival the step is 6.3 x 0.008 = 0.05 rad, over the limit of 0.02. By its number the order is just where it should be. The board hears the last of the queue: five numbers on."""
+        x = still(200); t = 2e-3 * x[:, K['order_n']]; x[:, K['order_q']] = 6.3 * t; x[:, K['order_v']] = 6.3; x[:, K['order_t']] = t; old = x.copy(); x[101:108, K['order_new']] = 0; x[108, K['order_new']] = 1; c = dict(jump=.02, same=2)
+        for k in ('order_t', 'order_q', 'order_v', 'order_n'): x[100:108, K[k]] = old[99, K[k]]
+        x[100, K['order_new']] = 0; self.assertEqual(R.over(x, c)[0].max(), -1); x[108:, K['order_q']] += .05; self.assertEqual(when(x, 'order jumps', c), 108)
+
+    def test_lost_old_and_missing_numbers(self):
+        """Three orders lost: no alarm. One old order that turns up late: ignored. Two old ones in a row, a number that leaps 0.1 s ahead: alarm. No numbers at all: both order rules are off, the others still work."""
+        c = dict(jump=.02, same=2); x = still(200); x[100:106, K['order_new']] = 0; self.assertEqual(R.over(x, c)[0].max(), -1)
+        y = still(200); y[100, K['order_n']] = 47; y[100, K['order_q']] = 1.; self.assertEqual(R.over(y, c)[0].max(), -1); y[102, K['order_n']] = 48; self.assertEqual(when(y, 'order number stands still', c), 102)
+        z = still(200); z[100:, K['order_n']] += 60; self.assertEqual(when(z, 'order jumps', c), 100); z = still(200, tau=G + 70); z[:, K['order_n']] = math.nan; z[100:, K['order_q']] = 1.; self.assertEqual(when(z, 'order jumps', c), -1); self.assertGreater(when(z, 'torque far from the plan', dict(c, torque=60., torque_n=1)), 0)
+
+    def test_two_bad_voltage_answers_are_not_enough(self):
+        x = still(200); x[100:104, K['drive_v']] = 30.; c = dict(volts=2.5, volts_n=3); self.assertEqual(when(x, 'drive volts are not the board volts', c), -1); x[104:106, K['drive_v']] = 30.; self.assertEqual(when(x, 'drive volts are not the board volts', c), 105)
 
     def test_torque_against_plan(self):
         x = still(200); x[100:, K['tau']] = (G + 61) / N; self.assertTrue(101 <= when(x, 'torque far from the plan', dict(torque=60., torque_n=2)) <= 104); x[100:, K['tau']] = (G + 59) / N; self.assertEqual(when(x, 'torque far from the plan', dict(torque=60., torque_n=2)), -1)

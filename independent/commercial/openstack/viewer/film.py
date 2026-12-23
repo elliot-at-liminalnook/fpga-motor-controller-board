@@ -97,19 +97,19 @@ def ending(run, r, joint, zero, held):
     if mm < SWAY: return
     way = f'{mm:.0f} mm in the last {LAST:.0f} ms'
     if held: run['note'] = f'When the film ends the motor shaft stands still. The hand still sways on the gear: {way}.'; return
-    run['note'] = ' '.join(x for x in (run.get('note'), f'The hand is still moving when the film ends, {end:.0f} ms after the zero moment: {way}. So the distance is not final. The model has no end stop, a real joint has one.') if x)
+    run['note'] = ' '.join(x for x in (run.get('note'), f'The hand is still moving when the film ends, {end:.0f} ms after the zero moment: {way}. So the whole way may be longer. The model has no end stop, a real joint has one.') if x)
 
 
 TABLE = Path(play.__file__).resolve().parent / 'results/level1-confirmation.json'
 
 
-def typical(case, machine=None, rows=None):
-    """One sentence: where this run stands among all machines with the same fault. rows: those of the published table, or some of our own. None: the table does not have the fault."""
+def typical(case, machine=None, rows=None, here=None):
+    """One sentence: where this run stands among all machines with the same fault. rows: those of the published table, or some of our own. here: what a run on the nominal machine gave, mm. None: the table does not have the fault."""
     rows = [x for x in json.loads(TABLE.read_text())['faults'] if x['case'] == case and x['off'] == 'nothing'] if rows is None else rows; seen = [x for x in rows if x['outcome'] in ('stopped', 'not stopped')]; unseen = [x for x in rows if x['outcome'] in ('missed', 'no effect')]
     if not seen + unseen: return None
     mine = next((x for x in rows if x['machine'] == machine), None); quiet = mine in unseen if mine else not seen; group, key, words = (unseen, 'off_path_mm', OFF) if quiet else (seen, 'beyond_healthy_mm', BEYOND); v = sorted((x[key] for x in group), reverse=True); mid = statistics.median(v); rest = len(seen + unseen) - len(group)
     more = '' if not rest else f' On {rest} more the arm was stopped.' if quiet else f' On {rest} more nobody noticed the fault.'; who = f'{len(group)} machines with this fault' + (' that nobody stopped' if quiet else ''); tail = f'{more} Each machine has its own job and moment.'
-    if not mine: return f'The nominal machine. On {who} the middle is {mid:.1f} mm {words}, the worst {v[0]:.1f} mm.' + tail
+    if not mine: return f'The nominal machine. On {who} the middle is {mid:.1f} mm {words}, the worst {v[0]:.1f} mm.' + (' This film goes further than all of them.' if here is not None and not quiet and here > v[0] else '') + tail
     place = 1 + sum(x > mine[key] for x in v); return (f'The worst of {who}.' if place == 1 else f'Place {place} of {who}, 1 is the worst.') + f' The middle is {mid:.1f} mm {words}, the worst {v[0]:.1f} mm.' + tail
 
 
@@ -151,4 +151,5 @@ def from_table(name, unit, case, stream='confirmation', of=16, asks=True, **k):
 def nominal(name, case, job='lower', at=.75, **k):
     """The nominal machine, as `joint.run one` does it."""
     f = [play.replace(x, name=case, t=at) for x, _ in CASES[case].faults] if case else []; ask = at if not case else None if math.isnan(CASES[case].ask_stop) else at + CASES[case].ask_stop
-    return trio(name, typical=typical(case) if case else 'The nominal machine.', job=work.JOBS[job], m=[parts.heavy()], t=at, faults=f, ask=ask, made=dict(row=None, case=case, job=job, state='nominal machine', at_s=at), zero_is='the fault' if case else 'the planned stop', **k)
+    r, z = trio(name, typical='The nominal machine.', job=work.JOBS[job], m=[parts.heavy()], t=at, faults=f, ask=ask, made=dict(row=None, case=case, job=job, state='nominal machine', at_s=at), zero_is='the fault' if case else 'the planned stop', **k)
+    r['typical'] = typical(case, here=z.get('beyond_healthy_mm')) if case else r['typical']; return r, z
