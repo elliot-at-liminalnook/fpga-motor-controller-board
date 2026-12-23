@@ -1,140 +1,140 @@
 [
  [
   "Being strong and gentle",
-  "Can a powerful grip change by the weight of a paper clip?",
+  "Can a firm grip adjust by the weight of a paper clip?",
   [
    [
     "worked",
     "24 of 24",
-    "Add one gram to a strong grip",
-    "Every simulated hand squeezed one gram harder, or one gram lighter, while holding a block with 459 grams of force. 19 also kept the total force on target.",
-    "Each change had to land within a quarter of a gram. The block was perfectly centered and had measured marks on it. Reading an ordinary surface instead, 13 passed.",
+    "One-gram force step under load",
+    "Every simulated hand adjusted its grip up and down by 1 g while holding a block at 459 g of force; 19 of 24 also kept total grip force within target.",
+    "Allowed error was ±0.25 g. The block was centered and had measured reference marks; on an ordinary surface, 13 of 24 passed.",
     "C",
     "docs/rev-c/force/LOADED_STEP.md"
    ],
    [
     "missed",
     "2 of 24",
-    "Go ten times smaller",
-    "At a tenth of a gram, only two hands got everything right. At a twentieth, none did.",
-    "At this size, the answer can depend on how finely the simulation is calculated.",
+    "Sub-gram force steps (0.1 g and 0.05 g)",
+    "Pushing resolution ten times finer broke down—only 2 of 24 hands hit every target at 0.1 g, and none passed at 0.05 g.",
+    "At this scale, results become sensitive to the simulation’s own numerical step size.",
     "C",
     "docs/rev-c/force/LOADED_STEP.md"
    ],
    [
     "worked",
     "8 of 8",
-    "Touch as lightly as 25 milligrams",
-    "A smoother arm movement let all eight new test arms touch a surface with 25 milligrams of force and no bounce.",
-    "The surface was dry, rounded and not sticky, and it stayed still.",
+    "Light contact at 25 milligrams",
+    "Smoothing the arm’s approach trajectory let all 8 test arms touch a surface with 25 mg of force and zero bounce.",
+    "The target surface was dry, rounded, non-sticky, and stationary.",
     "C",
     "docs/rev-c/force/GLIDE.md"
    ],
    [
     "missed",
     "0 of 48",
-    "Land softly with a flat fingertip",
-    "Every flat fingertip hit too hard in the first instant. The steady hold afterward looked fine, so an average reading would have hidden the problem.",
-    "The touch was meant to be just 25 milligrams, with a tip one millimeter wide. Rounded tips passed all 48.",
+    "Initial contact with a flat fingertip",
+    "Every 1 mm flat fingertip spiked past the 25 mg force target on the first instant of contact. Because the steady hold afterward looked fine, average force readings would have hidden the spike.",
+    "Rounded fingertips passed all 48 of 48 runs under the same test.",
     "C",
     "docs/rev-c/force/FILM.md"
    ]
   ]
  ],
  [
-  "Bumps, slips and mistakes",
-  "What happens when the world doesn’t cooperate?",
+  "Bumps, slips, and unexpected faults",
+  "How does the controller respond when the world doesn’t cooperate?",
   [
    [
     "mixed",
     "32 of 32",
-    "Back away after a bump",
-    "Easing off the shoulder motor gradually let the arm clear the obstacle every time. The typical peak force fell from 25.7 to 13.0 newtons. The old way managed it in 5 of 32.",
-    "The first hit was just as hard. This helps with what happens next, not the bump itself.",
+    "Controlled pullback after a collision",
+    "Gradually easing off the shoulder motor let the arm clear the obstacle in every run, cutting typical peak force from 25.7 N to 13.0 N (up from 5 of 32 clearing previously).",
+    "Impact force in the first millisecond didn’t change. This improves recovery after contact, not the initial hit.",
     "C",
     "docs/rev-c/force/BRAKING.md"
    ],
    [
     "missed",
     "3 of 22",
-    "Catch something that’s slipping",
-    "Our low-cost hand lifted 110 of 120 objects and placed 86 of 120. When we made the lifted objects suddenly more slippery, 22 started to slide and it caught just three.",
-    "This is a cheaper hand than the one in the paper clip test. The full write-up counts 32 slides, including ten objects the hand had already failed to lift.",
+    "Slip recovery with a low-cost gripper",
+    "Our low-cost hand lifted 110 of 120 objects and placed 86. When lifted objects suddenly became more slippery, 22 began to slide and the gripper caught only 3.",
+    "This gripper is cheaper and less instrumented than the hand in the 1-gram test. The full report counts 32 slides, including 10 objects that never lifted cleanly.",
     "D",
     "docs/rev-d/COMMERCIAL.md"
    ],
    [
     "mixed",
     "353 µs",
-    "Stop a voltage spike in time",
-    "A braking motor pushes energy back into its supply. In our example, the voltage gets too high in 353 millionths of a second. That’s time for at most 6 sensor readings, and a filtered check needs at least 19.",
-    "This is a calculation with example numbers, not a measurement. It tells us to use a separate, faster safety path.",
+    "Braking overvoltage response window",
+    "A braking motor pushes energy back into its power supply. In our example calculation, bus voltage crosses its safe limit in 353 microseconds—time for at most 6 sensor readings, while a filtered software check needs at least 19.",
+    "This is a calculation using example parameters, not a bench measurement. It confirms we need a dedicated, faster hardware protection path.",
     "E",
     "docs/rev-e/INTERLOCK.md"
    ],
    [
     "mixed",
     "2 of 4",
-    "Notice faulty sensors and wiring mistakes",
-    "The motor was switched off when the main chip froze or a position sensor was connected backward. The controller didn’t notice two swapped motor wires or late sensor readings.",
-    "These four are examples from a set of 22 simulated runs. The full write-up covers the rest.",
+    "Detecting sensor faults and wiring mistakes",
+    "The controller cut motor power when the main chip froze or a position sensor was wired backward, but failed to catch two swapped motor phases or delayed sensor readings.",
+    "These four cases are highlights from 22 simulated fault runs; the full write-up covers the rest.",
     "C",
     "docs/rev-c/CLOSED.md"
    ]
   ]
  ],
  [
-  "Getting to know a motor",
-  "Can you plug in a motor you already own?",
+  "Getting to know any motor",
+  "Can you plug in a motor you already own and let the controller handle setup?",
   [
    [
     "worked",
     "576 of 594",
-    "Work out an unknown motor",
-    "Short, low-voltage pulses identified the motor’s electrical makeup to within 5%. The other 18 times, it refused to guess. It never accepted a wrong answer.",
-    "We used 11 motor profiles and a 12-volt supply. Every sensor was assumed to be scaled correctly. If it isn’t, the check can be fooled.",
+    "Automatic identification of unknown motors",
+    "Short, low-voltage test pulses measured each motor’s electrical parameters within 5% in 576 of 594 trials. On the remaining 18, the controller refused to guess—zero wrong answers accepted.",
+    "Tested across 11 motor profiles on a 12 V supply, assuming correctly scaled current and voltage sensors. Mis-scaled sensors can still fool the check.",
     "E",
     "docs/rev-e/DECAY.md"
    ],
    [
     "mixed",
     "0 of 32",
-    "Catch backward wiring when the checker is wrong too",
-    "An independent check caught each single wiring mistake we tried, 32 times out of 32. When the checker shared the same mistake, it missed all 32.",
-    "A second opinion only helps if it’s truly separate.",
+    "Independent vs. shared wiring checks",
+    "An independent verification pass caught 32 of 32 single wiring mistakes. When the checker shared the same configuration error, it missed all 32.",
+    "A second check only adds safety when its assumptions are truly independent.",
     "E",
     "docs/rev-e/POLARITY.md"
    ],
    [
     "mixed",
     "4 of 6",
-    "Match motors to a heavy joint",
-    "Four motors could do the job with the right gears. In tougher conditions, three still could.",
-    "This only checks electrical limits for one heavy job, using published specifications.",
+    "Motor screening for a heavy joint",
+    "Screening six commercial motors across gear ratios showed 4 could drive a heavy leg-sized joint under nominal conditions, and 3 still met the load under degraded conditions.",
+    "Evaluates electrical limits from published datasheets for one heavy-duty task only—not thermal limits, wear, or safety.",
     "E",
     "docs/rev-e/MOTOR-SCREEN.md"
    ]
   ]
  ],
  [
-  "Moving smoothly",
-  "Can the push stay steady while everything changes?",
+  "Keeping motion smooth under load",
+  "Can torque stay steady when speed and conditions change abruptly?",
   [
    [
     "mixed",
     "553 of 768",
-    "Smooth out a motor’s push",
-    "Using the motor’s own voltage as a second clue raised the number of tests on target from 317 to 553.",
-    "We rejected this version. With one motor detail badly wrong, 38 of 64 tests briefly pushed the wrong way.",
+    "Voltage-assisted torque smoothing",
+    "Using the motor’s own induced voltage as a second signal raised on-target runs from 317 to 553 out of 768.",
+    "We rejected this approach. When one motor parameter was badly off, 38 of 64 trials briefly pushed in the wrong direction.",
     "E",
     "docs/rev-e/MOTION.md"
    ],
    [
     "missed",
     "0 of 72",
-    "Handle a sudden slowdown",
-    "An earlier smoothing method did much better overall, going from 15 to 190 successes out of 432. It still missed every sudden slowdown.",
-    "Averages can hide the moment that matters most.",
+    "Torque smoothing during sudden slowdowns",
+    "An earlier smoothing method lifted overall pass rates from 15 to 190 out of 432 trials, yet failed every single sudden-slowdown test.",
+    "Aggregate pass rates can mask the exact transient moments that matter most.",
     "E",
     "docs/rev-e/FIELD.md"
    ]
@@ -142,32 +142,32 @@
  ],
  [
   "Designing the hardware",
-  "What should we build, and where should it go?",
+  "What should we build, and where on the robot does it belong?",
   [
    [
     "missed",
     "1,130 parts",
-    "Design a complete board",
-    "We finished the layout of a six-layer board for two motors. Our review left questions about safe shutdown and long-term current, so we kept it as a design study.",
-    "It was never built or powered.",
+    "Revision B two-motor board layout",
+    "We completed a six-layer PCB layout for two high-power motors, then stopped short of fabrication after review raised open questions about safe shutdown and continuous current handling.",
+    "Kept as an open design study (explore it on the Workbench). It has never been fabricated or powered.",
     "B",
     "board/rev-b/HANDOVER.md"
    ],
    [
     "mixed",
     "0 of 48",
-    "See if a special chip grips better",
-    "Swapping an ordinary processor’s motor math for the FPGA version didn’t change the outcome of a single lift.",
-    "Both ran at the same speed, so this doesn’t rule out other uses for the faster chip.",
+    "FPGA vs. standard MCU motor math",
+    "Replacing a conventional microcontroller’s motor math with an FPGA implementation changed the outcome of zero out of 48 simulated lifts.",
+    "Both ran at the same control-loop rate, so this doesn’t rule out FPGA benefits at higher speeds or for other jobs.",
     "C",
     "docs/rev-c/force/CLOCK.md"
    ],
    [
     "worked",
     "45% less energy",
-    "Keep the electronics off the arm",
-    "Putting the controllers near the base of the arm, not on the motors, cut the energy for one lift from 14.4 to 7.9 joules.",
-    "This was one 40-centimeter arm with four finger motors. A simpler arm saved less.",
+    "Moving controllers off the arm",
+    "Mounting the motor controllers at the base of the arm instead of out on the joints cut energy per lift from 14.4 J to 7.9 J by reducing moving mass.",
+    "Modeled on a 40 cm arm with four finger motors; lighter or simpler arms see smaller savings.",
     "C",
     "docs/rev-c/DECISION.md"
    ]

@@ -45,7 +45,7 @@ function chart(){const s=$('chart'),W=s.clientWidth,H=s.clientHeight,ph=W<700,B=
  s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=g+`<path d="${d}" fill="none" stroke="#14130e" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>`+(on?`<g opacity="${on}"><path d="${hi}" fill="none" stroke="#1238d6" stroke-width="9" stroke-linejoin="round"/><g transform="translate(${X(3738)} ${Y(459.95)-32*z-10}) rotate(90) scale(${z})" style="color:#1238d6"><use href="#clip" x="-30" y="-65" width="60" height="130"/></g></g>`:'')
  $('mag').textContent=Math.round(262/hy)+'×'}
 $('still').hidden=true;$('zoom').hidden=false;$('chart').removeAttribute('hidden')
-$('go').onclick=()=>{const to=e<.5?1:0,from=e;run({ms:to?3400:1500,draw(k){e=from+(to-from)*ease(k);chart()},end(){$('go').textContent=to?'Show the whole grip':'Magnify 250 times';$('cap').textContent=to?'One gram more, then back again. A paper clip weighs about the same.':'The one-gram change is in this line, but it’s too small to see.'}})}
+$('go').onclick=()=>{const to=e<.5?1:0,from=e;run({ms:to?3400:1500,draw(k){e=from+(to-from)*ease(k);chart()},end(){$('go').textContent=to?'Show the full grip':'Magnify 250×';$('cap').textContent=to?'Up by 1 gram, then back—about the weight of a single paper clip.':'The 1-gram step is in this trace, too small to see at full scale.'}})}
 new ResizeObserver(chart).observe($('chart'))}
 
 // 4. Two recorded bumps, before and after. Lengths are in drawing units; K matches the arm's scale times four.
@@ -85,7 +85,7 @@ function text(){const f=new FormData(F),c=f.getAll('need'),L=[];if(c.length)L.pu
 function need(){const t=text();if(!t){out.textContent='Choose an option or write a few words first.';$('more').focus()}return t}
 F.onsubmit=async ev=>{ev.preventDefault();const t=need();if(!t)return;const b=$('send');if(b.disabled)return;b.disabled=true;out.textContent='Sending…'
  let r=0;try{r=(await fetch('/api/need',{method:'POST',headers:{accept:'application/json'},body:new FormData(F),signal:AbortSignal.timeout(20000)})).ok}catch{}
- b.disabled=false;$('copy').hidden=!!r;if(r){F.reset();out.textContent='Thank you. We got your answer.'}
- else{const m=document.createElement('a');m.href='mailto:hello@getairunning.com?subject='+encodeURIComponent('What I need from a motor controller')+'&body='+encodeURIComponent(t);m.textContent='email it to us';out.replaceChildren('That didn’t send. Your answer is still here, so you can try again, copy it or ',m,'.')}}
-$('copy').onclick=async()=>{const t=need();if(!t)return;try{await navigator.clipboard.writeText(t);out.textContent='Copied. Send it to hello@getairunning.com.'}catch{out.textContent='Copying didn’t work here. Please email hello@getairunning.com.'}}
+ b.disabled=false;$('copy').hidden=!!r;if(r){F.reset();out.textContent='Thank you—we received your message.'}
+ else{const m=document.createElement('a');m.href='mailto:hello@getairunning.com?subject='+encodeURIComponent('What I need from a motor controller')+'&body='+encodeURIComponent(t);m.textContent='email it to us';out.replaceChildren('That didn’t send. Your answer is still here, so you can try again, copy it, or ',m,'.')}}
+$('copy').onclick=async()=>{const t=need();if(!t)return;try{await navigator.clipboard.writeText(t);out.textContent='Copied. Send it to hello@getairunning.com.'}catch{out.textContent='Copying didn’t work in this browser. Please email hello@getairunning.com.'}}
 }}

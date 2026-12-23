@@ -11,9 +11,9 @@ function show(p,b){pick=p.ref;document.querySelectorAll('#list button').forEach(
  const i=$('info');i.replaceChildren(el('h3',p.name.replace(' · ',': ')),el('p',p.note));const s=el('p',`${p.ref} · ${p.value}`);s.className='small';i.append(s)
  if(innerWidth<=860)V.scrollIntoView({block:'start',behavior:'instant'})}
 function list(){const q=$('find').value.trim().toLowerCase().split(/\s+/).filter(Boolean),r=P.filter(p=>q.every(w=>p.s.includes(w)))
- $('cnt').textContent=r.length?`${r.length.toLocaleString()} ${r.length===1?'position':'positions'}${r.length>60?', showing the first 60':''}`:'No parts match. Try a simpler word, like “power” or “sensor”.'
+ $('cnt').textContent=r.length?`${r.length.toLocaleString()} ${r.length===1?'position':'positions'}${r.length>60?', showing the first 60':''}`:'No parts match. Try a broader word like “power” or “sensor”.'
  $('list').replaceChildren(...r.slice(0,60).map(p=>{const li=el('li'),b=el('button');b.append(el('b',p.ref),' '+p.name.replace(' · ',': '));b.setAttribute('aria-pressed',p.ref===pick);b.onclick=()=>show(p,b);li.append(b);return li}))}
 $('find').oninput=list
-fetch('/data/parts.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{P=j;for(const p of P)p.s=[p.ref,p.name,p.value,p.note].join(' ').toLowerCase();list()}).catch(()=>$('cnt').textContent='The parts didn’t load. Refresh the page to try again.')
+fetch('/data/parts.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{P=j;for(const p of P)p.s=[p.ref,p.name,p.value,p.note].join(' ').toLowerCase();list()}).catch(()=>$('cnt').textContent='Parts list didn’t load. Refresh the page to try again.')
 addEventListener('resize',put);put()
 }
