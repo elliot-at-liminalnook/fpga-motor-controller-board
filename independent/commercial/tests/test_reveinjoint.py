@@ -133,6 +133,11 @@ class Lists(unittest.TestCase):
         rows = table.load('faults')['rows']; k = lambda d: sorted((r['case'], r['machine'], r['t'], tuple(r['values'])) for r in rows if r['drive'] == d); a = k('bought'); self.assertEqual(len(a), (len(CASES) - 1) * len({r['machine'] for r in rows}))
         for d in ('best', 'loop', 'wired'): self.assertEqual(k(d), a)
 
+    def test_what_the_correction_after_scoring_moved(self):
+        """Of all faults with a frozen program only the two whose watchdog and reset lead are dead may differ, and nothing of `best`, whose cutoff acts first. The rest is the same bit for bit."""
+        old, new = table.load('faults', corrected=False)['rows'], table.load('faults')['rows']; moved = {(a['drive'], a['case']) for a, b in zip(old, new) if a != b}; two = {n for n in run.STUCK if 'reset lead broken' in n}
+        self.assertEqual(len(two), 2); self.assertEqual(moved, {(d, c) for d in ('loop', 'wired') for c in two}); self.assertEqual(len(old), len(new))
+
     def test_page(self):
         """Every table of the page is what the stored results give."""
         page = table.PAGE.read_text()

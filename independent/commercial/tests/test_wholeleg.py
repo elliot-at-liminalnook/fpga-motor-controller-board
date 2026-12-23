@@ -146,10 +146,15 @@ class Page(unittest.TestCase):
     def test_every_table_comes_from_the_stored_results(self):
         t = DOC.read_text(); self.assertEqual(PG.fill(t, PG.table()), t)
 
+    def test_numbers_in_the_text(self):
+        """Facts the page states outside its tables. If a new run changes one, the text has to be written again."""
+        self.assertEqual(PG.facts(), dict(knee_legs=10, knee_further_from_the_edge_uncut=10, fell={'as the joint': [5, 9], 'never cut': [2], 'all brakes, never cut': [5, 9, 12]}, healthy_legs=24, stopped_legs=8, stopped_at_most=52, seconds=199, spoiled=[10, 14]))
+        x = [r for r in PG.load('well-confirmation')['rows'] if r['stopped']]; self.assertEqual(sorted(round(r['most_track'] if r['job'] == 'step down' else r['most_cross'], 3) for r in x), [.066, .067, .068, .101, .101, .101, .101, .102])
+
     def test_nothing_is_missing(self):
         d = PG.load('fault-confirmation'); legs = {r['leg'] for r in d['rows']}; self.assertEqual(len(legs), d['legs'])
         for l in legs:
-            x = [(r['case'], r['joint'], r['stop']) for r in d['rows'] if r['leg'] == l]
+            x = [(r['case'], r.get('joint'), r.get('stop')) for r in d['rows'] if r['leg'] == l]
             if x[0][0] != 'run up': self.assertEqual(len({y for y in x if y[0] not in ('undisturbed', 'planned stop')}), len(S.tries()))
 
 

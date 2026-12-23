@@ -4,7 +4,7 @@ We put this project's own controller, Revision E, into the simulated joint that 
 
 - **With the same outside help, moteus did better.** Revision E's control loop alone was better in 16 runs, worse in 41, and tied in 583. The biggest reason is firmware: our repaired moteus checks its own voltage, and Revision E's loop leaves that to its monitor.
 - **With its own best design, Revision E caught more.** Better in 52 runs, worse in 25, tied in 563. Bad runs fell from 66 to 20. Nearly all of the gain is wrong current and angle readings, which **second sensors** see and moteus cannot.
-- **That monitor is not usable yet.** It stopped 7 of 14 healthy machines, mostly in fast moves. The stop boards stopped 1 of 14 with moteus. On all 7 the cause was a warm motor: the winding's resistance was 18 to 26 % above the value the drive believed. With the right value none of them was stopped.
+- **That monitor is not usable yet.** It stopped 7 of 14 healthy machines, mostly in fast moves. The stop boards stopped 1 of 14 with moteus. On all 7 the drive believed a winding resistance 18 to 26 % too low, because copper resists more when warm. With the right value the monitor stayed quiet on every one.
 - **The advantage does not need custom power electronics.** It comes from extra sensors and a checking program. The one part that needs Revision E's own circuit, a cutoff past the program, changed 20 of 640 runs, and **nobody has built it**.
 - **Neither drive helps when the only part holding the arm breaks.** All 56 such runs went wrong with every drive.
 
@@ -68,8 +68,7 @@ Only faults where at least 2 of 8 machines went the same way.
 <!-- / -->
 
 - **Weak wrong voltage** is where moteus wins. Its voltage rule is one of our repairs, not the maker's. Without the monitor, Revision E's loop waits for the stop board.
-- **Current limit lost** is where Revision E wins, also without its monitor. Its current reading ends near 100 A and the loop stops there. The reading on moteus goes to about 165 A. A tighter limit in moteus or in the stop board would probably do the same. We did not test that.
-- **Frozen program with a dead watchdog:** the few extra millimetres are the drop until the brake grips. The frozen moteus kept pushing and happened to hold the arm.
+- **Current limit lost** is where Revision E wins, also without its monitor. Its loop stops itself when a reading leaves its range, which ends at 100 A. The range of moteus x1 ends at 165 A. A tighter limit in moteus or in the stop board would probably do the same. We did not test that.
 
 ## Where they differ, each at its best
 
@@ -77,7 +76,8 @@ Only faults where at least 2 of 8 machines went the same way.
 <!-- / -->
 
 - **Wrong current readings:** Revision E's clear win. But read the distances too. moteus usually carried on, up to about 13 mm off its path, with nobody aware. Revision E stopped, and the arm dropped 13 mm. We call the first one bad because nobody knew.
-- **The last three rows are needless stops.** A hot winding or a slightly noisy angle sensor did moteus no harm. Revision E's monitor stopped the arm.
+- **Needless stops:** a hot winding or a slightly noisy angle sensor did moteus no harm. Revision E's monitor stopped the arm.
+- **Frozen, own watchdog dead, reset lead broken:** the cutoff lets go at once and the arm drops until the brake grips. The frozen moteus kept pushing with its last voltage and happened to hold the arm.
 
 ## Healthy work
 
@@ -95,7 +95,7 @@ The stops that both share are the stop board's: a person pushed the arm down and
 
 ## Noisier current readings
 
-The same 14 machines with 0.09 A of noise instead of 0.04 A, and 0.3 % error between the phases, for both drives.
+The first 7 of these machines with 0.09 A of noise instead of 0.04 A, and 0.3 % error between the phases, for both drives.
 
 <!-- noise -->
 <!-- / -->
@@ -104,12 +104,12 @@ NOISETEXT
 
 ## Without the stop boards
 
-22 of the faults again, with both boards taken away. Then nothing closes the brake unless a stop is ordered.
+22 of the faults again on the first 4 machines, with both boards taken away. Then nothing closes the brake unless a stop is ordered.
 
 <!-- alone -->
 <!-- / -->
 
-ALONETEXT
+**The drives tie, because letting go does not hold an arm up.** The choice of drive changes how soon the motor lets go. The brake and the board that closes it decide whether the arm falls.
 
 ## One fault on its own
 

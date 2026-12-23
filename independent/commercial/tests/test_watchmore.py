@@ -49,10 +49,11 @@ class Rules(unittest.TestCase):
         x = still(200); x[100:, K['order_n']] = 7; self.assertTrue(102 <= when(x, 'order number stands still', c) <= 104)
 
     def test_a_late_order_is_no_jump(self):
-        """The reviewer's failure: the arm turns at 6.3 rad/s and one order comes 8 ms late, with four more queued behind it. By arrival the step is 6.3 x 0.008 = 0.05 rad, over the limit of 0.02. By its number the order is just where it should be. The board hears the last of the queue: five numbers on."""
-        x = still(200); t = 2e-3 * x[:, K['order_n']]; x[:, K['order_q']] = 6.3 * t; x[:, K['order_v']] = 6.3; x[:, K['order_t']] = t; old = x.copy(); x[101:108, K['order_new']] = 0; x[108, K['order_new']] = 1; c = dict(jump=.02, same=2)
-        for k in ('order_t', 'order_q', 'order_v', 'order_n'): x[100:108, K[k]] = old[99, K[k]]
-        x[100, K['order_new']] = 0; self.assertEqual(R.over(x, c)[0].max(), -1); x[108:, K['order_q']] += .05; self.assertEqual(when(x, 'order jumps', c), 108)
+        """The reviewer's failure: the arm turns at 6.3 rad/s and order 50 comes 8 ms late, the queue behind it one a millisecond. By arrival it is 6.3 x 0.008 = 0.05 rad from where it should be, over the limit of 0.02. By its number it is just right. 0.05 rad really wrong is still found at once."""
+        x = still(200); c = dict(jump=.02, same=2); cols = [K[k] for k in ('order_q', 'order_v', 'order_n')]; x[:, K['order_q']] = 6.3 * 2e-3 * x[:, K['order_n']]; x[:, K['order_v']] = 6.3; sent = x[::2][:, cols].copy()
+        x[100:117, K['order_new']] = 0; x[100:108, cols] = sent[49]
+        for k in range(9): x[108 + k, cols] = sent[50 + k]; x[108 + k, K['order_new']] = 1
+        self.assertEqual(R.over(x, c)[0].max(), -1); x[108:, K['order_q']] += .05; self.assertEqual(when(x, 'order jumps', c), 108)
 
     def test_lost_old_and_missing_numbers(self):
         """Three orders lost: no alarm. One old order that turns up late: ignored. Two old ones in a row, a number that leaps 0.1 s ahead: alarm. No numbers at all: both order rules are off, the others still work."""
@@ -70,6 +71,12 @@ class Rules(unittest.TestCase):
         x = still(300, tau=0.); x[:200, K['armed']] = 0; self.assertGreaterEqual(when(x, 'force and motor torque disagree', GAP), 200)
 
     def test_a_rule_that_is_off_never_fires(self): self.assertEqual(R.over(still(300, tau=99., drive=0.), {})[0].max(), -1)
+
+
+class Counting(unittest.TestCase):
+    def test_replay_counts_a_stop(self):
+        """A planted zero error of 9 N.m on a joint that stands still: 9 - (2.5 + 0.3 x 26) < 0, so quiet. With 0.1 of the load as room: 9 - 0.5 - 2.6 = 5.9 N.m too much, a stop in every draw."""
+        row = dict(machine=1, stopped=False); x = still(400, force=G + 9.); c = dict(GAP, gap=.5, gap_share=.1); z = numbers.replay([(row, x)], c, times=5); self.assertEqual((z['stops'], z['machines_hit']), ({'force and motor torque disagree': 5}, [(1, 'force and motor torque disagree')])); self.assertEqual(numbers.replay([(row, still(400))], c, times=5)['stops'], {})
 
 
 class Small(unittest.TestCase):
@@ -99,8 +106,29 @@ class Fitted(unittest.TestCase):
     def test_without_rules_nothing_changes_and_until_an_alarm_nothing_changes(self):
         """Bit for bit. This is why a recorded run may be used to find out when a rule would have fired."""
         a = play.run(work.JOBS['short'], [data.heavy()]); b, _ = self.go(repaired=False); self.assertTrue(np.array_equal(a.trace['j0.q'], b.trace['j0.q']))
-        f = [Fault('x', .19, 'drive', 'current_scaled', value=.35)]; c = dict(GAP, gap=1.); p, made = self.go(f); q, _ = self.go(f, c); i = when(fit.readings(made), 'force and motor torque disagree', c); t = fit.readings(made)[i, 0]; k = p.trace['t'] <= t
+        f = [Fault('x', .19, 'drive', 'current_scaled', value=.35)]; c = dict(GAP, gap=1.); p, made = self.go(f); q, _ = self.go(f, c, warns=()); i = when(fit.readings(made), 'force and motor torque disagree', c); t = fit.readings(made)[i, 0]; k = p.trace['t'] <= t
         self.assertAlmostEqual(q.stopped_t, t, places=9); self.assertTrue(np.array_equal(p.trace['j0.q'][k], q.trace['j0.q'][k])); self.assertGreater(abs(p.trace['j0.q'][-1] - q.trace['j0.q'][-1]), 0.)
+
+    def test_the_force_rule_only_warns(self):
+        """The same fault with the board as recommended: a warning in `advice`, the run bit for bit as with today's board."""
+        f = [Fault('x', .19, 'drive', 'current_scaled', value=.35)]; p, _ = self.go(f); q, b = self.go(f, dict(GAP, gap=1.)); self.assertIn('force and motor torque disagree', [a[2] for a in b.advice]); self.assertNotIn('force and motor torque disagree', [a[2] for a in b.log]); self.assertTrue(np.array_equal(p.trace['j0.q'], q.trace['j0.q']))
+
+    def test_let_go_at_once_or_hold(self):
+        """After an order jump the outputs are off within 1 ms. After the voltage alarm the drive still holds 5 ms later, because the brake has not gripped yet."""
+        off = lambda r, ms: float(np.interp(r.stopped_t + 1e-3 * ms, r.trace['t'], r.trace['j0.gates'])) < .5
+        r, b = self.go([Fault('x', .19, 'bus', 'wrong', value=.05)], dict(jump=.02)); self.assertIn('order jumps', [a[2] for a in b.log]); self.assertAlmostEqual(r.stopped_t, .19, delta=4e-3); self.assertTrue(off(r, 1.))
+        r, b = self.go([Fault('x', .15, 'drive', 'lead_cut')], dict(volts=2.5, volts_n=3)); self.assertIn('drive volts are not the board volts', [a[2] for a in b.log]); self.assertFalse(off(r, 5.))
+
+    def test_a_late_order_in_the_whole_joint(self):
+        """Fast down, 6.25 rad/s at the peak. The order for 0.70 s comes 8 ms late. By arrival time that is a jump over 0.02 rad, so the first version of the rule would have let a healthy arm go. Now nothing stops it, and no other rule minds."""
+        c = {k: v for k, v in numbers.chosen().items()}
+        with fit.fitted(c, late=lambda n: .008 if n == 351 else 0.) as made: r = play.run(work.JOBS['fast down'], [data.heavy()], end=.74)
+        x = fit.readings(fit.used(made)); o = x[x[:, K['order_new']] > 0]; gap = np.diff(o[:, K['order_t']]); v = o[:, K['order_v']]; by_arrival = abs(np.diff(o[:, K['order_q']]) - .5 * (v[1:] + v[:-1]) * gap)[-40:]
+        self.assertGreater(by_arrival.max(), .02); self.assertGreater(gap[-40:].max(), .009); self.assertIsNone(r.stopped_t); self.assertEqual(R.over(x, c)[0].max(), -1)
+
+    def test_a_counter_does_not_show_a_plan_that_stands_still(self):
+        """The planner hangs, the sending loop goes on and counts. The rule is blind to that: number and angle must be written by the planner together."""
+        r, b = self.go([Fault('x', .19, 'bus', 'plan_stuck')], dict(jump=.02, same=2)); x = fit.readings(b); o = x[(x[:, K['order_new']] > 0) & (x[:, 0] > .195)]; self.assertEqual(np.ptp(o[:, K['order_q']]), 0.); self.assertTrue(np.all(np.diff(o[:, K['order_n']]) == 1)); self.assertIsNone(r.stopped_t)
 
     def test_a_cut_wire_takes_no_current(self):
         """Found here: behind a cut wire the joint's supply went on charging the drive, and the board stopped for that current ("clamp on without cause"). Repaired, only the 12 W neighbour is left: 12 / 37.8 = 0.32 A."""

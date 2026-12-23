@@ -5,7 +5,7 @@
 #define WM_SPAN 5
 enum { WM_JUMP, WM_SAME, WM_TORQUE, WM_VOLTS, WM_FORCE, WM_GAP, WM_POWER, WM_RULES };
 typedef struct {            /* all double, so that Python can fill it. Order: rules.py CFG */
-  double ratio, rotor, ohm;                                         /* gears; motor inertia seen at the joint, kg m2; set-up resistance. The same for every machine */
+  double ratio, rotor, ohm, period;                                 /* gears; motor inertia seen at the joint, kg m2; set-up resistance; s from one order number to the next. The same for every machine */
   double jump, same;                                                /* rad; orders in a row with the same number */
   double torque, torque_n, volts, volts_n, force, force_n;          /* N.m at the joint, answers in a row; V, answers; N.m, ms */
   double gap, gap_share, gap_acc, wrong_way, still, gap_sum;        /* room for friction: N.m, share of the load, kg m2; share of that room on the side friction cannot explain; rad/s at the joint; N.m s above the room */

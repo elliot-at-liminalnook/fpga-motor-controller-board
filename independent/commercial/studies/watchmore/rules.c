@@ -1,6 +1,6 @@
 /* Extra rules for the watching board. One copy a joint, one call a millisecond. SPDX-License-Identifier: MIT
  * The same code runs on the board inside the joint (board.py), over recorded readings (offline.py) and in the small model (quick.c).
- * Everything it uses is a reading, an order or an answer the board already gets, except ORDER_NUMBER, which needs a counter in the order.
+ * Everything it uses is a reading, an order or an answer the board already gets, except order_n, which needs a counter in the order. Without it both order rules stay off.
  * A rule is off when its limit is 0. */
 #include <math.h>
 #include <stdint.h>
@@ -20,17 +20,20 @@ int wm_step(wm *s, const wm_in *x) {
   for (int k = WM_RING - 1; k; --k) { s->volt[k] = s->volt[k - 1]; }
   s->volt[0] = x->volts; if (s->ticks < WM_RING) ++s->ticks;
   const int ready = s->ticks >= WM_RING;
-  /* ---- the order against the order before it */
+  /* ---- the order against the order before it. Its time is its NUMBER x the period, because number and angle are made together. The time it arrives is no clock: one late message would look like a jump */
   if (x->order_new) {
-    if (s->have_order) {
-      const double gap = x->order_t - s->ot, jump = fabs(x->order_q - s->oq - .5 * (x->order_v + s->ov) * gap);
-      if (gap > 0 && gap < .1) {
-        if (c->jump > 0) { s->near[WM_JUMP] = fmax(s->near[WM_JUMP], jump / c->jump); if (jump > c->jump) out |= 1 << WM_JUMP; }
-        s->acc += (clip((x->order_v - s->ov) / gap, 300.) - s->acc) * .5;             /* planned acceleration, from two orders */
+    const int counted = x->order_n == x->order_n, old = counted && s->have_order && x->order_n <= s->on;
+    if (c->same > 0 && counted) { if (held(&s->n_same, old, c->same)) out |= 1 << WM_SAME; s->near[WM_SAME] = fmax(s->near[WM_SAME], s->n_same / c->same); }
+    if (!old) {                                                                      /* an old order that turns up late is not compared with anything */
+      if (s->have_order) {
+        const double gap = counted ? (x->order_n - s->on) * c->period : x->order_t - s->ot;
+        if (c->jump > 0 && counted) {                                                /* a number that leaps 0.1 s ahead counts as a jump: orders really lost for so long have stopped the joint already */
+          const double e = gap < .1 ? fabs(x->order_q - s->oq - .5 * (x->order_v + s->ov) * gap) / c->jump : 99.; s->near[WM_JUMP] = fmax(s->near[WM_JUMP], e); if (e > 1) out |= 1 << WM_JUMP;
+        }
+        if (gap > 0 && gap < .1) s->acc += (clip((x->order_v - s->ov) / gap, 300.) - s->acc) * .5;                       /* planned acceleration, from two orders */
       }
-      if (c->same > 0 && x->order_n == x->order_n) { const int same = x->order_n == s->on; if (held(&s->n_same, same, c->same)) out |= 1 << WM_SAME; s->near[WM_SAME] = fmax(s->near[WM_SAME], s->n_same / c->same); }
+      s->have_order = 1; s->ot = x->order_t; s->oq = x->order_q; s->ov = x->order_v; s->off = x->order_ff; s->on = x->order_n;
     }
-    s->have_order = 1; s->ot = x->order_t; s->oq = x->order_q; s->ov = x->order_v; s->off = x->order_ff; s->on = x->order_n;
   }
   const double J = c->rotor * s->acc, plan = c->ratio * s->off;                       /* torque that speeds up the rotor; what the order says the joint needs, rotor included */
   /* ---- answers of the drive */

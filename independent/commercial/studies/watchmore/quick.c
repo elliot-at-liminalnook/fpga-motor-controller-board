@@ -18,7 +18,7 @@ int qk_run(const double *cfg, const qk_joint *p, double q0, const double *moves,
       while (im < n && t >= moves[3 * im] + moves[3 * im + 1]) from = moves[3 * im++ + 2];
       double a0 = 0; oq = from; ov = 0;
       if (im < n && t >= moves[3 * im]) { const double T = moves[3 * im + 1], u = (t - moves[3 * im]) / T, L = moves[3 * im + 2] - from; oq += L * u * u * u * (10 - 15 * u + 6 * u * u); ov = L * 30 * u * u * (1 - u) * (1 - u) / T; a0 = L * 60 * u * (1 - u) * (1 - 2 * u) / T / T; }
-      off_nm = p->ff_g * cos(oq) + p->ff_j * a0; wire[0] = oq; wire[1] = ov; wire[2] = off_nm; x.order_new = 1; x.order_t = t + 3e-4; x.order_q = oq; x.order_v = ov; x.order_ff = off_nm / cfg[0]; x.order_n = (double)i;
+      off_nm = p->ff_g * cos(oq) + p->ff_j * a0; wire[0] = oq; wire[1] = ov; wire[2] = off_nm; x.order_new = 1; x.order_t = t + 3e-4; x.order_q = oq; x.order_v = ov; x.order_ff = off_nm / cfg[0]; x.order_n = (double)(i / 2);
     } else { x.reply_new = 1; x.mode = 10; x.tau = told / cfg[0]; x.iq = 0; x.speed = heard * cfg[0]; }
     for (int b = 0; b < SUB; ++b) {
       if (b * h >= 2.5e-4 && i % 2 == 0) { wire[3] = 1; foot = t + 3e-4; }

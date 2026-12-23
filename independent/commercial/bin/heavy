@@ -6,13 +6,15 @@
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")/.." && pwd)"; LOG="$HERE/build/heavy.log"; mkdir -p "$HERE/build/slots"
 echo "$(date -Is) WAIT pid=$$ $*" >>"$LOG"
+. "$HERE/bin/turn"; take_ticket "$HERE/build/slots/line-heavy"
 while :; do
   free=$(awk '/MemAvailable/{print int($2/1048576)}' /proc/meminfo)
-  if [ "$free" -ge 6 ]; then
+  if [ "$free" -ge 6 ] && my_turn; then
     for i in $(seq 1 "${HEAVY_SLOTS:-2}"); do exec 9>"$HERE/build/slots/$i"; flock -n 9 && break 2; done
   fi
   sleep 3
 done
+drop_ticket
 echo "$(date -Is) START pid=$$ slot=$i $*" >>"$LOG"
 export OPENBLAS_NUM_THREADS=${QTHREADS:-4} OMP_NUM_THREADS=${QTHREADS:-4} MKL_NUM_THREADS=${QTHREADS:-4}
 ulimit -v $((8*1024*1024)); set +e

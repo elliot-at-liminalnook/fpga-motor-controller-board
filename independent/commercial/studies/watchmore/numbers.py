@@ -3,12 +3,14 @@
     bin/light python3 -B -m independent.commercial.studies.watchmore.numbers piece 0      healthy work of fresh machines in the small model, pieces 0 to 31, under a minute each
     bin/light ... numbers small       all pieces -> results/hours.json (false stops) and results/sweep.json (drifted force sensor, stiffer grease)
     bin/light ... numbers score       rows of `study score` -> results/score.json
+    bin/light ... numbers wild        rows of `study wild` -> results/wild.json; numbers letgo likewise
     bin/light ... numbers dev         development recordings: what each rule adds, results/dev.json
     bin/light ... numbers agree       small model against the big one, results/agree.json
     bin/light ... numbers page        prints the tables of the page"""
 import collections, hashlib, json, math, os, sys, time
 import numpy as np
 from ...joint.cases import scoring, work
+from ...joint.outside import data
 from . import offline, quick, rules as R, runs, study
 RES = study.RESULTS; chosen = lambda: json.loads((RES / 'chosen.json').read_text())['rules']; NAMES = R.RULES
 HOURS0 = dict(development=20000, confirmation=30000)                # machine numbers for the small model
@@ -20,7 +22,7 @@ def save(name, d): RES.mkdir(exist_ok=True); (RES / f'{name}.json').write_text(j
 def stamp(): return dict(made_utc=time.strftime('%Y-%m-%d %H:%M', time.gmtime()), joint_files=study.joint_files(), rules=chosen())
 
 
-def _part(a): stream, first, n, c, k = a; return [(u, h, f.tolist(), x.tolist(), off, today) for u, h, f, x, off, today in quick.hours(stream, first, n, c, **k)]
+def _part(a): stream, first, n, c, k = a; return [(u, h, f.tolist(), x.tolist(), off, today, each) for u, h, f, x, off, today, each in quick.hours(stream, first, n, c, **k)]
 
 
 def tally(rows):
@@ -43,14 +45,27 @@ def piece(k):
     return kind, x, n, json.loads(f.read_text())
 
 
+BINS = (0., 1., 1.5, 2., 2.5, 3., 4., 99.)                         # total friction, times nominal
+
+
+def by_friction(rows):
+    """rows: [machine, [[friction x nominal, warned] a piece]]. The multiplier of the sweep sits on top of a range that already has 0.5 to 1.5 times nominal and 1.6 times for cold grease, so it says little to somebody with a measured gear. Here every piece of work is sorted by its TOTAL friction."""
+    out = []
+    for a, b in zip(BINS, BINS[1:]):
+        x = [(u, w) for u, each in rows for f, w in each if a <= f < b]
+        if x: out.append(dict(lo=a, hi=b, pieces=len(x), warned=sum(w for _, w in x), machines=len({u for u, _ in x}), machines_warned=len({u for u, w in x if w})))
+    return dict(nominal_nm=data.FRIC[0], nominal_share=data.FRIC[1], lowest_warned=min(f for _, each in rows for f, w in each if w), bins=out)
+
+
 def small():
     """All pieces -> results/hours.json and results/sweep.json"""
-    g = NAMES.index('force and motor torque disagree'); rows, out = [], dict(stamp(), drift=[], friction=[])
+    g = NAMES.index('force and motor torque disagree'); rows, fric, out = [], [], dict(stamp(), drift=[], friction=[])
     for k in range(len(pieces())):
         kind, x, n, r = piece(k)
         if kind == 'hours': rows += r; continue
+        if kind == 'friction': fric += [(a[0], a[6]) for a in r]
         out[kind].append(dict(value=x, hours=sum(a[1] for a in r), gap=scoring.exact(sum(a[2][g] for a in r), n), other=scoring.exact(sum(any(b for k, b in enumerate(a[2]) if k != g) for a in r), n)))
-    save('hours', dict(stamp(), what='healthy work in quick.c, fresh machines', **tally(rows), stopped=[[r[0], [NAMES[k] for k, f in enumerate(r[2]) if f]] for r in rows if any(r[2])])); save('sweep', out)
+    out['total_friction'] = by_friction(fric); save('hours', dict(stamp(), what='healthy work in quick.c, fresh machines', **tally(rows), stopped=[[r[0], [NAMES[k] for k, f in enumerate(r[2]) if f]] for r in rows if any(r[2])])); save('sweep', out)
 
 
 def replay(H, c, times=200, seed=1):
@@ -103,6 +118,18 @@ ALONE = {'force and motor torque disagree': ('gap',), 'torque far from the plan'
 TRIED = dict(force=45., power=60.)                                  # limits at which the two rules we dropped were still quiet, or nearly, on healthy development machines
 
 
+SUMS = (6., 8.)                                                    # A. FALSESTOP.md: healthy sensor errors alone can add up to 7.5 A on the shoulder
+VOLTS = NAMES.index('drive volts are not the board volts')
+
+
+def half_steps(F, H, c):
+    """The maker's client library asks for the voltage as 8 bits, 0.5 V a step, unless told otherwise. Does the rule live with that? The recorded answers, rounded again."""
+    def rough(x): x = x.copy(); x[:, 18] = .5 * np.round(x[:, 18] / .5); return x
+    def ms(x, r): i = R.over(x, c)[0][VOLTS]; return None if i < 0 else 1e3 * float(x[i, 0] - r['t'])
+    cut = [(h, r) for n, u, r, h, t in F if n == 'drive supply wire cut']; quiet = [h for r, h in H if not r['stopped']]; near = lambda f: max(float(R.over(f(h), c)[1][VOLTS]) for h in quiet)
+    return dict(fine=dict(found_ms=[ms(h, r) for h, r in cut], nearest_healthy=near(lambda x: x)), half=dict(found_ms=[ms(rough(h), r) for h, r in cut], nearest_healthy=near(rough)))
+
+
 def dev(d):
     """Development machines only: what each rule does alone, and what is lost without it."""
     F, H = offline.load(d); c = {**TRIED, **chosen()}; out = dict(stamp(), directory=d.name, tried=TRIED, fault_runs=len(F), fault_machines=len({f[1] for f in F}), healthy_runs=len(H), healthy_machines=len({r['machine'] for r, _ in H}), rules={}, sum_of_currents={})
@@ -115,7 +142,8 @@ def dev(d):
         out['rules'][name] = dict(limit={x: c.get(x) for x in ALONE[name]}, sooner=len(got), unseen_until_now=len(unseen), alone_or_5ms_sooner=len(only), faults=dict(collections.Counter(F[k][0] for k in only)), before_the_fault=sum(any(v < 0 for v in [a.get(name, 1)]) for a in first), nearest_healthy=float(near[:, NAMES.index(name)].max()))
     for n, u, r, h, t in F:
         if n in runs.AIMED[:4]:
-            x = np.nonzero(abs(offline.phase_sum(t, n, r['values'], r['t'])) > 4.)[0]; out['sum_of_currents'].setdefault(n, []).append(None if not len(x) else 1e3 * float(t[0, x[0]] - r['t']))
+            for lim in SUMS: x = np.nonzero(abs(offline.phase_sum(t, n, r['values'], r['t'])) > lim)[0]; out['sum_of_currents'].setdefault(f'{lim:g} A', {}).setdefault(n, []).append(None if not len(x) else 1e3 * float(t[0, x[0]] - r['t']))
+    out['volts_in_half_steps'] = half_steps(F, H, c)
     save('dev', out); return out
 
 
@@ -125,13 +153,42 @@ KEEP = ('outcome', 'first_text', 'noticed_ms', 'past_plan_mm', 'moved_mm', 'beyo
 def score(d):
     c = chosen(); pairs, healthy = [], []
     for f in sorted(d.glob('f*.json')):
-        for a, b in json.loads(f.read_text())['rows']: pairs.append(dict(case=a['case'], machine=a['machine'], job=a['job'], state=a['state'], t=a['t'], phase=a.get('phase'), values=a['values'], repeated=b['repeated'], early=b['early'], today={k: a.get(k) for k in KEEP}, more={k: b.get(k) for k in KEEP}))
+        for a, b in json.loads(f.read_text())['rows']: pairs.append(dict(case=a['case'], machine=a['machine'], job=a['job'], state=a['state'], t=a['t'], phase=a.get('phase'), values=a['values'], repeated=b['repeated'], early=b['early'], warned_ms=b['warned_ms'], today={k: a.get(k) for k in KEEP}, more={k: b.get(k) for k in KEEP}))
     _, H = offline.load(d)
     for r, h in H:
         n = len(h) if not r['stopped'] else int(np.searchsorted(h[:, 0], (r['at_s'] or 0) - 2e-3)); f, near = R.over(h[:n], c); healthy.append(dict(machine=r['machine'], job=r['job'], state=r['state'], seconds=n * 1e-3, today=r['why'] if r['stopped'] else None, new=[NAMES[k] for k, i in enumerate(f) if i >= 0], near=near.round(3).tolist(), off_plan_mm=r.get('off_plan_mm')))
-    m = collections.defaultdict(lambda: [0, 0])
-    for r in healthy: m[r['machine']][0] += r['today'] is not None; m[r['machine']][1] += bool(r['new'])
-    save('score', dict(stamp(), directory=d.name, faults=pairs, healthy=healthy, healthy_summary=dict(runs=len(healthy), hours=sum(r['seconds'] for r in healthy) / 3600, today=scoring.exact(sum(a > 0 for a, _ in m.values()), len(m)), new=scoring.exact(sum(b > 0 for _, b in m.values()), len(m))), replay=replay(H, c), drifted=drifted(H, c), frozen_force=frozen_force(H, c)))
+    warn = set(runs.WARN); m = collections.defaultdict(lambda: [0, 0, 0])
+    for r in healthy: a = m[r['machine']]; a[0] += r['today'] is not None; a[1] += bool(set(r['new']) - warn); a[2] += bool(set(r['new']) & warn)
+    count = lambda k: scoring.exact(sum(a[k] > 0 for a in m.values()), len(m)); first = [r['near'] for r in healthy if not r['today']]
+    save('score', dict(stamp(), directory=d.name, faults=pairs, healthy=healthy, healthy_summary=dict(runs=len(healthy), hours=sum(r['seconds'] for r in healthy) / 3600, late_orders=sum(late_orders(h) for _, h in H), today=count(0), new=count(1), warned=count(2), nearest=dict(zip(NAMES, np.max(first, 0).tolist()))), by_arrival=by_arrival(H, c), replay=replay(H, c), drifted=drifted(H, c), frozen_force=frozen_force(H, c)))
+
+
+def late_orders(h): o = h[h[:, 8] > 0]; return int(np.sum(np.diff(o[:, 9]) > 3e-3))
+
+
+def by_arrival(H, c):
+    """What the first version of the order rule, which took the time of arrival for the time of the order, would have done in the same healthy recordings. -> machines"""
+    hit = set()
+    for r, h in H:
+        o = h[(h[:, 8] > 0) & (h[:, 1] > 0)]; gap = np.diff(o[:, 9]); e = np.abs(np.diff(o[:, 10]) - .5 * (o[1:, 11] + o[:-1, 11]) * gap)
+        if np.any((e > c['jump']) & (gap > 0)): hit.add(r['machine'])
+    return dict(machines=len({r['machine'] for r, _ in H}), stopped=len(hit))
+
+
+def wild(d):
+    """How strong must a torque of the drive's own be before the new rules see it? Development machines."""
+    out = []
+    for f in sorted(d.glob('f*.json')):
+        for a, b in json.loads(f.read_text())['rows']: out.append(dict(nm=runs.WILD[a['case']], machine=a['machine'], job=a['job'], repeated=b['repeated'], today={k: a.get(k) for k in KEEP}, more={k: b.get(k) for k in KEEP}))
+    save('wild', dict(stamp(), directory=d.name, runs=out))
+
+
+def letgo(d):
+    rows = [r for f in sorted(d.glob('f*.json')) for r in json.loads(f.read_text())['rows']]; cases = collections.OrderedDict()
+    for n in study.LETGO:
+        x = [r for r in rows if r[0] == n and r[2][2] in NAMES and all(z[3] == 'stopped' and z[0] is not None for z in r[2:])]
+        if x: cases[n] = dict(hold=[[r[1], *r[2][:2]] for r in x], letgo=[[r[1], *r[3][:2]] for r in x])
+    save('letgo', dict(stamp(), directory=d.name, what='Development machines 5000 to 5007, every rule stops. hold: the drive holds until the brake grips. letgo: it is reset at once. Rows: machine, wrong distance mm, moved mm', cases=cases))
 
 
 if __name__ == '__main__':
@@ -140,6 +197,7 @@ if __name__ == '__main__':
     elif a == 'small': small()
     elif a == 'dev': print(json.dumps(dev(sorted(R.OUT.glob('dev2-*'), key=lambda p: p.stat().st_mtime)[-1]), indent=1))
     elif a == 'agree': print(json.dumps(agree(sorted(R.OUT.glob('dev2-*'), key=lambda p: p.stat().st_mtime)[-1]), indent=1))
+    elif a in ('wild', 'letgo'): globals()[a](sorted(R.OUT.glob(a + '-*'), key=lambda p: p.stat().st_mtime)[-1])
     elif a == 'score': score(sorted(R.OUT.glob('score-*'), key=lambda p: p.stat().st_mtime)[-1])
     elif a == 'page':
         from . import page

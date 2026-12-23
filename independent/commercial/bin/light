@@ -5,10 +5,12 @@
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
 if [ -z "${LIGHT_HELD:-}" ]; then
   D="$(cd "$(dirname "$0")/.." && pwd)/build/slots"; mkdir -p "$D"
+  . "$(dirname "$0")/turn"; take_ticket "$D/line-light"
   while :; do
-    for i in $(seq 1 "${LIGHT_SLOTS:-6}"); do exec 8>"$D/light$i"; flock -n 8 && break 2; done
+    my_turn && for i in $(seq 1 "${LIGHT_SLOTS:-6}"); do exec 8>"$D/light$i"; flock -n 8 && break 2; done
     sleep 0.5
   done
+  drop_ticket
   export LIGHT_HELD=1
 fi
 ulimit -v $((3*1024*1024)); exec timeout "${RTIMEOUT:-120}" nice -n 15 "$@"

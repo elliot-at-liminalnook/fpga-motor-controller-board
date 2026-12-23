@@ -11,6 +11,8 @@ Our own stop board used to tell a healthy drive to let go although the brake did
 - **It does not protect a broken drive:** 192 runs had a drive fault planted inside a handover. Eight of the twelve kinds stop the drive's pulses or answers, and there it was off within 9 ms, every time. A lost current limit was caught where it pushed, otherwise the drive let go as planned: off within 117 ms. Three kinds show nothing while the arm stands still. There the drive was off when the handover ended, 211 ms at the latest, or it went on holding an arm whose brake was dead (6 runs).
 <!-- /short -->
 
+The one healthy run that was stopped is a person pushing down on a hot machine. The old board without a second brake stops [the same run](../../../independent/commercial/studies/holdarm/results/work-same-run-both-boards.json) too.
+
 **Advice for a heavy arm joint:** build in the handover, add a second gear with its own small brake on the arm's side, and keep padded end stops as the last resort.
 
 Everything here is **our simulation** around the maker's drive program, which was really executed. Nothing was built or measured. The virtual joint was still under review when these runs were made.
@@ -116,7 +118,7 @@ Masses and torques are makers' numbers, except: 0.45 kg for belt and pulleys, 0.
 - **Brake on a toothed belt:** nearly as good, no play, a different kind of part. The belt needs room, and we have not checked its teeth.
 - **Ratchet** (a toothed wheel and a hook that falls in): short drop, but it only holds one way, it hits hard, and it must be lifted before the arm can go down again. No price found that we could check.
 - **Spring or counterweight:** carries most of the load all the time, so a slipping gear hardly matters and the motor stays cooler. It does not stop an arm that has come loose. The counterweight for this arm weighs over 9 kg.
-- **End stops with dampers:** the arm still falls, but not into the robot. Cheap, needs no signal, and works when everything else has failed. Build them in anyway.
+- **End stops with dampers:** the arm still falls, but not into the robot. It needs no signal and works when everything else has failed, so build it in anyway. We found no price for the dampers.
 
 **What the advice costs, for one joint**
 

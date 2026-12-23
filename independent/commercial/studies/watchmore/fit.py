@@ -5,14 +5,14 @@ number=True: the robot computer puts a running number into every order. The join
 import contextlib, copy, math
 from dataclasses import replace
 import numpy as np
-from ...joint import core
+from ...joint import core, host as core_host
 from ...joint.cases import play
 from ...joint.outside import boards
 from . import rules as R
 Base, BaseHost, BaseRig, BaseAround = boards.StopBoard, core.Host, play.Rig, play.Board
 
 
-def board(rules, keep):
+def board(rules, keep, now=R.NOW, warns=R.WARNS):
     class WatchBoard(Base):
         def __init__(self, joints=1, **k): super().__init__(joints, **k); self.more = [R.Watch(rules) if rules else None for _ in range(joints)]; self.rows = [[] for _ in range(joints)]; self.oldest = None; keep.append(self)
 
@@ -26,19 +26,35 @@ def board(rules, keep):
                 if self.more[i]:
                     for k in self.more[i].step(row):
                         if s.armed and s.closed is None and self.latch:
+                            if k in warns:                                       # advice is what the board tells the robot computer. It is not the log, stops nothing and counts as noticed by nobody
+                                if (R.RULES[k], i) not in s.told: s.told.add((R.RULES[k], i)); self.advice.append((t, i, R.RULES[k]))
+                                continue
                             s.closed = t; self.close(s); self.note(t, i, R.RULES[k])
-                            if k in R.NOW: self.reset(s)
+                            if k in now: self.reset(s)
             super().think(t, i, s, x, watch)
     return WatchBoard
 
 
 class Numbered(BaseHost):
-    n = 0
+    """The robot computer with a running number in every order. late: number -> s that this order takes longer on its way; no order overtakes another, and in a queue they follow 0.3 ms apart (host.BUS_S). Fault `plan_stuck`: the plan stands still but the sending loop runs on, number included."""
+    n, late, free, sent, stuck = 0, None, 0., None, None
     def orders(self, *a):
         out = super().orders(*a)
-        if out: self.n += 1
+        if not out: return out
+        self.n += 1
+        if self.stuck: out = [(i, at, dict(c)) for (i, at, _), c in zip(out, self.stuck)]
+        self.sent = [dict(c) for _, _, c in out]
         for _, _, c in out: c['number'] = float(self.n)
+        if self.late: self.free = max(self.free + core_host.BUS_S, max(at for _, at, _ in out) + self.late(self.n)); out = [(i, max(at, self.free), c) for i, at, c in out]
         return out
+    def inject(self, kind, on=True, value=0.):
+        if kind != 'plan_stuck': return super().inject(kind, on, value)
+        self.stuck = self.sent if on else None
+
+
+def slow_bus(seed, share=.01, lo=.002, hi=.008):
+    """One order in a hundred takes 2 to 8 ms longer, those behind it queue. OUR CHOICE: how often a real bus or computer is late is unknown."""
+    g = np.random.default_rng(seed); return lambda n: g.uniform(lo, hi) if g.random() < share else 0.
 
 
 VOLT_ERR, VOLT_NOISE, VOLT_STEP = .01, .05, .1                      # share, V rms: ESTIMATES of the drive's voltage divider and converter. Step of a 16 bit answer: vendor/moteus/fw/moteus_controller.cc ScaleVoltage
@@ -69,9 +85,9 @@ class Around(BaseAround):
 
 
 @contextlib.contextmanager
-def fitted(rules=None, number=True, repaired=True):
+def fitted(rules=None, number=True, repaired=True, late=None, **k):
     """While open, joints are built with our board. -> the list of boards made; core.Rig makes some that it never uses: see used(). One process, one thread."""
-    keep = []; boards.StopBoard, core.Host, play.Rig, play.Board = board(rules, keep), Numbered if number else BaseHost, Rig if repaired else BaseRig, Around
+    keep = []; boards.StopBoard, core.Host, play.Rig, play.Board = board(rules, keep, **k), type('Late', (Numbered,), dict(late=late and staticmethod(late))) if number else BaseHost, Rig if repaired else BaseRig, Around
     try: yield keep
     finally: boards.StopBoard, core.Host, play.Rig, play.Board = Base, BaseHost, BaseRig, BaseAround
 

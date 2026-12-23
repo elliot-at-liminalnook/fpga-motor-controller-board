@@ -11,7 +11,7 @@ STORED = json.loads((HERE / 'results/watch.json').read_text()); CLEAN = json.loa
 MINE = [*HERE.glob('*.py'), *HERE.glob('results/*'), TOP / 'README.md', TOP / 'NOTICE.md', PAGE, Path(__file__)]
 
 
-def hand_words(r): lo, hi = (round(100 * v) for v in (min(r), max(r))); return f'between {abs(lo)}% {"low" if lo < 0 else "high"} and {hi}% high'
+def hand_words(r): lo, hi = (round(100 * v) for v in (min(r), max(r))); return f'between {lo}% and {hi}% high'
 def spread_words(a, here): return f'{sum(round(v) < round(here) for v in a)} got less far than {here:.0f} mm and {sum(round(v) > round(here) for v in a)} got further. The range is {min(a):.0f} to {max(a):.0f} mm.'
 
 

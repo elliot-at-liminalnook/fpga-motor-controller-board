@@ -1,0 +1,15 @@
+# Sourced by light and heavy: first come, first served.
+# Each waiting job leaves a ticket named by arrival time and process id. Only the oldest
+# living ticket may try for a slot. Without this, whichever job polled at the right moment won,
+# and one job waited over an hour (2026-12-23).
+take_ticket() { Q="$1"; mkdir -p "$Q"; TICKET="$(date +%s%N)-$$"; : >"$Q/$TICKET"; }
+my_turn() {
+  local t
+  for t in $(ls "$Q" | sort -n); do
+    [ "$t" = "$TICKET" ] && return 0
+    kill -0 "${t##*-}" 2>/dev/null && return 1
+    rm -f "$Q/$t"
+  done
+  : >"$Q/$TICKET"; return 1
+}
+drop_ticket() { rm -f "$Q/$TICKET"; }

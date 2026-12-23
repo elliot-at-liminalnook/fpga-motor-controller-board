@@ -113,6 +113,9 @@ class Page(unittest.TestCase):
         """compare.py has no drive and no gear. Its middle drop for a broken coupling must be within 35 % of the full joint's."""
         d = json.loads((report.R / 'compare.json').read_text())['ways'][study.PICK]['coupling broken']['middle_mm']; v = [r['beyond_mm'] for r in report.rows('hold') if r['way'] == study.PICK and r['case'] == 'coupling broken']; self.assertGreaterEqual(len(v), 8); self.assertLess(abs(d / float(np.median(v)) - 1), .35, (d, np.median(v)))
 
+    def test_the_stopped_healthy_run_is_not_the_second_gear(self):
+        d = json.loads((report.R / 'work-same-run-both-boards.json').read_text())['rows']; self.assertEqual([(r['way'], r['stopped']) for r in d], [(study.OLD, True), (study.PICK, True)]); self.assertEqual({(r['machine'], r['job']) for r in d}, {(r['machine'], r['job']) for r in report.rows('work') if r['stopped']})
+
     def test_scoring_machines_are_new(self):
         rows = report.rows('hold', 'confirmation'); self.assertTrue(rows); self.assertGreaterEqual(min(r['machine'] for r in rows), 300)      # joint/ used 0 to 27
         self.assertEqual(len({(r['joint'], r['ours']) for r in rows}), 1, 'rows of different programs in one table')

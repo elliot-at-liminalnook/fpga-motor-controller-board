@@ -66,7 +66,7 @@ An arm lowers 17.3 N·m of weight at its top speed. At 0.75 s its drive program 
 
 Both distances are the furthest point of a swing, not where the hand rests. The held arm swings on its springy gear. Our gear model damps that too little, so a real arm would probably calm down sooner.
 
-**Why so far?** The program freezes, but the weight does not. Until the brake grips, the arm keeps moving and gravity speeds it up. Then the brake slows it, and the gear twists. By hand that gives 109 mm. The simulation gives 102 mm. The hand calculation has no damping, so it reads a little high. On 28 other simulated machines it was @@HAND@@.
+**Why so far?** The program freezes, but the weight does not. Until the brake grips, the arm keeps moving and gravity speeds it up. Then the brake slows it, and the gear twists. By hand that gives 109 mm. The simulation gives 102 mm. The hand calculation has no damping, so it reads a little high. On 28 other simulated machines it was between 1% and 8% high.
 
 Noticing takes a fraction of a millisecond, so faster electronics would barely help. **A faster brake would.**
 
@@ -74,7 +74,7 @@ Open `independent/commercial/build/fresh2/watch.html` for a moving picture, ten 
 
 ## Other machines and other moments
 
-**The machine above is near the bad end, but not the worst.** We drew 28 others, with different gears, brakes, motors and temperatures, and froze each at the same moment. All 28 were stopped. @@SPREAD@@ 28 machines are far too few to call it safe.
+**The machine above is near the bad end, but not the worst.** We drew 28 others, with different gears, brakes, motors and temperatures, and froze each at the same moment. All 28 were stopped. 17 got less far than 102 mm and 9 got further. The range is 82 to 112 mm. 28 machines are far too few to call it safe.
 
 The moment matters too. On the first machine:
 

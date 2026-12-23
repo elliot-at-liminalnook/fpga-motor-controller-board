@@ -37,3 +37,10 @@ A third run, *monitor without a cutoff*, shows what is left when the circuit tha
 **Changed on development machines, before scoring.** The joint has no reading noise. Then Revision E's monitor stopped healthy machines, because it takes a current reading that never flickers for a dead sensor. Real sensors flicker, so both drives now get 0.04 A of noise. Also there: a period without a record counts as an alarm only if the stage is still on.
 
 **Better or worse.** For each machine and fault: *bad* means not stopped, not noticed while the hand left its path, or over 25 mm of wrong motion, the joint's own measure. Two distances closer than 5 mm are a tie. We count machines, not runs, for every limit.
+
+**After the scoring, 2026-12-23.** Nothing above was changed except as said here.
+
+- **One mistake of our model corrected.** Our stop wire still switched a frozen Revision E off. A frozen moteus cannot read that wire. This broke the row "same timing rules" above. The 14 faults with a frozen program were run again on the same machines. Two faults moved, and only for Revision E without its cutoff: the ones where watchdog and reset lead are broken as well. `test_what_the_correction_after_scoring_moved` checks that. The first results are kept in `results/faults-confirmation.json`, the corrected rows in `results/frozen-confirmation.json`.
+- **Two side lists were cut short by the clock,** before anybody looked at them: without stop boards 4 machines, with more noise 7. The main lists ran in full.
+- **One fault is in no total.** "Wrong voltage that the program believes" cannot be planted in the repaired moteus library.
+- **Two limits differ that the table above does not name.** Revision E's current reading ends at 2.5 V / (0.5 mOhm x 50) = 100 A, that of moteus x1 at 1.65 V / (0.5 mOhm x 20) = 165 A.

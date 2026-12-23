@@ -1,0 +1,36 @@
+{
+ "joint": "7deb72fc36e4",
+ "ours": "0f7bbabfc987",
+ "rows": [
+  {
+   "way": "old board",
+   "machine": 307,
+   "job": "person pushes down",
+   "state": "hot",
+   "seconds": 1.1500000000000001,
+   "stopped": true,
+   "why": [
+    "joint off its path",
+    "reset",
+    "supply cut"
+   ],
+   "off_plan_mm": 42.307704639196366,
+   "peak_a": 33.48688154133068
+  },
+  {
+   "way": "second gear with its own brake",
+   "machine": 307,
+   "job": "person pushes down",
+   "state": "hot",
+   "seconds": 1.1500000000000001,
+   "stopped": true,
+   "why": [
+    "joint off its path",
+    "reset",
+    "supply cut"
+   ],
+   "off_plan_mm": 41.66857562365615,
+   "peak_a": 33.09729574401914
+  }
+ ]
+}

@@ -5,11 +5,12 @@ import numpy as np
 from ...bench import bm
 from ...joint.outside import data
 HERE = Path(__file__).resolve().parent; OUT = bm.TOP / 'build/watchmore'
-CFG = 'ratio rotor ohm jump same torque torque_n volts volts_n force force_n gap gap_share gap_acc wrong_way still gap_sum power'.split()
+CFG = 'ratio rotor ohm period jump same torque torque_n volts volts_n force force_n gap gap_share gap_acc wrong_way still gap_sum power'.split()
 IN = 't armed volts amps neighbour_a ang force force_age order_new order_t order_q order_v order_ff order_n reply_new mode tau iq drive_v speed'.split()
 RULES = ('order jumps', 'order number stands still', 'torque far from the plan', 'drive volts are not the board volts', 'force far from the plan', 'force and motor torque disagree', 'supply power unexplained')      # order of the enum in rules.h
 NOW = (0, 2, 4)                                                    # these reset the drive at once: orders or torque are wild, so the drive must not go on. The others close the brake and let the drive hold until it grips, as a planned stop does. Chosen on development machines, results/letgo.json
-FIXED = dict(ratio=data.RATIO, rotor=data.J_ROTOR * data.RATIO**2, ohm=data.R_SET)      # nominal machine only: no rule knows its own machine
+WARNS = (5,)                                                       # these only write a warning for the robot computer and stop nothing: friction and the sensor's zero are not known well enough, results/sweep.json
+FIXED = dict(ratio=data.RATIO, rotor=data.J_ROTOR * data.RATIO**2, ohm=data.R_SET, period=2e-3)      # nominal machine only: no rule knows its own machine
 OFF = {**dict.fromkeys(CFG, 0.), **FIXED, 'torque_n': 2, 'volts_n': 3, 'force_n': 4, 'gap_sum': .05, 'still': .2, 'wrong_way': .5}
 _lib = {}
 

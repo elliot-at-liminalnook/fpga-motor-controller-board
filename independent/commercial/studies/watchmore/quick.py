@@ -46,11 +46,11 @@ def machine(stream, unit, state): return work.state(data.heavy((stream, unit)), 
 
 
 def hours(stream, first, machines, rules, seconds=60., days=4, drift=0., friction=1.):
-    """-> rows (machine, hours, stopped by each rule: bool, nearest approach, mm off, pieces of work that today's board ended). One machine lives through `days` pieces of `seconds`, each in another state."""
+    """-> rows (machine, hours, stopped by each rule: bool, nearest approach, mm off, pieces of work that today's board ended, one [friction x nominal, warned by the force rule] a piece). One machine lives through `days` pieces of `seconds`, each in another state."""
     out = []; s = list(work.STATES)
     for u in range(first, first + machines):
-        g = np.random.default_rng([bm.SEEDS[stream], u, zlib.crc32(b'watchmore days')]); fired = np.zeros(len(R.RULES), bool); near = np.zeros(len(R.RULES)); off = 0.; lived = today = 0.
+        g = np.random.default_rng([bm.SEEDS[stream], u, zlib.crc32(b'watchmore days')]); fired = np.zeros(len(R.RULES), bool); near = np.zeros(len(R.RULES)); off = 0.; lived = today = 0.; each = []
         for d in range(days):
-            z = run(joint(machine(stream, u, s[(u + d) % len(s)]), drift, friction), rules, *day(g, seconds), seed=int(g.integers(1, 2**62))); fired |= z['early'] >= 0; near = np.maximum(near, z['near']); off = max(off, z['off_mm']); lived += z['seconds'] / 3600; today += z['stopped_today']
-        out.append((u, lived, fired, near, off, today))
+            m = machine(stream, u, s[(u + d) % len(s)]); z = run(joint(m, drift, friction), rules, *day(g, seconds), seed=int(g.integers(1, 2**62))); fired |= z['early'] >= 0; near = np.maximum(near, z['near']); off = max(off, z['off_mm']); lived += z['seconds'] / 3600; today += z['stopped_today']; each.append([m['joint']['gear']['fric_fixed_nm'] * friction / data.FRIC[0], bool(z['early'][R.WARNS[0]] >= 0)])
+        out.append((u, lived, fired, near, off, today, each))
     return out
