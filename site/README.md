@@ -27,7 +27,7 @@ Results live in `src/results.json`. Each one needs its limits and a source. Revi
 
 ## The live site
 
-Put live 2026-12-23 as version `a1990e14-25bd-49c4-8f84-0ef2274d1028` of the Cloudflare Worker `getairunning`: the one-story redesign with the owner's own copy. It replaced `b7cd9470-3a22-40c3-8a44-e73bcc3779fd`, the longer homepage with the corrected slip result, which had replaced `411be054-e6f6-4240-b70a-0259d168a81d` earlier that day. The version from 2026-12-21 is `aa7fdada-0530-457c-905b-890abacd0ef9`. The first rewrite is `d83f9f3f-204b-43cc-b30f-808dc5a9d35f`. The old business pages are `c274d9c9-8c50-4e84-b3be-e28d6070c6cc`.
+Put live 2026-12-23 as version `96f41a01-cc33-451e-95bb-e12a82edf017` of the Cloudflare Worker `getairunning`: the one-story redesign with the owner's own copy, plus mail forwarding. Version `a1990e14-25bd-49c4-8f84-0ef2274d1028` is the same site without forwarding. That replaced `b7cd9470-3a22-40c3-8a44-e73bcc3779fd`, the longer homepage with the corrected slip result, which had replaced `411be054-e6f6-4240-b70a-0259d168a81d` earlier that day. The version from 2026-12-21 is `aa7fdada-0530-457c-905b-890abacd0ef9`. The first rewrite is `d83f9f3f-204b-43cc-b30f-808dc5a9d35f`. The old business pages are `c274d9c9-8c50-4e84-b3be-e28d6070c6cc`.
 
 `worker.js` does more than serve pages:
 
