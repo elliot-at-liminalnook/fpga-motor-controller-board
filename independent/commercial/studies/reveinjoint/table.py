@@ -11,7 +11,11 @@ HOLDER = {'gear slips', 'coupling broken', 'brake does not grip', 'stop board st
 GROUP = {'motor angle': 'Motor angle sensor', 'current': 'Current sensor', 'voltage': 'Wrong voltage', 'program': 'Drive program', 'messages': 'Messages', 'supply': 'Supply', 'machine': 'Hot winding', 'stop parts': 'Stop parts, then a planned stop', 'joint sensors': 'Joint sensors, then a planned stop', 'pairs': 'Two or three at once', 'during a stop': 'During a planned stop', 'holder': '**Only holding part broken**'}
 
 
-def load(what, stream='confirmation'): return json.loads((HERE / 'results' / f'{what}-{stream}.json').read_text())
+APART = 'wrong voltage that the program believes'                        # not possible in the repaired moteus library: its own small run, in no total
+def load(what, stream='confirmation'):
+    d = json.loads((HERE / 'results' / f'{what}-{stream}.json').read_text())
+    if what == 'faults': d['rows'] = [r for r in d['rows'] if r['case'] != APART]
+    return d
 def group(r): return 'holder' if r['case'] in HOLDER else r['group']
 bad = report.far                                                       # the joint's own measure: not stopped, unnoticed off its path, model gave up, or over 25 mm of wrong motion
 usable = lambda r: r['outcome'] not in ('not tested', 'spoiled')
@@ -115,9 +119,16 @@ def alone(d):
     return '\n'.join(L)
 
 
+def believed(d):
+    L = head('Drive', 'Runs', 'Stopped', 'Drive noticed first', 'Noticed, middle / worst, ms', 'Wrong motion, middle / worst, mm', 'Bad runs')
+    for a, n in (('host', 'moteus, older build without most repairs'), *((a, NAME[a]) for a in ARMS[1:])):
+        v = [r for r in d['rows'] if r['drive'] == a and usable(r)]; f = lambda k: f"{num(st.median(k))} / {num(max(k))}" if k else '-'; L.append(row(n, len(v), sum(r['outcome'] == 'stopped' for r in v), sum(r.get('first') in OWN for r in v), f([r['noticed_ms'] for r in v if r.get('noticed_ms') is not None]), f([size(r) for r in v]), sum(map(bad, v))))
+    return '\n'.join(L)
+
+
 def blocks(stream='confirmation'):
     f = load('faults', stream); b = dict(totals=totals(f), first=first(f), steps=steps(f), groups=groups(f), same_help=differ(f, 'bought', 'loop'), own_best=differ(f, 'bought', 'best'))
-    for n, g in (('healthy', healthy), ('noise', lambda d: healthy(d, '-noisy')), ('alone', alone)):
+    for n, g in (('healthy', healthy), ('noise', lambda d: healthy(d, '-noisy')), ('alone', alone), ('believed', believed)):
         if (HERE / 'results' / f'{n}-{stream}.json').exists(): b[n] = g(load(n, stream))
     return b
 

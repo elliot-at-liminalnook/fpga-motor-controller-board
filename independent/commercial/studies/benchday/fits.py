@@ -84,12 +84,14 @@ def ratio(Ls, zero, kt=NAME['kt'], N=NAME['ratio']):
     x, e, r = ls(np.c_[S['q'][k], np.sign(S['F'][k]), S['w'][k], np.ones(k.sum())], S['x'][k], b); return x[0], math.hypot(e[0], FLOOR['ratio'] * abs(x[0]))
 
 
-def grip(L, kt, zero):
-    """Highest torque the closed brake held, and whether it slipped under the motor alone."""
+def grip(L, kt, zero, levels=False):
+    """Highest torque the closed brake held, and whether it slipped under the motor alone. levels: the push went up in steps, so the truth lies between the last level that held and the one that slipped."""
     k = L['mode'] == 10; T = kt * L['iq']; p = L['pos'] - np.median(L['pos'][:10]); moved = np.abs(p) > .05
     if not k.any(): return None
     if moved.any():      # a closed brake gives like a spring and creeps a little before it slips. Slip starts where the 12 ms average speed passes 0.25 rad/s for good
         j = int(np.argmax(moved)); v = np.abs(p - np.r_[np.full(12, p[0]), p[:-12]]) / .012; q = np.flatnonzero(v[:j + 1] < .25); n = max(0, q[-1] - 6) if len(q) else 0; top = float(np.abs(T[n])) if len(q) else 0.
+        if levels: slip = float(np.max(np.abs(T[n:j + 1]))); held = np.abs(T[:n + 1]); held = held[held < .9 * slip]; low = float(np.sort(held)[-10:].mean()) if len(held) > 10 else 0.; return dict(brake_nm=((low + slip) / 2, (slip - low) / 2 + .05 * slip), slipped=True)
+        if top < .2: return None      # moved before there was any push: it was not closed, or the arm turned the shaft
         knock = 'force' in L and np.nanmax(np.abs(L['force'][n:j + 1] - np.nanmedian(L['force'][:20]))) > KNOCK_NM      # the arm hit the teeth and pushed as well: what it held before is all we know
         return dict(brake_nm=(top, (FLOOR['brake_nm'] if knock else .10) * top), slipped=not knock)
     top = float(np.sort(np.abs(T[k]))[-15:].mean()); return dict(brake_nm=(top, FLOOR['brake_nm'] * top), slipped=False)
@@ -106,6 +108,17 @@ def closing(parts, kt, J, f0, f1, N, arm_nm, half=2.):
             s = np.sign(w[:18].mean()); Tb = s * (T - F / N - J * a) - (f0 + f1 * np.abs(F)) / N; base = np.median(Tb[:18]); y = Tb - base; k = np.flatnonzero((y[1:] >= half) & (y[:-1] < half) & (tt[1:] > 0) & (s * w[1:] > 3.))
             if len(k): j = k[0]; out.append(float(tt[j] + (half - y[j]) / (y[j + 1] - y[j]) * (tt[j + 1] - tt[j])))
     return (float(np.mean(out)) - AGE_MS, math.hypot(FLOOR["brake_ms"], .03 * float(np.mean(out)), 2.2 * np.std(out) / math.sqrt(len(out)))) if out else None
+
+
+def watched(parts):
+    """ms from switching the coil off for which the shaft was still turning at a useful speed: the brake had not stopped it by then. The shortest of the closings."""
+    out = []
+    for L in parts:
+        e = np.flatnonzero((L['coil'][:-1] > .5) & (L['coil'][1:] < .5))
+        for i in e[:1]:
+            w = np.abs(L['vel'][i + 1:]); k = np.flatnonzero(w < .5 * np.abs(L['vel'][max(0, i - 18):i + 1]).mean())
+            if np.abs(L['vel'][max(0, i - 18):i + 1]).mean() >= 15: out.append(1e3 * float(L['t'][i + 1 + (k[0] if len(k) else len(w) - 1)] - L['t'][i + 1]))
+    return min(out) if out else 0.
 
 
 def shift(Ls, zero, kt, N, G, zF=0.):

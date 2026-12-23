@@ -1,7 +1,7 @@
 """The compiled program against the virtual joint's own stop board, same machines, same moments, same faults. OUR SIMULATION, reproduced drive algorithm. SPDX-License-Identifier: MIT
 
-    bin/heavy python3 -B -m independent.commercial.studies.boardfirmware.injoint piece STREAM UNIT      one machine, both boards, all CASES -> build/boardfirmware/pieces
-    ... injoint leg          three joints on one branch, the middle drive freezes
+    bin/light python3 -B -m independent.commercial.studies.boardfirmware.injoint piece STREAM UNIT      one machine, both boards, all CASES -> build/boardfirmware/pieces
+    ... injoint leg T        three joints on one branch, the middle drive freezes
     ... injoint gather       everything -> results/injoint.json"""
 import hashlib, json, sys, time
 from dataclasses import replace
@@ -35,9 +35,10 @@ def piece(stream, unit):
     PIECES.mkdir(parents=True, exist_ok=True); rows.insert(0, dict(program_sha256=board.source())); (PIECES / f'{stream}-{unit}.json').write_text(json.dumps(report.tidy(json.loads(json.dumps(rows, default=float)))))
 
 
-def legs():
+MOMENTS = (.65, .75, .85)
+def legs(moment):
     rows = []
-    for t in (.65, .75, .85):
+    for t in (moment,):
         for name in ('model', 'program', 'program, old cut rule'):
             def go(**k):
                 r = core.Rig(leg.THREE, machines=leg.machines({}), **k)
@@ -46,7 +47,7 @@ def legs():
                 finally: r.close()
             good = go(stop_at=t); r = go(faults=[replace(leg.FROZEN, t=t, joint=1)]); z = [scoring.score(r, good, joint=i, t0=t) for i in range(3)]
             rows.append(dict(board=name, t=t, frozen_beyond_mm=z[1]['beyond_healthy_mm'], healthy_beyond_mm=max(z[0]['beyond_healthy_mm'], z[2]['beyond_healthy_mm']), cut_ms=next((1e3 * (a - t) for a, _, w in r.log if a >= t and 'cut' in w), None), peak_v=r.peak_v, all_held=all(bool(x['held']) for x in z))); print(rows[-1], flush=True)
-    PIECES.mkdir(parents=True, exist_ok=True); rows.insert(0, dict(program_sha256=board.source())); (PIECES / 'leg.json').write_text(json.dumps(report.tidy(json.loads(json.dumps(rows, default=float)))))
+    PIECES.mkdir(parents=True, exist_ok=True); rows.insert(0, dict(program_sha256=board.source())); (PIECES / f'leg-{moment}.json').write_text(json.dumps(report.tidy(json.loads(json.dumps(rows, default=float)))))
 
 
 def fresh(n):
@@ -57,11 +58,11 @@ def gather():
     d = dict(what='compiled stop board program against the modelled board in the virtual joint', label='our simulation; drive: reproduced algorithm; board: our program compiled for this computer', joint_final=(bm.TOP / 'build/JOINT_READY').exists(), made_utc=time.strftime('%Y-%m-%d %H:%M', time.gmtime()), cases=CASES,
              joint_sha256={str(p.relative_to(bm.TOP)): hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted((bm.TOP / 'joint').rglob('*.py'))}, program_sha256=board.source())
     for s in N: d[s] = [r for u in range(N[s]) if (PIECES / f'{s}-{u}.json').exists() for r in fresh(f'{s}-{u}')]
-    d['leg'] = fresh('leg') if (PIECES / 'leg.json').exists() else []; (HERE / 'results/injoint.json').write_text(json.dumps(d, indent=1) + '\n'); return d
+    d['leg'] = [r for t in MOMENTS for r in fresh(f'leg-{t}')]; (HERE / 'results/injoint.json').write_text(json.dumps(d, indent=1) + '\n'); return d
 
 
 if __name__ == '__main__':
     a = sys.argv[1:]
     if a[0] == 'piece': piece(a[1], int(a[2]))
-    elif a[0] == 'leg': legs()
+    elif a[0] == 'leg': legs(float(a[1]))
     else: gather()

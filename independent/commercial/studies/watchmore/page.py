@@ -21,25 +21,40 @@ def by_case():
     return g
 
 
-def off(r, k):
-    """How far the hand was from the undisturbed run, or from a healthy stop if somebody stopped it."""
-    a = r[k]; return a['off_path_mm'] if a['outcome'] in ('missed', 'no effect') else a['wrong_mm']
+FALLS = ('gear slips', 'coupling broken')
+two = lambda v: f'{f0(mid(v))} / {f0(max(v))}' if v else '-'
+QUIET = tuple(runs.AIMED[:4])                                       # the four faults of the current sensors
 
 
 def change(rows):
-    miss = lambda k: sum(r[k]['outcome'] == 'missed' for r in rows); late = lambda k: [r[k]['noticed_ms'] for r in rows if r[k]['noticed_ms'] is not None]; past = lambda k: [r[k]['past_plan_mm'] or 0. for r in rows if r[k]['past_plan_mm'] is not None]
-    return dict(n=len(rows), miss=(miss('today'), miss('more')), noticed=(len(late('today')), len(late('more'))), late=(late('today'), late('more')), past=(past('today'), past('more')), wrong=([off(r, 'today') or 0. for r in rows], [off(r, 'more') or 0. for r in rows]), changed=sum(r['repeated'] for r in rows))
-
-
-FALLS = ('gear slips', 'coupling broken')
+    """today, with the new rules. Only like is compared with like: `past` over all runs; `wrong` only over runs that both boards stopped, because for a fault noticed late it also counts the planned move that the arm rightly made until then."""
+    k2 = ('today', 'more'); both = [r for r in rows if all(r[k]['outcome'] == 'stopped' and r[k]['wrong_mm'] is not None for k in k2)]
+    return dict(n=len(rows), noticed=[sum(r[k]['noticed_ms'] is not None for r in rows) for k in k2], late=[[r[k]['noticed_ms'] for r in rows if r[k]['noticed_ms'] is not None] for k in k2], past=[[r[k]['past_plan_mm'] or 0. for r in rows] for k in k2], both=len(both), wrong=[[r[k]['wrong_mm'] for r in both] for k in k2], changed=sum(r['repeated'] for r in rows))
 
 
 def score_table():
-    L = ['| Fault | Noticed | Noticed after, ms, middle / worst | Past the plan, mm, middle / worst | Wrong distance, mm, middle / worst |', '|---|---:|---:|---:|---:|']; two = lambda v: f'{f0(mid(v))} / {f0(max(v))}' if v else '-'
+    L = ['| Fault | Runs noticed | Noticed after, ms | Past the plan, mm | Runs both boards stopped | Wrong distance in those, mm |', '|---|---:|---:|---:|---:|---:|']
     for n, rows in by_case().items():
         z = change(rows)
         if not z['changed'] or n in FALLS: continue
-        L.append(f"| {n[0].upper() + n[1:]} | {z['noticed'][0]} → **{z['noticed'][1]}** of {z['n']} | {two(z['late'][0])} → {two(z['late'][1])} | {two(z['past'][0])} → {two(z['past'][1])} | {two(z['wrong'][0])} → {two(z['wrong'][1])} |")
+        L.append(f"| {n[0].upper() + n[1:]} | {z['noticed'][0]} → **{z['noticed'][1]}** of {z['n']} | {two(z['late'][0])} → {two(z['late'][1])} | {two(z['past'][0])} → {two(z['past'][1])} | {z['both']} | {two(z['wrong'][0])} → {two(z['wrong'][1])} |")
+    return '\n'.join(L)
+
+
+def quiet():
+    """The current sensor faults that today's board never noticed and the new one did: does noticing help the hand?"""
+    r = [x for x in load('score')['faults'] if x['case'] in QUIET]; n = [x for x in r if x['today']['noticed_ms'] is None and x['more']['noticed_ms'] is not None]; past = lambda k: [x[k]['past_plan_mm'] or 0. for x in n]
+    return dict(runs=len(r), today=sum(x['today']['noticed_ms'] is not None for x in r), more=sum(x['more']['noticed_ms'] is not None for x in r), new=len(n), past_today=two(past('today')), past_more=two(past('more')), still_missed=sum(x['more']['outcome'] == 'missed' for x in r), off_missed=max(x['more']['off_path_mm'] for x in r if x['more']['outcome'] == 'missed'))
+
+
+def worse(by=5.):
+    """Runs that ended further from a healthy stop with the new rules, by more than `by` mm, among those both boards stopped."""
+    return [(r['case'], r['machine'], round(r['today']['wrong_mm'], 1), round(r['more']['wrong_mm'], 1)) for r in load('score')['faults'] if r['today']['outcome'] == r['more']['outcome'] == 'stopped' and (r['more']['wrong_mm'] or 0) > (r['today']['wrong_mm'] or 0) + by]
+
+
+def letgo_table():
+    d = load('letgo')['cases']; L = ['| Fault, development machines | Runs | Drive holds until the brake grips, mm | Drive lets go at once, mm |', '|---|---:|---:|---:|']
+    for n, r in d.items(): L.append(f"| {n[0].upper() + n[1:]} | {len(r['hold'])} | {two([x[1] for x in r['hold']])} | {two([x[1] for x in r['letgo']])} |")
     return '\n'.join(L)
 
 
@@ -48,7 +63,7 @@ def unchanged():
 
 
 def totals():
-    r = load('score')['faults']; m = lambda k: sum(x[k]['outcome'] == 'missed' for x in r); return dict(runs=len(r), machines=len({x['machine'] for x in r}), cases=len(by_case()), missed=(m('today'), m('more')), repeated=sum(x['repeated'] for x in r))
+    r = load('score')['faults']; m = lambda k: sum(x[k]['outcome'] == 'missed' for x in r); return dict(runs=len(r), machines=len({x['machine'] for x in r}), cases=len(by_case()), missed=(m('today'), m('more')), before_the_fault=sum(any(v < 0 for v in x['early'].values()) for x in r), repeated=sum(x['repeated'] for x in r))
 
 
 def false_table():
@@ -60,10 +75,11 @@ def false_table():
 
 
 def sweep_table():
-    d = load('sweep'); L = ['| Force sensor off by, N·m | Machines stopped | | Gear friction, times our estimate | Machines stopped |', '|---:|---:|---|---:|---:|']; a, b = d['drift'], d['friction']
-    for i in range(max(len(a), len(b))): L.append('| ' + ' | '.join([f"{a[i]['value']:g} | {a[i]['gap']['bad']} of {a[i]['gap']['machines']}" if i < len(a) else ' | ', '', f"{b[i]['value']:g} | {b[i]['gap']['bad']} of {b[i]['gap']['machines']}" if i < len(b) else ' | ']) + ' |')
-    return '\n'.join(L)
+    d = load('sweep'); say = lambda z: f"{z['bad']} of {z['machines']}"; L = ['| Force sensor zero off by, N·m | Machines stopped |', '|---:|---:|']; M = ['| Gear friction, times our estimate | Machines stopped |', '|---:|---:|']
+    for x in d['drift']: L.append(f"| {x['value']:g} | {say(x['gap'])} |")
+    for x in d['friction']: M.append(f"| {x['value']:g} | {say(x['gap'])} |")
+    return '\n'.join(L) + '\n\n' + '\n'.join(M)
 
 
-def tables(): return dict(rules=rules_table(), score=score_table(), false=false_table(), sweep=sweep_table())
-def all(): return '\n\n'.join(f'== {k}\n{v}' for k, v in tables().items()) + f'\n\nunchanged: {unchanged()}\ntotals: {totals()}'
+def tables(): return dict(rules=rules_table(), score=score_table(), false=false_table(), sweep=sweep_table(), letgo=letgo_table())
+def everything(): return '\n\n'.join(f'== {k}\n{v}' for k, v in tables().items()) + f'\n\nunchanged: {unchanged()}\ntotals: {totals()}\nquiet: {quiet()}\nworse: {worse()}'

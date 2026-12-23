@@ -67,3 +67,4 @@ def loop(m, **k): return Faulty(m['joint'], seed=m['seed'], **k)
 def best(m, **k): return loop(m, monitor=1, cut=1, **k)
 def wired(m, **k): return loop(m, monitor=1, cut=0, **k)
 def bought(m, **k): return L1.image(m, **k)                          # the joint's own drive, unchanged
+def host(m, **k): return L1.host(m)                             # moteus without most of our repairs, only for the one fault that cannot be planted in `bought`

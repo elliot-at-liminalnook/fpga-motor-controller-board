@@ -34,12 +34,21 @@ class Theirs(unittest.TestCase):
         t = (adapter.HERE / 'CONDITIONS.md').read_text(); c = data.heavy()['joint']['conf']
         for x in ('20 kHz', '60 kHz', '60 A', '47.8 V', '200 us', '20 ms', '1,100 Hz'): self.assertIn(x, t)
         self.assertEqual((c['servo.pwm_rate_hz'], c['servo.max_current_A'], c['servo.max_voltage'], c['servo.pid_dq_hz'], drive.DEAD_S, drive.GAIN_HZ, drive.drives.GUARD_S), (20000., 60., 47.8, 600., 100e-9, 1100., 200e-6)); self.assertIn('bus_max = 47.8f', adapter.text()); self.assertEqual((run.FIRST, run.HEALTHY), (47000, 47500))
+        from independent.commercial.openstack import twin
+        self.assertEqual(twin.BOARDS['moteus_x1']['dead_s'], 875e-9); self.assertEqual(data.heavy()['joint']['bridge'], {}); self.assertIn('875 ns', t)
 
 
 class Joint(unittest.TestCase):
     def test_holding_current(self):
         """Still at 0.089 rad: load 17.28 cos q = 17.21 N.m, friction 2.07, so (17.21 -+ 2.07) / 15 / 0.083 = 12.2 to 15.5 A, as for the bought drive."""
         T = healthy('loop').trace; k = (T['t'] > .105) & (T['t'] < .118); i = float(T['j0.iq_a'][k].mean()); self.assertTrue(12.2 < i < 15.5, i); self.assertLess(np.ptp(T['j0.rotor_rad'][k]), .02)      # still settling after the brake opened, as the bought drive does
+
+    def test_drop_until_the_brake_grips(self):
+        """A held arm at 0.29 rad whose drive lets go. Turning mass 0.18 + 15^2 x 0.000569 = 0.308 kg.m2, pull 17.28 cos 0.29 = 16.55, friction about 1.3 N.m: 49.5 rad/s2.
+        The brake has half its force after 25.25 ms, 0.25 ms after the fault: 0.0161 rad. From 1.26 rad/s it stops with (60 + 1.3 - 16.55) / 0.308 = 145 rad/s2: 0.0055 rad. Together 8.6 mm at the hand, for every drive. The arm then swings on its gear, up to 15 mm, without a hand calculation."""
+        a = (17.28 * math.cos(.29) - 1.3) / .308; v = a * .0255; hand = 400 * (.5 * a * .0255**2 + v * v / 2 / ((60 + 1.3 - 16.55) / .308))
+        for d in ('bought', 'best'):
+            T = go(d, 'hang', t=.4, job='hold', end=.6).trace; k = T['t'] >= .4; x = T['j0.rotor_rad'][k]; self.assertAlmostEqual(400 * (x[0] - x.min()) / 15, hand, delta=.1 * hand, msg=d)
 
     def test_energy(self):
         a = healthy('loop').audit; self.assertLess(max(abs(a['supply']), abs(a['drive'][0]), abs(a['link'])), 1e-3 * a['moved'])
@@ -97,16 +106,26 @@ class Monitor(unittest.TestCase):
 
 
 class Lists(unittest.TestCase):
+    def test_no_table_mixes_two_joints(self):
+        """A piece that was run with other files than the frozen ones is refused."""
+        import tempfile, types
+        from pathlib import Path
+        from unittest import mock
+        with tempfile.TemporaryDirectory(dir=adapter.OUT) as d, mock.patch.object(run, 'frozen', lambda: dict(folder='.', files=dict(joint='a', all='b'))), mock.patch.object(run.sp, 'run', lambda *a, **k: types.SimpleNamespace(returncode=0, stdout=json.dumps(dict(files=dict(joint='a', all='c'), rows=[])))):
+            with self.assertRaises(RuntimeError): run.small(Path(d), ['fault', 'best', 'development', 0, {}])
+            self.assertEqual(list(Path(d).iterdir()), [])
+
     def test_same_machines_moments_and_sizes(self):
         a, b = run.strikes('confirmation', 8), run.strikes('confirmation', 8); self.assertEqual(a, b); self.assertEqual({s.unit for s in a}, set(range(47000, 47008)))
         self.assertEqual([f.value for f in play.aim(CASES['weak wrong voltage'], a[0], 'confirmation')], [f.value for f in play.aim(CASES['weak wrong voltage'], b[0], 'confirmation')])
 
     def test_every_fault_can_be_done(self):
-        """No fault may count as handled because the drive refused it."""
+        """No fault may count as handled because the drive refused it. One is refused by moteus's library and is therefore in no total."""
+        raw = json.loads((table.HERE / 'results/faults-confirmation.json').read_text())['rows']; self.assertEqual({r['case'] for r in raw if r['outcome'] == 'not tested'}, {table.APART}); self.assertEqual(table.APART, run.BELIEVED)
         for r in table.load('faults')['rows']: self.assertNotEqual(r['outcome'], 'not tested', r['case'])
 
     def test_each_drive_got_everything(self):
-        rows = table.load('faults')['rows']; k = lambda d: sorted((r['case'], r['machine'], r['t'], tuple(r['values'])) for r in rows if r['drive'] == d); a = k('bought'); self.assertEqual(len(a), len(CASES) * len({r['machine'] for r in rows}))
+        rows = table.load('faults')['rows']; k = lambda d: sorted((r['case'], r['machine'], r['t'], tuple(r['values'])) for r in rows if r['drive'] == d); a = k('bought'); self.assertEqual(len(a), (len(CASES) - 1) * len({r['machine'] for r in rows}))
         for d in ('best', 'loop', 'wired'): self.assertEqual(k(d), a)
 
     def test_page(self):

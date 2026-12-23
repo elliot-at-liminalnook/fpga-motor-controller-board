@@ -3,10 +3,10 @@
 Until now the board that everything relies on was only rules inside a simulation. Now it is one C program for the processor the board needs.
 
 - **Same decisions.** The compiled machine code ran in an emulator on readings recorded in the virtual joint. In every step it gave the same orders as the source inside the joint, and its memory was the same bit for bit.
-- **Same stops as the modelled board**, on RUNMACHINES machines and CASECOUNT faults. The table is below.
+- **Same stops as the modelled board**, on 6 fresh machines and 10 faults. The table is below.
 - **It fits.** The longest step we could make takes 320 µs of the 500 µs it has.
 - **Six holes found and closed.** The worst: one wrong bit in memory undid a stop, with nobody at the button.
-- **56 rules are proved** for the two functions that may start, stop and cut. The part that judges motion is not proved, only tried.
+- **All 56 checks of the solver hold** for the two functions that may start, stop and cut. The part that judges motion is not proved, only tried.
 
 Nothing here has run on a real processor. The program is **our design**; the drive in the virtual joint is a **reproduced algorithm**.
 
@@ -33,15 +33,31 @@ Every 0.5 ms it reads the health wires, the angle chips, 16 voltages and current
 ## What failed, and the repair
 
 <!-- found -->
+| What failed | Found by | Repair |
+| --- | --- | --- |
+| One wrong memory bit undid a stop with nobody at the button: 9 of 8,032 bits | turning every bit, with a robot computer that keeps asking | The two notes that can wake a joint are now 8 bit code words. 0 of 8,032 bits |
+| A joint ran on with its branch switched off by damaged memory | solver | Branch not on: brake |
+| In "ready", a drive could push its joint through the closed brake for 10 s and nobody looked | writing the rule down, then search and solver | More than 0.05 rad, or a serious word from the watcher: reset |
+| In "ready", a drive stayed awake for ever if nobody asked for its brake | search | Back to reset after 10 s |
+| A brake could open before the motion watcher had warmed up | search | The order waits for watcher and angle |
+| The watcher never saw the angle if its pulses always came in the other half millisecond. The brake then never opened | four-joint recording for the emulator | A pulse from the last 2 ms counts |
 <!-- end -->
 
-Each old rule is still in the source behind a switch. A test turns it on and checks that the hole comes back.
+Each old rule is still in the source behind a switch. A test, the search or the solver turns it on and must find the hole again.
 
-**One rule we changed did not help.** The modelled board cuts the supply of the whole branch when a stopped joint still turns after 9 ms. Ours waits until the brake had time to grip and then looks at how far the joint moved. In the table for three joints the neighbours did no better with it.
+**One rule we changed did not help.** The modelled board cuts the supply of the whole branch when a stopped joint still turns after 9 ms. Ours waits until the brake had time to grip and then looks at how far the joint moved. In the table for three joints the neighbours went up to 3.7 mm farther with it. Only the supply peak was a little lower. On this evidence the old rule is as good or better; which one to keep is open.
 
 ## Same source, same decisions
 
 <!-- emulator -->
+| Recording | Steps | Steps with another order | Steps with other memory |
+| --- | --- | --- | --- |
+| healthy lowering | 3,000 | 0 | 0 |
+| planned stop | 3,000 | 0 | 0 |
+| drive program stops; clock counter goes round | 3,000 | 0 | 0 |
+| motor angle jumps | 3,000 | 0 | 0 |
+| four joints, 9 kinds of full bus | 12,360 | 0 | 0 |
+| random memory at power-up, 3 times | 3,360 | 0 | 0 |
 <!-- end -->
 
 The peripherals in the emulator are our model, written from the reference manual. A signal reaches the program only if the program set up the right pin, clock and mode. So a wrong pin shows as a dead input.
@@ -49,6 +65,16 @@ The peripherals in the emulator are our model, written from the reference manual
 ## Time and memory
 
 <!-- cost -->
+|  | Found | Room |
+| --- | --- | --- |
+| Longest step, one joint, normal bus | 55 µs | 500 µs |
+| Longest step, four joints, 12 full frames (random valid pieces) | 320 µs | 500 µs |
+| Deepest stack, measured | 468 bytes |  |
+| Deepest stack, added up from the compiler's own figures | 472 bytes |  |
+| Memory for data | 2,068 bytes | 81,920 bytes |
+| Program | 13,880 bytes | 524,288 bytes |
+| Power-up to the first step | 0.62 ms |  |
+| Program hangs: the processor's own watchdog bites after | 5.12 ms | 5.12 ms by hand |
 <!-- end -->
 
 The longest step is the longest we **found**, with thousands of made-up bus loads. It is no proof. If a step ever took too long, the alive timer (2.25 to 3.75 ms) would close the brakes.
@@ -56,13 +82,37 @@ The longest step is the longest we **found**, with thousands of made-up bus load
 ## In the virtual joint, against the modelled board
 
 <!-- joint -->
+| Fault | Stopped, of the machines where it had an effect: model / program | Farthest moved: model / program | Largest difference on one machine | Largest difference in when it was noticed |
+| --- | --- | --- | --- | --- |
+| none, then a planned stop | 0 / 0 before the planned stop | 68.3 / 68.3 mm | 0.0 mm |  |
+| drive program frozen | 6 / 6 of 6 | 52.8 / 52.8 mm | 0.0 mm | 0.3 ms |
+| strong wrong voltage | 6 / 6 of 6 | 52.5 / 52.5 mm | 0.0 mm | 0.0 ms |
+| motor angle sensor slipped | 5 / 5 of 5 | 22.5 / 22.5 mm | 0.0 mm | 0.1 ms |
+| robot computer silent | 6 / 6 of 6 | 90.4 / 90.4 mm | 0.0 mm | 0.2 ms |
+| health wire stuck healthy | 6 / 6 of 6 | 159.3 / 159.3 mm | 0.0 mm | 0.5 ms |
+| watcher program frozen | 6 / 6 of 6 | 73.2 / 73.2 mm | 0.0 mm | 0.0 ms |
+| joint angle sensor dead | 6 / 6 of 6 | 71.4 / 71.4 mm | 0.1 mm | 0.5 ms |
+| drive answers nothing | 6 / 6 of 6 | 84.8 / 84.8 mm | 0.0 mm | 0.0 ms |
+| output stage ignores off | 6 / 6 of 6 | 159.3 / 159.3 mm | 0.0 mm | nobody noticed |
+| drive repeats its last answer | 6 / 6 of 6 | 84.8 / 84.8 mm | 0.0 mm | 0.0 ms |
 <!-- end -->
 
-"Farthest moved" counts from the fault to rest. Both boards follow the same rules, so equal results show that the translation into a real program is right. They do not show that the rules are good.
+Six machines, one moment each. "Farthest moved" counts from the fault to rest, along the path as well as off it. The slipped sensor had no effect on one machine, and neither board stopped it. Both boards follow the same rules, so equal results show that the translation into a real program is right. They do not show that the rules are good.
 
 Three joints on one branch, the middle drive freezes:
 
 <!-- leg -->
+| Freeze at | Board | Frozen joint, beyond a planned stop | Other joints, beyond a planned stop | Supply cut after |
+| --- | --- | --- | --- | --- |
+| 0.65 s | model | 24.1 mm | 5.4 mm | 13 ms |
+| 0.65 s | program | 24.1 mm | 5.7 mm | 72 ms |
+| 0.65 s | program, old cut rule | 24.1 mm | 5.4 mm | 14 ms |
+| 0.75 s | model | 38.5 mm | 10.5 mm | 12 ms |
+| 0.75 s | program | 38.5 mm | 14.2 mm | never |
+| 0.75 s | program, old cut rule | 38.5 mm | 10.9 mm | 14 ms |
+| 0.85 s | model | 29.1 mm | 2.7 mm | 12 ms |
+| 0.85 s | program | 29.1 mm | 2.9 mm | 74 ms |
+| 0.85 s | program, old cut rule | 29.1 mm | 2.7 mm | 14 ms |
 <!-- end -->
 
 ## Rules that hold
@@ -86,6 +136,13 @@ Three joints on one branch, the middle drive freezes:
 ## One wrong bit
 
 <!-- bits -->
+| Moment | Wrong bits tried, one at a time | Brake ordered open | Stop missed | Stopped for nothing |
+| --- | --- | --- | --- | --- |
+| before the first start, the robot computer keeps asking | 24,160 | 0 | no stop due |  |
+| ready, brake closed, no order to open | 8,608 | 0 | no stop due |  |
+| after the stop, the robot computer keeps asking | 24,160 | 0 | no stop due |  |
+| running, then the drive program stops 10 ms later | 8,608 | already open | 0 | 368 |
+| running, then the motor angle jumps 10 ms later | 8,608 | already open | 0 | 368 |
 <!-- end -->
 
 A stop for nothing is the price of the double storage. Wrong bits in the stored limits closed the brake within 25.5 ms at the latest.
@@ -99,7 +156,7 @@ A stop for nothing is the price of the double storage. Wrong bits in the stored 
 - **The test at every start is missing.** STOPBOARD asks for one: brakes, clamp, both watchdogs. So are both temperatures, the supply switch's own fault line and the voltage before that switch.
 - **A flooded bus.** The program looks at 12 frames in a step at most and drops the rest. A drive that is not heard counts as silent, so its joint stops.
 - **A flash fault before power-up** gets into the checksum the program compares with. Only the robot computer can see it, in the answer to its question.
-- **JOINTSTATE**
+- **The virtual joint was still under review** when we compared the boards. The hashes of its files are stored with the result.
 
 ## Repeat it
 

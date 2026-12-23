@@ -141,7 +141,7 @@ In the passages we read, none names current bandwidth as the limit.
 | Correction figures ignored slow errors | **Right.** The old rows left 65–71% at 1 Hz. A 90% rule was added |
 | Ideal model; erratic cable-leg rows not mentioned | **Right.** The old 31, 12, 51 Hz rows were a tuning failure. New rows improve steadily with current bandwidth |
 
-Old results are kept in `results/before_review/`.
+Old results are kept in `results/before_review/`. *Corrected on 2026-12-23:* the summary said that bought drives in general damp the motor's speed. We ran only moteus.
 
 ## What this does not show
 

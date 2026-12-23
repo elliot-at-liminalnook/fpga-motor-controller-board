@@ -392,6 +392,8 @@ $L unittest independent.commercial.tests.test_showdown
 
 I rejected none outright. On two points the new runs differ from the reviewer's wording: part of the slow-noise effect is real, and pooled bare-wall units still tie at 47 mA.
 
+*Corrected on 2026-12-23:* the summary and one heading said moteus was "not worse" at equal milliamps and left out the one exception in the table.
+
 **Another mistake worth keeping:** my first 20 kHz runs were refused by the simulator, and every trial was scored as a failure. A refused set-up now stops the run, and a test plants one. Next, 27 blocks were scored before their settings search had finished, which made late commands look incurable. Saving now refuses such a mix.
 
 ## What this does not show

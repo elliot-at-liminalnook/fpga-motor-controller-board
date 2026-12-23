@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 from . import fits, kit
 from .steps import NAME
-HERE = Path(__file__).resolve().parent; MARKS = json.loads((HERE / 'marks.json').read_text()); LOCKED = HERE.parents[1] / 'joint/predictions/first-heavy-joint.json'; HAND_MM = 400.
+HERE = Path(__file__).resolve().parent; MARKS = json.loads((HERE / 'marks.json').read_text()); LOCKED = HERE.parents[1] / 'joint/predictions/first-heavy-joint.json'; HAND_MM = 400.; WEAK_FIRST = ('turn', 'speed', 'joint')      # ways the first push can end when the closed brake gives way
 
 
 def load(folder):
@@ -38,8 +38,9 @@ def numbers(d):
             v.update({k: m[k] for k in ('beta', 'f0', 'f1', 'arm_nm', 'arm_j') + (('rotor_j',) if done('fast') else ())}); v['beta'] = (v['beta'][0], math.hypot(v['beta'][1], v['beta'][0] * v['kt'][1] / kt)); v.update(play=g['play'], stiffness=g['stiffness']); a.update(left_nm=m['left_nm'], twist_left_rad=g['twist_left'], drag=abs(m['drag'][0]), bend=g['soft_at_low_load'])
             everything = moving + [x for x in L.get('close', []) if done('close')]; a['creep_rad'] = fits.shift(everything, zero, kt, N, g, m['flange_zero'][0]); fact['held_nm'] = float(np.nanmax([np.nanmax(np.abs(x['force'])) for x in everything]))
             if done('close') and (c := fits.closing(L['close'], kt, m['rotor_j'][0], m['f0'][0], m['f1'][0], N, m['arm_nm'][0])): v['brake_ms'] = c
+            elif done('close'): fact['brake_later_than_ms'] = fits.watched(L['close'])
     if 'grip' in L and (r := fits.grip(L['grip'][0], v.get('kt', (kt, 0))[0], zero)) and (r['slipped'] or done('grip')): v['brake_nm'] = r['brake_nm']; fact['brake_slipped'] = r['slipped']
-    elif why.get('winding') in ('turn', 'speed') and (r := fits.grip(L['winding'][0], kt, zero)) and r['slipped']: v['brake_nm'] = r['brake_nm']; fact['brake_slipped'] = True
+    elif why.get('winding') in WEAK_FIRST and (r := fits.grip(L['winding'][0], kt, zero, levels=True)) and r['slipped']: v['brake_nm'] = r['brake_nm']; fact['brake_slipped'] = True
     return v, a, fact
 
 
@@ -66,6 +67,7 @@ def suspects(d, v, a, fact, marks):
     if bad('beta'): out.append(('the drive and the flange disagree about torque, and the flange weighs the arm right', ['drive misreads', 'loose magnet']) if flange_ok(v) else ('flange and motor disagree about torque, and the flange weighs the arm wrong', ['bent flange', 'loose magnet']))
     if bad('brake_nm') and not fact.get('brake_slipped'): out.append(('brake too weak', ['weak brake']))
     if bad('brake_ms'): out.append(('brake too slow or too quick', ['slow brake']))
+    if fact.get('brake_later_than_ms', 0) > MARKS['pass']['brake_ms']['high']: out.append((f"the brake had not gripped {fact['brake_later_than_ms']:.0f} ms after its coil went off", ['slow brake']))
     if bad('play'): out.append(('too much play', ['wide play']))
     for s in ('slow', 'fast', 'close', 'grip'):
         if stopped(s) and not (s == 'grip' and weak): out.append((f'step {s} ended: {why[s]}', ['loose magnet', 'slipping coupling', 'other form']))
@@ -89,6 +91,11 @@ def withhold(v, marks, a):
     if any(a.get(k, 0) > P[k]['most'] for k in ('volt_jumps_v', 'sag_v')): out['r_ohm'] = 'it comes from the power reading, and the supply was not steady'
     if a.get('creep_rad', 0) > P['creep_rad']['most']: out.update(dict.fromkeys(('play', 'stiffness'), 'motor side and joint side crept apart'))
     return {k: r for k, r in out.items() if k in v}
+
+
+def may_lift(out):
+    """Step 7 raises the arm. What holds it there must have been measured and passed: 'cannot tell' is not enough."""
+    return out['answer'] != 'STOP' and all(out['marks'].get(k) == 'PASS' for k in MARKS['before_lifting']['parts'])
 
 
 def readings(R):

@@ -1,6 +1,6 @@
 """The stop board's program: small cases for each failure found, hand calculations, stored results, and the page's tables. SPDX-License-Identifier: MIT
 OUR PROGRAM executed on this computer and, where the tools are present, in the maker's processor model. Nothing here is hardware."""
-import csv, importlib.util, json, os, re, subprocess as sp, sys, unittest
+import csv, json, os, re, subprocess as sp, sys, unittest
 from independent.commercial.studies.boardfirmware import board, build, emulate, flips, search, tables, tapes
 from independent.commercial.studies.boardfirmware.board import HERE, Raw
 load = lambda n: json.loads((HERE / f'results/{n}.json').read_text())
@@ -88,6 +88,18 @@ class Stored(unittest.TestCase):
         for x in r['sets']: self.assertEqual((x.get('brake_ordered_open', 0), x.get('drive_let_go', 0), x.get('stop_missed', 0), x['alive_pin_stopped']), (0, 0, 0, 0), x['moment'])
         self.assertTrue(any(x['drive_let_go'] for x in r['before_the_repair'])); self.assertEqual(r['limits']['missed'], 0); self.assertLessEqual(r['limits']['longest_ms'], r['limits']['hand_ms'])
 
+    def test_both_boards_in_the_joint(self):
+        """The program looks every 0.5 ms, so it may notice one step apart from the modelled board, and a joint at 2 rad/s and 0.45 m moves under 0.5 mm in that time."""
+        for s in ('development', 'confirmation'):
+            d = {}
+            for x in load('injoint')[s]: d.setdefault((x['machine'], x['case']), {})[x['board']] = x
+            self.assertEqual(len(d), {'development': 3, 'confirmation': 6}[s] * 11)
+            for k, v in d.items():
+                a, b = v['model'], v['program']
+                if k[1] == 'nothing wrong': self.assertEqual((a['stopped'], b['stopped']), (False, False), k); self.assertAlmostEqual(a['planned_stop_mm'], b['planned_stop_mm'], delta=.5); continue
+                self.assertEqual((a['outcome'], a['held']), (b['outcome'], b['held']), k); self.assertAlmostEqual(a['moved_mm'], b['moved_mm'], delta=.5, msg=str(k)); self.assertEqual(a['noticed_ms'] is None, b['noticed_ms'] is None)
+                if a['noticed_ms'] is not None: self.assertAlmostEqual(a['noticed_ms'], b['noticed_ms'], delta=.55, msg=str(k))
+
     def test_page(self):
         page = (board.bm.TOP.parents[1] / 'docs/independent-commercial/topics/BOARDFIRMWARE.md').read_text()
         for name, text in tables.all().items(): self.assertIn(text, page, f'{name}: run tables.py')
@@ -96,7 +108,7 @@ class Stored(unittest.TestCase):
 class Wiring(unittest.TestCase):
     def test_pins(self):
         """pins.csv (from the data sheet) against the emulator's own wiring table. That the program uses the same pins is shown by the emulator: a wrong pin reads nothing."""
-        soc = (HERE / 'emu/src/soc.rs').read_text(); rows = list(csv.DictReader((HERE / 'pins.csv').open())); pins = [p for r in rows for p in r['pin'].split() if '-' not in p]; self.assertEqual(len(pins), len(set(pins)))
+        soc = (HERE / 'emu/src/soc.rs').read_text(); rows = list(csv.DictReader((HERE / 'pins.csv').read_text().splitlines())); pins = [p for r in rows for p in r['pin'].split() if '-' not in p]; self.assertEqual(len(pins), len(set(pins)))
         port = lambda p: ('ABCDE'.index(p[1]), int(p[2:])); want = {(int(m[1]) - 1, int(m[2]), *port(r['pin'])) for r in rows if (m := re.fullmatch(r'ADC(\d)_IN(\d+)', r['peripheral']))}
         have = {tuple(map(int, m)) for m in re.findall(r'\((\d), (\d+), (\d), (\d+), \d+\)', soc.split('const ADC_PINS')[1].split(';\n')[0])}; self.assertEqual(want, have); self.assertEqual(len(have), 16)
         angle = {(m[0], int(m[1]), int(m[2]), int(m[3])) for m in re.findall(r'\((TIM\d+), (\d), (\d+), (\d)\)', soc.split('const ANGLES')[1].split(';\n')[0])}; self.assertEqual(angle, {(r['peripheral'].split('_')[0], *port(r['pin']), int(r['mode'][2:])) for r in rows if r['signal'] == 'output angle in'})

@@ -53,7 +53,7 @@ RULES = ('fits.py', 'judge.py', 'marks.json', 'steps.py', 'kit.py', 'player.py',
 
 def freeze():
     """Before the confirmation machines are drawn: the checksum of every rule, and the list of machines. -> results/frozen.json"""
-    if any((build.OUT / 'confirmation').glob('*')) : raise SystemExit('confirmation machines exist already: too late')
+    if any((build.OUT / 'confirmation' / x.split()[0]).exists() for x in (HERE / 'confirmation.txt').read_text().split('\n')[1:-1]) : raise SystemExit('confirmation machines exist already: too late')
     f = HERE / 'results/frozen.json'; f.write_text(json.dumps(dict(utc=time.strftime('%Y-%m-%d %H:%M:%S', time.gmtime()), rules={n: hashlib.sha256((HERE / n).read_bytes()).hexdigest() for n in RULES}, machines=(HERE / 'confirmation.txt').read_text().split('\n')[1:-1]), indent=1) + '\n'); return f
 
 

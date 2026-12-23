@@ -1,12 +1,12 @@
 """From runs to the stored numbers the page quotes. SPDX-License-Identifier: MIT
 
-    bin/heavy python3 -B -m independent.commercial.studies.watchmore.numbers hours       fresh machines in the small model: false stops of the new rules, results/hours.json
-    ... numbers sweep       a drifted force sensor, stiffer grease: results/sweep.json
+    bin/light python3 -B -m independent.commercial.studies.watchmore.numbers piece 0      healthy work of fresh machines in the small model, pieces 0 to 31, under a minute each
+    bin/light ... numbers small       all pieces -> results/hours.json (false stops) and results/sweep.json (drifted force sensor, stiffer grease)
     bin/light ... numbers score       rows of `study score` -> results/score.json
     bin/light ... numbers dev         development recordings: what each rule adds, results/dev.json
     bin/light ... numbers agree       small model against the big one, results/agree.json
     bin/light ... numbers page        prints the tables of the page"""
-import collections, concurrent.futures as cf, json, math, statistics as st, sys, time
+import collections, hashlib, json, math, os, sys, time
 import numpy as np
 from ...joint.cases import scoring, work
 from . import offline, quick, rules as R, runs, study
@@ -23,10 +23,6 @@ def stamp(): return dict(made_utc=time.strftime('%Y-%m-%d %H:%M', time.gmtime())
 def _part(a): stream, first, n, c, k = a; return [(u, h, f.tolist(), x.tolist(), off, today) for u, h, f, x, off, today in quick.hours(stream, first, n, c, **k)]
 
 
-def many(stream, first, n, c, jobs=4, chunk=20, **k):
-    with cf.ProcessPoolExecutor(jobs) as ex: return [x for p in ex.map(_part, [(stream, first + i, min(chunk, n - i), c, k) for i in range(0, n, chunk)]) for x in p]
-
-
 def tally(rows):
     """Machines are counted, not hours. The rate limit follows from the share of machines: -ln(1-p) / hours of each."""
     n, h = len(rows), sum(r[1] for r in rows); out = dict(machines=n, hours=h, ended_by_todays_board=sum(r[5] for r in rows))
@@ -34,15 +30,27 @@ def tally(rows):
     x = scoring.exact(sum(any(r[2]) for r in rows), n); return dict(out, any=dict(x, per_hour_at_most=-math.log1p(-x['at_most']) / (h / n)))
 
 
-def hours(machines=1000, days=60):
-    c = chosen(); rows = many('confirmation', HOURS0['confirmation'], machines, c, chunk=10, days=days); save('hours', dict(stamp(), what='healthy work in quick.c, fresh machines', **tally(rows), stopped=[[r[0], [NAMES[k] for k, f in enumerate(r[2]) if f]] for r in rows if any(r[2])]))
+MACHINES, DAYS, SWEPT = 1000, 60, 160                              # healthy hours: machines, minutes each. Sweep: machines, 4 minutes each, the same machines for every value
+def pieces(): return [('hours', i, 50) for i in range(0, MACHINES, 50)] + [(k, x, SWEPT) for k, xs in (('drift', DRIFT), ('friction', FRICTION)) for x in xs]
 
 
-def sweep(machines=160):
-    c = chosen(); out = dict(stamp(), drift=[], friction=[]); g = NAMES.index('force and motor torque disagree'); f0 = HOURS0['confirmation'] + 5000
-    for kind, xs in (('drift', DRIFT), ('friction', FRICTION)):
-        for x in xs: r = many('confirmation', f0, machines, c, **{kind: x}); out[kind].append(dict(value=x, hours=sum(a[1] for a in r), **{'gap': scoring.exact(sum(a[2][g] for a in r), machines), 'other': scoring.exact(sum(any(b for k, b in enumerate(a[2]) if k != g) for a in r), machines)}))
-    save('sweep', out)
+def piece(k):
+    """One piece of the small model's work, under a minute on one core. Kept in build/ under the checksum of rules and model, so a stopped job can go on."""
+    kind, x, n = pieces()[k]; c = chosen(); d = R.OUT / ('small-' + hashlib.sha256(json.dumps(c, sort_keys=True).encode() + b''.join((R.HERE / f).read_bytes() for f in ('quick.c', 'quick.py', 'rules.c', 'rules.h'))).hexdigest()[:12]); f = d / f'{k}.json'
+    if not f.exists():
+        rows = _part(('confirmation', HOURS0['confirmation'] + x, n, c, dict(days=DAYS))) if kind == 'hours' else _part(('confirmation', HOURS0['confirmation'] + 5000, n, c, {kind: x}))
+        d.mkdir(parents=True, exist_ok=True); t = f.with_suffix('.part'); t.write_text(json.dumps(rows, default=float)); os.replace(t, f)
+    return kind, x, n, json.loads(f.read_text())
+
+
+def small():
+    """All pieces -> results/hours.json and results/sweep.json"""
+    g = NAMES.index('force and motor torque disagree'); rows, out = [], dict(stamp(), drift=[], friction=[])
+    for k in range(len(pieces())):
+        kind, x, n, r = piece(k)
+        if kind == 'hours': rows += r; continue
+        out[kind].append(dict(value=x, hours=sum(a[1] for a in r), gap=scoring.exact(sum(a[2][g] for a in r), n), other=scoring.exact(sum(any(b for k, b in enumerate(a[2]) if k != g) for a in r), n)))
+    save('hours', dict(stamp(), what='healthy work in quick.c, fresh machines', **tally(rows), stopped=[[r[0], [NAMES[k] for k, f in enumerate(r[2]) if f]] for r in rows if any(r[2])])); save('sweep', out)
 
 
 def replay(H, c, times=200, seed=1):
@@ -128,11 +136,11 @@ def score(d):
 
 if __name__ == '__main__':
     a = sys.argv[1]
-    if a == 'hours': hours()
-    elif a == 'sweep': sweep()
+    if a == 'piece': [piece(int(k)) for k in sys.argv[2:]]
+    elif a == 'small': small()
     elif a == 'dev': print(json.dumps(dev(sorted(R.OUT.glob('dev2-*'), key=lambda p: p.stat().st_mtime)[-1]), indent=1))
     elif a == 'agree': print(json.dumps(agree(sorted(R.OUT.glob('dev2-*'), key=lambda p: p.stat().st_mtime)[-1]), indent=1))
     elif a == 'score': score(sorted(R.OUT.glob('score-*'), key=lambda p: p.stat().st_mtime)[-1])
     elif a == 'page':
         from . import page
-        print(page.all())
+        print(page.everything())

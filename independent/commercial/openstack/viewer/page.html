@@ -152,7 +152,7 @@ function pose(S) {
     p.hand.setAttribute('cx', s[2]); p.hand.setAttribute('cy', -s[3]); for (const e of [p.hub, p.core]) { e.setAttribute('cx', s[0]); e.setAttribute('cy', -s[1]); }
     const grip = lampAt(run, `j${p.i}.grips`, at), motor = lampAt(run, `j${p.i}.motor`, at);
     p.pads.forEach((e, k) => { e.style.display = grip === undefined ? 'none' : ''; e.setAttribute('x', s[0] + (k ? 1 : -1) * (grip ? 8.6 : 12) * u - 1.5 * u); e.setAttribute('y', -s[1] - 5.5 * u); e.setAttribute('fill', grip ? 'var(--b)' : 'var(--soft)'); });
-    p.core.setAttribute('fill', motor === 1 ? 'var(--good)' : 'var(--line)');
+    if (typeof motor !== 'number') p.core.style.display = 'none'; else p.core.setAttribute('fill', motor ? 'var(--good)' : 'var(--line)');
     const pts = [], a = last(run.T, 0), b = last(run.T, at); if (a >= 0) for (let i = a; i <= b; i++) { const q = bones(rec, run, 'angle', run.T[i])[p.i]; if (q) pts.push(q[2] + ',' + -q[3]); } p.trail.setAttribute('points', pts.join(' '));
   }
   const over = at > run.T[run.T.length - 1], a = show(rec, run, `j${joint}.angle`, at), pl = show(rec, run, `j${joint}.plan`, at); put(S.say, over ? 'This film has ended.' : `Arm at ${a}. Plan: ${pl}.`); put(S.label, `${run.name}: arm at ${a}, plan ${pl}`);

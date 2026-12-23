@@ -88,6 +88,10 @@ class Handover(unittest.TestCase):
         """Development machines 12 and 22 of 24: somebody lifts the arm during the ramp; the arm was fast and lies behind its last order. Both are healthy."""
         for u, n in ((12, study.NEW), (22, study.PICK)): s = study.strikes('development', 24, 0)[u]; r = study.Bay('development', s).go(n, stop=s.t, end=s.t + .4); self.assertEqual(r.states, ['let go'], words(r))
 
+    def test_a_wild_drive_beside_a_second_holder(self):
+        """Development machine 2 of 3: the brake is dead, the second holder closes, then the drive loses its current limit. Only the 180 ms limit of the ramp ended it, after 210 ms."""
+        s = study.strikes('development', 3, 0)[2]; row = study.window(study.Bay('development', s), only=('current limit lost and wild orders', .32))[0]; self.assertLess(row[study.PICK]['off_ms'], 60., row[study.PICK]['log']); self.assertEqual(row[study.PICK]['outcome'], 'held')
+
     def test_other_stops_are_untouched(self):
         a, b = (go([('hang', 'drive', T0, 0.)], stop=False, end=.32, handover=h) for h in (False, True)); self.assertTrue(np.array_equal(a.trace['j0.q'], b.trace['j0.q'])); self.assertEqual(a.log, b.log)
 

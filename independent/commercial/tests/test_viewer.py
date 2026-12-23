@@ -1,10 +1,11 @@
 """The viewer shows what was recorded and nothing else. SPDX-License-Identifier: MIT
 
-    independent/commercial/bin/light python3 -B -m unittest independent.commercial.tests.test_viewer        about 20 s
+    independent/commercial/bin/light python3 -B -m unittest independent.commercial.tests.test_viewer        about 30 s
 
 The page's own script runs here in WebKit's JavaScript engine, without a page. What a real browser put on the screen is in viewer/seen.json and is compared too.
 This test decodes the recordings by itself, with fractions, and does not use the viewer's own decoder for the expected values."""
 import copy, gzip, json, math, os, random, re, tempfile, unittest
+from bisect import bisect
 from decimal import ROUND_HALF_UP, Decimal
 from fractions import Fraction
 from pathlib import Path
@@ -19,17 +20,15 @@ except (ImportError, ValueError): JavaScriptCore = None
 raw = lambda f: json.loads(gzip.decompress(Path(f).read_bytes())); tail = lambda k: k if k.startswith('branch.') else k.split('.', 1)[1]
 
 
-def stored(rec, run, key, t):
+def stored(rec, run, key, t, _kept={}):
     """The last stored value at or before t (a Fraction, ms), as a Fraction. None: no value. 'absent': no such channel."""
     if key not in run['data']: return 'absent'
-    step = Fraction(str(rec['channels'][tail(key)]['step'])); now = k = Fraction(0); out = None; n = 0; total = sum(run['t'])
-    if t > Fraction(total, 10000): return None
-    for dt, dv in zip(run['t'], run['data'][key]):
-        now += Fraction(dt, 10000)
-        if now > t: break
-        if dv is not None: k += dv
-        out = None if dv is None else k * step
-    return out
+    k = id(run['data'][key]), sum(x or 0 for x in run['data'][key])
+    if k not in _kept:
+        step = Fraction(str(rec['channels'][tail(key)]['step'])); now = v = Fraction(0); times, values = [], []
+        for dt, dv in zip(run['t'], run['data'][key]): now += Fraction(dt, 10000); v += dv or 0; times.append(now); values.append(None if dv is None else v * step)
+        _kept[k] = run, times, values                              # the run is kept too, so that its id stays its own
+    _, times, values = _kept[k]; i = bisect(times, t); return None if not i or t > times[-1] else values[i - 1]
 
 
 def words(rec, key, v):

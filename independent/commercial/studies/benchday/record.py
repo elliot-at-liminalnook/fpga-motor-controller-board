@@ -29,11 +29,11 @@ def steps_of(stream, unit, kind):
 
 
 def readings(stream, unit, what=('hold', 'plan', 'stop', 'silent', 'full')):
-    """Only when every step before passed and nothing found so far says stop, as steps.py demands."""
+    """Only when every step before passed and what holds the arm was measured and passed (judge.may_lift)."""
     d = build.OUT / stream / unit
     if not (d / 'truth.json').exists() or not claim(d, 'readings'): return print(unit, 'readings: taken or not ready', flush=True)
     why = json.loads(str(np.load(d / 'steps.npz')['why'])); f = d / 'readings.json'
-    if f.exists() or any(why.get(s.id, 'x') is not None for s in steps.LIST[:-1]) or judge.verdict(judge.load(d))['answer'] == 'STOP': return print(unit, 'readings: kept or not allowed', flush=True)
+    if f.exists() or any(why.get(s.id, 'x') is not None for s in steps.LIST[:-1]) or not judge.may_lift(judge.verdict(judge.load(d))): return print(unit, 'readings: kept or not allowed', flush=True)
     t0 = time.time(); link = kit.Pipe(d / 'sealed.json'); f.write_text(json.dumps({w: link.reading(w) for w in what})); link.close(); print(unit, 'readings', round(time.time() - t0), 's', flush=True)
 
 

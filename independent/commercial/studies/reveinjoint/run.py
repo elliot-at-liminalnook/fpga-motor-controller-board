@@ -1,7 +1,7 @@
 """Runs the joint's whole fault list and healthy list with both drives. SPDX-License-Identifier: MIT
 
     QTIMEOUT=3500 independent/commercial/bin/heavy python3 -B -m independent.commercial.studies.reveinjoint.run faults confirmation 8       from the repository root; 4 pieces at once, about a minute each. Start again to go on where it stopped
-    ... healthy confirmation 14      ... noise confirmation 14      ... alone confirmation 8 (22 faults with both stop boards taken away)
+    ... healthy confirmation 14      ... noise confirmation 14      ... alone confirmation 8 (22 faults with both stop boards taken away)      ... believed confirmation 8 (one fault, for which moteus needs an older library)
     ... check development 1           Revision E alone on one development machine; stores nothing
     ... freeze                        first of all: copies the program files to build/reveinjoint/frozen-HASH. Every run then uses that copy until the next freeze, so that a colleague who changes the joint cannot mix two joints in one table
 
@@ -53,7 +53,7 @@ def equal(name):
     base, _, more = name.partition('-'); s = SENSE['-noisy' if more else '']
     def make(m):
         m = copy.deepcopy(m); j = m['joint']; j['sense'] = dict(j['sense'], gain_err=[float(x) for x in s['gain'] * np.random.default_rng([m['seed'], 4711]).standard_normal(3)])
-        if base == 'bought': j['sense']['noise_codes'] = s['noise_a'] / drive.bought_amps_per_code(); return drive.bought(m)
+        if base in ('bought', 'host'): j['sense']['noise_codes'] = s['noise_a'] / drive.bought_amps_per_code(); return getattr(drive, base)(m)
         return getattr(drive, base)(m, noise=s['noise_a'])
     return make
 
@@ -115,6 +115,12 @@ def faults(stream, n, kind='fault', drives=('bought', 'best')):
     return out
 
 
+BELIEVED = 'wrong voltage that the program believes'
+def believed(stream, n):
+    """The one fault that cannot be planted in the repaired program's library. `host`: the maker's program with only the current check, as the joint's own authors did it."""
+    return go([('fault', d, stream, x.unit, dict(of=PLANNED, cases=[BELIEVED])) for x in strikes(stream, PLANNED)[:n] for d in ('host', 'best')], stream)
+
+
 def healthy(stream, n, more='', drives=('bought', 'best')): return go([('healthy', d + more, stream, HEALTHY + i, {'from': a, 'step': 3}) for i in range(n) for d in drives for a in range(3)], stream)
 
 
@@ -136,4 +142,4 @@ if __name__ == '__main__':
     elif what == 'check':
         for r in fill(faults(a[0], int(a[1]), drives=('best',))): print(r['drive'], r['machine'], r['case'], r['outcome'], r.get('first_text'), r.get('noticed_ms'), r.get('why'), r.get('wrong_mm'), r.get('off_path_mm'), [s['alarm'] for s in r['spoke']], sep=' | ')
     else:
-        stream, n = a[0], int(a[1]); save(what, stream, n, faults(stream, n) if what == 'faults' else faults(stream, n, 'alone') if what == 'alone' else healthy(stream, n, '-noisy' if what == 'noise' else ''))
+        stream, n = a[0], int(a[1]); save(what, stream, n, faults(stream, n) if what == 'faults' else faults(stream, n, 'alone') if what == 'alone' else believed(stream, n) if what == 'believed' else healthy(stream, n, '-noisy' if what == 'noise' else ''))

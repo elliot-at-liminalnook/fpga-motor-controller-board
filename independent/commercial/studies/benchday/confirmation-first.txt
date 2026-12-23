@@ -1,0 +1,96 @@
+# the 95 confirmation machines in the order they are played: number, kind. The kit gets neither
+6001 loose magnet
+6002 healthy
+6003 healthy
+6004 healthy
+6005 healthy
+6006 healthy
+6007 wrong gear
+6008 weak magnets
+6009 slow brake
+6010 swapped lead
+6011 weak brake
+6012 wide play
+6013 slow brake
+6014 wide play
+6015 loose magnet
+6016 healthy
+6017 other form
+6018 drive deaf
+6019 loose magnet
+6020 noisy supply
+6021 bent flange
+6022 wrong gear
+6023 healthy
+6024 noisy supply
+6025 healthy
+6026 slipping coupling
+6027 slipping coupling
+6028 healthy
+6029 healthy
+6030 drive misreads
+6031 drive misreads
+6032 healthy
+6033 drive deaf
+6034 healthy
+6035 slipping coupling
+6036 swapped lead
+6037 bent flange
+6038 loose magnet
+6039 wrong gear
+6040 other form
+6041 healthy
+6042 wide play
+6043 healthy
+6044 healthy
+6045 other form
+6046 drive misreads
+6047 weak brake
+6048 drive misreads
+6049 wide play
+6050 other form
+6051 healthy
+6052 healthy
+6053 slow brake
+6054 weak magnets
+6055 slipping coupling
+6056 other form
+6057 loose magnet
+6058 slow brake
+6059 healthy
+6060 healthy
+6061 drive deaf
+6062 noisy supply
+6063 healthy
+6064 wide play
+6065 slipping coupling
+6066 healthy
+6067 bent flange
+6068 swapped lead
+6069 weak brake
+6070 healthy
+6071 weak magnets
+6072 swapped lead
+6073 weak magnets
+6074 noisy supply
+6075 healthy
+6076 swapped lead
+6077 wrong gear
+6078 weak brake
+6079 healthy
+6080 slow brake
+6081 healthy
+6082 weak magnets
+6083 weak brake
+6084 wrong gear
+6085 drive deaf
+6086 healthy
+6087 healthy
+6088 healthy
+6089 healthy
+6090 bent flange
+6091 healthy
+6092 drive deaf
+6093 noisy supply
+6094 bent flange
+6095 drive misreads

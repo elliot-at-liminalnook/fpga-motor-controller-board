@@ -4,7 +4,7 @@
     python3 -B -m independent.commercial.studies.robotstop.study report                                                        puts the saved tables into the page
 
 One robot = one draw of friction, play, gear stiffness, masses, sensor errors and brakes. For each robot and task ONE random moment; every rule meets the same robot, joint and moment."""
-import hashlib, json, math, os, sys, time, zlib
+import hashlib, json, math, os, re, sys, time, zlib
 from multiprocessing import Pool
 import numpy as np
 from . import ARM, HERE, WORK, LEG, NAMES, REST0, WIRING, Bot, task, SEEDS
@@ -47,7 +47,7 @@ def robot(a):
     u, what, sorts, rules, wirings, n, more = a; what, _, half = what.partition(':'); t0 = moment(u, what, n, more.get('phase')); b = Bot(what, u); out = []
     if not b.go(t0 - .004, stop=True): return [dict(u=u[1], task=what, sound=False)]
     b.save()
-    js = more.get('joints') or joints(u, what); js = js[:6] if half == 'a' else js[6:] if half == 'b' else js
+    js = more.get('joints') or joints(u, what); js = [js[int(pick(u, what, 7).integers(len(js)))]] if more.get('lot') else js; js = js[:6] if half == 'a' else js[6:] if half == 'b' else js
     for j in js:
         for s in sorts:
             for w in wirings:
@@ -91,6 +91,11 @@ PARTS = dict(
     wiring=dict(sorts=('frozen',), rules=('settle very fast',), wirings=tuple(WIRING), tasks=('step:a', 'step:b'), more=dict(phase='air'), show=(('role', 'wiring'), ('wiring',))),
     wiring2=dict(sorts=('frozen',), rules=('settle',), wirings=tuple(WIRING), tasks=('crouch',), show=(('wiring',),)),
     sorts=dict(sorts=('gentle', 'frozen', 'limp'), rules=('settle very fast',), wirings=('a switch per joint',), tasks=('step:a', 'step:b'), more=dict(phase='air'), show=(('role', 'sort'),)),
+    choose=dict(sorts=('frozen',), rules=('settle', 'settle fast', 'settle very fast', 'settle, finish step', 'settle, undo step'), wirings=('one per limb', 'hip and lower leg', 'a switch per joint'), tasks=('step',), more=dict(lot=True, phase='air'), show=(('wiring', 'rule'),)),
+    final=dict(sorts=('frozen',), rules=MAIN, wirings=('one per limb', 'a switch per joint'), tasks=('stand', 'crouch', 'lift', 'step'), more=dict(lot=True), show=(('task', 'wiring', 'rule'),)),
+    wires=dict(sorts=('frozen',), rules=('settle',), wirings=tuple(WIRING), tasks=('step',), more=dict(lot=True, phase='air'), show=(('wiring',), ('role', 'wiring'))),
+    kinds=dict(sorts=('gentle', 'frozen', 'limp'), rules=('settle',), wirings=('one per limb', 'a switch per joint'), tasks=('step',), more=dict(lot=True, phase='air'), show=(('wiring', 'sort'),)),
+    after=dict(sorts=('frozen',), rules=('all brake', 'settle', 'settle, brake'), wirings=('one per limb', 'a switch per joint'), tasks=('stand',), more=dict(lot=True, shove=3.), show=(('wiring', 'rule'),)),
     shove=dict(sorts=('frozen',), rules=('all brake', 'settle', 'settle, brake'), wirings=('one per limb',), tasks=('stand',), more=dict(shove=3.), show=(('rule',),)),
     )
 
@@ -108,7 +113,25 @@ def main(part, stream, first, count, *what, pool=None, save=True):
         cols = sorted({k for r in rows for k in r}); (OUT / f'{part}-{stream}.json').write_text('{' + ',\n'.join(f'{json.dumps(k)}: {json.dumps(v)}' for k, v in head.items()) + f',\n"columns": {json.dumps(cols)},\n"rows": [\n' + ',\n'.join(json.dumps([r.get(c) for c in cols], separators=(',', ':')) for r in rows) + '\n]}\n')
     good = [r for r in rows if r.get('sound', True)]; [show(good, *k) for k in p.get('show', (('task', 'rule'),))]; print('not sound before the stop:', [(r['task'], r['u']) for r in rows if not r.get('sound', True)], 'errors', sum('error' in r for r in rows), round(time.time() - t), 's'); return rows
 def load(part, stream): d = json.loads((OUT / f'{part}-{stream}.json').read_text()); return [{k: v for k, v in zip(d['columns'], r) if v is not None or k == 'fell'} for r in d['rows']]
+PAGE = HERE.parents[3] / 'docs/independent-commercial/topics/ROBOTSTOP.md'
+WORDS = {'carry on': 'carry on with the task', 'all brake': 'everything brakes at once', 'hold still': 'the other drives hold still', 'settle': '**foot down, then stand**', 'settle, crouch': 'foot down, then crouch', 'settle, lower hands': 'foot down, then lower the hands', 'settle, brake': 'foot down, stand, then all brakes after 1 s',
+         'one per limb': 'a branch per limb', 'hip and lower leg': 'two per leg: three hip joints, knee with ankle', 'bend and roll': 'two per leg: hip yaw, hip pitch and knee; the rest', 'knee with hip roll': 'two per leg: hip yaw, hip roll and knee; the rest', 'left with right': 'left and right twins together', 'both legs on one': 'both legs on one branch',
+         'gentle': 'planned stop or false alarm, no cut', 'frozen': 'frozen program', 'limp': 'drive lets go unseen'}
+def tables():
+    """The page's tables, from the saved results only."""
+    pc = lambda x: f"{x['falls']} of {x['trials']}"; lim = lambda x: f"{100 * (1 - x['lim'][1]):.0f} to {100 * (1 - x['lim'][0]):.0f}%"; w = lambda k: WORDS.get(k, k); o = {}
+    f = load('final', 'confirmation'); a = tally(f, 'task', 'wiring', 'rule'); T4 = ('stand', 'crouch', 'lift', 'step')
+    o['rules'] = ['| What the healthy joints do | Standing | Slow crouch | Lifting | Stepping | Stepping, only the bad joint cut |', '|---|---:|---:|---:|---:|---:|'] + [f"| {w(r)} | " + ' | '.join(pc(a[t, 'one per limb', r]) for t in T4) + f" | {pc(a['step', 'a switch per joint', r])} |" for r in MAIN]
+    o['hands'] = ['| What the healthy joints do | Lifting: hand speed | Lifting: loads dropped | Stepping: hand speed | Stepping: energy pushed in by healthy joints |', '|---|---:|---:|---:|---:|'] + [f"| {w(r)} | {a['lift', 'one per limb', r]['hand'][1]:.1f} m/s | {a['lift', 'one per limb', r]['drop']} of {a['lift', 'one per limb', r]['trials']} | {a['step', 'one per limb', r]['hand'][1]:.1f} m/s | {a['step', 'one per limb', r]['J'][1]:.0f} J |" for r in MAIN]
+    x = tally(load('wires', 'wiring'), 'wiring'); o['wiring'] = ['| What one cut takes with it | Robots that fell | True share, 95% limits |', '|---|---:|---:|'] + [f'| {w(k)} | {pc(x[k,])} | {lim(x[k,])} |' for k in sorted(WIRING, key=lambda k: x[k,]['falls'])]
+    y = tally(load('kinds', 'extra'), 'sort', 'wiring'); o['kinds'] = ['| How the joint stopped | A branch per limb | Only the bad joint cut |', '|---|---:|---:|'] + [f"| {w(k)} | {pc(y[k, 'one per limb'])} | {pc(y[k, 'a switch per joint'])} |" for k in ('gentle', 'frozen', 'limp')]
+    z = tally(load('after', 'extra'), 'rule', 'wiring'); o['after'] = ['| Then | Fell, a branch per limb | Fell, only the bad joint cut | Fastest hand |', '|---|---:|---:|---:|'] + [f"| {w(k)} | {pc(z[k, 'one per limb'])} | {pc(z[k, 'a switch per joint'])} | {max(z[k, q]['hand'][1] for q in ('one per limb', 'a switch per joint')):.2f} m/s |" for k in ('settle', 'settle, brake', 'all brake')]
+    return {k: '\n'.join(v) for k, v in o.items()}
+def fill(text):
+    for k, v in tables().items(): text = re.sub(rf'(<!-- table {k} -->\n).*?(\n?<!-- end -->)', lambda m: m[1] + v + '\n<!-- end -->', text, flags=re.S)
+    return text
 if __name__ == '__main__':
+    if sys.argv[1] == 'report': PAGE.write_text(fill(PAGE.read_text())); sys.exit()
     if sys.argv[1] == 'piece': main(*sys.argv[2:], save=False)
     else:
         with Pool(4) as pool: main(*sys.argv[1:], pool=pool)

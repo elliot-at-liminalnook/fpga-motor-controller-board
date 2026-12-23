@@ -87,7 +87,7 @@ class Never(unittest.TestCase):
     def test_orders_stay_in_bounds(self):
         for s in steps.LIST:
             if s.frames:
-                for f in (x for x in ([s.frames()] if not isinstance(s.frames(), list) else s.frames()) if isinstance(x, np.ndarray)): self.assertLessEqual(np.nanmax(np.abs(f[:, 5])), 4.2); self.assertLessEqual(np.nanmax(np.abs(np.nan_to_num(f[:, 0]))) / N, 1.25)
+                for f in (x for x in ([s.frames()] if not isinstance(s.frames(), list) else s.frames()) if isinstance(x, np.ndarray)): self.assertLessEqual(np.nanmax(np.abs(f[:, 5])), 4.5); self.assertLessEqual(np.nanmax(np.abs(np.nan_to_num(f[:, 0]))) / N, 1.25)
     def test_the_kit_knows_no_simulator(self):
         for n in ('kit', 'steps', 'fits', 'player', 'judge', 'hardware'):
             t = (HERE / f'{n}.py').read_text(); self.assertFalse(re.search(r'^\s*(from|import)\s.*\b(hidden|joint|rig|score|bench)\b(?!day)', t, re.M), n); self.assertNotIn('sealed.json', t)
@@ -147,6 +147,21 @@ class Judging(unittest.TestCase):
         """Selection machine 5126: friction that changes round the turn made the ratio read 13.7 with a range of 2.9. The day stopped, rightly, but the kit gave no reason."""
         out = judge.suspects(dict(why=dict(first='gear ratio reads 13.7, the label says 15')), dict(ratio=(13.7, 2.9)), {}, {}, dict(ratio='CANNOT TELL')); self.assertEqual(out[0][1][0], 'other form')
         self.assertEqual(judge.suspects(dict(why=dict(first='gear ratio reads 12.0, the label says 15')), dict(ratio=(12., .2)), {}, {}, dict(ratio='OUTSIDE'))[0][1], ['wrong gear'])
+    def test_a_brake_that_never_grips_in_time_is_named(self):
+        """First confirmation set, machine 6013: a brake of 95 ms never reached 2 N.m while we watched. The kit left the value out, said "cannot tell" and went on to lift the arm. The watched time is itself a finding."""
+        t = np.arange(0, .2, 1e-3); c = np.where(t < .03, 1., 0.); v = np.where(t < .1, 45., 0.); self.assertAlmostEqual(fits.watched([dict(t=t, coil=c, vel=v)]), 69., delta=2.)
+        self.assertEqual(judge.suspects(dict(why={}), {}, {}, dict(brake_later_than_ms=69.), {})[0][1], ['slow brake']); self.assertEqual(judge.suspects(dict(why={}), {}, {}, dict(brake_later_than_ms=20.), {}), [])
+    def test_no_lifting_on_an_unproven_brake(self):
+        ok = dict.fromkeys(judge.MARKS['pass'], 'PASS'); self.assertTrue(judge.may_lift(dict(answer='CANNOT TELL', marks=dict(ok, r_ohm='CANNOT TELL'))))
+        for k in ('brake_ms', 'brake_nm', 'ratio', 'kt', 'beta'): self.assertFalse(judge.may_lift(dict(answer='CANNOT TELL', marks=dict(ok, **{k: 'NOT MEASURED'}))), k)
+        self.assertFalse(judge.may_lift(dict(answer='STOP', marks=ok)))
+    def test_the_brake_gets_time_to_close(self):
+        """First confirmation set, 6053 and 6058: a brake of 100 ms was pushed 60 ms after its coil went off, moved, and was called a brake of 0 N.m. 0.4 s is four times the slowest brake we play. And a push that moves at once proves nothing about the torque."""
+        f = steps.grip(); self.assertGreaterEqual(int(np.argmax(np.abs(f[:, 2]) > 0)), 400); T = np.linspace(0, 4, 260); p = np.linspace(0, .5, 260); self.assertIsNone(fits.grip(dict(mode=0 * T + 10, iq=T / .08, pos=p), .08, None))
+    def test_a_very_weak_brake_in_the_first_step(self):
+        """First confirmation set, 6047: a brake of 1.0 N.m let the arm swing 0.05 rad, and the kit suspected the wiring. The winding step pushes in levels: 0.75 N.m held, 1.08 slipped, so the brake is between them."""
+        i = np.repeat([5, -5, 9, -9, 13.], 40); p = np.r_[np.zeros(163), np.linspace(0, .8, 37)]; a = fits.grip(dict(mode=0 * i + 10, iq=i, pos=p), .083, None, levels=True); self.assertTrue(a['slipped']); x, e = a['brake_nm']; self.assertTrue(x - e <= .75 and x + e >= 1.07); self.assertLess(x + e, 1.3)
+        self.assertIn('joint', judge.WEAK_FIRST)
     def test_draws_differ_and_repeat(self): a, b = (hidden.draw('development', 7, 'weak brake') for _ in (0, 1)); self.assertEqual(a, b); self.assertLess(a['value'], 3.6)
 
 

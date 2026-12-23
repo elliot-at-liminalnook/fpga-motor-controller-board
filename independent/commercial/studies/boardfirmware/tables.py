@@ -14,8 +14,8 @@ def found():
     return md(['What failed', 'Found by', 'Repair'], [
         [f'One wrong memory bit undid a stop with nobody at the button: {n} of {n0(m)} bits', 'turning every bit, with a robot computer that keeps asking', f'The two notes that can wake a joint are now 8 bit code words. {now} of {n0(m)} bits'],
         ['A joint ran on with its branch switched off by damaged memory', 'solver', 'Branch not on: brake'],
-        ['A let-go drive could push its joint through the closed brake for 10 s and nobody looked', 'writing the rule down, then search and solver', 'More than 0.05 rad, or a serious word from the watcher: reset'],
-        ['A let-go drive stayed awake for ever against a closed brake', 'search', 'Back to reset after 10 s'],
+        ['In "ready", a drive could push its joint through the closed brake for 10 s and nobody looked', 'writing the rule down, then search and solver', 'More than 0.05 rad, or a serious word from the watcher: reset'],
+        ['In "ready", a drive stayed awake for ever if nobody asked for its brake', 'search', 'Back to reset after 10 s'],
         ['A brake could open before the motion watcher had warmed up', 'search', 'The order waits for watcher and angle'],
         ['The watcher never saw the angle if its pulses always came in the other half millisecond. The brake then never opened', 'four-joint recording for the emulator', 'A pulse from the last 2 ms counts']])
 
@@ -46,9 +46,10 @@ def joint():
     for c, v in d.items():
         if c == 'nothing wrong':
             s = lambda b: sum(bool(x[b]['stopped']) for x in v.values()); m = lambda b: max(x[b]['planned_stop_mm'] for x in v.values()); rows.append(['none, then a planned stop', f'{s("model")} / {s("program")} before the planned stop', f'{m("model"):.1f} / {m("program"):.1f} mm', f'{max(abs(x["program"]["planned_stop_mm"] - x["model"]["planned_stop_mm"]) for x in v.values()):.1f} mm', '']); continue
+        v = {k: x for k, x in v.items() if {x['model']['outcome'], x['program']['outcome']} != {'no effect'}}
         ok = lambda b: sum(x[b]['outcome'] == 'stopped' for x in v.values()); far = lambda b: max(x[b]['moved_mm'] for x in v.values()); t = [abs(x['program']['noticed_ms'] - x['model']['noticed_ms']) for x in v.values() if x['program']['noticed_ms'] is not None and x['model']['noticed_ms'] is not None]
-        rows.append([c, f'{ok("model")} / {ok("program")}', f'{far("model"):.1f} / {far("program"):.1f} mm', f'{max(abs(x["program"]["moved_mm"] - x["model"]["moved_mm"]) for x in v.values()):.1f} mm', f'{max(t):.1f} ms' if t else 'nobody noticed'])
-    return md(['Fault', f'Stopped, of {len(next(iter(d.values())))}: model / program', 'Farthest moved: model / program', 'Largest difference on one machine', 'Largest difference in when it was noticed'], rows)
+        rows.append([c, f'{ok("model")} / {ok("program")} of {len(v)}', f'{far("model"):.1f} / {far("program"):.1f} mm', f'{max(abs(x["program"]["moved_mm"] - x["model"]["moved_mm"]) for x in v.values()):.1f} mm', f'{max(t):.1f} ms' if t else 'nobody noticed'])
+    return md(['Fault', 'Stopped, of the machines where it had an effect: model / program', 'Farthest moved: model / program', 'Largest difference on one machine', 'Largest difference in when it was noticed'], rows)
 
 
 def leg():
@@ -60,5 +61,5 @@ def all(): return dict(found=found(), emulator=emulator(), cost=cost(), bits=bit
 
 if __name__ == '__main__':
     t = PAGE.read_text()
-    for k, v in all().items(): t, n = re.subn(rf'(<!-- {k} -->\n).*?(\n<!-- end -->)', lambda m: m[1] + v + m[2], t, flags=re.S); assert n == 1, k
+    for k, v in all().items(): t, n = re.subn(rf'(<!-- {k} -->\n)(?:.*?\n)??(<!-- end -->)', lambda m: m[1] + v + '\n' + m[2], t, flags=re.S); assert n == 1, k
     PAGE.write_text(t)

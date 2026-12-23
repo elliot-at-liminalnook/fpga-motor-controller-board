@@ -24,6 +24,7 @@
  },
  "locked": {"outside_allowed": 1, "why": "each range is the middle 90 % of simulated machines, so one of six may fall outside by chance; two or more mean that an estimate or the model is wrong",
   "instrument_note": "a reading counts as outside only beyond the range by more than this error of the bench", "instrument": {"holding_current_a": 0.2, "behind_plan_mm": 0.8, "planned_stop_mm": 1.0, "silent_off_ms": 0.6, "silent_mm": 1.0, "peak_v": 0.15}},
+ "before_lifting": {"parts": ["ratio", "kt", "beta", "brake_nm", "brake_ms"], "text": "the arm is only lifted when each of these was measured and passed"},
  "arm_weight": {"share": 0.06, "text": "flange against the arm's own weight x distance. Our simulated arms differ by 3 % (one sigma) from their label; an arm you weighed allows less"},
  "overturn": [
   {"id": "never lets go", "when": "robot computer silent and the drive's outputs still on after 25 ms (it was told to wait 20 ms at most)", "means": "ADVICE OVERTURNED until explained: the drive does not let go by itself, and only the stop board covered for it. Check that our permission patch and its setting are loaded; if they are, buy no more of these"},

@@ -167,7 +167,7 @@ An error counts as hidden when it is at most a third of one already there. *Tigh
 | R22 | Setup refuses swapped wires, reversed sensors and the wrong motor before allowing normal torque | 0 accepted faults | All joints |
 | R23 | A claimed rate is stated as its 95 % lower limit, with the number of separate units | 95 % | Every claim |
 
-**Four rows need more care than the table shows.** *Added on 2026-12-23:*
+**Five rows need more care than the table shows.** *Added on 2026-12-23:*
 
 - **R01 and R06** are for 8:1 gears. At 15:1 and 60 A, use about 8.7 ms loaded and 9.8 ms unloaded.
 - **R04** is for a moteus n1 or x1. **Do not use 12 cells with a c1:** its limit is 51 V ([maker's table](../../../independent/commercial/studies/ripple/sources.tsv)) and 12 full cells are 50.4 V. Nine cells allow about four times longer on n1 or x1.

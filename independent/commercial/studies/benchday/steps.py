@@ -66,7 +66,7 @@ def fast():
 
 def grip():
     """Pushes the motor against the closed brake, slowly harder, both ways. The brake sits on the motor shaft, so the gear carries nothing."""
-    r = np.linspace(0, 4., 260); a = push(0, 260, 4.2); a[:, 2] = r; z = push(4., 25, 4.2); b, y = a.copy(), z.copy(); b[:, 2] *= -1; y[:, 2] *= -1; return np.vstack([push(0, 30, 4.2), a, z, push(0, 40, 4.2), b, y, push(0, 30, 4.2)])
+    top, most = 4.3, 4.5; r = np.linspace(0, top, 280); a = push(0, 280, most); a[:, 2] = r; z = push(top, 25, most); b, y = a.copy(), z.copy(); b[:, 2] *= -1; y[:, 2] *= -1; return np.vstack([push(0, 400, most), a, z, push(0, 40, most), b, y, push(0, 30, most)])      # 0.4 s for the brake to close. 4.3 because warm magnets make 5 % less than asked
 
 
 def close(n=2):
@@ -84,7 +84,7 @@ LIST = [
     Step('winding', 'Currents against the closed brake', True, ['Brake closed: turn the motor shaft by hand with the supply OFF. It must not turn', NOBODY], ('look',), winding, dict(turn=.6, speed=25.), 'resistance'),
     Step('first', 'First move, 7 degrees each way', True, [NOBODY, 'Arm hanging and still'], ('winding',), first, dict(turn=4., speed=25., joint=.35, behind=1.2, force=30.), 'direction, gear ratio, brake opens'),
     Step('slow', 'Slow strokes, up to 70 degrees from hanging', True, [NOBODY, 'Nothing in the way over 80 degrees up and 30 degrees the other way'], ('first',), slow, dict(turn=20., speed=55., joint=1.35, behind=2., force=45.), 'friction, play, stiffness, arm weight, magnets'),
-    Step('grip', 'How hard does the brake hold?', True, [NOBODY, 'Arm hanging and still'], ('slow',), grip, dict(turn=.8, speed=60., joint=.2), 'brake torque, up to 4 N.m'),
+    Step('grip', 'How hard does the brake hold?', True, [NOBODY, 'Arm hanging and still'], ('slow',), grip, dict(turn=.8, speed=60., joint=.2), 'brake torque, up to about 4 N.m'),
     Step('fast', 'Quick strokes', True, [NOBODY, 'Slow strokes passed'], ('slow', 'grip'), fast, dict(turn=20., speed=110., joint=1.45, behind=2.5, force=60.), 'rotor inertia, supply under load'),
     Step('close', 'Brake closed while turning, twice', True, [NOBODY, 'The brake held in the step before'], ('grip', 'fast'), close, dict(turn=20., speed=80., joint=1.5, force=95.), 'brake delay'),
     Step('locked', 'The readings of the locked prediction', True, [NOBODY, 'The stop board is built and tested on its own', 'The arm is lifted by the drive, never by hand. Padded stops within 10 degrees below the lowest point of the work', 'Every step before this one passed'], ('close',), None, {}, 'compare with the prediction that was locked before buying')]
