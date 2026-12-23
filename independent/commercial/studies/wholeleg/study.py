@@ -82,7 +82,9 @@ def leg(a, note=print, share=.5, jobs=tuple(R.JOBS)):
     stream, unit, only = a; job, t0 = moment(stream, unit, jobs); t = time.time(); rows = []; J = R.JOBS[job]; longer = 0 if job == 'swing' else R.CUT_LATER_S; end = t0 + (AFTER if job != 'swing' else .5); until = lambda s: end + (longer if s == 'cut later' else 0)
     with R.Rig(J, R.machines((stream, unit), share=share), h=STEP, tape=False) as g:
         while g.t < t0 - 1e-9 and g.fell is None: g.step()
-        base = dict(leg=unit, stream=stream, job=job, t=t0, share=share); free = child(g, lambda r: None, end)
+        base = dict(leg=unit, stream=stream, job=job, t=t0, share=share)
+        if g.fell is not None: return [dict(base, case='run up', stop='', joint=None, fell=True, fell_ms=1e3 * (g.fell - t0), error=None, reach_mm=g.reach(), log=[[round(1e3 * (x[0] - t0), 1), *x[1:]] for x in g.board.log if x[2] != 'started'])]      # Seen: a heavy leg, stopped for no reason, was down before its moment came, and there was nothing left to copy
+        free = child(g, lambda r: None, end)
         if g.board.first is not None or g.fell is not None: return [dict(base, case='run up', stop='', joint=None, **{**score(free, free, free, job, t0), 'log': [[round(1e3 * (x[0] - t0), 1), *x[1:]] for x in g.board.log if x[2] != 'started']})]
         stops = {}
         for s in dict.fromkeys(x[2] for x in only): stops[s] = child(g, lambda r: (r.choose(s), setattr(r, 'stop_at', t0)), until(s))

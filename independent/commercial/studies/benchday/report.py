@@ -13,6 +13,7 @@ READ = dict(holding_current_a='Holding current, A', behind_plan_mm='Furthest beh
 load = lambda s: json.loads((HERE / f'results/{s}.json').read_text()); pc = lambda x: f'{100 * x:.1f} %'
 
 
+STOP_NM = 84      # joint/outside/PARTS.md, our simulation
 SAYS = {'drive misreads': 'Drive misreads its current', 'drive deaf': 'Drive ignores silence'}
 def share(x): return f"{100 * x['at_least']:.1f} to {100 * x['at_most']:.0f} %"
 
@@ -23,11 +24,16 @@ def kinds(r):
     return '\n'.join(out + ['', '\\* Here "right" means that the kit said the advice to buy is overturned.'])
 
 
+def brakes(r):
+    """The brakes of all machines whose arm was lifted, healthy or not, from the hidden truth."""
+    z = [x['values'] for x in r['rows'] if x.get('lifted')]; nm, ms = ([v[k]['truth'] for v in z if k in v] for k in ('brake_nm', 'brake_ms')); return f"- **Brakes under a lifted arm, {len(z)} machines, large and slight troubles included:** the weakest held {min(nm):.1f} N·m, the slowest reached 2 N·m after {max(ms):.1f} ms."
+
+
 def counts(r):
     s = r['summary']; h = s['kinds'].get('healthy', {}); f = lambda x: f"{x['bad']} of {x['machines']}. The true share may be {share(x)}"
     return '\n'.join([f"- **Healthy machines: {sum(h.values())}.** Passed {h.get('right pass', 0)}, \"cannot tell\" {h.get('cannot tell', 0)}, stopped for nothing {h.get('needless stop', 0)}. Not passed: {f(s['healthy_not_passed'])}.",
         f"- **Large trouble that passed unnoticed:** {f(s['trouble_passed'])}. That holds for this mix of kinds and sizes only.", f"- **Machines with at least one value outside its stated range:** {f(s['machines_with_a_wrong_value'])}. Among the healthy ones {f(s['healthy_with_a_wrong_value'])}.",
-        f"- **Arm lifted to level although a part was bad:** {f(s['lifted_with_trouble'])}.", f"- **Advice to buy overturned although the drive was good:** {f(s['overturned_for_nothing'])}."])
+        f"- **Arm lifted to level although a part was bad:** {f(s['lifted_with_trouble'])}.", brakes(r), f"- **Advice to buy overturned although the drive was good:** {f(s['overturned_for_nothing'])}."])
 
 
 def rounds(r):
@@ -39,15 +45,15 @@ def rounds(r):
     return '\n'.join(out)
 
 
-SIZE = {'slipping coupling': ('gives way at {:.0f} N·m', 1), 'weak brake': ('holds {:.1f} N·m', 1), 'slow brake': ('{:.0f} ms to 90 %', 1e3), 'loose magnet': ('slips {:.1f} mrad', 1e3), 'noisy supply': ('jumps by {:.0f} W', 1), 'bent flange': ('{:.0f} % off', 100), 'weak magnets': ('{:.0f} % weak', 100), 'wide play': ('{:.0f} mrad', 1e3), 'drive misreads': ('{:.0f} % off', 100)}
+SIZE = {'slipping coupling': ('gives way at ', '.0f', ' N·m', 1), 'weak brake': ('holds ', '.1f', ' N·m', 1), 'slow brake': ('', '.0f', ' ms to 90 %', 1e3), 'loose magnet': ('slips ', '.1f', ' mrad', 1e3), 'noisy supply': ('jumps by ', '.0f', ' W', 1), 'bent flange': ('', '.0f', ' % off', 100), 'weak magnets': ('', '.0f', ' % weak', 100), 'wide play': ('', '.0f', ' mrad', 1e3), 'drive misreads': ('', '.0f', ' % off', 100)}
 
 
 def slight(r):
     """Troubles just outside the healthy range."""
     from .hidden import SLIGHT; rows = [x for x in r['rows'] if x.get('slight')]; out = ['| Trouble, drawn from | Machines | Named | "Cannot tell" | Wrong suspect | Passed | Arm lifted | Sizes that passed |', '|---|---:|---:|---:|---:|---:|---:|---|']
-    say = lambda k, x: SIZE[k][0].format(SIZE[k][1] * (abs(x - 1) if '% off' in SIZE[k][0] or 'weak' in SIZE[k][0] else abs(x)))
+    num = lambda k, x: format(SIZE[k][3] * (abs(x - 1) if '%' in SIZE[k][2] and 'ms' not in SIZE[k][2] else abs(x)), SIZE[k][1])
     for k in sorted({x['kind'] for x in rows}):
-        z = [x for x in rows if x['kind'] == k]; n = lambda h: sum(x['how'] == h for x in z); lo, hi = (1 + s if '% off' in SIZE[k][0] else s for s in SLIGHT[k]); out.append(f"| {k.capitalize()}: {say(k, lo)} to {say(k, hi)} | {len(z)} | {n('right refusal')} | {n('cannot tell')} | {n('stopped, wrong suspect')} | {n('silent')} | {sum(x['lifted'] for x in z)} | {', '.join(say(k, x['planted']) for x in sorted(z, key=lambda x: x['planted']) if x['how'] == 'silent') or '-'} |")
+        z = [x for x in rows if x['kind'] == k]; named = [x for x in z if x['answer'] == 'STOP' and k in x['suspects']]; n = lambda h: sum(x['how'] == h and x not in named for x in z); lo, hi = sorted(((1 + s if ' off' in SIZE[k][2] else s) for s in SLIGHT[k]), key=lambda x: float(num(k, x))); a, _, b, _ = SIZE[k]; out.append(f"| {k.capitalize()}: {a}{num(k, lo)} to {num(k, hi)}{b} | {len(z)} | {len(named)} | {n('cannot tell')} | {n('stopped, wrong suspect')} | {n('silent')} | {sum(x['lifted'] for x in z)} | {', '.join(num(k, x['planted']) for x in sorted(z, key=lambda x: float(num(k, x['planted']))) if x['how'] == 'silent') or '-'} |")
     return '\n'.join(out)
 
 
@@ -89,9 +95,9 @@ def place(text, t):
 
 def plain(folder):
     """One day's verdict in words. Reads only what the kit got."""
-    from . import judge; o = judge.verdict(judge.load(folder)); M = json.loads((HERE / 'marks.json').read_text())['pass']; W = dict(WORDS, brake_nm='Brake torque'); out = [o['evidence'], f"Answer: {o['answer']}" + (f"   suspects: {', '.join(o['suspects'])}" if o['suspects'] else ''), *('  seen: ' + x[0] for x in o['seen']), '']
+    from . import judge; d = judge.load(folder); o = judge.verdict(d); M = json.loads((HERE / 'marks.json').read_text())['pass']; W = dict(WORDS, brake_nm='Brake torque'); out = [o['evidence'], f"Answer: {o['answer']}" + (f"   suspects: {', '.join(o['suspects'])}" if o['suspects'] else ''), *('  seen: ' + x[0] for x in o['seen']), '']
     for k, m in o['marks'].items(): out.append(f"{W[k]:32s} " + (f"{o['values'][k][0]:9.4g} +- {o['values'][k][1]:7.2g} {(M[k]['unit'].split(' /')[0] + (', held, did not slip' if k == 'brake_nm' and not o['facts'].get('brake_slipped') else ''))[:38]:38s}" if k in o['values'] else f"{'not stated: ' + o['withheld'][k] if k in o['withheld'] else 'not measured':60s}") + f' {m}')
-    out += ['', f"Arm may be lifted for the last step: {'yes' if judge.may_lift(o) else 'NO'}", f"Highest flange torque seen: {o['facts'].get('held_nm', float('nan')):.0f} N.m. More than that is unproven for the coupling", f"Locked prediction: {o['prediction']}", *(f"  {READ.get(k, k)}: {x['read']:.4g} against {x['low']:g} to {x['high']:g}, {x['mark']}" for k, x in o['locked'].items()), *o['advice']]; return '\n'.join(out)
+    out += ['', f"Arm may be lifted for the last step: {'yes' if judge.may_lift(o) else 'NO'}", f"Highest flange torque seen: {o['facts'].get('held_nm', float('nan')):.0f} N.m. A planned stop can put {STOP_NM} N.m on the coupling: prove it to that before the last step. This kit cannot see one that gives way in between", *(['Step 4 ended the day: suspect the BRAKE first, whatever the list above says'] if d['why'].get('grip') not in (None, 'x') and 'not done' not in str(d['why'].get('grip')) else []), f"Locked prediction: {o['prediction']}", *(f"  {READ.get(k, k)}: {x['read']:.4g} against {x['low']:g} to {x['high']:g}, {x['mark']}" for k, x in o['locked'].items()), *o['advice']]; return '\n'.join(out)
 
 
 if __name__ == '__main__' and len(sys.argv) > 1: print(plain(sys.argv[1]))

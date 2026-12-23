@@ -66,7 +66,8 @@ class Bay:
             w = getattr(e, 'rig', None); err = str(e)[-160:]
             if w is None or w.t < t0 + .01: return dict(row, outcome='error', why=err)
             T, log, link, states, told = w.trace.table(), w.sb.log, w.link, w.sb.state, w.hc.told
-        if stopped_before(log, t0): return dict(row, outcome='stopped early', why=stopped_before(log, t0))
+        from_ = min(t0, ask or t0)                                 # a stop that WE ordered before the fault ('during a stop') is no false stop
+        if stopped_before(log, from_): return dict(row, outcome='stopped early', why=stopped_before(log, from_))
         z = measure(T, free.trace, good.trace, t0, log, err); ta = z['seen_ms'] and t0 + 1e-3 * z['seen_ms']; k = (T['t'] >= t0) & (T['t'] <= (ta or t0)); early = 1e3 * parts.HAND * float(np.abs(T['j0.q'][k] - np.interp(T['t'][k], free.trace['t'], free.trace['j0.q'])).max(initial=0.))
         if ask is None and z['seen_ms'] and z['seen_ms'] > 5. and early < 20. and z['beyond_mm'] > 20.:                          # the idea of joint/cases/play.py: the hand was within 20 mm of its plan until somebody noticed, so its way counts from then, and never less than what it was off before
             z2 = measure(T, free.trace, self.old(round(ta, 3)).trace, ta, log, err); row['beyond_from_fault_mm'] = z['beyond_mm']; z['beyond_mm'] = max(early, z2['beyond_mm']); z['outcome'] = z2['outcome'] if z['outcome'] == 'falls' else z['outcome']

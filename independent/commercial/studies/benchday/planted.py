@@ -7,7 +7,9 @@ import json, os, shutil, subprocess as sp, sys, tempfile
 from pathlib import Path
 from . import build
 ROOT = Path(__file__).resolve().parents[4]; HERE = Path(__file__).resolve().parent
-BUGS = [('player.py', "abs(angle - self.zero[1]) > L['joint']", "abs(angle - self.zero[1]) > 9e9"),
+BUGS = [('fits.py', "groups[-1].append(L)", "groups.append([L])"),
+     ('judge.py', "LABEL_KT = .06", "LABEL_KT = .0"),
+     ('player.py', "abs(angle - self.zero[1]) > L['joint']", "abs(angle - self.zero[1]) > 9e9"),
      ('player.py', "abs(r['vel']) > L['speed']", "False"),
      ('player.py', "not L['volts'][0] < r['volt'] < L['volts'][1]", "False"),
      ('player.py', "abs(p - self.told[POS]) > L['behind']", "False"),

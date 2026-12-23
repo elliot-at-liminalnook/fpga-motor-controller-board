@@ -1,0 +1,239 @@
+{
+ "made_utc": "2026-12-23 22:01",
+ "files": {
+  "joint": "eac6b63c191c",
+  "all": "5ae8e4c53513"
+ },
+ "rows": [
+  {
+   "list": "healthy",
+   "machine": 47601,
+   "job": "start and stop",
+   "state": "hot",
+   "winding_c": 110.0,
+   "believed_r_error": -0.2386271155630919,
+   "alarms": {
+    "as it was": [
+     "ANG48"
+    ],
+    "resistance right": [],
+    "torque constant right": [],
+    "no reading noise": []
+   }
+  },
+  {
+   "list": "healthy",
+   "machine": 47606,
+   "job": "person pushes down",
+   "state": "hot",
+   "winding_c": 110.0,
+   "believed_r_error": -0.20397775024489717,
+   "alarms": {
+    "as it was": [
+     "ABS"
+    ],
+    "resistance right": [],
+    "torque constant right": [
+     "ABS"
+    ],
+    "no reading noise": [
+     "ABS"
+    ]
+   }
+  },
+  {
+   "list": "healthy",
+   "machine": 47610,
+   "job": "knock while lifting",
+   "state": "hot",
+   "winding_c": 110.0,
+   "believed_r_error": -0.2061418026569808,
+   "alarms": {
+    "as it was": [
+     "ABS"
+    ],
+    "resistance right": [],
+    "torque constant right": [
+     "ABS"
+    ],
+    "no reading noise": [
+     "ABS"
+    ]
+   }
+  },
+  {
+   "list": "healthy",
+   "machine": 47610,
+   "job": "start and stop",
+   "state": "hot, battery low",
+   "winding_c": 110.0,
+   "believed_r_error": -0.2061418026569808,
+   "alarms": {
+    "as it was": [
+     "ABS"
+    ],
+    "resistance right": [],
+    "torque constant right": [
+     "ABS"
+    ],
+    "no reading noise": [
+     "ABS"
+    ]
+   }
+  },
+  {
+   "list": "healthy",
+   "machine": 47612,
+   "job": "person pushes down",
+   "state": "cold, battery full",
+   "winding_c": -10.0,
+   "believed_r_error": 0.19680067757338793,
+   "alarms": {
+    "as it was": [
+     "ABS"
+    ],
+    "resistance right": [],
+    "torque constant right": [
+     "ABS"
+    ],
+    "no reading noise": [
+     "ABS"
+    ]
+   }
+  },
+  {
+   "list": "healthy",
+   "machine": 47613,
+   "job": "fast down",
+   "state": "hot, battery low",
+   "winding_c": 110.0,
+   "believed_r_error": -0.246606035174471,
+   "alarms": {
+    "as it was": [
+     "ANG48"
+    ],
+    "resistance right": [],
+    "torque constant right": [],
+    "no reading noise": [
+     "ANG48"
+    ]
+   }
+  },
+  {
+   "list": "stops",
+   "machine": 47601,
+   "job": "start and stop",
+   "state": "hot",
+   "winding_c": 110.0,
+   "believed_r_error": -0.2386271155630919,
+   "alarms": {
+    "as it was": [
+     "ABS"
+    ],
+    "resistance right": [],
+    "torque constant right": [
+     "ABS"
+    ],
+    "no reading noise": [
+     "ABS"
+    ]
+   }
+  },
+  {
+   "list": "stops",
+   "machine": 47600,
+   "job": "hard work",
+   "state": "hot",
+   "winding_c": 110.0,
+   "believed_r_error": -0.31082442548884537,
+   "alarms": {
+    "as it was": [
+     "RATES"
+    ],
+    "resistance right": [],
+    "torque constant right": [
+     "RATES"
+    ],
+    "no reading noise": [
+     "RATES"
+    ]
+   }
+  },
+  {
+   "list": "stops",
+   "machine": 47603,
+   "job": "there and back",
+   "state": "battery low",
+   "winding_c": 72.52713711694739,
+   "believed_r_error": -0.12783938019729246,
+   "alarms": {
+    "as it was": [
+     "ANG48"
+    ],
+    "resistance right": [],
+    "torque constant right": [],
+    "no reading noise": [
+     "ANG48"
+    ]
+   }
+  },
+  {
+   "list": "stops",
+   "machine": 47602,
+   "job": "start and stop",
+   "state": "battery low",
+   "winding_c": 105.35399702671647,
+   "believed_r_error": -0.2617982805553466,
+   "alarms": {
+    "as it was": [
+     "ANG48"
+    ],
+    "resistance right": [],
+    "torque constant right": [],
+    "no reading noise": [
+     "ANG48"
+    ]
+   }
+  },
+  {
+   "list": "stops",
+   "machine": 47608,
+   "job": "person pushes down",
+   "state": "hot, battery low",
+   "winding_c": 110.0,
+   "believed_r_error": -0.2363011841849061,
+   "alarms": {
+    "as it was": [
+     "RATES"
+    ],
+    "resistance right": [],
+    "torque constant right": [
+     "RATES"
+    ],
+    "no reading noise": [
+     "RATES"
+    ]
+   }
+  },
+  {
+   "list": "stops",
+   "machine": 47613,
+   "job": "fast down",
+   "state": "hot, battery low",
+   "winding_c": 110.0,
+   "believed_r_error": -0.246606035174471,
+   "alarms": {
+    "as it was": [
+     "ANG48"
+    ],
+    "resistance right": [],
+    "torque constant right": [
+     "ANG48"
+    ],
+    "no reading noise": [
+     "ANG48"
+    ]
+   }
+  }
+ ]
+}

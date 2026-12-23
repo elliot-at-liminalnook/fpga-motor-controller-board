@@ -36,6 +36,42 @@
   "5057": {
    "read_uh": 20.88,
    "planted_uh": 9.9
+  },
+  "5061": {
+   "read_uh": 21.1,
+   "planted_uh": 9.9
+  },
+  "5062": {
+   "read_uh": 15.82,
+   "planted_uh": 9.9
+  },
+  "5063": {
+   "read_uh": 21.39,
+   "planted_uh": 9.9
+  },
+  "5064": {
+   "read_uh": 20.26,
+   "planted_uh": 9.9
+  },
+  "5069": {
+   "read_uh": 20.98,
+   "planted_uh": 9.9
+  },
+  "5073": {
+   "read_uh": 20.66,
+   "planted_uh": 9.9
+  },
+  "5074": {
+   "read_uh": 20.8,
+   "planted_uh": 9.9
+  },
+  "5075": {
+   "read_uh": 21.21,
+   "planted_uh": 9.9
+  },
+  "5077": {
+   "read_uh": 21.35,
+   "planted_uh": 9.9
   }
  }
 }

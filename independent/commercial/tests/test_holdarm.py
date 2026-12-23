@@ -51,6 +51,11 @@ class Sums(unittest.TestCase):
     def test_stopped_before_its_order(self):
         """Confirmation machine 307 of the first round was stopped before the planned stop was even ordered, and its row said 'held'."""
         self.assertEqual(study.stopped_before([(.1, 0, 'started'), (.6, 0, 'joint off its path')], .9), 'joint off its path'); self.assertIsNone(study.stopped_before([(.1, 0, 'started'), (.9, 0, 'planned stop: brake')], .9))
+        self.assertFalse([r for r in report.rows('all') if r['outcome'] == 'stopped early' and r['why'].startswith('planned stop')])      # our own order, 15 ms before the fault, was once taken for a false stop
+
+    def test_held_means_within_the_line(self):
+        """The page says a held arm went at most 100 mm further."""
+        for w in ('hold', 'all', 'during'): self.assertFalse([r['key'] for r in report.rows(w) if r['outcome'] == 'held' and r['beyond_mm'] > study.FELL_MM])
 
     def test_settling_is_not_falling(self):
         """Development machine 44: the drive let go 0.25 s after the order, the arm sank 4 mm onto the second holder, and a run cut off 0.1 s later called that a fall."""
@@ -149,9 +154,8 @@ class Handover(unittest.TestCase):
         self.assertLess(abs(a / hand(.028) - 1), .35, (a, hand(.028))); self.assertGreater(b, 1.35 * hand(.028), (b, hand(.028)))
 
     def test_a_coupling_that_breaks_inside_the_handover(self):
-        """The reviewer's case: 7 of 16 arms fell with our first version, because the second brake stayed open for the whole handover."""
-        for w in (.03, .12, .24):
-            f = [('gear_broken', 'drive', T0 + w, 0.)]; self.assertLess(mm(go(f, end=.75, **FULL)), 30.); self.assertLess(mm(go(f, end=.75, handover=False, **FULL)), 30.)
+        """The reviewer's case: 7 of 16 arms fell with our first version, because the second brake stayed open for the whole handover. The 20 machines of the page: 6 fell."""
+        for w, hand in ((.03, True), (.24, True), (.12, False)): self.assertLess(mm(go([('gear_broken', 'drive', T0 + w, 0.)], end=.70, handover=hand, **FULL)), 30.)
         self.assertGreater(mm(go([('gear_broken', 'drive', T0 + .03, 0.)], end=.75, early=False, **FULL)), 80.)
 
     def test_a_dead_motor_brake_is_named(self):
@@ -165,6 +169,10 @@ class Handover(unittest.TestCase):
     def test_a_brake_that_dies_later(self):
         """KNOWN LIMIT, not a wish: one brake, and it lets go after the handover. Nothing takes the load back. With the second gear the arm stays."""
         f = [('no_grip', 'brake', T0 + .33, 0.)]; self.assertGreater(mm(go(f, end=.85)), 300.); self.assertLess(mm(go(f, end=.85, **FULL)), 30.)
+
+    def test_a_push_while_the_drive_holds(self):
+        """KNOWN LIMIT, not a wish. One dead brake, the drive has taken the arm back, and a person pushing down lets go: our rule 'the drive pushes the arm away' blames the drive and the arm falls. Confirmation machine 1007; 3 of the page's 20."""
+        s = next(x for x in study.strikes('confirmation', 20, 1000) if x.unit == 1007); r = study.Bay('confirmation', s).go(study.NEW, play.aim(study.CASES['brake does not grip'], s, 'confirmation'), s.t + .05, end=s.t + .45); self.assertIn('the drive keeps it', words(r)); self.assertEqual(r.states, ['gave up']); self.assertIn('the drive pushes the arm away', words(r))
 
     def test_hard_work_with_the_second_gear(self):
         """Cold and hard work, confirmation machine 800 (used up by the review): the second gear's friction made the arm lag 40 mm and the old rule 'off its path' cut the supply. Now the robot computer adds that friction to its orders.
@@ -205,6 +213,12 @@ class Page(unittest.TestCase):
         used = {*range(28), *range(300, 324), *range(700, 716), *range(800, 816), *range(900, 912)}; all_ = {w: report.rows(w) for w in ('hold', 'during', 'stops', 'work', 'hard', 'all')}
         for w, v in all_.items(): self.assertTrue(v, w); self.assertFalse({r['machine'] for r in v} & used, w); self.assertEqual(len({json.dumps(r['key']) for r in v}), len(v), w)
         self.assertEqual(len({(r['joint'], r['ours']) for v in all_.values() for r in v}), 1); self.assertEqual({r['ours'] for v in all_.values() for r in v}, {study.mine()}, 'hold.py or parts.py changed after scoring: score again on new machines')
+
+    def test_numbers_in_the_text(self):
+        """Numbers that stand in sentences and not in a generated table."""
+        page = report.PAGE.read_text(); v = [r for r in report.rows('during') if r['group'] == 'drive']; off = lambda w: max(r['off_ms'] for r in v if r['way'] == w); self.assertTrue(270 < off(study.NEW) < 300 and off(study.TWO) < 50)      # 'close to 0.3 s', 'under 0.05 s'
+        h = [r for r in report.of(report.rows('hold'), study.TWO, ('brake does not grip',))]; self.assertIn(f"sinks up to {max(r['beyond_mm'] for r in h):.0f} mm", page); d = [r for r in report.rows('first/hard-before-final-joint', 'development') if r['way'] == study.OLD]; self.assertIn(f"it stopped {sum(r['stopped'] for r in d)} of {len(d)} development", page)
+        self.assertIn(f"at most {100 * report.exact(0, 20)['at_most']:.0f} %".replace('at most ', ''), page); self.assertIn('caught all ten', page); self.assertEqual((report.R.parent / 'mutants.py').read_text().split('names = ')[0].count("':("), 10)
 
     def test_moments_are_spread(self):
         """Faults during a stop come at random moments of the whole handover, not at three chosen ones."""

@@ -74,6 +74,14 @@ class ByHand(unittest.TestCase):
         t = np.arange(0, 2., 1e-3); k = 6.; raw = 24 + k * t; slow = raw - k * .5 * (1 - np.exp(-t / .5)); L = dict(t=t, volt=raw, power=100. * slow / raw)
         self.assertGreater(abs(L['power'] / 100 - 1).max(), .05); self.assertLess(abs(fits.true_power(L) / 100 - 1).max(), .005)
 
+    def test_power_when_a_step_starts_early(self):
+        """Development machines 5201 to 5248: the quick strokes began right after the slow ones, the drive's smoothed supply value still lagged by volts, and torque per ampere read 1.2 % low. Supply climbs 8 V/s for 2 s, then rests at 40 V; the second recording starts 50 ms later. By hand the lag there is still 8 x 0.5 x (1 - exp(-4)) x exp(-0.1) = 3.55 V of 40: 9 %. Carried over, 100 W must come back within 0.5 %."""
+        t = np.arange(0, 3.05, 1e-3); raw = 24 + 8 * np.minimum(t, 2.); lag = np.where(t < 2, 4 * (1 - np.exp(-t / .5)), 4 * (1 - math.exp(-4)) * np.exp(-(t - 2) / .5)); P = 100. * (raw - lag) / raw; k, j = t <= 2., t >= 2.05; self.assertAlmostEqual(lag[j][0], 3.55, delta=.03)
+        a, b = (dict(t=t[m], volt=raw[m], power=P[m]) for m in (k, j)); self.assertGreater(abs(fits.true_power(b) / 100 - 1).max(), .08); fits.whole_day([b, a]); self.assertLess(max(abs(fits.true_power(x) / 100 - 1).max() for x in (a, b)), .005)
+        c = dict(b, t=b['t'] + 60.); c.pop('true'); c['power'] = 0 * c['t'] + 100.; fits.whole_day([a, c]); self.assertLess(abs(c['true'] / 100 - 1).max(), .005)      # a minute later the smoothed value has settled
+    def test_brake_from_the_label_only(self):
+        """Development machine 5213: the day ended at the brake test, before torque per ampere was measured. A hot motor made 5 % less than the label, and a brake of 2.99 N.m was stated as 3.16 +- 0.16."""
+        self.assertGreaterEqual(judge.LABEL_KT, .055); T = np.linspace(0, 4, 260); L = kit.Log({c: 0 * T for c in kit.COLS}, t=T, volt=0 * T + 24, mode=0 * T + 10, iq=T / .083, pos=np.where(T < 3.16, 0., (T - 3.16) * 8)); v = judge.numbers(dict(zero=[0., 0.], arm=ARM, why=dict(grip='turn'), logs=dict(grip=[L])))[0]['brake_nm']; self.assertLess(v[0] - v[1], 2.99); self.assertGreater(v[1], .3)
     def test_energy_that_comes_back(self):
         """17.28 N.m x (1 - cos 1.2) = 11.0 J on the way down; 2 x 1.2 mF from 24 to 46 V takes 1/2 x 0.0024 x (46^2 - 24^2) = 1.85 J. The warning in steps.py must say both."""
         self.assertAlmostEqual(steps.NAME['arm_nm'] * (1 - math.cos(1.2)), 11.0, delta=.1); self.assertAlmostEqual(.5 * .0024 * (46**2 - 24**2), 1.85, delta=.01); self.assertIn('11 J', steps.CLAMP); self.assertIn('1.9 J', steps.CLAMP)
@@ -230,8 +238,8 @@ class Judging(unittest.TestCase):
         """Development machines 5044 and 5054: with a bent flange the arm weight, and with another gear form play and friction, were stated with a range and were wrong."""
         v = dict.fromkeys('r_ohm kt arm_nm arm_j stiffness play f0 f1 beta rotor_j'.split(), (1., .1)); self.assertEqual(set(judge.withhold(v, dict(beta='OUTSIDE', drive='PASS', flange='OUTSIDE'), {})), {'arm_nm', 'arm_j', 'stiffness', 'f0', 'f1'}); self.assertEqual(set(judge.withhold(v, {}, dict(twist_left_rad=.002))), {'play', 'stiffness', 'f0', 'f1', 'beta'}); self.assertEqual(judge.withhold(v, {}, dict(twist_left_rad=.0002)), {})
     def test_noise_on_the_supply_withholds_the_resistance(self):
-        """Selection machine 5130: the supply jumped, and the resistance was stated 21 % low."""
-        v = dict(r_ohm=(.028, .003), kt=(.08, .001)); self.assertEqual(set(judge.withhold(v, {}, dict(volt_jumps_v=8.))), {'r_ohm'}); self.assertEqual(set(judge.withhold(v, {}, dict(sag_v=.2))), set())
+        """Selection machine 5130: the supply jumped, and the resistance was stated 21 % low. Development machine 5247: a good brake was shaken loose at 3.5 of its 4.1 N.m."""
+        v = dict(r_ohm=(.028, .003), kt=(.08, .001)); self.assertEqual(set(judge.withhold(dict(v, brake_nm=(3.5, .2)), {}, dict(volt_jumps_v=8.))), {'r_ohm', 'brake_nm'}); self.assertEqual(set(judge.withhold(v, {}, dict(sag_v=.2))), set())
     def test_which_instrument_is_wrong(self):
         """The arm weighs 17.28 N.m on the scale. By hand: motor torque / flange 1.14 and flange / arm 1.00 give drive / arm 1.14: the drive misreads, advice overturned. Flange / arm 1.14 and motor / flange 0.88 give drive / arm 1.00: bent flange. Both 1.12 off and agreeing: the arm was weighed wrong."""
         for arm, beta, want, hit in ((17.28, 1.14, 'drive misreads', True), (19.7, .877, 'bent flange', False), (19.35, 1., 'arm weighed wrong', False)):
@@ -285,6 +293,11 @@ class Judging(unittest.TestCase):
     def test_a_held_brake_can_be_scored_wrong(self):
         """The scorer: "held at least 4.3 +- 0.2" is right for a brake of 4.2 and of 6, and wrong for one of 4.0."""
         self.assertEqual([score.right((4.3, .2), x, True) for x in (4.2, 6., 4.)], [True, True, False]); self.assertEqual([score.right((4.3, .2), x, False) for x in (4.2, 6., 4.)], [True, False, False])
+    def test_the_words_point_at_brake_and_coupling(self):
+        """Third round, 8045 and 8057: brakes of 3.2 and 2.9 N.m ended the day in step 4, rightly, but the list of suspects named magnet, coupling and gear. The rules were frozen, so the printed verdict says it. And 8042 to 8114: five couplings that give way at 52 to 66 N.m passed, so it asks for proof up to 84 N.m."""
+        import tempfile; from independent.commercial.studies.benchday import report
+        with tempfile.TemporaryDirectory() as d:
+            s = kit.Session(Quiet(), ARM, folder=d); s.do('look'); s.why['grip'] = 'turn'; s.save(); self.assertIn('BRAKE first', report.plain(d)); s.why['grip'] = 'not done: first did not pass'; s.save(); x = report.plain(d); self.assertNotIn('BRAKE first', x); self.assertIn('84 N.m on the coupling', x)
     def test_readings_need_leave_to_lift(self):
         """record.readings opens the simulated hardware only when judge.may_lift agrees."""
         import tempfile; from unittest import mock
@@ -331,6 +344,11 @@ class Published(unittest.TestCase):
         if not (HERE / 'results/confirmation.json').exists(): raise unittest.SkipTest('no confirmation result yet')
         c.r, c.dev, c.sel = (json.loads((HERE / f'results/{s}.json').read_text()) for s in ('confirmation', 'development', 'selection')); c.frozen = json.loads((HERE / 'results/frozen.json').read_text())
     def test_page_tables_come_from_the_result(self): from independent.commercial.studies.benchday import report; t = PAGE.read_text(); self.assertEqual(report.place(t, report.tables()), t); [self.assertNotIn(w, t) for w in ('HEADLINE', 'LEAD\n', 'NOTES')]
+    def test_the_numbers_in_the_text(self):
+        """The first lines of the page and the notes under the tables, counted again from the rows."""
+        page = PAGE.read_text(); R = self.r['rows']; big = [x for x in R if x['kind'] != 'healthy' and not x['slight']]; small = [x for x in R if x['slight']]; ok = [x for x in R if x['kind'] == 'healthy']; over = [x for x in R if x['overturned']]; weak = sorted(x['planted'] for x in small if x['kind'] == 'slipping coupling' and x['answer'] == 'PASS'); held = [x['facts']['held_nm'] for x in ok]
+        for s in (f"{len(R)} new machines", f"{sum(x['how'] == 'right refusal' for x in big)} of {len(big)} were named", f"{sum(x['how'] == 'silent' for x in small)} of {len(small)} passed", f"{sum(x['answer'] == 'PASS' for x in ok)} of {len(ok)} passed", f"on all {sum(not x['slight'] for x in over)} drives", f"none of the {sum(x['kind'] not in score.DRIVE for x in R)} joints", f"{weak[0]:.0f} to {weak[-1]:.0f} N·m", f"between {min(held):.0f} and {max(held):.0f} N·m"): self.assertTrue(s in page, s)
+        self.assertEqual({(x['kind'], x['slight']) for x in over}, {('drive misreads', False), ('drive misreads', True), ('drive deaf', False)}); self.assertEqual(sum(x['overturned'] for x in small), 1)
     def test_rules_were_frozen_first(self):
         import hashlib; [self.assertEqual(hashlib.sha256((HERE / n).read_bytes()).hexdigest(), h, f'{n} changed after the confirmation machines were drawn: draw new ones') for n, h in self.frozen['rules'].items()]
     def test_every_listed_machine_is_scored_once(self):

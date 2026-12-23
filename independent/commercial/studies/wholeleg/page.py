@@ -26,6 +26,7 @@ def legs(x): return len({r['leg'] for r in x})
 def worst(x):
     """Each leg by its worst end -> [legs that always stood, rocked at least once, fell at least once]."""
     e = {}; [e.setdefault(r['leg'], set()).add(ended(r)) for r in x]; f = sum(not v <= set(UP) for v in e.values()); k = sum(v <= set(UP) and 'rocks' in v for v in e.values()); return [len(e) - f - k, k, f]
+def worst_runs(x): return [sum(ended(r) == 'stands' for r in x), sum(ended(r) == 'rocks' for r in x), sum(ended(r) not in UP for r in x)]
 def three(x): return ' / '.join(map(str, worst(x))) if x else '-'
 def standing(d): return [r for r in d['rows'] if r['job'] != 'swing' and r['case'] != 'run up']
 def grid(*rows): return '\n'.join('| ' + ' | '.join(map(str, r)) + ' |' for r in rows)
@@ -34,8 +35,9 @@ def head(words, *names): return [*words, *names], ['---'] * len(words) + ['---:'
 
 def table():
     """The tables of topics/WHOLELEG.md -> {marker: text}. Legs are counted, never runs: three faults on one leg are one leg."""
-    out = {}; H = load('healthy')['rows']; t = [*head(['Healthy job'], 'Legs', 'Stopped for no reason', 'Then fell', 'Hardest gear load, N\u00b7m', 'Highest current, A')]
-    for j in R.JOBS: x = [r for r in H if r['job'] == j]; y = [r for r in x if not r['stopped']]; t.append([j, legs(x), sum(r['stopped'] for r in x), sum(ended(r) not in UP for r in x) if j != 'swing' else 'held', mid(max(r['gear_nm']) for r in y), mid(max(r['peak_a']) for r in y)])
+    out = {}; H = load('healthy')['rows']; t = [*head(['Healthy job'], 'Legs', 'Stopped for no reason', 'Then fell', 'First round, 24 other legs: stopped', 'Then fell', 'Hardest gear load, N\u00b7m', 'Highest current, A')]
+    W, A = load('well-confirmation')['rows'], load('again')['rows']
+    for j in R.JOBS: x = [r for r in H if r['job'] == j]; a = [r for r in A if r['job'] == j]; y = [r for r in x if not r['stopped']]; t.append([j, legs(x), sum(r['stopped'] for r in x), sum(ended(r) not in UP for r in x) if j != 'swing' else 'held', sum(r['stopped'] for r in W if r['job'] == j), sum(ended(r) not in UP for r in a) if j != 'swing' else 'held', mid(max(r['gear_nm']) for r in y), mid(max(r['peak_a']) for r in y)])
     out['healthy'] = grid(*t); d = load('faults'); up = standing(d); t = [*head(['Fault', 'Joint'], 'Legs', 'Today: stood / rocked / fell', 'Cut after 1 s: stood / rocked / fell', 'Hip below the plan, today, mm', 'Same, cut after 1 s, mm')]
     for c in ('planned stop', *EACH, *WHOLE):
         for j in range(3) if c in EACH else (None,):
@@ -63,9 +65,9 @@ def facts():
     for j in range(3):
         a, b = ([r for r in up if r['joint'] == j and r['stop'] == s] for s in TWO); near = lambda x, l: min(r['edge_mm'] for r in x if r['leg'] == l); ls = sorted({r['leg'] for r in a})
         o[J[j]] = dict(legs=len(ls), further_from_the_edge_cut_later=sum(near(b, l) > near(a, l) for l in ls), fell_today=down(a), fell_cut_later=down(b))
-    land = [r for r in A if r['job'] == 'step down']
+    land = [r for r in A if r['job'] == 'step down']; W = load('well-confirmation')['rows']; n = legs(H) + legs(W); both = len(bad) + legs([r for r in W if r['stopped']]); fell = len(down(land)) + len(down([r for r in H if r['job'] != 'swing'])); first = [r for r in load('fault-confirmation')['rows'] if r.get('stop') == 'all brakes, never cut' and r['joint'] == 1 and r['job'] != 'swing']; every = load('load')['rows']; knee = lambda s, k: [r for r in every if r['share'] == k / 100 and r['case'] == SHORT[0] and r['stop'] == s]
     return dict(o, standing_legs=legs(standing(d)) + len(ran), spoiled=[r['leg'] for r in ran], spoiled_fell=down(ran), healthy_legs=legs(H), stopped_legs=len(bad), stopped_at_most=round(least(len(bad), legs(H))), stopped_and_fell=down([r for r in H if r['stopped'] and r['job'] != 'swing']), fell_unstopped=down([r for r in H if not r['stopped'] and r['job'] != 'swing']), why=sorted({(r['job'], r['why']) for r in H if r['stopped']}), seconds=round(sum(r['seconds'] for r in H)),
-                again_landings=len(land), again_fell=down(land), again_fell_ms=sorted(round(r['fell_ms']) for r in land if r['fell']))
+                both_rounds=dict(legs=n, stopped=both, stopped_at_most=round(least(both, n)), landed_stopped=len(land) + sum(r['stopped'] for r in H if r['job'] == 'step down'), fell=fell, fell_at_most=round(least(fell, n))), first_round_wire=[len(down(first)), legs(first)], heavy_stopped={k: sorted({r['leg'] for r in every if r['share'] == k / 100 and (r['case'] == 'run up' or r['case'] == 'undisturbed' and r['noticed_ms'] is not None)}) for k in LOADS}, taken_for_a_stuck_clamp=[legs([r for r in up if r['case'] == HELD_ON and r['joint'] == j and r['stop'] == 'cut later' and any(w == 'clamp on without cause' and t < 1000 for t, _, w in r['log'])]) for j in range(3)], waits={w: worst_runs([r for r in load('waits-development')['rows'] if r['wait'] == w and r['joint'] == 1]) for w in (.3, 1., 2.)}, heavy_saved_and_lost=[len(set(down(knee(TWO[0], k))) - set(down(knee(TWO[1], k)))) for k in LOADS] + [len(set(down(knee(TWO[1], k))) - set(down(knee(TWO[0], k)))) for k in LOADS], again_landings=len(land), again_fell=down(land), again_fell_ms=sorted(round(r['fell_ms']) for r in land if r['fell']))
 
 
 def fill(text, t):

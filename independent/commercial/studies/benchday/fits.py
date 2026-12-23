@@ -35,10 +35,22 @@ def smooth(L, zero, kt, N):
 
 def true_power(L):
     """The drive turns volts into switching times with a supply value it smooths over 0.5 s (filt_bus_V, vendor/moteus/fw/bldc_servo_control.h:589, 1901), so while the supply climbs more reaches the motor than its power register says. Register 0x00d gives the raw supply (moteus_controller.cc:982). We smooth that the same way and scale by raw / smoothed. Before the first row the supply is taken as steady."""
+    if 'true' in L: return L['true']                                # whole_day has done it
     if 'volt' not in L or len(L['t']) < 30: return L['power']
     t, v = L['t'], L['volt']
     g = np.arange(t[0], t[-1] + 1e-3, 1e-3); raw = np.interp(g, t, v); a = 1e-3 / FILT_S
     slow = lfilter([a], [1, a - 1], raw - raw[0]) + raw[0]; return L['power'] * v / np.maximum(np.interp(t, g, slow), 1.)
+
+
+def whole_day(Ls, settled_s=3.):
+    """The same smoothing carried through all recordings in their order, because one step may start before the supply reading has settled from the last. After a pause of 3 s, six times the smoothing, it is taken as settled again."""
+    Ls = sorted((L for L in Ls if len(L['t']) and 'volt' in L), key=lambda L: L['t'][0]); groups = []
+    for L in Ls:
+        if groups and 0 <= L['t'][0] - groups[-1][-1]['t'][-1] < settled_s: groups[-1].append(L)
+        else: groups.append([L])
+    for g in groups:
+        P = true_power({k: np.concatenate([L[k] for L in g]) for k in ('t', 'volt', 'power')}); cut = np.cumsum([len(L['t']) for L in g])[:-1]
+        for L, p in zip(g, np.split(P, cut)): L['true'] = p
 
 
 def winding(L):

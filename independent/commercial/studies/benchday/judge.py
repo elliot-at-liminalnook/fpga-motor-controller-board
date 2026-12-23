@@ -14,6 +14,9 @@ MISREADS, WEIGHED = "the drive's current gives another torque than the weighed a
 kit_stops = ('silent', 'fault', 'volts', 'sensor', 'broke down')
 
 
+LABEL_KT = .06      # torque per ampere from the label only: a hot magnet makes 5.5 % less, 1 % for the set-up. Added while the strokes have not measured it
+
+
 def load(folder):
     z = np.load(Path(folder) / 'steps.npz', allow_pickle=False); r = Path(folder) / 'readings.json'; L = {}
     for k in z.files:
@@ -24,7 +27,7 @@ def load(folder):
 def numbers(d):
     """All the fits that the finished steps allow -> values, alarms, facts."""
     L, why, zero = d['logs'], d['why'], d['zero']; v, a, fact = {}, {}, {}; done = lambda s: why.get(s, 'not done') is None and s in L; N, kt = NAME['ratio'], NAME['kt']
-    volts = [x['volt'] for s in L.values() for x in s if len(x['t'])]
+    volts = [x['volt'] for s in L.values() for x in s if len(x['t'])]; fits.whole_day([x for s in L.values() for x in s])
     if done('look'): u = L['look'][0]['volt']; a['volt_jumps_v'] = float(np.ptp(u)); fact['supply_v'] = float(np.median(u))
     if volts: u = np.concatenate(volts); fact['highest_v'] = float(u.max()); a['sag_v'] = fact.get('supply_v', float(np.median(u))) - float(np.percentile(u, .1))
     if done('winding') and (r := fits.winding(L['winding'][0])): v['r_ohm'] = r
@@ -45,6 +48,7 @@ def numbers(d):
         else: fact['brake_later_than_ms'] = max(fact.get('brake_later_than_ms', 0), fits.watched(L['tap']))
     if 'grip' in L and (r := fits.grip(L['grip'][0], v.get('kt', (kt, 0))[0], zero)) and (r['slipped'] or done('grip')): v['brake_nm'] = r['brake_nm']; fact['brake_slipped'] = r['slipped']
     elif why.get('winding') in WEAK_FIRST and (r := fits.grip(L['winding'][0], kt, zero, levels=True)) and r['slipped']: v['brake_nm'] = r['brake_nm']; fact['brake_slipped'] = True
+    if 'brake_nm' in v and 'kt' not in v: v['brake_nm'] = (v['brake_nm'][0], v['brake_nm'][1] + LABEL_KT * v['brake_nm'][0])
     return v, a, fact
 
 
@@ -110,7 +114,7 @@ def withhold(v, marks, a):
     if form: out.update(dict.fromkeys(('play', 'stiffness', 'f0', 'f1', 'beta'), 'gear or friction has another form than the fit'))
     if marks.get('drive', 'PASS') not in ('PASS', 'NOT MEASURED'): out.update(dict.fromkeys(BY_DRIVE, "it rests on the current the drive reports, and that did not pass against the weighed arm"))
     if marks.get('flange', 'PASS') not in ('PASS', 'NOT MEASURED'): out.update(dict.fromkeys(BY_FLANGE, 'it rests on the flange, and that did not pass against the weighed arm'))
-    if any(a.get(k, 0) > P[k]['most'] for k in ('volt_jumps_v', 'sag_v')): out['r_ohm'] = 'it comes from the power reading, and the supply was not steady'
+    if any(a.get(k, 0) > P[k]['most'] for k in ('volt_jumps_v', 'sag_v')): out.update(r_ohm='it comes from the power reading, and the supply was not steady', brake_nm='the motor pushed in jerks, because the supply was not steady')
     if a.get('creep_rad', 0) > P['creep_rad']['most']: out.update(dict.fromkeys(('play', 'stiffness'), 'motor side and joint side crept apart'))
     return {k: r for k, r in out.items() if k in v}
 

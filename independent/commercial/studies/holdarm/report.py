@@ -53,7 +53,7 @@ same = lambda c: math.isnan((ADDED | CASES)[c].ask_stop)           # nobody orde
 def holding():
     """One line a fault: how many arms fell, and how far the held ones went."""
     v = rows('hold'); L = ['| What breaks | Old board: arms that fell | Handover only | Second gear, both brakes at once | Second gear, both at once, then handover | Held by the second gear: hand further than a healthy stop, mm | The same from the fault itself, mm, worst |', '|---|---:|---:|---:|---:|---:|---:|']
-    far = lambda g, k=None: [max(r['beyond_mm'], r.get('beyond_from_fault_mm') or 0.) if k else r['beyond_mm'] for r in g if r['outcome'] in ('held', 'works on', 'missed')]
+    far = lambda g, k=None: [max(r['beyond_mm'], r.get('beyond_from_fault_mm') or 0.) if k else r['beyond_mm'] for r in g if r['outcome'] == 'held']           # an arm nobody stopped goes on with its planned move: 155 mm of that once stood here as if a held arm had sunk so far
     for c in [*HOLDING, *ADDED]:
         g = {w: of(v, w, (c,)) for w in (OLD, NEW, TWO, PICK)}
         if not any(g.values()): continue
@@ -106,8 +106,8 @@ def whole():
 def false_stops():
     """Healthy work, old board against second gear, the same machines and jobs."""
     L = ['| Healthy work | Old board: runs stopped | on machines | With the second gear: runs stopped | on machines |', '|---|---:|---:|---:|---:|']
-    for what, n in (('work', 'A mix of all jobs and states'), ('hard', 'Lifting fast against a 25 N push, cold')):
-        v = rows(what); c = []
+    for what, n in (('work', 'A mix of all jobs and states'), ('hard', 'Lifting fast against a 25 N push, cold'), ('first/hard-before-final-joint', 'The same on development machines, joint before its last changes')):
+        v = rows(what, 'development' if 'first' in what else 'confirmation'); c = []
         for w in (OLD, TWO): g = [r for r in v if r['way'] == w]; c += [f"{sum(r['stopped'] for r in g)} of {len(g)}", f"{len({r['machine'] for r in g if r['stopped']})} of {len({r['machine'] for r in g})}"]
         L.append(f'| {n} | ' + ' | '.join(c) + ' |')
     return '\n'.join(L)
@@ -118,10 +118,10 @@ def short():
     v, s = rows('hold'), rows('stops'); u = [r for r in rows('during') if r['group'] == 'arm']; L = []
     if not v: return 'Not run yet.'
     c = ('brake does not grip',); o, n = of(v, OLD, c), of(v, NEW, c); L.append(f"- **One brake, and it does not grip:** the arm fell on {bad(o)} of {len(o)} machines with the old board and on {bad(n)} of {len(n)} with the careful handover ({share(bad(n), len(n))} of such machines). The hand sank {mid([r['beyond_mm'] for r in n if r['outcome'] == 'held'])} mm (middle / worst).")
-    l = of(u, NEW, (LATER,)); L.append(f"- **But only if the brake is dead when it is tested.** A brake that lets go 0.3 to 0.5 s after the order, when the drive has already gone, dropped {bad(l)} of {len(l)} arms.")
+    l = of(u, NEW, (LATER,)); L.append(f"- **But only if the brake is dead when it is tested.** A brake that lets go 0.3 to 0.5 s after the order, when the drive has already gone, dropped {bad(l)} of {len(l)} arms."); d = [r for r in n if r['outcome'] in BAD]; has = lambda t: sum(any(t in w for _, w in r['log']) for r in d); L.insert(1, f"- **Why {len(d)} still fell:** {has('the drive pushes the arm away')} were pushed by a person, a table or a knock while the drive held them, and our board blamed the drive and switched it off. {has('load too small')} hung almost straight down, where the brake cannot be tested, and swung to the bottom.")
     x = {w: of(v, w, HOLDING) for w in (OLD, TWO, PICK)}; soft = bad(of(v, NEW, HOLDING)) + bad([r for r in x[OLD] if same(r['case'])]); a, b = by_machine(v, TWO, HOLDING); f = of(v, TWO, (FROZEN,))
     L.append(f"- **Nine ways to break the holding part, with a second gear and its own brake:** bad runs went from {bad(x[OLD])} of {len(x[OLD])} to {bad(x[TWO])} of {len(x[TWO])}. The software alone brings them to {soft}. Even so, {a} of {b} machines dropped the arm at least once ({share(a, b)} of such machines).")
-    L.append(f"- **Most of what is left is one double fault:** a gear that slips while the arm's angle sensor is frozen, {bad(f)} of {len(f)}. Nobody sees the arm sink.")
+    L.append(f"- **{bad(f)} of those {bad(x[TWO])} are one double fault:** a gear that slips while the arm's angle sensor is frozen, {bad(f)} of {len(f)}. Nobody sees the arm sink.")
     k = {w: of(u, w, ('coupling broken',)) for w in (LATE, TWO, PICK)}; L.append(f"- **A mistake of ours, found by a reviewer and fixed:** our first version left the second brake open until the handover had failed. A coupling that broke during the stop then dropped {bad(k[LATE])} of {len(k[LATE])} arms. With both brakes closing at the order it is {bad(k[TWO])} of {len(k[TWO])}, and {bad(k[PICK])} of {len(k[PICK])} with a handover after that.")
     d = [r for r in s if r['way'] == NEW and r['outcome'] != 'stopped early']; g = [r for r in d if r['held_by'] == 'let go']; t = [r['off_ms'] for r in s if r['way'] == TWO and r['off_ms'] is not None and r['outcome'] != 'stopped early']
     L.append(f"- **Healthy planned stops:** the handover ended well on {len(g)} of {len(d)} machines. The drive stays on for {mid([r['off_ms'] for r in g])} ms (middle / worst). Without a handover it is {mid(t)}.")
