@@ -1,22 +1,31 @@
 """The viewer shows what was recorded and nothing else. SPDX-License-Identifier: MIT
 
-    independent/commercial/bin/light python3 -B -m unittest independent.commercial.tests.test_viewer        about 30 s
+    independent/commercial/bin/light python3 -B -m unittest independent.commercial.tests.test_viewer        about 10 s
 
 The page's own script runs here in WebKit's JavaScript engine, without a page. What a real browser put on the screen is in viewer/seen.json and is compared too.
 This test decodes the recordings by itself, with fractions, and does not use the viewer's own decoder for the expected values."""
-import copy, gzip, json, math, os, random, re, tempfile, unittest
+import atexit, copy, gzip, json, math, os, random, re, subprocess, sys, tempfile, unittest
 from bisect import bisect
 from decimal import ROUND_HALF_UP, Decimal
 from fractions import Fraction
 from pathlib import Path
 from independent.commercial.openstack.viewer import __main__ as cli, bring, form, page, tell
 HERE = Path(__file__).resolve().parents[1]; V = HERE / 'openstack/viewer'; FILES = sorted((V / 'recordings').glob('*.json.gz'))
-os.environ.setdefault('GIGACAGE_ENABLED', '0')                     # the engine else asks for more address space than bin/light allows
-try:
-    import gi
-    gi.require_version('JavaScriptCore', '4.1')
-    from gi.repository import JavaScriptCore
-except (ImportError, ValueError): JavaScriptCore = None
+CHILD = """import json, sys, gi
+gi.require_version('JavaScriptCore', '4.1')
+from gi.repository import JavaScriptCore as J
+c = J.Context(); print('ready', flush=True)
+for line in sys.stdin:
+    v = c.evaluate(json.loads(line), -1); e = c.get_exception(); c.clear_exception(); print(json.dumps(dict(error=e.get_message()) if e else dict(value=v.to_string())), flush=True)"""
+
+
+def start():
+    """WebKit's JavaScript engine in a process of its own. It takes over 2 GB of address space, and inside this process that broke the 3 GB limit of bin/light now and then."""
+    p = subprocess.Popen([sys.executable, '-I', '-c', CHILD], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, env={**os.environ, 'GIGACAGE_ENABLED': '0', 'JSC_useJIT': '0'}); atexit.register(lambda: (p.stdin.close(), p.wait(10), p.stdout.close()))
+    return p if p.stdout.readline() == 'ready\n' else None
+
+
+ENGINE = start()
 raw = lambda f: json.loads(gzip.decompress(Path(f).read_bytes())); tail = lambda k: k if k.startswith('branch.') else k.split('.', 1)[1]
 
 
@@ -54,16 +63,17 @@ def compare(rec, seen):
 
 class Engine:
     """The page's script, the part between CORE and END CORE."""
-    def __init__(self): self.c = JavaScriptCore.Context(); self.c.evaluate(re.search(r'/\*CORE.*?/\*END CORE\*/', (V / 'page.html').read_text(), re.S)[0].replace('const ', 'var '), -1); self.check()
-    def check(self):
-        e = self.c.get_exception()
-        if e: raise RuntimeError(e.get_message())
-    def __call__(self, code): v = self.c.evaluate(f'JSON.stringify({code})', -1); self.check(); return json.loads(v.to_string())
-    def open(self, rec): self.c.evaluate(f'var rec = open_({json.dumps(rec)})', -1); self.check(); return self
+    def __init__(self): self.run(re.search(r'/\*CORE.*?/\*END CORE\*/', (V / 'page.html').read_text(), re.S)[0].replace('const ', 'var '))
+    def run(self, code):
+        ENGINE.stdin.write(json.dumps(code) + '\n'); ENGINE.stdin.flush(); r = json.loads(ENGINE.stdout.readline())
+        if 'error' in r: raise RuntimeError(r['error'])
+        return r['value']
+    def __call__(self, code): return json.loads(self.run(f'JSON.stringify({code})'))
+    def open(self, rec): self.run(f'var rec = open_({json.dumps(rec)}); 0'); return self
     def read(self, run, times, joint=0): return self(f"{json.dumps(times)}.map(t => ({{run: {run}, t, values: Object.fromEntries(keysOf(rec, 'channels', {joint}).map(k => [k, show(rec, rec.runs[{run}], k, t)])), lamps: Object.fromEntries(keysOf(rec, 'lamps', {joint}).map(k => [k, lampText(rec, rec.runs[{run}], k, t).text]))}}))")
 
 
-@unittest.skipIf(JavaScriptCore is None, "needs WebKit's JavaScript engine for Python (packages webkit2gtk-4.1 and python-gobject)")
+@unittest.skipIf(ENGINE is None, "needs WebKit's JavaScript engine for Python (packages webkit2gtk-4.1 and python-gobject)")
 class Screen(unittest.TestCase):
     def test_every_run_shows_its_recording(self):
         """At 40 random moments a run, at each lamp change and just before it."""

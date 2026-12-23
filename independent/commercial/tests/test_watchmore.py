@@ -105,6 +105,18 @@ class Stored(unittest.TestCase):
         """Development and confirmation use different random streams, and different machine numbers as well."""
         d = json.loads((study.RESULTS / 'score.json').read_text()); self.assertTrue(all(r['machine'] >= 7000 for r in d['faults'] + d['healthy'])); self.assertEqual(d['rules'], numbers.chosen()); self.assertEqual(json.loads((study.RESULTS / 'hours.json').read_text())['rules'], numbers.chosen())
 
+    def test_numbers_in_the_text(self):
+        t, q, h = page.totals(), page.quiet(), page.load('hours')['any']; text = page.PAGE.read_text()
+        for x in (f"{t['missed'][0]} → {t['missed'][1]} of {t['runs']} runs", f"noticed in {q['more']} of {q['runs']} runs instead of {q['today']}", f"on {h['machines']} fresh machines"): self.assertIn(x, text)
+        self.assertEqual(t['before_the_fault'], 0); self.assertEqual({r['case'] for r in page.load('score')['faults'] if r['more']['outcome'] == 'missed'} - set(page.QUIET), set()); self.assertEqual([w[:2] for w in page.worse()], [('wrong orders, heard by all', 7004)])
+        for name in page.unchanged(): self.assertIn(name, text)
+
+    def test_the_small_model_comes_as_close_as_the_big_one(self):
+        for x in page.load('agree')['limits']: self.assertGreater(x['correlation'], .95); self.assertLess(abs(x['big_99'] - x['small_99']), .1); self.assertLess(abs(x['torque_big'] - x['torque_small']), .05)
+
+    def test_replayed_hours_are_not_counted_as_machines(self):
+        r = page.load('score')['replay']; self.assertEqual(r['machines'], 28); self.assertAlmostEqual(r['hours'], page.load('score')['healthy_summary']['hours'] * r['draws'], delta=.2)
+
     def test_counts_by_hand(self):
         d = json.loads((study.RESULTS / 'score.json').read_text()); h = d['healthy_summary']; self.assertEqual(h['new']['bad'], len({r['machine'] for r in d['healthy'] if r['new']})); self.assertAlmostEqual(h['hours'], sum(r['seconds'] for r in d['healthy']) / 3600, places=6)
 

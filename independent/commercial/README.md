@@ -61,7 +61,7 @@ It must accept torque commands. It gets settings tuned for a perfect torque sour
 cd independent/commercial && python3 -B studies/fresh/suites.py
 ```
 
-It runs every suite, four at a time, in 4 to 11 minutes. **It names every skipped test and why.** `bin/check` is faster but prints `pass` even when a suite skipped all its tests.
+It runs every suite, four at a time, in 4 to 16 minutes. **It names every skipped test and why.** `bin/check` is faster but prints `pass` even when a suite skipped all its tests.
 
 | Suites | What a pass proves | Built by `setup.sh`? |
 |---|---|---|
@@ -72,6 +72,8 @@ It runs every suite, four at a time, in 4 to 11 minutes. **It names every skippe
 | `test_emulator`, `firmware`, `watchdog`, `image` | The maker's compiled firmware in a processor model. **Skipped until you build it** ([how](emulator/README.md)): about 6 GB and 10 minutes | No |
 | `external/*`, `market`, `supply`, `robots`, `schematics` | Our arithmetic on other people's measurements. Checks against the originals are skipped until each `fetch` script has run | No |
 | `test_measurement*` | The scoring program refuses bad recordings. Tested on made-up recordings only | Yes |
+
+On 2026-12-23, in a fresh copy of the published branch, 109 of 116 suites had no failure. 35 of those skipped some tests. Of the 7 that failed, 6 belonged to unfinished studies, and `joint_cases` needs a library that `setup.sh` does not build.
 
 A pass never means the model matches real hardware.
 

@@ -48,6 +48,10 @@ class Sums(unittest.TestCase):
         """Ordered stop, stop board stuck at 'run', old board: the arm carries on. That is neither held nor fallen."""
         self.assertIn('carries on', report.BAD); self.assertNotIn('works on', report.BAD)
 
+    def test_a_finished_move_is_not_a_fall(self):
+        """A weak sensor fault nobody noticed: the hand was 8 mm off its path and ended its planned move of 391 mm. That was called a fall. An arm that really left its path stays one."""
+        r = dict(outcome='falls', log=[], powered=True, off_path_mm=8.); self.assertEqual(report.label(dict(r))['outcome'], 'missed'); self.assertEqual(report.label(dict(r, off_path_mm=728.))['outcome'], 'falls'); self.assertEqual(report.label(dict(r, outcome='held', case='one current sensor drifts'))['outcome'], 'missed'); self.assertEqual(report.label(dict(r, outcome='held', case='stop board stuck at run'))['outcome'], 'held'); self.assertEqual(report.label(dict(r, log=[[20., 'reset']]))['outcome'], 'falls')
+
     def test_sink_onto_a_good_holder(self):
         """Play and give of a good holder let the arm sink a little when it takes over. The first version took that for a failure and cut the branch."""
         w = parts.WAYS; self.assertAlmostEqual(parts.sink(w['second gear with its own brake']), .030 + 1.3 * 17.28 / 807, 4); self.assertAlmostEqual(parts.sink(w['brake on a 5:1 belt, mayr Lean 80']), 1.3 * 17.28 / 4800, 5)

@@ -65,6 +65,9 @@ class Kept(unittest.TestCase):
     def test_a_locked_leg_cannot_crouch(self):
         """The idea 'sink into a crouch' fells a robot that has one locked leg, because that leg keeps its length."""
         b = R.Bot('stand', None); b.go(3.); b.strike(3., 'left_knee', 'frozen', 'settle', then='sink'); b.go(9., stop=True); self.assertGreater(b.state()['fell'], 0)
+    def test_a_fast_hand_is_not_a_dropped_load(self):
+        """Our first score called every hand going down faster than 1 m/s a dropped load. A healthy robot lowers its hands at 1.07 m/s, so that score was thrown out."""
+        b = R.Bot('lift', None); b.go(2.45); b.trace(20); b.go(6.); r = b.rows(); self.assertLess(np.gradient(r['hl'], r['t']).min(), -1.)
     def test_braking_on_one_foot(self):
         b = R.Bot('step', None); t = air(b); b.go(t); b.strike(t, 'left_knee', 'frozen', 'brake'); self.assertFalse(b.go(t + 3, stop=True))
 class Page(unittest.TestCase):

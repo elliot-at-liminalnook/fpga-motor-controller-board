@@ -1,7 +1,9 @@
 """The tables of topics/BENCHDAY.md, made from the stored result. SPDX-License-Identifier: MIT
 
-    python3 -B -m independent.commercial.studies.benchday.report            puts them between the marks in the page. tests/test_benchday.py compares page and result"""
-import json, re
+    python3 -B -m independent.commercial.studies.benchday.report            puts them between the marks in the page.
+    python3 -B -m independent.commercial.studies.benchday.report FOLDER     one day's verdict in words
+ tests/test_benchday.py compares page and result"""
+import json, re, sys
 from pathlib import Path
 from . import steps
 from .score import DRIVE
@@ -70,4 +72,12 @@ def place(text, t):
     return text
 
 
-if __name__ == '__main__': PAGE.write_text(place(PAGE.read_text(), tables())); print('page updated')
+def plain(folder):
+    """One day's verdict in words. Reads only what the kit got."""
+    from . import judge; o = judge.verdict(judge.load(folder)); M = json.loads((HERE / 'marks.json').read_text())['pass']; W = dict(WORDS, brake_nm='Brake torque'); out = [o['evidence'], f"Answer: {o['answer']}" + (f"   suspects: {', '.join(o['suspects'])}" if o['suspects'] else ''), *('  seen: ' + x[0] for x in o['seen']), '']
+    for k, m in o['marks'].items(): out.append(f"{W[k]:32s} " + (f"{o['values'][k][0]:9.4g} +- {o['values'][k][1]:7.2g} {(M[k]['unit'].split(' /')[0] + (', held, did not slip' if k == 'brake_nm' and not o['facts'].get('brake_slipped') else ''))[:38]:38s}" if k in o['values'] else f"{'not stated: ' + o['withheld'][k] if k in o['withheld'] else 'not measured':60s}") + f' {m}')
+    out += ['', f"Arm may be lifted for step 7: {'yes' if judge.may_lift(o) else 'NO'}", f"Highest flange torque seen: {o['facts'].get('held_nm', float('nan')):.0f} N.m. More than that is unproven for the coupling", f"Locked prediction: {o['prediction']}", *(f"  {READ.get(k, k)}: {x['read']:.4g} against {x['low']:g} to {x['high']:g}, {x['mark']}" for k, x in o['locked'].items()), *o['advice']]; return '\n'.join(out)
+
+
+if __name__ == '__main__' and len(sys.argv) > 1: print(plain(sys.argv[1]))
+elif __name__ == '__main__': PAGE.write_text(place(PAGE.read_text(), tables())); print('page updated')

@@ -100,7 +100,9 @@ We followed the guides as a stranger, in a closed-off folder with only Arch pack
 | The old setup script never built the drive program of the virtual joint. That build wanted a 6 GB toolchain | `start.py` builds only what is needed from the committed patch |
 | The old setup script ended after 9 minutes **without a message**: one compile job passed the 120 s limit on a busy computer | `start.py` allows 1,800 s. For the old script, set `RTIMEOUT=1800`. It still gives no message |
 | Nine files hold one person's folder names. Two builds read the place of a library from there | `start.py` goes around it. `fix_paths.py` repairs them. It was tried on a copy and is not yet applied |
-| Our own new scripts failed twice: one import was missing, and a file called `numbers.py` hid a part of Python | Repaired, with tests |
+| The guide offered 57 faults, and 29 of them crashed: our script used the wrong part of the joint | Repaired, with a test. 56 play, and the last one says that it cannot |
+| The suite `joint_cases` fails: the old setup script does not build a library that it needs, and that build holds a private folder name | Open. After `fix_paths.py`, `studies/currentcheck/build.py libraries` makes it, and all 36 tests passed |
+| Two of our own new scripts failed: one import was missing, and a file called `numbers.py` hid a part of Python | Repaired, with tests |
 <!-- end -->
 
 ## Our published numbers, read again

@@ -13,7 +13,15 @@ BAD = ('falls', 'error', 'carries on')                             # what a stop
 
 
 def rows(what, stream='confirmation'):
-    f = R / f'{what}-{stream}.jsonl'; return [json.loads(l) for l in f.read_text().splitlines()] if f.exists() else []
+    f = R / f'{what}-{stream}.jsonl'; return [label(json.loads(l)) for l in f.read_text().splitlines()] if f.exists() else []
+
+
+def label(r):
+    """One label set right when read, for every way alike: nobody noticed, the drive still runs, and the hand stayed within FELL_MM of the UNDISTURBED run. That is joint/'s class 'missed', not a fall:
+    the arm finished its planned move, and study.measure() had counted the whole move as 'beyond a healthy stop'. Found on the confirmation rows; no rule of the board was changed."""
+    c = (study.ADDED | study.CASES).get(r.get('case'))
+    if r.get('outcome') in ('falls', 'held') and not (c and not math.isnan(c.ask_stop)) and 'into_ms' not in r and not r.get('log') and r.get('powered') and r['off_path_mm'] <= study.FELL_MM: r['outcome'] = 'missed'
+    return r
 
 
 mid = lambda v: '-' if not v else f'{st.median(v):.0f} / {max(v):.0f}'
@@ -54,7 +62,7 @@ def whole():
     if not v: return 'Not run yet.'
     g = {}
     for r in v: g.setdefault(r['group'], []).append(r)
-    L = ['| Kind of fault | Runs | Faults | Arm fell | Went on as if nothing had happened | Hand moved further than a healthy stop, mm: middle / worst |', '|---|---:|---:|---:|---:|---:|'] + [f"| {k[0].upper() + k[1:]} | {len(x)} | {len({r['case'] for r in x})} | {sum(r['outcome'] in BAD for r in x)} | {sum(r['outcome'] == 'works on' for r in x)} | {mid([r['beyond_mm'] for r in x if r['outcome'] == 'held'])} |" for k, x in g.items()]
+    L = ['| Kind of fault | Runs | Faults | Arm fell | Nobody noticed | Then hand off its path by at most, mm | Held arms: hand moved further than a healthy stop, mm: middle / worst |', '|---|---:|---:|---:|---:|---:|---:|'] + [f"| {k[0].upper() + k[1:]} | {len(x)} | {len({r['case'] for r in x})} | {sum(r['outcome'] in BAD for r in x)} | {sum(r['outcome'] in ('works on', 'missed') for r in x)} | {max([r['off_path_mm'] for r in x if r['outcome'] in ('works on', 'missed')], default=0):.0f} | {mid([r['beyond_mm'] for r in x if r['outcome'] == 'held'])} |" for k, x in g.items()]
     return '\n'.join(L)
 
 

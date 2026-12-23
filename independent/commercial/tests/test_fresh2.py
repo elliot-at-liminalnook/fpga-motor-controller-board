@@ -36,6 +36,8 @@ class Start(unittest.TestCase):
         for x in (c, b): self.assertLess(x['total_s'], 900)
         self.assertAlmostEqual(b['minutes_shown'], b['total_s'] / 60, delta=.51); self.assertEqual(set(f['exit_codes']), {0})
         for t in pages: self.assertIn(f"{c['total_s']} seconds", t); self.assertIn(f"{b['minutes_shown']} minutes", t)
+        s = CLEAN['every_suite']; self.assertEqual(s['passed'] + s['passed_with_skips'] + s['failed'], s['suites']); self.assertEqual(sum(map(len, s['failed_because'].values())), s['failed'])
+        self.assertIn(f"{s['suites'] - s['failed']} of {s['suites']} suites had no failure. {s['passed_with_skips']} of those skipped", pages[1]); self.assertIn(f"{CLEAN['faults_played_from_the_small_copy']['listed']} faults", pages[0])
         self.assertIn(f"{c['git_mb'] + c['files_mb']} MB in all", pages[0]); self.assertIn(f"{c['git_mb_when_the_server_ignores_the_filter'] + c['files_mb']} MB", pages[0]); self.assertIn(f"about {c['later_runs_s']} s", pages[0])
 
 

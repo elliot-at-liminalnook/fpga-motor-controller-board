@@ -19,7 +19,15 @@
    "now": "`start.py` goes around it. `fix_paths.py` repairs them. It was tried on a copy and is not yet applied"
   },
   {
-   "what": "Our own new scripts failed twice: one import was missing, and a file called `numbers.py` hid a part of Python",
+   "what": "The guide offered 57 faults, and 29 of them crashed: our script used the wrong part of the joint",
+   "now": "Repaired, with a test. 56 play, and the last one says that it cannot"
+  },
+  {
+   "what": "The suite `joint_cases` fails: the old setup script does not build a library that it needs, and that build holds a private folder name",
+   "now": "Open. After `fix_paths.py`, `studies/currentcheck/build.py libraries` makes it, and all 36 tests passed"
+  },
+  {
+   "what": "Two of our own new scripts failed: one import was missing, and a file called `numbers.py` hid a part of Python",
    "now": "Repaired, with tests"
   }
  ],
@@ -77,5 +85,42 @@
   "virtual_joint_s": 12,
   "robot_demo_s": 35,
   "compare": "12 of 12 and 12 of 12, as the README says"
+ },
+ "every_suite": {
+  "when": "2026-12-23",
+  "branch": "4b6f5a2, nothing added, after setup.sh",
+  "jobs": 4,
+  "minutes": 16,
+  "suites": 116,
+  "passed": 74,
+  "passed_with_skips": 35,
+  "failed": 7,
+  "tests": 2467,
+  "tests_skipped": 106,
+  "failed_because": {
+   "unfinished_studies": [
+    "benchday",
+    "holdarm",
+    "landcatch",
+    "reveinjoint",
+    "watchmore",
+    "wholeleg"
+   ],
+   "a_library_the_set_up_does_not_build": [
+    "joint_cases"
+   ]
+  }
+ },
+ "faults_played_from_the_small_copy": {
+  "listed": 57,
+  "played": 56,
+  "refused_with_a_message": [
+   "wrong voltage that the program believes"
+  ],
+  "before_the_repair": 28,
+  "jobs_played": 15,
+  "jobs_too_short_for_the_usual_moment": [
+   "short"
+  ]
  }
 }

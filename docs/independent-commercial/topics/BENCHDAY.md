@@ -117,7 +117,7 @@ From the repository root:
     python3 -B -m independent.commercial.studies.benchday.steps                    # the plan, sends nothing
     python3 -B -m independent.commercial.studies.benchday.build                    # once, one to two minutes
     independent/commercial/studies/benchday/lane.sh development 6000 healthy 'weak brake'      # rehearse on two machines
-    python3 -B -m independent.commercial.studies.benchday.judge independent/commercial/build/benchday/development/6000
+    python3 -B -m independent.commercial.studies.benchday.report independent/commercial/build/benchday/development/6000
 
 The confirmation again: `batch.sh confirmation independent/commercial/studies/benchday/confirmation.txt`, then `score confirmation` and `report`.
 
