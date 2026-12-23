@@ -8,7 +8,7 @@
     "24 of 24",
     "Add one gram to a strong grip",
     "Every simulated hand squeezed one gram harder, or one gram lighter, while holding a block with 459 grams of force. 19 also kept the total force on target.",
-    "The block was perfectly centered and had measured marks on it. Reading an ordinary surface instead, 13 passed.",
+    "Each change had to land within a quarter of a gram. The block was perfectly centered and had measured marks on it. Reading an ordinary surface instead, 13 passed.",
     "C",
     "docs/rev-c/force/LOADED_STEP.md"
    ],
@@ -49,7 +49,7 @@
     "mixed",
     "32 of 32",
     "Back away after a bump",
-    "Easing off the shoulder motor gradually let the arm clear the obstacle every time. The old way managed it in 5 of 32.",
+    "Easing off the shoulder motor gradually let the arm clear the obstacle every time. The typical peak force fell from 25.7 to 13.0 newtons. The old way managed it in 5 of 32.",
     "The first hit was just as hard. This helps with what happens next, not the bump itself.",
     "C",
     "docs/rev-c/force/BRAKING.md"
@@ -92,7 +92,7 @@
     "576 of 594",
     "Work out an unknown motor",
     "Short, low-voltage pulses identified the motor’s electrical makeup to within 5%. The other 18 times, it refused to guess. It never accepted a wrong answer.",
-    "Every sensor was assumed to be scaled correctly. If it isn’t, the check can be fooled.",
+    "We used 11 motor profiles and a 12-volt supply. Every sensor was assumed to be scaled correctly. If it isn’t, the check can be fooled.",
     "E",
     "docs/rev-e/DECAY.md"
    ],

@@ -16,21 +16,24 @@ function spinner(el){const s={turn(deg){const m=R.motors[el.dataset.k],k=((deg/m
  return s}
 function near(el,f){const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){io.disconnect();f()}},{rootMargin:'1200px'});io.observe(el)}
 
+// Each part below runs only on the page that has its picture.
 // 1. The hand closes, using the recorded finger gaps.
-const shut=D.lg.findIndex((g,i)=>g<=0&&D.rg[i]<=0)*5,gx=100*.9613/224*13
+const shut=D.lg.findIndex((g,i)=>g<=0&&D.rg[i]<=0)*5,gx=R.cup.travel
 const hand={ms:2600,draw(k){const t=k*shut;$('jl').style.transform=`translate(${-gx*Math.min(1,at(D.lg,t)/1087)}%,0)`;$('jr').style.transform=`translate(${gx*Math.min(1,at(D.rg,t)/273)}%,0)`}}
-if(!calm.matches){hand.draw(0);Promise.all([...document.querySelectorAll('#hand img')].map(m=>m.decode().catch(()=>0))).then(()=>setTimeout(()=>onsight($('hand'),hand,.5),350))}
+if($('hand')&&!calm.matches){hand.draw(0);Promise.all([...document.querySelectorAll('#hand img')].map(m=>m.decode().catch(()=>0))).then(()=>setTimeout(()=>onsight($('hand'),hand,.5),350))}
 
 // 2. An idea becomes a movement.
+if($('path')){
 const li=[...document.querySelectorAll('#path li')]
 const rotor=spinner($('rotor')),shutAt=k=>{const t=k*shut;return [1-Math.min(1,at(D.lg,t)/1087),1-Math.min(1,at(D.rg,t)/273)]}
 const path={ms:6400,draw(k){const on=[part(k,0,.08),part(k,.2,.28),part(k,.4,.46),part(k,.52,.58)],go=[part(k,.08,.2),part(k,.28,.4),part(k,.46,.52)],[a,b]=shutAt(part(k,.58,.98)),g=R.cup.travel
  li.forEach((l,i)=>{l.style.setProperty('--on',on[i]);l.style.setProperty('--f',go[i]??0)})
  rotor.turn(a*1080);$('cup-left').style.transform=`translate(${-g*(1-a)}%,0)`;$('cup-right').style.transform=`translate(${g*(1-b)}%,0)`}}
 if(!calm.matches)near($('path'),()=>rotor.load())
-again('path',path);onsight($('path'),path,matchMedia('(max-width:860px)').matches?.35:.6);if(calm.matches)path.end()
+again('path',path);onsight($('path'),path,matchMedia('(max-width:860px)').matches?.35:.6);if(calm.matches)path.end()}
 
 // 3. The recorded force line. e=0 shows the whole grip, e=1 is magnified 250 times.
+if($('chart')){
 let e=0
 function chart(){const s=$('chart'),W=s.clientWidth,H=s.clientHeight,ph=W<700,B=14,T=30,q=(a,b)=>a*Math.pow(b/a,e)
  const hy=q(262,1.05),cy=459.4+(238-459.4)*((hy-1.05)/(262-1.05)),x1=ph?170:300,hx=q(2030,x1),cx=3735+(2010-3735)*((hx-x1)/(2030-x1))
@@ -43,9 +46,10 @@ function chart(){const s=$('chart'),W=s.clientWidth,H=s.clientHeight,ph=W<700,B=
  $('mag').textContent=Math.round(262/hy)+'×'}
 $('still').hidden=true;$('zoom').hidden=false;$('chart').removeAttribute('hidden')
 $('go').onclick=()=>{const to=e<.5?1:0,from=e;run({ms:to?3400:1500,draw(k){e=from+(to-from)*ease(k);chart()},end(){$('go').textContent=to?'Show the whole grip':'Magnify 250 times';$('cap').textContent=to?'One gram more, then back again. A paper clip weighs about the same.':'The one-gram change is in this line, but it’s too small to see.'}})}
-new ResizeObserver(chart).observe($('chart'))
+new ResizeObserver(chart).observe($('chart'))}
 
 // 4. Two recorded bumps, before and after. Lengths are in drawing units; K matches the arm's scale times four.
+if($('arm')){
 const K=250/240*4,LB=355/7,n=A.before.arm.length,rad=Math.PI/180,Q=R.pose,ca=Math.cos(Q.az*rad),sa=Math.sin(Q.az*rad),cb=Math.cos(Q.el*rad),sb=Math.sin(Q.el*rad),[cx,cy]=Q.C
 const scr=([x,y],d)=>[ca*(x-cx)+360+sa*d,sa*sb*(x-cx)+cb*(y-cy)+cy-ca*sb*d]
 function solve(y){const dx=385,dy=y-372,L=Math.hypot(dx,dy),u=Math.atan2(dy,dx)-Math.acos((L*L+250*250-170*170)/(500*L)),e=[90+250*Math.cos(u),372+250*Math.sin(u)];return [u,e,Math.atan2(y-e[1],475-e[0])]}
@@ -58,21 +62,24 @@ function pose(id,i,peak){const a=A[id],q=x=>$(id+'-'+x),y=352-a.arm[i]*K,f=252-a
  const p=a.force[i]/4.44822*LB,m=peak/4.44822*LB;q('bar').setAttribute('y',395-p);q('bar').setAttribute('height',p);q('bar').setAttribute('rx',Math.min(8,p/2));q('peak').setAttribute('transform',`translate(0 ${395-m})`);q('peak').style.opacity=peak?1:0;q('num').textContent=(peak/4.44822).toFixed(1)+' lb'
  const off=a.off>=0&&i>=a.off;q('state').textContent=off?'Motors off':'Motors on';q('svg').classList.toggle('off',off)}
 const arm={ms:A.ms*(n-1)*50,draw(k){const i=Math.round(k*(n-1));for(const id of ['before','after'])pose(id,i,Math.max(...A[id].force.slice(0,i+1)))}}
-again('arm',arm);onsight(document.querySelector('.pair'),arm,.65);if(calm.matches)arm.end()
+again('arm',arm);onsight(document.querySelector('.pair'),arm,.65);if(calm.matches)arm.end()}
 
 // Five simulated motors: the motor turns while the measurements appear.
+if($('mpick')){
 const mb=[...$('mpick').children],cells=[...$('mtab').tBodies[0].rows];$('mpick').hidden=false
 const show=i=>{const [name,pairs,pic,back,r,r0,l,l0,a,a0]=M[i],way=back?'Backward':'Forward';mb.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));$('mpic').dataset.k=pic;$('mpic').firstElementChild.src=`/img/motor-${pic}.webp`;$('mpic').firstElementChild.style.visibility='';$('mpic').style.backgroundImage='none';$('mpic').style.setProperty('--r',R.motors[pic].w/R.motors[pic].h);$('mtab').caption.textContent=name
  ;[[r+' milliohms',r0],[l+' microhenries',l0],[pairs,pairs],[way,way],[a.toFixed(2)+' amps',a0+' requested']].forEach((v,j)=>v.forEach((x,k)=>cells[j].cells[k+1].textContent=x))}
 const mspin=spinner($('mpic')),learn={ms:3000,draw(k){mspin.turn(ease(k)*540);cells.forEach((c,j)=>{c.cells[1].style.opacity=part(k,j*.18+.06,j*.18+.16)})}}
-mb.forEach((b,i)=>b.onclick=()=>{learn.used=true;show(i);if(calm.matches)learn.draw(1);else mspin.load(M[i][2]).then(()=>run(learn))});onsight($('mtab'),learn,.6);if(!calm.matches)near($('mpic'),()=>{if(!learn.used)mspin.load()})
+mb.forEach((b,i)=>b.onclick=()=>{learn.used=true;show(i);if(calm.matches)learn.draw(1);else mspin.load(M[i][2]).then(()=>run(learn))});onsight($('mtab'),learn,.6);if(!calm.matches)near($('mpic'),()=>{if(!learn.used)mspin.load()})}
 
 // 5. Board layers
+if($('stack')){
 const im=[...document.querySelectorAll('#stack img')],box=$('stack').firstElementChild,spread=x=>{const k=x/100;box.style.transform=`translate(-50%,-50%) rotateX(${56*Math.min(1,k*3)}deg) rotateZ(${-38*Math.min(1,k*3)}deg)`;im.forEach((m,i)=>m.style.transform=`translateZ(${(2.5-i)*k*box.clientWidth*.15}px)`)}
 const board={ms:1700,draw(k){if(this.used)return;$('pull').value=70*ease(k);spread(70*ease(k))}}
-$('pull').oninput=ev=>{board.used=true;spread(+ev.target.value)};onsight($('stack'),board,.45);new ResizeObserver(()=>spread(+$('pull').value)).observe($('stack'))
+$('pull').oninput=ev=>{board.used=true;spread(+ev.target.value)};onsight($('stack'),board,.45);new ResizeObserver(()=>spread(+$('pull').value)).observe($('stack'))}
 
 // Visitor's answer
+if($('ask-form')){
 const F=$('ask-form'),out=$('ok')
 function text(){const f=new FormData(F),c=f.getAll('need'),L=[];if(c.length)L.push('What matters most: '+c.join(', '));for(const [k,l] of [['more','What I need that I can’t buy today'],['build','What I’d like to build'],['now','What I use now, and what I’d change'],['reply','My email']]){const v=(f.get(k)||'').trim();if(v)L.push(l+':\n'+v)}return L.join('\n\n')}
 function need(){const t=text();if(!t){out.textContent='Choose an option or write a few words first.';$('more').focus()}return t}
@@ -81,4 +88,4 @@ F.onsubmit=async ev=>{ev.preventDefault();const t=need();if(!t)return;const b=$(
  b.disabled=false;$('copy').hidden=!!r;if(r){F.reset();out.textContent='Thank you. We got your answer.'}
  else{const m=document.createElement('a');m.href='mailto:hello@getairunning.com?subject='+encodeURIComponent('What I need from a motor controller')+'&body='+encodeURIComponent(t);m.textContent='email it to us';out.replaceChildren('That didn’t send. Your answer is still here, so you can try again, copy it or ',m,'.')}}
 $('copy').onclick=async()=>{const t=need();if(!t)return;try{await navigator.clipboard.writeText(t);out.textContent='Copied. Send it to hello@getairunning.com.'}catch{out.textContent='Copying didn’t work here. Please email hello@getairunning.com.'}}
-}
+}}
