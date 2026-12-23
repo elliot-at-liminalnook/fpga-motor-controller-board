@@ -1,243 +1,267 @@
 {
  "made": {
   "stream": "selection",
-  "machines": 400,
+  "machines": 300,
   "label": "our model: arm and holder only, no drive"
  },
  "ways": {
   "nothing after the gears": {
    "coupling broken": {
     "stays": 0,
-    "middle_mm": 1416.6370672687642,
-    "nine_in_ten_mm": 1637.015031826428,
-    "worst_mm": 1656.63707020659,
-    "over_100_mm": 400,
+    "middle_mm": 1416.6370740947673,
+    "nine_in_ten_mm": 1625.7247877007321,
+    "worst_mm": 1656.6370826648856,
+    "over_100_mm": 300,
     "holder_peak_nm": 0.0,
     "broken": 0,
-    "seen_ms": 20.85
+    "seen_ms": 20.900000000000002
    },
    "gear slips": {
-    "stays": 105,
-    "middle_mm": 786.9882004041189,
-    "nine_in_ten_mm": 1122.6906239198245,
-    "worst_mm": 1324.1977167525852,
-    "over_100_mm": 373,
+    "stays": 82,
+    "middle_mm": 794.2886797144108,
+    "nine_in_ten_mm": 1118.1613779179336,
+    "worst_mm": 1315.862499697808,
+    "over_100_mm": 280,
     "holder_peak_nm": 0.0,
     "broken": 0,
-    "seen_ms": 38.199999999999996
+    "seen_ms": 36.9
    },
    "kg": 0.0,
    "usd": 0.0
   },
   "brake on the joint, mayr Classic 120": {
    "coupling broken": {
-    "stays": 390,
-    "middle_mm": 400.26037076952684,
-    "nine_in_ten_mm": 535.2130746202472,
-    "worst_mm": 687.8281835808765,
-    "over_100_mm": 385,
-    "holder_peak_nm": 50.798486730899285,
+    "stays": 293,
+    "middle_mm": 406.26169675533686,
+    "nine_in_ten_mm": 525.7564237045909,
+    "worst_mm": 662.6218820643688,
+    "over_100_mm": 288,
+    "holder_peak_nm": 51.19438082216131,
     "broken": 0,
     "seen_ms": 20.900000000000002
    },
    "gear slips": {
-    "stays": 400,
-    "middle_mm": 188.9970838328639,
-    "nine_in_ten_mm": 317.1650223464299,
-    "worst_mm": 491.5279943036967,
-    "over_100_mm": 328,
-    "holder_peak_nm": 50.45603771316278,
+    "stays": 300,
+    "middle_mm": 183.37996911518795,
+    "nine_in_ten_mm": 311.32296452942927,
+    "worst_mm": 496.95034591070805,
+    "over_100_mm": 248,
+    "holder_peak_nm": 50.33913098622566,
     "broken": 0,
-    "seen_ms": 38.25
+    "seen_ms": 36.95
    },
    "kg": 2.66,
    "usd": null
   },
   "brake on the joint, Kendrion BFK458-12": {
    "coupling broken": {
-    "stays": 400,
-    "middle_mm": 168.0654639481347,
-    "nine_in_ten_mm": 219.34362146464687,
-    "worst_mm": 406.19225792449936,
-    "over_100_mm": 323,
-    "holder_peak_nm": 41.13423303023238,
+    "stays": 300,
+    "middle_mm": 170.99019489120377,
+    "nine_in_ten_mm": 223.78648731724743,
+    "worst_mm": 380.71086310748103,
+    "over_100_mm": 244,
+    "holder_peak_nm": 41.11367140122536,
     "broken": 0,
-    "seen_ms": 20.85
+    "seen_ms": 20.900000000000002
    },
    "gear slips": {
-    "stays": 400,
-    "middle_mm": 87.69728747756587,
-    "nine_in_ten_mm": 139.5960937335596,
-    "worst_mm": 351.593818363297,
-    "over_100_mm": 135,
-    "holder_peak_nm": 41.13423303023238,
+    "stays": 300,
+    "middle_mm": 88.30440218093814,
+    "nine_in_ten_mm": 137.46148404002807,
+    "worst_mm": 393.21888953308866,
+    "over_100_mm": 111,
+    "holder_peak_nm": 41.082849486824095,
     "broken": 0,
-    "seen_ms": 38.199999999999996
+    "seen_ms": 36.9
    },
    "kg": 3.5,
    "usd": null
   },
   "brake on the joint, ATO 30 N.m": {
    "coupling broken": {
-    "stays": 376,
-    "middle_mm": 355.62419162217657,
-    "nine_in_ten_mm": 563.3493345116514,
-    "worst_mm": 757.13946392813,
-    "over_100_mm": 368,
-    "holder_peak_nm": 38.44587587797235,
+    "stays": 276,
+    "middle_mm": 363.54595564374324,
+    "nine_in_ten_mm": 589.3384817080445,
+    "worst_mm": 759.6995580042551,
+    "over_100_mm": 272,
+    "holder_peak_nm": 38.37490142471301,
     "broken": 0,
-    "seen_ms": 20.85
+    "seen_ms": 20.900000000000002
    },
    "gear slips": {
-    "stays": 400,
-    "middle_mm": 162.67405199205666,
-    "nine_in_ten_mm": 318.8848685699709,
-    "worst_mm": 502.3061560921475,
-    "over_100_mm": 313,
-    "holder_peak_nm": 38.41686080392109,
+    "stays": 300,
+    "middle_mm": 158.4871993814209,
+    "nine_in_ten_mm": 330.99071856478747,
+    "worst_mm": 577.2838323219016,
+    "over_100_mm": 228,
+    "holder_peak_nm": 38.31843242671194,
     "broken": 0,
-    "seen_ms": 38.199999999999996
+    "seen_ms": 36.9
    },
    "kg": 1.8,
    "usd": 150.0
   },
   "brake on a 5:1 belt, mayr Lean 80": {
    "coupling broken": {
-    "stays": 400,
-    "middle_mm": 66.6910464490891,
-    "nine_in_ten_mm": 96.95666174878545,
-    "worst_mm": 257.2552772717267,
-    "over_100_mm": 37,
-    "holder_peak_nm": 46.91587607338859,
+    "stays": 300,
+    "middle_mm": 66.4442068294378,
+    "nine_in_ten_mm": 96.09602390356872,
+    "worst_mm": 277.25337585742176,
+    "over_100_mm": 27,
+    "holder_peak_nm": 46.961228213864324,
     "broken": 0,
-    "seen_ms": 20.95
+    "seen_ms": 21.0
    },
    "gear slips": {
-    "stays": 400,
-    "middle_mm": 46.43706189762611,
-    "nine_in_ten_mm": 72.61548160124423,
-    "worst_mm": 348.0402779509828,
+    "stays": 300,
+    "middle_mm": 46.52640157925894,
+    "nine_in_ten_mm": 75.14621016102916,
+    "worst_mm": 372.9379305003063,
     "over_100_mm": 19,
-    "holder_peak_nm": 46.85417800350714,
+    "holder_peak_nm": 46.854882536035575,
     "broken": 0,
-    "seen_ms": 38.4
+    "seen_ms": 37.1
    },
    "kg": 1.02,
    "usd": null
   },
   "brake on a 5:1 belt, mayr Lean 90": {
    "coupling broken": {
-    "stays": 400,
-    "middle_mm": 84.92050373825433,
-    "nine_in_ten_mm": 115.04302789165484,
-    "worst_mm": 215.98606423302593,
-    "over_100_mm": 96,
-    "holder_peak_nm": 67.75877856182984,
+    "stays": 300,
+    "middle_mm": 84.95263219653634,
+    "nine_in_ten_mm": 113.1516652183229,
+    "worst_mm": 211.8047097612577,
+    "over_100_mm": 66,
+    "holder_peak_nm": 67.75978168161754,
     "broken": 0,
-    "seen_ms": 21.050000000000004
+    "seen_ms": 21.1
    },
    "gear slips": {
-    "stays": 400,
-    "middle_mm": 58.8420155846991,
-    "nine_in_ten_mm": 86.74197032184429,
-    "worst_mm": 351.32554354905017,
-    "over_100_mm": 29,
-    "holder_peak_nm": 67.37971452666515,
+    "stays": 300,
+    "middle_mm": 59.51767845868521,
+    "nine_in_ten_mm": 92.98059004456101,
+    "worst_mm": 388.434394978565,
+    "over_100_mm": 28,
+    "holder_peak_nm": 66.91359268230401,
     "broken": 0,
-    "seen_ms": 38.575
+    "seen_ms": 37.349999999999994
    },
    "kg": 1.21,
    "usd": null
   },
   "brake on a 5:1 belt, ATO 8 N.m": {
    "coupling broken": {
-    "stays": 400,
-    "middle_mm": 147.05604221864849,
-    "nine_in_ten_mm": 235.16378143623993,
-    "worst_mm": 366.9912382119837,
-    "over_100_mm": 293,
-    "holder_peak_nm": 51.129586157586175,
+    "stays": 300,
+    "middle_mm": 139.36841774908402,
+    "nine_in_ten_mm": 226.19684233972112,
+    "worst_mm": 426.86599499462466,
+    "over_100_mm": 224,
+    "holder_peak_nm": 50.950760694118735,
     "broken": 0,
-    "seen_ms": 20.85
+    "seen_ms": 20.900000000000002
    },
    "gear slips": {
-    "stays": 400,
-    "middle_mm": 84.60795035919476,
-    "nine_in_ten_mm": 147.78352267097327,
-    "worst_mm": 351.2497659403441,
-    "over_100_mm": 137,
-    "holder_peak_nm": 51.06816344633123,
+    "stays": 300,
+    "middle_mm": 84.67834065107697,
+    "nine_in_ten_mm": 140.94732862375392,
+    "worst_mm": 398.6570443904652,
+    "over_100_mm": 97,
+    "holder_peak_nm": 50.85997350299595,
     "broken": 0,
-    "seen_ms": 38.199999999999996
+    "seen_ms": 36.9
    },
    "kg": 1.65,
    "usd": 244.0
   },
   "second gear with its own brake": {
    "coupling broken": {
-    "stays": 400,
-    "middle_mm": 47.07692901959119,
-    "nine_in_ten_mm": 60.231077001582065,
-    "worst_mm": 98.59336237595913,
-    "over_100_mm": 0,
-    "holder_peak_nm": 102.31419615387678,
+    "stays": 191,
+    "middle_mm": 51.2587856637043,
+    "nine_in_ten_mm": 69.53749717905052,
+    "worst_mm": 110.38450360642899,
+    "over_100_mm": 21,
+    "holder_peak_nm": 88.34966915833022,
     "broken": 0,
-    "seen_ms": 21.6
+    "seen_ms": 21.8
    },
    "gear slips": {
-    "stays": 400,
-    "middle_mm": 40.125154451940126,
-    "nine_in_ten_mm": 62.635601052693325,
-    "worst_mm": 349.6966024875453,
+    "stays": 300,
+    "middle_mm": 46.14113345908894,
+    "nine_in_ten_mm": 69.78432125219531,
+    "worst_mm": 348.38732375178,
     "over_100_mm": 11,
-    "holder_peak_nm": 101.26700787144513,
+    "holder_peak_nm": 76.56542825083571,
     "broken": 0,
-    "seen_ms": 39.65
+    "seen_ms": 39.89999999999999
    },
    "kg": 1.101,
    "usd": null
   },
-  "ratchet and pawl, KHK SRT3-50": {
+  "second gear, ATO 3.2 N.m brake": {
    "coupling broken": {
-    "stays": 395,
-    "middle_mm": 56.826795602285884,
-    "nine_in_ten_mm": 86.80633618193086,
-    "worst_mm": 101.61497021084563,
-    "over_100_mm": 2,
-    "holder_peak_nm": 160.80166779015195,
+    "stays": 250,
+    "middle_mm": 107.7527159194504,
+    "nine_in_ten_mm": 138.31878375220953,
+    "worst_mm": 249.96375462774915,
+    "over_100_mm": 171,
+    "holder_peak_nm": 61.68278243865309,
     "broken": 0,
-    "seen_ms": 20.85
+    "seen_ms": 21.900000000000002
    },
    "gear slips": {
-    "stays": 400,
-    "middle_mm": 57.677354283596785,
-    "nine_in_ten_mm": 88.1531051254466,
-    "worst_mm": 355.62685759707585,
-    "over_100_mm": 16,
-    "holder_peak_nm": 129.94097433133487,
+    "stays": 300,
+    "middle_mm": 70.08376807742458,
+    "nine_in_ten_mm": 105.38261233843171,
+    "worst_mm": 355.9783326449481,
+    "over_100_mm": 36,
+    "holder_peak_nm": 60.36689211331396,
     "broken": 0,
-    "seen_ms": 38.199999999999996
+    "seen_ms": 39.95
+   },
+   "kg": 1.091,
+   "usd": 233.0
+  },
+  "ratchet and pawl, KHK SRT3-50": {
+   "coupling broken": {
+    "stays": 290,
+    "middle_mm": 58.9158117003154,
+    "nine_in_ten_mm": 86.47506600835517,
+    "worst_mm": 104.82193617610882,
+    "over_100_mm": 3,
+    "holder_peak_nm": 165.3912370167576,
+    "broken": 0,
+    "seen_ms": 20.900000000000002
+   },
+   "gear slips": {
+    "stays": 300,
+    "middle_mm": 56.133427223646216,
+    "nine_in_ten_mm": 86.10557091288173,
+    "worst_mm": 399.13979614610497,
+    "over_100_mm": 14,
+    "holder_peak_nm": 125.40483823585161,
+    "broken": 0,
+    "seen_ms": 36.9
    },
    "kg": 3.07,
    "usd": null
   },
   "spring takes 80 % of the load": {
    "coupling broken": {
-    "stays": 20,
-    "middle_mm": 1319.6615825642925,
-    "nine_in_ten_mm": 1509.868265592583,
-    "worst_mm": 1687.4680381905328,
-    "over_100_mm": 394,
+    "stays": 7,
+    "middle_mm": 985.4125697101177,
+    "nine_in_ten_mm": 1287.796803079802,
+    "worst_mm": 1497.725277952097,
+    "over_100_mm": 291,
     "holder_peak_nm": 0.0,
     "broken": 0,
-    "seen_ms": 90.875
+    "seen_ms": 91.30000000000001
    },
    "gear slips": {
-    "stays": 398,
-    "middle_mm": 6.158966397993093,
-    "nine_in_ten_mm": 6.518180383053512,
-    "worst_mm": 410.9498547742021,
-    "over_100_mm": 8,
+    "stays": 297,
+    "middle_mm": 4.415910946778706,
+    "nine_in_ten_mm": 4.913173711135353,
+    "worst_mm": 276.48228409204955,
+    "over_100_mm": 4,
     "holder_peak_nm": 0.0,
     "broken": 0,
     "seen_ms": Infinity
@@ -247,21 +271,21 @@
   },
   "counterweight takes 80 %": {
    "coupling broken": {
-    "stays": 0,
-    "middle_mm": 960.5013047765063,
-    "nine_in_ten_mm": 1082.377577099999,
-    "worst_mm": 1852.7050776652743,
-    "over_100_mm": 368,
+    "stays": 3,
+    "middle_mm": 596.2951637688795,
+    "nine_in_ten_mm": 767.631766127025,
+    "worst_mm": 1448.6469195626544,
+    "over_100_mm": 250,
     "holder_peak_nm": 0.0,
     "broken": 0,
-    "seen_ms": 184.00000000000003
+    "seen_ms": 183.8
    },
    "gear slips": {
-    "stays": 399,
-    "middle_mm": 6.290474687236058,
-    "nine_in_ten_mm": 6.441674212348539,
-    "worst_mm": 632.6184885377284,
-    "over_100_mm": 17,
+    "stays": 300,
+    "middle_mm": 4.620435017932212,
+    "nine_in_ten_mm": 4.849275355218698,
+    "worst_mm": 417.9766426908647,
+    "over_100_mm": 13,
     "holder_peak_nm": 0.0,
     "broken": 0,
     "seen_ms": Infinity
@@ -271,46 +295,46 @@
   },
   "end stops with dampers, ACE MC600": {
    "coupling broken": {
-    "stays": 400,
-    "middle_mm": 66.05730839009072,
-    "nine_in_ten_mm": 519.6515542463188,
-    "worst_mm": 537.2492707471182,
-    "over_100_mm": 172,
+    "stays": 300,
+    "middle_mm": 64.30309614845072,
+    "nine_in_ten_mm": 507.0613582501927,
+    "worst_mm": 538.8283720777094,
+    "over_100_mm": 127,
     "holder_peak_nm": 100.0,
     "broken": 0,
-    "seen_ms": 20.85
+    "seen_ms": 20.900000000000002
    },
    "gear slips": {
-    "stays": 400,
-    "middle_mm": 58.36287489261603,
-    "nine_in_ten_mm": 461.7772724575881,
-    "worst_mm": 511.3614543655423,
-    "over_100_mm": 152,
+    "stays": 300,
+    "middle_mm": 57.189887979932266,
+    "nine_in_ten_mm": 453.8565578679886,
+    "worst_mm": 509.6641244266281,
+    "over_100_mm": 112,
     "holder_peak_nm": 100.0,
     "broken": 0,
-    "seen_ms": 38.199999999999996
+    "seen_ms": 36.9
    },
    "kg": 0.5,
    "usd": null
   },
   "spring 80 % and mayr Lean 80 on a belt": {
    "coupling broken": {
-    "stays": 384,
-    "middle_mm": 50.5937703942609,
-    "nine_in_ten_mm": 136.63706157706744,
-    "worst_mm": 387.3608691054481,
-    "over_100_mm": 58,
-    "holder_peak_nm": 47.088008845590736,
+    "stays": 286,
+    "middle_mm": 50.96208095912551,
+    "nine_in_ten_mm": 120.27547287865322,
+    "worst_mm": 281.8310958790394,
+    "over_100_mm": 43,
+    "holder_peak_nm": 46.79561903848599,
     "broken": 0,
-    "seen_ms": 88.2
+    "seen_ms": 89.4
    },
    "gear slips": {
-    "stays": 397,
-    "middle_mm": 6.167973386772918,
-    "nine_in_ten_mm": 6.4843388471438494,
-    "worst_mm": 295.17675674421804,
-    "over_100_mm": 7,
-    "holder_peak_nm": 33.96970993793339,
+    "stays": 298,
+    "middle_mm": 4.4049982808649695,
+    "nine_in_ten_mm": 4.925158914575567,
+    "worst_mm": 143.07031452665726,
+    "over_100_mm": 1,
+    "holder_peak_nm": 30.925239466291227,
     "broken": 0,
     "seen_ms": Infinity
    },

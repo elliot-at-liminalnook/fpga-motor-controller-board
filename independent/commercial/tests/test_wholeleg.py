@@ -30,10 +30,19 @@ class Mechanics(unittest.TestCase):
 
     def test_energy_and_momentum(self):
         """In the air, joints pushing: what the joints put in is what the leg gains, sideways momentum stays, downward momentum grows by weight x time, turning momentum about the centre of mass stays."""
-        l, g = fly(); a = l.sums(); T = .2; tau = g.uniform(-15, 15, 3)
+        l, g = fly(lift=4.); a = l.sums(); T = .2; tau = g.uniform(-15, 15, 3) * [1, .3, .02]
         for _ in range(4000): l.step(5e-5, tau)
-        b = l.sums(); M = a['mass']; spin = lambda x: x['turning'] - (x['cz'] * x['px'] - x['cx'] * x['pz']); moved = abs(l.work) + a['kinetic']
+        b = l.sums(); M = a['mass']; spin = lambda x: x['turning'] - (x['cz'] * x['px'] - x['cx'] * x['pz']); moved = abs(l.work) + a['kinetic']; self.assertEqual(list(l.g.work)[1:3], [0., 0.])      # neither floor nor end stop was touched
         self.assertLess(abs(l.work - l.lost - (l.stored() - l.e0)) / moved, 1e-6); self.assertAlmostEqual(a['px'], b['px'], delta=1e-6 * M); self.assertAlmostEqual(b['pz'] - a['pz'], -M * G * T, delta=1e-6 * M); self.assertAlmostEqual(spin(a), spin(b), delta=1e-5)
+
+    def test_end_stops_balance_better_with_smaller_steps(self):
+        """Seen: a foot thrown into its end stop and the floor at 57 rad/s left 0.008 J of 50 J unexplained. It is the step, not a missing cause: 16 times smaller steps leave at least 20 times less."""
+        left = []
+        for n in (4, 64):
+            l, g = fly(); l.SUB = n; tau = g.uniform(-15, 15, 3)
+            for _ in range(4000): l.step(5e-5, tau)
+            self.assertLess(l.g.work[2], -1.); left.append(abs(l.work - l.lost - (l.stored() - l.e0)))
+        self.assertLess(left[0], .02); self.assertLess(left[1], left[0] / 20)
 
     def test_landing_balances(self):
         """Dropped 20 mm onto the floor with springs in its joints: energy in = energy out, and the floor's push over time = weight x time + change of momentum."""
@@ -85,7 +94,7 @@ class Whole(unittest.TestCase):
         with R.Rig(R.JOBS['stand'], m, h=1e-4) as g:
             while g.t < .12 - 1e-9: g.step()
             x = S.child(g, lambda r: r.strike(f), .2); early = g.trace.table()
-        k = a.trace['t'] >= .12 - 1e-9; np.testing.assert_array_equal(a.trace['body.z'][k][::4], x['body.z']); np.testing.assert_array_equal(a.trace['j1.q'][a.trace['t'] < .12 - 1e-9], early['j1.q'][early['t'] < .12 - 1e-9]); self.assertEqual(x['log'][0][1], 1); self.assertLess(x['log'][0][0] - .12, 2e-3)
+        k = a.trace['t'] >= .12 - 1e-9; np.testing.assert_array_equal(a.trace['body.z'][k], x['body.z']); np.testing.assert_array_equal(a.trace['j1.q'][a.trace['t'] < .12 - 1e-9], early['j1.q'][early['t'] < .12 - 1e-9]); self.assertEqual(x['log'][0][1], 1); self.assertLess(x['log'][0][0] - .12, 2e-3)
 
     def test_both_bodies_and_both_steps_agree(self):
         """Our planar leg against openstack/robot under the same drives, and 100 us between exchanges against 50."""

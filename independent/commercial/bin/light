@@ -1,4 +1,14 @@
 #!/usr/bin/env bash
 # Short single-thread job: 3 GB address space, 120 s, low priority.
+# At most LIGHT_SLOTS (6) of ours at once on this shared computer; others wait. A job started
+# by a light job shares its parent's slot, so nested use cannot lock itself up.
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
-ulimit -v $((3*1024*1024)); exec timeout "${RTIMEOUT:-120}" nice -n 12 "$@"
+if [ -z "${LIGHT_HELD:-}" ]; then
+  D="$(cd "$(dirname "$0")/.." && pwd)/build/slots"; mkdir -p "$D"
+  while :; do
+    for i in $(seq 1 "${LIGHT_SLOTS:-6}"); do exec 8>"$D/light$i"; flock -n 8 && break 2; done
+    sleep 0.5
+  done
+  export LIGHT_HELD=1
+fi
+ulimit -v $((3*1024*1024)); exec timeout "${RTIMEOUT:-120}" nice -n 15 "$@"

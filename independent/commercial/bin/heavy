@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Heavy = >60 s, >1 core or >2 GB. Up to HEAVY_SLOTS (3) of ours at once, lowest
+# Heavy = >60 s, >1 core or >2 GB. Up to HEAVY_SLOTS (2) of ours at once, lowest
 # priority, so the Revision E team's jobs win any contest for the processor.
 # Changed 2026-12-21 23:10 UTC: the owner added 64 GB swap and lifted the
 # one-at-a-time limit. A job still waits while free memory is short.
@@ -9,7 +9,7 @@ echo "$(date -Is) WAIT pid=$$ $*" >>"$LOG"
 while :; do
   free=$(awk '/MemAvailable/{print int($2/1048576)}' /proc/meminfo)
   if [ "$free" -ge 6 ]; then
-    for i in $(seq 1 "${HEAVY_SLOTS:-3}"); do exec 9>"$HERE/build/slots/$i"; flock -n 9 && break 2; done
+    for i in $(seq 1 "${HEAVY_SLOTS:-2}"); do exec 9>"$HERE/build/slots/$i"; flock -n 9 && break 2; done
   fi
   sleep 3
 done
