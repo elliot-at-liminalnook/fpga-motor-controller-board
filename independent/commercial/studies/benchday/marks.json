@@ -1,36 +1,97 @@
 {
- "written": "before the confirmation machines were drawn; limits marked [dev] were set on development machines",
+ "written": "before the confirmation machines were drawn; limits marked [dev] were set on development machines or on sets already spent. Changed after the second round, 2026-12-23: brake_ms was 12 to 33; r_ohm was 0.025 to 0.0375, stiffness 700 to 2700, f0 0.2 to 1.0, f1 0.04 to 0.2: these four were moved OUTWARDS, so that a healthy part at the end of its assumed range does not fail through the error of the method alone",
  "pass": {
-  "r_ohm": {"low": 0.025, "high": 0.0375, "unit": "ohm", "why": "24 mohm on the data sheet at 25 C, copper +0.39 %/K up to 110 C, plus our 3.1 mohm for transistors and leads (joint/outside/data.py), 5 % for the method", "if_not": "motor", "text": "winding or its plugs"},
+  "r_ohm": {"low": 0.0235, "high": 0.038, "unit": "ohm", "why": "24 mohm on the data sheet at 25 C, copper +0.39 %/K from 20 to 110 C, plus our 3.1 mohm for transistors and leads (joint/outside/data.py): 26.6 to 35.1 mohm. The method reads 3 % low and is good to 7.5 %", "if_not": "motor", "text": "winding or its plugs"},
   "kt": {"low": 0.0755, "high": 0.0865, "unit": "N.m/A", "why": "0.083 on the data sheet, down 5 % at 110 C, 3 % spread allowed: estimate", "if_not": "weak magnets", "text": "motor magnets"},
   "ratio": {"low": 14.4, "high": 15.6, "unit": "", "why": "two stages 3:1 and 5:1; the next possible ratios are 12 and 16", "if_not": "wrong gear", "text": "gear stages"},
   "play": {"low": 0.0, "high": 0.032, "unit": "rad", "why": "2 to 30 mrad assumed when the prediction was made", "if_not": "wide play", "text": "gear, keys and screws"},
-  "stiffness": {"low": 700, "high": 2700, "unit": "N.m/rad", "why": "half to one and a half of 1614 assumed, 10 % for the method", "if_not": "other form", "text": "gear, shaft, frame"},
-  "f0": {"low": 0.2, "high": 1.0, "unit": "N.m at the joint", "why": "half to one and a half of the estimate, 0.1 for the method", "if_not": "other form", "text": "gear friction"},
-  "f1": {"low": 0.04, "high": 0.2, "unit": "share of the torque", "why": "half to one and a half of the estimate", "if_not": "other form", "text": "gear friction"},
+  "stiffness": {"low": 650, "high": 2900, "unit": "N.m/rad", "why": "half to one and a half of 1614 assumed, 15 to 20 % for the method", "if_not": "other form", "text": "gear, shaft, frame"},
+  "f0": {"low": 0.17, "high": 1.05, "unit": "N.m at the joint", "why": "half to one and a half of the estimate, 0.13 for the method", "if_not": "other form", "text": "gear friction"},
+  "f1": {"low": 0.03, "high": 0.21, "unit": "share of the torque", "why": "half to one and a half of the estimate, 0.03 for the method", "if_not": "other form", "text": "gear friction"},
   "rotor_j": {"low": 0.00043, "high": 0.00088, "unit": "kg m2", "why": "0.25 to 0.43 x mass x radius^2, 10 % for the method", "if_not": "other form", "text": "rotor"},
-  "beta": {"low": 0.93, "high": 1.07, "unit": "motor torque through the gear / flange torque", "why": "flange 0.5 %, this method up to 3 % on development machines", "if_not": "bent flange", "text": "torque flange"},
-  "brake_nm": {"low": 3.6, "high": 99, "unit": "N.m at the motor", "why": "maker: 4 N.m, 10 % less when warm (B.8981.EN p. 15)", "if_not": "weak brake", "text": "brake"},
-  "brake_ms": {"low": 12.0, "high": 33.0, "unit": "ms until 2 N.m", "why": "maker's times with a 68 V clamp: 24.3 to 31.9 ms to 90 % (studies/stopspec/circuits.json)", "if_not": "slow brake", "text": "brake coil and its clamp"}
+  "beta": {"low": 0.93, "high": 1.07, "unit": "motor torque through the gear / flange torque", "why": "flange 0.5 %, this method up to 3 % on development machines. Says THAT the two instruments disagree", "if_not": "bent flange", "text": "torque flange"},
+  "drive": {"low": 0.93, "high": 1.07, "unit": "motor torque by the drive's current / weighed arm", "why": "3.7 % for the method and the scale together", "if_not": "drive misreads", "text": "current sensing of the drive"},
+  "flange": {"low": 0.94, "high": 1.06, "unit": "flange / weighed arm", "why": "flange 0.5 %, 2.1 % for the method and the scale together", "if_not": "bent flange", "text": "torque flange"},
+  "brake_nm": {"low": 3.6, "high": 99, "unit": "N.m at the motor", "why": "maker: 4 N.m up to 60 C and 10 % less up to 80 C, \"very likely\" but not guaranteed (B.8981.EN p. 15, notes 2 and 3). A hotter brake is weaker still: 20 % up to 100 C, 30 % up to 120 C. The pass holds for the temperature of the day", "if_not": "weak brake", "text": "brake"},
+  "brake_ms": {"low": 18.6, "high": 30.2, "unit": "ms until 2 N.m", "why": "24.3 to 31.9 ms to 90 % with a 68 V clamp (studies/stopspec/circuits.json) is 20.1 to 28.8 ms to 2 N.m, for brakes of 3.6 to 7 N.m (joint/outside/brake.py); 1.5 ms for the method", "if_not": "slow brake", "text": "brake coil and its clamp"}
  },
  "alarms": {
-  "volt_jumps_v": {"most": 0.05, "text": "spread of the supply reading while nothing runs, highest minus lowest [dev]"},
-  "sag_v": {"most": 0.40, "text": "how far the supply reading falls below its value at rest, any time that day [dev]"},
-  "creep_rad": {"most": 0.004, "text": "motor side against joint side [dev]"},
-  "left_nm": {"most": 0.45, "text": "motor torque that the friction model does not explain, RMS at the joint [dev]"},
-  "twist_left_rad": {"most": 0.0006, "text": "twist that play and one stiffness do not explain, RMS [dev]"},
+  "volt_jumps_v": {
+   "most": 0.05,
+   "text": "spread of the supply reading while nothing runs, highest minus lowest [dev]"
+  },
+  "sag_v": {
+   "most": 0.4,
+   "text": "how far the supply reading falls below its value at rest, any time that day [dev]"
+  },
+  "creep_rad": {
+   "most": 0.004,
+   "text": "motor side against joint side [dev]"
+  },
+  "left_nm": {
+   "most": 0.45,
+   "text": "motor torque that the friction model does not explain, RMS at the joint [dev]"
+  },
+  "twist_left_rad": {
+   "most": 0.0006,
+   "text": "twist that play and one stiffness do not explain, RMS [dev]"
+  },
   "bend": {"low": 0.6, "high": 1.5, "text": "stiffness at low torque against high torque [dev]"},
-  "drag": {"most": 0.25, "text": "N.m per rad/s at the joint [dev]"}
+  "drag": {
+   "most": 0.25,
+   "text": "N.m per rad/s at the joint [dev]"
+  }
  },
- "locked": {"outside_allowed": 1, "why": "each range is the middle 90 % of simulated machines, so one of six may fall outside by chance; two or more mean that an estimate or the model is wrong",
-  "instrument_note": "a reading counts as outside only beyond the range by more than this error of the bench", "instrument": {"holding_current_a": 0.2, "behind_plan_mm": 0.8, "planned_stop_mm": 1.0, "silent_off_ms": 0.6, "silent_mm": 1.0, "peak_v": 0.15}},
- "before_lifting": {"parts": ["ratio", "kt", "beta", "brake_nm", "brake_ms"], "text": "the arm is only lifted when each of these was measured and passed"},
- "arm_weight": {"share": 0.06, "text": "flange against the arm's own weight x distance. Our simulated arms differ by 3 % (one sigma) from their label; an arm you weighed allows less"},
+ "locked": {
+  "outside_allowed": 1,
+  "why": "each range is the middle 90 % of simulated machines, so one of six may fall outside by chance; two or more mean that an estimate or the model is wrong",
+  "instrument_note": "a reading counts as outside only beyond the range by more than this error of the bench",
+  "instrument": {
+   "holding_current_a": 0.2,
+   "behind_plan_mm": 0.8,
+   "planned_stop_mm": 1.0,
+   "silent_off_ms": 0.6,
+   "silent_mm": 1.0,
+   "peak_v": 0.15
+  }
+ },
+ "before_lifting": {
+  "parts": [
+   "ratio",
+   "kt",
+   "beta",
+   "drive",
+   "flange",
+   "brake_nm",
+   "brake_ms"
+  ],
+  "text": "the arm is only lifted when each of these was measured and passed, and every step was completed, the silent one included"
+ },
  "overturn": [
-  {"id": "never lets go", "when": "robot computer silent and the drive's outputs still on after 25 ms (it was told to wait 20 ms at most)", "means": "ADVICE OVERTURNED until explained: the drive does not let go by itself, and only the stop board covered for it. Check that our permission patch and its setting are loaded; if they are, buy no more of these"},
-  {"id": "drive trips on healthy work", "when": "two or more of the six readings end in a drive error although every part passed", "means": "ADVICE OVERTURNED for this joint: the bought drive does not do the job. Compare another drive on the same bench before a custom one"},
-  {"id": "drive reads current wrong", "when": "drive and flange disagree by more than 7 % although the flange weighs the arm right within 6 %, and magnets and ratio pass", "means": "ADVICE OVERTURNED until explained: torque from this drive cannot be trusted. Swap in a second drive of the same type first: one bad board is not a bad design"},
-  {"id": "cannot follow", "when": "more than 25 mm behind the plan although every part passed", "means": "ADVICE IN DOUBT: control loop or simulation is wrong. Buy nothing more until a second drive was tried on the same bench"}
+  {
+   "id": "never lets go",
+   "when": "robot computer silent and the drive still works after 25 ms (it was told to wait 20 ms at most)",
+   "means": "ADVICE OVERTURNED until explained: the drive does not let go by itself. Check that our permission patch and its setting are loaded; if they are, buy no more of these",
+   "hardware": "yes, from step 2"
+  },
+  {
+   "id": "drive trips on healthy work",
+   "when": "two or more of the six readings end in a drive error although every part passed",
+   "means": "ADVICE OVERTURNED for this joint: the bought drive does not do the job. Compare another drive on the same bench before a custom one",
+   "hardware": "no: needs step 9"
+  },
+  {
+   "id": "drive reads current wrong",
+   "when": "the torque that the drive's current stands for is more than 7 % off the weighed arm, beyond the error of both, although the flange weighs the arm right, and magnets and ratio pass",
+   "means": "ADVICE OVERTURNED until explained: torque from this drive cannot be trusted. Swap in a second drive of the same type first: one bad board is not a bad design",
+   "hardware": "yes, after step 6"
+  },
+  {
+   "id": "cannot follow",
+   "when": "more than 25 mm behind the plan although every part passed",
+   "means": "ADVICE IN DOUBT: control loop or simulation is wrong. Buy nothing more until a second drive was tried on the same bench",
+   "hardware": "no: needs step 9"
+  }
  ],
  "does_not_overturn": "A weak or slow brake, wide play, another gear, weak magnets, a bent flange or a bad supply: change that part. A custom drive has the same brake, gear and motor."
 }

@@ -1,4 +1,4 @@
-"""From the stored recordings to values, refusals and a verdict. Reads steps.npz, readings.json, marks.json and the locked prediction, nothing else. SPDX-License-Identifier: MIT
+"""From the stored recordings to values, refusals and a verdict. Reads steps.npz (kit.Session.save), readings.json, marks.json and the locked prediction, nothing else. SPDX-License-Identifier: MIT
 
     python3 -B -m independent.commercial.studies.benchday.judge FOLDER
 
@@ -7,18 +7,18 @@ import hashlib, json, math, sys, warnings
 from pathlib import Path
 import numpy as np
 from . import fits, kit
-from .steps import NAME
-HERE = Path(__file__).resolve().parent; MARKS = json.loads((HERE / 'marks.json').read_text()); LOCKED = HERE.parents[1] / 'joint/predictions/first-heavy-joint.json'; HAND_MM = 400.; WEAK_FIRST = ('turn', 'speed', 'joint')      # ways the first push can end when the closed brake gives way
+from .kit import MARKS, mark
+from .steps import GUESS, LIST, NAME
+HERE = Path(__file__).resolve().parent; LOCKED = HERE.parents[1] / 'joint/predictions/first-heavy-joint.json'; HAND_MM = 400.; WEAK_FIRST = ('turn', 'speed', 'joint')      # ways the first push can end when the closed brake gives way
+MISREADS, WEIGHED = "the drive's current gives another torque than the weighed arm needs", 'flange and drive agree with each other, and not with the weighed arm'
+kit_stops = ('silent', 'fault', 'volts', 'sensor', 'broke down')
 
 
 def load(folder):
     z = np.load(Path(folder) / 'steps.npz', allow_pickle=False); r = Path(folder) / 'readings.json'; L = {}
     for k in z.files:
         if '.' in k: s, i = k.split('.'); L.setdefault(s, []).append(kit.Log(zip(kit.COLS, z[k])))
-    return dict(zero=z['zero'].tolist(), why=json.loads(str(z['why'])), readings=json.loads(r.read_text()) if r.exists() else {}, made_by=str(z['made_by']), logs=L)
-
-
-def mark(v, lo, hi): return 'CANNOT TELL' if not all(map(math.isfinite, v)) else 'PASS' if lo <= v[0] - v[1] and v[0] + v[1] <= hi else 'OUTSIDE' if v[0] + v[1] < lo or v[0] - v[1] > hi else 'CANNOT TELL'
+    return dict(zero=z['zero'].tolist(), arm=z['arm'].tolist(), why=json.loads(str(z['why'])), readings=json.loads(r.read_text()) if r.exists() else {}, made_by=str(z['made_by']), logs=L)
 
 
 def numbers(d):
@@ -37,11 +37,21 @@ def numbers(d):
             kt = v['kt'][0]; S = fits.join([fits.smooth(x, zero, kt, N) for x in moving]); m = fits.mechanics(S, N); g = fits.gear(S, m['flange_zero'][0])
             v.update({k: m[k] for k in ('beta', 'f0', 'f1', 'arm_nm', 'arm_j') + (('rotor_j',) if done('fast') else ())}); v['beta'] = (v['beta'][0], math.hypot(v['beta'][1], v['beta'][0] * v['kt'][1] / kt)); v.update(play=g['play'], stiffness=g['stiffness']); a.update(left_nm=m['left_nm'], twist_left_rad=g['twist_left'], drag=abs(m['drag'][0]), bend=g['soft_at_low_load'])
             everything = moving + [x for x in L.get('close', []) if done('close')]; a['creep_rad'] = fits.shift(everything, zero, kt, N, g, m['flange_zero'][0]); fact['held_nm'] = float(np.nanmax([np.nanmax(np.abs(x['force'])) for x in everything]))
+            v.update(instruments(v, d['arm']))
             if done('close') and (c := fits.closing(L['close'], kt, m['rotor_j'][0], m['f0'][0], m['f1'][0], N, m['arm_nm'][0])): v['brake_ms'] = c
             elif done('close'): fact['brake_later_than_ms'] = fits.watched(L['close'])
+    if 'brake_ms' not in v and 'tap' in L and why.get('tap') not in kit_stops:      # the slow closings near hanging, with friction and inertia as estimated
+        if c := fits.closing(L['tap'], kt, GUESS['rotor_j'], GUESS['f0'], GUESS['f1'], N, d['arm'][0]): v['brake_ms'] = c
+        else: fact['brake_later_than_ms'] = max(fact.get('brake_later_than_ms', 0), fits.watched(L['tap']))
     if 'grip' in L and (r := fits.grip(L['grip'][0], v.get('kt', (kt, 0))[0], zero)) and (r['slipped'] or done('grip')): v['brake_nm'] = r['brake_nm']; fact['brake_slipped'] = r['slipped']
     elif why.get('winding') in WEAK_FIRST and (r := fits.grip(L['winding'][0], kt, zero, levels=True)) and r['slipped']: v['brake_nm'] = r['brake_nm']; fact['brake_slipped'] = True
     return v, a, fact
+
+
+def instruments(v, arm):
+    """Two instruments and one known weight. flange = what the flange reads / the weighed arm; drive = motor torque by the drive's current / the weighed arm. The flange's own error drops out of the second."""
+    if 'arm_nm' not in v or 'beta' not in v: return {}
+    f, b = v['arm_nm'][0] / arm[0], v['beta'][0]; share = lambda x: x[1] / abs(x[0]); w = math.hypot(share(v['arm_nm']), arm[1] / arm[0]); return dict(flange=(f, w * f), drive=(b * f, abs(b * f) * math.hypot(share(v['beta']), w)))
 
 
 def brake_mark(v, slipped):
@@ -53,6 +63,8 @@ def suspects(d, v, a, fact, marks):
     why = d['why']; out = []; P = MARKS['alarms']; bad = lambda k: marks.get(k) == 'OUTSIDE'
     if a.get('volt_jumps_v', 0) > P['volt_jumps_v']['most'] or a.get('sag_v', 0) > P['sag_v']['most']: out.append(('the supply voltage moves', ['noisy supply']))
     if why.get('look') is not None: out.append(('no proper answer: ' + str(why['look']), ['wiring']))
+    if why.get('silence') == kit.DEAF: out.append((kit.DEAF, ['drive deaf']))
+    elif why.get('silence') is not None and 'not done' not in why['silence']: out.append(('silence step ended: ' + why['silence'], ['wiring', 'weak brake']))
     weak = fact.get('brake_slipped') and marks.get('brake_nm') == 'OUTSIDE'
     if weak: out.append(('the closed brake slipped', ['weak brake']))
     elif why.get('winding') is not None and 'not done' not in why['winding']: out.append(('winding step ended: ' + why['winding'], ['wiring', 'swapped lead']))
@@ -64,38 +76,48 @@ def suspects(d, v, a, fact, marks):
     elif not stopped('first') and why.get('first', '') is None and ('ratio' not in v or v['ratio'][1] >= .03 * NAME['ratio']): out.append(('the joint does not follow the motor', ['slipping coupling', 'swapped lead']))
     if a.get('creep_rad', 0) > P['creep_rad']['most']: out.append((f"motor side and joint side moved {1e3 * a['creep_rad']:.0f} mrad against each other", ['slipping coupling', 'loose magnet']))
     if bad('kt'): out.append(('torque per ampere is off', ['weak magnets', 'loose magnet']))
-    if bad('beta'): out.append(('the drive and the flange disagree about torque, and the flange weighs the arm right', ['drive misreads', 'loose magnet']) if flange_ok(v) else ('flange and motor disagree about torque, and the flange weighs the arm wrong', ['bent flange', 'loose magnet']))
+    if bad('drive') and bad('flange') and marks.get('beta') == 'PASS': out.append((WEIGHED, ['arm weighed wrong']))
+    elif bad('drive'): out.append((MISREADS, ['drive misreads', 'loose magnet'] + ['bent flange'] * bad('flange')))
+    elif bad('flange'): out.append(('the flange weighs the arm wrong', ['bent flange', 'loose magnet']))
+    elif bad('beta'): out.append(('flange and motor disagree about torque, and the weighed arm does not settle which is wrong', sorted(['bent flange', 'drive misreads'], key=lambda s: -abs(v[s.split()[0] if s[0] == 'd' else 'flange'][0] - 1)) if 'drive' in v else ['bent flange', 'drive misreads']))
     if bad('brake_nm') and not fact.get('brake_slipped'): out.append(('brake too weak', ['weak brake']))
     if bad('brake_ms'): out.append(('brake too slow or too quick', ['slow brake']))
     if fact.get('brake_later_than_ms', 0) > MARKS['pass']['brake_ms']['high']: out.append((f"the brake had not gripped {fact['brake_later_than_ms']:.0f} ms after its coil went off", ['slow brake']))
     if bad('play'): out.append(('too much play', ['wide play']))
-    for s in ('slow', 'fast', 'close', 'grip'):
-        if stopped(s) and not (s == 'grip' and weak): out.append((f'step {s} ended: {why[s]}', ['loose magnet', 'slipping coupling', 'other form']))
+    for s in ('tap', 'slow', 'fast', 'close', 'grip'):
+        if stopped(s) and not (s == 'grip' and weak or s == 'tap' and any('slow brake' in c for _, c in out)): out.append((f'step {s} ended: {why[s]}', ['wiring'] if why[s] == 'sensor' else ['slow brake', 'weak brake'] if why[s] == 'the brake did not grip in time' else ['loose magnet', 'slipping coupling', 'other form']))
     form = [k for k in ('left_nm', 'twist_left_rad', 'drag') if a.get(k, 0) > P[k]['most']] + (['bend'] if 'bend' in a and not P['bend']['low'] <= a['bend'] <= P['bend']['high'] else []) + [k for k in ('stiffness', 'f0', 'f1', 'rotor_j') if bad(k)]
     if form: out.append(('gear or friction does not behave like our model: ' + ', '.join(form), ['other form']))
     if bad('r_ohm'): out.append(('winding resistance is off', ['wiring']))
     return out
 
 
-def flange_ok(v):
-    """The arm is a known weight: weight x distance to its balance point. It tells which of the two instruments is wrong."""
-    return 'arm_nm' in v and abs(v['arm_nm'][0] / NAME['arm_nm'] - 1) < MARKS['arm_weight']['share']
+BY_DRIVE, BY_FLANGE = ('r_ohm', 'rotor_j', 'f0', 'f1', 'brake_nm', 'brake_ms'), ('arm_nm', 'arm_j', 'stiffness', 'f0', 'f1')
+
+
+def widen(v):
+    """Every value takes on the error that the weighed arm shows in the instrument it rests on."""
+    out = dict(v)
+    for i, ks in (('drive', BY_DRIVE), ('flange', BY_FLANGE)):
+        for k in ks:
+            if i in v and k in v: out[k] = (out[k][0], out[k][1] + abs(v[i][0] - 1) * abs(v[k][0]))
+    return out
 
 
 def withhold(v, marks, a):
     """Values that rest on an instrument or a model that has just been found wrong are not stated -> {value: reason}. Their marks still count as signs of trouble."""
     P = MARKS['alarms']; out = {}; form = any(a.get(k, 0) > P[k]['most'] for k in ('left_nm', 'twist_left_rad', 'drag')) or ('bend' in a and not P['bend']['low'] <= a['bend'] <= P['bend']['high'])
     if form: out.update(dict.fromkeys(('play', 'stiffness', 'f0', 'f1', 'beta'), 'gear or friction has another form than the fit'))
-    if marks.get('beta') == 'OUTSIDE' and flange_ok(v): out.update(dict.fromkeys(('r_ohm', 'rotor_j', 'f0', 'f1', 'brake_nm', 'brake_ms'), 'flange and drive disagree, and these rest on the current the drive reports'))
-    elif marks.get('beta') == 'OUTSIDE': out.update(dict.fromkeys(('arm_nm', 'arm_j', 'stiffness', 'f0', 'f1'), 'flange and motor disagree, and these rest on the flange'))
+    if marks.get('drive', 'PASS') not in ('PASS', 'NOT MEASURED'): out.update(dict.fromkeys(BY_DRIVE, "it rests on the current the drive reports, and that did not pass against the weighed arm"))
+    if marks.get('flange', 'PASS') not in ('PASS', 'NOT MEASURED'): out.update(dict.fromkeys(BY_FLANGE, 'it rests on the flange, and that did not pass against the weighed arm'))
     if any(a.get(k, 0) > P[k]['most'] for k in ('volt_jumps_v', 'sag_v')): out['r_ohm'] = 'it comes from the power reading, and the supply was not steady'
     if a.get('creep_rad', 0) > P['creep_rad']['most']: out.update(dict.fromkeys(('play', 'stiffness'), 'motor side and joint side crept apart'))
     return {k: r for k, r in out.items() if k in v}
 
 
 def may_lift(out):
-    """Step 7 raises the arm. What holds it there must have been measured and passed: 'cannot tell' is not enough."""
-    return out['answer'] != 'STOP' and all(out['marks'].get(k) == 'PASS' for k in MARKS['before_lifting']['parts'])
+    """The last step raises the arm to level and keeps it there. Every step before must be finished, and what holds the arm must have been measured and passed: 'cannot tell' is not enough."""
+    return bool(out['finished']) and out['answer'] != 'STOP' and all(out['marks'].get(k) == 'PASS' for k in MARKS['before_lifting']['parts'])
 
 
 def readings(R):
@@ -114,19 +136,19 @@ def readings(R):
 
 def advice(out, r, tripped):
     """The rules of marks.json, overturn, written before the confirmation machines were drawn. Everything but silence is held against the drive only when the parts around it passed."""
-    o = {x['id']: x['means'] for x in MARKS['overturn']}; clean = out['answer'] == 'PASS'; alone = {'the drive and the flange disagree about torque, and the flange weighs the arm right', 'winding resistance is off'}; m = out['marks']
-    over = [o['never lets go']] * (r.get('silent_off_ms', 0) > 25) + [o['drive trips on healthy work']] * (clean and len(tripped) >= 2) + [o['cannot follow']] * (clean and r.get('behind_plan_mm', 0) > 25)
+    o = {x['id']: x['means'] for x in MARKS['overturn']}; clean = out['answer'] == 'PASS'; alone = {MISREADS, 'winding resistance is off'}; m = out['marks']
+    over = [o['never lets go']] * (r.get('silent_off_ms', 0) > 25 or kit.DEAF in {x[0] for x in out['seen']}) + [o['drive trips on healthy work']] * (clean and len(tripped) >= 2) + [o['cannot follow']] * (clean and r.get('behind_plan_mm', 0) > 25)
     seen = {x[0] for x in out['seen']}; form = {s for s in seen if s.startswith('gear or friction')}      # a wrong current also bends friction and inertia
-    if m.get('beta') == 'OUTSIDE' and m.get('kt') == m.get('ratio') == 'PASS' and seen & alone and seen - form <= alone and 'drive misreads' in out['suspects']: over.append(o['drive reads current wrong'])
+    if m.get('drive') == 'OUTSIDE' and m.get('flange') == m.get('kt') == m.get('ratio') == 'PASS' and seen & alone and seen - form <= alone: over.append(o['drive reads current wrong'])
     if clean and not over and out.get('prediction') == 'WRONG': return ['No judgement yet: every part passed and the locked prediction is wrong. An estimate or our simulation is wrong, so do not order on the strength of it']
-    return over or (['The advice to buy stands so far, on this one joint'] if clean and r else ['No judgement about the drive: ' + ('the readings of the locked prediction are missing' if clean else 'first put right ' + (', '.join(out['suspects']) or 'what could not be told'))])
+    return over or (['The advice to buy stands so far, on this one joint'] if clean and r else ['No judgement about the drive: ' + ('the readings of the locked prediction are missing' if clean else 'first put right: ' + ', '.join(out['suspects']) if out['suspects'] else 'first settle by repeating the step: ' + ', '.join(k for k, x in m.items() if x != 'PASS'))])
 
 
 def verdict(d):
-    warnings.simplefilter('ignore'); v, a, fact = numbers(d); marks = {k: mark(v[k], m['low'], m['high']) if k in v else 'NOT MEASURED' for k, m in MARKS['pass'].items()}
+    warnings.simplefilter('ignore'); v, a, fact = numbers(d); v = widen(v); marks = {k: mark(v[k], m['low'], m['high']) if k in v else 'NOT MEASURED' for k, m in MARKS['pass'].items()}
     if 'brake_nm' in v: marks['brake_nm'] = brake_mark(v['brake_nm'], fact.get('brake_slipped'))
     why = suspects(d, v, a, fact, marks); held = withhold(v, marks, a); v = {k: x for k, x in v.items() if k not in held}; lost = [k for k, m in marks.items() if m != 'PASS']
-    out = dict(evidence='measurement of one joint' if d['made_by'] == 'hardware' else f"PRACTICE, not a measurement (made by {d['made_by']})", values={k: [float(x) for x in y] for k, y in v.items()}, marks=marks, withheld=held, alarms=a, facts=fact, seen=[list(x) for x in why], answer='STOP' if why else 'CANNOT TELL' if lost else 'PASS')
+    out = dict(evidence='measurement of one joint' if d['made_by'] == 'hardware' else f"PRACTICE, not a measurement (made by {d['made_by']})", values={k: [float(x) for x in y] for k, y in v.items()}, marks=marks, withheld=held, alarms=a, facts=fact, seen=[list(x) for x in why], finished=all(d['why'].get(s.id, 'x') is None for s in LIST[:-1]), answer='STOP' if why else 'CANNOT TELL' if lost else 'PASS')
     names = []; [names.append(s) for _, c in why for s in c if s not in names]; out['suspects'] = names[:3]; r, tripped = readings(d['readings']); lock = json.loads(LOCKED.read_text()); I = MARKS['locked']['instrument']; own = json.loads(LOCKED.read_text()); same = hashlib.sha256(json.dumps({k: x for k, x in own.items() if k != 'checksum'}, sort_keys=True).encode()).hexdigest() == own['checksum']
     out['locked'] = {k: dict(read=x, low=lock['predictions'][k]['low'], high=lock['predictions'][k]['high'], mark='inside' if lock['predictions'][k]['low'] - I[k] <= x <= lock['predictions'][k]['high'] + I[k] else 'OUTSIDE') for k, x in r.items()}; far = [k for k, x in out['locked'].items() if x['mark'] == 'OUTSIDE']
     out['prediction'] = 'REFUSED: the file was edited' if not same else 'not compared' if not r else 'WRONG' if len(far) > MARKS['locked']['outside_allowed'] else 'repeat the reading outside' if far else 'survived on this one joint'

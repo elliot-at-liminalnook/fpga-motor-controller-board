@@ -189,14 +189,26 @@ class Page(unittest.TestCase):
 
     def test_small_model_against_the_full_joint(self):
         """compare.py has no drive and no gear. Its middle drop for a broken coupling must be within 35 % of the full joint's."""
-        d = json.loads((report.R / 'compare.json').read_text())['ways'][study.PICK]['coupling broken']['middle_mm']; v = [r['beyond_mm'] for r in report.rows('hold') if r['way'] == study.PICK and r['case'] == 'coupling broken']; self.assertGreaterEqual(len(v), 8); self.assertLess(abs(d / float(np.median(v)) - 1), .35, (d, np.median(v)))
+        d = json.loads((report.R / 'compare.json').read_text())['ways'][study.GEAR]['coupling broken']['middle_mm']; v = [r['beyond_mm'] for r in report.of(report.rows('hold'), study.TWO, ('coupling broken',))]; self.assertGreaterEqual(len(v), 8); self.assertLess(abs(d / float(np.median(v)) - 1), .35, (d, np.median(v)))
 
-    def test_the_stopped_healthy_run_is_not_the_second_gear(self):
-        d = json.loads((report.R / 'work-same-run-both-boards.json').read_text())['rows']; self.assertEqual([(r['way'], r['stopped']) for r in d], [(study.OLD, True), (study.PICK, True)]); self.assertEqual({(r['machine'], r['job']) for r in d}, {(r['machine'], r['job']) for r in report.rows('work') if r['stopped']})
+    def test_nothing_is_left_out_of_the_headline(self):
+        """The first page said 'eight faults' and had taken out the ninth, the worst one. Every holding fault must be in the count, on the same machines for both boards."""
+        v = report.rows('hold'); a, b = (report.of(v, w, study.HOLDING) for w in (study.OLD, study.TWO)); self.assertEqual({(r['case'], r['machine']) for r in a}, {(r['case'], r['machine']) for r in b} | {(r['case'], r['machine']) for r in v if r['way'] == study.TWO and r['outcome'] in report.SKIP}); self.assertEqual({r['case'] for r in b}, set(study.HOLDING)); self.assertIn(f'to {report.bad(b)} of {len(b)}', report.short())
+
+    def test_masses_carry_their_fittings(self):
+        """By hand: a steel disc 33 x 25 mm is 21.4 cm3 or 0.168 kg, a 90 x 90 x 8 mm aluminium plate 64.8 cm3 or 0.175 kg. Belts, gears and direct brakes all get some."""
+        self.assertAlmostEqual(report.FIT['shaft'], .168, delta=.001); self.assertAlmostEqual(report.FIT['plate'], .175, delta=.001); self.assertAlmostEqual(report.fittings(study.GEAR), .168 + .175 + .134 + .15, delta=.002)
+        for n in parts.WAYS: self.assertEqual(report.fittings(n) > 0, 'brake' in n or n.startswith(('ratchet', 'end stops')), n)
 
     def test_scoring_machines_are_new(self):
-        rows = report.rows('hold', 'confirmation'); self.assertTrue(rows); self.assertGreaterEqual(min(r['machine'] for r in rows), 300)      # joint/ used 0 to 27
-        self.assertEqual(len({(r['joint'], r['ours']) for r in rows}), 1, 'rows of different programs in one table')
+        """joint/ used 0 to 27, our first round 300 to 323, the review 700 to 715, 800 to 815 and 900 to 911. Rows of different programs must not share a page."""
+        used = {*range(28), *range(300, 324), *range(700, 716), *range(800, 816), *range(900, 912)}; all_ = {w: report.rows(w) for w in ('hold', 'during', 'stops', 'work', 'hard', 'all')}
+        for w, v in all_.items(): self.assertTrue(v, w); self.assertFalse({r['machine'] for r in v} & used, w); self.assertEqual(len({json.dumps(r['key']) for r in v}), len(v), w)
+        self.assertEqual(len({(r['joint'], r['ours']) for v in all_.values() for r in v}), 1); self.assertEqual({r['ours'] for v in all_.values() for r in v}, {study.mine()}, 'hold.py or parts.py changed after scoring: score again on new machines')
+
+    def test_moments_are_spread(self):
+        """Faults during a stop come at random moments of the whole handover, not at three chosen ones."""
+        v = [r['into_ms'] for r in report.rows('during') if r['case'] != study.LATER]; self.assertTrue(0 <= min(v) < 30 and 250 < max(v) <= 280); self.assertLess(abs(np.mean(v) - 140), 30)
 
 
 if __name__ == '__main__': unittest.main()

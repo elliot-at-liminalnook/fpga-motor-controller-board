@@ -2,12 +2,14 @@
 
     python3 -B -m independent.commercial.studies.benchday.steps            prints the plan and sends nothing
 
-Everything is written for the arm HANGING STRAIGHT DOWN, where it cannot fall. Angles x are at the joint, counted from hanging. The kit knows only what is on the labels: NAME."""
+Every step but the last begins and ends with the arm HANGING STRAIGHT DOWN. On the way 'slow', 'fast' and 'close' RAISE it, up to 70 degrees: if the drive lets go there and the brake fails, it swings back at up to 3.4 m/s at the hand. So the brake's torque and delay and the drive's answer to silence are tested first. Angles x are at the joint, counted from hanging. The kit knows only what is on the labels, NAME, and the arm you weighed."""
 import math
 from dataclasses import dataclass, field
 import numpy as np
 NAN = math.nan
 NAME = dict(ratio=15., kt=.083, pole_pairs=20, brake_nm=4., volts=(23., 25.), arm_nm=17.28, max_a=60.)      # labels and data sheets: joint/outside/PARTS.md
+GUESS = dict(rotor_j=5.7e-4, f0=.6, f1=.12)      # joint/outside/data.py estimates, used only until the strokes have been fitted
+QUIET_MS = 25; SAY_NOTHING = -1      # a frame with this mode is not sent: the robot computer is silent for that millisecond
 NOBODY = 'Nobody is within reach of the arm or under it, you included. The switch-off is in your hand and outside the reach of the arm'
 CLAMP = 'The clamp resistor of the stop board is connected and was tested on its own. A bench supply takes no energy back: one 70 degree stroke down returns up to 11 J, and 1.9 J already lift two drive capacitors from 24 V to 46 V'
 OFF = 'To change anything: supply off, wait until the meter reads close to 0 V, arm hanging'
@@ -19,6 +21,7 @@ class Step:
 
 
 def still(ms, coil=0, mode=0): return np.tile([NAN, 0., 0., 0., 0., 0., mode, coil], (int(ms), 1))
+def quiet(ms): f = still(ms); f[:, 6] = SAY_NOTHING; return f
 def push(nm, ms, tmax, coil=0): f = still(ms, coil, 10); f[:, 2] = nm; f[:, 5] = tmax; return f
 
 
@@ -52,6 +55,11 @@ def winding():
     return np.vstack(f + [push(0, 20, 3.)])
 
 
+def silence():
+    """A small push against the closed brake, then no order at all for 25 ms, then the same push again. The first answer after the pause tells whether the drive had let go by itself. Nothing turns."""
+    return np.vstack([push(0, 20, 3.), push(.5, 40, 3.), quiet(QUIET_MS), push(.5, 20, 3.)])
+
+
 def first():
     x, v = path([0, .12, -.12, 0], .4); return np.vstack([rest(300), follow(x, v, tmax=1.2, ff=gravity(x)), rest(80)])
 
@@ -69,28 +77,33 @@ def grip():
     top, most = 4.3, 4.5; r = np.linspace(0, top, 280); a = push(0, 280, most); a[:, 2] = r; z = push(top, 25, most); b, y = a.copy(), z.copy(); b[:, 2] *= -1; y[:, 2] *= -1; return np.vstack([push(0, 400, most), a, z, push(0, 40, most), b, y, push(0, 30, most)])      # 0.4 s for the brake to close. 4.3 because warm magnets make 5 % less than asked
 
 
-def close(n=2):
+def close(n=2, w=3., back=-.4, on=.9):
     """The motor turns steadily through the bottom, the coil is switched off, and the motor goes on pushing gently until it stands."""
-    out = [rest(300)]; w = 3.
+    out = [rest(300)]
     for k in range(n):
-        x, v = path([0, -.4], 2.); y, u = path([-.4, .9], w, 40.); m = int(np.argmax(y > -.05)); out += [follow(x, v, tmax=3., ff=gravity(x)), follow(y[:m], u[:m], tmax=3., ff=gravity(y[:m]))]
+        x, v = path([0, back], 2.); y, u = path([back, on], w, 40.); m = int(np.argmax(y > -.05)); out += [follow(x, v, tmax=3., ff=gravity(x)), follow(y[:m], u[:m], tmax=3., ff=gravity(y[:m]))]
         c = still(140, 0, 10); c[:, 1] = w * NAME['ratio']; c[:, 4] = 1.; c[:, 5] = 1.2; c[60:, 1] = 0.; out += [c]                         # pushes on by speed only, at most 1.2 N.m
         out += [still(1, 0, 10), 'here', 300]                                                                                                # see frames(): goes on from where the arm stands
     return out
 
 
+def tap(): return close(2, 1.5, -.12, .3)                                                                                                    # the same within 17 degrees of hanging, where the arm holds less than 0.8 J
+
+
 LIST = [
-    Step('look', 'Read only: does everything answer?', False, ['Two people. Goggles. A padded stop below and above the arm, bolted, not held', OFF, 'Arm hanging, brake coil plugged into its own switch, bench supply set to 24 V with a fuse. The values below do not depend on the voltage; full voltage comes in the last step only', CLAMP, 'Arm weighed, and its balance point measured: weight x distance is the torque in NAME, arm_nm. It decides later which instrument is wrong', 'Drive set up by the maker\'s own tool on the bare motor, settings of joint/outside/data.py loaded and read back'], (), lambda: still(60), dict(turn=.05), 'answers, supply, both angle sensors, flange at zero'),
+    Step('look', 'Read only: does everything answer?', False, ['Two people. Goggles. A padded stop below and above the arm, bolted, not held', OFF, 'Arm hanging, brake coil plugged into its own switch, bench supply set to 24 V with a fuse. The values below do not depend on the voltage; full voltage comes in the last step only', CLAMP, 'Arm weighed on a scale, and its balance point measured: weight x distance, with its error, is handed to the kit. It decides later which instrument is wrong, flange or drive', 'Drive set up by the maker\'s own tool on the bare motor, settings of joint/outside/data.py loaded and read back'], (), lambda: still(60), dict(turn=.05), 'answers, supply, both angle sensors, flange at zero'),
     Step('winding', 'Currents against the closed brake', True, ['Brake closed: turn the motor shaft by hand with the supply OFF. It must not turn', NOBODY], ('look',), winding, dict(turn=.6, speed=25.), 'resistance'),
-    Step('first', 'First move, 7 degrees each way', True, [NOBODY, 'Arm hanging and still'], ('winding',), first, dict(turn=4., speed=25., joint=.35, behind=1.2, force=30.), 'direction, gear ratio, brake opens'),
-    Step('slow', 'Slow strokes, up to 70 degrees from hanging', True, [NOBODY, 'Nothing in the way over 80 degrees up and 30 degrees the other way'], ('first',), slow, dict(turn=20., speed=55., joint=1.35, behind=2., force=45.), 'friction, play, stiffness, arm weight, magnets'),
-    Step('grip', 'How hard does the brake hold?', True, [NOBODY, 'Arm hanging and still'], ('slow',), grip, dict(turn=.8, speed=60., joint=.2), 'brake torque, up to about 4 N.m'),
-    Step('fast', 'Quick strokes', True, [NOBODY, 'Slow strokes passed'], ('slow', 'grip'), fast, dict(turn=20., speed=110., joint=1.45, behind=2.5, force=60.), 'rotor inertia, supply under load'),
-    Step('close', 'Brake closed while turning, twice', True, [NOBODY, 'The brake held in the step before'], ('grip', 'fast'), close, dict(turn=20., speed=80., joint=1.5, force=95.), 'brake delay'),
+    Step('silence', 'Robot computer silent for 25 ms, brake closed', True, [NOBODY, 'Brake closed'], ('winding',), silence, dict(turn=.6, speed=25.), 'does the drive let go by itself?'),
+    Step('first', 'First move, 7 degrees each way', True, [NOBODY, 'Arm hanging and still'], ('silence',), first, dict(turn=4., speed=25., joint=.35, behind=1.2, force=30.), 'direction, gear ratio, brake opens'),
+    Step('grip', 'How hard does the brake hold?', True, [NOBODY, 'Arm hanging and still', 'Write down the temperature of the brake: the pass holds for that temperature only'], ('first',), grip, dict(turn=.8, speed=60., joint=.2), 'brake torque, up to about 4 N.m'),
+    Step('tap', 'Brake closed while turning slowly, within 17 degrees of hanging, twice', True, [NOBODY, 'The brake held in the step before'], ('grip',), tap, dict(turn=6., speed=45., joint=.45, force=60., apart=.15), 'brake delay, before the arm is raised'),
+    Step('slow', 'Slow strokes: the arm is RAISED up to 70 degrees', True, [NOBODY, 'Nothing in the way over 80 degrees up and 30 degrees the other way'], ('silence', 'tap'), slow, dict(turn=20., speed=55., joint=1.35, behind=2., force=45., apart=.15), 'friction, play, stiffness, arm weight, magnets'),
+    Step('fast', 'Quick strokes, up to 52 degrees', True, [NOBODY, 'Slow strokes passed'], ('slow',), fast, dict(turn=20., speed=110., joint=1.45, behind=2.5, force=60., apart=.15), 'rotor inertia, supply under load'),
+    Step('close', 'Brake closed while turning at 3 rad/s, twice', True, [NOBODY], ('fast',), close, dict(turn=20., speed=80., joint=1.5, force=95., apart=.15), 'brake delay'),
     Step('locked', 'The readings of the locked prediction', True, [NOBODY, 'The stop board is built and tested on its own', 'The arm is lifted by the drive, never by hand. Padded stops within 10 degrees below the lowest point of the work', 'Every step before this one passed'], ('close',), None, {}, 'compare with the prediction that was locked before buying')]
 BY = {s.id: s for s in LIST}
 
 
 if __name__ == '__main__':
     print('NOTHING IS SENT BY THIS PROGRAM.\n')
-    for n, s in enumerate(LIST): print(f"{n}. {s.title}   [{'MOVES' if s.moves else 'does not move'}; shows: {s.shows}]"); [print('     before: ' + b) for b in s.before]; f = s.frames() if s.frames and s.id != 'close' else None; print(f"     sends {len(f)} orders in {len(f) / 1000:.2f} s, at most {np.nanmax(np.abs(f[:, 5])):.1f} N.m at the motor" if f is not None else '     a chain of short parts'); print(f'     stops by itself if: {s.limits}\n')
+    for n, s in enumerate(LIST): print(f"{n}. {s.title}   [{'MOVES' if s.moves else 'does not move'}; shows: {s.shows}]"); [print('     before: ' + b) for b in s.before]; f = s.frames() if s.frames and s.id not in ('tap', 'close') else None; print(f"     sends {len(f)} orders in {len(f) / 1000:.2f} s, at most {np.nanmax(np.abs(f[:, 5])):.1f} N.m at the motor" if f is not None else '     a chain of short parts'); print(f'     stops by itself if: {s.limits}\n')

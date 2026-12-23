@@ -12,6 +12,7 @@ from ...joint.image import level1
 from ...joint.outside import build as outside
 from ...joint.parts import Board, BranchLines, DriveIn, DriveOut, Fault, Lines
 from . import build, player
+from .steps import SAY_NOTHING
 level1.library = lambda board: build.SO                            # in this process only
 MS = 1e-3; COLS = 't mode fault pos vel iq id vq vd volt power ta angle tf force coil'.split(); HANG = -math.pi / 2; STEP = 1e-4      # exchange step, twice the joint's own: SPEC.md found 0.15 mm in 103 between the two. The locked readings keep the joint's step
 
@@ -41,11 +42,11 @@ class BenchDrive(level1.ImageDrive):
 
 class Hand(Board):
     """No stop board: a switch box for the brake coil, thrown by the program that plays the steps. Writes the log."""
-    def __init__(self): super().__init__(); self.first = None; self.coil = False; self.rows = []; self.last = None
+    def __init__(self): super().__init__(); self.first = None; self.coil = False; self.rows = []; self.last = None; self.sense = (None,) * 4
     def start(self, i): pass
     def release(self, i): pass
     def step(self, h, x):
-        a, f = x.angle[0], x.force[0]
+        a, f = x.angle[0], x.force[0]; self.sense = (a and a[1], f and f[1], a and a[0], f and f[0])
         for r in x.replies: self.last = dict(t=x.t, mode=r.mode, fault=r.fault, pos=r.pos_rad, vel=r.vel_rad_s, iq=r.iq_a, id=r.id_a, vq=r.vq, vd=r.vd, volt=r.raw_v, power=r.power, ta=a[0] if a else math.nan, angle=a[1] if a else math.nan, tf=f[0] if f else math.nan, force=f[1] if f else math.nan, coil=float(self.coil)); self.rows.append([self.last[c] for c in COLS])
         return [Lines(coil=self.coil, reset=False, stop_open=False)], BranchLines()
 
@@ -57,9 +58,11 @@ class Script:
     def hear(self, t, stop, replies): pass
     def orders(self, t, said, angles):
         if self.done or t < self.k * MS - 1e-9: return []
-        self.k += 1; r = self.hand.last; new = r if r is not self.seen else None; self.seen = r; f = self.p.next(new, r and r['angle'], r and r['force'])
+        self.k += 1; r = self.hand.last; new = r if r is not self.seen else None; self.seen = r; f = self.p.next(new, *self.hand.sense)
         if f is None: self.done = True; self.hand.coil = False; return []
-        self.hand.coil = bool(f[7]); z = self.p.zero[0]; p = f[0] + z if f[0] == f[0] else math.nan
+        self.hand.coil = bool(f[7])
+        if f[6] == SAY_NOTHING: return []
+        z = self.p.zero[0]; p = f[0] + z if f[0] == f[0] else math.nan
         c = dict(mode='stop' if f[6] == 0 else 'position', joint=0) if f[6] == 0 else dict(mode='position', pos_rad=p, vel_rad_s=f[1], ff_nm=f[2], kp_scale=f[3], kd_scale=f[4], max_torque_nm=f[5], joint=0)
         return [(0, t + host.BUS_S, dict(c, joint_rad=math.nan, joint_rad_s=math.nan))]
 
@@ -83,6 +86,11 @@ class Bench(core.Rig):
 
 
 class Player(player.Player): pass
+
+
+def weigh(sealed):
+    """The owner's scale and ruler: the arm's weight x distance with 0.75 % scatter (one sigma), stated as +-1.5 %. ESTIMATE: 5 g in 4 kg and 3 mm in 400 would be better than that."""
+    g = np.random.default_rng([sealed['machine']['seed'], 1789]); x = sealed['machine']['load']['gravity_nm'] * (1 + .0075 * float(np.clip(g.standard_normal(), -2, 2))); return [x, .015 * x]
 
 
 def readings(sealed, what):
@@ -112,6 +120,7 @@ def main():
             if q['op'] == 'hello': say(dict(made_by='virtual joint', cols=COLS))
             elif q['op'] == 'play': say(b.play([[math.nan if x is None else x for x in f] for f in q['frames']], {k: tuple(v) if isinstance(v, list) else v for k, v in q['limits'].items()}, q['zero']))
             elif q['op'] == 'reading': say(readings(sealed, q['what']))
+            elif q['op'] == 'weigh': say(dict(arm=weigh(sealed)))
             elif q['op'] == 'truth_to': open(q['path'], 'w').write(json.dumps(b.truth)); say(dict(ok=1))      # the scorer's program asks, after the kit has closed its verdict
             else: say(dict(refused='unknown'))
         except (RuntimeError, KeyError) as e: say(dict(refused=f'the bench broke down: {type(e).__name__}', rows=b.hand.rows[-2000:], why='broke down'))

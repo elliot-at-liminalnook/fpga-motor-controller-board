@@ -45,4 +45,4 @@ def lib():
     so = tree({'door.cpp': HERE / 'door.cpp', 'joint/cases/more.cpp': L1.HERE / 'more.cpp'}, [(JH, s), (TW, tw), (CC, cc)])
     L = C.CDLL(str(so)); base = N.lib()
     for n in ('tw_error', 'jc_open', 'jc_close', 'jc_place', 'jc_command', 'jc_fault', 'jc_watch', 'jc_reset', 'jc_report', 'jc_truth', 'jc_advance', 'jc_energy'): f, g = getattr(L, n), getattr(base, n); f.restype, f.argtypes = g.restype, g.argtypes
-    L.jx_fault.restype, L.jx_fault.argtypes = C.c_int, [C.c_void_p, C.c_int, C.c_double]; L.rj_fault.restype, L.rj_fault.argtypes = C.c_int, [C.c_void_p, C.c_int, C.c_double]; L.rj_state.restype, L.rj_state.argtypes = None, [C.c_void_p, C.c_void_p]; _lib.append(L); return L
+    L.jx_fault.restype, L.jx_fault.argtypes = C.c_int, [C.c_void_p, C.c_int, C.c_double]; L.rj_fault.restype, L.rj_fault.argtypes = C.c_int, [C.c_void_p, C.c_int, C.c_double]; L.rj_state.restype, L.rj_state.argtypes = None, [C.c_void_p, C.c_void_p]; L.rj_book.restype, L.rj_book.argtypes = C.c_long, [C.c_void_p, C.c_void_p, C.c_long]; _lib.append(L); return L

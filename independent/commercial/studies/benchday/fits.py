@@ -16,7 +16,7 @@ FILT_S = .5
 KNOCK_NM = 5.      # on the flange, a third of a N.m at the motor. Quiet arms stay under 1
 AGE_MS = 1.2        # a speed answer is about 1.8 ms old (0.3 ms on the wire, the rest in the drive's speed filter), and the first row that shows the coil off is itself 0.6 ms late. Found on three development machines; on hardware check it with the coil's own voltage
 HANG = -math.pi / 2; PP = NAME['pole_pairs']
-FLOOR = dict(r_ohm=.05, kt=.015, ratio=.015, rotor_j=.10, f0=.10, f1=.02, play=.0015, stiffness=.12, arm_nm=.015, arm_j=.05, brake_nm=.05, brake_ms=1.2, beta=.02)      # shares, except f0 (N.m), f1, play (rad) and brake_ms. Set on development machines; r_ohm reads about 1.1 mohm low there, because dead time takes a little less at small current
+FLOOR = dict(r_ohm=.05, kt=.015, ratio=.015, rotor_j=.10, f0=.10, f1=.02, play=.0015, stiffness=.12, arm_nm=.015, arm_j=.05, brake_nm=.05, brake_held=.08, brake_ms=1.2, beta=.02)      # shares, except f0 (N.m), f1, play (rad) and brake_ms. Set on development machines; r_ohm reads about 1.1 mohm low there, because dead time takes a little less at small current
 
 
 def ls(A, y, blocks=None, Z=None):
@@ -93,8 +93,8 @@ def grip(L, kt, zero, levels=False):
         if levels: slip = float(np.max(np.abs(T[n:j + 1]))); held = np.abs(T[:n + 1]); held = held[held < .9 * slip]; low = float(np.sort(held)[-10:].mean()) if len(held) > 10 else 0.; return dict(brake_nm=((low + slip) / 2, (slip - low) / 2 + .05 * slip), slipped=True)
         if top < .2: return None      # moved before there was any push: it was not closed, or the arm turned the shaft
         knock = 'force' in L and np.nanmax(np.abs(L['force'][n:j + 1] - np.nanmedian(L['force'][:20]))) > KNOCK_NM      # the arm hit the teeth and pushed as well: what it held before is all we know
-        return dict(brake_nm=(top, FLOOR['brake_nm'] * top), slipped=not knock)
-    top = float(np.sort(np.abs(T[k]))[-15:].mean()); return dict(brake_nm=(top, FLOOR['brake_nm'] * top), slipped=False)
+        return dict(brake_nm=(top, FLOOR['brake_held' if knock else 'brake_nm'] * top), slipped=not knock)
+    top = float(np.sort(np.abs(T[k]))[-15:].mean()); return dict(brake_nm=(top, FLOOR['brake_held'] * top), slipped=False)      # a push of 25 ms can be held for that long by a brake 6 to 7 % weaker: machines 7015 and 7080
 
 
 def closing(parts, kt, J, f0, f1, N, arm_nm, half=2.):

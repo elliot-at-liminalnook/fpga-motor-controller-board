@@ -8,11 +8,11 @@
 // The monitor sees codes, words and the drive's own numbers. It never sees the true current, the true angle or a planted fault.
 struct EPair_ { double x = 0, y = 0; };
 struct Second { double gain[2], bias[2], mount, amp, off, start, width[4], delay; Rng r; } two;
-bool mon = false, mon_was = false, mon_cut = true, mon_quiet = false; ESTable crc_a{}; EIProfile crc_b{}; ESBuffer sb{}; EIHistory eh{}; unsigned mon_why = 0, mon_mask = 0xfff; double mon_t = -1, turn2 = 0; uint16_t win[3][25] = {}; double sum2[2] = {}; long mon_n = 0; int mon_gap = 0;
+bool mon = false, mon_was = false, mon_cut = true, mon_quiet = false; ESTable crc_a{}; EIProfile crc_b{}; ESBuffer sb{}; EIHistory eh{}; unsigned mon_why = 0, mon_mask = 0xfff; double mon_t = -1, turn2 = 0; bool mon_log = false; std::vector<uint8_t> mon_book; uint16_t win[3][25] = {}; double sum2[2] = {}; long mon_n = 0; int mon_gap = 0;
 void (*peek)(double *) = nullptr; void (*plant)(double) = nullptr; void (*lease)(int) = nullptr; void (*limit)(double) = nullptr; const char *law_why = ""; int law_fault = 0; bool deaf = false; double permit_s = .02, wide = 1, max_perr = 1e9, max_verr = 1e9;
 void reve_load(const J &c, uint64_t seed, void *h) {
   peek = (void (*)(double *))dlsym(h, "weak_peek"); plant = (void (*)(double))dlsym(h, "weak_plant"); lease = (void (*)(int))dlsym(h, "joint_lease"); limit = (void (*)(double))dlsym(h, "joint_limit"); if (!peek || !plant || !lease || !limit) throw std::runtime_error("not the Revision E library of studies/reveinjoint");
-  permit_s = c.num("permit_s", .02); max_perr = c.num("fault_position_rev", 1e9) * TAU; max_verr = c.num("fault_velocity_rev_s", 1e9) * TAU; mon = c.num("monitor", 0) != 0; mon_cut = c.num("monitor_cut", 1) != 0; mon_mask = (unsigned)c.num("monitor_mask", 0xfff);
+  permit_s = c.num("permit_s", .02); max_perr = c.num("fault_position_rev", 1e9) * TAU; max_verr = c.num("fault_velocity_rev_s", 1e9) * TAU; mon = c.num("monitor", 0) != 0; mon_cut = c.num("monitor_cut", 1) != 0; mon_mask = (unsigned)c.num("monitor_mask", 0xfff); mon_log = c.num("monitor_log", 0) != 0;
   if (!mon) return;
   for (unsigned i = 0; i < 256; ++i) { unsigned v = i; for (int k = 0; k < 8; ++k) v = v & 128 ? (v << 1 ^ 7) & 255 : v << 1; crc_a.c[i] = crc_b.rem[i] = (uint8_t)v; }
   auto &z = two; z.r.seed(seed, 21); auto a = [&](double x, double y) { return x + (y - x) * z.r.u(); }; const double M = TAU / 21600, span = apc * full / 2;
@@ -30,12 +30,13 @@ void mon_step() {                                                               
   if (gate_stop || mon_t >= 0) return;
   if (!ok) { mon_missing(); return; }
   mon_gap = 0;
-  if (!mon_was) { sb = ESBuffer{}; eh = EIHistory{}; mon_was = true; mon_n = 0; }
+  if (!mon_was) { sb = ESBuffer{}; eh = EIHistory{}; mon_was = true; mon_n = 0; mon_book.clear(); }
   ESSource x{}; memcpy(x.raw, win, sizeof win); x.tag = sb.next; x.center = (float)std::remainder(z[0], TAU); x.displacement = (float)z[1]; x.packet[0] = obs.enc; ESTransfer out{}; const unsigned slot = sb.next;
   x.prefix = 1; es_send(&crc_a, &x, &sb, &out); x.prefix = 0; es_send(&crc_a, &x, &sb, &out);
   EIPair p{}; memcpy(p.a, out.b, 12); auto put = [&](int at, int v) { p.b[at] = (uint8_t)(v >> 8); p.b[at + 1] = (uint8_t)v; }; const long ang2 = std::lround(turn2 / TAU * 65536);
   put(0, (int)slot); put(2, (int)(ang2 & 65535)); for (int l = 0; l < 2; ++l) put(4 + 2 * l, (int)sum2[l] & 65535); put(8, 3103); p.b[10] = 80; unsigned r = 165; for (int i = 0; i < 11; ++i) r = crc_b.rem[r ^ p.b[i]]; p.b[11] = (uint8_t)r; ++mon_n;
   sum2[0] = sum2[1] = 0; unsigned why = ei_watch(&crc_b, &p, &eh) & mon_mask; if (mon_n == 1) why &= ~256u;   // no earlier reading to compare the first one with
+  if (mon_log) mon_book.insert(mon_book.end(), (uint8_t *)&p, (uint8_t *)&p + 24);      // for the test that reads the packets again
   if (why) mon_alarm(why, t); }
 // ---- the joint law in front of their current loop. OURS: Revision E has no general position law. Same stiffness, damping and torque ceiling as the bought drive's settings, and the bought drive's own two limits on following errors.
 void reve_law() {

@@ -47,6 +47,11 @@ class Timing(unittest.TestCase):
     def test_stop_runs_as_the_virtual_joint_says(self):
         """Frozen program: reset at 3.5 ms, branch cut at 13 ms, brake at 90 % at the robot's own grip time."""
         b = R.Bot('stand', None); b.go(3.); b.trace(1); b.strike(3., 'left_knee', 'frozen', 'carry'); b.go(3.06); r = b.rows(); t = r['t'] - 3.; self.assertAlmostEqual(t[np.nonzero(r['cut'])[0][0]], .013, delta=2e-4); self.assertEqual(b.state()['out'], 6)
+    def test_times_are_still_those_of_the_virtual_joint(self):
+        """plant.cpp has brake 0.2 ms, reset 3.5 ms and cut 13 ms written in. If joint/ changes its stop, this fails. Its three joints cut at 12.5 to 13 ms."""
+        for r in json.loads((R.HERE.parents[1] / 'joint/results/leg.json').read_text())['rows']:
+            t = {what: ms for ms, j, what in r['log'] if j == 1}; self.assertEqual((t['health wire quiet: brake'], t['reset']), (.2, 3.5))
+            if 'supply cut' in t: self.assertTrue(12.4 < t['supply cut'] < 13.1)
     def test_no_cut_leaves_the_neighbours_alone(self):
         b = R.Bot('stand', None); b.go(3.); b.strike(3., 'left_knee', 'frozen', 'carry', cut=False); b.go(3.1); self.assertEqual(b.state()['out'], 1)
     def test_same_robot_until_the_stop(self):
@@ -104,6 +109,16 @@ class Kept(unittest.TestCase):
         b = R.Bot('step', None); t = air(b); b.go(t); b.strike(t, 'left_knee', 'frozen', 'brake'); self.assertFalse(b.go(t + 3, stop=True))
 class Page(unittest.TestCase):
     def test_tables_are_the_saved_results(self): self.assertEqual(DOC.read_text(), T.fill(DOC.read_text()))
+    def test_numbers_in_the_text(self):
+        """The numbers that carry the advice, counted again from the saved runs."""
+        t = DOC.read_text(); f = [r for r in T.both('final') if r.get('sound', True)]; weak = {(r['task'], r['u']) for r in T.both('control') if r.get('fell') is not None}
+        def n(w=None, **k): x = [r for r in f if all(r[a] == b for a, b in k.items()) and (w is None or w(r))]; return f"{sum(r['fell'] is not None for r in x)} of {len(x)}"
+        for s in (n(rule='settle', wiring='a switch per joint', task='step') + ' fell: one in each set', n(rule='settle', wiring='one per limb', task='step') + ' fell under the same rule', n(rule='all brake', wiring='one per limb', task='step') + ' fell. On a robot that is not stepping', n(lambda r: r['phase'] != 'air', rule='all brake', wiring='one per limb', task='step') + ' of those fell',
+                  n(lambda r: r['task'] != 'step', rule='all brake', wiring='one per limb') + ' against ' + n(lambda r: r['task'] != 'step', rule='settle', wiring='one per limb').split()[0], n(lambda r: r['part'] not in ('knee', 'ankle_pitch'), rule='settle, crouch', wiring='a switch per joint') + ' fell, and that robot'): self.assertIn(s, t)
+        self.assertEqual({(r['task'], r['u']) for r in f if r['rule'] == 'settle, crouch' and r['wiring'] == 'a switch per joint' and r['fell'] is not None and r['part'] not in ('knee', 'ankle_pitch')} - weak, set())
+        a = [T.air(*g) for g in T.GROUPS]; k = [(sum(r['fell'] is not None for r in x), len(x)) for x in a]; self.assertIn(f'{sum(x for x, _ in k)} of {sum(y for _, y in k)}', t); [self.assertIn(f'{x} of {y}', t) for x, y in k]
+        g = T.tally(T.load('bumps', 'bumps'), 'bump', 'rule', 'wiring'); self.assertEqual([g[10., r, w]['falls'] for r, w in (('all brake', 'one per limb'), ('settle', 'one per limb'), ('settle', 'a switch per joint'))], [50, 10, 2]); self.assertIn('50 of 96 felled a braked robot', t); self.assertIn('10 of 96, with only the bad joint cut 2 of 96', t)
+        s = [r for g in T.GROUPS for r in T.load(*g) if r['task'] == 'step']; self.assertIn(f"{sum(r.get('sound') is False for r in s)} of {len({(i, r['u']) for i, g in enumerate(T.GROUPS) for r in T.load(*g) if r['task'] == 'step'})} stepping robots fell before", t)
     def test_fresh_robots(self):
         for part, stream, n in (('final', 'confirmation', 40), ('final', 'repeat', 40), ('control', 'confirmation', 40), ('control', 'repeat', 40), ('crouching', 'crouching', 24), ('news', 'news', 40), ('bumps', 'bumps', 24), ('wires', 'wiring', 40), ('kinds', 'extra', 40), ('after', 'extra', 40)): r = T.load(part, stream); self.assertEqual(len({x['u'] for x in r}), n); self.assertFalse([x for x in r if 'error' in x or part in ('final', 'crouching', 'news', 'bumps') and 'cut_short' in x])
     def test_finding_first_limits_last_no_private_paths(self):

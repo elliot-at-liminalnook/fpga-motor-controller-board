@@ -9,4 +9,5 @@ int rj_fault(void *vp, int k, double v) { return guard([&] { auto &j = ((Port *)
   case 3: j.deaf = v != 0; return 0;                                         // the part of the program that takes orders is stuck
   default: return -1; } }, -1); }
 void rj_state(void *vp, double *o) { auto &j = ((Port *)vp)->s.j; o[0] = j.mon_why; o[1] = j.mon_t; o[2] = j.law_fault; o[3] = j.reve_lives(); bm_tele z{}; j.api->telemetry(&z); o[4] = z.fault >> 16; o[5] = j.ang; o[6] = j.tr.v; o[7] = (double)j.over; o[8] = (double)j.rejected; }
+long rj_book(void *vp, uint8_t *o, long room) { auto &b = ((Port *)vp)->s.j.mon_book; if (o) memcpy(o, b.data(), std::min<long>(room, (long)b.size())); return (long)b.size(); }      // every packet the monitor judged, 24 bytes each
 }

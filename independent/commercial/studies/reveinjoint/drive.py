@@ -20,6 +20,7 @@ RULES = 'PRIMARY RETURN CURRENT BACKUP ANG12 ANG48 ABS RATES JUMP STUCK REFERENC
 
 
 class ReveDrive(drives.HostDrive):
+    codes = {66: 'stop wire', 201: 'permission'}                       # 201: their fault bit 1, permission refused
     label = "Revision E's newest committed control loop and monitor executed on this computer; joint law, wires, watchdog timers, bridge, motor and gear: our model"
     def __init__(self, j, seed=1, lead_ohm=.01, monitor=0, cut=1, mask=0xfff, noise=0., change=None):
         """monitor: 1 runs theirs. cut: 1 lets its alarm open the gates. noise: converter noise in amperes rms, the same size for any drive."""
