@@ -1,0 +1,13 @@
+model,job,motor,cells,test,kHz,original_gear,original_peak_A,original_issues,amplitude_options,guarded_options,least_ratio,first_peak_A,fine_target_mA,absolute_fine_mA
+M8325s 100KV,H,M83,9,rated inputs,20,8,57.8313253,,7,7,8,64.05991861,48.19277108,-28.15397693
+M8325s 100KV,H,M83,9,combined,20,8,72.28915663,stage hold + stage peak,5,5,10,70.43539366,48.19277108,-196.35096275
+D6374 150KV,H,D63,9,rated inputs,20,8,87.27272727,stage hold + stage peak,5,5,12,60.88330405,48.48484848,31.07705072
+D6374 150KV,H,D63,9,combined,20,8,109.09090909,motor peak + stage hold + stage peak,3,3,16,60.02395575,45.45454545,-18.31802437
+D5065 270KV,H,D50,9,rated inputs,20,8,154.83870968,motor hold + motor peak + stage hold + stage peak,1,1,24,55.74821967,43.01075269,-10.44222979
+D5065 270KV,H,D50,9,combined,20,8,193.5483871,motor hold + motor peak + stage hold + stage peak,0,0,,,,
+D5312s 330KV,H,D53,9,rated inputs,20,8,192.0,motor hold + motor peak + stage hold + stage peak,0,0,,,,
+D5312s 330KV,H,D53,9,combined,20,8,240.0,motor hold + motor peak + stage hold + stage peak + voltage,0,0,,,,
+NEMA 34 87KV,H,N34,9,rated inputs,20,8,50.52631579,motor hold + motor peak,3,3,11,37.23841013,30.62200957,28.73098956
+NEMA 34 87KV,H,N34,9,combined,20,8,63.15789474,motor hold + motor peak + stage hold + stage peak,1,1,14,37.03463362,30.07518797,24.10194386
+BotWheel 8.7KV,H,BW,9,rated inputs,20,1,36.34069401,motor hold + motor peak + voltage + speed above rated,0,0,,,,
+BotWheel 8.7KV,H,BW,9,combined,20,1,40.3785489,motor hold + motor peak + voltage + speed above rated,0,0,,,,

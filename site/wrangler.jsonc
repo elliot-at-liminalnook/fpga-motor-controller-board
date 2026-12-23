@@ -1,0 +1,15 @@
+{
+  // The live getairunning.com Worker. Its keys, mail settings and web addresses live in Cloudflare.
+  // keep_vars stops a deploy from erasing the settings.
+  "name": "getairunning",
+  "main": "worker.js",
+  "compatibility_date": "2026-11-01",
+  "keep_vars": true,
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": true
+  }
+}
