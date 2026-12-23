@@ -6,7 +6,8 @@ THE HANDOVER, only after an ORDERED stop. All rules of the old board stay on, an
   closed   the brake closes, the drive slows the arm and goes on holding. Old board: the stop wire opens after 45 ms, whatever the brake does
   ramp     the robot computer lowers the drive's torque limit to nothing. The board watches the arm after the gears and the motor angle the drive reports
   let go   the arm stayed: the brake carries it. Now the stop wire opens
-  keep     the arm sank: the drive gets its torque back, the board calls for help. With a second holder: that one closes, and the ramp is tried once more
+  keep     the arm sank: the drive gets its torque back, the board calls for help
+A second holder closes AT THE ORDER, together with the motor's brake (early=True). Our first version kept it open until the ramp had failed (early=False, still here so that it can be shown): a coupling that broke inside the handover then dropped the arm.
 Any doubt about the drive ends it at once: the old rules act, and the drive also loses its permission.
 What the board uses: health pulses, its joint angle sensor, orders and answers it overhears. Never the fault list or the true state."""
 import copy, math
@@ -21,14 +22,14 @@ from ...bench import bm
 from . import parts
 from .compare import slide
 # s after the brake closes: long enough to see one whole swing of the arm on its gear, 90 to 120 ms on development machines after a brake that grips within 32 ms. With 95 ms 3 of 8 healthy handovers gave up; s of the ramp; joint rad: motor angle moved, arm below or above all it did while ringing, arm away from its place while the drive keeps it; s without an answer; s for the whole ramp; share of the load that counts as nothing; s it must stay so; s for a second holder; joint rad and s in which the motor must be still before the ramp; s until it counts as not held; joint rad and s in which the ARM must be still before a second holder counts as good; share of the load and s by which the drive may exceed its falling torque limit; joint rad from the last order: at 4 rad/s the plan runs out 4^2/2/100 = 0.08 beyond a brake that stops at once, and the arm rings by 0.05
-SET = dict(wait_s=.180, ramp_s=.100, motor=.004, arm=.012, far=.030, mute_s=.008, limit_s=.180, small=.10, sure_s=.010, second_s=.060, calm=.001, calm_s=.020, late_s=.400, slack=.006, slack_s=.025, behind=.150, excess=.25, excess_s=.010)
+SET = dict(wait_s=.180, ramp_s=.100, motor=.004, arm=.012, far=.030, mute_s=.008, limit_s=.180, small=.10, sure_s=.010, second_s=.060, calm=.001, calm_s=.020, late_s=.400, slack=.006, slack_s=.025, behind=.150, excess=.25, excess_s=.010, load_nm=parts.G, cold=1.6)      # last two: the load a builder knows, N.m level; friction of cold grease against room temperature (joint/cases/work.py)
 
 
 class HoldBoard(StopBoard):
     """StopBoard with the handover. `radio`: what it tells the robot computer, [(time, joint, word)]. `close2[i]`: it wants the second holder closed."""
     @classmethod
-    def dress(cls, b, conf=None, handover=True, second=False):
-        b.__class__ = cls; b.radio = []; b.conf = {**SET, **(conf or {})}; b.handover = handover; b.second = second; n = len(b.j); b.state = ['old'] * n; b.close2 = [False] * n; b.h = [{} for _ in range(n)]; return b
+    def dress(cls, b, conf=None, handover=True, second=False, early=True):
+        b.__class__ = cls; b.radio = []; b.conf = {**SET, **(conf or {})}; b.handover = handover; b.second = second; b.early = early and second; n = len(b.j); b.state = ['old'] * n; b.close2 = [False] * n; b.h = [{} for _ in range(n)]; return b
 
     def finish(self, t, i, s, how):
         """Back to the old program. Its rule opens the stop wire in the next half millisecond."""
@@ -38,7 +39,7 @@ class HoldBoard(StopBoard):
         was = s.closed; super().think(t, i, s, x, watch); ours = [w for _, j, w in self.log if j in (i, None) and w not in ('started',)]
         if self.state[i] == 'old':
             if self.handover and was is None and s.closed is not None and ours == ['planned stop: brake'] and s.mem.reset is None:
-                self.state[i] = 'closed'; self.h[i] = dict(t0=t, keep=s.lim['brake_to_reset_ms'], lo=math.inf, hi=-math.inf, tried=0, passed=None, heard=t); s.lim['brake_to_reset_ms'] = 1e9; return
+                self.state[i] = 'closed'; self.h[i] = dict(t0=t, keep=s.lim['brake_to_reset_ms'], lo=math.inf, hi=-math.inf, tried=int(self.early), passed=None, heard=t); s.lim['brake_to_reset_ms'] = 1e9; self.close2[i] = self.early; return
             if self.second and s.closed is not None: self.close2[i] = True                       # every stop that nobody ordered closes both
             return
         if self.state[i] in ('let go', 'gave up'): return
@@ -73,7 +74,7 @@ class HoldBoard(StopBoard):
             weak = asked * N < c['small'] * parts.G and abs(r.torque_nm) * N < c['small'] * parts.G
             h['passed'] = (t if h['passed'] is None else h['passed']) if weak else None
             h['path'] = [x for x in h.get('path', []) if x[0] > t - c['slack_s']] + [(t, q)]; v = [x[1] for x in h['path']]; quiet = h['tried'] == 0 or max(v) - min(v) < c['slack']      # its allowed sink is wide, so with nobody holding the ramp ends before the arm has used it up
-            if h['passed'] is not None and t - h['passed'] >= c['sure_s'] and quiet: self.note(t, i, 'handover: the arm stays, the drive lets go'); self.close2[i] = self.second; self.finish(t, i, s, 'let go'); return
+            if h['passed'] is not None and t - h['passed'] >= c['sure_s'] and quiet: self.note(t, i, 'handover: ' + self.verdict(q, m - h['m']) + ', the drive lets go'); self.close2[i] = self.second; self.finish(t, i, s, 'let go'); return
             if h['passed'] is not None and not quiet and t - h['since'] > c['limit_s']: return self.keep(t, i, h['m'])
             if t - h['since'] > c['limit_s']: return self.doubt(t, i, s, 'torque does not go down')
         if st == 'keep':
@@ -82,6 +83,10 @@ class HoldBoard(StopBoard):
             if back and (abs(turned) > c['far'] or down > c['far']): return self.doubt(t, i, s, 'arm does not stay')
             if self.second and h['tried'] == 1 and t - h['since'] > c['second_s'] + 1.2 * self.grip2: h['lo'], h['hi'] = q - .003, q + .003; self.begin(t, i, m)
 
+    def verdict(self, q, slid):
+        """What the ramp has shown. An arm that hangs almost straight down is held by the gear's friction alone, so a dead brake would pass: then nothing was tested."""
+        c = self.conf; load = c['load_nm'] * abs(math.cos(q)); rub = c['cold'] * (core.data.FRIC[0] + core.data.FRIC[1] * load + self.drag2) + c['small'] * parts.G
+        return 'load too small to test the brake' if load < rub else 'the second holder has the arm, the motor brake slips' if self.early and slid < -c['motor'] else 'the arm stays'
     def pushes(self, h, m, r, limit):
         """The motor has moved the way its torque changed: the drive is the cause. The other way round somebody pushes and the drive resists."""
         return 'm0' in h and abs(m - h['m0']) > limit and (m - h['m0']) * (r.torque_nm - h['tau0']) > 0
@@ -91,14 +96,14 @@ class HoldBoard(StopBoard):
         """The drive may be at fault: what the old board does now, and a reset with it."""
         self.note(t, i, 'handover ended: ' + why); self.finish(t, i, s, 'gave up'); self.radio.append((t, i, 'back')); self.close2[i] = self.second
         if s.mem.reset is None: s.mem.t = 1e3 * t; self.reset(s); s.reset = t if s.reset is None else s.reset
-    grip2 = sink2 = 0.
+    grip2 = sink2 = drag2 = 0.
 
 
 class HoldHost(Host):
     """The robot computer with two more duties: it lowers the drive's torque limit when the board says so, and it keeps a permission for the second holder."""
     @classmethod
-    def dress(cls, h, radio, stop_at=None, conf=None):
-        h.__class__ = cls; h.radio = radio; h.conf = {**SET, **(conf or {})}; n = len(h.N); h.ramp = [None] * n; h.place = [None] * n; h.last = [None] * n; h.stop_at = stop_at; h.now = 0.; h.heard = 0.; return h
+    def dress(cls, h, radio, stop_at=None, conf=None, drag=0.):
+        h.__class__ = cls; h.radio = radio; h.conf = {**SET, **(conf or {})}; n = len(h.N); h.ramp = [None] * n; h.place = [None] * n; h.last = [None] * n; h.stop_at = stop_at; h.drag = drag; h.now = 0.; h.heard = 0.; return h
     def hear(self, t, stop_t, replies):
         super().hear(t, stop_t, replies); self.now = t
         for r in replies: self.last[r.joint] = r; self.heard = t
@@ -110,6 +115,7 @@ class HoldHost(Host):
     def orders(self, t, reports, angles):
         out = super().orders(t, reports, angles)
         for i, _, c in out:
+            if self.drag: c['ff_nm'] += self.drag * math.tanh(c['joint_rad_s'] / .1) / self.N[i]          # the second gear's friction, as its builder expects it. Without this the arm lagged and the old rule 'off its path' stopped healthy hard work
             if self.place[i] is not None: c.update(pos_rad=self.place[i], vel_rad_s=0.)
             if self.ramp[i]: t0, top = self.ramp[i]; c['max_torque_nm'] = top * max(.001, 1 - (t - t0) / self.conf['ramp_s'])          # never exactly 0: the bench's adapter (adapters/moteus/adapter.cc) takes 0 as "no limit given"
         return out
@@ -126,7 +132,7 @@ class HeldLink(Link):
         """Friction the holder can give now, N.m at the joint."""
         r = self.rig; b = r.brake2; return b.torque(r.t, h, r.open2()) if b else 0.
     def step(self, h, tau):
-        w, u, p = self.way, self.unit, self.p[0]; k = w['kind']; extra = 0.; cap = 0. if k != 'brake' else max(w['drag'], self.holder(h) if 'holder' not in self.broken else 0.)
+        w, u, p = self.way, self.unit, self.p[0]; k = w['kind']; extra = 0.; cap = 0. if k != 'brake' else max(u.get('drag', w['drag']), self.holder(h) if 'holder' not in self.broken else 0.)
         if k == 'ratchet':
             self.off_t = (self.rig.t if self.off_t is None else self.off_t) if not self.rig.open2() else None
             if self.off_t is None or 'holder' in self.broken: self.pawl = None
@@ -142,10 +148,10 @@ class HeldLink(Link):
         if extra: d = .5 * h * (v0 + self.qd[0]); self.work -= extra * d; self.pushed += extra * d       # the holder is no gear: keep the hand-over account of joint/ clean
 
 
-def draw(way, stream, unit):
+def draw(way, stream, unit, state=''):
     """One machine's own holder. ESTIMATED spreads, see parts.py."""
     g = np.random.default_rng([bm.SEEDS[stream], unit, 0x401d]); u = {}
-    if way['kind'] == 'brake': u = dict(nm=way['nm'] * g.uniform(1., way['strong']), grip_s=g.uniform(*way['grip_s']), k=g.uniform(*way['k']), play=g.uniform(*way['play']))
+    if way['kind'] == 'brake': u = dict(nm=way['nm'] * g.uniform(1., way['strong']), grip_s=g.uniform(*way['grip_s']), k=g.uniform(*way['k']), play=g.uniform(*way['play'])); u['drag'] = way['drag'] * g.uniform(.5, 1.5) * (1.6 if 'cold' in state else .8 if 'hot' in state else 1.)      # +-50 % [est]; warm and cold grease as joint/cases/work.py
     if way['kind'] == 'ratchet': u = dict(fall_s=g.uniform(*way['fall_s']), phase=g.uniform(0, math.tau / way['teeth']), k=g.uniform(2000., 5000.))
     if way['kind'] == 'spring': u = dict(share=way['share'] * g.uniform(.9, 1.1))
     if way['kind'] == 'stop': u = dict(damp=100.)
@@ -157,7 +163,7 @@ OWN = ('holder_dead', 'holder_shut', 'spring_breaks', 'permit_stuck', 'radio_dea
 
 class Rig(play.Rig):
     """play.Rig with a handover and one way of holding. way: an entry of parts.WAYS."""
-    def __init__(self, job, machines, way=None, unit=None, handover=True, conf=None, faults=(), stop_at=None, nominal=None, **k):
+    def __init__(self, job, machines, way=None, unit=None, handover=True, early=True, conf=None, faults=(), stop_at=None, nominal=None, **k):
         way = way or parts.WAYS['nothing after the gears']; unit = unit or {}; machines = [copy.deepcopy(m) for m in machines]; self.brake2 = None; self.stuck2 = None; self.permit_stuck = False; mine = [f for f in faults if f.kind in OWN]
         if way['kind'] in ('spring', 'weight'):
             share = unit.get('share', way['share']); nominal = nominal or [core.data.heavy() for _ in machines]
@@ -166,9 +172,10 @@ class Rig(play.Rig):
             if way['kind'] == 'weight':
                 for m in [*machines, *nominal]: m['load']['j'] += parts.counterweight(way['share'], way['arm_m'])['j']
         if way['kind'] == 'brake':
-            for m in machines: m['load']['j'] += way['j']
+            nominal = nominal or [core.data.heavy() for _ in machines]
+            for m in [*machines, *nominal]: m['load']['j'] += way['j']                     # the robot computer knows what was fitted
         super().__init__(job, machines, faults=[f for f in faults if f.kind not in OWN], stop_at=stop_at, nominal=nominal, **k); self.faults = list(faults)
-        self.sb = HoldBoard.dress(self.board.inner, conf, handover, way['kind'] in ('brake', 'ratchet')); self.hc = HoldHost.dress(self.host.inner, self.sb.radio, stop_at if handover else None, conf); self.hc.board_first = lambda: self.sb.first
+        self.sb = HoldBoard.dress(self.board.inner, conf, handover, way['kind'] in ('brake', 'ratchet'), early); self.sb.drag2 = way.get('drag', 0.); self.hc = HoldHost.dress(self.host.inner, self.sb.radio, stop_at if handover or self.sb.second else None, conf, way.get('drag', 0.)); self.hc.board_first = lambda: self.sb.first
         if way['kind'] == 'brake': self.brake2 = PowerOffBrake(nm=unit['nm'], grip_s=unit['grip_s']); self.sb.grip2 = max(way['grip_s']); self.sb.sink2 = parts.sink(way)      # what a builder knows from the maker's sheet, not this machine's own values
         if way['kind'] == 'stop': unit = dict(unit, at=min([*job.q0, *(m[2] for m in job.moves[0])]) - way['below'])
         HeldLink.dress(self.link, self, way, unit)

@@ -1,0 +1,52 @@
+{
+"made_utc": "2026-12-23 20:48",
+"joint_files": "d3d3c55db638",
+"rules": {
+"jump": 0.02,
+"same": 2,
+"torque": 60.0,
+"torque_n": 1,
+"volts": 2.5,
+"volts_n": 3,
+"gap": 2.5,
+"gap_share": 0.3,
+"gap_acc": 0.12,
+"wrong_way": 0.5,
+"still": 0.2,
+"gap_sum": 0.05
+},
+"runs": [
+{
+"machine": 8118,
+"job": "hard work",
+"state": "as built",
+"late": "watcher: joint off its path",
+"on_time": "watcher: joint off its path",
+"off_plan_mm": 344.16812087590876
+},
+{
+"machine": 8120,
+"job": "person lifts",
+"state": "hot, battery low",
+"late": "watcher: joint moves faster than ordered",
+"on_time": "watcher: joint moves faster than ordered",
+"off_plan_mm": 29.450359690179017
+},
+{
+"machine": 8121,
+"job": "person pushes down",
+"state": "hot, battery low",
+"late": "watcher: joint off its path",
+"on_time": "watcher: joint off its path",
+"off_plan_mm": 41.04571176523938
+},
+{
+"machine": 8123,
+"job": "person lifts",
+"state": "as built",
+"late": "watcher: joint moves faster than ordered",
+"on_time": "watcher: joint moves faster than ordered",
+"off_plan_mm": 31.779899525293544
+}
+]
+}

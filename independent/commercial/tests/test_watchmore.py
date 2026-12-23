@@ -151,8 +151,8 @@ class Stored(unittest.TestCase):
     def test_numbers_in_the_text(self):
         """Every count in the lead comes from the stored rows. "Nobody noticed" and "nobody noticed and the hand left its path" are two numbers, and both are said."""
         t, q, w = page.totals(), page.quiet(), page.worse(); text = page.PAGE.read_text(); s = page.load('score')
-        for x in (f"{t['silent'][0]} → {t['silent'][1]} of {t['runs']}", f"{t['missed'][0]} → {t['missed'][1]}", f"{q['stops']} of {q['runs']} instead of {q['today']}", f"{q['left']} of {q['runs']} go unnoticed even so", f"{s['by_arrival']['stopped']} of {s['by_arrival']['machines']} healthy machines"): self.assertIn(x, text)
-        self.assertEqual((t['before_the_fault'], t['not_played']), (0, 0)); self.assertGreater(t['silent'][1], t['missed'][1])
+        for x in (f"{t['silent'][0]} → {t['silent'][1]} of {t['runs']}", f"{t['missed'][0]} → {t['missed'][1]}", f"{q['stops']} of {q['runs']} runs noticed, as before", f"{q['left']} of {q['runs']} go unnoticed even so", f"{s['by_arrival']['stopped']} of {s['by_arrival']['machines']} healthy machines"): self.assertIn(x, text)
+        self.assertEqual(q['stops'], q['today']); self.assertEqual((t['before_the_fault'], t['not_played']), (0, 0)); self.assertGreater(t['silent'][1], t['missed'][1])
         for case, unit, a, b in w['past'] + w['wrong']: self.assertIn(str(unit), text, (case, a, b))
         for name in page.unchanged(): self.assertIn(name, text)
 
@@ -167,9 +167,12 @@ class Stored(unittest.TestCase):
             if not r['repeated']: self.assertEqual(r['today'], r['more'])
 
     def test_a_small_torque_of_its_own_is_left_to_the_motion_rules(self):
-        """The rule compares with 60 N.m. The drive's own torque takes the place of the order's 17 N.m, so by hand +30 to +60 can never reach the limit alone."""
+        """The rule compares with 60 N.m. The drive's own torque takes the place of the order's 17 N.m, so by hand +30 to +60 (at most 43 away from the order) and -30 (47 away) can never reach the limit alone."""
         for r in page.load('wild')['runs']:
-            if 0 < r['nm'] <= 60: self.assertEqual(r['today'], r['more'], r['nm'])
+            if -30 <= r['nm'] <= 60: self.assertEqual(r['today'], r['more'], r['nm'])
+
+    def test_todays_false_stops_are_not_from_late_orders(self):
+        r = page.load('ontime')['runs']; s = page.load('score')['healthy_summary']['today']; self.assertEqual(len({x['machine'] for x in r}), s['bad']); self.assertTrue(all(x['on_time'] == x['late'] for x in r)); self.assertIn(f"stopped {s['bad']} of these {s['machines']} healthy machines", page.PAGE.read_text())
 
     def test_voltage_in_half_volt_steps(self):
         z = page.load('dev')['volts_in_half_steps']; self.assertLess(z['half']['nearest_healthy'], .5); self.assertLess(max(abs(a - b) for a, b in zip(z['fine']['found_ms'], z['half']['found_ms'])), 4.1)

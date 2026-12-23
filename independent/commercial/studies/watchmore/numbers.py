@@ -3,6 +3,7 @@
     bin/light python3 -B -m independent.commercial.studies.watchmore.numbers piece 0      healthy work of fresh machines in the small model, pieces 0 to 31, under a minute each
     bin/light ... numbers small       all pieces -> results/hours.json (false stops) and results/sweep.json (drifted force sensor, stiffer grease)
     bin/light ... numbers score       rows of `study score` -> results/score.json
+    bin/light ... numbers ontime      false stops of today's board, repeated without late orders -> results/ontime.json
     bin/light ... numbers wild        rows of `study wild` -> results/wild.json; numbers letgo likewise
     bin/light ... numbers dev         development recordings: what each rule adds, results/dev.json
     bin/light ... numbers agree       small model against the big one, results/agree.json
@@ -175,6 +176,14 @@ def by_arrival(H, c):
     return dict(machines=len({r['machine'] for r, _ in H}), stopped=len(hit))
 
 
+def ontime():
+    """The healthy runs of the scoring that TODAY's board stopped, once more with every order on time: were our late orders to blame?"""
+    out = []
+    for r in json.loads((RES / 'score.json').read_text())['healthy']:
+        if r['today']: z = runs.healthy_piece('confirmation', r['machine'], jobs=[r['job']])[0]; out.append(dict(machine=r['machine'], job=r['job'], state=r['state'], late=r['today'], on_time=z['why'] if z['stopped'] else None, off_plan_mm=z['off_plan_mm']))
+    save('ontime', dict(stamp(), runs=out))
+
+
 def wild(d):
     """How strong must a torque of the drive's own be before the new rules see it? Development machines."""
     out = []
@@ -195,6 +204,7 @@ if __name__ == '__main__':
     a = sys.argv[1]
     if a == 'piece': [piece(int(k)) for k in sys.argv[2:]]
     elif a == 'small': small()
+    elif a == 'ontime': ontime()
     elif a == 'dev': print(json.dumps(dev(sorted(R.OUT.glob('dev2-*'), key=lambda p: p.stat().st_mtime)[-1]), indent=1))
     elif a == 'agree': print(json.dumps(agree(sorted(R.OUT.glob('dev2-*'), key=lambda p: p.stat().st_mtime)[-1]), indent=1))
     elif a in ('wild', 'letgo'): globals()[a](sorted(R.OUT.glob(a + '-*'), key=lambda p: p.stat().st_mtime)[-1])

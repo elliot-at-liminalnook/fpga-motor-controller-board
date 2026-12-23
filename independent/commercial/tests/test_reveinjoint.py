@@ -114,6 +114,7 @@ class Lists(unittest.TestCase):
     def test_no_table_mixes_two_joints(self):
         """A piece that was run with other files than the frozen ones is refused."""
         import tempfile, types
+        adapter.OUT.mkdir(parents=True, exist_ok=True)
         from pathlib import Path
         from unittest import mock
         with tempfile.TemporaryDirectory(dir=adapter.OUT) as d, mock.patch.object(run, 'frozen', lambda: dict(folder='.', files=dict(joint='a', all='b'))), mock.patch.object(run.sp, 'run', lambda *a, **k: types.SimpleNamespace(returncode=0, stdout=json.dumps(dict(files=dict(joint='a', all='c'), rows=[])))):
@@ -134,9 +135,11 @@ class Lists(unittest.TestCase):
         for d in ('best', 'loop', 'wired'): self.assertEqual(k(d), a)
 
     def test_what_the_correction_after_scoring_moved(self):
-        """Of all faults with a frozen program only the two whose watchdog and reset lead are dead may differ, and nothing of `best`, whose cutoff acts first. The rest is the same bit for bit."""
-        old, new = table.load('faults', corrected=False)['rows'], table.load('faults')['rows']; moved = {(a['drive'], a['case']) for a, b in zip(old, new) if a != b}; two = {n for n in run.STUCK if 'reset lead broken' in n}
-        self.assertEqual(len(two), 2); self.assertEqual(moved, {(d, c) for d in ('loop', 'wired') for c in two}); self.assertEqual(len(old), len(new))
+        """All faults with a frozen program were run again. What the arm did may differ only in the one fault where nothing but the stop wire was left to switch the drive off, and only without the cutoff. In `frozen, watcher dead` the drive's own timer and the stop wire act together, so there only the name of the first to act may change."""
+        if table.load('frozen')['made']['frozen_utc'] <= table.load('faults')['made']['frozen_utc']: self.skipTest('the whole list was run again with the correction')
+        old, new = table.load('faults', corrected=False)['rows'], table.load('faults')['rows']; self.assertEqual(len(old), len(new)); did = ('outcome', 'wrong_mm', 'moved_mm', 'past_plan_mm', 'beyond_healthy_mm', 'off_path_mm', 'peak_a', 'peak_v'); names = ('first', 'first_text')
+        moved = lambda keys: {(a['drive'], a['case']) for a, b in zip(old, new) if any(a.get(k) != b.get(k) for k in keys)}
+        self.assertEqual(moved(did), {(d, 'frozen, own watchdog dead, reset lead broken') for d in ('loop', 'wired')}); self.assertEqual({c for _, c in moved(names)}, {'frozen, watcher dead'}); self.assertEqual(len(json.loads((table.HERE / 'results/frozen-confirmation.json').read_text())['rows']), len(run.STUCK) * 8 * 3)
 
     def test_page(self):
         """Every table of the page is what the stored results give."""

@@ -36,7 +36,7 @@ class Start(unittest.TestCase):
 
     def test_clean_run_gave_the_stored_stop(self):
         pages = (PAGE.read_text(), (TOP / 'README.md').read_text()); c, b, f = (CLEAN[k] for k in ('small_copy', 'busy_day', 'full_copy'))
-        for x in (c, b, CLEAN['repaired_copy']): self.assertEqual(x['exit_code'], 0); self.assertAlmostEqual(x['moved_mm'], STORED['frozen']['moved_mm'], delta=.5)
+        for x in (c, b, CLEAN['repaired_copy'], CLEAN['after_the_repairs']): self.assertEqual(x['exit_code'], 0); self.assertAlmostEqual(x['moved_mm'], STORED['frozen']['moved_mm'], delta=.5)
         for x in (c, b): self.assertLess(x['total_s'], 900)
         self.assertAlmostEqual(b['minutes_shown'], b['total_s'] / 60, delta=.51); self.assertEqual(set(f['exit_codes']), {0})
         for t in pages: self.assertIn(f"{c['total_s']} seconds", t); self.assertIn(f"{b['minutes_shown']} minutes", t)
@@ -48,7 +48,7 @@ class Start(unittest.TestCase):
 
     def log_adds_up(self, c):
         """Numbers typed in by hand must at least agree with each other. 2,100 s of compiling once passed beside a total of 34 s."""
-        for x in (c['small_copy'], c['busy_day']): self.assertLessEqual(x['fetch_s'] + x['compile_s'], x['total_s'])
+        for x in (c['small_copy'], c['busy_day'], c['after_the_repairs']): self.assertLessEqual(x['fetch_s'] + x['compile_s'], x['total_s'])
         p = c['faults_played_from_the_small_copy']; self.assertEqual(p['played'] + len(p['refused_with_a_message']), p['listed']); h = c['home_paths']; self.assertLessEqual(h['in_the_two_folders'], h['files']); self.assertIn(f"{h['files']} files on this branch hold the home folder of one person, {h['in_the_two_folders']} of them", PAGE.read_text())
 
     def test_planted_errors_in_the_log_are_caught(self):

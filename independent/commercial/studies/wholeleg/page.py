@@ -6,7 +6,8 @@ import json, sys
 import numpy as np
 from scipy.stats import beta
 from . import body as B, rig as R
-from .study import EACH, OUT, SHORT, WAYS, WHOLE, native
+from .study import EACH, OUT, SHORT, WHOLE, native
+WAYS = ('cut later',)
 
 
 def load(name): return json.loads((OUT / f'{name}.json').read_text())
@@ -14,7 +15,7 @@ def ended(r):
     """'rocks': nothing is past the edge of the foot, but the lean still swings by over half a degree. 'tipping': not down yet when the run ended, but the centre of mass is on its way past heel or toe."""
     if r['fell'] or (r['error'] and r.get('sunk_mm', 0) > 100): return 'fell'
     if r['error']: return 'error'
-    return 'tipping' if not R.FOOT[0] < r['reach_mm'] < R.FOOT[1] else 'stands' if r['still'] or r['drift_deg'] < .5 else 'rocks'
+    return 'tipping' if not R.FOOT[0] < r['reach_mm'] < R.FOOT[1] else 'stands' if r['drift_deg'] < .5 else 'rocks'
 def mid(x, d=0):
     """middle / worst"""
     x = sorted(v for v in x if v is not None); return '-' if not x else f'{np.median(x):.{d}f} / {x[-1]:.{d}f}'

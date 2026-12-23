@@ -17,7 +17,8 @@ def load(what, stream='confirmation', corrected=True):
     d = json.loads((HERE / 'results' / f'{what}-{stream}.json').read_text())
     if what == 'faults':
         d['rows'] = [r for r in d['rows'] if r['case'] != APART]; f = HERE / 'results' / f'frozen-{stream}.json'
-        if corrected and f.exists(): key = lambda r: (r['drive'], r['case'], r['machine']); new = {key(r): r for r in json.loads(f.read_text())['rows']}; d['rows'] = [new.get(key(r), r) for r in d['rows']]      # run.py frozen_again()
+        new = json.loads(f.read_text()) if corrected and f.exists() else None
+        if new and new['made']['frozen_utc'] > d['made']['frozen_utc']: key = lambda r: (r['drive'], r['case'], r['machine']); new = {key(r): r for r in new['rows']}; d['rows'] = [new.get(key(r), r) for r in d['rows']]      # run.py frozen_again(). A later run of the whole list has the correction in it
     return d
 def group(r): return 'holder' if r['case'] in HOLDER else r['group']
 bad = report.far                                                       # the joint's own measure: not stopped, unnoticed off its path, model gave up, or over 25 mm of wrong motion
@@ -137,7 +138,7 @@ def why_table(d):
 
 def fill():
     t = PAGE.read_text()
-    for n, x in blocks().items(): t = re.sub(f'(<!-- {n} -->\n).*?(\n<!-- / -->)', lambda m: m[1] + x + m[2], t, flags=re.S)
+    for n, x in blocks().items(): t, k = re.subn(rf'(<!-- {n} -->\n).*?(<!-- / -->)', lambda m: m[1] + x + '\n' + m[2], t, flags=re.S); assert k == 1, n
     PAGE.write_text(t)
 
 

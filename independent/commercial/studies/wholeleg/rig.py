@@ -13,7 +13,8 @@ from ...joint.host import BUS_S, EVERY, SLOW, Job, Host
 from ...joint.outside import boards, data
 from . import body as B
 T0 = .55; FOOT = (-60., 120.); EDGE = 10.      # mm, heel and toe. EDGE: OUR CHOICE
-QUIET_S = .4                                                          # s. A locked leg rocks once in about 2 s and is slow at each end of the swing: 0.1 s took that for rest
+QUIET_S = .75                                                         # s. A locked leg rocks once in about 2 s and is slow at each end of the swing: 0.1 s took that for rest. As long as the window of study.py drift(), so a run that ends early is judged by the same rule as any other
+FLOOR_M = .005                                                       # m. ESTIMATE: a landing meets the floor up to this much higher or lower than the robot computer believes
 FELL_M, FELL_RAD, STILL = .20, .6, .05; LOWEST = .06 + .7 * math.cos(.65)      # OUR CHOICE: hip this far under the lowest height any job plans, or body tilted this far, is a fall and ends the run. STILL: rad/s and m/s
 SWING_Z = .78                                                        # hip height while the other leg carries the body in a swing; the foot then clears the floor by 40 mm or more (test)
 
@@ -75,8 +76,16 @@ class LegHost(Host):
 
 
 class Shared(boards.StopBoard):
-    """One more wire: when any joint's brake is closed, all three close. ROBOTPACK.md's cure for one locked leg joint beside moving ones. Uses only what the board itself decided."""
-    shared = False
+    """The stop board with two settings more. Both use only what the board itself decided.
+    shared: one more wire. When any joint's brake is closed, all three close. ROBOTPACK.md's cure for one locked leg joint beside moving ones.
+    wait: seconds from a drive's reset to the cut of the branch, None as the design has it (10 ms, and only if the board still sees a push). With a number the cut always comes, because a held motor that is still pushed shows no sign the board can read. inf: never.
+    A clamp that is on without cause still cuts at once: 0.5 ohm on 38 V burns 2.9 kW. The rule for a branch switch that does not open stays as it is."""
+    shared = False; wait = None
+    def think(self, t, i, s, x, watch):
+        s.lim['reset_to_cut_ms'] = boards.T['reset_to_cut_ms'] if self.wait is None else 1e9
+        super().think(t, i, s, x, watch)
+        if self.wait is None or self.wait == math.inf or s.mem.reset is None or not s.cmd.branch: return
+        if t - 1e-3 * s.mem.reset >= (1e-3 * boards.T['reset_to_cut_ms'] if s.mem.clamp else self.wait) - 1e-9: s.cmd.branch = False; self.note(t, i, 'supply cut')
     def step(self, h, x):
         out = super().step(h, x)
         if self.shared and any(s.closed is not None for s in self.j):
@@ -95,8 +104,9 @@ class NoTape:
     def step(self, *a): pass
 
 
-# How a leg stops. off: a layer of the stop board that is taken away. shared: the wire above. limp: no brake grips
-STOPS = {'as the joint': {}, 'never cut': dict(off=('cut',)), 'all brakes': dict(shared=True), 'all brakes, never cut': dict(off=('cut',), shared=True), 'let go': dict(limp=True)}
+# How a leg stops. wait, shared: the settings above. limp: no brake grips
+CUT_LATER_S = 1.0                                                      # chosen on development legs, study.py waits
+STOPS = {'as the joint': {}, 'cut later': dict(wait=CUT_LATER_S), 'never cut': dict(wait=math.inf), 'all brakes': dict(shared=True), 'all brakes, never cut': dict(wait=math.inf, shared=True), 'let go': dict(limp=True)}
 GAINS = (1., 1., 1.)                                                   # stiffness of each joint against the package's 400 N.m/rad
 
 
@@ -105,6 +115,7 @@ def machines(unit=None, gains=GAINS, share=.5, limits=None, clamp_ohm=.5):      
     out = [data.heavy(None if unit is None else (unit[0], OWN + 3 * unit[1] + k)) for k in range(3)]; s = B.shape(share)
     if unit is not None: s = B.vary(s, np.random.default_rng([bm.SEEDS[unit[0]], unit[1], 0x1e9]))
     for m, k in zip(out, gains): c = m['joint']['conf']; c['servo.pid_position.kp'] *= k; c['servo.pid_position.kd'] *= math.sqrt(k); m['joint']['bus_supply']['v'] = out[0]['joint']['bus_supply']['v']
+    out[0]['floor_m'] = 0. if unit is None else float(np.random.default_rng([bm.SEEDS[unit[0]], unit[1], 0x1f0]).uniform(-FLOOR_M, FLOOR_M))
     out[0]['supply']['clamp_ohm'] = clamp_ohm; out[0]['shape'] = s; out[0]['share'] = share
     out[0]['board'] = {**out[0]['board'], 'limits': dict(LEG if limits is None else limits)}
     return out
@@ -120,8 +131,8 @@ class Rig(play.Rig):
         ms = copy.deepcopy(ms); shape = ms[0]['shape']; b = Shared(len(ms), said=[dict(ratio=m['joint']['gear']['ratio'], r=data.R_SET) for m in ms], **ms[0]['board']); super().__init__(job, ms, drive=drive, parts=dict(board=b), h=h, **k)
         self.board = Quick(self.board.inner)
         if not tape: self.rec = NoTape(); self.trace.every = 1e-3
-        self.base_off = set(b.off); b.brakes, b.pins = [x.pins for x in self.brakes], self.supply.pins                                    # the board reads the coils and the branch that really run
-        self.link = body(shape, job.q0, job.held, job.lift); self.host.inner = LegHost(job, ms, [data.heavy() for _ in ms], B.shape(ms[0]['share']), Tilt(ms[0]['seed'])); self.tilt = self.host.inner.tilt
+        b.brakes, b.pins = [x.pins for x in self.brakes], self.supply.pins                                    # the board reads the coils and the branch that really run
+        self.link = body(shape, job.q0, job.held, job.lift + (ms[0].get('floor_m', 0.) if math.isfinite(job.lands_at) else 0.)); self.host.inner = LegHost(job, ms, [data.heavy() for _ in ms], B.shape(ms[0]['share']), Tilt(ms[0]['seed'])); self.tilt = self.host.inner.tilt
         for i, d in enumerate(self.drives): d.place(job.q0[i], -self.link.gravity(i))
         self.start = self.stored(); self.fell = None; self.quiet = 0.; self.choose(stop); self.events.append((job.free_at, 2, self.link.free)) if math.isfinite(job.free_at) else None
         for f in faults: self.strike(f)
@@ -129,7 +140,7 @@ class Rig(play.Rig):
 
     def order(self): self.events.sort(key=lambda e: e[:2])
     def choose(self, stop):
-        o = STOPS[stop]; b = self.board.inner; b.off = self.base_off | set(o.get('off', ())); b.shared = o.get('shared', False)
+        o = STOPS[stop]; b = self.board.inner; b.shared = o.get('shared', False); b.wait = o.get('wait')
         if o.get('limp'):
             for x in self.brakes: x.inject('no_grip')
     def strike(self, f):

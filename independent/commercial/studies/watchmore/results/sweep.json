@@ -1,5 +1,5 @@
 {
-"made_utc": "2026-12-23 19:35",
+"made_utc": "2026-12-23 20:52",
 "joint_files": "d3d3c55db638",
 "rules": {
 "jump": 0.02,
@@ -210,5 +210,68 @@
 "at_most": 0.018549134077503755
 }
 }
+],
+"total_friction": {
+"nominal_nm": 0.60855,
+"nominal_share": 0.1188686,
+"lowest_warned": 2.224396919555563,
+"bins": [
+{
+"lo": 0.0,
+"hi": 1.0,
+"pieces": 788,
+"warned": 0,
+"machines": 123,
+"machines_warned": 0
+},
+{
+"lo": 1.0,
+"hi": 1.5,
+"pieces": 935,
+"warned": 0,
+"machines": 160,
+"machines_warned": 0
+},
+{
+"lo": 1.5,
+"hi": 2.0,
+"pieces": 567,
+"warned": 0,
+"machines": 160,
+"machines_warned": 0
+},
+{
+"lo": 2.0,
+"hi": 2.5,
+"pieces": 356,
+"warned": 18,
+"machines": 139,
+"machines_warned": 14
+},
+{
+"lo": 2.5,
+"hi": 3.0,
+"pieces": 233,
+"warned": 152,
+"machines": 99,
+"machines_warned": 72
+},
+{
+"lo": 3.0,
+"hi": 4.0,
+"pieces": 208,
+"warned": 208,
+"machines": 94,
+"machines_warned": 94
+},
+{
+"lo": 4.0,
+"hi": 99.0,
+"pieces": 113,
+"warned": 113,
+"machines": 57,
+"machines_warned": 57
+}
 ]
+}
 }

@@ -62,7 +62,8 @@
   "moved_mm": 102,
   "planned_mm": 63,
   "by_hand_mm": 103,
-  "later_runs_s": 5
+  "later_runs_s": 5,
+  "by_hand_mm_note": "103 was the first hand calculation, without the twist of the gear"
  },
  "repaired_copy": {
   "when": "2026-12-23",
@@ -131,9 +132,25 @@
  "home_paths": {
   "command": "git grep -l for the owner's home folder on the branch independent-commercial, and on origin/main",
   "when": "2026-12-23",
-  "branch": "50de26f5",
+  "branch": "28611b4c",
   "files": 25,
   "in_the_two_folders": 9,
   "main": 19
+ },
+ "after_the_repairs": {
+  "when": "2026-12-23",
+  "branch": "28611b4c, with the repaired README, USEIT, test_fresh2 and studies/fresh2 laid over it",
+  "load": "18 to 19",
+  "fetch_s": 7,
+  "compile_s": 34,
+  "total_s": 41,
+  "watch_s": 11,
+  "exit_code": 0,
+  "moved_mm": 102,
+  "planned_mm": 63,
+  "by_hand_mm": 109,
+  "tests": 37,
+  "tests_failed": 0,
+  "tests_skipped": 0
  }
 }

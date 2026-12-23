@@ -1,6 +1,6 @@
 {
  "label": "OUR SIMULATION played the hardware, with the maker's control source and our patches executed inside. No measurement",
- "made_utc": "2026-12-23 19:18:42",
+ "made_utc": "2026-12-23 20:50:29",
  "stream": "selection",
  "joint_final": false,
  "machines": 32,
@@ -167,6 +167,12 @@
    "at_least": 0.0,
    "at_most": 0.1088303557607848
   },
+  "lifted_with_trouble": {
+   "bad": 0,
+   "machines": 21,
+   "at_least": 0.0,
+   "at_most": 0.13294591102652337
+  },
   "trouble_right": {
    "bad": 26,
    "machines": 26,
@@ -186,8 +192,8 @@
    "at_most": 0.39303776899708265
   },
   "prediction_healthy": {
-   "survived on this one joint": 5,
-   "repeat the reading outside": 1
+   "repeat the reading outside": 1,
+   "survived on this one joint": 5
   },
   "overturned": {
    "bad": 5,
@@ -257,9 +263,9 @@
   "studies/benchday/marks.json": "95f8d110c5ccfc1f",
   "studies/benchday/player.py": "1c230a551bed846a",
   "studies/benchday/record.py": "b5b823179597be3c",
-  "studies/benchday/report.py": "8304c35ae94181b9",
+  "studies/benchday/report.py": "6ed60accb11d808e",
   "studies/benchday/rig.py": "75b47f74b84cfd8b",
-  "studies/benchday/score.py": "15df28b3845551f1",
+  "studies/benchday/score.py": "b8ac2223077d61a3",
   "studies/benchday/steps.py": "e6fd2e281f64d785"
  },
  "rows": [

@@ -2,7 +2,7 @@
 
     independent/commercial/bin/light python3 -B -m unittest independent.commercial.tests.test_holdarm
 Hand sums, the failures we met while building it, and that the page's tables come from the stored rows. It does not repeat the scoring runs."""
-import json, math, unittest
+import json, math, unittest, unittest.mock
 import numpy as np
 from independent.commercial.joint.cases import level1, play, work
 from independent.commercial.joint.image import level1 as image
@@ -10,7 +10,7 @@ from independent.commercial.joint.outside import data
 from independent.commercial.joint.parts import Fault
 from independent.commercial.studies.holdarm import compare, hold, parts, report, study
 T0 = .2
-READY = image.library('x1').exists()
+READY = image.library('x1').exists(); GEAR = parts.WAYS[study.GEAR]; FULL = dict(way=GEAR, unit=dict(nm=60., grip_s=.028, k=1600., play=.015, drag=.61))
 
 
 def go(faults=(), t=T0, end=.47, stop=True, job='hold', way=None, unit=None, **k): return hold.run(work.JOBS[job], [data.heavy()], end, way=way, unit=unit, faults=[Fault(n, a, p, n, value=v) for n, p, a, v in faults], stop_at=t if stop else None, **k)
@@ -82,7 +82,7 @@ class Handover(unittest.TestCase):
 
     def test_two_dead_holders_are_not_called_good(self):
         """Neither brake closes. With room for the second holder's play the ramp ended before the arm had sunk that far, and the board said 'the arm stays' on 3 of 5 development machines. It must keep the drive and call for help."""
-        w = parts.WAYS['second gear with its own brake']; r = go([('no_grip', 'brake', .1, 0.), ('holder_dead', 'board', .1, 0.)], end=1., way=w, unit=hold.draw(w, 'development', 0)); self.assertEqual(r.states, ['keep'], words(r)); self.assertEqual(r.trace['j0.gates'][-1], 1.); self.assertLess(mm(r), 60.)
+        w = GEAR; r = go([('no_grip', 'brake', .1, 0.), ('holder_dead', 'board', .1, 0.)], end=1., way=w, unit=hold.draw(w, 'development', 0)); self.assertEqual(r.states, ['keep'], words(r)); self.assertEqual(r.trace['j0.gates'][-1], 1.); self.assertLess(mm(r), 60.)
 
     def test_a_ringing_arm_is_not_a_sinking_arm(self):
         """Development machines 1, 5 and 7: a good brake, and the arm rings on its gear. The first versions gave up, and cut the branch of the neighbours too."""
@@ -90,11 +90,72 @@ class Handover(unittest.TestCase):
 
     def test_a_person_and_a_fast_arm(self):
         """Development machines 12 and 22 of 24: somebody lifts the arm during the ramp; the arm was fast and lies behind its last order. Both are healthy."""
-        for u, n in ((12, study.NEW), (22, study.PICK)): s = study.strikes('development', 24, 0)[u]; r = study.Bay('development', s).go(n, stop=s.t, end=s.t + .4); self.assertEqual(r.states, ['let go'], words(r))
+        for u, n in ((12, study.NEW), (22, study.LATE), (22, study.PICK)): s = study.strikes('development', 24, 0)[u]; r = study.Bay('development', s).go(n, stop=s.t, end=s.t + .4); self.assertEqual(r.states, ['let go'], words(r))
+
+    def off_after(self, r, t):
+        """s from t until the drive's outputs are off for good."""
+        T, on = r.trace['t'], r.trace['j0.gates'] > .5; self.assertFalse(on[-1], words(r)); return float(T[on].max()) - t if T[on].max() > t else 0.
 
     def test_a_wild_drive_beside_a_second_holder(self):
-        """Development machine 2 of 3: the brake is dead, the second holder closes, then the drive loses its current limit. Only the 180 ms limit of the ramp ended it, after 210 ms."""
-        s = study.strikes('development', 3, 0)[2]; row = study.window(study.Bay('development', s), only=('current limit lost and wild orders', .32))[0]; self.assertLess(row[study.PICK]['off_ms'], 60., row[study.PICK]['log']); self.assertEqual(row[study.PICK]['outcome'], 'held')
+        """The brake is dead, the second holder has the arm, then the drive loses its current limit. In the first version only the 180 ms limit of the ramp ended that, after 210 ms."""
+        for early in (True, False): r = go([('no_grip', 'brake', .1, 0.), ('no_limit', 'drive', T0 + .24, 0.), ('wrong_volts', 'drive', T0 + .24, 1.)], end=.62, **FULL, early=early); self.assertLess(self.off_after(r, T0 + .24), .060, words(r)); self.assertLess(mm(r), 60.)
+
+    # ---- one test for each rule of the handover: a changed rule must turn one of them red
+    def test_a_mute_drive_loses_its_permission(self):
+        """Answers stop inside the ramp. By hand: the last answer is up to 2 ms old, 8 ms of patience, 1 ms of steps."""
+        r = go([('mute', 'drive', T0 + .22, 0.)], end=.50); self.assertEqual(r.states, ['gave up']); self.assertIn('answers', words(r)); self.assertLess(self.off_after(r, T0 + .22), .012)
+
+    def test_a_dead_angle_sensor_ends_it(self):
+        r = go([('dead', 'angle', T0 + .10, 0.)], end=.45); self.assertEqual(r.states, ['gave up'], words(r)); self.assertIn('angle sensor', words(r)); self.assertLess(self.off_after(r, T0 + .10), .010)
+
+    def test_a_reported_fault_ends_it(self):
+        """The board's own rule for a reported fault is set aside once the brake is closed, so the handover must keep one. Fed by hand: no fault of the joint makes a drive report and go on."""
+        with hold.Rig(work.JOBS['hold'], [data.heavy()], stop_at=T0) as r:
+            r.run(T0 + .10); b = r.sb; self.assertEqual(b.state, ['closed']); s = b.j[0]; from_ = s.reply; s.reply = type(from_)(**{**from_.__dict__, 'fault': 33}); x = type('X', (), dict(angle=[(r.t, r.link.q[0])]))
+            s.kind = 0; b.watch(r.t, 0, s, x); self.assertEqual(b.state, ['gave up']); self.assertTrue(any('drive reports a fault' in w for _, _, w in b.log)); self.assertTrue(s.cmd.reset)
+
+    def test_a_drive_that_pushes_is_seen(self):
+        """The motor moves the way its torque grew: the drive is the cause. The other way round somebody else pushes."""
+        b = hold.HoldBoard; h = dict(m0=0., tau0=1.); R = lambda tau: type('R', (), dict(torque_nm=tau)); self.assertTrue(b.pushes(b, h, .01, R(2.), .004)); self.assertTrue(b.pushes(b, h, -.01, R(.2), .004)); self.assertFalse(b.pushes(b, h, .01, R(.2), .004)); self.assertFalse(b.pushes(b, h, .003, R(2.), .004))
+        r = go([('no_grip', 'brake', .1, 0.), ('order_misread', 'drive', T0 + .10, 1.)], end=.45); self.assertIn('pushes', words(r)); self.assertLess(self.off_after(r, T0 + .10), .040)
+
+    def test_the_second_key(self):
+        """The stop board is stuck at 'run'. Only the robot computer's permission can close the second holder, and it must stop its own plan."""
+        r = go([('lines_stuck', 'board', T0 - .05, 0.), ('gear_broken', 'drive', T0 + .15, 0.)], end=.75, **FULL); self.assertIsNotNone(r.told); self.assertLess(mm(r), 40.); r = go([('lines_stuck', 'board', T0 - .05, 0.), ('gear_broken', 'drive', T0 + .15, 0.), ('permit_stuck', 'board', .1, 0.)], end=.75, **FULL); self.assertGreater(mm(r), 100.)
+
+    def test_how_fast_the_second_holder_must_be(self):
+        """Coupling broken at rest, no stop ordered. By hand (parts.drop, noticed as in compare.py) plus its play and give: within 35 %. A brake three times slower goes outside."""
+        def far(grip): r = go([('gear_broken', 'drive', T0, 0.)], stop=False, end=.65, way=GEAR, unit=dict(FULL['unit'], grip_s=grip)); q = r.trace['j0.q']; return 400 * float(q[r.trace['t'] <= T0].max() - q.min())
+        load = parts.G * math.cos(.3); seen = compare.FAST / (load / (parts.J + GEAR['j'])) + compare.LATE; hand = lambda g: 400 * (parts.drop(60., g, seen) + FULL['unit']['play'] / 2 + load / FULL['unit']['k']); a, b = far(.028), far(.084)
+        self.assertLess(abs(a / hand(.028) - 1), .35, (a, hand(.028))); self.assertGreater(b, 1.35 * hand(.028), (b, hand(.028)))
+
+    def test_a_coupling_that_breaks_inside_the_handover(self):
+        """The reviewer's case: 7 of 16 arms fell with our first version, because the second brake stayed open for the whole handover."""
+        for w in (.03, .12, .24):
+            f = [('gear_broken', 'drive', T0 + w, 0.)]; self.assertLess(mm(go(f, end=.75, **FULL)), 30.); self.assertLess(mm(go(f, end=.75, handover=False, **FULL)), 30.)
+        self.assertGreater(mm(go([('gear_broken', 'drive', T0 + .03, 0.)], end=.75, early=False, **FULL)), 80.)
+
+    def test_a_dead_motor_brake_is_named(self):
+        """With both brakes closed the arm stays, but the motor turns under the falling torque: the board must say so, or the dead brake stays hidden."""
+        r = go([('no_grip', 'brake', .1, 0.)], end=.75, **FULL); self.assertEqual(r.states, ['let go']); self.assertIn('motor brake slips', words(r)); self.assertIn('the arm stays', words(go(end=.55, **FULL)))
+
+    def test_a_hanging_arm_tests_no_brake(self):
+        """Almost straight down the gear's friction holds the arm. A dead brake passed as good."""
+        for f in ([], [('no_grip', 'brake', .1, 0.)]): r = go(f, end=.55, job='hold hanging'); self.assertIn('load too small to test the brake', words(r)); self.assertNotIn('the arm stays', words(r))
+
+    def test_a_brake_that_dies_later(self):
+        """KNOWN LIMIT, not a wish: one brake, and it lets go after the handover. Nothing takes the load back. With the second gear the arm stays."""
+        f = [('no_grip', 'brake', T0 + .33, 0.)]; self.assertGreater(mm(go(f, end=.85)), 300.); self.assertLess(mm(go(f, end=.85, **FULL)), 30.)
+
+    def test_hard_work_with_the_second_gear(self):
+        """Confirmation machine 307 of the first round, cold: the second gear's friction made the arm lag and the old rule 'off its path' cut the supply before the stop was ordered. The row was stored as 'held'. Now the robot computer adds that friction to its orders."""
+        from dataclasses import replace
+        j = work.JOBS['hard work']
+        for drag, stops_ in ((GEAR['drag'], False), (0., True)):
+            m = play.machine('confirmation', 307, 'cold, battery full'); real = hold.HoldHost.dress.__func__
+            with unittest.mock.patch.object(hold.HoldHost, 'dress', classmethod(lambda cls, *a: real(cls, *a[:4], drag))): r = hold.run(j, [m], j.end, way=GEAR, unit=hold.draw(GEAR, 'confirmation', 307, 'cold, battery full'), near=None)
+            self.assertEqual(r.stopped_t is not None, stops_, words(r))
+        self.assertEqual(study.early([(.1, 0, 'started'), (.6, 0, 'joint off its path')], .9), 'joint off its path'); self.assertIsNone(study.early([(.1, 0, 'started'), (.9, 0, 'planned stop: brake')], .9))
 
     def test_other_stops_are_untouched(self):
         a, b = (go([('hang', 'drive', T0, 0.)], stop=False, end=.32, handover=h) for h in (False, True)); self.assertTrue(np.array_equal(a.trace['j0.q'], b.trace['j0.q'])); self.assertEqual(a.log, b.log)

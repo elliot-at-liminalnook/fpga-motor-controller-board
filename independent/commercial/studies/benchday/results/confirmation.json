@@ -1,6 +1,6 @@
 {
  "label": "OUR SIMULATION played the hardware, with the maker's control source and our patches executed inside. No measurement",
- "made_utc": "2026-12-23 20:44:58",
+ "made_utc": "2026-12-23 20:50:26",
  "stream": "confirmation",
  "joint_final": false,
  "machines": 95,
@@ -193,9 +193,9 @@
    "at_most": 0.19532604365492595
   },
   "prediction_healthy": {
-   "WRONG": 1,
    "survived on this one joint": 24,
-   "repeat the reading outside": 5
+   "repeat the reading outside": 5,
+   "WRONG": 1
   },
   "overturned": {
    "bad": 10,
