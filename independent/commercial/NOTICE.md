@@ -28,7 +28,15 @@ Exact versions are in [`vendor.lock`](vendor.lock). None of it is stored here, a
 | ODrive, version 0.5.6 | ODrive Robotics | MIT |
 | bam, friction models | Rhoban | Apache-2.0 |
 
-The full processor-model build also downloads Bazel packages, listed in [`emulator/dependencies.tsv`](emulator/dependencies.tsv), and Rust packages, listed in each `Cargo.lock`: `fwnode`, `num_enum`, `num_enum_derive`, `proc-macro2`, `quote`, `rustversion`, `syn` and `unicode-ident`. None is copied here. **We have not checked each of their licences.** Check them before you hand out a built emulator.
+The processor-model build also downloads these Rust packages, named in each `Cargo.lock`. None is copied here. The licences are the ones their own package files state:
+
+| Package | Licence |
+|---|---|
+| `num_enum`, `num_enum_derive` | BSD-3-Clause, MIT or Apache-2.0, your choice |
+| `proc-macro2`, `quote`, `rustversion`, `syn` | MIT or Apache-2.0, your choice |
+| `unicode-ident` | MIT or Apache-2.0, and also Unicode-3.0 |
+
+The maker's full build downloads many more, listed in [`emulator/dependencies.tsv`](emulator/dependencies.tsv). **We have not checked each of those licences.** Check them before you hand out anything that this build made.
 
 ## Files here under Apache-2.0
 

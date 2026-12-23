@@ -37,7 +37,7 @@ FIX = {
     'openstack/robot/README.md': [(r'(?m)^cd ' + HOME + r'/\S+\n', '# from the repository root\n')],
     'openstack/fast/equal.json': [SCRIPT], 'openstack/fast/equal/safety.json': [SCRIPT],
     'openstack/fast/equal.py': [(r'write_text\(json\.dumps\(out, indent=1\) \+ "\\n"\)', 'write_text(json.dumps(out, indent=1).replace(f"{HERE.parents[3]}/", "") + "\\n")')],        # or the next run writes the path back
-    'studies/fresh/audit.json': [(HOME + r'/', '/home/NAME/')],
+    'studies/fresh/audit.json': [(HOME + r'/', 'HOME/')],
 }
 
 

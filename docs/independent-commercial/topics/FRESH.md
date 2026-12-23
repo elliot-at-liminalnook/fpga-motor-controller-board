@@ -1,8 +1,8 @@
-# Once committed, a stranger can run the benchmark, but not yet check all of it
+# A stranger should be able to run the benchmark from our branch, but not yet check all of it
 
-Written 2026-12-22 07:38 UTC, corrected 09:04 UTC after an independent review ([what changed](#what-the-review-changed)). **Corrected on 2026-12-22, 10:37 UTC:** the three suites that failed in every copy are repaired, and the trial was repeated.
+Written 2026-12-22 07:38 UTC, corrected 09:04 UTC after an independent review ([what changed](#what-the-review-changed)). **Corrected on 2026-12-22, 10:37 UTC:** the three suites that failed in every copy are repaired, and the trial was repeated. **Corrected on 2026-12-23:** the folders are now committed.
 
-**Finding.** From a copy on Arch Linux, one script sets up the benchmark in 1 to 3 minutes, and the recorded numbers come back exactly: 10 and 12 of 12 with the first settings, 12 and 12 with the newer ones, 47 and 46 of 48. **A real stranger cannot do this yet, because nothing in our two folders is committed.** A clone of the repository contains none of it.
+**Finding.** From a copy on Arch Linux, one script sets up the benchmark in 1 to 3 minutes, and the recorded numbers come back exactly: 10 and 12 of 12 with the first settings, 12 and 12 with the newer ones, 47 and 46 of 48. **Since 2026-12-22, 19:14 UTC, both folders are committed on the branch `independent-commercial`.** `main` does not contain them. The trials below were made before that, from clones we filled up by hand. This page has no trial of the public branch itself.
 
 **The first example we gave was unfair to moteus.** It used settings that a later study replaced. On 48 fresh joints:
 
@@ -84,7 +84,7 @@ We do not own these files. "Tried" means the change worked in the copy.
 
 ## What a commit would hold
 
-At 07:38 UTC, 1,381 files and 32 MB. By 10:31 UTC, 1,710 files. **No file is over 5 MB**; the largest is 1.5 MB. 289 of 742 code files carry no licence line. The repository's own MIT licence covers ours, but a line in each file would survive copying. List: `studies/fresh/audit.py`.
+At 07:38 UTC, 1,381 files and 32 MB. By 10:31 UTC, 1,710 files. **No file is over 5 MB**; the largest is 1.5 MB. On 2026-12-23 the branch holds 2,291 files from the two folders, still none over 5 MB. 289 of 742 code files carry no licence line. The repository's own MIT licence covers ours, but a line in each file would survive copying. List: `studies/fresh/audit.py`.
 
 ## Repeat it
 
@@ -104,14 +104,14 @@ bin/light python3 -B -m unittest tests.test_fresh
 | 48 joints rank Revision E clearly better, so "too few to rank" was unfair to it | The count is right: we got 36 against 46 on other joints. **The conclusion we reject in part:** the gap vanishes with the newer settings, on the same 48 joints |
 | The first command was unfair to moteus | Valid. It now uses the newer settings for both |
 | "48 of 75" is not the state of the project | Valid. Times added |
-| A stranger cannot do it yet | Valid. Title and README say so |
+| A stranger cannot do it yet | Valid then. Committed since, see the finding |
 | The demonstration rewrites tracked files | Valid. Repaired on 2026-12-22 |
 | Run times too short | Valid. Ranges given, with four jobs at once |
 
 ## What this does not show
 
 - **No clean computer was used.** The copy ran in a sandbox on the same Arch Linux system, so a package we did not notice could still be missing from the list. We noticed packages by logging what the tests loaded and started.
-- Our clone was filled up with uncommitted files by hand. It cannot show that a commit will contain everything.
+- Our clone was filled up with uncommitted files by hand. It cannot show that the commit made later contains everything.
 - A stand-in replaced `systemd-run`, which cannot work in the sandbox.
 - We did not run any `fetch` script for data sheets or recordings, nor build the patched firmware. Those skips are untested.
 - Other people were editing the folder. The rows above are different moments. Rerun `suites.py` on a copy when editing stops.

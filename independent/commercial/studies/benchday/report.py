@@ -4,22 +4,34 @@
 import json, re
 from pathlib import Path
 from . import steps
+from .score import DRIVE
 HERE = Path(__file__).resolve().parent; PAGE = HERE.parents[3] / 'docs/independent-commercial/topics/BENCHDAY.md'
-WORDS = dict(r_ohm='Winding resistance', kt='Torque per ampere', rotor_j='Rotor inertia', f0='Fixed gear friction', f1='Friction that grows with load', play='Play', stiffness='Gear stiffness', arm_nm='Arm weight torque', arm_j='Arm inertia', brake_ms='Brake delay', ratio='Gear ratio', beta='Flange against motor torque')
+WORDS = dict(r_ohm='Winding resistance', kt='Torque per ampere', rotor_j='Rotor inertia', f0='Fixed gear friction', f1='Friction that grows with load', play='Play', stiffness='Gear stiffness', brake_nm='Brake torque, where it slipped', brake_held='Brake torque it held (a lower limit)', arm_nm='Arm weight torque', arm_j='Arm inertia', brake_ms='Brake delay', ratio='Gear ratio', beta='Flange against motor torque')
 READ = dict(holding_current_a='Holding current, A', behind_plan_mm='Furthest behind the plan, mm', planned_stop_mm='Planned stop, mm', silent_off_ms='Silent computer: drive lets go, ms', silent_mm='Silent computer: hand moves, mm', peak_v='Highest voltage, V')
 load = lambda s: json.loads((HERE / f'results/{s}.json').read_text()); pc = lambda x: f'{100 * x:.1f} %'
 
 
+SAYS = {'drive misreads': 'Drive misreads its current', 'drive deaf': 'Drive ignores silence'}
+def share(x): return f"{100 * x['at_least']:.1f} to {100 * x['at_most']:.0f} %"
+
+
 def kinds(r):
     k = r['summary']['kinds']; H = ['right refusal', 'stopped, wrong suspect', 'cannot tell', 'silent']; out = ['| Hidden trouble | Machines | Stopped, right suspect named | Stopped, wrong suspect | "Cannot tell" | Passed: missed |', '|---|---:|---:|---:|---:|---:|']
-    for n in sorted(k): out += [f"| {n.capitalize()} | {sum(k[n].values())} | " + ' | '.join(str(k[n].get(h, 0)) for h in H) + ' |'] if n != 'healthy' else []
-    h = k.get('healthy', {}); return '\n'.join(out + ['', f"**Healthy machines: {sum(h.values())}.** Passed {h.get('right pass', 0)}, \"cannot tell\" {h.get('cannot tell', 0)}, stopped for nothing {h.get('needless stop', 0)}."])
+    for n in sorted(k, key=lambda n: (n in DRIVE, n)): out += [f"| {SAYS.get(n, n.capitalize())}{' *' if n in DRIVE else ''} | {sum(k[n].values())} | " + ' | '.join(str(k[n].get(h, 0)) for h in H) + ' |'] if n != 'healthy' else []
+    return '\n'.join(out + ['', '\\* Here "right" means that the kit said the advice to buy is overturned.'])
+
+
+def counts(r):
+    s = r['summary']; h = s['kinds'].get('healthy', {}); f = lambda x: f"{x['bad']} of {x['machines']}. The true share may be {share(x)}"
+    return '\n'.join([f"- **Healthy machines: {sum(h.values())}.** Passed {h.get('right pass', 0)}, \"cannot tell\" {h.get('cannot tell', 0)}, stopped for nothing {h.get('needless stop', 0)}. Not passed: {f(s['healthy_not_passed'])}.",
+        f"- **Trouble that passed unnoticed:** {f(s['trouble_passed'])}.", f"- **Machines with at least one value outside its stated range:** {f(s['machines_with_a_wrong_value'])}. Among the healthy ones {f(s['healthy_with_a_wrong_value'])}.",
+        f"- **Advice to buy overturned although the drive was good:** {f(s['overturned_for_nothing'])}."])
 
 
 def values(r):
     out = ['| Value | Machines | Middle error | Worst error | Typical stated range | Truth outside the range |', '|---|---:|---:|---:|---:|---:|']; v = r['summary']['values']
     for k, w in WORDS.items():
-        if k in v: x = v[k]; out.append(f"| {w} | {x['stated']} | {pc(x['middle_error'])} | {pc(x['worst_error'])} | ±{pc(x['middle_range'])} | {x['wrong']} |")
+        if k in v: x = v[k]; out.append(f"| {w} | {x['stated']} | {pc(x['middle_error']) if x['middle_error'] is not None else '-'} | {pc(x['worst_error']) if x['worst_error'] is not None else '-'} | ±{pc(x['middle_range'])} | {x['wrong']} |")
     return '\n'.join(out)
 
 
@@ -37,14 +49,14 @@ def plan(r=None):
 
 def marks(r=None):
     M = json.loads((HERE / 'marks.json').read_text())['pass']; out = ['| Part | Passes at | Because |', '|---|---|---|']
-    for k, m in M.items(): out.append(f"| {WORDS.get(k, 'Brake torque')} | " + (f"at least {m['low']:g}" if m['high'] == 99 else f"up to {m['high']:g}" if not m['low'] else f"{m['low']:g} to {m['high']:g}") + f" {m['unit']} | {m['why']} |")
+    for k, m in M.items(): out.append(f"| {dict(WORDS, brake_nm='Brake torque').get(k)} | " + (f"at least {m['low']:g}" if m['high'] == 99 else f"up to {m['high']:g}" if not m['low'] else f"{m['low']:g} to {m['high']:g}") + f" {m['unit']} | {m['why']} |")
     return '\n'.join(out)
 
 
 def overturn(r=None): return '\n'.join(['| If the bench shows | Then |', '|---|---|'] + [f"| {x['when'][0].upper() + x['when'][1:]} | {x['means']} |" for x in json.loads((HERE / 'marks.json').read_text())['overturn']])
 
 
-def tables(stream='confirmation'): r = load(stream); return {f.__name__: f(r) for f in (kinds, values, locked, plan, marks, overturn)}
+def tables(stream='confirmation'): r = load(stream); return {f.__name__: f(r) for f in (kinds, counts, values, locked, plan, marks, overturn)}
 def place(text, t):
     for k, v in t.items():
         text, n = re.subn(rf'(<!-- {k} -->\n).*?(\n<!-- end {k} -->)', lambda m: m[1] + v + m[2], text, flags=re.S)

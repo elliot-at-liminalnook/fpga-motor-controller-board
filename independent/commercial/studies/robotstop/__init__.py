@@ -151,3 +151,4 @@ class Bot:
     def trace(self, every=50): self.L.rs_trace(self.b, every)
     def rows(self): n = self.L.rs_rows(self.b, None); o = np.zeros(max(1, n)); self.L.rs_rows(self.b, o.ctypes.data); a = o[:n].reshape(-1, len(ROWS) + 96); z = a[:, len(ROWS):].reshape(-1, 24, 4); return {k: a[:, i] for i, k in enumerate(ROWS)} | dict(q=z[:, :, 0], qd=z[:, :, 1], nm=z[:, :, 2], ask=z[:, :, 3])
     def push(self, t, js, angle=0., lasts=.1, high=.25): a = math.radians(angle); f = js / lasts; self.L.rs_push(self.b, t, lasts, np.array([f * math.cos(a), f * math.sin(a), 0.]), high)
+def version(): return hashlib.sha256(b''.join((HERE / n).read_bytes() for n in ('plant.cpp', '__init__.py')) + b''.join(p.read_bytes() for p in S.SRC)).hexdigest()[:12]

@@ -4,14 +4,14 @@ LEAD
 
 **Nobody may be under or within reach of a powered or raised joint, at any step. That includes you.** Before a hand goes in: arm hanging, supply off, and the meter reads close to 0 V. No stop described here is certified, and none protects people.
 
-Everything here is **our simulation**. The maker's drive program, with our patches, was executed inside it. No motor, gear, brake or drive was touched. Written 2026-12-22.
+Everything here is **our simulation**. The maker's drive program, with our patches, was executed inside it. No motor, gear, brake or drive was touched. Written 2026-12-23.
 
 ## Words
 
 - **Drive:** the board that runs the motor, here a moteus x1. **Flange:** the torque sensor between gear and arm.
 - **Play:** how far the output moves before the gear teeth touch. 17 mrad is 1 degree.
-- **Torque per ampere** (kt): how much the motor pushes for each ampere.
-- **Locked prediction:** [nine readings of this joint](VIRTUALJOINT.md#a-prediction-locked-before-anything-is-bought), written down with a checksum before anything is bought.
+- **Torque per ampere:** how much the motor pushes for each ampere.
+- **Locked prediction:** [ten numbers for this joint](VIRTUALJOINT.md#a-prediction-locked-before-anything-is-bought), written down with a checksum before anything is bought.
 - **Healthy machine:** a simulated joint with ordinary spread between parts and nothing wrong.
 
 ## The day, in order
@@ -23,6 +23,7 @@ Everything here is **our simulation**. The maker's drive program, with our patch
 - **Steps 1 to 6 are done with the arm hanging,** where letting go cannot drop it. Only step 7 lifts it, and only if nothing before said stop.
 - **24 V for steps 0 to 6.** The values do not depend on the voltage.
 - **Connect the clamp before step 3.** A clamp is a resistor that burns returned energy, and a bench supply takes none back. One 70 degree stroke down returns up to 11 J. By hand, 1.9 J already lift the capacitors from 24 to 46 V.
+- **Weigh the arm first.** Weight times the distance to its balance point is a torque you know. It later tells which instrument is wrong, the flange or the drive.
 - **Each step has its own limits** for angle, speed, torque and voltage. Past one, the program closes the brake, lets the motor damp for 60 ms and switches it off.
 - **Nothing moves without a typed sentence for each step.** Without it the program only prints the plan. A test checks that.
 
@@ -34,7 +35,7 @@ Only ordinary ones: the maker's position order, stop, and one question for mode,
 
 **One plain reading, the drive's power (register 0x007), gives both winding resistance and torque per ampere.** At rest all the power is heat. While turning, the rest of it is motion.
 
-**Inductance is not measured.** Our try from the running voltages read about twice the true value, so we took it out. Use the maker's own set-up tool.
+**Inductance is not measured.** Our try from the running voltages read [1.6 to 2.4 times the true value](../../../independent/commercial/studies/benchday/results/inductance.json) on nine of nine machines, and we did not find out why. So the kit does not state it. Use the maker's own set-up tool.
 
 ## Pass marks, written beforehand
 
@@ -54,13 +55,17 @@ A value passes only if its whole range is inside. If the range straddles a mark,
 
 ## The blind rehearsal
 
-A separate program drew each machine and sealed it with a checksum. The kit got only what a bench shows, through another process. Limits were set on development machines. The machines below were new, and were run once.
+A separate program drew each machine and sealed it with a checksum. The kit ran in another process and got only what a bench shows. Rules were set on development and selection machines and then [frozen with checksums](../../../independent/commercial/studies/benchday/results/frozen.json). The 95 machines below were new, and each was run once.
 
 <!-- kinds -->
 
 <!-- end kinds -->
 
-COUNTS
+<!-- counts -->
+
+<!-- end counts -->
+
+COUNTNOTES
 
 ## How good are the values?
 
@@ -80,19 +85,35 @@ LOCKNOTES
 
 ## What the rehearsal changed
 
-CHANGES
+Each became a small test before or with its fix.
+
+| Found while tuning | Now |
+|---|---|
+| The drive ignored a silent robot computer, our stop board stopped the joint after 52 ms, and the kit said "the advice stands" | The drive alone must let go within 25 ms |
+| With a bent flange or an unusual gear the kit still stated arm weight, play and friction, wrongly | Values that rest on an instrument or model just found wrong are not stated |
+| In wide play the arm swung into the teeth and knocked a good brake loose. The kit called the brake weak | A knock is recognised. The kit states what the brake held before |
+| Weak magnets pushed too little to test the brake, and the kit called the brake weak | "Cannot tell" |
+| The drive divides by a smoothed supply reading, so its power was off by some percent while the supply climbed | Corrected from the raw reading, register 0x00d |
+| Flange and drive disagreed, and the kit could not say which was wrong | The weighed arm decides |
 
 ## Run it
 
 From the repository root:
 
     python3 -B -m independent.commercial.studies.benchday.steps                    # the plan, sends nothing
-    python3 -B -m independent.commercial.studies.benchday.build                    # once, about a minute
+    python3 -B -m independent.commercial.studies.benchday.build                    # once, one to two minutes
     independent/commercial/studies/benchday/lane.sh development 6000 healthy 'weak brake'      # rehearse on two machines
     python3 -B -m independent.commercial.studies.benchday.judge independent/commercial/build/benchday/development/6000
 
-The link to a real drive is [hardware.py](../../../independent/commercial/studies/benchday/hardware.py). **It has never met a drive.** It also needs two small functions from you: one that switches the brake coil, one that reads the two sensors.
+The confirmation again: `batch.sh confirmation independent/commercial/studies/benchday/confirmation.txt`, then `score confirmation` and `report`.
+
+The link to a real drive is [hardware.py](../../../independent/commercial/studies/benchday/hardware.py). **It has never met a drive.** A test sends its orders to a made-up drive and reads the answers with the maker's own library. It also needs two small functions from you: one that switches the brake coil, one that reads the two sensors.
 
 ## What this does not show
 
-NOTSHOWN
+- **Real hardware.** The hidden machines come from the same kind of model as the fits, except the "other form" ones. The small errors above are therefore a best case.
+- **Trouble we did not think of.** We chose the thirteen kinds and their sizes. Two troubles at once were not played.
+- **That a pass means safe.** A pass says that the parts match their labels within the marks, on this one joint, on one day.
+- **The stop board, precharge, heat or long running.** The day lasts seconds of motion. The winding does not get hot.
+- **Three of the ten locked numbers.** They need a frozen drive program, and no ordinary message can freeze it.
+- **Whether a real supply, 1 ms message timing and two sensors behave like ours.** Step 0 shows some of it.

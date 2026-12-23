@@ -1,24 +1,6 @@
 {
- "label": "trial by hand in a closed-off folder: empty home, only Arch Linux packages, network for the locked sources; branch independent-commercial at ff8195c7 plus studies/fresh2; 2026-12-22",
- "computer": "16 threads, load average 60 to 99 from other work. The compiler ran at the lowest priority on one thread",
- "small_copy": {
-  "clone": "shallow, sparse, blob:none, from a copy on the same computer, not over the public address",
-  "clone_s": 4.4,
-  "git_mb": 12,
-  "before_build_mb": 57,
-  "after_build_mb": 164,
-  "fetch_s": 19,
-  "compile_s": 317,
-  "watch_s": 28,
-  "total_s": 369,
-  "minutes_shown": 6,
-  "exit_code": 0,
-  "moved_mm": 101.834,
-  "by_hand_mm": 102.7,
-  "later_runs_s": 7,
-  "note": "The stored run gives 101.689 mm: the joint in the working folder is newer than the branch. With the newer joint files the same copy gives the figure in with_newer_joint_mm",
-  "with_newer_joint_mm": 101.689
- },
+ "label": "trials by hand in a closed-off folder: empty home, only Arch Linux packages, network for the locked sources. Copies were made from the same computer, not over the public address",
+ "computer": "16 threads. The compiler ran at the lowest priority on one thread",
  "broke": [
   {
    "what": "A zip file or `git archive` copy: the old setup script stops, because it reads old commits",
@@ -34,11 +16,66 @@
   },
   {
    "what": "Nine files hold one person's folder names. Two builds read the place of a library from there",
-   "now": "`start.py` goes around it. The files still need repair"
+   "now": "`start.py` goes around it. `fix_paths.py` repairs them. It was tried on a copy and is not yet applied"
   },
   {
-   "what": "Our own new script failed on its first fresh start: one import was missing",
-   "now": "Repaired, with a test"
+   "what": "Our own new scripts failed twice: one import was missing, and a file called `numbers.py` hid a part of Python",
+   "now": "Repaired, with tests"
   }
- ]
+ ],
+ "busy_day": {
+  "when": "2026-12-22",
+  "branch": "ff8195c7, with studies/fresh2 added by hand",
+  "load": "60 to 99",
+  "total_s": 369,
+  "minutes_shown": 6,
+  "fetch_s": 19,
+  "compile_s": 317,
+  "exit_code": 0,
+  "moved_mm": 101.834
+ },
+ "small_copy": {
+  "when": "2026-12-23",
+  "branch": "f9445748, nothing added",
+  "load": "8 to 9",
+  "clone_s": 7.4,
+  "git_mb": 12,
+  "git_mb_when_the_server_ignores_the_filter": 392,
+  "files_mb": 48,
+  "after_build_mb": 167,
+  "fetch_s": 8,
+  "compile_s": 21,
+  "total_s": 34,
+  "exit_code": 0,
+  "moved_mm": 102,
+  "planned_mm": 63,
+  "by_hand_mm": 103,
+  "later_runs_s": 5
+ },
+ "repaired_copy": {
+  "when": "2026-12-23",
+  "branch": "f9445748 after studies/fresh2/fix_paths.py --write",
+  "fetch_s": 6,
+  "compile_s": 27,
+  "exit_code": 0,
+  "moved_mm": 102
+ },
+ "full_copy": {
+  "when": "2026-12-23",
+  "branch": "4b6f5a2, nothing added",
+  "clone_s": 12,
+  "git_mb": 430,
+  "files_mb": 243,
+  "exit_codes": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "setup_s": 72,
+  "compare_s": 21,
+  "virtual_joint_s": 12,
+  "robot_demo_s": 35,
+  "compare": "12 of 12 and 12 of 12, as the README says"
+ }
 }

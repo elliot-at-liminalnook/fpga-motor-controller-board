@@ -179,7 +179,11 @@ void sb_step(sb *s, const sb_raw *in, sb_out *out) {
     if (x->ang_new && x->ang_period >= 40000u && x->ang_period <= 45000u && x->ang_high < x->ang_period) {      /* 42.5 MHz counts: 0.94 to 1.06 ms */
       const uint32_t code = ((uint32_t)x->ang_high * 4119u + x->ang_period / 2u) / x->ang_period; if (code >= 15u && code <= 4112u) { angle = (float)(int32_t)(code - 16u) * (TAU_F / 4096.f); fresh_angle = 1; w->ang_age = 0; }
     }
+#ifdef SB_OLD_PHASE
     const int alive = w->have ? w->ang_age < 5 : fresh_angle;
+#else
+    const int alive = fresh_angle || (w->n_ang && w->ang_age < 5);                           /* the watcher looks every other step. A chip whose pulses always came in the steps between was never seen at all */
+#endif
     if (fresh_angle) {                                                                       /* speed over the last six samples, only to see whether a stopped joint still turns */
       const float was = w->n_ang ? w->a_vel[0] : angle; for (int k = 5; k; --k) { w->a_vel[k] = w->a_vel[k - 1]; w->t_vel[k] = w->t_vel[k - 1]; } w->a_vel[0] = was + wrap(angle - was); w->t_vel[0] = in->now_us; if (w->n_ang < 6) { ++w->n_ang; }
       if (mag(w->a_vel[0]) > 1000.f) { w->n_ang = 1; w->a_vel[0] = angle; w->rested = 0; }
@@ -195,8 +199,8 @@ void sb_step(sb *s, const sb_raw *in, sb_out *out) {
     { const float lead = volts_of(x->reset, 6.6f), v3 = volts_of(x->logic, 6.6f); f.reset_high = lead > .99f; f.reset_odd = lead < c->ratio_low * 3.3f || lead > c->ratio_high * 3.3f; f.logic_odd = v3 < 2.9f || v3 > 3.6f; }
     { const float a = volts_of(x->brake, 6.6f); f.coil = d->n_open < c->settle || d->stage != S_RUN ? COIL_OK : a > c->short_a ? COIL_SHORT : a > c->hot_a ? COIL_HOT : a < .4f ? COIL_NONE : COIL_OK; }
     f.watch = w->kind; f.why = w->why; f.pull = w->pulled; f.open_ask = s->open_ask[i]; f.warm = w->armed && w->warm > 150;
-    /* after a stop: how far does it get? A loaded arm rings on its gear for a while, so not how fast. 60 ms after a pause, 45 ms after a reset */
-    const uint32_t calm = d->stage == S_RESET ? T_HOLD : 120u; f.drift = 0; if (d->n_closed > calm && alive && w->n_ang) { if (!w->rested) { w->rest = w->a_vel[0]; w->rested = 1; } f.drift = mag(w->a_vel[0] - w->rest) > .5f * c->track; } else if (d->n_closed <= calm) { w->rested = 0; }
+    /* after a stop: how far does it get? A loaded arm rings on its gear for a while, so not how fast. 60 ms after a pause, 45 ms after a reset. A drive let go against its closed brake is looked at from its first angle on */
+    const uint32_t calm = d->stage == S_RESET ? T_HOLD : 120u; const int rest = d->n_closed > calm || d->stage == S_READY; f.drift = 0; if (rest && alive && w->n_ang) { if (!w->rested) { w->rest = w->a_vel[0]; w->rested = 1; } f.drift = mag(w->a_vel[0] - w->rest) > .5f * c->track; } else if (!rest) { w->rested = 0; }
     sb_joint(d, &f, &b);
     if (d->stage == S_READY && was != S_READY) { z = (uint8_t *)w; for (uint32_t k = 0; k < sizeof *w; ++k) { z[k] = 0; } }      /* a new start: the watcher must warm up again before any brake opens */
     idle &= d->stage == S_OFF || d->stage == S_LIMP || d->stage == S_RESET; cut |= d->cut; ++done;

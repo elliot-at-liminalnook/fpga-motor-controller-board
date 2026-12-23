@@ -67,14 +67,17 @@ def develop(role, name, shot, zero, faults=(), asked=None):
     return run
 
 
+def stamp(): return time.strftime('%Y-%m-%d %H:%M', time.gmtime())
+
+
 def number(name, value, unit, digits=1): return dict(name=name, value=round(float(value), 4), unit=unit, digits=digits)
 
 
 def judge(run, r, good, zero, joint=0, free=None):
     """Distances and the outcome, by the same scorer as topics/VIRTUALJOINT.md."""
     z = scoring.score(r, good, joint=joint, t0=zero); a = [number('hand moved after the zero moment', z['moved_mm'], 'mm')]
-    if good is not None and good is not r: a.append(number('of that, further than in the healthy stop', z['beyond_healthy_mm'], 'mm'))
     acted = r.stopped_t is not None and r.stopped_t >= zero - 1e-9
+    if good is not None and good is not r and acted: a.append(number('of that, further than in the healthy stop', z['beyond_healthy_mm'], 'mm'))
     if free is not None:
         T, R = free.trace, r.trace; k = (R['t'] >= zero) & (R['t'] <= T['t'][-1]); a.append(number('furthest from the same run with nothing broken', 1e3 * r.machines[joint]['load']['hand_m'] * abs(R[f'j{joint}.q'][k] - play.np.interp(R['t'][k], T['t'], T[f'j{joint}.q'])).max(), 'mm'))
     run['numbers'] = a; run['end'] = 'stopped and held' if z['held'] else 'NOT stopped' if acted else 'nobody stopped it'
@@ -96,12 +99,12 @@ def trio(name, title, look, job, m, t, faults=(), ask=None, near=None, end=None,
     z = judge(runs[0], a[0], b[0], t, joint, c and c[0])
     if b is not a: runs.append(develop('healthy stop', 'Healthy stop', b, t, asked=at)); judge(runs[-1], b[0], None, t, joint)
     if c: runs.append(develop('nothing broken', 'Nothing broken', c, t)); runs[-1]['end'] = 'finished its work' if c[0].stopped_t is None else 'stopped for nothing'
-    return recording(name, title, look, runs, m, zero_is, {**(made or {}), 'made_utc': time.strftime('%Y-%m-%d %H:%M', time.gmtime())}, view), z
+    return recording(name, title, look, runs, m, zero_is, {**(made or {}), 'made_utc': stamp()}, view), z
 
 
-def from_table(name, unit, case, stream='confirmation', of=16, **k):
-    """The run behind one row of joint/cases/results/level1-confirmation.json: the same machine, moment and fault size."""
-    s = play.strikes(stream, of)[unit]; m = play.machine(stream, unit, s.state); c = CASES[case]; f = play.aim(c, s, stream); ask = None if math.isnan(c.ask_stop) else s.t + c.ask_stop
+def from_table(name, unit, case, stream='confirmation', of=16, asks=True, **k):
+    """The run behind one row of joint/cases/results/level1-confirmation.json: the same machine, moment and fault size. asks=False leaves out the planned stop that follows the fault there."""
+    s = play.strikes(stream, of)[unit]; m = play.machine(stream, unit, s.state); c = CASES[case]; f = play.aim(c, s, stream); ask = None if math.isnan(c.ask_stop) or not asks else s.t + c.ask_stop
     return trio(name, job=work.JOBS[s.job], m=[m], t=s.t, faults=f, ask=ask, near=work.NEAR.get(s.state), end=s.t + play.AFTER, settle=play.SETTLE, made=dict(row=dict(case=case, machine=unit, stream=stream), job=s.job, state=s.state, at_s=s.t), **k)
 
 

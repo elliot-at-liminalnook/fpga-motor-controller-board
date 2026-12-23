@@ -2,7 +2,7 @@
 
 **Five tests on one bought drive and one finger-size motor could answer the three reasons still given for a custom controller.** They need about $1,168 of equipment and 68.5 hands-on hours. At the project's $45 an hour that is about $4,250 in all ($3,786–5,208).
 
-**Nobody may be under or within reach of a powered joint, at any step. That includes you.** Before a hand goes in: supply off, and the meter reads close to 0 V. No stop described here is certified, and none protects people.
+**Nobody may be under or within reach of a powered joint, at any step. That includes you.** Before a hand goes in: the arm rests on its lower stop, the supply is off, and the meter reads close to 0 V. **With the power off nothing holds a raised arm: it falls.** No stop described here is certified, and none protects people.
 
 **Start with test 4, noise, on a moteus c1.** It costs **$298 and 12 hours**, or $838 with labour, and needs no motor. **Follow [First joint, part A](topics/FIRSTJOINT.md#checklist-for-a-beginner-in-order) for it, and take the verdict from the program there.** This page's program gives no verdict on a c1. Our [finger studies](TASKS.md) turn on that one unknown number. The rest of this plan is priced with a larger drive, the n1.
 
@@ -20,7 +20,7 @@
 
 ## What to do, in order
 
-*Changed on 2026-12-22: the five questions above now come first and the c1's noise second.*
+*Changed on 2026-12-22: the five questions above now come first and the c1's noise second. Corrected on 2026-12-23: the safety rules now say that a raised arm falls when the power goes off.*
 
 **Why noise goes first although the table puts it fourth.** The table ranks each test by how much it should reduce doubt about the **final decision** for one drive, per dollar and hour. It does not count that several of our own studies are waiting for the c1's noise. In simulation, going from 0.6 to 2.1 converter steps took moteus from 11 of 12 finger units to 1 of 12. "Added" leaves out anything an earlier test already paid for.
 
@@ -60,7 +60,7 @@
 
 These are our engineering rules for a first-timer, not a safety certificate. If a step is unclear, stop and ask someone with motor-drive experience.
 
-**Nobody may be under or within reach of a powered joint, at any step. That includes you.** Before a hand goes in: supply off, and the meter reads close to 0 V. No stop described here is certified, and none protects people. Mount the supply switch where you can reach it from outside the joint's reach. Hold weights, scales and pads with clamps, never by hand.
+**Nobody may be under or within reach of a powered joint, at any step. That includes you.** Before a hand goes in: the arm rests on its lower stop, the supply is off, and the meter reads close to 0 V. **With the power off nothing holds a raised arm: it falls.** No stop described here is certified, and none protects people. Mount the supply switch where you can reach it from outside the joint's reach. Hold weights, scales and pads with clamps, never by hand.
 
 1. **Practise soldering first.** Motor wires need a hot iron, a wide tip and extra flux. The maker warns that poor joints cause voltage spikes that can damage the drive. Buy the power lead ready-made.
 2. **Check plus and minus three times with the meter.** The drive has **no reverse-polarity protection**.
@@ -70,7 +70,7 @@ These are our engineering rules for a first-timer, not a safety certificate. If 
 6. **Calibrate the bare motor.** Take the lever and stops off, fit the guard and keep hands clear. The motor **spins fast in both directions** and must turn freely. The maker's limited-rotation option still turns it a full turn each way. Refit the lever afterwards.
 7. **Set the drive's own current limit.** The supply's limit does not protect you, as the example below shows. Check the force with a spring scale that is clamped to the bench.
 8. **Never use raw or direct-current mode with a motor attached.** In the pinned firmware the command timeout works only in position and stay-within-bounds modes. If the computer hangs, the last current stays on. Command torque through position mode with all three gain scales at zero and a 0.1 s timeout.
-9. **Set `servo.timeout_mode` to 0, "stopped".** The default instead damps the motor with up to 5 N·m. Then command a very small torque, pull the data cable **at the computer's end, out of the joint's reach**, and see that torque stops. This is the only cable you may pull with the power on. Repeat every session.
+9. **Set `servo.timeout_mode` to 0, "stopped".** The default instead damps the motor with up to 5 N·m. Then command a very small torque, pull the data cable **at the computer's end, out of the joint's reach**, and see that torque stops. This is the only cable you may pull with the power on. **Do this with no weight on the arm and the arm on its lower stop:** when the drive lets go, a raised arm falls. Repeat every session.
 10. **Test the supply switch before every session.** Clamp the motor, wear eye protection and never leave it powered alone. Stay at or below 24 V.
 11. **Use the bench supply for every test. Never a bare lithium pack.** A battery has no current limit. A short can melt wires and start a fire. The one exception is the second c1 recording, with no motor, on a small sealed battery with a fuse ([rules](topics/FIRSTJOINT.md#the-second-recording-on-a-battery)).
 

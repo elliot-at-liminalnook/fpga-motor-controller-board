@@ -82,7 +82,7 @@ Compare rows with the same protection. The first two rows have only the branch c
 
 **The gap:** as delivered, no moteus or RobStride drive has an outside stop that is independent of its processor. On moteus the wire is already there. **Holding the processor's reset pin low should turn off all six power transistors**, even if the program has frozen ([cut-off study](VETO.md)). It has not been tested on a board.
 
-**The proposal is one card per supply branch, plus a reset lead to each moteus drive.** Seven cards serve 24 joints: one for eight fingers, two for four arms each, and four for two heavy joints each. The busiest branch draws 54 A by our calculation, against a 60 A design target.
+**The proposal is one card per supply branch, plus a reset lead to each moteus drive.** Seven cards serve 24 joints: one for eight fingers, two for four arms each, and four for two heavy joints each. The busiest branch drew 54 A with our first motors. **With the motors [Package](topics/PACKAGE.md) chose, two heavy joints can peak at 77 A on an empty battery, above this card's 60 A target** ([short circuits](topics/SHORT.md)). Raise the target, or do not let both joints peak together.
 
 | Job | Parts | Reaction, from the datasheet | Source |
 |---|---|---|---|
@@ -90,10 +90,10 @@ Compare rows with the same protection. The first two rows have only the branch c
 | Cut the branch | TPS48111-Q1 driver, four CSD19532Q5B transistors. **Unproven**, see below | 1 µs on command, 1.6 µs on a short | SLUSEE5E p. 10 |
 | Hold the voltage down | TLV3202 comparator, UCC27517 driver, **1.0 Ω** resistor (was 1.5 Ω, see below) | 55 ns plus 13 ns. We allow 5 µs with filtering | TLV3202 p. 5, UCC27517 p. 1 |
 | Notice a dead supervisor | SN74LVC1G123 timer that must be kept alive | 1 ms | p. 15 |
-| Drop the brakes | Own brake switches, opened by the trip latch | about 20 ms, set by the brake | project's Mayr table |
+| Drop the brakes | Own brake switches, opened by the trip latch | 24 to 32 ms with the coil clamp we chose, 90 ms or more with a plain diode. The maker's 20 ms needs up to 1,200 V on the coil | [stop board](topics/STOPBOARD.md) |
 | Decide | MSPM0G3507 processor reading the output sensors and bus | set by our firmware | not tested |
 
-**The reset lead is the main stop, because a branch cut is slow and does not always work.** This is what a stuck full-torque fault does to the heavy example joint, with gravity helping it:
+**The reset lead is the main stop, because a branch cut is slow and does not always work.** This is what a stuck full-torque fault does to the heavy example joint, with gravity helping it. **Ending torque does not stop the joint.** Once the motor lets go, the load falls freely until the brake grips. The last two columns show how far it turns in all.
 
 | Stop | Torque ends after | Speed added | Travel from rest until the brake holds | Travel if already lowering at 6.25 rad/s |
 |---|---:|---:|---:|---:|
@@ -102,7 +102,19 @@ Compare rows with the same protection. The first two rows have only the branch c
 | Branch cut with drain resistor | 8 ms | 2.1 rad/s | 11° | **Torque does not end** |
 | Branch cut as the backup, 3 ms after a reset | 11 ms | 2.9 rad/s | 16° | **Torque does not end** |
 
-These are our calculations. All rows but Everest's include 1 ms to notice a dead supervisor. None includes the time to notice a bad drive. If the drive reports the fault itself, that is about 1 to 3 ms. If the watcher must find it alone, it is 9 to 65 ms ([protection](PROTECTION.md)), longer than any stop here, so faster noticing matters more than the choice of stop. If torque is simply lost, the joint still falls about 2–4° from rest, or 40° if it was already lowering.
+**These distances assume a 20 ms brake and are too short.** With the 24 to 32 ms we now expect, the same calculation gives:
+
+| Stop | From rest | Already lowering |
+|---|---:|---:|
+| Reset lead | 4.5 to 7.6° | 48 to 58° |
+| Everest certified input | 11 to 15° | 64 to 76° |
+| Branch cut with drain resistor | 13 to 18° | Torque does not end |
+| Branch cut as the backup | 18 to 24° | Torque does not end |
+| Torque simply lost | 3.6 to 6.3° | 45 to 54° |
+
+Never fit only a plain diode across the brake coil. The brake then grips after 90 to 108 ms.
+
+These are our calculations. All rows but Everest's include 1 ms to notice a dead supervisor. None includes the time to notice a bad drive. If the drive reports the fault itself, that is about 1 to 3 ms. If the watcher must find it alone, it is 9 to 65 ms ([protection](PROTECTION.md)), longer than any stop here, so faster noticing matters more than the choice of stop. With a 20 ms brake, simply losing torque costs about 2–4° from rest, or 40° if the joint was already lowering.
 
 - **The brake sets the travel while lowering.** We assume the 28.8 N·m that one Mayr size 80 motor brake gives at this joint. [Protection](PROTECTION.md) assumes 37.8 N·m and gets 26° where we get 40°. Choose the brake for a joint that is already moving down. **More gearing helps:** the same 4 N·m motor brake at 14:1 gives 4 × 14 × 0.9 = 50.4 N·m by the same sum. That is above the 37.8 N·m Protection needs. **But do not count on it after a hard landing:** in our [landing test](topics/REVENEW.md) it caught the leg in 9 of 9 cases at 1.28 m/s and in only 1 of 9 at 1.4 m/s. Our totals already charge $60 for that brake, an estimate without a quote. It holds nothing if the gear breaks.
 - **The cut must wait 3 ms after the reset.** Cut together, a stuck drive can push the rail over 200 V ([reset stop](topics/RESETSTOP.md)). The parts list has no part for this delay yet.
@@ -110,7 +122,7 @@ These are our calculations. All rows but Everest's include 1 ms to notice a dead
 - **The brakes need their own switch-off.** Mayr's brakes stay open on 8 V (B.8981.EN p. 15), so a supply stuck near 16 V may not release them.
 - **The arm branch takes 15 ms** (12 with r4.11 drives), which adds up to 3.8 rad/s and 1.7°. That misses the 7–11 ms our [blind check](../../independent/commercial/replication/cutoff/COMPARE.md) chose as a limit. Those limits are ours, not an owner requirement.
 - **Keep the cut anyway.** Reset cannot stop a drive with a shorted transistor or a failed gate driver. Without the drain resistor, a stalled finger could keep pushing for 157 ms after a cut.
-- **Lower the drive's own current trip.** The driver chip on moteus can turn its transistors off without the processor. One saved value sets the level, and the maker's is too high to help. **Measure your board's trip first.** *Corrected on 2026-12-22:* at the lowest level, harsh healthy work would trip many simulated drives ([current check](topics/CURRENTCHECK.md)).
+- **Do not lower the drive's own current trip until you have measured where your board trips.** The driver chip on moteus can turn its transistors off without the processor, and one saved value sets the level. The maker's level is too high to help. At the lowest level, 173 of 200 simulated x1 machines and all 200 n1 machines could trip in harsh but healthy work ([current check](topics/CURRENTCHECK.md)). A tripped drive lets go of its load.
 
 **Which drives have a joint stop:** all moteus boards, by plugging in a lead. The ST board needs a soldered wire and takes about 0.06 ms. Everest has a certified input. We found no RobStride schematic and did not check the bus servos, so those joints rely on the slower branch cut. **Check pin 2 with a meter first:** the maker's drawings for r4 and n1 call it ground, while the design files call it reset.
 
@@ -140,7 +152,7 @@ A fault tree lists the combinations of failures that lead to harm. The rates are
 
 | Failure | What happens | Answer |
 |---|---|---|
-| Cut transistor stuck on | Branch cannot be cut. The drain resistor would take 953 W from the battery | Open the main contactor. Fuse and thermal cut-out on the resistor |
+| Cut transistor stuck on | Branch cannot be cut. The 1.0 Ω drain resistor would take about 1,430 W from a full battery | Open the main contactor. Fuse and thermal cut-out on the resistor |
 | Supervisor stops | Timer lapses in 1 ms, drives reset, brakes drop, branch cuts 3 ms later | Safe, but a load needs its brake |
 | Reset lead broken | That drive can still run | Test at every start. The branch cut is the backup |
 | Supervisor runs but decides wrongly | Nothing cuts | Biggest remaining weakness. Test every start |
@@ -197,7 +209,7 @@ Open choices come first. **Closed parts are listed for cost only.**
 |---|---|---|---|
 | Finger, light grasping | **Undecided.** moteus c1, $69, is the open choice | Bus servo with a force sensor. For the full 0.70 N·m job: HLS3915M first (about $650 for a 16-joint hand), then STS3215 7.4 V ($320) or XM430-W350 ($5,040) ([servo study](topics/MULTIAXIS.md)). XL330 only for [light touch](topics/FINGERS.md) | The c1's current noise is unmeasured |
 | Finger, fast contact | **Undecided.** moteus c1 | RobStride 00, but it weighs 310 g | That a sensor over the bus reacts quickly enough |
-| Arm | moteus n1 with fan and reset lead, geared 14:1. x1 also works, and the shoulder needs it with an M8325s if the arm holds about 1 kg out in front ([Package](topics/PACKAGE.md)). r4.11, $94, only with the 1.0 Ω clamp and only if it can never fail: the r4.11's limit is 44 V, and the backup diodes hold 52.9 V | RobStride 02, $145, 7 N·m rated, 17 peak. No known joint stop, and we have not run it | The cost: our totals use the r4.11. With x1 on the arms a robot costs about $590 more |
+| Arm | moteus n1 with fan and reset lead, geared 14:1. **Before an n1 runs at this voltage, use `moteus_tool` to update it to firmware 1.1 or newer.** Older firmware switched its transistors too hard, and the maker saw damage mostly at 36 V and up ([evidence](EVIDENCE-DRIVES.md)). x1 also works, and the shoulder needs it with an M8325s if the arm holds about 1 kg out in front ([Package](topics/PACKAGE.md)). r4.11, $94, only with the 1.0 Ω clamp and only if it can never fail: the r4.11's limit is 44 V, and the backup diodes hold 52.9 V | RobStride 02, $145, 7 N·m rated, 17 peak. No known joint stop, and we have not run it | The cost: our totals use the r4.11. With x1 on the arms a robot costs about $590 more |
 | Heavy, full project speed | moteus x1 with fan and reset lead. We sized it at 14:1. **Start at 15:1**, because no 14:1 gear was found, and go to 12:1 only after two motor measurements ([leg ratio](topics/LEGRATIO.md)). 8.5:1 is enough for the drive's heat, but not for the motor | RobStride 04 | Motor heat and lost torque, neither measured. For the drive at 8:1, the project's model cuts a 60 A, 200 ms burst to 49 A. [Our later study](topics/THERMAL.md) passes it in the expected case |
 | Heavy, slower | The same x1 | RobStride 04, $255, 28.5 N·m standing, 120 peak. No known joint stop | For the RobStride: battery voltage. Unloaded speed scales to about 109 rpm on an empty nine-cell battery, and the project asks for 115 rpm |
 | Heavy, over people | No open choice is certified. x1 with reset lead, stop card and a brake is the open attempt | Certified torque-off drive **and** a brake | That a certified drive makes a safe joint. The brake and robot still need assessment |
@@ -228,4 +240,4 @@ bin/light python3 -B architecture/model.py
 bin/light python3 -B -m unittest tests.test_architecture
 ```
 
-Results are in [audit.json](../../independent/commercial/architecture/audit.json), [model.json](../../independent/commercial/architecture/model.json) and [supervisor.json](../../independent/commercial/architecture/supervisor.json). Downloaded datasheets are listed with hashes in [receipts.json](../../independent/commercial/architecture/receipts.json). Corrected 2026-12-22 after two blind re-checks, and again 2026-12-22 04:34 UTC to add faults while lowering and the delayed cut.
+Results are in [audit.json](../../independent/commercial/architecture/audit.json), [model.json](../../independent/commercial/architecture/model.json) and [supervisor.json](../../independent/commercial/architecture/supervisor.json). Downloaded datasheets are listed with hashes in [receipts.json](../../independent/commercial/architecture/receipts.json). Corrected 2026-12-22 after two blind re-checks, and again 2026-12-22 04:34 UTC to add faults while lowering and the delayed cut. Corrected 2026-12-23 after a reader's review: slower brake, 77 A branch, 1.0 Ω resistor power, the current-trip advice and the n1 firmware warning. The slower-brake distances come from `supervisor.fall` with `brake_s` at 0.024 and 0.032. They are not in supervisor.json.

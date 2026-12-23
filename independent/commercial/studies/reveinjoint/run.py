@@ -83,10 +83,17 @@ def piece(a):
 def folder(stream, name): f = frozen()['files']; d = adapter.OUT / f"runs-{stream}-{f['joint'] + '-' + hashlib.sha256(json.dumps(SENSE).encode()).hexdigest()[:6] if name.startswith('bought') else f['all']}"; d.mkdir(parents=True, exist_ok=True); return d      # the bought drive does not depend on our files
 
 
+def wrap():
+    """bin/heavy gives its job four threads, so inside it four pieces run directly. Anywhere else each piece queues at bin/light."""
+    try: inside = Path(os.readlink('/proc/self/fd/9')).parent.name == 'slots'
+    except OSError: inside = False
+    return ['timeout', '3000', 'nice', '-n', '19'] if inside else [str(N.TOP / 'bin/light')]
+
+
 def small(d, a):
     f = d / (hashlib.sha256(json.dumps(a).encode()).hexdigest()[:16] + '.json')
     if not f.exists():
-        z = frozen(); r = sp.run([str(N.TOP / 'bin/light'), sys.executable, '-B', '-m', ME, 'piece', json.dumps(a)], cwd=adapter.OUT / z['folder'], env={**os.environ, 'RTIMEOUT': '3000'}, capture_output=True, text=True)
+        z = frozen(); r = sp.run([*wrap(), sys.executable, '-B', '-m', ME, 'piece', json.dumps(a)], cwd=adapter.OUT / z['folder'], env={**os.environ, 'RTIMEOUT': '3000', 'OPENBLAS_NUM_THREADS': '1', 'OMP_NUM_THREADS': '1', 'MKL_NUM_THREADS': '1'}, capture_output=True, text=True)
         if r.returncode: raise RuntimeError(f'{a}\n{r.stderr[-1500:]}')
         x = json.loads(r.stdout.splitlines()[-1])
         if x['files'] != z['files']: raise RuntimeError(f"not the frozen files: {x['files']}, {z['files']}")

@@ -35,7 +35,7 @@ Figures are average absolute errors. Percentages beside them are shares of the a
 
 - **While moving,** the same method removed 45–69% on servos and 66–83% on the robot.
 - **Physics first is the safe choice.** On the servos, trees, networks and Gaussian processes on their own were all worse than physics plus a correction. On the ankles, trees alone came close, and beat physics plus network in roll.
-- **We chose the network on the servos, and it was not best everywhere.** Physics plus decision trees did better on both hips and both ankle rolls: 49%, 36%, 56% and 49%. With few recordings, prefer the simpler correction.
+- **We chose the network on the servos, and it was not best everywhere.** On new motions, physics plus decision trees did better on 6 of the 9 joints: both hips and both ankle rolls (49%, 36%, 56% and 49%), left ankle pitch (74% against 71%) and XM430 (32% against 30%). The error ranges overlap on all nine. *Corrected on 2026-12-23:* we had left out the last two. With few recordings, prefer the simpler correction.
 - **A heavier weight than any in training** still worked: 41%, 66% and 63% removed.
 - **Correcting while running** helped by 7–11% on servos and 11–23% on ankles. It needs the true torque, half a second late, so it needs a joint sensor.
 

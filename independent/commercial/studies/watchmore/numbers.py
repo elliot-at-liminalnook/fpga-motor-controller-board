@@ -33,7 +33,7 @@ def tally(rows):
     x = scoring.exact(sum(any(r[2]) for r in rows), n); return dict(out, any=dict(x, per_hour_at_most=-math.log1p(-x['at_most']) / (h / n)))
 
 
-def hours(machines=1000, days=12):
+def hours(machines=1000, days=60):
     c = chosen(); rows = many('confirmation', HOURS0['confirmation'], machines, c, chunk=10, days=days); save('hours', dict(stamp(), what='healthy work in quick.c, fresh machines', **tally(rows), stopped=[[r[0], [NAMES[k] for k, f in enumerate(r[2]) if f]] for r in rows if any(r[2])]))
 
 
@@ -55,6 +55,18 @@ def replay(H, c, times=200, seed=1):
             for k, i in enumerate(f):
                 if i >= 0: stops[NAMES[k]] += 1; hit.add((r['machine'], NAMES[k]))
     return dict(hours=secs / 3600, machines=len({r['machine'] for r, _ in H}), runs=len(H), draws=times, stops=dict(stops), machines_hit=sorted(hit))
+
+
+def drifted(H, c, offs=(-6., -4., -2., 2., 4., 6.)):
+    """The recorded healthy readings of the big model with a force sensor whose zero is off by so many N.m. -> machines the force rule would stop."""
+    g = NAMES.index('force and motor torque disagree'); out = []
+    for o in offs:
+        hit = set()
+        for r, h in H:
+            x = h[:len(h) if not r['stopped'] else int(np.searchsorted(h[:, 0], (r['at_s'] or 0) - 2e-3))].copy(); x[:, 6] += o
+            if len(x) and R.over(x, c)[0][g] >= 0: hit.add(r['machine'])
+        out.append(dict(off_nm=o, stopped=len(hit), machines=len({r['machine'] for r, _ in H})))
+    return out
 
 
 def frozen_force(H, c, seed=2):
@@ -98,7 +110,7 @@ def score(d):
         n = len(h) if not r['stopped'] else int(np.searchsorted(h[:, 0], (r['at_s'] or 0) - 2e-3)); f, near = R.over(h[:n], c); healthy.append(dict(machine=r['machine'], job=r['job'], state=r['state'], seconds=n * 1e-3, today=r['why'] if r['stopped'] else None, new=[NAMES[k] for k, i in enumerate(f) if i >= 0], near=near.round(3).tolist(), off_plan_mm=r.get('off_plan_mm')))
     m = collections.defaultdict(lambda: [0, 0])
     for r in healthy: m[r['machine']][0] += r['today'] is not None; m[r['machine']][1] += bool(r['new'])
-    save('score', dict(stamp(), directory=d.name, faults=pairs, healthy=healthy, healthy_summary=dict(runs=len(healthy), hours=sum(r['seconds'] for r in healthy) / 3600, today=scoring.exact(sum(a > 0 for a, _ in m.values()), len(m)), new=scoring.exact(sum(b > 0 for _, b in m.values()), len(m))), replay=replay(H, c), frozen_force=frozen_force(H, c)))
+    save('score', dict(stamp(), directory=d.name, faults=pairs, healthy=healthy, healthy_summary=dict(runs=len(healthy), hours=sum(r['seconds'] for r in healthy) / 3600, today=scoring.exact(sum(a > 0 for a, _ in m.values()), len(m)), new=scoring.exact(sum(b > 0 for _, b in m.values()), len(m))), replay=replay(H, c), drifted=drifted(H, c), frozen_force=frozen_force(H, c)))
 
 
 if __name__ == '__main__':

@@ -11,7 +11,7 @@ Written 2026-12-22 07:10 UTC, corrected 08:52 UTC after an independent review ([
 | Bought drive on the same task | Nothing | Our main point stands |
 | Fast 60 kHz loop | A version that does most sums before the last reading | "Nobody has shown it can finish" is out of date. It fits on paper, barely |
 | Fault monitor | Extra current and shaft sensors, written as logic | "Rejects normal motion" is **improved, not solved**: in the newest set, 8 of 704 healthy runs were stopped, all at start-up. A freeze at rest is still missed |
-| Wrong current scale | Four arrangements. They hide 0, 77 and 658 of 912 planted errors, depending on where the error sits | "Neither option solves this" is partly out of date for Revision E, in simulation |
+| Wrong current scale | Four sensor arrangements. They hide 0, 77 and 658 of 912 planted errors: one hides 658, one hides 77 and two hide none | "Neither option solves this" is partly out of date for Revision E, in simulation |
 | Torque after the gears | Now scored. One correction cut a heavy joint's error from 47% to 17% for large changes. It stopped a geared finger and made a direct-drive arm worse, 16% to 100% | They answered us on scoring. The correction suits heavy geared joints only |
 | Landing | Impact against gear ratio | Weakens "just add more gearing" |
 | Brakes and support | Seven real brake sizes on a falling leg | Supports us: the brake decides, on either drive |
@@ -72,7 +72,20 @@ Our model agreed with all 24 brake and motor pairs where the project's four tria
 | Brake torque 100%, 90%, 80%, 60% | 9, 9, 5, 0 |
 | Power lost 5, 15 or 50 ms into the landing | 9, 9, 9 |
 
-All nine are caught only up to 1.28 m/s. At 12:1 it is 4 of 9 even at 1.2 m/s. The project has no 14:1 brake case to check us against. **Do not use this as support for 14:1 or for the brake in our package.** A 9 N·m brake at 14:1 still caught 9 of 9 at 1.4 m/s, and 0 at 1.6. By hand at 8:1, 7.5 mm is already used, the leg falls 18.8 mm while the brake reacts and 44.1 mm while it stops. That is 70 mm, with 65 mm available.
+All nine are caught only up to 1.28 m/s. At 12:1 it is 4 of 9 even at 1.2 m/s. The project has no 14:1 brake case to check us against. **Do not use this as support for 14:1 or for the brake in our package.** A 9 N·m brake at 14:1 still caught 9 of 9 at 1.4 m/s, and 0 at 1.6.
+
+**It also assumes a fast brake.** The table uses the maker's times: 15 ms to start and 20 ms to 90% torque for the 4 N·m brake, 20 and 30 ms for the 9 N·m one. Our [stop board](STOPBOARD.md) expects 24 to 32 ms. The same model at 1.2 m/s, with full torque arriving at a set time, catches of 9:
+
+| Brake and gear | 24 ms | 28 ms | 32 ms |
+|---|---:|---:|---:|
+| 4 N·m, 14:1 | 1 | 0 | 0 |
+| 4 N·m, 15:1 | 5 | 0 | 0 |
+| 9 N·m, 14:1 | 9 | 9 | 8 |
+| 9 N·m, 15:1 | 9 | 9 | 9 |
+
+**So do not count on a 4 N·m brake to catch this landing.** *Added on 2026-12-23.* Run with `five.brake_case(when=...)`. No results file holds these numbers yet.
+
+By hand at 8:1, 7.5 mm is already used, the leg falls 18.8 mm while the brake reacts and 44.1 mm while it stops. That is 70 mm, with 65 mm available.
 
 Holding torque alone is therefore not enough to choose a brake. Our package should repeat this with its own loads.
 
@@ -143,7 +156,7 @@ Our first version left out the last set. All eight were refusals at start-up, on
 2. Add 10:1 and 14:1, and a rotor of 0.00053 kg·m², to `docs/rev-e/LAND.md`. We get 549 N, 698 N and, with the heavier rotor at 14:1, 819 N.
 3. State the longest allowed time to end torque in `docs/rev-e/WITHDRAWAL.md`, and add 15 and 61 µs. Your own table shows no harm up to 20 µs and 27 reversals of 160 at 500 µs.
 4. Fix the start-up refusals on polling readers in `docs/rev-e/REPEATS.md`, then give false stops per hour in `docs/rev-e/MONITOR.md`. 87 seconds of healthy running cannot rule out thousands of stops in 500 hours. Our first watcher failed exactly there. Showing fewer than 0.6 in 500 hours takes about 2,500 clean hours.
-5. Add slow lowering and a 14:1 joint to `docs/rev-e/HOLD.md`. Our model says the 4 N·m brake goes from 0 of 9 caught at 8:1 to 9 of 9 at 14:1, and back to 1 of 9 if the leg lands at 1.4 m/s.
+5. Add slow lowering and a 14:1 joint to `docs/rev-e/HOLD.md`. Our model says the 4 N·m brake goes from 0 of 9 caught at 8:1 to 9 of 9 at 14:1, and back to 1 of 9 if the leg lands at 1.4 m/s or the brake takes 24 ms.
 6. Time the prepared loop on a real processor before more tuning (`docs/rev-e/DELIVERY.md`). The whole case rests on 32 spare clocks from a cost guess.
 7. Raise the grip force ceiling before changing detection in `docs/rev-e/GRIP.md`. All 59 alarms came at 2 ms, and spare grip sorts 58 of 59 outcomes.
 8. State in `docs/rev-e/SCALE.md` that light loads are the weak point, and what the 166 of 768 late cases do to a joint.
@@ -178,7 +191,7 @@ Our first version left out the last set. All eight were refusals at start-up, on
 | Heat statement was out of date | Valid. Dated to the pin, later commits listed |
 | 89.88% was rounded to 90.0%, and the monitor is not always fast | Valid. Both corrected |
 
-We rejected none.
+We rejected none. *Added on 2026-12-23 after another reading:* the brake time, and what happens to the 9 of 9 with a slower brake.
 
 ## Run it again
 

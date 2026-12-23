@@ -17,7 +17,7 @@ from ...joint.cases import CASES, play
 from ...joint.cases.faults import Case, F, Spread
 from . import body as B, rig as R
 HERE = Path(__file__).resolve().parent; OUT = HERE / 'results'; COLS = ('body.z', 'body.tilt', 'toe.x', 'toe.z', 'j0.q', 'j1.q', 'j2.q')
-AFTER = 1.6; SPAN = {'stand': (.30, .9), 'crouch': (.45, 1.40), 'step down': (.50, 1.0), 'swing': (.45, 1.0)}      # s watched after a fault; when it may strike
+AFTER = 3.0; SPAN = {'stand': (.30, .9), 'crouch': (.45, 1.40), 'step down': (.50, 1.0), 'swing': (.45, 1.0)}      # s watched after a fault; when it may strike
 EACH = ('drive program frozen', 'strong wrong voltage', 'motor angle sensor slipped', 'gear slips', 'brake does not grip', 'strong wrong voltage, output stage ignores off')      # one joint at a time, in each of the three
 WHOLE = ('robot computer silent', 'battery lost')                       # hit the whole leg
 WAYS = ('never cut', 'all brakes, never cut'); SHORT = ('drive program frozen', 'strong wrong voltage', 'strong wrong voltage, output stage ignores off')
@@ -42,7 +42,7 @@ def child(rig, set_up, end):
             try: set_up(rig); rig.run(end, settled=t0 + .25)
             except (B.Fell, RuntimeError, KeyError) as e: out['error'] = f'{type(e).__name__}: {str(e)[-160:]}'
             T = rig.trace.table(); k = np.nonzero(T['t'] >= t0 - 1e-9)[0]; g = rig.link.g; s = rig.link.sums()
-            out.update(t=T['t'][k], **{c: T[c][k] for c in COLS}, log=[x for x in rig.board.log if x[0] >= t0 - 1e-9 and x[2] != 'started'], fell=rig.fell, end=rig.t, peak_v=float(rig.supply.top), peak_a=float(max(T[f'j{i}.peak_a'][k].max() for i in range(3))), still=rig.t - rig.quiet > .05, com=s['cx'] - s['sole_x'], floor=g.load[0] + g.load[1], brake=[float(b.now) for b in rig.brakes], gates=[float(d.truth()['gates']) for d in rig.drives], speed=float(max(map(abs, g.v[:]))), slid=float(T['toe.x'][k][-1] - T['toe.x'][k][0]))
+            out.update(t=T['t'][k], **{c: T[c][k] for c in COLS}, log=[x for x in rig.board.log if x[0] >= t0 - 1e-9 and x[2] != 'started'], fell=rig.fell, end=rig.t, peak_v=float(rig.supply.top), peak_a=float(max(T[f'j{i}.peak_a'][k].max() for i in range(3))), still=rig.t - rig.quiet > .05, com=s['cx'] - s['sole_x'], floor=g.load[0] + g.load[1], brake=[float(b.now) for b in rig.brakes], gates=[float(d.truth()['gates']) for d in rig.drives], speed=float(max(map(abs, g.v[:]))), reach=rig.reach(), slid=float(T['toe.x'][k][-1] - T['toe.x'][k][0]))
             with os.fdopen(w, 'wb') as f: pickle.dump(out, f)
         except BaseException as e: print('child', repr(e), file=sys.stderr, flush=True)
         finally: os._exit(0)
@@ -58,9 +58,14 @@ def gap(a, b):
     P = np.stack([a['toe.x'], a['toe.z']], 1); Q = np.stack([b['toe.x'], b['toe.z']], 1); return 1e3 * float(np.sqrt(((P[:, None] - Q[None]) ** 2).sum(2)).min(1).max())
 
 
+def drift(x):
+    """How much the body's mean lean changed between the last quarter second and the one half a second earlier, degrees. Ringing on the gears averages out, slow tipping does not."""
+    t, a = x['t'], np.degrees(x['body.tilt']); m = lambda hi: a[(t > hi - .25) & (t <= hi)]; p, q = m(t[-1]), m(t[-1] - .5); return float(abs(p.mean() - q.mean())) if len(p) and len(q) else 0.
+
+
 def score(x, good, free, job, t0):
     """Against the same leg's planned stop from the same moment (good) and against its undisturbed run (free)."""
-    z = 1e3 * x['body.z']; low = 1e3 * min(free['body.z'].min(), free['body.z'][0]); o = dict(fell=x['fell'] is not None, fell_ms=None if x['fell'] is None else 1e3 * (x['fell'] - t0), error=x['error'], still=bool(x['still']), noticed_ms=1e3 * (x['log'][0][0] - t0) if x['log'] else None, by=x['log'][0][2] if x['log'] else None,
+    z = 1e3 * x['body.z']; low = 1e3 * min(free['body.z'].min(), free['body.z'][0]); o = dict(fell=x['fell'] is not None, fell_ms=None if x['fell'] is None else 1e3 * (x['fell'] - t0), error=x['error'], still=bool(x['still']), reach_mm=x['reach'], drift_deg=drift(x), noticed_ms=1e3 * (x['log'][0][0] - t0) if x['log'] else None, by=x['log'][0][2] if x['log'] else None,
         cut=any(w == 'supply cut' or 'contactor' in w for _, _, w in x['log']), contactor=any('contactor' in w for _, _, w in x['log']), peak_v=x['peak_v'], peak_a=x['peak_a'], slid_mm=1e3 * x['slid'], com_mm=1e3 * x['com'], end_tilt_deg=float(np.degrees(x['body.tilt'][-1])), tilt_beyond_deg=float(np.degrees(max(0, x['body.tilt'].max() - good['body.tilt'].max(), good['body.tilt'].min() - x['body.tilt'].min()))), log=[[round(1e3 * (a - t0), 1), i, w] for a, i, w in x['log']][:12])
     if job == 'swing': o.update(foot_beyond_stop_mm=gap(x, good), foot_off_plan_mm=gap(x, free))
     else: o.update(sunk_mm=float(z[0] - z.min()), below_plan_mm=float(max(0., low - z.min())), below_stop_mm=float(max(0., 1e3 * good['body.z'].min() - z.min())), rose_mm=float(z.max() - z[0]))
@@ -139,7 +144,11 @@ def gather(kind, stream, name=None):
 
 
 def load(name): return json.loads((OUT / f'{name}.json').read_text())
-def ended(r): return 'fell' if r['fell'] or (r['error'] and r.get('sunk_mm', 0) > 100) else 'error' if r['error'] else 'stands' if r['still'] and abs(r['end_tilt_deg']) < 15 else 'unsettled'
+def ended(r):
+    """'tipping': not down yet when the run ended, but the centre of mass is on its way past heel or toe, or the lean still grows by over half a degree in half a second."""
+    if r['fell'] or (r['error'] and r.get('sunk_mm', 0) > 100): return 'fell'
+    if r['error']: return 'error'
+    return 'stands' if R.FOOT[0] < r['reach_mm'] < R.FOOT[1] and (r['still'] or r['drift_deg'] < .5) else 'tipping'
 def mid(x, d=0): x = sorted(v for v in x if v is not None); return '-' if not x else f'{np.median(x):.{d}f} / {x[-1]:.{d}f}'
 def least(bad, n): return 100 * float(beta.ppf(.95, bad + 1, n - bad)) if bad < n else 100.      # exact: the share of legs that is at most bad, 95 % sure
 NICE = {'drive program frozen': 'Drive program frozen', 'strong wrong voltage': 'Strong wrong voltage', 'motor angle sensor slipped': 'Motor angle sensor slipped', 'gear slips': 'Gear slips', 'brake does not grip': 'Brake does not grip, then a planned stop', 'strong wrong voltage, output stage ignores off': 'Strong wrong voltage, stage ignores off', 'robot computer silent': 'Robot computer silent', 'battery lost': 'Battery lost', 'planned stop': 'Planned stop, nothing broken'}
@@ -148,12 +157,12 @@ SAY = {'as the joint': 'Faulty joint brakes, 10 ms later the branch is cut and a
 
 def table(name='fault-confirmation', sound='well-confirmation'):
     """The tables of topics/WHOLELEG.md, from the stored results only -> {marker: text}."""
-    R_ = load(name)['rows']; up = [r for r in R_ if r['job'] != 'swing' and r['case'] != 'run up']; out = {}; J = B.JOINTS; legs = lambda x: len({r['leg'] for r in x}); say = lambda x: [str(sum(ended(r) == k for r in x)) for k in ('stands', 'unsettled', 'fell')]
-    t = ['| Fault | Joint | Legs | Stands | Unsettled | Fell | Hip sinks, mm | Body leans, degrees |', '|---|---|---:|---:|---:|---:|---:|---:|']
+    R_ = load(name)['rows']; up = [r for r in R_ if r['job'] != 'swing' and r['case'] != 'run up']; out = {}; J = B.JOINTS; legs = lambda x: len({r['leg'] for r in x}); say = lambda x: [str(sum(ended(r) == k for r in x)) for k in ('stands', 'tipping', 'fell')]
+    t = ['| Fault | Joint | Legs | Stands | Still tipping after 3 s | Fell | Hip sinks, mm | Body leans, degrees |', '|---|---|---:|---:|---:|---:|---:|---:|']
     for c in ('planned stop', *EACH, *WHOLE):
         for j in range(3) if c in EACH else (None,):
             x = [r for r in up if r['case'] == c and r['joint'] == j and r['stop'] == 'as the joint']; ok = [r for r in x if ended(r) != 'fell']; t.append(f"| {NICE[c]} | {'all' if j is None else J[j]} | {legs(x)} | " + ' | '.join(say(x)) + f" | {mid(r['below_stop_mm'] for r in ok) if c != 'planned stop' else mid(r['below_plan_mm'] for r in ok)} | {mid(abs(r['end_tilt_deg']) for r in ok)} |")
-    out['faults'] = '\n'.join(t); t = ['| How it stops | Joint that failed | Runs | Stands | Unsettled | Fell | Hip sinks, mm | Body leans, degrees | Left to the edge of the foot, mm |', '|---|---|---:|---:|---:|---:|---:|---:|---:|']
+    out['faults'] = '\n'.join(t); t = ['| How it stops | Joint that failed | Runs | Stands | Still tipping after 3 s | Fell | Hip sinks, mm | Body leans, degrees | Left to the edge of the foot, mm |', '|---|---|---:|---:|---:|---:|---:|---:|---:|']
     for s in ('as the joint', *WAYS, 'let go'):
         for j in range(3):
             x = [r for r in up if r['case'] in (SHORT if s != 'let go' else SHORT[:1]) and r['joint'] == j and r['stop'] == s]; ok = [r for r in x if ended(r) != 'fell']; edge = sorted(min(r['com_mm'] + 60, 120 - r['com_mm']) for r in ok); t.append(f"| {SAY[s]} | {J[j]} | {len(x)} | " + ' | '.join(say(x)) + f" | {mid(r['below_stop_mm'] for r in ok)} | {mid(abs(r['end_tilt_deg']) for r in ok)} | " + (f'{np.median(edge):.0f} / {edge[0]:.0f}' if edge else '-') + ' |')

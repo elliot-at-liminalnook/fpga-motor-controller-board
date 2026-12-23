@@ -6,7 +6,7 @@ Revised 2026-12-22 03:26 UTC after an outside review. Nothing here was measured 
 
 **For the arm, leg, wheel, slip and touch-detection jobs we tried, a bought drive did as well as Revision E.** The one condition is that stiffness and damping run inside the drive. Most of these jobs were easy enough that every controller passed, so they show "good enough", not "equal".
 
-**For fine fingertip force, Revision E did better in this study, but a later one narrows that.** Our [run on identical fingers](topics/SHOWDOWN.md) used better settings and the drive's finest current range. There the two drives tied, until slow current noise passed about 6 to 8 mA per phase, or 5 to 6.5 mA in the part that makes torque. That assumes a Revision E with 3 mA and a 0.25 ms force loop. With this study's 1 ms loop, no tie was shown at any slow noise we tried.
+**For fine fingertip force, Revision E did better in this study, but a later one narrows that.** Our [run on identical fingers](topics/SHOWDOWN.md) used better settings and the drive's finest current range. There the two drives tied while the bought drive's *slow current noise* stayed below about 6 to 8 mA. That is the error in the current reading of one motor wire that changes slowly enough for a finger to feel, below about 300 Hz. (After removing what all three wires share, the same limit is 5 to 6.5 mA.) It assumes a Revision E with 3 mA, and a *force loop*, the program that corrects fingertip force, running every 0.25 ms. With this study's 1 ms loop, no tie was shown at any slow noise we tried.
 
 Here, on a tendon finger with a pad sensor it passed 48 of 48 simulated units. moteus passed 35, or 41 with its finer current range.
 
@@ -116,7 +116,7 @@ Current chatter above 10% of the joint's limit also fails. Exact rules: [`tasks.
 
 ## What this means for hardware
 
-- **Arms, legs, wheels: buy open drives.** Nothing here calls for a custom board.
+- **Arms, legs, wheels: buy open drives.** Nothing in these jobs calls for a custom motor drive. **But these jobs contain no faults.** A bought drive alone is not safe on a joint that can fall or hit. It still needs our own stop boards, a brake and a second angle sensor after the gears ([recommendation](RECOMMENDATION.md)). *Added on 2026-12-23.*
 - **Fingers: undecided, until a c1's noise is measured.** Record a few seconds of raw current readings at rest ([Measure](MEASURE.md) starts there). What counts is noise below about 300 Hz. With a 0.25 ms force loop, a c1 ties below about 6 to 8 mA per phase, if Revision E has 3 mA ([showdown](topics/SHOWDOWN.md)). A noisier Revision E raises that limit. With this study's slower loop, the finer range is close to Revision E near 0.6 codes, and not near 2.
 - **If it is noisy, change the current reading first.** Larger sense resistors are the smallest change that helps ([study](topics/QUIETHW.md)). But they need a revised c1 board with extra protection. Fitted alone, they let a shorted motor lead overstress the driver chip ([short circuits](topics/SHORT.md)).
 

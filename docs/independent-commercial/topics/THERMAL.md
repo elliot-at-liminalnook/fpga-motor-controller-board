@@ -2,7 +2,7 @@
 
 **With its $32 fan, a moteus x1 holds 30 A at standstill in 40 °C air at 24 to 37.8 V. It then gives 60 A for 200 ms in our expected case. In our pessimistic case it still does so up to 33.6 V, but at 37.8 V the drive cuts to 55 A.** All of this is simulation. Nothing was measured.
 
-**The cheapest fix is a little more gearing, not a new board.** For the drive's heat alone, 8.5:1 is enough. **The motor needs more:** 14:1 to 15:1 on a bad day, or 11.5:1 to 16:1 if the motor carries only the load at rest ([Package](PACKAGE.md)). On expected values 10:1 is enough. For the leg, [start at 15:1](LEGRATIO.md). At 8.5:1 the 200 ms pulse passes in both cases at 37.8 V. If the joint must push for 2 seconds while stalled, plan on 11:1.
+**The cheapest fix is a little more gearing, not a new board.** For the drive's heat alone, 8.5:1 is enough. **The motor needs more:** 15:1 on a bad day with a real two-stage gear, and then with only about 1% left. A 14:1 gear passes only with one-stage friction. With one stage, and a motor that carries only the load at rest, 11.5:1 to 16:1 passes ([Package](PACKAGE.md)). On expected values 10:1 is enough. For the leg, [start at 15:1](LEGRATIO.md). At 8.5:1 the 200 ms pulse passes in both cases at 37.8 V. If the joint must push for 2 seconds while stalled, plan on 11:1.
 
 An outside reviewer found that our first version was too favourable. This version replaces it. 2026-12-22 00:49 UTC.
 

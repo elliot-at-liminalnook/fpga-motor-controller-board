@@ -8,7 +8,7 @@
 
 **There is still a promising firmware fix, but it is not a fixed number.** A coasting test that needs only the motor's encoder found a good delay for each simulated board. On M83 it cut typical error to 5-19 mA at small current. At 12 A, moteus n1 and x1 stayed under 30 mA even at twice the speed. VESC 6 and ODrive were still 80-90 mA wrong, and 90-340 mA at twice the speed.
 
-**On an ordinary motor the gap is small.** On mj5208 at 96 rad/s, moteus is 13-15 mA wrong while turning and passes Revision E's own limit for that on all 12 units. At twice the speed it is 25-30 mA wrong, and every bought drive misses the 20 mA limit. For low-inductance motors, moteus n1 or x1 is the safer choice of those tested. VESC 6 needs its reading instant fixed first.
+**On an ordinary motor the gap is small.** On mj5208 at 96 rad/s, moteus is 13-15 mA wrong while turning and passes Revision E's own limit for that on all 12 units. At twice the speed it is 25-30 mA wrong, and every bought drive misses the 20 mA limit. **On the low-inductance motor M83 no bought drive meets the turning limit without changes.** The moteus boards turn with the smallest error, about 100 mA against 300 for ODrive and 620 for VESC 6. But at the maker's own noise x1 misses our wander limit on all 12 units, and n1 passes on 11, or 6 near zero current. *Corrected on 2026-12-23:* this used to call n1 and x1 "the safer choice". VESC 6 needs its reading instant fixed first.
 
 Everything here is **vendor or project code executed on our simulated motor and board**. No hardware was measured, and Revision E has no board at all.
 

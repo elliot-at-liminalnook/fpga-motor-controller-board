@@ -2,7 +2,7 @@
 
 **Of 35 acceptance numbers in the project's contract, 14 are tighter than the task needs, 10 follow from it, 1 is too loose and 10 cannot be derived.** Only 10 of the 14 stay tighter whichever reasonable choice we make. Nine verdicts in all change with a choice named in the table below.
 
-**No drive here is shown to stop a heavy joint in time.** The contract sets no time for torque to end after a drive fault. From rest and unloaded, 12.0 ms lets the hand move 5 mm. With a 17.3 N·m load pushing the same way it is 9.8 ms. Both include noticing the fault, and nobody has timed that. The fastest stop, a reset wire, uses almost none of it, so noticing is what remains.
+**No drive here is shown to stop a heavy joint in time.** The contract sets no time for torque to end after a drive fault. From rest and unloaded, 12.0 ms lets the hand move 5 mm. With a 17.3 N·m load pushing the same way it is 9.8 ms. **Both are for 8:1 gears. At 15:1 with the same 60 A limit our hand calculation gives about 9.8 and 8.7 ms, so the joint we now suggest has less time.** Both include noticing the fault, and nobody has timed that. The fastest stop, a reset wire, uses almost none of it, so noticing is what remains.
 
 **Where this stands now:** the joints here use 8:1 gears. [Package](PACKAGE.md) sized the leg at 14:1, where the same torque takes about 34 A, not 60 (60 × 8 / 14). It passes at 14:1 to 15:1 on a bad day, or 11.5:1 to 16:1 if the motor carries only the load at rest. No 14:1 gear was found for sale, so [start at 15:1](LEGRATIO.md). So the burst rows A28 and A29 matter much less. Fingers are open ([showdown](SHOWDOWN.md)).
 
@@ -20,7 +20,7 @@
 
 moteus means its c1 board on the finger and x1 on the heavy joint, running the maker's code on our simulated motor. Revision E is a simulation, because no board exists.
 
-- **A09, update rate.** x1 runs at 15 kHz against 17.3. Its whole delay is 67 µs, inside the 87 µs that the rate is there to protect, so this miss may not matter.
+- **A09, update rate.** x1 runs at 15 kHz against 17.3. Its whole delay is 67 µs, inside the 87 µs that the rate is there to protect, so this miss may not matter. These scores leave x1 at its factory rate. [Package](PACKAGE.md) now sets 20 kHz, which meets 17.3, so A09 is not a miss with those settings. The other rows were not rerun at 20 kHz.
 - **A19, timing spread.** 453 µs against 88. A trial patch in the maker's emulator reached 44 µs.
 - **A23, fault record.** We found none in the moteus manual. Revision E keeps 100 ms and needs 317.
 - **A28 and A29, the 0.2 s burst.** In the project's heat model a warm x1 at 8:1 starts cutting current after 100 ms. It lasts the full 0.2 s at 8.5:1. [Our later study](THERMAL.md) passes the burst at 8:1 in the expected case. Revision E has since simulated 0.24 s bursts every 2 s. Its hottest switch reaches 127 °C at 8:1 and 99 °C at 12:1, in 50 °C air with an assumed extra 5 K/W between board and cooler. Nothing is measured.
@@ -52,7 +52,9 @@ These push in both directions. With switch capacitance added, Revision E's finge
 
 The first four columns are for the heavy joint. Travel is from rest with no load, until a 30 N·m brake stops the joint.
 
-- **The reset wire is the main stop.** The card holds a drive's reset line low, which should turn off all six transistors without the processor. 0.04 ms is our simulation of an isolated lead. Worst data-sheet leakage gives about 0.06 ms with a bare switch. **No maximum can be guaranteed, and no board has been tested** ([reset stop](RESETSTOP.md)). It cannot stop a drive with a shorted transistor.
+**0 mm does not mean the arm stays still.** It counts only travel beyond a healthy stop. A held 17.3 N·m load still drops about 32 mm (4.6°) before a brake that closes in 28 ms stops it, or about 42 mm if the brake takes 32 ms.
+
+- **The reset wire is the main way to end motor torque. It holds nothing up.** Order the brake first, then follow the [stop sequence](../PROTECTION.md#the-stop-sequence). If the brake, gear or coupling fails, the load falls. The card holds a drive's reset line low, which should turn off all six transistors without the processor. 0.04 ms is our simulation of an isolated lead. Worst data-sheet leakage gives about 0.06 ms with a bare switch. **No maximum can be guaranteed, and no board has been tested** ([reset stop](RESETSTOP.md)). It cannot stop a drive with a shorted transistor.
 - **6.3 ms is for the Everest XCR, the version we priced.** The NET version is listed at 4.8 ms.
 - **The supply cut is a backup for a slow heavy joint only.** Above 7.3 rad/s the motor's own voltage keeps the gate driver awake, so the fault must start below about 5.2 rad/s. **While a heavy load is being lowered it fails sooner**, above 4.9 rad/s on x1 and r4.11 and 3.6 on c1's driver, because the falling load feeds the drive. The proposal asks for 12.
 - **The cut leaves little time to notice.** Unloaded, it must act by the time the hand has moved 0.6 mm.
@@ -165,6 +167,13 @@ An error counts as hidden when it is at most a third of one already there. *Tigh
 | R22 | Setup refuses swapped wires, reversed sensors and the wrong motor before allowing normal torque | 0 accepted faults | All joints |
 | R23 | A claimed rate is stated as its 95 % lower limit, with the number of separate units | 95 % | Every claim |
 
+**Four rows need more care than the table shows.** *Added on 2026-12-23:*
+
+- **R01 and R06** are for 8:1 gears. At 15:1 and 60 A, use about 8.7 ms loaded and 9.8 ms unloaded.
+- **R04** is for a moteus n1 or x1. **Do not use 12 cells with a c1:** its limit is 51 V ([maker's table](../../../independent/commercial/studies/ripple/sources.tsv)) and 12 full cells are 50.4 V. Nine cells allow about four times longer on n1 or x1.
+- **R15 is too wide at "all joints".** Light motors with low gearing need it, and so does any joint that must be this stiff. The heavy geared leg joint managed one simulated landing with up to 2 ms of total bus delay ([newer work](REVENEW.md)). Test before requiring it there.
+- **R17 holds only while the gears stay loaded one way.** Nothing we tried reached 50 Hz when torque reversed through 0.33° of gear play, and we found no task that needs it ([output loop](OUTPUTLOOP.md)).
+
 ELE2, EXT1, FAB1, FUT1 and REC2 carry no number to challenge. Keep them as written. Dropped because they describe one way to build a controller: update rate, sample delay, command bytes, delivery deadline, spare logic, the two second fast record and the million-period test.
 
 ## What the review changed
@@ -184,6 +193,8 @@ ELE2, EXT1, FAB1, FUT1 and REC2 carry no number to challenge. Keep them as writt
 | Scores use different rows | Confirmed | Shared rows only, without the jump |
 
 We also found one of our own: a held load falls 4.6°, not 2°, because it keeps falling while the brake slows it.
+
+*Corrected on 2026-12-23 after another reading:* the reset wire was called "the main stop" with no word about the falling load. The gear ratio behind the stop limits and the limits of R01, R04, R06, R15 and R17 are now stated.
 
 ## What this does not show
 

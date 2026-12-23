@@ -1,0 +1,238 @@
+{
+"files": "0c5d0fc3bc20",
+"made_utc": "2026-12-23 18:43",
+"rows": [
+{
+"layer": "supply cut",
+"broken": "weak wrong voltage, output stage ignores off, reset lead broken",
+"taken": false,
+"push_ended_ms": 29.5,
+"moved_mm": 28.5884,
+"held": true,
+"peak_a": 141.8027,
+"late_a": 0.0,
+"log": [
+[
+0.4,
+"health wire quiet: brake"
+],
+[
+1.0,
+"drive reports a fault"
+],
+[
+3.5,
+"drive has gone quiet or reports a fault"
+],
+[
+3.5,
+"reset"
+],
+[
+12.5,
+"supply cut"
+]
+]
+},
+{
+"layer": "supply cut",
+"broken": "weak wrong voltage, output stage ignores off, reset lead broken",
+"taken": true,
+"push_ended_ms": null,
+"moved_mm": 28.5264,
+"held": true,
+"peak_a": 141.8027,
+"late_a": 27.1347,
+"log": [
+[
+0.4,
+"health wire quiet: brake"
+],
+[
+1.0,
+"drive reports a fault"
+],
+[
+3.5,
+"drive has gone quiet or reports a fault"
+],
+[
+3.5,
+"reset"
+],
+[
+13.5,
+"branch switch did not open"
+]
+]
+},
+{
+"layer": "reset lead",
+"broken": "weak wrong voltage, output stage ignores off",
+"taken": false,
+"push_ended_ms": 3.75,
+"moved_mm": 86.7309,
+"held": true,
+"peak_a": 141.8027,
+"late_a": 0.0,
+"log": [
+[
+0.4,
+"health wire quiet: brake"
+],
+[
+1.0,
+"drive reports a fault"
+],
+[
+3.5,
+"drive has gone quiet or reports a fault"
+],
+[
+3.5,
+"reset"
+],
+[
+12.5,
+"supply cut"
+]
+]
+},
+{
+"layer": "reset lead",
+"broken": "weak wrong voltage, output stage ignores off",
+"taken": true,
+"push_ended_ms": 29.5,
+"moved_mm": 28.5884,
+"held": true,
+"peak_a": 141.8027,
+"late_a": 0.0,
+"log": [
+[
+0.4,
+"health wire quiet: brake"
+],
+[
+1.0,
+"drive reports a fault"
+],
+[
+3.5,
+"drive has gone quiet or reports a fault"
+],
+[
+3.5,
+"reset"
+],
+[
+12.5,
+"supply cut"
+]
+]
+},
+{
+"layer": "stop wire",
+"broken": "planned stop, reset lead broken",
+"taken": false,
+"push_ended_ms": 45.25,
+"moved_mm": 63.1754,
+"held": true,
+"peak_a": 29.9363,
+"late_a": 0.0,
+"log": [
+[
+0.0,
+"planned stop: brake"
+]
+]
+},
+{
+"layer": "stop wire",
+"broken": "planned stop, reset lead broken",
+"taken": true,
+"push_ended_ms": 134.0,
+"moved_mm": 63.1754,
+"held": true,
+"peak_a": 29.9363,
+"late_a": 0.0,
+"log": [
+[
+0.0,
+"planned stop: brake"
+],
+[
+46.0,
+"drive ignores the stop wire"
+],
+[
+46.0,
+"reset"
+],
+[
+50.0,
+"supply cut"
+]
+]
+},
+{
+"layer": "drive's own watchdog",
+"broken": "program frozen at full voltage, health wire stuck healthy",
+"taken": false,
+"push_ended_ms": 0.25,
+"moved_mm": 124.1759,
+"held": true,
+"peak_a": 314.2711,
+"late_a": 0.0,
+"log": [
+[
+9.0,
+"drive silent on the bus"
+],
+[
+12.0,
+"drive silent on the bus, pulses present"
+],
+[
+25.0,
+"reset"
+],
+[
+29.0,
+"supply cut"
+]
+]
+},
+{
+"layer": "drive's own watchdog",
+"broken": "program frozen at full voltage, health wire stuck healthy",
+"taken": true,
+"push_ended_ms": 0.5,
+"moved_mm": 94.519,
+"held": true,
+"peak_a": 321.0054,
+"late_a": 0.0,
+"log": [
+[
+0.5,
+"branch voltage lost"
+],
+[
+9.0,
+"drive silent on the bus"
+],
+[
+12.0,
+"drive silent on the bus, pulses present"
+],
+[
+22.0,
+"reset"
+],
+[
+26.0,
+"supply cut"
+]
+]
+}
+]
+}

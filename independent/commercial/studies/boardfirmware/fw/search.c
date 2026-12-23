@@ -40,7 +40,7 @@ enum { joints = 1 };
 static uint64_t at_stage[7], at_branch[5]; static node *table, *queue; static uint8_t *used; static uint64_t count, tried, head;
 static const char *NAME[] = {"a stop never becomes weaker without a new start", "no start without a press and release of the button since the last one", "a brake is ordered open only while the drive is being watched", "no brake opens unless the watcher is warm, sees the angle, and somebody asked", "a lost run latch closes both brakes in the same step",
   "missing pulses close the brake in the same step", "stops do not fight: supply is cut only after every joint has been told to brake", "stops do not fight: a planned stop keeps the drive holding until the brake had time to grip", "one joint's reset does not end another joint's hold, unless the supply is cut", "nothing leaves a drive awake for ever with nobody asking",
-  "damaged limits close every brake in the same step", "a dead angle sensor closes the brake in the same step", "an open brake has its drive awake"};
+  "damaged limits close every brake in the same step", "a dead angle sensor closes the brake in the same step", "an open brake has its drive awake", "a drive that moves its joint against the closed brake is in reset in the same step"};
 enum { NP = sizeof NAME / sizeof *NAME }; static uint64_t broken[NP]; static char first[NP][256];
 static int rank(uint32_t s) { return s == S_RUN ? 3 : s == S_OPENING ? 4 : s == S_READY ? 5 : s == S_BRAKED ? 2 : s == S_LIMP ? 1 : 0; }
 static uint64_t mix(const void *p) { const uint8_t *b = p; uint64_t h = 1469598103934665603u; for (size_t i = 0; i < sizeof(node); ++i) h = (h ^ b[i]) * 1099511628211u; return h ^ h >> 29; }
@@ -79,7 +79,8 @@ static void step(const node *n, uint32_t in) {
     if (was == S_READY && now == S_READY && n->c[i][5] >= T_READY + 1) fail(9, n, d, in);
     if (open && had && !b.sound) fail(10, n, d, in);
     if (open && was == S_RUN && !f[i].angle) fail(11, n, d, in);
-    if (open && (o.reset[0] || !o.permit[0] || !o.stop_ok[0])) fail(12, n, d, in); }
+    if (open && (o.reset[0] || !o.permit[0] || !o.stop_ok[0])) fail(12, n, d, in);
+    if (was == S_READY && f[i].pull && now != S_RESET) fail(13, n, d, in); }
   fold(&m, d, &g); add(&m); }
 int main(void) {
   static const uint32_t ss[7] = {S_OFF, S_READY, S_OPENING, S_RUN, S_BRAKED, S_LIMP, S_RESET}, bs[5] = {B_OFF, B_CHARGE, B_ON, B_CUT, B_DROP};
@@ -89,7 +90,7 @@ int main(void) {
   node n; memset(&n, 0, sizeof n); n.a[0] = n.a[1] = S_OFF; n.b = B_OFF; add(&n);
   for (; head < count; ++head) { n = queue[head]; for (int k = 0; k < 7; ++k) at_stage[k] += n.a[0] == ss[k]; for (int k = 0; k < 5; ++k) at_branch[k] += n.b == bs[k];
     uint32_t skip = 0;                    /* facts that the functions do not look at in this state */
-    for (int i = 0; i < 2; ++i) { const uint32_t a = n.a[i]; skip |= (a == S_OFF ? 63u : a == S_READY ? 13u : a == S_RESET ? (n.b == B_ON ? 52u : 63u) : 48u) << (6 + 6 * i); }
+    for (int i = 0; i < 2; ++i) { const uint32_t a = n.a[i]; skip |= (a == S_OFF ? 63u : a == S_READY ? 5u : a == S_RESET ? (n.b == B_ON ? 52u : 63u) : 48u) << (6 + 6 * i); }
     const uint32_t mask = all & ~skip; uint32_t in = 0;
     do { step(&n, in); in = (in - mask) & mask; } while (in); }
 

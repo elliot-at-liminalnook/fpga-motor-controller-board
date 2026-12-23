@@ -2,7 +2,7 @@
 
 **In an ideal drive model, nothing here needs custom hardware.** On our stiff example joint, cutting backlash to a tenth cut the error on a reversing request about five times. Raising current bandwidth 25 times cut it by about a third.
 
-**One job must run inside the drive: damping the motor's speed.** Bought drives do this. We ran stock moteus code: it takes a torque request and adds its own damping. If the gears stay loaded one way, correction from an output torque sensor can then come from a 2 kHz loop beside the drive. Reversing torque needs the faster loop inside it.
+**One job must run inside the drive: damping the motor's speed.** moteus does this: we ran its stock code, and it takes a torque request and adds its own damping. ODrive 0.5.6 has the same sum in its code, which we read but did not run. We did not check VESC or closed drives, so ask before buying one. If the gears stay loaded one way, correction from an output torque sensor can then come from a 2 kHz loop beside the drive. Reversing torque needs the faster loop inside it.
 
 **No electronics we tried controlled small, reversing torque through 0.33° of backlash at 20 Hz.**
 

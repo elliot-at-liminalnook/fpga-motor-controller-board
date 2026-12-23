@@ -103,6 +103,19 @@ class Judging(unittest.TestCase):
         try: d = hardware.Drive(None, None, None)
         except Exception as e: self.skipTest(f'maker library: {e}')
         got = {}; d.c.make_position = lambda **k: got.update(k); d.order([10., math.tau, .5, 1., 1., 2., 10, 1], 0.); self.assertAlmostEqual(got['position'], 1.591549, 5); self.assertAlmostEqual(got['velocity'], 1.); self.assertEqual((got['feedforward_torque'], got['maximum_torque']), (.5, 2.)); d.order([math.nan, 0, 1, 0, 0, 2, 10, 0], 5.); self.assertTrue(math.isnan(got['position']))
+    def test_the_whole_way_through_the_makers_messages(self):
+        """The real-drive link against a made-up drive that speaks bytes: frames built and read by the maker's own library. The answer is put together by hand from docs/protocol/registers.md. 0.5 turns must arrive as 3.1416 rad, the last frame must be a stop, and the brake coil must end closed."""
+        import struct; from independent.commercial.openstack.interface.core import Frame
+        class Wire:
+            def __init__(self): self.t = 0.; self.out = []; self.box = []
+            def now(self): return self.t
+            def wait_until(self, t): self.t = t
+            def send(self, f): self.out += f; self.box = [Frame('canfd', b'\x21\x00\x0a\x2f\x01' + struct.pack('<3f', .5, .25, .1) + b'\x2e\x04' + struct.pack('<2f', 3., .5) + b'\x2d\x07' + struct.pack('<f', 12.) + b'\x2d\x0d' + struct.pack('<f', 24.) + b'\x22\x0e\x19\x00', 0x100)]
+            def poll(self): b, self.box = self.box, []; return [(self.t, f) for f in b]
+        w, coil = Wire(), []; d = hardware.Drive(w, coil.append, lambda: (-1.57, 0., .2, 0.)); r = d.play(steps.rest(50), dict(turn=1e9, speed=1e9, joint=1e9), (0., 0.)); L = kit.log(r['rows'], r['why']); self.assertIsNone(L.why); self.assertGreaterEqual(len(L.t), 49)
+        for c, x in (('pos', math.pi), ('vel', math.pi / 2), ('iq', 3.), ('id', .5), ('power', 12.), ('volt', 24.), ('mode', 10), ('fault', 0), ('angle', -1.57), ('force', .2)): self.assertAlmostEqual(L[c][-1], x, 5, c)
+        self.assertEqual(coil[0], True); self.assertIs(coil[-1], False); self.assertEqual(w.out[-1].data[:3], b'\x01\x00\x00'); self.assertTrue(all(f.id == 0x8001 and len(f.data) <= 64 for f in w.out)); self.assertIn(struct.pack('<f', 1.), w.out[0].data)
+        d = hardware.Drive(w, coil.append, lambda: (-1.57, 0., 99., 0.)); self.assertEqual(d.play(steps.rest(50), dict(turn=1e9, speed=1e9, joint=1e9), (0., 0.))['why'], 'force'); self.assertIs(coil[-1], False)
     def test_a_brake_that_held_is_not_called_weak(self):
         """Development machine 5032: weak magnets, so the test only pushed 2.8 N.m. The brake held all of it. That is 'cannot tell', not 'too weak'."""
         self.assertEqual(judge.brake_mark((2.8, .08), False), 'CANNOT TELL'); self.assertEqual(judge.brake_mark((3.9, .1), False), 'PASS'); self.assertEqual(judge.brake_mark((2.6, .1), True), 'OUTSIDE')
@@ -123,10 +136,13 @@ class Judging(unittest.TestCase):
             m = dict(beta='OUTSIDE', kt='PASS', ratio='PASS'); s = judge.suspects(dict(why={}), dict(arm_nm=(arm, .2), beta=(1.14, .03)), {}, {}, m); self.assertEqual(s[0][1][0], want)
             a = judge.advice(dict(answer='STOP', marks=m, seen=s, suspects=s[0][1]), {}, []); self.assertEqual('OVERTURNED' in a[0], hit)
     def test_what_overturns_the_advice(self):
-        """By hand from marks.json: silence over 60 ms, two trips on healthy work, more than 25 mm behind. The last two only when all parts passed."""
+        """By hand from marks.json: silence over 25 ms, two trips on healthy work, more than 25 mm behind. The last two only when all parts passed."""
         ok, bad = (dict(answer=x, marks={}, seen=[], suspects=['weak brake']) for x in ('PASS', 'STOP')); f = lambda o, r, t=(): judge.advice(o, r, list(t))[0][:17]
-        self.assertEqual([f(ok, dict(silent_off_ms=18.5, behind_plan_mm=7.)), f(ok, dict(silent_off_ms=61.)), f(bad, dict(silent_off_ms=math.inf)), f(ok, dict(silent_off_ms=18.5), ('hold',)), f(ok, dict(silent_off_ms=18.5), ('hold', 'plan')), f(bad, dict(silent_off_ms=18.5), ('hold', 'plan')), f(ok, dict(behind_plan_mm=26.)), f(bad, dict(behind_plan_mm=26.))],
+        self.assertEqual([f(ok, dict(silent_off_ms=18.5, behind_plan_mm=7.)), f(ok, dict(silent_off_ms=26.)), f(bad, dict(silent_off_ms=math.inf)), f(ok, dict(silent_off_ms=18.5), ('hold',)), f(ok, dict(silent_off_ms=18.5), ('hold', 'plan')), f(bad, dict(silent_off_ms=18.5), ('hold', 'plan')), f(ok, dict(behind_plan_mm=26.)), f(bad, dict(behind_plan_mm=26.))],
                          ['The advice to buy', 'ADVICE OVERTURNED', 'ADVICE OVERTURNED', 'The advice to buy', 'ADVICE OVERTURNED', 'No judgement abou', 'ADVICE IN DOUBT: ', 'No judgement abou'])
+    def test_the_stop_board_must_not_cover_for_a_deaf_drive(self):
+        """Selection machines 5138 and 5139: the drive ignored silence, our stop board stopped the joint after 51.75 ms, and the kit said "the advice stands" although the prediction was wrong. The drive alone needs 20 ms at most from the last order; 25 ms allows for the probe."""
+        o = dict(answer='PASS', marks={}, seen=[], suspects=[], prediction='WRONG'); self.assertIn('OVERTURNED', judge.advice(o, dict(silent_off_ms=51.75), [])[0]); a = judge.advice(o, dict(silent_off_ms=18.5), [])[0]; self.assertNotIn('stands', a); self.assertIn('prediction', a)
     def test_draws_differ_and_repeat(self): a, b = (hidden.draw('development', 7, 'weak brake') for _ in (0, 1)); self.assertEqual(a, b); self.assertLess(a['value'], 3.6)
 
 

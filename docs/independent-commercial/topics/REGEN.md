@@ -1,6 +1,6 @@
 # On paper, returned braking energy does not need a custom motor controller at 24 or 30 V. 36 V is marginal. At 48 V nothing we found for moteus is proven
 
-**Best choice in our simulation: an 8-cell battery (33.6 V full) and suppressor diodes at each heavy or arm drive.** If the battery drops out during hard braking, the diodes hold the supply at 47–48 V, even starting at 85 °C, and the joints keep braking. The moteus limit is 54 V. A small board to carry the diodes still has to be made.
+**Best choice in our simulation: an 8-cell battery (33.6 V full) and suppressor diodes at each heavy or arm drive.** If the battery drops out during hard braking, the diodes hold the supply at 47–48 V, even starting at 85 °C with the older 250 W leg motor, and the joints keep braking. The moteus limit is 54 V. With the stronger motor we now choose, eight diodes a drive overheat from that start ([below](#b-diodes-with-the-trip-as-a-backup-joints-keep-braking)). A small board to carry the diodes still has to be made.
 
 **Where this stands now:** 8 cells is best for braking energy alone. With speed and heat included, [Package](PACKAGE.md) picks 9 cells (37.8 V) with a clamp and SMCJ40A diodes. Hand drives then need their own 24 V converter.
 
@@ -67,6 +67,8 @@ Set `servo.cooldown_cycles = 64` and lower `servo.max_voltage`. The maker asks f
 | 37.8 V | 44 V | 44–52 V | **55 V** |
 | 50.4 V | 53 V | 53–**62 V** | **66 V** |
 
+**These settings are for a robot without our clamp and guard.** Package's 9-cell robot uses 47.8 V. Do not set 44 V there. A limit below the guard's check can hide a cut supply wire: one was then noticed after 161 ms instead of 22 ([Package](PACKAGE.md#why-478-v)).
+
 The supply rises past the trip because the windings still hold energy. **A loaded limb falls.** `servo.timeout_mode = 15` shorts the windings instead. The supply does not rise, but current peaks at 108 A in a joint limited to 60 A.
 
 ### B. Diodes, with the trip as a backup: joints keep braking
@@ -75,7 +77,7 @@ The supply rises past the trip because the windings still hold energy. **A loade
 |---|---|---:|---:|---|
 | 25.2 V | SMCJ26A | 32 V | 34 V | Works. When cold it may conduct in ordinary braking |
 | **33.6 V** | **SMCJ36A** | **45 V** | **47 V** | **Best margin overall** |
-| 37.8 V | SMCJ40A | 50 V | 53 V | Over the c1's 51 V limit when warm. 1.5 V left on x1 and n1 |
+| 37.8 V | SMCJ40A | 50 V | 53 V | Over the c1's 51 V limit when warm. About 1 V left on x1 and n1 |
 | 50.4 V | SMCJ51A | 63 V | 67 V | Fails |
 
 Set the backup trip above the diodes: 40 V on 6 cells, 50 V on 8 cells. With the maker's code, the diodes held 34 V and 47 V and the voltage trip never fired. A hard landing (60 kg from 0.5 m, 86 J) gave the same peaks.
@@ -90,6 +92,15 @@ Set the backup trip above the diodes: 40 V on 6 cells, 50 V on 8 cells. With the
 | 60 °C, diode voltage rises half as much with heat | 178 W, **159 °C** | 118 W, 129 °C | 209 W |
 
 Eight per drive leave margin at 60 °C. At 85 °C they are borderline: the same two harder cases reach 150 °C and 155 °C.
+
+**That was the old 250 W leg motor. Do not rely on eight with Package's 647 W motor.** The diodes then absorb about 106 J instead of 41. *Added on 2026-12-23,* the hottest diode by the same model, SMCJ36A or SMCJ40A:
+
+| Start | Eight per drive | Sixteen per drive |
+|---|---:|---:|
+| 60 °C | 139 °C | 116 °C |
+| 85 °C | **165 °C, over the limit** | 142 °C |
+
+This is `hot_diodes` in `studies/regen/bus.py` with the motors from `studies/package/supply.py`, 60 trials, not stored in a result file. It leaves out the drives' own voltage limit. With Package's 47.8 V the drives should let go first. That spares the diodes and drops the limb.
 
 **Cost, 24 joints:** 128 diodes at $0.25–0.55 is $32–70. Sixteen small carrier boards are $32–80, which is our estimate with no quote. **Total roughly $65–150.**
 

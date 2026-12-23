@@ -21,13 +21,13 @@ Current is peak phase amperes. The example finger is the project's: 0.02 N·m pe
 | Peak current | 20 A | 100 A | 120 A | – |
 | One step of the current reading | 20 mA, 0.08 N | 81 mA, 0.32 N | 81 mA, 0.32 N | – |
 | Same, amplifier gain set to 40 | 10 mA | 40 mA | 40 mA | – |
-| Slow current noise, 0–100 Hz | 2.6–6.3 mA, **assumed input** | 12–31 mA, **assumed input** | 34 mA | 2.1 mA |
+| Slow current noise, 0–100 Hz | 2.6–6.3 mA, **assumed input** | 12–31 mA, **assumed input** | 34 mA | 2.1 mA, no force sensor |
 | Zero drift over 30 °C, if not re-zeroed | 150 mA | 600 mA | 600 mA | 11 mA |
 
 - **Mass is an argument against x1, not against one board.** The example arm can hold 3.2 N·m continuously. Sixteen x1 boards use 70% of that, r5 29%, c1 26%.
 - **A finer range is already a setting.** moteus can raise its current amplifier's gain from 20 to 40, which halves the step at no parts cost. Full scale halves too, to 70 A on r5 and x1. Each reading needs 2.5 µs to settle instead of 1.5. Drift does not improve, and nobody has published the noise at that gain.
 - **The larger sense resistor still wins for a finger.** c1 uses 2 mΩ, the others 0.5 mΩ. The project's finger card uses 5 mΩ, which would waste 6.8 W at 30 A against 0.7 W at 0.5 mΩ.
-- **No moteus board is shown to meet the finger noise need.** No noise figure exists for c1 or r5, so we gave them n1's range in converter steps. Our [requirements review](NEEDS.md) simulated 1.0 to 5.6 mA for moteus and calls it undecided.
+- **Without a fingertip force sensor, no moteus board is shown to meet the 2.1 mA finger noise need.** With such a sensor and a 0.25 ms force loop, a c1 tied with Revision E in simulation while its slow noise stayed below about 6 to 8 mA per phase, if Revision E has 3 mA ([showdown](SHOWDOWN.md)). No noise figure exists for c1 or r5, so we gave them n1's range in converter steps. Our [requirements review](NEEDS.md) simulated 1.0 to 5.6 mA for moteus and calls it undecided.
 
 **At the leg end, supply voltage matters more than the board's name.** If the project's heavy joint needs peak torque and peak speed together, that is about 671 W (461 W at the shaft, 211 W of winding heat). This is an estimate from a synthetic motor.
 
@@ -37,7 +37,7 @@ Current is peak phase amperes. The example finger is the project's: 0.02 N·m pe
 | 36 V | over its voltage limit | 1,000 W, enough | 1,333 W, enough |
 | 48 V, the project's | over its voltage limit | **500 W, short** | 667 W, just short |
 
-These are the maker's limits at the stock switching rate. The maker says they rise with that rate, at a cost in efficiency.
+These are the maker's limits at the stock switching rate. The maker says they rise with that rate, at a cost in efficiency. **"Enough" here means power only. It does not check heat,** and heat is what rules the n1 out on our heavy joint.
 
 **The project's own finger card is worse on mass than any of these.** It is estimated at 65 g, or 7.3 times c1. Sixteen would load the shoulder with 6.1 N·m, nearly twice what the arm can hold. Splitting custom hardware into sizes does not fix that. The finger card would have to be redesigned much smaller.
 
@@ -117,7 +117,7 @@ Repairing this turned up four more hazards in the makers' own documents and code
 
 ## Recommendation
 
-1. **Start with one bought family.** For three-phase joints that is moteus: c1 on fingers, r5 where the supply stays under 34 V, and n1, r4 or x1 on heavy joints after checking power at your supply voltage.
+1. **Start with one bought family.** For three-phase joints that is moteus: c1 on fingers, r5 only where the supply can never pass 34 V, n1 on ordinary arm joints, and **x1 with a fan on heavy joints** and on a shoulder that holds about 1 kg out in front. *Corrected on 2026-12-23:* we first named n1 and r4 for heavy joints too. They and the r5 never passed our heavy joint at any battery voltage we tried. The n1 is stopped mainly by its own heat, the r4.11 by heat, power or speed, the r5 by heat, speed or its voltage limit ([Package](PACKAGE.md)). Update an n1's firmware first ([evidence](../EVIDENCE-DRIVES.md)).
 2. **Add bus servos only for many fingers or small brushed joints.** Do not use an ST3215 where a lost link could hurt someone or drop something, unless a separate circuit cuts its power.
 3. **Keep the interface.** Revision E's own [motor note](../../rev-e/MOTORS.md) already says to share the interface and change the output circuit.
 4. **If custom hardware is built for another reason, start with a much smaller finger card.** A family of the present card sizes would not help.

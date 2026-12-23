@@ -2,12 +2,12 @@
 
 **For fingers, the smallest useful copy of the moteus c1 moves three resistors, adds three amplifier chips and adds a stop circuit of three small chips. For arms and legs, a copy of the x1 needs only the stop circuit, and it earns its place only if the reset wire fails on a bought board.** In our runs the maker's firmware worked with the new stop circuit unchanged.
 
-**Do not start either copy yet.** Bought boards already give most of the benefit: larger resistors fitted by hand ([QUIETHW](QUIETHW.md)), a stop through the reset wire ([RESETSTOP](RESETSTOP.md)), and our stop wire on two spare pins ([FAULTWIRE](FAULTWIRE.md)). That stop wire also stops the motor when it falls out, keeps the position count and waits for a fresh command. A copy adds only two things:
+**Do not start either copy yet.** Bought boards already give most of the benefit: larger resistors fitted by hand ([QUIETHW](QUIETHW.md)), a stop through the reset wire ([RESETSTOP](RESETSTOP.md)), and our stop wire on two spare pins ([FAULTWIRE](FAULTWIRE.md)). That stop wire also makes the motor let go when it falls out, keeps the position count and waits for a fresh command. A copy adds only two things:
 
 - a finger drive with large resistors that keeps its driver chip inside its limits when a motor lead is shorted, in simulation,
 - the same kind of stop without about 170 added lines of firmware, and one that still works when the drive's program is wrong. The reset wire also covers a wrong program, but loses the position count.
 
-This is a written specification with simulations. No board was drawn, bought or tested. Written 2026-12-22 09:53 UTC. Corrected after review 2026-12-22 11:31 UTC.
+This is a written specification with simulations. No board was drawn, bought or tested. Written 2026-12-22 09:53 UTC. Corrected after review 2026-12-22 11:31 UTC, and on 2026-12-23 to say that "stop" does not hold a load.
 
 ## Words used here
 
@@ -87,6 +87,8 @@ Start from the x1, not the n1. The n1 files contain part drawings marked "all ri
 Keep its 0.5 mΩ resistors. SHORT.md found the x1's trip settings were the weakness, not its resistors. Settings are free.
 
 ## The stop circuit
+
+**"Stop" on this page means the motor lets go. It does not hold the joint.** A raised arm or a loaded leg falls until its brake grips, about 24 to 32 ms after the order ([stop board](STOPBOARD.md)). A brake on the motor side does nothing if the gear or coupling slips ([virtual joint](VIRTUALJOINT.md)).
 
 | Part | Job |
 |---|---|

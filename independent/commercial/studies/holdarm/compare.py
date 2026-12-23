@@ -55,7 +55,7 @@ def main(stream='selection', n=300, first=500):
         s, way = (w if isinstance(w, tuple) else (None, w)); r = {}
         for c, slip in (('coupling broken', False), ('gear slips', True)):
             x = fall(a, way, slip, spring=s); mm = x['mm']; held = x['still'] & (mm <= LIMIT_MM); r[c] = dict(stays=int(held.sum()), middle_mm=float(np.median(mm)), nine_in_ten_mm=float(np.quantile(mm, .9)), worst_mm=float(mm.max()), rests=int(x['still'].sum()), holder_peak_nm=float(np.quantile(x['top'], .95)), broken=int(x['broken'].sum()), seen_ms=float(np.median(x['seen'])))
-        out['ways'][name] = dict(r, kg=way.get('kg'), usd=way.get('usd'))
+        out['ways'][name] = dict(r, kg=(way.get('kg') or 0.) + (s['kg'] if s else 0.), usd=way.get('usd'), price=way.get('price'))
     cw = parts.counterweight(); out['ways']['counterweight takes 80 %']['kg'] = cw['kg']; OUT.parent.mkdir(exist_ok=True); OUT.write_text(json.dumps(out, indent=1)); return out
 
 

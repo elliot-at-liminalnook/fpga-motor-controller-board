@@ -119,7 +119,7 @@ Peaks are our calculation at an empty battery, from the [PACKAGE](PACKAGE.md) mo
 - **The switch is meant to do the normal work, but it is unproven.** *Corrected on 2026-12-22,* see [below](#the-branch-switch-may-damage-its-own-driver). It is a TPS48111-Q1 driver with four CSD19532Q5B transistors. It opens at most 1.6 µs after its trip level (TI SLUSEE5E p. 10). Peak current was 293 A with 0.5 µH of wire and 698 A with 0.1 µH. The four together are rated 1600 A for a pulse (TI CSD19532Q5B p. 1).
 - **The arm and finger switches use the same 0.3 mΩ sense resistor.** The switch chip allows 0.3 V between its two current-sense pins (TI SLUSEE5E p. 7). Our first finger value, 1 mΩ, put 0.60 V there in a short. With 0.3 mΩ it is 0.20 V, and 0.17 V on the heavy branch. The price is a higher trip: a finger fault under about 120 A is left to the fuse and the drives.
 - **The fuse is for a switch that has itself failed.** JJN is rated 160 V and breaks 20 kA of direct current (Eaton 1025 p. 1). It should melt in about 2 ms at 840 A. A 200 ms heavy burst uses about 10% of its melting energy.
-- **The fuse does not save a drive.** It stops the wire from burning. A branch fuse is far too slow to protect a transistor.
+- **The fuse does not save a drive.** It is far too slow to protect a transistor. It protects the wire, but only if the wire is thick enough. *Added on 2026-12-23:* we calculated with 5.26 mm² of copper (10 AWG) on the heavy branch and 2.08 mm² (14 AWG) on the arm and finger branches, for short circuits only. Do not use thinner wire behind these fuses, including the taps to single drives. We did not check steady heating in a bundle.
 - **The switch needs its input capacitors and an output diode.** We assumed both.
 - **Main contactor:** the Sensata GV24 is rated to break 3000 A, enough only if battery and wiring exceed 12.6 mΩ. The GV21 named earlier is not shown to break even 840 A: its chart ends near 220 A.
 - **Rejected:** Littelfuse MIDI 498 (32 V) and Bel 0ACH (breaks 1000 A).
@@ -146,7 +146,7 @@ Treat the switch as unproven until it is redesigned. The fuse and the reset lead
 
 1. Keep 2 mΩ on any c1 that stays as sold.
 2. For 10 or 20 mΩ, build a c1 copy with the small network **and** the power diodes. The c1 design files are open.
-3. Set tighter trips on every c1 and x1, and check them on the bench with a current-limited supply first.
+3. **Leave the driver chip's transistor trip (`vds_lvl_mv`) as delivered until you have measured where your own board trips.** *Corrected on 2026-12-23;* we first said to set tighter trips on every c1 and x1. At 200 mV some x1 boards may trip at 81 A, and 173 of 200 simulated healthy machines passed that. A false trip lets go of a loaded joint, which then falls ([current check](CURRENTCHECK.md)). Every result above with a tighter trip, the 20 mΩ board included, holds only once that trip is measured and set.
 4. Get the TPN19008QM data sheet from Toshiba. If its pulsed rating is below about 385 A, a direct short at the board can break even a stock c1.
 5. Choose a main fuse for the pack. We sized only the branches.
 

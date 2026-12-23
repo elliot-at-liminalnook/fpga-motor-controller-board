@@ -1,9 +1,9 @@
-"""Runs fw/search.c: every order of inputs on the compiled decide functions, one joint and two joints, and once for each planted mistake. OUR PROGRAM executed; waiting times shortened. SPDX-License-Identifier: MIT
+"""Runs fw/search.c: every order of inputs on the compiled decide functions, one joint and two joints, and once for each planted mistake (cutting first needs a second joint to show). OUR PROGRAM executed; waiting times shortened. SPDX-License-Identifier: MIT
 
     bin/light python3 -B -m independent.commercial.studies.boardfirmware.search      -> results/search.json   (about a minute)"""
 import json, subprocess as sp, tempfile
-from .board import HERE, WORK
-PLANTS = ('SB_PLANT_REOPEN', 'SB_PLANT_NOPERSON', 'SB_PLANT_CUTFIRST', 'SB_OLD_READY', 'SB_OLD_WARM')
+from .board import HERE, WORK, source
+PLANTS = ('SB_PLANT_REOPEN', 'SB_PLANT_NOPERSON', 'SB_PLANT_CUTFIRST', 'SB_OLD_READY', 'SB_OLD_WARM', 'SB_OLD_PUSH')
 
 
 def run(*defines):
@@ -15,8 +15,8 @@ def run(*defines):
 
 
 def main():
-    r = dict(what='every order of inputs, waiting times cut to 1 to 3 steps', label='our program executed', one=run(), two=run('TWO'), planted={})
-    for p in PLANTS: r['planted'][p] = [x['name'] for x in run(p)['properties'] if x['broken']]
+    r = dict(what='every order of inputs, waiting times cut to 1 to 3 steps', label='our program executed', program_sha256=source(), one=run(), two=run('TWO'), planted={})
+    for p in PLANTS: r['planted'][p] = [x['name'] for x in run(p, *(['TWO'] if p == 'SB_PLANT_CUTFIRST' else []))['properties'] if x['broken']]
     (HERE / 'results/search.json').write_text(json.dumps(r, indent=1) + '\n'); return r
 
 

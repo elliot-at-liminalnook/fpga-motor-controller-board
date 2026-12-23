@@ -1,8 +1,8 @@
 # One coherent open robot
 
-**One set of parts passes our sizing checks for the example arm and leg: 9 cells, moteus x1 on heavy joints and on an arm's shoulder that holds about 1 kg out in front, moteus n1 on the other arm joints, 14:1 gears on paper, a stronger clamp than we first chose, and diodes. **We found no 14:1 gear to buy, so start the leg at 15:1.** It does not pass every fault check, and the fingers are not decided.** The arm has room to spare. The heavy joint passes with 15% to spare on expected values. On a bad day it has 2% on the harshest reading of friction and 7% if the motor carries only the load at rest. Treat the 2% as zero until the motor is measured.
+**One set of parts passes our sizing checks for the example arm and leg: 9 cells, moteus x1 on heavy joints and on an arm's shoulder that holds about 1 kg out in front, moteus n1 on the other arm joints, 15:1 gears on the leg, a stronger clamp than we first chose, and diodes. It does not pass every fault check, and the fingers are not decided.** The arm has room to spare. The heavy joint, at the 15:1 you can buy, has about 9% to spare on expected values and about 1% on a bad day. Treat that 1% as zero until the motor is measured. Most tables below still use 14:1. On paper, a one-stage 14:1 gear had 15% and 2%, but we found none to buy. With the friction of a real two-stage gear, 14:1 fails the bad day by 3% ([leg ratio](LEGRATIO.md)).
 
-**Corrected 2026-12-22 07:38 UTC after review.** Our 1.5 Ω clamp was sized for an older motor that returns far less energy. It is now 1.0 Ω. "Only 9 cells" and "only 14:1" were too strong. **Later the same day** other studies changed the leg gear, the shoulder brake, the brake wiring, the ankle setting, two drive limits and the clamp for a leg. Those changes are marked below. We did not run the whole set again with them.
+**Corrected 2026-12-22 07:38 UTC after review.** Our 1.5 Ω clamp was sized for an older motor that returns far less energy. It is now 1.0 Ω. "Only 9 cells" and "only 14:1" were too strong. **Later the same day** other studies changed the leg gear, the shoulder brake, the brake wiring, the ankle setting, two drive limits and the clamp for a leg. Those changes are marked below. We did not run the whole set again with them. **Corrected 2026-12-23** after a reader's review: the headline margins, the n1 firmware warning, the diodes' heat, the brake time and the stop order.
 
 **Known gaps:**
 
@@ -21,14 +21,20 @@ All of this is calculation and simulation. Nothing was bought or powered. The jo
 | Battery | 9 lithium cells in series: 37.8 V full, 24.8 V empty and sagging | The only count that passes the bad day at every reading of friction at rest. 8 cells also passes the bad day if the motor carries only the load at rest |
 | Heavy joint | moteus x1 with 12 V fan, ODrive M8325s motor. **15:1 to start**, sized here at 14:1 | 14:1 to 15:1 pass the bad day on every reading of friction with one-stage friction. With real two-stage gears 15:1 has about 1% left, so treat it as zero ([leg ratio](LEGRATIO.md)) |
 | Arm shoulder, if the arm holds about 1 kg out in front | **moteus x1 and M8325s, as on the heavy joint.** *Added on 2026-12-22* | Our example arm needs up to 21 N·m there and a be8108 gives 17 ([FALSESTOP](FALSESTOP.md)). Holding 1 kg still also passes the 13.8 A an n1 can hold ([ROBOTPACK](ROBOTPACK.md)). About $78 more per shoulder, by the prices below |
-| Other arm joints | moteus n1 with 5 V fan, mjbots be8108 motor, 14:1 | Survives a dead clamp. One arm is $4 cheaper but has half the heat margin |
+| Other arm joints | moteus n1 with 5 V fan, mjbots be8108 motor, 14:1. **Update the n1 to firmware 1.1 or newer with `moteus_tool` before it runs at this voltage** | Older firmware switched its transistors too hard. The maker saw damage mostly at 36 V and up with poorly soldered motor wires, and this robot runs at 37.8 V ([evidence](../EVIDENCE-DRIVES.md)). Survives a dead clamp. One arm is $4 cheaper but has half the heat margin |
 | Finger | Open. A moteus c1 fits the example motor from 13:1 | It ties with a Revision E that has 3 mA of slow current noise if its own is below about 6 to 8 mA per phase. Both are unmeasured ([showdown](SHOWDOWN.md)) |
 | Clamp | On each branch's stop card: **1.0 Ω**, on at 40.8 V, off at 39.8 V, own comparator. Rate it for 1.8 kW and about 50 J in one hard stop, 72 J at 1.5 times job speed | Holds 42.3 V with every drive braking at its limit, **for two heavy and two arm joints on a branch, at job speed**. 1.5 Ω let it reach 44.4 V. Other branches need less, see [below](#which-clamp-for-which-branch) |
-| Backup | 8 SMCJ40A diodes at each x1 and n1 | Holds 52.9 V when warm, 1 V under the x1 and n1 limit |
-| Brake | 37.8 N·m heavy, 7.0 N·m arm, **about 14 N·m at the shoulder**, gripping 20 ms after the order. **One shared wire closes them all** | Estimates, from [Protection](../PROTECTION.md). In the [whole-robot study](ROBOTPACK.md) 7 N·m let an arm with 1 kg sink 37°, and brakes that close one limb at a time let the robot fall. The [stop board](STOPBOARD.md) now expects 24 to 32 ms, not 20, so the stops below are short. For a frozen program while lowering, that turns 53 mm past the path into 71 to 106 ([GUARDPACK](GUARDPACK.md)). One 4 N·m motor brake gives 50.4 N·m through 14:1, by hand ([Architecture](../ARCHITECTURE.md)). **Do not rely on it for a hard landing:** it caught 9 of 9 at 1.28 m/s but 1 of 9 at 1.4 m/s ([landing test](REVENEW.md)) |
-| Stop order | Brake, then reset the drives, then cut the supply 3 ms later | [Reset and stop](RESETSTOP.md) |
+| Backup | 8 SMCJ40A diodes at each x1 and n1 | Holds 52.9 V when warm, 1 V under the x1 and n1 limit. **Heat not proven for this motor:** in our rerun the diodes stay under their 150 °C from a 60 °C start, but not from 85 °C ([Regen](REGEN.md)) |
+| Brake | 37.8 N·m heavy, 7.0 N·m arm, **about 14 N·m at the shoulder**. **Expect it to grip 24 to 32 ms after the order** ([stop board](STOPBOARD.md)). One shared wire closes them all | Estimates, from [Protection](../PROTECTION.md). In the [whole-robot study](ROBOTPACK.md) 7 N·m let an arm with 1 kg sink 37°, and brakes that close one limb at a time let the robot fall. One 4 N·m motor brake gives 50.4 N·m through 14:1, by hand ([Architecture](../ARCHITECTURE.md)). See [what the brake cannot do](#what-the-brake-cannot-do) |
+| Stop order | 1. Order the brake. 2. Reset the drive: **at once** if the board's own sensors saw a wrong movement, but **only after the brake grips** if the drive went silent or says it has already stopped. 3. Cut the supply 3 ms after the reset, never before | After a reset only the brake holds the load. From [Protection](../PROTECTION.md#the-stop-sequence) and [Reset and stop](RESETSTOP.md). Our [stop board](STOPBOARD.md) design does not wait for the brake yet |
 
 A **clamp** is a resistor switched across the supply to burn energy that braking motors send back. The **diodes** are SMCJ surge parts that start conducting at a fixed voltage.
+
+### What the brake cannot do
+
+- **The stops below are too short.** They assumed a brake that grips after 20 ms. With 24 to 32 ms, a program that freezes while lowering lets the hand run 71 to 106 mm past its path, not 53 ([GUARDPACK](GUARDPACK.md)).
+- **Do not rely on it for a hard landing.** It caught 9 of 9 at 1.28 m/s but 1 of 9 at 1.4 m/s ([landing test](REVENEW.md)).
+- **It sits on the motor side.** If the gear slips or the coupling breaks, it holds nothing ([virtual joint](VIRTUALJOINT.md)).
 
 ### Which clamp for which branch
 
@@ -75,7 +81,7 @@ A **margin** of 10% means the demand on that part could grow 10% before the part
 - **Higher ratios make landings harder, and this check leaves that out.** In our landing study the hardest hit is 698 N at 14:1, against 627 N at 12:1, 549 N at 10:1 and 466 N at 8:1 ([landing test](REVENEW.md)). That is one more reason to earn 12:1 or 13:1 with better cooling or less torque at rest.
 - The MAD8318 motor also passes from 12:1 on 7 to 10 cells, but not on a bad day as counted here.
 - An x1 on a metal plate, without a fan, passes from 12:1 on expected values. Its best margin is 14%, and it does not pass a bad day.
-- r4.11, r5 and n1 never pass here.
+- r4.11, r5 and n1 never pass here. At 9 cells the n1 with a fan falls 5% short on drive heat even on expected values. The r4.11 falls at least 33% short there, on speed or power. The r5 cannot take the voltage: its limit is 34 V.
 
 **The bad day depends on what friction does when the joint stands still.** Our tables make the motor pay for the full, doubled friction for ever, on top of the load. That is the harshest reading. At rest, friction can just as well help hold the load. Which one happens depends on how the joint arrived and on the controller.
 
@@ -219,7 +225,7 @@ Four warnings come with this table.
 |---|---|
 | Voltage | **9 cells**, as the choice with the most room. 8 passes on expected values, and on the bad day if the motor carries only the load at rest. PROTECTION's 42 V fails the bad day |
 | Arm drive and clamp | **n1.** r4.11 works only if the clamp never fails. At 9 cells no diode choice protects it. At 8 cells an SMCJ33A would hold 43.9 V warm, 0.1 V under its limit, which is no margin |
-| Gear ratio | **Start at 15:1**, because no 14:1 gear was found. 14:1 to 15:1 passes every reading. 12:1 to 13:1 is better on expected values. 10:1 is the lowest that passes, with 2%. THERMAL's 8.5:1 is right for the drive and wrong for the motor |
+| Gear ratio | **Start at 15:1**, because no 14:1 gear was found. 15:1 passes every reading, but only by about 1% with a two-stage gear. 14:1 passes every reading only with one-stage friction. 12:1 to 13:1 is better on expected values. 10:1 is the lowest that passes, with 2%. THERMAL's 8.5:1 is right for the drive and wrong for the motor |
 | Torque lost at high current | **Still open.** With 5% loss the package passes. With the 21 to 25% seen on small motors it passes expected values by 5% and fails the bad day. Only measuring an M8325s settles it |
 | Settings | **The list above.** Mode 10 with a 50 ms wait. Mode 0 drops the limb. Mode 15 drew up to 101 A in the leg |
 

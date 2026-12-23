@@ -20,8 +20,8 @@ from ...joint.outside.brake import PowerOffBrake
 from ...bench import bm
 from . import parts
 from .compare import slide
-# s after the brake closes: let the arm stop ringing; s of the ramp; joint rad: motor angle moved, arm below or above all it did while ringing, arm away from its place while the drive keeps it; s without an answer; s for the whole ramp; share of the load that counts as nothing; s it must stay so; s for a second holder; joint rad and s in which the motor must be still before the ramp; s until it counts as not held
-SET = dict(wait_s=.095, ramp_s=.100, motor=.004, arm=.012, far=.030, mute_s=.008, limit_s=.180, small=.10, sure_s=.010, second_s=.060, calm=.001, calm_s=.020, late_s=.400)
+# s after the brake closes: let the arm stop ringing; s of the ramp; joint rad: motor angle moved, arm below or above all it did while ringing, arm away from its place while the drive keeps it; s without an answer; s for the whole ramp; share of the load that counts as nothing; s it must stay so; s for a second holder; joint rad and s in which the motor must be still before the ramp; s until it counts as not held; joint rad and s in which the ARM must be still before a second holder counts as good
+SET = dict(wait_s=.095, ramp_s=.100, motor=.004, arm=.012, far=.030, mute_s=.008, limit_s=.180, small=.10, sure_s=.010, second_s=.060, calm=.001, calm_s=.020, late_s=.400, slack=.006, slack_s=.025)
 
 
 class HoldBoard(StopBoard):
@@ -70,7 +70,9 @@ class HoldBoard(StopBoard):
             if down > arm or turned < -c['motor']: return self.keep(t, i, h['m'])
             asked = s.order[1].get('max_torque_nm', math.inf) if s.order else math.inf; weak = asked * N < c['small'] * parts.G and abs(r.torque_nm) * N < c['small'] * parts.G
             h['passed'] = (t if h['passed'] is None else h['passed']) if weak else None
-            if h['passed'] is not None and t - h['passed'] >= c['sure_s']: self.note(t, i, 'handover: the arm stays, the drive lets go'); self.close2[i] = self.second; self.finish(t, i, s, 'let go'); return
+            h['path'] = [x for x in h.get('path', []) if x[0] > t - c['slack_s']] + [(t, q)]; v = [x[1] for x in h['path']]; quiet = h['tried'] == 0 or max(v) - min(v) < c['slack']      # its allowed sink is wide, so with nobody holding the ramp ends before the arm has used it up
+            if h['passed'] is not None and t - h['passed'] >= c['sure_s'] and quiet: self.note(t, i, 'handover: the arm stays, the drive lets go'); self.close2[i] = self.second; self.finish(t, i, s, 'let go'); return
+            if h['passed'] is not None and not quiet and t - h['since'] > c['limit_s']: return self.keep(t, i, h['m'])
             if t - h['since'] > c['limit_s']: return self.doubt(t, i, s, 'torque does not go down')
         if st == 'keep':
             if self.pushes(h, m, r, 3 * c['motor']): return self.doubt(t, i, s, 'the drive pushes the arm away')

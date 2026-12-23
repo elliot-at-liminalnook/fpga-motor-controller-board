@@ -63,8 +63,16 @@ def one(defines=()):
     return r
 
 
+def restarts(every=5, n=700):
+    """The processor starts again, memory cleared, at any moment after the person's press (step 340 on), with the run latch as recorded and a robot computer that keeps asking. The drive must stay in reset."""
+    t = []; _, b = tapes.run('drive program stops', tape=t); L = b.p.L; L.sbh_flip.argtypes = [ct.c_void_p, ct.c_void_p, ct.c_int, ct.c_int, ct.c_uint32, ct.POINTER(ct.c_int)]; at = (ct.c_int * 4)(); woke = opened = 0
+    raws = (Raw * (len(t) - 340)).from_buffer_copy(b''.join(ask(raw) for raw, _, _ in t[340:])); ks = range(0, len(raws) - n, every)
+    for k in ks: q = board.Program(b.p.cfg); L.sbh_flip(q.s, ct.byref(raws, k * ct.sizeof(Raw)), n, 3, 0, at); woke += at[3] >= 0; opened += at[1] >= 0
+    return dict(moments=len(ks), steps=n, drive_let_go=woke, brake_ordered_open=opened)
+
+
 def main():
-    r = one(); r['before_the_repair'] = one(('SB_OLD_GO',))['sets']; (HERE / 'results/flips.json').write_text(json.dumps(r, indent=1) + '\n'); return r
+    r = one(); r['program_sha256'] = board.source(); r['restarts'] = restarts(); print(r['restarts']); r['before_the_repair'] = one(('SB_OLD_GO',))['sets']; (HERE / 'results/flips.json').write_text(json.dumps(r, indent=1) + '\n'); return r
 
 
 if __name__ == '__main__': main()

@@ -10,9 +10,16 @@ import numpy as np
 from . import build, hidden, judge, kit, steps
 
 
+def claim(d, what):
+    """Two queues may work on one list: whoever makes this file first does the machine."""
+    d.mkdir(parents=True, exist_ok=True)
+    try: (d / f'taken.{what}').touch(exist_ok=False); return True
+    except FileExistsError: return False
+
+
 def steps_of(stream, unit, kind):
     d = build.OUT / stream / unit
-    if (d / 'truth.json').exists(): return print(unit, 'exists, kept', flush=True)
+    if (d / 'truth.json').exists() or not claim(d, 'steps'): return print(unit, 'taken, kept', flush=True)
     t0 = time.time(); p, sha = hidden.seal(d, 'sealed', hidden.draw(stream, int(unit), kind)); link = kit.Pipe(p); s = kit.Session(link, lambda step: link.made_by == 'virtual joint')
     for st in steps.LIST[:-1]: s.do(st.id)
     save = dict(zero=np.array(s.zero), why=json.dumps(s.why), made_by=link.made_by, sealed_sha=sha)
@@ -23,7 +30,9 @@ def steps_of(stream, unit, kind):
 
 def readings(stream, unit, what=('hold', 'plan', 'stop', 'silent', 'full')):
     """Only when every step before passed and nothing found so far says stop, as steps.py demands."""
-    d = build.OUT / stream / unit; why = json.loads(str(np.load(d / 'steps.npz')['why'])); f = d / 'readings.json'
+    d = build.OUT / stream / unit
+    if not (d / 'truth.json').exists() or not claim(d, 'readings'): return print(unit, 'readings: taken or not ready', flush=True)
+    why = json.loads(str(np.load(d / 'steps.npz')['why'])); f = d / 'readings.json'
     if f.exists() or any(why.get(s.id, 'x') is not None for s in steps.LIST[:-1]) or judge.verdict(judge.load(d))['answer'] == 'STOP': return print(unit, 'readings: kept or not allowed', flush=True)
     t0 = time.time(); link = kit.Pipe(d / 'sealed.json'); f.write_text(json.dumps({w: link.reading(w) for w in what})); link.close(); print(unit, 'readings', round(time.time() - t0), 's', flush=True)
 

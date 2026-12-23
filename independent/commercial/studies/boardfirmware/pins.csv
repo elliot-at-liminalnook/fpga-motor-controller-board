@@ -1,0 +1,45 @@
+signal,joint,pin,peripheral,mode,source
+health pulse in,0,PA0,TIM2_CH1,AF1,DS12288 Rev 6 table 13 p. 73
+health pulse in,1,PA1,TIM2_CH2,AF1,DS12288 Rev 6 table 13 p. 73
+health pulse in,2,PA2,TIM2_CH3,AF1,DS12288 Rev 6 table 13 p. 73
+health pulse in,3,PA3,TIM2_CH4,AF1,DS12288 Rev 6 table 13 p. 73
+output angle in,0,PC6,TIM3_CH1,AF2,DS12288 Rev 6 table 13
+output angle in,1,PB6,TIM4_CH1,AF2,DS12288 Rev 6 table 13
+output angle in,2,PA8,TIM1_CH1,AF6,DS12288 Rev 6 table 13
+output angle in,3,PA15,TIM8_CH1,AF2,DS12288 Rev 6 table 13
+brake plus out,0,PA6,TIM16_CH1,AF1,DS12288 Rev 6 table 13
+brake plus out,1,PA7,TIM17_CH1,AF1,DS12288 Rev 6 table 13
+brake plus out,2,PB14,TIM15_CH1,AF1,DS12288 Rev 6 table 13
+brake plus out,3,PB15,TIM15_CH2,AF1,DS12288 Rev 6 table 13
+bus 1,,PA11 PA12,FDCAN1,AF9,DS12288 Rev 6 table 13
+bus 2,,PB12 PB13,FDCAN2,AF9,DS12288 Rev 6 table 13
+bus 3,,PB3 PB4,FDCAN3,AF11,DS12288 Rev 6 table 13
+brake current in,0,PC0,ADC1_IN6,analog,DS12288 Rev 6 table 12 p. 59
+brake current in,1,PC1,ADC1_IN7,analog,DS12288 Rev 6 table 12 p. 59
+brake current in,2,PC2,ADC1_IN8,analog,DS12288 Rev 6 table 12 p. 59
+brake current in,3,PC3,ADC1_IN9,analog,DS12288 Rev 6 table 12 p. 59
+branch volts in,,PB0,ADC1_IN15,analog,DS12288 Rev 6 table 12 p. 61
+branch current in,,PB1,ADC1_IN12,analog,DS12288 Rev 6 table 12 p. 61
+reset lead voltage in,0,PC4,ADC2_IN5,analog,DS12288 Rev 6 table 12 p. 60
+reset lead voltage in,1,PC5,ADC2_IN11,analog,DS12288 Rev 6 table 12 p. 61
+reset lead voltage in,2,PA4,ADC2_IN17,analog,DS12288 Rev 6 table 12 p. 60
+reset lead voltage in,3,PA5,ADC2_IN13,analog,DS12288 Rev 6 table 12 p. 60
+24 V rail in,,PB2,ADC2_IN12,analog,DS12288 Rev 6 table 12 p. 61
+12 V rail in,,PB11,ADC2_IN14,analog,DS12288 Rev 6 table 12 p. 63
+drive 3.3 V in,0,PE7,ADC3_IN4,analog,DS12288 Rev 6 table 12 p. 62
+drive 3.3 V in,1,PE8,ADC3_IN6,analog,DS12288 Rev 6 table 12 p. 62
+drive 3.3 V in,2,PE9,ADC3_IN2,analog,DS12288 Rev 6 table 12 p. 62
+drive 3.3 V in,3,PE10,ADC3_IN14,analog,DS12288 Rev 6 table 12 p. 62
+second reset out,0-3,PD0-PD3,GPIO,output,no reference: design decision
+permit out,0-3,PD4-PD7,GPIO,output,no reference: design decision
+stop wire out,0-3,PD8-PD11,GPIO,output,no reference: design decision
+brake minus out,0-3,PD12-PD15,GPIO,output,no reference: design decision
+alive toggle out,,PE0,GPIO,output,no reference: design decision
+start request out,,PE1,GPIO,output,no reference: design decision
+precharge out,,PE2,GPIO,output,no reference: design decision
+branch switch out,,PE3,GPIO,output,no reference: design decision
+contactor loop out,,PE4,GPIO,output,no reference: design decision
+run readback in,,PC7,GPIO,input pulled down,no reference: design decision
+both delays readback in,,PC8 PC9,GPIO,input pulled down,no reference: design decision
+stop button loop in,,PC10,GPIO,input pulled down,no reference: design decision
+clamp gate in,,PC11,GPIO,input pulled down,no reference: design decision

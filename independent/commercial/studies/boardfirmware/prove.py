@@ -157,6 +157,7 @@ def prove(defines=(), ms=60000):
         'a drive that is fine holds the load until the brake had its 45 ms': z3.Implies(z3.And(s == code['braked'], z3.ULT(j['n_closed'], T('HOLD')), f['pulses'] == 1, f['pull'] == 0, f['drift'] == 0, b['clamp'] == 0), z3.And(n == code['braked'])),
         'a silent drive without pulses is in reset within 3.5 ms': z3.Implies(z3.And(IN(s, 'run', 'braked', 'limp'), f['pulses'] == 0, f['says'] == 0, b['go'] == 0, z3.UGE(j['n_health'], T('ASK'))), n == code['reset']),
         'the branch is cut only when this joint has been told to brake': z3.Implies(z3.And(g['stage'] != B['cut'], g2['stage'] == B['cut']), z3.Not(opens)),
+        'a drive that moves its joint against the closed brake is in reset in the same step': z3.Implies(z3.And(s == code['ready'], z3.Or(f['drift'] == 1, f['watch'] == 3)), n == code['reset']),
         'nobody asks: the drive is off after 10 s': z3.Implies(z3.And(s == code['ready'], n == code['ready']), z3.ULE(j2['n_open'], T('READY'))),
         'after a cut only a new start or the main contactor follows': z3.Implies(g['stage'] == B['cut'], z3.Or([g2['stage'] == B[k] for k in ('cut', 'drop', 'charge')])),
         'a dropped main contactor stays dropped': z3.Implies(g['stage'] == B['drop'], g2['stage'] == B['drop']),
@@ -186,9 +187,9 @@ def prove(defines=(), ms=60000):
     return out
 
 
-PLANTS = ('SB_OLD_GO', 'SB_PLANT_WRAP', 'SB_PLANT_GUARD', 'SB_PLANT_REOPEN', 'SB_PLANT_NOPERSON', 'SB_PLANT_CUTFIRST', 'SB_OLD_READY', 'SB_OLD_WARM', 'SB_OLD_ON')
+PLANTS = ('SB_OLD_GO', 'SB_OLD_PUSH', 'SB_PLANT_WRAP', 'SB_PLANT_GUARD', 'SB_PLANT_REOPEN', 'SB_PLANT_NOPERSON', 'SB_PLANT_CUTFIRST', 'SB_OLD_READY', 'SB_OLD_WARM', 'SB_OLD_ON')
 def main():
-    r = dict(solver='z3 ' + z3.get_version_string(), translation=same(C()), rules=prove(), planted={})
+    r = dict(program_sha256=board.source(), solver='z3 ' + z3.get_version_string(), translation=same(C()), rules=prove(), planted={})
     for p in PLANTS: r['planted'][p] = [x['rule'] for x in prove((p,)) if x['result'] != 'proved']
     return r
 if __name__ == '__main__':

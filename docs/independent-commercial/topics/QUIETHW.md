@@ -18,6 +18,8 @@ Revised 2026-12-22 06:49 UTC after an outside review, and corrected again on 202
 
 **A force sensor at the fingertip comes before all of this.** With friction in the joint and no force sensor, even perfect current passed 0 of 24. No drive can fix that.
 
+**This page is about cable, tendon and gearless fingers. Do not use it to buy parts for a finger with spur gears.** *Added on 2026-12-23.* With the fast fingertip sensor and perfect current, our spur-gear finger passed only 2 of 24 (`need.json`). We found no dependable settings for it, so quieter current is not its cure. The gearless finger did worse with the fast sensor, 14 of 24, than with none, 22 of 24.
+
 **Bare resistors above 2 mΩ are not safe on the c1.** 2 mΩ, as sold, is the largest we tried that passed every short with nothing added.
 
 ## Terms
@@ -249,12 +251,14 @@ Basis for each figure: [costs.csv](../../../independent/commercial/studies/quiet
 
 ## What to do
 
-1. Buy one c1, one finger motor and one force sensor. Change nothing.
-2. With the motor still, record the raw current codes. Find the noise per reading and the slow wander.
-3. If the finger is cable-driven and objects are near 2.5 N/mm or softer, try setting 40 and a stronger force loop.
-4. Otherwise plan a revised c1 copy with 20 mΩ resistors and short-circuit protection. If you need more than 9 N or full speed, use the same resistors at setting 20.
-5. Add a lost-contact check. With nothing to touch, any force loop speeds up.
-6. Consider a full custom controller only if step 4 fails on a real finger.
+*Corrected on 2026-12-23:* step 2 had you record with a motor connected, which is not safe. The motor and sensor now come after the noise test.
+
+1. Buy one c1 and the noise-test kit ($298 in all), nothing else.
+2. **With no motor connected and the three motor terminals insulated**, follow [First joint, part A](FIRSTJOINT.md#checklist-for-a-beginner-in-order) and take the verdict from its program. Buy the finger motor and the force sensor after that.
+3. **Before the first force loop, add a lost-contact check** and take part of the damping from motor speed ([why](FORCESENSOR.md#losing-contact)). With nothing to touch, any force loop speeds up.
+4. If the finger is cable-driven and objects are near 2.5 N/mm or softer, try setting 40 and a stronger force loop.
+5. Otherwise plan a revised c1 copy with 20 mΩ resistors and short-circuit protection. If you need more than 9 N or full speed, use the same resistors at setting 20.
+6. Consider a full custom controller only if step 5 fails on a real finger.
 
 **Minimum extra hardware: none for soft objects on a cable finger. Otherwise a revised c1 board.** The force sensor is extra for every drive, custom ones included.
 

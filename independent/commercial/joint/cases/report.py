@@ -39,7 +39,7 @@ def piece(a):
 
 def state_of():
     """Which files this was run with. Colleagues change parts of joint/ at the same time. Files that only start runs or read results are left out."""
-    root = HERE.parent; f = sorted(p for p in root.rglob('*') if p.suffix in ('.py', '.c', '.cpp', '.rs', '.h') and 'results' not in p.parts and p not in (HERE / 'report.py', root / 'run.py', root / 'predict.py', root / 'leg.py')); return hashlib.sha256(b''.join(p.read_bytes() for p in f)).hexdigest()[:12]
+    root = HERE.parent; f = sorted(p for p in root.rglob('*') if p.suffix in ('.py', '.c', '.cpp', '.rs', '.h') and 'results' not in p.parts and p not in (HERE / 'report.py', HERE / 'backups.py', root / 'run.py', root / 'predict.py', root / 'leg.py')); return hashlib.sha256(b''.join(p.read_bytes() for p in f)).hexdigest()[:12]
 
 
 mid = lambda v: st.median(v) if v else None

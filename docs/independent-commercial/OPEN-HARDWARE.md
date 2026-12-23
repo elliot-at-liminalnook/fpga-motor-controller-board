@@ -2,13 +2,13 @@
 
 **Start with a stock moteus drive, then take over the firmware, a stop board and finally the drive.** Each step has a gate, and a program refuses to skip one. The first real joint with its test bench costs about $1,490 and 97 hours from nothing. The cheapest start is one bare moteus c1, $298 and 12 hours, with no motor ([first joint, part A](topics/FIRSTJOINT.md#checklist-for-a-beginner-in-order)).
 
-**For an open gearbox, begin with Berkeley Humanoid Lite.** It ranks first of the 11 designs you may reuse. Its makers loaded it to 20 N·m standing still, about twice the arm's peak. We found no continuous rating, so we cannot say it fits the arm. **No design here is shown to fit the leg.**
+**For an open gearbox, begin with Berkeley Humanoid Lite.** It ranks first of the 11 designs you may reuse. Its makers loaded it to 20 N·m standing still. That is about twice the 9.6 N·m peak of our light arm joint, **but below the 21 N·m our example arm needs at the shoulder** ([parts](topics/PACKAGE.md)). So consider it for an elbow or wrist only. We found no continuous rating, so we cannot say it fits there either. **No design here is shown to fit the leg.**
 
 **The University of Michigan actuators have the best motor, heat and wear data for us, and run on moteus. Do not copy them yet.** Their repository has no licence and only print files, so ask the authors first.
 
 **Nobody may be under or within reach of a powered joint, at any step. That includes you.** Before a hand goes in: supply off, and the meter reads close to 0 V. No stop described here is certified, and none protects people.
 
-Nothing was bought, built, powered or measured. Prices and hours are **estimates**. Written 2026-12-22 02:52 UTC, corrected 04:18 UTC after an independent review.
+Nothing was bought, built, powered or measured. Prices and hours are **estimates**. Written 2026-12-22 02:52 UTC, corrected 04:18 UTC after an independent review. Corrected again 2026-12-23: the warning on our patches, the VESC advice, the shoulder and the total cost.
 
 ## The stages
 
@@ -22,8 +22,9 @@ Nothing was bought, built, powered or measured. Prices and hours are **estimates
 | 5. Own full design | Every circuit decision | Chips, magnets, copper, bearings | $1,900 (1,000–4,000) | 1,110 (410–2,850) |
 | Side branch: printed gearbox | Ratio, size, repairs | Motor, bearings, magnets | $660 (390–1,400) | 100 (40–250) |
 
-- **All five hardware stages come to about $6,000 and 2,200 hours** at likely values. Replacement boards are extra. The 260 hours for stage 3 is one clean attempt. For planning, use the newer count: 445 to 545 hours for the logic board and 162 to 202 for its branch board ([stop board](topics/STOPBOARD.md)). *Corrected on 2026-12-22.* Our guess is that stage 3 needs a second try half the time, stage 4 45% and stage 5 70%.
+- **All five hardware stages come to about $7,300 to $8,400 and 2,600 to 2,700 hours** at likely values. We said $6,000 and 2,200 hours. **The row for stage 3 is an older count of one stop board.** For both boards, use $2,200 to $3,400 and 607 to 747 hours; the higher figures include expected replacements ([stop board](topics/STOPBOARD.md), [what-if study](topics/SHAKE.md)). Replacements in stages 4 and 5 are extra. Our guess is that stage 3 needs a second try half the time, stage 4 45% and stage 5 70%.
 - **This buys one joint, not an arm.** A two-joint arm whose brakes and stop were tested takes about 1,900 hours and $8,700 in [SCHEDULE.md](topics/SCHEDULE.md), in its middle trial. That now counts practice, our firmware, both stop boards and boards that must be made again. If nothing goes wrong it is about 1,130 hours and $5,200. "Tested" does not mean safe near people. *Corrected on 2026-12-22:* we said 1,000 hours.
+- **Stage 2 firmware is for a bare board, then an unloaded motor.** Nothing is cleared for a loaded joint ([safety review](topics/PATCHREVIEW.md)).
 - **You can stop at any stage.** Stages 4 and 5 open only if a recording shows a need that settings, firmware or a plug-in board cannot meet.
 - **Other documents give other hours for other work.** Here, 1,110 is one new drive for your own use. [MINCUSTOM.md](topics/MINCUSTOM.md) counts a changed x1 with its watchers and clamp. [SCHEDULE.md](topics/SCHEDULE.md) counts about 4,000 for finishing Revision E's protected card with failed rounds and a beginner's pace.
 - Requiring a fork before a full design is our choice. It costs 610 hours, and you may drop it.
@@ -70,7 +71,9 @@ Nothing was bought, built, powered or measured. Prices and hours are **estimates
 | Simulator and scripts | Source and scenarios | MIT |
 | Recordings and documents | Raw data, including failures | CC BY 4.0 |
 
-**Offer firmware patches to the maker first.** GitHub shows 13 merged moteus requests from people other than the maintainer, robots included, and 22 not merged. All eight of our patches still apply to the pinned moteus source.
+**Do not load or pass on our eight patches as first written.** A [safety review](topics/PATCHREVIEW.md) found four faults in them that could hurt someone on a loaded joint. Use only its repaired, combined files.
+
+**Offer repaired patches to the maker first.** GitHub shows 13 merged moteus requests from people other than the maintainer, robots included, and 22 not merged.
 
 **Tools, all open:** KiCad for boards, the GNU Arm compiler, our copy of the maker's emulator, FreeCAD for mechanics. Several gearbox projects use SolidWorks or Onshape, so for those you would edit the STEP files.
 
@@ -79,8 +82,9 @@ Nothing was bought, built, powered or measured. Prices and hours are **estimates
 **The processor in every moteus board was out of stock at DigiKey, with a 52-week wait.** That is the STM32G474.
 
 - **The near-twin did not help.** The STM32G473 has the same 48 pins and lacks one timer that we found no use of in the moteus code. It also showed 0 in stock and 52 weeks. The firmware is untested on it.
-- **Second source: [VESC6_OPEN_HARDWARE](https://github.com/craigg96/VESC6_OPEN_HARDWARE).** This is a community board, not one from VESC's author. It uses different main chips, an STM32F405 and a DRV8301. DigiKey UK showed 37,996 of that processor. The design is MIT, in KiCad, with factory files.
-- **Count it for arms and legs only.** In our [task study](TASKS.md) VESC code passed 0 of 12 on fine force through a cable finger.
+- **Second source: [VESC6_OPEN_HARDWARE](https://github.com/craigg96/VESC6_OPEN_HARDWARE).** This is a community board, not one from VESC's author. It uses different main chips, an STM32F405 and a DRV8301. DigiKey UK showed 37,996 of that processor in stock on 2026-12-22, **but the maker's lead time was also 52 weeks**. So it helps while that stock lasts. The design is MIT, in KiCad, with factory files.
+- **Do not count on it for a leg as delivered.** In simulation VESC's own firmware failed to hold back the leg after a lost bus in 4 of 4 trials, and it cannot change stiffness while running. With our stiffness law added inside it passed, but that has never run on a board ([second drive](topics/SECONDDRIVE.md)).
+- **It does not suit fine finger force either:** 0 of 12 through a cable finger ([task study](TASKS.md)).
 - **It costs about $84 a board at 100** ([BUILDOPEN.md](topics/BUILDOPEN.md)). Its designer claims 70 A; we have not checked that. VESC 6 control code already runs in our bench, but not yet with this board's settings.
 - Each stock figure is one reading of one shop. [All readings](../../independent/commercial/openstack/path/parts.csv)
 
@@ -101,7 +105,7 @@ Scores run from 0 to 1. **Open** covers licence, editable CAD, STEP or print fil
 
 - **The order depends on what you value.** Berkeley comes first in 70% of the weightings we tried, COMPAct 7.2:1 in 24%.
 - **Check Berkeley's files first.** Its editable CAD is on Onshape, which we did not open. Its low-level code repository has no licence.
-- **The arm must hold 3.2 N·m and reach 9.6 N·m at 5 rad/s.** In our 40 °C room the Michigan 15:1 would hold about 8.2 N·m (our estimate, with its fan). It fits on paper. The 7.5:1 holds 4.1 N·m but misses the peak for longer than a few seconds.
+- **A light arm joint, not the shoulder, must hold 3.2 N·m and reach 9.6 N·m at 5 rad/s.** In our 40 °C room the Michigan 15:1 would hold about 8.2 N·m (our estimate, with its fan). It fits such a joint on paper. The 7.5:1 holds 4.1 N·m but misses the peak for longer than a few seconds.
 - **The leg must hold 17.28 N·m.** Only C-QDD publishes that much, and we found neither its files nor its top speed.
 - Six more designs scored lower, mostly because they publish no measurements: OpenTorque, SpryDrive, KRC-Actuator, RO80, Stanford Doggo and the small Berkeley drive.
 

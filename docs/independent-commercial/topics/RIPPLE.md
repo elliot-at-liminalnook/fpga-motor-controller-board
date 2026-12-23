@@ -131,6 +131,8 @@ For big outrunners that do not need top speed, a lower supply or more turns beat
 
 Makers' control code on our simulated bench, M8325s, 10 A, 96 rad/s, eight simulated drives each.
 
+**Do not choose a drive from this table.** It assumes each drive reads current at the ideal instant with no amplifier lag. With our later estimates of the real reading instants, on this motor and speed, VESC 6 was typically 624 to 730 mA wrong and moteus x1 113 to 114 mA ([Controllers](../CONTROLLERS.md)). *Added on 2026-12-23.*
+
 | Drive and rate | RMS average error | Worst | 10–100 Hz noise, noisy sensor |
 |---|---:|---:|---:|
 | moteus x1, 15 / 30 / 60 kHz | 73 / 83 / 92 mA | 85 / 95 / 105 mA | 53 / 29 / 29 mA |

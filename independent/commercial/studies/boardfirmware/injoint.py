@@ -32,7 +32,7 @@ def piece(stream, unit):
         b = Bay(stream, s); b.program = program; free = b.free(); plan = b.stop(s.t); z = scoring.score(plan, None, t0=s.t)
         rows.append(dict(board='program' if program else 'model', case='nothing wrong', machine=unit, job=s.job, state=s.state, stopped=free.stopped_t is not None, planned_stop_mm=z['moved_mm']))
         for c in CASES: r = b.play(faults.CASES[c]); rows.append(dict(board=rows[-1]['board'], **{k: r.get(k) for k in KEEP})); print(rows[-1], flush=True)
-    PIECES.mkdir(parents=True, exist_ok=True); (PIECES / f'{stream}-{unit}.json').write_text(json.dumps(report.tidy(json.loads(json.dumps(rows, default=float)))))
+    PIECES.mkdir(parents=True, exist_ok=True); rows.insert(0, dict(program_sha256=board.source())); (PIECES / f'{stream}-{unit}.json').write_text(json.dumps(report.tidy(json.loads(json.dumps(rows, default=float)))))
 
 
 def legs():
@@ -46,14 +46,18 @@ def legs():
                 finally: r.close()
             good = go(stop_at=t); r = go(faults=[replace(leg.FROZEN, t=t, joint=1)]); z = [scoring.score(r, good, joint=i, t0=t) for i in range(3)]
             rows.append(dict(board=name, t=t, frozen_beyond_mm=z[1]['beyond_healthy_mm'], healthy_beyond_mm=max(z[0]['beyond_healthy_mm'], z[2]['beyond_healthy_mm']), cut_ms=next((1e3 * (a - t) for a, _, w in r.log if a >= t and 'cut' in w), None), peak_v=r.peak_v, all_held=all(bool(x['held']) for x in z))); print(rows[-1], flush=True)
-    PIECES.mkdir(parents=True, exist_ok=True); (PIECES / 'leg.json').write_text(json.dumps(report.tidy(json.loads(json.dumps(rows, default=float)))))
+    PIECES.mkdir(parents=True, exist_ok=True); rows.insert(0, dict(program_sha256=board.source())); (PIECES / 'leg.json').write_text(json.dumps(report.tidy(json.loads(json.dumps(rows, default=float)))))
+
+
+def fresh(n):
+    r = json.loads((PIECES / f'{n}.json').read_text()); assert r[0].get('program_sha256') == board.source(), f'{n}: made with another program'; return r[1:]
 
 
 def gather():
     d = dict(what='compiled stop board program against the modelled board in the virtual joint', label='our simulation; drive: reproduced algorithm; board: our program compiled for this computer', joint_final=(bm.TOP / 'build/JOINT_READY').exists(), made_utc=time.strftime('%Y-%m-%d %H:%M', time.gmtime()), cases=CASES,
-             joint_sha256={str(p.relative_to(bm.TOP)): hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted((bm.TOP / 'joint').rglob('*.py'))}, program_sha256={p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted((HERE / 'fw').iterdir())})
-    for s in N: d[s] = [r for u in range(N[s]) if (PIECES / f'{s}-{u}.json').exists() for r in json.loads((PIECES / f'{s}-{u}.json').read_text())]
-    d['leg'] = json.loads((PIECES / 'leg.json').read_text()) if (PIECES / 'leg.json').exists() else []; (HERE / 'results/injoint.json').write_text(json.dumps(d, indent=1) + '\n'); return d
+             joint_sha256={str(p.relative_to(bm.TOP)): hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted((bm.TOP / 'joint').rglob('*.py'))}, program_sha256=board.source())
+    for s in N: d[s] = [r for u in range(N[s]) if (PIECES / f'{s}-{u}.json').exists() for r in fresh(f'{s}-{u}')]
+    d['leg'] = fresh('leg') if (PIECES / 'leg.json').exists() else []; (HERE / 'results/injoint.json').write_text(json.dumps(d, indent=1) + '\n'); return d
 
 
 if __name__ == '__main__':

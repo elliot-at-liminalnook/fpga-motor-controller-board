@@ -1,6 +1,6 @@
 # What other people measured on bought motor drives
 
-**Finding.** Published readings from a real moteus n1 show 1.8 to 4.7 converter codes of current noise. Our simulation called 0.6 code "quiet". At the measured noise, the 5 mA step test passes in only **1 of 24** simulated trials, not 6 of 6. (That is at the amplifier gain of 20 used in the maker's test. At gain 40 it passes 0 to 6 of 6, depending on the case: [Controllers](CONTROLLERS.md).) A 20 mA step still passes 6 of 6. So a stock n1 or x1 suits an arm joint, but not Revision E's finest current steps.
+**Finding.** Published readings from a real moteus n1 show 1.8 to 4.7 converter codes of current noise. Our simulation called 0.6 code "quiet". At the measured noise, the 5 mA step test on an n1 passes in only **1 of 24** simulated runs, not 6 of 6. Those are six simulated motors, each run at two noise levels and two base currents: 1 of 12 at the usual noise, 0 of 12 at the higher noise seen at zero current. (That is at the amplifier gain of 20 used in the maker's test. At gain 40 it passes 0 to 6 of 6, depending on the case: [Controllers](CONTROLLERS.md).) A 20 mA step still passes on 6 of 6 simulated motors with an n1 and 5 of 6 with an x1. So a stock n1 or x1 suits an arm joint, but not Revision E's finest current steps.
 
 This is a mismatch between a coarse current sensor and a small motor. It does not by itself call for custom hardware, because bought drives with a finer sensor range exist. We found no published noise figure in a usable form for the moteus c1, the obvious candidate.
 
@@ -54,7 +54,7 @@ The 5 mA steps are present on average, but noise hides many single steps. Averag
 ### Two n1 problems missing from our simulation
 
 - **Skipped readings near zero.** On some boards the current amplifier jumped over a region around zero. The vendor fixed this on 2026-11-19 [amp-skip]. Our pinned source has the fix, but boards with older firmware may not.
-- **Gate-drive damage.** A wrong table made transistor damage more likely, mostly at 36 V and up. The vendor says it likely damaged many boards [gate]. Update the firmware before using an n1.
+- **Gate-drive damage.** A wrong table made transistor damage more likely, mostly at 36 V and up. The vendor says it likely damaged many boards, largely where the motor wires were poorly soldered [gate]. **Before using an n1, update it with `moteus_tool` to firmware 1.1 or newer.** The tool also corrects the saved setting and sets the n1 to 20 kHz.
 
 ## Noise in other drives
 
@@ -149,7 +149,7 @@ We opened no first-hand report of a drive catching fire. Forum search results li
 | Our claim | What the evidence says |
 |---|---|
 | n1 noise could be 0.6 code | One real n1 showed 1.8 to 4.7 |
-| n1 resolves 5 mA steps, 6 of 6 | 1 of 24 at measured noise |
+| n1 resolves 5 mA steps, 6 of 6 | 1 of 24 runs on six simulated motors at measured noise |
 | 4.5 codes applies equally to n1 | Too harsh for two of three channels, about right for the third |
 | Motor-constant error is typically 1% (`bench/bm.py`, one standard deviation) | 7% average and 40% worst with moteus's automatic calibration |
 
@@ -165,7 +165,7 @@ We opened no first-hand report of a drive catching fire. Forum search results li
 ## What to do next
 
 1. **Record raw current codes at zero current** on a c1 and an n1, if the owner chooses to test hardware. This is the most useful missing number.
-2. **Do not count on 5 mA steps from n1 or x1.** Use about 20 mA as the simulated floor.
+2. **Do not count on 5 mA steps from n1 or x1.** Use about 20 mA as the simulated floor for n1, and somewhat more for x1, which passed on 5 of 6 motors at 20 mA.
 3. **For fine finger work, look first at bought drives with finer current sensing,** such as moteus c1 (20 mA per code, against 80.6 on n1) or ODrive Micro. Both still need a noise measurement.
 
 ## What this study does not cover

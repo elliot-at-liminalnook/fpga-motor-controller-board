@@ -12,7 +12,7 @@ git sparse-checkout set independent docs/independent-commercial
 python3 -B independent/commercial/studies/fresh2/start.py
 ```
 
-**It took 6 minutes on a very busy computer.** The hand moves 102 mm after the program freezes, and the brake holds it. The motor maker's control source, with our repairs, really runs. The motor, gear, brake and safety boards are our models. What you see and why, more faults to try, and a tour: [From a fresh copy to a stopped arm](../../docs/independent-commercial/topics/USEIT.md).
+**It took 34 seconds here, and 6 minutes on a day when the computer was very busy.** Your connection adds to that. The hand moves 102 mm after the program freezes, and the brake holds it. The motor maker's control source, with our repairs, really runs. The motor, gear, brake and safety boards are our models. What you see and why, more faults to try, and a tour: [From a fresh copy to a stopped arm](../../docs/independent-commercial/topics/USEIT.md).
 
 ## Compare two drives on one task
 

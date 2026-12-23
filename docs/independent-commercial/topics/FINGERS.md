@@ -2,7 +2,7 @@
 
 **In this simulation no custom finger drive was needed. That holds only while the c1's slow current noise stays below about 6 to 8 mA per phase, which nobody has measured.** That limit assumes a Revision E with 3 mA. A noisier one raises it. A small brushless motor on a bought moteus c1 passed 96% of our finger trials. The same motor on the project's custom drive also passed 96%. Both had a force sensor in the fingertip and a force loop answering in 0.25 ms. For the bought drive, that loop needs a helper board costing about $26.
 
-**Without the helper, the bought drive drops to 90%** and leans on low current noise, which nobody has measured on a c1. In this study the fast loop mostly removes that worry.
+**Without the helper, the bought drive drops to 90%** and leans on low current noise, which nobody has measured on a c1. In this study the fast loop mostly removes the worry about *fast* noise, which changes at every reading or every millisecond. It does not remove the worry about *slow* noise, which wanders over tenths of a second. There the limit of 6 to 8 mA above still applies.
 
 **The disagreement.** Our [task study](../TASKS.md) ran moteus's own control code on a tendon finger with a force sensor. There Revision E passed 48 of 48 simulated units and moteus 35, or 41 with its finer current range. The two studies use different motors, noise and loop speeds. A later [run on identical fingers](SHOWDOWN.md) found that the drives tie, if the helper answers in 0.25 ms, its force loop is tuned with the drive's real command delays, and slow noise stays under the limit above. Above it, a quieter Revision E board would win. So **the drive choice stays open until someone measures a c1**. That run also scored a perfect current source at only 78% on harder fingers, so do not read our 96% as a success rate.
 
@@ -66,7 +66,7 @@ These are errors in the real current, held for 1 ms. The c1 also rounds to 10 mA
 | 16.5 mA | 83% | 97% |
 | 47 mA | 37% | 92% |
 
-Noise that changes at every 30 kHz sample counts 5.5 times less. By that sum, 6 mA stands for about 3.3 converter codes. The maker's plot of one n1 shows 1.8 to 4.7 codes across its three channels. For the x1 the maker only states 0.36 A, about 4.5 codes, with no raw data. For the c1 there is no figure at all. Slow noise does not shrink this way.
+Noise that changes at every 30 kHz sample counts 5.5 times less. By that sum, 6 mA stands for about 3.3 converter codes. The maker's plot of one n1 shows 1.8 to 4.7 codes across its three channels. For the x1 the maker only states 0.36 A, about 4.5 codes, with no raw data. For the c1 there is no figure at all. Slow noise does not shrink this way, and **this table does not test it**. A row such as 16.5 mA does not mean that a c1 may have that much slow noise.
 
 ## The servo has an output limit we first missed
 
@@ -136,6 +136,8 @@ Published by others. An Allegro hand cut force error from 0.46 N to 0.06–0.25 
 Life evidence is thin. Feetech states over 100,000 cycles at one fifth of stall load. We found no figure for the XL330, which has plastic gears.
 
 ## Recommendation
+
+**Before the first force loop, add a lost-contact check and take part of the damping from motor speed.** With damping from force alone, an emulated motor reached 56 turns per second within 50 ms of losing its object ([force sensor study](FORCESENSOR.md#losing-contact)). Set a low speed limit and a low torque limit, and keep hands out of reach. *Added on 2026-12-23.*
 
 1. **For the finger we would keep, plan on a bought brushless drive with a helper board.** Measure c1 current noise first.
 2. **For a cheap first lesson, buy one XL330, one fingertip sensor and one helper.** Before scoring any task, set PWM Slope to 255 and command a square wave at the dither rate. Record Present PWM and fingertip force, then measure loop delay and how much it varies.

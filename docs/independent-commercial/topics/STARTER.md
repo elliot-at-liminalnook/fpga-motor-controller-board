@@ -4,7 +4,7 @@
 
 **If you remember four things, take these.** Friction and play in the gears hide more than the electronics do. A spring held inside the drive is steady, and the same spring held by a slow computer can shake. A braking motor can lift its own supply voltage. A robot that loses one knee drive **while standing** needs brakes, not silence.
 
-All of it is **our simulation**. In exercise 9 the drive maker's own control code also runs. Nothing here was measured, and none of these commands can reach real hardware. Written 2026-12-22 10:49 UTC, corrected after an outside review 13:10 UTC. The review found that exercise 7 gave the wrong reason and called a falling leg "stopped", and that exercise 8's lesson holds only for a robot that stands still.
+All of it is **our simulation**. In exercise 9 the drive maker's own control code also runs. Nothing here was measured, and none of these commands can reach real hardware. Written 2026-12-22 10:49 UTC, corrected after an outside review 13:10 UTC. The review found that exercise 7 gave the wrong reason and called a falling leg "stopped", and that exercise 8's lesson holds only for a robot that stands still. Corrected again on 2026-12-23 after an independent reader's report: how to get a copy, what a brake grips, and the limit for one-gram steps.
 
 ## Set up, once
 
@@ -17,13 +17,13 @@ independent/commercial/studies/fresh/setup.sh
 
 The first line installs packages from Arch Linux. The second needs a network, takes 1 to 3 minutes and builds everything inside this folder. **In the folder where this page was written the exercises already run: skip both lines.** The `boost` package is not installed there, but the libraries it is needed for are already built. If you skip too much, the exercises say what is missing.
 
-**In a new copy run both lines.** A new `git clone` does not contain this guide yet, because these folders are not committed. Copy the folders `independent/commercial` and `docs/independent-commercial` into the clone, at the same places. **Leave out `build`, `data` and `vendor`** inside `independent/commercial`: about 31, 8.4 and 0.5 GB on 2026-12-22. The rest is about 50 MB. The exercises do not need the data, and the second line fetches or builds the other two. Clone with the full history: no `--depth` and no zip file. From the top folder here, with your own path for the clone:
+**In a new copy run both lines.** This guide is on the branch `independent-commercial`, not on `main`. Clone with the full history: no `--depth` and no zip file. Put this repository's own address in place of `ADDRESS`:
 
 ```sh
-tar -cf - --exclude=independent/commercial/{build,data,vendor} independent/commercial docs/independent-commercial | tar -xf - -C /path/to/clone
+git clone --single-branch --branch independent-commercial ADDRESS repo && cd repo
 ```
 
-Then see the list:
+We have not yet tried this over the public address ([what was tried](FRESH.md)). From the top folder of the copy, run the two lines above. Then see the list:
 
 ```sh
 independent/commercial/studies/starter/try
@@ -228,7 +228,7 @@ independent/commercial/studies/starter/try stand
 
 **Look for** the lines that end. All four robots fall, about 1.4 s after the knee goes limp.
 
-**Change** what the other joints do. They now clamp their **brakes** within 70 ms. A brake here is a part that grips the joint without needing the motor:
+**Change** what the robot does. Every drive now lets go, and every joint, the dead knee too, closes its **brake** within 70 ms. A brake here is a part that grips the motor's shaft without needing the drive. It holds the joint only through the gear: if the gear or coupling slips, it holds nothing ([virtual joint](VIRTUALJOINT.md)):
 
 ```sh
 independent/commercial/studies/starter/try stand --then brake
@@ -280,7 +280,7 @@ Settings were chosen for each noise level in [an earlier study](SHOWDOWN.md). Th
 independent/commercial/studies/starter/try c1
 ```
 
-**Look for** the verdict, `FINE AS IS`, and the two limits. Below 5.4 mA the c1 can stay as it is. Above 8.0 mA the board should change.
+**Look for** the verdict, `FINE AS IS`, and the two limits. Below 5.4 mA the c1 can stay as it is for a mix of finger jobs. Above 8.0 mA the board should change. **For the one-gram steps of exercise 9 the lower limit is 2.7 mA,** and by our estimates a real c1 will not get under it ([why](FIRSTJOINT.md)).
 
 **Change** the slow noise in the recording:
 
@@ -322,7 +322,7 @@ It says `UNCLEAR`. That is an honest answer, and our [first-joint study](FIRSTJO
 2. What is a gentle finger worth to you? Decide this before you see the c1's number.
 3. What will you do if the answer is `UNCLEAR`?
 
-**Nobody may be under or within reach of a powered joint, at any step. That includes you.** Before a hand goes in: supply off, and the meter reads close to 0 V. No stop described here is certified, and none protects people.
+**Nobody may be under or within reach of a powered joint, at any step. That includes you.** Before a hand goes in: the arm rests on its lower stop, supply off, and the meter reads close to 0 V. **With the power off nothing holds a raised arm: it falls.** No stop described here is certified, and none protects people.
 
 Nothing gets bought until you say so in writing. Before any real power-up, read all the safety steps in [Measure](../MEASURE.md#safety-steps-before-any-motor-turns).
 

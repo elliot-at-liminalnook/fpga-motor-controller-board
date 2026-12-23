@@ -6,7 +6,9 @@
 - 10 to 12 times on the arm;
 - **2.3 times on the heavy joint while moving**, or 4 times counting time at rest.
 
-Parts are about $40–77 per joint. The gain depends on the bearing. On the heavy joint, current is just as good while moving once the bearing sticks by more than about 0.5 N·m.
+**The cell and lever then hold the whole load. If either breaks, the gearbox turns freely, the load falls, and a brake on the motor cannot stop it.** Add [two solid stops](#the-mount-needs-stops). Nobody may be under the load or within reach.
+
+Parts are about $40–77 per joint, without those stops. The gain depends on the bearing. On the heavy joint, current is just as good while moving once the bearing sticks by more than about 0.5 N·m.
 
 Nothing here was measured by us. Corrected 2026-12-21 23:59 UTC after an outside review; the changes are listed below. Project joints are from commit `b4a9646`.
 
@@ -44,6 +46,22 @@ Nothing here was measured by us. Corrected 2026-12-21 23:59 UTC after an outside
 Test the bearing before trusting it. On the heavy joint, 90 g hung 200 mm out makes 0.18 N·m. The reading must move. If it takes more than 250 g, do not use this mount.
 
 **A flange avoids the bearing only if it carries every sideways load itself.** The vendor rates the 50 N·m size for 50 kg (490 N) sideways and 120 kg along its axis, and says accuracy is unaffected within that ([customer question on the product page](https://www.ato.com/reaction-torque-sensor-flange-to-square-drive-2-to-200-nm)). It gives no bending limit. The [gearing study](GEARING.md) simulates 371–626 N at the foot of an 8:1 leg landing from 5 cm, highest with a hard foot. A leg may therefore need a support bearing. With one, the flange gives 0.19 N·m, no better than the lever.
+
+## The mount needs stops
+
+*Added on 2026-12-23.* Fit two solid metal stops, one each way. They must catch the housing before the cell reaches its safe limit, and carry the hardest brake stop. **We have not designed, priced or tested them.**
+
+| Sensor | Reads to | Safe limit, 120% | May break, 150% |
+|---|---:|---:|---:|
+| Arm, 20 kg cell on 50 mm | 9.8 N·m | 11.8 N·m | 14.7 N·m |
+| Heavy, 50 kg cell on 75 mm | 37 N·m | 44 N·m | 55 N·m |
+| Heavy, 50 N·m flange | 50 N·m | 60 N·m | 75 N·m |
+
+Percentages are the makers' ([TAL220 data sheet, p. 1](../../../independent/commercial/studies/torquecell/sources.csv); flange product page). The torques are ours, by hand.
+
+- **A brake stop can pass all of these.** In our simulation of another heavy joint, with a 15:1 gear, one at full speed put 84 N·m on gear and flange ([parts](../../../independent/commercial/joint/outside/PARTS.md)). We did not work it out for this page's joint.
+- **The flange has the same weakness**, and carries the load in line. A larger one, 100 N·m, was chosen for that other joint.
+- **Our simulation did not test a stop.** It tried a smaller cell, sized for a stop at 1.5 times rated load, and lost no accuracy. A stop that rubs in normal use would spoil the reading.
 
 ## Fast motion adds an error
 
@@ -144,6 +162,8 @@ Only 9–37% of each load cell price is a quoted part. **The bracket and bearing
 | Cost ranking on the heavy joint not resolved | Right | Said so. $7 cells used |
 
 **We also found an error the review missed.** We had claimed that a hard stop and a smaller cell cut heavy error to 0.070 N·m. The model had shrunk the bearing's stiction along with the cell. With the bearing unchanged, there is no gain: 0.19 against 0.18 N·m. That advice is withdrawn.
+
+**Added on 2026-12-23:** a later reader noted that the page never said what happens if the cell or lever breaks. Right. See [stops](#the-mount-needs-stops).
 
 All figures come from 32 fresh units (seed 75001) run after these corrections. The earlier set is retired. Fresh units alone moved the heavy lever figure from 0.16 to 0.18 N·m, so treat second digits as soft.
 

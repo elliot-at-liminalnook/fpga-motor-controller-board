@@ -2,7 +2,7 @@
 
     python3 -B -m independent.commercial.studies.watchmore.study record      development machines, no extra rules, readings kept
     ... study score        fresh machines, once with the joint's board and once with the chosen rules
-Two pieces at once, each its own job in bin/light with about half a minute of processor time. A piece that is already there is not run again, so a stopped job can go on. Pieces are bound to the joint's files by a checksum: other files, other directory."""
+Two pieces at once, each its own job in bin/light with about a minute of processor time. A piece that is already there is not run again, so a stopped job can go on. Pieces are bound to the joint's files by a checksum: other files, other directory."""
 import concurrent.futures as cf, hashlib, json, os, subprocess as sp, sys, time
 from pathlib import Path
 from . import rules as R, runs
@@ -43,4 +43,4 @@ if __name__ == '__main__':
         f = faults('development', 8, runs.AIMED, record=True, per=8, kind='record'); h = healthy('development', 8, record=True); play('dev2', f + h)
     elif sys.argv[1] == 'score':
         c = json.loads((RESULTS / 'chosen.json').read_text())['rules']; tag = hashlib.sha256(json.dumps(c, sort_keys=True).encode()).hexdigest()[:8] + mine()[:4]; names = [n for n in runs.AIMED if n not in runs.SETTLED] + runs.OTHERS
-        play('score-' + tag, faults('confirmation', 10, names, per=9, rules=c) + healthy('confirmation', 14, record=True))
+        play('score-' + tag, faults('confirmation', 16, names, per=6, rules=c) + healthy('confirmation', 28, record=True))

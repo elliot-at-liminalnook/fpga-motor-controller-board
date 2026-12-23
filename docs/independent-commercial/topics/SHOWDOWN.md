@@ -4,7 +4,7 @@
 
 **Late commands did not break the tie, once the force loop was tuned for them.** The maker's firmware, run in an emulator, is sometimes late at 4,000 commands a second. With settings chosen for punctual commands, that cost up to 8 points on a hard wall with stock firmware and 15 with our full image. With settings chosen for the real delays it cost at most 2.
 
-**At equal milliamps moteus was not worse.** So Revision E's possible advantage here is a quieter current reading. This holds for the same helper board and the same loop time. It does not decide whether to build a custom finger drive.
+**At equal milliamps moteus was not worse, with one exception.** On a bare hard wall with a 1 ms loop and fast noise, Revision E was better by 6 points. Elsewhere its possible advantage is a quieter current reading. This holds for the same helper board and the same loop time. It does not decide whether to build a custom finger drive.
 
 **The tie held in a harder check.** With a noisier fingertip pad and the slower, fuller simulation, on 48 other tendon fingers, moteus passed 47 and Revision E 46 with the settings used here. Better settings did that, not the finest current range. With older settings the finest range passed 35 of 48, the coarse one 36 ([fresh fingers](FRESH.md)). *Added on 2026-12-22.*
 
@@ -183,7 +183,7 @@ Nearly all of the loss with old settings is the tendon finger's 5 Hz force wave,
 
 **Take away: stock c1 can stay at 30 kHz. The full image must slow down, and still ties.** With 10 mA of slow noise, 20 kHz cost about 4 points on the bare wall. This simulator puts voltages out 25 µs later than stock firmware can at 20 kHz, so these rows are pessimistic for stock. Time on the bus wire is left out, which is optimistic. Late commands and slow noise were not tried together.
 
-## At equal milliamps moteus was not worse
+## At equal milliamps moteus was not worse, except with fast noise on a hard wall at 1 ms
 
 <!-- equal mA -->
 | test set | loop, ms | noise | mA, moteus / Revision E | moteus minus Revision E, points | 95% interval | verdict |

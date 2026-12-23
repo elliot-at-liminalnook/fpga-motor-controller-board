@@ -8,7 +8,7 @@
 
 **This page's program gives the only verdict on a c1.** Until 2026-12-22 an older program gave a second one, and it could print FAIL for a c1 that is quiet enough. It now says NOT JUDGED HERE.
 
-**What to expect: "fine as is" only if the c1's slow noise is small.** [Our estimate](QUIETFW.md) is 14 to 48 mA per reading, and nobody knows how much of it is slow. By hand, and confirmed in simulation:
+**What to expect: "fine as is" only if the c1's slow noise is small.** [Our estimate](QUIETFW.md) is 14 to 48 mA per reading, and nobody knows how much of it is slow. By hand, and confirmed in simulation, for the default mix of finger jobs:
 
 | Fast noise | "Fine" only if slow noise is below |
 |---:|---:|
@@ -19,11 +19,13 @@
 
 Otherwise expect "unclear". Noise that is purely fast would have to pass about 78 mA before the answer is "change resistors".
 
+**If you need one-gram force steps, do not expect "fine" at all.** Their limit is 2.7 mA. At our lowest estimate, 14 mA, fast noise alone already counts as 2.8 mA (14 ÷ 5). The program judges the mix unless you add `--job gram` or `--job grip`.
+
 **The first joint's behaviour is predicted and written down, with a checksum. But it is for a gear you cannot buy.** Name your exact motor and gear and make a new prediction **before you order**. After that the key step is: measure the gear first, then let the simulator predict the contact tests. A wide guess made today cannot be proved wrong.
 
 **Nobody may be under or within reach of a powered joint, at any step. That includes you.** Before a hand goes in: the arm rests on its lower stop, supply off, and the meter reads close to 0 V. **With the power off nothing holds a raised arm: it falls.** No stop described here is certified, and none protects people.
 
-Nothing here was measured on hardware. Written 2026-12-22 08:22 UTC. Corrected after review 2026-12-22 10:27 UTC.
+Nothing here was measured on hardware. Written 2026-12-22 08:22 UTC. Corrected after review 2026-12-22 10:27 UTC, and on 2026-12-23 ([list](#review-objections)).
 
 ## Terms
 
@@ -52,7 +54,7 @@ Nothing here was measured on hardware. Written 2026-12-22 08:22 UTC. Corrected a
 
 *Slow noise per phase, RMS, measured below 300 Hz. These are Showdown's simulated limits times 0.89, because 11% of its noise lay above 300 Hz.*
 
-"Change resistors" means a spare board, with 20 mΩ resistors **and** the 10 Ω resistors and diodes of [Short](SHORT.md). Never the resistors alone. The program also prints whether a revised finger board would pay, by the table in [Shake](SHAKE.md): never if gentle fingertips are worth $50,000 or less to you, and above 11.5 mA at $100,000 for the mix of jobs. That counts your design time as a cost. *Corrected on 2026-12-22:* it still printed older, withdrawn limits. A test now compares the two.
+"Change resistors" is short for **a revised c1 board, not a soldering job**. With 20 mΩ resistors that board also needs, per phase, a 10 Ω resistor in each amplifier pin and two small diodes there **and a 10 A power diode from ground to the motor terminal**. Without the power diode, a shorted motor lead took the driver chip past its limits in 5 of 36 simulated cases. Nobody has shown that the transistors survive a short ([Short](SHORT.md)). **Do not follow the program's last line here:** `noise.py` still prints the older recipe, without the power diode and "on a spare board". The program also prints whether a revised finger board would pay, by the table in [Shake](SHAKE.md): never if gentle fingertips are worth $50,000 or less to you, and above 11.5 mA at $100,000 for the mix of jobs. That counts your design time as a cost. *Corrected on 2026-12-22:* it still printed older, withdrawn limits. A test now compares the two.
 
 ## How often it is wrong (our simulation)
 
@@ -122,7 +124,7 @@ Simulated ranges hold the middle 95% of 150 made-up joints. Zero push means so m
 
 The scoring program refuses an edited prediction, another prediction, a recording dated earlier, a changed recording or another joint. It calls anything not from hardware "practice". Until this review it read only one date for the whole file, and accepted a recording dated 2020. Now every recording needs its own date.
 
-**This shows that the prediction was not changed. It does not prove when it was made.** Dates are typed by hand, and none of these files is committed. **To make it a real lock, commit the prediction for your exact motor and gear before you order them.** Giving the number to someone else also works.
+**This shows that the prediction was not changed. It does not prove when it was made.** Dates inside the files are typed by hand. This prediction has been in Git since 2026-12-22 (commit `1d1aaf9c`, branch `independent-commercial`), so a later change would show. It is still for a gear you cannot buy. **To make a real lock, commit the prediction for your exact motor and gear before you order them.** Giving the number to someone else also works.
 
 ### What would prove the simulation wrong
 
@@ -134,7 +136,7 @@ Measure friction, play, stiffness, torque per amp and the pad. Run `predict narr
 | Touch, steady push | 7.1–11.4 N | Play and friction at standstill |
 | Touch, peak push | 20–44 N | Contact law. Distrust every simulated impact and grip |
 | Gentle touch | about 2–4 N steady | Friction law. **Every simulated gentle-force result, and with it the case for quieter current sensing** |
-| Second heat test, at a current that should stay under 70 °C (about 12 A for the likely motor) | within 15% of the value the first test gives | Cooling model. Size motors from measured holds only |
+| Second heat test, at a current where room temperature plus the predicted rise stays under 70 °C (about 11 A for the likely motor in a 25 °C room) | within 15% of the value the first test gives | Cooling model. Size motors from measured holds only |
 | Reset stop | under 1,000 µs | The stop plan. Do not rely on the reset pin |
 
 A blind value outside its range means our **inputs** were wrong. Fix the gear numbers and repeat.
@@ -200,11 +202,11 @@ A blind value outside its range means our **inputs** were wrong. Fix the gear nu
 | 9. Calibrate the bare motor, lever off, guard on, everyone out of reach | Spins both ways, then stops | Grinding, heat, fault |
 | 10. Tiny torque, then pull the data cable at the computer's end, out of the joint's reach. Try the supply switch | Torque ends about 0.1 s later | It does not. **Go no further** |
 | 11. **Not alone.** Have someone with you who has used a debug probe on a motor drive. **First, unpowered,** check with a meter that debug pin 2 is not ground. Then clamp the joint. Reset-pin test, small current | Current gone well within 1,000 µs | No helper. Pin 2 is ground. Slower, or any restart |
-| 12. Measure friction, play, stiffness and torque with a second sensor and known weights. Change weights with the supply off | Inside the table above | Slipping, or drive and sensor disagree |
-| 13. Run `predict narrow`. Write down its number and the date | Ranges like the second table | "cannot tell": measure more finely |
+| 12. Measure friction, play, stiffness and torque with a second sensor and known weights, then the pad. Change weights with the supply off and the arm on its lower stop | Inside the table above | Slipping, or drive and sensor disagree |
+| 13. Run `predict narrow` ([how](#files-for-steps-8-13-15-and-16)). Write down its number and the date | Ranges like the second table | "cannot tell": measure more finely |
 | 14. Step, then gentle touch, then touch | A smooth 0.45 s move; pushes as predicted | Buzzing, any fault, push over 100 N |
-| 15. Winding thermometer on, nobody in reach. Run `measurement.before` again with the higher current limit. Hold 10 A until the heat levels off. Then choose a second current for which `predict narrow` keeps the winding under 70 °C: about 12 A for the likely motor, **not 14 A** | Slow, flattening rise | Winding 80 °C (our choice), or drive board 50 °C (where the maker's code starts to cut torque) |
-| 16. Run `score judge` | One plain line | |
+| 15. Winding thermometer on, nobody in reach. Run `measurement.before` again with the higher current limit. Hold 10 A until the heat levels off. Then choose a second current. **`predict narrow` prints the rise above the air, not the temperature:** add your room temperature and keep the sum under 70 °C. For the likely motor in a 25 °C room that is about 11 A. 12 A would reach about 75 °C and 14 A about 98 °C | Slow, flattening rise | Winding 80 °C (our choice), or drive board 50 °C (where the maker's code starts to cut torque) |
+| 16. Run `score judge`, twice ([how](#files-for-steps-8-13-15-and-16)) | A verdict and one line per test | |
 
 **After any reset, treat the position as lost.** The drive forgets which turn it is on and can drive three full turns ([Resetstop](RESETSTOP.md)). Switch the supply off, take the load off and start again. Never use the `d raw` command with a motor attached.
 
@@ -241,11 +243,26 @@ python3 -B -c "from studies.firstjoint import record as r; r.hardware('noise-1',
 python3 -B -c "from studies.firstjoint import record as r; r.hardware('noise-2', 'BOARD-SERIAL', CAN_PORT, SERIAL_PORT, 'no motor, terminals insulated, sealed 12 V battery, 5 A fuse at plus')"
 ```
 
+### Files for steps 8, 13, 15 and 16
+
+**Steps 8 and 15:** `measurement.before` is the line under "Run this before each new setup" in [Measure](../MEASURE.md#safety-steps-before-any-motor-turns), with your own numbers.
+
+```
+bin/light python3 -B -m studies.firstjoint.predict narrow BENCH.json NARROW.json                              # step 13, about a minute. Prints SECOND_NUMBER
+bin/light python3 -B -m studies.firstjoint.score judge BENCH.json FIRST_NUMBER NARROW.json SECOND_NUMBER      # step 16. FIRST_NUMBER is the one of step 7
+```
+
+**You write BENCH.json yourself, and we have no filled-in example yet.** Every measured value is a list: value, lowest possible, highest possible.
+
+- **For `narrow`:** `gear`, with all seven names from `SPREAD` at the top of [`predict.py`](../../../independent/commercial/studies/firstjoint/predict.py). No step here measures the rotor's inertia, so give `rotor_share` the range printed there.
+- **For `judge`:** the fields listed at the top of [`score.py`](../../../independent/commercial/studies/firstjoint/score.py). Each value names the recording it came from, with that file's date and SHA-256 checksum. `joint` repeats the text in `predictions.json` word for word.
+- **The heat test needs its own second pair of files.** After the first hold, add `heat_1` (amperes, then the **rise above the air**, not the thermometer reading) and `heat_2_amps`, and run `narrow` into a new file. Judge the heat with that file and everything else with the first one. We tried it: with one file for both, the program refuses the step and touch recordings, because they are older than the second prediction. Heat values in `judge` are rises too.
+
 Results are in [`rates.json`](../../../independent/commercial/studies/firstjoint/rates.json), [`fooled.json`](../../../independent/commercial/studies/firstjoint/fooled.json), [`expect.json`](../../../independent/commercial/studies/firstjoint/expect.json) (what the c1 estimates would give), [`predictions.json`](../../../independent/commercial/studies/firstjoint/predictions.json) [`power.json`](../../../independent/commercial/studies/firstjoint/power.json) and [`detect.json`](../../../independent/commercial/studies/firstjoint/detect.json). `predict.sh` makes a **new** prediction with a new number. Do that if the robot file or simulator changes, and only before recording.
 
 ## Review objections
 
-An independent reviewer checked this page. All five objections were right. On 2026-12-22 a second reader followed it as a beginner. Those points are the last five rows.
+An independent reviewer checked this page. All five objections were right. On 2026-12-22 a second reader followed it as a beginner. Those points are the next five rows. The last five came from an independent reader on 2026-12-23.
 
 | Objection | What we did |
 |---|---|
@@ -259,6 +276,11 @@ An independent reviewer checked this page. All five objections were right. On 20
 | The reset-pin step dropped the helper and the meter check | Right. Both are back |
 | The first step failed in a clean copy | Right. Step 1 is now one that works after the set-up |
 | The program printed withdrawn money limits | Right. Corrected and compared with Shake by a test |
+| "Change resistors" read like a soldering job and left out the power diode | Right. Corrected here. The program's own last line is still wrong |
+| The second heat current mixed up rise and temperature | Right. 12 A would reach about 75 °C in a 25 °C room. Now 11 A |
+| The forecast table did not say that it holds only for the mix of jobs | Right. One-gram steps cannot come out "fine" at our estimates |
+| "None of these files is committed" | No longer true. Commit named |
+| Steps 8, 13, 15 and 16 named programs without showing how to run them | Right. Section added. Trying it showed that the heat test needs its own files |
 
 ## What this does not show
 

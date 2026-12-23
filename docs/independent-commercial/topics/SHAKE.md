@@ -4,7 +4,11 @@
 
 **If design time costs you nothing and you are in no hurry, the bought drive leads by little.** It wins 59% of draws, Revision E 21%, a revised finger board 14% and a changed copy 6%. The average costs are $89,200 bought, $90,900 changed copy, $95,300 revised finger board and $97,000 Revision E. A mixed plan, with own boards on some joints, comes within $900 of the bought drive. One changed guess can still turn that round.
 
-**Winning here does not mean that the bought drive is safe.** In our draws the leg goes further than you allow in 83 to 85% of cases, on every route. The main cause is a wrong output at about 30% of full voltage. In the worst of 60 simulated machines it moved the hand 128 mm off its plan on moteus and 134 mm on Revision E. Neither drive stops it in time. **All four routes share that hole, so price decides.**
+**Winning here does not mean that the bought drive is safe.** In our draws the leg goes further than **the limit we assumed for you (40 to 250 mm; you have not set one)** in 83 to 85% of cases, on every route. The main cause is a wrong output at about 30% of full voltage. In the worst of 60 simulated machines it moved the hand 128 mm off its plan on moteus and 134 mm on Revision E.
+
+**Those figures are for 8:1 gears and a 20 ms brake.** With the 15:1 gears we now recommend, the same fault moved the hand about 77 mm on both, so the 83 to 85% is too high for such a leg. We have not rerun it.
+
+**The drive versions counted on this page do not stop that fault in time. A later test found a fix for each, in simulation only** ([weak wrong voltage](WEAKOUT.md)). If both fixes work, or neither, the bought drive still leads. If only Revision E's works and your time is free, Revision E wins 53% of draws.
 
 **So the moteus [current check](CURRENTCHECK.md) no longer changes the answer, but only because of how we count.** We judge a joint by its worst fault, however rare. The check ends strong wrong outputs, not weak ones, so the worst fault stays. If you count only strong wrong outputs, it matters a lot: with free time and a check that fails, Revision E is the cheapest on average.
 
@@ -18,6 +22,8 @@
 | 10:06 | 96, 1, 2, under 1% | It added two distances that start from different places, so fault travel was about three times too long |
 | 11:11 | 92, 1, 5, 2% | It left out weak wrong outputs, counted Revision E's own stop as certain, and charged one stop board of the two |
 | Now | 94, 1, 4, 1% | |
+
+**Corrected again on 2026-12-23, in words only:** the top of this page did not say that its leg figures use 8:1 gears, that the travel limit is our guess, or that fixes now exist.
 
 **Withdrawn from the 11:11 version:** "if the check fails, Revision E becomes the cheapest route with free time". That holds only if weak wrong outputs do not count.
 
@@ -483,10 +489,10 @@ bin/light python3 -B -m unittest tests.test_shake
 - **Danger along the path.** After a cut supply wire the arm may move on 328 mm along its plan. We do not charge for that. If someone stands in the way, it matters.
 - **How likely each fault is.** A joint counts as failed if its worst fault goes too far, however rare that fault is. Nobody knows how often a program puts out 30% of full voltage in error. That unknown now decides most legs.
 - **Revision E without its own stop.** Nobody ran it. There we use the distances of a moteus without the check.
-- **A cure for weak wrong outputs.** No route has one here. The outside watcher ends them, too late for a tight allowance.
+- **A cure for weak wrong outputs.** No route has one in the main tables. [Two fixes](WEAKOUT.md) now exist in simulation. The outside watcher ends them, too late for a tight allowance.
 - **Weak outputs at every moment.** The heavy joint and the arm each had 60 falling cases per strength, 20 ms brake, one direction.
 - **Other ways to a quiet finger.** A copy with the resistor in the motor lead avoids the short-circuit problem. That design is being studied and is not a route here.
-- **The leg's gear ratio.** It is being settled, and it acts on every route alike.
+- **The leg at 15:1.** The leg figures here use 8:1. We now recommend [15:1](LEGRATIO.md), which shortens the travel on every route.
 - **Benefits of custom hardware that our other studies did not find,** such as [friction-free fingers at sub-gram force](SMOOTHFINGER.md), knowledge, or something to sell. They have no value here.
 - **More than one robot.** At hundreds of robots the sums change ([architecture](../ARCHITECTURE.md)).
 - **Inputs that move together.** Each is drawn on its own. A slow builder who also designs poor boards would be a worse case than most draws.

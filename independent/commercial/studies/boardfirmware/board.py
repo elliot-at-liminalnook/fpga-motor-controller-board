@@ -38,6 +38,11 @@ def lib(*defines):
     L.sbh_hash.restype = L.sbh_hashed.restype = u32; L.sbh_hash.argtypes = [ct.c_void_p]; L.sbh_sizes.argtypes = [ct.POINTER(ct.c_int)]; n = (ct.c_int * 4)(); L.sbh_sizes(n); assert list(n) == [ct.sizeof(x) for x in (Cfg, Raw, Out, Dj)], (list(n), [ct.sizeof(x) for x in (Cfg, Raw, Out, Dj)]); _lib[defines] = L; return L
 
 
+def source():
+    """Hash of the program. Every stored result carries it, and the test refuses a result of another program."""
+    return hashlib.sha256(b''.join((HERE / 'fw' / f).read_bytes() for f in ('stopboard.h', 'decide.h', 'stopboard.c', 'board_g474.c'))).hexdigest()
+
+
 def config(L=None, **k):
     c = Cfg.from_buffer_copy(Cfg.in_dll(L or lib(), 'sb_default'))
     for a, b in k.items(): setattr(c, a, type(getattr(c, a))(*b) if isinstance(b, (list, tuple)) else b)

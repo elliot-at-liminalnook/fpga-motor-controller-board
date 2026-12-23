@@ -69,7 +69,7 @@ We compared boards, parts and assembly alone with prices people reported:
 | Mini Cheetah driver, 10 boards | $100 | $61 | $59–77 |
 | Mini Cheetah driver, larger lots (taken as 100) | $65 | $36 | $34–45 |
 
-**None of the four real prices falls inside our spread.** The spread shows only how our own guesses move the answer. It is not a confidence range, so we removed it from the cost tables. The first two were cheap five-board hobby orders. The last two came from a full-service assembler, reported in 2021, and suggest that larger professional runs may cost more than we say.
+The $43 was converted at $1.35 to the pound. At the $1.28 used elsewhere here it is about $41. **None of the four real prices falls inside our spread.** The spread shows only how our own guesses move the answer. It is not a confidence range, so we removed it from the cost tables. The first two were cheap five-board hobby orders. The last two came from a full-service assembler, reported in 2021, and suggest that larger professional runs may cost more than we say.
 
 ## Which designs can be built
 

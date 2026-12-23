@@ -2,7 +2,9 @@
 
 **We built one three-joint arm in simulation and drove it three ways: with moteus drives running the maker's own control code, with the Revision E current loop, and with a perfect drive.** On the same four arms, bought and Revision E gave the same reach, carry and collision results within about 1%. Pressing with load cells matched within 0.1 N. Pressing from motor current alone was slightly better on the bought drive.
 
-**When something breaks, both need the same extra parts.** We gave each a separate supervisor, brakes and a voltage clamp. The arm came to rest in all 936 faults on bought drives and all 876 on Revision E. The largest distance off the path was **83 mm on bought drives and 81 mm on Revision E**. The cause was the same for both: a frozen shoulder sensor that the supervisor noticed late.
+**When something breaks, both need the same extra parts.** We gave each a separate supervisor, brakes and a voltage clamp. The arm came to rest in all 936 faults on bought drives and all 876 on Revision E. The largest distance off the path was **83 mm on bought drives and 81 mm on Revision E**. The cause was the same for both: a frozen shoulder sensor that the supervisor noticed late. In 51 of the 936 and 44 of the 876 the supervisor never noticed the fault, and the arm came to rest anyway.
+
+**Do not use 83 mm as a safe distance.** Every one of these runs had a brake that always gripped after 20 ms and a gear that never slipped. Our later [stop board](STOPBOARD.md) expects 24 to 32 ms, so expect more travel. We tried no failed brake, gear or coupling here. In a [later study](VIRTUALJOINT.md) 102 of 112 runs with the only holding part broken were not stopped. *Added on 2026-12-23.*
 
 **Two additions, each tested alone, should bring both down to about 29 mm.** One is a supervisor check that compares each motor's angle with its joint's angle. Both drives need it. The other is a firmware guard, tested so far only in emulation, that Revision E does not need, because we gave it a 0.15 ms watch that opens the transistors. Without the guard, a bought drive frozen at full voltage threw the arm 49 mm off its path, against 20 mm for Revision E.
 
@@ -90,7 +92,7 @@ Bought drives, two arms, fault at one moment. Worst distance off the path:
 | 20 µs | 50 ms | 14.5 mm | 17.0 mm | **69 mm** |
 | 20 µs | never | 1,105 mm | 1,100 mm | 1,121 mm |
 
-- **3 ms is the case where the drive reports its own fault.** A watcher alone needs 9 to 65 ms ([Protection](../PROTECTION.md)).
+- **3 ms is how long the supervisor took to notice that a frozen drive had stopped answering**, after two missed replies. The drive reported nothing, so your supervisor needs this check. A drive that still answers but drives wrongly takes a watcher alone 9 to 65 ms to catch ([Protection](../PROTECTION.md)). There, a 3 ms silence limit stopped healthy runs when replies were lost, so that page allows 8 ms. *Corrected on 2026-12-23:* we had written that the drive reports its own fault.
 - **After the supervisor has taken 3 ms to notice, 2 µs or 20 µs makes no difference.** Brake speed does.
 - **Opening the transistors within 0.2 ms of the freeze does matter** for a full-voltage freeze. This supervisor cannot be that quick.
 - **Opening them at 5 ms beat 20 µs on the wrist.** A likely reason is that the stuck voltage first kicks the motor, then holds it. Opening mid-kick lets it coast. We did not prove this.

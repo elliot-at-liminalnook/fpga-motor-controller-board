@@ -76,6 +76,10 @@ class Handover(unittest.TestCase):
         for n in ('second gear with its own brake', 'brake on a 5:1 belt, mayr Lean 80'):
             w = parts.WAYS[n]; r = go([('no_grip', 'brake', .1, 0.)], end=.68, way=w, unit=hold.draw(w, 'development', 0)); self.assertEqual(r.states, ['let go'], words(r)); self.assertEqual(r.trace['j0.gates'][-1], 0.); self.assertLess(mm(r), 400 * (hold.SET['arm'] + parts.sink(w)) + 8.); self.assertNotIn('cut', words(r))
 
+    def test_two_dead_holders_are_not_called_good(self):
+        """Neither brake closes. With room for the second holder's play the ramp ended before the arm had sunk that far, and the board said 'the arm stays' on 3 of 5 development machines. It must keep the drive and call for help."""
+        w = parts.WAYS['second gear with its own brake']; r = go([('no_grip', 'brake', .1, 0.), ('holder_dead', 'board', .1, 0.)], end=.85, way=w, unit=hold.draw(w, 'development', 0)); self.assertEqual(r.states, ['keep'], words(r)); self.assertEqual(r.trace['j0.gates'][-1], 1.); self.assertLess(mm(r), 60.)
+
     def test_other_stops_are_untouched(self):
         a, b = (go([('hang', 'drive', T0, 0.)], stop=False, end=.32, handover=h) for h in (False, True)); self.assertTrue(np.array_equal(a.trace['j0.q'], b.trace['j0.q'])); self.assertEqual(a.log, b.log)
 

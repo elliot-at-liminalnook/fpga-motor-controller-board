@@ -1,6 +1,6 @@
 # Feeling a contact without a sensor: bought drives do it, and software matters more than finer electronics
 
-**A stock drive's current and position readings can catch a push of about 0.2 N on a cable finger or cable arm, 1 N on a geared finger, 1.4 N on a geared arm and 5–6 N on a heavy geared leg.** Each push was caught 90% of the time within 0.1 s, on a moving joint, with the alarm set for about one false alarm an hour. These are our simulations.
+**A stock drive's current and position readings can catch a push of about 0.2 N on a cable finger or cable arm, 1 N on a geared finger, 1.4 N on a geared arm and 5–6 N on a heavy geared leg.** Each push was caught 90% of the time within 0.1 s, on a moving joint. We aimed at one false alarm an hour. On the 24 scoring joints the same detector gave 5.7 an hour on the geared finger, 3.4 on the cable finger, and 0 to 0.4 on the arms and the leg, in 2.65 hours each. These are our simulations.
 
 **The first version of this report said 4 N for the geared arm and 30 N for the leg. That was our software, not the drive.** An outside review found that our filter search had stopped too early and that our detector ignored springiness in the gears. Fixing both, with the same 1 kHz data, made the leg about five times more sensitive.
 
@@ -98,7 +98,8 @@ Simulated peak force, body part clamped, median of 12 joints. "Host" is a robot 
 
 - **On bare metal, faster reaction hardly matters.** The median gain from reacting in the drive was zero. The largest on any single leg was 10 N, or 20 N with the flexible-gear detector.
 - **With a soft cover, an earlier alarm does matter.** A pad sensor cut the covered leg's peak by about 25–75%. Moving the momentum reaction into the drive gained 0–4 N typically and at most 12 N. Stock drives run open firmware, so that is a software change.
-- **Detection helps with trapping.** The arm's steady push fell from about 26 N to 0–5 N.
+- **Detection helps with trapping, but it frees nobody.** After the alarm our simulated joint stops and holds its position, with the motor still carrying the limb's weight. The arm's steady push fell from about 26 N to 0–5 N. **The leg went on pressing a trapped shin** with a typical 15–44 N bare and 23–67 N with a soft cover, down from 76–90 N.
+- **Do not react by switching the motor off.** A raised arm or leg would fall until a brake grips, which takes 24 to 32 ms with the brakes we chose ([stop board](STOPBOARD.md)). Nobody may be within reach of a powered joint.
 - **Use two detectors together.** The flexible-gear one is best for gentle pushes but slow, 23–41 ms on the bare leg. The momentum observer took 9–21 ms. One leg in 12 never raised the momentum alarm at 0.26 m/s.
 
 Hand check: first peak = speed × √(moving mass × body stiffness). It matches our simulation within about 6% when the first bump is the largest. **That is a check on our simulation, not on a robot.** The paper we took the formula from [4] measured up to 427 N on a clamped hand gauge where it predicted 280 N.
@@ -130,7 +131,7 @@ A published soft gripper with sensing in the fingers found slip within 100 ms [5
 ## What to buy and do
 
 1. Set a speed limit and a torque limit in the drive. No extra parts.
-2. Run a momentum observer for hits and a matched or flexible-gear detector for gentle pushes, on the robot computer at 1 kHz. No extra parts.
+2. Run a momentum observer for hits and a matched or flexible-gear detector for gentle pushes, on the robot computer at 1 kHz. No extra parts. The reaction we tested here is stop and hold, not power off.
 3. Calibrate warm, with the hardest motion you will use, and tell the detector what the robot carries.
 4. Cover hard surfaces with something soft.
 5. Where gentle touch or slip matters, put a force sensor in the pad. Our [force sensor study](FORCESENSOR.md) now puts that at $111–130 per small fingertip, or about $45 on a joint with more room. We did not price a skin.
@@ -154,6 +155,8 @@ We checked all eleven and rejected none outright.
 | Harder motion was not tried | **Valid.** Added |
 | "Temperature matters more" is too broad | **Valid.** It depends on joint and detector. With the finer detector, warmth also upset the planetary arm |
 | Coarse-current alarms and pad floor not shown | **Valid.** Alarm rates are in `result.json`. The spur finger's test range now goes four times lower, so its 0.11 N pad figure is a real result |
+
+**Corrected on 2026-12-23, after another reader:** the headline now gives the false alarms we got, not only our target. The page now says what the joint does after an alarm, and that the leg keeps pressing.
 
 **We found three more mistakes ourselves.** Our simulated current sensor changed its scale between recordings, which made perfect sensing look better than it should. An alarm that never switched off counted as a single alarm. The report also quoted an old force sensor price. The first two now have tests.
 

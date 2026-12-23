@@ -183,13 +183,14 @@ Test names and limits come from [MEASURE.md](../MEASURE.md). Follow its safety s
 | 0 | Practise in the test environment. Write down how fast a joint must stop, how far it may move and what it lifts | $0 | about 60 h | You have three numbers |
 | 1 | Buy one moteus **c1** and basic supplies. Run **noise**, with no motor | $298 | 12 h | You can command it, read it and switch it off |
 | 2 | Add a small motor and an oscilloscope. Run **latency**, **cut**, **freeze** and **touch**. **Do not run freeze alone** | $790 | 57 h, plus a helper | Each reason for custom is dropped, or has a small fix to try |
-| 3 | Add our checks to the drive's firmware. Then build the logic board, then the branch board. If the reset line failed, or you need certification, add certified drives | $194 for a spare drive and probe, about $900 and $1,300 per board order, plus about $1,600 for two certified drives | about 150 h of firmware, 445 to 545 h for the logic board and 162 to 202 h for the [branch board](STOPBOARD.md) | It stops a frozen drive within your gate 0 limit, every time |
-| 4 | Build the two-joint arm. Repeat **cut** and **freeze** on it | rest of about $8,700 | rest of about 1,900 h | It holds and stops a load, with nobody in reach |
+| 3 | Add our repaired checks to the drive's firmware, on a bare board and then an unloaded motor. **They are not cleared for a loaded joint** ([safety review](PATCHREVIEW.md)). Then build the logic board, then the branch board. If the reset line failed, or you need certification, add certified drives | $194 for a spare drive and probe, about $900 and $1,300 per board order, plus about $1,600 for two certified drives | about 150 h of firmware, 445 to 545 h for the logic board and 162 to 202 h for the [branch board](STOPBOARD.md) | It stops a frozen drive within your gate 0 limit, every time |
+| 4 | **Not before the firmware is cleared for a loaded joint.** Build the two-joint arm. Repeat **cut** and **freeze** on it | rest of about $8,700 | rest of about 1,900 h | It holds and stops a load, with nobody in reach |
 | 5 | Build one limb of about eight joints | not priced | not priced | A month of use brings no unexplained stop |
 | 6 | Build all 24 | rest of about $31,000 | rest of about 2,500 h | – |
 
 - **Freeze needs someone who has used a debug probe on a motor drive.** MEASURE.md says so. You have not named such a person. Finding or paying one is not in our time or cost.
 - **Gate 1 buys a c1, not an n1.** *Corrected on 2026-12-22*. The fingertip question turns on the c1's current noise, and an n1 does not tell you that ([decision study](SHAKE.md)). With the c1, gates 1 and 2 come to $1,088. For later tests on larger motors, plan on an n1. The tables above were not rerun.
+- **Gates 3 and 4 were corrected on 2026-12-23.** They did not say that our firmware may not yet run on a loaded joint. Our hours do not include clearing it.
 - **Gate 1 cannot settle buy or build.** Gate 2 is the first that can, and only for one small joint.
 - MEASURE.md stays at or below 24 V. **Gate 4 needs its own safety review** before any higher voltage.
 

@@ -12,7 +12,7 @@ PLAIN = {74: 'the current is not what it asked for', 75: 'the voltage it needs d
 LOG = {                                                            # text in the board's log -> (who, sentence)
     'health wire quiet: brake': ('watching board', "The board misses the drive's pulses and switches the brake coil off."), 'health wire never started: brake stays closed': ('watching board', 'No pulse ever came from the drive. The board keeps the brake closed.'),
     'planned stop: brake': ('watching board', 'The board switches the brake coil off for a planned stop. The healthy drive slows the arm meanwhile.'), 'branch cut: brake': ('watching board', 'This branch is about to lose its supply, so the board closes this brake too.'),
-    'reset': ('watching board', 'The board pulls the reset wire and holds the drive off.'), 'supply cut': ('supply board', 'The board orders the supply of this branch cut.'), 'main contactor dropped': ('supply board', 'The board drops the main contactor: the whole robot loses its supply.'),
+    'reset': ('watching board', 'The board holds the drive off with the reset wire and the stop wire.'), 'supply cut': ('supply board', 'The board cuts the supply of this branch.'), 'main contactor dropped': ('supply board', 'The board drops the main contactor: the whole robot loses its supply.'),
     'joint off its path': ('watching board', 'The board sees that the arm is too far from the ordered path.'), 'joint moves faster than ordered': ('watching board', 'The board sees that the arm moves faster than ordered.'), 'joint too fast': ('watching board', 'The board sees that the arm is far too fast.'),
     'motor and joint angle disagree': ('watching board', 'The board sees that motor and arm no longer turn together.'), 'drive silent on the bus': ('watching board', 'The board notices that the drive no longer answers messages.'), 'drive silent on the bus, pulses present': ('watching board', 'The board notices: pulses arrive, but no answers to messages.'),
     'drive reports a fault': ('watching board', 'The board reads in a message that the drive reports a fault.'), 'drive has gone quiet or reports a fault': ('watching board', 'A second rule of the board agrees: the drive is quiet or reports a fault.'), 'drive ignores the stop wire': ('watching board', 'The board sees that the drive does not obey the stop wire.'),
@@ -31,7 +31,7 @@ def first(changes, state, after): return next((t for t, s in changes if s == sta
 
 
 def story(lamps, codes, log, faults=(), asked=None, told=None, n=1):
-    """[{t, joint, who, text}] in the order of time. t in ms from the zero moment. Nothing before the first film minute matters, so start-up is left out."""
+    """[{t, joint, who, text}] in the order of time. t in ms from the zero moment. The start-up is left out."""
     out = []; put = lambda t, who, text, joint=None: out.append(dict(t=t, joint=joint if n > 1 else None, who=who, text=text)); begin = min([t for t, _ in faults] + ([asked] if asked is not None else []), default=None); log = [x for x in log if x[2] != 'started']
     for t, f in faults: put(t, 'we broke', 'BROKEN ON PURPOSE: ' + BROKE.get((f.part, f.kind), KINDS.get(f.part, {}).get(f.kind, f.kind).lstrip('* ')) + '. No part of the robot is told.', f.joint)
     if asked is not None: put(asked, 'person', 'Somebody asks for a planned stop.')
@@ -40,16 +40,16 @@ def story(lamps, codes, log, faults=(), asked=None, told=None, n=1):
     if start > 1e8: return out
     for i in range(n):
         p = f'j{i}.'; L = {k: lamps.get(p + k, []) for k in ('health', 'motor', 'coil', 'grips', 'stop_wire', 'reset')}
-        t = first(L['health'], 0, start); t is not None and put(t, 'drive', "The drive's last health pulse. Its control loop no longer runs, or its wire is dead.", i)
+        t = first(L['health'], 0, start); t is not None and put(t, 'drive', "The drive's last health pulse. From here on its health wire is silent.", i)
         off = first(L['motor'], 0, start); c = next((s for a, s in codes.get(p + 'code', []) if s and off is not None and abs(a - off) < .3), 0)
-        if off is not None: put(off, 'drive', f'The drive switches its motor off by itself: {code(c)} (error {c}).' if c else 'The motor output goes off.', i)
-        coil = first(L['coil'], 0, start)
-        if coil is not None and not any(abs(a - coil) < 1e-6 and (j in (i, None)) for a, j, _ in log): put(coil, 'watching board', 'The brake coil goes off.', i)
-        wire = first(L['stop_wire'], 0, start); wire is not None and put(wire, 'watching board', 'The stop wire opens and tells the drive to let go.', i)
+        if off is not None: put(off, 'drive', f'The drive switches its motor off: {code(c)} (error {c}).' if c else 'The motor output goes off.', i)
+        coil = first(L['coil'], 0, start); same = lambda t, words: any(abs(a - t) < .06 and j in (i, None) and words in w for a, j, w in log)      # the log already tells it
+        if coil is not None and not same(coil, 'brake'): put(coil, 'watching board', 'The brake coil goes off.', i)
+        wire = first(L['stop_wire'], 0, start); wire is not None and not same(wire, 'reset') and put(wire, 'watching board', 'The stop wire opens and tells the drive to let go.', i)
         grip = first(L['grips'], 1, start)
         if grip is not None: put(grip, 'brake', 'The brake grips. From now on it holds the motor shaft.', i)
         elif coil is not None: put(None, 'brake', 'The brake never reached its grip in this film.', i)
-    cut = first(lamps.get('branch.switch', []), 0, start); cut is not None and put(cut, 'supply board', 'The branch switch opens.')
+    cut = first(lamps.get('branch.switch', []), 0, start); cut is not None and not any(abs(a - cut) < .06 and w == 'supply cut' for a, _, w in log) and put(cut, 'supply board', 'The branch switch opens. This branch has no supply.')
     burn = first(lamps.get('branch.clamp', []), 1, start); burn is not None and put(burn, 'supply board', 'The braking resistor switches on for the first time here: the voltage has climbed.')
     if told is not None and told > start: put(told, 'robot computer', 'The robot computer has heard of the stop and slows its orders down.')
     if not log and asked is None: put(None, 'nobody', 'No board, no drive and no program noticed anything in this film.')

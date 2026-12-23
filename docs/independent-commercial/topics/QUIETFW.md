@@ -147,9 +147,13 @@ The chip can add up 2 to 256 readings by itself (RM0440 p. 651–657). Our [patc
 | USB to CAN adapter | 39 |
 | Supply with a current limit | 80 |
 | Fast serial adapter | 25 |
-| **Total** | **$213** |
+| Multimeter | 35 |
+| Cut-off switch, 5 A fuse, ready-made power lead, insulation | 50 |
+| **Total** | **$298** |
 
-Prices are from [ARCHITECTURE.md](../ARCHITECTURE.md) and [MEASURE.md](../MEASURE.md), not rechecked.
+Prices are from [ARCHITECTURE.md](../ARCHITECTURE.md) and [MEASURE.md](../MEASURE.md), not rechecked. *Corrected on 2026-12-23:* the first list, $213, left out the meter, switch and fuse. Do not power a drive without them.
+
+**Follow the steps of [First joint, part A](FIRSTJOINT.md#checklist-for-a-beginner-in-order) and take the verdict from its program, not from this page.** A "change resistors" needs a second recording that agrees. The same recordings can also show:
 
 1. Record at gain 20, then 40. If codes double, noise enters before the amplifier.
 2. Average the recording down to 100 Hz. This is the part no firmware can remove.
@@ -164,7 +168,7 @@ What to do then, read off our runs and not proven:
 | Objects of 8 N/mm or harder | 20 mΩ resistors | 20 mΩ resistors; not run on real code at this noise |
 | 1 gram-force steps | Not settled. 20 mΩ is the best c1 option | Not run |
 
-If the slow part alone is near 10 mA, plan on larger resistors, and the revised board they need, whatever the fast noise is.
+Slow noise matters more than fast. First joint's program says "change" above 8.0 mA of slow noise for our mix of finger jobs, and "fine" below 5.4 mA. Larger resistors need the revised board.
 
 One board does not show the spread between boards. The maker says about 2% of boards once failed its noise test ([EVIDENCE-DRIVES.md](../EVIDENCE-DRIVES.md)).
 

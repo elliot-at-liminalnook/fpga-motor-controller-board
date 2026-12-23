@@ -28,7 +28,17 @@ def main():
     odd = re.findall(r'\bv(?:n?ml[as])\S*', dis)
     if odd: raise SystemExit(f'the processor model does not execute {odd}')
     names = sorted({m for m in re.findall(r'<([\w.]+)>:', dis)}); r = dict(elf_sha256=hashlib.sha256(elf.read_bytes()).hexdigest(), flash_bytes=int(size[0]) + int(size[1]), ram_bytes=int(size[1]) + int(size[2]), stack_frames=stack, functions=names, heap_calls=[n for n in names if re.search('alloc|free|sbrk', n)], compiler='Arm GNU Toolchain 15.2.1')
-    return elf, r
+    # deepest path through the calls, from the compiler's frame sizes. A loop in the calls would be a recursion
+    calls = {}; f = None
+    for l in dis.splitlines():
+        m = re.match(r'[0-9a-f]+ <([\w.]+)>:', l)
+        if m: f = calls.setdefault(m[1], set())
+        elif f is not None and (m := re.search(r'\bbl?(?:x|\.w|\.n)?\s+[0-9a-f]+ <([\w.]+)>', l)): f.add(m[1])
+    base = lambda n: re.sub(r'\.(?:constprop|isra|part)\.\d+$', '', n)
+    def deep(n, path=()):
+        if n in path: raise SystemExit(f'recursion: {path} {n}')
+        return stack.get(n, stack.get(base(n), [0]))[0] + max((deep(k, (*path, n)) for k in calls.get(n, ()) if k != n), default=0)
+    r.update(stack_bound_bytes=deep('Reset_Handler'), stack_kinds=sorted({v[1] for v in stack.values()}), indirect_calls=len(re.findall(r'\bblx\s+r\d', dis))); return elf, r
 
 
 if __name__ == '__main__': e, r = main(); print(e); print(json.dumps(r, indent=1))

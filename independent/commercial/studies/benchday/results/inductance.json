@@ -1,0 +1,41 @@
+{
+ "label": "OUR SIMULATION, development machines. A failed method",
+ "machines": {
+  "5041": {
+   "read_uh": 20.94,
+   "planted_uh": 9.9
+  },
+  "5043": {
+   "read_uh": 20.78,
+   "planted_uh": 9.9
+  },
+  "5044": {
+   "read_uh": 21.65,
+   "planted_uh": 9.9
+  },
+  "5047": {
+   "read_uh": 20.81,
+   "planted_uh": 9.9
+  },
+  "5051": {
+   "read_uh": 16.32,
+   "planted_uh": 9.9
+  },
+  "5053": {
+   "read_uh": 23.54,
+   "planted_uh": 9.9
+  },
+  "5054": {
+   "read_uh": 19.9,
+   "planted_uh": 9.9
+  },
+  "5055": {
+   "read_uh": 20.67,
+   "planted_uh": 9.9
+  },
+  "5057": {
+   "read_uh": 20.88,
+   "planted_uh": 9.9
+  }
+ }
+}

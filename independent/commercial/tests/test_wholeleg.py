@@ -73,6 +73,21 @@ class Mechanics(unittest.TestCase):
         """Knee of a folded leg, foot flat: weight of the body x how far the hip is behind the knee, and of the thigh x its own distance."""
         s = B.shape(); a = .6; x = .35 * math.sin(a); hand = -G * (s['body']['m'] * (x - 0.) + s['thigh']['m'] * (x + s['thigh']['c'][1] * math.sin(a))); self.assertAlmostEqual(B.needed(s, R.fold(a), np.zeros(3), True)[1], hand, delta=1e-9 * abs(hand)); self.assertAlmostEqual(B.Leg(s, R.fold(a)).rest[1], hand, delta=.03 * abs(hand))      # on soft ground the leg leans a little
 
+    def test_a_locked_leg_tips_over_its_heel(self):
+        """Seen: with all three brakes closed the leg stood for a second, leaned 3 degrees, and was on its way over the heel. An early version called that standing. By hand a stiff leg on its heel needs the turning energy m g (sqrt(d^2 + z^2) - z),
+        d from heel to centre of mass, z its height: a little less push must come back, a little more must fall. The joints here are springs of 40 kN.m/rad, so the leg is nearly one piece."""
+        def go(k):
+            l = B.Leg(B.shape(), R.fold(.5)); s = l.sums(); d = s['cx'] - s['sole_x'] + .06; z = s['cz'] - s['sole_z']; q0 = np.array(l.q); ff = l.rest.copy(); M = np.zeros((6, 6)); f = np.zeros(6); l.L.leg_mass(l.g, np.array(l.g.q[:]), np.zeros(6), M, f)
+            u = np.array([-(l.g.q[1] - s['sole_z']), l.g.q[0] - (s['sole_x'] - .06), -1., 0, 0, 0]); w = k * math.sqrt(2 * s['mass'] * G * (math.hypot(d, z) - z) / (u @ M @ u)); l.g.v[:] = list(w * u); l.set()
+            for _ in range(int(1.6 / 5e-5)):
+                l.step(5e-5, ff - 4e4 * (np.array(l.q) - q0) - 200 * np.array(l.qd))
+                if abs(l.g.q[2]) > .6: return True
+            return False
+        self.assertFalse(go(.85)); self.assertTrue(go(1.15))
+
+    def test_a_slow_topple_is_not_called_standing(self):
+        r = dict(fell=False, error=None, still=False, reach_mm=-20., drift_deg=.1, sunk_mm=12.); self.assertEqual(S.ended(r), 'stands'); self.assertEqual(S.ended({**r, 'reach_mm': -75.}), 'tipping'); self.assertEqual(S.ended({**r, 'drift_deg': 1.}), 'tipping')
+
     def test_the_masses_come_from_the_robot(self):
         s = B.shape(); self.assertAlmostEqual(2 * sum(s[n]['m'] for n in ('body', 'thigh', 'shin', 'foot')), s['robot_kg'], places=6); self.assertAlmostEqual(s['robot_kg'], 43.52, delta=.01)
 

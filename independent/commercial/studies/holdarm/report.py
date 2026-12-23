@@ -42,10 +42,10 @@ def inside():
 
 
 def ways():
-    d = json.loads((R / 'compare.json').read_text()); L = ['| After the gears | Mass, kg | Published price | Torque at the joint, N·m | Grips after, ms | Coupling breaks: hand drops, mm, middle / 9 in 10 / worst | Arms that stay | Peak on the holder, N·m |', '|---|---:|---:|---:|---:|---:|---:|---:|']
+    d = json.loads((R / 'compare.json').read_text()); L = ['| After the gears | Mass, kg | Published price | Torque at the joint, N·m | Grips after, ms | Coupling breaks: hand drops, mm, middle / 9 in 10 / worst | Held within 100 mm, coupling breaks | Held within 100 mm, gear slips | Peak on the holder, N·m |', '|---|---:|---:|---:|---:|---:|---:|---:|---:|']
     for n, r in d['ways'].items():
-        w = parts.WAYS.get(n, {}); c = r['coupling broken']; usd = {0.: '0', None: 'ask'}.get(r['usd'], f"${r['usd'] or 0:.0f}")
-        L.append(f"| {n[0].upper() + n[1:]} | {r['kg'] or 0:.1f} | {usd} | {format(w['nm'], '.0f') if 'nm' in w else '-'} | " + (f"{1e3 * w['grip_s'][0]:.0f} to {1e3 * w['grip_s'][1]:.0f}" if 'grip_s' in w else '-') + f" | {'falls' if c['stays'] < .5 * d['made']['machines'] else format(c['middle_mm'], '.0f') + ' / ' + format(c['nine_in_ten_mm'], '.0f') + ' / ' + format(c['worst_mm'], '.0f')} | {c['stays']} of {d['made']['machines']} | {c['holder_peak_nm']:.0f} |")
+        w = parts.WAYS.get(n, {}); c, g = r['coupling broken'], r['gear slips']; usd = r.get('price') or {0.: '0', None: 'ask'}.get(r['usd'], f"${r['usd'] or 0:.0f}"); N = d['made']['machines']; far = lambda x: 'falls' if x['stays'] < .1 * N else f"{x['middle_mm']:.0f} / {x['nine_in_ten_mm']:.0f} / {x['worst_mm']:.0f}"
+        L.append(f"| {n[0].upper() + n[1:]} | {r['kg'] or 0:.1f} | {usd} | {format(w['nm'], '.0f') if 'nm' in w else '-'} | " + (f"{1e3 * w['grip_s'][0]:.0f} to {1e3 * w['grip_s'][1]:.0f}" if 'grip_s' in w else '-') + f" | {far(c)} | {c['stays']} of {N} | {g['stays']} of {N} | {c['holder_peak_nm']:.0f} |")
     return '\n'.join(L)
 
 

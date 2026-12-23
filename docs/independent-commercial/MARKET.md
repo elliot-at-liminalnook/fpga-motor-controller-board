@@ -9,7 +9,7 @@ What limits them:
 
 - **Speed and current decide which certified drive suits which joint.** Published reaction times run from under 4.8 ms to 50 ms. In our simulation a stuck full-torque fault must end within about 7 ms on the example arm and 11 ms on the example leg, including the time to detect it. The €316 Nanotec takes up to 50 ms, too slow for both. The $645.22 Novanta Everest is the only one of the five shown to have both the speed and the peak current.
 - **The certified drives are closed.** You cannot read or change their firmware, and we cannot simulate it faithfully. The owner prefers open designs, so choose one only where a certificate matters more.
-- **Something else must notice the fault.** Neither input detects anything by itself.
+- **Something else must notice the fault.** Neither input detects anything by itself. Our simulated outside watcher takes 9 to 65 ms, usually too slow for both limits ([Protection](PROTECTION.md)).
 - **Neither absorbs returned energy.** In Revision E's older braking example (50.4 V, 470 µF, one joint) the supply passes 54 V after 0.35 ms. In its newer one (42 V, three joints braking) it passes 47 V after 0.91 ms. Both are long before a certified cut-off acts.
 - **Neither holds a load.** A joint that can fall still needs a brake.
 
@@ -55,7 +55,7 @@ Elmo's Platinum Twitter also has a hardware-only STO option, by quote. The [Ever
 
 A fault does not hold speed steady. It accelerates the joint, so travel grows with the square of time. These results are **our simulation**, on synthetic example joints, with a drive stuck at full torque in the direction gravity pulls.
 
-**These distances count only until torque ends.** The joint then coasts until a brake holds it. With the slower Everest version (6.3 ms) the heavy example joint travels about 8.8° in all ([Architecture](ARCHITECTURE.md)).
+**These distances count only until torque ends.** The joint then coasts until a brake holds it. With the slower Everest version (6.3 ms) and a 20 ms brake, the heavy example joint travels about 9° in all if it starts at rest. **If it was already lowering its load at 6.25 rad/s, it travels about 59°.** With the 24 to 32 ms brake we now expect, that becomes 11 to 15° and 64 to 76°. None of these counts the time to notice the fault ([Architecture](ARCHITECTURE.md)). *Corrected on 2026-12-23: we gave only the first figure.*
 
 | Torque ends after | Example arm turns an extra | Example leg turns an extra |
 |---:|---:|---:|
@@ -69,7 +69,7 @@ A fault does not hold speed steady. It accelerates the joint, so travel grows wi
 | Arm | 6.9 ms | Motion energy doubles | About 2 ms. The XCR version leaves about 0.5 ms |
 | Leg | 11.2 ms | 1° of extra travel | About 6 ms |
 
-The limits are the study's choices, not owner requirements. They ignore gear loss, which would lengthen them slightly. We have not shown that any detector meets these times. [Blind re-check](../../independent/commercial/replication/cutoff/COMPARE.md)
+The limits are the study's choices, not owner requirements. They ignore gear loss, which would lengthen them slightly. **Our outside watcher alone does not meet these times:** it takes 9 to 65 ms in simulation. A fault that the drive itself reports is noticed in about 1 to 3 ms ([Protection](PROTECTION.md)). [Blind re-check](../../independent/commercial/replication/cutoff/COMPARE.md)
 
 - At a steady 4 rad/s and 0.4 m reach, the tip moves 7.7 mm in 4.8 ms and 80 mm in 50 ms. A stuck full-torque fault on the example leg **adds** about 1 mm and 130–140 mm.
 - Revision E's braking example returns 250.2 W into 470 µF. The supply rises from 50.4 V to 54 V in 353 µs. In 4.8 ms it would receive 1.2 J and reach about 87 V if nothing absorbed the energy.
@@ -94,7 +94,7 @@ STO also has a documented residual fault. Novanta warns that a power-stage failu
 
 **Three more open designs have the same path**, though we did not price them here: VESC 6 (6.4, 6.5 and MK5, debug header P7 pin 1), VESC 4.12 (P2 pin 5) and ODrive v3.5 (J2 pin 6, stops both motors). Whether sold VESC boards have the header fitted is unconfirmed.
 
-**What reset does not do.** It cannot stop a drive with a shorted transistor, a failed gate driver or a damaged processor pin. A supply cut is still needed for those. The makers do not offer reset as a safety function. The moteus pinout drawings for r4 and n1 label pin 2 as ground, while the design files connect it to reset, so check it with a meter first. If the supply is also cut, cut it at least 3 ms after the reset ([why](topics/RESETSTOP.md)). [Wiring and limits](VETO.md)
+**What reset does not do.** It does not hold a load: a raised joint falls until its brake grips. **It also makes the drive forget which motor turn it is on.** If the computer then sends an old position, the drive can swing the joint by whole motor turns. In our emulator test it drove three turns, which would be 135° at a leg. Treat every reset as a lost position and require a fresh start. Reset cannot stop a drive with a shorted transistor, a failed gate driver or a damaged processor pin. A supply cut is still needed for those. The makers do not offer reset as a safety function. The moteus pinout drawings for r4 and n1 label pin 2 as ground, while the design files connect it to reset, so check it with a meter first. If the supply is also cut, cut it at least 3 ms after the reset ([why](topics/RESETSTOP.md)). [Wiring and limits](VETO.md)
 
 **ODrive's ENABLE pin, on S1 and Pro, is not a substitute.** Its maker says it "[is not intended as an E-Stop](https://docs.odriverobotics.com/v/latest/manual/error-enable.html)" and that it cannot abort calibration moves. We found no schematic for S1 or Pro, so their reset path is unknown.
 
@@ -119,9 +119,9 @@ Two bench boards do bring the gate-driver enable out to a header, so a separate 
 
 | What Revision E wants | Best purchase found | Verdict |
 |---|---|---|
-| Torque removal that does not trust the drive's software | Everest NET, $645.22, or XCR, $797.90 | **Closed on paper for the leg** (either) **and the arm** (NET), if a separate detector acts in time. Circulo at 10 ms leaves the leg only about 1 ms. **Not closed** for the finger's strict limit or with the 50 ms Nanotec |
-| The same, on a cheap drive | moteus, with an outside transistor holding reset low | **Likely, untested and not certified.** About 15 µs in simulation, 61 µs with worst data-sheet leakage. Both are inside all three limits. On the finger that leaves well under 1 ms to detect the fault |
-| Cut a drive whose parts have failed | [TI TPS48111Q1EVM](https://www.ti.com/tool/TPS48111Q1EVM) supply switch, $183.75 | **Partly.** Turns off within about 1 µs, but charge in the drive and energy from a turning motor remain. It costs more than a moteus |
+| Torque removal that does not trust the drive's software | Everest NET, $645.22, or XCR, $797.90 | **Not closed yet.** Fast enough on paper for the leg (either) and the arm (NET), but only if something notices the fault within about 5 to 6 ms (leg) or 2 ms (arm). Our outside watcher takes 9 to 65 ms. Circulo at 10 ms leaves the leg only about 1 ms. **Not closed** for the finger's strict limit or with the 50 ms Nanotec |
+| The same, on a cheap drive | moteus, with an outside transistor holding reset low | **Likely, untested and not certified.** About 15 µs in simulation, 61 µs with worst data-sheet leakage. Both are inside all three limits, but noticing the fault in time is just as open. The finger leaves well under 1 ms for it |
+| Cut a drive whose parts have failed | [TI TPS48111Q1EVM](https://www.ti.com/tool/TPS48111Q1EVM) supply switch, $183.75 | **Partly.** Turns off within about 1 µs, but charge in the drive and energy from a turning motor remain. It costs more than a moteus. **Unproven on a hard short:** in our simulated branch switch, this chip's pins move faster than its data sheet allows ([check](topics/LATEST.md)). Keep a fuse |
 | Absorb returned energy | maxon DSR 50/5, €145.15. Pololu 33 V, $15.98. ODrive Regen Clamp, already in COMMERCIAL.md | **Partly.** No reaction time read. The Pololu suits 8 cells or fewer |
 | Measure past the gears | Damiao or MyActuator dual encoders. Everest accepts two absolute encoders and a load cell | **Closed for position** |
 | React locally to measured force | Everest load-cell input | **Not shown.** The maker says the bus master closes the torque loop |
@@ -152,7 +152,7 @@ Three of these need explanation.
 
 ## The least extra hardware this supports
 
-- **A joint that can hurt someone or drop a load:** buy a certified STO drive that acts within about 5 ms (arm) or 6 ms (leg), which leaves some time to detect the fault. Add an independent fault detector, a clamp and a brake. On published ratings Everest covers 45 A crest continuous without a custom power stage, if the case stays below 60 °C. Nobody has tested that on your motors.
+- **A joint that can hurt someone or drop a load:** if you need a certificate, buy an STO drive that acts within about 5 ms (arm) or 6 ms (leg). Add an independent fault detector, a clamp and a brake. **The faster cut-off meets our limits only with a faster detector than ours.** On published ratings Everest covers 45 A crest continuous without a custom power stage, if the case stays below 60 °C. Nobody has tested that on your motors.
 - **A small, low-energy joint:** a moteus with its reset line held low by an outside transistor, plus its command timeout. Keep one switched supply and clamp shared by several joints, for failed parts. A dual-encoder actuator with no traced reset line has only the timeout and the shared supply cut.
 - **The narrow case left for custom work** is a small board that watches the output sensor and can veto each drive. It would connect to an STO input or a reset line, not replace the drive.
 

@@ -10,6 +10,7 @@ SRC = {
     'ato': 'ato.com product pages of the power-off brakes ATO-POB-S080, -S110 and -S150, read 2026-12-22. The page gives "closing" and "disconnection" times and does not say which one is the grip: both are used',
     'khk': 'KHK catalogue 2025, other products, ratchets SRT and pawls SRT-C: tooth strength and weight. Read 2026-12-22', 'zoro': 'zoro.com listings of KHK SRT1-100 and SRT4-40, search result of 2026-12-22, page itself refused us',
     'ace': 'ACE miniature shock absorbers MC150 to MC600, capacity chart, issue 7.2014', 'belt': 'cord strength: Optibelt ALPHA FLEX 5M steel cord, 15 mm: 995 N allowed (search extract of the maker\'s sheet, 2026-12-22). Tooth strength not checked. Pulley 90 teeth 5M: 143.24 mm, GBP 27 (beltingonline.com), belt $41 (motion.com)',
+    'spring': 'gas spring 15-6 V 160 60, 50 to 400 N, EUR 40.50, shop.lesjofors.com, read 2026-12-23. 13.8 N.m needs about 230 N on a 60 mm lever. The mass of 0.6 kg with bracket is [est]. Its lever does not follow cos q over the whole range: the +-10 % is [est]',
     'rev': 'joint/outside/data.py: REV kit $100, 0.581 kg, socket 250 N.m'}
 STRONG = 1.75                                                      # a mayr brake may pull this much more than its number
 CLAMP = (24.28 / 20., 31.85 / 20.)                                 # our 68 V coil clamp and the maker's +-20 % make size 80 grip in 24.3 to 31.9 ms instead of 20: studies/stopspec/circuits.json. The same factor is taken for the other sizes [est]
@@ -34,7 +35,7 @@ WAYS = {
     'second gear with its own brake': brake(4., 20., 15., .581 + .52, j=25.6e-6 + 1e-5, **GEAR),
     'second gear, ATO 3.2 N.m brake': brake(3.2, 1., 15., .581 + .51, 100. + 133., spread=(40., 60.), strong=1.3, j=3e-5 + 1e-5, **GEAR),          # rotor inertia [est]
     'ratchet and pawl, KHK SRT3-50': dict(kind='ratchet', teeth=50, nm=229., fall_s=(.010, .025), kg=2.54 + .23 + .3, usd=None),
-    'spring takes 80 % of the load': dict(kind='spring', share=.8, kg=.6, usd=None),
+    'spring takes 80 % of the load': dict(kind='spring', share=.8, kg=.6, usd=None, price='EUR 41 + fittings'),
     'counterweight takes 80 %': dict(kind='weight', share=.8, arm_m=.15),
     'end stops with dampers, ACE MC600': dict(kind='stop', below=.12, stroke=.25, usd=None, kg=.5)}
 BELT_KG = .45                                                      # [est] two pulleys and belt, large one in aluminium

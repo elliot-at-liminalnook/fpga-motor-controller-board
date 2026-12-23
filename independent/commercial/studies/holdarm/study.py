@@ -24,8 +24,10 @@ ADDED = {c.name: c for c in (_g('second holder does not close', F('board', 'hold
                              _g('coupling broken, second holder does not close', F('drive', 'gear_broken'), F('board', 'holder_dead')), _g('brake and second holder do not close', F('brake', 'no_grip'), F('board', 'holder_dead'), ask=.05))}
 WINDOW = {n: CASES[n].faults for n in ('drive program frozen', 'program frozen at full voltage', 'strong wrong voltage', 'weak wrong voltage', 'motor angle sensor frozen', 'motor angle sensor slipped', 'current limit lost and wild orders', 'one current sensor stuck near its end', 'current sensors read too little', 'drive main loop stuck', 'drive answers nothing', 'robot computer silent')}
 WHEN = (.07, .15, .30)                                                  # s after the planned stop: waiting, in the ramp, and (with a brake that does not grip) while the drive keeps the arm. Before 45 ms both boards do the same, and after 45 ms the old board's drive is already off, so its yardstick is the healthy stop
-NOT_RUN = ('report.py', 'run.py', 'predict.py', 'leg.py', 'contract.py', 'levels.py', 'layers.py', 'tune.py')      # files of joint/ that cannot change one of our runs
-sha = lambda: hashlib.sha256(b''.join(p.read_bytes() for p in sorted((native.HERE).rglob('*')) if p.suffix in ('.py', '.cpp', '.c') and 'results' not in p.parts and p.name not in NOT_RUN)).hexdigest()[:12]
+def sha():
+    """Hash of the files of joint/ that this program really uses: its modules in memory and its C parts. joint/ is still being worked on beside us."""
+    used = {Path(m.__file__) for n, m in sys.modules.items() if '.commercial.joint' in n and getattr(m, '__file__', None)} | {p for p in native.HERE.rglob('*') if p.suffix in ('.cpp', '.c', '.hpp', '.h') and 'results' not in p.parts}; return hashlib.sha256(b''.join(p.read_bytes() for p in sorted(used) if p.name != '__init__.py')).hexdigest()[:12]
+
 mine = lambda: hashlib.sha256(b''.join((HERE / f).read_bytes() for f in ('hold.py', 'parts.py'))).hexdigest()[:12]
 
 
@@ -57,7 +59,9 @@ class Bay:
             w = getattr(e, 'rig', None); err = str(e)[-160:]
             if w is None or w.t < t0 + .01: return dict(row, outcome='error', why=err)
             T, log, link, states, told = w.trace.table(), w.sb.log, w.link, w.sb.state, w.hc.told
-        z = measure(T, free.trace, good.trace, t0, log, err)
+        z = measure(T, free.trace, good.trace, t0, log, err); ta = z['seen_ms'] and t0 + 1e-3 * z['seen_ms']; k = (T['t'] >= t0) & (T['t'] <= (ta or t0)); early = 1e3 * parts.HAND * float(np.abs(T['j0.q'][k] - np.interp(T['t'][k], free.trace['t'], free.trace['j0.q'])).max(initial=0.))
+        if ask is None and z['seen_ms'] and z['seen_ms'] > 5. and early < scoring.SEEN_MM and z['beyond_mm'] > 20.:                          # as joint/cases/play.py: the hand was on its plan until somebody noticed, so its way counts from then
+            z2 = measure(T, free.trace, self.old(round(ta, 3)).trace, ta, log, err); row['beyond_from_fault_mm'] = z['beyond_mm']; z['beyond_mm'] = z2['beyond_mm']; z['outcome'] = z2['outcome'] if z['outcome'] == 'falls' else z['outcome']
         if ask and told is None and z['outcome'] != 'falls': z['outcome'] = 'carries on'            # a stop was ordered and the arm went on with its work: nothing fell, nothing stopped
         return dict(row, why=err, **z, held_by=states[0], holder_peak_nm=link.top, holder_broken='holder' in link.broken, holder_work_j=-link.worked)
 

@@ -107,10 +107,11 @@ def readings(R):
 def advice(out, r, tripped):
     """The rules of marks.json, overturn, written before the confirmation machines were drawn. Everything but silence is held against the drive only when the parts around it passed."""
     o = {x['id']: x['means'] for x in MARKS['overturn']}; clean = out['answer'] == 'PASS'; alone = {'the drive and the flange disagree about torque, and the flange weighs the arm right', 'winding resistance is off'}; m = out['marks']
-    over = [o['never lets go']] * (r.get('silent_off_ms', 0) > 60) + [o['drive trips on healthy work']] * (clean and len(tripped) >= 2) + [o['cannot follow']] * (clean and r.get('behind_plan_mm', 0) > 25)
+    over = [o['never lets go']] * (r.get('silent_off_ms', 0) > 25) + [o['drive trips on healthy work']] * (clean and len(tripped) >= 2) + [o['cannot follow']] * (clean and r.get('behind_plan_mm', 0) > 25)
     seen = {x[0] for x in out['seen']}; form = {s for s in seen if s.startswith('gear or friction')}      # a wrong current also bends friction and inertia
     if m.get('beta') == 'OUTSIDE' and m.get('kt') == m.get('ratio') == 'PASS' and seen & alone and seen - form <= alone and 'drive misreads' in out['suspects']: over.append(o['drive reads current wrong'])
-    return over or (['The advice to buy stands so far, on this one joint'] if clean and r else ['No judgement about the drive: first put right ' + (', '.join(out['suspects']) or 'what could not be told')])
+    if clean and not over and out.get('prediction') == 'WRONG': return ['No judgement yet: every part passed and the locked prediction is wrong. An estimate or our simulation is wrong, so do not order on the strength of it']
+    return over or (['The advice to buy stands so far, on this one joint'] if clean and r else ['No judgement about the drive: ' + ('the readings of the locked prediction are missing' if clean else 'first put right ' + (', '.join(out['suspects']) or 'what could not be told'))])
 
 
 def verdict(d):

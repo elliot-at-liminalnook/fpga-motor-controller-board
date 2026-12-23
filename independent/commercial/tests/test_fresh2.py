@@ -31,8 +31,12 @@ class Start(unittest.TestCase):
         for n in start.NEED: self.assertRegex(start.locked()[n][1], r'^[0-9a-f]{40}$')
 
     def test_clean_run_gave_the_stored_stop(self):
-        c = CLEAN['small_copy']; self.assertEqual(c['exit_code'], 0); self.assertLess(c['total_s'], 900); self.assertAlmostEqual(c['moved_mm'], STORED['frozen']['moved_mm'], delta=.5)
-        self.assertIn(f"{c['minutes_shown']} minutes", PAGE.read_text()); self.assertIn(f"{c['minutes_shown']} minutes", (TOP / 'README.md').read_text()); self.assertAlmostEqual(c['minutes_shown'], c['total_s'] / 60, delta=.51)
+        pages = (PAGE.read_text(), (TOP / 'README.md').read_text()); c, b, f = (CLEAN[k] for k in ('small_copy', 'busy_day', 'full_copy'))
+        for x in (c, b, CLEAN['repaired_copy']): self.assertEqual(x['exit_code'], 0); self.assertAlmostEqual(x['moved_mm'], STORED['frozen']['moved_mm'], delta=.5)
+        for x in (c, b): self.assertLess(x['total_s'], 900)
+        self.assertAlmostEqual(b['minutes_shown'], b['total_s'] / 60, delta=.51); self.assertEqual(set(f['exit_codes']), {0})
+        for t in pages: self.assertIn(f"{c['total_s']} seconds", t); self.assertIn(f"{b['minutes_shown']} minutes", t)
+        self.assertIn(f"{c['git_mb'] + c['files_mb']} MB in all", pages[0]); self.assertIn(f"{c['git_mb_when_the_server_ignores_the_filter'] + c['files_mb']} MB", pages[0]); self.assertIn(f"about {c['later_runs_s']} s", pages[0])
 
 
 class Watch(unittest.TestCase):

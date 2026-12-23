@@ -2,7 +2,7 @@
 import hashlib, json, unittest
 from pathlib import Path
 import numpy as np
-from independent.commercial.studies.landcatch import cost, fail, hand, model as M, page, study as S
+from independent.commercial.studies.landcatch import built, cost, fail, gait, hand, model as M, page, study as S
 R = M.HERE / 'results'
 def load(n): return json.loads((R / n).read_text())
 
@@ -65,7 +65,7 @@ class Stored(unittest.TestCase):
         """The sizes and both source files were written down before the first scoring run. Changing either means scoring on a new stream."""
         f = load('frozen.json'); self.assertEqual(f['size'], M.SIZE); h = lambda n: hashlib.sha256((M.HERE / n).read_bytes()).hexdigest(); self.assertEqual((f['model'], f['sim']), (h('model.py'), h('sim.c')))
         rows = load('score.json'); self.assertEqual({r['concept'] for r in rows}, set(f['scored'])); self.assertEqual({(r['n'], r['runs']) for r in rows}, {(200, 1600)}); self.assertEqual(len(rows), 5 * 4 * 5)
-        for r in rows: self.assertEqual(sum(r['count'].values()), 200); np.testing.assert_allclose([100 * x for x in S.limits(r['count']['hit'], 200)], r['hit_limits'], atol=.051); self.assertLess(r['err'], .02)
+        for r in rows: self.assertEqual(sum(r['count'].values()), 200); np.testing.assert_allclose([100 * x for x in S.limits(r['count']['hit'], 200)], r['hit_limits'], atol=.051); self.assertLess(r['err'] / (.5 * 8.4 * r['v']**2), .001)      # joules lost by the bookkeeping, against the landing's energy
 
     def test_a_scored_row_can_be_made_again(self):
         """Machines of a cheap row with hits, worked out anew: the slice must fit inside the stored whole."""
@@ -81,3 +81,27 @@ class Stored(unittest.TestCase):
 
     def test_joint_runs_kept_their_books(self):
         rows = load('on_joint.json')['rows']; self.assertEqual(len(rows), 32); self.assertLess(max(r['energy_err_J'] for r in rows), .05)
+
+    def test_joint_gain_is_on_every_machine(self):
+        rows = load('on_joint.json')['rows']; a, b = ({r['unit'][1]: r for r in rows if (r['name'] == 'planned brake') == x} for x in (True, False)); self.assertEqual(len(a), 16); self.assertEqual(set(a), set(b))
+        for u in a: self.assertLess(b[u]['moved_mm'], .7 * a[u]['moved_mm']); self.assertLess(b[u]['gear_nm'], .8 * a[u]['gear_nm'])
+
+    def test_soft_landing_does_not_save_the_brake(self):
+        """Pencil: a leg pushed the wrong way for the 17 ms before notice and 30 ms of brake folds by about 44 mm on top of the 25 to 40 mm it stood at, so 65 mm is not enough, however softly it lands."""
+        self.assertAlmostEqual(1e3 * gait.free_fold(.030, .2), .2 * 30 + 1e3 * M.G * .03**2 / 2 * 8 / (8 + M.nominal()['MROT']), 9); self.assertGreater(1e3 * gait.pushed_fold(.047, 0.) + 25, 59)
+        p = M.nominal(.2, KIND=3, TFAULT=0., TDET=1., FFIX=0., FLOAD=0., DRAG=0., PLAY=0., GAP=1e-5, FOOT=.02, PLATE=.02, SREF=.0, TEND=.03); o = M.go([p]); self.assertLess(abs(1e3 * float(o['O_SMAX'][0]) / (1e3 * gait.pushed_fold(.030, .2 * 8 / (8 + p['MROT']))) - 1), .15)
+        for r in load('gait.json'):
+            self.assertEqual(r['n'], 96)
+            if r['concept'] == 'planned brake': (self.assertEqual if r['kind'] == 1 else self.assertGreater)(r['count']['hit'], 0)
+
+    def test_the_set_one_would_fit(self):
+        rows = load('built.json'); self.assertEqual({r['n'] for r in rows}, {200}); self.assertEqual({r['v'] for r in rows}, {1.2, 1.8, 2.4, 3.0}); a = built.part(1.8, range(1000, 1003), (3,))[0]; b = page.index(rows)[built.NAME, 1.8, 3]; self.assertLessEqual(max(a['leg']), b['leg'][1]); self.assertLessEqual(S.count(a)[4], b['count']['hit'])
+
+    def test_tuning_was_repeated_on_the_final_code(self):
+        rows = load('tune.json'); self.assertEqual(len(rows), 2 * sum(map(len, S.TUNE.values()))); size, f = S.TUNE['spring + damper'][4]; r = S.worst('tune', range(24), 1.2, 3, f); old = next(x for x in rows if (x['concept'], x['v'], x['size']) == ('spring + damper', 1.2, size)); self.assertEqual(S.count(r), old['wrong'])
+
+    def test_numbers_in_the_text(self):
+        t = page.DOC.read_text(); b = load('built.json'); s = load('score.json'); q = lambda v: max(r['block_J'] for r in b if r['v'] == v)
+        self.assertIn(f"at most {q(1.2)} J at 1.2 m/s and {q(3.0)} J at 3.0 m/s", t); self.assertIn(f"up to {max(r['amps'] for r in s + b if r['v'] == 1.8)} A at 1.8 m/s", t)
+        self.assertEqual(sum(r['count']['hit'] for r in s if 'block' in r['concept'] and r['v'] <= 1.8) + sum(r['count']['hit'] for r in b), 0); self.assertIn(f"about {cost.table()['damper']['damper_life_h']:.0f} hours", t)
+        self.assertEqual(sum(r['count']['hit'] for r in load('fail.json') if r['concept'].startswith('only') and r['v'] <= 1.8), 0)

@@ -4,13 +4,13 @@
 
 **A push on the joint's own end stop finds a slipping coupling.** No clamp or added sensor is needed. It refused 5 of 5 couplings that slipped below the approved load. Without that push, all six slips were accepted silently.
 
-**The push also shows how much load to approve.** We asked for 3.2 N·m. Two of six joints could not deliver that at the drive's 20 A limit.
+**The push also shows the most load the coupling has been seen to carry. That is not a safe working load: it has no margin.** We asked for 3.2 N·m. Two of six joints could not deliver that at the drive's 20 A limit.
 
 **A wrong gear ratio still cannot be seen from the motor side.** It was accepted 6 of 6 times. An output encoder or a known weight caught all six.
 
 Nothing here argues for a custom motor controller.
 
-**Nobody may be under or within reach of a powered joint, at any step. That includes you.** Before a hand goes in: supply off, and the meter reads close to 0 V. No stop described here is certified, and none protects people. This holds for every move below, also when a program makes it.
+**Nobody may be under or within reach of a powered joint, at any step. That includes you.** Before a hand goes in: the arm rests on its lower stop, supply off, and the meter reads close to 0 V. **With the power off nothing holds a raised arm: it falls.** No stop described here is certified, and none protects people. This holds for every move below, also when a program makes it.
 
 These are **our simulations**. The drive firmware is the maker's own code, running inside. Joint spreads, faults and friction are our estimates. No hardware was touched.
 
@@ -49,6 +49,8 @@ At the output that is 32–50 N·m/rad soft and 77–120 stiff. The integrator g
 ## How much load can each joint be approved for?
 
 The program approves only what the coupling was seen to carry, up to the 3.2 N·m asked for. Figures are N·m at the output.
+
+**"Approved" means proven once, with no margin.** With the end-stop push, a coupling that slips 10% above the approved load was missed on 1 of 4 joints, and one that slips 30% above it on all 4. If a coupling or gear slips in use, the arm falls: neither the drive nor a brake on the motor side can hold it ([virtual joint](topics/VIRTUALJOINT.md#the-faults-to-worry-about)). Work well below these figures, and fit end stops or a counterweight. We have not worked out how far below.
 
 | Joint | Gear | True limit at 20 A | Approved: end stop | Approved: clamp | Approved: with load cell |
 |---|---|---:|---:|---:|---:|
@@ -111,7 +113,7 @@ The encoder's alarm is set at 2%, so missing a 3% error is a defect. We suspect 
 | 2. Encoder sweep | One slow motor turn each way | Not finished in 26 s, or the maker's fit rejects it |
 | 3. Gentle, then fast strokes | Up to 4 rad/s. Finds torque per ampere and magnet angle | Motor falls 0.45 rad behind, or leaves the declared travel |
 | 4. Slow strokes | Friction, gravity, cogging | A sticky spot, or over 0.2 N·m unexplained |
-| 5. Known weight, hung on with the supply off | Two strokes with 1.5 N·m added | Reads over 5.5% from expected |
+| 5. Known weight, hung on with the supply off and the arm resting on its lower stop | Two strokes with 1.5 N·m added | Reads over 5.5% from expected |
 | 6. End-stop push | Three short pushes | Motor creeps over 0.5 mrad per push, or runs on |
 | 7. Clamp (optional) | Slow push both ways | Motor creeps |
 | 8. Load cell | Push on the stop with a shake | Differs by over 15%, or needs over 40% torque loss to explain |
@@ -127,7 +129,7 @@ Limits run in our command player on the host, not in the drive.
 1. **Match the counts at joint angle zero.** Put the joint at its zero mark, then tell the drive which motor turn it is on. If you match them at whatever pose the robot wakes up in, a wrong gear shows only once the leg moves.
 2. **Check the ratio with the output sensor.** Fold the joint by 1 rad and divide motor turns by joint turns. In simulation this came within 0.18 of the true ratio on 12 robots, enough to tell 13:1, 14:1 and 15:1 apart. That sum left out sensor error.
 3. **Measure each gear's stiffness.** Load the joint with a known torque both ways and read both angle sensors. The watcher needs the figure within about 10%. Our clamp push above was 20% off in the middle and 53% at worst, so it is **not good enough**. Use a known weight and the output sensor.
-4. **Reject soft knee gears.** Robots with a knee gear below about 0.7 of its catalogue stiffness did not finish a deep crouch. This lowers the risk but does not end the falls: robots with normal gears also fell after a sensor slip ([Recover](topics/RECOVER.md#soft-gears)).
+4. **Prefer stiff knee gears.** With our first rules, robots with a knee gear below about 0.7 of its catalogue stiffness did not finish a deep crouch. With the newer rules all 40 robots finished it. But the two healthy robots that were stopped by mistake, in a half-second crouch, both had a soft knee. A stiff gear lowers the risk and does not end the falls: robots with normal gears also fell after a sensor slip ([Recover](topics/RECOVER.md#soft-gears)).
 
 ## How well does it measure?
 
@@ -151,7 +153,7 @@ Letting the winding stay warm between moves shifted torque per ampere by at most
 **Do not start here.** This is for a joint that already runs. First come the c1 noise test and the first joint, in [this order](OPEN-PATH.md#the-next-five-steps).
 
 - **Drive time:** about 2.3 minutes per joint with everything, including about 35 s of waits in the maker's tool. Handling is our guess, 10 minutes per joint, so 24 joints take about 5 hours.
-- **One test joint costs about $433 before motor and gearbox.** That is drive $69, bus adapter $39, supply and cut-off $150, clamp and end stops $60, weights $20, load cell $65 and output encoder $30. Sources are the [architecture](ARCHITECTURE.md), [fleet](FLEET.md) and [gearing](topics/GEARING.md) studies. The encoder price is a guess.
+- **These set-up parts cost about $433 for one joint with a c1. This is not the price of a first joint.** From nothing, with motor, gear, instruments and protection parts, plan about $1,490, and that joint uses an n1 ([first joint](topics/FIRSTJOINT.md#checklist-for-a-beginner-in-order)). The $433 is drive $69, bus adapter $39, supply and cut-off $150, clamp and end stops $60, weights $20, load cell $65 and output encoder $30. Sources are the [architecture](ARCHITECTURE.md), [fleet](FLEET.md) and [gearing](topics/GEARING.md) studies. The encoder price is a guess.
 - **Buy a strong end stop and a known weight first.** Together they caught every slip below the approved load and every wrong ratio. The load cell mainly lets you approve more load.
 
 ## What the review changed
@@ -167,6 +169,8 @@ Letting the winding stay warm between moves shifted torque per ampere by at most
 | Every move restarted cold | Right, but small | Heat now carried. The suggested 1% error did not appear |
 | Power-up check assumes a known angle | Right | Stated and tested |
 | "A custom drive would be just as blind" | Never tested | Removed for slip. For gear ratio it is our reasoning: no drive can see past the gears from motor signals |
+
+**Corrected on 2026-12-23,** after an independent reader's report: the approved load is now called what it is, a proven load without margin. The safety paragraph says that a raised arm falls when the power goes off. Soft knee gears are no longer a reason to reject by themselves, and $433 is no longer presented as the price of a joint.
 
 We also slowed the fast stroke, which had refused a sound heavy arm, and made the program refuse a load cell that needs over 40% torque loss to explain.
 

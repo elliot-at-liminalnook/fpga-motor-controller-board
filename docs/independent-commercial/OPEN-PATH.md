@@ -92,7 +92,7 @@ In this order, because the gear matters most. When the short model knew only the
 
 ## Decision for you
 
-**May we download MuJoCo when hands must grasp?** It is a free robot simulator under the Apache 2.0 licence, 10 MB. It is not in the Arch Linux archive, so your rules require your approval. Saying no delays none of the four steps.
+**May we download MuJoCo when hands must grasp?** It is a free robot simulator under the Apache 2.0 licence, 10 MB. It is not in the Arch Linux archive, so your rules require your approval. Saying no delays none of the five steps.
 
 ## What this does not show
 

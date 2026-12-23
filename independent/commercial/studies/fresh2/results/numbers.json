@@ -156,7 +156,7 @@
     ]
    },
    "verdict": "condition missing",
-   "remark": "Only 320 of the 960 runs lower the load. The others hold or lift it. They come from 60 machines, and from one form of the fault: with half the asked output instead, the same page has Revision E miss 3 of 18"
+   "remark": "Only 320 of the 960 runs lower the load. The others hold or lift it. They come from 60 machines, and from one form of the fault: with half the asked output instead, Revision E missed 3 of 18 in the same study"
   },
   {
    "page": "WHERE-CUSTOM.md",
@@ -314,7 +314,7 @@
     "corner110_80_10": 111
    },
    "verdict": "condition missing",
-   "remark": "For the nominal spring and damper. With 10% more stiffness and 20% less damping the same page gives 111 of 160 at 10 ms"
+   "remark": "For the nominal spring and damper. With 10% more stiffness and 20% less damping it caught 111 of 160 at 10 ms"
   },
   {
    "page": "RECOMMENDATION.md",

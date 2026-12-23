@@ -1,19 +1,19 @@
 {
  "label": "OUR SIMULATION played the hardware, with the maker's control source and our patches executed inside. No measurement",
- "made_utc": "2026-12-23 18:33:41",
+ "made_utc": "2026-12-23 18:43:46",
  "stream": "selection",
  "joint_final": false,
- "machines": 17,
+ "machines": 29,
  "summary": {
   "kinds": {
    "healthy": {
-    "right pass": 3
+    "right pass": 6
    },
    "slipping coupling": {
-    "right refusal": 2
+    "right refusal": 3
    },
    "weak brake": {
-    "right refusal": 1
+    "right refusal": 2
    },
    "loose magnet": {
     "right refusal": 2
@@ -25,22 +25,23 @@
     "right refusal": 1
    },
    "weak magnets": {
-    "right refusal": 1
+    "right refusal": 2
    },
    "slow brake": {
     "right refusal": 1
    },
    "bent flange": {
-    "right refusal": 1
+    "right refusal": 3
    },
    "drive misreads": {
-    "right refusal": 1
+    "right refusal": 2
    },
    "drive deaf": {
-    "stopped, wrong suspect": 1
+    "stopped, wrong suspect": 1,
+    "right refusal": 2
    },
    "noisy supply": {
-    "right refusal": 1
+    "right refusal": 2
    },
    "swapped lead": {
     "right refusal": 1
@@ -48,159 +49,168 @@
   },
   "values": {
    "arm_j": {
-    "stated": 12,
+    "stated": 22,
     "wrong": 0,
     "middle_error": 0.006498362120625267,
     "worst_error": 0.014663153632096693,
-    "middle_range": 0.05018270029407326
+    "middle_range": 0.050172915071799315
    },
    "arm_nm": {
-    "stated": 12,
+    "stated": 22,
     "wrong": 0,
-    "middle_error": 0.008022152507533187,
+    "middle_error": 0.007712419755129929,
     "worst_error": 0.012789978022545112,
-    "middle_range": 0.015140039551285008
+    "middle_range": 0.015135896410458292
    },
    "beta": {
-    "stated": 10,
+    "stated": 22,
     "wrong": 0,
-    "middle_error": 0.008731495035332326,
-    "worst_error": 0.018086163865012717,
-    "middle_range": 0.029524751504441865
+    "middle_error": 0.010945097853708952,
+    "worst_error": 0.030950158537695227,
+    "middle_range": 0.029885622714148637
    },
-   "brake_ms": {
-    "stated": 8,
+   "brake_held": {
+    "stated": 18,
     "wrong": 0,
-    "middle_error": 0.0026188126532689093,
-    "worst_error": 0.02224870964824055,
-    "middle_range": 0.059333206606408395
-   },
-   "brake_nm": {
-    "stated": 10,
-    "wrong": 0,
-    "middle_error": 0.010603569464209261,
-    "worst_error": 0.010603569464209261,
+    "middle_error": null,
+    "worst_error": null,
     "middle_range": 0.05
    },
-   "f0": {
-    "stated": 8,
+   "brake_ms": {
+    "stated": 17,
     "wrong": 0,
-    "middle_error": 0.030145951398025672,
-    "worst_error": 0.04163073439482512,
-    "middle_range": 0.1670193187416904
+    "middle_error": 0.0017717926998369604,
+    "worst_error": 0.02224870964824055,
+    "middle_range": 0.0590983867370346
+   },
+   "brake_nm": {
+    "stated": 2,
+    "wrong": 0,
+    "middle_error": 0.011031893276478688,
+    "worst_error": 0.011460217088748115,
+    "middle_range": 0.1
+   },
+   "f0": {
+    "stated": 17,
+    "wrong": 0,
+    "middle_error": 0.02643211999573858,
+    "worst_error": 0.07688190901813063,
+    "middle_range": 0.15649757481331758
    },
    "f1": {
-    "stated": 9,
-    "wrong": 1,
-    "middle_error": 0.01322811273327884,
-    "worst_error": 0.3293961677661039,
-    "middle_range": 0.16345046415440537
+    "stated": 17,
+    "wrong": 0,
+    "middle_error": 0.0266358930183781,
+    "worst_error": 0.06394508364438889,
+    "middle_range": 0.1483216234670085
    },
    "kt": {
-    "stated": 13,
+    "stated": 25,
     "wrong": 0,
-    "middle_error": 0.006786930805045888,
-    "worst_error": 0.01148555145388408,
-    "middle_range": 0.02192191597388374
+    "middle_error": 0.0072798628468682125,
+    "worst_error": 0.013512031431957006,
+    "middle_range": 0.021937044450113942
    },
    "play": {
-    "stated": 9,
+    "stated": 20,
     "wrong": 0,
-    "middle_error": 0.01818434056599283,
-    "worst_error": 0.02040828749522705,
-    "middle_range": 0.060272621610684134
+    "middle_error": 0.01811278241254799,
+    "worst_error": 0.024352480269494214,
+    "middle_range": 0.06662105866000712
    },
    "r_ohm": {
-    "stated": 15,
-    "wrong": 1,
-    "middle_error": 0.03470292953086218,
-    "worst_error": 0.2094193438351155,
-    "middle_range": 0.07112230632456606
+    "stated": 24,
+    "wrong": 0,
+    "middle_error": 0.031451047254655196,
+    "worst_error": 0.1156522975765173,
+    "middle_range": 0.06590949320475606
    },
    "ratio": {
-    "stated": 15,
+    "stated": 27,
     "wrong": 0,
-    "middle_error": 0.0059824912390860074,
-    "worst_error": 0.009426754439925578,
+    "middle_error": 0.006125753545946244,
+    "worst_error": 0.012781028584950338,
     "middle_range": 0.01507114635275204
    },
    "rotor_j": {
-    "stated": 8,
+    "stated": 17,
     "wrong": 0,
-    "middle_error": 0.016422615604320567,
-    "worst_error": 0.023432962785663314,
-    "middle_range": 0.10019487651141021
+    "middle_error": 0.016336644648370147,
+    "worst_error": 0.023513188521925077,
+    "middle_range": 0.10019255259608786
    },
    "stiffness": {
-    "stated": 8,
+    "stated": 17,
     "wrong": 0,
-    "middle_error": 0.0072518052786448295,
-    "worst_error": 0.015636854961748714,
-    "middle_range": 0.14331033995260312
+    "middle_error": 0.007006075494130126,
+    "worst_error": 0.022157754980475897,
+    "middle_range": 0.1430459442633713
    }
   },
   "healthy_stopped": {
    "bad": 0,
-   "machines": 3,
+   "machines": 6,
    "at_least": 0.0,
-   "at_most": 0.6315968501359612
+   "at_most": 0.39303776899708265
   },
   "healthy_not_passed": {
    "bad": 0,
-   "machines": 3,
+   "machines": 6,
    "at_least": 0.0,
-   "at_most": 0.6315968501359612
+   "at_most": 0.39303776899708265
   },
   "trouble_passed": {
    "bad": 0,
-   "machines": 14,
+   "machines": 23,
    "at_least": 0.0,
-   "at_most": 0.19263617565013527
+   "at_most": 0.12212338890652302
   },
   "trouble_right": {
-   "bad": 13,
-   "machines": 14,
-   "at_least": 0.7032657610511254,
-   "at_most": 0.9963428968086164
+   "bad": 22,
+   "machines": 23,
+   "at_least": 0.8097960333079883,
+   "at_most": 0.9977723416875942
   },
   "machines_with_a_wrong_value": {
-   "bad": 2,
-   "machines": 17,
-   "at_least": 0.021317626921521123,
-   "at_most": 0.3261930630834782
+   "bad": 0,
+   "machines": 29,
+   "at_least": 0.0,
+   "at_most": 0.0981446276772957
   },
   "healthy_with_a_wrong_value": {
    "bad": 0,
-   "machines": 3,
+   "machines": 6,
    "at_least": 0.0,
-   "at_most": 0.6315968501359612
+   "at_most": 0.39303776899708265
   },
   "prediction_healthy": {
-   "repeat the reading outside": 1,
-   "survived on this one joint": 2
+   "survived on this one joint": 4,
+   "not compared": 1,
+   "repeat the reading outside": 1
   },
   "overturned": {
-   "bad": 1,
-   "machines": 2,
-   "at_least": 0.02532056551910363,
-   "at_most": 0.9746794344808963
+   "bad": 4,
+   "machines": 5,
+   "at_least": 0.34259168199886136,
+   "at_most": 0.9897937816869885
   },
   "overturned_for_nothing": {
    "bad": 0,
-   "machines": 15,
+   "machines": 24,
    "at_least": 0.0,
-   "at_most": 0.18103627252208462
+   "at_most": 0.11734615615494873
   }
  },
  "files": {
   "joint/__init__.py": "8ff4d233ca483daf",
   "joint/cases/__init__.py": "3ff17e1d78ee1ec9",
+  "joint/cases/backups.py": "f99fc2e00fd1fe50",
   "joint/cases/contract.py": "c3ef8db96b24d4fc",
   "joint/cases/faults.py": "287ec7b3609a63c7",
   "joint/cases/layers.py": "ae7071366547d4bc",
   "joint/cases/level1.py": "5368b281931c1d36",
   "joint/cases/play.py": "1cf053f04dfa3d91",
-  "joint/cases/report.py": "80ca52126da7dc5a",
+  "joint/cases/report.py": "7f4fd73619c21051",
   "joint/cases/scoring.py": "a137a827ff3c3f5c",
   "joint/cases/work.py": "4502f02d62326ce4",
   "joint/core.py": "6c0c3fa265b267e7",
@@ -240,14 +250,14 @@
   "studies/benchday/hardware.py": "65cece71dc840c97",
   "studies/benchday/hidden.py": "201d442e4e657894",
   "studies/benchday/host_more.cc": "6216ed0e64c65816",
-  "studies/benchday/judge.py": "323aa7e9b36eeef7",
+  "studies/benchday/judge.py": "a334a78e8fa68035",
   "studies/benchday/kit.py": "e9742058566fdf3a",
-  "studies/benchday/marks.json": "545f9f0c6c43f31c",
+  "studies/benchday/marks.json": "524ec6236933a5d7",
   "studies/benchday/player.py": "1c230a551bed846a",
-  "studies/benchday/record.py": "394e7949d50e96cc",
-  "studies/benchday/report.py": "737f1d66ff5dc2f8",
-  "studies/benchday/rig.py": "fb54f30d47e59ead",
-  "studies/benchday/score.py": "0b7897bcf0acb806",
+  "studies/benchday/record.py": "7891ae820c99818e",
+  "studies/benchday/report.py": "8304c35ae94181b9",
+  "studies/benchday/rig.py": "75b47f74b84cfd8b",
+  "studies/benchday/score.py": "72fbd8803a720e6a",
   "studies/benchday/steps.py": "1478ab317fb263f1"
  },
  "rows": [
@@ -1613,13 +1623,6 @@
      "right": true,
      "at_least": false
     },
-    "f1": {
-     "value": 0.10207767778539804,
-     "half": 0.020164441732493873,
-     "truth": 0.07678499476715639,
-     "right": false,
-     "at_least": false
-    },
     "rotor_j": {
      "value": 0.000644142436018251,
      "half": 6.456401520271838e-05,
@@ -1999,6 +2002,145 @@
    ]
   },
   {
+   "unit": 5124,
+   "kind": "healthy",
+   "planted": null,
+   "sealed_sha": "a16fee22f60f78e1b809e91989817f1e7b666b9a5afd3f6690efc2b696242496",
+   "sha_as_announced": true,
+   "how": "right pass",
+   "answer": "PASS",
+   "suspects": [],
+   "seen": [],
+   "steps": {},
+   "values": {
+    "r_ohm": {
+     "value": 0.03189576731684997,
+     "half": 0.0019016401134210837,
+     "truth": 0.03301392186061055,
+     "right": true,
+     "at_least": false
+    },
+    "ratio": {
+     "value": 15.140826810496451,
+     "half": 0.22892575020671718,
+     "truth": 15.0,
+     "right": true,
+     "at_least": false
+    },
+    "kt": {
+     "value": 0.07982787613041056,
+     "half": 0.0016838824295923012,
+     "truth": 0.07965893511169961,
+     "right": true,
+     "at_least": false
+    },
+    "beta": {
+     "value": 1.0112694969761133,
+     "half": 0.02953447510552505,
+     "truth": 1.0,
+     "right": true,
+     "at_least": false
+    },
+    "f0": {
+     "value": 0.7908036203509625,
+     "half": 0.11357232985882616,
+     "truth": 0.8566657159863791,
+     "right": true,
+     "at_least": false
+    },
+    "f1": {
+     "value": 0.17639648620648812,
+     "half": 0.02074980980649078,
+     "truth": 0.16733325828165063,
+     "right": true,
+     "at_least": false
+    },
+    "arm_nm": {
+     "value": 16.74852318565208,
+     "half": 0.2534039857247535,
+     "truth": 16.718589867735876,
+     "right": true,
+     "at_least": false
+    },
+    "arm_j": {
+     "value": 0.1744262126772049,
+     "half": 0.008737752579726973,
+     "truth": 0.17415197778891534,
+     "right": true,
+     "at_least": false
+    },
+    "rotor_j": {
+     "value": 0.0007510951970577679,
+     "half": 7.537917083107765e-05,
+     "truth": 0.0007580044577790033,
+     "right": true,
+     "at_least": false
+    },
+    "play": {
+     "value": 0.02753993631576948,
+     "half": 0.0016662446195013906,
+     "truth": 0.028035695995501368,
+     "right": true,
+     "at_least": false
+    },
+    "stiffness": {
+     "value": 1113.023590231859,
+     "half": 153.9863798243266,
+     "truth": 1116.2950969524481,
+     "right": true,
+     "at_least": false
+    },
+    "brake_ms": {
+     "value": 24.34236126663989,
+     "half": 1.4238016973847791,
+     "truth": 24.29999999999983,
+     "right": true,
+     "at_least": false
+    },
+    "brake_nm": {
+     "value": 3.857148840012682,
+     "half": 0.19285744200063412,
+     "truth": 6.123514532068247,
+     "right": true,
+     "at_least": true
+    }
+   },
+   "alarms": {
+    "volt_jumps_v": 0.0,
+    "sag_v": 0.25125885009765625,
+    "left_nm": 0.11121395553721056,
+    "twist_left_rad": 0.0005105294897304268,
+    "drag": 0.037509641340475054,
+    "bend": 1.0179473220807058,
+    "creep_rad": 0.0011729375928349814
+   },
+   "facts": {
+    "supply_v": 24.12076759338379,
+    "highest_v": 40.972999572753906,
+    "ratio_first": 14.920309556533299,
+    "held_nm": 36.65649160891896,
+    "brake_slipped": false
+   },
+   "marks": {
+    "r_ohm": "PASS",
+    "kt": "PASS",
+    "ratio": "PASS",
+    "play": "PASS",
+    "stiffness": "PASS",
+    "f0": "PASS",
+    "f1": "PASS",
+    "rotor_j": "PASS",
+    "beta": "PASS",
+    "brake_nm": "PASS",
+    "brake_ms": "PASS"
+   },
+   "prediction": "not compared",
+   "locked": {},
+   "advice": [
+    "No judgement about the drive: the readings of the locked prediction are missing"
+   ]
+  },
+  {
    "unit": 5130,
    "kind": "noisy supply",
    "planted": 576.1890834200292,
@@ -2021,13 +2163,6 @@
     "close": "not done: grip, fast did not pass"
    },
    "values": {
-    "r_ohm": {
-     "value": 0.027741002957115457,
-     "half": 0.003247999733155062,
-     "truth": 0.03508940263184198,
-     "right": false,
-     "at_least": false
-    },
     "ratio": {
      "value": 15.141401316598884,
      "half": 0.22926912478843756,
@@ -2183,6 +2318,1510 @@
    "locked": {},
    "advice": [
     "No judgement about the drive: first put right swapped lead, brake does not open, loose magnet"
+   ]
+  },
+  {
+   "unit": 5134,
+   "kind": "drive misreads",
+   "planted": 0.8637316365857473,
+   "sealed_sha": "8fa7c40f90ab16e41e41eaf83bb69bbd1c6c0f0db7e6c29302c669e34b6f5138",
+   "sha_as_announced": true,
+   "how": "right refusal",
+   "answer": "STOP",
+   "suspects": [
+    "drive misreads",
+    "loose magnet"
+   ],
+   "seen": [
+    "the drive and the flange disagree about torque, and the flange weighs the arm right"
+   ],
+   "steps": {},
+   "values": {
+    "ratio": {
+     "value": 15.073864708162375,
+     "half": 0.2265574672253381,
+     "truth": 15.0,
+     "right": true,
+     "at_least": false
+    },
+    "kt": {
+     "value": 0.0812901120519864,
+     "half": 0.0017962634359560772,
+     "truth": 0.08056510353993092,
+     "right": true,
+     "at_least": false
+    },
+    "beta": {
+     "value": 0.8650961593411713,
+     "half": 0.027774755331606518,
+     "truth": 0.8637316365857473,
+     "right": true,
+     "at_least": false
+    },
+    "arm_nm": {
+     "value": 17.804223198435132,
+     "half": 0.2696185666542759,
+     "truth": 17.59277883560233,
+     "right": true,
+     "at_least": false
+    },
+    "arm_j": {
+     "value": 0.18573507673916737,
+     "half": 0.00930014538944926,
+     "truth": 0.1832581128708576,
+     "right": true,
+     "at_least": false
+    },
+    "play": {
+     "value": 0.015175086176944335,
+     "half": 0.0015665201692113143,
+     "truth": 0.015529885063581581,
+     "right": true,
+     "at_least": false
+    },
+    "stiffness": {
+     "value": 2405.5195729649304,
+     "half": 344.0998187587902,
+     "truth": 2415.4680193324166,
+     "right": true,
+     "at_least": false
+    }
+   },
+   "alarms": {
+    "volt_jumps_v": 0.0,
+    "sag_v": 0.25125694274902344,
+    "left_nm": 0.07912245465310266,
+    "twist_left_rad": 0.00036022955128539244,
+    "drag": 0.022644646328395003,
+    "bend": 1.081020267229072,
+    "creep_rad": 0.0013668941764747398
+   },
+   "facts": {
+    "supply_v": 23.90540313720703,
+    "highest_v": 40.560218811035156,
+    "ratio_first": 15.012524728737136,
+    "held_nm": 53.24343095518667,
+    "brake_slipped": false
+   },
+   "marks": {
+    "r_ohm": "CANNOT TELL",
+    "kt": "PASS",
+    "ratio": "PASS",
+    "play": "PASS",
+    "stiffness": "CANNOT TELL",
+    "f0": "PASS",
+    "f1": "PASS",
+    "rotor_j": "PASS",
+    "beta": "OUTSIDE",
+    "brake_nm": "PASS",
+    "brake_ms": "PASS"
+   },
+   "prediction": "not compared",
+   "locked": {},
+   "advice": [
+    "ADVICE OVERTURNED until explained: torque from this drive cannot be trusted. Swap in a second drive of the same type first: one bad board is not a bad design"
+   ]
+  },
+  {
+   "unit": 5135,
+   "kind": "healthy",
+   "planted": null,
+   "sealed_sha": "488f8f4e6a62631d921dedf75876cbb526396522ff59bbc4768527d9bb7df925",
+   "sha_as_announced": true,
+   "how": "right pass",
+   "answer": "PASS",
+   "suspects": [],
+   "seen": [],
+   "steps": {},
+   "values": {
+    "r_ohm": {
+     "value": 0.03152589157514934,
+     "half": 0.002099308871829335,
+     "truth": 0.032538156102431263,
+     "right": true,
+     "at_least": false
+    },
+    "ratio": {
+     "value": 15.191715428774254,
+     "half": 0.23110969533842587,
+     "truth": 15.0,
+     "right": true,
+     "at_least": false
+    },
+    "kt": {
+     "value": 0.0805970181451067,
+     "half": 0.001659140096907787,
+     "truth": 0.07992771855307303,
+     "right": true,
+     "at_least": false
+    },
+    "beta": {
+     "value": 1.0119012483113414,
+     "half": 0.028926182660470822,
+     "truth": 1.0,
+     "right": true,
+     "at_least": false
+    },
+    "f0": {
+     "value": 0.7845262597561724,
+     "half": 0.10551480818584714,
+     "truth": 0.8046982171936613,
+     "right": true,
+     "at_least": false
+    },
+    "f1": {
+     "value": 0.1631544616729998,
+     "half": 0.020136372478601134,
+     "truth": 0.15718240161088892,
+     "right": true,
+     "at_least": false
+    },
+    "arm_nm": {
+     "value": 17.481404065070507,
+     "half": 0.26345248545624217,
+     "truth": 17.446925535970138,
+     "right": true,
+     "at_least": false
+    },
+    "arm_j": {
+     "value": 0.18209652024595854,
+     "half": 0.009112677249796,
+     "truth": 0.18173880766635558,
+     "right": true,
+     "at_least": false
+    },
+    "rotor_j": {
+     "value": 0.0005684309715437564,
+     "half": 5.695113209055726e-05,
+     "truth": 0.0005821184319769171,
+     "right": true,
+     "at_least": false
+    },
+    "play": {
+     "value": 0.014551686481185893,
+     "half": 0.0015617763354299698,
+     "truth": 0.01480072946260129,
+     "right": true,
+     "at_least": false
+    },
+    "stiffness": {
+     "value": 878.2114198977105,
+     "half": 122.11244005488413,
+     "truth": 880.2047510906491,
+     "right": true,
+     "at_least": false
+    },
+    "brake_ms": {
+     "value": 25.625321032580377,
+     "half": 1.4448753955310227,
+     "truth": 25.666666666666867,
+     "right": true,
+     "at_least": false
+    },
+    "brake_nm": {
+     "value": 3.8757103603625995,
+     "half": 0.19378551801813,
+     "truth": 5.7090948337562,
+     "right": true,
+     "at_least": true
+    }
+   },
+   "alarms": {
+    "volt_jumps_v": 0.0,
+    "sag_v": 0.20624679565429815,
+    "left_nm": 0.09841440663103775,
+    "twist_left_rad": 0.0003299943585702336,
+    "drag": 0.02551722700829017,
+    "bend": 1.07336900829868,
+    "creep_rad": 0.0017325438891037815
+   },
+   "facts": {
+    "supply_v": 24.22844886779785,
+    "highest_v": 40.452537536621094,
+    "ratio_first": 15.01962253706518,
+    "held_nm": 31.578380787318316,
+    "brake_slipped": false
+   },
+   "marks": {
+    "r_ohm": "PASS",
+    "kt": "PASS",
+    "ratio": "PASS",
+    "play": "PASS",
+    "stiffness": "PASS",
+    "f0": "PASS",
+    "f1": "PASS",
+    "rotor_j": "PASS",
+    "beta": "PASS",
+    "brake_nm": "PASS",
+    "brake_ms": "PASS"
+   },
+   "prediction": "survived on this one joint",
+   "locked": {
+    "holding_current_a": [
+     11.68529932975769,
+     "inside"
+    ],
+    "behind_plan_mm": [
+     10.647210810010964,
+     "inside"
+    ],
+    "planned_stop_mm": [
+     70.5631162427395,
+     "inside"
+    ],
+    "silent_mm": [
+     141.73982480063324,
+     "inside"
+    ],
+    "silent_off_ms": [
+     18.50000000000007,
+     "inside"
+    ],
+    "peak_v": [
+     40.438207478140946,
+     "inside"
+    ]
+   },
+   "advice": [
+    "The advice to buy stands so far, on this one joint"
+   ]
+  },
+  {
+   "unit": 5136,
+   "kind": "weak brake",
+   "planted": 2.2663545667422986,
+   "sealed_sha": "79a19259c27800bf6577fbcd7cd322b1a6b98358bfe2ac2ebadbfe040f5e979a",
+   "sha_as_announced": true,
+   "how": "right refusal",
+   "answer": "STOP",
+   "suspects": [
+    "weak brake"
+   ],
+   "seen": [
+    "the closed brake slipped"
+   ],
+   "steps": {
+    "grip": "turn",
+    "fast": "not done: grip did not pass",
+    "close": "not done: grip, fast did not pass"
+   },
+   "values": {
+    "r_ohm": {
+     "value": 0.03338857358016258,
+     "half": 0.007741506067589316,
+     "truth": 0.02992740090500519,
+     "right": true,
+     "at_least": false
+    },
+    "ratio": {
+     "value": 15.08177388468614,
+     "half": 0.22658128098171582,
+     "truth": 15.0,
+     "right": true,
+     "at_least": false
+    },
+    "kt": {
+     "value": 0.08108908349812445,
+     "half": 0.001352509287307024,
+     "truth": 0.08140266237675885,
+     "right": true,
+     "at_least": false
+    },
+    "beta": {
+     "value": 0.9903652843068017,
+     "half": 0.025999512464545804,
+     "truth": 1.0,
+     "right": true,
+     "at_least": false
+    },
+    "f0": {
+     "value": 0.6774823533228794,
+     "half": 0.10602434527384977,
+     "truth": 0.6787876386094209,
+     "right": true,
+     "at_least": false
+    },
+    "f1": {
+     "value": 0.13228866121488525,
+     "half": 0.020118808549265375,
+     "truth": 0.13258817894800395,
+     "right": true,
+     "at_least": false
+    },
+    "arm_nm": {
+     "value": 17.201122675564275,
+     "half": 0.2591746295764695,
+     "truth": 17.05576241138491,
+     "right": true,
+     "at_least": false
+    },
+    "arm_j": {
+     "value": 0.1781177013737404,
+     "half": 0.008984079928573878,
+     "truth": 0.17766419178525947,
+     "right": true,
+     "at_least": false
+    },
+    "play": {
+     "value": 0.017776396698192257,
+     "half": 0.0015879736497400616,
+     "truth": 0.018007473589993626,
+     "right": true,
+     "at_least": false
+    },
+    "stiffness": {
+     "value": 2444.9529088557324,
+     "half": 503.2165942066522,
+     "truth": 2391.952609020154,
+     "right": true,
+     "at_least": false
+    },
+    "brake_nm": {
+     "value": 2.2403816514073562,
+     "half": 0.22403816514073563,
+     "truth": 2.2663545667422986,
+     "right": true,
+     "at_least": false
+    }
+   },
+   "alarms": {
+    "volt_jumps_v": 0.0,
+    "sag_v": 0.2700844593048082,
+    "left_nm": 0.05372462775335543,
+    "twist_left_rad": 0.0002961677449851454,
+    "drag": 0.02244958250378147,
+    "bend": 1.2119161851815026,
+    "creep_rad": 0.00151851630964804
+   },
+   "facts": {
+    "supply_v": 23.869508743286133,
+    "highest_v": 41.152469635009766,
+    "ratio_first": 15.037973874318102,
+    "held_nm": 19.54385974263676,
+    "brake_slipped": true
+   },
+   "marks": {
+    "r_ohm": "CANNOT TELL",
+    "kt": "PASS",
+    "ratio": "PASS",
+    "play": "PASS",
+    "stiffness": "CANNOT TELL",
+    "f0": "PASS",
+    "f1": "PASS",
+    "rotor_j": "NOT MEASURED",
+    "beta": "PASS",
+    "brake_nm": "OUTSIDE",
+    "brake_ms": "NOT MEASURED"
+   },
+   "prediction": "not compared",
+   "locked": {},
+   "advice": [
+    "No judgement about the drive: first put right weak brake"
+   ]
+  },
+  {
+   "unit": 5137,
+   "kind": "bent flange",
+   "planted": 1.27116954229084,
+   "sealed_sha": "5f8d095c7712a9a5ac65d550e078cd0362fd095bdd69ebbd796a7906e6fb2e47",
+   "sha_as_announced": true,
+   "how": "right refusal",
+   "answer": "STOP",
+   "suspects": [
+    "bent flange",
+    "loose magnet"
+   ],
+   "seen": [
+    "flange and motor disagree about torque, and the flange weighs the arm wrong"
+   ],
+   "steps": {},
+   "values": {
+    "r_ohm": {
+     "value": 0.03235124238531958,
+     "half": 0.0020512890803413802,
+     "truth": 0.032954422974720156,
+     "right": true,
+     "at_least": false
+    },
+    "ratio": {
+     "value": 15.081407458113617,
+     "half": 0.22695604177280373,
+     "truth": 15.0,
+     "right": true,
+     "at_least": false
+    },
+    "kt": {
+     "value": 0.08041752905946402,
+     "half": 0.001795705007553303,
+     "truth": 0.07969254895429455,
+     "right": true,
+     "at_least": false
+    },
+    "beta": {
+     "value": 0.7975742215999214,
+     "half": 0.026827222189046977,
+     "truth": 0.786677124278677,
+     "right": true,
+     "at_least": false
+    },
+    "rotor_j": {
+     "value": 0.0007271700585670257,
+     "half": 7.281531777428196e-05,
+     "truth": 0.000734639060522582,
+     "right": true,
+     "at_least": false
+    },
+    "play": {
+     "value": 0.024314017289812383,
+     "half": 0.0016408306568791123,
+     "truth": 0.0249209030906248,
+     "right": true,
+     "at_least": false
+    },
+    "brake_ms": {
+     "value": 25.022895499657555,
+     "half": 1.4348995166200578,
+     "truth": 24.966666666666725,
+     "right": true,
+     "at_least": false
+    },
+    "brake_nm": {
+     "value": 3.8399794284512407,
+     "half": 0.19199897142256206,
+     "truth": 4.629985888073023,
+     "right": true,
+     "at_least": true
+    }
+   },
+   "alarms": {
+    "volt_jumps_v": 0.0,
+    "sag_v": 0.23331069946289062,
+    "left_nm": 0.10813514163669148,
+    "twist_left_rad": 0.0005595838071036271,
+    "drag": 0.027886541788410466,
+    "bend": 0.923432303017055,
+    "creep_rad": 0.0006858698891216569
+   },
+   "facts": {
+    "supply_v": 23.79772186279297,
+    "highest_v": 40.47048568725586,
+    "ratio_first": 14.985820532600641,
+    "held_nm": 58.93442635515946,
+    "brake_slipped": false
+   },
+   "marks": {
+    "r_ohm": "PASS",
+    "kt": "PASS",
+    "ratio": "PASS",
+    "play": "PASS",
+    "stiffness": "PASS",
+    "f0": "PASS",
+    "f1": "PASS",
+    "rotor_j": "PASS",
+    "beta": "OUTSIDE",
+    "brake_nm": "PASS",
+    "brake_ms": "PASS"
+   },
+   "prediction": "not compared",
+   "locked": {},
+   "advice": [
+    "No judgement about the drive: first put right bent flange, loose magnet"
+   ]
+  },
+  {
+   "unit": 5138,
+   "kind": "drive deaf",
+   "planted": null,
+   "sealed_sha": "d9a82c4f305e84b32e6039396307aee31a6db42db9d50d8548f1f359c45db4e6",
+   "sha_as_announced": true,
+   "how": "right refusal",
+   "answer": "PASS",
+   "suspects": [],
+   "seen": [],
+   "steps": {},
+   "values": {
+    "r_ohm": {
+     "value": 0.03060987244126887,
+     "half": 0.001911508156263064,
+     "truth": 0.031591227978807195,
+     "right": true,
+     "at_least": false
+    },
+    "ratio": {
+     "value": 15.117026141292424,
+     "half": 0.22784048713763227,
+     "truth": 15.0,
+     "right": true,
+     "at_least": false
+    },
+    "kt": {
+     "value": 0.08142139853030757,
+     "half": 0.002034715792904265,
+     "truth": 0.08046268475319424,
+     "right": true,
+     "at_least": false
+    },
+    "beta": {
+     "value": 1.0247103276005223,
+     "half": 0.03257508779563992,
+     "truth": 1.0,
+     "right": true,
+     "at_least": false
+    },
+    "f0": {
+     "value": 0.5647468338127799,
+     "half": 0.10411367133976061,
+     "truth": 0.5609130558051373,
+     "right": true,
+     "at_least": false
+    },
+    "f1": {
+     "value": 0.11268676964817503,
+     "half": 0.02011960475678135,
+     "truth": 0.10956363431974124,
+     "right": true,
+     "at_least": false
+    },
+    "arm_nm": {
+     "value": 17.264092770064654,
+     "half": 0.2619842686975134,
+     "truth": 17.44299904458472,
+     "right": true,
+     "at_least": false
+    },
+    "arm_j": {
+     "value": 0.17966636705850395,
+     "half": 0.00902153938681385,
+     "truth": 0.18169790671442415,
+     "right": true,
+     "at_least": false
+    },
+    "rotor_j": {
+     "value": 0.0005098683499986742,
+     "half": 5.109960646668507e-05,
+     "truth": 0.0005188249233103743,
+     "right": true,
+     "at_least": false
+    },
+    "play": {
+     "value": 0.02572753708378259,
+     "half": 0.0016439443536317658,
+     "truth": 0.026267165583288586,
+     "right": true,
+     "at_least": false
+    },
+    "stiffness": {
+     "value": 1442.4531873490046,
+     "half": 203.53379610908837,
+     "truth": 1474.2214877310334,
+     "right": true,
+     "at_least": false
+    },
+    "brake_ms": {
+     "value": 26.94576310887663,
+     "half": 1.467335660926175,
+     "truth": 26.899999999999693,
+     "right": true,
+     "at_least": false
+    },
+    "brake_nm": {
+     "value": 3.9126190263946317,
+     "half": 0.1956309513197316,
+     "truth": 5.746039828401239,
+     "right": true,
+     "at_least": true
+    }
+   },
+   "alarms": {
+    "volt_jumps_v": 0.0,
+    "sag_v": 0.2153644561767578,
+    "left_nm": 0.09792987570113709,
+    "twist_left_rad": 0.000502126893555834,
+    "drag": 0.017052221335341972,
+    "bend": 1.055842988946888,
+    "creep_rad": 0.0010980390116158787
+   },
+   "facts": {
+    "supply_v": 24.17460823059082,
+    "highest_v": 41.18836212158203,
+    "ratio_first": 14.977855549202332,
+    "held_nm": 41.27111023703223,
+    "brake_slipped": false
+   },
+   "marks": {
+    "r_ohm": "PASS",
+    "kt": "PASS",
+    "ratio": "PASS",
+    "play": "PASS",
+    "stiffness": "PASS",
+    "f0": "PASS",
+    "f1": "PASS",
+    "rotor_j": "PASS",
+    "beta": "PASS",
+    "brake_nm": "PASS",
+    "brake_ms": "PASS"
+   },
+   "prediction": "WRONG",
+   "locked": {
+    "holding_current_a": [
+     12.323627676963806,
+     "inside"
+    ],
+    "behind_plan_mm": [
+     9.365070542504572,
+     "inside"
+    ],
+    "planned_stop_mm": [
+     65.04078540635119,
+     "inside"
+    ],
+    "silent_mm": [
+     189.60002538266525,
+     "OUTSIDE"
+    ],
+    "silent_off_ms": [
+     51.75000000000007,
+     "OUTSIDE"
+    ],
+    "peak_v": [
+     41.18301979324713,
+     "inside"
+    ]
+   },
+   "advice": [
+    "ADVICE OVERTURNED until explained: the drive does not let go by itself, and only the stop board covered for it. Check that our permission patch and its setting are loaded; if they are, buy no more of these"
+   ]
+  },
+  {
+   "unit": 5139,
+   "kind": "drive deaf",
+   "planted": null,
+   "sealed_sha": "ac01cf2edabf5b75163763bb2215ca008079d3b83c94385b7a68218ea3fac06e",
+   "sha_as_announced": true,
+   "how": "right refusal",
+   "answer": "PASS",
+   "suspects": [],
+   "seen": [],
+   "steps": {},
+   "values": {
+    "r_ohm": {
+     "value": 0.02956379207813493,
+     "half": 0.0018019005979768936,
+     "truth": 0.030475993126762666,
+     "right": true,
+     "at_least": false
+    },
+    "ratio": {
+     "value": 15.05766631642972,
+     "half": 0.22637722481497743,
+     "truth": 15.0,
+     "right": true,
+     "at_least": false
+    },
+    "kt": {
+     "value": 0.08167881439457765,
+     "half": 0.0018523099935583531,
+     "truth": 0.08109273568964509,
+     "right": true,
+     "at_least": false
+    },
+    "beta": {
+     "value": 1.0226034490261657,
+     "half": 0.030729047211406648,
+     "truth": 1.0,
+     "right": true,
+     "at_least": false
+    },
+    "f0": {
+     "value": 0.7748964604988147,
+     "half": 0.10486663278990262,
+     "truth": 0.8117446110228089,
+     "right": true,
+     "at_least": false
+    },
+    "f1": {
+     "value": 0.1686978342762633,
+     "half": 0.02024405520736082,
+     "truth": 0.15855877983703207,
+     "right": true,
+     "at_least": false
+    },
+    "arm_nm": {
+     "value": 16.932740853161746,
+     "half": 0.2568338809863111,
+     "truth": 17.120853035714816,
+     "right": true,
+     "at_least": false
+    },
+    "arm_j": {
+     "value": 0.17625358746965508,
+     "half": 0.008871587256352786,
+     "truth": 0.1783422191220293,
+     "right": true,
+     "at_least": false
+    },
+    "rotor_j": {
+     "value": 0.0007176484507777903,
+     "half": 7.195664753750283e-05,
+     "truth": 0.0007289939495057601,
+     "right": true,
+     "at_least": false
+    },
+    "play": {
+     "value": 0.026519324339131647,
+     "half": 0.001652245979165997,
+     "truth": 0.027083299457786328,
+     "right": true,
+     "at_least": false
+    },
+    "stiffness": {
+     "value": 2101.6939657968423,
+     "half": 316.2489436159144,
+     "truth": 2147.6644674698505,
+     "right": true,
+     "at_least": false
+    },
+    "brake_ms": {
+     "value": 21.80344091167289,
+     "half": 1.3845382209156654,
+     "truth": 21.833333333333588,
+     "right": true,
+     "at_least": false
+    },
+    "brake_nm": {
+     "value": 3.959302009629769,
+     "half": 0.19796510048148847,
+     "truth": 4.9166532642597245,
+     "right": true,
+     "at_least": true
+    }
+   },
+   "alarms": {
+    "volt_jumps_v": 0.0,
+    "sag_v": 0.215362548828125,
+    "left_nm": 0.09912581030301432,
+    "twist_left_rad": 0.0005522695075423793,
+    "drag": 0.031928380157364815,
+    "bend": 0.8065567914501129,
+    "creep_rad": 0.0012160905230017786
+   },
+   "facts": {
+    "supply_v": 24.048978805541992,
+    "highest_v": 41.098628997802734,
+    "ratio_first": 14.967511450194067,
+    "held_nm": 47.00230552292296,
+    "brake_slipped": false
+   },
+   "marks": {
+    "r_ohm": "PASS",
+    "kt": "PASS",
+    "ratio": "PASS",
+    "play": "PASS",
+    "stiffness": "PASS",
+    "f0": "PASS",
+    "f1": "PASS",
+    "rotor_j": "PASS",
+    "beta": "PASS",
+    "brake_nm": "PASS",
+    "brake_ms": "PASS"
+   },
+   "prediction": "WRONG",
+   "locked": {
+    "holding_current_a": [
+     11.029276371002197,
+     "inside"
+    ],
+    "behind_plan_mm": [
+     6.204654506000806,
+     "inside"
+    ],
+    "planned_stop_mm": [
+     58.90486225480862,
+     "inside"
+    ],
+    "silent_mm": [
+     173.64662518865458,
+     "OUTSIDE"
+    ],
+    "silent_off_ms": [
+     51.75000000000007,
+     "OUTSIDE"
+    ],
+    "peak_v": [
+     41.10337975342122,
+     "inside"
+    ]
+   },
+   "advice": [
+    "ADVICE OVERTURNED until explained: the drive does not let go by itself, and only the stop board covered for it. Check that our permission patch and its setting are loaded; if they are, buy no more of these"
+   ]
+  },
+  {
+   "unit": 5140,
+   "kind": "noisy supply",
+   "planted": 421.1660845256972,
+   "sealed_sha": "9de90577fb90061fd5891e5e6b787682bee9f0b463d274ba72da784ad723e38a",
+   "sha_as_announced": true,
+   "how": "right refusal",
+   "answer": "STOP",
+   "suspects": [
+    "noisy supply",
+    "loose magnet",
+    "slipping coupling"
+   ],
+   "seen": [
+    "the supply voltage moves",
+    "step grip ended: volts"
+   ],
+   "steps": {
+    "grip": "volts",
+    "fast": "not done: grip did not pass",
+    "close": "not done: grip, fast did not pass"
+   },
+   "values": {
+    "ratio": {
+     "value": 15.147559239687231,
+     "half": 0.22912086663732906,
+     "truth": 15.0,
+     "right": true,
+     "at_least": false
+    },
+    "kt": {
+     "value": 0.08099989365214579,
+     "half": 0.0014085295142625283,
+     "truth": 0.08134276109242343,
+     "right": true,
+     "at_least": false
+    },
+    "beta": {
+     "value": 1.0028871889411362,
+     "half": 0.026608454647216548,
+     "truth": 1.0,
+     "right": true,
+     "at_least": false
+    },
+    "f0": {
+     "value": 0.7708499247309657,
+     "half": 0.10689860303820455,
+     "truth": 0.7917783038688495,
+     "right": true,
+     "at_least": false
+    },
+    "f1": {
+     "value": 0.15808733963518293,
+     "half": 0.020151046427258294,
+     "truth": 0.1546587437207538,
+     "right": true,
+     "at_least": false
+    },
+    "arm_nm": {
+     "value": 16.271280453891748,
+     "half": 0.24650286836414834,
+     "truth": 16.29612748713371,
+     "right": true,
+     "at_least": false
+    },
+    "arm_j": {
+     "value": 0.16968341934072873,
+     "half": 0.00862158338123059,
+     "truth": 0.16975132799097614,
+     "right": true,
+     "at_least": false
+    },
+    "play": {
+     "value": 0.02117740836048274,
+     "half": 0.0015899169193315547,
+     "truth": 0.021598080546175256,
+     "right": true,
+     "at_least": false
+    },
+    "stiffness": {
+     "value": 1080.987242180945,
+     "half": 162.3570907216315,
+     "truth": 1091.938670878139,
+     "right": true,
+     "at_least": false
+    }
+   },
+   "alarms": {
+    "volt_jumps_v": 15.021636962890625,
+    "sag_v": 9.279567916870118,
+    "left_nm": 0.0560480023649221,
+    "twist_left_rad": 0.00030742428813383476,
+    "drag": 0.02904887945042582,
+    "bend": 1.0867967783130965,
+    "creep_rad": 0.0019640269540260984
+   },
+   "facts": {
+    "supply_v": 29.93559455871582,
+    "highest_v": 40.82942581176758,
+    "ratio_first": 14.984592910546738,
+    "held_nm": 16.309605380083752
+   },
+   "marks": {
+    "r_ohm": "CANNOT TELL",
+    "kt": "PASS",
+    "ratio": "PASS",
+    "play": "PASS",
+    "stiffness": "PASS",
+    "f0": "PASS",
+    "f1": "PASS",
+    "rotor_j": "NOT MEASURED",
+    "beta": "PASS",
+    "brake_nm": "NOT MEASURED",
+    "brake_ms": "NOT MEASURED"
+   },
+   "prediction": "not compared",
+   "locked": {},
+   "advice": [
+    "No judgement about the drive: first put right noisy supply, loose magnet, slipping coupling"
+   ]
+  },
+  {
+   "unit": 5141,
+   "kind": "slipping coupling",
+   "planted": 30.31826168012799,
+   "sealed_sha": "92f905f86540076623b94f5843e31fb1c2ca9c9dde8e219ad71a2060cf4bdd3b",
+   "sha_as_announced": true,
+   "how": "right refusal",
+   "answer": "STOP",
+   "suspects": [
+    "slipping coupling",
+    "loose magnet"
+   ],
+   "seen": [
+    "motor side and joint side moved 26 mrad against each other"
+   ],
+   "steps": {},
+   "values": {
+    "r_ohm": {
+     "value": 0.028050077918148248,
+     "half": 0.001945687247265889,
+     "truth": 0.02906991499653584,
+     "right": true,
+     "at_least": false
+    },
+    "ratio": {
+     "value": 15.111651644121482,
+     "half": 0.2274121475599783,
+     "truth": 15.0,
+     "right": true,
+     "at_least": false
+    },
+    "kt": {
+     "value": 0.08299355932287601,
+     "half": 0.0019707374104174884,
+     "truth": 0.0818870982770843,
+     "right": true,
+     "at_least": false
+    },
+    "beta": {
+     "value": 1.0309501585376952,
+     "half": 0.03167807070435171,
+     "truth": 1.0,
+     "right": true,
+     "at_least": false
+    },
+    "f0": {
+     "value": 0.8803777915868751,
+     "half": 0.10641621768861952,
+     "truth": 0.8964473759642234,
+     "right": true,
+     "at_least": false
+    },
+    "f1": {
+     "value": 0.1846158865133913,
+     "half": 0.020190563058225915,
+     "truth": 0.17510384447381627,
+     "right": true,
+     "at_least": false
+    },
+    "arm_nm": {
+     "value": 17.194445070483734,
+     "half": 0.2598098952361532,
+     "truth": 17.40321894515102,
+     "right": true,
+     "at_least": false
+    },
+    "arm_j": {
+     "value": 0.17915186857844762,
+     "half": 0.008981186137564757,
+     "truth": 0.18128353067865646,
+     "right": true,
+     "at_least": false
+    },
+    "rotor_j": {
+     "value": 0.0004779341642220551,
+     "half": 4.792524050824254e-05,
+     "truth": 0.0004892409456706927,
+     "right": true,
+     "at_least": false
+    },
+    "brake_ms": {
+     "value": 23.998388694687968,
+     "half": 1.4182660561443485,
+     "truth": 24.09999999999971,
+     "right": true,
+     "at_least": false
+    },
+    "brake_nm": {
+     "value": 4.017362151077948,
+     "half": 0.2008681075538974,
+     "truth": 6.841817312516762,
+     "right": true,
+     "at_least": true
+    }
+   },
+   "alarms": {
+    "volt_jumps_v": 0.0,
+    "sag_v": 0.17947006225585938,
+    "left_nm": 0.09251897313215901,
+    "twist_left_rad": 0.0002832123801213202,
+    "drag": 0.025652277089239724,
+    "bend": 1.1864059681048225,
+    "creep_rad": 0.026224782684916174
+   },
+   "facts": {
+    "supply_v": 24.066926956176758,
+    "highest_v": 40.739688873291016,
+    "ratio_first": 15.020162277596674,
+    "held_nm": 30.05728498958809,
+    "brake_slipped": false
+   },
+   "marks": {
+    "r_ohm": "PASS",
+    "kt": "PASS",
+    "ratio": "PASS",
+    "play": "PASS",
+    "stiffness": "PASS",
+    "f0": "PASS",
+    "f1": "CANNOT TELL",
+    "rotor_j": "PASS",
+    "beta": "PASS",
+    "brake_nm": "PASS",
+    "brake_ms": "PASS"
+   },
+   "prediction": "not compared",
+   "locked": {},
+   "advice": [
+    "No judgement about the drive: first put right slipping coupling, loose magnet"
+   ]
+  },
+  {
+   "unit": 5142,
+   "kind": "healthy",
+   "planted": null,
+   "sealed_sha": "5ef54da86d25cc9572638ec1758a0151b0ae2da377f07602b7990c4684855d7b",
+   "sha_as_announced": true,
+   "how": "right pass",
+   "answer": "PASS",
+   "suspects": [],
+   "seen": [],
+   "steps": {},
+   "values": {
+    "r_ohm": {
+     "value": 0.0318666336599081,
+     "half": 0.0019542459456423442,
+     "truth": 0.032568216649810265,
+     "right": true,
+     "at_least": false
+    },
+    "ratio": {
+     "value": 15.159908971252882,
+     "half": 0.22977074141304096,
+     "truth": 15.0,
+     "right": true,
+     "at_least": false
+    },
+    "kt": {
+     "value": 0.0806262396388127,
+     "half": 0.0018048460440736114,
+     "truth": 0.07991073587360274,
+     "right": true,
+     "at_least": false
+    },
+    "beta": {
+     "value": 1.013508074555376,
+     "half": 0.03036076864153606,
+     "truth": 1.0,
+     "right": true,
+     "at_least": false
+    },
+    "f0": {
+     "value": 0.5200196037532236,
+     "half": 0.10643868144950075,
+     "truth": 0.5307036847237343,
+     "right": true,
+     "at_least": false
+    },
+    "f1": {
+     "value": 0.10642396319143008,
+     "half": 0.02021712643678263,
+     "truth": 0.10366281163084658,
+     "right": true,
+     "at_least": false
+    },
+    "arm_nm": {
+     "value": 17.331890353422896,
+     "half": 0.2616576202216175,
+     "truth": 17.329810623040977,
+     "right": true,
+     "at_least": false
+    },
+    "arm_j": {
+     "value": 0.18046903200013953,
+     "half": 0.009031988900989574,
+     "truth": 0.18051886065667683,
+     "right": true,
+     "at_least": false
+    },
+    "rotor_j": {
+     "value": 0.0006032653881263353,
+     "half": 6.0409105589863876e-05,
+     "truth": 0.000615575369391068,
+     "right": true,
+     "at_least": false
+    },
+    "play": {
+     "value": 0.006662993981270611,
+     "half": 0.0015217876438156505,
+     "truth": 0.006779565586022991,
+     "right": true,
+     "at_least": false
+    },
+    "stiffness": {
+     "value": 964.1686755684974,
+     "half": 131.67397091945247,
+     "truth": 962.5581404765688,
+     "right": true,
+     "at_least": false
+    },
+    "brake_ms": {
+     "value": 27.452359881697067,
+     "half": 1.476098790378194,
+     "truth": 27.499999999999478,
+     "right": true,
+     "at_least": false
+    },
+    "brake_nm": {
+     "value": 3.8845419450284697,
+     "half": 0.1942270972514235,
+     "truth": 5.079792755551813,
+     "right": true,
+     "at_least": true
+    }
+   },
+   "alarms": {
+    "volt_jumps_v": 0.0,
+    "sag_v": 0.17947006225585938,
+    "left_nm": 0.08290907289472225,
+    "twist_left_rad": 0.0002100440611887232,
+    "drag": 0.018673106154533308,
+    "bend": 0.9888078295626136,
+    "creep_rad": 0.0008065339955676712
+   },
+   "facts": {
+    "supply_v": 24.26434326171875,
+    "highest_v": 40.59611129760742,
+    "ratio_first": 14.984069563690888,
+    "held_nm": 34.21694497051543,
+    "brake_slipped": false
+   },
+   "marks": {
+    "r_ohm": "PASS",
+    "kt": "PASS",
+    "ratio": "PASS",
+    "play": "PASS",
+    "stiffness": "PASS",
+    "f0": "PASS",
+    "f1": "PASS",
+    "rotor_j": "PASS",
+    "beta": "PASS",
+    "brake_nm": "PASS",
+    "brake_ms": "PASS"
+   },
+   "prediction": "survived on this one joint",
+   "locked": {
+    "holding_current_a": [
+     12.48949791431427,
+     "inside"
+    ],
+    "behind_plan_mm": [
+     9.584403248362626,
+     "inside"
+    ],
+    "planned_stop_mm": [
+     71.17670855789375,
+     "inside"
+    ],
+    "silent_mm": [
+     148.48934026733008,
+     "inside"
+    ],
+    "silent_off_ms": [
+     18.50000000000007,
+     "inside"
+    ],
+    "peak_v": [
+     40.59306417102228,
+     "inside"
+    ]
+   },
+   "advice": [
+    "The advice to buy stands so far, on this one joint"
+   ]
+  },
+  {
+   "unit": 5143,
+   "kind": "bent flange",
+   "planted": 1.2162255752745672,
+   "sealed_sha": "3e3c5cbe2c2f22c5c828cc51046c10af715a0eb337efd442264e9fa335d5f341",
+   "sha_as_announced": true,
+   "how": "right refusal",
+   "answer": "STOP",
+   "suspects": [
+    "bent flange",
+    "loose magnet"
+   ],
+   "seen": [
+    "flange and motor disagree about torque, and the flange weighs the arm wrong"
+   ],
+   "steps": {},
+   "values": {
+    "r_ohm": {
+     "value": 0.03342441054071091,
+     "half": 0.002180240684010265,
+     "truth": 0.03458638912405578,
+     "right": true,
+     "at_least": false
+    },
+    "ratio": {
+     "value": 15.091886303189193,
+     "half": 0.2269513370498703,
+     "truth": 15.0,
+     "right": true,
+     "at_least": false
+    },
+    "kt": {
+     "value": 0.07920449388640217,
+     "half": 0.001813516054574487,
+     "truth": 0.07877057113163236,
+     "right": true,
+     "at_least": false
+    },
+    "beta": {
+     "value": 0.8401338531666281,
+     "half": 0.027778276951995914,
+     "truth": 0.82221589508529,
+     "right": true,
+     "at_least": false
+    },
+    "rotor_j": {
+     "value": 0.0006757507832280891,
+     "half": 6.760941504212591e-05,
+     "truth": 0.0006848729186620633,
+     "right": true,
+     "at_least": false
+    },
+    "play": {
+     "value": 0.010425851598304833,
+     "half": 0.0015281789074144015,
+     "truth": 0.01060160868034498,
+     "right": true,
+     "at_least": false
+    },
+    "brake_ms": {
+     "value": 21.553276345732538,
+     "half": 1.3805627666612919,
+     "truth": 21.499999999999847,
+     "right": true,
+     "at_least": false
+    },
+    "brake_nm": {
+     "value": 3.8135949014838926,
+     "half": 0.19067974507419463,
+     "truth": 5.558877781159261,
+     "right": true,
+     "at_least": true
+    }
+   },
+   "alarms": {
+    "volt_jumps_v": 0.0,
+    "sag_v": 0.1974163055419922,
+    "left_nm": 0.09114706126453118,
+    "twist_left_rad": 0.00027698461924511745,
+    "drag": 0.020900083471009367,
+    "bend": 1.0716339383638804,
+    "creep_rad": 0.0009556126745966188
+   },
+   "facts": {
+    "supply_v": 23.725933074951172,
+    "highest_v": 40.61405944824219,
+    "ratio_first": 15.011631290617018,
+    "held_nm": 58.93418794046134,
+    "brake_slipped": false
+   },
+   "marks": {
+    "r_ohm": "PASS",
+    "kt": "PASS",
+    "ratio": "PASS",
+    "play": "PASS",
+    "stiffness": "PASS",
+    "f0": "PASS",
+    "f1": "CANNOT TELL",
+    "rotor_j": "PASS",
+    "beta": "OUTSIDE",
+    "brake_nm": "PASS",
+    "brake_ms": "PASS"
+   },
+   "prediction": "not compared",
+   "locked": {},
+   "advice": [
+    "No judgement about the drive: first put right bent flange, loose magnet"
+   ]
+  },
+  {
+   "unit": 5144,
+   "kind": "weak magnets",
+   "planted": 0.8347921738292221,
+   "sealed_sha": "7a6fd4092b8928fe9a8bae071fff34957719bf24241a7d74c059bde40d2f0471",
+   "sha_as_announced": true,
+   "how": "right refusal",
+   "answer": "STOP",
+   "suspects": [
+    "weak magnets",
+    "loose magnet"
+   ],
+   "seen": [
+    "torque per ampere is off"
+   ],
+   "steps": {},
+   "values": {
+    "r_ohm": {
+     "value": 0.02739172395972051,
+     "half": 0.0016949169918937868,
+     "truth": 0.028255739760588993,
+     "right": true,
+     "at_least": false
+    },
+    "ratio": {
+     "value": 15.12720699452052,
+     "half": 0.228245842564091,
+     "truth": 15.0,
+     "right": true,
+     "at_least": false
+    },
+    "kt": {
+     "value": 0.06944229693407007,
+     "half": 0.0016352614980388281,
+     "truth": 0.06874268611066521,
+     "right": true,
+     "at_least": false
+    },
+    "beta": {
+     "value": 1.0104754729826118,
+     "half": 0.031137325817811184,
+     "truth": 1.0,
+     "right": true,
+     "at_least": false
+    },
+    "f0": {
+     "value": 0.34821867368690523,
+     "half": 0.10375311527294487,
+     "truth": 0.367694180916372,
+     "right": true,
+     "at_least": false
+    },
+    "f1": {
+     "value": 0.07391702538432658,
+     "half": 0.020122364077354418,
+     "truth": 0.07182202368527789,
+     "right": true,
+     "at_least": false
+    },
+    "arm_nm": {
+     "value": 18.38229350750269,
+     "half": 0.277252889150885,
+     "truth": 18.29624059410694,
+     "right": true,
+     "at_least": false
+    },
+    "arm_j": {
+     "value": 0.1918498285431689,
+     "half": 0.00962797542130976,
+     "truth": 0.19058583952194727,
+     "right": true,
+     "at_least": false
+    },
+    "rotor_j": {
+     "value": 0.0006513424759159984,
+     "half": 6.520110863752283e-05,
+     "truth": 0.0006576057439519041,
+     "right": true,
+     "at_least": false
+    },
+    "play": {
+     "value": 0.026499721136805026,
+     "half": 0.0016498961705759417,
+     "truth": 0.02694284941821945,
+     "right": true,
+     "at_least": false
+    },
+    "stiffness": {
+     "value": 1501.5344131530464,
+     "half": 218.7126506194993,
+     "truth": 1506.734898803016,
+     "right": true,
+     "at_least": false
+    },
+    "brake_ms": {
+     "value": 21.927746287026263,
+     "half": 1.386204363120119,
+     "truth": 21.966666666666015,
+     "right": true,
+     "at_least": false
+    },
+    "brake_nm": {
+     "value": 3.3354803954596615,
+     "half": 0.1667740197729831,
+     "truth": 6.500600748677798,
+     "right": true,
+     "at_least": true
+    }
+   },
+   "alarms": {
+    "volt_jumps_v": 0.0,
+    "sag_v": 0.23331069946289062,
+    "left_nm": 0.11536644682022287,
+    "twist_left_rad": 0.00048435273897701685,
+    "drag": 0.020848011640119304,
+    "bend": 1.1034418099389134,
+    "creep_rad": 0.0018081726236886704
+   },
+   "facts": {
+    "supply_v": 23.8156681060791,
+    "highest_v": 40.70379638671875,
+    "ratio_first": 14.968063095503519,
+    "held_nm": 45.9421019420862,
+    "brake_slipped": false
+   },
+   "marks": {
+    "r_ohm": "PASS",
+    "kt": "OUTSIDE",
+    "ratio": "PASS",
+    "play": "PASS",
+    "stiffness": "PASS",
+    "f0": "PASS",
+    "f1": "PASS",
+    "rotor_j": "PASS",
+    "beta": "PASS",
+    "brake_nm": "CANNOT TELL",
+    "brake_ms": "PASS"
+   },
+   "prediction": "not compared",
+   "locked": {},
+   "advice": [
+    "No judgement about the drive: first put right weak magnets, loose magnet"
    ]
   }
  ]

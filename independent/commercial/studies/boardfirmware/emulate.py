@@ -49,6 +49,17 @@ def replay(tape, elf=None, mode=(), cfg=None):
     return json.loads(r.stdout)
 
 
+def pieces(R):
+    """One frame of 64 bytes that the program reads to its end, made of random pieces: a new try in every step for the longest step."""
+    motif = []
+    for _ in range(R.randrange(1, 4)):
+        base, kind, n = R.choice([0x20, 0x20, 0x20, 0x10]), R.randrange(4), R.choice([1, 1, 1, 2, 3, 4, 8]); start = R.choice([0, 1, 7, 15, 32, 40, 47, 48, 300, 480]); long = n > 3 or R.random() < .3
+        motif += [base | kind << 2 | (0 if long else n)] + ([n] if long else []) + ([start & 127 | 128, start >> 7] if start > 127 or R.random() < .3 else [start]) + ([R.choice([0, 0, 1, 255]) for _ in range(n * [1, 2, 4, 4][kind])] if base == 0x20 else [])
+    d = []
+    while len(d) + len(motif) <= 64: d += motif
+    return bytes(d + [0x50] * (64 - len(d)))
+
+
 def crowd(kind, steps=120, joints=4):
     """A made-up tape: four joints running and as many frames as a step will look at, 12 of 64 bytes. For the longest step and the deepest stack only."""
     import math, random
@@ -56,15 +67,16 @@ def crowd(kind, steps=120, joints=4):
     for k in range(700 + 400 + steps):
         r = board.Raw(); us = r.now_us = 1000 + 500 * k; loop = not 40 <= k < 300; r.branch = board.adc(37.8 if k > 420 else 0, 66.); r.amps = board.adc(165., 330.); r.v24, r.v12 = board.adc(24, 40), board.adc(12, 20); r.pins = 6 + 8 * loop + (k > 362); f = []
         for i in range(joints):
-            j = r.j[i]; j.edge_new = 1; j.edge_us = us - 100; j.ang_new = k % 2; j.ang_period = 42500; j.ang_high = round((2000 + 16) * 42500 / 4119); j.brake = board.adc(.84, 6.6) if k > 1000 else 0; j.reset = j.logic = board.adc(3.3, 6.6) if k > 420 else 0
+            j = r.j[i]; j.edge_new = 1; j.edge_us = us - 100; j.ang_new = k % 2; j.ang_period = 42500; j.ang_high = round((2000 + 16) * 42500 / 4119); j.brake = board.adc(.84, 6.6) if k > 1000 else 0; j.reset = board.adc(3.3 * .89, 6.6) if k > 420 else 0; j.logic = board.adc(3.3, 6.6) if k > 420 else 0
         if k == 360: f = [board.told(board.START)]
         if 700 < k <= 1100 and k % 2 == 0:
             import types
             for i in range(joints): q = (2000 / 4096) * math.tau; a = types.SimpleNamespace(pos_rad=q * p.cfg.ratio[i], vel_rad_s=0., torque_nm=0., iq_a=.1, bus_v=37.8, mode=10, fault=0, count=k); f += [board.order(p.cfg.drive_id[i], dict(pos_rad=q * p.cfg.ratio[i], vel_rad_s=0., ff_nm=0.)), board.answer(p.cfg.drive_id[i], a)]
-            if k == 1012: f.append(board.told(board.OPEN | 15))
+            if k in (1012, 1040): f.append(board.told(board.OPEN | 15 if k == 1012 else board.ASK | 0x123456))
         if k > 1100:
+            made = pieces(R) if kind == 'random pieces' else None
             for q in range(12):
-                b = B[kind]; i = p.cfg.drive_id[q % joints]; d = bytes(R.randrange(256) for _ in range(64)) if kind == 'anything' else board.order(i, dict(pos_rad=1., vel_rad_s=0., ff_nm=0.))[1].ljust(64, b'\x50') if kind == 'orders' else bytes((b * 64)[:64]); f.append((0x8000 | i if kind == 'orders' else i << 8, d))
+                b = B.get(kind); i = p.cfg.drive_id[q % joints]; d = made if made else bytes(R.randrange(256) for _ in range(64)) if kind == 'anything' else board.order(i, dict(pos_rad=1., vel_rad_s=0., ff_nm=0.))[1].ljust(64, b'\x50') if kind == 'orders' else bytes((b * 64)[:64]); f.append((0x8000 | i if kind == 'orders' else i << 8, d))
         r.n = min(len(f), 12); r.lost = max(0, len(f) - 12)
         for g, x in zip(r.f, f): g.id, g.us, g.len = x[0], us, len(x[1]); g.d[:len(x[1])] = x[1]
         p.step(r)
@@ -72,7 +84,7 @@ def crowd(kind, steps=120, joints=4):
     return t, p.cfg, ran
 
 
-KINDS = ('answers', 'one register at a time', 'padding', 'full', 'half words', 'words', 'orders', 'anything')
+KINDS = ('answers', 'one register at a time', 'padding', 'full', 'half words', 'words', 'orders', 'anything', 'random pieces')
 TAPES = {'healthy': 0, 'planned stop': 0, 'drive program stops': 2 ** 32 - 1_150_000, 'motor angle jumps': 0}      # clock at the start, us. The third goes round 3.7 ms before the stop
 PARTS = WORK / 'emu-parts'; KEY = lambda elf, made: made['elf_sha256'] + '-' + hashlib.sha256(EXE.read_bytes()).hexdigest()[:12]
 
@@ -82,7 +94,7 @@ def part(name):
     from . import tapes
     elf, made = build.main(); t = []
     if name in TAPES: a, b = tapes.run(name, tape=t, clock0=TAPES[name]); r = dict(tape=name, clock_starts_at_us=TAPES[name], brake_ms=[round(1e3 * x, 1) for x, _, w in a.log if w != 'started'][:1], **replay(t, elf, cfg=b.p.cfg))
-    elif name in KINDS: t, c, ran = crowd(name); r = dict(frames=name, joints_running=ran.count('run'), **replay(t, elf, cfg=c))
+    elif name in KINDS: t, c, ran = crowd(name, 1500 if name == 'random pieces' else 120); r = dict(frames=name, joints_running=ran.count('run'), **replay(t, elf, cfg=c))
     elif name == 'hang': t, c, _ = crowd('answers', 20); r = dict(replay(t, elf, ('hang', 1090), cfg=c), hand_ms=41 * 4 / 32.)
     elif name == 'blank': t, c, _ = crowd('answers', 20); r = replay(t[:200], elf, ('blank',), cfg=c)
     elif name == 'dirty': t, c, _ = crowd('answers', 20); r = [replay(t, elf, ('dirty', k), cfg=c) for k in (1, 2, 3)]
@@ -90,7 +102,7 @@ def part(name):
 
 
 def main():
-    elf, made = build.main(); r = dict(what='the compiled machine code of the stop board in the maker\'s processor model, against the same source compiled for this computer', label='our program executed; processor and its times: the maker\'s model (fitted by its maker to an STM32G474); peripherals: our model', build=made, clock_hz=170_000_000)
+    elf, made = build.main(); r = dict(what='the compiled machine code of the stop board in the maker\'s processor model, against the same source compiled for this computer', label='our program executed; processor and its times: the maker\'s model (fitted by its maker to an STM32G474); peripherals: our model', build=made, program_sha256=board.source(), clock_hz=170_000_000)
     def got(n): x = json.loads((PARTS / f'{n}.json').read_text()); assert x['key'] == KEY(elf, made), f'{n} was run with other machine code'; return x['row']
     r['tapes'], r['longest'] = [got(n) for n in TAPES], [got(n) for n in KINDS]; r.update({n: got(n) for n in ('hang', 'blank', 'dirty')})
     r['worst_step_us'] = max(x['worst_cycles'] for x in r['tapes'] + r['longest']) / 170; r['stack_bytes'] = max(x['stack_bytes'] for x in r['tapes'] + r['longest'])

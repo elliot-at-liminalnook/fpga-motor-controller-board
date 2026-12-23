@@ -1,0 +1,490 @@
+{
+ "joint_sha256": "eb37788e5a4f9dc1fd4e568305e58fe1a81cfc4e6e5163cd7b78ab76a3b87ceb",
+ "joint_files": 46,
+ "joint_final": false,
+ "fault": "drive program frozen",
+ "job": "lower",
+ "at_s": 0.75,
+ "rows": [
+  {
+   "name": "planned brake",
+   "unit": [
+    "selection",
+    5000
+   ],
+   "wait_ms": -1000.0,
+   "ohm": 0.0,
+   "moved_mm": 84.8,
+   "healthy_stop_mm": 59.0,
+   "gear_nm": 95.8,
+   "peak_a": 14.9,
+   "fell_rad_s": 0.893,
+   "energy_err_J": 0.00196
+  },
+  {
+   "name": "windings + planned brake",
+   "unit": [
+    "selection",
+    5000
+   ],
+   "wait_ms": 0.65,
+   "ohm": 0.05,
+   "moved_mm": 43.4,
+   "healthy_stop_mm": 59.0,
+   "gear_nm": 54.2,
+   "peak_a": 42.9,
+   "fell_rad_s": 0.502,
+   "energy_err_J": 0.00189
+  },
+  {
+   "name": "planned brake",
+   "unit": [
+    "selection",
+    5001
+   ],
+   "wait_ms": -1000.0,
+   "ohm": 0.0,
+   "moved_mm": 98.3,
+   "healthy_stop_mm": 65.1,
+   "gear_nm": 95.4,
+   "peak_a": 15.7,
+   "fell_rad_s": 1.303,
+   "energy_err_J": 0.0018
+  },
+  {
+   "name": "windings + planned brake",
+   "unit": [
+    "selection",
+    5001
+   ],
+   "wait_ms": 0.65,
+   "ohm": 0.05,
+   "moved_mm": 47.8,
+   "healthy_stop_mm": 65.1,
+   "gear_nm": 49.1,
+   "peak_a": 44.0,
+   "fell_rad_s": 0.89,
+   "energy_err_J": 0.00167
+  },
+  {
+   "name": "planned brake",
+   "unit": [
+    "selection",
+    5002
+   ],
+   "wait_ms": -1000.0,
+   "ohm": 0.0,
+   "moved_mm": 86.5,
+   "healthy_stop_mm": 60.9,
+   "gear_nm": 111.9,
+   "peak_a": 16.3,
+   "fell_rad_s": 1.545,
+   "energy_err_J": 0.00122
+  },
+  {
+   "name": "windings + planned brake",
+   "unit": [
+    "selection",
+    5002
+   ],
+   "wait_ms": 0.65,
+   "ohm": 0.05,
+   "moved_mm": 45.9,
+   "healthy_stop_mm": 60.9,
+   "gear_nm": 66.3,
+   "peak_a": 45.6,
+   "fell_rad_s": 0.86,
+   "energy_err_J": 0.00122
+  },
+  {
+   "name": "planned brake",
+   "unit": [
+    "selection",
+    5003
+   ],
+   "wait_ms": -1000.0,
+   "ohm": 0.0,
+   "moved_mm": 82.9,
+   "healthy_stop_mm": 59.2,
+   "gear_nm": 114.0,
+   "peak_a": 17.9,
+   "fell_rad_s": 1.071,
+   "energy_err_J": 0.00269
+  },
+  {
+   "name": "windings + planned brake",
+   "unit": [
+    "selection",
+    5003
+   ],
+   "wait_ms": 0.65,
+   "ohm": 0.05,
+   "moved_mm": 47.0,
+   "healthy_stop_mm": 59.2,
+   "gear_nm": 63.6,
+   "peak_a": 41.4,
+   "fell_rad_s": 0.704,
+   "energy_err_J": 0.00271
+  },
+  {
+   "name": "planned brake",
+   "unit": [
+    "selection",
+    5004
+   ],
+   "wait_ms": -1000.0,
+   "ohm": 0.0,
+   "moved_mm": 98.5,
+   "healthy_stop_mm": 65.6,
+   "gear_nm": 109.9,
+   "peak_a": 16.8,
+   "fell_rad_s": 1.974,
+   "energy_err_J": 0.00176
+  },
+  {
+   "name": "windings + planned brake",
+   "unit": [
+    "selection",
+    5004
+   ],
+   "wait_ms": 0.65,
+   "ohm": 0.05,
+   "moved_mm": 53.1,
+   "healthy_stop_mm": 65.6,
+   "gear_nm": 62.6,
+   "peak_a": 41.4,
+   "fell_rad_s": 1.118,
+   "energy_err_J": 0.00176
+  },
+  {
+   "name": "planned brake",
+   "unit": [
+    "selection",
+    5005
+   ],
+   "wait_ms": -1000.0,
+   "ohm": 0.0,
+   "moved_mm": 101.8,
+   "healthy_stop_mm": 67.9,
+   "gear_nm": 87.7,
+   "peak_a": 15.6,
+   "fell_rad_s": 2.135,
+   "energy_err_J": 0.00055
+  },
+  {
+   "name": "windings + planned brake",
+   "unit": [
+    "selection",
+    5005
+   ],
+   "wait_ms": 0.65,
+   "ohm": 0.05,
+   "moved_mm": 54.7,
+   "healthy_stop_mm": 67.9,
+   "gear_nm": 56.3,
+   "peak_a": 42.3,
+   "fell_rad_s": 0.737,
+   "energy_err_J": 0.00055
+  },
+  {
+   "name": "planned brake",
+   "unit": [
+    "selection",
+    5006
+   ],
+   "wait_ms": -1000.0,
+   "ohm": 0.0,
+   "moved_mm": 85.5,
+   "healthy_stop_mm": 60.4,
+   "gear_nm": 105.8,
+   "peak_a": 16.9,
+   "fell_rad_s": 1.37,
+   "energy_err_J": 1e-05
+  },
+  {
+   "name": "windings + planned brake",
+   "unit": [
+    "selection",
+    5006
+   ],
+   "wait_ms": 0.65,
+   "ohm": 0.05,
+   "moved_mm": 48.6,
+   "healthy_stop_mm": 60.4,
+   "gear_nm": 65.4,
+   "peak_a": 42.8,
+   "fell_rad_s": 0.82,
+   "energy_err_J": 1e-05
+  },
+  {
+   "name": "planned brake",
+   "unit": [
+    "selection",
+    5007
+   ],
+   "wait_ms": -1000.0,
+   "ohm": 0.0,
+   "moved_mm": 87.5,
+   "healthy_stop_mm": 63.0,
+   "gear_nm": 102.0,
+   "peak_a": 20.8,
+   "fell_rad_s": 0.806,
+   "energy_err_J": 0.0038
+  },
+  {
+   "name": "windings + planned brake",
+   "unit": [
+    "selection",
+    5007
+   ],
+   "wait_ms": 0.65,
+   "ohm": 0.05,
+   "moved_mm": 46.7,
+   "healthy_stop_mm": 63.0,
+   "gear_nm": 51.5,
+   "peak_a": 45.4,
+   "fell_rad_s": 0.336,
+   "energy_err_J": 0.00363
+  },
+  {
+   "name": "planned brake",
+   "unit": [
+    "selection",
+    5008
+   ],
+   "wait_ms": -1000.0,
+   "ohm": 0.0,
+   "moved_mm": 105.0,
+   "healthy_stop_mm": 67.2,
+   "gear_nm": 96.4,
+   "peak_a": 16.3,
+   "fell_rad_s": 1.864,
+   "energy_err_J": 0.00076
+  },
+  {
+   "name": "windings + planned brake",
+   "unit": [
+    "selection",
+    5008
+   ],
+   "wait_ms": 0.65,
+   "ohm": 0.05,
+   "moved_mm": 53.3,
+   "healthy_stop_mm": 67.2,
+   "gear_nm": 58.1,
+   "peak_a": 42.7,
+   "fell_rad_s": 0.795,
+   "energy_err_J": 0.00076
+  },
+  {
+   "name": "planned brake",
+   "unit": [
+    "selection",
+    5009
+   ],
+   "wait_ms": -1000.0,
+   "ohm": 0.0,
+   "moved_mm": 94.2,
+   "healthy_stop_mm": 66.7,
+   "gear_nm": 92.3,
+   "peak_a": 16.2,
+   "fell_rad_s": 1.436,
+   "energy_err_J": 0.00188
+  },
+  {
+   "name": "windings + planned brake",
+   "unit": [
+    "selection",
+    5009
+   ],
+   "wait_ms": 0.65,
+   "ohm": 0.05,
+   "moved_mm": 52.2,
+   "healthy_stop_mm": 66.7,
+   "gear_nm": 60.4,
+   "peak_a": 44.5,
+   "fell_rad_s": 0.742,
+   "energy_err_J": 0.00181
+  },
+  {
+   "name": "planned brake",
+   "unit": [
+    "selection",
+    5010
+   ],
+   "wait_ms": -1000.0,
+   "ohm": 0.0,
+   "moved_mm": 105.8,
+   "healthy_stop_mm": 66.1,
+   "gear_nm": 85.8,
+   "peak_a": 16.4,
+   "fell_rad_s": 1.184,
+   "energy_err_J": 0.00052
+  },
+  {
+   "name": "windings + planned brake",
+   "unit": [
+    "selection",
+    5010
+   ],
+   "wait_ms": 0.65,
+   "ohm": 0.05,
+   "moved_mm": 49.6,
+   "healthy_stop_mm": 66.1,
+   "gear_nm": 55.5,
+   "peak_a": 45.7,
+   "fell_rad_s": 0.937,
+   "energy_err_J": 0.00052
+  },
+  {
+   "name": "planned brake",
+   "unit": [
+    "selection",
+    5011
+   ],
+   "wait_ms": -1000.0,
+   "ohm": 0.0,
+   "moved_mm": 98.0,
+   "healthy_stop_mm": 66.2,
+   "gear_nm": 88.6,
+   "peak_a": 16.4,
+   "fell_rad_s": 1.064,
+   "energy_err_J": 0.00066
+  },
+  {
+   "name": "windings + planned brake",
+   "unit": [
+    "selection",
+    5011
+   ],
+   "wait_ms": 0.65,
+   "ohm": 0.05,
+   "moved_mm": 51.5,
+   "healthy_stop_mm": 66.2,
+   "gear_nm": 61.9,
+   "peak_a": 45.6,
+   "fell_rad_s": 1.434,
+   "energy_err_J": 0.00066
+  },
+  {
+   "name": "planned brake",
+   "unit": [
+    "selection",
+    5012
+   ],
+   "wait_ms": -1000.0,
+   "ohm": 0.0,
+   "moved_mm": 80.3,
+   "healthy_stop_mm": 58.9,
+   "gear_nm": 106.2,
+   "peak_a": 17.7,
+   "fell_rad_s": 1.222,
+   "energy_err_J": 0.00259
+  },
+  {
+   "name": "windings + planned brake",
+   "unit": [
+    "selection",
+    5012
+   ],
+   "wait_ms": 0.65,
+   "ohm": 0.05,
+   "moved_mm": 44.5,
+   "healthy_stop_mm": 58.9,
+   "gear_nm": 61.7,
+   "peak_a": 44.0,
+   "fell_rad_s": 0.55,
+   "energy_err_J": 0.00253
+  },
+  {
+   "name": "planned brake",
+   "unit": [
+    "selection",
+    5013
+   ],
+   "wait_ms": -1000.0,
+   "ohm": 0.0,
+   "moved_mm": 110.9,
+   "healthy_stop_mm": 67.7,
+   "gear_nm": 81.6,
+   "peak_a": 16.5,
+   "fell_rad_s": 0.623,
+   "energy_err_J": 0.00052
+  },
+  {
+   "name": "windings + planned brake",
+   "unit": [
+    "selection",
+    5013
+   ],
+   "wait_ms": 0.65,
+   "ohm": 0.05,
+   "moved_mm": 50.4,
+   "healthy_stop_mm": 67.7,
+   "gear_nm": 48.9,
+   "peak_a": 45.4,
+   "fell_rad_s": 0.602,
+   "energy_err_J": 0.00052
+  },
+  {
+   "name": "planned brake",
+   "unit": [
+    "selection",
+    5014
+   ],
+   "wait_ms": -1000.0,
+   "ohm": 0.0,
+   "moved_mm": 100.2,
+   "healthy_stop_mm": 64.1,
+   "gear_nm": 106.4,
+   "peak_a": 17.3,
+   "fell_rad_s": 1.226,
+   "energy_err_J": 0.00065
+  },
+  {
+   "name": "windings + planned brake",
+   "unit": [
+    "selection",
+    5014
+   ],
+   "wait_ms": 0.65,
+   "ohm": 0.05,
+   "moved_mm": 49.4,
+   "healthy_stop_mm": 64.1,
+   "gear_nm": 57.3,
+   "peak_a": 44.8,
+   "fell_rad_s": 1.041,
+   "energy_err_J": 0.00065
+  },
+  {
+   "name": "planned brake",
+   "unit": [
+    "selection",
+    5015
+   ],
+   "wait_ms": -1000.0,
+   "ohm": 0.0,
+   "moved_mm": 101.0,
+   "healthy_stop_mm": 66.4,
+   "gear_nm": 75.6,
+   "peak_a": 15.5,
+   "fell_rad_s": 0.441,
+   "energy_err_J": 0.00179
+  },
+  {
+   "name": "windings + planned brake",
+   "unit": [
+    "selection",
+    5015
+   ],
+   "wait_ms": 0.65,
+   "ohm": 0.05,
+   "moved_mm": 53.1,
+   "healthy_stop_mm": 66.4,
+   "gear_nm": 55.8,
+   "peak_a": 42.1,
+   "fell_rad_s": 0.634,
+   "energy_err_J": 0.00165
+  }
+ ]
+}

@@ -48,6 +48,9 @@ void sb_joint(sb_dj *d, const sb_fact *f, const sb_bfact *b) {
 #ifndef SB_OLD_READY
     else if (d->n_open > T_READY) { next = S_RESET; SAY(W_TIME); }
 #endif
+#ifndef SB_OLD_PUSH
+    else if (f->drift || f->watch == K_NOW) { next = S_RESET; SAY(f->drift ? W_DRIFT : f->why); }      /* the drive is awake and the joint moves although its brake is closed. The first version did not look */
+#endif
 #ifdef SB_OLD_WARM
     else if (f->open_ask) { next = S_OPENING; d->n_open = 0u; }
 #else
