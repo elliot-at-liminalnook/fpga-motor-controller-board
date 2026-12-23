@@ -338,6 +338,7 @@ class Published(unittest.TestCase):
     def test_the_joint_was_final(self): self.assertTrue(self.r['joint_final']); self.assertEqual({k: h for k, h in self.r['files'].items() if k.startswith('joint/')}, self.frozen['joint'])
     def test_sets_are_apart(self):
         old = [json.loads((HERE / f'results/confirmation-{n}.json').read_text()) for n in ('first', 'second')] + [json.loads((HERE / 'results/development-5201.json').read_text())]; u = [x['unit'] for r in (self.dev, self.sel, *old, self.r) for x in r['rows']]; self.assertEqual(len(u), len(set(u)))
+    def test_planted_bugs_were_all_noticed(self): r = json.loads((HERE / 'results/planted.json').read_text()); self.assertEqual(r['missed'], []); self.assertIn(f"{r['planted']} planted bugs, all noticed", PAGE.read_text())
     def test_counts_again_by_hand(self):
         """Right means |value - truth| within the stated half width, counted again here from the rows."""
         bad = {x['unit'] for x in self.r['rows'] for v in x['values'].values() if (v['truth'] < v['value'] - v['half'] if v['at_least'] else abs(v['value'] - v['truth']) > v['half'])}; self.assertEqual(len(bad), self.r['summary']['machines_with_a_wrong_value']['bad'])
