@@ -63,9 +63,10 @@ async function resend(env, path, options = {}) {
     ...options,
     headers: { authorization: `Bearer ${env.RESEND_FORWARD_KEY}`, 'user-agent': 'getairunning-forward/1.0', 'content-type': 'application/json', ...options.headers },
   })
-  let data = {}
-  try { data = await res.json() } catch { /* an error page, not JSON */ }
-  return { ok: res.ok, status: res.status, data }
+  // An answer that was cut off or isn't JSON counts as a failure, so the message is tried again.
+  let data = {}, readable = true
+  try { data = await res.json() } catch { readable = false }
+  return { ok: res.ok && readable, status: res.status, data: data || {} }
 }
 
 // Builds the outgoing message. `missing` says why any attachments were left off. `plain` leaves out
@@ -74,20 +75,21 @@ export function buildForward(env, mail, attachments, missing = '', plain = false
   const from = parseAddress(mail.headers?.from || mail.from)
   if (!from.address) from.address = parseAddress(mail.from).address
   const own = env.FORWARD_FROM.toLowerCase()
-  const replyTo = [mail.reply_to].flat().map(v => parseAddress(v).address).filter(a => a && a.toLowerCase() !== own).slice(0, 10)
+  const replyTo = [mail.reply_to].flat().slice(0, 50).map(v => parseAddress(v).address).filter(a => a && a.toLowerCase() !== own).slice(0, 10)
   if (!replyTo.length && from.address && from.address.toLowerCase() !== own) replyTo.push(from.address)
 
   // The copy comes from our own domain, so the mail app can't judge the original sender. This says it instead.
+  // It comes before anything the sender wrote, so a long name or address list can't push it out of sight.
   const check = mail.authentication?.dmarc
-  const lines = [
-    `Forwarded from ${env.FORWARD_FROM}`,
-    `From: ${from.name ? `${from.name} <${from.address || 'unknown address'}>` : from.address || oneLine(mail.from, 200) || 'unknown'}`,
+  const lines = [`Forwarded from ${env.FORWARD_FROM}`]
+  if (check === 'fail') lines.push('Warning: this message failed the check that it really came from the sender below.')
+  else if (check !== 'pass') lines.push('Note: it could not be confirmed that this message really came from the sender below.')
+  lines.push(
+    `From: ${from.name ? `${from.name.slice(0, 100)} <${from.address || 'unknown address'}>` : from.address || oneLine(mail.from, 200) || 'unknown'}`,
     `To: ${[mail.to].flat().map(v => oneLine(v, 200)).filter(Boolean).slice(0, 20).join(', ')}`,
-  ]
+  )
   const cc = [mail.cc].flat().map(v => oneLine(v, 200)).filter(Boolean).slice(0, 20)
   if (cc.length) lines.push(`Cc: ${cc.join(', ')}`)
-  if (check === 'fail') lines.push('Warning: this message failed the check that it really came from that sender.')
-  else if (check !== 'pass') lines.push('Note: it could not be confirmed that this message really came from that sender.')
   if (missing) lines.push(missing)
   if (plain) lines.push(`Replying will not reach the sender. Write to them directly${replyTo.length ? `: ${replyTo.join(', ')}` : ''}.`)
 
@@ -146,6 +148,7 @@ async function forward(env, id) {
         if (cid && cid.length < 128 && [cid, encodeURIComponent(cid)].some(c => mail.html?.includes(`cid:${c}`))) file.content_id = cid
         return file
       })
+      if (files.length < mail.attachments.length) missing = 'Some attachments may be missing. Open this message in Resend to check.'
       if (list.data.has_more) missing = 'Only the first 100 attachments are included. Open this message in Resend to get the rest.'
     }
   }

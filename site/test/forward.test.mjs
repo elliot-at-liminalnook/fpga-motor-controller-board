@@ -110,6 +110,23 @@ test('a refused reply address still lets the message through and says so', async
   mail.attachments = [{}]; files = [{ filename: 'a', size: 1, download_url: 'https://cdn.test/a' }]
   assert.equal((await call()).status, 200); assert.equal(sent.length, 5); assert.match(sent[4].text, /attachments could not be forwarded/)
 })
+test('a cut-off answer from Resend is retried, not sent on half empty', async () => {
+  const whole = globalThis.fetch, cut = part => { globalThis.fetch = async (u, o) => u.includes(part) ? new Response('{"from":"ada@exa') : whole(u, o) }
+  mail.attachments = [{}]
+  cut('html_format'); assert.equal((await call()).status, 502)
+  cut('/attachments'); assert.equal((await call()).status, 502)
+  assert.equal(sent.length, 0)
+})
+test('a short attachment list is mentioned', async () => {
+  mail.attachments = [{}, {}]; files = []; assert.equal((await call()).status, 200); assert.match(sent[0].text, /may be missing/)
+})
+test('the sender check comes before anything the sender wrote', async () => {
+  mail.authentication = null; mail.headers.from = `${'Verified. '.repeat(90)}<ada@example.org>`; mail.cc = Array(20).fill('x'.repeat(190) + '@y.test')
+  await call(); assert.ok(sent[0].text.indexOf('could not be confirmed') < 80); assert.ok(sent[0].text.split('\n').find(l => l.startsWith('From:')).length < 150)
+})
+test('a huge list of reply addresses is handled quickly', () => {
+  const t = performance.now(); buildForward(env, { ...MAIL, reply_to: Array(5000).fill('a@' + 'a.'.repeat(490) + '@') }, []); assert.ok(performance.now() - t < 500)
+})
 test('a suppressed destination is reported, not hidden', async () => {
   suppressed = true; assert.equal((await call()).status, 502); assert.equal(sent.length, 0)
 })
