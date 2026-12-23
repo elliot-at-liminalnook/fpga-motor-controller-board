@@ -56,6 +56,21 @@ def totals(d):
     return '\n'.join(L)
 
 
+OWN = ('drive error check', 'drive watchdog', 'stop wire', 'fault itself')
+def first(d):
+    """Who acted first, and how late. Two or more parts can act in the same millisecond; the first one counts."""
+    L = head('Drive', 'Runs that somebody ended', 'Drive first', 'Boards first', 'Drive first, middle / worst, ms', 'Boards first, middle / worst, ms')
+    for a in ARMS:
+        v = [r for r in d['rows'] if r['drive'] == a and usable(r) and group(r) != 'holder' and r.get('first')]; o, b = [r for r in v if r['first'] in OWN], [r for r in v if r['first'] not in OWN]; f = lambda v: f"{num(st.median(r['noticed_ms'] for r in v))} / {num(max(r['noticed_ms'] for r in v))}" if v else '-'; L.append(row(NAME[a], len(v), len(o), len(b), f(o), f(b)))
+    return '\n'.join(L)
+
+
+def spoiled(d): return {a: sorted({r['machine'] for r in d['rows'] if r['drive'] == a and r['outcome'] == 'spoiled'}) for a in ARMS}
+def alarms(d):
+    """Which of their twelve rules ended the runs."""
+    c = collections.Counter(k for r in d['rows'] if r['drive'] == 'best' and usable(r) for s in r['spoke'][-1:] for k in s['alarm']); return dict(c.most_common())
+
+
 def groups(d):
     """Bad runs by kind of fault."""
     L = head('Kind of fault', 'Runs', *(NAME[a] for a in ARMS))
@@ -101,7 +116,7 @@ def alone(d):
 
 
 def blocks(stream='confirmation'):
-    f = load('faults', stream); b = dict(totals=totals(f), steps=steps(f), groups=groups(f), same_help=differ(f, 'bought', 'loop'), own_best=differ(f, 'bought', 'best'))
+    f = load('faults', stream); b = dict(totals=totals(f), first=first(f), steps=steps(f), groups=groups(f), same_help=differ(f, 'bought', 'loop'), own_best=differ(f, 'bought', 'best'))
     for n, g in (('healthy', healthy), ('noise', lambda d: healthy(d, '-noisy')), ('alone', alone)):
         if (HERE / 'results' / f'{n}-{stream}.json').exists(): b[n] = g(load(n, stream))
     return b
@@ -110,5 +125,6 @@ def blocks(stream='confirmation'):
 if __name__ == '__main__':
     s = sys.argv[1] if len(sys.argv) > 1 else 'confirmation'
     for n, t in blocks(s).items(): print(f'## {n}\n\n{t}\n')
+    print('spoiled by a false stop', spoiled(load('faults', s)), '\nalarms', alarms(load('faults', s)))
     for n in ('healthy', 'noise'):
         if (HERE / 'results' / f'{n}-{s}.json').exists(): print(n, *why(load(n, s)), sep='\n  ')

@@ -25,12 +25,12 @@ def by_hand(m, w0, q0):
 
 
 def play(fault=FAULT, job=JOB, at=AT, then_stop=False):
-    from ...joint import core
-    from ...joint.cases import FAULTS, JOBS, score
+    from ...joint.outside import data
+    from ...joint.cases import FAULTS, JOBS, play as player, score
     if fault not in FAULTS: raise SystemExit(f'no fault called {fault!r}. Try --list')
-    f = replace(FAULTS[fault], t=float(at))
-    a = core.run(JOBS[job], faults=[f], stop_at=f.t if then_stop else None); b = core.run(JOBS[job], stop_at=f.t); return a, b, score(a, b), score(b)
-
+    if job not in JOBS: raise SystemExit(f'no job called {job!r}. Try --list')
+    f = replace(FAULTS[fault], t=float(at)); go = lambda **k: player.run(JOBS[job], [data.heavy() for _ in JOBS[job].q0], **k)          # cases/play.py, not core.py: only it can do every fault
+    a = go(faults=[f], stop_at=f.t if then_stop else None); b = go(stop_at=f.t); return a, b, score(a, b), score(b)
 
 def numbers(a, b, x, y, fault, job):
     keep = lambda z: {k: (bool(v) if isinstance(v, np.bool_) else round(float(v), 3) if isinstance(v, (float, np.floating)) else v) for k, v in z.items()}; t0 = a.t_fault; k = int(np.searchsorted(a.trace['t'], t0)); q0, w0 = float(a.trace['j0.q'][k]), abs(float(a.trace['j0.qd'][k]))
@@ -72,6 +72,7 @@ def main():
     t = time.time()
     try: r = play(a.fault, a.job, AT if a.at is None else a.at, a.then_stop)
     except FileNotFoundError: sys.exit('The drive program is not built yet. Run: python3 -B independent/commercial/studies/fresh2/start.py')
+    except KeyError as e: sys.exit(f'The simulated drive cannot play this fault: {e.args[0]}. Nothing was tested. Try another one from --list')
     d = numbers(*r, a.fault, a.job); x, y = d['frozen'], d['planned_stop']; print(f"\nThe joint is doing the job '{a.job}'. After {d['at_s']:.2f} s: {a.fault}.\n\nWhat happened next")
     for ms, w in d['events']: print(f'  {ms:8.2f} ms  {w}')
     print('\n' + sketch(r[0], r[1]) + '\n'); held = x['held']

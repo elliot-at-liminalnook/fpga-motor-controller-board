@@ -115,13 +115,13 @@ If the processor hangs, its last switch settings may stay on. We simulated TI's 
 
 - **Doing nothing** holds a brushless finger, but one winding stays energised and may overheat.
 - **Switching off** stops heating and pushing, not travel. The DRV8316C and DRV8376 off pins do this (datasheets p. 53 and p. 45).
-- **Joining the windings** limits travel best. It does not hold a load. On DRV8316C it needs all three high inputs low and all three low inputs high (p. 20), so a separate watchdog needs a few logic gates. High current can flow while braking.
+- **Joining the windings** limits travel best on a brushed motor: 3 to 4° instead of 54 to 76°. On a brushless one it moves about as far as doing nothing, but ends the current that the stuck switches drive. *Corrected on 2026-12-23.* It does not hold a load. On DRV8316C it needs all three high inputs low and all three low inputs high (p. 20), so a separate watchdog needs a few logic gates. High current can flow while braking.
 
 Choose the response by what the finger must not do. For travel, brake first and then switch off.
 
 ## What to do
 
-1. Buy **one** HLS3915M and **one** STS3215, about $70 with an adapter, plus a supply. Measure torque at 2 rad/s, heat after ten minutes, backlash and fingertip force error.
+1. Buy **one** HLS3915M-C001 (12 V) and **one** STS3215 in its **7.4 V version**, about $70 with an adapter. The shop lists the 7.4 V and 12 V versions together, so check which one you order. **They need different supplies:** use an adjustable bench supply, connect one servo at a time, and set the voltage before you plug it in. Measure torque at 2 rad/s, heat after ten minutes, backlash and fingertip force error.
 2. If only torque fails, try one XM430-W350. If only force error fails, add a load cell before changing the drive.
 3. Go brushless only if servos are too big or too slow. Start with one finger at 10 kHz or below, and expect to write firmware.
 4. If wiring then blocks you, an ordinary four-to-six motor board is the missing part. Nothing here shows that it needs an FPGA.

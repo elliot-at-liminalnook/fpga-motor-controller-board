@@ -40,6 +40,8 @@ Everything here is **our simulation**. Nothing was measured, and no firmware was
 
 **Start with rules 1 to 3.** They need no new firmware. Nothing here is a new part.
 
+**Two values differ from [PACKAGE](PACKAGE.md)'s settings list.** *Added on 2026-12-23.* It has 400 N·m/rad (ankle pitch 600) and a time-out of 0.05 s. Use 800 and 0.03 only to repeat the crouches and lifts on this page. The [walking study](STEPPING.md) used 400 and 0.05, and nobody has walked with 800.
+
 ## Why the one-handed crouch fell
 
 **The weight was not midway between the feet.** By hand: 1 kg in a hand 0.27 m from the middle, on a 44.5 kg robot, moves the weight 6 mm sideways. Bent knees are soft sideways, so the body drifts that way, and the drift feeds itself. In a 1 s crouch there is too little time to fall. In 3 s there is enough.
@@ -212,7 +214,7 @@ Random size from 0.05 to 1 turn, random length from 0.5 to 300 ms, random moment
 | Knee drive stops answering while lowering | 40 of 40 (91 to 100%) |
 <!-- end -->
 
-**A limp knee during a fast crouch has no cure here.** One leg stops carrying while the body still falls, and the brakes take 20 ms to close after the card has noticed. With the present rules it is no better:
+**A limp knee during a fast crouch has no cure here.** One leg stops carrying while the body still falls, and the brakes in these runs close 20 ms after the card has noticed. With the present rules it is no better:
 
 | Knee goes limp, 20 robots, stayed up | Present rules | Corrected rules |
 |---|---:|---:|
@@ -220,7 +222,7 @@ Random size from 0.05 to 1 turn, random length from 0.5 to 300 ms, random moment
 | 1 s crouch | 19 of 20 | 20 of 20 |
 | Standing | 20 of 20 | 20 of 20 |
 
-Slower moves are the practical answer. A spring across the knee might help too. We tried neither.
+**Crouch in about 1 s each way, not half a second and not 3 s.** At 1 s, 39 of 40 robots survived a limp knee. At 3 s the sensor check goes blind ([above](#which-knee-sensor-to-believe)), and we did not try a limp knee there. A spring across the knee might help too. We have not tried it.
 
 **A frozen sensor**, on the same 20 robots:
 
@@ -405,6 +407,7 @@ We went beyond the reviewer's advice in two places. Raising the ankle-roll stiff
 
 - **Nothing was measured, and no firmware was written.** Rules 4 and 5 ran in our short model of the drive, not in the maker's code or its emulator. The model averages the switching and its sensor has no noise.
 - **We do not know how real sensor magnets slip.** All sizes and speeds are our guess.
+- **Every run here used a 20 ms brake. Our [stop board](STOPBOARD.md) now expects 24 to 32 ms.** *Added on 2026-12-23.* In a short check with 32 ms, some robots fell after a knee sensor froze in the half-second crouch, where none fell with 20 ms. That check is not in the stored results, so we give no count.
 - **The lean was only tried in planned crouches and lifts on flat ground, with both feet down.** There is no walking, no stepping and no balance program.
 - **The voltage check is young.** Our emulator tests of an earlier check, on a smaller motor, missed a quarter-turn slip at 2 motor turns per second ([FIRMWARE](../FIRMWARE.md)). This one must repeat that test.
 - **800 N·m/rad was not tried on a landing, a real gear or a noisy sensor.** A stiffer leg lands harder.

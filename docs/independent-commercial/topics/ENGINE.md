@@ -2,7 +2,7 @@
 
 **The program is no longer the bottleneck.** The C++ runner needs 5 µs of processor time per control cycle for 24 joints. The Python one needs 1.3 to 2.1 ms of its 2 ms, depending on what else the computer does. It gives the same result as the Python version, bit for bit, in all 70 comparisons. Twenty-one of those test the safety code.
 
-**The robot-scale tests found a fault in our own demonstration.** If just one *wrist* drive loses its connector, the program stops every drive, and the standing robot has fallen 0.31 s later. On one joint, stopping everything is the safe answer.
+**The robot-scale tests found a fault in our own demonstration.** If just one *wrist* drive loses its connector, the program stops every drive, and the standing robot has fallen 0.31 s later. On one joint that hangs straight down, stopping everything is the safe answer. A joint that holds a load up drops it unless a brake holds.
 
 Everything here is **our simulation**, except runs marked "maker's code", which also execute the drive maker's control source. No hardware exists. Written 2026-12-22 09:14 UTC.
 
@@ -65,7 +65,7 @@ The 24-joint robot stands on its feet. At 0.6 s one drive neither hears nor answ
 
 **Two changes are needed together.** The program must not stop everything: [`carry_on.py`](../../../independent/commercial/openstack/fast/scripts/carry_on.py). And each leg drive needs `servo.timeout_mode = 10`, "decelerate to 0 velocity and hold position" ([maker's manual](../../../independent/commercial/vendor/moteus/docs/reference/configuration.md), line 361).
 
-**Holding has a price.** The manual says only the current limit then restrains the drive, and a drive that is off the bus cannot be told to stop. It needs a stop that does not use the bus, such as the [reset line](RESETSTOP.md).
+**Holding has a price.** The manual says only the current limit then restrains the drive, and a drive that is off the bus cannot be told to stop. It needs a stop that does not use the bus: close the brake first, then pull the [reset line](RESETSTOP.md). **Reset makes the drive let go, so without a working brake the load falls.** *Corrected on 2026-12-23:* we had named the reset line alone.
 
 *By hand:* a knee carries half of 159 N on a 35 mm lever, 2.8 N·m (simulated 2.6). Less friction, against 6.4 N·m·s/rad of damping, it sinks at 0.12 rad/s (simulated 0.13). A stopped robot cannot fall 0.1 m before 0.24 s (simulated 0.31).
 
@@ -102,7 +102,7 @@ The last column asks about the check that the [guard study](GUARD.md) adds insid
 | +7 V | Each drive starts to heat its motor (`servo.max_voltage` 3 V higher) | 40.6 V |
 | +8 V | The guard's check shorts the windings | 41.6 V |
 
-**Do not combine the 40 V drive setting with the guard's check.** It keeps a healthy robot safely below 41.6 V. But it also hides a cut supply wire: the falling load feeds the drive, the drive holds its voltage under the check, and the fault is noticed after 161 ms instead of 22 (maker's code, [`voltage.json`](../../../independent/commercial/studies/guard/results/voltage.json)). Without that check, the 40 V setting is the simplest cure. [Braking energy](REGEN.md) covers much harder braking, where the same kind of setting makes limbs go limp.
+**Do not combine the 40 V drive setting with the guard's check.** It keeps a healthy robot safely below 41.6 V. But it also hides a cut supply wire: the falling load feeds the drive, the drive holds its voltage under the check, and the fault is noticed after 161 ms instead of 22 (maker's code, [`voltage.json`](../../../independent/commercial/studies/guard/results/voltage.json)). Without that check, the 40 V setting is the simplest cure **on this 33.6 V supply**. **Never use 40 V with the recommended 9-cell battery.** It is 37.8 V when full, and the drives would start heating their motors at 37 V, even standing still. There the value is 47.8 V ([Package](PACKAGE.md#why-478-v)). [Braking energy](REGEN.md) covers much harder braking, where the same kind of setting makes limbs go limp.
 
 We ran the resistor row with factory drive settings, not with the full list at once.
 

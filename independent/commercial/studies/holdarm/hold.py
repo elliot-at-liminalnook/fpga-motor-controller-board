@@ -20,8 +20,8 @@ from ...joint.outside.brake import PowerOffBrake
 from ...bench import bm
 from . import parts
 from .compare import slide
-# s after the brake closes: long enough to see one whole swing of the arm on its gear, 90 to 120 ms on development machines after a brake that grips within 32 ms. With 95 ms 3 of 8 healthy handovers gave up; s of the ramp; joint rad: motor angle moved, arm below or above all it did while ringing, arm away from its place while the drive keeps it; s without an answer; s for the whole ramp; share of the load that counts as nothing; s it must stay so; s for a second holder; joint rad and s in which the motor must be still before the ramp; s until it counts as not held; joint rad and s in which the ARM must be still before a second holder counts as good
-SET = dict(wait_s=.180, ramp_s=.100, motor=.004, arm=.012, far=.030, mute_s=.008, limit_s=.180, small=.10, sure_s=.010, second_s=.060, calm=.001, calm_s=.020, late_s=.400, slack=.006, slack_s=.025)
+# s after the brake closes: long enough to see one whole swing of the arm on its gear, 90 to 120 ms on development machines after a brake that grips within 32 ms. With 95 ms 3 of 8 healthy handovers gave up; s of the ramp; joint rad: motor angle moved, arm below or above all it did while ringing, arm away from its place while the drive keeps it; s without an answer; s for the whole ramp; share of the load that counts as nothing; s it must stay so; s for a second holder; joint rad and s in which the motor must be still before the ramp; s until it counts as not held; joint rad and s in which the ARM must be still before a second holder counts as good; joint rad from the last order: at 4 rad/s the plan runs out 4^2/2/100 = 0.08 beyond a brake that stops at once, and the arm rings by 0.05
+SET = dict(wait_s=.180, ramp_s=.100, motor=.004, arm=.012, far=.030, mute_s=.008, limit_s=.180, small=.10, sure_s=.010, second_s=.060, calm=.001, calm_s=.020, late_s=.400, slack=.006, slack_s=.025, behind=.150)
 
 
 class HoldBoard(StopBoard):
@@ -55,7 +55,7 @@ class HoldBoard(StopBoard):
         if st == 'closed':
             if since > .030: h['lo'], h['hi'] = min(h['lo'], q), max(h['hi'], q)
             o = s.order[1].get('joint_rad') if s.order else None                       # instead of the old rule below: the arm must be where it was ordered
-            if since > self.lim['settle_s'] and o is not None and abs(q - o) > self.lim['track']: return self.doubt(t, i, s, 'arm is not where it was ordered')
+            if since > self.lim['settle_s'] and o is not None and abs(q - o) > c['behind']: return self.doubt(t, i, s, 'arm is not where it was ordered')
             h['calm'] = [x for x in h.get('calm', []) if x[0] > t - c['calm_s']] + [(t, m)]; v = [x[1] for x in h['calm']]
             calm = max(v) - min(v) < c['calm'] and since > .045 + c['calm_s']                           # a motor held by its brake is still
             if calm and 'm0' not in h: h['m0'], h['tau0'] = m, r.torque_nm
@@ -66,7 +66,7 @@ class HoldBoard(StopBoard):
         up, down = q - h['hi'], h['lo'] - q; turned = m - h['m'] if h['tried'] == 0 or st == 'keep' and h['tried'] > 1 else 0.      # with the second holder closed the motor may turn: the gear unwinds
         if st == 'ramp':
             arm = c['arm'] + (self.sink2 if h['tried'] else 0.)                                  # the second holder has play and gives way a little: the arm sinks onto it
-            if up > arm or turned > c['motor']: return self.doubt(t, i, s, 'arm is pushed up')          # nothing but the drive can do that against the load
+            if turned > c['motor'] or h['tried'] and up > arm: return self.doubt(t, i, s, 'the drive pushes the arm up')          # an arm that goes up while its motor stands still is lifted by somebody, not by the drive
             if down > arm or turned < -c['motor']: return self.keep(t, i, h['m'])
             asked = s.order[1].get('max_torque_nm', math.inf) if s.order else math.inf; weak = asked * N < c['small'] * parts.G and abs(r.torque_nm) * N < c['small'] * parts.G
             h['passed'] = (t if h['passed'] is None else h['passed']) if weak else None

@@ -1,10 +1,10 @@
 """The leg of studies/wholeleg: its mechanics by hand, by balance and against openstack/robot; its runs; and the tables of topics/WHOLELEG.md. SPDX-License-Identifier: MIT
 OUR SIMULATION. These tests are about arithmetic, wiring and book-keeping. None says how a real leg behaves."""
-import functools, json, math, unittest
+import math, unittest, unittest.mock
 from dataclasses import replace
 from pathlib import Path
 import numpy as np
-from independent.commercial.joint.cases import CASES
+from independent.commercial.joint.host import EVERY
 from independent.commercial.joint.outside import data
 from independent.commercial.joint.parts import Fault
 from independent.commercial.openstack import robot as rb
@@ -99,6 +99,23 @@ class Mechanics(unittest.TestCase):
     def test_a_swinging_leg_never_expects_the_body(self):
         """Seen: a missing landing time made the robot computer load the swinging leg with the body's weight from the start, and the watcher stopped it."""
         for n, j in R.JOBS.items(): self.assertEqual([j.standing(t) for t in (0., .3, j.end)], [0., 0., 0.] if n == 'swing' else [0., 0., 1.] if n == 'step down' else [1., 1., 1.])
+
+
+def rock(unit, bend, seconds=6., **gains):
+    """The balance program on a leg whose joints are plain springs instead of drives, so that long standing is cheap. Swing of the body's lean in each second, degrees."""
+    ms = R.machines(('development', unit)); q0 = np.array(R.fold(bend)); job = replace(R.JOBS['stand'], q0=list(q0)); l = B.Leg(ms[0]['shape'], q0); tilt = R.Tilt(ms[0]['seed']); host = R.LegHost(job, ms, [data.heavy() for _ in ms], B.shape(), tilt); ff = host.ahead(0, list(q0), np.zeros(3)); x = q0; k = 0; out = []
+    with unittest.mock.patch.dict(R.BALANCE, gains):
+        for n in range(int(seconds / 1e-4)):
+            t = 1e-4 * n; tilt.sample(t, l.g.q[2])
+            if t >= k * EVERY - 1e-9: k += 1; a, h = host.balance(t, list(q0), [(t, q) for q in l.q]); x = q0 + [h, 0, a]
+            l.step(1e-4, ff + 320 * (x - l.q) - 6 * np.array(l.qd)); out.append(l.g.q[2])
+    return np.degrees([np.ptp(out[i:i + 10000]) for i in range(0, len(out), 10000)])
+
+
+class Balance(unittest.TestCase):
+    def test_a_healthy_leg_does_not_rock_itself_over(self):
+        """Seen: the first balance program had no damping of the leaning speed. Every job is under 1.5 s and passed, but a healthy leg's swings grew from 1 to 2 degrees in 5 s and would have ended in a fall, which would have been booked against whatever stop was being tried."""
+        old = rock(1, .35, ankle_d=0., ankle_s=1., hip_s=.8); new = rock(1, .35); self.assertGreater(old[-1], 1.5 * old[1]); self.assertLess(new[-1], .15)
 
 
 class Whole(unittest.TestCase):

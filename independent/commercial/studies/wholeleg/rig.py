@@ -42,16 +42,17 @@ class Tilt:
         if t >= self.k * 2e-3 - 1e-9: self.k += 1; self.old = self.new; self.new = tilt + self.off + 1e-3 * self.r.standard_normal()
 
 
-BALANCE = dict(ankle=1.5, ankle_s=1., hip=.8, hip_s=.8, most=.12)      # share of a lean that the order takes back at once, and per second; most: rad. Chosen on development machines
+BALANCE = dict(ankle=1.5, ankle_d=.3, ankle_s=.3, hip=.8, hip_d=0., hip_s=.2, most=.12); SMOOTH_S = .03      # share of a lean that the order takes back at once, per rad/s of leaning speed (s), and per second; most: rad. The leaning speed is smoothed over SMOOTH_S
 class LegHost(Host):
     """joint/host.py with two sums of its own. The torque it asks for in advance is that of a leg, the nominal one. And while the foot carries the body it keeps its balance: from the tilt sensor and the joint angles
     it works out how far the centre of mass is off its planned place over the foot, and leans the ankle and turns the hip against that. Any legged robot needs this; ours is the simplest that stands. After a stop it goes on with the joints that still work."""
-    def __init__(self, job, machines, nominal, shape, tilt): super().__init__(job, machines, nominal); self.shape = shape; self.rotor = nominal[0]['joint']['motor']['rotor_j']; self.tilt = tilt; self.sum = [0., 0.]; self.lean = 0.
+    def __init__(self, job, machines, nominal, shape, tilt): super().__init__(job, machines, nominal); self.shape = shape; self.rotor = nominal[0]['joint']['motor']['rotor_j']; self.tilt = tilt; self.sum = [0., 0.]; self.lean = 0.; self.low = None; self.rate = [0., 0.]
     def over(self, tilt, q): z = B.pose(self.shape, tilt, q); return (z['cx'] - z['sole_x']) / (z['cz'] - z['sole_z'])      # lean of the centre of mass from the middle of the sole's joint, rad
     def balance(self, t, q, angles):
         if self.job.standing(t) < 1 or t < .06 or any(a is None for a in angles): return 0., 0.
         tilt = self.tilt.old; self.lean = e = self.over(tilt, [a[1] for a in angles]) - self.over(-sum(q), q); b, m = BALANCE, BALANCE['most']; cap = lambda x: max(-m, min(m, x))
-        self.sum = [cap(self.sum[0] + b['ankle_s'] * e * EVERY), cap(self.sum[1] + b['hip_s'] * tilt * EVERY)]; return cap(b['ankle'] * e + self.sum[0]), cap(b['hip'] * tilt + self.sum[1])
+        self.low = [e, tilt] if self.low is None else self.low; self.rate = [(x - y) / SMOOTH_S for x, y in zip((e, tilt), self.low)]; self.low = [y + r * EVERY for y, r in zip(self.low, self.rate)]
+        self.sum = [cap(self.sum[0] + b['ankle_s'] * e * EVERY), cap(self.sum[1] + b['hip_s'] * tilt * EVERY)]; return cap(b['ankle'] * e + b['ankle_d'] * self.rate[0] + self.sum[0]), cap(b['hip'] * tilt + b['hip_d'] * self.rate[1] + self.sum[1])
     def ahead(self, t, q, a):
         s = self.job.standing(t); f = np.zeros(3)
         if s < 1: f = f + (1 - s) * B.needed(self.shape, q, a, False, 0. if self.job.falling(t) else 1.)

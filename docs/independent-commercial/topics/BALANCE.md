@@ -2,7 +2,7 @@
 
 **The open environment can now sense tilt and balance.** Pushed for 0.1 s, our simulated 16 kg robot survives about 23% bigger shoves backwards than with stiff joints standing in the same place, 13% bigger forwards and 6% bigger sideways. A robot that may not step cannot do much better: its feet and ankles are the limit.
 
-**If one drive dies while standing, do not let the robot go limp.** Cutting all torque dropped it in about 0.4 s in every trial. Braking every joint never dropped it, if each brake grips with 7 N·m or more. If the drive merely hangs, stopping only that joint is safer than stopping the robot, but a knee needs a brake. If its angle sensor slips, stop balancing and hold the other joints stiff as well.
+**If one drive dies while standing, do not let the robot go limp.** Cutting all torque dropped it in about 0.4 s in every trial. Braking every joint never dropped this 16 kg robot, on four simulated robots, if each brake gripped with 7 N·m or more within 20 ms of the order. **Do not buy brakes from that figure:** a heavier robot needs far stronger ones, and the brakes we now expect are slower ([below](#if-one-drive-dies-while-standing)). If the drive merely hangs, stopping only that joint is safer than stopping the robot, but a knee needs a brake. If its angle sensor slips, stop balancing and hold the other joints stiff as well.
 
 **We found no need for custom hardware here, but our program has a weak spot.** Faster messages did not help: 250 a second is as good as 500 or 1000. A drive that answers 1 ms later costs a fifth of the forward shove. That is a fault of our balance program, which needs a filter. It is not a reason to buy a faster drive.
 
@@ -79,7 +79,9 @@ The hung shoulder is left out of the table. It behaved like the hips.
 | 3 N·m | 0 of 24 | 7 of 24 | 0 of 24 |
 | 2 N·m | 6 of 24 | 12 of 24 | 7 of 24 |
 
-**Ask for at least 7 N·m at the joint, after the gears.** This robot's joints give 6 N·m. With 3 to 5 N·m, every fall came from a sensor that had slipped in one direction.
+**This 16 kg robot needs at least 7 N·m at the joint, after the gears. Do not buy brakes from this figure.** The recommended robot weighs 43.5 kg. It was simulated with 54 N·m on its heavy joints and 14 N·m on the arms ([RECOVER](RECOVER.md)). This robot's joints give 6 N·m. With 3 to 5 N·m, every fall came from a sensor that had slipped in one direction.
+
+**A slower brake is worse.** *Added on 2026-12-23.* These tables use 20 ms from order to grip. Our [stop board](STOPBOARD.md) now expects 24 to 32 ms. In a short check at 7 N·m and 32 ms, some robots with a slipped ankle sensor fell. That check is not in the stored results, so we give no count.
 
 **Half the time step gives the same answer.** Two robots, repeated with steps of 0.05 ms:
 
@@ -93,7 +95,7 @@ The hung shoulder is left out of the table. It behaved like the hips.
 **Our advice for standing, both feet down:**
 
 1. Brake the failed joint. Hold all others stiff where they are and stop balancing. Its only falls in these trials were the slipped knee seen after 50 ms.
-2. If there is a brake on every joint, braking them all is safer still: no falls in 52 trials at 7 N·m. That means 24 brakes, with their cost and weight.
+2. If there is a brake on every joint, braking them all is safer still: no falls in 52 trials at 7 N·m and 20 ms. That means 24 brakes, with their cost and weight.
 3. Do not make cutting all torque the automatic answer to one failed drive. A person still needs an emergency stop, and the robot should hang from a stand during early tests. This is simulation, not a safety case.
 
 Trying to keep balancing with a braked joint was worse than freezing. The program does not know that the joint is gone.
@@ -253,4 +255,4 @@ Numbers: [results.json](../../../independent/commercial/openstack/balance/result
 - **The sensor is a model.** Vibration, shock, a sudden temperature change after start-up and bad mounting were not tried.
 - **The faults use the short drive model**, not the maker's firmware.
 - **A filter against the gear buzz.** We name the need. We have not written or tested one.
-- **A brake that closes later than 20 ms**, or that slips more once it is hot.
+- **A brake that closes later than 20 ms** (ours should need 24 to 32), or that slips more once it is hot.

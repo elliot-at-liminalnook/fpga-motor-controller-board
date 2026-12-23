@@ -84,6 +84,10 @@ class Handover(unittest.TestCase):
         """Development machines 1, 5 and 7: a good brake, and the arm rings on its gear. The first versions gave up, and cut the branch of the neighbours too."""
         for s in [study.strikes('development', 8, 0)[u] for u in (1, 5, 7)]: r = study.Bay('development', s).go(study.NEW, stop=s.t, end=s.t + .4); self.assertEqual(r.states, ['let go'], words(r)); self.assertNotIn('cut', words(r))
 
+    def test_a_person_and_a_fast_arm(self):
+        """Development machines 12 and 22 of 24: somebody lifts the arm during the ramp; the arm was fast and lies behind its last order. Both are healthy."""
+        for u, n in ((12, study.NEW), (22, study.PICK)): s = study.strikes('development', 24, 0)[u]; r = study.Bay('development', s).go(n, stop=s.t, end=s.t + .4); self.assertEqual(r.states, ['let go'], words(r))
+
     def test_other_stops_are_untouched(self):
         a, b = (go([('hang', 'drive', T0, 0.)], stop=False, end=.32, handover=h) for h in (False, True)); self.assertTrue(np.array_equal(a.trace['j0.q'], b.trace['j0.q'])); self.assertEqual(a.log, b.log)
 

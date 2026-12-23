@@ -35,7 +35,7 @@ Written 2026-12-22 09:56 UTC. Nothing was bought, powered or measured by us. The
 | Motor, drive, battery | ODrive M8325s, moteus x1 with 12 V fan at 20 kHz, 9 cells | The same |
 | Easing program | Not needed on paper | **Needed on a bad day** |
 | Bad-day margin, example leg | 1%, treat as zero | 8% eased, fails otherwise |
-| Hardest landing, bare foot | 853 N | 746 N |
+| Hardest landing of an 8 kg body, bare foot | 853 N | 746 N |
 | Gear price and mass | $100, about 0.58 kg | $100, about 0.58 kg |
 
 Motor, drive and fan add about $356 ([Package](PACKAGE.md)). Motor and gears weigh about 1.42 kg.
@@ -56,7 +56,7 @@ Neither has a published life or play.
 
 **Both need one part you must make:** a flanged 8 mm keyed shaft. The gear kit takes an 8 mm keyed shaft. The M8325s has none. It drives through a ring of M3 screws on a 31 mm circle (ODrive shop page).
 
-**The brake still fits.** Package counts on a 4 N·m motor brake, which gives 50.4 N·m at the joint through 14:1. Scaled by hand, that is 54 N·m at 15:1 and 43 N·m at 12:1, against the 37.8 it needs.
+**The brake fits the example leg.** Package counts on a 4 N·m motor brake, which gives 50.4 N·m at the joint through 14:1. Scaled by hand, that is 54 N·m at 15:1 and 43 N·m at 12:1, against the 37.8 the example leg needs. **On the 43.5 kg robot, 43 N·m leaves too little.** Holding a deep crouch already takes about 35 N·m per knee ([whole robot](ROBOTPACK.md)), and walking peaked at 73 ([STEPPING](STEPPING.md)). Its [recovery runs](RECOVER.md) used 54.
 
 ## When does the best ratio change?
 
@@ -110,6 +110,8 @@ M8325s, two-stage planetary, 9 cells. The first four columns are the smallest ma
 | 16:1 | 3% | 3% | fails | fails | 883 N | 115 N·m | 0.137 | 3.2 N·m |
 <!-- end -->
 
+**The landings are an 8 kg body on one leg, at 0.6 and 1.2 m/s. They are not our 43.5 kg robot.** *Added on 2026-12-23.* With half that robot's weight on the leg, the same model ran out of leg travel in some drops, none settled, and the gear saw more torque. That check is not stored, and the leg control was still tuned for 8 kg, so we give no figure. Do not choose a gear for a heavy robot from the landing columns.
+
 - **6:1 and 7:1** fail as well. The motor cannot reach the peak torque.
 - **Low ratios fail on winding heat, high ones on battery voltage.**
 - **14:1 has lost its case.** Package gave it 2% with the friction of a one-stage gear. But only two planet wheels fit in one stage at 14:1, by geometry with a 12-tooth centre wheel. With two-stage friction the same check fails by 3%. The guess for the second stage hardly matters: between 1 and 2.5 times one stage it misses by 2 to 7%.
@@ -117,6 +119,8 @@ M8325s, two-stage planetary, 9 cells. The first four columns are the smallest ma
 - With the project's lighter rotor, the landings are 466 N at 8:1, 627 N at 12:1 and 698 N at 14:1. These match [the landing study](REVENEW.md).
 
 **A soft foot helps a landing more than any gear change.** With a 60 kN/m foot, 12:1 drops from 746 to 428 N and all 20 landings still settle. At 30 kN/m it is 332 N, but 5 of 20 no longer settle in the time allowed. The leg's control would need retuning.
+
+**But our walking robot needs a stiff sole.** *Added on 2026-12-23.* [STEPPING](STEPPING.md) needs at least 20 kN/m at each of four corners, so 80 per foot, and 120 to have room. A 60 kN/m foot gives at most 15 per corner. At 14, only 16 of 24 robots finished. We have no foot that suits both. Do not buy soft feet for a walking robot yet.
 
 **Other motors:** the T-Motor U13II passes a bad day without easing at 16:1 and 8 cells, by 9%. It costs $380 and lands harder: 929 N already at 15:1. The U15II passes at 10:1 by 10%, costs $690, and lands at 1,036 N. The MAD8318 needs easing. No D6374, RI100, RI115-PH or N3401 joint passed on expected values with the motor paying all friction.
 
@@ -195,8 +199,8 @@ All read 2026-12-22. "Fails at" is a still load that broke the part once, not a 
 | **[REV MAXPlanetary](https://www.revrobotics.com/rev-25-2109/)** | 9, **12**, **15**, 16; 8 and 10 with a 2:1 stage | 3:1 held 290 N·m, 4:1 fails at 270, 5:1 at 240, output socket at 250 ([ratings](https://docs.revrobotics.com/ion-build/motion/maxplanetary-system/load-ratings)) | unknown | about $100 | 0.58 kg | Closed. CAD files offered; licence not checked |
 | [WCP PlanetaryX](https://docs.wcproducts.com/welcome/gearboxes/planetaryx/general-info/load-ratings) | 9, 12, 15, 16 | 3:1 and 4:1 held 320 N·m, 5:1 failed at 310 | unknown | not read, shop refused us | unknown | Closed |
 | Neugart PLE080, two stages (catalogue pp. 20–23) | 9, 12, 15, 16 | 12:1: 102 N·m running, 192 peak, 240 emergency stop, at most 1,000 times | under 9 arcmin (2.6 mrad) | on request | 2.6 kg | Closed |
-| Neugart PLE060, two stages (same) | 9, 12, 15, 16 | 12:1: 32 / 65 / 88 N·m. **Too weak for our landing** | under 12 arcmin | on request | 1.05 kg | Closed |
-| StepperOnline TG90-G10, one stage | 10 | 39 N·m running, 78 momentary. **Too weak for our landing** | 10 arcmin | $59.65 | not found | Closed |
+| Neugart PLE060, two stages (same) | 9, 12, 15, 16 | 12:1: 32 / 65 / 88 N·m. **Too weak for our 8 kg landing** | under 12 arcmin | on request | 1.05 kg | Closed |
+| StepperOnline TG90-G10, one stage | 10 | 39 N·m running, 78 momentary. **Too weak for our 8 kg landing** | 10 arcmin | $59.65 | not found | Closed |
 | [C-QDD cycloidal](https://arxiv.org/abs/2410.16591) | 10 | 37.5 N·m running, 89.9 peak | 7 arcmin | – | 1.40 kg with motor | Paper; no files found |
 | [Berkeley Humanoid Lite](https://github.com/HybridRobotics/Berkeley-Humanoid-Lite), printed cycloidal | 15 | tested to 20 N·m. **Too weak** | unknown | – | – | MIT code, CC BY-SA 4.0 files |
 | [COMPAct](https://github.com/singhaman1750/COMPAct), planetary design tool | any | printed parts tested to 18 N·m. **Too weak** | 0.59° | – | – | MIT |
@@ -210,6 +214,8 @@ All read 2026-12-22. "Fails at" is a still load that broke the part once, not a 
 **Gear kinds compared.** With the M8325s, a cycloidal gear or a belt stage passes a bad day only when eased, and matches the planetary there. Their extra friction makes the un-eased case worse: they miss by 22% at 12:1, against 18%. At the 17.28 N·m load we estimate 87% efficiency for two planetary stages and 84% for the other two.
 
 ## What to do first
+
+**Nobody may be under or within reach of the joint while it is powered or while a weight hangs from it.** Fit an end stop that catches the weight. The brake is on the motor side, so it holds nothing if the gear or the shaft key fails, and nobody has published this gear's life.
 
 1. Measure torque against current on one M8325s, clamped, up to 60 A. This decides whether 12:1 is allowed at all.
 2. Order the kit with the 3:1, 4:1 and 5:1 stages, once you approve it. Have the shaft made. Build 15:1 first.

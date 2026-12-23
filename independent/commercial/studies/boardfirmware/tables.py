@@ -44,7 +44,8 @@ def joint():
     for x in r['confirmation']: d.setdefault(x['case'], {}).setdefault(x['machine'], {})[x['board']] = x
     rows = []
     for c, v in d.items():
-        if c == 'nothing wrong': continue
+        if c == 'nothing wrong':
+            s = lambda b: sum(bool(x[b]['stopped']) for x in v.values()); m = lambda b: max(x[b]['planned_stop_mm'] for x in v.values()); rows.append(['none, then a planned stop', f'{s("model")} / {s("program")} before the planned stop', f'{m("model"):.1f} / {m("program"):.1f} mm', f'{max(abs(x["program"]["planned_stop_mm"] - x["model"]["planned_stop_mm"]) for x in v.values()):.1f} mm', '']); continue
         ok = lambda b: sum(x[b]['outcome'] == 'stopped' for x in v.values()); far = lambda b: max(x[b]['moved_mm'] for x in v.values()); t = [abs(x['program']['noticed_ms'] - x['model']['noticed_ms']) for x in v.values() if x['program']['noticed_ms'] is not None and x['model']['noticed_ms'] is not None]
         rows.append([c, f'{ok("model")} / {ok("program")}', f'{far("model"):.1f} / {far("program"):.1f} mm', f'{max(abs(x["program"]["moved_mm"] - x["model"]["moved_mm"]) for x in v.values()):.1f} mm', f'{max(t):.1f} ms' if t else 'nobody noticed'])
     return md(['Fault', f'Stopped, of {len(next(iter(d.values())))}: model / program', 'Farthest moved: model / program', 'Largest difference on one machine', 'Largest difference in when it was noticed'], rows)

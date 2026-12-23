@@ -8,7 +8,7 @@
 
 **Two faults are still unsolved with these rules.** An angle sensor that slips in a loaded knee, in three of the four ways we tried. And a leg's message bus lost during a fast crouch. A [later study](RECOVER.md) has new rules that help with both, in simulation. **It does not solve the slipped sensor:** slow slips while the leg stands bent and still felled 9 of 20 robots, and many slips in the yaw and roll joints went unnoticed.
 
-**Nobody may be under or within reach of a powered joint, at any step. That includes you.** Before a hand goes in: supply off, and the meter reads close to 0 V. No stop described here is certified, and none protects people. The simulated robot weighs 43.5 kg and falls in many of these runs.
+**Nobody may be under or within reach of a powered joint, at any step. That includes you.** Before a hand goes in: every limb is propped or hangs at its lowest point, supply off, and the meter reads close to 0 V. **Do not trust a brake to hold a limb above you.** It sits on the motor side and does nothing if the gear or coupling lets go ([virtual joint](VIRTUALJOINT.md)). No stop described here is certified, and none protects people. The simulated robot weighs 43.5 kg and falls in many of these runs.
 
 **These runs use 9 lithium cells, 37.8 V full, above the drive maker's advice.** The maker recommends at most 8 cells (33.6 V) for hard braking, unless a battery that can still take charge is always connected, never above about 75 to 80% charge (`vendor/moteus/docs/guides/electrical-setup.md:104-108`). We started full, and the clamps held. That is simulation only. **Do not buy this pack yet**, see [Regen](REGEN.md).
 

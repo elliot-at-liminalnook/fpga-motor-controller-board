@@ -143,7 +143,7 @@ The same 13 faults, moments and fault values on 3 machines at both levels, plus 
 
 - **Six of the ten differences are a tie.** A frozen program or a silent robot computer is seen by two parts within 0.2 ms of each other, and either may win.
 - **Trust the fast version least for "current limit lost, wild orders".** It has the biggest gap, 76 against 96 mm. The current is far outside its normal range there, and small differences decide which rule acts first.
-- **The drive alone, one planted fault for each of our repairs:** 17 runs of 11 faults gave the same digits before and after the boards were corrected ([rows](../../../independent/commercial/joint/image/results/levels.json)). Outside our limits: a weak wrong voltage during lowering, noticed after 0.75 ms at level 0 and 4.75 ms at level 1.
+- **The drive alone, one planted fault for each of our repairs:** 28 runs of 11 faults, half at each level, gave the same digits before and after the boards were corrected ([rows](../../../independent/commercial/joint/image/results/levels.json)). Outside our limits: a weak wrong voltage during lowering, noticed after 0.75 ms at level 0 and 4.75 ms at level 1, and a lost current limit, where a different rule acts first.
 - **Both levels share our motor, gear and friction model.** Their agreement says nothing about whether that model is right.
 - The healthy runs at level 0 add up to 15 simulated seconds. That is a check that nothing is broken, not a false-stop rate.
 

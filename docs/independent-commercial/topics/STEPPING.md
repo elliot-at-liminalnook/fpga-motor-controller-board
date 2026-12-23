@@ -95,7 +95,7 @@ The first version of this page left these out or treated them as perfect. 24 rob
 | reve, 20 kN/m | 23 of 24 |
 <!-- end -->
 
-So sole and floor together need at least 20 kN/m at each corner, and 30 or more to have room. A short search for settings on a soft floor did not help: 4, 14 and 23 of 24 finished at 10, 14 and 20 kN/m. A different controller might.
+So sole and floor together need at least 20 kN/m at each corner, and 30 or more to have room. A hard landing wants the opposite, a soft foot ([LEGRATIO](LEGRATIO.md)). We have no foot that suits both. A short search for settings on a soft floor did not help: 4, 14 and 23 of 24 finished at 10, 14 and 20 kN/m. A different controller might.
 
 The reviewer's hand sum puts the edge at 10 kN/m, where the springs can just hold an unsteered robot from tipping forward (324 against about 310 N·m per radian). That fits. But the same sum fails sideways: there even 20 kN/m gives only 98, and the robot walks. So use the table, not the sum.
 
@@ -328,7 +328,7 @@ A moteus stops itself when the joint is too far from its order. 12 selection rob
 
 **The [package](PACKAGE.md)'s position limit is for standing.** A soft carrying leg leaves its plan further than that. Widen `servo.fault_position_error` for walking. How far is safe needs its own study: a wide limit notices a stuck or slipping joint later. We picked 0.6 rad and did not test that side.
 
-(The labels give the limits at 14:1. At 12:1 the same settings are 0.26 rad and 7.3 rad/s.)
+(0.6 rad and 15 rad/s are at the joint. In motor turns 0.6 rad is 1.15 at 12:1, 1.34 at 14:1 and 1.43 at 15:1. The package's 0.5 turns and 14 turns/s are 0.22 rad and 6.3 rad/s at 14:1, but 0.26 rad and 7.3 rad/s at the 12:1 used here. *Corrected on 2026-12-23.*)
 
 ## What went wrong on the way
 

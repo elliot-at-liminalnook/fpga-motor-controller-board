@@ -25,7 +25,7 @@ def machine(i):
 def inputs():
     """Everything that decides the numbers: sources, the compiled maker's code, the settings."""
     from .image import level1
-    own = [p for p in native.HERE.rglob('*') if p.suffix in ('.py', '.c', '.cpp', '.h', '.rs', '.patch') and not {'results', 'predictions', '__pycache__'} & set(p.relative_to(native.HERE).parts) and p.name not in ('report.py', 'predict.py', 'leg.py', 'run.py')]; far = [native.SOURCES[k] for k in native.SOURCES if not k.startswith('joint/')] + [native.TOP / f for f in ('studies/watcher/watcher.c', 'studies/watcher/watcher.h', 'studies/stopspec/walk.py', 'studies/stopspec/limits.json', 'studies/weakout/results/limits.json')]
+    own = [p for p in native.HERE.rglob('*') if p.suffix in ('.py', '.c', '.cpp', '.h', '.rs', '.patch') and not {'results', 'predictions', '__pycache__'} & set(p.relative_to(native.HERE).parts) and p.name not in ('report.py', 'backups.py', 'predict.py', 'leg.py', 'run.py')]; far = [native.SOURCES[k] for k in native.SOURCES if not k.startswith('joint/')] + [native.TOP / f for f in ('studies/watcher/watcher.c', 'studies/watcher/watcher.h', 'studies/stopspec/walk.py', 'studies/stopspec/limits.json', 'studies/weakout/results/limits.json')]
     H = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()[:16]; z = {f'joint/{p.relative_to(native.HERE)}': H(p) for p in sorted(own)}; z.update({str(p.relative_to(native.TOP)): H(p) for p in far}); z['build/joint/image/joint_x1.so'] = H(level1.library('x1')); z['build/joint/image/joint.elf'] = H(level1.WORK / 'joint.elf'); return z
 
 

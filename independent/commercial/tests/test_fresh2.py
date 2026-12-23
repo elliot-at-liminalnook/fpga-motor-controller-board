@@ -60,6 +60,18 @@ class Watch(unittest.TestCase):
         self.assertEqual([e[1] for e in d['events']], [e[1] for e in STORED['events']])
 
     @unittest.skipUnless(LIB.exists(), 'the drive program is not built: studies/fresh2/start.py')
+    def test_faults_that_once_crashed_the_guide(self):
+        """The first version drove the joint through core.py, which cannot do 29 of the 57 faults that --list offers. One of each kind of refusal."""
+        for f in ('gear slips', 'orders lost', 'branch pulled down by a neighbour', 'joint angle sensor noisy', 'stop board stuck at run', 'coupling broken'):
+            with self.subTest(f): r = watch.play(f); json.dumps(watch.numbers(*r, f, watch.JOB))
+
+    @unittest.skipUnless(LIB.exists(), 'the drive program is not built: studies/fresh2/start.py')
+    def test_a_fault_that_cannot_be_played_says_so(self):
+        import io, contextlib, unittest.mock as mock
+        with mock.patch.object(sys, 'argv', ['watch', watch.FAULT]), mock.patch.object(watch, 'play', side_effect=KeyError('cannot do it')), self.assertRaises(SystemExit) as e, contextlib.redirect_stdout(io.StringIO()): watch.main()
+        self.assertIn('Nothing was tested', str(e.exception))
+
+    @unittest.skipUnless(LIB.exists(), 'the drive program is not built: studies/fresh2/start.py')
     def test_a_brake_that_does_not_grip_drops_the_arm(self): self.assertFalse(watch.play('brake does not grip', then_stop=True)[2]['held'])
 
 

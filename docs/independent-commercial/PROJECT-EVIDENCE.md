@@ -128,7 +128,7 @@ This table says what the project's own notes give. Our later [needs study](topic
 ## What to test next
 
 1. **Measure a bought drive's current noise at rest.** We have since run real moteus control code and the custom loop on the same finger and arm contacts, in simulation ([tasks](TASKS.md)). The finger result depends on this unmeasured noise.
-2. **Freeze a bought drive's processor, first on a bare board, then with an unloaded motor on a current-limited supply and nobody within reach.** Compare a held reset, a supply cut and a gate stop. Hold reset first and cut the supply at least 3 ms later, never before. **Do not try this with a raised load: a reset ends motor torque and lets the load fall.** Nothing here is cleared for a loaded joint. A later loaded test needs a stand that cannot drop its load, and the brake ordered first ([stop sequence](PROTECTION.md#the-stop-sequence)). *Corrected on 2026-12-23:* this step used to ask for a loaded motor with no warning.
+2. **Freeze a bought drive's processor, first on a bare board, then with an unloaded motor on a current-limited supply and nobody within reach.** Compare a held reset, a supply cut and a gate stop. Hold reset first and cut the supply at least 3 ms later, never before. **Do not try this with a raised load: a reset ends motor torque and lets the load fall.** Nothing here is cleared for a loaded joint. A later loaded test needs a stand that cannot drop its load, and the brake ordered first ([stop sequence](PROTECTION.md#the-stop-sequence)). *Corrected on 23 December 2026:* this step used to ask for a loaded motor with no warning.
 
 ## What this does not cover
 

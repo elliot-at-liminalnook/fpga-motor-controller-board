@@ -2,6 +2,8 @@
 
 **Bought drives on ordinary CAN FD are enough, if each drive holds its own joint stiffness.** One $39 USB adapter per six-joint limb, at 250 commands a second, adds less than 1% to the force error that geared joints already cause. We found no task here that needs Revision E's 5 µs timing. A custom gateway is not justified by coordination.
 
+**Words.** *Host:* the robot's main computer. *CAN FD:* the two-wire network that moteus drives use. A USB adapter, or a faster PCIe card inside the computer, connects it to the host. *EtherCAT:* a faster network that needs other, dearer drives. *A drive holds its own stiffness* when the host sends a target angle, and the drive itself works out, thousands of times a second, how hard to push back when the joint is moved off it.
+
 The exception is a robot whose main computer calculates stiffness itself. That needs about 1,000 updates a second, which stock moteus drives cannot give at useful bus sizes. Buy EtherCAT drives for that, or move the stiffness into the drive.
 
 Written 2026-12-21 23:19 UTC, planetary results rerun 2026-12-22 04:39 UTC with corrected gear friction. **We have no measurements of our own.** Every force, tilt, skew and drives-per-bus figure is our simulation. Drive delays are vendor code executed in an emulator. Prices are documented by vendors, with the exceptions listed below.
@@ -30,7 +32,7 @@ The host rows assume *centred* commands: the host works out each target for the 
 
 **5 µs would matter** if two limbs were joined by about 200,000 N/m and moved at 1 m/s, for 1 N of error. Our soft, stiff and extremely stiff (3,000 N·m/rad) limb pairs came to 1,100, 11,400 and 52,400 N/m. The last needs 19 µs. A much more rigid machine might; these limbs do not.
 
-**Legs want 500 Hz.** In a 0.2 m drop the peak force on a leg was 228 N at every rate, because it occurs before the host can react. Trunk tilt afterwards does depend on the host:
+**Hard landings may want 500 Hz.** *Narrowed on 2026-12-23:* our 24-joint robot stood and stepped as well at 250 Hz as at 1,000 ([balance](topics/BALANCE.md), [stepping](topics/STEPPING.md)). In a 0.2 m drop of a small four-leg robot the peak force on a leg was 228 N at every rate, because it occurs before the host can react. Trunk tilt afterwards does depend on the host:
 
 | Link for a four-leg robot | Peak tilt, ideal joints | Peak tilt, planetary joints |
 |---|---:|---:|
@@ -78,11 +80,13 @@ With planetary joints every row above stays within 1% of the joints alone, at bo
 - **8 Mbit/s would save 21–28% of bus time**, but moteus fixes 5 Mbit/s in its firmware.
 - **Bit errors are not the limit.** One bad bit in 100,000 caused retries but no missed cycle in 4,000.
 
-**Cost.** For 24 axes, $156 of adapters joins $2,064 of moteus r4.11 drives. The cheapest EtherCAT drives we priced total $11,504, and include features moteus lacks. Revision C allowed $357 for its custom gateways. Its calculation put 48 motors at 492 µs of a 1,000 µs cycle, so the gateway should work; it just buys little here.
+**Cost.** For 24 axes, $156 of adapters joins about $4,500 of drives as [PACKAGE](topics/PACKAGE.md) chooses them: 8 moteus x1 and 16 n1, with fans, at single prices. The cheaper r4.11 would be $2,064, but it did not pass our leg check. The cheapest EtherCAT drives we priced total $11,504, and include features moteus lacks. Revision C allowed $357 for its custom gateways. Its calculation put 48 motors at 492 µs of a 1,000 µs cycle, so the gateway should work; it just buys little here.
 
 ## When something breaks
 
 Four limbs carrying an object at up to 1 m/s with planetary joints, at 500 Hz. Peak internal force was 39 N with no fault.
+
+**These runs have no gravity.** They show squeeze forces only, not whether the object or a limb falls. A limb that loses power drops unless its brakes hold it, and the others must then carry its load.
 
 | Fault | Peak internal force |
 |---|---:|
@@ -98,14 +102,15 @@ Four limbs carrying an object at up to 1 m/s with planetary joints, at 500 Hz. P
 - **Give each limb its own bus.** A cut or shorted cable then costs one limb.
 - **One sick drive can spoil its bus.** A drive that corrupts every frame is forced off after about 3 ms, but moteus firmware rejoins at once. By our estimate the bus would be jammed about two thirds of the time. The host must treat that as a lost limb.
 - **A stuck transmitter lets go by itself** after 1.2–3.8 ms on the r4.11's bus chip. An unpowered one does not load the bus. Both are from its datasheet.
-- **Choose the timeout on purpose.** moteus waits 100 ms by default, then only damps. Use 50 ms or less, stop the other limbs, and restart gently.
+- **Choose the time-out and what follows it.** moteus waits 100 ms by default, then only damps, so a loaded limb sinks. Set `servo.timeout_mode` to 10 (slow down, then hold) and the wait to 50 ms, as in [PACKAGE](topics/PACKAGE.md). At 20 ms, healthy arms stopped when the computer paused. Then stop the other limbs, and restart gently.
 - **A standing robot survived** a 60 N push during a 100 ms host silence: 43 mm and 5.7° with stiffness in the drives, 68 mm and 10.9° with it in the host.
 
 ## Recommendation
 
 1. Geared arms and grasping: 250 Hz, one USB adapter per limb. $156 for 24 axes, $312 for 48.
-2. Legs or stiff low-friction joints: 500 Hz on PCIe, six drives per port. $459 for 24, $917 for 48.
-3. Stiffness calculated in the host, or stiffer rigid mechanisms: EtherCAT drives.
+2. Legs that only stand or step slowly: start with the same, 250 Hz on USB.
+3. Jumping, hard landings or stiff low-friction joints: 500 Hz on PCIe, six drives per port. $459 for 24, $917 for 48.
+4. Stiffness calculated in the host, or stiffer rigid mechanisms: EtherCAT drives.
 
 A cheap improvement would be a moteus firmware change that stores a command and applies it on a shared signal. Stock firmware cannot: our attempt produced no torque. We have not built it.
 
@@ -113,6 +118,7 @@ A cheap improvement would be a moteus firmware change that stores a command and 
 
 - Planetary friction is one published test of one gearbox: 0.37 N·m plus 8.8% of the *calculated* motor-side torque, which is 1.24 N·m when the gear delivers 8.64 N·m. Before the rerun this model took 8.8% of the delivered torque, about 9% too little friction. The largest change in this report's own tables was 8%, and no advice changed.
 - Each fault row is one run. One case not in the table, joint stiffness calculated in the host through a 100 ms silence, moved from 63 to 159 N for that 9% change in friction. Read fault forces as sizes, not exact values.
+- The grasp and fault runs have no gravity, so they cannot show a dropped object or a falling limb. Only the four-leg runs have weight.
 - The robots are flat, two-dimensional models. The legs copy published Mini Cheetah values; other joint values are the project's or published measurements. There is no bending of links, no cable stretch and no sensor noise beyond encoder steps.
 - The host knows trunk position perfectly. Real estimation adds delay and error.
 - The USB model was fitted to the maker's published rates for 1 and 10 drives. It then came within 8% for the eight sizes between, up to 7% too fast. PCIe delay is from a Kvaser card, not PEAK, and has no such check. The pi3hat figures come from reading its driver.

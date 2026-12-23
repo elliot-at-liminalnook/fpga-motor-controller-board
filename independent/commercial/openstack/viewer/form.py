@@ -10,6 +10,7 @@ A `.json.gz` file. The page carries the very same bytes, so nothing can differ b
     joints   [{name, hand_m, joined_to: null or the number of the joint before it, angle_from: 'level' or 'joint before'}]
     channels {key: {name, unit, step, digits, about}}      the drive's own numbers, once per joint. Keys starting with 'branch.' belong to the shared supply
     lamps    {key: {name, on, off, good, about}}           what a wire or part can say. good: 1 or 0, the state in healthy work, or null
+                                                           follows (optional): another lamp. While that one is not in its healthy state, this one is marked as changed too
     runs     [{role, name, t, data, lamps, events, numbers, end}]. The first run is the one the page is about, the others can be put beside it
 
 Times are ms from the zero moment. In a run, `t` and each list of `data` are whole numbers written as differences: add them up and multiply by the step.
@@ -53,7 +54,7 @@ LAMPS = {
     'health': dict(name='Health wire', on='pulses arrive', off='silent', good=1, about='the drive toggles it while its control loop runs'),
     'motor': dict(name='Motor output', on='on', off='off', good=1, about='the transistors that feed the motor'),
     'coil': dict(name='Brake coil', on='on, brake open', off='off', good=1, about='the coil holds the brake open. Without current springs close it'),
-    'grips': dict(name='Brake', on='grips', off='does not grip', good=0, about='at least 90 % of this brake\'s full friction'),
+    'grips': dict(name='Brake', on='grips', off='does not grip', good=0, follows='coil', about='at least 90 % of this brake\'s full friction'),
     'stop_wire': dict(name='Stop wire', on='says run', off='open: let go', good=1, about='the drive lets go when it opens'),
     'reset': dict(name='Reset wire', on='holds the drive off', off='free', good=0, about='holds the drive\'s processor in reset'),
     'branch.watcher': dict(name='Watching board', on='watches', off='no longer runs', good=1, about='reads wires, sensors and messages, and works the brake'),

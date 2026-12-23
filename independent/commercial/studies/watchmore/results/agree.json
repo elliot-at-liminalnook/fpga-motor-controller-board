@@ -1,0 +1,49 @@
+{
+"made_utc": "2026-12-23 19:03",
+"joint_files": "d3d3c55db638",
+"rules": {
+"jump": 0.02,
+"same": 2,
+"torque": 60.0,
+"torque_n": 1,
+"volts": 2.5,
+"volts_n": 3,
+"gap": 2.5,
+"gap_share": 0.3,
+"gap_acc": 0.12,
+"wrong_way": 0.5,
+"still": 0.2,
+"gap_sum": 0.05
+},
+"directory": "dev2-d3d3c55db638",
+"runs": 111,
+"machines": 8,
+"limits": [
+{
+"gap": 1.5,
+"gap_share": 0.15,
+"gap_acc": 0.05,
+"gap_sum": 1.0,
+"correlation": 0.9975532075996415,
+"big_99": 1.5034313695715789,
+"small_99": 1.4866450428107187,
+"big_most": 2.0,
+"small_most": 2.0,
+"torque_big": 0.525575801730156,
+"torque_small": 0.5073290763841941
+},
+{
+"gap": 2.0,
+"gap_share": 0.2,
+"gap_acc": 0.08,
+"gap_sum": 1.0,
+"correlation": 0.9887459380520816,
+"big_99": 0.24839308678649633,
+"small_99": 0.30362549533717464,
+"big_most": 0.6511031382320895,
+"small_most": 0.7152620047485632,
+"torque_big": 0.525575801730156,
+"torque_small": 0.5073290763841941
+}
+]
+}

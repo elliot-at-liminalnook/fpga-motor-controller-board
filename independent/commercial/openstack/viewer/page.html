@@ -28,11 +28,11 @@ button[aria-pressed=true],button[aria-current=true]{border-color:var(--a);backgr
 .stage svg{width:100%;height:auto;max-height:330px;display:block}
 .key{display:inline-block;width:20px;height:0;border-top:3px solid;vertical-align:middle;margin-right:6px}
 .key.dash{border-top-style:dashed;border-top-width:2px}
-.bar{position:sticky;top:0;z-index:2;display:grid;gap:8px}
+.bar{position:sticky;top:0;z-index:2;display:grid;gap:2px;box-shadow:0 3px 8px #0002}.opts{display:grid;gap:8px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 #clock{font-size:1.25rem;font-weight:700;font-variant-numeric:tabular-nums;min-width:8.2em}
 #slider{width:100%;height:30px;margin:0;accent-color:var(--a)}
-#play{min-width:6em;font-weight:600}
+#play{min-width:5em;font-weight:600}
 table{border-collapse:collapse;width:100%}
 th,td{text-align:left;padding:4px 8px 4px 0;border-bottom:1px solid var(--grid);vertical-align:top;font-weight:400}
 thead th{font-weight:600}
@@ -52,8 +52,8 @@ ol.story .done{border-left-color:var(--a)}ol.story .now{background:var(--tint);b
 .axis{fill:var(--soft);font-size:11.5px}
 details summary{cursor:pointer;padding:5px 0;min-height:32px}
 kbd{border:1px solid var(--line);border-radius:4px;padding:0 5px;font:inherit;font-size:.85em}
-@media (max-width:760px){.two,#plots{grid-template-columns:1fr}.stages{gap:6px}.card{padding:9px}body{font-size:15px}#gallery{grid-template-columns:1fr 1fr}#gallery button{padding:6px 8px}.bar button,.bar select{padding:5px 8px}.wide{display:none}.lamps{font-size:.87rem}}
-@media print{.bar,#gallery{display:none}}
+@media (max-width:760px){.two,#plots{grid-template-columns:1fr}.stages{gap:6px}.card{padding:9px}body{font-size:15px}#gallery{grid-template-columns:1fr 1fr}#gallery button{padding:6px 8px}.bar button,.opts button,.opts select{padding:5px 8px}#clock{font-size:1.1rem;min-width:0;margin-left:auto}.wide{display:none}.lamps{font-size:.87rem}}
+@media print{.bar,.opts,#gallery{display:none}}
 </style>
 </head>
 <body>
@@ -65,10 +65,12 @@ kbd{border:1px solid var(--line);border-radius:4px;padding:0 5px;font:inherit;fo
 <section class="card"><h2 id="title"></h2><p id="look" style="margin:.2rem 0"></p><p style="margin:.2rem 0"><span id="end" class="end"></span> <span id="numbers" class="small"></span></p><div class="row" id="joints" role="group" aria-label="Which arm the lamps and curves show"></div></section>
 <div class="stages"><section class="card stage" id="stage0"></section><section class="card stage" id="stage1"></section></div>
 <section class="card bar" aria-label="Player">
- <div class="row"><button id="play">Play</button><button id="back" aria-label="Previous event">&#9664; event</button><button id="next" aria-label="Next event">event &#9654;</button><output id="clock"></output>
- <label class="small">Speed <select id="speed"><option value="auto">slow near events</option><option value="1000">real time</option><option value="100">10 times slower</option><option value="10">100 times slower</option><option value="1">1000 times slower</option></select></label>
- <label class="small" id="besidewrap">Beside it <select id="beside"></select></label></div>
+ <div class="row"><button id="play">Play</button><button id="back" aria-label="Previous event">&#9664; event</button><button id="next" aria-label="Next event">event &#9654;</button><output id="clock"></output></div>
  <input id="slider" type="range" min="0" step="1" aria-label="Time">
+</section>
+<section class="card opts" aria-label="Player settings">
+ <div class="row"><label class="small">Speed <select id="speed"><option value="auto">slow near events</option><option value="1000">real time</option><option value="100">10 times slower</option><option value="10">100 times slower</option><option value="1">1000 times slower</option></select></label>
+ <label class="small" id="besidewrap">Beside it <select id="beside"></select></label></div>
  <div class="row small" role="group" aria-label="Part of the film"><button data-win="close">first 5 ms</button><button data-win="view">the event</button><button data-win="all">whole film</button><span class="soft wide">Keys: <kbd>space</kbd> play, <kbd>&larr;</kbd> <kbd>&rarr;</kbd> one moment, <kbd>P</kbd> <kbd>N</kbd> previous and next event, <kbd>0</kbd> zero moment</span></div>
 </section>
 <div class="two"><section class="card"><h3>Lamps</h3><div class="scroll"><table class="lamps" id="lamps"></table></div><p class="small soft" style="margin:.5rem 0 0">&#9679; as in normal work &nbsp; &#9650; changed &nbsp; &#9632; neither good nor bad. After a stop, "changed" is what should happen.</p></section>
@@ -97,13 +99,13 @@ function lampAt(run, key, t) { const s = run.lamps[key]; if (!s) return undefine
 function num(v, digits) { if (v === undefined) return 'not recorded'; if (v === null) return 'no value'; let s = Math.abs(v).toFixed(digits); return (v < 0 && Number(s) !== 0 ? MINUS : '') + s; }
 function clock(t) { return t === null ? 'never' : (t > 0 ? '+' : '') + num(t, 2); }
 function show(rec, run, key, t) { const c = rec.channels[bare(key)], v = valueAt(run, key, t), s = num(v, c.digits); return typeof v === 'number' ? s + ' ' + c.unit : s; }
-function lampText(rec, run, key, t) { const L = rec.lamps[bare(key)], v = lampAt(run, key, t); if (v === undefined) return { text: 'not recorded', mark: '', cls: 'none' }; if (v === null) return { text: 'film has ended', mark: '', cls: 'none' }; return { text: v ? L.on : L.off, mark: L.good === null ? '\u25A0' : v === L.good ? '\u25CF' : '\u25B2', cls: L.good === null ? 'none' : v === L.good ? 'ok' : 'off' }; }
+function lampText(rec, run, key, t) { const L = rec.lamps[bare(key)], v = lampAt(run, key, t); if (v === undefined) return { text: 'not recorded', mark: '', cls: 'none' }; if (v === null) return { text: 'film has ended', mark: '', cls: 'none' }; const f = L.follows && key.split('.')[0] + '.' + L.follows, w = f ? lampAt(run, f, t) : undefined, ok = v === L.good && (typeof w !== 'number' || w === rec.lamps[L.follows].good); return { text: v ? L.on : L.off, mark: L.good === null ? '\u25A0' : ok ? '\u25CF' : '\u25B2', cls: L.good === null ? 'none' : ok ? 'ok' : 'off' }; }
 function keysOf(rec, table, j) { return Object.keys(rec[table]).map(k => k.startsWith('branch.') ? k : 'j' + j + '.' + k); }
 function bones(rec, run, what, t) {      // [[x0, y0, x1, y1], ...] in metres, y up. what: 'angle' or 'plan'. Arms that are joined follow each other, others stand side by side
   const out = [], abs = []; let row = 0;
   rec.joints.forEach((J, i) => {
     let a = valueAt(run, 'j' + i + '.' + what, t); const p = J.joined_to; let x = 0, y = 0, base = 0, ok = typeof a === 'number';
-    if (p === null) { x = row; row += rec.gap || 0; } else if (out[p]) { x = out[p][2]; y = out[p][3]; if (J.angle_from !== 'level') base = abs[p]; } else ok = false;
+    if (p === null) { if (rec.across) x = row; else y = -row; row += rec.gap || 0; } else if (out[p]) { x = out[p][2]; y = out[p][3]; if (J.angle_from !== 'level') base = abs[p]; } else ok = false;
     if (!ok) { out.push(null); abs.push(0); return; }
     const g = base + a * Math.PI / 180; abs.push(g); out.push([x, y, x + J.hand_m * Math.cos(g), y + J.hand_m * Math.sin(g)]);
   }); return out;
@@ -125,9 +127,9 @@ async function read(node) {
 const outcome = r => r.runs[0].end || r.runs[0].name;
 function range() { const m = rec.moments, a = m[0], b = m[m.length - 1]; const w = win === 'close' ? [-1, 5] : win === 'view' && rec.view ? rec.view : [a, b]; return [Math.max(a, w[0]), Math.min(b, w[1])]; }
 function box() {      // one frame for all runs, so the pictures can be compared
-  let x0 = 0, x1 = 0, y0 = 0, y1 = 0; const free = rec.joints.filter(j => j.joined_to === null).length; rec.gap = 0;
+  let x0 = 0, x1 = 0, y0 = 0, y1 = 0; const free = rec.joints.filter(j => j.joined_to === null).length; rec.gap = 0; rec.across = false;
   const scan = () => { x0 = x1 = y0 = y1 = 0; const [a, b] = range(); for (const r of rec.runs) for (let i = 0; i < r.T.length; i += 4) { if (r.T[i] < a || r.T[i] > b) continue; for (const w of ['angle', 'plan']) for (const s of bones(rec, r, w, r.T[i])) if (s) { x0 = Math.min(x0, s[0], s[2]); x1 = Math.max(x1, s[0], s[2]); y0 = Math.min(y0, s[1], s[3]); y1 = Math.max(y1, s[1], s[3]); } } };
-  scan(); if (free > 1) { rec.gap = (x1 - x0) * 1.25; scan(); }
+  scan(); if (free > 1) { const w = x1 - x0, h = y1 - y0; rec.across = h > w; rec.gap = rec.across ? w * 1.25 : Math.max(h * 1.1, w * .3); scan(); }
   const s = Math.max(x1 - x0, y1 - y0), p = s * .13; return [x0 - p, -(y1 + p), x1 - x0 + 2 * p, y1 - y0 + 2 * p, s];
 }
 function stage(node, run, color) {

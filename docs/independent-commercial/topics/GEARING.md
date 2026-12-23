@@ -6,7 +6,7 @@
 - **Two bigger motors (U13II and U15II, $380 and $690):** small drives missed four gear ratios with our base assumptions, and up to 10 with kinder cooling. A larger bought drive, the VESC 75/300 (about £300 before tax), reached all but one.
 - **The one left over:** U15II at 20.5:1 on a bad day, short of voltage on 13 cells. The nearest bought choice is 5% worse on its weakest measure.
 
-**Where this stands now:** [Package](PACKAGE.md) picks a moteus x1, the M8325s motor, 14:1 gears and 9 cells. Its passing range is 14:1 to 15:1 on a bad day, or 11.5:1 to 16:1 if the motor carries only the load at rest. No 14:1 gear was found on sale, so [the leg starts at 15:1](LEGRATIO.md).
+**Where this stands now:** [Package](PACKAGE.md) picks a moteus x1, the M8325s motor, 14:1 gears and 9 cells. Its passing range is 14:1 to 15:1 on a bad day with one-stage friction, or 11.5:1 to 16:1 if the motor carries only the load at rest. No 14:1 gear was found on sale, so [the leg starts at 15:1](LEGRATIO.md).
 
 **The simplest candidate by cost is a finished actuator, but it is closed.** We list it for comparison only, because the owner wants open designs. The RobStride 04 (motor, 9:1 gear and drive in one case, $255) meets the project's leg job on the maker's numbers. Its spare capacity is small if the motor is weak or the rotor is heavier than printed.
 
@@ -40,6 +40,8 @@ From the project files at pin `b4a9646`: hold 17.28 N·m for ever, reach 34.56 N
 | RI115-PH, 7.5:1 | ODrive Pro, 13 cells | $753 | 1.88 kg | **0.020** | 28 A | fails, 134 °C |
 
 All six pass on printed values. The last five assume a gear stage built into the robot. **Its $200 and 0.45 kg are guesses, not a part you can order.** A catalogue gearbox (Neugart PLE060) adds about $100 and 0.6 kg, and its price is a guess too.
+
+*Added on 2026-12-23:* **the three "passes" at 14:1 and 17:1 assume the friction of one gear stage.** A real gear at these ratios has two. With two-stage friction the M8325s at 14:1 fails the bad day by 3%. At 15:1 it passes by 1%, which counts as zero. The MAD8318 then passes only with an easing program ([LEGRATIO](LEGRATIO.md)).
 
 **For the arm**, the RobStride 02 (0.42 kg, $145) passes on printed values.
 
@@ -92,7 +94,7 @@ Inertia rises 2.25 times from 8:1 to 12:1. **First-landing ground force rises 11
 | Rubber foot, stiff gear | 415 to 486 N, +17% | 344 to 407 N, +18% | 247 to 336 N, +36% |
 | Hard foot, stiff gear | 626 to 792 N, +26% | 538 to 708 N, +32% | 518 to 681 N, +31% |
 
-**Gear torque is the bigger worry.** In the hard, pushing case it rises from 77 to 107 N·m. The catalogue 12:1 gearbox allows 65 N·m repeatedly and 88 N·m in an emergency, up to 1,000 times. The hard case breaks both limits. The rubber foot reaches 60 to 66 N·m, right at the repeated limit. Use a soft foot. A stronger drive would not fix this.
+**Gear torque is the bigger worry.** In the hard, pushing case it rises from 77 to 107 N·m. The catalogue 12:1 gearbox allows 65 N·m repeatedly and 88 N·m in an emergency, up to 1,000 times. The hard case breaks both limits. The rubber foot reaches 60 to 66 N·m, right at the repeated limit. A soft foot helps here, but our walking robot needs a stiff one ([STEPPING](STEPPING.md)). A stronger drive would not fix this.
 
 **Tracking is similar inside the drive and mixed over a bus.** Average error under load, 8:1 then 12:1:
 
@@ -159,10 +161,12 @@ Nothing has been bought. One actuator would check the main claim for about **$63
 | Weights | $20 |
 | Load cell and reader | $65 |
 
+**Nobody may be under or within reach of the arm while it is powered or holds a weight.** Fit end stops that catch the weight close below the test position. If the motor weakens or the supply trips, the weight falls. The table [above](#how-much-the-robstride-04-can-really-hold) says a weak motor may not hold it.
+
 1. Bolt it to the plate. Hang 5.9 kg at 0.3 m, which is 17.28 N·m. Hold for an hour. **Pass:** the winding settles less than 70 °C above the room.
 2. Repeat at three spots about 0.1° apart. The worst motor angle returns every 0.32° at the joint, so one spot can look kind by luck.
 3. Swing the unpowered arm with a known weight and time it. This gives the true reflected inertia. **Below 0.13 kg·m² is good on 13 cells. Above 0.25, choose another joint.**
-4. Pull slowly on the load cell to find the force that starts it moving.
+4. Supply off, weight removed, arm at rest: pull slowly on the load cell to find the force that starts it moving.
 
 Prices other than the actuator come from the [measurement plan](../MEASURE.md) or are our estimates. The plate price is a guess.
 
