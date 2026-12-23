@@ -1,6 +1,6 @@
 """Revision E's controller inside the virtual joint: hand calculations, planted mistakes, and every table against its stored result. SPDX-License-Identifier: MIT
 OUR SIMULATION around project code that is executed. Nothing here is about hardware."""
-import ctypes as C, functools, json, math, os, statistics as st, subprocess as sp, sys, types, unittest
+import ctypes as C, functools, json, math, os, subprocess as sp, sys, types, unittest
 from pathlib import Path
 import numpy as np
 from independent.commercial.joint.cases import CASES, JOBS, contract, play, report, work
@@ -197,7 +197,7 @@ class Lists(unittest.TestCase):
     def test_two_stored_rows_again(self):
         """From the frozen copy of the files, or from the live ones while they are the same."""
         d = json.loads((table.HERE / 'results/faults-confirmation.json').read_text()); f = d['made']['files']; at = adapter.OUT / f"frozen-{f['all']}"; at = at if at.exists() else adapter.ROOT if run.files() == f else None
-        if at is None: self.skipTest('the joint has changed since, and the frozen copy is not on this computer')
+        if at is None: self.skipTest('the program files have changed since, and the frozen copy is not on this computer')
         i = run.strikes('confirmation', 8)[1].unit
         for name, case in (('bought', 'strong wrong voltage'), ('best', 'one current sensor dead')):
             r = sp.run([sys.executable, '-B', '-m', run.ME, 'piece', json.dumps(['fault', name, 'confirmation', i, dict(of=run.PLANNED, cases=[case])])], cwd=at, capture_output=True, text=True, check=True); new = next(x for x in json.loads(r.stdout.splitlines()[-1])['rows'] if x['drive'] == name); old = next(x for x in d['rows'] if (x['drive'], x['machine'], x['case']) == (name, i, case))
@@ -223,6 +223,16 @@ class Lists(unittest.TestCase):
         for what, more in (('healthy', ''), ('n1', '-n1'), ('x1', '-x1')):
             d = table.load(what); L = table.healthy(d, more).splitlines()[2:]
             for a, line in zip([a for a in table.ARMS if any(r['drive'] == a + more for r in d['rows'])], L): self.assertTrue(line.endswith('/ ' + table.num(max(r['off_plan_mm'] for r in d['rows'] if r['drive'] == a + more and r.get('off_plan_mm') is not None)) + ' |'), line)
+
+    def test_numbers_in_the_text_of_the_page(self):
+        """The sentences that quote a number no table shows."""
+        page = ' '.join(table.PAGE.read_text().split()); d = table.load('faults'); m = table.missing(d); a = table.false_alarms(); has = lambda s: self.assertIn(s, page)
+        has(f"Of the {m['alarms']} runs that the monitor ended, {m['missing']} were ended by the rule for a **missing record** alone"); has(f"It accounts for {m['cutoff_better']} of the cutoff's gains and {m['cutoff_worse']} of its losses"); has(f"disturbed {a['either']} of {a['machines']} healthy machines,** {a['work']} in ordinary work and {a['stop']} in a planned stop")
+        said = {n: sum(bool(r['spoke']) for r in table.load(n)['rows'] if r['drive'] == f'best-{n}') for n in ('x1', 'n1')}; self.assertEqual(said['x1'], 98); has('an alarm in all 98 healthy runs'); has(f"At 0.145 A it was {said['n1']} of 98")
+        for x, y in ((('bought', 'loop'), '{better} runs, worse in {worse} and tied in {tie}'), (('bought', 'best'), '{better} better, {worse} worse, {tie} tied'), (('loop', 'wired'), "Revision E's own loop:** {better} better, {worse} worse"), (('wired', 'best'), 'on balance:** {better} better, {worse} worse')): has(y.format(**table.compare(d, *x, lambda r: table.group(r) != 'holder')))
+        n = [sum(table.bad(r) for r in d['rows'] if r['drive'] == a and r['machine'] == 47107 and table.group(r) != 'holder') for a in table.ARMS]; has(f'that machine alone gives {min(n)} to {max(n)} of the bad runs')
+        self.assertEqual({r['machine'] for r in d['rows'] if r['outcome'] == 'spoiled'}, {47104}); self.assertEqual(sum(r['outcome'] == 'spoiled' for r in d['rows']), 4 * (len(CASES) - 1)); r = next(r for r in d['rows'] if (r['drive'], r['machine'], r['case']) == ('bought', 47100, 'one current sensor drifts')); self.assertEqual([round(r[k]) for k in ('wrong_mm', 'off_before_mm', 'noticed_ms')], [398, 4, 449])
+        e = [r['believed_r_error'] for r in json.loads((table.HERE / 'results/why.json').read_text())['rows']]; self.assertEqual((round(-100 * min(e)), round(-100 * max(x for x in e if x < 0)), [round(100 * x) for x in e if x > 0]), (31, 13, [20])); has('believed 13 to 31 % too little resistance')
 
     def test_page(self):
         """Every table of the page is what the stored results give."""

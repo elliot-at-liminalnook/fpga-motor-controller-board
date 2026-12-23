@@ -105,6 +105,31 @@ def seen(d):
     return '\n'.join(L)
 
 
+def limits(d):
+    """Bad runs of every drive at three limits for "far"."""
+    L = head('A stop counts as bad beyond', *(NAME[a] for a in ARMS))
+    for mm in (20., 25., 30.): L.append(row(f'{mm:.0f} mm' + (', the joint\'s own limit' if mm == 25 else ''), *(sum(bad(r, mm) for r in d['rows'] if r['drive'] == a and usable(r) and group(r) != 'holder') for a in ARMS)))
+    return '\n'.join(L)
+
+
+def earlier():
+    """The first scoring, on other machines and an earlier state of the joint, with its frozen-program rows as they were corrected then."""
+    f = lambda n: json.loads((HERE / 'results/earlier-joint' / f'{n}-confirmation.json').read_text())['rows']; key = lambda r: (r['drive'], r['case'], r['machine']); new = {key(r): r for r in f('frozen')}; return dict(rows=[new.get(key(r), r) for r in f('faults') if r['case'] != APART])
+
+
+def twice(d):
+    """Both scorings, counted by today's rules over the faults that both have."""
+    e = earlier(); both = {r['case'] for r in e['rows']} & {r['case'] for r in d['rows']}; L = head('Comparison', 'First machines: better / tie / worse', 'New machines', 'Machines better / worse, first', 'New', 'Both', 'Chance, both')
+    for a, b in STEPS:
+        x, y = (compare(z, a, b, lambda r: group(r) != 'holder' and r['case'] in both) for z in (e, d)); p, q = (x[k] + y[k] for k in ('machines_better', 'machines_worse')); c = sign_test(p, q); L.append(row(WHAT[a, b], *(f"{z['better']} / {z['tie']} / {z['worse']}" for z in (x, y)), *(f"{z['machines_better']} / {z['machines_worse']} of {z['machines']}" for z in (x, y)), f"{p} / {q} of {x['machines'] + y['machines']}", f'{c:.2f}' if c >= .005 else f'{c:.4f}'))
+    return '\n'.join(L)
+
+
+def false_alarms():
+    """Healthy machines, of all, that the monitor of the best design disturbed in ordinary work or in a planned stop."""
+    a, b = load('healthy')['rows'], load('stops')['rows']; m = lambda rows, f: {r['machine'] for r in rows if r['drive'] == 'best' and f(r)}; return dict(work=len(m(a, lambda r: r['spoke'])), stop=len(m(b, lambda r: r['spoke'])), either=len(m(a, lambda r: r['spoke']) | m(b, lambda r: r['spoke'])), machines=len(m(a, lambda r: True)))
+
+
 def cutoff(d):
     """The same runs with and without the cutoff, at three limits for "far"."""
     L = head('A stop counts as bad beyond', 'Bad runs without a cutoff', 'With it', 'Cutoff better', 'Cutoff worse', 'Machines better / worse')
@@ -199,7 +224,7 @@ def fill():
 
 
 def blocks(stream='confirmation'):
-    f = load('faults', stream); b = dict(totals=totals(f), first=first(f), steps=steps(f), single=single(f), seen=seen(f), cutoff=cutoff(f), groups=groups(f), same_help=differ(f, 'bought', 'loop'), own_best=differ(f, 'bought', 'best')); has = lambda n: (HERE / 'results' / f'{n}-{stream}.json').exists()
+    f = load('faults', stream); b = dict(totals=totals(f), first=first(f), steps=steps(f), single=single(f), seen=seen(f), limits=limits(f), twice=twice(f), cutoff=cutoff(f), groups=groups(f), same_help=differ(f, 'bought', 'loop'), own_best=differ(f, 'bought', 'best')); has = lambda n: (HERE / 'results' / f'{n}-{stream}.json').exists()
     for n, k, g in (('healthy', 'healthy', healthy), ('warm', 'healthy', warm), ('stops', 'stops', stops), ('n1', 'n1', lambda d: healthy(d, '-n1')), ('x1', 'x1', lambda d: healthy(d, '-x1')), ('loud', 'loud', lambda d: loud(d, f)), ('alone', 'alone', alone), ('believed', 'believed', believed)):
         if has(k): b[n] = g(load(k, stream))
     if stream == 'confirmation' and (HERE / 'results/why.json').exists(): b['why'] = why_table(json.loads((HERE / 'results/why.json').read_text()))
@@ -210,6 +235,6 @@ if __name__ == '__main__' and sys.argv[1:] == ['fill']: fill()
 elif __name__ == '__main__':
     s = sys.argv[1] if len(sys.argv) > 1 else 'confirmation'
     for n, t in blocks(s).items(): print(f'## {n}\n\n{t}\n')
-    print('spoiled by a false stop', spoiled(load('faults', s)), '\nalarms', alarms(load('faults', s)), '\nmissing record', missing(load('faults', s)))
+    print('spoiled by a false stop', spoiled(load('faults', s)), '\nalarms', alarms(load('faults', s)), '\nmissing record', missing(load('faults', s)), '\nfalse alarms', false_alarms())
     for n in ('healthy', 'n1', 'x1'):
         if (HERE / 'results' / f'{n}-{s}.json').exists(): print(n, *why(load(n, s)), sep='\n  ')
