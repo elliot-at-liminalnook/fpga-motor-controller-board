@@ -5,6 +5,7 @@ import subprocess
 BASE = 'a16aeba982c757b4c649875311ef08153294c5ba'
 ROOT = Path(__file__).resolve().parents[1]
 # Revision E may update shared narrative and guidance. Older plans stay frozen.
+# site/ holds the source of getairunning.com, added 2026-12-23. No study reads it.
 SHARED = frozenset(name + '.md' for name in (
     'AGENTS', 'CLAUDE', 'README', 'DECISIONS', 'PRODUCT-VISION', 'REQUIREMENTS',
     'ROADMAP', 'ARCHITECTURE', 'STATUS', 'VERIFICATION', 'REV-E-PLAN'))
@@ -16,7 +17,7 @@ def git(*args):
 
 def unexpected(files):
     return sorted(p for p in files if p and p not in SHARED
-                  and not p.startswith(('reve/', 'docs/rev-e/')))
+                  and not p.startswith(('reve/', 'docs/rev-e/', 'site/')))
 
 
 def verify():
