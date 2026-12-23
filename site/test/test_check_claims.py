@@ -26,7 +26,7 @@ class Claims(unittest.TestCase):
     def test_planted_changes_are_noticed(self):
         gears = copy.deepcopy(self.gears)
         next(t for t in gears if t['design'] == 'robust' and C.caught(t['jobs']['7']))['jobs']['7']['slide_mm'] = 5
-        self.assertEqual(self.differ(self.rows, gears, self.slides), ['Sliding objects it caught'])
+        self.assertEqual(self.differ(self.rows, gears, self.slides), ['Lifted objects that then slid, and were caught'])
         for score, name in (('step', 'Simulated hands that changed a strong grip by 1 gram-force'),
                             ('complete', 'Hands that also kept their total force on target')):
             rows = copy.deepcopy(self.rows)
@@ -35,6 +35,13 @@ class Claims(unittest.TestCase):
             self.assertEqual(self.differ(rows, self.gears, self.slides), [name])
         self.assertEqual(self.differ(self.rows, self.gears, self.slides[1:]),
                          ['Slides an earlier design noticed', 'Slides that design fully recovered'])
+
+    def test_objects_never_lifted_are_not_slides(self):
+        """The mistake found on 2026-12-23: 10 of the 32 recorded slides had failed the lift."""
+        jobs = [t['jobs'] for t in self.gears if t['design'] == 'robust']
+        self.assertEqual(sum(j['7'].get('moved', 0) for j in jobs), 32)
+        self.assertEqual(sum(j['7'].get('moved', 0) for j in jobs if not j['6']['success']), 10)
+        self.assertEqual(C.slip(self.gears), (110, 120, 3, 22))
 
     def test_stored_verdicts_agree(self):
         for t in self.gears:

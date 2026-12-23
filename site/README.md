@@ -27,7 +27,7 @@ Results live in `src/results.json`. Each one needs its limits and a source. Revi
 
 ## The live site
 
-Put live 2026-12-23 as version `411be054-e6f6-4240-b70a-0259d168a81d` of the Cloudflare Worker `getairunning`. The version before it, from 2026-12-21, is `aa7fdada-0530-457c-905b-890abacd0ef9`. The first rewrite is `d83f9f3f-204b-43cc-b30f-808dc5a9d35f`. The old business pages are `c274d9c9-8c50-4e84-b3be-e28d6070c6cc`.
+Put live 2026-12-23 as version `b7cd9470-3a22-40c3-8a44-e73bcc3779fd` of the Cloudflare Worker `getairunning`. It corrected the slip result of `411be054-e6f6-4240-b70a-0259d168a81d`, put live earlier that day. The version from 2026-12-21 is `aa7fdada-0530-457c-905b-890abacd0ef9`. The first rewrite is `d83f9f3f-204b-43cc-b30f-808dc5a9d35f`. The old business pages are `c274d9c9-8c50-4e84-b3be-e28d6070c6cc`.
 
 `worker.js` does more than serve pages:
 

@@ -10,11 +10,13 @@ Get AI Running designs electronics and software that help robots handle everyday
 
 An AI can choose the right grasp and still drop the object if the hand can't react in time.
 
-In simulation, a low-cost two-finger gripper lifted 110 of 120 objects. Then we made each object suddenly more slippery. Of the 32 that started to slide, **it caught three**.
+In simulation, a low-cost two-finger gripper lifted 110 of 120 objects. When we made those objects suddenly more slippery, 22 started to slide. **It caught three**.
 
 Noticing the slide isn't enough. An earlier design noticed 40 of 46 slides and fully recovered none. Finger travel, squeeze limits, fingertip material and motor response all limit each other. Some of the difficulty may come from our own test rules. The two results use different designs and objects, so they don't measure progress from one to the other.
 
-Read the [32-slide test](docs/rev-d/COMMERCIAL.md) or the [46-slide test](docs/rev-c/force/affordable/INTEGRATION.md). If you have an idea, [email us](mailto:hello@getairunning.com?subject=Catching%20a%20slipping%20object).
+The low-cost gripper's report counts 32 slides. Ten of those were objects it had already failed to lift, so we leave them out here. Ten of the earlier design's 46 had also failed the lift.
+
+Read the [low-cost gripper test](docs/rev-d/COMMERCIAL.md) or the [earlier test](docs/rev-c/force/affordable/INTEGRATION.md). If you have an idea, [email us](mailto:hello@getairunning.com?subject=Catching%20a%20slipping%20object).
 
 ## Check our numbers
 
@@ -35,7 +37,7 @@ It recounts these results from the recorded trials:
 | Simulated hands that changed a strong grip by one gram-force, about the weight of a paper clip | 24 of 24 |
 | Hands that also kept their total force on target | 19 of 24 |
 | Objects a low-cost gripper lifted | 110 of 120 |
-| Sliding objects it caught | 3 of 32 |
+| Lifted objects that then slid, and were caught | 3 of 22 |
 | Slides an earlier design noticed | 40 of 46 |
 | Slides that design fully recovered | 0 of 46 |
 

@@ -56,10 +56,10 @@
    ],
    [
     "missed",
-    "3 of 32",
+    "3 of 22",
     "Catch something that’s slipping",
-    "Our low-cost hand lifted 110 of 120 objects and placed 88 of 120. It caught just three of the 32 that started to slide.",
-    "This is a cheaper hand than the one in the paper clip test.",
+    "Our low-cost hand lifted 110 of 120 objects and placed 86 of 120. When we made the lifted objects suddenly more slippery, 22 started to slide and it caught just three.",
+    "This is a cheaper hand than the one in the paper clip test. The full write-up counts 32 slides, including ten objects the hand had already failed to lift.",
     "D",
     "docs/rev-d/COMMERCIAL.md"
    ],

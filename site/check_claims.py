@@ -39,10 +39,14 @@ def caught(t):
 
 
 def slip(trials):
-    """Lifted, tried, caught and sliding objects for the 100:1 gripper (named "robust" in the records)."""
+    """Lifted, tried, caught and sliding objects for the 100:1 gripper (named "robust" in the records).
+
+    Slides count only objects the gripper had lifted. The write-up counts 32 slides,
+    which includes 10 objects that had already failed the lift. Fixed 2026-12-23.
+    """
     jobs = [t['jobs'] for t in trials if t['design'] == 'robust']
-    return (sum(j['6']['success'] for j in jobs), len(jobs),
-            sum(caught(j['7']) for j in jobs), sum(j['7'].get('moved', 0) for j in jobs))
+    held = [j['7'] for j in jobs if j['6']['success']]
+    return len(held), len(jobs), sum(map(caught, held)), sum(t.get('moved', 0) for t in held)
 
 
 def earlier(trials):
@@ -67,7 +71,7 @@ def report(rows, gears, slides):
         ('Simulated hands that changed a strong grip by 1 gram-force', grip(rows, 'step'), (24, 24)),
         ('Hands that also kept their total force on target', grip(rows, 'complete'), (19, 24)),
         ('Objects a low-cost gripper lifted', (lifted, tried), (110, 120)),
-        ('Sliding objects it caught', (saved, slid), (3, 32)),
+        ('Lifted objects that then slid, and were caught', (saved, slid), (3, 22)),
         ('Slides an earlier design noticed', (noticed, faced), (40, 46)),
         ('Slides that design fully recovered', (full, faced), (0, 46)),
     ]
