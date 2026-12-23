@@ -1,7 +1,7 @@
 """Does the time step of the scored runs (40 us) change a verdict? The same machines again with a quarter of it. OUR SIMULATION on 'tune' machines. SPDX-License-Identifier: MIT
 
-    python3 -B -m independent.commercial.studies.landcatch.step"""
-import json
+    python3 -B -m independent.commercial.studies.landcatch.step SPEED      one part;  ... step join"""
+import json, sys
 import numpy as np
 from . import built, model as M, study as S
 SETS = {c: c for c in ('planned brake', 'planned brake + rubber block', 'windings + rubber block', 'windings + spring + rubber block', 'damper + rubber block')} | {built.NAME: built.FIT}
@@ -17,5 +17,6 @@ def compare(name, v, units=range(48)):
 
 
 if __name__ == '__main__':
-    r = [compare(n, v) for v in (1.8, 2.4, 3.0) for n in SETS]; (M.HERE / 'results/step.json').write_text('[\n' + ',\n'.join(json.dumps(x) for x in r) + '\n]\n')
+    if sys.argv[1] != 'join': v = float(sys.argv[1]); (M.OUT / 'parts' / f'step-{v}.json').write_text(json.dumps([compare(n, v) for n in SETS])); sys.exit()
+    r = [x for f in sorted((M.OUT / 'parts').glob('step-*.json')) for x in json.loads(f.read_text())]; (M.HERE / 'results/step.json').write_text('[\n' + ',\n'.join(json.dumps(x) for x in r) + '\n]\n')
     for x in r: print(*x.values())

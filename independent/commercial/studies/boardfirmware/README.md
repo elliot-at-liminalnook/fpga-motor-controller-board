@@ -24,3 +24,5 @@ Quick check: `independent/commercial/bin/light python3 -B -m unittest independen
 **Choices without a source** (ours): converter ranges 66 V, 330 A in total, 6.6 V, 40 V and 20 V, so the board needs dividers and amplifiers with those ranges. Bus number 0x60 for the board, drives 1 to 4. The button must be held for 100 ms and released for 20 ms, and the press is forgotten after 10 s. A drive with nobody asking for its brake goes back to reset after 10 s.
 
 **Clock settings, timer modes and register offsets** follow ST RM0440 Rev 9; the section is named at each line. The angle chip's frame is MA600 Rev 1.0 table 25.
+
+**Confirmation machines** were opened on 2026-12-23 at 18:52 UTC, six machines, for `injoint.py` only. No rule or limit was changed after a look at them. The program had been compared on three development machines before. The virtual joint was not final then (`build/JOINT_READY` missing); `results/injoint.json` holds the hashes of the joint it ran with. If the joint changes, run `run_all.sh joint` again.

@@ -197,6 +197,13 @@
   "hand_ms": 27.0,
   "bytes": 108
  },
+ "program_sha256": "eb887d1ef8158c2322518e034ff1b6f42562373d8ccab3cfbd43286c5eb4bea4",
+ "restarts": {
+  "moments": 392,
+  "steps": 700,
+  "drive_let_go": 0,
+  "brake_ordered_open": 0
+ },
  "before_the_repair": [
   {
    "moment": "before the first start, the robot computer keeps asking",
@@ -206,9 +213,16 @@
    "bits": 8032,
    "brake_ordered_open": 0,
    "which": [],
-   "drive_let_go": 1,
+   "drive_let_go": 8,
    "let_go": [
-    "branch go bit 0"
+    "branch go bit 0",
+    "branch go bit 1",
+    "branch go bit 2",
+    "branch go bit 3",
+    "branch go bit 4",
+    "branch go bit 5",
+    "branch go bit 6",
+    "branch go bit 7"
    ],
    "alive_pin_stopped": 0
   },
@@ -218,15 +232,21 @@
    "steps": 700,
    "change": "memory bit turned once",
    "bits": 8032,
-   "brake_ordered_open": 2,
+   "brake_ordered_open": 1,
    "which": [
-    "branch ack",
-    "branch go"
+    "branch ack"
    ],
-   "drive_let_go": 2,
+   "drive_let_go": 9,
    "let_go": [
     "branch ack bit 0",
-    "branch go bit 0"
+    "branch go bit 0",
+    "branch go bit 1",
+    "branch go bit 2",
+    "branch go bit 3",
+    "branch go bit 4",
+    "branch go bit 5",
+    "branch go bit 6",
+    "branch go bit 7"
    ],
    "alive_pin_stopped": 0
   }

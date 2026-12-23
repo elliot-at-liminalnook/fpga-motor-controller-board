@@ -4,6 +4,7 @@
     ... numbers sweep       a drifted force sensor, stiffer grease: results/sweep.json
     bin/light ... numbers score       rows of `study score` -> results/score.json
     bin/light ... numbers dev         development recordings: what each rule adds, results/dev.json
+    bin/light ... numbers agree       small model against the big one, results/agree.json
     bin/light ... numbers page        prints the tables of the page"""
 import collections, concurrent.futures as cf, json, math, statistics as st, sys, time
 import numpy as np
@@ -69,6 +70,18 @@ def drifted(H, c, offs=(-6., -4., -2., 2., 4., 6.)):
     return out
 
 
+TIGHT = (dict(gap=1.5, gap_share=.15, gap_acc=.05, gap_sum=1.), dict(gap=2., gap_share=.2, gap_acc=.08, gap_sum=1.))      # limits healthy work does come close to, so that the two models can be compared at all
+
+
+def agree(d):
+    """Is the small model as close to an alarm as the big one? Same development machines, jobs and states. The maker's code is executed only in the big one."""
+    _, H = offline.load(d); g, q = NAMES.index('force and motor torque disagree'), NAMES.index('torque far from the plan'); H = [x for x in H if not x[0]['stopped']]; out = dict(stamp(), directory=d.name, runs=len(H), machines=len({r['machine'] for r, _ in H}), limits=[])
+    for t in TIGHT:
+        c = {**t, 'torque': chosen()['torque']}; a = np.array([R.over(h, c)[1] for _, h in H]); b = np.array([quick.run(quick.joint(quick.machine('development', r['machine'], r['state'])), c, *quick.job(r['job']))['near'] for r, _ in H])
+        out['limits'].append(dict(t, correlation=float(np.corrcoef(a[:, g], b[:, g])[0, 1]), big_99=float(np.quantile(a[:, g], .99)), small_99=float(np.quantile(b[:, g], .99)), big_most=float(a[:, g].max()), small_most=float(b[:, g].max()), torque_big=float(a[:, q].max()), torque_small=float(b[:, q].max())))
+    save('agree', out); return out
+
+
 def frozen_force(H, c, seed=2):
     """The force sensor freezes at a random moment of healthy work: how often does the new rule stop the joint? A frozen sensor is a broken sensor, so this stop is wanted by some and a nuisance to others."""
     g = np.random.default_rng(seed); n = stopped = 0
@@ -118,6 +131,7 @@ if __name__ == '__main__':
     if a == 'hours': hours()
     elif a == 'sweep': sweep()
     elif a == 'dev': print(json.dumps(dev(sorted(R.OUT.glob('dev2-*'), key=lambda p: p.stat().st_mtime)[-1]), indent=1))
+    elif a == 'agree': print(json.dumps(agree(sorted(R.OUT.glob('dev2-*'), key=lambda p: p.stat().st_mtime)[-1]), indent=1))
     elif a == 'score': score(sorted(R.OUT.glob('score-*'), key=lambda p: p.stat().st_mtime)[-1])
     elif a == 'page':
         from . import page

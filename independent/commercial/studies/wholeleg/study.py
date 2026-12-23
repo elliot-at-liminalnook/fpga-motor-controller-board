@@ -173,6 +173,12 @@ def table(name='fault-confirmation', sound='well-confirmation'):
     out['healthy'] = '\n'.join(t); return out
 
 
+def fill(text, t):
+    """The page with the text between <!-- name --> and the next <!-- end --> replaced by table `name`. Every table must have its place."""
+    for k, v in t.items():
+        a = text.index(f'<!-- {k} -->') + len(f'<!-- {k} -->'); b = text.index('<!-- end -->', a); text = text[:a] + '\n' + v + '\n' + text[b:]
+    return text
+def page(): p = native.TOP.parents[1] / 'docs/independent-commercial/topics/WHOLELEG.md'; p.write_text(fill(p.read_text(), table()))
 def show(*a): [print(f'<!-- {k} -->\n{v}\n<!-- end -->\n') for k, v in table(*a).items()]
 
 

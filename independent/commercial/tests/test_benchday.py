@@ -143,7 +143,38 @@ class Judging(unittest.TestCase):
     def test_the_stop_board_must_not_cover_for_a_deaf_drive(self):
         """Selection machines 5138 and 5139: the drive ignored silence, our stop board stopped the joint after 51.75 ms, and the kit said "the advice stands" although the prediction was wrong. The drive alone needs 20 ms at most from the last order; 25 ms allows for the probe."""
         o = dict(answer='PASS', marks={}, seen=[], suspects=[], prediction='WRONG'); self.assertIn('OVERTURNED', judge.advice(o, dict(silent_off_ms=51.75), [])[0]); a = judge.advice(o, dict(silent_off_ms=18.5), [])[0]; self.assertNotIn('stands', a); self.assertIn('prediction', a)
+    def test_an_uneven_ratio_is_named(self):
+        """Selection machine 5126: friction that changes round the turn made the ratio read 13.7 with a range of 2.9. The day stopped, rightly, but the kit gave no reason."""
+        out = judge.suspects(dict(why=dict(first='gear ratio reads 13.7, the label says 15')), dict(ratio=(13.7, 2.9)), {}, {}, dict(ratio='CANNOT TELL')); self.assertEqual(out[0][1][0], 'other form')
+        self.assertEqual(judge.suspects(dict(why=dict(first='gear ratio reads 12.0, the label says 15')), dict(ratio=(12., .2)), {}, {}, dict(ratio='OUTSIDE'))[0][1], ['wrong gear'])
     def test_draws_differ_and_repeat(self): a, b = (hidden.draw('development', 7, 'weak brake') for _ in (0, 1)); self.assertEqual(a, b); self.assertLess(a['value'], 3.6)
+
+
+class Published(unittest.TestCase):
+    """The page against the stored results."""
+    @classmethod
+    def setUpClass(c):
+        if not (HERE / 'results/confirmation.json').exists(): raise unittest.SkipTest('no confirmation result yet')
+        c.r, c.dev, c.sel = (json.loads((HERE / f'results/{s}.json').read_text()) for s in ('confirmation', 'development', 'selection')); c.frozen = json.loads((HERE / 'results/frozen.json').read_text())
+    def test_page_tables_come_from_the_result(self): from independent.commercial.studies.benchday import report; t = PAGE.read_text(); self.assertEqual(report.place(t, report.tables()), t); [self.assertNotIn(w, t) for w in ('HEADLINE', 'LEAD\n', 'NOTES')]
+    def test_rules_were_frozen_first(self):
+        import hashlib; [self.assertEqual(hashlib.sha256((HERE / n).read_bytes()).hexdigest(), h, f'{n} changed after the confirmation machines were drawn: draw new ones') for n, h in self.frozen['rules'].items()]
+    def test_every_listed_machine_is_scored_once(self):
+        want = [x.split(' ', 1) for x in self.frozen['machines']]; self.assertEqual(sorted((int(n), k) for n, k in want), sorted((x['unit'], x['kind']) for x in self.r['rows'])); self.assertTrue(all(x['sha_as_announced'] for x in self.r['rows']))
+    def test_sets_are_apart(self): u = [{x['unit'] for x in r['rows']} for r in (self.dev, self.sel, self.r)]; self.assertFalse(u[0] & u[1] or u[0] & u[2] or u[1] & u[2])
+    def test_counts_again_by_hand(self):
+        """Right means |value - truth| within the stated half width, counted again here from the rows."""
+        bad = {x['unit'] for x in self.r['rows'] for v in x['values'].values() if (v['truth'] < v['value'] - v['half'] if v['at_least'] else abs(v['value'] - v['truth']) > v['half'])}; self.assertEqual(len(bad), self.r['summary']['machines_with_a_wrong_value']['bad'])
+
+
+class Live(unittest.TestCase):
+    def test_a_sealed_machine_answers_and_does_not_talk(self):
+        """0.1 simulated seconds: the maker's control source executed behind the pipe. The arm hangs still, the supply reads what was planted, and only allowed keys come back."""
+        if not build.SO.exists(): self.skipTest('library not built: python3 -B -m independent.commercial.studies.benchday.build')
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            m = hidden.draw('development', 1, 'weak brake'); link = kit.Pipe(hidden.seal(d, 'sealed', m)[0]); s = kit.Session(link); L = s.do('look'); link.close()
+        self.assertIsNone(L.why); self.assertAlmostEqual(float(np.median(L.volt)), m['more']['bench_v'], delta=.25); self.assertAlmostEqual(s.zero[1], fits.HANG, delta=.01); self.assertFalse(np.any(L.fault))
 
 
 if __name__ == '__main__': unittest.main()

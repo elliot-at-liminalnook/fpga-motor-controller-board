@@ -63,29 +63,33 @@ class Sums(unittest.TestCase):
 @unittest.skipUnless(READY, 'the joint\'s firmware library is not built: python3 -B -m independent.commercial.joint.image.build')
 class Handover(unittest.TestCase):
     def test_a_good_brake_gets_the_arm(self):
-        r = go(end=.45); self.assertEqual(r.states, ['let go']); self.assertLess(mm(r), 1.); self.assertEqual(r.trace['j0.gates'][-1], 0.); self.assertNotIn('ignores', words(r))      # the first version was judged too early by the old rule 'drive ignores the stop wire'
+        r = go(end=.55); self.assertEqual(r.states, ['let go']); self.assertLess(mm(r), 1.); self.assertEqual(r.trace['j0.gates'][-1], 0.); self.assertNotIn('ignores', words(r))      # the first version was judged too early by the old rule 'drive ignores the stop wire'
 
     def test_a_dead_brake_does_not(self):
         """How fast the board sees it, by hand: the limit falls by the held torque in 0.1 s, so the missing torque grows evenly and the arm sinks as t^3."""
-        r = go([('no_grip', 'brake', .1, 0.)]); self.assertEqual(r.states, ['keep']); self.assertLess(mm(r), 12.); self.assertEqual(r.trace['j0.gates'][-1], 1.); seen = next(t for t, _, w in r.log if 'sinks' in w) - T0 - hold.SET['wait_s']
+        r = go([('no_grip', 'brake', .1, 0.)], end=.53); self.assertEqual(r.states, ['keep']); self.assertLess(mm(r), 12.); self.assertEqual(r.trace['j0.gates'][-1], 1.); seen = next(t for t, _, w in r.log if 'sinks' in w) - T0 - hold.SET['wait_s']
         load = parts.G * math.cos(.3); jt = parts.J + data.J_ROTOR * 225; t = (6 * hold.SET['motor'] * jt * hold.SET['ramp_s'] / load) ** (1 / 3); rub = data.FRIC[0] + data.FRIC[1] * load; low, high = t + .0023, t + .0023 + hold.SET['ramp_s'] * rub / load + .004
         self.assertTrue(low <= seen <= high, (low, seen, high))      # without and with the gear's friction, order and answer 2.3 ms, a few ms of reading
 
     def test_the_second_holder_takes_over(self):
         """The motor's brake is dead. The arm sinks a little, the drive takes it back, the holder after the gears closes and gets the arm. Nothing is cut."""
         for n in ('second gear with its own brake', 'brake on a 5:1 belt, mayr Lean 80'):
-            w = parts.WAYS[n]; r = go([('no_grip', 'brake', .1, 0.)], end=.68, way=w, unit=hold.draw(w, 'development', 0)); self.assertEqual(r.states, ['let go'], words(r)); self.assertEqual(r.trace['j0.gates'][-1], 0.); self.assertLess(mm(r), 400 * (hold.SET['arm'] + parts.sink(w)) + 8.); self.assertNotIn('cut', words(r))
+            w = parts.WAYS[n]; r = go([('no_grip', 'brake', .1, 0.)], end=.85, way=w, unit=hold.draw(w, 'development', 0)); self.assertEqual(r.states, ['let go'], words(r)); self.assertEqual(r.trace['j0.gates'][-1], 0.); self.assertLess(mm(r), 400 * (hold.SET['arm'] + parts.sink(w)) + 8.); self.assertNotIn('cut', words(r))
 
     def test_two_dead_holders_are_not_called_good(self):
         """Neither brake closes. With room for the second holder's play the ramp ended before the arm had sunk that far, and the board said 'the arm stays' on 3 of 5 development machines. It must keep the drive and call for help."""
-        w = parts.WAYS['second gear with its own brake']; r = go([('no_grip', 'brake', .1, 0.), ('holder_dead', 'board', .1, 0.)], end=.85, way=w, unit=hold.draw(w, 'development', 0)); self.assertEqual(r.states, ['keep'], words(r)); self.assertEqual(r.trace['j0.gates'][-1], 1.); self.assertLess(mm(r), 60.)
+        w = parts.WAYS['second gear with its own brake']; r = go([('no_grip', 'brake', .1, 0.), ('holder_dead', 'board', .1, 0.)], end=1., way=w, unit=hold.draw(w, 'development', 0)); self.assertEqual(r.states, ['keep'], words(r)); self.assertEqual(r.trace['j0.gates'][-1], 1.); self.assertLess(mm(r), 60.)
+
+    def test_a_ringing_arm_is_not_a_sinking_arm(self):
+        """Development machines 1, 5 and 7: a good brake, and the arm rings on its gear. The first versions gave up, and cut the branch of the neighbours too."""
+        for s in [study.strikes('development', 8, 0)[u] for u in (1, 5, 7)]: r = study.Bay('development', s).go(study.NEW, stop=s.t, end=s.t + .4); self.assertEqual(r.states, ['let go'], words(r)); self.assertNotIn('cut', words(r))
 
     def test_other_stops_are_untouched(self):
         a, b = (go([('hang', 'drive', T0, 0.)], stop=False, end=.32, handover=h) for h in (False, True)); self.assertTrue(np.array_equal(a.trace['j0.q'], b.trace['j0.q'])); self.assertEqual(a.log, b.log)
 
     def test_a_drive_that_breaks_while_it_keeps_the_arm(self):
         """The hold for help must not keep a faulty drive powered."""
-        r = go([('no_grip', 'brake', .1, 0.), ('enc_freeze', 'drive', .37, 0.), ('wrong_volts', 'drive', .37, 1.)], end=.42); t = r.trace['t']; off = t[(t > .37) & (r.trace['j0.gates'] < .5)]; self.assertTrue(len(off)); self.assertLess(off[0] - .37, .025)
+        r = go([('no_grip', 'brake', .1, 0.), ('enc_freeze', 'drive', .5, 0.), ('wrong_volts', 'drive', .5, 1.)], end=.55); t = r.trace['t']; off = t[(t > .5) & (r.trace['j0.gates'] < .5)]; self.assertTrue(len(off)); self.assertLess(off[0] - .5, .025)
 
 
 class Page(unittest.TestCase):

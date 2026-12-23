@@ -19,7 +19,7 @@ class Small(unittest.TestCase):
     def setUpClass(cls): cls.crowd, cls.cfg, cls.ran = emulate.crowd('answers', 1); cls.stop = []; _, b = tapes.run('drive program stops', tape=cls.stop); cls.one = b.p.cfg
 
     def test_the_angle_pulse_may_always_come_in_the_other_half_millisecond(self):
-        self.assertEqual(play(self.crowd, cfg=self.cfg).stage(), 'run'); self.assertEqual(play(self.crowd, ('SB_OLD_PHASE',), self.cfg).stage(), 'ready')
+        self.assertEqual(play(self.crowd, cfg=self.cfg).stage(), 'run'); self.assertEqual(play(self.crowd, ('SB_OLD_PHASE',), self.cfg).stage(), 'reset')
 
     def test_one_wrong_bit_does_not_undo_a_stop(self):
         k = next(i for i in range(2200, 2300) if play(self.stop, cfg=self.one, upto=i).stage() == 'reset') + 5

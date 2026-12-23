@@ -59,6 +59,7 @@ def suspects(d, v, a, fact, marks):
     ends = lambda s: stopped(s) and 'gear ratio' not in why[s]
     if ends('first'): out.append(('first move ended: ' + why['first'], ['swapped lead', 'brake does not open', 'loose magnet']))
     if bad('ratio') or ('ratio' in v and abs(v['ratio'][0] / NAME['ratio'] - 1) >= .03 and v['ratio'][1] < .03 * NAME['ratio']): out.append((f"motor turns {v['ratio'][0]:.1f} times for one joint turn", ['wrong gear']))
+    elif 'gear ratio' in str(why.get('first')): out.append(('the joint follows the motor unevenly', ['other form', 'slipping coupling', 'wrong gear']))
     elif not stopped('first') and why.get('first', '') is None and ('ratio' not in v or v['ratio'][1] >= .03 * NAME['ratio']): out.append(('the joint does not follow the motor', ['slipping coupling', 'swapped lead']))
     if a.get('creep_rad', 0) > P['creep_rad']['most']: out.append((f"motor side and joint side moved {1e3 * a['creep_rad']:.0f} mrad against each other", ['slipping coupling', 'loose magnet']))
     if bad('kt'): out.append(('torque per ampere is off', ['weak magnets', 'loose magnet']))

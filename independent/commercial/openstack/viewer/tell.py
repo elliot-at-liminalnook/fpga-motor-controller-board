@@ -35,7 +35,10 @@ def story(lamps, codes, log, faults=(), asked=None, told=None, n=1):
     out = []; put = lambda t, who, text, joint=None: out.append(dict(t=t, joint=joint if n > 1 else None, who=who, text=text)); begin = min([t for t, _ in faults] + ([asked] if asked is not None else []), default=None); log = [x for x in log if x[2] != 'started']
     for t, f in faults: put(t, 'we broke', 'BROKEN ON PURPOSE: ' + BROKE.get((f.part, f.kind), KINDS.get(f.part, {}).get(f.kind, f.kind).lstrip('* ')) + '. No part of the robot is told.', f.joint)
     if asked is not None: put(asked, 'person', 'Somebody asks for a planned stop.')
-    for t, i, w in log: who, text = LOG.get(w, ('watching board', f'The board notes: {w}.')); put(t, who, text, i)
+    for t, i, w in log:
+        who, text = LOG.get(w, ('watching board', f'The board notes: {w}.'))
+        if w == 'health wire quiet: brake' and [s for a, s in lamps.get(f'j{i or 0}.coil', []) if a < t - 1e-6][-1:] == [0]: who, text = 'timer chips', "The timer on the health wire runs out as well. The brake coil is already off."
+        put(t, who, text, i)
     start = min([begin if begin is not None else 1e9] + [t for t, _, _ in log]) - 1.      # one millisecond of margin: a last pulse comes a little before the fault
     if start > 1e8: return out
     for i in range(n):

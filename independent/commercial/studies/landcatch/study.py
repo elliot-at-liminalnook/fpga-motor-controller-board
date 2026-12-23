@@ -78,7 +78,7 @@ if __name__ == '__main__':
     a = sys.argv[1:]
     if a[0] == 'tune': tune(a[1].split(','))
     elif a[0] == 'pick': cs = list(M.CONCEPTS); i = int(a[1]); table('pick', range(24), cs[i // 4 * 5:i // 4 * 5 + 5], (SPEEDS[i % 4],), (1, 2, 3, 4), f'pick-{i:02d}.json')
-    elif a[0] == 'part': stream, lo, hi, v, kinds, out, *cs = a[1:]; table(stream, range(int(lo), int(hi)), cs, [float(x) for x in v.split(',')], [int(k) for k in kinds.split(',')], out, 4e-5)      # twice the step: a test holds the difference below 0.05 mm
+    elif a[0] == 'part': stream, lo, hi, v, kinds, out, *cs = a[1:]; table(stream, range(int(lo), int(hi)), cs, [float(x) for x in v.split(',')], [int(k) for k in kinds.split(',')], out, 4e-5)      # twice the step: step.py measures what that changes
     elif a[0] == 'healthy': rows = [healthy(a[1], range(int(a[2])), v, c) for c in a[4:] or ['nothing'] for v in SPEEDS]; (M.HERE / 'results' / a[3]).write_text(json.dumps(rows)); [print(r['concept'], r['v'], r['hit'], np.median(r['fold']), max(r['fold']), np.median(r['ground']), max(r['ground']), r['block_J']) for r in rows]
     elif a[0] == 'tuned': rows = [r for f in sorted((M.OUT / 'parts').glob('tune-*.json')) for r in json.loads(f.read_text())]; (M.HERE / 'results/tune.json').write_text('[\n' + ',\n'.join(json.dumps(r) for r in rows) + '\n]\n'); print(len(rows))
     elif a[0] == 'merge': [print(r['concept'], r['v'], KIND[r['kind']], r['n'], r['count'], r['hit_limits'], 'vstop', r['vstop'], 'leg', r['leg'], 'fold', r['fold'], 'amps', r['amps'], 'block', r['block_J'], 'Wh', r['winding_J'], 'brake', r['brake_J'], r['brake_rad_s'], 'err', round(r['err'], 4)) for r in merge(a[1], *a[2:])]

@@ -11,9 +11,10 @@ def free_fold(delay, v):
     p = M.nominal(); m, r = p['MASS'], p['MROT']; return v * delay + M.G * delay**2 * m / (m + r) / 2
 
 
-def pushed_fold(delay, v):
-    """The same with the motor pushing the wrong way at full torque all that time."""
-    p = M.nominal(); m, r = p['MASS'], p['MROT']; return v * delay + (m * M.G + p['FMAX']) / (m + r) * delay**2 / 2
+def pushed_fold(delay, v, foot=.40):
+    """The same with the motor pulling the leg together at full torque all that time. The pull is far more than the foot's weight, so the foot leaves the floor and the leg folds as fast as motor and foot allow:
+    v t + F t^2 / (mu + r) / 2 with mu = body and foot in series. A first version kept the foot on the floor and gave half of this; a test against the simulation found it."""
+    p = M.nominal(); m, r = p['MASS'], p['MROT']; mu = m * foot / (m + foot); return v * delay + p['FMAX'] / (mu + r) * delay**2 / 2
 
 
 def rows(units=range(96)):

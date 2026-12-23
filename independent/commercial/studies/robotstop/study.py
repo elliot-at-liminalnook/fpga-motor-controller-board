@@ -11,7 +11,7 @@ from . import ARM, HERE, WORK, LEG, NAMES, REST0, WIRING, Bot, task, SEEDS
 from . import version
 OUT = HERE / 'results'; AFTER = 4.; LATER = 1.2                                      # s watched after the stop, and after a fall
 RULES = {'carry on': dict(policy='carry'), 'all brake': dict(policy='brake'), 'hold still': dict(policy='hold'), 'settle': dict(policy='settle'), 'settle, crouch': dict(policy='settle', then='sink'), 'settle, lower hands': dict(policy='settle', then='lower'),
-         'settle, finish step': dict(policy='settle', how='finish'), 'settle, undo step': dict(policy='settle', how='undo')}
+         'settle, brake': dict(policy='settle', lock=1.), 'settle fast': dict(policy='settle', haste=1.5), 'settle very fast': dict(policy='settle', haste=2.), 'settle x3': dict(policy='settle', haste=3.), 'settle fast, wide': dict(policy='settle', haste=2., place=1.), 'settle, finish step': dict(policy='settle', how='finish'), 'settle, undo step': dict(policy='settle', how='undo')}
 TASKS = ('stand', 'crouch', 'lift:a', 'lift:b', 'step:a', 'step:b'); DROP = 1.                              # m/s: a hand going down faster than after 50 mm of free fall counts as a dropped load. OUR CHOICE
 
 
@@ -20,8 +20,8 @@ def joints(u, what):
     """Which joints stop. Stepping: every leg joint, both sides. Else one side, drawn by lot."""
     if what == 'step': return [n for n in NAMES[:12]]
     s = ('left', 'right')[pick(u, what, 1).integers(2)]; return [f'{s}_{j}' for j in LEG + (list(ARM) if what == 'lift' else [])]
-def one(b, t0, joint, sort, rule, **k):
-    b.back(); b.strike(t0, joint, sort, **{**RULES[rule], **k})
+def one(b, t0, joint, sort, rule, shove=None, **k):
+    b.back(); shove and b.push(t0 + 2., shove[0], shove[1]); b.strike(t0, joint, sort, **{**RULES[rule], **k})
     try:
         while b.t < t0 + AFTER - 1e-9:
             b.go(min(t0 + AFTER, b.t + .25)); z = b.state()
@@ -30,19 +30,28 @@ def one(b, t0, joint, sort, rule, **k):
     except RuntimeError as e: z = b.state(); err = str(e)
     r = {a: round(z[c], 3) for a, c in dict(hv='hand_v', hd='hand_down', sink='hand_sink', bv='body_v', fv='foot_v', J='work_j', trips='trips', tilt='tilt_max', slip='slipped', reach='reach', hit='hit_v', head='head_v', nm='leg_nm').items()}
     return r | dict(fell=round(z['fell'] - t0, 3) if z['fell'] >= 0 else None, end=round(z['tilt'], 3), v=round(z['speed'], 3)) | ({} if not err else dict(cut_short=round(z['t'] - t0, 3)) if z['fell'] >= 0 else dict(error=err))      # cut_short: the drive model gave up while the fallen robot thrashed
-def moment(u, what, n=0): a, b = task(what)[5]; return REST0 + float(pick(u, what, 2 + n).uniform(a, b))
+def moment(u, what, n=0, want=None):
+    a, b = task(what)[5]; g = pick(u, what, 2 + n)
+    while True:
+        t = REST0 + float(g.uniform(a, b))
+        if want is None or phase(what, t) == want: return t
+def role(what, t, j):
+    """Of a leg joint: is its foot in the air, does it carry the robot alone, or do both feet stand?"""
+    R, pdt, *_ = task(what); r = R[int((t - REST0) / pdt)]; me = NAMES.index(j) // 6
+    if NAMES.index(j) >= 12: return 'arm'
+    return 'both stand' if 0 < r[55] < 1 else 'carrying leg' if (r[55] == 1) == (me == 0) else 'lifted leg'
 def phase(what, t):
     R, pdt, *_ = task(what); r = R[int((t - REST0) / pdt)]; return 'air' if r[59] > 1e-4 or r[65] > 1e-4 else 'one foot loaded' if r[55] in (0., 1.) else 'both feet'
 def robot(a):
     """Everything one robot goes through at one task: [(joint, sort, rule, wiring, ...)] -> rows."""
-    u, what, sorts, rules, wirings, n, more = a; what, _, half = what.partition(':'); t0 = moment(u, what, n); b = Bot(what, u); out = []
+    u, what, sorts, rules, wirings, n, more = a; what, _, half = what.partition(':'); t0 = moment(u, what, n, more.get('phase')); b = Bot(what, u); out = []
     if not b.go(t0 - .004, stop=True): return [dict(u=u[1], task=what, sound=False)]
     b.save()
     js = more.get('joints') or joints(u, what); js = js[:6] if half == 'a' else js[6:] if half == 'b' else js
     for j in js:
         for s in sorts:
             for w in wirings:
-                for r in rules: out.append(dict(u=u[1], task=what, t0=round(t0, 3), phase=phase(what, t0), joint=j, sort=s, wiring=w, rule=r, **one(b, t0, j, s, r, wiring=w, **more.get('strike', {}))))
+                for r in rules: out.append(dict(u=u[1], task=what, t0=round(t0, 3), phase=phase(what, t0), role=role(what, t0, j), joint=j, sort=s, wiring=w, rule=r, **one(b, t0, j, s, r, wiring=w, **(dict(shove=(more['shove'], (0, 90, 180, 270)[u[1] % 4])) if 'shove' in more else {}), **more.get('strike', {}))))
     return out
 
 
@@ -74,7 +83,17 @@ def show(rows, *keys):
 
 
 MAIN = ('carry on', 'all brake', 'hold still', 'settle', 'settle, crouch', 'settle, lower hands')
-PARTS = dict(rules=dict(sorts=('frozen',), rules=MAIN, wirings=('one per limb',)))
+PARTS = dict(
+    air=dict(sorts=('frozen',), rules=('settle', 'settle fast', 'settle very fast', 'settle x3', 'settle fast, wide', 'settle, finish step', 'settle, undo step'), wirings=('one per limb', 'a switch per joint'), tasks=('step:a',), more=dict(joints=['left_knee', 'right_knee'], phase='air'), show=(('role', 'wiring', 'rule'),)),
+    rules=dict(sorts=('frozen',), rules=MAIN, wirings=('one per limb',), show=(('task', 'role', 'rule'),)),
+    phases=dict(sorts=('frozen',), rules=('all brake', 'settle', 'settle very fast'), wirings=('one per limb',), tasks=('step',), more=dict(joints=['left_knee', 'right_knee'], phase='one foot loaded'), show=(('role', 'rule'),)),
+    shifting=dict(sorts=('frozen',), rules=('all brake', 'settle', 'settle very fast'), wirings=('one per limb',), tasks=('step',), more=dict(joints=['left_knee', 'right_knee'], phase='both feet'), show=(('role', 'rule'),)),
+    wiring=dict(sorts=('frozen',), rules=('settle very fast',), wirings=tuple(WIRING), tasks=('step:a', 'step:b'), more=dict(phase='air'), show=(('role', 'wiring'), ('wiring',))),
+    wiring2=dict(sorts=('frozen',), rules=('settle',), wirings=tuple(WIRING), tasks=('crouch',), show=(('wiring',),)),
+    sorts=dict(sorts=('gentle', 'frozen', 'limp'), rules=('settle very fast',), wirings=('a switch per joint',), tasks=('step:a', 'step:b'), more=dict(phase='air'), show=(('role', 'sort'),)),
+    shove=dict(sorts=('frozen',), rules=('all brake', 'settle', 'settle, brake'), wirings=('one per limb',), tasks=('stand',), more=dict(shove=3.), show=(('rule',),)),
+    )
+
 def piece(a):
     """One robot at one task, kept in build/ so that a broken-off run goes on where it stopped."""
     part, u, w = a; p = PARTS[part]; f = WORK / 'pieces' / f'{version()}-{key(part)}-{part}-{u[0]}-{u[1]}-{w.replace(":", "")}.json'

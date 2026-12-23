@@ -1,6 +1,6 @@
 {
 "files": "0c5d0fc3bc20",
-"made_utc": "2026-12-23 18:43",
+"made_utc": "2026-12-23 18:53",
 "rows": [
 {
 "layer": "supply cut",
@@ -176,12 +176,12 @@
 },
 {
 "layer": "drive's own watchdog",
-"broken": "program frozen at full voltage, health wire stuck healthy",
+"broken": "program frozen, health wire stuck healthy",
 "taken": false,
 "push_ended_ms": 0.25,
-"moved_mm": 124.1759,
+"moved_mm": 127.5272,
 "held": true,
-"peak_a": 314.2711,
+"peak_a": 15.7335,
 "late_a": 0.0,
 "log": [
 [
@@ -193,29 +193,25 @@
 "drive silent on the bus, pulses present"
 ],
 [
-25.0,
+24.0,
 "reset"
 ],
 [
-29.0,
+28.0,
 "supply cut"
 ]
 ]
 },
 {
 "layer": "drive's own watchdog",
-"broken": "program frozen at full voltage, health wire stuck healthy",
+"broken": "program frozen, health wire stuck healthy",
 "taken": true,
-"push_ended_ms": 0.5,
-"moved_mm": 94.519,
+"push_ended_ms": 20.25,
+"moved_mm": 59.3706,
 "held": true,
-"peak_a": 321.0054,
+"peak_a": 131.5764,
 "late_a": 0.0,
 "log": [
-[
-0.5,
-"branch voltage lost"
-],
 [
 9.0,
 "drive silent on the bus"
@@ -225,11 +221,11 @@
 "drive silent on the bus, pulses present"
 ],
 [
-22.0,
+20.0,
 "reset"
 ],
 [
-26.0,
+24.0,
 "supply cut"
 ]
 ]

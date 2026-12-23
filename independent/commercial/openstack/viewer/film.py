@@ -87,19 +87,19 @@ def judge(run, r, good, zero, joint=0, free=None):
 LABELS = [dict(what='Drive', label="vendor code executed: the maker's moteus control source with our repairs, compiled for this computer. Its 200 µs guard timer and reset wire are our model"), dict(what='Motor, gear, arm, brake, supply, sensors, both boards', label='our model. Maker\'s numbers where published, the rest is an estimate: joint/outside/PARTS.md'), dict(what='Gear friction, play and stiffness, battery and cable', label='estimate')]
 
 
-def recording(name, title, look, runs, machines, zero_is, made, view=(-20, 150), link='j'):
+def recording(name, title, look, runs, machines, zero_is, made, view=(-20, 150), beside=None):
     joints = [dict(name='arm' if len(machines) == 1 else f'arm {i + 1}', hand_m=m['load']['hand_m'], joined_to=None, angle_from='level') for i, m in enumerate(machines)]
-    return form.check(dict(format=form.FORMAT, kind='simulation', name=name, title=title, look=look, zero_is=zero_is, evidence=LABELS, made=made, view=list(view), joints=joints, channels=form.CHANNELS, lamps=form.LAMPS, runs=runs))
+    return form.check(dict(format=form.FORMAT, kind='simulation', name=name, title=title, look=look, zero_is=zero_is, evidence=LABELS, made=made, view=list(view), beside=beside, joints=joints, channels=form.CHANNELS, lamps=form.LAMPS, runs=runs))
 
 
-def trio(name, title, look, job, m, t, faults=(), ask=None, near=None, end=None, settle=0., zero_is='the fault', made=None, view=(-20, 150), free=True, joint=0, main='This run'):
+def trio(name, title, look, job, m, t, faults=(), ask=None, near=None, end=None, settle=0., zero_is='the fault', made=None, view=(-20, 150), free=True, joint=0, main='This run', beside=None):
     """The run, the same machine's healthy stop, and the same machine with nothing broken. ask: when a stop is ordered in the run itself, s."""
     k = dict(near=near, end=end, settle=settle); mode = dict(stop_at=ask) if ask is not None else {}; a = shoot(job, m, t, faults=faults, **mode, **k); at = ask if ask is not None else t; runs = [develop('main', main, a, t, faults, ask)]
     b = a if not faults and ask is not None else shoot(job, m, t, stop_at=at, **k); c = shoot(job, m, t, **k) if free else None
     z = judge(runs[0], a[0], b[0], t, joint, c and c[0])
     if b is not a: runs.append(develop('healthy stop', 'Healthy stop', b, t, asked=at)); judge(runs[-1], b[0], None, t, joint)
     if c: runs.append(develop('nothing broken', 'Nothing broken', c, t)); runs[-1]['end'] = 'finished its work' if c[0].stopped_t is None else 'stopped for nothing'
-    return recording(name, title, look, runs, m, zero_is, {**(made or {}), 'made_utc': stamp()}, view), z
+    return recording(name, title, look, runs, m, zero_is, {**(made or {}), 'made_utc': stamp()}, view, beside), z
 
 
 def from_table(name, unit, case, stream='confirmation', of=16, asks=True, **k):

@@ -24,6 +24,7 @@ Everything here is **our simulation**. The maker's drive program, with our patch
 - **24 V for steps 0 to 6.** The values do not depend on the voltage.
 - **Connect the clamp before step 3.** A clamp is a resistor that burns returned energy, and a bench supply takes none back. One 70 degree stroke down returns up to 11 J. By hand, 1.9 J already lift the capacitors from 24 to 46 V.
 - **Weigh the arm first.** Weight times the distance to its balance point is a torque you know. It later tells which instrument is wrong, the flange or the drive.
+- **On real hardware the kit stops after step 6.** Step 7 needs the stop board, which is not built. In the rehearsal the simulated board did its part. The judging program is ready for readings taken by hand.
 - **Each step has its own limits** for angle, speed, torque and voltage. Past one, the program closes the brake, lets the motor damp for 60 ms and switches it off.
 - **Nothing moves without a typed sentence for each step.** Without it the program only prints the plan. A test checks that.
 
@@ -36,6 +37,8 @@ Only ordinary ones: the maker's position order, stop, and one question for mode,
 **One plain reading, the drive's power (register 0x007), gives both winding resistance and torque per ampere.** At rest all the power is heat. While turning, the rest of it is motion.
 
 **Inductance is not measured.** Our try from the running voltages read [1.6 to 2.4 times the true value](../../../independent/commercial/studies/benchday/results/inductance.json) on nine of nine machines, and we did not find out why. So the kit does not state it. Use the maker's own set-up tool.
+
+An earlier program sets up [small joints from the motor side alone](../COMMISSIONING.md). This kit is for the heavy joint, which has a brake and a flange.
 
 ## Pass marks, written beforehand
 

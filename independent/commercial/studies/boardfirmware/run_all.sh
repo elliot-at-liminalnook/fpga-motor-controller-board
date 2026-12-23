@@ -9,6 +9,6 @@ elif [ "$1" = program ]; then
   RTIMEOUT=300 $B/light "$0" emulator; RTIMEOUT=300 $B/light python3 -B -m $M.flips; RTIMEOUT=300 $B/light python3 -B -m $M.search
   LD_LIBRARY_PATH=$R PYTHONPATH=$(ls -d "$R"/python3*/site-packages) $B/light python3 -B -m $M.prove
 else
-  for u in 0 1 2; do $B/heavy python3 -B -m $M.injoint piece development $u; done; $B/heavy python3 -B -m $M.injoint leg
-  for u in 0 1 2 3 4 5; do $B/heavy python3 -B -m $M.injoint piece confirmation $u; done; $B/light python3 -B -m $M.injoint gather
+  for u in 0 1 2; do RTIMEOUT=300 $B/light python3 -B -m $M.injoint piece development $u; done; $B/heavy python3 -B -m $M.injoint leg
+  for u in 0 1 2 3 4 5; do RTIMEOUT=300 $B/light python3 -B -m $M.injoint piece confirmation $u; done; $B/light python3 -B -m $M.injoint gather
 fi

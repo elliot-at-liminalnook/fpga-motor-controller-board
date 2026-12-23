@@ -5,7 +5,7 @@ import json
 import numpy as np
 from . import model as M
 R = M.R25 * (1 + .00393 * 35); KF = M.KT * M.N / M.REACH; T = .6
-MASS = {'planned brake': .52, 'two small brakes': .52, 'magnet brake': .35, 'second drive': .84, 'spring': .15, 'damper': .30, 'crush block': .03, 'rubber block': .10, 'windings': .05, 'friction': .25}      # brakes and motor from the makers' sheets, the rest estimates
+MASS = {'planned brake': .52, 'two small brakes': .52, 'magnet brake': .35, 'second drive': .84, 'spring': .15, 'damper': .30, 'crush block': .03, 'rubber block': .10, 'TR76-46': .104, 'windings': .05, 'friction': .25}      # brakes and motor from the makers' sheets, the rest estimates
 HOLD_W = {'planned brake': 6.7, 'two small brakes': 9.4, 'magnet brake': 12.}
 
 
@@ -22,8 +22,8 @@ def stride(k=0., f0=0., c=0., u=0., extra_kg=0., n=6000):
 
 def table():
     S = M.SIZE; rows = {'nothing': {}, 'planned brake': dict(extra_kg=25.6e-6 * (M.N / M.REACH)**2), 'two small brakes': dict(extra_kg=2 * 6.13e-6 * (M.N / M.REACH)**2), 'magnet brake': dict(extra_kg=18e-6 * (M.N / M.REACH)**2), 'spring': dict(k=S['spring_k'], f0=S['spring_f']), 'damper': dict(c=S['damper']), 'friction': dict(u=S['prop']), 'light friction': dict(u=S['light']), 'windings': {}, 'crush block': {}, 'rubber block': {}, 'second drive': dict(extra_kg=M.J_M * (M.N / M.REACH)**2)}
-    rows |= {'windings + spring + rubber block': rows['spring'], 'spring + damper + rubber block': rows['spring'] | rows['damper'], 'planned brake + rubber block': rows['planned brake'], 'windings + rubber block': {}, 'damper + rubber block': rows['damper']}
-    parts = {'windings + spring + rubber block': ('windings', 'spring', 'rubber block'), 'spring + damper + rubber block': ('spring', 'damper', 'rubber block'), 'planned brake + rubber block': ('planned brake', 'rubber block'), 'windings + rubber block': ('windings', 'rubber block'), 'damper + rubber block': ('damper', 'rubber block')}
+    rows |= {'windings + spring + rubber block': rows['spring'], 'spring + damper + rubber block': rows['spring'] | rows['damper'], 'planned brake + rubber block': rows['planned brake'], 'windings + rubber block': {}, 'damper + rubber block': rows['damper'], 'full set': rows['planned brake']}
+    parts = {'windings + spring + rubber block': ('windings', 'spring', 'rubber block'), 'spring + damper + rubber block': ('spring', 'damper', 'rubber block'), 'planned brake + rubber block': ('planned brake', 'rubber block'), 'windings + rubber block': ('windings', 'rubber block'), 'damper + rubber block': ('damper', 'rubber block'), 'full set': ('planned brake', 'windings', 'TR76-46')}
     out = {}
     for name, kw in rows.items():
         r = stride(**kw)

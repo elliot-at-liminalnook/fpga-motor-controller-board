@@ -1,6 +1,6 @@
 # Catching a landing leg: a rubber block at the end of its travel does more than any faster brake
 
-**A drive can fail while a leg is landing. Our planned brake then needs 24 to 32 ms to grip, and the leg has folded to its stop before that.** We simulated 15 ideas for catching it, then combined the best.
+**A drive can fail while a leg is landing. Our planned brake then needs 24 to 32 ms to grip, and the leg has folded to its stop before that.** We simulated 15 ideas for catching it, some of them pairs, then combined the best.
 
 - **Fit an elastic block in the last 25 to 46 mm of the fold.** It needs no signal, no power and no working gear. The leg must be able to fold that much further than normal work uses.
 - **Then tie the motor's three wires together when the drive fails.** The turning motor becomes its own brake within a millisecond. It weighs almost nothing and costs no power while walking.
@@ -22,6 +22,24 @@
 Each ran on 24 machines that differ in weight, friction, play, floor, temperature and part tolerance. The numbers are hits out of 24.
 
 <!-- first -->
+| Idea | Torque gone, 1.2 m/s | Torque gone, 1.8 m/s | Wrong way, 1.2 m/s | Wrong way, 1.8 m/s | Gear broken, 1.2 m/s | Gear broken, 1.8 m/s |
+|---|---:|---:|---:|---:|---:|---:|
+| Nothing | 24 | 24 | 24 | 24 | 24 | 24 |
+| Planned brake | 0 | 21 | 18 | 24 | 24 | 24 |
+| Two small brakes | 0 | 18 | 17 | 24 | 24 | 24 |
+| Magnet brake | 0 | 1 | 9 | 18 | 24 | 24 |
+| One-way friction | 0 | 4 | 3 | 19 | 0 | 24 |
+| Spring | 4 | 24 | 18 | 24 | 24 | 24 |
+| Damper | 5 | 10 | 10 | 14 | 7 | 11 |
+| Spring + damper | 0 | 0 | 0 | 0 | 0 | 0 |
+| Second drive | 0 | 21 | 2 | 23 | 24 | 24 |
+| Crush block | 0 | 0 | 0 | 0 | 0 | 0 |
+| Rubber block | 0 | 0 | 0 | 0 | 0 | 0 |
+| Oil block | 24 | 24 | 24 | 24 | 24 | 24 |
+| Windings | 0 | 1 | 11 | 16 | 24 | 24 |
+| Windings + planned brake | 0 | 0 | 1 | 13 | 24 | 24 |
+| Windings + spring | 0 | 0 | 0 | 2 | 24 | 24 |
+| Windings + light friction | 0 | 0 | 0 | 2 | 24 | 24 |
 <!-- end first -->
 
 | Idea | Why it stays or goes |
@@ -41,11 +59,22 @@ Each ran on 24 machines that differ in weight, friction, play, floor, temperatur
 Sizes and program were fixed before this run, and the machines were used once. Each cell: **torque gone or stuck / wrong way / gear broken**, hits out of 200.
 
 <!-- score -->
+| Concept | 1.2 m/s (73 mm) | 1.8 m/s (165 mm) | 2.4 m/s (294 mm) | 3.0 m/s (459 mm) | 3.6 m/s (661 mm) | Largest leg force at 1.8, N | at 3.0, N |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Planned 4 N·m brake | 1 / 159 / 200 | 186 / 200 / 200 | 200 / 200 / 200 | 200 / 200 / 200 | 200 / 200 / 200 | 1759 | 2807 |
+| Planned brake + block | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 4 / 0 | 4 / 77 / 1 | 135 / 189 / 64 | 823 | 1572 |
+| Tied windings + block | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 8 / 1 | 0 / 72 / 61 | 821 | 1428 |
+| Tied windings + spring + block | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 7 / 0 | 661 | 1083 |
+| Always-on damper + block | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 | 538 | 928 |
+| Planned brake + tied windings + bought block | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 | not run | 728 | 1065 |
 <!-- end score -->
 
 Zero hits do not mean zero risk:
 
 <!-- exact -->
+| Machines of 200 that hit the stop | 0 | 1 | 2 | 4 | 7 | 8 |
+|---|---:|---:|---:|---:|---:|---:|
+| True share may be up to | 1.8 % | 2.8 % | 3.6 % | 5.0 % | 7.1 % | 7.7 % |
 <!-- end exact -->
 
 The last row is what one would really fit, with a block from a catalogue. It ran on its own 200 fresh machines, with 46 mm of extra fold instead of 25.
@@ -59,6 +88,13 @@ The last row is what one would really fit, with a block from a catalogue. It ran
 A healthy drive with no fault, 48 machines:
 
 <!-- healthy -->
+| Landing speed, m/s | Drop height, mm | Deepest fold, mm | Reached the 65 mm stop | Largest ground force, N |
+|---|---:|---:|---:|---:|
+| 0.6 | 18 | 46.9 | 0 of 48 | 183 |
+| 1.2 | 73 | 48.9 | 0 of 48 | 316 |
+| 1.8 | 165 | 62.8 | 0 of 48 | 456 |
+| 2.4 | 294 | 67.5 | 45 of 48 | 601 |
+| 3.0 | 459 | 69.5 | 48 of 48 | 746 |
 <!-- end healthy -->
 
 - **Up to 1.8 m/s:** good enough in simulation, if the leg's structure survives the forces in the table above.
@@ -71,25 +107,48 @@ A healthy drive with no fault, 48 machines:
 This is the brake with no block, on 96 other machines.
 
 <!-- gait -->
+| Hits of 96 machines: torque gone / wrong way | 0.05 m/s | 0.2 m/s | 0.4 m/s | 0.6 m/s | 0.9 m/s |
+|---|---:|---:|---:|---:|---:|
+| Planned brake alone | 0 / 35 | 0 / 35 | 0 / 34 | 0 / 38 | 0 / 52 |
+| Faster magnet brake alone | 0 / 8 | 0 / 7 | 0 / 6 | 0 / 5 | 0 / 17 |
+| Tied windings alone | 0 / 21 | 0 / 21 | 0 / 22 | 0 / 22 | 0 / 26 |
 <!-- end gait -->
 
-When the torque is simply gone, a gentle gait is enough. **When the motor pulls the wrong way, the leg can reach its stop even if it barely lands:** pencil sums give about 44 mm of fold in the 47 ms before the brake grips, on top of the 20 to 40 mm it already stood at. Tied windings alone always reach the stop sooner or later, mostly gently.
+When the torque is simply gone, a gentle gait is enough. **When the motor pulls the wrong way, the leg can reach its stop even if it barely lands.** The motor pulls the foot off the floor and folds the leg by another 35 to 76 mm before the brake grips (pencil sum, noticed after 2 or 17 ms). It already stood 20 to 40 mm folded. Tied windings alone always reach the stop sooner or later, mostly gently.
 
 ## The tied windings on the complete virtual joint
 
 Here the maker's drive program is **executed**, and it freezes while the 15:1 arm is lowered. Only the tying is our model.
 
 <!-- joint -->
+| 16 machines: least / middle / most | Hand moves, mm | Gear torque, N·m | Winding current, peak A |
+|---|---:|---:|---:|
+| Planned stop of a healthy drive | 59 / 65 / 68 | - | - |
+| Program frozen, brake only | 80 / 98 / 111 | 76 / 96 / 114 | 15 / 16 / 21 |
+| Program frozen, windings tied and brake | 43 / 50 / 55 | 49 / 58 / 66 | 41 / 44 / 46 |
 <!-- end joint -->
 
-**This helps every joint, not only legs.** The arm stopped in about half the distance and with less load on the gear, on all 16 machines. The joint model was still being reviewed when we ran this, so repeat it when it is final.
+**This helps every joint, not only legs.** The arm stopped in about half the distance and with less load on the gear, on all 16 machines. These are 16 machines from the set we use for choosing, one moment each, not a final confirmation. The joint model was still being reviewed, so repeat this when it is final.
 
 ## What it costs while walking
 
 A paper stride: 0.6 s, 8 kg on the leg for half of it. All of this is an **estimate**.
 
 <!-- walk -->
+| Concept | Motor copper, W | Lost in the part, W | Holding it open, W | Total, W | Added mass, kg |
+|---|---:|---:|---:|---:|---:|
+| No catch | 3.2 | 0.0 | 0.0 | 3.2 | 0.00 |
+| Planned 4 N·m brake | 3.2 | 0.0 | 6.7 | 9.9 | 0.52 |
+| Planned brake + block | 3.2 | 0.0 | 6.7 | 9.9 | 0.62 |
+| Tied windings + block | 3.2 | 0.0 | 0.0 | 3.2 | 0.15 |
+| Tied windings + spring + block | 8.3 | 0.0 | 0.0 | 8.3 | 0.30 |
+| Always-on damper + block | 3.2 | 5.3 | 0.0 | 8.6 | 0.40 |
+| Planned brake + tied windings + bought block | 3.2 | 0.0 | 6.7 | 9.9 | 0.67 |
+| One-way friction, 190 N | 11.8 | 15.8 | 0.0 | 27.6 | 0.25 |
+| Second drive | 2.0 | 0.0 | 0.0 | 2.0 | 0.84 |
 <!-- end walk -->
+
+**The block's real price is room.** The leg must fold 25 to 46 mm further than normal work without parts colliding.
 
 The spring costs motor heat because the motor must pull against it when the foot is in the air.
 
@@ -98,6 +157,22 @@ The spring costs motor heat because the motor must pull against it when the foot
 96 other machines, hits as torque gone / wrong way / gear broken.
 
 <!-- fail -->
+| What is fitted or broken | Hits at 1.2: gone / wrong way / gear | Hits at 1.8: gone / wrong way / gear | Hits at 2.4: gone / wrong way / gear | Largest leg force at 1.8, N |
+|---|---:|---:|---:|---:|
+| Windings + block | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 | 788 |
+| Damper + block | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 | 511 |
+| Brake + block | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 1 / 0 | 790 |
+| Only the block works | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 6 / 0 | 1193 |
+| Windings, block missing | 0 / 4 / 96 | 0 / 29 / 96 | 24 / 79 / 96 | 1653 |
+| Damper, block missing | 14 / 17 / 26 | 15 / 24 / 28 | 38 / 47 / 38 | 511 |
+| Windings with one wire open + block | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 | 788 |
+| Windings tied 10 ms late + block | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 1 / 0 | 788 |
+| Windings through diodes + block | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 | 788 |
+| Damper at half strength + block | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 | 730 |
+| Windings + TS35-19 | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 | 1433 |
+| Windings + TR76-46 | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 | 724 |
+| Damper + TR76-46 | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 | 511 |
+| Only TR76-46 | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 | 1018 |
 <!-- end fail -->
 
 - **A missing block is the failure that matters.** Without it the leg reaches the stop on every machine, often fast. A visual check finds it.
@@ -124,11 +199,27 @@ We chose no catalogue spring, and could not read a sheet for a damper with elect
 Eight pencil sums against the same case in the simulation:
 
 <!-- sums -->
+| Pencil sum | By hand | Simulated | Allowed gap |
+|---|---:|---:|---:|
+| No catch: speed at the 65 mm stop | 1.22 m/s | 1.22 m/s | 4 % |
+| Windings tied: sinking speed under 8 kg | 0.179 m/s | 0.179 m/s | 2 % |
+| Windings tied: largest force they can ever make | 994 N | 994 N | 4 % |
+| Brake 4 N.m, no delay: fold until it stands | 14.5 mm | 14.9 mm | 4 % |
+| Crush block 600 N: length crushed | 17.1 mm | 16.8 mm | 4 % |
+| One-way friction 190 N: fold until it stands | 34.5 mm | 34.4 mm | 4 % |
+| Spring 2.5 kN/m with 40 N at rest: standing fold | 15.4 mm | 15.4 mm | 2 % |
+| Rubber block 50 kN/m: squeezed by | 20.5 mm | 20.3 mm | 4 % |
 <!-- end sums -->
+
+A time step four times finer changed none of 2,592 hit verdicts. The largest leg force of a group moved by up to 7 %, and that of single machines by up to 22 %, so read forces as rough.
 
 Revision E tested an ideal spring and damper with a delay. We put the same one on our leg. Caught, out of 160:
 
 <!-- reve -->
+| Catch starts after | 2 ms | 5 ms | 10 ms | 15 ms | 20 ms | 30 ms |
+|---|---:|---:|---:|---:|---:|---:|
+| Revision E | 160 | 160 | 159 | 137 | 98 | 17 |
+| Our leg | 146 | 145 | 144 | 110 | 73 | 5 |
 <!-- end reve -->
 
 The same cliff between 10 and 30 ms appears. Ours catches fewer, partly because our leg stands about 3 mm deeper.

@@ -100,6 +100,7 @@ Level 0 needs 13 to 28 s for a simulated second, its start-up included, level 1 
 
 ## Where things are
 
-- `image/`: the firmware image, the emulator, the drive at both levels. `outside/`: supply, clamp, brake, both boards, sensors, data. `cases/`: faults, healthy work, scores, reports, layers taken away. `leg.py`: three copies on one branch. `predict.py`: the locked prediction.
+- `image/`: the firmware image, the emulator, the drive at both levels. `outside/`: supply, clamp, brake, both boards, sensors, data. `cases/`: faults, healthy work, scores, reports, layers taken away (`layers.py`; the quiet ones again with the part in front of them broken: `backups.py`). `leg.py`: three copies on one branch. `predict.py`: the locked prediction.
 - Each part has a `contract.py` with tests that a replacement must pass.
+- **A stopped report goes on where it was.** Finished pieces are kept in `build/joint/pieces` under a name made from the piece, the files of joint/ and the compiled drives. `report.py`, `backups.py`, `run.py`, `predict.py` and `leg.py` are left out of that name, because they cannot change a run.
 - `cases/results/superseded/`: tables from before the parts were joined. Do not quote them.

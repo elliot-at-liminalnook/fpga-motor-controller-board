@@ -6,7 +6,7 @@
 
 **Winning here does not mean that the bought drive is safe.** In our draws the leg goes further than **the limit we assumed for you (40 to 250 mm; you have not set one)** in 83 to 85% of cases, on every route. The main cause is a wrong output at about 30% of full voltage. In the worst of 60 simulated machines it moved the hand 128 mm off its plan on moteus and 134 mm on Revision E.
 
-**Those figures are for 8:1 gears and a 20 ms brake.** With the 15:1 gears we now recommend, the same fault moved the hand about 77 mm on both, so the 83 to 85% is too high for such a leg. We have not rerun it.
+**Those figures are for 8:1 gears and a 20 ms brake.** With the 15:1 gears we now recommend, the same fault moved the hand about 77 mm on both, so the 83 to 85% is too high for such a leg. A full rerun is not done.
 
 **The drive versions counted on this page do not stop that fault in time. A later test found a fix for each, in simulation only** ([weak wrong voltage](WEAKOUT.md)). If both fixes work, or neither, the bought drive still leads. If only Revision E's works and your time is free, Revision E wins 53% of draws.
 
@@ -197,7 +197,7 @@ Average cost of each route, everything included. For the robot, one route is use
 
 The first version of this table gave Revision E's fingers 6 points lost. That used the bought drive's force loop by mistake. The shares did not have this error.
 
-**The leg misses our travel allowance in 83 to 85% of draws, the arm in 17 to 22%.** We count such a joint as worth nothing. The version of 11:11 UTC said 26 to 37% and 3 to 7%, without weak outputs. The 10:06 version had 87 to 89% for another reason, a sum of two distances that start in different places. We did not repeat that: every distance here is measured off the planned path, everything counted, and compared with one allowance.
+**The leg (at 8:1) misses our travel allowance in 83 to 85% of draws, the arm in 17 to 22%.** We count such a joint as worth nothing. The version of 11:11 UTC said 26 to 37% and 3 to 7%, without weak outputs. The 10:06 version had 87 to 89% for another reason, a sum of two distances that start in different places. We did not repeat that: every distance here is measured off the planned path, everything counted, and compared with one allowance.
 
 **A route that could end a weak wrong output would change the picture.** The last row of the table of [assumptions](#which-result-hangs-on-one-guess) gives Revision E that power: with free time it then wins 79%. **That row is an upper limit, and a later test replaced it.** *Added 18:11 UTC:* on a falling joint in simulation, Revision E's newest loop with its monitor ends such faults, and so does a firmware rule on moteus ([weak wrong voltage](WEAKOUT.md)). Counting those distances, with free time:
 

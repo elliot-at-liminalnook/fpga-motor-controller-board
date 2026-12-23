@@ -12,7 +12,7 @@ from ...joint.cases import CASES, level1, play, scoring, work
 from ...joint.cases.faults import F, Case, Spread
 from ...joint.parts import Fault
 from . import hold, parts
-HERE = Path(__file__).resolve().parent; OUT = HERE / 'results'; AFTER = .62      # s watched after the fault
+HERE = Path(__file__).resolve().parent; OUT = HERE / 'results'; AFTER = .80      # s watched after the fault
 FELL_MM = scoring.FELL_MM                                          # 100 mm at the hand, as joint/cases/scoring.py
 OLD = 'old board'                                                  # no handover, nothing after the gears
 NEW = 'handover only'
@@ -23,7 +23,7 @@ _g = lambda n, *f, ask=play.NAN: Case(n, 'what we added', f, 'studies/holdarm', 
 ADDED = {c.name: c for c in (_g('second holder does not close', F('board', 'holder_dead'), ask=.05), _g('second holder closes by itself', F('board', 'holder_shut')), _g('spring breaks', F('board', 'spring_breaks')), _g('board and robot computer cannot talk', F('board', 'radio_dead'), ask=.05), _g("robot computer's permission stuck", F('board', 'permit_stuck'), ask=.05),
                              _g('coupling broken, second holder does not close', F('drive', 'gear_broken'), F('board', 'holder_dead')), _g('brake and second holder do not close', F('brake', 'no_grip'), F('board', 'holder_dead'), ask=.05))}
 WINDOW = {n: CASES[n].faults for n in ('drive program frozen', 'program frozen at full voltage', 'strong wrong voltage', 'weak wrong voltage', 'motor angle sensor frozen', 'motor angle sensor slipped', 'current limit lost and wild orders', 'one current sensor stuck near its end', 'current sensors read too little', 'drive main loop stuck', 'drive answers nothing', 'robot computer silent')}
-WHEN = (.07, .15, .30)                                                  # s after the planned stop: waiting, in the ramp, and (with a brake that does not grip) while the drive keeps the arm. Before 45 ms both boards do the same, and after 45 ms the old board's drive is already off, so its yardstick is the healthy stop
+WHEN = (.10, .23, .32)                                                  # s after the planned stop: waiting, in the ramp, and (with a brake that does not grip) while the drive keeps the arm. Before 45 ms both boards do the same, and after 45 ms the old board's drive is already off, so its yardstick is the healthy stop
 def sha():
     """Hash of the files of joint/ that this program really uses: its modules in memory and its C parts. joint/ is still being worked on beside us."""
     used = {Path(m.__file__) for n, m in sys.modules.items() if '.commercial.joint' in n and getattr(m, '__file__', None)} | {p for p in native.HERE.rglob('*') if p.suffix in ('.cpp', '.c', '.hpp', '.h') and 'results' not in p.parts}; return hashlib.sha256(b''.join(p.read_bytes() for p in sorted(used) if p.name != '__init__.py')).hexdigest()[:12]
@@ -87,7 +87,7 @@ def window(b, names=(), only=None):
         f = WINDOW[n]
         if True:
             c = Case(f'{n}, {1e3 * w:.0f} ms into a planned stop', 'inside a handover', f, 'studies/holdarm', -w); fs = play.aim(c, replace(b.s, t=ts + w), b.stream); row = dict(case=n, into_ms=round(1e3 * w), machine=b.s.unit, job=b.s.job, state=b.s.state, t=ts, values=[x.value for x in fs]); free = b.old()
-            keeps = w > .2; fs = fs + ([Fault('no_grip', ts - .01, 'brake', 'no_grip')] if keeps else [])
+            keeps = w > .3; fs = fs + ([Fault('no_grip', ts - .01, 'brake', 'no_grip')] if keeps else [])
             for name in ((NEW, PICK) if keeps else (NEW,)):
                 good = b.old(ts)
                 try: r = b.go(name, fs, ts, end=ts + w + .3); T, log, err = r.trace, r.log, None

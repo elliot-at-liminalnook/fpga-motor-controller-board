@@ -20,8 +20,8 @@ from ...joint.outside.brake import PowerOffBrake
 from ...bench import bm
 from . import parts
 from .compare import slide
-# s after the brake closes: let the arm stop ringing; s of the ramp; joint rad: motor angle moved, arm below or above all it did while ringing, arm away from its place while the drive keeps it; s without an answer; s for the whole ramp; share of the load that counts as nothing; s it must stay so; s for a second holder; joint rad and s in which the motor must be still before the ramp; s until it counts as not held; joint rad and s in which the ARM must be still before a second holder counts as good
-SET = dict(wait_s=.095, ramp_s=.100, motor=.004, arm=.012, far=.030, mute_s=.008, limit_s=.180, small=.10, sure_s=.010, second_s=.060, calm=.001, calm_s=.020, late_s=.400, slack=.006, slack_s=.025)
+# s after the brake closes: long enough to see one whole swing of the arm on its gear, 90 to 120 ms on development machines after a brake that grips within 32 ms. With 95 ms 3 of 8 healthy handovers gave up; s of the ramp; joint rad: motor angle moved, arm below or above all it did while ringing, arm away from its place while the drive keeps it; s without an answer; s for the whole ramp; share of the load that counts as nothing; s it must stay so; s for a second holder; joint rad and s in which the motor must be still before the ramp; s until it counts as not held; joint rad and s in which the ARM must be still before a second holder counts as good
+SET = dict(wait_s=.180, ramp_s=.100, motor=.004, arm=.012, far=.030, mute_s=.008, limit_s=.180, small=.10, sure_s=.010, second_s=.060, calm=.001, calm_s=.020, late_s=.400, slack=.006, slack_s=.025)
 
 
 class HoldBoard(StopBoard):
@@ -50,16 +50,16 @@ class HoldBoard(StopBoard):
         told = [w for _, j, w in self.log if j in (i, None) and w not in ('started', 'planned stop: brake') and not w.startswith('handover')]
         bad = 'old rules' if told or s.mem.reset is not None or s.kind else 'pulses' if age > self.lapse else 'angle sensor' if q is None else 'answers' if t - h['heard'] > c['mute_s'] else 'drive reports a fault' if r and r.fault else None
         if bad: return self.doubt(t, i, s, bad)
+        s.rest = None                                                                          # the old rule 'still moves' takes one angle out of a swing as the arm's place and dropped healthy arms that rang. All limits below are tighter, or stand in for it
         since = t - h['t0']
         if st == 'closed':
             if since > .030: h['lo'], h['hi'] = min(h['lo'], q), max(h['hi'], q)
-            s.rest = None; o = s.order[1].get('joint_rad') if s.order else None                       # the old rule "still moves" would drop an arm that only the drive holds and that is still settling. Instead the arm must be where it was ordered
+            o = s.order[1].get('joint_rad') if s.order else None                       # instead of the old rule below: the arm must be where it was ordered
             if since > self.lim['settle_s'] and o is not None and abs(q - o) > self.lim['track']: return self.doubt(t, i, s, 'arm is not where it was ordered')
             h['calm'] = [x for x in h.get('calm', []) if x[0] > t - c['calm_s']] + [(t, m)]; v = [x[1] for x in h['calm']]
             calm = max(v) - min(v) < c['calm'] and since > .045 + c['calm_s']                           # a motor held by its brake is still
-            if calm and 'm0' not in h: h['m0'], h['tau0'] = m, r.torque_nm; h['lo0'], h['hi0'] = h['lo'], h['hi']
+            if calm and 'm0' not in h: h['m0'], h['tau0'] = m, r.torque_nm
             if self.pushes(h, m, r, c['motor']): return self.doubt(t, i, s, 'the drive pushes the motor through its brake')
-            if 'lo0' in h and max(q - h['hi0'], h['lo0'] - q) > c['far']: return self.doubt(t, i, s, 'arm does not stay')
             if since >= c['wait_s'] and calm: self.begin(t, i, m)
             elif since > c['late_s']: self.keep(t, i, m)
             return
@@ -75,8 +75,9 @@ class HoldBoard(StopBoard):
             if h['passed'] is not None and not quiet and t - h['since'] > c['limit_s']: return self.keep(t, i, h['m'])
             if t - h['since'] > c['limit_s']: return self.doubt(t, i, s, 'torque does not go down')
         if st == 'keep':
-            if self.pushes(h, m, r, 3 * c['motor']): return self.doubt(t, i, s, 'the drive pushes the arm away')
-            if t - h['since'] > .03 and (abs(turned) > c['far'] or max(up, down) > c['far']): return self.doubt(t, i, s, 'arm does not stay')
+            back = t - h['since'] > (.03 if h['tried'] < 2 else .12)                             # time for the drive to lift the arm back after our own ramp let it sink. Until then only an arm that goes UP counts as pushed
+            if up > c['far'] or (back or h['tried'] < 2) and self.pushes(h, m, r, 3 * c['motor']): return self.doubt(t, i, s, 'the drive pushes the arm away')
+            if back and (abs(turned) > c['far'] or down > c['far']): return self.doubt(t, i, s, 'arm does not stay')
             if self.second and h['tried'] == 1 and t - h['since'] > c['second_s'] + 1.2 * self.grip2: h['lo'], h['hi'] = q - .003, q + .003; self.begin(t, i, m)
 
     def pushes(self, h, m, r, limit):

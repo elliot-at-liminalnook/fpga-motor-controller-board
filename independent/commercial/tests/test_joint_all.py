@@ -1,8 +1,10 @@
 """The published numbers of the joined joint: tables come from their stored runs, the prediction is unchanged, an edited one is refused. SPDX-License-Identifier: MIT"""
-import collections, copy, json, re, unittest
+import collections, copy, json, math, re, unittest
 from independent.commercial.joint import predict
-from independent.commercial.joint.cases import layers, report
+from independent.commercial.joint.cases import backups, layers, level1, play, report, work
 from independent.commercial.joint.cases.faults import CASES, LEVEL0
+from independent.commercial.joint.outside import data
+from independent.commercial.joint.parts import Fault
 
 
 class Published(unittest.TestCase):
@@ -22,6 +24,16 @@ class Published(unittest.TestCase):
         for hole in ('LASTDATE', 'LAYERS\n', 'LEVELS\n'): self.assertFalse(hole in page, hole)
 
     def test_chosen_lists_name_real_faults(self): self.assertLessEqual({*LEVEL0, *layers.CASES}, set(CASES))
+
+    def test_table_of_quiet_layers_comes_from_its_numbers(self): d = json.loads((report.OUT / 'backups.json').read_text()); self.assertEqual(backups.table(d), (report.OUT / 'backups.md').read_text())
+
+    def test_only_the_supply_cut_ends_this_push(self):
+        """Output stage ignores "off" and the reset lead is broken: with the cut the motor lets go, without it the motor pushes against the closed brake for ever. Power by hand, rotor held: what is left of 15 % of full voltage after the dead time, 1.5 V^2/R, within 10 %."""
+        faults = [Fault(k, .75, p, k, value=v) for p, k, v in backups.PLAN['supply cut'][1]]
+        def go(off): m = data.heavy(); m['board'] = dict(off=off); return m['joint'], play.run(work.JOBS['lower'], [m], drive=level1.image, faults=faults, end=1.2).trace
+        _, T = go(()); self.assertLess(T['j0.gates'][T['t'] > .80].max(), .5)
+        j, T = go(('cut',)); k = T['t'] > 1.; self.assertGreater(T['j0.gates'][T['t'] > .75].min(), .5); self.assertLess(abs(T['j0.rotor_rad_s'][k]).max(), .5)
+        volts = T['j0.cap_v'][k].mean(); left = .15 * .95 * volts / math.sqrt(3) - 4 / math.pi * 875e-9 * 20e3 * volts; hand = 1.5 * left ** 2 / (j['motor']['r_ohm'] + j['motor']['path_ohm']); sim = ((T['batt_a'][k] - T['neigh_a'][k]) * T['branch_v'][k]).mean(); self.assertAlmostEqual(sim / hand, 1, delta=.1)      # 875 ns: openstack/twin BOARDS, moteus_x1
 
     @unittest.skipUnless(predict.FILE.exists(), 'no prediction made yet')
     def test_prediction_is_unchanged_and_an_edit_shows(self):

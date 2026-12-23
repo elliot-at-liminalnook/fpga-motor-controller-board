@@ -42,6 +42,7 @@ def everything(stream='confirmation'):
     if not (level1.library('x1').exists() and (level1.WORK / 'joint.elf').exists()): bad += go('image.build') != 0
     if not prepare.EXE.exists(): bad += go('image.prepare') != 0
     for a in (('cases.report', '--drive', 'image', '--stream', stream, '--machines', 16, '--healthy', 28, '--out', f'level1-{stream}'), ('cases.report', '--drive', 'host', '--stream', stream, '--machines', 16, '--healthy', 0, '--only', 'believes', '--out', f'believed-{stream}'), ('cases.report', '--drive', 'chip', '--stream', stream, '--machines', 3, '--healthy', 3, '--out', f'level0-{stream}'), ('cases.report', 'twin', stream), ('cases.report', 'layers', '--stream', 'selection', '--machines', 3, '--healthy', 1), ('leg',), ('image.levels',)): bad += go(*a) != 0
+    bad += go('cases.backups', heavy=False) != 0
     bad += go('predict', 'check', heavy=False) != 0; print('all parts ran' if not bad else f'{bad} parts FAILED'); print('Tables:', *sorted(str(p.relative_to(native.TOP.parents[1])) for p in R.glob('*.md')), sep='\n  '); sys.exit(1 if bad else 0)
 
 

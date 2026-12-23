@@ -1,4 +1,5 @@
 {
+ "program_sha256": "eb887d1ef8158c2322518e034ff1b6f42562373d8ccab3cfbd43286c5eb4bea4",
  "solver": "z3 4.16.0",
  "translation": {
   "states": 400,
@@ -82,6 +83,10 @@
    "result": "proved"
   },
   {
+   "rule": "a drive that moves its joint against the closed brake is in reset in the same step",
+   "result": "proved"
+  },
+  {
    "rule": "nobody asks: the drive is off after 10 s",
    "result": "proved"
   },
@@ -104,9 +109,136 @@
   {
    "rule": "ANY wrong bits in its copy: the same",
    "result": "proved"
+  },
+  {
+   "rule": "one wrong bit in joint stage: no stopped joint wakes, no brake opens without an order",
+   "result": "proved"
+  },
+  {
+   "rule": "one wrong bit in joint guard: no stopped joint wakes, no brake opens without an order",
+   "result": "proved"
+  },
+  {
+   "rule": "one wrong bit in joint n_health: no stopped joint wakes, no brake opens without an order",
+   "result": "proved"
+  },
+  {
+   "rule": "one wrong bit in joint n_silent: no stopped joint wakes, no brake opens without an order",
+   "result": "proved"
+  },
+  {
+   "rule": "one wrong bit in joint n_closed: no stopped joint wakes, no brake opens without an order",
+   "result": "proved"
+  },
+  {
+   "rule": "one wrong bit in joint n_reset: no stopped joint wakes, no brake opens without an order",
+   "result": "proved"
+  },
+  {
+   "rule": "one wrong bit in joint n_good: no stopped joint wakes, no brake opens without an order",
+   "result": "proved"
+  },
+  {
+   "rule": "one wrong bit in joint n_open: no stopped joint wakes, no brake opens without an order",
+   "result": "proved"
+  },
+  {
+   "rule": "one wrong bit in joint ran: no stopped joint wakes, no brake opens without an order",
+   "result": "proved"
+  },
+  {
+   "rule": "one wrong bit in joint kind: no stopped joint wakes, no brake opens without an order",
+   "result": "proved"
+  },
+  {
+   "rule": "one wrong bit in joint why: no stopped joint wakes, no brake opens without an order",
+   "result": "proved"
+  },
+  {
+   "rule": "one wrong bit in joint cut: no stopped joint wakes, no brake opens without an order",
+   "result": "proved"
+  },
+  {
+   "rule": "one wrong bit in branch stage: no stopped joint wakes, no brake opens without an order",
+   "result": "proved"
+  },
+  {
+   "rule": "one wrong bit in branch stage: no new start without a person",
+   "result": "proved"
+  },
+  {
+   "rule": "one wrong bit in branch guard: no stopped joint wakes, no brake opens without an order",
+   "result": "proved"
+  },
+  {
+   "rule": "one wrong bit in branch guard: no new start without a person",
+   "result": "proved"
+  },
+  {
+   "rule": "one wrong bit in branch n_press: no stopped joint wakes, no brake opens without an order",
+   "result": "proved"
+  },
+  {
+   "rule": "one wrong bit in branch n_press: no new start without a person",
+   "result": "proved"
+  },
+  {
+   "rule": "one wrong bit in branch n_ack: no stopped joint wakes, no brake opens without an order",
+   "result": "proved"
+  },
+  {
+   "rule": "one wrong bit in branch n_ack: no new start without a person",
+   "result": "proved"
+  },
+  {
+   "rule": "one wrong bit in branch n_step: no stopped joint wakes, no brake opens without an order",
+   "result": "proved"
+  },
+  {
+   "rule": "one wrong bit in branch n_step: no new start without a person",
+   "result": "proved"
+  },
+  {
+   "rule": "one wrong bit in branch ack: no stopped joint wakes, no brake opens without an order",
+   "result": "proved"
+  },
+  {
+   "rule": "one wrong bit in branch ack: no new start without a person",
+   "result": "proved"
+  },
+  {
+   "rule": "one wrong bit in branch keep: no stopped joint wakes, no brake opens without an order",
+   "result": "proved"
+  },
+  {
+   "rule": "one wrong bit in branch keep: no new start without a person",
+   "result": "proved"
+  },
+  {
+   "rule": "one wrong bit in branch go: no stopped joint wakes, no brake opens without an order",
+   "result": "proved"
+  },
+  {
+   "rule": "one wrong bit in branch go: no new start without a person",
+   "result": "proved"
+  },
+  {
+   "rule": "one wrong bit in branch cutting: no stopped joint wakes, no brake opens without an order",
+   "result": "proved"
+  },
+  {
+   "rule": "one wrong bit in branch cutting: no new start without a person",
+   "result": "proved"
   }
  ],
  "planted": {
+  "SB_OLD_GO": [
+   "one wrong bit in branch ack: no new start without a person",
+   "one wrong bit in branch go: no stopped joint wakes, no brake opens without an order"
+  ],
+  "SB_OLD_PUSH": [
+   "a drive that moves its joint against the closed brake is in reset in the same step"
+  ],
   "SB_PLANT_WRAP": [
    "kept: a remembered press was a real one",
    "kept: a paused joint is not yet late",
@@ -121,10 +253,36 @@
   "SB_PLANT_REOPEN": [
    "a stop never becomes weaker without a new start",
    "a brake opens only for an order, with the watcher warm and the angle seen",
-   "a drive that is fine holds the load until the brake had its 45 ms"
+   "a drive that is fine holds the load until the brake had its 45 ms",
+   "one wrong bit in joint n_health: no stopped joint wakes, no brake opens without an order",
+   "one wrong bit in joint n_silent: no stopped joint wakes, no brake opens without an order",
+   "one wrong bit in joint n_closed: no stopped joint wakes, no brake opens without an order",
+   "one wrong bit in joint n_reset: no stopped joint wakes, no brake opens without an order",
+   "one wrong bit in joint n_good: no stopped joint wakes, no brake opens without an order",
+   "one wrong bit in joint n_open: no stopped joint wakes, no brake opens without an order",
+   "one wrong bit in joint ran: no stopped joint wakes, no brake opens without an order",
+   "one wrong bit in joint kind: no stopped joint wakes, no brake opens without an order",
+   "one wrong bit in joint why: no stopped joint wakes, no brake opens without an order",
+   "one wrong bit in joint cut: no stopped joint wakes, no brake opens without an order",
+   "one wrong bit in branch n_press: no stopped joint wakes, no brake opens without an order",
+   "one wrong bit in branch n_ack: no stopped joint wakes, no brake opens without an order",
+   "one wrong bit in branch n_step: no stopped joint wakes, no brake opens without an order",
+   "one wrong bit in branch ack: no stopped joint wakes, no brake opens without an order",
+   "one wrong bit in branch keep: no stopped joint wakes, no brake opens without an order",
+   "one wrong bit in branch go: no stopped joint wakes, no brake opens without an order",
+   "one wrong bit in branch cutting: no stopped joint wakes, no brake opens without an order"
   ],
   "SB_PLANT_NOPERSON": [
-   "a new start needs a press and release by a person since the last start"
+   "a new start needs a press and release by a person since the last start",
+   "one wrong bit in branch stage: no new start without a person",
+   "one wrong bit in branch guard: no new start without a person",
+   "one wrong bit in branch n_press: no new start without a person",
+   "one wrong bit in branch n_ack: no new start without a person",
+   "one wrong bit in branch n_step: no new start without a person",
+   "one wrong bit in branch ack: no new start without a person",
+   "one wrong bit in branch keep: no new start without a person",
+   "one wrong bit in branch go: no new start without a person",
+   "one wrong bit in branch cutting: no new start without a person"
   ],
   "SB_PLANT_CUTFIRST": [
    "the branch is cut only when this joint has been told to brake"

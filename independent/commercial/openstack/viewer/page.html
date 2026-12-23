@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>What the joint did</title>
+<!-- SPDX-License-Identifier: MIT. Made by independent/commercial/openstack/viewer. No library, no network. Every number of a run comes from the recording inside this file. -->
+<style>
+:root{color-scheme:light;--page:#f5f5f3;--card:#fff;--ink:#191919;--soft:#5e5e5e;--line:#dcdcd8;--grid:#ececea;--a:#257de0;--b:#d9581a;--c:#00876d;--good:#0aac23;--warn:#fbb315;--bad:#dc3c3d;--arm:#3b3b3b;--tint:#e8f1fc}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--page:#111;--card:#191919;--ink:#efefef;--soft:#a8a8a8;--line:#383838;--grid:#282828;--a:#338ced;--b:#e76624;--c:#00a888;--arm:#d6d6d6;--tint:#17283c}}
+:root[data-theme=dark]{color-scheme:dark;--page:#111;--card:#191919;--ink:#efefef;--soft:#a8a8a8;--line:#383838;--grid:#282828;--a:#338ced;--b:#e76624;--c:#00a888;--arm:#d6d6d6;--tint:#17283c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+main,header{max-width:1180px;margin:0 auto;padding:0 14px}
+h1{font-size:1.35rem;margin:0}h2{font-size:1.15rem;margin:0 0 .3rem}h3{font-size:1rem;margin:0 0 .4rem}
+header{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding-top:14px;padding-bottom:10px}
+.kind{font-weight:700;border:2px solid var(--ink);border-radius:4px;padding:1px 8px;letter-spacing:.04em}
+.soft{color:var(--soft)}.small{font-size:.87rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;margin:0 0 12px;min-width:0}
+button,select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 11px;min-height:40px;cursor:pointer}
+button[aria-pressed=true],button[aria-current=true]{border-color:var(--a);background:var(--tint);box-shadow:inset 0 0 0 1px var(--a)}
+:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+#gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:8px;margin:0;padding:0;list-style:none}
+#gallery button{width:100%;height:100%;text-align:left;display:block}
+#gallery b{display:block;line-height:1.25}
+.stages{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stage svg{width:100%;height:auto;max-height:330px;display:block}
+.key{display:inline-block;width:20px;height:0;border-top:3px solid;vertical-align:middle;margin-right:6px}
+.key.dash{border-top-style:dashed;border-top-width:2px}
+.bar{position:sticky;top:0;z-index:2;display:grid;gap:8px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#clock{font-size:1.25rem;font-weight:700;font-variant-numeric:tabular-nums;min-width:8.2em}
+#slider{width:100%;height:30px;margin:0;accent-color:var(--a)}
+#play{min-width:6em;font-weight:600}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:4px 8px 4px 0;border-bottom:1px solid var(--grid);vertical-align:top;font-weight:400}
+thead th{font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.lamp{white-space:normal}.lamp i{font-style:normal;display:inline-block;width:1.25em;font-weight:700}
+.ok i{color:var(--good)}.off i{color:var(--b)}.none{color:var(--soft)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+#plots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#plots .card{margin:0}#plots svg{width:100%;display:block;touch-action:pan-y;cursor:crosshair}
+.legend{display:grid;gap:1px;margin:0 0 4px;font-size:.87rem}.legend div{display:flex;align-items:baseline;gap:4px}.legend b{font-variant-numeric:tabular-nums;margin-left:auto;white-space:nowrap}
+ol.story{list-style:none;margin:0;padding:0}
+ol.story button{display:grid;grid-template-columns:5.6em 1fr;gap:8px;width:100%;text-align:left;border:0;border-left:4px solid var(--line);border-radius:0;padding:5px 8px;min-height:36px;background:none}
+ol.story .t{font-variant-numeric:tabular-nums;font-weight:600;text-align:right}
+ol.story .done{border-left-color:var(--a)}ol.story .now{background:var(--tint);border-left-color:var(--a)}ol.story .yet{color:var(--soft)}ol.story .broke .t+span{font-weight:700}
+.scroll{overflow-x:auto}
+.end{font-weight:700}
+.axis{fill:var(--soft);font-size:11.5px}
+details summary{cursor:pointer;padding:5px 0;min-height:32px}
+kbd{border:1px solid var(--line);border-radius:4px;padding:0 5px;font:inherit;font-size:.85em}
+@media (max-width:760px){.two,#plots{grid-template-columns:1fr}.stages{gap:6px}.card{padding:9px}body{font-size:15px}#gallery{grid-template-columns:1fr 1fr}#gallery button{padding:6px 8px}.bar button,.bar select{padding:5px 8px}.wide{display:none}.lamps{font-size:.87rem}}
+@media print{.bar,#gallery{display:none}}
+</style>
+</head>
+<body>
+<header><h1>What the joint did</h1><span class="kind" id="kind"></span><span class="small soft" id="kindtext"></span><button id="theme" style="margin-left:auto" aria-label="Switch between light and dark">Light / dark</button></header>
+<main>
+<noscript><p class="card">This page needs JavaScript to play the recordings. It loads nothing from the network.</p></noscript>
+<p id="trouble" class="card" role="alert" hidden></p>
+<details class="card" id="pick" open><summary><b>Choose a run</b></summary><ul id="gallery"></ul></details>
+<section class="card"><h2 id="title"></h2><p id="look" style="margin:.2rem 0"></p><p style="margin:.2rem 0"><span id="end" class="end"></span> <span id="numbers" class="small"></span></p><div class="row" id="joints" role="group" aria-label="Which arm the lamps and curves show"></div></section>
+<div class="stages"><section class="card stage" id="stage0"></section><section class="card stage" id="stage1"></section></div>
+<section class="card bar" aria-label="Player">
+ <div class="row"><button id="play">Play</button><button id="back" aria-label="Previous event">&#9664; event</button><button id="next" aria-label="Next event">event &#9654;</button><output id="clock"></output>
+ <label class="small">Speed <select id="speed"><option value="auto">slow near events</option><option value="1000">real time</option><option value="100">10 times slower</option><option value="10">100 times slower</option><option value="1">1000 times slower</option></select></label>
+ <label class="small" id="besidewrap">Beside it <select id="beside"></select></label></div>
+ <input id="slider" type="range" min="0" step="1" aria-label="Time">
+ <div class="row small" role="group" aria-label="Part of the film"><button data-win="close">first 5 ms</button><button data-win="view">the event</button><button data-win="all">whole film</button><span class="soft wide">Keys: <kbd>space</kbd> play, <kbd>&larr;</kbd> <kbd>&rarr;</kbd> one moment, <kbd>P</kbd> <kbd>N</kbd> previous and next event, <kbd>0</kbd> zero moment</span></div>
+</section>
+<div class="two"><section class="card"><h3>Lamps</h3><div class="scroll"><table class="lamps" id="lamps"></table></div><p class="small soft" style="margin:.5rem 0 0">&#9679; as in normal work &nbsp; &#9650; changed &nbsp; &#9632; neither good nor bad. After a stop, "changed" is what should happen.</p></section>
+<section class="card"><h3>What happened, in ms from <span id="zero"></span></h3><ol class="story" id="story"></ol><details id="otherwrap"><summary id="othername"></summary><ol class="story" id="other"></ol></details></section></div>
+<div id="plots"></div>
+<details class="card" style="margin-top:12px" id="tablewrap"><summary>Recorded numbers around this moment, as a table</summary><div class="scroll"><table id="table"></table></div></details>
+<section class="card" style="margin-top:12px"><h3>Where this comes from</h3><table id="evidence"></table><p class="small soft" id="made"></p>
+<p class="small">The page shows the last recorded value at or before the time on the clock. It never works out a value in between; only the drawn curves join the dots. Between two recorded moments a short peak can be missing. The numbers beside the curves' axes are a scale, not recorded values.</p></section>
+</main>
+<!--RECORDINGS-->
+<script>
+'use strict';
+/*CORE: no page needed below, so a test can run it alone*/
+const T_PER = 10000, MINUS = '\u2212';
+function unpack(d, per) { const o = new Array(d.length); let k = 0; for (let i = 0; i < d.length; i++) { if (d[i] === null) o[i] = null; else { k += d[i]; o[i] = k / per; } } return o; }
+function bare(key) { return key.startsWith('branch.') ? key : key.slice(key.indexOf('.') + 1); }
+function open_(rec) {
+  if (rec.format !== 'joint-recording/1') throw new Error('This page does not know the format ' + rec.format);
+  for (const r of rec.runs) { r.T = unpack(r.t, T_PER); r.D = {}; for (const k in r.data) r.D[k] = unpack(r.data[k], Math.round(1 / rec.channels[bare(k)].step)); }
+  const m = new Set(); for (const r of rec.runs) { r.T.forEach(t => m.add(t)); for (const k in r.lamps) r.lamps[k].forEach(x => m.add(x[0])); r.events.forEach(e => e.t !== null && m.add(e.t)); }
+  const a = Math.min(...rec.runs.map(r => r.T[0])), b = Math.max(...rec.runs.map(r => r.T[r.T.length - 1])); rec.moments = [...m].filter(t => t >= a && t <= b).sort((x, y) => x - y); return rec;
+}
+function last(T, t) { let a = 0, b = T.length; while (a < b) { const m = (a + b) >> 1; if (T[m] <= t) a = m + 1; else b = m; } return a - 1; }      // index of the last entry at or before t, -1: none
+function valueAt(run, key, t) { const D = run.D[key]; if (!D) return undefined; if (t > run.T[run.T.length - 1]) return null; const i = last(run.T, t); return i < 0 ? null : D[i]; }
+function lampAt(run, key, t) { const s = run.lamps[key]; if (!s) return undefined; if (t > run.T[run.T.length - 1]) return null; let v = null; for (const [a, x] of s) { if (a <= t) v = x; else break; } return v; }
+function num(v, digits) { if (v === undefined) return 'not recorded'; if (v === null) return 'no value'; let s = Math.abs(v).toFixed(digits); return (v < 0 && Number(s) !== 0 ? MINUS : '') + s; }
+function clock(t) { return t === null ? 'never' : (t > 0 ? '+' : '') + num(t, 2); }
+function show(rec, run, key, t) { const c = rec.channels[bare(key)], v = valueAt(run, key, t), s = num(v, c.digits); return typeof v === 'number' ? s + ' ' + c.unit : s; }
+function lampText(rec, run, key, t) { const L = rec.lamps[bare(key)], v = lampAt(run, key, t); if (v === undefined) return { text: 'not recorded', mark: '', cls: 'none' }; if (v === null) return { text: 'film has ended', mark: '', cls: 'none' }; return { text: v ? L.on : L.off, mark: L.good === null ? '\u25A0' : v === L.good ? '\u25CF' : '\u25B2', cls: L.good === null ? 'none' : v === L.good ? 'ok' : 'off' }; }
+function keysOf(rec, table, j) { return Object.keys(rec[table]).map(k => k.startsWith('branch.') ? k : 'j' + j + '.' + k); }
+function bones(rec, run, what, t) {      // [[x0, y0, x1, y1], ...] in metres, y up. what: 'angle' or 'plan'. Arms that are joined follow each other, others stand side by side
+  const out = [], abs = []; let row = 0;
+  rec.joints.forEach((J, i) => {
+    let a = valueAt(run, 'j' + i + '.' + what, t); const p = J.joined_to; let x = 0, y = 0, base = 0, ok = typeof a === 'number';
+    if (p === null) { x = row; row += rec.gap || 0; } else if (out[p]) { x = out[p][2]; y = out[p][3]; if (J.angle_from !== 'level') base = abs[p]; } else ok = false;
+    if (!ok) { out.push(null); abs.push(0); return; }
+    const g = base + a * Math.PI / 180; abs.push(g); out.push([x, y, x + J.hand_m * Math.cos(g), y + J.hand_m * Math.sin(g)]);
+  }); return out;
+}
+function rate(t, events) { let d = Infinity; for (const e of events) if (e.t !== null) d = Math.min(d, Math.abs(t - e.t)); return Math.min(250, .15 + 6 * d); }      // ms of film per second
+/*END CORE*/
+(function () {
+const $ = id => document.getElementById(id), NS = 'http://www.w3.org/2000/svg';
+const el = (n, a = {}, ...kids) => { const e = document.createElement(n); for (const k in a) k === 'text' ? e.textContent = a[k] : e.setAttribute(k, a[k]); e.append(...kids); return e; };
+const sv = (n, a = {}, ...kids) => { const e = document.createElementNS(NS, n); for (const k in a) k === 'text' ? e.textContent = a[k] : e.setAttribute(k, a[k]); e.append(...kids); return e; };
+const put = (e, s) => { if (e.textContent !== s) e.textContent = s; };
+let recs = [], rec, main, other, joint = 0, at = 0, win = 'view', playing = false, film = 0, stamp = 0, live = [], stages = [];
+const trouble = s => { $('trouble').hidden = false; $('trouble').textContent = s; };
+async function read(node) {
+  const raw = Uint8Array.from(atob(node.textContent.trim()), c => c.charCodeAt(0));
+  if (typeof DecompressionStream === 'undefined') throw new Error('This browser is too old to unpack the recordings. Firefox 113, Chrome 80, Safari 16.4 or newer can.');
+  return open_(JSON.parse(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).text()));
+}
+const outcome = r => r.runs[0].end || r.runs[0].name;
+function range() { const m = rec.moments, a = m[0], b = m[m.length - 1]; const w = win === 'close' ? [-1, 5] : win === 'view' && rec.view ? rec.view : [a, b]; return [Math.max(a, w[0]), Math.min(b, w[1])]; }
+function box() {      // one frame for all runs, so the pictures can be compared
+  let x0 = 0, x1 = 0, y0 = 0, y1 = 0; const free = rec.joints.filter(j => j.joined_to === null).length; rec.gap = 0;
+  const scan = () => { x0 = x1 = y0 = y1 = 0; const [a, b] = range(); for (const r of rec.runs) for (let i = 0; i < r.T.length; i += 4) { if (r.T[i] < a || r.T[i] > b) continue; for (const w of ['angle', 'plan']) for (const s of bones(rec, r, w, r.T[i])) if (s) { x0 = Math.min(x0, s[0], s[2]); x1 = Math.max(x1, s[0], s[2]); y0 = Math.min(y0, s[1], s[3]); y1 = Math.max(y1, s[1], s[3]); } } };
+  scan(); if (free > 1) { rec.gap = (x1 - x0) * 1.25; scan(); }
+  const s = Math.max(x1 - x0, y1 - y0), p = s * .13; return [x0 - p, -(y1 + p), x1 - x0 + 2 * p, y1 - y0 + 2 * p, s];
+}
+function stage(node, run, color) {
+  node.replaceChildren(); if (!run) { node.hidden = true; return null; } node.hidden = false;
+  const b = box(), u = b[4] / 100, svg = sv('svg', { viewBox: b.slice(0, 4).join(' '), role: 'img' }); const label = sv('title'); svg.append(label);
+  const head = el('h3', { text: run.name }); const say = el('div', { class: 'small' }), state = el('div', { class: 'small end' });
+  const parts = rec.joints.map((J, i) => {
+    const g = sv('g', { opacity: rec.joints.length > 1 && i !== joint ? .5 : 1 });
+    const ghost = sv('line', { stroke: 'var(--soft)', 'stroke-width': 2 * u, 'stroke-dasharray': `${3.5 * u} ${3 * u}`, 'stroke-linecap': 'round' }), trail = sv('polyline', { fill: 'none', stroke: color, 'stroke-width': 1.2 * u, opacity: .55 });
+    const arm = sv('line', { stroke: color, 'stroke-width': 4.6 * u, 'stroke-linecap': 'round' }), hand = sv('circle', { r: 4 * u, fill: 'var(--card)', stroke: color, 'stroke-width': 2 * u });
+    const hub = sv('circle', { r: 7 * u, fill: 'var(--card)', stroke: 'var(--arm)', 'stroke-width': 1.5 * u }), core = sv('circle', { r: 3.4 * u }), pads = [-1, 1].map(() => sv('rect', { width: 3 * u, height: 11 * u, rx: u, fill: 'var(--arm)' }));
+    g.append(ghost, trail, arm, hand, hub, core, ...pads); svg.append(g); return { i, g, ghost, trail, arm, hand, hub, core, pads };
+  });
+  node.append(head, svg, say, state); return { run, svg, label, parts, u, say, state };
+}
+function pose(S) {
+  if (!S) return; const { run, u } = S, now = bones(rec, run, 'angle', at), plan = bones(rec, run, 'plan', at), place = (l, s) => { l.style.display = s ? '' : 'none'; if (s) { l.setAttribute('x1', s[0]); l.setAttribute('y1', -s[1]); l.setAttribute('x2', s[2]); l.setAttribute('y2', -s[3]); } };
+  for (const p of S.parts) {
+    const s = now[p.i]; place(p.arm, s); place(p.ghost, plan[p.i]); for (const e of [p.hand, p.hub, p.core, p.trail, ...p.pads]) e.style.display = s ? '' : 'none'; if (!s) continue;
+    p.hand.setAttribute('cx', s[2]); p.hand.setAttribute('cy', -s[3]); for (const e of [p.hub, p.core]) { e.setAttribute('cx', s[0]); e.setAttribute('cy', -s[1]); }
+    const grip = lampAt(run, `j${p.i}.grips`, at), motor = lampAt(run, `j${p.i}.motor`, at);
+    p.pads.forEach((e, k) => { e.style.display = grip === undefined ? 'none' : ''; e.setAttribute('x', s[0] + (k ? 1 : -1) * (grip ? 8.6 : 12) * u - 1.5 * u); e.setAttribute('y', -s[1] - 5.5 * u); e.setAttribute('fill', grip ? 'var(--b)' : 'var(--soft)'); });
+    p.core.setAttribute('fill', motor === 1 ? 'var(--good)' : 'var(--line)');
+    const pts = [], a = last(run.T, 0), b = last(run.T, at); if (a >= 0) for (let i = a; i <= b; i++) { const q = bones(rec, run, 'angle', run.T[i])[p.i]; if (q) pts.push(q[2] + ',' + -q[3]); } p.trail.setAttribute('points', pts.join(' '));
+  }
+  const over = at > run.T[run.T.length - 1], a = show(rec, run, `j${joint}.angle`, at), pl = show(rec, run, `j${joint}.plan`, at); put(S.say, over ? 'This film has ended.' : `Arm at ${a}. Plan: ${pl}.`); put(S.label, `${run.name}: arm at ${a}, plan ${pl}`);
+  const lamp = k => lampAt(run, `j${joint}.${k}`, at); const bits = []; if (lamp('motor') !== undefined && !over) bits.push(lamp('motor') ? 'motor on' : 'motor off'); if (lamp('grips') !== undefined && !over) bits.push(lamp('grips') ? 'brake grips' : lamp('coil') ? 'brake open' : 'brake closing, no grip'); put(S.state, bits.join(', ') || (over ? run.early || '' : ''));
+}
+function buildLamps() {
+  const t = $('lamps'); t.replaceChildren(el('thead', {}, el('tr', {}, el('th', { text: '' }), el('th', { text: main.name, scope: 'col' }), ...(other ? [el('th', { text: other.name, scope: 'col' })] : [])))); const body = el('tbody'); t.append(body);
+  for (const k of keysOf(rec, 'lamps', joint)) {
+    const runs = other ? [main, other] : [main]; if (runs.every(r => !r.lamps[k])) continue;
+    const row = el('tr', {}, el('th', { scope: 'row', text: rec.lamps[bare(k)].name, title: rec.lamps[bare(k)].about }));
+    runs.forEach((r, n) => { const i = el('i'), s = el('span', { 'data-lamp': n + '|' + k }), c = el('td', { class: 'lamp' }, i, s); row.append(c); live.push(() => { const x = lampText(rec, r, k, at); put(i, x.mark); put(s, x.text); if (c.className !== 'lamp ' + x.cls) c.className = 'lamp ' + x.cls; }); }); body.append(row);
+  }
+}
+const PLOTS = [['Arm angle', [['angle', 0, 'a'], ['angle', 1, 'b'], ['plan', 0, 'dash']]], ['Motor current', [['amps', 0, 'a'], ['said_amps', 0, 'c'], ['amps', 1, 'b']]], ['Voltage', [['volts', 0, 'a'], ['branch.volts', 0, 'c'], ['volts', 1, 'b']]], ['Torque on the arm', [['gear', 0, 'a'], ['gear', 1, 'b']]], ['Friction of the brake, on the motor shaft', [['brake', 0, 'a'], ['brake', 1, 'b']]], ['Current from the battery', [['branch.amps', 0, 'a'], ['branch.amps', 1, 'b']]]];
+const ink = c => c === 'dash' ? 'var(--soft)' : `var(--${c})`;
+function ticks(a, b, n) { const raw = (b - a) / n, p = 10 ** Math.floor(Math.log10(raw)), s = [1, 2, 5, 10].map(x => x * p).find(x => x >= raw), out = []; for (let k = Math.ceil(a / s - 1e-9); k * s <= b + s * 1e-9; k++) out.push(k * s); return [out, Math.max(0, -Math.floor(Math.log10(s) + 1e-9))]; }
+function buildPlots() {
+  const home = $('plots'); home.replaceChildren(); const [t0, t1] = range(), runs = [main, other];
+  for (const [title, lines] of PLOTS) {
+    const use = lines.map(([k, n, c]) => ({ key: k.startsWith('branch.') ? k : `j${joint}.${k}`, run: runs[n], n, c })).filter(l => l.run && l.run.D[l.key]); const lack = !lines.some(([k, n]) => n === 0 && main.D[k.startsWith('branch.') ? k : `j${joint}.${k}`]);
+    const card = el('section', { class: 'card' }, el('h3', { text: title })); home.append(card); if (lack) { card.append(el('p', { class: 'soft', text: 'not recorded' })); continue; }
+    const legend = el('div', { class: 'legend' }); card.append(legend);
+    for (const l of use) { const v = el('b', { 'data-show': l.n + '|' + l.key }); legend.append(el('div', {}, el('span', { class: 'key' + (l.c === 'dash' ? ' dash' : ''), style: 'border-color:' + ink(l.c) }), el('span', { text: rec.channels[bare(l.key)].name + (runs[1] && !['plan', 'said_amps', 'branch.volts'].includes(bare(l.key)) ? `, ${l.run.name.toLowerCase()}` : ''), title: rec.channels[bare(l.key)].about }), v)); live.push(() => put(v, show(rec, l.run, l.key, at))); }
+    const W = Math.max(260, card.clientWidth - 26), H = 170, L = 44, R = 10, T = 12, B = 22, svg = sv('svg', { viewBox: `0 0 ${W} ${H}`, height: H, role: 'img', 'aria-label': title + '. The numbers are in the list above and in the table below.' }); card.append(svg);
+    let lo = Infinity, hi = -Infinity; const cut = use.map(l => { const a = Math.max(0, last(l.run.T, t0)), b = Math.min(l.run.T.length - 1, last(l.run.T, t1) + 1); for (let i = a; i <= b; i++) { const y = l.run.D[l.key][i]; if (y !== null && l.run.T[i] <= t1) { lo = Math.min(lo, y); hi = Math.max(hi, y); } } return [a, b]; });
+    if (!isFinite(lo)) { lo = 0; hi = 1; } let pad = (hi - lo) * .06; const least = 10 ** -rec.channels[bare(use[0].key)].digits * 10; if (hi - lo < least) pad = (least - (hi - lo)) / 2; lo -= pad; hi += pad;
+    const X = t => L + (t - t0) / (t1 - t0) * (W - L - R), Y = y => T + (hi - y) / (hi - lo) * (H - T - B), id = 'c' + Math.random().toString(36).slice(2); svg.append(sv('clipPath', { id }, sv('rect', { x: L, y: T - 2, width: W - L - R, height: H - T - B + 4 })));
+    const [ys, yd] = ticks(lo, hi, 4), [xs, xd] = ticks(t0, t1, W < 420 ? 4 : 6); for (const y of ys) svg.append(sv('line', { x1: L, x2: W - R, y1: Y(y), y2: Y(y), stroke: 'var(--grid)' }), sv('text', { x: L - 6, y: Y(y) + 4, 'text-anchor': 'end', class: 'axis', text: num(y, yd) }));
+    for (const x of xs) svg.append(sv('text', { x: X(x), y: H - 6, 'text-anchor': X(x) > W - 30 ? 'end' : 'middle', class: 'axis', text: num(x, xd) + (x === xs[xs.length - 1] ? ' ms' : '') }));
+    for (const e of main.events) if (e.t !== null && e.t >= t0 && e.t <= t1) svg.append(sv('line', { x1: X(e.t), x2: X(e.t), y1: e.who === 'we broke' ? T : H - B - 6, y2: H - B, stroke: e.who === 'we broke' ? 'var(--bad)' : 'var(--soft)', 'stroke-width': 1.3 }));
+    const g = sv('g', { 'clip-path': `url(#${id})` }); svg.append(g);
+    [...use.keys()].sort((p, q) => use[q].n - use[p].n || (use[p].c === 'a') - (use[q].c === 'a')).forEach(k => { const l = use[k]; let d = '', pen = false; for (let i = cut[k][0]; i <= cut[k][1]; i++) { const y = l.run.D[l.key][i]; if (y === null) { pen = false; continue; } d += (pen ? 'L' : 'M') + X(l.run.T[i]).toFixed(1) + ' ' + Y(y).toFixed(1); pen = true; } g.append(sv('path', { d, fill: 'none', stroke: ink(l.c), 'stroke-width': 2, 'stroke-linejoin': 'round', ...(l.c === 'dash' ? { 'stroke-dasharray': '5 4' } : {}) })); });
+    const cur = sv('line', { y1: T - 4, y2: H - B, stroke: 'var(--ink)', 'stroke-width': 1.4 }); svg.append(cur); live.push(() => { cur.style.display = at < t0 || at > t1 ? 'none' : ''; cur.setAttribute('x1', X(at)); cur.setAttribute('x2', X(at)); });
+    const seek = e => { const q = svg.getBoundingClientRect(); stop(); go(t0 + ((e.clientX - q.left) * W / q.width - L) / (W - L - R) * (t1 - t0)); }; svg.addEventListener('pointerdown', e => { svg.setPointerCapture(e.pointerId); seek(e); }); svg.addEventListener('pointermove', e => { if (e.buttons) seek(e); });
+  }
+}
+function buildStory(list, run) {
+  list.replaceChildren(); run.events.forEach((e, n) => {
+    const b = el('button', { 'data-event': n }, el('span', { class: 't', text: e.t === null ? 'never' : clock(e.t) }), el('span', { text: (e.joint === null || e.joint === undefined ? '' : rec.joints[e.joint].name + ': ') + e.text })); list.append(el('li', {}, b));
+    if (e.t === null) b.addEventListener('click', () => { stop(); go(range()[1]); }); else b.addEventListener('click', () => { stop(); go(e.t); });
+    const now = () => { const next = run.events[n + 1]; return e.t !== null && e.t <= at && !(next && next.t !== null && next.t <= at); }; live.push(() => { const c = (e.t !== null && e.t <= at ? now() ? 'done now' : 'done' : 'yet') + (e.who === 'we broke' ? ' broke' : ''); if (b.className !== c) b.className = c; });
+  });
+}
+function buildTable() {
+  if (!$('tablewrap').open) return; const t = $('table'), ks = keysOf(rec, 'channels', joint).filter(k => main.D[k]), m = last(main.T, at); t.replaceChildren(el('thead', {}, el('tr', {}, el('th', { class: 'n', text: 'ms' }), ...ks.map(k => el('th', { class: 'n', text: rec.channels[bare(k)].name + ', ' + rec.channels[bare(k)].unit })))));
+  const b = el('tbody'); for (let i = Math.max(0, m - 5); i <= Math.min(main.T.length - 1, m + 5); i++) b.append(el('tr', i === m ? { style: 'background:var(--tint)' } : {}, el('td', { class: 'n', text: clock(main.T[i]) }), ...ks.map(k => el('td', { class: 'n', text: num(main.D[k][i], rec.channels[bare(k)].digits) })))); t.append(b);
+}
+function draw() { put($('clock'), clock(at) + ' ms'); $('slider').value = near(at); $('slider').setAttribute('aria-valuetext', clock(at) + ' ms'); stages.forEach(pose); live.forEach(f => f()); if (!playing) buildTable(); }
+const near = t => Math.max(0, last(rec.moments, t + 1e-9));
+function go(t) { at = rec.moments[near(t)]; film = at; draw(); }
+function step(n) { stop(); const i = Math.min(rec.moments.length - 1, Math.max(0, near(at) + n)); at = film = rec.moments[i]; draw(); }
+function event(n) { stop(); const ts = [...new Set(main.events.filter(e => e.t !== null).map(e => e.t))].sort((a, b) => a - b), x = n > 0 ? ts.find(t => t > at + 1e-9) : ts.reverse().find(t => t < at - 1e-9); if (x !== undefined) go(x); }
+function stop() { playing = false; put($('play'), 'Play'); }
+function play() { if (playing) { stop(); draw(); return; } const [a, b] = range(); if (at >= b - 1e-6 || at < a) go(a); playing = true; film = at; stamp = 0; put($('play'), 'Pause'); requestAnimationFrame(frame); }
+function frame(now) {
+  if (!playing) return; if (stamp) { let left = Math.min(.1, (now - stamp) / 1000); const v = $('speed').value, end = range()[1]; while (left > 0) { const h = Math.min(left, .002); film += h * (v === 'auto' ? rate(film, main.events) : Number(v)); left -= h; } at = rec.moments[near(film)]; if (film >= end) { at = rec.moments[near(end)]; stop(); } draw(); } stamp = now; if (playing) requestAnimationFrame(frame);
+}
+function layout() {
+  live = []; document.querySelectorAll('[data-win]').forEach(b => b.setAttribute('aria-pressed', b.dataset.win === win)); const [a, b] = range(); $('slider').min = near(a); $('slider').max = near(b); stages = [stage($('stage0'), main, 'var(--a)'), stage($('stage1'), other, 'var(--b)')]; buildLamps(); buildStory($('story'), main); $('otherwrap').hidden = !other; if (other) { put($('othername'), 'The same list for: ' + other.name); buildStory($('other'), other); } buildPlots(); if (at < a || at > b) at = rec.moments[near(a)]; film = at; draw();
+}
+function choose(n) {
+  stop(); rec = recs[n]; main = rec.runs[0]; const extra = rec.runs.slice(1); other = extra.find(r => r.role === rec.beside) || extra[0] || null; joint = (rec.made && rec.made.joint) || 0; win = rec.view ? 'view' : 'all'; at = -1e9;
+  document.querySelectorAll('#gallery button').forEach((b, i) => b.setAttribute('aria-current', i === n)); const sim = rec.kind === 'simulation'; put($('kind'), sim ? 'SIMULATION' : 'MEASURED'); put($('kindtext'), sim ? 'Nothing here was measured on hardware.' : 'Recorded on real hardware by the person named below. This page cannot check that.');
+  put($('title'), rec.title); put($('look'), rec.look || ''); put($('end'), main.end ? 'Outcome: ' + main.end + '.' : ''); $('numbers').replaceChildren(...main.numbers.map((x, i) => el('span', {}, el('span', { text: (i ? ' \u00B7 ' : '') + x.name + ' ' }), el('b', { 'data-number': i, text: num(x.value, x.digits) + ' ' + x.unit })))); if (main.early) $('numbers').append(' ' + main.early); put($('zero'), rec.zero_is);
+  $('beside').replaceChildren(...extra.map((r, i) => el('option', { value: i + 1, text: r.name })), el('option', { value: 0, text: 'nothing' })); $('beside').value = other ? rec.runs.indexOf(other) : 0; $('besidewrap').hidden = !extra.length;
+  $('joints').replaceChildren(...(rec.joints.length > 1 ? rec.joints.map((J, i) => { const b = el('button', { text: J.name, 'aria-pressed': i === joint }); b.addEventListener('click', () => { joint = i; [...$('joints').children].forEach((x, k) => x.setAttribute('aria-pressed', k === i)); layout(); }); return b; }) : []));
+  $('evidence').replaceChildren(...(rec.evidence || []).map(e => el('tr', {}, el('th', { scope: 'row', text: e.what }), el('td', { text: e.label })))); put($('made'), Object.entries(rec.made || {}).filter(([, v]) => v !== null && typeof v !== 'object').map(([k, v]) => k.replace(/_/g, ' ') + ': ' + v).join(' \u00B7 ')); document.title = rec.title + (sim ? ' (simulation)' : ' (measured)'); layout();
+}
+async function begin() {
+  try { for (const n of document.querySelectorAll('script[data-recording]')) recs.push(await read(n)); } catch (e) { trouble('The recordings could not be opened. ' + e.message); return; }
+  if (!recs.length) { trouble('This page holds no recording.'); return; }
+  recs.forEach((r, i) => { const b = el('button', {}, el('b', { text: r.title }), el('span', { class: 'small soft', text: outcome(r) })); b.addEventListener('click', () => { history.replaceState(null, '', '#' + r.name); choose(i); }); $('gallery').append(el('li', {}, b)); }); if (recs.length === 1) $('pick').hidden = true; else if (matchMedia('(max-width:760px)').matches) $('pick').open = false;
+  const want = decodeURIComponent(location.hash.slice(1)).split('@'), n = recs.findIndex(r => r.name === want[0]); choose(Math.max(0, n)); if (want[1] !== undefined && isFinite(Number(want[1]))) go(Number(want[1]));
+  $('play').addEventListener('click', play); $('back').addEventListener('click', () => event(-1)); $('next').addEventListener('click', () => event(1)); $('slider').addEventListener('input', e => { const v = Number(e.target.value); stop(); go(rec.moments[v]); }); $('beside').addEventListener('change', e => { other = rec.runs[Number(e.target.value)] || null; if (other === main) other = null; layout(); });
+  document.querySelectorAll('[data-win]').forEach(b => b.addEventListener('click', () => { win = b.dataset.win; layout(); })); $('tablewrap').addEventListener('toggle', draw); $('theme').addEventListener('click', () => { const r = document.documentElement, dark = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme:dark)').matches; r.dataset.theme = dark ? 'light' : 'dark'; });
+  document.addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey) return; const tag = e.target.tagName; if (tag === 'SELECT') return; const k = e.key; if (k === ' ' && (tag === 'BUTTON' || tag === 'SUMMARY')) return; const f = { ' ': play, ArrowLeft: () => step(-1), ArrowRight: () => step(1), n: () => event(1), N: () => event(1), p: () => event(-1), P: () => event(-1), 0: () => { stop(); go(0); } }[k]; if (f) { e.preventDefault(); f(); } });
+  let w = innerWidth; addEventListener('resize', () => { if (innerWidth !== w) { w = innerWidth; layout(); } }); document.documentElement.dataset.ready = '1';
+}
+begin();
+})();
+</script>
+</body>
+</html>

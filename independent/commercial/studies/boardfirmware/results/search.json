@@ -1,10 +1,11 @@
 {
  "what": "every order of inputs, waiting times cut to 1 to 3 steps",
  "label": "our program executed",
+ "program_sha256": "eb887d1ef8158c2322518e034ff1b6f42562373d8ccab3cfbd43286c5eb4bea4",
  "one": {
   "joints": 1,
   "states": 355285,
-  "steps": 89653248,
+  "steps": 89663488,
   "properties": [
    {
     "name": "a stop never becomes weaker without a new start",
@@ -68,6 +69,11 @@
    },
    {
     "name": "an open brake has its drive awake",
+    "broken": 0,
+    "first": ""
+   },
+   {
+    "name": "a drive that moves its joint against the closed brake is in reset in the same step",
     "broken": 0,
     "first": ""
    }
@@ -91,8 +97,8 @@
  },
  "two": {
   "joints": 2,
-  "states": 1772201,
-  "steps": 218008112,
+  "states": 1831985,
+  "steps": 224598896,
   "properties": [
    {
     "name": "a stop never becomes weaker without a new start",
@@ -158,23 +164,28 @@
     "name": "an open brake has its drive awake",
     "broken": 0,
     "first": ""
+   },
+   {
+    "name": "a drive that moves its joint against the closed brake is in reset in the same step",
+    "broken": 0,
+    "first": ""
    }
   ],
   "states_by_stage": [
    44,
-   16,
-   266,
-   3654,
-   10084,
-   127654,
-   1630483
+   22,
+   320,
+   3722,
+   10488,
+   131264,
+   1686125
   ],
   "states_by_branch": [
-   514045,
-   72833,
-   763883,
-   319040,
-   102400
+   525939,
+   74683,
+   786491,
+   337072,
+   107800
   ]
  },
  "planted": {
@@ -185,12 +196,17 @@
   "SB_PLANT_NOPERSON": [
    "no start without a press and release of the button since the last one"
   ],
-  "SB_PLANT_CUTFIRST": [],
+  "SB_PLANT_CUTFIRST": [
+   "stops do not fight: supply is cut only after every joint has been told to brake"
+  ],
   "SB_OLD_READY": [
    "nothing leaves a drive awake for ever with nobody asking"
   ],
   "SB_OLD_WARM": [
    "no brake opens unless the watcher is warm, sees the angle, and somebody asked"
+  ],
+  "SB_OLD_PUSH": [
+   "a drive that moves its joint against the closed brake is in reset in the same step"
   ]
  }
 }

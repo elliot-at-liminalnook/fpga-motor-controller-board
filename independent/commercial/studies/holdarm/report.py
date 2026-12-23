@@ -34,7 +34,7 @@ def holding():
 
 def inside():
     """Drive faults planted inside a handover: time until the drive is off, and movement beyond the healthy stop."""
-    v = rows('window'); L = ['| Drive fault, planted 70 or 150 ms after the stop was ordered | Runs | Arm fell | Drive off after, ms: middle / worst | Never switched off | Hand moved further than a healthy stop, mm: middle / worst |', '|---|---:|---:|---:|---:|---:|']
+    v = rows('window'); L = ['| Drive fault, planted 100, 230 or 320 ms after the stop was ordered | Runs | Arm fell | Drive off after, ms: middle / worst | Never switched off | Hand moved further than a healthy stop, mm: middle / worst |', '|---|---:|---:|---:|---:|---:|']
     for c in study.WINDOW:
         g = [r[study.NEW] for r in v if r['case'] == c]
         if g: L.append(f"| {c[0].upper() + c[1:]} | {len(g)} | {sum(x['outcome'] == 'falls' for x in g)} | {mid([x['off_ms'] for x in g if x['off_ms'] is not None])} | {sum(x['off_ms'] is None for x in g)} | {mid([x['beyond_mm'] for x in g])} |")

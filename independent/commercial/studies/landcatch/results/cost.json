@@ -154,5 +154,14 @@
   "kg": 0.4,
   "total_W": 8.589,
   "damper_life_h": 16.667
+ },
+ "full set": {
+  "copper_W": 3.247,
+  "peak_A": 18.537,
+  "travel_m": 0.1,
+  "part_W": 0.0,
+  "hold_W": 6.7,
+  "kg": 0.674,
+  "total_W": 9.947
  }
 }

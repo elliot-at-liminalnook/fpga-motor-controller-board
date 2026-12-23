@@ -2,7 +2,7 @@
 import hashlib, json, unittest
 from pathlib import Path
 import numpy as np
-from independent.commercial.studies.landcatch import built, cost, fail, gait, hand, model as M, page, study as S
+from independent.commercial.studies.landcatch import built, cost, fail, gait, hand, model as M, page, step, study as S
 R = M.HERE / 'results'
 def load(n): return json.loads((R / n).read_text())
 
@@ -71,9 +71,12 @@ class Stored(unittest.TestCase):
         """Machines of a cheap row with hits, worked out anew: the slice must fit inside the stored whole."""
         rows = page.index(load('score.json')); r = S.worst('score', range(4), 1.8, 1, 'planned brake', lambda p, m: p.update(H=4e-5)); self.assertLessEqual(S.count(r)[4], rows['planned brake', 1.8, 1]['count']['hit']); self.assertLessEqual(max(r['leg']), rows['planned brake', 1.8, 1]['leg'][1]); self.assertGreater(S.count(r)[4], 0)
 
-    def test_double_step_is_good_enough(self):
-        for c in ('windings + rubber block', 'damper + rubber block', 'planned brake + rubber block'):
-            a, b = (M.go(M.lanes('tune', range(6), 2.4, 3, c, lambda p, m: p.update(H=h))) for h in (4e-5, 1e-5)); np.testing.assert_allclose(a['O_SMAX'], b['O_SMAX'], atol=5e-5)
+    def test_the_step_does_not_change_the_verdicts(self):
+        """The fold moves by some tenths of a millimetre between 40 and 10 us, more than first claimed (0.05 mm). What counts is that hardly any machine changes sides."""
+        rows = load('step.json'); self.assertEqual({r['machines'] for r in rows}, {48}); self.assertEqual(len(rows), 18)
+        for r in rows: self.assertEqual(r['verdicts_changed'], 0, r); self.assertLess(r['fold_diff_mm']['p99'], 1., r)
+        t = page.DOC.read_text(); self.assertIn(f"none of {sum(r['verdicts'] for r in rows):,} hit verdicts", t); self.assertIn(f"up to {max(abs(r['worst_leg_diff_percent']) for r in rows):.0f} %, and that of single machines by up to {max(r['leg_force_diff_percent'] for r in rows):.0f} %", t)
+        r = step.compare('windings + rubber block', 2.4, range(3)); self.assertLess(r['fold_diff_mm']['most'], .5); self.assertEqual(r['verdicts_changed'], 0)
 
     def test_page_tables_are_the_stored_results(self): t = page.DOC.read_text(); self.assertEqual(page.fill(t), t)
 
@@ -87,9 +90,9 @@ class Stored(unittest.TestCase):
         for u in a: self.assertLess(b[u]['moved_mm'], .7 * a[u]['moved_mm']); self.assertLess(b[u]['gear_nm'], .8 * a[u]['gear_nm'])
 
     def test_soft_landing_does_not_save_the_brake(self):
-        """Pencil: a leg pushed the wrong way for the 17 ms before notice and 30 ms of brake folds by about 44 mm on top of the 25 to 40 mm it stood at, so 65 mm is not enough, however softly it lands."""
-        self.assertAlmostEqual(1e3 * gait.free_fold(.030, .2), .2 * 30 + 1e3 * M.G * .03**2 / 2 * 8 / (8 + M.nominal()['MROT']), 9); self.assertGreater(1e3 * gait.pushed_fold(.047, 0.) + 25, 59)
-        p = M.nominal(.2, KIND=3, TFAULT=0., TDET=1., FFIX=0., FLOAD=0., DRAG=0., PLAY=0., GAP=1e-5, FOOT=.02, PLATE=.02, SREF=.0, TEND=.03); o = M.go([p]); self.assertLess(abs(1e3 * float(o['O_SMAX'][0]) / (1e3 * gait.pushed_fold(.030, .2 * 8 / (8 + p['MROT']))) - 1), .15)
+        """Pencil: before the brake grips the motor folds the leg by about 35 mm (noticed after 2 ms) to 76 mm (after 17 ms), on top of the 20 to 40 mm it stood at. 65 mm is not enough, however softly it lands."""
+        self.assertAlmostEqual(1e3 * gait.free_fold(.030, .2), .2 * 30 + 1e3 * M.G * .03**2 / 2 * 8 / (8 + M.nominal()['MROT']), 9); self.assertAlmostEqual(1e3 * gait.pushed_fold(.032, 0.), 35, delta=1); self.assertAlmostEqual(1e3 * gait.pushed_fold(.047, 0.), 76, delta=1)
+        q = M.nominal(); f = q['MASS'] / (q['MASS'] + q['MROT']); p = hand.bare(.2, KIND=3, TDET=1., FMAX=q['FMAX'], TEND=.15); _, t = M.trace(p, 100); got = float(np.interp(.030, t[:, 0], t[:, 1])); self.assertLess(abs(got / gait.pushed_fold(.030, .2 * f, foot=.04) - 1), .06)
         for r in load('gait.json'):
             self.assertEqual(r['n'], 96)
             if r['concept'] == 'planned brake': (self.assertEqual if r['kind'] == 1 else self.assertGreater)(r['count']['hit'], 0)

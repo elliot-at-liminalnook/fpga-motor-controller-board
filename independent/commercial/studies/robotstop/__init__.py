@@ -102,7 +102,7 @@ def lib():
         WORK.mkdir(parents=True, exist_ok=True); t = so.with_suffix(f'.{os.getpid()}.tmp'); sp.run(['g++', '-std=c++17', '-O3', '-march=x86-64-v3', '-ffp-contract=off', '-shared', '-fPIC', '-Wall', '-Wextra', '-Wno-misleading-indentation', '-o', str(t), str(src[0])], check=True); t.rename(so)
     L = C.CDLL(str(so)); p, i, f = C.c_void_p, C.c_int, C.c_double; d = np.ctypeslib.ndpointer(np.float64, flags='C'); I = np.ctypeslib.ndpointer(np.int32, flags='C')
     n = S.lib().st_new; L.st_new.restype, L.st_new.argtypes = n.restype, n.argtypes; L.st_error.restype = C.c_char_p
-    for n, r, a in [('new', p, [p, d, d, d, I, f, i]), ('free', None, [p]), ('save', None, [p]), ('back', None, [p]), ('strike', None, [p, f, i, i, i, i, I, i, f, i, f, f]), ('brake', None, [p, i, f, f, f]), ('run', i, [p, f, i]), ('plan', None, [p, d, i, i]), ('push', None, [p, f, f, d, f]), ('trace', None, [p, i]), ('rows', i, [p, p]), ('state', i, [p, p]), ('q', None, [p, d])]:
+    for n, r, a in [('new', p, [p, d, d, d, I, f, i]), ('free', None, [p]), ('save', None, [p]), ('back', None, [p]), ('strike', None, [p, f, i, i, i, i, I, i, f, i, f, f, f, f, f]), ('brake', None, [p, i, f, f, f]), ('run', i, [p, f, i]), ('plan', None, [p, d, i, i]), ('push', None, [p, f, f, d, f]), ('trace', None, [p, i]), ('rows', i, [p, p]), ('state', i, [p, p]), ('q', None, [p, d])]:
         z = getattr(L, 'rs_' + n); z.restype, z.argtypes = r, a
     _lib.append(L); return L
 
@@ -141,9 +141,9 @@ class Bot:
         """From where the plan stopped: 'sink' 0.12 m lower in a quarter of the speed of a fall from there, 'lower' the hands to the side, both in 2 s."""
         how, self.after = self.after, None; k = min(int(round(s / self.pdt)), len(self.plan) - 1); r = self.plan[k]; feet = np.array([r[57:60], r[63:66]]); d = S.Drawing(urdf(self.load)); high = r[50] - d.com(r[None, :24])[0][2] - S.SOLE - .05
         t = np.arange(round(3. / self.pdt) + 1) * self.pdt; w = ramp(t, 0, 2., 0., 1.); H = high + w * (min(high, LOW) - high if 'sink' in how else 0.); A = r[12:24] + w[:, None] * ((ARMS['rest'] - r[12:24]) if 'lower' in how else 0.); P = poses(H, A, feet, self.pdt, self.load); self.L.rs_plan(self.b, P, len(P), 0)
-    def strike(self, t, joint, sort='frozen', policy='settle', how='nearest', wiring='one per limb', cut=True, giveup=0., then=None, reports=True, news=2e-3, slow=.3):
-        """The stop. policy: what the healthy joints do. how: in a step, which way out. then: 'sink' or 'lower' once the plan has stopped. giveup: rad of felt tilt at which everything brakes. news: s until the robot computer hears."""
-        self.L.rs_strike(self.b, t, NAMES.index(joint), KINDS[sort], POLICIES[policy], STEPPING[how], np.array(WIRING[wiring] if isinstance(wiring, str) else wiring, np.int32), int(cut), giveup, int(reports), news, slow); self.after = then
+    def strike(self, t, joint, sort='frozen', policy='settle', how='nearest', wiring='one per limb', cut=True, giveup=0., then=None, reports=True, news=2e-3, slow=.3, haste=1., place=-1., lock=0.):
+        """The stop. policy: what the healthy joints do. how: in a step, which way out. then: 'sink' or 'lower' once the plan has stopped. giveup: rad of felt tilt at which everything brakes. news: s until the robot computer hears. haste: how many times faster the foot comes down than in the plan. place: how far aside a foot is put, times the error (walk.hpp `place`). lock: s after the plan has stopped until every brake closes, 0 never."""
+        self.L.rs_strike(self.b, t, NAMES.index(joint), KINDS[sort], POLICIES[policy], STEPPING[how], np.array(WIRING[wiring] if isinstance(wiring, str) else wiring, np.int32), int(cut), giveup, int(reports), news, slow, haste, place, lock); self.after = then
     def save(self): self.L.rs_save(self.b); self.kept = self.t
     def back(self): self.L.rs_back(self.b); self.t = self.kept; self.after = None
     def state(self): n = self.L.rs_state(self.b, None); assert n == len(STATE), n; o = np.zeros(n); self.L.rs_state(self.b, o.ctypes.data); return dict(zip(STATE, o.tolist()))

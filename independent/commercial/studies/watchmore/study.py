@@ -9,7 +9,7 @@ from . import rules as R, runs
 JOBS = int(os.environ.get('WM_JOBS', 2)); RESULTS = R.HERE / 'results'
 
 
-LEAVE = {'run.py', 'report.py', 'predict.py', 'leg.py', 'contract.py', 'tune.py', 'layers.py'}      # these play nothing that we use
+LEAVE = {'run.py', 'report.py', 'predict.py', 'leg.py', 'contract.py', 'tune.py', 'layers.py', 'backups.py'}      # these play nothing that we use
 def joint_files():
     """Checksum of every file of the joint that can change a run here."""
     root = R.HERE.parents[1] / 'joint'; f = sorted(p for p in root.rglob('*') if p.suffix in ('.py', '.c', '.cpp', '.rs', '.h') and 'results' not in p.parts and p.name not in LEAVE); return hashlib.sha256(b''.join(p.read_bytes() for p in f)).hexdigest()[:12]

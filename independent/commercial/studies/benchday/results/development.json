@@ -1,6 +1,6 @@
 {
  "label": "OUR SIMULATION played the hardware, with the maker's control source and our patches executed inside. No measurement",
- "made_utc": "2026-12-23 18:26:35",
+ "made_utc": "2026-12-23 18:47:04",
  "stream": "development",
  "joint_final": false,
  "machines": 14,
@@ -56,7 +56,7 @@
     "wrong": 0,
     "middle_error": 0.005045030478934898,
     "worst_error": 0.009069006806523117,
-    "middle_range": 0.010202330350604501
+    "middle_range": 0.01513563822846152
    },
    "beta": {
     "stated": 8,
@@ -65,19 +65,26 @@
     "worst_error": 0.017928311918945727,
     "middle_range": 0.028525864169817346
    },
+   "brake_held": {
+    "stated": 9,
+    "wrong": 0,
+    "middle_error": null,
+    "worst_error": null,
+    "middle_range": 0.05
+   },
    "brake_ms": {
     "stated": 8,
     "wrong": 0,
     "middle_error": 0.003593915857327601,
     "worst_error": 0.022570491633646217,
-    "middle_range": 0.053112763328058046
+    "middle_range": 0.05805989830491763
    },
    "brake_nm": {
-    "stated": 10,
+    "stated": 1,
     "wrong": 0,
     "middle_error": 0.01433342589556974,
     "worst_error": 0.01433342589556974,
-    "middle_range": 0.05
+    "middle_range": 0.1
    },
    "f0": {
     "stated": 7,
@@ -87,11 +94,11 @@
     "middle_range": 0.16705517673411627
    },
    "f1": {
-    "stated": 8,
+    "stated": 7,
     "wrong": 0,
-    "middle_error": 0.04663242175190507,
+    "middle_error": 0.04653730265415379,
     "worst_error": 0.07398094824652168,
-    "middle_range": 0.15607379299638025
+    "middle_range": 0.15385505563378407
    },
    "kt": {
     "stated": 11,
@@ -108,11 +115,11 @@
     "middle_range": 0.11754087987523237
    },
    "r_ohm": {
-    "stated": 14,
+    "stated": 13,
     "wrong": 0,
-    "middle_error": 0.03447293445367999,
-    "worst_error": 0.15218239193494654,
-    "middle_range": 0.0659445138921525
+    "middle_error": 0.03421987325999676,
+    "worst_error": 0.03903627395395026,
+    "middle_range": 0.06585067728099898
    },
    "ratio": {
     "stated": 13,
@@ -173,20 +180,27 @@
    "at_most": 0.6315968501359612
   },
   "prediction_healthy": {
-   "survived on this one joint": 2,
-   "not compared": 1
+   "not compared": 1,
+   "survived on this one joint": 2
   },
-  "advice_overturned": []
+  "overturned": null,
+  "overturned_for_nothing": {
+   "bad": 0,
+   "machines": 14,
+   "at_least": 0.0,
+   "at_most": 0.19263617565013527
+  }
  },
  "files": {
   "joint/__init__.py": "8ff4d233ca483daf",
   "joint/cases/__init__.py": "3ff17e1d78ee1ec9",
+  "joint/cases/backups.py": "05aee0d4e8dc85bb",
   "joint/cases/contract.py": "c3ef8db96b24d4fc",
   "joint/cases/faults.py": "287ec7b3609a63c7",
   "joint/cases/layers.py": "ae7071366547d4bc",
   "joint/cases/level1.py": "5368b281931c1d36",
   "joint/cases/play.py": "1cf053f04dfa3d91",
-  "joint/cases/report.py": "7becf47cd2240800",
+  "joint/cases/report.py": "7f4fd73619c21051",
   "joint/cases/scoring.py": "a137a827ff3c3f5c",
   "joint/cases/work.py": "4502f02d62326ce4",
   "joint/core.py": "6c0c3fa265b267e7",
@@ -222,19 +236,20 @@
   "joint/run.py": "95e6ebe48bfa2bdb",
   "studies/benchday/__init__.py": "b5a1f8e306f8a059",
   "studies/benchday/build.py": "2a4cb11e24f3e41b",
-  "studies/benchday/fits.py": "d72db9f9ab2c55cd",
+  "studies/benchday/fits.py": "faf7279b759978a0",
   "studies/benchday/hardware.py": "65cece71dc840c97",
-  "studies/benchday/hidden.py": "58166eadd6f78490",
-  "studies/benchday/host_more.cc": "e0dce18a51328e15",
-  "studies/benchday/judge.py": "a7cd9730b00e4710",
+  "studies/benchday/hidden.py": "201d442e4e657894",
+  "studies/benchday/host_more.cc": "6216ed0e64c65816",
+  "studies/benchday/inductance.py": "d387fb172d3cfee0",
+  "studies/benchday/judge.py": "46753f5c1cc7180e",
   "studies/benchday/kit.py": "e9742058566fdf3a",
-  "studies/benchday/marks.json": "bb3cf6f4cd329888",
+  "studies/benchday/marks.json": "524ec6236933a5d7",
   "studies/benchday/player.py": "1c230a551bed846a",
-  "studies/benchday/record.py": "394e7949d50e96cc",
-  "studies/benchday/report.py": "737f1d66ff5dc2f8",
-  "studies/benchday/rig.py": "8d345dfca0405185",
-  "studies/benchday/score.py": "43d9dca6ff1ef535",
-  "studies/benchday/steps.py": "0541a71e40cc5fbe"
+  "studies/benchday/record.py": "7891ae820c99818e",
+  "studies/benchday/report.py": "8304c35ae94181b9",
+  "studies/benchday/rig.py": "75b47f74b84cfd8b",
+  "studies/benchday/score.py": "72fbd8803a720e6a",
+  "studies/benchday/steps.py": "1478ab317fb263f1"
  },
  "rows": [
   {
@@ -293,7 +308,7 @@
     },
     "arm_nm": {
      "value": 16.853643753665597,
-     "half": 0.17321959030821918,
+     "half": 0.2559505615123382,
      "truth": 16.88077078920328,
      "right": true,
      "at_least": false
@@ -328,7 +343,7 @@
     },
     "brake_ms": {
      "value": 23.14826243299081,
-     "half": 1.2950828144895907,
+     "half": 1.4048695448827893,
      "truth": 23.166666666666185,
      "right": true,
      "at_least": false
@@ -465,7 +480,7 @@
     },
     "arm_nm": {
      "value": 17.254571157053384,
-     "half": 0.18264784125406752,
+     "half": 0.2656600499538807,
      "truth": 17.300286560792998,
      "right": true,
      "at_least": false
@@ -594,7 +609,7 @@
     },
     "arm_nm": {
      "value": 17.575395921165303,
-     "half": 0.1793099952303953,
+     "half": 0.2660148343847362,
      "truth": 17.417437065862806,
      "right": true,
      "at_least": false
@@ -629,7 +644,7 @@
     },
     "brake_ms": {
      "value": 63.194856382958804,
-     "half": 1.7603332485371943,
+     "half": 2.2742299598317794,
      "truth": 61.79999999999948,
      "right": true,
      "at_least": false
@@ -690,7 +705,7 @@
     "loose magnet"
    ],
    "seen": [
-    "flange and motor disagree about torque"
+    "flange and motor disagree about torque, and the flange weighs the arm wrong"
    ],
    "steps": {},
    "values": {
@@ -722,13 +737,6 @@
      "right": true,
      "at_least": false
     },
-    "f1": {
-     "value": 0.12804061588533924,
-     "half": 0.020267873077212097,
-     "truth": 0.13640900313632282,
-     "right": true,
-     "at_least": false
-    },
     "rotor_j": {
      "value": 0.0005399768849011113,
      "half": 5.425521875125839e-05,
@@ -745,7 +753,7 @@
     },
     "brake_ms": {
      "value": 24.646027701422614,
-     "half": 1.306616134458563,
+     "half": 1.4287247099419782,
      "truth": 24.700000000000085,
      "right": true,
      "at_least": false
@@ -980,7 +988,7 @@
     },
     "arm_nm": {
      "value": 17.05171334551156,
-     "half": 0.17238329433035826,
+     "half": 0.2570235712271815,
      "truth": 17.155713960883226,
      "right": true,
      "at_least": false
@@ -1015,7 +1023,7 @@
     },
     "brake_ms": {
      "value": 23.585435708036922,
-     "half": 1.2983722474933372,
+     "half": 1.4117115160965132,
      "truth": 23.666666666666202,
      "right": true,
      "at_least": false
@@ -1060,7 +1068,7 @@
    "prediction": "not compared",
    "locked": {},
    "advice": [
-    "No judgement about the drive: first put right what could not be told"
+    "No judgement about the drive: the readings of the locked prediction are missing"
    ]
   },
   {
@@ -1129,7 +1137,7 @@
     },
     "arm_nm": {
      "value": 17.811223603058775,
-     "half": 0.18004865204328654,
+     "half": 0.26846317788921115,
      "truth": 17.721816498680838,
      "right": true,
      "at_least": false
@@ -1287,13 +1295,6 @@
    ],
    "steps": {},
    "values": {
-    "r_ohm": {
-     "value": 0.027020136078263847,
-     "half": 0.00760673975553314,
-     "truth": 0.03187022281824392,
-     "right": true,
-     "at_least": false
-    },
     "ratio": {
      "value": 15.06543111013021,
      "half": 0.2264576328635909,
@@ -1331,7 +1332,7 @@
     },
     "arm_nm": {
      "value": 17.000858573546566,
-     "half": 0.17381564772748453,
+     "half": 0.25756655144766266,
      "truth": 17.089490061787544,
      "right": true,
      "at_least": false
@@ -1366,7 +1367,7 @@
     },
     "brake_ms": {
      "value": 25.053957376852917,
-     "half": 1.313379849947497,
+     "half": 1.4386110555744087,
      "truth": 25.166666666666845,
      "right": true,
      "at_least": false
@@ -1453,7 +1454,7 @@
     },
     "arm_nm": {
      "value": 16.20916694308045,
-     "half": 0.16368530765950448,
+     "half": 0.24420281850782993,
      "truth": 16.338920054255308,
      "right": true,
      "at_least": false
@@ -1474,7 +1475,7 @@
     },
     "brake_ms": {
      "value": 26.25960312968026,
-     "half": 1.3197014517738295,
+     "half": 1.4555503508411265,
      "truth": 26.29999999999991,
      "right": true,
      "at_least": false
@@ -1563,7 +1564,7 @@
     },
     "arm_nm": {
      "value": 17.32707518845592,
-     "half": 0.1784018069823748,
+     "half": 0.26335460231003577,
      "truth": 17.24605859345841,
      "right": true,
      "at_least": false
@@ -1584,7 +1585,7 @@
     },
     "brake_ms": {
      "value": 24.540239091687145,
-     "half": 1.3057921004106863,
+     "half": 1.4270154041717844,
      "truth": 24.733333333332155,
      "right": true,
      "at_least": false
@@ -1747,7 +1748,7 @@
     },
     "arm_nm": {
      "value": 17.880946417756576,
-     "half": 0.18227664036459276,
+     "half": 0.2705379903487462,
      "truth": 17.810638672626187,
      "right": true,
      "at_least": false
@@ -1782,7 +1783,7 @@
     },
     "brake_ms": {
      "value": 23.253669956440298,
-     "half": 1.2958831398786412,
+     "half": 1.4065219868139216,
      "truth": 23.16666666666677,
      "right": true,
      "at_least": false

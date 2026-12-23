@@ -75,12 +75,12 @@ class Mechanics(unittest.TestCase):
 
     def test_a_locked_leg_tips_over_its_heel(self):
         """Seen: with all three brakes closed the leg stood for a second, leaned 3 degrees, and was on its way over the heel. An early version called that standing. By hand a stiff leg on its heel needs the turning energy m g (sqrt(d^2 + z^2) - z),
-        d from heel to centre of mass, z its height: a little less push must come back, a little more must fall. The joints here are springs of 40 kN.m/rad, so the leg is nearly one piece."""
+        d from heel to centre of mass, z its height: a little less push must come back, a little more must fall. The joints here are springs of 8 kN.m/rad, so the leg is nearly one piece."""
         def go(k):
             l = B.Leg(B.shape(), R.fold(.5)); s = l.sums(); d = s['cx'] - s['sole_x'] + .06; z = s['cz'] - s['sole_z']; q0 = np.array(l.q); ff = l.rest.copy(); M = np.zeros((6, 6)); f = np.zeros(6); l.L.leg_mass(l.g, np.array(l.g.q[:]), np.zeros(6), M, f)
             u = np.array([-(l.g.q[1] - s['sole_z']), l.g.q[0] - (s['sole_x'] - .06), -1., 0, 0, 0]); w = k * math.sqrt(2 * s['mass'] * G * (math.hypot(d, z) - z) / (u @ M @ u)); l.g.v[:] = list(w * u); l.set()
             for _ in range(int(1.6 / 5e-5)):
-                l.step(5e-5, ff - 4e4 * (np.array(l.q) - q0) - 200 * np.array(l.qd))
+                l.step(5e-5, ff - 8e3 * (np.array(l.q) - q0) - 20 * np.array(l.qd))
                 if abs(l.g.q[2]) > .6: return True
             return False
         self.assertFalse(go(.85)); self.assertTrue(go(1.15))
@@ -119,6 +119,17 @@ class Whole(unittest.TestCase):
         """Nobody turns the frozen knee and the brake grips only after about 20 ms. By hand the hip then sinks as a folding leg with the motor's inertia behind the gear: angle' ' = m g 2 l sin a / (4 l^2 m sin^2 a + 4 N^2 J)."""
         m = R.machines(); t0 = .10; r = R.run('stand', m, end=t0 + .018, faults=[Fault('x', t0, 'drive', 'hang', joint=1)], h=5e-5); T = r.trace; z = float(np.interp(t0, T['t'], T['body.z']) - T['body.z'][-1]); s = B.shape(); w = s['body']['m'] + s['thigh']['m'] * (1 + s['thigh']['c'][1] / .35) ** 0; a = .5; x = math.sin(a); acc = w * G * 2 * .35 * x / (4 * .35**2 * w * x * x + 4 * data.RATIO**2 * data.J_ROTOR)
         gear = 1 - (data.FRIC[0] + data.FRIC[1] * w * G * .35 * x) / (w * G * .35 * x); hand = 2 * .35 * x * .5 * acc * gear * (.018 - 2e-4)**2; self.assertAlmostEqual(z / hand, 1., delta=.35)
+
+
+class Page(unittest.TestCase):
+    def test_every_table_comes_from_the_stored_results(self):
+        t = DOC.read_text(); self.assertEqual(S.fill(t, S.table()), t)
+
+    def test_nothing_is_missing(self):
+        d = S.load('fault-confirmation'); legs = {r['leg'] for r in d['rows']}; self.assertEqual(len(legs), d['legs'])
+        for l in legs:
+            x = [(r['case'], r['joint'], r['stop']) for r in d['rows'] if r['leg'] == l]
+            if x[0][0] != 'run up': self.assertEqual(len({y for y in x if y[0] not in ('undisturbed', 'planned stop')}), len(S.tries()))
 
 
 if __name__ == '__main__': unittest.main()

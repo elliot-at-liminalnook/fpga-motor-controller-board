@@ -6,9 +6,10 @@ We joined every protection we had designed into one simulated joint and ran 88 f
 - **If the only holding part breaks, the arm falls.** A slipping gear, a broken coupling, a brake that does not grip, or a stop board stuck at "run": 102 of 112 such runs were not stopped. The brake sits on the motor side, so it cannot help when the gear or coupling lets go.
 - **Bad current readings mostly go unnoticed.** 47 of 80 runs. The hand was then up to 20 mm off its path.
 - **Healthy work was stopped on 1 of 28 machines**, in 0.122 simulated hours. That is far too little to promise a low rate.
+- **The stop boards matter most.** Take them away and 44 of 66 runs turn bad, even with every repair inside the drive still there.
 - **Joining the parts exposed clashes that separate tests had missed.** The worst: after one joint's branch was cut, the board mistook braking current for a stuck switch and cut power to the whole robot.
 
-Everything here is **our simulation** around the maker's drive program. Nothing was built or measured. Written LASTDATE.
+Everything here is **our simulation** around the maker's drive program. Nothing was built or measured. Runs from 2026-12-22 and 2026-12-23.
 
 ## Words
 
@@ -97,7 +98,37 @@ Each became a small test before or with its fix.
 
 ## Which layers earn their place
 
-LAYERS
+We took one protection away at a time and repeated 22 faults on 3 machines, 66 runs for each row ([table](../../../independent/commercial/joint/cases/results/layers-selection.md)). **Turned bad** means: fine with everything in place, but without this part the arm was not stopped, nobody noticed, or the wrong motion passed 25 mm. With everything in place 5 of 66 runs are bad already.
+
+| Taken away | Turned bad | What it was needed for |
+|---|---:|---|
+| Both boards | 44 | The drive notices many faults and lets go, but then nobody closes the brake |
+| Drive's current and voltage checks | 8 | Slipped or frozen angle sensor, wrong voltage |
+| Health wire | 7 | Frozen program, silent robot computer: noticed later |
+| Permission that runs out | 3 | Late orders, silent robot computer |
+| Motion rules of the board | 1 | Wrong orders that the drive obeys perfectly |
+| Clamp | 0 | The hand moves at most 11 mm further, but the branch reaches 48 V instead of 41 V. The drive stops itself at 47.8 V |
+| Drive's own watchdog | 0 | See the next table |
+| Reset lead | 0 | See the next table |
+| Stop wire | 0 | See the next table |
+| Supply cut | 0 | See the next table |
+
+- **The boards matter most.** "Taken away" includes the health wire and the timer chips; only an ordered stop then closes the brake. Our repairs inside the drive do not help a loaded arm without them: with both taken away 42 runs turned bad, with only the boards away 44. A drive that lets go drops the arm. Only the brake holds it.
+- **The drive's checks come next.** They often act within a millisecond, before the arm has moved far.
+
+Four parts changed no outcome, because another part always acted first. So we broke that other part too (one machine, one moment, [details](../../../independent/commercial/joint/cases/results/backups.md)):
+
+| Part | Already broken | Motor lets go, with it | Without it |
+|---|---|---:|---:|
+| Supply cut | Weak wrong voltage, output stage ignores off, reset lead broken | 30 ms | **never** |
+| Reset lead | Weak wrong voltage, output stage ignores off | 3.8 ms | 30 ms |
+| Stop wire | Planned stop, reset lead broken | 45 ms | 134 ms |
+| Drive's own watchdog | Program frozen, health wire stuck healthy | 0.2 ms | 20 ms |
+
+- **The supply cut is the last resort, and nothing replaces it.** Without it the motor pushes against the closed brake for ever, with about 27 A of torque-making current. That needs three things broken at once.
+- **Letting go sooner is not always shorter.** In the reset row the wrong voltage happened to lift the arm. Letting go early let the arm fall further before the brake gripped: 87 mm against 29 mm.
+- **The drive's own watchdog can hurt.** With the health wire stuck at "healthy", the watchdog lets go after 0.2 ms, but the board learns of it only from the silent bus, after 9 ms. The arm falls 128 mm. Without the watchdog the frozen drive happened to hold back the arm, and it moved 59 mm. One moment, so not a reason to remove it. It is a reason to test the health wire at every start.
+- **A hard fault can hide a layer.** With full wrong voltage and an output stage that ignores "off", the current pulled the drive's own supply under 5 V within 1 ms and the drive died by itself. A real drive may not be so kind.
 
 ## Does the fast version tell the truth?
 
@@ -112,6 +143,7 @@ The same 13 faults, moments and fault values on 3 machines at both levels, plus 
 
 - **Six of the ten differences are a tie.** A frozen program or a silent robot computer is seen by two parts within 0.2 ms of each other, and either may win.
 - **Trust the fast version least for "current limit lost, wild orders".** It has the biggest gap, 76 against 96 mm. The current is far outside its normal range there, and small differences decide which rule acts first.
+- **The drive alone, one planted fault for each of our repairs:** 17 runs of 11 faults gave the same digits before and after the boards were corrected ([rows](../../../independent/commercial/joint/image/results/levels.json)). Outside our limits: a weak wrong voltage during lowering, noticed after 0.75 ms at level 0 and 4.75 ms at level 1.
 - **Both levels share our motor, gear and friction model.** Their agreement says nothing about whether that model is right.
 - The healthy runs at level 0 add up to 15 simulated seconds. That is a check that nothing is broken, not a false-stop rate.
 
