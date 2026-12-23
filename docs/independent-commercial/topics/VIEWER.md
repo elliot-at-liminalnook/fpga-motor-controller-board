@@ -8,9 +8,9 @@ Three things are easier to see here than in our tables:
 
 - **The brake that does not grip.** The healthy drive holds the arm. Our own stop board then tells it to let go, and the arm falls. When the film ends, 0.45 s after the fault, the hand has moved 919 mm and is still moving. The model has no end stop. A real joint has one.
 - **The bad current reading.** Every lamp stays as it was. Only the real current and the drive's last answer part, and the hand is up to 13 mm from where it would have been.
-- **The cut supply wire.** The falling arm turns the motor into a generator and feeds the drive. Its health pulses go on for 77 ms, so nobody notices the cut. This film is the **worst of 15 machines**, 244 mm further than a healthy stop. The middle one is 15 mm. On a sixteenth machine nobody noticed at all.
+- **The cut supply wire.** The falling arm turns the motor into a generator and feeds the drive. Its health pulses go on for 77 ms, so nobody notices the cut. This film is the **worst of the 14 machines that stopped**, 244 mm further than a healthy stop. The middle one is 14 mm. On another machine nobody noticed at all, and on the last the cut had no effect.
 
-Written 2026-12-23 20:36 UTC.
+Written 2026-12-23 20:36 UTC. Filmed again at 21:32 UTC on the final joint.
 
 ## What the page shows
 
@@ -39,7 +39,7 @@ Nine films open beside the same machine's healthy stop. The clean stop and the b
 | The drive pushes the wrong way | stopped and held | 14 | place 5 of 16, middle 9 |
 | A bad current reading nobody noticed | nobody stopped it | 13 off the unbroken run | place 3 of 15, middle 9 |
 | A stop for nothing | stopped for nothing, and held | none, moved 17 | 1 of 392 healthy runs |
-| The drive's supply wire is cut | stopped and held | 244 | **worst of 15**, middle 15 |
+| The drive's supply wire is cut | stopped and held | 244 | **worst of 14**, middle 14 |
 | Wild orders and no current limit | stopped and held | 50 | place 11 of 16, middle 61 |
 | The stop board loses its power | stopped and held | 17 | place 2 of 16, middle 9 |
 | Three arms on one supply, one freezes | stopped and held | 39 | not in the table |
@@ -67,9 +67,9 @@ From the repository root. The study must be [set up](../../../independent/commer
 ## Why you can believe the numbers on the page
 
 - **The page works out no value.** It shows the last recorded value at or before the time on the clock, rounded. The page holds the recording files byte for byte.
-- **A test reads the whole page.** It runs the page's script on a small stand-in for a browser, goes through all twelve films, and compares 213 readings with the recordings: banner, outcome, numbers, lamps and their marks, arms, brake pads, points of every curve, and the list.
+- **A test reads the whole page.** It runs the page's script on a small stand-in for a browser, goes through all twelve films, and compares 212 readings with the recordings: banner, outcome, numbers, lamps and their marks, arms, brake pads, points of every curve, and the list.
 - **Planted mistakes are found.** A reviewer planted nine bugs in the page, such as an upside-down arm or curves 10 ms late, and our first tests missed all nine. They are now test cases, and each one is found.
-- **A real browser showed the same, letter by letter.** Chrome 156 made the same tour, and its 213 readings have the same fingerprint (a hash) as the stand-in's. If page or recordings change, the test fails until somebody looks again.
+- **A real browser showed the same, letter by letter.** Chrome 156 made the same tour, and its 212 readings have the same fingerprint (a hash) as the stand-in's. If page or recordings change, the test fails until somebody looks again.
 - **More than 20,000 texts computed by the page's inner functions** are compared too, just before and after each lamp change.
 - **The camera changes nothing.** The same run with and without it is equal bit for bit.
 - **Seven runs repeat a row of the [published fault table](../../../independent/commercial/joint/cases/results/level1-confirmation.md)** and give the same movement within 0.01 mm. The false stop has the same moment and reason.

@@ -1,6 +1,6 @@
 """The bench-day kit: hand calculations with a tolerance, what it must refuse, and that the published tables come from the stored result. SPDX-License-Identifier: MIT
 Fast: no run of the virtual joint except one of 0.1 s when its library is built. Run: independent/commercial/bin/light python3 -B -m unittest independent.commercial.tests.test_benchday (repository root)"""
-import json, math, re, sys, unittest
+import json, math, re, sys, unittest, unittest.mock
 from pathlib import Path
 import numpy as np
 ROOT = Path(__file__).resolve().parents[3]; sys.path[:0] = [str(ROOT)] * (str(ROOT) not in sys.path)
@@ -268,6 +268,12 @@ class Judging(unittest.TestCase):
         """grip: a brake that slips at 2.4 N.m ends the day, one that slips at 3.9 does not (3.6 is the mark), and no reading ends it. tap: no grip in time ends it."""
         s = kit.Session(Quiet(), ARM); T = np.linspace(0, 4.3, 300); z = lambda slip: kit.Log(mode=0 * T + 10, iq=T / .083, pos=np.where(T < slip, T / 900, .005 + (T - slip) * 8), force=0 * T, why='turn'); self.assertEqual(s.gate('grip', z(2.4)), 'turn'); self.assertIsNone(s.gate('grip', z(3.9))); self.assertIsNotNone(s.gate('grip', kit.Log(z(2.4), mode=0 * T, why=None))); self.assertEqual(s.gate('grip', kit.Log(z(3.9), why='fault')), 'fault')
         t = np.arange(0, .2, 1e-3); part = kit.Log(t=t, coil=np.where(t < .05, 1., 0.), iq=0 * t, vel=0 * t + 22., force=0 * t); self.assertIn('did not grip', s.gate('tap', kit.Log(parts=[part], why=None)))
+        def shaft(start, J=5.7e-4): tau = np.clip((t - .05 - start) * 400, 0, 4); return kit.Log(part, vel=np.maximum(22. - np.cumsum(tau) * 1e-3 / J, 0))      # 2 N.m comes 5 ms after `start`
+        go = lambda p: s.gate('tap', kit.Log(parts=[p], why=None)); self.assertIsNone(go(shaft(.020))); self.assertIn('ms', go(shaft(.035)))
+    def test_wide_play_is_not_a_slow_brake(self):
+        """Development machine 5216: 118 mrad of play. The arm swung loose, no delay could be read, and the day ended with "slow brake". The shaft had stood still after 31 ms against the push of the motor: the brake was in time."""
+        t = np.arange(0, .2, 1e-3); s = kit.Session(Quiet(), ARM); go = lambda ms: s.gate('tap', kit.Log(parts=[kit.Log(t=t, coil=np.where(t < .05, 1., 0.), iq=0 * t, force=0 * t, vel=np.where(t < .05 + ms * 1e-3, 22., 0.))], why=None))
+        with unittest.mock.patch.object(fits, 'closing', return_value=None): self.assertIsNone(go(31)); self.assertIn('did not grip', go(60))
     def test_ranges_are_never_narrower_than_the_method(self):
         """The floors in fits.py, once more by hand on the strokes made up on paper: a fit without noise must still state them."""
         L = made_up(); S = fits.join([fits.smooth(x, (0., 0.), .08, N) for x in L]); m, g = fits.mechanics(S, N), fits.gear(S); self.assertGreaterEqual(m['rotor_j'][1], .1 * m['rotor_j'][0]); self.assertGreaterEqual(m['f0'][1], .1); self.assertGreaterEqual(m['beta'][1], .02); self.assertGreaterEqual(g['stiffness'][1], .1 * g['stiffness'][0]); self.assertGreaterEqual(g['play'][1], .0015)
@@ -331,7 +337,7 @@ class Published(unittest.TestCase):
         want = [x.split(' ', 1) for x in self.frozen['machines']]; self.assertEqual(sorted((int(n), k) for n, k in want), sorted((x['unit'], x['kind'] + ', slight' * x['slight']) for x in self.r['rows'])); self.assertEqual({str(x['unit']): x['sealed_sha'] for x in self.r['rows']}, self.frozen['sealed'])      # drawn and sealed in one go when the rules were frozen
     def test_the_joint_was_final(self): self.assertTrue(self.r['joint_final']); self.assertEqual({k: h for k, h in self.r['files'].items() if k.startswith('joint/')}, self.frozen['joint'])
     def test_sets_are_apart(self):
-        old = [json.loads((HERE / f'results/confirmation-{n}.json').read_text()) for n in ('first', 'second')]; u = [x['unit'] for r in (self.dev, self.sel, *old, self.r) for x in r['rows']]; self.assertEqual(len(u), len(set(u)))
+        old = [json.loads((HERE / f'results/confirmation-{n}.json').read_text()) for n in ('first', 'second')] + [json.loads((HERE / 'results/development-5201.json').read_text())]; u = [x['unit'] for r in (self.dev, self.sel, *old, self.r) for x in r['rows']]; self.assertEqual(len(u), len(set(u)))
     def test_counts_again_by_hand(self):
         """Right means |value - truth| within the stated half width, counted again here from the rows."""
         bad = {x['unit'] for x in self.r['rows'] for v in x['values'].values() if (v['truth'] < v['value'] - v['half'] if v['at_least'] else abs(v['value'] - v['truth']) > v['half'])}; self.assertEqual(len(bad), self.r['summary']['machines_with_a_wrong_value']['bad'])

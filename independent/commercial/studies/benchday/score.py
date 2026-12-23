@@ -1,6 +1,6 @@
 """Rehearsal, second half: opens the sealed machines AFTER the kit's verdicts are stored, and counts. SPDX-License-Identifier: MIT
 
-    bin/light python3 -B -m independent.commercial.studies.benchday.score STREAM [FIRST LAST]        (from the repository root) writes results/STREAM.json
+    bin/light python3 -B -m independent.commercial.studies.benchday.score STREAM [FIRST LAST]        (from the repository root) writes results/STREAM.json, or results/STREAM-FIRST.json
     python3 -B -m independent.commercial.studies.benchday.score freeze          once: stores the checksum of every rule, then draws and seals the confirmation machines and stores theirs
 
 right value: the truth lies in the stated range. wrong confident value: it does not. Counted by machine as well, because values of one machine are not independent.
@@ -62,10 +62,11 @@ def freeze():
 
 
 def main(stream, first=0, last=10**9):
+    name = f'{stream}-{first}' if first else stream
     if stream == 'confirmation' and not first: n = [int(x.split()[0]) for x in json.loads((HERE / 'results/frozen.json').read_text())['machines']]; first, last = min(n), max(n)
     rows = [score(d) for d in sorted((build.OUT / stream).iterdir(), key=lambda d: int(d.name)) if (d / 'truth.json').exists() and int(first) <= int(d.name) <= int(last)]
     out = dict(label='OUR SIMULATION played the hardware, with the maker\'s control source and our patches executed inside. No measurement', made_utc=time.strftime('%Y-%m-%d %H:%M:%S', time.gmtime()), stream=stream, joint_final=(HERE.parents[1] / 'build/JOINT_READY').exists(), machines=len(rows), summary=summary(rows), files=files(), rows=rows)
-    f = HERE / 'results' / f'{stream}.json'; f.parent.mkdir(exist_ok=True); f.write_text(json.dumps(out, indent=1, default=float) + '\n'); return out
+    f = HERE / 'results' / f'{name}.json'; f.parent.mkdir(exist_ok=True); f.write_text(json.dumps(out, indent=1, default=float) + '\n'); return out
 
 
 if __name__ == '__main__' and sys.argv[1] == 'freeze': print(freeze().name)

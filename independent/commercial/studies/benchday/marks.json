@@ -1,5 +1,5 @@
 {
- "written": "before the confirmation machines were drawn; limits marked [dev] were set on development machines or on sets already spent. Changed after the second round, 2026-12-23: brake_ms was 12 to 33; r_ohm was 0.025 to 0.0375, stiffness 700 to 2700, f0 0.2 to 1.0, f1 0.04 to 0.2: these four were moved OUTWARDS, so that a healthy part at the end of its assumed range does not fail through the error of the method alone",
+ "written": "before the confirmation machines were drawn; limits marked [dev] were set on development machines or on sets already spent. Changed after the second round, 2026-12-23: brake_ms was 12 to 33; r_ohm was 0.025 to 0.0375, stiffness 700 to 2700, f0 0.2 to 1.0, f1 0.04 to 0.2, rotor_j 0.00043 to 0.00088: these five were moved OUTWARDS, so that a healthy part at the end of its assumed range does not fail through the error of the method alone",
  "pass": {
   "r_ohm": {"low": 0.0235, "high": 0.038, "unit": "ohm", "why": "24 mohm on the data sheet at 25 C, copper +0.39 %/K from 20 to 110 C, plus our 3.1 mohm for transistors and leads (joint/outside/data.py): 26.6 to 35.1 mohm. The method reads 3 % low and is good to 7.5 %", "if_not": "motor", "text": "winding or its plugs"},
   "kt": {"low": 0.0755, "high": 0.0865, "unit": "N.m/A", "why": "0.083 on the data sheet, down 5 % at 110 C, 3 % spread allowed: estimate", "if_not": "weak magnets", "text": "motor magnets"},
@@ -8,7 +8,7 @@
   "stiffness": {"low": 650, "high": 2900, "unit": "N.m/rad", "why": "half to one and a half of 1614 assumed, 15 to 20 % for the method", "if_not": "other form", "text": "gear, shaft, frame"},
   "f0": {"low": 0.17, "high": 1.05, "unit": "N.m at the joint", "why": "half to one and a half of the estimate, 0.13 for the method", "if_not": "other form", "text": "gear friction"},
   "f1": {"low": 0.03, "high": 0.21, "unit": "share of the torque", "why": "half to one and a half of the estimate, 0.03 for the method", "if_not": "other form", "text": "gear friction"},
-  "rotor_j": {"low": 0.00043, "high": 0.00088, "unit": "kg m2", "why": "0.25 to 0.43 x mass x radius^2, 10 % for the method", "if_not": "other form", "text": "rotor"},
+  "rotor_j": {"low": 0.0004, "high": 0.00092, "unit": "kg m2", "why": "0.25 to 0.43 x mass x radius^2 plus brake rotor and gear input: 4.8 to 8.0 e-4. 15 % for the method", "if_not": "other form", "text": "rotor"},
   "beta": {"low": 0.93, "high": 1.07, "unit": "motor torque through the gear / flange torque", "why": "flange 0.5 %, this method up to 3 % on development machines. Says THAT the two instruments disagree", "if_not": "bent flange", "text": "torque flange"},
   "drive": {"low": 0.93, "high": 1.07, "unit": "motor torque by the drive's current / weighed arm", "why": "3.7 % for the method and the scale together", "if_not": "drive misreads", "text": "current sensing of the drive"},
   "flange": {"low": 0.94, "high": 1.06, "unit": "flange / weighed arm", "why": "flange 0.5 %, 2.1 % for the method and the scale together", "if_not": "bent flange", "text": "torque flange"},

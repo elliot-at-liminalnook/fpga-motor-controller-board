@@ -396,7 +396,7 @@ We went beyond the reviewer's advice in two places. Raising the ankle-roll stiff
 
 ## Buy and build
 
-1. No new part. Keep 15:1, the shared brake wire, and brakes of 54 and 14 N·m.
+1. No new part. Keep 15:1, the shared brake wire, and brakes of 54 and 14 N·m. *Added 2026-12-23: do not close every brake on a robot that steps. That felled 45 of 76 in a later study ([ROBOTSTOP](ROBOTSTOP.md)).*
 2. Measure each gear's stiffness once, to 10%.
 3. Set 800 N·m/rad on the heavy joints. Check for buzzing on the first real joint. We could not.
 4. Put the lean into the planner, and tell it what each hand holds.

@@ -39,7 +39,7 @@ The drives are our short model of the moteus control law, not the maker's code. 
 |---|---|---|---|---|
 | Watcher takes off the gear's twist before it compares the two angle sensors | no | yes, limits stay 0.02 rad heavy and 0.018 arm | Program, and one measurement per gear | The false stop |
 | Ankle pitch stiffness | 400 N·m/rad | 600 | Setting | Falling after repeated lifts |
-| Brakes | Each limb closes its own | One shared wire closes all | Wire | One locked leg beside one moving leg |
+| Brakes | Each limb closes its own | One shared wire closes all. **Only for a robot that does not step**: closing every brake while stepping felled 45 of 76 robots in a later study ([ROBOTSTOP](ROBOTSTOP.md)) | Wire | One locked leg beside one moving leg |
 | Shoulder brake | 7 N·m | 14 N·m | Part | An arm that sinks with 1 kg |
 | Heavy brake | 37.8 N·m | 60 N·m | Part | Nothing we could show. The deep crouch needs about 35 N·m at each knee just to hold, so 37.8 leaves little |
 

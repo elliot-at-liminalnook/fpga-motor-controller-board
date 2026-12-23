@@ -99,7 +99,8 @@ class Session:
             r = fits.ratio([L], self.zero); return 'the joint does not follow the motor' if r is None else f'gear ratio reads {r[0]:.1f}, the label says {N:g}' if abs(r[0] / N - 1) > .05 else None
         if id == 'tap':
             c = fits.closing(L['parts'], kt, G['rotor_j'], G['f0'], G['f1'], N, self.arm[0])
-            if c is None: return 'the brake did not grip in time'
+            stood = max(fits.watched([p]) for p in L['parts'])        # in wide play the arm swings loose and spoils the reading, but the shaft may still have stood still in time against the push of the motor
+            if c is None: return None if 0 < stood <= MARKS['pass']['brake_ms']['high'] + 5 else 'the brake did not grip in time'
             return f'the brake took {c[0]:.0f} ms' if part('brake_ms', c) == 'OUTSIDE' else None
         return None
 

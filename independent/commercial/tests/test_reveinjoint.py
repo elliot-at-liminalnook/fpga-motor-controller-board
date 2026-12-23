@@ -1,8 +1,9 @@
 """Revision E's controller inside the virtual joint: hand calculations, planted mistakes, and every table against its stored result. SPDX-License-Identifier: MIT
 OUR SIMULATION around project code that is executed. Nothing here is about hardware."""
-import functools, json, math, unittest
+import ctypes as C, functools, json, math, os, statistics as st, subprocess as sp, sys, types, unittest
+from pathlib import Path
 import numpy as np
-from independent.commercial.joint.cases import CASES, JOBS, play, work
+from independent.commercial.joint.cases import CASES, JOBS, contract, play, report, work
 from independent.commercial.joint.outside import data
 from independent.commercial.joint.parts import Fault
 from independent.commercial.studies.reveinjoint import adapter, drive, run, table
@@ -33,9 +34,40 @@ class Theirs(unittest.TestCase):
         """The numbers of CONDITIONS.md are the ones in the program."""
         t = (adapter.HERE / 'CONDITIONS.md').read_text(); c = data.heavy()['joint']['conf']
         for x in ('20 kHz', '60 kHz', '60 A', '47.8 V', '200 us', '20 ms', '1,100 Hz'): self.assertIn(x, t)
-        self.assertEqual((c['servo.pwm_rate_hz'], c['servo.max_current_A'], c['servo.max_voltage'], c['servo.pid_dq_hz'], drive.DEAD_S, drive.GAIN_HZ, drive.drives.GUARD_S), (20000., 60., 47.8, 600., 100e-9, 1100., 200e-6)); self.assertIn('bus_max = 47.8f', adapter.text()); self.assertEqual((run.FIRST, run.HEALTHY), (47000, 47500))
+        self.assertEqual((c['servo.pwm_rate_hz'], c['servo.max_current_A'], c['servo.max_voltage'], c['servo.pid_dq_hz'], drive.DEAD_S, drive.GAIN_HZ, drive.drives.GUARD_S), (20000., 60., 47.8, 600., 100e-9, 1100., 200e-6)); self.assertIn('bus_max = 47.8f', adapter.text()); self.assertEqual((run.FIRST, run.HEALTHY), (47100, 47600))
+        for x in ('47100', '47600', '0.04 A', '0.145 A', '0.36 A', '80.6 mA'): self.assertIn(x, t)
+        self.assertEqual([x['noise_a'] for x in run.SENSE.values()], [.04, .145, .36]); self.assertAlmostEqual(1e3 * drive.bought_amps_per_code(), 80.6, delta=.1); self.assertEqual({x['gain'] for x in run.SENSE.values()}, {0.})
         from independent.commercial.openstack import twin
         self.assertEqual(twin.BOARDS['moteus_x1']['dead_s'], 875e-9); self.assertEqual(data.heavy()['joint']['bridge'], {}); self.assertIn('875 ns', t)
+
+
+def readings(name):
+    """Current that the drive reports minus the true one, while the arm is held still. A, one value each 50 us."""
+    out = []
+    def make(m):
+        d = run.equal(name)(m); old = d.advance
+        def advance(te, x):
+            y = old(te, x)
+            if .1 < te < .119: out.append(d.report().iq_a - d.truth()['iq_a'])
+            return y
+        d.advance = advance; return d
+    go(name, watch=make, end=.12); return float(np.std(np.diff(out)) / 2**.5)
+
+
+class Fair(unittest.TestCase):
+    def test_same_motor_gear_and_friction(self):
+        """The joint's own check: both bring their own copy of the plant, so let each fall without a program. Limit here 0.01 mm at the hand."""
+        ok, mm = contract.same_plant(run.equal('bought'), run.equal('loop'), data.heavy(('development', 3)), mm=.01); self.assertTrue(ok, mm)
+
+    def test_same_noise_in_amperes(self):
+        """By hand: 0.36 A on each of three phases is 0.36 x sqrt(2/3) = 0.294 A in the current that makes torque. moteus uses one reading a period, Revision E the mean of 12, so it sees 1 / sqrt(12) of that, 0.085 A. With 0.04 A: 0.0094 A for Revision E; one converter step of moteus is 80.6 mA, so there the steps add to it: sqrt(0.04^2 + 0.0806^2 / 12) x sqrt(2/3) = 0.038 A."""
+        a = math.sqrt(2 / 3)
+        for name, hand, off in (('bought-x1', .36 * a, .1), ('loop-x1', .36 * a / 12**.5, .1), ('loop', .04 * a / 12**.5, .15), ('bought', a * math.hypot(.04, .0806 / 12**.5), .15)): self.assertAlmostEqual(readings(name), hand, delta=off * hand, msg=name)
+
+    def test_distances_are_counted_from_a_stop_without_the_monitor(self):
+        """A false alarm of the monitor in the healthy planned stop would make that stop longer and every fault look better."""
+        asked = []; bay = run.Bay('development', run.strikes('development', 8)[0], 'the drive', reference='the loop')
+        bay.go = lambda *a, **k: asked.append(bay.drive) or 'a run'; bay.stop(.5); bay.free(); self.assertEqual(asked, ['the loop', 'the drive'])
 
 
 class Joint(unittest.TestCase):
@@ -88,6 +120,40 @@ class Monitor(unittest.TestCase):
             w = run.Watch(lambda m: self.shift(drive.best(m), amps)); go('best', watch=w, end=.12); self.assertEqual(bool(w.said), seen, amps)
             if seen: self.assertTrue({'RETURN', 'CURRENT'} & set(w.said[0]['alarm']), w.said)
 
+    def test_what_noise_does_to_the_sum_rule(self):
+        """The mean of 12 readings a phase, three phases added: noise x sqrt(3 / 12), against the limit of 0.293 A. 0.04 A: 14.6 times the noise. 0.145 A: 4.0 times, which chance passes 60,000 x 5.3e-5 = 3 times a second. 0.36 A: 1.6 times, passed by one period in ten. So a healthy held arm must be left alone at 0.04 A and be stopped within some periods at 0.36 A."""
+        limit = 72 / 12 * APC; z = [limit / (x['noise_a'] / 2) for x in run.SENSE.values()]; self.assertAlmostEqual(z[0], 14.6, delta=.1); self.assertAlmostEqual(z[1], 4., delta=.1); self.assertAlmostEqual(z[2], 1.63, delta=.02); self.assertAlmostEqual(6e4 * math.erfc(z[1] / 2**.5), 3.2, delta=.5); self.assertAlmostEqual(math.erfc(z[2] / 2**.5), .104, delta=.01)
+        for name, seen in (('best', False), ('best-x1', True)): w = run.Watch(run.equal(name)); go('best', watch=w, end=.12); self.assertEqual(bool(w.said), seen, name)
+
+    def test_the_monitor_judges_nothing_but_its_packets(self):
+        """Every packet it was given is stored and judged a second time by their rules alone, compiled by themselves. The first alarm must be the same one, in the same packet. A monitor that looked at the planted fault would differ. Not covered: how the packets are filled from the sensors."""
+        L = self.rules()
+        for kind, v, by_hand in ((None, 0., None), ('current_scaled', .5, 'CURRENT'), ('enc_freeze', 0., 'ANG12'), ('wrong_volts', .15, None), ('phase_sensor_dead', 0., 'RETURN')):
+            keep = {}; go('best', kind, v, watch=lambda m: self.book(drive.best(m, change=dict(monitor_log=1)), keep)); b = keep['book']; n = len(b) // 24; bits = np.zeros(n, np.uint16); L.judge(b.ctypes.data, n, 0xfff, bits.ctypes.data); hit = np.nonzero(bits)[0]; self.assertGreater(n, 5000)
+            self.assertEqual([x for k, x in enumerate(drive.RULES) if len(hit) and bits[hit[0]] >> k & 1], keep['state']['alarm'], kind)
+            if len(hit): self.assertEqual(hit[0], n - 1, kind)
+            if by_hand: self.assertIn(by_hand, keep['state']['alarm'])
+
+    def test_a_planted_fault_of_no_size_is_not_noticed(self):
+        """Readings times 1, an angle off by 0, all of the voltage that was asked for: planted, but nothing to see."""
+        for kind, v in (('current_scaled', 1.), ('enc_jump', 0.), ('volts_share', 1.), ('current_drift', 0.)): w = run.Watch(run.equal('best')); go('best', kind, v, watch=w); self.assertEqual(w.said, [], kind)
+
+    def test_rules_that_can_never_fire_here(self):
+        """The supply reference and the second clip flag are fed as constants. 3103 is inside 3055 to 3151, and 80 has its lowest bit clear."""
+        t = (adapter.HERE / 'monitor.hpp').read_text(); self.assertIn('put(8, 3103); p.b[10] = 80;', t); self.assertTrue(3055 <= 3103 <= 3151 and not 80 & 1)
+
+    @staticmethod
+    def rules():
+        adapter.build(); so = adapter.OUT / f'rules-{os.getpid()}.so'; sp.run(['gcc', '-O2', '-shared', '-fPIC', f'-I{adapter.SRC}', str(adapter.HERE / 'rules.c'), '-o', str(so)], check=True); L = C.CDLL(str(so)); so.unlink(); L.judge.restype, L.judge.argtypes = None, [C.c_void_p, C.c_long, C.c_uint, C.c_void_p]; return L
+
+    @staticmethod
+    def book(d, keep):
+        old = d.close
+        def close():
+            if d.h: n = d.L.rj_book(d.h, None, 0); b = np.zeros(n, np.uint8); d.L.rj_book(d.h, b.ctypes.data, n); keep.update(book=b, state=d.state())
+            old()
+        d.close = close; return d
+
     @staticmethod
     def shift(d, amps):
         """An offset on one reading that nobody calibrated away, from 0.1 s on."""
@@ -113,33 +179,50 @@ class Monitor(unittest.TestCase):
 class Lists(unittest.TestCase):
     def test_no_table_mixes_two_joints(self):
         """A piece that was run with other files than the frozen ones is refused."""
-        import tempfile, types
+        import tempfile
         adapter.OUT.mkdir(parents=True, exist_ok=True)
-        from pathlib import Path
         from unittest import mock
         with tempfile.TemporaryDirectory(dir=adapter.OUT) as d, mock.patch.object(run, 'frozen', lambda: dict(folder='.', files=dict(joint='a', all='b'))), mock.patch.object(run.sp, 'run', lambda *a, **k: types.SimpleNamespace(returncode=0, stdout=json.dumps(dict(files=dict(joint='a', all='c'), rows=[])))):
             with self.assertRaises(RuntimeError): run.small(Path(d), ['fault', 'best', 'development', 0, {}])
             self.assertEqual(list(Path(d).iterdir()), [])
 
-    def test_same_machines_moments_and_sizes(self):
-        a, b = run.strikes('confirmation', 8), run.strikes('confirmation', 8); self.assertEqual(a, b); self.assertEqual({s.unit for s in a}, set(range(47000, 47008)))
-        self.assertEqual([f.value for f in play.aim(CASES['weak wrong voltage'], a[0], 'confirmation')], [f.value for f in play.aim(CASES['weak wrong voltage'], b[0], 'confirmation')])
+    def test_fresh_machines_and_moments(self):
+        """The first scoring used machines 47000 to 47007 and the moments that belong to the stream's own name."""
+        a = run.strikes('confirmation', 8); self.assertEqual({s.unit for s in a}, set(range(47100, 47108))); old = play.strikes('confirmation', 8); self.assertFalse({s.t for s in a} & {s.t for s in old})
+        r = table.load('faults')['rows']; self.assertEqual({(x['machine'], x['job'], x['state']) for x in r}, {(s.unit, s.job, s.state) for s in a})
+
+    def test_all_results_belong_to_the_finished_joint(self):
+        made = [json.loads(p.read_text())['made'] for p in (table.HERE / 'results').glob('*-confirmation.json')]; self.assertEqual(len({(m['files']['joint'], m['files']['all']) for m in made}), 1); self.assertTrue(all(m['joint_ready'] for m in made)); self.assertIn(made[0]['files']['joint'], table.PAGE.read_text())
+
+    def test_two_stored_rows_again(self):
+        """From the frozen copy of the files, or from the live ones while they are the same."""
+        d = json.loads((table.HERE / 'results/faults-confirmation.json').read_text()); f = d['made']['files']; at = adapter.OUT / f"frozen-{f['all']}"; at = at if at.exists() else adapter.ROOT if run.files() == f else None
+        if at is None: self.skipTest('the joint has changed since, and the frozen copy is not on this computer')
+        i = run.strikes('confirmation', 8)[1].unit
+        for name, case in (('bought', 'strong wrong voltage'), ('best', 'one current sensor dead')):
+            r = sp.run([sys.executable, '-B', '-m', run.ME, 'piece', json.dumps(['fault', name, 'confirmation', i, dict(of=run.PLANNED, cases=[case])])], cwd=at, capture_output=True, text=True, check=True); new = next(x for x in json.loads(r.stdout.splitlines()[-1])['rows'] if x['drive'] == name); old = next(x for x in d['rows'] if (x['drive'], x['machine'], x['case']) == (name, i, case))
+            for k in ('outcome', 'first', 'values', 't', 'wrong_mm', 'off_path_mm', 'moved_mm', 'peak_a', 'noticed_ms'): self.assertEqual(new[k], old[k], (case, k))
 
     def test_every_fault_can_be_done(self):
         """No fault may count as handled because the drive refused it. One is refused by moteus's library and is therefore in no total."""
         raw = json.loads((table.HERE / 'results/faults-confirmation.json').read_text())['rows']; self.assertEqual({r['case'] for r in raw if r['outcome'] == 'not tested'}, {table.APART}); self.assertEqual(table.APART, run.BELIEVED)
-        for r in table.load('faults')['rows']: self.assertNotEqual(r['outcome'], 'not tested', r['case'])
 
     def test_each_drive_got_everything(self):
-        rows = table.load('faults')['rows']; k = lambda d: sorted((r['case'], r['machine'], r['t'], tuple(r['values'])) for r in rows if r['drive'] == d); a = k('bought'); self.assertEqual(len(a), (len(CASES) - 1) * len({r['machine'] for r in rows}))
+        """Also fails when the joint gets a new fault: then the list has to be run again."""
+        rows = table.load('faults')['rows']; k = lambda d: sorted((r['case'], r['machine'], r['t'], tuple(r['values'])) for r in rows if r['drive'] == d); a = k('bought'); self.assertEqual({r['case'] for r in rows}, set(CASES) - {table.APART}); self.assertEqual(len(a), (len(CASES) - 1) * len({r['machine'] for r in rows}))
         for d in ('best', 'loop', 'wired'): self.assertEqual(k(d), a)
 
-    def test_what_the_correction_after_scoring_moved(self):
-        """All faults with a frozen program were run again. What the arm did may differ only in the one fault where nothing but the stop wire was left to switch the drive off, and only without the cutoff. In `frozen, watcher dead` the drive's own timer and the stop wire act together, so there only the name of the first to act may change."""
-        if table.load('frozen')['made']['frozen_utc'] <= table.load('faults')['made']['frozen_utc']: self.skipTest('the whole list was run again with the correction')
-        old, new = table.load('faults', corrected=False)['rows'], table.load('faults')['rows']; self.assertEqual(len(old), len(new)); did = ('outcome', 'wrong_mm', 'moved_mm', 'past_plan_mm', 'beyond_healthy_mm', 'off_path_mm', 'peak_a', 'peak_v'); names = ('first', 'first_text')
-        moved = lambda keys: {(a['drive'], a['case']) for a, b in zip(old, new) if any(a.get(k) != b.get(k) for k in keys)}
-        self.assertEqual(moved(did), {(d, 'frozen, own watchdog dead, reset lead broken') for d in ('loop', 'wired')}); self.assertEqual({c for _, c in moved(names)}, {'frozen, watcher dead'}); self.assertEqual(len(json.loads((table.HERE / 'results/frozen-confirmation.json').read_text())['rows']), len(run.STUCK) * 8 * 3)
+    def test_bad_is_the_joints_own_measure(self):
+        """And with a later limit for "nobody noticed": 8 mm off, noticed after 9 mm and 14 mm further. By hand: unnoticed 8 mm is bad at 2 and 5 mm, not at 13. A late notice at 9 mm with 30 mm in all, 14 of them after it, is bad at 2 and 5, not at 13."""
+        for r in table.load('faults')['rows']: self.assertEqual(table.bad(r), bool(report.far(r)), r['case'])
+        a, b = dict(outcome='missed', first=None, off_path_mm=8.), dict(outcome='stopped', first='watcher', wrong_mm=30., off_before_mm=9., wrong_from_notice_mm=14.)
+        for r in (a, b): self.assertEqual([table.bad(r, seen=x) for x in (2., 5., 13.)], [True, True, False])
+
+    def test_farthest_from_the_plan_leaves_no_run_out(self):
+        """Found by a reviewer: the column left out every run over 60 mm, and said 41 where 103 was stored."""
+        for what, more in (('healthy', ''), ('n1', '-n1'), ('x1', '-x1')):
+            d = table.load(what); L = table.healthy(d, more).splitlines()[2:]
+            for a, line in zip([a for a in table.ARMS if any(r['drive'] == a + more for r in d['rows'])], L): self.assertTrue(line.endswith('/ ' + table.num(max(r['off_plan_mm'] for r in d['rows'] if r['drive'] == a + more and r.get('off_plan_mm') is not None)) + ' |'), line)
 
     def test_page(self):
         """Every table of the page is what the stored results give."""

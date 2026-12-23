@@ -85,7 +85,7 @@ def suspects(d, v, a, fact, marks):
     if fact.get('brake_later_than_ms', 0) > MARKS['pass']['brake_ms']['high']: out.append((f"the brake had not gripped {fact['brake_later_than_ms']:.0f} ms after its coil went off", ['slow brake']))
     if bad('play'): out.append(('too much play', ['wide play']))
     for s in ('tap', 'slow', 'fast', 'close', 'grip'):
-        if stopped(s) and not (s == 'grip' and weak or s == 'tap' and any('slow brake' in c for _, c in out)): out.append((f'step {s} ended: {why[s]}', ['wiring'] if why[s] == 'sensor' else ['slow brake', 'weak brake'] if why[s] == 'the brake did not grip in time' else ['loose magnet', 'slipping coupling', 'other form']))
+        if stopped(s) and not (s == 'grip' and weak or s == 'tap' and any('slow brake' in c for _, c in out)): out.append((f'step {s} ended: {why[s]}', ['wiring'] if why[s] == 'sensor' else ['slow brake', 'weak brake', 'wide play'] if why[s] == 'the brake did not grip in time' else ['loose magnet', 'slipping coupling', 'other form']))
     form = [k for k in ('left_nm', 'twist_left_rad', 'drag') if a.get(k, 0) > P[k]['most']] + (['bend'] if 'bend' in a and not P['bend']['low'] <= a['bend'] <= P['bend']['high'] else []) + [k for k in ('stiffness', 'f0', 'f1', 'rotor_j') if bad(k)]
     if form: out.append(('gear or friction does not behave like our model: ' + ', '.join(form), ['other form']))
     if bad('r_ohm'): out.append(('winding resistance is off', ['wiring']))

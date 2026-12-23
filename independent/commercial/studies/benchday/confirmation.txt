@@ -1,96 +1,141 @@
-# the 95 machines of the second confirmation in the order they are played: number, kind. The kit gets neither
-7001 healthy
-7002 drive misreads
-7003 healthy
-7004 wide play
-7005 healthy
-7006 healthy
-7007 swapped lead
-7008 healthy
-7009 loose magnet
-7010 bent flange
-7011 other form
-7012 other form
-7013 bent flange
-7014 drive deaf
-7015 healthy
-7016 healthy
-7017 noisy supply
-7018 noisy supply
-7019 wide play
-7020 other form
-7021 weak magnets
-7022 loose magnet
-7023 healthy
-7024 weak magnets
-7025 healthy
-7026 swapped lead
-7027 healthy
-7028 wrong gear
-7029 wide play
-7030 drive misreads
-7031 slipping coupling
-7032 wide play
-7033 slipping coupling
-7034 drive deaf
-7035 swapped lead
-7036 loose magnet
-7037 loose magnet
-7038 loose magnet
-7039 weak brake
-7040 slipping coupling
-7041 drive misreads
-7042 weak brake
-7043 slow brake
-7044 drive deaf
-7045 slipping coupling
-7046 healthy
-7047 slow brake
-7048 noisy supply
-7049 healthy
-7050 healthy
-7051 healthy
-7052 healthy
-7053 healthy
-7054 weak magnets
-7055 healthy
-7056 healthy
-7057 drive deaf
-7058 slow brake
-7059 wrong gear
-7060 healthy
-7061 healthy
-7062 slipping coupling
-7063 wrong gear
-7064 drive misreads
-7065 bent flange
-7066 healthy
-7067 drive misreads
-7068 other form
-7069 weak magnets
-7070 healthy
-7071 slow brake
-7072 other form
-7073 healthy
-7074 swapped lead
-7075 bent flange
-7076 wrong gear
-7077 noisy supply
-7078 weak brake
-7079 weak brake
-7080 healthy
-7081 healthy
-7082 healthy
-7083 wrong gear
-7084 bent flange
-7085 healthy
-7086 healthy
-7087 drive deaf
-7088 slow brake
-7089 healthy
-7090 weak brake
-7091 weak magnets
-7092 swapped lead
-7093 noisy supply
-7094 wide play
-7095 healthy
+# the 140 machines of the third confirmation in the order they are played: number, kind. Order shuffled. The kit gets only the number
+8001 loose magnet
+8002 healthy
+8003 healthy
+8004 weak brake, slight
+8005 healthy
+8006 wide play, slight
+8007 healthy
+8008 drive misreads, slight
+8009 healthy
+8010 drive misreads
+8011 weak magnets
+8012 weak brake
+8013 slow brake, slight
+8014 slow brake, slight
+8015 loose magnet
+8016 weak magnets
+8017 bent flange
+8018 wrong gear
+8019 wide play
+8020 healthy
+8021 weak brake
+8022 slow brake, slight
+8023 wide play
+8024 wrong gear
+8025 bent flange, slight
+8026 slipping coupling
+8027 healthy
+8028 weak brake
+8029 healthy
+8030 drive misreads, slight
+8031 healthy
+8032 wide play, slight
+8033 drive misreads
+8034 bent flange
+8035 noisy supply, slight
+8036 drive misreads, slight
+8037 slow brake, slight
+8038 bent flange, slight
+8039 noisy supply
+8040 bent flange, slight
+8041 weak magnets, slight
+8042 slipping coupling, slight
+8043 wrong gear
+8044 bent flange, slight
+8045 weak brake, slight
+8046 drive misreads
+8047 slipping coupling
+8048 noisy supply, slight
+8049 drive deaf
+8050 slipping coupling, slight
+8051 healthy
+8052 drive deaf
+8053 healthy
+8054 loose magnet, slight
+8055 bent flange
+8056 loose magnet, slight
+8057 weak brake, slight
+8058 swapped lead
+8059 healthy
+8060 drive deaf
+8061 slow brake
+8062 weak magnets, slight
+8063 slipping coupling
+8064 noisy supply
+8065 drive misreads
+8066 swapped lead
+8067 healthy
+8068 slow brake
+8069 other form
+8070 weak brake
+8071 drive misreads, slight
+8072 noisy supply
+8073 slow brake
+8074 loose magnet
+8075 healthy
+8076 weak magnets
+8077 healthy
+8078 loose magnet, slight
+8079 other form
+8080 drive misreads, slight
+8081 swapped lead
+8082 weak magnets
+8083 weak brake, slight
+8084 wide play, slight
+8085 healthy
+8086 weak magnets, slight
+8087 slipping coupling, slight
+8088 noisy supply, slight
+8089 slow brake
+8090 weak brake, slight
+8091 weak brake
+8092 bent flange
+8093 healthy
+8094 loose magnet
+8095 healthy
+8096 healthy
+8097 loose magnet
+8098 wide play
+8099 loose magnet, slight
+8100 noisy supply
+8101 slipping coupling, slight
+8102 wide play
+8103 healthy
+8104 healthy
+8105 noisy supply, slight
+8106 swapped lead
+8107 slow brake
+8108 wide play, slight
+8109 wrong gear
+8110 healthy
+8111 drive deaf
+8112 drive deaf
+8113 weak magnets, slight
+8114 slipping coupling, slight
+8115 slipping coupling
+8116 swapped lead
+8117 wide play
+8118 healthy
+8119 other form
+8120 other form
+8121 loose magnet, slight
+8122 other form
+8123 noisy supply, slight
+8124 bent flange, slight
+8125 noisy supply
+8126 slow brake, slight
+8127 healthy
+8128 healthy
+8129 weak magnets
+8130 healthy
+8131 drive misreads
+8132 healthy
+8133 wide play, slight
+8134 bent flange
+8135 slipping coupling
+8136 wrong gear
+8137 healthy
+8138 healthy
+8139 healthy
+8140 weak magnets, slight

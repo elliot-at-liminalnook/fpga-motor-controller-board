@@ -69,6 +69,7 @@ Buying starts only with your written yes.
 - **Shoulders:** the same heavy parts at the two joints that lift the arm. With the lighter arm parts, holding 1 kg out in front overheats the motor within 1 to 10 minutes.
 - **Other arm joints:** moteus n1 with a fan. **Fingers:** moteus c1 on their own 24 V supply, plus a force sensor in each fingertip, about $111–130. Without one, even a perfect drive passed 0 of 24 gentle-force tests.
 - **Every loaded joint:** a brake, and a second angle sensor after the gears. For a leg that lands hard, a brake is not enough (see the risks below).
+- **Stop one joint, not the whole leg.** On a robot that steps, put the lifted foot down, stop the plan and keep balancing. In simulation 2 of 76 robots then fell when only the bad joint lost its supply, 22 of 76 when its whole leg did, and 45 of 76 when every brake closed. A switch for each joint is not designed or priced yet ([robot stop](topics/ROBOTSTOP.md)).
 - **Every branch:** a fuse, backup diodes and a clamp. Use 1.0 Ω for two heavy joints, and 0.5 Ω or two branches for a whole leg.
 - **Battery: do not buy it yet.** We chose 9 lithium cells, 37.8 V full, for speed when the battery is low. The drive maker advises at most 8 cells for hard braking, unless a battery that can still take charge is always connected. A short could draw 840 A or more and start a fire. Steps 2 to 4 use a current-limited bench supply.
 
