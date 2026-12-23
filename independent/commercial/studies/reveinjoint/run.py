@@ -1,9 +1,9 @@
 """Runs the joint's whole fault list and healthy list with both drives. SPDX-License-Identifier: MIT
 
     QTIMEOUT=3500 independent/commercial/bin/heavy python3 -B -m independent.commercial.studies.reveinjoint.run faults confirmation 8       from the repository root; 4 pieces at once, about a minute each. Start again to go on where it stopped
-    ... healthy confirmation 14      ... noise confirmation 14      ... alone confirmation 8 (22 faults with both stop boards taken away)      ... believed confirmation 8 (one fault, for which moteus needs an older library)
+    ... healthy confirmation 14      ... noise confirmation 14      ... alone confirmation 8 (22 faults with both stop boards taken away)      ... believed confirmation 8 (one fault, for which moteus needs an older library)      ... frozen confirmation 8 (see frozen_again)
     ... check development 1           Revision E alone on one development machine; stores nothing
-    ... freeze                        first of all: copies the program files to build/reveinjoint/frozen-HASH. Every run then uses that copy until the next freeze, so that a colleague who changes the joint cannot mix two joints in one table
+    ... freeze                        first of all: copies the program files to build/reveinjoint/frozen-HASH. Every run then uses that copy until the next freeze, so that a colleague who changes the joint cannot mix two joints in one table. `freeze ours` takes only this folder anew
 
 `best` runs everything. Where Revision E's monitor stayed silent in every run behind a row, `loop` and `wired` are the same bit for bit (test_silent_monitor_changes_nothing), so they are run again only where it spoke."""
 import concurrent.futures as cf, copy, hashlib, json, os, shutil, subprocess as sp, sys, time
@@ -23,9 +23,15 @@ def files():
 
 
 NOTE = adapter.OUT / 'FROZEN.json'
-def freeze():
-    """Copies the Python tree. build/, data/ and vendor/ are links to the real ones: compiled files there are named after the hash of their sources."""
-    f = files(); d = adapter.OUT / f"frozen-{f['all']}"; top = d / 'independent/commercial'
+def freeze(only_ours=False):
+    """Copies the Python tree. only_ours: everything but this folder stays as it was frozen before. build/, data/ and vendor/ are links to the real ones: compiled files there are named after the hash of their sources."""
+    if only_ours:
+        ours = HERE.relative_to(N.TOP); q = adapter.OUT / f'frozen.{os.getpid()}'; shutil.copytree(adapter.OUT / frozen()['folder'], q, symlinks=True, ignore=shutil.ignore_patterns('__pycache__')); shutil.copytree(HERE, q / 'independent/commercial' / ours, dirs_exist_ok=True, ignore=shutil.ignore_patterns('__pycache__', 'results'))
+        f = json.loads(sp.run([sys.executable, '-B', '-c', f"import json; from {ME.rpartition('.')[0]} import run; print(json.dumps(run.files()))"], cwd=q, check=True, capture_output=True, text=True).stdout); d = adapter.OUT / f"frozen-{f['all']}"
+        if d.exists(): raise RuntimeError(f'{d.name} is there already')
+        q.rename(d)
+    else: f = files(); d = adapter.OUT / f"frozen-{f['all']}"
+    top = d / 'independent/commercial'
     if not top.exists():
         q = adapter.OUT / f'frozen.{os.getpid()}'; to = q / 'independent/commercial'; shutil.copytree(N.TOP, to, ignore=lambda p, names: [n for n in names if n == '__pycache__' or (Path(p) == N.TOP and n in ('build', 'data', 'vendor'))])
         for n in ('build', 'data', 'vendor'): (to / n).symlink_to(N.TOP / n)
@@ -121,6 +127,12 @@ def believed(stream, n):
     return go([('fault', d, stream, x.unit, dict(of=PLANNED, cases=[BELIEVED])) for x in strikes(stream, PLANNED)[:n] for d in ('host', 'best')], stream)
 
 
+STUCK = [n for n, c in CASES.items() if {'hang', 'hang_full', 'clock_stop'} & {f.kind for f, _ in c.faults}]
+def frozen_again(stream, n):
+    """After the scoring our stop wire was found to work on a frozen Revision E. All faults with a frozen program again, same machines, corrected. table.py puts these rows over the first ones and a test shows which moved."""
+    return go([('fault', d, stream, x.unit, dict(of=PLANNED, cases=STUCK[k::2])) for x in strikes(stream, PLANNED)[:n] for d in ('best',) for k in range(2)], stream)
+
+
 def healthy(stream, n, more='', drives=('bought', 'best')): return go([('healthy', d + more, stream, HEALTHY + i, {'from': a, 'step': 3}) for i in range(n) for d in drives for a in range(3)], stream)
 
 
@@ -137,9 +149,9 @@ def save(what, stream, n, rows):
 
 if __name__ == '__main__':
     what, *a = sys.argv[1:]
-    if what == 'freeze': freeze()
+    if what == 'freeze': freeze(a == ['ours'])
     elif what == 'piece': print(json.dumps(report.tidy(piece(json.loads(a[0]))), default=float))
     elif what == 'check':
         for r in fill(faults(a[0], int(a[1]), drives=('best',))): print(r['drive'], r['machine'], r['case'], r['outcome'], r.get('first_text'), r.get('noticed_ms'), r.get('why'), r.get('wrong_mm'), r.get('off_path_mm'), [s['alarm'] for s in r['spoke']], sep=' | ')
     else:
-        stream, n = a[0], int(a[1]); save(what, stream, n, faults(stream, n) if what == 'faults' else faults(stream, n, 'alone') if what == 'alone' else believed(stream, n) if what == 'believed' else healthy(stream, n, '-noisy' if what == 'noise' else ''))
+        stream, n = a[0], int(a[1]); save(what, stream, n, faults(stream, n) if what == 'faults' else faults(stream, n, 'alone') if what == 'alone' else believed(stream, n) if what == 'believed' else frozen_again(stream, n) if what == 'frozen' else healthy(stream, n, '-noisy' if what == 'noise' else ''))

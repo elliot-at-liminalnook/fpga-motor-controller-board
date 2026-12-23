@@ -41,11 +41,11 @@ def holding():
 
 
 def inside():
-    """Drive faults planted inside a handover: time until the drive is off, and movement beyond the healthy stop."""
-    v = rows('window'); L = ['| Drive fault, planted 100, 230 or 320 ms after the stop was ordered | Runs | Arm fell | Drive off after, ms: middle / worst | Never switched off | Hand moved further than a healthy stop, mm: middle / worst |', '|---|---:|---:|---:|---:|---:|']
+    """Drive faults planted inside a handover, apart for a good brake and for a dead one. Time until the drive is off, movement beyond the healthy stop."""
+    v = rows('window'); L = ['| Drive fault inside a handover | Good brake: arm fell | Drive off after, ms: middle / worst | Hand further, mm: worst | Brake dead, drive keeps the arm: drive off after, ms, both arrangements | Fell, handover only | Fell, with the second gear and brake |', '|---|---:|---:|---:|---:|---:|---:|']
     for c in study.WINDOW:
-        g = [r[study.NEW] for r in v if r['case'] == c]
-        if g: L.append(f"| {c[0].upper() + c[1:]} | {len(g)} | {sum(x['outcome'] == 'falls' for x in g)} | {mid([x['off_ms'] for x in g if x['off_ms'] is not None])} | {sum(x['off_ms'] is None for x in g)} | {mid([x['beyond_mm'] for x in g])} |")
+        g = [r[study.NEW] for r in v if r['case'] == c and r['into_ms'] < 300]; d = [r for r in v if r['case'] == c and r['into_ms'] > 300]; off = [r[w]['off_ms'] for r in d for w in (study.NEW, PICK) if w in r]; on = off.count(None); fell = lambda w: f"{sum(r[w]['outcome'] == 'falls' for r in d)} of {len(d)}"
+        if g: L.append(f"| {c[0].upper() + c[1:]} | {sum(x['outcome'] == 'falls' for x in g)} of {len(g)} | {mid([x['off_ms'] for x in g if x['off_ms'] is not None])} | {max(x['beyond_mm'] for x in g):.0f} | {mid([x for x in off if x is not None])}{f', {on} stay on' if on else ''} | {fell(study.NEW)} | {fell(PICK)} |")
     return '\n'.join(L)
 
 
@@ -72,12 +72,14 @@ def short():
     if not v: return 'Not run yet.'
     c = ('brake does not grip',); o, n = of(study.OLD, c), of(study.NEW, c); h = [r['beyond_mm'] for r in n if r['outcome'] == 'held']
     L.append(f"- **A brake that does not grip:** the arm fell on {bad(o)} of {len(o)} machines with the old board and on {bad(n)} of {len(n)} with the careful handover. The hand sank {mid(h)} mm (middle / worst), then the drive had it again.")
-    c = [x for x in study.HOLDING if 'sensor frozen' not in x]; o, p = of(study.OLD, c), of(PICK, c); L.append(f"- **Any one holding part broken, with a second gear and brake on the arm's side:** {bad(p)} of {len(p)} runs were not held within 100 mm. With the old board: {bad(o)} of {len(o)}.")
+    c = [x for x in study.HOLDING if 'sensor frozen' not in x]; o, p = of(study.OLD, c), of(PICK, c); x = limits(c)[PICK]; L.append(f"- **Eight ways to break the holding part, with a second gear and brake on the arm's side:** the arm fell in {bad(p)} of {len(p)} runs. With the old board it fell, or ignored the stop, in {bad(o)} of {len(o)}. By machine: {x['bad']} of {x['machines']} let the arm fall at least once, so between {100 * x['at_least']:.1f} and {100 * x['at_most']:.0f} % of such machines may (exact limits, 95 %).")
     c = ('gear slips, joint angle sensor frozen',); p = of(PICK, c); L.append(f"- **Still open:** a slipping gear while the arm's angle sensor is frozen. Nobody sees the arm sink: {bad(p)} of {len(p)} fell even with the second holder.")
     s = [r for r in rows('stops') if r['way'] == study.NEW]; g = [r for r in s if r['held_by'] == 'let go']; L.append(f"- **Healthy planned stops:** the handover ended well on {len(g)} of {len(s)} machines. The hand went at most {max(r['beyond_mm'] for r in s):.1f} mm further. The drive stays on for {mid([r['off_ms'] for r in g])} ms (middle / worst) instead of 45.")
     k = [r for r in rows('work') if r.get('seconds')]
     if k: L.append(f"- **Healthy work with the second brake fitted:** {sum(r['stopped'] for r in k)} of {len(k)} runs were stopped, on {len({r['machine'] for r in k if r['stopped']})} of {len({r['machine'] for r in k})} machines, in {sum(r['seconds'] for r in k):.0f} simulated seconds. That is far too little to promise a low rate.")
-    w = [r[study.NEW] for r in rows('window')]; t = [x for x in w if x['off_ms'] is not None]; L.append(f"- **It does not protect a broken drive:** {len(w)} drive faults were planted inside a handover. The drive was off within {max(x['off_ms'] for x in t):.0f} ms in {len(t)} of them. In the other {len(w) - len(t)} it was still holding up an arm whose brake was dead, with a fault that did it no harm yet.")
+    wild = 'current limit lost and wild orders'; quiet = ('motor angle sensor frozen', 'motor angle sensor slipped', 'current sensors read too little')
+    w = [(r['case'], r[k]) for r in rows('window') for k in (study.NEW, PICK) if k in r]; u = [x['off_ms'] for c, x in w if c not in (wild, *quiet)]; y = [x for c, x in w if c == wild]; z = [x['off_ms'] for c, x in w if c in quiet]; assert None not in u and all(x['off_ms'] is not None for x in y)
+    L.append(f"- **It does not protect a broken drive:** {len(w)} runs had a drive fault planted inside a handover. Eight of the twelve kinds stop the drive's pulses or answers, and there it was off within {max(u):.0f} ms, every time. A lost current limit was caught where it pushed, otherwise the drive let go as planned: off within {max(x['off_ms'] for x in y):.0f} ms. Three kinds show nothing while the arm stands still. There the drive was off when the handover ended, {max(x for x in z if x is not None):.0f} ms at the latest, or it went on holding an arm whose brake was dead ({z.count(None)} runs).")
     return '\n'.join(L)
 
 
@@ -88,9 +90,9 @@ def cost():
 def tables(): return dict(short=short(), holding=holding(), inside=inside(), ways=ways(), cost=cost(), whole=whole())
 
 
-def limits():
+def limits(cases=None):
     """Exact limits by machine for the sentence in the page: machines on which at least one holding fault let the arm fall."""
-    v = rows('hold'); return {w: exact(sum(any(r['outcome'] in BAD for r in v if r['way'] == w and r['machine'] == m) for m in {r['machine'] for r in v if r['way'] == w}), len({r['machine'] for r in v if r['way'] == w})) for w in SHORT if any(r['way'] == w for r in v)}
+    v = [r for r in rows('hold') if r['case'] in (cases or study.HOLDING)]; return {w: exact(sum(any(r['outcome'] in BAD for r in v if r['way'] == w and r['machine'] == m) for m in {r['machine'] for r in v if r['way'] == w}), len({r['machine'] for r in v if r['way'] == w})) for w in SHORT if any(r['way'] == w for r in v)}
 
 
 def main():

@@ -24,6 +24,9 @@ LOG = {                                                            # text in the
 ORDER = 'we broke|person|drive|watching board|timer chips|brake|supply board|robot computer|nobody'.split('|')
 
 
+OBEYS = .3                                                        # ms from a reset or an open stop wire to a motor that is off: 11 us or two control periods in joint/drives.py, and the steps of the film
+
+
 def code(c): return PLAIN.get(c) or MAKER.get(c) or OURS.get(c) or f'error {c}'
 
 
@@ -44,8 +47,10 @@ def story(lamps, codes, log, faults=(), asked=None, told=None, n=1):
     for i in range(n):
         p = f'j{i}.'; L = {k: lamps.get(p + k, []) for k in ('health', 'motor', 'coil', 'grips', 'stop_wire', 'reset')}
         t = first(L['health'], 0, start); t is not None and put(t, 'drive', "The drive's last health pulse. From here on its health wire is silent.", i)
-        off = first(L['motor'], 0, start); c = next((s for a, s in codes.get(p + 'code', []) if s and off is not None and abs(a - off) < .3), 0)
-        if off is not None: put(off, 'drive', f'The drive switches its motor off: {code(c)} (error {c}).' if c else 'The motor output goes off.', i)
+        off = first(L['motor'], 0, start); at, c = next(((a, s) for a, s in codes.get(p + 'code', []) if s and off is not None and abs(a - off) < OBEYS), (None, 0))
+        told_off = [t for t in (first(L['reset'], 1, start), first(L['stop_wire'], 0, start)) if t is not None]; ordered = off is not None and any(0 <= off - t < OBEYS and (at is None or at >= t) for t in told_off)
+        if ordered and c != 66: put(off, 'drive', 'The motor output goes off, because the board ordered it.', i)      # any other code comes from the model: it stops the transistors of a drive in reset but lets its program run on, and that program then sees no current
+        elif off is not None: put(off, 'drive', f'The drive switches its motor off: {code(c)} (error {c}).' if c else 'The motor output goes off.', i)
         coil = first(L['coil'], 0, start); same = lambda t, words: any(abs(a - t) < .06 and j in (i, None) and words in w for a, j, w in log)      # the log already tells it
         if coil is not None and not same(coil, 'brake'): put(coil, 'watching board', 'The brake coil goes off.', i)
         wire = first(L['stop_wire'], 0, start); wire is not None and not same(wire, 'reset') and put(wire, 'watching board', 'The stop wire opens and tells the drive to let go.', i)

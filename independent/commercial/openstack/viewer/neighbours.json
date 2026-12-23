@@ -1,0 +1,116 @@
+{
+ "stop board loses power": [
+  {
+   "case": "stop board loses power",
+   "machine": 0,
+   "outcome": "stopped",
+   "beyond_healthy_mm": 13.3997,
+   "moved_mm": 13.8107
+  },
+  {
+   "case": "stop board loses power",
+   "machine": 1,
+   "outcome": "stopped",
+   "beyond_healthy_mm": 0.0,
+   "moved_mm": 46.6992
+  },
+  {
+   "case": "stop board loses power",
+   "machine": 2,
+   "outcome": "stopped",
+   "beyond_healthy_mm": 0.0,
+   "moved_mm": 6.5009
+  },
+  {
+   "case": "stop board loses power",
+   "machine": 3,
+   "outcome": "stopped",
+   "beyond_healthy_mm": 4.0361,
+   "moved_mm": 4.6488
+  },
+  {
+   "case": "stop board loses power",
+   "machine": 4,
+   "outcome": "stopped",
+   "beyond_healthy_mm": 0.0,
+   "moved_mm": 13.737
+  },
+  {
+   "case": "stop board loses power",
+   "machine": 5,
+   "outcome": "stopped",
+   "beyond_healthy_mm": 13.1234,
+   "moved_mm": 17.5516
+  },
+  {
+   "case": "stop board loses power",
+   "machine": 6,
+   "outcome": "stopped",
+   "beyond_healthy_mm": 17.274,
+   "moved_mm": 19.4347
+  },
+  {
+   "case": "stop board loses power",
+   "machine": 7,
+   "outcome": "stopped",
+   "beyond_healthy_mm": 15.0493,
+   "moved_mm": 15.0894
+  },
+  {
+   "case": "stop board loses power",
+   "machine": 8,
+   "outcome": "stopped",
+   "beyond_healthy_mm": 10.476,
+   "moved_mm": 10.504
+  },
+  {
+   "case": "stop board loses power",
+   "machine": 9,
+   "outcome": "stopped",
+   "beyond_healthy_mm": 0.0,
+   "moved_mm": 39.2657
+  },
+  {
+   "case": "stop board loses power",
+   "machine": 10,
+   "outcome": "stopped",
+   "beyond_healthy_mm": 0.0,
+   "moved_mm": 30.4592
+  },
+  {
+   "case": "stop board loses power",
+   "machine": 11,
+   "outcome": "stopped",
+   "beyond_healthy_mm": 17.2463,
+   "moved_mm": 55.5676
+  },
+  {
+   "case": "stop board loses power",
+   "machine": 12,
+   "outcome": "stopped",
+   "beyond_healthy_mm": 14.0674,
+   "moved_mm": 14.0927
+  },
+  {
+   "case": "stop board loses power",
+   "machine": 13,
+   "outcome": "stopped",
+   "beyond_healthy_mm": 8.0214,
+   "moved_mm": 12.2309
+  },
+  {
+   "case": "stop board loses power",
+   "machine": 14,
+   "outcome": "stopped",
+   "beyond_healthy_mm": 13.9785,
+   "moved_mm": 72.3742
+  },
+  {
+   "case": "stop board loses power",
+   "machine": 15,
+   "outcome": "stopped",
+   "beyond_healthy_mm": 0.0,
+   "moved_mm": 12.0807
+  }
+ ]
+}

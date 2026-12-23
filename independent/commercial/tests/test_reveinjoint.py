@@ -70,6 +70,11 @@ class Joint(unittest.TestCase):
         T = go('loop', 'hang').trace; off = T['t'][(T['t'] >= .19) & (T['j0.gates'] < .5)][0]; self.assertLess(off - .19, 200e-6 + 50e-6 + 250e-6)
         w = run.Watch(drive.best); go('best', 'hang', watch=w); self.assertEqual(w.said[-1]['alarm'], ['FRAME']); self.assertLess(w.said[-1]['alarm_t'] - .19, 2 / 60e3)
 
+    def test_a_frozen_program_does_not_read_its_stop_wire(self):
+        """Found after the scoring: our model of the stop wire still switched a frozen Revision E off, while a frozen moteus keeps pushing until its supply is cut. By hand: the board opens the wire 3.5 ms after the freeze and cuts the supply about 10 ms later, so both must still push after 8 ms and be off after 60."""
+        for d in ('bought', 'loop', 'wired'):
+            T = play.run(JOBS['hold'], [data.heavy()], faults=[Fault('x', .4, 'drive', k) for k in ('hang', 'guard_dead', 'reset_broken')], drive=getattr(drive, d), end=.5).trace; i = np.searchsorted(T['t'], .408); self.assertEqual(T['j0.gates'][i], 1., d); self.assertGreater(T['j0.iq_a'][i], 5., d); self.assertLess(abs(T['j0.iq_a'][-1]), 6., d)
+
     def test_permission_runs_out(self):
         """Orders come each 2 ms and take 0.3 ms. The last one arrives between 1.7 ms before and 0.3 ms after the silence, so the permit ends 18.3 to 20.3 ms after it. Their code then reports 1, permission refused."""
         r = go('loop', 'silent', part='host'); T = r.trace; off = T['t'][(T['t'] >= .19) & (T['j0.gates'] < .5)][0] - .19; self.assertTrue(18.2e-3 < off < 20.8e-3, off); self.assertIn(201, T['j0.fault'])

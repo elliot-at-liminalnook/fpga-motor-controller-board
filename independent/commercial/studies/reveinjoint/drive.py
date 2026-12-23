@@ -7,6 +7,7 @@ OUR MODEL: the joint law in front of it, health wire, stop wire, reset lead, the
     best(m)    loop and monitor with its second sensors; an alarm opens the gates past the program. That circuit is NOT BUILT
     wired(m)   loop and monitor; the alarm only stops the health wire, so our stop board has to act. No cutoff is credited"""
 import json, math, shutil, tempfile
+from dataclasses import replace
 from pathlib import Path
 import numpy as np
 from ...joint import drives
@@ -44,12 +45,14 @@ class ReveDrive(drives.HostDrive):
         if self.deaf or self.is_reset or self.o[5] < 0: return None
         o = np.zeros(8); self.L.jc_report(self.h, o.ctypes.data); s = self.state(); f = self.code(); return Report(self.t, 10 if s['lives'] else 0, f, float(o[2]), float(o[3]), float(o[4]), float(o[5]), float(o[6]), int(self.t / self.period))
 
+    frozen = False
     def advance(self, t_end, x):
+        if self.frozen: x = replace(x, stop_open=False)                 # the program reads the stop wire, and it no longer runs. The reset lead still works
         if x.stop_open and not self.is_stopped and self.o[4] > .5: self.stop_code = self.code() or 66
         return super().advance(t_end, x)
 
     def inject(self, kind, on=True, value=0.):
-        f = lambda k, v: self.L.rj_fault(self.h, k, float(v))
+        f = lambda k, v: self.L.rj_fault(self.h, k, float(v)); self.frozen = self.frozen or (bool(on) and kind in ('hang', 'hang_full', 'clock_stop'))
         if kind == 'volts_believed': f(0, value if on else 0.)
         elif kind == 'reads': f(1, int(value) if on else -1)
         elif kind == 'limit_lost' and on: f(2, 100.); self.ff = value
