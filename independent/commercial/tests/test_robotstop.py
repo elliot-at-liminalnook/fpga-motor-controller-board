@@ -37,7 +37,10 @@ class ByHand(unittest.TestCase):
     def test_a_braked_robot_falls_no_faster_than_its_height_allows(self):
         """All brakes closed adds no energy. A rigid pole tipping over spins at most at sqrt(2 m g h / I) = 4.7 per s, on top of what it had. The head point, 1.4 m up, then moves at most at 6.6 m/s. (With healthy joints still pushing, some falls were faster.)"""
         b = H.body(); top = math.sqrt(2 * b['m'] * H.G * b['h'] / b['forward']) * 1.4; heads = [r['head'] for r in T.load('final', 'confirmation') if r.get('rule') == 'all brake' and r['fell'] is not None]; self.assertGreater(len(heads), 20); self.assertLess(max(heads), top * 1.05); self.assertGreater(max(heads), .6 * top)
-    def test_the_drive_model_breaks_down_only_after_a_fall(self): self.assertFalse([r for r in T.load('final', 'confirmation') if 'cut_short' in r and r['fell'] is None])
+    def test_a_bump_past_the_hand_limit_fells_a_locked_robot(self):
+        """By hand a bump from the front of more than 10.6 N.s puts the weight centre past the soles, whatever the joints do. 13 N.s must fell it and 5 must not."""
+        self.assertAlmostEqual(H.bump('forward'), 10.6, delta=.1)
+        for js, up in ((5., True), (13., False)): b = R.Bot('stand', None); b.go(3.); b.push(4., js, 180.); b.strike(3., 'left_hip_yaw', 'gentle', 'brake'); self.assertEqual(b.go(8., stop=True), up, js)
 
 
 class Timing(unittest.TestCase):
@@ -53,6 +56,30 @@ class Timing(unittest.TestCase):
         for x in o[1:]: self.assertTrue(np.array_equal(o[0], x))
 
 
+class TheRule(unittest.TestCase):
+    """The recommended rule itself, on a walking robot. Added after a reviewer removed the rule and every test still passed."""
+    def test_foot_down_plan_stopped_still_standing(self):
+        b = R.Bot('step', None); t = air(b); b.go(t); b.trace(50); b.strike(t, 'left_knee', 'frozen', 'settle', wiring='a switch per joint'); self.assertTrue(b.go(t + 4, stop=True)); z, r = b.state(), b.rows()
+        self.assertGreater(r['rz'][0] - r['lz'][0], .03); self.assertEqual(z['rate'], 0); self.assertLess(z['s'], b.marks[-1] - 5); self.assertLess(z['speed'], .02)      # the right foot was up; the plan stands still, long before its end
+        for f, h in (('fl', 'lz'), ('fr', 'rz')): self.assertGreater(r[f][-1], 100, f); self.assertLess(abs(r[h][-1]), .005, h)                                          # each foot is on the floor and carries over 100 of 447 N
+    def test_two_saved_robots_live(self):
+        """Robots 9 and 10 of the confirmation set fall if the healthy joints carry on, and stand under the rule. Run again now, every saved number must come back."""
+        saved = {(r['u'], r['rule']): r for r in T.load('final', 'confirmation') if r['task'] == 'step' and r.get('wiring') == 'a switch per joint'}
+        for u in (9, 10):
+            for r in T.robot((('confirmation', u), 'step', ('frozen',), ('carry on', 'settle'), ('a switch per joint',), 0, dict(lot=True))):
+                s = saved[u, r['rule']]; self.assertEqual(r['fell'] is None, r['rule'] == 'settle')
+                for k, v in r.items():
+                    if isinstance(v, float): self.assertAlmostEqual(v, s[k], delta=.02 + .02 * abs(v), msg=(u, r['rule'], k))
+                    else: self.assertEqual(v, s[k], (u, r['rule'], k))
+    def test_hand_scores_against_the_traced_hands(self):
+        """Hand travel and speed as scored, against the height of each hand written down at every step."""
+        b = R.Bot('lift', None); b.go(4.6); b.trace(1); b.strike(4.6, 'left_knee', 'frozen', 'carry'); b.go(6.1); r, z = b.rows(), b.state(); down = max(r[h][0] - r[h].min() for h in ('hl', 'hr')); fast = max(-np.gradient(r[h], r['t']).min() for h in ('hl', 'hr'))
+        self.assertGreater(down, .4); self.assertAlmostEqual(z['hand_sink'], down, delta=.002); self.assertAlmostEqual(z['hand_down'], fast, delta=.01); self.assertGreaterEqual(z['hand_v'], z['hand_down'])
+    def test_nothing_stops_nothing_scored(self):
+        """The comparison run without a stop: no brake closes and the plan goes on."""
+        r = T.robot((('development', 1), 'step', ('none',), ('carry on',), ('one per limb',), 0, dict(lot=True)))[0]; self.assertIsNone(r['fell']); self.assertEqual((r['hv'], r['trips']), (0, 0))
+
+
 class Planted(unittest.TestCase):
     def test_a_knee_brake_that_does_not_grip(self):
         """With one leg's brakes dead and everything braked, a bent robot goes down. So the score can see a fall."""
@@ -64,6 +91,12 @@ class Kept(unittest.TestCase):
     def test_a_locked_leg_cannot_crouch(self):
         """The idea 'sink into a crouch' fells a robot that has one locked leg, because that leg keeps its length."""
         b = R.Bot('stand', None); b.go(3.); b.strike(3., 'left_knee', 'frozen', 'settle', then='sink'); b.go(9., stop=True); self.assertGreater(b.state()['fell'], 0)
+    def test_a_locked_hip_can_crouch(self):
+        """Our first page said no stopped robot can crouch. With only a hip joint stopped it can: the locked hip does not keep the leg long."""
+        b = R.Bot('stand', None); b.go(3.); z = b.state()['z']; b.strike(3., 'left_hip_yaw', 'frozen', 'settle', then='sink', wiring='a switch per joint'); self.assertTrue(b.go(9., stop=True)); self.assertGreater(z - b.state()['z'], .1)
+    def test_the_robot_computer_survives_a_fall(self):
+        """stepping's program takes the root of the weight centre's height over the soles. Lying down with the feet up that is negative, and every order became NaN. The drives then broke down and 267 of 413 falls were cut short. Now the program counts as crashed and sends nothing more."""
+        u = ('development', 1); t = T.moment(u, 'step', 0, 'air'); b = R.Bot('step', u); b.go(t - .004); b.strike(t, 'left_knee', 'frozen', 'carry'); b.go(t + 3); z = b.state(); self.assertGreater(z['fell'], 0); self.assertEqual(z['mute'], 1); self.assertTrue(np.isfinite(b.q()).all())
     def test_a_fast_hand_is_not_a_dropped_load(self):
         """Our first score called every hand going down faster than 1 m/s a dropped load. A healthy robot lowers its hands at 1.07 m/s, so that score was thrown out."""
         b = R.Bot('lift', None); b.go(2.45); b.trace(20); b.go(6.); r = b.rows(); self.assertLess(np.gradient(r['hl'], r['t']).min(), -1.)
@@ -72,7 +105,7 @@ class Kept(unittest.TestCase):
 class Page(unittest.TestCase):
     def test_tables_are_the_saved_results(self): self.assertEqual(DOC.read_text(), T.fill(DOC.read_text()))
     def test_fresh_robots(self):
-        for part, stream, n in (('final', 'confirmation', 40), ('wires', 'wiring', 40), ('kinds', 'extra', 40), ('after', 'extra', 40)): r = T.load(part, stream); self.assertEqual(len({x['u'] for x in r}), n); self.assertFalse([x for x in r if 'error' in x])
+        for part, stream, n in (('final', 'confirmation', 40), ('final', 'repeat', 40), ('control', 'confirmation', 40), ('control', 'repeat', 40), ('crouching', 'crouching', 24), ('news', 'news', 40), ('bumps', 'bumps', 24), ('wires', 'wiring', 40), ('kinds', 'extra', 40), ('after', 'extra', 40)): r = T.load(part, stream); self.assertEqual(len({x['u'] for x in r}), n); self.assertFalse([x for x in r if 'error' in x or part in ('final', 'crouching', 'news', 'bumps') and 'cut_short' in x])
     def test_finding_first_limits_last_no_private_paths(self):
         t = DOC.read_text(); self.assertTrue(re.findall(r'^## (.*)', t, re.M)[-1].startswith('What this does not show'))
         for f in [DOC, *Path(R.__file__).parent.rglob('*.*')]:

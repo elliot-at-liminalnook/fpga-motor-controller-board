@@ -30,6 +30,9 @@ def alone(offset, edge, high=STAND):
     """s until the point the robot must push on leaves the sole, if nothing can be corrected: offset exp(w t) = edge, w = sqrt(g / h)."""
     return math.log(edge / offset) / math.sqrt(G / body(high)['h'])
 def gap(t0=.0035, t1=.028): t = t1 - t0; return dict(s=t, sinks=.5 * G * t * t, speed=G * t)      # nobody holds: free fall is the worst case
+def bump(way, high=STAND, up=.25):
+    """N.s that tips a robot which keeps its feet still, bumped `up` above the trunk's lower end: speed of the weight centre x sqrt(h / g) = distance to the edge of the soles. An upper limit: it takes the floor's push to be at the edge at once."""
+    b = body(high); edge = S.HALF[0] if way == 'forward' else .09 + S.HALF[1]; return b['m'] * math.sqrt(G / b['h']) * edge * b['h'] / (high + .05 + S.SOLE + up)
 def branch(watts, drives=6, volts=37.8, stops=8.): return drives * .5 * CAP * (volts**2 - stops**2) / watts                                             # s that a cut branch keeps its healthy drives alive
 
 
@@ -38,5 +41,5 @@ def main():
     for feet in (2, 1):
         for way in ('forward', 'sideways'): print(feet, 'feet', way, {k: round(float(v), 2) for k, v in statue(feet, way).items()})
     for o in (.005, .01, .02): print(f'off by {o * 1e3:.0f} mm on one foot: sideways edge after {alone(o, S.HALF[1]):.2f} s, front edge {alone(o, S.HALF[0]):.2f} s')
-    print('longest gap', {k: round(v, 4) for k, v in gap(t1=GRIP[1] + .0002).items()}, 'unseen limp', {k: round(v, 4) for k, v in gap(0., .012 + GRIP[1]).items()}); print('cut branch lives', round(branch(60.), 3), 's at 60 W')
+    print('longest gap', {k: round(v, 4) for k, v in gap(t1=GRIP[1] + .0002).items()}, 'unseen limp', {k: round(v, 4) for k, v in gap(0., .012 + GRIP[1]).items()}); print('bump that tips it, N.s, at most', {w: round(bump(w), 1) for w in ('forward', 'sideways')}); print('cut branch lives', round(branch(60.), 3), 's at 60 W')
 if __name__ == '__main__': main()
