@@ -1,8 +1,14 @@
 # When one joint stops: put the foot down, stand, and do not crouch. Cut only the bad joint's supply
 
-SUMMARY
+**With a foot down and the plan stopped, few robots fell.** We stopped one joint at a random moment. With our rule and a cut that takes only the bad joint, 1 of 38 stepping robots fell. With a cut that takes the whole leg, 12 of 38 fell, under the same rule.
 
-Everything here is **our simulation**. Nothing was measured, and no board or motor exists. Written WHEN.
+**So the wiring matters as much as the program.** A supply cut that also takes healthy joints did more harm than the stopped joint itself.
+
+**Braking everything while stepping is wrong:** 25 of 38 fell. Standing on two feet it is fine: 0 of 40.
+
+**Do not sink into a crouch.** It sounds gentle. It felled all 40 standing robots when the leg was cut, and 18 of 40 when only one joint was stopped.
+
+Everything here is **our simulation**. Nothing was measured, and no board or motor exists. Written 2026-12-23 19:38 UTC.
 
 ## Terms
 
@@ -16,28 +22,46 @@ Everything here is **our simulation**. Nothing was measured, and no board or mot
 
 A small program can follow this. "Settle" is our name for steps 2 and 3.
 
-1. **Know which joint stopped** within 2 ms, and keep reading its angle from the stop board, which has its own sensor.
+1. **Know which joint stopped,** within 2 ms of the board noticing, and keep reading its angle from the stop board, which has its own sensor.
 2. **A foot in the air?** Put it down the shortest way, ahead or back, at the normal pace. **Weight moving over one foot?** Bring it back between the feet.
 3. **Both feet down?** Stop the plan. Keep balancing with the joints that still work. Stop the arms where they are.
-4. **Do not crouch, lower the load or step again.** Call for a person.
-5. **Closing all brakes** is right only when both feet carry the body. Then it is as safe as step 3 and stops the hands sooner. With a person within reach of the arms, prefer it. **Never do it while the robot steps.**
+4. **Do not crouch or step again.** Call for a person. Lower the hands only if nothing but the bad joint lost its supply: that added no falls. With a whole limb cut it felled 11 of 40 lifting robots.
+5. **Closing all brakes** is right only when both feet carry the body. Then falls were about as rare as with step 3 (2 of 120 against 1), and the hands stopped sooner. With a person within reach of the arms, prefer it. **Never do it while the robot steps.**
 
-Hurrying the foot 1.5 or 2 times did not help on 18 robots, and made the hands faster. Finishing the step instead was no better when a whole leg was cut. We chose "shortest way, normal pace" on those robots before scoring.
+We chose steps 2 and 3 on separate robots before scoring. Hurrying the foot 1.5 or 2 times did not help there, and made the hands faster. Always finishing the step fell a little less with only the bad joint cut (1 of 24 against 2) and a little more otherwise (7 against 5, 21 against 19). That is too close to call.
+
+Step 5 is a suggestion from the scored runs themselves, not a rule we tested apart.
 
 ## What the healthy joints should do
 
 40 fresh robots per task. Each robot got one leg or arm joint and one moment, drawn by lot, and a frozen program. Every rule met the same robots, joints and moments. In the first four columns the cut takes the whole limb.
 
 <!-- table rules -->
+| What the healthy joints do | Standing | Slow crouch | Lifting | Stepping | Stepping, only the bad joint cut |
+|---|---:|---:|---:|---:|---:|
+| carry on with the task | 0 of 40 | 20 of 40 | 14 of 40 | 34 of 38 | 10 of 38 |
+| everything brakes at once | 0 of 40 | 2 of 40 | 0 of 40 | 25 of 38 | 25 of 38 |
+| the other drives hold still | 0 of 40 | 1 of 40 | 4 of 40 | 26 of 38 | 30 of 38 |
+| **foot down, then stand** | 0 of 40 | 1 of 40 | 0 of 40 | 12 of 38 | 1 of 38 |
+| foot down, then crouch | 40 of 40 | 18 of 40 | 19 of 40 | 38 of 38 | 10 of 38 |
+| foot down, then lower the hands | 0 of 40 | 1 of 40 | 11 of 40 | 12 of 38 | 1 of 38 |
 <!-- end -->
 
-NOTSOUND
+Two of the 40 stepping robots fell before any joint was stopped, so 38 count. With 1 of 38, the true share could be 0.1 to 14%. With 12 of 38 it is 17 to 49%.
 
-- **Standing on two feet, almost anything works except moving on.** The brakes hold the pose.
-- **Crouching is the trap.** A cut leg has all six joints locked, so it keeps its length. The other leg folds and tips the robot over.
+- **Standing still, every rule worked except crouching.** The brakes hold the pose.
+- **Crouching is the trap.** A cut leg has all six joints locked, so it keeps its length. The other leg folds and tips the robot over. With one locked joint, 18 of 40 still fell.
 - **Braking everything while stepping makes a statue on one foot.** See the hand sums below.
 
 <!-- table hands -->
+| What the healthy joints do | Lifting: fastest the hands go down | Lifting: farthest they go down | Stepping: hand speed, 95% of runs below | Stepping: energy healthy joints push in, 95% of runs below |
+|---|---:|---:|---:|---:|
+| carry on with the task | 1.6 m/s | 0.52 m | 1.5 m/s | 224 J |
+| everything brakes at once | 0.8 m/s | 0.05 m | 1.1 m/s | 0 J |
+| the other drives hold still | 1.1 m/s | 0.35 m | 1.2 m/s | 36 J |
+| **foot down, then stand** | 1.0 m/s | 0.20 m | 0.9 m/s | 64 J |
+| foot down, then crouch | 1.0 m/s | 0.40 m | 1.0 m/s | 72 J |
+| foot down, then lower the hands | 1.0 m/s | 0.52 m | 0.9 m/s | 64 J |
 <!-- end -->
 
 A healthy robot lowers its hands at up to 1.1 m/s in this task. So a stopped arm joint did not drop its load under rules 1 to 4. When the robot falls, the load falls with it.
@@ -47,9 +71,24 @@ A healthy robot lowers its hands at up to 1.1 m/s in this task. So a stopped arm
 40 other fresh robots, stopped with a foot in the air, rule "foot down, then stand".
 
 <!-- table wiring -->
+| What one cut takes with it | Robots that fell | True share, 95% limits |
+|---|---:|---:|
+| a switch per joint | 5 of 39 | 4 to 27% |
+| two per leg: three hip joints, knee with ankle | 9 of 39 | 11 to 39% |
+| left and right twins together | 12 of 39 | 17 to 48% |
+| two per leg: hip yaw, hip pitch and knee; the rest | 15 of 39 | 23 to 55% |
+| two per leg: hip yaw, hip roll and knee; the rest | 18 of 39 | 30 to 63% |
+| a branch per limb | 23 of 39 | 42 to 74% |
+| both legs on one branch | 32 of 39 | 66 to 92% |
 <!-- end -->
 
-WIRINGTEXT
+One robot fell before the stop, so 39 count. The lowest rows are the worst.
+
+- **Best: only the bad drive loses its supply.** 18 robots fell with a branch per limb and not with this. None did the reverse.
+- **If a branch must be shared, split each leg in two:** the three hip joints on one, knee and ankle on the other. That puts two of the four heavy motors on each, as [SHORT](SHORT.md) assumes for its fuse. It beat one branch per leg on 14 robots and lost on none. Against single switches it lost on 4 and won on none, which may be chance.
+- **Never put both legs on one branch.**
+- **Pairing left and right twins, so both knees share a cable, gained nothing.** It fell on 12 against 9, too few to tell them apart. We would keep each cable inside one leg.
+- **Do not put the knee with the hip roll joint.** Splitting at the hip was better on 11 robots and worse on 2.
 
 One switch per joint need not mean 24 cables. It could be a switch at each drive on a shared cable. We have not designed or priced it. The other way to the same result is a board that cuts only when the joint really runs away. Today's design cannot tell a falling joint from a pushed one, so it cuts after nearly every reset ([STOPBOARD](STOPBOARD.md)).
 
@@ -58,18 +97,28 @@ One switch per joint need not mean 24 cables. It could be a switch at each drive
 40 more robots, foot in the air, rule "foot down, then stand".
 
 <!-- table kinds -->
+| How the joint stopped | A branch per limb | Only the bad joint cut |
+|---|---:|---:|
+| planned stop or false alarm, no cut | 1 of 36 | 1 of 36 |
+| frozen program | 16 of 36 | 0 of 36 |
+| drive lets go unseen | 18 of 36 | 1 of 36 |
 <!-- end -->
 
-KINDSTEXT
+Four robots fell before the stop, so 36 count. A planned stop or a false alarm cuts nothing, so both columns are the same runs. With a frozen or limp drive, the whole-leg cut turns 0 or 1 falls into 16 or 18.
 
 ## After the robot stands
 
 40 robots standing. Two seconds after the stop somebody bumps the body with 3 N·s, as much as a 3 kg ball at 1 m/s that stops dead.
 
 <!-- table after -->
+| Then | Fell, a branch per limb | Fell, only the bad joint cut | Fastest hand |
+|---|---:|---:|---:|
+| **foot down, then stand** | 0 of 40 | 0 of 40 | 0.12 m/s |
+| foot down, stand, then all brakes after 1 s | 0 of 40 | 0 of 40 | 0.17 m/s |
+| everything brakes at once | 0 of 40 | 0 of 40 | 0.17 m/s |
 <!-- end -->
 
-AFTERTEXT
+No robot fell, and closing the brakes after standing made no difference to that. With 0 of 40, up to 9% could still fall. Closed brakes save the motors' heat. Balancing joints moved the hands a little less. A harder push was not tried.
 
 ## By hand: how long can it stand?
 
@@ -89,12 +138,16 @@ The robot weighs 45.5 kg with 1 kg in each hand. Its weight centre is 0.71 m up.
 
 ## Where nothing works
 
-NOWHERE
+- **A whole leg cut while the other foot is in the air.** No rule we tried saved most of these robots. Of 39, 23 fell with our best one.
+- **Both legs cut while stepping:** 32 of 39 fell.
+- **Getting down.** We found no safe way for a robot with a stopped leg joint to crouch. We tried one crouch, straight down. It has to stand and wait to be held.
+- **A soft floor with all brakes closed,** by the hand sums above.
+- Even with single switches and our rule, 5 of 39 fell when a foot was in the air.
 
 ## What a person nearby should assume
 
-- **It may fall, whatever the program does.** In our runs the first part to reach the floor hit at up to HITV m/s, FALLT s or more after the stop. Keep a body height plus an arm's length away while it steps.
-- **The hands do not stop at once.** Under our rule they went on for up to SINK m in a lift.
+- **It may fall, whatever the program does.** In our runs the first part to reach the floor moved at up to 4 m/s, and the head point at up to 7 m/s. The first falls came 1.1 s after the stop, 1.5 s under our rule. Keep a body height plus an arm's length away while it steps.
+- **The hands do not stop at once.** Under our rule they went on for up to 0.2 m down in a lift. With all brakes closed it was 0.05 m.
 - **A robot standing still after a stop is not safe to touch.** Its healthy joints still push to balance. Hold it from above or support it before switching it off.
 - **Do not ask it to sit down or walk away.** That is the move that fells it.
 
@@ -118,5 +171,5 @@ Results are in `independent/commercial/studies/robotstop/results/`.
 - **The robot always knows which joint stopped**, 2 ms later. A false or missing report was not tried.
 - **One walk, one crouch, one lift**, flat floor, slow steps. No running, stairs, slopes or obstacles under the foot.
 - **No person was simulated.** We give speeds, not injuries, and this is not a safety assessment.
-- **After a fall the drive model sometimes broke down** while the robot thrashed on the floor. CUTSHORT Hit speeds after that moment are missing.
+- **After a fall the drive model sometimes broke down** while the robot thrashed on the floor. It did so in 267 of 413 falls on the scored robots, always after the fall, never before. So hit speeds are incomplete and could be higher. We have not found the cause.
 - **The rule is not firmware.** It ran inside our simulated robot computer.

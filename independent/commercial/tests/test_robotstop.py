@@ -34,11 +34,10 @@ class ByHand(unittest.TestCase):
         self.assertAlmostEqual(T.bound(0, 10)[1], .3085, 3); self.assertAlmostEqual(T.bound(10, 10)[0], .6915, 3); lo, hi = T.bound(22, 24); self.assertAlmostEqual(lo, .730, 2); self.assertAlmostEqual(hi, .990, 2)
 
 
-    def test_a_falling_robot_cannot_hit_harder_than_its_height_allows(self):
-        """Tipped over like a rigid pole its spin is at most sqrt(2 m g h / I) = 4.6 per s. 1.45 m up (the head point) that is 6.7 m/s. Every saved fall must stay under it, and a real fall must come near half of it."""
-        b = H.body(); top = math.sqrt(2 * b['m'] * H.G * b['h'] / b['forward']) * 1.45
-        for r in T.load('final', 'confirmation'):
-            if r['fell'] is not None: self.assertLess(r['head'], top); self.assertGreater(r['head'], .2 * top)
+    def test_a_braked_robot_falls_no_faster_than_its_height_allows(self):
+        """All brakes closed adds no energy. A rigid pole tipping over spins at most at sqrt(2 m g h / I) = 4.7 per s, on top of what it had. The head point, 1.4 m up, then moves at most at 6.6 m/s. (With healthy joints still pushing, some falls were faster.)"""
+        b = H.body(); top = math.sqrt(2 * b['m'] * H.G * b['h'] / b['forward']) * 1.4; heads = [r['head'] for r in T.load('final', 'confirmation') if r.get('rule') == 'all brake' and r['fell'] is not None]; self.assertGreater(len(heads), 20); self.assertLess(max(heads), top * 1.05); self.assertGreater(max(heads), .6 * top)
+    def test_the_drive_model_breaks_down_only_after_a_fall(self): self.assertFalse([r for r in T.load('final', 'confirmation') if 'cut_short' in r and r['fell'] is None])
 
 
 class Timing(unittest.TestCase):

@@ -47,6 +47,11 @@ def quiet():
     return dict(runs=len(r), today=sum(x['today']['noticed_ms'] is not None for x in r), more=sum(x['more']['noticed_ms'] is not None for x in r), new=len(n), past_today=two(past('today')), past_more=two(past('more')), still_missed=sum(x['more']['outcome'] == 'missed' for x in r), off_missed=max(x['more']['off_path_mm'] for x in r if x['more']['outcome'] == 'missed'))
 
 
+def without_force():
+    """Unnoticed runs left if the force rule only warns. Exact: the other rules were played over the readings of the same run with today's board."""
+    g = R.RULES[5]; return sum(r['today']['outcome'] == 'missed' and not set(r['early']) - {g} for r in load('score')['faults'])
+
+
 def worse(by=5.):
     """Runs that ended further from a healthy stop with the new rules, by more than `by` mm, among those both boards stopped."""
     return [(r['case'], r['machine'], round(r['today']['wrong_mm'], 1), round(r['more']['wrong_mm'], 1)) for r in load('score')['faults'] if r['today']['outcome'] == r['more']['outcome'] == 'stopped' and (r['more']['wrong_mm'] or 0) > (r['today']['wrong_mm'] or 0) + by]

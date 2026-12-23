@@ -1,0 +1,214 @@
+{
+"made_utc": "2026-12-23 19:35",
+"joint_files": "d3d3c55db638",
+"rules": {
+"jump": 0.02,
+"same": 2,
+"torque": 60.0,
+"torque_n": 1,
+"volts": 2.5,
+"volts_n": 3,
+"gap": 2.5,
+"gap_share": 0.3,
+"gap_acc": 0.12,
+"wrong_way": 0.5,
+"still": 0.2,
+"gap_sum": 0.05
+},
+"drift": [
+{
+"value": 0.0,
+"hours": 10.400350833333333,
+"gap": {
+"bad": 0,
+"machines": 160,
+"at_least": 0.0,
+"at_most": 0.018549134077503755
+},
+"other": {
+"bad": 0,
+"machines": 160,
+"at_least": 0.0,
+"at_most": 0.018549134077503755
+}
+},
+{
+"value": 1.0,
+"hours": 10.400350833333333,
+"gap": {
+"bad": 0,
+"machines": 160,
+"at_least": 0.0,
+"at_most": 0.018549134077503755
+},
+"other": {
+"bad": 0,
+"machines": 160,
+"at_least": 0.0,
+"at_most": 0.018549134077503755
+}
+},
+{
+"value": 2.0,
+"hours": 10.400350833333333,
+"gap": {
+"bad": 12,
+"machines": 160,
+"at_least": 0.04384387386572555,
+"at_most": 0.1186844724685474
+},
+"other": {
+"bad": 0,
+"machines": 160,
+"at_least": 0.0,
+"at_most": 0.018549134077503755
+}
+},
+{
+"value": 3.0,
+"hours": 10.400350833333333,
+"gap": {
+"bad": 93,
+"machines": 160,
+"at_least": 0.513234109883872,
+"at_most": 0.6469801179521422
+},
+"other": {
+"bad": 0,
+"machines": 160,
+"at_least": 0.0,
+"at_most": 0.018549134077503755
+}
+},
+{
+"value": 4.0,
+"hours": 10.400350833333333,
+"gap": {
+"bad": 156,
+"machines": 160,
+"at_least": 0.9437070147599348,
+"at_most": 0.9914164722221218
+},
+"other": {
+"bad": 0,
+"machines": 160,
+"at_least": 0.0,
+"at_most": 0.018549134077503755
+}
+},
+{
+"value": 6.0,
+"hours": 10.400350833333333,
+"gap": {
+"bad": 160,
+"machines": 160,
+"at_least": 0.9814508659224962,
+"at_most": 1.0
+},
+"other": {
+"bad": 0,
+"machines": 160,
+"at_least": 0.0,
+"at_most": 0.018549134077503755
+}
+},
+{
+"value": 8.0,
+"hours": 10.400350833333333,
+"gap": {
+"bad": 160,
+"machines": 160,
+"at_least": 0.9814508659224962,
+"at_most": 1.0
+},
+"other": {
+"bad": 0,
+"machines": 160,
+"at_least": 0.0,
+"at_most": 0.018549134077503755
+}
+}
+],
+"friction": [
+{
+"value": 1.0,
+"hours": 10.400350833333333,
+"gap": {
+"bad": 0,
+"machines": 160,
+"at_least": 0.0,
+"at_most": 0.018549134077503755
+},
+"other": {
+"bad": 0,
+"machines": 160,
+"at_least": 0.0,
+"at_most": 0.018549134077503755
+}
+},
+{
+"value": 1.25,
+"hours": 10.364462222222222,
+"gap": {
+"bad": 10,
+"machines": 160,
+"at_least": 0.034297014832349725,
+"at_most": 0.10370769519437044
+},
+"other": {
+"bad": 0,
+"machines": 160,
+"at_least": 0.0,
+"at_most": 0.018549134077503755
+}
+},
+{
+"value": 1.5,
+"hours": 10.303078888888889,
+"gap": {
+"bad": 23,
+"machines": 160,
+"at_least": 0.10028167698337032,
+"at_most": 0.19746651252109854
+},
+"other": {
+"bad": 0,
+"machines": 160,
+"at_least": 0.0,
+"at_most": 0.018549134077503755
+}
+},
+{
+"value": 2.0,
+"hours": 10.061131666666666,
+"gap": {
+"bad": 57,
+"machines": 160,
+"at_least": 0.293259993265708,
+"at_most": 0.4232909064334652
+},
+"other": {
+"bad": 0,
+"machines": 160,
+"at_least": 0.0,
+"at_most": 0.018549134077503755
+}
+},
+{
+"value": 3.0,
+"hours": 9.301185833333333,
+"gap": {
+"bad": 121,
+"machines": 160,
+"at_least": 0.6939599221994208,
+"at_most": 0.8112710723453318
+},
+"other": {
+"bad": 0,
+"machines": 160,
+"at_least": 0.0,
+"at_most": 0.018549134077503755
+}
+}
+]
+}

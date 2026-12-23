@@ -1,0 +1,86 @@
+{
+"made_utc": "2026-12-23 19:35",
+"joint_files": "d3d3c55db638",
+"rules": {
+"jump": 0.02,
+"same": 2,
+"torque": 60.0,
+"torque_n": 1,
+"volts": 2.5,
+"volts_n": 3,
+"gap": 2.5,
+"gap_share": 0.3,
+"gap_acc": 0.12,
+"wrong_way": 0.5,
+"still": 0.2,
+"gap_sum": 0.05
+},
+"what": "healthy work in quick.c, fresh machines",
+"machines": 1000,
+"hours": 975.3523747222235,
+"ended_by_todays_board": 2754.0,
+"order jumps": {
+"bad": 0,
+"machines": 1000,
+"at_least": 0.0,
+"at_most": 0.002991249545095295,
+"nearest": 0.00043825851340176665,
+"nearest_99": 0.0004329882247836578
+},
+"order number stands still": {
+"bad": 0,
+"machines": 1000,
+"at_least": 0.0,
+"at_most": 0.002991249545095295,
+"nearest": 0.0,
+"nearest_99": 0.0
+},
+"torque far from the plan": {
+"bad": 0,
+"machines": 1000,
+"at_least": 0.0,
+"at_most": 0.002991249545095295,
+"nearest": 0.9777337561825754,
+"nearest_99": 0.8278369592338927
+},
+"drive volts are not the board volts": {
+"bad": 0,
+"machines": 1000,
+"at_least": 0.0,
+"at_most": 0.002991249545095295,
+"nearest": 0.0,
+"nearest_99": 0.0
+},
+"force far from the plan": {
+"bad": 0,
+"machines": 1000,
+"at_least": 0.0,
+"at_most": 0.002991249545095295,
+"nearest": 0.0,
+"nearest_99": 0.0
+},
+"force and motor torque disagree": {
+"bad": 0,
+"machines": 1000,
+"at_least": 0.0,
+"at_most": 0.002991249545095295,
+"nearest": 0.45253771079796046,
+"nearest_99": 0.2951702693848423
+},
+"supply power unexplained": {
+"bad": 0,
+"machines": 1000,
+"at_least": 0.0,
+"at_most": 0.002991249545095295,
+"nearest": 0.0,
+"nearest_99": 0.0
+},
+"any": {
+"bad": 0,
+"machines": 1000,
+"at_least": 0.0,
+"at_most": 0.002991249545095295,
+"per_hour_at_most": 0.003071435874042099
+},
+"stopped": []
+}

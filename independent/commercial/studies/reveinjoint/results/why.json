@@ -1,0 +1,147 @@
+{
+ "made_utc": "2026-12-23 19:41",
+ "files": {
+  "joint": "0c5d0fc3bc20",
+  "all": "6e6992bb7b1f"
+ },
+ "rows": [
+  {
+   "machine": 47501,
+   "job": "start and stop",
+   "state": "hot",
+   "winding_c": 110.0,
+   "believed_r_error": -0.23450631755182916,
+   "alarms": {
+    "as it was": [
+     "ANG48"
+    ],
+    "resistance right": [],
+    "torque constant right": [
+     "ANG48"
+    ],
+    "no reading noise": [
+     "ANG48"
+    ]
+   }
+  },
+  {
+   "machine": 47504,
+   "job": "fast down",
+   "state": "hot",
+   "winding_c": 110.0,
+   "believed_r_error": -0.18274459490121464,
+   "alarms": {
+    "as it was": [
+     "ANG48"
+    ],
+    "resistance right": [],
+    "torque constant right": [],
+    "no reading noise": [
+     "ANG48"
+    ]
+   }
+  },
+  {
+   "machine": 47505,
+   "job": "fast down",
+   "state": "battery low",
+   "winding_c": 103.43549372837705,
+   "believed_r_error": -0.1981403183251893,
+   "alarms": {
+    "as it was": [
+     "ANG48"
+    ],
+    "resistance right": [],
+    "torque constant right": [],
+    "no reading noise": []
+   }
+  },
+  {
+   "machine": 47509,
+   "job": "fast down",
+   "state": "as built",
+   "winding_c": 104.69843089733286,
+   "believed_r_error": -0.2613982930494827,
+   "alarms": {
+    "as it was": [
+     "ANG48"
+    ],
+    "resistance right": [],
+    "torque constant right": [],
+    "no reading noise": [
+     "ANG48"
+    ]
+   }
+  },
+  {
+   "machine": 47510,
+   "job": "lower",
+   "state": "battery low",
+   "winding_c": 109.65982047024399,
+   "believed_r_error": -0.21261353575617914,
+   "alarms": {
+    "as it was": [
+     "ABS"
+    ],
+    "resistance right": [],
+    "torque constant right": [
+     "ABS"
+    ],
+    "no reading noise": [
+     "ABS"
+    ]
+   }
+  },
+  {
+   "machine": 47512,
+   "job": "fast down",
+   "state": "battery low",
+   "winding_c": 92.65694565000621,
+   "believed_r_error": -0.21915013050077314,
+   "alarms": {
+    "as it was": [
+     "ANG48"
+    ],
+    "resistance right": [],
+    "torque constant right": [
+     "ANG48"
+    ],
+    "no reading noise": [
+     "ANG48"
+    ]
+   }
+  },
+  {
+   "machine": 47513,
+   "job": "fast down",
+   "state": "hot, battery low",
+   "winding_c": 110.0,
+   "believed_r_error": -0.25799838546611187,
+   "alarms": {
+    "as it was": [
+     "ANG48"
+    ],
+    "resistance right": [],
+    "torque constant right": [],
+    "no reading noise": []
+   }
+  },
+  {
+   "machine": 47513,
+   "job": "lower onto a table",
+   "state": "hot, battery low",
+   "winding_c": 110.0,
+   "believed_r_error": -0.25799838546611187,
+   "alarms": {
+    "as it was": [
+     "ANG48"
+    ],
+    "resistance right": [],
+    "torque constant right": [],
+    "no reading noise": [
+     "ANG48"
+    ]
+   }
+  }
+ ]
+}

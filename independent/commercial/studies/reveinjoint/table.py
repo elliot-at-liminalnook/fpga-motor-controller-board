@@ -1,7 +1,8 @@
 """Tables of topics/REVEINJOINT.md from the stored results. SPDX-License-Identifier: MIT
 
-    independent/commercial/bin/light python3 -B -m independent.commercial.studies.reveinjoint.table [STREAM]        from the repository root: prints every table; tests/test_reveinjoint.py compares them with the page"""
-import collections, json, statistics as st, sys
+    independent/commercial/bin/light python3 -B -m independent.commercial.studies.reveinjoint.table [STREAM]        from the repository root: prints every table; tests/test_reveinjoint.py compares them with the page
+    ... table fill        puts the confirmation tables between the markers <!-- NAME --> and <!-- / --> of the page"""
+import collections, json, re, statistics as st, sys
 from pathlib import Path
 from ...joint.cases import report, scoring
 HERE = Path(__file__).resolve().parent; PAGE = HERE.parents[3] / 'docs/independent-commercial/topics/REVEINJOINT.md'
@@ -126,14 +127,28 @@ def believed(d):
     return '\n'.join(L)
 
 
+def why_table(d):
+    n = len(d['rows']); L = head('The same runs again with', 'Runs still stopped', 'Machines still stopped')
+    for c, name in (('as it was', 'nothing changed'), ('resistance right', 'the right winding resistance'), ('torque constant right', 'the right torque constant'), ('no reading noise', 'no noise in the current readings')): v = [r for r in d['rows'] if r['alarms'][c]]; L.append(row(name, share(len(v), n), share(len({r['machine'] for r in v}), len({r['machine'] for r in d['rows']}))))
+    return '\n'.join(L)
+
+
+def fill():
+    t = PAGE.read_text()
+    for n, x in blocks().items(): t = re.sub(f'(<!-- {n} -->\n).*?(\n<!-- / -->)', lambda m: m[1] + x + m[2], t, flags=re.S)
+    PAGE.write_text(t)
+
+
 def blocks(stream='confirmation'):
     f = load('faults', stream); b = dict(totals=totals(f), first=first(f), steps=steps(f), groups=groups(f), same_help=differ(f, 'bought', 'loop'), own_best=differ(f, 'bought', 'best'))
     for n, g in (('healthy', healthy), ('noise', lambda d: healthy(d, '-noisy')), ('alone', alone), ('believed', believed)):
         if (HERE / 'results' / f'{n}-{stream}.json').exists(): b[n] = g(load(n, stream))
+    if stream == 'confirmation' and (HERE / 'results/why.json').exists(): b['why'] = why_table(json.loads((HERE / 'results/why.json').read_text()))
     return b
 
 
-if __name__ == '__main__':
+if __name__ == '__main__' and sys.argv[1:] == ['fill']: fill()
+elif __name__ == '__main__':
     s = sys.argv[1] if len(sys.argv) > 1 else 'confirmation'
     for n, t in blocks(s).items(): print(f'## {n}\n\n{t}\n')
     print('spoiled by a false stop', spoiled(load('faults', s)), '\nalarms', alarms(load('faults', s)))
