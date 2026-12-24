@@ -43,7 +43,7 @@ Written 2026-12-23. Reading and hand arithmetic only. Nothing was run or measure
 | recovery 1 | Above 10 rad/s for about 60 ms, twice | **Upheld** | Same figure |
 | recovery 2 | 847, 255 and 534 W | **Upheld** | Table 1, p. 189 |
 | recovery 3, 4 | Valkyrie peaks | **Upheld** | [arXiv 2002.02991](https://arxiv.org/pdf/2002.02991), Table V. Simulation. Scaling checked |
-| recovery 5 | Knee and ankle numbers in one-leg landings | **Upheld**, but incomplete | [PMC2465350](https://pmc.ncbi.nlm.nih.gov/articles/PMC2465350/), Tables 2 and 3. Ankle power is missing: objection 4 |
+| recovery 5 | Knee and ankle numbers per leg, landing on both feet | **Upheld**, but incomplete | [PMC2465350](https://pmc.ncbi.nlm.nih.gov/articles/PMC2465350/), Tables 2 and 3. Ankle power is missing: objection 4 |
 | recovery 6 | BHR8-J1: 286 N·m, 15.5 rad/s, 1.5 kW | **Upheld** | [arXiv 2506.12314](https://arxiv.org/pdf/2506.12314), p. 7 |
 | recovery 8 | ANYmal 7.5 rad/s; RH5 knee 94 to 139°/s | **Upheld** | [arXiv 2208.08373](https://arxiv.org/pdf/2208.08373), Fig. 17; [arXiv 2101.10591](https://arxiv.org/pdf/2101.10591), Table III |
 | recovery 9 | Landing speed against knee bend; 620 W; 70 J | **Upheld** as arithmetic | Redone by hand |
@@ -96,7 +96,7 @@ Written 2026-12-23. Reading and hand arithmetic only. Nothing was run or measure
 
 ### 4. The ankle in a landing
 
-- Same source and scaling as recovery.md finding 5: 0.21 m drop, one leg, 43.5 kg, 0.70 m leg.
+- Same source and scaling as recovery.md finding 5: 0.21 m drop on both feet, power per leg, 43.5 kg, 0.70 m leg.
 - Ankle braking: 0.649 × 43.5 × 9.81 × 0.70 × 3.744 = **726 W**, at up to 5.498 × 3.744 = 20.6 rad/s. The knee gives 640 W.
 - From 0.5 m the person's ankle takes 2,870 W and the knee 1,970.
 - 726 W is motion power. Friction and winding heat lower what reaches the supply. So it does not prove the 647 W bound wrong. It removes the comfort of "640 matches 647".

@@ -1,5 +1,7 @@
 # Two arm joints stopping together: when is the single-joint result wrong?
 
+> **Status after the reviews: partly overtaken.** [SECOND](SECOND.md) and [REPORT](REPORT.md) hold where they differ. In a forward reach the elbow end stop applies, so 0.40 and 0.53 m do not. Fallen: "bending the elbow is the best cure", planned stops at 16 to 25 rad/s², "its brakes happened to match" (finding 9) and the 10.5 J shortfall of the patent (finding 10). The elbow's speed rule is 2.0 rad/s, not 1.5.
+
 **It is wrong when the arm is nearly straight and moves fast, or when one joint brakes hard and its neighbour has only its drive to hold on with.** At job speed, about 1.1 m/s at the hand, adding two single-joint sums came within 4% in our one hand sum.
 
 - **Both joints lower a straight arm at top speed and both drives die:** the hand goes about **0.53 m** by hand. Adding two single-joint sums gives 0.39 m. The published virtual joint says 0.098 m, for one joint with a lighter load on a shorter lever.

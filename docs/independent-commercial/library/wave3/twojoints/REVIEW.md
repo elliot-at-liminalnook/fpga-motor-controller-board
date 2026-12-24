@@ -1,5 +1,7 @@
 # Review of the two-joint pages: sources hold, four of our own conclusions do not
 
+> **Status: first review.** The [count of the second reviews](SECOND.md) holds where it differs. It dropped "orders gone" as its own state for now.
+
 **Verdict.** The outside sources we opened say what the pages report, with small exceptions. The arithmetic we repeated is right too. The faults are in what the sums were applied to.
 
 1. **armstop's headline distances cannot happen in an ordinary forward reach.** They turn the elbow 31° to 61° past straight. Our drawn elbow stops 3° past straight.

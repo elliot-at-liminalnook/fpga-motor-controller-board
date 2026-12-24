@@ -41,6 +41,6 @@
 |A start check asking only for identity counts as silence|`hear` needs five other values; effect unproven|Reviewer 3's card|
 |On the bench, unplug the reset lead and keep one drive per bus|An unpowered board means reset; the default bus number is 1|A second reader. Cheap enough to do anyway|
 |The update state must keep the movement check|The check exists in "ready"|A second reader, before design|
-|From release 1.2.1, `servo` settings start at defaults (`library/patches/whole.md:100`)|Likely: `default_jerk_limit` is listed as unreleased, and a changed layout is skipped on loading|The 1.2.1 header, or settings compared after a bench update|
+|From release 1.2.1, `servo` settings start at defaults (`library/patches/whole.md:100`)|Settled later the same day, by code reading: the header at tag `firmware/v1.2.1` has no `default_jerk_limit`, the pin has it, and a changed layout is skipped on loading|Settings compared after a bench update would confirm it|
 
 Also open: whether one sensor board can feed drive and stop board together (read its schematic), and our brake's hottest temperature, release current and dip width (card C).

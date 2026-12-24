@@ -29,7 +29,7 @@ Finding numbers are those of each page. "Sum" means that I redid the arithmetic.
 | Pad table: TR100-60 for full 24 V speed | Corrected | About 135 J with the push over the stroke. That is over the 115 J continuous rating and under the 146 J emergency one. "Emergency only" should be said |
 | Pad table: TR67-40 for a fall from level to hanging | Upheld | 17.3 J against 23 J. Near hanging, gravity adds almost nothing |
 | 3. Torque through the gear, 72 to 94 N·m with TR pads | **Corrected: averages, peaks about 3 times higher** | Sum below, from the same ACE sheet, pp. 100 and 101 |
-| 3. Compared only with the gear's 240 N·m | **Corrected** | [PARTS](../../../../independent/commercial/joint/outside/PARTS.md) line 14: the 100 N·m flange has a last limit of 150 %, so 150 N·m |
+| 3. Compared only with the gear's 240 N·m | **Corrected** | [PARTS](../../../../independent/commercial/joint/outside/PARTS.md) line 14: the 100 N·m flange has a last limit of 150 %, so 150 N·m. Its safe limit is 120 ([SECOND](SECOND.md)) |
 | 4. TR absorbs 25 to 45 %, 5 m/s, -40 to 90 °C | Upheld | ACE sheet p. 100 |
 | 5. 6 mm polycarbonate passed 781 J and 1,562 J, failed 3,124 J | Upheld | [Mewes and Trapp](https://portal.ciop.pl/CIOPPortalWAR/file/72548/2013121202733&R2000-V6-N4-str507-520.pdf), Tables 1 and 2, pp. 510 and 513, read as images. It also failed the 0.625 kg class at 80 m/s, 2,000 J, which the page leaves out. That is far from our case |
 | 6. Acrylic failed every class. 100 g limits of 1,500 and 5,100 m/min | Upheld | Same paper, Tables 2 and 3, pp. 513 and 515 |
@@ -75,11 +75,11 @@ Finding numbers are those of each page. "Sum" means that I redid the arithmetic.
 | 4. One maker's guide forbids leg control while hanging | Upheld | [NVIDIA guide](https://nvidia-isaac.github.io/GR00T-E2E-Reference-Workflow/real-robot-workflow/real-deployment.html) |
 | 5. G1 and X2 rows of the table | Upheld | [G1 manual](https://www.docs.mybotshop.de/downloads/G1_User_Manual.pdf), pp. 14 to 16; [X2 guide](https://x2-aimdk.agibot.com/en/latest/operation_guide/start_up_guide.html) |
 | 6. 177 of 177, 21 unstable, none loaded the gantry | Upheld, one nuance | [arXiv 2609.26420](https://arxiv.org/pdf/2609.26420). "Unstable" also covers motions not done as asked: 15 jumps never left the floor |
-| 7. The ladder paper is withdrawn; version 1 fell in every trial | Upheld | [arXiv record](https://arxiv.org/abs/2611.11127) and Table 6 of version 1 |
+| 7. | Removed | Its one paper was withdrawn by its author pending a review for public disclosure. Content deleted here |
 | 9. Digit: a week outdoors, no falls. Small robot: 38 falls, two failures | Upheld | [2303.03381](https://arxiv.org/html/2303.03381v2), [2407.21781](https://arxiv.org/html/2407.21781v1) |
 | 10. "Hours or, at most, days" between failures, and the three chances | Upheld | DARPA contest paper; sum |
 | 12. Spot 2 m, Walker S2 1.5 m and 1.76 m tall | Upheld | [Spot manual](https://d3cjkvgbik1jtv.cloudfront.net/Spot+IFU/Spot+IFU+v2.1.2.pdf), [Walker manual](https://a.storyblok.com/f/298593/x/3ca9617eee/walker-s2-product-manual1011.pdf) 2.1 |
-| 12. Our 3 m | Sum upheld, low confidence is right | One of its three terms rests on the withdrawn paper |
+| 12. Our 3 m | Sum upheld, low confidence is right | Its 1.0 m lurch is now our own assumption, with no source |
 | 13. Walker's stop locks all joints and it can fall at a touch | Upheld | Walker manual 4.3.3 and 4.4 |
 | Contradiction: the stand key lacks a third case | **Refuted** | [stop-button.md](../followup/stop-button.md) line 144 already covers it: under a slack line, use the two-step button. A third position would do the same as "free" |
 

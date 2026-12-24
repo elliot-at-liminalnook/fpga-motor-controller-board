@@ -1,5 +1,7 @@
 # Review of network.md, modes.md and operator.md
 
+> **Corrected after the citation audit, 2026-12-23.** Where this page differs from [REPORT](REPORT.md) or [SECOND](SECOND.md), those count.
+
 *2026-12-23. An attacker's reading: sources reopened, sums redone by hand. Nothing was built, run or measured. Not a safety assessment. Code paths start at `independent/commercial/`.*
 
 ## Verdict
@@ -53,8 +55,8 @@ We found no invented source and no false quotation in what we reopened. Most num
 | Key and button | Held button in S1 and S2, bridged by the key in LINE and FREE. The only new hidden fault is a stuck bridge | **Corrected** | See E below |
 | F2 | OSHA: at most 250 mm/s, three-position button | **Upheld** | OSHA manual, chapter 4. The wording is about teaching and set-up |
 | F5 | IDEC button: 1 A and 0.7 A, 100,000 operations, IP65 | **Upheld** | IDEC HE5B sheet. IP65 needs the rubber cover |
-| F6 | Two published walking programs use a start press | **Upheld** | Unitree README and `deploy_real.py`; MIT `rt_rc_interface.cpp`. Two old examples, not a survey |
-| F7 | On a 70 kg humanoid the stop was pressed in 15 of 15 trials, 4.68 ± 2.86 s | **Upheld, with a limit** | arXiv 2611.15928, section III. That is one of two balance programs. The other recovered in 14 of 15 without a stop. The 4.68 s includes waiting to see whether the robot recovers, so it is not a reaction time |
+| F6 | Two published walking programs use a start press | **Upheld** | Unitree README and `deploy_real.py`; MIT `rt_rc_interface.cpp`. Two old examples, not a survey. *Later corrected: only Unitree's uses a press; MIT's follows switch positions* |
+| F7 | On a 70 kg humanoid the stop was pressed in 15 of 15 trials, 4.68 ± 2.86 s | **Upheld, with a limit** | arXiv 2611.15928, section IV, robot standing. That is one of two balance programs. The other recovered in 14 of 15 without a stop. The 4.68 s includes waiting to see whether the robot recovers, so it is not a reaction time |
 | F8 | About a third of protective devices bypassed | **Upheld** | IFA sheet 0395, first page |
 | F10 | A held gamepad button can fail towards "go" | **Upheld, two details** | `teleop_twist_joy.cpp` has no timer. A normal release does send one zero order. "Turbo" ignores the held button but is off by default (−1) |
 | F13 | Three keys enable; stop needs a restart; practice mode re-enables | **Upheld** | WPILib 2025. The self-restart is described after an "A-Stop", not after the emergency stop |
@@ -138,7 +140,7 @@ We found no invented source and no false quotation in what we reopened. Most num
 ## Contrary evidence the pages missed
 
 - **A randomised trial favours checklists.** According to PubMed, complications fell from 19.9 to 11.5% in two Norwegian hospitals. Deaths did not fall clearly overall ([Haugen 2015](https://doi.org/10.1097/SLA.0000000000000716)). The Ontario result ([Urbach 2014](https://doi.org/10.1056/NEJMsa1308261)) and the first study ([Haynes 2009](https://doi.org/10.1056/NEJMsa0810119)) are quoted correctly. The fair reading is "it depends on how the list is used", not "weak".
-- **Some legged robots do stop when a sign of life ends.** An open program for a small Berkeley humanoid triggers its emergency stop if the browser closes or the radio link drops. A gamepad held button exists there but is off by default ([readme](https://github.com/topolski852/humanoid-control), page reader). It is software, not a wire, so the modes claim stands. But "held to keep the motors on" is not unknown on legs.
+- **Some legged robots do stop when a sign of life ends.** An open program for a small Berkeley humanoid triggers its emergency stop if the browser closes or the radio link drops. A stop on lost gamepad signal is prepared there but off by default ([readme](https://github.com/topolski852/humanoid-control), page reader). It is software, not a wire, so the modes claim stands. It is not evidence for a held button.
 - **How a random stop ends on a humanoid has been studied.** The library already has two such papers (`library/fall/falling.md`, arXiv 2609.02358 and 2603.22703). The modes page should cite them beside "nobody has shown that to be harmless".
 
 We searched for a published reason for 250 mm/s and for a table of short-list errors. We found neither.

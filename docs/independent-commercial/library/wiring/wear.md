@@ -1,16 +1,18 @@
 # Wires and plugs that wear out: which fail silent, which fail dangerous
 
+> **Later checks changed some proposals on this page.** Where they differ, [SECOND](SECOND.md) and [REPORT](REPORT.md) win. Alloy wire fell as a rule. The stored reset-lead value may warn but never stop.
+
 *2026-12-23. Reading and hand arithmetic only. Nothing was run, built or measured by us. Joint figures are our simulation or hand sums.*
 
 ## Answer
 
 **On paper, no single clean break in our joint wiring leaves the motor pushing with nobody able to stop it.** The [stop board study](../../topics/STOPBOARD.md) already shows that. Wear adds three problems it does not cover.
 
-1. **The reset lead can be worn out and still look healthy.** The board checks the lead's voltage. By hand, a contact of about 11 to 43 kΩ passes that check and still cannot reset the drive (finding 1). This needs a very bad contact, but the fix costs only software.
-2. **The stop wire is "safe" and still drops the load.** One opening of about 0.14 ms makes an x1 let go, and the brake grips 24 to 32 ms later. In a shaken-plug test by others, 3 of 8 openings lasted 0.6 to 1.3 ms (findings 2 and 10).
-3. **The message-plug contact that moteus recommends is the wrong one for a shaking joint.** JST, which makes it, says it resists vibration less than the standard contact (finding 3). How much less is unpublished.
+1. **The reset lead can be worn out and still look healthy.** The board checks the lead's voltage. By hand, a contact of about 11 to 43 kΩ passes that check, but a reset is no longer guaranteed (finding 1). This needs a very bad contact, but the fix costs only software.
+2. **The stop wire is "safe" and still drops the load.** One opening of about 0.07 to 0.17 ms makes an x1 let go, and the brake grips 24 to 32 ms later. In a shaken-plug test by others, 3 of 8 openings lasted 0.6 to 1.3 ms (findings 2 and 10).
+3. **The message-plug contact that moteus lists is not the best one for a shaking joint.** JST, which makes it, says it resists vibration less than the standard contact (finding 3). How much less is unpublished.
 
-**How often this happens is unknown.** We found no published failure rate per hour for small crimp plugs in robot joints. Moving cables do fail in the field: one humanoid maker removed them from the forearm after a factory trial (finding 11).
+**How often this happens is unknown.** We found no published failure rate per hour for small crimp plugs in robot joints. One humanoid maker removed moving cables from the forearm after a factory trial, but does not say they failed (finding 11).
 
 ## Terms
 
@@ -30,7 +32,7 @@
 | Reset lead | 6-pin, 1.5 mm, no latch listed | No effect until needed. Board sees 0 V | None while running. During a held reset, about 3 ms | **Silent if only partly worn** |
 | Ground of that lead | Same | Never noticed. Harmless alone | None known | **Silent** |
 | Drive 3.3 V lead | Same | Seen at once | Not worked out | Safe, false stop |
-| Stop wire | 8-pin JST GH, latched | Motor lets go at once, before the brake grips | About 0.14 ms | **Safe for a runaway, drops the load** |
+| Stop wire | 8-pin JST GH, latched | Motor lets go at once, before the brake grips | About 0.07 to 0.17 ms | **Safe for a runaway, drops the load** |
 | Stop wire touching ground | Same | Reads "run" for ever. Found at next start | – | **Silent.** Reset lead still works |
 | Health wire | Same | Brake closes at once, drive still holds | About 0.2 ms | Safe, false stop |
 | Output angle signal | Not chosen | Noticed in 3 ms. Weaker stop | About 3 ms | Safe, false stop |
@@ -73,12 +75,12 @@
 - **Type:** code reading and estimate. **Confidence:** high for the sums, low for how likely it is. **Affects:** [STOPBOARD](../../topics/STOPBOARD.md), [BOARDFIRMWARE](../../topics/BOARDFIRMWARE.md).
 
 **2. The stop wire turns a tiny flicker into a dropped load.**
-- **Value:** the x1 lets go at most 0.14 ms after the wire opens, and stays off. The brake needs 24 to 32 ms. In 16 simulated machines the hand moved up to 14 mm further than in a healthy stop.
+- **Value:** the x1 can let go after about 0.067 ms and stays off. Our firmware runs gave 0.14 ms at most; by hand it can reach about 0.17 ms on a busy bus. The brake needs 24 to 32 ms. In 16 simulated machines the hand moved up to 14 mm further than in a healthy stop.
 - **By contrast:** a broken health wire closes the brake while the drive still holds.
 - **Source:** [FAULTWIRE](../../topics/FAULTWIRE.md) lines 47 and 70, [VIRTUALJOINT](../../topics/VIRTUALJOINT.md) line 134.
 - **Type:** our simulation and executed firmware. **Confidence:** medium. A flicker was never run, only a lasting break. **Affects:** FAULTWIRE, [ROBOTSTOP](../../topics/ROBOTSTOP.md): on a standing leg a sudden release matters more than 14 mm on an arm.
 
-**3. The drive maker recommends the CAN contact that resists vibration less.**
+**3. The drive maker lists the CAN contact that resists vibration less.**
 - **Value:** moteus lists contact SPH-002T-P0.5L for its 3-pin JST PH plug. JST notes that this low-force type "would be less resistant to the vibration". The standard type is SPH-002T-P0.5S. Both are tin plated; JST offers gold on request.
 - **Source:** [JST PH sheet](https://cdn.sparkfun.com/assets/0/e/f/7/2/ePH.pdf), page 2, notes 1 and 2. moteus `docs/reference/pinouts.md:42`.
 - **Type:** maker's specification. **Confidence:** high that both say so. How much worse it is: unpublished. The type used in the maker's ready-made cables is unverified. **Affects:** cable orders, [FALSESTOP](../../topics/FALSESTOP.md).
@@ -95,7 +97,7 @@
 - **Surprise:** the smaller motion failed sooner.
 - **Source:** [Park and others, 2006](https://eprints.nmlindia.org/338/1/Effect_of_fretting_amplitude_and_frequency_-_SCT_paper.pdf), table 1, figures 2 to 4.
 - **Type:** measured. **Confidence:** high for that rig, low for our plugs. It was one bare contact forced to slide. A clamped cable may not slide at all.
-- **What it means for us:** 100 Ω barely changes the reset or stop wires. The health wire is closer to its limit. By hand, a pulse at the c1's rate arrives at 2.18 V and needs 1.92 V, so about 150 Ω of contact stops it. **Affects:** STOPBOARD (health wire), FALSESTOP.
+- **What it means for us:** 100 Ω barely changes the reset or stop wires. The health wire is closer to its limit. By hand, a pulse at the c1's rate arrives at 2.18 V and needs 1.92 V, so about 150 Ω of contact stops it. At a 3.3 V supply it needs 2.08 V, so 54 Ω is enough. (Corrected.) **Affects:** STOPBOARD (health wire), FALSESTOP.
 
 **6. A learning robot lost messages because a power plug shook loose for moments.**
 - **Value:** each message dropout matched a short dip in supply voltage. Wiring past the round power plug removed the dips. The authors only suspect vibration as the cause.
@@ -126,21 +128,21 @@
 
 **10. Real flickers can last over a millisecond.**
 - **Value:** four contacts of one plug, shaken 1 mm at 20 Hz along the plugging direction while pulled 1 mm out. Eight openings above 7 Ω were logged: 0.09, 0.40, 3.4, 7.4, 9.4, 610, 1,230 and 1,300 µs. One contact had none.
-- **Against our limits:** three of the eight would trip the stop wire (140 µs) and the health wire (about 200 µs). None reaches the angle signal's 3 ms or the reset's 3 ms. The two longest are close to the power plug's 1.6 ms.
+- **Against our limits:** three of the eight would trip the stop wire (at most about 170 µs) and the health wire (about 200 µs). None reaches the angle signal's 3 ms or the reset's 3 ms. The two longest are close to the power plug's 1.6 ms.
 - **Source:** [Inventions 11(3) 64](https://www.mdpi.com/2411-5134/11/3/64), figure 9 and table 4, read through a page summary.
-- **Type:** measured. **Confidence:** medium for the numbers, low for our plugs: a high-speed data connector, partly pulled out, and the test length is not given. **Affects:** [FAULTWIRE](../../topics/FAULTWIRE.md), [FALSESTOP](../../topics/FALSESTOP.md), which does not count flicker at all.
+- **Type:** measured. **Confidence:** medium for the numbers, low for our plugs: a high-speed data connector, set 1 mm out, and the test length is not given. **Affects:** [FAULTWIRE](../../topics/FAULTWIRE.md), [FALSESTOP](../../topics/FALSESTOP.md), which does not count flicker at all.
 
-**11. Moving cables fail on real humanoids.**
+**11. Moving cables are a suspect on real humanoids, but no failure count is published.**
 - **Figure 02:** over 1,250 h at a car plant. The maker calls the forearm its top hardware failure point. The next model drops the wrist's signal board and its moving cables. No count is given, and heat and tight space are named too. Source: [maker's report](https://figure.ai/news/production-at-bmw).
 - **Unitree G1:** five of the six joints of one leg fell silent at some power-ups. Unplugging and refitting the hip message plug cured it. The owner found the cable bent tightly over an unprotected metal edge at the hip. Source: [owner's repair note](https://bootoshi.ai/field-notes/how-i-fixed-my-humanoid-robot).
 - **Type:** maker's claim without data, and one user report. **Confidence:** medium that it happens, none on the rate.
 - **Lesson:** one cable took five joints with it. Its place was where the cable enters the moving part, not mid-span. **Affects:** [ROBOTSTOP](../../topics/ROBOTSTOP.md), [RECOVER](../../topics/RECOVER.md).
 
-**12. Thin wire bent sharply breaks after about 20 bends.**
+**12. Thin copper wire bent sharply breaks after about 20 cycles.**
 - **Value:** 28 AWG silver-plated copper, bent ±60° round a 0.79 mm radius with a 0.4 kg pull: 21 cycles with 7 strands, 20 with 19 strands. 22 AWG lasted 141 at a 1.6 mm radius.
-- **Source:** [US patent 7,700,872](https://patents.google.com/patent/US7700872B2/en), flex table, read through a page summary.
+- **Source:** [US patent 7,700,872](https://patents.google.com/patent/US7700872B2/en), Table 1 (results) and Table 1.0 (settings), read through a page summary.
 - **Type:** measured by the patent's owner, averages of single constructions. **Confidence:** medium. This is far sharper and more loaded than a good joint loop.
-- **Lesson:** it is what happens at the back of an unclamped plug that is tugged sideways. More strands did not help there. Only a clamp does. **Affects:** wiring of every drive.
+- **Lesson:** it is what happens at the back of an unclamped plug that is tugged sideways. More strands did not help there. Stronger alloys lasted 74 to 413 cycles, but a clamp prevents the bend. (Corrected.) **Affects:** wiring of every drive.
 
 **13. Connectors mostly fail open, says a table we could not check.**
 - **Value:** open 61%, poor contact or flicker 23%, short 16%.
@@ -174,7 +176,7 @@
 
 **A. Can a worn reset lead hide?**
 - *Question:* at which added resistance does the reset fail, and what does the board read?
-- *Why:* finding 1. This lead is the last stop that does not need the drive's program.
+- *Why:* finding 1. The supply cut still follows, so this is a weaker stop, not a lost one.
 - *Method:* one unloaded drive, no motor. Put 0, 1, 3, 10, 15, 22, 33 and 47 kΩ in the lead. Read the voltage share, order a reset, see whether the drive leaves the bus. Repeat warm.
 - *By hand:* reset fails above 10.6 to 23.5 kΩ, for pull-ups of 25 to 55 kΩ. The share at failure is 0.90, 0.85 and 0.81 for 25, 40 and 55 kΩ.
 - *Would change our minds:* the share is always below 0.83 before the reset fails. Then today's limit is enough.
@@ -184,7 +186,7 @@
 - *Question:* which opening times stop, drop or confuse the joint?
 - *Why:* finding 2. The fault list has no flicker.
 - *Method:* in the virtual joint, open the stop, health, angle and bus wires one at a time for 0.05, 0.1, 0.2, 0.5, 1, 3 and 10 ms, 1 to 20 times, at rest and at speed.
-- *By hand:* stop wire: no effect at 0.05 ms, drop from about 0.14 ms. Health: brake from about 0.2 ms. Angle: from about 3 ms. Finding 10 suggests 0.6 and 1.3 ms as realistic cases.
+- *By hand:* stop wire, x1: no effect at 0.05 ms, may drop from about 0.067 ms, always from about 0.17 ms. Health: brake from about 0.2 ms. Angle: from about 3 ms. Finding 10 suggests 0.6 and 1.3 ms as realistic cases.
 - *Would change our minds:* any case where the motor keeps pushing, or a drop of more than 14 mm.
 - *Load:* light per case. *Priority:* first.
 
@@ -192,7 +194,7 @@
 - *Question:* do clamped and unclamped plugs differ?
 - *Why:* findings 3 to 5.
 - *Method:* mated GH, PH (both contact types), debug and XT30 plugs on a small shaker, no motor or battery. Watch 10 mA through each contact and log openings over 10 µs. Half have a clamp 30 mm from the plug.
-- *By hand:* if a contact slides as in finding 5, 0.1 Ω comes within 1,300 to 8,900 rubs, or 1 to 7 min at 20 Hz. If the clamp stops the sliding, no change.
+- *By hand:* if a contact slides as in finding 5, 0.1 Ω comes within 1,300 to 8,900 rubs, or 2 to 7 min at 20 Hz. If the clamp stops the sliding, no change.
 - *Would change our minds:* unclamped plugs show no change after 1 million cycles, 14 h at 20 Hz.
 - *Load:* hardware. *Priority:* medium.
 

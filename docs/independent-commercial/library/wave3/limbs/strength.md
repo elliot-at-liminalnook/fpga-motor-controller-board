@@ -1,11 +1,13 @@
 # Limb strength: brake stop, end-stop hit, fall, fatigue
 
+> **Overridden in part.** The [report](REPORT.md) and the [count of second opinions](SECOND.md) replace the design advice and headline figures here where they differ.
+
 **A plain 40 mm aluminium tube survives our brake stops, by hand, with a factor of 2.3 to 3.2 before it stays bent. Its joints, holes and a fall are the real risks.**
 
 - **Brake stop: yes.** Only if the tube is really 6061-T6, and the screw rings have pins.
 - **End-stop hit: yes with a long soft pad at a known speed.** On bare metal the tube has its margin only below about 3 rad/s. A full runaway bends any tube we looked at.
 - **Fall: not shown.** One group reports that an unpadded 42 kg humanoid broke after one or two hard falls. It names housings, circuit boards and actuators, not tubes.
-- **Fatigue: a screw hole is the danger, not the tube.** A 5.5 mm hole in the most stretched side of a 40 mm leg tube could crack after about 28,000 strides in the cautious case.
+- **Fatigue: a screw hole is the danger, not the tube.** A 5.5 mm hole in the most stretched side of a 40 mm leg tube uses up its design allowance after about 28,000 strides in the cautious case. That is not a crack forecast.
 
 Written 2026-12-23 by reading and hand sums. **No limb is drawn, built or measured.** Tube, plate and pin sizes here are examples we chose. Loads are our simulation or hand estimates.
 
@@ -184,7 +186,7 @@ Factor on yield. **Aim for at least 1.25** (finding 1). Below 1.0 the tube stays
 - *Affects:* build steps. Round and smooth every edge near a joint, and do not grip a tube in a bare vise.
 
 **10. A walking robot reaches these stride counts quickly.**
-- *Value:* 1.2 million steps in nine days on a treadmill, so about 600,000 strides per leg. At that rate 28,000 strides take about 10 hours.
+- *Value:* 1.2 million steps in nine days on a treadmill, so about 600,000 strides per leg. At that rate the cautious allowance of 28,000 strides (finding 5) lasts about 10 hours.
 - *Source:* [press report on Figure 03](https://interestingengineering.com/ai-robotics/figure-03-humanoid-robot-treadmill-test), read through a page reader. *Type:* vendor claim. *Confidence:* low. It does not say whether parts were replaced.
 - *Affects:* `library/upkeep/service.md`.
 
@@ -225,7 +227,7 @@ Factor on yield. **Aim for at least 1.25** (finding 1). Below 1.0 the tube stays
 | Question | How large are the forces and side torques in walking, stops and falls? | Does a clamped joint hold 1.25 × 230 N·m both ways? | What does the pad really peak at? | Does a clamp without holes outlast one with holes? |
 | Why it matters | We know only the torque about the axis | Joints fail before tubes | 230 or 630 N·m depends on it | Decides how the leg is joined |
 | Method | Log all six joint loads in our existing robot model | Unpowered bench, slow lever and force gauge, behind a guard. In plane, then sideways | Unpowered weighted arm, remote release, force sensor in the stop | Motor-driven bending rig behind a guard, no robot, 0 to 73 N·m |
-| Expected by hand | Knee about its axis 73 N·m walking; sideways unknown | No lasting bend at 290 N·m in 6061-T6 | About twice the average force | Hole, 40 × 2: cracks after 28,000 cycles at the earliest. Clamp: none at 1 million |
+| Expected by hand | Knee about its axis 73 N·m walking; sideways unknown | No lasting bend at 290 N·m in 6061-T6 | About twice the average force | Hole, 40 × 2: allowance ends at 28,000 cycles; a crack probably comes far later. Clamp: none at 1 million |
 | Would change our minds | Sideways torque above 200 N·m in ordinary walking | Any slip mark or lasting bend below 290 | Peak above three times the average | A crack in the clamped tube first |
 | Load | heavy | hardware | hardware | hardware |
 | Priority | 1 | 2 | 2 | 3 |

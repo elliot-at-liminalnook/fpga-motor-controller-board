@@ -1,5 +1,7 @@
 # What open humanoids and legged robots really cost: money, hours and breakage
 
+> **Superseded in part.** Read [REPORT.md](REPORT.md) first. Withdrawn here: the Robot of Theseus as "very close to our joint" or "the same drives" (finding 5), and the scaled allowance for frame, battery and computer (finding 6).
+
 **The published price is a parts list for a robot that already works.** It leaves out development, spares, tools and your hours. The one team that published both figures spent up to three times its parts cost to get its first legs. We found no open robot with a full account of money, hours and breakage.
 
 **Three things matter for our plan:**
@@ -122,6 +124,7 @@ Total minus actuators, by hand:
 | Berkeley Humanoid, [Table 3](https://arxiv.org/html/2407.21781) | $9,955 | $6,894 | $3,061 | 31% |
 
 - **For us:** if $19,000 were the joint share, the rest would be 19,000 × 0.146 / 0.854 = $3,200 up to 19,000 × 0.307 / 0.693 = $8,400.
+- **Conditions:** US prices. AGILOped leaves out an optional computer of $200 to $2,000. At its China prices Berkeley Humanoid Lite gives $3,236 − $2,693 = $543.
 - **Evidence type:** authors' parts tables. The step to our robot is an estimate.
 - **Confidence:** high for the tables, low for our robot. Ours is heavier, and its joint cost includes brakes and sensors that theirs lack. In plain dollars, theirs was $800 to $3,061.
 - **Stoch 3 does not fit the table.** It gives about $4,500 for motors and $3,500 for electronics and made parts together ([paper](https://arxiv.org/pdf/2503.14255v2), discussion of cost).

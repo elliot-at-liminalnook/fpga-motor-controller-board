@@ -2,13 +2,15 @@
 
 *2026-12-23. Reading and hand sums only. Nothing was built, simulated or measured for this page. Project numbers are our simulation or estimates. This is a proposal, not a safety assessment.*
 
+*Superseded in part.* [SECOND.md](SECOND.md) and [REPORT.md](REPORT.md) rule where they differ. The hours in FALSESTOP stay, and a clean run per motion comes on top. A line has a pass mark, not an end date.
+
 ## The answer
 
 **Nobody we found has published a complete plan from one joint to untethered walking with a pass mark at every stage.** Good pieces exist. We joined them into one list below. The order is well supported. The pass marks are mostly ours.
 
 1. **The published order is:** boards on a bench, one actuator, all joints on a desk, robot held in the air, feet lowered to the floor, balance on, line slack, line off.
 2. **The step to fear most, in our judgement, is the change from hanging to standing.** A Unitree H1 ran a full-body program with its feet in the air. It thrashed and its crane came down (finding 4). Load the feet first, then switch balance on.
-3. **Take the line off for one motion at a time.** Two teams ran each new motion under a line and repeated it without the line only after a clean run (findings 6 and 7).
+3. **Take the line off for one motion at a time.** One team ran each new motion under a line, then repeated a subset without it (finding 6). This comes on top of the hours, not instead of them.
 4. **Things break at every stage, often things no simulation contains:** plated holes, a ground wire, a changed spare part, loose screws, a knee, a network filter.
 5. **People: 2 m is the clearest published distance, and it is for a four-legged robot.** For our two-legged robot we propose 3 m from the planned walking line. That is a hand estimate (finding 12).
 
@@ -34,16 +36,16 @@
 | C. All joints on a desk | Every joint, not yet in the robot, on the final cables and supply | All answer. Each turns the right way. Ten repeats of one motion look the same | Findings 1, 2, 14 |
 | D. One leg on a fixture | A leg on a fixed frame, foot free, then foot pressing on a plate | No unexplained stop, no hot part, screws still tight | Finding 3. Gate is ours |
 | E. Robot hanging, **balance locked out** | Read only. Then one joint at a time by 1 to 3° | Every sign, zero and limit checked. Tilt sensor agrees with the real tilt | Findings 2, 5 |
-| F. Feet loaded, line nearly tight | Lower until the feet carry weight. Only then fade balance in | Feet report load on both sides. Robot stands. Stop button tested here first | Findings 4, 5 |
-| G. Stepping under a nearly tight line | One new thing per run | 59 walks in a row in which the line never carried load | Findings 6, 7. The number is ours |
-| H. Free, same motion, same floor, empty area | Only motions that passed G | Any fall sends that motion back to G | Findings 6, 7 |
-| I. New floor, slope or load | Back to G first | As in G | Findings 7, 8 |
+| F. Feet loaded, then short measured slack | Lower until the feet carry weight. Only then fade balance in | Feet report load on both sides. Robot stands. Stop button tested here first | Findings 4, 5 |
+| G. Stepping under a short, measured slack | One new thing per run | FALSESTOP's hours, and 59 walks in a row in which the line never carried load | Finding 6. The number is ours |
+| H. Free, same motion, same floor, empty area | Only motions that passed G | Any fall sends that motion back to G | Finding 6 |
+| I. New floor, slope or load | Back to G first | As in G | Finding 8 |
 
-**2. Add a "feet loaded" lock to the balance program.** It must refuse to start unless both feet report weight. Once running, it must go to "hold still" if **neither** foot carries weight, because our slow walk always has one foot down. We found no such rule on the project pages we searched (BALANCE, STEPPING).
+**2. Add a "feet loaded" lock to the balance program.** It must refuse to start unless both feet report weight. The rule is for the start only: a wrong foot reading in mid step must not freeze a walking robot. How the robot knows is undecided, because we found no foot sensor in our design. We found no such rule on the project pages we searched (BALANCE, STEPPING).
 
-**3. Give the stand key three positions, not two.** The [stop button specification](../followup/stop-button.md) knows "on a stand" and "free". Stage G is neither.
+**3. The stand key needs no third position (withdrawn after review).** Line 144 of the [stop button specification](../followup/stop-button.md) already covers a slack line.
 - Hanging: brake everything at once. "Foot down" makes no sense in the air.
-- Stepping under a line: use the same button action as free walking, because this is where it gets tested.
+- Stepping under a slack line: use the same button action as free walking, because this is where it gets tested.
 - The key is read only when the robot is off (its line 143). So going from E to G needs a restart. That is a good thing, and should be written down.
 
 **4. Test the button before the line comes off.** Press it at many moments of the step in stage G.
@@ -56,8 +58,7 @@
 
 - If the robot falls in 5% of walks, 59 clean walks in a row happen with chance 0.95^59 = 4.9%. So 59 clean walks speak against 5% or more.
 - Our simulated walker fell by itself in 14 of 224 runs, or 6.3% ([ROBOTSTOP](../../topics/ROBOTSTOP.md) line 56).
-- Its chance of 59 clean walks is (1 - 0.0625)^59 = 2.2%. **Our present walking program would almost surely fail this gate.** That is the gate working.
-- The sum assumes that walks are independent and alike. Real ones are not.
+- That counts robots, once each, not walks. If every robot fell at random, 59 clean walks would have a chance of (1 - 0.0625)^59 = 2.2%. If the same 1 in 16 always falls, about 94% of robots would pass. **So we cannot say whether our present program would pass.** The earlier claim that it would almost surely fail is withdrawn.
 
 ## Findings
 
@@ -117,20 +118,16 @@
 
 ### 6. The best counted gate: 177 motions under a gantry, then a subset without it
 
-- **Claim:** every motion ran first on a Unitree G1 (35 kg) under a gantry that would stop a fall. Those judged safe were repeated without it.
+- **Claim:** every motion ran first on a Unitree G1 (35 kg) under a gantry that would stop a fall. A subset judged safe was repeated without it.
 - **Value:** 177 of 177 finished standing, one try each, over two days. The operator judged 21 unstable. All 21 recovered without loading the gantry. The authors give a 95% lower bound of 0.98 on success.
 - **Gate before the gantry:** a simulator run had to pass first.
 - **Source:** [arXiv 2609.26420](https://arxiv.org/pdf/2609.26420), pp. 3 and 7. A preprint.
 - **Evidence:** measured. **Confidence:** medium. The walking controller was mature. The size of the second pass is not given.
 - **Affects:** `topics/FALSESTOP.md` stages 4 and 5. A gate can be per motion, and can count line loads.
 
-### 7. An eleven-step ladder: one change per version, crane first
+### 7. Removed
 
-- **Claim:** each version changed one thing. It ran in simulation, then under a crane, then free only after a clean run under the crane. No trials ran below 30 to 40% battery.
-- **What failed:** version 1 fell in all of its three or more trials, though its simulated success was 98.3%. Soft foam floor made every version fall. One hand-over to the robot's own controller collapsed because the ankles were set too soft. Another lurched forward by about 1 m.
-- **Source:** [arXiv 2611.11127v1](https://arxiv.org/abs/2611.11127), section 5 and Tables 6 and 7. **The author withdrew this paper in November 2026 pending internal review.**
-- **Evidence:** user report. **Confidence:** low, because it was withdrawn and most versions had one or two trials. We use its method, not its rates.
-- **Affects:** `topics/STEPPING.md`. A simulated success rate must never open a hardware gate. `OPEN-HARDWARE.md` line 43 already says so.
+This finding rested on one paper. Its author withdrew it pending a review for public disclosure. Its content and link were deleted here. The number is kept so that other references still fit. Our own rule stands without it: a simulated success rate must never open a hardware gate (`OPEN-HARDWARE.md` line 43).
 
 ### 8. Leaving the boom and the lab broke a knee in two hours
 
@@ -145,9 +142,9 @@
 - **Claim:** some two-legged teams at the 2015 DARPA contest banned safety lines early. They held that lines slowed development and made operators too careful.
 - **The other side:** two teams had to rehearse without lines, and skipped most tasks for fear of a fatal fall. The authors read that as lack of trust in their own robot.
 - **Source:** Atkeson and others, "What Happened at the DARPA Robotics Challenge, and Why?", PDF p. 10, [PDF](http://chenggang-liu.com/publications/jfr-what.pdf).
-- **More against us:** Digit (45 kg) ran a week of full days outdoors without a gantry, with no falls reported ([arXiv 2303.03381](https://arxiv.org/html/2303.03381v2)). AGILOped (14.5 kg) is made to be used without one ([arXiv 2509.09364](https://arxiv.org/html/2509.09364v1)). Berkeley Humanoid (16 kg) fell 38 times in testing, with two hardware failures, both from loose screws and glue ([arXiv 2407.21781](https://arxiv.org/html/2407.21781v1), section 5.3).
+- **More against us:** Digit (45 kg) ran a week of full days outdoors without a gantry, with no falls reported ([arXiv 2303.03381](https://arxiv.org/html/2303.03381v2)). AGILOped (14.5 kg) is made to be used without one ([arXiv 2509.09364](https://arxiv.org/html/2509.09364v1)). Berkeley Humanoid (16 kg) fell 38 times in testing, with two hardware failures, both from loose screws and glue ([arXiv 2407.21781](https://arxiv.org/html/2407.21781v1), section 5.3). It did use a safety rope for single-leg hopping (section 5.2).
 - **Evidence:** user reports. **Confidence:** medium.
-- **For us:** the light robots can afford falls. Ours weighs 43.5 kg in simulation, near Digit, which was a finished product. **We keep the line, but give it an end date per motion.** A small, light robot would let us learn to walk with far less support. That deserves a look before 24 full-size joints are bought.
+- **For us:** the light robots can afford falls. Ours weighs 43.5 kg in simulation, near Digit, which was a finished product. **We keep the line until the stage's pass mark is met.** A small, light robot would let us learn to walk with far less support. That deserves a look before 24 full-size joints are bought.
 
 ### 10. Atlas ran hours to days between failures, so long clean runs are a hard gate
 
@@ -175,7 +172,7 @@
 | Unitree G1 | "Safe distance", no number | Manual above | Maker's instruction |
 
 - **1.5 m is less than the Walker S2's own height.** If it tips over stiffly, its head lands farther out than that.
-- **Ours, by hand:** the simulated head centre is 1.27 m up ([code study](../code-studies/robotstop.md) line 71). Add 0.6 m for a stretched arm (assumed) and 1.0 m for a lurch before the fall (the withdrawn paper of finding 7). 1.27 + 0.6 + 1.0 = 2.87 m. **Round up to 3 m from the walking line, not from the robot's present place.**
+- **Ours, by hand:** the simulated head centre is 1.27 m up ([code study](../code-studies/robotstop.md) line 71). Add 0.6 m for a stretched arm (assumed) and 1.0 m for a lurch before the fall (our own assumption, with no source). 1.27 + 0.6 + 1.0 = 2.87 m. **Round up to 3 m from the walking line, not from the robot's present place.**
 - **Evidence:** maker's instructions, then our estimate. **Confidence:** high for the quoted distances, low for 3 m. Thrown parts and a falling frame are not in it.
 - **Roles:** NVIDIA asks for two people, one to operate and one only to watch and stop. It also forbids holding the robot back by hand ([safety page](https://nvidia-isaac.github.io/GR00T-E2E-Reference-Workflow/real-robot-workflow/g1-introduction-and-safety.html)).
 - **Affects:** `topics/ROBOTSTOP.md` line 226.
@@ -201,11 +198,10 @@
 | File and line | It says | The source says | Proposed change |
 |---|---|---|---|
 | `topics/FALSESTOP.md` 186 to 187 | From a three-joint arm to the whole robot on a tether | Published orders have a desk test of all joints, legs in the air, and a hanging stage (findings 2, 3, 5) | Add stages C to F |
-| `topics/FALSESTOP.md` 188 | The tether goes after 100 hours without an unexplained stop | Teams release it per motion, after clean runs under the line (findings 6, 7) | Add "line never loaded" and "button tested" |
+| `topics/FALSESTOP.md` 188 | The tether goes after 100 hours without an unexplained stop | One team repeated a subset of motions without it after clean runs under it (finding 6) | Keep the hours. Add "line never loaded" and "button tested" |
 | `topics/BALANCE.md`, advice 3 | The robot should hang from a stand in early tests | Hanging with balance on is the known way to wreck the test (finding 4) | Add: balance locked out until both feet carry weight |
-| `library/failures/part-12.md` 181 | No cause is given. "Balance on while hung" is our guess | The operator said exactly that, quoted in the press (finding 4) | Change "our guess" to "the operator's account" |
-| `library/followup/stop-button.md` 12 and 143 | A stand key picks one of two behaviours | Stepping under a line is a third case (finding 5) | Add a third position |
-| `topics/ROBOTSTOP.md` 226 | Keep a body height plus an arm's length away while it steps | A robot can travel about 1 m before it falls (finding 7, weak source) | Measure from the walking line and add 1 m |
+| `library/failures/part-12.md` 183 (row S10) | No cause is given. "Balance on while hung" is our guess | The operator said exactly that, quoted in the press (finding 4) | Change "our guess" to "the operator's account" |
+| `topics/ROBOTSTOP.md` 226 | Keep a body height plus an arm's length away while it steps | No source gives how far a robot travels before it falls | Measure from the walking line. The extra 1 m is our assumption |
 
 **In agreement:** `OPEN-PATH.md` step 5 brings the robot up one limb at a time. Finding 3 supports that.
 
@@ -267,7 +263,6 @@
 | [Koncsol 2010, MABEL](https://hybrid-robotics.berkeley.edu/publications/Humanoids2010.pdf) | Full text |
 | [Atkeson, DARPA contest](http://chenggang-liu.com/publications/jfr-what.pdf) | Passages on testing, lines, failures and safety, found by word search |
 | [arXiv 2609.26420](https://arxiv.org/pdf/2609.26420) | Passages on the gantry and the hardware runs |
-| [arXiv 2611.11127v1](https://arxiv.org/abs/2611.11127), withdrawn | Section 5, Tables 6 and 7, passages on rope and crane |
 | [MARLO, Phys.org](https://phys.org/news/2013-12-two-legged-robot-u-michigan.pdf) and [IROS 2014](https://grizzle.robotics.umich.edu/files/IROS-final-2014-06-21.pdf) | Most of the article. Passages of the paper |
 | [H1](https://www.docs.mybotshop.de/downloads/H1_User_Manual.pdf) and [G1](https://www.docs.mybotshop.de/downloads/G1_User_Manual.pdf) reseller manuals | Start-up and warnings |
 | [Spot manual](https://d3cjkvgbik1jtv.cloudfront.net/Spot+IFU/Spot+IFU+v2.1.2.pdf) | Passages on distance. The file sits on a cloud host, not on the maker's own site |

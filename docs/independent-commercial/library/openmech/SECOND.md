@@ -20,7 +20,7 @@
 | Change 3 | Size any smaller brake by its **upper** slip torque, then test repeated stops | 2 | No source tests a brake stop on a printed gear | Same |
 | 6 | Ratchet row: "10 to 25 ms, our guess" | 3 | No source given | `HOLDARM.md` 145, `parts.py` 37 |
 | 6 | Card B: add 20 ms to notice the fall. A 60 ms pawl then means 123 mm, not 69 | 2 | ½ × 96 × 0.4 × 0.080² m. Limit: 100 mm | Card B, now low priority |
-| 9 | Beside "60 h", write "at about 2.5 N·m" | 3 | 0.5 kg × 9.81 × 0.5 m | `OPEN-HARDWARE.md` 97 |
+| 9 | Beside "60 h", write "about 2.5 N·m from the weight alone" | 3 | 0.5 kg × 9.81 × 0.5 m. The paper gives no torque | `OPEN-HARDWARE.md` 97 |
 
 **Confirmed, no action (2 votes each)**
 

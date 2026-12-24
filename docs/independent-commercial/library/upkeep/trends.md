@@ -1,5 +1,12 @@
 # Which slow changes can drive data show before a joint fails?
 
+> **Corrected later. The [report](REPORT.md) counts where this page differs.**
+> - Play is the best *candidate*, not a proven sign. Stiffness should be measured with it.
+> - The play test is not software only: the stop board's message holds no joint angle. Try the drive's second sensor input first.
+> - F11 does not apply to the x1. It carries an MA600, whose register list shows no field strength.
+> - The 35 mrad of play is one user's report. Our model uses 10 mrad.
+> - F8: opening time doubles at the largest gap the coil can pull, which is not said to be the wear limit.
+
 **Play in the gear is the best early sign for our joint, because we read an angle on both sides of the gear.** Friction comes second, and only at a known temperature. In one published test a cold gear dragged 70% more than a warm one. That can hide wear or look like it.
 
 | Slow change | Can our drive data show it? | Best evidence found | Main trap |

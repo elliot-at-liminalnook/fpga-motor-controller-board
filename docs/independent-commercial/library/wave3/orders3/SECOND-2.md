@@ -53,7 +53,7 @@
 
 **3. Where a stop should go (finding 4)**
 - Our joint runs at 20 kHz, not the default 30. The current check takes 256 ÷ 20,000 = 12.8 ms, plus up to 2 ms of waiting: 14.8 ms.
-- Sag: ½ × 56.1 × 0.0148² = 6.1 mrad = 2.5 mm. **The report's 10 to 15 ms and 1 to 2.5 mm are right.** Catching the arm again adds about 0.7 mm.
+- Sag: ½ × 56.1 × 0.0148² = 6.1 mrad = 2.5 mm. **The report's 10 to 15 ms and 1 to 2.5 mm are right.** *(Settled later in [SECOND](SECOND.md): 13 to 16 ms, 2 to 3 mm.)* Catching the arm again adds about 0.7 mm.
 - Stop sent to the *drive*, with our board: the drive lets go at once, the brake grips 32 ms later. Fall ½ × 56.1 × 0.032² = 28.7 mrad, then slide 1.80² ÷ (2 × 119) = 13.6 mrad. Together 42 mrad, or **17 mm**.
 - Stop sent to the *board*: the drive holds the load for 45 ms while the brake closes (`decide.h`, `S_BRAKED`, `T_HOLD`). Almost no drop.
 

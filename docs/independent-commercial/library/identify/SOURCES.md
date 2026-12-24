@@ -8,14 +8,14 @@ No datasheet was saved for these pages.
 
 | Source | Page or section | Supports | Opened by | Evidence type |
 |---|---|---|---|---|
-| [arXiv 2509.06342](https://arxiv.org/html/2509.06342v1), PACE | Eq. 1 and 7, Tables 5 and 6, appendix C | Delay sits on the order; 7.5 ms; rotor values for like hips; gains and inertia scale together | R, V, P (tool) | Fit to measurements |
+| [arXiv 2509.06342](https://arxiv.org/html/2509.06342v1), PACE | Eq. 1 and 7, Tables 5 and 6 | Delay sits on the order; 7.5 ms on two robots, 0.0 ms on the third; rotor values for like hips; gains and inertia scale together | R, V, P (tool) | Fit to measurements |
 | [arXiv 2612.10060](https://arxiv.org/pdf/2612.10060), ActuatorTwin | Section III-B; Tables I, II | Delay is coupled with rotor inertia, so it is measured first | R, V (text); P the III-B passage | Measured |
 | [arXiv 1802.06246](https://arxiv.org/pdf/1802.06246) | Sections 4.2, 4.4, 4.5, Table 2 | Play from the motor side: 19.3, 23.6, 31.0, 42.6 against 19.05 mrad | R, V, P (text) | Measured |
-| [arXiv 2505.14266](https://arxiv.org/html/2505.14266) | Results, appendix | 4.7 kg load, fitted mass +2.44 kg | R, V (tool) | Measured, fitted |
+| [arXiv 2505.14266](https://arxiv.org/html/2505.14266) | Appendix A.5, Table 9 | 4.7 kg load, fitted mass +2.44 kg | R, V (tool) | Measured, fitted |
 | [maxon, catalogue lines](https://support.maxongroup.com/hc/de/article_attachments/360009568900) | Lines 2 and 3 | ±10% no-load speed, ±50% no-load current | R, V (text) | Maker's specification |
 | [maxon, standard specification](https://support.maxongroup.com/hc/de/article_attachments/360009580979) | Section 2.1 | ±10% speed; current only against a maximum | R, V (text) | Maker's specification |
 | [Robotics 2021, 10, 49](https://www.mdpi.com/2218-6581/10/1/49/html) | Sections 2.4, 3 | Friction up to about 70% higher cold | R, V (tool) | Measured |
-| [humanoid-sim, pull request 151](https://github.com/ETHRoboticsClub/humanoid-sim/pull/151) and [guide](https://raw.githubusercontent.com/ETHRoboticsClub/humanoid-sim/master/docs/replay-and-sysid.md) | Tables, text | Provisional limits; three cases not scored | R, V (tool) | User report |
+| [humanoid-sim, pull request 151](https://github.com/ETHRoboticsClub/humanoid-sim/pull/151) and [guide](https://raw.githubusercontent.com/ETHRoboticsClub/humanoid-sim/master/docs/replay-and-sysid.md) | Guide: regression section; both: standing cases | Provisional limits (guide only); three cases not scored | R, V (tool) | User report |
 
 ## Project files behind the report
 
@@ -58,14 +58,14 @@ Paths in this table start at `independent/commercial/` unless they name a page.
 | [arXiv 2612.03747](https://arxiv.org/html/2612.03747v1) | Lag results | Median lag 14.3 ms | R, V (tool) | Measured |
 | [Dorobantu 2013](https://dept.aem.umn.edu/~SeilerControl/Papers/2013/DorobantuEtAl_13AFM_ValidatingUncertainAircraftSimulationModels.pdf) | Eq. 1, II-B, III | Theil limit 0.25; model states its own spread | R, V (text) | Published guideline |
 | [Nadell 2022](https://www.sjsu.edu/researchfoundation/docs/VFS_2022_Nadell.PDF) | p. 10 | Theil limit 0.3 | R, V (text) | Published guideline |
-| [14 CFR Part 60, Appendix A](https://www.law.cornell.edu/cfr/text/14/appendix-A_to_part_60) | Section 16 | No tolerance for repeat tests | R, V (tool) | Regulation |
+| [14 CFR Part 60, Appendix A](https://www.law.cornell.edu/cfr/text/14/appendix-A_to_part_60) | Attachment 2, paragraph 16.b | No tolerance for repeat tests | R, V (tool) | Regulation |
 | [arXiv 2604.11090](https://arxiv.org/pdf/2604.11090) | Abstract, IV | Long walking runs drift apart | R (text) | Measured, simulated |
 | ArduPilot, openpilot, PX4, MCAP, SAGE and policydiff pages, linked in replay.md | Named there | Log replay in software | R (tool) | Code reading, documentation |
 | [Taran 2019](https://sparklab.engr.uky.edu/sites/spark/files/2019%20IEEE%20TransOnIAS%20UKSpark%20Manufacturing%20Tolerances.pdf) | Table III | Worst-limit motors 13 to 20% off | R, V (text) | Computer model |
-| [arXiv 2504.17249](https://arxiv.org/html/2504.17249v1) | IV-C, IV-D | Play of printed gearboxes; meaning of the deviation unclear | R, V (tool) | Measured |
+| [arXiv 2504.17249](https://arxiv.org/html/2504.17249v1) | IV-E | Play of printed gearboxes; meaning of the deviation unclear | R, V (tool) | Measured |
 | [Robotics 2021, 10, 83](https://www.mdpi.com/2218-6581/10/3/83) | Table 4 | Warm-up of UR arms | R, V (tool) | Measured |
 | [arXiv 2407.21781](https://arxiv.org/html/2407.21781) | Table 6 | ±10% friction after own tests | R, V (tool) | Design choice |
-| [arXiv 2507.10105](https://arxiv.org/html/2507.10105v1) | IV-C3 | Two robots, one friction model | R (tool) | Measured, in words |
+| [arXiv 2507.10105](https://arxiv.org/html/2507.10105v1) | IV-C3 | One balancing method on two robots, one more worn, without retuning. Whose data trained its friction model is not stated | R (tool) | Measured, in words |
 
 ## Not opened, so nothing rests on them
 

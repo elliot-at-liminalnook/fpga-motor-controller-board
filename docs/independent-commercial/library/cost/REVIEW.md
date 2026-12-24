@@ -1,5 +1,7 @@
 # Review of the cost pages: the prices hold, but four conclusions need changing
 
+> **Superseded in part.** Read [REPORT.md](REPORT.md) first. The brake sizes below were replaced by the later vote ([count](SECOND.md)): size 80 at the shoulder, size 60 at the elbow. mayr takes off 10% above 60 °C, 20% above 80 °C and 30% above 100 °C.
+
 **Most numbers are on the pages cited, and nearly all the arithmetic is right.** The problems are in what was concluded from them. Four points would change what is bought or built:
 
 1. **The bare moteus c1 does not fit the wrist at 9:1.** The sum needs 7.8 A. The maker rates the bare board at 5 A. Our own heat table gives 3.4 A at 25.2 V in 40 °C air. `cheaper.md` finding 10 says the drive's heat "was not checked", but still counts $116 saved by leaving out the fans.

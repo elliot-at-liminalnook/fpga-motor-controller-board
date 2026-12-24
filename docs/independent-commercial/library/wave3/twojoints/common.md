@@ -1,5 +1,7 @@
 # One cause that stops many joints together
 
+> **Status after the reviews: partly overtaken.** [SECOND](SECOND.md) and [REPORT](REPORT.md) hold where they differ. Fallen for now: a separate "orders gone" state, and calling the present rule wrong. No run shows fewer falls. The 20 ms permission stays. The 128 mm of sum 3 is for the virtual joint, not for a real arm. Spot and Digit do cut power, after a controlled stop.
+
 **When orders or supply fail for many joints at once, no joint should go limp, be reset or lose its supply just because the orders stopped. A healthy drive should slow down on a path agreed beforehand, hold, and hand its load to the brake. Our present rules do the opposite: let go at 20 ms, reset at 23 ms, cut the supply at 33 ms.**
 
 That is enough for a robot that stands, crouches or holds a load. **It does not save a robot in mid step.** There, freezing every joint fells it too. Only something that still balances, or an overhead support, helps.

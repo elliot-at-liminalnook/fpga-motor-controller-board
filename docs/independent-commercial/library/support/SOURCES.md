@@ -12,14 +12,17 @@
 | Fox News, 2025-06-02, [link](https://www.foxnews.com/tech/humanoid-robot-malfunctions-sparks-viral-panic.amp) | Whole article | Finding 4, earlier event | Reader, again | User report in press |
 | DMM sling tests, 2010, [link](https://dmmshop-staging.azurewebsites.net/Knowledge/June-2010/How-to-Break-Nylon-Dyneema®-Slings) | Results table | Finding 5 | Reader, again. Maker's staging site | Measured by maker |
 | Sierra Descents, [link](https://sierradescents.com/2010/07/slings-physics.html) | Article | 80 kg test mass, second-hand | Reader, again | Second-hand report |
-| ATRIAS, 2016, [PDF](https://mime.engineering.oregonstate.edu/research/drl/_documents/hubicki_2016.pdf) | PDF pp. 9, 12, 18, 19 | Finding 6 | Text, again | Published method |
-| Digit pushes, [arXiv 2309.14546](https://arxiv.org/pdf/2309.14546) | p. 3 | Finding 6 | Text, again | Published method |
+| ATRIAS, 2016, [PDF](https://mime.engineering.oregonstate.edu/research/drl/_documents/hubicki_2016.pdf) | PDF pp. 18, 19 (slack cable, stepping in place); 9, 12 (gantry eye, boom) | Finding 6 | Text, again | Published method |
+| Digit pushes, [arXiv 2309.14546](https://arxiv.org/pdf/2309.14546) | p. 3. Standing robot, not stepping | Finding 6 | Text, again | Published method |
 | 177 motions, [arXiv 2609.26420](https://arxiv.org/pdf/2609.26420) | pp. 3, 7 | Finding 7 | Text, again. Preprint | Measured |
-| Unitree H1 manual, reseller edition, [PDF](https://www.docs.mybotshop.de/downloads/H1_User_Manual.pdf) | pp. 8–11 | Finding 7, order of steps | Text, again | Maker's instruction |
+| Unitree H1 manual, reseller edition, [PDF](https://www.docs.mybotshop.de/downloads/H1_User_Manual.pdf) | Printed pp. 8–11, PDF pp. 10–13 | Finding 7, order of steps | Text, again | Maker's instruction |
 | AgiBot X2 guide, [link](https://x2-aimdk.agibot.com/en/latest/operation_guide/start_up_guide.html) | Hanging start | Finding 7 | Reader, again | Maker's instruction |
 | Unitree example program, [README](https://raw.githubusercontent.com/unitreerobotics/unitree_rl_gym/main/deploy/deploy_real/README.md) | Whole | Slack after stepping starts | Reader, again | Maker's instruction |
 | Mewes and Trapp, 2000, [PDF](https://portal.ciop.pl/CIOPPortalWAR/file/72548/2013121202733&R2000-V6-N4-str507-520.pdf) | Tables 1–3, pp. 509–519 | Finding 8 | Text and images, again | Measured |
 | DARPA contest paper, [PDF](http://chenggang-liu.com/publications/jfr-what.pdf) | PDF pp. 2–4, 10 | Finding 9 | Text, again | User report |
+| ATO flange sensor, [product page](https://www.ato.com/reaction-torque-sensor-flange-to-square-drive-2-to-200-nm) | Specification table | Finding 3: 120 % safe, 150 % ultimate | Reader, again | Maker's specification |
+| REV MAXPlanetary, [load ratings](https://docs.revrobotics.com/ion-build/motion/maxplanetary-system/load-ratings) | Whole | Finding 3: 5:1 stage, 240 N·m under a still load; shock warning | Reader, again | Maker's specification |
+| NVIDIA G1, [deployment](https://nvidia-isaac.github.io/GR00T-E2E-Reference-Workflow/real-robot-workflow/real-deployment.html) | Whole | Finding 4: feet down first | Reader, again | Vendor instruction |
 
 ## Used in the detailed pages
 
@@ -34,7 +37,7 @@
 | Hoist Magazine, [link](https://www.hoistmagazine.com/?p=1769) | Whole | 125 kg robot, 500 kg hoist | Reader, again | Vendor claim |
 | FallTech DuraTech manual, Rev F, [PDF](https://cdn11.bigcommerce.com/s-1wxw1202sk/content/product_documents/instruction_manuals/MSRD15_Rev_F_061623_EN_BOOKLET.pdf) | 3.5, 4.1, 5.3.1, Table 1B | Self-retracting line unsuitable | Text, again | Maker's specification |
 | Futurism, [link](https://futurism.com/video-experimental-fighting-robot-thrashing-uncontrollably); Dynamic Business, [link](https://dynamicbusiness.com/topics/technology/how-a-humanoid-robot-had-a-meltdown-during-lab-testing-session.html) | Whole | July event. Same video and post as VnExpress, so one source | Reader, again | User report in press |
-| OECD incident record, [link](https://oecd.ai/en/incidents/2025-07-21-b91f) | Record | July event | Reader, once. Did not load for others | Press record |
+| OECD incident record, [link](https://oecd.ai/en/incidents/2025-07-21-b91f) | Record | July event | Reader, again. Names a Unitree H1 and gives no root cause | Press record |
 | RobotShop G1 frame, [link](https://www.robotshop.com/products/unitree-g1-gantry-support) | Whole | No load rating shown | Reader, again | Vendor claim |
 | CeiliX, [link](https://www.roboticstomorrow.com/content.php?post=27437) | Whole | Following rail, 200 kg | Reader, once | Vendor claim |
 | Robot Trains Robot, [arXiv 2508.12252](https://arxiv.org/html/2508.12252) | Table 1 | Fixed support disturbs | Reader, again | Measured |
@@ -45,12 +48,11 @@
 | Sling leaflets, [CES](https://documents.kramp.com/Rondstroppen_hijsband_CES.pdf), [John F Hunt](https://www.johnfhunt.co.uk/wp-content/uploads/2017/07/Roundslings.pdf) | Shock-load lines | No shock on lifting slings | Text, once | Maker's instruction |
 | Mazzella, [link](https://www.mazzellacompanies.com/learning-center/nylon-and-polyester-synthetic-slings-general-information/) | Whole | Sling stretch | Reader, again | Vendor claim |
 | MABEL, 2010, [PDF](https://hybrid-robotics.berkeley.edu/publications/Humanoids2010.pdf) | pp. 2–5 | Faults found by subsystem tests | Text, again | User report |
-| Withdrawn ladder paper, [arXiv 2611.11127](https://arxiv.org/abs/2611.11127) | Section 5, Tables 6, 7 | Method only, no rates | Text, again. **Withdrawn by its author** | User report |
 | AGIBOT X1, [guide](https://www.agibot.com/DOCS/OS); LeRobot Humanoid, [calibration](https://raw.githubusercontent.com/Virgileboat/lerobot-humanoid-runtime/main/CALIBRATION.md) | Test order | Joints first, then assembly | Reader, once | Project instructions |
 | Figure interview, [IEEE Spectrum](https://spectrum.ieee.org/figure-humanoid-robot-2665982283) | Whole | Fixed pelvis first | Reader, once | Vendor claim |
 | MARLO, [Phys.org](https://phys.org/news/2013-12-two-legged-robot-u-michigan.pdf), [IROS 2014](https://grizzle.robotics.umich.edu/files/IROS-final-2014-06-21.pdf) | Article; section II | New floor, broken knee | Text, once | User report |
 | Valkyrie contact loss, [IEEE Spectrum](https://spectrum.ieee.org/automaton/robotics/humanoids/update-nasa-valkyrie-robot); [finals rules](https://spectrum.ieee.org/darpa-announces-tasks-for-drc-finals) | Whole | Late change; lines banned | Reader, once | Press |
-| Digit outdoors, [arXiv 2303.03381](https://arxiv.org/html/2303.03381v2); Berkeley Humanoid, [2407.21781](https://arxiv.org/html/2407.21781v1) | Hardware sections | Robots without a line | Reader, again | User reports |
+| Digit outdoors, [arXiv 2303.03381](https://arxiv.org/html/2303.03381v2); Berkeley Humanoid, [2407.21781](https://arxiv.org/html/2407.21781v1) | Hardware sections; 5.2, 5.3 | Digit walked outdoors without a gantry. Berkeley Humanoid: 38 falls, two hardware failures; it used a safety rope for single-leg hopping | Reader, again | User reports |
 | AGILOped, [arXiv 2509.09364](https://arxiv.org/html/2509.09364v1) | Hardware | 14.5 kg, no gantry | Reader, once | User report |
 | Spot manual, [PDF](https://d3cjkvgbik1jtv.cloudfront.net/Spot+IFU/Spot+IFU+v2.1.2.pdf); Walker S2 manual, [PDF](https://a.storyblok.com/f/298593/x/3ca9617eee/walker-s2-product-manual1011.pdf) | p. 46, 5.14; 2.1, 4.3.3, 4.4 | Distances, stop behaviour | Text, again | Maker's instruction |
 | Virginia Tech thesis, 2014, [PDF](https://vtechworks.lib.vt.edu/bitstreams/2a8b375b-68ee-4364-b7f4-9eee2f6defb4/download) | pp. 45–46 | Motors lost while tuning | Text, once | User report |
@@ -75,3 +77,5 @@
 ## Not opened
 
 UCLA thesis on ARTEMIS (too large), Munich LOLA theses (refused), 3M self-retracting line manual (refused), and the sold standards ANSI Z359.14, EN 360 and EN 1492. Nothing is claimed from them.
+
+One paper was removed from this list on 2026-12-23. Its author withdrew it pending a review for public disclosure, so its content and link were deleted from every page here.

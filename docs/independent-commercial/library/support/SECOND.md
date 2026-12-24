@@ -29,7 +29,7 @@ None needs a custom drive. A supply limit per step already stands ([bench count]
 
 - **"Per motion, not per hour"** (2 against). A clean run says little about false stops.
 - **An end date per line** (2 against). A date is not evidence. The line ends when the stage's pass mark is met.
-- **`part-12.md` 181:** wording only.
+- **`part-12.md` 183 (row S10):** wording only.
 
 ## Undecided (under two votes)
 

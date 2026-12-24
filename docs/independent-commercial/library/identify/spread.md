@@ -1,5 +1,7 @@
 # How much do two copies of the same actuator differ, and does one copy change from day to day?
 
+> **Read first:** this is the first draft of the research. The [report](REPORT.md) and the [count of second opinions](SECOND.md) correct it and win where they differ. The knee figures and two citations were corrected in place.
+
 **Our friction range is about wide enough for a warm gear, if its middle value is right. Our torque-per-ampere range is not: the heavy joint draws no difference between motors at all.** Four further gaps: cold gears, wear, friction parts that move separately, and the middle value itself.
 
 **Almost nobody publishes this.** We found one maker's test limits, one test of six gearboxes, and two sets of per-joint fits on legged robots. No source gives the friction or torque per ampere of several equal planetary actuators.
@@ -68,9 +70,9 @@ Our ranges are in [`data.py`](../../../../independent/commercial/joint/outside/d
 |---|---:|---:|---:|---:|---|---|
 | Hip sideways, 8 N·m | 1.56 | 1.62 | 2.01 | 1.07 | 0.68 to 1.28 | 0.48 to 1.33 |
 | Hip forward, 12 N·m | 2.01 | 1.46 | 2.00 | 2.40 | 0.74 to 1.22 | 0.60 to 1.50 |
-| Knee, 29 N·m | 3.93 | 3.90 | 3.83 | 4.15 | 0.97 to 1.05 | 0.84 to 1.40 |
+| Knee, 29 N·m | 3.93 | 3.90 | 3.83 | 3.87 | 0.99 to 1.01 | 0.85 to 1.20 |
 
-- Hand sum for one cell: front left knee, 1 October, 1.646 + 0.1034 × 29 = 4.64 N·m.
+- Hand sum for one cell: front left knee, 1 October, 1.646 + 0.10346 × 29 = 4.65 N·m.
 - Source: `fit → joint → law`, entries 3 and 4, in the five `own-*.json` files of [`studies/reality/frozen`](../../../../independent/commercial/studies/reality/frozen/). The recordings are ETH Zurich's GrandTour set, one ANYmal D ([REALITY](../../topics/REALITY.md)).
 - Type: our simulation fitted to published measurements.
 - Confidence: medium that the span is not larger, low that it is unit spread. The fit can trade friction against drag. Legs also differ in load and mounting. The knee, with the most load, spreads least, which fits "much of this is fit error".
@@ -78,8 +80,8 @@ Our ranges are in [`data.py`](../../../../independent/commercial/joint/outside/d
 - Affects: `data.py` line 39.
 
 **2. The same joint changed between days about as much as legs differed.**
-- Value: hind right sideways hip 0.75 to 1.31 N·m, a factor of 1.75. Hind right knee 3.72 to 5.53. Front left knee 3.31 to 4.64.
-- **Three fits contain a jump in the measured torque** inside their 100 s: both of those knees on 14 November and the front left forward hip on 18 November (`jumps.json`). Without 14 November, the front left knee spans 3.80 to 4.64.
+- Value: hind right sideways hip 0.75 to 1.31 N·m, a factor of 1.75. Hind right knee 3.73 to 4.12. Front left knee 3.31 to 4.65.
+- **Three fits contain a jump in the measured torque** inside their 100 s: both of those knees on 14 November and the front left forward hip on 18 November (`jumps.json`). Without 14 November, the front left knee spans 3.80 to 4.65.
 - Source, type and limits: as finding 1. Joint temperature was not in the fit.
 - Confidence: medium. Day, temperature and fit error cannot be separated here.
 - It agrees with our [calibration study](../../CALIBRATION.md), section 4: a servo's old calibration was 3 to 14% worse after 1 to 7 days, an ankle's 12 to 29% worse after 20 days. Those figures are errors in torque, not changes in friction.
@@ -120,7 +122,7 @@ Our ranges are in [`data.py`](../../../../independent/commercial/joint/outside/d
 - If the six were bell-shaped, the largest sits about 1.27 SD above the average: 22.9 − 5.3 = about 17.6 mrad. The SD is then about a quarter of the average (estimate).
 - Ours is even from 2 to 30 mrad: average 16, SD 28 ÷ √12 = 8.1 mrad. That is wider than the test.
 - After 60 h of running, the authors report slightly more play and give no figure that we could read.
-- Source: Berkeley Humanoid Lite, [arXiv 2504.17249](https://arxiv.org/html/2504.17249v1), sections IV-C and IV-D.
+- Source: Berkeley Humanoid Lite, [arXiv 2504.17249](https://arxiv.org/html/2504.17249v1), section IV-E (play) and IV-C (60 h run, one unit). The paper does not say whether the SD is between units or between readings.
 - Type: measured. Confidence: medium. Printed cycloidal gears, not a bought planetary one, and we read the page through a summary tool.
 - Affects: `data.py` line 39.
 
@@ -159,7 +161,7 @@ Our ranges are in [`data.py`](../../../../independent/commercial/joint/outside/d
 **10. The best "two robots of one model" study gives no number for the difference.**
 - Two EFORT ER3A-C60 arms showed similar curves and equivalent torque ranges, in words. One had a faulty joint with about 32% more friction. A cold start changed friction by 60 to 70%, twice as much as the fault.
 - Source: Robotics 2021, 10, 49, section 3, Figs. 12 and 13.
-- A second case: two ergoCub robots, one more worn, balanced with one friction model and no retuning. No friction values are given ([arXiv 2507.10105](https://arxiv.org/html/2507.10105v1), section IV-C3).
+- A second case: one balancing method ran on two ergoCub robots, one more worn, without retuning. Whose data trained its friction model is not stated, and no friction values are given ([arXiv 2507.10105](https://arxiv.org/html/2507.10105v1), section IV-C3).
 - Type: measured, reported in words. Confidence: medium. **This is the best evidence that ×0.5 to 1.5 may be generous for warm, healthy copies of a good product.**
 - Affects: the watcher's friction alarm, which must know the temperature first.
 
@@ -202,7 +204,7 @@ Our ranges are in [`data.py`](../../../../independent/commercial/joint/outside/d
 **A. Split the 60 fits into legs, days and fit error.**
 - Why: it decides whether ×0.5 to 1.5 is unit spread or fit noise.
 - Method: refit each walk on two separate 100 s pieces. Compare the change between pieces, between days and between legs. Leave out the pieces with the torque jumps listed in `jumps.json`.
-- Expected by hand: between legs, friction SD about 20 to 25% on hips and 4% on knees, before removing fit error.
+- Expected by hand: between legs, friction SD about 20 to 25% on hips and 1% on knees, before removing fit error.
 - Would change our minds: if pieces of one walk differ as much as legs, the fits say nothing about units.
 - Load: heavy (60 joint fits, twice). Priority: medium.
 

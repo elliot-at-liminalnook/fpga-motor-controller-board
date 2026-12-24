@@ -10,7 +10,7 @@
 2. **failure.md: the "three equal readings" alarm depends on the chip.** It works for the BMI088. With the quieter ICM-42688-P at ±2,000 °/s, a robot standing still would raise a false alarm about every 100 s, by hand.
 3. **failure.md: "everything freezes" is worse than stated.** Our filter keeps adding up the frozen turning speed. The 0.34 s holds only if the trunk was not turning when the sensor froze.
 4. **failure.md: "close the brakes" when tilt is lost breaks our own rule 6.** That rule wants somebody holding the robot first.
-5. **sensors.md: "a cheap raw chip is good enough" is not shown by the robots it lists.** Three of the five use a chip with built-in fusion, which its own change 1 says to avoid.
+5. **sensors.md: "a cheap raw chip is good enough" is not shown by the robots it lists.** Four of the five carry a chip with built-in fusion, which its own change 1 says to avoid. The code shows only ToddlerBot using the ready-made tilt. *(Count corrected after the citation audit.)*
 6. **sensors.md: vibration was dismissed too early.** The data sheet it cites gives an accelerometer shift under vibration. The page says no such figure was found.
 
 **What stands:** a frozen sensor passes requirement 14 as written. A stopped moteus reports zero torque. "Both feet down" in our simulation is a clock. Mounting error matters far more than noise.

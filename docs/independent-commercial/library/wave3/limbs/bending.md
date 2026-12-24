@@ -1,5 +1,7 @@
 # How far limbs bend and shake after a stop
 
+> **Overridden in part.** The [report](REPORT.md) and the [count of second opinions](SECOND.md) replace the design advice and headline figures here where they differ.
+
 **A wide metal tube is stiff enough on paper. The clamps, brackets and hubs around it are the real unknown. With the smooth tube alone, a brake stop from 2 rad/s bends our example limb by about 2 mm that neither angle sensor sees. If the structure is as soft as the weaker hip of one large humanoid (measured), that becomes about 15 mm. If the tube is printed in PLA plastic, about 31 mm.**
 
 - **The arm shakes at about 6 to 7.5 times a second (Hz), or under 5 if printed.** The gear's twist sets most of that. The limb lowers it a little.
@@ -71,7 +73,7 @@ Our heavier bench arm (inertia 0.702 kg·m², 17.3 N·m load), braked from 2.0 r
 - Value: about 4 cm of mismatch at the flying foot of the Atalante exoskeleton. When pushed, its rigid controller let it sway for several seconds. A controller that also fed back the bend settled in about one swing.
 - Remedy: motion chips on the limbs brought the foot position to about 1 cm.
 - Source: [Vigne 2020, RA-L](https://cas.minesparis.psl.eu/~petit/papers/ieeeRAL19/main.pdf), sections II, V; [Vigne, IROS 2020](https://cas.minesparis.psl.eu/~petit/papers/iros2020/main.pdf), sections II, V. Read directly, in extracts.
-- Type: measured. Confidence: high for the size. The authors count joint transmission and structure together. We saw no stiffness value in the extracts we read.
+- Type: measured. Confidence: high for the size. The IROS paper places the bending at the joints, not in the structure (section II), so **it is no evidence about limbs**.
 - Affects: ROBOTSTOP, any later leg work.
 
 **3. The one open humanoid we found with this error published moves its feet by centimetres.**
@@ -156,7 +158,7 @@ Our heavier bench arm (inertia 0.702 kg·m², 17.3 N·m load), braked from 2.0 r
 | [precision](../../guide/precision.md) 31 | Link bending 0.31 mm | That is a smooth tube alone, without hub or clamp. With a structure like the softer TALOS hip: 3.2 mm. The page should say "tube only" |
 | [joint mechanics](../../specs/joint-mechanics.md) 48 (row 11) | "The ring lasts 0.157 s" | 0.157 s is **one swing** (its own sum, line 174). The shaking may last 2 to 4 s (finding 10) |
 | Same page, 81 and 166 | Judge or store the angle after 0.5 s "of standing still" | No speed is given that counts as still. After 0.5 s about 63% of the shake may remain |
-| [OPEN-PATH](../../../OPEN-PATH.md) 103 | Bending is left out "until a real limb shows they matter" | Limbs of three other robots have shown it (findings 1 to 3). For a metal limb of ours it is still open |
+| [OPEN-PATH](../../../OPEN-PATH.md) 103 | Bending is left out "until a real limb shows they matter" | The narrow hip links of TALOS have shown it (finding 1). In PANDORA joints and links are not separated, and Atalante bends at its joints. For a metal limb of ours it is still open |
 | `joint/outside/data.py`, `KP = 400.` | One stiffness for the light and the heavy arm | 1.4 times the rule of thumb with the bench arm (finding 9) |
 
 **Agreement:** our sums reproduce the 0.31 and 7.7 mm of the precision pages, and the 7.6 Hz (131 ms) of [true arm](../../followup/true-arm.md).

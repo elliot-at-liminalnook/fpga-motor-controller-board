@@ -1,5 +1,7 @@
 # Review of the three own-boards pages
 
+> **Corrected later.** Where this page differs from [REPORT](REPORT.md) and [SECOND](SECOND.md), those two are right.
+
 *2026-12-23. An attack on [assembly](assembly.md), [testing](testing.md) and [trigger](trigger.md) by a reader who did not write them. Reading and hand sums only. Nothing was run, built or ordered. Project numbers are simulation or estimates.*
 
 **The test steps and limits here are proposals, not approved procedures** ([status](../procedures/README.md)).
@@ -81,7 +83,7 @@
 | 11 | Filled holes are the default from six layers | **Upheld** | Same page. No default is stated for four layers |
 | 13 | Minimums of 2 and 5 | **Upheld** | JLCPCB and PCBWay capability pages |
 | 14 | r4.11 90% against r4.8 85% at 36 V, 40 kHz | **Upheld, incomplete** | [Maker's table](https://blog-575.pages.dev/2022/05/11/moteus-r4-11/). It is for a nearly still motor. r4.11 idles higher in all six cases |
-| 16, 17 | Own-part fees, no power-on test, three months | **Upheld** | JLCPCB terms. The power-on wording is "for all boards", and a paid test is offered |
+| 16, 17 | Own-part fees, no power-on test, three months | **Upheld** | JLCPCB terms. The power-on wording is "for all boards", and an optional function test is offered, price not stated |
 | 20 | 59%, 7%, 29 boards | **Upheld** | 0.9⁵, 0.58⁵ and 0.9²⁹ |
 | Unknowns | Is the r5's TDK capacitor flexible-ended? | **Probably yes** | A search result says several sellers list CGA5L1X7R1H106K160AE as soft termination. We opened none of them. TDK's own sheet was not opened |
 

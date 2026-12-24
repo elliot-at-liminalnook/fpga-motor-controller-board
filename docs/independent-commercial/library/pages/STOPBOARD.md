@@ -1,173 +1,316 @@
 # Page corrections: STOPBOARD and BOARDFIRMWARE
 
-**Most of both pages stands. The repairs that matter most: one planted fault never happened, a stop's supply cut comes too early and too easily, and the start test that 30 results rest on is not in the program.**
+**Proposal only: needs the owner's yes. Nothing applied.**
 
-*2026-12-23, checked by a second reader the same day. Reading and hand sums only. Nothing was run, built or measured. Project numbers are simulation or estimates. The pages were not edited. Words like "proposed" mark review advice, not a decision of the owner.*
+**37 numbered proposals, most important first. The three that matter most: the supply cut after a reset rests on a sign that a resting joint also gives (1), one planted fault never happened (2), and the check for a stuck clamp can stop a clamp that works (3).**
 
-**How to read this.** "Checked" says what a reader opened, beside the library page. Library paths start at `docs/independent-commercial/library/`, code paths at `independent/commercial/`. `fw/` is `studies/boardfirmware/fw/`. A *step* is one pass of the program, 0.5 ms.
+*2026-12-23. Repaired after a [review](STOPBOARD-REVIEW.md). Reading and hand sums only: nothing was run, built or measured. Joint numbers are our simulation or estimates.*
 
-| Class | Meaning |
+**How to use this**
+
+- **S** is `topics/STOPBOARD.md`, **B** is `topics/BOARDFIRMWARE.md`. Line numbers are from 2026-12-23. Search for the old text instead.
+- Replace only the quoted words. "Add after" keeps them and adds the new text behind them.
+- Links in the new texts are written for the topic pages, not for this one.
+- *Card* means an edit card in [guide/apply](../guide/apply/README.md). Where a card already changes a sentence, this page leaves it alone.
+- **Never edit a table that a script writes.** A test compares it with the page letter by letter. In S these are the wire, part, limits and safeguard tables. In B they stand between `<!-- name -->` marks. Corrections to them are notes beside the table here (2, 13, 35).
+- Afterwards run `test_stopspec.py`, `test_boardfirmware.py` and `test_documents.py`. That they will pass is a prediction from reading them.
+
+**Words.** *Step*: one pass of the program, 0.5 ms. *Reset lead*: the wire that switches a drive off. *Clamp*: a resistor that burns braking energy. *Code reading*: seen in the source, not run. Code paths start at `independent/commercial/`; `fw/` is `studies/boardfirmware/fw/`.
+
+## Most important
+
+### 1. S:177, the cut after a reset
+
+- Old: `4. **Still moving 9 ms after a reset, or the reset lead did not go low:** cut the branch. Drop the contactor, which opens 12 ms later, only if current still flows *out of the battery* into that branch 1 ms after the cut.`
+- New: `4. **After a reset, today's design and program cut the branch** if the joint still moves 9 ms later, if pulses go on, or if the reset lead did not go low. **Proposed, not built:** drop the first reason, because in the program one step of the angle sensor already counts as motion. Still cut on a short, or when the lead or the pulses show that the reset failed. Whether a late cut follows every reset is **not decided**, and no waiting time is set. In our three-joint runs without the early cut the neighbours moved 0.2 to 3.3 mm farther. Drop the contactor, which opens 12 ms later, only if current still flows *out of the battery* into that branch 1 ms after the cut. The program's limit, 0.5 A in one reading, is too fine: the switch chip's own current output can be off by 0.8 A. Set it higher and ask for several readings.`
+- Reason: the program calls more than 0.15 rad/s "turning". One step of the 12-bit angle over 5 ms reads 6.283 ÷ 4,096 ÷ 0.005 s = 0.31 rad/s. The 0.8 A is ±200 µV ÷ 0.25 mΩ. The maker states that error for 6 to 30 mV, which is 24 to 120 A here, so near zero nothing is promised.
+- Source: `fw/stopboard.c` (`f.turning`, `b.flow`), `fw/decide.h` (`T_MOVE`); [final verdict](../debates/switch-per-FINAL.md); [CONFLICTS](../CONFLICTS.md) 3; TI SLUSEE5E, V(OS_SET); B:130 to 138. Confidence: high for the code, medium for what should replace it.
+
+### 2. B:117, a fault that never happened
+
+- Add directly below the `<!-- end -->` that closes the table (line 119): `**Ignore the row "output stage ignores off".** The fault was planted with strength 0, so it never happened. The row shows seven healthy planned stops. It must be repeated with strength 1.`
+- Reason: `joint/cases/faults.py` 46 gives no value, so 0. `joint/cases/more.cpp` 13 reads 0 as "not broken".
+- Source: those two lines; [stopboards/SECOND](../stopboards/SECOND.md) 1, 3 votes. Confidence: high.
+
+### 3. S:108, the check for a stuck clamp
+
+- Add after `as branch current that no drive reports.`: ` **Not usable yet:** a clamp doing its job looks the same. By hand, more than about 800 W of braking for 20 ms, with a battery that takes nothing, would reset the joints and cut the branch. Proposed, not tested: count the excess only while the branch is below 39 V, where the clamp must be off.`
+- Reason: braking drives report negative power, so the difference grows. 20 A × 40.3 V = 806 W.
+- Source: `fw/stopboard.c` (`extra`, `n_extra > 40`); [CONFLICTS](../CONFLICTS.md) 4. Confidence: high for the code; the 39 V cure is untested.
+
+### 4. B:176, "still turns"
+
+- Old: `**A loaded joint nearly always does**, so most resets take the branch down;`
+- New: `**One step of the angle sensor already counts as turning**, and the test goes on as long as the branch is on. So probably nearly every reset takes the branch down, loaded or not (code reading and hand sum, not run);`
+- Reason and source: as 1.
+
+### 5. B:146, what the proof covers
+
+- Old: `- **Each bad reading leads to its stop**: brake, reset, supply cut or main contactor, within the time we set. A healthy joint keeps running.`
+- New: `- **Each bad fact leads to its stop**: brake, reset, supply cut or main contactor, within the time we set. A healthy joint keeps running **as long as the facts are right**. A *fact* is a yes or no that the program works out from readings; that step is not proved. **Two suspected gaps** (code reading, not run): a drive that only reports "I am at a limit" counts as faulty, so a hard-working joint can be stopped. And for up to 45 ms after some stops, a drive that runs away can be missed.`
+- Reason: any code but 0 counts as a fault, while the maker's codes 96 to 106 are "not hard faults". After a stop that the watcher did not order, "too fast" and "off its path" are dropped.
+- Source: `fw/stopboard.c` (`rep_fault`), `fw/decide.h` (`ours`), `vendor/moteus/fw/error.h` 58 to 71; [desk review](../code-studies/boardfirmware-REVIEW.md) 1, 2 and C. Confidence: high for the code, medium for how often.
+
+### 6. B, a new bullet in "What this does not show"
+
+- Add as a new line before `- **A bus that shuts itself off**`: `- **A pause of a healthy joint probably ends in a reset**, and with the turning test in a branch cut. The drive's own message "stop wire open" counts as fresh bad news, because the program keeps only the first reason of a stop. Code reading, not run.`
+- Source: `fw/stopboard.c` (`stop`, `W_DRIVE`), `fw/decide.h` (`ours`); [desk review](../code-studies/boardfirmware-REVIEW.md) A. Confidence: medium, because nobody has run the chain.
+
+### 7. S:3 and S:261, the start test is only designed
+
+- S:3, add after `None of those 6 weakens the stop by itself.`: ` The test at the next start is only designed. The present program does not have it, so today nothing finds those 30.`
+- S:261, add after `8 breaks rested on checks we had only listed.`: ` The board's program does not contain this test yet.`
+- Source: B:222 says that it is missing; [tests/stopboard-REVIEW](../tests/stopboard-REVIEW.md) D. Confidence: high. Cards 2 and 14 change another sentence of S:261.
+
+### 8. B:222, what the missing test costs
+
+- Old: `- **The test at every start is missing.** STOPBOARD asks for one:`
+- New: `- **The test at every start is missing**, so today's program finds neither the 30 breaks that STOPBOARD leaves to it nor the 12 hidden pairs. STOPBOARD asks for one:`
+- Source: as 7; S:355. Card 2, edit 8, still fits at the end of the line.
+
+### 9. S:110 and S:365, how often the branch is cut
+
+- S:110, old: `With a loaded joint that happens in every fault stop, and the branch's other joints drop onto their brakes too.`
+- S:110, new: `With a loaded joint that happens in every fault stop, and the branch's other joints drop onto their brakes too. In the program it probably happens after nearly every reset, loaded or not, because one step of the angle sensor counts as motion (not run).`
+- S:365, add after `With loaded joints every fault stop now does this.`: ` In the program probably nearly every reset does (not run).`
+- Reason and source: as 1.
+
+### 10. S:234, where the board gets its power
+
+- **Only if the owner accepts this cure.** Otherwise card 4, edit D, which just names the fault. Never both.
+- Old: `- Feed the board's own power after the fuse and before Q7.`
+- New: `- Feed the logic and the contactor's coil ahead of the contactor, through a small fuse of their own. Feed the brakes behind the contactor and before Q7, so that a dropped contactor closes them. The drawing above and the break tables still show the old feed; the breaks must be walked again.`
+- Reason: as drawn, the logic that must close the contactor sits behind it, so the board cannot start.
+- Source: S:34 to 37; [stopboards/SECOND](../stopboards/SECOND.md) 7, 3 votes. `architecture/supervisor_bom.csv` 16 feeds the brakes "after the cut", a third version to settle. Confidence: high.
+
+## Wrong or out of date now
+
+### 11. S:174, the board does not ask
+
+- Old: `The board asks the drive on the bus for 3 ms. If it answers that it is well, only the wire is broken: the joint pauses. If not, reset.`
+- New: `The board listens for 3 ms for the drive's answer to the robot computer. If the drive says that it is running, only the wire is broken: the joint pauses. If it says anything else or nothing, reset.`
+- Source: `fw/board_g474.c` 117, the board's only frame goes to the robot computer; `fw/decide.h` (`T_ASK`). Confidence: high.
+
+### 12. S:357, a broken angle wire
+
+- Old: `A pause now opens the stop wire and resets the drive if it does not obey.`
+- New: `Without an angle, the model now closes the brake and resets the drive 45 ms later. In other pauses it opens the stop wire and resets the drive if its pulses go on. The compiled program resets a drive without an angle about 40 ms after the signal ends. In other pauses it probably resets a drive that obeys as well (code reading, not run).`
+- Reason: by hand 2.5 + 5 + 32 = 39.5 ms in the program.
+- Source: `studies/stopspec/walk.py` 117 to 120; `fw/stopboard.c` (`ang_age < 5`, `bad >= 5`, `stop_age >= 32`). Confidence: high for the no-angle case.
+
+### 13. S, notes below the limits table
+
+Add as a new block directly above `**The drive's voltage limit is settled at 47.8 V.**`:
+
+~~~text
+**Read the table above with care.** A script writes it, so corrections stand here. None is simulated.
+
+1. **health_lapse is too tight.** The timer chip restarts on one edge direction only. A healthy drive then leaves up to 0.206 ms between usable edges, and the timer may end after 0.17. Proposed: 47 kΩ and 10 nF, about 0.44 to 0.55 ms, and about 0.5 ms in the program.
+2. **brake_grip is an expected range, not a guaranteed limit.** Try 45 ms as a stress case. The early end of brake_to_reset leaves only 2 ms after it. Set that time again after timing a real brake.
+3. **brake_open should be 200 ms.** 140 ms is the maker's guideline and the lower end of his range, 140 to 210 ms. The program still uses 140.
+4. **brake_short** is not checked in the first 0.6 s after opening in the present program. It could be: even straight from the battery a healthy coil takes only 4.0 A.
+5. **clamp_time:** the 29 J stand, the rating of 50 to 72 J does not. One stop of a real hip can bring about 170 J by hand.
+6. **reset_acts** ends when the drive's processor accepts the reset. The transistors are off at about 0.014 ms, or 0.073 ms in our slow case (hand sums, not proven limits).
+7. **reset_ratio:** the program divides by a fixed 3.3 V, not by the drive's own supply. A drive supply a little off can look like a broken lead.
+8. **precharge:** 110 ms fits two heavy drives. Four reach about 78% by hand. End it by the measured voltage, with a time limit. Then switch the path off: the present program leaves it on, so a shorted branch would heat the 15 Ω resistor with 95 W until the cut.
+9. **Not in this file:** brake current under 0.4 A while holding means coil or wire open; off its path 0.10 rad; faster than ordered by 1.5 rad/s; over speed 10 rad/s; motor and joint angle disagree by 0.065 rad; branch current 85 A, close to the 82 A of healthy heavy work. The path and over-speed limits are for arms and standing. They probably stop a walking leg.
+~~~
+
+| Note | Reason and source |
 |---|---|
-| WRONG NOW | The sentence is false or contradicts a source |
-| NEEDS RERUN | A number or design needs a new simulation. The replacement says what is known until then |
-| WEAKER | True only with a limit that is missing |
-| STRONGER | More is known now than the page says |
-| STALE LINK | Points at something that has changed |
+| 1 | TI SCES586E table 7-1: A falling, B rising. 2 × 0.103 = 0.206 ms. [stopboards/SECOND](../stopboards/SECOND.md) 3, 3 votes. The program itself counts both directions (`fw/board_g474.c` 50), so its 0.23 ms is not wrong today; the reviewers want both raised together. A later count wants 24 kΩ [studied](../wave3/emissions/SECOND.md), but its shortest pulse, 0.176 ms, is still under 0.206 |
+| 2 | S:295 and 297: 33.9 − 31.9 = 2 ms. [brake-time-COMPARE](../blind/brake-time-COMPARE.md) |
+| 3 | mayr B.8981.EN p. 18: 2 × t2 ≤ tO ≤ 3 × t2, t2 = 70 ms. [Count](../followup/brake-low-supply-COUNT.md) 2, 3 votes |
+| 4 | `fw/stopboard.c` (`settle = 1200`), 1,200 × 0.5 ms. 37.8 ÷ 9.55 = 4.0 A |
+| 5 | [clamp-energy-COMPARE](../blind/clamp-energy-COMPARE.md); CONFLICTS 13 |
+| 6 | [stm32-reset-COMPARE](../blind/stm32-reset-COMPARE.md), sums not redone here |
+| 7 | `fw/stopboard.c` (`ratio_low * 3.3f`) |
+| 8 | 15 Ω × 4.8 mF = 72 ms, 1 − e^(−110/72) = 78%. 37.8² ÷ 15 = 95 W. `fw/stopboard.c` (`out->precharge`) |
+| 9 | `fw/stopboard.c` (`sb_default`, `a < .4f`); CONFLICTS 33 |
 
-## BOARDFIRMWARE.md
+### 14. S:312, the timer chip
 
-| Line | As it stands | What is wrong | Evidence, checked | Replacement | Class |
-|---|---|---|---|---|---|
-| 1, 7 | "Checking it turned up ten holes, all closed" | True for those ten. Two later desk reviews list 17 more suspected faults, open | [code-studies/boardfirmware](../code-studies/boardfirmware.md), ten; [its review](../code-studies/boardfirmware-REVIEW.md), A to G | Title: "... Checking it turned up ten holes, all closed. A later desk review suspects 17 more, not tested yet" | WEAKER |
-| 29 | "**Its own limits are checked against a checksum** all the time." | Only the limits in its table. Others are bare numbers in the code | Checked: `sb_default` against `> .5f`, `< .4f`, `> 40`, `> 28`, `.15f` in `fw/stopboard.c` | "**The limits in its table are checked against a checksum** all the time. About ten more, such as the lowest brake current, are plain numbers in the code and are not." | WEAKER |
-| 117 | "output stage ignores off: 7 / 7 of 7 ... nobody noticed" | The fault was planted with strength 0, which the code reads as "not broken". The row shows seven healthy planned stops | [stopboards/SECOND](../stopboards/SECOND.md) 1. Checked: `joint/cases/faults.py` 46 gives no value, default 0; `joint/cases/more.cpp` 13 is `keep_on = v != 0` | "output stage ignores off: **not tested**. The fault was planted with strength 0 and never happened. To be repeated with strength 1" | WRONG NOW, NEEDS RERUN |
-| 6 | "Same stops as the modelled board, and the same misses, on 7 fresh machines and 10 faults." | Nine faults, not ten (line 117). In the strong wrong voltage, the silent computer and all 4 stopped sensor slips, the drive's own check spoke first | [tests/stopboard-REVIEW](../tests/stopboard-REVIEW.md) A. Checked: `first_text` in `results/injoint.json`, 7 machines: error 75, 67 and 75 | "**Same stops as the modelled board, and the same misses**, on 7 fresh machines and 9 faults. In three of the nine the drive's own check spoke first whenever anybody did, so they say little about our rules." | WEAKER |
-| 121 | "Both boards follow the same rules, so equal results show that the translation into a real program is right." | No rule about motion (off its path, too fast, angles disagree) spoke first in any of these 7 machines. The limits were also set by the test, not taken from the program | Same review, A; [tests/stopboard](../tests/stopboard.md) hole 2. Checked: same JSON | "Both boards follow the same rules, and the results agree. That tests the rules for silence, a missing angle and the health wire. No motion rule spoke first in any of these runs, so their translation is not shown by this table." | WEAKER |
-| 5 | "The compiled machine code ... gave the same orders" | Right, but the recordings use a wait of 0 for judging the brake current. The program's own wait is 600 ms | [code-studies/boardfirmware-REVIEW](../code-studies/boardfirmware-REVIEW.md) E. Checked: `.settle = 1200` in `fw/stopboard.c` | Add: "The runs used the test's limits. The program's own 0.6 s wait before it judges the brake current was never run." | WEAKER |
-| 146 | "A healthy joint keeps running." (same bullet) | Proved only if the facts are right. The program takes any code in the drive's fault register for a fault. The maker's codes 96 to 106 only say "I am at a limit" | [code-studies/boardfirmware](../code-studies/boardfirmware.md) bug 1. Checked: `w->rep_fault = r.v[15] != 0` in `fw/stopboard.c`; codes in `vendor/moteus/fw/error.h` 59 to 71 | "A healthy joint keeps running **as long as the facts are right**. Today a drive that only reports a limit counts as faulty, so a hard-working joint can be stopped (code reading, not run)." | WRONG NOW |
-| 146 | "**Each bad reading leads to its stop** ... within the time we set." | Proved from the decided fact to the stop, not from the reading to the fact. After a stop that the watcher did not order, "too fast" and "off its path" are dropped, also when the drive itself pushes | Same review, bugs 2 and C; [tests/stopboard](../tests/stopboard.md) hole 1. Checked: `ours` in `fw/decide.h`; `stop()` in `fw/stopboard.c` drops "too fast" for 45 ms | "**Each bad fact leads to its stop**: brake, reset, supply cut or main contactor, within the time we set. A *fact* is a yes or no that the program works out from readings. Not proved: that a raw reading becomes the right fact. **Known gap:** for up to 45 ms after a stop, a drive that runs away can be ignored (code reading, not run)." | WRONG NOW |
-| 147 | "A brake opens only on an order, with the watcher warm and the angle seen." | True, but it does not need a position order that the board can read. Without one, "off its path" and "too fast" stay off | Same review, bug 4; [orders/SECOND](../orders/SECOND.md) 3. Checked: `f.warm` in `fw/stopboard.c` does not ask for `ref_ok` | Add: "It does not check that a readable position order has come. Without one, two motion rules stay off." | WEAKER |
-| 174 | "at once: a shorted brake coil, a clamp fault" | The coil is not judged in the first 1,200 steps after opening, nor outside "run" | Same review, bug E. Checked: `f.coil = d->n_open < c->settle ... ? COIL_OK`; 1,200 × 0.5 ms = 0.6 s | "at once: a clamp fault, and a shorted brake coil **once the brake has been open for 0.6 s**. Before that a short is not looked at" | WRONG NOW |
-| 176 | "9 ms after a reset: the joint still turns. **A loaded joint nearly always does**, so most resets take the branch down" | The test cannot tell rest from motion. One step of the 12 bit angle over 5 ms reads as twice the limit | Same review, bug 3; [code-joint/boards-REVIEW](../code-joint/boards-REVIEW.md) 4. Checked: limit `.15f`; 6.283 / 4,096 / 0.005 s = 0.31 rad/s | "9 ms after a reset: the joint still turns. **One step of the angle sensor already counts as turning**, and the test goes on as long as the branch is on. So probably nearly every reset takes the branch down, loaded or not (code reading and hand sum, not run)" | WRONG NOW |
-| 148 | "A drive awake against a closed brake is put in reset ... after 10 s in any case." | True. The page does not say that this reset can then cut the supply under neighbours that work | Same review, bug B. Checked: `T_READY`, then the turning test in `fw/decide.h` | Add: "That reset can then cut the branch under working neighbours, because of the turning test below." | WEAKER |
-| 226 | "**The virtual joint was not final** when we compared the boards, so the joint tables are provisional." | It is marked final now. The comparison is older | [tests/stopboard](../tests/stopboard.md) hole 4. Checked: `injoint.json` made 20:33 UTC with `joint_final: false`; `build/JOINT_READY` dated 21:12 UTC, 2026-12-23 | "**The joint tables are older than the finished virtual joint.** They must be run again. Until then they are provisional." | NEEDS RERUN |
-| 222 | "**The test at every start is missing.** STOPBOARD asks for one: brakes, clamp, both watchdogs." | True, but the cost is not stated | [tests/stopboard-REVIEW](../tests/stopboard-REVIEW.md) D. Checked: no such test in `fw/` | Add: "So the 30 breaks that STOPBOARD counts as found at the next start, and its 12 hidden pairs, are found by nothing today." | WEAKER |
-| 219 | "The proof shows that the program keeps them." | Only for the two deciding functions. Two further reviews found bugs outside them | [code-studies/boardfirmware](../code-studies/boardfirmware.md), ten bugs; its review, seven more. Checked: 3, 5, A, C, E in the code | "The proof shows that the two deciding functions keep them. A later desk review suspects 17 more faults in the program, mostly in how readings become facts. None has been tested yet." | WEAKER |
+- Old: `restarts on every edge. Pulse`
+- New: `restarts on one edge direction per input, falling on A or rising on B. Pulse`
+- Source: TI SCES586E p. 13, table 7-1, opened. Confidence: high.
 
-**One missing item for "What this does not show".** When the watcher only *pauses* a healthy joint, the program seems to reset its drive about 1 to 4 ms after letting it go. The drive's own message "stop wire open" (fault 66) counts as fresh bad news, because only the *first* reason is stored. Checked: `stop()` and `W_DRIVE` in `fw/stopboard.c`, `ours` in `fw/decide.h`, fault 66 in `joint/image/combined/joint.patch` 167 and 393. Code reading, not run. Suggested line: "**A pause of a healthy joint probably ends in a reset**, and with the turning test in a branch cut. Not tried."
+### 15. S:228 and S:224, the heavy branch
 
-## STOPBOARD.md
+- S:228, old: `| Heavy, 2 joints | 77 A |` New: `| Heavy, 2 joints | 82 A |`
+- S:224, old: `Unchanged from [SHORT](SHORT.md) and [PACKAGE](PACKAGE.md).`
+- S:224, new: `Unchanged from [SHORT](SHORT.md) and [PACKAGE](PACKAGE.md), except the heavy peak: 82 A by hand at the 15:1 gear, with both joints at full torque and 12 rad/s on a nearly empty battery (24.8 V).`
+- Reason: 77 A belongs to a 14:1 gear. (4.504 × 180 + 151.5) W ÷ 0.95 ÷ 24.8 V = 40.8 A a joint. Fuse and trip stay.
+- Source: [switch/SECOND](../switch/SECOND.md) 5, 3 votes. Change SHORT line 113 the same day ([its review](SHORT-REVIEW.md)). Confidence: high for the sum.
 
-### The stop itself
+### 16. S:186, 190 and 321, what the brake maker says
 
-| Line | As it stands | What is wrong | Evidence, checked | Replacement | Class |
-|---|---|---|---|---|---|
-| 177 | "**Still moving 9 ms after a reset, or the reset lead did not go low:** cut the branch." | Motion after 9 ms is no usable sign (see BOARDFIRMWARE 176). Three of three reviewers want the cut after every reset, but late | [switch/SECOND](../switch/SECOND.md) 2; [verdict](../debates/switch-per-VERDICT.md). Checked: WHOLELEG 223 to 225 suggests one second | "**After any reset:** the present design cuts the branch when the joint still moves 9 ms later or the reset lead did not go low. **Proposed, not built:** cut after **every** reset, but only about one second later, so that the robot can steady itself. On a short, or a clamp on without cause, cut at once. The wait was simulated on one leg with half the body, not on a robot. In our three-joint runs without the early cut the neighbours moved 0.2 to 3.3 mm farther." Last sentence checked: BOARDFIRMWARE 130 to 138; in the 3.3 mm run no cut came at all | NEEDS RERUN |
-| 177 | "Drop the contactor ... only if current still flows *out of the battery* into that branch 1 ms after the cut." | The limit used is 0.5 A. The switch chip may misread by more | [code-joint/boards-REVIEW](../code-joint/boards-REVIEW.md) 5. Checked: TI SLUSEE5E, V(OS_SET) ±200 µV; ÷ 0.25 mΩ = 0.8 A. The sheet gives that error only for 6 to 30 mV, 24 to 120 A here. `fw/stopboard.c`: `amps > .5f` | Add: "The limit must stand above the error of the current reading and must last longer than one reading. With this switch chip the error is up to 0.8 A, and near zero the maker promises nothing. Our 0.5 A, judged on one reading, does neither." | WEAKER |
-| 180 | "The current rule ran only in VIRTUALJOINT." | The compiled program has it too | Checked: `b.flow` in `fw/stopboard.c`, `B_DROP` in `fw/decide.h` | "The current rule ran only in `[VIRTUALJOINT](VIRTUALJOINT.md)` and in `[our program](../../topics/BOARDFIRMWARE.md)`." | WRONG NOW |
-| 110 | "With a loaded joint that happens in every fault stop" | An unloaded joint at rest can do it too | As BOARDFIRMWARE 176 | "In the program that probably happens after nearly every reset, loaded or not, because one step of the angle sensor counts as motion (not run)." | WEAKER |
-| 108 | "**A clamp stuck on** is seen after 20 ms as branch current that no drive reports." | So is a clamp that works properly while the battery refuses charge: its current is unexplained too. The program does not ask for the voltage here | [code-joint/boards-REVIEW](../code-joint/boards-REVIEW.md) B. Checked: `extra` and `n_extra > 40` in `fw/stopboard.c`. 20 A × 40.3 V = 806 W returned for 20 ms | Add: "The rule cannot yet tell it from a clamp that does its job. More than about 800 W of braking for 20 ms, with a battery that takes nothing, would reset the joints and cut the branch (hand sum, not run)." | WEAKER |
-| 174 | "The board asks the drive on the bus for 3 ms." | The program never asks. It only listens to answers that the robot computer requested | [permission-time-REVIEW](../followup/permission-time-REVIEW.md). Checked: `fw/board_g474.c`, "the only frame this board ever sends" goes to the robot computer | "The board listens for 3 ms for an answer of the drive to the robot computer. If it hears that the drive is well, only the wire is broken: the joint pauses. If it hears nothing or a fault, reset." | WRONG NOW |
-| 176 | "**Not built yet:** our simulated board opens the stop wire after 45 ms without looking. ... the arm fell on 16 of 16" | The careful handover has been simulated since. It is not in the compiled program | [stopboards/SECOND](../stopboards/SECOND.md) 2. Checked: HOLDARM 8 and 9 | "**Simulated, not in the program yet.** The old board opens the stop wire after 45 ms without looking. With a brake that did not grip, 18 of 20 arms fell. With the careful handover 5 of 20 did. It does not help when the brake lets go 0.3 to 0.5 s after the order: 20 of 20 fell (`[HOLDARM](HOLDARM.md)`)." | STRONGER |
-| 361 | "The careful planned stop in rule 3 is not built." | Same | Same | "The careful planned stop in rule 3 is simulated (`[HOLDARM](HOLDARM.md)`) but not in the program, and 5 of 20 arms with a dead brake still fell." | STRONGER |
-| 357 | "A pause now opens the stop wire and resets the drive if it does not obey." | Not for the case named in the sentence before it. Without an angle the program always resets, about 40 ms after the angle is lost. In other pauses ordered by the watcher, a drive that obeys is probably reset too | Missing item above. Checked: `ang_age < 5`, `w->bad >= 5` and `stop_age >= 32` in `fw/stopboard.c`, 2.5 + 5 + 32 = 39.5 ms; `W_BLIND` in `fw/decide.h` | "With the angle wire broken, the board now closes the brake and resets the drive about 40 ms after the signal ends. In other pauses it opens the stop wire. In the present program a drive that obeys is then probably reset as well (code reading, not run)." | WRONG NOW |
-| 366 | "False stops: no rate is known." | Still no rate, but there are counts | Checked: WATCHMORE 118 | "False stops: no rate is known. In simulation the board stopped 4 of 28 healthy machines at hard work, mostly while a person pushed or lifted, and 0 and 1 of 28 in two other sets (`[WATCHMORE](WATCHMORE.md)`)." | STRONGER |
+- S:186, old: `Mayr's 20 ms holds only if the coil may rise to as much as 1,200 V while its current dies (B.8981.EN p. 18). With a plain diode the maker gives 90 ms at nominal torque.`
+- S:186, new: `Mayr measured 20 ms with a circuit that keeps the voltage peaks below 1,200 V. He does not give the voltage he used, and says that other voltage limiters make it slower (B.8981.EN p. 18). His table gives 90 ms for AC-side switching, which we took for a plain diode. His text says a diode takes about 6 to 10 times longer than fast switching (p. 21): 120 to 200 ms by hand.`
+- S:190, old: `| Diode only |` New: `| Diode only, if 90 ms is right |`
+- S:321, old: `20 ms at up to 1200 V across the coil, 90 ms with a diode`
+- S:321, new: `20 ms with peaks below 1200 V, 90 ms with AC-side switching`
+- Source: mayr B.8981.EN (23/11/2023) p. 18 and p. 21, opened. Confidence: high.
 
-### Breaks, checksum and start test
+### 17. S:194, times that rest on the 90 ms
 
-| Line | As it stands | What is wrong | Evidence, checked | Replacement | Class |
-|---|---|---|---|---|---|
-| 3 | "30 at the next start" | The program has no start test | [tests/stopboard-REVIEW](../tests/stopboard-REVIEW.md) D. BOARDFIRMWARE 222 says so | Add after the count: "The test at the next start is only designed. The present program does not have it, so today nothing finds those 30." | WEAKER |
-| 9 | "Only the test at the next start finds it." | Same | Same | "Only the test at the next start would find it, and the program does not have that test yet." | WEAKER |
-| 5 | "A checksum finds all 26." | The 26 are 13 numbers, each spoiled two ways. The six motion limits were not among them, nor the bare numbers in the code | [code-joint/boards-REVIEW](../code-joint/boards-REVIEW.md) E. Checked: `STORED` in `studies/stopspec/walk.py` has 13 names. The program's checksum does cover its motion limits, but not bare numbers such as the 0.4 A and 20 ms | "A checksum finds all 26. They are the 13 limits for wires, brake and clamp. In this model the limits of the motion watcher are not covered; in the program they are." | WEAKER |
-| 11 | "For up to one second, until the robot computer's question gets a wrong answer, nobody stops some bad drives." | No wire is described by which the robot computer then stops the joint. A stop order would go to the same confused processor. Both simulations simply open the run latch | [tests/stopboard-REVIEW](../tests/stopboard-REVIEW.md), hole 6. Checked: `self.latch = False` in `boards.py` 76 and `board.py` 116; no such line in `pins.csv` | Add: "How the robot computer then closes the brake is not designed. If the drive still obeys, it can stop sending orders. If not, a person must press stop." | WEAKER |
-| 261 | "Our model now runs every check above from pin readings" | True for the model, not for the program | Line 3 above | Add: "The program does not contain this test." | WEAKER |
-| 239 | "The start test runs. Any failure stops here." | It stands before the drives get supply and leave reset. The brake push and the drive answers in the same test need a live drive | [brakes/SECOND](../brakes/SECOND.md) and [standards/SECOND](../standards/SECOND.md), one vote each. Checked: lines 238 to 242 against 250 to 255 | "The start test runs in parts, not all at this point. Now, with the drives in reset: rails, power watcher, contactor. During step 3: precharge, Q7, clamp. After step 4, with the brakes still closed: drive answers, reset leads, health and stop wires, brake push. Any failure stops the start." Still open: the coil current test must not open the brake of a loaded joint whose drive is in reset | WRONG NOW |
-| 255 | "Brake carries at least the largest load it must hold, 17.3 N·m at the heavy joint." | The guidance for vertical axes asks for 1.3 times the load, and for a repeat within 8 hours or a shift | [brakes/SECOND](../brakes/SECOND.md) 1; [standards/SECOND](../standards/SECOND.md) 2. Checked: DGUV sheet items 2.2 and 2.3; mayr leaflet p. 1, factor 1 to 1.3, hold 1 to 5 s. 1.3 × 17.3 = 22.5 N·m; ÷ 15 = 1.5 N·m at the motor | "Brake carries 1.3 times the largest load it must hold: 22.5 N·m at the heavy joint, 1.5 N·m at the brake, gravity counted in. Raise the push slowly with the arm hanging or against a stop, nobody near, and hold it 1 to 5 s. Repeat at least every 8 hours or shift. A pass does not prove a short stop. A small push proves only that the brake closed. Then a small motion is seen by both angle sensors." | WEAKER |
-| 241 | "its position is set again from the output angle" | It does not say how. The drive's "exact" command would hide a mismatch, and a slip by whole motor turns passes | [angle/SECOND](../angle/SECOND.md) 1; [failures/part-07-REVIEW](../failures/part-07-REVIEW.md). Checked: `registers.md`, 0x130 and 0x131. One motor turn is 360° / 15 = 24° | "its position is set again from the output angle with the drive's "nearest" command, never "exact". Before the brake opens, motor and joint angle must agree, and the joint angle must fit the one saved at the last stop." | WEAKER |
+- Add after `with a wide guess for the current at which the brake lets go.`: ` **These are expected times, not limits.** If the maker's slower diode figure is right, the times on this page that use this coil are too short as well. By hand the chosen clamp would then give up to 41 ms. Only a bench can tell.`
+- Source: [brake-time-COMPARE](../blind/brake-time-COMPARE.md), "The diode case". Confidence: medium.
 
-### Parts and electrical
+### 18. S:180, where the current rule ran
 
-| Line | As it stands | What is wrong | Evidence, checked | Replacement | Class |
-|---|---|---|---|---|---|
-| 312 | "restarts on every edge" | One input reacts to one direction only | [stopboards/SECOND](../stopboards/SECOND.md) 3. Checked: TI SCES586E p. 13, table 7-1: A falling, B rising | "restarts on one edge direction per input, falling on A or rising on B" | WRONG NOW |
-| 280 | "health_lapse 0.23 (0.17–0.29) ms ... factor 1.15" | The simulation counted both edges. The chip sees every second one, so the healthy wait doubles, to about 0.17 ms or more by hand. That touches the low end | Same finding. The 0.17 ms sum is the reviewers', not redone | "0.23 (0.17–0.29) ms, **too tight**: the chip restarts on every second flip only. Proposed: 47 kΩ and 10 nF, about 0.44 to 0.55 ms, and about 0.5 ms in the program. Not simulated yet" | NEEDS RERUN |
-| 186 | "Mayr's 20 ms holds only if the coil may rise to as much as 1,200 V" | 1,200 V is the upper limit of the test circuit, not a need | [brakes/SECOND](../brakes/SECOND.md), page corrections. Checked: mayr B.8981.EN (23/11/2023) p. 18, "smaller than 1200 volts" | "Mayr measured 20 ms with a circuit that keeps the coil below 1,200 V. He does not give the voltage he used, and says a lower clamp makes it slower (B.8981.EN p. 18)." | WRONG NOW |
-| 186, 190, 321 | "With a plain diode the maker gives 90 ms"; "Diode only: 90–108 ms"; "90 ms with a diode" | 90 ms is his "AC-side switching" row, not called a diode there. His text says a diode is about 6 to 10 times slower than the fast circuit | [brake-time-COMPARE](../blind/brake-time-COMPARE.md). Checked: mayr p. 18 and p. 21; 6 × 20 = 120, 10 × 20 = 200 ms | "The maker's table gives 90 ms for AC-side switching, which we took for a plain diode. His text makes a diode 6 to 10 times slower than fast switching, 120 to 200 ms by hand." Rows: "Diode only: 90–200 ms"; 321: "90 ms with AC-side switching" | WRONG NOW |
-| 159, 190, 191, 296 | "81 ms", "138 ms", "136–283 ms", "28–38 ms", "brake_grip_slow 108 (89.9–108)" | All rest on a coil estimate made from that 90 ms. A slower diode makes them longer | Same page, "The diode case". Checked: STOPBOARD 194 says how the coil was estimated | Add under the table at 194: "If the maker's slower diode figure is right, the other times on this page that use this coil are too short as well. Only a bench can tell." | WEAKER |
-| 192, 295 | "24–32 ms"; "slow end" | Mean values with ±20 % typical, not limits. mayr's slower diode figure would lengthen our estimate too | Same page. Checked: mayr p. 18 | "24–32 ms expected, **not a guaranteed limit**. We also want 45 ms tried as a stress case." | WEAKER |
-| 297 | "brake_to_reset 45 (33.9–56) ms" | The early end leaves 2 ms after the slow end of the brake: 33.9 − 31.9 | Same page. Checked: lines 295, 297 | Add: "The early end leaves only 2 ms after an expected slow brake. Set it again after timing a real one." | WEAKER |
-| 300 | "brake_open 140 ms" | 140 ms is mayr's own guideline value for size 80, and also the lower end of his range. A worn brake opens up to twice as slowly | [brake-low-supply-REVIEW](../followup/brake-low-supply-REVIEW.md). Checked: p. 18: table 140 ms; 2 × t2 ≤ tO ≤ 3 × t2, t2 = 70 ms, so 140 to 210 ms | "140 ms, the maker's guideline and the lower end of his range (140 to 210 ms). About 200 ms leaves more room for a worn brake (estimate)." | WEAKER |
-| 198 | "Open one brake at a time. The 24 V converter gives 3 A for sure, and one coil takes 2.5 A." | Not enough with other brakes held open. One opening and three held: 2.5 + 3 × 0.84 × 8/24 = 3.35 A on average, 2.5 + 3 × 0.84 = 5.0 A if the pulses coincide | [stopboards/REPORT](../stopboards/REPORT.md) 10, which has 3.3 and 4.8 A. Sum redone. Checked: LM5013 p. 6, 3.0 A nominal, 3.5 A maximum | Add: "With three more brakes held open, that is about 3.4 A on average and up to 5 A at moments, above the 3 A. Shift the pulses against each other, or use a stronger converter. Not settled." | WEAKER |
-| 265 to 302 | "All limits and times. One file" | The motion watcher's six limits and the 0.4 A for a missing coil are not in the file or the table | [standards/SECOND](../standards/SECOND.md); [tests/stopboard-REVIEW](../tests/stopboard-REVIEW.md) C. Checked: no such names in `limits.json`; `LIMITS` in `joint/outside/boards.py` 26; `sb_default` and `< .4f` in `fw/stopboard.c` | "Most limits and times" and add rows: "brake_none 0.4 A: less current than this while holding means coil or wire open"; "off its path 0.10 rad; too fast 1.5 rad/s; over speed 10 rad/s; motor and joint angle disagree 0.065 rad; branch voltage 45.8 V; branch current 85 A" | WRONG NOW |
-| 286, 287 | "Not checked in the first 0.6 s" stands only at brake_hot | In the program the 5 A limit waits 0.6 s too | As BOARDFIRMWARE 174 | Add to brake_short: "In the present program also not checked in the first 0.6 s after opening" | WEAKER |
-| 291, 292 | "share of the 3.3 V on the reset lead" | The program compares with a fixed 3.3 V, not with the drive's own | [code-studies/boardfirmware](../code-studies/boardfirmware.md) bug 9. Checked: `c->ratio_low * 3.3f` in `fw/stopboard.c` | Add: "The program still divides by a fixed 3.3 V, so a drive supply a little off can look like a broken lead" | WEAKER |
-| 302 | "precharge 110 ms, 15 ohm into 2.4 mF, to 95%" | Right for two heavy drives only. For four drives of 1.2 mF: 15 Ω × 4.8 mF = 72 ms, so 78 % at 110 ms | [switch/SECOND](../switch/SECOND.md) 3. Sum redone; 1.2 mF per heavy drive is in `joint/outside/data.py` | "110 ms, 15 ohm into 2.4 mF, to 95%: two heavy drives. Longer for more. End it by the measured voltage, with a time limit" | WEAKER |
-| 240 | "Precharge through 15 Ω for 110 ms, then Q7." | The design is right, the program differs: it leaves the precharge path on while the branch runs. The maker's note says that a trip turns off the main transistor, and names no other | [stopboards/SECOND](../stopboards/SECOND.md) 6. Checked: `out->precharge = g == B_CHARGE \|\| g == B_ON`; TI SLUSEE5E p. 23. 37.8² / 15 = 95 W into a short | Add: "Then switch the precharge path off. The present program leaves it on, so a shorted branch would heat the resistor with 95 W until the program orders a cut." | WEAKER |
-| 322 | "TPS48111-Q1 ... trips in under 1.6 us" | It does not say that the chip stays off after an overcurrent trip only if a resistor is fitted. Without it, it switches on again by itself, against line 244 | [switch/SECOND](../switch/SECOND.md) 4. Checked: TI SLUSEE5E 8.3.3.1 and 8.3.3.2 | Add: "Needs about 100 kΩ across its timer capacitor, or it switches on again by itself after an overcurrent trip" | WEAKER |
-| 228 | "Heavy, 2 joints: 77 A" | At 15:1 with a low battery it is 82 A by hand | [switch/SECOND](../switch/SECOND.md) 5. Sum redone: (4.504 × 15 × 12 + 151.5) W / 0.95 / 24.8 V = 40.8 A a joint. 140 / 82 = 1.7, so fuse and trip stay | "Heavy, 2 joints: 82 A" and under the table: "by hand, both joints at full torque and 12 rad/s on a nearly empty battery (24.8 V)". SHORT 113 needs the same. The program's own 85 A limit is then almost touched by healthy work (one reviewer) | WRONG NOW |
-| 34 | "battery - contactor - fuse" | No main fuse ahead of the contactor, and no separate feed for the logic (next row) | [battery/SECOND](../battery/SECOND.md) 2, three votes. Fuse guide not reopened | "battery - main fuse (size open) -+- contactor - branch fuse -+- branch switch Q7 ..." and from the first "+": "small fuse - logic supply and contactor coil" | WEAKER |
-| 234 | "Feed the board's own power after the fuse and before Q7." | As drawn, that is also behind the contactor, so the logic that must close the contactor has no supply | [stopboards/SECOND](../stopboards/SECOND.md) 7. Checked: lines 34 to 37 | "Feed the logic and the contactor's coil ahead of the contactor, through a fuse of their own. Feed the brakes behind the contactor and before Q7, so that a dropped contactor closes them. The break tables were made for the old feed and must be walked again." Note: `architecture/supervisor_bom.csv` 16 feeds the 24 V converter "after the cut", a third version. Settle it | WRONG NOW |
-| 71, 328 | "MA600, 1 kHz pulses whose width is the angle" | As delivered, no pin carries those pulses | [stopboards/SECOND](../stopboards/SECOND.md) 8. Checked: MA600 Rev 1.0 table 29, setting 000 is the default and has no PWM; table 24, 250 Hz or 1 kHz | Add: "Not as delivered: the pin setting and the pulse rate must be written into each chip, read back and measured before the first start." | WEAKER |
-| 68, 69 | Health and stop wire on "AUX1 pin E" and "AUX1 pin D" | Not true for every drive: on an n1 r1.2 the stop wire may not work there, and a c1 comes without that connector fitted | [field/SECOND](../field/SECOND.md) 8 and 10. That page opened the maker's files; not reopened here | Add: "For x1. Not on an n1 r1.2: ask for r1.3. A c1 needs the connector soldered on, or other pins" | WEAKER |
-| 290 | "reset_acts 0.0113 ms" | It ends when the processor accepts the reset, not when the motor is off | [stm32-reset-COMPARE](../blind/stm32-reset-COMPARE.md); sums not redone | "order to reset accepted by the drive. The transistors are off at about 0.014 ms, 0.073 ms in our slow case (hand sum, not a proven limit)" | WEAKER |
-| 149 | "24 V brake rail ... low: kept, at once" | "Low" was tried only as 0 V. A sagging rail was not | [standards/SECOND](../standards/SECOND.md). Checked: `rail24 = ... 0. if ... 'low'` in `walk.py` | "24 V brake rail: high: kept, at once. gone: kept, at once. A rail that only sags was not tried" | WEAKER |
+- Old: `The current rule ran only in [VIRTUALJOINT](VIRTUALJOINT.md).`
+- New: `The current rule ran only in [VIRTUALJOINT](VIRTUALJOINT.md) and in [our program](BOARDFIRMWARE.md).`
+- Source: `fw/stopboard.c` (`b.flow`), `fw/decide.h` (`B_DROP`). Confidence: high.
 
-### Things that exist now
+### 19. S:414, the program exists
 
-| Line | As it stands | What is wrong | Evidence, checked | Replacement | Class |
-|---|---|---|---|---|---|
-| 414 | "The real program is not written." | It is | Checked: BOARDFIRMWARE, `fw/` | "The real program is written and runs in an emulator (`[BOARDFIRMWARE](../../topics/BOARDFIRMWARE.md)`). It has not run on a processor, and a desk review suspects faults in it." | WRONG NOW |
-| 79 | "68 pins for four"; "We have not assigned pin numbers." | The start button adds two pins, and pins are assigned | Checked: `studies/boardfirmware/pins.csv`, PE5 and PE6. 68 + 2 = 70, below 86 | "We counted 48 pins for two joints and 68 for four, 70 with the start button. ... The pins of the 100-pin part are assigned in `[pins.csv](../../../../independent/commercial/studies/boardfirmware/pins.csv)`. Still without a pin: the test outputs for clamp and power watcher, both temperatures, the switch's fault line and the voltage before the switch." Checked: `signals.csv` against `pins.csv` | WRONG NOW |
-| 374 | "Processor pin numbers and package." | Same | Same | "Processor pins for six signals: two test outputs, two temperatures, the switch's fault line and the voltage before the switch." | WRONG NOW |
-| 244 | "After any stop, a person releases the button and asks again." | Releasing the stop button looks like a loose wire. The program needs a start button of its own | Checked: BOARDFIRMWARE 57 to 69, `sb_branch` in `fw/decide.h` | "After any stop, a person releases the stop button, holds a separate start button for 100 ms and lets go, and the robot computer asks for the start (`[BOARDFIRMWARE](../../topics/BOARDFIRMWARE.md)`)." | WRONG NOW |
-| 74 | Wire table ends with loops for stop and contactor | The start button's two wires are missing, so the 128 breaks do not include them | Checked: BOARDFIRMWARE 69 | Add a row: "Start button: two inputs, a changeover contact. Pressed is "one high, the other low". Not in the 128 breaks" | WRONG NOW |
-| 393 | "**Draw the logic board first.**" | A debate and a counted review say: draw neither yet | [relay-or-boards-VERDICT](../debates/relay-or-boards-VERDICT.md); [stopboards/SECOND](../stopboards/SECOND.md) | "**Proposed: draw neither board yet.** First repeat the comparison with a plain relay and a small board without a processor. If a board with a processor is then still wanted, the logic board comes first: with a current-limited bench supply and a contactor it can guard a first joint without the branch board." | NEEDS RERUN |
+- Old: `The real program is not written.`
+- New: `The real program is written and runs in an emulator ([BOARDFIRMWARE](BOARDFIRMWARE.md)). It has not run on a processor, and a desk review suspects faults in it.`
 
-**No stale link found.** The topic pages named in both files exist. Links inside the replacements now open from this page. Check each one when you paste it.
+### 20. S:79 and S:374, the pins
 
-## Design changes that are not page errors
+- S:79, old: `We have not assigned pin numbers.`
+- S:79, new: `The start button adds two pins, 70 in all. The pins of the 100-pin part are assigned in [pins.csv](../../../independent/commercial/studies/boardfirmware/pins.csv). Six signals still have none: the test outputs for clamp and power watcher, two temperatures, the switch's fault line and the voltage before the switch.`
+- S:374, old: `Processor pin numbers and package.`
+- S:374, new: `Processor pins for six signals, named under [the wire table](#wires-pins-and-levels).`
+- Reason: the words "68 pins" must stay on the page, because a test looks for them. They do.
+- Source: `signals.csv` against `pins.csv`, compared line by line. Confidence: high.
 
-These have two or three votes in the counted reviews. The pages are not wrong without them, so they have no replacement sentence.
+### 21. S:244 and S:74, the start button
 
-- Watch the 24 V rail while running. A sag warns and asks for a planned stop ([standards/SECOND](../standards/SECOND.md) 3).
-- Accept only orders with a newer number, and do not count an order without a readable angle as healthy ([orders/SECOND](../orders/SECOND.md) 2, 3).
-- Add a "foot down, then stand" request beside the direct stop button ([fall/SECOND](../fall/SECOND.md) 1).
-- Keep the stop wire open after a reset until the position is set ([patches/SECOND](../patches/SECOND.md) 2).
-- Resistor and clamp on every wire that leaves the board ([stopboards/SECOND](../stopboards/SECOND.md) 9).
+- S:244, old: `**Nothing restarts by itself.**`
+- S:244, new: `**Nothing restarts by itself.** Letting go of the stop button is not enough, because a loose wire looks the same. A person also holds a separate start button for 100 ms and lets go ([BOARDFIRMWARE](BOARDFIRMWARE.md)).`
+- S:74, add a table row below the row that starts `| Emergency loop |`: `| Start button | Two inputs. Pressed means "one high, the other low" | One changeover contact. Not among the 128 breaks |`
+- Reason: the next sentence stays, because card 14, edit K, searches for it.
+- Source: B:57 to 69; `fw/decide.h` (`sb_branch`). Confidence: high.
 
-## Still stands
+### 22. S:176 and S:361, the careful planned stop
 
-Checked for this page, at the source named.
+- S:176, old: `**Not built yet:** our simulated board opens the stop wire after 45 ms without looking. With a brake that did not grip, the arm fell on 16 of 16 simulated machines ([VIRTUALJOINT](VIRTUALJOINT.md)).`
+- S:176, new: `**Simulated, not in the program yet.** The old board opens the stop wire after 45 ms without looking. With a brake that did not grip, 18 of 20 arms fell. With the careful handover 5 of 20 did. It does not help when the brake lets go 0.3 to 0.5 s after the order: 20 of 20 fell ([HOLDARM](HOLDARM.md)). **Proposed:** a healthy drive first brings the arm to rest, if the risk assessment allows it.`
+- S:361, old: `The careful planned stop in rule 3 is not built.`
+- S:361, new: `The careful planned stop in rule 3 is simulated ([HOLDARM](HOLDARM.md)) but not in the program, and 5 of 20 arms with a dead brake still fell.`
+- Source: HOLDARM lines 6 and 8; [brakes/SECOND](../brakes/SECOND.md) 6, 3 votes. Confidence: high that the page is out of date.
 
-- **STOPBOARD 23, 41 to 44:** the chain without a program for a frozen processor. Also line 44's limit: with released pins all three come at once (`walk.py`).
-- **STOPBOARD 157:** six breaks that nobody notices. The two tables hold exactly six "never".
-- **STOPBOARD 167 to 170:** the stop times are not contradicted. The cut ends the drive's push; the drag of a shorted transistor goes on ([switch/SECOND](../switch/SECOND.md) 8).
-- **STOPBOARD 192:** 24 to 32 ms agrees with an independent estimate for the same clamp, as an expected range. The 36 V row agrees only partly ([brake-time-COMPARE](../blind/brake-time-COMPARE.md)).
-- **STOPBOARD 204:** the board sees a broken reset *lead* while running. An open 100 Ω *resistor* stays hidden, as line 135 says.
-- **STOPBOARD 232:** the switch lets returned energy back to the battery.
-- **STOPBOARD 285:** the 100 ms. With today's 20 ms permission the drive lets go first.
-- **STOPBOARD 289:** 20 ms and 29 J: 37.8² / 1 Ω × 0.020 s = 28.6 J.
-- **STOPBOARD 304:** 47.8 V and 45.8 V.
-- **STOPBOARD 320:** 24 V to open, 8 V to hold, 6.7 W (mayr p. 15).
-- **STOPBOARD 355:** once per working day. That line is about the supply cut, not the brake.
-- **BOARDFIRMWARE 7, 55 to 66:** the start button, and no restart without a person. Two desk reviews looked for a way round and found none.
-- **BOARDFIRMWARE 25:** 16 converter readings, five state pins, three buses (`fw/board_g474.c`).
-- **BOARDFIRMWARE 30:** one kind of frame.
-- **BOARDFIRMWARE 98:** 41 × 4 / 32 kHz = 5.12 ms.
-- **BOARDFIRMWARE 111, 123:** the slipped sensor, 4 stopped, 2 missed, 1 without effect, on both boards (`injoint.json`).
-- **BOARDFIRMWARE 154 to 168:** 491 + 16 + 1 = 508, and the one real difference (`not_noticed.json`).
-- **BOARDFIRMWARE 172:** a neighbour loses its hold with the branch.
-- **BOARDFIRMWARE 218, 220, 221, 223 to 225:** the stated limits.
+### 23. S:393, what to draw first
+
+- Old: `**Draw the logic board first.** With a current-limited bench supply and a contactor it can guard a first joint without the branch board.`
+- New: `**Proposed: draw nothing yet.** The first candidate for a loaded bench joint is a small guard without a processor, if a repaired comparison agrees. The logic board comes before a joint works unwatched, once its false stops are repaired.`
+- Reason: a change of plan, so it needs the owner's yes most of all.
+- Source: [final verdict](../debates/relay-or-boards-FINAL.md), 3 votes. Confidence: medium; the small guard was never simulated.
+
+### 24. B:174, a shorted coil
+
+- Old: `- at once: a shorted brake coil, a clamp fault;`
+- New: `- at once: a clamp fault, and a shorted brake coil **once the brake has been open for 0.6 s**. Before that a short is not looked at;`
+- Source: `fw/stopboard.c` (`f.coil`, `settle = 1200`). Confidence: high.
+
+### 25. B:226 and B:6, the joint tables are older than the joint
+
+- B:226, old: `- **The virtual joint was not final** when we compared the boards, so the joint tables are provisional.`
+- B:226, new: `- **The joint tables are older than the finished virtual joint.** They must be run again. Until then they are provisional.`
+- B:6, old: `- **Same stops as the modelled board, and the same misses**, on 7 fresh machines and 10 faults.`
+- B:6, new: `- **Same stops as the modelled board, and the same misses**, on 7 fresh machines and 9 faults. In three of the nine the drive's own check spoke first whenever anybody did, so they say little about our rules.`
+- B:6, old: `Provisional: the virtual joint is not final.` New: `Provisional: these runs are older than the finished virtual joint.`
+- Reason: the comparison is from 20:33 UTC with `joint_final: false`; the joint was marked final at 21:12 UTC. Nine faults, because the tenth never happened (2).
+- Source: `studies/boardfirmware/results/injoint.json`; `build/JOINT_READY`; [tests/stopboard-REVIEW](../tests/stopboard-REVIEW.md) A. Confidence: high.
+
+## Limits that are missing
+
+### 26. S:205, a ground shift
+
+- Add after `It fails if the board's ground sits 0.98 V above the drive's.`: ` The check of the reset lead trips earlier, at 0.09 to 0.23 V of shift by hand, so hard work may stop a healthy joint. Not simulated.`
+- Source: [wiring/SECOND](../wiring/SECOND.md); CONFLICTS 34. Confidence: medium.
+
+### 27. S:198, the 24 V converter
+
+- Add after `one coil takes 2.5 A.`: ` On a four-joint board, with three more brakes held open, that is about 3.4 A on average and 5 A if the pulses coincide. Shift the pulses against each other or use a stronger converter. Not settled.`
+- Reason: 2.5 + 3 × 0.84 ÷ 3 = 3.3 A; the count has 3.4. 2.5 + 3 × 0.84 = 5.0 A.
+- Source: [count](../followup/brake-low-supply-COUNT.md) 9; TI SNVSCB3 p. 6. Confidence: medium.
+
+### 28. S:322, the switch driver
+
+- Old: `3.5 to 80 V, precharge output, trips in under 1.6 us`
+- New: `3.5 to 80 V, precharge output, trips in under 1.6 us. Needs about 100 kohm across its timer capacitor, or it switches on again by itself after an overcurrent trip`
+- Source: TI SLUSEE5E 8.3.3.1 and 8.3.3.2, opened. Confidence: high.
+
+### 29. S:77, drives other than the x1
+
+- Add after `The board files say reset.`: ` The two AUX1 wires above are for the x1. On an n1 r1.2 the stop wire may not work there: ask for r1.3. A c1 comes without that connector fitted.`
+- Source: [field/SECOND](../field/SECOND.md) 8 (3 votes) and 10 (2 votes). The maker's files were not reopened here. Confidence: medium.
+
+### 30. S:71, the angle chip's pulses
+
+- Old: `| MA600, 1 kHz pulses whose width is the angle |`
+- New: `| MA600, 1 kHz pulses whose width is the angle. Not as delivered: write the pin setting and the pulse rate into each chip, read them back and measure before the first start |`
+- Source: MPS MA600 Rev 1.0, table 29 (the default setting has no pulse pin) and table 24. The MA600A is **unverified**. Confidence: high.
+
+### 31. S:366, false stops
+
+- Old: `False stops: no rate is known.`
+- New: `False stops: no rate is known. In simulation today's board stopped 4 of 28 healthy machines, three of them while a person pushed or lifted ([WATCHMORE](WATCHMORE.md)). Another set gave 1 of 28 ([VIRTUALJOINT](VIRTUALJOINT.md)).`
+- Source: WATCHMORE 118; VIRTUALJOINT 13. Confidence: high for the counts.
+
+### 32. S:5, what the checksum was tried on
+
+- Old: `A checksum finds all 26.`
+- New: `A checksum finds all 26. They are the 13 limits for wires, brake and clamp, each spoiled two ways. In this model the limits of the motion watcher are not covered; in the program they are.`
+- Source: `STORED` in `studies/stopspec/walk.py` 23; `sb_default` in `fw/stopboard.c`. Confidence: high.
+
+### 33. S:11, a wrong answer to the robot computer
+
+- Add after `nobody stops some bad drives.`: ` How the robot computer then closes the brake is not designed. If the drive still obeys, it can stop sending orders. If not, a person must press stop.`
+- Reason: both simulations simply switch "run" off. No wire in `pins.csv` does that.
+- Source: `joint/outside/boards.py` 76; `studies/boardfirmware/board.py` 116. Confidence: high.
+
+### 34. S:182, when to wait
+
+- Add after `The two are not reconciled yet.`: ` By hand, waiting suits a frozen drive and is wrong for one that pushes wildly. Not simulated for a small guard.`
+- Source: CONFLICTS 6. Confidence: medium.
+
+### 35. S:155, a sagging 24 V rail
+
+- Add a new paragraph after the one that ends `and mistakes in the board's own program.`: `**24 V brake rail, "low"** was tried only at 0 V. A rail that only sags was not tried. Proposed: under 21.6 V open no brake and ask for a planned stop; under 14 V close this board's brakes. The delay is open.`
+- Source: `studies/stopspec/walk.py` 201; [count](../followup/brake-low-supply-COUNT.md) 4, 5 and 8. Confidence: high for what was tried.
+
+### 36. B:121, B:5 and B:219, what the comparison shows
+
+- B:121, old: `Both boards follow the same rules, so equal results show that the translation into a real program is right.`
+- B:121, new: `Both boards follow the same rules, and the results agree. That tests the rules for silence, a missing angle and the health wire. No motion rule spoke first in any of these runs, so the table does not show their translation.`
+- B:5, add after `its memory was the same bit for bit.`: ` The joint and emulator runs set the wait before judging the brake current to 0. The program's own wait is 0.6 s.`
+- B:219, old: `The proof shows that the program keeps them.`
+- B:219, new: `The proof shows that the two deciding functions keep them, not the code that turns readings into facts.`
+- Source: `studies/boardfirmware/board.py` 73 and `emulate.py` 66 (`settle=0`); [tests/stopboard-REVIEW](../tests/stopboard-REVIEW.md) A; `fw/decide.h` line 1. Confidence: high.
+
+### 37. B:7, 29, 147 and 148, smaller limits
+
+- B:7, add after `four of them only by a second person's review.`: ` Later desk reviews suspect 17 more. None has been tested yet.`
+- B:29, old: `- **Its own limits are checked against a checksum** all the time.`
+- B:29, new: `- **The limits in its table are checked against a checksum** all the time. More than ten others, such as the lowest brake current, are plain numbers in the code and are not.`
+- B:147, add after `with the watcher warm and the angle seen.`: ` It does not check that a readable position order has come. Without one, two motion rules stay off.`
+- B:148, add after `and after 10 s in any case.`: ` That reset can then cut the branch under working neighbours, because of the turning test below (code reading, not run).`
+- Source: [first desk review](../code-studies/boardfirmware.md), ten, and [the second](../code-studies/boardfirmware-REVIEW.md), seven; `fw/stopboard.c` (`f.warm`, `ref_ok`, `.4f`); `fw/decide.h` (`T_READY`). Confidence: high for the code.
+
+## Dropped
+
+- **S:9, 239, 255:** card 2 changes these sentences and is better worked out.
+- **S:241:** cards 14, 15 and 7, in that order.
+- **S:34, the drawing:** card 4, edits A to C.
+- **S:240, precharge left on:** moved into 13, note 8, because card 2 searches for that sentence.
+- **S:149, 280, 286 to 302:** direct edits would break a test. Now 13 and 35.
+- **S:177, "cut about one second later":** the final verdict sets no time.
+- **S:177, "clamp on without cause, cut at once":** a working clamp looks the same (3).
+- **S:192, "24–32 ms":** the figure stays; 17 says that it is no limit.
+- **S:159, 191, 296, one by one:** covered by 17.
+- **S:328, the pulses again:** 30 says it once, at the wire.
+- **S:68, 69, inside the cells:** one sentence in 29 instead.
+- **S:265, "Most limits and times":** the heading stays; 13, note 9, lists what is missing.
+- **S:366, "0 of 28":** an earlier scoring of the same machines, not another set.
+- **B:1, a longer title:** the ten holes are closed, so it is true. B:7 carries the rest.
 
 ## Not checked
 
-- Hours, the noise table, the emulator's times and the bit-flip counts: no library page contradicts them, and nothing was run.
-- The 97, 28 and 3 of the break table agree with the model that made them. Few have an answer written by hand ([tests/stopboard-REVIEW](../tests/stopboard-REVIEW.md), hole 3).
-- Datasheet rows of STOPBOARD's parts table other than the timer, switch driver, brake and angle chip.
-- The program faults named above (lines 146, 148, 174, 176, the pause, the clamp rule) are code reading. Each needs its light test before a page calls it more than suspected.
-
-## Changed by the second reader
-
-**All rows stand in substance. Some were reworded or moved to another class, and nine rows were added.** Opened again: the program, the stored joint results, the pin and signal lists, and the mayr, TI, MPS and DGUV sheets where a row rests on them. Not reopened: the maker's files behind lines 68 and 69, the fuse guide, the 0.17 ms sum.
-
-**Softened or corrected**
-
-- **"Practically every reset cuts the branch"** (176, 110) is now "probably nearly every". It was never run.
-- **Late cut** (177): "we now want" became "proposed". Our own three-joint run speaks a little against waiting, and the row now says so.
-- **0.8 A error** (177): the maker states it only for 24 to 120 A. Class now WEAKER, because the design sentence itself is not false.
-- **Broken angle wire** (357): the first wording was too mild. The program always resets the drive in that case.
-- **False stops** (366): the set with 0 of 28 was left out.
-- **Start test order** (239): precharge and Q7 cannot be tested before step 3 either.
-- **Overexcitation** (300): 140 ms is the maker's own guideline, not only his minimum.
-- **Precharge** (240) and **main fuse** (34): additions, not false sentences. The 95 W last only until the program orders a cut.
-- **Pins** (79, 374): six signals have no pin, not two.
-- **0.073 ms** (290) is our slow case, not a worst case.
-
-**Added**
-
-- BOARDFIRMWARE 1 and 7, 29, and the second half of 146: the drive's limit notes count as faults.
-- STOPBOARD 108: a clamp that works can look stuck.
-- STOPBOARD 198: the 24 V converter is too small on paper for one opening and three held brakes.
-- STOPBOARD 159, 190, 191, 296 and 321: they rest on the same 90 ms.
-- STOPBOARD 265 to 302: the motion limits are missing from "all limits". 287, 291 and 292: the program differs.
+- The edits were not tried on the pages, and nobody ran the tests.
+- Program faults here are code reading. Each needs its light test before a page calls it more than suspected.
+- Vote counts are taken from the count pages. The three votes behind each were not read again.
+- Reports, field files and sums marked "not redone" or "not reopened" above.

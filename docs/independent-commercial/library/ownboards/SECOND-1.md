@@ -41,7 +41,7 @@
 - **25 of 60.** Post 800 gives both numbers. One swapped driver chip carried the fault with it. So one chip is shown bad, and the rest is inference. "Medium" confidence is right. *User report, page reader.*
 - **94 of 100.** The log says that the assembler misplaced the main chip. A later update says that the KiCad default left the solder mask "completely open" around that chip. The author wrote that this made clean soldering close to impossible. *User report, page reader.*
 - **Correction.** Give both causes. Solder mask is the coating that keeps solder off the copper between pads.
-- **Added change.** Before ordering a stop board, look at the solder-mask layer between the pads of every fine-pitch chip. It costs minutes. `testing.md:206` and `REVIEW.md:71` already state this cause, and the report dropped it.
+- **Added change.** Before ordering a stop board, look at the solder-mask layer between the pads of every fine-pitch chip. It costs minutes. `testing.md`, finding 15, and the review of `assembly.md` already state this cause, and the report dropped it.
 
 ### 2. Cracked capacitors
 

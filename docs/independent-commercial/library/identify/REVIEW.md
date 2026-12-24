@@ -60,7 +60,7 @@ Written 2026-12-23. **We measured nothing and ran nothing.** Sums are by hand. "
 | Finding 5: 463/278, 438/240, 347/150 N·m/rad | **Upheld** | Same page. It also says that a prescribed base misrepresents these cases, so they are poor evidence about torque in general |
 | Finding 6: median 14.3 ms, step test about 13 ms | **Upheld** | [2612.03747](https://arxiv.org/html/2612.03747v1), page tool. The step test has only 5 steps, each good to ±2.5 ms |
 | Finding 9: Theil limits of 0.25 and 0.3, too loose for us | **Upheld** | [Dorobantu 2013](https://dept.aem.umn.edu/~SeilerControl/Papers/2013/DorobantuEtAl_13AFM_ValidatingUncertainAircraftSimulationModels.pdf), text below Eq. 1; [Nadell 2022](https://www.sjsu.edu/researchfoundation/docs/VFS_2022_Nadell.PDF), section on Figure 11. Nadell pairs it with a second limit on RMS error, which `replay.md` leaves out |
-| Finding 11: no suggested tolerance for repeat tests | **Upheld** | [Part 60, Appendix A](https://www.law.cornell.edu/cfr/text/14/appendix-A_to_part_60), section 16, page tool |
+| Finding 11: no suggested tolerance for repeat tests | **Upheld** | [Part 60, Appendix A](https://www.law.cornell.edu/cfr/text/14/appendix-A_to_part_60), Attachment 2, paragraph 16.b, page tool |
 | `marks.json` 47: 11% false alarms | **Upheld** | 1 − 0.531 − 0.354 = 0.114 |
 
 ### spread.md

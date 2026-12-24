@@ -1,5 +1,7 @@
 # Complete open actuators: nothing open is ready for our joint, but one published module is worth a bench test
 
+> **Superseded in part; [REPORT](REPORT.md) counts.** The Open-Source Leg does have a hardware licence, CERN-OHL-P v2.0, so change 6 no longer applies to it. For its motor unit, a bought Dephy part, we found no open files. The low-battery speeds given for the RMM8463 are withdrawn: by hand it reaches about 13.7 rad/s unloaded at 27 V. The 50 N·m of the first Open-Source Leg belongs to 10 A, not the tested 8 A. The reset pin does not contradict `RECOMMENDATION.md` 34.
+
 **No complete actuator we found has a clear licence, editable gear drawings, enough strength for our 17.3 N·m load and a brake.** Each candidate misses at least one.
 
 - **Closest on numbers: ROMOMO RMM8463-2E.** Its maker measured 20 N·m for 60 minutes at 60 rpm, with the motor at 71 °C. It has one angle sensor on each side of the gear. The maker publishes the outer shape and a circuit diagram, but no gear drawings, no part values and no control program. We found no price.

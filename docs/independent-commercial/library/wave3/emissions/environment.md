@@ -4,6 +4,8 @@
 
 *2026-12-23. Reading and hand sums only. Nothing was built, run or measured by this project.*
 
+> **Read the [report](REPORT.md) first.** It holds the corrected wording after three second reviews and a citation audit. This page is the first draft behind it. Changed since: 24 kΩ with 10 nF, not 20 kΩ; the brake should stay ventilated, so only dusty or drive-exhaust air is kept off it; mayr asks for storage below 50 % humidity (p. 22).
+
 ## The limit-of-use statement
 
 This is a proposal, not an owner's decision. It can go into the robot's manual as it stands.

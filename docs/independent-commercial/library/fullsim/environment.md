@@ -2,10 +2,10 @@
 
 **Keep our open simulator. Change what we test with it, and what becomes real first.**
 
-1. **Plant faults where the robot changes what it is doing.** Random moments miss short windows. One drone study found 165 unsafe runs in two hours by aiming at mode changes, and 5 by random choice.
+1. **Plant faults where the robot changes what it is doing.** Random moments miss short windows. One drone study found 165 unsafe runs by aiming at mode changes, and 5 by random choice, with two hours for each flight task.
 2. **Test what we left out:** a wrong joint name, a missing report, two faults, a dead balance program, and a person who presses stop.
 3. **Make the stop board real before the joint.** It is our own design, it is cheap to test without motion, and no simulator can tell us that its wires go to the right joint.
-4. **Do not close stiff foot contact through a load motor on the ordinary bus.** By our hand sum the message delay would add energy that the real robot does not have.
+4. **Simulate a load-motor bench before closing stiff foot contact through one.** Message delay can add energy that the real robot does not have. An earlier flat "do not" fell in the [second check](SECOND.md): our sum mixed two joints.
 5. **Simulation will not find everything.** Three strong teams at the DARPA Robotics Challenge tested a lot in simulation and on real robots, and still had bugs that caused falls or poor runs.
 
 Reading and hand sums only, 2026-12-23. No simulation or test was run. One command asked for the Python version, which the brief did not allow; it ran no program of ours. Project numbers are simulation or estimates. Nothing has been built or measured.
@@ -127,11 +127,11 @@ These count *robots*, not runs. Twelve joints on one robot are not twelve robots
 - *Type:* accident report. *Confidence:* high.
 - *Affects:* our guessed inputs. The brake's grip and time, floor stiffness and gear friction play the parachute's part.
 
-**6. Wrong signs and swapped parts survive tests of single parts.**
+**6. Reversed and wrongly mounted parts survive tests of single parts.**
 - *Value:* the TERRIERS satellite was lost to one reversed sign. On TIMED two of four sun sensors were mounted 90 degrees off. During tests they hung beside the satellite, in another position than in flight.
 - *Source:* NASA, [GN&C best practices](https://ntrs.nasa.gov/citations/20070032801), practice 18.
 - *Type:* accident reports. *Confidence:* high.
-- *For us:* a robot has 24 brakes, 24 resets, 24 health wires and 24 angle sensors. If two joints of the same kind are swapped, every single-joint test passes. The board then closes the wrong brake.
+- *For us:* a robot has 24 brakes, 24 resets, 24 health wires and 24 angle sensors. By our reasoning, not NASA's, two exchanged brake wires make the board close the wrong brake. A single-joint test shows it only if somebody watches which brake closes.
 - *Affects:* `studies/robotstop` (always the right joint), and the wiring test in stage 5.
 
 **7. A watchdog that depends on the computer it watches may die with it.**
@@ -155,9 +155,9 @@ These count *robots*, not runs. Twelve joints on one robot are not twelve robots
   - Reply age in our real-time trial: 1.8 ms in the middle, 5.2 ms at worst. K × T = 13 to 37 N·m·s/rad.
   - Damping of the drive in our 24-joint test: 6.4 N·m·s/rad. So the delay must stay below 6.4 / 7,200 = 0.9 ms.
   - A hanging arm of 17.3 N·m/rad gives 17.3 × 0.0052 = 0.09. That is harmless.
-- *So:* arms and slow motion can use a load motor on the bus. Foot landings cannot, unless the floor is computed beside the load drive.
+- *So:* arms and slow motion can use a load motor on the bus. For foot landings the limit is not known: the 6.4 belongs to a small demonstration joint, and the checks gave 0.1 to 3.5 ms for a heavy knee ([count](SECOND.md)). Card 7 comes first.
 - *Source:* De Stefano and others, IEEE T-RO, [DLR copy](https://elib.dlr.de/134108/1/de_stefano_tro.pdf), II-A, Fig. 4 and Fig. 23. [`realtime.json`](../../../../independent/commercial/openstack/path/realtime.json); [ENGINE](../../topics/ENGINE.md) line 70.
-- *Type:* measured (theirs); estimate (ours). *Confidence:* high for the effect. Low for our limit: it ignores damping in the floor and in the gears, and the two project numbers come from different simulated robots.
+- *Type:* simulation (theirs, II-A and Fig. 4); measured (theirs, Fig. 23); estimate (ours). *Confidence:* high for the effect. Low for our limit: it ignores damping in the floor and in the gears, and the two project numbers come from different simulated robots.
 - *Affects:* stage 4 above, and any plan for a two-motor bench.
 
 **10. "Did not fall" needs a longer look and a third answer.**
@@ -174,9 +174,9 @@ These count *robots*, not runs. Twelve joints on one robot are not twelve robots
 - *Affects:* `STATUS.md` line 44, `OPEN-PATH.md` line 5.
 
 **12. Single failures of our own test bench can hide real ones.**
-- *Value:* flaky tests in five driving-simulator setups. The authors' summary: the share that both passed and failed over 10 repeats ran from 11% to 74%, and passed 60% in four of the five for at least one score. Single runs gave wrong counts, but still ranked methods correctly.
+- *Value:* flaky tests in five driving-simulator setups. The share that both passed and failed over 10 repeats ran from about 0 to 74% (Table 3). The authors' own summary says 1 to 74%. Single runs gave wrong counts, but still ranked methods correctly.
 - *Another study:* on average about 47% of the failures found with one simulator also failed in another.
-- *Source:* [arXiv 2311.18768](https://arxiv.org/html/2311.18768v1), Tables 3 and 11. [arXiv 2503.08936](https://arxiv.org/html/2503.08936v2), full text. Both were read through a page-summary tool. The first paper's two tables disagree on its top figure (74% or 66%). The abstract pages do not give the 11 to 74% or the 47%.
+- *Source:* [arXiv 2311.18768](https://arxiv.org/html/2311.18768v1), Tables 3 and 11. [arXiv 2503.08936](https://arxiv.org/html/2503.08936v2), full text. Both were read through a page-summary tool. The first paper's two tables disagree on its top figure (74% or 66%). Its web version prints some digits twice, so an earlier "11%" here was really 1%. The abstract pages give neither range nor the 47%.
 - *Type:* others' simulation. *Confidence:* medium for us. Those simulators are complex games engines. Ours repeats exactly in simulated time (70 of 70 comparisons).
 - *For us:* repeatable is not the same as right. Repeat the failing cases in a second physics engine. Once a real clock is in the loop, repeat each run 10 times.
 - *Affects:* stage 0 onwards.
@@ -196,7 +196,7 @@ These count *robots*, not runs. Twelve joints on one robot are not twelve robots
 
 **15. Papers on walking with a broken joint do not check their simulator with numbers.**
 - *Value:* TOLEBI, a humanoid: 4,096 simulated robots, and no count of real trials or falls. A 68 kg four-legged robot: one real demonstration. FailBench lists actuator, sensor, gripper and power failures in MuJoCo, and says only some work today. Its published test only drops an object, in simulation.
-- *One with real counts:* a Go2 robot with an arm stayed up in 14 to 20 of 20 real tries, by task and fault. Its faults seem to be made in software by weakening or locking a joint. That is our reading.
+- *One with real counts:* a Go2 robot with an arm stayed up in 14 to 20 of 20 real tries, by task and fault. Its faults were made in software: joint torque scaled down, or the ordered angle held within 0.05 rad (Appendix C).
 - *Source:* [2602.05596](https://arxiv.org/html/2602.05596v1), V-D; [2608.07328](https://arxiv.org/html/2608.07328), IV-B; [2608.05313](https://arxiv.org/pdf/2608.05313), IV and V; [2606.24466](https://arxiv.org/pdf/2606.24466), Table 3.
 - *Type:* others' simulation; measured. *Confidence:* high for these four papers.
 - *Affects:* `topics/ROBOTSTOP.md`. We cannot borrow a simulation-to-real error for falls.
@@ -220,7 +220,7 @@ These count *robots*, not runs. Twelve joints on one robot are not twelve robots
 |---|---|---|
 | Good model, one wrong input | Schiaparelli | Group H, and out-of-date marks after each measurement |
 | Test in pieces only | Starliner, Mars Polar Lander | One full-length scenario |
-| Reversed sign, swapped sensor | TERRIERS, TIMED | End-to-end check of every joint and wire |
+| Reversed sign, wrongly mounted sensor | TERRIERS, TIMED | End-to-end check of every joint and wire |
 | Watchdog died with its computer | Clementine | Stage 1, stop each processor |
 | Long testing, still falls; operators' mistakes | DRC teams | Group F, and stages with real hardware |
 | Same test, other answer | Driving simulators | Fixed clock, repeats, second engine |
@@ -234,7 +234,7 @@ These count *robots*, not runs. Twelve joints on one robot are not twelve robots
 | `openstack/SPEC.md` 369 to 372 | From a simulated robot straight to a real joint. The stop board first appears with the limb | Test the board first, by itself (findings 6, 7) |
 | `topics/FALSESTOP.md` 186, 187 and `SPEC.md` 371, 372 | One goes from arm to whole robot. The other adds one limb at a time | Two stage lists disagree. Keep the limb stage |
 | `library/reality/faults.md` 24 | Hardware in the loop does not check a stop distance | Right when the brake is simulated. In stage 3 the brake and arm are real, so it does, for that joint |
-| `topics/ROBOTSTOP.md` 263 | A false or missing report was not tried | Not a contradiction, but the largest hole. Swapped wiring is a known way to lose a machine (finding 6) |
+| `topics/ROBOTSTOP.md` 263 | A false or missing report was not tried | Not a contradiction, but a hole. Reversed and wrongly mounted parts are a known way to lose a machine (finding 6) |
 
 ## What remains unknown
 

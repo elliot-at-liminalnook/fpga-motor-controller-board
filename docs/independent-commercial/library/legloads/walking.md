@@ -1,5 +1,7 @@
 # What walking, stairs, squats and getting up ask of each leg joint
 
+> **Partly overtaken, 2026-12-23.** [REPORT](REPORT.md) and [SECOND](SECOND.md) override this page. The stair range is 58 to 94 N·m, knee speed room is -3 to +13%, and the list goes beside the 12 rad/s line, not in its place.
+
 **High speed and high torque hardly ever come together in ordinary leg work.** The knee is loaded hard while it turns at 0 to 3 rad/s. It turns fast, at 6 to 11 rad/s, while the foot is in the air and the torque is a third or less.
 
 **Our planning point, 34.6 N·m at 12 rad/s, is the wrong shape.** It is too fast for the torque and too weak for the load. For a 43.5 kg robot, plan with two kinds of point instead:

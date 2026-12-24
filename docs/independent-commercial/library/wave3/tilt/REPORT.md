@@ -1,123 +1,127 @@
-# Knowing which way is up: catch a frozen tilt sensor, and measure the load under each foot
+# Knowing which way is up: catch a frozen tilt sensor first; foot load cells can wait
 
-*2026-12-23. Reading and hand sums only. Nothing was built or measured. Robot numbers are our simulation or estimates. Details: [sensors](sensors.md), [failure](failure.md), [feet](feet.md), [review](REVIEW.md). Links and pages: [SOURCES](SOURCES.md).*
+*2026-12-23, corrected. Reading and hand sums only; nothing was built or measured. Robot numbers are our simulation or estimates. What stands: [SECOND](SECOND.md). Details: [sensors](sensors.md), [failure](failure.md), [feet](feet.md), [review](REVIEW.md), [SOURCES](SOURCES.md).*
 
 ## The answer
 
-- **Chip noise is not the problem.** Zero error, heat, vibration and frozen readings are.
-- **Our planned check misses a frozen tilt sensor.** By hand, the robot then has 0.15 to 0.5 s on one foot.
+- **Chip noise is not the problem.** Zero error, heat and frozen readings are.
+- **Our planned check misses a frozen tilt sensor.** By hand, a robot on one foot, 10 mm off balance, then has about 0.2 to 0.4 s.
 - **The robot does not know which foot carries weight.** Our simulation uses the plan's clock.
-- **We found no published fall of a legged robot blamed on a broken tilt sensor.** The searches were general.
+- **We found no published fall of a legged robot blamed on a broken tilt sensor.** Our searches were general.
 
-*Gyro:* measures turning speed. *Accelerometer:* measures push, including gravity. *Push point:* where the floor's push acts under the sole.
+*Gyro:* measures turning speed. *Accelerometer:* measures push, including gravity. *Raw reading:* the chip's own number, before any filter.
 
 ## What it changes in our design
 
-Proposals, not owner decisions.
+Proposals, not owner decisions. **These stand:**
 
-1. **Check that the sensor is alive, not only that its message is recent** (findings 1, 2).
-2. **Separate "tilt lost" from "program dead"** (3). With a good second sensor: foot down, stand, call a person. That sensor is not decided or priced.
-3. **Add load cells to each sole before trusting "both feet down"** (4, 5), fed from the stop board's side. A first slow walk under a support can do without: 22 of 24 simulated robots finished with no contact check.
-4. **Keep a raw chip with our own open filter, but shake-test it first** (6, 7). Choose its range on purpose (8).
+1. Alarm when gyro **and** accelerometer give four equal raw readings in a row. Set a separate count for each half alone (findings 1, 2).
+2. Give "tilt lost" its own failure row, log cause and alarm (3). The action in mid step stays open.
+3. Write "by the plan's clock" where a page implies the robot knows both feet are down (4).
+4. Keep the raw chip and our own filter, as planned (6).
+5. Model the sensor's range and mark readings beyond it (8).
+6. Later: sole load cells, after measuring one sole and cell (4). A shake test, before faster walking (7).
+
+**These fell:**
+
+- *A second tilt sensor now.* Putting the foot down blind was never tried.
+- *"Foot down, stand, call a person" as the decided action.* No evidence was found.
+- *Load cells before trusting "both feet down".* Nothing in the first version needs them.
+- *A shake test before the first walk.* Our walk is much gentler than the rig.
 
 ## Findings
 
 **1. A frozen tilt sensor passes requirement 14.**
-- *Value:* the rule checks age (8 ms), finite numbers and unnamed limits. Blind time sideways on one foot is 0.34 s from 10 mm off centre. If the sensor froze while the trunk turned at 10 °/s, it can be roughly 0.2 s: our filter keeps adding the frozen speed.
-- *Source:* [robot-stop-logic](../../specs/robot-stop-logic.md) line 88; `stepping/walk.hpp`, `estimate()`.
-- *Type:* code reading, estimate. *Confidence:* high on the gap, medium on times (not simulated). *Affects:* robot-stop-logic.md, stop-button.md.
+- *Value:* the rule checks age (8 ms), finite numbers and unnamed limits. From 10 mm off balance on one foot, blind time is 0.19 s inwards and 0.43 s outwards. If the trunk was turning at 10 °/s it can be roughly 0.2 s: our filter keeps adding the frozen speed.
+- *Source:* [robot-stop-logic](../../specs/robot-stop-logic.md) line 88; `stepping/walk.hpp`, `estimate()`; `stepping/__init__.py` line 116.
+- *Type:* code reading, estimate. *Confidence:* high on the gap, medium on times. *Affects:* robot-stop-logic.md, stop-button.md.
 
-**2. "Same value three times" is not a safe alarm for every chip.**
-- *Value:* robot still, 230 Hz bandwidth, 250 readings a second, gyro at ±2,000 °/s. BMI088: about 0.02 false alarms in 500 h. ICM-42688-P: one about every 40 s. Requiring gyro **and** accelerometer to repeat makes both negligible. A gyro that freezes alone then needs its own, longer count.
-- *Better:* also read the chip's clock (BMI088 accelerometer half, pp. 16, 27; ICM packets, pp. 36 to 38). It proves only that the chip runs. Whether the pi3hat board passes it on is unverified.
-- *Type:* maker's specification, estimate. *Confidence:* medium; real noise is not perfectly random. *Affects:* robot-stop-logic.md.
+**2. "Four equal readings in a row" is not a safe alarm for every chip.**
+- *Value:* gyro alone, robot still, 230 Hz bandwidth, 250 readings a second, ±2,000 °/s. Four equal raw readings (12 ms): BMI088 about 0.02 false alarms in 500 h; ICM-42688-P one about every 40 s. Three equal readings: BMI088 about 50 in 500 h. Requiring gyro **and** accelerometer makes both negligible. A gyro that freezes alone needs its own, longer count.
+- *Not the pi3hat's settings:* it uses ±1,000 °/s and 400 readings a second by default. Its BMI088 gyro filter is then 47 Hz (p. 39). Redo the sum for the chosen board.
+- *Raw values only:* the pi3hat's filtered speed includes a moving zero estimate, which can hide a freeze. Raw values are at register 33; the maker's host library reads only 34.
+- *Chip clock:* covers the BMI088's accelerometer half only (pp. 16, 27). The pi3hat never reads it.
+- *Source:* BMI088 p. 10; ICM-42688-P p. 11 (pre-production sheet, provisional); pi3hat code. We assume a noise bandwidth of 1.57 times the filter's corner. Without that factor, false alarms are roughly ten times more frequent.
+- *Type:* maker's specification, code reading, estimate. *Confidence:* medium; real noise is not perfectly random. *Affects:* robot-stop-logic.md.
 
 **3. Stale tilt would trigger the wrong action in mid step.**
 - *Value:* it ends the pulse, and silence closes all brakes. In the nearest simulation 34 of 39 fell when everything braked with a foot in the air. One joint had also stopped there.
 - *Source:* robot-stop-logic lines 88, 89; [ROBOTSTOP](../../../topics/ROBOTSTOP.md) line 64.
-- *Type:* our simulation. *Confidence:* medium. *Affects:* robot-stop-logic.md.
+- *Type:* our simulation. *Confidence:* medium that braking is bad; no better action is shown. *Affects:* robot-stop-logic.md.
 
 **4. "Both feet down" is a clock in our simulation, and a stopped drive cannot replace it.**
 - *Value:* the brake timer starts when the plan's speed is zero. A stopped or faulted moteus reports zero torque.
-- *Source:* `robotstop/plant.cpp` line 38; moteus `bldc_servo_control.h` lines 529 to 549, 620.
-- *Type:* code reading. *Confidence:* high. *Affects:* ROBOTSTOP.md, robot-stop-logic.md.
+- *Load cells may soften the sole:* 23 of 24 robots finished at 20 kN/m per corner, 16 at 14 kN/m. Cell stiffness is unknown.
+- *New proposal:* compare both soles' heights from joint angles, error about 2 mm. It finds a leg locked high in the air, on a flat floor only, and cannot tell touching from carrying.
+- *Source:* `robotstop/plant.cpp` line 38; moteus `bldc_servo_control.h` lines 529 to 549, 620; SECOND.
+- *Type:* code reading, our simulation, estimate. *Confidence:* high on the code. *Affects:* ROBOTSTOP.md, robot-stop-logic.md, STEPPING.md.
 
 **5. On a healthy leg, use hip, knee and ankle torque together.**
-- *Value:* with full weight near the toe, the knee alone would report about 20 N instead of 427 N. Three joints cancel the push point and the sideways push:
-  load = (half ankle + half hip − knee) / 0.117 m, each being the floor's torque about that joint.
-- *Friction error, worst case, half load (214 N):* (1.05 + 1.05 + 4.2) N·m / 0.117 m = **±54 N**; about ±88 N with the push near the heel. Half the weight can still be told from none.
-- *Left out:* leg weight, torque scale, motion. All joints get the knee's guessed friction.
+- *Value:* with full weight near the toe, the knee alone would report about 20 N instead of 427 N. With the hip straight above the ankle, load = (half ankle + half hip − knee) / 0.117 m, each being the floor's torque about that joint. In a step the program must solve for the real pose.
+- *Friction error, worst case, half load (214 N):* (1.05 + 1.05 + 4.2) N·m / 0.117 m = **±54 N**; about ±88 N near the heel.
 - *Source:* `stepping/__init__.py` lines 25, 26, 37, 116.
-- *Type:* estimate. *Confidence:* medium on the method, low on the newtons. *Affects:* STEPPING.md.
+- *Type:* estimate. *Confidence:* medium on the method, low on the newtons (guessed friction). *Affects:* STEPPING.md.
 
 **6. A raw chip is quiet enough, but no robot we found proves our combination.**
-- *Value:* BMI088 noise gives about 0.009° of tilt; 20 K of warming gives 0.23°. Our walk finished 23 of 24 with 0.25° of mounting error on top. Three of the five low-cost robots listed use chips with built-in filters.
-- *Source:* BMI088 sheet pp. 9, 10; STEPPING line 109.
-- *Type:* maker's specification, estimate, our simulation. *Confidence:* high on noise, medium overall. *Affects:* BALANCE.md, STEPPING.md.
+- *Value:* BMI088 noise gives about 0.009° of tilt. Warming by 20 K gives up to 0.23°. Our walk finished 23 of 24 with 0.25° of mounting error on top.
+- *Others:* four of the five low-cost robots listed in [sensors](sensors.md) F1 carry a chip with a built-in filter. Only for ToddlerBot does the code show that the chip's ready-made tilt is used. Open Duck Mini reads only turning speed and acceleration.
+- *Source:* BMI088 pp. 9, 10; STEPPING line 109.
+- *Type:* maker's specification, estimate, our simulation. *Confidence:* high on noise, medium overall. *Affects:* BALANCE.md.
 
-**7. Shaking can move the tilt answer.**
+**7. Strong shaking can move the tilt answer.**
 - *Value:* one VN-100 module passed its 1° roll limit after about 80 s at 4 g peaks. One 3DM-GX5-15 stayed in specification at 4 and 8 g. The 3DM-CX5 sheet lists 0.03% accelerometer shift from vibration. If that is of ±8 g, it is 0.14°.
-- *Source:* Frontiers 2023, sections 5.1 to 5.3; 3DM-CX5 sheet p. 2.
-- *Type:* measured on a rig; maker's specification. *Confidence:* medium: one part each. *Affects:* BALANCE.md.
+- *Source:* Frontiers 2023, sections 5.1 to 5.3; 3DM-CX5 p. 2.
+- *Type:* measured on a rig; maker's specification. *Confidence:* medium: one part each, no raw chip. *Affects:* BALANCE.md.
 
 **8. The open board has a small range, and our model has none.**
-- *Value:* the pi3hat fixes ±6 or ±8 g. A 0.7 m/s knock clips at ±6 g if shorter than 14 ms (even push) to 22 ms (rounded push).
+- *Value:* the pi3hat fixes ±6 g (BMI088) or ±8 g (ICM-42688-P). Our fastest simulated **foot** landing is about 0.7 m/s (STEPPING line 228). If the trunk took all of it, ±6 g would clip when the knock is shorter than 14 ms (even push) to 22 ms (rounded push). How much reaches the trunk is unknown.
 - *Source:* pi3hat `imu.h`; `stepping/step.cpp`.
 - *Type:* code reading, estimate. *Confidence:* high on the code, low that slow walking clips. *Affects:* BALANCE.md.
 
-**9. Evidence both ways from other machines.**
-- *Value:* on a 150 kg walking exoskeleton the planned contact was right 70% of the time, the best estimate 77%. A humanoid program trained without a tilt sensor survived 90.4% of simulated pushes, against 96.1% with one.
-- *Source:* arXiv 2412.03462v2, section IV-B; arXiv 2608.29487, Table I.
-- *Type:* measured (12 s, labelled from video); their simulation. *Confidence:* medium. *Affects:* STEPPING.md, and it weakens the case for a second sensor.
+**9. Evidence both ways from other machines.** No change asked.
+- *Value:* on a 150 kg walking exoskeleton the planned contact was right 70% of the time, the best estimate 77%. A humanoid program trained without a tilt sensor survived 90.4% of simulated pushes; with one, 96.1%.
+- *Source:* arXiv 2412.03462v2, IV-B; arXiv 2608.29487, Table I.
+- *Type:* measured (12 s, labelled from video); their simulation. *Confidence:* medium. *Affects:* STEPPING.md.
 
 ## Contradictions with our pages
 
-Lines read again today.
-
-| File, line | Problem |
-|---|---|
-| `library/specs/robot-stop-logic.md`, 88 | Age should count from the measurement. No test for a frozen value |
-| Same, 166, 175 | "Both feet still" names no signal. By the simulation's clock, a leg locked in the air **would** settle |
-| Same, 215 to 237 | No row for wrong, frozen or late tilt |
-| `library/followup/stop-button.md`, 118 | "Fresh" is undefined; a repeat passes |
-| `topics/ROBOTSTOP.md`, 29 | Reads as if the robot knows both feet are down |
-| `topics/STEPPING.md`, 37 | "When it lands" is really "when the plan loads it" |
-| `topics/STEPPING.md`, 56 | "Delay did no harm" covers late orders, not late tilt |
-| `topics/BALANCE.md`, 179 | pi3hat firmware also supports the ICM-42688-P |
+- `library/specs/robot-stop-logic.md` 88: count age from the measurement; test for a frozen value.
+- Same, 166, 175: "both feet still" names no signal. By the clock, a leg locked in the air **would** settle.
+- Same, 215 to 237: no row for wrong, frozen or late tilt.
+- `library/followup/stop-button.md` 118: "fresh" is undefined; a repeat passes.
+- `topics/ROBOTSTOP.md` 29: reads as if both feet are sensed.
+- `topics/STEPPING.md` 37: "when it lands" means "when the plan loads it".
+- `topics/STEPPING.md` 56: "Delay did no harm" covers late orders, not late tilt.
+- `topics/BALANCE.md` 179: pi3hat firmware also supports the ICM-42688-P.
 
 ## What remains unknown
 
 - How our simulated robot behaves with any tilt fault or false foot signal.
-- How often tilt sensors freeze on walking robots.
-- How far a sensor's zero moves after a fall.
-- Real gear friction, and the life of cheap load cells.
+- How often tilt sensors freeze on walking robots, and how far their zero moves after a fall. Also real gear friction and sole stiffness.
 
 ## Experiment cards
-
-*These cards are proposals. No hardware step here is approved; each needs the owner's decision first.*
 
 | Question and why | Method | Expected by hand | Would change our minds | Load, priority |
 |---|---|---|---|---|
 | **1.** How long may tilt freeze? Sets the alarm time | Freeze all six values, 20 to 400 ms | Falls from 100 to 200 ms | Falls at 50 ms, or none at 400 | Heavy, 1 |
-| **2.** Best action when tilt is lost, joints healthy? | Brake all; blind foot-down; second sensor | Braking in mid step fells most | Blind foot-down fells under 20% | Heavy, 1 |
-| **3.** Does the three-joint estimate work? | Compare with simulated floor force; move the push point | Within 54 to 88 N at half load | Over 107 N | Light if traces exist, 1 |
-| **4.** What does a false foot signal cost? | Feed SETTLE false "down" and "air" | False "down" plus lock: most fall | False "air" fells robots too | Heavy, 1 |
-| **5.** Does our filter survive shaking? | Raw chip, 4 g, 3 minutes | Under 0.3° | Over 0.5° | Hardware, 2 |
+| **2.** Best action when tilt is lost? Decides the second sensor | Brake all; blind foot-down; second sensor. Split by moment in the step | Braking in mid step fells most | Blind foot-down fells under 20% | Heavy, 1 |
 
-## What changed after review
+Later cards: [feet](feet.md) A, C, D; [sensors](sensors.md) E, starting from the trunk's simulated shock. No hardware step is approved.
 
-**Fixed:** the load estimate; the freeze alarm; the condition on 34 of 39; the blind time; Yim's swapped angles (pitch 1.10°, roll 0.91°); AGILOped's gait (hand-written, not learned); film sensors (refused for poor precision, not range); robot weight (427 N empty, 446 N with 1 kg in each hand).
+## Change list
 
-**Withdrawn (7):**
-1. Knee torque alone tells half the weight from none.
-2. Hip and ankle torque "help little".
-3. Vibration is a worry removed.
-4. Wrong axes are the commonest fault: a few trackers cannot rank causes.
-5. The BNO055 report shows a tilt jump.
-6. The Walker Tienkung guide shows drift: it says only "balance correction".
-7. Segway's spare sensors end the ride: the manual does not say so.
+**Withdrawn in the first review:** knee torque alone shows half the weight; hip and ankle torque "help little"; vibration is a worry removed; wrong axes are the commonest fault; the BNO055 thread shows a tilt jump; the Walker Tienkung guide shows drift; Segway's spare sensors end the ride.
 
-**Objections rejected, wholly or in part:**
-- *Closing brakes with tilt gone breaks rule 6:* in part. The specification (line 63) already lets silence lock a robot nobody holds, and our program cannot balance without tilt. It stays an unsimulated last resort.
-- *The blind humanoid paper is about manipulation:* its Table I tests locomotion.
-- *A false alarm every 100 s:* that sum treated repeats as independent. Ours gives 40 s, which strengthens the objection.
+**Moved:** old cards 3, 4 and 5 are now pointers to the detailed files.
+
+### Corrected after the citation audit
+
+All five corrections from the [audit](../../audit/wave3/tilt.md) were checked at the source and applied. None was rejected.
+
+- **Finding 2:** the figures belong to four equal readings, not three, and not to the pi3hat's settings.
+- **Finding 6:** four of five robots carry a chip with a built-in filter, not three. REVIEW and SECOND-1 now say so too.
+- **Finding 8:** 0.7 m/s is a foot's speed, not the trunk's.
+- **SOURCES, ICM-42688-P:** marked as a pre-production sheet.
+- **SOURCES, BNO08x:** the delays are measured; only the accuracy is simulated.
+- **From the second reviews:** four changes marked as fallen; blind time and the raw-value rule updated.
+- **Confidential sources:** a word search of this folder and its local data sheets found none, so nothing was deleted.

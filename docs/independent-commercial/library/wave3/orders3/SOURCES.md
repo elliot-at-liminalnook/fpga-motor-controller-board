@@ -19,7 +19,8 @@ Paths start at `independent/commercial/`. All were read as text; evidence type i
 | `vendor/mjlib/mjlib/multiplex/micro_server.cc` | 200-247 | Sender used only for the reply | +R |
 | `vendor/moteus/fw/bldc_servo_control.h` | 283-287, 984-1000, 1667-1757 | Speed limit off, push fading, state changes | +R |
 | `vendor/moteus/fw/bldc_servo_structs.h` | 691-692 | Fade of 2.0 turns/s | +R |
-| `vendor/moteus/fw/bldc_servo.cc` | 57, 1086-1097 | 256-step current check | +R |
+| `vendor/moteus/fw/bldc_servo.cc` | 57, 340-365, 1086-1097 | 256-step current check, 1 ms poll | +R |
+| `joint/outside/data.py` | 34 | Our drive runs at 20 kHz | Text, by corrector |
 | `vendor/moteus/fw/drv8323.cc` | 117-165 | Restart of the gate driver | +R |
 | `vendor/moteus/fw/moteus_controller.cc` | 617-650, 702-705 | Fields of an order are taken separately | +R |
 | `vendor/moteus/lib/python/moteus/posix_aioserial.py`; `fdcanusb_device.py`; `moteus.py` | 29-44; 188; 283 | No sole use of the port; sender number 0 | first +R |
@@ -40,17 +41,17 @@ Under `docs/independent-commercial/`, read as text for overlap and contradiction
 
 | Source | Part | Supports | Opened | Type |
 |---|---|---|---|---|
-| MA600 Rev 1.0, `docs/datasheets/library/angle_ma600_r1.pdf` | Characteristics: PWM resolution 12 bit, 0.975 to 1.025 kHz | Finding 6 | Text, by repairer | Maker's specification |
+| MA600 Rev 1.0, `docs/datasheets/library/angle_ma600_r1.pdf` | Page 7: PWM resolution 12 bit, 0.975 to 1.025 kHz | Finding 6 | Text, by repairer | Maker's specification |
 | [Atkeson and others](http://chenggang-liu.com/publications/jfr-what.pdf) | 2.1, 2.6 | Finding 8 | Text +R | User reports |
 | [FAA AM-04/24](https://rosap.ntl.bts.gov/view/dot/5920/dot_5920_DS1.pdf) | pp. 4-11 | Finding 8 | Text +R | Accident records |
 | [Murphy and others 2024](https://par.nsf.gov/servlets/purl/10566649) | III.C to III.E | Withdrawn claim 3: 27 wrong format, 10 missing files | Text +R twice | Measured |
-| [arXiv 2611.15928v1](https://arxiv.org/pdf/2611.15928v1) | III | 15 of 15, 14 of 15 | Text +R twice | Measured |
+| [arXiv 2611.15928v1](https://arxiv.org/pdf/2611.15928v1) | IV (results), VI (limits) | Standing robot: 15 of 15, 14 of 15 | Text +R twice | Measured |
 | [Unitree guide](https://raw.githubusercontent.com/unitreerobotics/unitree_rl_gym/main/deploy/deploy_real/README.md) and [program](https://raw.githubusercontent.com/unitreerobotics/unitree_rl_gym/main/deploy/deploy_real/deploy_real.py) | whole | Start press | Reader +R | Instructions, code reading |
-| [MIT Cheetah radio file](https://raw.githubusercontent.com/mit-biomimetics/Cheetah-Software/master/robot/src/rt/rt_rc_interface.cpp) | whole | Mode switch, no held button | Reader +R | Code reading |
-| [humanoid-control readme](https://raw.githubusercontent.com/topolski852/humanoid-control/main/README.md) | whole | Stop on lost link; held button off by default | Reader +R twice | Project instructions |
+| [MIT Cheetah radio file](https://raw.githubusercontent.com/mit-biomimetics/Cheetah-Software/master/robot/src/rt/rt_rc_interface.cpp) | whole | Mode follows switch positions. No start press, no held button | Reader +R | Code reading |
+| [humanoid-control readme](https://raw.githubusercontent.com/topolski852/humanoid-control/main/README.md) | whole | Stop on lost browser link. A second stop on lost gamepad signal is prepared but off by default. No held button described | Reader +R twice | Project instructions |
 | [Haugen 2015](https://doi.org/10.1097/SLA.0000000000000716), PubMed | – | 19.9 to 11.5% | Abstract, by reviewer and repairer | Measured |
-| [Urbach 2014](https://doi.org/10.1056/NEJMsa1308261), PubMed | – | 0.71 to 0.65% | Abstract +R | Measured |
-| [Thesis with one entry of an error handbook](https://etd.ohiolink.edu/acprod/odb_etd/ws/send_file/send?accession=osu1415989024&disposition=inline) | "THERP Table 7", entry 7-4 | 0.01 is for lists of over 10 items | Text, by reviewer and repairer | Estimate |
+| [Urbach 2014](https://doi.org/10.1056/NEJMsa1308261), PubMed | – | 0.71 to 0.65%, in hospital or within 30 days, P = 0.13 | Abstract +R | Measured |
+| [Thesis with one entry of an error handbook](https://etd.ohiolink.edu/acprod/odb_etd/ws/send_file/send?accession=osu1415989024&disposition=inline) | "THERP Table 7", entry 7-4 | 0.01 is for lists of over 10 items without check-off marks | Text, by reviewer and repairer | Estimate |
 | [Linux `TIOCEXCL` page](https://man7.org/linux/man-pages/man2/TIOCEXCL.2const.html) | whole | Later opens refused, administrators exempt. Silent on ports already open | Reader, by reviewer and repairer | Documentation |
 | [pySerial source](https://raw.githubusercontent.com/pyserial/pyserial/master/serial/serialposix.py) | `_reconfigure_port` | No lock when `exclusive` is `None` | Reader +R | Code reading |
 | [Kaspersky 2025](https://www.kaspersky.com/blog/ecovacs-robot-vacuums-hacked-in-real-life/52837/) | whole | Three vacuums | Reader +R | News of user accounts |
@@ -66,7 +67,7 @@ Under `docs/independent-commercial/`, read as text for overlap and contradiction
 | Universal Robots: [Dashboard table](https://www.universal-robots.com/manuals/EN/HTML/SW5_25/Content/prod-dashboard/Dashboard_table.htm), [ports](https://www.universal-robots.com/articles/ur/interface-communication/remote-control-via-tcpip/) | Local and remote control | Reader, first +R | Maker's specification |
 | [panda-py](http://www.hyperturing.de/panda-py/panda_py.html) | Takeover by a button on the arm | Reader +R | Outside library's documentation |
 | [IEEE Spectrum](https://spectrum.ieee.org/unitree-robot-exploit); [CVE-2020-10265](https://cveawg.mitre.org/api/cve/CVE-2020-10265); [CVE-2026-25874](https://cveawg.mitre.org/api/cve/CVE-2026-25874) | Open doors in sold robots | Reader +R | News, public records |
-| [EU 2023/1230](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1230), Annex III | One switch position, one mode | Reader | Legal text |
+| [EU 2023/1230](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1230), Annex III, 1.2.5 | One switch position, one mode | Reader, again by corrector | Legal text |
 | [OSHA manual, chapter 4](https://www.osha.gov/otm/section-4-safety-hazards/chapter-4) | 250 mm/s, three-position button | Reader +R | Official guidance |
 | [IDEC HE5B](https://www.farnell.com/datasheets/2621836.pdf), pp. 400-402 | Button ratings | Text +R | Maker's specification |
 | [IFA sheet 0395](https://dguv.de/medien/ifa/en/pub/ada/pdf_en/aifa0395e.pdf), p. 1 | A third of protection bypassed | Text +R | Survey |

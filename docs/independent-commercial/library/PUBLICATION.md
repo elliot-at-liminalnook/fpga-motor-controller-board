@@ -2,7 +2,7 @@
 
 **Yes. We found no figure from a confidential document, no private detail and no broken working link left in this folder.** The check was a search plus reading, not a guarantee; its limits are listed below.
 
-*Final check, 2026-12-23, evening. It covers every Markdown page under `library/`, including `wave3/`. This page never repeats a removed figure.*
+*First check, 2026-12-23, evening; the [second check](#second-check) below covers later changes. It covers every Markdown page under `library/`, including `wave3/`. This page never repeats a removed figure.*
 
 **Confidential** here means that the document itself carries a mark such as "confidential" or "not for distribution".
 
@@ -58,5 +58,18 @@ Earlier part checks made their own changes. They are listed in [publication/](pu
 - **`guide/prior-13.md`** cites a few facts from a journal article that carries a reuse notice. No passage is copied.
 - **The marked PDFs** are still in the data sheet folder, which Git ignores. Never add that folder to a bundle.
 - **Later edits are not covered.** A page changed after this check needs a new search.
+
+
+## Second check
+
+*2026-12-23, 20:28 to 20:31. It covers the 160 other Markdown pages changed after 19:25. Pattern searches over all of them; only a few were read in full.*
+
+- **Confidential sources:** no figure found. Every mention of the known sheets names the public or released version, or says the marked one was not used. The public P45B sheet was opened again: its 15 mΩ and its temperatures match. A word search of the cited PDFs stored under the same file name found no mark.
+- **Private details:** no home path, private name, e-mail address, token or signed link found.
+- **Quotes:** no source quote of 15 words or more found. The long quoted passages we looked at are our own proposed wording.
+- **Links:** 39 lines held a relative link that did not work from its own folder. All sit in wording meant for other pages, so they now show as text to paste. No other dead relative link was found outside `guide/apply/`, whose paste texts were left out of this test. A few links in the review pages open the draft of the same name here, not the main page.
+- **Permission:** a "no hardware step is approved" line was added to `pages/README.md`, `CONFLICTS.md` and `specs/small-stop-board-FINAL.md`. In `BRIEF.md`, the first-joint advice now waits for the owner's yes and an approved procedure.
+- **`PACE.md`** is still best left out. It is a work log about account usage.
+- **Not checked:** web links, heading links, text inside pictures, close paraphrase, and whether the technical claims are right.
 
 READY TO PUBLISH

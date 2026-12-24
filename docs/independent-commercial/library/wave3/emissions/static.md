@@ -4,6 +4,8 @@
 
 Written 2026-12-23. Reading and hand sums only. We built and measured nothing.
 
+> **Read the [report](REPORT.md) first.** It holds the corrected wording after three second reviews and a citation audit. This page is the first draft behind it. Changed since: keep 10 kΩ as the first guess, not 470 Ω; the 470 Ω laboratory test and "drive ignores reset" as the first experiment fell; the reset shock is about 1.5 kV or less, negative, on an earthed drive.
+
 ## Terms
 
 - **ESD (electrostatic discharge):** a static spark.

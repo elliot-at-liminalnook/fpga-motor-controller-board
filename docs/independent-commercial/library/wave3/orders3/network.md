@@ -1,5 +1,7 @@
 # Who may move the robot, over a network or bus
 
+> **Corrected after the citation audit, 2026-12-23.** Where this page differs from [REPORT](REPORT.md) or [SECOND](SECOND.md), those count.
+
 *2026-12-23. Reading and hand sums only. Nothing was built, run or measured. Not a safety assessment. Code paths start at `independent/commercial/`.*
 
 ## The answer
@@ -8,7 +10,7 @@
 
 1. **The drives we would buy have no idea who is talking.** moteus, VESC and the open ODrive firmware obey any well-formed order. For moteus the sender's number is only a return address (F1, F2).
 2. **Our planned protections do not close this.** The permission patch proves that *somebody* sends. It does not prove that the order came from the same program (F3).
-3. **On a joint without our stop board, a stop order from a second program is not a stop.** The main program's next order starts the motor again about 10 ms later. That stop can also clear a fault that was holding the drive off. With the board and our health wire, the brake closes and stays closed (F4).
+3. **On a joint without our stop board, a stop order from a second program is not a stop.** The main program's next order starts the motor again about 13 to 16 ms later at our 20 kHz setting. That stop can also clear a fault that was holding the drive off. With the board and our health wire, the brake closes and stays closed (F4).
 4. **Small industrial arms use one idea: a single place that may start motion.** Taking that place over needs a switch or button at the robot (F6 to F8).
 5. **Robots really have been moved by the wrong sender.** The published cases are household robots driven by strangers, and a forgotten program on the builder's own computer (F9 to F12). We found no published injury caused by a network command.
 
@@ -69,15 +71,15 @@ Each rule names the fault it is for. Rules 1 to 5 are for the first joint. Rules
 - Value: in our patch the permission (register `0x180`) and the target angle are separate fields. `Arm()` sets only the time. An order with an angle and no permission therefore still changes the target, as long as the main program keeps renewing.
 - Source: `studies/image/patches/0003-reflex.patch`, `case 0x180`; `studies/patchreview/patches/0102-permission-latch.patch`, `Arm`; `vendor/moteus/fw/moteus_controller.cc:617-650, 702-705`.
 - Type: code reading. Confidence: high for the logic; not run.
-- Size: two targets less than the board's 0.10 rad limit apart are not noticed. 0.10 rad × 0.4 m = **40 mm** at the hand. [ours.md](../../orders/ours.md), row 5, gets the same.
+- Size: two targets less than about 0.10 rad apart are not noticed, up to 0.20 rad or more depending on timing ([SECOND](SECOND.md)). 0.10 rad × 0.4 m = **40 mm** at the hand. [ours.md](../../orders/ours.md), row 5, gets the same.
 - Affects: `topics/PATCHREVIEW.md`, `topics/WATCHMORE.md`.
-- With the number rule, an unrelated counter fits by chance in 10 of 65,536 cases, 0.015%. Two programs that both start counting at 0 fit far more often. So start from a random number.
+- With the *proposed* number rule (newer by 1 to 10), an unrelated counter fits by chance in 10 of 65,536 cases, 0.015%. Two programs that both start counting at 0 fit far more often. So start from a random number.
 
 **F4. On a drive alone, a stop order from a second program does not last, and can undo a latch.**
 - Value: from "stopped", the next position order starts the drive again. From "fault" or "timed out", position orders are ignored, but a stop order leads back to "stopped". So a second program's stop removes the latch, and the main program's next order runs the motor.
-- By hand: up to 2 ms until the next order, plus a current check of 256 control steps. At the default 30,000 steps a second that is 8.5 ms, so about 10.5 ms in all. A loaded arm at rest falls ½ × (17.3 N·m / 0.308 kg·m²) × (0.0105 s)² = 3.1 mrad, **1.2 mm** at the hand, friction left out. Then it goes on.
+- By hand: a current check of 256 control steps, 12.8 ms at our 20,000 steps a second, plus up to 2 ms until the next order and 1 ms for the poll: 13 to 16 ms. A loaded arm at rest falls ½ × (17.3 N·m ÷ 0.308 kg·m²) × (0.0158 s)² = 7.0 mrad, **2.8 mm** at the hand, friction left out. If the gate driver was already off: up to about 21 ms and 5 mm. Then it goes on.
 - **With our stop board it is different.** The health wire is silent in "stopped" and during the check. The board closes the brake after 0.23 ms of silence and keeps it closed. So there a foreign stop does stop the joint. The other side of it: one frame from anybody brakes one joint, which a stepping robot may not survive ([ROBOTSTOP](../../../topics/ROBOTSTOP.md)).
-- Source: `vendor/moteus/fw/bldc_servo_control.h:1667-1755`; `bldc_servo.cc:57, 1086-1093`; `vendor/moteus/docs/reference/configuration.md`, `servo.pwm_rate_hz`; `studies/faultwire/patches/0002-health-wire.patch`, `kHealthy`; `stopboard.c:17`, `lapse_us`; inertia from [REPORT](../../orders/REPORT.md), finding 6.
+- Source: `vendor/moteus/fw/bldc_servo_control.h:1667-1755`; `bldc_servo.cc:57, 340-365, 1086-1097`; `drv8323.cc:117-165`; `joint/outside/data.py:34`; `studies/faultwire/patches/0002-health-wire.patch`, `kHealthy`; `stopboard.c:17`, `lapse_us`; inertia from [REPORT](../../orders/REPORT.md), finding 6.
 - Type: code reading, hand sum. Confidence: high for the state changes, medium for the times. Not run.
 - The supply comes back only after a person has held the start button (`studies/boardfirmware/fw/decide.h`, `sb_branch`).
 - Affects: `topics/BOARDFIRMWARE.md`, `topics/BENCHDAY.md`.
@@ -111,7 +113,7 @@ Each rule names the fault it is for. Rules 1 to 5 are for the first joint. Rules
 - Affects: rules 1 and 4 here.
 
 **F9. Strangers have moved robots in people's homes.**
-- Value: in 2024, at least three Ecovacs X2 vacuums in Minnesota, California and Texas were taken over. One chased a dog. The PIN was checked in the phone app, not in the robot. Researchers reached such robots by Bluetooth from up to 50 m.
+- Value: at least three Ecovacs vacuums in Minnesota, California and Texas were taken over by unknown hackers, reported in 2024. One chased a dog. The PIN was checked in the phone app, not in the robot. Researchers reached such robots by Bluetooth from up to 50 m.
 - Source: [Kaspersky, January 2025](https://www.kaspersky.com/blog/ecovacs-robot-vacuums-hacked-in-real-life/52837/), reporting owners' accounts and the researchers' talk.
 - Type: news report of user accounts. Confidence: medium; the original broadcast report was not opened.
 - Lesson: **check at the robot, never in the remote control's program.**
@@ -193,7 +195,7 @@ We found no contradiction in `topics/ROBOTSTOP.md`. Its rule "the other joints k
 | **Question** | Does the arm follow a stock order without a number while the main program renews? | Can the maker's tool open the adapter while our program holds it? | Does 1 s of listening find a second sender? |
 | **Why** | F3 and F4 are read, not run | Rule 1 may be worth nothing without rule 2 | Rule 3 is the only one that sees another computer |
 | **Method** | In the whole-joint emulator, with and without the board, add a sender with a target 0.05 and 0.2 rad away, then one that sends only "stop". Repeat with the extended number rule | Use a pretend serial port. Open it with sole use asked for, then open it the maker's way. Repeat under a second user account | Replay a bus with a sender at 10, 50 and 500 orders a second |
-| **By hand** | 0.05 rad: unnoticed, up to 20 mm. 0.2 rad: board stops. "Stop" on a joint without the board: about 1 mm of sag, then on. With the board: brake closed. With the new number rule: foreign targets have no effect | Second open succeeds with the lock alone, fails with the account | Even 10 a second gives about 10 frames in 1 s: always found |
+| **By hand** | 0.05 rad: unnoticed, up to 20 mm. 0.2 rad: board stops. "Stop" on a joint without the board: about 2 to 3 mm of sag, then on. With the board: brake closed. With the new number rule: foreign targets have no effect | Second open succeeds with the lock alone, fails with the account | Even 10 a second gives about 10 frames in 1 s: always found |
 | **Would change our minds** | Drive ignores the foreign order today, or a foreign stop holds on a drive alone | The lock alone keeps the tool out: drop rule 2 | A healthy bus is not silent before a start |
 | **Load** | heavy | light | light |
 | **Priority** | 1 | 1 | 2 |

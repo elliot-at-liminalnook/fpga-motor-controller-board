@@ -1,8 +1,8 @@
 # Queue: the 15 best experiments
 
-**Start with the corner machines: eight short runs, no repair to old code needed, and they can change the shaft, the torque sensor and the bench's top speed. Then settle the small guard. On the bench, the reset wire comes first.**
+**Start with the corner machines: eight short runs, no repair to old code needed, and they can change the shaft, the torque sensor and the bench's top speed. Then the two-joint arm (job 10), then the stop board (jobs 2 and 3). On the bench, the reset wire comes first.**
 
-*2026-12-23, third edition, corrected by a critic. None of these was run. "By hand" is what we expect. All project numbers are simulation or estimates. Jobs whose answer was already known have left the list ([what was dropped](#what-left-the-list)).*
+*2026-12-23, fourth edition. The newest [verdict on the small guard](specs/small-stop-board-FINAL.md) changed jobs 2 and 3. The wave 3 votes changed jobs 5, 8 and 10. Job numbers are labels: other pages cite them, so job 10 keeps its place in the list although it runs second. Apply repairs in the order of the [repair plan](repairs/README.md). None of these was run. "By hand" is what we expect. All project numbers are simulation or estimates. Jobs whose answer was already known have left the list ([what was dropped](#what-left-the-list)).*
 
 **How it is ranked.** Chance of changing a decision, divided by computing time. The chances are judgement. Stored joint tables took about 0.5 to 4 s a run ([win 9](guide/apply/win-09.md)), so most joint jobs should take minutes. Whole-robot runs were not timed. Bench tests use no computing and have their own list. For most jobs the repairs take far longer than the runs.
 
@@ -18,8 +18,8 @@ These are not experiments. Their answers are known, and each only proves that a 
 | Stop-board rules on [nine made-up inputs](guide/prior-2.md) | A working clamp must stay quiet; a stuck one must trip in 20 ms | Any board program |
 | Motor drag in the holding sum | 17.28 N·m at 15:1, no friction, 0.165 N·m of drag: 1.317 N·m | Gear tables |
 | Lock after a reset through the wire; the emulator must report a pin reset correctly | Old patch: motion within about 60 ms. New patch: none until "stop" | Job 11 |
-| Dead current sensor at 5 rad/s in the emulator | Old filter misses it, repaired filter catches it | Job 4 |
-| [Silence rule](guide/prior-9.md) alone, without a robot | One silent leg never locks the robot under the newer rule | Job 10 |
+| Dead current sensor at 10 rad/s in the emulator. At 5 the old filter may still catch it ([repair 9](repairs/09-sum-check.md)) | Old filter misses it, repaired filter catches it | Job 4 |
+| [Silence rule](guide/prior-9.md) alone, without a robot | One silent leg never locks the robot under the newer rule | The late supply cut, now [outside the 15](#what-left-the-list) |
 
 ## Computing jobs, best first
 
@@ -32,34 +32,36 @@ These are not experiments. Their answers are known, and each only proves that a 
 - **Limit:** the bought gear's real stiffness is unknown (job 12).
 - **Source:** [win 20](guide/apply/win-20.md), [prior 4](guide/prior-4.md).
 
-### 2. Can one stuck part in the small guard leave the motor on and the brake open?
-- **Decides:** whether the guard may be drawn at all.
-- **Method:** logic simulation of its states. Hold each timer, latch and switch stuck in turn.
-- **By hand:** always brake and reset, with one exception. A latch stuck at "armed" with a silent drive gives brake but no reset. The same latch with the stop button pressed stops the joint, but forgets the stop when the button is let go.
-- **Changes our mind:** any other case with the motor still on.
-- **Load:** light. **Repair first:** nothing more on paper. The [specification](specs/small-stop-board.md) (R7, R8) now answers the [review](specs/small-stop-board-REVIEW.md), which found that a stuck latch disabled the stop button. Nobody has rechecked that repair, so test it first.
+### 2. Do the guard's two reset paths hold with any one part stuck?
+- **Decides:** whether those paths may go into any drawing. The present first choice is one combined board: the watching board with the guard's reset paths and stop memory in plain hardware.
+- **Method:** logic simulation with delays, for one joint and its source circuit, then two joints on one button. Plant one fault, then ask for a stop in three ways: button, computer, silent drive. Run without a computer, then with one that answers in 5 ms. Ask separately: motor off, brake closed, stop remembered. "Brake slow" is its own result.
+- **By hand:** the [table of 23 cases](specs/small-stop-board.md#first-does-the-logic-hold). With the computer, three things stay bad: a drive that ignores its reset and a broken reset lead with a frozen drive, both on a shared branch, and a slow brake. How soon it notices lying pulses is unknown.
+- **Changes our mind:** any other case with the motor on, or a press that leaves the brake open. Either stops the design.
+- **Load:** light. **Repair first:** nothing. Nobody has reviewed version 5's repairs, so this is their first check.
+- **Limit:** it shows no voltages, no brake torque and no bus delay.
+- **Source:** [verdict](specs/small-stop-board-FINAL.md).
 
-### 3. Small guard or watching board first?
-- **Decides:** which stop part is drawn first, the largest single choice here.
+### 3. Is the small guard alone enough for the first loaded joint?
+- **Decides:** guard alone, or the combined board. The verdict prefers the combined board, about 7 in 10 sure: the guard needs 29 parts against 22 and misses wrong pushes with healthy pulses.
 - **Method:** 17 runs with honest health pulses. Then 44 runs with pulses that lie, while the robot computer compares both angles and may order a stop. Store "motor off" and "arm still" separately.
 - **By hand:** motor off in 10 of 10 honest runs with a working brake. With lies, about 9 bad of 44 with the angle check and 15 without.
-- **Changes our mind:** over 10 bad of 44 with the angle check. Repeat on all 7 machines, then consider the watching board first.
-- **Load:** light, 61 runs instead of 1,232. **Repair first:** F3 to F7 and F9, the relay's hidden help, and "ignores off" planted with value 1. The guard's model must be written.
-- **Source:** [prior 7](guide/prior-7.md).
+- **Changes our mind:** at most 10 bad of 44 with the angle check brings the guard back. **Our own estimate of 9 is already on that side,** so expect a close call: repeat on all 7 machines before deciding. [Repair 4](repairs/04-relay-help.md) uses another line: the guard comes first if it is 14 or more runs better than the relay. Choose one line before the run.
+- **Load:** light, 61 runs instead of 1,232. **Repair first:** F3 to F7 and F9, the [relay's hidden help](repairs/04-relay-help.md), and "ignores off" [planted with value 1](repairs/03-planted-and-still-on.md). The guard's model must be written.
+- **Source:** [prior 7](guide/prior-7.md), [verdict](specs/small-stop-board-FINAL.md).
 
 ### 4. Does the repaired sum check find a bad current sensor?
 - **Decides:** the strongest remaining case for Revision E's monitor, and whether moteus needs second current sensors.
-- **Method:** 32 runs with a 6 A limit: 16 stuck or drifting sensors, 8 dead ones at 5 rad/s, 8 healthy machines. We add 0.36 A of noise, the maker's figure.
-- **By hand:** 1 to 4 bad of 16, 0 to 1 of 8, no healthy stop.
-- **Changes our mind:** over 4 of 16, over 1 of 8, or any healthy machine stopped.
-- **Load:** light to medium. **Repair first:** the patch's filter, then F3.
-- **Source:** [prior 8](guide/prior-8.md).
+- **Method:** 32 runs with a 6 A limit: 16 stuck or drifting sensors, 8 dead ones at 5 rad/s, 8 healthy machines. We add 0.36 A of noise, the maker's figure. One more healthy case: 60 A held at standstill with the worst sensor errors.
+- **By hand:** 1 to 4 bad of 16, 0 to 1 of 8, no healthy stop at the 14 A holding current. The 60 A case may well stop: about once in 8 s at that rare corner, because the repaired filter no longer smooths noise.
+- **Changes our mind:** over 4 of 16, over 1 of 8, or any healthy machine stopped. If only the 60 A case stops, choose the limit again; 8 A leaves room.
+- **Load:** light to medium. **Repair first:** the patch's filter, as a small extra patch, then F3. The joint's present firmware image leaves this check out, so the job needs a test image of its own.
+- **Source:** [prior 8](guide/prior-8.md), [repair 9](repairs/09-sum-check.md) section 6.
 
 ### 5. Does the angle check stop a healthy joint with a real arm?
 - **Decides:** the 65 mrad limit, and whether the check must pause while a brake closes.
-- **Method:** healthy hard work and planned stops with 0.70 kg·m², soft and stiff gears, with and without subtracting gear twist.
-- **By hand:** 67 to 71 mrad in hard work without subtraction. In some planned stops 67 to 79, even with it.
-- **Changes our mind:** healthy work stays under 60 mrad on every machine.
+- **Method:** healthy hard work and planned stops with 0.70 kg·m², soft and stiff gears, with and without subtracting gear twist. New from the [limb votes](wave3/limbs/SECOND.md): position stiffness of 100, 200 and 400 N·m/rad, and a rule for "standing still". First guess: under 0.2 rad/s with under 10 mrad of swing for 0.5 s; give up after 5 s.
+- **By hand:** 67 to 71 mrad in hard work without subtraction. In some planned stops 67 to 79, even with it. An arm still shaking after a good stop could read 79 to 87.
+- **Changes our mind:** healthy work stays under 60 mrad on every machine. Or a softer loop passes the start test, which by hand it fails at 145 N·m/rad. Until then keep 400.
 - **Load:** light. **Repair first:** F3, the damping for the heavier arm, and board timers that follow the longer stop ([review](specs/virtual-joint-two-REVIEW.md)).
 
 ### 6. Which stop leaves the least squeeze on a blocked hand?
@@ -75,7 +77,7 @@ These are not experiments. Their answers are known, and each only proves that a 
 - **Method:** one joint, brake closed, the known triple fault. Count the whole motor current, each winding apart.
 - **By hand:** 97 to 120 A.
 - **Changes our mind:** over 98 A, even 1 s is too long. Below 57 A, 3 s would fit.
-- **Load:** light. **Repair first:** the heat sum counts only part of the current (`studies/wholeleg/study.py:49`).
+- **Load:** light. **Repair first:** the heat sum counts only part of the current, in `joint/cases/backups.py:24` for one joint and `studies/wholeleg/study.py:49` for a leg ([repair 10](repairs/10-leg-heat.md)).
 - **Source:** [prior 9](guide/prior-9.md), card 9b.
 
 ### 8. Which path limit lets a robot walk and still catches a runaway?
@@ -83,7 +85,8 @@ These are not experiments. Their answers are known, and each only proves that a 
 - **Method:** log each joint's distance from its order in 12 healthy walks. Then plant freezes and slips under a second, walking rule.
 - **By hand:** 0.10 rad trips in at least 7 of 12 walks. That is inferred: at a looser 0.22 rad limit in the drive only 5 of 12 finished, and at 0.6 all did.
 - **Changes our mind:** no healthy walk passes 0.10 rad.
-- **Load:** probably heavy. The result files we checked keep peaks, not full traces. **Repair first:** split the 10 rad/s limit from the filter for bad angle readings.
+- **Load:** light, about 6 minutes of one processor core: no trace is stored, but the walk is quick to run again ([repair 14](repairs/14-own-walk.md)). Before a leg's speed limit is raised, split it from the filter for bad angle readings.
+- **Any new speed limit:** choose limit, time window and filter together. Over 5 ms, a slow limit has less than one angle step of room ([orders vote](wave3/orders3/SECOND.md), 3).
 - **Source:** [conflict 33](CONFLICTS.md), [full robot](fullsim/SECOND.md).
 
 ### 9. How soon does a stepping robot stand after the stop button?
@@ -94,13 +97,14 @@ These are not experiments. Their answers are known, and each only proves that a 
 - **Load:** heavy, 71 runs. **Repair first:** a "still moving" result, and brake grip from 0.7 of the rating.
 - **Source:** [prior 10](guide/prior-10.md).
 
-### 10. Does a late supply cut itself topple the robot?
-- **Decides:** a cut after every reset, or a second way to switch the drive off.
-- **Method:** the same 39 stepping robots twice: no cut, and half a leg cut after the wait that job 7 allows.
-- **By hand:** nearly equal.
-- **Changes our mind:** at least 6 robots fall only with the cut, and none only without it.
-- **Load:** heavy. **Do first:** job 7 and the silence rule. Skip it if a second switch-off is built anyway.
-- **Source:** [prior 9](guide/prior-9.md), card 9c.
+### 10. How far does a two-joint arm go, and does a braking shoulder trip the elbow? (new; run it second)
+- **Decides:** the elbow brake, the rule "a shoulder fault also closes the elbow brake", and the size of the elbow end stop.
+- **Method:** a small three-joint arm model with the torque that turning links put on each other, and an end stop at +0.05 rad. Raise and lower, elbow from 0 to 120°. Shoulder brakes of 60, 82.5, 105 and 144 N·m, alone and with the elbow's. Add a planned stop with brakes.
+- **By hand:** hand travel 0.27 m for a straight arm at 4.7 rad/s; 0.44 m with the elbow at 60°, one reviewer's sum. When raising, the elbow trips from about 2.9 rad/s at the shoulder.
+- **Changes our mind:** over 0.4 m straight, or no elbow trip at 4.7 rad/s.
+- **Load:** light. **Repair first:** nothing, but the existing three-joint model (`studies/capstone/arm.hpp`) needs this arm's masses and the end stop.
+- **Limit:** drawn arm, estimated masses. No clear space for people.
+- **Source:** [two joints](wave3/twojoints/REPORT.md), card R1, and its [votes](wave3/twojoints/SECOND.md).
 
 ## Bench tests, no computing
 
@@ -126,13 +130,15 @@ Other pages use the first edition's numbers, so they are kept here.
 | 4 | Brake size settled: size 80. The rest is jobs 1 and 12 |
 | 5 | The maker has published the heat tables. Choose the taper setting, then use the maker's calculator ([prior 5](guide/prior-5.md)) |
 | 6, 7, 8 | Shrunk to jobs 6, 3 (with 2) and 4 |
-| 9 | Split into jobs 7 and 10 and the silence check |
+| 9 | Split into job 7, the silence check and the late supply cut (below) |
 | 10 | Shrunk to job 9 |
 | 11 | **Dropped.** Eight cells cover slow walking, stairs and crouching. Add peak voltage and power counters to later runs instead |
 | 12, 13, 14 | Jobs 11, 14 and 13 |
 | 15 | Waits until somebody chooses how gentle the fingers must be |
 
-**Just outside the 15:** a stop wire that flickers for 0.1 ms, a ground shift between boards, a stop board whose program hangs, and a stiffer floor in the push study.
+**Third edition's job 10, "does a late supply cut itself topple the robot?"**, made room for the two-joint arm. It is heavy and must wait for job 7 and the silence rule. Its text is card 9c of [prior 9](guide/prior-9.md).
+
+**Just outside the 15:** which rule is best when all orders stop ([two joints](wave3/twojoints/SECOND.md), card R2, heavy), a frozen tilt sensor in mid step ([tilt](wave3/tilt/SECOND.md)), a stop wire that flickers for 0.1 ms, a ground shift between boards, a stop board whose program hangs, and a stiffer floor in the push study.
 
 ## What this page does not show
 

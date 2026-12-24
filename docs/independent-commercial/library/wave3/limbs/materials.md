@@ -1,5 +1,7 @@
 # Which limbs open robots use, and what broke
 
+> **Overridden in part.** The [report](REPORT.md) and the [count of second opinions](SECOND.md) replace the design advice and headline figures here where they differ.
+
 **Use a wide aluminium tube or bolted aluminium plates for the 10 to 60 N·m joints. Spend the design effort on the ends.** In the reports we found, breaks sat at studs, brackets, mounts, feet and screws. None describes a tube that snapped in the middle.
 
 **Two warnings about the obvious alternatives:**
@@ -114,7 +116,7 @@ The robot model gives each upper arm 0.6 kg of structure over 0.27 m (`openstack
 - Value: 0.7 mm with continuous carbon fibre, 1.7 mm and 3.8 mm for two short-fibre nylons, after 1,600 h. Aluminium: almost none.
 - Conditions: 42.08 kg at 292 mm, which is 42.08 × 9.81 × 0.292 = 120 N·m, at 25 °C and 37 % infill.
 - Mass of the same beam: 3.53 kg in aluminium, 0.61 to 0.66 kg printed.
-- Source: [Tsukamoto and others, 2024](https://t2r2.star.titech.ac.jp/rrws/file/CTT100910166/ATD100000413/), Tables I and II, section VI. Type: measured. Confidence: high.
+- Source: [Tsukamoto and others, 2024](https://t2r2.star.titech.ac.jp/rrws/file/CTT100910166/ATD100000413/), section VI for the sag; Table I for the weights. Type: measured. Confidence: high.
 - **In fairness to printing:** our steady load is 17.3 N·m, a seventh of that. If sag follows load in a straight line (an assumption), 3.8 mm becomes about 0.5 mm for that beam.
 - Affects: [printed gears](../../openmech/printed.md), finding 8, which already uses this test.
 

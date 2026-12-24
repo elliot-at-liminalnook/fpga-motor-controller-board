@@ -1,5 +1,7 @@
 # Ground shift between 24 drives and the computer: keep plain CAN FD, and guard the minus wire instead
 
+> **Later checks changed some proposals on this page.** Where they differ, [SECOND](SECOND.md) and [REPORT](REPORT.md) win. Keep the CAN ground wire until the open-minus test, so change 1 below is not adopted. An open minus without a CAN ground does end the health pulses in some cases.
+
 **Keep plain CAN FD on the robot. In normal work our grounds should differ by about half a volt, and the drives' bus chips accept several volts.** By hand, the worst normal shift is 0.50 V on a heavy branch, or 1.0 V between two limbs. The receivers work to ±12 V.
 
 **The real danger is a drive whose power minus wire opens or loosens.** Its current then returns through the thin ground wire in the CAN cable, or through our stop board's signal wires. By hand the bus keeps working, so nobody is told while a small connector overheats.
@@ -54,7 +56,7 @@ These are proposals.
 
 **C. Current in a CAN ground wire, everything healthy**
 
-- Assume 1 m of 24 AWG (0.205 mm²): 84 mΩ. Four small contacts at 10 mΩ: 40 mΩ. Total 124 mΩ. The 10 mΩ is unverified.
+- Assume 1 m of 24 AWG (0.205 mm²): 84 mΩ. Four small contacts at 10 mΩ: 40 mΩ. Total 124 mΩ. The 10 mΩ is the JST PH figure for new contacts.
 - 0.44 V / 0.124 Ω = **3.5 A** at the heavy peak, in a signal wire. While holding still it is about 10 mA.
 
 **D. Minus wire open, CAN ground fitted**
@@ -137,7 +139,7 @@ These are proposals.
 
 **9. ODrive users report the same pattern.**
 - Value: one user counted over 20 lost drives in 8 months, 5 of them during CAN work, with burns near the CAN chip. The computer ran from a separate mains adapter. Responders suspected a missing minus that left the CAN chip as the only ground path.
-- Source: [thread 7959](https://discourse.odriverobotics.com/t/can-bus-trouble/7959), October 2021. In [thread 9043](https://discourse.odriverobotics.com/t/isolated-can-bus-layout-with-6xodrives-and-2xbatteries/9043) a member tells a 12-motor quadruped builder to join the battery minus wires and leave CAN grounds open, and a developer agreed with the general approach.
+- Source: [thread 7959](https://discourse.odriverobotics.com/t/can-bus-trouble/7959), October 2021. In [thread 9043](https://discourse.odriverobotics.com/t/isolated-can-bus-layout-with-6xodrives-and-2xbatteries/9043) a member tells a 12-motor quadruped builder to join the battery minus wires and leave CAN grounds open, but the next reply, from the person asked for a second view, says to join all logic grounds at one point. (Corrected.)
 - Type: user reports. Confidence: medium that it happens, low on cause. That user also swapped cables under power.
 
 **10. USB is hurt too, when mains equipment joins in.**
@@ -157,7 +159,7 @@ These are proposals.
 - Value: the 2026 FRC inspection list asks for over 120 Ω between either battery post and the frame. FTC allows one grounding strap to the frame, with a resistor that limits current if a live wire touches it.
 - Source: [2026 FRC checklist](https://firstfrc.blob.core.windows.net/frc2026/Manual/2026FRCInspectionChecklist.pdf), rule R611; [FTC static guide](https://ftc-docs.firstinspires.org/hardware_and_software_configuration/configuring/managing_esd/managing-esd.html). FRC's [CAN wiring page](https://frcdocs.wpilib.org/en/latest/docs/hardware/hardware-basics/can-wiring-basics.html) shows two wires and mentions no ground.
 - Type: competition rules. Confidence: high for the rules. They run at 12 V.
-- **The other choice:** drive maker [Vertiq](https://iqmotion.readthedocs.io/en/latest/tutorials/motor_noise_debugging.html) bonds motor bodies to power ground, because that removed motor noise from CAN in its bench test. It puts a fuse or PTC in that path. So a floating frame may cost us noise.
+- **The other choice:** drive maker [Vertiq](https://iqmotion.readthedocs.io/en/latest/tutorials/motor_noise_debugging.html) bonds motor bodies to power ground, because that removed motor noise from CAN in its bench test. It advises a fuse or PTC in that path, but shows no test with one. So a floating frame may cost us noise.
 
 **13. An isolator would not slow the bus.**
 - Value: the ISO1042 needs at most 215 ns there and back, against 210 ns for the TCAN1057A, at normal logic voltages. It works at ±30 V common mode and passes 5 Mbit/s.
@@ -183,7 +185,7 @@ These are proposals.
 - **Any moteus damage traced to a ground fault.** Two searches found none. We did not read the maker's chat server or go through its issue list.
 - **Real cable lengths and routing.** All sums scale with our 1 m.
 - **Contacts after wear.** 1.2 mΩ is for new contacts. See [wear](wear.md).
-- **JST PH current and contact ratings.** Search summaries say 2 A and 10 mΩ. We could not open the sheet, so treat both as unverified.
+- **JST PH contacts after wear.** The [sheet](https://cdn.sparkfun.com/assets/0/e/f/7/2/ePH.pdf) gives 2 A with 24 AWG and 10 mΩ when new.
 - **How a moteus behaves when its ground rises slowly.** It may reset, fault or be damaged.
 - **An open minus while the joint is being driven by its load.** The motor can then feed the drive ([WATCHER](../../topics/WATCHER.md), line 122, for the plus wire). We did not work this out.
 - **Whether two-wire CAN is quiet enough at 5 Mbit/s here.** See [noise](noise.md) for coupling.
@@ -257,5 +259,5 @@ These are proposals.
 - endless-sphere thread 69381, "damage of vescs connected by can bus" (access refused).
 - electric-skateboard.builders threads 49818 and 70441 (no connection).
 - TI forum threads 1481840 and 1029925 (refused).
-- JST PH sheet, from the maker and three other hosts.
+- JST's own copy of the PH sheet. We later read it on a parts seller's server.
 - ISO 11898-2 and ISO 21780. We quote them only through ST and TI.

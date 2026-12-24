@@ -77,7 +77,7 @@ F = finding number in that file. "Upheld" means that we opened the source and fo
 | Sum 1: a 118 ms lock drops the hand 156 mm | Upheld as arithmetic | It holds only if 118 ms is the falling time. The file's own card A finds about 3 ms for the bare pin. Do not use 156 mm as a prediction |
 | Contradiction: `places.md` 274, no maker publishes pin brake data | Upheld, partly | A time and a side load are published. Torque and mass are not |
 | F1: 90 N·m home-made disc brake | Upheld as a user report | [Page](https://hackaday.io/project/169807), no test method |
-| F1: "at a joint", 120 mm housing, builder names wear as a possible problem | **Corrected** | It is a milling machine's turning axis. The 120 mm is a cube around the whole assembly. The builder does **not** expect much wear, but says he may be wrong |
+| F1: "at a joint", 120 mm housing, builder names wear as a possible problem | **Corrected** | It is for the rotary axis of a machining centre. The 120 mm is a cube around the whole assembly. The builder does **not** expect much wear, but says he may be wrong |
 | F2: wrap spring held 48, 50, 50 and 63 N·m; 711 g; $180; 4° shift | Upheld | [Thesis](https://digital.wpi.edu/downloads/g732dc43p?locale=en), pp. 65 to 68. It says that the solenoid **disengages** the brake, so the fail-safe reading is right |
 | F4: magnet brake 1.39 N·m, theory 1.55 | Upheld | [Paper](https://ms.copernicus.org/articles/13/687/2022/), 5.3, through a page tool. No closing time is given |
 | F8: over 1,000 stops for the 2018 latch | Upheld as second-hand | The [guide](https://humanoid.guide/humanoid-robot-joint-brakes/) says so. The paper stayed closed to us too |
@@ -133,7 +133,7 @@ F = finding number in that file. "Upheld" means that we opened the source and fo
 4. `brake.md`: add 26 ms as a specification, and soften the row on `parts.py`. Card B is still worth running; add 26 ms to its list.
 5. Carry none of the four errors into the main pages.
 
-**One question for the coordinator.** The Kendrion sheet carries the footer "[Internal]", although the maker serves it from its public site. We treated it as public. Decide whether that fits our rule.
+**The Kendrion sheet's "[Internal]" footer.** The maker serves the sheet from its public site, so it may be cited.
 
 ## What we did not check
 

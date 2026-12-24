@@ -2,22 +2,22 @@
 
 All read on 2026-12-23. **Nothing was saved under `docs/datasheets`**: every source is a link or a project page.
 
-**Who opened it.** **F**: opened again for the final report. **V**: opened by the reviewer. **R**: opened by a researcher. The V and R marks come from their pages, not from our own check. † means read only through a summarising page reader, so check the page before quoting it.
+**Who opened it.** **C**: opened again as text for the citation correction. **F**: opened again for the final report. **V**: opened by the reviewer. **R**: opened by a researcher. The V and R marks come from their pages, not from our own check. † means read only through a summarising page reader, so check the page before quoting it.
 
 ## Used in the report
 
 | Source | Part | What it supports | Opened | Evidence type |
 |---|---|---|---|---|
-| [NASA-STD-5020B](https://standards.nasa.gov/sites/default/files/standards/NASA/B/0/2021-08-06-nasa-std-5020b_final.pdf) | Eq. 4 and 5, pp. 22 to 23; Table 3, p. 25; 4.4.6, pp. 34 to 35; A.10, pp. 73 to 75 | Preload scatter, friction limits 0.10 and 0.20, no simple formula for a twisting load | F, V, R as text | Standard |
-| [NASA-STD-5001B, change 3](https://standards.nasa.gov/sites/default/files/standards/NASA/B-w/CHANGE-3/3/2022-10-24-NASA-STD-5001B-w-Change-3-Approved.pdf) | Table 1, p. 18; Table 2, p. 19 | Factor 1.25 on yield | V, R | Standard |
-| [Yahr, 6061-T6 fatigue curves](https://digital.library.unt.edu/ark:/67531/metadc1385799/m2/1/high_res_d/10157028.pdf) | Table 1 and the text on Figs. 1 to 6 | Allowed stress per cycle count; the cut of 2 on stress or 20 on cycles | F, V, R as text | Fit to measured data |
+| [NASA-STD-5020B](https://standards.nasa.gov/sites/default/files/standards/NASA/B/0/2021-08-06-nasa-std-5020b_final.pdf) | Eq. 4 and 5, pp. 22 to 23; Table 3, p. 25; 4.4.6, pp. 34 to 35; A.10, pp. 73 to 75 | Preload scatter (eq. 5 for slip, eq. 4 for separation-critical joints and fatigue); friction limits 0.10 and 0.20 (p. 35); the simple slip formula does not cover a twisting load, but a screw-by-screw check does (eq. 86, p. 74) | C, F, V, R as text | Standard |
+| [NASA-STD-5001B, change 3](https://standards.nasa.gov/sites/default/files/standards/NASA/B-w/CHANGE-3/3/2022-10-24-NASA-STD-5001B-w-Change-3-Approved.pdf) | Table 1, p. 18; Table 2, p. 19 | Factor 1.25 on yield when the flight part itself is tested ("protoflight"); 1.0 when a separate test part is used ("prototype") | C, V, R | Standard |
+| [Yahr, 6061-T6 fatigue curves](https://digital.library.unt.edu/ark:/67531/metadc1385799/m2/1/high_res_d/10157028.pdf) | Table 1 and the text on Figs. 1 to 6 | Allowed stress per cycle count, with no average stress and with the largest; the cut of 2 on stress or 20 on cycles | C, F, V, R as text | Fit to measured data |
 | [Aluminum Association, Table 12.1](https://www.aluminum.org/sites/default/files/2022-12/Table_12.1.pdf) | Rows 6061, 6063 | Guaranteed yield of tube grades | V, R | Industry limits |
 | [TALOS hips, arXiv 2210.15205](https://arxiv.org/pdf/2210.15205) | II-C, VI-B, VI-C | 4,900 and 2,180 N·m/rad | V, R | Measured, one robot |
-| [Atalante, IROS 2020](https://cas.minesparis.psl.eu/~petit/papers/iros2020/main.pdf) | Text after the linear spring model (eq. 3) | A linear spring fits badly; fitted value changes with pose and prototype | F, V, R as text | Authors' statement on tests |
+| [Atalante, IROS 2020](https://cas.minesparis.psl.eu/~petit/papers/iros2020/main.pdf) | Section II; section III-A | The bending sits at the joints, not in the structure. A linear spring fits badly; the fitted value changes with pose and prototype. **No evidence about limbs, so the report no longer uses it** | C, F, V, R as text | Motion capture and the authors' statement |
 | [Handbook of Robotics, ch. 11](https://www.diag.uniroma1.it/~labrob/pub/papers/Springer_HB_Robotics_2Ed_Chap_11.pdf) | Text after eq. 11.23 | Loop speed below one third of the shake frequency | V, R | Textbook rule of thumb |
-| [Padua, IFIT 2022](https://www.research.unipd.it/retrieve/fbd4ac3c-be56-463c-8844-4ef6f786642e/IFIT%202022%20-%20A%20Modal%20Approach%20for%20the%20Identification%20of%20Joint%20and%20Link%20Compliance%20of%20an%20Industrial%20Manipulator.pdf) | Tables 3 and 4 | Damping of 2.1 to 3.4 % | V, R | Measured, one industrial arm |
+| [Padua, IFIT 2022](https://www.research.unipd.it/retrieve/fbd4ac3c-be56-463c-8844-4ef6f786642e/IFIT%202022%20-%20A%20Modal%20Approach%20for%20the%20Identification%20of%20Joint%20and%20Link%20Compliance%20of%20an%20Industrial%20Manipulator.pdf) | Tables 3 and 4 | Damping of 3.4, 2.1 and 3.4 % for joints 1 to 3 (Table 3) | C, V, R | Measured, one industrial arm |
 | [PM01 falls and pads, arXiv 2601.02857](https://arxiv.org/pdf/2601.02857) | Impact, joint and whole-body fall sections | Damage bare and padded | V, R | Measured by the pad's developers |
-| [IEEE Spectrum on airbags](https://spectrum.ieee.org/airbags-could-protect-humanoid-robots-from-catastrophic-falls)† | Whole article | 82 to 113 g on a stand-in, about 60 g with pads, about 23 g with an airbag; bent neck link on the real robot | F | Press report of measurements. The stand-in's mass and floor are not given |
+| [IEEE Spectrum on airbags](https://spectrum.ieee.org/airbags-could-protect-humanoid-robots-from-catastrophic-falls)† | Whole article | 82 to 113 g on a stand-in (padding not stated), about 60 g with pads, about 23 g with an airbag; bent neck link on the real robot | C†, F | Press report of measurements. The stand-in's mass and floor are not given |
 | [Survey of humanoid falls, Subburaman 2023](https://elib.dlr.de/195344/4/J17__Subburaman__2023__RAS.pdf) | Section on controlled falls | 80 g cut to 22 g; minor neck and electronics damage | F, searched text | Survey repeating the same Japanese tests; **not an independent measurement** |
 | [PANDORA lower body](https://doi.org/10.1017/S0263574723000395) | 6.1 and Fig. 20 | Printed pelvis split along layers | R | User report and computer stress model |
 | [Easy Composites, 60 mm tube](https://easycomposites.co.uk/60mm-woven-finish-carbon-fibre-tube)† | Table and questions | 64 GPa, 408.5 g/m, not for twist | V, R | Maker's specification |
@@ -26,12 +26,12 @@ All read on 2026-12-23. **Nothing was saved under `docs/datasheets`**: every sou
 
 | Source | What it supports | Opened | Evidence type |
 |---|---|---|---|
-| [SafeFall, arXiv 2511.18509](https://arxiv.org/pdf/2511.18509), Table IV | 3.1 kN mean contact force, smaller robot | V, R | Simulation |
+| [SafeFall, arXiv 2511.18509](https://arxiv.org/pdf/2511.18509), Table IV | Peak contact force per fall, averaged over trials: 3.1 kN, with a spread of 2.4 kN; smaller robot holding its default pose | C, V, R | Simulation |
 | [Rebora and Vernassa](https://www.mdpi.com/1996-1944/13/6/1331)†, Table 2 | Stress at a hole, 3.08 and 3.03. We asked again: the reader found no statement of which cross-section is meant. The factor rises above 3 as the hole grows, which fits the tube without its hole | F, V, R | Fit to computed stress |
 | [MIT stress notes](https://web.mit.edu/course/3/3.11/www/modules/airy.pdf) | Factor 3 at a small hole in a wide plate | R | Textbook |
-| [6061-T6 sheet](https://www.aerospacemetals.com/wp-content/uploads/2023/06/Aluminum-6061-T6-6061-T651.pdf) | Bearing yield 386 MPa, a **typical** value; about 337 scaled to guaranteed | V, R | Maker's specification |
-| [Tsukamoto 2024](https://t2r2.star.titech.ac.jp/rrws/file/CTT100910166/ATD100000413/), Tables I and II | Sag of printed beams in 1,600 h | V, R | Measured |
-| [KUKA arm, ICINCO 2014](https://www.scitepress.org/Papers/2014/50987/50987.pdf), section 4 | Links matter less than joints in a stiff arm | R only | Measured |
+| [6061-T6 sheet](https://www.aerospacemetals.com/wp-content/uploads/2023/06/Aluminum-6061-T6-6061-T651.pdf) | Bearing yield 386 MPa at an edge distance of twice the pin; not a guaranteed value; about 337 scaled to the guaranteed yield | C, V, R | General data sheet hosted by a metal seller; its Aluminum Association data are marked not for design |
+| [Tsukamoto 2024](https://t2r2.star.titech.ac.jp/rrws/file/CTT100910166/ATD100000413/), section VI, results text | Sag of printed beams in 1,600 h: 0.7, 1.7 and 3.8 mm | C, V, R | Measured |
+| [KUKA arm, ICINCO 2014](https://www.scitepress.org/Papers/2014/50987/50987.pdf), section 4 | Joints alone explain 84 % of the bend, joints and links 95 %. The authors say links cannot be neglected | C, R | Measured |
 | [UR5e, ICINCO 2019](https://www.scitepress.org/Papers/2019/78345/78345.pdf), Tables 1 and 2 | Shake after a planned stop | V, R | Measured |
 | [Blue arm](https://arxiv.org/pdf/1904.03815), V-C | Joint chain stiffness, overshoot | V, R | Measured |
 | [ARMADA](https://ar5iv.labs.arxiv.org/html/2502.16908)†, III-C | Its bending is computed, not measured | V, R | Computer stress model |

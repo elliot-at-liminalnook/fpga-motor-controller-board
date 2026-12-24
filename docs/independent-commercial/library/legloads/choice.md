@@ -1,5 +1,7 @@
 # Which gear ratio and cell count cover the legs?
 
+> **Partly overtaken, 2026-12-23.** [REPORT](REPORT.md) and [SECOND](SECOND.md) override this page. Fallen here: "at least 50% speed to spare", "a catching step decides the cell count", raising 60 A to 70 A, "full, nine is slower" and "published legs are built faster than ours".
+
 **Keep 15:1. For walking, stairs, sitting down and standing up, eight cells are enough at the knee, with at least 50% speed to spare.** That holds on a bad day, with each human movement's highest torque and highest speed put at the same instant and scaled to our 43.5 kg robot. If speeds are also raised 13% for our shorter leg, about 35% is left.
 
 **A catching step decides the cell count.** A mild one has 23% to spare on eight cells. A hard one, near the limit of what a young man recovers from, peaks near 14 rad/s with almost no torque. On a nearly empty bad day eight cells miss that by 5%, and nine pass by 7%. Eight cells pass too while each cell holds 2.9 V or more under load.

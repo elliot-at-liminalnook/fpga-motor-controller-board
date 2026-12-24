@@ -1,5 +1,7 @@
 # Which motions tell a joint's numbers apart
 
+> **Read first:** this is the first draft of the research. The [report](REPORT.md) and the [count of second opinions](SECOND.md) correct it and win where they differ. Fallen there: the gentle sweep in place of quick strokes, the one-minute minimum and the locked push for play.
+
 **No single motion does it. Use four short tests, each of which hides all but one or two numbers:** the bare motor, a weighed arm moved slowly both ways, a gentle sweep of rising speed, and a push against a locked output. Published work that skipped this order found wrong numbers that still copied the recorded motion well.
 
 **A good match is not proof.** In one study two sets of numbers matched the recording equally well, and one set was far off ([F1](#findings)). In another the "motor inertia" of a real leg came out four times too high, probably mostly because the leg itself had been modelled too light (F3).
@@ -8,7 +10,7 @@
 
 1. **Swap most of our quick strokes for a gentle sweep** of ±0.1 rad from 0.1 to 3 Hz, arm hanging. By hand it reaches two thirds of the acceleration with a tenth of the motion energy.
 2. **Record for at least a minute.** Our bench plan moves for about 6 s. Our own calibration page says 5 s was not enough on servos.
-3. **Measure delay on its own first.** By hand, 3 ms of unnoticed delay makes the motor's rotor look 36% too light.
+3. **Measure delay on its own first.** By hand, 3 ms of unnoticed delay in the drive's own speed signal makes the rotor look 36% too light. A late order makes it look too *heavy* ([review](REVIEW.md#the-delay-sum)).
 
 Nothing here argues for a custom drive. These limits come from mechanics and sensors, not from the drive.
 
@@ -198,7 +200,7 @@ The sweep shows 35.5 ÷ 53 = 67% of the acceleration with 0.55 ÷ 6.0 = 9% of th
 
 **F13. Fitting on walking data can hide errors in the wrong place.**
 - Value: with a 4.7 kg load on a quadruped, the fitted body inertia rose more than the load can explain. The authors suspect mixed-up parameters. Even so, real task errors fell by 27 to 63% against an untuned model.
-- Source: [arXiv 2505.14266](https://arxiv.org/abs/2505.14266), results and appendix.
+- Source: [arXiv 2505.14266](https://arxiv.org/html/2505.14266), appendix A.5 and Table 9 for the fitted numbers, results for the task errors.
 - Type: measured. Confidence: medium. **It cuts both ways:** wrong numbers can still make a better controller for the same kind of motion. They are unsafe for stop distances, which are a different motion.
 - Affects: [VIRTUALJOINT](../../topics/VIRTUALJOINT.md) stop predictions.
 
@@ -232,7 +234,7 @@ The sweep shows 35.5 ÷ 53 = 67% of the acceleration with 0.55 ÷ 6.0 = 9% of th
 | `topics/BENCHDAY.md` 198 | Torque per ampere within ±1.7% | Simulation. The published field method reached ±3.3 to 8.7% (F4). The kit uses more instruments, but expect worse than 1.7% |
 | `topics/BENCHDAY.md` 199 | Rotor inertia within ±10.6% | Believable with the torque sensor in place. Without it, 9 to 28% by our sum |
 | `topics/FIRSTJOINT.md` 257 | No step measures the rotor's inertia | Still true. A bare-motor push or a sweep would. `library/reality/robots.md` line 35 asked for this first |
-| `library/reality/robots.md` card 1 (246 on) | One sweep gives rotor, both frictions and delay "after subtracting the arm" | Only if Kt is known to about 2% and the arm to 3%. Delay must be in the fit, and is better measured first: 3 ms left out of a fit on commands makes the rotor read 36% low |
+| `library/reality/robots.md` card 1 (246 on) | One sweep gives rotor, both frictions and delay "after subtracting the arm" | Only if Kt is known to about 2% and the arm to 3%. Delay must be in the fit, and is better measured first: 3 ms left out of a fit on commands makes the rotor read about 38% high |
 | `library/reality/SECOND.md` change 2 | Spin the bare motor for its drag | Agrees. **Use the same spin for rotor inertia** |
 
 ## What remains unknown
@@ -268,7 +270,7 @@ The sweep shows 35.5 ÷ 53 = 67% of the acceleration with 0.55 ÷ 6.0 = 9% of th
 - Question: does the kit notice 1, 3 and 7.5 ms of extra delay, or does it blame the rotor?
 - Why: 7.5 ms was fitted on two real robots (F3).
 - Method: add the delay to hidden machines, then run the unchanged fits.
-- Expected by hand: with commands replayed, rotor low by 12, 36 and 91%. With measured current, almost no change.
+- Expected by hand (corrected): with commands replayed, rotor high by about 12, 38 and 100%. With measured current, almost no change.
 - Would change our minds: a rotor error over 10% even with measured current.
 - Load: light to heavy. Priority: medium.
 

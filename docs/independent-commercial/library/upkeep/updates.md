@@ -2,6 +2,12 @@
 
 *2026-12-23. Reading and hand sums only. We ran no update, and we own no drives. "Code reading" means that we read the source and did not try it.*
 
+> **Corrected later. The [report](REPORT.md) counts where this page differs.**
+> - Finding 2: writing takes at least 11.8 s, or 17.5 s with read-back. The 5.7 s and 11.3 s below are bus time only.
+> - Finding 2: if the stop board hears the bus, it most likely resets the drive before anything is erased.
+> - The stop board's "update" state is for later, not for the first joint. It must also hold the neighbours in reset and let an emergency stop win.
+> - Finding 7: release 1.2.1 was since read at its tag. It has no `default_jerk_limit`.
+
 ## The answer
 
 **Treat firmware and settings as one numbered set for the whole robot. Update on the bench, one named drive at a time. Let the robot computer refuse to start unless all 24 drives and all 6 stop boards match the set.**

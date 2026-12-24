@@ -1,5 +1,7 @@
 # The drives look buyable now. The brake has no public price, and the arm motor we named is hard to find
 
+> **Superseded in part.** Read [REPORT.md](REPORT.md) first. Withdrawn here: "other makers hide prices too" (finding 5), the Teknic brake as a yardstick (finding 6), and the quote for 24 brakes of size 80 (card A). Ask for sizes 40 to 90 in types 8981 and 8982.
+
 **Most of the money is visible, but three parts can stop an order.** The mayr brake is sold by quote only. The be8108 arm motor is discontinued at one shop and out of stock at another. The 5:1 gear stage was out of stock in the maker's US and Canadian shops.
 
 | | One heavy joint | 24 joints (8 heavy, 16 arm) |

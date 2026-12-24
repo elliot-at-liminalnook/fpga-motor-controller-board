@@ -15,18 +15,20 @@ No datasheet was needed or saved for this subject, so there is no path under `do
 | Source | Part | Supports | Opened | Evidence type |
 |---|---|---|---|---|
 | Unitree [`deploy_real.py`](https://github.com/unitreerobotics/unitree_rl_gym/blob/main/deploy/deploy_real/deploy_real.py) and [`g1.yaml`](https://raw.githubusercontent.com/unitreerobotics/unitree_rl_gym/main/deploy/deploy_real/configs/g1.yaml) | `run()`, gains | Speed 0 and torque 0 ordered; no check for old data or motor faults | Twice, reader | code reading |
-| [Avis, arXiv 2106.14959](https://arxiv.org/pdf/2106.14959v1) | III, VI, Tables II, III, case APM-16682 | 165 against 5 unsafe runs; bugs in fault handling | Twice, text | others' simulation |
+| [Avis, arXiv 2106.14959](https://arxiv.org/pdf/2106.14959v1) | III, VI, Tables II, III, case APM-16682 | 165 against 5 unsafe runs, with two hours for each flight task; bugs in fault handling. The sensors announced their failure | Twice, text | others' simulation |
 | [NASA GN&C best practices](https://ntrs.nasa.gov/citations/20070032801) | Practices 18, 19 | Reversed signs, wrongly mounted sensors, a watchdog that died with its computer | Text, V. The reviewer confirmed only that the paper exists | accident reports |
 | Acosta and others, [arXiv 2110.00541v3](https://arxiv.org/pdf/2110.00541v3) | Tables II, III, V, VI, section VI-B | Fitted contact of a cube and the Cassie biped | Twice, text. Final pass read Table VI and VI-B again; the search limit of 3 s/m in Table III is from the review | measured, against fitted simulation |
 | [MuJoCo modeling](https://mujoco.readthedocs.io/en/stable/modeling.html) | Solver parameters, friction | Friction has no spring; defaults 0.02 s and 0.9 | Twice, reader | maker's specification |
 | [PolySim, arXiv 2510.01708v1](https://arxiv.org/html/2510.01708v1) | Table I | One program, 95.7% and 3.6%; success is a 0.5 m error limit | Twice, reader | others' simulation |
 | [Booster Gym, arXiv 2506.15132](https://arxiv.org/html/2506.15132) | IV-C, Fig. 8 | 9 to 12 ms from command to first change in joint position | Twice, reader. The final pass used two copies to settle the reviewer's objection | measured |
 | [Asimov 1, arXiv 2612.03747](https://arxiv.org/pdf/2612.03747) | III-B, Tables I to III | 13 ms over 5 steps, 14.3 ms by sine, trained for 0 to 25 ms | Twice, text | measured |
-| [De Stefano and others, IEEE T-RO](https://elib.dlr.de/134108/1/de_stefano_tro.pdf) | II-A, Figs. 4, 23 | Late contact adds energy | Twice, text | measured |
+| [De Stefano and others, IEEE T-RO](https://elib.dlr.de/134108/1/de_stefano_tro.pdf) | II-A, Figs. 4, 23 | Late contact adds energy | Twice, text | simulation (II-A, Fig. 4); measured (Fig. 23) |
 | [Dietz and Verl 2011, index record](https://search.isc.ac/inventory/49/3414969.htm) | Abstract only | Robot-arm brake stops simulated and compared with measurements | Twice, reader. Full text not opened | measured against simulation |
 | [ULC, arXiv 2507.06905](https://arxiv.org/html/2507.06905) | III-C, IV-D | Random delay per joint, probability 0.5, no separate test of it | Twice, reader | others' simulation |
 | [ActuatorTwin, arXiv 2612.10060](https://arxiv.org/html/2612.10060) | Table I | Mean joint error of a formula, a small mixed model and a large network | Twice, reader | measured |
-| [Flaky simulators, arXiv 2311.18768](https://arxiv.org/html/2311.18768v1) | Tables 3, 11 | Same test, other result: about 0 to 74% | Twice, reader. The end was not read | others' simulation |
+| [Flaky simulators, arXiv 2311.18768](https://arxiv.org/html/2311.18768v1) | Tables 3, 11 | Same test, other result: about 0 to 74% (Table 3). The paper's own summary says 1 to 74%. The web version prints some digits twice, so 1% shows as "11%" | Three times, reader. The end was not read | others' simulation |
+| [Berkeley Humanoid Lite, arXiv 2504.17249](https://arxiv.org/html/2504.17249) | V-A | Policy at 25 Hz | Twice, reader | maker's description of a real robot |
+| humanoid-gym [`humanoid_config.py`](https://raw.githubusercontent.com/roboterax/humanoid-gym/main/humanoid/envs/custom/humanoid_config.py) | `dt`, `decimation` | 1 ms × 10, so 100 Hz. The file's own header names BSD-3-Clause | Twice, reader | code reading |
 | [First do not fall, arXiv 2203.00316](https://ar5iv.labs.arxiv.org/html/2203.00316) | Results | Power cut to a real TALOS knee in four situations. With its reflex it stayed up in three. No comparison of fall rates | Reader, final pass only | measured, four trials |
 
 ## Our own files
@@ -34,16 +36,18 @@ No datasheet was needed or saved for this subject, so there is no path under `do
 | File | Lines or part | Supports | Opened | Evidence type |
 |---|---|---|---|---|
 | `independent/commercial/joint/outside/boards.py`; `studies/watcher/watcher.c` | 26; 39 to 62 | Stop limits, compared with the raw order | Twice | code reading |
-| `independent/commercial/studies/watchmore/rules.c` | 22 to 40 | Order-jump rule uses the ordered speed | Twice | code reading |
+| `independent/commercial/studies/watchmore/rules.c` | 22 to 42 | The order-jump rule uses the ordered speed; the torque rule uses the ordered torque | Twice | code reading |
 | `independent/commercial/vendor/moteus/fw/bldc_servo_control.h` | 283 to 292, 1365 to 1379 | A negative limit switches smoothing off; error faults | Twice | code reading |
 | `independent/commercial/openstack/twin/joint.hpp`; `bench/plant.hpp` | `mech`, `advance`; 41 to 51 | Brake law, and inner step of 50 µs at most | Twice | code reading |
 | `independent/commercial/openstack/twin/study.py`; `twin/README.md` | 75; 3, 35 to 43, 127 | No mechanical brake in the 58 scenarios | Twice | code reading |
-| `independent/commercial/joint/outside/data.py`; `PARTS.md` | 14, 15, 21, 22; 20 | Arm, rotor, gear and brake figures | Twice | estimate |
+| `independent/commercial/joint/outside/data.py`; `PARTS.md` | 11, 13 to 16, 21, 22; 20 | Rotor, gear, friction, arm and brake figures | Twice | estimate |
 | `independent/commercial/openstack/SPEC.md` | 267, 315, 370 to 372, `step.py` table | Fault table, stages, exchange step | Twice | our simulation |
 | `independent/commercial/joint/SPEC.md` | 85 | Level 0 with the program frozen | Twice | our simulation |
 | `independent/commercial/openstack/robot/README.md`; `body.cpp` | 58, 96, 103; 51 | Bullet ignores floor stiffness; body speed; floor law | Twice | our simulation |
-| `independent/commercial/openstack/path/realtime.json` | median, worst | 1.8 and 5.2 ms | Twice | our timing on a PC, no hardware attached |
-| `independent/commercial/studies/robotstop/` and `tests/test_robotstop.py` | `study.py` 35, `hand.py` 7, `plant.cpp`; 47 to 50 | Random moment, floor guess, brake ramp, what the tests compare | Twice | code reading |
+| `independent/commercial/openstack/path/realtime.json` | run `knee1`, median and worst | Age of drive replies, 1.8 and 5.2 ms. Nothing else in the load-motor sum | Twice | our timing on a PC, no hardware attached |
+| `independent/commercial/studies/package/settings.csv` | 15, 16 | Stored stiffness, 400 N·m/rad, and damping, 0.4787 N·m per turn/s at 14:1 | Correction pass | our settings |
+| `independent/commercial/studies/stepping/__init__.py` | 36, 81 | The walk's own gains | Correction pass | code reading |
+| `independent/commercial/studies/robotstop/` and `tests/test_robotstop.py` | `study.py` 35, `hand.py` 7, `plant.cpp`; 47 to 54 | Random moment, floor guess, brake ramp, what the tests compare | Twice | code reading |
 | [ROBOTSTOP](../../topics/ROBOTSTOP.md), [STEPPING](../../topics/STEPPING.md), [ENGINE](../../topics/ENGINE.md), [PACKAGE](../../topics/PACKAGE.md), [STOPBOARD](../../topics/STOPBOARD.md), [WATCHMORE](../../topics/WATCHMORE.md), [FALSESTOP](../../topics/FALSESTOP.md) | Lines named in the report | Falls, floor table, limits, stages | Twice | our simulation |
 | [ROBOTS](../../topics/ROBOTS.md), [BALANCE](../../topics/BALANCE.md), [FLEET](../../FLEET.md), [STATUS](../../STATUS.md), [OPEN-PATH](../../OPEN-PATH.md) | Parts | Survey, links, claims checked | Twice | our notes and simulation |
 | [True arm](../followup/true-arm.md) and [its count](../followup/true-arm-COUNT.md) | Arms A to C2 | Arm A, 0.70 kg·m² | Review and final pass | estimate |
@@ -72,14 +76,14 @@ No datasheet was needed or saved for this subject, so there is no path under `do
 | [arXiv 2503.01255](https://arxiv.org/html/2503.01255) | Friction helped where a network failed | A | Twice, reader | measured |
 | [arXiv 2204.03897](https://arxiv.org/abs/2204.03897), [2410.08650](https://arxiv.org/html/2410.08650v4), [2603.16683](https://arxiv.org/abs/2603.16683), [2507.00273](https://arxiv.org/abs/2507.00273), [2604.10351](https://arxiv.org/abs/2604.10351) | Gear friction, play, simulator settings | A | Reader, once | published method or test |
 | [MathWorks, gear with backlash](https://www.mathworks.com/help/sdl/ug/gear-with-backlash.html) | Bounce model takes longer steps | A | Reader | vendor claim |
-| [Patent US 11633858](https://patents.google.com/patent/US11633858B2/en), [DLR braking](https://elib.dlr.de/93352/1/hfr2014_braking.pdf) | Brake-stop simulation, stops of springy joints | A | Reader | patent; published simulation |
+| [Patent US 11633858](https://patents.google.com/patent/US11633858B2/en), [DLR braking](https://elib.dlr.de/93352/1/hfr2014_braking.pdf) | Brake-stop simulation, stops of springy joints | A | Reader; DLR also as text | patent; measured on a robot arm with imitated springiness |
 | [Go1 Air thesis page](https://github.com/RyuSangSoo/legged-robot-portfolio) | Gain from fitting a joint | A | Reader | user report |
 | [Timperley and others 2018](https://www.clairelegoues.com/assets/papers/TimperleyCrashing2018.pdf) | 10 of 228 bugs needed hardware | V | Twice, text | bug count |
 | [What happened at the DRC](http://chenggang-liu.com/publications/jfr-what.pdf) | Bugs missed by long testing | V | Twice, text | user reports |
 | Schiaparelli inquiry, [copy](https://destination-orbite.net/documentations/1567260317467-ESA_ExoMars_2016_Schiaparelli_Anomaly_Inquiry.pdf); [ESA page](https://exploration.esa.int/web/mars/-/59176-exomars-2016-schiaparelli-anomaly-inquiry) | One wrong input defeats many random runs | V | Copy as text. ESA's own file failed | accident report |
 | [Aerospace America on Starliner](https://aerospaceamerica.aiaa.org/boeing-starliner-error-would-have-been-caught-with-expanded-testing/), [NASA test lessons](https://ntrs.nasa.gov/citations/20180003229) | Long end-to-end tests | V | Reader; text in part | maker's statement; report |
 | [MultiSim, arXiv 2503.08936](https://arxiv.org/html/2503.08936v2) | About 47% of failures repeat in another simulator | V | Twice, reader | others' simulation |
-| [FT-WBC, arXiv 2606.24466](https://arxiv.org/pdf/2606.24466) | A Go2 with an arm stayed up in 14 to 20 of 20 tries. The method of making the fault is not described | V, C | Three times | measured |
+| [FT-WBC, arXiv 2606.24466](https://arxiv.org/pdf/2606.24466) | A Go2 with an arm stayed up in 14 to 20 of 20 tries (Table 3). Faults were made in software: joint torque scaled down, or the ordered angle held within 0.05 rad (Appendix C) | V, C | Three times | measured |
 | [arXiv 2612.11498](https://arxiv.org/html/2612.11498) | Real success 23 points below simulated | V | Twice, reader | measured |
 | [arXiv 2608.07328](https://arxiv.org/html/2608.07328), [FailBench 2608.05313](https://arxiv.org/pdf/2608.05313), [survey 2004.07368](https://arxiv.org/pdf/2004.07368), [2405.20013](https://arxiv.org/pdf/2405.20013v2.pdf) | How others test faults and pushes | V | Reader or text in part | others' simulation; survey |
 | [Beschi and others](https://iris.unibs.it/retrieve/ddc633e3-7ad8-4e2e-e053-3705fe0a4c80/AMM.783.43.pdf) | Two-motor bench | V | Text, five pages | published bench |

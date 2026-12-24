@@ -53,7 +53,7 @@
 
 ## Changes that fell
 
-- **"No motion orders from the network":** 1 of 3. A keyword search of `openstack/` found no network input..
+- **"No motion orders from the network":** 1 of 3. A keyword search of `openstack/` found no network input.
 - **`joint-mechanics.md:87` as a contradiction:** the smaller filter matters little (2 votes).
 
 ## Undecided

@@ -1,5 +1,7 @@
 # Noise on the health, stop and reset wires
 
+> **Later checks changed some proposals on this page.** Where they differ, [SECOND](SECOND.md) and [REPORT](REPORT.md) win. The differential health pair fell, unless the measured cable coupling is strong.
+
 Written 2026-12-23 by reading only. Nothing was built, run or measured by us. "Estimate" means hand arithmetic, shown here.
 
 ## Answer
@@ -29,7 +31,7 @@ Written 2026-12-23 by reading only. Nothing was built, run or measured by us. "E
 ## What it would change in our design
 
 1. **Add a firmware option that sends health through the RS-422 chip on n1 and x1.** The pin we chose already feeds that chip. Our patch refuses this today.
-2. **On c1, change the health level every second control step.** The longest quiet spell then grows from 0.103 to about 0.136 ms. The board's timer may act from 0.17 ms, so the room shrinks. Recheck it.
+2. **On c1, change the health level every second control step.** By hand the longest quiet spell grows from 0.0587 to about 0.092 ms. The board's timer may act from 0.17 ms. (Corrected: 0.103 ms belongs to the x1.)
 3. **Read the stop pin at two moments inside each control step.** Demand "high" at both, in two steps in a row.
 4. **Decide what a short gap in the pulses does.** As simulated, the board closes the brake for good after 0.23 ms. The false-stop count assumed 3 ms.
 5. **Drop "a receiver that checks the rate" as the main defence.** Motor noise has nearly the same rate as health.
@@ -61,7 +63,7 @@ Written 2026-12-23 by reading only. Nothing was built, run or measured by us. "E
 **4. A drone-arm test shows that differential wiring alone is not a cure. Grounding the motor body was.**
 - Value: the frame moved about ±2.5 V, and spikes showed on both CAN wires. They vanished once each motor body was tied to power ground. Tying the frame at one far point left the spikes.
 - Conditions: 1 m carbon tubes. Supply voltage and error counts not given. Shielded pair was advised, not tested.
-- Source: [IQ Motion Control tutorial](https://iqmotion.readthedocs.io/en/latest/tutorials/motor_noise_debugging.html), figures 4 to 9 (page summary read, not the plots).
+- Source: [Vertiq tutorial](https://iqmotion.readthedocs.io/en/latest/tutorials/motor_noise_debugging.html), figures 4 to 9 (page summary read, not the plots). A fuse in the bond is advice only (figures 10 to 15).
 - Type: measured by a vendor. Confidence: medium.
 - Affects: topics/STOPBOARD.md. Bonding the motor body belongs in the wiring rules. The [grounds page](grounds.md) covers ground paths.
 
@@ -106,7 +108,7 @@ Written 2026-12-23 by reading only. Nothing was built, run or measured by us. "E
 **10. The single health wire has little room for ground shift.**
 - Value: a c1 pulse arrives at 2.18 V. The receiver needs 1.92 V at a 3.0 V supply, or about 2.08 V at 3.3 V ([watching](../stopboards/watching.md), item 29). At the x1's rate the pulse is 2.54 V.
 - Hand, at 3.3 V and for a drive that gives only 3.0 V: 0.10 V left on c1 and 0.46 V on x1. At 5 % high supply (2.17 V) it is 0.01 and 0.37 V. With a 10 % larger capacitor as well, the c1 has nothing left.
-- The grounds page estimates 0.19 to 0.25 V of shift on one metre of loaded return wire.
+- The grounds page estimates up to 0.50 V of shift with contacts and heat. While braking, a later check gives the x1 0.16 to 0.26 V of room ([SECOND](SECOND.md)).
 - Type: our simulation and estimate. Confidence: medium.
 - Affects: topics/STOPBOARD.md, which gives a ground limit only for the reset lead.
 
@@ -228,7 +230,7 @@ Written 2026-12-23 by reading only. Nothing was built, run or measured by us. "E
 
 **6. Does half the pulse rate rescue the c1?**
 - *Method:* rerun `studies/stopspec/circuits.py` with 66.7 µs between edges, at 3.0, 3.3 and 3.47 V.
-- *By hand:* 2.54 V against 2.08 to 2.17 V. Longest quiet spell about 0.136 ms against 0.17 ms.
+- *By hand:* 2.54 V against 2.08 to 2.17 V. Longest quiet spell about 0.092 ms against 0.17 ms.
 - *Would change our minds:* a quiet spell over 0.17 ms in the emulator.
 - *Load:* light. *Priority:* medium.
 

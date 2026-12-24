@@ -1,5 +1,7 @@
 # How a robot knows that a foot carries weight
 
+> **Read with [REPORT](REPORT.md) and [SECOND](SECOND.md), which win where they differ.** Sole load cells are a later step, not a condition for the first version.
+
 **Use three things we already have, and add one cheap sensor per sole before trusting "both feet down".**
 
 1. **On healthy legs, estimate the load from knee torque, and check it against the plan and the pose.** By hand, this tells "about half the weight" from "none" on our robot. It cannot replace the plan alone: in one published test a simple torque threshold did worse than the walking clock.

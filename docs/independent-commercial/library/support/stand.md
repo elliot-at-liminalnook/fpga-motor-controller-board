@@ -2,6 +2,12 @@
 
 *2026-12-23. Reading and hand sums only. Nothing was built or measured. Not a safety assessment.*
 
+*Superseded in part.* [SECOND.md](SECOND.md) and [REPORT.md](REPORT.md) rule where they differ:
+- The TR76-46 is **not** a pad for a 60 A runaway. The pad table below leaves out the push during the squeeze.
+- The forces in finding 3 are averages. Peaks are about 3 times higher. The torque sensor, safe to 120 N·m, is weaker than the gear.
+- The strap with 10 mm of slack is withdrawn. It goes tight before the arm reaches its stop.
+- 5° is for holding and lowering tests only.
+
 ## The answer
 
 **Assume the brake fails every time, and build the stand so that this is dull.** Six parts do it.
@@ -39,7 +45,7 @@
 | Pads | About 35 J each for falls. Larger if the window is wide, see the table below | |
 | Service pin | Through both plates and the arm, at 0.15 m radius, rated for 105 N·m | 105 ÷ 0.15 = 700 N |
 | Panel | 6 mm polycarbonate on all sides that face people, clamped at all edges in a metal frame | Findings 5 and 6 |
-| Strap | From the arm, outside the coupling, to the frame. About 10 mm of slack | Finding 7 |
+| Strap | From the arm, outside the coupling, to the frame. Slack measured with the arm on the fully squeezed pad, and set again each time the stop moves | Finding 7, [REVIEW](REVIEW.md) |
 
 **The arm should rest on the lower stop whenever the drive is off.** The order below is a proposal, not approved for use, and still undecided ([SECOND](SECOND.md)). To start near level, do not lift the loaded arm. With the supply unplugged and the bus near 0 V, raise the bare arm by hand, set the stop and the pin, and only then fit the weight. Then let the arm rest on the stop, take the pin out, and leave the panel closed before the supply goes on. Reverse the order to take it down.
 
@@ -60,8 +66,8 @@ An arm that is already moving brings more. At 4.7 rad/s that is 0.5 × J × 4.7�
 |---|---:|---|
 | Holding test, 5° gap, no runaway | 1.5 J | Any below |
 | Fall from level | 17.3 J | ACE TR67-40: 23 J, 40 mm stroke |
-| Runaway from hanging to a stop at 30° | 74.7 × 0.524 − 2.3 = 37 J | TR76-46: 34.5 J, 43 J as an emergency stop, 46 mm |
-| Runaway through a 20° window, downwards | (74.7 + 17.3) × 0.349 = 32 J | TR76-46 |
+| Runaway from hanging to a stop at 30° | 74.7 × 0.524 − 2.3 = 37 J, or 47 J with the squeeze | Not the TR76-46: 34.5 J, 43 J as an emergency stop, 46 mm |
+| Runaway through a 20° window, downwards | (74.7 + 17.3) × 0.349 = 32 J, or 46 J with the squeeze | Not the TR76-46. Narrow the window and lower the current |
 | Runaway at full 24 V speed | 43 to 117 J | TR100-60: 115 J, 146 J as an emergency stop, 60 mm |
 
 These rows assume that the 60 A limit still works. If it does not, only the supply's limit and the motor's top speed bound the energy. **So use the last row's pad on the outermost fixed stops.** At 0.3 m radius the arm then arrives at 16.8 × 0.3 = 5.0 m/s, exactly the pad's listed limit. That leaves no margin at 24 V. At 37.8 V it would be 7.9 m/s, far over the limit.

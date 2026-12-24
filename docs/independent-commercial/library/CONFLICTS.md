@@ -2,14 +2,14 @@
 
 **Buy no brake, output shaft or pack, draw no board and release no board program until the first ten rows below are settled.** The listed arm brakes are too weak for a straight arm. The advised shaft steel can bend. The stop board as programmed can stop healthy joints, and its reset does not lock a drive that comes back.
 
-*2026-12-23, second edition. Reading, text search and hand sums only. Nothing was run, built or measured. Every distance and count is our simulation or an estimate unless a line says otherwise. No main page was edited.*
+*2026-12-23, third edition: conflicts 1, 12 and 30 follow newer reviews. A last check added a clash to conflict 2, corrected card 10 and closed the list of drafts. Reading, text search and hand sums only. Nothing was run, built or measured. Every distance and count is our simulation or an estimate unless a line says otherwise. No main page was edited. No hardware step is approved.*
 
 **How to read this.**
 
 - **Numbers are labels, not ranks.** Other pages cite conflicts 1 to 28 and cards 1 to 6, so those keep their numbers. New ones start at 29 and card 7. The table below gives the rank.
 - "Opened" means that a source line was read for this page. Everything else rests on the review named.
 - Main pages are relative to `docs/independent-commercial/`. Library files are relative to `library/`. Code is relative to `independent/commercial/`. `fw/` is `studies/boardfirmware/fw/`.
-- Drafted replacements exist in [pages/](pages/). Where one is right, this page only points to it. **Six drafts need a correction first:** see [Drafts to correct first](#drafts-to-correct-first).
+- Drafted replacements exist in [pages/](pages/). Where one is right, this page only points to it. Six drafts once needed a correction; [they have it now](#drafts-to-correct-first).
 
 **Words.** *Health wire*: a wire on which the drive's program keeps flipping a signal while it is well. *Small guard*: a stop board with timers but no processor. *Reset lead*: a wire that holds the drive's processor in reset, which switches its transistors off. *Stop wire*: the drive lets go when this wire opens. *Branch*: a group of drives behind one supply switch. *Clamp*: a transistor and resistor that burn braking energy. *Bad day*: weak motor, hot winding, double gear friction. *Yield*: the stress at which steel stays bent. *Cold* and *hot* brake torque: up to 60 °C, and at 100 to 120 °C, where the maker takes off 30%.
 
@@ -40,30 +40,36 @@
 | "Start with the one that watches"; a plain relay "did nearly as well" | RECOMMENDATION.md:44 |
 | "Draw the logic board first" | topics/STOPBOARD.md:393 |
 | With the relay, 1 of 154 runs was bad | topics/VIRTUALJOINT.md:12, 194, 200 |
-| Draw nothing. The small guard is the first candidate, if a repaired comparison agrees | debates/relay-or-boards-FINAL.md:13, 41–44 |
+| Draw nothing. The small guard is the first candidate, if a repaired comparison agrees | debates/relay-or-boards-FINAL.md:13, 41–44 (3 votes) |
+| Draw nothing. First candidate: **one combined board**, the watching board with the guard's reset paths and latch in plain hardware. About 7 in 10 sure | specs/small-stop-board-FINAL.md, "Recommendation" (newest, one author) |
 
-**Right: the final verdict.** The relay's score hides runs in which the motor stayed on.
+**Right: draw nothing. The combined board is the first candidate for now.** The judges voted for the guard before its parts were counted. With its holes closed the guard needs 29 parts against 22 for the watching board, and it misses a drive that pushes wrongly while its pulses look healthy (specs/small-stop-board.md, first table). A comparison can still bring the guard back: at most 10 bad of 44 runs with lying pulses ([queue](QUEUE.md), job 3).
+
+**The plain relay is out in every version.** Its score hides runs in which the motor stayed on.
 
 - Opened: `joint/cases/scoring.py:35` accepts "transistors off **or** brake closed". So a motor pushing against a closed brake counts as stopped.
-- The verdict counts 28 such runs. I did not recount them. 14 + 28 = 42 bad runs of 154, against 13 with both boards.
+- There are 28 such runs. [Repair 3](repairs/03-planted-and-still-on.md) recounted them in the stored rows. So the relay turned 1 + 28 = 29 runs bad, and 14 + 28 = 42 of 154 were bad in all, against 13 with both boards.
 - Opened: `joint/cases/faults.py:46` plants "output stage ignores off" with no value, so 0. `joint/cases/more.cpp:13` reads 0 as "not broken". That fault never happened.
-- The relay row also got help from the removed board in 21 runs. By hand, 8 to 22 runs then turn bad (tests/PLAN-REVIEW.md, row 6).
-- The older one-page circuit is dropped (followup/smallest-stop-COUNT.md, 3 votes). The specification replaces it, but one stuck latch in it still disables the stop button (specs/small-stop-board-REVIEW.md, attack 1). Repair that on paper first.
+- The relay row also got help from the removed board in 21 runs. Without that help and with the fault really planted, 15 to 26 runs turn bad, by hand ([repair 4](repairs/04-relay-help.md)).
+- The older one-page circuit is dropped (followup/smallest-stop-COUNT.md, 3 votes). The specification replaces it. A stuck latch no longer disables its stop button: version 5 resets the drive by two paths that do not pass the latch (R7). The stop is then not remembered. One reviewer walked version 4 and found the two paths sound; nobody has reviewed version 5's repairs.
 
-**Change.** RECOMMENDATION 44, from "Start with the one that watches" to the end of the relay sentence: "**Draw neither board yet.** The first candidate for a loaded bench joint is a small guard without a processor, if a repaired comparison agrees. In our first comparison a plain relay left the motor switched on in 28 of 154 runs." STOPBOARD 393: "**Draw nothing yet.** The logic board comes before a joint works unwatched, once its false stops are repaired."
+**Change.** RECOMMENDATION 44, from "Start with the one that watches" to the end of the relay sentence: "**Draw neither board yet.** The first candidate for a loaded bench joint is one board that watches the joint and holds its reset paths and stop memory in plain hardware. In our first comparison a plain relay left the motor switched on in 28 of 154 runs." STOPBOARD 393: "**Draw nothing yet.** The logic board comes before a joint works unwatched, once its false stops are repaired."
 
-**Settles it:** card 1.
+**Settles it:** [queue](QUEUE.md) jobs 2 and 3, which replace card 1. Two decision lines are still in use: 10 bad of 44 there, and "14 or more runs better than the relay" in repair 4. Choose one before the run.
 
 ### 2. The health timer is too short for a healthy drive
 
 | Says | Where |
 |---|---|
 | 0.23 ms (0.17 to 0.29), and the timer "restarts on every edge" | topics/STOPBOARD.md:280, 312 |
-| The timer restarts on one direction only. Healthy flips are up to 0.103 ms apart, so 0.206 ms between usable edges. Use about 0.5 ms | stopboards/SECOND.md:15; specs/small-stop-board.md:68 |
+| The timer restarts on one direction only. Healthy flips are up to 0.103 ms apart, so 0.206 ms between usable edges. Use about 0.5 ms | stopboards/SECOND.md:15; specs/small-stop-board.md, R1 |
+| Study 24 kΩ with 10 nF: 0.235 ms, shortest 0.176 ms | wave3/emissions/SECOND.md, finding 4 (3 votes, value 2) |
 
 **Right: the library.** Opened: TI SCES586E, table 7-1. Input A triggers on a falling edge, input B on a rising edge. 2 × 0.103 = 0.206 ms, which is above the timer's 0.17 ms low end. A board built as drawn could close the brake on a healthy drive.
 
 Opened: `fw/stopboard.c:17` holds a second limit, `lapse_us = 230`. **Changing only the chip's resistor and capacitor would leave the program at 0.23 ms.** Both must move together.
+
+**Do not use the newer 24 kΩ vote.** It protects the old 0.17 ms floor, and one of its reviewers compared that floor with a gap of 0.103 ms (wave3/emissions/SECOND-3.md:37). The usable gap is 0.206 ms, so a shortest pulse of 0.176 ms can still stop a healthy drive. The larger capacitor is the good part of that vote, and 47 kΩ with 10 nF keeps it. It also stays under the 50 kΩ that one reviewer there sets as the most a damp board should have.
 
 **Change.** STOPBOARD 312: "restarts on one edge direction per input: falling on A, rising on B". STOPBOARD 280: "0.5 (0.44 to 0.55) ms, 47 kΩ and 10 nF; the same limit in the program. Not simulated yet".
 
@@ -246,6 +252,7 @@ Two later counts support subtraction in motion. With the real arm of conflict 29
 | Shoulder: at least 28 N·m | followup/true-arm-COUNT.md:13 |
 | Shoulder: at least 37 N·m cold | guide/EASY-WINS.md:66 |
 | Shoulder: mayr size 80. Elbow: size 60 | cost/SECOND.md:11 (3 votes) |
+| Elbow: size 60 of the stronger series 8982, because a braking shoulder loads the elbow | wave3/twojoints/SECOND.md, 1a (3 votes) |
 | Knee: 5.5 N·m at the motor, 82 at the joint | followup/holding-stop-COUNT.md:11 (3 votes) |
 | Knee 40 to 43 N·m, hip roll 38 to 46 | followup/brake-sizes.md:9, 32 |
 
@@ -262,7 +269,7 @@ Opened: mayr B.8981.EN p. 15 gives size 80 a nominal 4 N·m, and note 2 takes of
 
 **Legs are not decided.** The votes agree on 5.5 N·m at the knee. They split on the hip roll (cost/SECOND.md:34). The maker calls its nominal torque very likely, not guaranteed.
 
-**Change.** PACKAGE 28: "Brake: shoulder at least 37 N·m cold at the joint (candidate: mayr 8981 size 80 at 15:1). Elbow: size 60. Knee: plan room for 5.5 N·m at the motor. Hip roll: open. Buy none before the masses are fixed." ROBOTPACK 139, replace "Choose about 14 N·m" with: "14 N·m was enough in this pose only. A straight arm needs more."
+**Change.** PACKAGE 28: "Brake: shoulder at least 37 N·m cold at the joint (candidate: mayr 8981 size 80 at 15:1). Elbow: mayr 8982 size 60. Knee: plan room for 5.5 N·m at the motor. Hip roll: open. Buy none before the masses are fixed." ROBOTPACK 139, replace "Choose about 14 N·m" with: "14 N·m was enough in this pose only. A straight arm needs more."
 
 **Settles it:** card 8.
 
@@ -346,7 +353,7 @@ Opened: `joint/outside/boards.py:26` and `fw/stopboard.c:15` hold one set of lim
 | # | Conflict | Right, and why | Change, or what settles it |
 |---:|---|---|---|
 | 11 | WHERE-CUSTOM 16 and RECOMMENDATION 89: a firmware rule "cannot see" a bad current sensor. debates/drive-bought-or-reve-FINAL.md: moteus reads three currents and a sum check exists | **The verdict.** Opened: `vendor/moteus/fw/bldc_servo.cc:1019–1021` reads all three. The check was left out of the virtual joint. It misses three sensors that all read low together | Use the drafts in pages/RECOMMENDATION.md for both lines. This is the main argument for custom electronics, so run the comparison again with the check in |
-| 12 | BENCHDAY 274: a brake stop puts 84 N·m on the coupling. Later pages: 105 to 165 | **The higher figures**, by hand | Now conflict 31 |
+| 12 | BENCHDAY 274: a brake stop puts 84 N·m on the coupling. Later pages: 116 to 165 at 4.7 rad/s with a real arm | **The higher figures**, by hand | Now conflict 31 |
 | 13 | PACKAGE 26 and STOPBOARD 289: rate the clamp for 50 to 72 J. battery/SECOND.md:16 and blind/clamp-energy-COMPARE.md:5: 165 to 170 J | **The library.** One clamp may take a whole stop alone. Two routes agree | PACKAGE 26: "1.8 kW and about 170 J in one stop". The TE HSC100 is a candidate only |
 | 14 | PACKAGE 23, 136: an n1 holds 13.8 A. heat/SECOND.md:15: 9.6 A | **9.6 A, by hand.** Opened: `studies/package/heat.py:18` uses the maker's 100 A limit, not our 20 A setting | Run the heat tables again with 60, 20 and 5 A. See also conflict 35 |
 | 15 | PACKAGE 24: n1 firmware "1.1 or newer". field and open SECOND: 1.2.1 or newer | **1.2.1** for a drive as sold. Our patched drives stay on the pinned version | PACKAGE 24: "1.2.1 or newer; never below 1.1.2" |
@@ -375,14 +382,16 @@ Opened: `joint/outside/boards.py:26` and `fw/stopboard.c:15` hold one set of lim
 
 ## Drafts to correct first
 
-These are replacement sentences in [pages/](pages/) that would bring a settled mistake back.
+**All six are gone.** The drafts in [pages/](pages/) were reviewed and rewritten after this list was made. A text search of the new versions shows:
 
-1. **pages/STOPBOARD.md:45** proposes a cut after every reset "about one second later". The [final verdict](debates/switch-per-FINAL.md) says one second does not stand. Pages/ROBOTSTOP.md:32 and pages/PACKAGE.md:66 also cut after the robot steadies. Use the text in conflict 3.
-2. **pages/RECOMMENDATION.md:30** calls 8 or 9 cells open. **pages/PACKAGE.md:58** plans on 8. Use one: "plan on 8, buy none yet".
-3. **pages/STOPBOARD.md:49** adds a caution to the clamp check but leaves it active. Conflict 4 says that it must not act above 39 V.
-4. **pages/STOPBOARD.md:66** lets the arm hang "or" rest against a stop during the brake push. On a level arm pushed upward, gravity hides 1.15 of the 1.5 N·m, and a nearly dead brake passes. State the net torque at the brake.
-5. **pages/BENCHDAY.md:27** accepts an ordered push of 4.3 N·m. With cold magnets the brake gets all of it, above the maker's 4 N·m. Order less.
-6. **pages/PACKAGE.md:64** sizes the shoulder brake at 22 to 26 N·m. That is before the 30% a hot brake loses. Use 37 N·m cold, from conflict 30.
+1. **Cut "about one second later":** dropped from pages/STOPBOARD.md and pages/PACKAGE.md. The wait is open, as conflict 3 says.
+2. **8 or 9 cells:** pages/RECOMMENDATION.md and pages/PACKAGE.md both plan on 8.
+3. **Clamp check:** pages/STOPBOARD.md calls it "not usable yet" and counts only below 39 V.
+4. **Brake push at start:** left to [edit card 2](guide/apply/win-02.md).
+5. **The 4.3 N·m push:** pages/BENCHDAY.md now orders 4.0 at most. `benchday/steps.py` still orders 4.3.
+6. **Shoulder brake:** left to [edit card 3](guide/apply/win-03.md).
+
+For edits that clash with each other, use the words in the [index of page edits](pages/README.md), section 3.
 
 ## Experiment cards
 
@@ -390,7 +399,7 @@ None of these was run. "By hand" is what we expect.
 
 | Card | Question | Method | By hand | Would change our minds | Load, priority |
 |---|---|---|---|---|---|
-| 1 | Does the small guard earn its place, and should it wait before the reset? | Repair the scoring. Plant "ignores off" with value 1. Compare relay, small guard, watching board and both. Reset after 0, 3 and 45 ms. Count "motor off" separately | The small guard ends most of the 28. No wait wins for wild drives, waiting wins for frozen ones | It ends fewer than 3 more runs than the relay, or stops healthy work | heavy, 1 |
+| 1 | Does the small guard earn its place, and should it wait before the reset? **Replaced by [queue](QUEUE.md) jobs 2 and 3** | Repair the scoring. Plant "ignores off" with value 1. Compare relay, small guard, watching board and both. Reset after 0, 3 and 45 ms. Count "motor off" separately | The small guard ends most of the 28. No wait wins for wild drives, waiting wins for frozen ones | It ends fewer than 3 more runs than the relay, or stops healthy work | heavy, 1 |
 | 2 | When should a branch be cut after a reset? | Whole robot, half a leg per branch. Cut never, after 9 ms, 1 s, 3 s and only on a failed reset. Store the whole motor current | Late or no cut fells fewer robots than 9 ms | A drive whose reset failed harms its motor or moves the arm before a late cut | heavy, 1 |
 | 3 | Can the clamp check tell a stuck clamp from a working one? | Board program with recorded hard braking and a battery that refuses charge. Then a clamp stuck on. Compare the old rule with "only below 39 V" | Old rule trips at 41 A in 20 ms on healthy braking. New rule stays quiet | The new rule misses a stuck clamp, or trips on switch-off delay | light, 1 |
 | 4 | Do our moves need more than 10 rad/s? | Log joint torque and speed together in every simulated move, then on hardware | Crouches near 4 rad/s. In walking the knee has −3 to +13% to spare on a bad day | A needed move passes 10 rad/s near 35 N·m: choose nine | light, 1 |
@@ -399,7 +408,7 @@ None of these was run. "By hand" is what we expect.
 | 7 | How far does the hand go, and what does the shaft carry, with a real arm? | Repair the scoring first. Then the virtual joint with 0.70 kg·m², brakes of 60, 78 and 105 N·m, at 2, 3 and 4.7 rad/s. Log the gear torque. Lock it as a new prediction | 121 mm and 116 to 165 N·m at 4.7 rad/s. About 100 N·m or less at 2 | Under 100 N·m with the 78 N·m brake at 4.7 rad/s | light, 1 |
 | 8 | Which brakes hold a straight arm and a deep crouch, hot? | Level arm with 1 kg, drive frozen at rest and at 2 rad/s, brakes of 14, 20, 25 and 60 N·m. Then knee and hip roll with real part masses at 42, 58 and 82 | 14 slips, 20 just holds at rest. Hip roll needs 38 to 46 | 14 holds the straight arm | light, 1 |
 | 9 | Does a drive stay off after a reset through the lead? | Repair the emulator so that a pin reset sets only its own flag. Send motion orders all the time, reset, and watch the gates. Old and new patch | Old patch: motion within about 60 ms. New patch: none until "stop" | The old patch stays off | light, 1 |
-| 10 | Which path rule lets a robot walk and still catches a runaway? | Replay stored walks and count passes of 0.10, 0.22 and 0.6 rad at each joint. Then plant freezes and slips with a second rule for walking | 0.10 trips in nearly every walk | No healthy walk passes 0.10 rad | light, 1 |
+| 10 | Which path rule lets a robot walk and still catches a runaway? | Run 12 healthy walks again with a trace, because none is stored ([repair 14](repairs/14-own-walk.md)). Count passes of 0.10, 0.22 and 0.6 rad at each joint. Then plant freezes and slips with a second rule for walking | 0.10 trips in at least 7 of 12, probably nearly all | No healthy walk passes 0.10 rad | light, 1 |
 | 11 | At what ground shift does a healthy joint stop? | Board program with a shift from −1 to +1.5 V. Compare "divide by 3.3" with "divide by the drive's own 3.3 V" | First trip at 0.09 to 0.23 V, on the reset lead | No trip below 0.5 V | light, 1 |
 
 ## What this page does not cover

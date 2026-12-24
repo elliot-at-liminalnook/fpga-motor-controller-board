@@ -2,6 +2,12 @@
 
 *2026-12-23. Reading and hand arithmetic only. We have built and measured nothing. "Our choice" marks a number that no source gives.*
 
+> **Corrected later. The [report](REPORT.md) counts where this page differs.**
+> - The six-monthly check against 21.6 V is withdrawn. That limit is for a brake at its hottest. Record the release current as a trend, with the arm supported.
+> - Finding 11: the x1's own plug, XT30PW-M, is given 1,000 uses. The 100 belongs to the cable half and to a sister plug.
+> - "The choice of drive may matter less than the wiring" is withdrawn as an argument from ticket titles. Many mean steel tendons.
+> - Finding 4: do not rub the lining in before a push test. Test first, and ask mayr.
+
 ## Answer
 
 **Plan for loose screws and broken cables first, not for worn motors.** In the best public repair record we found, a 45-joint humanoid got 125 repair tickets in 2024, 60 in 2025 and 51 in 2026 so far (finding 1). Its titles are full of cables, tendons, sensors and loose joints. Gears are rarely named.
@@ -88,7 +94,7 @@ This is a **proposal** for the paper design. The basis is in the last column.
 - **Affects:** STOPBOARD start test. It supports our 8 hours as the careful end, not as a law of nature.
 
 **3. The German accident insurers say 8 hours or a shift.** Test at 1.3 times the load, by itself.
-- **Source:** [DGUV FBHM-005](https://publikationen.dguv.de/widgets/pdf/download/article/4334), table 2, item 2.2. The [brake study](../brakes/REPORT.md) covers it fully.
+- **Source:** [DGUV FBHM-005](https://publikationen.dguv.de/widgets/pdf/download/article/4334), table 2, item 2.2 (the interval) and item 2.3 (the 1.3). The [brake study](../brakes/REPORT.md) covers it fully.
 - **Type:** safety guidance for vertical machine axes. **Confidence:** high. **Affects:** STOPBOARD.
 
 **4. Our brake's maker sets no hours, and other brakes have firm ones.**
@@ -167,7 +173,7 @@ This is a **proposal** for the paper design. The basis is in the last column.
 | Gear | Grease | Source |
 |---|---|---|
 | Neugart PLE planetary | For life, with a stated service life of 20,000 h | PLE sheet 2026-05, gearbox table |
-| Harmonic Drive HPG planetary | Packed at the factory. No more needed at assembly or in use | 1019651, 12/2014, section 4.8 |
+| Harmonic Drive HPG and HPN planetary | HPN: "lifetime lubricated". For HPG, factory grease with none needed later is unverified: a second reader did not find that section | 1019651, 12/2014, introduction to HPN; section 4.8 not confirmed |
 | Harmonic Drive HFUC strain-wave | Take apart, clean and re-grease after about 8.5 × 10⁸ input turns, at 40 °C and rated load | [1019644, 12/2014](https://harmonicdrive.de/fileadmin/Downloads/Produkte/Projektierungsanleitungen/ED_HFUC-2UH_1019644_2014_12.pdf), section 5.5.4, page 45 |
 | RoboThespian, stage robot, open motor gears | Look after 6 months. Fine for 12 or more | [maker's wiki](https://wiki.engineeredarts.co.uk/RoboThespian_Maintenance) |
 | FANUC CRX arm | "8 years of zero maintenance", grease included. No hours or load given | [maker's page](https://crx.fanucamerica.com/reliability) |
@@ -262,7 +268,7 @@ The gear pages do not contradict finding 10. They already say that the kit's mak
 - DGUV FBHM-005, English: the line with the test interval.
 - ABB SafeMove white paper v0.7: sections 5.4 and 6.2.
 - UR e-Series joint manual 738-379-00: torque tables, sections 7.2 to 7.4.
-- Harmonic Drive 1019644: section 5.5.4. The grease curve itself is a picture, so only the 40 °C example was read. Harmonic Drive 1019651: section 4.8.
+- Harmonic Drive 1019644: section 5.5.4. The grease curve itself is a picture, so only the 40 °C example was read. Harmonic Drive 1019651: section 4.8, not confirmed by a second reader.
 - Neugart PLE 2026-05: gearbox table. Loctite 243 sheet. XT60W-M sheet. moteus electrical guide, line 54.
 - Papers: Open Ant, OpenRoACH, Michigan printed actuators, and the 2015 contest paper: the parts on failures.
 - Unitree G1 user manual, 74 pages, copy on a reseller's site: searched for maintenance, screws, grease and hours. Nothing on joint service was found.

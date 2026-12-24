@@ -1,5 +1,7 @@
 # Having open drive boards made: what small teams report
 
+> **Corrected later.** Where this page differs from [REPORT](REPORT.md) and [SECOND](SECOND.md), those two are right.
+
 *Written 2026-12-23. Reading only: no quote was requested, nothing was ordered, nothing was built. Project costs quoted here are estimates.*
 
 **Ordering five or ten boards is easy. Getting all of them good is not, even when earlier boards worked.** The two best-documented bad batches lost 20% (8 of 40, the moteus maker's first production batch) and 42% (25 of 60, the second Cheap FOCer 2 group order). Neither loss is blamed mainly on the circuit. One was capacitors, most likely cracked when boards were separated. The other was mostly one bad lot of driver chips.
@@ -168,7 +170,7 @@ These are proposals, not decisions.
 **17. The factory does not switch your board on.**
 - **Claim:** JLCPCB's terms exclude a power-on test and any check that components work. Proven solder faults are compensated from the soldering fee, not the board's value. Complaints close after three months.
 - **In practice:** one builder was offered $10, then $100 in credit, then got a full refund after he mentioned a payment dispute ([966](https://forum.esk8.news/raw/13631/966)). Others were offered only the chips or a coupon.
-- **A paid function test exists:** you write the procedure and the factory runs it ([page](https://jlcpcb.com/help/article/smt-inspection-and-testing-capabilities)).
+- **An optional function test exists, price not stated:** you write the procedure and the factory runs it ([page](https://jlcpcb.com/help/article/smt-inspection-and-testing-capabilities)).
 - **Type:** maker's terms, user reports. **Confidence:** high.
 - **Affects:** any purchase plan. Test every board soon after it arrives.
 
@@ -218,7 +220,7 @@ These are proposals, not decisions.
 | `topics/BUILDOPEN.md`:125 | Three builders reported 6 bad of 23 in 2020 | True, but the same thread holds 25 of 60 and 3 of 5. The largest report is missing |
 | `topics/BUILDOPEN.md`:125 | They blamed one lot of gate drivers | A chip swap supports that. The designer's README blames the pad's soldering |
 | `topics/BUILDOPEN.md`:125 onward | The risks do not mention capacitors cracked in separation | The moteus maker lost 20% of 40 that way |
-| `topics/BUILDOPEN.md`:135 | A factory checks solder joints, not motor control | Right by default. JLCPCB and PCBWay also run a test you write, for a fee |
+| `topics/BUILDOPEN.md`:135 | A factory checks solder joints, not motor control | Right by default. JLCPCB and PCBWay also offer a test you write. JLCPCB states no price |
 | `topics/BUILDOPEN.md`:116 | No fee added for parts you send | The fee is public: 2%, at least $10, plus a 13% deposit |
 | `studies/buildopen/cost.py`:12 | Lowest yield considered is 74% | One real batch had 58%. The low end leaves out a bad batch |
 

@@ -1,5 +1,7 @@
 # Who may move the robot: three positions of one key, and a button that must be held while it hangs
 
+> **Corrected after the citation audit, 2026-12-23.** Where this page differs from [REPORT](REPORT.md) or [SECOND](SECOND.md), those count.
+
 *2026-12-23. Reading and hand sums only. Nothing was built, run or measured for this page. Project numbers are our simulation or estimates. This is a proposal, not a safety assessment.*
 
 † means read through a summarising page reader, not word by word.
@@ -22,7 +24,7 @@
 3. **In HANG the held button is a wire into the stop boards.** A gamepad button read by the robot computer does not count.
 4. **"Slow" must be checked outside the program that is being tested.** Our stop board has a speed limit, but at 4 m/s at the hand (sum 3).
 
-**The strongest evidence against us:** two published programs that walk a robot use a start press, not a held button. Other walking robots do have a held button, but only for the walking order (findings 6 and 16). We found nobody who wires one into the motor stop of a legged robot. So this key and button are our choice, taken from factory practice. They are not proven for legs.
+**The strongest evidence against us:** two published programs that walk a robot need no held button. One uses a start press, the other a radio switch that stays where it is put. Other walking robots do have a held button, but only for the walking order (findings 6 and 16). We found nobody who wires one into the motor stop of a legged robot. So this key and button are our choice, taken from factory practice. They are not proven for legs.
 
 ## Terms
 
@@ -56,7 +58,7 @@
 | Change | Page | Cost |
 |---|---|---|
 | Stand key becomes a three-position key. HANG = direct lock, LINE and FREE = two-step stop | `library/followup/stop-button.md` | One key switch, one more input than K1 and K2 |
-| Held button in S1 and S2. In LINE and FREE the key bridges it | same, `topics/STOPBOARD.md` | One button, a cable, two more key contacts. **New hidden fault:** a stuck bridge makes the button useless. Only the daily test finds it |
+| Held button in S1 and S2. In LINE and FREE the key bridges it | same, `topics/STOPBOARD.md` | One button, a cable, two more key contacts. **New hidden faults:** a stuck bridge makes the button useless, and only the daily test finds it. Turning the key in mid-run does the same, because the board reads the mode only when off |
 | The speed limit `over` becomes one number per joint and per key position, apart from the bad-reading filter | `topics/BOARDFIRMWARE.md` | Code, stored values, new proofs. Risk of false stops (sum 3) |
 | The robot library refuses orders over the slow limit in HANG | `independent/commercial/openstack/SPEC.md` | Code. Not independent of the computer |
 | Our build sheet names SERVICE as "plug out", not as a program state | `COMMISSIONING.md` | A paragraph |
@@ -130,19 +132,19 @@
 - *Type:* maker's specification. *Confidence:* high.
 - *Affects:* `topics/STOPBOARD.md`. Two contacts match S1 and S2. Do not put the contactor coil's current through it without checking that coil. Price not found.
 
-**6. Published walking programs have a start press, not a held button.**
+**6. Two published walking programs need no held button.**
 - *Unitree's deployment guide:* robot on a hoist, joints free, then one press for the standing pose, lower the feet, one press to step, then slacken the hoist. One key ends it, and the robot then falls. No held button and no speed stage is described. It calls the demo not a stable control program.
 - *Its program:* the end key is read once per cycle. Neither the program nor its remote-control file checks how old the last message is.
-- *MIT's Cheetah:* one three-way switch on the radio: off, stand up, run. No lost-radio check in that file.
+- *MIT's Cheetah:* one three-way switch on the radio, which stays where it is put: off, stand up, run. No start press. No lost-radio check in that file.
 - *Source:* [deploy README](https://raw.githubusercontent.com/unitreerobotics/unitree_rl_gym/main/deploy/deploy_real/README.md)†, [deploy_real.py](https://raw.githubusercontent.com/unitreerobotics/unitree_rl_gym/main/deploy/deploy_real/deploy_real.py)†, [remote_controller.py](https://raw.githubusercontent.com/unitreerobotics/unitree_rl_gym/main/deploy/deploy_real/common/remote_controller.py)†, [rt_rc_interface.cpp](https://raw.githubusercontent.com/mit-biomimetics/Cheetah-Software/master/robot/src/rt/rt_rc_interface.cpp)†.
 - *Type:* maker's instructions, code reading. *Confidence:* medium. A check may sit in another file.
 - *Affects:* evidence against needing a held button for legs. Also a warning about copying these programs.
 
 **7. On a 70 kg humanoid, the stop button itself made the robot fall.**
-- *Value:* pressing it removes all motor torque. With one balance program the operator had to press in 15 of 15 push trials, 4.68 ± 2.86 s after the push. A line caught the robot. The authors want power cut only when the robot is held or on the ground.
+- *Value:* pressing it removes all motor torque. The robot was standing, not stepping. With one balance program the operator had to press in 15 of 15 push trials, 4.68 ± 2.86 s after the push. A line caught the robot. The authors want power cut only when the robot is held or on the ground.
 - *Also:* they widened freedom in steps: on a hoist, free standing, standing after walking to the job. Success at grasping fell from 97 to 87 to 37%.
 - *A limit can hurt:* their elbow torque cap, meant for handling, is exceeded by footsteps and would stop the whole robot in mid step.
-- *Source:* [arXiv 2611.15928v1](https://arxiv.org/pdf/2611.15928v1), sections III, IV and V-C.
+- *Source:* [arXiv 2611.15928v1](https://arxiv.org/pdf/2611.15928v1), sections IV (push trials), VI (limits), III (elbow cap) and V-C.
 - *Type:* measured, user report. *Confidence:* high for the trials, one robot. The library already cites this paper for other points.
 - *Affects:* no held button for legs, and no tight slow limit on a walking robot.
 

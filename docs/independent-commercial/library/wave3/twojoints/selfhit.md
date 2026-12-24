@@ -1,5 +1,7 @@
 # An arm can hit its own body and none of our layers would know. The usual cure is a distance check in the robot computer, with room to stop
 
+> **Status after the reviews.** [SECOND](SECOND.md) and [REPORT](REPORT.md) hold where they differ. Sums 1 and 4 are for the heavy virtual joint. For our drawn arm the margin is about 59 mm from 1.4 rad/s and 0.29 m from 4.7 rad/s, and the elbow pushes about 100 N at 0.10 m, not 400. Card S1 is heavy: the robotstop results hold no angles.
+
 **Answer.** Our boards each watch one joint. Whether two limbs touch depends on many joints together, so no joint board and no per-joint range limit can answer it. Published robots solve three separate problems in three ways:
 
 1. **Avoiding the hit** is software. The robot is drawn as a few dozen balls and rounded cylinders, and the smallest distance between them is worked out in every cycle. One humanoid checked 302 pairs in 0.3 to 0.4 ms on an old laptop processor (Intel T7400) ([finding 1](#findings)). Free libraries exist.
@@ -45,7 +47,7 @@ Nothing here was run, built or measured by us. Numbers for our robot are hand su
 **1. A full humanoid's self-distances can be worked out inside a 1 ms control cycle.**
 - **Value:** 28 volumes, 302 pairs, 0.3 to 0.4 ms on an Intel T7400 at 2.16 GHz. The robot pushes itself apart from 0.15 m on, with at most 25 or 30 N per pair and with damping. At most 35 pairs act at once.
 - **Limits the authors name:** drawing the volumes is manual and not trivial. When several pairs act together the stiffness is not what was asked for.
-- **Source:** Dietrich and others, "Integration of Reactive, Torque-Based Self-Collision Avoidance Into a Task Hierarchy", IEEE T-RO 2012, sections II-D and IV-A, Tables I and III, [paper](https://elib.dlr.de/79360/4/Dietrich_TRO2012.pdf).
+- **Source:** Dietrich and others, "Integration of Reactive, Torque-Based Self-Collision Avoidance Into a Task Hierarchy", IEEE T-RO 2012, sections II-D and V-A, Tables I and III, [paper](https://elib.dlr.de/79360/4/Dietrich_TRO2012.pdf).
 - **Type:** measured on a real robot. **Confidence:** high, one group with long practice.
 - **Affects:** topics/ROBOTSTOP.md, WHERE-CUSTOM.md.
 
@@ -62,7 +64,7 @@ Nothing here was run, built or measured by us. Numbers for our robot are hand su
 - **Conditions:** 26 bodies, 0.4 ms on a 2 GHz processor. It assumed 10 ms latency, up to 20 rad/s² speeding up in that time, and at least 20 rad/s² braking.
 - **Price:** 27 to 41 mm more room than needed in seven recorded manoeuvres at 0.34 to 0.65 m/s, 31 mm on average. Much of that comes from latency. About 5 mm is kept even at standstill, which the authors call a problem for fine work.
 - **Source:** Täubig, Bäuml, Frese, "Real-time Swept Volume and Distance Computation for Self Collision Detection", IROS 2011, section VI, Fig. 8, Fig. 9 and Table I, [paper](https://elib.dlr.de/74467/1/T%C3%A4ubig2011.pdf). The library made from it: [ROBOTIK 2012](https://www-live.dfki.de/fileadmin/user_upload/import/6056_Taubig2012_ROBOTIK.pdf). We found no licence or download for that library in one search.
-- **Type:** measured on a real robot. **Confidence:** high for the method, medium for carrying the distances over to us.
+- **Type:** the braking gaps in the table (Fig. 8) were measured on a real robot. The 27 to 41 mm (Fig. 9, Table I) are simulated. **Confidence:** high for the method, medium for carrying the distances over to us.
 - **Affects:** library/orders/ours.md check E (the range box), topics/STOPBOARD.md.
 
 **3. An earlier version of the same idea uses the robot's own brakes as the last step.**

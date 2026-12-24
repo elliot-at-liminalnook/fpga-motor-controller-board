@@ -97,7 +97,7 @@ By hand, from [data.py](../../../../independent/commercial/joint/outside/data.py
 
 1. **Nothing about buying or building.** The advice to buy moteus drives does not depend on this.
 2. **Test the short model's brake first.** [ROBOTSTOP](../../topics/ROBOTSTOP.md) and [ROBOTPACK](../../topics/ROBOTPACK.md) rest on it. Its 58 check scenarios contain no mechanical brake. ROBOTSTOP's tests compare stop *times* with the virtual joint. In the parts we read, they do not compare stop *distances*.
-3. **Do not go to a 1 ms exchange with the present friction law.** The strongest brake would be unstable by hand (0.80 ms).
+3. **Do not go to a 1 ms exchange with the present friction law.** The reason is torque error. An earlier reason, an unstable brake (0.80 ms by hand), holds only for the inner step, and our code keeps that at 50 µs or less.
 4. **Any MuJoCo model of our joint needs its own brake settings** and a creep test (finding 3).
 5. **Keep gear stiffness in robot tests of stops.** With a rigid gear, a 105 N·m brake loads the gear with 17.3 + 0.18 × (105 − 17.3) ÷ 0.308 = 69 N·m. [PARTS](../../../../independent/commercial/joint/outside/PARTS.md) reports 84 N·m in simulation with a springy one. At 84 N·m the gear twists by 52 mrad, which is 21 mm at the hand.
 6. **Measure the gear before refining the model.** Our own check says so: knowing each gear's friction, play and stiffness was worth more than a better drive model.
@@ -223,7 +223,7 @@ By hand, from [data.py](../../../../independent/commercial/joint/outside/data.py
 
 **16. We found no published whole-robot simulation with a holding brake, its delay, gear spring and play, checked on hardware.**
 - We made six searches: for brake models with stopping distance, for legged robots with inverter models, and for elastic joints and play.
-- The nearest: a [patent](https://patents.google.com/patent/US11633858B2/en) simulates a stop with a range of brake torque and friction, and uses the worst case. It gives no delay or gear spring.
+- The nearest: [Dietz and Verl](https://search.isc.ac/inventory/49/3414969.htm) simulated an industrial arm's brake stops and compared them with measurements (abstract only). A [patent](https://patents.google.com/patent/US11633858B2/en) simulates a stop with a range of brake torque and friction, and uses the worst case. It gives no delay or gear spring.
 - DLR stopped springy joints by control, not with a brake. The springiness was imitated by the controller, and undamped joints swung strongly after a collision ([one-page paper](https://elib.dlr.de/93352/1/hfr2014_braking.pdf)).
 - Type: absence of evidence. Confidence: medium. Industrial makers probably have such models and do not publish them; that is a guess.
 - **So our brake model can only be checked by our own bench test.**

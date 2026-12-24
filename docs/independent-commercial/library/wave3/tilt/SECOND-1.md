@@ -97,7 +97,7 @@ Sources: [imu.h](https://raw.githubusercontent.com/mjbots/pi3hat/master/fw/imu.h
 
 - The sheet gives heat drift as *under* 0.2 mg per K. So 0.23° for 20 K is a ceiling for a typical part.
 - The gyro's drift over 20 K, 0.3 °/s, adds up to 0.30° through a 1 s filter if nobody corrects it. The report's own [sensors.md](sensors.md) says this. The summary leaves it out.
-- "Three of five use chips with built-in filters" is loosely worded. Open Duck's chip, a BNO055, also has one and runs in fusion mode, but the program reads only its turning speed and acceleration. Better: three of five *use the chip's ready-made tilt*.
+- "Three of five use chips with built-in filters" is loosely worded. Open Duck's chip, a BNO055, also has one and runs in fusion mode, but the program reads only its turning speed and acceleration. *Corrected after the citation audit:* four of five carry such a chip, and only ToddlerBot's code shows the ready-made tilt in use. The papers for Berkeley Humanoid Lite and AGILOped do not say.
 
 ### Finding 7: true for those modules
 

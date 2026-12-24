@@ -7,8 +7,8 @@ All were read on 2026-12-23. "Opened by" says who really read the passage: **P**
 | Source | Section or page | Supports | Opened by | Evidence type |
 |---|---|---|---|---|
 | [arXiv 2611.24142](https://arxiv.org/abs/2611.24142), BiPathCPG | VI-E; Table II | Finding 1; second-hand numbers in finding 4 | P, V, R: PDF text | Measured; Table II is a literature table |
-| [Roozing and Roozing, ICRA 2024](https://files.energiazero.org/cartelle/meccanica/riduttori/2023_cycloidal_drive_nonpinwheel.pdf), copy on a third-party site | III-C, IV-D, IV-E, V; Tables II, III | Finding 2 | P, V, R: PDF text. P did not re-read the play values in Table IV | Measured; torque from motor current |
-| [Twente 2023 file list](https://api.github.com/repos/geez0x1/2023-cycloidal-drive-nonpinwheel/git/trees/HEAD?recursive=1), [repository](https://github.com/geez0x1/2023-cycloidal-drive-nonpinwheel) | Whole tree: 49 files | Finding 3; MIT licence | P: extract. No CAD opened | File listing |
+| [Roozing and Roozing, ICRA 2024](https://files.energiazero.org/cartelle/meccanica/riduttori/2023_cycloidal_drive_nonpinwheel.pdf), copy on a third-party site | III-C, IV-B, IV-C, IV-E, V; Tables II to IV | Finding 2 | P, V, R: PDF text | Measured; torque from motor current |
+| [Twente 2023 file list](https://api.github.com/repos/geez0x1/2023-cycloidal-drive-nonpinwheel/git/trees/HEAD?recursive=1), [repository](https://github.com/geez0x1/2023-cycloidal-drive-nonpinwheel), [outline script](https://raw.githubusercontent.com/geez0x1/2023-cycloidal-drive-nonpinwheel/HEAD/design_tools/nonpinwheel/cycloidal_nonpinwheel_Fusion360.py) | Whole tree: 49 files | Finding 3; MIT licence | P: extract. No CAD opened. The script: second reviewers | File listing; code reading |
 | [Twente 2023 issue 1](https://github.com/geez0x1/2023-cycloidal-drive-nonpinwheel/issues/1) | Whole issue | Finding 3 | P: extract | User report |
 | [Twente 2025 file list](https://api.github.com/repos/geez0x1/2025-cycloidal-drive-antibacklash/git/trees/HEAD?recursive=1), [README](https://github.com/geez0x1/2025-cycloidal-drive-antibacklash), test-script README | Whole tree and pages | Finding 4; CC BY-SA 4.0 | P: extract. No CAD or notebook opened | File listing |
 | [RMM8463 data sheet](https://raw.githubusercontent.com/Roboparty/ROMOMO/master/modules/RMM8463/RMM8463-2E-Spec-V1.0.pdf) | The one sheet | Finding 5: back-EMF, torque constant, play | P, V, R: picture | Maker's specification |
@@ -20,14 +20,14 @@ All were read on 2026-12-23. "Opened by" says who really read the passage: **P**
 | [Disc brake project page](https://hackaday.io/project/169807) | Brake description | Finding 7 | V, R: extract | User report |
 | [WPI thesis, 2020](https://digital.wpi.edu/downloads/g732dc43p?locale=en) | pp. 65 to 69 | Finding 7 | V, R: PDF text | Measured, one unit |
 | [Open-Source Leg licence page](https://opensourceleg.org/about/) | Licensing section | Finding 8 | P, V: extract | Maker's statement |
-| [Open-Source Leg hardware page](https://opensourceleg.org/hardware) | Specification table | Finding 8: speed | P, V, R: extract | Maker's calculation |
+| [Open-Source Leg hardware page](https://opensourceleg.org/hardware) | Specification table | Finding 8: speed | P, V, R: extract | Maker's specification |
 | [Open-Source Leg v2 paper](https://par.nsf.gov/servlets/purl/10562258) | Design section; simulated walking | Finding 8: 98.4 N·m, 45 mm belt | P, V, R: PDF text | Measured |
 | [Open-Source Leg v1 paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC7581510) | Table 1, footnote d; heat test | The 10 A correction | P, V, R: extract. Last 13% not read | Calculated; heat measured |
 | [arXiv 2504.17249](https://arxiv.org/html/2504.17249v1), Berkeley | IV-C | Finding 9 | V, R: extract | Measured; load by hand |
 | [arXiv 2202.12395](https://arxiv.org/abs/2202.12395), Michigan | Table 2; life-cycle results | Finding 9 | V, R: PDF text | Measured |
 | [arXiv 2410.16591](https://arxiv.org/abs/2410.16591), C-QDD | V-A | The 82% contradiction | V, R: PDF text | Measured |
-| [Kendrion pin brake sheet](https://www.kendrion.com/fileadmin/user_upload/Downloads/Datasheets_Operating_instructions/Electromagnets_Actuators/Datasheet-Pinbrake-EN_.pdf) | Page 1, footnote 2 | 118 ms, 1,670 N | P, V, R: PDF text. Footer "[Internal]", served publicly by the maker | Maker's specification |
-| [KHK catalogue 2025](https://khkgears.us/media/mbuiflxn/catalog-2025-other-products.pdf) | pp. 474, 475 | 229 N·m is a resting load | V, R: PDF text | Maker's specification |
+| [Kendrion pin brake sheet](https://www.kendrion.com/fileadmin/user_upload/Downloads/Datasheets_Operating_instructions/Electromagnets_Actuators/Datasheet-Pinbrake-EN_.pdf) | Page 1, footnote 2 | 118 ms; 1,670 N static, no application factors | P, V, R: PDF text. Footer "[Internal]", served publicly by the maker | Maker's specification |
+| [KHK catalogue 2025](https://khkgears.us/media/mbuiflxn/catalog-2025-other-products.pdf) | pp. 474, 475 | 229 N·m is a calculated bending limit, safety factor 2 | V, R: PDF text | Maker's specification |
 
 ## Project files checked again
 

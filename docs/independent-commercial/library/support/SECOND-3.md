@@ -28,7 +28,7 @@
 | 8 | 6 mm polycarbonate, not acrylic | **Uphold with correction** | A real buying choice. Only for the heavy joint's stand |
 | 9 | Give each line an end date | **Not upheld** | A date pushes against the gate of finding 7 |
 | Table | FAULTTREE 46: "hard stops" becomes "soft stops" | **Uphold with correction** | Heavy arm only. Our set-up test for small joints needs a rigid stop |
-| Table | `part-12.md` 181: operator's account, not our guess | Wording only | No builder acts differently |
+| Table | `part-12.md` 183 (row S10): operator's account, not our guess | Wording only | No builder acts differently |
 
 ## Details
 

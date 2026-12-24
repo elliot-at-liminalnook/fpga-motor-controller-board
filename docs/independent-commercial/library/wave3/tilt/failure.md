@@ -2,6 +2,8 @@
 
 *2026-12-23. Reading and hand sums only. Nothing was run, built or measured. Project numbers are our simulation or estimates.*
 
+> **Read with [REPORT](REPORT.md) and [SECOND](SECOND.md), which win where they differ.** The frozen alarm needs four equal raw readings (three repeats). The second tilt sensor and the decided action "foot down, stand, call a person" fell. Blind time from 10 mm is 0.19 s inwards and 0.43 s outwards.
+
 ## The answer
 
 **How long.** On one foot, blind, with the weight 10 mm off centre, our robot passes the side edge of its sole after about **0.34 s** (0.52 s from 5 mm, 0.15 s from 20 mm). To keep half of the sole for the rescue, the program must have good tilt again after about **0.15 s**. These are hand sums.

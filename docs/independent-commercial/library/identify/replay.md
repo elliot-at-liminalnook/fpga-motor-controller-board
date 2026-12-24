@@ -1,5 +1,7 @@
 # Comparing every real run with the simulation
 
+> **Read first:** this is the first draft of the research. The [report](REPORT.md) and the [count of second opinions](SECOND.md) correct it and win where they differ.
+
 **Save the orders, play them again into the virtual joint, and compare torque as well as angle. Today our bench kit cannot do this: it saves the drive's answers but not the orders it sent.** So a real bench day could be judged, but not replayed.
 
 Written 2026-12-23. **We ran nothing and measured nothing.** Project numbers are simulation, estimates or hand sums. Limits marked *proposal* are ours and nobody has tested them.
@@ -144,7 +146,7 @@ So **1 N·m RMS from current to flange torque** is a sensible first limit: about
 
 **11. Flight simulators are checked again every year against their own earlier results, with no fixed tolerance.**
 - *Value:* the rule names no suggested tolerance between a repeat test and the stored one. Differences beyond normal repeatability should be investigated.
-- *Source:* [14 CFR Part 60, Appendix A](https://www.law.cornell.edu/cfr/text/14/appendix-A_to_part_60), section 16.b; [§ 60.19](https://www.law.cornell.edu/cfr/text/14/60.19).
+- *Source:* [14 CFR Part 60, Appendix A](https://www.law.cornell.edu/cfr/text/14/appendix-A_to_part_60), Attachment 2, paragraph 16.b; [§ 60.19](https://www.law.cornell.edu/cfr/text/14/60.19).
 - *Type:* regulation. *Confidence:* high. It supports judging "changed" by the joint's own spread. *Affects:* limit 1.
 
 **12. Point-by-point comparison fails on long, unstable motions.**

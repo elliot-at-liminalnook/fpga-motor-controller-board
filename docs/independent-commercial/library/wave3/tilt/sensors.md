@@ -2,6 +2,8 @@
 
 *Written 2026-12-23. Reading and hand sums only. Robot results of our own are simulation; nothing was built or measured.*
 
+> **Read with [REPORT](REPORT.md) and [SECOND](SECOND.md), which win where they differ.** Its F9 claim that wrong axes are the commonest fault, and F11's "removes a worry", are withdrawn. In F1, four of the five robots carry a chip with a built-in filter.
+
 ## The answer first
 
 **A cheap raw sensor chip is good enough. Its noise is not the problem.** Open robots walk with sensor chips and modules of about $13 to $50 (F1). By hand, chip noise gives about 0.01° of tilt error. Our walk needs roughly 0.3° (F2).
@@ -67,7 +69,7 @@ Typical values unless marked. "–" means we did not find it in the pages read.
 - **Claim:** zero error and heat drift swamp noise.
 - **By hand, BMI088, filter memory τ = 1 s:** gyro noise gives n·√τ / 2 = 0.014 × 1 / 2 = 0.007°. Accelerometer noise: 160 µg × √(1 / (4 × 1 s)) = 80 µg = 0.005°. Together 0.009°.
 - **Against that:** 20 K of warming moves the accelerometer 0.2 × 20 = 4 mg = 0.23°. A gyro zero that is wrong by 0.3 °/s (0.015 × 20 K, never corrected) leans the answer 0.3 × 1 s = 0.30°.
-- **An outside check:** the maker of the open pi3hat board measured gyro noise of about 0.016 °/s per √Hz on its BMI088, close to the sheet's 0.014, and a slow wander of about 6.5°/hour ([mjbots, March 2020](https://blog-575.pages.dev/2020/03/09/bringing-up-the-imu-on-the-pi3-hat)).
+- **An outside check:** the maker of the open pi3hat board measured gyro noise of about 0.016 °/s per √Hz on its BMI088, close to the sheet's 0.014, and a slow wander of about 6.5°/hour ([mjbots, March 2020](https://blog.mjbots.com/2020/03/09/bringing-up-the-imu-on-the-pi3-hat)).
 - **Source:** BMI088 sheet BST-BMI088-DS000-19, pp. 9 and 10.
 - **Evidence:** maker's specification, one outside measurement, estimate. **Confidence:** high.
 - **Affects:** `topics/BALANCE.md`, `topics/STEPPING.md`.

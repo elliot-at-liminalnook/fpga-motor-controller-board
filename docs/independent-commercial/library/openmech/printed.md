@@ -1,5 +1,7 @@
 # Open printed gears suit the elbow, not the leg
 
+> **Superseded in part; [REPORT](REPORT.md) counts.** Play in the Twente gears about doubled in the 10-hour test, and the authors blame uneven printed disc edges. We found finished CAD of the pinwheel type only, not of the stiffer non-pinwheel type praised below. Test the gear beside the Berkeley one; do not rank it first. The rule against any motor brake behind a printed gear (change 4) fell: it holds for our 4 N·m brake. The 35 mrad limit in card A is our choice.
+
 **Keep steel gears in the leg.** The one published cyclic test near leg torque destroyed two printed gears in 37 and 45 minutes, at peaks of about 28 N·m. Our leg needs 34.56 N·m at its peak.
 
 **For the arm, a better open gear exists than the one we recommend.** It is the 11:1 "non-pinwheel" cycloidal gear from the University of Twente. It is 4.6 times stiffer than the Berkeley gear. Two gears of that study ran 10 hours at over 15 N·m. Its CAD is under the MIT licence. Our ranking does not list it.

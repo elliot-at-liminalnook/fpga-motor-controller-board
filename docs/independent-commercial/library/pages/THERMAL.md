@@ -1,157 +1,628 @@
 # Page corrections: THERMAL, GEARING, EVIDENCE-MOTORS, EVIDENCE-MECHANICS
 
-*2026-12-23, corrected by a second reader the same day. Reading and hand arithmetic only. Nothing was run, built or measured. The four pages were not edited. Project numbers are simulation or estimates.*
+**Proposal only: needs the owner's yes. Nothing applied.**
 
-**Three sentences are wrong now: T1, G1 and C1. The most important rerun is motor drag at rest (G2).** None of the three bad-day "passes" in GEARING's table is safe when the motor pays all friction. They have room for only about 0.03 N·m of motor drag. Three measured motors, scaled to size, give 0.056 to 0.165.
+*2026-12-23, repaired after [a review](THERMAL-REVIEW.md). Reading and hand sums only. Nothing was run, built or measured. Project numbers are simulation or estimates.*
 
-**The second most important point is our own 60 A setting (T3, T17).** THERMAL's tables use the drive's delivered 120 A limit. With 60 A, several "full" entries at 8:1 become cuts.
+**Two things matter most.**
 
-The advice to start at 15:1, buy the drive and test one motor first does not change. What falls is the claim of a proven bad-day pass.
+1. **No bad-day "pass" in these pages is safe if the motor pays for all friction.** The standing check leaves out the motor's own drag. With it, 15:1 with a real two-stage gear is 0 to 7% short (proposals 1, 3 to 5).
+2. **THERMAL's tables describe the drive as delivered, with a 120 A limit. Our settings list says 60 A.** At 8:1 the drive then cuts even our expected pulse (proposals 2, 6 and 7).
 
-**Classes.** WRONG NOW: the source says otherwise. NEEDS RERUN: a known fault moves the number, and only a new run settles it. WEAKER / STRONGER: the sentence survives with less or more support. STALE LINK: none found.
+Three more sentences are plainly wrong against their sources: proposals 8, 9 and 10. The advice does not change: start at 15:1, buy the drive, test one motor first.
 
-**Words.** *Junction*: the hot spot inside a power switch. *Guess*: the drive's own estimate of it. *Thermistor*: the board's temperature sensor. *Motor drag*: torque lost inside the motor itself. *Bad day*: motor 10% weak, 30% more winding resistance, twice the gear friction. *Easing*: slowly lowering motor torque after a stop, until the motor carries only the load.
+**Words.** *Motor drag*: torque lost inside the motor itself. *Bad day*: motor 10% weak, 30% more winding resistance, twice the gear friction. *Eased*: motor torque lowered after a stop, until it carries only the load. *Junction*: the hot spot inside a power switch. *Guess*: the drive's own estimate of it. *Thermistor*: the board's temperature sensor.
 
-Library paths are relative to `library/`. Code paths are relative to `independent/commercial/`. "Library only" marks a value we did not trace back to its source.
+**How to apply.** Search for the old text, not a line number. Each old text stands once in its page, except in 3a, which stands twice on purpose. Links inside the new texts are written for the page they go into. Code paths are relative to `independent/commercial/`, library paths to `library/`.
 
-## Order of work
+## The sums behind the changes
 
-1. Fix T1, G1 and C1. They need no run.
-2. Say which current limit THERMAL's tables use (T3, T4, T5, T17). No run needed for the wording.
-3. Add motor drag at rest to `studies/gearing/front.py` and `studies/package/sweep.py`, then rerun (T6, G2 to G5, G8, G9, M5).
+**Motor drag at rest.** `studies/gearing/front.py` and `studies/package/sweep.py` add `iron` (the drag) to the moving currents, not to the standing one.
 
-## topics/THERMAL.md
+- Drag for the M8325s is not measured. Three measured motors, scaled by weight, give 0.056, 0.110 and 0.165 N·m (`code-studies/legratio-REVIEW.md`, section 1).
+- On a bad day the winding reaches 110 °C at 21.0 A, which is 1.559 N·m.
+- 15:1, two stages: (17.28 × 1.238 + 1.22) / 15 = 1.507 N·m. Margin without drag: 1.559 / 1.507 = +3%.
+- With 0.056 N·m: 1.563 N·m, about 0%. With 0.165: 1.672 N·m, −7%.
+- 14:1, one stage: 21.43 / 14 = 1.531 N·m. Only 0.028 N·m of drag fits.
+- **The "1% left" at 15:1 is something else.** The stored row says "battery voltage for speed" (`studies/legratio/points.csv`). That check already counts drag.
+- **Main doubt:** the gear friction was measured on a whole actuator, so part of the drag may be counted twice. Then the −7% becomes about −2%.
 
-| # | Line | Sentence now | What is wrong | Evidence, checked | Exact replacement | Class |
-|---|---:|---|---|---|---|---|
-| T1 | 133 | "five of six within 11%, one 30% high. The hottest is within 1%" | The 1% belongs to switch 5. In all 56 stalled rows the hot angle is 0, where switch 0 is hottest. That is the one 30% high | `studies/thermal/blind.json`: 5.6 against 4.3 for switch 0; 14.7 against 14.6 for switch 5. `results.json`: `hot_angle` 0 in all 56. `code-studies/thermal.md` bug 3, upheld in its REVIEW | "five of six within 11%. The sixth, 30% high, is the switch beside the thermistor, and it is the hottest one in our stalls. We cannot tell whether its junction is too hot or our thermistor too cold" | WRONG NOW |
-| T2 | 94, 95 | Fan and soft pad: "47 / 46 A, full / full, full / 59 A" and "42 / 41 A, full / full, 50 / 49 A" | The amps are as computed, but the rows hide a simulated junction above the part's 150 °C limit. The drive's guess there is only 126 to 128 °C | `results.json`, "fan and gap pad under board", 2 s, pessimistic: 176.1 °C (40 °C housing) and 175.9 °C (60 °C) | Add under the table: "In the pessimistic case, which is probably too harsh, both pad rows reach a simulated 176 °C after 2 s, and the plain fan 172 °C. The switch's limit is 150 °C. The finned sink with fan reaches 128 °C, and the tape to a 40 °C housing 108 °C. So the amps alone do not rank these coolers" | WEAKER |
-| T3 | 3 | "It then gives 60 A for 200 ms in our expected case ... at 37.8 V the drive cuts to 55 A" | (a) True only at the delivered `servo.max_current_A` of 120 A. Our settings list says 60. (b) The 55 A rests on 1.6 °C, less than the known errors | (a) `vendor/moteus/fw/bldc_servo_control.h:1021-1030`; `topics/PACKAGE.md`, settings list. With 60 A the cut starts at a guess of 115 °C. Stored guesses at 200 ms, expected / pessimistic: 24 V 102.7 / 111.0; 33.6 V 111.8 / 122.3; 37.8 V 115.8 / 126.6. At 115.8 the limit is 60 − 80 × 0.8 / 25 = 57.4 A. (b) `mesh.json`: thermistor 30.83 K at 0.5 mm, 29.60 K at 0.25 mm; `code-studies/thermal-REVIEW.md` 1 | "At the delivered 120 A limit it then gives 60 A for 200 ms in our expected case. In our pessimistic case it still does so up to 33.6 V. At 37.8 V that case gives 55 to 60 A: undecided, because the margin is smaller than our cell-size error. With our own 60 A limit the drive cuts earlier. The full pulse then passes in both cases only at 24 V. At 37.8 V the expected case gives about 57 A, and the pessimistic case much less" | NEEDS RERUN |
-| T4 | 5 | "For the drive's heat alone, 8.5:1 is enough." and "At 8.5:1 the 200 ms pulse passes in both cases" | With our 60 A limit the pessimistic case is cut at 8.5:1 | `code-studies/thermal-REVIEW.md` 5. Cutting starts at 115 + 25 × (60 − 56.5) / 80 = 116.1 °C; the guess is about 120 °C, scaled by hand from 8:1. Our sum puts the crossing near 8.75:1; the library says 8.7 | First sentence: "For the drive's heat in the 200 ms pulse, 8.5:1 is enough at the delivered 120 A limit. With our 60 A limit use 9:1." Second: "At 8.5:1 and the delivered limit, the 200 ms pulse passes in both cases" | NEEDS RERUN |
-| T5 | 13 | "starts cutting 60 A at a guess of about 126 °C" | True as delivered, not with our setting | Delivered: 120 − 140 × f = 60 gives 125.7 °C. With 60 A the cut starts at 115 °C. Values: `bldc_servo_structs.h:555-559, 673-686` | "starts cutting 60 A at a guess of about 126 °C with its delivered 120 A limit, or at 115 °C with the 60 A limit on our settings list" | WEAKER |
-| T6 | 5 | "15:1 on a bad day with a real two-stage gear, and then with only about 1% left ... On expected values 10:1 is enough" | The standing check leaves out the motor's own drag. The 10:1 also assumes one gear stage | `studies/package/sweep.py:76`: `iron` is in `move`, not in `hold`. `code-studies/legratio-REVIEW.md` 1: 15:1 has room for 0.052 N·m, and misses by 0 to 7% across three measured motors. For 10:1 see G4 | "15:1 had about 1% left on a bad day with a real two-stage gear, but that check left out the motor's own drag at rest. With it, 15:1 has no margin to rely on unless the torque is eased after a stop. On expected values 10:1 was enough with one-stage friction and no motor drag. By hand, with drag, it takes about 10.5:1 to 11:1 with one stage, or 11:1 to 11.5:1 with two" | NEEDS RERUN |
-| T7 | 25 | 37.8 V, held for ever: "95 / 126 °C" | The pessimistic model adds a pulse correction to endless holds | `code-studies/thermal.md` 4, upheld. By hand 3.69 W × 1.42 × 1.2 K/W = 6.3 °C, so about 120 °C. The other pessimistic values in that column shift in the same way | Add under the table: "The pessimistic endless figures are probably about 6 °C too hot at 37.8 V, because a correction meant for short pulses is also added there" | NEEDS RERUN |
-| T8 | 31 | "42 A expected, 34 A pessimistic. A comment in the maker's code mentions 36 A" | No junction is given, and the comment has a second figure. The hold also depends on the current limit | `vendor/moteus/fw/moteus_hw.cc:618-627`: 36 A falls to 32 A with a more cautious constant. `code-studies/thermal.md` 2: about 131 and 145 °C by hand. With a 60 A limit: about 39 and 32 A, our hand scaling | "**Longest stalled hold at 37.8 V: 42 A expected, 34 A pessimistic** at the delivered limit, with junctions near 131 and 145 °C by hand. With our 60 A limit, about 39 and 32 A by hand. A comment in the maker's code gives 36 A with a fan, or 32 A with a more cautious constant, but no voltage, switching rate or air temperature" | WEAKER |
-| T9 | 59 | 10:1: "full / full", "155 °C" | 155 °C is above the 150 °C limit and is not marked | `results.json`, `gear_ratio_37V8`: 155.4 °C at 10:1, 139.3 at 11:1. The 8:1, 8.5:1 and 9:1 rows are also above 150 | Add under the table: "Pessimistic junctions above 150 °C pass the part's limit, although the drive allows the current. By this measure 11:1 is the first ratio here that stays below it for 2 s" | WEAKER |
-| T10 | 101 | "At 30 A the example motor makes about 53 W" | Right for the project's older 39 mΩ motor, not for the M8325s now chosen | `revb/profiles.json`, H: 0.039 Ω. 1.5 × 0.039 × 900 = 53 W. M8325s, 24 mΩ ([maker](https://docs.odriverobotics.com/v/latest/hardware/odrive-motors.html)): 32 W cold, 43 W at 110 °C | "At 30 A the project's older 39 mΩ motor makes about 53 W, and the M8325s about 32 W cold or 43 W hot, against 8 to 12 W in the drive" | WEAKER |
-| T11 | 121 | "The junctions are only 3 °C apart, so most of the gap is the x1's cautious guess" | The custom stage loses cooling area in the model, and its heat is fixed at 125 °C | `code-studies/thermal-REVIEW.md` 6: 4.7% less cooling, about 2 °C at 30 A. Library only for the size | Add: "Our model also gave the custom stage about 5% too little cooling area, worth about 2 °C at 30 A" | NEEDS RERUN |
-| T12 | 135 | "hottest junction under 0.5 °C higher" | True, but the thermistor sets the cut, and it moved more | `mesh.json`: 29.47, 30.83, 29.60 K at 1, 0.5 and 0.25 mm | "hottest junction under 0.5 °C higher; thermistor 1.2 °C lower, and it had not settled" | WEAKER |
-| T13 | 145 | "because 1 mm cells hid the cut at 37.8 V" | For the thermistor, the finest grid sides with 1 mm | Same file | "because 1 mm cells showed no cut at 37.8 V. A 0.25 mm check puts the thermistor back near its 1 mm value, so the cut is undecided" | WEAKER |
-| T14 | 154 | "A cut within 200 ms at 33.6 V, 15 kHz and 40 °C air would prove both our cases wrong" | Only at the delivered limit, and only after warm-up. At 60 A the pessimistic case itself is cut there | Pessimistic guess at 33.6 V is 122.3 °C, above 115. Hot start: `vendor/moteus/CHANGELOG.md` 1.2.0, about a minute | "For this test keep the delivered 120 A limit, and wait a few minutes after power-up. Then a cut within 200 ms at 33.6 V, 15 kHz and 40 °C air would prove both our cases wrong" | WEAKER |
-| T15 | 158 | "Anything measured. We found no outside heat test of the x1." | Still right for third parties. The maker did test real boards | `vendor/moteus/fw/moteus_hw.cc:590-603`: locked-rotor pulses to 111 A, compared with a camera | "Anything measured by us. We found no third-party heat test of the x1. The maker reports locked-rotor pulses to 111 A on its test fixture, in code comments and without raw data" | STRONGER |
-| T16 | 163 | "Which firmware a new x1 ships with, or whether it has this junction guess." | The version is known | `CHANGELOG.md`: estimator added in 1.2.0, 2026-11-09 | "Which firmware a new x1 ships with. The junction guess needs 1.2.0 or newer, and our figures apply only with it" | STRONGER |
-| T17 | 21–27, 37–42, 83–95, 99 | "A finned sink under the fan passes 200 ms in both cases", and the tables around it | *Missed by the first reader.* All these tables use the 120 A limit. With 60 A the finned sink with fan is cut in both cases | `results.json`, guess at 200 ms and 37.8 V, expected / pessimistic. Finned sink with fan: 116.3 / 123.2. Fan and pad: 104.0 / 105.8 at a 40 °C housing, 121.2 / 123.0 at 60 °C. Tape to 40 °C: 106.5 / 109.0. The cut starts at 115 | Add under each table: "At the drive's delivered 120 A limit. With our 60 A setting the cut starts at a guess of 115 °C, not 126 °C." Line 99: "**At the delivered limit, a finned sink under the fan passes 200 ms in both cases** ... With our 60 A limit it is cut in both. Of the coolers here, only tape or a pad to a 40 °C housing then keeps the full pulse in both cases" | NEEDS RERUN |
+**The 60 A limit.** The drive allows `limit − (limit + 20) × (guess − 115) / 25` (`vendor/moteus/fw/bldc_servo_control.h:1021-1030`).
 
-**The 10:1 to 12:1 rows survive a 60 A limit, by hand.** The stored 12:1 guess after 2 s is 98.4 °C, pessimistic. Scaled, 11:1 gives about 106 °C against a cut at 120 °C, and 10:1 about 116 °C against 119 °C. At 9:1, "full" for 2 s in the expected case becomes a small cut: about 120 °C against 117 °C.
+- At 120 A, a 60 A pulse starts to be cut at 115 + 25 × 60 / 140 = 125.7 °C. At 60 A the cut starts at 115 °C.
+- Stored guesses after 200 ms, expected / pessimistic: 102.7 / 111.0 °C at 24 V, 111.8 / 122.3 at 33.6 V, 115.8 / 126.6 at 37.8 V.
+- At 115.8 °C the limit is 60 − 80 × 0.8 / 25 = 57.4 A.
 
-## topics/GEARING.md
+## Proposals, most important first
 
-**Hand method for G2 to G5 and G8,** from `studies/gearing/front.py`: winding temperature = 40 + 1.0585 k / (1 − 0.0039 k), with k = 1.5 × R × I² × heat factor × K/W. Without drag it gives 106.6 °C for the M8325s at 14:1 and 106 °C for the MAD8318 at 17:1. The page prints 107 and 106, so the method matches.
+### 1. THERMAL: the gearing advice (T4, T6)
 
-**How big is the drag?** The MAD8318's is measured by the drive maker: 0.127 N·m. For the M8325s, three measured motors scaled by weight give 0.056, 0.110 and 0.165 N·m. A student paper inferred 0.102 N·m for an M8325S from current. The study's own rule uses 0.165.
+Old:
 
-**The main doubt.** The gear friction comes from a whole actuator, so it already contains some motor drag. Adding all of the drag again may count part of it twice.
+```text
+For the drive's heat alone, 8.5:1 is enough. **The motor needs more:** 15:1 on a bad day with a real two-stage gear, and then with only about 1% left. A 14:1 gear passes only with one-stage friction. With one stage, and a motor that carries only the load at rest, 11.5:1 to 16:1 passes ([Package](PACKAGE.md)). On expected values 10:1 is enough. For the leg, [start at 15:1](LEGRATIO.md). At 8.5:1 the 200 ms pulse passes in both cases at 37.8 V. If the joint must push for 2 seconds while stalled, plan on 11:1.
+```
 
-| # | Line | Sentence now | What is wrong | Evidence, checked | Exact replacement | Class |
-|---|---:|---|---|---|---|---|
-| G1 | 106 | "The springy figure is the only stiffness measured on a real robot gearbox" | It was calculated, for a cable-driven leg | `studies/gearing/landing.py:34` uses 1,614. [1806.10632](https://ar5iv.labs.arxiv.org/html/1806.10632), section III: calculated from the cable maker's stiffness. Reopened by the second reader | "The springy figure, 1,614 N·m/rad, was calculated for a cable-driven leg, not measured on a gearbox. Printed planetary gears have measured 202 to 1,394. With it, 12:1 tracks 26% worse over a bus" | WRONG NOW |
-| G2 | 36, 37, 39 | M8325s 14:1 "passes, 107 °C"; MAD8318 17:1 "passes, 106 °C" | The motor's own drag is missing from the hold. The limit is 110 °C | `front.py:94-100`: `iron` is added to the moving currents `im` and `il`, not to `ih`. Room left: 0.029 N·m (M8325s), 0.027 (MAD8318). M8325s with 0.056 / 0.102 / 0.165 N·m: about 113 / 119 / 127 °C. MAD8318 with its measured 0.127: about 125 °C. If the gear's whole fixed friction were really motor drag, the M8325s would pass below about 0.09 N·m, and the MAD8318 would still fail | M8325s rows: "passed at 107 °C without the motor's own drag; about 113 to 127 °C with it, by hand, so **probably fails** unless eased". MAD8318 row: "passed at 106 °C without the motor's own drag; about 125 °C with it, by hand, so **fails** unless eased" | NEEDS RERUN |
-| G3 | 44 | "At 15:1 it passes by 1%, which counts as zero" | Same omission | See T6. With possible double counting, the 7% becomes about 2% (`code-studies/legratio-REVIEW.md` 1) | "At 15:1 it passed by 1% before the motor's own drag was counted. With drag it lands between about 0 and 7% short, by hand, unless the torque is eased" | NEEDS RERUN |
-| G4 | 82, 83, 85 | Lowest ratio, factor 2: printed 10:1, bad day 14:1; "the harshest reading" | The same omission shifts the table. "Harshest" is not right while drag is left out | By hand, one-stage friction. Printed values, 0.165 N·m: 10:1 about 122 °C, 10.5:1 about 113, 11:1 about 106. With 0.102: 10:1 about 116, 10.5:1 about 108. Bad day, 0.165: 15:1 about 114, 15.5:1 about 109. With 0.102: 14.5:1 about 112, 15:1 about 107. Heat only | Under the table: "This table leaves out the motor's own drag at rest. By hand, drag moves the factor-2 column to about 10.5:1 to 11:1 on printed values and 15:1 to 15.5:1 on a bad day, for heat alone." In line 85, replace "the harshest reading" with "a harsh reading, though it omits the motor's own drag" | NEEDS RERUN |
-| G5 | 9 | "Its passing range is 14:1 to 15:1 on a bad day with one-stage friction" | Same omission in `studies/package/sweep.py`. The eased range, 11.5:1 to 16:1, does not move, because the motor then carries no friction | By hand, 14:1 has room for 0.029 N·m of drag and 15:1 for 0.13. The old range already ended at 15:1 | "Its passing range was 14:1 to 15:1 on a bad day with one-stage friction, before the motor's own drag at rest was counted. With drag, by hand, only 15:1 may be left, and only if the drag is below about 0.13 N·m. It is 11.5:1 to 16:1 if the motor carries only the load at rest" | NEEDS RERUN |
-| G6 | 76 | "We now use 2." | 2 is the safe end, not a value measured on this motor | `heat/similar.md` 4: 1.11 to 1.58 by a two-part model of other motors. RobStride's 1.97 is for a large metal plate. Library only | "We now use 2, the harsh end. A two-part heat model of other motors gives 1.1 to 1.6, and nearer 2 when the case is well cooled. Nobody has published it for this motor" | WEAKER |
-| G7 | 148 | "Compared by torque per motor volume, we expect about 5% loss" | A second comparison points the same way. It is still a guess | `heat/magnets.md`. Our check, Lq × I / ψ: M8325s 0.21 at 60 A, or 0.31 with one user's 14.3 µH. MAD8318, which lost nothing, 0.51. The two that lost 23 and 25%: 1.02 and 1.58 | "Compared by torque per motor volume, and by how much field the current adds, we expect about 5% loss. That is a guess from four other motors, not a design input. A loss up to 25% is not excluded" | STRONGER |
-| G8 | 74 | 8:1: "117 °C if ... 1.414 times more ... and 163 °C if it heats 2 times more" | *Missed by the first reader.* Same omission | By hand with 0.165 N·m: about 132 and 191 °C. The verdicts on 145 and 110 °C do not change | Add: "With the motor's own drag, by hand, these become up to about 132 and 191 °C" | NEEDS RERUN |
-| G9 | 7, 114–120, 144, 146 | "passes" counts; "13:1 (18.5:1 on a bad day)"; "115 of 115 ... 80 of 81" | *Missed by the first reader.* All come from the same hold without drag | `front.py` feeds every one of these counts | Add once, in "What this does not show": "All pass counts leave out the motor's own drag at rest. Some joints would fail with it, for bought and perfect drives alike" | NEEDS RERUN |
+New:
 
-## EVIDENCE-MOTORS.md
+```text
+For the drive's heat in the 200 ms pulse, 8.5:1 is enough at 37.8 V and the delivered 120 A limit. With our 60 A limit use 9:1, by hand. **The motor needs more.** On a bad day with a real two-stage gear, 15:1 had 1% of battery voltage and 3% of standing heat to spare. The heat figure left out the motor's own drag at rest. With drag it is 0 to 7% short, by hand, unless the torque is eased after a stop. If the motor cools worse than we guess, it is short by far more. A 14:1 gear passed only with one-stage friction, and with drag it probably fails too. With one stage, and a motor that carries only the load at rest, 11.5:1 to 16:1 passes ([Package](PACKAGE.md)). On expected values 10:1 was enough without drag. With drag it takes up to about 10.7:1 with one stage, or 11:1 with two, by hand. For the leg, [start at 15:1](LEGRATIO.md). If the joint must push for 2 seconds while stalled, plan on 11:1 for the drive.
+```
 
-| # | Line | Sentence now | What is wrong | Evidence, checked | Exact replacement | Class |
-|---|---:|---|---|---|---|---|
-| M1 | 5 | "we found no measurement of that motor" | Too broad now. No torque curve was found, but other readings exist | [Forum, posts 3, 8, 10](https://discourse.odriverobotics.com/t/high-torque-quasi-quasi-direct-drive-power-supply-questions/12819): 32.0 mΩ, 14.3 µH; 54 N·m with 32 A shown, 82 N·m at "around 40A", 25:1 gear. Torque per amp differs by about 20%. The first run had a 20 A torque limit set, so its current is unclear | "we found no torque-against-current curve for that motor. One user's rough geared runs disagree with each other by about 20%, so they do not settle it" | WEAKER |
-| M2 | 44 | "If it behaved like the first two motors, that current would give about 26 to 27 N·m" | The sum stands. Those two motors are poor stand-ins | As G7: 0.21 to 0.30 against 1.02 and 1.58 at 57.83 A. Not excluded: a motor with thin teeth could already be near its limit | Add after it: "Relative to its magnets, current adds roughly 3 to 7 times less field in the M8325s than in those two, so a loss this large looks unlikely. Only a test can exclude it" | WEAKER |
-| M3 | 126 | "Run `flux_half_a` at 91 to 102 A and again with no loss." | Fair as a stress case, too harsh as the expected motor | `studies/gearing/catalog.py`: the expected M8325s uses 258 A, an estimate | "Run `flux_half_a` at 91 to 102 A as a stress case, at our estimate of 258 A for the M8325s, and again with no loss" | WEAKER |
-| M4 | 135 | "No M8325s, D6374 or other Revision E catalogue motor was measured." | True of these recordings only | [Student paper, 2023](https://www.mm.bme.hu/sci/tet-i-2021-00012/pdfs/2023/11.pdf), section 4.4.2 and Table 4.3: M8325S static friction 0.102 N·m, torque taken from current. Reopened by the second reader. Resistance as M1 | "No M8325s, D6374 or other Revision E catalogue motor appears in these recordings. Elsewhere, one student paper gives 0.102 N·m of static friction for an M8325S, inferred from current, and one user's drive read 32 mΩ against the maker's 24" | WEAKER |
-| M5 | 44 | "[Package], sized at 14:1, passes with 5%, but fails its bad day with 21–25%" | *Missed by the first reader.* It implies a bad-day pass at 5% loss. That pass left out motor drag. GEARING line 148 says the same | As G2: 14:1 has room for 0.029 N·m | "[Package], sized at 14:1, passed with 5% before the motor's own drag at rest was counted, and fails its bad day with 21–25%" | NEEDS RERUN |
+- **Reason:** the 1% was a voltage margin, the heat margin left out drag, and the 14:1 sentence falls with it.
+- **Source:** sums above. The 9:1 is from `code-studies/thermal-REVIEW.md`, section 5: a guess of 120.0 °C against a cut at 116.1 at 8.5:1, and 113.6 against 117.1 at 9:1. Worse cooling: `guide/prior-3.md` (−31% if the motor cooled like one maker's flat motor).
+- **Type and confidence:** estimate. High that drag was left out, medium on 0 to 7%.
 
-## EVIDENCE-MECHANICS.md
+### 2. THERMAL: the opening answer (T3)
 
-| # | Line | Sentence now | What is wrong | Evidence, checked | Exact replacement | Class |
-|---|---:|---|---|---|---|---|
-| C1 | 34 | "They name no separate test data and applied a 2 Hz filter, so live use would probably do worse." | They did run a separate moving test. The page's guess was right: it did worse | [2110.01562](https://ar5iv.labs.arxiv.org/html/2110.01562), section III-D, reopened by the second reader: moved by hand at 1 and 2 Hz, the first model missed by 0.28 N·m RMSE on a signal of 0.36. With reflected inertia fitted to the same trial: 0.061. For comparison, 0.39 at 95% is about 0.20 RMS, by the page's own line 50 | "That limit comes from the data used for the fit, after a 2 Hz filter. In a separate test, moved by hand at 1 and 2 Hz, the same model did worse: 0.28 N·m RMSE on a signal of only 0.36 N·m. Adding rotor inertia cut that to 0.061 N·m, but the inertia was fitted to that same test" | WRONG NOW |
-| C2 | 100 | "Friction acts the same driving and back-driving: Supported for loaded, moving servos" | The AK80-9 law used on this page is not the same both ways | By hand from the paper's law: lifting divides by 0.912, lowering by 1.088, so lifting friction is 1.19 times larger at the same load | Verdict: "**Fair first rule** for loaded, moving servos". Add to evidence: "The AK80-9 law gives 16% less friction lowering than lifting" | WEAKER |
-| C3 | 102 | "AK80-9 gives about 87% at 8.64 N·m" | Right, but it is one stage at half our load | By hand, two stages at 17.3 N·m: 17.3 / (17.3 + 0.609 + 0.1189 × 17.3) = 87%. The second stage is a guess. The blind estimate is library only (`blind/gear-friction-COMPARE.md`) | "AK80-9 gives about 87% at 8.64 N·m, one stage. Our two-stage estimate at 17.3 N·m is also 87%, and a blind estimate gave 90%" | STRONGER |
-| C4 | 106 | "0.33° of play: Plausible" | Plausible for a finished actuator. The kit gear we would buy may have much more | [2404.05039](https://arxiv.org/html/2404.05039), II-D: 0.15° on an AK80-9, against the maker's 0.19°. Kit gear: about 2.0°, one forum user, no method given, library only (`gears/REPORT.md` 3) | Verdict: "**Plausible for a finished actuator, possibly far too small for a kit gear**". Add to evidence: "0.15° measured on an AK80-9; one user reports about 2.0° on new kit gears" | WEAKER |
-| C5 | 107 | "243 N·m/rad printed planetary, 1,614 calculated for a cable leg" | Right. More gears now support the verdict, and 243 has a caveat | [2510.07197](https://arxiv.org/html/2510.07197v2), V-B: 243 and 202, plotted against commanded torque on gears only 60 to 80% efficient, so the true values may be lower. [2611.24142](https://arxiv.org/abs/2611.24142): 1,394 in the abstract; 822 library only | "202, 243, 822 and 1,394 N·m/rad on printed planetary gears, 1,614 calculated for a cable leg. The first two were plotted against commanded torque and may be too high. At 243 or 1,614 the same joint would resonate near 18 or 48 Hz" | STRONGER |
+Old:
 
-## Checked claims that still stand
+```text
+It then gives 60 A for 200 ms in our expected case. In our pessimistic case it still does so up to 33.6 V, but at 37.8 V the drive cuts to 55 A.** All of this is simulation. Nothing was measured.
+```
 
-**THERMAL**
-- Lines 3 and 21 to 27: the expected and pessimistic amps and junctions match `results.json`, as a record of the delivered 120 A setting. See T3 and T7 for their limits.
-- Line 33: 154 and 172 °C, and the maker's statement that the true junction stays below 140 °C.
-- Lines 46 to 48: 1.38 and 1.40 times the heat; 48 A at a 50% idle share. All at the delivered limit.
-- Lines 56 to 62: the gear table matches `gear_ratio_37V8`.
-- Lines 83 to 95: the cooling table's amps match the results file.
-- Line 100: the flat plate does almost nothing, 8.6 against 8.1 K/W.
-- Lines 102 to 104: 60 s from cold, 95 °C against a guess of 128 °C, and 200 °C at the 160 °C setting.
-- Line 113: rerun the custom-stage comparison before quoting the gap. T11 is one more reason.
-- Line 160: at 30 A stalled the motor overheats first. By hand the M8325s passes 110 °C well before a steady state.
+New:
 
-**GEARING**
-- Lines 3 to 7: no joint needs a custom stage. Drag at rest is a motor limit, so it hits the perfect drive too. We expect no change, but the rerun must confirm it.
-- Line 97: the 12:1 PLE060 allows 65 N·m repeatedly and 88 N·m in an emergency (Neugart PLE catalogue).
-- Line 108: 0.00059 kg·m² for the MAD8318. The maker publishes no rotor inertia for the M8325s, so 0.00053 remains our estimate.
-- Line 166: 5.9 kg at 0.3 m is 17.3 N·m. It suits a heat test. Its 0.53 kg·m² is too much to compare stops with.
+```text
+At the drive's delivered 120 A limit and 15 kHz it then gives 60 A for 200 ms in our expected case. In our pessimistic case it still does so up to 33.6 V. At 37.8 V that case gives 55 to 60 A: undecided, because the margin is smaller than our cell-size error.** With the 60 A limit on our [settings list](PACKAGE.md) the drive cuts earlier. By hand, the full pulse then passes in both cases only at 24 V. At 37.8 V the expected case gives about 57 A, and the pessimistic case much less. All of this is simulation or hand sums. Nothing was measured.
+```
 
-**EVIDENCE-MOTORS**
-- Line 42: 77%, 75% and 100% of torque kept. The library reads the same fits the same way.
-- Line 86: 749 s in still air. Other motors give 486 to 1,216 s (library only).
-- Line 98: −0.107% per kelvin. A magnet maker's −0.12% is close (library only).
-- Line 106: 26 mN·m peak to peak with the drive off is in the maker's post. The 35 is printed on the second plot, according to our digitising script.
+- **Reason:** the sentence is true only for a limit we do not plan to use. The 55 A rests on about 1 °C.
+- **Source:** sums above; `topics/PACKAGE.md`, settings list (`servo.max_current_A` 60). Cell size: the thermistor reads 30.83 K above the air at 0.5 mm and 29.60 K at 0.25 mm (`studies/thermal/mesh.json`).
+- **Type and confidence:** our simulation plus hand scaling. High on the formula, medium on the amps.
 
-**EVIDENCE-MECHANICS**
-- Lines 3 to 5: gear friction hides far more torque than a 2 to 20 mA current error. Nothing in the library disputes it.
-- Line 32: 0.37 N·m plus 8.8%, so 1.24 N·m at 8.64 N·m. Do not carry it to the two-stage 15:1 joint, where our estimate is 2.67 N·m at 17.3 N·m.
-- Line 66: under 0.4% error at steady load for the cable stage.
-- Line 106: 0.25° for the XM540, from the maker's page.
+### 3. GEARING: three bad-day "passes" (G2)
 
-**Links.** The first reader found that every link to a file in this repository leads to an existing file, and that these outside links open: all four Zenodo records, the Hugging Face set, the DLR record, the mjbots post, the XM540 page, and arXiv 2110.01562, 1806.10632, 2510.07197, 2611.05302 and 2607.11734. The TU Darmstadt file refused automated access (error 403), so it is unverified, not stale. The other outside links were not tried.
+**3a.** Old, in both M8325s 14:1 rows:
 
-## What this check does not cover
+```text
+passes, 107 °C
+```
 
-- **No library finding exists** for the RobStride 04 tables, prices, cost repayment, landing forces in GEARING, servo and harmonic-drive fits, or the U8Lite and Paderborn analyses. We did not recheck them. They are neither confirmed nor corrected here.
-- The M8325s drag at rest is not known. It is scaled from other motors, or inferred from current in one paper.
-- The size of the effect of a finer grid (T3, T13) is a hand estimate in the library.
-- The 60 A results (T3, T4, T8, T17) use guesses stored from 120 A runs. Whether a cut happens is clear. How many amps remain in a deep cut needs a run.
+New, in both rows:
+
+```text
+passed at 107 °C without the motor's own drag; about 113 to 127 °C with it, by hand, so **probably fails** unless eased
+```
+
+**3b.** Old, MAD8318 row:
+
+```text
+passes, 106 °C
+```
+
+New:
+
+```text
+passed at 106 °C without the motor's own drag; with it, by hand, about 125 °C at 20.8 mΩ, which **fails** unless eased, or about 96 °C at the 15 mΩ that the same drive maker also prints
+```
+
+- **Reason:** drag at rest is missing. Our limit is 110 °C.
+- **Source:** `front.py:85-125`. M8325s: 113, 119 and 127 °C for 0.056, 0.102 and 0.165 N·m. MAD8318: 0.127 N·m, measured by the drive maker. The two resistances: `followup/motor-choice-COUNT.md`, change 4, 3 of 3 votes.
+- **Type and confidence:** estimate. High on the omission, medium on the temperatures, because of the possible double counting.
+
+### 4. GEARING: the 15:1 margin (G3)
+
+**4a.** Old:
+
+```text
+At 15:1 it passes by 1%, which counts as zero.
+```
+
+New:
+
+```text
+At 15:1 it passes by 1% on battery voltage, which counts as zero. Its standing heat passed by 3% before the motor's own drag was counted. With drag it is 0 to 7% short, by hand, unless the torque is eased.
+```
+
+**4b.** Old, same paragraph:
+
+```text
+**the three "passes" at 14:1 and 17:1 assume the friction of one gear stage.**
+```
+
+New:
+
+```text
+**the three bad-day figures at 14:1 and 17:1 also assume the friction of one gear stage.**
+```
+
+- **Reason:** as proposal 1. 4b only keeps the paragraph in step with proposal 3.
+- **Source:** sums above. **Type and confidence:** as proposal 1.
+
+### 5. GEARING: the passing range and the ratio table (G5, G4)
+
+**5a.** Old:
+
+```text
+Its passing range is 14:1 to 15:1 on a bad day with one-stage friction, or 11.5:1 to 16:1 if the motor carries only the load at rest.
+```
+
+New:
+
+```text
+Its passing range was 14:1 to 15:1 on a bad day with one-stage friction, before the motor's own drag at rest was counted. With drag, by hand, only 15:1 may be left, and only below about 0.13 N·m of drag. A real 15:1 gear has two stages, and there it is 0 to 7% short. The range is 11.5:1 to 16:1 if the motor carries only the load at rest and the gear has one stage.
+```
+
+**5b.** Old:
+
+```text
+they make the motor carry the full friction at rest, the harshest reading.
+```
+
+New:
+
+```text
+they make the motor carry the full gear friction at rest, a harsh reading, but they leave out the motor's own drag. By hand, for heat alone and one gear stage, drag of 0.056 to 0.165 N·m moves the factor-2 column to 10.1:1 to 10.7:1 on printed values and 14.3:1 to 15.4:1 on a bad day.
+```
+
+- **Reason:** same omission. "Harshest" is untrue while drag is left out.
+- **Source:** by hand. Lowest ratio = 19.35 / (1.971 − drag) on printed values, or 21.43 / (1.559 − drag) on a bad day. At 15:1 with one stage, 1.559 − 1.429 = 0.13 N·m of room.
+- **Type and confidence:** estimate, medium.
+
+### 6. THERMAL: one note on the current limit for every table (T5, T17)
+
+Old, the last bullet of "Terms":
+
+```text
+- Currents are the **peak of one motor phase**, at the worst of 36 rotor positions.
+```
+
+New:
+
+```text
+- Currents are the **peak of one motor phase**, at the worst of 36 rotor positions.
+- **Current limit.** Every table on this page uses the drive's delivered 120 A limit and, unless it says otherwise, 15 kHz. Our [settings list](PACKAGE.md) says 60 A. The drive then starts to cut a 60 A pulse at a guess of 115 °C, not 126 °C. By hand, that lowers the 37.8 V row of the warmest-air table by about 10 °C, to about 39 and 29 °C. The tables must be run again. At 15:1 the pulse stays clear of either limit, by hand.
+```
+
+- **Reason:** the tables and our settings list describe two different drives. One note is safer than one per table. The table cells must stay as they are: `test_thermal.py` compares them.
+- **Source:** the stored guess rises 1.16 °C per degree of air in the expected case (98.4 °C at 25 °C, 115.8 at 40) and 1.11 in the pessimistic one (110.6 and 127.3, uncut). At 15:1: about 98 °C against a cut at 121.8 (`code-studies/thermal-REVIEW.md`, section 5).
+- **Type and confidence:** hand scaling. High that a cut comes earlier, medium on the air figures.
+
+### 7. THERMAL: the finned sink (T17)
+
+Old:
+
+```text
+- **A finned sink under the fan passes 200 ms in both cases**, but only up to 41 °C air in the pessimistic one. It keeps the pessimistic junction at 113 °C in that pulse.
+```
+
+New:
+
+```text
+- **At the delivered limit, a finned sink under the fan passes 200 ms in both cases**, but only up to 41 °C air in the pessimistic one. It keeps the pessimistic junction at 113 °C in that pulse. With our 60 A limit it is cut in both, by hand only to about 56 A in the expected case. Of the coolers in this table, only tape to a 40 °C housing, or the fan with a pad to one, then keeps the full pulse in both cases.
+```
+
+- **Reason:** with 60 A the verdict turns round.
+- **Source:** `studies/thermal/results.json`, guess after 200 ms, expected / pessimistic. Finned sink and fan 116.3 / 123.2 °C. Tape to 40 °C 106.5 / 109.0. Fan and pad to 40 °C 104.0 / 105.8. The cut starts at 115.
+- **Type and confidence:** our simulation, high on which rows are cut.
+
+### 8. THERMAL: the check against the maker's network (T1). Wrong now
+
+Old:
+
+```text
+five of six within 11%, one 30% high. The hottest is within 1%
+```
+
+New:
+
+```text
+five of six within 11%. The sixth, 30% high, is the switch beside the thermistor, and it is the hottest one in our stalls. We cannot tell whether its junction is too hot or our thermistor too cold
+```
+
+- **Reason:** the 1% belongs to switch 5. Our stalls are hottest at switch 0.
+- **Source:** `studies/thermal/blind.json`: 5.6 against 4.3 K/W at switch 0, 14.7 against 14.6 at switch 5. All 56 stored stalls have hot angle 0. The maker's figures include a safety margin (`vendor/moteus/fw/moteus_hw.cc`, x1 block), so the 30% is not a clean error.
+- **Type and confidence:** our simulation against the maker's code, high.
+
+### 9. GEARING: the springy gear was not measured (G1). Wrong now
+
+Old:
+
+```text
+The springy figure is the only stiffness measured on a real robot gearbox, and there 12:1 tracks 26% worse over a bus.
+```
+
+New:
+
+```text
+The springy figure, 1,614 N·m/rad, was calculated for a cable-driven leg, not measured on a gearbox. Printed planetary gears have measured 202 to 1,394. With the springy figure, 12:1 tracks 26% worse over a bus.
+```
+
+- **Source:** [arXiv 1806.10632](https://ar5iv.labs.arxiv.org/html/1806.10632), section III, opened again for this repair: calculated from the cable maker's stiffness and the pulley geometry. Printed gears: [2510.07197](https://arxiv.org/html/2510.07197v2), V-B, and [2611.24142](https://arxiv.org/abs/2611.24142), as read by the library.
+- **Type and confidence:** published calculation, high.
+
+### 10. EVIDENCE-MECHANICS: there was a separate test (C1). Wrong now
+
+Old:
+
+```text
+They name no separate test data and applied a 2 Hz filter, so live use would probably do worse.
+```
+
+New:
+
+```text
+The 0.39 N·m comes from the data used for the fit, after a 2 Hz filter. In a separate test, moved by hand at 1 and 2 Hz, the same model did worse: an RMS error of 0.28 N·m on a signal of only 0.36 N·m RMS. Adding rotor inertia cut that to 0.061 N·m, but the inertia was fitted to that same test.
+```
+
+- **Reason:** the page's guess was right, but the test exists.
+- **Source:** [arXiv 2110.01562](https://ar5iv.labs.arxiv.org/html/2110.01562), section III-D, opened again for this repair.
+- **Type and confidence:** published measurement, high.
+
+### 11. EVIDENCE-MOTORS: the 14:1 pass (M5)
+
+Old:
+
+```text
+[Package](topics/PACKAGE.md), sized at 14:1, passes with 5%, but fails its bad day with 21–25%.
+```
+
+New:
+
+```text
+[Package](topics/PACKAGE.md), sized at 14:1, passed with 5% before the motor's own drag at rest was counted, and fails its bad day with 21–25%.
+```
+
+- **Reason:** same omission. Keep the link and the "14:1": `test_documents.py` needs both on this page.
+- **Source:** 14:1 has room for 0.028 N·m of drag. **Type and confidence:** estimate, medium.
+
+### 12. GEARING: the 5% torque loss (G7)
+
+**12a.** Old:
+
+```text
+Compared by torque per motor volume, we expect about 5% loss.
+```
+
+New:
+
+```text
+Compared by torque per motor volume, and by how much field the current adds, we expect about 5% loss. That is a guess from four other motors, not a design input. A loss up to 25% is not excluded.
+```
+
+**12b.** Old, same paragraph:
+
+```text
+In [Package](PACKAGE.md) a 5% loss passes, but
+```
+
+New:
+
+```text
+In [Package](PACKAGE.md) a 5% loss passed before the motor's own drag at rest was counted, but
+```
+
+- **Source:** `heat/magnets.md`; `heat/SECOND.md`, where 5% was refused as a design input. **Type and confidence:** estimate, low on the 5%.
+
+### 13. GEARING: the pass counts (G9)
+
+Old:
+
+```text
+- Motors needing more than 143 A, and batteries above 13 cells, were not tried.
+```
+
+New:
+
+```text
+- **All pass counts leave out the motor's own drag while standing.** The moving checks include it. Some joints would fail with it, for bought and perfect drives alike. The counts must be run again.
+- Motors needing more than 143 A, and batteries above 13 cells, were not tried.
+```
+
+- **Source:** `front.py:85-125` feeds every count. **Type and confidence:** code reading, high.
+
+### 14. THERMAL: the longest stalled hold (T8)
+
+Old:
+
+```text
+- **Longest stalled hold at 37.8 V: 42 A expected, 34 A pessimistic.** A comment in the maker's code mentions 36 A with a fan, but gives no voltage, switching rate or air temperature. It is mild evidence that our expected case is optimistic.
+```
+
+New:
+
+```text
+- **Longest stalled hold at 37.8 V and 15 kHz: 42 A expected, 34 A pessimistic** at the delivered limit, with junctions near 131 and 145 °C by hand. With our 60 A limit, about 40 and 32 A by hand. At the 20 kHz on our settings list, about 36 and 28 A, so [plan on about 31 A](../library/followup/drive-heat-again.md). A comment in the maker's code gives 36 A with a fan, or 32 A with a more cautious constant, but no voltage, switching rate or air temperature. It is mild evidence that our expected case is optimistic.
+```
+
+- **Source:** `vendor/moteus/fw/moteus_hw.cc`, x1 block; `followup/drive-heat-again.md`; `code-studies/thermal-REVIEW.md`, section 2.
+- **Type and confidence:** estimate, medium. The 40 and 32 A are scaled with the maker's heat formula for a turning motor.
+
+### 15. THERMAL: hot junctions the cooling table hides (T2)
+
+Old:
+
+```text
+"No" means the 30 A hold itself is cut.*
+```
+
+New:
+
+```text
+"No" means the 30 A hold itself is cut.*
+
+At the delivered 120 A limit, in the pessimistic case, which is probably too harsh, both rows with a fan and a pad reach a simulated 176 °C after 2 s, and the plain fan 172 °C. The switch's limit is 150 °C. The finned sink with fan reaches 128 °C, and the tape to a 40 °C housing 108 °C. So the amps alone do not rank these coolers.
+```
+
+- **Source:** `studies/thermal/results.json`: 176.1 and 175.9, 172.3, 127.9 and 108.3 °C. **Type and confidence:** our simulation, high as a record of the file.
+
+### 16. THERMAL: hot junctions in the gear table (T9)
+
+Old:
+
+```text
+This agrees with the project's own move from 8:1 to 8.5:1.
+```
+
+New:
+
+```text
+Pessimistic junctions above 150 °C pass the part's limit, although the drive allows the current. By this measure 11:1 is the first ratio here that stays below it for 2 s. The table uses the delivered 120 A limit. With our 60 A limit, by hand, the pessimistic 200 ms pulse is also cut at 8.5:1, and the expected 2 s pulse is cut slightly at 9:1. From 10:1 up nothing changes.
+
+This agrees with the project's own move from 8:1 to 8.5:1.
+```
+
+- **Source:** `results.json`, `gear_ratio_37V8`: 155.4 °C at 10:1, 139.3 at 11:1. The 60 A sums: `code-studies/thermal-REVIEW.md`, section 5. For 10:1 after 2 s, about 116 °C against a cut at 119.
+- **Type and confidence:** our simulation; hand scaling for 60 A, medium. The 10:1 margin is thin.
+
+### 17. THERMAL: the bench test (T14)
+
+Old:
+
+```text
+A cut within 200 ms at 33.6 V, 15 kHz and 40 °C air would prove both our cases wrong.
+```
+
+New:
+
+```text
+This is a proposal, not an approved procedure. For this test keep the delivered 120 A limit, and wait a few minutes after power-up. Then a cut within 200 ms at 33.6 V, 15 kHz and 40 °C air would prove both our cases wrong.
+```
+
+- **Reason:** at 60 A the pessimistic case is itself cut there: 122.3 °C against 115. After power-up the guess starts high and takes about a minute to settle.
+- **Source:** `vendor/moteus/CHANGELOG.md`, 1.2.0. **Type and confidence:** maker's note and our simulation, high.
+
+### 18. THERMAL: motor heat in the comparison (T10)
+
+Old:
+
+```text
+At 30 A the example motor makes about 53 W, against 8 to 12 W in the drive.
+```
+
+New:
+
+```text
+At 30 A the project's older 39 mΩ motor makes about 53 W, and the M8325s about 32 W cold or 43 W hot, against 8 to 12 W in the drive.
+```
+
+- **Source:** 1.5 × 0.039 Ω × 900 A² = 53 W. 1.5 × 0.024 × 900 = 32 W, times 1.33 at 110 °C = 43 W. The 24 mΩ is the [maker's](https://docs.odriverobotics.com/v/latest/hardware/odrive-motors.html); one user's drive read 32.
+- **Type and confidence:** estimate, high for the sum.
+
+### 19. THERMAL: limits of the model (T7, T11, T12, T13)
+
+**19a.** Old:
+
+```text
+At 48 V the expected case is 59.5 A, just cut.*
+```
+
+New:
+
+```text
+At 48 V the expected case is 59.5 A, just cut.*
+
+The pessimistic endless figures are probably about 6 °C too hot at 37.8 V, because a correction meant for short pulses is also added there.
+```
+
+**19b.** Old:
+
+```text
+so most of the gap is the x1's cautious guess, not hotter hardware.
+```
+
+New:
+
+```text
+so most of the gap is the x1's cautious guess, not hotter hardware. Our model also gave the custom stage about 5% too little cooling area. Corrected, that stage would run about 2 °C cooler at 30 A.
+```
+
+**19c.** Old:
+
+```text
+hottest junction under 0.5 °C higher
+```
+
+New:
+
+```text
+hottest junction under 0.5 °C higher; thermistor 1.2 °C lower, and it had not settled
+```
+
+**19d.** Old:
+
+```text
+because 1 mm cells hid the cut at 37.8 V.
+```
+
+New:
+
+```text
+because 1 mm cells showed no cut at 37.8 V. A 0.25 mm check puts the thermistor back near its 1 mm value, so the cut is undecided.
+```
+
+- **Source:** 19a: 3.69 W × 1.42 × 1.2 K/W = 6.3 °C (`code-studies/thermal-REVIEW.md`, section 4). 19b: section 6 there; 4.7% of area, 2 °C is medium confidence. 19c and 19d: `studies/thermal/mesh.json`, thermistor 29.47, 30.83 and 29.60 K at 1, 0.5 and 0.25 mm.
+- **Type and confidence:** code reading and our simulation, high unless noted.
+
+### 20. THERMAL: what is known about the maker's tests and firmware (T15, T16)
+
+**20a.** Old:
+
+```text
+- Anything measured. We found no outside heat test of the x1.
+```
+
+New:
+
+```text
+- Anything measured by us. We found no third-party heat test of the x1. The maker reports locked-rotor pulses to 111 A on its test fixture, in code comments and without raw data.
+```
+
+**20b.** Old:
+
+```text
+- Which firmware a new x1 ships with, or whether it has this junction guess.
+```
+
+New:
+
+```text
+- Which firmware a new x1 ships with. The junction guess needs 1.2.0 or newer, and our figures apply only with it.
+```
+
+- **Source:** `vendor/moteus/fw/moteus_hw.cc:590-603`; `vendor/moteus/CHANGELOG.md`, 1.2.0 of 2026-11-09. **Type and confidence:** maker's own notes, high.
+
+### 21. GEARING: 8:1 and the heat factor (G8, G6)
+
+**21a.** Old:
+
+```text
+and 163 °C if it heats 2 times more.
+```
+
+New:
+
+```text
+and 163 °C if it heats 2 times more. Both leave out the motor's own drag. With 0.165 N·m, the largest of our three estimates, they become about 132 and 191 °C, by hand.
+```
+
+**21b.** Old:
+
+```text
+We now use 2.
+```
+
+New:
+
+```text
+We now use 2, the harsh end for sharing heat between phases. A two-part heat model of other motors gives 1.1 to 1.6, and nearer 2 when the case is well cooled. Nobody has published it for this motor. How well the whole motor cools matters more, and is not published either.
+```
+
+- **Source:** 21a: `front.py`'s heat formula by hand; the verdicts do not change. 21b: `heat/similar.md`, finding 4, and `guide/prior-3.md`. **Type and confidence:** estimate, medium.
+
+### 22. EVIDENCE-MOTORS: what exists for the M8325s (M1, M3, M4)
+
+**22a.** Old:
+
+```text
+we found no measurement of that motor.
+```
+
+New:
+
+```text
+we found no torque-against-current curve for that motor. One user's rough geared runs disagree with each other by about 20%, so they do not settle it.
+```
+
+**22b.** Old:
+
+```text
+Run `flux_half_a` at 91 to 102 A and again with no loss.
+```
+
+New:
+
+```text
+Run `flux_half_a` at 91 to 102 A as a stress case, at our estimate of 258 A for the M8325s, and again with no loss.
+```
+
+**22c.** Old:
+
+```text
+- No M8325s, D6374 or other Revision E catalogue motor was measured.
+```
+
+New:
+
+```text
+- No M8325s, D6374 or other Revision E catalogue motor appears in these recordings. Elsewhere, one student paper gives 0.102 N·m of static friction for an M8325S, inferred from current, and one user's drive read 32 mΩ against the maker's 24.
+```
+
+- **Source:** 22a and the 32 mΩ: [forum thread](https://discourse.odriverobotics.com/t/high-torque-quasi-quasi-direct-drive-power-supply-questions/12819), posts 3, 8 and 10 (user report, low). 22b: `studies/gearing/catalog.py:39` (estimate). 22c: [student paper, 2023](https://www.mm.bme.hu/sci/tet-i-2021-00012/pdfs/2023/11.pdf), section 4.4.2 and Table 4.3 (inferred, medium). The thread and the paper were read earlier, not reopened for this repair.
+
+### 23. EVIDENCE-MECHANICS: three verdict rows (C4, C5, C2)
+
+**23a.** Old:
+
+```text
+| 0.33° of play | **Plausible** | 0.12° cycloidal,
+```
+
+New:
+
+```text
+| 0.33° of play | **Plausible for a finished actuator, possibly far too small for a kit gear** | 0.15° measured on an AK80-9; one user reports about 2.0° on new kit gears with two 5:1 stages; 0.12° cycloidal,
+```
+
+**23b.** Old:
+
+```text
+243 N·m/rad printed planetary, 1,614 calculated for a cable leg. The same joint would then resonate near 18 or 48 Hz
+```
+
+New:
+
+```text
+202 and 243 N·m/rad on two printed planetary gears, 822 and 1,394 on two builds of a third, 1,614 calculated for a cable leg. The first two were plotted against commanded torque and may be too high. At 243 or 1,614 the same joint would resonate near 18 or 48 Hz
+```
+
+**23c.** Old:
+
+```text
+| **Supported** for loaded, moving servos | Efficiency lifting and lowering: 63/62%, 60/58%, 70/71% |
+```
+
+New:
+
+```text
+| **Fair first rule** for loaded, moving servos | Efficiency lifting and lowering: 63/62%, 60/58%, 70/71%. The AK80-9 law gives 16% less friction lowering than lifting |
+```
+
+- **Source:** 23a: [2404.05039](https://arxiv.org/html/2404.05039), II-D (measured); kit gear from `gears/REPORT.md`, item 3 (user report, no method, low). 23b: papers as in proposal 9, the 822 and 1,394 from `gears/play.md` (measured); √(243 / 21,762) × 175 Hz = 18 Hz. 23c: by hand from the paper's 8.8%: 0.088 / 0.912 = 0.0965 lifting, 0.088 / 1.088 = 0.0809 lowering.
+
+## Dropped
+
+- **T5** (rewording of the "Cut" term): proposal 6 says it directly below.
+- **M2** (why a 26 to 27 N·m result looks unlikely): it rests on the same guess as proposal 12.
+- **C3** (more support for 87% gear efficiency): it adds a guess about the second stage and changes no verdict.
+- **The note under each cooling and gear table** (part of T17): replaced by one note for the page.
+
+## Apply together with
+
+- The proposals for [CLAIMS](CLAIMS-REVIEW.md) and [PACKAGE](PACKAGE-REVIEW.md) use the same figures: 57 A, 9:1, and 0 to 7% short at 15:1. Applied alone, these pages would disagree with them.
+- STATUS still says that 15:1 passes a bad day by about 1%. Another session owns that page.
+- No heading changes, so no section link breaks. `test_documents.py` and `test_thermal.py` were read, not run.
 
 ## Experiment cards
 
-**1. Which ratios pass a bad day once the motor's own drag counts at rest?**
-- **Why it matters:** T6, G2 to G5, G8, G9 and M5 all depend on it.
-- **Method:** add `iron` at zero speed to the standing currents in `front.py` and `sweep.py`. Run with 0, 0.056, 0.102 and 0.165 N·m for the M8325s. Repeat with the gear's fixed friction removed, to bound double counting. Keep the old tables.
-- **Expected by hand:** on a bad day, M8325s 14:1 near 113, 119 and 127 °C; MAD8318 17:1 near 125 °C. 15:1 with two stages misses by 0 to 7%.
-- **Would change our minds:** 15:1 with two stages still passing the un-eased bad day at 0.102 N·m or more.
-- **Load:** light, 2 to 4 minutes by GEARING's own note for its part. **Priority:** high.
+**1. Which ratios pass a bad day once drag counts at rest?**
+- **Why it matters:** proposals 1, 3 to 5, 11 to 13 and 21 depend on it.
+- **Method:** add `iron` at zero speed to the standing current in `front.py` and `sweep.py`. Run 0, 0.056, 0.102 and 0.165 N·m. Repeat without the gear's fixed friction, to bound the double counting.
+- **Expected by hand:** M8325s 14:1 with one stage at 113, 119 and 127 °C. 15:1 with two stages 0 to 7% short.
+- **Would change our minds:** 15:1 with two stages passing un-eased at 0.102 N·m or more.
+- **Load:** light. **Priority:** high. Measuring one motor's drag and cooling is worth more.
 
-**2. What do THERMAL's tables say with our own 60 A limit?**
-- **Why it matters:** the page's numbers and our settings list do not describe the same drive (T3, T4, T5, T8, T17).
-- **Method:** make `servo.max_current_A` an input in `studies/thermal/firmware.cpp` and `drive.py`. Repeat the main, gear and cooling tables at 60 A. First check that 120 A reproduces today's tables.
-- **Expected by hand:** at 37.8 V and 8:1, about 57 A after 200 ms in the expected case. 9:1 passes 200 ms in both cases.
-- **Would change our minds:** the full 60 A at 37.8 V in the pessimistic case, or a cut at 9:1.
+**2. What do THERMAL's tables say at 60 A?**
+- **Why it matters:** proposals 2, 6, 7, 14 and 16 are hand scaling from 120 A runs.
+- **Method:** make `servo.max_current_A` an input in `studies/thermal/firmware.cpp` and `drive.py`. Reproduce today's tables at 120 A, then run 60 A, at 15 and 20 kHz.
+- **Expected by hand:** at 37.8 V, 8:1 and 15 kHz, about 57 A after 200 ms in the expected case. 9:1 passes 200 ms in both cases.
+- **Would change our minds:** a full 60 A in the pessimistic case at 8:1, or a cut at 9:1.
 - **Load:** light. **Priority:** medium, because 15:1 does not depend on it.
 
-## Changed by the second reader
+## What this does not cover
 
-- **Upheld:** all three WRONG NOW rows. I reopened the data files, the code and both papers. C1 now says that the page's guess was right: the separate test did do worse.
-- **T2:** line number corrected from 96 to 94, with line 95 added. The "probably too harsh" caveat is now beside the 176 °C.
-- **T3:** the first version gave only the expected case at 60 A. At that setting the pessimistic case is also cut at 33.6 V.
-- **T4:** the crossing is nearer 8.75:1 than 8.7:1 by our sum. The advice, 9:1, is the same.
-- **T6, G4:** two-stage friction added for the expected case. The bad-day range narrowed from "15:1 to 16:1" to "15:1 to 15.5:1".
-- **T7:** the quoted cell no longer includes "full / 55", which the fault does not move.
-- **T8:** hand estimate for a 60 A limit added.
-- **G2:** softened for the M8325s from one figure and "fails" to a range and "probably fails". The possible double counting is now stated. The MAD8318 fails either way.
-- **G3:** the extra cooling argument was removed. It rested on a pass line that the heat report has withdrawn.
-- **G5:** now says what is left of the range.
-- **G6, G7, M2, C4:** wording that was too strong is reduced. M2's "5 to 7 times" is now "3 to 7".
-- **Added:** T17, G8, G9, M5 and the second experiment card.
-- **Not rechecked by me:** the "still stand" lines for the two EVIDENCE pages, the outside links other than those marked reopened, and values marked "library only".
+- How many amps remain in a deep cut at 60 A. That needs the run in card 2.
+- The M8325s's true drag, resistance and cooling. Nobody has published a direct measurement that we found.
+- The RobStride 04 tables, prices, landing forces and servo fits. We did not recheck them.
+- Statements in the four pages that are not listed here. They are neither confirmed nor corrected.

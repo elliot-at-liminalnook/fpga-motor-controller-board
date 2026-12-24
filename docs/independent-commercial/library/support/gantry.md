@@ -2,9 +2,11 @@
 
 *2026-12-23. Reading and hand sums only. Nothing was built or measured by us. Not a safety assessment.*
 
+*Superseded in part.* [SECOND.md](SECOND.md) and [REPORT.md](REPORT.md) rule where they differ. Slack follows the motion (our crouch needs 120 mm, not 100). 3 kN is a working load. The July and June 2025 press stories in finding 6 are two events.
+
 ## The answer
 
-1. **The usual way is simple: hang, power on, lower, then give slack.** Unitree and AgiBot both write it that way (findings 1, 2). Research bipeds then walk on a slack cable that goes tight only in a fall (findings 3, 4).
+1. **The usual way is simple: hang, power on, lower, then give slack.** Unitree and AgiBot both write it that way (findings 1, 2). Two research bipeds used a slack cable that goes tight only in a fall: one stepped in place, one stood (findings 3, 4).
 2. **Slack and a stiff line make the load, not the robot's weight.** Our robot weighs 427 N. By hand, a 100 mm drop gives about 1.9 kN on 0.6 m of climbing rope and 3.7 kN on 0.6 m of nylon sling.
 3. **A soft line is not free either.** It lets the robot sink further. Knees and hands must still clear the floor.
 4. **Do not use a self-retracting safety line as the catcher.** The one manual we read is for users of 59 to 141 kg. Ours is 43.5 kg. It may also not lock in a slow collapse (finding 9).
@@ -81,10 +83,10 @@ All of this is a proposal. Nothing is ordered or decided.
 - *Sources:* [X2 start-up guide](https://x2-aimdk.agibot.com/en/latest/operation_guide/start_up_guide.html), 2.1.1; [Unitree deployment readme](https://raw.githubusercontent.com/unitreerobotics/unitree_rl_gym/main/deploy/deploy_real/README.md).
 - *Evidence:* makers' procedures. *Confidence:* high. *Affects:* FALSESTOP stage 4.
 
-**3. ATRIAS walked on a slack cable, not a tight one.**
+**3. ATRIAS stepped in place on a slack cable, not a tight one.**
 - *Value:* the cable goes taut only if the robot falls. A lifting eye sits on top of the body. On the boom, a separate slack line catches the torso.
-- *Source:* [ATRIAS paper, 2016](https://mime.engineering.oregonstate.edu/research/drl/_documents/hubicki_2016.pdf), PDF pp. 9, 12, 18, 19. No slack length or force found by word search.
-- *Evidence:* published method. *Confidence:* high. *Affects:* our "nearly tight" rule, see contradictions.
+- *Source:* [ATRIAS paper, 2016](https://mime.engineering.oregonstate.edu/research/drl/_documents/hubicki_2016.pdf), PDF pp. 18 and 19 for the cable, p. 9 for the lifting eye, p. 12 for the boom. No slack length or force found by word search.
+- *Evidence:* published method. *Confidence:* high that they did it, medium as a rule for stepping. *Affects:* our "nearly tight" rule, see contradictions.
 
 **4. A Digit team cut motor power and let the gantry catch the robot.**
 - *Value:* Digit stood on a slack cable while being pushed with a pole. Power was cut when it began to fall. A second paper from the same group also used a slack cable. Neither passage gives a force or a slack.
@@ -170,7 +172,7 @@ All of this is a proposal. Nothing is ordered or decided.
 | File, line | It says | What we found |
 |---|---|---|
 | `library/standards/SECOND.md` 8 | 1.8 to 2.7 kN for 50 or 100 mm | True only for a line of 36 to 54 kN/m, because it assumes 50 mm of stretch. A 0.6 m nylon sling gives about 2.8 to 3.7 kN, Dyneema 3.8 to 5.2 kN. **Name the line** |
-| `library/standards/SECOND.md` 7 | "nearly tight" support while stepping | Laboratories walk on a *slack* cable (3, 4), and a pulling line spoils the test (11). Better: short, measured slack that carries no load |
+| `library/standards/SECOND.md` 7 | "nearly tight" support while stepping | One laboratory stepped in place, and one stood, on a *slack* cable (3, 4). A side step needs about 60 mm, and a pulling line spoils the test (11). Better: short, measured slack that carries no load |
 | `library/followup/stop-button.md` 144 | A loose line is not a stand, so use the two-step button | The Digit team cut power on a slack cable on purpose (4). Both can be right: a direct cut needs a line that is rated, short and overhead. Ours is not yet any of these. **Keep the rule until card B is done** |
 | `topics/BALANCE.md` 99 | The robot should hang from a stand in early tests | Right, but add: no balancing while the feet are in the air (6) |
 | `topics/FALSESTOP.md` 187 | 100 hours on a tether, count unexplained stops | A pulling line can cause or hide a stop. Log the line force and count only slack hours |

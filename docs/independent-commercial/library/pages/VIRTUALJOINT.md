@@ -1,159 +1,705 @@
 # Corrections for VIRTUALJOINT.md and REALITY.md
 
-**VIRTUALJOINT: the counts of stopped runs mostly stand. Do not quote any "beyond a healthy stop" or "within 25 mm" number until one missing term is repaired and the runs are repeated. The sentences on the plain relay, the padding, the deaf output stage and the supply cut are wrong now.**
+**Proposal only: needs the owner's yes. Nothing applied.**
 
-**REALITY: no number was found wrong. Four sentences need new wording, because outside sources now say more.**
+**VIRTUALJOINT: the counts of stopped runs mostly stand. The advice on padding is unsafe, the relay comparison is misleading, and no "within 25 mm" or "beyond a healthy stop" number should be quoted until one missing term is repaired and the runs are repeated. REALITY: no number is wrong, but four sentences need new words.**
 
-Written 2026-12-23 and corrected the same day by a [second reader](#changed-by-the-second-reader). The pages were not edited and nothing was run. Joint numbers are our simulation. "By hand" marks an estimate.
+*2026-12-23, third version, after a [review](VIRTUALJOINT-REVIEW.md). By reading code, stored rows and tests, and by hand sums. No test or simulation was run. Joint numbers are our simulation; "by hand" marks an estimate. Nothing was built or measured.*
 
-**How each row was checked.** *Opened*: I read the named code, stored row or paper myself. *Library*: I took it from the named library page, and did not redo it.
+## How to use this page
 
-**Classes.** WRONG NOW: correct the text today. NEEDS RERUN: the number waits for new runs. WEAKER / STRONGER: the evidence changed. STALE: overtaken by later work. (No link on either page is broken; the class STALE LINK was not needed.)
+- **Find the old text, never a line number.** Each old text stands once on the page. "Insert after" means: keep the old line and put the new text below it.
+- **Never edit between `<!-- name -->` and `<!-- /name -->`.** `cases/report.py` fills those tables from stored runs, and `tests/test_joint_all.py` fails on a hand change. So corrections to them are notes below the table.
+- **Some sentences outside the tables are tested word for word.** The new texts keep those words, by reading.
+- **An [edit card](../guide/apply/README.md) wins over this page.** What the cards already carry is [listed below](#left-to-the-edit-cards), not repeated.
+- Paths: `joint/` means `independent/commercial/joint/`.
 
-Paths: `joint/` means `independent/commercial/joint/`. Library pages are relative to this library.
+**The one cause behind most reruns.** Every faulty stop is compared with a healthy planned stop of the same machine. The simulated robot computer slows the arm at 100 rad/s² but sends 0 as acceleration (`joint/host.py`, stop branch of `orders`). The torque for slowing down, 0.308 kg·m² × 100 rad/s² = 30.8 N·m at the joint, is never ordered. So our healthy stop is about 8 to 23 mm too long by hand ([review of the repair list](../code-joint/FIXLIST-REVIEW.md), F3).
 
-## The one cause behind most reruns
+## VIRTUALJOINT.md: apply first
 
-A planned stop is our yardstick. The robot computer slows the arm at 100 rad/s², but sends 0 as the acceleration (`joint/host.py`, last value of the `q, v, a` line in the stop branch, opened). So the torque for slowing down, 0.308 kg·m² × 100 rad/s² = 30.8 N·m at the joint, is never ordered. Our healthy stop is therefore too long, by about 8 to 23 mm by hand ([FIXLIST](../code-joint/FIXLIST.md) F3, range widened in [its review](../code-joint/FIXLIST-REVIEW.md)). Everything measured "beyond" it is too small where the drive lets go.
+### 1. Advice on padding and distances to people
 
-## VIRTUALJOINT.md: wrong now
+Old:
 
-| Line | Sentence as it stands | What is wrong | Evidence | Replacement | Class |
-|---|---|---|---|---|---|
-| 12 | "With a plain relay on the health wire in their place, 1 did. Our boards are not yet shown to be worth much more than that relay." | The relay row leaves the motor powered in 28 more runs and scores them "stopped". It also uses our own 0.17 to 0.29 ms timer and fast brake switch, not a relay contact | Opened: `joint/cases/scoring.py` (`held` accepts outputs off **or** brake on); `layers-moving-selection.json`, "motor let go" is empty for four faults on every machine; `joint/outside/data.py` (`lapse_ms`). [scoring-REVIEW](../code-joint/scoring-REVIEW.md) bug 2, [verdict](../debates/relay-or-boards-VERDICT.md) | "With an ideal, very fast relay on the health wire in their place, 1 did by our rule. In 28 more the brake held, but the motor stayed powered: 7 with a frozen drive, and 21 in planned stops, where nobody told a working drive to let go. This comparison cannot yet say what our boards are worth." | WRONG NOW |
-| 92 | "Plan padding, end stops and distances to people with the right-hand column, not with the middle one." | That column leaves out the healthy stop itself. In the worst row the hand moved 413 mm, not 324 | Opened: `fastest-confirmation.json`, "frozen, brake minus switch stuck on", machine 3: `moved_mm` 413.4. [reality/SECOND](../reality/SECOND.md) change 7 | "Do not plan padding or distances to people with this table. The hand moves further than either column says: 413 mm in the worst of these runs. No simulated stop distance is clear space, and without a working brake the arm falls all the way." | WRONG NOW |
-| 144 | "output stage ignores off: 16, 0, 0.0 / 0.0" | The fault was planted with strength 0, and the code reads 0 as "healthy" | Opened: `joint/cases/faults.py` (`IGNORES` has no value, default 0.); `joint/cases/more.cpp` case 8 (`v != 0`). `backups.py` plants 1 and is not affected | "output stage ignores off: **not tested**, the fault was planted with strength zero" | WRONG NOW |
-| 8, 58, 60 | "444 of 464 stops still worked", "29, 464, 444 …", "Stop parts: 16, 256, 236 …" | They include the 16 empty runs of line 144 | As line 144. By hand 444 − 16 = 428, 464 − 16 = 448, 236 − 16 = 220, 256 − 16 = 240. Within 25 mm: 434 − 16 = 418 and 226 − 16 = 210 | "**428 of 448** stops still worked"; rows "28, 448, 428, 418" and "15, 240, 220, 210". "Noticed in only 285" stays, because none of the 16 was noticed | WRONG NOW |
-| 57, 47 | "Two or three at once: 20, 320, 311 …" and "62, 992, 771 …" | In 16 of these runs, "strong wrong voltage, output stage ignores off", the output stage was healthy. In 16 more, "frozen, output stage ignores off", it makes no difference: a frozen program never says off. That row repeats "frozen, own watchdog dead" | As line 144. `cases/level1.py`: planting this fault also switches the drive's watchdog off. Both frozen rows read 4.6 / 14 mm in `level1-confirmation.md` | Add under the table: "In 16 of these runs an output stage that should ignore 'off' was healthy by mistake. 16 more repeat another row." | WRONG NOW |
-| 153 | "Several dead parts stay silent until they are needed: the reset lead, the output stage, the branch switch, the force sensor." | The output stage was not tested here. The sentence is probably still right about it: by code reading the board would say nothing | As line 144. [faults-REVIEW](../code-joint/faults-REVIEW.md) bug 2; `walk.py` `rules()` opened: after a planned stop the drive answers "stopped", so no rule fires | "Several dead parts stay silent until they are needed: the branch switch, the force sensor, and an open resistor in the reset lead. An output stage that ignores off was not played. By reading the code it would stay silent too, with the motor still on." | WRONG NOW |
-| 55 | "Joint sensor slipped while off: … Of these within 25 mm: 8" | The healthy stop used for comparison starts where the arm does not stand. Movement in one direction is then free. All 16 arms moved 35 to 90 mm | Opened: `joint/cases/play.py` (`stand` is given to the fault run only); all 16 stored rows, e.g. moved 82.1 mm, scored 0.02 mm. [scoring-REVIEW](../code-joint/scoring-REVIEW.md) bug A | "… within 25 mm: 0 (we first counted 8; the comparison began in the wrong place)" | WRONG NOW |
-| 6, 47 | "In 699 of those the wrong motion stayed within 25 mm." | 8 fewer from line 55. Then up to 45 more may cross the line after the rerun | Line 55; [FIXLIST](../code-joint/FIXLIST.md) headline table (library) | "In 691 of those our score put the wrong motion within 25 mm. That count will probably fall when the healthy stop is repaired and the runs are repeated." | WRONG NOW, then NEEDS RERUN |
-| 53, 85 | "Supply … 312"; "drive supply wire cut … 14 / 244" | The score jumps when the hand is 2 mm off at the first action, and then counts the ordered work too. The 244 mm run is about 46 mm by a fair count | Opened: the 2 mm switch in `play.py` (`before < scoring.SEEN_MM`). By hand 302.9 − 162 − 95 = 46 mm, [scoring-REVIEW](../code-joint/scoring-REVIEW.md) bug 4 | Under both tables: "The worst values for a cut supply wire or a lost battery are mostly the ordered move itself. One of them, 244 mm, is about 46 mm by hand." | WRONG NOW |
-| 194 | "a plain relay … 1 of 154, on 1" | As line 12 | As line 12 | "Both boards, but an ideal fast relay on the health wire feeds the brake: 1 of 154, on 1, **and 28 more with the motor still powered**" | WRONG NOW |
-| 193, 12 | "Both boards: 106 of 154" | The same rule hides 21 runs: an ordered stop closed the brake, and nobody switched the motor off | Opened: `boards.py` `think()` closes the brake on an ordered stop even without boards; empty "motor let go" in three such faults × 7 machines | "106 of 154, on 7, and 21 more with the motor still powered" | WRONG NOW |
-| 200 | "A plain relay did nearly as well as both boards. … it cannot do a planned stop. Those cases need two broken parts or are hardly in this list." | Not shown to be nearly as good. In the simulation the relay **does** close the brake on an ordered stop; what is missing is letting the motor go. 21 of the 154 runs are such cases | Opened: `boards.py` `think()`; `layers.py` `CASES` holds three faults with an ordered stop. [against](../stopboards/against.md), [relay](../stopboards/relay.md) | "The fast relay closed the brake nearly as often as both boards. It needs our changes in the drive, because they make the health wire go quiet. In 21 of 154 runs our simulation closed the brake for it, on an ordered stop. It cannot switch the motor off: in 28 runs the motor stayed powered behind the closed brake. In 21 of these a robot computer that says 'off' should cure it; in the 7 with a frozen drive only a reset or a supply cut can. It also misses wrong orders: four of seven machines no longer noticed them. A real relay contact is slower, and that was not played." | WRONG NOW |
-| 209 | "Supply cut … Without it: **never**" | The test took away the main contactor together with the branch switch | Opened: `boards.py`, `if 'cut' in self.off: c.branch = c.contactor = True`. By hand 12.5 + 1 + 12 + 17 = about 43 ms ([FIXLIST-REVIEW](../code-joint/FIXLIST-REVIEW.md)) | "Supply cut **and main contactor** … Without both: **never**. With the contactor alone: about 43 ms by hand, not played" | WRONG NOW |
-| 214 | "The supply cut is the last resort, and nothing replaces it. Without it the motor pushes against the closed brake for ever, with about 27 A." | The contactor is a second way. And 27 A is one of two current parts; the whole current is about 77 A by hand | Opened: `backups.py` stores `iq_a` only. 2.27 V / 0.0295 Ω = 77 A, [faults-REVIEW](../code-joint/faults-REVIEW.md) bug 3 | "Cutting the supply is the last resort. If neither the branch switch nor the main contactor opens, the motor was still pushing against the closed brake when our run ended, 0.45 s after the fault. The current is about 77 A by hand (27 A of it makes torque). That needs five things broken at once." (The page says three. The two switches come on top of the three faults in line 209.) | WRONG NOW |
-| 245 | "A frozen program is seen by two parts within 0.2 ms of each other, and either may win." | At level 0 the planted "freeze" is a crash. Only level 1 truly freezes | Opened: `joint/image/chip.py`, `inject`: its own comment says level 1's freeze equals `masked`, but `hang` is sent. [emulator-REVIEW](../code-joint/emulator-REVIEW.md) | "'Frozen' was not the same fault at both levels: a crash at level 0, a stopped program at level 1. So the two frozen rows compare different faults." | WRONG NOW |
-| 239 | "Same outcome: 52 of 52 fault runs" | 8 pairs are the ones of line 245 | As line 245 | "44 of 44 comparable fault runs (8 more agree, but they compare a crash with a freeze)" | WRONG NOW |
-| 240 | "Same part acted first: 41 of 52" | Same 8 pairs. In 4 of them the first part differs, in 4 it agrees | Opened: `levels-confirmation.md`, counted: 11 differences, 4 of them "drive program frozen". 52 − 8 = 44; 41 − 4 = 37 | "37 of 44". Four of the seven differences left are the silent robot computer of line 246 | WRONG NOW |
-| 22 | "The drive lets go 20 ms after the last one." | An old order repeated for ever keeps the permission alive | Opened: page line 102 shows it. [orders/SECOND](../orders/SECOND.md) change 1 | "The drive lets go 20 ms after the last order it *received*, however old that order is." | WRONG NOW |
+```text
+Plan padding, end stops and distances to people with the right-hand column, not with the middle one.
+```
 
-## VIRTUALJOINT.md: needs a rerun
+New:
 
-| Line | Sentence as it stands | What is unsupported | Evidence | Replacement until then | Class |
-|---|---|---|---|---|---|
-| 7 | "295 of 320 runs stopped, but only 44 within 25 mm. At random moments the same faults gave 249." | 295 stands. 44 and 249 use the wrong yardstick | `host.py`, see above | "295 of 320 runs stopped. Far fewer stayed near a healthy stop than at random moments; the exact counts (44 and 249 of 320) are being repeated." | NEEDS RERUN |
-| 47–61 | Columns "within 25 mm" and "beyond a healthy stop" | Same | Same | Above the table: "**Do not quote the 25 mm and 'beyond' columns.** Our healthy stop is about 8 to 23 mm too long by hand, so most of these distances are too small. A few are too large (cut supply wire, lost battery), and for faults during a planned stop the direction is open." | NEEDS RERUN |
-| 80–89 | Both "beyond" columns | Same | Same | Same note above the table | NEEDS RERUN |
-| 127–151 | "Beyond a healthy stop" for health wire broken, stop wire broken, watcher dead, watcher frozen, board loses power, brake plus switch stuck on, angle sensor frozen (the 6 noticed runs), dead, slipped or noisy | The healthy stop is started at the order, 50 ms after the fault. The boards had reacted long before, after 0 to 34 ms. So a real swing can score 0 | Opened: `play.py`, `good = self.stop(s.t + ask)`, `ASK = .05`. [FIXLIST](../code-joint/FIXLIST.md) F4a | Under the table: "For parts whose failure the board notices at once, the distances are too small: the comparison starts 50 ms late." | NEEDS RERUN |
-| 139, 156 | "watcher decides nothing: 13, 13" | The test question always comes at whole seconds, never at a random phase. By hand about 7 of 16 would be caught in the 0.45 s we watch. The others would be caught later, within one second | Opened: `boards.py`, `math.floor(t) > math.floor(F['processor_confused'])`. 0.45 s × 16 = 7 | "13, 13 (at one fixed phase of the question; with a random phase about 7 of 16 within 0.45 s by hand, the rest within 1 s)" | NEEDS RERUN |
-| 136 | "reset lead broken: 16, noticed 0" | The board's reading comes from its own order, so it can never see the break. True for an open resistor on the board. A broken *lead* should be noticed at once | Opened: `boards.py`, `reset_V` line. [boards-REVIEW](../code-joint/boards-REVIEW.md) bug 1 | "reset resistor open: 16, 0. A broken lead was not played" | NEEDS RERUN |
-| 183–197 | The other rows of the layer table | 25 mm line, as above. The faults include one that was never planted | As above; `layers.py` `CASES` | "These counts will be repeated with a corrected healthy stop." | NEEDS RERUN |
-| 257–258 | "39 mm, 14 mm, 10 mm" | Same yardstick | As above | "about, to be repeated" beside each | NEEDS RERUN |
-| 270, 274 | "Planned stop at top speed 58 / 65 / 71"; "further than the planned stop 24 / 32 / 44" | Planned stop too long, so the difference is too small | As above | Keep the locked numbers. Below the table: "The planned stop is about 8 to 23 mm too long by hand, because our robot computer did not order the torque for slowing down. Line 'further than the planned stop' is too small by the same amount." | NEEDS RERUN |
+```text
+The right-hand column is the harder case. **Do not size padding, end stops or distances to people with either column:** a weight in the hand goes further at this speed. Nobody may be within reach of a powered joint. The column also leaves out the healthy stop itself: in the worst of these runs the hand moved 413 mm in all.
+```
 
-## VIRTUALJOINT.md: weaker, stronger or stale
+- **Reason:** the column shows 324 mm for a run in which the hand moved 413 mm. The arm in the model is also lighter than a real one.
+- **Source:** `joint/cases/results/fastest-confirmation.json`, "frozen, brake minus switch stuck on", machine 3: `moved_mm` 413.4, `beyond_healthy_mm` 324.1. All but the last sentence is [card 5](../guide/apply/win-05.md)'s text. If card 5 is in, add only the last sentence.
+- **Confidence:** high for the stored numbers.
 
-| Line | Sentence as it stands | What is wrong or unsupported | Evidence | Replacement | Class |
-|---|---|---|---|---|---|
-| 6 | "103 runs went unnoticed … 116 had no visible effect." | True only for the time we watched: 0.45 s for most faults. Faults that begin at power-up were watched for 0.99 to 1.60 s | Opened: `play.py` `AFTER = .45`; "seconds" in the stored rows of "brake never opened" | "In the time we watched, 0.45 s after most faults, 103 runs went unnoticed … and 116 had no visible effect." | WEAKER |
-| 102, 103, 107–110 | "orders drift away 104 / 169" and the other rows | Same limit. The drift grows with time: twice the time gives about 338 mm by hand | Opened: `play.py` | Table title: "Fault that nobody noticed **while we watched (0.45 s for most)**". Row: "orders drift away (still growing)". Do not write "within 0.45 s" over the whole table: lines 101 and 104 begin at power-up | WEAKER |
-| 119 | "noticed only about 0.6 s after the start, when the arm is far behind its plan" | The 0.6 s counts from power-up. The first move begins at 0.55 s, so the board needed about 40 to 140 ms of movement. Its limit is 0.10 rad, 40 mm at the hand | Opened: `work.py` `T0 = .55`; stored notices 591 to 688 ms on 9 machines; `boards.py` `track=.10` | "… is noticed only 40 to 140 ms after the first move begins, when the arm is about 40 mm behind its plan." The rest of the line stands | WEAKER |
-| 201 | "The eighth machine does not count." | True as bookkeeping, but it hides a cost of the boards. Without them, and with the fast relay, this machine's healthy run was not stopped | Opened: `layers-moving-selection.json`: machine 11 has scored rows under "both boards" gone and under the relay. [scoring-REVIEW](../code-joint/scoring-REVIEW.md) bug C | Add: "This favours the boards in the table. Without them, or with the relay, the same healthy run was not stopped." | WEAKER |
-| 8 | "444 of 464 stops still worked." (428 of 448, see above) | In five rows (80 stops) the result equals a healthy stop: the broken part was not needed. A sixth such row is the empty one of line 144 | Opened: page lines 136, 140, 142, 149, 150 show 0.0 / 0.0. [tests](../tests/virtualjoint-REVIEW.md) hole 3 | Add: "In at least 80 of these the broken part was never needed. They show only that a planned stop works without it." | WEAKER |
-| 52 | "Messages … No effect 25" | 16 of the 25 are "orders lost": one random pattern, played on all 16 machines. Only the share of lost orders differs, 0.1 to 0.5 | Opened: `play.py`, `default_rng(79)`; `faults.py` | Under the table: "'Orders lost' used one random pattern for all machines, so count it as about one test, not 16." | WEAKER |
-| 13 | "Healthy work was stopped on 1 of 28 machines, and once more on another set of 8." | A later study with the same board rules stopped 0 of 28 in a first scoring and 4 of 28 in a second. Those 4 were also stopped with every order on time | Opened: [WATCHMORE](../../topics/WATCHMORE.md), healthy work section | "Healthy work was stopped on 1 of 28 machines and on 1 of another 8. A later study found 0 of 28 and then 4 of 28." | WEAKER |
-| 258 | "Corrected … 38.7 V" under "Highest voltage with a dead clamp" | The number is right, but it says nothing about the clamp. The clamp starts at 40.8 V, and the run with a working clamp gives the same 38.708 V | Opened: `joint/results/leg.json`, fault at 0.75 s; `data.py` clamp 40.8 V | "38.7 V (below the clamp's start at 40.8 V: with the corrected board the clamp was not needed in this run)" | WEAKER |
-| 171 | "Better rules are the subject of a running study" | The study is finished | Opened: [WATCHMORE](../../topics/WATCHMORE.md) | "[WATCHMORE](WATCHMORE.md) tried better rules. It did not cure this one: today's own rules stopped 4 of 28 healthy machines, mostly with a person pushing." | STALE |
-| 117 | "What could help, not tried: a counter in every order that the board checks, and limits for angle and speed stored in the board." | The counter was tried. It finds repeated orders, not drifting ones. Limits only cap a drift | Opened: WATCHMORE (one order repeated: noticed 3 → 16 of 16). [orders/REPORT](../orders/REPORT.md) | "A running number in every order finds a repeated order ([WATCHMORE](WATCHMORE.md): noticed in 16 of 16 instead of 3). By its design it cannot see drift, because a drifting plan counts correctly; that was not played. Limits for angle and speed would only cap how far a drift goes. Not tried." | STALE |
-| 120 | "The force sensor sees them, but today it only advises." | Too strong. As a warning it caught 27 of 64 such runs, and 26 of 64 stayed unseen | Opened: WATCHMORE, first points | "A force sensor sees some of them: in a later study it could warn in 27 of 64 runs, and 26 stayed unnoticed even so." | WEAKER |
-| 118 | "A slip that is no whole motor turn was caught" | Only slips of 0.1 to 0.3 rad were played. By hand a slip up to about 107 mrad (43 mm) can pass | Opened: `faults.py`, spread .1 to .3. [angle/SECOND](../angle/SECOND.md) (hand sum, library) | "The other slips we played, 0.1 to 0.3 rad, were caught, but only once the brake was already open. By hand, a slip under about 0.1 rad can pass unseen." | WEAKER |
-| 96 | "A second brake on the arm's side is being studied in HOLDARM." | Finished | Opened: [HOLDARM](../../topics/HOLDARM.md) | "[HOLDARM](HOLDARM.md) tried a second gear with its own brake on the arm's side, closing at the same moment as the first. With a broken coupling 0 of 20 arms fell instead of 20, with a slipping gear 0 instead of 18. With a slipping gear **and** a frozen joint angle sensor 9 of 20 still fell." | STALE |
-| 157 | "A careful handover is being tested in HOLDARM." | Finished. It helps only if the brake is already dead when it is tested | Opened: HOLDARM lines 6 and 8 | "A careful handover ([HOLDARM](HOLDARM.md)) cut the falls from 18 to 5 of 20 machines. A brake that lets go after the handover still dropped 20 of 20." | STALE |
-| 34 | "The load is 17.3 N·m with the hand 0.4 m from the joint." | Reads as a weight in the hand. The inertia, 0.18 kg·m², is far smaller than that weight would have: 17.28 / 9.81 / 0.4 = 4.4 kg, × 0.4² = 0.70 kg·m² | Opened: `data.py` `J_LINK = .18`. [guesses/SECOND](../guesses/SECOND.md) change 1; [true-arm-REVIEW](../followup/true-arm-REVIEW.md) | Add: "This is a heavy mass close to the joint, not a weight in the hand. With 4.4 kg at the hand a frozen drive would let it go about 125 mm instead of 98 at top speed, by hand, and about 137 to 146 mm with the weakest brake." (Two library sums for the weakest brake: [reality/SECOND-2](../reality/SECOND-2.md) 137, true-arm-REVIEW 146.) | WEAKER |
-| 215 | "The drive's own watchdog can hurt." | At that same one moment the reset lead hurt too: 87 mm with it, 29 mm without. The page leaves that out | Opened: `backups.md`, last column | Add: "The reset lead did the same at its one moment: 87 mm with it, 29 mm without. One moment each, so play more before judging either part." | WEAKER |
-| 216 | "without it the branch reaches 48 V instead of 41 V. The drive is set to stop itself at 47.8 V." | The peak mostly returns a diode voltage we estimated, 44.4 to 49.1 V | Opened: `data.py` `diode_v`. [supply](../code-joint/supply.md) bug 2 | "… about 48 V instead of 41 V. That value mostly returns our estimate for the protective diodes, 44.4 to 49.1 V." | WEAKER |
-| 260 | "the branch reached 46.8 V, only 1 V under the drive's own limit." | Same: the model's diode conducts at 46.75 V | Opened: `leg.json` 46.8166; [supply](../code-joint/supply.md) | "… 46.8 V. That is the diode voltage we assumed, 46.75 V, so the 1 V of room is not a result." | WEAKER |
-| 224 | "Only current *out of* the battery counts. Contactor stays" | Stands in the model. The limit is 0.5 A, but the sensing chip may read 0.8 A wrong: 200 µV / 0.25 mΩ | Opened: `boards.py` (`amps > .5`). Chip value: [boards](../code-joint/boards.md) (library) | Add: "In hardware the limit must rise above the sensing chip's own error, about 0.8 A." | WEAKER |
-| 268 | "Current while holding 0.3 rad above level: 10.8 / 11.7 / 12.9" | Covers one way of arriving. Friction alone allows about 11.4 A (lowered) to 15.6 A (lifted) in a healthy joint | By hand (16.51 ∓ 2.57) N·m / 1.225 N·m/A, redone. [reality/SECOND](../reality/SECOND.md) change 1 | Keep the numbers. Below the table: "The holding current depends on how the arm arrived: about 11.4 A after lowering, up to 15.6 A after lifting, by hand. Read it both ways." | WEAKER |
-| 273 | "Program frozen: hand moves 81 / 98 / 114" | It is the furthest point, not where the hand rests | [predict-REVIEW](../code-joint/predict-REVIEW.md) (library) | "Program frozen: furthest point of the hand, mm" | WEAKER |
-| 279 | "Commit it before ordering." | Done | Opened: commit `f9445748` holds the file with the same checksum | "It was committed on 2026-12-22 (`f9445748`), before anything was ordered." | STALE |
-| 293 | "Gear friction, play, stiffness, rotor inertia, battery and cable values are estimates." | Two more limits: the current sensors are perfect in every healthy run, and motor and gear have no friction that grows with speed | Opened: `data.py` (`sense={}`, `FRIC`). [guesses/electrical](../guesses/electrical.md) | Add: "Current sensors are perfect, and friction does not grow with speed." | WEAKER |
+### 2. The headline on the relay
+
+Old:
+
+```text
+With a plain relay on the health wire in their place, 1 did. Our boards are not yet shown to be worth much more than that relay.
+```
+
+New:
+
+```text
+With a plain relay on the health wire in their place, 1 did. **Do not read that as "a relay is enough".** It was an ideal, very fast relay, and in 28 more runs the motor stayed powered behind the closed brake: 7 with a frozen drive, and 21 in planned stops, where nobody told a working drive to let go. If a powered motor counts as bad, the relay has 42 bad runs of 154 and both boards have 13. This comparison must be repeated before it can say what our boards are worth.
+```
+
+- **Reason:** our scoring calls a joint "stopped" when the outputs are off **or** the brake holds. That hides a powered motor.
+- **Source:** `joint/cases/scoring.py`, `held`. Recounted from `layers-moving-selection.json`: with the relay, four faults have no "motor let go" on all 7 counted machines, 4 × 7 = 28. With both boards in place there are none. The relay has 14 bad runs in `layers-moving-selection.md`, so 14 + 28 = 42. Same count in the [final verdict](../debates/relay-or-boards-FINAL.md).
+- **Confidence:** high for the count, in our simulation.
+
+### 3. Notes under the four headline counts
+
+Insert after:
+
+```text
+<!-- /points -->
+```
+
+New:
+
+```text
+- **Do not quote the 25 mm counts above.** Eight of the 699 runs were compared from the wrong place, so 691 is the right count of these runs. Our healthy stop is also about 8 to 23 mm too long by hand. When that is repaired, 691, 44 and 249 will probably fall.
+- **444 of 464 includes 16 empty runs.** The fault "output stage ignores off" was planted with strength zero. Without them it is 428 of 448. In at least 80 of these the broken part was never needed, so they show only that a planned stop works without it.
+- **"Stopped" means that the brake had closed or the motor was off.** It does not prove both.
+- **"Unnoticed" and "no effect" hold only for the time we watched,** 0.45 s after most faults.
+```
+
+- **Reason:** 699 − 8 = 691 (item 8). 444 − 16 = 428 and 464 − 16 = 448 (item 4). Five rows of 16 runs equal a healthy stop.
+- **Source:** `joint/cases/play.py`, `AFTER = .45`; page rows "watcher limits far too large", "branch switch stuck closed", "reset lead broken" and both joint force sensor rows; [scoring review](../code-joint/scoring-REVIEW.md), bug A.
+- **Confidence:** high for the counts, medium for "will probably fall" (a hand estimate).
+
+### 4. Notes under "Stops with a broken part"
+
+Insert after:
+
+```text
+<!-- /ordered -->
+```
+
+New (leave an empty line above it):
+
+```text
+- **Output stage ignores off: not tested.** The fault was planted with strength zero.
+- **Reset lead broken: no real break.** Before the stop our model reads the lead as healthy, after it as low. No single break does both. A broken lead should be noticed at once; that was not played.
+- **Watcher decides nothing:** the test question came at whole seconds. At a random phase about 7 of 16 would be caught within our 0.45 s by hand, the rest within 1 s.
+- **For parts whose failure the board notices at once, the distances are too small:** the comparison starts 50 ms late.
+```
+
+- **Reason:** `IGNORES` has no value, so it is 0, and the model reads 0 as "healthy". 0.45 s × 16 machines ÷ 1 s = 7.
+- **Source:** `joint/cases/faults.py` (`IGNORES`), `joint/cases/more.cpp` (`case 8`, `v != 0`), `joint/outside/boards.py` (`reset_V`, and `math.floor(t)` for the question), `joint/cases/play.py` (`self.stop(s.t + ask)`); [boards review](../code-joint/boards-REVIEW.md).
+- **Confidence:** high, by code reading.
+
+### 5. Dead parts that stay silent
+
+Old:
+
+```text
+**Several dead parts stay silent until they are needed:** the reset lead, the output stage, the branch switch, the force sensor.
+```
+
+New:
+
+```text
+**Several dead parts stay silent until they are needed:** the branch switch, the force sensor, and a reset lead whose resistor is open. An output stage that ignores "off" was not really played in this table. By reading the code it would stay silent too, with the motor still on.
+```
+
+- **Reason:** follows from item 4. The sentences after it stay.
+- **Source:** as item 4; [faults review](../code-joint/faults-REVIEW.md), bug 2.
+- **Confidence:** high that it was not played, medium that it would stay silent.
+
+### 6. "A plain relay did nearly as well"
+
+Old:
+
+```text
+- **A plain relay did nearly as well as both boards.** It needs our changes in the drive, because they make the health wire go quiet. What it misses is wrong orders: four of the seven machines no longer noticed them at all. Three of those four were already past 25 mm with the boards, so the table counts only one. The relay also has no answer when the drive ignores "off", and it cannot do a planned stop. Those cases need two broken parts or are hardly in this list.
+```
+
+New:
+
+```text
+- **The fast relay closed the brake nearly as often as both boards, but it cannot switch the motor off.** In 28 runs the motor stayed powered behind the closed brake. In 21 of these a robot computer that says "off" should cure it. In the 7 with a frozen drive only a reset or a supply cut can. In those 21 our simulation also closed the brake for the relay, on an ordered stop.
+- **The relay believes the drive.** It needs our changes in the drive, because they make the health wire go quiet. If the health signal always looks healthy, the relay should be no better than having no boards, by reasoning: 119 bad runs of 154.
+- **It misses wrong orders.** Four of the seven machines no longer noticed them at all. Three of those four were already past 25 mm with the boards, so the table counts only one. A real relay contact is slower, and that was not played.
+```
+
+- **Reason:** the old text says these cases are hardly in the list. They are 28 of 154 runs.
+- **Source:** `joint/outside/boards.py`, `think()`: without boards, an ordered stop still closes the brake. `joint/cases/layers.py`, `CASES`: three faults with an ordered stop. 119 is the "both boards" row of `layers-moving-selection.md`.
+- **Confidence:** high for the counts, medium for the 119 (not played with the relay).
+
+### 7. Notes under the layer table
+
+Insert after:
+
+```text
+<!-- /layers -->
+```
+
+New (leave an empty line above it):
+
+```text
+**These counts will be repeated.** They hide a motor that stays powered behind a closed brake: 28 more runs with the relay, and 21 more with both boards gone. The relay in this table is ideal: it has our own 0.17 to 0.29 ms timer and fast brake circuit, not a relay contact. One fault in the list was never planted.
+```
+
+- **Reason:** as items 2 and 4. With both boards gone, three faults with an ordered stop keep the motor on: 3 × 7 = 21.
+- **Source:** recounted from `layers-moving-selection.json`; `joint/outside/data.py`, `lapse_ms=u(.17, .29)`.
+- **Confidence:** high.
+
+### 8. Notes under "Every fault, on fresh machines"
+
+Insert after:
+
+```text
+<!-- /kinds -->
+```
+
+New (leave an empty line above it; card 5's label goes here too, in either order):
+
+```text
+**Do not quote the 25 mm and "beyond" columns.** Our healthy stop is about 8 to 23 mm too long by hand, so most of these distances are too small. A few are too large (cut supply wire, lost battery). For faults during a planned stop the direction is open.
+
+- **Joint sensor slipped while off:** 0 within 25 mm, not 8. The comparison began in the wrong place.
+- **Stop parts:** 16 of the 256 runs never had their fault. Without these the row is 15 faults, 240 runs, 220 stopped, 210 within 25 mm. The row "A planned stop was ordered" becomes 28, 448, 428 and 418.
+- **Two or three at once:** in 16 runs an output stage that should ignore "off" was healthy by mistake. 16 more repeat another row.
+- **Messages:** "orders lost" used one random pattern for all machines, so count it as about one test, not 16.
+```
+
+- **Reason:** all 16 slipped arms moved 35 to 90 mm, yet 8 of them score 0.02 to 13 mm. 236 − 16 = 220, 226 − 16 = 210, 434 − 16 = 418.
+- **Source:** `level1-confirmation.json`, 16 rows "joint angle sensor slipped otherwise while off", all opened; `play.py` (`stand` goes to the fault run only; `default_rng(79)` for the bus); `faults.py`.
+- **Confidence:** high for the counts, medium for 8 to 23 mm.
+
+### 9. The supply cut test
+
+Old:
+
+```text
+| Supply cut | Weak wrong voltage, output stage ignores off, reset lead broken | 30 ms | **never** |
+```
+
+New:
+
+```text
+| Supply cut and main contactor | Weak wrong voltage, output stage ignores off, reset lead broken | 30 ms | **never** |
+```
+
+Old:
+
+```text
+- **The supply cut is the last resort, and nothing replaces it.** Without it the motor pushes against the closed brake for ever, with about 27 A. That needs three things broken at once.
+```
+
+New:
+
+```text
+- **Cutting the supply is the last resort, and it can be done in two places.** The test took away the branch switch and the main contactor together. The motor was then still pushing against the closed brake when our run ended, 0.45 s after the fault, with about 27 A that makes torque. The whole current is about 77 A by hand. That needs five things broken at once: the three in the table and both switches. The contactor alone should end it after about 43 ms by hand, but it stops every joint.
+```
+
+- **Reason:** taking away "cut" holds both switches closed. The stored 27 A is only the torque-making part of the current.
+- **Source:** `joint/outside/boards.py`, `if 'cut' in self.off: c.branch = c.contactor = True`; `joint/cases/backups.py` (`late_a` from `iq_a`, end at 0.45 s). 77 A: 2.27 V ÷ 0.0295 Ω, [faults review](../code-joint/faults-REVIEW.md). 43 ms: 12.5 + 1 + 12 + 17, [repair list review](../code-joint/FIXLIST-REVIEW.md).
+- **Confidence:** high for the two switches, medium for 77 A and 43 ms.
+
+### 10. Notes under the top-speed table and the unnoticed faults
+
+Insert after:
+
+```text
+<!-- /fastest -->
+```
+
+New (leave an empty line above it):
+
+```text
+**Do not quote the "beyond" columns** (our healthy stop is too long, see the note below the first table). The 244 mm for a cut supply wire is mostly the ordered move itself; by hand about 46 mm are wrong motion.
+```
+
+Insert after:
+
+```text
+<!-- /missed -->
+```
+
+New (leave an empty line above it):
+
+```text
+These distances are where the hand was when our runs ended, 0.45 s after most faults. Drifting orders were still growing.
+```
+
+- **Reason:** once the hand is 2 mm off its path at the first action, the score also counts the ordered move. 302.9 − 162 − 95 = 46 mm.
+- **Source:** `play.py` (`scoring.SEEN_MM`); [scoring review](../code-joint/scoring-REVIEW.md), bug 4. "Brake never opened" was watched for 0.99 to 1.60 s (stored `seconds`).
+- **Confidence:** medium for 46 mm (a hand sum), high for the rest.
+
+### 11. Two kinds of "frozen" in the level comparison
+
+Insert after:
+
+```text
+<!-- /levels -->
+```
+
+New (leave an empty line above it):
+
+```text
+Eight of the 52 pairs compare a crash with a freeze (next point). Without them it is 44 of 44 with the same outcome, and 37 of 44 with the same part first. Four of the seven differences left are the silent robot computer.
+```
+
+Old:
+
+```text
+- **A frozen program** is seen by two parts within 0.2 ms of each other, and either may win.
+```
+
+New:
+
+```text
+- **"Frozen" was not the same fault at both levels:** a crash at level 0, a stopped program at level 1. So the two rows with a frozen program compare different faults.
+```
+
+- **Reason:** 11 rows differ in the first part, 4 of them "drive program frozen". 52 − 8 = 44, and 11 − 4 = 7.
+- **Source:** `levels-confirmation.md`, counted; `joint/image/chip.py`, `inject`: `hang` is sent, while its own comment says that `masked` equals level 1's freeze; [emulator review](../code-joint/emulator-REVIEW.md).
+- **Confidence:** high.
+
+### 12. Notes under the three-joint table
+
+Insert after:
+
+```text
+| Corrected | 39 mm | 10 mm | 38.7 V | stays |
+```
+
+New (leave an empty line above it; after card 5's label if that is in):
+
+```text
+The three distances use the healthy stop that is too long, so they will be repeated. The 38.7 V says nothing about the clamp. It starts at 40.8 V, and the run with a working clamp gives the same 38.7 V.
+```
+
+Old:
+
+```text
+, only 1 V under the drive's own limit.
+```
+
+New:
+
+```text
+. That is the diode voltage in our model, 46.75 V, so the 1 V of room under the drive's own limit is not a result.
+```
+
+- **Reason:** the first number never reached the clamp. The second returns a value that we typed in, the middle of a data-sheet range.
+- **Source:** `joint/results/leg.json`, 0.75 s: 38.7082 V with and without the clamp, 46.8166 V in the last case; `data.py` (`clamp_on` 40.4 to 41.2, `diode_v` 44.4 to 49.1); [supply](../code-joint/supply.md), bug 2.
+- **Confidence:** high. The diode maker's own sheet was not opened here.
+
+### 13. Notes under the locked prediction
+
+Insert after:
+
+```text
+| Highest voltage, supply takes nothing back, V | 40.4 | 40.8 | 41.1 |
+```
+
+New (leave an empty line above it):
+
+```text
+**No distance here is clear space.** They were made with 0.18 kg·m², and without a working brake the arm falls all the way.
+
+- "Hand moves" is the furthest point, not where the hand comes to rest.
+- The planned stop is about 8 to 23 mm too long by hand, because our robot computer did not order the torque for slowing down. "Further than the planned stop" is too small by the same amount.
+- The holding current depends on how the arm arrived: about 11.4 A after lowering, up to 15.6 A after lifting, by hand. Read it both ways.
+```
+
+- **Reason:** (16.51 − 2.57) ÷ 1.225 = 11.4 A and (16.51 + 2.57) ÷ 1.225 = 15.6 A. The locked numbers themselves stay.
+- **Source:** `joint/predict.py` uses `moved_mm`, and `scoring.py` makes that the largest distance; [reality vote](../reality/SECOND.md), changes 1 and 7.
+- **Confidence:** medium (hand sums on estimated friction).
+
+## VIRTUALJOINT.md: weaker or overtaken, apply second
+
+### 14. The branch cut after a reset
+
+Old:
+
+```text
+That takes the branch's healthy joints down too.
+```
+
+New:
+
+```text
+That takes the branch's healthy joints down too. The 9 ms rule behind this is under repair: a joint at rest can trip it too. Whether a late cut follows a reset is not decided.
+```
+
+- **Reason:** "still moving" means over 0.15 rad/s. One step of the 12-bit angle over 5 ms already reads 6.283 ÷ 4,096 ÷ 0.005 s = 0.31 rad/s.
+- **Source:** `studies/boardfirmware/fw/decide.h:131`; [CONFLICTS](../CONFLICTS.md), point 3. **Confidence:** high.
+
+### 15. A slip that is no whole motor turn
+
+Old:
+
+```text
+A slip that is no whole motor turn was caught, but only once the brake was already open.
+```
+
+New:
+
+```text
+The other slips we played, 0.1 to 0.3 rad, were caught, but only once the brake was already open. By hand, a slip under about 0.1 rad can pass unseen.
+```
+
+- **Reason:** smaller slips were never played. By hand up to 65 + 42 = 107 mrad, 43 mm at the hand, can pass.
+- **Source:** `joint/cases/faults.py`, spread of that case; [angle vote](../angle/SECOND.md). [Card 14](../guide/apply/win-14.md) changes the last sentence of the same point; both fit. **Confidence:** medium.
+
+### 16. A brake that never opened
+
+Old:
+
+```text
+is noticed only about 0.6 s after the start, when the arm is far behind its plan.
+```
+
+New:
+
+```text
+is noticed only 40 to 140 ms after the first move begins, when the arm is about 40 mm behind its plan.
+```
+
+- **Reason:** the 0.6 s counts from power-up, and the first move begins at 0.55 s. The notices came at 591 to 688 ms on 9 machines, so 41 to 138 ms. The limit is 0.10 rad × 0.4 m = 40 mm.
+- **Source:** `joint/cases/work.py`, `T0 = .55`; `level1-confirmation.json`; `boards.py`, `track=.10`. **Confidence:** high.
+
+### 17. The machine left out of the layer table
+
+Old:
+
+```text
+so there was nothing to compare with.
+```
+
+New:
+
+```text
+so there was nothing to compare with. This favours the boards in the table: without them, or with the relay, the same healthy run was not stopped.
+```
+
+- **Reason:** a false stop is a cost of the boards, and the table hides it.
+- **Source:** `layers-moving-selection.json`: machine 11 is "spoiled" with everything in place, and has scored rows without the boards and with the relay. **Confidence:** high.
+
+### 18. How often healthy work was stopped
+
+Old:
+
+```text
+and once more on another set of 8.
+```
+
+New:
+
+```text
+and once more on another set of 8. A later study with the same board rules found 0 of 28 in a first scoring and 4 of 28 in a second.
+```
+
+- **Reason:** one number alone looks firmer than it is. The next sentence, "That is far too little work…", stays.
+- **Source:** [WATCHMORE](../../topics/WATCHMORE.md), last points of its healthy-work section. **Confidence:** high, in simulation.
+
+### 19. Better motion rules
+
+Old:
+
+```text
+Better rules are the subject of a running study (`studies/watchmore`).
+```
+
+New:
+
+```text
+[WATCHMORE](WATCHMORE.md) has since tried extra rules. They do not cure this: today's own rules stopped 4 of 28 healthy machines there, three of them with a person pushing.
+```
+
+- **Reason:** the study is finished. **Source:** as item 18. **Confidence:** high.
+
+### 20. Bad current readings
+
+Old:
+
+```text
+The force sensor sees them, but today it only advises.
+```
+
+New:
+
+```text
+A force sensor sees some of them: in a later study it could warn in 27 of 64 runs, and 26 stayed unnoticed even so.
+```
+
+- **Reason:** the old sentence is too strong. 11 noticed + 27 warned + 26 unseen = 64.
+- **Source:** WATCHMORE, first points. **Confidence:** high, in simulation.
+
+### 21. A brake after the gears
+
+Old:
+
+```text
+A second brake on the arm's side is being studied in [HOLDARM](HOLDARM.md).
+```
+
+New:
+
+```text
+[HOLDARM](HOLDARM.md) tried a second gear with its own brake on the arm's side, closing at the same moment as the first. With a broken coupling 0 of 20 arms fell instead of 20, with a slipping gear 0 instead of 18. With a slipping gear **and** a frozen joint angle sensor 9 of 20 still fell.
+```
+
+- **Reason:** the study is finished. **Source:** [HOLDARM](../../topics/HOLDARM.md), its tables. **Confidence:** high, in simulation.
+
+### 22. The careful handover
+
+Old:
+
+```text
+A careful handover is being tested in [HOLDARM](HOLDARM.md).
+```
+
+New:
+
+```text
+A careful handover ([HOLDARM](HOLDARM.md)) cut the falls from 18 to 5 of 20 machines. A brake that lets go after the handover still dropped 20 of 20.
+```
+
+- **Reason:** the study is finished, and the handover helps only if the brake is already dead when it is tested. **Source:** HOLDARM, first points. **Confidence:** high, in simulation.
+
+### 23. The drive's own watchdog
+
+Old:
+
+```text
+One moment, so not a reason to remove it.
+```
+
+New:
+
+```text
+The reset lead did the same at its own single moment: 87 mm with it, 29 mm without. One moment each, so not a reason to remove either.
+```
+
+- **Reason:** the page names only one of the two parts that hurt.
+- **Source:** `joint/cases/results/backups.md`, last column. **Confidence:** high; one machine and one moment.
+
+### 24. The clamp and 48 V
+
+Old:
+
+```text
+The drive is set to stop itself at 47.8 V.
+```
+
+New:
+
+```text
+That value mostly returns the voltage of the protective diodes in our model, drawn between 44.4 and 49.1 V. The drive is set to stop itself at 47.8 V.
+```
+
+- **Reason:** the 48 V reads like a result. **Source:** `data.py`, `diode_v`; [supply](../code-joint/supply.md), bug 2. **Confidence:** high for the model.
+
+### 25. Current out of the battery
+
+Old:
+
+```text
+Only current *out of* the battery counts. Contactor stays
+```
+
+New:
+
+```text
+Only current *out of* the battery counts. Contactor stays. In hardware the limit, 0.5 A here, must be above the sensing chip's own error, about 0.8 A by hand
+```
+
+- **Reason:** 200 µV ÷ 0.25 mΩ = 0.8 A, more than the model's limit.
+- **Source:** `boards.py`, `amps > .5`; the 200 µV is from [boards](../code-joint/boards.md), not reopened. **Confidence:** medium.
+
+### 26. What "stuck healthy" means
+
+Old:
+
+```text
+**Health wire:** the drive toggles it while its control loop runs.
+```
+
+New:
+
+```text
+**Health wire:** the drive toggles it while its control loop runs. "Stuck healthy" means that false pulses go on. A wire stuck at one level goes quiet and closes the brake.
+```
+
+- **Reason:** three readers asked for this difference. **Source:** [vote](../followup/smallest-stop-COUNT.md), row 8; `faults.py`, `health_stuck`. **Confidence:** high.
+
+### 27. Perfect sensors
+
+Old:
+
+```text
+rotor inertia, battery and cable values are estimates.
+```
+
+New:
+
+```text
+rotor inertia, battery and cable values are estimates. In healthy runs the current sensors are perfect, and friction does not grow with speed.
+```
+
+- **Reason:** two limits that the page does not name. **Source:** `data.py`, `sense={}` and `FRIC` (a fixed and a load part only). Cards 5 and 10 add points beside it; all fit. **Confidence:** high.
+
+### 28. The prediction is committed
+
+Old:
+
+```text
+Commit it before ordering.
+```
+
+New:
+
+```text
+It was committed on 2026-12-22 (`f9445748`).
+```
+
+- **Reason:** done. The commit holds the file with the same checksum, `175229a7ca4c…`. If card 7 is applied, a later sentence there changes too.
+- **Source:** `git show f9445748`. **Confidence:** high.
 
 ## REALITY.md
 
-| Line | Sentence as it stands | What is wrong or unsupported | Evidence | Replacement | Class |
-|---|---|---|---|---|---|
-| 115 | "It acted as if damping were about 5.3, while the record says 0.6. We do not know why; the units may differ." | Probably real, not a unit slip. Another study fitted extra damping of 4.3 to 5.5 N·m·s/rad on twelve ANYmal joints, average 4.98, besides a drive setting of 0.6 | Opened: [2509.06342](https://arxiv.org/html/2509.06342v1), Table 5 and Table 2 (through a page reader); our `report.txt`, drive rows 4.97 to 5.61. Medium: they lump motor, gear and firmware together | "It acted as if damping were about 5.3, while the record says 0.6. Another study found the same on this kind of robot: 4.3 to 5.5 besides the drive's own 0.6. So it is probably real. The cause is not known." | STRONGER |
-| 119 | "On a walking leg, the motor's own inertia matters more than dry friction. … 2.6, 3.9 and 7.0 N·m" | Our fitted inertia is 0.13 to 0.19 kg·m² on all three joint types. The other study fitted 0.039 to 0.089, about two to three times less. Unexplained. The gap decides the claim for all three, not only for the knee | Opened: same paper, Table 5, averages 0.080, 0.061 and 0.062 (HAA, HFE, KFE); `report.txt`, "law" rows, sixth pair, middles 0.155, 0.16 and 0.15. The paper prints the unit as kg·m³, surely a slip. By hand: 2.6 × 0.080 / 0.155 = 1.3; 3.9 × 0.061 / 0.16 = 1.5; 7.0 × 0.062 / 0.15 = 2.9 N·m | Add: "Another study fitted two to three times less inertia on this kind of robot. With its values the three numbers would be about 1.3, 1.5 and 2.9 N·m, each below our dry friction of 1.5, 2.2 and 4.1. So which one matters more is open. A torque estimate must include both." | WEAKER |
-| 113 | "A friction number belongs to one gear, not to a gear type." | Supported from outside, and it goes further | Opened: [2503.01255](https://arxiv.org/pdf/2503.01255), Table III: static friction 0.442 in a sealed joint against 0.048 in another robot's; removing the seals cut it by 70 % | Add: "It also belongs to one set of seals: on one robot, taking the seals out cut dry friction by 70 %." | STRONGER |
-| 131 | "Suggestion to use 0.37 N·m plus 8.8% for a planetary joint: Weakened." | It comes from one single-stage 9:1 gear. For 15:1, one maker lists 1.1 and 1.8 N·m needed just to turn the unloaded gear from its output | Opened: Harmonic Drive HPGP data 1019652, table 22.2, sizes 14 and 20. [gears/friction](../gears/friction.md) | "**Weakened.** It was measured on one single-stage 9:1 gear, and borrowed friction failed here. One maker's two nearest 15:1 gears need about 1.1 and 1.8 N·m just to start turning from the output, three to five times the 0.37. Use it only until your own gear is measured" (1.1 / 0.37 = 3.0; 1.8 / 0.37 = 4.9. "Two to three times" in the library compares with our own 0.61 N·m for two stages, not with 0.37. The maker calls its values approximate.) | WEAKER |
+`tests/test_reality.py` checks this page's tables and a few counts. By the review's reading, none of these edits touches them.
+
+### 29. Inertia against dry friction
+
+Old:
+
+```text
+**On a walking leg, the motor's own inertia matters more than dry friction.**
+```
+
+New:
+
+```text
+**In our fit of a walking leg, the motor's own inertia took more torque than dry friction.**
+```
+
+Old:
+
+```text
+Any torque estimate from current must include it.
+```
+
+New:
+
+```text
+Any torque estimate from current must include it. Another whole-robot fit found about two to three times less inertia. With its values the three numbers would be about 1.3, 1.5 and 2.9 N·m, each below our dry friction. So which one matters more is open.
+```
+
+Old:
+
+```text
+and rotor inertia was larger |
+```
+
+New:
+
+```text
+and rotor inertia was larger in our fit |
+```
+
+- **Reason:** the claim rests on our own fitted inertia. 2.6 × 0.080 ÷ 0.155 = 1.3; 3.9 × 0.061 ÷ 0.16 = 1.5; 7.0 × 0.062 ÷ 0.15 = 2.9 N·m.
+- **Source:** [arXiv 2509.06342](https://arxiv.org/html/2509.06342v1), Table 5; `studies/reality/report.txt`, "law" rows. Read by the earlier readers, not reopened for this version. **Confidence:** medium: the two robots may differ in version.
+
+### 30. The damping setting
+
+Old:
+
+```text
+We do not know why; the units may differ.
+```
+
+New:
+
+```text
+Another study found a similar gap on this kind of robot: 4.3 to 5.5 beside a setting of 0.6. That makes a mix-up of units less likely. The cause is not known.
+```
+
+- **Reason:** outside evidence exists now. "Probably real" would go too far, because the [reality vote](../reality/SECOND.md) lists it as undecided.
+- **Source:** same paper, Tables 2 and 5 (mean of twelve joints 4.98). **Confidence:** medium: its number lumps motor, gear and firmware together.
+
+### 31. Borrowed planetary friction
+
+Old:
+
+```text
+**Weakened.** Not a planetary test, but borrowed friction failed here. Use it only until your own gear is measured
+```
+
+New:
+
+```text
+**Weakened.** Not a planetary test, but borrowed friction failed here. The 0.37 comes from one 9:1 gear. One maker's two nearest 15:1 gears need about 1.1 and 1.8 N·m just to start turning from the output, three to five times as much. Use it only until your own gear is measured
+```
+
+- **Reason:** 1.1 ÷ 0.37 = 3.0 and 1.8 ÷ 0.37 = 4.9.
+- **Source:** Harmonic Drive HPGP data, sizes 14 and 20, by [gears/friction](../gears/friction.md); the maker calls its values approximate. The sheet was not reopened for this version. **Confidence:** medium.
+
+### 32. Friction belongs to one gear
+
+Old:
+
+```text
+**A friction number belongs to one gear, not to a gear type.**
+```
+
+New:
+
+```text
+**A friction number belongs to one gear, not to a gear type.** It also belongs to one set of seals: in one robot's joint motor, taking the sealing rings out cut static friction by 70 %.
+```
+
+- **Reason:** outside support that goes further. **Source:** [arXiv 2503.01255](https://arxiv.org/pdf/2503.01255), Table III, read by the earlier readers. **Confidence:** medium: one motor.
+
+## Left to the edit cards
+
+- **"The drive lets go 20 ms after the last one."** and **"What could help, not tried: a counter in every order…"**: [card 16](../guide/apply/win-16.md), step D, has both texts.
+- **"The load is 17.3 N·m with the hand 0.4 m from the joint."**: [card 5](../guide/apply/win-05.md) has a whole section. Write "a 4 N·m brake" there, not "the weakest brake".
+- **The label "0.18 kg·m², not clear space"** under five tables, and the warning above the prediction: card 5.
+- **The hot brake, "29 mm more"**: [card 20](../guide/apply/win-20.md).
+
+## Dropped
+
+- **Hand edits inside the filled tables** (691, 428 of 448, "not tested", 44 of 44, new row names): they break a test. Now notes in items 3, 4, 7, 8, 10 and 11.
+- **Rewording the tested sentence "295 of 320 … only 44 … gave 249"**: breaks a test. Now in item 3.
+- **"About, to be repeated" inside the three-joint table**: breaks a test. Now in item 12.
+- **A new row name for "Program frozen: hand moves"**: it holds for all "hand moves" rows, so it became a note in item 13.
+- **"Reset resistor open: 16, 0"** as the new name for "reset lead broken": only half right, see item 4.
+- **"The 5.3 is probably real"** in REALITY: undecided, see item 30.
+- **"44.4 to 49.1 V is our estimate"**: it is a data-sheet range at 25 °C, by the supply review.
+- **One table of the four clocks (20, 30, 50, 100 ms)** under "Permission": two votes asked for it, but no text exists yet.
 
 ## Checked and still standing
 
-**VIRTUALJOINT.md**
-
-- 6: 771 of 992 stopped, 2 noticed but not stopped, as counts. 7: 295 of 320 stopped at top speed.
-- 9: 94 of 96 falls when nothing can hold the arm.
-- 11, 101, 103: drifting orders and a slip of one motor turn pass every layer on all 16 machines. No repair touches them.
-- 30–32: what is executed and what is our model.
-- 65: the 312 mm is not a wild swing. The page already says so.
-- 67: 16 good of 16 still allow 17 % bad machines (0.05^(1/16) = 0.83).
-- 75: top speed is about 6 rad/s (stored: 6.27 to 6.53).
-- 154, 155: a brake switch that stays on slows the grip to about 100 ms; a board stuck at "run" ignores the stop.
-- 165–167: the healthy-work table, as minutes of work with perfect current sensors. 172–174: limit codes, the job left out, quiet neighbours.
-- 199: something must close the brake.
-- 210–212: these times, each for one machine and one moment.
-- 223–228: all five clashes, in the model. 230: a loaded joint still gets its branch cut after nearly every reset (`walk.py`, comment opened).
-- 241, 242, 246–249: level comparison apart from the frozen rows. The largest difference, 17 mm, is "brake weak" (260 against 243 mm), not a frozen row.
-- 271, 272, 275–277: locked numbers, for this one arm. Slightly narrow, by hand: coil off 0.14 to 0.27 ms, silent drive lets go at 18.3 to 20.35 ms.
-- 297: the maker takes off up to 30 % above 100 °C (mayr B.8981.EN p. 15, opened); our machines lose 10 % at most.
-- All links on both pages lead to an existing file.
-
-**REALITY.md**
-
-- 3, 5, 45–47, 56–58, 180 (the rival tables 56–60 were not compared with stored rows): the model ties a regression with memory, and does not prove the gear equations.
-- 26–35: the pass marks, compared with `report.txt`.
-- 61, 67–70, 76–79, 105–107: agree with the project's stored tables where I compared them (torque, arm, heat). Not recomputed.
-- 109–111: heat from the winding alone is not enough at the wrist. No library finding contradicts it.
-- 121: the shifted torque sensor, with the page's own caution.
-- 127–130, 132–134: what the test does not settle. The library agrees that these records say nothing about brakes or resets.
-- 179: no open raw recording of a moteus, ODrive or VESC joint. The library search found none either, but it was cut short. One published *check* exists for this drive family: current missed by 0.164 N·m, a torque sensor by 0.032, at loads up to about 2 N·m ([2510.10843](https://arxiv.org/abs/2510.10843), Fig. 7, opened; the actuator is probably a qdd100).
+- **Stops:** 771 of 992, 295 of 320 at top speed, and 94 of 96 falls when nothing can hold the arm, all as counts.
+- **Two faults pass every layer on all 16 machines:** drifting orders, and a slip of one motor turn.
+- **The 312 mm under "Supply" is no wild swing.** The page already says so.
+- **16 good machines of 16 still allow 17 % bad ones:** 0.05^(1/16) = 0.83.
+- **Something must close the brake** when the drive lets go.
+- **The times for the reset lead, stop wire and watchdog,** each for one machine and one moment.
+- **All five clashes between parts,** in the model.
+- **The locked numbers,** for this one light arm.
+- **REALITY:** the tables that earlier readers compared with stored results agree. The rival tables were not compared.
 
 ## Not checked
 
-- Whether the tests pass today, and any number that needs a run.
-- The TriFinger dataset page (REALITY 142): the link redirects, and I did not follow it.
-- The upper limit of 45 runs that may cross 25 mm, the 107 mrad and the 0.8 A are taken from the library.
-- Whether the ANYmal study (REALITY 115, 119) used the same robot version as our recording, and whether its authors are independent of the people who made it.
+- Whether the tests pass after these edits. By reading they should; run `test_joint_all.py`, `test_reality.py` and `test_documents.py` after applying.
+- Any number that needs a new run, above all how far 691, 44 and 249 fall.
+- The library sums for 77 A, 43 ms, 46 mm, 107 mrad and 0.8 A, beyond their last step.
+- Whether other main pages repeat the old sentences in other words.
 
-## Changed by the second reader
+## Changed in this version
 
-Second reading 2026-12-23, by reading code, stored rows and sources. Nothing was run. All WRONG NOW and WEAKER rows were checked. Rows not named here stand as the first reader wrote them.
-
-**Overstated the other way, now corrected**
-
-- **12, 200 (relay).** "Went on pushing against the brake" was too hard. In 21 of the 28 runs a healthy drive simply was not told to let go. Only 7 are a drive that cannot be told.
-- **258 (dead clamp).** Moved from WRONG NOW to WEAKER. The 38.7 V is right; the clamp was just not needed.
-- **139, 156 (watcher decides nothing).** 7 of 16 is the count within 0.45 s. The rest would be caught within a second.
-- **13 (healthy work).** The same later study also had a set with 0 of 28. Quoting only the 4 of 28 was one-sided.
-- **8 (parts not needed).** The 96 runs held 16 empty ones. The other 80 do show something: the stop works without that part.
-- **47–61.** Not every distance flatters us. Cut-wire and lost-battery rows are too large.
-- **REALITY 131.** "Two to three times" was measured against another number. Against the 0.37 N·m in the sentence it is three to five.
-
-**Not strong enough, now corrected**
-
-- **REALITY 119.** The inertia gap touches all three joint types, not only the knee.
-- **214.** It takes five broken things, not three. "For ever" was 0.45 s of simulation.
-- **153.** The original claim about the output stage is probably right, by code reading. It was only never played.
-- **34, 96, 157.** Added the weakest brake, and the cases in which the second brake or the handover did not help.
-- **6, 102–110.** Some faults were watched for up to 1.6 s, so "within 0.45 s" would be wrong for them.
-
-**Missed by the first reader, now added**
-
-- **8, 58, 60:** without the empty runs the headline is 428 of 448.
-- **57:** a second row with the same fault only repeats another row.
-- **240:** "same part first" becomes 37 of 44.
-- **119:** the 0.6 s counts from power-up, not from the first move.
-- **201:** the machine left out was stopped by our boards, and the relay did not stop it.
+Every item now has exact old and new text. This time I recounted the 28 and 21 runs, the 16 slipped arms, the 413 mm and the 11 level differences from stored rows, and reopened the code named in items 2, 4, 6, 9 and 11. The review's verdicts held. Three details differ from it: the 413 mm no longer depends on card 5, the row name of "Program frozen" is left alone, and "119 of 154" for a relay with a false health signal is marked as reasoning.

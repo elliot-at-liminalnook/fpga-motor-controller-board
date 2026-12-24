@@ -113,7 +113,7 @@ Written 2026-12-23 by a reader who did not write the three pages. Reading and ha
 | 6. Power plug behind lost messages | **Upheld** | The Open Ant, section 10.2 |
 | 7. XT30 life of 100 against 1,000 | **Upheld** | Importer's manual, 1.2, and `electrical-setup.md`. Different part versions, so it is not a strict contradiction |
 | 8. Robot cable life | **Upheld** | igus sheet: 5, 7.5 and 10 million, bend radius 8 and 10 diameters, thinnest core 0.25 mm². The NASA crimp and bend values are also right |
-| 10. Flicker of 0.6 to 1.3 ms | **Upheld** | Eight values match the paper's text. It is a high-speed Amphenol connector, half pulled out on purpose |
+| 10. Flicker of 0.6 to 1.3 ms | **Upheld** | Eight values match the paper's text. It is a high-speed Amphenol connector, set 1 mm out |
 | 11. "Moving cables do fail in the field" | **Overstated** | The maker says the forearm was its top failure point and that it removed the cables. It never says the cables failed. The robot owner says the cause was not isolated, and refitting the plug cured it |
 | 12. About 20 bends | **Number upheld, lesson refuted** | See E |
 | 13. Share of open failures | **Could not check** | The page already marks it low |

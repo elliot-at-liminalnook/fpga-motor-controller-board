@@ -49,7 +49,7 @@ Also carried, 2 to 1 (1, 3): note at `PACKAGE.md` 49 that 647 W is not a proven 
 |---|---|---|
 | Hip roll 40 to 55 N·m, not 95 | 1 (2) | Card 1. Our simulated peak was 51 |
 | Do not lower `servo.max_velocity` to 10 rad/s | 1 (3) | The maker's `configuration.md` 312 confirms power is limited above it. `CONFLICTS.md` 98 and `battery-VERDICT2.md` 45 need a ruling |
-| Landing figures are per leg of a two-foot landing | 1 (1) | The methods of [PMC2465350](https://pmc.ncbi.nlm.nih.gov/articles/PMC2465350/). It refused me and review 2. Until read, avoid "one leg" |
+| Landing figures are per leg of a two-foot landing | 1 (1) | **Settled after this count.** The citation audit and a later check read the methods of [PMC2465350](https://pmc.ncbi.nlm.nih.gov/articles/PMC2465350/): both feet landed, one was measured |
 | The path limit stops a walking leg first | 2 suspect it; never run | Add to card 4 |
 
 **Do first:** card 1 (log torque and speed), then card 2 (one stair step), then 3 and 4 as corrected.

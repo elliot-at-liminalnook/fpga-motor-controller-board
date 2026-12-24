@@ -1,5 +1,7 @@
 # Do push recovery, stumbles or landings need 12 rad/s at the joint?
 
+> **Partly overtaken, 2026-12-23.** [REPORT](REPORT.md) and [SECOND](SECOND.md) override this page. A flat 20 rad/s limit would miss a powered runaway on eight cells, and "640 W matches 647 W" does not support the clamp.
+
 **Yes, the speed occurs, but seldom together with high driving torque.** People and jumping robots pass 12 rad/s at the knee and ankle. Three different jobs hide behind the one number in our example leg (34.56 N·m at 12 rad/s):
 
 | Job | Published speed | Torque at that moment |
@@ -97,10 +99,10 @@ Written 2026-12-23. Nothing here was measured by us. Values "by eye" are read fr
 - **Type:** simulation by others. **Confidence:** medium.
 - **Affects:** [ROBOTPACK](../../topics/ROBOTPACK.md). Our robot survives 6 to 9 N·s, or 0.14 to 0.21 m/s, without balance control. That is far below this case.
 
-### 5. A human landing on one leg reaches 11 to 13 rad/s at the knee and 17 to 23 at the ankle
+### 5. A human landing on both feet reaches 11 to 13 rad/s at the knee and 17 to 23 at the ankle
 
 - **Claim:** speed and torque are both high, and the knee is braking.
-- **Value:** drop and rebound on one leg, eight healthy athletes, 84.5 kg. The paper prints scaled numbers. We converted them by hand with √(9.81 ÷ 1.01) = 3.117 rad/s, 837 N·m and 2,610 W.
+- **Value:** drop and rebound landing on both feet, one foot on the force plate, eight healthy athletes, 84.5 kg. Torque and power are for one leg. The paper prints scaled numbers. We converted them by hand with √(9.81 ÷ 1.01) = 3.117 rad/s, 837 N·m and 2,610 W.
 
 | Drop | Knee speed | Knee torque | Knee braking power | Ankle speed | Hip speed |
 |---:|---:|---:|---:|---:|---:|
@@ -109,7 +111,7 @@ Written 2026-12-23. Nothing here was measured by us. Values "by eye" are read fr
 | 0.7 m | 12.6 | 213 | 2,231 | 23.3 | 8.4 |
 
 - **What was reached together:** at 0.3 m, 1,495 W with at most 177 N·m needs at least 8.4 rad/s. With at most 10.6 rad/s it needs at least 141 N·m. So the pair is near 8.4 to 10.6 rad/s and 141 to 177 N·m. This uses group averages, so it is approximate.
-- **Scaled to our robot:** a 0.21 m drop on one leg gives about 12.7 rad/s, 63 N·m and 640 W at the knee.
+- **Scaled to our robot:** a 0.21 m drop on both feet gives about 12.7 rad/s, 63 N·m and 640 W at each knee. A one-leg landing should be harder; it was not measured.
 - **Source:** [PMC2465350](https://pmc.ncbi.nlm.nih.gov/articles/PMC2465350/), Tables 2 and 3, healthy group.
 - **Type:** measured motion, calculated torque. **Confidence:** medium. The page does not define the listed angular velocity. We take it as the peak. People land stiffly here because they jump again.
 - **Affects:** PACKAGE. The 640 W matches its 647 W bound by coincidence, from an independent route.
@@ -223,7 +225,7 @@ Written 2026-12-23. Nothing here was measured by us. Values "by eye" are read fr
 |---|---|
 | Madigan 2006 (CDC copy) | Methods, Table 1, Figs. 1 to 3 |
 | arXiv 2002.02991, Valkyrie | Push and landing sections, Tables II to V |
-| PMC2465350, one-leg drop jumps | Tables 2 and 3 and the methods, through a page reader |
+| PMC2465350, drop jumps landing on both feet | Tables 2 and 3 and the methods, through a page reader |
 | arXiv 2506.12314, BHR8-J1 | Section V, Fig. 13 |
 | arXiv 2609.22795, G1 tasks | Section II-A, Fig. 3 |
 | Unitree G1 robot file and product page | Leg limits; mass, leg length |

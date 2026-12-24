@@ -1,5 +1,7 @@
 # Only the shoulders need the heavy unit in the arm. The wrist can shrink most, but no cheap unit we found is both open and safely stopped
 
+> **Superseded in part.** Read [REPORT.md](REPORT.md) first. Withdrawn here: the bare c1 at the wrist and its savings (finding 10, "Money, roughly"), and "or forbid lifting 1 kg sideways". The n1 holds about 8 A still and 9.6 A turning in 40 °C air, not 13.8 A.
+
 **The heavy unit belongs on two shoulder joints per arm, not one.** With the arm straight out and 1 kg in the hand, the shoulder carries about 20 N·m. That holds for shoulder pitch with the arm in front, and for shoulder roll with the arm out to the side.
 
 | Joint | Hold, worst pose, 1 kg | Unit size that fits on paper | Open choice | Closed but cheaper or lighter |

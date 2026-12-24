@@ -59,7 +59,7 @@ Written 2026-12-23. Reading and hand sums only; nothing was run. Project numbers
 | 8 | 23 quick checks, one slow, 27 simulated | **Upheld** | Counted in our stored moteus copy |
 | 9 | Late contact adds energy | **Upheld** | [De Stefano and others](https://elib.dlr.de/134108/1/de_stefano_tro.pdf), II-A and Fig. 23, text |
 | 9 | The delay must stay below 0.9 ms; foot landings cannot use the bus | **Corrected** | See objection F |
-| 12 | Flaky tests "from 11% to 74%" | **Lower end wrong** | [arXiv 2311.18768](https://arxiv.org/html/2311.18768v1), reader. The introduction says 11%, but Table 3 has setups near 0 to 6% and about 1%. Say "from about 0 to 74%, depending on the simulator". We could not confirm "60% in four of five": Table 11, as read, shows three above 60% |
+| 12 | Flaky tests "from 11% to 74%" | **Lower end wrong** | [arXiv 2311.18768](https://arxiv.org/html/2311.18768v1), reader. The introduction says 1% (the web version prints the digit twice, which we first read as 11%). Table 3 has setups at 0 and about 1%. Say "from about 0 to 74%". We could not confirm "60% in four of five": Table 11, as read, shows three above 60% |
 | 12 | About 47% of failures also fail elsewhere | **Upheld** | [arXiv 2503.08936](https://arxiv.org/html/2503.08936v2), reader |
 | 15 | A Go2 with an arm stayed up in 14 to 20 of 20 tries | **Upheld** | [FT-WBC](https://arxiv.org/pdf/2606.24466), Table 3, text, first of its two result columns. The task itself succeeded in only 9 to 19 of 20 |
 | 16 | Real success 23 points lower, same ranking | **Upheld** | [arXiv 2612.11498](https://arxiv.org/html/2612.11498), 5.5, reader |

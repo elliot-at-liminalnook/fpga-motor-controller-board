@@ -1,5 +1,7 @@
 # Testing our own drive boards
 
+> **Corrected later.** Where this page differs from [REPORT](REPORT.md) and [SECOND](SECOND.md), those two are right.
+
 *2026-12-23. Reading only. Nothing here was built, powered or measured. Project numbers are simulation or estimates.*
 
 ## Answer

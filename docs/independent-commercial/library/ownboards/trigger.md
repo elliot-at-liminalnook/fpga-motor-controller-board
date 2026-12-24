@@ -1,5 +1,7 @@
 # When to stop buying and make our own drive board
 
+> **Corrected later.** Where this page differs from [REPORT](REPORT.md) and [SECOND](SECOND.md), those two are right.
+
 **Keep buying today. No trigger below has fired, because none has been measured.** Two results could soon lead to a changed open board: a reset stop that cannot be made to work, or a finger drive too noisy for work worth about $100,000 to you. No simulation so far shows a need for Revision E's power stage.
 
 *2026-12-23. Reading and hand sums only. Nothing was built, run, ordered or measured. Project numbers are simulation or estimates.*

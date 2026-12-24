@@ -135,7 +135,7 @@ The new receiver levels, the slower c1 pulse, the cable clamp and the stored res
 - The wire must first rise through the 25 to 55 kΩ pull-up. With an assumed 200 pF, 40 kΩ × 200 pF × 1.2 = 10 µs. So about 0.08 ms is nearer.
 - **How far the load falls:** ½ × 9.81 × (0.024 to 0.032 s)² = 2.8 to 5.0 mm at the hand. The rotor's inertia makes it less. A joint already moving down travels further.
 - So this is a false stop with a small drop, not a dropped arm. A standing leg is a separate question.
-- The gap lengths come from another, half-pulled plug. They say nothing about how often ours would open.
+- The gap lengths come from another maker's connector, set 1 mm out. They say nothing about how often ours would open.
 
 ### 9. Half rate on the c1
 

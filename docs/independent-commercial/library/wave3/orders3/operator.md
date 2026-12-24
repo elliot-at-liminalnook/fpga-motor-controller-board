@@ -1,5 +1,7 @@
 # Operator mistakes: ten rules for starting and stopping the robot
 
+> **Corrected after the citation audit, 2026-12-23.** Where this page differs from [REPORT](REPORT.md) or [SECOND](SECOND.md), those count.
+
 *2026-12-23. Reading and hand sums only. Nothing was built, run or measured. Project numbers are our simulation or estimates. This is a proposal, not a safety assessment, and nobody has approved it as a procedure.*
 
 † means read through a summarising page reader, not word by word.
@@ -9,7 +11,7 @@
 **Plan for the person to make mistakes. Let the robot refuse the wrong step, and keep the list for people short.**
 
 - **Good operators fail under time pressure.** In the 2015 DARPA robot contest all six top teams had a major operator error. It cost a fall, a reset, a long delay or a task (finding 1).
-- **Most mistakes sit at the edges of a run:** starting, handing over, clearing a fault, packing up (findings 2, 4, 5).
+- **Many recorded mistakes sit at the edges of a run:** starting, handing over, clearing a fault (findings 3, 4, 5). These are cases, not a measured share.
 - **A list alone is weak.** One robot fell because a listed step was skipped (finding 1). In Ontario, making a checklist compulsory in 101 hospitals gave no clear gain (finding 7).
 - **"It stands still" is the most dangerous reading of a robot** (findings 5, 6).
 - **Practised people in a lab did much better.** In 33 timed runs of NASA's Valkyrie humanoid, 10 ended in a fall. The paper blames none on the operator (finding 11).
@@ -23,9 +25,9 @@
 |---|---|---|---|
 | 1 | **One red button, one meaning, one place.** It is a wired button. No key combination, no screen button, and it is never part of a start | One maker's stop keys changed between two software versions, and the same keys are also a normal start step (finding 8) | Makers' documents |
 | 2 | **One person holds the stop and does nothing else.** The other gives orders | The person giving orders is busy when things go wrong (finding 1) | Common practice, no trial |
-| 3 | **The robot tests itself. The person ticks at most seven things it cannot see.** The start stays refused until all are ticked | A list with tick marks loses fewer items, by an old estimate: 3 in 1,000 against 1 in 100 (finding 7) | Estimate |
+| 3 | **The robot tests itself. The person ticks at most seven things it cannot see.** The start stays refused until all are ticked | Tick marks are thought to help, but the old estimate is for lists of over ten items (finding 7) | Estimate, not for our short list |
 | 4 | **Stop button first on the list. Say the value, not "checked".** After any interruption, start the list again from the top | Critical items first, before somebody interrupts (finding 7) | Field study, design advice |
-| 5 | **A start needs three acts:** call "starting", press start, then the operator asks for motion. **A request made before the press never counts** | A waiting "engine off" order crashed a second, healthy aircraft (finding 3) | One accident |
+| 5 | **A start needs three acts:** call "starting", press start, then the operator asks for motion. **A request made before the press never counts** | A waiting engine-kill order crashed a second, healthy aircraft (finding 3) | One accident |
 | 6 | **The screen shows one large word for the state,** who is in control, and what the robot waits for. "Waiting, will move" must look different from "locked" | People misjudge whether a robot is live (findings 5, 6) | Accident reports, small experiment |
 | 7 | **Offer only what is allowed now.** No lists of similar names. Show the chosen motion as a picture before it runs | Two wrong choices from menus at one contest team, and one "forward" pressed for "back" (finding 1) | Contest reports |
 | 8 | **The robot stops its own plan first, then asks.** While stepping, "stop" means foot down and stand, never a halt in mid step | One team's detector saved several falls, because stopping gave the operator time (finding 1). But one Valkyrie fall came from breaking off a walk (finding 11) | Two teams' reports |
@@ -70,10 +72,10 @@ The two-person rule, the lamp and the key are already proposed in [modes](modes.
 
 ## Hand sums
 
-**1. How much do tick marks help?** If items are missed independently:
+**1. How much do tick marks help?** The rates are for lists of over ten items, so only the 12-item sum applies. If items are missed independently:
 - 12 items, no marks: 1 − 0.99^12 = **11%** of lists miss something. With marks: 1 − 0.997^12 = 3.5%.
-- 7 items: 1 − 0.99^7 = 6.8%, and 1 − 0.997^7 = **2.1%**.
-- So about 1 start in 48 would still miss an item. That is why the machine must refuse, not only remind.
+- 7 items: no rate was read for short lists, so no sum. *(An earlier sum here was withdrawn.)*
+- Even with marks some lists miss an item. That is why the machine must refuse, not only remind.
 
 **2. How far does our robot walk before a surprised person presses?**
 - Slow estimate for a surprised hand: 1.42 s (finding 6). Our simulated walk advances about 0.1 m per 0.96 s step.
@@ -98,7 +100,7 @@ The two-person rule, the lamp and the key are already proposed in [modes](modes.
 - *Affects:* `topics/ROBOTSTOP.md`, rules 2, 5, 7, 8, 9 here.
 
 **2. Skilled drone crews made errors in 31 of 34 missions, but nearly all before or after the flight.**
-- *Value:* 51 errors. 35 were steps of the procedure, 16 were skill. Only 3 fell in the flight itself. Five errors ended four missions. None damaged an aircraft.
+- *Value:* 51 errors, of which about 37 are data files in the wrong format or missing. 35 were steps of the procedure, 16 were skill. Only 3 fell in the flight itself. Five errors ended four missions. None damaged an aircraft.
 - *Also:* all crews were trained and had a written reminder slip. Procedure errors grew over the four days. The authors suspect tiredness, unproven.
 - *Conditions:* small drones after Hurricane Ian, 2022. "Error" includes wrongly filed data.
 - *Source:* [Murphy, Manzini and Peres, SSRR 2024](https://par.nsf.gov/servlets/purl/10566649), abstract, sections III.D, III.E and IV.A.
@@ -107,7 +109,7 @@ The two-person rule, the lamp and the key are already proposed in [modes](modes.
 
 **3. Drone accidents show what bad stop orders and hand-overs do.**
 - *Value, share of accidents with a human factor:* Hunter 15 of 32, Shadow 5 of 24, Pioneer 68 of 239, Predator 67%.
-- *Shadow:* after a crash the crew sent "engine off". The damaged aircraft never got it. The order waited, reached the next aircraft and crashed it. The screen did not show that it was waiting.
+- *Shadow:* after a crash the crew sent an engine-kill order. The damaged aircraft never got it. The order waited, reached the next aircraft and crashed it. The screen did not show that it was waiting.
 - *Predator:* in a hand-over the list was done in the wrong order. Engine and stabiliser went off. Separately, the keys for the lights were almost the same as those for engine cut-off. Leaving the autopilot took four menus and about 7 s.
 - *Source:* [Williams, FAA report AM-04/24](https://rosap.ntl.bts.gov/view/dot/5920/dot_5920_DS1.pdf), pages 4 to 11.
 - *Type:* accident records, sorted partly by the author's judgement. *Confidence:* high for the cases, medium for shares. Machine faults were as common or more so in most types.
@@ -138,8 +140,8 @@ The two-person rule, the lamp and the key are already proposed in [modes](modes.
 - *Affects:* rule 6, and `topics/ROBOTSTOP.md:228`, which it supports.
 
 **7. Checklists: large gain in one study, none in a larger one.**
-- *Eight hospitals:* deaths fell from 1.5 to 0.8%. *All of Ontario, 101 hospitals:* 0.71 to 0.65%, which may be chance.
-- *Cockpits:* a list without tick marks was estimated to lose 1 item in 100, with marks 3 in 1,000. Advice: critical items first, short lists, state the wanted value, a closing call. Pilots rarely used the agreed "hold" call when interrupted. Time pressure is named as a cause of skipping.
+- *Eight hospitals:* deaths fell from 1.5 to 0.8%. *All of Ontario, 101 hospitals:* 0.71 to 0.65% in hospital or within 30 days after surgery, adjusted, which may be chance (P = 0.13).
+- *Cockpits:* a list of over ten items without tick marks was estimated to lose 1 item in 100, with marks 3 in 1,000. Advice: critical items first, short lists, state the wanted value, a closing call. Pilots rarely used the agreed "hold" call when interrupted. Time pressure is named as a cause of skipping.
 - *Source:* according to PubMed, Haynes 2009 ([DOI](https://doi.org/10.1056/NEJMsa0810119)) and Urbach 2014 ([DOI](https://doi.org/10.1056/NEJMsa1308261)), abstracts; [Degani and Wiener, NASA CR-177549](https://ntrs.nasa.gov/citations/19910017830), pages 36, 66 and 67. The 1 in 100 comes from Swain and Guttman 1983, not opened.
 - *Type:* measured (hospitals), estimate (tick marks), field study (cockpits). *Confidence:* high that results differ, low for the exact gain.
 - *Affects:* rules 3, 4. No trial of a robot start list was found.
@@ -219,7 +221,7 @@ The two-person rule, the lamp and the key are already proposed in [modes](modes.
 
 **C. Which list loses fewer items?** *Priority 3.*
 - *Method:* one person, 40 pretend starts on a dead table model, planted faults. Twenty with the 12-item list, twenty with 7 items plus a refusing screen.
-- *By hand:* 11% and 2% of lists with a miss (sum 1), so about 2 and 0 in 20.
+- *By hand:* 11% of the 12-item lists with a miss (sum 1), so about 2 in 20. For 7 items no rate is known.
 - *Changes our minds:* no difference. Twenty each can only show a large one.
 - *Load:* light.
 

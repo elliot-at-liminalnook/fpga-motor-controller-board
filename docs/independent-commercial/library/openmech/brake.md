@@ -1,5 +1,7 @@
 # Home-made brakes, ratchets and pin locks: none is ready to replace the bought brake
 
+> **Superseded in part; [REPORT](REPORT.md) counts.** One of the three strong locks, the running-knee clutch, does publish a closing time: 26 ms, as a design specification. Its 190 N·m is a specification too, not a measurement. The 156 mm hand drop is not a prediction. The 229 N·m of the ratchet is a calculated bending limit with a safety factor of 2. Card B must add about 20 ms to notice the fall, and its priority is now low.
+
 Written 2026-12-23. Reading and hand sums only. Nothing was built, simulated or measured by us. Project numbers are simulation or estimates.
 
 ## The answer
@@ -93,7 +95,7 @@ Inputs are from [places](../brakes/places.md): load 17.28 N·m, arm 0.18 kg·m²
 
 **1. A home-made spring-pressed disc brake: about 90 N·m reported.**
 - *Value:* 90 N·m "at the optimal preload". Eight stacks of Belleville washers press a steel plate and an aluminium disc onto the housing. A 700-turn coil opens it with 2.4 A, then holds with 1.2 A. Gap 0.2 mm, housing 120 mm.
-- *Conditions:* for a small milling machine's turning axis. The author built it to lock, not to stop motion. Rubbing faces are aluminium, and he names wear and galling (metal tearing onto metal) as a possible problem.
+- *Conditions:* for the rotary axis of a machining centre, mostly for indexing. The author built it to lock, not to stop motion. Rubbing faces are aluminium, and he names wear and galling (metal tearing onto metal) as a possible problem.
 - *Missing:* test method, closing time, mass, coil voltage, number of units, drawings and licence.
 - *Source:* [hackaday.io project 169807](https://hackaday.io/project/169807), and the [same author's build thread](https://www.mycncuk.com/archive/index.php/t-13376.html). Two pages, one source.
 - *Type:* user report. *Confidence:* high that it was built, low for the 90 N·m.
@@ -171,7 +173,7 @@ Inputs are from [places](../brakes/places.md): load 17.28 N·m, arm 0.18 kg·m²
 
 ### Ratchets
 
-**11. The ratchet's 229 N·m is a sum for a resting load.**
+**11. The ratchet's 229 N·m is a calculated bending limit.**
 - *Value:* KHK SRT3-50, 50 teeth: 229 N·m allowable. It is calculated from tooth bending with an assumed stress and a safety factor of 2. The formula has no term for impact.
 - *Why it matters:* our model puts a middle peak of 165 N·m on it, as a blow.
 - *Source:* [KHK catalogue 2025](https://khkgears.us/media/mbuiflxn/catalog-2025-other-products.pdf), pp. 474 and 475.
@@ -231,7 +233,7 @@ All tests use a guarded rig, nobody within reach, and a mechanical stop under th
 | `library/brakes/places.md` 274 | No maker publishes torque, drop time or mass of pin brakes | **Partly wrong.** Kendrion publishes 118 ms and a sideways load of 1,670 N (finding 7). Mass is still missing. Torque depends on the star wheel |
 | `independent/commercial/studies/holdarm/parts.py` 37 | The pawl falls in 10 to 25 ms | No source is given there. The only published time for a similar solenoid part is 118 ms, 5 to 12 times longer. At 118 ms a broken coupling gives ½ × 96 × 0.118² = 0.67 rad, or 267 mm at the hand, before the next tooth |
 | `topics/HOLDARM.md` 145 | Ratchet: middle drop 59 mm, 297 of 300 held | This depends on that fall time. A pawl thrown by a strong spring may be fast enough, but nobody has shown it. Mark the row "assumes 10 to 25 ms" |
-| `topics/HOLDARM.md` 145 | Torque 229 N·m beside a peak of 165 | 229 is for a resting load (finding 11). The two numbers cannot be compared directly |
+| `topics/HOLDARM.md` 145 | Torque 229 N·m beside a peak of 165 | 229 is a calculated bending limit without a shock factor (finding 11). The two numbers cannot be compared directly |
 | `library/brakes/places.md` 35 and 76 | Brake on the joint: rejected as slow and heavy | True for the bought sizes. One home-made disc claims three times the torque in a 120 mm housing (finding 1). Mass and time are unknown, so the rejection stands but is not final |
 
 **Confirmed:** `library/followup/holding-stop.md` 40 rejects pins and ratchets on the knee. Findings 3, 9 and 13 agree.

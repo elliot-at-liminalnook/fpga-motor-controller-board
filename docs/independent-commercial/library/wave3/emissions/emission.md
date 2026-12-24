@@ -4,6 +4,8 @@
 
 *Written 2026-12-23 by reading only. We built and measured nothing. "Estimate" means hand arithmetic, shown here. Every measured figure comes from someone else's hardware, none of it a moteus.*
 
+> **Read the [report](REPORT.md) first.** It holds the corrected wording after three second reviews and a citation audit. This page is the first draft behind it. Changed since: do not rank edge speed against wire length; join a health-wire shield at the stop board only, not at both ends; the body capacitor is room to leave, not a part to fit.
+
 ## Terms
 
 - **Edge:** the moment a motor wire jumps between 0 V and the supply.

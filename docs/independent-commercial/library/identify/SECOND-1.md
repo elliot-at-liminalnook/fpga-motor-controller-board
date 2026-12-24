@@ -44,7 +44,7 @@ Written 2026-12-23 by reviewer 1 of 3. The other second opinions were not read. 
 - **The split is front against rear:** 76 and 77, then 51 and 39. That looks more like a leg-model error than motor scatter. This is my reading, not the paper's.
 - **The fitted number is not the rotor alone.** The paper says that it also takes up drive compensation and errors in the leg model.
 - **The mass case holds.** A 4.7 kg load raised the fitted mass from 6.921 to 9.363 kg, or 2.44 kg ([2505.14266](https://arxiv.org/html/2505.14266), appendix A.5 and Table 9, page tool). The load sat low at the rear of the body.
-- **Correct wording:** "a whole-robot fit can move error from one number to another, most of all when the test motion is slow." The change stands.
+- **Correct wording:** a whole-robot fit can move error from one number to another, most of all when the test motion is slow. The change stands.
 - **A warning for our sweep:** it stops at 3 Hz, close to ANYmal's 2 Hz.
 
 ### 3. Saving the orders: upheld, one correction
@@ -64,7 +64,7 @@ Written 2026-12-23 by reviewer 1 of 3. The other second opinions were not read. 
 - So "about half" depends on an assumed spread. The clash between our own pages does not: `library/reality/SECOND.md` change 4 and `firstjoint/predict.py` both draw ±10%.
 - **The remedy partly exists.** `judge.py`, `instruments`, already compares motor torque, using the *measured* Kt, with the weighed arm. That mark is called `drive`.
 - **What it cannot do.** A motor with damaged, weaker magnets also agrees with the weighed arm once its true Kt is used. The check proves the number, not the cause.
-- **Correct wording:** "Kt outside the gate, but `drive` and `flange` pass: use the measured Kt, recompute the current needed for the stop, and compare with a later reading of the same motor." A falling Kt is the sign of damage.
+- **Correct wording:** if Kt is outside the gate but `drive` and `flange` pass, use the measured Kt, recompute the current needed for the stop, and compare with a later reading of the same motor. A falling Kt is the sign of damage.
 
 ### 5. Sweep: upheld
 
