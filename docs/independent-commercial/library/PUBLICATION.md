@@ -2,7 +2,7 @@
 
 **Yes. We found no figure from a confidential document, no private detail and no broken working link left in this folder.** The check was a search plus reading, not a guarantee; its limits are listed below.
 
-*First check, 2026-12-23, evening; the [second check](#second-check) below covers later changes. It covers every Markdown page under `library/`, including `wave3/`. This page never repeats a removed figure.*
+*First check, 2026-12-23, evening; the [second](#second-check) and [third check](#third-check) below cover later changes. It covers every Markdown page under `library/`, including `wave3/`. This page never repeats a removed figure.*
 
 **Confidential** here means that the document itself carries a mark such as "confidential" or "not for distribution".
 
@@ -71,5 +71,19 @@ Earlier part checks made their own changes. They are listed in [publication/](pu
 - **Permission:** a "no hardware step is approved" line was added to `pages/README.md`, `CONFLICTS.md` and `specs/small-stop-board-FINAL.md`. In `BRIEF.md`, the first-joint advice now waits for the owner's yes and an approved procedure.
 - **`PACE.md`** is still best left out. It is a work log about account usage.
 - **Not checked:** web links, heading links, text inside pictures, close paraphrase, and whether the technical claims are right.
+
+READY TO PUBLISH
+
+## Third check
+
+*2026-12-23, 20:51 to 20:54. It covers the ten pages changed after 20:31, without this page and `PACE.md`: `BRIEF`, `QUEUE`, `MISSED`, `pages/README`, `repairs/README`, repairs 17 and 18, `specs/combined-board`, its review, and `followup/elbow-size`. All were searched by pattern and read once, quickly.*
+
+- **Confidential sources:** no figure found. We searched the text of the stored sheets that these pages cite, and found no confidentiality mark. The RobStride specification and the Damiao guide were not stored, so we fetched public copies. RobStride posts its own; the Damiao guide came from a conference site. Neither text carries a mark. Our copies may be other editions than the ones cited.
+- **Private details:** no home path, private name, e-mail address or token found.
+- **Quotes:** no source quote of 15 words or more. The long quoted passages are our own proposed wording.
+- **Links:** every relative link and every heading link on these pages leads to something that exists.
+- **Permission:** two lines added. The start sequence in `specs/combined-board.md` and the experiment cards in `followup/elbow-size.md` now say that they are not approved.
+- **`PACE.md`** was not checked and is still best left out.
+- **Not checked:** the ES1D diode sheet (no stored copy found), web links, marks that are pictures, close paraphrase, and whether the technical claims are right.
 
 READY TO PUBLISH

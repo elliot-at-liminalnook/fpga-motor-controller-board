@@ -91,6 +91,8 @@ Search for the old text, never the line number. Run the tests that each file nam
   - CLAIMS 171: "3. **On a short, open the supply branch at once. Otherwise never open it before the reset or together with it:** that could damage a drive (keep the RESETSTOP link). Wait at least 3 ms. Whether every reset needs a cut is not decided."
   - VETO 82, first sentence: "**Except on a short, never cut the supply before the reset or together with it. 3 ms later is the earliest.**" The rest of CLAIMS 4 for this line stays.
   - VETO 98: "Brake, then reset. Cut the shared supply at once on a short, otherwise at least 3 ms after the reset. Whether every reset needs a cut is not decided."
+- **First stop board.** RECOMMENDATION R1 and STOPBOARD 23 call the small guard the first candidate. The [newer page](../specs/combined-board.md) finds no clear winner. In both, write: "The first candidate for a loaded bench joint is a small guard or one combined board; a repaired comparison decides".
+- **STOPBOARD line 176** also changes with [repair 18](../repairs/18-quiet-and-ignoring.md), in another sentence than STOPBOARD 22. Both fit.
 - **The bench stop** (BENCHDAY 2) cuts power without a reset, against the rule above. No file settles this. As I read it, the capacitor and the clamp must therefore stay on the drive's side of the switch.
 - **Dead brake.** STOPBOARD 22 and VIRTUALJOINT 22 say 18 of 20 arms fell; HOLDARM 6 says 20. After step 7, write in both: "nothing held the arm on 20 of 20 machines, or on 5 of 20 with the careful handover".
 - **Battery short.** RECOMMENDATION R7 and SHORT 23 give about 7,600 A for a stiff pack, WATCHMORE 15 and SHORT 13 give 2,850 A for eight strings. Use these figures in R7 and SHORT 23: "600 to 2,500 A for a small pack, about 2,850 A for eight strings; we sized for 7,600 A". All are estimates for nine cells.
@@ -100,17 +102,16 @@ Search for the old text, never the line number. Run the tests that each file nam
   - In P49 write: "On expected values, for the robot's 54 N·m peak".
 - **Kit shaft.** ROBOTSTOP S5 gives 177 to 225 N·m, PACKAGE P16 about 100. In S5 write: "stays twisted from about 100 N·m, breaks at 177 to 225, by hand".
 
-### Three old sentences that no file covers
+### Two old sentences that no file covers
 
 They are not in the 658. The words are mine, from the sources named.
 
 - **STATUS 91.** Old: "Our example leg passes a bad day by about 1%, which counts as zero." New: "Our example leg has no margin to rely on for a bad day." (PACKAGE P1)
 - **CAPSTONE 7.** Old: "102 of 112 runs with the only holding part broken were not stopped." New: "94 of 96 runs with nothing left to hold the arm were not stopped or not even noticed." (PATCHREVIEW 54)
-- **[BRIEF](../BRIEF.md) 42,** only with step 7. Old: "from 132 to 9 of 180, against 98". New: "from 138 to 9 of 180, against 102". (HOLDARM 7)
 
 ## 4. Your decisions, beyond [D1 to D8](../guide/apply/README.md#the-owners-decisions)
 
-1. Draw no stop board yet, and compare a small guard without a processor first? (R1, STOPBOARD 23)
+1. Draw no stop board yet, and compare the four stop designs first? (R1, STOPBOARD 23, in the words of section 3)
 2. Plan on eight cells, 15:1 and 10 rad/s, and buy no pack yet? The vote was two to one, about 60% sure. (R6, P5, P7, P20 row 3. If no, P6 still goes in.)
 3. In a planned stop, shall a healthy drive bring the arm to rest before the brake closes? (PATCHREVIEW 2, and the last sentence of STOPBOARD 22. If no, keep "close the brakes first" and still apply the rest of PATCHREVIEW 2: look before the stop wire opens.)
 4. Feed the stop board's logic ahead of the contactor (the main power relay), through its own fuse? As drawn, the board cannot start. (STOPBOARD 10; a no means card 4, edit D)

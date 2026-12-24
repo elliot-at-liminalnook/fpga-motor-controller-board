@@ -2,17 +2,17 @@
 
 **Keep buying moteus drives, one at a time for now. Start with the free edits and repairs. Buy no brake, output shaft or battery yet, and draw no stop board.**
 
-*2026-12-23, fourth edition. Reading and hand sums only: nothing here was run, built or measured. Project numbers are simulation or estimates. Next runs: [QUEUE](QUEUE.md). Details: [CONFLICTS](CONFLICTS.md), [PARAMETERS](PARAMETERS.md). Gaps: [MISSED](MISSED.md).*
+*2026-12-23, fourth edition, updated. Reading and hand sums only: nothing here was run, built or measured. Project numbers are simulation or estimates. Next runs: [QUEUE](QUEUE.md). Details: [CONFLICTS](CONFLICTS.md), [PARAMETERS](PARAMETERS.md). Gaps: [MISSED](MISSED.md).*
 
 **Words.** *Reset:* a wire that holds the drive's processor off. *Pulses:* the drive's sign that it is well. *Branch:* the drives behind one supply switch. *Clamp:* a resistor that burns braking energy. *Bad day:* weak motor, hot winding, double gear friction. *Small guard:* a stop board with timers but no processor. *Watching board:* one with a processor that compares movement with orders.
 
 ## Five findings most likely to change what is built
 
-1. **The first stop part is probably one combined board.** It is the watching board, with the small guard's reset paths and stop memory in plain hardware. The guard alone needs 29 parts, against 22 for the watching board, and misses a drive that pushes wrongly while its pulses look healthy. The [newest verdict](specs/small-stop-board-FINAL.md) has one author, who is about 7 in 10 sure. It departs from a [3 to 0 vote](debates/relay-or-boards-FINAL.md) taken before parts were counted. **This is the weakest of the five.** Nobody has counted the combined board's own parts. [Job 3](QUEUE.md) brings the guard back at 10 bad runs of 44 or fewer, and our estimate is 9.
-2. **The listed arm brakes and shafts are too weak.** The shoulder needs at least 37 N·m cold, not 14 ([conflict 30](CONFLICTS.md)). A braking shoulder asks about 27 N·m of the elbow, whose drive has 17. So a shoulder fault must close the elbow brake too, and that brake must be a stronger one, mayr 8982 size 60 ([two joints](wave3/twojoints/SECOND.md)). A stop from 4.7 rad/s puts 116 to 165 N·m on the output shaft; the advised steels bend from about 147 ([shaft count](followup/steel-shaft-or-other-gear-COUNT.md)).
+1. **The first stop part is still open; one combined board leads, narrowly.** It is the watching board, with the small guard's reset paths and stop memory in plain hardware. It needs 33 parts for one joint, against 29 for the guard and 22 for the watching board. Its [specification](specs/combined-board.md) is about 6 in 10 sure that it beats the watching board. By hand there is no clear winner: it is better when a drive falls silent, worse when its program dies, the pulse wire breaks or the button is pressed. **This is the weakest of the five.** [Job 3](QUEUE.md) must decide, by choice rules fixed before the run.
+2. **The listed arm brakes and shafts are too weak.** The shoulder needs at least 37 N·m cold, not 14 ([conflict 30](CONFLICTS.md)). A braking shoulder asks about 27 N·m of the elbow, whose motor gives about 15 at 20 A. So a shoulder fault must close the elbow brake too, and it must be stronger: mayr 8982 size 60 ([two joints](wave3/twojoints/SECOND.md)). A stop from 4.7 rad/s puts 116 to 165 N·m on the output shaft; the advised steels bend from about 147 ([shaft count](followup/steel-shaft-or-other-gear-COUNT.md)).
 3. **Our stopping distances are too short.** After a freeze at top speed, 98 mm becomes about 125 with a real arm. With a nominal 4 N·m brake, 103 becomes about 148, or 210 when it is hot and slow ([corner machines](guide/apply/win-20.md)). A straight arm whose two drives both die goes about 0.27 m ([two joints](wave3/twojoints/REPORT.md)). None is clear space for a person.
 4. **Our stop rules attack healthy joints.** In 26 stored runs a harmless pause became a reset, and all 26 then cut the supply of the neighbours too ([repair 5](repairs/05-board-false-resets.md)). The 0.10 rad path limit stops at least 7 of 12 healthy walks, by hand ([repair 14](repairs/14-own-walk.md)). The timer that watches the pulses can end after 0.17 ms, while a healthy drive may leave 0.206 ms between the edges it counts ([conflict 2](CONFLICTS.md)).
-5. **Starts and our own bench program are weak moments.** By code reading, a drive that our board has reset obeys motion orders again ([repair 12](repairs/12-lock-every-start.md)). An error in the brake switch skips the stop order, and a frozen computer leaves the brake open ([repair 13](repairs/13-bench-program.md)). That program also never sends our drive's 20 ms permission, so a drive with our setting should refuse to move at all (same page, section 7; no repair written). Raise no arm before all of this is repaired.
+5. **Starts and our own bench program are weak moments.** By code reading, a drive that our board has reset obeys motion orders again ([repair 12](repairs/12-lock-every-start.md)). An error in the brake switch skips the stop order, and a frozen computer leaves the brake open ([repair 13](repairs/13-bench-program.md)). That program also never sends our drive's 20 ms permission, so a drive with our setting should refuse to move at all. [Repair 17](repairs/17-permission.md) is written, not run. Raise no arm before all of this is repaired.
 
 ## What changes in the recommendation
 
@@ -34,9 +34,10 @@
 
 ## What gets weaker
 
-- **The small guard as a board of its own.** Even a good version drops the hand 128 to 184 mm if one brake switch is shorted, not 16 ([verdict](specs/small-stop-board-FINAL.md)).
+- **Small guard and combined board.** Both drop the hand 128 to 184 mm if one brake switch is shorted, not 16 ([page](specs/combined-board.md)).
 - **15:1 with the M8325s.** Motor drag can take its bad-day margin from +1% down to −7%. A slow easing of the torque brings +1% back ([repair 7](repairs/07-gear-drag.md)). With the drag measured on one M8325s it lands between −3% and +2% ([prior 14](guide/prior-14.md)). With one similar motor's cooling as well as the largest drag it is −38%, or −9% eased ([prior 3](guide/prior-3.md)).
 - **Small n1 drives.** By hand they hold 8 to 9.6 A, not 13.8 ([index](pages/README.md), item 17).
+- **The light elbow.** It must hold 8.1 N·m and holds 6.2, or 4.1 on a bad day. The leg's M8325s set should do, 0.64 kg heavier ([elbow](followup/elbow-size.md)).
 - **Revision E's monitor.** Only 23 of its 35 wins look safe until a rerun ([repair 8](repairs/08-alarm-leak.md)).
 - **"The stop makes it safe."** By hand, a closed brake can leave 58 to 117 N on a trapped hand ([prior 6](guide/prior-6.md)).
 
@@ -64,7 +65,7 @@ No run shows which rule is best when all orders stop, or how fast the robot comp
 
 ## Changed since the third edition
 
-- The combined board replaces the small guard as first candidate.
-- Elbow brake, two-joint, limb and tilt findings are new.
-- The relay count is 29; the leg-cut wait is open.
-- A last check against the linked pages corrected the tilt alarm and the 15:1 margin, and added the doubts about the combined board, the pulse timer and the missing permission.
+- The combined board has a parts count and leads only narrowly.
+- Elbow, two-joint, limb and tilt findings are new.
+- Repairs 17 and 18 are written, not run.
+- The tilt alarm and the 15:1 margin are corrected.

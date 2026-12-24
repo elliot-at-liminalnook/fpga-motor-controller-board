@@ -2,7 +2,7 @@
 
 **The advice holds, but it still rests on hand sums that share a few guessed inputs. Five of the six missing subjects now have pages. What stays open is mostly what reading cannot give: a run, or a measurement.**
 
-*2026-12-23, by the critic, second edition. Reading and text search only. "Not found" means that a search for the words listed found no page. It does not prove that nobody mentioned the subject in other words.*
+*2026-12-23, by the critic, second edition, updated by the editor. Reading and text search only. "Not found" means that a search for the words listed found no page. It does not prove that nobody mentioned the subject in other words.*
 
 ## Missing subjects: what happened to them
 
@@ -20,7 +20,7 @@
 1. **Every distance uses one method. Open.** The 125, 148 and 210 mm figures come from one kind of hand sum. [Queue](QUEUE.md) job 1 is the first check of it.
 2. **Gear stiffness and play. Open.** The stiffness was calculated for another machine. The play is one forum post. Only job 12, on the bench, can replace them.
 3. **Motor cooling. Said, not solved.** The brief now gives both effects. Similar motors disagree by 2.5 times.
-4. **The small guard. Attacked again, and it lost its place.** Version 5 is ready for a logic check only. Nobody has reviewed its last repairs. **The combined board that replaced it is thinner still:** one author, no circuit, no parts count.
+4. **The small guard. Attacked again, and it lost its place.** Version 5 is ready for a logic check only. Nobody has reviewed its last repairs. **The combined board now has a [page](specs/combined-board.md):** 33 parts for one joint, reviewed once, never simulated. It leads only narrowly, about 6 in 10.
 5. **Knee and hip roll. Open.** A hot 4 N·m brake holds 42 N·m at the knee, which needs 40 to 43. The 5.5 N·m type holds 58, by hand. The votes on hip roll split.
 6. **Two joints at once. Covered by hand sum** ([two joints](wave3/twojoints/SECOND.md)). The bent arm is one reviewer's sum, and our whole-robot simulation cannot show a robot hitting itself. Job 10 is the first run.
 7. **Citations in the later areas. Covered.** The [audits](audit/) of the nine later areas and the five new ones checked 999: 889 right, 89 wrong or incomplete, 21 not opened or not confirmed. That is about one in eleven. The first 20 areas had 171 of 1,365, about one in eight.
@@ -32,11 +32,12 @@
 
 | Gap | Why it matters | Smallest next step |
 |---|---|---|
-| **The combined board exists only as a sentence** | The brief names it first. The 29 and 22 parts belong to two other boards. One reviewer guessed 20 to 24 for a mix | Count its parts on paper before job 3 |
-| **Two rules decide the same contest** | Job 3 says "10 bad of 44". [Repair 4](repairs/04-relay-help.md) says "14 better than the relay". They could disagree | Choose one before the run |
+| **The combined board: count done, choice open** | It needs 33 parts for one joint, not the guessed 20 to 24. No rule yet tells when a reset has failed | Its logic check, Card 1, for both boards with a program |
+| **Two sets of rules decide the same contest** | [Job 3](QUEUE.md) now has a full table. [Repair 4](repairs/04-relay-help.md) still says "14 better than the relay". They could disagree | Choose one before the run |
 | **A late vote used a superseded number** | The 24 kΩ timer was checked against 0.103 ms, not 0.206. It could still stop a healthy drive | Settled in [conflict 2](CONFLICTS.md). The [emissions](wave3/emissions/SECOND.md) page still says 24 kΩ |
-| **The bench program never asks our drive for permission** | With our setting on, the drive should refuse every order | [Repair 13](repairs/13-bench-program.md), section 7. No repair is written |
-| **The 16 repairs have never been compiled** | They change shared lines, and one turns an existing test red | The order in the [repair plan](repairs/README.md) |
+| **The bench program never asks our drive for permission** | With our setting on, the drive should refuse every order. [Repair 17](repairs/17-permission.md) is now written | Repair the robot program's sender too: same gap, nothing written |
+| **A quiet drive that ignores its stop wire is never reset** | [Repair 18](repairs/18-quiet-and-ignoring.md) covers up to seven of ten stored rows. With a silent robot computer nobody asks the drive | A board that asks the drive itself. No page yet |
+| **The 18 repairs have never been compiled** | They change shared lines, and one turns an existing test red | The order in the [repair plan](repairs/README.md) |
 
 ## Why agreement here is weaker than it looks
 

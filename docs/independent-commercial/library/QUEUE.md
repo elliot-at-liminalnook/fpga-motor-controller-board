@@ -2,7 +2,7 @@
 
 **Start with the corner machines: eight short runs, no repair to old code needed, and they can change the shaft, the torque sensor and the bench's top speed. Then the two-joint arm (job 10), then the stop board (jobs 2 and 3). On the bench, the reset wire comes first.**
 
-*2026-12-23, fourth edition. The newest [verdict on the small guard](specs/small-stop-board-FINAL.md) changed jobs 2 and 3. The wave 3 votes changed jobs 5, 8 and 10. Job numbers are labels: other pages cite them, so job 10 keeps its place in the list although it runs second. Apply repairs in the order of the [repair plan](repairs/README.md). None of these was run. "By hand" is what we expect. All project numbers are simulation or estimates. Jobs whose answer was already known have left the list ([what was dropped](#what-left-the-list)).*
+*2026-12-23, fourth edition. The [combined-board page](specs/combined-board.md) changed jobs 2 and 3. The wave 3 votes changed jobs 5, 8 and 10. Job numbers are labels: other pages cite them, so job 10 keeps its place in the list although it runs second. Apply repairs in the order of the [repair plan](repairs/README.md). None of these was run. "By hand" is what we expect. All project numbers are simulation or estimates. Jobs whose answer was already known have left the list ([what was dropped](#what-left-the-list)).*
 
 **How it is ranked.** Chance of changing a decision, divided by computing time. The chances are judgement. Stored joint tables took about 0.5 to 4 s a run ([win 9](guide/apply/win-09.md)), so most joint jobs should take minutes. Whole-robot runs were not timed. Bench tests use no computing and have their own list. For most jobs the repairs take far longer than the runs.
 
@@ -33,7 +33,7 @@ These are not experiments. Their answers are known, and each only proves that a 
 - **Source:** [win 20](guide/apply/win-20.md), [prior 4](guide/prior-4.md).
 
 ### 2. Do the guard's two reset paths hold with any one part stuck?
-- **Decides:** whether those paths may go into any drawing. The present first choice is one combined board: the watching board with the guard's reset paths and stop memory in plain hardware.
+- **Decides:** whether those paths may go into any drawing. The narrow favourite is one combined board: the watching board with the guard's reset paths and stop memory in plain hardware. Walk that board and the watching board the same way ([Card 1](specs/combined-board.md#tests)).
 - **Method:** logic simulation with delays, for one joint and its source circuit, then two joints on one button. Plant one fault, then ask for a stop in three ways: button, computer, silent drive. Run without a computer, then with one that answers in 5 ms. Ask separately: motor off, brake closed, stop remembered. "Brake slow" is its own result.
 - **By hand:** the [table of 23 cases](specs/small-stop-board.md#first-does-the-logic-hold). With the computer, three things stay bad: a drive that ignores its reset and a broken reset lead with a frozen drive, both on a shared branch, and a slow brake. How soon it notices lying pulses is unknown.
 - **Changes our mind:** any other case with the motor on, or a press that leaves the brake open. Either stops the design.
@@ -41,13 +41,14 @@ These are not experiments. Their answers are known, and each only proves that a 
 - **Limit:** it shows no voltages, no brake torque and no bus delay.
 - **Source:** [verdict](specs/small-stop-board-FINAL.md).
 
-### 3. Is the small guard alone enough for the first loaded joint?
-- **Decides:** guard alone, or the combined board. The verdict prefers the combined board, about 7 in 10 sure: the guard needs 29 parts against 22 and misses wrong pushes with healthy pulses.
-- **Method:** 17 runs with honest health pulses. Then 44 runs with pulses that lie, while the robot computer compares both angles and may order a stop. Store "motor off" and "arm still" separately.
-- **By hand:** motor off in 10 of 10 honest runs with a working brake. With lies, about 9 bad of 44 with the angle check and 15 without.
-- **Changes our mind:** at most 10 bad of 44 with the angle check brings the guard back. **Our own estimate of 9 is already on that side,** so expect a close call: repeat on all 7 machines before deciding. [Repair 4](repairs/04-relay-help.md) uses another line: the guard comes first if it is 14 or more runs better than the relay. Choose one line before the run.
-- **Load:** light, 61 runs instead of 1,232. **Repair first:** F3 to F7 and F9, the [relay's hidden help](repairs/04-relay-help.md), and "ignores off" [planted with value 1](repairs/03-planted-and-still-on.md). The guard's model must be written.
-- **Source:** [prior 7](guide/prior-7.md), [verdict](specs/small-stop-board-FINAL.md).
+### 3. Is the small guard alone enough for the first loaded joint, or which board is?
+- **Decides:** relay, guard (29 parts), watching board (22) or combined board (33). The combined board's page is about 6 in 10 sure that it beats the watching board.
+- **Method:** 147 runs in [seven groups](specs/combined-board.md#what-the-comparison-must-include). The first 61 play only the guard: 17 with honest pulses, 44 with pulses that lie while the robot computer compares both angles. **They cannot choose between four designs, so 86 are added:** the same 44 with a board that has a program, 16 with a silent drive, 8 with a broken health wire, 8 with a press while the arm sinks, 10 with a dead program. Store "motor off" and "arm still" separately.
+- **By hand:** with lies, 9 bad of 44 for the guard and 7 for either board with a program. The combined board drops the arm 59 mm at the press; the watching board 30 to 35 mm when a silent drive pushes. **So expect no winner by count.**
+- **Choice rules, to be fixed before the run:** the guard wins with at most 10 bad of 44 and at most 3 more than a board with a program. Otherwise a 25 mm line in the added groups decides. The full table is on the combined board's page. Say first whether the press counts, because it is not a fault. [Repair 4](repairs/04-relay-help.md) still uses another line (14 better than the relay): choose one.
+- **Changes our mind:** a result more than 3 runs clear of a line. Closer than that, repeat the two groups with lies on all 7 machines.
+- **Load:** light, about 3 minutes by estimate, plus writing the models: guard, button, dead program. **Repair first:** F3 to F7 and F9, the [relay's hidden help](repairs/04-relay-help.md), and "ignores off" [planted with value 1](repairs/03-planted-and-still-on.md). Use one failed-reset rule for all designs, not [repair 5](repairs/05-board-false-resets.md)'s: it would cut the supply after good resets of a loaded joint.
+- **Source:** [combined board](specs/combined-board.md), [prior 7](guide/prior-7.md).
 
 ### 4. Does the repaired sum check find a bad current sensor?
 - **Decides:** the strongest remaining case for Revision E's monitor, and whether moteus needs second current sensors.
@@ -103,7 +104,7 @@ These are not experiments. Their answers are known, and each only proves that a 
 - **By hand:** hand travel 0.27 m for a straight arm at 4.7 rad/s; 0.44 m with the elbow at 60°, one reviewer's sum. When raising, the elbow trips from about 2.9 rad/s at the shoulder.
 - **Changes our mind:** over 0.4 m straight, or no elbow trip at 4.7 rad/s.
 - **Load:** light. **Repair first:** nothing, but the existing three-joint model (`studies/capstone/arm.hpp`) needs this arm's masses and the end stop.
-- **Limit:** drawn arm, estimated masses. No clear space for people.
+- **Limit:** drawn arm, estimated masses. A heavier elbow motor (1.79 kg) needs a run of its own ([elbow](followup/elbow-size.md)). No clear space for people.
 - **Source:** [two joints](wave3/twojoints/REPORT.md), card R1, and its [votes](wave3/twojoints/SECOND.md).
 
 ## Bench tests, no computing
@@ -138,7 +139,7 @@ Other pages use the first edition's numbers, so they are kept here.
 
 **Third edition's job 10, "does a late supply cut itself topple the robot?"**, made room for the two-joint arm. It is heavy and must wait for job 7 and the silence rule. Its text is card 9c of [prior 9](guide/prior-9.md).
 
-**Just outside the 15:** which rule is best when all orders stop ([two joints](wave3/twojoints/SECOND.md), card R2, heavy), a frozen tilt sensor in mid step ([tilt](wave3/tilt/SECOND.md)), a stop wire that flickers for 0.1 ms, a ground shift between boards, a stop board whose program hangs, and a stiffer floor in the push study.
+**Just outside the 15:** which rule is best when all orders stop ([two joints](wave3/twojoints/SECOND.md), card R2, heavy), a frozen tilt sensor in mid step ([tilt](wave3/tilt/SECOND.md)), a stop wire that flickers for 0.1 ms, a ground shift between boards, a stiffer floor in the push study, and the elbow at 25:1 and 36:1 ([elbow](followup/elbow-size.md), light).
 
 ## What this page does not show
 
